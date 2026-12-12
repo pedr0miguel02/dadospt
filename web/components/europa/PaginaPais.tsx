@@ -12,7 +12,6 @@ import { TEMAS } from "@/lib/temas";
 
 import { CuriosidadesPais } from "./CuriosidadesPais";
 import { FichaPais } from "./FichaPais";
-import { LugaresPais } from "./LugaresPais";
 import { MapaRegiao } from "./MapaRegiao";
 import { PortugalEPais } from "./PortugalEPais";
 import { PosicoesPais, type GrupoTema, type LinhaIndicador } from "./PosicoesPais";
@@ -82,8 +81,6 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
         </div>
         <MapaRegiao pais={pais} capital={ficha?.capital ?? null} />
       </header>
-
-      <LugaresPais pais={pais} />
 
       {ficha && <FichaPais pais={pais} ficha={ficha} fichaPT={fichaPais("PT")} />}
 
