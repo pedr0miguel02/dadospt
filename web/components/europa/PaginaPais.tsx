@@ -6,7 +6,7 @@ import { Info } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import { valorComUnidade } from "@/lib/formato";
-import { fichaPais, indicadoresParaPaises, ligacoesPais, lugar, lugarBom } from "@/lib/paises";
+import { fichaPais, indicadoresParaPaises, ligacoesPais, lugar, lugarBom, numerosPais } from "@/lib/paises";
 import { PAISES_UE, type PaisUE } from "@/lib/paisesUE";
 import { TEMAS } from "@/lib/temas";
 
@@ -82,7 +82,7 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
         <MapaRegiao pais={pais} capital={ficha?.capital ?? null} />
       </header>
 
-      {ficha && <FichaPais pais={pais} ficha={ficha} fichaPT={fichaPais("PT")} />}
+      {ficha && <FichaPais pais={pais} ficha={ficha} fichaPT={fichaPais("PT")} numeros={numerosPais(pais.codigo)} />}
 
       <CuriosidadesPais pais={pais} capital={ficha?.capital ?? null} />
 

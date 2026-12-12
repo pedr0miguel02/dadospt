@@ -13,6 +13,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Cada país da UE: como se governa, comissário europeu, comités da UE e números do Eurostat (12 dez., noite)
+
+- **"Como se governa"** (`components/europa/FichaPais.tsx`): o texto do sistema político da página de cada país
+  no portal da UE (european-union.europa.eu, CC BY 4.0), o comissário europeu do país e a pasta, e os lugares no
+  Comité Económico e Social Europeu e no Comité das Regiões Europeu. Recolhidos em `pipeline/pipeline/paises.py`
+  (`ficha()`), com o resto da ficha, no passo semanal `paises`.
+- **Quatro números do Eurostat** (`data/paises/numeros.json`, `numeros()` no mesmo ficheiro): idade mediana
+  (demo_pjanind), nascimentos (demo_gind), pessoas com 100 anos ou mais (demo_pjan) e noites de hóspedes de fora
+  do país (tour_occ_ninat), com o lugar do país entre os 27 e o valor de Portugal ao lado.
+- As fotografias de lugares e pratos foram retiradas por decisão do autor (direitos de imagem).
+
 ## Cada país da UE de perto: satélite de dia e de noite, hora, distância, luz do dia e palavras (12 dez., noite)
 
 - **Vistas do mapa da região** (`components/europa/VistasRegiao.tsx`): Mapa, Satélite e À noite. As imagens são

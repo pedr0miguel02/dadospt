@@ -4,7 +4,8 @@
  * Europeu num hemiciclo e as presidências do Conselho da UE numa linha do tempo.
  */
 import { IconeTema } from "@/components/IconeTema";
-import type { FichaPais as Ficha } from "@/lib/paises";
+import { numero } from "@/lib/formato";
+import type { FichaPais as Ficha, NumeroPais } from "@/lib/paises";
 import { MAPAS_PAISES, PORTUGAL_CAIXA, PORTUGAL_ESCALA } from "@/lib/mapasPaises";
 import type { PaisUE } from "@/lib/paisesUE";
 
@@ -119,7 +120,31 @@ function Escala({ pais }: { pais: PaisUE }) {
   );
 }
 
-export function FichaPais({ pais, ficha, fichaPT }: { pais: PaisUE; ficha: Ficha; fichaPT: Ficha | null }) {
+/** Como se escreve cada número do Eurostat na ficha. */
+const NUMEROS: Record<string, { titulo: string; icone: string; valor: (v: number) => React.ReactNode; texto: (v: NumeroPais) => string }> = {
+  idade_mediana: {
+    titulo: "Idade mediana", icone: "populacao",
+    valor: (v) => <>{numero(v, 1)}<small>anos</small></>,
+    texto: (v) => `Metade da população tem mais de ${numero(v.valor, 1)} anos (1 de janeiro de ${v.ano}).`,
+  },
+  nascimentos: {
+    titulo: "Nascimentos", icone: "sexos",
+    valor: (v) => <>{numero(v, 0)}<small>bebés</small></>,
+    texto: (v) => `Nados-vivos em ${v.ano}.`,
+  },
+  centenarios: {
+    titulo: "Centenários", icone: "saude",
+    valor: (v) => <>{numero(v, 0)}<small>pessoas</small></>,
+    texto: (v) => `Pessoas com 100 anos ou mais a 1 de janeiro de ${v.ano}.`,
+  },
+  dormidas_estrangeiros: {
+    titulo: "Turistas estrangeiros", icone: "turismo",
+    valor: (v) => <>{numero(v / 1e6, 1)}<small>milhões de noites</small></>,
+    texto: (v) => `Noites de hóspedes de fora do país em hotéis, alojamento local e parques de campismo, em ${v.ano}.`,
+  },
+};
+
+export function FichaPais({ pais, ficha, fichaPT, numeros = [] }: { pais: PaisUE; ficha: Ficha; fichaPT: Ficha | null; numeros?: NumeroPais[] }) {
   const ehPT = pais.codigo === "PT";
   const linhas: { icone: string; rotulo: string; valor: React.ReactNode; nota?: React.ReactNode }[] = [];
   if (ficha.capital) linhas.push({ icone: "capital", rotulo: "Capital", valor: ficha.capital });
@@ -150,6 +175,23 @@ export function FichaPais({ pais, ficha, fichaPT }: { pais: PaisUE; ficha: Ficha
           </div>
         ))}
       </dl>
+
+      {ficha.sistema_texto && (
+        <div className="pp-governo">
+          <h3><IconeTema tema="sistema" tamanho={22} classe="sub-icone" />Como se governa</h3>
+          <p>{ficha.sistema_texto}</p>
+          {(ficha.comissario || ficha.cese) && (
+            <ul className="pp-governo-ue">
+              {ficha.comissario && (
+                <li><b>Comissão Europeia</b><span>{ficha.comissario}{ficha.comissario_pasta ? `, ${ficha.comissario_pasta}` : ""}.</span></li>
+              )}
+              {ficha.cese && (
+                <li><b>Comités consultivos da UE</b><span>{ficha.cese} {ficha.cese === 1 ? "membro" : "membros"} no Comité Económico e Social Europeu{ficha.comite_regioes ? ` e ${ficha.comite_regioes} no Comité das Regiões Europeu` : ""}.</span></li>
+              )}
+            </ul>
+          )}
+        </div>
+      )}
 
       <div className="pp-cartoes">
         {pop && (
@@ -198,6 +240,32 @@ export function FichaPais({ pais, ficha, fichaPT }: { pais: PaisUE; ficha: Ficha
           </div>
         )}
       </div>
+
+      {numeros.length > 0 && (
+        <>
+        <div className="pp-numeros">
+          {numeros.filter((x) => NUMEROS[x.chave]).map((x) => {
+            const f = NUMEROS[x.chave];
+            return (
+              <div key={x.chave} className="pp-numero">
+                <h3><IconeTema tema={f.icone} tamanho={20} classe="sub-icone" />{f.titulo}</h3>
+                <p className="pp-cartao-valor">{f.valor(x.valor)}</p>
+                <p className="pp-cartao-nota">{f.texto(x)}</p>
+                <p className="pp-numero-lugar">
+                  <span>{x.lugar}.º</span> de {x.de} na UE
+                  {!ehPT && x.pt !== null && <> · Portugal: {x.chave === "dormidas_estrangeiros" ? `${numero(x.pt / 1e6, 1)} milhões` : x.chave === "idade_mediana" ? `${numero(x.pt, 1)} anos` : numero(x.pt, 0)}</>}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+        <p className="pp-numeros-fonte">
+          Fonte: Eurostat ({numeros.filter((x) => NUMEROS[x.chave]).map((x, k) => (
+            <span key={x.chave}>{k > 0 && ", "}<a href={x.url} rel="noopener">{NUMEROS[x.chave].titulo.toLowerCase()}</a></span>
+          ))}). Lugar: do valor mais alto (1.º) para o mais baixo.
+        </p>
+        </>
+      )}
 
       {ficha.presidencias.length > 0 && (
         <div className="pp-cartao pp-cartao-largo">

@@ -25,6 +25,12 @@ export interface FichaPais {
   populacao: number | null;
   ano_dados: number | null;
   sistema: string | null;
+  /** O texto do sistema político da ficha da UE (forma de governo, divisão do território). */
+  sistema_texto?: string | null;
+  comissario?: string | null;
+  comissario_pasta?: string | null;
+  cese?: number | null;
+  comite_regioes?: number | null;
   deputados_pe: number | null;
   presidencias: string[];
   url: string;
@@ -186,4 +192,25 @@ export function ligacoesPais(codigo: string): LigacoesPais {
 export function temSatelite(codigo: string): boolean {
   const pasta = path.join(process.cwd(), "public", "paises", "satelite");
   return existsSync(path.join(pasta, `${codigo}-dia.webp`)) && existsSync(path.join(pasta, `${codigo}-noite.webp`));
+}
+
+/** Alguns números de cada país (Eurostat, data/paises/numeros.json): o valor, o de Portugal e o lugar na UE. */
+export interface NumeroPais { chave: string; nome: string; ano: string; valor: number; pt: number | null; lugar: number; de: number; url: string }
+
+let cacheNumeros: { series: Record<string, { nome: string; url: string; valores: Record<string, [string, number]> }> } | null | undefined;
+export function numerosPais(codigo: string): NumeroPais[] {
+  if (cacheNumeros === undefined) {
+    const f = path.join(process.cwd(), "..", "data", "paises", "numeros.json");
+    cacheNumeros = existsSync(f) ? JSON.parse(readFileSync(f, "utf-8")) : null;
+  }
+  if (!cacheNumeros) return [];
+  return Object.entries(cacheNumeros.series).flatMap(([chave, s]) => {
+    const v = s.valores[codigo];
+    if (!v) return [];
+    const todos = Object.values(s.valores).map((x) => x[1]);
+    return [{
+      chave, nome: s.nome, ano: v[0], valor: v[1], pt: s.valores.PT?.[1] ?? null,
+      lugar: todos.filter((x) => x > v[1]).length + 1, de: todos.length, url: s.url,
+    }];
+  });
 }
