@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+
+import { IconeTema } from "@/components/IconeTema";
+import { Pagina } from "@/components/Pagina";
+import { ConversorEscudos } from "@/components/simuladores/Escudos";
+import { OutrosSimuladores } from "@/components/simuladores/Outros";
+import { dadosInflacao } from "@/lib/simuladores";
+
+export const metadata: Metadata = {
+  title: "Escudos e euros: conversor",
+  description: "Converta escudos em euros e euros em escudos à taxa fixa de 200,482 escudos por euro, com a conta e o arredondamento explicados.",
+  alternates: { canonical: "/simuladores/escudos" },
+};
+
+export default function Escudos() {
+  const ipc = dadosInflacao();
+  return (
+    <Pagina>
+      <div className="pagina-sim">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <span aria-hidden="true">/</span>
+          <span className="caminho-tema caminho-texto"><IconeTema tema="simuladores" tamanho={16} />Simuladores</span>
+        </nav>
+        <header className="tema-cabeca">
+          <h1>Escudos e euros</h1>
+          <p className="tema-resumo">
+            Quanto são, em euros, mil escudos? E dez euros, em escudos? A conversão usa a taxa fixa da passagem para o euro:
+            1 € = 200,482 escudos.
+          </p>
+        </header>
+        <ConversorEscudos ultimoAnoIpc={ipc ? ipc.anos[ipc.anos.length - 1].ano : null} />
+        <OutrosSimuladores atual="/simuladores/escudos" />
+      </div>
+    </Pagina>
+  );
+}

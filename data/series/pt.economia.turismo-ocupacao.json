@@ -1,0 +1,111 @@
+{
+  "id": "pt.economia.turismo-ocupacao",
+  "slug": "ocupacao-do-alojamento-turistico",
+  "nome": "Ocupação do alojamento turístico",
+  "pergunta": "Que parte das camas dos alojamentos turísticos está ocupada?",
+  "tema": "turismo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem das camas disponíveis no alojamento turístico que estiveram ocupadas, em média, ao longo do ano (taxa líquida de ocupação-cama).",
+  "como_ler": "Uma taxa de 50 % quer dizer que, em média, metade das camas esteve ocupada em cada noite. É mais alta no verão; este valor é a média do ano.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das camas",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0009881/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Taxa líquida de ocupação cama (%) nos estabelecimentos de alojamento turístico e Tipo (alojamento turístico), total, INE, Inquérito à permanência de hóspedes na hotelaria e outros alojamentos (indicador 0009881)",
+    "codigo": {
+      "varcd": "0009881",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009881&lang=PT&Dim2=PT&Dim3=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-07-09",
+    "recolhido_em": "2026-12-01T00:29:31Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2017",
+      "valor": 48.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 47.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 47.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 24.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 31.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 45.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 48.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 48.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 48.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "7657feb47cbeac21"
+}

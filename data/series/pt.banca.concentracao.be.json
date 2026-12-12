@@ -1,0 +1,215 @@
+{
+  "id": "pt.banca.concentracao.be",
+  "slug": null,
+  "nome": "Concentração bancária (Bélgica)",
+  "pergunta": null,
+  "tema": "banca-e-credito",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Bélgica",
+  "rotulo_categoria": null,
+  "explicacao": "Parte dos ativos de todas as instituições de crédito do país que pertence às cinco maiores.",
+  "como_ler": "Um valor alto quer dizer que poucos bancos dominam o mercado. Em países pequenos, a concentração tende a ser maior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% dos ativos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "BCE",
+    "url": "https://data.ecb.europa.eu/data/datasets/SSI/SSI.A.PT.122C.S10.X.A1.Z0Z.Z",
+    "citacao": "BCE, Banking structural statistical indicators (SSI), share of the 5 largest credit institutions in total assets (CR5) (Bélgica)",
+    "codigo": {
+      "fluxo": "SSI",
+      "chave": "A.PT+BE+BG+CZ+DK+DE+EE+IE+GR+ES+FR+HR+IT+CY+LV+LT+LU+HU+MT+NL+AT+PL+RO+SI+SK+FI+SE.122C.S10.X.A1.Z0Z.Z"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-09-10",
+    "recolhido_em": "2026-11-21T15:34:50Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1999",
+      "valor": 75.6289,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 75.2602,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 78.2713,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 82.0128,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 83.4651,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 84.2613,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 85.2878,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 84.3943,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 83.4192,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 80.8431,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 77.1209,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 74.8648,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 70.7658,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 66.3492,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 63.9853,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 65.7876,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 65.4539,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 66.1882,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 68.7987,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 73.404,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 73.9789,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 75.3036,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 75.691,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 71.5262,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 72.6619,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 73.9788,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 74.3888,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "780fb84b46096091"
+}

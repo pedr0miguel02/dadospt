@@ -1,0 +1,180 @@
+{
+  "id": "pt.empresas.gazelas",
+  "slug": "empresas-gazela",
+  "nome": "Empresas gazela",
+  "pergunta": "Quantas empresas jovens crescem depressa?",
+  "tema": "empresas",
+  "comparacoes": [
+    "pt.empresas.gazelas.eu27_2020",
+    "pt.empresas.gazelas.be",
+    "pt.empresas.gazelas.bg",
+    "pt.empresas.gazelas.cz",
+    "pt.empresas.gazelas.dk",
+    "pt.empresas.gazelas.de",
+    "pt.empresas.gazelas.ee",
+    "pt.empresas.gazelas.el",
+    "pt.empresas.gazelas.es",
+    "pt.empresas.gazelas.fr",
+    "pt.empresas.gazelas.hr",
+    "pt.empresas.gazelas.it",
+    "pt.empresas.gazelas.cy",
+    "pt.empresas.gazelas.lv",
+    "pt.empresas.gazelas.lt",
+    "pt.empresas.gazelas.lu",
+    "pt.empresas.gazelas.hu",
+    "pt.empresas.gazelas.mt",
+    "pt.empresas.gazelas.nl",
+    "pt.empresas.gazelas.at",
+    "pt.empresas.gazelas.pl",
+    "pt.empresas.gazelas.ro",
+    "pt.empresas.gazelas.si",
+    "pt.empresas.gazelas.sk",
+    "pt.empresas.gazelas.fi",
+    "pt.empresas.gazelas.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.empresas.gazelas.eu27_2020",
+        "pt.empresas.gazelas.be",
+        "pt.empresas.gazelas.bg",
+        "pt.empresas.gazelas.cz",
+        "pt.empresas.gazelas.dk",
+        "pt.empresas.gazelas.de",
+        "pt.empresas.gazelas.ee",
+        "pt.empresas.gazelas.el",
+        "pt.empresas.gazelas.es",
+        "pt.empresas.gazelas.fr",
+        "pt.empresas.gazelas.hr",
+        "pt.empresas.gazelas.it",
+        "pt.empresas.gazelas.cy",
+        "pt.empresas.gazelas.lv",
+        "pt.empresas.gazelas.lt",
+        "pt.empresas.gazelas.lu",
+        "pt.empresas.gazelas.hu",
+        "pt.empresas.gazelas.mt",
+        "pt.empresas.gazelas.nl",
+        "pt.empresas.gazelas.at",
+        "pt.empresas.gazelas.pl",
+        "pt.empresas.gazelas.ro",
+        "pt.empresas.gazelas.si",
+        "pt.empresas.gazelas.sk",
+        "pt.empresas.gazelas.fi",
+        "pt.empresas.gazelas.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Empresas com até cinco anos e pelo menos 10 trabalhadores que aumentaram o número de trabalhadores, em média, mais de 10 % por ano durante três anos, em percentagem das empresas ativas com 10 ou mais trabalhadores, na indústria, na construção e nos serviços de mercado.",
+  "como_ler": "As estatísticas oficiais não definem \"startup\"; as empresas gazela (jovens e de elevado crescimento) são a medida oficial mais próxima e a única comparável entre países da UE. Um valor de 1 % quer dizer que, em cada 100 empresas com 10 ou mais trabalhadores, uma é uma gazela. A vista Número mostra quantas são.",
+  "como_ler_agregado": null,
+  "vistas": [
+    {
+      "serie": "pt.empresas.gazelas-numero",
+      "rotulo": "Número"
+    }
+  ],
+  "unidade": "% das empresas com 10 ou mais trabalhadores",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em % das empresas",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/bd_hg/default/table?lang=pt",
+    "citacao": "Eurostat, High growth enterprises and related employment by NACE Rev. 2 activity (bd_hg), share of young high growth enterprises measured in employment (ENT_HGRWR_YNG_PC), industry, construction and market services",
+    "codigo": {
+      "dataset": "bd_hg",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_sbs": "ENT_HGRWR_YNG_PC",
+        "nace_r2": "B-S_X_O_S94"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_hg?lang=EN&geo=PT&indic_sbs=ENT_HGRWR_YNG_PC&nace_r2=B-S_X_O_S94&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-12T23:00:00+0100",
+    "recolhido_em": "2026-12-07T14:27:41Z",
+    "ultima_verificacao": "2026-12-07T14:27:41Z",
+    "ultima_tentativa": "2026-12-07T14:27:41Z",
+    "proxima_publicacao_esperada": "2026-11-16"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 1.09,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:27:41Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 1.15,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:27:41Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2023",
+      "valor": 1.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:27:41Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2024",
+      "valor": 1.13,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:27:41Z",
+      "quebra": true
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "adfa715f435bf756"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "pt.saude.ocupacao-camas.v0012892",
+  "slug": null,
+  "nome": "Ocupação das camas dos hospitais (indicador 0012892)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das camas",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0012892/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Taxa de ocupação das camas nos hospitais (%), INE, Inquérito aos hospitais (indicador 0012892)",
+    "codigo": {
+      "varcd": "0012892",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012892&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-04-02",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-04-10"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2022",
+      "valor": 77.2,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 81.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 81.4,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b470353ed788558a"
+}

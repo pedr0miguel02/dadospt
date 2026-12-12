@@ -1,0 +1,318 @@
+{
+  "id": "pt.europa.eletricidade.dk",
+  "slug": null,
+  "nome": "Preço da eletricidade (Dinamarca)",
+  "pergunta": null,
+  "tema": "energia-e-ambiente",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Dinamarca",
+  "rotulo_categoria": null,
+  "explicacao": "Preço médio da eletricidade para consumidores domésticos, por kWh, com todos os impostos e taxas incluídos, para um consumo anual típico de 2 500 a 5 000 kWh. Comparável entre os países da UE.",
+  "como_ler": "O preço unitário permite estimar a fatura: a 0,24 € por kWh, um consumo de 250 kWh num mês custa cerca de 60 €, impostos incluídos. O preço do 2.º semestre é habitualmente mais alto do que o do 1.º, por isso cada semestre compara-se com o mesmo semestre do ano anterior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por kWh",
+  "casas": 3,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "semestral",
+  "ajustada_sazonalidade": false,
+  "comparacao": "ano_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=pt",
+    "citacao": "Eurostat, Electricity prices for household consumers, bi-annual data, band DC (2 500 to 4 999 kWh), all taxes and levies included, euro per kWh (nrg_pc_204) (Dinamarca)",
+    "codigo": {
+      "dataset": "nrg_pc_204",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "nrg_cons": "KWH2500-4999",
+        "unit": "KWH",
+        "tax": "I_TAX",
+        "currency": "EUR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=EN&geo=DK&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&sinceTimePeriod=2026-S1"
+  },
+  "datas": {
+    "ultimo_periodo": "2026-S1",
+    "publicado_pela_fonte": "2026-10-19T23:00:00+0200",
+    "recolhido_em": "2026-10-14T20:45:32Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-05-10"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2007-S2",
+      "valor": 0.2401,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2008-S1",
+      "valor": 0.2635,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2008-S2",
+      "valor": 0.2785,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2009-S1",
+      "valor": 0.2699,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2009-S2",
+      "valor": 0.2555,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2010-S1",
+      "valor": 0.267,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2010-S2",
+      "valor": 0.2708,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2011-S1",
+      "valor": 0.2908,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2011-S2",
+      "valor": 0.2976,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2012-S1",
+      "valor": 0.2997,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2012-S2",
+      "valor": 0.2972,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2013-S1",
+      "valor": 0.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2013-S2",
+      "valor": 0.2936,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2014-S1",
+      "valor": 0.3042,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2014-S2",
+      "valor": 0.3035,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2015-S1",
+      "valor": 0.3068,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2015-S2",
+      "valor": 0.3042,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2016-S1",
+      "valor": 0.3088,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2016-S2",
+      "valor": 0.3084,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2017-S1",
+      "valor": 0.3049,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2017-S2",
+      "valor": 0.301,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2018-S1",
+      "valor": 0.3126,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2018-S2",
+      "valor": 0.3123,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2019-S1",
+      "valor": 0.2984,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2019-S2",
+      "valor": 0.2924,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2020-S1",
+      "valor": 0.2833,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2020-S2",
+      "valor": 0.2819,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2021-S1",
+      "valor": 0.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2021-S2",
+      "valor": 0.3448,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2022-S1",
+      "valor": 0.4559,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2022-S2",
+      "valor": 0.5871,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2023-S1",
+      "valor": 0.3811,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2023-S2",
+      "valor": 0.3554,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2024-S1",
+      "valor": 0.3708,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2024-S2",
+      "valor": 0.3763,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2025-S1",
+      "valor": 0.3485,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2025-S2",
+      "valor": 0.3312,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2026-S1",
+      "valor": 0.2375,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-14T20:45:32Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "41092bbbb2f13d7b"
+}

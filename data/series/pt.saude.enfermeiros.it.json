@@ -1,0 +1,110 @@
+{
+  "id": "pt.saude.enfermeiros.it",
+  "slug": null,
+  "nome": "Enfermeiros (Itália)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Itália",
+  "rotulo_categoria": null,
+  "explicacao": "Enfermeiros em exercício, que prestam cuidados diretamente aos doentes, por cada 100 mil habitantes, no SNS e no setor privado.",
+  "como_ler": "Portugal só publica o número de enfermeiros em exercício desde 2021. Um valor de 720 corresponde a cerca de 77 mil enfermeiros. Na comparação com outros países, convém saber que alguns, como a Croácia e a Roménia, contam só parte dos profissionais de enfermagem.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table?lang=pt",
+    "citacao": "Eurostat, Health personnel (hlth_rs_prs2), practising nurses, per hundred thousand inhabitants (Itália)",
+    "codigo": {
+      "dataset": "hlth_rs_prs2",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "FI",
+          "SE"
+        ],
+        "unit": "P_HTHAB",
+        "med_spec": "NRS",
+        "wstatus": "PRACT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&geo=IT&unit=P_HTHAB&med_spec=NRS&wstatus=PRACT&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-07-13T11:00:00+0200",
+    "recolhido_em": "2026-11-21T01:39:34Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-07-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 679.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 681.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 682.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 691.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "dad095c561bc3fca"
+}

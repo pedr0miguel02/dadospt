@@ -1,0 +1,22 @@
+# Respostas brutas das fontes (auditoria local; no CI vão como artefacto)
+data/brutos/
+relatorio.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+web/.next/
+web/out/
+.DS_Store
+_to_delete/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+
+# Segredos e configuração local (nunca no repositório)
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key

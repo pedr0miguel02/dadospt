@@ -1,0 +1,146 @@
+{
+  "id": "pt.saude.mortalidade-neonatal.cy",
+  "slug": null,
+  "nome": "Mortalidade neonatal (Chipre)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Chipre",
+  "rotulo_categoria": null,
+  "explicacao": "Óbitos de bebés com menos de 28 dias de vida, por cada mil nados-vivos do ano.",
+  "como_ler": "É a maior parte da mortalidade infantil, que conta os óbitos antes de um ano de idade. Como os números são pequenos, a taxa sobe e desce de um ano para o outro sem que isso queira dizer uma mudança real.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "óbitos por mil nados-vivos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_minfind/default/table?lang=pt",
+    "citacao": "Eurostat, Infant mortality rates (demo_minfind), neonatal mortality rate (Chipre)",
+    "codigo": {
+      "dataset": "demo_minfind",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_de": "NEOMORRT",
+        "unit": "RT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_minfind?lang=EN&geo=CY&indic_de=NEOMORRT&unit=RT&sinceTimePeriod=2012"
+  },
+  "datas": {
+    "ultimo_periodo": "2012",
+    "publicado_pela_fonte": "2026-11-26T11:00:00+0100",
+    "recolhido_em": "2026-12-01T11:11:35Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2015-02-04"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2015-02-04; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2003",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 2.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "9fa1bbc8661d1def"
+}

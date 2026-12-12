@@ -1,0 +1,223 @@
+{
+  "id": "pt.saude.enfermeiros.fi",
+  "slug": null,
+  "nome": "Enfermeiros (Finlândia)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Finlândia",
+  "rotulo_categoria": null,
+  "explicacao": "Enfermeiros em exercício, que prestam cuidados diretamente aos doentes, por cada 100 mil habitantes, no SNS e no setor privado.",
+  "como_ler": "Portugal só publica o número de enfermeiros em exercício desde 2021. Um valor de 720 corresponde a cerca de 77 mil enfermeiros. Na comparação com outros países, convém saber que alguns, como a Croácia e a Roménia, contam só parte dos profissionais de enfermagem.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table?lang=pt",
+    "citacao": "Eurostat, Health personnel (hlth_rs_prs2), practising nurses, per hundred thousand inhabitants (Finlândia)",
+    "codigo": {
+      "dataset": "hlth_rs_prs2",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "FI",
+          "SE"
+        ],
+        "unit": "P_HTHAB",
+        "med_spec": "NRS",
+        "wstatus": "PRACT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&geo=FI&unit=P_HTHAB&med_spec=NRS&wstatus=PRACT&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-07-13T11:00:00+0200",
+    "recolhido_em": "2026-11-21T01:39:34Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2028-07-13"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 716.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 886.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 922.27,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 948.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 970.65,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 1006.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 1034.41,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 1058.13,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 1091.82,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 1118.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 1137.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 1153.53,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 1176.74,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 1184.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 1212.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 1237.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 1237.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 1269.53,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 1296.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1282.84,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1275.24,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1289.93,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 1312.21,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "f8a5854c048e212b"
+}

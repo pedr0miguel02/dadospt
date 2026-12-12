@@ -1,0 +1,269 @@
+{
+  "id": "pt.rendimentos.salario-real-ppc.dk",
+  "slug": null,
+  "nome": "Salário real em poder de compra (Dinamarca)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Dinamarca",
+  "rotulo_categoria": null,
+  "explicacao": "Salário médio anual por trabalhador a tempo completo, a preços constantes e convertido em dólares com paridades de poder de compra, para comparar o que o salário compra em cada país.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "dólares PPC por ano",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "OCDE",
+    "url": "https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE&df[vs]=1.0&dq=PRT.WG.USD_PPP.A.Q.MEAN._Z&to[TIME_PERIOD]=false",
+    "citacao": "OCDE, Average annual wages, dólares a preços constantes e paridades de poder de compra (Dinamarca)",
+    "codigo": {
+      "fluxo": "OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0",
+      "chave": "PRT+AUT+BEL+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+IRL+ITA+LVA+LTU+LUX+NLD+POL+SVK+SVN+ESP+SWE.WG.USD_PPP.A.Q.MEAN._Z"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-11-21T15:02:34Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1990",
+      "valor": 54442.147,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 54734.457,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 56677.137,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 57307.511,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 55309.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 56493.197,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 57505.066,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 58426.782,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 59449.893,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 60138.085,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 60085.422,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 60459.631,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 61804.022,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 63315.932,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 64731.272,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 65741.04,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 66818.929,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 67596.062,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 68395.359,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 69529.843,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 70243.601,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 69951.875,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 69916.034,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 70416.455,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 71845.531,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 73025.931,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 73865.261,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 74359.772,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 75153.895,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 75609.648,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 76857.069,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 77358.834,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 74177.717,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 75174.717,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 77882.527,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 78090.445,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b64dcb8ae2e98aa4"
+}

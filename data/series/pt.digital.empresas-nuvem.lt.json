@@ -1,0 +1,143 @@
+{
+  "id": "pt.digital.empresas-nuvem.lt",
+  "slug": null,
+  "nome": "Empresas que usam a nuvem (Lituânia)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Lituânia",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das empresas com 10 ou mais pessoas ao serviço que pagam serviços de computação em nuvem (email, armazenamento de ficheiros, software de gestão, servidores...).",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das empresas com 10 ou mais pessoas",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_cicce_use/default/table?lang=pt",
+    "citacao": "Eurostat, Cloud computing services (isoc_cicce_use), enterprises using paid cloud computing services, 10 or more persons employed (Lituânia)",
+    "codigo": {
+      "dataset": "isoc_cicce_use",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_ENT",
+        "size_emp": "GE10",
+        "nace_r2": "C10-S951_X_K",
+        "indic_is": "E_CC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_cicce_use?lang=EN&geo=LT&unit=PC_ENT&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_CC&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-02-27T11:00:00+0100",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2014",
+      "valor": 13.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 16.24,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 16.64,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 23.17,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 22.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 30.77,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 33.58,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 38.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 58.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e3d593be85d066a7"
+}

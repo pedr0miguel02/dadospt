@@ -1,0 +1,294 @@
+{
+  "id": "pt.financas.receitas.at",
+  "slug": null,
+  "nome": "Receita pública (Áustria)",
+  "pergunta": null,
+  "tema": "financas-publicas",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Áustria",
+  "rotulo_categoria": null,
+  "explicacao": "Total das receitas anuais das administrações públicas, incluindo impostos, contribuições para a Segurança Social, vendas e fundos europeus, em proporção do PIB.",
+  "como_ler": "Indica o peso dos recursos obtidos pelo Estado face à dimensão da economia. Por ser um rácio, pode variar tanto por alteração das receitas como do próprio PIB.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=pt",
+    "citacao": "Eurostat, Government revenue, expenditure and main aggregates, total general government revenue, % of GDP (gov_10a_main) (Áustria)",
+    "codigo": {
+      "dataset": "gov_10a_main",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_GDP",
+        "sector": "S13",
+        "na_item": "TR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=AT&unit=PC_GDP&sector=S13&na_item=TR&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-10-21T11:00:00+0200",
+    "recolhido_em": "2026-10-22T12:02:54Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-04-25"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 49.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 51.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 50.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 49.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 49.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 49.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 51.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 50.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 49.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 49.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 49.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 48.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 48.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 48.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 49.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 48.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 48.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 49.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 50.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 50.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 50.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 49.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 49.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 49.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 49.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 49.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 50.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 49.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 49.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 50.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 50.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2023",
+      "valor_anterior": 49.7,
+      "valor_novo": 49.5,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 50.6,
+      "valor_novo": 50.1,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 51.0,
+      "valor_novo": 50.4,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    }
+  ],
+  "assinatura_fonte": "bcd8c67a39078f27"
+}

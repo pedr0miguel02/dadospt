@@ -1,0 +1,132 @@
+{
+  "id": "pt.habitacao.sobrelotacao.eu27_2020",
+  "slug": null,
+  "nome": "Taxa de sobrelotação da habitação (União Europeia)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "União Europeia",
+  "rotulo_categoria": null,
+  "explicacao": "Parte da população que vive em alojamentos com menos divisões do que as necessárias para o agregado, por exemplo quando adolescentes de sexos diferentes partilham o quarto.",
+  "como_ler": "O critério do Eurostat define o número mínimo de divisões em função da idade, do sexo e da relação entre os membros do agregado. Os resultados provêm do inquérito EU-SILC.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=pt",
+    "citacao": "Eurostat, Overcrowding rate by age, sex and poverty status (ilc_lvho05a), total population, EU-SILC (União Europeia)",
+    "codigo": {
+      "dataset": "ilc_lvho05a",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "age": "TOTAL",
+        "sex": "T",
+        "rskpovth": "TOTAL",
+        "unit": "PC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?lang=EN&geo=EU27_2020&age=TOTAL&sex=T&rskpovth=TOTAL&unit=PC&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-08T23:00:00+0100",
+    "recolhido_em": "2026-10-07T18:18:54Z",
+    "ultima_verificacao": "2026-12-08T23:47:29Z",
+    "ultima_tentativa": "2026-12-08T23:47:29Z",
+    "proxima_publicacao_esperada": "2027-09-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2019",
+      "valor": 17.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 17.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 17.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 16.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 16.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 16.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 16.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1a1b79740228c81b"
+}

@@ -1,0 +1,255 @@
+{
+  "id": "pt.emprego.desemprego-jovem.anual",
+  "slug": null,
+  "nome": "Desemprego jovem (anual)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [
+    "pt.emprego.desemprego-jovem.anual.eu27_2020",
+    "pt.emprego.desemprego-jovem.anual.ea21",
+    "pt.emprego.desemprego-jovem.anual.be",
+    "pt.emprego.desemprego-jovem.anual.bg",
+    "pt.emprego.desemprego-jovem.anual.cz",
+    "pt.emprego.desemprego-jovem.anual.dk",
+    "pt.emprego.desemprego-jovem.anual.de",
+    "pt.emprego.desemprego-jovem.anual.ee",
+    "pt.emprego.desemprego-jovem.anual.ie",
+    "pt.emprego.desemprego-jovem.anual.el",
+    "pt.emprego.desemprego-jovem.anual.es",
+    "pt.emprego.desemprego-jovem.anual.fr",
+    "pt.emprego.desemprego-jovem.anual.hr",
+    "pt.emprego.desemprego-jovem.anual.it",
+    "pt.emprego.desemprego-jovem.anual.cy",
+    "pt.emprego.desemprego-jovem.anual.lv",
+    "pt.emprego.desemprego-jovem.anual.lt",
+    "pt.emprego.desemprego-jovem.anual.lu",
+    "pt.emprego.desemprego-jovem.anual.hu",
+    "pt.emprego.desemprego-jovem.anual.mt",
+    "pt.emprego.desemprego-jovem.anual.nl",
+    "pt.emprego.desemprego-jovem.anual.at",
+    "pt.emprego.desemprego-jovem.anual.pl",
+    "pt.emprego.desemprego-jovem.anual.ro",
+    "pt.emprego.desemprego-jovem.anual.si",
+    "pt.emprego.desemprego-jovem.anual.sk",
+    "pt.emprego.desemprego-jovem.anual.fi",
+    "pt.emprego.desemprego-jovem.anual.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa (anual)",
+      "ids": [
+        "pt.emprego.desemprego-jovem.anual.eu27_2020",
+        "pt.emprego.desemprego-jovem.anual.ea21",
+        "pt.emprego.desemprego-jovem.anual.be",
+        "pt.emprego.desemprego-jovem.anual.bg",
+        "pt.emprego.desemprego-jovem.anual.cz",
+        "pt.emprego.desemprego-jovem.anual.dk",
+        "pt.emprego.desemprego-jovem.anual.de",
+        "pt.emprego.desemprego-jovem.anual.ee",
+        "pt.emprego.desemprego-jovem.anual.ie",
+        "pt.emprego.desemprego-jovem.anual.el",
+        "pt.emprego.desemprego-jovem.anual.es",
+        "pt.emprego.desemprego-jovem.anual.fr",
+        "pt.emprego.desemprego-jovem.anual.hr",
+        "pt.emprego.desemprego-jovem.anual.it",
+        "pt.emprego.desemprego-jovem.anual.cy",
+        "pt.emprego.desemprego-jovem.anual.lv",
+        "pt.emprego.desemprego-jovem.anual.lt",
+        "pt.emprego.desemprego-jovem.anual.lu",
+        "pt.emprego.desemprego-jovem.anual.hu",
+        "pt.emprego.desemprego-jovem.anual.mt",
+        "pt.emprego.desemprego-jovem.anual.nl",
+        "pt.emprego.desemprego-jovem.anual.at",
+        "pt.emprego.desemprego-jovem.anual.pl",
+        "pt.emprego.desemprego-jovem.anual.ro",
+        "pt.emprego.desemprego-jovem.anual.si",
+        "pt.emprego.desemprego-jovem.anual.sk",
+        "pt.emprego.desemprego-jovem.anual.fi",
+        "pt.emprego.desemprego-jovem.anual.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": "Na vista anual mostra-se a taxa anual publicada pelo Eurostat (jovens dos 15 aos 24 anos).",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "%",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table?lang=pt",
+    "citacao": "Eurostat, Unemployment by sex and age - annual data, 15 to 24 years, % of population in the labour force (une_rt_a)",
+    "codigo": {
+      "dataset": "une_rt_a",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "age": "Y15-24",
+        "sex": "T",
+        "unit": "PC_ACT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?lang=EN&geo=PT&age=Y15-24&sex=T&unit=PC_ACT&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-10-09T13:22:16Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-03-01"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2009",
+      "valor": 25.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 28.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 30.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 38.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 38.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 34.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 31.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 27.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 23.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 22.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 23.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 20.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 21.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 19.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "18e65b4109c33a01"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "europa.mortalidade-infantil.ea21",
+  "slug": null,
+  "nome": "Mortalidade infantil (Zona Euro)",
+  "pergunta": null,
+  "tema": "europa",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Zona Euro",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por mil nascimentos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_minfind/default/table?lang=pt",
+    "citacao": "Eurostat, Infant mortality rates (demo_minfind) (Zona Euro)",
+    "codigo": {
+      "dataset": "demo_minfind",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_de": "INFMORRT",
+        "unit": "RT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_minfind?lang=EN&geo=EA21&indic_de=INFMORRT&unit=RT&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-26T11:00:00+0100",
+    "recolhido_em": "2026-11-30T18:26:42Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-08-23"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 3.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:26:42Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 3.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:26:42Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:26:42Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 3.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:26:42Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "8e3eacb0836016f7"
+}

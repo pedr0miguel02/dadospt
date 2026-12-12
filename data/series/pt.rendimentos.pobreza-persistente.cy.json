@@ -1,0 +1,198 @@
+{
+  "id": "pt.rendimentos.pobreza-persistente.cy",
+  "slug": null,
+  "nome": "Taxa de pobreza persistente (Chipre)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Chipre",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem da população em risco de pobreza no ano e em pelo menos dois dos três anos anteriores, segundo o inquérito europeu às condições de vida e rendimento (em Portugal, o Inquérito às Condições de Vida e Rendimento do INE). O limiar de pobreza é 60 % do rendimento mediano.",
+  "como_ler": "Mostra quem fica em pobreza durante vários anos, e não só num ano mau, e por isso é mais baixa do que a taxa de risco de pobreza de cada ano. O ano indicado é o do inquérito; os rendimentos são os do ano anterior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li21/default/table?lang=pt",
+    "citacao": "Eurostat, Persistent at-risk-of-poverty rate by sex and age, cut-off point 60 % of median equivalised income (ilc_li21), EU-SILC (Chipre)",
+    "codigo": {
+      "dataset": "ilc_li21",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "statinfo": "MED_EI",
+        "unit": "PC",
+        "rskpovth": "B_60",
+        "sex": "T",
+        "age": "TOTAL"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li21?lang=EN&geo=CY&statinfo=MED_EI&unit=PC&rskpovth=B_60&sex=T&age=TOTAL&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-07T23:00:00+0100",
+    "recolhido_em": "2026-12-01T09:29:34Z",
+    "ultima_verificacao": "2026-12-08T06:17:23Z",
+    "ultima_tentativa": "2026-12-08T06:17:23Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2008",
+      "valor": 9.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 10.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 9.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 8.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 8.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 10.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 7.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 9.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 10.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 9.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 8.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 9.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 8.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 9.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b562d4604308f25f"
+}

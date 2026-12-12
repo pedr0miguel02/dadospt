@@ -1,0 +1,517 @@
+/* Simuladores: poder de compra, IMI e escudos */
+
+.pagina-sim { display: grid; gap: 32px; max-width: 1180px; padding-bottom: 24px; }
+.pagina-sim .tema-cabeca { padding-bottom: 8px; }
+.sim-secao { display: grid; gap: 14px; scroll-margin-top: calc(var(--cabecalho) + 16px); }
+.sim-secao > h2 { font-size: 1.35rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); }
+.sim-secao > .sim-sub { color: var(--tinta-2); max-width: 72ch; line-height: 1.55; margin-top: -6px; }
+
+/* Entradas da página dos simuladores */
+.sim-entradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.sim-entrada {
+  display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 22px 22px 20px;
+  border-radius: 18px; border: 1px solid var(--linha); background: var(--superficie); text-decoration: none; color: var(--tinta-2);
+  transition: border-color 0.2s var(--curva), transform 0.3s var(--mola);
+}
+.sim-entrada:hover { border-color: var(--azulejo); transform: translateY(-2px); }
+.sim-entrada:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
+.sim-entrada-icone { display: block; width: 44px; height: 44px; margin-bottom: 4px; color: var(--azulejo); transition: transform 0.45s var(--mola); }
+.sim-entrada:hover .sim-entrada-icone { transform: rotate(-4deg) scale(1.04); }
+.sim-entrada-titulo { font-size: 1.25rem; font-weight: 800; font-stretch: 112%; color: var(--tinta); }
+.sim-entrada-texto { font-size: 0.94rem; line-height: 1.5; }
+.sim-entrada-exemplo {
+  margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--linha); font-size: 0.9rem; color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+.sim-entrada-exemplo strong { color: var(--tinta); font-weight: 750; }
+
+/* O painel: campos à esquerda, resultado à direita */
+.sim-painel {
+  /* Sem overflow escondido: as listas pendentes dos campos têm de poder sair do painel */
+  display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--linha); border-radius: 16px;
+  background: var(--superficie);
+}
+@media (min-width: 880px) { .sim-painel { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
+.sim-painel-cabeca {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 18px 24px;
+  border-bottom: 1px solid var(--linha);
+}
+.sim-painel-cabeca h2 { font-size: 1.3rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); }
+.sim-painel-cabeca p { font-size: 0.92rem; color: var(--tinta-2); line-height: 1.5; }
+.sim-campos { display: grid; gap: 18px; padding: 24px; align-content: start; }
+.sim-resultado {
+  display: grid; gap: 16px; padding: 24px 26px; align-content: start; border-top: 1px solid var(--linha);
+}
+@media (min-width: 880px) { .sim-resultado { border-top: 0; border-left: 1px solid var(--linha); padding: 28px 30px; } }
+
+.sim-campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.sim-rotulo { font-size: 0.85rem; font-weight: 600; color: var(--tinta-2); }
+.sim-rotulo-linha { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.sim-ajuda { font-size: 0.8rem; color: var(--tinta-3); line-height: 1.45; }
+.sim-linha { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.sim-linha > .sim-campo { flex: 1 1 140px; }
+.sim-linha > .sim-campo-seletor { flex: 0 1 auto; align-self: end; padding-bottom: 6px; }
+
+.sim-valor {
+  display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--linha); background: var(--superficie); transition: border-color 0.2s var(--curva), box-shadow 0.2s var(--curva);
+}
+.sim-valor:hover { border-color: var(--tinta-3); }
+.sim-valor:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
+.sim-valor input {
+  flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; outline: none; color: var(--tinta);
+  font: inherit; font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.sim-valor-unidade { font-size: 0.95rem; font-weight: 600; color: var(--tinta-3); }
+.sim-valor[data-erro] { border-color: var(--agravamento); }
+/* O valor acabou de chegar de um atalho: um brilho breve no campo (duas animações iguais para poder repetir) */
+.sim-valor[data-novo="a"] { animation: sim-chegou-a 0.7s var(--curva); }
+.sim-valor[data-novo="b"] { animation: sim-chegou-b 0.7s var(--curva); }
+@keyframes sim-chegou-a { from { box-shadow: 0 0 0 4px color-mix(in srgb, var(--azulejo) 35%, transparent); border-color: var(--azulejo); } }
+@keyframes sim-chegou-b { from { box-shadow: 0 0 0 4px color-mix(in srgb, var(--azulejo) 35%, transparent); border-color: var(--azulejo); } }
+.sim-erro { font-size: 0.8rem; color: var(--agravamento); }
+
+/* Listas de anos e concelhos dentro do painel: a largura do campo */
+.sim-campo .lista-pendente { display: block; width: 100%; }
+.sim-campo .lista-botao {
+  width: 100%; justify-content: space-between; min-height: 46px; padding: 0 12px 0 14px; border-radius: 8px; font-size: 1rem;
+  border: 1px solid var(--linha); background: var(--superficie);
+}
+.sim-campo .lista-botao:hover, .sim-campo .lista-pendente[data-aberto] > .lista-botao { background: var(--superficie); border-color: var(--tinta-3); }
+.sim-campo .lista-botao:focus-visible { outline: none; border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
+.sim-campo .lista-botao-valor { overflow: hidden; text-overflow: ellipsis; }
+.sim-campo .lista-painel { min-width: 100%; }
+
+/* Caixa de escrever com lista (concelhos) */
+.sim-combo { position: relative; }
+.sim-combo-caixa {
+  display: flex; align-items: center; height: 46px; border-radius: 8px; border: 1px solid var(--linha); background: var(--superficie);
+  transition: border-color 0.2s var(--curva), box-shadow 0.2s var(--curva);
+}
+.sim-combo-caixa:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
+.sim-combo-caixa input {
+  flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0 0 0 14px; border: 0; background: transparent; outline: none;
+  color: var(--tinta); font: inherit; font-size: 1rem; font-weight: 600;
+}
+.sim-combo-caixa input::placeholder { color: var(--tinta-3); font-weight: 500; }
+.sim-combo-seta {
+  display: grid; place-items: center; width: 44px; height: 100%; border: 0; background: none; color: var(--tinta-2); cursor: pointer;
+}
+.sim-combo-seta svg { transition: transform 0.25s var(--curva); }
+.sim-combo[data-aberto] .sim-combo-seta svg { transform: rotate(180deg); }
+.sim-combo-lista {
+  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; max-height: 320px; overflow-y: auto;
+  padding: 6px; border-radius: 14px; border: 1px solid var(--linha); background: var(--superficie); box-shadow: var(--sombra);
+  overscroll-behavior: contain; animation: sim-combo-abre 0.18s var(--curva);
+}
+@keyframes sim-combo-abre { from { opacity: 0; transform: translateY(-4px); } }
+.sim-combo-grupo { display: block; padding: 10px 10px 4px; font-size: 0.75rem; font-weight: 650; color: var(--tinta-3); }
+.sim-combo-opcao {
+  display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 8px; cursor: pointer; color: var(--tinta);
+}
+.sim-combo-opcao[data-ativo] { background: var(--azulejo-fundo); }
+.sim-combo-opcao[aria-selected="true"] { font-weight: 700; }
+.sim-combo-detalhe { color: var(--tinta-3); font-size: 0.85rem; }
+.sim-combo-vazio { padding: 10px; color: var(--tinta-3); font-size: 0.9rem; }
+
+.sim-trocar {
+  flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 999px;
+  border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta-2); cursor: pointer;
+  transition: color 0.2s var(--curva), border-color 0.2s var(--curva), transform 0.45s var(--mola);
+}
+.sim-trocar:hover { color: var(--azulejo); border-color: var(--azulejo); }
+.sim-trocar:active { transform: rotate(180deg) scale(0.94); }
+.sim-trocar:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+
+.sim-atalhos { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-atalhos button {
+  border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta-2); border-radius: 999px; padding: 6px 12px;
+  font: inherit; font-size: 0.86rem; font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: color 0.2s var(--curva), border-color 0.2s var(--curva), background-color 0.2s var(--curva);
+}
+.sim-atalhos button:hover { color: var(--tinta); border-color: var(--tinta-3); }
+.sim-atalhos button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--superficie); }
+.sim-atalhos button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+
+/* Resultado */
+.sim-frase { font-size: 1rem; line-height: 1.5; color: var(--tinta-2); }
+.sim-frase strong { color: var(--tinta); font-weight: 700; }
+.sim-grande { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; color: var(--marca); }
+.sim-grande .numero {
+  font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.sim-grande .unidade { font-size: 1.6rem; font-weight: 700; }
+.sim-grande-nota { font-size: 0.92rem; color: var(--tinta-2); line-height: 1.5; }
+.sim-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; }
+.sim-numeros > div { display: grid; gap: 4px; align-content: start; padding-top: 10px; border-top: 1px solid var(--linha); }
+.sim-numeros dt { font-size: 0.8rem; color: var(--tinta-3); }
+.sim-numeros dd { margin: 0; font-size: 1.3rem; font-weight: 750; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sim-numeros dd small { display: block; margin-top: 2px; font-size: 0.78rem; font-weight: 500; color: var(--tinta-3); line-height: 1.4; }
+.sim-numeros-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sim-resumo { font-size: 0.98rem; line-height: 1.6; color: var(--tinta-2); max-width: 62ch; }
+.sim-resumo strong { color: var(--tinta); font-weight: 700; }
+.sim-aviso { font-size: 0.86rem; line-height: 1.5; color: var(--tinta-2); padding: 10px 12px; border-radius: 8px; background: var(--superficie); }
+
+/* A conta, passo a passo */
+.sim-conta { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.sim-conta-linha { display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem; color: var(--tinta-2); padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--linha) 70%, transparent); }
+.sim-conta-linha:last-child { border-bottom: 0; color: var(--tinta); font-weight: 750; }
+.sim-conta-linha span:last-child { white-space: nowrap; }
+.sim-formula {
+  font-variant-numeric: tabular-nums; font-size: 0.95rem; line-height: 1.6; color: var(--tinta); padding: 12px 14px;
+  border-radius: 12px; background: var(--superficie-2); overflow-x: auto;
+}
+
+/* Gráfico do caminho do valor */
+.sim-grafico { position: relative; }
+.sim-grafico svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.sim-grafico .grelha line { stroke: var(--grelha); }
+.sim-grafico .eixo text { fill: var(--tinta-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sim-grafico .linha { fill: none; stroke: var(--azulejo); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sim-grafico .area { fill: color-mix(in srgb, var(--azulejo) 12%, transparent); }
+.sim-grafico .base { stroke: var(--tinta-3); stroke-dasharray: 3 4; }
+.sim-grafico .ponto { fill: var(--azulejo); stroke: var(--superficie); stroke-width: 2; }
+.sim-grafico .rotulo { fill: var(--tinta); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sim-grafico .rotulo-base { fill: var(--tinta-3); font-size: 11px; }
+.sim-grafico .cursor { stroke: var(--tinta-3); stroke-width: 1; }
+.sim-dica {
+  position: absolute; top: 0; pointer-events: none; transform: translate(-50%, -100%); padding: 6px 10px; border-radius: 10px;
+  background: var(--tinta); color: var(--superficie); font-size: 0.82rem; white-space: nowrap; font-variant-numeric: tabular-nums;
+  box-shadow: var(--sombra);
+}
+.sim-dica strong { font-weight: 750; }
+
+.sim-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; font-size: 0.85rem; color: var(--tinta-2); }
+.sim-legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.sim-legenda span { width: 12px; height: 12px; border-radius: 3px; }
+.sim-dica-linha { display: block; font-weight: 400; }
+
+/* E se a taxa mudar? */
+.sim-variacao {
+  display: grid; gap: 16px 32px; align-items: end; padding: 20px 22px; border-radius: 14px; border: 1px solid var(--linha);
+  background: var(--superficie);
+}
+@media (min-width: 760px) { .sim-variacao { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.sim-variacao .sim-rotulo strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sim-deslizar {
+  width: 100%; height: 28px; margin: 4px 0 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.sim-deslizar::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, var(--azulejo) 0 var(--p), var(--superficie-2) var(--p) 100%);
+}
+.sim-deslizar::-moz-range-track { height: 6px; border-radius: 999px; background: var(--superficie-2); }
+.sim-deslizar::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--azulejo); }
+.sim-deslizar::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--superficie);
+  border: 2px solid var(--azulejo); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.sim-deslizar::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--superficie); border: 2px solid var(--azulejo); }
+.sim-deslizar:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 4px; border-radius: 6px; }
+.sim-variacao-resultado { display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+.sim-variacao-resultado strong { font-size: 1.8rem; font-weight: 800; color: var(--marca); }
+.sim-mais { color: var(--agravamento); }
+.sim-menos { color: var(--melhoria); }
+
+.sim-aviso-forte { background: var(--l-agravamento); color: var(--tinta); border-radius: 14px; padding: 12px 16px; }
+.sim-etiqueta {
+  display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  background: var(--azulejo-fundo); color: var(--marca); white-space: nowrap;
+}
+.sim-propostas { display: grid; gap: 16px; }
+@media (min-width: 760px) { .sim-propostas { grid-template-columns: 1fr 1fr; } }
+.sim-proposta { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 14px; border: 1px solid var(--linha); background: var(--superficie); }
+.sim-proposta h3 { font-size: 1.05rem; font-weight: 800; color: var(--tinta); }
+.sim-tabela tfoot td { font-weight: 750; color: var(--tinta); border-top: 1px solid var(--linha); border-bottom: 0; }
+
+/* Salário: o resultado como recibo de vencimento */
+.sim-recibo { gap: 26px; }
+.sim-liquido { container-type: inline-size; }
+.sim-liquido-titulo { font-size: 0.95rem; font-weight: 650; color: var(--tinta-2); }
+.sim-liquido-valores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+.sim-liquido-valores > div { display: grid; gap: 2px; min-width: 0; }
+.sim-liquido-valores > div + div { padding-left: 22px; margin-left: 22px; border-left: 1px solid var(--linha); }
+.sim-liquido-valores dt { font-size: 0.85rem; color: var(--tinta-3); }
+.sim-liquido-valores dd {
+  margin: 0; font-size: clamp(1.5rem, 6.4cqi, 2.5rem); font-weight: 800; font-stretch: 108%; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--marca); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+@container (max-width: 400px) {
+  .sim-liquido-valores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sim-liquido-valores > div + div { padding: 10px 0 0; margin: 0; border-left: 0; border-top: 1px solid var(--linha); }
+  .sim-liquido-valores dd { font-size: 2rem; }
+}
+.sim-liquido-nota { margin-top: 10px; font-size: 0.88rem; line-height: 1.5; color: var(--tinta-2); }
+.sim-folha { width: 100%; border-collapse: collapse; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+.sim-folha caption { caption-side: top; text-align: left; padding-bottom: 6px; font-size: 0.85rem; font-weight: 700; color: var(--tinta); }
+.sim-folha th, .sim-folha td { padding: 7px 0; border-bottom: 1px solid var(--grelha); vertical-align: baseline; }
+.sim-folha th { text-align: left; font-weight: 400; color: var(--tinta-2); }
+.sim-folha td { text-align: right; white-space: nowrap; padding-left: 16px; color: var(--tinta); }
+.sim-folha thead th { padding-top: 0; font-size: 0.78rem; font-weight: 600; color: var(--tinta-3); text-align: right; border-bottom-color: var(--linha); }
+.sim-folha thead th:first-child { text-align: left; }
+.sim-folha thead th + th { padding-left: 16px; vertical-align: bottom; }
+.sim-folha-grupo th { padding: 14px 0 5px; font-size: 0.78rem; font-weight: 650; color: var(--tinta-3); border-bottom-color: var(--linha); }
+.sim-folha tbody:first-of-type .sim-folha-grupo th { padding-top: 2px; }
+.sim-folha-detalhe { display: block; font-size: 0.8rem; color: var(--tinta-3); }
+.sim-folha-subtotal th, .sim-folha-subtotal td { font-weight: 650; color: var(--tinta); border-bottom: 0; }
+.sim-folha-total th, .sim-folha-total td {
+  padding-top: 12px; font-size: 1.05rem; font-weight: 800; color: var(--tinta); border-top: 3px double var(--tinta-3); border-bottom: 0;
+}
+.sim-folha-aparte th, .sim-folha-aparte td { padding-top: 2px; font-size: 0.86rem; color: var(--tinta-3); border-bottom: 0; }
+
+/* Aumento e bruto a pedir: entrada e destaque lado a lado, a tabela por baixo */
+.sim-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 40px; padding: 20px 22px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); }
+@media (min-width: 760px) { .sim-bloco { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
+.sim-bloco-entrada { display: grid; gap: 14px; align-content: end; }
+.sim-bloco-destaque { display: grid; gap: 2px; align-content: end; color: var(--tinta-2); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.sim-bloco-destaque strong { font-size: clamp(1.7rem, 3.2vw, 2.2rem); font-weight: 800; font-stretch: 108%; line-height: 1.15; color: var(--marca); }
+.sim-bloco-destaque .sim-ir-simulador { justify-self: start; margin-top: 4px; }
+.sim-bloco-tabela { grid-column: 1 / -1; min-width: 0; overflow-x: auto; }
+@media (max-width: 560px) { .sim-bloco { padding: 16px; } .sim-bloco-tabela .sim-folha { font-size: 0.86rem; } }
+
+/* Para onde vai o dinheiro: azuis para quem trabalha, laranjas para o Estado */
+.pagina-sim { --din-conta: #2443b5; --din-cartao: #8fa6ea; --din-outros: #6f7a96; --din-irs: #9a3420; --din-ss: #e2553a; --din-ss-empresa: #f2a48e; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .pagina-sim { --din-conta: #8da2ff; --din-cartao: #44589f; --din-outros: #9aa3bd; --din-irs: #f4a183; --din-ss: #d9633f; --din-ss-empresa: #8a3a26; }
+}
+:root[data-theme="dark"] .pagina-sim { --din-conta: #8da2ff; --din-cartao: #44589f; --din-outros: #9aa3bd; --din-irs: #f4a183; --din-ss: #d9633f; --din-ss-empresa: #8a3a26; }
+.sim-destino { display: grid; gap: 20px; padding: 22px 24px; border-radius: 14px; border: 1px solid var(--linha); background: var(--superficie); }
+.sim-destino-totais { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sim-destino-totais > div { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.sim-destino-totais > div + div { padding-left: 22px; margin-left: 22px; border-left: 1px solid var(--linha); }
+.sim-destino-totais dt { font-size: 0.82rem; color: var(--tinta-2); }
+.sim-destino-totais dd { margin: 0; font-size: 1.55rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sim-destino-totais small { font-size: 0.8rem; color: var(--tinta-3); }
+.sim-destino-totais dt::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; background: var(--tinta-3); }
+.sim-destino-trab dt::before { background: var(--din-conta); }
+.sim-destino-estado dt::before { background: var(--din-ss); }
+.sim-destino-grupos { display: grid; gap: 2px; margin-bottom: 8px; font-size: 0.8rem; font-weight: 650; color: var(--tinta-2); transition: grid-template-columns 0.5s var(--curva); }
+.sim-destino-grupos span { min-width: 0; padding-bottom: 6px; border-bottom: 2px solid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-destino-grupos span:first-child { border-color: var(--din-conta); }
+.sim-destino-grupos span:last-child { border-color: var(--din-ss); text-align: right; }
+.sim-destino-barra { display: flex; gap: 2px; height: 44px; border-radius: 10px; overflow: hidden; }
+.sim-destino-barra span { display: grid; place-items: center; min-width: 2px; overflow: hidden; transition: width 0.5s var(--curva); }
+.sim-destino-barra em { font-style: normal; font-size: 0.82rem; font-weight: 700; color: var(--din-t-claro); font-variant-numeric: tabular-nums; }
+.sim-destino-barra [data-parte^="alim"] em, .sim-destino-barra [data-parte="ss-empresa"] em { color: var(--din-t-escuro); }
+.pagina-sim { --din-t-claro: #fff; --din-t-escuro: #18202b; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .pagina-sim { --din-t-claro: #10151c; --din-t-escuro: #fff; }
+}
+:root[data-theme="dark"] .pagina-sim { --din-t-claro: #10151c; --din-t-escuro: #fff; }
+.sim-destino-legenda { display: grid; }
+.sim-destino-legenda li {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 4.2em; align-items: center; gap: 10px; padding: 7px 0;
+  font-size: 0.92rem; border-bottom: 1px solid var(--grelha); font-variant-numeric: tabular-nums;
+}
+.sim-destino-legenda li:last-child { border-bottom: 0; }
+.sim-destino-cor { width: 14px; height: 14px; border-radius: 4px; }
+.sim-destino-nome { color: var(--tinta-2); }
+.sim-destino-valor { color: var(--tinta); font-weight: 650; }
+.sim-destino-pct { color: var(--tinta-3); text-align: right; }
+@media (max-width: 640px) {
+  .sim-destino { padding: 18px; }
+  .sim-destino-totais { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sim-destino-totais > div + div { padding: 12px 0 0; margin: 0; border-left: 0; border-top: 1px solid var(--linha); }
+}
+@media (prefers-reduced-motion: reduce) { .sim-destino-barra span, .sim-destino-grupos { transition: none; } }
+
+/* Outras situações do salário: uma lista com separadores, cada linha fechada por omissão */
+.sim-extras { display: grid; gap: 8px; }
+.sim-extras-lista { border: 1px solid var(--linha); border-radius: 10px; }
+.sim-extra + .sim-extra { border-top: 1px solid var(--linha); }
+.sim-extra-cabeca {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border: 0; border-radius: 0;
+  background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.sim-extra:first-child .sim-extra-cabeca { border-radius: 9px 9px 0 0; }
+.sim-extra:last-child:not([data-aberto]) .sim-extra-cabeca { border-radius: 0 0 9px 9px; }
+.sim-extra-cabeca:hover { background: color-mix(in srgb, var(--pedra) 60%, transparent); }
+.sim-extra-cabeca::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 2px 3px 0; border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3);
+  transform: rotate(45deg); transition: transform 0.2s var(--curva);
+}
+.sim-extra[data-aberto] > .sim-extra-cabeca::after { transform: rotate(-135deg); margin-bottom: -3px; }
+.sim-extra-cabeca:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azulejo) 45%, transparent); }
+.sim-extra-titulo { font-size: 0.92rem; font-weight: 600; color: var(--tinta); }
+.sim-extra-estado { margin-left: auto; font-size: 0.85rem; color: var(--tinta-3); text-align: right; }
+.sim-extra[data-ativo] .sim-extra-estado { color: var(--azulejo); font-weight: 650; }
+.sim-extra-corpo { display: grid; gap: 14px; padding: 4px 14px 16px; }
+.sim-extra-corpo[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .sim-extra-cabeca::after { transition: none; } }
+
+/* Tabelas */
+.sim-tabela-caixa { overflow-x: auto; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); }
+.sim-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.93rem; }
+.sim-tabela caption { text-align: left; padding: 14px 16px 4px; font-size: 0.85rem; color: var(--tinta-3); }
+.sim-tabela th, .sim-tabela td { padding: 9px 16px; text-align: right; border-bottom: 1px solid var(--grelha); white-space: nowrap; }
+.sim-tabela th:first-child, .sim-tabela td:first-child { text-align: left; }
+.sim-tabela thead th { font-size: 0.8rem; font-weight: 600; color: var(--tinta-3); }
+.sim-tabela tbody tr:last-child td { border-bottom: 0; }
+.sim-tabela tbody tr[data-no-periodo] td { background: color-mix(in srgb, var(--azulejo-fundo) 70%, transparent); }
+.sim-tabela td.sim-barra-celula { width: 42%; padding-left: 8px; }
+.sim-barra { position: relative; height: 10px; }
+.sim-barra::before { content: ""; position: absolute; top: -4px; bottom: -4px; left: var(--zero); width: 1px; background: var(--tinta-3); opacity: 0.5; }
+.sim-barra span {
+  position: absolute; top: 0; height: 10px; border-radius: 2px; background: var(--azulejo);
+  transition: left 0.5s var(--curva), width 0.5s var(--curva);
+}
+.sim-barra span[data-negativo] { background: var(--tinta-3); }
+.sim-tabela td.sim-ano { font-weight: 650; color: var(--tinta); }
+
+/* Escudos */
+.sim-notas { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-nota {
+  display: grid; gap: 2px; min-width: 96px; padding: 10px 12px; border-radius: 10px; text-align: left; cursor: pointer;
+  border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); font: inherit; font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s var(--curva), transform 0.3s var(--mola), background-color 0.2s var(--curva);
+}
+.sim-nota:hover { border-color: var(--azulejo); transform: translateY(-1px); }
+.sim-nota:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.sim-nota[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--superficie); }
+.sim-nota-valor { font-weight: 750; font-size: 0.98rem; }
+.sim-nota-nome { font-size: 0.76rem; opacity: 0.75; }
+
+.sim-notas-texto { display: grid; gap: 10px; max-width: 78ch; color: var(--tinta-2); font-size: 0.94rem; line-height: 1.6; }
+.sim-notas-texto ul { display: grid; gap: 8px; padding-left: 18px; list-style: disc; }
+.sim-notas-texto h3 { margin-top: 8px; font-size: 1rem; font-weight: 750; color: var(--tinta); }
+.sim-fonte { font-size: 0.86rem; color: var(--tinta-3); }
+
+/* IMI: estado do concelho escolhido */
+.sim-taxa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-variant-numeric: tabular-nums; }
+.sim-taxa strong { font-size: 1.15rem; color: var(--tinta); }
+.sim-ir-simulador {
+  margin-top: 8px; border: 0; background: none; padding: 0; color: var(--azulejo); font: inherit; font-size: 0.9rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 0.18em;
+}
+
+.sim-outros { display: flex; flex-wrap: wrap; gap: 10px; }
+.sim-outros a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--linha);
+  color: var(--tinta-2); text-decoration: none; background: var(--superficie); transition: border-color 0.2s var(--curva), color 0.2s var(--curva);
+}
+.sim-outros a:hover { border-color: var(--azulejo); color: var(--tinta); }
+.sim-outros .icone { color: var(--azulejo); }
+
+@media (max-width: 560px) {
+  .sim-campos, .sim-resultado { padding: 18px; }
+  .sim-numeros { grid-template-columns: minmax(0, 1fr); }
+  .sim-tabela th, .sim-tabela td { padding: 8px 10px; }
+  .sim-tabela td.sim-barra-celula { display: none; }
+  .sim-tabela th.sim-barra-celula { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-entrada, .sim-entrada-icone, .sim-trocar, .sim-nota, .sim-barra span { transition: none; }
+  .sim-valor[data-novo], .sim-combo-lista { animation: none; }
+}
+
+/* IUC */
+.iuc-categoria {
+  display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; vertical-align: 0.1em;
+  font-size: 0.75rem; font-weight: 700; color: var(--azulejo); background: color-mix(in srgb, var(--azulejo) 10%, transparent);
+}
+.iuc-detalhe { color: var(--tinta-3); font-size: 0.82rem; }
+.iuc-mes { display: grid; gap: 10px; }
+.iuc-meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; list-style: none; margin: 0; padding: 0; }
+.iuc-meses li {
+  text-align: center; font-size: 0.68rem; padding: 6px 0; border-radius: 6px; color: var(--tinta-3);
+  background: color-mix(in srgb, var(--linha) 45%, transparent);
+}
+.iuc-meses li[data-pago] { color: var(--superficie); background: var(--azulejo); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .iuc-meses li[data-pago] { animation: iuc-acende 0.5s var(--mola) both; }
+}
+@keyframes iuc-acende { from { transform: scale(0.8); opacity: 0.4; } }
+.iuc-grelha th[scope="row"] { white-space: nowrap; text-align: left; font-weight: 600; color: var(--tinta-2); }
+.iuc-grelha thead th { font-size: 0.8rem; }
+.iuc-grelha td {
+  text-align: right; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--azulejo) calc(var(--peso) * 22%), transparent);
+  transition: background-color 0.3s var(--curva);
+}
+.iuc-grelha td[data-atual] {
+  font-weight: 800; color: var(--tinta);
+  outline: 2px solid var(--azulejo); outline-offset: -2px; border-radius: 6px;
+}
+
+/* IRS */
+.irs-titular { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 16px 0 0; border: 0; border-top: 1px solid var(--linha); }
+.irs-titular legend { display: flex; align-items: center; gap: 2px; padding: 0; margin-bottom: 4px; font-size: 0.95rem; font-weight: 750; color: var(--tinta); }
+.sim-linha.irs-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+.irs-comparar { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie-2); }
+.irs-comparar p { display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; color: var(--tinta-2); }
+.irs-comparar strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.irs-comparar .irs-comparar-nota { color: var(--azulejo); font-weight: 650; }
+.irs-subtitulo { margin-top: 6px; font-size: 0.9rem; font-weight: 750; color: var(--tinta); }
+.sim-conta-linha.irs-forte span { color: var(--tinta); font-weight: 700; }
+.sim-tabela tr[data-atual] th, .sim-tabela tr[data-atual] td { background: var(--azulejo-fundo); color: var(--tinta); font-weight: 700; }
+@media (min-width: 880px) { .irs-resultado { position: sticky; top: calc(var(--cabecalho-real, var(--cabecalho)) + 20px); align-self: start; } }
+
+/* Onde fico eu: os decis do rendimento */
+.decis-agregado > .sim-campo { flex: 1 1 180px; }
+.decis-grafico { display: grid; gap: 0; margin: 4px 0 0; padding: 22px 22px 16px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); }
+.decis-blocos { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.decis-bloco {
+  display: grid; place-items: center; height: 40px; border-radius: 6px 6px 0 0;
+  background: var(--superficie-2); color: var(--tinta-2); font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  transition: background-color 0.35s var(--curva), color 0.35s var(--curva);
+}
+.decis-bloco[data-atual] { background: var(--azulejo); color: var(--superficie); }
+.decis-ligacoes { display: block; width: 100%; height: 96px; overflow: visible; }
+.decis-faixa { fill: color-mix(in srgb, var(--superficie-2) 70%, transparent); stroke: var(--superficie); stroke-width: 2px; transition: fill 0.35s var(--curva); }
+.decis-faixa[data-par] { fill: color-mix(in srgb, var(--superficie-2) 40%, transparent); }
+.decis-faixa[data-atual] { fill: color-mix(in srgb, var(--azulejo) 28%, transparent); }
+.decis-eixo { position: relative; height: 12px; border-top: 1.5px solid var(--tinta); }
+.decis-traco { position: absolute; top: -1px; width: 1.5px; height: 8px; background: var(--tinta); transform: translateX(-50%); }
+.decis-marca {
+  position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--azulejo);
+  box-shadow: 0 0 0 3px var(--superficie); transform: translateX(-50%); transition: left 0.6s var(--mola);
+}
+.decis-marca[data-alem] { border-radius: 3px; }
+.decis-rotulos, .decis-voce { position: relative; height: 40px; }
+.decis-rotulos > span, .decis-voce > span {
+  position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; text-align: center;
+  font-size: 0.82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; line-height: 1.25;
+}
+.decis-rotulos small { display: block; font-size: 0.72rem; color: var(--tinta-3); }
+.decis-rotulos > span[data-lado="inicio"], .decis-voce > span[data-lado="inicio"] { transform: none; text-align: left; }
+.decis-rotulos > span[data-lado="fim"], .decis-voce > span[data-lado="fim"] { transform: translateX(-100%); text-align: right; }
+.decis-voce { height: 30px; margin-top: 4px; }
+.decis-voce > span { color: var(--tinta); font-size: 0.88rem; transition: left 0.6s var(--mola); }
+.decis-voce strong { color: var(--azulejo); }
+.decis-legenda { margin-top: 10px; font-size: 0.8rem; color: var(--tinta-3); }
+.decis-tabela tbody th { text-align: left; font-weight: 650; color: var(--tinta); white-space: nowrap; padding: 9px 16px; border-bottom: 1px solid var(--grelha); }
+.decis-tabela tbody tr:last-child th { border-bottom: 0; }
+.decis-nota { font-weight: 400; color: var(--tinta-3); font-size: 0.82rem; }
+.decis-tabela tr.decis-atual th, .decis-tabela tr.decis-atual td { background: color-mix(in srgb, var(--azulejo) 12%, transparent); }
+.decis-tabela tr.decis-atual th { box-shadow: inset 3px 0 0 var(--azulejo); }
+@media (prefers-reduced-motion: reduce) {
+  .decis-marca, .decis-voce > span, .decis-bloco, .decis-faixa { transition: none; }
+}
+@media (max-width: 640px) {
+  .decis-grafico { padding: 16px 12px 12px; }
+  .decis-bloco { height: 32px; font-size: 0.7rem; border-radius: 4px 4px 0 0; }
+  .decis-blocos { gap: 2px; }
+  .decis-ligacoes { height: 72px; }
+  .decis-rotulos > span { font-size: 0.72rem; }
+  .decis-rotulos small { font-size: 0.66rem; }
+  .decis-tabela th, .decis-tabela td { white-space: normal; padding: 9px 10px; }
+  .decis-tabela td { min-width: 6.5em; }
+  .decis-nota { display: block; }
+  /* O limite do eixo fica sem rótulo: não cabe ao lado do 9.º decil */
+  .decis-rotulos > span[data-lado="fim"] { display: none; }
+}
+
+/* "Como se calcula": fechado por omissão, abre-se para ler o método */
+.sim-metodo { border-top: 1px solid var(--linha); padding-top: 4px; }
+.sim-metodo > summary { display: flex; align-items: center; gap: 10px; padding: 12px 0; cursor: pointer; list-style: none; }
+.sim-metodo > summary::-webkit-details-marker { display: none; }
+.sim-metodo > summary h2 { font-size: 1.35rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); }
+.sim-metodo > summary:hover h2 { color: var(--azulejo); }
+.sim-metodo > summary:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 6px; }
+.sim-metodo-seta { color: var(--tinta-3); transition: transform 0.25s var(--curva); flex: none; }
+.sim-metodo[open] .sim-metodo-seta { transform: rotate(180deg); }
+.sim-metodo[open] > .sim-notas-texto { animation: sim-metodo-abre 0.25s var(--curva); }
+@keyframes sim-metodo-abre { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .sim-metodo-seta { transition: none; } .sim-metodo[open] > .sim-notas-texto { animation: none; } }

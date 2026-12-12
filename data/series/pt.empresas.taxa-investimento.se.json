@@ -1,0 +1,286 @@
+{
+  "id": "pt.empresas.taxa-investimento.se",
+  "slug": null,
+  "nome": "Taxa de investimento das empresas (Suécia)",
+  "pergunta": null,
+  "tema": "empresas",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Suécia",
+  "rotulo_categoria": null,
+  "explicacao": "Investimento das empresas não financeiras em máquinas, edifícios, software e outros ativos fixos, por cada 100 € do valor acrescentado que criam.",
+  "como_ler": "Mede o esforço de investimento face à riqueza que as empresas geram: sobe quando investem uma parte maior do que produzem.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do valor acrescentado",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_ki/default/table?lang=pt",
+    "citacao": "Eurostat, Key indicators for sector accounts (nasa_10_ki), gross investment rate of non-financial corporations (Suécia)",
+    "codigo": {
+      "dataset": "nasa_10_ki",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC",
+        "sector": "S11",
+        "na_item": "IRG_S11"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasa_10_ki?lang=EN&geo=SE&unit=PC&sector=S11&na_item=IRG_S11&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-16T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1993",
+      "valor": 23.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 21.66,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 22.24,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 23.55,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 23.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 24.36,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 24.72,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 25.98,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 26.34,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 24.72,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 23.76,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 23.82,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 24.38,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 24.98,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 26.17,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 27.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 24.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 23.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 24.13,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 24.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 24.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 25.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 25.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 26.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 26.28,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 26.23,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 24.93,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 25.15,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 25.95,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 26.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 26.92,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 26.54,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 26.16,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "625277d9417e9e26"
+}

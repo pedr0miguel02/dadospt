@@ -1,0 +1,310 @@
+{
+  "id": "pt.europa.pib-per-capita-ppc.be",
+  "slug": null,
+  "nome": "PIB per capita (Bélgica)",
+  "pergunta": null,
+  "tema": "economia",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Bélgica",
+  "rotulo_categoria": null,
+  "explicacao": "Produto interno bruto per capita (por pessoa) em percentagem da média da UE. Os valores de cada ano estão a preços correntes, convertidos em paridades de poder de compra (PPC), uma unidade que corrige as diferenças de preços entre países.",
+  "como_ler": "A média da UE é igual a 100; abaixo desse valor, a produção por pessoa fica aquém da média europeia. Uma subida significa que Portugal cresceu mais do que a média da UE (convergência), e não que o PIB real aumentou: esse crescimento está na vista Crescimento real por habitante. O Eurostat destina este indicador sobretudo à comparação entre países e não à medição da evolução ao longo do tempo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da média da UE",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em % da média da UE",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 100.0,
+    "rotulo": "Média da UE = 100"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=pt",
+    "citacao": "Eurostat, GDP per capita in PPS, EU27 (2020) = 100 (nama_10_pc) (Bélgica)",
+    "codigo": {
+      "dataset": "nama_10_pc",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_EU27_2020_HAB_MPPS_CP",
+        "na_item": "B1GQ"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?lang=EN&geo=BE&unit=PC_EU27_2020_HAB_MPPS_CP&na_item=B1GQ&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-10-22T12:02:54Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-06-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 126.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 123.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 124.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 121.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 122.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 125.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 123.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 124.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 124.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 123.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 122.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 120.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 117.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 115.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 118.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2010",
+      "valor": 120.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 118.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 120.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 120.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 120.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 119.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 118.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 116.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 116.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 116.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 117.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2021",
+      "valor": 116.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 117.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 118.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 115.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 113.9,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2012",
+      "valor_anterior": 120.7,
+      "valor_novo": 120.8,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2016",
+      "valor_anterior": 117.9,
+      "valor_novo": 118.0,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 118.0,
+      "valor_novo": 118.2,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 116.1,
+      "valor_novo": 115.8,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 114.3,
+      "valor_novo": 113.9,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    }
+  ],
+  "assinatura_fonte": "de7a06e426ddf5c6"
+}

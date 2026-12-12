@@ -1,0 +1,240 @@
+{
+  "id": "pt.emprego.desemprego-nascidos-estrangeiro.lt",
+  "slug": null,
+  "nome": "Desemprego dos imigrantes (Lituânia)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Lituânia",
+  "rotulo_categoria": null,
+  "explicacao": "Taxa de desemprego das pessoas dos 15 aos 74 anos que nasceram fora do país onde vivem, segundo o Inquérito ao Emprego, tal como o Eurostat a publica para todos os países da UE. As linhas «Por país de nascimento» mostram, para Portugal, os nascidos em Portugal, noutro país da UE e fora da UE.",
+  "como_ler": "Conta como imigrante quem nasceu no estrangeiro, qualquer que seja a nacionalidade: inclui portugueses nascidos fora (por exemplo, nas antigas colónias ou filhos de emigrantes). Os valores dos grupos pequenos assentam numa amostra reduzida e oscilam de um ano para o outro.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população ativa",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_urgacob/default/table?lang=pt",
+    "citacao": "Eurostat, Unemployment rates by sex, age and country of birth (lfsa_urgacob), foreign country, 15 to 74 years, total (Lituânia)",
+    "codigo": {
+      "dataset": "lfsa_urgacob",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "SI",
+          "FI",
+          "SE"
+        ],
+        "age": "Y15-74",
+        "sex": "T",
+        "unit": "PC",
+        "c_birth": "FOR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_urgacob?lang=EN&geo=LT&age=Y15-74&sex=T&unit=PC&c_birth=FOR&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-11-24T01:55:22Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1998",
+      "valor": 21.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 21.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 19.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 16.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 17.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2003",
+      "valor": 16.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 14.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 13.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2009",
+      "valor": 14.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 18.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 14.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 10.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 8.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 7.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 5.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 9.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 7.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 10.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T01:55:22Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "955e98b331dc7cac"
+}

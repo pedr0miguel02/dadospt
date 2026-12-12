@@ -1,0 +1,392 @@
+/* Meteorologia */
+.mt-janelas { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+.mt-janelas button { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.88rem; cursor: pointer; }
+.mt-janelas button[aria-pressed="true"] { background: var(--tinta); color: var(--pedra); border-color: var(--tinta); font-weight: 650; }
+.mt-janelas button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.mt-sem { color: var(--tinta-2); font-size: 0.92rem; margin: 14px 0 0; }
+
+/* Linha dos dias da chuva */
+.mt-dias { margin: 4px 0 22px; padding: 16px 18px 10px; background: var(--superficie); border-radius: 16px; }
+.mt-dias-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 10px; font-size: 0.86rem; font-weight: 650; color: var(--tinta-2); }
+.mt-dias-titulo span { font-weight: 400; }
+.mt-dias-titulo b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.mt-dias-barras { display: flex; align-items: stretch; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.mt-dias-barras li { flex: 1; min-width: 0; display: grid; grid-template-rows: 84px auto; gap: 4px; }
+.mt-dias-barras button { display: flex; align-items: flex-end; height: 100%; padding: 0; border: 0; border-radius: 4px 4px 0 0; background: transparent; cursor: pointer; }
+.mt-dias-barras button:hover { background: color-mix(in srgb, var(--azulejo) 8%, transparent); }
+.mt-dias-barras button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.mt-dias-barra { display: block; width: 100%; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--azulejo) 38%, var(--superficie-2)); transition: background 0.15s ease; }
+.mt-dias-barras button[aria-pressed="true"] .mt-dias-barra { background: var(--azulejo); }
+.mt-dias-rotulo { display: grid; justify-items: center; font-size: 0.68rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.mt-dias-rotulo small { font-size: 0.62rem; }
+@media (max-width: 640px) {
+  .mt-dias { padding: 12px 10px 8px; }
+  .mt-dias-barras { gap: 1px; }
+  .mt-dias-barras li { grid-template-rows: 64px auto; }
+  .mt-dias-barras li:nth-child(even):not(:last-child) .mt-dias-rotulo { visibility: hidden; }
+}
+
+/* Previsão */
+.pv { display: grid; gap: 18px; }
+.pv-corpo { display: grid; gap: 24px; }
+.pv-detalhe { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; line-height: 1.45; }
+.pv-listas { display: grid; gap: 8px; }
+.pv-regiao { margin: 10px 0 0; font-size: 0.82rem; font-weight: 700; color: var(--tinta-2); }
+.pv-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pv-cartao { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome nome" "icone temp" "extra extra"; align-items: center; gap: 4px 8px; padding: 12px 14px; border-radius: 14px; background: var(--superficie); }
+.pv-nome { grid-area: nome; font-size: 0.86rem; font-weight: 680; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-cartao .icone-tempo { grid-area: icone; }
+.pv-temp { grid-area: temp; display: grid; justify-items: end; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.pv-temp b { font-size: 1.15rem; font-weight: 780; }
+.pv-temp span { font-size: 0.85rem; color: var(--tinta-3); }
+.pv-extra { grid-area: extra; display: flex; justify-content: space-between; gap: 6px; font-size: 0.74rem; color: var(--tinta-2); }
+.pv-extra span { display: inline-flex; align-items: center; white-space: nowrap; }
+
+/* Índice ultravioleta */
+.uv { display: grid; gap: 18px; }
+.uv-detalhe { font-size: 0.9rem; line-height: 1.45; }
+
+/* Estado do mar */
+.mar { display: grid; gap: 16px; }
+.mar-tabela { display: grid; max-width: 900px; }
+.mar-linha { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(180px, 2fr) 80px 120px 80px; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linha); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.mar-cabeca { border-top: 0; font-size: 0.76rem; color: var(--tinta-3); }
+.mar-cabeca small { font-size: inherit; }
+.mar-separa { border-top: 2px solid var(--tinta-3); }
+.mar-nome { font-weight: 650; }
+.mar-onda { display: grid; grid-template-columns: minmax(60px, 1fr) auto; align-items: center; gap: 10px; }
+.mar-regua { position: relative; height: 8px; border-radius: 4px; background: var(--superficie-2); }
+.mar-regua span { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, #7fa9e6, #1f4fa8); }
+.mar-dir { display: inline-flex; align-items: center; color: var(--tinta-2); }
+
+/* Sismos */
+.sm { display: grid; gap: 14px; }
+.sm-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+.sm-numeros { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.sm-numeros div { display: grid; gap: 2px; }
+.sm-numeros dt { font-size: 0.76rem; color: var(--tinta-3); }
+.sm-numeros dd { margin: 0; font-size: 1.3rem; font-weight: 780; font-variant-numeric: tabular-nums; }
+.sm-numeros dd small { display: block; font-size: 0.74rem; font-weight: 500; color: var(--tinta-2); }
+.sm-quadro { min-height: 3em; padding: 10px 14px; border-radius: 12px; background: var(--superficie); font-size: 0.88rem; line-height: 1.45; }
+.sm-quadro p { margin: 0; }
+.sm-ajuda { color: var(--tinta-3); }
+.sm-grafico { touch-action: pan-y; }
+.sm-grafico svg { display: block; width: 100%; height: auto; cursor: crosshair; }
+.sm-grelha { stroke: var(--linha); stroke-width: 1; }
+.sm-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.sm-ponto { fill: color-mix(in srgb, #4b5a78 55%, transparent); stroke: none; transition: r 0.12s ease; }
+.sm-ponto.acores { fill: color-mix(in srgb, #2f8f83 60%, transparent); }
+.sm-ponto.sentido { stroke: #c9412b; stroke-width: 2.2; }
+.sm-ponto.ativo { fill: var(--tinta); stroke: var(--pedra); stroke-width: 2; }
+.sm-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 0.8rem; color: var(--tinta-2); }
+.sm-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.sm-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.sm-chave-cont { background: color-mix(in srgb, #4b5a78 55%, transparent); }
+.sm-chave-acores { background: color-mix(in srgb, #2f8f83 60%, transparent); }
+.sm-chave-sentido { box-shadow: inset 0 0 0 2px #c9412b; }
+.sm-sentidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.sm-sentidos li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--superficie); font-size: 0.86rem; }
+.sm-sentidos b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, #c9412b 14%, transparent); color: #b3381f; font-variant-numeric: tabular-nums; }
+.sm-sentidos small { display: block; font-size: 0.76rem; color: var(--tinta-2); }
+@media (max-width: 720px) {
+  .mar-linha { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome agua" "onda onda" "per dir"; row-gap: 6px; }
+  .mar-cabeca { display: none; }
+  .mar-linha > :nth-child(1) { grid-area: nome; }
+  .mar-linha > :nth-child(2) { grid-area: onda; }
+  .mar-linha > :nth-child(3) { grid-area: per; color: var(--tinta-2); }
+  .mar-linha > :nth-child(3)::before { content: "Período "; }
+  .mar-linha > :nth-child(5)::before { content: "Água "; color: var(--tinta-3); font-size: 0.8rem; }
+  .mar-linha > :nth-child(4) { grid-area: dir; justify-self: end; }
+  .mar-linha > :nth-child(5) { grid-area: agua; }
+}
+@media (prefers-reduced-motion: reduce) { .sm-ponto { transition: none; } }
+
+/* ===== Painel do tempo: o céu do local escolhido, com isóbaras ao fundo ===== */
+@property --ceu-1 { syntax: "<color>"; inherits: true; initial-value: #24538f; }
+@property --ceu-2 { syntax: "<color>"; inherits: true; initial-value: #7aa6d6; }
+@property --brilho { syntax: "<color>"; inherits: true; initial-value: rgba(255, 200, 150, 0.35); }
+.mt-painel-seccao { display: grid; gap: 10px; margin-bottom: 18px; }
+.mt-painel-nota { margin: 0; font-size: 0.8rem; color: var(--tinta-3); max-width: 80ch; }
+.pt {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr); gap: 26px;
+  padding: 26px; border-radius: 30px; color: #fff;
+  background:
+    radial-gradient(ellipse 70% 55% at 88% -8%, var(--brilho), transparent 70%),
+    linear-gradient(168deg, var(--ceu-1) 0%, var(--ceu-2) 100%);
+  box-shadow: 0 34px 70px -36px rgba(8, 18, 38, 0.6);
+  transition: --ceu-1 0.9s ease, --ceu-2 0.9s ease, --brilho 0.9s ease;
+}
+/* Isóbaras: anéis finos, como numa carta do tempo */
+.pt::before {
+  content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 18% 112%, rgba(255, 255, 255, 0.075) 0 1px, transparent 1.5px 46px),
+    repeating-radial-gradient(circle at 104% 30%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px 58px);
+}
+.pt-mapa { display: grid; align-content: start; gap: 6px; min-width: 0; container-type: inline-size; }
+.pt-mapa-caixa { overflow: hidden; }
+.pt-mapa-caixa > svg { display: block; width: 100%; height: auto; max-height: 640px; }
+/* Num contentor estreito, mostra-se só o continente (o recorte 286 8 348 624 do mapa), maior, e as ilhas vão para a lista */
+@container (max-width: 559px) {
+  .pt-mapa-caixa { aspect-ratio: 348 / 624; }
+  .pt-mapa-caixa > svg { width: 183.908%; max-width: none; max-height: none; margin: -2.299% 0 0 -82.184%; }
+  .pt-so-largo { display: none; }
+}
+@container (min-width: 560px) { .pt-ilhas { display: none; } }
+.pt-terra { fill: rgba(255, 255, 255, 0.13); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; stroke-linejoin: round; }
+.pt-caixa { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.2); stroke-width: 1; }
+.pt-caixa-nome { font-size: 12px; font-weight: 650; fill: rgba(255, 255, 255, 0.75); }
+.pt-cidade { cursor: pointer; }
+.pt-alvo { fill: transparent; transition: fill 0.2s ease; }
+.pt-cidade:hover .pt-alvo { fill: rgba(255, 255, 255, 0.1); }
+.pt-cidade.ativa .pt-alvo { fill: rgba(255, 255, 255, 0.2); stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.2; }
+.pt-ponto { fill: #fff; }
+.pt-temp, .pt-temp-min { paint-order: stroke; stroke: rgba(10, 20, 40, 0.28); stroke-width: 3px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.pt-temp { font-size: 15px; font-weight: 780; fill: #fff; }
+.pt-temp-min { font-size: 11.5px; font-weight: 600; fill: rgba(255, 255, 255, 0.72); }
+.pt-aviso { fill: none; stroke-width: 2.2; }
+.pt-aviso-amarelo { stroke: #f2c200; } .pt-aviso-laranja { stroke: #ee8326; } .pt-aviso-vermelho { stroke: #ff4d5e; }
+.pt .it-nuvem { fill: #ffffff; stroke: rgba(10, 20, 40, 0.18); }
+.pt .it-nuvem.escura { fill: #d5dbe4; }
+.pt-mapa-nota { margin: 0; min-height: 1.4em; font-size: 0.86rem; color: rgba(255, 255, 255, 0.85); }
+
+.pt-painel { display: grid; align-content: start; gap: 16px; min-width: 0; padding: 22px; border-radius: 24px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); }
+.pt-local select {
+  appearance: none; -webkit-appearance: none; width: 100%; padding: 2px 34px 2px 0; border: 0; background: transparent; color: #fff;
+  font: inherit; font-size: 1.75rem; font-weight: 780; letter-spacing: -0.01em; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 4px center; background-size: 20px;
+}
+.pt-local select:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.pt-local option, .pt-local optgroup { color: #10151b; background: #fff; font-size: 1rem; }
+.pt-agora { display: grid; gap: 6px; }
+.pt-quando { margin: 0; font-size: 0.86rem; color: rgba(255, 255, 255, 0.8); }
+.pt-grande { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 14px; }
+.pt-grande .icone-tempo { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.18)); }
+.pt-max { margin: 0; font-size: 4.6rem; font-weight: 260; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.pt-min { margin: 0; align-self: end; padding-bottom: 10px; font-size: 1rem; color: rgba(255, 255, 255, 0.78); font-variant-numeric: tabular-nums; }
+.pt-descricao { margin: 0; font-size: 1.08rem; font-weight: 620; }
+.pt-alertas { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.pt-alertas li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px 4px 8px; border-radius: 999px; background: rgba(10, 20, 40, 0.28); font-size: 0.82rem; font-weight: 650; }
+.pt-alertas li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--cor); }
+.pt-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.pt-dados li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); }
+.pt-dados li > span { grid-column: 1; font-size: 0.75rem; color: rgba(255, 255, 255, 0.75); }
+.pt-dados li > b { grid-column: 1; font-size: 1.12rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.pt-dados li > small { grid-column: 1 / -1; font-size: 0.74rem; color: rgba(255, 255, 255, 0.75); }
+.pt-dados li > svg, .pt-dados li > i { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.pt-chuva { position: relative; display: block; width: 14px; height: 30px; border-radius: 7px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.pt-chuva i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#9cc8ff, #4c8de6); border-radius: 7px; }
+.pt-bussola { width: 36px; height: 36px; overflow: visible; }
+.pt-bussola circle { fill: rgba(255, 255, 255, 0.08); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.2; }
+.pt-bussola text { font-size: 6.5px; font-weight: 700; fill: rgba(255, 255, 255, 0.8); }
+.pt-bussola path { fill: #fff; }
+.pt-uv { width: 46px; height: 28px; overflow: visible; }
+.pt-uv path { fill: none; stroke-width: 5; stroke-linecap: round; }
+.pt-uv-fundo { stroke: rgba(255, 255, 255, 0.2); }
+.pt-onda { width: 44px; height: 18px; overflow: visible; }
+.pt-onda path { fill: none; stroke: #bfe0ff; stroke-width: 2.4; stroke-linecap: round; }
+.pt-dias { display: grid; gap: 2px; margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 8px; }
+.pt-dias button {
+  display: grid; grid-template-columns: 62px 32px 38px 32px minmax(40px, 1fr) 32px; align-items: center; gap: 8px;
+  width: 100%; padding: 6px 10px; border: 0; border-radius: 12px; background: transparent; color: #fff; font: inherit; font-size: 0.92rem; cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.pt-dias button:hover { background: rgba(255, 255, 255, 0.08); }
+.pt-dias button.ativo { background: rgba(255, 255, 255, 0.18); }
+.pt-dias button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.pt-dia { text-align: left; font-weight: 650; }
+.pt-prob { font-size: 0.75rem; color: #b9dcff; font-variant-numeric: tabular-nums; }
+.pt-dia-min { text-align: right; color: rgba(255, 255, 255, 0.7); font-variant-numeric: tabular-nums; }
+.pt-dia-max { font-weight: 720; font-variant-numeric: tabular-nums; }
+.pt-barra { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); }
+.pt-barra i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+@media (max-width: 960px) {
+  .pt { grid-template-columns: minmax(0, 1fr); padding: 18px; border-radius: 24px; }
+}
+@media (max-width: 480px) {
+  .pt-max { font-size: 3.6rem; }
+  .pt-dias button { grid-template-columns: 50px 28px 32px 28px minmax(30px, 1fr) 28px; gap: 6px; padding: 6px 6px; font-size: 0.86rem; }
+  .pt-painel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pt { transition: none; } }
+
+/* ===== Avisos numa linha do tempo ===== */
+.la { display: grid; gap: 14px; }
+.la-resumo { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.95rem; }
+.la-contagem { display: inline-flex; align-items: center; gap: 8px; }
+.la-contagem i { width: 12px; height: 12px; border-radius: 3px; }
+.la-calmo { color: var(--tinta-2); }
+.la-grelha { display: grid; gap: 8px; }
+.la-eixo { position: relative; height: 20px; margin-left: 210px; font-size: 0.78rem; font-weight: 650; color: var(--tinta-2); }
+.la-eixo span { position: absolute; top: 0; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.la-filas { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.la-filas li { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 10px; }
+.la-area { font-size: 0.88rem; font-weight: 650; line-height: 1.2; }
+.la-pista { position: relative; height: 34px; border-radius: 10px; background: var(--superficie); }
+.la-divisao { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--linha); }
+.la-barra { position: absolute; top: 4px; bottom: 4px; min-width: 6px; display: flex; align-items: center; padding: 0 8px; border: 0; border-radius: 7px; color: #1d1708; font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; overflow: hidden; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.la-barra span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.la-barra.la-vermelho { color: #fff; }
+.la-barra:hover, .la-barra.ativa { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45); z-index: 2; }
+.la-barra:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.la-agora { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--tinta); z-index: 3; pointer-events: none; }
+.la-quadro { min-height: 3em; padding: 10px 14px; border-radius: 12px; background: var(--superficie); font-size: 0.88rem; line-height: 1.5; }
+.la-quadro p { margin: 0; }
+.la-texto { color: var(--tinta-2); }
+.la-ajuda { color: var(--tinta-3); }
+@media (max-width: 720px) {
+  .la-eixo { margin-left: 0; }
+  .la-filas li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-barra { transition: none; } }
+
+/* ===== Estado do mar: a costa de norte para sul, com a onda de cada ponto ===== */
+.mr { display: grid; gap: 16px; }
+.mr-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.mr-titulo { margin: 0 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--tinta-2); }
+.mr-costa { position: relative; display: grid; gap: 8px; margin: 0; padding: 0 0 0 20px; list-style: none; }
+.mr-costa::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: linear-gradient(var(--azulejo), color-mix(in srgb, var(--azulejo) 30%, transparent)); }
+.mr-costa li { position: relative; display: grid; gap: 2px; padding: 12px 14px 0; border-radius: 16px; background: var(--superficie); }
+.mr-costa li::before { content: ""; position: absolute; left: -19px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--pedra); box-shadow: inset 0 0 0 2.5px var(--azulejo); }
+.mr-cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.mr-nome { font-weight: 700; font-size: 0.95rem; }
+.mr-altura { font-size: 1.08rem; font-weight: 760; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mr-valores { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; font-size: 0.8rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.mr-dir { display: inline-flex; align-items: center; gap: 2px; }
+.mr-agua { display: inline-flex; align-items: center; gap: 6px; }
+.mr-agua::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cor); }
+.mr-onda { position: relative; height: 30px; margin: 6px -14px 0; border-radius: 0 0 16px 16px; overflow: hidden; }
+.mr-onda svg { position: absolute; left: 0; bottom: 0; will-change: transform; animation: mr-desliza 6s linear infinite; }
+.mr-onda .mr-onda-tras { animation-duration: 9s; animation-direction: reverse; }
+.mr-onda path { fill: color-mix(in srgb, var(--azulejo) 62%, #8cc2ff); }
+.mr-onda-tras path { fill: color-mix(in srgb, var(--azulejo) 25%, transparent); }
+.mr:not([data-visivel]) .mr-onda svg { animation-play-state: paused; }
+@keyframes mr-desliza { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(var(--comp) * -1), 0, 0); } }
+.mr-nota { margin: 0; font-size: 0.8rem; color: var(--tinta-3); }
+@media (max-width: 760px) { .mr-colunas { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .mr-onda svg { animation: none; } }
+
+/* ===== Índice ultravioleta: um mostrador por local ===== */
+.uvm { display: grid; gap: 14px; }
+.uvm-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.uvm-escala { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 0.76rem; color: var(--tinta-2); }
+.uvm-escala li { display: inline-flex; align-items: center; gap: 6px; }
+.uvm-escala i { width: 10px; height: 10px; border-radius: 3px; }
+.uvm-grupo { margin: 6px 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--tinta-2); }
+.uvm-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); column-gap: 28px; margin: 0; padding: 0; list-style: none; }
+.uvm-lista li { display: grid; grid-template-columns: 9.6em minmax(40px, 1fr) 2.2em; align-items: center; gap: 10px; min-height: 30px; border-bottom: 1px solid var(--linha); font-size: 0.86rem; }
+.uvm-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.uvm-pista { position: relative; height: 8px; border-radius: 4px; overflow: hidden; }
+.uvm-pista::before { content: ""; position: absolute; inset: 0; background: var(--escala-uv); opacity: 0.22; }
+.uvm-pista i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--escala-uv); background-repeat: no-repeat; }
+.uvm-valor { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ===== Perigo de incêndio: o resumo do dia no quadro do mapa ===== */
+.pi-resumo { display: grid; gap: 10px; }
+.pi-titulo { margin: 0; font-size: 0.9rem; font-weight: 650; }
+.pi-barra { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
+.pi-barra span { flex-basis: 0; min-width: 3px; }
+.pi-lista { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.pi-lista li { display: flex; align-items: center; gap: 8px; }
+.pi-lista i { width: 10px; height: 10px; border-radius: 3px; }
+.pi-lista b { font-variant-numeric: tabular-nums; }
+.pi-piores { margin: 0; font-size: 0.84rem; color: var(--tinta-2); line-height: 1.45; }
+
+.pt-ilha-ponto { fill: rgba(255, 255, 255, 0.75); }
+.pt-ilha-ponto.ativo { fill: #fff; stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; }
+.pt-ficha { cursor: pointer; }
+.pt-ficha-fundo { fill: rgba(255, 255, 255, 0.08); transition: fill 0.15s ease; }
+.pt-ficha:hover .pt-ficha-fundo { fill: rgba(255, 255, 255, 0.16); }
+.pt-ficha.ativa .pt-ficha-fundo { fill: rgba(255, 255, 255, 0.26); }
+.pt-ficha-aviso { fill: none; stroke-width: 1.6; }
+.pt-ficha-nome { font-size: 10.5px; font-weight: 650; fill: rgba(255, 255, 255, 0.85); }
+.pt-ficha-temp { font-size: 10.5px; font-weight: 760; fill: #fff; font-variant-numeric: tabular-nums; }
+.pt-ilhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.pt-ilhas button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 4px; width: 100%; padding: 6px 8px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.1); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.pt-ilhas button span { grid-column: 1 / -1; font-size: 0.72rem; line-height: 1.2; color: rgba(255, 255, 255, 0.85); }
+.pt-ilhas button b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.pt-ilhas button[data-aviso="amarelo"] { box-shadow: inset 0 0 0 1.5px #f2c200; }
+.pt-ilhas button[data-aviso="laranja"] { box-shadow: inset 0 0 0 1.5px #ee8326; }
+.pt-ilhas button[data-aviso="vermelho"] { box-shadow: inset 0 0 0 1.5px #ff4d5e; }
+.pt-ilhas button.ativa { background: rgba(255, 255, 255, 0.26); }
+
+/* ===== A Lua, ao jeito da app Tempo da Apple: a Lua iluminada, os valores do dia e a régua dos dias ===== */
+.lua { display: grid; gap: 14px; }
+.lua-cartao {
+  display: grid; gap: 6px; padding: 30px 30px 16px; border-radius: 28px; color: #f3f5f9;
+  background: radial-gradient(ellipse 55% 70% at 22% 38%, #1a2440 0%, transparent 70%), linear-gradient(180deg, #0a0f1d 0%, #10182b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.lua-corpo { display: grid; grid-template-columns: minmax(200px, 360px) minmax(0, 1fr); align-items: center; gap: 44px; padding-bottom: 14px; }
+.lua-disco { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1; justify-self: center; }
+.lua-disco::before {
+  content: ""; position: absolute; inset: -16%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(214, 226, 255, calc(var(--brilho, 0) * 0.2)) 30%, transparent 66%);
+}
+.lua-disco canvas { position: relative; display: block; width: 100%; height: 100%; }
+.lua-info { display: grid; align-content: center; min-width: 0; }
+.lua-quando { margin: 0; font-size: 0.92rem; color: #98a3b9; }
+.lua-fase { margin: 2px 0 0; font-size: 2.6rem; font-weight: 720; line-height: 1.05; letter-spacing: -0.025em; color: #fff; }
+.lua-dados { margin: 22px 0 0; padding: 0; }
+.lua-dados div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.lua-dados div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.lua-dados dt { color: #98a3b9; font-size: 0.95rem; }
+.lua-dados dd { margin: 0; font-size: 1.05rem; font-weight: 650; color: #fff; font-variant-numeric: tabular-nums; text-align: right; }
+.lua-onde { margin: 10px 0 0; font-size: 0.78rem; color: #7f8aa1; }
+
+.lua-regua-cabeca { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding-top: 4px; }
+.lua-regua-dia { margin: 0; font-size: 0.95rem; font-weight: 650; color: #fff; text-align: center; }
+.lua-botao {
+  justify-self: start; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.lua-botao svg { fill: currentColor; }
+.lua-botao:hover { background: rgba(255, 255, 255, 0.16); }
+.lua-botao:active { transform: scale(0.94); }
+.lua-hoje {
+  justify-self: end; padding: 6px 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff;
+  font: inherit; font-size: 0.82rem; font-weight: 650; cursor: pointer; transition: opacity 0.2s ease, transform 0.1s ease;
+}
+.lua-hoje:active { transform: scale(0.96); }
+.lua-hoje.escondido { opacity: 0; pointer-events: none; }
+.lua-botao:focus-visible, .lua-hoje:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.lua-regua {
+  --dia: 64px;
+  position: relative; height: 72px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+.lua-regua:active { cursor: grabbing; }
+.lua-regua:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); border-radius: 12px; }
+.lua-faixa {
+  position: absolute; left: 0; top: 0; bottom: 0; will-change: transform;
+  background: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px calc(var(--dia) / 4)) 0 24px / 100% 8px no-repeat;
+}
+.lua-marca { position: absolute; top: 0; width: var(--dia); display: grid; grid-template-rows: 16px 24px 17px 14px; justify-items: center; }
+.lua-marca-mes { font-size: 0.66rem; font-weight: 700; color: #98a3b9; }
+.lua-marca-traco { align-self: center; width: 2px; height: 18px; border-radius: 1px; background: rgba(255, 255, 255, 0.42); }
+.lua-marca-num { font-size: 0.86rem; font-weight: 600; color: #c9d1e0; font-variant-numeric: tabular-nums; }
+.lua-marca-sem { font-size: 0.66rem; color: #7f8aa1; }
+.lua-marca.ativa .lua-marca-num { color: #fff; font-weight: 780; }
+.lua-ponteiro {
+  position: absolute; left: 50%; top: 14px; width: 3px; height: 28px; margin-left: -1.5px; border-radius: 2px; pointer-events: none;
+  background: #fff; box-shadow: 0 0 0 3px rgba(10, 15, 29, 0.55);
+}
+
+.lua-proximas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lua-proximas li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; background: var(--superficie); }
+.lua-proximas span { display: grid; gap: 1px; font-size: 0.82rem; color: var(--tinta-2); }
+.lua-proximas b { font-size: 0.95rem; color: var(--tinta); }
+.lua-mini { display: block; flex: none; border-radius: 50%; background: #0d1322; }
+.lua-mini-escura { opacity: 0.14; }
+
+@media (max-width: 720px) {
+  .lua-cartao { padding: 24px 18px 14px; border-radius: 24px; }
+  .lua-corpo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .lua-disco { max-width: 230px; }
+  .lua-quando, .lua-fase { text-align: center; }
+  .lua-fase { font-size: 2.1rem; }
+  .lua-dados { margin-top: 16px; }
+}

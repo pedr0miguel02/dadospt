@@ -1,0 +1,218 @@
+{
+  "id": "pt.educacao.despesa-por-aluno-3ciclo",
+  "slug": null,
+  "nome": "Despesa pública por aluno (3.º ciclo)",
+  "pergunta": null,
+  "tema": "educacao",
+  "comparacoes": [
+    "pt.educacao.despesa-por-aluno-3ciclo.eu27_2020",
+    "pt.educacao.despesa-por-aluno-3ciclo.be",
+    "pt.educacao.despesa-por-aluno-3ciclo.bg",
+    "pt.educacao.despesa-por-aluno-3ciclo.cz",
+    "pt.educacao.despesa-por-aluno-3ciclo.dk",
+    "pt.educacao.despesa-por-aluno-3ciclo.de",
+    "pt.educacao.despesa-por-aluno-3ciclo.ee",
+    "pt.educacao.despesa-por-aluno-3ciclo.ie",
+    "pt.educacao.despesa-por-aluno-3ciclo.el",
+    "pt.educacao.despesa-por-aluno-3ciclo.es",
+    "pt.educacao.despesa-por-aluno-3ciclo.fr",
+    "pt.educacao.despesa-por-aluno-3ciclo.it",
+    "pt.educacao.despesa-por-aluno-3ciclo.cy",
+    "pt.educacao.despesa-por-aluno-3ciclo.lv",
+    "pt.educacao.despesa-por-aluno-3ciclo.lt",
+    "pt.educacao.despesa-por-aluno-3ciclo.lu",
+    "pt.educacao.despesa-por-aluno-3ciclo.hu",
+    "pt.educacao.despesa-por-aluno-3ciclo.mt",
+    "pt.educacao.despesa-por-aluno-3ciclo.nl",
+    "pt.educacao.despesa-por-aluno-3ciclo.at",
+    "pt.educacao.despesa-por-aluno-3ciclo.pl",
+    "pt.educacao.despesa-por-aluno-3ciclo.ro",
+    "pt.educacao.despesa-por-aluno-3ciclo.si",
+    "pt.educacao.despesa-por-aluno-3ciclo.sk",
+    "pt.educacao.despesa-por-aluno-3ciclo.fi",
+    "pt.educacao.despesa-por-aluno-3ciclo.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.educacao.despesa-por-aluno-3ciclo.eu27_2020",
+        "pt.educacao.despesa-por-aluno-3ciclo.be",
+        "pt.educacao.despesa-por-aluno-3ciclo.bg",
+        "pt.educacao.despesa-por-aluno-3ciclo.cz",
+        "pt.educacao.despesa-por-aluno-3ciclo.dk",
+        "pt.educacao.despesa-por-aluno-3ciclo.de",
+        "pt.educacao.despesa-por-aluno-3ciclo.ee",
+        "pt.educacao.despesa-por-aluno-3ciclo.ie",
+        "pt.educacao.despesa-por-aluno-3ciclo.el",
+        "pt.educacao.despesa-por-aluno-3ciclo.es",
+        "pt.educacao.despesa-por-aluno-3ciclo.fr",
+        "pt.educacao.despesa-por-aluno-3ciclo.it",
+        "pt.educacao.despesa-por-aluno-3ciclo.cy",
+        "pt.educacao.despesa-por-aluno-3ciclo.lv",
+        "pt.educacao.despesa-por-aluno-3ciclo.lt",
+        "pt.educacao.despesa-por-aluno-3ciclo.lu",
+        "pt.educacao.despesa-por-aluno-3ciclo.hu",
+        "pt.educacao.despesa-por-aluno-3ciclo.mt",
+        "pt.educacao.despesa-por-aluno-3ciclo.nl",
+        "pt.educacao.despesa-por-aluno-3ciclo.at",
+        "pt.educacao.despesa-por-aluno-3ciclo.pl",
+        "pt.educacao.despesa-por-aluno-3ciclo.ro",
+        "pt.educacao.despesa-por-aluno-3ciclo.si",
+        "pt.educacao.despesa-por-aluno-3ciclo.sk",
+        "pt.educacao.despesa-por-aluno-3ciclo.fi",
+        "pt.educacao.despesa-por-aluno-3ciclo.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "€ PPC por aluno",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_fine09/default/table?lang=pt",
+    "citacao": "Eurostat, Public expenditure on education per pupil/student based on FTE (educ_uoe_fine09), PPS, lower secondary",
+    "codigo": {
+      "dataset": "educ_uoe_fine09",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PPS",
+        "isced11": "ED2"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_fine09?lang=EN&geo=PT&unit=PPS&isced11=ED2&sinceTimePeriod=2023"
+  },
+  "datas": {
+    "ultimo_periodo": "2023",
+    "publicado_pela_fonte": "2026-11-25T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-09-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2012",
+      "valor": 5795.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 6731.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 6756.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 6591.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 6993.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7296.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 7302.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 7651.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 7336.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 7956.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 8660.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 9466.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "f47b459820bd9028"
+}

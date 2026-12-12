@@ -1,0 +1,80 @@
+{
+  "id": "pt.economia.intensidade-exportadora.v0014135",
+  "slug": null,
+  "nome": "Intensidade exportadora (indicador 0014135)",
+  "pergunta": null,
+  "tema": "economia",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0014135/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Intensidade exportadora (%), INE, Estatísticas do comércio internacional de bens (indicador 0014135)",
+    "codigo": {
+      "varcd": "0014135",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014135&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2025-12-31",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-01-10"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 29.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 32.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 28.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 27.26,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1e5e507d6861d577"
+}

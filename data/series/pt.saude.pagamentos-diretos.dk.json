@@ -1,0 +1,184 @@
+{
+  "id": "pt.saude.pagamentos-diretos.dk",
+  "slug": null,
+  "nome": "Pagamentos diretos das famílias (Dinamarca)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Dinamarca",
+  "rotulo_categoria": null,
+  "explicacao": "Parte da despesa corrente em saúde paga diretamente pelas famílias, sem intervenção do Estado ou de seguros: consultas e exames privados, medicamentos e taxas.",
+  "como_ler": "Um valor de 28 % significa que, de cada 100 € gastos em saúde no país, 28 € saem diretamente do orçamento das famílias. Os prémios de seguros de saúde não entram neste valor.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da despesa em saúde",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table?lang=pt",
+    "citacao": "Eurostat, Health care expenditure by financing scheme (hlth_sha11_hf), household out-of-pocket payment, percentual share of total current health expenditure (Dinamarca)",
+    "codigo": {
+      "dataset": "hlth_sha11_hf",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_CHE",
+        "icha11_hf": "HF3"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&geo=DK&unit=PC_CHE&icha11_hf=HF3&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-04T23:00:00+0100",
+    "recolhido_em": "2026-11-05T14:45:30Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-09-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2010",
+      "valor": 13.71,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-05T14:45:30Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 13.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-05T14:45:30Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 13.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-05T14:45:30Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 13.35,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-05T14:45:30Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 13.34,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-05T14:45:30Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 13.46,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-05T14:45:30Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 13.52,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 13.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 13.82,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 13.79,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 13.38,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 13.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 13.95,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 14.46,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 14.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 14.55,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "994922052eeeb084"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "pt.financas.camaras-receitas-habitante.v0013899",
+  "slug": null,
+  "nome": "Receitas das câmaras por habitante (indicador 0013899)",
+  "pergunta": null,
+  "tema": "financas-publicas",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por habitante",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0013899/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Receitas das operações não financeiras das câmaras municipais por habitante (€/ hab.), com dados da Direção-Geral das Autarquias Locais (indicador 0013899)",
+    "codigo": {
+      "varcd": "0013899",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0013899&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-21",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-12-01"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 894.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 959.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1016.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1099.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 1255.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e17e014497a113fe"
+}

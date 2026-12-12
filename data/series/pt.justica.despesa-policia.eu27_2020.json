@@ -1,0 +1,180 @@
+{
+  "id": "pt.justica.despesa-policia.eu27_2020",
+  "slug": null,
+  "nome": "Despesa pública com a polícia (União Europeia)",
+  "pergunta": null,
+  "tema": "justica-e-seguranca",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "União Europeia",
+  "rotulo_categoria": null,
+  "explicacao": "Parte da despesa das administrações públicas destinada à polícia, segundo a classificação internacional das funções do Estado (COFOG): forças de segurança e polícias de investigação, e a respetiva administração. Em percentagem da despesa pública total.",
+  "como_ler": "Mostra quantos euros vão para a polícia por cada 100 € que o Estado gasta. Pode subir por se gastar mais ou porque o resto da despesa desce. Não inclui os bombeiros, os tribunais nem as prisões, que estão noutras partes da função ordem e segurança públicas. No gráfico, pode comparar com outras despesas do Estado; em % do PIB, na vista seguinte.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da despesa pública",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em % da despesa pública",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=pt",
+    "citacao": "Eurostat, General government expenditure by function (COFOG) (gov_10a_exp), police services, total general government expenditure, percentage of total expenditure (União Europeia)",
+    "codigo": {
+      "dataset": "gov_10a_exp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sector": "S13",
+        "na_item": "TE",
+        "unit": "PC_TOT",
+        "cofog99": "GF0301"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=EN&geo=EU27_2020&sector=S13&na_item=TE&unit=PC_TOT&cofog99=GF0301&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-10-21T23:00:00+0200",
+    "recolhido_em": "2026-11-23T20:06:15Z",
+    "ultima_verificacao": "2026-12-09T06:17:28Z",
+    "ultima_tentativa": "2026-12-09T06:17:28Z",
+    "proxima_publicacao_esperada": "2027-02-24"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2010",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 2.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 1.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 1.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T20:06:15Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "3b05ce4b42dd0076"
+}

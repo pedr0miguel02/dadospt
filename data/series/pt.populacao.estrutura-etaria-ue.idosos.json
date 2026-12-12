@@ -1,0 +1,144 @@
+{
+  "id": "pt.populacao.estrutura-etaria-ue.idosos",
+  "slug": null,
+  "nome": "População por grupo etário (União Europeia) (Idosos (65 ou mais anos))",
+  "pergunta": null,
+  "tema": "populacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Idosos (65 ou mais anos)",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table?lang=pt",
+    "citacao": "Eurostat, Population structure indicators (demo_pjanind), proportion of population by broad age group (Idosos (65 ou mais anos))",
+    "codigo": {
+      "dataset": "demo_pjanind",
+      "filtros": {
+        "geo": "EU27_2020",
+        "indic_de": [
+          "PC_Y0_19",
+          "PC_Y20_64",
+          "PC_Y65_MAX"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?lang=EN&geo=EU27_2020&indic_de=PC_Y65_MAX&sinceTimePeriod=2019"
+  },
+  "datas": {
+    "ultimo_periodo": "2019",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:58:49Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2021-03-31"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2021-03-31; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2001",
+      "valor": 15.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2002",
+      "valor": 16.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 16.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 16.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 16.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 17.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 17.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2009",
+      "valor": 17.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 17.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2011",
+      "valor": 17.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2012",
+      "valor": 18.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2019",
+      "valor": 20.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:58:49Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "a012e01c3031d062"
+}

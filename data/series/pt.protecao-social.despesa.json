@@ -1,0 +1,237 @@
+{
+  "id": "pt.protecao-social.despesa",
+  "slug": "despesa-com-protecao-social",
+  "nome": "Despesa com proteção social",
+  "pergunta": "Quanto gasta o país em proteção social?",
+  "tema": "protecao-social",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Despesa da proteção social em percentagem do PIB, segundo as estatísticas da proteção social do INE (sistema europeu SEEPROS): pensões, apoios na doença, na invalidez, no desemprego, às famílias e na habitação, pagos pelo Estado, pela Segurança Social e por outros regimes.",
+  "como_ler": "Sobe quando há mais pessoas a receber apoios, mas também quando o PIB cai, como em 2020. A maior parte da despesa são pensões de velhice e sobrevivência.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0014562/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Despesas da proteção social, total, em percentagem do PIB (base 2021), Estatísticas da proteção social - SEEPROS (indicador 0014562)",
+    "codigo": {
+      "varcd": "0014562",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014562&lang=PT&Dim2=PT&Dim3=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-07-14",
+    "recolhido_em": "2026-11-25T01:46:30Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-07-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 21.52,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 20.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 20.16,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 20.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 21.55,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 21.64,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 22.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 22.85,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 23.02,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 24.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 24.48,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 24.35,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 23.68,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 24.02,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 26.48,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 26.46,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 26.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 27.11,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 28.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 27.62,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 26.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 25.85,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 25.43,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 24.79,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 24.77,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 28.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 27.64,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 25.53,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 24.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 24.93,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "dc7d1c8f62ddf51e"
+}

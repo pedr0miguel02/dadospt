@@ -1,0 +1,447 @@
+{
+  "id": "pt.energia.produtividade.cy",
+  "slug": null,
+  "nome": "Produtividade energética (Chipre)",
+  "pergunta": null,
+  "tema": "energia-e-ambiente",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Chipre",
+  "rotulo_categoria": null,
+  "explicacao": "PIB (a preços constantes) por cada quilograma equivalente de petróleo de energia disponível no país. Quando sobe, a economia produz mais com a mesma energia.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "€ por kg equivalente de petróleo",
+  "casas": 3,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ep/default/table?lang=pt",
+    "citacao": "Eurostat, Energy productivity (nrg_ind_ep), euro per kilogram of oil equivalent (chain-linked volumes) (Chipre)",
+    "codigo": {
+      "dataset": "nrg_ind_ep",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "EUR_KGOE"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ep?lang=EN&geo=CY&unit=EUR_KGOE&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-11T23:00:00+0100",
+    "recolhido_em": "2026-12-12T04:31:37Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2028-02-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 5.58,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 5.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 5.37,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 5.34,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 5.45,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 5.34,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 5.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 5.79,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 5.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 6.32,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 6.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 6.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 6.17,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 6.12,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 6.21,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 6.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 6.72,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 7.22,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 6.99,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 7.04,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 6.94,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 7.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 7.82,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 8.59,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 9.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 9.32,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 9.93,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 10.28,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 10.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T04:31:37Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "1995",
+      "valor_anterior": 5.578,
+      "valor_novo": 5.58,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1996",
+      "valor_anterior": 5.137,
+      "valor_novo": 5.14,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1997",
+      "valor_anterior": 5.366,
+      "valor_novo": 5.37,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1998",
+      "valor_anterior": 5.342,
+      "valor_novo": 5.34,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1999",
+      "valor_anterior": 5.447,
+      "valor_novo": 5.45,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2000",
+      "valor_anterior": 5.344,
+      "valor_novo": 5.34,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2001",
+      "valor_anterior": 5.503,
+      "valor_novo": 5.5,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2002",
+      "valor_anterior": 5.786,
+      "valor_novo": 5.79,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2003",
+      "valor_anterior": 5.513,
+      "valor_novo": 5.51,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2004",
+      "valor_anterior": 6.323,
+      "valor_novo": 6.32,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2005",
+      "valor_anterior": 6.004,
+      "valor_novo": 6.0,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2006",
+      "valor_anterior": 6.062,
+      "valor_novo": 6.06,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2007",
+      "valor_anterior": 6.166,
+      "valor_novo": 6.17,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2008",
+      "valor_anterior": 6.119,
+      "valor_novo": 6.12,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2009",
+      "valor_anterior": 6.211,
+      "valor_novo": 6.21,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2010",
+      "valor_anterior": 6.608,
+      "valor_novo": 6.61,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2011",
+      "valor_anterior": 6.715,
+      "valor_novo": 6.72,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2012",
+      "valor_anterior": 6.897,
+      "valor_novo": 6.9,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2013",
+      "valor_anterior": 7.222,
+      "valor_novo": 7.22,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2014",
+      "valor_anterior": 6.989,
+      "valor_novo": 6.99,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2015",
+      "valor_anterior": 7.044,
+      "valor_novo": 7.04,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2016",
+      "valor_anterior": 6.938,
+      "valor_novo": 6.94,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2017",
+      "valor_anterior": 7.138,
+      "valor_novo": 7.14,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2018",
+      "valor_anterior": 7.388,
+      "valor_novo": 7.39,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 8.588,
+      "valor_novo": 8.59,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 9.195,
+      "valor_novo": 9.19,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 9.269,
+      "valor_novo": 9.32,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 9.654,
+      "valor_novo": 9.93,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 9.745,
+      "valor_novo": 10.28,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    }
+  ],
+  "assinatura_fonte": "4dbe7b8d4652cda5"
+}

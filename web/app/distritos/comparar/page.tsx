@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+
+import { CompararTerritorios } from "@/components/CompararTerritorios";
+import { Pagina } from "@/components/Pagina";
+import { indicadoresParaComparar, territoriosParaComparar } from "@/lib/comparar";
+
+export const metadata: Metadata = {
+  title: "Comparar distritos",
+  description: "Dois distritos ou regiões autónomas lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
+  alternates: { canonical: "/distritos/comparar" },
+};
+
+export default async function PaginaCompararDistritos() {
+  return (
+    <Pagina>
+      <div className="pagina-territorio">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/distritos">Distritos</Link>
+        </nav>
+        <header className="tema-cabeca">
+          <h1>Comparar distritos</h1>
+          <p className="tema-resumo">
+            Dois distritos (ou regiões autónomas) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
+          </p>
+        </header>
+        <CompararTerritorios tipo="distrito" opcoes={await territoriosParaComparar("distrito")} indicadores={indicadoresParaComparar("distrito")} />
+      </div>
+    </Pagina>
+  );
+}

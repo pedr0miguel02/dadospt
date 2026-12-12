@@ -1,0 +1,162 @@
+{
+  "id": "pt.ambiente.reciclagem.fr",
+  "slug": null,
+  "nome": "Reciclagem dos resíduos urbanos (França)",
+  "pergunta": null,
+  "tema": "energia-e-ambiente",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "França",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem dos resíduos urbanos gerados que é reciclada, somando a reciclagem de materiais e a compostagem ou digestão dos resíduos orgânicos.",
+  "como_ler": "A meta europeia é preparar para reutilização e reciclar 60 % dos resíduos urbanos até 2030. Há quebras de série em 2002, 2007 e 2015, por isso as comparações entre esses períodos devem ser feitas com cautela.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% dos resíduos urbanos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 60.0,
+    "rotulo": "Meta da UE para 2030"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=pt",
+    "citacao": "Eurostat, Recycling rate of municipal waste (sdg_11_60), percentage (França)",
+    "codigo": {
+      "dataset": "sdg_11_60",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_60?lang=EN&geo=FR&unit=PC&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-10-15T11:00:00+0200",
+    "recolhido_em": "2026-10-20T11:48:33Z",
+    "ultima_verificacao": "2026-12-09T06:17:28Z",
+    "ultima_tentativa": "2026-12-09T06:17:28Z",
+    "proxima_publicacao_esperada": "2027-03-31"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 24.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 26.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 27.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 28.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 29.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 29.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 32.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 35.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 36.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 38.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 40.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 45.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-20T11:48:33Z",
+      "quebra": true
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "8f53ed6d7d71e353"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "pt.saude.anos-vida-saudavel.cz",
+  "slug": null,
+  "nome": "Anos de vida saudável (Chéquia)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Chéquia",
+  "rotulo_categoria": null,
+  "explicacao": "Anos que uma pessoa pode esperar viver, à nascença, sem limitações de saúde nas atividades do dia a dia. Combina a esperança de vida com as respostas ao Inquérito às Condições de Vida e Rendimento (EU-SILC) sobre limitações de saúde.",
+  "como_ler": "A diferença face à esperança de vida, de cerca de 82 anos, corresponde aos anos vividos com limitações: com 65 anos de vida saudável, seriam cerca de 17. O Eurostat assinala várias quebras de série; a de 2024, ano em que o valor sobe de forma acentuada, impede a comparação direta com os anos anteriores.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": true,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_hlye/default/table?lang=pt",
+    "citacao": "Eurostat, Healthy life years and life expectancy at birth, by sex (hlth_hlye), healthy life years at birth, total (Chéquia)",
+    "codigo": {
+      "dataset": "hlth_hlye",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "YR",
+        "sex": "T",
+        "hlth_hle": "HLY_Y0"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_hlye?lang=EN&geo=CZ&unit=YR&sex=T&hlth_hle=HLY_Y0&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-07-17T23:00:00+0200",
+    "recolhido_em": "2026-10-07T18:18:54Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-07-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2005",
+      "valor": 59.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 58.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 62.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2008",
+      "valor": 62.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 61.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 63.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 62.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 63.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 63.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 64.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 63.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 63.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 61.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 62.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 62.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 61.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 62.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 61.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 62.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 62.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "5fce4ae8cc820e22"
+}

@@ -1,0 +1,215 @@
+{
+  "id": "pt.rendimentos.trabalhadores-pobres.lt",
+  "slug": null,
+  "nome": "Trabalhadores em risco de pobreza (Lituânia)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Lituânia",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das pessoas com 18 ou mais anos que trabalham e vivem numa família com rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país).",
+  "como_ler": "Depende do salário, mas também do número de pessoas na família e de quantas trabalham. O ano é o do inquérito: os rendimentos referem-se ao ano anterior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das pessoas empregadas com 18 ou mais anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_iw01/default/table?lang=pt",
+    "citacao": "Eurostat, In-work at-risk-of-poverty rate (ilc_iw01), employed persons aged 18 and over (Lituânia)",
+    "codigo": {
+      "dataset": "ilc_iw01",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC",
+        "sex": "T",
+        "age": "Y_GE18",
+        "wstatus": "EMP"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_iw01?lang=EN&geo=LT&unit=PC&sex=T&age=Y_GE18&wstatus=EMP&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-08T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:02:34Z",
+    "ultima_verificacao": "2026-12-08T23:47:29Z",
+    "ultima_tentativa": "2026-12-08T23:47:29Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2005",
+      "valor": 10.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 10.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 8.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 9.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 10.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 12.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 9.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 8.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 9.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 8.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 8.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 8.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 7.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 8.3,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 8.4,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "5359d8e3e5c4fa4e"
+}

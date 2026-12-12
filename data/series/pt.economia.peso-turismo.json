@@ -1,0 +1,121 @@
+{
+  "id": "pt.economia.peso-turismo",
+  "slug": "peso-do-turismo-na-economia",
+  "nome": "Peso do turismo na economia",
+  "pergunta": "Quanto pesa o turismo na economia?",
+  "tema": "turismo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Valor acrescentado bruto gerado pelo turismo em percentagem do valor acrescentado bruto total da economia, segundo a Conta Satélite do Turismo do INE.",
+  "como_ler": "Mede a parte da produção do país que se deve ao consumo dos turistas, residentes e estrangeiros. Os anos mais recentes são estimativas.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do valor acrescentado bruto",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0014670/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, VAB gerado pelo turismo em proporção do VAB total (Base 2021 - %), INE, Conta satélite do turismo (indicadores 0009965 e 0014670), juntos numa só série",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.economia.peso-turismo.v0009965",
+        "pt.economia.peso-turismo.v0014670"
+      ],
+      "juncoes": {
+        "pt.economia.peso-turismo.v0014670": "quebra"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014670&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-08-08",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-01T09:21:56Z",
+    "ultima_tentativa": "2026-12-01T09:21:56Z",
+    "proxima_publicacao_esperada": "2027-08-18"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2016",
+      "valor": 6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 8.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 4.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 5.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 8.1,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 8.1,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "23d225534f9ec0c3"
+}

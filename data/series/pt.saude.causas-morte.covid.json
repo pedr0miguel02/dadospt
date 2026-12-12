@@ -1,0 +1,91 @@
+{
+  "id": "pt.saude.causas-morte.covid",
+  "slug": null,
+  "nome": "Principais causas de morte (Covid-19)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Covid-19",
+  "rotulo_categoria": null,
+  "explicacao": "Mortes por cada 100 mil habitantes pelas principais causas, em taxas padronizadas pela idade (como se a população tivesse sempre a mesma estrutura etária, para se poder comparar ao longo do tempo). A linha principal são as doenças do aparelho circulatório (coração e AVC); as outras causas aparecem como comparação.",
+  "como_ler": "As doenças do aparelho circulatório e os tumores malignos são as duas maiores causas de morte. Em 2020 e 2021 aparece também a covid-19.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table?lang=pt",
+    "citacao": "Eurostat, Causes of death - standardised death rate (hlth_cd_asdr2), per hundred thousand inhabitants (Covid-19)",
+    "codigo": {
+      "dataset": "hlth_cd_asdr2",
+      "filtros": {
+        "geo": "PT",
+        "unit": "RT",
+        "sex": "T",
+        "age": "TOTAL",
+        "icd10": [
+          "I",
+          "C",
+          "J",
+          "F01_F03",
+          "V01-Y89",
+          "U071"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?lang=EN&geo=PT&unit=RT&sex=T&age=TOTAL&icd10=U071&sinceTimePeriod=2023"
+  },
+  "datas": {
+    "ultimo_periodo": "2023",
+    "publicado_pela_fonte": "2026-06-08T23:00:00+0200",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2026-12-01"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2020",
+      "valor": 58.33,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 102.58,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 58.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 18.42,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "95633de87b189914"
+}

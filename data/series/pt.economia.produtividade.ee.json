@@ -1,0 +1,278 @@
+{
+  "id": "pt.economia.produtividade.ee",
+  "slug": null,
+  "nome": "Produtividade do trabalho (Estónia)",
+  "pergunta": null,
+  "tema": "economia",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Estónia",
+  "rotulo_categoria": null,
+  "explicacao": "Valor produzido por hora trabalhada em Portugal, em percentagem da média da União Europeia. O Eurostat calcula-o a preços correntes de cada ano e converte-o em paridades de poder de compra, que corrigem as diferenças de preços entre países.",
+  "como_ler": "A média da UE corresponde a 100: um valor de 70 indica que uma hora de trabalho em Portugal produz 30 % menos do que a média europeia. É uma medida relativa, feita para comparar países no mesmo ano: uma subida significa que Portugal se aproximou da média, e não necessariamente que a produtividade real aumentou.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da média da UE",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 100.0,
+    "rotulo": "Média da UE = 100"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_lp_ulc/default/table?lang=pt",
+    "citacao": "Eurostat, Labour productivity and unit labour costs, nominal labour productivity per hour worked, percentage of EU27 (from 2020) total based on PPS (nama_10_lp_ulc) (Estónia)",
+    "codigo": {
+      "dataset": "nama_10_lp_ulc",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "na_item": "NLPR_HW",
+        "unit": "PC_EU27_2020_MPPS_CP"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=EN&geo=EE&na_item=NLPR_HW&unit=PC_EU27_2020_MPPS_CP&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-12-07T12:35:18Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 38.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 39.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 42.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 44.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 47.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 50.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 52.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 56.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 56.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 60.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 62.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 62.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 64.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 64.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 66.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 64.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 65.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 66.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 70.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 72.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 73.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 77.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 76.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 72.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 72.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 73.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:25:24Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2018",
+      "valor_anterior": 70.7,
+      "valor_novo": 70.8,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 72.2,
+      "valor_novo": 72.3,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 72.6,
+      "valor_novo": 72.4,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 73.6,
+      "valor_novo": 73.5,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 73.5,
+      "valor_novo": 73.6,
+      "detetada_em": "2026-12-07T12:35:18Z"
+    }
+  ],
+  "assinatura_fonte": "20fad8072c9b7fd1"
+}

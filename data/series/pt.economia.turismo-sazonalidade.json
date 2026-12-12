@@ -1,0 +1,105 @@
+{
+  "id": "pt.economia.turismo-sazonalidade",
+  "slug": "sazonalidade-do-turismo",
+  "nome": "Sazonalidade do turismo",
+  "pergunta": "O turismo está muito concentrado no verão?",
+  "tema": "turismo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem das dormidas do ano no alojamento turístico que acontecem entre julho e setembro.",
+  "como_ler": "Se as dormidas fossem iguais todos os meses, este valor seria 25 %; quanto mais alto, mais concentrado no verão está o turismo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das dormidas do ano",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0011142/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Proporção de dormidas entre julho-setembro (%) nos estabelecimentos de alojamento turístico e Segmento (alojamento turístico), total, INE, Inquérito à permanência de hóspedes na hotelaria e outros alojamentos (indicador 0011142)",
+    "codigo": {
+      "varcd": "0011142",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011142&lang=PT&Dim2=PT&Dim3=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-07-09",
+    "recolhido_em": "2026-12-01T00:29:31Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2018",
+      "valor": 36.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 36.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 43.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 47.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 37.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 35.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 34.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 34.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "5f443f447cc67719"
+}

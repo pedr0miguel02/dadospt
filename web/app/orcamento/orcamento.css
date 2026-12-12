@@ -1,0 +1,63 @@
+/* Orçamento do Estado */
+.oe-anos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.oe-anos a, .oe-anos span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: 0.86rem; font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; color: var(--tinta-2); }
+.oe-anos span[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--pedra); }
+.oe-anos a:hover { border-color: var(--tinta-2); color: var(--tinta); }
+
+.oe-votacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 40px; margin: 8px 0 28px; border-top: 2px solid var(--tinta); }
+.oe-votacao { display: grid; gap: 8px; align-content: start; padding: 16px 0 18px; border-bottom: 1px solid var(--linha); }
+.oe-votacao-fase { font-size: 0.85rem; font-weight: 650; color: var(--tinta-2); }
+.oe-votacao-resultado { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 760; }
+.oe-sentidos { display: grid; gap: 6px; margin: 0; }
+.oe-sentidos > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: center; }
+.oe-sentidos dt { font-size: 0.84rem; }
+.oe-sentidos dd { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.oe-ppl { grid-column: 1 / -1; margin: 10px 0 0; }
+.oe-numeros { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+
+.oe-partidos { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.oe-partidos li { display: grid; grid-template-columns: 84px minmax(0, 260px) minmax(0, 1fr); align-items: center; gap: 8px 28px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.oe-apresentou, .oe-sentido { display: grid; gap: 5px; min-width: 0; }
+.oe-apresentou small, .oe-sentido small { font-size: 0.78rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.oe-apresentou b { color: var(--tinta); }
+.oe-aprov-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.oe-aprov-barra span { display: block; height: 100%; background: var(--voto-favor); border-radius: 3px; }
+.oe-sentido-barra { display: flex; gap: 2px; height: 14px; }
+.oe-sentido-barra span { display: block; min-width: 2px; background: var(--v); }
+.oe-sentido-barra span:first-child { border-radius: 3px 0 0 3px; }
+.oe-sentido-barra span:last-child { border-radius: 0 3px 3px 0; }
+.oe-sentido-barra span:only-child { border-radius: 3px; }
+
+.oe-temas { display: grid; gap: 0; list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--linha); }
+.oe-temas li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) 96px; align-items: center; gap: 6px 20px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+.oe-tema-nome { font-size: 0.88rem; line-height: 1.3; }
+.oe-tema-barra { display: block; height: 12px; }
+.oe-tema-barra > span { display: block; height: 100%; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.oe-tema-barra > span > span { display: block; height: 100%; background: var(--voto-favor); }
+.oe-tema-n { font-size: 0.82rem; text-align: right; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.oe-tema-n b { color: var(--tinta); }
+.oe-legenda-aprov { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--voto-favor); vertical-align: -1px; }
+
+.oe-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+.oe-filtros-conta { margin: 0 0 0 auto; font-size: 0.85rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.oe-lista { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.oe-lista li { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: start; gap: 6px 16px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
+.oe-lista-numero { font-size: 0.8rem; font-weight: 650; color: var(--tinta-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.oe-lista-texto { display: grid; gap: 2px; min-width: 0; }
+.oe-lista-texto a, .oe-lista-texto b { color: var(--tinta); font-weight: 600; font-size: 0.92rem; line-height: 1.35; text-decoration: none; }
+.oe-lista-texto a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.oe-lista-texto small { font-size: 0.76rem; color: var(--tinta-3); }
+.oe-lista-partidos { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.oe-mais { margin-top: 16px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 650; cursor: pointer; }
+.oe-mais:hover { border-color: var(--tinta-2); }
+
+@media (max-width: 640px) {
+  .oe-partidos li { grid-template-columns: 70px minmax(0, 1fr); }
+  .oe-sentido { grid-column: 2; }
+  .oe-temas li { grid-template-columns: minmax(0, 1fr) 84px; }
+  .oe-tema-barra { grid-column: 1 / -1; grid-row: 2; }
+  .oe-tema-n { grid-row: 1; grid-column: 2; }
+  .oe-lista li { grid-template-columns: minmax(0, 1fr); }
+  .oe-lista-partidos { justify-content: flex-start; }
+  .oe-sentidos > div { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,82 @@
+# Resumo semanal das séries que falham há 3 dias ou mais e que não deixam a recolha "falhada"
+# (comparações com outros países, vistas, distritos: a página continua a mostrar o último valor
+# bom). Em vez de uma execução vermelha a cada hora, fica tudo numa só issue do GitHub:
+#
+# - se houver falhas e não houver issue aberta, abre uma (o GitHub avisa por email);
+# - se já houver, junta um comentário com a lista atual (também avisa);
+# - se já não houver falhas, fecha a issue.
+#
+# Corre às segundas de manhã e quando se pedir à mão. Só lê data/estado.json; não muda o código
+# nem os dados.
+
+name: Resumo das falhas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 7 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  resumir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: data/estado.json
+          sparse-checkout-cone-mode: false
+
+      - name: Listar as falhas
+        id: lista
+        run: |
+          python3 - <<'FIM'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          agora = datetime.now(timezone.utc)
+          linhas = []
+          for s in json.load(open("data/estado.json", encoding="utf-8"))["series"]:
+              desde = (s.get("datas") or {}).get("falha_desde")
+              if not desde:
+                  continue
+              inicio = datetime.fromisoformat(desde.replace("Z", "+00:00"))
+              if agora - inicio < timedelta(days=3):
+                  continue
+              tipo = "série principal" if s.get("slug") else "secundária"
+              linhas.append(f"| `{s['id']}` | {s['nome']} | {tipo} | {s['fonte']} | {inicio:%Y-%m-%d} | {(s.get('mensagem_estado') or '').replace('|', '/')[:160]} |")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"total={len(linhas)}\n")
+          corpo = (
+              f"Séries que falham há 3 dias ou mais ({agora:%Y-%m-%d}): **{len(linhas)}**.\n\n"
+              "As páginas continuam a mostrar o último valor bom destas séries. As séries principais "
+              "também deixam a recolha de hora a hora \"falhada\".\n\n"
+              "| Série | Nome | Tipo | Fonte | Falha desde | Mensagem |\n|---|---|---|---|---|---|\n"
+              + "\n".join(linhas) + "\n"
+          )
+          open("resumo.md", "w", encoding="utf-8").write(corpo)
+          FIM
+          cat resumo.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir, atualizar ou fechar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TOTAL: ${{ steps.lista.outputs.total }}
+        run: |
+          TITULO="Séries com falhas na recolha"
+          numero=$(gh issue list --state open --search "\"$TITULO\" in:title" --json number,title --jq ".[] | select(.title == \"$TITULO\") | .number" | head -n1)
+          if [ "$TOTAL" != "0" ]; then
+            if [ -z "$numero" ]; then
+              gh issue create --title "$TITULO" --body-file resumo.md
+            else
+              gh issue comment "$numero" --body-file resumo.md
+            fi
+          elif [ -n "$numero" ]; then
+            gh issue close "$numero" --comment "Já não há séries a falhar há 3 dias ou mais."
+          else
+            echo "Sem falhas a assinalar."
+          fi

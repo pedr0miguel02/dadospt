@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+import { notFound } from "next/navigation";
+
+import "@/components/eleicoes/eleicoes.css";
+import { HistoricoCamara } from "@/components/eleicoes/HistoricoCamara";
+import { ContratosCamara } from "@/components/contratos/ContratosCamara";
+import { FinancasCamara } from "@/components/autarquias/FinancasCamara";
+import { FundosConcelho } from "@/components/fundos/FundosConcelho";
+import { MeteoConcelho } from "@/components/meteorologia/MeteoConcelho";
+import { IrParaTerritorio } from "@/components/IrParaTerritorio";
+import { Localizador } from "@/components/Localizador";
+import { Pagina } from "@/components/Pagina";
+import { PerfilTerritorio } from "@/components/PerfilTerritorio";
+import { brasao } from "@/lib/brasoes";
+import { concelhos, DISTRITOS, valoresDoConcelho } from "@/lib/territorio";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await concelhos()).map((c) => ({ slug: c.slug }));
+}
+
+type Params = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const c = (await concelhos()).find((x) => x.slug === slug);
+  if (!c) return {};
+  return {
+    title: `${c.nome} em números`,
+    description: `Indicadores oficiais do INE para o concelho de ${c.nome}: população, habitação, rendimentos, saúde, educação e mais, comparados com os outros concelhos e com o país.`,
+    alternates: { canonical: `/concelhos/${slug}` },
+    openGraph: { images: [{ url: `/partilha/concelhos/${c.codigo}.jpg`, width: 1200, height: 630, alt: `${c.nome}: brasão do município e localização no mapa de Portugal` }] },
+    twitter: { card: "summary_large_image", images: [`/partilha/concelhos/${c.codigo}.jpg`] },
+  };
+}
+
+function deDistrito(nome: string): string {
+  return nome.startsWith("Região") ? `da ${nome}` : `do distrito de ${nome}`;
+}
+
+export default async function PaginaConcelho({ params }: Params) {
+  const { slug } = await params;
+  const todos = await concelhos();
+  const c = todos.find((x) => x.slug === slug);
+  if (!c) notFound();
+  const distrito = DISTRITOS.find((d) => d.codigo === c.distrito)!;
+  const valores = valoresDoConcelho(c.codigo);
+  const { FORMAS_CONCELHOS } = await import("@/lib/mapaConcelhos");
+  const insular = c.distrito === "20" || c.distrito === "30";
+  const forma = insular ? undefined : FORMAS_CONCELHOS.find((f) => f.codigo === c.codigo)?.d;
+  const vizinhos = todos.filter((x) => x.distrito === c.distrito && x.codigo !== c.codigo);
+  const nomeDistrito = new Map(DISTRITOS.map((d) => [d.codigo, d.nome]));
+  const b = brasao(c.codigo);
+  return (
+    <Pagina>
+      <div className="pagina-territorio">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/concelhos">Concelhos</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/distritos/${distrito.slug}`}>{distrito.nome}</Link>
+        </nav>
+        <div className="perfil-abertura">
+          <header className="tema-cabeca">
+            <div className="concelho-titulo">
+              {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município de ${c.nome}`} />}
+              <h1>{c.nome}</h1>
+            </div>
+            <p className="tema-resumo">
+              Concelho {deDistrito(distrito.nome)}. {valores.length} indicadores do INE, cada um com o valor mais recente
+              publicado para o concelho, a posição entre os concelhos (1.º é o valor mais alto) e o valor do país.
+            </p>
+            <IrParaTerritorio
+              rotulo="Outro concelho"
+              tipo="concelho"
+              valor={c.slug}
+              opcoes={todos.map((x) => ({ valor: x.slug, rotulo: x.nome, grupo: nomeDistrito.get(x.distrito) ?? "" }))
+                .sort((a, b) => a.grupo.localeCompare(b.grupo, "pt") || a.rotulo.localeCompare(b.rotulo, "pt"))}
+            />
+            <p className="perfil-comparar"><Link href={`/concelhos/comparar?a=${c.slug}`}>Comparar {c.nome} com outro concelho</Link></p>
+          </header>
+          <Localizador distrito={c.distrito} concelho={forma} nome={c.nome} />
+        </div>
+        <PerfilTerritorio valores={valores} nomeTerritorio={c.nome} />
+        <HistoricoCamara codigo={c.codigo} nome={c.nome} />
+        <FinancasCamara codigo={c.codigo} nome={c.nome} />
+        <ContratosCamara concelho={c} />
+        <FundosConcelho codigo={c.codigo} />
+        <MeteoConcelho codigo={c.codigo} distrito={c.distrito} nomeDistrito={distrito.nome} />
+        {vizinhos.length > 0 && (
+          <section className="perfil-vizinhos" aria-labelledby="vizinhos">
+            <h2 id="vizinhos">Outros concelhos {deDistrito(distrito.nome)}</h2>
+            <ul>
+              {vizinhos.map((v) => <li key={v.codigo}><Link href={`/concelhos/${v.slug}`}>{v.nome}</Link></li>)}
+            </ul>
+          </section>
+        )}
+        <p className="ranking-nota">
+          Fonte: Instituto Nacional de Estatística (INE). A fonte de cada valor está na página do indicador.
+          {b && <> Brasão do município: Direção-Geral das Autarquias Locais, <a href={b.pagina} rel="noopener">Portal Autárquico</a>.</>}
+        </p>
+      </div>
+    </Pagina>
+  );
+}

@@ -1,0 +1,182 @@
+{
+  "id": "pt.protecao-social.layoff",
+  "slug": "trabalhadores-em-layoff",
+  "nome": "Trabalhadores em layoff",
+  "pergunta": "Quantos trabalhadores recebem apoio por layoff?",
+  "tema": "protecao-social",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de trabalhadores que receberam prestações da Segurança Social por redução temporária do horário ou suspensão do contrato de trabalho (layoff) no ano.",
+  "como_ler": "Sobe quando mais empresas atravessam dificuldades e recorrem a esta medida.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "trabalhadores",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0010113/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Beneficiárias/os das prestações de layoff da segurança social (N.º), com dados do Instituto de Informática da Segurança Social (indicador 0010113)",
+    "codigo": {
+      "varcd": "0010113",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010113&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-07-04",
+    "recolhido_em": "2026-12-01T00:29:31Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-07-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2005",
+      "valor": 573.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 664.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 891.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 1422.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 17128.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 5969.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 3548.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 8578.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 7381.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 4425.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 3865.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 3992.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 3104.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 3450.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 3946.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 895476.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 589488.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 92242.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 34085.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 35340.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 24458.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "098e125cbe214129"
+}

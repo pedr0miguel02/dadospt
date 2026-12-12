@@ -1,0 +1,117 @@
+/* Página de cada Estado-membro da UE */
+.pagina-pais { overflow-x: clip; --pp-terra-1: color-mix(in srgb, var(--azulejo) 82%, #fff); --pp-terra-2: var(--azulejo); display: grid; gap: 44px; padding-bottom: 32px; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-pais { overflow-x: clip; --pp-terra-1: var(--azulejo); --pp-terra-2: color-mix(in srgb, var(--azulejo) 70%, #000); } }
+:root[data-theme="dark"] .pagina-pais { overflow-x: clip; --pp-terra-1: var(--azulejo); --pp-terra-2: color-mix(in srgb, var(--azulejo) 70%, #000); }
+.pagina-pais .caminho { margin-bottom: -28px; }
+
+/* Abertura: bandeira, nome e placar à esquerda; o território e o lugar na Europa à direita */
+.pp-abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 32px 56px; min-height: 440px; }
+.pp-identidade { display: grid; justify-items: start; gap: 18px; }
+.pp-bandeira { display: block; height: 96px; width: auto; border-radius: 6px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 12%, transparent), 0 18px 36px -18px color-mix(in srgb, var(--tinta) 55%, transparent); }
+.pp-identidade h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.pp-resumo { margin: 0; max-width: 44ch; font-size: 1.08rem; line-height: 1.55; color: var(--tinta-2); }
+.pp-placar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; margin: 6px 0 0; max-width: 40ch; }
+.pp-placar b { font-size: 3.2rem; font-weight: 800; font-stretch: 80%; line-height: 1; color: var(--azulejo); font-variant-numeric: tabular-nums; }
+.pp-placar span { font-size: 0.92rem; line-height: 1.4; color: var(--tinta-2); }
+
+.pp-mapas { display: grid; justify-items: center; }
+.pp-territorio { margin: 0; width: 100%; display: grid; justify-items: center; }
+.pp-territorio > svg { display: block; width: 100%; max-width: 520px; max-height: 440px; height: auto; overflow: visible; }
+.pp-terra { stroke: color-mix(in srgb, var(--pedra) 70%, transparent); stroke-width: 0.8; stroke-linejoin: round; }
+.pp-sombra { fill: color-mix(in srgb, var(--tinta) 10%, transparent); }
+.pp-ilhas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; justify-content: center; margin-top: 10px; }
+.pp-ilhas figure { margin: 0; display: grid; align-content: start; gap: 4px; justify-items: center; padding: 8px 10px 6px; border: 1px solid var(--linha); border-radius: 12px; }
+.pp-ilhas svg { display: block; width: 180px; height: auto; max-height: 110px; }
+.pp-ilhas figcaption { font-size: 0.74rem; color: var(--tinta-3); }
+.pp-localizador { display: block; width: 220px; height: auto; padding: 8px; border-radius: 14px; background: var(--superficie); }
+.pp-loc-fora { fill: var(--europa-fora, var(--superficie-2)); }
+.pp-loc-ue { fill: color-mix(in srgb, var(--tinta-3) 40%, var(--superficie-2)); }
+.pp-loc-pais { fill: var(--azulejo); }
+
+/* Ficha */
+.pp-ficha dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-radius: 18px; overflow: hidden; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha); }
+.pp-ficha dl > div { display: grid; align-content: start; gap: 6px; margin: 0 -1px -1px 0; padding: 16px 18px 18px; border-right: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+.pp-ficha dt { font-size: 0.78rem; color: var(--tinta-3); }
+.pp-ficha dd { margin: 0; font-size: 1.08rem; font-weight: 680; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.pp-ficha dd small { display: block; margin-top: 4px; font-size: 0.8rem; font-weight: 450; line-height: 1.4; color: var(--tinta-2); }
+.pp-ficha-largo { grid-column: 1 / -1; }
+.pp-presidencias { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.pp-presidencias li { padding: 4px 10px; border-radius: 999px; background: var(--superficie-2); font-size: 0.82rem; font-weight: 600; }
+.pp-presidencias li.futura { background: none; box-shadow: inset 0 0 0 1px var(--linha); color: var(--tinta-2); }
+.pp-presidencias li small { display: inline; margin-left: 6px; font-size: 0.72rem; color: var(--tinta-3); }
+
+/* Destaques */
+.pp-destaques-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px 28px; }
+.pp-destaques-col { padding: 18px 20px; border-radius: 18px; background: var(--superficie); }
+.pp-destaques-col h3 { margin: 0 0 12px; font-size: 0.95rem; }
+.pp-destaques-col ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.pp-destaques-col li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linha); font-size: 0.9rem; }
+.pp-destaque-texto { display: grid; gap: 2px; min-width: 0; }
+.pp-destaque-texto a { color: var(--tinta); font-weight: 620; text-decoration: none; }
+.pp-destaque-texto a:hover { text-decoration: underline; }
+.pp-destaque-texto small { font-size: 0.8rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.pp-destaques-col li:first-child { border-top: 0; }
+.pp-destaques-col li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp-medalha { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pp-destaques-col.bom .pp-medalha { background: color-mix(in srgb, var(--melhoria) 15%, transparent); color: var(--melhoria); }
+.pp-destaques-col.mau .pp-medalha { background: color-mix(in srgb, var(--agravamento) 15%, transparent); color: var(--agravamento); }
+
+/* Posição em cada indicador */
+.pp-temas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.pp-temas .chip[aria-selected="true"] { background: var(--tinta); color: var(--pedra); border-color: var(--tinta); }
+.pp-temas-n { margin-left: 4px; font-size: 0.75rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.pp-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 6px; font-size: 0.8rem; color: var(--tinta-2); }
+.pp-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.pp-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.pp-chave-pais { background: var(--azulejo); border-radius: 2px !important; width: 14px !important; }
+.pp-chave-pt { box-shadow: inset 0 0 0 2.5px var(--s-pt); }
+.pp-chave-outros { background: color-mix(in srgb, var(--tinta-3) 55%, transparent); }
+.pp-chave-media { width: 2px !important; height: 14px !important; border-radius: 0 !important; background: var(--tinta); }
+.pp-linhas { display: grid; margin: 0; padding: 0; list-style: none; }
+.pp-linha { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(130px, 0.5fr) minmax(0, 1.6fr); align-items: center; gap: 8px 22px; padding: 12px 0; border-top: 1px solid var(--linha); }
+.pp-linha-nome { display: grid; gap: 2px; min-width: 0; }
+.pp-linha-nome a { font-weight: 640; font-size: 0.93rem; line-height: 1.3; color: var(--tinta); text-decoration: none; }
+.pp-linha-nome a:hover { text-decoration: underline; }
+.pp-linha-nome span { font-size: 0.76rem; color: var(--tinta-3); }
+.pp-linha-valor { display: grid; justify-items: end; gap: 3px; text-align: right; font-variant-numeric: tabular-nums; }
+.pp-linha-valor b { font-size: 0.98rem; }
+.pp-sem { font-size: 0.85rem; color: var(--tinta-3); }
+.pp-lugar { padding: 2px 8px; border-radius: 999px; background: var(--superficie-2); font-size: 0.76rem; font-weight: 650; }
+.pp-lugar.bom { background: color-mix(in srgb, var(--melhoria) 15%, transparent); color: var(--melhoria); }
+.pp-lugar.mau { background: color-mix(in srgb, var(--agravamento) 15%, transparent); color: var(--agravamento); }
+.pp-faixa { position: relative; height: 46px; touch-action: pan-y; cursor: crosshair; }
+.pp-eixo { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--linha); }
+.pp-media { position: absolute; top: 9px; bottom: 9px; width: 2px; margin-left: -1px; background: var(--tinta); }
+.pp-ponto, .pp-ponto-pt { position: absolute; top: 50%; width: 10px; height: 10px; translate: -50% -50%; border-radius: 50%; transition: transform 0.12s ease, background-color 0.12s ease; }
+.pp-ponto { background: color-mix(in srgb, var(--tinta-3) 48%, transparent); }
+.pp-ponto.sobre { background: var(--tinta); transform: scale(1.35); z-index: 2; }
+.pp-ponto-pt { width: 13px; height: 13px; background: var(--superficie); box-shadow: inset 0 0 0 3px var(--s-pt); z-index: 1; }
+.pp-ponto-pt.sobre { transform: scale(1.25); }
+.pp-bandeira-ponto { position: absolute; top: 50%; translate: -50% -50%; height: 15px; width: auto; border-radius: 2px; box-shadow: 0 0 0 1.5px var(--pedra), 0 2px 6px -1px color-mix(in srgb, var(--tinta) 45%, transparent); pointer-events: none; }
+.pp-media-rotulo, .pp-pt-rotulo { position: absolute; translate: -50% 0; font-size: 0.66rem; font-weight: 750; line-height: 1; pointer-events: none; }
+.pp-media-rotulo { top: -4px; color: var(--tinta-2); }
+.pp-pt-rotulo { bottom: -4px; color: var(--s-pt); }
+.pp-dica { position: absolute; bottom: calc(100% + 2px); translate: -50% 0; z-index: 3; padding: 5px 9px; border-radius: 8px; background: var(--tinta); color: var(--pedra); font-size: 0.78rem; white-space: nowrap; pointer-events: none; }
+.pp-dica.inicio { translate: -14px 0; }
+.pp-dica.fim { translate: calc(-100% + 14px) 0; }
+
+/* Outros Estados-membros */
+.pp-outros ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
+.pp-outros a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; color: var(--tinta); text-decoration: none; font-size: 0.92rem; transition: background-color 0.15s ease; }
+.pp-outros a:hover { background: var(--superficie); }
+.pp-outros img { flex: none; height: 22px; width: auto; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 12%, transparent); }
+
+@media (max-width: 860px) {
+  .pp-abertura { grid-template-columns: minmax(0, 1fr); }
+  .pp-mapas { min-height: 0; }
+  .pp-destaques-colunas { grid-template-columns: minmax(0, 1fr); }
+  .pp-linha { grid-template-columns: minmax(0, 1fr) auto; }
+  .pp-faixa { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) { .pp-ficha dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pp-abertura { min-height: 0; } }
+@media (max-width: 520px) {
+  .pp-bandeira { height: 64px; }
+  .pp-localizador { width: 180px; }
+  .pp-ficha dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .pp-ponto, .pp-ponto-pt { transition: none; } }

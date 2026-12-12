@@ -1,0 +1,274 @@
+{
+  "id": "pt.europa.pib-per-capita-pps.de",
+  "slug": null,
+  "nome": "PIB per capita em PPC (Alemanha)",
+  "pergunta": null,
+  "tema": "economia",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Alemanha",
+  "rotulo_categoria": null,
+  "explicacao": "Produto interno bruto por habitante, a preços correntes, em paridades de poder de compra (PPC), uma unidade que corrige as diferenças de preços entre países.",
+  "como_ler": "Euros em paridades de poder de compra (€ PPC): euros convertidos para que valham o mesmo em todos os países, eliminando as diferenças de preços. 30 000 € PPC compram em Portugal o mesmo que 30 000 € compram ao nível médio de preços da UE. Os valores são a preços correntes de cada ano, pelo que a evolução inclui a inflação; o crescimento sem esse efeito está na vista Crescimento real por habitante.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "€ PPC",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em € PPC",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=pt",
+    "citacao": "Eurostat, Main GDP aggregates per capita (nama_10_pc), gross domestic product at market prices, current prices, purchasing power standard (PPS, EU27 from 2020) per capita (Alemanha)",
+    "codigo": {
+      "dataset": "nama_10_pc",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "CP_PPS_EU27_2020_HAB",
+        "na_item": "B1GQ"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?lang=EN&geo=DE&unit=CP_PPS_EU27_2020_HAB&na_item=B1GQ&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-11-23T16:39:16Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-06-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 19878.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 20590.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 20755.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 21327.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 22346.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 23030.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 23980.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 24466.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 25185.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 26286.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 26837.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 28037.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 29604.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 30326.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 28855.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 30625.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 32333.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 32681.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 33201.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 34493.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 35148.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 36132.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 37613.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 38726.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 39216.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 38270.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 40874.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 43577.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 45519.2,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 47008.3,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 48621.8,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "729599aa09e7010d"
+}

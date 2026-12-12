@@ -1,0 +1,300 @@
+{
+  "id": "pt.populacao.estrangeiros",
+  "slug": "populacao-estrangeira",
+  "nome": "População estrangeira",
+  "pergunta": "Quantos estrangeiros vivem em Portugal?",
+  "tema": "populacao",
+  "comparacoes": [
+    "pt.populacao.estrangeiros.be",
+    "pt.populacao.estrangeiros.bg",
+    "pt.populacao.estrangeiros.cz",
+    "pt.populacao.estrangeiros.dk",
+    "pt.populacao.estrangeiros.de",
+    "pt.populacao.estrangeiros.ee",
+    "pt.populacao.estrangeiros.ie",
+    "pt.populacao.estrangeiros.el",
+    "pt.populacao.estrangeiros.es",
+    "pt.populacao.estrangeiros.fr",
+    "pt.populacao.estrangeiros.hr",
+    "pt.populacao.estrangeiros.it",
+    "pt.populacao.estrangeiros.cy",
+    "pt.populacao.estrangeiros.lv",
+    "pt.populacao.estrangeiros.lt",
+    "pt.populacao.estrangeiros.lu",
+    "pt.populacao.estrangeiros.hu",
+    "pt.populacao.estrangeiros.mt",
+    "pt.populacao.estrangeiros.nl",
+    "pt.populacao.estrangeiros.at",
+    "pt.populacao.estrangeiros.pl",
+    "pt.populacao.estrangeiros.ro",
+    "pt.populacao.estrangeiros.si",
+    "pt.populacao.estrangeiros.sk",
+    "pt.populacao.estrangeiros.fi",
+    "pt.populacao.estrangeiros.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.populacao.estrangeiros.be",
+        "pt.populacao.estrangeiros.bg",
+        "pt.populacao.estrangeiros.cz",
+        "pt.populacao.estrangeiros.dk",
+        "pt.populacao.estrangeiros.de",
+        "pt.populacao.estrangeiros.ee",
+        "pt.populacao.estrangeiros.ie",
+        "pt.populacao.estrangeiros.el",
+        "pt.populacao.estrangeiros.es",
+        "pt.populacao.estrangeiros.fr",
+        "pt.populacao.estrangeiros.hr",
+        "pt.populacao.estrangeiros.it",
+        "pt.populacao.estrangeiros.cy",
+        "pt.populacao.estrangeiros.lv",
+        "pt.populacao.estrangeiros.lt",
+        "pt.populacao.estrangeiros.lu",
+        "pt.populacao.estrangeiros.hu",
+        "pt.populacao.estrangeiros.mt",
+        "pt.populacao.estrangeiros.nl",
+        "pt.populacao.estrangeiros.at",
+        "pt.populacao.estrangeiros.pl",
+        "pt.populacao.estrangeiros.ro",
+        "pt.populacao.estrangeiros.si",
+        "pt.populacao.estrangeiros.sk",
+        "pt.populacao.estrangeiros.fi",
+        "pt.populacao.estrangeiros.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de residentes em Portugal sem nacionalidade portuguesa a 1 de janeiro de cada ano, em milhares, segundo o Eurostat.",
+  "como_ler": "Quem obtém a nacionalidade portuguesa deixa de contar como estrangeiro. A subida desde 2022 acompanha a regularização de muitos imigrantes que já viviam no país.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "mil pessoas",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table?lang=pt",
+    "citacao": "Eurostat, Population on 1 January by age group, sex and citizenship, foreign country and stateless (migr_pop1ctz); valores convertidos em milhares",
+    "codigo": {
+      "dataset": "migr_pop1ctz",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "citizen": "FOR_STLS",
+        "age": "TOTAL",
+        "sex": "T",
+        "unit": "NR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_pop1ctz?lang=EN&geo=PT&citizen=FOR_STLS&age=TOTAL&sex=T&unit=NR&sinceTimePeriod=2025",
+    "escala": 0.001
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-11-25T01:46:30Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-11-26"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1998",
+      "valor": 177.774,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 178.137,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 190.898,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 216.479,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 224.926,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 238.737,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 434.869,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 446.333,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 440.277,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 454.191,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 445.262,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 413.011,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 393.908,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 377.436,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 366.869,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 360.961,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 370.08,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 387.943,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 441.863,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 520.487,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 595.794,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 748.081,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2023",
+      "valor": 1074.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1350.141,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 1538.376,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "4e38cc7a89699b8b"
+}

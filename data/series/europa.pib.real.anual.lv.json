@@ -1,0 +1,275 @@
+{
+  "id": "europa.pib.real.anual.lv",
+  "slug": null,
+  "nome": "Crescimento real do PIB (anual) (Letónia)",
+  "pergunta": null,
+  "tema": "europa",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Letónia",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": "Na vista anual mostra-se a taxa de crescimento anual oficial: o PIB de um ano inteiro, em volume, comparado com o do ano anterior. Um valor positivo indica que a economia produziu mais do que no ano anterior; um valor negativo, que se contraiu.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "%",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": true,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=pt",
+    "citacao": "Eurostat, GDP and main components, chain linked volumes, percentage change on previous period, annual data (nama_10_gdp) (Letónia)",
+    "codigo": {
+      "dataset": "nama_10_gdp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "CLV_PCH_PRE",
+        "na_item": "B1GQ"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=LV&unit=CLV_PCH_PRE&na_item=B1GQ&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-09T23:00:00+0100",
+    "recolhido_em": "2026-10-23T20:30:18Z",
+    "ultima_verificacao": "2026-12-10T03:40:18Z",
+    "ultima_tentativa": "2026-12-10T03:40:18Z",
+    "proxima_publicacao_esperada": "2027-03-11"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1996",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 9.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 2.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 5.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 8.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 8.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 11.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 12.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 10.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": -3.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": -16.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": -3.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 3.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 3.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 2.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 3.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 4.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 0.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": -3.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": -1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 0.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2025",
+      "valor_anterior": 2.4,
+      "valor_novo": 2.2,
+      "detetada_em": "2026-10-23T20:30:18Z"
+    }
+  ],
+  "assinatura_fonte": "4398ba6f6844573b"
+}

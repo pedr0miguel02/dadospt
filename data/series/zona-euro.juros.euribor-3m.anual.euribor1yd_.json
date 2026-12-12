@@ -1,0 +1,216 @@
+{
+  "id": "zona-euro.juros.euribor-3m.anual.euribor1yd_",
+  "slug": null,
+  "nome": "Euribor (anual) (12 meses)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "12 meses",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": "Na vista anual mostra-se a média anual das cotações diárias da Euribor, publicada pelo BCE.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "%",
+  "casas": 3,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "BCE",
+    "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.A.U2.EUR.RT.MM.EURIBOR3MD_.HSTA",
+    "citacao": "Banco Central Europeu, Euribor, a média anual (séries FM.A.U2.EUR.RT.MM.EURIBOR3MD_.HSTA, EURIBOR6MD_.HSTA e EURIBOR1YD_.HSTA); Euribor® é marca registada do European Money Markets Institute (12 meses)",
+    "codigo": {
+      "fluxo": "FM",
+      "chave": "A.U2.EUR.RT.MM.EURIBOR3MD_+EURIBOR6MD_+EURIBOR1YD_.HSTA",
+      "inicio": "1999"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-03-09",
+    "recolhido_em": "2026-10-09T13:22:16Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-01-05"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1999",
+      "valor": 3.183277992277992,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 4.7890431,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 4.0861732,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 3.4925922,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 2.3339412,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 2.2746409,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 2.3328327,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 3.4359725,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 4.4500118,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 4.8259883,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 1.6103438,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 1.3532713,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 2.0078093,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 1.1142353,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 0.5359725,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 0.4750863,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 0.1676627,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": -0.0349494,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": -0.1451843,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": -0.1730235,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": -0.2172863,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": -0.305677,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": -0.490593,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1.0997432,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 3.8688471,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 3.2742656,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 2.2218,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T13:22:16Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "48c6bf4c96d4e53b"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "pt.rendimentos.gini-irs",
+  "slug": "desigualdade-do-rendimento-declarado",
+  "nome": "Desigualdade do rendimento declarado",
+  "pergunta": "Quão desigual é o rendimento declarado ao fisco?",
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Coeficiente de Gini do rendimento bruto declarado no IRS, já descontado o imposto liquidado, por agregado fiscal: seria 0 % se todos os agregados tivessem o mesmo rendimento e 100 % se um só tivesse tudo.",
+  "como_ler": "Mede a desigualdade entre declarações de IRS. É diferente da «Desigualdade de rendimentos» do site (Eurostat), que usa o rendimento disponível por adulto equivalente do inquérito às condições de vida: os valores das duas não são comparáveis.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "%",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0012744/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Coeficiente de Gini do rendimento bruto declarado deduzido do IRS liquidado por agregado fiscal (%), INE, Estatísticas do Rendimento ao nível local com base na informação produzida pelo Ministério das Finanças - Autoridade Tributária e Aduaneira., com dados da Autoridade Tributária e Aduaneira (indicadores 0009942 e 0012744), juntos numa só série",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.rendimentos.gini-irs.v0009942",
+        "pt.rendimentos.gini-irs.v0012744"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012744&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-07-24",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-01T09:21:56Z",
+    "ultima_tentativa": "2026-12-01T09:21:56Z",
+    "proxima_publicacao_esperada": "2027-08-03"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2015",
+      "valor": 43.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 42.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 42.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 41.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 41.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 41.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 41.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 40.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 40.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 41.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "f780e6381c26e9ac"
+}

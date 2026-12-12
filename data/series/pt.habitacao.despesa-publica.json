@@ -1,0 +1,357 @@
+{
+  "id": "pt.habitacao.despesa-publica",
+  "slug": "despesa-publica-com-habitacao-e-servicos-coletivos",
+  "nome": "Despesa pública com habitação e serviços coletivos",
+  "pergunta": "Quanto da despesa pública vai para a habitação e os serviços coletivos?",
+  "tema": "habitacao",
+  "comparacoes": [
+    "pt.habitacao.despesa-publica.eu27_2020",
+    "pt.habitacao.despesa-publica.ea21",
+    "pt.habitacao.despesa-publica.be",
+    "pt.habitacao.despesa-publica.bg",
+    "pt.habitacao.despesa-publica.cz",
+    "pt.habitacao.despesa-publica.dk",
+    "pt.habitacao.despesa-publica.de",
+    "pt.habitacao.despesa-publica.ee",
+    "pt.habitacao.despesa-publica.ie",
+    "pt.habitacao.despesa-publica.el",
+    "pt.habitacao.despesa-publica.es",
+    "pt.habitacao.despesa-publica.fr",
+    "pt.habitacao.despesa-publica.hr",
+    "pt.habitacao.despesa-publica.it",
+    "pt.habitacao.despesa-publica.cy",
+    "pt.habitacao.despesa-publica.lv",
+    "pt.habitacao.despesa-publica.lt",
+    "pt.habitacao.despesa-publica.lu",
+    "pt.habitacao.despesa-publica.hu",
+    "pt.habitacao.despesa-publica.mt",
+    "pt.habitacao.despesa-publica.nl",
+    "pt.habitacao.despesa-publica.at",
+    "pt.habitacao.despesa-publica.pl",
+    "pt.habitacao.despesa-publica.ro",
+    "pt.habitacao.despesa-publica.si",
+    "pt.habitacao.despesa-publica.sk",
+    "pt.habitacao.despesa-publica.fi",
+    "pt.habitacao.despesa-publica.se",
+    "pt.financas.despesa-por-funcao.velhice",
+    "pt.financas.despesa-por-funcao.saude",
+    "pt.financas.despesa-por-funcao.educacao",
+    "pt.financas.despesa-por-funcao.transportes",
+    "pt.financas.despesa-por-funcao.policia",
+    "pt.financas.despesa-por-funcao.defesa"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.habitacao.despesa-publica.eu27_2020",
+        "pt.habitacao.despesa-publica.ea21",
+        "pt.habitacao.despesa-publica.be",
+        "pt.habitacao.despesa-publica.bg",
+        "pt.habitacao.despesa-publica.cz",
+        "pt.habitacao.despesa-publica.dk",
+        "pt.habitacao.despesa-publica.de",
+        "pt.habitacao.despesa-publica.ee",
+        "pt.habitacao.despesa-publica.ie",
+        "pt.habitacao.despesa-publica.el",
+        "pt.habitacao.despesa-publica.es",
+        "pt.habitacao.despesa-publica.fr",
+        "pt.habitacao.despesa-publica.hr",
+        "pt.habitacao.despesa-publica.it",
+        "pt.habitacao.despesa-publica.cy",
+        "pt.habitacao.despesa-publica.lv",
+        "pt.habitacao.despesa-publica.lt",
+        "pt.habitacao.despesa-publica.lu",
+        "pt.habitacao.despesa-publica.hu",
+        "pt.habitacao.despesa-publica.mt",
+        "pt.habitacao.despesa-publica.nl",
+        "pt.habitacao.despesa-publica.at",
+        "pt.habitacao.despesa-publica.pl",
+        "pt.habitacao.despesa-publica.ro",
+        "pt.habitacao.despesa-publica.si",
+        "pt.habitacao.despesa-publica.sk",
+        "pt.habitacao.despesa-publica.fi",
+        "pt.habitacao.despesa-publica.se"
+      ],
+      "parte_do_total": false
+    },
+    {
+      "titulo": "Outras despesas do Estado",
+      "ids": [
+        "pt.financas.despesa-por-funcao.velhice",
+        "pt.financas.despesa-por-funcao.saude",
+        "pt.financas.despesa-por-funcao.educacao",
+        "pt.financas.despesa-por-funcao.transportes",
+        "pt.financas.despesa-por-funcao.policia",
+        "pt.financas.despesa-por-funcao.defesa"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": "Habitação e serviços coletivos",
+  "explicacao": "Parte da despesa das administrações públicas destinada à habitação e aos serviços coletivos, segundo a classificação internacional das funções do Estado (COFOG): habitação pública, desenvolvimento urbano e das comunidades, abastecimento de água e iluminação pública. Em percentagem da despesa pública total.",
+  "como_ler": "Mostra quantos euros vão para a habitação e os serviços coletivos por cada 100 € que o Estado gasta. Pode subir por se gastar mais ou porque o resto da despesa desce. Os subsídios de renda pagos às famílias contam na proteção social, e não aqui. No gráfico, pode comparar com outras despesas do Estado; em % do PIB, na vista seguinte.",
+  "como_ler_agregado": null,
+  "vistas": [
+    {
+      "serie": "pt.habitacao.despesa-publica-pib",
+      "rotulo": "Em % do PIB"
+    }
+  ],
+  "unidade": "% da despesa pública",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em % da despesa pública",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=pt",
+    "citacao": "Eurostat, General government expenditure by function (COFOG) (gov_10a_exp), housing and community amenities, total general government expenditure, percentage of total expenditure",
+    "codigo": {
+      "dataset": "gov_10a_exp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sector": "S13",
+        "na_item": "TE",
+        "unit": "PC_TOT",
+        "cofog99": "GF06"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=EN&geo=PT&sector=S13&na_item=TE&unit=PC_TOT&cofog99=GF06&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-10-21T23:00:00+0200",
+    "recolhido_em": "2026-11-23T19:56:34Z",
+    "ultima_verificacao": "2026-12-09T06:17:28Z",
+    "ultima_tentativa": "2026-12-09T06:17:28Z",
+    "proxima_publicacao_esperada": "2027-02-24"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 1.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 1.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 1.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 1.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 1.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 1.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 1.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1.4,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "8037dee3161c0731"
+}

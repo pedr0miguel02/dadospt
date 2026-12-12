@@ -1,0 +1,86 @@
+{
+  "id": "pt.energia.consumo-domestico-eletricidade.v0014163",
+  "slug": null,
+  "nome": "Consumo doméstico de eletricidade por habitante (indicador 0014163)",
+  "pergunta": null,
+  "tema": "energia-e-ambiente",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "kWh por habitante",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE / DGEG",
+    "url": "https://www.ine.pt/xurl/indx/0014163/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Consumo doméstico de energia elétrica por habitante (kWh/ hab.), com dados da Direção-Geral de Energia e Geologia (indicador 0014163)",
+    "codigo": {
+      "varcd": "0014163",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014163&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-07-11",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2020",
+      "valor": 1314.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 1340.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1287.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1317.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1310.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "32654fbf4e2aa546"
+}

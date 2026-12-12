@@ -1,0 +1,335 @@
+{
+  "id": "pt.financas.consumo-publico-pib",
+  "slug": "consumo-publico-em-percentagem-do-pib",
+  "nome": "Consumo público em % do PIB",
+  "pergunta": "Que parte do PIB é consumo do Estado?",
+  "tema": "financas-publicas",
+  "comparacoes": [
+    "pt.financas.consumo-publico-pib.eu27_2020",
+    "pt.financas.consumo-publico-pib.be",
+    "pt.financas.consumo-publico-pib.bg",
+    "pt.financas.consumo-publico-pib.cz",
+    "pt.financas.consumo-publico-pib.dk",
+    "pt.financas.consumo-publico-pib.de",
+    "pt.financas.consumo-publico-pib.ee",
+    "pt.financas.consumo-publico-pib.ie",
+    "pt.financas.consumo-publico-pib.el",
+    "pt.financas.consumo-publico-pib.es",
+    "pt.financas.consumo-publico-pib.fr",
+    "pt.financas.consumo-publico-pib.hr",
+    "pt.financas.consumo-publico-pib.it",
+    "pt.financas.consumo-publico-pib.cy",
+    "pt.financas.consumo-publico-pib.lv",
+    "pt.financas.consumo-publico-pib.lt",
+    "pt.financas.consumo-publico-pib.lu",
+    "pt.financas.consumo-publico-pib.hu",
+    "pt.financas.consumo-publico-pib.mt",
+    "pt.financas.consumo-publico-pib.nl",
+    "pt.financas.consumo-publico-pib.at",
+    "pt.financas.consumo-publico-pib.pl",
+    "pt.financas.consumo-publico-pib.ro",
+    "pt.financas.consumo-publico-pib.si",
+    "pt.financas.consumo-publico-pib.sk",
+    "pt.financas.consumo-publico-pib.fi",
+    "pt.financas.consumo-publico-pib.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.financas.consumo-publico-pib.eu27_2020",
+        "pt.financas.consumo-publico-pib.be",
+        "pt.financas.consumo-publico-pib.bg",
+        "pt.financas.consumo-publico-pib.cz",
+        "pt.financas.consumo-publico-pib.dk",
+        "pt.financas.consumo-publico-pib.de",
+        "pt.financas.consumo-publico-pib.ee",
+        "pt.financas.consumo-publico-pib.ie",
+        "pt.financas.consumo-publico-pib.el",
+        "pt.financas.consumo-publico-pib.es",
+        "pt.financas.consumo-publico-pib.fr",
+        "pt.financas.consumo-publico-pib.hr",
+        "pt.financas.consumo-publico-pib.it",
+        "pt.financas.consumo-publico-pib.cy",
+        "pt.financas.consumo-publico-pib.lv",
+        "pt.financas.consumo-publico-pib.lt",
+        "pt.financas.consumo-publico-pib.lu",
+        "pt.financas.consumo-publico-pib.hu",
+        "pt.financas.consumo-publico-pib.mt",
+        "pt.financas.consumo-publico-pib.nl",
+        "pt.financas.consumo-publico-pib.at",
+        "pt.financas.consumo-publico-pib.pl",
+        "pt.financas.consumo-publico-pib.ro",
+        "pt.financas.consumo-publico-pib.si",
+        "pt.financas.consumo-publico-pib.sk",
+        "pt.financas.consumo-publico-pib.fi",
+        "pt.financas.consumo-publico-pib.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Despesa de consumo final das administrações públicas em percentagem do PIB, a preços correntes, segundo as contas nacionais publicadas pelo Eurostat. Inclui sobretudo os salários dos funcionários públicos e os bens e serviços que o Estado compra para a saúde, a educação ou a defesa.",
+  "como_ler": "Não inclui o investimento público nem as pensões e outras prestações em dinheiro, que estão na despesa pública total.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=pt",
+    "citacao": "Eurostat, GDP and main components, final consumption expenditure of general government, percentage of GDP (nama_10_gdp)",
+    "codigo": {
+      "dataset": "nama_10_gdp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_GDP",
+        "na_item": "P3_S13"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=PT&unit=PC_GDP&na_item=P3_S13&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-09T23:00:00+0100",
+    "recolhido_em": "2026-11-25T01:46:30Z",
+    "ultima_verificacao": "2026-12-10T03:40:18Z",
+    "ultima_tentativa": "2026-12-10T03:40:18Z",
+    "proxima_publicacao_esperada": "2027-03-31"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 17.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 17.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 17.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 17.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 18.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 18.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 19.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 20.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 20.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 20.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 20.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 19.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 19.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 21.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 20.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 19.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 18.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 18.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 17.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 17.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 17.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 17.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 16.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 18.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 18.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 17.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 17.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "9390e93be0bf789c"
+}

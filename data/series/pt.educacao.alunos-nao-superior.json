@@ -1,0 +1,136 @@
+{
+  "id": "pt.educacao.alunos-nao-superior",
+  "slug": "alunos-do-ensino-nao-superior",
+  "nome": "Alunos do ensino não superior",
+  "pergunta": "Quantos alunos há do pré-escolar ao secundário?",
+  "tema": "educacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Alunos matriculados no pré-escolar, no ensino básico e no secundário, em escolas públicas e privadas, no início de cada ano letivo.",
+  "como_ler": "A descida acompanha a queda dos nascimentos. Inclui os adultos inscritos em cursos de educação e formação do ensino não superior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "alunos",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "letivo",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE / DGEEC",
+    "url": "https://www.ine.pt/xurl/indx/0012424/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Alunas/os matriculadas/os no ensino não superior (N.º), Nível de ensino e Natureza institucional, total, com dados da Direção-Geral de Estatísticas da Educação e Ciência (indicadores 0001003, 0009518 e 0012424), juntos numa só série",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.educacao.alunos-nao-superior.v0001003",
+        "pt.educacao.alunos-nao-superior.v0009518",
+        "pt.educacao.alunos-nao-superior.v0012424"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012424&lang=PT&Dim2=PT&Dim3=T&Dim4=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-01T11:11:35Z",
+    "ultima_verificacao": "2026-12-01T11:11:35Z",
+    "ultima_tentativa": "2026-12-01T11:11:35Z",
+    "proxima_publicacao_esperada": "2027-07-07"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2013",
+      "valor": 1768977.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 1719627.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 1712155.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 1671084.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 1658551.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 1633726.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 1618609.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 1600982.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 1575679.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1591865.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1610300.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1620555.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 1622084.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "c1d2601c9508f1d3"
+}

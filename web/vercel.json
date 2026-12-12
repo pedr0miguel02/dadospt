@@ -1,0 +1,186 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
+  "regions": [
+    "cdg1"
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "ignoreCommand": "node scripts/ignorar-publicacao.mjs",
+  "redirects": [
+    {
+      "source": "/temas/europa",
+      "destination": "/europa",
+      "permanent": true
+    },
+    {
+      "source": "/indicadores/salario-minimo-na-europa",
+      "destination": "/indicadores/salario-minimo",
+      "permanent": true
+    },
+    {
+      "source": "/indicadores/salario-anual-na-europa",
+      "destination": "/indicadores/salario-medio?vista=1",
+      "permanent": true
+    },
+    {
+      "source": "/indicadores/bolsa-de-lisboa",
+      "destination": "/temas/banca-e-credito",
+      "permanent": true
+    },
+    {
+      "source": "/indicadores/corrupcao",
+      "destination": "/indicadores/controlo-da-corrupcao",
+      "permanent": true
+    },
+    {
+      "source": "/eleicoes",
+      "destination": "/eleicoes/legislativas",
+      "permanent": false
+    },
+    {
+      "source": "/simuladores",
+      "destination": "/simuladores/salario-liquido",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/fonte/ine/:tipo(metadados|valores)",
+      "destination": "/api/ine?tipo=:tipo"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://ec.europa.eu https://bpstat.bportugal.pt; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(opengraph-image\\.png|twitter-image\\.png|apple-icon\\.png|favicon\\.ico|icon\\.svg)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/incorporar/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors *"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "ALLOWALL"
+        }
+      ]
+    },
+    {
+      "source": "/dados/(serie|mapa|distrito)/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/dados/ine/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/dados/fontes/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/dados/bportugal/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/dados/eurostat/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ]
+}

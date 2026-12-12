@@ -1,0 +1,359 @@
+{
+  "id": "pt.populacao.densidade",
+  "slug": "densidade-populacional",
+  "nome": "Densidade populacional",
+  "pergunta": "Quantas pessoas vivem por km²?",
+  "tema": "populacao",
+  "comparacoes": [
+    "pt.populacao.densidade.eu27_2020",
+    "pt.populacao.densidade.be",
+    "pt.populacao.densidade.bg",
+    "pt.populacao.densidade.cz",
+    "pt.populacao.densidade.dk",
+    "pt.populacao.densidade.de",
+    "pt.populacao.densidade.ee",
+    "pt.populacao.densidade.ie",
+    "pt.populacao.densidade.el",
+    "pt.populacao.densidade.es",
+    "pt.populacao.densidade.fr",
+    "pt.populacao.densidade.hr",
+    "pt.populacao.densidade.it",
+    "pt.populacao.densidade.cy",
+    "pt.populacao.densidade.lv",
+    "pt.populacao.densidade.lt",
+    "pt.populacao.densidade.lu",
+    "pt.populacao.densidade.hu",
+    "pt.populacao.densidade.mt",
+    "pt.populacao.densidade.nl",
+    "pt.populacao.densidade.at",
+    "pt.populacao.densidade.pl",
+    "pt.populacao.densidade.ro",
+    "pt.populacao.densidade.si",
+    "pt.populacao.densidade.sk",
+    "pt.populacao.densidade.fi",
+    "pt.populacao.densidade.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.populacao.densidade.eu27_2020",
+        "pt.populacao.densidade.be",
+        "pt.populacao.densidade.bg",
+        "pt.populacao.densidade.cz",
+        "pt.populacao.densidade.dk",
+        "pt.populacao.densidade.de",
+        "pt.populacao.densidade.ee",
+        "pt.populacao.densidade.ie",
+        "pt.populacao.densidade.el",
+        "pt.populacao.densidade.es",
+        "pt.populacao.densidade.fr",
+        "pt.populacao.densidade.hr",
+        "pt.populacao.densidade.it",
+        "pt.populacao.densidade.cy",
+        "pt.populacao.densidade.lv",
+        "pt.populacao.densidade.lt",
+        "pt.populacao.densidade.lu",
+        "pt.populacao.densidade.hu",
+        "pt.populacao.densidade.mt",
+        "pt.populacao.densidade.nl",
+        "pt.populacao.densidade.at",
+        "pt.populacao.densidade.pl",
+        "pt.populacao.densidade.ro",
+        "pt.populacao.densidade.si",
+        "pt.populacao.densidade.sk",
+        "pt.populacao.densidade.fi",
+        "pt.populacao.densidade.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de residentes por quilómetro quadrado de território.",
+  "como_ler": "É uma média do país inteiro: o litoral é muito mais denso do que o interior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "habitantes por km²",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_d3dens/default/table?lang=pt",
+    "citacao": "Eurostat, Population density (demo_r_d3dens), national level",
+    "codigo": {
+      "dataset": "demo_r_d3dens",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PER_KM2"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_d3dens?lang=EN&geo=PT&unit=PER_KM2&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-02-25T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-05-15"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1990",
+      "valor": 108.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 108.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 108.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 108.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 109.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 109.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 109.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 110.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 110.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 110.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 111.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 112.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 113.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 113.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 114.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 114.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 114.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 114.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 114.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 114.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 114.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 114.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 114.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 113.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 112.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 112.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 113.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2017",
+      "valor": 113.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 113.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 113.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 113.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 113.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 115.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 116.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 117.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "3be228b3e58423f1"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "pt.rendimentos.inseguranca-alimentar",
+  "slug": "inseguranca-alimentar",
+  "nome": "Insegurança alimentar",
+  "pergunta": "Quantas pessoas não conseguem comer o suficiente por falta de dinheiro?",
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem da população em insegurança alimentar moderada ou grave, isto é, que por falta de dinheiro ou de outros recursos teve de reduzir a quantidade ou a qualidade da comida. É um indicador dos Objetivos de Desenvolvimento Sustentável da ONU, calculado pelo INE com o Inquérito às Condições de Vida e Rendimento.",
+  "como_ler": "Na insegurança moderada, as pessoas comeram menos ou pior do que precisavam; na grave, chegaram a ficar sem comer.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0011826/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Taxa de prevalência da insegurança alimentar moderada ou grave (%) da população residente, INE, Inquérito às condições de vida e rendimento (indicador 0011826)",
+    "codigo": {
+      "varcd": "0011826",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011826&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-03-04",
+    "recolhido_em": "2026-12-01T00:29:31Z",
+    "ultima_verificacao": "2026-12-11T19:17:34Z",
+    "ultima_tentativa": "2026-12-11T19:17:34Z",
+    "proxima_publicacao_esperada": "2027-03-16"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2019",
+      "valor": 4.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 4.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 4.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 4.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 3.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "888a65ec0fcebaa4"
+}

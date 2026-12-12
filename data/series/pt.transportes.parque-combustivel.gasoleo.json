@@ -1,0 +1,153 @@
+{
+  "id": "pt.transportes.parque-combustivel.gasoleo",
+  "slug": null,
+  "nome": "Carros por tipo de combustível (Gasóleo)",
+  "pergunta": null,
+  "tema": "transportes",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Gasóleo",
+  "rotulo_categoria": null,
+  "explicacao": "Automóveis ligeiros de passageiros registados em Portugal, no total e por tipo de motorização. Mostra o parque que existe, e não só os carros novos vendidos em cada ano.",
+  "como_ler": "Os híbridos estão à parte da gasolina e do gasóleo. Os valores são o número de carros no fim de cada ano.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "automóveis",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carpda/default/table?lang=pt",
+    "citacao": "Eurostat, Passenger cars by type of motor energy (road_eqs_carpda) (Gasóleo)",
+    "codigo": {
+      "dataset": "road_eqs_carpda",
+      "filtros": {
+        "geo": "PT",
+        "unit": "NR",
+        "leg_form": "TOTAL",
+        "mot_nrg": [
+          "TOTAL",
+          "PET_X_HYB",
+          "DIE_X_HYB",
+          "ELC",
+          "ELC_PET_PI",
+          "ELC_PET_HYB",
+          "LPG"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_carpda?lang=EN&geo=PT&unit=NR&leg_form=TOTAL&mot_nrg=DIE_X_HYB&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-02T23:00:00+0100",
+    "recolhido_em": "2026-12-07T12:35:18Z",
+    "ultima_verificacao": "2026-12-07T12:35:18Z",
+    "ultima_tentativa": "2026-12-07T12:35:18Z",
+    "proxima_publicacao_esperada": "2028-02-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2013",
+      "valor": 2120334.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 2366121.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 2471985.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 2619720.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 2800640.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 2952260.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 3044926.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 3146222.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 3178751.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 3231829.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 3213105.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 3277095.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 3284347.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z",
+      "quebra": true
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2025",
+      "valor_anterior": 3305514.0,
+      "valor_novo": 3284347.0,
+      "detetada_em": "2026-12-07T12:35:18Z"
+    }
+  ],
+  "assinatura_fonte": "7768cafd1eda93ed"
+}

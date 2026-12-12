@@ -1,0 +1,892 @@
+{
+  "id": "pt.economia.balanca-corrente.hr",
+  "slug": null,
+  "nome": "Saldo da balança corrente (Croácia)",
+  "pergunta": null,
+  "tema": "comercio-externo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Croácia",
+  "rotulo_categoria": null,
+  "explicacao": "Diferença entre o que Portugal recebe do estrangeiro (pelas exportações de bens e serviços, incluindo o turismo, por rendimentos e por transferências, como as remessas de emigrantes) e o que paga ao estrangeiro pelos mesmos motivos, em percentagem do PIB do trimestre.",
+  "como_ler": "Um saldo positivo indica que o país recebeu do exterior mais do que pagou; um saldo negativo, que precisou de financiamento externo. O turismo eleva o saldo nos trimestres de verão.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 0.0,
+    "rotulo": "Equilíbrio"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "trimestral",
+  "ajustada_sazonalidade": false,
+  "comparacao": "ano_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/bop_gdp6_q/default/table?lang=pt",
+    "citacao": "Eurostat, Main Balance of Payments and International Investment Position items as share of GDP (BPM6) (bop_gdp6_q), current account, balance, rest of the world, quarterly, unadjusted (Croácia)",
+    "codigo": {
+      "dataset": "bop_gdp6_q",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "freq": "Q",
+        "unit": "PC_GDP",
+        "s_adj": "NSA",
+        "bop_item": "CA",
+        "stk_flow": "BAL",
+        "partner": "WRL_REST"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_gdp6_q?lang=EN&geo=HR&freq=Q&unit=PC_GDP&s_adj=NSA&bop_item=CA&stk_flow=BAL&partner=WRL_REST&sinceTimePeriod=2026-Q2"
+  },
+  "datas": {
+    "ultimo_periodo": "2026-Q2",
+    "publicado_pela_fonte": "2026-10-29T11:00:00+0100",
+    "recolhido_em": "2026-10-29T13:15:24Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-01-03"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000-Q1",
+      "valor": -6.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2000-Q2",
+      "valor": -6.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2000-Q3",
+      "valor": 14.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2000-Q4",
+      "valor": -11.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2001-Q1",
+      "valor": -10.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2001-Q2",
+      "valor": -13.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2001-Q3",
+      "valor": 19.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2001-Q4",
+      "valor": -8.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2002-Q1",
+      "valor": -14.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2002-Q2",
+      "valor": -12.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2002-Q3",
+      "valor": 11.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2002-Q4",
+      "valor": -14.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2003-Q1",
+      "valor": -14.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2003-Q2",
+      "valor": -17.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2003-Q3",
+      "valor": 10.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2003-Q4",
+      "valor": -18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2004-Q1",
+      "valor": -16.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2004-Q2",
+      "valor": -11.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2004-Q3",
+      "valor": 12.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2004-Q4",
+      "valor": -13.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2005-Q1",
+      "valor": -17.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2005-Q2",
+      "valor": -13.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2005-Q3",
+      "valor": 12.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2005-Q4",
+      "valor": -15.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2006-Q1",
+      "valor": -20.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2006-Q2",
+      "valor": -14.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2006-Q3",
+      "valor": 12.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2006-Q4",
+      "valor": -13.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2007-Q1",
+      "valor": -19.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2007-Q2",
+      "valor": -13.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2007-Q3",
+      "valor": 13.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2007-Q4",
+      "valor": -16.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2008-Q1",
+      "valor": -22.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2008-Q2",
+      "valor": -18.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2008-Q3",
+      "valor": 9.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2008-Q4",
+      "valor": -15.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009-Q1",
+      "valor": -17.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009-Q2",
+      "valor": -10.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009-Q3",
+      "valor": 11.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009-Q4",
+      "valor": -12.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010-Q1",
+      "valor": -13.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010-Q2",
+      "valor": -2.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010-Q3",
+      "valor": 12.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010-Q4",
+      "valor": -8.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011-Q1",
+      "valor": -15.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011-Q2",
+      "valor": -4.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011-Q3",
+      "valor": 16.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011-Q4",
+      "valor": -7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012-Q1",
+      "valor": -16.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012-Q2",
+      "valor": -6.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012-Q3",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012-Q4",
+      "valor": -6.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013-Q1",
+      "valor": -12.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013-Q2",
+      "valor": -4.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013-Q3",
+      "valor": 18.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013-Q4",
+      "valor": -5.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014-Q1",
+      "valor": -14.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014-Q2",
+      "valor": -5.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014-Q3",
+      "valor": 18.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014-Q4",
+      "valor": -0.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015-Q1",
+      "valor": -12.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015-Q2",
+      "valor": -3.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015-Q3",
+      "valor": 27.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015-Q4",
+      "valor": -5.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016-Q1",
+      "valor": -14.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016-Q2",
+      "valor": -1.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016-Q3",
+      "valor": 23.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016-Q4",
+      "valor": -3.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017-Q1",
+      "valor": -11.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017-Q2",
+      "valor": -0.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017-Q3",
+      "valor": 25.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017-Q4",
+      "valor": -3.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018-Q1",
+      "valor": -16.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018-Q2",
+      "valor": -1.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018-Q3",
+      "valor": 23.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018-Q4",
+      "valor": -8.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019-Q1",
+      "valor": -18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019-Q2",
+      "valor": -2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019-Q3",
+      "valor": 26.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019-Q4",
+      "valor": -3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020-Q1",
+      "valor": -12.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020-Q2",
+      "valor": -5.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020-Q3",
+      "valor": 12.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020-Q4",
+      "valor": -3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021-Q1",
+      "valor": -11.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021-Q2",
+      "valor": -7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021-Q3",
+      "valor": 22.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021-Q4",
+      "valor": -8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022-Q1",
+      "valor": -22.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022-Q2",
+      "valor": -7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022-Q3",
+      "valor": 18.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022-Q4",
+      "valor": -10.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023-Q1",
+      "valor": -17.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023-Q2",
+      "valor": -6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023-Q3",
+      "valor": 20.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023-Q4",
+      "valor": -6.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024-Q1",
+      "valor": -15.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024-Q2",
+      "valor": -7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024-Q3",
+      "valor": 17.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024-Q4",
+      "valor": -10.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025-Q1",
+      "valor": -17.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025-Q2",
+      "valor": -8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025-Q3",
+      "valor": 13.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025-Q4",
+      "valor": -9.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2026-Q1",
+      "valor": -16.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2026-Q2",
+      "valor": -7.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2014-Q1",
+      "valor_anterior": -14.0,
+      "valor_novo": -14.1,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2014-Q3",
+      "valor_anterior": 18.7,
+      "valor_novo": 18.8,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2015-Q1",
+      "valor_anterior": -12.6,
+      "valor_novo": -12.7,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2015-Q3",
+      "valor_anterior": 27.1,
+      "valor_novo": 27.2,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2015-Q4",
+      "valor_anterior": -5.7,
+      "valor_novo": -5.8,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2017-Q4",
+      "valor_anterior": -3.8,
+      "valor_novo": -3.7,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2018-Q3",
+      "valor_anterior": 23.5,
+      "valor_novo": 23.4,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2019-Q1",
+      "valor_anterior": -18.5,
+      "valor_novo": -18.4,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2019-Q3",
+      "valor_anterior": 26.3,
+      "valor_novo": 26.2,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2020-Q3",
+      "valor_anterior": 12.1,
+      "valor_novo": 12.0,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2021-Q3",
+      "valor_anterior": 22.8,
+      "valor_novo": 22.6,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2022-Q1",
+      "valor_anterior": -22.3,
+      "valor_novo": -22.2,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2022-Q3",
+      "valor_anterior": 18.4,
+      "valor_novo": 18.2,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2022-Q4",
+      "valor_anterior": -10.4,
+      "valor_novo": -10.3,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2023-Q1",
+      "valor_anterior": -17.5,
+      "valor_novo": -17.4,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2023-Q3",
+      "valor_anterior": 20.5,
+      "valor_novo": 20.3,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2023-Q4",
+      "valor_anterior": -6.3,
+      "valor_novo": -6.2,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2024-Q1",
+      "valor_anterior": -16.1,
+      "valor_novo": -15.8,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2024-Q2",
+      "valor_anterior": -7.8,
+      "valor_novo": -7.6,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2024-Q3",
+      "valor_anterior": 17.9,
+      "valor_novo": 17.8,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2024-Q4",
+      "valor_anterior": -10.3,
+      "valor_novo": -10.2,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2025-Q1",
+      "valor_anterior": -17.7,
+      "valor_novo": -17.3,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2025-Q2",
+      "valor_anterior": -8.2,
+      "valor_novo": -8.1,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2025-Q3",
+      "valor_anterior": 13.6,
+      "valor_novo": 13.5,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2025-Q4",
+      "valor_anterior": -9.9,
+      "valor_novo": -9.8,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2026-Q1",
+      "valor_anterior": -17.0,
+      "valor_novo": -16.8,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    },
+    {
+      "periodo": "2026-Q2",
+      "valor_anterior": -7.5,
+      "valor_novo": -7.4,
+      "detetada_em": "2026-10-29T13:15:24Z"
+    }
+  ],
+  "assinatura_fonte": "a203eb5cd2e8194a"
+}

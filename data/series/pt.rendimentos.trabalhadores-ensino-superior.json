@@ -1,0 +1,181 @@
+{
+  "id": "pt.rendimentos.trabalhadores-ensino-superior",
+  "slug": "trabalhadores-com-ensino-superior",
+  "nome": "Trabalhadores com ensino superior",
+  "pergunta": "Que parte dos trabalhadores das empresas tem um curso superior?",
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem dos trabalhadores por conta de outrem a tempo completo com remuneração completa que têm o ensino superior completo (Quadros de Pessoal).",
+  "como_ler": "Mostra o peso do trabalho qualificado nas empresas. Não abrange a administração pública. No mapa, cada concelho conta os trabalhadores dos estabelecimentos que lá ficam.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% dos trabalhadores",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0012660/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Proporção da população empregada por conta de outrem com ensino superior (%), com dados do Ministério do Trabalho, Solidariedade e Segurança Social (Quadros de Pessoal) (indicadores 0003840, 0009052 e 0012660), juntos numa só série",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.rendimentos.trabalhadores-ensino-superior.v0003840",
+        "pt.rendimentos.trabalhadores-ensino-superior.v0009052",
+        "pt.rendimentos.trabalhadores-ensino-superior.v0012660"
+      ],
+      "juncoes": {
+        "pt.rendimentos.trabalhadores-ensino-superior.v0009052": "contigua"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012660&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-03-27",
+    "recolhido_em": "2026-12-01T09:29:34Z",
+    "ultima_verificacao": "2026-12-01T09:29:34Z",
+    "ultima_tentativa": "2026-12-01T09:29:34Z",
+    "proxima_publicacao_esperada": "2027-04-05"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 10.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 11.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 12.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 13.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 14.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 15.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:29:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 17.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 18.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 19.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 20.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 20.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 21.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 22.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 23.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 24.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 25.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 25.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 25.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 26.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e2160db44e59821f"
+}

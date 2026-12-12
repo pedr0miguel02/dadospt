@@ -1,0 +1,1738 @@
+{
+ "nota": "Indicadores do Eurostat no site, com nome, tema e assunto em português (o Eurostat só publica em inglês, francês e alemão). \"tabela\": uma tabela principal do Eurostat; \"dataset\" e \"filtros\": uma consulta a uma base de dados (para as séries mensais e trimestrais, que nas tabelas principais só têm 12 períodos). \"omissao\": a escolha com que a página abre; \"sem\": categorias que não se mostram. \"grupo\": indicadores que aparecem nas listas como um só (o primeiro de \"membros\"), com uma escolha na página. As cópias estão em data/eurostat/<código>.json (python -m pipeline eurostat).",
+ "grupos": {
+  "residuos-por-habitante": {
+   "nome": "Resíduos produzidos por habitante",
+   "escolha": "Tipo de resíduo",
+   "membros": [
+    "cei_pc034",
+    "cei_pc040",
+    "cei_pc050"
+   ]
+  },
+  "risco-de-pobreza-por-grupo": {
+   "nome": "Risco de pobreza por grupo da população",
+   "escolha": "Grupo",
+   "membros": [
+    "ilc_pnp1",
+    "ilc_pns6",
+    "tepsr_spi110",
+    "tesem210",
+    "tps00151"
+   ]
+  },
+  "emprego-por-grupo": {
+   "nome": "Taxa de emprego por grupo da população",
+   "escolha": "Grupo",
+   "membros": [
+    "tesem050",
+    "tesem070",
+    "tesem080",
+    "tesem090"
+   ]
+  },
+  "problemas-da-habitacao": {
+   "nome": "Problemas nas casas",
+   "escolha": "Problema",
+   "membros": [
+    "tessi292",
+    "tessi295",
+    "sdg_11_20",
+    "sdg_06_10",
+    "sdg_11_11"
+   ]
+  },
+  "mortalidade-por-causa": {
+   "nome": "Mortalidade por causa de morte",
+   "escolha": "Causa",
+   "membros": [
+    "tps00119",
+    "tps00134",
+    "tps00128",
+    "tps00137",
+    "tps00131",
+    "tps00125",
+    "tps00122",
+    "tps00140",
+    "tps00149",
+    "sdg_03_41"
+   ]
+  },
+  "internet-por-atividade": {
+   "nome": "Utilização da internet por atividade",
+   "escolha": "Atividade",
+   "membros": [
+    "tin00094",
+    "tin00127",
+    "tin00101",
+    "tin00102",
+    "tin00103",
+    "tin00098",
+    "tin00129"
+   ]
+  }
+ },
+ "indicadores": {
+  "cei_gsr011": {
+   "tabela": "cei_gsr011",
+   "nome": "Emissões de gases com efeito de estufa das atividades produtivas",
+   "tema": "energia-e-ambiente",
+   "assunto": "Emissões e clima",
+   "polaridade": "menos_melhor",
+   "casas": 0,
+   "explicacao": "Gases com efeito de estufa emitidos pelas empresas e outras atividades produtivas, por habitante, em quilos de CO₂ equivalente. Não inclui as emissões das famílias (aquecimento das casas e carros particulares)."
+  },
+  "cei_gsr030": {
+   "tabela": "cei_gsr030",
+   "nome": "Dependência das importações de materiais",
+   "tema": "energia-e-ambiente",
+   "assunto": "Economia circular",
+   "explicacao": "Parte dos materiais usados na economia (minerais, metais, combustíveis fósseis, biomassa) que vem de importações. Quanto mais alta, mais a economia depende de materiais de outros países."
+  },
+  "cei_pc030": {
+   "tabela": "cei_pc030",
+   "nome": "Produtividade dos recursos",
+   "tema": "energia-e-ambiente",
+   "assunto": "Economia circular",
+   "polaridade": "mais_melhor",
+   "omissao": {
+    "unit": "PPS_KG"
+   },
+   "explicacao": "Riqueza produzida (PIB) por cada quilo de materiais consumidos na economia. Quanto mais alta, mais valor se cria com os mesmos recursos."
+  },
+  "cei_pc032": {
+   "tabela": "cei_pc032",
+   "nome": "Resíduos por unidade do PIB (sem resíduos minerais)",
+   "tema": "energia-e-ambiente",
+   "assunto": "Resíduos",
+   "polaridade": "menos_melhor",
+   "explicacao": "Resíduos produzidos (sem os resíduos minerais, como terras e rochas) por cada mil euros de PIB. Mede quanto lixo a economia gera para produzir."
+  },
+  "cei_pc034": {
+   "tabela": "cei_pc034",
+   "nome": "Resíduos produzidos por habitante",
+   "tema": "energia-e-ambiente",
+   "assunto": "Resíduos",
+   "polaridade": "menos_melhor",
+   "grupo": "residuos-por-habitante",
+   "rotulo_grupo": "Todos os resíduos (sem minerais)",
+   "casas": 0,
+   "explicacao": "Resíduos produzidos por habitante, em quilos por ano, por tipo de resíduo."
+  },
+  "cei_pc040": {
+   "tabela": "cei_pc040",
+   "nome": "Resíduos de embalagens por habitante",
+   "tema": "energia-e-ambiente",
+   "assunto": "Resíduos",
+   "polaridade": "menos_melhor",
+   "grupo": "residuos-por-habitante",
+   "rotulo_grupo": "Embalagens",
+   "casas": 1,
+   "explicacao": "Resíduos produzidos por habitante, em quilos por ano, por tipo de resíduo."
+  },
+  "cei_pc050": {
+   "tabela": "cei_pc050",
+   "nome": "Resíduos de embalagens de plástico por habitante",
+   "tema": "energia-e-ambiente",
+   "assunto": "Resíduos",
+   "polaridade": "menos_melhor",
+   "grupo": "residuos-por-habitante",
+   "rotulo_grupo": "Embalagens de plástico",
+   "casas": 1,
+   "explicacao": "Resíduos produzidos por habitante, em quilos por ano, por tipo de resíduo."
+  },
+  "cei_srm030": {
+   "tabela": "cei_srm030",
+   "nome": "Taxa de circularidade dos materiais",
+   "tema": "energia-e-ambiente",
+   "assunto": "Economia circular",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte dos materiais usados na economia que vem de materiais reciclados e reaproveitados. É a medida europeia da economia circular."
+  },
+  "cei_wm020": {
+   "tabela": "cei_wm020",
+   "nome": "Reciclagem dos resíduos de embalagens",
+   "tema": "energia-e-ambiente",
+   "assunto": "Resíduos",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte dos resíduos de embalagens que é reciclada, por tipo de embalagem (papel e cartão, plástico, vidro, metal, madeira)."
+  },
+  "ilc_di01": {
+   "nome": "Limites do rendimento por decil",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "dataset": "ilc_di01",
+   "filtros": {
+    "statinfo": "TC",
+    "unit": "EUR",
+    "quant_inc": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7",
+     "D8",
+     "D9",
+     "P95",
+     "P99"
+    ]
+   },
+   "desde": "2004",
+   "omissao": {
+    "quant_inc": "D5"
+   },
+   "casas": 0,
+   "explicacao": "Rendimento anual líquido por adulto equivalente abaixo do qual fica cada parte da população: o limite do 1.º decil separa os 10 % com menos rendimento, o do 5.º decil é a mediana, o do 9.º decil separa os 10 % com mais rendimento e os percentis 95 e 99 separam os 5 % e os 1 % com mais rendimento. Os rendimentos são os do ano anterior ao do inquérito (EU-SILC)."
+  },
+  "ilc_pnp1": {
+   "tabela": "ilc_pnp1",
+   "nome": "Risco de pobreza dos idosos",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "unit": "PC",
+    "age": "Y_GE65"
+   },
+   "grupo": "risco-de-pobreza-por-grupo",
+   "rotulo_grupo": "Idosos",
+   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+  },
+  "ilc_pns6": {
+   "tabela": "ilc_pns6",
+   "nome": "Risco de pobreza dos pensionistas",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "age": "Y_GE65"
+   },
+   "grupo": "risco-de-pobreza-por-grupo",
+   "rotulo_grupo": "Pensionistas",
+   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+  },
+  "namq_10_a10": {
+   "nome": "Crescimento do valor acrescentado bruto por setor",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "dataset": "namq_10_a10",
+   "filtros": {
+    "unit": "CLV_PCH_SM",
+    "s_adj": "SCA",
+    "na_item": "B1G",
+    "nace_r2": [
+     "A",
+     "B-E",
+     "C",
+     "F",
+     "G-I",
+     "J",
+     "K",
+     "L",
+     "M_N",
+     "O-Q",
+     "R-U"
+    ]
+   },
+   "desde": "2000-Q1",
+   "omissao": {
+    "nace_r2": "C"
+   },
+   "explicacao": "Variação, face ao mesmo trimestre do ano anterior, do valor acrescentado bruto em volume (sem o efeito dos preços) de cada setor de atividade. Mostra que setores fazem crescer a economia."
+  },
+  "nasq_10_ki.irg_s11": {
+   "nome": "Taxa de investimento das empresas não financeiras",
+   "tema": "empresas",
+   "assunto": "Investimento e resultados",
+   "dataset": "nasq_10_ki",
+   "filtros": {
+    "na_item": "IRG_S11",
+    "sector": "S11",
+    "s_adj": "SCA",
+    "unit": "PC"
+   },
+   "desde": "2000-Q1",
+   "explicacao": "Investimento das empresas não financeiras em percentagem do valor que acrescentam à economia. Mostra quanto do que produzem as empresas voltam a investir em máquinas, edifícios e software."
+  },
+  "prc_hicp_minr": {
+   "nome": "Inflação por componente",
+   "tema": "economia",
+   "assunto": "Preços",
+   "dataset": "prc_hicp_minr",
+   "filtros": {
+    "unit": "RCH_A",
+    "coicop18": [
+     "CP01",
+     "CP02",
+     "CP03",
+     "CP04",
+     "CP05",
+     "CP06",
+     "CP07",
+     "CP08",
+     "CP09",
+     "CP10",
+     "CP11",
+     "CP12",
+     "CP13",
+     "NRG",
+     "SERV",
+     "IGD_NNRG"
+    ]
+   },
+   "desde": "2005-01",
+   "omissao": {
+    "coicop18": "CP01"
+   },
+   "explicacao": "Variação dos preços face ao mesmo mês do ano anterior, para cada tipo de despesa (alimentação, habitação, transportes…), no índice harmonizado usado para comparar os países da União Europeia."
+  },
+  "sdg_01_10": {
+   "tabela": "sdg_01_10",
+   "nome": "Risco de pobreza ou exclusão social",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte da população em risco de pobreza (rendimento abaixo de 60 % do mediano), em privação material e social severa ou a viver em agregados com muito pouco trabalho. É o indicador de pobreza da estratégia europeia para 2030."
+  },
+  "sdg_01_40": {
+   "tabela": "sdg_01_40",
+   "nome": "Pessoas em agregados com intensidade de trabalho muito reduzida",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte das pessoas com menos de 65 anos que vive em agregados onde os adultos trabalharam menos de 20 % do tempo possível no ano anterior."
+  },
+  "sdg_02_10": {
+   "tabela": "sdg_02_10",
+   "nome": "Obesidade e excesso de peso",
+   "tema": "saude",
+   "assunto": "Estilos de vida",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "bmi": "BMI_GE30"
+   },
+   "explicacao": "Parte da população adulta com obesidade (índice de massa corporal de 30 ou mais), pré-obesidade ou excesso de peso, segundo o inquérito europeu de saúde."
+  },
+  "sdg_03_41": {
+   "tabela": "sdg_03_41",
+   "nome": "Mortalidade por tuberculose, VIH e hepatite",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Tuberculose, VIH e hepatite",
+   "unidade": "por 100 mil habitantes",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "sdg_04_40": {
+   "tabela": "sdg_04_40",
+   "nome": "Alunos de 15 anos com fraco desempenho (PISA)",
+   "tema": "educacao",
+   "assunto": "Resultados escolares",
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte dos alunos de 15 anos que não atinge o nível mínimo de competências em leitura, matemática ou ciências, no estudo PISA da OCDE."
+  },
+  "sdg_05_30": {
+   "tabela": "sdg_05_30",
+   "nome": "Diferença entre a taxa de emprego dos homens e das mulheres",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Igualdade entre homens e mulheres",
+   "polaridade": "menos_melhor",
+   "explicacao": "Diferença, em pontos percentuais, entre a taxa de emprego dos homens e a das mulheres dos 20 aos 64 anos."
+  },
+  "sdg_05_40": {
+   "tabela": "sdg_05_40",
+   "nome": "Pessoas fora do mercado de trabalho por responsabilidades de cuidado",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Inatividade",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "unit": "PC_INAC_WWRK"
+   },
+   "explicacao": "Pessoas que não trabalham nem procuram trabalho por terem de cuidar de crianças ou de adultos dependentes, em percentagem das pessoas inativas que gostariam de trabalhar."
+  },
+  "sdg_06_10": {
+   "tabela": "sdg_06_10",
+   "nome": "População sem banho, duche nem sanita com autoclismo em casa",
+   "tema": "habitacao",
+   "assunto": "Condições da habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "problemas-da-habitacao",
+   "rotulo_grupo": "Sem banho, duche nem sanita com autoclismo",
+   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+  },
+  "sdg_07_10": {
+   "tabela": "sdg_07_10",
+   "nome": "Consumo de energia primária",
+   "tema": "energia-e-ambiente",
+   "assunto": "Energia",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "unit": "TOE_HAB"
+   },
+   "explicacao": "Energia consumida no país antes de transformada (petróleo, gás, carvão, renováveis…), sem os usos não energéticos. A meta europeia é reduzi-la até 2030."
+  },
+  "sdg_07_20": {
+   "tabela": "sdg_07_20",
+   "nome": "Consumo de energia das famílias por habitante",
+   "tema": "energia-e-ambiente",
+   "assunto": "Energia",
+   "casas": 0,
+   "explicacao": "Energia consumida pelas famílias em casa (aquecimento, cozinha, eletrodomésticos), por habitante. Não inclui os transportes."
+  },
+  "sdg_09_30": {
+   "tabela": "sdg_09_30",
+   "nome": "Pessoal em investigação e desenvolvimento",
+   "tema": "ciencia-e-digital",
+   "assunto": "Ciência e tecnologia",
+   "polaridade": "mais_melhor",
+   "explicacao": "Pessoas que trabalham em investigação e desenvolvimento, em percentagem da população ativa, por setor (empresas, Estado, ensino superior)."
+  },
+  "sdg_09_60": {
+   "tabela": "sdg_09_60",
+   "nome": "Peso do comboio e da via navegável no transporte de mercadorias",
+   "tema": "transportes",
+   "assunto": "Transportes terrestres",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte do transporte de mercadorias em terra que se faz por comboio ou por via navegável interior, e não por estrada."
+  },
+  "sdg_10_30": {
+   "tabela": "sdg_10_30",
+   "nome": "Intensidade da pobreza",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "explicacao": "Distância entre o rendimento mediano das pessoas em risco de pobreza e o limiar de pobreza, em percentagem do limiar. Mede quão pobres são os pobres."
+  },
+  "sdg_10_50": {
+   "tabela": "sdg_10_50",
+   "nome": "Parte do rendimento dos 40% com menos rendimento",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "mais_melhor",
+   "unidade": "% do rendimento",
+   "explicacao": "Parte do rendimento total do país que fica com os 40 % da população com menos rendimento."
+  },
+  "sdg_11_11": {
+   "tabela": "sdg_11_11",
+   "nome": "Privação severa das condições da habitação",
+   "tema": "habitacao",
+   "assunto": "Condições da habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "problemas-da-habitacao",
+   "rotulo_grupo": "Privação severa das condições da habitação",
+   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+  },
+  "sdg_11_20": {
+   "tabela": "sdg_11_20",
+   "nome": "População afetada pelo ruído em casa",
+   "tema": "habitacao",
+   "assunto": "Condições da habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "problemas-da-habitacao",
+   "rotulo_grupo": "Ruído dos vizinhos ou da rua",
+   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+  },
+  "sdg_11_52": {
+   "tabela": "sdg_11_52",
+   "nome": "Mortes prematuras por exposição a partículas finas (PM2,5)",
+   "tema": "energia-e-ambiente",
+   "assunto": "Qualidade do ar",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "unit": "RT"
+   },
+   "explicacao": "Mortes prematuras atribuídas à exposição às partículas finas no ar (PM2,5), por 100 mil habitantes, segundo as estimativas da Agência Europeia do Ambiente."
+  },
+  "sdg_13_40": {
+   "tabela": "sdg_13_40",
+   "nome": "Perdas económicas por fenómenos meteorológicos e climáticos extremos",
+   "tema": "energia-e-ambiente",
+   "assunto": "Emissões e clima",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "unit": "EUR_HAB_KP"
+   },
+   "explicacao": "Perdas económicas causadas por cheias, tempestades, secas, ondas de calor e incêndios, a preços constantes. Varia muito de ano para ano."
+  },
+  "sdg_14_10": {
+   "tabela": "sdg_14_10",
+   "nome": "Áreas marinhas protegidas",
+   "tema": "energia-e-ambiente",
+   "assunto": "Natureza",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte das águas marinhas sob jurisdição do país classificada como área protegida."
+  },
+  "sdg_15_20": {
+   "tabela": "sdg_15_20",
+   "nome": "Áreas terrestres protegidas",
+   "tema": "energia-e-ambiente",
+   "assunto": "Natureza",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte do território terrestre classificada como área protegida (rede Natura 2000 e áreas nacionais)."
+  },
+  "sdg_15_50": {
+   "tabela": "sdg_15_50",
+   "nome": "Área em risco de erosão grave do solo",
+   "tema": "energia-e-ambiente",
+   "assunto": "Natureza",
+   "polaridade": "menos_melhor"
+  },
+  "sdg_16_30": {
+   "tabela": "sdg_16_30",
+   "nome": "Despesa pública com os tribunais",
+   "tema": "justica-e-seguranca",
+   "assunto": "Tribunais",
+   "omissao": {
+    "unit": "EUR_HAB"
+   },
+   "casas": 1,
+   "explicacao": "Despesa das administrações públicas com os tribunais, por habitante."
+  },
+  "sdg_16_70": {
+   "tabela": "sdg_16_70",
+   "nome": "Vítimas de tráfico de seres humanos",
+   "tema": "justica-e-seguranca",
+   "assunto": "Criminalidade",
+   "polaridade": "menos_melhor",
+   "explicacao": "Vítimas de tráfico de seres humanos registadas pelas autoridades, por 100 mil habitantes."
+  },
+  "tec00105": {
+   "tabela": "tec00105",
+   "nome": "Investimento direto estrangeiro acumulado em Portugal",
+   "tema": "comercio-externo",
+   "assunto": "Contas externas",
+   "unidade": "% do PIB",
+   "explicacao": "Valor acumulado do investimento direto de empresas estrangeiras em Portugal, em percentagem do PIB."
+  },
+  "tec00106": {
+   "tabela": "tec00106",
+   "nome": "Investimento direto de Portugal acumulado no estrangeiro",
+   "tema": "comercio-externo",
+   "assunto": "Contas externas",
+   "unidade": "% do PIB",
+   "explicacao": "Valor acumulado do investimento direto de empresas portuguesas no estrangeiro, em percentagem do PIB."
+  },
+  "tec00109": {
+   "nome": "Crescimento do emprego por setor",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "dataset": "namq_10_a10_e",
+   "filtros": {
+    "unit": "PCH_SM_PER",
+    "s_adj": "NSA",
+    "na_item": "EMP_DC",
+    "nace_r2": [
+     "TOTAL",
+     "A",
+     "B-E",
+     "C",
+     "F",
+     "G-I",
+     "J",
+     "K",
+     "L",
+     "M_N",
+     "O-Q",
+     "R-U"
+    ]
+   },
+   "desde": "2000-Q1",
+   "omissao": {
+    "nace_r2": "TOTAL"
+   },
+   "explicacao": "Variação do número de pessoas empregadas em cada setor de atividade, face ao mesmo trimestre do ano anterior, segundo as contas nacionais."
+  },
+  "tec00113": {
+   "tabela": "tec00113",
+   "nome": "Rendimento disponível ajustado das famílias por habitante, em PPC",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Rendimentos e condições de vida",
+   "polaridade": "mais_melhor",
+   "casas": 0,
+   "explicacao": "Rendimento disponível das famílias por habitante, incluindo os serviços públicos que recebem em espécie (educação, saúde), em paridades de poder de compra para comparar países com preços diferentes."
+  },
+  "tec00134": {
+   "tabela": "tec00134",
+   "nome": "Consumo das famílias por finalidade",
+   "tema": "economia",
+   "assunto": "Consumo",
+   "omissao": {
+    "coicop": "CP01"
+   },
+   "sem": {
+    "coicop": [
+     "TOTAL"
+    ]
+   },
+   "explicacao": "Parte da despesa de consumo das famílias em cada finalidade (alimentação, habitação, transportes…)."
+  },
+  "teibs010": {
+   "nome": "Indicador de sentimento económico",
+   "tema": "economia",
+   "assunto": "Conjuntura",
+   "polaridade": "mais_melhor",
+   "dataset": "ei_bssi_m_r2",
+   "filtros": {
+    "indic": "BS-ESI-I",
+    "s_adj": "SA"
+   },
+   "desde": "2000-01",
+   "unidade": "pontos",
+   "casas": 1,
+   "explicacao": "Indicador que resume a confiança dos consumidores e dos empresários da indústria, construção, comércio e serviços. A média de longo prazo é 100: acima, o clima económico é melhor do que o habitual."
+  },
+  "teibs020": {
+   "nome": "Confiança na construção, no comércio e nos serviços",
+   "tema": "economia",
+   "assunto": "Conjuntura",
+   "polaridade": "mais_melhor",
+   "dataset": "ei_bssi_m_r2",
+   "filtros": {
+    "indic": [
+     "BS-SCI-BAL",
+     "BS-RCI-BAL",
+     "BS-CCI-BAL"
+    ],
+    "s_adj": "SA"
+   },
+   "desde": "2000-01",
+   "omissao": {
+    "indic": "BS-SCI-BAL"
+   },
+   "unidade": "saldo de respostas",
+   "casas": 1,
+   "explicacao": "Saldo entre as respostas otimistas e pessimistas dos empresários de cada setor sobre a atividade e as encomendas. Valores positivos indicam mais otimismo."
+  },
+  "teibs030": {
+   "nome": "Expectativas de emprego",
+   "tema": "economia",
+   "assunto": "Conjuntura",
+   "polaridade": "mais_melhor",
+   "dataset": "ei_bsee_m_r2",
+   "filtros": {
+    "indic": "BS-EEI-I",
+    "s_adj": "SA",
+    "unit": "INX"
+   },
+   "desde": "2000-01",
+   "unidade": "pontos",
+   "casas": 1,
+   "explicacao": "Indicador das intenções de contratação dos empresários para os três meses seguintes. A média de longo prazo é 100: acima, há mais empresas a pensar contratar do que o habitual."
+  },
+  "teibs070": {
+   "nome": "Utilização da capacidade produtiva na indústria",
+   "tema": "economia",
+   "assunto": "Conjuntura",
+   "polaridade": "mais_melhor",
+   "dataset": "ei_bsin_q_r2",
+   "filtros": {
+    "indic": "BS-ICU-PC",
+    "s_adj": "SA"
+   },
+   "desde": "2000-Q1",
+   "unidade": "%",
+   "casas": 1,
+   "explicacao": "Parte da capacidade de produção das fábricas que está a ser usada, segundo os inquéritos às empresas industriais."
+  },
+  "teilm130": {
+   "nome": "Variação do custo do trabalho",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Custo do trabalho",
+   "dataset": "lc_lci_r2_q",
+   "filtros": {
+    "unit": "PCH_SM",
+    "s_adj": "SCA",
+    "lcstruct": "D1_D4_MD5",
+    "nace_r2": [
+     "B-S",
+     "B-E",
+     "F",
+     "G-N",
+     "O-S"
+    ]
+   },
+   "desde": "2000-Q1",
+   "omissao": {
+    "nace_r2": "B-S"
+   },
+   "explicacao": "Variação do custo de uma hora de trabalho (salários, contribuições sociais e outros custos) face ao mesmo trimestre do ano anterior, por setor."
+  },
+  "teina043": {
+   "nome": "Crescimento do investimento por tipo de ativo",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "dataset": "namq_10_an6",
+   "filtros": {
+    "unit": "CLV_PCH_SM",
+    "s_adj": "SCA",
+    "asset10": [
+     "N11G",
+     "N111G",
+     "N112G",
+     "N11MG",
+     "N1131G",
+     "N1132G",
+     "N117G"
+    ]
+   },
+   "desde": "2000-Q1",
+   "omissao": {
+    "asset10": "N11G"
+   },
+   "explicacao": "Variação do investimento em volume (sem o efeito dos preços) face ao mesmo trimestre do ano anterior, por tipo de ativo: habitação, outras construções, máquinas, material de transporte, informática e propriedade intelectual."
+  },
+  "teina110": {
+   "nome": "Deflator do PIB",
+   "tema": "economia",
+   "assunto": "Preços",
+   "dataset": "namq_10_gdp",
+   "filtros": {
+    "unit": "PD_PCH_SM_EUR",
+    "s_adj": "SCA",
+    "na_item": "B1GQ"
+   },
+   "desde": "2000-Q1",
+   "explicacao": "Variação dos preços de tudo o que a economia produz face ao mesmo trimestre do ano anterior. É uma medida da inflação mais larga do que a dos preços no consumidor."
+  },
+  "teina510": {
+   "nome": "Taxa de investimento das famílias",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "dataset": "nasq_10_ki",
+   "filtros": {
+    "na_item": "IRG_S14_S15",
+    "sector": "S14_S15",
+    "s_adj": "SCA",
+    "unit": "PC"
+   },
+   "desde": "2000-Q1",
+   "explicacao": "Investimento das famílias (sobretudo em casas) em percentagem do seu rendimento disponível."
+  },
+  "teina520": {
+   "nome": "Taxa de lucro das empresas não financeiras",
+   "tema": "empresas",
+   "assunto": "Investimento e resultados",
+   "dataset": "nasq_10_ki",
+   "filtros": {
+    "na_item": "B2G_B3G_RAT_S11",
+    "sector": "S11",
+    "s_adj": "SCA",
+    "unit": "PC"
+   },
+   "desde": "2000-Q1",
+   "explicacao": "Parte do valor acrescentado pelas empresas não financeiras que fica como excedente bruto de exploração, depois de pagos os salários."
+  },
+  "ten00137": {
+   "tabela": "ten00137",
+   "nome": "Consumo interno de materiais por habitante",
+   "tema": "energia-e-ambiente",
+   "assunto": "Economia circular",
+   "polaridade": "menos_melhor",
+   "explicacao": "Toneladas de materiais (minerais, metais, combustíveis fósseis, biomassa) consumidas na economia por habitante."
+  },
+  "tepsr_lm210": {
+   "tabela": "tepsr_lm210",
+   "nome": "Diferença entre homens e mulheres no trabalho a tempo parcial",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Igualdade entre homens e mulheres",
+   "polaridade": "menos_melhor",
+   "explicacao": "Diferença, em pontos percentuais, entre a parte das mulheres e a dos homens empregados que trabalham a tempo parcial."
+  },
+  "tepsr_sp200": {
+   "tabela": "tepsr_sp200",
+   "nome": "Diferença de emprego das pessoas com deficiência",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "menos_melhor",
+   "explicacao": "Diferença, em pontos percentuais, entre a taxa de emprego das pessoas sem limitações de atividade e a das pessoas com deficiência."
+  },
+  "tepsr_sp210": {
+   "tabela": "tepsr_sp210",
+   "nome": "Crianças até aos 3 anos em creche",
+   "tema": "educacao",
+   "assunto": "Creche e pré-escolar",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte das crianças com menos de 3 anos que frequenta creche ou outra forma de acolhimento formal."
+  },
+  "tepsr_spi110": {
+   "tabela": "tepsr_spi110",
+   "nome": "Risco de pobreza das crianças",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "grupo": "risco-de-pobreza-por-grupo",
+   "rotulo_grupo": "Crianças",
+   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+  },
+  "tepsr_spi120": {
+   "tabela": "tepsr_spi120",
+   "nome": "Privação material e social severa das crianças",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte das crianças com menos de 18 anos que vive em privação material e social severa: sem acesso a pelo menos 7 de 13 bens e atividades considerados básicos."
+  },
+  "tepsr_wc230": {
+   "tabela": "tepsr_wc230",
+   "nome": "Passagem de contrato a prazo para contrato sem termo",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte dos trabalhadores com contrato a prazo num ano que passa a ter contrato sem termo no ano seguinte (média de três anos)."
+  },
+  "tesem040": {
+   "tabela": "tesem040",
+   "nome": "Crescimento do emprego",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "explicacao": "Variação do número de pessoas empregadas face ao ano anterior, segundo as contas nacionais."
+  },
+  "tesem050": {
+   "tabela": "tesem050",
+   "nome": "Taxa de emprego dos 55 aos 64 anos",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "grupo": "emprego-por-grupo",
+   "rotulo_grupo": "Dos 55 aos 64 anos",
+   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+  },
+  "tesem070": {
+   "tabela": "tesem070",
+   "nome": "Taxa de emprego dos jovens dos 20 aos 29 anos",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "grupo": "emprego-por-grupo",
+   "rotulo_grupo": "Jovens dos 20 aos 29 anos",
+   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+  },
+  "tesem080": {
+   "tabela": "tesem080",
+   "nome": "Taxa de emprego das pessoas com baixa escolaridade",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "grupo": "emprego-por-grupo",
+   "rotulo_grupo": "Pessoas com baixa escolaridade",
+   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+  },
+  "tesem090": {
+   "tabela": "tesem090",
+   "nome": "Taxa de emprego dos estrangeiros de fora da UE",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "mais_melhor",
+   "grupo": "emprego-por-grupo",
+   "rotulo_grupo": "Estrangeiros de fora da UE",
+   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+  },
+  "tesem170": {
+   "tabela": "tesem170",
+   "nome": "Custos unitários do trabalho",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Custo do trabalho",
+   "explicacao": "Variação do custo do trabalho por unidade produzida: compara o que se paga por trabalhador com o que cada trabalhador produz. Quando sobe muito, a economia perde competitividade."
+  },
+  "tesem190": {
+   "tabela": "tesem190",
+   "nome": "Contratos a prazo involuntários",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "polaridade": "menos_melhor",
+   "explicacao": "Trabalhadores com contrato a prazo que o têm por não terem encontrado um emprego permanente, em percentagem dos trabalhadores por conta de outrem."
+  },
+  "tesem210": {
+   "tabela": "tesem210",
+   "nome": "Risco de pobreza dos desempregados",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "grupo": "risco-de-pobreza-por-grupo",
+   "rotulo_grupo": "Desempregados",
+   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+  },
+  "tesov092": {
+   "tabela": "tesov092",
+   "nome": "Risco de pobreza com o limiar fixo de 2019",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "explicacao": "Risco de pobreza medido com o limiar de 2019 atualizado só pela inflação. Mostra se o rendimento dos mais pobres melhorou em termos reais desde então."
+  },
+  "tesov250": {
+   "tabela": "tesov250",
+   "nome": "Risco de pobreza antes das transferências sociais",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "explicacao": "Parte da população que estaria em risco de pobreza sem as prestações sociais (exceto pensões). Comparando com o risco de pobreza depois das transferências, vê-se o efeito dessas prestações."
+  },
+  "tespm050": {
+   "tabela": "tespm050",
+   "nome": "Redução da pobreza pelas transferências sociais",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "mais_melhor",
+   "explicacao": "Redução da taxa de risco de pobreza conseguida pelas prestações sociais (sem pensões), em percentagem da taxa antes dessas prestações."
+  },
+  "tespm100": {
+   "tabela": "tespm100",
+   "nome": "Pensões face aos salários (taxa de substituição)",
+   "tema": "protecao-social",
+   "assunto": "Pensões",
+   "polaridade": "mais_melhor",
+   "unidade": "rácio",
+   "casas": 2,
+   "explicacao": "Pensão mediana das pessoas dos 65 aos 74 anos dividida pelo rendimento do trabalho mediano das pessoas dos 50 aos 59 anos. Um valor de 0,6 quer dizer que a pensão típica é 60 % do salário típico antes da reforma."
+  },
+  "tespn020": {
+   "tabela": "tespn020",
+   "nome": "Rendimento dos idosos face ao resto da população",
+   "tema": "protecao-social",
+   "assunto": "Pensões",
+   "polaridade": "mais_melhor",
+   "unidade": "rácio",
+   "casas": 2,
+   "explicacao": "Rendimento mediano das pessoas com 65 ou mais anos dividido pelo das pessoas com menos de 65 anos. Abaixo de 1, os idosos têm menos rendimento do que o resto da população."
+  },
+  "tessi292": {
+   "tabela": "tessi292",
+   "nome": "População em casas com infiltrações ou humidade",
+   "tema": "habitacao",
+   "assunto": "Condições da habitação",
+   "polaridade": "menos_melhor",
+   "omissao": {
+    "rskpovth": "TOTAL",
+    "sex": "T"
+   },
+   "grupo": "problemas-da-habitacao",
+   "rotulo_grupo": "Infiltrações ou humidade",
+   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+  },
+  "tessi295": {
+   "tabela": "tessi295",
+   "nome": "População em casas demasiado escuras",
+   "tema": "habitacao",
+   "assunto": "Condições da habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "problemas-da-habitacao",
+   "rotulo_grupo": "Casa demasiado escura",
+   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+  },
+  "tet00003": {
+   "tabela": "tet00003",
+   "nome": "Exportações de bens e serviços em % do PIB",
+   "tema": "comercio-externo",
+   "assunto": "Comércio internacional",
+   "explicacao": "Valor das exportações de bens e serviços em percentagem do PIB. Mede quanto a economia vende ao estrangeiro."
+  },
+  "tet00004": {
+   "tabela": "tet00004",
+   "nome": "Importações de bens e serviços em % do PIB",
+   "tema": "comercio-externo",
+   "assunto": "Comércio internacional",
+   "explicacao": "Valor das importações de bens e serviços em percentagem do PIB. Mede quanto a economia compra ao estrangeiro."
+  },
+  "tet00037": {
+   "tabela": "tet00037",
+   "nome": "Peso da União Europeia no comércio externo",
+   "tema": "comercio-externo",
+   "assunto": "Comércio internacional",
+   "omissao": {
+    "indic_et": "PC_EXP_EU"
+   },
+   "unidade": "%",
+   "explicacao": "Parte das exportações que vai para os outros países da União Europeia e parte das importações que vem deles."
+  },
+  "tin00093": {
+   "tabela": "tin00093",
+   "nome": "Pessoas que nunca usaram a internet",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que nunca usou a internet."
+  },
+  "tin00094": {
+   "tabela": "tin00094",
+   "nome": "Pessoas que usam a internet para o correio eletrónico",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Correio eletrónico",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00098": {
+   "tabela": "tin00098",
+   "nome": "Pessoas que usam a internet para vender bens ou serviços",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Vender bens ou serviços",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00101": {
+   "tabela": "tin00101",
+   "nome": "Pessoas que procuram informação sobre saúde na internet",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Procurar informação sobre saúde",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00102": {
+   "tabela": "tin00102",
+   "nome": "Pessoas que procuram emprego pela internet",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Procurar emprego",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00103": {
+   "tabela": "tin00103",
+   "nome": "Pessoas que fazem cursos pela internet",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Fazer cursos",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00110": {
+   "tabela": "tin00110",
+   "nome": "Peso do comércio eletrónico no volume de negócios das empresas",
+   "tema": "ciencia-e-digital",
+   "assunto": "Empresas e digital",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte do volume de negócios das empresas (com 10 ou mais pessoas) que vem de vendas feitas pela internet ou por trocas eletrónicas de dados."
+  },
+  "tin00111": {
+   "tabela": "tin00111",
+   "nome": "Empresas que recebem encomendas pela internet",
+   "tema": "ciencia-e-digital",
+   "assunto": "Empresas e digital",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte das empresas com 10 ou mais pessoas que recebeu encomendas pela internet (pelo menos 1 % do volume de negócios)."
+  },
+  "tin00127": {
+   "tabela": "tin00127",
+   "nome": "Pessoas que usam redes sociais",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Redes sociais",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00129": {
+   "tabela": "tin00129",
+   "nome": "Pessoas que participam em consultas públicas ou votações pela internet",
+   "tema": "ciencia-e-digital",
+   "assunto": "Utilização da internet",
+   "grupo": "internet-por-atividade",
+   "rotulo_grupo": "Consultas públicas ou votações",
+   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+  },
+  "tin00186": {
+   "tabela": "tin00186",
+   "nome": "População que faz turismo",
+   "tema": "turismo",
+   "assunto": "Procura turística",
+   "explicacao": "Parte da população com 15 ou mais anos que fez pelo menos uma viagem turística por motivos pessoais no ano."
+  },
+  "tin00195": {
+   "tabela": "tin00195",
+   "nome": "Despesa média por viagem turística",
+   "tema": "turismo",
+   "assunto": "Procura turística",
+   "casas": 0,
+   "explicacao": "Despesa média de cada viagem turística dos residentes, em euros (transporte, alojamento, alimentação e outras despesas)."
+  },
+  "tipsen10": {
+   "tabela": "tipsen10",
+   "nome": "Saldo comercial dos produtos energéticos em % do PIB",
+   "tema": "comercio-externo",
+   "assunto": "Comércio internacional",
+   "unidade": "% do PIB",
+   "explicacao": "Diferença entre o valor das exportações e o das importações de produtos energéticos, em percentagem do PIB. Valores negativos indicam que o país compra mais energia ao estrangeiro do que vende."
+  },
+  "tipsii20": {
+   "tabela": "tipsii20",
+   "nome": "Dívida externa líquida em % do PIB",
+   "tema": "comercio-externo",
+   "assunto": "Contas externas",
+   "polaridade": "menos_melhor",
+   "explicacao": "Dívida ao estrangeiro, menos os créditos sobre o estrangeiro em instrumentos de dívida, em percentagem do PIB."
+  },
+  "tipsna30": {
+   "tabela": "tipsna30",
+   "nome": "Termos de troca",
+   "tema": "comercio-externo",
+   "assunto": "Comércio internacional",
+   "polaridade": "mais_melhor",
+   "casas": 1,
+   "explicacao": "Variação, em cinco anos, da relação entre os preços das exportações e os das importações. Quando sobe, cada unidade exportada paga mais importações."
+  },
+  "tipsna50": {
+   "tabela": "tipsna50",
+   "nome": "Construção residencial em % do PIB",
+   "tema": "habitacao",
+   "assunto": "Outros indicadores da construção e habitação",
+   "explicacao": "Investimento em construção de habitação em percentagem do PIB."
+  },
+  "tipspc10": {
+   "tabela": "tipspc10",
+   "nome": "Fluxo de crédito ao setor privado",
+   "tema": "banca-e-credito",
+   "assunto": "Endividamento",
+   "explicacao": "Novo crédito concedido às empresas e às famílias no ano, líquido de reembolsos, em percentagem do PIB."
+  },
+  "tipspd20": {
+   "tabela": "tipspd20",
+   "nome": "Dívida do setor privado em % do PIB",
+   "tema": "banca-e-credito",
+   "assunto": "Endividamento",
+   "polaridade": "menos_melhor",
+   "explicacao": "Dívida das empresas não financeiras e das famílias (empréstimos e títulos), em percentagem do PIB."
+  },
+  "tps00066": {
+   "tabela": "tps00066",
+   "nome": "Taxa de desemprego por nível de escolaridade",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Desemprego",
+   "polaridade": "menos_melhor",
+   "explicacao": "Taxa de desemprego das pessoas dos 25 aos 64 anos, por nível de escolaridade."
+  },
+  "tps00100": {
+   "tabela": "tps00100",
+   "nome": "Despesa com proteção social por habitante, em PPC",
+   "tema": "protecao-social",
+   "assunto": "Receitas e despesas da proteção social",
+   "casas": 0,
+   "explicacao": "Despesa com proteção social (pensões, saúde, desemprego, família…) por habitante, em paridades de poder de compra para comparar países com preços diferentes."
+  },
+  "tps00103": {
+   "tabela": "tps00103",
+   "nome": "Despesa com pensões em % do PIB",
+   "tema": "protecao-social",
+   "assunto": "Pensões",
+   "explicacao": "Despesa com pensões (velhice, sobrevivência, invalidez e outras) em percentagem do PIB."
+  },
+  "tps00106": {
+   "tabela": "tps00106",
+   "nome": "Prestações sociais por função",
+   "tema": "protecao-social",
+   "assunto": "Receitas e despesas da proteção social",
+   "omissao": {
+    "spfunc": "OLD"
+   },
+   "explicacao": "Parte das prestações sociais que vai para cada função: velhice, doença, invalidez, sobrevivência, família, desemprego, habitação e exclusão social."
+  },
+  "tps00119": {
+   "tabela": "tps00119",
+   "nome": "Mortalidade por doenças isquémicas do coração",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Doenças isquémicas do coração",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00122": {
+   "tabela": "tps00122",
+   "nome": "Mortalidade por suicídio",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Suicídio",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00125": {
+   "tabela": "tps00125",
+   "nome": "Mortalidade por acidentes",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Acidentes",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00128": {
+   "tabela": "tps00128",
+   "nome": "Mortalidade por pneumonia",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Pneumonia",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00131": {
+   "tabela": "tps00131",
+   "nome": "Mortalidade por doença crónica do fígado",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Doença crónica do fígado",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00134": {
+   "tabela": "tps00134",
+   "nome": "Mortalidade por doenças do sistema nervoso",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Doenças do sistema nervoso",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00137": {
+   "tabela": "tps00137",
+   "nome": "Mortalidade por diabetes",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Diabetes",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00140": {
+   "tabela": "tps00140",
+   "nome": "Mortalidade por abuso de álcool",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Abuso de álcool",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00149": {
+   "tabela": "tps00149",
+   "nome": "Mortalidade por dependência de drogas",
+   "tema": "saude",
+   "assunto": "Mortalidade por causas de morte",
+   "polaridade": "menos_melhor",
+   "grupo": "mortalidade-por-causa",
+   "rotulo_grupo": "Dependência de drogas",
+   "explicacao": "Óbitos por 100 mil habitantes, padronizados por idade para se poderem comparar países com populações de idades diferentes."
+  },
+  "tps00151": {
+   "tabela": "tps00151",
+   "nome": "Risco de pobreza por nível de escolaridade",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Pobreza e desigualdade económica",
+   "polaridade": "menos_melhor",
+   "grupo": "risco-de-pobreza-por-grupo",
+   "rotulo_grupo": "Por nível de escolaridade",
+   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+  },
+  "tps00170": {
+   "tabela": "tps00170",
+   "nome": "Primeiras autorizações de residência",
+   "tema": "populacao",
+   "assunto": "Migrações e população estrangeira",
+   "casas": 0,
+   "explicacao": "Primeiras autorizações de residência dadas a cidadãos de fora da União Europeia, por motivo (família, estudos, trabalho e outros)."
+  },
+  "tps00178": {
+   "tabela": "tps00178",
+   "nome": "População nascida no estrangeiro",
+   "tema": "populacao",
+   "assunto": "Migrações e população estrangeira",
+   "unidade": "pessoas",
+   "casas": 0,
+   "explicacao": "Pessoas residentes no país que nasceram no estrangeiro, qualquer que seja a nacionalidade."
+  },
+  "tps00192": {
+   "tabela": "tps00192",
+   "nome": "Decisões sobre pedidos de asilo",
+   "tema": "populacao",
+   "assunto": "Migrações e população estrangeira",
+   "omissao": {
+    "decision": "TOTAL"
+   },
+   "unidade": "decisões",
+   "casas": 0,
+   "explicacao": "Decisões tomadas em primeira instância sobre pedidos de asilo, por tipo de decisão."
+  },
+  "tps00214": {
+   "tabela": "tps00214",
+   "nome": "Despesa com cuidados continuados",
+   "tema": "saude",
+   "assunto": "Despesa em saúde",
+   "omissao": {
+    "unit": "PC_GDP"
+   },
+   "explicacao": "Despesa com cuidados de saúde de longa duração (a pessoas dependentes), em percentagem do PIB."
+  },
+  "tps00217": {
+   "tabela": "tps00217",
+   "nome": "Mulheres entre os diplomados em ciências, tecnologia, engenharia e matemática",
+   "tema": "educacao",
+   "assunto": "Ensino superior",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte das mulheres entre os diplomados do ensino superior em ciências, tecnologia, engenharia e matemática."
+  },
+  "tqoe1c2": {
+   "tabela": "tqoe1c2",
+   "nome": "Mulheres em cargos de chefia",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Igualdade entre homens e mulheres",
+   "polaridade": "mais_melhor",
+   "omissao": {
+    "age": "Y_GE15"
+   },
+   "explicacao": "Parte das mulheres entre as pessoas em cargos de direção e chefia."
+  },
+  "tqoe3a5": {
+   "tabela": "tqoe3a5",
+   "nome": "Pessoas com mais de um emprego",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "explicacao": "Parte das pessoas empregadas que tem mais de um emprego."
+  },
+  "tqoe4a3": {
+   "tabela": "tqoe4a3",
+   "nome": "Trabalhadores por conta própria sem empregados",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "explicacao": "Parte das pessoas empregadas que trabalha por conta própria sem ter empregados."
+  },
+  "tsc00006": {
+   "tabela": "tsc00006",
+   "nome": "Mulheres entre os investigadores",
+   "tema": "ciencia-e-digital",
+   "assunto": "Ciência e tecnologia",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte das mulheres entre os investigadores, em equivalente a tempo completo."
+  },
+  "tsc00011": {
+   "tabela": "tsc00011",
+   "nome": "Emprego em setores de alta e média-alta tecnologia",
+   "tema": "ciencia-e-digital",
+   "assunto": "Ciência e tecnologia",
+   "polaridade": "mais_melhor",
+   "explicacao": "Parte do emprego na indústria de alta e média-alta tecnologia e nos serviços intensivos em conhecimento."
+  },
+  "ttr00005": {
+   "tabela": "ttr00005",
+   "nome": "Transporte de mercadorias por estrada",
+   "tema": "transportes",
+   "assunto": "Transportes terrestres",
+   "casas": 0,
+   "explicacao": "Mercadorias transportadas por camiões registados no país, em toneladas ou em toneladas-quilómetro."
+  }
+ },
+ "unidades": {
+  "Chain linked volumes (2020), million euro": "milhões de euros",
+  "Chain linked volumes, percentage change compared to same period in previous year": "%",
+  "Cubic metres per inhabitant": "m³ por habitante",
+  "Euro": "euros",
+  "Euro per inhabitant": "euros por habitante",
+  "Euro per inhabitant (at constant prices)": "euros por habitante, a preços constantes",
+  "Euro per kilogram, chain linked volumes (2015)": "euros por kg, volumes encadeados (2015)",
+  "Index": "índice",
+  "Index, 2000=100": "índice (2000 = 100)",
+  "Index, 2005=100": "índice (2005 = 100)",
+  "Index, 2015=100": "índice (2015 = 100)",
+  "Index, 2020=100": "índice (2020 = 100)",
+  "Index, 2021=100": "índice (2021 = 100)",
+  "Index, 2021=100 (NSA)": "índice (2021 = 100), sem ajustamento sazonal",
+  "Index, 2021=100 (SCA)": "índice (2021 = 100), ajustado de sazonalidade e dias úteis",
+  "Index, 2025=100": "índice (2025 = 100)",
+  "Kilogram of oil equivalent (KGOE)": "kg equivalentes de petróleo",
+  "Kilograms per capita": "kg por habitante",
+  "Kilograms per thousand euro, chain linked volumes (2010)": "kg por mil euros, volumes encadeados (2010)",
+  "Million euro": "milhões de euros",
+  "Million euro (SCA)": "milhões de euros, ajustados de sazonalidade e dias úteis",
+  "Million euro at constant prices": "milhões de euros, a preços constantes",
+  "Million purchasing power standards (PPS)": "milhões de PPC",
+  "Million tonne-kilometre (TKM)": "milhões de toneladas-quilómetro",
+  "Million tonnes of oil equivalent": "milhões de toneladas equivalentes de petróleo",
+  "Million units of national currency": "milhões de euros",
+  "National currency per inhabitant": "euros por habitante",
+  "Number": "",
+  "Per hundred thousand inhabitants": "por 100 mil habitantes",
+  "Percentage": "%",
+  "Percentage based on full-time equivalents (FTE)": "% (equivalente a tempo completo)",
+  "Percentage change compared to same period in previous year": "%",
+  "Percentage change m/m-1": "%",
+  "Percentage change m/m-1 (SCA)": "variação mensal (%), ajustada de sazonalidade e dias úteis",
+  "Percentage change m/m-12": "%",
+  "Percentage change m/m-12 (CA)": "variação homóloga (%), ajustada de dias úteis",
+  "Percentage change on previous period": "%",
+  "Percentage change on previous period (based on persons)": "%",
+  "Percentage change q/q-1 (SCA)": "%",
+  "Percentage change q/q-4 (NSA)": "%",
+  "Percentage change q/q-4 (SCA)": "%",
+  "Percentage of EU27 (from 2020) total (based on million purchasing power standards), current prices": "% da média da UE",
+  "Percentage of employees": "% dos trabalhadores por conta de outrem",
+  "Percentage of enterprises": "% das empresas",
+  "Percentage of gross domestic product (GDP)": "% do PIB",
+  "Percentage of individuals": "% das pessoas",
+  "Percentage of population in the labour force": "% da população ativa",
+  "Percentage of population in the labour force - numerator in full-time equivalent (FTE)": "% da população ativa (equivalente a tempo completo)",
+  "Percentage of population outside the labour force and wanting to work": "% da população inativa que quer trabalhar",
+  "Percentage of total": "% do total",
+  "Percentage of total benefits": "% do total das prestações",
+  "Percentage of total employment": "% do emprego",
+  "Percentage of total population": "% da população",
+  "Percentage of total utilised agricultural area": "% da superfície agrícola utilizada",
+  "Percentage of turnover": "% do volume de negócios",
+  "Percentage point": "pontos percentuais",
+  "Percentual share of total current health expenditure (CHE)": "% da despesa corrente em saúde",
+  "Person": "pessoas",
+  "Price index (implicit deflator), 2010=100, euro": "índice de preços (2010 = 100)",
+  "Price index - percentage change (t/t-5), based on 2015=100 and national currency": "% em cinco anos",
+  "Purchasing power standard (PPS) per inhabitant": "PPC por habitante",
+  "Purchasing power standard (PPS) per kilogram": "PPC por kg",
+  "Purchasing power standard (PPS, EU27 from 2020), per inhabitant": "PPC por habitante",
+  "Rate": "por 100 mil habitantes",
+  "Rate (2025 target and onwards)": "%",
+  "Square kilometre": "km²",
+  "Thousand": "milhares de pessoas",
+  "Thousand persons": "milhares de pessoas",
+  "Thousand tonnes": "milhares de toneladas",
+  "Thousand tonnes of oil equivalent": "milhares de toneladas equivalentes de petróleo",
+  "Tonnes of oil equivalent (TOE) per capita": "toneladas equivalentes de petróleo por habitante",
+  "Tonnes per capita": "toneladas por habitante",
+  "Annual rate of change": "%",
+  "Percentage change compared to same period in previous year (based on persons)": "%",
+  "Price index (implicit deflator), percentage change compared to same period in previous year, euro": "%",
+  "Balance": "saldo"
+ },
+ "dimensoes": {
+  "Age class": "Idade",
+  "Assets (ESA 2010)": "Tipo de ativo",
+  "Body Mass Index": "Índice de massa corporal",
+  "Classification of individual consumption by purpose (COICOP)": "Finalidade",
+  "Decision": "Decisão",
+  "Duration": "Duração",
+  "Education or training field": "Área de estudo",
+  "Energy balance": "Uso da energia",
+  "Environmental purposes and actions": "Domínio do ambiente",
+  "External trade indicator": "Indicador",
+  "Geopolitical entity (partner)": "Parceiro",
+  "Hazard class": "Perigosidade",
+  "Indicator": "Indicador",
+  "Individual type": "Grupo",
+  "International Standard Classification of Education (ISCED 2011)": "Escolaridade",
+  "International Statistical Classification of Diseases and Related Health Problems (ICD-10)": "Doença",
+  "Labour force and employment status": "Situação",
+  "Level of activity limitation": "Limitação",
+  "Mode of transport": "Meio de transporte",
+  "National accounts indicator (ESA 2010)": "Componente",
+  "Reason": "Motivo",
+  "Risk of poverty threshold": "Rendimento",
+  "Seasonal adjustment": "Ajustamento",
+  "Sector of performance": "Setor",
+  "Sex": "Sexo",
+  "Social protection function": "Função",
+  "Standard international energy product classification (SIEC)": "Produto energético",
+  "Statistical classification of economic activities in the European Community (NACE Rev. 2)": "Atividade económica",
+  "Statistical information": "Medida",
+  "Vehicles": "Veículo",
+  "Waste categories": "Tipo de resíduo",
+  "Water sources": "Origem da água",
+  "Economic indicator": "Indicador",
+  "Time": "Período",
+  "Unit of measure": "Unidade",
+  "Classification of individual consumption by purpose (COICOP) - 2018": "Componente",
+  "Income quantile": "Decil"
+ },
+ "categorias": {
+  "1 night or over": "1 noite ou mais",
+  "15 years or over": "15 ou mais anos",
+  "18 years or over": "18 ou mais anos",
+  "25 years or over": "25 ou mais anos",
+  "4 nights or over": "4 noites ou mais",
+  "50 years or over": "50 ou mais anos",
+  "65 years or over": "65 ou mais anos",
+  "75 years or over": "75 ou mais anos",
+  "Above 60%": "Acima do limiar de pobreza",
+  "Accommodation and food service activities": "Alojamento e restauração",
+  "Administrative and support service activities": "Atividades administrativas e de apoio",
+  "Advertising and market research": "Publicidade e estudos de mercado",
+  "Agriculture, forestry and fishing": "Agricultura, silvicultura e pesca",
+  "Air and climate": "Ar e clima",
+  "Air transport": "Transporte aéreo",
+  "Alcoholic beverages, tobacco and narcotics": "Bebidas alcoólicas, tabaco e narcóticos",
+  "All countries of the world": "Todos os países",
+  "All individuals": "Todas as pessoas",
+  "All sectors": "Todos os setores",
+  "Ambient heat (heat pumps)": "Calor ambiente (bombas de calor)",
+  "Annual value": "Valor anual",
+  "Architectural and engineering activities; technical testing and analysis": "Arquitetura, engenharia e ensaios técnicos",
+  "Arts, entertainment and recreation": "Artes, espetáculos e lazer",
+  "Arts, entertainment and recreation; other service activities; activities of household and extra-territorial organizations and bodies": "Artes, espetáculos, lazer e outros serviços",
+  "Below 60%": "Abaixo do limiar de pobreza",
+  "Biogases": "Biogás",
+  "Blended biodiesels": "Biodiesel misturado",
+  "Blended biogasoline": "Biogasolina misturada",
+  "Business economy": "Economia empresarial",
+  "Business enterprise sector": "Empresas",
+  "Calendar adjusted data, not seasonally adjusted data": "Ajustados de dias úteis",
+  "Cargo handling": "Movimentação de carga",
+  "Cleaning activities": "Limpeza",
+  "Clothing and footwear": "Vestuário e calçado",
+  "Communications": "Comunicações",
+  "Computer programming, consultancy and related activities": "Programação e consultoria informática",
+  "Construction": "Construção",
+  "Construction confidence indicator": "Confiança na construção",
+  "Consumer confidence indicator": "Confiança dos consumidores",
+  "Cross-cutting and other environmental purposes": "Outros domínios ambientais",
+  "Cross-cutting and other environmental purposes for environmental protection": "Outros domínios ambientais",
+  "Disability": "Deficiência",
+  "Dwellings (gross)": "Habitações",
+  "Education": "Educação",
+  "Education reasons": "Estudos",
+  "Electricity": "Eletricidade",
+  "Employed persons": "Empregados",
+  "Employed persons with temporary contract": "Empregados com contrato a prazo",
+  "Employed persons working part-time": "Empregados a tempo parcial",
+  "Employees, self-employed, family workers": "Todos os empregados",
+  "Employment activities": "Atividades de emprego",
+  "Employment reasons": "Trabalho",
+  "Energy from renewable sources": "Energias renováveis",
+  "Exports of goods": "Exportações de bens",
+  "Exports of goods and services": "Exportações de bens e serviços",
+  "Exports of services": "Exportações de serviços",
+  "Extra-EU27 (from 2020)": "Fora da UE",
+  "Extra-euro area - 20 countries (2023-2025)": "Fora da área do euro (20 países)",
+  "Extra-euro area - 21 countries (from 2026)": "Fora da área do euro",
+  "Family reasons": "Família",
+  "Family/children": "Família e filhos",
+  "Females": "Mulheres",
+  "Females, 16 to 74 years old": "Mulheres dos 16 aos 74 anos",
+  "Final consumption - energy use": "Consumo final",
+  "Final consumption - industry sector - energy use": "Indústria",
+  "Final consumption - other sectors - commercial and public services - energy use": "Comércio e serviços públicos",
+  "Final consumption - other sectors - households - energy use": "Famílias",
+  "Final consumption - transport sector - energy use": "Transportes",
+  "Final consumption expenditure of household": "Consumo das famílias (total)",
+  "Final consumption expenditure of households, durable goods": "Bens duradouros",
+  "Final consumption expenditure of households, non-durable goods": "Bens não duradouros",
+  "Final consumption expenditure of households, semi-durable goods": "Bens semiduradouros",
+  "Final consumption expenditure of households, services": "Serviços",
+  "Financial and insurance activities": "Atividades financeiras e de seguros",
+  "Financial and insurance activities; real estate activities; professional, scientific and technical activities; administrative and support service activities": "Finanças, imobiliário e serviços às empresas",
+  "Food and non-alcoholic beverages": "Alimentação e bebidas não alcoólicas",
+  "Freight transport by road and removal services": "Transporte rodoviário de mercadorias",
+  "Fresh groundwater": "Água subterrânea",
+  "Fresh surface and groundwater": "Água superficial e subterrânea",
+  "Fresh surface water": "Água superficial",
+  "From 1 to 3 nights": "De 1 a 3 noites",
+  "From 15 to 24 years": "Dos 15 aos 24 anos",
+  "From 15 to 39 years": "Dos 15 aos 39 anos",
+  "From 15 to 59 years": "Dos 15 aos 59 anos",
+  "From 15 to 64 years": "Dos 15 aos 64 anos",
+  "From 15 to 74 years": "Dos 15 aos 74 anos",
+  "From 18 to 64 years": "Dos 18 aos 64 anos",
+  "From 20 to 64 years": "Dos 20 aos 64 anos",
+  "From 25 to 49 years": "Dos 25 aos 49 anos",
+  "From 25 to 54 years": "Dos 25 aos 54 anos",
+  "From 25 to 59 years": "Dos 25 aos 59 anos",
+  "From 25 to 64 years": "Dos 25 aos 64 anos",
+  "From 25 to 74 years": "Dos 25 aos 74 anos",
+  "From 40 to 59 years": "Dos 40 aos 59 anos",
+  "From 40 to 64 years": "Dos 40 aos 64 anos",
+  "From 50 to 59 years": "Dos 50 aos 59 anos",
+  "From 50 to 64 years": "Dos 50 aos 64 anos",
+  "From 50 to 74 years": "Dos 50 aos 74 anos",
+  "From 55 to 64 years": "Dos 55 aos 64 anos",
+  "From 55 to 74 years": "Dos 55 aos 74 anos",
+  "Fuel oil": "Fuelóleo",
+  "Furnishings, household equipment and routine household maintenance": "Equipamento e manutenção da casa",
+  "Gas oil and diesel oil (excluding biofuel portion)": "Gasóleo",
+  "Glass packaging": "Embalagens de vidro",
+  "Government sector": "Estado",
+  "Hazardous": "Perigosos",
+  "Hazardous and non-hazardous - total": "Total",
+  "Health": "Saúde",
+  "Heat": "Calor",
+  "High and medium high-technology manufacturing": "Indústria de alta e média-alta tecnologia",
+  "Higher education sector": "Ensino superior",
+  "Housing": "Habitação",
+  "Housing and social exclusion, n.e.c.": "Habitação e exclusão social",
+  "Housing, water, electricity, gas and other fuels": "Habitação, água, eletricidade e combustíveis",
+  "Human health and social work activities": "Saúde e apoio social",
+  "Human immunodeficiency virus [HIV] disease": "VIH",
+  "Hydrogen (H2)": "Hidrogénio",
+  "ICT equipment (gross)": "Equipamento informático e de comunicações",
+  "ICT manufacturing": "Fabrico de equipamento informático",
+  "ICT services": "Serviços informáticos",
+  "Imports of goods": "Importações de bens",
+  "Imports of goods and services": "Importações de bens e serviços",
+  "Imports of services": "Importações de serviços",
+  "Individuals in the labour force (employed and unemployed)": "População ativa",
+  "Individuals who are retired or not in the labour force (excluding students)": "Reformados e inativos",
+  "Individuals with high formal education": "Escolaridade alta",
+  "Individuals with medium formal education": "Escolaridade média",
+  "Individuals with no or low formal education": "Escolaridade baixa ou nenhuma",
+  "Individuals, 16 to 24 years old": "Dos 16 aos 24 anos",
+  "Individuals, 25 to 54 years old": "Dos 25 aos 54 anos",
+  "Individuals, 55 to 74 years old": "Dos 55 aos 74 anos",
+  "Industrial confidence indicator": "Confiança na indústria",
+  "Industry (except construction)": "Indústria (sem construção)",
+  "Industry, construction and services (except activities of households as employers and extra-territorial organisations and bodies)": "Indústria, construção e serviços",
+  "Information and Communication Technology - total": "Tecnologias de informação e comunicação",
+  "Information and communication": "Informação e comunicação",
+  "Information service activities": "Serviços de informação",
+  "Inland waterways": "Vias navegáveis interiores",
+  "Job only available with a temporary contract": "Só havia emprego com contrato a prazo",
+  "Kerosene-type jet fuel (excluding biofuel portion)": "Combustível de aviação",
+  "Legal, accounting and management consultancy activities": "Atividades jurídicas, contabilidade e consultoria",
+  "Less than 18 years": "Menos de 18 anos",
+  "Less than 65 years": "Menos de 65 anos",
+  "Less than primary, primary and lower secondary education (levels 0-2)": "Até ao 3.º ciclo do básico",
+  "Liquefied petroleum gases": "Gás de petróleo liquefeito",
+  "Machinery and equipment and weapons systems (gross)": "Máquinas e equipamentos",
+  "Males": "Homens",
+  "Males, 16 to 74 years old": "Homens dos 16 aos 74 anos",
+  "Manufactured gases": "Gases manufaturados",
+  "Manufacturing": "Indústria transformadora",
+  "Materials recovery and savings": "Recuperação e poupança de materiais",
+  "Mathematics": "Matemática",
+  "Metallic packaging": "Embalagens metálicas",
+  "Miscellaneous goods and services": "Outros bens e serviços",
+  "Motor coaches, buses and trolley buses": "Autocarros",
+  "Motor gasoline (excluding biofuel portion)": "Gasolina",
+  "Natural gas": "Gás natural",
+  "Negative decision": "Recusa",
+  "No permanent job found": "Não encontrou emprego permanente",
+  "Noise and radiation": "Ruído e radiação",
+  "Nominal labour productivity per hour worked": "Por hora trabalhada",
+  "Nominal labour productivity per person": "Por pessoa empregada",
+  "Non-hazardous": "Não perigosos",
+  "Non-renewable waste": "Resíduos não renováveis",
+  "Nuclear heat": "Nuclear",
+  "Obese": "Obesidade",
+  "Oil and petroleum products (excluding biofuel portion)": "Petróleo e derivados",
+  "Oil shale and oil sands": "Xisto e areias betuminosas",
+  "Old age": "Velhice",
+  "Old age and survivors": "Velhice e sobrevivência",
+  "Other kerosene": "Outro querosene",
+  "Other liquid biofuels": "Outros biocombustíveis líquidos",
+  "Other machinery and equipment and weapons systems (gross)": "Outras máquinas e equipamentos",
+  "Other reason": "Outro motivo",
+  "Other service activities": "Outros serviços",
+  "Overweight": "Excesso de peso",
+  "Packaging": "Embalagens",
+  "Paper and cardboard packaging": "Embalagens de papel e cartão",
+  "Peat and peat products": "Turfa",
+  "Plastic packaging": "Embalagens de plástico",
+  "Positive decision": "Aceitação",
+  "Positive decision - humanitarian status": "Aceitação: razões humanitárias",
+  "Positive decision - refugee status": "Aceitação: estatuto de refugiado",
+  "Positive decision - subsidiary protection status": "Aceitação: proteção subsidiária",
+  "Postal and courier activities": "Correio e estafetas",
+  "Pre-obese": "Pré-obesidade",
+  "Primary solid biofuels": "Biocombustíveis sólidos",
+  "Private non-profit sector": "Instituições privadas sem fins lucrativos",
+  "Professional, scientific and technical activities": "Atividades profissionais, científicas e técnicas",
+  "Professional, scientific and technical activities; administrative and support service activities": "Atividades profissionais e administrativas",
+  "Protection against noise and vibration": "Proteção contra ruído e vibrações",
+  "Protection against radiation": "Proteção contra radiações",
+  "Protection of biodiversity and landscape": "Biodiversidade e paisagem",
+  "Protection of soil, surface and groundwater": "Solos e águas",
+  "Public administration and defence; compulsory social security": "Administração pública e defesa",
+  "Public administration and defence; compulsory social security; education; human health and social work activities; arts, entertainment and recreation; other service activities": "Administração pública, educação, saúde e outros serviços",
+  "Public administration, defence, education, human health and social work activities": "Administração pública, educação e saúde",
+  "Pure biodiesels": "Biodiesel puro",
+  "Pure biogasoline": "Biogasolina pura",
+  "R&D environmental protection": "Investigação em ambiente",
+  "R&D for noise and radiation": "Investigação em ruído e radiação",
+  "R&D for reduction and control of air emissions": "Investigação em emissões",
+  "R&D for soil, surface and groundwater and biodiversity": "Investigação em solos, águas e biodiversidade",
+  "R&D for waste management": "Investigação em resíduos",
+  "R&D for wastewater management": "Investigação em águas residuais",
+  "Railways": "Comboio",
+  "Railways, inland waterways - sum of available data": "Comboio e vias navegáveis",
+  "Reading": "Leitura",
+  "Real estate activities": "Atividades imobiliárias",
+  "Recreation and culture": "Lazer e cultura",
+  "Reduction and control of greenhouse gases": "Gases com efeito de estufa",
+  "Reduction and control of other air pollutants": "Outros poluentes do ar",
+  "Renewables and biofuels": "Renováveis e biocombustíveis",
+  "Rest of the world": "Resto do mundo",
+  "Restaurants and hotels": "Restaurantes e hotéis",
+  "Retail confidence indicator": "Confiança no comércio a retalho",
+  "Science": "Ciências",
+  "Sea and coastal water transport": "Transporte marítimo",
+  "Seasonally and calendar adjusted data": "Ajustados de sazonalidade e dias úteis",
+  "Security and investigation activities": "Segurança e investigação",
+  "Services confidence indicator": "Confiança nos serviços",
+  "Services of the business economy": "Serviços às empresas",
+  "Services required by STS regulation (for the service producer prices indicator)": "Serviços (total)",
+  "Severe": "Grave",
+  "Share of exports to EU in total exports (%)": "Exportações para a UE (% do total)",
+  "Share of imports from EU in total imports (%)": "Importações da UE (% do total)",
+  "Sickness/health care": "Doença e cuidados de saúde",
+  "Sickness/healthcare and disability": "Doença, saúde e deficiência",
+  "Social exclusion, n.e.c.": "Exclusão social",
+  "Solar thermal": "Solar térmica",
+  "Solid fossil fuels": "Combustíveis fósseis sólidos",
+  "Some": "Moderada",
+  "Some or severe": "Moderada ou grave",
+  "Students": "Estudantes",
+  "Survivors": "Sobrevivência",
+  "Telecommunications": "Telecomunicações",
+  "Tertiary education (levels 5-8)": "Ensino superior",
+  "Thirty-year average": "Média de 30 anos",
+  "Total": "Total",
+  "Total - all NACE activities": "Todas as atividades",
+  "Total construction (gross)": "Construção",
+  "Total environmental purposes for environmental protection": "Total",
+  "Total fixed assets (gross)": "Total",
+  "Total knowledge-intensive services": "Serviços intensivos em conhecimento",
+  "Trains": "Comboio",
+  "Trains, motor coaches, buses and trolley buses - sum of available data": "Comboio e autocarro",
+  "Transport": "Transportes",
+  "Transport equipment (gross)": "Material de transporte",
+  "Transportation and storage": "Transportes e armazenagem",
+  "Tuberculosis": "Tuberculose",
+  "Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)": "Sem ajustamentos",
+  "Underemployed persons working part-time": "Subemprego a tempo parcial",
+  "Unemployed": "Desempregados",
+  "Unemployment": "Desemprego",
+  "Upper secondary and post-secondary non-tertiary education (levels 3 and 4)": "Secundário e pós-secundário",
+  "Viral hepatitis and sequelae of viral hepatitis": "Hepatite viral",
+  "Warehousing and storage": "Armazenagem",
+  "Waste management": "Gestão de resíduos",
+  "Wastewater management": "Águas residuais",
+  "Wholesale and retail trade, transport, accommodation and food service activities": "Comércio, transportes, alojamento e restauração",
+  "Wholesale and retail trade; repair of motor vehicles and motorcycles": "Comércio e reparação de veículos",
+  "Wholesale and retail trade; transport; accommodation and food service activities; information and communication": "Comércio, transportes, alojamento, restauração e comunicações",
+  "Wooden packaging": "Embalagens de madeira",
+  "Y_GE15": "15 ou mais anos",
+  "Other buildings and structures (gross)": "Outros edifícios e construções",
+  "Intellectual property products (gross)": "Propriedade intelectual (software, investigação…)",
+  "Recreation, sport and culture": "Lazer, desporto e cultura",
+  "Education services": "Educação",
+  "Restaurants and accommodation services": "Restaurantes e alojamento",
+  "Insurance and financial services": "Seguros e serviços financeiros",
+  "Personal care, social protection and miscellaneous goods and services": "Cuidados pessoais e outros bens e serviços",
+  "Non-energy industrial goods": "Bens industriais sem energia",
+  "Energy": "Energia",
+  "Services (overall index excluding goods)": "Serviços",
+  "First decile": "1.º decil",
+  "Second decile": "2.º decil",
+  "Third decile": "3.º decil",
+  "Fourth decile": "4.º decil",
+  "Fifth decile": "5.º decil",
+  "Sixth decile": "6.º decil",
+  "Seventh decile": "7.º decil",
+  "Eighth decile": "8.º decil",
+  "Ninth decile": "9.º decil",
+  "Top cut-off point": "Limite superior",
+  "Ninety-fifth percentile": "Percentil 95",
+  "Ninety-ninth percentile": "Percentil 99"
+ }
+}

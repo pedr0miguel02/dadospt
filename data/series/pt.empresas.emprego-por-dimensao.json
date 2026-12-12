@@ -1,0 +1,106 @@
+{
+  "id": "pt.empresas.emprego-por-dimensao",
+  "slug": "emprego-por-dimensao-das-empresas",
+  "nome": "Emprego por dimensão das empresas",
+  "pergunta": "Quem emprega os portugueses?",
+  "tema": "empresas",
+  "comparacoes": [
+    "pt.empresas.emprego-por-dimensao.micro",
+    "pt.empresas.emprego-por-dimensao.10-19",
+    "pt.empresas.emprego-por-dimensao.20-49",
+    "pt.empresas.emprego-por-dimensao.medias",
+    "pt.empresas.emprego-por-dimensao.grandes"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Dimensão da empresa",
+      "ids": [
+        "pt.empresas.emprego-por-dimensao.micro",
+        "pt.empresas.emprego-por-dimensao.10-19",
+        "pt.empresas.emprego-por-dimensao.20-49",
+        "pt.empresas.emprego-por-dimensao.medias",
+        "pt.empresas.emprego-por-dimensao.grandes"
+      ],
+      "parte_do_total": true
+    }
+  ],
+  "rotulo": "Todas as empresas",
+  "rotulo_categoria": null,
+  "explicacao": "Pessoas ao serviço das empresas da indústria, construção e serviços, no total e por dimensão da empresa (número de pessoas ao serviço). A vista «Valor acrescentado» mostra a riqueza criada por cada grupo de empresas.",
+  "como_ler": "Compare a linha de cada dimensão nas duas vistas: as micro e pequenas empresas empregam uma grande parte das pessoas, mas criam uma parte menor do valor. A série começa em 2021, com a nova metodologia europeia.",
+  "como_ler_agregado": null,
+  "vistas": [
+    {
+      "serie": "pt.empresas.valor-por-dimensao",
+      "rotulo": "Valor acrescentado"
+    }
+  ],
+  "unidade": "pessoas",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Pessoas ao serviço",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=pt",
+    "citacao": "Eurostat, Enterprise statistics by size class (sbs_sc_ovw), persons employed, industry, construction and services",
+    "codigo": {
+      "dataset": "sbs_sc_ovw",
+      "filtros": {
+        "geo": "PT",
+        "indic_sbs": "EMP_NR",
+        "nace_r2": "B-S_X_O_S94"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?lang=EN&geo=PT&indic_sbs=EMP_NR&nace_r2=B-S_X_O_S94&size_emp=TOTAL&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-09-30T11:00:00+0200",
+    "recolhido_em": "2026-11-21T15:34:50Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-06-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 4116533.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 4362436.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 4614470.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 4802474.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b4f11b42568851e2"
+}

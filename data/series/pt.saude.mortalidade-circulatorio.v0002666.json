@@ -1,0 +1,116 @@
+{
+  "id": "pt.saude.mortalidade-circulatorio.v0002666",
+  "slug": null,
+  "nome": "Mortalidade por doenças cardiovasculares (indicador 0002666)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "óbitos por mil habitantes",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0002666/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Taxa de mortalidade por doenças do aparelho circulatório (‰), INE, Óbitos por causas de morte (indicador 0002666)",
+    "codigo": {
+      "varcd": "0002666",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0002666&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2001",
+    "publicado_pela_fonte": "2009-07-31",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-08T11:17:32Z",
+    "ultima_tentativa": "2026-12-08T11:17:32Z",
+    "proxima_publicacao_esperada": "2004-11-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": "Série descontinuada pela fonte; mantida pelo histórico.",
+  "observacoes": [
+    {
+      "periodo": "1992",
+      "valor": 4.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 4.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 4.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 4.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 4.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 4.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 4.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 4.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 3.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e64967b05ab44433"
+}

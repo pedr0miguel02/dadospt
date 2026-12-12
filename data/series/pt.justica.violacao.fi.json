@@ -1,0 +1,187 @@
+{
+  "id": "pt.justica.violacao.fi",
+  "slug": null,
+  "nome": "Violação registada (Finlândia)",
+  "pergunta": null,
+  "tema": "justica-e-seguranca",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Finlândia",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": "São ocorrências registadas pelas polícias: dependem também de as vítimas apresentarem queixa e das regras de registo de cada país, o que pesa na comparação.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=pt",
+    "citacao": "Eurostat, Police-recorded offences by offence category (crim_off_cat), rape, per hundred thousand inhabitants (Finlândia)",
+    "codigo": {
+      "dataset": "crim_off_cat",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "P_HTHAB",
+        "iccs": "ICCS03011"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?lang=EN&geo=FI&unit=P_HTHAB&iccs=ICCS03011&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-25T23:00:00+0100",
+    "recolhido_em": "2026-11-21T16:12:45Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-05-15"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2008",
+      "valor": 17.26,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 12.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 15.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 19.33,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 18.68,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 17.97,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 18.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 19.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 21.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 22.62,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 25.27,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 27.38,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 27.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 36.23,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 33.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 43.42,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 53.25,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "4b09eb73cc40529c"
+}

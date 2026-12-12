@@ -1,0 +1,334 @@
+{
+  "id": "pt.saude.despesa-publica-pib",
+  "slug": null,
+  "nome": "Despesa pública com a saúde em % do PIB",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [
+    "pt.saude.despesa-publica-pib.eu27_2020",
+    "pt.saude.despesa-publica-pib.ea21",
+    "pt.saude.despesa-publica-pib.be",
+    "pt.saude.despesa-publica-pib.bg",
+    "pt.saude.despesa-publica-pib.cz",
+    "pt.saude.despesa-publica-pib.dk",
+    "pt.saude.despesa-publica-pib.de",
+    "pt.saude.despesa-publica-pib.ee",
+    "pt.saude.despesa-publica-pib.ie",
+    "pt.saude.despesa-publica-pib.el",
+    "pt.saude.despesa-publica-pib.es",
+    "pt.saude.despesa-publica-pib.fr",
+    "pt.saude.despesa-publica-pib.hr",
+    "pt.saude.despesa-publica-pib.it",
+    "pt.saude.despesa-publica-pib.cy",
+    "pt.saude.despesa-publica-pib.lv",
+    "pt.saude.despesa-publica-pib.lt",
+    "pt.saude.despesa-publica-pib.lu",
+    "pt.saude.despesa-publica-pib.hu",
+    "pt.saude.despesa-publica-pib.mt",
+    "pt.saude.despesa-publica-pib.nl",
+    "pt.saude.despesa-publica-pib.at",
+    "pt.saude.despesa-publica-pib.pl",
+    "pt.saude.despesa-publica-pib.ro",
+    "pt.saude.despesa-publica-pib.si",
+    "pt.saude.despesa-publica-pib.sk",
+    "pt.saude.despesa-publica-pib.fi",
+    "pt.saude.despesa-publica-pib.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.saude.despesa-publica-pib.eu27_2020",
+        "pt.saude.despesa-publica-pib.ea21",
+        "pt.saude.despesa-publica-pib.be",
+        "pt.saude.despesa-publica-pib.bg",
+        "pt.saude.despesa-publica-pib.cz",
+        "pt.saude.despesa-publica-pib.dk",
+        "pt.saude.despesa-publica-pib.de",
+        "pt.saude.despesa-publica-pib.ee",
+        "pt.saude.despesa-publica-pib.ie",
+        "pt.saude.despesa-publica-pib.el",
+        "pt.saude.despesa-publica-pib.es",
+        "pt.saude.despesa-publica-pib.fr",
+        "pt.saude.despesa-publica-pib.hr",
+        "pt.saude.despesa-publica-pib.it",
+        "pt.saude.despesa-publica-pib.cy",
+        "pt.saude.despesa-publica-pib.lv",
+        "pt.saude.despesa-publica-pib.lt",
+        "pt.saude.despesa-publica-pib.lu",
+        "pt.saude.despesa-publica-pib.hu",
+        "pt.saude.despesa-publica-pib.mt",
+        "pt.saude.despesa-publica-pib.nl",
+        "pt.saude.despesa-publica-pib.at",
+        "pt.saude.despesa-publica-pib.pl",
+        "pt.saude.despesa-publica-pib.ro",
+        "pt.saude.despesa-publica-pib.si",
+        "pt.saude.despesa-publica-pib.sk",
+        "pt.saude.despesa-publica-pib.fi",
+        "pt.saude.despesa-publica-pib.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Despesa das administrações públicas com a saúde (função COFOG), em percentagem do PIB.",
+  "como_ler": "Mede o peso desta despesa no conjunto da economia, e não na despesa do Estado. Pode subir por aumentar a despesa ou por o PIB crescer menos.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em % do PIB",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=pt",
+    "citacao": "Eurostat, General government expenditure by function (COFOG) (gov_10a_exp), health, total general government expenditure, percentage of gross domestic product",
+    "codigo": {
+      "dataset": "gov_10a_exp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sector": "S13",
+        "na_item": "TE",
+        "unit": "PC_GDP",
+        "cofog99": "GF07"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=EN&geo=PT&sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF07&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-10-21T23:00:00+0200",
+    "recolhido_em": "2026-11-23T19:56:34Z",
+    "ultima_verificacao": "2026-12-09T06:17:28Z",
+    "ultima_tentativa": "2026-12-09T06:17:28Z",
+    "proxima_publicacao_esperada": "2027-02-24"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 5.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 5.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 5.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 6.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 6.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 6.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 7.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 7.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 7.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 8.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 7.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 6.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 6.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 6.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 6.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 7.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 7.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 6.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 6.8,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "995454711927517c"
+}

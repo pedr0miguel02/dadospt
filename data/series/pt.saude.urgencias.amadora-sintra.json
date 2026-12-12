@@ -1,0 +1,91 @@
+{
+  "id": "pt.saude.urgencias.amadora-sintra",
+  "slug": null,
+  "nome": "Atendimentos nas urgências (Amadora / Sintra)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Amadora / Sintra",
+  "rotulo_categoria": null,
+  "explicacao": "Atendimentos nos serviços de urgência dos hospitais do SNS em Portugal continental, em cada ano: urgência geral, pediátrica, obstétrica e psiquiátrica. Cada ida às urgências conta como um atendimento, por isso a mesma pessoa pode contar várias vezes. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.",
+  "como_ler": "O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais. O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro. As outras vistas separam os tipos de urgência, que fazem parte do total. Nem todos os hospitais os registam à parte: nalguns, a urgência pediátrica, obstétrica ou psiquiátrica conta na geral. Menos atendimentos podem querer dizer menos doença, mas também mais casos resolvidos antes de chegar ao hospital, por exemplo na linha SNS 24 ou nos centros de saúde.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "atendimentos",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Todas",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/atendimentos-por-tipo-de-urgencia-hospitalar-link/",
+    "citacao": "Portal da Transparência do SNS, Atendimentos por Tipo de Urgência Hospitalar, total de urgências (valor acumulado até dezembro); total de Portugal continental somado por nós a partir dos valores publicados por hospital (Amadora / Sintra)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "atendimentos-por-tipo-de-urgencia-hospitalar-link",
+          "data": "tempo",
+          "unidade": "instituicao",
+          "anual": true,
+          "campos": [
+            "total_urgencias",
+            "urgencias_geral",
+            "urgencias_pediatricas",
+            "urgencia_obstetricia",
+            "urgencia_psiquiatrica"
+          ]
+        }
+      ],
+      "nomes": {
+        "Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde",
+        "Almada-Seixal": "Almada / Seixal",
+        "Amadora/Sintra": "Amadora / Sintra",
+        "Barcelos/Esposende": "Barcelos / Esposende",
+        "Dão-Lafões": "Viseu Dão-Lafões",
+        "Loures-Odivelas": "Loures / Odivelas",
+        "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro",
+        "Vila Nova de Gaia/Espinho": "Gaia / Espinho",
+        "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra",
+        "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa",
+        "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"
+      }
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-11-21T17:33:11Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-03-16"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2024",
+      "valor": 253075.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:33:11Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 218691.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:33:11Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "dd494c769288d28d"
+}

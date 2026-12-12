@@ -1,0 +1,351 @@
+{
+  "id": "pt.rendimentos.remuneracoes-pib",
+  "slug": "peso-das-remuneracoes-no-pib",
+  "nome": "Peso das remunerações no PIB",
+  "pergunta": "Que parte do que se produz vai para quem trabalha por conta de outrem?",
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [
+    "pt.rendimentos.remuneracoes-pib.eu27_2020",
+    "pt.rendimentos.remuneracoes-pib.ea",
+    "pt.rendimentos.remuneracoes-pib.be",
+    "pt.rendimentos.remuneracoes-pib.bg",
+    "pt.rendimentos.remuneracoes-pib.cz",
+    "pt.rendimentos.remuneracoes-pib.dk",
+    "pt.rendimentos.remuneracoes-pib.de",
+    "pt.rendimentos.remuneracoes-pib.ee",
+    "pt.rendimentos.remuneracoes-pib.ie",
+    "pt.rendimentos.remuneracoes-pib.el",
+    "pt.rendimentos.remuneracoes-pib.es",
+    "pt.rendimentos.remuneracoes-pib.fr",
+    "pt.rendimentos.remuneracoes-pib.hr",
+    "pt.rendimentos.remuneracoes-pib.it",
+    "pt.rendimentos.remuneracoes-pib.cy",
+    "pt.rendimentos.remuneracoes-pib.lv",
+    "pt.rendimentos.remuneracoes-pib.lt",
+    "pt.rendimentos.remuneracoes-pib.lu",
+    "pt.rendimentos.remuneracoes-pib.hu",
+    "pt.rendimentos.remuneracoes-pib.mt",
+    "pt.rendimentos.remuneracoes-pib.nl",
+    "pt.rendimentos.remuneracoes-pib.at",
+    "pt.rendimentos.remuneracoes-pib.pl",
+    "pt.rendimentos.remuneracoes-pib.ro",
+    "pt.rendimentos.remuneracoes-pib.si",
+    "pt.rendimentos.remuneracoes-pib.sk",
+    "pt.rendimentos.remuneracoes-pib.fi",
+    "pt.rendimentos.remuneracoes-pib.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.rendimentos.remuneracoes-pib.eu27_2020",
+        "pt.rendimentos.remuneracoes-pib.ea",
+        "pt.rendimentos.remuneracoes-pib.be",
+        "pt.rendimentos.remuneracoes-pib.bg",
+        "pt.rendimentos.remuneracoes-pib.cz",
+        "pt.rendimentos.remuneracoes-pib.dk",
+        "pt.rendimentos.remuneracoes-pib.de",
+        "pt.rendimentos.remuneracoes-pib.ee",
+        "pt.rendimentos.remuneracoes-pib.ie",
+        "pt.rendimentos.remuneracoes-pib.el",
+        "pt.rendimentos.remuneracoes-pib.es",
+        "pt.rendimentos.remuneracoes-pib.fr",
+        "pt.rendimentos.remuneracoes-pib.hr",
+        "pt.rendimentos.remuneracoes-pib.it",
+        "pt.rendimentos.remuneracoes-pib.cy",
+        "pt.rendimentos.remuneracoes-pib.lv",
+        "pt.rendimentos.remuneracoes-pib.lt",
+        "pt.rendimentos.remuneracoes-pib.lu",
+        "pt.rendimentos.remuneracoes-pib.hu",
+        "pt.rendimentos.remuneracoes-pib.mt",
+        "pt.rendimentos.remuneracoes-pib.nl",
+        "pt.rendimentos.remuneracoes-pib.at",
+        "pt.rendimentos.remuneracoes-pib.pl",
+        "pt.rendimentos.remuneracoes-pib.ro",
+        "pt.rendimentos.remuneracoes-pib.si",
+        "pt.rendimentos.remuneracoes-pib.sk",
+        "pt.rendimentos.remuneracoes-pib.fi",
+        "pt.rendimentos.remuneracoes-pib.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Remunerações dos trabalhadores por conta de outrem em percentagem do PIB: os salários brutos e as contribuições sociais pagas pelos empregadores. As outras vistas separam as duas partes.",
+  "como_ler": "Responde a uma pergunta que o salário médio deixa em aberto: que parte do valor produzido na economia vai para os trabalhadores por conta de outrem. Não conta o rendimento de quem trabalha por conta própria nem dos empresários, que fica nos lucros e rendimentos mistos; por isso, o peso depende também de quantas pessoas trabalham por conta de outrem.",
+  "como_ler_agregado": null,
+  "vistas": [
+    {
+      "serie": "pt.rendimentos.salarios-pib",
+      "rotulo": "Salários"
+    },
+    {
+      "serie": "pt.rendimentos.contribuicoes-empregadores-pib",
+      "rotulo": "Contribuições dos empregadores"
+    }
+  ],
+  "unidade": "% do PIB",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Total",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=pt",
+    "citacao": "Eurostat, GDP and main components (nama_10_gdp), compensation of employees, percentage of gross domestic product",
+    "codigo": {
+      "dataset": "nama_10_gdp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_GDP",
+        "na_item": [
+          "D1",
+          "D11",
+          "D12"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=PT&unit=PC_GDP&na_item=D1&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-09T23:00:00+0100",
+    "recolhido_em": "2026-11-21T20:07:07Z",
+    "ultima_verificacao": "2026-12-10T03:40:18Z",
+    "ultima_tentativa": "2026-12-10T03:40:18Z",
+    "proxima_publicacao_esperada": "2027-03-11"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 46.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 47.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 47.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 47.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 47.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 48.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 48.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 48.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 47.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 47.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 47.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 46.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 46.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 46.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 47.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 47.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 46.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 44.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 44.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 44.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 43.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 43.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 43.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 44.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 45.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 48.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 47.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 46.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 47.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 47.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 48.2,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "739671d67bd4e7f4"
+}

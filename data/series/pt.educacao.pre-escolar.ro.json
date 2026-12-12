@@ -1,0 +1,126 @@
+{
+  "id": "pt.educacao.pre-escolar.ro",
+  "slug": null,
+  "nome": "Crianças no pré-escolar (Roménia)",
+  "pergunta": null,
+  "tema": "educacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Roménia",
+  "rotulo_categoria": null,
+  "explicacao": "Taxa de participação na educação pré-escolar (jardim de infância) das crianças entre os 3 anos e a idade de entrada no 1.º ano do ensino básico.",
+  "como_ler": "Valores próximos de 100 % indicam uma cobertura quase universal, a avaliar face à meta de 96 % estabelecida pela UE para 2030.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das crianças dos 3 anos à idade do 1.º ano",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 96.0,
+    "rotulo": "Meta da UE para 2030"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enra21/default/table?lang=pt",
+    "citacao": "Eurostat, Pupils from age 3 to the starting age of compulsory education at primary level, by sex (educ_uoe_enra21), % of the population of the corresponding age (Roménia)",
+    "codigo": {
+      "dataset": "educ_uoe_enra21",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sex": "T",
+        "unit": "PC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_enra21?lang=EN&geo=RO&sex=T&unit=PC&sinceTimePeriod=2019"
+  },
+  "datas": {
+    "ultimo_periodo": "2019",
+    "publicado_pela_fonte": "2026-12-10T11:00:00+0100",
+    "recolhido_em": "2026-10-07T18:18:54Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2022-10-02"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2022-10-02; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2013",
+      "valor": 84.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 84.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 84.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 84.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 81.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 78.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "48a9624505480b4b"
+}

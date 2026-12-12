@@ -1,0 +1,101 @@
+{
+  "id": "pt.digital.incidentes-seguranca.cy",
+  "slug": null,
+  "nome": "Empresas com incidentes de segurança informática (Chipre)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Chipre",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das empresas com 10 ou mais pessoas ao serviço que tiveram, num ano, um incidente de segurança informática com consequências: serviços indisponíveis, dados destruídos ou divulgados. Inclui ataques e também falhas acidentais.",
+  "como_ler": "O inquérito faz esta pergunta de dois em dois anos.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das empresas com 10 ou mais pessoas",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_cisce_ic/default/table?lang=pt",
+    "citacao": "Eurostat, Security incidents and consequences (isoc_cisce_ic), enterprises with 10 or more persons employed, any consequence (Chipre)",
+    "codigo": {
+      "dataset": "isoc_cisce_ic",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_ENT",
+        "size_emp": "GE10",
+        "nace_r2": "C10-S951_X_K",
+        "indic_is": "E_SEC2IANY"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_cisce_ic?lang=EN&geo=CY&unit=PC_ENT&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_SEC2IANY&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-06-15T11:00:00+0200",
+    "recolhido_em": "2026-11-21T16:12:45Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2022",
+      "valor": 14.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 12.91,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1ad9bc53a895c784"
+}

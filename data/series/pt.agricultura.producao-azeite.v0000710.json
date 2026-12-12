@@ -1,0 +1,114 @@
+{
+  "id": "pt.agricultura.producao-azeite.v0000710",
+  "slug": null,
+  "nome": "Produção de azeite (indicador 0000710)",
+  "pergunta": null,
+  "tema": "agricultura-e-pescas",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "milhões de hectolitros",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0000710/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Azeite produzido (hl), INE, Inquérito anual à produção de azeite (indicador 0000710)",
+    "codigo": {
+      "varcd": "0000710",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T",
+        "Dim4": "T",
+        "Dim5": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0000710&lang=PT&Dim2=PT&Dim3=T&Dim4=T&Dim5=T",
+    "escala": 1e-06
+  },
+  "datas": {
+    "ultimo_periodo": "2003",
+    "publicado_pela_fonte": "2007-05-15",
+    "recolhido_em": "2026-12-01T11:02:07Z",
+    "ultima_verificacao": "2026-12-08T11:17:32Z",
+    "ultima_tentativa": "2026-12-08T11:17:32Z",
+    "proxima_publicacao_esperada": "2005-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": "Série descontinuada pela fonte; mantida pelo histórico.",
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 0.477728,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 0.452038,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 0.423584,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 0.360948,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 0.512264,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 0.249433,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 0.349502,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 0.310474,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 0.364976,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:02:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "10636dcdc5e4aa40"
+}

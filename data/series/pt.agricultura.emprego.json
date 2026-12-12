@@ -1,0 +1,333 @@
+{
+  "id": "pt.agricultura.emprego",
+  "slug": "emprego-na-agricultura",
+  "nome": "Emprego na agricultura e pescas",
+  "pergunta": "Quantas pessoas trabalham na agricultura?",
+  "tema": "agricultura-e-pescas",
+  "comparacoes": [
+    "pt.agricultura.emprego.be",
+    "pt.agricultura.emprego.bg",
+    "pt.agricultura.emprego.cz",
+    "pt.agricultura.emprego.dk",
+    "pt.agricultura.emprego.de",
+    "pt.agricultura.emprego.ee",
+    "pt.agricultura.emprego.ie",
+    "pt.agricultura.emprego.el",
+    "pt.agricultura.emprego.es",
+    "pt.agricultura.emprego.fr",
+    "pt.agricultura.emprego.hr",
+    "pt.agricultura.emprego.it",
+    "pt.agricultura.emprego.cy",
+    "pt.agricultura.emprego.lv",
+    "pt.agricultura.emprego.lt",
+    "pt.agricultura.emprego.lu",
+    "pt.agricultura.emprego.hu",
+    "pt.agricultura.emprego.mt",
+    "pt.agricultura.emprego.nl",
+    "pt.agricultura.emprego.at",
+    "pt.agricultura.emprego.pl",
+    "pt.agricultura.emprego.ro",
+    "pt.agricultura.emprego.si",
+    "pt.agricultura.emprego.sk",
+    "pt.agricultura.emprego.fi",
+    "pt.agricultura.emprego.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.agricultura.emprego.be",
+        "pt.agricultura.emprego.bg",
+        "pt.agricultura.emprego.cz",
+        "pt.agricultura.emprego.dk",
+        "pt.agricultura.emprego.de",
+        "pt.agricultura.emprego.ee",
+        "pt.agricultura.emprego.ie",
+        "pt.agricultura.emprego.el",
+        "pt.agricultura.emprego.es",
+        "pt.agricultura.emprego.fr",
+        "pt.agricultura.emprego.hr",
+        "pt.agricultura.emprego.it",
+        "pt.agricultura.emprego.cy",
+        "pt.agricultura.emprego.lv",
+        "pt.agricultura.emprego.lt",
+        "pt.agricultura.emprego.lu",
+        "pt.agricultura.emprego.hu",
+        "pt.agricultura.emprego.mt",
+        "pt.agricultura.emprego.nl",
+        "pt.agricultura.emprego.at",
+        "pt.agricultura.emprego.pl",
+        "pt.agricultura.emprego.ro",
+        "pt.agricultura.emprego.si",
+        "pt.agricultura.emprego.sk",
+        "pt.agricultura.emprego.fi",
+        "pt.agricultura.emprego.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de pessoas empregadas na agricultura, produção animal, caça, floresta e pesca, em milhares, segundo as contas nacionais publicadas pelo Eurostat.",
+  "como_ler": "Conta pessoas, a tempo inteiro ou parcial. Muitos agricultores trabalham na exploração da família só parte do tempo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "mil pessoas",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10_e/default/table?lang=pt",
+    "citacao": "Eurostat, Employment by A*10 industry breakdowns, agriculture, forestry and fishing, total employment domestic concept, thousand persons (nama_10_a10_e)",
+    "codigo": {
+      "dataset": "nama_10_a10_e",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "nace_r2": "A",
+        "na_item": "EMP_DC",
+        "unit": "THS_PER"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?lang=EN&geo=PT&nace_r2=A&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-07T11:00:00+0100",
+    "recolhido_em": "2026-11-25T01:46:30Z",
+    "ultima_verificacao": "2026-12-08T06:17:23Z",
+    "ultima_tentativa": "2026-12-08T06:17:23Z",
+    "proxima_publicacao_esperada": "2027-04-20"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 655.32,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 665.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 669.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 643.78,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 620.36,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 634.64,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 651.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 634.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 637.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 610.49,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 598.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 596.79,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 586.12,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 580.38,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 571.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 543.18,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 512.36,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 507.09,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 469.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 437.87,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 408.08,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 382.77,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 371.53,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 356.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 324.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 319.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 311.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 300.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 301.12,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 280.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 257.54,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "290f2a59c6d0a6e4"
+}

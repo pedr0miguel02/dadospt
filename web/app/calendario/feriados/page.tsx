@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+
+import { Feriados } from "@/components/calendario/Feriados";
+import { Pagina } from "@/components/Pagina";
+import { anosDoCalendario, FERIADOS_MUNICIPAIS, opcoesConcelhos } from "@/lib/calendarioDados";
+
+export const metadata: Metadata = {
+  title: "Feriados",
+  description: "Feriados nacionais, regionais e municipais de 2026 em diante: o próximo feriado, os fins de semana prolongados, as pontes e os dias úteis de cada mês.",
+  alternates: { canonical: "/calendario/feriados" },
+};
+
+export default async function PaginaFeriados() {
+  const concelhos = await opcoesConcelhos();
+  return (
+    <Pagina>
+      <div className="pagina-cal">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <Link href="/calendario">Calendário</Link>
+        </nav>
+        <header className="tema-cabeca">
+          <h1>Feriados</h1>
+          <p className="tema-resumo">
+            Os feriados de cada ano, com os do continente, dos Açores ou da Madeira e o feriado municipal do concelho que escolher.
+          </p>
+        </header>
+        <Feriados municipais={FERIADOS_MUNICIPAIS} concelhos={concelhos} anos={anosDoCalendario()} />
+        <section className="cal-fontes" aria-labelledby="cal-fontes">
+          <h2 id="cal-fontes">De onde vêm as datas</h2>
+          <ul>
+            <li>
+              Feriados nacionais: Código do Trabalho (Lei n.º 7/2009), artigo 234.º
+              (13 feriados obrigatórios). A Sexta-feira Santa pode ser observada noutro dia com significado local no período da Páscoa.
+            </li>
+            <li>
+              Carnaval e feriado municipal: Código do Trabalho, artigo 235.º.
+              São feriados facultativos: só são dia de descanso quando a convenção coletiva, o contrato de trabalho ou o empregador o
+              preveem. No setor privado, o feriado municipal é o do concelho onde se trabalha.
+            </li>
+            <li>
+              Açores: Dia da Região Autónoma dos Açores, na Segunda-feira do Espírito Santo (Decreto Regional n.º 13/80/A). Madeira:
+              Dia da Autonomia, 2 de abril (Decreto Legislativo Regional n.º 17/2024/M, desde 2025), Dia da Região, 1 de julho, e
+              Primeira Oitava, 26 de dezembro (Decreto Legislativo Regional n.º 18/2002/M).
+            </li>
+            <li>
+              Feriados municipais: fixados por cada assembleia municipal, que os pode mudar.
+            </li>
+            <li>As datas que dependem da Páscoa (Carnaval, Sexta-feira Santa, Corpo de Deus e outras) calculam-se pela regra da Páscoa.</li>
+          </ul>
+        </section>
+      </div>
+    </Pagina>
+  );
+}

@@ -1,0 +1,58 @@
+"use client";
+
+/**
+ * Um mapa dos 308 concelhos com o período à escolha, para os valores das câmaras municipais
+ * (prazo médio de pagamentos ou dívida total). Os desenhos só se carregam no navegador.
+ */
+import { useEffect, useState } from "react";
+
+import { MapaTerritorio } from "@/components/MapaTerritorio";
+import { classesMapa, type ClasseMapa } from "@/lib/escalaMapa";
+import { geometria as carregar, type Geometria } from "@/lib/mapaTerritorio";
+import type { Frequencia } from "@/lib/tipos";
+
+/** Classes fixas do prazo médio de pagamentos, iguais em todos os trimestres. */
+const LIMITES_PMP = [15, 30, 60, 90];
+const ROTULOS_PMP = ["Menos de 15", "15 a 30", "30 a 60", "60 a 90", "90 ou mais"];
+function escalaPmp(linhas: { codigo: string; valor: number }[]): { porCodigo: Map<string, number>; classes: ClasseMapa[] } {
+  return {
+    porCodigo: new Map(linhas.map((l) => [l.codigo, LIMITES_PMP.filter((x) => l.valor >= x).length])),
+    classes: ROTULOS_PMP.map((rotulo, indice) => ({ indice, rotulo })),
+  };
+}
+
+export function MapaSerieConcelhos({ nome, periodos, frequencia, valores, unidade, escala, fonte, url, descricao }: {
+  nome: string;
+  periodos: string[];
+  frequencia: Frequencia;
+  valores: Record<string, Record<string, number>>;
+  unidade: string;
+  escala: "pmp" | "quintis";
+  fonte: string;
+  url: string;
+  descricao: string;
+}) {
+  const [geo, setGeo] = useState<Geometria | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    carregar("concelho", null, false).then((g) => { if (vivo) setGeo(g); });
+    return () => { vivo = false; };
+  }, []);
+  return (
+    <MapaTerritorio
+      nome={nome}
+      nivel="concelho"
+      geometria={geo}
+      dados={{ periodos, frequencia, unidade, casas: 0, continente: false, valores, total: {}, fonte, url }}
+      escala={escala === "pmp" ? escalaPmp : classesMapa}
+      textos={{
+        porNivel: "por concelho",
+        ficheiro: "concelhos",
+        todos: "todas as câmaras",
+        descricao,
+        rotuloTotal: () => "",
+        fonteImagem: `Fonte: ${fonte}.`,
+      }}
+    />
+  );
+}

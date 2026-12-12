@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+
+import { Atlas } from "@/components/Atlas";
+import Link from "@/components/Ligacao";
+import { Pagina } from "@/components/Pagina";
+import { indicadoresParaComparar } from "@/lib/comparar";
+import { concelhos } from "@/lib/territorio";
+
+export const metadata: Metadata = {
+  title: "Atlas dos concelhos",
+  description: "Os 308 concelhos de Portugal num gráfico, com dois indicadores oficiais à escolha: rendimentos, população, habitação, educação, saúde e mais.",
+  alternates: { canonical: "/concelhos/atlas" },
+};
+
+export default async function PaginaAtlas() {
+  const indicadores = indicadoresParaComparar("concelho").map((i) => ({ id: i.id, nome: i.nome, tema: i.tema, temaNome: i.temaNome, unidade: i.unidade, casas: i.casas, frequencia: i.frequencia, href: i.href }));
+  const lista = (await concelhos()).map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, distrito: c.distrito })).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
+  const achar = (re: RegExp) => indicadores.find((i) => re.test(i.nome))?.id;
+  const x0 = achar(/^ganho médio mensal/i) ?? indicadores[0].id;
+  const y0 = achar(/envelhecimento/i) ?? achar(/densidade populacional/i) ?? indicadores[1].id;
+  return (
+    <Pagina>
+      <div className="pagina-territorio">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/concelhos">Concelhos</Link>
+        </nav>
+        <header className="tema-cabeca">
+          <h1>Atlas dos concelhos</h1>
+          <p className="tema-resumo">
+            Os 308 concelhos num só gráfico: escolha um indicador para cada eixo e veja onde fica cada concelho. {indicadores.length} indicadores
+            oficiais à escolha.
+          </p>
+        </header>
+        <Atlas indicadores={indicadores} concelhos={lista} x0={x0} y0={y0} />
+      </div>
+    </Pagina>
+  );
+}

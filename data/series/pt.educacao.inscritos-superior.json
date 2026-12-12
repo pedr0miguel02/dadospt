@@ -1,0 +1,178 @@
+{
+  "id": "pt.educacao.inscritos-superior",
+  "slug": "alunos-no-ensino-superior",
+  "nome": "Alunos no ensino superior",
+  "pergunta": "Quantos alunos há nas universidades e politécnicos?",
+  "tema": "educacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Alunos inscritos no ensino superior, universitário e politécnico, público e privado, em cada ano letivo.",
+  "como_ler": "Inclui a totalidade dos inscritos, independentemente do ano do curso em que se encontram. A série junta dois indicadores do INE, depois de confirmado que coincidem nos anos comuns.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "mil alunos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "letivo",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE / DGEEC",
+    "url": "https://www.ine.pt/xurl/indx/0012591/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, com dados da Direção-Geral de Estatísticas da Educação e Ciência, Alunos inscritos no ensino superior (indicadores 0009259 e 0012591, encadeados após confirmação da coincidência nos anos comuns); valores em milhares",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.educacao.inscritos-superior.antiga",
+        "pt.educacao.inscritos-superior.nuts2024"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012591&lang=PT&Dim2=PT&Dim3=T",
+    "escala": 0.001
+  },
+  "datas": {
+    "ultimo_periodo": "2026",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-10-07T18:18:54Z",
+    "ultima_verificacao": "2026-10-07T18:18:54Z",
+    "ultima_tentativa": "2026-10-07T18:18:54Z",
+    "proxima_publicacao_esperada": "2027-12-29"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2007",
+      "valor": 366.729,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 376.917,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 373.002,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 383.627,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 396.268,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 390.273,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 371.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 362.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 349.658,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 356.399,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 361.943,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 372.753,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 385.247,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 396.909,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 411.995,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 433.217,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 446.028,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 448.235,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 456.032,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2026",
+      "valor": 463.26,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b8d5fbc8cf00cb49"
+}

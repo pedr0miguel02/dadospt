@@ -1,0 +1,232 @@
+{
+  "id": "pt.justica.crimes-registados",
+  "slug": "crimes-registados",
+  "nome": "Crimes registados",
+  "pergunta": "Quantos crimes são registados pelas autoridades?",
+  "tema": "justica-e-seguranca",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Crimes registados num ano pelas autoridades policiais e por outras entidades com competência de investigação criminal (GNR, PSP, Polícia Judiciária, Autoridade Tributária e Aduaneira, entre outras), segundo as estatísticas oficiais da justiça.",
+  "como_ler": "Só entram os crimes que chegam ao conhecimento das autoridades, pelo que a evolução reflete também a disponibilidade para apresentar queixa. Desde 2017 mudou a forma de recolha dos crimes registados pela Autoridade Tributária e Aduaneira, o que afeta a comparação com os anos anteriores.",
+  "como_ler_agregado": null,
+  "vistas": [
+    {
+      "serie": "pt.justica.taxa-criminalidade",
+      "rotulo": "Por mil habitantes"
+    }
+  ],
+  "unidade": "mil crimes",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE / DGPJ",
+    "url": "https://www.ine.pt/xurl/indx/0012261/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, com dados da Direção-Geral da Política de Justiça, Crimes registados pelas autoridades policiais, total (indicadores 0000848, 0008073 e 0012261, encadeados após confirmação da coincidência nos anos comuns); valores em milhares",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.justica.crimes.nuts2002",
+        "pt.justica.crimes.nuts2013",
+        "pt.justica.crimes.nuts2024"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012261&lang=PT&Dim2=PT&Dim3=T",
+    "escala": 0.001
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-10-07T22:22:41Z",
+    "ultima_verificacao": "2026-10-07T22:22:41Z",
+    "ultima_tentativa": "2026-10-07T22:22:41Z",
+    "proxima_publicacao_esperada": "2027-03-31"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1998",
+      "valor": 341.122,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 362.589,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 363.294,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 372.17,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 391.599,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 417.383,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 416.42,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 394.71,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 401.215,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 400.332,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 431.977,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 427.787,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 424.252,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 415.325,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 404.917,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 376.403,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 351.311,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 356.032,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 330.872,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 341.95,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 333.223,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 335.614,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 298.797,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 301.394,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 343.845,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 371.995,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 354.878,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 365.802,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "86fd92371838507b"
+}

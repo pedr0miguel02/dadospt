@@ -1,0 +1,244 @@
+{
+  "id": "pt.justica.controlo-corrupcao.es",
+  "slug": null,
+  "nome": "Controlo da corrupção (Espanha)",
+  "pergunta": null,
+  "tema": "justica-e-seguranca",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Espanha",
+  "rotulo_categoria": null,
+  "explicacao": "Pontuação do Banco Mundial, de 0 a 100, sobre a perceção de até que ponto o poder público é usado em proveito privado, incluindo a pequena e a grande corrupção e a captura do Estado por elites e interesses privados.",
+  "como_ler": "Quanto mais alto, melhor o controlo da corrupção. É um indicador de perceção: junta inquéritos a empresas, a cidadãos e a especialistas de várias organizações, e não conta casos de corrupção. Cada valor tem uma margem de erro, pelo que diferenças pequenas entre anos ou entre países podem não ser significativas. Não há valores para 1997, 1999 e 2001, anos em que o indicador não foi calculado. Não há média da UE.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "pontos (0 a 100)",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Banco Mundial",
+    "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+    "citacao": "Banco Mundial, Worldwide Governance Indicators, Control of Corruption: Governance score (0-100) (GOV_WGI_CC_SC) (Espanha)",
+    "codigo": {
+      "indicador": "GOV_WGI_CC_SC",
+      "paises": [
+        "PT",
+        "BE",
+        "BG",
+        "CZ",
+        "DK",
+        "DE",
+        "EE",
+        "IE",
+        "GR",
+        "ES",
+        "FR",
+        "HR",
+        "IT",
+        "CY",
+        "LV",
+        "LT",
+        "LU",
+        "HU",
+        "MT",
+        "NL",
+        "AT",
+        "PL",
+        "RO",
+        "SI",
+        "SK",
+        "FI",
+        "SE"
+      ]
+    },
+    "url_valor": "https://api.worldbank.org/v2/country/ES/indicator/GOV_WGI_CC_SC?format=json&date=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-11",
+    "recolhido_em": "2026-12-07T14:29:20Z",
+    "ultima_verificacao": "2026-12-07T14:43:07Z",
+    "ultima_tentativa": "2026-12-07T14:43:07Z",
+    "proxima_publicacao_esperada": "2027-11-16"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1996",
+      "valor": 78.6257907,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 80.5285,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 77.9852742,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 78.5510875,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 79.0624275,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 72.9891406,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 73.4017834,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 71.812473,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 69.1865419,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 71.1772838,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 68.6953451,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 69.1986327,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 70.7814277,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 70.556487,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 64.0523302,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 60.3235513,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 60.1630142,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 60.8403397,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 60.2632102,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 63.2573865,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 64.7241226,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 63.800057,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 64.7001629,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 64.0945472,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 63.0699487,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 62.6486442,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 61.2051538,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:20Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "cedb91786e0b4d4d"
+}

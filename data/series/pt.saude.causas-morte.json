@@ -1,0 +1,163 @@
+{
+  "id": "pt.saude.causas-morte",
+  "slug": "causas-de-morte",
+  "nome": "Principais causas de morte",
+  "pergunta": "De que se morre em Portugal?",
+  "tema": "saude",
+  "comparacoes": [
+    "pt.saude.causas-morte.tumores",
+    "pt.saude.causas-morte.respiratorias",
+    "pt.saude.causas-morte.demencias",
+    "pt.saude.causas-morte.causas-externas",
+    "pt.saude.causas-morte.covid"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Outras causas",
+      "ids": [
+        "pt.saude.causas-morte.tumores",
+        "pt.saude.causas-morte.respiratorias",
+        "pt.saude.causas-morte.demencias",
+        "pt.saude.causas-morte.causas-externas",
+        "pt.saude.causas-morte.covid"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Doenças do aparelho circulatório",
+  "rotulo_categoria": null,
+  "explicacao": "Mortes por cada 100 mil habitantes pelas principais causas, em taxas padronizadas pela idade (como se a população tivesse sempre a mesma estrutura etária, para se poder comparar ao longo do tempo). A linha principal são as doenças do aparelho circulatório (coração e AVC); as outras causas aparecem como comparação.",
+  "como_ler": "As doenças do aparelho circulatório e os tumores malignos são as duas maiores causas de morte. Em 2020 e 2021 aparece também a covid-19.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table?lang=pt",
+    "citacao": "Eurostat, Causes of death - standardised death rate (hlth_cd_asdr2), per hundred thousand inhabitants",
+    "codigo": {
+      "dataset": "hlth_cd_asdr2",
+      "filtros": {
+        "geo": "PT",
+        "unit": "RT",
+        "sex": "T",
+        "age": "TOTAL",
+        "icd10": [
+          "I",
+          "C",
+          "J",
+          "F01_F03",
+          "V01-Y89",
+          "U071"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?lang=EN&geo=PT&unit=RT&sex=T&age=TOTAL&icd10=I&sinceTimePeriod=2023"
+  },
+  "datas": {
+    "ultimo_periodo": "2023",
+    "publicado_pela_fonte": "2026-06-08T23:00:00+0200",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2026-12-01"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2011",
+      "valor": 321.67,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 325.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 304.77,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 305.76,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 300.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 296.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 287.08,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 287.05,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 278.95,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 285.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 247.92,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 237.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 220.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "f0825dede88474b7"
+}

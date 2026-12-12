@@ -1,0 +1,108 @@
+{
+  "id": "pt.saude.vacina-gripe.at",
+  "slug": null,
+  "nome": "Vacinação contra a gripe dos idosos (Áustria)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Áustria",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das pessoas com 65 ou mais anos vacinadas contra a gripe na época de vacinação.",
+  "como_ler": "A Organização Mundial da Saúde recomenda uma cobertura de pelo menos 75 % nesta idade.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das pessoas com 65 ou mais anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 75.0,
+    "rotulo": "Meta da OMS"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ps_immu/default/table?lang=pt",
+    "citacao": "Eurostat, Vaccination against influenza of population aged 65 and over (hlth_ps_immu) (Áustria)",
+    "codigo": {
+      "dataset": "hlth_ps_immu",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_ps_immu?lang=EN&geo=AT&unit=PC&sinceTimePeriod=2019"
+  },
+  "datas": {
+    "ultimo_periodo": "2019",
+    "publicado_pela_fonte": "2026-07-13T11:00:00+0200",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2022-02-04"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2022-02-04; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2006",
+      "valor": 36.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 20.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2019",
+      "valor": 18.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "48e23baae928603c"
+}

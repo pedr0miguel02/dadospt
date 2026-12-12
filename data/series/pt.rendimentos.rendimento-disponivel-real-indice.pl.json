@@ -1,0 +1,281 @@
+{
+  "id": "pt.rendimentos.rendimento-disponivel-real-indice.pl",
+  "slug": null,
+  "nome": "Rendimento disponível real das famílias (2010 = 100) (Polónia)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Polónia",
+  "rotulo_categoria": null,
+  "explicacao": "Rendimento disponível ajustado das famílias por habitante, descontada a inflação, em índice com 2010 = 100: um valor de 120 quer dizer 20 % mais poder de compra do que em 2010.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "índice (2010 = 100)",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Evolução (2010 = 100)",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "indice",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_ki/default/table?lang=pt",
+    "citacao": "Eurostat, Key indicators of sector accounts (nasa_10_ki), adjusted gross disposable income of households in real terms per capita, index 2010=100 (Polónia)",
+    "codigo": {
+      "dataset": "nasa_10_ki",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC",
+        "sector": "S14_S15",
+        "na_item": [
+          "B7G_R_HAB_GR",
+          "B7G_R_HAB_2010"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasa_10_ki?lang=EN&geo=PL&unit=PC&sector=S14_S15&na_item=B7G_R_HAB_2010&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-16T23:00:00+0100",
+    "recolhido_em": "2026-11-21T20:07:07Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 58.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 61.87,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 65.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 69.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 72.43,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 74.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 77.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 77.27,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 78.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 80.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 81.42,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 84.93,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 88.52,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 91.87,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 96.28,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 100.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2011",
+      "valor": 100.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 101.45,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 102.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 108.74,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 112.23,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 118.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 121.77,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 126.93,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 133.05,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 141.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2021",
+      "valor": 140.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 138.59,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2023",
+      "valor": 143.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 155.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 163.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "8424ec3def4e711e"
+}

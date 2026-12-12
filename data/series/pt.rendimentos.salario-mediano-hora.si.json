@@ -1,0 +1,118 @@
+{
+  "id": "pt.rendimentos.salario-mediano-hora.si",
+  "slug": null,
+  "nome": "Salário mediano por hora (Eslovénia)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Eslovénia",
+  "rotulo_categoria": null,
+  "explicacao": "Ganho bruto por hora que divide os trabalhadores ao meio: metade ganha menos e metade ganha mais. Abrange os trabalhadores por conta de outrem de empresas com 10 ou mais pessoas, sem a administração pública.",
+  "como_ler": "Vem do inquérito europeu à estrutura dos ganhos, feito de quatro em quatro anos (2010, 2014, 2018, 2022...). Ao contrário da média, a mediana não é puxada para cima pelos salários muito altos.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por hora",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_pub2s/default/table?lang=pt",
+    "citacao": "Eurostat, Median hourly earnings, all employees excluding apprentices (earn_ses_pub2s), enterprises with 10 or more employees (Eslovénia)",
+    "codigo": {
+      "dataset": "earn_ses_pub2s",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "EUR",
+        "sex": "T",
+        "sizeclas": "GE10"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_pub2s?lang=EN&geo=SI&unit=EUR&sex=T&sizeclas=GE10&sinceTimePeriod=2022"
+  },
+  "datas": {
+    "ultimo_periodo": "2022",
+    "publicado_pela_fonte": "2026-02-09T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:34:50Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2028-11-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2006",
+      "valor": 5.48,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 7.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 7.32,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 8.04,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 10.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "6b7877b51200b56c"
+}

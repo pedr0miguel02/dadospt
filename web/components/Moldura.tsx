@@ -1,0 +1,186 @@
+import Link from "@/components/Ligacao";
+
+import { dataCurta } from "@/lib/periodos";
+import { CONTACTO, X_URL } from "@/lib/site";
+import { TEMAS } from "@/lib/temas";
+
+import { AlturaCabecalho } from "./AlturaCabecalho";
+import { BotaoCafe } from "./BotaoCafe";
+import { IconeX } from "./IconeX";
+import { LigacaoNav } from "./LigacaoNav";
+import { Marca } from "./Marca";
+import { MarcaViva } from "./MarcaViva";
+import { autarquicas, nacionais, regionais } from "@/lib/eleicoes";
+
+import { MenuPainel, MenuTemas, type ItemMenu, type ItemMenuTema } from "./MenuTemas";
+import { Procurar } from "./Procurar";
+import { TrocaTema } from "./TrocaTema";
+
+export function Logotipo({ classe = "", anima = false }: { classe?: string; anima?: boolean }) {
+  return (
+    <span className={`logo ${classe}`}>
+      {anima ? <MarcaViva className="logo-sinal-viva" classe="logo-sinal" /> : <Marca classe="logo-sinal" />}
+      <span className="logo-texto">
+        <span className="logo-nome">Lusómetro</span>
+        <span className="logo-sub">Um país em dados</span>
+      </span>
+    </span>
+  );
+}
+
+/** As eleições do menu, por ordem alfabética, com quantas há e desde quando. */
+function menuEleicoes(): ItemMenu[] {
+  const leg = nacionais("legislativas").eleicoes;
+  const pres = nacionais("presidenciais").eleicoes;
+  const eur = nacionais("europeias").eleicoes;
+  const aut = autarquicas().eleicoes;
+  const reg = regionais().eleicoes;
+  const desde = (l: { id: string }[]) => l[0]?.id.slice(0, 4) ?? "";
+  return [
+    { href: "/eleicoes/autarquicas", nome: "Autárquicas", icone: "autarquicas", total: aut.length, resumo: `Câmaras, assembleias municipais e de freguesia, desde ${desde(aut)}.` },
+    { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },
+    { href: "/eleicoes/europeias", nome: "Europeias", icone: "europeias", total: eur.length, resumo: `Parlamento Europeu, desde ${desde(eur)}.` },
+    { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas rubrica a rubrica, os impostos, a dívida e os trabalhadores de cada câmara." },
+    { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },
+    { href: "/eleicoes/legislativas", nome: "Legislativas", icone: "legislativas", total: leg.length, resumo: `Assembleia da República, desde a Constituinte de ${desde(leg)}.` },
+    { href: "/orcamento", nome: "Orçamento do Estado", icone: "financas-publicas", resumo: "Como cada partido vota o Orçamento e as propostas de alteração." },
+    { href: "/parlamento", nome: "Parlamento", icone: "parlamento", resumo: "Os deputados, as iniciativas e as votações da legislatura atual." },
+    { href: "/eleicoes/presidenciais", nome: "Presidenciais", icone: "presidenciais", total: pres.length, resumo: `Presidente da República, desde ${desde(pres)}, com as segundas voltas.` },
+    { href: "/presidente", nome: "Presidente da República", icone: "presidenciais", resumo: "Promulgações, vetos e decretos à espera de decisão." },
+    { href: "/eleicoes/regionais", nome: "Regionais", icone: "regionais", total: reg.length, resumo: "Assembleias legislativas da Madeira e dos Açores." },
+  ];
+}
+
+/** Os simuladores do menu, por ordem alfabética. */
+const MENU_SIMULADORES: ItemMenu[] = [
+  { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
+  { href: "/simuladores/escudos", nome: "Escudos e euros", icone: "escudos", resumo: "A conversão nos dois sentidos, à taxa fixa." },
+  { href: "/simuladores/imi", nome: "IMI", icone: "imi", resumo: "O imposto da casa com a taxa de cada município." },
+  { href: "/simuladores/irs", nome: "IRS", icone: "irs", resumo: "O imposto do ano, as deduções e o reembolso." },
+  { href: "/simuladores/iuc", nome: "IUC", icone: "iuc", resumo: "O imposto anual de um carro ou de uma mota." },
+  { href: "/simuladores/onde-fico", nome: "Onde fico eu?", icone: "decis", resumo: "O lugar do seu agregado na distribuição do rendimento." },
+  { href: "/simuladores/inflacao", nome: "Poder de compra", icone: "inflacao", resumo: "Quanto vale hoje o dinheiro de outros anos." },
+  { href: "/simuladores/salario-liquido", nome: "Salário líquido", icone: "salario", resumo: "O líquido, os descontos e o custo para a empresa." },
+];
+
+export function Cabecalho({ temas }: { temas: ItemMenuTema[] }) {
+  return (
+    <header className="cabecalho">
+      <AlturaCabecalho />
+      <div className="cabecalho-linha">
+        <Link href="/" className="logo-ligacao">
+          <Logotipo anima />
+          <span className="sr-only"> (página inicial)</span>
+        </Link>
+        <nav aria-label="Principal" className="nav-principal">
+          <MenuTemas temas={temas} />
+          <LigacaoNav href="/europa">Europa</LigacaoNav>
+          <LigacaoNav href="/concelhos">Concelhos</LigacaoNav>
+          <LigacaoNav href="/distritos">Distritos</LigacaoNav>
+          <LigacaoNav href="/regioes">Regiões</LigacaoNav>
+          <LigacaoNav href="/calendario">Calendário</LigacaoNav>
+          <LigacaoNav href="/meteorologia">Meteorologia</LigacaoNav>
+          <MenuPainel rotulo="Política" prefixo="/eleicoes" itens={menuEleicoes()} />
+          <MenuPainel rotulo="Simuladores" prefixo="/simuladores" itens={MENU_SIMULADORES} />
+          <LigacaoNav href="/indicadores" exato>Indicadores</LigacaoNav>
+          <LigacaoNav href="/fontes">Metodologia</LigacaoNav>
+        </nav>
+        <div className="cabecalho-acoes">
+          <BotaoCafe />
+          <Procurar />
+          <TrocaTema />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+const FONTES = [
+  { nome: "Instituto Nacional de Estatística", url: "https://www.ine.pt" },
+  { nome: "Banco de Portugal", url: "https://bpstat.bportugal.pt" },
+  { nome: "Eurostat", url: "https://ec.europa.eu/eurostat" },
+  { nome: "Banco Central Europeu", url: "https://data.ecb.europa.eu" },
+  { nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" },
+  { nome: "Portal da Transparência do SNS", url: "https://transparencia.sns.gov.pt" },
+  { nome: "Instituto Português do Mar e da Atmosfera", url: "https://www.ipma.pt" },
+  { nome: "Recuperar Portugal", url: "https://recuperarportugal.gov.pt" },
+  { nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt" },
+  { nome: "Direção-Geral das Autarquias Locais", url: "https://portalautarquico.dgal.gov.pt" },
+  { nome: "Ministério da Administração Interna", url: "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx" },
+  { nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt" },
+  { nome: "OCDE", url: "https://data-explorer.oecd.org" },
+  { nome: "Banco Mundial", url: "https://www.worldbank.org/en/publication/worldwide-governance-indicators" },
+];
+
+export function Rodape({ atualizado, total }: { atualizado: string | null; total: number }) {
+  return (
+    <footer className="rodape">
+      <div className="rodape-grelha">
+        <div className="rodape-sobre">
+          <Logotipo classe="logo-rodape" />
+          <p>
+            {total.toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores sobre a economia, as finanças públicas e a sociedade portuguesa, recolhidos e validados
+            automaticamente a partir das fontes oficiais. Sem estimativas próprias.
+          </p>
+          {atualizado && <p className="rodape-data">Última verificação das fontes: {dataCurta(atualizado)}.</p>}
+          <div className="rodape-sociais">
+            <a className="rodape-social" href={X_URL} rel="noopener me">
+              <IconeX tamanho={15} />
+              <span>Siga o Lusómetro no X</span>
+            </a>
+            <BotaoCafe classe="rodape-social" />
+          </div>
+        </div>
+        <nav className="rodape-coluna rodape-coluna-temas" aria-label="Temas">
+          <p className="rodape-titulo">Temas</p>
+          <ul className="rodape-temas">
+            {TEMAS.map((t) => <li key={t.id}><Link href={`/temas/${t.id}`}>{t.nome}</Link></li>)}
+          </ul>
+        </nav>
+        <nav className="rodape-coluna" aria-label="Consultar">
+          <p className="rodape-titulo">Consultar</p>
+          <ul>
+            <li><Link href="/indicadores">Todos os indicadores</Link></li>
+            <li><Link href="/semana">Esta semana em números</Link></li>
+            <li><Link href="/infograficos">Portugal em infográficos</Link></li>
+            <li><Link href="/europa">Portugal na Europa</Link></li>
+            <li><Link href="/concelhos">Concelhos</Link></li>
+            <li><Link href="/concelhos/atlas">Atlas dos concelhos</Link></li>
+            <li><Link href="/distritos">Distritos</Link></li>
+            <li><Link href="/regioes">Regiões</Link></li>
+            <li><Link href="/comparar">Comparar indicadores</Link></li>
+            <li><Link href="/calendario">Calendário</Link></li>
+            <li><Link href="/eleicoes/legislativas">Eleições</Link></li>
+            <li><Link href="/parlamento">Parlamento</Link></li>
+            <li><Link href="/presidente">Presidente da República</Link></li>
+            <li><Link href="/orcamento">Orçamento do Estado</Link></li>
+            <li><Link href="/contratos">Contratos públicos</Link></li>
+            <li><Link href="/financas-das-camaras">Finanças das câmaras</Link></li>
+            <li><Link href="/fundos-europeus">Fundos europeus</Link></li>
+            <li><Link href="/meteorologia">Meteorologia</Link></li>
+            <li><Link href="/simuladores/salario-liquido">Simuladores</Link></li>
+            <li><Link href="/fontes">Fontes e metodologia</Link></li>
+            <li><Link href="/glossario">Glossário</Link></li>
+            <li><Link href="/faq">FAQs</Link></li>
+            <li><Link href="/sobre">Sobre o Lusómetro</Link></li>
+          </ul>
+        </nav>
+        <div className="rodape-coluna">
+          <p className="rodape-titulo">Fontes oficiais</p>
+          <ul>
+            {FONTES.map((f) => <li key={f.url}><a href={f.url} rel="noopener">{f.nome}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <div className="rodape-base">
+        <p>Sem cookies, sem publicidade e sem registo de utilizadores.</p>
+        <p className="rodape-ligacoes">
+          <Link href="/privacidade">Política de privacidade</Link>
+          <Link href="/termos">Termos de utilização</Link>
+          <Link href="/fontes#licencas">Licenças e reutilização</Link>
+          <a href={`mailto:${CONTACTO}`}>Contacto</a>
+        </p>
+      </div>
+    </footer>
+  );
+}

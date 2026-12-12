@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+
+import { IconeTema } from "@/components/IconeTema";
+import { MapaEuropa } from "@/components/MapaEuropa";
+import { Pagina } from "@/components/Pagina";
+import { RankingEuropa } from "@/components/RankingEuropa";
+import { RiquezaDesigualdade } from "@/components/RiquezaDesigualdade";
+import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
+import { dispersaoRiquezaDesigualdade, indicadoresEuropeus } from "@/lib/dados";
+import { PAISES_UE } from "@/lib/paisesUE";
+import { TEMAS } from "@/lib/temas";
+
+export const metadata: Metadata = {
+  title: "Portugal na Europa",
+  description: "Portugal comparado com os outros Estados-membros da União Europeia, a média da UE e a Zona Euro, em indicadores harmonizados pelo Eurostat.",
+  alternates: { canonical: "/europa" },
+};
+
+export default function Europa() {
+  // Pela ordem em que a lista os mostra (temas e, em cada tema, ordem alfabética), para que o
+  // indicador aberto por omissão seja o primeiro da lista.
+  const ordemTema = new Map<string, number>(TEMAS.map((t, k) => [t.id, k]));
+  const lista = [...indicadoresEuropeus()].sort((a, b) => (ordemTema.get(a.tema) ?? 99) - (ordemTema.get(b.tema) ?? 99));
+  const dispersao = dispersaoRiquezaDesigualdade();
+  return (
+    <Pagina>
+      <div className="pagina-europa">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+        </nav>
+        <div className="europa-abertura">
+          <header className="tema-cabeca">
+            <IconeTema tema="europa" tamanho={56} classe="tema-icone" />
+            <h1>Portugal na Europa</h1>
+            <p className="tema-resumo">
+              {lista.length} indicadores medidos com o mesmo método em todos os Estados-{"\u2060"}membros, sobretudo pelo Eurostat. Para cada
+              indicador mostra-se o período mais recente com valores de quase todos os países; os que ainda não publicaram são
+              indicados por baixo da ordenação.
+            </p>
+          </header>
+          <MapaEuropa />
+        </div>
+        <section className="europa-paises" aria-labelledby="europa-paises-titulo">
+          <h2 id="europa-paises-titulo" className="titulo-seccao">Os 27 Estados-{"\u2060"}membros</h2>
+          <ul>
+            {PAISES_UE.map((p) => (
+              <li key={p.codigo}>
+                <Link href={`/europa/${p.slug}`}>
+                  <img src={ficheiroBandeira(p.codigo)!} width={larguraBandeira(p.codigo, 26)} height={26} alt="" loading="lazy" />
+                  <span>{p.nome}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {lista.length > 0 && <RankingEuropa indicadores={lista} />}
+        {dispersao && <RiquezaDesigualdade dados={dispersao} />}
+      </div>
+    </Pagina>
+  );
+}

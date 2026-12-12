@@ -1,0 +1,417 @@
+{
+  "id": "pt.habitacao.precos-rendimento.anual.lv",
+  "slug": null,
+  "nome": "Preço das casas face ao rendimento (anual) (Letónia)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Letónia",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": "Na vista anual mostra-se o valor anual publicado pela OCDE: a média dos quatro trimestres de cada ano, com 2015 = 100. O ano em curso só aparece quando a OCDE publicar o valor do ano completo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "índice (2015 = 100)",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 100.0,
+    "rotulo": "2015 = 100"
+  },
+  "tipo_valor": "indice",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": true,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "OCDE",
+    "url": "https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES%40DF_HOUSE_PRICES&df[ag]=OECD.ECO.MPD&df[vs]=1.0&dq=PRT.A.HPI_YDH.IX&to[TIME_PERIOD]=false",
+    "citacao": "OCDE, Analytical house prices indicators, price to income ratio (2015 = 100), dados anuais (Letónia)",
+    "codigo": {
+      "fluxo": "OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0",
+      "chave": "PRT+BEL+BGR+CZE+DNK+DEU+EST+IRL+GRC+ESP+FRA+HRV+ITA+LVA+LTU+LUX+HUN+NLD+AUT+POL+ROU+SVN+SVK+FIN+SWE.A.HPI_YDH.IX"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-09T06:17:28Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2006",
+      "valor": 158.548976018124,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 176.388997767854,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 149.371124733007,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 110.585085064572,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 102.497073741198,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 112.029450048929,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 106.640362213173,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 109.937731787016,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 110.020298084634,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 100.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 101.99228032234,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 102.577533246288,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 106.835621659364,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 108.58562738829,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 109.106715992527,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 112.597730920569,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 115.622840270235,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 114.369126171647,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 107.128654109362,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 107.980010991584,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2018",
+      "valor_anterior": 106.835640686546,
+      "valor_novo": 106.835621659364,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 108.585655070135,
+      "valor_novo": 108.58562738829,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 109.105941684023,
+      "valor_novo": 109.106715992527,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 112.593634426893,
+      "valor_novo": 112.597730920569,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 115.621126091325,
+      "valor_novo": 115.622840270235,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 114.364816280279,
+      "valor_novo": 114.369126171647,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 107.129576494108,
+      "valor_novo": 107.128654109362,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 107.986118207954,
+      "valor_novo": 107.980010991584,
+      "detetada_em": "2026-12-08T09:17:26Z"
+    },
+    {
+      "periodo": "2018",
+      "valor_anterior": 106.835621659364,
+      "valor_novo": 106.835640686546,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 108.58562738829,
+      "valor_novo": 108.585655070135,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 109.106715992527,
+      "valor_novo": 109.105941684023,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 112.597730920569,
+      "valor_novo": 112.593634426893,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 115.622840270235,
+      "valor_novo": 115.621126091325,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 114.369126171647,
+      "valor_novo": 114.364816280279,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 107.128654109362,
+      "valor_novo": 107.129576494108,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 107.980010991584,
+      "valor_novo": 107.986118207954,
+      "detetada_em": "2026-12-08T10:17:26Z"
+    },
+    {
+      "periodo": "2018",
+      "valor_anterior": 106.835640686546,
+      "valor_novo": 106.835621659364,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 108.585655070135,
+      "valor_novo": 108.58562738829,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 109.105941684023,
+      "valor_novo": 109.106715992527,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 112.593634426893,
+      "valor_novo": 112.597730920569,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 115.621126091325,
+      "valor_novo": 115.622840270235,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 114.364816280279,
+      "valor_novo": 114.369126171647,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 107.129576494108,
+      "valor_novo": 107.128654109362,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 107.986118207954,
+      "valor_novo": 107.980010991584,
+      "detetada_em": "2026-12-08T11:17:32Z"
+    },
+    {
+      "periodo": "2018",
+      "valor_anterior": 106.835621659364,
+      "valor_novo": 106.835640686546,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 108.58562738829,
+      "valor_novo": 108.585655070135,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 109.106715992527,
+      "valor_novo": 109.105941684023,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 112.597730920569,
+      "valor_novo": 112.593634426893,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 115.622840270235,
+      "valor_novo": 115.621126091325,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 114.369126171647,
+      "valor_novo": 114.364816280279,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 107.128654109362,
+      "valor_novo": 107.129576494108,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 107.980010991584,
+      "valor_novo": 107.986118207954,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2018",
+      "valor_anterior": 106.835640686546,
+      "valor_novo": 106.835621659364,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 108.585655070135,
+      "valor_novo": 108.58562738829,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 109.105941684023,
+      "valor_novo": 109.106715992527,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 112.593634426893,
+      "valor_novo": 112.597730920569,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 115.621126091325,
+      "valor_novo": 115.622840270235,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 114.364816280279,
+      "valor_novo": 114.369126171647,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 107.129576494108,
+      "valor_novo": 107.128654109362,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 107.986118207954,
+      "valor_novo": 107.980010991584,
+      "detetada_em": "2026-12-09T06:17:28Z"
+    }
+  ],
+  "assinatura_fonte": "25f45ff30a2a9a36"
+}

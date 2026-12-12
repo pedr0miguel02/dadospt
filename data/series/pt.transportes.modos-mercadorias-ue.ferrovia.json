@@ -1,0 +1,79 @@
+{
+  "id": "pt.transportes.modos-mercadorias-ue.ferrovia",
+  "slug": null,
+  "nome": "Mercadorias por modo de transporte (União Europeia) (Ferrovia)",
+  "pergunta": null,
+  "tema": "transportes",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Ferrovia",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das toneladas-quilómetro",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_hv_frmod/default/table?lang=pt",
+    "citacao": "Eurostat, Modal split of inland freight transport (tran_hv_frmod) (Ferrovia)",
+    "codigo": {
+      "dataset": "tran_hv_frmod",
+      "filtros": {
+        "geo": "EU27_2020",
+        "unit": "PC",
+        "tra_mode": [
+          "ROAD",
+          "RAIL"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_frmod?lang=EN&geo=EU27_2020&unit=PC&tra_mode=RAIL&sinceTimePeriod=2011"
+  },
+  "datas": {
+    "ultimo_periodo": "2011",
+    "publicado_pela_fonte": "2026-03-17T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:34:50Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2014-02-04"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2014-02-04; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2009",
+      "valor": 17.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 18.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "c1c56025523c5d9f"
+}

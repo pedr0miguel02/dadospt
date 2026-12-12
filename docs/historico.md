@@ -1,0 +1,1917 @@
+# Histórico do projeto (para retomar numa nova tarefa)
+
+Estado em 1 dez. 2026: **84 indicadores novos do INE, mapas por concelho e por região NUTS, mapas por distrito, listas de indicadores por ordem alfabética, fontes revistas (INE para Portugal, Eurostat quando há comparação europeia). Site publicado em www.lusometro.pt** (lusometro.pt e lusometro.vercel.app também respondem; repositório
+público pedr0miguel02/dadospt no GitHub, Vercel Hobby). O site chama-se Lusómetro. 375 indicadores com página própria em 15 temas, só Portugal e a Europa, 7 465 séries com
+todo o histórico disponível até ao último valor publicado, todas tal como as fontes as publicam
+(única exceção, decidida pelo autor: nos dados do Portal da Transparência do SNS, o total do país
+é a soma das unidades, porque o portal só publica por ULS, hospital, entidade ou região).
+179 testes do pipeline a passar; o site compila sem erros nem avisos.
+Recolha automática no GitHub Actions, de hora a hora nos dias úteis (6h a 20h, lançada pelo cron-job.org); a Vercel
+publica logo quando muda código e, quando só mudam dados, no máximo uma vez em cada janela de 6 horas (ver
+`web/scripts/ignorar-publicacao.mjs`). A execução só fica "falhada" (email do GitHub) quando a série principal de uma
+página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal ("Resumo das falhas").
+Contacto do projeto: lusometropt@outlook.pt (em
+`web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
+
+## Concelhos, distritos e regiões com todos os indicadores do INE do site (11 dez., tarde)
+
+- **Que indicadores** (`territorioINE` em `web/lib/catalogoIne.ts`, lista em `/dados/ine-codigos.json`): todos os
+  indicadores do INE do site com valores por concelho, região NUTS ou distrito, um por indicador (a versão com o
+  território mais fino, também entre as versões de "Ver por"). Inclui os das páginas próprias que não tinham
+  território (ex.: desemprego e emprego por região, empresas criadas, crimes registados e camas dos hospitais por
+  concelho), que passam a mostrar a secção na própria página, e quatro do Eurostat com o mesmo indicador no INE
+  (secção "Por região" na página do Eurostat). 311 indicadores; antes eram 234 candidatos.
+- **Regiões**: os indicadores por concelho dão também o mapa das sub-regiões NUTS III (ou NUTS II), publicadas
+  pelo INE no mesmo indicador (`*.regioes.json`), também nas páginas próprias (`pipeline/pipeline/mapas.py`).
+- **Distritos**: os publicados pelo INE por distrito entram tal como publicados (método direto).
+- **Pedido ao INE** (`pipeline/pipeline/mapas_ine.py`): sem a lista das áreas, que o INE recusa (HTTP 400 com os
+  300 e tal códigos dos municípios); testado com respostas reais do INE.
+- **Atualização**: os mapas e distritos das páginas próprias passam a ser refeitos também quando o catálogo do
+  INE diz que o indicador territorial foi atualizado (antes, só quando mudava o valor nacional). O workflow Cópias
+  do INE tem 40 minutos para os valores por território.
+- **Metodologia**: como se atualizam os valores por território e a soma dos concelhos nos distritos.
+
+## Páginas dos indicadores iguais para todos, favoritos e comparação para os 990, território (11 dez., tarde)
+
+- **Cabeçalho igual em todas as páginas** (site, INE, Eurostat, Banco de Portugal, outras fontes): título,
+  explicação, série (sem a fonte); à direita, um cartão com "Último valor" e o período, o número, as linhas
+  "Período anterior" e "Período homólogo" (esta só nas séries infra-anuais), a evolução recente
+  (`components/LinhaDestaque.tsx`, ocupa o espaço que sobra), a fonte e o estado. Por baixo do título, as
+  ações (`components/AcoesIndicador.tsx`): favoritos, comparar, CSV e ver na fonte. A ligação da fonte nunca
+  aponta para o endereço de dados (`lib/fonte.ts`; no INE descarregava um JSON).
+- **Chaves dos indicadores** (`lib/chaves.ts`): página própria pelo endereço; `ine-`, `eu-`, `bp-`, `fonte-`
+  e o código nos outros. Favoritos e `/comparar` aceitam todos (a série vem da cópia guardada).
+- **Números do período** (em vez da "Leitura do período"): variação (nas séries sem ajustamento sazonal, face
+  ao mesmo período do primeiro ano visível), máximo, mínimo, média e, quando há, face à UE e à referência.
+  "Como interpretar" passou para o cabeçalho.
+- **Comparação europeia**: a lista ordenada de todos os países abre-se sempre na própria página.
+- **Explicações dos 489 indicadores do INE sem página própria**: `catalogo/ine-explicacoes.json`.
+- **Temas**: cada indicador do INE num só tema (`temaDoGrupo`); o menu Temas, a página inicial, o rodapé, o
+  Sobre e a metodologia contam os 990 (`lib/contagem.ts`). Ícone novo do Comércio externo (navio de carga).
+- **Território** (`pipeline/pipeline/mapas_ine.py`, `python -m pipeline mapas-ine`, no workflow Cópias do
+  INE): valores por concelho ou região dos indicadores do INE sem página própria (`data/mapas/ine.<código>.json`)
+  e, nas contagens anuais que conferem, por distrito (`data/distritos/ine.<código>.json`). A lista vem de
+  `/dados/ine-codigos.json` ("territorio"). O INE recusa pedidos fora do GitHub Actions, por isso os ficheiros
+  aparecem com a primeira corrida.
+- **Metodologia**: a tabela de estado tem os 990 indicadores.
+- **Contagens que faltavam**: a página inicial (990 indicadores, 257 com comparação europeia), a página "Todos os
+  indicadores" (990 já antes de carregar a lista completa) e as páginas dos temas.
+- **Cartões e resumos**: a comparação diz "(período anterior)" ou "(período homólogo)", como nas páginas.
+
+## Indicadores de outras fontes, temas e páginas dos indicadores (11 dez.)
+
+- **Outras fontes sem página própria** (`catalogo/fontes-indicadores.json`, `pipeline/pipeline/fontes_indicadores.py`,
+  `python -m pipeline fontes`): 24 séries do BCE (câmbio do euro face a seis moedas), da Comissão Europeia (GPL auto e
+  gasóleo de aquecimento), do SNS (telemedicina, psicologia, urgências por cor da triagem), da OCDE (carga fiscal sobre
+  o salário por agregado, horas trabalhadas) e do Banco Mundial (as cinco dimensões de governação que faltavam). Usam os
+  adaptadores do pipeline; cópias em `data/fontes/<id>.json`, gravadas só quando os valores mudam. Página
+  `/indicadores/fonte?c=<id>` (o mesmo componente das do Banco de Portugal, sem leitura em tempo real).
+- **Temas novos**: Comércio externo, Turismo e Proteção social; todos os indicadores têm tema.
+- **Páginas dos indicadores**: título, explicação, valor com o período anterior e o mesmo período do ano anterior (cada
+  um com valor e variação); nas séries sem ajustamento sazonal, só a comparação homóloga diz se melhorou ou piorou.
+  Sai "Como chegam os valores" e a frase do destaque; o estado da fonte passa a uma linha. Sem "Como interpretar", a
+  leitura do período ocupa a largura toda.
+- **Contagens** (`web/lib/contagem.ts`): rodapé, Sobre, página inicial e metodologia contam todos os indicadores.
+- **Metodologia** reescrita, mais curta.
+
+## Indicadores do Banco de Portugal sem página própria (11 dez.)
+
+- **Catálogo** (`catalogo/bportugal-indicadores.json`): 61 séries do BPstat em 25 entradas nas listas (grupos com
+  escolha na página): crédito ao consumo por tipo e TAEG, juros do stock de crédito, liquidez dos bancos, stress
+  financeiro, pagamentos com cartão e transferências imediatas, crédito à habitação (prestação dos novos contratos,
+  tipo de taxa, indexantes, renegociações), execução orçamental mensal e receitas fiscais do Estado, capacidade de
+  financiamento por setor, património das famílias e situação financeira das empresas. Ficam de fora séries que o
+  BPstat publica com dados de terceiros com licença própria (LSEG, Euronext).
+- **Cópias** (`pipeline/pipeline/bportugal_indicadores.py`, `python -m pipeline bportugal`): `data/bportugal/<série>.json`
+  com os períodos no formato do site; os metadados de todas as séries num pedido, os valores só das que o BPstat
+  atualizou. Corre em cada recolha.
+- **Página** `/indicadores/bportugal?c=<série>`: abre com a cópia; o destaque e o gráfico confirmam no BPstat
+  (`fonte.urlValor`, como nas páginas do site); as outras séries do grupo para comparar no gráfico.
+- **INE**: a curadoria conta só os períodos com valor na escolha por omissão; saem os 13 indicadores que só têm
+  valores por região (ex.: índices de qualidade da água e do saneamento), que abriam vazios.
+
+## Indicadores do Eurostat sem página própria (11 dez.)
+
+- **Pedido do autor**: mais indicadores do Eurostat, com a comparação europeia, em português, e só o do Eurostat
+  quando coincide com um do INE.
+- **Catálogo** (`catalogo/eurostat-indicadores.json`, escolhido à mão): cerca de 117 indicadores com nome, tema e
+  assunto em português (os assuntos são os mesmos nomes dos do INE quando coincidem), escolha por omissão, unidade e
+  casas decimais quando o Eurostat não as diz. Dois tipos: tabelas principais do Eurostat (anuais) e consultas a
+  bases de dados (`dataset` + `filtros` + `desde`) para as mensais e trimestrais, que nas tabelas principais só têm
+  12 períodos (sentimento económico, inflação por componente, VAB e emprego por setor, investimento por ativo,
+  custo do trabalho, deflator, taxas de investimento e de lucro). Indicadores parecidos juntam-se num "grupo", que
+  aparece nas listas como um só, com a escolha na página (ex.: "Mortalidade por causa de morte", "Problemas nas
+  casas", "Risco de pobreza por grupo da população"). Ficaram de fora: repetidos de páginas do site, nichos e os
+  que só têm valores estimados pelo Eurostat para Portugal (pegada material, desperdício alimentar…).
+- **Cópias** (`pipeline/pipeline/eurostat_indicadores.py`, `python -m pipeline eurostat`): `data/eurostat/<código>.json`,
+  só os 27 países, a UE e a área do euro, e só os sinais úteis (quebra, provisório, estimado, previsão, imputado).
+  Corre em cada recolha do workflow Dados (4 vezes por dia); só pede o que o índice do Eurostat diz que mudou.
+- **Página** `/indicadores/eurostat?c=<código>` (`components/baseDados/IndicadorEurostat.tsx`, `lib/eurostat.ts`):
+  abre com a cópia (0,2 s) e confirma no Eurostat com um só pedido (períodos desde o último guardado, todos os
+  países); Portugal em destaque, gráfico com os países da UE para comparar, "Na União Europeia" (posição entre os
+  27) e ficha técnica; descarregar em CSV. Sem estimativas: os valores que o Eurostat marca como estimados,
+  previstos ou imputados não aparecem nos países (nas médias europeias aparecem assinalados).
+- **Regra de entrada** (`entraNoSiteEU`): Portugal com pelo menos 5 valores oficiais e o último recente (anuais: dos
+  últimos 3 anos). Avaliada em cada compilação.
+- **Listas**: páginas dos temas ("Mais indicadores", junto com os do INE, por assunto), Todos os indicadores (também
+  com o filtro "Com comparação europeia") e procura. Os do INE que medem o mesmo (ex.: consumo de energia primária,
+  intensidade da pobreza, confiança na construção, no comércio e nos serviços) saem das listas e a página do INE
+  abre a do Eurostat (`NO_EUROSTAT` em `web/lib/catalogoIne.ts`).
+
+## Outros países também em tempo real (11 dez.)
+
+- Autor: "os indicadores do Eurostat só estão a mostrar os últimos valores para Portugal e não para os restantes
+  países". Era assim: em tempo real só a série principal (Portugal) de cada vista; os outros países esperavam pela
+  recolha. Agora as séries de comparação do Eurostat no gráfico (`usarVistasVivas` em `components/Explorador.tsx`)
+  também se atualizam, e os pedidos de todos os países do mesmo indicador juntam-se num só (`eurostatEmLote` em
+  `lib/vivo.ts`: geo=PT&geo=ES&…, desde o período mais antigo pedido). As secções "Portugal entre os 27" e
+  "Na União Europeia" continuam com os valores guardados (atualizados quatro vezes por dia).
+
+## Curadoria dos indicadores do INE e páginas que abrem com os valores guardados (11 dez.)
+
+- **Pedido do autor**: retirar os indicadores que não acrescentam nada, com muito poucos valores ou repetidos (ex.: a
+  abstenção, que está na secção das eleições), e que tudo abra logo, sem ficar à espera do INE.
+- **Curadoria** (`web/lib/curadoriaIne.ts`): só periodicidade mensal, trimestral, semestral ou anual; assuntos do INE
+  fora do âmbito (balanços agrícolas, pesca, estações meteorológicas, cultura e desporto, sociedade da informação,
+  finanças das câmaras…); nalguns assuntos só os principais; nomes de pormenor técnico (tábuas de mortalidade,
+  respostas detalhadas dos inquéritos de conjuntura, dados operacionais das empresas de transporte…); menos de 5
+  valores na cópia guardada. De 2 257 indicadores do INE sem página própria ficam 541 (1 045 códigos com as versões).
+- **Abrir logo**: a página de um indicador do INE mostra a cópia guardada assim que a lê (antes esperava 1,2 s) e troca-a
+  pela resposta do INE quando chega. As listas já o faziam.
+- **Cópias só do que o site mostra**: o site publica `/dados/ine-codigos.json` (lista e todos os códigos); a recolha das
+  cópias lê-o (`codigos_do_site` em `resumos_ine.py`), copia primeiro os das listas e apaga as cópias dos que saíram.
+  Com cerca de 1 000 códigos, a corrida diária de 40 minutos chega para todos. (Saiu `catalogo/ine-prioridade.json`.)
+- **Um indicador, uma página**: um código do INE que pertence a uma página do site (o mesmo indicador) abre essa página
+  (ex.: `/indicadores/ver?c=0012097` → Casas licenciadas).
+- Resultado no site publicado (11 dez., 2h45): 512 indicadores do INE nas listas (os de menos de 5 valores saíram com as
+  cópias), 537 com cópia; as linhas dos temas mostram os valores em 0,2 s.
+
+## Recolha quatro vezes por dia e falhas do INE (11 dez., madrugada)
+
+- **INE a recusar ligações**: por volta das 2h o INE deixou de aceitar ligações da Vercel durante alguns minutos (cada
+  tentativa falhava ao fim de ~10 s) e uma página sem cópia guardada ficava "A carregar…" e depois dava erro (autor:
+  "Abstenção nas eleições para a Assembleia da República"). A função passou a desistir logo numa ligação recusada (sem
+  novas tentativas), com 12 s por tentativa e 18 s no total (`maxDuration` 30 s); o browser desiste aos 20 s e mostra
+  a cópia. "Outros indicadores" na página de um indicador do INE usam só as cópias (sem pedidos ao INE), para não
+  multiplicar pedidos por cada página aberta.
+- **Cópias de todos os indicadores**: a corrida manual de "Cópias do INE" aceita até 170 minutos (`minutos`), para
+  completar as 6 722 cópias depressa; a diária continua com 40.
+- **Recolha 4 vezes por dia** (decisão do autor, para caber nos 2 000 minutos gratuitos do GitHub Actions): 6h17, 11h17,
+  14h17 e 19h17 de Lisboa (trabalho `horario` em `dados.yml`; o cron-job.org pode continuar a chamar de hora a hora,
+  mas só estas horas recolhem). Janelas de publicação dos dados: 0h-9h, 9h-13h, 13h-17h e 17h-24h. Os valores novos
+  continuam a chegar aos visitantes em tempo real pelo browser.
+
+## Indicadores do INE em tempo real, sem mensagens de espera e sem duplicados (11 dez.)
+
+Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" e sobre a cópia na Vercel.
+
+- **Pedido do autor**: valores em tempo real (não à noite quando o INE publicou de manhã), sem textos como "a confirmar
+  com o INE", rápido como os outros sites, sem duplicados, sem passar os limites da Vercel (ISR Reads, espaço dos
+  deployments), e respeitar as condições de utilização do INE.
+- **Função `web/api/ine.mjs`** (Vercel Function, Node, em JavaScript ESM: um `.ts` saía com `export` num ficheiro
+  CommonJS e falhava com "Unexpected token 'export'"; região `cdg1`, Paris, a mais perto do INE): `/fonte/ine/metadados` e `/fonte/ine/valores` passam a ir para ela
+  (`vercel.json`, `rewrites`). Pede ao INE com tempo limite de 50 s, devolve a resposta sem os cookies do INE e a CDN
+  guarda-a: 10 minutos fresca, até uma hora servida de imediato enquanto se renova (`CDN-Cache-Control: s-maxage=600,
+  stale-while-revalidate=3000`). Um valor novo do INE aparece no site em minutos (no máximo uma hora). Só aceita
+  `varcd` (7 algarismos), `lang`, `op` e `Dim1`…`Dim99`; avarias passageiras do INE e tempos esgotados não se guardam.
+  O INE responde às vezes 502 a um pedido e bem logo a seguir: a função tenta até três vezes (0,4 s e 0,8 s de
+  intervalo) dentro dos 50 s.
+  `robots.txt` fecha `/fonte/` e `/api/` aos robôs.
+- **Sem mensagens de espera**: a página do indicador pede ao INE (via função); se a resposta não chegar em 1,2 s mostra
+  a cópia guardada do site (`data/ine`, renovada todos os dias) e troca-a pela do INE quando chega, sem avisos. Saíram
+  "Confirmado no INE", "Valores lidos no INE…", "A confirmar…". Textos de carregamento: "A carregar…".
+- **Listas** (temas, Todos os indicadores, Outros indicadores): mostram logo a cópia e pedem ao INE só os valores do
+  último período (um pedido por indicador, sem metadados: `resumoAtualizado` em `lib/ine.ts`); se o INE já tiver um
+  período que a cópia não tem, pedem o resumo completo. Sem cópia, pedem tudo ao INE. No máximo três pedidos ao mesmo
+  tempo.
+- **Limites do INE**: o INE responde 429 (pedidos a mais) quando recebe muitos pedidos seguidos do mesmo endereço (os da
+  Vercel são partilhados por todos os visitantes). A função faz no máximo quatro pedidos ao INE ao mesmo tempo por
+  instância e, num 429, tenta só mais uma vez depois de 1,5 s (ou da espera que o INE pedir, até 2 s); o browser não
+  repete pedidos com 429/503/504. A CDN guarda as respostas, por isso cada pedido igual só vai ao INE uma
+  vez em cada 10 minutos.
+- **Condições do INE**: dados reutilizáveis com a licença CC BY 4.0, com a fonte identificada (cada página diz
+  "Fonte: INE, <operação estatística>" e liga à metainformação e ao indicador no INE).
+- **Duplicados**: o mesmo indicador do INE junta-se num só nome, com as versões no "Ver por", quando só difere em:
+  parênteses com série, metodologia, base, ajustamento ou unidade (também no meio do nome: "Carga embarcada (t) nos
+  aeroportos"); " - bruto", " - ajustado de efeitos de calendário (e de sazonalidade)", "deflacionado"; "nos últimos
+  N meses"; uma parte da população ("Taxa de desemprego da população com idade entre 20 e 64 anos" → "Taxa de
+  desemprego"); uma idade no meio do nome; a grafia antes do Acordo Ortográfico ("Efectivo"). Versões em unidades
+  diferentes dizem "em toneladas", "em euros"… Fica só a versão nas regiões NUTS mais recentes (2013 < 2024 < 2024 com
+  geografia de 2025), comparando também o título. Os valores da Área Euro e da UE que o INE republica não entram (as
+  comparações europeias vêm do Eurostat). Um grupo que corresponde a uma página do site sai de todas as listas: mesmo
+  nome, mesmo núcleo do nome (sem "Indicador de", "Taxa de"…), algum código usado pela página (também os das versões
+  NUTS antigas) ou a lista `MESMO_QUE` em `lib/catalogoIne.ts` (equivalentes de páginas que leem o Eurostat, ex.
+  "Limiar de risco de pobreza" → "Limiar de pobreza"). Hoje: cerca de 2 270 nomes do INE fora das páginas do site.
+- **Cópias do INE** (`data/ine`): os que o INE atualiza renovam-se no dia seguinte (data do catálogo); os outros ao fim
+  de 30 dias (`DIAS_ATE_RENOVAR`). Ver a secção da curadoria, acima, para que códigos se copiam.
+- **"Ver por outras desagregações"** nas páginas do site saiu (`VerPor.tsx` apagado): confundia (autor: "parece estar
+  tanta coisa duplicada").
+- **Espaço dos deployments**: sem pré-carregamento de páginas (`components/Ligacao.tsx`, `prefetch={false}`), por isso
+  `scripts/depois-da-compilacao.mjs` apaga os ficheiros `__next.*` (3 008 ficheiros, 225 MB): cada publicação passa de
+  470 MB para cerca de 360 MB. Cópias do INE e catálogo contam como "dados" na regra das 6 horas
+  (`ignorar-publicacao.mjs`). `vercel.json` com `"framework": null` e `outputDirectory: out`: site estático, sem ISR
+  (ISR Reads ficam a zero). O autor deve pôr a retenção dos deployments no mínimo (Settings → Deployment Retention).
+
+## Indicadores do INE rápidos: cópia guardada, confirmação no INE em segundo plano (10 dez.)
+
+- **Problema** (autor: "o site está muito lento a pedir os valores ao INE"): cada página esperava pelo INE (metadados e
+  valores) antes de mostrar o número. Medido pelo site publicado: umas vezes 1 segundo, outras 30 a 45 segundos por
+  pedido, ou erro 502. Os sites rápidos guardam uma cópia; agora o Lusómetro também.
+- **Cópia guardada** (`pipeline/pipeline/resumos_ine.py`, `python -m pipeline resumos-ine --minutos 40`): de cada
+  indicador do INE mostrado no site, os metadados com todos os períodos e só a categoria por omissão nas outras
+  dimensões, e os valores dessa escolha em todos os períodos, quase como o INE os devolve. `data/ine/<código>.json`
+  (1 a 10 kB; cerca de 30 MB ao todo). Workflow "Cópias do INE" uma vez por dia (5h41 UTC, depois do catálogo, que
+  passou a diário): primeiro os sem cópia, depois os que o INE atualizou (data do catálogo), depois os de cópia com mais
+  de 7 dias; recusados ficam marcados e repetem-se ao fim de 7 dias. A primeira volta completa leva duas ou três
+  corridas (pode correr-se à mão). Depois de `next build`, `scripts/depois-da-compilacao.mjs` copia-as para
+  `/dados/ine/<código>.json`.
+- **No site**: a página do indicador mostra logo a cópia (número, gráfico, tabela) e confirma no INE em segundo plano
+  ("Valores lidos no INE a …; A confirmar no INE…" → "Confirmado no INE às …", ou "O INE não respondeu agora…" com
+  "Tentar de novo"). As outras escolhas e o mapa continuam pedidos na hora. As listas (temas, Todos os indicadores,
+  outros indicadores) usam só a cópia (`resumoINE` em `lib/ine.ts`); sem cópia, pedem ao INE.
+- **Pedidos ao INE**: tempo limite de 20 segundos; sem a segunda via direta ao INE (o browser bloqueia-a); um pedido
+  partilhado por duas partes da página já não falha quando uma delas desiste (antes dava "O INE não respondeu" falso).
+  A cópia de uma hora na Vercel não funciona porque o INE devolve cookies (Set-Cookie); fica por resolver.
+- **Mapa "Por concelho"**: o pedido deixou de levar a lista de áreas (120 códigos davam "ORA-06502 ... buffer too
+  small"); sem a lista, o INE devolve todas de uma vez.
+- **Regiões NUTS**: quando uma versão existe nas regiões NUTS de 2013 e de 2024, fica só a de 2024; os nomes dizem
+  "regiões NUTS de 2024"; "O que são as regiões NUTS?" junto ao "Ver por" e na ficha técnica (`NotaNUTS.tsx`).
+- **Ligação à página do site**: a faixa "Este indicador também tem uma página no Lusómetro" saiu; o caminho no topo
+  passa a ter a página do site (ex.: Portugal / População / Taxa de nupcialidade). O "Ver por outras desagregações"
+  das páginas do site já não repete as versões que a própria página mostra (série, mapa, comparações).
+- **Permilagens** (‰) comparam-se pela diferença, em pontos, como as percentagens.
+- **Vercel** (verificado a 10 dez.): 3 569 visualizações e 1 045 visitantes nos últimos 30 dias, sem custos; os
+  limites do plano gratuito (1 milhão de pedidos e 100 GB por mês) estão longe. O espaço dos deployments (cerca de
+  480 MB cada) é o que mais conta: manter a retenção curta.
+
+## Sem indicadores parados, período do número grande e melhorou/piorou nos do INE (10 dez.)
+
+- **Indicadores que deixaram de ser atualizados** (pedido do autor: "retira aqueles que nunca mais sofreram
+  atualizações ou que estão há muito tempo sem se atualizarem"): saem do site os do catálogo do INE cujo último período
+  está atrasado para a periodicidade, à data da compilação (`continuaAtualizado` em `lib/ine.ts`; meses depois do fim do
+  último período: mensais 12, trimestrais 15, semestrais 18, anuais 36, bienais 48, ..., decenais 144, não periódicos
+  72; ex.: um anual cujo último valor é de 2022 já não aparece; os Censos de 2021 ficam até ao fim de 2033). Saem também
+  as projeções. Ficam 6 729 de 13 295 (2 849 nomes; Todos os indicadores: 3 029). Os retirados continuam a abrir pelo
+  código, mas não estão em nenhuma lista nem em "Ver por". Nos temas deixou de haver o grupo "séries que já não são
+  atualizadas"; as listas de cada assunto estão por ordem alfabética.
+- **De que período é o número grande** (pergunta do autor: "o valor grande corresponde ao período homólogo ou ao período
+  anterior?"): por baixo do número, "Valor do 2.º trimestre de 2026"; nas taxas de variação homólogas (inflação, PIB,
+  preço das casas...), "Variação de outubro de 2026 face a outubro de 2025" (`taxaFace` da série, pela explicação). A
+  variação diz o período comparado por extenso e a relação: "face ao 1.º trimestre de 2026 (trimestre anterior)",
+  "face a outubro de 2025 (mesmo mês do ano anterior)", "face à taxa de setembro de 2026 (mês anterior)"
+  (`comparacaoExplicita` em `lib/frases.ts`). A linha da fonte deixou de repetir o período.
+- **Melhorou/piorou nos indicadores do INE**: pelo nome, com regras na ordem de `REGRAS_POLARIDADE` (`lib/ine.ts`) e os
+  mesmos critérios das páginas do site (desemprego, pobreza, mortalidade, crime, acidentes, preços, rendas, dívida e
+  envelhecimento a subir é pior; emprego, rendimentos, PIB, esperança de vida, escolaridade, exportações, investigação,
+  nascimentos e turismo a subir é melhor; beneficiários, importações, despesa, casamentos, migrações, inquéritos de
+  opinião sem juízo). Hoje: 396 nomes com "a subir é melhor", 215 com "a subir é pior", os outros sem juízo. As taxas de
+  variação do INE comparam-se com a taxa do período anterior.
+
+## Valores lidos na fonte ao abrir e todos os indicadores nas listas do site (10 dez.)
+
+- **Valores em tempo real** (pedido do autor: "quero que os valores atualizem em tempo real e não todas as segundas nem
+  a cada 6 horas"): os indicadores com página própria continuam com os valores guardados pela recolha (abrem logo e
+  servem de reserva), mas cada página e cada cartão pedem à fonte o último valor quando aparecem no ecrã
+  (`web/lib/vivo.ts`): INE pela ligação `url_valor` da série (sem período, só o último), Eurostat (JSON-stat com os
+  filtros da série, desde o último período guardado) e Banco de Portugal (BPstat, metadados da série e depois os
+  valores). Os períodos novos juntam-se no fim e os revistos substituem os guardados; ficam de fora as estimativas e
+  qualquer valor fora de proporção com a série (mais de 20 vezes o maior valor guardado). A escala da série aplica-se
+  (`fonte.escala`). Uma só leitura por série, partilhada por todos os sítios da página, no máximo quatro de cada vez.
+  O estado dos dados diz "Fonte consultada agora, às HH:MM". Séries sem ligação direta (BCE, OCDE, SNS, DGEG,
+  Banco Mundial, calculadas) ficam com os valores da recolha. Usado no destaque, no gráfico (`Explorador`, série
+  principal de cada vista), nas linhas dos temas, nos cartões de Todos os indicadores e no início (momento e painel;
+  `components/NumerosVivos.tsx`). CSP: `connect-src` com www.ine.pt, ec.europa.eu e bpstat.bportugal.pt.
+- **Os outros 13 mil indicadores**: os 13 295 do catálogo do INE (catálogo completo, incluindo os que já não são
+  atualizados), sem valores guardados no site: são lidos na fonte quando aparecem no ecrã. O catálogo semanal é só a
+  lista dos nomes (`python -m pipeline catalogo-ine` lê `xml_indic.jsp?opc=2&lang=PT` e grava
+  `catalogo/ine-indicadores.json`, 2,5 MB; workflow "Catálogo do INE", segundas às 5h11 UTC; recusa respostas com menos
+  de 10 000 indicadores).
+- **Sem referências ao INE fora da página do indicador** (pedido do autor: "a pessoa quando entra dentro da página do
+  indicador é que vê a fonte"): os indicadores entram nas listas do site como os outros, sem secção nem página à parte.
+  A página `/base-de-dados` foi retirada; os cartões de Todos os indicadores deixaram de mostrar a fonte.
+  - Temas: secção "Mais indicadores" depois dos que têm página própria, por assunto (grupos que se abrem), com procura e
+    as séries que já não são atualizadas à parte; a contagem do cabeçalho soma todos.
+  - Todos os indicadores: 5 443 juntos (depois, 3 029, sem os que deixaram de ser atualizados) (377 com página própria e os outros, um por nome), com os mesmos cartões;
+    mostram-se 120 de cada vez ("Mostrar mais"), ou 24 por tema na ordem por tema. Os filtros da evolução e da
+    comparação europeia só existem para os de página própria.
+  - Procura do site: os outros indicadores juntam-se quando a caixa abre (`/dados/catalogo.json`, carregado só nessa
+    altura), depois das páginas do site.
+  - **Um indicador por nome** (pedido do autor: "ao invés de termos muitos indicadores com o mesmo nome, devíamos
+    integrá-los todos no mesmo nome e depois dentro desse indicador podíamos ver por local de residência, sexo, etc."):
+    os 13 295 do INE têm 5 272 nomes diferentes (título sem a unidade e sem a série, "(Série 2021)";
+    `agruparCatalogo` em `lib/ine.ts`). Nas listas e na procura há um só indicador por nome, que abre a versão mais
+    recente; na página, "Ver por" escolhe entre as versões (as escolhas de cada uma, ex.: "Local de residência e sexo",
+    com a série, a periodicidade e o último período por baixo; com procura quando são muitas; mantém o território
+    escolhido). Os grupos com o mesmo nome de uma página do site, ou com uma versão já usada numa página (206), não
+    aparecem à parte: essa página tem "Ver por outras desagregações" com as versões (`gruposNoSite` e
+    `versoesDaPagina` em `lib/catalogoIne.ts`; `components/baseDados/VerPor.tsx`).
+- **Temas**: os temas do INE entram nos temas do site por `TEMA_DO_SITE` em `web/lib/catalogoIne.ts` (ex.:
+  Conjuntura/Mercado de trabalho em Emprego e rendimentos; Empresas/Instituições de crédito em Banca e crédito;
+  Comunicações em Ciência e digital). Os 7 sem tema no INE têm tema por código (`TEMA_POR_CODIGO`: analfabetismo em
+  Educação, vendas de alojamentos em Habitação); um sem tema que apareça de novo só entra na procura.
+- **Página de cada um**: `/indicadores/ver?c=<código>` (uma só página estática para todos, não indexada), com a mesma
+  estrutura das outras: cabeçalho (título, número grande com a variação e a frase, estado dos dados), índice das
+  secções, "Evolução" com as escolhas de cada dimensão e o gráfico do site, "Por concelho"/"Por região" com o mapa
+  (quando o território são NUTS ou concelhos; os últimos 5 períodos), ficha técnica com a fonte e "Outros indicadores"
+  do mesmo assunto. O título perde a unidade no fim ("Taxa de desemprego (%)" → "Taxa de desemprego").
+- **Sem duplicados**: `codigosNoSite()` junta os códigos do INE que as páginas do site já usam (série principal, versões
+  antigas, vistas, comparações, mapa e distritos). Hoje são 341; não aparecem nas listas e, na página genérica, há uma
+  ligação para a página do site. Só se deteta pelo código: um indicador do Eurostat no site com um equivalente do INE
+  (ex.: taxa de desemprego) não conta como duplicado.
+- **Pedidos ao INE**: `/fonte/ine/metadados` e `/fonte/ine/valores` (reencaminhados pela Vercel para `pindicaMeta.jsp` e
+  `pindica.jsp`, com cópia de uma hora na CDN: `vercel.json`) e, se essa via falhar, direto ao INE. Períodos em lotes de
+  150, três pedidos de cada vez. Erros do INE com HTTP 200 ("Sucesso": "Falso") passam a aviso na página, com "Tentar
+  de novo".
+- **Por confirmar depois de publicar**: se o INE aceita os pedidos vindos da Vercel e dos browsers (daqui do ambiente de
+  trabalho o INE responde 403 a tudo) e se o reencaminhamento guarda a cópia de uma hora. A leitura do Eurostat e do
+  BPstat foi testada com as séries reais (valores iguais aos guardados); a do INE só com uma imitação da API.
+
+## Espaço na Vercel e alarmes da recolha (10 dez.)
+
+- Problema: o espaço de deployments da Vercel chegou a 11,76 GB de 10 GB (plano gratuito). Cada publicação guardava
+  cerca de 815 MB e, com a recolha de hora a hora, o site publicava-se quase todas as horas. Acima de 10 GB a Vercel
+  apaga logo as publicações antigas e pode bloquear publicações novas.
+- Publicações: código publica logo; só dados, no máximo uma vez por janela de 6 horas de Lisboa (0h, 6h, 12h, 18h);
+  só horas de verificação, só se a última publicação tiver mais de 24 horas; documentação, pipeline e workflows não
+  publicam. Nos últimos dias, passaria de cerca de 10 para 3 publicações por dia útil.
+- Tamanho de cada publicação: de 815 MB para 455 MB. O índice da caixa «Procurar» (85 kB) ia dentro de todas as
+  páginas, quatro vezes cada (HTML e ficheiros de navegação): passou para /procura.json, pedido só quando a caixa se
+  abre. As cópias `__next._full.txt` (iguais a `<página>.txt`, que o browser nunca pede na exportação estática) são
+  apagadas depois da compilação (`web/scripts/depois-da-compilacao.mjs`, chamado pelo `npm run build`; vercel.json
+  passa a indicar `buildCommand`). Testado com navegação real: as mudanças de página continuam sem recarregar.
+- Alarme: a recolha só fica vermelha quando a série principal de uma página falha há 3 dias ou mais (ou o pipeline
+  pára com um erro). As outras falhas aparecem no resumo da execução e numa issue do GitHub, "Séries com falhas na
+  recolha", aberta, comentada ou fechada às segundas pelo workflow "Resumo das falhas".
+- As falhas de hoje eram só uma série: empresas gazela da Irlanda (em % das empresas), acrescentada a 7 dez.; o
+  Eurostat só tem estimativas para a Irlanda. Saiu da comparação, como já estava no número de gazelas.
+- Auditoria dos valores: a falha de 8 dez. era um falso alarme (o Eurostat publicou investigadores de 2025 às 23h e a
+  auditoria correu às 4h37, antes da recolha das 6h17). Um valor publicado pela fonte há menos de 36 horas passa a
+  "a_recolher" e não deixa a auditoria vermelha.
+- Fica a fazer pelo autor, no painel da Vercel: Settings > Build and Deployment > Deployment Retention Policy, com o
+  prazo mais curto em todos os tipos de deployment.
+
+## Salário líquido: termos e aspeto (8 dez., publicada)
+
+- Subsídio de alimentação: "Em cartão", "Com a remuneração" ou "Não tenho" (também nas propostas a comparar).
+- Termos de recibo de vencimento: remuneração base, abonos, total ilíquido, descontos, total de descontos, líquido a
+  receber; subsídio de alimentação (cartão) e (remuneração) à parte. "Por mês" e "por ano" em vez de "num mês normal".
+- O resultado passa a ser um recibo: líquido a receber por mês e por ano em destaque, abonos e descontos com subtotais e
+  dupla linha antes do líquido, e uma tabela "Ao longo do ano" em vez dos quatro cartões.
+- Para onde vai o dinheiro: "Gasto total para a empresa" (sem texto por baixo), "Trabalhador recebe" e "O Estado recebe",
+  os três com o valor a deslizar; legenda com remuneração líquida e subsídio de alimentação separados.
+- Aumento e bruto a pedir: entrada e destaque lado a lado e uma tabela por baixo (atual, com o aumento, diferença; por mês
+  e por ano), com os valores a deslizar.
+- Aspeto de todos os simuladores: campos com fundo claro, contorno fino e cantos de 8 px; resultado sem o fundo azul e sem
+  cartões dentro de cartões; números de apoio separados por linhas; "Outras situações" numa só lista com separadores.
+
+## Salário líquido: mais situações (8 dez., publicada)
+
+- **Regiões**: tabelas de retenção I a VII de 2026 do continente (Despacho n.º 233-A/2026), dos Açores (Despacho
+  n.º 1179/2026, tabelas em imagem no PDF, transcritas à mão) e da Madeira (Despacho n.º 19/2026 da Secretaria Regional
+  das Finanças, com a Declaração de Retificação n.º 10/2026, texto da Circular n.º 2/2026 da AT). Novembro de 2026 a
+  metade nas três (Despachos n.º 12523-A/2026, 12610-A/2026 e 434/2026). Conferidas com a coluna da taxa efetiva no
+  limite de cada escalão (119 de 123 iguais; as 4 restantes são o 1.º escalão das tabelas V, que a coluna calcula sem
+  dependentes, e uma gralha do despacho dos Açores, tabela VII a 6 916 €, onde a taxa e a parcela dão 10,0 % e a coluna diz
+  9,8 %). Salário mínimo de 2027 para a retenção provisória: 970 €, 1 018,50 € nos Açores (mais 5 %) e 980 € na Madeira
+  (o de 2027 ainda não foi fixado).
+- **Deficiência** (60 % ou mais): tabelas IV a VII; dependentes com deficiência (+84,82 €, ou +42,41 € casado dois
+  titulares) e cônjuge (+135,71 €); taxa da empresa de 11,9 % como opção (contrato sem termo, capacidade inferior a 80 %).
+- **IRS Jovem** (CIRS 12.º-B e 99.º-F, n.º 4): 100/75/50/25 %; taxa do salário inteiro aplicada à parte não isenta;
+  cada pagamento isenta até 1/14 de 55 IAS (IAS 537,13 € em 2026; 555,39 € previsto para 2027).
+- **Trabalho suplementar** (CT 268.º e 271.º): horas em dias úteis (com os dias), em descanso ou feriado, horário semanal;
+  acréscimos maiores acima das 100 horas no ano (contados mês a mês); retenção autónoma a metade da taxa efetiva do mês
+  (CIRS 99.º-C, n.º 8); Segurança Social. No ano, 11 meses (não em agosto).
+- **Prémio**: soma-se à remuneração do mês para a retenção (CIRS 99.º-C, n.º 2); Segurança Social só se for regular
+  (CRC 47.º); opção de isenção de IRS e Segurança Social até 6 % do salário base anual (regime do OE, aumento salarial do
+  EBF 19.º-B).
+- **Outros descontos** por mês (quota sindical, etc.): saem do líquido, não mudam a retenção; no "Para onde vai o
+  dinheiro" ficam do lado de quem trabalha.
+- Formulário: "Residência" (continente, Açores, Madeira) e cinco "Outras situações" fechadas por omissão, com o estado à
+  vista. Não se usa `<details>`: no Chrome, o conteúdo do `<details>` corta as listas pendentes.
+- Verificado: exemplos de 2026 ao cêntimo; exemplo publicado de horas extra (2 000 €, 40 h: 30,29 € por 2 h em dia útil,
+  34,62 € num domingo); líquido nunca desce quando o bruto sobe em 108 combinações (2 anos × 3 regiões × deficiência ×
+  3 situações × 0, 1 e 3 dependentes).
+
+## Simuladores (8 dez., publicada)
+
+- Novo menu **Simuladores** no cabeçalho e no rodapé (`/simuladores`), com cinco páginas:
+  - **Salário líquido** (`/simuladores/salario-liquido`, `web/lib/salarioCalc.ts`): mês normal, meses dos subsídios,
+    mês a mês e ano; retenção de IRS pelas tabelas I, II e III do continente (Despacho n.º 233-A/2026; novembro de 2026
+    a metade, Despacho n.º 12523-A/2026; menos 1 p.p. com três ou mais dependentes); subsídios com retenção autónoma e
+    duodécimos com a parte proporcional (CIRS, art. 99.º-C); Segurança Social 11 %; subsídio de alimentação em dinheiro
+    ou cartão (limites 6,15 € e 10,455 € em 2026). Comparar duas propostas, aumento e cálculo inverso (bissecção).
+    O simulador principal é o de **2026** (título, descrição e cartão da página dos simuladores, como o IMI 2026).
+    **Para onde vai o dinheiro**: custo para a empresa (salário, subsídios, subsídio de alimentação e Segurança Social
+    da empresa, 23,75 %, Código dos Regimes Contributivos, art. 53.º) e o que o Estado recebe (IRS retido e as duas
+    partes da Segurança Social), no ano ou num mês normal, com barra repartida e legenda; também na tabela mês a mês,
+    no comparador, no aumento e no cálculo inverso. Não entra o seguro de acidentes de trabalho.
+    **2027 provisório**: tabelas de 2026, salário mínimo de 970 € e limites anunciados (6,45 € e 10,965 €). Para o
+    salário mínimo de 2027 não aparecer com IRS, a retenção provisória começa nos 970 € com o declive inicial das
+    tabelas de 2026, 45 cêntimos por euro (`retencaoAno`); o líquido nunca desce quando o bruto sobe (verificado de
+    800 € a 25 000 € nas três situações). **Por fazer quando a AT publicar as tabelas de 2027 (em 2026 foi a 6 de
+    janeiro): pôr as tabelas novas em `REGRAS["2027"]` e tirar o "provisório".** Fica de fora: IRS Jovem, deficiência,
+    Açores e Madeira.
+  - Conferido com exemplos publicados (1 500 € → IRS 168,17 € e líquido 1 166,83 €, e 1 600 €, ao cêntimo; 1 787 €
+    com um dependente e 2 078 € casado com dois dependentes, a um cêntimo, por arredondamento) e com as taxas efetivas
+    no limite de cada escalão das tabelas I e III.
+  - **Crédito à habitação** (`/simuladores/credito-habitacao`): prestação constante (método francês), crédito novo ou
+    em curso, taxa fixa ou Euribor (média mensal do BCE, já recolhida) + spread, imposto do selo de 4 % sobre os juros
+    quando não é habitação própria; variação da taxa com cursor e tabela; capital e juros por ano.
+  - **IMI** (`/simuladores/imi`): o simulador do IMI do ano mais recente (2026, pago em 2027), com o ano bem
+    identificado; sem taxa de 2026 publicada, usa a de 2025 e avisa; concelho escrito com lista; pergunta se é
+    habitação própria e permanente antes dos dependentes (IMI familiar). Taxas de cada município desde 2003 (Portal das
+    Finanças), mapa ligado ao simulador. Recolha: `python -m pipeline imi`, no máximo uma vez por dia; deduções e taxas
+    por freguesia nos três anos mais recentes (de novo quando a taxa muda e uma vez por semana); nomes das freguesias
+    corrigidos com os das autárquicas (a AT perde os acentos). Reprodução só para fins não comerciais, com a fonte.
+  - **Poder de compra** (`/simuladores/inflacao`): taxas médias anuais do IPC (INE), de 2000 ao último ano completo;
+    resumo do poder de compra, quatro indicadores, caminho do valor, conta ano a ano e tabela do IPC. Coincide com o
+    serviço de atualização de valores do INE (1 000 € de 2010 = 1 320,53 € em 2025).
+  - **Escudos e euros** (`/simuladores/escudos`): 200,482; atalhos (meio conto a 1 000 contos) que preenchem o campo.
+- `MapaTerritorio` aceita período e área escolhidos de fora, classes de cor próprias e conteúdo extra no quadro.
+- `ignorar-publicacao.mjs`: `data/imi` conta como dados; "detalhes_em" é uma data de verificação.
+- **ERSAR (encargo de referência de 10 m³ de água, saneamento e resíduos): não acrescentado.** Os conjuntos abertos da
+  ERSAR em dados.gov.pt só têm os indicadores RASARP dos resíduos, não os tarifários; as páginas com o encargo de
+  referência não indicam licença de reutilização e não se conseguiram ler de forma automática (certificado incompleto
+  no servidor). Fica para quando houver um ficheiro aberto com licença clara.
+
+## Eleições: segunda revisão (8 dez., publicada)
+
+- Percentagens como nos sítios do MAI: sobre o total de votantes (brancos e nulos contam); só as
+  presidenciais de 2026 são sobre os votos válidos, porque é o que esse sítio mostra
+  (`sobreValidos()` em `lib/eleicoesCalc.ts`). Conferido com o campo "percentage" de todos os
+  ficheiros JSON do MAI (2009 a 2025). A maioria absoluta sem mandatos conta sobre os votos válidos.
+  Duas casas decimais na tabela e na frase do mais votado.
+- Mapa do mundo em TopoJSON (`lib/mapaMundo.ts`, com d3-geo e topojson-client): os países de cada
+  grupo do MAI juntam-se numa só forma, sem fronteiras por dentro. Sem o contorno de foco do
+  navegador; carregar num bloco escolhe-o sempre.
+- Ordem: resultados, freguesias, evolução (com participação, brancos e nulos em cartões maiores),
+  mapas. Caixas da participação com a explicação de cada número pequeno; ao lado da tabela quando
+  há muitas candidaturas.
+- Movimento: linhas da tabela deslizam (FLIP), barras crescem, números deslizam (`lib/useAnimado.ts`),
+  o mapa aproxima-se suavemente, o hemiciclo muda em onda, o simulador enche e acende nos 116.
+  Respeita "reduzir movimento".
+- Pictogramas a azul, sem fundo: hemiciclo de pontos, pessoa à mesa, doze estrelas, ilhas do
+  símbolo, câmara.
+
+## Eleições: revisão (8 dez., publicada)
+
+- Pedidos do autor: pictogramas próprios por tipo na página /eleicoes (sem números), anos sempre em
+  lista pendente, território com total, só o território nacional, só o estrangeiro, Europa e fora
+  da Europa e cada país, mapa do mundo com os votos no estrangeiro, menos espaço vazio, todas as
+  candidaturas (sem "outras"), cor própria para cada partido, candidatos presidenciais com a cor
+  do partido que os apoia, carregar num partido para ver onde ganhou, coligações com o nome e as
+  cores de todos os partidos, títulos claros nas autárquicas, procurar ao escrever (distrito,
+  concelho, freguesia) e resultados por freguesia.
+- Cores e partidos (`web/lib/partidos.ts`): uma cor por partido (a mais próxima da do partido, sem
+  amarelo; variante para o tema escuro), geradas como variáveis CSS (`cssCores()`, no layout das
+  eleições e no histórico da Câmara). Uma sigla de coligação desfaz-se nos partidos ("L.PS" → Livre
+  e PS); lidera o de maior peso eleitoral (ordem da lista), que dá a cor do mapa (com riscas dos
+  parceiros) e onde conta nas somas. A CDU (PCP-PEV) é uma coligação permanente, com cor própria.
+  Candidatos presidenciais: cor e apoio em `CANDIDATOS` (independentes com cores próprias).
+- Diferença para a eleição anterior: por partido, com as coligações que lidera (`diferencas()` em
+  `lib/eleicoesCalc.ts`), porque as siglas das coligações mudam de eleição para eleição.
+- Estrangeiro por país: `mai.paises_json`/`paises_novo` descem pelos continentes até ao país (os
+  consulados ficam de fora); "restantes países" ficam como grupos (XEU, XAF, XAM, XAS, XAA). As
+  somas por país conferem com o total do estrangeiro em todas as eleições. Mapa do mundo:
+  `web/lib/mapaMundo.ts` (Natural Earth 1:110 milhões, projeção Equal Earth, gerado uma vez com
+  world-atlas, world-countries e d3-geo) e `web/lib/paisesMundo.ts` (nomes e continentes).
+- Freguesias (desde 2009, só nos sítios JSON): `python -m pipeline eleicoes --freguesias [TIPO[/ID]]`
+  grava `data/eleicoes/freguesias/<tipo>/<id>/<distrito>.json` (autárquicas com CM, AM e AF). Leva
+  perto de duas horas da primeira vez; depois só faz as que faltam. No site:
+  `/dados/eleicoes/freguesias/<tipo>/<id>/<distrito>`, carregado ao escolher um concelho.
+- Páginas: resultados com a tabela à esquerda e, ao lado, o hemiciclo com um simulador de maioria
+  (legislativas), "onde ficou à frente" (círculos, concelhos, países ou freguesias) e a evolução da
+  participação, da abstenção, dos brancos e dos nulos; mapas de Portugal e do mundo lado a lado;
+  freguesias em cartões. Nas autárquicas, ao lado do mapa, as câmaras ganhas em cada distrito.
+- Não feito: logótipos dos partidos (não há uma fonte livre com todos) e resultados anteriores a
+  1999 (o politicando.pt só tem as legislativas desde 1975 no total do país, tirado dos mapas da
+  CNE, e o robots.txt dele não autoriza a leitura automática; a fonte oficial seria a CNE, que o autor excluiu).
+
+## Eleições: legislativas, presidenciais, europeias, regionais e autárquicas (8 dez., por publicar)
+
+- Decisão final do autor: os dados vêm dos sítios de resultados do MAI (eleicoes.mai.gov.pt) para
+  onde o Portal do Eleitor aponta em "Eleições passadas"; nada da CNE. São os resultados do
+  escrutínio provisório (noite da eleição). O Portal só tem sítios a partir de 1999: legislativas
+  1999 a 2025 (10), presidenciais 2001 a 2026 (7 votações, com as duas voltas de 2026), europeias
+  2004 a 2024 (5), autárquicas 2001 a 2025 (7) e regionais da Madeira 2007 a 2025 (7) e dos Açores
+  2024 (as outras regionais não têm sítio de resultados no Portal). Os referendos ficaram de fora.
+- Pipeline: `python -m pipeline eleicoes` (pasta `pipeline/pipeline/eleicoes/`: `mai.py` lê os
+  cinco formatos dos sítios, HTML de 1999 a 2006 e JSON de 2009 em diante; `gerar.py` tem a lista
+  das eleições). Guarda tudo em `data/brutos/eleicoes/mai` (com `--rede` volta a descarregar) e
+  grava `data/eleicoes/{legislativas,presidenciais,europeias,autarquicas}.json`, com o país, os
+  distritos e os 308 concelhos. Não corre na recolha automática.
+- Lacunas dos próprios sítios: legislativas de 1999, 2002 e 2005 sem os círculos da emigração (226
+  deputados); legislativas de 2011 com o estrangeiro só no total; presidenciais de 2001 e 2006 e
+  europeias de 2004 sem o estrangeiro; autárquicas de 2005 sem os mandatos; até 2013 os grupos de
+  cidadãos só com um número romano. Os mandatos dos círculos e das câmaras conferem com o método
+  de Hondt (só o Seixal em 2009 não confere, como publicado).
+- Site: `/eleicoes` e uma página por tipo; legislativas, presidenciais e europeias numa vista comum
+  (`components/eleicoes/Nacional.tsx`): eleição, território (país, distrito, região, estrangeiro,
+  círculos da emigração) e concelho; hemiciclo quando há mandatos; mapa por distrito ou por
+  concelho; evolução. Autárquicas (`Autarquicas.tsx`): ano, órgão, distrito e concelho. Os
+  resultados por concelho de cada eleição são ficheiros estáticos em `/dados/eleicoes/<tipo>/<id>`.
+  Regionais em `/eleicoes/regionais` (`Regional.tsx`): região, eleição, círculo (nos Açores, cada
+  ilha e a compensação) e concelho, com o mapa dos concelhos da região. Histórico da Câmara na
+  página de cada concelho. Candidatos às presidenciais com cor própria, a
+  mesma em todas as eleições (sem as cores dos partidos); nas listas, cada coligação conta na força
+  que a encabeça (`lib/partidos.ts`). Cabeçalho: o botão de procurar fica só com a lupa a partir de
+  1240 px, para o menu caber.
+
+## Planeador: vários períodos, mínimo por período e imagem do plano (8 dez., por publicar)
+
+- Novas escolhas: número de períodos de férias (1 a 6), mínimo de dias de férias seguidos em cada
+  um e "um período com 10 dias úteis seguidos" (Código do Trabalho, artigo 241.º, n.º 8; ligado por
+  omissão, só conta com 10 ou mais dias). Os botões não deixam pedir combinações impossíveis.
+- `otimizarFerias` (lib/calendario.ts): programação dinâmica exata sobre os dias úteis do período
+  (k períodos, dia útil j, dias gastos n, já há período longo ou não). Maximiza o total de dias de
+  descanso; em empate, menos dias de férias e, depois, mais cedo. Conferida contra a força bruta em
+  600 casos ao acaso (todos iguais); o pior caso (dois anos, 6 períodos, 30 dias) leva ~30 ms.
+- O plano: resumo com o total, linha do tempo com os períodos e os feriados, um cartão por período
+  com o calendário; com um só período, também "Outras boas opções". Partilhar: ligação com as
+  escolhas (`periodos`, `minimo`, `regra` no endereço) e imagem PNG (`lib/imagemFerias.ts`, com a
+  moldura das outras imagens do site).
+
+## Calendário redesenhado e cabeçalho (8 dez., por publicar)
+
+- Cabeçalho: "UM PAÍS EM DADOS" fica numa só linha (o menu aperta um pouco a partir de 1240 px).
+- Estilos do Calendário em `web/app/calendario/calendario.css` (carregados só nessas páginas, por
+  `app/calendario/layout.tsx`). Os dias têm quatro estados: férias (azulejo cheio), feriado
+  (quadriculado de azulejo), fim de semana (pedra) e dia útil.
+- Escolhas: data com um mês em calendário no mesmo estilo das listas do site, com os feriados
+  marcados (`EscolherData.tsx`); concelho na lista com procura do site (`EscolherPais`), por
+  distrito; região e Carnaval (Sim/Não) em botões em grupo.
+- Planeador: cada opção em calendário por semanas, com legenda; sem a lista de datas escrita (fica
+  só para leitores de ecrã). Pontes em cartões com a faixa de dias.
+- Feriados: próximo feriado em destaque, lista em duas colunas com a marca de hoje, cartões para
+  os fins de semana prolongados e as pontes, e "Mês a mês" com o calendário de cada mês e os dias
+  úteis (substitui as barras).
+- Calendário e Mudança da hora: contagem decrescente ao segundo para a próxima mudança
+  (`Tempo.tsx`, um temporizador que para com o separador escondido) e relógios de ponteiros.
+
+## Menu Calendário: feriados, planeador de férias e mudança da hora (7 dez., por publicar)
+
+- Novo menu "Calendário" no cabeçalho (`/calendario`), com quatro páginas: Feriados, Planeador de
+  férias, Mudança da hora e Publicações (o antigo calendário das publicações passou para
+  `/calendario/publicacoes`; as ligações da FAQ, da página Sobre e da página inicial foram
+  atualizadas).
+- Tudo é calculado no navegador a partir de regras (`web/lib/calendario.ts`): Páscoa pelo
+  algoritmo de Meeus/Jones/Butcher; 13 feriados obrigatórios (Código do Trabalho, art. 234.º);
+  Carnaval e feriado municipal facultativos (art. 235.º), o Carnaval só conta se o utilizador o
+  ligar; Açores (Segunda-feira do Espírito Santo) e Madeira (2 de abril, 1 de julho, 26 de
+  dezembro); mudança da hora no último domingo de março e de outubro à 1h00 UTC (00:00 locais
+  nos Açores em março e 01:00 em outubro). Anos de 2026 em diante.
+- Feriados: próximo feriado, tabela do ano, fins de semana prolongados, pontes e dias úteis por
+  mês. Planeador: período, dias de férias a gastar, até cinco opções com os dias a marcar e o
+  total de dias seguidos de descanso. A escolha fica no endereço (`?local=`, `&carnaval=1`).
+- Feriados municipais (`web/lib/feriados-municipais.json`, 308 concelhos), a partir das duas
+  listas que o autor indicou e de 67 datas conferidas pelas câmaras. Por decisão do autor, o site
+  não indica fonte nem ligação para os feriados municipais; a página diz só que são fixados por
+  cada assembleia municipal, que os pode mudar.
+- Datas por confirmar (as duas listas não coincidem): Ponte de Lima (4 de março ou 20 de
+  setembro), Vila Pouca de Aguiar (16 de maio ou 22 de junho), Calheta, na Madeira (24 de junho
+  ou 25 de novembro) e Praia da Vitória (11 de agosto ou 20 de junho). O site usa a primeira.
+
+## Média da UE estimada no gráfico PIB per capita e desigualdade (7 dez.)
+
+- Decisão do autor: o gráfico de dispersão tem de ter a média da UE em todos os anos. A média
+  da UE da parte do rendimento dos 10 % mais ricos só existe desde 2010 e, de 2014 a 2018, o
+  Eurostat só a publica como estimativa (23,9; 23,9; 23,7; 23,6; 23,8 %).
+- Exceção à regra de só valores definitivos, só para essa média: `Variantes.com_estimativas:
+  [EU27_2020]` na entrada `pt.rendimentos.quota-10-mais-ricos` (a variante passa a ter
+  `Fonte.aceitar_estimativas`; as observações levam `estimativa: true`). Os países continuam
+  sem estimativas.
+- O gráfico passa a ir de 2010 a 2025 (antes de 2010 não há média da UE a 27). Nos anos com a
+  média estimada, a linha vai mais clara, o rótulo diz "(estimativa)" e há uma nota; o mesmo na
+  imagem para partilhar e na tabela.
+- Nos gráficos de linhas, os valores estimados aparecem com um círculo vazio, "estimativa da
+  fonte" na caixa do cursor, "e" na tabela e uma nota por baixo do gráfico.
+- 194 testes no pipeline.
+
+## Gráficos de linhas: os anos sem valor deixam de ficar escondidos (7 dez.)
+
+- Os gráficos de linhas ligavam o último valor antes de uma falha ao primeiro depois dela,
+  como se houvesse valores pelo meio (ex.: a média da UE da parte dos 10 % mais ricos ia de
+  2013 a 2019 numa curva, sem valores de 2014 a 2018; o controlo da corrupção passava por cima
+  de 1997, 1999 e 2001). Havia falhas assim em 786 séries (sobretudo comparações europeias).
+- Agora a linha interrompe-se, as pontas ligam-se por um pontilhado claro, um valor sozinho
+  entre falhas aparece como um ponto, e a caixa do cursor diz "sem valor" para a linha com
+  falha nesse período. O mesmo nas imagens para partilhar (`comFalhas`, em `lib/periodos.ts`).
+  Nas séries diárias e semanais não se assinalam falhas (fins de semana e feriados).
+
+## Gráfico PIB per capita e desigualdade: animação, partilha e ligações (7 dez.)
+
+- Botão para ver a evolução ano a ano (de 2005 até ao último ano, 1,2 s por ano, as bandeiras
+  deslizam de um ano para o outro), cursor dos anos ao lado da lista pendente e o ano em grande
+  no fundo do gráfico. Com "reduzir movimento", os anos mudam sem deslizar.
+- (Substituído no mesmo dia: ver «Média da UE estimada no gráfico PIB per capita e desigualdade».)
+- Partilhar: copiar a ligação (`/europa?ano=2019#pib-e-desigualdade` abre esse ano e desce até
+  ao gráfico) e guardar a imagem (PNG com título, frase sobre Portugal, quadrantes, fonte e notas).
+- Ligação para o gráfico na secção «Na União Europeia» das páginas do PIB per capita e da
+  Desigualdade.
+- Correção: na página Europa, uma ligação com `#` para uma secção da página voltava ao topo.
+
+## Recolha lançada pelo cron-job.org (7 dez.)
+
+- O agendamento do GitHub (`schedule`) atrasava as execuções horas (1 a 3 h em outubro, 5 a 9 h
+  no fim de novembro) e saltava a maioria; a 7 dez. não correu nenhuma das 15 previstas.
+- O autor criou no cron-job.org (grátis) uma tarefa que chama
+  `POST /repos/pedr0miguel02/dadospt/actions/workflows/dados.yml/dispatches` com `{"ref":"main"}`,
+  ao minuto 17, das 6h às 20h de Lisboa, de segunda a sexta. Chave do GitHub "fine-grained" só
+  com "Actions: read and write" neste repositório, válida até 7 dez. 2027. Teste às 16h12: a
+  recolha arrancou no mesmo segundo.
+- No `dados.yml` fica só uma execução agendada pelo GitHub por dia útil (12h43 UTC), de reserva.
+- A renovar até dez. 2027: a chave e, ao mesmo tempo, o cabeçalho `X-GitHub-Api-Version`
+  (2022-11-28 está descontinuada desde mar. 2026 e deixa de funcionar a 10 mar. 2028).
+
+## Empresas gazela, controlo da corrupção, PIB per capita em euros e PIB per capita e desigualdade (7 dez., por publicar)
+
+- Verificado antes de fazer (fontes oficiais e APIs gratuitas, condições de reutilização):
+  - Startups: as estatísticas oficiais não definem "startup". A medida oficial mais próxima e
+    comparável na UE são as empresas gazela (jovens de elevado crescimento) do Eurostat, `bd_hg`
+    (reutilização livre). Novo indicador `empresas-gazela`: % das empresas com 10 ou mais
+    trabalhadores (`ENT_HGRWR_YNG_PC`) e vista Número (`ENT_HGRW_YNG_NR`), indústria, construção
+    e serviços de mercado. Portugal só tem valores de 2021 a 2024, e o Eurostat marca quebra de
+    série em todos esses anos (por isso não há "melhorou/piorou"). Na vista Número sai a
+    Irlanda, que só tem estimativas.
+  - PIB per capita: nova vista "Em €" (`nama_10_pc`, `CP_EUR_HAB`, preços correntes, sem PPC);
+    "Em € PPC por habitante" passou a "Em € PPC" (e a unidade a "€ PPC").
+  - PSI: não entra. A Euronext reserva os direitos dos dados dos índices e exige acordo de
+    licença para os reproduzir ou redistribuir, também em fim de dia ("after midnight"); a série
+    do BPstat é dado de terceiros (Euronext), fora da política de reutilização do SEBC.
+  - Corrupção: o índice da Transparency International continua fora. A página de direitos de
+    autor da TI diz que o CPI e os conjuntos de dados têm CC BY 4.0, mas a lista desses
+    conjuntos só vai até 2020 e os relatórios do CPI de 2021 a 2025 dizem CC BY-ND 4.0: só com
+    confirmação escrita da TI (copyright@transparency.org). Entrou em vez dele o controlo da
+    corrupção dos Worldwide Governance Indicators do Banco Mundial (`GOV_WGI_CC_SC`, pontuação
+    de 0 a 100, 1996 a 2025, sem 1997, 1999 e 2001), com licença CC BY 4.0, pela API de
+    indicadores do Banco Mundial (novo adaptador `bancomundial`). Não há média da UE.
+    `/indicadores/corrupcao` reencaminha agora para `/indicadores/controlo-da-corrupcao`.
+- Desigualdade: nova vista "Rendimento dos 10 % mais ricos" (`ilc_di01`, D10, `SHARE`).
+- Página Europa: gráfico de dispersão "PIB per capita e desigualdade" (`RiquezaDesigualdade`),
+  com as bandeiras dos 27 países, o PIB per capita em € PPC na vertical e a parte do rendimento
+  dos 10 % mais ricos na horizontal; as linhas tracejadas são a média da UE do Eurostat (os
+  quatro quadrantes). Escolha do ano (anos com Portugal, a UE e 85 % dos países), eixos iguais
+  em todos os anos, valores ao passar ou tocar e tabela.
+- Banco Mundial nas Fontes, nas licenças (CC BY 4.0), no rodapé e na página Sobre. Ligação
+  exata ao valor: a API do indicador para o país e o ano. Verificação só na janela de
+  publicação (mais a semanal).
+- 193 testes.
+
+## Verificação de todos os indicadores várias vezes por dia, ligações exatas e auditoria (7 dez.)
+
+- **Problema** (autor): a taxa de desemprego estava em setembro (5,6 %) quando o Eurostat já tinha
+  outubro (5,7 %) e tinha revisto setembro para 5,5 %. Causa: a "janela de publicação" (perguntar
+  só perto da data esperada) falha quando a fonte publica antes do previsto.
+- **Índices de atualização** (`pipeline/indice.py`): em cada execução (de hora a hora nos dias
+  úteis) pede-se o índice do Eurostat (dia da última atualização de cada dataset; o Eurostat só
+  atualiza às 11h e às 23h de Bruxelas) e os metadados do BPstat (hora da última atualização de
+  cada série). Todas as séries destas fontes ficam verificadas de hora a hora e só se descarregam
+  as que mudaram. INE: todas as séries depois das 11h, 15h e 19h (o INE não tem índice; de hora a
+  hora não cabia nos 2000 minutos grátis do GitHub, repositório privado por decisão do autor).
+  BCE, OCDE, SNS e DGEG: todas, de hora a hora. Pedidos em paralelo entre fontes diferentes (um
+  de cada vez em cada fonte). Mapas e distritos só se refazem quando os dados mudam.
+- **Ligações exatas**: cada indicador tem `url_valor`, que abre na fonte só essa série, já
+  filtrada (INE: API sem período, devolve o último valor com os nomes das escolhas; Eurostat: API
+  com os filtros, desde o último período do site; BPstat: página da série; séries encadeadas: a
+  série mais recente da cadeia). O "Fonte:" junto ao número abre essa ligação; a ficha técnica tem
+  "Último valor na fonte" com o valor tal como a fonte o publica (sem mudança de escala).
+- **Casas decimais da fonte**: 55 indicadores do INE e do Eurostat sem mudança de escala passaram
+  a mostrar as casas decimais da fonte (ex.: aumento das rendas 5,15 % em vez de 5,2 %), para o
+  valor se encontrar tal e qual na fonte.
+- **Auditoria** (`python -m pipeline auditar`, workflow `auditoria.yml` às segundas e quintas):
+  compara o último valor de cada indicador com a fonte pela ligação exata. Eurostat: 163/163 iguais
+  em 7 dez. (depois da recolha). INE: corre no GitHub (o INE não responde a partir daqui).
+- **Erro corrigido**: "Furto de veículos ou de peças" usava o código ICCS0502 (todos os furtos,
+  722 por 100 mil hab.); passou a ICCS05021 (furto de veículos a motor ou de peças, 78,5).
+- **Posição face ao exterior**: filtro `partner: WRL_REST` explícito (a ligação abria 4 parceiros).
+- **Gás natural por origem**: todas as origens desde 2014 (12, incluindo a não especificada). As
+  7 que existiam eram as 7 maiores (Trindade e Tobago tem 1,5 % do total), mas faltava dizê-lo.
+- **Partes do total** (`parte_do_total` nas variantes): origens, destinos, tipos de bens e de
+  serviços, setores, fontes, combustíveis, dimensão das empresas, ULS e hospitais. Ao escolher uma
+  parte, a linha do total sai do gráfico e da tabela (com uma nota); volta ao tirar as partes. As
+  listas destas partes aparecem pela ordem do peso nos últimos cinco anos.
+- **Barras e área sempre disponíveis**, com quaisquer comparações, regiões ou frequências.
+
+## Gráficos, juízos, Europa, tabela das fontes e recolha de hora a hora (4 dez.)
+
+- **Tipos de gráfico**: Linhas, Barras e Área aparecem sempre. Só ficam desligados (com a razão ao
+  passar o rato) com as regiões no gráfico, com mais de 8 linhas, com linhas de frequências
+  diferentes (barras) ou sem valores suficientes. Barras lado a lado até 8 linhas; área: uma por
+  linha, do zero ao valor, também com valores negativos. A imagem para partilhar faz o mesmo.
+- **Eixo do tempo**: cada rótulo fica no meio do seu período (o "2020" debaixo da barra de 2020;
+  numa série mensal, no meio dos doze meses), em vez de na fronteira entre anos. Trimestres e
+  semestres com rótulos próprios ("2.º trim."). Também no Comparar e nas imagens.
+- **Juízos** (decisão do autor): passaram de neutros a "subir = melhorou" a intensidade
+  exportadora, o investimento direto estrangeiro, as empresas em atividade, a produção de vinho
+  e de azeite, os espetadores de cinema e de teatro, os visitantes de museus e os livros
+  editados. Concentração bancária e crédito a taxa variável ficam neutros.
+- **Peso da habitação no rendimento**: pela regra das fontes, passou para o Eurostat
+  (`ilc_lvho08a`, mediana da carga das despesas em habitação), com a comparação com os 27, a UE e
+  a Zona Euro. Os valores de Portugal são iguais aos do INE em todos os anos (2004 a 2025). O mapa
+  por região NUTS continua com os dados do INE.
+- **Imagens do ranking europeu**: as barras começam logo a seguir ao nome mais comprido e acabam
+  logo antes do valor mais largo.
+- **Fontes e metodologia**: a tabela do estado de atualização ordena-se por qualquer coluna
+  (indicador, tema, fonte, periodicidade, último período, publicado, verificado, estado).
+- **Recolha de hora a hora** nos dias úteis (6h a 20h UTC). Dentro da janela de publicação, em vez
+  de perguntar de 8 em 8 horas, pergunta-se logo a seguir à hora a que cada fonte publica: o
+  Eurostat atualiza a base de dados às 11h e às 23h de Bruxelas (dito pelo próprio Eurostat), o
+  INE publica às 11h de Lisboa (e pergunta-se também de 4 em 4 horas, para atualizações fora de
+  hora); nas fontes sem hora conhecida (SNS, DGEG, BCE, Banco de Portugal, OCDE), em cada
+  execução. Um valor do Eurostat ou do INE entra no site na execução seguinte à publicação
+  (cerca de 15 minutos depois, se o GitHub não atrasar). Verificação semanal repartida (120
+  pedidos por execução) e tempo máximo de 30 minutos de pedidos por execução (a de 4 dez. de
+  manhã foi cancelada aos 90 minutos). Quando nenhuma fonte foi consultada, o passo "gravar" não
+  arranca; a Vercel ignora os commits em que só mudou a hora da verificação. Estimativa: cerca de
+  1000 a 1200 minutos de GitHub Actions por mês (o plano gratuito de um repositório privado
+  inclui 2000; num repositório público não há limite).
+- **Falhas que davam email todos os dias**: a rede ferroviária deixou de pedir Chipre e Malta
+  (não têm caminho de ferro) e os doutorados de Chipre passaram a ser aceites (o mínimo da
+  validação era 10 e Chipre teve 5 em 2005).
+
+## Limites da Vercel Hobby: site exportado como ficheiros estáticos (4 dez.)
+
+- Aviso da Vercel (4 dez.): ISR Reads 1M/1M, Fast Origin Transfer 7,75/10 GB, Deployment Storage
+  4,59/5 GB. Causa: as páginas eram servidas da cache ISR, contada em unidades de 8 KB, e cada
+  deployment novo (cerca de 60 por mês, com as atualizações dos dados) começa com a cache vazia,
+  por isso cada página grande (ex.: um concelho com cerca de 1 MB) custava dezenas de leituras.
+- Solução: `output: "export"` em `web/next.config.ts`. O site é o mesmo, mas publicado como
+  ficheiros simples servidos pela CDN (sem ISR). Os redirecionamentos e os cabeçalhos de segurança
+  passaram para `web/vercel.json` (com `cleanUrls`); `robots.ts` e `sitemap.ts` têm
+  `dynamic = "force-static"`. Para ver localmente: `npm run build` e `npx serve out`.
+- Deployment Storage: definir na Vercel uma retenção curta dos deployments antigos.
+
+## Aumento das rendas: dados conferidos e "Onde está na fonte" (2 dez.)
+
+- **Aumento das rendas**: recolhidos de novo do INE os 934 valores mensais (janeiro de 1949 a
+  outubro de 2026, indicador 0014647, «Rendas efetivamente pagas pela habitação»): nenhum
+  diferente dos do site. Outubro de 2026: 5,15 % (no site, 5,2 %). Na vista anual a série acaba
+  em 2025 porque 2026 ainda não está completo.
+- **Onde está na fonte** (ficha técnica, séries do INE): a ligação do INE abre o quadro com as
+  escolhas por omissão (o total e os grandes grupos), onde a categoria da série muitas vezes não
+  aparece. A ficha técnica diz agora o que escolher em «Alterar condições de seleção» (ex.:
+  «Consumo individual por objetivo»: Rendas efetivamente pagas pela habitação). Os nomes vêm dos
+  metadados do INE (`python -m pipeline na-fonte`, em `catalogo/na-fonte-ine.json`; correr depois
+  de acrescentar séries do INE).
+- **Noutras frequências**: o valor de dezembro de uma série oficial (ex.: a taxa de variação média
+  anual) deixa de dizer "calculada pelo Lusómetro": é um valor publicado pela fonte.
+
+## Comparar indicadores: escrever o nome e o mesmo indicador duas vezes (2 dez.)
+
+- **Escolha do indicador**: a lista pendente do navegador (onde o que se escrevia não aparecia e
+  só saltava para nomes começados pelas primeiras letras) passa a ser uma caixa onde se escreve
+  o nome e a lista vai encolhendo (`components/EscolherPais.tsx`, a mesma dos concelhos e dos
+  países), agrupada por tema, com as setas, Enter e Esc.
+- **Procura**: cada palavra escrita tem de aparecer, por qualquer ordem e sem acentos ("casas
+  rendimento", "inflacao"); os rótulos das vistas também contam ("gasóleo sem impostos" encontra
+  o preço do gasóleo). Vale também para as outras caixas do site com esta procura.
+- **O mesmo indicador duas vezes**: um indicador com várias maneiras de o ver ("Ver como" na
+  página dele) mostra o mesmo "Ver como" por baixo da caixa, e pode escolher-se dos dois lados com
+  vistas diferentes: o preço da gasolina com e sem impostos, a taxa de juro do BCE da facilidade
+  de depósito e de refinanciamento, a esperança de vida dos homens e das mulheres. Na morada:
+  `va=1`/`vb=1`. `/dados/serie/<slug>` passa a trazer as séries de todas as vistas.
+- **Nomes com siglas**: "Inflação e PIB nominal" em vez de "Inflação e pIB nominal" nos títulos
+  em que o segundo nome passa a minúscula.
+
+## Vista anual do preço das casas face ao rendimento (2 dez.)
+
+- **Preço das casas face ao rendimento**: passa a ter a vista anual, com a série anual que a
+  OCDE publica no mesmo conjunto de dados (`pt.habitacao.precos-rendimento.anual`, FREQ = A, os
+  mesmos 25 países, de 1970 a 2025 conforme o país). É a média dos quatro trimestres, calculada
+  pela OCDE (confere com os valores trimestrais); o site não calcula nada. Na comparação europeia,
+  cada país mostra a sua série anual. A ficha técnica cita a série anual em "Noutras frequências".
+- **Nota por baixo do gráfico**: "publicados pela fonte (OCDE)" em vez de "publicados pelo
+  OCDE", para ficar certo com qualquer fonte (a OCDE, a Comissão Europeia, o INE).
+
+## Símbolo animado na página inicial, no cabeçalho e na página Sobre (2 dez.)
+
+- **Página inicial**: o mapa de Portugal a azul ao lado do título saiu; no lugar dele está o
+  símbolo do Lusómetro em grande, animado. Saíram `components/MapaPortugal.tsx` e os estilos do
+  mapa; `lib/mapaPortugal.ts` fica, porque é a base dos desenhos das ilhas do mapa dos distritos.
+- **Animação nova do símbolo** (`components/MarcaViva.tsx`), a mesma no cabeçalho, na página
+  inicial e na página Sobre: a fronteira, depois a costa (0,4 s depois), cada uma em 1,5 s com uma
+  curva suave nas duas pontas, e por fim as ilhas; ao passar o rato, as ilhas sobem em onda. Só
+  começa quando a página acaba de carregar e o navegador fica livre (com a página ainda a
+  montar-se, o traço avançava aos saltos: quadros de 50 a 100 ms medidos no primeiro meio
+  segundo); até lá o símbolo fica escondido. Numa mudança de página dentro do site, espera da
+  mesma forma. O tracejado não se repete no fim do caminho (deixava uma ponta à vista). Sem
+  JavaScript (noscript no layout) ou com "reduzir movimento", o símbolo aparece já desenhado.
+- **Símbolo (em todo o site)**: a fronteira passa a começar e a acabar um pouco por baixo da costa
+  (sobre o traçado da costa, junto a Caminha e à foz do Guadiana). Em grande via-se uma falha no
+  canto onde as duas cores se encontravam; agora o encontro é um corte limpo. A tamanho do
+  cabeçalho não se nota diferença; as imagens de partilha também usam o caminho novo.
+
+## Concelhos, Distritos e Regiões; comparador num só gráfico (1 dez., publicado)
+
+- **Separadores novos no menu**: Concelhos, Distritos e Regiões (também no rodapé e no mapa do
+  site). O menu fica numa só linha a partir de 1240 px; abaixo disso passa para a segunda linha
+  (como no telemóvel), e `--cabecalho` passa a 112 px.
+- **/concelhos, /distritos, /regioes**: como a página Europa, a lista dos indicadores por tema e,
+  ao lado, o mapa do escolhido (`components/ExplorarTerritorio.tsx`, com `#slug` no endereço). Os
+  valores carregam-se só ao escolher: `/dados/mapa/<id>` e `/dados/distrito/<id>`, ficheiros
+  estáticos. 72 indicadores por concelho, 17 por distrito, 14 por região NUTS. Quando duas páginas
+  mostram o mesmo mapa (ex.: ganho médio no salário médio), aparece uma só (`lib/territorio.ts`).
+- **Página de cada concelho (308) e de cada distrito (20)**: procura com escrita (a mesma caixa da
+  escolha do país, agora com textos à escolha), mapa pequeno com o território em destaque
+  (`Localizador.tsx`), e por tema cada indicador com o valor mais recente publicado para o
+  território, o período, a posição entre todos com valor nesse período (1.º = o mais alto, num
+  traço) e o valor do país (ou do continente). Os distritos somados a partir dos concelhos dizem-no
+  na linha. Ligações: concelho para o seu distrito e para os outros concelhos do distrito; distrito
+  para os seus concelhos. Os dois concelhos chamados Lagoa ficam "Lagoa (Faro)" e "Lagoa (Açores)".
+  As regiões NUTS não têm página própria (14 indicadores, divisões de 2013 e de 2024 misturadas).
+- **Comparador**: vista "Num só gráfico" (por omissão) além de "Em dois gráficos". Com a mesma
+  unidade, um só eixo; com unidades diferentes, o segundo indicador no eixo da direita, com as
+  marcas alinhadas (mesmo número de intervalos, passos redondos), a unidade por cima de cada eixo
+  e "eixo da esquerda/direita" na legenda. A imagem para partilhar também tem os dois eixos
+  (`desenharImagem` aceita `y2`, `marcasY`, `marcasY2`, `tituloEixo2` e `eixo: "dir"` por linha).
+  `?vista=separados` no endereço guarda a outra vista.
+
+## Lista de valores em colunas e escolha do período como a do país (1 dez., publicado)
+
+- **"Valores de todos os concelhos/distritos"** saiu do painel à direita do mapa (abria uma
+  coluna enorme e deixava vazio o espaço por baixo do mapa) e passou para baixo do mapa, a toda a
+  largura, em colunas (4 nos concelhos, 3 com 30 áreas ou menos, 1 no telemóvel), com a posição,
+  a cor da classe, o nome e o valor; a área escolhida no mapa fica destacada na lista.
+- **Escolha do período** (`SeletorPeriodo.tsx`) com o aspeto da escolha do país: caixa branca
+  com seta, lista que abre por baixo (a mais recente primeiro; nos dados mensais, trimestrais e
+  semestrais agrupada por ano, ex.: "2026 · setembro, agosto…"), setas anterior/seguinte ao lado.
+  Padrão "combobox só de escolha" da WAI-ARIA: setas, Home/End, PageUp/PageDown, Enter, Esc, e
+  escrever um ano salta para ele.
+
+## Mapas e distritos com mais anos, seletor de período em lista (1 dez., publicado)
+
+- **Mais períodos**: mapas e distritos guardam, por omissão, 30 anos (ou anos letivos), 40
+  trimestres, 36 meses ou 20 semestres (`PERIODOS_POR_FREQUENCIA` em `pipeline/modelos.py`); antes
+  ficavam só os últimos 4 a 6. Os mapas por região NUTS ficam com o que a versão atual tem.
+- **Versões anteriores por concelho** (`anteriores` nos blocos `mapa` por concelho e `distritos`
+  com soma de concelhos): o INE publica cada indicador numa tabela por versão das NUTS (ex.:
+  2021-2025, 2011-2023, 1992-2013); os códigos dos municípios não mudam, por isso juntam-se. A
+  versão atual vale nos anos que tem; das anteriores só os anos que faltam. A citação diz
+  "indicadores A, B e C, juntos por concelho". Ex.: natalidade e envelhecimento por concelho
+  2011-2025 (antes 2021-2025), ganho médio 2004-2024, enfermeiros 2002-2025, saldo natural por
+  distrito 1996-2025, RSI por distrito 2007-2025.
+- **Só se juntam versões que coincidem**: auditoria de todos os pares nos anos em comum
+  (`/tmp/audita_versoes.py`); par com menos de 90 % dos concelhos iguais (diferença ≤ 0,5 %) não
+  entra e a cadeia para aí (`/home/claude/ine/out/versoes_maus.json`). Ficaram de fora sobretudo
+  as estimativas de população anteriores à revisão pós-Censos 2011 (taxas e índices
+  demográficos até 2010), médicos (a versão de 2021 em diante difere), resíduos, pensão média,
+  IRS e receitas das câmaras por habitante, consumo de eletricidade, e a mortalidade por causas
+  antes de 2002 (CID-9). Scripts: `versoes_concelho.py` (procura, mesmo título, mesmas dimensões
+  e frequência), `mapa_bloco.anteriores_uteis` (escolhe e corta), `distritos_anteriores.py`.
+- **Salário médio**: o INE só publica a remuneração bruta mensal média por trabalhador para o
+  país (0011131, 0011137 e afins: nenhuma tabela por região, distrito ou concelho), e uma média
+  não se pode somar por distritos. A página passou a ter o mapa "Por concelho" do ganho médio
+  mensal (Quadros de Pessoal, 0012656), com o nome da medida no mapa.
+- **Seletor de período** (`web/components/SeletorPeriodo.tsx`): em vez dos botões, uma lista
+  (mais recente primeiro) com setas anterior/seguinte; serve os mapas por concelho, região e
+  distrito.
+- Valores com escala (ex.: exportações em milhões) arredondados a 12 algarismos significativos,
+  sem restos de vírgula flutuante.
+
+## Comparação com a Pordata, séries mais longas e 11 indicadores novos (1 dez., publicado)
+
+- **Pordata**: catálogo de Portugal percorrido (1056 quadros, 109 subtemas, fontes e anos de cada
+  um) e comparado com as 364 páginas; folha "Pordata e Lusómetro: indicadores e fontes" nos
+  artefactos do autor. Em 117 indicadores iguais a Pordata começava 5 ou mais anos antes. A Pordata
+  junta publicações antigas e séries de várias entidades; só alargamos onde há série oficial.
+- **Páginas antigas alargadas** com versões anteriores do INE (`/home/claude/scripts/cadeias3.py`
+  procura-as; `aplicar_cadeias_antigas.py` reescreve a página como `derivada`): população
+  residente e índice de envelhecimento desde 1970 (séries longas nacionais 0001223 e 0001272),
+  saldo migratório desde 1991 (quebra em 2011), visitantes de museus desde 1950, capturas de
+  pescado desde 1969, retenção no básico e conclusão do secundário desde 2000, diplomados desde
+  1994, vinho e azeite desde 1995, pensionistas e pensão média desde 1990 (quebra em 2017, série
+  nova da Segurança Social), subsídio de desemprego desde 1990, prestação e juro do crédito à
+  habitação desde 2003 (quebra em 2009), valor das vendas por m² desde 2016 (quebra em 2019),
+  dormidas desde 2006 (hotelaria até 2012, quebra em 2013) e taxa de atividade desde 1998
+  (quebra em 2011). Eurostat: consumo final de energia (`nrg_bal_c`, desde 1990) e autoestradas
+  (`road_if_motorwa`, desde 1970), em vez das tabelas resumidas de 10 anos.
+- **Quebra de 2021 nas migrações**: emigrantes e imigrantes com `quebras: ["2021"]` (o INE mudou a
+  forma de estimar; a Pordata assinala o mesmo).
+- **Indicadores novos (11)**: esperança de vida aos 65 anos, mortalidade neonatal e salário mínimo
+  (Eurostat, com comparação europeia; o salário mínimo volta ao site porque o Eurostat o atualiza
+  sozinho, a 12 meses), mortalidade materna, médicos inscritos na Ordem (desde 1970), enfermeiros
+  por mil habitantes (mapa por concelho), despesa dos municípios em ambiente (mapa), condenados em
+  tribunal (desde 1990), pescadores matriculados (desde 1969), alunos e professores do ensino não
+  superior (mapas). Escritos em `novos_pordata_spec.py`, gerados por `gerar_novos_ine.py`.
+- **Contexto histórico**: os nomes dos acontecimentos já não se sobrepõem nos gráficos longos; o
+  que não cabe fica só com a faixa e o nome ao passar o rato.
+- **Preço das casas face ao rendimento, 182 → 181**: revisão da OCDE a 30 nov. (1.º e 2.º
+  trimestres de 2026, também noutros países), registada na página em "valores revistos".
+- **Auditoria**: 401 páginas a 360 e 1280 px sem erros de carregamento nem ligações internas
+  partidas; acessibilidade (axe) sem violações nas páginas principais e nas novas; títulos e
+  descrições únicos; 324 de 332 ligações para as fontes respondem (as 6 do Portal da Transparência
+  do SNS não se conseguem testar daqui); ordem alfabética conferida.
+
+## Séries longas nos indicadores novos e "LUSÓMETRO" nas imagens (1 dez., publicado)
+
+- **O erro**: nos 84 indicadores novos usei só a versão do INE com a divisão territorial de 2024
+  (NUTS 2024), que em muitos começa em 2021 ou 2023, sem juntar as versões anteriores do mesmo
+  indicador (NUTS 2013, 2002, 2001). O autor reparou na taxa de natalidade (só desde 2021, quando
+  a Pordata a mostra desde 1960).
+- **Como se procurou**: catálogo completo do INE, incluindo os indicadores que deixaram de ser
+  atualizados (`xml_indic.jsp?opc=2`, 225 versões antigas com o mesmo título);
+  `/home/claude/scripts/cadeias2.py` descarrega cada uma (cache em `/home/claude/ine/cache_series`)
+  e classifica a junção com a versão seguinte; `plano_cadeias.py` guarda as correções à mão;
+  `gerar_novos_ine.py` gera as versões (`<id>.v<indicador>`, sem página, `descontinuada: true` nas
+  antigas) e a página com `adaptador: derivada`, `metodo: encadear`.
+- **Junções por versão** (`juncoes: {id: tipo}` no adaptador derivada, com testes):
+  `contigua` (sem anos em comum, só mudou o indicador, sem quebra), `revista` (o primeiro ano em
+  comum coincide e os seguintes foram revistos pela fonte: vale a versão nova) e `quebra` (a fonte
+  mudou o método ou a base: da antiga só os anos antes de a nova começar, com a linha de quebra de
+  série no gráfico). Sem `juncoes`, continua a exigir que todos os anos em comum coincidam.
+- **Resultado**: 33 indicadores juntos com versões anteriores (ex.: farmácias desde 1991, ganho
+  médio desde 2000, mortalidade por cancro e por doenças cardiovasculares desde 1992, salário
+  líquido desde 1998, intensidade exportadora desde 1995). Com quebra de série marcada: salário
+  líquido (2011, o INE mudou o Inquérito ao Emprego), intensidade exportadora (2011 e 2021),
+  consumo doméstico de eletricidade (2020) e peso do turismo (2021, nova base da conta satélite).
+- **Eurostat com comparação europeia**: taxa de natalidade (demo_gind, desde 1960) e taxa de
+  pobreza persistente (ilc_li21, desde 2007, ano do inquérito). O mapa por concelho da natalidade
+  continua do INE e diz a fonte.
+- **Continuam curtos porque a fonte só começa aí**: prestação social para a inclusão (2017, criada
+  nesse ano), acidentes de viação e gravidade (2014 e 2018; as versões antigas não têm o total do
+  país), alojamento turístico (ocupação, RevPAR, sazonalidade, receitas: inquérito novo a partir
+  de 2017, as séries antigas são só da hotelaria), touradas (2018), carros usados importados (2019),
+  insegurança alimentar (2019), vacinação (2017), IRS (2015).
+- **Imagens de partilha**: o nome passou a "LUSÓMETRO" igual ao do topo do site (mesma cor, letra
+  e tamanho; `desenharAssinatura` em `lib/imagemGrafico.ts`, usado também nos rankings e tabelas).
+- 173 testes do pipeline a passar.
+
+## Indicadores novos do INE, mapas por concelho e por região, ordem alfabética (1 dez., publicado)
+
+- **Ordem alfabética em todo o site** (`lib/ordem.ts`, ordem portuguesa que ignora acentos:
+  "Área ardida" no A, "Índice…" no I): `paginas()` sai já ordenada, por isso os temas, os painéis
+  da página inicial, a página Europa, o comparador, os relacionados e as fontes seguem-na.
+  "Todos os indicadores" abre de A a Z ("Por tema" e "Atualização mais recente" continuam no menu
+  Ordenar). Ficam com a sua ordem: os 6 indicadores principais, as atualizações recentes e o
+  calendário (data), a procura (relevância) e os ordenamentos de países (valor). A ordem dos temas
+  não mudou. A página Europa abre no primeiro indicador da lista.
+- **Análise do catálogo do INE**: 4 100 indicadores no catálogo público; 3 300 por usar, periódicos
+  e com dados de 2024 ou mais recentes; 1 536 conceitos distintos sem os técnicos; lista de 118 que
+  fazem sentido (folha "Indicadores do INE para o Lusómetro", nos artefactos do autor).
+- **84 páginas novas**, todas do INE (sem comparação europeia), geradas por
+  `/home/claude/scripts/novos_ine_spec.py` e `gerar_novos_ine.py` (secção "NOVOS INDICADORES DO INE"
+  no fim do catálogo), com o que é e como se calcula, como se lê e a fonte; nas medidas parecidas
+  com outras do site, a explicação diz em que diferem (ganho médio dos Quadros de Pessoal face ao
+  salário médio, Gini do IRS face ao Gini do Eurostat). Quando o INE tem uma série nacional mais
+  longa, o gráfico usa-a e o mapa usa o indicador por concelho (ex.: taxa de mortalidade desde
+  1970). Muitos indicadores por concelho só começam em 2021 ou 2023 (NUTS 2024). Grupos de
+  comparação: idade média ao primeiro casamento "Por sexo" e taxa de resolução dos processos "Por
+  tipo de processo". Ficaram de fora 7 da lista: índice de desenvolvimento regional (Portugal é
+  sempre 100), emprego em empresas estrangeiras, sobrevivência das empresas e idade média à morte
+  (1 ou 2 anos), desemprego registado por região (repete o do IEFP), casas sem frescura e casas com
+  infiltrações (2 anos na série atual).
+- **Fontes** (decidido pelo autor): uma página pode ter o valor principal do Eurostat e um mapa do
+  INE, desde que nunca no mesmo gráfico; o mapa diz o que mede quando não é o próprio indicador.
+- **Mapas por concelho e por região** (`pipeline/mapas.py`, campo `mapa` no catálogo, ficheiros em
+  `data/mapas`, também no fluxo `dados.yml`): 81 páginas, 67 por concelho, 10 por NUTS III e 4 por
+  NUTS II (46 concelho e 10 NUTS em páginas novas; 21 e 4 em páginas que já existiam, entre elas o
+  preço por m², as rendas, a avaliação bancária, as casas vendidas, a pensão média e o PIB per
+  capita). Valores tal como publicados, sem somas. A versão das NUTS (2013 ou 2024) sai dos códigos
+  do INE. `cobertura` diz que parte das áreas precisa de valor (avaliação bancária 0,45; rendas
+  0,75; espetáculos 0,7; bilhetes 0,55); as outras ficam a cinzento. Tirados por terem poucos
+  concelhos ou códigos antigos: camas e ocupação dos hospitais, reabilitação, vacinação e
+  escolarização no secundário.
+- **Geometria** (`lib/mapaConcelhos.ts`, `lib/mapaNuts.ts`, `lib/mapaTerritorio.ts`): os 308
+  concelhos da CAOP 2025 (continente, Açores e Madeira), sem ilhéus com menos de 3 km²,
+  simplificados com mapshaper (0,5 % no continente, 1 % nas ilhas) no enquadramento do mapa dos
+  distritos; as NUTS são os concelhos agrupados (NUTS III e II de 2013 e de 2024). Nos mapas por
+  concelho, os Açores e a Madeira ficam em caixas maiores e os três grupos dos Açores aproximam-se.
+  Scripts em `/home/claude/geo` (`gerar_geo.py`, `props.py`, `caminhos.py`). Os desenhos carregam-se
+  só no navegador (import dinâmico).
+- **Componentes**: `MapaTerritorio` serve os distritos (`PorDistrito`), os concelhos e as NUTS
+  (`PorTerritorio`); secções "Por concelho" (`#concelhos`) e "Por região" (`#regioes`). Imagem de
+  partilha `desenharMapaTerritorio`, com as dez áreas mais altas e as dez mais baixas quando há
+  mais de 30. Escala de cores: quando os números redondos juntam classes (valores próximos), os
+  limites passam a um passo à medida dos quintis (ex.: 1 150, 1 250, 1 300, 1 400 €); os mapas por
+  distrito não mudam.
+- **Verificação**: 229 imagens de partilha sem falhas (todas as páginas com mapa e as novas);
+  páginas sem erros nem texto cortado a 360 e 1 280 px; sem palavras partidas nos hífenes; sem
+  problemas de acessibilidade (axe) nas páginas testadas.
+
+## Revisão geral: fontes, comparações, partilha e gráficos (30 nov., noite, publicado)
+
+- **Regra das fontes** (confirmada pelo autor): com comparação europeia, Eurostat para todos os
+  países, Portugal incluído; sem comparação, INE. Nada de misturar fontes na mesma comparação
+  (ex.: IPC do INE com o IHPC dos outros países). Verificado nas 148 comparações: Portugal e os
+  outros países vêm sempre da mesma fonte e do mesmo conjunto de dados.
+- **Comparação europeia em mais 11 indicadores** que eram só de Portugal mas já vinham do
+  Eurostat: empresas ativas, saldo comercial de bens, consumo de eletricidade, consumo final de
+  energia, novos doutorados, rede ferroviária, autoestradas, variação de existências, pedidos de
+  asilo, emprego na agricultura e população estrangeira (os 27 países, sem total da UE, por serem
+  valores absolutos; consumo final e rede ferroviária com séries `europa.*` próprias, porque já têm
+  variantes de outra dimensão). A dívida pública no estrangeiro ficou sem comparação: o Eurostat
+  só a tem por trimestre para 8 países (há um valor anual para todos em `gov_10dd_ggd`).
+  Continuam no Eurostat sem comparação: gás por origem, carros por combustível, emprego por
+  dimensão das empresas e causas de morte.
+- **Gráficos**: as médias da UE e da Zona Euro já não aparecem ligadas ao abrir; o tipo escolhido
+  (barras, área) mantém-se ao alargar o período (barras sem limite de períodos, mais finas e sem
+  intervalo quando o espaço é curto); nas barras, os provisórios dizem "Barras mais claras" (na
+  página e na imagem), nas linhas e na área "Tracejado".
+- **PIB real** com frequência anual (Eurostat, preços de 2020, também para os países da UE). O
+  PIB nominal em variação face a um ano antes fica sem comparação: o Eurostat não publica a
+  variação nominal por país.
+- **Secção "Na União Europeia" acompanha a vista escolhida** (`europeusDe`, evento
+  `lusometro:vista` entre o Explorador e a `EuropaFaixa`): a imagem de partilha mostra o
+  ordenamento dessa vista; nas vistas que não estão na página Europa, a lista completa abre na
+  própria página. Medidas por vista em `MEDIDA_EUROPA` com a chave `indicador#n`.
+- **Âmbito UE ou Zona Euro** decidido pelos países comparados (há países fora do euro: é UE).
+  Corrigido "Na Zona Euro" no PIB per capita, nível de vida e produtividade, que passam a ter a
+  média da UE (100). 11 comparações passaram da Zona Euro de 20 países para a atual, de 21 (com a
+  Bulgária, desde janeiro de 2026).
+- **Verificação**: 447 imagens de partilha geradas em todas as páginas sem falhas; páginas sem
+  texto partido, sem "NaN", sem ligações quebradas; ordenamentos europeus sem problemas.
+
+## Mais mapas por distrito, barras em quase todos os gráficos e PIB na Europa (30 nov., tarde, publicado)
+
+- **Mapas**: o azul mais escuro é sempre o valor mais alto, também no modo escuro (as mesmas cores
+  nos dois modos). Limites redondos nas classes e números com todos os algarismos.
+- **17 indicadores com mapa por distrito** (mais 11: nascimentos, óbitos, violência doméstica,
+  dormidas, fogos concluídos, fogos licenciados, beneficiários do RSI e do subsídio de desemprego,
+  alunos no ensino superior e diplomados, por ano letivo, e praticantes federados). Campo
+  `frequencia` nos distritos (anual ou letivo; os indicadores mensais e trimestrais usam os totais
+  anuais por concelho). Em todos, o total dos distritos coincide com o valor do indicador.
+  Ficaram sem mapa, por o total não coincidir: crimes registados (cerca de 7 % sem concelho),
+  exportações e importações (cerca de 13 % sem concelho), visitantes de museus (concelhos em
+  segredo estatístico) e pensionistas (a tabela por concelho só conta residentes: 2,92 milhões
+  contra 3,05). Taxas e percentagens não se somam e o INE não as publica por distrito. A
+  densidade populacional fica sem mapa (decisão do autor).
+- **Barras**: com uma linha até 400 valores à vista, com duas até 120 períodos, com três ou
+  quatro até 72. Ao abrir, 276 dos 280 indicadores deixam escolher barras (138 também área); os
+  4 restantes são diários ou semanais (euro-dólar, gasolina, gasóleo, taxa do BCE).
+- **PIB nominal e PIB real com comparação europeia** (`europa.pib.nominal`, `.anual`,
+  `europa.pib.volume`; só os 27 países, sem total da UE, que em euros esmagava Portugal no
+  gráfico). Pela regra das fontes, o gráfico principal passou para o Eurostat: o nominal tem os
+  mesmos valores do INE; o real passa a preços de 2020 (era 2021). Apagadas as 126 "revisões"
+  falsas que a troca de fonte criou no PIB nominal.
+- **Decidido depois** (o autor preferiu não misturar): usar o INE para Portugal e o Eurostat
+  para os outros países sempre que os valores de Portugal coincidem. Verificado nos indicadores
+  trocados hoje: iguais no PIB nominal, crescimento do PIB (o INE já tem o 3.º trim. 2026),
+  desemprego, preço das casas e dívida (Banco de Portugal); quase iguais (até 0,1) nos divórcios
+  e na mortalidade infantil; diferentes na inflação (IPC contra IHPC; o INE também publica o
+  IHPC), no saldo migratório e no PIB real (preços de 2021 contra 2020).
+
+## Distritos, fontes, álcool, partilha e tipos de gráfico (30 nov., publicado)
+
+- **Regra das fontes** (decisão do autor): só Portugal → INE; com comparação europeia → fonte
+  europeia. Passaram para o Eurostat no gráfico principal: inflação (IHPC, `prc_hicp_minr`),
+  desemprego (`une_rt_m`/`_q`/`_a`, 15 a 74 anos), crescimento do PIB (`namq_10_gdp`), preço das
+  casas (`prc_hpi_q`), saldo orçamental (`gov_10a_main`, agora anual), dívida pública
+  (`gov_10q_ggdebt`), divórcios e mortalidade infantil. Passaram para o INE: saldo migratório
+  (0008269 + 0013179 encadeados; começa em 2011, o Eurostat vinha desde 1960) e PIB real (0013430,
+  base 2021). Saiu a variante `PT: Portugal (IHPC)` de `europa.precos.ihpc`. O saldo natural fica
+  no Eurostat (valores iguais aos do INE, que só os publica desde 2011). Ficam no Eurostat, sem
+  equivalente no INE com o mesmo conceito ou período: saldo comercial de bens (o INE não publica o
+  saldo), variação de existências, emprego na agricultura, consumo de eletricidade (INE só anual),
+  autoestradas (INE só continente), rede ferroviária, pedidos de asilo, carros por combustível, gás
+  por origem, empresas ativas, emprego por dimensão, novos doutorados, dívida no estrangeiro. Por
+  verificar: causas de morte, consumo final de energia, população estrangeira.
+- **Por distrito** (secção nova em 6 indicadores: população, saldo migratório, saldo natural,
+  incêndios rurais, área ardida, produção de vinho). Campo `distritos` no catálogo e
+  `pipeline/distritos.py`: `direto` (o INE publica por distrito) ou `soma_concelhos` (soma dos
+  concelhos, conferida com o total publicado, diferença ≤ 0,5 %); `continente: true` só com os 18
+  distritos (incêndios e área ardida, cujo valor principal é o do continente); `unidade`/`casas`
+  próprias (valores com todos os algarismos). Ficheiros em `data/distritos/`, refeitos na recolha
+  automática (o workflow `dados.yml` passa a levar essa pasta). Mapa com escala de azuis
+  (`components/PorDistrito.tsx`, geometria em `lib/mapaDistritos.ts`, da CAOP 2025 com as
+  fronteiras comuns alinhadas; Açores e Madeira ampliados em caixas), classes com limites redondos
+  perto dos quintis e o zero quando há valores dos dois lados (`lib/escalaMapa.ts`), quadro com o
+  distrito escolhido (preso ao fundo do ecrã no telemóvel), legenda, lista de todos os valores e
+  imagem para partilhar (`desenharMapaDistritos`). A procura encontra estes indicadores pelo nome
+  do distrito. A densidade populacional fica sem mapa (o INE não a publica por distrito).
+- **Consumo diário de álcool** (indicador novo, Eurostat `hlth_ehis_al1e`, pessoas com 15 ou mais
+  anos, 2014 e 2019, com a UE).
+- **Partilha**: botão Partilhar em cada indicador da página Europa e da faixa europeia (imagem com
+  bandeiras, `lib/imagemRanking.ts`), na pirâmide etária e em cada painel do comparador. Nas
+  imagens dos gráficos, a unidade sai do subtítulo e passa por extenso para cima do eixo
+  (`unidadeExtensa` em `lib/formato.ts`).
+- **Tipos de gráfico**: escolha "Gráfico" (Linhas, Barras, Área) quando faz sentido (barras com 1
+  a 4 linhas e até 80 períodos; área com uma linha sem negativos); somas anuais abrem em barras;
+  parâmetro `grafico` no endereço.
+- **Cores**: países com cor fixa já não se repetem no mesmo gráfico (`estiloDe` em `lib/cores.ts`
+  salta as cores dos países fixos do grupo; duas cores novas, castanho e oliva).
+- **Unidades**: 57 indicadores com a população de referência na unidade (ex.: "% das pessoas com 16
+  ou mais anos", "% da população ativa").
+- **Correções**: ficha técnica "Noutras frequências" numa frase por método; "Na União Europeia"
+  abre a página Europa no início; escolher país no telemóvel (Safari e Chrome); sugestões da
+  procura só com resultados.
+
+## Unidades e variações revistas em todo o site (26 nov., publicado)
+
+- Listas dos temas: a unidade aparece sempre completa e passa para a linha seguinte quando é
+  comprida (antes cortava-se à primeira palavra: "2,35 por", "214 mil"); só uma unidade com uma
+  palavra maior do que a coluna e que comece por "%" ou "€" fica com o símbolo (`components/Resumos.tsx`).
+- Variação curta igual nas listas e nos ladrilhos (`variacaoCurta` em `lib/ladrilho.ts`): "p.p."
+  nas percentagens, "pontos" nos saldos e escalas; nas diferenças na própria unidade, a unidade só
+  vai junto quando é curta ou quando a escala muda face ao valor.
+- "p.p." também no topo de cada indicador; "pontos percentuais" nas frases (`palavraPontos` em
+  `lib/formato.ts`, `palavraDiferenca` em `lib/frases.ts`).
+- Valores em "pessoas" com as casas decimais do catálogo (pessoas por agregado: 2,4, e não 2).
+- "euros por …" sempre como "€ por …"; índices com a base ao lado do número ("85,0 (UE = 100)"),
+  só o número no texto corrido; escalas "pontos (0 a 100)" só como "pontos" nas frases; sem
+  parênteses dentro de parênteses nas unidades ("índice, 2015 = 100", "saldo, em pontos").
+- O sinal de igual não parte no fim da linha ("(= 100)") e os intervalos com hífen entre algarismos
+  também não ("20-34").
+
+## Conta do X e bandeiras na página Europa (25 nov., publicado)
+
+- Conta do site no X: https://x.com/lusometropt (`X_URL` e `X_CONTA` em `web/lib/site.ts`). Botão
+  "Siga o Lusómetro no X" no rodapé de todas as páginas e no bloco de contacto da página Sobre;
+  `twitter:site` nos metadados e `sameAs` no JSON-LD da página inicial. Logótipo do X em
+  `components/IconeX.tsx` (Simple Icons, CC0).
+- Página Europa: bandeira redonda ao lado de cada país (circle-flags, licença MIT, ficheiros em
+  `web/public/bandeiras`, crédito em Fontes > Licenças); bandeira da UE na média da UE e círculo
+  com o símbolo do euro na Zona Euro.
+- Nos 43 indicadores europeus com unidade só "%", uma linha "O que mede: …" diz a que se refere a
+  percentagem, segundo a definição oficial da série comparada (`web/lib/medidasEuropa.ts`): na página
+  Europa, na secção "Na União Europeia" de cada indicador e na lista "Portugal entre os 27" dos temas.
+- Intervalos com hífen entre algarismos ("20-34") também deixam de partir no fim da linha.
+
+## Títulos claros nas imagens partilhadas e país com procura (25 nov., publicado)
+
+- Imagens partilhadas: quando a linha principal não é Portugal (um país, uma parte de um todo, um
+  hospital ou ULS), o título diz o conjunto (ex.: "Importações de bens de Portugal, por país") e
+  o nome de cada linha fica só na ponta dela, mesmo com uma linha (`tituloGrupo` no Explorador,
+  `rotularSempre` na imagem). Com até 5 linhas deixa de haver legenda por cima do gráfico.
+  "Portugal." no subtítulo também quando o gráfico só tem partes de Portugal; nunca nas séries
+  da Zona Euro (Euribor, BCE, câmbio).
+- Séries por país e por tipo do comércio externo e do gás natural com nomes que dizem de quem
+  são ("Exportações de bens de Portugal, destino: Espanha"; `variantes.nome` no catálogo). Linha
+  do total chamada "Total" junto dos tipos (`rotulo_categoria`), e também na inflação, esperança
+  de vida, eletricidade renovável e dívida pública detida no estrangeiro.
+- Escolha do país com procura: escreve-se o nome ou percorre-se a lista
+  (`components/EscolherPais.tsx`, padrão combobox).
+
+## Comércio externo reorganizado e nome do indicador fixo (25 nov., publicado)
+
+- Páginas de comércio externo: o gráfico de cima tem só o total e "Por tipo"; tudo o que é por
+  país passou para a secção "Por país". Aí escolhe-se um país e juntam-se até mais 4; abre na
+  frequência anual (todos os países); os principais países e os blocos (UE, fora da UE, regiões)
+  também têm os meses. Nos países com as duas séries, a vista anual usa o valor anual oficial.
+- Tabela de todos os países: ordena por valor, nome ou variação (um segundo clique inverte) e
+  partilha-se por ligação (ano, ordem e país no endereço) ou por imagem PNG
+  (`lib/imagemTabela.ts`).
+- Ao descer uma página de indicador, o nome aparece na barra fixa das secções e leva ao topo. Em
+  ecrãs estreitos essa barra fica agora por baixo do cabeçalho de duas linhas (112 px).
+
+## Comércio externo por país, dois temas novos e 30 indicadores (25 nov., publicado)
+
+- Comércio externo, quatro páginas: Exportações de bens (já existia) e, novas, Importações de bens,
+  Exportações de serviços e Importações de serviços.
+  - Bens (INE, 0001400 e 0001397): por mês, 20 países e a UE e fora da UE ("Por destino" /
+    "Por origem") e os 7 tipos de bens das Grandes Categorias Económicas. Um só pedido ao INE por
+    fluxo serve a página, os países e os tipos (o tempo de resposta do INE cresce com o número de
+    períodos, não com o de países).
+  - Reino Unido: GB até 2020; desde 2021 o INE publica XU (sem a Irlanda do Norte). São duas séries
+    e não se somam; GB está marcada como descontinuada (`variantes.descontinuadas`). O INE devolve
+    0 nos meses em que um código não se aplica: `zeros_sem_valor` trata esses zeros como sem valor.
+  - Todos os países, por ano (INE 0005720 e 0005719, 228 países desde 2000, `lote_dim2: 60`,
+    `periodos_por_pedido: 4`): secção "Por país" com gráfico do país escolhido e tabela ordenável,
+    com procura, ano, variação face ao ano anterior e linha dos últimos 15 anos
+    (`components/PorPais.tsx`; grupos com título "Todos os países").
+  - Serviços (Banco de Portugal, BPstat, balança de pagamentos): total, 12 tipos e 19 países ou
+    regiões por mês, e cerca de 60 países por ano. As variantes do BPstat mudam o número da série
+    (`dimensao: serie`, com `sufixos` legíveis).
+- Temas novos: Cultura e desporto (cinema, teatro, museus, livros, emprego cultural, praticantes
+  federados) e Agricultura e pescas (pesca descarregada, vinho, azeite, emprego). Proteção social
+  no tema Emprego e rendimentos (despesa em % do PIB, pensionistas, pensão média, subsídios de
+  desemprego, RSI). Outros: nupcialidade, nascimentos fora do casamento, população estrangeira,
+  aquisição de nacionalidade, consumo privado e público em % do PIB, viagens dos residentes,
+  trabalho a tempo parcial, limiar de pobreza, acidentes de trabalho mortais, casa sem aquecimento
+  adequado, impostos ambientais.
+- Ficaram de fora, porque os valores recentes de Portugal são estimativas do Eurostat: agricultura
+  biológica (desde 2021), taxa de circularidade (2024) e repartição modal dos passageiros.
+- Glossário: Balança de pagamentos, Comércio intra-UE e extra-UE, Grandes Categorias Económicas.
+
+## Glossário, FAQs e Sobre reformulados (24 nov., publicado)
+
+- Glossário: 78 termos em `lib/glossario.ts`, com as definições alinhadas com as explicações dos
+  indicadores; procura sem acentos, filtro por área, índice de letras, "ver também" e ligações aos
+  indicadores. Oito esquemas animados (`components/DiagramaTermo.tsx`) para os conceitos de leitura,
+  sem dados reais. Dados estruturados DefinedTermSet.
+- FAQs: 30 perguntas em cinco categorias (`lib/faq.ts`), acordeão animado, procura, abrir/fechar
+  todas, ligação direta (`/faq#id` abre a pergunta), índice lateral e dados estruturados FAQPage.
+- Sobre: símbolo desenhado, números do site a rolar (`numerosDoSite()` em `lib/dados.ts`), percurso
+  de cada número, indicadores por fonte, os 13 temas, usos, princípios e contacto.
+- Inflação (IPC, IHPC, subjacente e por grupos de produtos): deixou de ser avaliada face ao objetivo
+  de 2 % do BCE; passou a `menos_melhor` (a taxa sobe, piorou; desce, melhorou), por decisão do
+  autor. A linha de referência de 2 % no gráfico mantém-se.
+- `components/Revelar.tsx`: marca os blocos quando entram no ecrã, para as animações de entrada
+  (nada fica escondido sem JavaScript nem com "reduzir movimento").
+
+## Novidades (24 nov., publicado)
+
+- Revisões da fonte na página de cada indicador (valores antes e depois, sem calcular diferenças;
+  casas decimais suficientes para a diferença se ver). Retiradas as 40 revisões gravadas numa
+  execução manual (rentabilidade das empresas); as restantes vêm todas de recolhas automáticas com
+  o mesmo pedido à fonte. O pipeline guarda agora `assinatura_fonte` e não regista como revisão o
+  que vem de uma mudança no catálogo.
+- Calendário (`/calendario`): datas indicativas, por semana e por mês, sem os indicadores diários.
+- Glossário (`/glossario`), FAQs (`/faq`) e página Sobre (`/sobre`).
+- "Os meus indicadores": guardados no navegador (localStorage), na página inicial; política de
+  privacidade atualizada.
+- Comparar dois indicadores (`/comparar?a=…&b=…`): dois gráficos, cada um na sua escala, mesmo
+  eixo do tempo, cursor partilhado (rato e setas do teclado); ligação em cada indicador.
+- Ligações novas no rodapé e na página inicial; sitemap com as páginas novas.
+
+## Revisão completa (24 nov., publicada)
+
+- Fontes e licenças: confirmadas as condições de cada fonte (INE, OCDE: CC BY 4.0; Eurostat e
+  Comissão Europeia: reutilização livre com fonte e alterações indicadas; BCE e Banco de Portugal:
+  política de reutilização do SEBC, com fonte e sem alterar os dados, que NÃO abrange dados de
+  terceiros; SNS: sem licença própria, Lei n.º 26/2016). Cada indicador tem na ficha técnica a
+  linha «Condições de reutilização» (`web/lib/licencas.ts`); o capítulo Licenças da página Fontes
+  foi reescrito com as ligações. Euribor: dados da LSEG publicados pelo BCE; o EMMI só permite uso
+  sem licença para fins não comerciais (nota na ficha, nas Fontes e nas imagens partilhadas).
+- Saíram, por decisão do autor, os dados de terceiros sem autorização de reutilização: PSI (fonte
+  Euronext Lisbon), Euro Stoxx 50 (NYSE Euronext/STOXX), juro diário das OT (LSEG; a página
+  `juro-obrigacoes-10-anos` volta à média mensal do BCE) e o índice de perceção da corrupção (a
+  Transparency International publica-o com CC BY-ND 4.0, sem obras derivadas; o site dizia por
+  engano CC BY 4.0). Saiu também o adaptador `ti`. `/indicadores/bolsa-de-lisboa` e
+  `/indicadores/corrupcao` reencaminham para os temas.
+- Diário da República retirado da página inicial e do rodapé (já não há valores fixados por decreto).
+- Segurança: Next.js 16.4.0 → 16.4.6 (corrigia uma vulnerabilidade crítica de execução remota de
+  código e mais 9); certifi 2026.7.22 → 2026.11.20 no pipeline (com hashes). Cabeçalhos HTTP,
+  GitHub Actions e histórico do repositório sem problemas.
+- Textos: ortografia de todas as páginas verificada com o dicionário pt-PT (sem erros); página de
+  erro geral (`app/global-error.tsx`) em português; Fontes e README dizem agora «várias vezes por
+  dia útil».
+- Acessibilidade (axe): contraste do cinzento secundário (`--tinta-3` #5d6774) e do verde/vermelho
+  das variações (#147447 e #af402d) acima de 4,5:1; nome acessível do logótipo e das listas
+  pendentes; o bloco de novidades do topo da página inicial deixou de ser uma região repetida.
+
+## Depois da 19.ª ronda (24 nov., publicado)
+
+- Despesa pública por função (velhice, saúde, educação, polícia, defesa, habitação, transportes):
+  quando se liga outra despesa no gráfico, a linha azul passa a dizer que despesa é (ex.:
+  «Velhice (Portugal)»), em vez de só «Portugal». Campo novo no catálogo: `rotulo_categoria`.
+- Cores das categorias nos gráficos: a cor de Espanha deixou de ser a da primeira categoria (a
+  saúde e Espanha apareciam com a mesma cor); nova ordem verde, magenta, azul-petróleo, laranja,
+  roxo.
+- PSI: o Banco de Portugal só publica o índice por mês (as taxas das OT é que são diárias). O PSI
+  saiu depois do site, na revisão completa.
+- Domínio: lusometro.vercel.app reencaminha (308) para www.lusometro.pt; no Search Console há a
+  propriedade de domínio lusometro.pt (registo TXT na Amen), com o sitemap novo e a alteração de
+  endereço pedida na propriedade antiga. A página inicial passa a ter os dados estruturados
+  `WebSite` (nome «Lusómetro»), para a Google mostrar o nome do site em vez do endereço.
+
+## 19.ª ronda (23 nov.): mercados, atividade, comércio, clima e corrupção
+
+- Mercados, só valores oficiais (sem cotações ao minuto, por decisão do autor): juro diário das
+  OT a 10 anos (Banco de Portugal, série 12099459; a página `juro-obrigacoes-10-anos` passa a abrir
+  no diário e a média mensal do BCE, com os países da Zona Euro, fica como vista), índice PSI
+  mensal com a vista Euro Stoxx 50 (BPstat 12560131 e 12560132), câmbio euro/dólar diário (BCE,
+  EXR) e taxa de juro do BCE diária (facilidade de depósito, vista refinanciamento; FM).
+- Economia: indicador coincidente da atividade (vista consumo privado), remessas dos emigrantes
+  (vistas enviadas e saldo, com as séries anuais oficiais), produção automóvel (C29) e mineira (B)
+  do Eurostat com a Europa, importações de gás natural com linhas por origem (nrg_ti_gasm),
+  variação de existências (P52, anual oficial), hóspedes como vista das dormidas, exportações de
+  bens com linhas por destino (um só pedido ao INE com os 8 países; sem Reino Unido, que não é da
+  UE) e, na inflação, linhas de bens e serviços e dos 13 tipos de despesa (estes numa lista para
+  escolher, como os países).
+- Emprego: taxa de vagas de emprego (Eurostat `jvs_q_r21`, NACE 2.1, B-T; o `jvs_q_nace2` parou em
+  2025). População: pedidos de asilo. Habitação: aumento das rendas (IPC, rendas efetivas, com a
+  média anual oficial). Energia e ambiente: temperatura média e precipitação anuais (INE/IPMA),
+  Continente e 8 estações.
+- Justiça: índice de perceção da corrupção (Transparency International), a única fonte não oficial,
+  aceite pelo autor e dita como tal na página e na Metodologia. Novo adaptador `ti` (lê o Excel da
+  edição mais recente, em formato "strict"; a página do CPI bloqueia pedidos automáticos).
+- Saíram, por decisão do autor, os valores fixados por decreto ou portaria, que teriam de ser
+  atualizados à mão (sem subscrição paga não há tarefa agendada que o faça): o salário mínimo
+  (com a vista «Na Europa»; `/indicadores/salario-minimo` redireciona para o tema Emprego e
+  rendimentos) e, antes de serem publicados, a idade da reforma e as taxas do IRC, do IRS e do IVA.
+  A tarefa agendada semanal criada para eles foi apagada.
+- Pedidos de 24 nov.: desemprego dos imigrantes (Eurostat `lfsa_urgacob`, nascidos no
+  estrangeiro, 15-74 anos, com a Europa e com Portugal por país de nascimento; sem Bulgária,
+  Roménia e Eslováquia, sem dados recentes), taxa de analfabetismo (INE, Censos 1878-2021, por
+  sexo) e taxa de divórcio (INE 0001292, desde 1970, com os países da UE do Eurostat; sem a média
+  da UE, que parou em 2016). O risco de pobreza e as empresas que usam inteligência artificial já
+  existiam. Os gráficos com poucos valores nos últimos 10 anos (Censos) abrem com a série toda.
+- Esperança de vida por sexo (linhas «Por sexo» em Portugal e vistas «Homens» e «Mulheres» com a
+  Europa) e, no divórcio, a vista «Por cada 100 casamentos» (Eurostat DIVMARPCT: 47,1 em 2023,
+  o valor que o autor viu no Eurostat).
+- Nenhuma palavra se parte com hífen no fim da linha: sem hifenização automática nos títulos, e as
+  palavras compostas ("recém-diplomados", "nados-vivos") levam o carácter invisível U+2060 depois
+  do hífen (`web/lib/texto.ts`; tira-se nos títulos para os motores de busca, na partilha e na
+  procura). O tamanho do título baixa para a palavra mais comprida caber no ecrã (`--letras`).
+  Nos cartões, uma unidade com palavra muito comprida fica só com o símbolo ("%"). A lista
+  «Outros países da UE» abre para a esquerda quando não cabe à direita (fazia a página deslizar
+  para o lado em tablets).
+- Não entrou: índice de terrorismo (decisão do autor).
+
+## 18.ª ronda (23 nov.): painel e despesa com a velhice
+
+- Página inicial: saiu o resumo do painel (contagens "melhoraram, pioraram, estáveis, neutros", a
+  barra e a nota), que o autor achou confuso. Os quadrados por tema ficam como estavam. Apagado
+  `web/components/FiltroPainel.tsx`, que deixou de ser usado.
+- Experimentado e posto de lado, por decisão do autor: comparar todos os indicadores com o mesmo
+  período um ano antes, com os dois valores à vista em cada quadrado e na página de cada
+  indicador. As comparações ficam como estavam (as do catálogo, campo `comparacao`).
+- Novo indicador "Despesa pública com a velhice" (COFOG 10.2 do Eurostat, `gov_10a_exp`): em % da
+  despesa pública, com a vista em % do PIB, os países da UE e, no gráfico, outras despesas do
+  Estado para comparar (educação, transportes, polícia, defesa, habitação e serviços coletivos).
+  A soma das "outras cinco" de um gráfico que circulou não entra, por ser uma conta nossa.
+- Despesa pública por função (COFOG), o mesmo gráfico em cada tema, com as rubricas do gráfico que o
+  autor trouxe mais a saúde: velhice (Finanças públicas), saúde (Saúde), educação (Educação: a
+  página existente passa a abrir em % da despesa pública, com a vista em % do PIB), transportes
+  (Transportes), polícia e defesa (Justiça e segurança) e habitação e serviços coletivos
+  (Habitação). Cada página: % da despesa pública, vista em % do PIB, países da UE e o grupo "Outras
+  despesas do Estado" com as outras seis (`pt.financas.despesa-por-funcao`). Novo campo
+  `comparar_sem` no catálogo, para tirar a própria rubrica do grupo. Zona Euro a 21 nestas séries.
+  Experimentadas e retiradas a pedido do autor: família e crianças, ambiente, desemprego e
+  "segurança e justiça" (a função inteira; ficou só a polícia, como no gráfico).
+- A despesa com a velhice fica sem avaliação (polaridade neutra), por decisão do autor: sobe e
+  desce também por razões que não são melhores nem piores (a pandemia, cortes noutras despesas, o
+  PIB nominal).
+- PIB per capita: nova vista "Em € PPC por habitante" (Eurostat `nama_10_pc`, CP_PPS_EU27_2020_HAB),
+  o valor absoluto em paridades de poder de compra, com os países da UE e a média da UE. Unidade
+  "€ PPC", como na despesa por aluno.
+- Gráficos: o eixo vertical passa a mostrar a unidade monetária, como já fazia com o "%":
+  "900 €" nas séries em euros ("euros", "euros por ...") e "35 000 € PPC" nas séries em € PPC.
+- Revisão geral (23 nov.): as 248 páginas verificadas no computador e no telemóvel (estado, erros na
+  consola, ligações, valores em falta, transbordo). Corrigido: no telemóvel, os botões de comparação
+  com nomes longos alargavam a página (despesa pública e carga fiscal) e a tabela da Repartição
+  escondia os valores; a diferença em valor absoluto aparecia sem escala nem unidade (saldo comercial:
+  "−4757" passa a "−4,76 mil milhões de €", como o número grande); o eixo dos preços dos
+  combustíveis passa a mostrar "€"; descrições para os motores de busca encurtadas a cerca de 155
+  caracteres (primeira frase da explicação e fonte); esperança de vida com atraso típico de 435 dias
+  (o Eurostat publica o ano t em março de t+2), estava marcada como atrasada.
+- Corrigido o atraso típico das séries COFOG (despesa por função e despesa pública em educação):
+  o Eurostat publica os valores do ano t em fevereiro do ano t+2, por isso 420 dias, e não 120 ou
+  260 (estavam marcadas como atrasadas).
+
+## 17.ª ronda (21 nov.): sugestões de um revisor e novas fontes
+
+Página inicial e textos (pontos 1 a 3 do revisor; o ponto 4 ficou para depois)
+- Abertura mais curta: "N indicadores sobre Portugal. M com comparação europeia." e um bloco
+  "Atualizações recentes" com as 3 últimas, com ligação para a lista completa.
+- Frases novas para os preços das casas (diz a taxa, a do trimestre anterior e se o ritmo abrandou
+  ou acelerou) e para a frase genérica ("Subiu face ao mês anterior, quando era X").
+- Quebra de série sem avaliação: o cartão mostra só "quebra de série" e a frase diz que a fonte
+  mudou o método entre os dois períodos. `estadoDe` passou para `lib/variacao.ts`, partilhado.
+- Ficou como estava, por decisão do autor: melhorou/piorou nos preços das casas, carga fiscal e
+  despesa pública (menos é melhor) e a avaliação dos anos de vida saudável apesar da quebra.
+
+Novas fontes (todas com recolha automática)
+- OCDE (adaptador `ocde`, SDMX em CSV): preço das casas face ao rendimento (índice 2015 = 100),
+  24 países da UE.
+  Lida com `adapters/sdmx.py`: E e F (estimativa, previsão) não entram; P provisório; B quebra.
+- BIS (peso das prestações no rendimento das famílias): chegou a ser preparado, mas o autor
+  decidiu retirá-lo. É uma média de todas as famílias, com e sem dívidas (5,9 % em 2026), e
+  dava uma ideia errada do esforço de quem tem crédito.
+- Eurostat `nrg_cb_pem`: origem da eletricidade (hídrica, eólica, solar, biomassa, gás, petróleo,
+  carvão) em % da produção, como comparação na página da eletricidade renovável.
+- Comissão Europeia, Weekly Oil Bulletin (adaptador `petroleo`): gasolina 95 e gasóleo, com e sem
+  impostos, 27 países, média da UE e da Zona Euro, desde 2005. O adaptador lê a página do boletim,
+  segue a ligação do ficheiro "Prices History" (o endereço muda) e lê o Excel com a biblioteca
+  padrão. Euros por 1000 litros passam a euros por litro (`escala: 0.001`). Nova frequência
+  `semanal` no pipeline e no site (o período é a segunda-feira a que os preços se referem).
+- Portal da Transparência do SNS (adaptador `sns`): utentes sem médico de família. O conjunto
+  antigo (até jun. 2026) foi descontinuado; o novo (desde jul. 2026) usa as regras novas de
+  elegibilidade: quebra de série em 2026-07. O portal não publica total nacional: o total de
+  Portugal continental é a soma das unidades (decisão do autor, explicada na página e em /fontes).
+  Cada ULS (39, desde jan. 2024) tem a sua série, numa secção "Por ULS" com lista por região,
+  gráfico da ULS escolhida e tabela de todas as ULS no último mês.
+- Mais indicadores (Eurostat): médicos e enfermeiros em exercício por 100 mil habitantes (Portugal
+  só desde 2021; Espanha só tem estimativas e fica de fora), camas nos hospitais e posição de
+  investimento internacional (% do PIB, com o limiar de -35 % da Comissão Europeia).
+- Sugestões de um amigo do autor e mais alguns indicadores (todos com recolha automática):
+  salário real (OCDE, salário médio anual a preços constantes, com a linha sem descontar a
+  inflação ligada por omissão e uma vista em poder de compra para comparar 21 países da UE);
+  peso da indústria na economia; saldo comercial de bens (Eurostat tet00002, desde 2014, com
+  exportações e importações); pessoas em casa própria; empresas em atividade (Eurostat bd_size,
+  só desde 2021); idade mediana; diferença salarial entre homens e mulheres; trabalhadores em
+  risco de pobreza; trabalho a partir de casa (sem a Croácia: valores impossíveis na fonte).
+- Segunda lista do amigo do autor (13 indicadores): alunos por professor (vistas 3.º ciclo e
+  secundário), emprego dos recém-diplomados (vistas secundário e superior, meta europeia de 82 %),
+  consumo final de energia por setor, polícias por 100 mil habitantes, salário mediano por hora
+  (inquérito de 4 em 4 anos), horas de trabalho por semana (vistas tempo completo e parcial),
+  pessoas por agregado, emprego e valor acrescentado por dimensão das empresas (só desde 2021),
+  automóveis por mil habitantes, mercadorias por comboio (com repartição estrada/ferrovia),
+  repartição da receita fiscal por tipo (na página da carga fiscal), saúde boa ou muito boa,
+  concentração bancária (BCE, CR5) e especialistas em TIC.
+- Terceira lista do amigo (26 indicadores): saldo natural (vista por mil habitantes), densidade
+  populacional, população com 65 ou mais anos (com repartição 0-19, 20-64 e 65+, as faixas que o
+  Eurostat publica), taxa de investimento das empresas, despesa pública por aluno (PPC, 4 níveis),
+  professores com 50 ou mais anos, pressão sobre a água (WEI+), produtividade energética, águas
+  balneares excelentes (costeiras e interiores), dívida pública detida pelo estrangeiro (% do PIB,
+  com a parte dos residentes; só Portugal, a fonte não tem a divisão para os outros países), prazo
+  médio da dívida, garantias do Estado, crédito à habitação a taxa variável (BCE), principais causas
+  de morte, doença prolongada, vacinação contra a gripe, serviços públicos pela internet, empresas
+  na nuvem, diplomados em ciências e engenharia, rede ferroviária, autoestradas, nível de preços
+  (UE = 100), salário anual a tempo inteiro, satisfação com a vida, juízes e roubos.
+  Não incluídos: empresas exportadoras e de elevado crescimento (séries descontinuadas ou só em
+  números absolutos difíceis de ler), alunos em vias profissionais e idade do parque automóvel
+  (só números absolutos), pagamentos com cartão e critérios de crédito (sem série simples), taxa
+  de resolução dos processos (só no painel europeu da justiça, em PDF).
+- Quarta lista do amigo (11 indicadores): furtos em casas, furto de veículos ou de peças,
+  agressões graves, violência sexual (vistas violação e agressão sexual), crime ou vandalismo na
+  zona de residência (inquérito de 3 em 3 anos desde 2020), casas com internet, empresas com
+  incidentes de segurança informática (de 2 em 2 anos), novos doutorados, orçamento público para
+  investigação por habitante, banca pela internet e carros por tipo de combustível.
+  Não incluídos (sem série oficial com acesso automático): criminalidade violenta e grave (RASI,
+  em PDF), burlas informáticas e tráfico (DGPJ), passageiros de autocarro, pontualidade dos
+  comboios, passageiros nos portos e carga aérea, cobertura 5G (DESI), prazo dos novos créditos,
+  crédito automóvel, TAEG, caixas automáticos, cirurgias fora do tempo máximo (ERS), consultas,
+  duração dos internamentos (série do Eurostat terminou em 2021), obesidade e fumadores (inquérito
+  de 5 em 5 anos).
+- Saúde, Portal da Transparência do SNS (10 indicadores novos; o autor aceitou, para estes dados,
+  a mesma exceção dos utentes sem médico de família: o total do país é a soma das unidades,
+  assinalada em cada página e em /fontes): atendimentos nas urgências (com vistas por tipo de
+  urgência e secção "Por hospital"), pessoas à espera de cirurgia ("Por hospital", desde 2015),
+  consultas nos centros de saúde (presenciais, não presenciais e ao domicílio, "Por ULS"),
+  consultas, cirurgias e partos nos hospitais, trabalhadores do SNS (médicos, internos e
+  enfermeiros), linha SNS 24 (chamadas, taxa de atendimento e tempo de espera; valores
+  nacionais publicados, sem soma), dívida vencida do SNS a fornecedores (com pagamentos em atraso e
+  dívida total) e despesa do SNS com medicamentos nas farmácias (com a parte paga pelos utentes).
+  Os dados dos hospitais (urgências, consultas, cirurgias, partos) são publicados acumulados desde
+  janeiro: usa-se só dezembro, que é o total do ano, e por isso estes indicadores são anuais (o ano
+  em curso aparece quando sair dezembro). O adaptador `sns` ganhou: campo da data (`data`), vários
+  campos num só pedido (dimensão `medida`), conjuntos em formato longo (`chave`), `anual` e nomes
+  curtos das unidades ("Unidade Local de Saúde de Braga, EPE" → "Braga"; IPO e Hospital de Cascais
+  à parte). A secção "Por ULS" passou a servir também para hospitais (grupo com título "Hospital").
+  A linha SNS 24 tem publicação irregular (último mês: junho de 2026): pode aparecer como atrasada.
+  Não incluídos: percentagens que o portal só dá por hospital (primeiras consultas e cirurgias
+  dentro do tempo máximo, cesarianas em % dos partos, triagem de Manchester), porque o valor do
+  país exigiria um rácio calculado por nós; transplantes e ocorrências do INEM (só por órgão ou por
+  tipo, sem total).
+- Botão "Partilhar" em cada gráfico (sugestão do amigo do autor): "Copiar ligação" abre a mesma
+  vista (vista, frequência, período e comparações: `?anos=10&com=es`, ou `?de=2019-03&ate=2023-06`
+  para um período arrastado; as ligações antigas só com anos continuam a funcionar) e "Guardar
+  imagem" cria um PNG de 1200 x 675 (16:9, a dobrar para ecrãs nítidos) desenhado de raiz num canvas
+  a partir dos dados do gráfico (`web/lib/imagemGrafico.ts`): título, lugar, unidade e período,
+  legenda, linhas, fonte, as notas do gráfico (agregação, soma do SNS, provisórios, quebras) e a
+  assinatura do Lusómetro com o endereço do site. A imagem é sempre clara, mesmo no modo escuro. Em
+  telemóveis aparece também "Enviar imagem" (partilha do sistema: WhatsApp, LinkedIn...), com a
+  ligação no texto. O botão de período escolhido mantém-se ao mudar de vista ou de frequência.
+- Lista de indicadores económicos do amigo do autor (8 páginas novas ou vistas, todas automáticas):
+  crescimento real do PIB por habitante (vista na página do PIB per capita, Eurostat nama_10_pc),
+  rendimento disponível real das famílias (ajustado, por habitante: variação anual e índice 2010 = 100,
+  a base publicada pelo Eurostat; a base 2015 = 100 sugerida seria uma conta nossa), investimento em %
+  do PIB, investimento direto estrangeiro em % do PIB (Eurostat tipsbp90, valores anuais como saem;
+  a média móvel de 3 anos sugerida seria uma conta nossa; sem média da UE, que o Eurostat não publica),
+  peso das remunerações no PIB (com salários e contribuições dos empregadores), quota nas exportações
+  mundiais (variação em 5 anos com o limiar de -6 % da Comissão Europeia; vistas bens, serviços e % do
+  total mundial), preços na produção industrial (mercado nacional, com vistas energia e bens de
+  consumo; a vista sem energia ficou de fora porque o Eurostat a imputa para Portugal) e receitas do
+  turismo (Banco de Portugal, série 12511581, mensal, corrigida de sazonalidade).
+- Contributos para o crescimento do PIB: chegou a ser feito (barras por trimestre na página do PIB) e foi retirado a pedido do autor.
+- A posição de investimento internacional, também sugerida, já existia (Posição face ao exterior).
+- Fim do tema "Portugal na Europa" (decisão do autor): PIB per capita, nível de preços e consumo
+  individual por habitante passaram para Economia; rendimento líquido mediano e custo do trabalho
+  para Emprego e rendimentos; preço da eletricidade e do gás para Energia e ambiente (ao lado dos
+  combustíveis); satisfação com a vida para População. O salário mínimo na Europa e o salário médio
+  anual na Europa deixaram de ter página: são a vista «Na Europa» do salário mínimo nacional e do
+  salário médio (vista principal «Em Portugal»). A página /europa passou a contar também as
+  comparações europeias que estão numa vista (campo `vista` em `indicadoresEuropeus`, com a nota de
+  série harmonizada quando a página é de fonte nacional); com isso entrou também o salário real em
+  poder de compra. Redirecionamentos permanentes em `web/next.config.ts`: /temas/europa → /europa,
+  /indicadores/salario-minimo-na-europa → /indicadores/salario-minimo?vista=1 e
+  /indicadores/salario-anual-na-europa → /indicadores/salario-medio?vista=1. O tema `europa`
+  continua válido no pipeline para as séries só de comparação (europa.*), que não têm página.
+- Novo campo `intervalo` no catálogo: séries publicadas de N em N períodos (o salário mediano,
+  de 4 em 4 anos). O próximo valor espera-se N períodos depois e os anos pelo meio não são lacunas.
+- Não incluídos, por exigirem contas nossas ou por falta de série oficial: floresta em % do
+  território, ocupação das prisões em %, peso das PME em %, saldo primário, publicações por milhão
+  de habitantes, balcões por 100 mil habitantes e residentes nascidos no estrangeiro em % (o
+  conjunto do Eurostat que parecia servir dá a repartição por idades, não o peso na população).
+  A lotação das prisões já existia como comparação na página dos reclusos.
+- O salário real "trimestral" do INE (ex.: +4,9 % nominal, +1,5 % real) só aparece no texto dos
+  destaques, não na base de dados: por isso a fonte é a OCDE, anual.
+- Nova secção "Repartição" nas páginas: grupos com título "Por cada 100 ..." (percentagens do
+  total publicadas pela fonte) saem do gráfico principal e aparecem numa tabela com Portugal, a
+  União Europeia e Espanha, e num gráfico da evolução de cada parte em Portugal. Usada na despesa
+  pública por função (COFOG), no valor acrescentado por setor e na ocupação da casa.
+- Não incluídas: previsões da AMECO (são previsões).
+- O preço da gasolina e do gasóleo são as páginas mais pesadas (cerca de 440 KB comprimidas,
+  muitos valores semanais de 29 séries); se for preciso, encurtar o histórico das comparações.
+
+## 16.ª ronda (17 nov.): estatísticas de visitas
+
+- Vercel Web Analytics ligado no projeto (plano Hobby: 50 000 eventos por mês, grátis; se passar,
+  a recolha pára até ao ciclo seguinte, sem custos) e `@vercel/analytics` 2.0.1 com `<Analytics />`
+  em `app/layout.tsx`. Sem cookies; o script e os envios ficam no próprio domínio (a CSP não mudou).
+- Política de privacidade (novo ponto 4, "Estatísticas de visitas") e termos de utilização
+  atualizados: o site deixou de dizer que não recolhe dados de quem o visita.
+- O projeto passou para uma pasta local do autor.
+
+## 15.ª ronda (20 out.): falhas da recolha automática
+
+Entre 14 e 19 out. todas as execuções acabaram "falhadas" (os dados das outras séries foram
+gravados na mesma). Causas, vistas nos registos e numa recolha completa a 20 out.:
+
+- **França, resíduos urbanos e reciclagem (Eurostat, atualização de 15 out.)**: 2016 a 2023
+  passaram a vir marcados como estimativas e 2024 como valor oficial (com quebra de série). As
+  estimativas não entram, e a validação lia os anos em falta como uma resposta incompleta.
+  Agora os períodos que a fonte só publica como estimativa não contam como em falta
+  (`periodos_estimados()` + `validar(..., estimados)`). 2024 passa a aparecer; 2016 a 2023 não.
+- **INE, avarias passageiras**: respostas com HTTP 200 mas vazias ou com o erro
+  "jdbc/conexaoBDDDS" (base de dados do INE). Eram lidas como "código errado". Agora o adaptador
+  pede de novo (pausas de 3 e 10 s) e, se persistir, conta como fonte indisponível.
+- **Croácia, PIB per capita e produtividade em PPC (Eurostat, 19 out.)**: o Eurostat deixou de
+  publicar os índices UE27 = 100 da Croácia (os valores em PPC continuam). Fica no catálogo, com
+  o último valor publicado; se não voltar, sai destas duas comparações.
+- **Alertas**: cada série falhada guarda `datas.falha_desde` (só aparece no ficheiro enquanto a
+  falha dura) e volta a ser tentada na execução seguinte. O pipeline só termina com código 1 (e
+  o GitHub só envia o email) quando uma série falha há `DIAS_ATE_ALERTA` = 3 dias ou mais.
+- GitHub Actions: tempo máximo da recolha de 45 para 90 min (a verificação semanal de 14 out.
+  demorou 39 min, quase todo à espera do INE).
+
+## 14.ª ronda (12 e 13 out.): publicação automática e juros na Zona Euro
+
+- A recolha automática fazia o commit dos dados, mas a Vercel não publicava: a opção "Skip
+  deployments when there are no changes to the root directory" estava ligada e os commits de
+  dados só mexem em `data/`. Desligada (Vercel > Settings > Build and Deployment > Root Directory).
+- Horário da recolha passou para os minutos 17 (07:17, 12:17 e 18:17 em Lisboa no verão): o
+  GitHub atrasa ou salta execuções agendadas nas horas de maior carga.
+- Juro das obrigações a 10 anos: comparação alargada a toda a Zona Euro (BCE, série IRS), com a
+  média da Zona Euro. Fora do euro os juros estão noutras moedas e não se comparam diretamente.
+  A Eslovénia fica de fora: desde jan. 2025 o BCE só publica estimativas para ela.
+- Catálogo: `variantes.sufixos` permite usar no id o código do site quando a fonte usa outro
+  (BCE: GR → el, U2 → ea). Site: comparações só da Zona Euro dizem "Na Zona Euro", usam a média
+  da Zona Euro como referência e não entram no bloco "Portugal entre os 27".
+
+## 13.ª ronda (9 out., noite): verificação de segurança e preparação do lançamento
+
+- Pipeline: uma fonte com erro inesperado já não interrompe a execução (fica registada como falha
+  e as outras continuam); redirecionamentos só em https e para as fontes oficiais (máx. 3);
+  respostas limitadas a 64 MB; cubos JSON-stat limitados a 5 milhões de células; domínio e
+  dataset do BPstat validados antes de entrarem no URL; datas de publicação só aceites em ISO
+  8601; ids e slugs do catálogo só com caracteres simples; limites de validação nas 6 séries
+  NUTS das empresas. Mais 4 testes (rede).
+- GitHub Actions: recolha dividida em dois trabalhos ("recolher" só com leitura; "gravar" sem
+  instalar nada e só com ficheiros JSON verificados); dependências com hash
+  (`requirements.lock`, `requirements-dev.lock`, sem versões publicadas há menos de duas semanas);
+  ações fixas por SHA (checkout 6.1.0, setup-python 6.3.0, upload-artifact 6.0.0,
+  download-artifact 7.0.0, setup-node 6.5.0); testes só com permissão de leitura; autor dos
+  commits de dados via `GIT_AUTHOR_*`, com o bot como "committer".
+- Site: página de erro (`app/error.tsx`); termos de utilização (`/termos`); contacto no rodapé;
+  imagem de partilha (1200×630), `apple-icon.png` e `favicon.ico`; canonical na página inicial;
+  título próprio e `noindex` na página 404; cabeçalhos COOP e CORP (a imagem de partilha e os
+  ícones ficam acessíveis a outros sites); Permissions-Policy alargada.
+- Telemóvel: verificadas todas as páginas a 320 e 375 px. Corrigido: o gráfico gerado no servidor
+  a 720 px alargava a página antes de o JavaScript medir o ecrã (agora encolhe com `viewBox`); a
+  ficha técnica e os títulos longos ("envelhecimento") transbordavam a 320 px; o painel de países
+  e a lista "Ordenar" saíam do ecrã.
+- `.gitignore`: `.env*`, `.vercel/`, `*.pem`, `*.key`.
+
+## 12.ª ronda (9 out., tarde): PIB real e nominal, sentido dos indicadores, frequências e textos
+
+- **PIB**: "PIB" passou a "PIB nominal" (slug `pib-nominal`), com a vista "Variação face a um ano
+  antes" (crescimento nominal, INE 0013429); página nova "PIB real" (`pib-real`, Eurostat,
+  volume a preços de 2020, trimestral e anual). Os textos de todos os indicadores ligados ao PIB
+  dizem se são reais ou nominais.
+- **Sentido (melhorou/piorou)**: carga fiscal, despesa pública, óbitos e violência doméstica
+  passaram a ter sentido (subir = piorar); PIB nominal, compras pela internet, passageiros nos
+  aeroportos e mercadorias nos portos, subir = melhorar. Depósitos, casas vendidas e lucro dos
+  bancos passaram a neutros. Anos de vida saudável: diz "melhorou/piorou" mesmo com a quebra de
+  série de 2024 (campo `avaliar_apesar_da_quebra`, decisão do autor), com a mudança de método
+  assinalada no ladrilho e no gráfico.
+- **Frequências** (campo `frequencias` no catálogo; `lib/periodos.ts`, `naFrequencia`): numa
+  frequência mais baixa mostra-se a série oficial dessa frequência (inflação e IPC por
+  componentes: taxa média dos últimos 12 meses em dezembro; PIB e componentes: taxas anuais do
+  Eurostat, também para os 27; desemprego, subutilização, desemprego de longa duração, taxa de
+  atividade e salário médio: séries trimestrais e anuais do INE; desemprego jovem, taxa de
+  emprego e contratos a prazo: Eurostat; preço das casas: taxa média anual do INE; Euribor:
+  médias trimestrais e anuais do BCE; avaliação bancária: valor anual do INE; clima económico:
+  média dos valores mensais sem média móvel). Taxas de juro de novas operações, juro implícito e
+  prestação da casa ficam só mensais; a rendibilidade das empresas só trimestral. Ex.: em 2021 o
+  crescimento oficial do PIB foi 5,6 %, e a média das taxas trimestrais daria 5,95 %.
+- **Textos**: revisão de todas as páginas (65 com correções: clareza, real/nominal, perguntas
+  que não batiam certo com o número, dados que contradiziam o texto). Seta das taxas de variação:
+  "face à taxa do mês anterior". Comparação com o período certo quando a fonte salta anos
+  ("face a 2023"). Frases do PIB e da inflação corrigidas para valores negativos. Quebras
+  documentadas pela fonte e não assinaladas nos dados entram no catálogo (`quebras`).
+- **Gráficos**: o eixo não desce abaixo de zero em séries que nunca são negativas; os rótulos
+  das linhas já não ficam cortados.
+
+## 11.ª ronda (9 out.): mapas
+
+- **Página inicial**: o mapa de pontos saiu; voltou o mapa anterior, agora sem as divisões dos
+  distritos: o continente numa só forma, os Açores e a Madeira, a cheio, num azul que escurece de
+  norte para sul (`MapaPortugal.tsx`, desenho em `lib/mapaPortugal.ts`, gerado da CAOP 2025).
+  Entra de norte para sul (uma cortina de orla esbatida) e no fim passa uma onda pela costa.
+- **Página Europa**: mapa da Europa ao lado do título (`MapaEuropa.tsx`, `DicaMapa.tsx`, desenho
+  em `lib/mapaEuropa.ts`, fronteiras da Natural Earth, em domínio público, simplificadas, em
+  projeção azimutal de áreas iguais centrada em 10° E, 52° N). Portugal a azul (no modo escuro,
+  azul claro com um halo), os outros Estados-membros a cinzento-azulado, os restantes países
+  mais claros, com legenda. Entra a partir de Portugal, país a país por distância a Lisboa; ao
+  passar o rato sobre um Estado-membro aparece o nome. Chipre aparece como uma só ilha.
+- Na metodologia, as licenças citam a Natural Earth.
+
+## 10.ª ronda (9 out., madrugada): abertura, Zona Euro e leitura por frequência
+
+- **Página inicial**: título "Portugal, número a número" e, ao lado, o mapa de Portugal e ilhas
+  em pontos, sem texto (`MapaPortugal.tsx`, `LenteMapa.tsx`, `lib/mapaPontos.ts`).
+- **"Portugal entre os 27" saiu da página inicial** e passou para a página de cada tema, com os
+  indicadores do tema que têm dados de pelo menos 20 Estados-membros (os pontos aparecem quando a
+  secção entra no ecrã).
+- **"Área do euro" passou a "Zona Euro"** em todo o site (catálogo, metadados das séries, textos).
+- **Europa**: a unidade aparece uma vez, por cima da coluna dos valores; as barras só têm o número.
+- **"Como interpretar" acompanha a frequência do gráfico** (`ComoInterpretar.tsx`): ao passar
+  para trimestral, semestral ou anual, diz o que é cada valor (média, total ou valor no fim do
+  período) e usa `como_ler_agregado` (campo novo no catálogo) quando o texto nativo fala do mês
+  ou do trimestre. 31 textos revistos para não dependerem da frequência.
+
+## 9.ª ronda (9 out., madrugada): só valores publicados pelas fontes
+
+Decisão do autor: nenhum indicador calculado por nós, e o site fica só com Portugal e a Europa.
+- **Saíram os distritos todos**: página `/distritos`, perfis por distrito, separador "Por
+  distrito", mapa, filtro e marcas "Distritos", geometria CAOP dos distritos, soma de municípios
+  no adaptador do INE (e os testes respetivos).
+- **Saíram as 43 páginas calculadas**: as 40 "por habitante" criadas para os distritos, o
+  salário real, o saldo natural e o diferencial face à Alemanha (e o índice do IPC que só servia o
+  salário real). O adaptador `derivada` ficou só com `encadear` (juntar versões da mesma série).
+- **Saíram os 12 indicadores do Portal da Transparência do SNS** (urgências, consultas,
+  cirurgias, tempos de espera, médicos e enfermeiros do SNS, utentes sem médico de família,
+  dívidas, cesarianas): o portal publica por instituição e o total era somado por nós. O
+  adaptador `sns` foi retirado. Saúde fica com 6 indicadores do Eurostat.
+- **Salário mínimo a partir de 2002**: os valores anteriores eram conversões nossas de escudos.
+- **Página inicial**: o mapa deu lugar a "Portugal entre os 27" (`web/components/PortugalEntre27.tsx`):
+  PIB per capita, desemprego, inflação, dívida pública, preço das casas e eletricidade
+  renovável, um eixo por indicador com os 27 países (valores do Eurostat tal como publicados; a
+  posição é só a ordem). O "salário real" dos indicadores principais passou a "salário médio".
+- **Metodologia**: o capítulo "Cálculos próprios" passou a "Tratamento dos dados" (o que o site
+  faz: juntar versões, mostrar a variação, mudar a frequência no gráfico a pedido).
+- Continua a ser feito pelo site, à vista: a variação face ao período de comparação e, quando o
+  leitor muda a frequência do gráfico, a média, o total ou o valor no fim do período.
+
+## 8.ª ronda (9 out.): mais 20 indicadores por distrito (retirados na 9.ª ronda)
+
+- **Novos, por tema** (somas de municípios do INE, 20 de 20 distritos no último período; cada
+  um com página nacional calculada da mesma forma):
+  - Economia: receitas do alojamento turístico por habitante; carros novos por mil habitantes.
+  - Emprego e rendimentos: pensionistas da Segurança Social; rendimento declarado depois do IRS,
+    por habitante (no país coincide com o valor do INE, 10 794 € em 2024).
+  - Finanças públicas (antes sem nenhum): IRS liquidado por habitante; taxa média de IRS (11,7 %
+    em 2024, igual ao INE); despesa das câmaras municipais em cultura.
+  - Habitação: peso da reabilitação nos edifícios licenciados; área habitável média das casas
+    novas licenciadas.
+  - Saúde: hospitais. Educação: estudantes do ensino superior; alunos no ensino privado.
+  - Empresas: saldo de sociedades (novas menos dissoluções). Banca: levantamentos Multibanco;
+    balcões de bancos. Energia e ambiente: consumo doméstico de eletricidade; recolha seletiva
+    (25 % em 2024, igual ao INE). Transportes: feridos graves. Digital: televisão por
+    subscrição. Justiça e segurança: bombeiros.
+- **Página dos distritos**: ao escolher um indicador, a vista desce até ao mapa se ele estiver
+  fora do ecrã (com 54 indicadores a escolha ficou alta). A legenda do mapa diz "mais clara" no
+  modo escuro, onde a escala de cor se inverte.
+- **Rejeitados nesta pesquisa**: comércio a retalho e capacidade de alojamento (municípios
+  confidenciais, 8 e 15 de 20 distritos); investimento das empresas e exportações (sem
+  municípios); receitas e despesas das câmaras (Penedono confidencial em 2021 a 2023, sem total
+  do país); parque habitacional (o INE parou em 2022); poder de compra per capita (no país vale
+  sempre 100, não faz sentido como página nacional). O consumo doméstico de eletricidade começa
+  em 2011: a versão NUTS 2002 não coincide com a de 2013 nos anos comuns.
+- **`npm run dev` sem dados antigos**: o servidor de desenvolvimento guardava os dados lidos até
+  ser reiniciado (era por isso que o PC mostrava a lista antiga de distritos). Agora, quando o
+  `data/estado.json` muda, esquece as leituras e basta recarregar a página (`web/lib/dados.ts`).
+- Gerador das entradas do catálogo: `/tmp/claude-0/scratch/dist3/gerar3.py` (não fica no
+  repositório).
+
+## 7.ª ronda (8 out., noite): nome, listas pendentes e mais distritos
+
+- **Nome**: Lusómetro, com o subtítulo "Um país em dados" (mesma letra, tamanho e cor do nome,
+  sem negrito). Símbolo: o contorno de Portugal com as ilhas (`web/components/Marca.tsx`).
+- **Listas pendentes** iguais ao menu Temas (`web/components/ListaPendente.tsx`): ordenar a
+  lista de indicadores, escolher o indicador na Europa (telemóvel) e os outros países da UE.
+- **Mapa da página inicial**: classes fixas de 0 a 3 000 milhares de pessoas, sem os nomes
+  dos arquipélagos.
+- **Faixa europeia**: caixa com o país, o valor e o lugar ao passar o rato, o dedo ou as setas.
+- **20 indicadores novos com valores por distrito** (somas de municípios do INE): VAB e volume
+  de negócios por pessoa ao serviço, compras com cartão, empresas e novas sociedades,
+  rendimento declarado por agregado, subsídios de desemprego, RSI, trabalhadores por conta de
+  outrem, médicos, enfermeiros, farmácias, alunos por professor, Multibanco, banda larga fixa,
+  acidentes com vítimas, gás natural, despesa ambiental dos municípios e crimes contra as
+  pessoas e contra o património. Cada um tem página nacional calculada da mesma forma.
+  Pesquisa das fontes em `/tmp` (não fica no repositório): habitação e finanças públicas sem
+  candidato que cumpra as regras (vendas com "-" que escondem contagens; despesa municipal sem
+  total do país em 2021 a 2023 por causa de Penedono).
+- **Sem CSV para descarregar**: nenhuma licença o exige; retirada a rota e as ligações.
+
+## 6.ª ronda (8 out.): distritos, novos temas, redesenho e textos profissionais
+
+- **Distritos em vez de NUTS II.** Página `/distritos` (mapa CAOP 2025, ordenação, escolha do
+  indicador), uma página por distrito com a posição entre os 20, e um painel "Por distrito" na
+  página de cada indicador que o tenha. Indicadores: população, envelhecimento, dependência de
+  idosos, natalidade, mortalidade, saldo natural, casas licenciadas e construídas, dormidas,
+  crimes, mortes na estrada, área ardida, consumo de eletricidade e resíduos urbanos.
+- **Perderam o detalhe regional** (o INE não os publica por distrito nem por município):
+  desemprego, emprego, taxa de atividade, PIB per capita, preço por m², rendas, avaliação bancária,
+  transações, retenção no básico e conclusão no secundário.
+- **Quatro temas novos:** energia e ambiente, transportes, ciência e digital, justiça e
+  segurança (31 indicadores).
+- **Redesenho:** identidade "Portugal em dados oficiais" no cabeçalho (silhueta do continente),
+  pictograma por tema, mapa animado na abertura, menu de temas com resumos, procura de
+  indicadores, temas e distritos, índice fixo em cada indicador, anterior e seguinte,
+  "Todos os indicadores" com filtros e ordenação, indicador ao acaso, calçada no rodapé.
+- **"O que vai sair nas próximas semanas" saiu** da página inicial: em vez disso, "Atualizações
+  recentes" (datas que as fontes indicam). Nos indicadores, a próxima data aparece como
+  "indicativa, segundo o calendário habitual da fonte".
+- **Textos:** metodologia e política de privacidade reescritas em tom institucional; revisão
+  independente de todos os textos dos indicadores (erros corrigidos no PIB, IHPC, dormidas,
+  rácio de transformação, homicídios, mapa judiciário, poupança, PPC, entre outros); frases
+  repetidas eliminadas; "zona euro" passou a "área do euro".
+- **Juízos:** receita, despesa, carga fiscal, prestações sociais, despesa com pessoal, óbitos,
+  emigrantes e novos empréstimos às empresas passaram a neutros (subir ou descer não é, por
+  si, bom ou mau).
+- **Dados:** o Eurostat "i" (valor imputado) e os códigos "|C" e "|N" passam a ser tratados
+  como estimativas (não entram). Somas por distrito mais completas (ver README, "Distritos").
+- **Segurança:** Content-Security-Policy e outros cabeçalhos em `web/next.config.ts`.
+
+## O que mudou no redesenho (7 out.)
+
+- Gráficos interativos: período à escolha (botões e faixa arrastável), frequência à escolha
+  (mensal/trimestral/semestral/anual, só com períodos completos), comparações com países,
+  média da UE (ligada por omissão), zona euro e regiões; acontecimentos marcantes; nota
+  automática "O que mostra este período"; estado guardado no endereço para partilhar.
+- Cada indicador explica "O que é" e "Como ler o número" (ex.: preço das casas: a percentagem
+  é a variação face ao mesmo trimestre do ano anterior, com um exemplo em euros). Alguns
+  indicadores têm também outra forma de ver (ex.: índice do preço das casas, 2025 = 100).
+- "Como citar" passou a "Fonte" (entidade, indicador, link).
+- Unidades legíveis: população em milhões, dívida em mil milhões de euros, etc.
+- Novas páginas: /regioes (mapa NUTS II) e /europa (ranking); pirâmide etária animada.
+- Aviso do `npm run dev` sobre "multiple lockfiles" resolvido (`turbopack.root` em
+  `web/next.config.ts`). O `package-lock.json` da raiz do projeto pode ser apagado.
+- Os testes automáticos (GitHub Actions) passaram a verificar também o site.
+
+## 2.ª ronda (7 out.)
+
+- Página inicial nova (3.ª versão): a pergunta ao lado do mapa de Portugal por região
+  (desemprego, preço das casas, rendas, riqueza por pessoa, população), e os seis números
+  do momento numa grelha. Nas cores do resto do site.
+- Menu Temas fecha ao mudar de página; só modo claro e escuro, com transição em círculo.
+- "Melhorou/piorou" acrescentado onde é claro: carga fiscal (sobe = piorou), saldo natural,
+  envelhecimento, nascimentos, Euribor e juro do crédito à habitação (sobem = piorou), juro
+  dos depósitos, salário mínimo, casas construídas e licenciadas. (Na 4.ª ronda, preços das
+  casas e rendas passaram a "sobe = piorou".)
+- Sem travessões longos nos textos do site (incluindo os nomes "X (Zona euro)").
+- O número do topo acompanha a frequência e a vista escolhidas no gráfico.
+
+## 3.ª ronda (7 out., tarde)
+
+- Página inicial: o mapa saiu. A abertura é agora um painel com todos os indicadores por tema
+  (ladrilhos com a cor de melhorou, piorou, igual ou neutro) e contagens que filtram o painel.
+- Comparações com os 27 países da UE (antes eram 6 escolhidos à mão): botões fixos para a UE,
+  a zona euro e Espanha; os outros escolhem-se numa lista (até 4 de cada vez, cada um com a sua cor).
+  O ranking em /europa passou a ter todos os países (os que ainda não publicaram são indicados).
+- 27 indicadores novos: inflação subjacente, preços da energia, preços dos alimentos, vendas no
+  comércio a retalho, exportações de bens (mensal), desemprego jovem, subutilização do trabalho,
+  risco de pobreza, desigualdade (Gini), poupança das famílias, investimento público, pensões e
+  prestações sociais, despesa com pessoal do Estado, esperança de vida, filhos por mulher,
+  emigrantes, imigrantes, prestação média da casa, juro médio do crédito à habitação, juro e
+  montante dos novos empréstimos às empresas, juro do crédito ao consumo, rendibilidade dos
+  bancos, crédito face aos depósitos, salário mínimo na Europa, preço da eletricidade, nível de
+  vida material (consumo por pessoa, UE = 100). Total: 84 indicadores.
+- Cada indicador diz no topo se está em dia, quando foi verificado e quando sai o próximo valor;
+  /fontes explica como funciona a verificação. Script `atualizar-dados.bat` para o PC.
+- Ficou de fora o indicador coincidente do Banco de Portugal: é um modelo de previsão da
+  atividade, não um valor medido (regra "sem estimativas").
+- Saúde e educação: feitos na 5.ª ronda.
+
+## 4.ª ronda (7 out., noite)
+
+- Juízos claros em mais 17 indicadores. Sobe = melhorou: PIB, população, transações de casas,
+  depósitos, poupança das famílias, lucro dos bancos, novos empréstimos às empresas. Sobe =
+  piorou: receita e despesa pública, prestações sociais, despesa com pessoal, preço das casas,
+  preço por m², avaliação bancária, rendas, emigrantes. Inflação subjacente: o bom é perto de 2 %.
+  Ficam neutros só 7: importações, saldo migratório, imigrantes, crédito à habitação, crédito,
+  crédito ao consumo, crédito face aos depósitos (subir ou descer depende do contexto).
+- Fontes revistas para ter mais dados:
+  - Óbitos e nascimentos passaram de anuais (Eurostat) a **mensais do INE**, desde 1995/1996
+    até ao último mês publicado. O INE publica-os em três versões (NUTS 2002, 2013 e 2024) e uma
+    série mensal recente; o pipeline junta-as (`metodo: encadear`) só se coincidirem nos meses
+    em comum. Conferido: as somas anuais dão os totais oficiais (2025: 87 764 nascimentos,
+    121 817 óbitos).
+  - Saldo natural: agora mensal, calculado por nós (nascimentos − óbitos, `metodo: diferenca`).
+  - População empregada e população ativa: passaram de trimestrais a **mensais com ajuste
+    sazonal** do INE (0007977 e 0010064, dos 16 aos 74 anos, desde 1998). As regiões continuam
+    a vir do inquérito trimestral (`regioes.emprego`).
+  - Novo parâmetro do adaptador INE `mes_na_dimensao` (indicadores anuais com o mês numa
+    dimensão) e novo método derivado `diferenca`.
+- SICO (DGS, óbitos diários): não usado. Os valores são todos provisórios, não há API nem
+  ficheiros para descarregar; o INE publica os óbitos mensais como estatística oficial.
+- Ficaram como estavam, depois de procurar alternativas: taxa de atividade (trimestral; a
+  mensal tem outra base de idades que não bate com as regiões), finanças públicas anuais
+  (Eurostat, para comparar com a UE), depósitos e crédito (trimestrais do BPstat desde 2008).
+- Eixos dos gráficos com a mesma escala em todos os rótulos (não mistura "−5000" com "−10 mil").
+
+## 5.ª ronda (7 out., noite): saúde, educação e mais indicadores
+
+- **Saúde (18 indicadores).** Do Portal da Transparência do SNS (mensais, só continente):
+  utentes sem médico de família, consultas nos centros de saúde e nos hospitais, idas às
+  urgências, cirurgias, lista de espera para cirurgia e % dentro do prazo, primeiras consultas a
+  tempo, cesarianas, médicos e enfermeiros no SNS, dívidas em atraso. Do INE e do Eurostat
+  (anuais, com os 27 países): anos de vida saudável, mortalidade infantil, cuidados médicos por
+  satisfazer, mortes evitáveis, despesa em saúde, saúde paga do próprio bolso.
+- **Educação (11).** Eurostat com metas da UE para 2030: abandono escolar precoce, jovens com
+  curso superior, adultos com o secundário, jovens que não estudam nem trabalham, pré-escolar,
+  adultos a aprender, despesa pública em educação. DGEEC (via INE, por ano letivo e por região):
+  chumbos e desistências no básico, sucesso no secundário, alunos no ensino superior, diplomados.
+- **Outros temas (16).** Contas com o exterior, taxa de emprego, contratos a prazo, privação
+  material severa, diferença face aos juros alemães, idosos por pessoa em idade ativa, idade da
+  mãe ao primeiro filho, casa que pesa demasiado, casas sobrelotadas, custo de construir casa,
+  dívidas das famílias, preço do gás, rendimento típico, custo de uma hora de trabalho,
+  produção na construção, confiança na indústria.
+- **Quebras de série** assinaladas no gráfico e sem juízo por cima delas (ver README).
+- **Utentes sem médico de família:** a ACSS mudou a contagem em julho de 2026 (deixou de contar os
+  utentes sem contacto há mais de 5 anos e os não residentes). Juntámos as duas séries com uma
+  quebra assinalada; não há meses em comum para confirmar a ligação.
+- **Nível de vida material** passou para `prc_ppp_ind_1`: o Eurostat deixou de atualizar o
+  `prc_ppp_ind` em 2025 (o indicador estava parado em 2023).
+- Ranking europeu arrumado por tema (eram 45 botões seguidos).
+- Verificação independente: os 46 indicadores novos conferidos um a um com as fontes (sem erros).
+
+### A confirmar
+- (Os dados do SNS saíram na 9.ª ronda; a dúvida sobre a licença do portal deixou de se pôr.)
+
+## Decidido: valores provisórios ficam como a fonte os publica
+
+O Eurostat marca como provisória toda a dívida trimestral da Alemanha desde 2018 (e por
+isso a média da UE e da zona euro). Decisão do autor (out. 2026): manter os valores tal como
+estão publicados, assinalados como provisórios. Não se troca de série nem se escondem valores;
+quando a fonte os tornar definitivos, o pipeline atualiza-os sozinho.
+
+## A rever por ti
+
+- Política de privacidade (`web/app/privacidade/page.tsx`): falta só o nome do responsável e o
+  email. Conservação dos registos e transferência para os EUA já preenchidas com base na
+  documentação da Vercel (plano Hobby: registos visíveis durante 1 hora; Vercel certificada no
+  Quadro de Proteção de Dados UE-EUA). O acordo de tratamento de dados (DPA) da Vercel só cobre
+  os planos Pro e Enterprise, por isso no Hobby a base da transferência é a certificação.
+
+## Regras de dados decididas nesta fase
+
+- **Só valores oficiais publicados.** Valores marcados pela fonte como estimativa ou previsão
+  não entram (Eurostat "e/f/s", BCE "E/F", INE "estimado"); entram quando sai o valor final.
+  Valores provisórios oficiais entram, assinalados (tracejado no gráfico).
+  Por isso: IPC definitivo (não a estimativa rápida), PIB das contas completas (não a
+  estimativa a 30 dias), IHPC de PT/ES sem a estimativa rápida de setembro. Desemprego,
+  emprego e população ativa mensais do INE entram: são estatísticas oficiais (o último mês
+  vem como provisório e assim aparece).
+- **Nunca escolher entre valores contraditórios.** Se a fonte der dois valores para o mesmo
+  período, o período fica sem valor (caso real: saldo orçamental 2000-T1, ver catálogo).
+- **Comparação certa:** séries sem ajuste sazonal comparam com o mesmo período do ano
+  anterior (campo `comparacao: ano_anterior`): remuneração, dívida, óbitos, nascimentos.
+  Desemprego, emprego e população ativa mensais já vêm sem efeitos sazonais: comparam com o mês anterior.
+- **Fonte obrigatória:** cada série confirmada tem `fonte.citacao` (o catálogo recusa
+  sem ela); o site mostra-a como "Fonte".
+- **Desemprego mensal com ajuste sazonal (INE 0007983)**: é o valor oficial definitivo
+  publicado mensalmente, não a estimativa provisória; as regiões usam o Inquérito trimestral.
+- **Séries que a fonte deixou de atualizar** (`descontinuada: true`, ex.: empresas em NUTS 2013)
+  ficam pelo histórico e não aparecem como atrasadas.
+- **Zona euro no Eurostat**: o desemprego mensal usa EA21 (composição atual), não EA20.
+- **Sem cálculos nossos (9 out. 2026):** só valores publicados; as versões sucessivas da mesma
+  série juntam-se só se coincidirem nos períodos comuns.
+
+## Licenças confirmadas
+
+- INE: CC BY 4.0, citando "Instituto Nacional de Estatística, IP - Portugal", indicador e período.
+- Eurostat: reutilização livre, também comercial, citando a fonte.
+- BCE: reutilização livre citando a fonte; modificações indicadas.
+- Banco de Portugal: reutilização permitida citando a fonte, sem alterar a informação.
+- Euribor® (EMMI): uso não comercial de dados com ≥24 h de atraso. O site cumpre (gratuito,
+  sem publicidade, médias mensais do BCE). **Se algum dia houver receitas, pedir licença ao EMMI.**
+- Diário da República: diplomas legais, de uso livre.
+- OCDE: acesso aberto, CC BY 4.0 (política de 1 jul. 2024), citando a fonte.
+- Comissão Europeia (Weekly Oil Bulletin): reutilização livre citando a fonte (Decisão 2011/833/UE).
+- Portal da Transparência do SNS: os conjuntos não indicam licença; reutilização de informação do
+  setor público citando a fonte (Lei n.º 26/2016).
+- Banco Mundial (Worldwide Governance Indicators): CC BY 4.0, citando a fonte.
+
+## O que aprendemos sobre as fontes
+
+INE
+- Catálogo completo de indicadores: `https://www.ine.pt/ine/xml_indic.jsp?opc=2&lang=PT` (lento, ~15 MB).
+- Sem `Dim1` só vem o último período; o adaptador pede a lista de períodos aos metadados e
+  depois os dados em lotes de 200. Metadados dizem a data da última atualização.
+- Sinais: `&` = provisório, `§` = coeficiente de variação elevado, `x` = não disponível.
+- Atenção a códigos: o IPH tem "H.1" nos metadados mas "H1" nos dados e no filtro.
+- Remunerações: "trimestres terminados em cada mês" → `mes_para_trimestre: true`.
+- Anomalia a comunicar ao INE: indicador 0009797 tem dois valores para 2000-T1 e não tem 2006-T1.
+
+Banco de Portugal (BPstat)
+- Sem pesquisa de séries na API: listar os datasets de um domínio e ler `extension.series`.
+- Todas as observações vêm com estado "F", que no BPstat é o estado normal (não "forecast").
+- A data de atualização certa é a da série (`/series/?series_ids=`), não a do dataset.
+
+Eurostat e BCE
+- IHPC: usar `prc_hicp_minr` (COICOP 2018); os datasets antigos pararam em dez. 2025.
+- Euribor no BCE começa em 1994, mas antes de 1999 são reconstruções: começamos em 1999.
+
+Salário mínimo (retirado do site em nov. 2026)
+- Tabela da DGERT com links para os diplomas; omite o ano 2000 (DL 573/99, 63 800$00),
+  confirmado no Diário da República. Links ELI (`data.dre.pt/eli/...`) a partir de 1991;
+  PDFs em `files.dre.pt` para 1974-1990 (digitalizados, conferidos por OCR).
+
+## A verificar quando as fontes publicarem
+
+- IPC de setembro (INE) e IHPC de setembro (Eurostat): devem entrar sozinhos.
+- Fim de outubro: ver se a estimativa rápida do PIB do 3.º trimestre aparece no indicador
+  0013431. Se aparecer sem sinal de estimativa, é preciso travá-la (regra "sem estimativas").
+
+## Ideias para depois
+
+- Indicadores locais (municípios) onde fizer sentido, por exemplo rendas e preço por m².
+- Um resumo mensal automático ("o que mudou este mês"), escrito por regras.
+- Partilha de um gráfico como imagem.
+
+Decisões ainda em aberto: estatística de visitas. Decidido: repositório privado; nome Lusómetro;
+email lusometropt@outlook.pt; sem o nome do autor no site.

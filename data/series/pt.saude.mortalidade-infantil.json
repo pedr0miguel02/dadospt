@@ -1,0 +1,512 @@
+{
+  "id": "pt.saude.mortalidade-infantil",
+  "slug": "mortalidade-infantil",
+  "nome": "Mortalidade infantil",
+  "pergunta": "Quantos bebés morrem antes de fazer um ano?",
+  "tema": "saude",
+  "comparacoes": [
+    "europa.mortalidade-infantil.eu27_2020",
+    "europa.mortalidade-infantil.ea21",
+    "europa.mortalidade-infantil.be",
+    "europa.mortalidade-infantil.bg",
+    "europa.mortalidade-infantil.cz",
+    "europa.mortalidade-infantil.dk",
+    "europa.mortalidade-infantil.de",
+    "europa.mortalidade-infantil.ee",
+    "europa.mortalidade-infantil.ie",
+    "europa.mortalidade-infantil.el",
+    "europa.mortalidade-infantil.es",
+    "europa.mortalidade-infantil.fr",
+    "europa.mortalidade-infantil.hr",
+    "europa.mortalidade-infantil.it",
+    "europa.mortalidade-infantil.cy",
+    "europa.mortalidade-infantil.lv",
+    "europa.mortalidade-infantil.lt",
+    "europa.mortalidade-infantil.lu",
+    "europa.mortalidade-infantil.hu",
+    "europa.mortalidade-infantil.mt",
+    "europa.mortalidade-infantil.nl",
+    "europa.mortalidade-infantil.at",
+    "europa.mortalidade-infantil.pl",
+    "europa.mortalidade-infantil.ro",
+    "europa.mortalidade-infantil.si",
+    "europa.mortalidade-infantil.sk",
+    "europa.mortalidade-infantil.fi",
+    "europa.mortalidade-infantil.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "europa.mortalidade-infantil.eu27_2020",
+        "europa.mortalidade-infantil.ea21",
+        "europa.mortalidade-infantil.be",
+        "europa.mortalidade-infantil.bg",
+        "europa.mortalidade-infantil.cz",
+        "europa.mortalidade-infantil.dk",
+        "europa.mortalidade-infantil.de",
+        "europa.mortalidade-infantil.ee",
+        "europa.mortalidade-infantil.ie",
+        "europa.mortalidade-infantil.el",
+        "europa.mortalidade-infantil.es",
+        "europa.mortalidade-infantil.fr",
+        "europa.mortalidade-infantil.hr",
+        "europa.mortalidade-infantil.it",
+        "europa.mortalidade-infantil.cy",
+        "europa.mortalidade-infantil.lv",
+        "europa.mortalidade-infantil.lt",
+        "europa.mortalidade-infantil.lu",
+        "europa.mortalidade-infantil.hu",
+        "europa.mortalidade-infantil.mt",
+        "europa.mortalidade-infantil.nl",
+        "europa.mortalidade-infantil.at",
+        "europa.mortalidade-infantil.pl",
+        "europa.mortalidade-infantil.ro",
+        "europa.mortalidade-infantil.si",
+        "europa.mortalidade-infantil.sk",
+        "europa.mortalidade-infantil.fi",
+        "europa.mortalidade-infantil.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Óbitos de crianças com menos de um ano de idade, por cada mil nados-vivos do mesmo ano.",
+  "como_ler": "Como o número de óbitos é reduzido, pequenas diferenças absolutas provocam oscilações da taxa de um ano para o outro. A tendência ao longo de vários anos é, por isso, mais informativa do que a variação anual.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por mil nados-vivos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_minfind/default/table?lang=pt",
+    "citacao": "Eurostat, Infant mortality rates (demo_minfind), infant mortality rate, Portugal",
+    "codigo": {
+      "dataset": "demo_minfind",
+      "filtros": {
+        "geo": "PT",
+        "indic_de": "INFMORRT",
+        "unit": "RT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_minfind?lang=EN&geo=PT&indic_de=INFMORRT&unit=RT&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-26T11:00:00+0100",
+    "recolhido_em": "2026-11-30T13:41:12Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-04-05"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1960",
+      "valor": 77.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1961",
+      "valor": 88.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1962",
+      "valor": 78.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1963",
+      "valor": 73.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1964",
+      "valor": 69.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1965",
+      "valor": 64.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1966",
+      "valor": 64.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1967",
+      "valor": 59.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1968",
+      "valor": 61.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1969",
+      "valor": 55.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1970",
+      "valor": 55.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1971",
+      "valor": 51.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1972",
+      "valor": 41.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1973",
+      "valor": 44.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1974",
+      "valor": 37.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1975",
+      "valor": 38.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1976",
+      "valor": 33.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1977",
+      "valor": 30.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1978",
+      "valor": 29.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1979",
+      "valor": 26.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 24.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1981",
+      "valor": 21.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1982",
+      "valor": 19.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1983",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1984",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1985",
+      "valor": 17.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1986",
+      "valor": 15.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1987",
+      "valor": 14.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1988",
+      "valor": 13.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1989",
+      "valor": 12.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1990",
+      "valor": 10.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 10.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 9.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 8.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 7.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 6.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 6.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 6.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 5.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 5.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 5.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 5.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 3.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 3.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 3.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 3.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 3.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 3.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 2.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 2.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 2.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 3.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 2.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 2.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 2.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 3.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b4893ad1ccfe520d"
+}

@@ -1,0 +1,496 @@
+/* ============================================================================
+   Eleições: legislativas, autárquicas e o histórico da Câmara na página de cada concelho.
+   As cores das forças políticas são as de sempre (rosa do PS, laranja do PSD, vermelho do PCP,
+   azul do CDS...), sem amarelo; no tema escuro ficam mais claras para se verem no fundo.
+   ========================================================================== */
+
+:root {
+  --p-ps: #d6337f;
+  --p-psd: #e8731a;
+  --p-cds: #1c7fc4;
+  --p-cdu: #c41f2e;
+  --p-be: #85194a;
+  --p-ch: #1e2b66;
+  --p-il: #1aa9cc;
+  --p-livre: #5e9d2f;
+  --p-pan: #0e8478;
+  --p-prd: #2c6a37;
+  --p-jpp: #6a4ea3;
+  --p-udp: #9c3a1d;
+  --p-outros: #8b949c;
+  --p-gce: #8a6a4f;
+  /* candidatos às presidenciais */
+  --c-1: #364fc7; --c-2: #e03131; --c-3: #2f9e44; --c-4: #9c36b5; --c-5: #0c8599;
+  --c-6: #f76707; --c-7: #8b5a2b; --c-8: #d6336c; --c-9: #66a80f; --c-10: #339af0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --p-ps: #ec6aa6; --p-psd: #f2944a; --p-cds: #4ea6e4; --p-cdu: #ec5b63; --p-be: #c5507f; --p-ch: #8494e4;
+    --p-il: #46c5e3; --p-livre: #8cc55e; --p-pan: #2fb2a4; --p-prd: #63a56e; --p-jpp: #9b83d6; --p-udp: #d06a45;
+    --p-outros: #737e89; --p-gce: #b69375;
+    --c-1: #748ffc; --c-2: #ff6b6b; --c-3: #51cf66; --c-4: #cc5de8; --c-5: #22b8cf;
+    --c-6: #ff922b; --c-7: #c0915f; --c-8: #f06595; --c-9: #94d82d; --c-10: #74c0fc;
+  }
+}
+:root[data-theme="dark"] {
+  --p-ps: #ec6aa6; --p-psd: #f2944a; --p-cds: #4ea6e4; --p-cdu: #ec5b63; --p-be: #c5507f; --p-ch: #8494e4;
+  --p-il: #46c5e3; --p-livre: #8cc55e; --p-pan: #2fb2a4; --p-prd: #63a56e; --p-jpp: #9b83d6; --p-udp: #d06a45;
+  --p-outros: #737e89; --p-gce: #b69375;
+  --c-1: #748ffc; --c-2: #ff6b6b; --c-3: #51cf66; --c-4: #cc5de8; --c-5: #22b8cf;
+  --c-6: #ff922b; --c-7: #c0915f; --c-8: #f06595; --c-9: #94d82d; --c-10: #74c0fc;
+}
+
+.pagina-ele { display: grid; gap: 28px; max-width: 1180px; }
+.ele { display: grid; gap: 40px; }
+.ele-seccao { display: grid; gap: 16px; align-content: start; }
+.ele-seccao h2, .ele-historico h2, .ele-notas h2 { font-size: 1.4rem; font-stretch: 112%; letter-spacing: -0.01em; }
+.ele-sub { font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
+.ele-lead { max-width: 72ch; color: var(--tinta-2); font-size: 1.02rem; line-height: 1.55; }
+.ele-lead strong { font-weight: 800; }
+.ele-nota { max-width: 72ch; color: var(--tinta-3); font-size: 0.88rem; line-height: 1.5; }
+.ele-mais a { font-weight: 650; color: var(--azulejo); }
+
+/* Filtros: ao descer, ficam encostados à barra de cima, com fundo opaco (nada passa por trás) */
+.ele-controlos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; position: sticky; top: var(--cabecalho-real, var(--cabecalho)); z-index: 15;
+  padding: 10px 14px; margin: 0 -14px; border-radius: 0 0 16px 16px; background: var(--pedra); border-bottom: 1px solid var(--linha); }
+
+/* Cor de uma candidatura */
+.ele-cor { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+
+/* Participação, abstenção, votantes... */
+.ele-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 2px; border-radius: 14px; overflow: hidden; }
+.ele-numeros > div { background: var(--superficie); padding: 12px 14px; display: grid; gap: 4px; }
+.ele-numeros dt { font-size: 0.8rem; color: var(--tinta-3); }
+.ele-numeros dd { margin: 0; font-size: 1.25rem; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* Hemiciclo e tabela */
+.ele-corpo { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr); gap: 28px; align-items: start; }
+.ele-corpo.so-tabela { grid-template-columns: minmax(0, 1fr); }
+.ele-hemiciclo-bloco { display: grid; gap: 14px; justify-items: center; background: var(--superficie); border-radius: 16px; padding: 22px 18px 18px; }
+.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
+.hemiciclo-total { font-size: 0.24px; font-weight: 800; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.ele-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.86rem; color: var(--tinta-2); }
+.ele-legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.ele-legenda strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ele-legenda.vertical { flex-direction: column; gap: 6px; }
+
+.ele-tabela { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.ele-tabela thead th { font-size: 0.78rem; font-weight: 600; color: var(--tinta-3); text-align: left; padding: 0 8px 8px; border-bottom: 1px solid var(--linha); }
+.ele-tabela tbody th, .ele-tabela tbody td { padding: 7px 8px 6px; border-bottom: 1px solid var(--grelha); vertical-align: top; }
+.ele-tabela tbody th { font-weight: 400; text-align: left; }
+.ele-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ele-pct { font-weight: 700; color: var(--tinta); }
+.ele-mand { font-weight: 700; }
+.ele-cand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.ele-cand .ele-cor { align-self: center; }
+.ele-sigla { font-weight: 700; color: var(--tinta); }
+.ele-nome { font-size: 0.8rem; color: var(--tinta-3); flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ele-pastilhas-bloco { display: grid; gap: 8px; margin-top: 6px; }
+.ele-pastilhas-bloco .ele-sub { margin: 0; font-size: 0.95rem; }
+.ele-barra { display: block; height: 3px; margin: 5px 0 0 20px; border-radius: 2px; background: var(--grelha); overflow: hidden; }
+.ele-barra span { display: block; height: 100%; border-radius: 2px; }
+.ele-resto .ele-nome { white-space: normal; }
+.ele-tabela-rolar { overflow-x: auto; }
+
+/* Mapa */
+.ele-mapa-bloco { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr); gap: 24px; align-items: start; }
+.ele-mapa { grid-area: auto; position: relative; }
+.ele-mapa svg[data-zoom] { overflow: hidden; }
+.ele-mapa .mapa-distrito { transition: fill-opacity 0.2s var(--curva); }
+.ele-mapa .mapa-distrito:not(.sem-valor):hover { filter: brightness(1.08); }
+.ele-mapa .mapa-distrito.ele-fora { fill: var(--grelha); pointer-events: none; }
+.ele-risca { fill: var(--superficie); fill-opacity: 0.75; }
+.ele-maioria { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 0.84rem; color: var(--tinta-2); }
+.ele-maioria li { display: inline-flex; align-items: center; gap: 7px; }
+.ele-maioria svg { flex: none; width: 16px; height: 16px; }
+.ele-amostra { display: inline-block; width: 16px; height: 16px; border-radius: 4px; background: var(--tinta-3); }
+.ele-amostra.riscas { background: repeating-linear-gradient(45deg, var(--tinta-3) 0 3px, color-mix(in srgb, var(--tinta-3) 25%, var(--superficie)) 3px 5px); }
+.ele-mapa-dica { margin-top: 10px; font-size: 0.9rem; color: var(--tinta-2); min-height: 1.4em; }
+.ele-mapa-dica strong { color: var(--tinta); }
+.ele-mapa-lado { display: grid; gap: 16px; align-content: start; }
+.ele-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.ele-botao {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--linha);
+  background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.9rem; cursor: pointer;
+  transition: border-color 0.2s var(--curva), background 0.2s var(--curva);
+}
+.ele-botao:hover { border-color: var(--tinta-3); }
+.ele-botao[aria-pressed="true"] { border-color: var(--tinta); background: var(--superficie-2); }
+.ele-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.ele-botao-valor { font-weight: 700; color: var(--tinta-2); }
+
+/* Evolução */
+.ele-evolucao { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px; align-items: start; }
+.ele-evolucao-desenho { min-width: 0; }
+.ele-evolucao svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
+.ele-grelha { stroke: var(--grelha); stroke-width: 1; }
+.ele-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.ele-eixo.forte { fill: var(--tinta); font-weight: 700; }
+.ele-linha { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.ele-ponto { stroke: var(--pedra); stroke-width: 1.5; }
+.ele-cursor { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.ele-evolucao-quadro { background: var(--superficie); border-radius: 14px; padding: 12px 14px; font-size: 0.86rem; }
+.ele-evolucao-ano { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
+.ele-evolucao-quadro ul { display: grid; gap: 4px; }
+.ele-evolucao-quadro li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; color: var(--tinta-2); }
+.ele-evolucao-quadro .ele-num { color: var(--tinta); font-weight: 700; }
+
+/* Autárquicas: câmaras ganhas */
+.ele-ganhos { display: grid; gap: 12px; }
+.ele-faixa { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; background: var(--superficie); }
+.ele-faixa span { min-width: 2px; }
+.ele-ganhos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 24px; }
+.ele-ganhos-lista li { display: block; }
+.ele-ganhos-lista .ele-cor { grid-row: 1; align-self: center; }
+.ele-ganhos-nome { font-weight: 650; color: var(--tinta); }
+.ele-ganhos-n { font-size: 1.15rem; font-weight: 800; justify-self: end; }
+.ele-ganhos-detalhe { grid-column: 2 / 4; font-size: 0.8rem; color: var(--tinta-3); }
+
+.ele-evol-tabela td { min-width: 92px; }
+.ele-evol-tabela .marcado { background: var(--superficie); }
+.ele-mini { display: block; height: 4px; margin-bottom: 6px; border-radius: 2px; background: var(--grelha); overflow: hidden; }
+.ele-mini span { display: block; height: 100%; margin-left: auto; }
+.ele-maiorias { color: var(--tinta-3); font-weight: 400; }
+
+/* Notas */
+.ele-notas { display: grid; gap: 12px; max-width: 80ch; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.55; }
+.ele-notas ul { display: grid; gap: 8px; padding-left: 18px; list-style: disc; }
+
+/* Página Eleições: as entradas */
+.ele-entradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.ele-entrada {
+  display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; align-content: start; padding: 20px 22px 20px;
+  border-radius: 18px; border: 1px solid var(--linha); background: var(--superficie); text-decoration: none; color: var(--tinta-2);
+  transition: border-color 0.2s var(--curva), transform 0.3s var(--mola);
+}
+.ele-entrada:hover { border-color: var(--azulejo); transform: translateY(-2px); }
+.ele-entrada:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
+.ele-entrada-titulo { font-size: 1.25rem; font-weight: 800; font-stretch: 112%; color: var(--tinta); }
+.ele-entrada-texto { font-size: 0.94rem; line-height: 1.5; }
+.ele-entrada-icone { display: block; width: 44px; height: 44px; margin-bottom: 4px; color: var(--azulejo); transition: transform 0.45s var(--mola); }
+.ele-entrada:hover .ele-entrada-icone { transform: rotate(-4deg) scale(1.04); }
+.ele-entrada-faixa { display: flex; gap: 2px; height: 6px; margin-top: 8px; border-radius: 3px; overflow: hidden; align-self: end; }
+.ele-entrada-faixa span { min-width: 2px; }
+
+/* Página do concelho: a Câmara em cada eleição */
+.ele-historico { display: grid; gap: 14px; scroll-margin-top: calc(var(--cabecalho) + 16px); }
+.ele-historico-lista { display: grid; gap: 2px; border-radius: 16px; overflow: hidden; }
+.ele-historico-ano {
+  display: grid; grid-template-columns: 64px minmax(180px, 1.2fr) minmax(0, 1fr) 150px; grid-template-areas: "data venc ver part" "data venc outros part";
+  gap: 4px 18px; align-items: center; background: var(--superficie); padding: 14px 18px;
+}
+.ele-historico-data { grid-area: data; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ele-historico-data a { color: var(--tinta); text-decoration: none; }
+.ele-historico-data a:hover { color: var(--azulejo); }
+.ele-historico-vencedor { grid-area: venc; display: grid; gap: 2px; }
+.ele-historico-vencedor p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ele-historico-vencedor .ele-nome { padding-left: 20px; }
+.ele-historico-maioria { font-size: 0.78rem; color: var(--tinta-3); }
+.ele-vereadores { grid-area: ver; display: flex; flex-wrap: wrap; gap: 3px; }
+.ele-vereadores li { width: 14px; height: 14px; border-radius: 3px; }
+.ele-historico-outros { grid-area: outros; font-size: 0.8rem; color: var(--tinta-3); }
+.ele-historico-part { grid-area: part; font-size: 0.86rem; color: var(--tinta-2); text-align: right; }
+.ele-historico-part .numero { font-weight: 700; color: var(--tinta); }
+
+/* --- Cores, coligações e diferenças --- */
+.ele-cor.varias { width: 14px; }
+.ele-cor.grande { width: 16px; height: 16px; border-radius: 4px; }
+.ele-dif { font-size: 0.84rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.ele-dif.sobe { color: var(--tinta); }
+.ele-dif.desce { color: var(--tinta-2); }
+.ele-dif.sem { color: var(--tinta-3); font-weight: 400; }
+.ele-ponto-padrao { fill: var(--superficie); fill-opacity: 0.85; }
+
+/* --- Movimento: as mudanças deslizam em vez de saltar --- */
+.ele-mapa .mapa-distrito { transition: fill 0.45s var(--curva), opacity 0.35s var(--curva); }
+.ele-mapa .mapa-distrito.apagado, .mundo-pais.apagado { opacity: 0.16; }
+.ele-mapa .mapa-distrito:focus, .mundo-pais:focus { outline: none; }
+.ele-mapa .mapa-distrito:focus-visible { stroke: var(--azulejo); stroke-width: 1.6; }
+.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--curva); transition-delay: calc(var(--k, 0) * 1.4ms); }
+.ele-barra span { transition: width 0.6s var(--curva); animation: ele-cresce 0.7s var(--curva) both; transform-origin: left; }
+@keyframes ele-cresce { from { transform: scaleX(0); } }
+.ele-linha { transition: d 0.55s var(--curva), opacity 0.3s var(--curva); }
+.ele-ponto { transition: cx 0.55s var(--curva), cy 0.55s var(--curva), r 0.2s var(--curva), opacity 0.3s var(--curva); }
+.ele-entra { animation: ele-entra 0.42s var(--curva) both; }
+@keyframes ele-entra { from { opacity: 0; transform: translateY(6px); } }
+.ele-freg-lista li { animation: ele-entra 0.4s var(--curva) both; animation-delay: calc(var(--i, 0) * 18ms); }
+.ele-simulador-barra span { transition: width 0.45s var(--curva); }
+.ele-simulador-barra i { transition: background-color 0.3s var(--curva), box-shadow 0.3s var(--curva); }
+.ele-simulador-barra.chega i { background: var(--azulejo); box-shadow: 0 0 0 4px color-mix(in srgb, var(--azulejo) 22%, transparent); animation: ele-pulso 0.9s var(--curva); }
+@keyframes ele-pulso { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--azulejo) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.ele-simulador-soma strong { display: inline-block; min-width: 2.2ch; font-variant-numeric: tabular-nums; transition: color 0.3s var(--curva); }
+.ele-pastilha { transition: border-color 0.2s var(--curva), background-color 0.2s var(--curva), color 0.2s var(--curva), transform 0.3s var(--mola); }
+.ele-pastilha:active { transform: scale(0.96); }
+.ele-pastilha[aria-pressed="true"] .ele-cor { transform: scale(1.15); }
+.ele-cor { transition: transform 0.3s var(--mola); }
+.ele-ganhou-tabela tr, .ele-freg-lista li, .ele-ganhos-lista li { transition: opacity 0.3s var(--curva); }
+@media (prefers-reduced-motion: reduce) {
+  .ele-mapa .mapa-distrito, .hemiciclo circle, .ele-barra span, .ele-linha, .ele-ponto, .ele-simulador-barra span, .ele-pastilha { transition: none; }
+  .ele-barra span, .ele-entra, .ele-freg-lista li, .ele-simulador-barra.chega i { animation: none; }
+}
+.ele-amostra-svg { fill: var(--tinta-3); }
+.ele-amostra-svg-2 { fill: var(--superficie); }
+
+/* --- Cabeçalho de uma secção de resultados --- */
+.ele-cabeca { display: grid; gap: 4px; }
+.ele-cabeca-data { color: var(--tinta-3); font-size: 0.92rem; }
+.ele-titulo-linha { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+
+/* Números: com a diferença e a percentagem por baixo */
+.ele-numeros-bloco { display: grid; gap: 6px; }
+.ele-numeros dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.ele-numeros > div { align-content: start; }
+.ele-numeros .ele-num-linha { font-size: 0.78rem; font-weight: 500; color: var(--tinta-3); letter-spacing: 0; }
+.ele-num-nota.sobe, .ele-num-nota.desce { color: var(--tinta-2); }
+.ele-num-nota span[aria-hidden] { font-size: 0.66rem; }
+.ele-numeros.lado { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Resultados: a tabela e, ao lado, o hemiciclo e onde ficou à frente */
+.ele-resultados { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); gap: 24px 32px; align-items: start; }
+.ele-resultados.so-tabela { grid-template-columns: minmax(0, 1fr); }
+.ele-lado { display: grid; gap: 16px; align-content: start;  }
+.ele-lado .ele-hemiciclo-bloco { padding: 18px 16px 16px; }
+.ele-tabela tbody tr { transition: opacity 0.2s var(--curva), background-color 0.2s var(--curva); }
+.ele-tabela tbody tr.apagado { opacity: 0.38; }
+.ele-tabela tbody tr.ativo { background: var(--superficie); }
+.ele-cand-botao {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 6px;
+}
+.ele-cand-botao .ele-cor { align-self: center; }
+.ele-cand-botao:hover .ele-sigla { color: var(--azulejo); }
+.ele-cand-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
+.ele-ligacao { padding: 0; border: 0; background: none; font: inherit; color: var(--tinta); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
+.ele-ligacao:hover { color: var(--azulejo); text-decoration-color: currentColor; }
+
+/* Onde ficou à frente (contagem por partido) */
+.ele-ganhou { background: var(--superficie); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
+.ele-ganhou .ele-sub { margin: 0; }
+.ele-ganhou-tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ele-ganhou-tabela th, .ele-ganhou-tabela td { padding: 5px 6px; border-bottom: 1px solid var(--grelha); text-align: left; }
+.ele-ganhou-tabela thead th { font-size: 0.76rem; font-weight: 600; color: var(--tinta-3); vertical-align: bottom; }
+.ele-ganhou-tabela td { font-weight: 700; color: var(--tinta); }
+.ele-ganhou-tabela tr.apagado { opacity: 0.4; }
+.ele-ganhou-n { display: block; font-weight: 400; }
+.ele-ganhou-tabela .ele-cand-botao { flex-wrap: nowrap; align-items: center; }
+
+/* Simulador de maioria */
+.ele-simulador { display: grid; gap: 10px; width: 100%; }
+.ele-simulador-titulo { font-weight: 700; color: var(--tinta); }
+.ele-simulador-titulo span { display: block; font-weight: 400; font-size: 0.8rem; color: var(--tinta-3); }
+.ele-simulador-lista, .ele-pastilhas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ele-pastilha {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--linha);
+  background: var(--pedra); color: var(--tinta-2); font: inherit; font-size: 0.84rem; cursor: pointer;
+  transition: border-color 0.2s var(--curva), background-color 0.2s var(--curva), color 0.2s var(--curva);
+}
+.ele-pastilha strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ele-pastilha:hover { border-color: var(--tinta-3); color: var(--tinta); }
+.ele-pastilha[aria-pressed="true"] { border-color: var(--tinta); background: var(--superficie-2); color: var(--tinta); }
+.ele-pastilha:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.ele-simulador-barra { position: relative; display: flex; height: 12px; border-radius: 6px; background: var(--grelha); overflow: visible; }
+.ele-simulador-barra span { height: 100%; }
+.ele-simulador-barra span:first-child { border-radius: 6px 0 0 6px; }
+.ele-simulador-barra i { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--tinta); border-radius: 1px; }
+.ele-simulador-soma { font-size: 0.88rem; color: var(--tinta-2); }
+.ele-simulador-soma strong { font-size: 1.05rem; color: var(--tinta); }
+.ele-simulador-soma.chega strong { color: var(--azulejo); }
+
+/* Mapas: Portugal e o mundo lado a lado */
+.ele-mapas { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.5fr); gap: 20px 32px; align-items: start; }
+.ele-mapas.so-portugal { grid-template-columns: minmax(280px, 1fr) minmax(240px, 1fr); }
+.ele-mapa-pt, .ele-mapa-mundo { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ele-mapa-mundo .ele-sub { margin: 0; }
+.ele-mundo { margin: 0; }
+.ele-mundo svg { display: block; width: 100%; height: auto; }
+.mundo-pais { fill: var(--grelha); stroke: var(--pedra); stroke-width: 0.8; stroke-linejoin: round; transition: filter 0.2s var(--curva), opacity 0.35s var(--curva); }
+.mundo-pais.sem-valor { fill: var(--superficie-2); stroke-width: 0.4; }
+.mundo-pais.portugal { fill: var(--tinta-3); }
+.mundo-pais[role="button"] { cursor: pointer; }
+.mundo-pais[role="button"]:hover, .mundo-pais.marcado { filter: brightness(1.1); }
+.mundo-contorno { fill: none; stroke: var(--tinta); stroke-width: 1.4; stroke-linejoin: round; pointer-events: none; animation: ele-entra 0.25s var(--curva) both; }
+.ele-lista-ganhos { display: grid; gap: 8px; font-size: 0.9rem; color: var(--tinta-2); }
+.ele-lista-ganhos ul { display: flex; flex-wrap: wrap; gap: 4px 12px; max-height: 260px; overflow: auto; }
+
+/* Autárquicas: câmaras ganhas em cada distrito */
+.ele-por-distrito { display: grid; gap: 8px; }
+.ele-por-distrito .ele-sub { margin: 0; font-size: 0.95rem; }
+.ele-por-distrito ul { display: grid; gap: 2px; }
+.ele-por-distrito-item {
+  display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 2rem; align-items: center; gap: 10px; width: 100%; padding: 4px 6px;
+  border: 0; border-radius: 8px; background: none; font: inherit; font-size: 0.86rem; color: var(--tinta-2); text-align: left; cursor: pointer;
+}
+.ele-por-distrito-item:hover { background: var(--superficie); color: var(--tinta); }
+.ele-por-distrito-item:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 0; }
+.ele-por-distrito-faixa { display: flex; gap: 1px; height: 12px; border-radius: 3px; overflow: hidden; }
+.ele-por-distrito-faixa span { min-width: 2px; }
+.ele-por-distrito-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta-3); }
+
+/* Freguesias de um concelho: o mais votado em cada uma */
+.ele-freg-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
+.ele-freg-lista li.apagado { opacity: 0.38; }
+.ele-freg-item {
+  display: grid; gap: 3px; width: 100%; height: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px;
+  background: var(--superficie); font: inherit; color: var(--tinta-2); text-align: left; cursor: pointer;
+  transition: border-color 0.2s var(--curva);
+}
+.ele-freg-item:hover { border-color: var(--tinta-3); }
+.ele-freg-item:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.ele-freg-lista li.ativo .ele-freg-item { border-color: var(--tinta); }
+.ele-freg-nome { font-weight: 700; color: var(--tinta); font-size: 0.92rem; line-height: 1.3; }
+.ele-freg-venc { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; }
+.ele-freg-venc .ele-pct { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ele-freg-part { font-size: 0.78rem; color: var(--tinta-3); }
+
+/* Evolução: o gráfico grande e três pequenos */
+.ele-multiplos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.ele-multiplo { margin: 0; display: grid; gap: 8px; align-content: start; background: var(--superficie); border-radius: 16px; padding: 14px 16px 12px; }
+.ele-multiplo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.ele-multiplo .ele-sub { margin: 0; font-size: 1rem; }
+.ele-multiplo-unid { font-size: 0.78rem; color: var(--tinta-3); }
+.ele-tabela-rolar > .ele-multiplos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin: 18px 0 8px; }
+.ele-lado .ele-multiplos { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; background: var(--superficie); border-radius: 16px; padding: 14px 16px; }
+.ele-multiplos > div { display: grid; gap: 6px; align-content: start; }
+.ele-multiplos .ele-sub { margin: 0; font-size: 0.95rem; }
+.ele-evolucao.compacto { grid-template-columns: minmax(0, 1fr); }
+
+/* Autárquicas: os partidos que ganharam câmaras, como botões */
+.ele-ganhos-botao {
+  display: grid; grid-template-columns: 14px auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; width: 100%;
+  padding: 6px 8px; margin: -6px -8px; border: 0; border-radius: 10px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: background-color 0.2s var(--curva);
+}
+.ele-ganhos-botao:hover, .ele-ganhos-botao[aria-pressed="true"] { background: var(--superficie); }
+.ele-ganhos-botao .ele-cor { grid-row: 1; align-self: center; }
+.ele-ganhos-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 0; }
+.ele-ganhos-lista li.apagado { opacity: 0.4; }
+
+@media (max-width: 960px) {
+  .ele-resultados, .ele-mapas, .ele-mapas.so-portugal { grid-template-columns: minmax(0, 1fr); }
+  .ele-multiplos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .ele-corpo, .ele-mapa-bloco { grid-template-columns: minmax(0, 1fr); }
+  .ele-evolucao { grid-template-columns: minmax(0, 1fr); }
+  .ele-hemiciclo-bloco { justify-self: stretch; }
+}
+@media (max-width: 640px) {
+  .ele-controlos { position: static; margin: 0; padding: 0; background: none; backdrop-filter: none; }
+  .ele-historico-ano { grid-template-columns: 52px minmax(0, 1fr); grid-template-areas: "data venc" "data ver" "data outros" "data part"; }
+  .ele-historico-part { text-align: left; }
+  .ele-tabela { font-size: 0.86rem; }
+  .ele-nome { padding-left: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ele-entrada, .ele-mapa .mapa-distrito { transition: none; }
+}
+@media (max-width: 640px) {
+  .ele-tabela-rolar > .ele-multiplos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ele-controlos .lista-pendente { max-width: 100%; }
+  .ele-controlos .lista-botao { white-space: normal; text-align: left; }
+  .ele-tabela .ele-nome { display: none; }
+  .ele-ganhou-tabela { font-size: 0.84rem; }
+  .ele-por-distrito-item { grid-template-columns: 7.5rem minmax(0, 1fr) 1.6rem; }
+}
+
+/* As câmaras que mudaram de mãos */
+.mud-seccao { margin-top: 56px; }
+.mud-seccao h2 { margin: 0 0 14px; }
+.mud-resumo { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; max-width: 72ch; }
+.mud-resumo b { font-weight: 760; }
+.mud-saldos { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0 0 18px; padding: 0; }
+.mud-saldos li { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; }
+.mud-saldos b { font-variant-numeric: tabular-nums; }
+.mud-saldos b[data-sinal="mais"] { color: var(--voto-favor, #17924f); }
+.mud-saldos b[data-sinal="menos"] { color: var(--voto-contra, #d23a3a); }
+.mud-lista { display: grid; gap: 0; list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--linha); }
+.mud-lista li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 24px; padding: 11px 0; border-bottom: 1px solid var(--linha); align-items: start; }
+.mud-par { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 650; }
+.mud-de, .mud-para { display: inline-flex; align-items: center; gap: 6px; }
+.mud-seta { color: var(--tinta-3); }
+.mud-n { margin-left: auto; font-variant-numeric: tabular-nums; }
+.mud-concelhos { font-size: 0.86rem; line-height: 1.55; color: var(--tinta-2); }
+.mud-concelhos a { color: var(--tinta); }
+@media (max-width: 640px) {
+  .mud-lista li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Contratos públicos da câmara, na página do concelho */
+.ct-camara { margin-top: 48px; }
+.ct-camara h2 { font-size: 1.4rem; font-stretch: 112%; letter-spacing: -0.01em; margin: 0 0 8px; }
+.ct-camara-anos { display: flex; align-items: flex-end; gap: 4px; height: 150px; list-style: none; margin: 14px 0 10px; padding: 0; max-width: 640px; }
+.ct-camara-anos li { flex: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; align-items: end; gap: 4px; }
+.ct-camara-barra { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--azulejo) 28%, var(--superficie-2)); overflow: hidden; }
+.ct-camara-barra span { display: block; width: 100%; background: var(--azulejo); }
+.ct-camara-ano { font-size: 0.7rem; text-align: center; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+
+/* Fundos europeus na página do concelho */
+.fu-cc-lista { display: grid; list-style: none; margin: 14px 0 10px; padding: 0; max-width: 760px; border-top: 1px solid var(--linha); }
+.fu-cc-lista li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 170px; align-items: center; gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.fu-cc-nome { display: grid; gap: 1px; font-weight: 650; }
+.fu-cc-nome small, .fu-cc-valor small { font-size: 0.74rem; font-weight: 400; color: var(--tinta-3); }
+.fu-cc-valor { display: grid; text-align: right; font-weight: 700; }
+.fu-concelho .fu-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.fu-concelho .fu-barra > span { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--azulejo) 30%, var(--superficie-2)); overflow: hidden; }
+.fu-concelho .fu-barra > span > span { display: block; height: 100%; background: var(--azulejo); }
+@media (max-width: 640px) {
+  .fu-cc-lista li { grid-template-columns: minmax(0, 1fr) 140px; }
+  .fu-cc-lista .fu-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Meteorologia na página do concelho */
+.mt-concelho-sub { font-size: 1rem; margin: 20px 0 6px; }
+.mt-incendio-dias { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.92rem; }
+.mt-incendio-dias li { display: flex; align-items: center; gap: 8px; }
+.mt-chuva { display: flex; align-items: flex-end; gap: 3px; height: 110px; list-style: none; margin: 10px 0 8px; padding: 0 0 0; max-width: 640px; border-bottom: 1px solid var(--linha); }
+.mt-chuva li { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.mt-chuva-barra { display: block; width: 100%; background: var(--azulejo); border-radius: 2px 2px 0 0; }
+
+/* Finanças da câmara na página do concelho */
+.cm-anos, .cm-pmp { display: flex; align-items: flex-end; gap: 4px; list-style: none; margin: 12px 0 8px; padding: 0; max-width: 640px; }
+.cm-anos { height: 140px; }
+.cm-anos li { flex: 1; height: 100%; display: grid; grid-template-rows: 1fr auto; gap: 4px; }
+.cm-anos-area { position: relative; display: flex; align-items: flex-end; }
+.cm-anos-barra { display: block; width: 100%; border-radius: 2px 2px 0 0; background: var(--azulejo); }
+.cm-anos-limite { position: absolute; left: -2px; right: -2px; height: 2px; background: var(--tinta); }
+.cm-pmp { height: 90px; gap: 2px; border-bottom: 1px solid var(--linha); }
+.cm-pmp li { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.cm-pmp-barra { display: block; width: 100%; border-radius: 2px 2px 0 0; background: var(--mapa-2); }
+.cm-pmp-barra.acima-60 { background: var(--mapa-4); }
+.cm-pmp-barra.acima-90 { background: var(--mapa-5); }
+.cm-legenda-divida { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; background: var(--azulejo); }
+.cm-legenda-limite { display: inline-block; width: 12px; height: 2px; vertical-align: 3px; margin: 0 4px 0 10px; background: var(--tinta); }
+
+/* Contas, impostos, trabalhadores e FFD na página do concelho */
+.cm-impostos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 10px 0 0; padding: 0; max-width: 900px; }
+.cm-impostos li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--superficie); }
+.cm-impostos-nome { font-size: 0.8rem; font-weight: 650; color: var(--tinta-2); }
+.cm-impostos-valor { font-size: 1.3rem; font-weight: 760; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.cm-impostos-caixa { max-width: 900px; border-radius: 16px; }
+.cm-impostos-caixa:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 4px; }
+.cm-impostos-serie { display: flex; align-items: stretch; gap: 3px; height: 42px; margin-top: 4px; touch-action: pan-y; cursor: crosshair; }
+.cm-impostos-serie > span { flex: 1; display: flex; align-items: flex-end; border-radius: 3px 3px 0 0; transition: background-color 0.15s ease; }
+.cm-impostos-serie > span.ativo { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
+.cm-impostos-serie i { display: block; width: 100%; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--azulejo) 42%, var(--superficie-2)); transition: background-color 0.15s ease; }
+.cm-impostos-serie > span.ativo i { background: var(--azulejo); }
+.cm-impostos-anos { display: flex; justify-content: space-between; gap: 6px; font-size: 0.7rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.cm-impostos-anos b { color: var(--tinta); font-weight: 700; }
+.cm-ffd-caixa { display: grid; gap: 12px; }
+.cm-ffd li.vazio { color: var(--tinta-3); }
+.cm-ffd li.vazio b { font-weight: 500; }
+.cm-ffd-barra span { transition: width 0.45s var(--curva); }
+.cm-pessoas { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 16px 40px; max-width: 980px; }
+.cm-pessoas-numero { margin: 0 0 8px; font-size: 0.95rem; color: var(--tinta-2); }
+.cm-pessoas-numero b { font-size: 1.6rem; color: var(--tinta); font-stretch: 80%; }
+.cm-ffd { display: grid; gap: 0; list-style: none; margin: 8px 0 0; padding: 0; max-width: 640px; border-top: 1px solid var(--linha); }
+.cm-ffd li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 110px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 0.88rem; }
+.cm-ffd b { text-align: right; font-variant-numeric: tabular-nums; }
+.cm-ffd-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); }
+.cm-ffd-barra span { display: block; height: 100%; border-radius: 3px; background: var(--azulejo); }
+@media (max-width: 760px) {
+  .cm-impostos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cm-pessoas { grid-template-columns: minmax(0, 1fr); }
+  .cm-ffd li { grid-template-columns: 100px minmax(0, 1fr) 90px; }
+}

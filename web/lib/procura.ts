@@ -1,0 +1,31 @@
+import type { ItemProcura } from "@/components/Procurar";
+
+import { lerDistritos, paginas } from "./dados";
+import { NOME_TEMA, TEMAS } from "./temas";
+
+/**
+ * Tudo o que a caixa «Procurar» encontra: temas, simuladores e indicadores. Fica num ficheiro
+ * estático (/procura.json) que a caixa só pede quando se abre; antes ia dentro de cada página
+ * do site e pesava cerca de 85 kB em cada uma, repetidos em todas as publicações.
+ */
+export function indiceProcura(): ItemProcura[] {
+  return [
+    ...TEMAS.map((t) => ({ href: `/temas/${t.id}`, nome: t.nome, detalhe: "Tema", icone: t.id, tipo: "tema" as const, termos: t.resumo })),
+    { href: "/simuladores/salario-liquido", nome: "Salário líquido", detalhe: "Simulador", icone: "salario", tipo: "tema" as const, termos: "ordenado bruto líquido 2026 IRS retenção na fonte segurança social TSU custo empresa subsídio de férias natal duodécimos alimentação IRS Jovem deficiência Açores Madeira horas extra trabalho suplementar prémio quota sindical" },
+    { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", detalhe: "Simulador", icone: "credito", tipo: "tema" as const, termos: "prestação empréstimo casa Euribor spread taxa de juro" },
+    { href: "/simuladores/inflacao", nome: "Poder de compra", detalhe: "Simulador", icone: "inflacao", tipo: "tema" as const, termos: "inflação IPC atualizar valor quanto valem hoje euros" },
+    { href: "/simuladores/imi", nome: "IMI", detalhe: "Simulador", icone: "imi", tipo: "tema" as const, termos: "imposto municipal sobre imóveis taxa VPT caderneta predial casa" },
+    { href: "/simuladores/irs", nome: "IRS", detalhe: "Simulador", icone: "irs", tipo: "tema" as const, termos: "imposto sobre o rendimento reembolso declaração deduções escalões dependentes IRS Jovem tributação conjunta separada mínimo de existência e-fatura" },
+    { href: "/simuladores/iuc", nome: "IUC", detalhe: "Simulador", icone: "iuc", tipo: "tema" as const, termos: "imposto único de circulação selo do carro automóvel mota cilindrada CO2 emissões gasóleo gasolina matrícula" },
+    { href: "/simuladores/escudos", nome: "Escudos e euros", detalhe: "Simulador", icone: "escudos", tipo: "tema" as const, termos: "conversor escudo euro contos 200,482" },
+    ...paginas().map((p) => ({
+      href: `/indicadores/${p.slug}`,
+      nome: p.ficheiro.nome,
+      detalhe: NOME_TEMA[p.ficheiro.tema] ?? p.ficheiro.tema,
+      icone: p.ficheiro.tema,
+      tipo: "indicador" as const,
+      // Os indicadores com a secção «Por distrito» também se encontram pelo nome do distrito
+      termos: [p.ficheiro.pergunta ?? "", ...(lerDistritos(p.ficheiro.id)?.distritos.map((d) => d.nome) ?? [])].join(" "),
+    })),
+  ];
+}

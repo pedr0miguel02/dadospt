@@ -1,0 +1,25 @@
+import type { MetadataRoute } from "next";
+
+import { paginas } from "@/lib/dados";
+import { dadosContratos } from "@/lib/contratos";
+import { dadosOrcamento } from "@/lib/orcamento";
+import { concelhos, DISTRITOS } from "@/lib/territorio";
+import { URL_SITE } from "@/lib/site";
+import { TEMAS } from "@/lib/temas";
+
+export const dynamic = "force-static";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const fixas = ["", "/indicadores", "/semana", "/infograficos", "/europa", "/concelhos", "/concelhos/comparar", "/distritos", "/distritos/comparar", "/regioes", "/regioes/comparar", "/comparar", "/calendario", "/calendario/publicacoes", "/calendario/feriados", "/calendario/mudanca-da-hora", "/calendario/ferias", "/eleicoes/legislativas", "/eleicoes/presidenciais", "/eleicoes/europeias", "/eleicoes/regionais", "/eleicoes/autarquicas", "/parlamento", "/presidente", "/orcamento", "/contratos", "/fundos-europeus", "/financas-das-camaras", "/meteorologia", "/simuladores/salario-liquido", "/simuladores/credito-habitacao", "/simuladores/inflacao", "/simuladores/onde-fico", "/simuladores/irs", "/simuladores/imi", "/simuladores/iuc", "/simuladores/escudos", "/fontes", "/glossario", "/faq", "/sobre", "/privacidade", "/termos", ...TEMAS.map((t) => `/temas/${t.id}`)].map((p) => ({ url: `${URL_SITE}${p}` }));
+  const indicadores = paginas().map((p) => ({
+    url: `${URL_SITE}/indicadores/${p.slug}`,
+    ...(p.ficheiro.datas.recolhido_em ? { lastModified: p.ficheiro.datas.recolhido_em } : {}),
+  }));
+  const territorio = [
+    ...DISTRITOS.map((d) => `/distritos/${d.slug}`),
+    ...(await concelhos()).map((c) => `/concelhos/${c.slug}`),
+  ].map((p) => ({ url: `${URL_SITE}${p}` }));
+  const orcamentos = (dadosOrcamento()?.orcamentos.slice(1) ?? []).map((o) => ({ url: `${URL_SITE}/orcamento/${o.ano}` }));
+  const contratos = (dadosContratos()?.anos.slice(0, -1) ?? []).map((a) => ({ url: `${URL_SITE}/contratos/${a.ano}` }));
+  return [...fixas, ...indicadores, ...territorio, ...orcamentos, ...contratos];
+}

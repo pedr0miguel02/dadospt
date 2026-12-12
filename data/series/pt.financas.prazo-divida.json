@@ -1,0 +1,328 @@
+{
+  "id": "pt.financas.prazo-divida",
+  "slug": "prazo-medio-da-divida",
+  "nome": "Prazo médio da dívida pública",
+  "pergunta": "Daqui a quantos anos vence, em média, a dívida?",
+  "tema": "financas-publicas",
+  "comparacoes": [
+    "pt.financas.prazo-divida.be",
+    "pt.financas.prazo-divida.bg",
+    "pt.financas.prazo-divida.cz",
+    "pt.financas.prazo-divida.dk",
+    "pt.financas.prazo-divida.de",
+    "pt.financas.prazo-divida.ee",
+    "pt.financas.prazo-divida.ie",
+    "pt.financas.prazo-divida.el",
+    "pt.financas.prazo-divida.es",
+    "pt.financas.prazo-divida.fr",
+    "pt.financas.prazo-divida.hr",
+    "pt.financas.prazo-divida.it",
+    "pt.financas.prazo-divida.cy",
+    "pt.financas.prazo-divida.lv",
+    "pt.financas.prazo-divida.lt",
+    "pt.financas.prazo-divida.mt",
+    "pt.financas.prazo-divida.nl",
+    "pt.financas.prazo-divida.at",
+    "pt.financas.prazo-divida.pl",
+    "pt.financas.prazo-divida.ro",
+    "pt.financas.prazo-divida.si",
+    "pt.financas.prazo-divida.sk",
+    "pt.financas.prazo-divida.fi",
+    "pt.financas.prazo-divida.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.financas.prazo-divida.be",
+        "pt.financas.prazo-divida.bg",
+        "pt.financas.prazo-divida.cz",
+        "pt.financas.prazo-divida.dk",
+        "pt.financas.prazo-divida.de",
+        "pt.financas.prazo-divida.ee",
+        "pt.financas.prazo-divida.ie",
+        "pt.financas.prazo-divida.el",
+        "pt.financas.prazo-divida.es",
+        "pt.financas.prazo-divida.fr",
+        "pt.financas.prazo-divida.hr",
+        "pt.financas.prazo-divida.it",
+        "pt.financas.prazo-divida.cy",
+        "pt.financas.prazo-divida.lv",
+        "pt.financas.prazo-divida.lt",
+        "pt.financas.prazo-divida.mt",
+        "pt.financas.prazo-divida.nl",
+        "pt.financas.prazo-divida.at",
+        "pt.financas.prazo-divida.pl",
+        "pt.financas.prazo-divida.ro",
+        "pt.financas.prazo-divida.si",
+        "pt.financas.prazo-divida.sk",
+        "pt.financas.prazo-divida.fi",
+        "pt.financas.prazo-divida.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Prazo médio que falta até ao vencimento da dívida das administrações públicas, em anos.",
+  "como_ler": "Um prazo mais longo dá mais tempo antes de ser preciso pedir dinheiro emprestado outra vez, o que protege contra subidas dos juros.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_rmd/default/table?lang=pt",
+    "citacao": "Eurostat, Remaining maturity of general government gross debt (gov_10dd_rmd), average, years",
+    "codigo": {
+      "dataset": "gov_10dd_rmd",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "YR",
+        "sector": "S13",
+        "na_item": "GD",
+        "maturity": "TOTAL"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_rmd?lang=EN&geo=PT&unit=YR&sector=S13&na_item=GD&maturity=TOTAL&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-18T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:57:24Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 2.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 3.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 3.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 3.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 3.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 3.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 3.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 4.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 5.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 5.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 5.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 5.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 5.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 6.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 7.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 7.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 7.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 7.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 7.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 7.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 6.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 6.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 6.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "42e27bf89b49909e"
+}

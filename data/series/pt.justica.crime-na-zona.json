@@ -1,0 +1,258 @@
+{
+  "id": "pt.justica.crime-na-zona",
+  "slug": "crime-na-zona-de-residencia",
+  "nome": "Crime ou vandalismo na zona de residência",
+  "pergunta": "Quantos sentem crime ou vandalismo onde vivem?",
+  "tema": "justica-e-seguranca",
+  "comparacoes": [
+    "pt.justica.crime-na-zona.eu27_2020",
+    "pt.justica.crime-na-zona.be",
+    "pt.justica.crime-na-zona.bg",
+    "pt.justica.crime-na-zona.cz",
+    "pt.justica.crime-na-zona.dk",
+    "pt.justica.crime-na-zona.de",
+    "pt.justica.crime-na-zona.ee",
+    "pt.justica.crime-na-zona.ie",
+    "pt.justica.crime-na-zona.el",
+    "pt.justica.crime-na-zona.es",
+    "pt.justica.crime-na-zona.fr",
+    "pt.justica.crime-na-zona.hr",
+    "pt.justica.crime-na-zona.it",
+    "pt.justica.crime-na-zona.cy",
+    "pt.justica.crime-na-zona.lv",
+    "pt.justica.crime-na-zona.lt",
+    "pt.justica.crime-na-zona.lu",
+    "pt.justica.crime-na-zona.hu",
+    "pt.justica.crime-na-zona.mt",
+    "pt.justica.crime-na-zona.nl",
+    "pt.justica.crime-na-zona.at",
+    "pt.justica.crime-na-zona.pl",
+    "pt.justica.crime-na-zona.ro",
+    "pt.justica.crime-na-zona.si",
+    "pt.justica.crime-na-zona.sk",
+    "pt.justica.crime-na-zona.fi",
+    "pt.justica.crime-na-zona.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.justica.crime-na-zona.eu27_2020",
+        "pt.justica.crime-na-zona.be",
+        "pt.justica.crime-na-zona.bg",
+        "pt.justica.crime-na-zona.cz",
+        "pt.justica.crime-na-zona.dk",
+        "pt.justica.crime-na-zona.de",
+        "pt.justica.crime-na-zona.ee",
+        "pt.justica.crime-na-zona.ie",
+        "pt.justica.crime-na-zona.el",
+        "pt.justica.crime-na-zona.es",
+        "pt.justica.crime-na-zona.fr",
+        "pt.justica.crime-na-zona.hr",
+        "pt.justica.crime-na-zona.it",
+        "pt.justica.crime-na-zona.cy",
+        "pt.justica.crime-na-zona.lv",
+        "pt.justica.crime-na-zona.lt",
+        "pt.justica.crime-na-zona.lu",
+        "pt.justica.crime-na-zona.hu",
+        "pt.justica.crime-na-zona.mt",
+        "pt.justica.crime-na-zona.nl",
+        "pt.justica.crime-na-zona.at",
+        "pt.justica.crime-na-zona.pl",
+        "pt.justica.crime-na-zona.ro",
+        "pt.justica.crime-na-zona.si",
+        "pt.justica.crime-na-zona.sk",
+        "pt.justica.crime-na-zona.fi",
+        "pt.justica.crime-na-zona.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Parte da população que diz haver crime, violência ou vandalismo na zona onde mora.",
+  "como_ler": "É a perceção de quem vive na zona, recolhida num inquérito às famílias, e não um registo da polícia. Desde 2020, a pergunta só é feita de três em três anos.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mddw03/default/table?lang=pt",
+    "citacao": "Eurostat, Crime, violence or vandalism in the area (ilc_mddw03), total population",
+    "codigo": {
+      "dataset": "ilc_mddw03",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC",
+        "hhcomp": "TOTAL",
+        "rskpovth": "TOTAL"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mddw03?lang=EN&geo=PT&unit=PC&hhcomp=TOTAL&rskpovth=TOTAL&sinceTimePeriod=2023"
+  },
+  "datas": {
+    "ultimo_periodo": "2023",
+    "publicado_pela_fonte": "2026-08-13T11:00:00+0200",
+    "recolhido_em": "2026-11-21T16:12:45Z",
+    "ultima_verificacao": "2026-12-07T20:17:26Z",
+    "ultima_tentativa": "2026-12-07T20:17:26Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 13.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 13.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 11.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 12.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 11.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 14.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 11.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 10.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 10.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 13.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 11.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 10.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 7.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 6.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b2ad8f792bd9637d"
+}

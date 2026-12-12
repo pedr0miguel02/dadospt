@@ -1,0 +1,301 @@
+{
+  "id": "pt.populacao.esperanca-vida-mulheres.mt",
+  "slug": null,
+  "nome": "Esperança de vida à nascença (mulheres) (Malta)",
+  "pergunta": null,
+  "tema": "populacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Malta",
+  "rotulo_categoria": null,
+  "explicacao": "Número médio de anos que um recém-nascido do sexo feminino viveria se, ao longo da vida, estivesse sujeito às probabilidades de morte por idade observadas no ano de referência.",
+  "como_ler": "As mulheres vivem em média mais anos do que os homens em todos os países da UE; a diferença tem vindo a diminuir.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Mulheres",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=pt",
+    "citacao": "Eurostat, Life expectancy by age and sex, less than 1 year, females (demo_mlexpec) (Malta)",
+    "codigo": {
+      "dataset": "demo_mlexpec",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sex": "F",
+        "age": "Y_LT1",
+        "unit": "YR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?lang=EN&geo=MT&sex=F&age=Y_LT1&unit=YR&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-11-24T02:31:13Z",
+    "ultima_verificacao": "2026-12-11T06:17:35Z",
+    "ultima_tentativa": "2026-12-11T06:17:35Z",
+    "proxima_publicacao_esperada": "2027-03-11"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1977",
+      "valor": 73.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1978",
+      "valor": 72.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1979",
+      "valor": 73.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 72.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1981",
+      "valor": 73.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 79.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 79.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 80.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 80.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 79.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 80.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 81.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2002",
+      "valor": 81.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 80.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 81.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 81.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 82.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 82.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 82.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 82.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 83.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 83.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 83.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 84.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 83.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2015",
+      "valor": 83.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 83.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 84.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 84.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 83.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 84.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 83.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 84.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 84.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 84.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-24T02:31:13Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "a710668464281dbc"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "pt.saude.pagamentos-diretos.cy",
+  "slug": null,
+  "nome": "Pagamentos diretos das famílias (Chipre)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Chipre",
+  "rotulo_categoria": null,
+  "explicacao": "Parte da despesa corrente em saúde paga diretamente pelas famílias, sem intervenção do Estado ou de seguros: consultas e exames privados, medicamentos e taxas.",
+  "como_ler": "Um valor de 28 % significa que, de cada 100 € gastos em saúde no país, 28 € saem diretamente do orçamento das famílias. Os prémios de seguros de saúde não entram neste valor.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da despesa em saúde",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table?lang=pt",
+    "citacao": "Eurostat, Health care expenditure by financing scheme (hlth_sha11_hf), household out-of-pocket payment, percentual share of total current health expenditure (Chipre)",
+    "codigo": {
+      "dataset": "hlth_sha11_hf",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_CHE",
+        "icha11_hf": "HF3"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&geo=CY&unit=PC_CHE&icha11_hf=HF3&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-04T23:00:00+0100",
+    "recolhido_em": "2026-11-04T14:41:24Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2026-09-27"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2026-09-27; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2010",
+      "valor": 43.11,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-04T14:41:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 41.37,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-04T14:41:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 42.37,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-04T14:41:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 42.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-04T14:41:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 45.11,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-04T14:41:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 43.62,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-04T14:41:24Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2016",
+      "valor": 44.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 44.76,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 44.36,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 33.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 21.37,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 16.23,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 16.87,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 17.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 16.95,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "97f6cf11a120fb70"
+}

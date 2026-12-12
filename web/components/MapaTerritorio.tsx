@@ -1,0 +1,260 @@
+"use client";
+
+/**
+ * Mapa do território (distritos, concelhos ou regiões NUTS) numa escala de azuis, com o período
+ * à escolha. Ao passar o rato, tocar ou chegar com o teclado a uma área, o quadro ao lado mostra o
+ * nome, o valor e a posição; sem área escolhida, mostra o valor do país (ou do continente).
+ * Usado pelas secções «Por distrito» (PorDistrito) e «Por concelho» / «Por região» (PorTerritorio).
+ */
+import { useState } from "react";
+
+import { classesMapa } from "@/lib/escalaMapa";
+import { numero } from "@/lib/formato";
+import { desenharMapaTerritorio } from "@/lib/imagemRanking";
+import type { Geometria, Nivel } from "@/lib/mapaTerritorio";
+import { emPeriodo, periodoCurto, periodoNoAno } from "@/lib/periodos";
+import { semJuntor, semQuebraNoHifen } from "@/lib/texto";
+import type { Frequencia } from "@/lib/tipos";
+
+import { Partilhar } from "./Partilhar";
+import { SeletorPeriodo } from "./SeletorPeriodo";
+
+export interface DadosTerritorio {
+  periodos: string[];
+  frequencia: Frequencia;
+  unidade: string;
+  casas: number;
+  continente: boolean;
+  /** periodo → código da área → valor */
+  valores: Record<string, Record<string, number>>;
+  total: Record<string, number>;
+  fonte: string;
+  url: string;
+}
+
+export interface TextosTerritorio {
+  /** «por distrito», «por concelho», «por sub-região (NUTS III)» */
+  porNivel: string;
+  /** Para o nome do ficheiro da imagem: «distritos», «concelhos», «nuts3» */
+  ficheiro: string;
+  /** «todos os distritos e regiões», «todos os concelhos» */
+  todos: string;
+  /** Primeira frase do subtítulo da imagem (ex.: «Os 308 concelhos do país.») */
+  descricao: string;
+  /** Texto por baixo do valor do país (ex.: «Total em 2025»). */
+  rotuloTotal: (periodo: string) => string;
+  /** Nota antes da fonte, por baixo do mapa. */
+  nota?: string;
+  /** Fonte na imagem partilhada. */
+  fonteImagem: string;
+}
+
+const LIMITE_LISTA_IMAGEM = 30;
+
+export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo, onPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
+  dados: DadosTerritorio;
+  nome: string;
+  nivel: Nivel;
+  geometria: Geometria | null;
+  textos: TextosTerritorio;
+  /** Período e área escolhidos de fora (ex.: o simulador do IMI), em vez de só dentro do mapa. */
+  periodo?: string;
+  onPeriodo?: (p: string) => void;
+  escolhido?: string | null;
+  onEscolher?: (codigo: string | null) => void;
+  /** Classes de cor próprias, em vez das calculadas a partir dos quintis. */
+  escala?: (linhas: { codigo: string; valor: number }[]) => ReturnType<typeof classesMapa>;
+  /** Conteúdo extra no quadro, por baixo do valor da área mostrada. */
+  quadroExtra?: (codigo: string) => React.ReactNode;
+  /** Escrita própria dos números (ex.: só as casas decimais que cada valor tem). */
+  formatarValor?: (v: number) => string;
+}) {
+  const { unidade, casas, continente } = dados;
+  const freq = dados.frequencia;
+  const [anoDentro, setAnoDentro] = useState(dados.periodos[dados.periodos.length - 1]);
+  const ano = periodo ?? anoDentro;
+  const setAno = onPeriodo ?? setAnoDentro;
+  const [ativo, setAtivo] = useState<string | null>(null);
+  const [escolhidoDentro, setEscolhidoDentro] = useState<string | null>(null);
+  const escolhido = escolhidoFora !== undefined ? escolhidoFora : escolhidoDentro;
+
+  const nomes = new Map((geometria?.formas ?? []).map((f) => [f.codigo, semQuebraNoHifen(f.nome)]));
+  const doAno = dados.valores[ano] ?? {};
+  const linhas = Object.entries(doAno)
+    .filter(([codigo]) => !geometria || nomes.has(codigo))
+    .map(([codigo, valor]) => ({ codigo, nome: nomes.get(codigo) ?? codigo, valor }))
+    .sort((a, b) => b.valor - a.valor);
+  const { porCodigo, classes } = (escala ?? classesMapa)(linhas);
+  // Os números aparecem por extenso, com todos os algarismos
+  const num = (v: number) => (formatarValor ? formatarValor(v) : numero(v, casas));
+  const valorComUnidade = (v: number) => `${num(v)} ${unidade}`;
+  const coluna = (() => {
+    const u = unidade.replace(/^euros\b/, "€");
+    return u.charAt(0).toUpperCase() + u.slice(1);
+  })();
+  const titulo = `${semJuntor(nome)} ${textos.porNivel}, ${emPeriodo(ano, freq)}`;
+  const total = dados.total[ano];
+  const lugar = continente ? "Continente" : "Portugal";
+  const totalTexto = total !== undefined ? `${lugar}: ${valorComUnidade(total)}` : "";
+  const fino = nivel === "concelho";
+
+  const mostrar = ativo ?? escolhido;
+  const linhaMostrada = mostrar ? linhas.find((l) => l.codigo === mostrar) : undefined;
+  const posicao = linhaMostrada ? linhas.indexOf(linhaMostrada) + 1 : 0;
+  const formaMostrada = mostrar && geometria ? geometria.formas.find((f) => f.codigo === mostrar) : undefined;
+  const nomeMostrado = (mostrar ? nomes.get(mostrar) : undefined) ?? linhaMostrada?.nome;
+
+  const imagem = () => desenharMapaTerritorio({
+    titulo,
+    subtitulo: `${textos.descricao}${totalTexto ? ` ${totalTexto}.` : ""}`,
+    linhas: linhas.map((l) => ({ ...l, nome: semJuntor(l.nome) })),
+    unidade,
+    casas,
+    colunaValor: coluna,
+    geometria: geometria!,
+    fino,
+    extremos: linhas.length > LIMITE_LISTA_IMAGEM,
+    fonte: textos.fonteImagem,
+    endereco: window.location.host,
+    escala,
+    formatar: formatarValor,
+  });
+
+  const alternar = (codigo: string) => {
+    const novo = escolhido === codigo ? null : codigo;
+    if (onEscolher) onEscolher(novo);
+    else setEscolhidoDentro(novo);
+  };
+  const nomeFicheiro = () =>
+    `lusometro-${semJuntor(nome).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-")}-${textos.ficheiro}-${periodoCurto(ano, freq).replace(/[/ ]/g, "-")}.png`;
+
+  return (
+    <div className="por-distrito">
+      <div className="por-distrito-controlos">
+        {dados.periodos.length > 1 && (
+          <SeletorPeriodo
+            legenda={freq === "letivo" ? "Ano letivo" : freq === "anual" ? "Ano" : "Período"}
+            opcoes={dados.periodos.map((p) => {
+              const curto = periodoNoAno(p, freq);
+              return { valor: p, rotulo: periodoCurto(p, freq), ...(curto ? { grupo: p.slice(0, 4), curto } : {}) };
+            })}
+            valor={ano}
+            onMudar={setAno}
+          />
+        )}
+        {geometria && <Partilhar ligacao={null} imagem={imagem} nomeFicheiro={nomeFicheiro} titulo={titulo} />}
+      </div>
+
+      <div className={`por-distrito-corpo${continente ? " so-continente" : ""}`}>
+        <div className="por-distrito-quadro" aria-live="polite">
+          {linhaMostrada ? (
+            <>
+              <p className="por-distrito-quadro-nome">{nomeMostrado}</p>
+              <p className="por-distrito-quadro-valor">
+                <span className="numero">{num(linhaMostrada.valor)}</span> <span className="unidade">{unidade}</span>
+              </p>
+              {!quadroExtra && (
+                <p className="por-distrito-quadro-pos">
+                  {posicao === 1 ? `Valor mais alto dos ${linhas.length}` : posicao === linhas.length ? `Valor mais baixo dos ${linhas.length}` : `${posicao}.º valor mais alto dos ${linhas.length}`}
+                </p>
+              )}
+              {quadroExtra?.(linhaMostrada.codigo)}
+            </>
+          ) : mostrar && nomeMostrado ? (
+            <>
+              <p className="por-distrito-quadro-nome">{nomeMostrado}</p>
+              <p className="por-distrito-quadro-pos">Sem valor publicado {emPeriodo(ano, freq)}.</p>
+              {mostrar && quadroExtra?.(mostrar)}
+            </>
+          ) : total !== undefined ? (
+            <>
+              <p className="por-distrito-quadro-nome">{lugar}</p>
+              <p className="por-distrito-quadro-valor">
+                <span className="numero">{num(total)}</span> <span className="unidade">{unidade}</span>
+              </p>
+              <p className="por-distrito-quadro-pos">{textos.rotuloTotal(ano)}</p>
+            </>
+          ) : (
+            <p className="por-distrito-quadro-pos">Escolha uma área no mapa para ver o valor.</p>
+          )}
+        </div>
+
+        <figure className={`mapa-distritos${fino ? " mapa-fino" : ""}`}>
+          {geometria ? (
+            <svg viewBox={geometria.vista.join(" ")} role="group" aria-label={`Mapa: ${titulo}`}>
+              {geometria.caixas.map((r) => (
+                <g key={`caixa-${r.codigo}`} aria-hidden="true">
+                  <rect className="mapa-caixa" x={r.caixa[0]} y={r.caixa[1]} width={r.caixa[2]} height={r.caixa[3]} rx={6} />
+                  <text className="mapa-caixa-nome" x={r.rotulo[0]} y={r.rotulo[1]}>{r.nomeCurto}</text>
+                </g>
+              ))}
+              <g className="mapa-contorno" aria-hidden="true">
+                {geometria.formas.map((f) => <path key={f.codigo} d={f.d} />)}
+              </g>
+              <g>
+                {geometria.formas.map((f) => {
+                  const valor = doAno[f.codigo];
+                  const classe = porCodigo.get(f.codigo);
+                  return (
+                    <path
+                      key={f.codigo}
+                      d={f.d}
+                      fillRule="evenodd"
+                      className={`mapa-distrito${classe === undefined ? " sem-valor" : ` mapa-${classe + 1}`}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={escolhido === f.codigo}
+                      aria-label={valor !== undefined ? `${f.nome}: ${valorComUnidade(valor)}` : `${f.nome}: sem valor`}
+                      onPointerEnter={(e) => { if (e.pointerType === "mouse") setAtivo(f.codigo); }}
+                      onPointerLeave={(e) => { if (e.pointerType === "mouse") setAtivo(null); }}
+                      onFocus={() => setAtivo(f.codigo)}
+                      onBlur={() => setAtivo(null)}
+                      onClick={() => alternar(f.codigo)}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(f.codigo); } }}
+                    />
+                  );
+                })}
+              </g>
+              {formaMostrada && <path className="mapa-realce" d={formaMostrada.d} aria-hidden="true" />}
+            </svg>
+          ) : (
+            <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: continente ? "274 / 536" : "442 / 536" }} />
+          )}
+        </figure>
+
+        <div className="por-distrito-painel">
+          <div className="mapa-legenda">
+            <p className="mapa-legenda-titulo">{coluna}</p>
+            <ul>
+              {[...classes].reverse().map((cl) => (
+                <li key={cl.indice}>
+                  <span className={`mapa-legenda-cor mapa-${cl.indice + 1}`} aria-hidden="true" />
+                  {cl.rotulo}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <details className="por-distrito-valores">
+        <summary>Valores de {textos.todos}</summary>
+        <ol data-poucos={linhas.length <= 30 || undefined}>
+          {linhas.map((l, k) => (
+            <li key={l.codigo} data-escolhido={l.codigo === mostrar || undefined}>
+              <span className="por-distrito-valores-pos">{k + 1}</span>
+              <span className={`mapa-legenda-cor pequena mapa-${(porCodigo.get(l.codigo) ?? 0) + 1}`} aria-hidden="true" />
+              <span className="por-distrito-valores-nome">{l.nome}</span>
+              <span className="por-distrito-valores-valor">{num(l.valor)}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
+
+      <p className="ranking-nota">
+        {textos.nota ? `${textos.nota} ` : ""}
+        Fonte: <a href={dados.url}>{dados.fonte}</a>.
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,262 @@
+"""Cópia guardada de cada indicador do catálogo do INE, para o site abrir logo.
+
+O site mostra cerca de 6 700 indicadores do INE sem página própria (ver web/lib/ine.ts). Pedir
+tudo ao INE quando alguém abre a página deixa o leitor à espera (o INE às vezes demora dezenas de
+segundos, ou não responde). Por isso, aqui guarda-se, de cada indicador, a escolha que a página
+mostra ao abrir: os metadados com todos os períodos e só a categoria por omissão de cada outra
+dimensão (Portugal no território, o total nas outras), e os valores dessa escolha em todos os
+períodos. O site mostra esta cópia de imediato e confirma no INE em segundo plano.
+
+Grava data/ine/<código>.json, com as respostas do INE quase como vêm (só sem os campos que o site
+não usa), para o site as ler com o mesmo código com que lê as respostas pedidas na hora:
+
+    {"codigo": "0008074", "lido": "2026-12-10T22:00:00Z", "atualizado_catalogo": "2026-11-30",
+     "meta": {...pindicaMeta.jsp...}, "valores": [{"Dados": {...}}, ...]}
+
+Um indicador que o INE recusa fica com {"codigo", "lido", "erro"}, para não se repetir a cada hora.
+
+Quais se pedem, por esta ordem, até ao fim do tempo dado: os que ainda não têm cópia; os que o
+INE atualizou depois da cópia (pela data do catálogo); os de cópia mais antiga, se passar de
+DIAS_ATE_RENOVAR. Os que deixaram de ser atualizados ou são projeções saem (as mesmas regras que
+continuaAtualizado em web/lib/ine.ts).
+
+    python -m pipeline resumos-ine --minutos 45
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .adapters import RespostaInesperada
+from .adapters.ine import URL, URL_META, _AvariaINE, _indicador, _periodos
+from .rede import Cliente, FonteIndisponivel, PedidoInvalido
+
+PASTA = Path("data") / "ine"
+PERIODOS_POR_PEDIDO = 150
+# Os indicadores que o INE atualiza renovam-se no dia seguinte (data do catálogo); os outros, por segurança, ao
+# fim de 30 dias (com 7 dias, os cerca de 6 700 indicadores não cabiam nos 40 minutos diários).
+DIAS_ATE_RENOVAR = 30
+DIAS_ATE_REPETIR_ERRO = 7
+TRABALHADORES = 3
+
+# Meses, depois do fim do último período, até um indicador contar como deixado de atualizar
+# (igual a MESES_SEM_ATUALIZAR em web/lib/ine.ts).
+MESES_SEM_ATUALIZAR = {
+    "Mensal": 12, "Mensal acumulado": 12, "Semanal": 12, "Trimestral": 15, "Semestral": 18, "Anual": 36,
+    "Bienal": 48, "Trienal": 60, "Quadrienal": 72, "Quinquenal": 84, "Sexenal": 96, "Decenal": 144,
+    "Não periódica": 72,
+}
+
+CAMPOS_META = ("IndicadorCod", "IndicadorNome", "Periodic", "UnidadeMedida", "Potencia10", "PrecisaoDecimal", "Nota",
+               "DataUltimaAtualizacao", "DataUltimoAtualizacao")
+CAMPOS_CATEGORIA = ("dim_num", "categ_cod", "categ_dsg", "categ_ord", "categ_nivel")
+CAMPOS_VALOR = ("geocod", "valor", "ind_string", "sinal_conv", "sinal_conv_desc")
+RE_DIM = re.compile(r"^dim_\d+$")
+
+
+# --- Que indicadores ---------------------------------------------------------------------------
+
+def fim_do_periodo(codigo: str) -> tuple[int, int] | None:
+    """Ano e mês em que acaba o último período ("S5A20263" → (2026, 9))."""
+    if m := re.fullmatch(r"S3A(\d{4})(\d{2})", codigo) or re.fullmatch(r"S18A(\d{4})(\d{2})", codigo):
+        return int(m[1]), int(m[2])
+    if m := re.fullmatch(r"S5A(\d{4})([1-4])", codigo):
+        return int(m[1]), int(m[2]) * 3
+    if m := re.fullmatch(r"S6A(\d{4})([12])", codigo):
+        return int(m[1]), int(m[2]) * 6
+    if m := re.fullmatch(r"S13A(\d{4})(\d{2})(\d{2})", codigo):
+        return int(m[1]), int(m[2])
+    if m := re.match(r"1A(\d{4})(\d{2})", codigo):
+        return int(m[1]), min(12, -(-int(m[2]) * 100 // 435))
+    anos = [int(a) for a in re.findall(r"(?:19|20)\d{2}", codigo)]
+    return (max(anos), 12) if anos else None
+
+
+def no_site(catalogo: dict, i: list, hoje: datetime) -> bool:
+    """O indicador continua a ser atualizado e não é uma projeção (os que o site mostra)."""
+    if re.search(r"proje[cç][õo]es", i[1], re.I):
+        return False
+    f = fim_do_periodo(i[5])
+    if not f:
+        return False
+    meses = hoje.year * 12 + hoje.month - (f[0] * 12 + f[1])
+    return meses <= MESES_SEM_ATUALIZAR.get(catalogo["periodicidades"][i[3]], 36)
+
+
+def _ler(caminho: Path) -> dict | None:
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def tarefas(catalogo: dict, pasta: Path, hoje: datetime, prioridade: frozenset[str] = frozenset(),
+            so_estes: frozenset[str] | None = None) -> tuple[list[str], list[Path]]:
+    """Códigos a pedir, por ordem de prioridade, e ficheiros de indicadores que já não estão no site.
+
+    `so_estes`: os códigos que o site mostra (ver codigos_do_site); os outros não se copiam e as cópias
+    que existam saem. Entre os que ainda não têm cópia e os que o INE atualizou, vêm primeiro os das
+    listas do site (`prioridade`)."""
+    vivos = {i[0]: i for i in catalogo["indicadores"] if no_site(catalogo, i, hoje) and (so_estes is None or i[0] in so_estes)}
+    sem_copia, atualizados, antigos = [], [], []
+    for codigo, i in vivos.items():
+        g = _ler(pasta / f"{codigo}.json")
+        if not g:
+            sem_copia.append(codigo)
+            continue
+        lido = datetime.fromisoformat(str(g.get("lido", "1970-01-01T00:00:00+00:00")).replace("Z", "+00:00"))
+        if g.get("erro"):
+            if hoje - lido > timedelta(days=DIAS_ATE_REPETIR_ERRO):
+                antigos.append((lido, codigo))
+        elif str(i[6]) > str(g.get("atualizado_catalogo", "")):
+            atualizados.append(codigo)
+        elif hoje - lido > timedelta(days=DIAS_ATE_RENOVAR):
+            antigos.append((lido, codigo))
+    retirar = [f for f in pasta.glob("*.json") if f.stem not in vivos] if pasta.exists() else []
+    primeiro = lambda lista: [c for c in lista if c in prioridade] + [c for c in lista if c not in prioridade]
+    return primeiro(sem_copia) + primeiro(atualizados) + [c for _, c in sorted(antigos)], retirar
+
+
+# --- O pedido de cada indicador ----------------------------------------------------------------
+
+def categoria_por_omissao(num: int, categorias: list[dict]) -> str:
+    """Portugal no território, o total nas outras; senão a primeira do nível mais largo (igual a
+    categoriaPorOmissao em web/lib/ine.ts)."""
+    cods = {str(c.get("categ_cod", "")).strip() for c in categorias}
+    if num == 2 and "PT" in cods:
+        return "PT"
+    if "T" in cods:
+        return "T"
+    def nivel(c: dict) -> int:
+        try:
+            return int(c.get("categ_nivel") or 1)
+        except ValueError:
+            return 1
+    def ordem(c: dict) -> tuple[int, str]:
+        try:
+            return int(c.get("categ_ord") or 0), str(c.get("categ_cod", ""))
+        except ValueError:
+            return 0, str(c.get("categ_cod", ""))
+    minimo = min(nivel(c) for c in categorias)
+    return str(sorted((c for c in categorias if nivel(c) == minimo), key=ordem)[0].get("categ_cod", "")).strip()
+
+
+def _categorias(meta: dict) -> dict[int, list[dict]]:
+    por_dim: dict[int, dict[str, dict]] = {}
+    for grupo in (meta.get("Dimensoes") or {}).get("Categoria_Dim") or []:
+        for lista in (grupo or {}).values():
+            for c in lista or []:
+                try:
+                    num = int(c.get("dim_num"))
+                except (TypeError, ValueError):
+                    continue
+                cod = str(c.get("categ_cod") or "").strip()
+                if cod:
+                    por_dim.setdefault(num, {}).setdefault(cod, {k: c[k] for k in CAMPOS_CATEGORIA if k in c})
+    return {n: list(d.values()) for n, d in por_dim.items()}
+
+
+def resumo(cliente: Cliente, codigo: str, atualizado_catalogo: str, agora: datetime) -> dict:
+    """Metadados e valores da escolha por omissão, em todos os períodos."""
+    meta = _indicador(cliente.obter(URL_META, params={"varcd": codigo, "lang": "PT"}))
+    categorias = _categorias(meta)
+    if not categorias.get(1):
+        raise PedidoInvalido("metadados sem a lista de períodos")
+    escolhas = {n: categoria_por_omissao(n, cats) for n, cats in categorias.items() if n >= 2 and cats}
+    # Metadados como o INE os escreve, com todos os períodos e só a categoria escolhida nas outras
+    guardar_meta = {k: meta[k] for k in CAMPOS_META if k in meta}
+    guardar_meta["Dimensoes"] = {
+        "Descricao_Dim": (meta.get("Dimensoes") or {}).get("Descricao_Dim") or [],
+        "Categoria_Dim": [{f"Dim_Num{n}": [c for c in cats if n == 1 or str(c.get("categ_cod", "")).strip() == escolhas.get(n)]}
+                          for n, cats in sorted(categorias.items())],
+    }
+    periodos = _periodos(meta)
+    valores = []
+    for i in range(0, len(periodos), PERIODOS_POR_PEDIDO):
+        params = {"op": "2", "varcd": codigo, "lang": "PT", "Dim1": ",".join(periodos[i:i + PERIODOS_POR_PEDIDO])}
+        params.update({f"Dim{n}": cod for n, cod in escolhas.items()})
+        dados = _indicador(cliente.obter(URL, params=params)).get("Dados")
+        if not isinstance(dados, dict):
+            raise PedidoInvalido("resposta sem 'Dados'")
+        valores.append({"Dados": {rotulo: [{k: v for k, v in reg.items() if k in CAMPOS_VALOR or RE_DIM.match(k)} for reg in regs or []]
+                                  for rotulo, regs in dados.items()}})
+    return {"codigo": codigo, "lido": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "atualizado_catalogo": atualizado_catalogo,
+            "meta": guardar_meta, "valores": valores}
+
+
+def _gravar(caminho: Path, dados: dict) -> None:
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=caminho.parent, suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, caminho)
+
+
+URL_CODIGOS = "https://www.lusometro.pt/dados/ine-codigos.json"
+
+
+def codigos_do_site(cliente_fabrica=Cliente) -> tuple[frozenset[str], frozenset[str] | None]:
+    """Os códigos do INE que o site publicado mostra (web/app/dados/ine-codigos.json): os das listas
+    e todos. Sem resposta do site, não se restringe nada (copia-se tudo, como antes)."""
+    try:
+        with cliente_fabrica() as cliente:
+            dados = json.loads(cliente.obter(URL_CODIGOS).texto)
+        lista, todos = frozenset(dados["lista"]), frozenset(dados["todos"])
+        if len(todos) < 100:
+            raise ValueError("lista de códigos curta demais")
+        return lista, todos
+    except Exception:  # noqa: BLE001 — o site em baixo não deve parar as cópias
+        return frozenset(), None
+
+
+def atualizar(raiz: Path, minutos: float, trabalhadores: int = TRABALHADORES, cliente_fabrica=Cliente) -> dict:
+    """Pede ao INE as cópias em falta ou antigas até acabar o tempo; devolve as contas."""
+    catalogo = json.loads((raiz / "catalogo" / "ine-indicadores.json").read_text(encoding="utf-8"))
+    pasta = raiz / PASTA
+    agora = datetime.now(timezone.utc)
+    prioridade, so_estes = codigos_do_site(cliente_fabrica)
+    fila, retirar = tarefas(catalogo, pasta, agora, prioridade, so_estes)
+    for f in retirar:
+        f.unlink()
+    datas = {i[0]: str(i[6]) for i in catalogo["indicadores"]}
+    fim = time.monotonic() + minutos * 60
+    contas = {"pedidos": len(fila), "gravados": 0, "recusados": 0, "sem_resposta": 0, "retirados": len(retirar)}
+    trinco = threading.Lock()
+    proximo = iter(fila)
+
+    def trabalhar() -> None:
+        with cliente_fabrica() as cliente:
+            while time.monotonic() < fim:
+                with trinco:
+                    codigo = next(proximo, None)
+                if codigo is None:
+                    return
+                momento = datetime.now(timezone.utc)
+                try:
+                    dados = resumo(cliente, codigo, datas.get(codigo, ""), momento)
+                    chave = "gravados"
+                except PedidoInvalido as e:
+                    dados = {"codigo": codigo, "lido": momento.strftime("%Y-%m-%dT%H:%M:%SZ"), "erro": str(e)[:300]}
+                    chave = "recusados"
+                except (FonteIndisponivel, _AvariaINE, RespostaInesperada):
+                    with trinco:
+                        contas["sem_resposta"] += 1
+                    continue
+                _gravar(pasta / f"{codigo}.json", dados)
+                with trinco:
+                    contas[chave] += 1
+
+    with ThreadPoolExecutor(trabalhadores) as ex:
+        for f in [ex.submit(trabalhar) for _ in range(trabalhadores)]:
+            f.result()
+    contas["com_copia"] = sum(1 for f in pasta.glob("*.json") if not (_ler(f) or {}).get("erro")) if pasta.exists() else 0
+    return contas

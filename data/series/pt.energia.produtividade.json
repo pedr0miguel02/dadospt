@@ -1,0 +1,497 @@
+{
+  "id": "pt.energia.produtividade",
+  "slug": "produtividade-energetica",
+  "nome": "Produtividade energética",
+  "pergunta": "Quanta riqueza se cria com cada unidade de energia?",
+  "tema": "energia-e-ambiente",
+  "comparacoes": [
+    "pt.energia.produtividade.eu27_2020",
+    "pt.energia.produtividade.be",
+    "pt.energia.produtividade.bg",
+    "pt.energia.produtividade.cz",
+    "pt.energia.produtividade.dk",
+    "pt.energia.produtividade.de",
+    "pt.energia.produtividade.ee",
+    "pt.energia.produtividade.ie",
+    "pt.energia.produtividade.el",
+    "pt.energia.produtividade.es",
+    "pt.energia.produtividade.fr",
+    "pt.energia.produtividade.hr",
+    "pt.energia.produtividade.it",
+    "pt.energia.produtividade.cy",
+    "pt.energia.produtividade.lv",
+    "pt.energia.produtividade.lt",
+    "pt.energia.produtividade.lu",
+    "pt.energia.produtividade.hu",
+    "pt.energia.produtividade.mt",
+    "pt.energia.produtividade.nl",
+    "pt.energia.produtividade.at",
+    "pt.energia.produtividade.pl",
+    "pt.energia.produtividade.ro",
+    "pt.energia.produtividade.si",
+    "pt.energia.produtividade.sk",
+    "pt.energia.produtividade.fi",
+    "pt.energia.produtividade.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.energia.produtividade.eu27_2020",
+        "pt.energia.produtividade.be",
+        "pt.energia.produtividade.bg",
+        "pt.energia.produtividade.cz",
+        "pt.energia.produtividade.dk",
+        "pt.energia.produtividade.de",
+        "pt.energia.produtividade.ee",
+        "pt.energia.produtividade.ie",
+        "pt.energia.produtividade.el",
+        "pt.energia.produtividade.es",
+        "pt.energia.produtividade.fr",
+        "pt.energia.produtividade.hr",
+        "pt.energia.produtividade.it",
+        "pt.energia.produtividade.cy",
+        "pt.energia.produtividade.lv",
+        "pt.energia.produtividade.lt",
+        "pt.energia.produtividade.lu",
+        "pt.energia.produtividade.hu",
+        "pt.energia.produtividade.mt",
+        "pt.energia.produtividade.nl",
+        "pt.energia.produtividade.at",
+        "pt.energia.produtividade.pl",
+        "pt.energia.produtividade.ro",
+        "pt.energia.produtividade.si",
+        "pt.energia.produtividade.sk",
+        "pt.energia.produtividade.fi",
+        "pt.energia.produtividade.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "PIB (a preços constantes) por cada quilograma equivalente de petróleo de energia disponível no país. Quando sobe, a economia produz mais com a mesma energia.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "€ por kg equivalente de petróleo",
+  "casas": 3,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ep/default/table?lang=pt",
+    "citacao": "Eurostat, Energy productivity (nrg_ind_ep), euro per kilogram of oil equivalent (chain-linked volumes)",
+    "codigo": {
+      "dataset": "nrg_ind_ep",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "EUR_KGOE"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ep?lang=EN&geo=PT&unit=EUR_KGOE&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-11T23:00:00+0100",
+    "recolhido_em": "2026-12-12T04:31:37Z",
+    "ultima_verificacao": "2026-12-12T04:31:37Z",
+    "ultima_tentativa": "2026-12-12T04:31:37Z",
+    "proxima_publicacao_esperada": "2028-02-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 6.45,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 6.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 6.68,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 6.52,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 6.25,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 6.42,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 6.55,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 6.34,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 6.43,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 6.32,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 6.23,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 6.63,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 6.82,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 6.99,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 6.89,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 7.24,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 7.27,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 7.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 7.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 7.25,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 7.09,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 7.22,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 7.13,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 7.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 7.71,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 7.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 8.35,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 8.52,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 9.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 9.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T04:31:37Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "1995",
+      "valor_anterior": 6.454,
+      "valor_novo": 6.45,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1996",
+      "valor_anterior": 6.733,
+      "valor_novo": 6.73,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1997",
+      "valor_anterior": 6.683,
+      "valor_novo": 6.68,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1998",
+      "valor_anterior": 6.517,
+      "valor_novo": 6.52,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "1999",
+      "valor_anterior": 6.253,
+      "valor_novo": 6.25,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2000",
+      "valor_anterior": 6.422,
+      "valor_novo": 6.42,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2001",
+      "valor_anterior": 6.551,
+      "valor_novo": 6.55,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2002",
+      "valor_anterior": 6.342,
+      "valor_novo": 6.34,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2003",
+      "valor_anterior": 6.426,
+      "valor_novo": 6.43,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2004",
+      "valor_anterior": 6.322,
+      "valor_novo": 6.32,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2005",
+      "valor_anterior": 6.233,
+      "valor_novo": 6.23,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2006",
+      "valor_anterior": 6.634,
+      "valor_novo": 6.63,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2007",
+      "valor_anterior": 6.815,
+      "valor_novo": 6.82,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2008",
+      "valor_anterior": 6.987,
+      "valor_novo": 6.99,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2009",
+      "valor_anterior": 6.891,
+      "valor_novo": 6.89,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2011",
+      "valor_anterior": 7.266,
+      "valor_novo": 7.27,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2012",
+      "valor_anterior": 7.386,
+      "valor_novo": 7.39,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2013",
+      "valor_anterior": 7.289,
+      "valor_novo": 7.29,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2014",
+      "valor_anterior": 7.255,
+      "valor_novo": 7.25,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2015",
+      "valor_anterior": 7.094,
+      "valor_novo": 7.09,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2017",
+      "valor_anterior": 7.126,
+      "valor_novo": 7.13,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2018",
+      "valor_anterior": 7.506,
+      "valor_novo": 7.51,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2019",
+      "valor_anterior": 7.708,
+      "valor_novo": 7.71,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2020",
+      "valor_anterior": 7.963,
+      "valor_novo": 7.96,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2021",
+      "valor_anterior": 8.362,
+      "valor_novo": 8.35,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2022",
+      "valor_anterior": 8.529,
+      "valor_novo": 8.52,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 9.35,
+      "valor_novo": 9.39,
+      "detetada_em": "2026-12-12T04:31:37Z"
+    }
+  ],
+  "assinatura_fonte": "f363c8c69f5b14ba"
+}
