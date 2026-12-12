@@ -142,3 +142,61 @@ export function dadosDecis(): DadosDecis | null {
   if (!anos.length) return null;
   return { anos: anos.sort((a, b) => a.ano - b.ano), atualizado: c.atualizado };
 }
+
+export interface DadosDiaFiscal {
+  /** IVA cobrado por cada 100 € de consumo final, no último ano com os dois valores. */
+  iva: { valor: number; ano: string; receita: number; consumo: number; urlReceita: string; urlConsumo: string } | null;
+  /** Taxa de poupança bruta das famílias (Eurostat). */
+  poupanca: { valor: number; ano: string; url: string } | null;
+  /** Parte dos impostos no preço de cada combustível (Weekly Oil Bulletin), na última semana. */
+  combustiveis: { gasolina: number; gasoleo: number; semana: string; precoGasolina: number; precoGasoleo: number } | null;
+  /** Carga fiscal do país (impostos e contribuições em % do PIB). */
+  cargaFiscal: { valor: number; ano: string } | null;
+}
+
+function ultimo(id: string) {
+  const s = lerSerie(id);
+  const o = [...(s?.observacoes ?? [])].reverse().find((x) => x.valor !== null);
+  return s && o ? { valor: o.valor as number, periodo: o.periodo, url: s.fonte.url ?? "" } : null;
+}
+
+/** Dados oficiais para os valores de partida do simulador «Até que dia trabalho para o Estado». */
+export function dadosDiaFiscal(): DadosDiaFiscal {
+  const receita = lerSerie("simulador.iva-receita");
+  const consumo = lerSerie("simulador.consumo-final");
+  let iva: DadosDiaFiscal["iva"] = null;
+  if (receita && consumo) {
+    const c = new Map(consumo.observacoes.filter((o) => o.valor !== null).map((o) => [o.periodo, o.valor as number]));
+    const r = [...receita.observacoes].reverse().find((o) => o.valor !== null && c.has(o.periodo));
+    if (r) {
+      const cons = c.get(r.periodo)!;
+      iva = { valor: Math.round(((r.valor as number) / cons) * 1000) / 10, ano: r.periodo, receita: r.valor as number, consumo: cons, urlReceita: receita.fonte.url ?? "", urlConsumo: consumo.fonte.url ?? "" };
+    }
+  }
+  const p = ultimo("simulador.taxa-poupanca");
+  const gC = ultimo("pt.energia.gasolina");
+  const gS = ultimo("pt.energia.gasolina-sem-impostos");
+  const dC = ultimo("pt.energia.gasoleo");
+  const dS = ultimo("pt.energia.gasoleo-sem-impostos");
+  const combustiveis = gC && gS && dC && dS && gC.periodo === gS.periodo && dC.periodo === dS.periodo
+    ? { gasolina: 1 - gS.valor / gC.valor, gasoleo: 1 - dS.valor / dC.valor, semana: gC.periodo, precoGasolina: gC.valor, precoGasoleo: dC.valor }
+    : null;
+  const cf = ultimo("pt.financas.carga-fiscal");
+  return {
+    iva,
+    poupanca: p ? { valor: Math.round(p.valor * 10) / 10, ano: p.periodo, url: p.url } : null,
+    combustiveis,
+    cargaFiscal: cf ? { valor: cf.valor, ano: cf.periodo } : null,
+  };
+}
+
+export interface ReferenciaTaxa { valor: number; periodo: string; url: string }
+
+/** Valores de partida do simulador de investimento: juros dos depósitos, das OT e a inflação. */
+export function dadosInvestimento(): { depositos: ReferenciaTaxa | null; ot: ReferenciaTaxa | null; inflacao: ReferenciaTaxa | null } {
+  const ref = (id: string): ReferenciaTaxa | null => {
+    const u = ultimo(id);
+    return u ? { valor: Math.round(u.valor * 100) / 100, periodo: mesPorExtenso(u.periodo), url: u.url } : null;
+  };
+  return { depositos: ref("pt.banca.taxa-depositos"), ot: ref("pt.financas.juro-ot-10a"), inflacao: ref("pt.precos.ipc.media12") };
+}

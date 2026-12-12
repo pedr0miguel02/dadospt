@@ -334,6 +334,25 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M9 11h6M9 14h6M9 17h3.5" />
     </>
   ),
+  // Investimento: a curva dos juros compostos a subir sobre colunas
+  investimento: (
+    <>
+      <path d="M3.5 20.5h17" />
+      <path d="M6 20.5v-3.5M10 20.5v-5M14 20.5v-7.5M18 20.5v-11" />
+      <path d="M4 13c4.5-.6 9.5-3.4 14.5-9" />
+      <path d="M14.8 4h3.8v3.8" />
+    </>
+  ),
+  // Dias para o Estado: o calendário com parte dos dias riscados e uma moeda
+  "dia-fiscal": (
+    <>
+      <rect x="3.5" y="5" width="13.5" height="13" rx="1.5" />
+      <path d="M3.5 9h13.5M7.2 3v3.5M13.3 3v3.5" />
+      <path d="M6.5 12l2 2M9.5 12l2 2M6.5 15l2 2" />
+      <circle cx="17.5" cy="17" r="3.5" />
+      <path d="M17.5 15.4v3.2" />
+    </>
+  ),
   iuc: (
     <>
       <path d="M3.5 15.5v-2.6c0-.7.4-1.3 1-1.6l2.3-1.1 2.2-3c.4-.5 1-.8 1.6-.8h3.9c.6 0 1.2.3 1.6.8l2.4 3 1.9.6c.8.3 1.3 1 1.3 1.8v2.9" />

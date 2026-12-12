@@ -7,6 +7,8 @@ const TODOS = [
   { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito" },
   { href: "/simuladores/inflacao", nome: "Poder de compra", icone: "inflacao" },
   { href: "/simuladores/onde-fico", nome: "Onde fico eu?", icone: "decis" },
+  { href: "/simuladores/dias-para-o-estado", nome: "Dias para o Estado", icone: "dia-fiscal" },
+  { href: "/simuladores/investimento", nome: "Investimento", icone: "investimento" },
   { href: "/simuladores/irs", nome: "IRS", icone: "irs" },
   { href: "/simuladores/imi", nome: "IMI", icone: "imi" },
   { href: "/simuladores/iuc", nome: "IUC", icone: "iuc" },

@@ -9,6 +9,7 @@ import { FinancasCamara } from "@/components/autarquias/FinancasCamara";
 import { FundosConcelho } from "@/components/fundos/FundosConcelho";
 import { MeteoConcelho } from "@/components/meteorologia/MeteoConcelho";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
+import { AcoesConcelho } from "@/components/concelho/AcoesConcelho";
 import { CamaraHoje } from "@/components/concelho/CamaraHoje";
 import { MapaDistrito } from "@/components/concelho/MapaDistrito";
 import { Pagina } from "@/components/Pagina";
@@ -78,7 +79,7 @@ export default async function PaginaConcelho({ params }: Params) {
               lista="/dados/concelhos.json"
               atual={{ valor: c.slug, rotulo: c.nome, grupo: distrito.nome }}
             />
-            <p className="perfil-comparar"><Link href={`/concelhos/comparar?a=${c.slug}`}>Comparar {c.nome} com outro concelho</Link></p>
+            <AcoesConcelho slug={c.slug} nome={c.nome} />
           </header>
           <MapaDistrito codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} doDistrito={todos.filter((x) => x.distrito === c.distrito)} />
         </div>

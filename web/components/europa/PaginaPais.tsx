@@ -6,12 +6,13 @@ import { Info } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import { valorComUnidade } from "@/lib/formato";
-import { fichaPais, indicadoresParaPaises, lugar, lugarBom } from "@/lib/paises";
+import { fichaPais, indicadoresParaPaises, ligacoesPais, lugar, lugarBom } from "@/lib/paises";
 import { PAISES_UE, type PaisUE } from "@/lib/paisesUE";
 import { TEMAS } from "@/lib/temas";
 
 import { FichaPais } from "./FichaPais";
 import { MapaRegiao } from "./MapaRegiao";
+import { PortugalEPais } from "./PortugalEPais";
 import { PosicoesPais, type GrupoTema, type LinhaIndicador } from "./PosicoesPais";
 
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -81,6 +82,8 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
       </header>
 
       {ficha && <FichaPais pais={pais} ficha={ficha} fichaPT={fichaPais("PT")} />}
+
+      <PortugalEPais pais={pais} ligacoes={ligacoesPais(pais.codigo)} />
 
       {(melhores.length > 0 || piores.length > 0) && (
         <section className="pp-destaques" aria-labelledby="pp-destaques-titulo">

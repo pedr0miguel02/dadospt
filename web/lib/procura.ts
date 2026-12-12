@@ -11,6 +11,8 @@ import { NOME_TEMA, TEMAS } from "./temas";
 export function indiceProcura(): ItemProcura[] {
   return [
     ...TEMAS.map((t) => ({ href: `/temas/${t.id}`, nome: t.nome, detalhe: "Tema", icone: t.id, tipo: "tema" as const, termos: t.resumo })),
+    { href: "/simuladores/dias-para-o-estado", nome: "Até que dia trabalho para o Estado?", detalhe: "Simulador", icone: "dia-fiscal", tipo: "tema" as const, termos: "dias para o estado dia de trabalho impostos contribuições carga fiscal libertação independência IRS IVA segurança social combustíveis IUC IMI salário" },
+    { href: "/simuladores/investimento", nome: "Investimento", detalhe: "Simulador", icone: "investimento", tipo: "tema" as const, termos: "juros compostos poupança investir aplicação depósito a prazo obrigações tesouro fundos ETF ações comissões imposto 28% mais-valias inflação rentabilidade quanto vou ter quanto poupar por mês" },
     { href: "/simuladores/salario-liquido", nome: "Salário líquido", detalhe: "Simulador", icone: "salario", tipo: "tema" as const, termos: "ordenado bruto líquido 2026 IRS retenção na fonte segurança social TSU custo empresa subsídio de férias natal duodécimos alimentação IRS Jovem deficiência Açores Madeira horas extra trabalho suplementar prémio quota sindical" },
     { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", detalhe: "Simulador", icone: "credito", tipo: "tema" as const, termos: "prestação empréstimo casa Euribor spread taxa de juro" },
     { href: "/simuladores/inflacao", nome: "Poder de compra", detalhe: "Simulador", icone: "inflacao", tipo: "tema" as const, termos: "inflação IPC atualizar valor quanto valem hoje euros" },

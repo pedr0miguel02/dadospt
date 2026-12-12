@@ -4,10 +4,10 @@
  */
 import "server-only";
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { indicadoresEuropeus } from "./dados";
+import { indicadoresEuropeus, lerSerie } from "./dados";
 import { PAISES_UE } from "./paisesUE";
 import { periodoLongo } from "./periodos";
 import type { Frequencia, Polaridade } from "./tipos";
@@ -100,4 +100,84 @@ export function lugarBom(ind: IndicadorPais, k: number): number | null {
     return 1 + ind.valores.filter((x) => x !== null && x < v).length;
   }
   return null;
+}
+
+/** "Portugal e o país": comércio de bens com Portugal (INE) e residentes de cada lado (Eurostat). */
+export interface LigacoesPais {
+  comercio: {
+    anos: { ano: string; exportacoes: number; importacoes: number }[];
+    ano: string;
+    exportacoes: number;
+    importacoes: number;
+    /** Lugar do país entre os destinos das exportações e as origens das importações portuguesas nesse ano. */
+    lugarExportacoes: number;
+    lugarImportacoes: number;
+    parceiros: number;
+    url: string;
+  } | null;
+  residentes: {
+    portugueses: [string, number] | null;
+    doPais: [string, number] | null;
+    url: string;
+  } | null;
+}
+
+/** O código ISO das séries do comércio do INE (o Eurostat usa EL para a Grécia). */
+const iso = (codigo: string) => (codigo === "EL" ? "gr" : codigo.toLowerCase());
+
+let rankingComercio: Map<string, { exp: Map<string, number>; imp: Map<string, number> }> | null = null;
+/** Valor de cada parceiro em cada ano, para o lugar entre os destinos e as origens (lido uma vez). */
+function valoresParceiros(ano: string) {
+  rankingComercio ??= new Map();
+  if (!rankingComercio.has(ano)) {
+    const pasta = path.join(process.cwd(), "..", "data", "series");
+    const exp = new Map<string, number>();
+    const imp = new Map<string, number>();
+    for (const f of readdirSync(pasta)) {
+      const m = /^pt\.economia\.(exportacoes|importacoes)-bens\.paises\.([a-z]{2})\.json$/.exec(f);
+      if (!m) continue;
+      const s = lerSerie(f.slice(0, -5));
+      const o = s?.observacoes.find((x) => x.periodo === ano && x.valor !== null);
+      if (o) (m[1] === "exportacoes" ? exp : imp).set(m[2], o.valor as number);
+    }
+    rankingComercio.set(ano, { exp, imp });
+  }
+  return rankingComercio.get(ano)!;
+}
+
+export function ligacoesPais(codigo: string): LigacoesPais {
+  if (codigo === "PT") return { comercio: null, residentes: null };
+  const e = lerSerie(`pt.economia.exportacoes-bens.paises.${iso(codigo)}`);
+  const i = lerSerie(`pt.economia.importacoes-bens.paises.${iso(codigo)}`);
+  let comercio: LigacoesPais["comercio"] = null;
+  if (e && i) {
+    const imp = new Map(i.observacoes.filter((o) => o.valor !== null).map((o) => [o.periodo, o.valor as number]));
+    const anos = e.observacoes
+      .filter((o) => o.valor !== null && imp.has(o.periodo))
+      .map((o) => ({ ano: o.periodo, exportacoes: o.valor as number, importacoes: imp.get(o.periodo)! }));
+    const u = anos[anos.length - 1];
+    if (u) {
+      const p = valoresParceiros(u.ano);
+      const lugar = (m: Map<string, number>, v: number) => [...m.values()].filter((x) => x > v).length + 1;
+      comercio = {
+        anos: anos.slice(-15),
+        ano: u.ano,
+        exportacoes: u.exportacoes,
+        importacoes: u.importacoes,
+        lugarExportacoes: lugar(p.exp, u.exportacoes),
+        lugarImportacoes: lugar(p.imp, u.importacoes),
+        parceiros: Math.max(p.exp.size, p.imp.size),
+        url: e.fonte.url ?? "",
+      };
+    }
+  }
+  const f = path.join(process.cwd(), "..", "data", "paises", "residentes.json");
+  let residentes: LigacoesPais["residentes"] = null;
+  if (existsSync(f)) {
+    const r = JSON.parse(readFileSync(f, "utf-8")) as { url: string; portugueses_no_pais: Record<string, [string, number]>; do_pais_em_portugal: Record<string, [string, number]> };
+    const pt = r.portugueses_no_pais[codigo] ?? null;
+    const ca = r.do_pais_em_portugal[codigo] ?? null;
+    if (pt || ca) residentes = { portugueses: pt, doPais: ca, url: r.url };
+  }
+  return { comercio, residentes };
 }

@@ -5,6 +5,9 @@ Parlamento Europeu e presidências do Conselho da UE.
 Fonte: as páginas de cada país no sítio oficial da União Europeia (european-union.europa.eu), em
 português. Licença: CC BY 4.0, com indicação da fonte (Decisão 2011/833/UE da Comissão).
 
+Também os residentes por nacionalidade (Eurostat, migr_pop1ctz, população a 1 de janeiro): os portugueses
+que vivem em cada país e os cidadãos de cada país que vivem em Portugal (data/paises/residentes.json).
+
     python -m pipeline paises [--forcar]     # verifica no máximo uma vez por semana
 """
 
@@ -20,6 +23,8 @@ from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "paises" / "paises.json"
+SAIDA_RESIDENTES = RAIZ / "data" / "paises" / "residentes.json"
+EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_pop1ctz"
 BASE = "https://european-union.europa.eu/principles-countries-history/eu-countries"
 DIAS_ENTRE_VERIFICACOES = 7
 
@@ -110,6 +115,42 @@ def ficha(pagina: str) -> dict:
     }
 
 
+def _ultimos(doc: dict, dimensao: str) -> dict[str, list]:
+    """Do JSON-stat do Eurostat: para cada valor de `dimensao`, o último ano com valor ([ano, valor])."""
+    ids, tam = doc["id"], doc["size"]
+    cat = doc["dimension"][dimensao]["category"]["index"]
+    tempos = doc["dimension"]["time"]["category"]["index"]
+    passo = {d: 1 for d in ids}
+    for i in range(len(ids) - 2, -1, -1):
+        passo[ids[i]] = passo[ids[i + 1]] * tam[i + 1]
+    valores = doc.get("value") or {}
+    saida: dict[str, list] = {}
+    for codigo, i in cat.items():
+        for ano, j in sorted(tempos.items(), key=lambda x: x[1], reverse=True):
+            v = valores.get(str(i * passo[dimensao] + j * passo["time"]))
+            if v is not None:
+                saida[codigo] = [ano, int(v)]
+                break
+    return saida
+
+
+def residentes(cliente: Cliente) -> dict:
+    """Portugueses a viver em cada Estado-membro e cidadãos de cada Estado-membro a viver em Portugal."""
+    comum = {"format": "JSON", "lang": "EN", "age": "TOTAL", "sex": "T", "unit": "NR", "sinceTimePeriod": "2015"}
+    fora = cliente.obter(EUROSTAT, params={**comum, "citizen": "PT"})
+    ca = cliente.obter(EUROSTAT, params={**comum, "geo": "PT"})
+    no_pais = {k: v for k, v in _ultimos(json.loads(fora.texto), "geo").items() if k in PAGINAS and k != "PT"}
+    em_portugal = {k: v for k, v in _ultimos(json.loads(ca.texto), "citizen").items() if k in PAGINAS and k != "PT"}
+    if len(no_pais) < 10 or len(em_portugal) < 10:
+        raise RuntimeError("Residentes por nacionalidade: resposta do Eurostat incompleta")
+    return {
+        "fonte": "Eurostat, Population on 1 January by age group, sex and citizenship (migr_pop1ctz)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table?lang=pt",
+        "portugueses_no_pais": dict(sorted(no_pais.items())),
+        "do_pais_em_portugal": dict(sorted(em_portugal.items())),
+    }
+
+
 def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     agora = datetime.now(timezone.utc)
@@ -145,4 +186,13 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(novo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Países da UE: {len(paises)} fichas{'' if mudou else ' (sem alterações)'}.")
+    try:
+        r = residentes(cliente)
+        antigo_r = json.loads(SAIDA_RESIDENTES.read_text(encoding="utf-8")) if SAIDA_RESIDENTES.exists() else {}
+        if {k: v for k, v in r.items()} != {k: v for k, v in antigo_r.items() if k != "verificado"}:
+            mudou = True
+        SAIDA_RESIDENTES.write_text(json.dumps({**r, "verificado": agora.strftime("%Y-%m-%dT%H:%M:%SZ")}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Residentes por nacionalidade: {len(r['portugueses_no_pais'])} países com portugueses, {len(r['do_pais_em_portugal'])} nacionalidades em Portugal.")
+    except Exception as e:  # noqa: BLE001 - fica a versão anterior
+        print(f"  residentes por nacionalidade: {str(e)[:160]}")
     return mudou

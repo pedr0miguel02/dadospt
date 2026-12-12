@@ -515,3 +515,142 @@
 .sim-metodo[open] > .sim-notas-texto { animation: sim-metodo-abre 0.25s var(--curva); }
 @keyframes sim-metodo-abre { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .sim-metodo-seta { transition: none; } .sim-metodo[open] > .sim-notas-texto { animation: none; } }
+
+/* Até que dia trabalho para o Estado */
+.dia-grupo { display: grid; gap: 14px; margin: 0; padding: 16px 0 0; border: 0; border-top: 1px solid var(--linha); min-width: 0; }
+.dia-grupo > legend { padding: 0 0 4px; font-size: 0.92rem; font-weight: 750; color: var(--tinta); }
+.dia-repor {
+  border: 0; background: none; padding: 0; font: inherit; font-size: 0.8rem; color: var(--azulejo); text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer;
+}
+[data-imposto="empresa"] { --cor-parte: #6f7f95; }
+[data-imposto="ss"] { --cor-parte: #2463c7; }
+[data-imposto="irs"] { --cor-parte: #d4500f; }
+[data-imposto="iva"] { --cor-parte: #8a3ccf; }
+[data-imposto="combustiveis"] { --cor-parte: #0d8579; }
+[data-imposto="iuc"] { --cor-parte: #c42660; }
+[data-imposto="imi"] { --cor-parte: #5a7d16; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) [data-imposto="empresa"] { --cor-parte: #94a3b8; }
+  :root:where(:not([data-theme="light"])) [data-imposto="ss"] { --cor-parte: #5b93ef; }
+  :root:where(:not([data-theme="light"])) [data-imposto="irs"] { --cor-parte: #f07a3c; }
+  :root:where(:not([data-theme="light"])) [data-imposto="iva"] { --cor-parte: #b07ef0; }
+  :root:where(:not([data-theme="light"])) [data-imposto="combustiveis"] { --cor-parte: #2bb3a3; }
+  :root:where(:not([data-theme="light"])) [data-imposto="iuc"] { --cor-parte: #ea5f92; }
+  :root:where(:not([data-theme="light"])) [data-imposto="imi"] { --cor-parte: #8fb83f; }
+}
+:root[data-theme="dark"] [data-imposto="empresa"] { --cor-parte: #94a3b8; }
+:root[data-theme="dark"] [data-imposto="ss"] { --cor-parte: #5b93ef; }
+:root[data-theme="dark"] [data-imposto="irs"] { --cor-parte: #f07a3c; }
+:root[data-theme="dark"] [data-imposto="iva"] { --cor-parte: #b07ef0; }
+:root[data-theme="dark"] [data-imposto="combustiveis"] { --cor-parte: #2bb3a3; }
+:root[data-theme="dark"] [data-imposto="iuc"] { --cor-parte: #ea5f92; }
+:root[data-theme="dark"] [data-imposto="imi"] { --cor-parte: #8fb83f; }
+.dia-chave { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--cor-parte); vertical-align: 0; }
+.dia-resultado .sim-conta-linha small { color: var(--tinta-3); font-weight: 500; }
+
+/* A data, grande: o número do dia e o mês */
+.dia-data { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; color: var(--marca); line-height: 0.95; }
+.dia-data-dia { font-size: clamp(4rem, 9vw, 6.2rem); font-weight: 850; font-stretch: 112%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.dia-data-mes { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 750; font-stretch: 108%; letter-spacing: -0.01em; }
+
+/* As 8 horas de um dia de trabalho */
+.dia-horas { display: grid; gap: 8px; }
+.dia-horas-barra {
+  position: relative; height: 26px; border-radius: 7px; overflow: hidden;
+  background: color-mix(in srgb, var(--tinta) 7%, var(--superficie)); box-shadow: inset 0 0 0 1px var(--linha);
+}
+.dia-horas-barra > span {
+  position: absolute; top: 0; bottom: 0; background: var(--cor-parte);
+  transition: left 0.5s var(--curva), width 0.5s var(--curva), opacity 0.2s var(--curva);
+}
+.dia-horas-barra > b { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--superficie) 75%, transparent); }
+.dia-horas-escala { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--tinta-3); }
+
+/* Legenda que acende as partes do calendário */
+.dia-legenda { display: flex; flex-wrap: wrap; gap: 8px; }
+.dia-legenda button {
+  display: inline-flex; align-items: center; gap: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--linha);
+  background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  transition: border-color 0.2s var(--curva), background-color 0.2s var(--curva), transform 0.2s var(--curva);
+}
+.dia-legenda button small { margin-left: 8px; color: var(--tinta-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+.dia-legenda button:hover { border-color: var(--cor-parte); }
+.dia-legenda button:active { transform: scale(0.97); }
+.dia-legenda button[aria-pressed="true"] { border-color: var(--cor-parte); background: color-mix(in srgb, var(--cor-parte) 14%, var(--superficie)); }
+.dia-legenda button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+
+/* O ano: 12 linhas, um quadrado por dia */
+.dia-calendario-grelha { display: grid; gap: 5px; }
+.dia-calendario {
+  padding: 18px 20px; border: 1px solid var(--linha); border-radius: 16px; background: var(--superficie);
+  container-type: inline-size;
+}
+.dia-mes { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); align-items: center; gap: 8px; }
+.dia-mes-nome { font-size: 0.78rem; font-weight: 650; color: var(--tinta-3); }
+.dia-mes-dias { display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 3px; }
+.dia-mes-dias > i {
+  display: block; aspect-ratio: 1; max-height: 22px; border-radius: 3px;
+  background: color-mix(in srgb, var(--tinta) 8%, var(--superficie));
+  transition: background-color 0.35s var(--curva) calc(var(--k) * 1.6ms), opacity 0.2s var(--curva), transform 0.2s var(--curva);
+}
+.dia-mes-dias > i[data-imposto] { background: var(--cor-parte); }
+.dia-mes-dias > i[data-ultimo] { box-shadow: 0 0 0 2px var(--superficie), 0 0 0 4px var(--tinta); }
+.dia-mes-dias > i[data-pais] { box-shadow: inset 0 0 0 2px var(--tinta); }
+.dia-mes-dias > i[data-pais][data-imposto] { box-shadow: inset 0 0 0 2px var(--superficie), 0 0 0 1.5px var(--tinta); }
+.dia-calendario[data-ativa] i[data-imposto],
+.dia-horas-barra[data-ativa] > span { opacity: 0.22; }
+.dia-calendario[data-ativa="empresa"] i[data-imposto="empresa"], .dia-calendario[data-ativa="ss"] i[data-imposto="ss"],
+.dia-calendario[data-ativa="irs"] i[data-imposto="irs"], .dia-calendario[data-ativa="iva"] i[data-imposto="iva"],
+.dia-calendario[data-ativa="combustiveis"] i[data-imposto="combustiveis"], .dia-calendario[data-ativa="iuc"] i[data-imposto="iuc"],
+.dia-calendario[data-ativa="imi"] i[data-imposto="imi"],
+.dia-horas-barra[data-ativa="empresa"] > [data-imposto="empresa"], .dia-horas-barra[data-ativa="ss"] > [data-imposto="ss"],
+.dia-horas-barra[data-ativa="irs"] > [data-imposto="irs"], .dia-horas-barra[data-ativa="iva"] > [data-imposto="iva"],
+.dia-horas-barra[data-ativa="combustiveis"] > [data-imposto="combustiveis"], .dia-horas-barra[data-ativa="iuc"] > [data-imposto="iuc"],
+.dia-horas-barra[data-ativa="imi"] > [data-imposto="imi"] { opacity: 1; }
+/* Em ecrãs estreitos, os meses em colunas e os dias de cima para baixo */
+@container (max-width: 560px) {
+  .dia-calendario-grelha { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+  .dia-mes { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; align-content: start; gap: 6px; }
+  .dia-mes-nome { text-align: center; font-size: 0.66rem; }
+  .dia-mes-dias { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .dia-mes-dias > i { aspect-ratio: auto; height: 9px; border-radius: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dia-mes-dias > i, .dia-horas-barra > span { transition: none; }
+}
+
+/* Investimento */
+.inv-grafico { margin: 0; padding: 18px 18px 14px; border: 1px solid var(--linha); border-radius: 16px; background: var(--superficie); display: grid; gap: 10px; }
+.inv-grafico svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.inv-grelha { stroke: var(--linha); stroke-width: 1; }
+.inv-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.inv-area-ganhos { fill: color-mix(in srgb, var(--azulejo) 34%, var(--superficie)); }
+.inv-area-investido { fill: color-mix(in srgb, var(--tinta) 16%, var(--superficie)); }
+.inv-linha-real { fill: none; stroke: var(--marca); stroke-width: 2.2; stroke-dasharray: 6 4; stroke-linejoin: round; }
+.inv-cursor { stroke: var(--tinta-3); stroke-width: 1; }
+.inv-ponto { fill: var(--superficie); stroke: var(--azulejo); stroke-width: 2.5; }
+.inv-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.inv-legenda strong { color: var(--tinta); }
+.inv-legenda i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
+.inv-chave-investido { background: color-mix(in srgb, var(--tinta) 16%, var(--superficie)); }
+.inv-chave-ganhos { background: color-mix(in srgb, var(--azulejo) 34%, var(--superficie)); }
+.inv-chave-real { height: 0 !important; border-top: 2.5px dashed var(--marca); border-radius: 0 !important; vertical-align: 3px !important; }
+
+.inv-barras { display: grid; gap: 12px; }
+.inv-barra { display: grid; grid-template-columns: minmax(150px, 0.9fr) minmax(0, 2fr) auto; align-items: center; gap: 14px; }
+.inv-barra-nome { font-size: 0.92rem; color: var(--tinta-2); }
+.inv-barra[data-minha] .inv-barra-nome { color: var(--tinta); font-weight: 700; }
+.inv-barra-trilho { position: relative; height: 16px; border-radius: 6px; background: color-mix(in srgb, var(--tinta) 6%, var(--superficie)); }
+.inv-barra-trilho > span { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: color-mix(in srgb, var(--tinta) 30%, var(--superficie)); transition: width 0.5s var(--curva); }
+.inv-barra[data-minha] .inv-barra-trilho > span { background: var(--azulejo); }
+.inv-barra-trilho > b, .inv-traco { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--tinta); border-radius: 1px; }
+.inv-traco { position: relative; display: inline-block; top: 2px; height: 14px; margin: 0 6px 0 2px; }
+.inv-barra-valor { display: grid; justify-items: end; font-weight: 750; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.inv-barra-valor small { font-size: 0.78rem; font-weight: 500; color: var(--tinta-3); }
+@media (max-width: 640px) {
+  .inv-barra { grid-template-columns: minmax(0, 1fr) auto; }
+  .inv-barra-trilho { grid-column: 1 / -1; grid-row: 2; }
+}
+.inv-tabela-caixa { max-height: 420px; overflow: auto; }
+.sim-linha.dia-linha-topo { align-items: start; }

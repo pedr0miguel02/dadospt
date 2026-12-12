@@ -181,3 +181,40 @@
   .pp-ponto, .pp-ponto-pt { transition: none; }
   .pp-bandeira, .pp-pais, .pp-anel-parte, .pp-capital-halo, .pp-barra, .pp-pres-marca { animation: none; }
 }
+
+/* Portugal e o país */
+.pep { display: grid; gap: 16px; margin-top: 56px; }
+.pep-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.pep-cartao { display: grid; gap: 14px; padding: 22px 22px 18px; border: 1px solid var(--linha); border-radius: 18px; background: var(--superficie); }
+.pep-cartao h3 { font-size: 1rem; font-weight: 750; color: var(--tinta); }
+.pep-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pep-numero { display: grid; gap: 3px; align-content: start; }
+.pep-rotulo { font-size: 0.82rem; color: var(--tinta-2); }
+.pep-numero strong { font-size: 1.3rem; font-weight: 800; font-stretch: 108%; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.pep-numero-exp strong { color: var(--azulejo); }
+.pep-numero-imp strong { color: var(--tinta); }
+.pep-numero small { font-size: 0.8rem; color: var(--tinta-3); line-height: 1.35; }
+.pep-linhas { width: 100%; height: auto; display: block; }
+.pep-base { stroke: var(--linha); }
+.pep-exp { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.pep-imp { fill: none; stroke: var(--tinta-3); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pep-exp-ponto { fill: var(--azulejo); }
+.pep-imp-ponto { fill: var(--tinta-3); }
+.pep-ano { font-size: 11px; fill: var(--tinta-3); }
+.pep-nota { font-size: 0.8rem; color: var(--tinta-3); line-height: 1.5; }
+.pep-nota i { display: inline-block; width: 14px; height: 0; margin: 0 6px 0 0; vertical-align: 3px; border-top: 2.5px solid; }
+.pep-nota i + i, .pep-nota .pep-chave-imp { margin-left: 8px; }
+.pep-chave-exp { color: var(--azulejo); }
+.pep-chave-imp { color: var(--tinta-3); }
+.pep-ponte { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--linha) 70%, transparent); }
+.pep-ponte:last-of-type { border-bottom: 0; }
+.pep-bandeiras { flex: none; display: flex; align-items: center; gap: 8px; }
+.pep-bandeiras img { border-radius: 3px; box-shadow: 0 0 0 1px var(--linha); }
+.pep-seta { position: relative; display: block; width: 34px; height: 2px; background: var(--tinta-3); }
+.pep-seta::after {
+  content: ""; position: absolute; right: -1px; top: -4px; width: 8px; height: 8px;
+  border-top: 2px solid var(--tinta-3); border-right: 2px solid var(--tinta-3); transform: rotate(45deg);
+}
+.pep-ponte-texto { display: grid; gap: 2px; color: var(--tinta-2); line-height: 1.35; }
+.pep-ponte-texto strong { font-size: 1.45rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.pep-ponte-texto small { font-size: 0.8rem; color: var(--tinta-3); }

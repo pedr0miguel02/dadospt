@@ -3,6 +3,7 @@ import Link from "@/components/Ligacao";
 
 import { ExplorarTerritorio } from "@/components/ExplorarTerritorio";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
+import { MeusConcelhos } from "@/components/MeusConcelhos";
 import { Pagina } from "@/components/Pagina";
 import { concelhos, DISTRITOS, indicadoresTerritorio } from "@/lib/territorio";
 
@@ -39,6 +40,7 @@ export default async function Concelhos() {
               .sort((a, b) => a.grupo.localeCompare(b.grupo, "pt") || a.rotulo.localeCompare(b.rotulo, "pt"))}
           />
         </div>
+        <MeusConcelhos />
         <ExplorarTerritorio tipo="concelhos" indicadores={lista} />
       </div>
     </Pagina>

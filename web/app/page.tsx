@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import { AzulejosLaterais } from "@/components/AzulejosLaterais";
 import { IconeTema } from "@/components/IconeTema";
 import { MarcaViva } from "@/components/MarcaViva";
+import { MeusConcelhos } from "@/components/MeusConcelhos";
 import { MeusIndicadores } from "@/components/MeusIndicadores";
 import { NumerosVivos } from "@/components/NumerosVivos";
 import { Pagina } from "@/components/Pagina";
@@ -88,6 +89,7 @@ export default function Inicio() {
       </section>
 
       <MeusIndicadores />
+      <MeusConcelhos />
 
       <section className="momento" aria-labelledby="momento">
         <h2 id="momento" className="titulo-seccao">Indicadores principais</h2>

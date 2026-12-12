@@ -1763,6 +1763,65 @@ series:
       sufixos: {AUT: at, BEL: be, CZE: cz, DNK: dk, EST: ee, FIN: fi, FRA: fr, DEU: de, GRC: el, HUN: hu, IRL: ie, ITA: it, LVA: lv, LTU: lt, LUX: lu, NLD: nl, POL: pl, SVK: sk, SVN: si, ESP: es, SWE: se}
     por_confirmar: false
 
+  # Séries sem página para o simulador "Até que dia trabalho para o Estado" (web/lib/simuladores.ts):
+  # o IVA cobrado e o consumo final (para o IVA médio por cada 100 € de consumo) e a taxa de poupança.
+  - id: simulador.iva-receita
+    nome: Receita de IVA
+    tema: financas-publicas
+    unidade: "milhões de euros"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 320
+    validacao: {minimo: 0, maximo: 200000}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Main national accounts tax aggregates, value added type taxes (D211), general government and institutions of the EU, million euro (gov_10a_taxag)"
+      parametros: {dataset: gov_10a_taxag, filtros: {geo: PT, unit: MIO_EUR, sector: S13_S212, na_item: D211}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=pt
+    por_confirmar: false
+
+  - id: simulador.consumo-final
+    nome: Despesa de consumo final
+    tema: economia
+    unidade: "milhões de euros"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 120
+    validacao: {minimo: 0, maximo: 1000000}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, GDP and main components, final consumption expenditure (P3), current prices, million euro (nama_10_gdp)"
+      parametros: {dataset: nama_10_gdp, filtros: {geo: PT, unit: CP_MEUR, na_item: P3}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=pt
+    por_confirmar: false
+
+  - id: simulador.taxa-poupanca
+    nome: Taxa de poupança das famílias
+    tema: emprego-e-rendimentos
+    unidade: "% do rendimento disponível"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 320
+    validacao: {minimo: -20, maximo: 60}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Key indicators of the households and NPISH sector, gross household saving rate (nasa_10_ki)"
+      parametros: {dataset: nasa_10_ki, filtros: {geo: PT, unit: PC, na_item: SRG_S14_S15}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/nasa_10_ki/default/table?lang=pt
+    por_confirmar: false
+
   - id: pt.financas.receita-por-tipo
     nome: Receita fiscal por tipo
     tema: financas-publicas

@@ -681,6 +681,25 @@ button, input, select { font: inherit; color: inherit; }
 }
 .meus-retirar:hover { background: var(--superficie-2); color: var(--tinta); }
 .meus-nota { font-size: 0.85rem; color: var(--tinta-3); }
+/* Os meus concelhos: o brasão, o nome e o distrito */
+.meus + .meus-concelhos { margin-top: 32px; }
+.meus-concelhos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.meus-concelhos-lista li { position: relative; }
+.meu-concelho {
+  display: flex; align-items: center; gap: 12px; padding: 12px 36px 12px 14px; border-radius: 14px; border: 1px solid var(--linha);
+  background: var(--superficie); color: var(--tinta); text-decoration: none;
+  transition: border-color 0.2s var(--curva), transform 0.25s var(--mola);
+}
+.meu-concelho:hover { border-color: var(--azulejo); transform: translateY(-1px); }
+.meu-concelho:active { transform: scale(0.98); }
+.meu-concelho:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.meu-concelho img { flex: none; width: 34px; height: 40px; object-fit: contain; }
+.meu-concelho-sem { flex: none; width: 34px; height: 40px; border-radius: 8px; background: var(--superficie-2); }
+.meu-concelho span { display: grid; gap: 2px; min-width: 0; }
+.meu-concelho strong { font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meu-concelho small { font-size: 0.8rem; color: var(--tinta-3); }
+.meus-concelhos-lista .meus-retirar { top: 50%; transform: translateY(-50%); }
+.acoes-concelho { margin-top: 4px; }
 .indicador-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 /* Ações de cada indicador (iguais em todas as páginas) */
 .acoes-indicador { display: flex; flex-wrap: wrap; gap: 8px; }

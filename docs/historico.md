@@ -13,6 +13,25 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Dias para o Estado, investimento, concelhos favoritos e Portugal em cada país da UE (12 dez., noite)
+
+- **Simulador "Até que dia trabalho para o Estado?"** (`/simuladores/dias-para-o-estado`, `lib/diaFiscalCalc.ts`,
+  `components/simuladores/DiaFiscal.tsx`): IRS do ano (regras de 2026, `lib/irsCalc.ts`), Segurança Social (do
+  trabalhador e, no custo para a empresa, da empresa), IVA do que se gasta, impostos nos combustíveis, IUC e IMI,
+  passados a dias de 365 e a horas de um dia de 8 horas; o ano em quadrados, um por dia, e o dia do país (carga
+  fiscal em % do PIB). Valores de partida oficiais: IVA por cada 100 € de consumo final (Eurostat, IVA cobrado e
+  despesa de consumo final), taxa de poupança das famílias (Eurostat) e parte dos impostos no preço dos
+  combustíveis (Weekly Oil Bulletin); séries sem página `simulador.*` no catálogo.
+- **Simulador de investimento** (`/simuladores/investimento`, `lib/investimentoCalc.ts`): juros compostos mês a
+  mês, entregas que sobem todos os anos, comissões, imposto de 28 % (todos os anos ou só no fim), inflação, a
+  entrega mensal para chegar a um valor, a rentabilidade líquida, e a comparação com a conta à ordem, os
+  depósitos e as OT (juros do Banco de Portugal).
+- **Concelhos nos favoritos** (`lib/favoritos.ts`, `components/concelho/AcoesConcelho.tsx`,
+  `components/MeusConcelhos.tsx`): guardados só no navegador; aparecem na página inicial e na dos concelhos.
+- **Portugal e cada país da UE** (`components/europa/PortugalEPais.tsx`): o comércio de bens com Portugal (INE,
+  com o lugar entre os destinos e os fornecedores) e os portugueses que lá vivem e os cidadãos do país que vivem
+  em Portugal (Eurostat, migr_pop1ctz, no passo semanal `paises`: `data/paises/residentes.json`).
+
 ## Espaço das publicações na Vercel, mercados do Banco de Portugal e impostos da OCDE (12 dez., noite)
 
 - **Espaço das publicações** (o plano gratuito da Vercel tem 10 GB para todas as publicações guardadas, e cada
