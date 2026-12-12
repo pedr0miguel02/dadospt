@@ -1,7 +1,7 @@
 # Recolha automática dos dados oficiais.
 #
-# Corre quatro vezes por dia útil (6h17, 11h17, 14h17 e 19h17 de Lisboa: ver "horario", em baixo; desde
-# dez. 2026, para caber nos minutos gratuitos do GitHub Actions). Os valores mais recentes chegam aos
+# Corre quatro vezes por dia, todos os dias (6h17, 11h17, 14h17 e 19h17 de Lisboa: ver "horario", em
+# baixo). O repositório é público, por isso o GitHub Actions não tem limite de minutos. Os valores mais recentes chegam aos
 # visitantes em tempo real pelo browser (web/lib/vivo.ts); a recolha grava-os. O próprio pipeline decide,
 # série a série, se vale a pena perguntar à fonte (janela de publicação). Dentro da janela
 # pergunta logo a seguir à hora a que a fonte publica (Eurostat às 11h e às 23h de Bruxelas,
@@ -25,13 +25,12 @@ name: Dados
 
 on:
   schedule:
-    # A recolha de hora a hora é lançada de fora, pelo cron-job.org (ao minuto 17, das 6h às
-    # 20h de Lisboa, de segunda a sexta), que chama a API do GitHub (workflow_dispatch) com uma
-    # chave que só tem a permissão "Actions: read and write" neste repositório (expira em
-    # dez. 2027). O agendamento do próprio GitHub atrasava as execuções horas e saltava a
-    # maioria. Fica só esta, uma vez por dia útil, de reserva para o caso de o cron-job.org
-    # falhar; se coincidir com outra, espera que acabe (concurrency, em baixo).
-    - cron: "47 11 * * 1-5"
+    # A recolha é lançada de fora, pelo cron-job.org (ao minuto 17, todos os dias), que chama a API
+    # do GitHub (workflow_dispatch) com uma chave que só tem a permissão "Actions: read and write"
+    # neste repositório (expira em dez. 2027). O agendamento do próprio GitHub atrasava as
+    # execuções horas e saltava a maioria. Fica só esta, uma vez por dia, de reserva para o caso de
+    # o cron-job.org falhar; se coincidir com outra, espera que acabe (concurrency, em baixo).
+    - cron: "47 11 * * *"
   workflow_dispatch:
     inputs:
       forcar:
