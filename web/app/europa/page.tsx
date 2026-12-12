@@ -44,10 +44,10 @@ export default function Europa() {
         <section className="europa-paises" aria-labelledby="europa-paises-titulo">
           <h2 id="europa-paises-titulo" className="titulo-seccao">Os 27 Estados-{"\u2060"}membros</h2>
           <ul>
-            {PAISES_UE.map((p) => (
-              <li key={p.codigo}>
+            {PAISES_UE.map((p, k) => (
+              <li key={p.codigo} className={p.codigo === "PT" ? "europa-paises-pt" : undefined}>
                 <Link href={`/europa/${p.slug}`}>
-                  <img src={ficheiroBandeira(p.codigo)!} width={larguraBandeira(p.codigo, 26)} height={26} alt="" loading="lazy" />
+                  <img src={ficheiroBandeira(p.codigo)!} width={larguraBandeira(p.codigo, 34)} height={34} alt="" loading="lazy" style={{ "--k": k } as React.CSSProperties} />
                   <span>{p.nome}</span>
                 </Link>
               </li>

@@ -344,6 +344,118 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M12.6 10.9h5.2M12.6 13.1h5.2" />
     </>
   ),
+  // Meteorologia: o sol atrás de uma nuvem
+  meteorologia: (
+    <>
+      <path d="M9.5 6.2V4.4M5.2 8l-1.3-1.3M13.8 8l1.3-1.3M4 12.2H2.4" />
+      <path d="M6.1 13.4a3.6 3.6 0 0 1 6.6-3.2" />
+      <path d="M8.2 19.6h9.6a3.4 3.4 0 0 0 .4-6.8 4.6 4.6 0 0 0-8.7-.8 3.8 3.8 0 0 0-1.3 7.6z" />
+    </>
+  ),
+  // Chuva: nuvem com gotas
+  chuva: (
+    <>
+      <path d="M7 14.6h10.3a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.4-.9A4.1 4.1 0 0 0 7 14.6z" />
+      <path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5" />
+    </>
+  ),
+  // Perigo de incêndio: uma chama
+  incendio: (
+    <>
+      <path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.4-8.4 1.9 1.2 2.6 3 2.6 4.6.9-.6 1.6-1.7 1.8-3 2 1.6 4.2 3.9 4.2 6.8 0 3.2-2.4 5.6-6 5.6z" />
+      <path d="M12 21c-1.4 0-2.4-1-2.4-2.3 0-1.4 1.2-2.2 2.4-3.6 1.2 1.4 2.4 2.2 2.4 3.6 0 1.3-1 2.3-2.4 2.3z" />
+    </>
+  ),
+  // Avisos: o triângulo de aviso
+  aviso: (
+    <>
+      <path d="M10.6 4.3a1.6 1.6 0 0 1 2.8 0l7.6 13.6a1.6 1.6 0 0 1-1.4 2.4H4.4A1.6 1.6 0 0 1 3 17.9z" />
+      <path d="M12 9.5v4.4" />
+      <circle cx="12" cy="17" r="0.9" className="icone-ponto" />
+    </>
+  ),
+  // Previsão: o sol
+  sol: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
+    </>
+  ),
+  // Mar: duas ondas
+  mar: (
+    <>
+      <path d="M2.5 10c1.6 0 1.6-1.6 3.2-1.6S7.3 10 8.9 10s1.6-1.6 3.1-1.6 1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6 1.6 1.6 3.1 1.6" />
+      <path d="M2.5 15.5c1.6 0 1.6-1.6 3.2-1.6s1.6 1.6 3.2 1.6 1.6-1.6 3.1-1.6 1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6 1.6 1.6 3.1 1.6" />
+    </>
+  ),
+  // Sismos: o traço de um sismógrafo
+  sismo: (
+    <>
+      <path d="M2.5 12h4l1.6-4.5 2.4 9.5 2.6-13 2.3 11 1.6-3h4.5" />
+    </>
+  ),
+  // Lua: um quarto crescente
+  lua: (
+    <>
+      <path d="M15.5 3.8a8.5 8.5 0 1 0 4.7 12.4A7 7 0 0 1 15.5 3.8z" />
+    </>
+  ),
+  // Câmara municipal: o edifício dos paços do concelho, com a bandeira
+  camara: (
+    <>
+      <path d="M3.5 20.5h17M5 20.5v-8.5M19 20.5v-8.5M9 20.5v-4.5h6v4.5" />
+      <path d="M4 12h16L12 7.5z" />
+      <path d="M12 7.5V3.2l3 1-3 1" />
+      <path d="M7.5 14.5v1.5M16.5 14.5v1.5" />
+    </>
+  ),
+  // Ficha de cada país europeu
+  capital: (
+    <>
+      <circle cx="12" cy="10" r="6.5" />
+      <circle cx="12" cy="10" r="2.2" fill="currentColor" />
+      <path d="M12 16.5v4M8.5 20.5h7" />
+    </>
+  ),
+  lingua: (
+    <>
+      <path d="M3.5 5.5h10a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H8l-3 2.5V13.5H3.5A1.5 1.5 0 0 1 2 12V7a1.5 1.5 0 0 1 1.5-1.5z" />
+      <path d="M17.5 9h1.8a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7H19v2.5L16 17h-4a1.7 1.7 0 0 1-1.7-1.7v-.3" />
+    </>
+  ),
+  moeda: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M15.2 8.6a4.3 4.3 0 1 0 0 6.8M7.2 11h6M7.2 13.2h6" />
+    </>
+  ),
+  "zona-euro": (
+    <>
+      {ESTRELAS.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="0.85" fill="currentColor" stroke="none" />)}
+      <path d="M14.3 9.6a3.1 3.1 0 1 0 0 4.8M8.6 11.3h4.2M8.6 12.9h4.2" strokeWidth="1.4" />
+    </>
+  ),
+  schengen: (
+    <>
+      <path d="M3.5 20.5V9M3.5 9h17" />
+      <path d="M3.5 9 20 4.5" strokeDasharray="2 2.2" />
+      <path d="M2 20.5h4M14 20.5h7" />
+      <path d="m15 14.5 2.5 2.5 2.5-2.5M17.5 11v6" />
+    </>
+  ),
+  sistema: (
+    <>
+      <path d="M3.5 20.5h17M5 18h14" />
+      <path d="M6.5 18v-7M10.2 18v-7M13.8 18v-7M17.5 18v-7" />
+      <path d="M4 9.5h16L12 4.5z" />
+    </>
+  ),
+  superficie: (
+    <>
+      <path d="M6 6h12v12H6z" />
+      <path d="M3 9V3h6M21 15v6h-6" />
+    </>
+  ),
 };
 
 export function IconeTema({ tema, tamanho = 24, classe = "" }: { tema: string; tamanho?: number; classe?: string }) {

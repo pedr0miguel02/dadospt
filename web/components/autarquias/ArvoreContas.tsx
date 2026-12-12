@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { BarrasPeriodos } from "@/components/GraficosPeriodo";
 import { Seletor } from "@/components/Seletor";
+import { SeletorPeriodo } from "@/components/SeletorPeriodo";
 import type { ContasDetalhe } from "@/lib/contasCamaras";
 
 const eur = (v: number) => (Math.abs(v) >= 999_995_000
@@ -154,7 +155,7 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
     <div ref={caixa} className={`arv arv-${lado}`}>
       <div className="arv-controlos">
         <Seletor legenda="Ver" opcoes={[{ valor: "r", rotulo: "Receita" }, { valor: "d", rotulo: "Despesa" }]} valor={lado} onMudar={(x) => { setLado(x as "r" | "d"); setCaminho(null); setSobre(null); }} />
-        {anos.length > 1 && <Seletor legenda="Ano" opcoes={anos.map((a) => ({ valor: a, rotulo: a }))} valor={anos[i]} onMudar={setAno} />}
+        {anos.length > 1 && <SeletorPeriodo legenda="Ano" opcoes={anos.map((a) => ({ valor: a, rotulo: a }))} valor={anos[i]} onMudar={setAno} />}
       </div>
       {!dados ? (
         <p className="arv-espera">{erro ? "Não foi possível carregar as contas. Tente de novo mais tarde." : "A carregar as contas…"}</p>

@@ -2227,7 +2227,39 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 .perfil-abertura .tema-cabeca { padding-bottom: 0; }
 .perfil-abertura .territorio-procura { margin-top: 10px; }
 .localizador { margin: 0; justify-self: center; width: 100%; max-width: 220px; }
-@media (min-width: 860px) { .localizador { max-width: 260px; padding-top: 24px; } }
+/* Página de cada concelho: o concelho no seu distrito, ampliado */
+.mapa-distrito { margin: 0; display: grid; gap: 8px; width: 100%; max-width: 380px; justify-self: center; }
+.mapa-distrito-quadro { position: relative; padding: 14px; border-radius: 22px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha); }
+.mapa-distrito-quadro { overflow: hidden; }
+.mapa-distrito-quadro > svg { display: block; width: 100%; height: auto; max-height: 420px; overflow: hidden; }
+.md-fora { fill: color-mix(in srgb, var(--linha) 55%, transparent); stroke: var(--superficie); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.md-concelho { fill: color-mix(in oklab, var(--azulejo) 16%, var(--linha)); stroke: var(--superficie); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 0.2s var(--curva); }
+.md-ligacao { cursor: pointer; }
+.md-ligacao:hover .md-concelho, .md-ligacao:focus-visible .md-concelho { fill: color-mix(in oklab, var(--azulejo) 38%, var(--linha)); }
+.md-ligacao:focus-visible { outline: none; }
+.md-ligacao:focus-visible .md-concelho { stroke: var(--azulejo); stroke-width: 2.5; }
+.md-este { fill: var(--azulejo); stroke: var(--superficie); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: md-entra 0.7s var(--mola) both; }
+@keyframes md-entra { from { transform: scale(0.6); opacity: 0; } }
+.md-alfinete-ponto { fill: #fff; stroke: var(--azulejo); }
+.md-alfinete-halo { fill: var(--azulejo); opacity: 0.25; transform-box: fill-box; transform-origin: center; animation: md-pulso 2.4s 0.6s ease-out 3; }
+@keyframes md-pulso { 0% { transform: scale(0.5); opacity: 0.45; } 100% { transform: scale(2.4); opacity: 0; } }
+.md-nome { font-weight: 780; fill: var(--tinta); paint-order: stroke; stroke: var(--superficie); stroke-linejoin: round; pointer-events: none; }
+.mapa-distrito-pais { position: absolute; right: 10px; bottom: 10px; width: 64px; padding: 4px; border-radius: 10px; background: color-mix(in srgb, var(--pedra) 85%, transparent); }
+.mapa-distrito-pais .localizador { max-width: none; padding: 0; }
+.mapa-distrito-pais .localizador-caixa, .mapa-distrito-pais .localizador-caixa-nome { display: none; }
+.mapa-distrito figcaption { font-size: 0.78rem; color: var(--tinta-3); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .md-este, .md-alfinete-halo { animation: none; } }
+/* Quem preside à Câmara e a lista mais votada */
+.camara-hoje { display: flex; align-items: flex-start; gap: 14px; margin: 18px 0 4px; padding: 14px 18px; max-width: 560px; border-radius: 16px; background: var(--superficie); }
+.camara-hoje-icone { flex: none; margin-top: 2px; color: var(--azulejo); }
+.camara-hoje dl { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0; }
+.camara-hoje dl > div { display: grid; gap: 3px; }
+.camara-hoje dt { font-size: 0.76rem; color: var(--tinta-3); }
+.camara-hoje dd { margin: 0; }
+.camara-hoje-nome { font-size: 1.05rem; font-weight: 720; line-height: 1.3; }
+.camara-hoje-lista { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.camara-hoje .ele-simbolo { max-height: 22px; }
+@media (min-width: 860px) { .localizador { max-width: 260px; padding-top: 24px; } .perfil-abertura:has(.mapa-distrito) { grid-template-columns: minmax(0, 1fr) 360px; } }
 .localizador svg { display: block; width: 100%; height: auto; }
 .localizador-area { fill: var(--linha); stroke: var(--pedra); stroke-width: 0.8; stroke-linejoin: round; }
 .localizador-area.distrito { fill: color-mix(in oklab, var(--azulejo) 32%, var(--linha)); }
@@ -2725,11 +2757,18 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 }
 
 /* Página Europa: os 27 Estados-membros, cada um com a sua página */
-.europa-paises ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.europa-paises a { display: grid; justify-items: start; gap: 10px; padding: 14px 14px 12px; border-radius: 14px; background: var(--superficie); color: var(--tinta); text-decoration: none; font-weight: 640; font-size: 0.92rem; transition: transform 0.2s var(--mola), box-shadow 0.2s ease; }
-.europa-paises a:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--tinta) 60%, transparent); }
-.europa-paises img { height: 26px; width: auto; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 12%, transparent); }
-@media (prefers-reduced-motion: reduce) { .europa-paises a { transition: none; } .europa-paises a:hover { transform: none; } }
+.europa-paises { margin: 8px 0 64px; }
+.europa-paises ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 20px 6px; margin: 0; padding: 0; list-style: none; }
+.europa-paises a { display: grid; justify-items: center; align-content: start; gap: 9px; padding: 6px 2px; border-radius: 12px; color: var(--tinta-2); text-decoration: none; text-align: center; font-weight: 600; font-size: 0.84rem; line-height: 1.2; transition: color 0.2s var(--curva); }
+.europa-paises img { height: 34px; width: auto; border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 10%, transparent), 0 8px 16px -12px color-mix(in srgb, var(--tinta) 70%, transparent); transform-origin: left center; transition: transform 0.35s var(--mola), box-shadow 0.25s var(--curva); animation: europa-bandeira 0.6s var(--curva) both; animation-delay: calc(var(--k, 0) * 22ms); }
+@keyframes europa-bandeira { from { opacity: 0; transform: translateY(8px); } }
+.europa-paises a:hover { color: var(--tinta); }
+.europa-paises a:hover img { transform: perspective(240px) rotateY(-14deg) translateY(-3px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 10%, transparent), 0 14px 22px -12px color-mix(in srgb, var(--tinta) 70%, transparent); }
+.europa-paises a:active img { transform: scale(0.95); transition-duration: 0.1s; }
+.europa-paises a:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.europa-paises .europa-paises-pt a { color: var(--azulejo); font-weight: 750; }
+@media (max-width: 560px) { .europa-paises ul { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 16px 4px; } .europa-paises img { height: 26px; } .europa-paises a { font-size: 0.76rem; } }
+@media (prefers-reduced-motion: reduce) { .europa-paises img { transition: none; animation: none; } .europa-paises a:hover img { transform: none; } }
 .mapa-europa a { cursor: pointer; }
 .ranking-pais { color: inherit; text-decoration: none; }
 .ranking-pais:hover { text-decoration: underline; }
@@ -2750,15 +2789,6 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 :root[data-theme="dark"] .it-nuvem.escura { fill: #9aa2b1; }
 .pv-seta { display: inline-block; width: 0; height: 0; margin-right: 5px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 9px solid currentColor; vertical-align: -1px; }
 .pv-gota { display: inline-block; width: 7px; height: 9px; margin-right: 4px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #2f6fd6; clip-path: polygon(50% 0, 100% 62%, 100% 100%, 0 100%, 0 62%); vertical-align: -1px; }
-
-/* Previsão nos concelhos: cinco dias numa fila */
-.mt-dias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; max-width: 640px; }
-.mt-dias li { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; border-radius: 14px; background: var(--superficie); text-align: center; }
-.mt-dias-dia { font-size: 0.8rem; font-weight: 650; }
-.mt-dias-temp { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.mt-dias-temp b { font-weight: 760; }
-.mt-dias-temp span { margin-left: 6px; color: var(--tinta-3); }
-.mt-dias-chuva { font-size: 0.74rem; color: var(--tinta-2); }
 
 /* Atlas dos concelhos */
 .atlas { display: grid; gap: 14px; }
@@ -2829,4 +2859,26 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
   .ptc-dias { padding: 8px; }
   .ptc-dias li { grid-template-columns: 4.9em 28px 2.6em 2em minmax(30px, 1fr) 2em; gap: 6px; font-size: 0.86rem; }
 }
-.pt .it-nevoeiro line, .ptc .it-nevoeiro line { stroke: rgba(255, 255, 255, 0.85); }
+.painel-tempo .it-nevoeiro line, .ptc .it-nevoeiro line { stroke: rgba(255, 255, 255, 0.85); }
+
+/* Pictogramas junto aos títulos das secções */
+.titulo-icone { display: inline-block; margin-right: 10px; vertical-align: -4px; color: var(--azulejo); }
+.sub-icone { display: inline-block; margin-right: 8px; vertical-align: -4px; color: var(--azulejo); }
+
+/* Comparação europeia nas páginas dos indicadores: a lista da página Europa, mais compacta */
+.ranking-compacto .ranking-trilho { height: 18px; }
+.ranking-compacto .ranking-nome { font-size: 0.9rem; }
+.ranking-compacto .ranking-barra { transform: scaleX(0); transition: transform 0.7s var(--curva); transition-delay: calc(var(--k) * 22ms); }
+.ranking-compacto.visivel .ranking-barra { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .ranking-compacto .ranking-barra { transform: none; transition: none; } }
+@media (max-width: 560px) {
+  .europa-faixa .ranking-colunas, .ranking-compacto .ranking-linha { grid-template-columns: minmax(92px, 118px) 1fr auto; gap: 10px; }
+  .ranking-compacto .ranking-nome { font-size: 0.84rem; gap: 7px; }
+  .ranking-compacto .ranking-bandeira-caixa { width: 26px; }
+  .ranking-compacto .ranking-bandeira { height: 13px; }
+}
+
+/* Resposta ao toque: os botões e as escolhas encolhem um pouco ao carregar, em todo o site */
+.chip, .segmento, .ele-ganhos-botao, .botao-principal, .botao-secundario, .europa-lista button { transition-property: transform, background-color, border-color, color, box-shadow; transition-duration: 0.18s; transition-timing-function: var(--curva); }
+.chip:active, .segmento:active, .ele-ganhos-botao:active, .botao-principal:active, .botao-secundario:active, .europa-lista button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .chip:active, .segmento:active, .ele-ganhos-botao:active, .botao-principal:active, .botao-secundario:active, .europa-lista button:active { transform: none; } }

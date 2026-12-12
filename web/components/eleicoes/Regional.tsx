@@ -16,7 +16,8 @@ import { Evolucao } from "./Evolucao";
 import { Hemiciclo } from "./Hemiciclo";
 import { MapaVencedores, type AreaMapa } from "./MapaVencedores";
 import { Numeros } from "./Numeros";
-import { Amostra, pct, TabelaResultados } from "./Tabela";
+import { Simbolos } from "./Pecas";
+import { pct, TabelaResultados } from "./Tabela";
 
 export interface EleicaoRegionalCli {
   id: string;
@@ -135,7 +136,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
                     <Hemiciclo cands={cands} rotulo={`Distribuição dos ${nMandatos} mandatos: ${cands.filter((x) => x.mandatos).map((x) => `${x.sigla} ${x.mandatos}`).join(", ")}`} />
                     <ul className="ele-legenda">
                       {cands.filter((x) => x.mandatos).map((x) => (
-                        <li key={x.sigla}><Amostra cores={x.cores} />{x.sigla} <strong>{x.mandatos}</strong></li>
+                        <li key={x.sigla}><Simbolos ids={x.partidos.map((q) => q.id)} cores={x.cores} />{x.sigla} <strong>{x.mandatos}</strong></li>
                       ))}
                     </ul>
                   </div>
@@ -180,7 +181,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
               {legenda.map((id) => (
                 <li key={id}>
                   <button type="button" className="ele-pastilha" aria-pressed={realce === id} onClick={() => setRealce(realce === id ? null : id)}>
-                    <Amostra cores={[corVar(id)]} />{partido(id).sigla}<strong>{Object.values(areas).filter((a) => a.id === id).length}</strong>
+                    <Simbolos ids={[id]} cores={[corVar(id)]} />{partido(id).sigla}<strong>{Object.values(areas).filter((a) => a.id === id).length}</strong>
                   </button>
                 </li>
               ))}

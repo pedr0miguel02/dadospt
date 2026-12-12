@@ -8,7 +8,7 @@ import { historicoCamara } from "@/lib/eleicoes";
 import { candidaturas, maioriaAbsoluta, participacao, totalMandatos } from "@/lib/eleicoesCalc";
 import { cssCores } from "@/lib/partidos";
 
-import { Amostra, pct } from "./Pecas";
+import { Simbolos, pct } from "./Pecas";
 
 export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string }) {
   const anos = historicoCamara(codigo).reverse();
@@ -32,7 +32,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
               <p className="ele-historico-data"><a href={pagina}>{data.slice(0, 4)}</a></p>
               <div className="ele-historico-vencedor">
                 <p>
-                  <Amostra cores={v.cores} />
+                  <Simbolos ids={v.partidos.map((q) => q.id)} cores={v.cores} />
                   <strong>{v.sigla}</strong> <span className="numero">{pct(v.pct)} %</span>
                   {n > 0 && <span className="ele-historico-maioria">{maioriaAbsoluta(resultado) ? "maioria absoluta" : "sem maioria absoluta"}</span>}
                 </p>

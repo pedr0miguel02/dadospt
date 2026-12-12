@@ -9,7 +9,8 @@ import { FinancasCamara } from "@/components/autarquias/FinancasCamara";
 import { FundosConcelho } from "@/components/fundos/FundosConcelho";
 import { MeteoConcelho } from "@/components/meteorologia/MeteoConcelho";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
-import { Localizador } from "@/components/Localizador";
+import { CamaraHoje } from "@/components/concelho/CamaraHoje";
+import { MapaDistrito } from "@/components/concelho/MapaDistrito";
 import { Pagina } from "@/components/Pagina";
 import { PerfilTerritorio } from "@/components/PerfilTerritorio";
 import { brasao } from "@/lib/brasoes";
@@ -47,9 +48,6 @@ export default async function PaginaConcelho({ params }: Params) {
   if (!c) notFound();
   const distrito = DISTRITOS.find((d) => d.codigo === c.distrito)!;
   const valores = valoresDoConcelho(c.codigo);
-  const { FORMAS_CONCELHOS } = await import("@/lib/mapaConcelhos");
-  const insular = c.distrito === "20" || c.distrito === "30";
-  const forma = insular ? undefined : FORMAS_CONCELHOS.find((f) => f.codigo === c.codigo)?.d;
   const vizinhos = todos.filter((x) => x.distrito === c.distrito && x.codigo !== c.codigo);
   const nomeDistrito = new Map(DISTRITOS.map((d) => [d.codigo, d.nome]));
   const b = brasao(c.codigo);
@@ -73,6 +71,7 @@ export default async function PaginaConcelho({ params }: Params) {
               Concelho {deDistrito(distrito.nome)}. {valores.length} indicadores do INE, cada um com o valor mais recente
               publicado para o concelho, a posição entre os concelhos (1.º é o valor mais alto) e o valor do país.
             </p>
+            <CamaraHoje codigo={c.codigo} />
             <IrParaTerritorio
               rotulo="Outro concelho"
               tipo="concelho"
@@ -82,7 +81,7 @@ export default async function PaginaConcelho({ params }: Params) {
             />
             <p className="perfil-comparar"><Link href={`/concelhos/comparar?a=${c.slug}`}>Comparar {c.nome} com outro concelho</Link></p>
           </header>
-          <Localizador distrito={c.distrito} concelho={forma} nome={c.nome} />
+          <MapaDistrito codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} doDistrito={todos.filter((x) => x.distrito === c.distrito)} />
         </div>
         <PerfilTerritorio valores={valores} nomeTerritorio={c.nome} />
         <HistoricoCamara codigo={c.codigo} nome={c.nome} />
@@ -100,7 +99,8 @@ export default async function PaginaConcelho({ params }: Params) {
         )}
         <p className="ranking-nota">
           Fonte: Instituto Nacional de Estatística (INE). A fonte de cada valor está na página do indicador.
-          {b && <> Brasão do município: Direção-Geral das Autarquias Locais, <a href={b.pagina} rel="noopener">Portal Autárquico</a>.</>}
+          {b && <> Brasão do município e presidente da Câmara: Direção-Geral das Autarquias Locais, <a href={b.pagina} rel="noopener">Portal Autárquico</a>.</>}
+          {" "}Símbolos dos partidos: registo do Tribunal Constitucional. Limites dos concelhos: CAOP, Direção-Geral do Território.
         </p>
       </div>
     </Pagina>

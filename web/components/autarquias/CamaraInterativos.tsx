@@ -7,7 +7,7 @@
 import { useRef, useState } from "react";
 
 import { indicePonteiro, usePeriodo } from "@/components/GraficosPeriodo";
-import { Seletor } from "@/components/Seletor";
+import { SeletorPeriodo } from "@/components/SeletorPeriodo";
 
 const eur = (v: number) => (v >= 999_995_000
   ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
@@ -84,7 +84,7 @@ export function FfdCamara({ anos }: { anos: FfdAno[] }) {
   const todas = [...new Set(anos.flatMap((a) => a.areas.map((x) => x.area)))];
   return (
     <div className="cm-ffd-caixa">
-      {anos.length > 1 && <Seletor legenda="Ano" opcoes={anos.map((a) => ({ valor: a.ano, rotulo: a.ano }))} valor={atual.ano} onMudar={setAno} />}
+      {anos.length > 1 && <SeletorPeriodo legenda="Ano" opcoes={anos.map((a) => ({ valor: a.ano, rotulo: a.ano }))} valor={atual.ano} onMudar={setAno} />}
       <ul className="cm-ffd" aria-live="polite">
         {todas.map((area) => {
           const v = atual.areas.find((x) => x.area === area)?.valor;

@@ -16,6 +16,7 @@
     python -m pipeline financas-locais [--forcar]  # DGAL: dívida, prazo de pagamentos, contas, trabalhadores e FFD
     python -m pipeline paises [--forcar]        # ficha de cada Estado-membro da UE (uma vez por semana)
     python -m pipeline brasoes [--forcar]       # brasões dos municípios (DGAL), só quando é preciso
+    python -m pipeline simbolos [--forcar]      # símbolos dos partidos (Tribunal Constitucional)
     python -m pipeline eurostat [--minutos N]   # cópias dos indicadores do Eurostat sem página própria
     python -m pipeline bportugal [--minutos N]  # cópias dos indicadores do Banco de Portugal sem página própria
     python -m pipeline fontes [--minutos N]     # cópias dos indicadores do BCE, CE, SNS, OCDE e Banco Mundial sem página própria
@@ -107,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
     pa_ue.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
     br = sub.add_parser("brasoes", help="brasões dos municípios (Portal Autárquico da DGAL), para as páginas dos concelhos")
     br.add_argument("--forcar", action="store_true", help="descarrega de novo todas as imagens")
+    si = sub.add_parser("simbolos", help="símbolos dos partidos (registo do Tribunal Constitucional), para as eleições")
+    si.add_argument("--forcar", action="store_true", help="descarrega de novo todas as imagens")
     s = sub.add_parser("sondar", help="mostra o que uma fonte devolve, para preencher o catálogo")
     s.add_argument("adaptador", choices=["ine", "bpstat", "eurostat", "bce", "ocde", "petroleo", "sns", "manual", "bancomundial"])
     s.add_argument("parametros", nargs="+", help='pares chave=valor, ex.: varcd=0008273 ou filtros=\'{"geo":"PT"}\'')
@@ -167,6 +170,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "brasoes":
         from .brasoes import recolher as recolher_brasoes
         recolher_brasoes(forcar=args.forcar)
+        return 0
+
+    if args.comando == "simbolos":
+        from .simbolos import recolher as recolher_simbolos
+        recolher_simbolos(forcar=args.forcar)
         return 0
 
     if args.comando == "na-fonte":

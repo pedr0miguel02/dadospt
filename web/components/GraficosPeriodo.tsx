@@ -111,8 +111,9 @@ export function BarrasPeriodos({ periodos, classes, rotulo, altura = 140, eixo =
             return (
               <li key={q.longo} className={`${k === atual ? "ativo" : ""} ${q.tom ?? ""}`}>
                 <span className="gp-coluna" style={{ height: `${(total / max) * 100}%`, minHeight: total > 0 ? 2 : 0 }}>
+                  {/* Cada parte ocupa a sua fração da coluna (somam 1: com valores abaixo de 1, o flex deixaria a coluna meio vazia) */}
                   {q.partes.map((v, j) => (
-                    <span key={j} className={classes[j] ?? ""} style={{ flexGrow: v, flexBasis: 0 }} />
+                    <span key={j} className={classes[j] ?? ""} style={{ flexGrow: total > 0 ? v / total : 0, flexBasis: 0 }} />
                   )).reverse()}
                 </span>
                 {q.marca != null && <span className="gp-marca" style={{ bottom: `${(q.marca / max) * 100}%` }} />}

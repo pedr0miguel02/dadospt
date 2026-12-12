@@ -11,7 +11,7 @@ import { useLayoutEffect, useRef } from "react";
 import { fundoCores, type Candidatura } from "@/lib/eleicoesCalc";
 import { numero } from "@/lib/formato";
 
-import { Amostra, Diferenca, pct } from "./Pecas";
+import { Amostra, Simbolos, Diferenca, pct } from "./Pecas";
 
 export { Amostra, Diferenca, pct };
 
@@ -74,13 +74,13 @@ export function TabelaResultados({ cands, legenda, mostrarMandatos = true, anter
                 {onEscolher ? (
                   <button type="button" className="ele-cand ele-cand-botao" aria-pressed={ativo} onClick={() => onEscolher(ativo ? null : chave)}
                     title={ativo ? "Deixar de realçar nos mapas" : "Ver nos mapas onde ganhou"}>
-                    <Amostra cores={c.cores} />
+                    <Simbolos ids={c.partidos.map((q) => q.id)} cores={c.cores} />
                     <span className="ele-sigla">{c.sigla}</span>
                     {c.nome && c.nome !== c.sigla && <span className="ele-nome">{c.nome}</span>}
                   </button>
                 ) : (
                   <span className="ele-cand">
-                    <Amostra cores={c.cores} />
+                    <Simbolos ids={c.partidos.map((q) => q.id)} cores={c.cores} />
                     <span className="ele-sigla">{c.sigla}</span>
                     {c.nome && c.nome !== c.sigla && <span className="ele-nome">{c.nome}</span>}
                   </span>

@@ -191,7 +191,7 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
  * (public/bandeiras, domínio público); a Zona Euro, que não tem bandeira, leva o símbolo do euro.
  * Códigos do Eurostat: a Grécia é EL (ISO: GR). Todas ocupam a mesma largura, para os nomes ficarem alinhados.
  */
-function Bandeira({ codigo }: { codigo: string }) {
+export function Bandeira({ codigo }: { codigo: string }) {
   const f = ficheiroBandeira(codigo);
   if (!f) return <span className="ranking-bandeira-caixa"><span className="ranking-euro" aria-hidden="true">€</span></span>;
   return <span className="ranking-bandeira-caixa"><img className="ranking-bandeira" src={f} width={larguraBandeira(codigo, 16)} height={16} alt="" decoding="async" /></span>;

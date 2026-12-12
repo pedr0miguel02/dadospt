@@ -56,6 +56,12 @@
 
 /* Cor de uma candidatura */
 .ele-cor { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+/* Símbolos dos partidos (os de uma coligação lado a lado) */
+.ele-simbolos { display: inline-flex; flex: none; align-items: center; gap: 3px; vertical-align: middle; }
+.ele-simbolo { display: block; width: auto; max-height: 18px; object-fit: contain; border-radius: 2px; }
+.ele-simbolos .ele-cor { width: 10px; height: 10px; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .ele-simbolo { padding: 1px; background: #f1f3f4; border-radius: 3px; } }
+:root[data-theme="dark"] .ele-simbolo { padding: 1px; background: #f1f3f4; border-radius: 3px; }
 
 /* Participação, abstenção, votantes... */
 .ele-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 2px; border-radius: 14px; overflow: hidden; }
@@ -356,12 +362,12 @@
 
 /* Autárquicas: os partidos que ganharam câmaras, como botões */
 .ele-ganhos-botao {
-  display: grid; grid-template-columns: 14px auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; width: 100%;
+  display: grid; grid-template-columns: minmax(14px, max-content) auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; width: 100%;
   padding: 6px 8px; margin: -6px -8px; border: 0; border-radius: 10px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
   transition: background-color 0.2s var(--curva);
 }
 .ele-ganhos-botao:hover, .ele-ganhos-botao[aria-pressed="true"] { background: var(--superficie); }
-.ele-ganhos-botao .ele-cor { grid-row: 1; align-self: center; }
+.ele-ganhos-botao .ele-cor, .ele-ganhos-botao .ele-simbolos { grid-row: 1; align-self: center; justify-self: center; }
 .ele-ganhos-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 0; }
 .ele-ganhos-lista li.apagado { opacity: 0.4; }
 

@@ -7,15 +7,22 @@
 
 /* Linha dos dias da chuva */
 .mt-dias { margin: 4px 0 22px; padding: 16px 18px 10px; background: var(--superficie); border-radius: 16px; }
-.mt-dias-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 10px; font-size: 0.86rem; font-weight: 650; color: var(--tinta-2); }
-.mt-dias-titulo span { font-weight: 400; }
+.mt-dias-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin: 0 0 8px; }
+.mt-dias-titulo { margin: 0; font-size: 0.86rem; font-weight: 650; color: var(--tinta-2); }
+.mt-dias-escolhido { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 0.86rem; color: var(--tinta-2); }
+.mt-dias-dia { font-weight: 750; color: var(--tinta); }
+.mt-dias-escolhido b { font-size: 1.05rem; color: var(--azulejo); }
+.mt-dias-ajuda { margin: -4px 0 12px; font-size: 0.8rem; color: var(--tinta-3); }
 .mt-dias-titulo b { color: var(--tinta); font-variant-numeric: tabular-nums; }
 .mt-dias-barras { display: flex; align-items: stretch; gap: 3px; list-style: none; margin: 0; padding: 0; }
 .mt-dias-barras li { flex: 1; min-width: 0; display: grid; grid-template-rows: 84px auto; gap: 4px; }
 .mt-dias-barras button { display: flex; align-items: flex-end; height: 100%; padding: 0; border: 0; border-radius: 4px 4px 0 0; background: transparent; cursor: pointer; }
 .mt-dias-barras button:hover { background: color-mix(in srgb, var(--azulejo) 8%, transparent); }
 .mt-dias-barras button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
-.mt-dias-barra { display: block; width: 100%; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--azulejo) 38%, var(--superficie-2)); transition: background 0.15s ease; }
+.mt-dias-barra { display: block; width: 100%; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--azulejo) 38%, var(--superficie-2)); transform-origin: bottom; transition: background 0.15s ease, height 0.4s var(--curva), scale 0.2s var(--mola); animation: mt-cresce 0.6s var(--curva) both; animation-delay: calc(var(--k, 0) * 18ms); }
+.mt-dias-barras button:active .mt-dias-barra { scale: 1 0.96; }
+@keyframes mt-cresce { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .mt-dias-barra { animation: none; transition: background 0.15s ease; } }
 .mt-dias-barras button[aria-pressed="true"] .mt-dias-barra { background: var(--azulejo); }
 .mt-dias-rotulo { display: grid; justify-items: center; font-size: 0.68rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; line-height: 1.15; }
 .mt-dias-rotulo small { font-size: 0.62rem; }
@@ -107,7 +114,7 @@
 @property --brilho { syntax: "<color>"; inherits: true; initial-value: rgba(255, 200, 150, 0.35); }
 .mt-painel-seccao { display: grid; gap: 10px; margin-bottom: 18px; }
 .mt-painel-nota { margin: 0; font-size: 0.8rem; color: var(--tinta-3); max-width: 80ch; }
-.pt {
+.painel-tempo {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr); gap: 26px;
   padding: 26px; border-radius: 30px; color: #fff;
@@ -118,7 +125,7 @@
   transition: --ceu-1 0.9s ease, --ceu-2 0.9s ease, --brilho 0.9s ease;
 }
 /* Isóbaras: anéis finos, como numa carta do tempo */
-.pt::before {
+.painel-tempo::before {
   content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
   background:
     repeating-radial-gradient(circle at 18% 112%, rgba(255, 255, 255, 0.075) 0 1px, transparent 1.5px 46px),
@@ -133,7 +140,7 @@
   .pt-mapa-caixa > svg { width: 183.908%; max-width: none; max-height: none; margin: -2.299% 0 0 -82.184%; }
   .pt-so-largo { display: none; }
 }
-@container (min-width: 560px) { .pt-ilhas { display: none; } }
+@container (min-width: 560px) { .pt-mapa .pt-ilhas { display: none; } }
 .pt-terra { fill: rgba(255, 255, 255, 0.13); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; stroke-linejoin: round; }
 .pt-caixa { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.2); stroke-width: 1; }
 .pt-caixa-nome { font-size: 12px; font-weight: 650; fill: rgba(255, 255, 255, 0.75); }
@@ -147,8 +154,8 @@
 .pt-temp-min { font-size: 11.5px; font-weight: 600; fill: rgba(255, 255, 255, 0.72); }
 .pt-aviso { fill: none; stroke-width: 2.2; }
 .pt-aviso-amarelo { stroke: #f2c200; } .pt-aviso-laranja { stroke: #ee8326; } .pt-aviso-vermelho { stroke: #ff4d5e; }
-.pt .it-nuvem { fill: #ffffff; stroke: rgba(10, 20, 40, 0.18); }
-.pt .it-nuvem.escura { fill: #d5dbe4; }
+.painel-tempo .it-nuvem { fill: #ffffff; stroke: rgba(10, 20, 40, 0.18); }
+.painel-tempo .it-nuvem.escura { fill: #d5dbe4; }
 .pt-mapa-nota { margin: 0; min-height: 1.4em; font-size: 0.86rem; color: rgba(255, 255, 255, 0.85); }
 
 .pt-painel { display: grid; align-content: start; gap: 16px; min-width: 0; padding: 22px; border-radius: 24px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); }
@@ -203,14 +210,14 @@
 .pt-barra { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); }
 .pt-barra i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 @media (max-width: 960px) {
-  .pt { grid-template-columns: minmax(0, 1fr); padding: 18px; border-radius: 24px; }
+  .painel-tempo { grid-template-columns: minmax(0, 1fr); padding: 18px; border-radius: 24px; }
 }
 @media (max-width: 480px) {
   .pt-max { font-size: 3.6rem; }
   .pt-dias button { grid-template-columns: 50px 28px 32px 28px minmax(30px, 1fr) 28px; gap: 6px; padding: 6px 6px; font-size: 0.86rem; }
   .pt-painel { padding: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .pt { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .painel-tempo { transition: none; } }
 
 /* ===== Avisos numa linha do tempo ===== */
 .la { display: grid; gap: 14px; }
@@ -389,4 +396,26 @@
   .lua-quando, .lua-fase { text-align: center; }
   .lua-fase { font-size: 2.1rem; }
   .lua-dados { margin-top: 16px; }
+}
+
+/* Movimento ao escolher uma localidade ou um dia: o quadro da previsão entra por partes, o ícone
+   aparece com uma pequena mola, as barras dos dias deslizam para os novos valores. Sem nada disto
+   com "reduzir movimento". */
+.pt-agora > * { animation: pt-entra 0.42s var(--curva) both; }
+.pt-agora > :nth-child(2) { animation-delay: 40ms; }
+.pt-agora > :nth-child(3) { animation-delay: 80ms; }
+.pt-agora > :nth-child(4) { animation-delay: 110ms; }
+.pt-agora > :nth-child(5) { animation-delay: 140ms; }
+@keyframes pt-entra { from { opacity: 0; transform: translateY(8px); } }
+.pt-grande > :first-child { animation: pt-icone 0.6s var(--mola) both; }
+@keyframes pt-icone { from { opacity: 0; transform: scale(0.72) rotate(-6deg); } }
+.pt-chuva i { transition: height 0.5s var(--curva); }
+.pt-barra i { transition: left 0.5s var(--curva), width 0.5s var(--curva), background 0.5s var(--curva); }
+.pt-dias button, .pt-ilhas button { transition: background-color 0.2s var(--curva), transform 0.18s var(--curva); }
+.pt-dias button:active, .pt-ilhas button:active { transform: scale(0.98); }
+.pt-cidade.ativa .pt-alvo { transform-box: fill-box; transform-origin: center; animation: pt-alvo 0.5s var(--mola) both; }
+@keyframes pt-alvo { from { transform: scale(0.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pt-agora > *, .pt-grande > :first-child, .pt-cidade.ativa .pt-alvo { animation: none; }
+  .pt-chuva i, .pt-barra i { transition: none; }
 }

@@ -2,6 +2,7 @@
  * Página de cada concelho: a previsão para a capital do distrito, os avisos do IPMA para o distrito (ou
  * região), o perigo de incêndio rural de hoje e amanhã e a chuva dos últimos dias.
  */
+import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
 
 import { BarrasPeriodos } from "@/components/GraficosPeriodo";
@@ -88,11 +89,11 @@ export function MeteoConcelho({ codigo, distrito, nomeDistrito }: { codigo: stri
           </div>
         );
       })()}
-      <h3 className="mt-concelho-sub">Avisos {onde}</h3>
+      <h3 className="mt-concelho-sub"><IconeTema tema="aviso" tamanho={22} classe="sub-icone" />Avisos {onde}</h3>
       <AvisosConcelho avisos={avisos} lido={d.avisos_lidos ?? d.atualizado} onde={onde} />
       {incendio.length > 0 && (
         <>
-          <h3 className="mt-concelho-sub">Perigo de incêndio rural</h3>
+          <h3 className="mt-concelho-sub"><IconeTema tema="incendio" tamanho={22} classe="sub-icone" />Perigo de incêndio rural</h3>
           <ul className="mt-incendio-dias">
             {incendio.map((x) => (
               <li key={x.data}>
@@ -105,7 +106,7 @@ export function MeteoConcelho({ codigo, distrito, nomeDistrito }: { codigo: stri
       )}
       {chuva.length > 1 && (
         <>
-          <h3 className="mt-concelho-sub">Chuva nos últimos {chuva.length} dias</h3>
+          <h3 className="mt-concelho-sub"><IconeTema tema="chuva" tamanho={22} classe="sub-icone" />Chuva nos últimos {chuva.length} dias</h3>
           <BarrasPeriodos
             periodos={chuva.map((x) => ({
               curto: DIA_CURTO.format(new Date(`${x.data}T12:00:00Z`)),

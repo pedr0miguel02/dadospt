@@ -11,7 +11,7 @@
 import { useState } from "react";
 
 import { Leitura } from "@/components/GraficosPeriodo";
-import { Seletor } from "@/components/Seletor";
+import { SeletorPeriodo } from "@/components/SeletorPeriodo";
 import type { Parcela } from "@/lib/contasCamaras";
 
 const W = 1000;
@@ -99,7 +99,7 @@ export function FluxoDinheiro({ anos, nome }: { anos: ContasAno[]; nome: string 
     <figure className={`fx${emFoco ? " fx-focado" : ""}`}>
       {anos.length > 1 && (
         <div className="fx-anos">
-          <Seletor legenda="Ano" opcoes={anos.map((a) => ({ valor: a.ano, rotulo: a.ano }))} valor={atual.ano} onMudar={setAno} />
+          <SeletorPeriodo legenda="Ano" opcoes={anos.map((a) => ({ valor: a.ano, rotulo: a.ano }))} valor={atual.ano} onMudar={setAno} />
         </div>
       )}
       <Leitura periodo={atual.ano} linhas={linhas} classe="fx-leitura" />

@@ -23,10 +23,13 @@ const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "short"
 const MES = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", month: "short" });
 const data = (d: string) => new Date(`${d}T12:00:00Z`);
 const dia = (d: string) => DIA.format(data(d)).replace(/\./g, "");
+const DIA_LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+const diaLongo = (d: string) => DIA_LONGO.format(data(d)).replace(/^./, (c) => c.toUpperCase());
 
 export function Precipitacao({ datas, valores, url }: { datas: string[]; valores: Record<string, Record<string, number>>; url: string }) {
   const [geo, setGeo] = useState<Geometria | null>(null);
-  const [periodo, setPeriodo] = useState(datas[datas.length - 1]);
+  // Abre no dia mais recente com chuva em algum concelho (um dia seco daria um mapa vazio); sem nenhum, o último
+  const [periodo, setPeriodo] = useState(() => [...datas].reverse().find((d) => Object.values(valores[d] ?? {}).some((v) => v >= 1)) ?? datas[datas.length - 1]);
   useEffect(() => {
     let vivo = true;
     carregar("concelho", null, true).then((g) => { if (vivo) setGeo(g); });
@@ -38,10 +41,16 @@ export function Precipitacao({ datas, valores, url }: { datas: string[]; valores
   return (
     <>
       <div className="mt-dias">
-        <p className="mt-dias-titulo">
-          Concelhos com chuva (1 mm ou mais) em cada dia
-          {escolhido && <span>{dia(escolhido.d)}: <b>{escolhido.n}</b> de {escolhido.total}</span>}
-        </p>
+        <div className="mt-dias-cabeca">
+          <p className="mt-dias-titulo">Quantos concelhos tiveram chuva em cada dia</p>
+          {escolhido && (
+            <p className="mt-dias-escolhido" aria-live="polite">
+              <span className="mt-dias-dia">{diaLongo(escolhido.d)}</span>
+              <span><b>{escolhido.n}</b> de {escolhido.total} concelhos com 1{"\u00a0"}mm ou mais</span>
+            </p>
+          )}
+        </div>
+        <p className="mt-dias-ajuda">Cada barra é um dia: quanto mais alta, mais concelhos tiveram chuva. Escolha um dia para o ver no mapa.</p>
         <ol className="mt-dias-barras">
           {comChuva.map((x, k) => {
             const primeiroDoMes = k === 0 || x.d.slice(8) === "01";
@@ -54,7 +63,7 @@ export function Precipitacao({ datas, valores, url }: { datas: string[]; valores
                   title={`${dia(x.d)}: ${x.n} concelhos`}
                   onClick={() => setPeriodo(x.d)}
                 >
-                  <span className="mt-dias-barra" style={{ height: `${Math.max((x.n / max) * 100, 3)}%` }} />
+                  <span className="mt-dias-barra" style={{ height: `${Math.max((x.n / max) * 100, 3)}%`, "--k": k } as React.CSSProperties} />
                 </button>
                 <span className="mt-dias-rotulo" aria-hidden="true">
                   {Number(x.d.slice(8))}
@@ -71,6 +80,7 @@ export function Precipitacao({ datas, valores, url }: { datas: string[]; valores
         geometria={geo}
         periodo={periodo}
         onPeriodo={setPeriodo}
+        semSeletorPeriodo
         dados={{ periodos: datas, frequencia: "diaria", unidade: "milímetros", casas: 1, continente: true, valores, total: {}, fonte: "IPMA", url }}
         escala={escala}
         textos={{

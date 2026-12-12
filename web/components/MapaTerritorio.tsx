@@ -51,7 +51,7 @@ export interface TextosTerritorio {
 
 const LIMITE_LISTA_IMAGEM = 30;
 
-export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo, onPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
+export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo, onPeriodo, semSeletorPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
   dados: DadosTerritorio;
   nome: string;
   nivel: Nivel;
@@ -60,6 +60,8 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
   /** Período e área escolhidos de fora (ex.: o simulador do IMI), em vez de só dentro do mapa. */
   periodo?: string;
   onPeriodo?: (p: string) => void;
+  /** Sem o seletor de período, quando o período se escolhe noutro sítio da página (ex.: a linha dos dias da chuva). */
+  semSeletorPeriodo?: boolean;
   escolhido?: string | null;
   onEscolher?: (codigo: string | null) => void;
   /** Classes de cor próprias, em vez das calculadas a partir dos quintis. */
@@ -131,7 +133,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
   return (
     <div className="por-distrito">
       <div className="por-distrito-controlos">
-        {dados.periodos.length > 1 && (
+        {dados.periodos.length > 1 && !semSeletorPeriodo && (
           <SeletorPeriodo
             legenda={freq === "letivo" ? "Ano letivo" : freq === "anual" ? "Ano" : "Período"}
             opcoes={dados.periodos.map((p) => {

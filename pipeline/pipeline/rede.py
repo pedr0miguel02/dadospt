@@ -44,6 +44,9 @@ SERVIDORES_OFICIAIS = frozenset({
     "api.ipma.pt",
     "portalautarquico.dgal.gov.pt",
     "presidencia.pt",
+    "www.tribunalconstitucional.pt",
+    # Sítios oficiais dos partidos (símbolos atuais)
+    "ps.pt", "www.psd.pt", "iniciativaliberal.pt", "partidolivre.pt", "www.pan.com.pt", "mpt.pt", "voltportugal.org",
 })
 
 CONTACTO = os.environ.get("CONTACTO_PROJETO", "contacto-por-definir")

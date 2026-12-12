@@ -32,7 +32,8 @@ import { Hemiciclo } from "./Hemiciclo";
 import { MapaMundo } from "./MapaMundo";
 import { MapaVencedores, type AreaMapa } from "./MapaVencedores";
 import { NOMES_CIRCULOS, Numeros } from "./Numeros";
-import { Amostra, pct, TabelaResultados } from "./Tabela";
+import { Simbolos } from "./Pecas";
+import { pct, TabelaResultados } from "./Tabela";
 
 export type TipoNacional = "legislativas" | "presidenciais" | "europeias";
 
@@ -253,9 +254,9 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
   }, [fregsConc, concelho, terrValido, e, concDoAno, concelhos, tipo, temPaises, pr]);
 
   // Aparência de um partido/candidato pela chave (para as listas fora da tabela)
-  const aspeto = (k: string): { sigla: string; cores: string[] } => {
-    if (pr) return { sigla: k, cores: [cands.find((c) => c.sigla === k)?.cor ?? corVar(candidaturas(e.total, e.id).find((c) => c.sigla === k)?.id ?? "outros")] };
-    return { sigla: partido(k).sigla, cores: [corVar(k)] };
+  const aspeto = (k: string): { sigla: string; cores: string[]; partidos: { id: string }[] } => {
+    if (pr) return { sigla: k, cores: [cands.find((c) => c.sigla === k)?.cor ?? corVar(candidaturas(e.total, e.id).find((c) => c.sigla === k)?.id ?? "outros")], partidos: [] };
+    return { sigla: partido(k).sigla, cores: [corVar(k)], partidos: [{ id: k }] };
   };
 
   // Evolução no mesmo âmbito (território, ou concelho)
@@ -376,7 +377,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                           {comLugar.map((c) => (
                             <li key={c.sigla}>
                               <button type="button" className="ele-pastilha" aria-pressed={simul.has(c.sigla)} onClick={() => alternarSimul(c.sigla)}>
-                                <Amostra cores={c.cores} />{c.sigla}<strong>{c.mandatos}</strong>
+                                <Simbolos ids={c.partidos.map((q) => q.id)} cores={c.cores} />{c.sigla}<strong>{c.mandatos}</strong>
                               </button>
                             </li>
                           ))}
@@ -393,7 +394,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                       </div>
                     ) : (
                       <ul className="ele-legenda">
-                        {comLugar.map((x) => <li key={x.sigla}><Amostra cores={x.cores} />{x.sigla} <strong>{x.mandatos}</strong></li>)}
+                        {comLugar.map((x) => <li key={x.sigla}><Simbolos ids={x.partidos.map((q) => q.id)} cores={x.cores} />{x.sigla} <strong>{x.mandatos}</strong></li>)}
                       </ul>
                     )}
                   </div>
@@ -415,7 +416,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                             <tr key={id} className={realce === id ? "ativo" : realce ? "apagado" : undefined}>
                               <th scope="row">
                                 <button type="button" className="ele-cand-botao" aria-pressed={realce === id} onClick={() => setRealce(realce === id ? null : id)}>
-                                  <Amostra cores={a.cores} /><span className="ele-sigla">{a.sigla}</span>
+                                  <Simbolos ids={a.partidos.map((q) => q.id)} cores={a.cores} /><span className="ele-sigla">{a.sigla}</span>
                                 </button>
                               </th>
                               {ambito.cols.map((c) => <td key={c.nome} className="ele-num">{c.g.get(id) ?? "–"}</td>)}
@@ -505,7 +506,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
 /** Os partidos (ou candidatos) que ficaram à frente em algum lado: carregar mostra onde. */
 function Pastilhas({ ids, aspeto, realce, onRealce }: {
-  ids: string[]; aspeto: (k: string) => { sigla: string; cores: string[] }; realce: string | null; onRealce: (k: string | null) => void;
+  ids: string[]; aspeto: (k: string) => { sigla: string; cores: string[]; partidos: { id: string }[] }; realce: string | null; onRealce: (k: string | null) => void;
 }) {
   if (!ids.length) return null;
   return (
@@ -517,7 +518,7 @@ function Pastilhas({ ids, aspeto, realce, onRealce }: {
           return (
             <li key={id}>
               <button type="button" className="ele-pastilha" aria-pressed={realce === id} onClick={() => onRealce(realce === id ? null : id)}>
-                <Amostra cores={a.cores} />{a.sigla}
+                <Simbolos ids={a.partidos.map((q) => q.id)} cores={a.cores} />{a.sigla}
               </button>
             </li>
           );
@@ -550,7 +551,7 @@ export function Freguesias({ fregs, pr, realce, chave, onEscolher }: {
             <span className="ele-freg-nome">{nome}</span>
             {v ? (
               <span className="ele-freg-venc">
-                <Amostra cores={v.cores} />
+                <Simbolos ids={v.partidos.map((q) => q.id)} cores={v.cores} />
                 <span className="ele-sigla">{v.sigla}</span>
                 <span className="ele-pct">{pct(v.pct)} %</span>
               </span>

@@ -4,7 +4,7 @@
  */
 import Link from "@/components/Ligacao";
 
-import { Amostra } from "@/components/eleicoes/Pecas";
+import { Simbolos } from "@/components/eleicoes/Pecas";
 import { vencedor } from "@/lib/eleicoesCalc";
 import type { EleicaoAutarquica } from "@/lib/eleicoes";
 import { corVar, ordemEspetro, partido } from "@/lib/partidos";
@@ -52,7 +52,7 @@ export function MudancasCamaras({ antes, agora, concelhos }: { antes: EleicaoAut
       <ul className="mud-saldos" aria-label={`Câmaras ganhas menos câmaras perdidas entre ${anoA} e ${anoB}`}>
         {saldos.map(([id, s]) => (
           <li key={id}>
-            <Amostra cores={[corVar(id)]} />
+            <Simbolos ids={[id]} cores={[corVar(id)]} />
             <span>{nomeId(id)}</span>
             <b data-sinal={s > 0 ? "mais" : "menos"}>{s > 0 ? `+${s}` : `−${-s}`}</b>
           </li>
@@ -62,10 +62,10 @@ export function MudancasCamaras({ antes, agora, concelhos }: { antes: EleicaoAut
         {lista.map((t) => (
           <li key={`${t.de}>${t.para}`}>
             <span className="mud-par">
-              <span className="mud-de"><Amostra cores={[corVar(t.de)]} /> {nomeId(t.de)}</span>
+              <span className="mud-de"><Simbolos ids={[t.de]} cores={[corVar(t.de)]} /> {nomeId(t.de)}</span>
               <span aria-hidden="true" className="mud-seta">→</span>
               <span className="sr-only">para</span>
-              <span className="mud-para"><Amostra cores={[corVar(t.para)]} /> {nomeId(t.para)}</span>
+              <span className="mud-para"><Simbolos ids={[t.para]} cores={[corVar(t.para)]} /> {nomeId(t.para)}</span>
               <b className="mud-n">{t.lista.length}</b>
             </span>
             <span className="mud-concelhos">

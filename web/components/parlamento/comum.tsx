@@ -6,7 +6,12 @@
  * abertos), o chip de um grupo, a disposição dos lugares no hemiciclo e o sentido de voto de cada
  * grupo e de cada deputado numa votação, tal como a Assembleia o regista.
  */
+import TAMANHOS from "@/lib/simbolosPartidos.json";
 import { semJuntor } from "@/lib/texto";
+
+const SIMBOLOS = TAMANHOS as unknown as Record<string, [number, number]>;
+/** A sigla do grupo parlamentar -> o símbolo do partido (registo do Tribunal Constitucional). */
+const SIMBOLO_GP: Record<string, string> = { PS: "ps", PSD: "psd", CH: "ch", IL: "il", L: "livre", PCP: "pcp", BE: "be", "CDS-PP": "cds", PAN: "pan", JPP: "jpp", PEV: "pev" };
 
 export type Sentido = "favor" | "contra" | "abstencao";
 export const SENTIDOS: { chave: Sentido; rotulo: string; plural: string }[] = [
@@ -89,7 +94,11 @@ export function ChipGrupo({ g, nomes }: { g: string; nomes: Record<string, strin
   const conhecido = sigla in nomes;
   return (
     <span className="gp" data-gp={conhecido ? sigla : undefined} title={nomes[sigla] ? semJuntor(nomes[sigla]) : sigla}>
-      <i aria-hidden="true" />
+      {SIMBOLOS[SIMBOLO_GP[sigla]] ? (
+        <img className="gp-simbolo" src={`/partidos/${SIMBOLO_GP[sigla]}.webp`} alt="" width={16} height={16} loading="lazy" decoding="async" />
+      ) : (
+        <i aria-hidden="true" />
+      )}
       {n ? `${n} do ${sigla}` : sigla}
     </span>
   );

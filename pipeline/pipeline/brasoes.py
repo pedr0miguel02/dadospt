@@ -1,5 +1,8 @@
-"""Brasões dos 308 municípios, tal como aparecem na página de cada concelho no Portal Autárquico
-da DGAL (https://portalautarquico.dgal.gov.pt/pt-PT/entidades-locais/concelhos/).
+"""Brasões dos 308 municípios e o nome do presidente da câmara, tal como aparecem na página de cada
+concelho no Portal Autárquico da DGAL (https://portalautarquico.dgal.gov.pt/pt-PT/entidades-locais/concelhos/).
+
+O presidente da câmara vai para `data/autarquias/presidentes.json` (o nome, a página e a data em que a
+página foi lida). É um cargo público; o site mostra só o nome, com a fonte.
 
 Cada brasão é guardado em `web/public/brasoes/<código>.webp`, numa versão pequena (altura de
 BRASAO_ALTURA píxeis, o dobro do maior tamanho em que o site o mostra). O índice
@@ -29,6 +32,7 @@ from .rede import Cliente, FonteIndisponivel, PedidoInvalido
 
 RAIZ = Path(__file__).resolve().parents[2]
 INDICE = RAIZ / "data" / "autarquias" / "brasoes.json"
+PRESIDENTES = RAIZ / "data" / "autarquias" / "presidentes.json"
 PASTA = RAIZ / "web" / "public" / "brasoes"
 SERVIDOR = "https://portalautarquico.dgal.gov.pt"
 LISTA = f"{SERVIDOR}/pt-PT/entidades-locais/concelhos/"
@@ -50,6 +54,27 @@ def imagem_brasao(pagina: str) -> str | None:
     """Endereço da imagem do brasão na página de um concelho (o ficheiro tem "CoatOfArms" no nome)."""
     m = re.search(r'<img[^>]+src="([^"]*CoatOfArms[^"]*)"', pagina)
     return urljoin(SERVIDOR, html.unescape(m.group(1))) if m else None
+
+
+_PARTICULAS = {"de", "da", "do", "das", "dos", "e", "d'"}
+
+
+def nome_proprio(nome: str) -> str:
+    """O nome como na DGAL; só quando vem todo em maiúsculas passa a ter só as iniciais em maiúscula."""
+    nome = re.sub(r"\s+", " ", nome).strip()
+    if nome != nome.upper():
+        return nome
+    partes = nome.lower().split(" ")
+    return " ".join(p if (k and p in _PARTICULAS) else p[:1].upper() + p[1:] for k, p in enumerate(partes))
+
+
+def presidente_camara(pagina: str) -> str | None:
+    """O nome em "Presidente Câmara - <nome>" na caixa de informação da página do concelho."""
+    m = re.search(r"<strong>\s*Presidente\s+C(?:&#226;|â)mara\s*-\s*</strong>\s*([^<]+)</div>", pagina)
+    if not m:
+        return None
+    nome = nome_proprio(html.unescape(m.group(1)))
+    return nome or None
 
 
 def fundo_transparente(im):
@@ -123,6 +148,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     antes = anterior.get("municipios", {})
     PASTA.mkdir(parents=True, exist_ok=True)
     resultado: dict[str, dict] = {}
+    presidentes: dict[str, dict] = {}
     mudou = False
     falhas: list[str] = []
     for nome, pagina in concelhos(cliente.obter(LISTA).texto):
@@ -131,7 +157,13 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
             falhas.append(f"{nome}: sem código")
             continue
         try:
-            img = imagem_brasao(cliente.obter(pagina).texto)
+            texto = cliente.obter(pagina).texto
+            img = imagem_brasao(texto)
+            presidente = presidente_camara(texto)
+            if presidente:
+                presidentes[codigo] = {"nome": presidente, "pagina": pagina}
+            else:
+                falhas.append(f"{nome}: página sem presidente da câmara")
         except (FonteIndisponivel, PedidoInvalido) as e:
             falhas.append(f"{nome}: {e}")
             if codigo in antes:
@@ -171,5 +203,12 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
             "atualizado": date.today().isoformat(),
             "municipios": dict(sorted(resultado.items())),
         }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Brasões: {len(resultado)} municípios ({len(falhas)} por resolver)")
+    if presidentes:
+        PRESIDENTES.write_text(json.dumps({
+            "fonte": "Direção-Geral das Autarquias Locais (DGAL), Portal Autárquico",
+            "url": LISTA,
+            "verificado": date.today().isoformat(),
+            "municipios": dict(sorted(presidentes.items())),
+        }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Brasões: {len(resultado)} municípios; presidentes da câmara: {len(presidentes)} ({len(falhas)} por resolver)")
     return mudou

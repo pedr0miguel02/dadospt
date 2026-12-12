@@ -52,7 +52,7 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
   const idades = p.idades.filter((i) => i.F || i.M).map((i) => ({ r: i.de === 70 ? "70 ou mais" : `${i.de} a ${i.de + 9}`, F: i.F, M: i.M }));
   const linhas = grupos.filter((g) => p.grupos[g.sigla]);
   return (
-    <div className="perfil">
+    <div className="perfil perfil-deputados">
       <div className="perfil-sexos">
         <p className="perfil-total">
           <b className="cor-mulheres">{n(totalF)}</b> mulheres e <b className="cor-homens">{n(total - totalF)}</b> homens: as mulheres são {pct(totalF, total)} dos deputados.

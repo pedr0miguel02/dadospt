@@ -107,7 +107,7 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
   const detalhe = sobre ? locais.find((l) => l.id === sobre) : null;
 
   return (
-    <div className="pt" style={{ "--ceu-1": c1, "--ceu-2": c2, "--brilho": brilho } as React.CSSProperties} data-ceu={ceu}>
+    <div className="painel-tempo" style={{ "--ceu-1": c1, "--ceu-2": c2, "--brilho": brilho } as React.CSSProperties} data-ceu={ceu}>
       <div className="pt-mapa">
         {/* Num ecrã estreito, o CSS recorta o mapa ao continente (consultas de contentor) e as ilhas passam para a lista por baixo */}
         <div className="pt-mapa-caixa">

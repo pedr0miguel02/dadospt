@@ -24,7 +24,8 @@ import { Seletor } from "../Seletor";
 import { MapaVencedores, type AreaMapa } from "./MapaVencedores";
 import { Freguesias } from "./Nacional";
 import { NOMES_CIRCULOS, Numeros } from "./Numeros";
-import { Amostra, pct, TabelaResultados } from "./Tabela";
+import { Simbolos } from "./Pecas";
+import { pct, TabelaResultados } from "./Tabela";
 
 export interface AnoAutarquicas {
   id: string;
@@ -334,7 +335,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                     return (
                       <li key={g.id}>
                         <button type="button" className="ele-pastilha" aria-pressed={realce === g.id} onClick={() => setRealce(realce === g.id ? null : g.id)}>
-                          <Amostra cores={[corVar(g.id)]} />{g.id === "gce" ? "Grupos de cidadãos" : p.sigla}<strong>{g.total}</strong>
+                          <Simbolos ids={[g.id]} cores={[corVar(g.id)]} />{g.id === "gce" ? "Grupos de cidadãos" : p.sigla}<strong>{g.total}</strong>
                         </button>
                       </li>
                     );
@@ -439,7 +440,7 @@ function Ganhos({ ganhos: gs, n, orgao, comMandatos, realce, onRealce }: {
         {gs.map((g) => (
           <li key={g.id} className={realce && realce !== g.id ? "apagado" : undefined}>
             <button type="button" className="ele-ganhos-botao" aria-pressed={realce === g.id} onClick={() => onRealce(realce === g.id ? null : g.id)}>
-              <Amostra cores={[corVar(g.id)]} />
+              <Simbolos ids={[g.id]} cores={[corVar(g.id)]} />
               <span className="ele-ganhos-nome">{nome(g.id)}</span>
               <span className="ele-ganhos-n numero">{g.total}</span>
               <span className="ele-ganhos-detalhe">
@@ -472,7 +473,7 @@ function TabelaEvolucao({ resumos, anos, marcado }: { resumos: ResumoAno[]; anos
         <tbody>
           {ids.map((id) => (
             <tr key={id}>
-              <th scope="row"><span className="ele-cand"><Amostra cores={[corVar(id)]} /><span className="ele-sigla">{id === "gce" ? "Grupos de cidadãos" : partido(id).sigla}</span></span></th>
+              <th scope="row"><span className="ele-cand"><Simbolos ids={[id]} cores={[corVar(id)]} /><span className="ele-sigla">{id === "gce" ? "Grupos de cidadãos" : partido(id).sigla}</span></span></th>
               {resumos.map((r) => {
                 const c = r.camaras.find((x) => x.id === id);
                 const a = r.id;

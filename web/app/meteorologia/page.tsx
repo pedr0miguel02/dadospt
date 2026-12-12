@@ -51,6 +51,7 @@ export default async function Meteorologia() {
           <Link href="/">Portugal</Link>
         </nav>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="meteorologia" tamanho={56} classe="tema-icone" />
           <h1>Meteorologia</h1>
           <p className="tema-resumo">
             A previsão para os próximos dias, os avisos, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de
@@ -80,6 +81,7 @@ export default async function Meteorologia() {
 
         <section className="parlamento-seccao" aria-labelledby="mt-avisos">
           <h2 id="mt-avisos" className="titulo-seccao">
+            <IconeTema tema="aviso" tamanho={28} classe="titulo-icone" />
             Avisos meteorológicos
             <Info sobre="os avisos">
               O IPMA emite avisos para cada distrito do continente, para quatro áreas da Madeira e para os três grupos de ilhas dos Açores,
@@ -94,6 +96,7 @@ export default async function Meteorologia() {
         {tempo?.uv && Object.keys(tempo.uv.dias).length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-uv">
             <h2 id="mt-uv" className="titulo-seccao">
+              <IconeTema tema="sol" tamanho={28} classe="titulo-icone" />
               Índice ultravioleta
               <Info sobre="o índice ultravioleta">
                 O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha; no mapa,
@@ -108,6 +111,7 @@ export default async function Meteorologia() {
         {tempo?.mar && tempo.mar.locais.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-mar">
             <h2 id="mt-mar" className="titulo-seccao">
+              <IconeTema tema="mar" tamanho={28} classe="titulo-icone" />
               Estado do mar
               <Info sobre="o estado do mar">
                 A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
@@ -121,6 +125,7 @@ export default async function Meteorologia() {
         {d.incendio?.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-incendio">
             <h2 id="mt-incendio" className="titulo-seccao">
+              <IconeTema tema="incendio" tamanho={28} classe="titulo-icone" />
               Perigo de incêndio rural
               <Info sobre="o perigo de incêndio">
                 A classe de perigo de incêndio rural que o IPMA calcula para cada concelho do continente, de reduzido a máximo, a partir das
@@ -134,6 +139,7 @@ export default async function Meteorologia() {
         {datasPrec.length > 0 && p && (
           <section className="parlamento-seccao" aria-labelledby="mt-chuva">
             <h2 id="mt-chuva" className="titulo-seccao">
+              <IconeTema tema="chuva" tamanho={28} classe="titulo-icone" />
               Chuva em cada concelho
               <Info sobre="a precipitação">
                 O valor médio da precipitação acumulada das 0 às 24 horas na área de cada concelho do continente, que o IPMA obtém por
@@ -148,6 +154,7 @@ export default async function Meteorologia() {
         {lua && lua.dias.some((x) => x.data === hoje) && (
           <section className="parlamento-seccao" aria-labelledby="mt-lua">
             <h2 id="mt-lua" className="titulo-seccao">
+              <IconeTema tema="lua" tamanho={28} classe="titulo-icone" />
               Lua
               <Info sobre="a Lua">
                 As fases e a parte do disco iluminada em cada dia são do Observatório Naval dos Estados Unidos (USNO), que publica estes
@@ -163,6 +170,7 @@ export default async function Meteorologia() {
         {tempo?.sismos && tempo.sismos.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-sismos">
             <h2 id="mt-sismos" className="titulo-seccao">
+              <IconeTema tema="sismo" tamanho={28} classe="titulo-icone" />
               Sismos
               <Info sobre="os sismos">
                 Os sismos que a rede sísmica do IPMA localizou nos últimos dias no continente e no mar em volta, na Madeira e nos Açores,

@@ -30,3 +30,15 @@ export function brasao(codigo: string): Brasao | null {
 export function comBrasao(): Set<string> {
   return new Set(Object.entries(indice()?.municipios ?? {}).filter(([, m]) => m.largura).map(([c]) => c));
 }
+
+/** O presidente da câmara de cada município, como no Portal Autárquico (data/autarquias/presidentes.json). */
+interface Presidentes { verificado: string; municipios: Record<string, { nome: string; pagina: string }> }
+let cachePres: Presidentes | null | undefined;
+export function presidenteCamara(codigo: string): { nome: string; pagina: string; verificado: string } | null {
+  if (cachePres === undefined) {
+    const f = path.join(process.cwd(), "..", "data", "autarquias", "presidentes.json");
+    cachePres = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as Presidentes) : null;
+  }
+  const m = cachePres?.municipios[codigo];
+  return m ? { ...m, verificado: cachePres!.verificado } : null;
+}

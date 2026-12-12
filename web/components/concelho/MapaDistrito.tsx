@@ -1,0 +1,80 @@
+/**
+ * O concelho no seu distrito (ou região autónoma), ampliado: os concelhos do distrito com as fronteiras, o
+ * concelho em destaque com um alfinete e o nome, os concelhos à volta mais claros e, no canto, o distrito no
+ * mapa do país. Cada concelho do distrito leva à sua página. Limites: CAOP (DGT), em lib/mapaConcelhos.ts.
+ */
+import { Localizador } from "@/components/Localizador";
+import { FORMAS_CONCELHOS } from "@/lib/mapaConcelhos";
+
+type Caixa = [number, number, number, number];
+
+function caixa(d: string): Caixa {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const m of d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)) {
+    const x = Number(m[1]);
+    const y = Number(m[2]);
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+  }
+  return [x0, y0, x1, y1];
+}
+
+export function MapaDistrito({ codigo, nome, distrito, nomeDistrito, doDistrito }: {
+  codigo: string;
+  nome: string;
+  distrito: string;
+  nomeDistrito: string;
+  /** Os concelhos do mesmo distrito (com o próprio), para as ligações. */
+  doDistrito: { codigo: string; nome: string; slug: string }[];
+}) {
+  const slugs = new Map(doDistrito.map((c) => [c.codigo, c.slug]));
+  const formas = FORMAS_CONCELHOS.map((f) => ({ ...f, caixa: caixa(f.d) }));
+  const dentro = formas.filter((f) => slugs.has(f.codigo));
+  const eu = formas.find((f) => f.codigo === codigo);
+  if (!eu || dentro.length === 0) return null;
+  let [x0, y0, x1, y1] = dentro.reduce<Caixa>((a, f) => [Math.min(a[0], f.caixa[0]), Math.min(a[1], f.caixa[1]), Math.max(a[2], f.caixa[2]), Math.max(a[3], f.caixa[3])], [Infinity, Infinity, -Infinity, -Infinity]);
+  // Folga e proporção (nem demasiado largo nem demasiado alto)
+  const f = Math.max(x1 - x0, y1 - y0) * 0.07;
+  x0 -= f; y0 -= f; x1 += f; y1 += f;
+  let w = x1 - x0;
+  let h = y1 - y0;
+  if (w / h > 1.6) { const nh = w / 1.6; y0 -= (nh - h) / 2; h = nh; }
+  if (h / w > 1.35) { const nw = h / 1.35; x0 -= (nw - w) / 2; w = nw; }
+  const fora = formas.filter((g) => !slugs.has(g.codigo) && g.caixa[2] > x0 && g.caixa[0] < x0 + w && g.caixa[3] > y0 && g.caixa[1] < y0 + h);
+  const [ex0, ey0, ex1, ey1] = eu.caixa;
+  const cx = (ex0 + ex1) / 2;
+  const cy = (ey0 + ey1) / 2;
+  const u = w / 100; // 1 % da largura, para os tamanhos não dependerem da escala do distrito
+  const pequeno = Math.max(ex1 - ex0, ey1 - ey0) < w * 0.16;
+  const rotuloY = cy - (pequeno ? 4.2 * u : 0);
+  const ancora = cx < x0 + w * 0.22 ? "start" : cx > x0 + w * 0.78 ? "end" : "middle";
+  return (
+    <figure className="mapa-distrito">
+      <div className="mapa-distrito-quadro">
+        <svg viewBox={`${x0} ${y0} ${w} ${h}`} role="img" aria-label={`${nome} no mapa ${nomeDistrito.startsWith("Região") ? "da" : "do distrito de"} ${nomeDistrito}`}>
+          {fora.map((g) => <path key={g.codigo} className="md-fora" d={g.d} fillRule="evenodd" />)}
+          {dentro.map((g) => g.codigo === codigo ? null : (
+            <a key={g.codigo} href={`/concelhos/${slugs.get(g.codigo)}`} className="md-ligacao" aria-label={g.nome}>
+              <title>{g.nome}</title>
+              <path className="md-concelho" d={g.d} fillRule="evenodd" />
+            </a>
+          ))}
+          <path className="md-este" d={eu.d} fillRule="evenodd" />
+          {pequeno && (
+            <g className="md-alfinete" transform={`translate(${cx} ${cy})`}>
+              <circle className="md-alfinete-halo" r={2.6 * u} />
+              <circle className="md-alfinete-ponto" r={1.1 * u} strokeWidth={0.45 * u} />
+            </g>
+          )}
+          <text className="md-nome" x={cx} y={rotuloY} textAnchor={ancora} fontSize={4.4 * u} strokeWidth={1.1 * u} dy={pequeno ? 0 : "0.35em"}>{nome}</text>
+        </svg>
+        <div className="mapa-distrito-pais">
+          <Localizador distrito={distrito} nome={nomeDistrito} />
+        </div>
+      </div>
+      <figcaption>{nomeDistrito.startsWith("Região") ? nomeDistrito : `Distrito de ${nomeDistrito}`}: {doDistrito.length} concelhos. Escolha outro no mapa.</figcaption>
+    </figure>
+  );
+}

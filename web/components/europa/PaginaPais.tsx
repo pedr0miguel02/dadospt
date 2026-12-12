@@ -5,56 +5,26 @@
 import { Info } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
-import { FORMAS_PAISES } from "@/lib/formasPaises";
 import { valorComUnidade } from "@/lib/formato";
-import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { fichaPais, indicadoresParaPaises, lugar, lugarBom } from "@/lib/paises";
 import { PAISES_UE, type PaisUE } from "@/lib/paisesUE";
 import { TEMAS } from "@/lib/temas";
 
+import { FichaPais } from "./FichaPais";
+import { MapaRegiao } from "./MapaRegiao";
 import { PosicoesPais, type GrupoTema, type LinhaIndicador } from "./PosicoesPais";
 
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 
-function Territorio({ pais }: { pais: PaisUE }) {
-  const f = FORMAS_PAISES[pais.codigo];
-  if (!f) return null;
-  const folga = 12;
+/** Um anel com a parte dos indicadores em que o país está melhor do que a média da UE. */
+function Anel({ parte, total }: { parte: number; total: number }) {
+  const r = 30;
+  const c = 2 * Math.PI * r;
   return (
-    <figure className="pp-territorio">
-      <svg viewBox={`${-folga} ${-folga} ${f.largura + 2 * folga} ${f.altura + 2 * folga}`} role="img" aria-label={`Desenho do território ${pais.de}`}>
-        <defs>
-          <linearGradient id="pp-relevo" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--pp-terra-1)" />
-            <stop offset="1" stopColor="var(--pp-terra-2)" />
-          </linearGradient>
-        </defs>
-        <path className="pp-sombra" d={f.d} transform="translate(6 8)" />
-        <path className="pp-terra" d={f.d} fill="url(#pp-relevo)" />
-      </svg>
-      {f.ilhas.length > 0 && (
-        <div className="pp-ilhas">
-          {f.ilhas.map((i) => (
-            <figure key={i.nome}>
-              <svg viewBox={`-6 -6 ${i.largura + 12} ${i.altura + 12}`} role="img" aria-label={i.nome}>
-                <path className="pp-terra" d={i.d} fill="url(#pp-relevo)" />
-              </svg>
-              <figcaption>{i.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-    </figure>
-  );
-}
-
-function NaEuropa({ pais }: { pais: PaisUE }) {
-  return (
-    <svg className="pp-localizador" viewBox={`0 0 ${EUROPA_LARGURA} ${EUROPA_ALTURA}`} role="img" aria-label={`Localização ${pais.de} na Europa`}>
-      {PAISES_MAPA.map((p) => (
-        <path key={p.id} d={p.d} className={p.id === pais.numerico ? "pp-loc-pais" : p.nome ? "pp-loc-ue" : "pp-loc-fora"} />
-      ))}
+    <svg className="pp-anel" viewBox="0 0 76 76" aria-hidden="true">
+      <circle className="pp-anel-fundo" cx="38" cy="38" r={r} />
+      <circle className="pp-anel-parte" cx="38" cy="38" r={r} strokeDasharray={`${(parte / total) * c} ${c}`} transform="rotate(-90 38 38)" />
     </svg>
   );
 }
@@ -80,8 +50,6 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
   const comparaveis = comValor.filter((l) => l.referencia && (l.polaridade === "mais_melhor" || l.polaridade === "menos_melhor"));
   const acima = comparaveis.filter((l) => (l.polaridade === "mais_melhor" ? l.valores[k]! > l.referencia!.valor : l.valores[k]! < l.referencia!.valor));
   const fb = ficheiroBandeira(pais.codigo)!;
-  const futuras = ficha?.presidencias.filter((p) => Number(p.slice(-4)) > new Date().getFullYear()) ?? [];
-  const passadas = ficha?.presidencias.filter((p) => !futuras.includes(p)) ?? [];
   const fmt = (l: LinhaIndicador) => valorComUnidade(l.valores[k]!, l.unidade, l.casas);
 
   return (
@@ -94,53 +62,25 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
 
       <header className="pp-abertura">
         <div className="pp-identidade">
-          <img className="pp-bandeira" src={fb} width={larguraBandeira(pais.codigo, 96)} height={96} alt={`Bandeira ${pais.de}`} />
+          <img className="pp-bandeira" src={fb} width={larguraBandeira(pais.codigo, 72)} height={72} alt={`Bandeira ${pais.de}`} />
           <h1>{pais.nome}</h1>
           {ficha && (
             <p className="pp-resumo">
-              Estado-{"⁠"}membro da União Europeia desde {ficha.adesao}.{ficha.capital && <> A capital é {ficha.capital}.</>}
+              Estado-{"\u2060"}membro da União Europeia desde {ficha.adesao}.{ficha.capital && <> A capital é {ficha.capital}.</>}
             </p>
           )}
-          <NaEuropa pais={pais} />
           {comparaveis.length > 0 && (
             <p className="pp-placar">
+              <Anel parte={acima.length} total={comparaveis.length} />
               <b>{acima.length}</b>
               <span>de {comparaveis.length} indicadores em que {pais.sujeito} {pais.plural ? "estão" : "está"} melhor do que a média da UE</span>
             </p>
           )}
         </div>
-        <div className="pp-mapas">
-          <Territorio pais={pais} />
-        </div>
+        <MapaRegiao pais={pais} capital={ficha?.capital ?? null} />
       </header>
 
-      {ficha && (
-        <section className="pp-ficha" aria-labelledby="pp-ficha-titulo">
-          <h2 id="pp-ficha-titulo" className="sr-only">Ficha do país</h2>
-          <dl>
-            {ficha.capital && <div><dt>Capital</dt><dd>{ficha.capital}</dd></div>}
-            {ficha.linguas && <div><dt>{/,| e /.test(ficha.linguas) ? "Línguas oficiais da UE" : "Língua oficial da UE"}</dt><dd>{ficha.linguas}</dd></div>}
-            {ficha.populacao && <div><dt>População</dt><dd>{n(ficha.populacao)}<small>pessoas{ficha.ano_dados ? `, 1 de janeiro de ${ficha.ano_dados}` : ""}</small></dd></div>}
-            {ficha.superficie && <div><dt>Superfície</dt><dd>{n(ficha.superficie)} km²</dd></div>}
-            {ficha.moeda && <div><dt>Moeda</dt><dd>{ficha.moeda}{ficha.euro_texto && <small>{ficha.euro_texto}</small>}</dd></div>}
-            <div><dt>Área do euro</dt><dd>{ficha.euro ? <>Desde {ficha.euro}</> : "Não"}</dd></div>
-            <div><dt>Espaço Schengen</dt><dd>{ficha.schengen ? <>Desde {ficha.schengen}</> : ficha.schengen_texto ?? "—"}</dd></div>
-            {ficha.sistema && <div><dt>Sistema político</dt><dd>{ficha.sistema.charAt(0).toUpperCase() + ficha.sistema.slice(1)}</dd></div>}
-            {ficha.deputados_pe && <div><dt>Deputados ao Parlamento Europeu</dt><dd>{ficha.deputados_pe}<small>de 720</small></dd></div>}
-            {ficha.presidencias.length > 0 && (
-              <div className="pp-ficha-largo">
-                <dt>Presidências do Conselho da UE</dt>
-                <dd>
-                  <ol className="pp-presidencias">
-                    {passadas.map((p) => <li key={p}>{p}</li>)}
-                    {futuras.map((p) => <li key={p} className="futura">{p}<small>prevista</small></li>)}
-                  </ol>
-                </dd>
-              </div>
-            )}
-          </dl>
-        </section>
-      )}
+      {ficha && <FichaPais pais={pais} ficha={ficha} fichaPT={fichaPais("PT")} />}
 
       {(melhores.length > 0 || piores.length > 0) && (
         <section className="pp-destaques" aria-labelledby="pp-destaques-titulo">
