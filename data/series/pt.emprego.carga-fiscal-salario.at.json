@@ -1,0 +1,209 @@
+{
+  "id": "pt.emprego.carga-fiscal-salario.at",
+  "slug": null,
+  "nome": "Carga fiscal sobre o salário (Áustria)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Áustria",
+  "rotulo_categoria": null,
+  "explicacao": "Parte do custo total do trabalho para a empresa que vai para o IRS e para as contribuições sociais do trabalhador e da empresa, descontadas as prestações familiares, para um trabalhador solteiro, sem filhos, que ganha o salário médio. A OCDE calcula-a em cada ano com as regras fiscais desse ano, da mesma forma em todos os países. Em «Europa» comparam-se os países da União Europeia que são membros da OCDE.",
+  "como_ler": "Um valor de 40 % quer dizer que, por cada 100 euros que o trabalhador custa à empresa, 40 euros vão para impostos e contribuições e 60 euros chegam ao trabalhador. A carga é diferente para outros salários e situações familiares (com filhos, por exemplo, costuma ser menor).",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do custo do trabalho",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "OCDE",
+    "url": "https://www.oecd.org/en/data/indicators/tax-wedge.html",
+    "citacao": "OCDE, Taxing Wages, average tax wedge, single person without children at 100 % of average earnings, % of labour costs (DSD_TAX_WAGES_COMP@DF_TW_COMP) (Áustria)",
+    "codigo": {
+      "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1",
+      "chave": "PRT+AUT+BEL+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+IRL+ITA+LVA+LTU+LUX+NLD+POL+SVK+SVN+ESP+SWE.AV_TW.PT_COS_LB.S_C0.AW100._Z.A"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-12T21:03:58Z",
+    "ultima_verificacao": "2026-12-12T21:03:58Z",
+    "ultima_tentativa": "2026-12-12T21:03:58Z",
+    "proxima_publicacao_esperada": "2027-05-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 47.312048,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 46.910884,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 47.073607,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 47.377708,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 48.266145,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 48.14329,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 48.453854,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 48.760437,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 49.033048,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 47.948742,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 48.168771,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 48.539773,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 48.839612,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 49.183759,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 49.415725,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 49.616021,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 47.331796,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 47.420241,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 47.618571,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 47.904752,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 47.450901,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 47.815365,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 46.930989,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 47.193705,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 46.799764,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 47.088429,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "d4a836a881d6ecba"
+}

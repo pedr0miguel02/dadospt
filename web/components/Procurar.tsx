@@ -4,6 +4,8 @@ import Link from "@/components/Ligacao";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { abreInteira } from "@/lib/ligacoes";
+
 import { IconeTema } from "./IconeTema";
 
 export interface ItemProcura {
@@ -149,7 +151,7 @@ export function Procurar() {
   const resultados = useMemo(() => procurar(outros.length ? [...preparado, ...outros] : preparado, q), [q, preparado, outros]);
   const sugestoes = useMemo(() => SUGESTOES.filter((s) => procurar(preparado, s).length > 0).slice(0, 6), [preparado]);
 
-  const ir = (href: string) => { setAberto(false); router.push(href); };
+  const ir = (href: string) => { setAberto(false); if (abreInteira(href)) window.location.assign(href); else router.push(href); };
   const aoAcaso = () => {
     const ind = (indice ?? []).filter((i) => i.tipo === "indicador");
     if (ind.length) ir(ind[Math.floor(Math.random() * ind.length)].href);

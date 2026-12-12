@@ -1689,6 +1689,80 @@ series:
     variantes: {dimensao: geo, titulo: Europa, valores: *paises_ea21}
     por_confirmar: false
 
+  - id: pt.emprego.carga-fiscal-salario
+    slug: carga-fiscal-sobre-o-salario
+    nome: Carga fiscal sobre o salário
+    pergunta: Que parte do custo de um trabalhador vai para impostos e contribuições?
+    explicacao: >-
+      Parte do custo total do trabalho para a empresa que vai para o IRS e para as contribuições
+      sociais do trabalhador e da empresa, descontadas as prestações familiares, para um trabalhador
+      solteiro, sem filhos, que ganha o salário médio. A OCDE calcula-a em cada ano com as regras
+      fiscais desse ano, da mesma forma em todos os países. Em «Europa» comparam-se os países da
+      União Europeia que são membros da OCDE.
+    como_ler: >-
+      Um valor de 40 % quer dizer que, por cada 100 euros que o trabalhador custa à empresa, 40
+      euros vão para impostos e contribuições e 60 euros chegam ao trabalhador. A carga é diferente
+      para outros salários e situações familiares (com filhos, por exemplo, costuma ser menor).
+    tema: emprego-e-rendimentos
+    rotulo: Portugal
+    unidade: "% do custo do trabalho"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: menos_melhor
+    atraso_tipico_dias: 150
+    validacao: {minimo: 0, maximo: 70}
+    fonte:
+      adaptador: ocde
+      entidade: OCDE
+      citacao: "OCDE, Taxing Wages, average tax wedge, single person without children at 100 % of average earnings, % of labour costs (DSD_TAX_WAGES_COMP@DF_TW_COMP)"
+      parametros: {fluxo: "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1", chave: "PRT+AUT+BEL+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+IRL+ITA+LVA+LTU+LUX+NLD+POL+SVK+SVN+ESP+SWE.AV_TW.PT_COS_LB.S_C0.AW100._Z.A"}
+      seletor: {REF_AREA: PRT}
+      url_publica: https://www.oecd.org/en/data/indicators/tax-wedge.html
+    variantes:
+      dimensao: REF_AREA
+      titulo: Europa
+      valores: {AUT: Áustria, BEL: Bélgica, CZE: Chéquia, DNK: Dinamarca, EST: Estónia, FIN: Finlândia, FRA: França, DEU: Alemanha, GRC: Grécia, HUN: Hungria, IRL: Irlanda, ITA: Itália, LVA: Letónia, LTU: Lituânia, LUX: Luxemburgo, NLD: Países Baixos, POL: Polónia, SVK: Eslováquia, SVN: Eslovénia, ESP: Espanha, SWE: Suécia}
+      sufixos: {AUT: at, BEL: be, CZE: cz, DNK: dk, EST: ee, FIN: fi, FRA: fr, DEU: de, GRC: el, HUN: hu, IRL: ie, ITA: it, LVA: lv, LTU: lt, LUX: lu, NLD: nl, POL: pl, SVK: sk, SVN: si, ESP: es, SWE: se}
+    por_confirmar: false
+
+  - id: pt.financas.impostos-bens-servicos
+    slug: impostos-sobre-bens-e-servicos
+    nome: Impostos sobre bens e serviços
+    pergunta: Quanto pesam os impostos sobre o consumo na economia?
+    explicacao: >-
+      Receita dos impostos sobre bens e serviços (IVA, impostos sobre os combustíveis, o tabaco, o
+      álcool e os veículos, direitos aduaneiros e outros) em percentagem do PIB, segundo as
+      estatísticas de receitas fiscais da OCDE, que usam a mesma classificação de impostos em todos
+      os países. Em «Europa» comparam-se os países da União Europeia que são membros da OCDE.
+    como_ler: >-
+      Quanto mais alto, maior a parte da riqueza produzida no país que o Estado recebe em impostos
+      sobre o consumo. Pode subir por aumentos das taxas ou por mais consumo (o consumo cresce mais
+      do que o PIB, por exemplo, com o turismo). O peso de todos os impostos no PIB está em «Carga
+      fiscal».
+    tema: financas-publicas
+    rotulo: Portugal
+    unidade: "% do PIB"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 345
+    validacao: {minimo: 0, maximo: 25}
+    fonte:
+      adaptador: ocde
+      entidade: OCDE
+      citacao: "OCDE, Revenue Statistics, taxes on goods and services (5000), general government, % of GDP (DSD_REV_COMP_OECD@DF_RSOECD)"
+      parametros: {fluxo: "OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,2.0", chave: "PRT+AUT+BEL+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+IRL+ITA+LVA+LTU+LUX+NLD+POL+SVK+SVN+ESP+SWE.TAX_REV.S13.T_5000._T.PT_B1GQ.A"}
+      seletor: {REF_AREA: PRT}
+      url_publica: https://www.oecd.org/en/data/indicators/tax-on-goods-and-services.html
+    variantes:
+      dimensao: REF_AREA
+      titulo: Europa
+      valores: {AUT: Áustria, BEL: Bélgica, CZE: Chéquia, DNK: Dinamarca, EST: Estónia, FIN: Finlândia, FRA: França, DEU: Alemanha, GRC: Grécia, HUN: Hungria, IRL: Irlanda, ITA: Itália, LVA: Letónia, LTU: Lituânia, LUX: Luxemburgo, NLD: Países Baixos, POL: Polónia, SVK: Eslováquia, SVN: Eslovénia, ESP: Espanha, SWE: Suécia}
+      sufixos: {AUT: at, BEL: be, CZE: cz, DNK: dk, EST: ee, FIN: fi, FRA: fr, DEU: de, GRC: el, HUN: hu, IRL: ie, ITA: it, LVA: lv, LTU: lt, LUX: lu, NLD: nl, POL: pl, SVK: sk, SVN: si, ESP: es, SWE: se}
+    por_confirmar: false
+
   - id: pt.financas.receita-por-tipo
     nome: Receita fiscal por tipo
     tema: financas-publicas
@@ -13329,6 +13403,139 @@ series:
       citacao: "Banco Central Europeu, taxa de juro de curto prazo do euro (€STR), série EST.B.EU000A2X2A25.WT"
       parametros: {fluxo: EST, chave: B.EU000A2X2A25.WT}
       url_publica: https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT
+    por_confirmar: false
+
+  - id: mercados.acoes-cotadas
+    slug: acoes-cotadas
+    nome: Valor das ações cotadas
+    pergunta: Quanto valem em bolsa as empresas portuguesas cotadas?
+    explicacao: >-
+      Valor de mercado, no fim de cada mês, das ações cotadas em bolsa emitidas por empresas e outras
+      entidades residentes em Portugal, segundo as estatísticas de emissões de títulos do Banco de
+      Portugal. Muda com as novas emissões e as saídas de bolsa e, sobretudo, com as cotações. Em
+      «Setores» separam-se as empresas não financeiras e o setor financeiro.
+    como_ler: >-
+      Uma subida pode vir da valorização das cotações ou da entrada de novas empresas em bolsa; uma
+      descida, de quedas das cotações ou de empresas que deixam a bolsa. Os valores estão em euros
+      correntes, sem correção da inflação.
+    tema: mercados-financeiros
+    rotulo: Total
+    unidade: "milhões de euros"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: mensal
+    polaridade: neutra
+    atraso_tipico_dias: 20
+    validacao: {minimo: 0, maximo: 2000000}
+    fonte:
+      adaptador: bpstat
+      entidade: Banco de Portugal
+      citacao: "Banco de Portugal, BPstat, Stock de ações cotadas, valor de mercado, milhões de euros (séries 12834072, 12834146 e 12834308)"
+      parametros: {serie: "12834072,12834146,12834308"}
+      seletor: {"55": "3075"}
+      url_publica: https://bpstat.bportugal.pt/serie/12834072
+    variantes:
+      dimensao: "55"
+      titulo: Setores
+      parte_do_total: true
+      valores: {"3076": Empresas não financeiras, "3077": Setor financeiro}
+      sufixos: {"3076": snf, "3077": financeiro}
+    por_confirmar: false
+
+  - id: mercados.titulos-de-divida
+    slug: titulos-de-divida
+    nome: Valor dos títulos de dívida emitidos em Portugal
+    pergunta: Quanta dívida em títulos têm o Estado, as empresas e os bancos?
+    explicacao: >-
+      Valor de mercado, no fim de cada mês, dos títulos de dívida (obrigações, bilhetes do Tesouro e
+      papel comercial) emitidos por entidades residentes em Portugal, segundo as estatísticas de
+      emissões de títulos do Banco de Portugal. Em «Setores» separam-se as administrações públicas,
+      as empresas não financeiras e o setor financeiro.
+    como_ler: >-
+      O valor sobe com novas emissões e desce com os reembolsos; como é valor de mercado, também
+      varia com os juros (quando os juros sobem, os títulos já emitidos valem menos). A maior parte
+      é dívida das administrações públicas.
+    tema: mercados-financeiros
+    rotulo: Total
+    unidade: "milhões de euros"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: mensal
+    polaridade: neutra
+    atraso_tipico_dias: 20
+    validacao: {minimo: 0, maximo: 2000000}
+    fonte:
+      adaptador: bpstat
+      entidade: Banco de Portugal
+      citacao: "Banco de Portugal, BPstat, Stock de títulos de dívida, valor de mercado, milhões de euros (séries 12834071, 12834002, 12834145 e 12834305)"
+      parametros: {serie: "12834071,12834002,12834145,12834305"}
+      seletor: {"55": "3075"}
+      url_publica: https://bpstat.bportugal.pt/serie/12834071
+    variantes:
+      dimensao: "55"
+      titulo: Setores
+      parte_do_total: true
+      valores: {"3100": Administrações públicas, "3076": Empresas não financeiras, "3077": Setor financeiro}
+      sufixos: {"3100": ap, "3076": snf, "3077": financeiro}
+    por_confirmar: false
+
+  - id: mercados.cambio-efetivo
+    slug: cambio-efetivo-do-euro
+    nome: Taxa de câmbio efetiva do euro
+    pergunta: O euro está a valorizar face às moedas dos parceiros comerciais?
+    explicacao: >-
+      Valor do euro face a um cabaz das moedas dos 40 principais parceiros comerciais da Zona Euro
+      (grupo EER-40), com o peso de cada moeda dado pelo comércio, calculado pelo Banco Central
+      Europeu em cada dia útil. É um índice: o 1.º trimestre de 1999, quando o euro nasceu, vale 100.
+    como_ler: >-
+      Quando o índice sobe, o euro valoriza face ao conjunto das outras moedas: as importações ficam
+      mais baratas e as exportações da Zona Euro mais caras lá fora. Ao contrário da taxa
+      euro-dólar, não depende de uma só moeda.
+    tema: mercados-financeiros
+    unidade: "índice (1.º trimestre de 1999 = 100)"
+    casas: 2
+    tipo_valor: indice
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 10
+    validacao: {minimo: 40, maximo: 200}
+    fonte:
+      adaptador: bpstat
+      entidade: BCE
+      citacao: "Banco Central Europeu, taxa de câmbio efetiva nominal do euro face ao grupo EER-40, diária, divulgada pelo Banco de Portugal no BPstat (série 12893434)"
+      parametros: {serie: "12893434", inicio: "1999-01-01"}
+      seletor: {}
+      url_publica: https://bpstat.bportugal.pt/serie/12893434
+    por_confirmar: false
+
+  - id: mercados.competitividade
+    slug: competitividade-pelos-precos
+    nome: Competitividade de Portugal pelos preços
+    pergunta: Os preços portugueses estão a ganhar ou a perder competitividade?
+    explicacao: >-
+      Indicador de competitividade harmonizado do Banco Central Europeu para Portugal: compara os
+      preços no consumidor em Portugal, convertidos à taxa de câmbio, com os dos outros países da
+      Zona Euro e dos 40 principais parceiros comerciais, com o peso de cada um dado pelo comércio.
+      É um índice mensal: o 1.º trimestre de 1999 vale 100.
+    como_ler: >-
+      Quando o índice sobe, os preços portugueses sobem mais do que os dos parceiros (ou o euro
+      valoriza), e Portugal perde competitividade pelos preços; quando desce, ganha. Mede só os
+      preços: a qualidade, a inovação e outros fatores de competitividade ficam de fora.
+    tema: mercados-financeiros
+    unidade: "índice (1.º trimestre de 1999 = 100)"
+    casas: 2
+    tipo_valor: indice
+    frequencia: mensal
+    polaridade: menos_melhor
+    atraso_tipico_dias: 10
+    validacao: {minimo: 50, maximo: 200}
+    fonte:
+      adaptador: bpstat
+      entidade: BCE
+      citacao: "Banco Central Europeu, indicador de competitividade harmonizado de Portugal baseado no IPC (grupo EA-21 e EER-40), mensal, divulgado pelo Banco de Portugal no BPstat (série 12532965)"
+      parametros: {serie: "12532965"}
+      seletor: {}
+      url_publica: https://bpstat.bportugal.pt/serie/12532965
     por_confirmar: false
 
   # --- Energia e ambiente -----------------------------------------------------------------

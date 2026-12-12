@@ -3,6 +3,7 @@
  * Desenhada na compilação: a linha estica com a coluna e o ponto final fica no sítio certo em
  * qualquer largura (é um elemento à parte, não um círculo do SVG, que se deformaria).
  */
+import { compactar } from "@/lib/caminho";
 import { valorComUnidade } from "@/lib/formato";
 import { periodoCurto } from "@/lib/periodos";
 import type { Frequencia } from "@/lib/tipos";
@@ -24,9 +25,10 @@ export function LinhaEvolucao({ pontos, frequencia, unidade, casas }: {
   const max = Math.max(...vs);
   const x = (i: number) => ((i - i0) / Math.max(1, i1 - i0)) * 100;
   const y = (v: number) => (max === min ? ALTURA / 2 : MARGEM + (1 - (v - min) / (max - min)) * (ALTURA - 2 * MARGEM));
-  // Coordenadas com uma casa decimal e sem "L" repetido (depois do "M", os pares seguintes são linhas)
+  // Coordenadas com uma casa decimal, depois relativas (lib/caminho.ts): a linha vai em cada linha das
+  // tabelas dos concelhos e distritos, por isso o desenho mais curto conta.
   const n = (v: number) => String(Math.round(v * 10) / 10);
-  const d = "M" + pontos.map((p) => `${n(x(p[0]))} ${n(y(p[2]))}`).join(" ");
+  const d = compactar("M" + pontos.map((p) => `${n(x(p[0]))},${n(y(p[2]))}`).join("L"));
   const [, pa, va] = pontos[0];
   const [, pb, vb] = pontos[pontos.length - 1];
   const descricao = `${periodoCurto(pa, frequencia)}: ${valorComUnidade(va, unidade, casas)}. ${periodoCurto(pb, frequencia)}: ${valorComUnidade(vb, unidade, casas)}.`;
@@ -36,7 +38,7 @@ export function LinhaEvolucao({ pontos, frequencia, unidade, casas }: {
         <svg viewBox={`0 0 100 ${ALTURA}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d={d} vectorEffect="non-scaling-stroke" />
         </svg>
-        <span className="linha-evolucao-ponto" style={{ top: `${(y(vb) / ALTURA) * 100}%` }} />
+        <span className="linha-evolucao-ponto" style={{ top: `${Math.round((y(vb) / ALTURA) * 1000) / 10}%` }} />
       </span>
       <span className="linha-evolucao-periodos" aria-hidden="true">
         <span>{periodoCurto(pa, frequencia)}</span>

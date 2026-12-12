@@ -2,6 +2,7 @@
 
 /** Procura de um concelho ou distrito: ao escolher, abre a página com todos os seus valores. */
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "./EscolherPais";
 
@@ -20,8 +21,13 @@ const TEXTOS = {
   },
 };
 
-export function IrParaTerritorio({ opcoes, rotulo, tipo, valor = "" }: {
-  opcoes: OpcaoPais[];
+export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, valor = "" }: {
+  /** As opções, quando são poucas (os distritos). */
+  opcoes?: OpcaoPais[];
+  /** Em vez das opções: o ficheiro com a lista, pedido só quando se usa a caixa (os 308 concelhos). */
+  lista?: string;
+  /** Com `lista`: a opção da página, para o campo mostrar o nome antes de a lista chegar. */
+  atual?: OpcaoPais;
   rotulo: string;
   tipo: "concelho" | "distrito";
   valor?: string;
@@ -29,9 +35,27 @@ export function IrParaTerritorio({ opcoes, rotulo, tipo, valor = "" }: {
   const router = useRouter();
   const base = tipo === "concelho" ? "/concelhos" : "/distritos";
   const textos = TEXTOS[tipo];
+  const [pedidas, setPedidas] = useState<OpcaoPais[] | null>(null);
+  const [aPedir, setAPedir] = useState(false);
+  const pedir = () => {
+    if (!lista || pedidas || aPedir) return;
+    setAPedir(true);
+    fetch(lista)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((xs: OpcaoPais[]) => setPedidas(xs))
+      .catch(() => setAPedir(false));
+  };
+  const opcoes = dadas ?? pedidas ?? (atual ? [atual] : []);
+  // As páginas dos concelhos abrem-se por inteiro (não têm ficheiro de navegação, para a publicação
+  // ocupar menos espaço); as dos distritos abrem-se dentro do site.
+  const ir = (v: string) => {
+    if (v === valor) return;
+    if (tipo === "concelho") window.location.assign(`${base}/${v}`);
+    else router.push(`${base}/${v}`);
+  };
   return (
-    <div className="territorio-procura">
-      <EscolherPais opcoes={opcoes} valor={valor} rotulo={rotulo} textos={textos} onEscolher={(v) => { if (v !== valor) router.push(`${base}/${v}`); }} />
+    <div className="territorio-procura" onFocusCapture={pedir} onPointerDownCapture={pedir}>
+      <EscolherPais opcoes={opcoes} valor={valor} rotulo={rotulo} textos={textos} onEscolher={ir} />
     </div>
   );
 }

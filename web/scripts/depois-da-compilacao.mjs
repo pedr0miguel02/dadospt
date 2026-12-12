@@ -31,6 +31,27 @@ function percorrer(pasta) {
 percorrer(SAIDA);
 console.log(`Depois da compilação: ${apagados} ficheiros de pré-carregamento apagados (${Math.round(bytes / 1e6)} MB).`);
 
+// As páginas de cada concelho e de cada indicador abrem-se por inteiro (components/Ligacao.tsx e
+// lib/ligacoes.ts): o ficheiro de navegação <página>.txt não é pedido e apaga-se. São cerca de 180 MB
+// por publicação; o plano gratuito da Vercel tem 10 GB para todas as publicações guardadas.
+{
+  const OUTRAS = new Set(["comparar", "atlas", "bportugal", "eurostat", "fonte", "ver"]);
+  let n = 0;
+  let b = 0;
+  for (const pasta of ["concelhos", "indicadores"]) {
+    const dir = join(SAIDA, pasta);
+    if (!existsSync(dir)) continue;
+    for (const nome of readdirSync(dir)) {
+      if (!nome.endsWith(".txt") || OUTRAS.has(nome.slice(0, -4))) continue;
+      const caminho = join(dir, nome);
+      b += statSync(caminho).size;
+      rmSync(caminho);
+      n++;
+    }
+  }
+  console.log(`Depois da compilação: ${n} ficheiros de navegação de concelhos e indicadores apagados (${Math.round(b / 1e6)} MB).`);
+}
+
 // Cópias guardadas dos indicadores do INE (pipeline/pipeline/resumos_ine.py): data/ine/<código>.json
 // passa a /dados/ine/<código>.json, sem as que o INE recusou. O site lê-as para abrir logo.
 const ORIGEM = new URL("../../data/ine/", import.meta.url).pathname;

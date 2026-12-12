@@ -28,7 +28,6 @@
    "nome": "Carga fiscal sobre o salário",
    "escolha": "Agregado",
    "membros": [
-    "ocde.carga-fiscal.s_c0",
     "ocde.carga-fiscal.s_c2",
     "ocde.carga-fiscal.c_c2"
    ]
@@ -466,33 +465,6 @@
    "grupo": "urgencias-triagem",
    "rotulo_grupo": "Azul (não urgente)"
   },
-  "ocde.carga-fiscal.s_c0": {
-   "nome": "Carga fiscal sobre o salário de um solteiro sem filhos (salário médio)",
-   "tema": "emprego-e-rendimentos",
-   "assunto": "Impostos sobre o trabalho",
-   "entidade": "OCDE",
-   "freq": "anual",
-   "unidade": "% do custo do trabalho",
-   "casas": 1,
-   "polaridade": "menos_melhor",
-   "explicacao": "Parte do custo total do trabalho que vai para impostos sobre o rendimento e contribuições sociais (do trabalhador e da empresa), descontadas as prestações familiares, para um trabalhador solteiro, sem filhos, que ganha o salário médio. Calculada pela OCDE com as regras fiscais de cada ano.",
-   "adaptador": "ocde",
-   "parametros": {
-    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,1.0",
-    "chave": "PRT........"
-   },
-   "seletor": {
-    "MEASURE": "AV_TW",
-    "UNIT_MEASURE": "PT_COS_LB",
-    "HOUSEHOLD_TYPE": "S_C0",
-    "INCOME_PRINCIPAL": "AW100",
-    "INCOME_SPOUSE": "_Z"
-   },
-   "url_publica": "https://data-explorer.oecd.org/",
-   "serie_fonte": "Taxing Wages, average tax wedge",
-   "grupo": "carga-fiscal-salario",
-   "rotulo_grupo": "Solteiro sem filhos, salário médio"
-  },
   "ocde.carga-fiscal.s_c2": {
    "nome": "Carga fiscal sobre o salário de um solteiro com dois filhos (67 % do salário médio)",
    "tema": "emprego-e-rendimentos",
@@ -505,7 +477,7 @@
    "explicacao": "Parte do custo total do trabalho que vai para impostos sobre o rendimento e contribuições sociais (do trabalhador e da empresa), descontadas as prestações familiares, para um trabalhador solteiro com dois filhos que ganha 67 % do salário médio. Calculada pela OCDE com as regras fiscais de cada ano.",
    "adaptador": "ocde",
    "parametros": {
-    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,1.0",
+    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1",
     "chave": "PRT........"
    },
    "seletor": {
@@ -532,7 +504,7 @@
    "explicacao": "Parte do custo total do trabalho que vai para impostos sobre o rendimento e contribuições sociais (do trabalhador e da empresa), descontadas as prestações familiares, para um casal com dois filhos em que só um trabalha e ganha o salário médio. Calculada pela OCDE com as regras fiscais de cada ano.",
    "adaptador": "ocde",
    "parametros": {
-    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,1.0",
+    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1",
     "chave": "PRT........"
    },
    "seletor": {

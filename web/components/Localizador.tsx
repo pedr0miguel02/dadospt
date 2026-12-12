@@ -2,6 +2,7 @@
  * Mapa pequeno de Portugal (distritos e regiões autónomas) com um distrito ou um concelho em
  * destaque, para as páginas de cada território. Desenhado no servidor, sem interação.
  */
+import { compactar } from "@/lib/caminho";
 import { FORMAS_DISTRITOS, REGIOES_MAPA, VISTA_PAIS } from "@/lib/mapaDistritos";
 
 export function Localizador({ distrito, concelho, nome }: {
@@ -23,12 +24,12 @@ export function Localizador({ distrito, concelho, nome }: {
         {[...FORMAS_DISTRITOS, ...REGIOES_MAPA].map((f) => (
           <path
             key={f.codigo}
-            d={f.d}
+            d={compactar(f.d)}
             fillRule="evenodd"
             className={`localizador-area${f.codigo === distrito ? (concelho ? " distrito" : " destaque") : ""}`}
           />
         ))}
-        {concelho && <path d={concelho} fillRule="evenodd" className="localizador-area destaque" />}
+        {concelho && <path d={compactar(concelho)} fillRule="evenodd" className="localizador-area destaque" />}
       </svg>
     </figure>
   );

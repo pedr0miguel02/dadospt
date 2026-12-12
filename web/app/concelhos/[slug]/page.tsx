@@ -49,7 +49,6 @@ export default async function PaginaConcelho({ params }: Params) {
   const distrito = DISTRITOS.find((d) => d.codigo === c.distrito)!;
   const valores = valoresDoConcelho(c.codigo);
   const vizinhos = todos.filter((x) => x.distrito === c.distrito && x.codigo !== c.codigo);
-  const nomeDistrito = new Map(DISTRITOS.map((d) => [d.codigo, d.nome]));
   const b = brasao(c.codigo);
   return (
     <Pagina>
@@ -76,8 +75,8 @@ export default async function PaginaConcelho({ params }: Params) {
               rotulo="Outro concelho"
               tipo="concelho"
               valor={c.slug}
-              opcoes={todos.map((x) => ({ valor: x.slug, rotulo: x.nome, grupo: nomeDistrito.get(x.distrito) ?? "" }))
-                .sort((a, b) => a.grupo.localeCompare(b.grupo, "pt") || a.rotulo.localeCompare(b.rotulo, "pt"))}
+              lista="/dados/concelhos.json"
+              atual={{ valor: c.slug, rotulo: c.nome, grupo: distrito.nome }}
             />
             <p className="perfil-comparar"><Link href={`/concelhos/comparar?a=${c.slug}`}>Comparar {c.nome} com outro concelho</Link></p>
           </header>

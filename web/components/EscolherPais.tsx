@@ -192,8 +192,9 @@ export function EscolherPais({ opcoes, valor, onEscolher, rotulo, textos = TEXTO
         </button>
         {/* O rato não tira o foco ao campo; no toque, a escolha faz-se no clique (o iPhone não o
             envia se o toque for cancelado), e fecha-se ao tocar fora ou com Tab/Esc. */}
+        {/* Fechada, a lista fica vazia: as opções só se desenham quando se abre (há listas com centenas). */}
         <ul className="escolher-pais-lista" id={`${id}-lista`} role="listbox" aria-label={rotulo} ref={lista} hidden={!aberto} onMouseDown={(e) => e.preventDefault()}>
-          {grupos.map(([g, os]) => (
+          {aberto && grupos.map(([g, os]) => (
             <li key={g} role="presentation">
               <span className="escolher-pais-grupo" id={`${id}-g-${g}`}>{g}</span>
               <ul role="group" aria-labelledby={`${id}-g-${g}`}>
@@ -218,7 +219,7 @@ export function EscolherPais({ opcoes, valor, onEscolher, rotulo, textos = TEXTO
               </ul>
             </li>
           ))}
-          {filtradas.length === 0 && <li className="escolher-pais-vazio" role="presentation">{textos.vazio}</li>}
+          {aberto && filtradas.length === 0 && <li className="escolher-pais-vazio" role="presentation">{textos.vazio}</li>}
         </ul>
       </div>
     </div>

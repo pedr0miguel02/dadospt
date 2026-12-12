@@ -6,7 +6,6 @@
  * do servidor; aqui só se escolhe quais mostrar e por que ordem. Os filtros
  * ficam no endereço (?tema=saude&q=...), para se poder partilhar a vista.
  */
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 import { agruparCatalogo, anoDoCodigo, carregarCatalogo, paginaDoGrupo, rotuloCodigoPeriodo, temaSiteDe, type CatalogoINE } from "@/lib/ine";
@@ -65,7 +64,6 @@ export function Explorar({ itens, cartoes, totalInicial }: {
   /** Total de indicadores, mostrado enquanto a lista dos que não têm página própria não chega. */
   totalInicial: number;
 }) {
-  const router = useRouter();
   const [catalogo, setCatalogo] = useState<CatalogoINE | null>(null);
   useEffect(() => { carregarCatalogo().then(setCatalogo, () => {}); }, []);
   const extras = useMemo<Extra[]>(() => {
@@ -214,7 +212,7 @@ export function Explorar({ itens, cartoes, totalInicial }: {
           <button
             type="button"
             className="ligacao-botao explorar-acaso"
-            onClick={() => router.push(`/indicadores/${itens[Math.floor(Math.random() * itens.length)].slug}`)}
+            onClick={() => window.location.assign(`/indicadores/${itens[Math.floor(Math.random() * itens.length)].slug}`)}
           >
             Abrir um indicador ao acaso
           </button>

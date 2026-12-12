@@ -7,6 +7,8 @@ Parâmetros no catálogo:
     serie: identificador da série no BPstat (ex.: "12518356")
     dominio, dataset: opcionais; se faltarem, são descobertos pelos metadados da série
     dimensao_tempo: opcional; por omissão "reference_date"
+    inicio: opcional, primeiro dia a guardar (ex.: "1999-01-01"); o BPstat não filtra no pedido,
+            por isso as linhas anteriores descartam-se aqui (séries diárias longas pesam no site)
 
 Fluxo: 1) metadados da série → domínio, dataset e data de atualização;
 2) observações do dataset filtradas pela série, em JSON-stat.
@@ -70,8 +72,12 @@ def obter(cliente: Cliente, parametros: dict, contexto: Contexto) -> Tabela:
         params={"lang": "PT", "series_ids": serie},
     )
     doc = _json(r.texto, "observações")
+    linhas = jsonstat.linhas(doc, parametros.get("dimensao_tempo", "reference_date"), classificar_estado)
+    if parametros.get("inicio"):
+        inicio = str(parametros["inicio"])
+        linhas = [x for x in linhas if x.periodo_bruto >= inicio]
     return Tabela(
-        linhas=jsonstat.linhas(doc, parametros.get("dimensao_tempo", "reference_date"), classificar_estado),
+        linhas=linhas,
         atualizado_em=atualizado or jsonstat.atualizado_em(doc),
         url=r.url,
         bruto=r.texto,

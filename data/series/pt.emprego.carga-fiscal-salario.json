@@ -1,0 +1,259 @@
+{
+  "id": "pt.emprego.carga-fiscal-salario",
+  "slug": "carga-fiscal-sobre-o-salario",
+  "nome": "Carga fiscal sobre o salário",
+  "pergunta": "Que parte do custo de um trabalhador vai para impostos e contribuições?",
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [
+    "pt.emprego.carga-fiscal-salario.at",
+    "pt.emprego.carga-fiscal-salario.be",
+    "pt.emprego.carga-fiscal-salario.cz",
+    "pt.emprego.carga-fiscal-salario.dk",
+    "pt.emprego.carga-fiscal-salario.ee",
+    "pt.emprego.carga-fiscal-salario.fi",
+    "pt.emprego.carga-fiscal-salario.fr",
+    "pt.emprego.carga-fiscal-salario.de",
+    "pt.emprego.carga-fiscal-salario.el",
+    "pt.emprego.carga-fiscal-salario.hu",
+    "pt.emprego.carga-fiscal-salario.ie",
+    "pt.emprego.carga-fiscal-salario.it",
+    "pt.emprego.carga-fiscal-salario.lv",
+    "pt.emprego.carga-fiscal-salario.lt",
+    "pt.emprego.carga-fiscal-salario.lu",
+    "pt.emprego.carga-fiscal-salario.nl",
+    "pt.emprego.carga-fiscal-salario.pl",
+    "pt.emprego.carga-fiscal-salario.sk",
+    "pt.emprego.carga-fiscal-salario.si",
+    "pt.emprego.carga-fiscal-salario.es",
+    "pt.emprego.carga-fiscal-salario.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.emprego.carga-fiscal-salario.at",
+        "pt.emprego.carga-fiscal-salario.be",
+        "pt.emprego.carga-fiscal-salario.cz",
+        "pt.emprego.carga-fiscal-salario.dk",
+        "pt.emprego.carga-fiscal-salario.ee",
+        "pt.emprego.carga-fiscal-salario.fi",
+        "pt.emprego.carga-fiscal-salario.fr",
+        "pt.emprego.carga-fiscal-salario.de",
+        "pt.emprego.carga-fiscal-salario.el",
+        "pt.emprego.carga-fiscal-salario.hu",
+        "pt.emprego.carga-fiscal-salario.ie",
+        "pt.emprego.carga-fiscal-salario.it",
+        "pt.emprego.carga-fiscal-salario.lv",
+        "pt.emprego.carga-fiscal-salario.lt",
+        "pt.emprego.carga-fiscal-salario.lu",
+        "pt.emprego.carga-fiscal-salario.nl",
+        "pt.emprego.carga-fiscal-salario.pl",
+        "pt.emprego.carga-fiscal-salario.sk",
+        "pt.emprego.carga-fiscal-salario.si",
+        "pt.emprego.carga-fiscal-salario.es",
+        "pt.emprego.carga-fiscal-salario.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Parte do custo total do trabalho para a empresa que vai para o IRS e para as contribuições sociais do trabalhador e da empresa, descontadas as prestações familiares, para um trabalhador solteiro, sem filhos, que ganha o salário médio. A OCDE calcula-a em cada ano com as regras fiscais desse ano, da mesma forma em todos os países. Em «Europa» comparam-se os países da União Europeia que são membros da OCDE.",
+  "como_ler": "Um valor de 40 % quer dizer que, por cada 100 euros que o trabalhador custa à empresa, 40 euros vão para impostos e contribuições e 60 euros chegam ao trabalhador. A carga é diferente para outros salários e situações familiares (com filhos, por exemplo, costuma ser menor).",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do custo do trabalho",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "OCDE",
+    "url": "https://www.oecd.org/en/data/indicators/tax-wedge.html",
+    "citacao": "OCDE, Taxing Wages, average tax wedge, single person without children at 100 % of average earnings, % of labour costs (DSD_TAX_WAGES_COMP@DF_TW_COMP)",
+    "codigo": {
+      "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1",
+      "chave": "PRT+AUT+BEL+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+IRL+ITA+LVA+LTU+LUX+NLD+POL+SVK+SVN+ESP+SWE.AV_TW.PT_COS_LB.S_C0.AW100._Z.A"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-12T21:03:58Z",
+    "ultima_verificacao": "2026-12-12T21:03:58Z",
+    "ultima_tentativa": "2026-12-12T21:03:58Z",
+    "proxima_publicacao_esperada": "2027-05-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 37.646715,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 36.575935,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 36.574016,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 36.745795,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 36.859332,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 36.334776,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 36.348432,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 36.609999,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 36.488038,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 36.267329,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 36.427571,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 37.427454,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 36.678922,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 39.869173,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 39.76482,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 40.929526,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 40.421538,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 40.372476,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 39.718563,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 40.193506,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 40.294769,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 40.839349,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 41.062261,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 41.353623,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 39.577109,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 39.337391,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-12T21:03:58Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "56dfef5f48db0542"
+}

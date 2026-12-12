@@ -13,6 +13,26 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Espaço das publicações na Vercel, mercados do Banco de Portugal e impostos da OCDE (12 dez., noite)
+
+- **Espaço das publicações** (o plano gratuito da Vercel tem 10 GB para todas as publicações guardadas, e cada
+  publicação guarda o site inteiro): de 760 MB para cerca de 550 MB por publicação.
+  - As páginas de cada concelho e de cada indicador abrem-se por inteiro, com uma ligação simples
+    (`components/Ligacao.tsx`, `lib/ligacoes.ts`); o ficheiro de navegação `<página>.txt` delas apaga-se depois da
+    compilação (`web/scripts/depois-da-compilacao.mjs`, cerca de 180 MB).
+  - A caixa "Outro concelho" pede a lista dos concelhos (`/dados/concelhos.json`) só quando se usa, e as listas
+    de escolha só se desenham abertas.
+  - Os desenhos dos mapas e das linhas de evolução vão em coordenadas relativas (`lib/caminho.ts`), com o mesmo
+    desenho em metade do espaço.
+- **Mercados financeiros**, quatro indicadores do BPstat: valor das ações cotadas e dos títulos de dívida emitidos
+  em Portugal (com os setores em "Setores"), taxa de câmbio efetiva do euro (BCE, diária, desde 1999) e
+  indicador de competitividade harmonizado de Portugal (BCE, mensal). O adaptador do BPstat aceita várias séries
+  num pedido e um primeiro dia (`inicio`).
+- **Impostos da OCDE**, com a comparação dos países da UE membros da OCDE: carga fiscal sobre o salário (tax
+  wedge, Taxing Wages 2.1; passou dos indicadores sem página, onde ficam as outras situações familiares) e
+  impostos sobre bens e serviços em % do PIB (Revenue Statistics 2.0). As versões antigas dos dados da OCDE
+  paravam em 2022 e 2023.
+
 ## Mercados financeiros, símbolos dos partidos, presidentes das câmaras e mapas da Europa (12 dez.)
 
 - **Tema novo "Mercados financeiros"** (`web/lib/temas.ts`, `Tema` em `pipeline/pipeline/modelos.py`): juro das

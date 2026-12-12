@@ -4,7 +4,11 @@
  * mapa do país. Cada concelho do distrito leva à sua página. Limites: CAOP (DGT), em lib/mapaConcelhos.ts.
  */
 import { Localizador } from "@/components/Localizador";
+import { compactar } from "@/lib/caminho";
 import { FORMAS_CONCELHOS } from "@/lib/mapaConcelhos";
+
+/** Arredonda a duas casas (as coordenadas do mapa têm uma; mais não se vê). */
+const r2 = (v: number) => Math.round(v * 100) / 100;
 
 type Caixa = [number, number, number, number];
 
@@ -53,22 +57,22 @@ export function MapaDistrito({ codigo, nome, distrito, nomeDistrito, doDistrito 
   return (
     <figure className="mapa-distrito">
       <div className="mapa-distrito-quadro">
-        <svg viewBox={`${x0} ${y0} ${w} ${h}`} role="img" aria-label={`${nome} no mapa ${nomeDistrito.startsWith("Região") ? "da" : "do distrito de"} ${nomeDistrito}`}>
-          {fora.map((g) => <path key={g.codigo} className="md-fora" d={g.d} fillRule="evenodd" />)}
+        <svg viewBox={[x0, y0, w, h].map(r2).join(" ")} role="img" aria-label={`${nome} no mapa ${nomeDistrito.startsWith("Região") ? "da" : "do distrito de"} ${nomeDistrito}`}>
+          {fora.map((g) => <path key={g.codigo} className="md-fora" d={compactar(g.d)} fillRule="evenodd" />)}
           {dentro.map((g) => g.codigo === codigo ? null : (
             <a key={g.codigo} href={`/concelhos/${slugs.get(g.codigo)}`} className="md-ligacao" aria-label={g.nome}>
               <title>{g.nome}</title>
-              <path className="md-concelho" d={g.d} fillRule="evenodd" />
+              <path className="md-concelho" d={compactar(g.d)} fillRule="evenodd" />
             </a>
           ))}
-          <path className="md-este" d={eu.d} fillRule="evenodd" />
+          <path className="md-este" d={compactar(eu.d)} fillRule="evenodd" />
           {pequeno && (
-            <g className="md-alfinete" transform={`translate(${cx} ${cy})`}>
-              <circle className="md-alfinete-halo" r={2.6 * u} />
-              <circle className="md-alfinete-ponto" r={1.1 * u} strokeWidth={0.45 * u} />
+            <g className="md-alfinete" transform={`translate(${r2(cx)} ${r2(cy)})`}>
+              <circle className="md-alfinete-halo" r={r2(2.6 * u)} />
+              <circle className="md-alfinete-ponto" r={r2(1.1 * u)} strokeWidth={r2(0.45 * u)} />
             </g>
           )}
-          <text className="md-nome" x={cx} y={rotuloY} textAnchor={ancora} fontSize={4.4 * u} strokeWidth={1.1 * u} dy={pequeno ? 0 : "0.35em"}>{nome}</text>
+          <text className="md-nome" x={r2(cx)} y={r2(rotuloY)} textAnchor={ancora} fontSize={r2(4.4 * u)} strokeWidth={r2(1.1 * u)} dy={pequeno ? 0 : "0.35em"}>{nome}</text>
         </svg>
         <div className="mapa-distrito-pais">
           <Localizador distrito={distrito} nome={nomeDistrito} />

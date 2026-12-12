@@ -4,12 +4,15 @@
  */
 import type { Ceu } from "@/lib/meteoClasses";
 
+/** Duas casas decimais chegam (o ícone tem 48 unidades); poupa bytes em cada página que o mostra. */
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
 const Sol = ({ cx = 24, cy = 22, r = 8 }: { cx?: number; cy?: number; r?: number }) => (
   <g className="it-sol">
     <circle cx={cx} cy={cy} r={r} />
     {Array.from({ length: 8 }, (_, k) => {
       const a = (k * Math.PI) / 4;
-      return <line key={k} x1={cx + Math.cos(a) * (r + 3.5)} y1={cy + Math.sin(a) * (r + 3.5)} x2={cx + Math.cos(a) * (r + 7.5)} y2={cy + Math.sin(a) * (r + 7.5)} />;
+      return <line key={k} x1={r2(cx + Math.cos(a) * (r + 3.5))} y1={r2(cy + Math.sin(a) * (r + 3.5))} x2={r2(cx + Math.cos(a) * (r + 7.5))} y2={r2(cy + Math.sin(a) * (r + 7.5))} />;
     })}
   </g>
 );
