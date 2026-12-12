@@ -19,6 +19,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
   da NASA (Blue Marble Next Generation e Black Marble 2016, pelo serviço GIBS), reprojetadas para o mesmo
   enquadramento do desenho (`web/scripts/extras-paises.py`, `public/paises/satelite`, 54 imagens, 4,7 MB) e só se
   pedem quando se escolhem.
+- **Postais de cada país** (`components/europa/LugaresPais.tsx`): três lugares conhecidos (monumentos e
+  paisagens) em fotografias do Wikimedia Commons com licença livre (CC BY, CC BY-SA, Free Art License, CC0 ou
+  domínio público), a imagem principal do artigo da Wikipédia de cada lugar, com o autor e a licença por baixo
+  (`web/scripts/fotos-paises.py`, `public/europa/fotos`, `lib/fotosPaises.ts`). A Wikimedia limita os pedidos:
+  o script vai devagar e espera quando recebe 429.
 - **"[País] de perto"** (`components/europa/CuriosidadesPais.tsx`): a hora na capital agora (números e mostrador,
   fuso, diferença para Lisboa; em Portugal, a hora dos Açores), a distância de Lisboa em linha reta com o arco no
   mapa da Europa, a luz do dia ao longo do ano na capital e em Lisboa (nascer e pôr do Sol do USNO no dia 21 de
