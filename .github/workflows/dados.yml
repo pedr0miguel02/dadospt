@@ -221,10 +221,10 @@ jobs:
                   sys.exit(f"{p}: não é uma fotografia WebP pequena")
           FIM
 
-      # Autor dos commits de dados. Com o repositório privado e o plano gratuito da Vercel, só
-      # se publicam commits cujo autor é o dono da conta: definir AUTOR_NOME e AUTOR_EMAIL (o
-      # email do GitHub do dono, ex.: o endereço "noreply") em Settings > Secrets and
-      # variables > Actions > Variables. O "committer" continua a ser o bot do GitHub.
+      # Autor dos commits de dados. No plano gratuito da Vercel só se publicam commits cujo autor é
+      # o dono da conta (também com o repositório público): definir AUTOR_NOME e AUTOR_EMAIL (o
+      # endereço "noreply" do GitHub do dono) em Settings > Secrets and variables > Actions >
+      # Variables. O "committer" continua a ser o bot do GitHub.
       - name: Gravar dados alterados
         env:
           NOVOS: ${{ runner.temp }}/novos
