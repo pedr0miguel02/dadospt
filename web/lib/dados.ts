@@ -766,3 +766,31 @@ export function serieMinima(s: SerieCliente): SerieCliente {
   const n = POR_ANO[s.freq] + 2;
   return { ...s, frequencias: {}, pontos: s.pontos.slice(-n), quebras: s.quebras.filter((q) => s.pontos.length <= n || q >= s.pontos[s.pontos.length - n][0]) };
 }
+
+/** A curva de rendimentos da Zona Euro (BCE) em três dias: o mais recente, cerca de um mês antes e cerca de
+ * um ano antes (o último dia com valores em cada data). Só valores publicados, sem cálculos. */
+export interface CurvaDia { data: string; valores: (number | null)[] }
+export const PRAZOS_CURVA: { sufixo: string; rotulo: string }[] = [
+  { sufixo: "3m", rotulo: "3 meses" }, { sufixo: "1a", rotulo: "1 ano" }, { sufixo: "2a", rotulo: "2 anos" },
+  { sufixo: "5a", rotulo: "5 anos" }, { sufixo: "", rotulo: "10 anos" }, { sufixo: "20a", rotulo: "20 anos" }, { sufixo: "30a", rotulo: "30 anos" },
+];
+export function curvaRendimentos(): { dias: CurvaDia[]; prazos: string[] } | null {
+  const base = "mercados.curva-rendimentos";
+  const series = PRAZOS_CURVA.map((p) => lerSerie(p.sufixo ? `${base}.${p.sufixo}` : base));
+  if (series.some((s) => !temValores(s))) return null;
+  const mapas = series.map((s) => new Map((s as Ficheiro).observacoes.filter((o) => o.valor !== null).map((o) => [o.periodo, o.valor as number])));
+  const datas = [...mapas[4].keys()].sort();
+  if (!datas.length) return null;
+  const ultima = datas[datas.length - 1];
+  const antes = (dias: number) => {
+    const alvo = new Date(`${ultima}T12:00:00Z`);
+    alvo.setUTCDate(alvo.getUTCDate() - dias);
+    const iso = alvo.toISOString().slice(0, 10);
+    return [...datas].reverse().find((d) => d <= iso) ?? null;
+  };
+  const escolhidas = [ultima, antes(30), antes(365)].filter((d): d is string => d !== null);
+  return {
+    prazos: PRAZOS_CURVA.map((p) => p.rotulo),
+    dias: escolhidas.map((d) => ({ data: d, valores: mapas.map((m) => m.get(d) ?? null) })),
+  };
+}

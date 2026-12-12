@@ -1910,7 +1910,7 @@ series:
       Reflete as condições de mercado do momento e não o custo médio da dívida já emitida. Sobe em
       períodos de tensão financeira e ganha significado quando comparado com o de outros países da
       Zona Euro.
-    tema: financas-publicas
+    tema: mercados-financeiros
     unidade: "% ao ano"
     casas: 2
     tipo_valor: taxa
@@ -13125,7 +13125,7 @@ series:
       Um valor mais alto quer dizer um euro mais forte: as importações pagas em dólares (como o
       petróleo) ficam mais baratas e as exportações para fora da Zona Euro ficam mais caras para os
       compradores. Não é, por si, bom ou mau.
-    tema: banca-e-credito
+    tema: mercados-financeiros
     rotulo: Euro
     unidade: dólares por euro
     casas: 4
@@ -13140,6 +13140,195 @@ series:
       citacao: "Banco Central Europeu, taxa de câmbio de referência, dólar dos Estados Unidos por euro (série EXR.D.USD.EUR.SP00.A)"
       parametros: {fluxo: EXR, chave: D.USD.EUR.SP00.A}
       url_publica: https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+    por_confirmar: false
+
+  # --- Mercados financeiros ---------------------------------------------------------------
+
+  - id: mercados.ciss
+    slug: stress-mercados-financeiros
+    nome: Stress nos mercados financeiros
+    pergunta: Há tensão nos mercados financeiros?
+    explicacao: >-
+      Indicador composto de stress sistémico (CISS) do Banco Central Europeu: junta num só número a
+      tensão nos mercados de ações, de obrigações do Estado, monetário e cambial e no setor
+      financeiro, a partir da volatilidade, das quedas de preços e dos diferenciais de juro de cada
+      mercado. Vai de 0 (sem tensão) a 1 (tensão máxima) e é calculado em cada dia útil.
+    como_ler: >-
+      Quanto mais alto, maior a tensão. Os valores do dia comparam-se com os da própria série: os
+      maiores picos foram na crise financeira de 2008, na crise das dívidas soberanas de 2011 e 2012
+      e no início da pandemia, em 2020. Em «Comparar» junta-se o mesmo indicador para a Zona Euro.
+    tema: mercados-financeiros
+    rotulo: Portugal
+    unidade: índice de 0 a 1
+    casas: 3
+    tipo_valor: indice
+    frequencia: diaria
+    polaridade: menos_melhor
+    atraso_tipico_dias: 4
+    validacao: {minimo: 0, maximo: 1}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, indicador composto de stress sistémico (CISS), séries CISS.D.PT.Z0Z.4F.EC.SS_CIN.IDX e CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX"
+      parametros: {fluxo: CISS, chave: D.PT+U2.Z0Z.4F.EC.SS_CIN.IDX, inicio: "1999-01-01"}
+      seletor: {REF_AREA: PT}
+      url_publica: https://data.ecb.europa.eu/data/datasets/CISS/CISS.D.PT.Z0Z.4F.EC.SS_CIN.IDX
+    # Desde 1999 (a Zona Euro) e só Portugal e a Zona Euro: cada série diária pesa na página.
+    variantes:
+      dimensao: REF_AREA
+      titulo: Comparar
+      valores: {U2: Zona Euro}
+      sufixos: {U2: ea}
+    por_confirmar: false
+
+  - id: mercados.curva-rendimentos
+    slug: curva-rendimentos
+    nome: Curva de rendimentos da Zona Euro
+    pergunta: Quanto juro pedem os mercados a cada prazo?
+    explicacao: >-
+      Juro das obrigações do Estado com notação AAA da Zona Euro em cada prazo, de 3 meses a 30
+      anos, estimado pelo Banco Central Europeu em cada dia útil a partir dos preços de mercado. A
+      linha principal é o prazo de 10 anos; os outros prazos escolhem-se em «Prazos».
+    como_ler: >-
+      Normalmente os prazos longos pagam mais juro do que os curtos. Quando os juros curtos ficam
+      acima dos longos (curva invertida), os mercados esperam juros mais baixos no futuro, o que
+      costuma acompanhar expectativas de abrandamento da economia. O desenho da curva em cada dia
+      está mais abaixo, em «A curva».
+    tema: mercados-financeiros
+    rotulo: 10 anos
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 4
+    validacao: {minimo: -3, maximo: 15}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, curva de rendimentos das obrigações AAA da Zona Euro, taxas à vista (séries YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M a SR_30Y)"
+      parametros: {fluxo: YC, chave: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_10Y+SR_30Y}
+      seletor: {DATA_TYPE_FM: SR_10Y}
+      url_publica: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y
+    # No gráfico, 2, 10 e 30 anos; os outros prazos (mais abaixo, sem página) só servem para desenhar a
+    # curva de cada dia, para a página não levar sete séries diárias.
+    variantes:
+      dimensao: DATA_TYPE_FM
+      titulo: Prazos
+      valores: {SR_2Y: 2 anos, SR_30Y: 30 anos}
+      sufixos: {SR_2Y: 2a, SR_30Y: 30a}
+    por_confirmar: false
+
+  - id: mercados.curva-rendimentos.3m
+    nome: Curva de rendimentos da Zona Euro, 3 meses
+    rotulo: 3 meses
+    explicacao: >-
+      Taxa à vista das obrigações do Estado com notação AAA da Zona Euro a 3 meses, estimada pelo BCE.
+    tema: mercados-financeiros
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 4
+    validacao: {minimo: -3, maximo: 15}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, curva de rendimentos das obrigações AAA da Zona Euro, taxa à vista a 3 meses (série YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M)"
+      parametros: {fluxo: YC, chave: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M}
+      url_publica: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M
+    por_confirmar: false
+
+  - id: mercados.curva-rendimentos.1a
+    nome: Curva de rendimentos da Zona Euro, 1 ano
+    rotulo: 1 ano
+    explicacao: >-
+      Taxa à vista das obrigações do Estado com notação AAA da Zona Euro a 1 ano, estimada pelo BCE.
+    tema: mercados-financeiros
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 4
+    validacao: {minimo: -3, maximo: 15}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, curva de rendimentos das obrigações AAA da Zona Euro, taxa à vista a 1 ano (série YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y)"
+      parametros: {fluxo: YC, chave: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y}
+      url_publica: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y
+    por_confirmar: false
+
+  - id: mercados.curva-rendimentos.5a
+    nome: Curva de rendimentos da Zona Euro, 5 anos
+    rotulo: 5 anos
+    explicacao: >-
+      Taxa à vista das obrigações do Estado com notação AAA da Zona Euro a 5 anos, estimada pelo BCE.
+    tema: mercados-financeiros
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 4
+    validacao: {minimo: -3, maximo: 15}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, curva de rendimentos das obrigações AAA da Zona Euro, taxa à vista a 5 anos (série YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y)"
+      parametros: {fluxo: YC, chave: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y}
+      url_publica: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y
+    por_confirmar: false
+
+  - id: mercados.curva-rendimentos.20a
+    nome: Curva de rendimentos da Zona Euro, 20 anos
+    rotulo: 20 anos
+    explicacao: >-
+      Taxa à vista das obrigações do Estado com notação AAA da Zona Euro a 20 anos, estimada pelo BCE.
+    tema: mercados-financeiros
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 4
+    validacao: {minimo: -3, maximo: 15}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, curva de rendimentos das obrigações AAA da Zona Euro, taxa à vista a 20 anos (série YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_20Y)"
+      parametros: {fluxo: YC, chave: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_20Y}
+      url_publica: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_20Y
+    por_confirmar: false
+
+  - id: mercados.estr
+    slug: estr
+    nome: €STR, juro do euro a um dia
+    pergunta: A que juro emprestam os bancos uns aos outros de um dia para o outro?
+    explicacao: >-
+      Taxa de juro de curto prazo do euro (€STR): o juro médio dos empréstimos sem garantia de um dia
+      para o outro que os bancos da Zona Euro contraem, calculado e publicado pelo Banco Central
+      Europeu em cada dia útil a partir das operações reais dos bancos.
+    como_ler: >-
+      Acompanha de perto a taxa de juro da facilidade de depósito do BCE, um pouco abaixo dela. É a
+      referência dos contratos de juro de curtíssimo prazo e substituiu a Eonia em 2022.
+    tema: mercados-financeiros
+    rotulo: Zona Euro
+    unidade: "% ao ano"
+    casas: 3
+    tipo_valor: taxa
+    frequencia: diaria
+    polaridade: neutra
+    atraso_tipico_dias: 3
+    validacao: {minimo: -2, maximo: 10}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "Banco Central Europeu, taxa de juro de curto prazo do euro (€STR), série EST.B.EU000A2X2A25.WT"
+      parametros: {fluxo: EST, chave: B.EU000A2X2A25.WT}
+      url_publica: https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT
     por_confirmar: false
 
   # --- Energia e ambiente -----------------------------------------------------------------

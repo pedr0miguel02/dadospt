@@ -34,7 +34,7 @@ Estado = Literal[
 ]
 Tema = Literal[
     "economia", "comercio-externo", "turismo", "financas-publicas", "emprego-e-rendimentos", "protecao-social", "habitacao",
-    "populacao", "europa", "empresas", "banca-e-credito", "regioes", "saude", "educacao",
+    "populacao", "europa", "empresas", "banca-e-credito", "mercados-financeiros", "regioes", "saude", "educacao",
     "energia-e-ambiente", "justica-e-seguranca", "ciencia-e-digital", "transportes",
     "cultura-e-desporto", "agricultura-e-pescas",
 ]

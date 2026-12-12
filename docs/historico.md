@@ -13,6 +13,30 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Mercados financeiros, símbolos dos partidos, presidentes das câmaras e mapas da Europa (12 dez.)
+
+- **Tema novo "Mercados financeiros"** (`web/lib/temas.ts`, `Tema` em `pipeline/pipeline/modelos.py`): juro das
+  obrigações a 10 anos (passou das Finanças públicas, com a comparação da Zona Euro), câmbio do euro face ao dólar
+  e os câmbios do BCE sem página (passaram da Banca e crédito), e três indicadores novos do BCE, diários:
+  stress nos mercados financeiros (CISS, Portugal e Zona Euro, desde 1999), curva de rendimentos AAA da Zona Euro
+  (10 anos, com 2 e 30 anos em "Prazos"; 3 meses, 1, 5 e 20 anos em séries sem página que só servem para a secção
+  "A curva", `components/CurvaRendimentos.tsx`) e €STR. Menos países e prazos para cada página não passar de
+  cerca de 450 kB comprimidos.
+- Ficaram de fora, por decisão do autor: dados do yfinance/Yahoo e APIs gratuitas de bolsa (uso pessoal, sem
+  redistribuição; os índices pertencem a quem os calcula) e widgets da TradingView. A capitalização bolsista do
+  Banco Mundial não entrou: Portugal não tem valores desde 2018.
+- **Símbolos dos partidos** (`python -m pipeline simbolos`, `web/public/partidos`, `web/lib/simbolosPartidos.json`):
+  o símbolo atual de cada partido, do sítio oficial do partido quando o do registo do Tribunal Constitucional já
+  não é o usado (PS, PSD, IL, Livre, PAN, MPT, Volt); os outros do registo. Numa coligação mostram-se os símbolos
+  de todos os partidos (a CDU com os do PCP e do PEV). Peça comum `Simbolos` em `components/eleicoes/Pecas.tsx`.
+- **Presidente da câmara** na página de cada concelho (`data/autarquias/presidentes.json`, lido no passo
+  `brasoes`, do Portal Autárquico da DGAL), com a lista mais votada nas últimas autárquicas.
+- **Mapas**: o concelho no seu distrito, ampliado (`components/concelho/MapaDistrito.tsx`); cada país da UE na sua
+  região, com vizinhos e capital (`lib/mapasPaises.ts`, gerado por `web/scripts/mapas-paises.py` a partir do
+  Natural Earth); a comparação europeia nas páginas dos indicadores passou a ser a lista com bandeiras.
+- **Recolha no repositório público**: a Vercel só publica commits cujo autor é o dono da conta; os commits de
+  dados usam as variáveis AUTOR_NOME e AUTOR_EMAIL do repositório (endereço "noreply" do GitHub).
+
 ## Concelhos, distritos e regiões com todos os indicadores do INE do site (11 dez., tarde)
 
 - **Que indicadores** (`territorioINE` em `web/lib/catalogoIne.ts`, lista em `/dados/ine-codigos.json`): todos os

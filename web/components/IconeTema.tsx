@@ -129,6 +129,14 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M2.5 10h19M6.5 14.5h4" />
     </>
   ),
+  "mercados-financeiros": (
+    <>
+      <path d="M6 3.5v3M6 15.5v4M12 6v2.5M12 17.5v2.5M18 2.5v2M18 12.5v3" />
+      <rect x="4" y="6.5" width="4" height="9" rx="1" />
+      <rect x="10" y="8.5" width="4" height="9" rx="1" />
+      <rect x="16" y="4.5" width="4" height="8" rx="1" />
+    </>
+  ),
   "energia-e-ambiente": (
     <>
       <path d="M5 19.5C5 11 10.5 5 20 4.5c-.4 9.4-6.4 15-15 15z" />

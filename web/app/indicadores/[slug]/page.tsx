@@ -21,8 +21,9 @@ import { PorPais } from "@/components/PorPais";
 import { PorULS } from "@/components/PorULS";
 import { Revisoes } from "@/components/Revisoes";
 import { Composicao } from "@/components/Composicao";
+import { CurvaRendimentos } from "@/components/CurvaRendimentos";
 import { ListaResumos } from "@/components/Resumos";
-import { dispersaoRiquezaDesigualdade, europeusDe, lerDistritos, lerMapa, modeloPagina, naFonte, paginas, piramide, resumo, vizinhos } from "@/lib/dados";
+import { curvaRendimentos, dispersaoRiquezaDesigualdade, europeusDe, lerDistritos, lerMapa, modeloPagina, naFonte, paginas, piramide, resumo, vizinhos } from "@/lib/dados";
 import { EVENTOS } from "@/lib/eventos";
 import { textoComNumeros, unidadeCurta, valorComUnidade } from "@/lib/formato";
 import { licencaDe } from "@/lib/licencas";
@@ -91,6 +92,7 @@ export default async function PaginaIndicador({ params }: Params) {
   const primeiro = p.pontos.find((x) => x[1] !== null)!;
   const relacionados = paginas().filter((x) => x.ficheiro.tema === f.tema && x.slug !== slug).slice(0, 8).map((x) => resumo(x));
   const pir = slug === "populacao" ? piramide() : null;
+  const curva = slug === "curva-rendimentos" ? curvaRendimentos() : null;
   // Sem valores por território próprios (catalogo/series.yaml), os do mesmo indicador no INE, quando
   // os há (ver territorioINE em lib/catalogoIne.ts), com o nome do INE por cima do mapa
   const doINE = !lerDistritos(f.id) && !lerMapa(f.id) ? territorioDaPagina(slug) : null;
@@ -129,6 +131,7 @@ export default async function PaginaIndicador({ params }: Params) {
     ...(distritos ? [{ id: "distritos", rotulo: "Por distrito" }] : []),
     ...(mapa ? [{ id: idMapa, rotulo: tituloMapa }] : []),
     ...(pir ? [{ id: "idades", rotulo: "Idades" }] : []),
+    ...(curva ? [{ id: "curva", rotulo: "A curva" }] : []),
     ...(m.unidades ? [{ id: "uls", rotulo: m.unidades.titulo === "Hospital" ? "Por hospital" : "Por ULS" }] : []),
     ...(m.composicoes.length ? [{ id: "reparticao", rotulo: "Repartição" }] : []),
     ...(m.paises ? [{ id: "paises", rotulo: "Por país" }] : []),
@@ -275,6 +278,13 @@ export default async function PaginaIndicador({ params }: Params) {
           <section id={idMapa} className="seccao-indicador" aria-labelledby={`t-${idMapa}`}>
             <h2 id={`t-${idMapa}`} className="titulo-seccao">{tituloMapa}</h2>
             <PorTerritorio dados={mapa} nome={f.nome} />
+          </section>
+        )}
+
+        {curva && (
+          <section id="curva" className="seccao-indicador" aria-labelledby="t-curva">
+            <h2 id="t-curva" className="titulo-seccao">A curva</h2>
+            <CurvaRendimentos dias={curva.dias} prazos={curva.prazos} />
           </section>
         )}
 

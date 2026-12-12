@@ -2882,3 +2882,33 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .chip, .segmento, .ele-ganhos-botao, .botao-principal, .botao-secundario, .europa-lista button { transition-property: transform, background-color, border-color, color, box-shadow; transition-duration: 0.18s; transition-timing-function: var(--curva); }
 .chip:active, .segmento:active, .ele-ganhos-botao:active, .botao-principal:active, .botao-secundario:active, .europa-lista button:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .chip:active, .segmento:active, .ele-ganhos-botao:active, .botao-principal:active, .botao-secundario:active, .europa-lista button:active { transform: none; } }
+
+/* Curva de rendimentos (página do indicador) */
+.curva-rend { margin: 0; display: grid; gap: 12px; max-width: 760px; container-type: inline-size; }
+.curva-rend svg { display: block; width: 100%; height: auto; overflow: visible; }
+.curva-rend-legenda { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: 0.86rem; font-weight: 650; }
+.curva-rend-legenda li { display: inline-flex; align-items: center; gap: 8px; }
+.curva-rend-legenda span { font-weight: 450; color: var(--tinta-2); }
+.curva-rend-legenda i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.curva-rend-legenda i.cr-hoje { background: var(--azulejo); height: 4px; }
+.curva-rend-legenda i.cr-mes { background: color-mix(in srgb, var(--azulejo) 45%, var(--superficie-2)); }
+.curva-rend-legenda i.cr-ano { background: repeating-linear-gradient(90deg, var(--tinta-3) 0 4px, transparent 4px 7px); }
+.cr-grelha { stroke: var(--linha); stroke-width: 1; }
+.cr-zero { stroke: var(--tinta-3); stroke-width: 1; }
+.cr-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.cr-linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: cr-desenha 1s var(--curva) forwards; }
+.cr-hoje .cr-linha { stroke: var(--azulejo); stroke-width: 3; }
+.cr-mes .cr-linha { stroke: color-mix(in srgb, var(--azulejo) 45%, var(--superficie-2)); animation-delay: 0.15s; }
+.cr-ano .cr-linha { stroke: var(--tinta-3); animation-delay: 0.3s; }
+.cr-ano .cr-linha { animation-name: cr-desenha-tracejado; }
+@keyframes cr-desenha { to { stroke-dashoffset: 0; } }
+@keyframes cr-desenha-tracejado { from { stroke-dasharray: 0.01 0.01; opacity: 0; } to { stroke-dasharray: 0.01 0.01; stroke-dashoffset: 0; opacity: 1; } }
+.cr-ponto { stroke: var(--pedra); stroke-width: 2; }
+.cr-hoje .cr-ponto { fill: var(--azulejo); }
+.cr-mes .cr-ponto { fill: color-mix(in srgb, var(--azulejo) 45%, var(--superficie-2)); }
+.cr-ano .cr-ponto { fill: var(--tinta-3); }
+.cr-valor { font-size: 11.5px; font-weight: 750; fill: var(--tinta); paint-order: stroke; stroke: var(--pedra); stroke-width: 3px; font-variant-numeric: tabular-nums; }
+.curva-rend figcaption { font-size: 0.9rem; color: var(--tinta-2); max-width: 70ch; }
+/* No telemóvel o desenho encolhe: os números e os prazos crescem no desenho para se lerem */
+@container (max-width: 520px) { .cr-eixo { font-size: 19px; } .cr-valor { font-size: 19px; stroke-width: 4px; } .cr-hoje .cr-linha { stroke-width: 4; } }
+@media (prefers-reduced-motion: reduce) { .cr-linha { animation: none; stroke-dashoffset: 0; stroke-dasharray: none; } .cr-ano .cr-linha { stroke-dasharray: 0.01 0.01; } }
