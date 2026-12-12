@@ -13,6 +13,18 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Cada país da UE de perto: satélite de dia e de noite, hora, distância, luz do dia e palavras (12 dez., noite)
+
+- **Vistas do mapa da região** (`components/europa/VistasRegiao.tsx`): Mapa, Satélite e À noite. As imagens são
+  da NASA (Blue Marble Next Generation e Black Marble 2016, pelo serviço GIBS), reprojetadas para o mesmo
+  enquadramento do desenho (`web/scripts/extras-paises.py`, `public/paises/satelite`, 54 imagens, 4,7 MB) e só se
+  pedem quando se escolhem.
+- **"[País] de perto"** (`components/europa/CuriosidadesPais.tsx`): a hora na capital agora (números e mostrador,
+  fuso, diferença para Lisboa; em Portugal, a hora dos Açores), a distância de Lisboa em linha reta com o arco no
+  mapa da Europa, a luz do dia ao longo do ano na capital e em Lisboa (nascer e pôr do Sol do USNO no dia 21 de
+  cada mês, `lib/extrasPaises.ts`) e "Três palavras para levar" (olá, obrigado e o brinde nas línguas oficiais,
+  `lib/expressoesPaises.ts`).
+
 ## Dias para o Estado, investimento, concelhos favoritos e Portugal em cada país da UE (12 dez., noite)
 
 - **Simulador "Até que dia trabalho para o Estado?"** (`/simuladores/dias-para-o-estado`, `lib/diaFiscalCalc.ts`,

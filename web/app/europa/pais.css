@@ -25,7 +25,7 @@
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pp-regiao { --pp-mar: #0b1420; --pp-viz: #25303d; --pp-viz-ue: #2d3a4a; --pp-borda: #0b1420; --pp-nome: #aeb9c6; } }
 :root[data-theme="dark"] .pp-regiao { --pp-mar: #0b1420; --pp-viz: #25303d; --pp-viz-ue: #2d3a4a; --pp-borda: #0b1420; --pp-nome: #aeb9c6; }
 .pp-regiao-quadro { container-type: inline-size; position: relative; overflow: hidden; border-radius: 22px; background: var(--pp-mar); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 8%, transparent), 0 30px 60px -40px color-mix(in srgb, #0b1a4a 70%, transparent); }
-.pp-regiao-quadro > svg:first-child { display: block; width: 100%; height: auto; }
+.pp-regiao-quadro > svg:not(.pp-regiao-europa) { position: relative; display: block; width: 100%; height: auto; }
 .pp-mar { fill: var(--pp-mar); }
 .pp-quadricula { fill: none; stroke: color-mix(in srgb, var(--pp-borda) 55%, transparent); stroke-width: 0.6; }
 .pp-viz { fill: var(--pp-viz); stroke: var(--pp-borda); stroke-width: 0.8; stroke-linejoin: round; transition: fill 0.2s var(--curva); }
@@ -218,3 +218,101 @@
 .pep-ponte-texto { display: grid; gap: 2px; color: var(--tinta-2); line-height: 1.35; }
 .pep-ponte-texto strong { font-size: 1.45rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); font-variant-numeric: tabular-nums; margin-right: 4px; }
 .pep-ponte-texto small { font-size: 0.8rem; color: var(--tinta-3); }
+
+/* Vistas do mapa: desenho, satélite de dia e à noite (imagens da NASA por baixo do desenho) */
+.pp-sat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s var(--curva); }
+.pp-regiao-quadro[data-vista="dia"] .pp-sat[data-camada="dia"],
+.pp-regiao-quadro[data-vista="noite"] .pp-sat[data-camada="noite"] { opacity: 1; }
+.pp-sat-veu { display: none; }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-sat-veu { display: block; fill: rgba(3, 7, 15, 0.4); }
+.pp-regiao-quadro[data-vista="noite"] .pp-sat-veu { fill: rgba(0, 0, 0, 0.42); }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-mar { fill: transparent; }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-quadricula { stroke: rgba(255, 255, 255, 0.14); }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-viz { fill: transparent; stroke: rgba(255, 255, 255, 0.3); }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-viz-ligacao:hover .pp-viz { fill: rgba(255, 255, 255, 0.12); }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-pais { fill: transparent; stroke: #fff; stroke-width: 1.5; filter: none; animation: none; }
+.pp-regiao-quadro:not([data-vista="mapa"]) .pp-viz-nome { fill: #fff; stroke: rgba(0, 0, 0, 0.55); }
+.pp-mar, .pp-viz, .pp-pais, .pp-sat-veu { transition: fill 0.45s var(--curva), stroke 0.45s var(--curva); }
+.pp-vistas {
+  position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: color-mix(in srgb, var(--superficie) 78%, transparent); backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 10%, transparent), 0 6px 18px -10px rgba(0, 0, 0, 0.45);
+}
+.pp-vistas button {
+  border: 0; background: transparent; color: var(--tinta-2); font: inherit; font-size: 0.8rem; font-weight: 650;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background-color 0.2s var(--curva), color 0.2s var(--curva), transform 0.15s var(--curva);
+}
+.pp-vistas button:hover { color: var(--tinta); }
+.pp-vistas button:active { transform: scale(0.96); }
+.pp-vistas button[aria-checked="true"] { background: var(--tinta); color: var(--superficie); }
+.pp-vistas button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) { .pp-vistas { background: var(--superficie); backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .pp-sat, .pp-mar, .pp-viz, .pp-pais { transition: none; } }
+@container (max-width: 480px) { .pp-vistas { top: 8px; right: 8px; } .pp-vistas button { padding: 5px 9px; font-size: 0.74rem; } }
+
+/* O país de perto: hora, distância, luz do dia e três palavras */
+.cur { display: grid; gap: 16px; margin-top: 56px; }
+.cur-grelha-cartoes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.cur-cartao { display: grid; align-content: start; gap: 10px; padding: 20px 22px; border: 1px solid var(--linha); border-radius: 18px; background: var(--superficie); min-width: 0; }
+.cur-cartao h3 { font-size: 0.82rem; font-weight: 700; color: var(--tinta-3); letter-spacing: 0.01em; }
+.cur-hora { grid-column: span 4; }
+.cur-distancia { grid-column: span 4; }
+.cur-luz { grid-column: span 4; }
+.cur-palavras { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .cur-hora, .cur-distancia { grid-column: span 6; } .cur-luz { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .cur-hora, .cur-distancia, .cur-luz { grid-column: 1 / -1; } }
+.cur-nota { font-size: 0.85rem; color: var(--tinta-2); line-height: 1.45; }
+.cur-texto { font-size: 0.9rem; color: var(--tinta-2); line-height: 1.5; }
+.cur-texto strong { color: var(--tinta); font-weight: 750; font-variant-numeric: tabular-nums; }
+.cur-grande { font-size: 2rem; font-weight: 850; font-stretch: 110%; letter-spacing: -0.02em; color: var(--tinta); font-variant-numeric: tabular-nums; line-height: 1; }
+.cur-fontes { font-size: 0.78rem; color: var(--tinta-3); line-height: 1.5; }
+
+.cur-relogio { display: grid; gap: 6px; }
+.cur-relogio-hora { font-size: clamp(3rem, 6vw, 4.2rem); font-weight: 850; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1; color: var(--marca); font-variant-numeric: tabular-nums; }
+.cur-relogio-onde { font-size: 0.95rem; color: var(--tinta); font-weight: 600; }
+
+.cur-europa { width: 100%; height: auto; display: block; border-radius: 12px; background: color-mix(in srgb, var(--azulejo) 6%, var(--superficie-2)); }
+.cur-eu { fill: color-mix(in srgb, var(--tinta) 9%, var(--superficie)); stroke: var(--superficie); stroke-width: 0.6; }
+.cur-eu-pt { fill: color-mix(in srgb, var(--tinta) 30%, var(--superficie)); stroke: var(--superficie); stroke-width: 0.6; }
+.cur-eu-pais { fill: color-mix(in srgb, var(--azulejo) 55%, var(--superficie)); stroke: var(--superficie); stroke-width: 0.6; }
+.cur-arco { fill: none; stroke: var(--marca); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cur-arco { stroke-dashoffset: 1; animation: cur-arco 1.6s var(--curva) 0.3s forwards; }
+}
+@keyframes cur-arco { to { stroke-dashoffset: 0; } }
+.cur-ponto { fill: var(--superficie); stroke: var(--marca); stroke-width: 1.2; }
+.cur-ponto-destino { fill: var(--marca); }
+
+.cur-luz-grafico { width: 100%; height: auto; display: block; }
+.cur-grelha { stroke: var(--linha); stroke-width: 1; }
+.cur-eixo { font-size: 10px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.cur-luz-capital { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; }
+.cur-luz-lisboa { fill: none; stroke: var(--tinta-3); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.cur-luz-ponto { fill: var(--azulejo); }
+.cur-luz .cur-nota i { display: inline-block; width: 16px; height: 0; margin: 0 6px 0 0; vertical-align: 3px; border-top: 2.5px solid var(--azulejo); }
+.cur-luz .cur-nota .cur-chave-lisboa { margin-left: 14px; border-top: 2px dashed var(--tinta-3); }
+
+.cur-palavras dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 28px; }
+.cur-lingua { display: grid; gap: 8px; align-content: start; }
+.cur-lingua dt { font-size: 0.85rem; font-weight: 700; color: var(--tinta-2); }
+.cur-lingua dd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.cur-palavra { display: grid; gap: 2px; align-content: start; padding: 10px 12px; border-radius: 12px; background: var(--superficie-2); min-width: 0; }
+.cur-palavra small { font-size: 0.74rem; color: var(--tinta-3); }
+.cur-palavra b { font-size: 1.05rem; font-weight: 750; color: var(--tinta); overflow-wrap: anywhere; }
+.cur-palavra em { font-size: 0.76rem; font-style: normal; color: var(--tinta-3); }
+.cur-relogio-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cur-mostrador { flex: none; width: 92px; height: 92px; }
+.cur-mostrador-face { fill: color-mix(in srgb, var(--azulejo) 7%, var(--superficie-2)); stroke: var(--linha); stroke-width: 1; }
+.cur-mostrador-marca { stroke: var(--tinta-3); stroke-width: 1.2; stroke-linecap: round; }
+.cur-mostrador-hora { stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; }
+.cur-ponteiro-h, .cur-ponteiro-m { stroke-linecap: round; transform-origin: 0 0; transition: transform 0.6s var(--curva); }
+.cur-ponteiro-h { stroke: var(--tinta); stroke-width: 4; }
+.cur-ponteiro-m { stroke: var(--marca); stroke-width: 2.6; }
+.cur-mostrador-centro { fill: var(--marca); }
+.cur-fuso { color: var(--tinta-3); font-size: 0.8rem; }
+.cur-grelha-cartoes[data-portugal] .cur-hora, .cur-grelha-cartoes[data-portugal] .cur-luz { grid-column: span 6; }
+@media (max-width: 640px) { .cur-grelha-cartoes[data-portugal] .cur-hora, .cur-grelha-cartoes[data-portugal] .cur-luz { grid-column: 1 / -1; } }
+.cur-lingua dd { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+.cur-palavra b { overflow-wrap: break-word; word-break: normal; }
+@media (prefers-reduced-motion: reduce) { .cur-ponteiro-h, .cur-ponteiro-m { transition: none; } }
+.cur-luz-grafico { max-width: 440px; }

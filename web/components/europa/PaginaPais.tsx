@@ -10,6 +10,7 @@ import { fichaPais, indicadoresParaPaises, ligacoesPais, lugar, lugarBom } from 
 import { PAISES_UE, type PaisUE } from "@/lib/paisesUE";
 import { TEMAS } from "@/lib/temas";
 
+import { CuriosidadesPais } from "./CuriosidadesPais";
 import { FichaPais } from "./FichaPais";
 import { MapaRegiao } from "./MapaRegiao";
 import { PortugalEPais } from "./PortugalEPais";
@@ -82,6 +83,8 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
       </header>
 
       {ficha && <FichaPais pais={pais} ficha={ficha} fichaPT={fichaPais("PT")} />}
+
+      <CuriosidadesPais pais={pais} capital={ficha?.capital ?? null} />
 
       <PortugalEPais pais={pais} ligacoes={ligacoesPais(pais.codigo)} />
 

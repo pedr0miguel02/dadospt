@@ -181,3 +181,9 @@ export function ligacoesPais(codigo: string): LigacoesPais {
   }
   return { comercio, residentes };
 }
+
+/** Há imagens de satélite do país (public/paises/satelite, scripts/extras-paises.py)? */
+export function temSatelite(codigo: string): boolean {
+  const pasta = path.join(process.cwd(), "public", "paises", "satelite");
+  return existsSync(path.join(pasta, `${codigo}-dia.webp`)) && existsSync(path.join(pasta, `${codigo}-noite.webp`));
+}

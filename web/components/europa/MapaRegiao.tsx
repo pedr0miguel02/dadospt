@@ -6,7 +6,10 @@
 import { FORMAS_PAISES } from "@/lib/formasPaises";
 import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { MAPA_ALTURA, MAPA_LARGURA, MAPAS_PAISES } from "@/lib/mapasPaises";
+import { temSatelite } from "@/lib/paises";
 import { PAISES_UE, type PaisUE } from "@/lib/paisesUE";
+
+import { VistasRegiao } from "./VistasRegiao";
 
 const slugPorNome = new Map(PAISES_UE.map((p) => [p.nome, p.slug]));
 
@@ -18,7 +21,7 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
   const capDireita = m.capital ? m.capital[0] < MAPA_LARGURA - 90 : true;
   return (
     <figure className="pp-regiao">
-      <div className="pp-regiao-quadro">
+      <Quadro codigo={pais.codigo} nome={pais.nome} satelite={temSatelite(pais.codigo)}>
         <svg viewBox={`0 0 ${MAPA_LARGURA} ${MAPA_ALTURA}`} role="img" aria-label={`Mapa ${pais.de} e dos países vizinhos`}>
           <defs>
             <linearGradient id="pp-relevo" x1="0" y1="0" x2="1" y2="1">
@@ -43,6 +46,8 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
               <g key={k}>{forma}</g>
             );
           })}
+          {/* Nas vistas de satélite: a volta do país escurecida, para o país sobressair */}
+          <path className="pp-sat-veu" d={`M0 0H${MAPA_LARGURA}V${MAPA_ALTURA}H0Z${m.pais}`} fillRule="evenodd" />
           <path className="pp-pais" d={m.pais} fill="url(#pp-relevo)" filter="url(#pp-sombra-pais)" />
           {m.vizinhos.filter((v) => v.rotulo).map((v, k) => (
             <text key={k} className="pp-viz-nome" x={v.rotulo![0]} y={v.rotulo![1]} textAnchor="middle">{v.nome}</text>
@@ -62,7 +67,7 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
             <path key={p.id} d={p.d} className={p.id === pais.numerico ? "pp-loc-pais" : p.nome ? "pp-loc-ue" : "pp-loc-fora"} />
           ))}
         </svg>
-      </div>
+      </Quadro>
       {ilhas.length > 0 && (
         <div className="pp-ilhas">
           {ilhas.map((i) => (
@@ -77,7 +82,14 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
       )}
       <figcaption className="pp-regiao-nota">
         {ilhas.length > 0 ? `${ilhas.map((i) => i.nome).join(" e ")} noutra escala. ` : ""}Toque num país vizinho da UE para abrir a sua página.
+        {temSatelite(pais.codigo) && " Imagens de satélite: NASA Earth Observatory (Blue Marble e Black Marble)."}
       </figcaption>
     </figure>
   );
+}
+
+/** O quadro do mapa: com as imagens de satélite, as três vistas; sem elas, só o desenho. */
+function Quadro({ codigo, nome, satelite, children }: { codigo: string; nome: string; satelite: boolean; children: React.ReactNode }) {
+  if (!satelite) return <div className="pp-regiao-quadro">{children}</div>;
+  return <VistasRegiao codigo={codigo} nome={nome}>{children}</VistasRegiao>;
 }
