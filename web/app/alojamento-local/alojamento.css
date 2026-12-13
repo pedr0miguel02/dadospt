@@ -44,10 +44,21 @@
 
 /* Por ano e por mês */
 .al-anos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; align-items: end; height: 220px; }
-.al-ano, .al-mes { display: grid; grid-template-rows: auto 1fr auto; height: 100%; align-items: end; justify-items: center; gap: 4px; min-width: 0; }
+/* Cada coluna tem a largura da sua fatia (o rótulo pode passar para o lado sem alargar a barra) e cada parte
+   fica na sua linha, mesmo quando o valor por cima se esconde no telemóvel */
+.al-ano, .al-mes {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; height: 100%;
+  align-items: end; justify-items: center; gap: 4px; min-width: 0;
+}
 .al-mes { grid-template-rows: 1fr auto; }
+.al-ano-valor { grid-row: 1; }
+.al-ano-barra { grid-row: 2; }
+.al-ano-rotulo { grid-row: 3; }
+.al-mes-barra { grid-row: 1; }
+.al-mes-rotulo { grid-row: 2; }
 .al-ano-barra, .al-mes-barra { width: 100%; height: calc(var(--h) * 100%); min-height: 2px; border-radius: 4px 4px 1px 1px; background: var(--al-0); }
 .al-ano[data-antes] .al-ano-barra { background: var(--tinta-3); }
+.al-ano[data-antes] .al-ano-rotulo { justify-self: start; }
 .al-ano-valor { font-size: 0.7rem; font-weight: 700; color: var(--tinta-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .al-ano-rotulo, .al-mes-rotulo { font-size: 0.72rem; color: var(--tinta-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .al-sub { margin: 26px 0 10px; font-size: 1rem; font-weight: 750; color: var(--tinta); }
@@ -56,7 +67,11 @@
 .al-mes[data-atual] .al-mes-barra { background: repeating-linear-gradient(45deg, var(--al-0) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--al-0); }
 .al-mes-rotulo { justify-self: start; min-height: 1.35em; }
 .al-nota-grafico { margin-top: 8px; font-size: 0.82rem; color: var(--tinta-2); }
-@media (max-width: 640px) { .al-ano-valor { display: none; } .al-ano-rotulo { font-size: 0.62rem; } }
+@media (max-width: 640px) {
+  .al-ano-valor { display: none; }
+  .al-ano-rotulo { font-size: 0.66rem; }
+  .al-ano[data-salta] .al-ano-rotulo { visibility: hidden; }
+}
 
 /* Freguesias */
 .al-freguesias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 28px; list-style: none; margin: 0; padding: 0; }

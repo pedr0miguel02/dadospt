@@ -128,8 +128,9 @@ export default async function AlojamentoLocal() {
             </Info>
           </h2>
           <div className="al-anos" role="img" aria-label={`Estabelecimentos ativos por ano de registo: ${anos.map((a) => `${a.ano}, ${numero(a.n, 0)}`).join("; ")}.`}>
-            {anos.map((a) => (
-              <div key={a.ano} className="al-ano" style={{ "--h": a.n / maxAno } as React.CSSProperties} data-antes={a.ano.startsWith("antes") ? "" : undefined}>
+            {anos.map((a, i) => (
+              <div key={a.ano} className="al-ano" style={{ "--h": a.n / maxAno } as React.CSSProperties} data-antes={a.ano.startsWith("antes") ? "" : undefined}
+                data-salta={i > 0 && (i === 1 || (anos.length - 1 - i) % 2 === 1) ? "" : undefined}>
                 <span className="al-ano-valor">{a.n >= maxAno * 0.12 ? numero(a.n / 1000, 1).replace(/,0$/, "") + " mil" : ""}</span>
                 <span className="al-ano-barra" />
                 <span className="al-ano-rotulo">{a.ano.startsWith("antes") ? "antes" : `’${a.ano.slice(2)}`}</span>
