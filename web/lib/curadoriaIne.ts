@@ -167,8 +167,27 @@ const NOMES_FORA: RegExp[] = [
 const sem = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 const SO_ESTES_NORM: Record<string, Set<string>> = Object.fromEntries(Object.entries(SO_ESTES).map(([k, v]) => [k, new Set(v.map(sem))]));
 
-/** O indicador do INE entra no site? `periodos`: número de períodos na cópia guardada (null se não houver cópia). */
-export function entraNoSite(c: CatalogoINE, i: EntradaCatalogo, periodos: number | null): boolean {
+/**
+ * Indicadores relevantes que ficam no site com menos de 5 valores (decisão do Pedro, 13 dez. 2026): o INE
+ * recomeçou-os há pouco (NUTS 2024, desde 2021 ou 2022) e a versão antiga, mais longa, já não é atualizada.
+ * Precisam de ter pelo menos 2 valores na cópia guardada (os que abrem vazios ficam sempre de fora).
+ */
+const SEM_MINIMO = new Set([
+  "0009598", "0013558", // Água captada
+  // (O "Ganho mensal" NUTS 2024 fica de fora: o INE só o publica por quartis e o site já tem o ganho médio mensal.)
+  "0013188", // Óbitos por doença COVID-19
+  "0013222", // Óbitos infantis
+  "0013423", // Taxa de mortalidade por acidentes rodoviários por 100 000 habitantes
+  "0014134", // Grau de abertura
+  "0014166", // Desemprego registado por 100 habitantes com 15 ou mais anos de idade
+  "0014403", // Proporção da despesa em investigação e desenvolvimento (I&D) no PIB
+  "0014410", // Remuneração média mensal de base
+  "0014469", // Taxa de mortalidade por lesões autoprovocadas intencionalmente (suicídio) por 100 000 habitantes
+  "0014565", // Consumo doméstico de eletricidade e gás natural por habitante
+]);
+
+/** Passa todas as regras menos a do número de valores (a que depende da cópia guardada)? */
+export function entraSemContarValores(c: CatalogoINE, i: EntradaCatalogo): boolean {
   if (!PERIODICIDADES.has(c.periodicidades[i[3]] ?? "")) return false;
   const subtema = c.subtemas[i[2]]?.[1] ?? "";
   if (SUBTEMAS_FORA.has(subtema)) return false;
@@ -176,6 +195,12 @@ export function entraNoSite(c: CatalogoINE, i: EntradaCatalogo, periodos: number
   const so = SO_ESTES_NORM[subtema];
   if (so && !so.has(sem(nome))) return false;
   if (NOMES_FORA.some((r) => r.test(nome))) return false;
-  if (periodos !== null && periodos < MINIMO_PERIODOS) return false;
+  return true;
+}
+
+/** O indicador do INE entra no site? `periodos`: número de períodos na cópia guardada (null se não houver cópia). */
+export function entraNoSite(c: CatalogoINE, i: EntradaCatalogo, periodos: number | null): boolean {
+  if (!entraSemContarValores(c, i)) return false;
+  if (periodos !== null && periodos < (SEM_MINIMO.has(i[0]) ? 2 : MINIMO_PERIODOS)) return false;
   return true;
 }

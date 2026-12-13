@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import httpx
 
 from pipeline.rede import Cliente
-from pipeline.resumos_ine import atualizar, categoria_por_omissao, fim_do_periodo, no_site, tarefas
+from pipeline.resumos_ine import atualizar, categoria_por_omissao, codigos_do_site, fim_do_periodo, no_site, tarefas
 
 HOJE = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
 
@@ -120,3 +120,17 @@ def test_tarefas_so_copia_os_que_o_site_mostra_e_retira_os_outros(tmp_path):
     fila, retirar = tarefas(CATALOGO, tmp_path, HOJE, frozenset(), frozenset({"0000001"}))
     assert fila == ["0000001"]
     assert [f.name for f in retirar] == ["0000003.json"]
+
+
+def test_codigos_do_site_mantem_as_copias_dos_que_tem_poucos_valores():
+    # Os que só ficam de fora por terem poucos valores continuam a ser copiados: sem a cópia, o site
+    # voltava a mostrá-los no dia seguinte e o número de indicadores oscilava.
+    codigos = {"lista": ["0000001"], "todos": [f"{k:07d}" for k in range(1, 120)], "poucos_valores": ["0000900"]}
+    fabrica = lambda: Cliente(transporte=httpx.MockTransport(lambda r: httpx.Response(200, json=codigos)), dormir=lambda s: None)
+    lista, todos = codigos_do_site(fabrica)
+    assert lista == {"0000001"}
+    assert "0000900" in todos and "0000119" in todos
+    # Um site ainda sem o campo novo continua a funcionar
+    sem = {k: v for k, v in codigos.items() if k != "poucos_valores"}
+    fabrica = lambda: Cliente(transporte=httpx.MockTransport(lambda r: httpx.Response(200, json=sem)), dormir=lambda s: None)
+    assert "0000900" not in codigos_do_site(fabrica)[1]

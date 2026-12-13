@@ -134,7 +134,7 @@ export default function Inicio() {
                 <NumerosVivos
                   tipo="momento"
                   slug={r.slug}
-                  serie={r.serie}
+                  serie={serieMinima(r.serie)}
                   ultimo={r.ultimo}
                   variacao={r.variacao}
                   fonte={r.fonte}

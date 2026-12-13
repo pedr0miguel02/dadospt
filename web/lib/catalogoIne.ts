@@ -15,7 +15,7 @@ import path from "node:path";
 
 import { catalogoEurostat } from "./catalogoEurostat";
 import { lerDistritos, lerMapa, lerSerie, paginas } from "./dados";
-import { entraNoSite } from "./curadoriaIne";
+import { entraNoSite, entraSemContarValores } from "./curadoriaIne";
 import { agruparCatalogo, chaveDoNome, continuaAtualizado, nucleoDoNome, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
 
 function pastaDados(): string {
@@ -66,18 +66,26 @@ export function catalogoINE(): CatalogoINE {
     // Ficam de fora também os valores da Área Euro e da União Europeia que o INE republica (as
     // comparações europeias do site vêm do Eurostat).
     // E os que a curadoria deixa de fora (ver lib/curadoriaIne.ts: poucos valores, pormenor, repetidos).
-    cache = {
-      ...c,
-      indicadores: c.indicadores.filter(
-        (i) =>
-          continuaAtualizado(c, i, hoje) &&
-          !/proje[cç][õo]es/i.test(i[1]) &&
-          !/ na (Área Euro|União Europeia)\b/i.test(i[1]) &&
-          entraNoSite(c, i, periodosGuardados(i[0])),
-      ),
-    };
+    const candidatos = c.indicadores.filter(
+      (i) => continuaAtualizado(c, i, hoje) && !/proje[cç][õo]es/i.test(i[1]) && !/ na (Área Euro|União Europeia)\b/i.test(i[1]) && entraSemContarValores(c, i),
+    );
+    const periodos = new Map(candidatos.map((i) => [i[0], periodosGuardados(i[0])]));
+    cache = { ...c, indicadores: candidatos.filter((i) => entraNoSite(c, i, periodos.get(i[0]) ?? null)) };
+    cachePoucosValores = candidatos.filter((i) => !entraNoSite(c, i, periodos.get(i[0]) ?? null)).map((i) => i[0]).sort();
   }
   return cache;
+}
+
+let cachePoucosValores: string[] = [];
+/**
+ * Os códigos que só ficam de fora por terem poucos valores na cópia guardada (ou nenhum). A recolha das
+ * cópias continua a renová-los (ver app/dados/ine-codigos.json): se as cópias se apagassem, o indicador
+ * voltava às listas no dia seguinte (sem cópia não se sabe quantos valores tem) e saía outra vez depois
+ * de copiado, e o número de indicadores do site oscilava de um dia para o outro.
+ */
+export function codigosComPoucosValores(): string[] {
+  catalogoINE();
+  return cachePoucosValores;
 }
 
 /** Temas do INE com o número de indicadores de cada um, por ordem alfabética portuguesa. */

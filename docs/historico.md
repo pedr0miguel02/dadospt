@@ -13,6 +13,33 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Revisão das recolhas: testes do GitHub, datas das séries encadeadas e número de indicadores estável (13 dez., meia-noite)
+
+- **Testes do GitHub a falhar desde as 18h** (emails "Testes: Some jobs were not successful"): o `requirements-dev.lock`
+  não tinha os pacotes acrescentados ao `requirements.lock` (`pyarrow`, da qualidade do ar, `pdfminer.six` e
+  `cryptography`). Refeito com `uv pip compile requirements-dev.txt -c requirements.lock --generate-hashes
+  --python-version 3.12`, mantendo as versões do pytest; os testes passam num Python 3.12 com esse ficheiro. Ao mudar
+  o `requirements.lock`, refazer também o `requirements-dev.lock`.
+- **Séries encadeadas com "verificado há 67 dias"**: as 64 séries `derivada`/`encadear` são refeitas em cada recolha,
+  mas o ficheiro só se grava quando os valores mudam (para não haver commits inúteis); as datas de verificação que o
+  site mostra passam a ser as da série mais recente da cadeia (`comVerificacaoDaOrigem` em `lib/dados.ts`).
+- **O número de indicadores oscilava** (cerca de 990 num dia, 1 036 no seguinte): a recolha das cópias do INE apagava
+  as cópias dos indicadores que tinham saído das listas por terem menos de 5 valores; sem cópia, o site voltava a
+  mostrá-los no dia seguinte, a recolha copiava-os e saíam outra vez. `ine-codigos.json` publica agora
+  `poucos_valores` (os que só falham o mínimo de valores) e `resumos_ine.py` mantém e renova essas cópias: entram
+  sozinhos quando o INE publicar o 5.º valor.
+- **Decisão do autor**: dos 44 que saíram, voltam os relevantes com valores (lista `SEM_MINIMO` em
+  `lib/curadoriaIne.ts`, mínimo de 2 valores): remuneração média mensal de base, desemprego registado por 100
+  habitantes, grau de abertura, despesa em I&D no PIB, óbitos infantis, mortalidade por acidentes rodoviários, óbitos
+  por COVID-19, mortalidade por suicídio, consumo doméstico de eletricidade e gás natural por habitante e água
+  captada. O ganho mensal NUTS 2024 fica de fora (o INE só o publica por quartis; o site já tem o ganho médio). Os
+  que abrem vazios (sem valor para Portugal na escolha por omissão) ficam sempre de fora. Total: 1 003 indicadores.
+- **Atrasadas**: as 6 séries com página em atraso são atrasos das fontes (SNS 24, cirurgias, consultas e dívida do
+  SNS; vagas de emprego no Eurostat, onde Portugal ainda não enviou o 2.º e 3.º trimestres; despesa dos municípios
+  em ambiente no INE). As recolhas das 6h, 11h, 14h e 19h e as recolhas extra estão em dia.
+- **Página inicial mais leve**: os ladrilhos das séries diárias e semanais levam só os últimos 14 valores (bastam
+  para a variação face ao período anterior); antes levavam um ano.
+
 ## Desemprego registado por concelho, praias, óbitos por semana e a população no mundo (13 dez., noite)
 
 - **Indicador "Desemprego registado"** (`pt.emprego.desemprego-registado`, `/indicadores/desemprego-registado`): o total

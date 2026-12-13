@@ -201,9 +201,30 @@ export function lerSerie(id: string): Ficheiro | null {
   if (!/^[a-z0-9._-]+$/.test(id)) return null;
   if (!cache.has(id)) {
     const c = path.join(pastaDados(), "series", `${id}.json`);
-    cache.set(id, existsSync(c) ? prepararTextos(JSON.parse(readFileSync(c, "utf-8")) as Ficheiro) : null);
+    cache.set(id, existsSync(c) ? comVerificacaoDaOrigem(prepararTextos(JSON.parse(readFileSync(c, "utf-8")) as Ficheiro)) : null);
   }
   return cache.get(id) ?? null;
+}
+
+/**
+ * Uma série encadeada (várias séries da fonte juntas) é refeita em cada execução, mas o pipeline só
+ * grava o ficheiro quando os valores mudam; as datas de verificação são as da série mais recente da
+ * cadeia, que é a que o pipeline pergunta à fonte.
+ */
+function comVerificacaoDaOrigem(f: Ficheiro): Ficheiro {
+  const cadeia = f.fonte?.codigo?.metodo === "encadear" ? f.fonte.codigo.series : null;
+  if (!Array.isArray(cadeia) || typeof cadeia.at(-1) !== "string" || cadeia.at(-1) === f.id) return f;
+  const origem = lerSerie(cadeia.at(-1) as string);
+  if (!origem?.datas) return f;
+  const maior = (a: string | null | undefined, b: string | null | undefined) => (a && b ? (a > b ? a : b) : a ?? b ?? null);
+  return {
+    ...f,
+    datas: {
+      ...f.datas,
+      ultima_verificacao: maior(f.datas.ultima_verificacao, origem.datas.ultima_verificacao),
+      ultima_tentativa: maior(f.datas.ultima_tentativa, origem.datas.ultima_tentativa),
+    },
+  };
 }
 
 function temValores(f: Ficheiro | null): f is Ficheiro {
@@ -763,7 +784,9 @@ export function numerosDoSite(): NumerosSite {
 
 /** Os últimos valores de uma série, os suficientes para a variação (listas com valores em tempo real; ver components/NumerosVivos.tsx). */
 export function serieMinima(s: SerieCliente): SerieCliente {
-  const n = POR_ANO[s.freq] + 2;
+  // A variação face ao ano anterior precisa de um ano de valores; face ao período anterior bastam os
+  // últimos (nas séries diárias, isto tira centenas de valores de cada ladrilho da página).
+  const n = s.comparacao === "ano_anterior" ? POR_ANO[s.freq] + 2 : Math.min(POR_ANO[s.freq] + 2, 14);
   return { ...s, frequencias: {}, pontos: s.pontos.slice(-n), quebras: s.quebras.filter((q) => s.pontos.length <= n || q >= s.pontos[s.pontos.length - n][0]) };
 }
 

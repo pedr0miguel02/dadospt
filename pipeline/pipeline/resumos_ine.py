@@ -206,11 +206,16 @@ URL_CODIGOS = "https://www.lusometro.pt/dados/ine-codigos.json"
 
 def codigos_do_site(cliente_fabrica=Cliente) -> tuple[frozenset[str], frozenset[str] | None]:
     """Os códigos do INE que o site publicado mostra (web/app/dados/ine-codigos.json): os das listas
-    e todos. Sem resposta do site, não se restringe nada (copia-se tudo, como antes)."""
+    e todos. Sem resposta do site, não se restringe nada (copia-se tudo, como antes).
+
+    "Todos" inclui os que só ficam de fora por terem poucos valores ("poucos_valores"): a cópia desses
+    mantém-se e renova-se. Se se apagasse, o site voltava a mostrá-los no dia seguinte (sem cópia não se
+    sabe quantos valores têm) e o número de indicadores oscilava de um dia para o outro."""
     try:
         with cliente_fabrica() as cliente:
             dados = json.loads(cliente.obter(URL_CODIGOS).texto)
-        lista, todos = frozenset(dados["lista"]), frozenset(dados["todos"])
+        lista = frozenset(dados["lista"])
+        todos = frozenset(dados["todos"]) | frozenset(dados.get("poucos_valores") or [])
         if len(todos) < 100:
             raise ValueError("lista de códigos curta demais")
         return lista, todos
