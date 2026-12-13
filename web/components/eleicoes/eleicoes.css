@@ -140,6 +140,10 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-evolucao-quadro ul { display: grid; gap: 4px; }
 .ele-evolucao-quadro li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; color: var(--tinta-2); }
 .ele-evolucao-quadro .ele-num { color: var(--tinta); font-weight: 700; }
+.ele-lead-simbolo { display: inline-flex; vertical-align: -3px; margin-right: 6px; }
+.ele-lead-simbolo .ele-simbolo { max-height: 20px; }
+.ele-evolucao-nome { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.ele-evolucao-nome .ele-simbolo { max-height: 14px; }
 
 /* Autárquicas: câmaras ganhas */
 .ele-ganhos { display: grid; gap: 12px; }

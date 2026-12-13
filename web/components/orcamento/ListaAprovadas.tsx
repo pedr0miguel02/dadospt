@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { ListaPendente } from "@/components/ListaPendente";
 
 import type { PropostaAprovada } from "@/lib/orcamento";
+import { GrupoChip } from "@/components/parlamento/SimboloGrupo";
 
 const POR_PAGINA = 20;
 
@@ -51,7 +52,7 @@ export function ListaAprovadas({ lista, partidos, temas }: { lista: PropostaApro
               <small>{p.temas.join(", ")}{p.estado.includes("Plenário") ? ", aprovada no plenário" : p.estado.includes("Parcialmente") ? ", aprovada em parte" : ""}</small>
             </span>
             <span className="oe-lista-partidos">
-              {p.partidos.map((s) => <span key={s} className="gp" data-gp={s}><i aria-hidden="true" />{s}</span>)}
+              {p.partidos.map((s) => <GrupoChip key={s} sigla={s} />)}
             </span>
           </li>
         ))}

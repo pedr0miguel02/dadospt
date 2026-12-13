@@ -25,9 +25,9 @@ export function Amostra({ cores, grande = false }: { cores: string[]; grande?: b
  * numa coligação, os símbolos de todos os partidos que a formam. Um partido sem símbolo no registo (os
  * extintos, os grupos de cidadãos) fica com a sua cor; se nenhum tem símbolo, fica a amostra de cor de sempre.
  */
-export function Simbolos({ ids, cores, altura = 18 }: { ids: string[]; cores: string[]; altura?: number }) {
+export function Simbolos({ ids, cores, altura = 18, soSimbolo = false }: { ids: string[]; cores: string[]; altura?: number; soSimbolo?: boolean }) {
   const todos = ids.flatMap((id) => EXPANDIR[id] ?? [id]);
-  if (!todos.some((id) => SIMBOLOS[id])) return <Amostra cores={cores} />;
+  if (!todos.some((id) => SIMBOLOS[id])) return soSimbolo ? null : <Amostra cores={cores} />;
   return (
     <span className="ele-simbolos" aria-hidden="true">
       {todos.map((id, k) => {

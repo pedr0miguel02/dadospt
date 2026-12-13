@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { Simbolos } from "@/components/eleicoes/Pecas";
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
@@ -10,6 +11,7 @@ import { MESES } from "@/lib/calendario";
 import { numero, partesDoValor } from "@/lib/formato";
 import { NOME_TEMA } from "@/lib/temas";
 
+import "@/components/eleicoes/eleicoes.css";
 import "../ano.css";
 
 type Params = { params: Promise<{ ano: string }> };
@@ -171,7 +173,7 @@ function CartaoEleicao({ e }: { e: EleicaoDoAno }) {
       <ol className="an-eleicao-lista">
         {e.primeiros.map((c, k) => (
           <li key={c.nome}>
-            <span className="an-eleicao-nome">{c.nome}{c.mandatos > 0 && e.tipo !== "presidenciais" ? <span className="an-quando">, {c.mandatos} mandatos</span> : null}{e.tipo === "presidenciais" && c.mandatos > 0 ? <span className="an-eleito"> Eleito</span> : null}</span>
+            <span className="an-eleicao-nome">{c.partidos.length > 0 && <Simbolos ids={c.partidos} cores={c.cores} altura={16} soSimbolo />}{c.nome}{c.mandatos > 0 && e.tipo !== "presidenciais" ? <span className="an-quando">, {c.mandatos} mandatos</span> : null}{e.tipo === "presidenciais" && c.mandatos > 0 ? <span className="an-eleito"> Eleito</span> : null}</span>
             <span className="an-eleicao-barra" aria-hidden="true"><span style={{ width: `${(c.pct / max) * 100}%` }} data-primeiro={k === 0 ? "" : undefined} /></span>
             <span className="an-eleicao-pct">{numero(c.pct, 1)}&nbsp;%</span>
           </li>

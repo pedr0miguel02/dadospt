@@ -13,6 +13,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Logótipos dos partidos em toda a política (13 dez.)
+
+- `components/parlamento/SimboloGrupo.tsx`: o símbolo de um grupo parlamentar e o chip com o símbolo, sem estado
+  (serve no servidor e no navegador). Usado no Parlamento (tabela dos grupos, matriz "Quem vota a favor de quem", com o
+  símbolo na diagonal, Mesa, perfis, escrutínio), na agenda (comissões e presidentes), no Orçamento (votações, matriz,
+  propostas aprovadas) e no simulador do método de Hondt (listas, junções de listas, contas de cada círculo).
+- Eleições: o símbolo do partido mais votado na frase de abertura (legislativas, europeias, regionais), na legenda do
+  gráfico da evolução e nos cartões das eleições do ano em "2026 em números". `Simbolos` aceita `soSimbolo` para não
+  pôr a amostra de cor quando não há símbolo.
+
 ## Portugal no mundo: bandeiras e movimento (13 dez.)
 
 - Bandeiras de todos os países (`web/public/bandeiras/mundo/*.webp`, 120×90, convertidas do pacote flag-icons, licença

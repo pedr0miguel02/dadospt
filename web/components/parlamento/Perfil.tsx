@@ -4,6 +4,7 @@
  */
 import { Homem, Mulher } from "@/components/Pictogramas";
 import type { PerfilDeputados } from "@/lib/parlamento";
+import { GrupoChip } from "@/components/parlamento/SimboloGrupo";
 
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)}\u00a0%`;
@@ -62,7 +63,7 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
             const c = p.grupos[g.sigla];
             return (
               <li key={g.sigla} data-gp={g.sigla}>
-                <span className="gp" data-gp={g.sigla} title={g.nome}><i aria-hidden="true" />{g.sigla}</span>
+                <GrupoChip sigla={g.sigla} nome={g.nome} />
                 <Pessoas F={c.F} M={c.M} />
                 <span className="perfil-grupo-texto">
                   <b className="cor-mulheres">{n(c.F)}</b> {c.F === 1 ? "mulher" : "mulheres"}, <b className="cor-homens">{n(c.M)}</b> {c.M === 1 ? "homem" : "homens"}

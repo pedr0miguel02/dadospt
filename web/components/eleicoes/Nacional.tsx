@@ -340,6 +340,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
               {venc && (
                 <>
                   {pr ? (e.id.endsWith("-2") && terrValido === "PT" && !concelho ? "Eleito" : "Mais votado") : "Mais votada"}:{" "}
+                  {!pr && <span className="ele-lead-simbolo"><Simbolos ids={venc.partidos.map((q) => q.id)} cores={venc.cores} soSimbolo /></span>}
                   <strong>{venc.sigla}</strong>{pr && venc.nome ? ` (${venc.nome})` : venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
                   {venc.mandatos && nMandatos > 1 ? ` e ${venc.mandatos} de ${nMandatos} mandatos` : ""}.
                   {pr && e.id.endsWith("-1") && venc.pctValidos <= 50 && terrValido === "PT" && !concelho ? " Nenhum candidato teve mais de metade dos votos: houve segunda volta entre os dois mais votados." : ""}

@@ -56,6 +56,7 @@
 .cp-grupos { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.76rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .cp-grupos span { display: inline-flex; align-items: center; gap: 4px; }
 .cp-grupos i { width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--tinta-3)); }
+.cp-grupos .gp-simbolo { height: 13px; }
 .cp-factos { display: grid; gap: 4px; font-size: 0.86rem; padding-top: 4px; border-top: 1px solid var(--grelha); }
 .cp-factos div { display: flex; justify-content: space-between; gap: 10px; }
 .cp-factos dt { color: var(--tinta-3); }

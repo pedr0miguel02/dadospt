@@ -3,6 +3,7 @@
  * (assinaturas pelos limiares da lei e as mais assinadas). Dados abertos da AR.
  */
 import type { Escrutinio } from "@/lib/parlamento";
+import { GrupoChip } from "@/components/parlamento/SimboloGrupo";
 
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pctTxt = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)}\u00a0%`;
@@ -55,7 +56,7 @@ export function PerguntasAoGoverno({ e, grupos }: { e: Escrutinio["perguntas"]; 
         <ul>
           {linhasGrupos.map((g) => (
             <li key={g.sigla} data-gp={g.sigla}>
-              <span className="gp" data-gp={g.sigla} title={g.nome}><i aria-hidden="true" />{g.sigla}</span>
+              <GrupoChip sigla={g.sigla} nome={g.nome} />
               <span className="perguntas-grupo-barra" aria-hidden="true"><span style={{ width: `${(e.grupos[g.sigla] / maxGrupo) * 100}%` }} /></span>
               <span className="perguntas-grupo-n">{n(e.grupos[g.sigla])}</span>
             </li>

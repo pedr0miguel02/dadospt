@@ -119,7 +119,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
         ) : (
           <>
             <p className="ele-lead">
-              {ASSEMBLEIA[regiao]}. Lista mais votada: <strong>{venc.sigla}</strong>{venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
+              {ASSEMBLEIA[regiao]}. Lista mais votada: <span className="ele-lead-simbolo"><Simbolos ids={venc.partidos.map((q) => q.id)} cores={venc.cores} soSimbolo /></span><strong>{venc.sigla}</strong>{venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
               {venc.mandatos && nMandatos ? ` e ${venc.mandatos} de ${nMandatos} mandatos` : ""}.
               {circValido === "CP" && " O círculo de compensação reparte deputados pelas listas com os votos de todas as ilhas."}
             </p>

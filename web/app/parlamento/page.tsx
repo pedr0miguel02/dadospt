@@ -21,6 +21,7 @@ import { dataHora } from "@/lib/periodos";
 import { semJuntor } from "@/lib/texto";
 
 import "./parlamento.css";
+import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
 export const metadata: Metadata = {
   title: "Parlamento: deputados, iniciativas e votações",
@@ -175,7 +176,7 @@ function Mesa({ deputados, nomes }: { deputados: DadosParlamento["lista_deputado
             <span className="governo-cargo">Presidente da Assembleia da República</span>
             <b>{par.nome}</b>
             <span className="governo-nome">
-              <span className="gp" data-gp={par.grupo} title={nomes[par.grupo]}><i aria-hidden="true" />{par.grupo}</span>{" "}
+              <GrupoChip sigla={par.grupo} nome={nomes[par.grupo]} />{" "}
               {par.cargo_desde && <>desde <time dateTime={par.cargo_desde}>{dataExtensa(par.cargo_desde)}</time></>}
             </span>
           </div>
@@ -189,7 +190,7 @@ function Mesa({ deputados, nomes }: { deputados: DadosParlamento["lista_deputado
               {daEsquerdaParaADireita(g.lista.map((x) => ({ ...x, sigla: x.grupo }))).map((x) => (
                 <li key={x.id || x.nome}>
                   <Avatar nome={x.nome} grupo={x.grupo} tamanho={44} foto={x.foto ? x.id : null} />
-                  <span><b>{x.nome}</b><span className="gp" data-gp={x.grupo} title={nomes[x.grupo]}><i aria-hidden="true" />{x.grupo}</span></span>
+                  <span><b>{x.nome}</b><GrupoChip sigla={x.grupo} nome={nomes[x.grupo]} /></span>
                 </li>
               ))}
             </ul>
@@ -342,7 +343,7 @@ export default function Parlamento() {
                   return (
                     <tr key={g.sigla} data-gp={g.sigla}>
                       <th scope="row">
-                        <span className="gt-grupo"><i aria-hidden="true" /><b>{g.sigla}</b><span>{g.nome}</span></span>
+                        <span className="gt-grupo"><SimboloGrupo sigla={g.sigla} altura={18} /><b>{g.sigla}</b><span>{g.nome}</span></span>
                       </th>
                       <td className="gt-col-num" data-rotulo="Deputados">
                         <span className="gt-lugares"><b>{g.lugares}</b><span className="gt-barra" aria-hidden="true"><span style={{ width: `${(g.lugares / maxLugares) * 100}%` }} /></span></span>
@@ -410,15 +411,15 @@ export default function Parlamento() {
                   <span>Votos de</span>
                 </span>
                 {autoresMz.map((s) => (
-                  <span key={s} className="mz-topo" role="columnheader" data-gp={s === "Governo" ? "GOV" : s}><i aria-hidden="true" />{s === "Governo" ? "Gov." : s}</span>
+                  <span key={s} className="mz-topo" role="columnheader" data-gp={s === "Governo" ? "GOV" : s}><SimboloGrupo sigla={s} altura={14} />{s === "Governo" ? "Gov." : s}</span>
                 ))}
               </div>
               {siglasMz.map((a, ia) => (
                 <div key={a} className="mz-linha" role="row">
-                  <span className="mz-lado" role="rowheader" data-gp={a}><i aria-hidden="true" />{a}</span>
+                  <span className="mz-lado" role="rowheader" data-gp={a}><SimboloGrupo sigla={a} altura={14} />{a}</span>
                   {autoresMz.map((b, ib) => {
                     const v = apoios.n[ia][ib] >= MIN_VOTACOES ? apoios.pct[ia][ib] : null;
-                    if (a === b) return <span key={b} className="mz-c mz-diag" role="cell" data-gp={a} aria-label={`${a}: propostas próprias`} />;
+                    if (a === b) return <span key={b} className="mz-c mz-diag" role="cell" data-gp={a} data-simbolo={SIMBOLO_GP[a] ? "" : undefined} aria-label={`${a}: propostas próprias`}>{SIMBOLO_GP[a] && <SimboloGrupo sigla={a} altura={20} />}</span>;
                     return (
                       <span
                         key={b}

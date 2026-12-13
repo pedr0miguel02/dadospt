@@ -11,7 +11,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 
-import { Amostra } from "@/components/eleicoes/Pecas";
+import { Simbolos } from "@/components/eleicoes/Pecas";
 import { Hemiciclo } from "@/components/eleicoes/Hemiciclo";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
@@ -144,6 +144,11 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
     return forca(id)?.sigla ?? id;
   };
   const corForca = (id: string) => forca(id)?.cand.cores ?? ["var(--tinta-3)"];
+  /** Os partidos de uma lista (numa junção de listas, os de todas), para os símbolos. */
+  const partidosForca = (id: string): string[] => {
+    if (r.grupo.length && id === r.chaveJunta) return r.grupo.flatMap((g) => forca(g)?.cand.partidos.map((p) => p.id) ?? [g]);
+    return forca(id)?.cand.partidos.map((p) => p.id) ?? [id];
+  };
   const candDe = (id: string, mandatos: number): Candidatura => {
     const base = forca(id)?.cand ?? candidaturaDe(id, 0, 1, 0);
     return { ...base, sigla: nomeForca(id), votos: r.votos[id] ?? 0, mandatos, pct: r.votantes ? (100 * (r.votos[id] ?? 0)) / r.votantes : 0 };
@@ -234,7 +239,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
             <div className="hd-chips" role="group" aria-label="Listas a juntar">
               {forcas.slice(0, 10).map((f) => (
                 <button key={f.id} type="button" className="chip hd-chip" aria-pressed={juntar.includes(f.id)} onClick={() => setJuntar((j) => (j.includes(f.id) ? j.filter((x) => x !== f.id) : j.length < 4 ? [...j, f.id] : j))}>
-                  <Amostra cores={f.cand.cores} />{f.sigla}
+                  <Simbolos ids={f.cand.partidos.map((p) => p.id)} cores={f.cand.cores} altura={16} />{f.sigla}
                 </button>
               ))}
             </div>
@@ -256,7 +261,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
             <tbody>
               {comLugar.map((l) => (
                 <tr key={l.id} className={l.sim !== l.oficial ? "hd-mudou" : undefined}>
-                  <th scope="row"><span className="hd-lista"><Amostra cores={corForca(l.id)} /><span>{nomeForca(l.id)}</span></span></th>
+                  <th scope="row"><span className="hd-lista"><Simbolos ids={partidosForca(l.id)} cores={corForca(l.id)} /><span>{nomeForca(l.id)}</span></span></th>
                   <td className="hd-num">{r.votantes ? p1((100 * l.votos) / r.votantes) : ""}</td>
                   <td className="hd-num hd-lugares">{l.sim}</td>
                   <td className="hd-num hd-dif">{mudou ? (l.sim === l.oficial ? l.oficial : <>{l.oficial}<b data-sinal={l.sim > l.oficial ? "+" : "-"}>{l.sim > l.oficial ? "+" : "−"}{Math.abs(l.sim - l.oficial)}</b></>) : ""}</td>
@@ -317,7 +322,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
               Os votos de cada lista dividem-se por 1, 2, 3 e assim por diante. Os {circuloSel.lugares} maiores quocientes elegem os{" "}
               {circuloSel.lugares} deputados do círculo; o número pequeno é a ordem em que cada um foi eleito.
             </p>
-            <Contas c={circuloSel} nome={nomeForca} cor={corForca} />
+            <Contas c={circuloSel} nome={nomeForca} cor={corForca} partidos={partidosForca} />
           </section>
         </>
       ) : (
@@ -327,7 +332,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
   );
 }
 
-function Contas({ c, nome, cor }: { c: { lugares: number; porForca: Record<string, number>; dist: ReturnType<typeof hondt> }; nome: (id: string) => string; cor: (id: string) => string[] }) {
+function Contas({ c, nome, cor, partidos }: { c: { lugares: number; porForca: Record<string, number>; dist: ReturnType<typeof hondt> }; nome: (id: string) => string; cor: (id: string) => string[]; partidos: (id: string) => string[] }) {
   const listas = Object.entries(c.porForca).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const mostrar = listas.filter(([id], k) => (c.dist.mandatos[id] ?? 0) > 0 || k < 6);
   const colunas = Math.min(Math.max(...mostrar.map(([id]) => (c.dist.mandatos[id] ?? 0) + 1)), c.lugares + 1);
@@ -343,7 +348,7 @@ function Contas({ c, nome, cor }: { c: { lugares: number; porForca: Record<strin
           <tbody>
             {mostrar.map(([id, v]) => (
               <tr key={id}>
-                <th scope="row"><Amostra cores={cor(id)} /><span>{nome(id)}</span></th>
+                <th scope="row"><Simbolos ids={partidos(id)} cores={cor(id)} /><span>{nome(id)}</span></th>
                 <td className="hd-num">{n0(v)}</td>
                 {Array.from({ length: colunas }, (_, k) => {
                   const o = ordem.get(`${id}/${k + 1}`);
@@ -358,7 +363,7 @@ function Contas({ c, nome, cor }: { c: { lugares: number; porForca: Record<strin
       <ul className="hd-faltaram">
         {fora.map(([id, v]) => (
           <li key={id}>
-            <Amostra cores={cor(id)} /><span>{nome(id)}</span>
+            <Simbolos ids={partidos(id)} cores={cor(id)} /><span>{nome(id)}</span>
             <strong>{n0(votosEmFalta(v, c.dist.mandatos[id] ?? 0, c.dist.ultimo))}</strong>
           </li>
         ))}

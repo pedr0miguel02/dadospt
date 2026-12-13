@@ -13,6 +13,7 @@ import { MESES } from "@/lib/calendario";
 import { dadosOrcamentoEstado, propostaDoOrcamento, type DadosOrcamento, type OrcamentoAno } from "@/lib/orcamento";
 import { dadosParlamento, daEsquerdaParaADireita, urlIniciativa } from "@/lib/parlamento";
 import { dataHora } from "@/lib/periodos";
+import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
@@ -67,7 +68,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
                 {(["favor", "abstencao", "contra"] as const).map((s) => (v[s]?.length ?? 0) > 0 && (
                   <div key={s}>
                     <dt><VotoIcone sentido={s} tamanho={15} comTexto /></dt>
-                    <dd>{daEsquerdaParaADireita((v[s] ?? []).map((x) => ({ sigla: x }))).map(({ sigla }) => <span key={sigla} className="gp" data-gp={sigla} title={nomes[sigla]}><i aria-hidden="true" />{sigla}</span>)}</dd>
+                    <dd>{daEsquerdaParaADireita((v[s] ?? []).map((x) => ({ sigla: x }))).map(({ sigla }) => <GrupoChip key={sigla} sigla={sigla} nome={nomes[sigla]} />)}</dd>
                   </div>
                 ))}
               </dl>
@@ -100,7 +101,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
             const total = p.favor + p.abstencao + p.contra;
             return (
               <li key={p.sigla}>
-                <span className="gp" data-gp={p.sigla} title={nomes[p.sigla]}><i aria-hidden="true" />{p.sigla}</span>
+                <GrupoChip sigla={p.sigla} nome={nomes[p.sigla]} />
                 <span className="oe-apresentou">
                   <span className="oe-aprov-barra" aria-hidden="true"><span style={{ width: `${pct(p.aprovadas, p.apresentadas)}%` }} /></span>
                   <small><b>{n(p.aprovadas)}</b> de {n(p.apresentadas)} {p.apresentadas === 1 ? "aprovada" : "aprovadas"}</small>
@@ -133,13 +134,13 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
             <div className="mz" style={{ "--k": comPropostas.length } as React.CSSProperties} role="table" aria-label="Percentagem de votos a favor de cada partido nas propostas de cada autor">
               <div className="mz-linha" role="row">
                 <span className="mz-canto" role="columnheader"><span>Propostas de</span><span>Votos de</span></span>
-                {comPropostas.map((s) => <span key={s} className="mz-topo" role="columnheader" data-gp={s}><i aria-hidden="true" />{s}</span>)}
+                {comPropostas.map((s) => <span key={s} className="mz-topo" role="columnheader" data-gp={s}><SimboloGrupo sigla={s} altura={14} />{s}</span>)}
               </div>
               {comVotos.map((a) => (
                 <div key={a} className="mz-linha" role="row">
-                  <span className="mz-lado" role="rowheader" data-gp={a}><i aria-hidden="true" />{a}</span>
+                  <span className="mz-lado" role="rowheader" data-gp={a}><SimboloGrupo sigla={a} altura={14} />{a}</span>
                   {comPropostas.map((b) => {
-                    if (a === b) return <span key={b} className="mz-c mz-diag" role="cell" data-gp={a} aria-label={`${a}: propostas próprias`} />;
+                    if (a === b) return <span key={b} className="mz-c mz-diag" role="cell" data-gp={a} data-simbolo={SIMBOLO_GP[a] ? "" : undefined} aria-label={`${a}: propostas próprias`}>{SIMBOLO_GP[a] && <SimboloGrupo sigla={a} altura={20} />}</span>;
                     const c = o.apoio[a]?.[b];
                     const v = c && c.n >= MIN_VOTACOES ? (c.favor / c.n) * 100 : null;
                     return (

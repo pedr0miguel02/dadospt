@@ -7,6 +7,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { numero } from "@/lib/formato";
+import { Simbolos } from "./Pecas";
 
 export interface SerieEvolucao {
   id: string;
@@ -137,7 +138,7 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
           {doPonto.map((p) => (
             <li key={p.s.id}>
               <span className="ele-cor" style={{ background: p.s.cor, opacity: realce && realce !== p.s.id ? 0.35 : 1 }} aria-hidden="true" />
-              <span>{p.s.nome}</span>
+              <span className="ele-evolucao-nome"><Simbolos ids={[p.s.id]} cores={[p.s.cor]} altura={14} soSimbolo />{p.s.nome}</span>
               <span className="ele-num">{numero(p.v, casas)}{unidade === "%" ? " %" : ` ${unidade}`}</span>
             </li>
           ))}

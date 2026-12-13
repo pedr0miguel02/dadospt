@@ -79,7 +79,7 @@ export interface EleicaoDoAno {
   data: string;
   href: string;
   /** As candidaturas mais votadas: nome, percentagem e, se houver, mandatos. */
-  primeiros: { nome: string; pct: number; mandatos: number }[];
+  primeiros: { nome: string; pct: number; mandatos: number; partidos: string[]; cores: string[] }[];
   sobreValidos: boolean;
   participacao: number | null;
 }
@@ -203,7 +203,7 @@ function eleicoes(ano: number): EleicaoDoAno[] {
         titulo: `${TITULOS[tipo]}${volta ? `, ${volta}.ª volta` : ""}`,
         data: e.data,
         href: `/eleicoes/${tipo}`,
-        primeiros: cs.slice(0, tipo === "presidenciais" ? 2 : 3).map((c) => ({ nome: pr ? c.sigla : c.nome, pct: c.pct, mandatos: c.mandatos })),
+        primeiros: cs.slice(0, tipo === "presidenciais" ? 2 : 3).map((c) => ({ nome: pr ? c.sigla : c.nome, pct: c.pct, mandatos: c.mandatos, partidos: pr ? [] : c.partidos.map((q) => q.id), cores: c.cores })),
         sobreValidos: sobreValidos(pr),
         participacao: participacao(e.total),
       });

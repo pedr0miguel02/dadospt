@@ -3,6 +3,7 @@
  */
 import type { ComissaoAR } from "@/lib/agendaAR";
 import { DIAS_SEMANA, MESES, diaDaSemana } from "@/lib/calendario";
+import { GrupoChip, SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
 const TIPO = { permanente: "Permanente", eventual: "Eventual", inquerito: "Inquérito" } as const;
 
@@ -32,12 +33,12 @@ export function Comissoes({ comissoes }: { comissoes: ComissaoAR[] }) {
             </div>
             <p className="cp-grupos">
               {Object.entries(c.membros).map(([g, n]) => (
-                <span key={g} data-gp={g}><i aria-hidden="true" />{g} {n}</span>
+                <span key={g} data-gp={g}><SimboloGrupo sigla={g} />{g} {n}</span>
               ))}
             </p>
             <dl className="cp-factos">
               {c.presidente && (
-                <div><dt>Presidente</dt><dd>{c.presidente.nome} <span className="cp-sigla" data-gp={c.presidente.grupo}>{c.presidente.grupo}</span></dd></div>
+                <div><dt>Presidente</dt><dd>{c.presidente.nome} <GrupoChip sigla={c.presidente.grupo} /></dd></div>
               )}
               <div><dt>Reuniões feitas</dt><dd>{c.reunioes}</dd></div>
               {c.proxima && <div><dt>Próxima reunião</dt><dd>{quando(c.proxima)}</dd></div>}
