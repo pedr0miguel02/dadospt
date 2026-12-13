@@ -8,7 +8,7 @@
  */
 const INTEIRAS = /^\/(?:concelhos|indicadores)\/([^/?#]+)(?:[?#]|$)/;
 /** Páginas destas pastas que não são de um concelho nem de um indicador (e são leves). */
-const OUTRAS = new Set(["comparar", "atlas", "bportugal", "eurostat", "fonte", "ver"]);
+const OUTRAS = new Set(["comparar", "atlas", "encontrar", "bportugal", "eurostat", "fonte", "ver"]);
 
 export function abreInteira(href: string): boolean {
   const m = INTEIRAS.exec(href);

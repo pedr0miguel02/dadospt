@@ -9,7 +9,9 @@ pode ser distribuída ou copiada, pedindo apenas que se indique a fonte.
 O site guarda:
 - as fases principais desde pouco mais de um mês antes de hoje até cerca de dois meses depois;
 - para hoje e os 29 dias seguintes, a fase, a percentagem iluminada e as horas de nascer e de pôr da Lua
-  em Lisboa (os instantes ficam em UTC; o site mostra-os na hora legal de Portugal continental).
+  em Lisboa (os instantes ficam em UTC; o site mostra-os na hora legal de Portugal continental);
+- para os mesmos dias, as horas de nascer e de pôr do Sol e o início e o fim do crepúsculo civil em Lisboa,
+  que vêm na mesma resposta do USNO.
 
 Lê-se uma vez por dia (a data de Lisboa fica no ficheiro); as outras execuções do dia não fazem pedidos.
 O ficheiro substitui-se por inteiro, não cresce.
@@ -43,6 +45,8 @@ FASE_DO_DIA = {
     "New Moon": "nova", "Waxing Crescent": "crescente", "First Quarter": "quarto-crescente", "Waxing Gibbous": "crescente-gibosa",
     "Full Moon": "cheia", "Waning Gibbous": "minguante-gibosa", "Last Quarter": "quarto-minguante", "Waning Crescent": "minguante",
 }
+# Os acontecimentos do Sol que o site guarda (crepúsculo civil: o Sol a menos de 6 graus abaixo do horizonte)
+SOL = {"Begin Civil Twilight": "crepusculo_inicio", "Rise": "sol_nasce", "Set": "sol_poe", "End Civil Twilight": "crepusculo_fim"}
 CRESCENTE = {"crescente", "quarto-crescente", "crescente-gibosa"}
 MINGUANTE = {"minguante-gibosa", "quarto-minguante", "minguante"}
 
@@ -67,8 +71,8 @@ def fases(resposta: dict) -> list[dict]:
 
 
 def um_dia(resposta: dict) -> dict:
-    """Um dia (pedido com tz=0): a data UTC, a fase, a percentagem iluminada e os instantes (UTC) em que a
-    Lua nasce e se põe nesse dia UTC."""
+    """Um dia (pedido com tz=0): a data UTC, a fase, a percentagem iluminada, os instantes (UTC) em que a
+    Lua nasce e se põe nesse dia UTC e os do Sol (nascer, pôr e crepúsculo civil)."""
     d = resposta["properties"]["data"]
     fase = FASE_DO_DIA.get(d.get("curphase", ""))
     if fase is None:
@@ -81,7 +85,12 @@ def um_dia(resposta: dict) -> dict:
     for e in d.get("moondata") or []:
         if e.get("phen") in ("Rise", "Set") and e.get("time"):
             eventos.append(("nasce" if e["phen"] == "Rise" else "poe", _iso(_instante(d["year"], d["month"], d["day"], e["time"]))))
-    return {"data": f"{int(d['year']):04d}-{int(d['month']):02d}-{int(d['day']):02d}", "fase": fase, "iluminada": round(float(m.group(1))), "eventos": eventos}
+    sol = [
+        (SOL[e["phen"]], _iso(_instante(d["year"], d["month"], d["day"], e["time"])))
+        for e in d.get("sundata") or []
+        if e.get("phen") in SOL and e.get("time")
+    ]
+    return {"data": f"{int(d['year']):04d}-{int(d['month']):02d}-{int(d['day']):02d}", "fase": fase, "iluminada": round(float(m.group(1))), "eventos": eventos, "sol": sol}
 
 
 def juntar_dias(lidos: list[dict], de: date, n: int = DIAS) -> list[dict]:
@@ -91,7 +100,7 @@ def juntar_dias(lidos: list[dict], de: date, n: int = DIAS) -> list[dict]:
     por_data = {d["data"]: d for d in lidos}
     eventos: dict[str, dict[str, str]] = {}
     for d in lidos:
-        for tipo, instante in d["eventos"]:
+        for tipo, instante in [*d["eventos"], *d.get("sol", [])]:
             local = datetime.fromisoformat(instante.replace("Z", "+00:00")).astimezone(LISBOA).date().isoformat()
             eventos.setdefault(local, {}).setdefault(tipo, instante)
     saida = []

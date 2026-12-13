@@ -1,0 +1,262 @@
+/* Hoje (components/hoje/Hoje.tsx) */
+.pagina-hoje { display: grid; gap: 0; padding-bottom: 56px; }
+.hj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hj-suave { color: var(--tinta-3); }
+
+/* Cabeça: "Hoje" e o dia por extenso */
+.hj-cabeca { padding: 20px 0 28px; display: grid; gap: 14px; max-width: 78ch; }
+.hj-cabeca h1 { display: grid; gap: 6px; }
+.hj-h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 850; font-stretch: 122%; letter-spacing: -0.034em; line-height: 0.95; }
+.hj-h1-data { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 520; font-stretch: 105%; letter-spacing: -0.01em; color: var(--tinta-2); line-height: 1.2; }
+.hj-h1-data::first-letter { text-transform: uppercase; }
+.hj-aviso-dados { font-size: 0.92rem; color: var(--tinta-2); border-left: 3px solid var(--linha); padding-left: 12px; }
+
+/* O céu do dia */
+.hj-ceu { margin: 0 0 28px; display: grid; gap: 10px; }
+.hj-ceu-faixa {
+  position: relative;
+  height: clamp(120px, 17vw, 168px);
+  border-radius: calc(var(--raio) + 4px);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), var(--sombra);
+}
+/* Um véu por cima do gradiente, para dar profundidade ao céu */
+.hj-ceu-faixa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 16, 32, 0.28) 0%, rgba(10, 16, 32, 0) 55%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none;
+}
+.hj-ceu-desenho { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hj-ceu-estrela { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px rgba(255, 255, 255, 0.7); pointer-events: none; }
+.hj-ceu-hora { stroke: rgba(255, 255, 255, 0.14); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hj-ceu-horizonte { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hj-ceu-arco-sol { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hj-ceu-arco-sol-feito { fill: none; stroke: #fff4ec; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hj-ceu-arco-lua { fill: none; stroke: rgba(220, 228, 245, 0.6); stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hj-ceu-astro { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.hj-ceu-sol {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 40% 38%, #fff8f1 0%, #ffd6b8 45%, #f6a26f 100%);
+  box-shadow: 0 0 0 6px rgba(255, 214, 184, 0.28), 0 0 34px 10px rgba(255, 196, 160, 0.55);
+}
+.hj-ceu-lua {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 38% 36%, #ffffff 0%, #dfe5ef 60%, #b9c2d1 100%);
+  box-shadow: 0 0 14px 3px rgba(225, 232, 245, 0.45);
+}
+.hj-ceu-agora { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px solid rgba(255, 255, 255, 0.85); }
+.hj-ceu-agora-rotulo {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 20, 34, 0.72);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+.hj-ceu-agora[data-lado="esquerda"] .hj-ceu-agora-rotulo { transform: translateX(calc(-100% - 6px)); }
+.hj-ceu-agora[data-lado="direita"] .hj-ceu-agora-rotulo { transform: translateX(6px); }
+.hj-ceu-escala { position: relative; height: 16px; font-size: 0.78rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.hj-ceu-escala span { position: absolute; transform: translateX(-50%); }
+.hj-ceu-escala span:first-child { transform: none; }
+.hj-ceu-escala span:last-child { transform: translateX(-100%); }
+.hj-ceu-factos { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; color: var(--tinta-2); padding-top: 4px; }
+.hj-ceu-factos > span { display: inline-flex; align-items: center; gap: 7px; }
+.hj-ceu-factos strong { color: var(--tinta); font-weight: 680; font-variant-numeric: tabular-nums; }
+.hj-glifo { fill: none; stroke: #e3824f; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hj-ponto-lua { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fff 0%, #cfd6e2 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 25%, transparent); }
+
+/* Feriado */
+.hj-feriado {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border-radius: var(--raio);
+  background: var(--azulejo-fundo);
+  color: var(--tinta);
+  display: grid;
+  gap: 8px;
+}
+.hj-feriado-principal { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.hj-feriado-ambito { font-size: 0.85rem; font-weight: 650; font-stretch: 100%; color: var(--azulejo); }
+.hj-feriado-municipal { line-height: 1.55; color: var(--tinta-2); }
+.hj-feriado-municipal a { color: var(--tinta); }
+
+/* Cartões */
+.hj-cartoes { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: stretch; }
+.hj-cartoes-meteo { margin-top: 20px; }
+@media (min-width: 1100px) { .hj-cartao-largo { grid-column: span 2; } }
+.hj-cartao {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.hj-cartao > * { min-width: 0; }
+.hj-titulo { font-size: 1.15rem; font-weight: 760; font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.2; }
+.hj-subtitulo { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hj-contagem {
+  min-width: 1.6em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--calcario);
+  color: var(--tinta-2);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.hj-mais { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; padding-top: 4px; margin-top: auto; }
+.hj-mais a { color: var(--azulejo); font-weight: 600; }
+.hj-nota { font-size: 0.85rem; color: var(--tinta-3); line-height: 1.45; }
+.hj-vazio { color: var(--tinta-3); }
+.hj-grande { font-size: 1.12rem; font-weight: 650; line-height: 1.3; }
+.hj-grande strong { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.hj-calmo { display: flex; align-items: center; gap: 10px; color: var(--tinta-2); }
+.hj-calmo-marca { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--melhoria); box-shadow: 0 0 0 4px color-mix(in srgb, var(--melhoria) 18%, transparent); }
+
+/* O tempo nas capitais */
+.hj-tempo-resumo { color: var(--tinta-2); line-height: 1.5; }
+.hj-tempo-cartao { container-type: inline-size; }
+.hj-tempo { display: grid; gap: 0 32px; }
+@container (min-width: 700px) { .hj-tempo { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(10, auto); } }
+.hj-tempo-linha {
+  display: grid;
+  grid-template-columns: 8.6em 26px 2.1em minmax(60px, 1fr) 2.1em 3.4em;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--grelha);
+  font-variant-numeric: tabular-nums;
+}
+.hj-tempo-cidade { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hj-tempo-min { text-align: right; color: var(--tinta-3); }
+.hj-tempo-max { font-weight: 700; }
+.hj-tempo-pista { position: relative; height: 6px; border-radius: 999px; background: var(--calcario); }
+.hj-tempo-barra { position: absolute; top: 0; bottom: 0; border-radius: 999px; background-repeat: no-repeat; }
+.hj-tempo-chuva { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: 0.82rem; color: var(--tinta-3); white-space: nowrap; }
+.pagina-hoje { --hj-chuva: #2f6db5; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-hoje { --hj-chuva: #7fb0ec; } }
+:root[data-theme="dark"] .pagina-hoje { --hj-chuva: #7fb0ec; }
+.hj-tempo-chuva[data-forte] { color: var(--hj-chuva); font-weight: 650; }
+.hj-gota { fill: currentColor; opacity: 0.85; }
+
+/* Avisos */
+.hj-avisos { display: grid; gap: 10px; }
+.hj-avisos li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; }
+.hj-aviso-cor { width: 14px; height: 14px; border-radius: 4px; margin-top: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.hj-aviso-areas { display: block; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.45; }
+
+/* Perigo de incêndio */
+.hj-incendio { display: flex; gap: 2px; height: 14px; border-radius: 999px; overflow: hidden; }
+.hj-incendio span { min-width: 3px; }
+.hj-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; color: var(--tinta-2); }
+.hj-legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.hj-legenda li[data-zero] { color: var(--tinta-3); }
+.hj-legenda i { width: 10px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.hj-legenda strong { font-variant-numeric: tabular-nums; color: var(--tinta); }
+.hj-legenda li[data-zero] strong { color: var(--tinta-3); font-weight: 500; }
+
+/* Índice UV */
+.hj-uv-linha { display: flex; align-items: center; gap: 14px; line-height: 1.4; color: var(--tinta-2); }
+.hj-uv-valor {
+  flex: none;
+  min-width: 56px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: #1e1838;
+  font-variant-numeric: tabular-nums;
+}
+.hj-uv-valor[data-escuro] { color: #fff; }
+
+/* Os números do dia */
+.hj-seccao { padding: 44px 0 36px; }
+.hj-seccao .titulo-seccao { margin-bottom: 6px; }
+.hj-seccao-nota { color: var(--tinta-3); margin-bottom: 20px; }
+.hj-numeros { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.hj-numero {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  border-radius: var(--raio);
+  background: var(--basalto);
+  color: #f3f5f7;
+  text-decoration: none;
+  transition: transform 0.25s var(--saida), box-shadow 0.25s var(--saida);
+}
+.hj-numero:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.hj-numero:active { transform: scale(0.985); transition-duration: 0.1s; }
+.hj-numero:focus-visible { outline: 3px solid var(--azulejo); outline-offset: 3px; }
+.hj-numero-nome { font-size: 0.92rem; font-weight: 600; color: rgba(243, 245, 247, 0.78); line-height: 1.3; }
+.hj-numero-valor { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; }
+.hj-numero-valor strong { font-size: 2rem; font-weight: 820; font-stretch: 110%; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.hj-numero-sufixo { font-size: 0.86rem; color: rgba(243, 245, 247, 0.7); }
+.hj-linha { width: 100%; height: 34px; align-self: end; overflow: visible; }
+.hj-linha path { fill: none; stroke: #8da2ff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hj-linha circle { fill: #fff; stroke: #8da2ff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.hj-numero-data { display: grid; gap: 2px; font-size: 0.82rem; color: rgba(243, 245, 247, 0.62); font-variant-numeric: tabular-nums; }
+.hj-numero-dif { color: rgba(243, 245, 247, 0.82); }
+
+/* Publicações */
+.hj-publicacoes-colunas { display: grid; gap: 22px; }
+@media (min-width: 640px) { .hj-publicacoes-colunas { grid-template-columns: 1fr 1fr; } }
+.hj-publicacoes-colunas > div { display: grid; gap: 4px; align-content: start; }
+.hj-publicacoes-colunas > div > .hj-subtitulo:not(:first-child) { margin-top: 16px; }
+.hj-publicacoes { display: grid; gap: 10px; }
+.hj-publicacoes li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }
+.hj-publicacoes .icone { color: var(--azulejo); margin-top: 2px; }
+.hj-publicacoes a { font-weight: 600; color: var(--tinta); }
+.hj-publicacoes small { display: block; color: var(--tinta-3); font-size: 0.84rem; line-height: 1.4; }
+
+/* Calendário e Lua */
+.hj-factos { display: grid; gap: 10px; }
+.hj-factos div { display: grid; gap: 2px; }
+.hj-factos dt { font-size: 0.84rem; color: var(--tinta-3); }
+.hj-factos dd { line-height: 1.45; }
+.hj-proximo { line-height: 1.5; }
+.hj-lua-corpo { display: flex; gap: 18px; align-items: center; }
+.hj-lua-disco { flex: none; border-radius: 50%; overflow: visible; filter: drop-shadow(0 6px 18px rgba(10, 14, 22, 0.35)); }
+.hj-lua-fundo { fill: #10151d; }
+.hj-lua-escura { opacity: 0.2; }
+.hj-lua-corpo > div { display: grid; gap: 4px; }
+
+/* Sismos */
+.hj-sentidos { display: grid; gap: 6px; padding-left: 0; }
+.hj-sentidos li { padding-left: 12px; border-left: 3px solid var(--agravamento); line-height: 1.45; }
+
+/* Parlamento */
+.hj-votos { display: flex; flex-wrap: wrap; gap: 6px 18px; font-variant-numeric: tabular-nums; }
+.hj-votos strong { font-size: 1.3rem; font-weight: 800; margin-right: 4px; }
+.hj-voto-sim strong { color: var(--melhoria); }
+.hj-voto-nao strong { color: var(--agravamento); }
+
+.hj-fontes { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 0.86rem; color: var(--tinta-3); line-height: 1.55; max-width: 100ch; }
+
+@media (max-width: 560px) {
+  .hj-cartao { padding: 18px 16px 16px; }
+  .hj-tempo-linha { grid-template-columns: 7.6em 22px 1.8em minmax(34px, 1fr) 1.9em 2.9em; gap: 5px; font-size: 0.95rem; }
+  .hj-tempo-cidade { white-space: normal; line-height: 1.2; }
+  .hj-ceu-factos { font-size: 0.9rem; gap: 6px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hj-numero, .hj-numero:hover { transition: none; transform: none; }
+}

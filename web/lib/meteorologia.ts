@@ -77,7 +77,11 @@ export function precipitacaoDoConcelho(codigo: string, dias = 30): { data: strin
 /** A Lua (USNO): fases principais e, para 30 dias a partir do dia da leitura, a fase, a percentagem do disco
  * iluminado e os instantes (UTC) em que a Lua nasce e se põe em Lisboa. */
 export type FaseLua = "nova" | "crescente" | "quarto-crescente" | "crescente-gibosa" | "cheia" | "minguante-gibosa" | "quarto-minguante" | "minguante";
-export interface DiaLua { data: string; fase: FaseLua; iluminada: number; nasce?: string; poe?: string }
+export interface DiaLua {
+  data: string; fase: FaseLua; iluminada: number; nasce?: string; poe?: string;
+  /** O Sol em Lisboa (USNO): nascer, pôr e início e fim do crepúsculo civil, em UTC. */
+  sol_nasce?: string; sol_poe?: string; crepusculo_inicio?: string; crepusculo_fim?: string;
+}
 export interface DadosLua {
   local: string;
   gerado_para: string;

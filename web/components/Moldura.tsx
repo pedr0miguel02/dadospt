@@ -10,6 +10,7 @@ import { IconeX } from "./IconeX";
 import { LigacaoNav } from "./LigacaoNav";
 import { Marca } from "./Marca";
 import { MarcaViva } from "./MarcaViva";
+import { anosComPagina } from "@/lib/anos";
 import { autarquicas, nacionais, regionais } from "@/lib/eleicoes";
 
 import { MenuPainel, MenuTemas, type ItemMenu, type ItemMenuTema } from "./MenuTemas";
@@ -119,6 +120,9 @@ export function Cabecalho({ temas }: { temas: ItemMenuTema[] }) {
   );
 }
 
+/** O ano mais recente com página "… em números". */
+const ANO_RODAPE = anosComPagina().at(-1);
+
 const FONTES = [
   { nome: "Instituto Nacional de Estatística", url: "https://www.ine.pt" },
   { nome: "Banco de Portugal", url: "https://bpstat.bportugal.pt" },
@@ -165,11 +169,15 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
           <p className="rodape-titulo">Consultar</p>
           <ul>
             <li><Link href="/indicadores">Todos os indicadores</Link></li>
+            <li><Link href="/hoje">Hoje</Link></li>
             <li><Link href="/semana">Esta semana em números</Link></li>
+            {ANO_RODAPE && <li><Link href={`/ano/${ANO_RODAPE}`}>{ANO_RODAPE} em números</Link></li>}
             <li><Link href="/infograficos">Portugal em infográficos</Link></li>
             <li><Link href="/europa">Portugal na Europa</Link></li>
+            <li><Link href="/europa/regioes">As regiões na Europa</Link></li>
             <li><Link href="/concelhos">Concelhos</Link></li>
             <li><Link href="/concelhos/atlas">Atlas dos concelhos</Link></li>
+            <li><Link href="/concelhos/encontrar">Encontrar concelhos</Link></li>
             <li><Link href="/distritos">Distritos</Link></li>
             <li><Link href="/regioes">Regiões</Link></li>
             <li><Link href="/comparar">Comparar indicadores</Link></li>

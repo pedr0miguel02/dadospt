@@ -35,7 +35,7 @@ console.log(`Depois da compilação: ${apagados} ficheiros de pré-carregamento 
 // lib/ligacoes.ts): o ficheiro de navegação <página>.txt não é pedido e apaga-se. São cerca de 180 MB
 // por publicação; o plano gratuito da Vercel tem 10 GB para todas as publicações guardadas.
 {
-  const OUTRAS = new Set(["comparar", "atlas", "bportugal", "eurostat", "fonte", "ver"]);
+  const OUTRAS = new Set(["comparar", "atlas", "encontrar", "bportugal", "eurostat", "fonte", "ver"]);
   let n = 0;
   let b = 0;
   for (const pasta of ["concelhos", "indicadores"]) {

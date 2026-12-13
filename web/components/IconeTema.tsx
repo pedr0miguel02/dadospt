@@ -401,6 +401,28 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <circle cx="12" cy="17" r="0.9" className="icone-ponto" />
     </>
   ),
+  // Hoje: o Sol a nascer sobre o horizonte
+  hoje: (
+    <>
+      <path d="M3 17.5h18M7 21h10" />
+      <path d="M7.5 17.5a4.5 4.5 0 0 1 9 0" />
+      <path d="M12 6.5v3M5.4 10l1.9 1.5M18.6 10l-1.9 1.5M3.5 14.5h1.6M18.9 14.5h1.6" />
+    </>
+  ),
+  // O ano em números: a folha do calendário com barras
+  ano: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
+      <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+      <path d="M8 17.5v-3M12 17.5v-5M16 17.5v-2" />
+    </>
+  ),
+  // Encontrar concelhos: o funil dos filtros
+  encontrar: (
+    <>
+      <path d="M4 5h16l-6.2 7.6v5.6L10.2 20v-7.4z" />
+    </>
+  ),
   // Previsão: o sol
   sol: (
     <>

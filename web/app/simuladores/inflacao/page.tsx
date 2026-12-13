@@ -26,7 +26,7 @@ export default function Inflacao() {
         <nav aria-label="Localização" className="caminho">
           <Link href="/">Portugal</Link>
           <span aria-hidden="true">/</span>
-          <span className="caminho-tema caminho-texto"><IconeTema tema="simuladores" tamanho={16} />Simuladores</span>
+          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
         </nav>
         <header className="tema-cabeca">
           <h1>Poder de compra</h1>

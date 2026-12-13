@@ -1,0 +1,567 @@
+"use client";
+
+/**
+ * A página "Hoje". Recebe o pacote da compilação (o dia da compilação e o seguinte) e mostra o dia de Lisboa
+ * de quem a abre: depois da meia-noite, a última compilação da véspera passa a mostrar o dia novo.
+ */
+import { useEffect, useState } from "react";
+
+import Link from "@/components/Ligacao";
+import { IconeTema } from "@/components/IconeTema";
+import { IconeTempo } from "@/components/meteorologia/IconeTempo";
+import { DIAS_SEMANA, MESES, diaDaSemana, diasEntre, feriadosNacionais, finsDeSemanaProlongados, fimDeSemana, hojeLisboa, proximasMudancas, somar } from "@/lib/calendario";
+import { numero, numeroComSinal, partesDoValor } from "@/lib/formato";
+import type { CidadeHoje, DiaHoje, NumeroDoDia, PacoteHoje, SismoHoje } from "@/lib/hoje";
+import { CLASSES_INCENDIO, CLASSES_TEMPERATURA, NIVEIS_AVISO, ceuDoTipo, classeUv } from "@/lib/meteoClasses";
+import type { FaseLua } from "@/lib/meteorologia";
+import { periodoLongo } from "@/lib/periodos";
+
+const HORA = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit" });
+const PARTES = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const QUANDO_FASE = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+const NOME_FASE: Record<FaseLua, string> = {
+  nova: "Lua nova", crescente: "Lua crescente", "quarto-crescente": "Quarto crescente", "crescente-gibosa": "Crescente gibosa",
+  cheia: "Lua cheia", "minguante-gibosa": "Minguante gibosa", "quarto-minguante": "Quarto minguante", minguante: "Lua minguante",
+};
+const A_CRESCER = new Set<FaseLua>(["nova", "crescente", "quarto-crescente", "crescente-gibosa"]);
+
+const hora = (iso: string) => HORA.format(new Date(iso));
+/** A posição de um instante no dia de Lisboa, de 0 (meia-noite) a 1. */
+function noDia(t: number | string): number {
+  const [h, m] = PARTES.format(new Date(t)).split(":").map(Number);
+  return (h * 60 + m) / 1440;
+}
+const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+function dataExtensa(d: string, comAno = false): string {
+  const [a, m, dia] = d.split("-").map(Number);
+  return `${DIAS_SEMANA[diaDaSemana(d)]}, ${dia} de ${MESES[m - 1]}${comAno ? ` de ${a}` : ""}`;
+}
+function duracao(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = Math.round(min % 60);
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+const pct = (x: number) => `${(x * 100).toFixed(3)}%`;
+
+// ---------------------------------------------------------------------------------------------------
+// O céu do dia: a noite, o crepúsculo civil, o dia, e os arcos do Sol e da Lua acima do horizonte
+
+function intervalosLua(nasce?: number, poe?: number): [number, number][] {
+  if (nasce !== undefined && poe !== undefined) return nasce < poe ? [[nasce, poe]] : [[0, poe], [nasce, 1]];
+  if (nasce !== undefined) return [[nasce, 1]];
+  if (poe !== undefined) return [[0, poe]];
+  return [];
+}
+
+function arco(a: number, b: number, altura: number, base = 100): string {
+  const n = 40;
+  const pts: string[] = [];
+  for (let k = 0; k <= n; k++) {
+    const x = a + ((b - a) * k) / n;
+    const y = base - altura * Math.sin((Math.PI * k) / n);
+    pts.push(`${(x * 1000).toFixed(1)},${y.toFixed(1)}`);
+  }
+  return `M${pts.join("L")}`;
+}
+
+/** Estrelas fixas (sempre as mesmas posições), só nas horas de noite. */
+const ESTRELAS: [number, number, number][] = Array.from({ length: 70 }, (_, k) => {
+  const a = Math.sin(k * 12.9898) * 43758.5453;
+  const b = Math.sin(k * 78.233) * 12543.123;
+  const c = Math.sin(k * 3.17) * 9187.77;
+  return [a - Math.floor(a), (b - Math.floor(b)) * 0.82, 0.35 + (c - Math.floor(c)) * 0.65];
+});
+
+function Ceu({ dia, agora }: { dia: DiaHoje; agora: number | null }) {
+  const sol = dia.sol;
+  const lua = dia.lua;
+  if (!sol) return null;
+  const ci = noDia(sol.crepusculoInicio), sn = noDia(sol.nasce), sp = noDia(sol.poe), cf = noDia(sol.crepusculoFim);
+  const meio = (sn + sp) / 2;
+  const fundo = `linear-gradient(90deg, #121a2b 0%, #161f35 ${pct(Math.max(0, ci - 0.04))}, #2d3860 ${pct(ci)}, #7e6e8e ${pct((ci + sn) / 2)}, #e7a58b ${pct(sn)}, #c4cde0 ${pct(sn + 0.035)}, #a9c9e8 ${pct(Math.min(meio, sn + 0.075))}, #bfd8f1 ${pct(meio)}, #a9c9e8 ${pct(Math.max(meio, sp - 0.075))}, #cbc8d8 ${pct(sp - 0.035)}, #e9967a ${pct(sp)}, #8d6a88 ${pct((sp + cf) / 2)}, #2d3860 ${pct(cf)}, #161f35 ${pct(Math.min(1, cf + 0.04))}, #121a2b 100%)`;
+  const luzMin = (Date.parse(sol.poe) - Date.parse(sol.nasce)) / 60000;
+  const agoraX = agora !== null ? noDia(agora) : null;
+  const deDia = agoraX !== null && agoraX >= sn && agoraX <= sp;
+  const solY = deDia ? 100 - 78 * Math.sin((Math.PI * (agoraX! - sn)) / (sp - sn)) : null;
+  const luaN = lua?.nasce && lua.nasce.slice(0, 10) <= dia.data ? noDia(lua.nasce) : undefined;
+  const luaP = lua?.poe ? noDia(lua.poe) : undefined;
+  const arcosLua = intervalosLua(luaN, luaP);
+  const luaAgora = agoraX !== null ? arcosLua.find(([a, b]) => agoraX >= a && agoraX <= b) : undefined;
+  const luaY = luaAgora && agoraX !== null ? 100 - 44 * Math.sin((Math.PI * (agoraX - luaAgora[0])) / Math.max(0.001, luaAgora[1] - luaAgora[0])) : null;
+
+  return (
+    <figure className="hj-ceu">
+      <div className="hj-ceu-faixa" style={{ background: fundo }}>
+        {ESTRELAS.filter(([x]) => x < ci - 0.015 || x > cf + 0.015).map(([x, y, o], k) => (
+          <span key={k} className="hj-ceu-estrela" style={{ left: pct(x), top: pct(y), opacity: o }} />
+        ))}
+        <svg className="hj-ceu-desenho" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+          {[3, 6, 9, 12, 15, 18, 21].map((h) => (
+            <line key={h} x1={(h / 24) * 1000} x2={(h / 24) * 1000} y1={0} y2={110} className="hj-ceu-hora" />
+          ))}
+          {arcosLua.map(([a, b]) => <path key={a} d={arco(a, b, 44)} className="hj-ceu-arco-lua" />)}
+          <path d={arco(sn, sp, 78)} className="hj-ceu-arco-sol" />
+          {deDia && <path d={arco(sn, agoraX!, 78).replace(/L[^L]*$/, "") + `L${(agoraX! * 1000).toFixed(1)},${solY!.toFixed(1)}`} className="hj-ceu-arco-sol-feito" />}
+          <line x1={0} x2={1000} y1={100} y2={100} className="hj-ceu-horizonte" />
+        </svg>
+        {deDia && <span className="hj-ceu-astro hj-ceu-sol" style={{ left: pct(agoraX!), top: `${(solY! / 110) * 100}%` }} />}
+        {luaY !== null && agoraX !== null && <span className="hj-ceu-astro hj-ceu-lua" style={{ left: pct(agoraX), top: `${(luaY / 110) * 100}%` }} />}
+        {agoraX !== null && (
+          <span className="hj-ceu-agora" style={{ left: pct(agoraX) }} data-lado={agoraX > 0.86 ? "esquerda" : agoraX < 0.14 ? "direita" : undefined}>
+            <span className="hj-ceu-agora-rotulo">{HORA.format(new Date(agora!))}</span>
+          </span>
+        )}
+      </div>
+      <div className="hj-ceu-escala" aria-hidden="true">
+        {[0, 6, 12, 18, 24].map((h) => <span key={h} style={{ left: pct(h / 24) }}>{String(h).padStart(2, "0")}h</span>)}
+      </div>
+      <figcaption className="hj-ceu-factos">
+        <span><SolSobe /> Nascer do Sol <strong>{hora(sol.nasce)}</strong></span>
+        <span><SolDesce /> Pôr do Sol <strong>{hora(sol.poe)}</strong></span>
+        <span>Sol acima do horizonte <strong>{duracao(luzMin)}</strong></span>
+        <span>Claridade, com o crepúsculo civil, das <strong>{hora(sol.crepusculoInicio)}</strong> às <strong>{hora(sol.crepusculoFim)}</strong></span>
+        {lua && (lua.nasce || lua.poe) && (
+          <span className="hj-ceu-lua-texto">
+            <span className="hj-ponto-lua" aria-hidden="true" />
+            {lua.nasce && lua.poe ? <>A Lua nasce às <strong>{hora(lua.nasce)}</strong> e põe-se às <strong>{hora(lua.poe)}</strong></>
+              : lua.nasce ? <>A Lua nasce às <strong>{hora(lua.nasce)}</strong></>
+                : <>A Lua põe-se às <strong>{hora(lua.poe!)}</strong></>}
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+const SolSobe = () => (
+  <svg className="hj-glifo" viewBox="0 0 20 20" width={18} height={18} aria-hidden="true">
+    <path d="M3 15h14M6 15a4 4 0 0 1 8 0M10 4v4M7.5 6.5 10 4l2.5 2.5" />
+  </svg>
+);
+const SolDesce = () => (
+  <svg className="hj-glifo" viewBox="0 0 20 20" width={18} height={18} aria-hidden="true">
+    <path d="M3 15h14M6 15a4 4 0 0 1 8 0M10 4v4M7.5 5.5 10 8l2.5-2.5" />
+  </svg>
+);
+
+// ---------------------------------------------------------------------------------------------------
+// O tempo nas capitais: a amplitude de cada cidade numa escala comum, como nas boas apps de meteorologia
+
+/** A cor de uma temperatura, entre os centros das classes do mapa da previsão. */
+const ANCORAS: [number, string][] = [[0, CLASSES_TEMPERATURA[0].cor], [7.5, CLASSES_TEMPERATURA[1].cor], [12.5, CLASSES_TEMPERATURA[2].cor], [17.5, CLASSES_TEMPERATURA[3].cor], [22.5, CLASSES_TEMPERATURA[4].cor], [27.5, CLASSES_TEMPERATURA[5].cor], [33, CLASSES_TEMPERATURA[6].cor]];
+
+function gradienteTemperatura(lo: number, hi: number): string {
+  const paradas = ANCORAS.map(([t, c]) => `${c} ${(((t - lo) / (hi - lo)) * 100).toFixed(1)}%`);
+  return `linear-gradient(90deg, ${paradas.join(", ")})`;
+}
+
+function TempoCapitais({ cidades }: { cidades: CidadeHoje[] }) {
+  if (!cidades.length) return <p className="hj-vazio">A previsão do IPMA para hoje ainda não está disponível.</p>;
+  const lo = Math.floor(Math.min(...cidades.map((c) => c.min)) - 1);
+  const hi = Math.ceil(Math.max(...cidades.map((c) => c.max)) + 1);
+  const mais = cidades.reduce((a, b) => (b.max > a.max ? b : a));
+  const menos = cidades.reduce((a, b) => (b.min < a.min ? b : a));
+  const grad = gradienteTemperatura(lo, hi);
+  return (
+    <>
+      <p className="hj-tempo-resumo">
+        A máxima mais alta prevista é a de <strong>{mais.nome}</strong>, com {Math.round(mais.max)}&nbsp;°C; a mínima mais baixa, a de <strong>{menos.nome}</strong>, com {Math.round(menos.min)}&nbsp;°C.
+      </p>
+      <ul className="hj-tempo">
+        {cidades.map((c) => {
+          const i = (c.min - lo) / (hi - lo);
+          const w = Math.max(0.02, Math.min(0.999, (c.max - c.min) / (hi - lo)));
+          return (
+            <li key={c.nome} className="hj-tempo-linha" title={`${c.nome}${c.descricao ? `, ${c.descricao.toLowerCase()}` : ""}: mínima ${Math.round(c.min)} °C, máxima ${Math.round(c.max)} °C${c.prob !== null ? `, ${Math.round(c.prob)} % de probabilidade de precipitação` : ""}`}>
+              <span className="hj-tempo-cidade">{c.nome}</span>
+              <IconeTempo ceu={ceuDoTipo(c.tipo)} tamanho={26} titulo={c.descricao || undefined} />
+              <span className="hj-tempo-min">{Math.round(c.min)}°</span>
+              <span className="hj-tempo-pista" aria-hidden="true">
+                <span
+                  className="hj-tempo-barra"
+                  style={{ left: pct(i), width: pct(w), backgroundImage: grad, backgroundSize: `${(100 / w).toFixed(2)}% 100%`, backgroundPosition: `${((i / (1 - w)) * 100).toFixed(2)}% 0` }}
+                />
+              </span>
+              <span className="hj-tempo-max">{Math.round(c.max)}°</span>
+              <span className="hj-tempo-chuva" data-forte={c.prob !== null && c.prob >= 60 ? "" : undefined}>
+                {c.prob !== null && c.prob > 0 ? <><Gota />{Math.round(c.prob)}&nbsp;%</> : ""}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="hj-nota">Mínima e máxima previstas pelo IPMA para cada capital de distrito e das regiões autónomas. A gota mostra a probabilidade de precipitação.</p>
+    </>
+  );
+}
+
+const Gota = () => (
+  <svg className="hj-gota" viewBox="0 0 12 14" width={10} height={12} aria-hidden="true">
+    <path d="M6 1C6 1 1.5 6.3 1.5 9a4.5 4.5 0 0 0 9 0C10.5 6.3 6 1 6 1z" />
+  </svg>
+);
+
+// ---------------------------------------------------------------------------------------------------
+
+function Avisos({ dia }: { dia: DiaHoje }) {
+  if (!dia.avisos.length) {
+    return <p className="hj-calmo"><span className="hj-calmo-marca" aria-hidden="true" />Não há avisos meteorológicos do IPMA para hoje.</p>;
+  }
+  return (
+    <ul className="hj-avisos">
+      {dia.avisos.map((a) => {
+        const n = NIVEIS_AVISO.find((x) => x.id === a.nivel)!;
+        return (
+          <li key={`${a.nivel}-${a.tipo}`}>
+            <span className="hj-aviso-cor" style={{ background: n.cor }} aria-hidden="true" />
+            <span>
+              <strong>{a.tipo}</strong> <span className="hj-suave">{n.rotulo.toLowerCase()}</span>
+              <span className="hj-aviso-areas">{a.areas.join(", ")}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Incendio({ n }: { n: number[] }) {
+  const total = n.reduce((a, b) => a + b, 0);
+  if (!total) return null;
+  const unica = n.findIndex((x) => x === total);
+  return (
+    <>
+      {unica >= 0 && <p className="hj-grande">Todos os {total} concelhos em perigo {CLASSES_INCENDIO[unica].rotulo.toLowerCase()}.</p>}
+      <div className="hj-incendio" role="img" aria-label={CLASSES_INCENDIO.map((c, k) => `${c.rotulo}: ${n[k]} concelhos`).join("; ")}>
+        {CLASSES_INCENDIO.map((c, k) => n[k] > 0 && <span key={c.id} style={{ flexGrow: n[k], background: c.cor }} />)}
+      </div>
+      <ul className="hj-legenda">
+        {CLASSES_INCENDIO.map((c, k) => (
+          <li key={c.id} data-zero={n[k] === 0 ? "" : undefined}><i style={{ background: c.cor }} aria-hidden="true" />{c.rotulo} <strong>{n[k]}</strong></li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/** A Lua iluminada: a imagem da NASA recortada pela fronteira entre a parte clara e a escura. */
+function DiscoLua({ iluminada, crescer, tamanho = 84 }: { iluminada: number; crescer: boolean; tamanho?: number }) {
+  const r = 50;
+  const k = iluminada / 100;
+  const rx = Math.abs(1 - 2 * k) * r;
+  const lado = crescer ? 1 : 0;
+  const volta = crescer ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0);
+  const d = k >= 0.995 ? `M0 ${-r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 0 ${-r}Z`
+    : k <= 0.005 ? ""
+      : `M0 ${-r}A${r} ${r} 0 0 ${lado} 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${volta} 0 ${-r}Z`;
+  return (
+    <svg className="hj-lua-disco" width={tamanho} height={tamanho} viewBox="-50 -50 100 100" aria-hidden="true">
+      <defs>
+        <clipPath id="hj-lua-redonda"><circle r={49.6} /></clipPath>
+        <clipPath id="hj-lua-parte"><path d={d || "M0 0"} /></clipPath>
+      </defs>
+      <g clipPath="url(#hj-lua-redonda)">
+        <circle r={50} className="hj-lua-fundo" />
+        <image href="/lua.webp" x={-50} y={-50} width={100} height={100} className="hj-lua-escura" />
+        {d && <image href="/lua.webp" x={-50} y={-50} width={100} height={100} clipPath="url(#hj-lua-parte)" />}
+      </g>
+    </svg>
+  );
+}
+
+function Sismos({ sismos, agora }: { sismos: SismoHoje[]; agora: number | null }) {
+  const fim = agora ?? Math.max(0, ...sismos.map((s) => Date.parse(s.hora)));
+  const do24 = sismos.filter((s) => Date.parse(s.hora) > fim - 86_400_000 && Date.parse(s.hora) <= fim + 60_000);
+  if (!do24.length) return <p className="hj-calmo"><span className="hj-calmo-marca" aria-hidden="true" />O IPMA não registou sismos nas últimas 24 horas.</p>;
+  const maior = do24.reduce((a, b) => (b.magnitude > a.magnitude ? b : a));
+  const sentidos = do24.filter((s) => s.sentido);
+  const mag = (m: number) => numero(m, 1);
+  return (
+    <>
+      <p className="hj-grande"><strong>{do24.length}</strong> {do24.length === 1 ? "sismo registado" : "sismos registados"} nas últimas 24 horas</p>
+      <p>O de maior magnitude, {mag(maior.magnitude)}, foi em {maior.onde}, às {hora(maior.hora)}.</p>
+      {sentidos.length ? (
+        <ul className="hj-sentidos">
+          {sentidos.map((s) => (
+            <li key={s.hora}>Sentido: magnitude {mag(s.magnitude)}, {s.onde}, às {hora(s.hora)}{s.intensidade ? `, intensidade máxima ${s.intensidade}` : ""}.</li>
+          ))}
+        </ul>
+      ) : <p className="hj-suave">Nenhum foi sentido pela população, segundo o IPMA.</p>}
+    </>
+  );
+}
+
+/** O resto do calendário: o próximo fim de semana prolongado, a mudança da hora e os dias úteis até ao fim do ano. */
+function Calendario({ dia }: { dia: string }) {
+  const ano = Number(dia.slice(0, 4));
+  const continente = { regiao: "continente" as const, comCarnaval: false };
+  const prolongado = [...finsDeSemanaProlongados(ano, continente), ...finsDeSemanaProlongados(ano + 1, continente)].find((f) => f.inicio > dia);
+  const mudanca = proximasMudancas(new Date(`${dia}T12:00:00Z`), 1)[0];
+  const feriados = new Set(feriadosNacionais(ano).map((f) => f.data));
+  let uteis = 0;
+  for (let d = dia; d.startsWith(String(ano)); d = somar(d, 1)) if (!fimDeSemana(d) && !feriados.has(d)) uteis += 1;
+  return (
+    <dl className="hj-factos">
+      {prolongado && (
+        <div>
+          <dt>Próximo fim de semana prolongado</dt>
+          <dd>{dataExtensa(prolongado.inicio).replace(/-feira/, "")} a {dataExtensa(prolongado.fim).replace(/-feira/, "")}, {prolongado.dias} dias</dd>
+        </div>
+      )}
+      {mudanca && (
+        <div>
+          <dt>Próxima mudança da hora</dt>
+          <dd>{dataExtensa(mudanca.data, true)}: os relógios {mudanca.verao ? "adiantam" : "atrasam"} uma hora (no continente, das {mudanca.continente.de} para as {mudanca.continente.para})</dd>
+        </div>
+      )}
+      <div>
+        <dt>Dias úteis até ao fim do ano</dt>
+        <dd>{uteis}{fimDeSemana(dia) || feriados.has(dia) ? "" : ", contando com hoje"}. Não entram os feriados municipais.</dd>
+      </div>
+    </dl>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------
+
+function LinhaPequena({ serie }: { serie: number[] }) {
+  if (serie.length < 2) return null;
+  const lo = Math.min(...serie), hi = Math.max(...serie);
+  const w = 120, h = 34;
+  const x = (k: number) => (k / (serie.length - 1)) * w;
+  const y = (v: number) => (hi === lo ? h / 2 : h - 3 - ((v - lo) / (hi - lo)) * (h - 6));
+  const d = serie.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  return (
+    <svg className="hj-linha" viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true" preserveAspectRatio="none">
+      <path d={d} />
+      <circle cx={x(serie.length - 1)} cy={y(serie.at(-1)!)} r={2.6} />
+    </svg>
+  );
+}
+
+function Numero({ n }: { n: NumeroDoDia }) {
+  const p = partesDoValor(n.valor, n.unidade, n.casas);
+  const dif = n.anterior ? n.valor - n.anterior.valor : null;
+  const pp = n.unidade.startsWith("%");
+  const sufixoDif = pp ? " p.p." : p.sufixo === "€" || p.sufixo.startsWith("€") ? " €" : "";
+  const quando = periodoLongo(n.periodo, n.freq);
+  return (
+    <li>
+      <Link href={`/indicadores/${n.slug}`} className="hj-numero">
+        <span className="hj-numero-nome">{n.nome}</span>
+        <span className="hj-numero-valor">
+          <strong>{p.numero}</strong>
+          {p.sufixo && <span className="hj-numero-sufixo">{p.sufixo}</span>}
+        </span>
+        <LinhaPequena serie={n.serie} />
+        <span className="hj-numero-data">
+          {n.freq === "semanal" ? `Semana de ${quando}` : maiuscula(quando)}
+          {dif !== null && (
+            <span className="hj-numero-dif">
+              {dif === 0 ? "Igual ao valor anterior" : Math.round(Math.abs(dif) * 10 ** n.casas) === 0 ? "Quase igual ao valor anterior" : `${numeroComSinal(dif, n.casas)}${sufixoDif} face ao anterior`}
+            </span>
+          )}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function ListaPublicacoes({ itens, vazio, detalhe }: { itens: DiaHoje["esperadas"]; vazio: string; detalhe: "valor" | "periodo" }) {
+  if (!itens.length) return <p className="hj-vazio">{vazio}</p>;
+  return (
+    <ul className="hj-publicacoes">
+      {itens.map((p) => (
+        <li key={p.slug}>
+          <IconeTema tema={p.tema} tamanho={18} />
+          <span>
+            <Link href={`/indicadores/${p.slug}`}>{p.nome}</Link>
+            <small>{detalhe === "valor" ? `Valor de ${p.periodo}` : `Valor esperado: ${p.periodo}`}. {p.fonte}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------
+
+export function Hoje({ pacote }: { pacote: PacoteHoje }) {
+  const [diaId, setDiaId] = useState(pacote.base);
+  const [agora, setAgora] = useState<number | null>(null);
+
+  useEffect(() => {
+    const atualizar = () => {
+      const t = Date.now();
+      setAgora(t);
+      const h = hojeLisboa(new Date(t));
+      if (pacote.dias[h]) setDiaId(h);
+    };
+    atualizar();
+    const id = window.setInterval(atualizar, 30_000);
+    return () => window.clearInterval(id);
+  }, [pacote]);
+
+  const dia = pacote.dias[diaId];
+  const desatualizado = agora !== null && hojeLisboa(new Date(agora)) !== diaId;
+  const proximaFase = pacote.fases.find((f) => Date.parse(f.instante) > (agora ?? Date.parse(`${diaId}T00:00:00Z`)));
+  const uv = dia.uv ? classeUv(dia.uv.valor) : null;
+
+  return (
+    <>
+      <header className="hj-cabeca">
+        <h1>
+          <span className="hj-h1">Hoje</span>
+          <span className="hj-h1-data">{dataExtensa(diaId, true)}</span>
+        </h1>
+        <p className="tema-resumo">
+          O dia em Portugal nos dados oficiais: o Sol e a Lua, o tempo e os avisos, os feriados, os números que mudam todos os dias e o que as fontes publicam.
+        </p>
+        {desatualizado && <p className="hj-aviso-dados">Os dados desta página são de {dataExtensa(diaId)}: a página volta a ser atualizada na próxima recolha.</p>}
+      </header>
+
+      <Ceu dia={dia} agora={agora} />
+
+      {(dia.feriados.length > 0 || dia.municipais.length > 0) && (
+        <section className="hj-feriado" aria-labelledby="hj-feriado">
+          <h2 id="hj-feriado" className="hj-sr">Feriados de hoje</h2>
+          {dia.feriados.map((f) => (
+            <p key={f.nome} className="hj-feriado-principal"><span className="hj-feriado-ambito">{f.ambito}</span> {f.nome}</p>
+          ))}
+          {dia.municipais.length > 0 && (
+            <p className="hj-feriado-municipal">
+              Feriado municipal em {dia.municipais.length === 1 ? "1 concelho" : `${dia.municipais.length} concelhos`}:{" "}
+              {dia.municipais.map((m, k) => (
+                <span key={m.codigo}>
+                  {k > 0 && (k === dia.municipais.length - 1 ? " e " : ", ")}
+                  {m.slug ? <Link href={`/concelhos/${m.slug}`}>{m.concelho}</Link> : m.concelho} <span className="hj-suave">({m.nome})</span>
+                </span>
+              ))}.
+            </p>
+          )}
+        </section>
+      )}
+
+      <section className="hj-cartao hj-tempo-cartao" aria-labelledby="hj-tempo">
+        <h2 id="hj-tempo" className="hj-titulo">O tempo nas capitais de distrito</h2>
+        <TempoCapitais cidades={dia.tempo} />
+        <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link></p>
+      </section>
+
+      <div className="hj-cartoes hj-cartoes-meteo">
+        <section className="hj-cartao" aria-labelledby="hj-avisos">
+          <h2 id="hj-avisos" className="hj-titulo">Avisos meteorológicos</h2>
+          <Avisos dia={dia} />
+          <p className="hj-mais"><Link href="/meteorologia#mt-avisos">Avisos por distrito</Link></p>
+        </section>
+
+        {dia.incendio && (
+          <section className="hj-cartao" aria-labelledby="hj-incendio">
+            <h2 id="hj-incendio" className="hj-titulo">Perigo de incêndio rural</h2>
+            <Incendio n={dia.incendio} />
+            <p className="hj-nota">Os concelhos do continente em cada classe de perigo, segundo o IPMA.</p>
+            <p className="hj-mais"><Link href="/meteorologia#mt-incendio">Mapa por concelho</Link></p>
+          </section>
+        )}
+
+        {dia.uv && uv && (
+          <section className="hj-cartao hj-uv" aria-labelledby="hj-uv">
+            <h2 id="hj-uv" className="hj-titulo">Índice ultravioleta</h2>
+            <p className="hj-uv-linha">
+              <span className="hj-uv-valor" style={{ background: uv.cor }} data-escuro={uv.id === "baixo" || uv.id === "moderado" ? undefined : ""}>{numero(dia.uv.valor, 1)}</span>
+              <span>Máximo previsto, em {dia.uv.onde}. Classe {uv.rotulo.replace(/ \(.*\)$/, "").toLowerCase()}.</span>
+            </p>
+            <p className="hj-mais"><Link href="/meteorologia#mt-uv">Índice por local</Link></p>
+          </section>
+        )}
+      </div>
+
+      <section className="hj-seccao" aria-labelledby="hj-numeros">
+        <h2 id="hj-numeros" className="titulo-seccao">Os números do dia</h2>
+        <p className="hj-seccao-nota">Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente.</p>
+        <ul className="hj-numeros">
+          {pacote.numeros.map((n) => <Numero key={n.slug} n={n} />)}
+        </ul>
+      </section>
+
+      <div className="hj-cartoes">
+        <section className="hj-cartao hj-cartao-largo" aria-labelledby="hj-publicacoes">
+          <h2 id="hj-publicacoes" className="hj-titulo">Publicações</h2>
+          <div className="hj-publicacoes-colunas">
+            <div>
+              <h3 className="hj-subtitulo">Publicado hoje <span className="hj-contagem">{dia.publicadas.length}</span></h3>
+              <ListaPublicacoes itens={dia.publicadas} vazio="Ainda não entrou nenhum valor novo hoje." detalhe="valor" />
+            </div>
+            <div>
+              <h3 className="hj-subtitulo">Esperado hoje <span className="hj-contagem">{dia.esperadas.length}</span></h3>
+              <ListaPublicacoes itens={dia.esperadas} vazio="Nenhuma publicação com data prevista para hoje." detalhe="periodo" />
+              {dia.proximas && (
+                <>
+                  <h3 className="hj-subtitulo">
+                    {diasEntre(diaId, dia.proximas.data) === 1 ? "Esperado amanhã" : `Esperado ${dataExtensa(dia.proximas.data).replace(/-feira/, "")}`}
+                    <span className="hj-contagem">{dia.proximas.itens.length}</span>
+                  </h3>
+                  <ListaPublicacoes itens={dia.proximas.itens.slice(0, 6)} vazio="" detalhe="periodo" />
+                  {dia.proximas.itens.length > 6 && <p className="hj-nota">E mais {dia.proximas.itens.length - 6} no <Link href="/calendario/publicacoes">calendário</Link>.</p>}
+                </>
+              )}
+            </div>
+          </div>
+          <p className="hj-mais"><Link href="/calendario/publicacoes">Calendário de publicações</Link> <Link href="/semana">Esta semana em números</Link></p>
+        </section>
+
+        <section className="hj-cartao" aria-labelledby="hj-calendario">
+          <h2 id="hj-calendario" className="hj-titulo">Calendário</h2>
+          {dia.feriados.length === 0 && dia.municipais.length === 0 && <p>Hoje não é feriado nacional nem municipal em nenhum concelho.</p>}
+          {dia.proximoFeriado && (
+            <p className="hj-proximo">
+              Próximo feriado nacional: <strong>{dia.proximoFeriado.nome}</strong>, {dataExtensa(dia.proximoFeriado.data)}
+              {(() => { const n = diasEntre(diaId, dia.proximoFeriado.data); return n === 1 ? ", amanhã." : `, daqui a ${n} dias.`; })()}
+            </p>
+          )}
+          <Calendario dia={diaId} />
+          <p className="hj-mais"><Link href="/calendario">Feriados e dias úteis</Link></p>
+        </section>
+
+        {dia.lua && (
+          <section className="hj-cartao hj-lua" aria-labelledby="hj-lua">
+            <h2 id="hj-lua" className="hj-titulo">A Lua</h2>
+            <div className="hj-lua-corpo">
+              <DiscoLua iluminada={dia.lua.iluminada} crescer={A_CRESCER.has(dia.lua.fase)} />
+              <div>
+                <p className="hj-grande">{NOME_FASE[dia.lua.fase]}</p>
+                <p>{dia.lua.iluminada}&nbsp;% do disco iluminado.</p>
+                {proximaFase && <p className="hj-suave">{NOME_FASE[proximaFase.fase]}: {QUANDO_FASE.format(new Date(proximaFase.instante))}.</p>}
+              </div>
+            </div>
+            <p className="hj-mais"><Link href="/meteorologia#mt-lua">Os próximos 30 dias</Link></p>
+          </section>
+        )}
+
+        <section className="hj-cartao" aria-labelledby="hj-sismos">
+          <h2 id="hj-sismos" className="hj-titulo">Sismos</h2>
+          <Sismos sismos={pacote.sismos} agora={agora} />
+          <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
+        </section>
+
+        {pacote.parlamento && (
+          <section className="hj-cartao" aria-labelledby="hj-parlamento">
+            <h2 id="hj-parlamento" className="hj-titulo">No Parlamento</h2>
+            <p>
+              Última sessão com votações: <strong>{dataExtensa(pacote.parlamento.data)}</strong>
+              {pacote.parlamento.data === diaId ? " (hoje)" : ""}.
+            </p>
+            <p className="hj-votos">
+              <span><strong>{pacote.parlamento.votacoes}</strong> votações</span>
+              <span className="hj-voto-sim"><strong>{pacote.parlamento.aprovadas}</strong> aprovadas</span>
+              <span className="hj-voto-nao"><strong>{pacote.parlamento.rejeitadas}</strong> rejeitadas</span>
+            </p>
+            <p className="hj-suave">{pacote.parlamento.entradas === 1 ? "Deu entrada 1 iniciativa" : `Deram entrada ${pacote.parlamento.entradas} iniciativas`} nos últimos sete dias.</p>
+            <p className="hj-mais"><Link href="/parlamento">Votações e iniciativas</Link></p>
+          </section>
+        )}
+      </div>
+    </>
+  );
+}

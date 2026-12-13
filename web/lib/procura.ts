@@ -1,5 +1,6 @@
 import type { ItemProcura } from "@/components/Procurar";
 
+import { anosComPagina } from "./anos";
 import { lerDistritos, paginas } from "./dados";
 import { concelhos, DISTRITOS } from "./territorio";
 import { NOME_TEMA, TEMAS } from "./temas";
@@ -14,6 +15,10 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
   const regiao = (codigo: string) => (codigo === "20" ? "Região Autónoma dos Açores" : codigo === "30" ? "Região Autónoma da Madeira" : `distrito de ${nomeDistrito.get(codigo) ?? ""}`);
   return [
     ...TEMAS.map((t) => ({ href: `/temas/${t.id}`, nome: t.nome, detalhe: "Tema", icone: t.id, tipo: "tema" as const, termos: t.resumo })),
+    { href: "/hoje", nome: "Hoje", detalhe: "O dia em Portugal", icone: "hoje", tipo: "tema" as const, termos: "hoje dia agora nascer do sol pôr do sol lua tempo previsão avisos feriado sismos câmbio publicações" },
+    ...anosComPagina().map((a) => ({ href: `/ano/${a}`, nome: `${a} em números`, detalhe: "O ano nos dados oficiais", icone: "ano", tipo: "tema" as const, termos: `ano ${a} balanço resumo retrospetiva máximos mínimos recordes eleições` })),
+    { href: "/europa/regioes", nome: "As regiões de Portugal na Europa", detalhe: "Europa", icone: "europa", tipo: "tema" as const, termos: "regiões NUTS 2 Norte Centro Algarve Alentejo Grande Lisboa Setúbal Oeste Açores Madeira União Europeia Eurostat PIB" },
+    { href: "/concelhos/encontrar", nome: "Encontrar concelhos", detalhe: "Concelhos", icone: "encontrar", tipo: "tema" as const, termos: "onde viver melhores concelhos escolher filtrar procurar município casa salário escola saúde segurança" },
     { href: "/simuladores/dias-para-o-estado", nome: "Até que dia trabalho para o Estado?", detalhe: "Simulador", icone: "dia-fiscal", tipo: "tema" as const, termos: "dias para o estado dia de trabalho impostos contribuições carga fiscal libertação independência IRS IVA segurança social combustíveis IUC IMI salário" },
     { href: "/simuladores/investimento", nome: "Investimento", detalhe: "Simulador", icone: "investimento", tipo: "tema" as const, termos: "juros compostos poupança investir aplicação depósito a prazo obrigações tesouro fundos ETF ações comissões imposto 28% mais-valias inflação rentabilidade quanto vou ter quanto poupar por mês" },
     { href: "/simuladores/salario-liquido", nome: "Salário líquido", detalhe: "Simulador", icone: "salario", tipo: "tema" as const, termos: "ordenado bruto líquido 2026 IRS retenção na fonte segurança social TSU custo empresa subsídio de férias natal duodécimos alimentação IRS Jovem deficiência Açores Madeira horas extra trabalho suplementar prémio quota sindical" },

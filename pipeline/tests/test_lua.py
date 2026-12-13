@@ -21,7 +21,8 @@ def _dia(ano, mes, dia, fase, frac, lua_eventos):
             "closestphase": {"day": 9, "month": 12, "phase": "Last Quarter", "time": "04:52", "year": 2026},
             "curphase": fase, "day": dia, "day_of_week": "Saturday", "fracillum": frac, "isdst": False, "month": mes, "year": ano,
             "moondata": [{"phen": p, "time": t} for p, t in lua_eventos],
-            "sundata": [{"phen": "Rise", "time": "07:44"}, {"phen": "Set", "time": "17:13"}], "tz": 0.0,
+            "sundata": [{"phen": "Begin Civil Twilight", "time": "07:14"}, {"phen": "Rise", "time": "07:44"}, {"phen": "Upper Transit", "time": "12:28"},
+                        {"phen": "Set", "time": "17:13"}, {"phen": "End Civil Twilight", "time": "17:43"}], "tz": 0.0,
         }},
         "type": "Feature",
     }
@@ -38,7 +39,10 @@ def test_fases():
 
 def test_um_dia():
     d = lua.um_dia(_dia(2026, 12, 12, "Waning Crescent", "12%", [("Rise", "04:01"), ("Upper Transit", "09:45"), ("Set", "15:20")]))
-    assert d == {"data": "2026-12-12", "fase": "minguante", "iluminada": 12, "eventos": [("nasce", "2026-12-12T04:01:00Z"), ("poe", "2026-12-12T15:20:00Z")]}
+    assert d == {
+        "data": "2026-12-12", "fase": "minguante", "iluminada": 12, "eventos": [("nasce", "2026-12-12T04:01:00Z"), ("poe", "2026-12-12T15:20:00Z")],
+        "sol": [("crepusculo_inicio", "2026-12-12T07:14:00Z"), ("sol_nasce", "2026-12-12T07:44:00Z"), ("sol_poe", "2026-12-12T17:13:00Z"), ("crepusculo_fim", "2026-12-12T17:43:00Z")],
+    }
     assert lua.um_dia(_dia(2026, 12, 12, "Full Moon", "99.6%", []))["iluminada"] == 100
     with pytest.raises(ValueError):
         lua.um_dia(_dia(2026, 12, 12, "Blue Moon", "10%", []))
@@ -53,7 +57,10 @@ def test_juntar_dias_hora_de_verao():
         lua.um_dia(_dia(2026, 7, 10, "Waxing Gibbous", "87%", [("Set", "10:40")])),
     ]
     r = lua.juntar_dias(lidos, date(2026, 7, 10), n=1)
-    assert r == [{"data": "2026-07-10", "fase": "crescente-gibosa", "iluminada": 87, "nasce": "2026-07-09T23:30:00Z", "poe": "2026-07-10T10:40:00Z"}]
+    assert r == [{
+        "data": "2026-07-10", "fase": "crescente-gibosa", "iluminada": 87, "nasce": "2026-07-09T23:30:00Z", "poe": "2026-07-10T10:40:00Z",
+        "crepusculo_inicio": "2026-07-10T07:14:00Z", "sol_nasce": "2026-07-10T07:44:00Z", "sol_poe": "2026-07-10T17:13:00Z", "crepusculo_fim": "2026-07-10T17:43:00Z",
+    }]
     with pytest.raises(ValueError):
         lua.juntar_dias(lidos, date(2026, 7, 10), n=2)
 

@@ -13,6 +13,29 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Hoje, 2026 em números, regiões na Europa e Encontrar concelhos (13 dez.)
+
+- **`/hoje`** (`lib/hoje.ts`, `components/hoje/Hoje.tsx`): o dia em Portugal. Faixa do céu com a noite, o
+  crepúsculo civil e o dia (Sol e Lua em Lisboa, do USNO), a hora atual a andar; o tempo nas 20 capitais (mínima e
+  máxima numa escala comum), avisos, perigo de incêndio, índice UV, os números diários e semanais, publicações de
+  hoje e as próximas, calendário (feriados, fim de semana prolongado, mudança da hora, dias úteis), Lua, sismos das
+  últimas 24 horas e a última sessão de votações. O pacote leva o dia da compilação e o seguinte: depois da
+  meia-noite a página mostra o dia novo sem esperar pela compilação.
+- **Sol em Lisboa**: `pipeline/lua.py` guarda também o nascer e o pôr do Sol e o crepúsculo civil (a mesma resposta
+  do USNO), em `data/meteorologia/lua.json`.
+- **`/ano/[ano]`** (`lib/ano.ts`, `lib/anos.ts`): "2026 em números" (e 2025). O ano ao lado do anterior em 16
+  indicadores, os máximos e mínimos de sempre (séries com 10 anos ou mais, depois da última quebra), o lugar de
+  Portugal entre os 27 (três primeiros ou três últimos), as eleições do ano e as contas das votações. O ano corrente
+  aparece a partir de dezembro.
+- **`/europa/regioes`** (`pipeline/regioes_ue.py` → `data/paises/regioes.json`, `lib/regioesUE.ts`,
+  `components/europa/RegioesEuropa.tsx`): as nove regiões NUTS 2 entre as regiões da UE em 11 indicadores do
+  Eurostat (sem valores estimados), enxame de pontos, mapa por quartos e matriz das posições. Recolha semanal com
+  `python -m pipeline paises`. Sem fronteiras das regiões europeias (a licença do GISCO não permite uso comercial).
+- **`/concelhos/encontrar`** (`app/dados/encontrar.json`, `components/concelho/EncontrarConcelhos.tsx`): até cinco
+  indicadores, cada um com "mais alto" ou "mais baixo"; mostra os concelhos que ficam entre os 10, 25, 33 ou 50 %
+  melhores em todos. Sem notas nem pesos (o autor não quis um ranking composto). Estado no endereço (`#i=…&f=25`).
+- Ligações: cartões "Explorar" na página inicial, rodapé, procura, sitemap, `/europa` e `/concelhos`.
+
 ## Clareza para quem chega, espera nas urgências e acessibilidade (13 dez., madrugada)
 
 - **Página inicial**: caixa de procura na abertura (abre a procura do cabeçalho, `components/CaixaProcura.tsx`);

@@ -9,6 +9,7 @@ import { MarcaViva } from "@/components/MarcaViva";
 import { MeusConcelhos } from "@/components/MeusConcelhos";
 import { MeusIndicadores } from "@/components/MeusIndicadores";
 import { NumerosVivos } from "@/components/NumerosVivos";
+import { anosComPagina } from "@/lib/anos";
 import { Pagina } from "@/components/Pagina";
 import { Rolo } from "@/components/Rolo";
 import { Sparkline } from "@/components/Sparkline";
@@ -24,14 +25,19 @@ import { estadoDe, SETA, variacaoCurta } from "@/lib/ladrilho";
 import { URL_SITE, X_URL } from "@/lib/site";
 
 /** As partes do site, na secção «Explorar o Lusómetro» (por ordem alfabética). */
+const ANO = anosComPagina().at(-1);
 const EXPLORAR = [
+  ...(ANO ? [{ href: `/ano/${ANO}`, icone: "ano", titulo: `${ANO} em números`, texto: "Os principais números do ano, os máximos de sempre e o lugar de Portugal na UE." }] : []),
   { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
   { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada um dos 308 concelhos, com o mapa e a posição no país." },
+  { href: "/concelhos/encontrar", icone: "encontrar", titulo: "Encontrar concelhos", texto: "Os concelhos que estão entre os melhores em tudo o que escolher." },
   { href: "/fundos-europeus", icone: "financas-publicas", titulo: "Fundos europeus", texto: "O que o PRR e o Portugal 2030 já aprovaram e pagaram, em cada concelho." },
+  { href: "/hoje", icone: "hoje", titulo: "Hoje", texto: "O dia em Portugal: o Sol e a Lua, o tempo, os avisos, os feriados e os números do dia." },
   { href: "/infograficos", icone: "infograficos", titulo: "Infográficos", texto: "Os números principais do país, desenhados a partir dos dados oficiais." },
   { href: "/meteorologia", icone: "meteorologia", titulo: "Meteorologia", texto: "Avisos do IPMA, perigo de incêndio rural e a chuva em cada concelho." },
   { href: "/eleicoes", icone: "eleicoes", titulo: "Política", texto: "Resultados de todas as eleições, o Parlamento e o Orçamento do Estado." },
   { href: "/europa", icone: "europa", titulo: "Portugal na Europa", texto: "A posição de Portugal entre os 27 países da União Europeia." },
+  { href: "/europa/regioes", icone: "europa", titulo: "Regiões na Europa", texto: "As nove regiões portuguesas entre as regiões da União Europeia." },
   { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, investimento e outros." },
 ];
 

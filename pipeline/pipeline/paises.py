@@ -26,6 +26,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "paises" / "paises.json"
 SAIDA_RESIDENTES = RAIZ / "data" / "paises" / "residentes.json"
 SAIDA_NUMEROS = RAIZ / "data" / "paises" / "numeros.json"
+SAIDA_REGIOES = RAIZ / "data" / "paises" / "regioes.json"
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 # Números de cada país (Eurostat): conjunto de dados, filtros e o que é
 NUMEROS = {
@@ -261,4 +262,15 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
         print(f"Números dos países: {len(n['series'])} séries.")
     except Exception as e:  # noqa: BLE001 - fica a versão anterior
         print(f"  números dos países: {str(e)[:160]}")
+    try:
+        from . import regioes_ue
+
+        rg = regioes_ue.recolher(cliente)
+        antigo_rg = json.loads(SAIDA_REGIOES.read_text(encoding="utf-8")) if SAIDA_REGIOES.exists() else {}
+        if rg != {k: v for k, v in antigo_rg.items() if k != "verificado"}:
+            mudou = True
+        SAIDA_REGIOES.write_text(json.dumps({**rg, "verificado": agora.strftime("%Y-%m-%dT%H:%M:%SZ")}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"Regiões da UE: {len(rg['indicadores'])} indicadores, {len(rg['nomes'])} regiões.")
+    except Exception as e:  # noqa: BLE001 - fica a versão anterior
+        print(f"  regiões da UE: {str(e)[:160]}")
     return mudou

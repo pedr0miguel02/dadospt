@@ -21,7 +21,7 @@ export default async function PaginaRegionais() {
         <nav aria-label="Localização" className="caminho">
           <Link href="/">Portugal</Link>
           <span aria-hidden="true">/</span>
-          <span className="caminho-texto">Eleições</span>
+          <Link href="/eleicoes">Política</Link>
         </nav>
         <header className="tema-cabeca">
           <h1>Eleições regionais</h1>
