@@ -362,6 +362,35 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M8.2 10.2h7.6" />
     </>
   ),
+  // Crédito automóvel: o carro e a moeda do euro
+  "credito-auto": (
+    <>
+      <path d="M2.5 16v-2.4c0-.6.4-1.2.9-1.4l2-1 1.9-2.6c.4-.5.9-.7 1.4-.7h3.4c.5 0 1 .2 1.4.7l1.2 1.5" />
+      <path d="M2.5 16h1.2M8.2 16h3.3" />
+      <circle cx="6" cy="16.3" r="1.8" />
+      <circle cx="17.5" cy="15" r="4" />
+      <path d="M19.1 13.4a2.2 2.2 0 1 0 0 3.2M14.9 14.4h3M14.9 15.7h3" />
+    </>
+  ),
+  // Quanto custa ter carro: o mostrador do combustível
+  "custo-carro": (
+    <>
+      <path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0" />
+      <path d="M12 15.5 16.2 9.6" />
+      <circle cx="12" cy="15.5" r="1.3" />
+      <path d="M6.2 13.6l1.2.5M8 9.4l.9.9M12 7.6v1.3M17.8 13.6l-1.2.5" />
+      <path d="M5.5 20.5h13" />
+    </>
+  ),
+  // IMT: a casa com o selo do imposto
+  imt: (
+    <>
+      <path d="M3.5 11 11 4.5l7.5 6.5" />
+      <path d="M5.5 9.5V19h7" />
+      <circle cx="17" cy="16" r="3.6" />
+      <path d="M15.6 16h2.8M17 14.6v2.8" />
+    </>
+  ),
   // Escudos e euros: o cifrão e o símbolo do euro
   escudos: (
     <>

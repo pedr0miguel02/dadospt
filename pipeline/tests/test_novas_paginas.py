@@ -104,3 +104,57 @@ def test_dr_separar_emissor():
     assert diario_republica.separar("Assembleia da República Recomenda ao Governo o reforço") == ("Assembleia da República", "Recomenda ao Governo o reforço")
     assert diario_republica.separar("Presidência da República Nomeia a ministra") == ("Presidência da República", "Nomeia a ministra")
     assert diario_republica.separar("Aprova o regime")[0] == ""
+
+
+# --- Taxas do IMT e do imposto do selo ------------------------------------------------------------
+
+from pipeline import taxas_legais  # noqa: E402
+
+_HPP = ("Até 106 346 0 De mais de 106 346 e até 145 470 2 De mais de 145 470 e até 198 347 5 "
+        "De mais de 198 347 e até 330 539 7 De mais de 330 539 e até 660 982 8 "
+        "De mais de 660 982 e até 1 150 853 6 (taxa única) Superior a 1 150 853 7,5 (taxa única)")
+_JOVEM = ("Até 330 539 0 De mais de 330 539 e até 660 982 8 De mais de 660 982 e até 1 150 853 6 (taxa única) "
+          "Superior a 1 150 853 7,5 (taxa única)")
+_OUTRA = ("Até 106 346 1 De mais de 106 346 e até 145 470 2 De mais de 145 470 e até 198 347 5 "
+          "De mais de 198 347 e até 330 539 7 De mais de 330 539 e até 633 931 8 "
+          "De mais de 633 931 e até 1 150 853 6 (taxa única) Superior a 1 150 853 7,5 (taxa única)")
+_CIMT = (f"Artigo 17.º Taxas 1 - As taxas do IMT são as seguintes: a) Aquisição de prédio urbano destinado exclusivamente a "
+         f"habitação própria e permanente: {_HPP} b) Aquisição de prédio urbano por jovens: {_JOVEM} "
+         f"c) Aquisição de prédio urbano destinado exclusivamente a habitação: {_OUTRA} "
+         "d) Aquisição de prédios rústicos - 5 %; e) Aquisição de outros prédios urbanos e outras aquisições onerosas - 6,5 %. "
+         "10 - A taxa é sempre de 7,5 % na aquisição de prédio urbano destinado a habitação por sujeito passivo não residente.")
+
+
+def test_taxas_escaloes_le_limites_taxas_e_taxa_unica():
+    e = taxas_legais.escaloes(_HPP)
+    assert [x["ate"] for x in e] == [106346, 145470, 198347, 330539, 660982, 1150853, None]
+    assert [x["taxa"] for x in e] == [0, 2, 5, 7, 8, 6, 7.5]
+    assert [x["unica"] for x in e] == [False] * 5 + [True, True]
+
+
+def test_taxas_ler_cimt():
+    d = taxas_legais.ler_cimt(_CIMT)
+    assert d["hpp_jovem"][0] == {"ate": 330539, "taxa": 0, "unica": False}
+    assert d["habitacao"][4] == {"ate": 633931, "taxa": 8, "unica": False}
+    assert (d["rusticos"], d["outros_urbanos"], d["nao_residentes"]) == (5, 6.5, 7.5)
+
+
+def test_taxas_verificar_imt_recusa_tabela_dos_jovens_errada():
+    d = taxas_legais.ler_cimt(_CIMT)
+    d["hpp_jovem"][0]["ate"] = 198347
+    try:
+        taxas_legais.verificar_imt(d)
+    except ValueError:
+        return
+    raise AssertionError("devia recusar")
+
+
+def test_taxas_ler_tgis():
+    t = ("1.1 Aquisição onerosa ou por doação do direito de propriedade sobre imóveis 0,8 % "
+         "17.1.1 Crédito de prazo inferior a um ano – por cada mês ou fração 0,04 % "
+         "17.1.2 Crédito de prazo igual ou superior a um ano 0,5 % 17.1.3 Crédito de prazo igual ou superior a cinco anos 0,6 % "
+         "17.2.1 Crédito ao consumo de prazo inferior a um ano – por cada mês 0,141 % 17.2.2 Igual ou superior a um ano 1,76 % "
+         "17.2.3 Igual ou superior a cinco anos 1,76 % 17.3.1 Juros cobrados 4 % 17.3.4 Comissões e contraprestações 4 %")
+    r = taxas_legais.ler_tgis(t)
+    assert r == {"aquisicao_imoveis": 0.8, "credito": {"mes": 0.04, "ano": 0.5, "cinco_anos": 0.6},
+                 "credito_consumo": {"mes": 0.141, "ano": 1.76, "cinco_anos": 1.76}, "juros": 4.0, "comissoes": 4.0}

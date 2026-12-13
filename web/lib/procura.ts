@@ -38,6 +38,9 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
     { href: "/simuladores/imi", nome: "IMI", detalhe: "Simulador", icone: "imi", tipo: "tema" as const, termos: "imposto municipal sobre imóveis taxa VPT caderneta predial casa" },
     { href: "/simuladores/irs", nome: "IRS", detalhe: "Simulador", icone: "irs", tipo: "tema" as const, termos: "imposto sobre o rendimento reembolso declaração deduções escalões dependentes IRS Jovem tributação conjunta separada mínimo de existência e-fatura" },
     { href: "/simuladores/iuc", nome: "IUC", detalhe: "Simulador", icone: "iuc", tipo: "tema" as const, termos: "imposto único de circulação selo do carro automóvel mota cilindrada CO2 emissões gasóleo gasolina matrícula" },
+    { href: "/simuladores/credito-automovel", nome: "Crédito automóvel", detalhe: "Simulador", icone: "credito-auto", tipo: "tema" as const, termos: "crédito carro automóvel prestação TAEG TAN MTIC imposto do selo comissões valor residual financiamento comprar carro empréstimo" },
+    { href: "/simuladores/custo-do-carro", nome: "Quanto custa ter carro", detalhe: "Simulador", icone: "custo-carro", tipo: "tema" as const, termos: "custo do carro por ano por quilómetro combustível gasolina gasóleo GPL elétrico consumo IUC seguro manutenção portagens estacionamento inspeção despesas" },
+    { href: "/simuladores/imt", nome: "IMT e imposto do selo", detalhe: "Simulador", icone: "imt", tipo: "tema" as const, termos: "IMT imposto municipal sobre as transmissões onerosas imposto do selo compra de casa escritura IMT Jovem habitação própria permanente não residentes escalões 2026" },
     { href: "/simuladores/escudos", nome: "Escudos e euros", detalhe: "Simulador", icone: "escudos", tipo: "tema" as const, termos: "conversor escudo euro contos 200,482" },
     ...paginas().map((p) => ({
       href: `/indicadores/${p.slug}`,

@@ -13,6 +13,32 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Crédito automóvel, quanto custa ter carro e IMT (13 dez.)
+
+- **Taxas da lei lidas das Finanças** (`pipeline/taxas_legais.py` → `data/imi/taxas-legais.json`, em todas as recolhas):
+  as tabelas do artigo 17.º do Código do IMT (habitação própria e permanente, IMT Jovem, outra habitação, rústicos,
+  outros urbanos e a taxa fixa dos não residentes) e as verbas 1.1, 17.1, 17.2 e 17.3 da Tabela Geral do Imposto do
+  Selo, das páginas do Portal das Finanças. Verificações: sete escalões, limites a subir, tabela dos jovens a começar
+  no 4.º escalão, taxas plausíveis; se a leitura falhar, fica o ficheiro anterior. `atualizado` só muda quando as
+  taxas mudam. Os escalões das regiões autónomas são os do continente × 1,25 arredondados,
+  iguais aos do Ofício Circulado 40129/2026.
+- **`/simuladores/imt`**: IMT e imposto do selo na compra de uma casa, com o IMT Jovem (um ou os dois compradores,
+  por quotas iguais, como no artigo 9.º), a dedução do imposto do selo dos jovens (artigo 7.º-A do Código do IS), as
+  regiões autónomas, os não residentes e o imposto do selo do crédito à habitação. "A escada do IMT" (cada degrau é
+  uma fatia do preço: a altura é a taxa, a área o imposto) e a mesma casa noutras situações. Conferido com as tabelas
+  práticas da AT e com o exemplo do casal de 545 000 € (23 496,77 € de IMT).
+- **`/simuladores/credito-automovel`**: prestação (método francês, com valor residual), imposto do selo (1,76 % sobre
+  o crédito, 4 % sobre os juros e as comissões), comissões, seguro, MTIC e TAEG (taxa que iguala os fluxos, como no
+  DL 133/2009). Para onde vai o dinheiro, capital e juros por ano e o plano mês a mês. As TAEG máximas do Banco de
+  Portugal só têm ligação (o Portal do Cliente Bancário não deixa ler os dados automaticamente).
+- **`/simuladores/custo-do-carro`**: combustível ao preço médio do país (Weekly Oil Bulletin), ao do posto mais
+  barato do concelho (DGEG) ou ao que a pessoa escrever (elétricos), IUC com as contas do simulador do IUC, prestação
+  do crédito (pode vir do simulador do crédito automóvel) e os custos que a pessoa escrever. Resultado por ano, por mês
+  e por quilómetro, num conta-quilómetros. O seguro e a manutenção não têm dados oficiais, por isso não são estimados.
+- **Urgências em tempo real**: não avançou. O Portal da Transparência do SNS só tem médias diárias por região (já no
+  site); os tempos de cada hospital estão no Portal do SNS sem dados abertos nem licença de reutilização.
+- "Outros simuladores", no fim de cada simulador, passa a usar a lista do menu (por ordem alfabética, com todos).
+
 ## Combustíveis posto a posto, hospitais do SNS, as leis da semana, Portugal no mundo e o método de Hondt (13 dez.)
 
 - **`/combustiveis`** (`pipeline/combustiveis.py` → `data/autarquias/combustiveis.json`): o preço de sete

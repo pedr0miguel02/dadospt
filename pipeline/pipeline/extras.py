@@ -17,6 +17,7 @@ RECOLHAS = {
     "combustiveis": "Preços dos combustíveis por posto (DGEG)",
     "saude_hospitais": "Hospitais do SNS (Portal da Transparência)",
     "diario_republica": "Diário da República, 1.ª série",
+    "taxas_legais": "Taxas do IMT e do imposto do selo (Portal das Finanças)",
 }
 
 

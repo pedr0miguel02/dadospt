@@ -654,3 +654,116 @@
 }
 .inv-tabela-caixa { max-height: 420px; overflow: auto; }
 .sim-linha.dia-linha-topo { align-items: start; }
+
+/* Campos que ficam fechados por omissão (comissões, seguro, outros custos) */
+.sim-mais-campos { border-top: 1px solid var(--linha); padding-top: 4px; }
+.sim-mais-campos > summary {
+  display: flex; align-items: center; gap: 8px; padding: 10px 0; cursor: pointer; list-style: none;
+  font-size: 0.9rem; font-weight: 650; color: var(--azulejo);
+}
+.sim-mais-campos > summary::-webkit-details-marker { display: none; }
+.sim-mais-campos > summary::before {
+  content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform 0.2s var(--curva);
+}
+.sim-mais-campos[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+.sim-mais-campos > summary:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 4px; }
+.sim-mais-campos-corpo { display: grid; gap: 18px; padding: 6px 0 4px; }
+
+/* TAN e TAEG lado a lado */
+.sim-taxas { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 4px; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+.sim-taxas > div { display: grid; gap: 2px; padding: 10px 14px; }
+.sim-taxas > div + div { border-left: 1px solid var(--linha); background: color-mix(in srgb, var(--din-conta) 8%, transparent); }
+.sim-taxas span { font-size: 0.78rem; font-weight: 650; color: var(--tinta-2); }
+.sim-taxas strong { font-size: 1.3rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sim-taxas [data-taeg] strong { color: var(--din-conta); }
+
+/* Uma barra repartida com a legenda */
+.sim-fatias { display: grid; gap: 14px; padding: 20px 22px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); }
+.sim-fatias-barra { display: flex; gap: 2px; height: 44px; border-radius: 10px; overflow: hidden; }
+.sim-fatias-barra span { display: grid; place-items: center; min-width: 2px; overflow: hidden; background: var(--cor); transition: width 0.5s var(--curva); }
+.sim-fatias-barra em { font-style: normal; font-size: 0.82rem; font-weight: 700; color: var(--din-t-claro); font-variant-numeric: tabular-nums; }
+.sim-fatias-barra [data-fatia="comissoes"] em, .sim-fatias-barra [data-fatia="credito"] em, .sim-fatias-barra [data-fatia="inspecao"] em { color: var(--din-t-escuro); }
+.sim-fatias-legenda { display: grid; }
+.sim-fatias-legenda li {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 4.2em; align-items: center; gap: 10px; padding: 7px 0;
+  font-size: 0.92rem; border-bottom: 1px solid var(--grelha); font-variant-numeric: tabular-nums;
+}
+.sim-fatias-legenda li:last-child { border-bottom: 0; }
+.sim-fatias-legenda i { width: 14px; height: 14px; border-radius: 4px; background: var(--cor); }
+.sim-fatias-legenda span { color: var(--tinta-2); }
+.sim-fatias-legenda strong { color: var(--tinta); font-weight: 650; }
+.sim-fatias-legenda small { color: var(--tinta-3); text-align: right; font-size: 0.86rem; }
+.sim-fatias [data-fatia="capital"], .sim-fatias [data-fatia="energia"] { --cor: var(--din-conta); }
+.sim-fatias [data-fatia="juros"], .sim-fatias [data-fatia="outros"] { --cor: var(--din-ss); }
+.sim-fatias [data-fatia="selo"], .sim-fatias [data-fatia="iuc"] { --cor: var(--din-irs); }
+.sim-fatias [data-fatia="comissoes"], .sim-fatias [data-fatia="inspecao"] { --cor: var(--din-ss-empresa); }
+.sim-fatias [data-fatia="seguro"] { --cor: var(--din-outros); }
+.sim-fatias [data-fatia="credito"] { --cor: var(--din-cartao); }
+.sim-fatias [data-fatia="manutencao"] { --cor: var(--s-de); }
+@media (max-width: 640px) { .sim-fatias { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { .sim-fatias-barra span { transition: none; } }
+
+/* O custo de cada quilómetro, num conta-quilómetros */
+.sim-por-km { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linha); }
+.sim-por-km-valor { display: flex; align-items: center; gap: 10px; }
+.sim-por-km-unidade { font-size: 1rem; font-weight: 650; color: var(--tinta-2); }
+.sim-odometro {
+  display: inline-flex; align-items: center; gap: 2px; padding: 5px 6px; border-radius: 9px;
+  background: #151b24; box-shadow: inset 0 0 0 1px #2c3644, inset 0 6px 8px -6px #000, inset 0 -6px 8px -6px #000;
+  font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.sim-odometro-rolo {
+  position: relative; display: inline-block; width: 0.78em; height: 1.2em; overflow: hidden; border-radius: 4px;
+  background: linear-gradient(#0c1016, #232b37 45%, #232b37 55%, #0c1016);
+}
+.sim-odometro-rolo > span { position: absolute; inset: 0 0 auto; display: grid; transition: transform 0.7s var(--curva); }
+.sim-odometro-rolo i { display: grid; place-items: center; height: 1.2em; font-style: normal; color: #f3f5f8; }
+.sim-odometro-rolo:last-child { background: linear-gradient(#5a1d12, #a33a24 45%, #a33a24 55%, #5a1d12); }
+.sim-odometro-sinal { color: #c7ced8; padding: 0 1px; }
+@media (prefers-reduced-motion: reduce) { .sim-odometro-rolo > span { transition: none; } }
+
+/* A escada do IMT: cada degrau é uma fatia do preço */
+.sim-escada { margin: 0; padding: 18px 20px 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); }
+.sim-escada svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sim-escada-chao { stroke: var(--tinta-3); stroke-width: 1; }
+.sim-escada-degrau {
+  fill: color-mix(in srgb, var(--din-conta) calc(28% + var(--t) * 72%), var(--superficie));
+  stroke: var(--superficie); stroke-width: 1.5; transition: fill 0.2s;
+}
+.sim-escada g { cursor: pointer; }
+.sim-escada g[data-ativo] .sim-escada-degrau { fill: var(--din-ss); }
+.sim-escada-isento { fill: var(--melhoria); }
+.sim-escada-taxa { font-size: 13px; font-weight: 700; fill: var(--tinta-2); font-variant-numeric: tabular-nums; pointer-events: none; }
+.sim-escada-eixo { font-size: 12px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.sim-escada-legenda { min-height: 2.8em; margin-top: 8px; font-size: 0.9rem; line-height: 1.45; color: var(--tinta-2); }
+.sim-escada-legenda strong { color: var(--tinta); }
+@media (max-width: 560px) { .sim-escada { padding: 14px 20px 10px; } }
+
+/* A mesma casa noutras situações */
+.sim-cenarios { display: grid; border-top: 1px solid var(--linha); }
+.sim-cenarios li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 8.5em; align-items: baseline; gap: 14px; padding: 11px 0;
+  border-bottom: 1px solid var(--grelha); font-variant-numeric: tabular-nums;
+}
+.sim-cenarios span { color: var(--tinta-2); }
+.sim-cenarios strong { color: var(--tinta); font-weight: 700; }
+.sim-cenarios small { font-size: 0.86rem; font-weight: 650; text-align: right; color: var(--tinta-3); }
+.sim-cenarios small.sim-mais { color: var(--agravamento); }
+.sim-cenarios small.sim-menos { color: var(--melhoria); }
+@media (max-width: 560px) {
+  .sim-cenarios li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; }
+  .sim-cenarios small { grid-column: 2; }
+}
+
+.sim-poupanca {
+  margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.92rem;
+  color: var(--tinta); background: color-mix(in srgb, var(--melhoria) 14%, transparent);
+}
+.sim-poupanca strong { color: var(--melhoria); }
+
+.sim-caixa { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; line-height: 1.45; color: var(--tinta-2); cursor: pointer; }
+.sim-caixa input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--azulejo); }
+
+/* O resultado acompanha a página quando os campos são muitos */
+@media (min-width: 880px) { .sim-fixo { position: sticky; top: 96px; } }
