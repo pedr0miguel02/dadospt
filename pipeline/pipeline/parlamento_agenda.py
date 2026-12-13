@@ -12,7 +12,7 @@
   → data/parlamento/comissoes.json. Os nomes que saem são só os de quem preside e é vice-presidente,
   como a AR os publica.
 
-Corre em todas as recolhas (a agenda muda ao longo do dia); a composição lê-se uma vez por dia.
+Corre em todas as recolhas, a agenda e a composição das comissões.
 
 Fonte: Assembleia da República. "Os dados podem ser livremente reutilizados por qualquer instituição
 ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da
@@ -40,7 +40,7 @@ PAGINA_ORGAOS = BASE + "/Cidadania/Paginas/DAComposicaoOrgaos.aspx"
 URL_AGENDA_PUBLICA = BASE + "/Paginas/agenda.aspx"
 LISBOA = ZoneInfo("Europe/Lisbon")
 TAMANHO_ORGAOS = 60 * 1024 * 1024
-INTERVALO_ORGAOS = timedelta(hours=20)
+INTERVALO_ORGAOS = timedelta(hours=2)
 
 # Secções da agenda que o site mostra (as outras: grupos parlamentares, visitas de escolas, assistências)
 TIPOS = {
@@ -228,7 +228,7 @@ def _ficheiro(cliente: Cliente, pagina: str, prefixo: str, com_sigla: bool, tama
 
 
 def recolher(cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
-    """Atualiza a agenda (sempre) e as comissões (uma vez por dia). Devolve True se algo mudou."""
+    """Atualiza a agenda e as comissões (em todas as recolhas). Devolve True se algo mudou."""
     agora = agora or datetime.now(timezone.utc)
     hoje = agora.astimezone(LISBOA).date()
     cliente = cliente or Cliente(tempo_limite=300)

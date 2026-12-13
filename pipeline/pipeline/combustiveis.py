@@ -6,7 +6,7 @@ fonte, indicar a data e a hora da última atualização de cada preço e reprodu
 fidelidade. Por isso os preços entram tal e qual (três casas decimais), cada um com a sua data, e
 os nomes dos combustíveis são os da DGEG. Não se calculam médias.
 
-Lê-se uma vez por dia (os postos atualizam os preços, no máximo, uma vez por dia útil). O ficheiro
+Lê-se em todas as recolhas, porque os postos comunicam preços novos ao longo do dia. O ficheiro
 tem um posto por linha, para que o histórico do repositório guarde só as linhas que mudam.
 
 Saída: data/autarquias/combustiveis.json.
@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .rede import Cliente
@@ -27,6 +27,8 @@ SAIDA = RAIZ / "data" / "autarquias" / "combustiveis.json"
 API = "https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/PesquisarPostos"
 PAGINA = "https://precoscombustiveis.dgeg.gov.pt/"
 POR_PAGINA = 5000
+# Lê-se em todas as recolhas (6h17, 11h17, 14h17 e 19h17); as 2 horas só evitam repetir a leitura numa execução lançada à mão
+HORAS = 2
 
 # chave no site → (id da DGEG, nome da DGEG)
 COMBUSTIVEIS = {
@@ -91,9 +93,9 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     agora = datetime.now(timezone.utc)
     if not forcar and SAIDA.exists():
         try:
-            antigo = json.loads(SAIDA.read_text(encoding="utf-8"))
-            if antigo.get("atualizado", "")[:10] == agora.strftime("%Y-%m-%d"):
-                print("Combustíveis: já lidos hoje.")
+            lido = datetime.strptime(json.loads(SAIDA.read_text(encoding="utf-8")).get("atualizado", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            if agora - lido < timedelta(hours=HORAS):
+                print(f"Combustíveis: lidos há menos de {HORAS} horas.")
                 return False
         except ValueError:
             pass

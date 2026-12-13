@@ -5,8 +5,8 @@ município e por classe de qualidade da água (excelente, boa, aceitável, má, 
 no indicador 0013292. Aqui pede-se o ano mais recente: um pedido por classe, com o total dos tipos
 de água balnear (costeiras, de transição e interiores), para todos os municípios.
 
-Só contagens, tal como o INE as publica; os valores marcados como estimativa ficam de fora. Lê-se
-no máximo uma vez por dia e só de novo quando o INE atualiza o indicador.
+Só contagens, tal como o INE as publica; os valores marcados como estimativa ficam de fora. Em cada
+recolha pergunta-se ao INE se o indicador mudou, e só então se lê de novo.
 
 Saída: data/autarquias/aguas-balneares.json.
 """
@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "autarquias" / "aguas-balneares.json"
 CODIGO = "0013292"
 URL = f"https://www.ine.pt/xurl/indx/{CODIGO}/PT"
-HORAS = 20
+HORAS = 2
 
 
 def dimensoes(meta: dict) -> tuple[int, int]:
@@ -74,7 +74,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     if not forcar and antigo.get("lido"):
         lido = datetime.strptime(antigo["lido"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if agora - lido < timedelta(hours=HORAS):
-            print("Águas balneares: lidas há menos de um dia.")
+            print(f"Águas balneares: lidas há menos de {HORAS} horas.")
             return False
     cliente = cliente or Cliente(tempo_limite=120)
     meta = _indicador(cliente.obter(URL_META, params={"varcd": CODIGO, "lang": "PT"}))

@@ -24,7 +24,7 @@ SAIDA = RAIZ / "data" / "paises" / "mundo.json"
 API = "https://api.worldbank.org/v2/country/{paises}/indicator/{codigo}"
 PAGINA = "https://data.worldbank.org/indicator/{codigo}"
 DESDE = 1990
-HORAS = 20
+HORAS = 2
 
 # ISO 3 (pedido) → ISO 2 (resposta do Banco Mundial; "EU" é a União Europeia)
 PAISES = [
@@ -94,7 +94,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     if not forcar and antigo.get("atualizado"):
         lido = datetime.strptime(antigo["atualizado"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if agora - lido < timedelta(hours=HORAS):
-            print("Portugal no mundo: lido há menos de um dia.")
+            print(f"Portugal no mundo: lido há menos de {HORAS} horas.")
             return False
     cliente = cliente or Cliente(tempo_limite=90)
     nomes: dict[str, str] = {}

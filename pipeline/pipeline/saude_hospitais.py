@@ -28,7 +28,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "autarquias" / "saude-hospitais.json"
 API = "https://transparencia.sns.gov.pt/api/records/1.0/search/"
 PAGINA = "https://transparencia.sns.gov.pt/explore/dataset/{}/"
-HORAS = 20
+HORAS = 2
 
 # id, conjunto, campo, nome, unidade, casas, polaridade, descrição
 INDICADORES = [
@@ -86,7 +86,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     if not forcar and antigo.get("atualizado"):
         lido = datetime.strptime(antigo["atualizado"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if agora - lido < timedelta(hours=HORAS):
-            print("Hospitais do SNS: lidos há menos de um dia.")
+            print(f"Hospitais do SNS: lidos há menos de {HORAS} horas.")
             return False
     cliente = cliente or Cliente(tempo_limite=90)
     instituicoes: dict[str, dict] = {}

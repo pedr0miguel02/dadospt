@@ -3,7 +3,7 @@ publica no Portal das Finanças ("Consultar Taxas IMI/CA por Município e Ano", 
 sem autenticação), com a dedução fixa por agregado familiar e as taxas por freguesia, quando o
 município as fixou.
 
-    python -m pipeline imi             # só se a última verificação tiver mais de 20 horas
+    python -m pipeline imi             # só se a última verificação tiver mais de 2 horas (lê-se em todas as recolhas)
     python -m pipeline imi --forcar    # verifica já
 
 A página dá, por ano e por distrito (ou ilha), o código e o nome de cada município, a taxa dos
@@ -38,7 +38,7 @@ SAIDA = RAIZ / "data" / "imi" / "taxas.json"
 BASE = "https://www.portaldasfinancas.gov.pt"
 PAGINA = BASE + "/pt/main.jsp?body=/imi/consultarTaxasIMIForm.jsp"
 PRIMEIRO_ANO = 2003  # antes de 2003 era a Contribuição Autárquica
-INTERVALO = timedelta(hours=20)
+INTERVALO = timedelta(hours=2)
 
 # Distritos e ilhas da AT -> distrito do site (os concelhos dos Açores começam por 4, os da Madeira por 3)
 DISTRITOS_AT = {
@@ -203,7 +203,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     verificado = antigo.get("ultima_verificacao")
     if not forcar and verificado and agora - datetime.fromisoformat(verificado.replace("Z", "+00:00")) < INTERVALO:
-        print("IMI: verificado há menos de 20 horas; nada a fazer.")
+        print("IMI: verificado há menos de 2 horas; nada a fazer.")
         return False
     cliente = cliente or Cliente()
     nomes = _Nomes()

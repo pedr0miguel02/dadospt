@@ -16,8 +16,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
 ## Combustíveis posto a posto, hospitais do SNS, as leis da semana, Portugal no mundo e o método de Hondt (13 dez.)
 
 - **`/combustiveis`** (`pipeline/combustiveis.py` → `data/autarquias/combustiveis.json`): o preço de sete
-  combustíveis em cada posto do continente, da API do portal Preços dos Combustíveis Online da DGEG (uma leitura por
-  dia; um posto por linha no ficheiro). As condições da DGEG pedem a DGEG como fonte, os preços tal como comunicados e
+  combustíveis em cada posto do continente, da API do portal Preços dos Combustíveis Online da DGEG (lida em todas as
+  recolhas; um posto por linha no ficheiro). As condições da DGEG pedem a DGEG como fonte, os preços tal como comunicados e
   a data e a hora da última atualização de cada preço: a página mostra-as em cada posto. Um totem com o mais barato
   de cada combustível (no continente, num concelho ou até 15 km de quem está a ver), um histograma com quantos
   postos há a cada cêntimo (os do concelho ou os de perto a escuro), o mapa com todos os postos e a lista dos mais
@@ -41,6 +41,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   entre listas, listas juntas e um círculo nacional; maiorias possíveis, contas de cada círculo e votos que faltaram
   para mais um deputado. Confere com os mandatos oficiais das seis eleições.
 - **`/hoje`**: de junho a setembro, o cartão "Praias e rios" com as águas balneares da última época.
+- **Dados mais frescos**: as recolhas que tinham um intervalo mínimo de 20 horas (Parlamento, comissões da AR, IMI,
+  migrações, águas balneares, Portugal no mundo, hospitais) e os combustíveis (uma vez por dia) passam a ler a fonte
+  em todas as recolhas (6h17, 11h17, 14h17 e 19h17). O intervalo que fica, de 2 horas, só evita repetir a leitura numa
+  execução lançada à mão.
 - **Ficou de fora**: a eletricidade em tempo real (os termos da REN não permitem reutilizar os dados, os preços do
   OMIE são da bolsa e a ENTSO-E exige um token; o autor decidiu não avançar) e os incêndios ativos (não há fonte
   oficial aberta em funcionamento).
@@ -49,7 +53,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 
 - **`/parlamento/agenda`** (`pipeline/parlamento_agenda.py` → `data/parlamento/agenda.json` e `comissoes.json`):
   a agenda da Assembleia (dados abertos, AgendaParlamentar), semana a semana, com a ordem do dia do Plenário, e as
-  comissões com a composição por grupo, presidente, reuniões feitas e próxima reunião (uma leitura por dia). Abre na
+  comissões com a composição por grupo, presidente, reuniões feitas e próxima reunião (lidas em todas as recolhas). Abre na
   primeira semana com alguma coisa por fazer. A página do Parlamento tem "Na agenda" e `/hoje` o próximo plenário.
   Os pontos das reuniões das comissões não se mostram (podem ter nomes de pessoas ouvidas).
 - **`/servicos-publicos`** (`pipeline/servicos_publicos.py` → `data/autarquias/servicos-publicos.json`): as Lojas
@@ -622,7 +626,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   - **IMI** (`/simuladores/imi`): o simulador do IMI do ano mais recente (2026, pago em 2027), com o ano bem
     identificado; sem taxa de 2026 publicada, usa a de 2025 e avisa; concelho escrito com lista; pergunta se é
     habitação própria e permanente antes dos dependentes (IMI familiar). Taxas de cada município desde 2003 (Portal das
-    Finanças), mapa ligado ao simulador. Recolha: `python -m pipeline imi`, no máximo uma vez por dia; deduções e taxas
+    Finanças), mapa ligado ao simulador. Recolha: `python -m pipeline imi`, em todas as recolhas; deduções e taxas
     por freguesia nos três anos mais recentes (de novo quando a taxa muda e uma vez por semana); nomes das freguesias
     corrigidos com os das autárquicas (a AT perde os acentos). Reprodução só para fins não comerciais, com a fonte.
   - **Poder de compra** (`/simuladores/inflacao`): taxas médias anuais do IPC (INE), de 2000 ao último ano completo;

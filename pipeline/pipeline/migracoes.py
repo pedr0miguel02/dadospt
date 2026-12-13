@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "paises" / "migracoes.json"
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 DESDE = 2008
-INTERVALO = timedelta(hours=20)
+INTERVALO = timedelta(hours=2)
 
 MOTIVOS_VALIDAS = ("FAM", "EDUC", "EMP", "RFG", "SPROT", "OTH")
 MOTIVOS_PRIMEIRAS = ("FAM", "EDUC", "EMP", "OTH")
@@ -137,7 +137,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     lido = antigo.get("verificado")
     if not forcar and lido and agora - datetime.fromisoformat(lido.replace("Z", "+00:00")) < INTERVALO:
-        print("Migrações: verificado há menos de 20 horas.")
+        print("Migrações: verificado há menos de 2 horas.")
         return False
     cliente = cliente or Cliente(tempo_limite=300)
     pop = _pedir(cliente, "migr_pop1ctz", age="TOTAL", sex="T", unit="NR")

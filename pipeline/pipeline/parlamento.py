@@ -1,7 +1,7 @@
 """Assembleia da República: a composição do Parlamento e as votações das iniciativas da legislatura
 atual, a partir dos dados abertos da AR (https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx).
 
-    python -m pipeline parlamento            # só se a última verificação tiver mais de 20 horas
+    python -m pipeline parlamento            # só se a última verificação tiver mais de 2 horas (lê-se em todas as recolhas)
     python -m pipeline parlamento --forcar   # verifica já
 
 Lêem-se dois conjuntos de dados, ambos da legislatura mais recente que a AR publica:
@@ -46,7 +46,7 @@ PAGINAS = {
     "base": (BASE + "/Cidadania/Paginas/DAInformacaoBase.aspx", "InformacaoBase"),
     "iniciativas": (BASE + "/Cidadania/Paginas/DAIniciativas.aspx", "Iniciativas"),
 }
-INTERVALO = timedelta(hours=20)
+INTERVALO = timedelta(hours=2)
 # As fotografias oficiais dos deputados (as do site da AR), uma por número de cadastro
 FOTOS = RAIZ / "data" / "parlamento" / "fotos"
 URL_FOTO = "https://app.parlamento.pt/webutils/getimage.aspx?id={id}&type=deputado"
@@ -341,7 +341,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     verificado = antigo.get("ultima_verificacao")
     if not forcar and verificado and agora - datetime.fromisoformat(verificado.replace("Z", "+00:00")) < INTERVALO:
-        print("Parlamento: verificado há menos de 20 horas; nada a fazer.")
+        print("Parlamento: verificado há menos de 2 horas; nada a fazer.")
         return False
     cliente = cliente or Cliente(tempo_limite=300)
     ficheiros = {}

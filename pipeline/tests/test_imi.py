@@ -113,7 +113,7 @@ def test_recolher_respeita_o_intervalo(tmp_path, monkeypatch):
         def obter(self, url):
             raise AssertionError("não devia perguntar à fonte")
 
-    agora = datetime(2026, 12, 8, 20, 0, tzinfo=timezone.utc)
+    agora = datetime(2026, 12, 8, 11, 0, tzinfo=timezone.utc)
     assert imi.recolher(cliente=Falha(), agora=agora) is False
 
 
