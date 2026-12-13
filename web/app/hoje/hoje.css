@@ -263,3 +263,29 @@
 @media (prefers-reduced-motion: reduce) {
   .hj-numero, .hj-numero:hover { transition: none; transform: none; }
 }
+
+/* Praias e rios (de junho a setembro) e o Diário da República */
+.hj-verao-linha { line-height: 1.45; }
+.hj-verao-linha strong { font-size: 1.5rem; font-weight: 800; margin-right: 2px; font-variant-numeric: tabular-nums; }
+.hj-verao-barra { display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; }
+.hj-verao-barra span { min-width: 3px; }
+.hj-verao-barra [data-tipo="excelente"] { background: #0b7a8a; }
+.hj-verao-barra [data-tipo="boa"] { background: #4fb3bf; }
+.hj-verao-barra [data-tipo="aceitavel"] { background: #b98a5e; }
+.hj-verao-barra [data-tipo="ma"] { background: #e2553a; }
+.hj-verao-barra [data-tipo="sem"] { background: #a1a9b3; }
+.hj-verao-barra [data-tipo="outra"] { background: #6b7684; }
+.hj-diario-lista { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.hj-diario-lista li { display: grid; gap: 2px; padding-left: 12px; border-left: 3px solid var(--linha); }
+.hj-diario-lista a { font-weight: 700; color: var(--tinta); }
+.hj-diario-lista a:hover { color: var(--azulejo); }
+.hj-diario-lista span { font-size: 0.9rem; color: var(--tinta-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hj-diario-barra { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; }
+.hj-diario-barra span { min-width: 4px; background: #a1a9b3; }
+.hj-diario-barra [data-grupo="leis"] { background: #c8363a; }
+.hj-diario-barra [data-grupo="decretos-lei"] { background: #2443b5; }
+.hj-diario-barra [data-grupo="resolucoes-cm"] { background: #1a9e77; }
+.hj-diario-barra [data-grupo="resolucoes-ar"] { background: #8c5a2b; }
+.hj-diario-barra [data-grupo="portarias"] { background: #6b7684; }
+.hj-diario-barra [data-grupo="presidente"] { background: #8a1846; }
+.hj-diario-barra [data-grupo="regioes"] { background: #077fa8; }

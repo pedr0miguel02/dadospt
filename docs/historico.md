@@ -13,6 +13,38 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Combustíveis posto a posto, hospitais do SNS, as leis da semana, Portugal no mundo e o método de Hondt (13 dez.)
+
+- **`/combustiveis`** (`pipeline/combustiveis.py` → `data/autarquias/combustiveis.json`): o preço de sete
+  combustíveis em cada posto do continente, da API do portal Preços dos Combustíveis Online da DGEG (uma leitura por
+  dia; um posto por linha no ficheiro). As condições da DGEG pedem a DGEG como fonte, os preços tal como comunicados e
+  a data e a hora da última atualização de cada preço: a página mostra-as em cada posto. Um totem com o mais barato
+  de cada combustível (no continente, num concelho ou até 15 km de quem está a ver), um histograma com quantos
+  postos há a cada cêntimo (os do concelho ou os de perto a escuro), o mapa com todos os postos e a lista dos mais
+  baratos. Açores e Madeira ficam de fora (preços fixados pelos governos regionais).
+- **`/hospitais`** (`pipeline/saude_hospitais.py` → `data/autarquias/saude-hospitais.json`): os 43 hospitais e
+  ULS do continente com cinco indicadores do Portal da Transparência do SNS (API v1, a v2.1 falha muitas vezes):
+  primeiras consultas a tempo, inscritos em cirurgia dentro do TMRG, dias de internamento antes da cirurgia,
+  cirurgias em ambulatório e ocupação do internamento. Ficha de cada instituição com o lugar em cada indicador (uma
+  tira com todas), o mais perto de quem está a ver e a lista de todas. As fraturas da anca ficaram de fora (só há
+  contagens) e os utentes sem médico de família também (a API não respondeu).
+- **`/diario-da-republica`** ("As leis da semana", `pipeline/diario_republica.py` →
+  `data/parlamento/diario-republica.json`): os atos da 1.ª série com o sumário oficial, do canal RSS do Diário da
+  República. O canal só tem o último dia: cada leitura junta os atos novos e ficam os dos últimos 60 dias. Cabeçalho de
+  cada dia à maneira do Diário, barra com os tipos de ato e, a partir de três dias com dados, um gráfico com os atos de
+  cada dia. Em `/hoje`, o cartão "No Diário da República".
+- **`/mundo`** (`pipeline/mundo.py` → `data/paises/mundo.json`, CC BY 4.0): 15 indicadores do Banco Mundial (WDI)
+  para Portugal, a UE e 23 países (os de língua portuguesa, grandes economias e vizinhos de fora da UE). Caem os
+  indicadores em que o valor de Portugal tem mais de quatro anos. Mapa do mundo, lugar de Portugal, lista ordenada com a
+  linha da UE e a evolução desde 1990 com até três países.
+- **`/simuladores/hondt`** (`lib/hondt.ts`, `lib/hondtCalc.ts`): as legislativas de 2009 a 2025 com passagem de votos
+  entre listas, listas juntas e um círculo nacional; maiorias possíveis, contas de cada círculo e votos que faltaram
+  para mais um deputado. Confere com os mandatos oficiais das seis eleições.
+- **`/hoje`**: de junho a setembro, o cartão "Praias e rios" com as águas balneares da última época.
+- **Ficou de fora**: a eletricidade em tempo real (os termos da REN não permitem reutilizar os dados e os preços do
+  OMIE são da bolsa; falta um token da plataforma de transparência da ENTSO-E, que o autor tem de pedir e guardar
+  como segredo `ENTSOE_TOKEN`) e os incêndios ativos (não há fonte oficial aberta em funcionamento).
+
 ## Agenda do Parlamento, migrações, Segurança Social, balcões, comparar até quatro e o Orçamento em números (13 dez.)
 
 - **`/parlamento/agenda`** (`pipeline/parlamento_agenda.py` → `data/parlamento/agenda.json` e `comissoes.json`):

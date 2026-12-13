@@ -39,6 +39,7 @@ export default function Europa() {
               indicados por baixo da ordenação.
             </p>
             <p className="perfil-comparar"><Link href="/europa/regioes">As nove regiões de Portugal entre as regiões da União Europeia</Link></p>
+            <p className="perfil-comparar"><Link href="/mundo">Portugal no mundo: ao lado do Brasil, dos Estados Unidos, da China e de outros países</Link></p>
           </header>
           <MapaEuropa />
         </div>

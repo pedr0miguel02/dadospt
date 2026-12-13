@@ -25,7 +25,8 @@ export default async function PaginaHoje() {
         <footer className="hj-fontes">
           <p>
             Fontes: IPMA (previsão, avisos, perigo de incêndio rural, índice ultravioleta e sismos), Observatório Naval dos Estados Unidos
-            (Sol e Lua em Lisboa), Código do Trabalho e deliberações municipais (feriados), Assembleia da República (votações) e a fonte
+            (Sol e Lua em Lisboa), Código do Trabalho e deliberações municipais (feriados), Assembleia da República (agenda e votações),
+            Diário da República (atos da 1.ª série), INE com dados da Agência Portuguesa do Ambiente (águas balneares, no verão) e a fonte
             de cada indicador. As horas são as de Portugal continental.
           </p>
         </footer>

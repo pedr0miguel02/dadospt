@@ -13,6 +13,10 @@ RECOLHAS = {
     "migracoes": "Migrações (Eurostat)",
     "orcamento_estado": "Orçamento do Estado aprovado (Entidade Orçamental)",
     "aguas_balneares": "Águas balneares por concelho (INE)",
+    "mundo": "Portugal no mundo (Banco Mundial)",
+    "combustiveis": "Preços dos combustíveis por posto (DGEG)",
+    "saude_hospitais": "Hospitais do SNS (Portal da Transparência)",
+    "diario_republica": "Diário da República, 1.ª série",
 }
 
 

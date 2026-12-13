@@ -18,6 +18,8 @@ import { casasPadrao } from "./formato";
 import { dadosLua, dadosMeteorologia, dadosTempo, type FaseLua } from "./meteorologia";
 import { compararNomes } from "./ordem";
 import { dadosAgendaAR } from "./agendaAR";
+import { classesOrdenadas, dadosAguas } from "./aguasBalneares";
+import { dadosDR, grupoDe } from "./diarioRepublica";
 import { dadosParlamento } from "./parlamento";
 import { concelhos } from "./territorio";
 import { anterior, periodoLongo } from "./periodos";
@@ -74,6 +76,10 @@ export interface PacoteHoje {
   parlamento: { data: string; votacoes: number; aprovadas: number; rejeitadas: number; outras: number; entradas: number } | null;
   /** A agenda da AR: as sessões do Plenário e o número de outras reuniões, por dia. */
   agendaAR: { plenarios: { data: string; inicio: string | null; pontos: string[] }[]; reunioes: Record<string, number> } | null;
+  /** O último dia do Diário da República (1.ª série): quantos atos de cada tipo e os mais importantes. */
+  diario: { data: string; total: number; grupos: { id: string; nome: string; n: number }[]; destaques: { tipo: string; numero: string; sumario: string; url: string }[] } | null;
+  /** As águas balneares pela classe de qualidade da última época (para o cartão do verão). */
+  aguas: { ano: string; total: number; excelentes: number; classes: { nome: string; tipo: string; n: number }[] } | null;
   atualizado: { tempo: string | null; avisos: string | null };
 }
 
@@ -289,6 +295,39 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
     sismos: sismos(),
     parlamento: parlamento(base),
     agendaAR: agendaAR(base),
+    diario: diario(),
+    aguas: aguas(),
     atualizado: { tempo: dadosTempo()?.atualizado ?? null, avisos: dadosMeteorologia()?.avisos_lidos ?? null },
   };
+}
+
+const NOMES_GRUPOS: Record<string, [string, string]> = {
+  leis: ["lei", "leis"], "decretos-lei": ["decreto-lei", "decretos-leis"], "resolucoes-cm": ["resolução do Conselho de Ministros", "resoluções do Conselho de Ministros"],
+  "resolucoes-ar": ["resolução da Assembleia", "resoluções da Assembleia"], portarias: ["portaria", "portarias"],
+  presidente: ["decreto do Presidente", "decretos do Presidente"], regioes: ["ato das regiões autónomas", "atos das regiões autónomas"], outros: ["outro ato", "outros atos"],
+};
+/** Os atos do último dia do Diário da República: as leis e os decretos-leis primeiro. */
+function diario(): PacoteHoje["diario"] {
+  const d = dadosDR();
+  if (!d) return null;
+  const data = d.atos[0].data;
+  const atos = d.atos.filter((a) => a.data === data);
+  const conta = new Map<string, number>();
+  for (const a of atos) conta.set(grupoDe(a.tipo), (conta.get(grupoDe(a.tipo)) ?? 0) + 1);
+  const ordem = Object.keys(NOMES_GRUPOS);
+  const grupos = [...conta.entries()].sort((a, b) => ordem.indexOf(a[0]) - ordem.indexOf(b[0]))
+    .map(([id, n]) => ({ id, n, nome: NOMES_GRUPOS[id][n === 1 ? 0 : 1] }));
+  const peso = (t: string) => ["leis", "decretos-lei", "resolucoes-cm", "portarias", "resolucoes-ar", "regioes", "outros", "presidente"].indexOf(grupoDe(t));
+  const destaques = [...atos].sort((a, b) => peso(a.tipo) - peso(b.tipo)).slice(0, 3)
+    .map((a) => ({ tipo: a.tipo, numero: a.numero, sumario: a.sumario, url: a.url }));
+  return { data, total: atos.length, grupos, destaques };
+}
+
+/** As águas balneares do país pela classe da última época avaliada. */
+function aguas(): PacoteHoje["aguas"] {
+  const d = dadosAguas();
+  if (!d) return null;
+  const classes = classesOrdenadas(d).map((c) => ({ nome: c.n, tipo: c.tipo, n: d.pais[c.c] ?? 0 })).filter((c) => c.n > 0);
+  const total = d.pais[d.total] ?? classes.reduce((t, c) => t + c.n, 0);
+  return { ano: d.ano, total, excelentes: classes.find((c) => c.tipo === "excelente")?.n ?? 0, classes };
 }

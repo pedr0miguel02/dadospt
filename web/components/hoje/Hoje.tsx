@@ -408,6 +408,9 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
   const desatualizado = agora !== null && hojeLisboa(new Date(agora)) !== diaId;
   const proximaFase = pacote.fases.find((f) => Date.parse(f.instante) > (agora ?? Date.parse(`${diaId}T00:00:00Z`)));
   const uv = dia.uv ? classeUv(dia.uv.valor) : null;
+  // De junho a setembro, a época balnear: o cartão das praias e dos rios.
+  const mes = Number(diaId.slice(5, 7));
+  const verao = mes >= 6 && mes <= 9;
 
   return (
     <>
@@ -463,6 +466,20 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
             <Incendio n={dia.incendio} />
             <p className="hj-nota">Os concelhos do continente em cada classe de perigo, segundo o IPMA.</p>
             <p className="hj-mais"><Link href="/meteorologia#mt-incendio">Mapa por concelho</Link></p>
+          </section>
+        )}
+
+        {verao && pacote.aguas && (
+          <section className="hj-cartao hj-verao" aria-labelledby="hj-verao">
+            <h2 id="hj-verao" className="hj-titulo">Praias e rios</h2>
+            <p className="hj-verao-linha">
+              <strong>{pacote.aguas.excelentes}</strong> das {pacote.aguas.total} águas balneares tiveram qualidade excelente na época de {pacote.aguas.ano}.
+            </p>
+            <div className="hj-verao-barra" role="img" aria-label={pacote.aguas.classes.map((c) => `${c.nome}: ${c.n}`).join(", ")}>
+              {pacote.aguas.classes.map((c) => <span key={c.tipo} data-tipo={c.tipo} style={{ flexGrow: c.n }} title={`${c.nome}: ${c.n}`} />)}
+            </div>
+            <p className="hj-nota">A classificação da Agência Portuguesa do Ambiente para cada praia e cada zona de rio ou albufeira vigiada. Antes de ir, veja também o perigo de incêndio e o índice ultravioleta.</p>
+            <p className="hj-mais"><Link href="/aguas-balneares">Águas balneares por concelho</Link></p>
           </section>
         )}
 
@@ -579,6 +596,27 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
               </>
             )}
             <p className="hj-mais"><Link href="/parlamento/agenda">Agenda da semana</Link> <Link href="/parlamento">Votações e iniciativas</Link></p>
+          </section>
+        )}
+
+        {pacote.diario && (
+          <section className="hj-cartao" aria-labelledby="hj-diario">
+            <h2 id="hj-diario" className="hj-titulo">No Diário da República</h2>
+            <p>
+              {pacote.diario.data === diaId ? "Hoje" : maiuscula(dataExtensa(pacote.diario.data).replace(/-feira/, ""))}, na 1.ª série:{" "}
+              {pacote.diario.grupos.map((g, k) => (
+                <span key={g.id}>{k > 0 && (k === pacote.diario!.grupos.length - 1 ? " e " : ", ")}<strong>{g.n}</strong> {g.nome}</span>
+              ))}.
+            </p>
+            <div className="hj-diario-barra" aria-hidden="true">
+              {pacote.diario.grupos.map((g) => <span key={g.id} data-grupo={g.id} style={{ flexGrow: g.n }} />)}
+            </div>
+            <ul className="hj-diario-lista">
+              {pacote.diario.destaques.map((a) => (
+                <li key={a.url}><a href={a.url} rel="noopener">{a.tipo}{a.numero ? ` n.º ${a.numero}` : ""}</a><span>{a.sumario}</span></li>
+              ))}
+            </ul>
+            <p className="hj-mais"><Link href="/diario-da-republica">As leis da semana</Link></p>
           </section>
         )}
       </div>

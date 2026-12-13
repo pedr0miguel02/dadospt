@@ -124,10 +124,12 @@ export default function Fontes() {
                 <li><strong>Comissão Europeia</strong>: preços semanais dos combustíveis (Weekly Oil Bulletin).</li>
                 <li><strong>Portal da Transparência do SNS</strong>: atividade, acesso e recursos do Serviço Nacional de Saúde.</li>
                 <li><strong>OCDE</strong>: habitação, salários, carga fiscal sobre o trabalho e horas trabalhadas.</li>
-                <li><strong>Banco Mundial</strong>: indicadores de governação (Worldwide Governance Indicators).</li>
+                <li><strong>Banco Mundial</strong>: indicadores de governação (Worldwide Governance Indicators) e os indicadores do desenvolvimento mundial que comparam Portugal com outros países.</li>
                 <li><strong>Instituto Português do Mar e da Atmosfera (IPMA)</strong>: avisos meteorológicos, perigo de incêndio rural e precipitação por concelho.</li>
                 <li><strong>Recuperar Portugal e Agência para o Desenvolvimento e Coesão</strong>: fundos europeus do PRR e do Portugal 2030, publicados em dados.gov.pt.</li>
                 <li><strong>Direção-Geral das Autarquias Locais (DGAL)</strong>: dívida total e prazo médio de pagamentos de cada câmara municipal.</li>
+                <li><strong>Direção-Geral de Energia e Geologia (DGEG)</strong>: preço dos combustíveis em cada posto de abastecimento do continente.</li>
+                <li><strong>Diário da República</strong>: os atos da 1.ª série, com o sumário oficial de cada um.</li>
               </ul>
               <p>
                 Cada indicador aparece uma só vez: quando o INE e o Eurostat publicam o mesmo indicador, usa-se a série do
@@ -244,6 +246,8 @@ export default function Fontes() {
                 <li><strong>Portal da Transparência do SNS</strong>: dados abertos do Ministério da Saúde; os conjuntos não indicam uma licença própria e são reutilizados com indicação da fonte, ao abrigo do regime de acesso e reutilização da informação do setor público (Lei n.º 26/2016). Os totais nacionais somados pelo site estão assinalados como tal.</li>
                 <li><strong>Autoridade Tributária e Aduaneira</strong> (taxas de IMI dos simuladores): o Portal das Finanças permite a reprodução da informação desde que a fonte seja mencionada, se destine a fins não comerciais e tenha sido obtida de forma lícita, nos termos das <a href="https://info.portaldasfinancas.gov.pt/pt/quem_somos/privacidade/">condições do Portal das Finanças</a>. As taxas apresentam-{"\u2060"}se tal como publicadas, apenas para fins informativos e não comerciais.</li>
                 <li><strong>DGAL</strong> (Portal Autárquico): o aviso legal permite copiar e usar a informação para uso pessoal ou público, sem finalidades lucrativas ou ofensivas, mencionando a fonte. Os quadros da dívida e do prazo médio de pagamentos são lidos dos PDF publicados; as contas de gerência (com a classificação económica completa), os trabalhadores e o Fundo de Financiamento da Descentralização, dos ficheiros Excel. Os brasões dos municípios vêm da página de cada concelho no mesmo portal.</li>
+                <li><strong>DGEG</strong> (Preços dos Combustíveis Online): os preços reproduzem-{"\u2060"}se tal como cada posto os comunica, com a DGEG indicada como fonte e a data e a hora da última atualização de cada preço, como pedem as condições do portal.</li>
+                <li><strong>Diário da República</strong>: o site mostra apenas o tipo, o número, a data e o sumário oficial de cada ato da 1.ª série, lidos do canal RSS do próprio Diário da República, com a ligação para o texto no sítio oficial, que é o que faz fé.</li>
                 <li><strong>IPMA</strong>: o aviso legal do IPMA permite usar a informação para uso pessoal ou público sem fins lucrativos, referindo sempre a fonte.</li>
                 <li><strong>Recuperar Portugal e Agência para o Desenvolvimento e Coesão</strong> (fundos europeus, em dados.gov.pt): os conjuntos não indicam uma licença própria e são reutilizados com indicação da fonte, ao abrigo do regime de acesso e reutilização da informação do setor público (Lei n.º 26/2016). Os valores por concelho do PRR repartem cada projeto pelas percentagens publicadas.</li>
                 <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>

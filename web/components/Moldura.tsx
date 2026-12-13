@@ -80,6 +80,7 @@ export const MENU_SIMULADORES: ItemMenu[] = [
   { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
   { href: "/simuladores/dias-para-o-estado", nome: "Dias para o Estado", icone: "dia-fiscal", resumo: "Até que dia do ano o salário paga impostos." },
   { href: "/simuladores/escudos", nome: "Escudos e euros", icone: "escudos", resumo: "A conversão nos dois sentidos, à taxa fixa." },
+  { href: "/simuladores/hondt", nome: "Método de Hondt", icone: "legislativas", resumo: "Quantos deputados com outros votos ou um círculo nacional." },
   { href: "/simuladores/imi", nome: "IMI", icone: "imi", resumo: "O imposto da casa com a taxa de cada município." },
   { href: "/simuladores/irs", nome: "IRS", icone: "irs", resumo: "O imposto do ano, as deduções e o reembolso." },
   { href: "/simuladores/investimento", nome: "Investimento", icone: "investimento", resumo: "Juros compostos, comissões, impostos e inflação." },
@@ -138,7 +139,9 @@ const FONTES = [
   { nome: "Ministério da Administração Interna", url: "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx" },
   { nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt" },
   { nome: "OCDE", url: "https://data-explorer.oecd.org" },
-  { nome: "Banco Mundial", url: "https://www.worldbank.org/en/publication/worldwide-governance-indicators" },
+  { nome: "Banco Mundial", url: "https://data.worldbank.org" },
+  { nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt" },
+  { nome: "Diário da República", url: "https://diariodarepublica.pt" },
 ];
 
 export function Rodape({ atualizado, total }: { atualizado: string | null; total: number }) {
@@ -176,11 +179,14 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/infograficos">Portugal em infográficos</Link></li>
             <li><Link href="/europa">Portugal na Europa</Link></li>
             <li><Link href="/europa/regioes">As regiões na Europa</Link></li>
+            <li><Link href="/mundo">Portugal no mundo</Link></li>
             <li><Link href="/concelhos">Concelhos</Link></li>
             <li><Link href="/concelhos/atlas">Atlas dos concelhos</Link></li>
             <li><Link href="/concelhos/encontrar">Encontrar concelhos</Link></li>
             <li><Link href="/servicos-publicos">Lojas e Espaços Cidadão</Link></li>
             <li><Link href="/seguranca-social">Segurança Social nos concelhos</Link></li>
+            <li><Link href="/hospitais">Hospitais do SNS</Link></li>
+            <li><Link href="/combustiveis">Combustíveis posto a posto</Link></li>
             <li><Link href="/distritos">Distritos</Link></li>
             <li><Link href="/regioes">Regiões</Link></li>
             <li><Link href="/migracoes">Migrações</Link></li>
@@ -188,6 +194,7 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/calendario">Calendário</Link></li>
             <li><Link href="/eleicoes/legislativas">Eleições</Link></li>
             <li><Link href="/parlamento">Parlamento</Link></li>
+            <li><Link href="/diario-da-republica">As leis da semana</Link></li>
             <li><Link href="/presidente">Presidente da República</Link></li>
             <li><Link href="/orcamento">Orçamento do Estado</Link></li>
             <li><Link href="/contratos">Contratos públicos</Link></li>
