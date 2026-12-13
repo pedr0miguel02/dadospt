@@ -6,6 +6,7 @@ import { AzulejosLaterais } from "@/components/AzulejosLaterais";
 import { CaixaProcura } from "@/components/CaixaProcura";
 import { IconeTema } from "@/components/IconeTema";
 import { MarcaViva } from "@/components/MarcaViva";
+import { MENU_SIMULADORES } from "@/components/Moldura";
 import { MeusConcelhos } from "@/components/MeusConcelhos";
 import { MeusIndicadores } from "@/components/MeusIndicadores";
 import { NumerosVivos } from "@/components/NumerosVivos";
@@ -13,6 +14,7 @@ import { anosComPagina } from "@/lib/anos";
 import { Pagina } from "@/components/Pagina";
 import { Rolo } from "@/components/Rolo";
 import { Sparkline } from "@/components/Sparkline";
+import { Sumario } from "@/components/Sumario";
 import { Variacao } from "@/components/Variacao";
 import { itensEurostat } from "@/lib/catalogoEurostat";
 import { totalIndicadores, totalPorTema } from "@/lib/contagem";
@@ -26,19 +28,20 @@ import { URL_SITE, X_URL } from "@/lib/site";
 
 /** As partes do site, na secção «Explorar o Lusómetro» (por ordem alfabética). */
 const ANO = anosComPagina().at(-1);
-const EXPLORAR = [
+const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; dado?: string }[] = [
   ...(ANO ? [{ href: `/ano/${ANO}`, icone: "ano", titulo: `${ANO} em números`, texto: "Os principais números do ano, os máximos de sempre e o lugar de Portugal na UE." }] : []),
   { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
-  { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada um dos 308 concelhos, com o mapa e a posição no país." },
+  { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada concelho, com o mapa e a posição no país.", dado: "308 concelhos" },
   { href: "/concelhos/encontrar", icone: "encontrar", titulo: "Encontrar concelhos", texto: "Os concelhos que estão entre os melhores em tudo o que escolher." },
   { href: "/fundos-europeus", icone: "financas-publicas", titulo: "Fundos europeus", texto: "O que o PRR e o Portugal 2030 já aprovaram e pagaram, em cada concelho." },
   { href: "/hoje", icone: "hoje", titulo: "Hoje", texto: "O dia em Portugal: o Sol e a Lua, o tempo, os avisos, os feriados e os números do dia." },
   { href: "/infograficos", icone: "infograficos", titulo: "Infográficos", texto: "Os números principais do país, desenhados a partir dos dados oficiais." },
   { href: "/meteorologia", icone: "meteorologia", titulo: "Meteorologia", texto: "Avisos do IPMA, perigo de incêndio rural e a chuva em cada concelho." },
   { href: "/eleicoes", icone: "eleicoes", titulo: "Política", texto: "Resultados de todas as eleições, o Parlamento e o Orçamento do Estado." },
-  { href: "/europa", icone: "europa", titulo: "Portugal na Europa", texto: "A posição de Portugal entre os 27 países da União Europeia." },
-  { href: "/europa/regioes", icone: "europa", titulo: "Regiões na Europa", texto: "As nove regiões portuguesas entre as regiões da União Europeia." },
-  { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, investimento e outros." },
+  { href: "/europa", icone: "europa", titulo: "Portugal na Europa", texto: "A posição de Portugal entre os países da União Europeia.", dado: "27 países" },
+  { href: "/mundo", icone: "mundo", titulo: "Portugal no mundo", texto: "Portugal entre os países do mundo, ao lado da UE e dos países de língua portuguesa." },
+  { href: "/europa/regioes", icone: "europa", titulo: "Regiões na Europa", texto: "As regiões portuguesas entre as regiões da União Europeia.", dado: "9 regiões" },
+  { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, IMT, custo do carro e outros.", dado: `${MENU_SIMULADORES.length} simuladores` },
 ];
 
 /** Os seis indicadores principais, por ordem. */
@@ -138,17 +141,7 @@ export default function Inicio() {
       {/* O que há no site, logo a seguir aos números principais, para quem chega pela primeira vez. */}
       <section className="explorar" aria-labelledby="explorar">
         <h2 id="explorar" className="titulo-seccao">Explorar o Lusómetro</h2>
-        <ul className="atalhos atalhos-grelha">
-          {EXPLORAR.map((a) => (
-            <li key={a.href}>
-              <Link href={a.href} className="atalho">
-                <IconeTema tema={a.icone} tamanho={32} />
-                <span className="atalho-titulo">{a.titulo}</span>
-                <span>{a.texto}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Sumario itens={EXPLORAR.map((a) => ({ href: a.href, nome: a.titulo, resumo: a.texto, icone: a.icone, dado: a.dado }))} classe="inicio-sumario" />
       </section>
 
       <section className="painel-seccao" aria-labelledby="painel">
@@ -204,17 +197,14 @@ export default function Inicio() {
           <p className="recentes-nota"><a href="/rss.xml" type="application/rss+xml">Seguir as atualizações por RSS</a>, num leitor de notícias, sem conta nem email.</p>
         </section>
 
-        <nav className="atalhos" aria-label="Outras formas de consultar">
-          <Link href="/comparar" className="atalho">
-            <IconeTema tema="comparar" tamanho={36} />
-            <span className="atalho-titulo">Comparar indicadores</span>
-            <span>Dois indicadores lado a lado, com o mesmo eixo do tempo.</span>
-          </Link>
-          <Link href="/fontes" className="atalho">
-            <IconeTema tema="fontes" tamanho={36} />
-            <span className="atalho-titulo">Fontes e metodologia</span>
-            <span>De onde vem cada número e como é verificado.</span>
-          </Link>
+        <nav className="inicio-outras" aria-label="Outras formas de consultar">
+          <Sumario
+            classe="sumario-uma"
+            itens={[
+              { href: "/comparar", nome: "Comparar indicadores", resumo: "Dois indicadores lado a lado, com o mesmo eixo do tempo.", icone: "comparar" },
+              { href: "/fontes", nome: "Fontes e metodologia", resumo: "De onde vem cada número e como é verificado.", icone: "fontes" },
+            ]}
+          />
         </nav>
       </div>
     </Pagina>

@@ -13,6 +13,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Menos ar de modelo: sumários e parede de azulejos (13 dez.)
+
+- Revisão das páginas principais à procura de padrões genéricos. Mudou: os índices de /simuladores e /eleicoes e o
+  "Explorar o Lusómetro" da página inicial deixaram de ser grelhas de cartões iguais e passaram a um sumário, como
+  o de um anuário estatístico (`components/Sumario.tsx`): o nome, uma linha de pontos até a um número da página
+  quando há (19 eleições, 308 concelhos, 14 simuladores) e o resumo, em duas colunas, por ordem alfabética. O
+  "Explorar" ganhou Portugal no mundo; "Comparar indicadores" e "Fontes e metodologia", no fim da página inicial,
+  seguem o mesmo desenho. Os estilos dos cartões escuros (`.atalho`) e dos cartões dos índices saíram.
+- O painel de indicadores da página inicial é agora uma parede de azulejos: ladrilhos encostados, com uma junta fina e
+  o vidrado por dentro; ao passar o rato, o ladrilho fica contornado em vez de saltar com sombra.
+
 ## Logótipos dos partidos em toda a política (13 dez.)
 
 - `components/parlamento/SimboloGrupo.tsx`: o símbolo de um grupo parlamentar e o chip com o símbolo, sem estado
