@@ -417,6 +417,32 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M8.2 19.6h9.6a3.4 3.4 0 0 0 .4-6.8 4.6 4.6 0 0 0-8.7-.8 3.8 3.8 0 0 0-1.3 7.6z" />
     </>
   ),
+  // Quanto sobe a minha renda: uma casa com uma seta a subir
+  renda: (
+    <>
+      <path d="M3.5 11.2 12 4.4l8.5 6.8" />
+      <path d="M5.8 9.6v10h12.4v-10" />
+      <path d="M9.4 16.6l2.6-2.8 2.6 2.8M12 13.8v5.8" />
+    </>
+  ),
+  // A minha inflação: um cesto de compras com uma seta a subir
+  cabaz: (
+    <>
+      <path d="M3.4 10.4h17.2l-1.8 9a1.6 1.6 0 0 1-1.6 1.3H6.8a1.6 1.6 0 0 1-1.6-1.3z" />
+      <path d="M7.6 10.4 10 5.6M16.4 10.4 14 5.6" />
+      <path d="M9 17.2l2.4-2.4 1.8 1.6 2.6-2.8M14.2 13.6h1.6v1.6" />
+    </>
+  ),
+  // Albufeiras: a barragem em corte, com a água a montante
+  albufeira: (
+    <>
+      <path d="M2.8 20.2h18.4" />
+      <path d="M14.2 4.6h2.6l3.4 15.6h-6z" />
+      <path d="M3 9.6c1.2 0 1.6-.8 2.7-.8s1.6.8 2.7.8 1.6-.8 2.7-.8 1.6.8 2.7.8" />
+      <path d="M3 13.4c1.2 0 1.6-.8 2.7-.8s1.6.8 2.7.8 1.6-.8 2.7-.8 1.6.8 2.7.8" />
+      <path d="M3 17.1c1.2 0 1.6-.8 2.7-.8s1.6.8 2.7.8 1.6-.8 2.7-.8 1.6.8 2.7.8" />
+    </>
+  ),
   // Chuva: nuvem com gotas
   chuva: (
     <>

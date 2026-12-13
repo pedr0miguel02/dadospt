@@ -77,6 +77,7 @@ export function menuEleicoes(): ItemMenu[] {
 
 /** Os simuladores do menu, por ordem alfabética. */
 export const MENU_SIMULADORES: ItemMenu[] = [
+  { href: "/simuladores/a-minha-inflacao", nome: "A minha inflação", icone: "cabaz", resumo: "A subida dos preços do que compra, classe a classe." },
   { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
   { href: "/simuladores/credito-automovel", nome: "Crédito automóvel", icone: "credito-auto", resumo: "A prestação, a TAEG e o imposto do selo do crédito para o carro." },
   { href: "/simuladores/dias-para-o-estado", nome: "Dias para o Estado", icone: "dia-fiscal", resumo: "Até que dia do ano o salário paga impostos." },
@@ -90,6 +91,7 @@ export const MENU_SIMULADORES: ItemMenu[] = [
   { href: "/simuladores/onde-fico", nome: "Onde fico eu?", icone: "decis", resumo: "O lugar do seu agregado na distribuição do rendimento." },
   { href: "/simuladores/inflacao", nome: "Poder de compra", icone: "inflacao", resumo: "Quanto vale hoje o dinheiro de outros anos." },
   { href: "/simuladores/custo-do-carro", nome: "Quanto custa ter carro", icone: "custo-carro", resumo: "Combustível, IUC, crédito e o resto, por ano e por quilómetro." },
+  { href: "/simuladores/renda", nome: "Quanto sobe a minha renda", icone: "renda", resumo: "A nova renda com o coeficiente de atualização do ano." },
   { href: "/simuladores/salario-liquido", nome: "Salário líquido", icone: "salario", resumo: "O líquido, os descontos e o custo para a empresa." },
 ];
 
@@ -105,6 +107,7 @@ export function Cabecalho({ temas }: { temas: ItemMenuTema[] }) {
         <nav aria-label="Principal" className="nav-principal">
           <MenuTemas temas={temas} />
           <LigacaoNav href="/europa">Europa</LigacaoNav>
+          <LigacaoNav href="/mundo">Mundo</LigacaoNav>
           <LigacaoNav href="/concelhos">Concelhos</LigacaoNav>
           <LigacaoNav href="/distritos">Distritos</LigacaoNav>
           <LigacaoNav href="/regioes">Regiões</LigacaoNav>
@@ -136,6 +139,7 @@ const FONTES = [
   { nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" },
   { nome: "Portal da Transparência do SNS", url: "https://transparencia.sns.gov.pt" },
   { nome: "Instituto Português do Mar e da Atmosfera", url: "https://www.ipma.pt" },
+  { nome: "Agência Portuguesa do Ambiente", url: "https://snirh.apambiente.pt" },
   { nome: "Recuperar Portugal", url: "https://recuperarportugal.gov.pt" },
   { nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt" },
   { nome: "Direção-Geral das Autarquias Locais", url: "https://portalautarquico.dgal.gov.pt" },
@@ -204,6 +208,8 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/financas-das-camaras">Finanças das câmaras</Link></li>
             <li><Link href="/fundos-europeus">Fundos europeus</Link></li>
             <li><Link href="/meteorologia">Meteorologia</Link></li>
+            <li><Link href="/albufeiras">Albufeiras</Link></li>
+            <li><Link href="/incendios">Incêndios rurais</Link></li>
             <li><Link href="/simuladores/salario-liquido">Simuladores</Link></li>
             <li><Link href="/fontes">Fontes e metodologia</Link></li>
             <li><Link href="/glossario">Glossário</Link></li>

@@ -413,8 +413,8 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .mud-saldos { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0 0 18px; padding: 0; }
 .mud-saldos li { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; }
 .mud-saldos b { font-variant-numeric: tabular-nums; }
-.mud-saldos b[data-sinal="mais"] { color: var(--voto-favor, #17924f); }
-.mud-saldos b[data-sinal="menos"] { color: var(--voto-contra, #d23a3a); }
+.mud-saldos b[data-sinal="mais"] { color: var(--melhoria); }
+.mud-saldos b[data-sinal="menos"] { color: var(--agravamento); }
 .mud-lista { display: grid; gap: 0; list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--linha); }
 .mud-lista li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 24px; padding: 11px 0; border-bottom: 1px solid var(--linha); align-items: start; }
 .mud-par { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 650; }

@@ -14,7 +14,7 @@
   --superficie-2: #e2e6e4;
   --tinta: #18202b;
   --tinta-2: #4a5462;
-  --tinta-3: #5d6774;
+  --tinta-3: #56606c;
   --linha: #d3d9d6;
   --grelha: #e1e5e3;
   --azulejo: #2443b5;
@@ -39,6 +39,7 @@
   --s-castanho: #8c5a2b;
   --s-oliva: #3b4a14;
   --mapa-1: #d9e3f8; --mapa-2: #a6bcee; --mapa-3: #6d8edd; --mapa-4: #3a5cc2; --mapa-5: #1c3381;
+  --mapa-texto-4: #3a5cc2; --mapa-texto-5: #1c3381;
   --s-regiao: #a1a9b3;
   --destaque: #18202b;
 
@@ -89,6 +90,7 @@
     --s-castanho: #a68a6d;
     --s-oliva: #a3b06a;
     --mapa-1: #d9e3f8; --mapa-2: #a6bcee; --mapa-3: #6d8edd; --mapa-4: #3a5cc2; --mapa-5: #1c3381;
+    --mapa-texto-4: #8da2ff; --mapa-texto-5: #c3cfff;
     --s-regiao: #5c6774;
     --destaque: #e8ecef;
     --melhoria: #47c28a;
@@ -129,6 +131,7 @@
   --s-castanho: #a68a6d;
   --s-oliva: #a3b06a;
   --mapa-1: #d9e3f8; --mapa-2: #a6bcee; --mapa-3: #6d8edd; --mapa-4: #3a5cc2; --mapa-5: #1c3381;
+  --mapa-texto-4: #8da2ff; --mapa-texto-5: #c3cfff;
   --s-regiao: #5c6774;
   --destaque: #e8ecef;
   --melhoria: #47c28a;
@@ -190,8 +193,8 @@ button, input, select { font: inherit; color: inherit; }
   transition: transform 0.25s var(--mola), background-color 0.2s var(--curva), border-color 0.2s var(--curva), color 0.2s var(--curva);
 }
 .botao-principal { background: var(--tinta); color: var(--pedra); border: 1px solid var(--tinta); }
-.botao-principal:hover { background: var(--azulejo); border-color: var(--azulejo); color: #fff; }
-.botao-secundario { border: 1px solid var(--tinta-3); color: var(--tinta); }
+.botao-principal:hover { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); }
+.botao-secundario { border: 1px solid var(--tinta-3); background: transparent; color: var(--tinta); font: inherit; font-weight: 650; cursor: pointer; }
 .botao-secundario:hover { border-color: var(--tinta); }
 .botao-principal:active, .botao-secundario:active { transform: scale(0.96); }
 .ligacao-botao { border: 0; background: none; padding: 0; color: var(--azulejo); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; }
@@ -216,12 +219,12 @@ button, input, select { font: inherit; color: inherit; }
   gap: 8px 20px;
   flex-wrap: wrap;
 }
-/* Com o menu numa só linha a partir de 1240 px (abaixo disso, o menu passa para uma segunda linha) */
+/* Com o menu numa só linha a partir de 1320 px (abaixo disso, o menu passa para uma segunda linha) */
 @media (min-width: 1000px) { .cabecalho-linha { padding-left: 40px; padding-right: 40px; } }
-@media (min-width: 1240px) { .cabecalho-linha { padding: 0 40px; min-height: var(--cabecalho); flex-wrap: nowrap; gap: 28px; } }
+@media (min-width: 1320px) { .cabecalho-linha { padding: 0 40px; min-height: var(--cabecalho); flex-wrap: nowrap; gap: 28px; } }
 /* Numa só linha, o logótipo, o menu e os botões não cabem nos 1240 px do conteúdo: a barra é mais larga
    (até 1520 px) e fica centrada no ecrã, com a mesma margem dos dois lados */
-@media (min-width: 1240px) { .cabecalho-linha { max-width: 1520px; } }
+@media (min-width: 1320px) { .cabecalho-linha { max-width: 1520px; } }
 .logo-ligacao { color: var(--tinta); text-decoration: none; border-radius: 8px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; }
 /* Símbolo: o contorno de Portugal com as ilhas (components/Marca.tsx). A fronteira terrestre
@@ -288,8 +291,8 @@ button, input, select { font: inherit; color: inherit; }
   overflow-x: auto; scrollbar-width: none;
 }
 .nav-principal::-webkit-scrollbar { display: none; }
-/* Abaixo de 1240 px o menu desliza para o lado: um esbatido à direita mostra que há mais entradas. */
-@media (max-width: 1239px) {
+/* Abaixo de 1320 px o menu desliza para o lado: um esbatido à direita mostra que há mais entradas. */
+@media (max-width: 1319px) {
   .nav-principal::after {
     content: ""; flex: none; align-self: stretch; width: 44px; position: sticky; right: -12px; margin-right: -12px;
     background: linear-gradient(to right, transparent, color-mix(in srgb, var(--pedra) 96%, transparent) 70%);
@@ -297,11 +300,11 @@ button, input, select { font: inherit; color: inherit; }
   }
 }
 @media (min-width: 1000px) { .nav-principal { width: calc(100% + 80px); margin: 6px -40px 0; padding: 0 36px 6px; } }
-@media (min-width: 1240px) { .nav-principal { order: 0; width: auto; margin: 0; padding: 0; overflow: visible; } }
+@media (min-width: 1320px) { .nav-principal { order: 0; width: auto; margin: 0; padding: 0; overflow: visible; } }
 /* Numa só linha, o nome e o subtítulo do logótipo cabem inteiros: o menu aperta um pouco. */
-@media (min-width: 1240px) { .cabecalho-linha { gap: 18px; } .nav-principal { gap: 2px; } .nav-principal > a, .menu-temas > button { padding-left: 8px; padding-right: 8px; } .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 8px; right: 8px; } }
-/* Entre 1240 e 1339 px, mais apertado, para nada passar da margem do ecrã */
-@media (min-width: 1240px) and (max-width: 1339px) {
+@media (min-width: 1320px) { .cabecalho-linha { gap: 18px; } .nav-principal { gap: 2px; } .nav-principal > a, .menu-temas > button { padding-left: 8px; padding-right: 8px; } .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 8px; right: 8px; } }
+/* Entre 1320 e 1419 px, mais apertado, para nada passar da margem do ecrã */
+@media (min-width: 1320px) and (max-width: 1419px) {
   .cabecalho-linha { padding: 0 24px; gap: 12px; }
   .nav-principal > a, .menu-temas > button { padding-left: 6px; padding-right: 6px; }
   .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 6px; right: 6px; }
@@ -444,7 +447,7 @@ button, input, select { font: inherit; color: inherit; }
 .botao-cafe svg { flex: none; overflow: visible; }
 .botao-cafe-texto { display: none; }
 .cabecalho .botao-cafe { padding: 6px 8px; }
-@media (min-width: 560px) and (max-width: 1239px), (min-width: 1500px) {
+@media (min-width: 560px) and (max-width: 1319px), (min-width: 1500px) {
   .cabecalho .botao-cafe { padding: 6px 13px 6px 10px; }
   .botao-cafe-texto { display: inline; }
 }
@@ -469,14 +472,14 @@ button, input, select { font: inherit; color: inherit; }
 .botao-procurar { padding: 7px 9px; }
 @media (min-width: 560px) { .botao-procurar span, .botao-procurar kbd { display: inline; } .botao-procurar { padding: 6px 8px 6px 12px; } }
 /* Com o menu numa só linha, o botão de procurar fica só com a lupa (o menu ocupa o resto). */
-@media (min-width: 1240px) {
+@media (min-width: 1320px) {
   .botao-procurar span, .botao-procurar kbd { display: none; }
   .botao-procurar { padding: 7px 9px; }
   .nav-principal > a, .menu-temas > button { padding-left: 7px; padding-right: 7px; }
   .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 7px; right: 7px; }
 }
-/* Entre 1240 e 1360 px, com dez entradas, o menu aperta mais um pouco para caber numa linha. */
-@media (min-width: 1240px) and (max-width: 1359px) {
+/* Entre 1320 e 1420 px, com dez entradas, o menu aperta mais um pouco para caber numa linha. */
+@media (min-width: 1320px) and (max-width: 1419px) {
   .nav-principal { font-size: 0.9rem; }
   .nav-principal > a, .menu-temas > button { padding-left: 5px; padding-right: 5px; }
   .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 5px; right: 5px; }
@@ -1135,7 +1138,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 }
 /* Em ecrãs estreitos o cabeçalho tem duas linhas (113 px): o índice fica logo por baixo. */
 /* Abaixo de 1240 px o cabeçalho tem duas linhas (logótipo e menu) */
-@media (max-width: 1239px) { :root { --cabecalho: 112px; } .nav-local { top: var(--cabecalho-real, 112px); } html { scroll-padding-top: 176px; } }
+@media (max-width: 1319px) { :root { --cabecalho: 112px; } .nav-local { top: var(--cabecalho-real, 112px); } html { scroll-padding-top: 176px; } }
 @media (min-width: 720px) { .nav-local { margin: 0 -40px; padding: 0 40px; } }
 .nav-local { display: flex; align-items: center; }
 .nav-local ul { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }

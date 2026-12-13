@@ -268,7 +268,7 @@ function Escaloes({ d, categoria }: { d: DadosIUC; categoria: "A" | "B" | "E" })
           mais forte onde o imposto é mais alto.
         </Info>
       </h2>
-      <div className="sim-tabela-caixa">
+      <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
         <table className="sim-tabela iuc-grelha">
           <caption className="sr-only">{legenda}</caption>
           <thead>

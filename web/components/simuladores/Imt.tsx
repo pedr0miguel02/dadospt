@@ -207,7 +207,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
 
       <details className="sim-secao sim-metodo">
         <summary><h2 id="sim-escaloes">Os escalões de {ano}</h2><SetaMetodo /></summary>
-        <div className="sim-tabela-caixa">
+        <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
           <table className="sim-tabela">
             <caption>Habitação própria e permanente, {regiao === "regioes" ? "Açores e Madeira" : "continente"}.</caption>
             <thead><tr><th scope="col">Valor</th><th scope="col">Taxa</th></tr></thead>

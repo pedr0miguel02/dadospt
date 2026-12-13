@@ -52,12 +52,12 @@
 .fu-blocos { margin: 4px 0 0; }
 .fu-blocos-area { position: relative; border-radius: 14px; overflow: hidden; background: var(--pedra); }
 .fu-blocos-alto { display: none; }
-.fu-bloco { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--pedra); overflow: hidden; color: var(--tinta); transition: filter 0.15s ease; }
+.fu-bloco { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--pedra); overflow: hidden; color: #18202b; transition: filter 0.15s ease; }
 .fu-bloco:hover { filter: brightness(1.08) saturate(1.05); }
 .fu-bloco.escuro { color: #fff; }
 .fu-bloco-nome { font-size: 0.86rem; font-weight: 650; line-height: 1.2; }
 .fu-bloco-valor { font-size: 1.35rem; font-weight: 760; font-stretch: 75%; line-height: 1.05; margin-top: auto; font-variant-numeric: tabular-nums; }
-.fu-bloco-pago { font-size: 0.76rem; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.fu-bloco-pago { font-size: 0.76rem; font-variant-numeric: tabular-nums; }
 .fu-bloco.grande .fu-bloco-nome { font-size: 0.98rem; }
 .fu-bloco.grande .fu-bloco-valor { font-size: 1.9rem; }
 .fu-bloco.medio { padding: 7px 9px; }

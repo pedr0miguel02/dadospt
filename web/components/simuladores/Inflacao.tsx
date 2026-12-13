@@ -240,7 +240,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
           </div>
           <details className="por-distrito-valores">
             <summary>A conta ano a ano</summary>
-            <div className="sim-tabela-caixa">
+            <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
               <table className="sim-tabela">
                 <thead>
                   <tr>
@@ -287,7 +287,7 @@ function TabelaIpc({ anos, de, para }: { anos: AnoIpc[]; de: number; para: numbe
   const pos = (v: number) => ((v - min) / (max - min)) * 100;
   const zero = pos(0);
   return (
-    <div className="sim-tabela-caixa">
+    <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
       <table className="sim-tabela">
         <caption>As linhas destacadas são os anos que entram na conta do simulador ({de + 1} a {para}).</caption>
         <thead>

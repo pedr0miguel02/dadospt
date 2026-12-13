@@ -135,7 +135,9 @@
 .hj-dia-eventos li[data-tipo="lua"] { --cor: #8590a6; }
 .hj-dia-eventos li[data-tipo="parlamento"] { --cor: var(--azulejo); }
 .hj-dia-eventos li[data-tipo="hora"] { --cor: var(--tinta); }
-.hj-dia-eventos li[data-passado] { opacity: 0.45; }
+.hj-dia-eventos li[data-passado] { --cor: color-mix(in srgb, var(--tinta-3) 70%, transparent); }
+.hj-dia-eventos li[data-passado] time { color: var(--tinta-2); font-weight: 650; }
+.hj-dia-eventos li[data-passado] span { color: var(--tinta-3); }
 @media (max-width: 719px) {
   .hj-dia { height: auto; margin-bottom: 32px; padding-top: 24px; }
   .hj-dia-agora { display: none; }

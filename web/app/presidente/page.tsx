@@ -63,7 +63,7 @@ function TempoDeDecisao({ pontos }: { pontos: { numero: number; dias: number; pr
   let y0 = 0;
   return (
     <figure className="pr-tempo">
-      <div className="pr-tempo-rolar">
+      <div className="pr-tempo-rolar" tabIndex={0} role="region" aria-label="Cronologia (desliza na horizontal)">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Dias entre o envio do decreto ao Presidente e a decisão. ${linhas.map((l) => `${l.nome}: metade das decisões em ${n(l.med)} dias ou menos`).join(". ")}.`}>
         <line x1={x(PRAZO_PROMULGACAO)} x2={x(PRAZO_PROMULGACAO)} y1={0} y2={H - 26} className="pr-prazo" />
         <text x={x(PRAZO_PROMULGACAO) + 6} y={12} className="pr-prazo-texto">prazo da Constituição: {PRAZO_PROMULGACAO} dias</text>

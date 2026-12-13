@@ -23,8 +23,8 @@ export function LinhaDestaque({ pontos, freq }: { pontos: Ponto[]; freq: Frequen
   const hi = Math.max(...vs);
   const x = scaleLinear().domain([xs[0], xs[xs.length - 1]]).range([4, L - 6]);
   const y = scaleLinear().domain(lo === hi ? [lo - 1, hi + 1] : [lo - (hi - lo) * 0.06, hi + (hi - lo) * 0.06]).range([A - 3, 4]);
-  const d = line<Ponto>().curve(curveMonotoneX).x((p) => x(meio(p[0], freq))).y((p) => y(p[1] as number))(pts) ?? "";
-  const fundo = area<Ponto>().curve(curveMonotoneX).x((p) => x(meio(p[0], freq))).y0(A).y1((p) => y(p[1] as number))(pts) ?? "";
+  const d = line<Ponto>().digits(1).curve(curveMonotoneX).x((p) => x(meio(p[0], freq))).y((p) => y(p[1] as number))(pts) ?? "";
+  const fundo = area<Ponto>().digits(1).curve(curveMonotoneX).x((p) => x(meio(p[0], freq))).y0(A).y1((p) => y(p[1] as number))(pts) ?? "";
   const ult = pts[pts.length - 1];
   return (
     <figure className="destaque-linha" aria-label={`Evolução de ${periodoLongo(pts[0][0], freq)} a ${periodoLongo(ult[0], freq)}`}>

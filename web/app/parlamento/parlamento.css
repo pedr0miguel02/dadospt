@@ -225,11 +225,13 @@ div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
 .mz-topo .gp-simbolo, .mz-lado .gp-simbolo { height: 14px; max-width: 26px; }
 .mz-c {
   display: grid; place-items: center; aspect-ratio: 1; border-radius: 4px; font-size: 0.74rem; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums;
-  color: var(--tinta); background: color-mix(in srgb, var(--azulejo) var(--p, 0%), var(--superficie-2));
+  /* A escala vai só até um azul médio, para o número ter sempre contraste com a mesma tinta. */
+  --mz-acento: #7088ea; --mz-base: #e2e6e4; color: #18202b;
+  background: color-mix(in srgb, var(--mz-acento) var(--p, 0%), var(--mz-base));
 }
-.mz-c[data-forte] { color: #fff; }
-:root[data-theme="dark"] .mz-c[data-forte] { color: #10151b; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mz-c[data-forte] { color: #10151b; } }
+:root[data-theme="dark"] .mz-c { --mz-acento: #3650b0; --mz-base: #232c37; color: #e8ecef; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mz-c { --mz-acento: #3650b0; --mz-base: #232c37; color: #e8ecef; } }
+.mz-c[data-forte] { font-weight: 800; }
 .mz-diag { background: var(--c, var(--tinta-3)); opacity: 0.85; border-radius: 50%; transform: scale(0.35); }
 .mz-diag[data-simbolo] { display: grid; place-items: center; background: none; opacity: 1; transform: none; }
 .mz-diag[data-simbolo] .gp-simbolo { height: 20px; max-width: 70%; }

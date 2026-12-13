@@ -57,7 +57,7 @@ export function MapaDistrito({ codigo, nome, distrito, nomeDistrito, doDistrito 
   return (
     <figure className="mapa-distrito">
       <div className="mapa-distrito-quadro">
-        <svg viewBox={[x0, y0, w, h].map(r2).join(" ")} role="img" aria-label={`${nome} no mapa ${nomeDistrito.startsWith("Região") ? "da" : "do distrito de"} ${nomeDistrito}`}>
+        <svg viewBox={[x0, y0, w, h].map(r2).join(" ")} role="group" aria-label={`${nome} no mapa ${nomeDistrito.startsWith("Região") ? "da" : "do distrito de"} ${nomeDistrito}`}>
           {fora.map((g) => <path key={g.codigo} className="md-fora" d={compactar(g.d)} fillRule="evenodd" />)}
           {dentro.map((g) => g.codigo === codigo ? null : (
             <a key={g.codigo} href={`/concelhos/${slugs.get(g.codigo)}`} className="md-ligacao" aria-label={g.nome}>

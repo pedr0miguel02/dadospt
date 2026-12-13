@@ -467,7 +467,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
   // --- Caminhos ----------------------------------------------------------------
   const gerador = useMemo(
     () => (freqL: Frequencia) =>
-      line<Ponto>()
+      line<Ponto>().digits(1)
         .defined((d) => d[1] !== null)
         .curve(curveMonotoneX)
         .x((d) => x(meio(d[0], freqL)))
@@ -920,7 +920,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
               {tipo === "area" && linhas.map((l) => {
                 // Uma área por linha, do zero ao valor; com várias, mais transparentes para se verem todas.
                 const vis = l.pontos.filter((pt) => pt[1] !== null);
-                const d = area<Ponto>().defined((q) => q[1] !== null).curve(curveMonotoneX)
+                const d = area<Ponto>().digits(1).defined((q) => q[1] !== null).curve(curveMonotoneX)
                   .x((q) => x(meio(q[0], l.freq))).y0(y(0)).y1((q) => y(q[1] as number))(vis) ?? "";
                 const apagada = destaque !== null && destaque !== l.id && !l.principal;
                 return <path key={`${chaveDados}-area-${l.id}`} d={d} className={`serie-area aparecer${apagada ? " apagada" : ""}`} fill={l.estilo.cor} fillOpacity={linhaUnica ? 0.16 : 0.1} />;
@@ -1106,7 +1106,7 @@ function VisaoGeral({ serie, completo, alcance, onMudar }: {
   const x = scaleUtc().domain(completo).range([m, largura - m]);
   const vals = serie.pontos.filter((p) => p[1] !== null).map((p) => p[1] as number);
   const y = scaleLinear().domain([Math.min(...vals), Math.max(...vals)]).range([h - 6, 6]);
-  const d = line<Ponto>().defined((q) => q[1] !== null).curve(curveMonotoneX).x((q) => x(meio(q[0], serie.freq))).y((q) => y(q[1] as number))(serie.pontos) ?? "";
+  const d = line<Ponto>().digits(1).defined((q) => q[1] !== null).curve(curveMonotoneX).x((q) => x(meio(q[0], serie.freq))).y((q) => y(q[1] as number))(serie.pontos) ?? "";
   const minimo = Math.max(ANO * (serie.freq === "anual" ? 3 : 1), (completo[1] - completo[0]) / 60);
   const arr = useRef<{ modo: "mover" | "esq" | "dir" | "novo"; t0: number; a0: [number, number] } | null>(null);
 

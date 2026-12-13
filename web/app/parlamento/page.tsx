@@ -403,7 +403,7 @@ export default function Parlamento() {
             </Info>
           </h2>
           <p className="parlamento-nota mz-nota">Em cada linha, a percentagem de vezes que esse grupo votou a favor das propostas do grupo de cada coluna.</p>
-          <div className="mz-caixa">
+          <div className="mz-caixa" tabIndex={0} role="region" aria-label="Matriz (desliza na horizontal)">
             <div className="mz" style={{ "--k": autoresMz.length } as React.CSSProperties} role="table" aria-label="Percentagem de votos a favor de cada grupo nas propostas de cada autor">
               <div className="mz-linha" role="row">
                 <span className="mz-canto" role="columnheader">

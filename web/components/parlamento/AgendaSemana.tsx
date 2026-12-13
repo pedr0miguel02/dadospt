@@ -112,7 +112,6 @@ export function AgendaSemana({ eventos, base }: { eventos: EventoAR[]; base: str
             role="tab"
             aria-selected={s === semana}
             className="chip"
-            aria-pressed={s === semana}
             onClick={() => setEscolhida(s)}
           >
             {nomeSemana(s)} <span className="ag-conta">{es.length}</span>

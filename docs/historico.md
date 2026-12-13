@@ -13,6 +13,36 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Albufeiras, incêndios, dois simuladores e revisão de qualidade (13 dez.)
+
+- `/albufeiras`: a água nas barragens do continente, do boletim semanal da APA (dados do SNIRH), recolhido por
+  `pipeline/pipeline/albufeiras.py` (em `extras`, para `data/meteorologia/albufeiras.json`). Lê a primeira página de cada PDF com o pdfminer.six (posição de
+  cada palavra): volume, capacidade, percentagem, variação da semana, albufeiras por escalão e, das 15 bacias, a
+  percentagem e a média do mês desde 1990/91. Guarda todos os boletins desde outubro de 2025 (58 lidos de uma vez);
+  cada recolha só lê os novos e experimenta o endereço habitual das segundas-feiras que a página da APA não liga.
+  Um boletim cuja data do título não bate com a do ficheiro fica de fora (o de 23/2/2026 era o de 29/6). A página:
+  a albufeira em corte com a água à altura do total e o número a flutuar à tona, a linha de há um ano, os 15 tubos de
+  nível de norte a sul com a média do mês, o ano hidrológico (atual sobre o anterior, total ou bacia) e um quadrado
+  por albufeira. Licença: Lei n.º 26/2016, com indicação da fonte (registado em /fontes).
+- `/incendios`: a área ardida e o número de incêndios rurais desde 2001 (os dados do INE/ICNF que o site já tinha),
+  os anos do fogo em barras com os incêndios por baixo, a grelha distrito × ano de norte a sul e onde ardeu no
+  último ano.
+- Simulador "A minha inflação" (`/simuladores/a-minha-inflacao`): a inflação do cabaz de cada pessoa com a taxa
+  homóloga de cada uma das 13 classes do IHPC e os pesos do Eurostat (`pipeline/pipeline/inflacao_classes.py`,
+  COICOP 2018; só meses com as 13 classes, sem a estimativa rápida). O resultado é um talão de compras.
+- Simulador "Quanto sobe a minha renda" (`/simuladores/renda`): a renda com o coeficiente legal do ano e os
+  coeficientes por aplicar dos três anos anteriores. Os coeficientes estão em `data/imi/coeficientes-rendas.json`, com o
+  diploma de cada ano; `pipeline/pipeline/coeficiente_rendas.py` vigia a 2.ª série do Diário da República e junta o
+  novo aviso do INE quando sai (avisa se não conseguir ler o valor).
+- "Mundo" na barra de cima, a seguir a Europa. O menu numa só linha passou a começar nos 1320 px (antes 1240), para
+  não passar da margem.
+- Revisão de qualidade (axe-core em 73 páginas, telemóvel escuro e computador claro): o que estava esbatido com
+  transparência (feriados passados, a linha do dia de Hoje, mudanças da hora) passou a cores com contraste; botões
+  claros sobre o azul do modo escuro; matrizes do Parlamento e do Orçamento com uma escala que tem sempre contraste;
+  tabelas com deslocamento horizontal focáveis pelo teclado; listas de definições e papéis ARIA corrigidos; o
+  contador animado dos infográficos com texto para leitores de ecrã. As linhas dos gráficos e das miniaturas passaram
+  a uma casa decimal, o que encolhe as páginas mais pesadas.
+
 ## Hoje redesenhada e bandeiras em todo o site (13 dez.)
 
 - `/hoje` deixou de ser uma grelha de cartões. Por baixo do céu, a linha do dia: o que acontece hoje à hora a que

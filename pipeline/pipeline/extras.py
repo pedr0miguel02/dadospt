@@ -18,6 +18,9 @@ RECOLHAS = {
     "saude_hospitais": "Hospitais do SNS (Portal da Transparência)",
     "diario_republica": "Diário da República, 1.ª série",
     "taxas_legais": "Taxas do IMT e do imposto do selo (Portal das Finanças)",
+    "albufeiras": "Armazenamento nas albufeiras (APA, boletim semanal)",
+    "inflacao_classes": "Inflação por classe de despesa (Eurostat)",
+    "coeficiente_rendas": "Coeficiente de atualização das rendas (Diário da República, 2.ª série)",
 }
 
 

@@ -85,7 +85,7 @@ export function Semanas({ inicio, fim, tipo, nome }: {
               const t = tipo(d);
               return (
                 <span key={d} className={`cal-celula ${dentro ? `cal-t-${t}` : "cal-fora"}`} title={dentro ? descricao(d, t, nome?.(d)) : undefined}>
-                  <span className="cal-celula-num">{Number(d.slice(8))}</span>
+                  {dentro && <span className="cal-celula-num">{Number(d.slice(8))}</span>}
                   {dentro && d.endsWith("-01") && d !== inicio && <span className="cal-celula-mes">{MESES_CURTOS[Number(d.slice(5, 7)) - 1].replace(".", "")}</span>}
                 </span>
               );

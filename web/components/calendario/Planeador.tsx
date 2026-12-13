@@ -356,7 +356,7 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
             Pontes neste período
             <Info sobre="uma ponte">Cada ponte gasta um dia de férias e junta-o a um feriado e ao fim de semana. Para repartir as férias, escolha mais do que um período lá em cima.</Info>
           </h2>
-          <ul className="cal-cartoes">
+          <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-pontes-p">
             {asPontes.map((f) => <CartaoPonte key={f.ferias[0]} f={f} descanso={descanso} passado={hoje !== null && f.ferias[0] < hoje} />)}
           </ul>
         </section>

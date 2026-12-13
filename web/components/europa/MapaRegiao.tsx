@@ -22,7 +22,7 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
   return (
     <figure className="pp-regiao">
       <Quadro codigo={pais.codigo} nome={pais.nome} satelite={temSatelite(pais.codigo)}>
-        <svg viewBox={`0 0 ${MAPA_LARGURA} ${MAPA_ALTURA}`} role="img" aria-label={`Mapa ${pais.de} e dos países vizinhos`}>
+        <svg viewBox={`0 0 ${MAPA_LARGURA} ${MAPA_ALTURA}`} role="group" aria-label={`Mapa ${pais.de} e dos países vizinhos`}>
           <defs>
             <linearGradient id="pp-relevo" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="var(--pp-terra-1)" />

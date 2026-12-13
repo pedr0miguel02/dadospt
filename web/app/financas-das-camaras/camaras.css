@@ -31,8 +31,8 @@
 .cm-marca { justify-self: end; margin-top: 2px; padding: 1px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 650; color: var(--pedra); background: var(--tinta); }
 .cm-lista-pmp { text-align: right; font-weight: 700; }
 .cm-lista-pmp small { font-weight: 400; color: var(--tinta-3); font-size: 0.74rem; }
-.cm-lista-pmp.acima-60 { color: var(--mapa-4); }
-.cm-lista-pmp.acima-90 { color: var(--mapa-5); }
+.cm-lista-pmp.acima-60 { color: var(--mapa-texto-4); }
+.cm-lista-pmp.acima-90 { color: var(--mapa-texto-5); font-weight: 800; }
 
 @media (max-width: 760px) {
   .cm-recente li { grid-template-columns: minmax(0, 1fr) 80px 70px; }

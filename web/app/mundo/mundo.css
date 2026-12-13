@@ -180,14 +180,14 @@
 .mn-escada { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .mn-escada button { width: 100%; display: grid; grid-template-columns: 2.2em minmax(8.5em, 13.5em) minmax(40px, 1fr) 6.4em; gap: 10px; align-items: center; padding: 5px 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer; }
 .mn-escada button:hover { background: color-mix(in srgb, var(--azulejo) 7%, transparent); }
-.mn-escada li[data-pt] button { background: var(--azulejo); color: #fff; font-weight: 750; }
+.mn-escada li[data-pt] button { background: var(--azulejo); color: var(--superficie); font-weight: 750; }
 .mn-escada li[data-sel] button { background: var(--tinta); color: var(--pedra); }
-.mn-escada-n { font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.mn-escada-n { font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }
 .mn-escada-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .mn-escada-nome > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mn-escada-nome .bandeira { flex: none; }
 .mn-escada li { will-change: transform; }
-.mn-escada-nome small { opacity: 0.7; font-weight: 400; }
+.mn-escada-nome small { font-weight: 400; }
 .mn-escada-pista { height: 8px; border-radius: 999px; background: var(--grelha); overflow: hidden; }
 .mn-escada li[data-pt] .mn-escada-pista, .mn-escada li[data-sel] .mn-escada-pista { background: rgba(255, 255, 255, 0.22); }
 .mn-escada-pista span { display: block; height: 100%; border-radius: 999px; background: var(--mn-c3); transition: width 0.5s var(--curva); }

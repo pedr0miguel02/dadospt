@@ -130,7 +130,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
             </Info>
           </h2>
           <p className="parlamento-nota mz-nota">Em cada linha, a percentagem de vezes que esse partido votou a favor das propostas do partido de cada coluna.</p>
-          <div className="mz-caixa">
+          <div className="mz-caixa" tabIndex={0} role="region" aria-label="Matriz (desliza na horizontal)">
             <div className="mz" style={{ "--k": comPropostas.length } as React.CSSProperties} role="table" aria-label="Percentagem de votos a favor de cada partido nas propostas de cada autor">
               <div className="mz-linha" role="row">
                 <span className="mz-canto" role="columnheader"><span>Propostas de</span><span>Votos de</span></span>

@@ -30,11 +30,13 @@ import { URL_SITE, X_URL } from "@/lib/site";
 const ANO = anosComPagina().at(-1);
 const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; dado?: string }[] = [
   ...(ANO ? [{ href: `/ano/${ANO}`, icone: "ano", titulo: `${ANO} em números`, texto: "Os principais números do ano, os máximos de sempre e o lugar de Portugal na UE." }] : []),
+  { href: "/albufeiras", icone: "albufeira", titulo: "Albufeiras", texto: "A água guardada nas barragens, bacia a bacia, semana a semana." },
   { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
   { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada concelho, com o mapa e a posição no país.", dado: "308 concelhos" },
   { href: "/concelhos/encontrar", icone: "encontrar", titulo: "Encontrar concelhos", texto: "Os concelhos que estão entre os melhores em tudo o que escolher." },
   { href: "/fundos-europeus", icone: "financas-publicas", titulo: "Fundos europeus", texto: "O que o PRR e o Portugal 2030 já aprovaram e pagaram, em cada concelho." },
   { href: "/hoje", icone: "hoje", titulo: "Hoje", texto: "O dia em Portugal: o Sol e a Lua, o tempo, os avisos, os feriados e os números do dia." },
+  { href: "/incendios", icone: "incendio", titulo: "Incêndios rurais", texto: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
   { href: "/infograficos", icone: "infograficos", titulo: "Infográficos", texto: "Os números principais do país, desenhados a partir dos dados oficiais." },
   { href: "/meteorologia", icone: "meteorologia", titulo: "Meteorologia", texto: "Avisos do IPMA, perigo de incêndio rural e a chuva em cada concelho." },
   { href: "/eleicoes", icone: "eleicoes", titulo: "Política", texto: "Resultados de todas as eleições, o Parlamento e o Orçamento do Estado." },

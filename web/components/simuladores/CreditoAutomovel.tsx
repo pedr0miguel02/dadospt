@@ -127,7 +127,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
           <details className="por-distrito-valores" onToggle={(e) => setMostrarMeses((e.target as HTMLDetailsElement).open)}>
             <summary>O plano mês a mês</summary>
             {mostrarMeses && (
-              <div className="sim-tabela-caixa">
+              <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
                 <table className="sim-tabela">
                   <thead>
                     <tr><th scope="col">Mês</th><th scope="col">Capital</th><th scope="col">Juros</th><th scope="col">Imposto do selo</th><th scope="col">Pagamento</th><th scope="col">Em dívida</th></tr>

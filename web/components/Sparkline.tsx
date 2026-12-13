@@ -14,14 +14,15 @@ export function Sparkline({ serie, largura = 132, altura = 36, classe = "", dese
   const lo = Math.min(...vs);
   const hi = Math.max(...vs);
   const y = scaleLinear().domain(lo === hi ? [lo - 1, hi + 1] : [lo, hi]).range([altura - 4, 4]);
-  const d = line<Ponto>().curve(curveMonotoneX).x((p) => x(meio(p[0], serie.freq))).y((p) => y(p[1] as number))(pts) ?? "";
+  // Uma casa decimal chega para um desenho deste tamanho (e encolhe as páginas com centenas de linhas)
+  const d = line<Ponto>().digits(1).curve(curveMonotoneX).x((p) => x(meio(p[0], serie.freq))).y((p) => y(p[1] as number))(pts) ?? "";
   const zero = lo < 0 && hi > 0 ? y(0) : null;
   const ult = pts[pts.length - 1];
   return (
     <svg className={`sparkline ${classe}`} width={largura} height={altura} viewBox={`0 0 ${largura} ${altura}`} aria-hidden="true">
       {zero !== null && <line x1={0} x2={largura} y1={zero} y2={zero} className="sparkline-zero" />}
       <path d={d} className="sparkline-linha" pathLength={desenhar ? 1 : undefined} />
-      <circle cx={x(meio(ult[0], serie.freq))} cy={y(ult[1] as number)} r={3} className="sparkline-ponto" />
+      <circle cx={Math.round(x(meio(ult[0], serie.freq)) * 10) / 10} cy={Math.round(y(ult[1] as number) * 10) / 10} r={3} className="sparkline-ponto" />
     </svg>
   );
 }

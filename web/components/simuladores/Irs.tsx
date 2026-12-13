@@ -337,7 +337,7 @@ function Escaloes({ ano, escalao }: { ano: AnoIRS; escalao: number }) {
           até ao fim do escalão. Na tributação conjunta, a tabela aplica-se a metade do rendimento coletável do casal.
         </Info>
       </h2>
-      <div className="sim-tabela-caixa">
+      <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
         <table className="sim-tabela">
           <thead><tr><th scope="col">Rendimento coletável</th><th scope="col">Taxa</th><th scope="col">Taxa média até ao fim</th></tr></thead>
           <tbody>

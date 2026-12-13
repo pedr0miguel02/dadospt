@@ -35,9 +35,9 @@
   border: 1px solid; border-radius: 10px; font-variant-numeric: tabular-nums; line-height: 1.1;
 }
 .cal-celula-num { font-weight: 700; font-stretch: 88%; }
-.cal-celula-sem { font-size: 0.66rem; font-weight: 600; opacity: 0.85; }
+.cal-celula-sem { font-size: 0.66rem; font-weight: 600; }
 .cal-celula-mes { font-size: 0.56rem; font-weight: 700; line-height: 1; margin-top: -1px; }
-.cal-fora { border: 1px solid transparent; color: var(--tinta-3); opacity: 0.4; }
+.cal-fora { border: 1px solid transparent; }
 
 /* Faixa de dias seguidos */
 .cal-faixa { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -263,8 +263,13 @@
 .cal-item-nome { font-weight: 700; font-size: 1.02rem; color: var(--tinta); }
 .cal-item-sub { font-size: 0.86rem; color: var(--tinta-2); }
 .cal-item-nota { font-size: 0.82rem; color: var(--tinta-3); max-width: 62ch; }
-.cal-item.cal-passado > .cal-quadrado, .cal-item.cal-passado > .cal-item-texto, .cal-item.cal-passado > .cal-tipo { opacity: 0.45; }
-.cal-item.cal-passado .cal-quadrado-mes { background: var(--tinta-3); }
+/* Passado: sem transparência (o texto tem de continuar legível). Fica sem cor e com a moldura tracejada. */
+.cal-item.cal-passado .cal-quadrado { background: transparent; border-style: dashed; }
+.cal-item.cal-passado .cal-quadrado-mes { background: var(--superficie-2); color: var(--tinta-2); }
+.cal-item.cal-passado .cal-quadrado-dia, .cal-item.cal-passado .cal-item-nome { color: var(--tinta-2); }
+.cal-item.cal-passado .cal-item-nome { font-weight: 600; }
+.cal-item.cal-passado .cal-item-sub { color: var(--tinta-3); }
+.cal-item.cal-passado .cal-tipo { background: transparent; border-color: var(--linha); color: var(--tinta-3); }
 .cal-item-facultativo .cal-quadrado-mes { background: var(--superficie-2); color: var(--tinta-2); }
 .cal-hoje-linha { grid-column: 1 / -1; position: relative; height: 0; border-top: 2px solid var(--azulejo); margin: 14px 0 4px; }
 .cal-hoje-linha span {
@@ -297,7 +302,9 @@
   display: grid; gap: 10px; align-content: start; padding: 16px 18px; border-radius: 16px;
   border: 1px solid var(--linha); background: var(--superficie);
 }
-.cal-cartao.cal-passado { opacity: 0.5; }
+.cal-cartao.cal-passado { background: transparent; border-style: dashed; }
+.cal-cartao.cal-passado .cal-cartao-num { color: var(--tinta-2); }
+.cal-cartao.cal-passado .cal-cartao-sub { color: var(--tinta-2); }
 .cal-cartao-titulo { display: flex; align-items: baseline; gap: 8px; color: var(--tinta-2); font-size: 0.92rem; }
 .cal-cartao-num { font-size: 2rem; font-weight: 800; font-stretch: 88%; line-height: 1; color: var(--azulejo); font-variant-numeric: tabular-nums; }
 .cal-cartao-sub { font-weight: 650; color: var(--tinta); }
@@ -368,7 +375,7 @@
 .cal-mes-dia.cal-t-util { border-color: transparent; color: var(--tinta); }
 .cal-mes-dia.cal-t-fds { border-color: transparent; }
 .cal-mes-dia.cal-t-feriado { font-weight: 800; }
-.cal-mes-dia.cal-passado { opacity: 0.4; }
+.cal-mes-dia.cal-passado { color: var(--tinta-3); }
 .cal-mes-dia.cal-hoje { box-shadow: 0 0 0 2px var(--tinta); opacity: 1; font-weight: 800; }
 .cal-meses-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
 @media (max-width: 560px) {
@@ -415,7 +422,8 @@
 .cal-ano-mudanca .cal-estacao { color: var(--azulejo); }
 .cal-ano-data { font-weight: 700; color: var(--tinta); min-width: 4.4em; }
 .cal-ano-sentido { font-size: 0.88rem; }
-.cal-ano-mudanca.cal-passado, .cal-ano.cal-passado .cal-ano-num { opacity: 0.45; }
+.cal-ano.cal-passado .cal-ano-num, .cal-ano-mudanca.cal-passado .cal-ano-data { color: var(--tinta-2); font-weight: 600; }
+.cal-ano-mudanca.cal-passado, .cal-ano-mudanca.cal-passado .cal-estacao { color: var(--tinta-3); }
 .cal-ano-mudanca .cal-selo { font-size: 0.7rem; padding: 2px 8px; }
 @media (max-width: 560px) {
   .cal-ano { grid-template-columns: 1fr; gap: 6px; }

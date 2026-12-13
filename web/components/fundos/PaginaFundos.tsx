@@ -95,9 +95,9 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
             </Info>
           </h2>
           <dl className="governo-numeros oe-numeros">
-            <div><dt>Aprovado</dt><dd>{eurosCurto(prr.aprovado)}</dd><small>{n(prr.projetos)} projetos</small></div>
-            <div><dt>Pago</dt><dd>{eurosCurto(prr.pago)}</dd><small>{pctTxt(prr.pago, prr.aprovado)} do aprovado</small></div>
-            <div><dt>Projetos concluídos</dt><dd>{pctTxt(prr.concluidos, prr.projetos)}</dd><small>{n(prr.concluidos)} projetos</small></div>
+            <div><dt>Aprovado</dt><dd>{eurosCurto(prr.aprovado)}</dd><dd className="numero-nota">{n(prr.projetos)} projetos</dd></div>
+            <div><dt>Pago</dt><dd>{eurosCurto(prr.pago)}</dd><dd className="numero-nota">{pctTxt(prr.pago, prr.aprovado)} do aprovado</dd></div>
+            <div><dt>Projetos concluídos</dt><dd>{pctTxt(prr.concluidos, prr.projetos)}</dd><dd className="numero-nota">{n(prr.concluidos)} projetos</dd></div>
           </dl>
           <Barra aprovado={prr.aprovado} pago={prr.pago} max={prr.aprovado} />
         </section>
@@ -112,9 +112,9 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
             </Info>
           </h2>
           <dl className="governo-numeros oe-numeros">
-            <div><dt>Fundo aprovado</dt><dd>{eurosCurto(pt.aprovado)}</dd><small>{n(pt.operacoes)} operações</small></div>
-            <div><dt>Fundo pago</dt><dd>{eurosCurto(pt.pago)}</dd><small>{pctTxt(pt.pago, pt.aprovado)} do aprovado</small></div>
-            <div><dt>Operações concluídas</dt><dd>{pctTxt(pt.estados["Concluída"] ?? 0, pt.operacoes)}</dd><small>{n(pt.estados["Concluída"] ?? 0)} operações</small></div>
+            <div><dt>Fundo aprovado</dt><dd>{eurosCurto(pt.aprovado)}</dd><dd className="numero-nota">{n(pt.operacoes)} operações</dd></div>
+            <div><dt>Fundo pago</dt><dd>{eurosCurto(pt.pago)}</dd><dd className="numero-nota">{pctTxt(pt.pago, pt.aprovado)} do aprovado</dd></div>
+            <div><dt>Operações concluídas</dt><dd>{pctTxt(pt.estados["Concluída"] ?? 0, pt.operacoes)}</dd><dd className="numero-nota">{n(pt.estados["Concluída"] ?? 0)} operações</dd></div>
           </dl>
           <Barra aprovado={pt.aprovado} pago={pt.pago} max={pt.aprovado} />
         </section>

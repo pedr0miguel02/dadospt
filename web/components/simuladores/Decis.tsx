@@ -203,7 +203,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
           o rendimento que um agregado como o seu ({n14} {n14 === 1 ? "pessoa" : "pessoas"} com 14 ou mais anos
           {n0 > 0 ? ` e ${n0} ${n0 === 1 ? "criança" : "crianças"}` : ""}) teria de ter, {periodo === "ano" ? "por ano" : noTexto}.
         </p>
-        <div className="sim-tabela-caixa">
+        <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
           <table className="sim-tabela decis-tabela">
             <thead>
               <tr>

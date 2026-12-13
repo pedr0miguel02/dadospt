@@ -36,7 +36,8 @@ export function Contador({ valor, casas = 0, de = 0, duracao = 1400, sinal = fal
   }, [valor, de, duracao]);
   const texto = numero(atual, casas);
   return (
-    <span ref={ref} className="contador" aria-label={`${sinal && valor > 0 ? "+" : ""}${numero(valor, casas)}`}>
+    <span ref={ref} className="contador">
+      <span className="sr-only">{`${sinal && valor > 0 ? "+" : ""}${numero(valor, casas)}`}</span>
       <span aria-hidden="true">{sinal && valor > 0 ? "+" : ""}{texto}</span>
     </span>
   );

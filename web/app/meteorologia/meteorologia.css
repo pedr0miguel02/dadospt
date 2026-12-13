@@ -93,7 +93,7 @@
 .sm-chave-sentido { box-shadow: inset 0 0 0 2px #c9412b; }
 .sm-sentidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
 .sm-sentidos li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--superficie); font-size: 0.86rem; }
-.sm-sentidos b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, #c9412b 14%, transparent); color: #b3381f; font-variant-numeric: tabular-nums; }
+.sm-sentidos b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, #c9412b 14%, transparent); color: var(--agravamento); font-variant-numeric: tabular-nums; }
 .sm-sentidos small { display: block; font-size: 0.76rem; color: var(--tinta-2); }
 @media (max-width: 720px) {
   .mar-linha { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome agua" "onda onda" "per dir"; row-gap: 6px; }

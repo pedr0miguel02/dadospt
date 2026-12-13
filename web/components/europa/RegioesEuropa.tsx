@@ -236,7 +236,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
 
         <div className="rg-enxame" ref={caixa} onPointerLeave={() => setSobre(null)}>
           {largura > 0 && (
-            <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${ind.nome}: as regiões da UE num eixo, do valor mais baixo ao mais alto, com as de Portugal assinaladas.`}>
+            <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${ind.nome}: as regiões da UE num eixo, do valor mais baixo ao mais alto, com as de Portugal assinaladas.`}>
               {/* Eixo e marcas */}
               {ticks.map((t) => (
                 <g key={t} className="rg-marca" aria-hidden="true">

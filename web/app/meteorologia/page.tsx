@@ -133,6 +133,9 @@ export default async function Meteorologia() {
               </Info>
             </h2>
             <PerigoIncendio dias={d.incendio} nomes={nomesConcelhos} />
+            <p className="mt-painel-nota">
+              Quanto ardeu em cada ano desde 2001, no país e em cada distrito, em <Link href="/incendios">Incêndios rurais</Link>.
+            </p>
           </section>
         )}
 
@@ -148,6 +151,10 @@ export default async function Meteorologia() {
               </Info>
             </h2>
             <Precipitacao datas={datasPrec} valores={valoresPrec} url={p.url} />
+            <p className="mt-painel-nota">
+              Onde a chuva fica guardada: a água nas barragens de cada bacia hidrográfica, semana a semana, em{" "}
+              <Link href="/albufeiras">Albufeiras</Link>.
+            </p>
           </section>
         )}
 

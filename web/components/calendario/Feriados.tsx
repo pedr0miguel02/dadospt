@@ -123,7 +123,7 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
           <Info sobre="um fim de semana prolongado">Três ou mais dias seguidos de descanso, sem gastar dias de férias.</Info>
         </h2>
         {prolongados.length ? (
-          <ul className="cal-cartoes">
+          <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-prol">
             {prolongados.map((f) => (
               <li key={f.inicio} className={`cal-cartao${hoje && f.fim < hoje ? " cal-passado" : ""}`}>
                 <p className="cal-cartao-titulo"><span className="cal-cartao-num">{f.dias}</span> dias de descanso</p>
@@ -142,7 +142,7 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
           <Info sobre="uma ponte">Um dia de férias entre um feriado e o fim de semana (ou outro feriado) dá quatro ou mais dias seguidos de descanso.</Info>
         </h2>
         {asPontes.length ? (
-          <ul className="cal-cartoes">
+          <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-pontes">
             {asPontes.map((f) => (
               <CartaoPonte
                 key={f.ferias[0]}

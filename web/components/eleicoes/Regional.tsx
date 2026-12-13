@@ -125,7 +125,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
             </p>
             {nMandatos <= 1 && <Numeros r={r} anterior={rAnt} rotuloAnterior={iAnt ? iAnt.id.split("-")[1] : undefined} />}
             <div className={`ele-resultados${nMandatos > 1 ? "" : " so-tabela"}`}>
-              <div className="ele-tabela-rolar">
+              <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
                 <TabelaResultados cands={cands} legenda={`Resultados em ${lugar}, ${ano}`} mostrarMandatos={nMandatos > 0} onEscolher={setRealce} escolhido={realce}
                   anteriores={rAnt && iAnt ? { rotulo: iAnt.id.split("-")[1], dif: diferencas(cands, rAnt) } : undefined} />
               </div>

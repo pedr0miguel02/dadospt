@@ -134,25 +134,25 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <div>
           <dt>A pagar a mais de 60 dias</dt>
           <dd>{n(mais60)}</dd>
-          <small>câmaras no fim de {mesAno(ultimaPmp)}, {n(mais90)} delas a mais de 90</small>
+          <dd className="numero-nota">câmaras no fim de {mesAno(ultimaPmp)}, {n(mais90)} delas a mais de 90</dd>
         </div>
         {recente && (
           <div>
             <dt>No {recente.trimestre.slice(-1)}.º trimestre de {recente.trimestre.slice(0, 4)}</dt>
             <dd>{n(Object.keys(recente.valores).length)}</dd>
-            <small>câmaras acima de {recente.limiar} dias{recente.universo ? `, entre ${n(recente.universo)} com dados validados` : ""}</small>
+            <dd className="numero-nota">câmaras acima de {recente.limiar} dias{recente.universo ? `, entre ${n(recente.universo)} com dados validados` : ""}</dd>
           </div>
         )}
         <div>
           <dt>Acima do limite da dívida</dt>
           <dd>{n(acima.length)}</dd>
-          <small>câmaras no fim de {ano}, de {n(Object.keys(divida).length)} com dados</small>
+          <dd className="numero-nota">câmaras no fim de {ano}, de {n(Object.keys(divida).length)} com dados</dd>
         </div>
         {totalT && trabalhadores && (
           <div>
             <dt>Trabalhadores das câmaras</dt>
             <dd>{n(totalT[0] + totalT[1])}</dd>
-            <small>em {trabalhadores.anos[ultT]}, {n(totalT[1])} mulheres e {n(totalT[0])} homens</small>
+            <dd className="numero-nota">em {trabalhadores.anos[ultT]}, {n(totalT[1])} mulheres e {n(totalT[0])} homens</dd>
           </div>
         )}
       </dl>

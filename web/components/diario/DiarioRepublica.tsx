@@ -97,9 +97,9 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
               <span>{numeros.length ? `n.º ${numeros.join(" e ")}, ` : ""}1.ª série</span>
             </p>
             <h2 className="dr-dia-titulo">{dia(d)}<small>{lista.length} {lista.length === 1 ? "ato" : "atos"}{lista.some((a) => a.suplemento) ? ", com suplemento" : ""}</small></h2>
-            <div className="dr-composicao" role="img" aria-label={doDia.map((g) => `${g.nome}: ${g.n}`).join(", ")}>
+            <div className="dr-composicao" role="group" aria-label="Atos do dia por tipo (escolha um para filtrar)">
               {doDia.map((g) => (
-                <button key={g.id} type="button" data-grupo={g.id} style={{ flexGrow: g.n }} title={`${g.nome}: ${g.n}`} aria-pressed={filtro === g.id} onClick={() => setFiltro(filtro === g.id ? "" : g.id)}>
+                <button key={g.id} type="button" data-grupo={g.id} style={{ flexGrow: g.n }} title={`${g.nome}: ${g.n}`} aria-label={`${g.nome}: ${g.n}`} aria-pressed={filtro === g.id} onClick={() => setFiltro(filtro === g.id ? "" : g.id)}>
                   <span>{g.n}</span>
                 </button>
               ))}

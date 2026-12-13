@@ -349,7 +349,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
             </p>
             {!numerosAoLado && <Numeros r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
             <div className="ele-resultados">
-              <div className="ele-tabela-rolar">
+              <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
                 <TabelaResultados
                   cands={cands}
                   legenda={`Resultados em ${lugar}, ${rotuloEleicao(e.id)}`}

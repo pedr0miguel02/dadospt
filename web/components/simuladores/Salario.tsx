@@ -377,7 +377,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
             {anual.horasSuplementares > 100 && " As horas suplementares acima das 100 no ano são pagas com acréscimos maiores."}
             {regras.mesMetade && ` Em ${MESES[regras.mesMetade - 1]} de ${ano}, a retenção de IRS foi metade, para devolver o efeito da descida das taxas desse ano.`}
           </p>
-          <div className="sim-tabela-caixa">
+          <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
             <table className="sim-tabela">
               <thead>
                 <tr>
@@ -562,7 +562,7 @@ function Comparar({ base, brutoAtual, formaAtual }: { base: Omit<Pessoa, "bruto"
         {editar(b, setB, "Proposta B")}
       </div>
       {mesA && mesB && anoA && anoB && (
-        <div className="sim-tabela-caixa">
+        <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
           <table className="sim-tabela">
             <thead>
               <tr><th scope="col"><span className="sr-only">Valor</span></th><th scope="col">Proposta A</th><th scope="col">Proposta B</th><th scope="col">Diferença (B − A)</th></tr>
@@ -624,7 +624,7 @@ function Aumento({ pessoa }: { pessoa: Pessoa }) {
           <strong><Euros v={liquidoAMais} sinal /></strong>
           <span>{numero(parte, 0)} % dos {euros(aMais)} de aumento bruto.</span>
         </div>
-        <div className="sim-bloco-tabela"><table className="sim-folha">
+        <div className="sim-bloco-tabela" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)"><table className="sim-folha">
           <thead>
             <tr><th scope="col"><span className="sr-only">Valor</span></th><th scope="col">Atual</th><th scope="col">Com o aumento</th><th scope="col">Diferença</th></tr>
           </thead>
@@ -681,7 +681,7 @@ function Inverso({ base, onUsar }: { base: Omit<Pessoa, "bruto">; onUsar: (v: nu
           )}
         </div>
         {mes && ano && (
-          <div className="sim-bloco-tabela"><table className="sim-folha">
+          <div className="sim-bloco-tabela" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)"><table className="sim-folha">
             <thead>
               <tr><th scope="col"><span className="sr-only">Valor</span></th><th scope="col">Por mês</th><th scope="col">Por ano</th></tr>
             </thead>
