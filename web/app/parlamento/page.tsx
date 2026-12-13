@@ -43,6 +43,14 @@ function Pictograma({ nome, tamanho = 28 }: { nome: string; tamanho?: number }) 
   return <svg className="numero-icone" width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONES[nome]}</svg>;
 }
 
+/**
+ * Intensidade do azul de cada célula da matriz. Abaixo de 50 % o texto é escuro; a partir daí é claro e
+ * o azul salta para 73 %, para o número se ler bem nos dois casos (contraste de 4,5:1, nos dois temas).
+ */
+function intensidadeMz(v: number): number {
+  return v < 50 ? v : 73 + ((v - 50) * 27) / 50;
+}
+
 /** Mulheres primeiro, depois homens: um pictograma por pessoa. */
 function PictosSexo({ pessoas }: { pessoas: MembroPortal[] }) {
   const ordem = [...pessoas].sort((a, b) => Number(b.sexo === "F") - Number(a.sexo === "F"));
@@ -412,9 +420,9 @@ export default function Parlamento() {
                         key={b}
                         className="mz-c"
                         role="cell"
-                        data-forte={v !== null && v >= 60 ? "" : undefined}
+                        data-forte={v !== null && v >= 50 ? "" : undefined}
                         data-governo={b === "Governo" ? "" : undefined}
-                        style={v === null ? undefined : ({ "--p": `${Math.round(v)}%` } as React.CSSProperties)}
+                        style={v === null ? undefined : ({ "--p": `${Math.round(intensidadeMz(v))}%` } as React.CSSProperties)}
                         title={v === null ? undefined : `${a} votou a favor de ${Math.round(v)} % das propostas ${b === "Governo" ? "do Governo" : `do ${b}`} (${n(apoios.n[ia][ib])} votações)`}
                       >
                         {v === null ? "–" : `${Math.round(v)}\u00a0%`}
