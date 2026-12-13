@@ -30,7 +30,7 @@ export default function Pagina25Abril() {
           <h1>Desde o 25 de Abril</h1>
           <p className="tema-resumo">
             Quem foi Presidente da República, quem chefiou o Governo e como estava a Assembleia em cada dia desde 1974. Puxe a
-            fita dos anos para a frente e para trás, escolha umas eleições ou veja os acontecimentos passar, um de cada vez.
+            fita dos anos para a frente e para trás, ande de acontecimento em acontecimento ou veja-os passar, um de cada vez.
           </p>
           <p className="parlamento-nota">
             {d.governos.length} governos, {d.presidentes.filter((p) => !p.nome.startsWith("Junta")).length} Presidentes da República e{" "}

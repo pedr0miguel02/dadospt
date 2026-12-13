@@ -64,7 +64,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
   const paragens = useMemo(() => {
     const m = new Map<string, EventoD[]>();
     for (const e of d.eventos) m.set(e.data, [...(m.get(e.data) ?? []), e]);
-    return [...m.entries()].map(([data, evs]) => ({ data, dia: diasEntre(d.inicio, data), evs }));
+    return [...m.entries()].map(([data, evs]) => ({ data, dia: diasEntre(d.inicio, data), evs, eleicao: evs.some((e) => e.faixa === "ar") }));
   }, [d]);
   const [paragem, setParagem] = useState<number | null>(null);
   const rep = useRef({ k: 0, fase: "ir" as "ir" | "parar", t0: -1, de: 0 });
@@ -104,9 +104,30 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
     rep.current = { k: k < 0 ? paragens.length : k, fase: "ir", t0: -1, de };
     setATocar(true);
   };
-  const parar = () => { setATocar(false); setParagem(null); };
+  // Um passo: a agulha desliza até ao acontecimento anterior ou ao seguinte
+  const salto = useRef(0);
+  const parar = () => { setATocar(false); setParagem(null); cancelAnimationFrame(salto.current); };
+  const irPara = (alvo: number) => {
+    cancelAnimationFrame(salto.current);
+    const de = diaRef.current, t0 = performance.now();
+    const dur = Math.min(900, Math.max(380, (Math.abs(alvo - de) / 365) * 260));
+    const anda = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      setDia(de + (alvo - de) * (1 - (1 - p) ** 3));
+      if (p < 1) salto.current = requestAnimationFrame(anda);
+    };
+    salto.current = requestAnimationFrame(anda);
+  };
+  const passo = (sentido: 1 | -1) => {
+    setATocar(false); setParagem(null);
+    const n = diaRef.current;
+    const p = sentido > 0 ? paragens.find((x) => x.dia > n + 0.5) : [...paragens].reverse().find((x) => x.dia < n - 0.5);
+    if (p) irPara(p.dia);
+  };
 
   const data = dataDe(d.inicio, dia);
+  const seguinte = paragens.find((x) => x.dia > dia + 0.5) ?? null;
+  const anterior = [...paragens].reverse().find((x) => x.dia < dia - 0.5) ?? null;
   const atual = paragem !== null ? paragens[paragem] : null;
   const mostrarData = aTocar && atual ? atual.data : data;
   const diaMostrado = aTocar && atual ? atual.dia : dia;
@@ -272,13 +293,15 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
           </button>
           <button type="button" className="dm-depressa" aria-pressed={depressa} onClick={() => setDepressa((x) => !x)}
             title="Passar os acontecimentos mais depressa">2×</button>
-          <div className="dm-eleicoes" role="group" aria-label="Ir para o dia de umas eleições">
-            {d.eleicoes.map((e) => (
-              <button key={e.id} type="button" onClick={() => { parar(); setDia(diasEntre(d.inicio, e.data)); }}
-                aria-pressed={eleicao?.id === e.id} title={`${e.constituinte ? "Assembleia Constituinte" : "Legislativas"} de ${dataLonga(e.data)}`}>
-                {e.id.slice(2, 4)}
-              </button>
-            ))}
+          <div className="dm-passos" role="group" aria-label="Andar um acontecimento de cada vez">
+            <button type="button" onClick={() => passo(-1)} disabled={!anterior} aria-label="Acontecimento anterior"
+              title={anterior ? `Acontecimento anterior: ${dataLonga(anterior.data)}` : undefined}>
+              <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>
+            </button>
+            <button type="button" onClick={() => passo(1)} disabled={!seguinte} aria-label="Acontecimento seguinte"
+              title={seguinte ? `Acontecimento seguinte: ${dataLonga(seguinte.data)}` : undefined}>
+              <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+            </button>
           </div>
         </div>
         <div className="dm-regua" ref={caixa}>

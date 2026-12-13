@@ -25,8 +25,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
   dedo; ao soltar segue com a inércia do gesto e encaixa no acontecimento mais próximo; rodinha, toque e teclado
   (setas: um mês; Page Up/Down: um ano; cima/baixo: acontecimento seguinte/anterior). Substitui o cursor escondido
   da régua.
-- No telemóvel, as contas passaram para depois da régua e as eleições ficaram numa linha que desliza, para a data,
-  a fita e a régua caberem juntas no ecrã. O ícone voltou ao azul dos outros.
+- Os botões com os anos das eleições ("75", "76"…) saíram, a pedido do autor: no lugar deles, dois botões para o
+  acontecimento anterior e o seguinte (a agulha desliza até lá), e as eleições para a Assembleia aparecem na fita
+  como pontos azuis maiores.
+- No telemóvel, as contas passaram para depois da régua, para a data, a fita e a régua caberem juntas no ecrã. O
+  ícone voltou ao azul dos outros.
 - Fotografias dos Presidentes e dos primeiros-ministros (`lib/fotos.ts`, `components/Rosto.tsx`,
   `web/public/fotos/pessoas/`): só da Wikimedia Commons com licença livre (domínio público, CC BY, CC BY-SA ou
   reutilização com atribuição), recortadas à volta do rosto e reduzidas a 240 px. As de "uso restrito" da Wikipédia

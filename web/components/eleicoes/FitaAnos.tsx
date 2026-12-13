@@ -17,7 +17,7 @@ const projetar = (v: number, desaceleracao = 0.998) => ((v / 1000) * desacelerac
 /** Resistência progressiva para lá das pontas. */
 const elastico = (excesso: number, dimensao: number, c = 0.55) => (excesso * dimensao * c) / (dimensao + c * Math.abs(excesso));
 
-export interface Paragem { data: string; dia: number }
+export interface Paragem { data: string; dia: number; eleicao?: boolean }
 
 export function FitaAnos({ inicio, hoje, total, dia, paragens, largura, estreito, aoMudar, aoPegar }: {
   inicio: string;
@@ -149,7 +149,7 @@ export function FitaAnos({ inicio, hoje, total, dia, paragens, largura, estreito
   // ---------- O desenho ----------
   const anoFim = Number(hoje.slice(0, 4));
   const anos: { a: number; x: number }[] = [];
-  for (let a = 1974; a <= anoFim + 1; a++) anos.push({ a, x: diasEntre(inicio, `${a}-01-01`) * pxDia });
+  for (let a = 1974; a <= anoFim; a++) anos.push({ a, x: diasEntre(inicio, `${a}-01-01`) * pxDia });
   const mes = pxAno / 12;
   const desvioMes = (diasEntre(inicio, "1974-05-01") * pxDia) % mes;
   const desloca = centro - dia * pxDia + estica;
@@ -170,7 +170,8 @@ export function FitaAnos({ inicio, hoje, total, dia, paragens, largura, estreito
           </span>
         ))}
         {paragens.map((p) => (
-          <i key={p.data} className="dm-fita-ev" style={{ left: `${p.dia * pxDia}px` }} data-aqui={Math.abs(p.dia - dia) < 1 ? "" : undefined} />
+          <i key={p.data} className="dm-fita-ev" style={{ left: `${p.dia * pxDia}px` }} data-aqui={Math.abs(p.dia - dia) < 1 ? "" : undefined}
+            data-eleicao={p.eleicao ? "" : undefined} />
         ))}
       </div>
       <span className="dm-fita-ponteiro" aria-hidden="true" />
