@@ -419,3 +419,139 @@
   .pt-agora > *, .pt-grande > :first-child, .pt-cidade.ativa .pt-alvo { animation: none; }
   .pt-chuva i, .pt-barra i { transition: none; }
 }
+
+/* --- O tempo nas estações (prefixo ob-) -------------------------------------------- */
+.pagina-meteorologia {
+  --ob-frio: #24479a; --ob-meio: #cfcbd8; --ob-quente: #b23a24;
+  --ob-seco: #e6ebee; --ob-humido: #1f6b78;
+  --ob-calmo: #8a94a3; --ob-forte: #14214d;
+  --ob-chuva-0: #b9cdf2; --ob-chuva-1: #2443b5;
+  --ob-terra: #dde1dd;
+}
+:root[data-theme="dark"] .pagina-meteorologia {
+  --ob-frio: #6f9bff; --ob-meio: #5d6170; --ob-quente: #ff8a6b; --ob-seco: #3a434d; --ob-humido: #5fc2d0;
+  --ob-calmo: #4f5a67; --ob-forte: #dfe6f7; --ob-chuva-0: #34477e; --ob-chuva-1: #8da2ff; --ob-terra: #222a33;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .pagina-meteorologia {
+    --ob-frio: #6f9bff; --ob-meio: #5d6170; --ob-quente: #ff8a6b; --ob-seco: #3a434d; --ob-humido: #5fc2d0;
+    --ob-calmo: #4f5a67; --ob-forte: #dfe6f7; --ob-chuva-0: #34477e; --ob-chuva-1: #8da2ff; --ob-terra: #222a33;
+  }
+}
+.ob-heroi { display: grid; gap: 22px 40px; align-items: start; }
+@media (min-width: 900px) {
+  .ob-heroi { grid-template-columns: minmax(0, 600px) minmax(300px, 1fr); }
+  .ob-horas { grid-column: 1 / -1; }
+}
+.ob-mapa { display: block; width: 100%; height: auto; overflow: visible; }
+.ob-terra { fill: var(--ob-terra); stroke: var(--linha); stroke-width: 0.8; stroke-linejoin: round; }
+.ob-caixa { fill: none; stroke: var(--linha); stroke-width: 1; }
+.ob-caixa-nome { font-size: 12.5px; font-weight: 650; fill: var(--tinta-2); }
+@media (max-width: 640px) { .ob-caixa-nome { font-size: 18px; } }
+.ob-ponto { stroke: var(--superficie); stroke-width: 1; cursor: pointer; }
+.ob-ponto[data-zero] { fill: var(--linha); stroke: none; }
+.ob-ponto[data-escolhida] { stroke: var(--tinta); stroke-width: 2.4; }
+.ob-sem { fill: none; stroke: var(--tinta-3); stroke-width: 0.7; stroke-dasharray: 1.2 1.2; }
+.ob-calma { fill: none; stroke-width: 1.4; }
+.ob-seta { color: var(--tinta); }
+.ob-seta path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.ob-seta[data-escolhida] path { stroke: var(--tinta); }
+.ob-alvo { fill: transparent; cursor: pointer; }
+.ob-extremo circle { fill: none; stroke: var(--tinta); stroke-width: 1.4; }
+.ob-extremo text { font-size: 14px; font-weight: 750; fill: var(--tinta); paint-order: stroke; stroke: var(--pedra); stroke-width: 3.5px; stroke-linejoin: round; }
+@media (max-width: 640px) { .ob-extremo text { font-size: 22px; stroke-width: 5px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ob-ponto { transition: fill 0.5s var(--saida), r 0.5s var(--saida); }
+  .ob-seta { transition: transform 0.55s var(--saida), color 0.55s var(--saida); }
+}
+
+.ob-painel { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.ob-relogio { display: flex; align-items: flex-end; gap: 14px; margin: 2px 0 0; }
+.ob-relogio-hora {
+  font-size: clamp(3.2rem, 8vw, 5.2rem); font-weight: 800; font-stretch: 78%; line-height: 0.82; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums; color: var(--tinta); min-width: 2.1ch;
+}
+.ob-relogio-dia { display: grid; gap: 2px; padding-bottom: 4px; font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+.ob-relogio-dia small { font-size: 0.82rem; font-weight: 400; color: var(--tinta-2); }
+.ob-extremos { display: grid; gap: 14px; }
+@media (min-width: 480px) and (max-width: 899px) { .ob-extremos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ob-extremos-grupo h3 { margin: 0 0 6px; font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.ob-extremos-grupo ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ob-extremos-grupo button {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%;
+  padding: 6px 8px; border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.ob-extremos-grupo button:hover { background: var(--evento); }
+.ob-extremos-grupo button[aria-pressed="true"] { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
+.ob-extremos-grupo i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.ob-extremo-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; font-weight: 600; }
+.ob-extremo-valor { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ob-vazio { margin: 0; font-size: 0.88rem; color: var(--tinta-2); }
+.ob-legenda { display: grid; gap: 6px; }
+.ob-legenda-barra { display: block; height: 10px; border-radius: 999px; }
+.ob-legenda-temperatura { background: linear-gradient(in oklch to right, var(--ob-frio), var(--ob-meio) 50%, var(--ob-quente)); }
+.ob-legenda-humidade { background: linear-gradient(in oklch to right, var(--ob-seco), var(--ob-humido)); }
+.ob-legenda-vento { background: linear-gradient(in oklch to right, var(--ob-calmo), var(--ob-forte)); }
+.ob-legenda-escala { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+.ob-horas { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; align-items: end; }
+.ob-tocar {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; margin-bottom: 22px;
+  border: 1px solid var(--tinta); border-radius: 999px; background: var(--tinta); color: var(--pedra);
+  font: inherit; font-size: 0.88rem; font-weight: 650; cursor: pointer; white-space: nowrap;
+}
+.ob-tocar svg { fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ob-tocar[aria-pressed="true"] svg { fill: none; }
+.ob-tocar:hover { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); }
+.ob-horas-trilho { position: relative; padding-bottom: 22px; cursor: ew-resize; touch-action: pan-y; user-select: none; border-radius: 8px; }
+.ob-horas-trilho:has(:focus-visible) { outline: 2px solid var(--azulejo); outline-offset: 4px; }
+.ob-horas-barras { position: relative; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); column-gap: 2px; height: 64px; border-bottom: 1px solid var(--linha); }
+.ob-horas-barras > span { position: relative; }
+.ob-horas-barras i { position: absolute; left: 0; right: 0; border-radius: 3px; opacity: 0.55; }
+.ob-horas-barras > span[data-escolhida] i { opacity: 1; box-shadow: 0 0 0 2px var(--pedra), 0 0 0 3.5px var(--tinta); }
+@media (prefers-reduced-motion: no-preference) {
+  .ob-horas-barras i { transition: bottom 0.45s var(--saida), height 0.45s var(--saida), opacity 0.2s; }
+}
+.ob-horas-cursor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ob-horas-rotulos { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; font-size: 0.75rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.ob-horas-rotulos span { position: absolute; transform: translateX(-50%); }
+.ob-horas-rotulos span[data-ultima] { transform: translateX(-80%); font-weight: 650; color: var(--tinta); }
+.ob-horas-nota { grid-column: 2; margin: -4px 0 0; font-size: 0.8rem; color: var(--tinta-2); }
+@media (max-width: 560px) {
+  .ob-horas { grid-template-columns: minmax(0, 1fr); }
+  .ob-tocar { justify-self: start; margin-bottom: 0; }
+  .ob-horas-nota { grid-column: 1; }
+  .ob-horas-rotulos span:not([data-seis]) { display: none; }
+}
+
+.ob-estacao { margin-top: 34px; }
+.ob-estacao-cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
+.ob-estacao-titulo { margin: 0; font-size: 1.05rem; font-weight: 750; }
+.ob-estacao-cabeca p { margin: 0; color: var(--tinta-2); font-size: 0.9rem; }
+.ob-estacao-quadros { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 640px) { .ob-estacao-quadros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .ob-estacao-quadros { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ob-estacao-quadros li {
+  display: grid; align-content: start; gap: 4px; padding: 14px 16px 12px; border-radius: var(--raio);
+  background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha);
+}
+.ob-estacao-quadros li[data-sem] { background: none; box-shadow: inset 0 0 0 1px var(--grelha); }
+.ob-quadro-nome { margin: 0; font-size: 0.88rem; font-weight: 650; color: var(--tinta-2); }
+.ob-quadro-valor { margin: 0; font-size: 1.9rem; font-weight: 780; font-stretch: 80%; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.ob-quadro-valor small { font-size: 0.45em; font-weight: 550; font-stretch: 100%; color: var(--tinta-2); }
+.ob-quadro-valor .ob-vazio { font-size: 0.88rem; font-weight: 400; font-stretch: 100%; }
+.ob-quadro-grafico { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.ob-quadro-base { stroke: var(--linha); stroke-width: 1; }
+.ob-quadro-zero { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.ob-quadro-linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--tinta); }
+.ob-quadro-temperatura { stroke: var(--ob-quente); }
+.ob-quadro-humidade { stroke: var(--ob-humido); }
+.ob-quadro-alvo { fill: transparent; cursor: pointer; }
+.ob-quadro-barra { cursor: pointer; }
+.ob-quadro-barra[data-escolhida] { stroke: var(--tinta); stroke-width: 1.4; }
+.ob-quadro-rumo { fill: none; stroke: var(--tinta-2); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.ob-quadro-agora { stroke: var(--tinta); stroke-width: 1; opacity: 0.45; }
+.ob-quadro-ponto { stroke: var(--superficie); stroke-width: 2; }
+.ob-quadro-eixo { display: flex; justify-content: space-between; gap: 8px; margin: 2px 0 0; font-size: 0.72rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.ob-seccao { margin-top: 28px; }
+.ob-lead { margin: -6px 0 18px; color: var(--tinta-2); font-size: 0.92rem; }

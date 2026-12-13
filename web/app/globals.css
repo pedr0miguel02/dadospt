@@ -170,6 +170,20 @@ button, input, select { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: var(--pedra); padding: 8px 12px; z-index: 50; border-radius: 6px; }
 .saltar:focus { left: 16px; }
+
+/* O balão do valor ao tocar numa barra ou num ponto (components/DicaToque.tsx) */
+.dica-toque {
+  position: fixed; z-index: 60; transform: translate(-50%, calc(-100% - 18px)); max-width: min(78vw, 320px);
+  padding: 7px 11px; border-radius: 10px; background: var(--tinta); color: var(--pedra); box-shadow: var(--sombra);
+  font-size: 0.84rem; font-weight: 600; line-height: 1.35; text-align: center; font-variant-numeric: tabular-nums;
+  pointer-events: none; white-space: pre-line;
+}
+.dica-toque[data-baixo] { transform: translate(-50%, 22px); }
+@media (prefers-reduced-motion: no-preference) {
+  .dica-toque { animation: dica-toque 0.16s var(--saida); }
+  @keyframes dica-toque { from { opacity: 0; } }
+}
+[data-tocado] { filter: brightness(1.22) saturate(1.1); }
 .num, .tabular { font-variant-numeric: tabular-nums; }
 .icone { flex: none; display: block; }
 .icone-ponto { fill: currentColor; stroke: none; }

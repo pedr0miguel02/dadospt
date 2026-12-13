@@ -437,6 +437,23 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M12.3 14.6h3.6M14.6 14.6v1.8" />
     </>
   ),
+  // Máquina do tempo: uma ampulheta
+  maquina: (
+    <>
+      <path d="M7 3.6h10M7 20.4h10" />
+      <path d="M8.2 3.6c0 4 3.8 5.2 3.8 8.4S8.2 16.4 8.2 20.4M15.8 3.6c0 4-3.8 5.2-3.8 8.4s3.8 4.4 3.8 8.4" />
+      <path d="M10 17.6c.9-.9 1.5-1.3 2-1.3s1.1.4 2 1.3" />
+    </>
+  ),
+  // Histórias com dados: um livro aberto com uma linha de gráfico
+  historias: (
+    <>
+      <path d="M12 6.4c-2-1.5-4.9-2-8.4-1.8v13.2c3.5-.2 6.4.3 8.4 1.8 2-1.5 4.9-2 8.4-1.8V4.6c-3.5-.2-6.4.3-8.4 1.8z" />
+      <path d="M12 6.4v13.2" />
+      <path d="M5.6 14.6l1.9-2.4 1.6 1.2 1.4-2.6" />
+      <path d="M14 15.2l1.6-1.4 1.5.8 1.5-3.4" />
+    </>
+  ),
   // Acha que sabe?: um balão de pensamento com um ponto de interrogação
   acha: (
     <>

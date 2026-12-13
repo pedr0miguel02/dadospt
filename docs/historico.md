@@ -13,6 +13,38 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O tempo nas estações, histórias com dados, máquina do tempo e imagens de partilha (13 dez., noite)
+
+- **Valor ao tocar** (`components/DicaToque.tsx`, montado no layout): no telemóvel, um toque num elemento com `title`
+  (ou com um `<title>` de SVG) mostra a dica num balão junto ao dedo; fecha com outro toque, ao deslizar ou ao fim de
+  quatro segundos. Serve todos os gráficos do site que já tinham a dica do rato. As barras do alojamento local por
+  ano passaram a ter dica.
+- **Revisão no telemóvel** (78 páginas a 390 px, modo escuro): procura de textos que se tocam, coisas fora do ecrã e
+  barras sem valor ao toque. Corrigido: o talão de "A minha inflação" (os nomes passam à linha de baixo em vez de
+  ficarem cortados). O resto eram falsos alarmes (números que rolam, textos só para leitores de ecrã).
+- **O tempo nas estações** (topo da Meteorologia): as observações horárias das estações automáticas do IPMA
+  (`pipeline/pipeline/observacoes.py` → `data/meteorologia/observacoes.json`, em `extras`): temperatura, humidade,
+  vento e rumo, chuva na hora, das últimas 24 horas, ~188 estações do continente, Açores e Madeira. Mapa com as
+  ilhas em caixas, setas do vento no sentido para onde sopra, a barra das 24 horas que se arrasta ou se reproduz, os
+  extremos da hora e as 24 horas da estação escolhida. A escala da temperatura acompanha as 24 horas (múltiplos de
+  5 abaixo do mínimo e acima do máximo).
+- **Histórias com dados** (`/historias`, `lib/historias.ts`, `components/historias/Historia.tsx`): "Da troika até
+  hoje", "Um país que envelhece", "A eletricidade que vem do vento e do sol" e "O país que nos visita". O texto desce
+  em passos e o gráfico, preso ao lado (no telemóvel, em cima), muda a cada passo: a linha desenha-se, as barras
+  crescem. Os números dos textos saem das séries (máximos, mínimos, últimos valores, contagens de anos), por isso
+  atualizam-se sozinhos; as frases que dependem dos dados só aparecem quando são verdade.
+- **Máquina do tempo** (`/maquina-do-tempo`): uma fita de anos desde 1960 que se arrasta por baixo de uma agulha,
+  anos marcados (1974, 1986, 1999, 2011, 2020) e 17 indicadores com o valor do ano ao lado do mais recente, numa
+  régua do mínimo ao máximo da série. Séries mensais: valor de dezembro; trimestrais: 4.º trimestre; salário mínimo:
+  1.º semestre. Nada se soma nem se faz média.
+- **Imagens de partilha**: cartões próprios (`lib/og/cartao.tsx`, gerados ao compilar) para cada indicador (valor mais
+  recente, período, fonte e a linha da série), cada tema, cada história e as páginas principais. O símbolo é o do
+  rodapé. Letra: Archivo (OFL) em três instâncias fixas, em `lib/og`. Saiu o `twitter-image.png` geral: o X usa a
+  imagem Open Graph de cada página. No `vercel.json`, as imagens geradas (sem extensão) vão como `image/png`.
+- **Fica de fora**: os Açores na qualidade do ar. A lista das quatro estações dos Açores (WFS do Governo dos Açores,
+  CC BY) não tem o código que a AEA usa nas medições e o portal regional está atrás de uma verificação anti-robô;
+  ligar cada medição a uma estação seria adivinhar.
+
 ## Qualidade do ar, alojamento local e "Acha que sabe?" (13 dez., noite)
 
 - `/qualidade-do-ar`: as médias horárias por validar de NO₂, PM10, PM2,5 e ozono em cada estação das redes da APA no

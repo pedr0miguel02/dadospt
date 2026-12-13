@@ -215,6 +215,8 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/incendios">Incêndios rurais</Link></li>
             <li><Link href="/alojamento-local">Alojamento local</Link></li>
             <li><Link href="/acha-que-sabe">Acha que sabe?</Link></li>
+            <li><Link href="/historias">Histórias com dados</Link></li>
+            <li><Link href="/maquina-do-tempo">Máquina do tempo</Link></li>
             <li><Link href="/simuladores/salario-liquido">Simuladores</Link></li>
             <li><Link href="/fontes">Fontes e metodologia</Link></li>
             <li><Link href="/glossario">Glossário</Link></li>

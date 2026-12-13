@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { Aviso } from "./meteoClasses";
+import type { DadosObservacoes } from "./observacoesTipos";
 
 export { CLASSES_INCENDIO, NIVEIS_AVISO, type Aviso, type NivelAviso } from "./meteoClasses";
 
@@ -49,6 +50,13 @@ export interface DadosTempo {
 }
 
 let cacheTempo: DadosTempo | null | undefined;
+let cacheObs: DadosObservacoes | null | undefined;
+/** As observações horárias das estações do IPMA nas últimas 24 horas. */
+export function dadosObservacoes(): DadosObservacoes | null {
+  if (cacheObs === undefined) cacheObs = ler<DadosObservacoes>("observacoes.json");
+  return cacheObs;
+}
+
 export function dadosTempo(): DadosTempo | null {
   if (cacheTempo === undefined) cacheTempo = ler<DadosTempo>("tempo.json");
   return cacheTempo;

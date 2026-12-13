@@ -5,6 +5,7 @@ import "@/components/baseDados/baseDados.css";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 
+import { DicaToque } from "@/components/DicaToque";
 import { Cabecalho, Rodape } from "@/components/Moldura";
 import { Intro, SCRIPT_INTRO } from "@/components/Intro";
 import { SCRIPT_TEMA } from "@/components/TrocaTema";
@@ -54,6 +55,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Rodape atualizado={ultimaRecolha()} total={totalIndicadores()} />
         {/* Estatísticas anónimas de visitas (Vercel Web Analytics): sem cookies, servidas pelo próprio domínio. */}
         <Analytics />
+        <DicaToque />
       </body>
     </html>
   );

@@ -130,7 +130,8 @@ export default async function AlojamentoLocal() {
           <div className="al-anos" role="img" aria-label={`Estabelecimentos ativos por ano de registo: ${anos.map((a) => `${a.ano}, ${numero(a.n, 0)}`).join("; ")}.`}>
             {anos.map((a, i) => (
               <div key={a.ano} className="al-ano" style={{ "--h": a.n / maxAno } as React.CSSProperties} data-antes={a.ano.startsWith("antes") ? "" : undefined}
-                data-salta={i > 0 && (i === 1 || (anos.length - 1 - i) % 2 === 1) ? "" : undefined}>
+                data-salta={i > 0 && (i === 1 || (anos.length - 1 - i) % 2 === 1) ? "" : undefined}
+                title={`${a.ano.startsWith("antes") ? `Registados ${a.ano}` : `Registados em ${a.ano}`}: ${numero(a.n, 0)} ainda ativos`}>
                 <span className="al-ano-valor">{a.n >= maxAno * 0.12 ? numero(a.n / 1000, 1).replace(/,0$/, "") + " mil" : ""}</span>
                 <span className="al-ano-barra" />
                 <span className="al-ano-rotulo">{a.ano.startsWith("antes") ? "antes" : `’${a.ano.slice(2)}`}</span>
@@ -140,7 +141,7 @@ export default async function AlojamentoLocal() {
           <h3 className="al-sub">Nos últimos meses</h3>
           <div className="al-meses" role="img" aria-label={`Registos por mês, ainda ativos: ${meses.map((m) => `${m.mes}, ${m.n}`).join("; ")}. O último mês ainda vai a meio.`}>
             {meses.map((m, k) => (
-              <div key={m.mes} className="al-mes" style={{ "--h": m.n / maxMes } as React.CSSProperties} data-atual={k === meses.length - 1 ? "" : undefined} title={`${MESES[Number(m.mes.slice(5)) - 1]} ${m.mes.slice(0, 4)}: ${numero(m.n, 0)}`}>
+              <div key={m.mes} className="al-mes" style={{ "--h": m.n / maxMes } as React.CSSProperties} data-atual={k === meses.length - 1 ? "" : undefined} title={`${MESES[Number(m.mes.slice(5)) - 1]} de ${m.mes.slice(0, 4)}: ${numero(m.n, 0)} registos ainda ativos${k === meses.length - 1 ? " (mês a meio)" : ""}`}>
                 <span className="al-mes-barra" />
                 <span className="al-mes-rotulo">{m.mes.endsWith("-01") || k === 0 ? `${MESES[Number(m.mes.slice(5)) - 1]} ’${m.mes.slice(2, 4)}` : ""}</span>
               </div>

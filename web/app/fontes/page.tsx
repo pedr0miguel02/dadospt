@@ -125,7 +125,7 @@ export default function Fontes() {
                 <li><strong>Portal da Transparência do SNS</strong>: atividade, acesso e recursos do Serviço Nacional de Saúde.</li>
                 <li><strong>OCDE</strong>: habitação, salários, carga fiscal sobre o trabalho e horas trabalhadas.</li>
                 <li><strong>Banco Mundial</strong>: indicadores de governação (Worldwide Governance Indicators) e os indicadores do desenvolvimento mundial que comparam Portugal com outros países.</li>
-                <li><strong>Instituto Português do Mar e da Atmosfera (IPMA)</strong>: avisos meteorológicos, perigo de incêndio rural e precipitação por concelho.</li>
+                <li><strong>Instituto Português do Mar e da Atmosfera (IPMA)</strong>: as medições horárias das estações meteorológicas, a previsão, os avisos, o perigo de incêndio rural, a precipitação por concelho, o índice ultravioleta, o estado do mar e os sismos.</li>
                 <li><strong>Recuperar Portugal e Agência para o Desenvolvimento e Coesão</strong>: fundos europeus do PRR e do Portugal 2030, publicados em dados.gov.pt.</li>
                 <li><strong>Direção-Geral das Autarquias Locais (DGAL)</strong>: dívida total e prazo médio de pagamentos de cada câmara municipal.</li>
                 <li><strong>Direção-Geral de Energia e Geologia (DGEG)</strong>: preço dos combustíveis em cada posto de abastecimento do continente.</li>

@@ -23,6 +23,7 @@ RECOLHAS = {
     "coeficiente_rendas": "Coeficiente de atualização das rendas (Diário da República, 2.ª série)",
     "alojamento_local": "Alojamento local (Turismo de Portugal, RNAL)",
     "qualidade_ar": "Qualidade do ar por estação (APA, pela Agência Europeia do Ambiente)",
+    "observacoes": "O tempo medido nas estações (IPMA)",
 }
 
 

@@ -13,7 +13,8 @@ import { IndiceUv } from "@/components/meteorologia/IndiceUv";
 import { Lua } from "@/components/meteorologia/Lua";
 import { Precipitacao } from "@/components/meteorologia/Precipitacao";
 import { Sismos } from "@/components/meteorologia/Sismos";
-import { dadosLua, dadosMeteorologia, dadosPrecipitacao, dadosTempo } from "@/lib/meteorologia";
+import { TempoAgora } from "@/components/meteorologia/TempoAgora";
+import { dadosLua, dadosMeteorologia, dadosObservacoes, dadosPrecipitacao, dadosTempo } from "@/lib/meteorologia";
 import { dataHora } from "@/lib/periodos";
 import { concelhos } from "@/lib/territorio";
 
@@ -33,6 +34,7 @@ export default async function Meteorologia() {
   const p = dadosPrecipitacao();
   const tempo = dadosTempo();
   const lua = dadosLua();
+  const obs = dadosObservacoes();
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   if (!d) notFound();
   const valoresPrec: Record<string, Record<string, number>> = {};
@@ -54,12 +56,32 @@ export default async function Meteorologia() {
           <IconeTema tema="meteorologia" tamanho={56} classe="tema-icone" />
           <h1>Meteorologia</h1>
           <p className="tema-resumo">
-            A previsão para os próximos dias, os avisos, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de
+            O tempo medido nas estações hora a hora, a previsão para os próximos dias, os avisos, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de
             cada concelho, as fases da Lua e os sismos, com os dados do Instituto Português do Mar e da Atmosfera e, para a Lua, do
             Observatório Naval dos Estados Unidos.
           </p>
           <p className="parlamento-nota">Dados do IPMA lidos a {dataHora(d.atualizado)}. Horas de Portugal continental.</p>
         </header>
+
+        {obs && obs.horas.length > 0 && (
+          <section className="parlamento-seccao ob-seccao" aria-labelledby="mt-agora">
+            <h2 id="mt-agora" className="titulo-seccao">
+              <IconeTema tema="meteorologia" tamanho={28} classe="titulo-icone" />
+              O tempo nas estações
+              <Info sobre="as medições das estações">
+                O que as estações meteorológicas automáticas do IPMA mediram em cada hora das últimas 24 horas, no continente, nos Açores
+                e na Madeira, tal como o IPMA publica. Os dados são lidos quatro vezes por dia, por isso a última hora pode ter algumas
+                horas. Toque ou passe por cima de uma estação para ver o valor.
+              </Info>
+            </h2>
+            <p className="ob-lead">
+              Medições até às {new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" }).format(new Date(obs.horas[obs.horas.length - 1]))}h
+              de {new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(new Date(obs.horas[obs.horas.length - 1]))},
+              lidas a {dataHora(obs.lido)}.
+            </p>
+            <TempoAgora d={obs} />
+          </section>
+        )}
 
         {tempo?.previsao && (
           <section className="mt-painel-seccao" aria-label="Previsão do tempo">
