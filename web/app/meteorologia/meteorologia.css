@@ -14,8 +14,9 @@
 .mt-dias-escolhido b { font-size: 1.05rem; color: var(--azulejo); }
 .mt-dias-ajuda { margin: -4px 0 12px; font-size: 0.8rem; color: var(--tinta-3); }
 .mt-dias-titulo b { color: var(--tinta); font-variant-numeric: tabular-nums; }
-.mt-dias-barras { display: flex; align-items: stretch; gap: 3px; list-style: none; margin: 0; padding: 0; }
-.mt-dias-barras li { flex: 1; min-width: 0; display: grid; grid-template-rows: 84px auto; gap: 4px; }
+.mt-dias-barras { display: flex; align-items: stretch; gap: 3px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+.mt-dias-barras::-webkit-scrollbar { display: none; }
+.mt-dias-barras li { flex: 1 0 24px; min-width: 24px; display: grid; grid-template-rows: 84px auto; gap: 4px; }
 .mt-dias-barras button { display: flex; align-items: flex-end; height: 100%; padding: 0; border: 0; border-radius: 4px 4px 0 0; background: transparent; cursor: pointer; }
 .mt-dias-barras button:hover { background: color-mix(in srgb, var(--azulejo) 8%, transparent); }
 .mt-dias-barras button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
@@ -30,7 +31,6 @@
   .mt-dias { padding: 12px 10px 8px; }
   .mt-dias-barras { gap: 1px; }
   .mt-dias-barras li { grid-template-rows: 64px auto; }
-  .mt-dias-barras li:nth-child(even):not(:last-child) .mt-dias-rotulo { visibility: hidden; }
 }
 
 /* Previsão */

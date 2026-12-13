@@ -7620,6 +7620,46 @@ series:
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/atendimentos-por-tipo-de-urgencia-hospitalar-link/
     por_confirmar: false
 
+  - id: pt.saude.espera-urgencias
+    slug: tempo-de-espera-nas-urgencias
+    nome: Tempo de espera nas urgências
+    rotulo: Continente
+    pergunta: Quanto tempo se espera nas urgências até ser visto por um médico?
+    explicacao: >-
+      Tempo médio, em minutos, entre a triagem e a primeira observação por um médico nas urgências dos
+      hospitais do SNS em Portugal continental, em cada dia. É a média de todos os doentes atendidos nesse
+      dia, de todas as cores da triagem de Manchester.
+    como_ler: >-
+      A triagem dá a cada doente uma cor, que diz a prioridade: os casos mais graves (vermelho e laranja)
+      são vistos muito mais depressa do que os menos urgentes (verde e azul), por isso a média junta esperas
+      muito diferentes. Só entram as urgências que registam os tempos da triagem de Manchester. Os Açores e
+      a Madeira têm serviços regionais de saúde e não entram nestes números. Os valores mudam com o dia da
+      semana e com a época do ano.
+    tema: saude
+    unidade: "minutos"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: diaria
+    polaridade: menos_melhor
+    atraso_tipico_dias: 3
+    validacao: {minimo: 0, maximo: 600}
+    fonte:
+      adaptador: sns
+      entidade: SNS
+      citacao: "Portal da Transparência do SNS, Atividade nos Cuidados de Saúde Hospitalares: Monitorização Sazonal, tempo médio de espera entre a triagem e a primeira observação médica (rede de urgência hospitalar), em minutos"
+      parametros:
+        conjuntos:
+          - {id: monitorizacao-sazonal-csh, diario: true, campo: valor, chave: indicador}
+      seletor: {regiao: "Portugal Continental", indicador: "Tempo médio de espera entre a triagem e a primeira observação médica (rede de urgência hospitalar)"}
+      url_publica: https://transparencia.sns.gov.pt/explore/dataset/monitorizacao-sazonal-csh/
+    variantes:
+      dimensao: regiao
+      titulo: Regiões de saúde
+      nome: "Tempo de espera nas urgências, região de saúde: {rotulo}"
+      valores: {"ARS Alentejo": "Alentejo", "ARS Algarve": "Algarve", "ARS Centro": "Centro", "ARS Lisboa e Vale do Tejo": "Lisboa e Vale do Tejo", "ARS Norte": "Norte"}
+      sufixos: {"ARS Alentejo": "alentejo", "ARS Algarve": "algarve", "ARS Centro": "centro", "ARS Lisboa e Vale do Tejo": "lvt", "ARS Norte": "norte"}
+    por_confirmar: false
+
   - id: pt.saude.espera-cirurgia
     slug: pessoas-a-espera-de-cirurgia
     nome: Pessoas à espera de cirurgia

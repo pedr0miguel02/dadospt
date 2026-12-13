@@ -199,6 +199,9 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
   // Comparações ligadas (por id)
   // Tipo de gráfico escolhido pelo leitor (null: o que faz sentido por omissão; ver mais abaixo).
   const [tipoEscolhido, setTipoEscolhido] = useState<TipoGrafico | null>(null);
+  // A tabela de valores das séries longas (diárias, semanais) só se desenha quando se abre: com
+  // milhares de linhas, fechada pesava na página sem ninguém a ver.
+  const [tabelaAberta, setTabelaAberta] = useState(false);
   const [ligadas, setLigadas] = useState<Set<string>>(() => {
     const s = new Set<string>();
     for (const g of vistas[0].grupos) {
@@ -1078,9 +1081,11 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
         </div>
       )}
 
-      <details className="tabela-valores">
+      <details className="tabela-valores" onToggle={(e) => setTabelaAberta((e.currentTarget as HTMLDetailsElement).open)}>
         <summary>Tabela de valores{unidadeCurta(mostrada.unidade) ? ` (${unidadeCurta(mostrada.unidade)})` : ""}</summary>
-        <TabelaValores referencia={principal} linhas={linhas.filter((l) => l.freq === principal.freq && (!l.regiao || linhas.filter((z) => z.regiao).length <= 4))} de={alcance[0]} ate={alcance[1]} />
+        {(tabelaAberta || principal.pontos.length <= 600) && (
+          <TabelaValores referencia={principal} linhas={linhas.filter((l) => l.freq === principal.freq && (!l.regiao || linhas.filter((z) => z.regiao).length <= 4))} de={alcance[0]} ate={alcance[1]} />
+        )}
       </details>
     </section>
   );

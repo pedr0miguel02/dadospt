@@ -5,7 +5,7 @@
 :root {
   --gp-PSD: #e8731a; --gp-CH: #1e2b66; --gp-PS: #d6337f; --gp-IL: #1aa9cc; --gp-L: #5e9d2f;
   --gp-PCP: #c41f2e; --gp-CDS-PP: #1c7fc4; --gp-BE: #85194a; --gp-JPP: #6a4ea3; --gp-PAN: #0e8478;
-  --voto-favor: #17924f; --voto-contra: #d23a3a; --voto-abstencao: #8e98a4; --voto-nenhum: #dfe4e2;
+  --voto-favor: #14804a; --voto-contra: #d23a3a; --voto-abstencao: #687380; --voto-nenhum: #dfe4e2;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
@@ -110,8 +110,8 @@
 .parlamento-numeros > div { display: grid; gap: 6px; align-content: start; padding: 18px 20px; background: var(--pedra); }
 .parlamento-numeros dt { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--tinta-2); }
 .numero-icone { color: var(--azulejo); flex: none; }
-.parlamento-numeros dd { margin: 0; font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 760; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
-.parlamento-numeros small { font-size: 0.82rem; color: var(--tinta-2); }
+.parlamento-numeros dd:not(.numero-nota) { margin: 0; font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 760; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
+.parlamento-numeros .numero-nota { font-size: 0.82rem; color: var(--tinta-2); }
 .parlamento-par { display: flex; gap: 14px; }
 .parlamento-par > span { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
@@ -281,8 +281,8 @@
 .governo-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 1px; background: var(--linha); border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linha); margin: 0; }
 .governo-numeros > div { display: grid; gap: 6px; align-content: start; padding: 16px 18px; background: var(--pedra); }
 .governo-numeros dt { font-size: 0.85rem; font-weight: 600; color: var(--tinta-2); }
-.governo-numeros dd { margin: 0; font-size: clamp(2.2rem, 3.6vw, 2.9rem); font-weight: 760; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
-.governo-numeros small { font-size: 0.8rem; color: var(--tinta-2); }
+.governo-numeros dd:not(.numero-nota) { margin: 0; font-size: clamp(2.2rem, 3.6vw, 2.9rem); font-weight: 760; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
+.governo-numeros .numero-nota { font-size: 0.8rem; color: var(--tinta-2); }
 .governo-sexos { display: grid; gap: 6px; }
 .governo-pictos { display: flex; flex-wrap: wrap; gap: 1px; }
 .governo-pictos svg { width: 9px; height: 18px; }

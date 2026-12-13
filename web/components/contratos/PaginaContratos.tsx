@@ -99,10 +99,10 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </header>
 
       <dl className="governo-numeros oe-numeros">
-        <div><dt>Contratos</dt><dd>{n(a.n)}</dd><small>registados no Portal BASE</small></div>
-        <div><dt>Valor</dt><dd>{eurosCurto(a.valor)}</dd><small>{euros(a.valor)}, sem IVA</small></div>
-        <div><dt>Ajuste direto</dt><dd>{pctTxt(a.ajuste_n, a.n)}</dd><small>dos contratos, e {pctTxt(a.ajuste_valor, a.valor)} do valor</small></div>
-        <div><dt>Câmaras municipais</dt><dd>{eurosCurto(totalCamaras)}</dd><small>{pctTxt(totalCamaras, a.valor)} do valor de todos os contratos</small></div>
+        <div><dt>Contratos</dt><dd>{n(a.n)}</dd><dd className="numero-nota">registados no Portal BASE</dd></div>
+        <div><dt>Valor</dt><dd>{eurosCurto(a.valor)}</dd><dd className="numero-nota">{euros(a.valor)}, sem IVA</dd></div>
+        <div><dt>Ajuste direto</dt><dd>{pctTxt(a.ajuste_n, a.n)}</dd><dd className="numero-nota">dos contratos, e {pctTxt(a.ajuste_valor, a.valor)} do valor</dd></div>
+        <div><dt>Câmaras municipais</dt><dd>{eurosCurto(totalCamaras)}</dd><dd className="numero-nota">{pctTxt(totalCamaras, a.valor)} do valor de todos os contratos</dd></div>
       </dl>
 
       <section className="parlamento-seccao" aria-labelledby="ct-evolucao">

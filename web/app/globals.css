@@ -267,6 +267,14 @@ button, input, select { font: inherit; color: inherit; }
   overflow-x: auto; scrollbar-width: none;
 }
 .nav-principal::-webkit-scrollbar { display: none; }
+/* Abaixo de 1240 px o menu desliza para o lado: um esbatido à direita mostra que há mais entradas. */
+@media (max-width: 1239px) {
+  .nav-principal::after {
+    content: ""; flex: none; align-self: stretch; width: 44px; position: sticky; right: -12px; margin-right: -12px;
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--pedra) 96%, transparent) 70%);
+    pointer-events: none;
+  }
+}
 @media (min-width: 1000px) { .nav-principal { width: calc(100% + 80px); margin: 6px -40px 0; padding: 0 36px 6px; } }
 @media (min-width: 1240px) { .nav-principal { order: 0; width: auto; margin: 0; padding: 0; overflow: visible; } }
 /* Numa só linha, o nome e o subtítulo do logótipo cabem inteiros: o menu aperta um pouco. */
@@ -511,12 +519,33 @@ button, input, select { font: inherit; color: inherit; }
 .recentes-lista-curta time { font-size: 1rem; }
 .abertura-novidades-mais { justify-self: start; font-size: 0.88rem; color: var(--azulejo); }
 
+/* Caixa de procura da abertura: abre a procura do cabeçalho (components/CaixaProcura.tsx) */
+.caixa-procura {
+  display: flex; align-items: center; gap: 12px; width: 100%; max-width: 30rem; min-width: 0;
+  padding: 12px 12px 12px 18px; border: 1px solid var(--linha); border-radius: 999px;
+  background: var(--superficie); color: var(--tinta-3); font: inherit; font-size: 1rem; text-align: left; cursor: text;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s var(--curva), box-shadow 0.25s var(--curva);
+}
+.caixa-procura:hover { border-color: var(--tinta-3); box-shadow: var(--sombra); }
+.caixa-procura:active { scale: 0.995; }
+.caixa-procura svg { flex: none; color: var(--tinta-2); }
+.caixa-procura-texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caixa-procura kbd {
+  flex: none; font: inherit; font-size: 0.72rem; line-height: 1; padding: 4px 7px; border-radius: 6px;
+  border: 1px solid var(--linha); color: var(--tinta-3); background: var(--pedra);
+}
+@media (hover: none) { .caixa-procura kbd { display: none; } }
+@media (max-width: 479px) { .caixa-procura { font-size: 0.95rem; padding-left: 16px; gap: 10px; } .caixa-procura kbd { display: none; } }
+
 /* --- Símbolo da abertura ------------------------------------------------------------------- */
 /* O símbolo do site em grande, ao lado do título, com a animação do logótipo (ver .marca). */
 
 .abertura-simbolo { display: grid; place-items: center; width: min(100%, 420px); aspect-ratio: 1; justify-self: center; }
 @media (min-width: 960px) { .abertura-simbolo { justify-self: center; } }
 @media (max-width: 959px) { .abertura-simbolo { width: min(64vw, 260px); justify-self: start; } }
+/* No telemóvel, o símbolo grande empurrava os números para baixo: o logótipo já está no cabeçalho. */
+@media (max-width: 699px) { .abertura-simbolo { display: none; } }
 .abertura-marca { width: 92%; height: auto; }
 
 /* --- Mapa da Europa (página /europa) ------------------------------------------------------- */
@@ -726,6 +755,11 @@ button, input, select { font: inherit; color: inherit; }
 
 .painel { margin-top: 26px; border-top: 2px solid var(--tinta); }
 .painel-tema { display: grid; gap: 12px; padding: 18px 0 20px; border-bottom: 1px solid var(--linha); }
+/* O painel tem centenas de quadrados: o navegador só os desenha quando o tema se aproxima do ecrã.
+   A altura reservada é uma estimativa pelo número de quadrados (--n); depois fica a medida real. */
+.painel-tema { content-visibility: auto; contain-intrinsic-size: auto calc(var(--n, 12) / 2 * 122px + 70px); }
+@media (min-width: 481px) { .painel-tema { contain-intrinsic-size: auto calc(var(--n, 12) / 4 * 128px + 70px); } }
+@media (min-width: 1240px) { .painel-tema { contain-intrinsic-size: auto calc(var(--n, 12) / 6 * 136px + 40px); } }
 @media (min-width: 860px) { .painel-tema { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; } }
 .painel-tema-nome { font-size: 1.08rem; font-weight: 780; font-stretch: 110%; line-height: 1.15; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 @media (min-width: 860px) { .painel-tema-nome { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; padding-top: 6px; } }
@@ -848,6 +882,37 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .calendario-atraso { color: var(--agravamento); }
 
 .atalhos { display: grid; gap: 14px; }
+/* «Explorar o Lusómetro»: as partes do site logo a seguir aos indicadores principais */
+.explorar { margin-top: 88px; }
+.atalhos-grelha { margin-top: 26px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.atalhos-grelha li { display: grid; }
+.atalhos-grelha .atalho { padding: 22px 22px 24px; align-content: start; }
+.atalhos-grelha .atalho-titulo { font-size: 1.25rem; }
+@media (max-width: 559px) {
+  .atalhos-grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .atalhos-grelha .atalho { padding: 16px 16px 18px; gap: 6px; }
+  .atalhos-grelha .atalho .icone { margin-bottom: 2px; }
+  .atalhos-grelha .atalho-titulo { font-size: 1.05rem; }
+  .atalhos-grelha .atalho > span:not(.atalho-titulo) { display: none; }
+}
+
+/* Índices de uma parte do site (/simuladores, /eleicoes): cartões com pictograma e resumo */
+.indice-cartoes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); padding-bottom: 56px; }
+.indice-cartoes li { display: grid; }
+.indice-cartao {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icone nome" "icone resumo" "icone total";
+  column-gap: 14px; row-gap: 4px; align-content: start; padding: 18px 20px 20px;
+  border: 1px solid var(--linha); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-decoration: none;
+  transition: border-color 0.2s var(--curva), transform 0.3s var(--mola), box-shadow 0.3s var(--curva);
+}
+.indice-cartao .icone { grid-area: icone; color: var(--azulejo); margin-top: 1px; transition: transform 0.4s var(--mola); }
+.indice-cartao-nome { grid-area: nome; font-size: 1.1rem; font-weight: 760; font-stretch: 110%; line-height: 1.2; }
+.indice-cartao-resumo { grid-area: resumo; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.45; }
+.indice-cartao-total { grid-area: total; color: var(--tinta-3); font-size: 0.82rem; padding-top: 2px; }
+.indice-cartao:hover { border-color: var(--tinta-3); transform: translateY(-2px); box-shadow: var(--sombra); }
+.indice-cartao:hover .icone { transform: scale(1.1) rotate(-4deg); }
+.indice-cartao:active { scale: 0.99; }
+
 .atalho {
   display: grid; gap: 8px; padding: 26px 26px 28px; border-radius: var(--raio);
   background: var(--basalto); color: #c9d0d8; text-decoration: none;
@@ -944,6 +1009,17 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
   }
 }
 .indicador-titulo { grid-area: titulo; display: grid; gap: 18px; align-content: start; container-type: inline-size; }
+/* No telemóvel, o valor aparece logo a seguir ao título e à explicação; o «Como interpretar» vem
+   depois do cartão (antes empurrava o número para fora do primeiro ecrã). */
+@media (max-width: 959px) {
+  .indicador-cabeca { grid-template-areas: none; container-type: inline-size; }
+  .indicador-titulo { display: contents; }
+  .indicador-titulo > h1 { order: 1; }
+  .indicador-titulo > .indicador-lead { order: 2; margin-top: -6px; }
+  .indicador-cabeca > .indicador-lado { order: 3; grid-area: auto; }
+  .indicador-titulo > .nota-leitura { order: 4; }
+  .indicador-cabeca > .indicador-pe { order: 5; grid-area: auto; }
+}
 .indicador-pe { grid-area: pe; display: grid; gap: 14px; align-content: end; }
 .indicador-titulo h1 {
   /* A palavra mais comprida do título (--letras, posto pela página) tem de caber inteira numa linha:
@@ -1067,7 +1143,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 
 .seccao-indicador { padding-top: 56px; }
 .nota-leitura { margin-top: 28px; display: grid; gap: 6px; max-width: 72ch; padding: 18px 22px; border-left: 3px solid var(--azulejo); background: var(--superficie); border-radius: 0 12px 12px 0; }
-.nota-leitura h3 { font-size: 1rem; font-weight: 720; font-stretch: 108%; }
+.nota-leitura-titulo { font-size: 1rem; font-weight: 720; font-stretch: 108%; }
 .nota-leitura p { color: var(--tinta-2); }
 .nota-leitura-texto { display: grid; gap: 6px; }
 @media (prefers-reduced-motion: no-preference) { .nota-leitura-texto { animation: nota-troca 0.35s var(--saida); } }
@@ -1229,7 +1305,7 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 @media (min-width: 960px) { .leituras-duas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }
 .leituras .nota-leitura { margin-top: 0; max-width: none; }
 .indicador-titulo .nota-leitura { margin-top: 0; padding: 12px 16px; max-width: 62ch; }
-.indicador-titulo .nota-leitura h3 { font-size: 0.9rem; }
+.indicador-titulo .nota-leitura-titulo { font-size: 0.9rem; }
 .indicador-titulo .nota-leitura p { font-size: 0.94rem; line-height: 1.55; }
 .evolucao { display: grid; gap: 8px; }
 .evolucao h3 { font-size: 1.02rem; font-weight: 740; font-stretch: 108%; }
@@ -2556,7 +2632,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 }
 
 /* Mulheres e homens: as duas cores das contas por sexo (sempre com o pictograma ou o nome ao lado) */
-:root { --mulheres: #c8466e; --homens: #2443b5; }
+:root { --mulheres: #b13a5f; --homens: #2443b5; }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --mulheres: #ff8fa8; --homens: #8da2ff; } }
 :root[data-theme="dark"] { --mulheres: #ff8fa8; --homens: #8da2ff; }
 .cor-mulheres { color: var(--mulheres); }

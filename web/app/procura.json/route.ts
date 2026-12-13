@@ -3,6 +3,6 @@ import { indiceProcura } from "@/lib/procura";
 
 export const dynamic = "force-static";
 
-export function GET() {
-  return Response.json(indiceProcura());
+export async function GET() {
+  return Response.json(await indiceProcura());
 }

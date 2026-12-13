@@ -164,22 +164,22 @@ export default function PaginaPresidente() {
             <div>
               <dt>Decretos recebidos</dt>
               <dd>{n(recebidos)}</dd>
-              <small>desde o início da legislatura</small>
+              <dd className="numero-nota">desde o início da legislatura</dd>
             </div>
             <div>
               <dt>Promulgados</dt>
               <dd className="pr-cor-favor">{n(promulgados.length)}</dd>
-              <small>passaram a lei</small>
+              <dd className="numero-nota">passaram a lei</dd>
             </div>
             <div>
               <dt>Vetos</dt>
               <dd className="pr-cor-contra">{n(vetos.length)}</dd>
-              <small>{n(vetos.filter((v) => v.tribunal_constitucional).length)} depois de acórdão do Tribunal Constitucional</small>
+              <dd className="numero-nota">{n(vetos.filter((v) => v.tribunal_constitucional).length)} depois de acórdão do Tribunal Constitucional</dd>
             </div>
             <div>
               <dt>À espera de decisão</dt>
               <dd>{n(pendentes.length)}</dd>
-              <small>já enviados para Belém</small>
+              <dd className="numero-nota">já enviados para Belém</dd>
             </div>
           </dl>
         </section>

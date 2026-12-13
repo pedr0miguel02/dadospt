@@ -29,7 +29,7 @@ export function Logotipo({ classe = "", anima = false }: { classe?: string; anim
 }
 
 /** As eleições do menu, por ordem alfabética, com quantas há e desde quando. */
-function menuEleicoes(): ItemMenu[] {
+export function menuEleicoes(): ItemMenu[] {
   const leg = nacionais("legislativas").eleicoes;
   const pres = nacionais("presidenciais").eleicoes;
   const eur = nacionais("europeias").eleicoes;
@@ -52,7 +52,7 @@ function menuEleicoes(): ItemMenu[] {
 }
 
 /** Os simuladores do menu, por ordem alfabética. */
-const MENU_SIMULADORES: ItemMenu[] = [
+export const MENU_SIMULADORES: ItemMenu[] = [
   { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
   { href: "/simuladores/dias-para-o-estado", nome: "Dias para o Estado", icone: "dia-fiscal", resumo: "Até que dia do ano o salário paga impostos." },
   { href: "/simuladores/escudos", nome: "Escudos e euros", icone: "escudos", resumo: "A conversão nos dois sentidos, à taxa fixa." },

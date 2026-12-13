@@ -51,7 +51,7 @@ export function ComoInterpretar({ texto, agregado, freq }: {
   const corpo = oficial ?? daVista ?? (alvo && estado?.agregada ? (agregado ?? texto) : texto);
   return (
     <div className="nota-leitura" aria-live="polite">
-      <h3>Como interpretar</h3>
+      <h2 className="nota-leitura-titulo">Como interpretar</h2>
       <div key={`${estado?.serie.id ?? ""}|${alvo ?? freq}`} className="nota-leitura-texto">
         {frase && <p>{frase}</p>}
         <p>{textoComNumeros(corpo)}</p>

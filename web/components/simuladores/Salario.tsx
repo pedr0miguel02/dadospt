@@ -751,12 +751,12 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
           <div className="sim-destino-trab">
             <dt>Trabalhador recebe</dt>
             <dd><Euros v={trabalhador} /></dd>
-            <small>{numero((trabalhador / total) * 100, 1)} % do gasto total</small>
+            <dd className="numero-nota">{numero((trabalhador / total) * 100, 1)} % do gasto total</dd>
           </div>
           <div className="sim-destino-estado">
             <dt>O Estado recebe</dt>
             <dd><Euros v={v.estado} /></dd>
-            <small>{numero(pctEstado, 1)} % do gasto total</small>
+            <dd className="numero-nota">{numero(pctEstado, 1)} % do gasto total</dd>
           </div>
         </dl>
         <div>

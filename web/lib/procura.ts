@@ -1,14 +1,17 @@
 import type { ItemProcura } from "@/components/Procurar";
 
 import { lerDistritos, paginas } from "./dados";
+import { concelhos, DISTRITOS } from "./territorio";
 import { NOME_TEMA, TEMAS } from "./temas";
 
 /**
- * Tudo o que a caixa «Procurar» encontra: temas, simuladores e indicadores. Fica num ficheiro
+ * Tudo o que a caixa «Procurar» encontra: temas, simuladores, indicadores, concelhos e distritos. Fica num ficheiro
  * estático (/procura.json) que a caixa só pede quando se abre; antes ia dentro de cada página
  * do site e pesava cerca de 85 kB em cada uma, repetidos em todas as publicações.
  */
-export function indiceProcura(): ItemProcura[] {
+export async function indiceProcura(): Promise<ItemProcura[]> {
+  const nomeDistrito = new Map(DISTRITOS.map((d) => [d.codigo, d.nome]));
+  const regiao = (codigo: string) => (codigo === "20" ? "Região Autónoma dos Açores" : codigo === "30" ? "Região Autónoma da Madeira" : `distrito de ${nomeDistrito.get(codigo) ?? ""}`);
   return [
     ...TEMAS.map((t) => ({ href: `/temas/${t.id}`, nome: t.nome, detalhe: "Tema", icone: t.id, tipo: "tema" as const, termos: t.resumo })),
     { href: "/simuladores/dias-para-o-estado", nome: "Até que dia trabalho para o Estado?", detalhe: "Simulador", icone: "dia-fiscal", tipo: "tema" as const, termos: "dias para o estado dia de trabalho impostos contribuições carga fiscal libertação independência IRS IVA segurança social combustíveis IUC IMI salário" },
@@ -28,6 +31,23 @@ export function indiceProcura(): ItemProcura[] {
       tipo: "indicador" as const,
       // Os indicadores com a secção «Por distrito» também se encontram pelo nome do distrito
       termos: [p.ficheiro.pergunta ?? "", ...(lerDistritos(p.ficheiro.id)?.distritos.map((d) => d.nome) ?? [])].join(" "),
+    })),
+    // Os concelhos e os distritos, para se chegar à página de cada um escrevendo o nome
+    ...(await concelhos()).map((c) => ({
+      href: `/concelhos/${c.slug}`,
+      nome: c.nome,
+      detalhe: `Concelho, ${regiao(c.distrito)}`,
+      icone: "camara",
+      tipo: "tema" as const,
+      termos: `concelho município câmara municipal ${nomeDistrito.get(c.distrito) ?? ""}`,
+    })),
+    ...DISTRITOS.map((d) => ({
+      href: `/distritos/${d.slug}`,
+      nome: d.nome,
+      detalhe: d.codigo === "20" || d.codigo === "30" ? "Região autónoma" : "Distrito",
+      icone: "capital",
+      tipo: "tema" as const,
+      termos: "distrito região autónoma",
     })),
   ];
 }

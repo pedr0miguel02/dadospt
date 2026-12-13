@@ -13,6 +13,31 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Clareza para quem chega, espera nas urgências e acessibilidade (13 dez., madrugada)
+
+- **Página inicial**: caixa de procura na abertura (abre a procura do cabeçalho, `components/CaixaProcura.tsx`);
+  secção "Explorar o Lusómetro" logo a seguir aos indicadores principais, com as partes do site (Calendário,
+  Concelhos, Fundos europeus, Infográficos, Meteorologia, Política, Portugal na Europa, Simuladores), que antes
+  estavam no fim da página; no fim ficam só Comparar e Fontes. No telemóvel, o símbolo grande da abertura sai (o
+  logótipo está no cabeçalho). O painel fica igual, mas cada tema só é desenhado quando se aproxima do ecrã
+  (`content-visibility`).
+- **Procura**: encontra também os 308 concelhos e os distritos (`lib/procura.ts`).
+- **Páginas novas** `/simuladores` e `/eleicoes` (Política), com cartões de cada parte (`components/IndiceCartoes.tsx`).
+- **Menu no telemóvel**: as entradas que não cabem esbatem-se à direita, para se perceber que o menu desliza.
+- **Página de cada indicador no telemóvel**: o cartão do valor vem logo a seguir à explicação; o "Como interpretar"
+  passa para depois do cartão.
+- **Tempo de espera nas urgências** (`pt.saude.espera-urgencias`, diário desde nov. 2016, continente e as cinco
+  regiões de saúde): Portal da Transparência do SNS, conjunto `monitorizacao-sazonal-csh` (CC BY), tempo médio entre
+  a triagem e a primeira observação médica. Novo modo `diario` no adaptador `sns`. Os tempos de cada hospital hora a
+  hora (portal do SNS) ficaram de fora: não têm licença de reutilização indicada.
+- **Qualidade do ar em tempo real**: não entrou. O índice europeu da AEA junta dados não verificados com uma
+  previsão do Copernicus, e a APA (QualAr) não publica os valores em tempo real com API e licença claras.
+- **Acessibilidade e velocidade** (Lighthouse no telemóvel): títulos por ordem (o "Como interpretar" é h2), listas
+  de números com `dd` em vez de `small`, contraste das cores dos votos, da Segurança Social no simulador do salário,
+  das mulheres, das medalhas e das contagens nas páginas dos países, e barras dos dias de chuva com pelo menos
+  24 px (deslizam no telemóvel). A tabela de valores das séries longas (diárias, semanais) só se desenha quando se
+  abre: na página da taxa de câmbio efetiva, o tempo de bloqueio caiu de cerca de 6 s para 1 s (medido aqui).
+
 ## Cada país da UE: como se governa, comissário europeu, comités da UE e números do Eurostat (12 dez., noite)
 
 - **"Como se governa"** (`components/europa/FichaPais.tsx`): o texto do sistema político da página de cada país

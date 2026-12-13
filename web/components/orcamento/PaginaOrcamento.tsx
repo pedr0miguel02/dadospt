@@ -77,10 +77,10 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       )}
 
       <dl className="governo-numeros oe-numeros">
-        <div><dt>Propostas de alteração</dt><dd>{n(o.propostas)}</dd><small>apresentadas pelos deputados</small></div>
-        <div><dt>Aprovadas</dt><dd className="pr-cor-favor">{n(o.aprovadas)}</dd><small>{pct(o.aprovadas, o.propostas)}&nbsp;% do total, algumas só em parte</small></div>
-        <div><dt>Rejeitadas</dt><dd className="pr-cor-contra">{n(o.rejeitadas)}</dd><small>{pct(o.rejeitadas, o.propostas)}&nbsp;% do total</small></div>
-        <div><dt>Outras</dt><dd>{n(o.outras)}</dd><small>retiradas, não admitidas ou prejudicadas</small></div>
+        <div><dt>Propostas de alteração</dt><dd>{n(o.propostas)}</dd><dd className="numero-nota">apresentadas pelos deputados</dd></div>
+        <div><dt>Aprovadas</dt><dd className="pr-cor-favor">{n(o.aprovadas)}</dd><dd className="numero-nota">{pct(o.aprovadas, o.propostas)}&nbsp;% do total, algumas só em parte</dd></div>
+        <div><dt>Rejeitadas</dt><dd className="pr-cor-contra">{n(o.rejeitadas)}</dd><dd className="numero-nota">{pct(o.rejeitadas, o.propostas)}&nbsp;% do total</dd></div>
+        <div><dt>Outras</dt><dd>{n(o.outras)}</dd><dd className="numero-nota">retiradas, não admitidas ou prejudicadas</dd></div>
       </dl>
 
       <section className="parlamento-seccao" aria-labelledby="oe-partidos">

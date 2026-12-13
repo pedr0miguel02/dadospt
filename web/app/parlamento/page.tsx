@@ -78,18 +78,20 @@ function Governo({ g }: { g: GovernoPortal }) {
           <div>
             <dt>Ministérios</dt>
             <dd>{ministros.length}</dd>
-            <small className="governo-sexos" aria-label={`${ministras} ministras e ${ministros.length - ministras} ministros`}>
+            <dd className="numero-nota governo-sexos">
               <PictosSexo pessoas={ministros} />
               <span aria-hidden="true"><b className="cor-mulheres">{ministras}</b> ministras, <b className="cor-homens">{ministros.length - ministras}</b> ministros</span>
-            </small>
+              <span className="sr-only">{`${ministras} ministras e ${ministros.length - ministras} ministros`}</span>
+            </dd>
           </div>
           <div>
             <dt>Secretários de Estado</dt>
             <dd>{secretarios.length}</dd>
-            <small className="governo-sexos" aria-label={`${secretarias} secretárias e ${secretarios.length - secretarias} secretários de Estado`}>
+            <dd className="numero-nota governo-sexos">
               <PictosSexo pessoas={secretarios} />
               <span aria-hidden="true"><b className="cor-mulheres">{secretarias}</b> secretárias, <b className="cor-homens">{secretarios.length - secretarias}</b> secretários</span>
-            </small>
+              <span className="sr-only">{`${secretarias} secretárias e ${secretarios.length - secretarias} secretários de Estado`}</span>
+            </dd>
           </div>
         </dl>
       </div>
@@ -241,25 +243,25 @@ export default function Parlamento() {
             <div>
               <dt><Pictograma nome="iniciativas" />Iniciativas</dt>
               <dd>{n(resumo.iniciativas)}</dd>
-              <small>{n(doTipo("Projeto de Lei"))} projetos e {n(doTipo("Proposta de Lei"))} propostas de lei</small>
+              <dd className="numero-nota">{n(doTipo("Projeto de Lei"))} projetos e {n(doTipo("Proposta de Lei"))} propostas de lei</dd>
             </div>
             <div>
               <dt><Pictograma nome="votacoes" />Votações</dt>
               <dd>{n(resumo.votacoes)}</dd>
-              <small className="parlamento-par">
+              <dd className="numero-nota parlamento-par">
                 <span title="Aprovadas"><VotoIcone sentido="favor" tamanho={15} />{n(resumo.aprovadas)}</span>
                 <span title="Rejeitadas"><VotoIcone sentido="contra" tamanho={15} />{n(resumo.rejeitadas)}</span>
-              </small>
+              </dd>
             </div>
             <div>
               <dt><Pictograma nome="unanimes" />Por unanimidade</dt>
               <dd>{n(resumo.unanimes)}</dd>
-              <small>aprovadas com o voto de todos</small>
+              <dd className="numero-nota">aprovadas com o voto de todos</dd>
             </div>
             <div>
               <dt><Pictograma nome="leis" />Leis publicadas</dt>
               <dd>{n(resumo.leis)}</dd>
-              <small>e {n(resumo.resolucoes)} resoluções</small>
+              <dd className="numero-nota">e {n(resumo.resolucoes)} resoluções</dd>
             </div>
           </dl>
         </section>

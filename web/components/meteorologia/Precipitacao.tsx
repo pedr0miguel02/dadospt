@@ -5,7 +5,7 @@
  * guardados: a altura de cada barra é o número de concelhos com 1 mm ou mais nesse dia; escolher
  * uma barra mostra esse dia no mapa.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { MapaTerritorio } from "@/components/MapaTerritorio";
 import type { ClasseMapa } from "@/lib/escalaMapa";
@@ -28,6 +28,13 @@ const diaLongo = (d: string) => DIA_LONGO.format(data(d)).replace(/^./, (c) => c
 
 export function Precipitacao({ datas, valores, url }: { datas: string[]; valores: Record<string, Record<string, number>>; url: string }) {
   const [geo, setGeo] = useState<Geometria | null>(null);
+  // No telemóvel as barras deslizam para o lado (cada uma tem pelo menos 24 px, para se tocar sem
+  // errar o dia): começa nos dias mais recentes, à direita.
+  const barras = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = barras.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
   // Abre no dia mais recente com chuva em algum concelho (um dia seco daria um mapa vazio); sem nenhum, o último
   const [periodo, setPeriodo] = useState(() => [...datas].reverse().find((d) => Object.values(valores[d] ?? {}).some((v) => v >= 1)) ?? datas[datas.length - 1]);
   useEffect(() => {
@@ -51,7 +58,7 @@ export function Precipitacao({ datas, valores, url }: { datas: string[]; valores
           )}
         </div>
         <p className="mt-dias-ajuda">Cada barra é um dia: quanto mais alta, mais concelhos tiveram chuva. Escolha um dia para o ver no mapa.</p>
-        <ol className="mt-dias-barras">
+        <ol className="mt-dias-barras" ref={barras}>
           {comChuva.map((x, k) => {
             const primeiroDoMes = k === 0 || x.d.slice(8) === "01";
             return (

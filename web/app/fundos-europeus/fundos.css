@@ -3,7 +3,7 @@
 .fu-programa { display: grid; gap: 12px; align-content: start; }
 .fu-programa h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.25rem; font-stretch: 112%; letter-spacing: -0.01em; }
 .fu-programa .governo-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.fu-programa .governo-numeros dd { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.fu-programa .governo-numeros dd:not(.numero-nota) { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
 .fu-programa > .fu-barra { height: 14px; }
 
 .fu-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }

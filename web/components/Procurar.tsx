@@ -124,8 +124,14 @@ export function Procurar() {
         setAberto(true);
       }
     };
+    // A caixa da página inicial (components/CaixaProcura.tsx) abre esta mesma procura.
+    const abrir = () => setAberto(true);
     window.addEventListener("keydown", f);
-    return () => window.removeEventListener("keydown", f);
+    window.addEventListener("lusometro:procurar", abrir);
+    return () => {
+      window.removeEventListener("keydown", f);
+      window.removeEventListener("lusometro:procurar", abrir);
+    };
   }, []);
   const carregar = () => {
     if (indice) return;
@@ -168,7 +174,7 @@ export function Procurar() {
         <form method="dialog" className="procura-caixa" onSubmit={(e) => e.preventDefault()}>
           <div className="procura-campo">
             <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
-            <label htmlFor="procura-q" className="sr-only">Procurar um indicador ou tema</label>
+            <label htmlFor="procura-q" className="sr-only">Procurar um indicador, um tema ou um concelho</label>
             <input
               id="procura-q"
               ref={entrada}
@@ -179,7 +185,7 @@ export function Procurar() {
                 if (e.key === "ArrowUp") { setSel((s) => Math.max(0, s - 1)); e.preventDefault(); }
                 if (e.key === "Enter" && resultados[sel]) ir(resultados[sel].href);
               }}
-              placeholder="Indicador ou tema"
+              placeholder="Indicador, tema ou concelho"
               autoComplete="off"
               spellCheck={false}
               role="combobox"

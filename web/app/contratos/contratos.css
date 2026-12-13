@@ -62,7 +62,7 @@
 .ct-mun-n, .ct-mun-ajuste { text-align: right; color: var(--tinta-2); font-size: 0.8rem; }
 
 @media (max-width: 760px) {
-  .pagina-contratos .oe-numeros dd { font-size: 1.85rem; }
+  .pagina-contratos .oe-numeros dd:not(.numero-nota) { font-size: 1.85rem; }
   .ct-grupos { flex-direction: column; }
   .ct-barras li { grid-template-columns: minmax(0, 1fr) 110px; }
   .ct-barras-barra { grid-column: 1 / -1; grid-row: 2; }

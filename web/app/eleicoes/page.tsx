@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+
+import { IconeTema } from "@/components/IconeTema";
+import { IndiceCartoes } from "@/components/IndiceCartoes";
+import { menuEleicoes } from "@/components/Moldura";
+import { Pagina } from "@/components/Pagina";
+
+export const metadata: Metadata = {
+  title: "Política: eleições, Parlamento e contas públicas",
+  description: "Resultados de todas as eleições, o Parlamento, o Presidente da República, o Orçamento do Estado, os contratos públicos, os fundos europeus e as finanças das câmaras.",
+  alternates: { canonical: "/eleicoes" },
+};
+
+export default function Politica() {
+  return (
+    <Pagina>
+      <div className="pagina-tema">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+        </nav>
+        <header className="tema-cabeca">
+          <IconeTema tema="eleicoes" tamanho={56} classe="tema-icone" />
+          <h1>Política</h1>
+          <p className="tema-resumo">Os resultados de todas as eleições, o Parlamento e o Presidente da República, e o destino do dinheiro público.</p>
+        </header>
+        <IndiceCartoes itens={menuEleicoes()} />
+      </div>
+    </Pagina>
+  );
+}

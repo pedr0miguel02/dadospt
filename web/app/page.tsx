@@ -3,6 +3,7 @@ import Link from "@/components/Ligacao";
 import { ViewTransition } from "react";
 
 import { AzulejosLaterais } from "@/components/AzulejosLaterais";
+import { CaixaProcura } from "@/components/CaixaProcura";
 import { IconeTema } from "@/components/IconeTema";
 import { MarcaViva } from "@/components/MarcaViva";
 import { MeusConcelhos } from "@/components/MeusConcelhos";
@@ -21,6 +22,18 @@ import { dataCurta, dataHora, periodoCurto, periodoLongo } from "@/lib/periodos"
 import { NOME_TEMA, TEMAS } from "@/lib/temas";
 import { estadoDe, SETA, variacaoCurta } from "@/lib/ladrilho";
 import { URL_SITE, X_URL } from "@/lib/site";
+
+/** As partes do site, na secção «Explorar o Lusómetro» (por ordem alfabética). */
+const EXPLORAR = [
+  { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
+  { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada um dos 308 concelhos, com o mapa e a posição no país." },
+  { href: "/fundos-europeus", icone: "financas-publicas", titulo: "Fundos europeus", texto: "O que o PRR e o Portugal 2030 já aprovaram e pagaram, em cada concelho." },
+  { href: "/infograficos", icone: "infograficos", titulo: "Infográficos", texto: "Os números principais do país, desenhados a partir dos dados oficiais." },
+  { href: "/meteorologia", icone: "meteorologia", titulo: "Meteorologia", texto: "Avisos do IPMA, perigo de incêndio rural e a chuva em cada concelho." },
+  { href: "/eleicoes", icone: "eleicoes", titulo: "Política", texto: "Resultados de todas as eleições, o Parlamento e o Orçamento do Estado." },
+  { href: "/europa", icone: "europa", titulo: "Portugal na Europa", texto: "A posição de Portugal entre os 27 países da União Europeia." },
+  { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, investimento e outros." },
+];
 
 /** Os seis indicadores principais, por ordem. */
 const PRINCIPAIS = ["crescimento-do-pib", "inflacao", "desemprego", "salario-medio", "preco-das-casas", "divida-publica"];
@@ -60,6 +73,7 @@ export default function Inicio() {
           <p className="abertura-intro">
             {total.toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores sobre Portugal. {comEuropa} com comparação europeia.
           </p>
+          <CaixaProcura />
           <div className="abertura-acoes">
             <Link href="/indicadores" className="botao-principal">Explorar os indicadores</Link>
             <Link href="/europa" className="botao-secundario">Portugal na Europa</Link>
@@ -115,11 +129,27 @@ export default function Inicio() {
         </ol>
       </section>
 
+      {/* O que há no site, logo a seguir aos números principais, para quem chega pela primeira vez. */}
+      <section className="explorar" aria-labelledby="explorar">
+        <h2 id="explorar" className="titulo-seccao">Explorar o Lusómetro</h2>
+        <ul className="atalhos atalhos-grelha">
+          {EXPLORAR.map((a) => (
+            <li key={a.href}>
+              <Link href={a.href} className="atalho">
+                <IconeTema tema={a.icone} tamanho={32} />
+                <span className="atalho-titulo">{a.titulo}</span>
+                <span>{a.texto}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="painel-seccao" aria-labelledby="painel">
         <h2 id="painel" className="titulo-seccao">Painel de indicadores</h2>
         <div className="painel">
           {temas.map(({ tema, itens }) => (
-            <section key={tema.id} className="painel-tema" aria-labelledby={`p-${tema.id}`}>
+            <section key={tema.id} className="painel-tema" aria-labelledby={`p-${tema.id}`} style={{ "--n": itens.length } as React.CSSProperties}>
               <h3 id={`p-${tema.id}`} className="painel-tema-nome">
                 <Link href={`/temas/${tema.id}`}>
                   <IconeTema tema={tema.id} tamanho={22} />
@@ -169,40 +199,15 @@ export default function Inicio() {
         </section>
 
         <nav className="atalhos" aria-label="Outras formas de consultar">
-          <Link href="/infograficos" className="atalho">
-            <IconeTema tema="infograficos" tamanho={36} />
-            <span className="atalho-titulo">Portugal em infográficos</span>
-            <span>Os números principais do país, desenhados e animados a partir dos dados oficiais, sempre atualizados.</span>
-          </Link>
-          <Link href="/europa" className="atalho">
-            <IconeTema tema="europa" tamanho={36} />
-            <span className="atalho-titulo">Portugal na Europa</span>
-            <span>A posição de Portugal entre os 27 Estados-{"\u2060"}membros, com as médias da União Europeia e da Zona Euro.</span>
-          </Link>
-          <Link href="/fontes" className="atalho">
-            <IconeTema tema="fontes" tamanho={36} />
-            <span className="atalho-titulo">Fontes e metodologia</span>
-            <span>De onde vem cada número e como é verificado.</span>
-          </Link>
           <Link href="/comparar" className="atalho">
             <IconeTema tema="comparar" tamanho={36} />
             <span className="atalho-titulo">Comparar indicadores</span>
             <span>Dois indicadores lado a lado, com o mesmo eixo do tempo.</span>
           </Link>
-          <Link href="/fundos-europeus" className="atalho">
-            <IconeTema tema="financas-publicas" tamanho={36} />
-            <span className="atalho-titulo">Fundos europeus</span>
-            <span>O que o PRR e o Portugal 2030 já aprovaram e pagaram, por área e em cada concelho.</span>
-          </Link>
-          <Link href="/meteorologia" className="atalho">
-            <IconeTema tema="energia-e-ambiente" tamanho={36} />
-            <span className="atalho-titulo">Meteorologia</span>
-            <span>Avisos do IPMA, perigo de incêndio rural e a chuva de cada dia em cada concelho.</span>
-          </Link>
-          <Link href="/calendario" className="atalho">
-            <IconeTema tema="calendario" tamanho={36} />
-            <span className="atalho-titulo">Calendário</span>
-            <span>Feriados, mudança da hora, planeador de férias e a data do próximo valor de cada indicador.</span>
+          <Link href="/fontes" className="atalho">
+            <IconeTema tema="fontes" tamanho={36} />
+            <span className="atalho-titulo">Fontes e metodologia</span>
+            <span>De onde vem cada número e como é verificado.</span>
           </Link>
         </nav>
       </div>

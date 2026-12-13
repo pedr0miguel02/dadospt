@@ -115,13 +115,13 @@
 .pp-destaques-col li:first-child { border-top: 0; }
 .pp-destaques-col li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pp-medalha { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pp-destaques-col.bom .pp-medalha { background: color-mix(in srgb, var(--melhoria) 15%, transparent); color: var(--melhoria); }
-.pp-destaques-col.mau .pp-medalha { background: color-mix(in srgb, var(--agravamento) 15%, transparent); color: var(--agravamento); }
+.pp-destaques-col.bom .pp-medalha { background: color-mix(in srgb, var(--melhoria) 15%, transparent); color: color-mix(in srgb, var(--melhoria) 80%, var(--tinta)); }
+.pp-destaques-col.mau .pp-medalha { background: color-mix(in srgb, var(--agravamento) 15%, transparent); color: color-mix(in srgb, var(--agravamento) 80%, var(--tinta)); }
 
 /* Posição em cada indicador */
 .pp-temas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .pp-temas .chip[aria-selected="true"] { background: var(--tinta); color: var(--pedra); border-color: var(--tinta); }
-.pp-temas-n { margin-left: 4px; font-size: 0.75rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.pp-temas-n { margin-left: 4px; font-size: 0.75rem; opacity: 0.9; font-variant-numeric: tabular-nums; }
 .pp-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 6px; font-size: 0.8rem; color: var(--tinta-2); }
 .pp-legenda span { display: inline-flex; align-items: center; gap: 6px; }
 .pp-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }

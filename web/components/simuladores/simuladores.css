@@ -271,7 +271,7 @@
 @media (max-width: 560px) { .sim-bloco { padding: 16px; } .sim-bloco-tabela .sim-folha { font-size: 0.86rem; } }
 
 /* Para onde vai o dinheiro: azuis para quem trabalha, laranjas para o Estado */
-.pagina-sim { --din-conta: #2443b5; --din-cartao: #8fa6ea; --din-outros: #6f7a96; --din-irs: #9a3420; --din-ss: #e2553a; --din-ss-empresa: #f2a48e; }
+.pagina-sim { --din-conta: #2443b5; --din-cartao: #8fa6ea; --din-outros: #6f7a96; --din-irs: #9a3420; --din-ss: #c8452c; --din-ss-empresa: #f2a48e; }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .pagina-sim { --din-conta: #8da2ff; --din-cartao: #44589f; --din-outros: #9aa3bd; --din-irs: #f4a183; --din-ss: #d9633f; --din-ss-empresa: #8a3a26; }
 }
@@ -281,8 +281,8 @@
 .sim-destino-totais > div { display: grid; gap: 2px; align-content: start; min-width: 0; }
 .sim-destino-totais > div + div { padding-left: 22px; margin-left: 22px; border-left: 1px solid var(--linha); }
 .sim-destino-totais dt { font-size: 0.82rem; color: var(--tinta-2); }
-.sim-destino-totais dd { margin: 0; font-size: 1.55rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.sim-destino-totais small { font-size: 0.8rem; color: var(--tinta-3); }
+.sim-destino-totais dd:not(.numero-nota) { margin: 0; font-size: 1.55rem; font-weight: 800; font-stretch: 108%; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sim-destino-totais .numero-nota { font-size: 0.8rem; color: var(--tinta-3); }
 .sim-destino-totais dt::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; background: var(--tinta-3); }
 .sim-destino-trab dt::before { background: var(--din-conta); }
 .sim-destino-estado dt::before { background: var(--din-ss); }

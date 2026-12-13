@@ -281,6 +281,37 @@ def test_sns_conjunto_com_valores_nacionais_em_formato_longo():
     assert not any("uls" in l.dimensoes for l in t.linhas)
 
 
+def test_sns_conjunto_diario_por_regiao():
+    registos = [
+        {"periodo": "2026-12-10", "ars": "Portugal Continental", "indicador": "Tempo médio de espera", "valor": 70.4, "unidade": "minuto"},
+        {"periodo": "2026-12-11", "ars": "Portugal Continental", "indicador": "Tempo médio de espera", "valor": 65.2, "unidade": "minuto"},
+        {"periodo": "2026-12-11", "ars": "ARS Norte", "indicador": "Tempo médio de espera", "valor": 58.0, "unidade": "minuto"},
+        {"periodo": "2026-12-11", "ars": "Portugal Continental", "indicador": "Número estimado de episódios de urgência", "valor": 18000.0, "unidade": "episódio"},
+        {"periodo": "2026-12-12", "ars": "ARS Algarve", "indicador": "Tempo médio de espera", "valor": None, "unidade": "minuto"},
+    ]
+    pedidos = []
+
+    def tratar(req):
+        pedidos.append(req)
+        return httpx.Response(200, json=registos)
+
+    parametros = {"conjuntos": [{"id": "monitorizacao-sazonal-csh", "diario": True, "campo": "valor", "chave": "indicador"}]}
+    t = sns.obter(_cliente(tratar), parametros, _ctx())
+    # Sem "select": os nomes da data e da região reconhecem-se pelos valores.
+    assert "select" not in pedidos[0].url.params
+    seletor = {"regiao": "Portugal Continental", "indicador": "Tempo médio de espera"}
+    assert {o.periodo: o.valor for o in selecionar(t, seletor, "diaria")} == {"2026-12-10": 70.4, "2026-12-11": 65.2}
+    assert [o.valor for o in selecionar(t, {**seletor, "regiao": "ARS Norte"}, "diaria")] == [58.0]
+    # Nada é somado nem estimado: os valores em falta ficam de fora.
+    assert not any(l.dimensoes["regiao"] == "ARS Algarve" for l in t.linhas)
+
+
+def test_sns_conjunto_diario_sem_regiao():
+    registos = [{"periodo": "2026-12-11", "zona": "Norte", "indicador": "x", "valor": 1.0}]
+    with pytest.raises(RespostaInesperada, match="região"):
+        sns.obter(_cliente(lambda r: httpx.Response(200, json=registos)), {"conjuntos": [{"id": "monitorizacao-sazonal-csh", "diario": True}]}, _ctx())
+
+
 def test_sns_nome_curto_das_unidades():
     assert sns.nome_unidade("Unidade Local de Saúde do Alto Minho, EPE", {}) == "Alto Minho"
     assert sns.nome_unidade("Unidade Local de Saúde Castelo Branco, EPE", {}) == "Castelo Branco"

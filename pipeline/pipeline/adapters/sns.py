@@ -23,6 +23,11 @@ Parâmetros no catálogo:
         anual: os valores são acumulados desde janeiro; usa-se só dezembro, que é o total
             do ano tal como publicado, e o período passa a ser o ano
         desde / ate: primeiro e último mês a usar desse conjunto (AAAA-MM)
+        diario: conjunto com um valor por dia e por região, em formato longo (ex.: a
+            monitorização sazonal das urgências); cada linha leva as dimensões "regiao" e a
+            chave. Os nomes dos campos da data e da região, se não forem dados ("data",
+            "regiao"), reconhecem-se pelos valores (AAAA-MM-DD e "Portugal Continental").
+            Não se soma nada: o portal publica o valor do continente e o de cada região.
     nomes: opcional, nomes de unidades escritos de outra forma → nome a usar
 
 Dimensões das linhas: uls (o nome da unidade, sem prefixos como "Unidade Local de Saúde de"
@@ -58,6 +63,9 @@ def obter(cliente: Cliente, parametros: dict, contexto: Contexto) -> Tabela:
     urls: list[str] = []
     for c in conjuntos:
         ident = c.get("id", "")
+        if c.get("diario"):
+            linhas += _diario(cliente, c, ident, urls)
+            continue
         campos = c.get("campos") or ([c["campo"]] if c.get("campo") else [])
         unidade, chave, data = c.get("unidade"), c.get("chave"), c.get("data") or "periodo"
         nomes_campos = [x for x in (data, unidade, chave) if x] + list(campos)
@@ -137,3 +145,46 @@ def _linhas(registos: list, c: dict, campos: list[str], nomes: dict[str, str], i
                 continue
             linhas.append(Linha(dimensoes={"uls": TOTAL, **extra}, periodo_bruto=periodo, valor=sum(unidades.values())))
     return linhas
+
+
+RE_DIA = re.compile(r"^(\d{4}-\d{2}-\d{2})")
+CONTINENTE = "Portugal Continental"
+
+
+def _diario(cliente: Cliente, c: dict, ident: str, urls: list[str]) -> list[Linha]:
+    """Conjunto diário em formato longo: uma linha por dia, região e indicador."""
+    campo, chave = c.get("campo") or "valor", c.get("chave") or "indicador"
+    dados_campos = [x for x in (campo, chave, c.get("data"), c.get("regiao")) if x]
+    if not RE_ID.match(ident) or not all(isinstance(x, str) and RE_CAMPO.match(x) for x in dados_campos):
+        raise PedidoInvalido(f"conjunto mal definido no catálogo: {c!r}")
+    r = cliente.obter(f"{BASE}/{ident}/exports/json")
+    urls.append(r.url)
+    try:
+        registos = json.loads(r.texto)
+    except json.JSONDecodeError as e:
+        raise RespostaInesperada(f"o Portal da Transparência do SNS não devolveu JSON ({ident})") from e
+    if not isinstance(registos, list) or not registos or not all(isinstance(x, dict) for x in registos):
+        raise RespostaInesperada(f"o conjunto {ident} veio vazio")
+
+    amostra = registos[:200]
+    data = c.get("data") or next((k for k in amostra[0] if any(RE_DIA.match(str(x.get(k) or "")) for x in amostra)), None)
+    regiao = c.get("regiao") or next((k for k in amostra[0] if any(str(x.get(k) or "").strip() == CONTINENTE for x in amostra)), None)
+    em_falta = [n for n, k in (("data", data), ("região", regiao)) if not k]
+    if em_falta or any(k not in amostra[0] for k in (campo, chave, data, regiao)):
+        raise RespostaInesperada(f"o conjunto {ident} já não tem os campos esperados ({', '.join(em_falta) or campo + ', ' + chave})")
+
+    valores: dict[tuple[str, str, str], float] = {}
+    for reg in registos:
+        m = RE_DIA.match(str(reg.get(data) or ""))
+        nome = str(reg.get(regiao) or "").strip()
+        k = str(reg.get(chave) or "").strip()
+        v = reg.get(campo)
+        if not m or not nome or not k or v is None:
+            continue
+        try:
+            valores[(m.group(1), nome, k)] = float(v)
+        except (TypeError, ValueError):
+            continue
+    if not valores:
+        raise RespostaInesperada(f"o conjunto {ident} não tem valores diários")
+    return [Linha(dimensoes={"regiao": nome, chave: k}, periodo_bruto=dia, valor=v) for (dia, nome, k), v in sorted(valores.items())]
