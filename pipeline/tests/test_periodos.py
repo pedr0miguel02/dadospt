@@ -74,3 +74,14 @@ def test_ano_letivo():
     assert periodos.seguinte("2025", "letivo") == "2026"
     with pytest.raises(periodos.PeriodoInvalido):
         periodos.normalizar("2024 / 2026", "letivo")
+
+
+def test_semana_iso_do_eurostat_fica_a_segunda_feira():
+    from pipeline.periodos import PeriodoInvalido, normalizar
+
+    assert normalizar("2026-W40", "semanal") == "2026-09-28"
+    assert normalizar("2020W53", "semanal") == "2020-12-28"
+    import pytest
+
+    with pytest.raises(PeriodoInvalido):
+        normalizar("2026-W54", "semanal")

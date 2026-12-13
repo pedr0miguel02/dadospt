@@ -212,6 +212,7 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/fundos-europeus">Fundos europeus</Link></li>
             <li><Link href="/meteorologia">Meteorologia</Link></li>
             <li><Link href="/albufeiras">Albufeiras</Link></li>
+            <li><Link href="/praias">Praias</Link></li>
             <li><Link href="/qualidade-do-ar">Qualidade do ar</Link></li>
             <li><Link href="/incendios">Incêndios rurais</Link></li>
             <li><Link href="/alojamento-local">Alojamento local</Link></li>

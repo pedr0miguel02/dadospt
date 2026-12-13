@@ -40,4 +40,6 @@ export interface IndicadorLeve extends Omit<IndicadorMundo, "ultimos"> {
   pontos: [string, number, string][];
   ue: [number, string] | null;
   mundo: [number, string] | null;
+  /** Uma nota sobre o valor de Portugal noutra fonte oficial (ex.: a população do INE). */
+  notaPt?: { fonte: string; valor: string; quando: string; explicacao: string; href: string };
 }

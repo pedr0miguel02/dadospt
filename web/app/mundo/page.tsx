@@ -8,6 +8,7 @@ import { Pagina } from "@/components/Pagina";
 import { Bandeira } from "@/components/mundo/Bandeira";
 import { nome, ordenar } from "@/components/mundo/comum";
 import { PortugalNoMundo } from "@/components/mundo/PortugalNoMundo";
+import { lerSerie } from "@/lib/dados";
 import { numero } from "@/lib/formato";
 import { dadosMundo, indicadoresLeves, TEMAS_MUNDO } from "@/lib/mundo";
 import { PAISES_UE } from "@/lib/paisesUE";
@@ -24,7 +25,21 @@ export const metadata: Metadata = {
 export default function Mundo() {
   const d = dadosMundo();
   if (!d) notFound();
-  const leves = indicadoresLeves(d);
+  // A população de Portugal: o Banco Mundial usa estimativas internacionais; o INE tem uma estimativa mais recente
+  const pop = lerSerie("pt.populacao.residente");
+  const ultPop = pop ? [...pop.observacoes].reverse().find((o) => o.valor !== null) : null;
+  const leves = indicadoresLeves(d).map((i) => i.id === "SP.POP.TOTL" && ultPop?.valor
+    ? {
+      ...i,
+      notaPt: {
+        fonte: "INE",
+        valor: `${numero(ultPop.valor, 2)} milhões`,
+        quando: `a 31 de dezembro de ${ultPop.periodo}`,
+        explicacao: "O Banco Mundial usa estimativas internacionais (das Nações Unidas e do Eurostat), que podem ainda não incluir a revisão mais recente do INE, feita com os dados da imigração. Aqui fica o valor do Banco Mundial, para que todos os países se comparem com o mesmo método; no resto do site, a população é a do INE.",
+        href: "/indicadores/populacao",
+      },
+    }
+    : i);
   const nPaises = new Set(leves.flatMap((i) => i.pontos.map((p) => p[0]))).size;
   const rendimentoElevado = Object.entries(d.paises).filter(([, c]) => c.i === "HIC").map(([p]) => p);
   return (

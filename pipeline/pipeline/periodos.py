@@ -155,6 +155,8 @@ _RE_MES = re.compile(r"^(\d{4})[-]?M?(\d{1,2})$")
 _RE_TRIM = re.compile(r"^(\d{4})[-]?[QT]([1-4])$")
 _RE_SEM = re.compile(r"^(\d{4})[-]?[SH]([12])$")
 _RE_DATA = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$")
+# Semana ISO do Eurostat ("2026-W40"): numa série semanal, fica a segunda-feira dessa semana
+_RE_SEMANA_ISO = re.compile(r"^(\d{4})-?W(\d{2})$")
 # Códigos de tempo do INE (ex.: "S7A2023" = ano 2023). Os prefixos para mês e
 # trimestre são uma HIPÓTESE a confirmar na Fase 0 com respostas reais.
 _RE_INE_ANO = re.compile(r"^S7A(\d{4})$")
@@ -178,6 +180,12 @@ def normalizar(texto: str, freq: str) -> str:
     if m:
         d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
         return de_data(d, freq)
+
+    if freq == "semanal" and (m := _RE_SEMANA_ISO.match(t)):
+        try:
+            return date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1).isoformat()
+        except ValueError as e:
+            raise PeriodoInvalido(f"semana inválida: {texto!r}") from e
 
     if freq == "letivo":
         if m := _RE_LETIVO.match(t):

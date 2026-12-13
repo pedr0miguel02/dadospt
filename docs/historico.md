@@ -13,6 +13,36 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Desemprego registado por concelho, praias, óbitos por semana e a população no mundo (13 dez., noite)
+
+- **Indicador "Desemprego registado"** (`pt.emprego.desemprego-registado`, `/indicadores/desemprego-registado`): o total
+  do país no fim de cada mês desde 2013 (IEFP, Informação Mensal do Mercado de Emprego, quadro 3, com os Açores e a
+  Madeira), com o mapa por concelho por baixo (os 278 do continente, Estatísticas Mensais por Concelhos) e a secção
+  "Quem está inscrito": continente ou concelho à escolha, os números do mês, "se fossem cem pessoas" (sexo, idade,
+  escolaridade, tempo de inscrição, o que procuram), os motivos de quem se inscreveu no mês, a evolução desde 2013 e
+  os concelhos onde mais desceu e mais subiu num ano. Aparece também nas páginas de cada concelho.
+  - Recolha: `pipeline/desemprego_registado.py` (em `extras`, de 6 em 6 horas; só descarrega os meses em falta).
+    Lê ODS e XLSX só com a biblioteca padrão (há ficheiros com dezenas de MB por dentro; o pandas não está nas
+    dependências). Confere: os quadros somam o total de cada concelho, a soma dos concelhos dá o continente da
+    informação mensal, o país é continente + Açores + Madeira. Um concelho pode vir em duas regiões do IEFP (soma-se);
+    os nomes ligam-se aos códigos por `pipeline/concelhos_pt.py` (os 308 municípios da CAOP 2025). Os motivos de
+    inscrição até 2017 nem sempre somam os inscritos no mês: ficam como publicados.
+  - A série entra pelo novo adaptador `iefp`, que lê `data/autarquias/desemprego-registado.json` (sem rede); o mapa
+    fica em `data/mapas/pt.emprego.desemprego-registado.json`. Licença: Lei n.º 26/2016 (em `/fontes` e na ficha).
+- **Indicador "Óbitos por semana"** (`pt.populacao.obitos-semanais`): Eurostat `demo_r_mwk_ts` (dados do INE), desde
+  2000, com a secção "Ano a ano" (uma linha por ano, uma coluna por semana; as semanas com mais óbitos; o ano corrente
+  contra o mínimo e o máximo dos dez anteriores). As semanas ISO do Eurostat ("2026-W40") passam a segunda-feira
+  da semana (`periodos.normalizar`). Os óbitos diários da DGS continuam fora (sem dados abertos).
+- **`/praias`**: as 334 praias com Bandeira Azul do continente num mapa (Turismo de Portugal, CC BY 4.0,
+  `pipeline/praias.py`, uma vez por dia; os Açores e a Madeira não estão nessa lista), com filtros por tipo, procura,
+  os concelhos com mais praias, o mar previsto e o índice ultravioleta (IPMA, os mesmos da Meteorologia) e a
+  qualidade da água (águas balneares). Na página inicial, no rodapé, na procura e no tema Energia e ambiente.
+- **Portugal no mundo**: junto à população de Portugal (Banco Mundial), a estimativa mais recente do INE, com a
+  explicação da diferença no "i" (o Banco Mundial usa estimativas internacionais que podem não ter a revisão do INE).
+- Ficaram de fora, depois de verificar: os relatórios mensais da ANSR (os termos proíbem reproduzir sem autorização),
+  os tempos de espera de cada urgência (Portal do SNS, sem licença) e os exames nacionais por escola (os ficheiros
+  abertos param em 2021).
+
 ## Desde o 25 de Abril: crónica, fita dos anos e fotografias (13 dez., mais tarde)
 
 - A reprodução deixou de correr os 52 anos de seguida: a agulha anda até ao acontecimento seguinte (posse de um

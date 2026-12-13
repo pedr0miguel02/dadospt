@@ -38,6 +38,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "energia-e-ambiente": [
     { href: "/combustiveis", nome: "Combustíveis: o preço em cada posto de abastecimento" },
     { href: "/aguas-balneares", nome: "Águas balneares: a qualidade da água em cada concelho" },
+    { href: "/praias", nome: "Praias: as praias com Bandeira Azul, o mar de hoje e o sol" },
   ],
   saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si: consultas e cirurgias a tempo" }],
 };

@@ -47,6 +47,7 @@ const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; da
   { href: "/eleicoes", icone: "eleicoes", titulo: "Política", texto: "Resultados de todas as eleições, o Parlamento e o Orçamento do Estado." },
   { href: "/europa", icone: "europa", titulo: "Portugal na Europa", texto: "A posição de Portugal entre os países da União Europeia.", dado: "27 países" },
   { href: "/mundo", icone: "mundo", titulo: "Portugal no mundo", texto: "Portugal entre os países do mundo, ao lado da UE e dos países de língua portuguesa." },
+  { href: "/praias", icone: "mar", titulo: "Praias", texto: "As praias com Bandeira Azul num mapa, o mar de hoje, o sol e a qualidade da água." },
   { href: "/qualidade-do-ar", icone: "ar", titulo: "Qualidade do ar", texto: "O ar de cada estação de medição, hora a hora, nas últimas 24 horas." },
   { href: "/europa/regioes", icone: "europa", titulo: "Regiões na Europa", texto: "As regiões portuguesas entre as regiões da União Europeia.", dado: "9 regiões" },
   { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, IMT, custo do carro e outros.", dado: `${MENU_SIMULADORES.length} simuladores` },

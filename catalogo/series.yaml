@@ -3174,6 +3174,34 @@ series:
       tem óbitos diários quase em tempo real, mas são certificados provisórios e o site não tem
       acesso automático aos dados; o INE é a estatística oficial.
 
+  - id: pt.populacao.obitos-semanais
+    slug: obitos-por-semana
+    nome: Óbitos por semana
+    pergunta: Quantas pessoas morrem por semana?
+    explicacao: >-
+      Número de óbitos de residentes em Portugal em cada semana, de segunda-feira a domingo, com os
+      dados do INE divulgados pelo Eurostat. A data de cada valor é a segunda-feira da semana.
+    como_ler: >-
+      Os valores das semanas mais recentes são provisórios e chegam com cerca de dois meses de atraso.
+      Morrem mais pessoas no inverno, com a gripe e o frio, e nas ondas de calor do verão; o quadro
+      «Ano a ano» mostra cada semana de cada ano desde 2000, para se verem esses picos.
+    tema: populacao
+    unidade: óbitos
+    casas: 0
+    tipo_valor: nivel
+    frequencia: semanal
+    agregacao: soma
+    polaridade: neutra
+    atraso_tipico_dias: 70
+    validacao: {minimo: 1000, maximo: 8000}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Deaths by week and sex (demo_r_mwk_ts), total, Portugal, com dados do INE"
+      parametros: {dataset: demo_r_mwk_ts, filtros: {geo: PT, sex: T, unit: NR}}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/demo_r_mwk_ts/default/table?lang=pt
+    por_confirmar: false
+
   - id: pt.populacao.saldo-migratorio.nuts2002
     nome: Saldo migratório (NUTS 2002)
     tema: populacao
@@ -15971,6 +15999,38 @@ series:
       parametros: {varcd: "0014470", dimensoes: {Dim2: "PT"}}
       seletor: {geocod: "PT"}
       url_publica: https://www.ine.pt/xurl/indx/0014470/PT
+    por_confirmar: false
+
+  - id: pt.emprego.desemprego-registado
+    slug: desemprego-registado
+    nome: "Desemprego registado"
+    pergunta: "Quantas pessoas estão inscritas como desempregadas nos centros de emprego?"
+    explicacao: >-
+      Número de pessoas inscritas como desempregadas nos serviços de emprego no fim de cada mês: os
+      centros de emprego do Instituto do Emprego e Formação Profissional (IEFP), no continente, e os
+      serviços de emprego dos Açores e da Madeira.
+    como_ler: >-
+      Conta quem está inscrito, não todos os desempregados: há quem procure emprego sem se inscrever e
+      quem se inscreva para ter acesso a apoios. Por isso não se compara com a taxa de desemprego, que
+      vem de um inquérito do INE. Tem um padrão sazonal (sobe no inverno e desce no verão), por isso
+      compara-se com o mesmo mês do ano anterior.
+    tema: emprego-e-rendimentos
+    unidade: "desempregados inscritos"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: mensal
+    comparacao: ano_anterior
+    agregacao: fim
+    polaridade: menos_melhor
+    atraso_tipico_dias: 25
+    validacao: {minimo: 100000, maximo: 1000000}
+    fonte:
+      adaptador: iefp
+      entidade: "IEFP"
+      citacao: "Instituto do Emprego e Formação Profissional, Informação Mensal do Mercado de Emprego, desemprego registado no fim do mês, total do país (quadro 3); por concelho, Estatísticas Mensais por Concelhos"
+      parametros: {zona: portugal}
+      seletor: {zona: portugal}
+      url_publica: https://www.iefp.pt/estatisticas
     por_confirmar: false
 
   - id: pt.emprego.iefp-ofertas

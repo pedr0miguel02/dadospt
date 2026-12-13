@@ -12,6 +12,7 @@ import { numero } from "@/lib/formato";
 import type { IndicadorLeve } from "@/lib/mundoComum";
 import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
 
+import { Info } from "@/components/Info";
 import { Bandeira } from "./Bandeira";
 import { nome, ordenar, valorCurto, valorTxt } from "./comum";
 import { MapaMundo } from "./MapaMundo";
@@ -206,6 +207,12 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
                 <span><Bandeira pais="PT" largura={22} />Portugal, {pt.ano}</span>
                 <strong>{numero(valorPt, i.casas)}</strong>
                 <small>{i.unidade}</small>
+              </p>
+            )}
+            {pt && i.notaPt && (
+              <p className="mn-nota-pt">
+                O {i.notaPt.fonte} estima <a href={i.notaPt.href}>{i.notaPt.valor}</a> {i.notaPt.quando}.
+                <Info sobre="a diferença para o INE">{i.notaPt.explicacao}</Info>
               </p>
             )}
             {pt && (

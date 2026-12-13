@@ -163,9 +163,10 @@ export function palavraPontos(unidade: string | undefined): string {
 /** Para fluxos (somas), acrescenta o período: "81,1 mil milhões de €" → "… no trimestre". */
 export function sufixoFluxo(sufixo: string, agregacao: string | null | undefined, freq: string): string {
   if (agregacao !== "soma") return sufixo;
-  const quando = freq === "mensal" ? "no mês" : freq === "trimestral" ? "no trimestre" : freq === "semestral" ? "no semestre" : "no ano";
+  const quando = freq === "mensal" ? "no mês" : freq === "trimestral" ? "no trimestre" : freq === "semestral" ? "no semestre"
+    : freq === "semanal" ? "na semana" : freq === "diaria" ? "no dia" : "no ano";
   // Unidades que já dizem o período ("carros no mês"): não se repete
-  if (sufixo.endsWith(` ${quando}`) || /\bno (mês|trimestre|semestre|ano)$/.test(sufixo)) return sufixo;
+  if (sufixo.endsWith(` ${quando}`) || /\b(no|na) (mês|trimestre|semestre|ano|semana|dia)$/.test(sufixo)) return sufixo;
   return `${sufixo} ${quando}`.trim();
 }
 

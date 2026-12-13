@@ -22,6 +22,9 @@ import { PorULS } from "@/components/PorULS";
 import { Revisoes } from "@/components/Revisoes";
 import { Composicao } from "@/components/Composicao";
 import { CurvaRendimentos } from "@/components/CurvaRendimentos";
+import { QuemInscrito } from "@/components/emprego/QuemInscrito";
+import { SemanasObitos } from "@/components/populacao/SemanasObitos";
+import { dadosDesempregoRegistado } from "@/lib/desempregoRegistado";
 import { ListaResumos } from "@/components/Resumos";
 import { curvaRendimentos, dispersaoRiquezaDesigualdade, europeusDe, lerDistritos, lerMapa, modeloPagina, naFonte, paginas, piramide, resumo, vizinhos } from "@/lib/dados";
 import { EVENTOS } from "@/lib/eventos";
@@ -93,6 +96,10 @@ export default async function PaginaIndicador({ params }: Params) {
   const relacionados = paginas().filter((x) => x.ficheiro.tema === f.tema && x.slug !== slug).slice(0, 8).map((x) => resumo(x));
   const pir = slug === "populacao" ? piramide() : null;
   const curva = slug === "curva-rendimentos" ? curvaRendimentos() : null;
+  const desemprego = slug === "desemprego-registado" ? await dadosDesempregoRegistado() : null;
+  const semanas = slug === "obitos-por-semana"
+    ? p.pontos.filter((x) => x[1] !== null).map((x) => [x[0], x[1] as number] as [string, number])
+    : null;
   // Sem valores por território próprios (catalogo/series.yaml), os do mesmo indicador no INE, quando
   // os há (ver territorioINE em lib/catalogoIne.ts), com o nome do INE por cima do mapa
   const doINE = !lerDistritos(f.id) && !lerMapa(f.id) ? territorioDaPagina(slug) : null;
@@ -130,6 +137,8 @@ export default async function PaginaIndicador({ params }: Params) {
     { id: "evolucao", rotulo: "Evolução" },
     ...(distritos ? [{ id: "distritos", rotulo: "Por distrito" }] : []),
     ...(mapa ? [{ id: idMapa, rotulo: tituloMapa }] : []),
+    ...(desemprego ? [{ id: "quem", rotulo: "Quem está inscrito" }] : []),
+    ...(semanas ? [{ id: "ano-a-ano", rotulo: "Ano a ano" }] : []),
     ...(pir ? [{ id: "idades", rotulo: "Idades" }] : []),
     ...(curva ? [{ id: "curva", rotulo: "A curva" }] : []),
     ...(m.unidades ? [{ id: "uls", rotulo: m.unidades.titulo === "Hospital" ? "Por hospital" : "Por ULS" }] : []),
@@ -278,6 +287,20 @@ export default async function PaginaIndicador({ params }: Params) {
           <section id={idMapa} className="seccao-indicador" aria-labelledby={`t-${idMapa}`}>
             <h2 id={`t-${idMapa}`} className="titulo-seccao">{tituloMapa}</h2>
             <PorTerritorio dados={mapa} nome={f.nome} />
+          </section>
+        )}
+
+        {semanas && (
+          <section id="ano-a-ano" className="seccao-indicador" aria-labelledby="t-ano-a-ano">
+            <h2 id="t-ano-a-ano" className="titulo-seccao">Ano a ano</h2>
+            <SemanasObitos pontos={semanas} />
+          </section>
+        )}
+
+        {desemprego && (
+          <section id="quem" className="seccao-indicador" aria-labelledby="t-quem">
+            <h2 id="t-quem" className="titulo-seccao">Quem está inscrito</h2>
+            <QuemInscrito d={desemprego} />
           </section>
         )}
 

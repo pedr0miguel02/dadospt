@@ -24,6 +24,8 @@ RECOLHAS = {
     "alojamento_local": "Alojamento local (Turismo de Portugal, RNAL)",
     "qualidade_ar": "Qualidade do ar por estação (APA, pela Agência Europeia do Ambiente)",
     "observacoes": "O tempo medido nas estações (IPMA)",
+    "desemprego_registado": "Desemprego registado por concelho (IEFP)",
+    "praias": "Praias com Bandeira Azul (Turismo de Portugal)",
 }
 
 

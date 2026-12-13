@@ -21,6 +21,7 @@ const POR_ENTIDADE: Record<string, Licenca> = {
   BCE: { texto: "Reutilização livre com indicação da fonte e sem alteração dos dados", url: SEBC },
   "Banco de Portugal": { texto: "Reutilização livre com indicação da fonte e sem alteração dos dados", url: SEBC },
   SNS: { texto: "Dados abertos da Administração Pública, reutilizados com indicação da fonte (Lei n.º 26/2016)", url: null },
+  IEFP: { texto: "Informação do setor público, reutilizada com indicação da fonte (Lei n.º 26/2016)", url: null },
 };
 
 /** Séries de terceiros publicadas por uma entidade oficial, com condições próprias. */
