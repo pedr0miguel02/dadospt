@@ -13,6 +13,20 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Hoje redesenhada e bandeiras em todo o site (13 dez.)
+
+- `/hoje` deixou de ser uma grelha de cartões. Por baixo do céu, a linha do dia: o que acontece hoje à hora a que
+  acontece (primeira luz, nascer, Sol mais alto, pôr e última luz, a Lua, as fases da Lua, o Plenário, a mudança da
+  hora), com o que já passou esbatido, a linha do "agora" e os sismos do dia em pontos; no telemóvel, uma lista com
+  "Agora" no sítio certo. O tempo nas capitais ocupa a largura toda, com os avisos, o perigo de incêndio e o índice
+  ultravioleta numa faixa de três colunas; os números do dia são um quadro escuro, uma linha por indicador (nome,
+  linha do tempo, valor e variação); o resto em três colunas de jornal (publicações; Parlamento e Diário da
+  República; Lua, sismos e calendário). Corrigido o caminho já feito pelo Sol no céu (seguia um arco errado).
+- `components/BandeiraPais.tsx`: a bandeira de qualquer país ou território (as 278 do flag-icons em
+  `public/bandeiras/mundo`), usada em Portugal no mundo, nas Migrações (listas, motivos, maior comunidade e mapa),
+  no mapa do voto no estrangeiro das eleições e nas tabelas do comércio externo por país. As páginas da Europa
+  continuam com as bandeiras do country-flags nas proporções oficiais.
+
 ## Menos ar de modelo: sumários e parede de azulejos (13 dez.)
 
 - Revisão das páginas principais à procura de padrões genéricos. Mudou: os índices de /simuladores e /eleicoes e o

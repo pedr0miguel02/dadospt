@@ -16,6 +16,7 @@ import { numero } from "@/lib/formato";
 import { desenharTabela } from "@/lib/imagemTabela";
 import type { GrupoCliente, SerieCliente } from "@/lib/tipos";
 import { variacaoSerie, type Variacao as TipoVariacao } from "@/lib/variacao";
+import { BandeiraPais } from "./BandeiraPais";
 import { EscolherPais } from "./EscolherPais";
 import { Partilhar } from "./Partilhar";
 import { Sparkline } from "./Sparkline";
@@ -239,7 +240,7 @@ export function PorPais({ grupo, mensal, unidade, papel, nome }: {
                 <tr key={x.id} aria-current={codigo(x.id) === codigo(principal.id) || undefined}>
                   <td className="num por-pais-pos">{posicao}</td>
                   <th scope="row">
-                    <button type="button" className="por-uls-nome" onClick={() => escolher(codigo(x.id))}>{x.rotulo}</button>
+                    <button type="button" className="por-uls-nome por-pais-nome" onClick={() => escolher(codigo(x.id))}><BandeiraPais pais={codigo(x.id).toUpperCase()} largura={18} />{x.rotulo}</button>
                   </th>
                   <td className="num">
                     <span className="por-uls-valor">

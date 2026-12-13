@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
+import { BandeiraPais } from "@/components/BandeiraPais";
 import { Pagina } from "@/components/Pagina";
 import { MapaOrigens } from "@/components/migracoes/MapaOrigens";
 import { numero } from "@/lib/formato";
@@ -66,7 +67,7 @@ function ListaPaises({ paises, n = 12, total }: { paises: Record<string, number>
       {lista.map(([c, v], k) => (
         <li key={c}>
           <span className="mg-lista-n">{k + 1}</span>
-          <span className="mg-lista-nome">{pais(c)}</span>
+          <span className="mg-lista-nome"><BandeiraPais pais={isoDe(c)} largura={20} /><span>{pais(c)}</span></span>
           <span className="mg-lista-pista" aria-hidden="true"><span style={{ width: `${(v / max) * 100}%` }} /></span>
           <span className="mg-lista-valor">{n0(v)}</span>
         </li>
@@ -104,7 +105,7 @@ function MotivosPorPais({ a, n = 10 }: { a: Autorizacoes; n?: number }) {
     <ol className="mg-porpais">
       {lista.map(([c, m]) => (
         <li key={c}>
-          <span className="mg-lista-nome">{pais(c)}</span>
+          <span className="mg-lista-nome"><BandeiraPais pais={isoDe(c)} largura={20} /><span>{pais(c)}</span></span>
           <span className="mg-porpais-barra" style={{ width: `${(m.TOTAL / max) * 100}%` }} role="img" aria-label={`${pais(c)}: ${motivos.filter((k) => m[k]).map((k) => `${MOTIVOS[k].nome} ${n0(m[k])}`).join(", ")}`}>
             {motivos.filter((k) => (m[k] ?? 0) > 0).map((k) => <span key={k} style={{ flexGrow: m[k], background: MOTIVOS[k].cor }} title={`${MOTIVOS[k].nome}: ${n0(m[k])}`} />)}
           </span>
@@ -146,7 +147,7 @@ export default function Migracoes() {
             <dl className="mg-contas">
               {p.fora_ue !== null && <div><dt>De fora da União Europeia</dt><dd>{n0(p.fora_ue)}</dd></div>}
               {p.ue !== null && <div><dt>De outros países da UE</dt><dd>{n0(p.ue)}</dd></div>}
-              {primeiro && <div><dt>A maior comunidade: {pais(primeiro[0])}</dt><dd>{n0(primeiro[1])}</dd></div>}
+              {primeiro && <div><dt>A maior comunidade: <BandeiraPais pais={isoDe(primeiro[0])} largura={18} /> {pais(primeiro[0])}</dt><dd>{n0(primeiro[1])}</dd></div>}
             </dl>
           </div>
           <figure className="mg-abertura-grafico">

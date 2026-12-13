@@ -103,7 +103,8 @@
 .mg-lista { display: grid; gap: 5px; counter-reset: none; }
 .mg-lista li { display: grid; grid-template-columns: 1.6em minmax(0, 1.5fr) minmax(40px, 1fr) 5.4em; gap: 10px; align-items: center; font-size: 0.92rem; padding: 3px 0; }
 .mg-lista-n { color: var(--tinta-3); font-size: 0.8rem; font-variant-numeric: tabular-nums; text-align: right; }
-.mg-lista-nome { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-lista-nome { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; }
+.mg-lista-nome > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mg-lista-pista { height: 8px; border-radius: 999px; background: var(--calcario); overflow: hidden; }
 .mg-lista-pista span { display: block; height: 100%; border-radius: 999px; background: var(--azulejo); }
 .mg-lista-valor { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -118,7 +119,7 @@
 .mg-motivos-legenda i { width: 11px; height: 11px; border-radius: 3px; }
 .mg-motivos-legenda strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
 .mg-porpais { display: grid; gap: 7px; }
-.mg-porpais li { display: grid; grid-template-columns: minmax(7em, 11em) minmax(0, 1fr) 5.4em; gap: 12px; align-items: center; font-size: 0.92rem; }
+.mg-porpais li { display: grid; grid-template-columns: minmax(8.6em, 12.6em) minmax(0, 1fr) 5.4em; gap: 12px; align-items: center; font-size: 0.92rem; }
 .mg-porpais-barra { display: flex; gap: 1px; height: 14px; border-radius: 4px; overflow: hidden; min-width: 6px; }
 .mg-porpais-barra span { min-width: 1px; }
 

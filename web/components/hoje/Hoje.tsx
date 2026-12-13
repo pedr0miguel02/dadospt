@@ -4,7 +4,7 @@
  * A página "Hoje". Recebe o pacote da compilação (o dia da compilação e o seguinte) e mostra o dia de Lisboa
  * de quem a abre: depois da meia-noite, a última compilação da véspera passa a mostrar o dia novo.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
@@ -55,6 +55,20 @@ function intervalosLua(nasce?: number, poe?: number): [number, number][] {
   return [];
 }
 
+/** O arco de a a b, só até ao instante "ate" (o caminho já feito). */
+function arcoAte(a: number, b: number, ate: number, altura: number, base = 100): string {
+  const n = 60;
+  const pts: string[] = [];
+  for (let k = 0; k <= n; k++) {
+    const x = a + ((b - a) * k) / n;
+    if (x > ate) break;
+    pts.push(`${(x * 1000).toFixed(1)},${(base - altura * Math.sin((Math.PI * k) / n)).toFixed(1)}`);
+  }
+  const yAte = base - altura * Math.sin((Math.PI * (ate - a)) / (b - a));
+  pts.push(`${(ate * 1000).toFixed(1)},${yAte.toFixed(1)}`);
+  return `M${pts.join("L")}`;
+}
+
 function arco(a: number, b: number, altura: number, base = 100): string {
   const n = 40;
   const pts: string[] = [];
@@ -103,7 +117,7 @@ function Ceu({ dia, agora }: { dia: DiaHoje; agora: number | null }) {
           ))}
           {arcosLua.map(([a, b]) => <path key={a} d={arco(a, b, 44)} className="hj-ceu-arco-lua" />)}
           <path d={arco(sn, sp, 78)} className="hj-ceu-arco-sol" />
-          {deDia && <path d={arco(sn, agoraX!, 78).replace(/L[^L]*$/, "") + `L${(agoraX! * 1000).toFixed(1)},${solY!.toFixed(1)}`} className="hj-ceu-arco-sol-feito" />}
+          {deDia && <path d={arcoAte(sn, sp, agoraX!, 78)} className="hj-ceu-arco-sol-feito" />}
           <line x1={0} x2={1000} y1={100} y2={100} className="hj-ceu-horizonte" />
         </svg>
         {deDia && <span className="hj-ceu-astro hj-ceu-sol" style={{ left: pct(agoraX!), top: `${(solY! / 110) * 100}%` }} />}
@@ -118,33 +132,11 @@ function Ceu({ dia, agora }: { dia: DiaHoje; agora: number | null }) {
         {[0, 6, 12, 18, 24].map((h) => <span key={h} style={{ left: pct(h / 24) }}>{String(h).padStart(2, "0")}h</span>)}
       </div>
       <figcaption className="hj-ceu-factos">
-        <span><SolSobe /> Nascer do Sol <strong>{hora(sol.nasce)}</strong></span>
-        <span><SolDesce /> Pôr do Sol <strong>{hora(sol.poe)}</strong></span>
         <span>Sol acima do horizonte <strong>{duracao(luzMin)}</strong></span>
-        <span>Claridade, com o crepúsculo civil, das <strong>{hora(sol.crepusculoInicio)}</strong> às <strong>{hora(sol.crepusculoFim)}</strong></span>
-        {lua && (lua.nasce || lua.poe) && (
-          <span className="hj-ceu-lua-texto">
-            <span className="hj-ponto-lua" aria-hidden="true" />
-            {lua.nasce && lua.poe ? <>A Lua nasce às <strong>{hora(lua.nasce)}</strong> e põe-se às <strong>{hora(lua.poe)}</strong></>
-              : lua.nasce ? <>A Lua nasce às <strong>{hora(lua.nasce)}</strong></>
-                : <>A Lua põe-se às <strong>{hora(lua.poe!)}</strong></>}
-          </span>
-        )}
       </figcaption>
     </figure>
   );
 }
-
-const SolSobe = () => (
-  <svg className="hj-glifo" viewBox="0 0 20 20" width={18} height={18} aria-hidden="true">
-    <path d="M3 15h14M6 15a4 4 0 0 1 8 0M10 4v4M7.5 6.5 10 4l2.5 2.5" />
-  </svg>
-);
-const SolDesce = () => (
-  <svg className="hj-glifo" viewBox="0 0 20 20" width={18} height={18} aria-hidden="true">
-    <path d="M3 15h14M6 15a4 4 0 0 1 8 0M10 4v4M7.5 5.5 10 8l2.5-2.5" />
-  </svg>
-);
 
 // ---------------------------------------------------------------------------------------------------
 // O tempo nas capitais: a amplitude de cada cidade numa escala comum, como nas boas apps de meteorologia
@@ -336,33 +328,33 @@ function LinhaPequena({ serie }: { serie: number[] }) {
   return (
     <svg className="hj-linha" viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true" preserveAspectRatio="none">
       <path d={d} />
-      <circle cx={x(serie.length - 1)} cy={y(serie.at(-1)!)} r={2.6} />
+      <path d={`M${x(serie.length - 1).toFixed(1)},${y(serie.at(-1)!).toFixed(1)}h0`} className="hj-linha-ponto" />
     </svg>
   );
 }
 
+/** Uma linha do quadro dos números do dia: o nome e a data, a linha do tempo, o valor e a variação. */
 function Numero({ n }: { n: NumeroDoDia }) {
   const p = partesDoValor(n.valor, n.unidade, n.casas);
   const dif = n.anterior ? n.valor - n.anterior.valor : null;
   const pp = n.unidade.startsWith("%");
-  const sufixoDif = pp ? " p.p." : p.sufixo === "€" || p.sufixo.startsWith("€") ? " €" : "";
+  const sufixoDif = pp ? " p.p." : p.sufixo === "€" || p.sufixo.startsWith("€") ? " €" : "";
   const quando = periodoLongo(n.periodo, n.freq);
+  const igual = dif === null || dif === 0 || Math.round(Math.abs(dif) * 10 ** n.casas) === 0;
   return (
     <li>
       <Link href={`/indicadores/${n.slug}`} className="hj-numero">
-        <span className="hj-numero-nome">{n.nome}</span>
+        <span className="hj-numero-nome">
+          {n.nome}
+          <small>{n.freq === "semanal" ? `Semana de ${quando}` : maiuscula(quando)}</small>
+        </span>
+        <LinhaPequena serie={n.serie} />
         <span className="hj-numero-valor">
           <strong>{p.numero}</strong>
           {p.sufixo && <span className="hj-numero-sufixo">{p.sufixo}</span>}
         </span>
-        <LinhaPequena serie={n.serie} />
-        <span className="hj-numero-data">
-          {n.freq === "semanal" ? `Semana de ${quando}` : maiuscula(quando)}
-          {dif !== null && (
-            <span className="hj-numero-dif">
-              {dif === 0 ? "Igual ao valor anterior" : Math.round(Math.abs(dif) * 10 ** n.casas) === 0 ? "Quase igual ao valor anterior" : `${numeroComSinal(dif, n.casas)}${sufixoDif} face ao anterior`}
-            </span>
-          )}
+        <span className="hj-numero-dif" data-sentido={igual ? "igual" : dif! > 0 ? "sobe" : "desce"}>
+          {dif === null ? "" : igual ? (dif === 0 ? "igual" : "quase igual") : `${numeroComSinal(dif, n.casas)}${sufixoDif}`}
         </span>
       </Link>
     </li>
@@ -388,6 +380,71 @@ function ListaPublicacoes({ itens, vazio, detalhe }: { itens: DiaHoje["esperadas
 
 // ---------------------------------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------------------------------
+// A linha do dia: o que acontece hoje, à hora a que acontece, por baixo do céu (no telemóvel, uma lista)
+
+interface EventoDia { x: number; hora: string; rotulo: string; tipo: "sol" | "lua" | "parlamento" | "hora" }
+
+function LinhaDoDia({ eventos, sismos, agoraX }: { eventos: EventoDia[]; sismos: SismoHoje[]; agoraX: number | null }) {
+  const caixa = useRef<HTMLDivElement>(null);
+  const [largura, setLargura] = useState(1100);
+  useEffect(() => {
+    const el = caixa.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setLargura(el.clientWidth || 1100));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Cada rótulo vai para a primeira fila onde cabe sem tocar no anterior
+  const filas = useMemo(() => {
+    const fim: number[] = [];
+    return eventos.map((e) => {
+      const w = Math.max(e.hora.length, e.rotulo.length) * 7.4 + 18;
+      const x = e.x * largura;
+      let f = fim.findIndex((v) => v < x - 6);
+      if (f < 0) f = fim.length < 3 ? fim.length : fim.indexOf(Math.min(...fim));
+      fim[f] = x + w;
+      return f;
+    });
+  }, [eventos, largura]);
+  const nFilas = Math.max(1, ...filas.map((f) => f + 1));
+  const sismosHoje = sismos.map((s) => ({ ...s, x: noDia(s.hora) }));
+  let agoraPosto = false;
+  return (
+    <div className="hj-dia" ref={caixa} style={{ "--filas": nFilas } as React.CSSProperties}>
+      <h2 className="hj-sr">O dia, hora a hora</h2>
+      {agoraX !== null && <span className="hj-dia-agora" style={{ left: pct(agoraX) }} aria-hidden="true" />}
+      {sismosHoje.length > 0 && (
+        <div className="hj-dia-sismos" aria-label={`${sismosHoje.length} ${sismosHoje.length === 1 ? "sismo registado" : "sismos registados"} hoje pelo IPMA`}>
+          {sismosHoje.map((s) => (
+            <span key={s.hora} style={{ left: pct(s.x), "--m": Math.max(0.6, s.magnitude) } as React.CSSProperties} data-sentido={s.sentido ? "" : undefined} title={`Sismo de magnitude ${numero(s.magnitude, 1)}, ${s.onde}, às ${hora(s.hora)}`} />
+          ))}
+        </div>
+      )}
+      {sismosHoje.length > 0 && <p className="hj-dia-legenda"><i aria-hidden="true" />{sismosHoje.length === 1 ? "Um sismo registado hoje" : `${sismosHoje.length} sismos registados hoje`} pelo IPMA</p>}
+      <ol className="hj-dia-eventos">
+        {eventos.map((e, k) => {
+          const passado = agoraX !== null && e.x < agoraX;
+          const marca = !agoraPosto && agoraX !== null && !passado;
+          if (marca) agoraPosto = true;
+          return (
+            <li
+              key={`${e.tipo}-${e.hora}-${e.rotulo}`}
+              data-tipo={e.tipo}
+              data-passado={passado || undefined}
+              data-agora-antes={marca || undefined}
+              style={{ left: pct(e.x), "--fila": filas[k] } as React.CSSProperties}
+            >
+              <time>{e.hora}</time>
+              <span>{e.rotulo}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
 export function Hoje({ pacote }: { pacote: PacoteHoje }) {
   const [diaId, setDiaId] = useState(pacote.base);
   const [agora, setAgora] = useState<number | null>(null);
@@ -408,9 +465,37 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
   const desatualizado = agora !== null && hojeLisboa(new Date(agora)) !== diaId;
   const proximaFase = pacote.fases.find((f) => Date.parse(f.instante) > (agora ?? Date.parse(`${diaId}T00:00:00Z`)));
   const uv = dia.uv ? classeUv(dia.uv.valor) : null;
-  // De junho a setembro, a época balnear: o cartão das praias e dos rios.
+  // De junho a setembro, a época balnear: o quadro das praias e dos rios.
   const mes = Number(diaId.slice(5, 7));
   const verao = mes >= 6 && mes <= 9;
+  const agoraX = agora !== null && !desatualizado ? noDia(agora) : null;
+  const doDia = (iso: string) => hojeLisboa(new Date(iso)) === diaId;
+
+  // O que acontece hoje, por ordem: o Sol, a Lua, o Plenário, as fases da Lua e a mudança da hora
+  const eventos = useMemo((): EventoDia[] => {
+    const ev: EventoDia[] = [];
+    const sol = dia.sol;
+    if (sol) {
+      ev.push({ x: noDia(sol.crepusculoInicio), hora: hora(sol.crepusculoInicio), rotulo: "Primeira luz", tipo: "sol" });
+      ev.push({ x: noDia(sol.nasce), hora: hora(sol.nasce), rotulo: "Nasce o Sol", tipo: "sol" });
+      const meio = new Date((Date.parse(sol.nasce) + Date.parse(sol.poe)) / 2).toISOString();
+      ev.push({ x: noDia(meio), hora: hora(meio), rotulo: "Sol mais alto", tipo: "sol" });
+      ev.push({ x: noDia(sol.poe), hora: hora(sol.poe), rotulo: "Põe-se o Sol", tipo: "sol" });
+      ev.push({ x: noDia(sol.crepusculoFim), hora: hora(sol.crepusculoFim), rotulo: "Última luz", tipo: "sol" });
+    }
+    if (dia.lua?.nasce && doDia(dia.lua.nasce)) ev.push({ x: noDia(dia.lua.nasce), hora: hora(dia.lua.nasce), rotulo: "Nasce a Lua", tipo: "lua" });
+    if (dia.lua?.poe && doDia(dia.lua.poe)) ev.push({ x: noDia(dia.lua.poe), hora: hora(dia.lua.poe), rotulo: "Põe-se a Lua", tipo: "lua" });
+    for (const f of pacote.fases) if (doDia(f.instante)) ev.push({ x: noDia(f.instante), hora: hora(f.instante), rotulo: NOME_FASE[f.fase], tipo: "lua" });
+    const pl = pacote.agendaAR?.plenarios.find((p) => p.data === diaId && p.inicio);
+    if (pl?.inicio) {
+      const [h, m] = pl.inicio.split(":").map(Number);
+      ev.push({ x: (h * 60 + m) / 1440, hora: pl.inicio, rotulo: "Plenário", tipo: "parlamento" });
+    }
+    const mud = proximasMudancas(new Date(`${diaId}T00:00:00Z`), 1)[0];
+    if (mud && mud.data === diaId) ev.push({ x: mud.verao ? 1 / 24 : 2 / 24, hora: mud.verao ? "01:00" : "02:00", rotulo: mud.verao ? "Adianta-se a hora" : "Atrasa-se a hora", tipo: "hora" });
+    return ev.sort((p, q) => p.x - q.x);
+  }, [dia, diaId, pacote.fases, pacote.agendaAR]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sismosHoje = pacote.sismos.filter((s) => doDia(s.hora));
 
   return (
     <>
@@ -425,7 +510,8 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         {desatualizado && <p className="hj-aviso-dados">Os dados desta página são de {dataExtensa(diaId)}: a página volta a ser atualizada na próxima recolha.</p>}
       </header>
 
-      <Ceu dia={dia} agora={agora} />
+      <Ceu dia={dia} agora={desatualizado ? null : agora} />
+      <LinhaDoDia eventos={eventos} sismos={sismosHoje} agoraX={agoraX} />
 
       {(dia.feriados.length > 0 || dia.municipais.length > 0) && (
         <section className="hj-feriado" aria-labelledby="hj-feriado">
@@ -447,178 +533,181 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         </section>
       )}
 
-      <section className="hj-cartao hj-tempo-cartao" aria-labelledby="hj-tempo">
-        <h2 id="hj-tempo" className="hj-titulo">O tempo nas capitais de distrito</h2>
-        <TempoCapitais cidades={dia.tempo} />
-        <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link></p>
+      <section className="hj-bloco hj-bloco-tempo" aria-labelledby="hj-tempo">
+        <div className="hj-tempo-principal">
+          <h2 id="hj-tempo" className="hj-titulo">O tempo nas capitais de distrito</h2>
+          <TempoCapitais cidades={dia.tempo} />
+          <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link></p>
+        </div>
+        <div className="hj-tempo-lado">
+          <section aria-labelledby="hj-avisos">
+            <h3 id="hj-avisos" className="hj-titulo-coluna">Avisos meteorológicos</h3>
+            <Avisos dia={dia} />
+            <p className="hj-mais"><Link href="/meteorologia#mt-avisos">Avisos por distrito</Link></p>
+          </section>
+          {dia.incendio && (
+            <section aria-labelledby="hj-incendio">
+              <h3 id="hj-incendio" className="hj-titulo-coluna">Perigo de incêndio rural</h3>
+              <Incendio n={dia.incendio} />
+              <p className="hj-mais"><Link href="/meteorologia#mt-incendio">Mapa por concelho</Link></p>
+            </section>
+          )}
+          {dia.uv && uv && (
+            <section aria-labelledby="hj-uv">
+              <h3 id="hj-uv" className="hj-titulo-coluna">Índice ultravioleta</h3>
+              <p className="hj-uv-linha">
+                <span className="hj-uv-valor" style={{ background: uv.cor }} data-escuro={uv.id === "baixo" || uv.id === "moderado" ? undefined : ""}>{numero(dia.uv.valor, 1)}</span>
+                <span>Máximo previsto, em {dia.uv.onde}. Classe {uv.rotulo.replace(/ \(.*\)$/, "").toLowerCase()}.</span>
+              </p>
+              <p className="hj-mais"><Link href="/meteorologia#mt-uv">Índice por local</Link></p>
+            </section>
+          )}
+          {verao && pacote.aguas && (
+            <section aria-labelledby="hj-verao">
+              <h3 id="hj-verao" className="hj-titulo-coluna">Praias e rios</h3>
+              <p className="hj-verao-linha">
+                <strong>{pacote.aguas.excelentes}</strong> das {pacote.aguas.total} águas balneares tiveram qualidade excelente na época de {pacote.aguas.ano}.
+              </p>
+              <div className="hj-verao-barra" role="img" aria-label={pacote.aguas.classes.map((c) => `${c.nome}: ${c.n}`).join(", ")}>
+                {pacote.aguas.classes.map((c) => <span key={c.tipo} data-tipo={c.tipo} style={{ flexGrow: c.n }} title={`${c.nome}: ${c.n}`} />)}
+              </div>
+              <p className="hj-mais"><Link href="/aguas-balneares">Águas balneares por concelho</Link></p>
+            </section>
+          )}
+        </div>
       </section>
 
-      <div className="hj-cartoes hj-cartoes-meteo">
-        <section className="hj-cartao" aria-labelledby="hj-avisos">
-          <h2 id="hj-avisos" className="hj-titulo">Avisos meteorológicos</h2>
-          <Avisos dia={dia} />
-          <p className="hj-mais"><Link href="/meteorologia#mt-avisos">Avisos por distrito</Link></p>
-        </section>
-
-        {dia.incendio && (
-          <section className="hj-cartao" aria-labelledby="hj-incendio">
-            <h2 id="hj-incendio" className="hj-titulo">Perigo de incêndio rural</h2>
-            <Incendio n={dia.incendio} />
-            <p className="hj-nota">Os concelhos do continente em cada classe de perigo, segundo o IPMA.</p>
-            <p className="hj-mais"><Link href="/meteorologia#mt-incendio">Mapa por concelho</Link></p>
-          </section>
-        )}
-
-        {verao && pacote.aguas && (
-          <section className="hj-cartao hj-verao" aria-labelledby="hj-verao">
-            <h2 id="hj-verao" className="hj-titulo">Praias e rios</h2>
-            <p className="hj-verao-linha">
-              <strong>{pacote.aguas.excelentes}</strong> das {pacote.aguas.total} águas balneares tiveram qualidade excelente na época de {pacote.aguas.ano}.
-            </p>
-            <div className="hj-verao-barra" role="img" aria-label={pacote.aguas.classes.map((c) => `${c.nome}: ${c.n}`).join(", ")}>
-              {pacote.aguas.classes.map((c) => <span key={c.tipo} data-tipo={c.tipo} style={{ flexGrow: c.n }} title={`${c.nome}: ${c.n}`} />)}
-            </div>
-            <p className="hj-nota">A classificação da Agência Portuguesa do Ambiente para cada praia e cada zona de rio ou albufeira vigiada. Antes de ir, veja também o perigo de incêndio e o índice ultravioleta.</p>
-            <p className="hj-mais"><Link href="/aguas-balneares">Águas balneares por concelho</Link></p>
-          </section>
-        )}
-
-        {dia.uv && uv && (
-          <section className="hj-cartao hj-uv" aria-labelledby="hj-uv">
-            <h2 id="hj-uv" className="hj-titulo">Índice ultravioleta</h2>
-            <p className="hj-uv-linha">
-              <span className="hj-uv-valor" style={{ background: uv.cor }} data-escuro={uv.id === "baixo" || uv.id === "moderado" ? undefined : ""}>{numero(dia.uv.valor, 1)}</span>
-              <span>Máximo previsto, em {dia.uv.onde}. Classe {uv.rotulo.replace(/ \(.*\)$/, "").toLowerCase()}.</span>
-            </p>
-            <p className="hj-mais"><Link href="/meteorologia#mt-uv">Índice por local</Link></p>
-          </section>
-        )}
-      </div>
-
-      <section className="hj-seccao" aria-labelledby="hj-numeros">
-        <h2 id="hj-numeros" className="titulo-seccao">Os números do dia</h2>
-        <p className="hj-seccao-nota">Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente.</p>
+      <section className="hj-quadro" aria-labelledby="hj-numeros">
+        <div className="hj-quadro-cabeca">
+          <h2 id="hj-numeros" className="hj-quadro-titulo">Os números do dia</h2>
+          <p>Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente e a variação face ao anterior.</p>
+        </div>
         <ul className="hj-numeros">
           {pacote.numeros.map((n) => <Numero key={n.slug} n={n} />)}
         </ul>
       </section>
 
-      <div className="hj-cartoes">
-        <section className="hj-cartao hj-cartao-largo" aria-labelledby="hj-publicacoes">
-          <h2 id="hj-publicacoes" className="hj-titulo">Publicações</h2>
-          <div className="hj-publicacoes-colunas">
-            <div>
-              <h3 className="hj-subtitulo">Publicado hoje <span className="hj-contagem">{dia.publicadas.length}</span></h3>
-              <ListaPublicacoes itens={dia.publicadas} vazio="Ainda não entrou nenhum valor novo hoje." detalhe="valor" />
-            </div>
-            <div>
-              <h3 className="hj-subtitulo">Esperado hoje <span className="hj-contagem">{dia.esperadas.length}</span></h3>
-              <ListaPublicacoes itens={dia.esperadas} vazio="Nenhuma publicação com data prevista para hoje." detalhe="periodo" />
-              {dia.proximas && (
-                <>
-                  <h3 className="hj-subtitulo">
-                    {diasEntre(diaId, dia.proximas.data) === 1 ? "Esperado amanhã" : `Esperado ${dataExtensa(dia.proximas.data).replace(/-feira/, "")}`}
-                    <span className="hj-contagem">{dia.proximas.itens.length}</span>
-                  </h3>
-                  <ListaPublicacoes itens={dia.proximas.itens.slice(0, 6)} vazio="" detalhe="periodo" />
-                  {dia.proximas.itens.length > 6 && <p className="hj-nota">E mais {dia.proximas.itens.length - 6} no <Link href="/calendario/publicacoes">calendário</Link>.</p>}
-                </>
-              )}
-            </div>
-          </div>
+      <div className="hj-jornal">
+        <section className="hj-coluna" aria-labelledby="hj-publicacoes">
+          <h2 id="hj-publicacoes" className="hj-titulo-coluna">Publicações</h2>
+          <h3 className="hj-subtitulo">Publicado hoje <span className="hj-contagem">{dia.publicadas.length}</span></h3>
+          <ListaPublicacoes itens={dia.publicadas} vazio="Ainda não entrou nenhum valor novo hoje." detalhe="valor" />
+          <h3 className="hj-subtitulo">Esperado hoje <span className="hj-contagem">{dia.esperadas.length}</span></h3>
+          <ListaPublicacoes itens={dia.esperadas} vazio="Nenhuma publicação com data prevista para hoje." detalhe="periodo" />
+          {dia.proximas && (
+            <>
+              <h3 className="hj-subtitulo">
+                {diasEntre(diaId, dia.proximas.data) === 1 ? "Esperado amanhã" : `Esperado ${dataExtensa(dia.proximas.data).replace(/-feira/, "")}`}
+                <span className="hj-contagem">{dia.proximas.itens.length}</span>
+              </h3>
+              <ListaPublicacoes itens={dia.proximas.itens.slice(0, 6)} vazio="" detalhe="periodo" />
+              {dia.proximas.itens.length > 6 && <p className="hj-nota">E mais {dia.proximas.itens.length - 6} no <Link href="/calendario/publicacoes">calendário</Link>.</p>}
+            </>
+          )}
           <p className="hj-mais"><Link href="/calendario/publicacoes">Calendário de publicações</Link> <Link href="/semana">Esta semana em números</Link></p>
         </section>
 
-        <section className="hj-cartao" aria-labelledby="hj-calendario">
-          <h2 id="hj-calendario" className="hj-titulo">Calendário</h2>
-          {dia.feriados.length === 0 && dia.municipais.length === 0 && <p>Hoje não é feriado nacional nem municipal em nenhum concelho.</p>}
-          {dia.proximoFeriado && (
-            <p className="hj-proximo">
-              Próximo feriado nacional: <strong>{dia.proximoFeriado.nome}</strong>, {dataExtensa(dia.proximoFeriado.data)}
-              {(() => { const n = diasEntre(diaId, dia.proximoFeriado.data); return n === 1 ? ", amanhã." : `, daqui a ${n} dias.`; })()}
-            </p>
-          )}
-          <Calendario dia={diaId} />
-          <p className="hj-mais"><Link href="/calendario">Feriados e dias úteis</Link></p>
-        </section>
-
-        {dia.lua && (
-          <section className="hj-cartao hj-lua" aria-labelledby="hj-lua">
-            <h2 id="hj-lua" className="hj-titulo">A Lua</h2>
-            <div className="hj-lua-corpo">
-              <DiscoLua iluminada={dia.lua.iluminada} crescer={A_CRESCER.has(dia.lua.fase)} />
-              <div>
-                <p className="hj-grande">{NOME_FASE[dia.lua.fase]}</p>
-                <p>{dia.lua.iluminada}&nbsp;% do disco iluminado.</p>
-                {proximaFase && <p className="hj-suave">{NOME_FASE[proximaFase.fase]}: {QUANDO_FASE.format(new Date(proximaFase.instante))}.</p>}
-              </div>
-            </div>
-            <p className="hj-mais"><Link href="/meteorologia#mt-lua">Os próximos 30 dias</Link></p>
-          </section>
-        )}
-
-        <section className="hj-cartao" aria-labelledby="hj-sismos">
-          <h2 id="hj-sismos" className="hj-titulo">Sismos</h2>
-          <Sismos sismos={pacote.sismos} agora={agora} />
-          <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
-        </section>
-
-        {(pacote.parlamento || pacote.agendaAR) && (
-          <section className="hj-cartao" aria-labelledby="hj-parlamento">
-            <h2 id="hj-parlamento" className="hj-titulo">No Parlamento</h2>
-            {pacote.agendaAR && (() => {
-              const pl = pacote.agendaAR.plenarios.find((p) => p.data >= diaId);
-              const reunioesHoje = pacote.agendaAR.reunioes[diaId] ?? 0;
-              const primeiro = pl ? pontosAgrupados(pl.pontos)[0] : undefined;
-              return (
+        <div className="hj-coluna">
+          {(pacote.parlamento || pacote.agendaAR) && (
+            <section aria-labelledby="hj-parlamento">
+              <h2 id="hj-parlamento" className="hj-titulo-coluna">No Parlamento</h2>
+              {pacote.agendaAR && (() => {
+                const pl = pacote.agendaAR.plenarios.find((p) => p.data >= diaId);
+                const reunioesHoje = pacote.agendaAR.reunioes[diaId] ?? 0;
+                const primeiro = pl ? pontosAgrupados(pl.pontos)[0] : undefined;
+                return (
+                  <>
+                    {pl && (
+                      <p className="hj-plenario">
+                        <span className="hj-plenario-quando">{pl.data === diaId ? "Hoje" : maiuscula(dataExtensa(pl.data).replace(/-feira/, ""))}{pl.inicio ? `, ${pl.inicio}` : ""}: sessão do Plenário</span>
+                        {primeiro && <span className="hj-plenario-ponto">{primeiro.titulo}</span>}
+                      </p>
+                    )}
+                    {reunioesHoje > 0 && <p>{reunioesHoje === 1 ? "1 reunião de comissão marcada para hoje." : `${reunioesHoje} reuniões de comissões marcadas para hoje.`}</p>}
+                  </>
+                );
+              })()}
+              {pacote.parlamento && (
                 <>
-                  {pl && (
-                    <p className="hj-plenario">
-                      <span className="hj-plenario-quando">{pl.data === diaId ? "Hoje" : maiuscula(dataExtensa(pl.data).replace(/-feira/, ""))}{pl.inicio ? `, ${pl.inicio}` : ""}: sessão do Plenário</span>
-                      {primeiro && <span className="hj-plenario-ponto">{primeiro.titulo}</span>}
+                  <p>
+                    Última sessão com votações: <strong>{dataExtensa(pacote.parlamento.data)}</strong>
+                    {pacote.parlamento.data === diaId ? " (hoje)" : ""}.
+                  </p>
+                  <div className="hj-votos" role="img" aria-label={`${pacote.parlamento.votacoes} votações: ${pacote.parlamento.aprovadas} aprovadas e ${pacote.parlamento.rejeitadas} rejeitadas`}>
+                    <p className="hj-votos-numeros">
+                      <span><strong>{pacote.parlamento.votacoes}</strong> votações</span>
+                      <span className="hj-voto-sim"><strong>{pacote.parlamento.aprovadas}</strong> aprovadas</span>
+                      <span className="hj-voto-nao"><strong>{pacote.parlamento.rejeitadas}</strong> rejeitadas</span>
                     </p>
-                  )}
-                  {reunioesHoje > 0 && <p>{reunioesHoje === 1 ? "1 reunião de comissão marcada para hoje." : `${reunioesHoje} reuniões de comissões marcadas para hoje.`}</p>}
+                    <span className="hj-votos-barra" aria-hidden="true">
+                      <i data-v="sim" style={{ flexGrow: pacote.parlamento.aprovadas }} />
+                      <i data-v="nao" style={{ flexGrow: pacote.parlamento.rejeitadas }} />
+                      <i data-v="outra" style={{ flexGrow: Math.max(0, pacote.parlamento.votacoes - pacote.parlamento.aprovadas - pacote.parlamento.rejeitadas) }} />
+                    </span>
+                  </div>
                 </>
-              );
-            })()}
-            {pacote.parlamento && (
-              <>
-                <p>
-                  Última sessão com votações: <strong>{dataExtensa(pacote.parlamento.data)}</strong>
-                  {pacote.parlamento.data === diaId ? " (hoje)" : ""}.
-                </p>
-                <p className="hj-votos">
-                  <span><strong>{pacote.parlamento.votacoes}</strong> votações</span>
-                  <span className="hj-voto-sim"><strong>{pacote.parlamento.aprovadas}</strong> aprovadas</span>
-                  <span className="hj-voto-nao"><strong>{pacote.parlamento.rejeitadas}</strong> rejeitadas</span>
-                </p>
-              </>
-            )}
-            <p className="hj-mais"><Link href="/parlamento/agenda">Agenda da semana</Link> <Link href="/parlamento">Votações e iniciativas</Link></p>
-          </section>
-        )}
+              )}
+              <p className="hj-mais"><Link href="/parlamento/agenda">Agenda da semana</Link> <Link href="/parlamento">Votações e iniciativas</Link></p>
+            </section>
+          )}
 
-        {pacote.diario && (
-          <section className="hj-cartao" aria-labelledby="hj-diario">
-            <h2 id="hj-diario" className="hj-titulo">No Diário da República</h2>
-            <p>
-              {pacote.diario.data === diaId ? "Hoje" : maiuscula(dataExtensa(pacote.diario.data).replace(/-feira/, ""))}, na 1.ª série:{" "}
-              {pacote.diario.grupos.map((g, k) => (
-                <span key={g.id}>{k > 0 && (k === pacote.diario!.grupos.length - 1 ? " e " : ", ")}<strong>{g.n}</strong> {g.nome}</span>
-              ))}.
-            </p>
-            <div className="hj-diario-barra" aria-hidden="true">
-              {pacote.diario.grupos.map((g) => <span key={g.id} data-grupo={g.id} style={{ flexGrow: g.n }} />)}
-            </div>
-            <ul className="hj-diario-lista">
-              {pacote.diario.destaques.map((a) => (
-                <li key={a.url}><a href={a.url} rel="noopener">{a.tipo}{a.numero ? ` n.º ${a.numero}` : ""}</a><span>{a.sumario}</span></li>
-              ))}
-            </ul>
-            <p className="hj-mais"><Link href="/diario-da-republica">As leis da semana</Link></p>
+          {pacote.diario && (
+            <section aria-labelledby="hj-diario">
+              <h2 id="hj-diario" className="hj-titulo-coluna">No Diário da República</h2>
+              <p>
+                {pacote.diario.data === diaId ? "Hoje" : maiuscula(dataExtensa(pacote.diario.data).replace(/-feira/, ""))}, na 1.ª série:{" "}
+                {pacote.diario.grupos.map((g, k) => (
+                  <span key={g.id}>{k > 0 && (k === pacote.diario!.grupos.length - 1 ? " e " : ", ")}<strong>{g.n}</strong> {g.nome}</span>
+                ))}.
+              </p>
+              <div className="hj-diario-barra" aria-hidden="true">
+                {pacote.diario.grupos.map((g) => <span key={g.id} data-grupo={g.id} style={{ flexGrow: g.n }} />)}
+              </div>
+              <ul className="hj-diario-lista">
+                {pacote.diario.destaques.map((a) => (
+                  <li key={a.url}><a href={a.url} rel="noopener">{a.tipo}{a.numero ? ` n.º ${a.numero}` : ""}</a><span>{a.sumario}</span></li>
+                ))}
+              </ul>
+              <p className="hj-mais"><Link href="/diario-da-republica">As leis da semana</Link></p>
+            </section>
+          )}
+        </div>
+
+        <div className="hj-coluna">
+          {dia.lua && (
+            <section className="hj-lua" aria-labelledby="hj-lua">
+              <h2 id="hj-lua" className="hj-titulo-coluna">A Lua</h2>
+              <div className="hj-lua-corpo">
+                <DiscoLua iluminada={dia.lua.iluminada} crescer={A_CRESCER.has(dia.lua.fase)} />
+                <div>
+                  <p className="hj-grande">{NOME_FASE[dia.lua.fase]}</p>
+                  <p>{dia.lua.iluminada}&nbsp;% do disco iluminado.</p>
+                  {proximaFase && <p className="hj-suave">{NOME_FASE[proximaFase.fase]}: {QUANDO_FASE.format(new Date(proximaFase.instante))}.</p>}
+                </div>
+              </div>
+              <p className="hj-mais"><Link href="/meteorologia#mt-lua">Os próximos 30 dias</Link></p>
+            </section>
+          )}
+
+          <section aria-labelledby="hj-sismos">
+            <h2 id="hj-sismos" className="hj-titulo-coluna">Sismos</h2>
+            <Sismos sismos={pacote.sismos} agora={agora} />
+            <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
           </section>
-        )}
+
+          <section aria-labelledby="hj-calendario">
+            <h2 id="hj-calendario" className="hj-titulo-coluna">Calendário</h2>
+            {dia.feriados.length === 0 && dia.municipais.length === 0 && <p>Hoje não é feriado nacional nem municipal em nenhum concelho.</p>}
+            {dia.proximoFeriado && (
+              <p className="hj-proximo">
+                Próximo feriado nacional: <strong>{dia.proximoFeriado.nome}</strong>, {dataExtensa(dia.proximoFeriado.data)}
+                {(() => { const n = diasEntre(diaId, dia.proximoFeriado.data); return n === 1 ? ", amanhã." : `, daqui a ${n} dias.`; })()}
+              </p>
+            )}
+            <Calendario dia={diaId} />
+            <p className="hj-mais"><Link href="/calendario">Feriados e dias úteis</Link></p>
+          </section>
+        </div>
       </div>
     </>
   );

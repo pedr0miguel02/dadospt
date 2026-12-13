@@ -15,12 +15,6 @@
 .mn-seccao-cabeca { display: grid; gap: 4px; }
 .mn-seccao-cabeca p { color: var(--tinta-2); font-size: 0.95rem; }
 
-/* As bandeiras */
-.pagina-mundo .bandeira { display: inline-block; flex: none; object-fit: cover; border-radius: 2px; outline: 1px solid color-mix(in srgb, var(--tinta) 12%, transparent); outline-offset: -1px; vertical-align: middle; }
-.pagina-mundo .bandeira-redonda { border-radius: 50%; outline: 0; }
-.pagina-mundo .bandeira-mundo { color: var(--tinta-2); outline: 0; }
-.bandeira-mundo-fundo { fill: var(--grelha); }
-
 /* O retrato: uma faixa por indicador, um ponto por país */
 .mn-retrato { display: grid; gap: 26px; }
 .mn-r-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }

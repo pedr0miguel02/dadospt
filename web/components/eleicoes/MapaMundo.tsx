@@ -13,6 +13,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { feature, merge } from "topojson-client";
 import type { GeometryCollection, GeometryObject } from "topojson-specification";
 
+import { BandeiraPais } from "@/components/BandeiraPais";
 import { GRUPOS_PAISES, nomePais, PAISES } from "@/lib/paisesMundo";
 
 import { type AreaMapa, Padroes, preenchimento } from "./MapaVencedores";
@@ -116,7 +117,7 @@ export function MapaMundo({ areas, escolhido, onEscolher, realce, titulo }: {
         <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "1000 / 469" }} />
       )}
       <figcaption className="ele-mapa-dica" aria-live="polite">
-        {mostrar && areas[mostrar] ? <><strong>{nomePais(mostrar)}</strong> {areas[mostrar].rotulo}</> : "Carregue num país ou num grupo de países para ver os resultados."}
+        {mostrar && areas[mostrar] ? <><BandeiraPais pais={mostrar} largura={20} /> <strong>{nomePais(mostrar)}</strong> {areas[mostrar].rotulo}</> : "Carregue num país ou num grupo de países para ver os resultados."}
       </figcaption>
     </figure>
   );

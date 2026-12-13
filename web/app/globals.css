@@ -916,6 +916,12 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 /* «Explorar o Lusómetro»: as partes do site logo a seguir aos indicadores principais */
 .explorar { margin-top: 88px; }
 
+/* As bandeiras dos países (components/BandeiraPais.tsx), em todo o site */
+.bandeira { display: inline-block; flex: none; object-fit: cover; border-radius: 2px; outline: 1px solid color-mix(in srgb, var(--tinta) 12%, transparent); outline-offset: -1px; vertical-align: middle; }
+.bandeira-redonda { border-radius: 50%; outline: 0; }
+.bandeira-mundo { color: var(--tinta-2); outline: 0; }
+.bandeira-mundo-fundo { fill: var(--grelha); }
+
 /* Sumários (os índices de /simuladores e /eleicoes e o "Explorar" da página inicial): como o sumário de um
    anuário, o nome, uma linha de pontos até a um número da página e o que lá há, em duas colunas */
 .sumario { columns: 2 340px; column-gap: 48px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--tinta); }
@@ -1757,6 +1763,7 @@ details > summary { transition: color 0.2s var(--curva); }
 .por-uls-tabela .tabela-caixa { max-height: 560px; }
 .por-uls-nome { font: inherit; font-weight: 600; color: var(--tinta); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
 .por-uls-nome:hover { text-decoration-color: currentColor; }
+.por-pais-nome { display: inline-flex; align-items: center; gap: 8px; }
 .por-uls-nome:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 3px; }
 .por-uls-tabela tr[aria-current] th, .por-uls-tabela tr[aria-current] td { background: var(--superficie-2); }
 .por-uls-valor { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; }

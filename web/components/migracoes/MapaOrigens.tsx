@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { feature } from "topojson-client";
 import type { GeometryCollection } from "topojson-specification";
 
+import { BandeiraPais } from "@/components/BandeiraPais";
 import { nomePais } from "@/lib/paisesMundo";
 
 type Modulo = typeof import("@/lib/mapaMundo");
@@ -106,7 +107,7 @@ export function MapaOrigens({ paises, ano, destaques = 10 }: { paises: Record<st
       <figcaption className="mg-mapa-rodape">
         <span className="mg-dica" aria-live="polite">
           {ativo && ativo !== "PT" ? (
-            porIso[ativo] ? <><strong>{nomePais(ativo)}</strong> {fmt.format(porIso[ativo])} residentes</> : <><strong>{nomePais(ativo)}</strong> sem valor publicado</>
+            porIso[ativo] ? <><BandeiraPais pais={ativo} largura={20} /> <strong>{nomePais(ativo)}</strong> {fmt.format(porIso[ativo])} residentes</> : <><BandeiraPais pais={ativo} largura={20} /> <strong>{nomePais(ativo)}</strong> sem valor publicado</>
           ) : "Passe o rato ou carregue num país."}
         </span>
         <span className="mg-legenda">

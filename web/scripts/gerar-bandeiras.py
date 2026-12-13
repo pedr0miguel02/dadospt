@@ -1,6 +1,6 @@
 """Converte as bandeiras SVG do pacote flag-icons (MIT) em WebP 120×90 para public/bandeiras/mundo.
 
-Uso: python3 scripts/gerar-bandeiras.py <pasta flags/4x3 do flag-icons> public/bandeiras/mundo ../data/paises/mundo.json
+Uso: python3 scripts/gerar-bandeiras.py <pasta flags/4x3 do flag-icons> public/bandeiras/mundo todas
 """
 import asyncio, json, os, sys
 from io import BytesIO
@@ -9,7 +9,8 @@ from playwright.async_api import async_playwright
 
 ORIGEM, DESTINO, DADOS = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(DESTINO, exist_ok=True)
-codigos = sorted(json.load(open(DADOS))["paises"].keys()) + ["EU"]
+# "todas": todas as bandeiras do pacote (países e territórios); senão, só os países dos dados e a UE
+codigos = sorted(f[:-4].upper() for f in os.listdir(ORIGEM) if f.endswith(".svg")) if DADOS == "todas" else sorted(json.load(open(DADOS))["paises"].keys()) + ["EU"]
 codigos = [c for c in codigos if os.path.exists(os.path.join(ORIGEM, f"{c.lower()}.svg"))]
 
 async def main():
