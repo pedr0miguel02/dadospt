@@ -5,6 +5,7 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
+import { Bandeira } from "@/components/mundo/Bandeira";
 import { nome, ordenar } from "@/components/mundo/comum";
 import { PortugalNoMundo } from "@/components/mundo/PortugalNoMundo";
 import { numero } from "@/lib/formato";
@@ -35,7 +36,7 @@ export default function Mundo() {
           <Link href="/europa">Europa</Link>
         </nav>
         <header className="tema-cabeca">
-          <IconeTema tema="europa" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="mundo" tamanho={56} classe="tema-icone" />
           <h1>Portugal no mundo</h1>
           <p className="tema-resumo">
             Onde fica Portugal entre os {nPaises} países do mundo em {leves.length} indicadores: o nível de vida, o trabalho, as pessoas, a
@@ -84,7 +85,7 @@ export default function Mundo() {
                         <td className="mn-num" data-rotulo="Lugar">{pt ? <>{pt.lugar}.º <small>de {o.length}</small></> : "—"}</td>
                         <td className="mn-num" data-rotulo="União Europeia">{i.ue ? numero(i.ue[0], i.casas) : "—"}</td>
                         <td className="mn-num" data-rotulo="Mundo">{i.mundo ? numero(i.mundo[0], i.casas) : "—"}</td>
-                        <td data-rotulo="Primeiro lugar">{o[0] ? <>{nome(o[0].pais)} <small>{numero(o[0].valor, i.casas)}</small></> : "—"}</td>
+                        <td data-rotulo="Primeiro lugar">{o[0] ? <span className="mn-tabela-pais"><Bandeira pais={o[0].pais} largura={18} />{nome(o[0].pais)} <small>{numero(o[0].valor, i.casas)}</small></span> : "—"}</td>
                       </tr>
                     );
                   })}

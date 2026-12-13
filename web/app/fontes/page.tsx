@@ -252,7 +252,7 @@ export default function Fontes() {
                 <li><strong>Recuperar Portugal e Agência para o Desenvolvimento e Coesão</strong> (fundos europeus, em dados.gov.pt): os conjuntos não indicam uma licença própria e são reutilizados com indicação da fonte, ao abrigo do regime de acesso e reutilização da informação do setor público (Lei n.º 26/2016). Os valores por concelho do PRR repartem cada projeto pelas percentagens publicadas.</li>
                 <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>
                 <li><strong>Mapa da Europa</strong>: fronteiras da Natural Earth (domínio público), simplificadas.</li>
-                <li><strong>Bandeiras dos países</strong>: desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais. As bandeiras nacionais são do domínio público.</li>
+                <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato e convertidas em imagens pequenas. As bandeiras nacionais são do domínio público.</li>
               </ul>
               <p>
                 Quem reutilizar valores apresentados neste site deve indicar a fonte original, que consta da ficha técnica de

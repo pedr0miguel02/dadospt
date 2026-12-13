@@ -4,14 +4,18 @@
  * O retrato de Portugal no mundo: uma faixa por indicador, com um ponto por país (um enxame: os pontos
  * com valores parecidos empilham-se), Portugal em destaque, os países de língua portuguesa noutra cor e
  * as marcas da União Europeia e do mundo. À direita fica sempre o melhor (nos indicadores sem melhor
- * nem pior, o valor mais alto). Carregar numa faixa escolhe o indicador para o resto da página.
+ * nem pior, o valor mais alto). Os pontos chegam em onda quando a faixa entra no ecrã; passar o rato
+ * num país mostra-o em todas as faixas, com a bandeira; as faixas podem ordenar-se pelo lugar de
+ * Portugal. Carregar numa faixa escolhe o indicador (e o país) para o resto da página.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 import type { IndicadorLeve } from "@/lib/mundoComum";
 import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
 
+import { Bandeira } from "./Bandeira";
 import { nome, ordenar, valorCurto, valorTxt } from "./comum";
+import { useContagem, useFlip, useVisivel } from "./movimento";
 
 const ALTURA = 46;
 const MARGEM = 10;
@@ -60,7 +64,29 @@ function enxame(xs: { x: number }[], r: number, meia: number): number[] {
   return y;
 }
 
-function Faixa({ i, largura, ativa, onEscolher }: { i: IndicadorLeve; largura: number; ativa: boolean; onEscolher: () => void }) {
+/** Os pontos dos países (não mudam quando o rato passa, por isso não se redesenham). */
+const Pontos = memo(function Pontos({ pontos, r, largura }: { pontos: Ponto[]; r: number; largura: number }) {
+  return (
+    <g className="mn-r-pontos">
+      {pontos.map((p) => (
+        <circle
+          key={p.pais}
+          cx={p.x}
+          cy={p.y}
+          r={LUSOFONOS.has(p.pais) ? r + 0.9 : r}
+          className={LUSOFONOS.has(p.pais) ? "mn-r-lus" : "mn-r-pais"}
+          data-fora={p.fora || undefined}
+          style={{ "--dy": `${(ALTURA / 2 - p.y).toFixed(1)}px`, "--atraso": `${((p.x / largura) * 0.6).toFixed(3)}s` } as React.CSSProperties}
+        />
+      ))}
+    </g>
+  );
+});
+
+function Faixa({ i, largura, ativa, onEscolher, realce, onRealce }: {
+  i: IndicadorLeve; largura: number; ativa: boolean; onEscolher: (pais?: string) => void; realce: string | null; onRealce: (p: string | null) => void;
+}) {
+  const [linha, visivel] = useVisivel<HTMLDivElement>();
   const [sobre, setSobre] = useState<Ponto | null>(null);
   const r = largura < 420 ? 1.9 : 2.5;
   const pontos = useMemo(() => {
@@ -74,10 +100,12 @@ function Faixa({ i, largura, ativa, onEscolher }: { i: IndicadorLeve; largura: n
     if (pt) pt.y = ALTURA / 2;
     // A União Europeia e o mundo só aparecem quando caem dentro da escala (na população, por exemplo, ficam de fora)
     const marca = (v: [number, string] | null) => { if (!v) return null; const s = f(v[0]); return s.fora ? null : MARGEM + s.u * util; };
-    return { outros, pt, ue: marca(i.ue), mundo: marca(i.mundo) };
+    return { outros, pt, ue: marca(i.ue), mundo: marca(i.mundo), porPais: new Map(base.map((p) => [p.pais, p])) };
   }, [i, largura, r]);
   const ord = useMemo(() => ordenar(i, i.pontos), [i]);
+  const lugares = useMemo(() => new Map(ord.map((o) => [o.pais, o.lugar])), [ord]);
   const ptOrd = ord.find((o) => o.pais === "PT");
+  const contado = useContagem(ptOrd?.valor ?? 0, i.id, visivel, 1100);
 
   const procurar = (e: React.PointerEvent<HTMLDivElement>) => {
     const caixa = e.currentTarget.getBoundingClientRect();
@@ -87,25 +115,45 @@ function Faixa({ i, largura, ativa, onEscolher }: { i: IndicadorLeve; largura: n
       const d2 = (p.x - x) ** 2 + (p.y - y) ** 2;
       if (d2 < dist) { dist = d2; melhor = p; }
     }
-    setSobre(melhor);
+    if (melhor?.pais !== sobre?.pais) {
+      setSobre(melhor);
+      onRealce(melhor && melhor.pais !== "PT" ? melhor.pais : null);
+    }
   };
   const juntas = pontos.ue !== null && pontos.mundo !== null && Math.abs(pontos.ue - pontos.mundo) < 34;
+  // O país que o rato aponta noutra faixa aparece também nesta, com a bandeira
+  const eco = realce && !sobre ? pontos.porPais.get(realce) : null;
+  const posicao = ptOrd && i.polaridade !== "neutra" && ord.length > 1 ? 1 - (ptOrd.lugar - 1) / (ord.length - 1) : null;
 
   return (
-    <li className="mn-r-linha" data-ativa={ativa || undefined}>
-      <button type="button" className="mn-r-nome" onClick={onEscolher} aria-pressed={ativa}>
+    <div className="mn-r-linha" data-flip={i.id} data-ativa={ativa || undefined} data-visivel={visivel || undefined} ref={linha}>
+      <button type="button" className="mn-r-nome" onClick={() => onEscolher()} aria-pressed={ativa}>
         <span>{i.nome}</span>
         <small>{i.unidade}</small>
       </button>
-      <div className="mn-r-faixa" onPointerMove={procurar} onPointerLeave={() => setSobre(null)} onClick={onEscolher}>
+      <div
+        className="mn-r-faixa"
+        onPointerMove={procurar}
+        onPointerLeave={() => { setSobre(null); onRealce(null); }}
+        onClick={() => onEscolher(sobre && sobre.pais !== "PT" ? sobre.pais : undefined)}
+      >
         <svg width={largura} height={ALTURA} role="img" aria-label={`${i.nome}: ${i.pontos.length} países${ptOrd ? `; Portugal em ${ptOrd.lugar}.º lugar` : ""}`}>
           <line x1={MARGEM} x2={largura - MARGEM} y1={ALTURA / 2} y2={ALTURA / 2} className="mn-r-eixo" />
           {pontos.mundo !== null && <line x1={pontos.mundo} x2={pontos.mundo} y1={7} y2={ALTURA - 3} className="mn-r-ref mn-r-ref-mundo" />}
           {pontos.ue !== null && <line x1={pontos.ue} x2={pontos.ue} y1={7} y2={ALTURA - 3} className="mn-r-ref mn-r-ref-ue" />}
-          {pontos.outros.map((p) => (
-            <circle key={p.pais} cx={p.x} cy={p.y} r={LUSOFONOS.has(p.pais) ? r + 0.9 : r} className={LUSOFONOS.has(p.pais) ? "mn-r-lus" : "mn-r-pais"} data-fora={p.fora || undefined} />
-          ))}
-          {pontos.pt && <circle cx={pontos.pt.x} cy={pontos.pt.y} r={largura < 420 ? 5 : 6.5} className="mn-r-pt" />}
+          <Pontos pontos={pontos.outros} r={r} largura={largura} />
+          {pontos.pt && (
+            <g className="mn-r-pt-g" style={{ "--atraso": `${((pontos.pt.x / largura) * 0.6 + 0.25).toFixed(3)}s` } as React.CSSProperties}>
+              <circle cx={pontos.pt.x} cy={pontos.pt.y} r={largura < 420 ? 5 : 6.5} className="mn-r-pt-onda" />
+              <circle cx={pontos.pt.x} cy={pontos.pt.y} r={largura < 420 ? 5 : 6.5} className="mn-r-pt" />
+            </g>
+          )}
+          {eco && (
+            <g className="mn-r-eco">
+              <circle cx={eco.x} cy={eco.y} r={r + 3.5} />
+              <image href={`/bandeiras/mundo/${eco.pais.toLowerCase()}.webp`} x={eco.x - 8} y={eco.y < ALTURA / 2 ? eco.y + 6 : eco.y - 18} width={16} height={12} preserveAspectRatio="xMidYMid slice" />
+            </g>
+          )}
           {sobre && <circle cx={sobre.x} cy={sobre.y} r={sobre.pais === "PT" ? 9 : r + 3.5} className="mn-r-sobre" />}
         </svg>
         <span className="mn-r-refs" aria-hidden="true">
@@ -119,21 +167,33 @@ function Faixa({ i, largura, ativa, onEscolher }: { i: IndicadorLeve; largura: n
           )}
         </span>
         {sobre && (
-          <span className="mn-r-dica" style={{ left: Math.min(Math.max(sobre.x, 90), largura - 90) }} role="status">
-            <strong>{nome(sobre.pais)}</strong> {valorTxt(sobre.valor, i)}{sobre.ano !== i.ano ? ` (${sobre.ano})` : ""}
+          <span className="mn-r-dica" style={{ left: Math.min(Math.max(sobre.x, 110), largura - 110) }} role="status">
+            <Bandeira pais={sobre.pais} largura={18} />
+            <strong>{nome(sobre.pais)}</strong>
+            <span>{valorTxt(sobre.valor, i)}{sobre.ano !== i.ano ? ` (${sobre.ano})` : ""}</span>
+            <em>{lugares.get(sobre.pais)}.º</em>
           </span>
         )}
       </div>
       <div className="mn-r-pt-valor">
-        {ptOrd && <><strong>{valorCurto(ptOrd.valor, i)}</strong><small>{ptOrd.lugar}.º de {ord.length}</small></>}
+        {ptOrd && (
+          <>
+            <strong>{valorCurto(contado, i)}</strong>
+            <small>{ptOrd.lugar}.º de {ord.length}</small>
+            {posicao !== null && <span className="mn-r-posicao" aria-hidden="true"><i style={{ width: visivel ? `${Math.max(4, posicao * 100)}%` : 0 }} /></span>}
+          </>
+        )}
       </div>
-    </li>
+    </div>
   );
 }
 
-export function Retrato({ indicadores, ativo, onEscolher }: { indicadores: IndicadorLeve[]; ativo: string; onEscolher: (id: string) => void }) {
+export function Retrato({ indicadores, ativo, onEscolher }: { indicadores: IndicadorLeve[]; ativo: string; onEscolher: (id: string, pais?: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const lista = useRef<HTMLDivElement>(null);
   const [largura, setLargura] = useState(0);
+  const [ordem, setOrdem] = useState<"tema" | "lugar">("tema");
+  const [realce, setRealce] = useState<string | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -143,33 +203,52 @@ export function Retrato({ indicadores, ativo, onEscolher }: { indicadores: Indic
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  useFlip(lista, `${ordem}-${largura > 0}`);
+
+  // Os grupos de faixas: por tema, ou do melhor para o pior lugar de Portugal (os indicadores sem melhor nem pior no fim)
+  const grupos = useMemo(() => {
+    if (ordem === "tema") return TEMAS_MUNDO.map((t) => ({ id: t.id, nome: t.nome, itens: indicadores.filter((i) => i.tema === t.id) })).filter((g) => g.itens.length);
+    const lugar = (i: IndicadorLeve) => {
+      const o = ordenar(i, i.pontos);
+      const pt = o.find((x) => x.pais === "PT");
+      return pt && o.length > 1 ? (pt.lugar - 1) / (o.length - 1) : 1;
+    };
+    const comSentido = indicadores.filter((i) => i.polaridade !== "neutra").map((i) => ({ i, f: lugar(i) })).sort((a, b) => a.f - b.f).map((x) => x.i);
+    return [
+      { id: "com", nome: "Do melhor para o pior lugar de Portugal", itens: comSentido },
+      { id: "sem", nome: "Sem melhor nem pior", itens: indicadores.filter((i) => i.polaridade === "neutra") },
+    ].filter((g) => g.itens.length);
+  }, [indicadores, ordem]);
 
   return (
     <div className="mn-retrato" ref={ref}>
-      <ul className="mn-r-legenda" aria-label="Legenda">
-        <li><i className="mn-r-chave-pt" />Portugal</li>
-        <li><i className="mn-r-chave-lus" />Países de língua portuguesa</li>
-        <li><i className="mn-r-chave-pais" />Outros países</li>
-        <li><i className="mn-r-chave-ue" />União Europeia</li>
-        <li><i className="mn-r-chave-mundo" />Mundo</li>
-        <li className="mn-r-sentido">À direita, o melhor; nos indicadores sem melhor nem pior, o valor mais alto.</li>
-      </ul>
-      {TEMAS_MUNDO.map((t) => {
-        const doTema = indicadores.filter((i) => i.tema === t.id);
-        if (!doTema.length) return null;
-        return (
-          <section key={t.id} className="mn-r-tema" aria-label={t.nome}>
-            <h3 className="mn-r-tema-nome">{t.nome}</h3>
-            <ol className="mn-r-lista">
-              {doTema.map((i) => (
-                largura > 0
-                  ? <Faixa key={i.id} i={i} largura={largura} ativa={i.id === ativo} onEscolher={() => onEscolher(i.id)} />
-                  : <li key={i.id} className="mn-r-linha"><span className="mn-r-nome"><span>{i.nome}</span><small>{i.unidade}</small></span><div className="mn-r-faixa" style={{ height: ALTURA }} /><div className="mn-r-pt-valor" /></li>
-              ))}
-            </ol>
-          </section>
-        );
-      })}
+      <div className="mn-r-topo">
+        <ul className="mn-r-legenda" aria-label="Legenda">
+          <li><i className="mn-r-chave-pt" />Portugal</li>
+          <li>
+            <i className="mn-r-chave-lus" />Países de língua portuguesa
+            <span className="mn-r-cplp" aria-hidden="true">{CPLP.filter((p) => p !== "PT").map((p) => <Bandeira key={p} pais={p} largura={16} />)}</span>
+          </li>
+          <li><i className="mn-r-chave-pais" />Outros países</li>
+          <li><i className="mn-r-chave-ue" />União Europeia</li>
+          <li><i className="mn-r-chave-mundo" />Mundo</li>
+          <li className="mn-r-sentido">À direita, o melhor; nos indicadores sem melhor nem pior, o valor mais alto.</li>
+        </ul>
+        <div className="mn-modo mn-r-ordem" role="group" aria-label="Ordenar as faixas">
+          <button type="button" aria-pressed={ordem === "tema"} onClick={() => setOrdem("tema")}>Por tema</button>
+          <button type="button" aria-pressed={ordem === "lugar"} onClick={() => setOrdem("lugar")}>Pelo lugar de Portugal</button>
+        </div>
+      </div>
+      <div className="mn-r-lista" ref={lista}>
+        {grupos.flatMap((g) => [
+          <h3 key={`g-${g.id}`} className="mn-r-tema-nome" data-flip={`g-${g.id}`}>{g.nome}</h3>,
+          ...g.itens.map((i) => (
+            largura > 0
+              ? <Faixa key={i.id} i={i} largura={largura} ativa={i.id === ativo} onEscolher={(p) => onEscolher(i.id, p)} realce={realce} onRealce={setRealce} />
+              : <div key={i.id} className="mn-r-linha" data-flip={i.id}><span className="mn-r-nome"><span>{i.nome}</span><small>{i.unidade}</small></span><div className="mn-r-faixa" style={{ height: ALTURA }} /><div className="mn-r-pt-valor" /></div>
+          )),
+        ])}
+      </div>
     </div>
   );
 }

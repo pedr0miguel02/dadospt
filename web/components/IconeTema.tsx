@@ -209,6 +209,15 @@ const DESENHOS: Record<string, React.ReactNode> = {
       ))}
     </>
   ),
+  // Portugal no mundo: o globo com a marca de Portugal (sem estrelas, que são da União Europeia)
+  mundo: (
+    <>
+      <circle cx="13.5" cy="14.5" r="6.8" />
+      <path d="M13.5 7.7c-1.8 1.8-2.7 4.1-2.7 6.8s.9 5 2.7 6.8M13.5 7.7c1.8 1.8 2.7 4.1 2.7 6.8s-.9 5-2.7 6.8M6.7 14.5h13.6" />
+      <path d="M7 11.2c-2.3-2.4-3.4-4.2-3.4-5.6a3.4 3.4 0 0 1 6.8 0c0 1.4-1.1 3.2-3.4 5.6z" />
+      <circle cx="7" cy="5.6" r="1.15" className="icone-ponto" />
+    </>
+  ),
   // Eleições: a urna; e um desenho para cada tipo de eleição
   eleicoes: (
     <>

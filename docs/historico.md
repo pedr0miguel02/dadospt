@@ -13,6 +13,20 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Portugal no mundo: bandeiras e movimento (13 dez.)
+
+- Bandeiras de todos os países (`web/public/bandeiras/mundo/*.webp`, 120×90, convertidas do pacote flag-icons, licença
+  MIT, com `web/scripts/gerar-bandeiras.py`; as da Europa continuam a ser os SVG do country-flags). Aparecem na dica do
+  retrato, na ficha, na barra do lugar (como marcas redondas), no cartão do país escolhido, na escada, no gráfico ao
+  longo dos anos e na tabela. O mundo tem um pequeno globo.
+- Retrato: os pontos chegam em onda quando cada faixa entra no ecrã e o valor de Portugal conta até ao número; passar
+  o rato num país mostra-o com a bandeira em todas as faixas; as faixas podem ordenar-se pelo lugar de Portugal (do
+  melhor para o pior), a deslizar para a nova posição. Carregar num ponto escolhe o indicador e esse país.
+- Ficha: o valor e o lugar contam até ao número, o país escolhido aparece num duelo de barras com Portugal; a escada
+  reordena-se a deslizar quando muda o indicador ou o grupo; as linhas do gráfico desenham-se e há uma leitura ano a
+  ano ao passar o rato. Tudo respeita "reduzir movimento" (`components/mundo/movimento.ts`).
+- Ícone novo (um alfinete sobre o globo), em vez das estrelas da União Europeia.
+
 ## Crédito automóvel, quanto custa ter carro e IMT (13 dez.)
 
 - **Taxas da lei lidas das Finanças** (`pipeline/taxas_legais.py` → `data/imi/taxas-legais.json`, em todas as recolhas):
