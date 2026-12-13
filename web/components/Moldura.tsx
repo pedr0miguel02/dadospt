@@ -63,6 +63,7 @@ export function menuEleicoes(): ItemMenu[] {
     { href: "/parlamento/agenda", nome: "Agenda do Parlamento", icone: "parlamento", resumo: "O Plenário e as comissões, semana a semana, e quem está em cada comissão." },
     { href: "/eleicoes/autarquicas", nome: "Autárquicas", icone: "autarquicas", total: aut.length, resumo: `Câmaras, assembleias municipais e de freguesia, desde ${desde(aut)}.` },
     { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },
+    { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
     { href: "/eleicoes/europeias", nome: "Europeias", icone: "europeias", total: eur.length, resumo: `Parlamento Europeu, desde ${desde(eur)}.` },
     { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas rubrica a rubrica, os impostos, a dívida e os trabalhadores de cada câmara." },
     { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },

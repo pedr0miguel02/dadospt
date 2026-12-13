@@ -13,6 +13,24 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Desde o 25 de Abril (13 dez., noite)
+
+- `/eleicoes/democracia` ("Desde o 25 de Abril", no menu Política e na página inicial): uma régua do tempo de
+  1974 até hoje com três faixas (Presidente da República, Governo e Assembleia), uma agulha que se arrasta, anda
+  sozinha ("Ver desde 1974") ou salta para o dia de cada eleição. Para o dia escolhido: o Presidente, o Governo (com
+  os símbolos dos partidos), a Assembleia em hemiciclo e quantos deputados eram dos partidos do Governo; as contas
+  até esse dia (governos, primeiros-ministros, Presidentes, eleições) e uma linha por primeiro-ministro com os seus
+  governos e os dias no cargo até ao dia escolhido.
+- Dados (`lib/democracia.ts`): as datas de posse dos 31 governos (Portal do Governo, "Chefes do Governo desde 1821";
+  o último confere-se com `data/parlamento/governo.json` ao compilar) e dos Presidentes (Presidência da República;
+  os recentes vêm de `lib/presidente.ts`), escritas à mão; os partidos de cada Governo constitucional são os que
+  tinham membros no Governo (os provisórios e os três de iniciativa presidencial não contam como de nenhum
+  partido); os deputados vêm dos resultados do MAI. O CDS aparece como "CDS" antes de 1993.
+- O hemiciclo arredonda as coordenadas a 4 casas: o servidor e o navegador podiam diferir na última casa dos senos
+  e cossenos (aviso de hidratação no React).
+- Ao preparar uma nova legislatura ou um novo Presidente: acrescentar o Governo em `GOVERNOS` (`lib/democracia.ts`)
+  e o mandato em `PRESIDENTES` (`lib/presidente.ts`).
+
 ## O tempo nas estações, histórias com dados, máquina do tempo e imagens de partilha (13 dez., noite)
 
 - **Valor ao tocar** (`components/DicaToque.tsx`, montado no layout): no telemóvel, um toque num elemento com `title`

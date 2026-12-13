@@ -62,7 +62,8 @@ export function Hemiciclo({ cands, rotulo, classe = "", total = true, escolhidos
       {...(rotulo ? { role: "img", "aria-label": rotulo } : { "aria-hidden": true })}
     >
       {pontos.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={raio} style={{ fill: cores[i], opacity: apagado[i] ? 0.16 : 1, "--k": i } as React.CSSProperties} />
+        // Coordenadas com 4 casas: o servidor e o navegador podem diferir na última casa dos senos e cossenos
+        <circle key={i} cx={Number(p.x.toFixed(4))} cy={Number(p.y.toFixed(4))} r={Number(raio.toFixed(4))} style={{ fill: cores[i], opacity: apagado[i] ? 0.16 : 1, "--k": i } as React.CSSProperties} />
       ))}
       {total && <text x="0" y={-0.03} className="hemiciclo-total" textAnchor="middle">{n}</text>}
     </svg>

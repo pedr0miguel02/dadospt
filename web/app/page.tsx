@@ -35,6 +35,7 @@ const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; da
   { href: "/alojamento-local", icone: "alojamento", titulo: "Alojamento local", texto: "As casas registadas para turistas, concelho a concelho e freguesia a freguesia." },
   { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
   { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada concelho, com o mapa e a posição no país.", dado: "308 concelhos" },
+  { href: "/eleicoes/democracia", icone: "cravo", titulo: "Desde o 25 de Abril", texto: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
   { href: "/concelhos/encontrar", icone: "encontrar", titulo: "Encontrar concelhos", texto: "Os concelhos que estão entre os melhores em tudo o que escolher." },
   { href: "/fundos-europeus", icone: "financas-publicas", titulo: "Fundos europeus", texto: "O que o PRR e o Portugal 2030 já aprovaram e pagaram, em cada concelho." },
   { href: "/historias", icone: "historias", titulo: "Histórias com dados", texto: "Temas do país contados passo a passo, com gráficos que mudam ao descer." },
