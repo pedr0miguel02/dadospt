@@ -73,7 +73,7 @@
 .ele-corpo { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr); gap: 28px; align-items: start; }
 .ele-corpo.so-tabela { grid-template-columns: minmax(0, 1fr); }
 .ele-hemiciclo-bloco { display: grid; gap: 14px; justify-items: center; background: var(--superficie); border-radius: 16px; padding: 22px 18px 18px; }
-.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
+svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .hemiciclo-total { font-size: 0.24px; font-weight: 800; fill: var(--tinta); font-variant-numeric: tabular-nums; }
 .ele-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.86rem; color: var(--tinta-2); }
 .ele-legenda li { display: inline-flex; align-items: center; gap: 6px; }
@@ -212,7 +212,7 @@
 .ele-mapa .mapa-distrito.apagado, .mundo-pais.apagado { opacity: 0.16; }
 .ele-mapa .mapa-distrito:focus, .mundo-pais:focus { outline: none; }
 .ele-mapa .mapa-distrito:focus-visible { stroke: var(--azulejo); stroke-width: 1.6; }
-.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--curva); transition-delay: calc(var(--k, 0) * 1.4ms); }
+svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--curva); transition-delay: calc(var(--k, 0) * 1.4ms); }
 .ele-barra span { transition: width 0.6s var(--curva); animation: ele-cresce 0.7s var(--curva) both; transform-origin: left; }
 @keyframes ele-cresce { from { transform: scaleX(0); } }
 .ele-linha { transition: d 0.55s var(--curva), opacity 0.3s var(--curva); }
@@ -231,7 +231,7 @@
 .ele-cor { transition: transform 0.3s var(--mola); }
 .ele-ganhou-tabela tr, .ele-freg-lista li, .ele-ganhos-lista li { transition: opacity 0.3s var(--curva); }
 @media (prefers-reduced-motion: reduce) {
-  .ele-mapa .mapa-distrito, .hemiciclo circle, .ele-barra span, .ele-linha, .ele-ponto, .ele-simulador-barra span, .ele-pastilha { transition: none; }
+  .ele-mapa .mapa-distrito, svg.hemiciclo circle, .ele-barra span, .ele-linha, .ele-ponto, .ele-simulador-barra span, .ele-pastilha { transition: none; }
   .ele-barra span, .ele-entra, .ele-freg-lista li, .ele-simulador-barra.chega i { animation: none; }
 }
 .ele-amostra-svg { fill: var(--tinta-3); }
