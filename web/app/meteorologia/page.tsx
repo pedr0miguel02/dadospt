@@ -194,7 +194,8 @@ export default async function Meteorologia() {
           <span>
             Fonte: <a href="https://api.ipma.pt/" rel="noopener">IPMA, dados abertos</a>, de uso livre sem fins lucrativos com indicação da
             fonte. Mais pormenor no <a href="https://www.ipma.pt/" rel="noopener">sítio do IPMA</a>. Cada concelho tem a previsão, o perigo
-            de incêndio, a chuva e os avisos do seu distrito na sua página, em <Link href="/concelhos">Concelhos</Link>.
+            de incêndio, a chuva e os avisos do seu distrito na sua página, em <Link href="/concelhos">Concelhos</Link>. O ar de cada
+            estação de medição, hora a hora, está em <Link href="/qualidade-do-ar">Qualidade do ar</Link>.
             {lua && (
               <>
                 {" "}A Lua: <a href={lua.url} rel="noopener">U.S. Naval Observatory</a> (Observatório Naval dos Estados Unidos); imagem

@@ -47,8 +47,8 @@ HISTORIA = [
 # código, nome, tema, unidade, casas, polaridade (mais_melhor / menos_melhor / neutra), escala (lin / log), descrição
 INDICADORES = [
     # Economia e trabalho
-    ("NY.GDP.PCAP.PP.CD", "PIB por habitante", "economia", "dólares internacionais", 0, "mais_melhor", "log",
-     "O produto interno bruto a dividir pela população, em paridades de poder de compra: dólares internacionais que compram o mesmo em todos os países, o que permite comparar o nível de vida."),
+    ("NY.GDP.PCAP.PP.CD", "PIB por habitante em poder de compra", "economia", "dólares internacionais", 0, "mais_melhor", "log",
+     "O produto interno bruto a dividir pela população, em paridades de poder de compra: dólares internacionais que compram o mesmo em todos os países, o que permite comparar o nível de vida. Não é o PIB por habitante em dólares ao câmbio do mercado, que não conta com os preços mais baixos nuns países do que noutros e dá valores muito mais baixos nos países onde a vida é mais barata."),
     ("NY.GDP.MKTP.KD.ZG", "Crescimento do PIB", "economia", "%", 1, "mais_melhor", "lin",
      "A variação do produto interno bruto em volume (sem o efeito dos preços) face ao ano anterior."),
     ("FP.CPI.TOTL.ZG", "Inflação", "economia", "%", 1, "menos_melhor", "lin",

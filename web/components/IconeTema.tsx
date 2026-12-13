@@ -417,6 +417,34 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M8.2 19.6h9.6a3.4 3.4 0 0 0 .4-6.8 4.6 4.6 0 0 0-8.7-.8 3.8 3.8 0 0 0-1.3 7.6z" />
     </>
   ),
+  // Qualidade do ar: o vento, com partículas no ar
+  ar: (
+    <>
+      <path d="M3.4 9.4h9.8a2.7 2.7 0 1 0-2.6-3.4" />
+      <path d="M3.4 13.2h14.6a2.8 2.8 0 1 1-2.7 3.6" />
+      <path d="M3.4 17h6.4" />
+      <circle cx="18.7" cy="7.4" r="1" className="icone-ponto" />
+      <circle cx="16.4" cy="9.8" r="0.75" className="icone-ponto" />
+      <circle cx="12.6" cy="19.6" r="0.85" className="icone-ponto" />
+    </>
+  ),
+  // Alojamento local: uma casa com uma chave
+  alojamento: (
+    <>
+      <path d="M3.5 11.4 12 4.6l8.5 6.8" />
+      <path d="M5.8 9.8V20h12.4V9.8" />
+      <circle cx="10.4" cy="14.6" r="1.9" />
+      <path d="M12.3 14.6h3.6M14.6 14.6v1.8" />
+    </>
+  ),
+  // Acha que sabe?: um balão de pensamento com um ponto de interrogação
+  acha: (
+    <>
+      <path d="M12 3.6c4.6 0 8.2 3 8.2 6.8s-3.6 6.8-8.2 6.8c-.9 0-1.8-.1-2.6-.3L5 19.6l1.2-4C4.7 14.4 3.8 12.5 3.8 10.4 3.8 6.6 7.4 3.6 12 3.6z" />
+      <path d="M10.2 8.6a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.6" />
+      <circle cx="12" cy="13.9" r="0.9" className="icone-ponto" />
+    </>
+  ),
   // Quanto sobe a minha renda: uma casa com uma seta a subir
   renda: (
     <>

@@ -124,14 +124,17 @@ class Cliente:
                 self._dormir(falta)
         self._ultimo_pedido[servidor] = time.monotonic()
 
-    def obter(self, url: str, params: dict | None = None, cabecalhos: dict | None = None, tamanho_maximo: int | None = None) -> Resposta:
+    def obter(self, url: str, params: dict | None = None, cabecalhos: dict | None = None, tamanho_maximo: int | None = None,
+              corpo_json: dict | None = None) -> Resposta:
         """`tamanho_maximo`: para os poucos ficheiros que se sabe serem maiores do que TAMANHO_MAXIMO
-        (ex.: as iniciativas de uma legislatura inteira, na Assembleia da República)."""
+        (ex.: as iniciativas de uma legislatura inteira, na Assembleia da República).
+        `corpo_json`: para as poucas consultas que só se fazem por POST e não mudam nada no servidor
+        (ex.: a lista de ficheiros do serviço de descarga da Agência Europeia do Ambiente)."""
         ultimo_erro = "sem resposta"
         for tentativa in range(len(ESPERAS) + 1):
             self._pausa_por_servidor(url)
             try:
-                r, texto, conteudo = self._pedir(url, params, cabecalhos, tamanho_maximo or TAMANHO_MAXIMO)
+                r, texto, conteudo = self._pedir(url, params, cabecalhos, tamanho_maximo or TAMANHO_MAXIMO, corpo_json)
             except httpx.TooManyRedirects as e:
                 raise RedirecionamentoRecusado(f"{url}: demasiados redirecionamentos") from e
             except httpx.RequestError as e:
@@ -152,9 +155,11 @@ class Cliente:
             self._dormir(espera)
         raise FonteIndisponivel(f"{url}: {ultimo_erro} (depois de {len(ESPERAS) + 1} tentativas)")
 
-    def _pedir(self, url: str, params: dict | None, cabecalhos: dict | None, maximo: int = TAMANHO_MAXIMO) -> tuple[httpx.Response, str, bytes]:
+    def _pedir(self, url: str, params: dict | None, cabecalhos: dict | None, maximo: int = TAMANHO_MAXIMO,
+               corpo_json: dict | None = None) -> tuple[httpx.Response, str, bytes]:
         """Lê a resposta aos bocados e desiste se passar do tamanho máximo."""
-        with self._http.stream("GET", url, params=params, headers=cabecalhos) as r:
+        metodo = "GET" if corpo_json is None else "POST"
+        with self._http.stream(metodo, url, params=params, headers=cabecalhos, json=corpo_json) as r:
             declarado = r.headers.get("Content-Length")
             if declarado and declarado.isdigit() and int(declarado) > maximo:
                 raise FonteIndisponivel(f"{r.url}: resposta demasiado grande ({declarado} bytes)")

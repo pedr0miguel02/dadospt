@@ -30,7 +30,9 @@ import { URL_SITE, X_URL } from "@/lib/site";
 const ANO = anosComPagina().at(-1);
 const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; dado?: string }[] = [
   ...(ANO ? [{ href: `/ano/${ANO}`, icone: "ano", titulo: `${ANO} em números`, texto: "Os principais números do ano, os máximos de sempre e o lugar de Portugal na UE." }] : []),
+  { href: "/acha-que-sabe", icone: "acha", titulo: "Acha que sabe?", texto: "Adivinhe os números de Portugal antes de os ver." },
   { href: "/albufeiras", icone: "albufeira", titulo: "Albufeiras", texto: "A água guardada nas barragens, bacia a bacia, semana a semana." },
+  { href: "/alojamento-local", icone: "alojamento", titulo: "Alojamento local", texto: "As casas registadas para turistas, concelho a concelho e freguesia a freguesia." },
   { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
   { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada concelho, com o mapa e a posição no país.", dado: "308 concelhos" },
   { href: "/concelhos/encontrar", icone: "encontrar", titulo: "Encontrar concelhos", texto: "Os concelhos que estão entre os melhores em tudo o que escolher." },
@@ -42,6 +44,7 @@ const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; da
   { href: "/eleicoes", icone: "eleicoes", titulo: "Política", texto: "Resultados de todas as eleições, o Parlamento e o Orçamento do Estado." },
   { href: "/europa", icone: "europa", titulo: "Portugal na Europa", texto: "A posição de Portugal entre os países da União Europeia.", dado: "27 países" },
   { href: "/mundo", icone: "mundo", titulo: "Portugal no mundo", texto: "Portugal entre os países do mundo, ao lado da UE e dos países de língua portuguesa." },
+  { href: "/qualidade-do-ar", icone: "ar", titulo: "Qualidade do ar", texto: "O ar de cada estação de medição, hora a hora, nas últimas 24 horas." },
   { href: "/europa/regioes", icone: "europa", titulo: "Regiões na Europa", texto: "As regiões portuguesas entre as regiões da União Europeia.", dado: "9 regiões" },
   { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, IMT, custo do carro e outros.", dado: `${MENU_SIMULADORES.length} simuladores` },
 ];

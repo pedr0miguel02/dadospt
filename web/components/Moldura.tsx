@@ -140,6 +140,8 @@ const FONTES = [
   { nome: "Portal da Transparência do SNS", url: "https://transparencia.sns.gov.pt" },
   { nome: "Instituto Português do Mar e da Atmosfera", url: "https://www.ipma.pt" },
   { nome: "Agência Portuguesa do Ambiente", url: "https://snirh.apambiente.pt" },
+  { nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu" },
+  { nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt" },
   { nome: "Recuperar Portugal", url: "https://recuperarportugal.gov.pt" },
   { nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt" },
   { nome: "Direção-Geral das Autarquias Locais", url: "https://portalautarquico.dgal.gov.pt" },
@@ -209,7 +211,10 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/fundos-europeus">Fundos europeus</Link></li>
             <li><Link href="/meteorologia">Meteorologia</Link></li>
             <li><Link href="/albufeiras">Albufeiras</Link></li>
+            <li><Link href="/qualidade-do-ar">Qualidade do ar</Link></li>
             <li><Link href="/incendios">Incêndios rurais</Link></li>
+            <li><Link href="/alojamento-local">Alojamento local</Link></li>
+            <li><Link href="/acha-que-sabe">Acha que sabe?</Link></li>
             <li><Link href="/simuladores/salario-liquido">Simuladores</Link></li>
             <li><Link href="/fontes">Fontes e metodologia</Link></li>
             <li><Link href="/glossario">Glossário</Link></li>

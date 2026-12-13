@@ -1,0 +1,67 @@
+/* Alojamento local (prefixo al-) */
+.pagina-alojamento { --al-0: #2443b5; --al-1: #c0563c; --al-2: #6d8edd; --al-3: #8a6d3b; --al-4: #4b5563; }
+:root[data-theme="dark"] .pagina-alojamento { --al-0: #8da2ff; --al-1: #f0846c; --al-2: #5f7bdc; --al-3: #d1a86a; --al-4: #a9b2be; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-alojamento { --al-0: #8da2ff; --al-1: #f0846c; --al-2: #5f7bdc; --al-3: #d1a86a; --al-4: #a9b2be; } }
+.pagina-alojamento, .pagina-alojamento > section { min-width: 0; }
+
+.al-heroi { display: grid; gap: 22px; margin-top: 26px; }
+.al-heroi-total { font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 650; color: var(--tinta-2); }
+.al-heroi-total span { display: block; font-size: clamp(3.2rem, 9vw, 5.8rem); font-weight: 800; font-stretch: 78%; line-height: 0.95; letter-spacing: -0.02em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.al-heroi-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; margin: 0; background: var(--linha); border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linha); }
+.al-heroi-dados > div { display: grid; gap: 4px; align-content: start; padding: 14px 16px; background: var(--pedra); }
+.al-heroi-dados dt { font-size: 0.84rem; font-weight: 600; color: var(--tinta-2); }
+.al-heroi-dados dd { font-size: 1.7rem; font-weight: 760; font-stretch: 78%; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.al-heroi-dados dd.al-nota { font-size: 0.8rem; font-weight: 400; font-stretch: 100%; line-height: 1.35; color: var(--tinta-2); }
+
+.al-mapa-escolha { margin-bottom: 12px; }
+.al-ranking { display: grid; gap: 5px; list-style: none; margin: 22px 0 0; padding: 0; counter-reset: al; }
+.al-ranking li { display: grid; grid-template-columns: minmax(7em, 11em) minmax(0, 1fr) 5em; gap: 12px; align-items: center; font-size: 0.92rem; }
+.al-ranking-nome a { color: var(--tinta); font-weight: 600; text-decoration: none; }
+.al-ranking-nome a:hover { text-decoration: underline; }
+.al-ranking-barra { height: 10px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+.al-ranking-barra i { display: block; height: 100%; width: calc(var(--f) * 100%); border-radius: 999px; background: var(--al-0); }
+.al-ranking-valor { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+/* O bairro */
+.al-bairro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 860px) { .al-bairro { grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); align-items: start; } }
+.al-casas { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 3px; list-style: none; margin: 0; padding: 0; max-width: 640px; min-width: 0; }
+.al-casas li { aspect-ratio: 1; color: var(--c); }
+.al-casas svg, .al-bairro-legenda svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.al-bairro [data-m="0"] { --c: var(--al-0); }
+.al-bairro [data-m="1"] { --c: var(--al-1); }
+.al-bairro [data-m="2"] { --c: var(--al-2); }
+.al-bairro [data-m="3"] { --c: var(--al-3); }
+.al-bairro [data-m="4"] { --c: var(--al-4); }
+@media (prefers-reduced-motion: no-preference) {
+  .al-casas li { animation: al-casa 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(min(var(--i), 60) * 12ms); }
+  @keyframes al-casa { from { opacity: 0; transform: translateY(6px) scale(0.8); } }
+}
+.al-bairro-legenda { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 0.92rem; color: var(--tinta-2); }
+.al-bairro-legenda li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; }
+.al-bairro-legenda svg { width: 22px; height: 22px; color: var(--c); }
+.al-bairro-legenda b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* Por ano e por mês */
+.al-anos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; align-items: end; height: 220px; }
+.al-ano, .al-mes { display: grid; grid-template-rows: auto 1fr auto; height: 100%; align-items: end; justify-items: center; gap: 4px; min-width: 0; }
+.al-mes { grid-template-rows: 1fr auto; }
+.al-ano-barra, .al-mes-barra { width: 100%; height: calc(var(--h) * 100%); min-height: 2px; border-radius: 4px 4px 1px 1px; background: var(--al-0); }
+.al-ano[data-antes] .al-ano-barra { background: var(--tinta-3); }
+.al-ano-valor { font-size: 0.7rem; font-weight: 700; color: var(--tinta-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.al-ano-rotulo, .al-mes-rotulo { font-size: 0.72rem; color: var(--tinta-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.al-sub { margin: 26px 0 10px; font-size: 1rem; font-weight: 750; color: var(--tinta); }
+.al-meses { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; height: 120px; }
+.al-mes-barra { background: color-mix(in srgb, var(--al-0) 70%, var(--superficie)); }
+.al-mes[data-atual] .al-mes-barra { background: repeating-linear-gradient(45deg, var(--al-0) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--al-0); }
+.al-mes-rotulo { justify-self: start; min-height: 1.35em; }
+.al-nota-grafico { margin-top: 8px; font-size: 0.82rem; color: var(--tinta-2); }
+@media (max-width: 640px) { .al-ano-valor { display: none; } .al-ano-rotulo { font-size: 0.62rem; } }
+
+/* Freguesias */
+.al-freguesias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 28px; list-style: none; margin: 0; padding: 0; }
+.al-freguesias li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--grelha); }
+.al-freguesias-n { font-weight: 800; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.al-freguesias-nome { color: var(--tinta); font-weight: 600; line-height: 1.3; }
+.al-freguesias-nome small, .al-freguesias-valor small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--tinta-2); }
+.al-freguesias-valor { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }

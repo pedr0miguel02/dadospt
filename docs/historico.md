@@ -13,6 +13,35 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Qualidade do ar, alojamento local e "Acha que sabe?" (13 dez., noite)
+
+- `/qualidade-do-ar`: as médias horárias por validar de NO₂, PM10, PM2,5 e ozono em cada estação das redes da APA no
+  continente, nas últimas 24 horas. `pipeline/pipeline/qualidade_ar.py` (em `extras`, para
+  `data/meteorologia/qualidade-ar.json`) pede ao serviço de descarga da Agência Europeia do Ambiente (POST
+  `ParquetFile/urls`, conjunto 1 = dados atualizados E2a) a lista dos ficheiros Parquet de Portugal, um por ponto de
+  amostragem e poluente (~216 ficheiros, ~58 MB, lidos em paralelo com 6 ligações), e guarda só as últimas 24 horas
+  com medição válida. As horas da AEA estão em UTC+1 e passam para UTC. O nome, o local e a rede de cada estação vêm
+  da lista de estações da APA (conjunto de elevado valor em dados.gov.pt, zip com DBF); 51 estações com dados.
+  O `rede.Cliente.obter` aceita agora `corpo_json` para consultas por POST que não mudam nada no servidor.
+  Novo pacote: `pyarrow` (no lock com hashes). Licenças: política de dados da AEA (ODC-By) e HVD
+  (Regulamento de Execução (UE) 2023/138), registadas em /fontes.
+  A página: o mapa com duas lupas (à volta do Porto e de Lisboa), cada estação com a cor e um halo pelo valor da hora,
+  a barra das 24 horas que se arrasta ou se reproduz, os seis valores mais altos da hora (reordenam-se a andar), a
+  grelha estação × hora por rede, de norte a sul, e os quatro poluentes da estação escolhida. A cor é um só tom do
+  zero a um número redondo perto dos valores mais altos (os 2 % acima ficam com a cor mais escura): não são
+  escalões nem um índice. Os valores legais (DL 102/2010) só aparecem como referência; só se conta quantas
+  estações passaram o valor-limite horário do NO₂ ou o limiar de informação do ozono.
+  Fica de fora: os Açores e a Madeira (as estações aparecem na AEA, mas não na lista da APA, por isso sem nome
+  nem local) e a rede do Centro, que não tinha estações nos dados atualizados.
+- `/alojamento-local`: o Registo Nacional de Alojamento Local (Turismo de Portugal, CC BY 4.0), só contagens e
+  somas por concelho e freguesia, sem nomes nem moradas (`pipeline/pipeline/alojamento_local.py`, lido no máximo
+  uma vez a cada 20 horas, de `hub.arcgis.com`, para onde o portal do Turismo de Portugal redireciona).
+- `/acha-que-sabe`: um jogo de dez perguntas com os dados do site (régua e linha para desenhar).
+- Portugal no mundo: o PIB por habitante do Banco Mundial (NY.GDP.PCAP.PP.CD) passou a chamar-se "PIB por habitante
+  em poder de compra", com a explicação da diferença para o PIB a taxas de câmbio de mercado.
+- Escolas (InfoEscolas): continua fora. A única cópia aberta em dados.gov.pt é de 2020 e o portal atual não tem
+  ficheiros para descarregar.
+
 ## Albufeiras, incêndios, dois simuladores e revisão de qualidade (13 dez.)
 
 - `/albufeiras`: a água nas barragens do continente, do boletim semanal da APA (dados do SNIRH), recolhido por
