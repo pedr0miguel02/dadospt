@@ -1,14 +1,17 @@
 """Portugal no mundo: indicadores do Banco Mundial (World Development Indicators, CC BY 4.0).
 
-Os mesmos indicadores para Portugal e um conjunto de países de fora da União Europeia (os de língua
-portuguesa, as grandes economias e alguns vizinhos), com a média da União Europeia como referência.
-Todos os valores vêm do Banco Mundial, também os de Portugal, para que os países se comparem com o
-mesmo método. Os valores ficam como publicados; um indicador cujo último valor de Portugal tenha
-mais de quatro anos não entra.
+Para cada indicador, o valor mais recente de todos os países do mundo (com a União Europeia e o
+mundo como referências) e, para um conjunto de países (os de língua portuguesa, as grandes
+economias e alguns vizinhos), a série desde 1990. Todos os valores vêm do Banco Mundial, também os
+de Portugal, para que os países se comparem com o mesmo método. Os valores ficam como publicados;
+um indicador cujo último valor de Portugal tenha mais de quatro anos não entra, e ficam de fora os
+indicadores que o Banco Mundial marca como estimativas de modelos (por exemplo, a população ativa
+estimada pela OIT ou a poluição do ar modelada).
 
-Lê-se no máximo uma vez por dia (o Banco Mundial atualiza os indicadores poucas vezes por ano).
+Lê-se em todas as recolhas.
 
-Saída: data/paises/mundo.json.
+Saída: data/paises/mundo.json (os valores mais recentes e a classificação de cada país) e
+data/paises/mundo-series.json (as séries, pedidas pelo navegador só quando é preciso).
 """
 
 from __future__ import annotations
@@ -21,52 +24,95 @@ from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "paises" / "mundo.json"
+SAIDA_SERIES = RAIZ / "data" / "paises" / "mundo-series.json"
 API = "https://api.worldbank.org/v2/country/{paises}/indicator/{codigo}"
+API_PAISES = "https://api.worldbank.org/v2/country"
 PAGINA = "https://data.worldbank.org/indicator/{codigo}"
 DESDE = 1990
 HORAS = 2
+# Referências que não são países: a União Europeia ("EU") e o mundo ("1W")
+REFERENCIAS = {"EU", "1W"}
 
-# ISO 3 (pedido) → ISO 2 (resposta do Banco Mundial; "EU" é a União Europeia)
-PAISES = [
-    "PRT", "EUU",
-    "AGO", "BRA", "CPV", "GNB", "MOZ", "STP", "TLS",
+# Países com a série completa (ISO 3 no pedido; a resposta traz o ISO 2)
+HISTORIA = [
+    "PRT", "EUU", "WLD",
+    "AGO", "BRA", "CPV", "GNB", "GNQ", "MOZ", "STP", "TLS",
+    "DEU", "ESP", "FRA", "IRL", "ITA", "NLD", "POL", "SWE",
+    "CHE", "GBR", "ISL", "NOR", "TUR", "RUS",
     "USA", "CAN", "MEX", "ARG", "CHL",
-    "JPN", "CHN", "IND", "KOR", "AUS",
-    "GBR", "CHE", "NOR", "TUR", "MAR", "ZAF",
+    "CHN", "JPN", "KOR", "IND", "IDN", "SAU", "AUS",
+    "MAR", "EGY", "NGA", "ZAF",
 ]
 
-# código, nome, unidade, casas, polaridade (mais_melhor / menos_melhor / neutra), descrição
+# código, nome, tema, unidade, casas, polaridade (mais_melhor / menos_melhor / neutra), escala (lin / log), descrição
 INDICADORES = [
-    ("NY.GDP.PCAP.PP.CD", "PIB por habitante", "dólares internacionais", 0, "mais_melhor",
+    # Economia e trabalho
+    ("NY.GDP.PCAP.PP.CD", "PIB por habitante", "economia", "dólares internacionais", 0, "mais_melhor", "log",
      "O produto interno bruto a dividir pela população, em paridades de poder de compra: dólares internacionais que compram o mesmo em todos os países, o que permite comparar o nível de vida."),
-    ("NY.GDP.MKTP.KD.ZG", "Crescimento do PIB", "%", 1, "mais_melhor",
+    ("NY.GDP.MKTP.KD.ZG", "Crescimento do PIB", "economia", "%", 1, "mais_melhor", "lin",
      "A variação do produto interno bruto em volume (sem o efeito dos preços) face ao ano anterior."),
-    ("FP.CPI.TOTL.ZG", "Inflação", "%", 1, "menos_melhor",
+    ("FP.CPI.TOTL.ZG", "Inflação", "economia", "%", 1, "menos_melhor", "lin",
      "A variação média anual dos preços no consumidor."),
-    ("SL.UEM.TOTL.NE.ZS", "Taxa de desemprego", "%", 1, "menos_melhor",
+    ("SL.UEM.TOTL.NE.ZS", "Taxa de desemprego", "economia", "%", 1, "menos_melhor", "lin",
      "Os desempregados em percentagem da população ativa, como cada país a mede nas suas estatísticas oficiais."),
-    ("SP.DYN.LE00.IN", "Esperança de vida à nascença", "anos", 1, "mais_melhor",
-     "Os anos que um recém-nascido viveria, em média, com a mortalidade de cada idade nesse ano."),
-    ("SP.POP.TOTL", "População", "habitantes", 0, "neutra",
-     "Os habitantes a meio do ano."),
-    ("SP.POP.65UP.TO.ZS", "População com 65 ou mais anos", "% da população", 1, "neutra",
-     "As pessoas com 65 ou mais anos em percentagem da população."),
-    ("SP.DYN.TFRT.IN", "Filhos por mulher", "filhos", 2, "neutra",
-     "O número médio de filhos que uma mulher teria ao longo da vida, com a fecundidade de cada idade nesse ano."),
-    ("SP.URB.TOTL.IN.ZS", "População urbana", "% da população", 1, "neutra",
-     "As pessoas que vivem em áreas urbanas, como cada país as define, em percentagem da população."),
-    ("SH.XPD.CHEX.GD.ZS", "Despesa em saúde", "% do PIB", 1, "neutra",
-     "A despesa corrente em saúde, pública e privada, em percentagem do PIB."),
-    ("SE.XPD.TOTL.GD.ZS", "Despesa pública em educação", "% do PIB", 1, "neutra",
-     "A despesa das administrações públicas em educação, em percentagem do PIB."),
-    ("IT.NET.USER.ZS", "Pessoas que usam a internet", "% da população", 1, "mais_melhor",
-     "As pessoas que usaram a internet nos últimos três meses, em percentagem da população."),
-    ("EN.GHG.CO2.PC.CE.AR5", "Emissões de CO2 por habitante", "toneladas", 2, "menos_melhor",
-     "O dióxido de carbono emitido por pessoa, sem as emissões e remoções do uso do solo e das florestas."),
-    ("NE.EXP.GNFS.ZS", "Exportações de bens e serviços", "% do PIB", 1, "neutra",
+    ("SL.UEM.1524.NE.ZS", "Desemprego dos jovens", "economia", "%", 1, "menos_melhor", "lin",
+     "Os desempregados dos 15 aos 24 anos em percentagem da população ativa dessa idade, como cada país a mede."),
+    ("NE.EXP.GNFS.ZS", "Exportações de bens e serviços", "economia", "% do PIB", 1, "neutra", "lin",
      "O valor das exportações de bens e serviços em percentagem do PIB."),
-    ("BX.TRF.PWKR.DT.GD.ZS", "Remessas recebidas", "% do PIB", 2, "neutra",
+    ("TX.VAL.TECH.MF.ZS", "Exportações de alta tecnologia", "economia", "% das exportações industriais", 1, "mais_melhor", "lin",
+     "Os produtos de alta tecnologia (aeronáutica, computadores, farmacêutica, instrumentos científicos, maquinaria elétrica) em percentagem das exportações de produtos industriais."),
+    ("NV.IND.MANF.ZS", "Indústria transformadora", "economia", "% do PIB", 1, "neutra", "lin",
+     "O valor acrescentado pela indústria transformadora em percentagem do PIB."),
+    ("BX.KLT.DINV.WD.GD.ZS", "Investimento direto estrangeiro", "economia", "% do PIB", 1, "neutra", "lin",
+     "As entradas líquidas de investimento direto do estrangeiro (empresas de fora que compram ou criam empresas no país), em percentagem do PIB."),
+    ("GB.XPD.RSDV.GD.ZS", "Despesa em investigação e desenvolvimento", "economia", "% do PIB", 2, "mais_melhor", "lin",
+     "A despesa pública e privada em investigação e desenvolvimento experimental, em percentagem do PIB."),
+    ("GC.TAX.TOTL.GD.ZS", "Receita fiscal", "economia", "% do PIB", 1, "neutra", "lin",
+     "Os impostos cobrados pela administração central em percentagem do PIB."),
+    ("BX.TRF.PWKR.DT.GD.ZS", "Remessas recebidas", "economia", "% do PIB", 2, "neutra", "log",
      "O dinheiro que os emigrantes e os trabalhadores no estrangeiro enviam para o país, em percentagem do PIB."),
+    ("SI.POV.GINI", "Desigualdade de rendimentos", "economia", "índice de Gini", 1, "menos_melhor", "lin",
+     "O índice de Gini do rendimento ou do consumo: 0 se todos tivessem o mesmo, 100 se uma só pessoa tivesse tudo."),
+    # Pessoas
+    ("SP.POP.TOTL", "População", "pessoas", "habitantes", 0, "neutra", "log",
+     "Os habitantes a meio do ano."),
+    ("SP.POP.GROW", "Crescimento da população", "pessoas", "%", 2, "neutra", "lin",
+     "A variação da população face ao ano anterior, com os nascimentos, os óbitos e as migrações."),
+    ("EN.POP.DNST", "Densidade populacional", "pessoas", "habitantes por km²", 1, "neutra", "log",
+     "Os habitantes por quilómetro quadrado de terra."),
+    ("SP.POP.65UP.TO.ZS", "População com 65 ou mais anos", "pessoas", "% da população", 1, "neutra", "lin",
+     "As pessoas com 65 ou mais anos em percentagem da população."),
+    ("SP.DYN.TFRT.IN", "Filhos por mulher", "pessoas", "filhos", 2, "neutra", "lin",
+     "O número médio de filhos que uma mulher teria ao longo da vida, com a fecundidade de cada idade nesse ano."),
+    ("SP.URB.TOTL.IN.ZS", "População urbana", "pessoas", "% da população", 1, "neutra", "lin",
+     "As pessoas que vivem em áreas urbanas, como cada país as define, em percentagem da população."),
+    ("SP.DYN.LE00.IN", "Esperança de vida à nascença", "pessoas", "anos", 1, "mais_melhor", "lin",
+     "Os anos que um recém-nascido viveria, em média, com a mortalidade de cada idade nesse ano."),
+    ("SP.DYN.IMRT.IN", "Mortalidade infantil", "pessoas", "por 1000 nados-vivos", 1, "menos_melhor", "log",
+     "As crianças que morrem antes de fazer um ano, por cada 1000 nascidas vivas."),
+    ("SE.TER.ENRR", "Inscritos no ensino superior", "pessoas", "% da idade", 1, "mais_melhor", "lin",
+     "Os inscritos no ensino superior, de qualquer idade, em percentagem da população com a idade normal de o frequentar (por isso pode passar dos 100 %)."),
+    ("IT.NET.USER.ZS", "Pessoas que usam a internet", "pessoas", "% da população", 1, "mais_melhor", "lin",
+     "As pessoas que usaram a internet nos últimos três meses, em percentagem da população."),
+    ("SG.GEN.PARL.ZS", "Mulheres no parlamento", "pessoas", "% dos deputados", 1, "neutra", "lin",
+     "Os lugares ocupados por mulheres no parlamento nacional (na câmara baixa, onde há duas), em percentagem do total."),
+    # Estado, saúde e ambiente
+    ("SH.XPD.CHEX.GD.ZS", "Despesa em saúde", "estado", "% do PIB", 1, "neutra", "lin",
+     "A despesa corrente em saúde, pública e privada, em percentagem do PIB."),
+    ("SH.XPD.OOPC.CH.ZS", "Saúde paga do bolso das famílias", "estado", "% da despesa em saúde", 1, "menos_melhor", "lin",
+     "O que as famílias pagam diretamente quando usam serviços de saúde e compram medicamentos, em percentagem da despesa corrente em saúde."),
+    ("SH.MED.PHYS.ZS", "Médicos", "estado", "por 1000 habitantes", 2, "mais_melhor", "lin",
+     "Os médicos, de clínica geral e especialistas, por cada 1000 habitantes."),
+    ("SE.XPD.TOTL.GD.ZS", "Despesa pública em educação", "estado", "% do PIB", 1, "neutra", "lin",
+     "A despesa das administrações públicas em educação, em percentagem do PIB."),
+    ("VC.IHR.PSRC.P5", "Homicídios", "estado", "por 100 000 habitantes", 2, "menos_melhor", "log",
+     "Os homicídios voluntários registados pela polícia, por cada 100 000 habitantes."),
+    ("EN.GHG.CO2.PC.CE.AR5", "Emissões de CO₂ por habitante", "estado", "toneladas", 2, "menos_melhor", "log",
+     "O dióxido de carbono (CO₂) emitido por pessoa, sem as emissões e remoções do uso do solo e das florestas."),
+    ("EG.ELC.FOSL.ZS", "Eletricidade de petróleo, gás e carvão", "estado", "% da eletricidade produzida", 1, "menos_melhor", "lin",
+     "A eletricidade produzida em centrais a petróleo, gás natural e carvão, em percentagem de toda a eletricidade produzida."),
+    ("AG.LND.FRST.ZS", "Floresta", "estado", "% do território", 1, "neutra", "lin",
+     "A área de floresta em percentagem da área de terra."),
 ]
 
 
@@ -86,50 +132,74 @@ def ler(paginas: list) -> dict[str, dict[str, float]]:
     return {k: dict(sorted(v.items())) for k, v in sorted(out.items())}
 
 
+def ultimos(linhas: list, paises: set[str]) -> dict[str, list]:
+    """{país ISO 2: [ano, valor]} do valor mais recente de cada país (e das referências)."""
+    out: dict[str, list] = {}
+    for iso, anos in ler([linhas]).items():
+        if iso in paises or iso in REFERENCIAS:
+            ano = max(anos)
+            out[iso] = [ano, anos[ano]]
+    return dict(sorted(out.items()))
+
+
+def classificar(linhas: list) -> dict[str, dict[str, str]]:
+    """{país ISO 2: {"r": região, "i": rendimento}} dos países (sem os agregados) da lista do Banco Mundial."""
+    out: dict[str, dict[str, str]] = {}
+    for c in linhas or []:
+        regiao = (c.get("region") or {})
+        if (regiao.get("value") or "").strip() == "Aggregates":
+            continue
+        iso = (c.get("iso2Code") or "").strip()
+        if len(iso) == 2 and iso.isalpha():
+            out[iso] = {"r": (regiao.get("id") or "").strip(), "i": ((c.get("incomeLevel") or {}).get("id") or "").strip()}
+    return dict(sorted(out.items()))
+
+
+def _pedir(cliente: Cliente, url: str, params: dict) -> list:
+    resposta = json.loads(cliente.obter(url, params={"format": "json", **params}, tamanho_maximo=32 * 1024 * 1024).texto)
+    if not isinstance(resposta, list) or len(resposta) < 2:
+        return []
+    if int((resposta[0] or {}).get("pages") or 1) > 1:
+        raise ValueError(f"{url}: resposta em várias páginas")
+    return resposta[1] or []
+
+
 def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
     from .parlamento import _gravar
 
     agora = datetime.now(timezone.utc)
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
-    if not forcar and antigo.get("atualizado"):
+    if not forcar and antigo.get("atualizado") and antigo.get("paises") and "ultimos" in (antigo.get("indicadores") or [{}])[0]:
         lido = datetime.strptime(antigo["atualizado"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if agora - lido < timedelta(hours=HORAS):
             print(f"Portugal no mundo: lido há menos de {HORAS} horas.")
             return False
     cliente = cliente or Cliente(tempo_limite=90)
-    nomes: dict[str, str] = {}
-    indicadores = []
-    for codigo, nome, unidade, casas, polaridade, descricao in INDICADORES:
-        url = API.format(paises=";".join(PAISES), codigo=codigo)
-        resposta = json.loads(cliente.obter(url, params={"format": "json", "per_page": 20000, "date": f"{DESDE}:{agora.year}"}).texto)
-        if not isinstance(resposta, list) or len(resposta) < 2:
-            print(f"  {codigo}: sem dados")
-            continue
-        meta, linhas = resposta[0], resposta[1] or []
-        if int(meta.get("pages") or 1) > 1:
-            raise ValueError(f"{codigo}: resposta em várias páginas")
-        for r in linhas:
-            iso = ((r.get("country") or {}).get("id") or "").strip()
-            if iso:
-                nomes[iso] = (r.get("country") or {}).get("value") or iso
-        valores = ler([linhas])
-        pt = valores.get("PT") or {}
-        if not pt or int(max(pt)) < agora.year - 4:
+    paises = classificar(_pedir(cliente, API_PAISES, {"per_page": 400}))
+    if len(paises) < 190:
+        raise ValueError(f"Portugal no mundo: só {len(paises)} países na lista do Banco Mundial")
+    indicadores, series = [], {}
+    for codigo, nome, tema, unidade, casas, polaridade, escala, descricao in INDICADORES:
+        recentes = ultimos(_pedir(cliente, API.format(paises="all", codigo=codigo), {"mrnev": 1, "per_page": 400}), set(paises))
+        pt = recentes.get("PT")
+        if not pt or int(pt[0]) < agora.year - 4:
             print(f"  {codigo}: sem valores recentes de Portugal, fica de fora")
             continue
+        historia = ler([_pedir(cliente, API.format(paises=";".join(HISTORIA), codigo=codigo), {"per_page": 20000, "date": f"{DESDE}:{agora.year}"})])
         indicadores.append({
-            "id": codigo, "nome": nome, "unidade": unidade, "casas": casas, "polaridade": polaridade,
-            "descricao": descricao, "url": PAGINA.format(codigo=codigo), "valores": valores,
+            "id": codigo, "nome": nome, "tema": tema, "unidade": unidade, "casas": casas, "polaridade": polaridade,
+            "escala": escala, "descricao": descricao, "url": PAGINA.format(codigo=codigo), "ultimos": recentes,
         })
-    if len(indicadores) < 8:
+        series[codigo] = historia
+    if len(indicadores) < 15:
         raise ValueError(f"Portugal no mundo: só {len(indicadores)} indicadores")
-    _gravar(SAIDA, {
-        "paises": nomes,
-        "indicadores": indicadores,
+    comum = {
         "fonte": "Banco Mundial, World Development Indicators",
         "licenca": "CC BY 4.0",
         "url": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators",
         "atualizado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"),
-    })
-    print(f"Portugal no mundo: {len(indicadores)} indicadores, {len(nomes)} países.")
+    }
+    _gravar(SAIDA_SERIES, {"series": series, **comum})
+    _gravar(SAIDA, {"paises": paises, "indicadores": indicadores, **comum})
+    print(f"Portugal no mundo: {len(indicadores)} indicadores, {len(paises)} países.")
     return True

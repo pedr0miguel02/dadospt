@@ -1,0 +1,175 @@
+"use client";
+
+/**
+ * O retrato de Portugal no mundo: uma faixa por indicador, com um ponto por país (um enxame: os pontos
+ * com valores parecidos empilham-se), Portugal em destaque, os países de língua portuguesa noutra cor e
+ * as marcas da União Europeia e do mundo. À direita fica sempre o melhor (nos indicadores sem melhor
+ * nem pior, o valor mais alto). Carregar numa faixa escolhe o indicador para o resto da página.
+ */
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import type { IndicadorLeve } from "@/lib/mundoComum";
+import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
+
+import { nome, ordenar, valorCurto, valorTxt } from "./comum";
+
+const ALTURA = 46;
+const MARGEM = 10;
+const LUSOFONOS = new Set(CPLP);
+
+interface Ponto { pais: string; valor: number; ano: string; x: number; y: number; fora: boolean }
+
+/** A posição de 0 (pior ou mais baixo) a 1 (melhor ou mais alto), com os extremos (2 % de cada lado) encostados às pontas. */
+function escala(i: IndicadorLeve) {
+  const log = i.escala === "log";
+  const t = (v: number) => (log ? Math.log10(Math.max(v, 1e-6)) : v);
+  const vs = i.pontos.map((p) => t(p[1])).sort((a, b) => a - b);
+  const q = (f: number) => vs[Math.min(vs.length - 1, Math.max(0, Math.round(f * (vs.length - 1))))];
+  let lo = q(0.02), hi = q(0.98);
+  const pt = i.pontos.find((p) => p[0] === "PT");
+  if (pt) { lo = Math.min(lo, t(pt[1])); hi = Math.max(hi, t(pt[1])); }
+  if (hi === lo) hi = lo + 1;
+  return (v: number) => {
+    const u = (t(v) - lo) / (hi - lo);
+    const c = Math.min(1, Math.max(0, u));
+    return { u: i.polaridade === "menos_melhor" ? 1 - c : c, fora: u < 0 || u > 1 };
+  };
+}
+
+/** Empilha os pontos: cada um fica na altura livre mais perto do centro (de cima e de baixo, à vez). */
+function enxame(xs: { x: number }[], r: number, meia: number): number[] {
+  const ordem = xs.map((p, k) => [p.x, k] as [number, number]).sort((a, b) => a[0] - b[0]);
+  const y = new Array<number>(xs.length).fill(0);
+  const postos: { x: number; y: number }[] = [];
+  const d = 2 * r + 0.6, passo = r * 1.15;
+  let inicio = 0;
+  for (const [x, k] of ordem) {
+    while (inicio < postos.length && postos[inicio].x < x - d) inicio++;
+    const vizinhos = postos.slice(inicio);
+    let escolhido = 0, melhor = Infinity;
+    for (let n = 0; n < 40; n++) {
+      const off = n === 0 ? 0 : (n % 2 ? 1 : -1) * Math.ceil(n / 2) * passo;
+      if (Math.abs(off) > meia) break;
+      const choques = vizinhos.filter((p) => (p.x - x) ** 2 + (p.y - off) ** 2 < d * d).length;
+      if (choques === 0) { escolhido = off; melhor = 0; break; }
+      if (choques < melhor) { melhor = choques; escolhido = off; }
+    }
+    y[k] = escolhido;
+    postos.push({ x, y: escolhido });
+  }
+  return y;
+}
+
+function Faixa({ i, largura, ativa, onEscolher }: { i: IndicadorLeve; largura: number; ativa: boolean; onEscolher: () => void }) {
+  const [sobre, setSobre] = useState<Ponto | null>(null);
+  const r = largura < 420 ? 1.9 : 2.5;
+  const pontos = useMemo(() => {
+    const f = escala(i);
+    const util = largura - 2 * MARGEM;
+    const base = i.pontos.map(([pais, valor, ano]) => { const s = f(valor); return { pais, valor, ano, x: MARGEM + s.u * util, y: 0, fora: s.fora }; });
+    const outros = base.filter((p) => p.pais !== "PT");
+    const ys = enxame(outros, r, ALTURA / 2 - r - 2);
+    outros.forEach((p, k) => { p.y = ALTURA / 2 + ys[k]; });
+    const pt = base.find((p) => p.pais === "PT");
+    if (pt) pt.y = ALTURA / 2;
+    // A União Europeia e o mundo só aparecem quando caem dentro da escala (na população, por exemplo, ficam de fora)
+    const marca = (v: [number, string] | null) => { if (!v) return null; const s = f(v[0]); return s.fora ? null : MARGEM + s.u * util; };
+    return { outros, pt, ue: marca(i.ue), mundo: marca(i.mundo) };
+  }, [i, largura, r]);
+  const ord = useMemo(() => ordenar(i, i.pontos), [i]);
+  const ptOrd = ord.find((o) => o.pais === "PT");
+
+  const procurar = (e: React.PointerEvent<HTMLDivElement>) => {
+    const caixa = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - caixa.left, y = e.clientY - caixa.top;
+    let melhor: Ponto | null = null, dist = 144;
+    for (const p of [...pontos.outros, ...(pontos.pt ? [pontos.pt] : [])]) {
+      const d2 = (p.x - x) ** 2 + (p.y - y) ** 2;
+      if (d2 < dist) { dist = d2; melhor = p; }
+    }
+    setSobre(melhor);
+  };
+  const juntas = pontos.ue !== null && pontos.mundo !== null && Math.abs(pontos.ue - pontos.mundo) < 34;
+
+  return (
+    <li className="mn-r-linha" data-ativa={ativa || undefined}>
+      <button type="button" className="mn-r-nome" onClick={onEscolher} aria-pressed={ativa}>
+        <span>{i.nome}</span>
+        <small>{i.unidade}</small>
+      </button>
+      <div className="mn-r-faixa" onPointerMove={procurar} onPointerLeave={() => setSobre(null)} onClick={onEscolher}>
+        <svg width={largura} height={ALTURA} role="img" aria-label={`${i.nome}: ${i.pontos.length} países${ptOrd ? `; Portugal em ${ptOrd.lugar}.º lugar` : ""}`}>
+          <line x1={MARGEM} x2={largura - MARGEM} y1={ALTURA / 2} y2={ALTURA / 2} className="mn-r-eixo" />
+          {pontos.mundo !== null && <line x1={pontos.mundo} x2={pontos.mundo} y1={7} y2={ALTURA - 3} className="mn-r-ref mn-r-ref-mundo" />}
+          {pontos.ue !== null && <line x1={pontos.ue} x2={pontos.ue} y1={7} y2={ALTURA - 3} className="mn-r-ref mn-r-ref-ue" />}
+          {pontos.outros.map((p) => (
+            <circle key={p.pais} cx={p.x} cy={p.y} r={LUSOFONOS.has(p.pais) ? r + 0.9 : r} className={LUSOFONOS.has(p.pais) ? "mn-r-lus" : "mn-r-pais"} data-fora={p.fora || undefined} />
+          ))}
+          {pontos.pt && <circle cx={pontos.pt.x} cy={pontos.pt.y} r={largura < 420 ? 5 : 6.5} className="mn-r-pt" />}
+          {sobre && <circle cx={sobre.x} cy={sobre.y} r={sobre.pais === "PT" ? 9 : r + 3.5} className="mn-r-sobre" />}
+        </svg>
+        <span className="mn-r-refs" aria-hidden="true">
+          {juntas ? (
+            <i style={{ left: (pontos.ue! + pontos.mundo!) / 2 }}>UE e mundo</i>
+          ) : (
+            <>
+              {pontos.ue !== null && <i style={{ left: pontos.ue }}>UE</i>}
+              {pontos.mundo !== null && <i style={{ left: pontos.mundo }}>Mundo</i>}
+            </>
+          )}
+        </span>
+        {sobre && (
+          <span className="mn-r-dica" style={{ left: Math.min(Math.max(sobre.x, 90), largura - 90) }} role="status">
+            <strong>{nome(sobre.pais)}</strong> {valorTxt(sobre.valor, i)}{sobre.ano !== i.ano ? ` (${sobre.ano})` : ""}
+          </span>
+        )}
+      </div>
+      <div className="mn-r-pt-valor">
+        {ptOrd && <><strong>{valorCurto(ptOrd.valor, i)}</strong><small>{ptOrd.lugar}.º de {ord.length}</small></>}
+      </div>
+    </li>
+  );
+}
+
+export function Retrato({ indicadores, ativo, onEscolher }: { indicadores: IndicadorLeve[]; ativo: string; onEscolher: (id: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [largura, setLargura] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const medir = () => { const f = el.querySelector<HTMLElement>(".mn-r-faixa"); if (f) setLargura(Math.round(f.clientWidth)); };
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div className="mn-retrato" ref={ref}>
+      <ul className="mn-r-legenda" aria-label="Legenda">
+        <li><i className="mn-r-chave-pt" />Portugal</li>
+        <li><i className="mn-r-chave-lus" />Países de língua portuguesa</li>
+        <li><i className="mn-r-chave-pais" />Outros países</li>
+        <li><i className="mn-r-chave-ue" />União Europeia</li>
+        <li><i className="mn-r-chave-mundo" />Mundo</li>
+        <li className="mn-r-sentido">À direita, o melhor; nos indicadores sem melhor nem pior, o valor mais alto.</li>
+      </ul>
+      {TEMAS_MUNDO.map((t) => {
+        const doTema = indicadores.filter((i) => i.tema === t.id);
+        if (!doTema.length) return null;
+        return (
+          <section key={t.id} className="mn-r-tema" aria-label={t.nome}>
+            <h3 className="mn-r-tema-nome">{t.nome}</h3>
+            <ol className="mn-r-lista">
+              {doTema.map((i) => (
+                largura > 0
+                  ? <Faixa key={i.id} i={i} largura={largura} ativa={i.id === ativo} onEscolher={() => onEscolher(i.id)} />
+                  : <li key={i.id} className="mn-r-linha"><span className="mn-r-nome"><span>{i.nome}</span><small>{i.unidade}</small></span><div className="mn-r-faixa" style={{ height: ALTURA }} /><div className="mn-r-pt-valor" /></li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

@@ -1,45 +1,37 @@
 /**
- * Portugal no mundo (página /mundo): indicadores do Banco Mundial para Portugal, a União Europeia e
- * países de fora da UE (data/paises/mundo.json, pipeline/mundo.py).
+ * Portugal no mundo (página /mundo): indicadores do Banco Mundial para todos os países do mundo, com a
+ * União Europeia e o mundo como referências (data/paises/mundo.json) e as séries desde 1990 de um
+ * conjunto de países (data/paises/mundo-series.json), tudo de pipeline/mundo.py.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-export interface IndicadorMundo {
-  id: string;
-  nome: string;
-  unidade: string;
-  casas: number;
-  polaridade: "mais_melhor" | "menos_melhor" | "neutra";
-  descricao: string;
-  url: string;
-  /** {país ISO 2: {ano: valor}}; "EU" é a União Europeia. */
-  valores: Record<string, Record<string, number>>;
-}
-export interface DadosMundo { paises: Record<string, string>; indicadores: IndicadorMundo[]; fonte: string; licenca: string; url: string; atualizado: string }
+import { PAISES } from "./paisesMundo";
+
+import type { DadosMundo, IndicadorLeve } from "./mundoComum";
+
+export * from "./mundoComum";
 
 let cache: DadosMundo | null | undefined;
 export function dadosMundo(): DadosMundo | null {
   if (cache === undefined) {
     const f = path.join(process.cwd(), "..", "data", "paises", "mundo.json");
-    cache = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosMundo) : null;
+    const d = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosMundo) : null;
+    cache = d && d.indicadores?.length && d.indicadores[0].ultimos ? d : null;
   }
   return cache;
 }
 
-/** O último valor de cada país (no máximo quatro anos antes do mais recente do indicador). */
-export function ultimos(i: IndicadorMundo): { pais: string; ano: string; valor: number }[] {
-  const todos = Object.entries(i.valores).map(([pais, v]) => {
-    const anos = Object.keys(v).sort();
-    const ano = anos[anos.length - 1];
-    return { pais, ano, valor: v[ano] };
+/** Só tira o ruído dos números com vírgula flutuante (0,30000000000000004); não arredonda os valores. */
+const arred = (v: number) => Number(v.toPrecision(12));
+export function indicadoresLeves(d: DadosMundo): IndicadorLeve[] {
+  return d.indicadores.map(({ ultimos, ...resto }) => {
+    const ano = ultimos.PT[0];
+    const minimo = Number(ano) - 4;
+    const pontos = Object.entries(ultimos)
+      .filter(([p, [a]]) => PAISES[p] && d.paises[p] && Number(a) >= minimo)
+      .map(([p, [a, v]]) => [p, arred(v), a] as [string, number, string]);
+    const ref = (k: string): [number, string] | null => (ultimos[k] && Number(ultimos[k][0]) >= minimo ? [arred(ultimos[k][1]), ultimos[k][0]] : null);
+    return { ...resto, ano, pontos, ue: ref("EU"), mundo: ref("1W") };
   });
-  const recente = Math.max(...todos.map((x) => Number(x.ano)));
-  return todos.filter((x) => Number(x.ano) >= recente - 4);
-}
-
-/** Do melhor para o pior (ou, sem melhor nem pior, do maior para o menor), sem a média da UE. */
-export function ordenar(i: IndicadorMundo, xs: { pais: string; valor: number }[]) {
-  const s = [...xs].filter((x) => x.pais !== "EU");
-  return s.sort((a, b) => (i.polaridade === "menos_melhor" ? a.valor - b.valor : b.valor - a.valor));
 }

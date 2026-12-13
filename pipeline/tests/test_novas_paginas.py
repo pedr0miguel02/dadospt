@@ -18,6 +18,28 @@ def test_mundo_ler_ignora_vazios_e_ordena():
     assert list(r["PT"].items()) == [("2023", 2.5), ("2024", 2.1)]
 
 
+def test_mundo_ultimos_so_paises_e_referencias():
+    linhas = [
+        {"country": {"id": "PT"}, "date": "2025", "value": 53145.7},
+        {"country": {"id": "EU"}, "date": "2025", "value": 65503.1},
+        {"country": {"id": "1W"}, "date": "2025", "value": 25704.0},
+        {"country": {"id": "ZH"}, "date": "2025", "value": 4840.3},  # agregado (África Oriental e Austral)
+        {"country": {"id": "AW"}, "date": "2024", "value": 51712.0},
+        {"country": {"id": "BR"}, "date": "2025", "value": None},
+    ]
+    r = mundo.ultimos(linhas, {"PT", "AW", "BR"})
+    assert r == {"1W": ["2025", 25704.0], "AW": ["2024", 51712.0], "EU": ["2025", 65503.1], "PT": ["2025", 53145.7]}
+
+
+def test_mundo_classificar_tira_os_agregados():
+    lista = [
+        {"iso2Code": "PT", "region": {"id": "ECS", "value": "Europe & Central Asia"}, "incomeLevel": {"id": "HIC"}},
+        {"iso2Code": "ZH", "region": {"id": "NA", "value": "Aggregates"}, "incomeLevel": {"id": "NA"}},
+        {"iso2Code": "AO", "region": {"id": "SSF", "value": "Sub-Saharan Africa "}, "incomeLevel": {"id": "LMC"}},
+    ]
+    assert mundo.classificar(lista) == {"AO": {"r": "SSF", "i": "LMC"}, "PT": {"r": "ECS", "i": "HIC"}}
+
+
 # --- Combustíveis (DGEG) ------------------------------------------------------------------------
 
 def test_preco_com_virgula_e_euro():

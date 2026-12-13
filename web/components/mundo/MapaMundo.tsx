@@ -1,0 +1,196 @@
+"use client";
+
+/**
+ * O mapa do indicador escolhido, de duas maneiras: o globo, centrado em Portugal, que se arrasta com o
+ * dedo ou o rato (continua a rodar um pouco quando se larga, como um globo a sério) e roda sozinho até
+ * ao país que se escolhe; e o mapa-mundo plano. As cores são cinco grupos de valores, do mais baixo
+ * (claro) ao mais alto (escuro).
+ */
+import { geoCentroid, geoDistance, geoEqualEarth, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { feature } from "topojson-client";
+import type { GeometryCollection } from "topojson-specification";
+
+type Modulo = typeof import("@/lib/mapaMundo");
+type Forma = GeoPermissibleObjects & { id?: string };
+
+const R = 240;
+const M = 6;
+const PORTUGAL: [number, number] = [-8.2, 39.6];
+/** Quantos graus roda o globo por cada píxel arrastado. */
+const GRAUS_POR_PX = 180 / (Math.PI * R);
+const reduzido = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function MapaMundo({ classe, pais, onPais, modo }: {
+  classe: Map<string, number>;
+  pais: string;
+  onPais: (iso: string) => void;
+  modo: "globo" | "mapa";
+}) {
+  const [mod, setMod] = useState<Modulo | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    import("@/lib/mapaMundo").then((m) => { if (vivo) setMod(m); });
+    return () => { vivo = false; };
+  }, []);
+  const geo = useMemo(() => {
+    if (!mod) return null;
+    const col = mod.MUNDO.objects.paises as GeometryCollection;
+    const todos = feature(mod.MUNDO, col) as unknown as { features: Forma[] };
+    const formas = todos.features.filter((f) => f.id && String(f.id) !== "AQ");
+    const ids = new Set(formas.map((f) => String(f.id)));
+    // Os países pequenos sem forma no mapa (ilhas) ficam como pontos
+    const ilhas = Object.entries(mod.PONTOS_MUNDO).filter(([k]) => !ids.has(k) && classe.has(k)).map(([id, ll]) => ({ id, ll }));
+    return { todos, formas, ilhas };
+  }, [mod, classe]);
+
+  if (!geo) return <div className="mapa-a-carregar mn-mapa-vazio" aria-hidden="true" />;
+  return modo === "globo"
+    ? <Globo geo={geo} classe={classe} pais={pais} onPais={onPais} />
+    : <Plano geo={geo} classe={classe} pais={pais} onPais={onPais} />;
+}
+
+interface Geo { todos: { features: Forma[] }; formas: Forma[]; ilhas: { id: string; ll: [number, number] }[] }
+
+function atributos(id: string, classe: Map<string, number>, pais: string) {
+  const c = classe.get(id);
+  return { "data-c": c === undefined ? "sem" : String(c), "data-pt": id === "PT" || undefined, "data-sel": id === pais || undefined };
+}
+
+function Plano({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, number>; pais: string; onPais: (iso: string) => void }) {
+  const desenho = useMemo(() => {
+    const proj = geoEqualEarth().rotate([-10, 0]).fitWidth(1000, geo.todos as unknown as GeoPermissibleObjects);
+    const caminho = geoPath(proj).digits(1);
+    const [[x0, y0], [x1, y1]] = caminho.bounds({ type: "FeatureCollection", features: geo.formas } as unknown as GeoPermissibleObjects);
+    return {
+      vista: `${Math.floor(x0)} ${Math.floor(y0)} ${Math.ceil(x1 - x0)} ${Math.ceil(y1 - y0)}`,
+      formas: geo.formas.map((f) => ({ id: String(f.id), d: caminho(f) ?? "" })).filter((f) => f.d),
+      ilhas: geo.ilhas.map((p) => { const xy = proj(p.ll); return xy ? { id: p.id, x: xy[0], y: xy[1] } : null; }).filter((p) => p !== null),
+    };
+  }, [geo]);
+  return (
+    <svg className="mn-plano" viewBox={desenho.vista} role="img" aria-label="Mapa do mundo com os valores de cada país">
+      {desenho.formas.map((f) => <path key={f.id} d={f.d} className="mn-pais" {...atributos(f.id, classe, pais)} onClick={() => classe.has(f.id) && onPais(f.id)} />)}
+      {desenho.ilhas.map((p) => <circle key={p.id} cx={p.x} cy={p.y} r={4.5} className="mn-pais" {...atributos(p.id, classe, pais)} onClick={() => onPais(p.id)} />)}
+    </svg>
+  );
+}
+
+function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, number>; pais: string; onPais: (iso: string) => void }) {
+  const svg = useRef<SVGSVGElement>(null);
+  const rot = useRef<[number, number]>([-PORTUGAL[0], -PORTUGAL[1] + 4]);
+  const vel = useRef<[number, number]>([0, 0]);
+  const anim = useRef<number | null>(null);
+  const arrasto = useRef<{ x: number; y: number; t: number; mexeu: number } | null>(null);
+  const porId = useMemo(() => new Map(geo.formas.map((f) => [String(f.id), f])), [geo]);
+  const proj = useMemo(() => geoOrthographic().scale(R).translate([R + M, R + M]).clipAngle(90).precision(0.6), []);
+  const caminho = useMemo(() => geoPath(proj), [proj]);
+  const grelha = useMemo(() => geoGraticule10(), []);
+
+  // As formas desenham-se fora do React (a cada imagem enquanto roda); o React só muda as cores
+  const desenhar = () => {
+    const el = svg.current;
+    if (!el) return;
+    proj.rotate([rot.current[0], rot.current[1], 0]);
+    el.querySelectorAll<SVGPathElement>("path[data-id]").forEach((p) => {
+      const f = porId.get(p.dataset.id!);
+      p.setAttribute("d", (f && caminho(f)) || "");
+    });
+    el.querySelector<SVGPathElement>(".mn-grelha-globo")?.setAttribute("d", caminho(grelha) || "");
+    const centro: [number, number] = [-rot.current[0], -rot.current[1]];
+    el.querySelectorAll<SVGCircleElement>("circle[data-ilha]").forEach((c) => {
+      const ll = geo.ilhas.find((x) => x.id === c.dataset.ilha)?.ll;
+      const xy = ll && geoDistance(ll, centro) < Math.PI / 2 - 0.02 ? proj(ll) : null;
+      if (xy) { c.setAttribute("cx", String(xy[0])); c.setAttribute("cy", String(xy[1])); c.style.display = ""; } else c.style.display = "none";
+    });
+  };
+  useLayoutEffect(desenhar);
+
+  const parar = () => { if (anim.current !== null) cancelAnimationFrame(anim.current); anim.current = null; };
+  useEffect(() => parar, []);
+
+  // Rodar até ao país escolhido (pelo caminho mais curto)
+  useEffect(() => {
+    if (!pais) return;
+    const f = porId.get(pais);
+    const ll = f ? geoCentroid(f) : geo.ilhas.find((x) => x.id === pais)?.ll;
+    if (!ll) return;
+    const alvo: [number, number] = [-ll[0], Math.max(-60, Math.min(60, -ll[1]))];
+    const de: [number, number] = [...rot.current];
+    let d0 = ((alvo[0] - de[0] + 540) % 360) - 180;
+    if (Math.abs(d0) < 0.01) d0 = 0;
+    parar();
+    if (reduzido()) { rot.current = [de[0] + d0, alvo[1]]; desenhar(); return; }
+    const t0 = performance.now(), dur = 900;
+    const passo = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+      rot.current = [de[0] + d0 * e, de[1] + (alvo[1] - de[1]) * e];
+      desenhar();
+      anim.current = k < 1 ? requestAnimationFrame(passo) : null;
+    };
+    anim.current = requestAnimationFrame(passo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pais]);
+
+  const abaixo = (e: React.PointerEvent<SVGSVGElement>) => {
+    parar();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    arrasto.current = { x: e.clientX, y: e.clientY, t: performance.now(), mexeu: 0 };
+    vel.current = [0, 0];
+  };
+  const mexer = (e: React.PointerEvent<SVGSVGElement>) => {
+    const a = arrasto.current;
+    if (!a) return;
+    const escalaEcra = (svg.current?.getBoundingClientRect().width ?? 2 * (R + M)) / (2 * (R + M));
+    const dx = (e.clientX - a.x) / escalaEcra, dy = (e.clientY - a.y) / escalaEcra;
+    const agora = performance.now(), dt = Math.max(8, agora - a.t);
+    const gx = dx * GRAUS_POR_PX, gy = -dy * GRAUS_POR_PX;
+    rot.current = [rot.current[0] + gx, Math.max(-70, Math.min(70, rot.current[1] + gy))];
+    vel.current = [0.8 * (gx / dt) + 0.2 * vel.current[0], 0.8 * (gy / dt) + 0.2 * vel.current[1]];
+    arrasto.current = { x: e.clientX, y: e.clientY, t: agora, mexeu: a.mexeu + Math.abs(dx) + Math.abs(dy) };
+    desenhar();
+  };
+  const acima = (e: React.PointerEvent<SVGSVGElement>) => {
+    const a = arrasto.current;
+    arrasto.current = null;
+    if (!a) return;
+    if (a.mexeu < 5) {
+      // Um toque, não um arrasto: o país que está debaixo do dedo
+      const alvo = document.elementFromPoint(e.clientX, e.clientY)?.closest<SVGElement>("[data-id],[data-ilha]");
+      const id = alvo?.dataset.id ?? alvo?.dataset.ilha;
+      if (id && classe.has(id)) onPais(id);
+      return;
+    }
+    if (reduzido() || performance.now() - a.t > 80) return;
+    let ultimo = performance.now();
+    const inercia = (t: number) => {
+      const dt = t - ultimo; ultimo = t;
+      const atrito = Math.pow(0.94, dt / 16);
+      vel.current = [vel.current[0] * atrito, vel.current[1] * atrito];
+      rot.current = [rot.current[0] + vel.current[0] * dt, Math.max(-70, Math.min(70, rot.current[1] + vel.current[1] * dt))];
+      desenhar();
+      anim.current = Math.hypot(...vel.current) > 0.002 ? requestAnimationFrame(inercia) : null;
+    };
+    anim.current = requestAnimationFrame(inercia);
+  };
+
+  return (
+    <svg ref={svg} className="mn-globo" viewBox={`0 0 ${2 * (R + M)} ${2 * (R + M)}`} role="img" aria-label="Globo com os valores de cada país; arraste para rodar"
+      onPointerDown={abaixo} onPointerMove={mexer} onPointerUp={acima} onPointerCancel={() => { arrasto.current = null; }}>
+      <defs>
+        <radialGradient id="mn-luz" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.16" />
+          <stop offset="60%" stopColor="#fff" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0.18" />
+        </radialGradient>
+      </defs>
+      <circle cx={R + M} cy={R + M} r={R} className="mn-mar" />
+      <path className="mn-grelha-globo" />
+      {geo.formas.map((f) => <path key={String(f.id)} data-id={String(f.id)} className="mn-pais" {...atributos(String(f.id), classe, pais)} />)}
+      {geo.ilhas.map((p) => <circle key={p.id} data-ilha={p.id} r={4.5} className="mn-pais" {...atributos(p.id, classe, pais)} />)}
+      <circle cx={R + M} cy={R + M} r={R} fill="url(#mn-luz)" pointerEvents="none" />
+      <circle cx={R + M} cy={R + M} r={R} className="mn-orla" pointerEvents="none" />
+    </svg>
+  );
+}

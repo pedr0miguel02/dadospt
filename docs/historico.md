@@ -33,10 +33,14 @@ Contacto do projeto: lusometropt@outlook.pt (em
   República. O canal só tem o último dia: cada leitura junta os atos novos e ficam os dos últimos 60 dias. Cabeçalho de
   cada dia à maneira do Diário, barra com os tipos de ato e, a partir de três dias com dados, um gráfico com os atos de
   cada dia. Em `/hoje`, o cartão "No Diário da República".
-- **`/mundo`** (`pipeline/mundo.py` → `data/paises/mundo.json`, CC BY 4.0): 15 indicadores do Banco Mundial (WDI)
-  para Portugal, a UE e 23 países (os de língua portuguesa, grandes economias e vizinhos de fora da UE). Caem os
-  indicadores em que o valor de Portugal tem mais de quatro anos. Mapa do mundo, lugar de Portugal, lista ordenada com a
-  linha da UE e a evolução desde 1990 com até três países.
+- **`/mundo`** (`pipeline/mundo.py` → `data/paises/mundo.json` e `mundo-series.json`, CC BY 4.0): 32 indicadores do
+  Banco Mundial (WDI) para todos os países do mundo (o valor mais recente de cada um, `mrnev=1`), com a UE e o mundo
+  como referência, e as séries desde 1990 de 41 países (língua portuguesa, grandes economias, vizinhos). Ficam de fora
+  os indicadores com o valor de Portugal com mais de quatro anos e os que o Banco Mundial apresenta como estimativas de
+  modelos (população ativa da OIT, poluição do ar). A página tem o retrato (uma faixa por indicador com um enxame de
+  pontos, um por país, à direita o melhor), o globo que se arrasta (centrado em Portugal, com inércia, roda até ao país
+  escolhido) ou o mapa plano, o lugar de Portugal no mundo, na UE, nos países de língua portuguesa e nos de rendimento
+  elevado, e a evolução ao lado de até três países.
 - **`/simuladores/hondt`** (`lib/hondt.ts`, `lib/hondtCalc.ts`): as legislativas de 2009 a 2025 com passagem de votos
   entre listas, listas juntas e um círculo nacional; maiorias possíveis, contas de cada círculo e votos que faltaram
   para mais um deputado. Confere com os mandatos oficiais das seis eleições.

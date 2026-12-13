@@ -1,49 +1,60 @@
 "use client";
 
 /**
- * Portugal no mundo: escolhe-se um indicador do Banco Mundial e vê-se onde fica Portugal entre os
- * países escolhidos (mapa do mundo, lista ordenada) e como evoluiu ao lado de outros (gráfico, com
- * as séries completas pedidas a /dados/mundo.json só quando é preciso).
+ * Portugal no mundo: o retrato (todos os indicadores, cada um numa faixa com todos os países) e, para o
+ * indicador escolhido, o globo ou o mapa, o lugar de Portugal no mundo e em cada grupo de países e a
+ * evolução desde 1990 ao lado de outros países (com as séries pedidas a /dados/mundo.json só quando
+ * é preciso).
  */
-import { geoEqualEarth, geoPath, type GeoPermissibleObjects } from "d3-geo";
-import { useEffect, useMemo, useState } from "react";
-import { feature } from "topojson-client";
-import type { GeometryCollection } from "topojson-specification";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { numero } from "@/lib/formato";
-import { nomePais } from "@/lib/paisesMundo";
+import type { IndicadorLeve } from "@/lib/mundoComum";
+import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
 
-type Modulo = typeof import("@/lib/mapaMundo");
+import { nome, ordenar, valorCurto, valorTxt } from "./comum";
+import { MapaMundo } from "./MapaMundo";
+import { Retrato } from "./Retrato";
 
-export interface IndicadorLeve {
-  id: string; nome: string; unidade: string; casas: number; polaridade: "mais_melhor" | "menos_melhor" | "neutra"; descricao: string; url: string;
-  ultimos: { pais: string; ano: string; valor: number }[];
-}
-
-const GRUPOS: { nome: string; ids: string[] }[] = [
-  { nome: "Economia", ids: ["NY.GDP.PCAP.PP.CD", "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.NE.ZS", "NE.EXP.GNFS.ZS", "BX.TRF.PWKR.DT.GD.ZS"] },
-  { nome: "Pessoas", ids: ["SP.POP.TOTL", "SP.DYN.LE00.IN", "SP.DYN.TFRT.IN", "SP.POP.65UP.TO.ZS", "SP.URB.TOTL.IN.ZS", "IT.NET.USER.ZS"] },
-  { nome: "Estado e ambiente", ids: ["SH.XPD.CHEX.GD.ZS", "SE.XPD.TOTL.GD.ZS", "EN.GHG.CO2.PC.CE.AR5"] },
-];
+type Series = Record<string, Record<string, Record<string, number>>>;
 const CORES_LINHAS = ["var(--mn-a)", "var(--mn-b)", "var(--mn-c)"];
-const nome = (iso: string) => (iso === "EU" ? "União Europeia" : nomePais(iso));
-const LARGURA = 1000;
+const NIVEIS = 5;
 
-function valorTexto(v: number, i: { casas: number; unidade: string }) {
-  const u = i.unidade.startsWith("%") ? ` ${i.unidade}` : ` ${i.unidade}`;
-  return `${numero(v, i.casas)}${u}`;
+/** Um limite com as casas que precisa (0,048; 4,8; 4 800). */
+const limiteTxt = (c: number) => numero(c, c === 0 ? 0 : Math.min(3, Math.max(0, 1 - Math.floor(Math.log10(Math.abs(c))))));
+
+/** Limites redondos (dois algarismos significativos). */
+function redondo(v: number) {
+  if (v === 0) return 0;
+  const p = 10 ** (Math.floor(Math.log10(Math.abs(v))) - 1);
+  return Math.round(v / p) * p;
 }
 
-export function PortugalNoMundo({ indicadores }: { indicadores: IndicadorLeve[] }) {
+export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indicadores: IndicadorLeve[]; ue: string[]; rendimentoElevado: string[] }) {
   const [id, setId] = useState(indicadores[0]?.id ?? "");
-  const [comparar, setComparar] = useState<string[]>(["BR", "US", "EU"]);
-  const [mod, setMod] = useState<Modulo | null>(null);
-  const [series, setSeries] = useState<Record<string, Record<string, Record<string, number>>> | null>(null);
-  const [ativo, setAtivo] = useState<string | null>(null);
+  const [pais, setPais] = useState("");
+  const [modo, setModo] = useState<"globo" | "mapa">("globo");
+  const [grupo, setGrupo] = useState<"mundo" | "ue" | "cplp" | "rico">("mundo");
+  const [tudo, setTudo] = useState(false);
+  const [comparar, setComparar] = useState<string[]>(["BR", "ES", "EU"]);
+  const [series, setSeries] = useState<Series | null>(null);
+  const detalhe = useRef<HTMLElement>(null);
+  const caixaGrafico = useRef<HTMLDivElement>(null);
+  const [larguraGrafico, setLarguraGrafico] = useState(760);
+  useEffect(() => {
+    const el = caixaGrafico.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setLarguraGrafico(Math.max(300, Math.min(760, Math.round(el.clientWidth)))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("indicador");
     if (q && indicadores.some((i) => i.id === q)) setId(q);
+    let vivo = true;
+    fetch("/dados/mundo.json").then((r) => (r.ok ? r.json() : null)).then((j: { series: Series } | null) => { if (vivo && j) setSeries(j.series); }).catch(() => {});
+    return () => { vivo = false; };
   }, [indicadores]);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -51,83 +62,81 @@ export function PortugalNoMundo({ indicadores }: { indicadores: IndicadorLeve[] 
     const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
     if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
   }, [id, indicadores]);
-  useEffect(() => {
-    let vivo = true;
-    import("@/lib/mapaMundo").then((m) => { if (vivo) setMod(m); });
-    fetch("/dados/mundo.json").then((r) => (r.ok ? r.json() : null)).then((j: { indicadores: { id: string; valores: Record<string, Record<string, number>> }[] } | null) => {
-      if (vivo && j) setSeries(Object.fromEntries(j.indicadores.map((x) => [x.id, x.valores])));
-    }).catch(() => {});
-    return () => { vivo = false; };
-  }, []);
 
   const i = indicadores.find((x) => x.id === id) ?? indicadores[0];
-  const ordem = useMemo(() => {
-    const xs = i.ultimos.filter((x) => x.pais !== "EU");
-    return xs.sort((a, b) => (i.polaridade === "menos_melhor" ? a.valor - b.valor : b.valor - a.valor));
-  }, [i]);
-  const pt = ordem.find((x) => x.pais === "PT");
-  const pos = pt ? ordem.indexOf(pt) + 1 : null;
-  const ue = i.ultimos.find((x) => x.pais === "EU");
-  const anoMaisComum = useMemo(() => {
-    const c = new Map<string, number>();
-    for (const x of i.ultimos) c.set(x.ano, (c.get(x.ano) ?? 0) + 1);
-    return [...c.entries()].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0];
-  }, [i]);
-
-  // Classes do mapa: cinco grupos com o mesmo número de países, do valor mais baixo ao mais alto
-  const classe = useMemo(() => {
-    const crescente = [...ordem].sort((a, b) => a.valor - b.valor);
-    const m = new Map<string, number>();
-    crescente.forEach((x, k) => m.set(x.pais, Math.min(4, Math.floor((k * 5) / crescente.length))));
-    return m;
-  }, [ordem]);
-
-  const desenho = useMemo(() => {
-    if (!mod) return null;
-    const col = mod.MUNDO.objects.paises as GeometryCollection;
-    const todos = feature(mod.MUNDO, col) as unknown as { features: (GeoPermissibleObjects & { id?: string })[] };
-    const proj = geoEqualEarth().rotate([-10, 0]).fitWidth(LARGURA, todos as unknown as GeoPermissibleObjects);
-    const caminho = geoPath(proj).digits(1);
-    const [[x0, y0], [x1, y1]] = caminho.bounds(todos as unknown as GeoPermissibleObjects);
-    const formas = todos.features.map((f) => ({ id: String(f.id), d: caminho(f) ?? "" })).filter((f) => f.d);
-    const ilhas = ["CV", "ST", "TL"].filter((k) => !formas.some((f) => f.id === k)).map((k) => {
-      const ll = mod.PONTOS_MUNDO[k];
-      const p = ll ? proj(ll) : null;
-      return p ? { id: k, x: p[0], y: p[1] } : null;
-    }).filter((p) => p !== null);
-    return { vista: `${Math.floor(x0)} ${Math.floor(y0)} ${Math.ceil(x1 - x0)} ${Math.ceil(y1 - y0)}`, formas, ilhas };
-  }, [mod]);
-
-  const valorDe = (iso: string) => i.ultimos.find((x) => x.pais === iso);
-  const atributos = (iso: string) => {
-    const c = classe.get(iso);
-    return {
-      "data-c": c === undefined ? "sem" : String(c),
-      "data-pt": iso === "PT" ? "" : undefined,
-      onPointerEnter: () => c !== undefined && setAtivo(iso),
-      onPointerLeave: () => setAtivo(null),
-      onClick: () => c !== undefined && setAtivo(iso),
-    };
+  const escolher = (novo: string) => {
+    setId(novo);
+    setTudo(false);
+    const el = detalhe.current;
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
   };
-  const dica = ativo ? valorDe(ativo) : null;
 
-  // O gráfico ao longo dos anos: Portugal e os escolhidos
+  const ordem = useMemo(() => ordenar(i, i.pontos), [i]);
+  const pt = ordem.find((o) => o.pais === "PT");
+  const melhorQue = pt ? ordem.filter((o) => (i.polaridade === "menos_melhor" ? o.valor > pt.valor : o.valor < pt.valor)).length : 0;
+
+  // Cinco grupos de valores com o mesmo número de países, com limites redondos
+  const { classe, limites } = useMemo(() => {
+    const vs = i.pontos.map((p) => p[1]).sort((a, b) => a - b);
+    const cortes = Array.from({ length: NIVEIS - 1 }, (_, k) => redondo(vs[Math.floor(((k + 1) * vs.length) / NIVEIS)]))
+      .filter((c, k, xs) => k === 0 || c > xs[k - 1]);
+    const m = new Map<string, number>();
+    for (const [p, v] of i.pontos) m.set(p, cortes.filter((c) => v >= c).length);
+    return { classe: m, limites: cortes };
+  }, [i]);
+
+  // O lugar no grupo escolhido
+  const membros = useMemo(() => ({
+    mundo: null as Set<string> | null,
+    ue: new Set(ue),
+    cplp: new Set(CPLP),
+    rico: new Set(rendimentoElevado),
+  }), [ue, rendimentoElevado]);
+  const noGrupo = useMemo(() => {
+    const m = membros[grupo];
+    return ordenar(i, m ? i.pontos.filter((p) => m.has(p[0])) : i.pontos);
+  }, [i, grupo, membros]);
+  const ptGrupo = noGrupo.find((o) => o.pais === "PT");
+  const linhasEscada = useMemo((): { o?: (typeof noGrupo)[number]; salto?: number }[] => {
+    if (tudo || noGrupo.length <= 15) return noGrupo.map((o) => ({ o }));
+    const k = noGrupo.findIndex((o) => o.pais === "PT");
+    const mostrar = new Set<number>([0, 1, 2, noGrupo.length - 3, noGrupo.length - 2, noGrupo.length - 1]);
+    for (let d = -3; d <= 3; d++) if (k + d >= 0 && k + d < noGrupo.length) mostrar.add(k + d);
+    const out: { o?: (typeof noGrupo)[number]; salto?: number }[] = [];
+    let anterior = -1;
+    [...mostrar].sort((a, b) => a - b).forEach((n) => {
+      if (n - anterior > 1) out.push({ salto: n - anterior - 1 });
+      out.push({ o: noGrupo[n] });
+      anterior = n;
+    });
+    return out;
+  }, [noGrupo, tudo]);
+  const maxAbs = Math.max(...noGrupo.map((o) => Math.abs(o.valor)), 1e-9);
+  const escolhido = pais ? ordem.find((o) => o.pais === pais) : null;
+
+  // O gráfico ao longo dos anos
+  const opcoesComparar = useMemo(() => {
+    const s = series?.[i.id];
+    const ks = s ? Object.keys(s).filter((k) => k !== "PT") : [];
+    return [...ks.filter((k) => k === "EU" || k === "1W"), ...ks.filter((k) => k !== "EU" && k !== "1W").sort((a, b) => nome(a).localeCompare(nome(b), "pt"))];
+  }, [series, i]);
   const linhas = useMemo(() => {
     const s = series?.[i.id];
     if (!s) return null;
-    const paises = ["PT", ...comparar.filter((c) => c !== "PT")];
+    const paises = ["PT", ...comparar.filter((c) => c !== "PT" && s[c])];
     const anos = [...new Set(paises.flatMap((p) => Object.keys(s[p] ?? {})))].sort();
     if (anos.length < 2) return null;
     const vs = paises.flatMap((p) => Object.values(s[p] ?? {}));
     let lo = Math.min(...vs), hi = Math.max(...vs);
     if (lo > 0 && lo < hi * 0.35) lo = 0;
-    // Marcas redondas (1, 2 ou 5 vezes uma potência de 10)
     const bruto = (hi - lo) / 4 || 1;
     const pot = 10 ** Math.floor(Math.log10(bruto));
     const passo = [1, 2, 5, 10].map((m) => m * pot).find((x) => x >= bruto) ?? 10 * pot;
     lo = Math.floor(lo / passo) * passo;
     hi = Math.ceil(hi / passo) * passo;
-    const w = 760, h = 300, e = 48, d = 20, topo = 16, base = h - 28;
+    const w = larguraGrafico, h = w < 500 ? 240 : 300, e = 54, d = 16, topo = 16, base = h - 28;
     const x = (a: string) => e + ((w - e - d) * (Number(a) - Number(anos[0]))) / (Number(anos.at(-1)) - Number(anos[0]));
     const y = (v: number) => base - ((v - lo) / (hi - lo || 1)) * (base - topo);
     const caminhos = paises.map((p) => {
@@ -136,128 +145,171 @@ export function PortugalNoMundo({ indicadores }: { indicadores: IndicadorLeve[] 
       let dd = "";
       pts.forEach((a, k) => { dd += `${k && Number(a) - Number(pts[k - 1]) === 1 ? "L" : "M"}${x(a).toFixed(1)},${y(v[a]).toFixed(1)}`; });
       const fim = pts.at(-1);
-      return { p, d: dd, fim: fim ? { x: x(fim), y: y(v[fim]), v: v[fim] } : null };
+      return { p, d: dd, fim: fim ? { x: x(fim), y: y(v[fim]) } : null };
     });
     const marcas: number[] = [];
     for (let m = lo; m <= hi + passo / 2; m += passo) marcas.push(Math.round(m / passo) * passo);
-    return { w, h, e, d, base, topo, anos, caminhos, marcas, y, x };
-  }, [series, i, comparar]);
+    return { w, h, e, d, anos, caminhos, marcas, y, x, ativos: paises.slice(1) };
+  }, [series, i, comparar, larguraGrafico]);
 
-  const opcoesComparar = ["EU", ...ordem.map((x) => x.pais).filter((p) => p !== "PT")];
+  const GRUPOS = [
+    { id: "mundo" as const, nome: "Mundo" },
+    { id: "ue" as const, nome: "União Europeia" },
+    { id: "cplp" as const, nome: "Língua portuguesa" },
+    { id: "rico" as const, nome: "Rendimento elevado" },
+  ];
 
   return (
     <div className="mn">
-      <div className="mn-escolha" role="group" aria-label="Indicador">
-        {GRUPOS.map((g) => {
-          const itens = g.ids.map((x) => indicadores.find((y) => y.id === x)).filter((x): x is IndicadorLeve => !!x);
-          if (!itens.length) return null;
-          return (
-            <div key={g.nome} className="mn-grupo">
-              <span className="mn-grupo-nome">{g.nome}</span>
-              <div className="mn-chips">
-                {itens.map((x) => <button key={x.id} type="button" className="chip" aria-pressed={x.id === i.id} onClick={() => setId(x.id)}>{x.nome}</button>)}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <section className="mn-destaque" aria-live="polite" aria-label={i.nome}>
-        <div className="mn-destaque-texto">
-          <h2>{i.nome}</h2>
-          <p className="mn-descricao">{i.descricao}</p>
-          {pt && (
-            <p className="mn-pt">
-              <span>Portugal</span>
-              <strong>{numero(pt.valor, i.casas)}</strong>
-              <small>{i.unidade}, {pt.ano}</small>
-            </p>
-          )}
-          {pos && (
-            <p className="mn-posicao">
-              <b>{pos}.º</b> de {ordem.length} países
-              <span>{i.polaridade === "neutra" ? ", do valor mais alto para o mais baixo" : ", do melhor para o pior"}</span>
-            </p>
-          )}
-          {ue && <p className="mn-ue">União Europeia: {valorTexto(ue.valor, i)} ({ue.ano})</p>}
+      <section className="mn-seccao" aria-labelledby="mn-retrato-titulo">
+        <div className="mn-seccao-cabeca">
+          <h2 id="mn-retrato-titulo" className="titulo-seccao">O retrato de Portugal</h2>
+          <p>Cada faixa é um indicador e cada ponto um país. Carregue numa faixa para a ver em pormenor.</p>
         </div>
-        <figure className="mn-mapa">
-          {desenho ? (
-            <svg viewBox={desenho.vista} role="img" aria-label={`${i.nome}: ${ordem.slice(0, 5).map((x) => `${nome(x.pais)} ${numero(x.valor, i.casas)}`).join(", ")}`}>
-              <g>{desenho.formas.map((f) => <path key={f.id} d={f.d} className="mn-pais" {...atributos(f.id)} />)}</g>
-              <g>{desenho.ilhas.map((p) => <circle key={p.id} cx={p.x} cy={p.y} r={5} className="mn-pais" {...atributos(p.id)} />)}</g>
-            </svg>
-          ) : <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "1000 / 469" }} />}
-          <figcaption className="mn-dica">
-            {dica ? <><strong>{nome(dica.pais)}</strong> {valorTexto(dica.valor, i)} ({dica.ano})</> : "Os países escolhidos, do valor mais baixo (claro) ao mais alto (escuro). Passe o rato ou carregue num país."}
-          </figcaption>
-        </figure>
+        <Retrato indicadores={indicadores} ativo={i.id} onEscolher={escolher} />
       </section>
 
-      <div className="mn-duas">
-        <section aria-labelledby="mn-lista-titulo">
-          <h3 id="mn-lista-titulo" className="mn-sub">{i.polaridade === "neutra" ? "Do mais alto para o mais baixo" : "Do melhor para o pior"}</h3>
-          <ol className="mn-lista">
-            {(() => {
-              const max = Math.max(...ordem.map((x) => Math.abs(x.valor)), Math.abs(ue?.valor ?? 0)) || 1;
-              return ordem.map((x, k) => (
-                <li key={x.pais} data-pt={x.pais === "PT" || undefined}>
-                  <span className="mn-lista-n">{k + 1}</span>
-                  <span className="mn-lista-nome">{nome(x.pais)}{x.ano !== anoMaisComum && <small> {x.ano}</small>}</span>
-                  <span className="mn-lista-pista" aria-hidden="true">
-                    <span style={{ width: `${(Math.abs(x.valor) / max) * 100}%` }} data-neg={x.valor < 0 || undefined} />
-                    {ue && ue.valor >= 0 && <i style={{ left: `${(ue.valor / max) * 100}%` }} />}
-                  </span>
-                  <span className="mn-lista-valor">{numero(x.valor, i.casas)}</span>
-                </li>
-              ));
-            })()}
-          </ol>
-          {ue && ue.valor >= 0 && <p className="mn-nota"><i className="mn-chave-ue" aria-hidden="true" /> A linha vertical é a União Europeia.</p>}
-        </section>
-
-        <section aria-labelledby="mn-tempo-titulo">
-          <h3 id="mn-tempo-titulo" className="mn-sub">Ao longo dos anos</h3>
-          <div className="mn-chips mn-comparar" role="group" aria-label="Comparar Portugal com">
-            {opcoesComparar.map((p) => {
-              const k = comparar.indexOf(p);
-              return (
-                <button key={p} type="button" className="chip mn-chip-pais" aria-pressed={k >= 0} style={k >= 0 ? { "--mn-cor": CORES_LINHAS[k] } as React.CSSProperties : undefined}
-                  onClick={() => setComparar((c) => (c.includes(p) ? c.filter((x) => x !== p) : c.length < 3 ? [...c, p] : [...c.slice(1), p]))}>
-                  {nome(p)}
-                </button>
-              );
-            })}
+      <section className="mn-detalhe" ref={detalhe} aria-labelledby="mn-detalhe-titulo">
+        <div className="mn-detalhe-topo">
+          <label className="mn-escolher">
+            <span>Indicador</span>
+            <select value={i.id} onChange={(e) => { setId(e.target.value); setTudo(false); }}>
+              {TEMAS_MUNDO.map((t) => (
+                <optgroup key={t.id} label={t.nome}>
+                  {indicadores.filter((x) => x.tema === t.id).map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <div className="mn-modo" role="group" aria-label="Ver como">
+            <button type="button" aria-pressed={modo === "globo"} onClick={() => setModo("globo")}>Globo</button>
+            <button type="button" aria-pressed={modo === "mapa"} onClick={() => setModo("mapa")}>Mapa</button>
           </div>
-          {linhas ? (
-            <svg className="mn-linhas" viewBox={`0 0 ${linhas.w} ${linhas.h}`} role="img" aria-label={`${i.nome}: Portugal${comparar.length ? `, ${comparar.map(nome).join(", ")}` : ""}, ${linhas.anos[0]} a ${linhas.anos.at(-1)}`}>
-              {linhas.marcas.map((m) => (
-                <g key={m}>
-                  <line x1={linhas.e} x2={linhas.w - linhas.d} y1={linhas.y(m)} y2={linhas.y(m)} className="mn-grelha" />
-                  <text x={linhas.e - 8} y={linhas.y(m) + 4} textAnchor="end" className="mn-eixo">{numero(m, Number.isInteger(m) ? 0 : 1)}</text>
-                </g>
+        </div>
+
+        <div className="mn-palco">
+          <div className="mn-ficha">
+            <h2 id="mn-detalhe-titulo">{i.nome}</h2>
+            <p className="mn-descricao">{i.descricao}</p>
+            {pt && (
+              <p className="mn-pt">
+                <span>Portugal, {pt.ano}</span>
+                <strong>{numero(pt.valor, i.casas)}</strong>
+                <small>{i.unidade}</small>
+              </p>
+            )}
+            {pt && (
+              <div className="mn-lugar" data-pol={i.polaridade}>
+                <p className="mn-lugar-n"><b>{pt.lugar}.º</b> de {ordem.length} países</p>
+                <div className="mn-lugar-barra" aria-hidden="true">
+                  <span style={{ left: `${(1 - (pt.lugar - 0.5) / ordem.length) * 100}%` }} />
+                </div>
+                <p className="mn-lugar-pontas" aria-hidden="true"><span>{i.polaridade === "neutra" ? "Mais baixo" : "Pior"}</span><span>{i.polaridade === "neutra" ? "Mais alto" : "Melhor"}</span></p>
+                <p className="mn-lugar-txt">
+                  {i.polaridade === "neutra"
+                    ? `Há ${melhorQue} ${melhorQue === 1 ? "país" : "países"} com um valor mais baixo.`
+                    : `Melhor do que ${melhorQue} dos ${ordem.length} países.`}
+                </p>
+              </div>
+            )}
+            <dl className="mn-refs">
+              {i.ue && <div><dt>União Europeia</dt><dd>{valorCurto(i.ue[0], i)}{i.ue[1] !== i.ano ? ` (${i.ue[1]})` : ""}</dd></div>}
+              {i.mundo && <div><dt>Mundo</dt><dd>{valorCurto(i.mundo[0], i)}{i.mundo[1] !== i.ano ? ` (${i.mundo[1]})` : ""}</dd></div>}
+            </dl>
+            {escolhido ? (
+              <div className="mn-escolhido" role="status">
+                <p><strong>{nome(escolhido.pais)}</strong>: {valorTxt(escolhido.valor, i)}{escolhido.ano !== i.ano ? ` (${escolhido.ano})` : ""}</p>
+                <p>{escolhido.lugar}.º de {ordem.length}</p>
+                <button type="button" onClick={() => setPais("")} aria-label="Voltar a Portugal">Voltar a Portugal</button>
+              </div>
+            ) : (
+              <p className="mn-dica-mapa">{modo === "globo" ? "Arraste o globo para o rodar e carregue num país para ver o valor." : "Carregue num país para ver o valor."}</p>
+            )}
+          </div>
+
+          <figure className="mn-mapa">
+            <MapaMundo classe={classe} pais={pais || "PT"} onPais={(p) => setPais(p === "PT" ? "" : p)} modo={modo} />
+            <figcaption className="mn-legenda-mapa">
+              {[0, ...limites].map((c, k) => (
+                <span key={k}><i data-c={k} aria-hidden="true" />{k === 0 ? `Menos de ${limiteTxt(limites[0])}` : k === limites.length ? `${limiteTxt(c)} ou mais` : `${limiteTxt(c)} a ${limiteTxt(limites[k])}`}</span>
               ))}
-              {linhas.anos.filter((a, k) => k === 0 || k === linhas.anos.length - 1 || (Number(a) % 5 === 0 && Number(linhas.anos.at(-1)) - Number(a) >= 3 && Number(a) - Number(linhas.anos[0]) >= 3)).map((a) => (
-                <text key={a} x={linhas.x(a)} y={linhas.h - 6} textAnchor="middle" className="mn-eixo">{a}</text>
+              <span><i data-c="sem" aria-hidden="true" />Sem dados</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="mn-duas">
+          <section aria-labelledby="mn-escada-titulo" className="mn-escada-caixa">
+            <h3 id="mn-escada-titulo" className="mn-sub">Onde fica Portugal</h3>
+            <div className="mn-grupos" role="group" aria-label="Comparar com">
+              {GRUPOS.map((g) => <button key={g.id} type="button" className="chip" aria-pressed={grupo === g.id} onClick={() => { setGrupo(g.id); setTudo(false); }}>{g.nome}</button>)}
+            </div>
+            {ptGrupo && <p className="mn-escada-resumo"><b>{ptGrupo.lugar}.º</b> de {noGrupo.length}{grupo === "rico" ? " países de rendimento elevado (Banco Mundial)" : grupo === "mundo" ? " países" : grupo === "ue" ? " países da União Europeia" : " países de língua portuguesa"}, {i.polaridade === "neutra" ? "do valor mais alto para o mais baixo" : "do melhor para o pior"}.</p>}
+            <ol className="mn-escada">
+              {linhasEscada.map((l, k) => l.o ? (
+                <li key={l.o.pais} data-pt={l.o.pais === "PT" || undefined} data-sel={l.o.pais === pais || undefined}>
+                  <button type="button" onClick={() => setPais(l.o!.pais === "PT" ? "" : l.o!.pais)}>
+                    <span className="mn-escada-n">{l.o.lugar}</span>
+                    <span className="mn-escada-nome">{nome(l.o.pais)}{l.o.ano !== i.ano && <small> {l.o.ano}</small>}</span>
+                    <span className="mn-escada-pista" aria-hidden="true"><span style={{ width: `${(Math.abs(l.o.valor) / maxAbs) * 100}%` }} data-neg={l.o.valor < 0 || undefined} data-c={classe.get(l.o.pais)} /></span>
+                    <span className="mn-escada-valor">{numero(l.o.valor, i.casas)}</span>
+                  </button>
+                </li>
+              ) : (
+                <li key={`s${k}`} className="mn-escada-salto" aria-hidden="true"><span>{l.salto} {l.salto === 1 ? "país" : "países"}</span></li>
               ))}
-              {[...linhas.caminhos].reverse().map((c) => {
-                const k = comparar.indexOf(c.p);
-                return (
-                  <g key={c.p} className={c.p === "PT" ? "mn-linha-pt" : "mn-linha"} style={{ "--mn-cor": c.p === "PT" ? "var(--azulejo)" : CORES_LINHAS[k] } as React.CSSProperties}>
-                    <path d={c.d} />
-                    {c.fim && <circle cx={c.fim.x} cy={c.fim.y} r={c.p === "PT" ? 5 : 3.5} />}
+            </ol>
+            {noGrupo.length > 15 && (
+              <button type="button" className="mn-ver-tudo" onClick={() => setTudo((t) => !t)}>{tudo ? "Mostrar menos" : `Ver os ${noGrupo.length} países`}</button>
+            )}
+          </section>
+
+          <section aria-labelledby="mn-tempo-titulo">
+            <h3 id="mn-tempo-titulo" className="mn-sub">Ao longo dos anos</h3>
+            <label className="mn-escolher mn-escolher-pequeno">
+              <span>Juntar ao gráfico</span>
+              <select value="" onChange={(e) => { const p = e.target.value; if (p) setComparar((c) => (c.includes(p) ? c : c.length < 3 ? [...c, p] : [...c.slice(1), p])); }}>
+                <option value="">Escolha um país</option>
+                {opcoesComparar.filter((p) => !comparar.includes(p)).map((p) => <option key={p} value={p}>{nome(p)}</option>)}
+              </select>
+            </label>
+            <div ref={caixaGrafico}>
+            {linhas ? (
+              <svg className="mn-linhas" viewBox={`0 0 ${linhas.w} ${linhas.h}`} role="img" aria-label={`${i.nome}: Portugal${linhas.ativos.length ? `, ${linhas.ativos.map(nome).join(", ")}` : ""}, ${linhas.anos[0]} a ${linhas.anos.at(-1)}`}>
+                {linhas.marcas.map((m) => (
+                  <g key={m}>
+                    <line x1={linhas.e} x2={linhas.w - linhas.d} y1={linhas.y(m)} y2={linhas.y(m)} className="mn-grelha" />
+                    <text x={linhas.e - 8} y={linhas.y(m) + 4} textAnchor="end" className="mn-eixo">{numero(m, Number.isInteger(m) ? 0 : Math.abs(m) < 1 ? 2 : 1)}</text>
                   </g>
-                );
-              })}
-            </svg>
-          ) : <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "760 / 300" }} />}
-          <ul className="mn-legenda">
-            <li style={{ "--mn-cor": "var(--azulejo)" } as React.CSSProperties}><i aria-hidden="true" />Portugal</li>
-            {comparar.map((p, k) => <li key={p} style={{ "--mn-cor": CORES_LINHAS[k] } as React.CSSProperties}><i aria-hidden="true" />{nome(p)}</li>)}
-          </ul>
-        </section>
-      </div>
-      <p className="mn-fonte-indicador">Banco Mundial: <a href={i.url} rel="noopener">{i.nome}</a> ({i.id}).</p>
+                ))}
+                {linhas.anos.filter((a, k) => k === 0 || k === linhas.anos.length - 1 || (Number(a) % (linhas.w < 500 ? 10 : 5) === 0 && Number(linhas.anos.at(-1)) - Number(a) >= 3 && Number(a) - Number(linhas.anos[0]) >= 3)).map((a) => (
+                  <text key={a} x={linhas.x(a)} y={linhas.h - 6} textAnchor="middle" className="mn-eixo">{a}</text>
+                ))}
+                {[...linhas.caminhos].reverse().map((c) => {
+                  const k = comparar.indexOf(c.p);
+                  return (
+                    <g key={c.p} className={c.p === "PT" ? "mn-linha-pt" : "mn-linha"} style={{ "--mn-cor": c.p === "PT" ? "var(--azulejo)" : CORES_LINHAS[k] } as React.CSSProperties}>
+                      <path d={c.d} />
+                      {c.fim && <circle cx={c.fim.x} cy={c.fim.y} r={c.p === "PT" ? 5 : 3.5} />}
+                    </g>
+                  );
+                })}
+              </svg>
+            ) : <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "760 / 300" }} />}
+            </div>
+            <ul className="mn-legenda">
+              <li style={{ "--mn-cor": "var(--azulejo)" } as React.CSSProperties}><i aria-hidden="true" />Portugal</li>
+              {comparar.map((p, k) => (
+                <li key={p} style={{ "--mn-cor": CORES_LINHAS[k] } as React.CSSProperties}>
+                  <i aria-hidden="true" />{nome(p)}
+                  <button type="button" onClick={() => setComparar((c) => c.filter((x) => x !== p))} aria-label={`Tirar ${nome(p)} do gráfico`}>×</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        <p className="mn-fonte-indicador">Banco Mundial: <a href={i.url} rel="noopener">{i.nome}</a> ({i.id}). Os países com o último valor de um ano diferente do de Portugal têm o ano ao lado.</p>
+      </section>
     </div>
   );
 }
