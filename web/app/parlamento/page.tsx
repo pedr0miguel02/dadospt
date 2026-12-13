@@ -12,7 +12,9 @@ import { Avatar, VotoIcone } from "@/components/parlamento/comum";
 import { Votacoes } from "@/components/parlamento/Votacoes";
 import { PerguntasAoGoverno, Peticoes } from "@/components/parlamento/Escrutinio";
 import { PerfilDosDeputados } from "@/components/parlamento/Perfil";
-import { MESES } from "@/lib/calendario";
+import { DIAS_SEMANA, MESES, diaDaSemana, hojeLisboa } from "@/lib/calendario";
+import { dadosAgendaAR, dadosComissoesAR } from "@/lib/agendaAR";
+import { pontosAgrupados } from "@/lib/agendaPontos";
 import { compararNomes } from "@/lib/ordem";
 import { apoio, contasPorGrupo, daEsquerdaParaADireita, dadosEscrutinio, dadosGoverno, dadosParlamento, dadosPerfil, gruposComVotos, pastaDe, pastaDoSecretario, resumoLegislatura, votacoes, type DadosParlamento, type GovernoPortal, type MembroPortal } from "@/lib/parlamento";
 import { dataHora } from "@/lib/periodos";
@@ -274,6 +276,8 @@ export default function Parlamento() {
           </dl>
         </section>
 
+        <ProximasSessoes />
+
         <section className="parlamento-seccao" aria-labelledby="p-votacoes">
           <h2 id="p-votacoes" className="titulo-seccao">
             Votações
@@ -494,5 +498,41 @@ export default function Parlamento() {
         </p>
       </div>
     </Pagina>
+  );
+}
+
+/** As próximas sessões do Plenário (agenda da AR), com o primeiro ponto da ordem do dia. */
+function ProximasSessoes() {
+  const a = dadosAgendaAR();
+  const c = dadosComissoesAR();
+  if (!a) return null;
+  const hoje = hojeLisboa();
+  const proximas = a.eventos.filter((e) => e.tipo === "plenario" && e.data >= hoje).slice(0, 3);
+  const comissoes = a.eventos.filter((e) => e.data >= hoje && e.tipo !== "plenario" && e.tipo !== "presidente").length;
+  return (
+    <section className="parlamento-seccao" aria-labelledby="p-agenda">
+      <h2 id="p-agenda" className="titulo-seccao">Na agenda</h2>
+      {proximas.length > 0 ? (
+        <ol className="p-proximas">
+          {proximas.map((e) => {
+            const [, m, d] = e.data.split("-").map(Number);
+            const primeiro = pontosAgrupados(e.pontos ?? [])[0];
+            return (
+              <li key={`${e.data}-${e.inicio}`}>
+                <span className="p-proximas-dia">{DIAS_SEMANA[diaDaSemana(e.data)].replace("-feira", "")}, {d} de {MESES[m - 1]}{e.inicio ? `, ${e.inicio}` : ""}</span>
+                <span className="p-proximas-titulo">{primeiro ? primeiro.titulo : "Sessão plenária (ordem do dia por publicar)"}</span>
+                {primeiro?.ref && <span className="p-proximas-ref">{primeiro.ref}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p className="parlamento-nota">Sem sessões do Plenário marcadas nos próximos dias.</p>
+      )}
+      <p className="parlamento-nota">
+        {comissoes > 0 && <>E {comissoes} {comissoes === 1 ? "reunião marcada" : "reuniões marcadas"} de comissões e grupos de trabalho{c ? ` (${c.comissoes.length} comissões em funções)` : ""}. </>}
+        <Link href="/parlamento/agenda">Agenda da semana e comissões</Link>
+      </p>
+    </section>
   );
 }

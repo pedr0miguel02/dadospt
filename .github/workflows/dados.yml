@@ -132,6 +132,9 @@ jobs:
           # só se lêem os PDF novos ou substituídos.
           python -m pipeline financas-locais || echo "::warning::A recolha das finanças das câmaras falhou; fica a versão anterior."
           python -m pipeline paises || echo "::warning::A recolha das fichas dos países da UE falhou; fica a versão anterior."
+          # Outras recolhas (balcões de atendimento, migrações, Orçamento do Estado aprovado, águas balneares):
+          # cada uma só lê de novo o que a fonte mudou; se uma falhar, ficam os dados anteriores dela.
+          python -m pipeline extras || echo "::warning::Uma das outras recolhas falhou; ficam as versões anteriores."
           # Indicadores do Eurostat sem página própria: só se pede o que o Eurostat atualizou desde a
           # última leitura (o índice do Eurostat diz a data de cada tabela); se falhar, ficam as cópias anteriores.
           python -m pipeline eurostat --minutos 8 || echo "::warning::A atualização das cópias do Eurostat falhou; ficam as anteriores."

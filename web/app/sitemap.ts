@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { dadosAguas } from "@/lib/aguasBalneares";
 import { anosComPagina } from "@/lib/anos";
 import { paginas } from "@/lib/dados";
 import { dadosContratos } from "@/lib/contratos";
@@ -11,7 +12,7 @@ import { TEMAS } from "@/lib/temas";
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fixas = ["", "/hoje", ...anosComPagina().map((a) => `/ano/${a}`), "/europa/regioes", "/concelhos/encontrar", "/indicadores", "/semana", "/infograficos", "/europa", "/concelhos", "/concelhos/comparar", "/distritos", "/distritos/comparar", "/regioes", "/regioes/comparar", "/comparar", "/calendario", "/calendario/publicacoes", "/calendario/feriados", "/calendario/mudanca-da-hora", "/calendario/ferias", "/eleicoes", "/eleicoes/legislativas", "/eleicoes/presidenciais", "/eleicoes/europeias", "/eleicoes/regionais", "/eleicoes/autarquicas", "/parlamento", "/presidente", "/orcamento", "/contratos", "/fundos-europeus", "/financas-das-camaras", "/meteorologia", "/simuladores", "/simuladores/salario-liquido", "/simuladores/credito-habitacao", "/simuladores/inflacao", "/simuladores/onde-fico", "/simuladores/irs", "/simuladores/dias-para-o-estado", "/simuladores/investimento", "/simuladores/imi", "/simuladores/iuc", "/simuladores/escudos", "/fontes", "/glossario", "/faq", "/sobre", "/privacidade", "/termos", ...TEMAS.map((t) => `/temas/${t.id}`)].map((p) => ({ url: `${URL_SITE}${p}` }));
+  const fixas = ["", "/hoje", ...anosComPagina().map((a) => `/ano/${a}`), "/europa/regioes", "/concelhos/encontrar", "/parlamento/agenda", "/migracoes", "/servicos-publicos", "/seguranca-social", ...(dadosAguas() ? ["/aguas-balneares"] : []), "/indicadores", "/semana", "/infograficos", "/europa", "/concelhos", "/concelhos/comparar", "/distritos", "/distritos/comparar", "/regioes", "/regioes/comparar", "/comparar", "/calendario", "/calendario/publicacoes", "/calendario/feriados", "/calendario/mudanca-da-hora", "/calendario/ferias", "/eleicoes", "/eleicoes/legislativas", "/eleicoes/presidenciais", "/eleicoes/europeias", "/eleicoes/regionais", "/eleicoes/autarquicas", "/parlamento", "/presidente", "/orcamento", "/contratos", "/fundos-europeus", "/financas-das-camaras", "/meteorologia", "/simuladores", "/simuladores/salario-liquido", "/simuladores/credito-habitacao", "/simuladores/inflacao", "/simuladores/onde-fico", "/simuladores/irs", "/simuladores/dias-para-o-estado", "/simuladores/investimento", "/simuladores/imi", "/simuladores/iuc", "/simuladores/escudos", "/fontes", "/glossario", "/faq", "/sobre", "/privacidade", "/termos", ...TEMAS.map((t) => `/temas/${t.id}`)].map((p) => ({ url: `${URL_SITE}${p}` }));
   const indicadores = paginas().map((p) => ({
     url: `${URL_SITE}/indicadores/${p.slug}`,
     ...(p.ficheiro.datas.recolhido_em ? { lastModified: p.ficheiro.datas.recolhido_em } : {}),

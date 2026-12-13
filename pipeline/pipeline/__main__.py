@@ -110,6 +110,8 @@ def main(argv: list[str] | None = None) -> int:
     br.add_argument("--forcar", action="store_true", help="descarrega de novo todas as imagens")
     si = sub.add_parser("simbolos", help="símbolos dos partidos (registo do Tribunal Constitucional), para as eleições")
     si.add_argument("--forcar", action="store_true", help="descarrega de novo todas as imagens")
+    ex = sub.add_parser("extras", help="serviços públicos (ARTE), migrações (Eurostat), água balnear, exames e Segurança Social")
+    ex.add_argument("--forcar", action="store_true", help="lê de novo, mesmo que as fontes não tenham mudado")
     s = sub.add_parser("sondar", help="mostra o que uma fonte devolve, para preencher o catálogo")
     s.add_argument("adaptador", choices=["ine", "bpstat", "eurostat", "bce", "ocde", "petroleo", "sns", "manual", "bancomundial"])
     s.add_argument("parametros", nargs="+", help='pares chave=valor, ex.: varcd=0008273 ou filtros=\'{"geo":"PT"}\'')
@@ -138,6 +140,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "parlamento":
         from .parlamento import recolher as recolher_parlamento
         recolher_parlamento(forcar=args.forcar)
+        # A agenda e as comissões: em todas as recolhas (uma falha não estraga o resto)
+        from .parlamento_agenda import recolher as recolher_agenda
+        try:
+            recolher_agenda()
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::A agenda da AR falhou ({e}); fica a anterior.")
         return 0
 
     if args.comando == "contratos":
@@ -160,6 +168,11 @@ def main(argv: list[str] | None = None) -> int:
         from .financas_locais import recolher as recolher_financas
         recolher_financas(forcar=args.forcar)
         recolher_dgal(forcar=args.forcar)
+        return 0
+
+    if args.comando == "extras":
+        from .extras import recolher as recolher_extras
+        recolher_extras(forcar=args.forcar)
         return 0
 
     if args.comando == "paises":

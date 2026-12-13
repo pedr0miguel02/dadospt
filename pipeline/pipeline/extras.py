@@ -1,0 +1,27 @@
+"""Recolhas que não são séries do catálogo, todas num só comando (python -m pipeline extras).
+
+Cada uma corre à parte: se uma falhar, fica a versão anterior dos seus dados e as outras continuam.
+"""
+
+from __future__ import annotations
+
+from importlib import import_module
+
+# módulo: o que recolhe
+RECOLHAS = {
+    "servicos_publicos": "Lojas do Cidadão e Espaços Cidadão (ARTE)",
+    "migracoes": "Migrações (Eurostat)",
+    "orcamento_estado": "Orçamento do Estado aprovado (Entidade Orçamental)",
+    "aguas_balneares": "Águas balneares por concelho (INE)",
+}
+
+
+def recolher(forcar: bool = False) -> dict[str, bool | None]:
+    res: dict[str, bool | None] = {}
+    for modulo, descricao in RECOLHAS.items():
+        try:
+            res[modulo] = import_module(f".{modulo}", __package__).recolher(forcar=forcar)
+        except Exception as e:  # noqa: BLE001 — uma fonte em baixo não para as outras
+            print(f"::warning::{descricao}: a recolha falhou ({str(e)[:200]}); fica a versão anterior.")
+            res[modulo] = None
+    return res

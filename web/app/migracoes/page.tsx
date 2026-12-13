@@ -1,0 +1,268 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import Link from "@/components/Ligacao";
+import { IconeTema } from "@/components/IconeTema";
+import { Info } from "@/components/Info";
+import { Pagina } from "@/components/Pagina";
+import { MapaOrigens } from "@/components/migracoes/MapaOrigens";
+import { numero } from "@/lib/formato";
+import { dadosMigracoes, isoDe, MOTIVOS, type Autorizacoes } from "@/lib/migracoes";
+import { nomePais } from "@/lib/paisesMundo";
+import { dataHora } from "@/lib/periodos";
+
+import "./migracoes.css";
+
+export const metadata: Metadata = {
+  title: "Migrações",
+  description: "Quantos estrangeiros vivem em Portugal e de que países, porque têm autorização de residência, quem chegou no último ano, quem passou a ser português, os pedidos de asilo e quem entra e sai do país, com os dados oficiais publicados pelo Eurostat.",
+  alternates: { canonical: "/migracoes" },
+};
+
+const n0 = (v: number) => numero(v, 0);
+const pais = (c: string) => nomePais(isoDe(c));
+
+/** Uma linha (ou duas) ao longo dos anos, com o primeiro e o último valor escritos. */
+function Linhas({ series, altura = 150, largura = 640, rotulos }: { series: { valores: Record<string, number>; classe: string; nome: string }[]; altura?: number; largura?: number; rotulos?: boolean }) {
+  const anos = [...new Set(series.flatMap((s) => Object.keys(s.valores)))].sort();
+  if (anos.length < 2) return null;
+  const w = largura, esq = 8, dir = 8, topo = 24, base = altura - 24;
+  const max = Math.max(...series.flatMap((s) => Object.values(s.valores))) * 1.08;
+  const x = (a: string) => esq + ((w - esq - dir) * anos.indexOf(a)) / (anos.length - 1);
+  const y = (v: number) => base - (v / max) * (base - topo);
+  return (
+    <svg className={`mg-linhas${largura > 640 ? " mg-linhas-largo" : ""}`} viewBox={`0 0 ${w} ${altura}`} role="img" aria-label={series.map((s) => `${s.nome}: ${Object.entries(s.valores).map(([a, v]) => `${a} ${n0(v)}`).join(", ")}`).join(". ")}>
+      <line x1={esq} x2={w - dir} y1={base} y2={base} className="mg-eixo" />
+      {series.map((s) => {
+        const pts = anos.filter((a) => s.valores[a] !== undefined);
+        // Um ano sem valor corta a linha (não se liga por cima do buraco)
+        const d = pts.map((a, k) => `${k && anos.indexOf(a) === anos.indexOf(pts[k - 1]) + 1 ? "L" : "M"}${x(a).toFixed(1)},${y(s.valores[a]).toFixed(1)}`).join("");
+        const area = `${d}L${x(pts.at(-1)!).toFixed(1)},${base}L${x(pts[0]).toFixed(1)},${base}Z`;
+        const ult = pts.at(-1)!, pen = pts.at(-2);
+        // Se a linha chega ao fim a descer, o número vai por baixo, para não a cortar.
+        const desce = pen !== undefined && s.valores[pen] > s.valores[ult];
+        return (
+          <g key={s.nome} className={s.classe}>
+            {series.length === 1 && <path d={area} className="mg-area" />}
+            <path d={d} className="mg-linha" />
+            <circle cx={x(ult)} cy={y(s.valores[ult])} r={4} className="mg-fim" />
+            {rotulos && <text x={x(ult) - 8} y={y(s.valores[ult]) + (desce ? 20 : -10)} className="mg-rotulo" textAnchor="end">{n0(s.valores[ult])}</text>}
+          </g>
+        );
+      })}
+      {anos.filter((_, k) => k === 0 || k === anos.length - 1 || (k % 4 === 0 && anos.length - 1 - k >= 3)).map((a) => (
+        <text key={a} x={x(a)} y={altura - 6} className="mg-ano" textAnchor={a === anos[0] ? "start" : a === anos.at(-1) ? "end" : "middle"}>{a}</text>
+      ))}
+    </svg>
+  );
+}
+
+/** Lista de países com barras (os primeiros N). */
+function ListaPaises({ paises, n = 12, total }: { paises: Record<string, number>; n?: number; total?: number }) {
+  const lista = Object.entries(paises).slice(0, n);
+  const max = lista[0]?.[1] ?? 1;
+  return (
+    <ol className="mg-lista">
+      {lista.map(([c, v], k) => (
+        <li key={c}>
+          <span className="mg-lista-n">{k + 1}</span>
+          <span className="mg-lista-nome">{pais(c)}</span>
+          <span className="mg-lista-pista" aria-hidden="true"><span style={{ width: `${(v / max) * 100}%` }} /></span>
+          <span className="mg-lista-valor">{n0(v)}</span>
+        </li>
+      ))}
+      {total !== undefined && <li className="mg-lista-total"><span /><span>Total</span><span /><span className="mg-lista-valor">{n0(total)}</span></li>}
+    </ol>
+  );
+}
+
+/** Os motivos numa barra só, com a legenda e os números. */
+function Motivos({ a }: { a: Autorizacoes }) {
+  const ordem = Object.keys(MOTIVOS).filter((m) => (a.motivos[m] ?? 0) > 0).sort((x, y) => (a.motivos[y] ?? 0) - (a.motivos[x] ?? 0));
+  const soma = ordem.reduce((s, m) => s + (a.motivos[m] ?? 0), 0);
+  return (
+    <div className="mg-motivos">
+      <div className="mg-barra" role="img" aria-label={ordem.map((m) => `${MOTIVOS[m].nome}: ${n0(a.motivos[m])}`).join(", ")}>
+        {ordem.map((m) => <span key={m} style={{ flexGrow: a.motivos[m], background: MOTIVOS[m].cor }} title={`${MOTIVOS[m].nome}: ${n0(a.motivos[m])}`} />)}
+      </div>
+      <ul className="mg-motivos-legenda">
+        {ordem.map((m) => (
+          <li key={m}><i style={{ background: MOTIVOS[m].cor }} aria-hidden="true" /><span>{MOTIVOS[m].nome}</span><strong>{n0(a.motivos[m])}</strong></li>
+        ))}
+      </ul>
+      {soma !== a.total && <p className="mg-nota">A soma dos motivos pode diferir do total, que o Eurostat publica à parte.</p>}
+    </div>
+  );
+}
+
+/** Cada nacionalidade com os seus motivos (a largura de cada barra é o total dessa nacionalidade). */
+function MotivosPorPais({ a, n = 10 }: { a: Autorizacoes; n?: number }) {
+  const lista = Object.entries(a.paises).slice(0, n);
+  const max = lista[0]?.[1].TOTAL ?? 1;
+  const motivos = Object.keys(MOTIVOS);
+  return (
+    <ol className="mg-porpais">
+      {lista.map(([c, m]) => (
+        <li key={c}>
+          <span className="mg-lista-nome">{pais(c)}</span>
+          <span className="mg-porpais-barra" style={{ width: `${(m.TOTAL / max) * 100}%` }} role="img" aria-label={`${pais(c)}: ${motivos.filter((k) => m[k]).map((k) => `${MOTIVOS[k].nome} ${n0(m[k])}`).join(", ")}`}>
+            {motivos.filter((k) => (m[k] ?? 0) > 0).map((k) => <span key={k} style={{ flexGrow: m[k], background: MOTIVOS[k].cor }} title={`${MOTIVOS[k].nome}: ${n0(m[k])}`} />)}
+          </span>
+          <span className="mg-lista-valor">{n0(m.TOTAL)}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default function Migracoes() {
+  const d = dadosMigracoes();
+  if (!d) notFound();
+  const p = d.populacao;
+  const [primeiro, ...outros] = Object.entries(p.paises);
+  return (
+    <Pagina>
+      <div className="pagina-tema pagina-migracoes">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/temas/populacao">População</Link>
+        </nav>
+        <header className="tema-cabeca">
+          <IconeTema tema="populacao" tamanho={56} classe="tema-icone" />
+          <h1>Migrações</h1>
+          <p className="tema-resumo">
+            Quantos estrangeiros vivem em Portugal e de onde vêm, porque têm autorização de residência, quem chegou, quem passou a ser
+            português e quem pediu asilo. Com os dados oficiais que o INE e a AIMA enviam ao Eurostat.
+          </p>
+          <p className="mg-nota">Eurostat, verificado a {dataHora(d.verificado)}.</p>
+        </header>
+
+        <section className="mg-abertura" aria-labelledby="mg-quantos">
+          <div className="mg-abertura-texto">
+            <h2 id="mg-quantos" className="mg-sr">Quantos estrangeiros vivem em Portugal</h2>
+            <p className="mg-grande"><strong>{n0(p.estrangeiros)}</strong></p>
+            <p className="mg-grande-legenda">estrangeiros a viver em Portugal a 1 de janeiro de {p.ano}, entre {p.total ? n0(p.total) : "—"} residentes.</p>
+            <dl className="mg-contas">
+              {p.fora_ue !== null && <div><dt>De fora da União Europeia</dt><dd>{n0(p.fora_ue)}</dd></div>}
+              {p.ue !== null && <div><dt>De outros países da UE</dt><dd>{n0(p.ue)}</dd></div>}
+              {primeiro && <div><dt>A maior comunidade: {pais(primeiro[0])}</dt><dd>{n0(primeiro[1])}</dd></div>}
+            </dl>
+          </div>
+          <figure className="mg-abertura-grafico">
+            <Linhas series={[{ valores: p.serie, classe: "mg-s-estrangeiros", nome: "Estrangeiros a viver em Portugal" }]} altura={260} rotulos />
+            <figcaption className="mg-nota">Estrangeiros a viver em Portugal a 1 de janeiro de cada ano.</figcaption>
+          </figure>
+        </section>
+
+        <section className="mg-seccao" aria-labelledby="mg-origem">
+          <h2 id="mg-origem" className="titulo-seccao">De onde vêm</h2>
+          <p className="mg-intro">Os residentes estrangeiros pela nacionalidade, a 1 de janeiro de {p.ano}. Os arcos ligam a Portugal as dez nacionalidades com mais residentes.</p>
+          <div className="mg-origem">
+            <MapaOrigens paises={p.paises} ano={p.ano} />
+            <ListaPaises paises={p.paises} n={15} />
+          </div>
+          {outros.length > 0 && <p className="mg-nota">{Object.keys(p.paises).length} nacionalidades com residentes em Portugal no Eurostat. {p.apatridas ? `E ${n0(p.apatridas)} apátridas.` : ""}</p>}
+        </section>
+
+        <section className="mg-seccao" aria-labelledby="mg-porque">
+          <h2 id="mg-porque" className="titulo-seccao">
+            Porque estão cá
+            <Info sobre="as autorizações de residência">
+              Autorizações de residência válidas a 31 de dezembro, para cidadãos de fora da União Europeia, pelo motivo com que foram
+              dadas. «Outros motivos» junta, entre outros, as autorizações de longa duração e as de quem já vive cá há muitos anos. Os
+              cidadãos da UE não precisam de autorização de residência.
+            </Info>
+          </h2>
+          <p className="mg-intro">{n0(d.autorizacoes.total)} autorizações de residência válidas no fim de {d.autorizacoes.ano}, pelo motivo.</p>
+          <Motivos a={d.autorizacoes} />
+          <h3 className="mg-subtitulo">Cada nacionalidade, os seus motivos</h3>
+          <MotivosPorPais a={d.autorizacoes} />
+        </section>
+
+        <section className="mg-seccao" aria-labelledby="mg-chegaram">
+          <h2 id="mg-chegaram" className="titulo-seccao">
+            Quem chegou em {d.primeiras.ano}
+            <Info sobre="as primeiras autorizações">
+              Primeiras autorizações de residência dadas durante o ano a cidadãos de fora da UE (de pelo menos três meses), pelo motivo.
+            </Info>
+          </h2>
+          <p className="mg-intro">{n0(d.primeiras.total)} primeiras autorizações de residência em {d.primeiras.ano}.</p>
+          <Motivos a={d.primeiras} />
+          <div className="mg-duas">
+            <div>
+              <h3 className="mg-subtitulo">Por nacionalidade</h3>
+              <ListaPaises paises={Object.fromEntries(Object.entries(d.primeiras.paises).map(([c, m]) => [c, m.TOTAL]))} n={10} />
+            </div>
+            <div>
+              <h3 className="mg-subtitulo">Ao longo dos anos</h3>
+              <Linhas series={[{ valores: d.primeiras.serie, classe: "mg-s-primeiras", nome: "Primeiras autorizações de residência" }]} altura={280} rotulos />
+            </div>
+          </div>
+        </section>
+
+        <section className="mg-seccao" aria-labelledby="mg-portugueses">
+          <h2 id="mg-portugueses" className="titulo-seccao">Novos portugueses</h2>
+          <p className="mg-intro">{n0(d.nacionalidade.total)} estrangeiros passaram a ter a nacionalidade portuguesa em {d.nacionalidade.ano}, pela nacionalidade que tinham antes.</p>
+          <div className="mg-duas">
+            <ListaPaises paises={d.nacionalidade.paises} n={10} />
+            <Linhas series={[{ valores: d.nacionalidade.serie, classe: "mg-s-nacionalidade", nome: "Aquisições da nacionalidade portuguesa" }]} altura={280} rotulos />
+          </div>
+        </section>
+
+        <section className="mg-seccao" aria-labelledby="mg-asilo">
+          <h2 id="mg-asilo" className="titulo-seccao">
+            Pedidos de asilo
+            <Info sobre="os pedidos de asilo">Pessoas que pediram proteção internacional em Portugal pela primeira vez durante o ano, pela nacionalidade.</Info>
+          </h2>
+          <p className="mg-intro">{n0(d.asilo.total)} pedidos de asilo pela primeira vez em {d.asilo.ano}.</p>
+          <div className="mg-duas">
+            <ListaPaises paises={d.asilo.paises} n={10} />
+            <Linhas series={[{ valores: d.asilo.serie, classe: "mg-s-asilo", nome: "Pedidos de asilo pela primeira vez" }]} altura={280} rotulos />
+          </div>
+        </section>
+
+        <section className="mg-seccao" aria-labelledby="mg-fluxos">
+          <h2 id="mg-fluxos" className="titulo-seccao">
+            Quem entra e quem sai
+            <Info sobre="os imigrantes e os emigrantes">
+              Imigrantes e emigrantes de cada ano, portugueses e estrangeiros, como o INE os estima e envia ao Eurostat: quem passou a viver
+              em Portugal, ou deixou de viver, por um ano ou mais.
+            </Info>
+          </h2>
+          <p className="mg-legenda-linhas">
+            <span><i className="mg-chave-imi" aria-hidden="true" />Imigrantes</span>
+            <span><i className="mg-chave-emi" aria-hidden="true" />Emigrantes</span>
+          </p>
+          <Linhas
+            series={[
+              { valores: d.fluxos.imigrantes, classe: "mg-s-imigrantes", nome: "Imigrantes" },
+              { valores: d.fluxos.emigrantes, classe: "mg-s-emigrantes", nome: "Emigrantes" },
+            ]}
+            altura={340}
+            largura={1160}
+            rotulos
+          />
+          {(() => {
+            const anos = Object.keys(d.fluxos.imigrantes).filter((a) => d.fluxos.emigrantes[a] === undefined);
+            return anos.length > 0 && (
+              <p className="mg-nota">
+                Faltam os emigrantes de {anos.length === 1 ? anos[0] : `${anos.slice(0, -1).join(", ")} e ${anos.at(-1)}`}: o Eurostat marca esses valores como estimativa.
+              </p>
+            );
+          })()}
+          <p className="mg-mais">
+            <Link href="/indicadores/imigrantes">Imigrantes</Link> <Link href="/indicadores/emigrantes">Emigrantes</Link>{" "}
+            <Link href="/indicadores/populacao-estrangeira">População estrangeira</Link> <Link href="/indicadores/remessas-dos-emigrantes">Remessas dos emigrantes</Link>
+          </p>
+        </section>
+
+        <p className="mg-fonte">
+          Fonte: Eurostat, com os dados do Instituto Nacional de Estatística e da Agência para a Integração, Migrações e Asilo
+          (conjuntos migr_pop1ctz, migr_resvalid, migr_resfirst, migr_acq, migr_asyappctza, migr_imm1ctz e migr_emi1ctz).
+          Os valores que o Eurostat marca como estimativa não entram. <a href={d.url} rel="noopener">Base de dados das migrações no Eurostat</a>.
+        </p>
+      </div>
+    </Pagina>
+  );
+}

@@ -14,6 +14,7 @@ import { numero, numeroComSinal, partesDoValor } from "@/lib/formato";
 import type { CidadeHoje, DiaHoje, NumeroDoDia, PacoteHoje, SismoHoje } from "@/lib/hoje";
 import { CLASSES_INCENDIO, CLASSES_TEMPERATURA, NIVEIS_AVISO, ceuDoTipo, classeUv } from "@/lib/meteoClasses";
 import type { FaseLua } from "@/lib/meteorologia";
+import { pontosAgrupados } from "@/lib/agendaPontos";
 import { periodoLongo } from "@/lib/periodos";
 
 const HORA = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit" });
@@ -545,20 +546,39 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
         </section>
 
-        {pacote.parlamento && (
+        {(pacote.parlamento || pacote.agendaAR) && (
           <section className="hj-cartao" aria-labelledby="hj-parlamento">
             <h2 id="hj-parlamento" className="hj-titulo">No Parlamento</h2>
-            <p>
-              Última sessão com votações: <strong>{dataExtensa(pacote.parlamento.data)}</strong>
-              {pacote.parlamento.data === diaId ? " (hoje)" : ""}.
-            </p>
-            <p className="hj-votos">
-              <span><strong>{pacote.parlamento.votacoes}</strong> votações</span>
-              <span className="hj-voto-sim"><strong>{pacote.parlamento.aprovadas}</strong> aprovadas</span>
-              <span className="hj-voto-nao"><strong>{pacote.parlamento.rejeitadas}</strong> rejeitadas</span>
-            </p>
-            <p className="hj-suave">{pacote.parlamento.entradas === 1 ? "Deu entrada 1 iniciativa" : `Deram entrada ${pacote.parlamento.entradas} iniciativas`} nos últimos sete dias.</p>
-            <p className="hj-mais"><Link href="/parlamento">Votações e iniciativas</Link></p>
+            {pacote.agendaAR && (() => {
+              const pl = pacote.agendaAR.plenarios.find((p) => p.data >= diaId);
+              const reunioesHoje = pacote.agendaAR.reunioes[diaId] ?? 0;
+              const primeiro = pl ? pontosAgrupados(pl.pontos)[0] : undefined;
+              return (
+                <>
+                  {pl && (
+                    <p className="hj-plenario">
+                      <span className="hj-plenario-quando">{pl.data === diaId ? "Hoje" : maiuscula(dataExtensa(pl.data).replace(/-feira/, ""))}{pl.inicio ? `, ${pl.inicio}` : ""}: sessão do Plenário</span>
+                      {primeiro && <span className="hj-plenario-ponto">{primeiro.titulo}</span>}
+                    </p>
+                  )}
+                  {reunioesHoje > 0 && <p>{reunioesHoje === 1 ? "1 reunião de comissão marcada para hoje." : `${reunioesHoje} reuniões de comissões marcadas para hoje.`}</p>}
+                </>
+              );
+            })()}
+            {pacote.parlamento && (
+              <>
+                <p>
+                  Última sessão com votações: <strong>{dataExtensa(pacote.parlamento.data)}</strong>
+                  {pacote.parlamento.data === diaId ? " (hoje)" : ""}.
+                </p>
+                <p className="hj-votos">
+                  <span><strong>{pacote.parlamento.votacoes}</strong> votações</span>
+                  <span className="hj-voto-sim"><strong>{pacote.parlamento.aprovadas}</strong> aprovadas</span>
+                  <span className="hj-voto-nao"><strong>{pacote.parlamento.rejeitadas}</strong> rejeitadas</span>
+                </p>
+              </>
+            )}
+            <p className="hj-mais"><Link href="/parlamento/agenda">Agenda da semana</Link> <Link href="/parlamento">Votações e iniciativas</Link></p>
           </section>
         )}
       </div>

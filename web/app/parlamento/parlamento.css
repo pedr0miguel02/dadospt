@@ -425,3 +425,10 @@ div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
 .mesa-grupo li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
 .mesa-grupo li > span { display: grid; justify-items: start; gap: 3px; min-width: 0; }
 .mesa-grupo b { font-size: 0.9rem; font-weight: 650; line-height: 1.25; }
+
+/* Na agenda (próximas sessões do Plenário) */
+.p-proximas { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 10px; }
+.p-proximas li { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border-radius: var(--raio); background: var(--basalto); color: #f1f4f7; }
+.p-proximas-dia { font-size: 0.82rem; font-weight: 700; color: #aebcff; font-variant-numeric: tabular-nums; }
+.p-proximas-titulo { font-weight: 650; line-height: 1.35; }
+.p-proximas-ref { font-size: 0.78rem; color: rgba(241, 244, 247, 0.62); }

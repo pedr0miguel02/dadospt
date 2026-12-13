@@ -17,6 +17,7 @@ import { lerSerie, paginas } from "./dados";
 import { casasPadrao } from "./formato";
 import { dadosLua, dadosMeteorologia, dadosTempo, type FaseLua } from "./meteorologia";
 import { compararNomes } from "./ordem";
+import { dadosAgendaAR } from "./agendaAR";
 import { dadosParlamento } from "./parlamento";
 import { concelhos } from "./territorio";
 import { anterior, periodoLongo } from "./periodos";
@@ -71,6 +72,8 @@ export interface PacoteHoje {
   numeros: NumeroDoDia[];
   sismos: SismoHoje[];
   parlamento: { data: string; votacoes: number; aprovadas: number; rejeitadas: number; outras: number; entradas: number } | null;
+  /** A agenda da AR: as sessões do Plenário e o número de outras reuniões, por dia. */
+  agendaAR: { plenarios: { data: string; inicio: string | null; pontos: string[] }[]; reunioes: Record<string, number> } | null;
   atualizado: { tempo: string | null; avisos: string | null };
 }
 
@@ -252,6 +255,15 @@ function parlamento(base: string): PacoteHoje["parlamento"] {
   return { data: ultima, votacoes, aprovadas, rejeitadas, outras: votacoes - aprovadas - rejeitadas, entradas };
 }
 
+function agendaAR(base: string): PacoteHoje["agendaAR"] {
+  const a = dadosAgendaAR();
+  if (!a) return null;
+  const plenarios = a.eventos.filter((e) => e.tipo === "plenario" && e.data >= base).slice(0, 4).map((e) => ({ data: e.data, inicio: e.inicio, pontos: (e.pontos ?? []).slice(0, 8) }));
+  const reunioes: Record<string, number> = {};
+  for (const e of a.eventos) if (e.data >= base && e.tipo !== "plenario" && e.tipo !== "presidente") reunioes[e.data] = (reunioes[e.data] ?? 0) + 1;
+  return { plenarios, reunioes };
+}
+
 export async function pacoteHoje(): Promise<PacoteHoje> {
   const base = hojeLisboa();
   const slugs = new Map((await concelhos()).map((c) => [c.codigo, c.slug]));
@@ -276,6 +288,7 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
     numeros: numeros(),
     sismos: sismos(),
     parlamento: parlamento(base),
+    agendaAR: agendaAR(base),
     atualizado: { tempo: dadosTempo()?.atualizado ?? null, avisos: dadosMeteorologia()?.avisos_lidos ?? null },
   };
 }

@@ -244,6 +244,9 @@
 .hj-sentidos li { padding-left: 12px; border-left: 3px solid var(--agravamento); line-height: 1.45; }
 
 /* Parlamento */
+.hj-plenario { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--basalto); color: #f1f4f7; }
+.hj-plenario-quando { font-size: 0.84rem; font-weight: 700; color: #aebcff; }
+.hj-plenario-ponto { font-weight: 600; line-height: 1.35; }
 .hj-votos { display: flex; flex-wrap: wrap; gap: 6px 18px; font-variant-numeric: tabular-nums; }
 .hj-votos strong { font-size: 1.3rem; font-weight: 800; margin-right: 4px; }
 .hj-voto-sim strong { color: var(--melhoria); }

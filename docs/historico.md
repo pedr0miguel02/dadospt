@@ -13,6 +13,42 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Agenda do Parlamento, migrações, Segurança Social, balcões, comparar até quatro e o Orçamento em números (13 dez.)
+
+- **`/parlamento/agenda`** (`pipeline/parlamento_agenda.py` → `data/parlamento/agenda.json` e `comissoes.json`):
+  a agenda da Assembleia (dados abertos, AgendaParlamentar), semana a semana, com a ordem do dia do Plenário, e as
+  comissões com a composição por grupo, presidente, reuniões feitas e próxima reunião (uma leitura por dia). Abre na
+  primeira semana com alguma coisa por fazer. A página do Parlamento tem "Na agenda" e `/hoje` o próximo plenário.
+  Os pontos das reuniões das comissões não se mostram (podem ter nomes de pessoas ouvidas).
+- **`/servicos-publicos`** (`pipeline/servicos_publicos.py` → `data/autarquias/servicos-publicos.json`): as Lojas
+  do Cidadão e os Espaços Cidadão abertos da lista da ARTE em dados.gov.pt (CC BY 4.0), num mapa do continente, com
+  "os mais perto de mim" (calculado só no navegador) e a secção "Atendimento ao público" em cada concelho que tenha
+  balcões na lista. A lista não tem as redes dos Açores e da Madeira nem nenhum balcão em concelhos como Beja,
+  Bragança ou Portalegre: por isso não há lista de "concelhos sem balcão" e a secção do concelho só aparece quando há.
+- **`/migracoes`** (`pipeline/migracoes.py` → `data/paises/migracoes.json`): estrangeiros residentes por
+  nacionalidade (mapa do mundo com arcos), autorizações de residência por motivo, primeiras autorizações, aquisições
+  da nacionalidade, pedidos de asilo e imigrantes e emigrantes, tudo do Eurostat (dados do INE e da AIMA), sem os
+  valores marcados como estimativa. Sem valores por concelho (a AIMA não é acessível e o INE deixou essa série em 2023).
+- **`/seguranca-social`** (`lib/segurancaSocial.ts`): as fichas de nove indicadores da Segurança Social por concelho
+  (as mesmas cópias do INE das páginas dos indicadores), com a posição entre os 308 e uma fita com todos; mapas das
+  taxas e valores médios; os extremos. O concelho fica no endereço (`?c=moura`).
+- **Comparar até quatro** (`components/CompararTerritorios.tsx`): concelhos, distritos e regiões, dois a quatro de
+  cada vez (`?a=&b=&c=&d=`), uma cor por lugar.
+- **O Orçamento em números** (`pipeline/orcamento_estado.py` → `data/parlamento/orcamento-estado.json`,
+  `components/orcamento/OrcamentoNumeros.tsx`): na página do Orçamento, a despesa da Administração Central por
+  função, a receita, o saldo e a dívida previstos, do Orçamento aprovado (Entidade Orçamental, dados.gov.pt, CC BY
+  4.0). A Entidade Orçamental só publica cada ano depois da promulgação: até lá, a página de 2027 mostra o de 2026,
+  com aviso. As percentagens do PIB vêm umas vezes em fração e outras em percentagem; o pipeline põe-nas todas em
+  percentagem. Precisa do `xlrd` (ficheiros .xls), já nos ficheiros de dependências com os hashes.
+- **`/aguas-balneares`** (`pipeline/aguas_balneares.py` → `data/autarquias/aguas-balneares.json`): o número de águas
+  balneares por concelho e por classe de qualidade (INE 0013292, com dados da APA). O INE não responde a partir do
+  ambiente de desenvolvimento: a primeira leitura acontece na recolha das Actions; até haver dados, a página não
+  aparece nas ligações, na procura nem no sitemap.
+- Todas estas recolhas correm em `python -m pipeline extras` (no `dados.yml`); cada uma só lê de novo quando a fonte
+  muda e, se falhar, ficam os dados anteriores.
+- Exames nacionais por concelho e por escola ficaram de fora: os dados por escola só estão no portal InfoEscolas,
+  sem ficheiros abertos nem condições de reutilização claras.
+
 ## Hoje, 2026 em números, regiões na Europa e Encontrar concelhos (13 dez.)
 
 - **`/hoje`** (`lib/hoje.ts`, `components/hoje/Hoje.tsx`): o dia em Portugal. Faixa do céu com a noite, o
@@ -618,8 +654,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   participação, da abstenção, dos brancos e dos nulos; mapas de Portugal e do mundo lado a lado;
   freguesias em cartões. Nas autárquicas, ao lado do mapa, as câmaras ganhas em cada distrito.
 - Não feito: logótipos dos partidos (não há uma fonte livre com todos) e resultados anteriores a
-  1999 (o politicando.pt só tem as legislativas desde 1975 no total do país, tirado dos mapas da
-  CNE, e o robots.txt dele não autoriza a leitura automática; a fonte oficial seria a CNE, que o autor excluiu).
+  1999 (a fonte oficial seria a CNE, que o autor excluiu).
 
 ## Eleições: legislativas, presidenciais, europeias, regionais e autárquicas (8 dez., por publicar)
 

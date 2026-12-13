@@ -49,3 +49,38 @@ export function propostaDoOrcamento(ano: number): { id: string; nr: string; voto
   const i = d?.iniciativas.find((x) => x.tipo.replace(/⁠/g, "") === "Proposta de Lei" && new RegExp(`^Orçamento do Estado para ${ano}$`).test(x.titulo.replace(/⁠/g, "")));
   return i ? { id: i.id, nr: i.nr, votos: i.votos ?? [] } : null;
 }
+
+/* --- O Orçamento aprovado em números (Entidade Orçamental, data/parlamento/orcamento-estado.json) --- */
+export interface FuncaoOE { c: string; n: string; v: number }
+export interface AnoOE {
+  funcional: FuncaoOE[];
+  /** Administração Central, contabilidade pública (milhões de euros). */
+  ac?: Record<string, number>;
+  /** Administrações Públicas, contabilidade nacional (milhões de euros e % do PIB). */
+  ap?: Record<string, number>;
+}
+export interface DadosOrcamentoEstado { anos: Record<string, AnoOE>; unidade: string; fonte: string; licenca: string; urls: Record<string, string>; atualizado: string }
+
+let cacheOE: DadosOrcamentoEstado | null | undefined;
+export function dadosOrcamentoEstado(): DadosOrcamentoEstado | null {
+  if (cacheOE === undefined) {
+    const f = path.join(process.cwd(), "..", "data", "parlamento", "orcamento-estado.json");
+    const d = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosOrcamentoEstado) : null;
+    cacheOE = d && Object.keys(d.anos).length ? d : null;
+  }
+  return cacheOE;
+}
+
+/** Os nomes das funções (COFOG) como se escrevem no site. */
+export const NOMES_FUNCOES: Record<string, string> = {
+  "01": "Serviços gerais das administrações públicas",
+  "02": "Defesa",
+  "03": "Segurança e ordem pública",
+  "04": "Assuntos económicos",
+  "05": "Proteção do ambiente",
+  "06": "Habitação e infraestruturas coletivas",
+  "07": "Saúde",
+  "08": "Desporto, recreação, cultura e religião",
+  "09": "Educação",
+  "10": "Proteção social",
+};

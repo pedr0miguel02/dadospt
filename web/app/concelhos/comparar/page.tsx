@@ -7,7 +7,7 @@ import { indicadoresParaComparar, territoriosParaComparar } from "@/lib/comparar
 
 export const metadata: Metadata = {
   title: "Comparar concelhos",
-  description: "Dois concelhos lado a lado, com os mesmos indicadores oficiais do INE e o valor do país: população, habitação, rendimentos, saúde, educação e mais.",
+  description: "Até quatro concelhos lado a lado, com os mesmos indicadores oficiais do INE e o valor do país: população, habitação, rendimentos, saúde, educação e mais.",
   alternates: { canonical: "/concelhos/comparar" },
 };
 
@@ -23,7 +23,7 @@ export default async function PaginaCompararConcelhos() {
         <header className="tema-cabeca">
           <h1>Comparar concelhos</h1>
           <p className="tema-resumo">
-            Dois concelhos lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
+            Dois, três ou quatro concelhos lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
           </p>
         </header>
         <CompararTerritorios tipo="concelho" opcoes={await territoriosParaComparar("concelho")} indicadores={indicadoresParaComparar("concelho")} />

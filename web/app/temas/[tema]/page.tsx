@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { dadosAguas } from "@/lib/aguasBalneares";
 import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
 
@@ -28,6 +30,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = TEMAS.find((x) => x.id === tema);
   return t ? { title: `${t.nome} em Portugal`, description: `${t.resumo} Indicadores oficiais sobre Portugal.`, alternates: { canonical: `/temas/${tema}` } } : {};
 }
+
+/** Páginas próprias de cada tema, ligadas por baixo do título. */
+const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
+  "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }],
+  populacao: [{ href: "/migracoes", nome: "Migrações: os estrangeiros que vivem em Portugal, de onde vêm e porquê" }],
+  "energia-e-ambiente": [{ href: "/aguas-balneares", nome: "Águas balneares: a qualidade da água em cada concelho" }],
+};
 
 export default async function PaginaTema({ params }: Params) {
   const { tema } = await params;
@@ -83,6 +92,7 @@ export default async function PaginaTema({ params }: Params) {
             {nEuropaSite + doEurostat.length > 0 && <>, {nEuropaSite + doEurostat.length} com comparação europeia</>}.
           </p>
         </header>
+        {(VER_TAMBEM[g.tema.id] ?? []).filter((v) => v.href !== "/aguas-balneares" || dadosAguas()).map((v) => <p key={v.href} className="perfil-comparar"><Link href={v.href}>{v.nome}</Link></p>)}
         <ListaResumos itens={g.itens} morfar europa={[...naEuropa]} />
         {naUE.length > 0 && <PortugalEntre27 linhas={naUE} />}
         {doINE.length + doEurostat.length + doBP.length + deFontes.length > 0 && <IndicadoresINETema itens={doINE} eurostat={doEurostat} bportugal={doBP} fontes={deFontes} tema={g.tema.nome} />}

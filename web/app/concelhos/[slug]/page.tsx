@@ -8,6 +8,7 @@ import { ContratosCamara } from "@/components/contratos/ContratosCamara";
 import { FinancasCamara } from "@/components/autarquias/FinancasCamara";
 import { FundosConcelho } from "@/components/fundos/FundosConcelho";
 import { MeteoConcelho } from "@/components/meteorologia/MeteoConcelho";
+import { ServicosConcelho } from "@/components/servicos/ServicosConcelho";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
 import { AcoesConcelho } from "@/components/concelho/AcoesConcelho";
 import { CamaraHoje } from "@/components/concelho/CamaraHoje";
@@ -89,6 +90,7 @@ export default async function PaginaConcelho({ params }: Params) {
         <ContratosCamara concelho={c} />
         <FundosConcelho codigo={c.codigo} />
         <MeteoConcelho codigo={c.codigo} distrito={c.distrito} nomeDistrito={distrito.nome} />
+        <ServicosConcelho codigo={c.codigo} nome={c.nome} />
         {vizinhos.length > 0 && (
           <section className="perfil-vizinhos" aria-labelledby="vizinhos">
             <h2 id="vizinhos">Outros concelhos {deDistrito(distrito.nome)}</h2>
@@ -100,6 +102,7 @@ export default async function PaginaConcelho({ params }: Params) {
         <p className="ranking-nota">
           Fonte: Instituto Nacional de Estatística (INE). A fonte de cada valor está na página do indicador.
           {b && <> Brasão do município e presidente da Câmara: Direção-Geral das Autarquias Locais, <a href={b.pagina} rel="noopener">Portal Autárquico</a>.</>}
+          {" "}Lojas do Cidadão e Espaços Cidadão: Agência para a Reforma Tecnológica do Estado (dados.gov.pt, CC BY 4.0).
           {" "}Símbolos dos partidos: registo do Tribunal Constitucional. Limites dos concelhos: CAOP, Direção-Geral do Território.
         </p>
       </div>

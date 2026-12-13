@@ -32,6 +32,7 @@ export default async function Concelhos() {
             </p>
             <p className="perfil-comparar"><Link href="/concelhos/comparar">Comparar dois concelhos lado a lado</Link></p>
             <p className="perfil-comparar"><Link href="/concelhos/atlas">Atlas: os 308 concelhos num gráfico, com dois indicadores à escolha</Link></p>
+            <p className="perfil-comparar"><Link href="/servicos-publicos">Lojas do Cidadão e Espaços Cidadão de cada concelho, no mapa</Link></p>
             <p className="perfil-comparar"><Link href="/concelhos/encontrar">Encontrar os concelhos que estão entre os melhores em vários indicadores ao mesmo tempo</Link></p>
           </header>
           <IrParaTerritorio

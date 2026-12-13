@@ -7,7 +7,7 @@ import { indicadoresParaComparar, territoriosParaComparar } from "@/lib/comparar
 
 export const metadata: Metadata = {
   title: "Comparar regiões",
-  description: "Duas sub-regiões NUTS III lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
+  description: "Até quatro sub-regiões NUTS III lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
   alternates: { canonical: "/regioes/comparar" },
 };
 
@@ -23,7 +23,7 @@ export default async function PaginaCompararRegioes() {
         <header className="tema-cabeca">
           <h1>Comparar regiões</h1>
           <p className="tema-resumo">
-            Duas sub-{"\u2060"}regiões (NUTS III, a divisão de 2024) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada uma e o valor do país.
+            Duas, três ou quatro sub-{"\u2060"}regiões (NUTS III, a divisão de 2024) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada uma e o valor do país.
           </p>
         </header>
         <CompararTerritorios tipo="regiao" opcoes={await territoriosParaComparar("regiao")} indicadores={indicadoresParaComparar("regiao")} />

@@ -8,8 +8,9 @@ import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { VotoIcone } from "@/components/parlamento/comum";
 import { ListaAprovadas } from "@/components/orcamento/ListaAprovadas";
+import { OrcamentoNumeros } from "@/components/orcamento/OrcamentoNumeros";
 import { MESES } from "@/lib/calendario";
-import { propostaDoOrcamento, type DadosOrcamento, type OrcamentoAno } from "@/lib/orcamento";
+import { dadosOrcamentoEstado, propostaDoOrcamento, type DadosOrcamento, type OrcamentoAno } from "@/lib/orcamento";
 import { dadosParlamento, daEsquerdaParaADireita, urlIniciativa } from "@/lib/parlamento";
 import { dataHora } from "@/lib/periodos";
 
@@ -82,6 +83,8 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
         <div><dt>Rejeitadas</dt><dd className="pr-cor-contra">{n(o.rejeitadas)}</dd><dd className="numero-nota">{pct(o.rejeitadas, o.propostas)}&nbsp;% do total</dd></div>
         <div><dt>Outras</dt><dd>{n(o.outras)}</dd><dd className="numero-nota">retiradas, não admitidas ou prejudicadas</dd></div>
       </dl>
+
+      {dadosOrcamentoEstado() && <OrcamentoNumeros d={dadosOrcamentoEstado()!} ano={o.ano} />}
 
       <section className="parlamento-seccao" aria-labelledby="oe-partidos">
         <h2 id="oe-partidos" className="titulo-seccao">

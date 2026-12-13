@@ -7,7 +7,7 @@ import { indicadoresParaComparar, territoriosParaComparar } from "@/lib/comparar
 
 export const metadata: Metadata = {
   title: "Comparar distritos",
-  description: "Dois distritos ou regiões autónomas lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
+  description: "Até quatro distritos ou regiões autónomas lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
   alternates: { canonical: "/distritos/comparar" },
 };
 
@@ -23,7 +23,7 @@ export default async function PaginaCompararDistritos() {
         <header className="tema-cabeca">
           <h1>Comparar distritos</h1>
           <p className="tema-resumo">
-            Dois distritos (ou regiões autónomas) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
+            Dois, três ou quatro distritos (ou regiões autónomas) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
           </p>
         </header>
         <CompararTerritorios tipo="distrito" opcoes={await territoriosParaComparar("distrito")} indicadores={indicadoresParaComparar("distrito")} />

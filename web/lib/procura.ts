@@ -1,5 +1,6 @@
 import type { ItemProcura } from "@/components/Procurar";
 
+import { dadosAguas } from "./aguasBalneares";
 import { anosComPagina } from "./anos";
 import { lerDistritos, paginas } from "./dados";
 import { concelhos, DISTRITOS } from "./territorio";
@@ -18,6 +19,11 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
     { href: "/hoje", nome: "Hoje", detalhe: "O dia em Portugal", icone: "hoje", tipo: "tema" as const, termos: "hoje dia agora nascer do sol pôr do sol lua tempo previsão avisos feriado sismos câmbio publicações" },
     ...anosComPagina().map((a) => ({ href: `/ano/${a}`, nome: `${a} em números`, detalhe: "O ano nos dados oficiais", icone: "ano", tipo: "tema" as const, termos: `ano ${a} balanço resumo retrospetiva máximos mínimos recordes eleições` })),
     { href: "/europa/regioes", nome: "As regiões de Portugal na Europa", detalhe: "Europa", icone: "europa", tipo: "tema" as const, termos: "regiões NUTS 2 Norte Centro Algarve Alentejo Grande Lisboa Setúbal Oeste Açores Madeira União Europeia Eurostat PIB" },
+    ...(dadosAguas() ? [{ href: "/aguas-balneares", nome: "Águas balneares", detalhe: "Energia e ambiente", icone: "energia-e-ambiente", tipo: "tema" as const, termos: "águas balneares praias praia qualidade da água banhos fluvial excelente boa má época balnear verão" }] : []),
+    { href: "/seguranca-social", nome: "Segurança Social em cada concelho", detalhe: "Proteção social", icone: "protecao-social", tipo: "tema" as const, termos: "segurança social rsi rendimento social de inserção pensões pensão média subsídio de desemprego baixa doença abono de família licença parental concelho" },
+    { href: "/migracoes", nome: "Migrações", detalhe: "População", icone: "populacao", tipo: "tema" as const, termos: "imigrantes imigração estrangeiros emigrantes emigração autorizações de residência nacionalidade asilo refugiados brasileiros AIMA" },
+    { href: "/servicos-publicos", nome: "Lojas do Cidadão e Espaços Cidadão", detalhe: "Atendimento ao público", icone: "camara", tipo: "tema" as const, termos: "loja do cidadão espaço cidadão atendimento finanças registos cartão de cidadão segurança social balcão horário perto de mim" },
+    { href: "/parlamento/agenda", nome: "Agenda do Parlamento", detalhe: "Parlamento", icone: "parlamento", tipo: "tema" as const, termos: "agenda plenário ordem do dia comissões parlamentares comissão de inquérito conferência de líderes assembleia da república sessão debate" },
     { href: "/concelhos/encontrar", nome: "Encontrar concelhos", detalhe: "Concelhos", icone: "encontrar", tipo: "tema" as const, termos: "onde viver melhores concelhos escolher filtrar procurar município casa salário escola saúde segurança" },
     { href: "/simuladores/dias-para-o-estado", nome: "Até que dia trabalho para o Estado?", detalhe: "Simulador", icone: "dia-fiscal", tipo: "tema" as const, termos: "dias para o estado dia de trabalho impostos contribuições carga fiscal libertação independência IRS IVA segurança social combustíveis IUC IMI salário" },
     { href: "/simuladores/investimento", nome: "Investimento", detalhe: "Simulador", icone: "investimento", tipo: "tema" as const, termos: "juros compostos poupança investir aplicação depósito a prazo obrigações tesouro fundos ETF ações comissões imposto 28% mais-valias inflação rentabilidade quanto vou ter quanto poupar por mês" },

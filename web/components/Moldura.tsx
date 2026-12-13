@@ -60,6 +60,7 @@ export function menuEleicoes(): ItemMenu[] {
   const reg = regionais().eleicoes;
   const desde = (l: { id: string }[]) => l[0]?.id.slice(0, 4) ?? "";
   return [
+    { href: "/parlamento/agenda", nome: "Agenda do Parlamento", icone: "parlamento", resumo: "O Plenário e as comissões, semana a semana, e quem está em cada comissão." },
     { href: "/eleicoes/autarquicas", nome: "Autárquicas", icone: "autarquicas", total: aut.length, resumo: `Câmaras, assembleias municipais e de freguesia, desde ${desde(aut)}.` },
     { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },
     { href: "/eleicoes/europeias", nome: "Europeias", icone: "europeias", total: eur.length, resumo: `Parlamento Europeu, desde ${desde(eur)}.` },
@@ -178,8 +179,11 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
             <li><Link href="/concelhos">Concelhos</Link></li>
             <li><Link href="/concelhos/atlas">Atlas dos concelhos</Link></li>
             <li><Link href="/concelhos/encontrar">Encontrar concelhos</Link></li>
+            <li><Link href="/servicos-publicos">Lojas e Espaços Cidadão</Link></li>
+            <li><Link href="/seguranca-social">Segurança Social nos concelhos</Link></li>
             <li><Link href="/distritos">Distritos</Link></li>
             <li><Link href="/regioes">Regiões</Link></li>
+            <li><Link href="/migracoes">Migrações</Link></li>
             <li><Link href="/comparar">Comparar indicadores</Link></li>
             <li><Link href="/calendario">Calendário</Link></li>
             <li><Link href="/eleicoes/legislativas">Eleições</Link></li>

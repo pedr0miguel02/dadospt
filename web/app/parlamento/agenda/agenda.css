@@ -1,0 +1,63 @@
+/* Agenda do Parlamento e comissões (components/parlamento/AgendaSemana.tsx e Comissoes.tsx) */
+.ag { display: grid; gap: 18px; }
+.ag-semanas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ag-conta { margin-left: 6px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.ag-sem { color: var(--tinta-3); font-size: 0.9rem; }
+
+.ag-dias { display: grid; gap: 14px; }
+@media (min-width: 1000px) { .ag-dias { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); align-items: start; } }
+.ag-dia { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ag-dia[data-passado] { opacity: 0.55; }
+.ag-dia-cabeca { display: flex; align-items: baseline; gap: 6px; padding-bottom: 8px; border-bottom: 2px solid var(--linha); }
+.ag-dia[data-hoje] .ag-dia-cabeca { border-bottom-color: var(--azulejo); }
+.ag-dia-semana { font-size: 0.85rem; color: var(--tinta-3); text-transform: none; }
+.ag-dia-numero { font-size: 1.7rem; font-weight: 820; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ag-dia-mes { font-size: 0.85rem; color: var(--tinta-3); }
+.ag-hoje { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: var(--azulejo); color: #fff; font-size: 0.75rem; font-weight: 700; }
+.ag-dia[data-vazio] .ag-sem { padding: 10px 0; }
+
+.ag-plenario { padding: 14px 14px 12px; border-radius: var(--raio); background: var(--basalto); color: #f1f4f7; display: grid; gap: 10px; box-shadow: var(--sombra); }
+.ag-plenario header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ag-plenario .ag-hora { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ag-plenario-nome { font-weight: 760; font-stretch: 110%; }
+.ag-reuniao { font-size: 0.8rem; color: rgba(241, 244, 247, 0.6); }
+.ag-pontos { display: grid; gap: 9px; }
+.ag-pontos li { display: grid; gap: 2px; font-size: 0.9rem; line-height: 1.35; padding-left: 10px; border-left: 2px solid rgba(141, 162, 255, 0.55); }
+.ag-pontos li[data-secao] { border-left-color: #8da2ff; }
+.ag-ref { font-size: 0.76rem; color: rgba(241, 244, 247, 0.62); font-variant-numeric: tabular-nums; }
+.ag-plenario .ag-sem { color: rgba(241, 244, 247, 0.65); }
+.ag-mais summary { cursor: pointer; font-size: 0.85rem; color: #aebcff; }
+.ag-mais summary:hover { text-decoration: underline; }
+.ag-mais[open] summary { margin-bottom: 8px; }
+
+.ag-eventos { display: grid; gap: 6px; }
+.ag-evento { display: grid; gap: 3px; padding: 8px 10px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--linha); border-left: 3px solid var(--tipo, var(--azulejo)); }
+.ag-evento[data-tipo="subcomissao"], .ag-evento[data-tipo="grupo-trabalho"] { --tipo: color-mix(in srgb, var(--azulejo) 50%, var(--linha)); }
+.ag-evento[data-tipo="conferencia-lideres"] { --tipo: var(--tinta); }
+.ag-evento[data-tipo="presidente"] { --tipo: var(--tinta-3); }
+.ag-evento .ag-hora { font-size: 0.8rem; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.ag-evento-corpo { display: grid; gap: 2px; min-width: 0; }
+.ag-evento-nome { font-size: 0.88rem; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+.ag-evento-detalhe { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 0.76rem; color: var(--tinta-3); }
+.ag-tipo { font-weight: 650; color: var(--tinta-2); }
+.ag-fonte { margin-top: 28px; }
+
+/* Comissões */
+.cp-subtitulo { font-size: 1.05rem; font-weight: 720; display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; }
+.cp-conta { padding: 1px 8px; border-radius: 999px; background: var(--calcario); color: var(--tinta-2); font-size: 0.8rem; font-weight: 650; }
+.cp-grelha { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 22px; }
+.cp { padding: 16px 18px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--superficie); display: grid; gap: 9px; align-content: start; }
+.cp-topo { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--tinta-3); }
+.cp-tipo { font-weight: 650; }
+.cp[data-tipo="inquerito"] .cp-tipo { color: var(--agravamento); }
+.cp-nome { font-size: 1rem; font-weight: 720; line-height: 1.3; }
+.cp-barra { display: flex; gap: 2px; height: 10px; border-radius: 999px; overflow: hidden; }
+.cp-barra span { background: var(--c, var(--tinta-3)); min-width: 4px; }
+.cp-grupos { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.76rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cp-grupos span { display: inline-flex; align-items: center; gap: 4px; }
+.cp-grupos i { width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--tinta-3)); }
+.cp-factos { display: grid; gap: 4px; font-size: 0.86rem; padding-top: 4px; border-top: 1px solid var(--grelha); }
+.cp-factos div { display: flex; justify-content: space-between; gap: 10px; }
+.cp-factos dt { color: var(--tinta-3); }
+.cp-factos dd { text-align: right; font-weight: 600; }
+.cp-sigla { display: inline-block; padding: 0 6px; border-radius: 5px; background: color-mix(in srgb, var(--c, var(--tinta-3)) 16%, transparent); color: var(--tinta); font-size: 0.74rem; font-weight: 700; }
