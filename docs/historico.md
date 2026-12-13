@@ -41,9 +41,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
   entre listas, listas juntas e um círculo nacional; maiorias possíveis, contas de cada círculo e votos que faltaram
   para mais um deputado. Confere com os mandatos oficiais das seis eleições.
 - **`/hoje`**: de junho a setembro, o cartão "Praias e rios" com as águas balneares da última época.
-- **Ficou de fora**: a eletricidade em tempo real (os termos da REN não permitem reutilizar os dados e os preços do
-  OMIE são da bolsa; falta um token da plataforma de transparência da ENTSO-E, que o autor tem de pedir e guardar
-  como segredo `ENTSOE_TOKEN`) e os incêndios ativos (não há fonte oficial aberta em funcionamento).
+- **Ficou de fora**: a eletricidade em tempo real (os termos da REN não permitem reutilizar os dados, os preços do
+  OMIE são da bolsa e a ENTSO-E exige um token; o autor decidiu não avançar) e os incêndios ativos (não há fonte
+  oficial aberta em funcionamento).
 
 ## Agenda do Parlamento, migrações, Segurança Social, balcões, comparar até quatro e o Orçamento em números (13 dez.)
 
