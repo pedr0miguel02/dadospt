@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
+import { Rosto } from "@/components/Rosto";
 import { VotoIcone } from "@/components/parlamento/comum";
 import { MESES } from "@/lib/calendario";
 import { dadosPresidencia, dadosPresidente, dias, eleitos, PRAZO_PROMULGACAO, PRESIDENTES, presidenteEm, type Decreto } from "@/lib/presidente";
@@ -142,10 +143,7 @@ export default function PaginaPresidente() {
 
         <section className="pr-topo" aria-label="O Presidente em funções">
           <div className="governo-pm pr-atual-caixa">
-          <span className="avatar pr-foto" style={{ "--tam": "112px" } as React.CSSProperties} aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/fotos/presidente-da-republica.webp" alt="" width={112} height={112} decoding="async" />
-          </span>
+          <Rosto nome={atual.nome} tamanho={112} classe="pr-foto" />
           <div className="pr-atual">
             <span className="governo-cargo">Presidente da República</span>
             <b>{atual.nome}</b>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
 import { linhasDasCopias, totalIndicadores } from "@/lib/contagem";
+import { FOTOS } from "@/lib/fotos";
 import { paginas, ultimaRecolha } from "@/lib/dados";
 import { dataCurta, dataHora, fimDe, NOMES_FREQ, periodoCurto } from "@/lib/periodos";
 import { NOME_TEMA, TEMAS } from "@/lib/temas";
@@ -259,6 +260,18 @@ export default function Fontes() {
                 <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>
                 <li><strong>Mapa da Europa</strong>: fronteiras da Natural Earth (domínio público), simplificadas.</li>
                 <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato e convertidas em imagens pequenas. As bandeiras nacionais são do domínio público.</li>
+                <li id="fotografias">
+                  <strong>Fotografias dos Presidentes da República e dos primeiros-ministros</strong>: da{" "}
+                  <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, só com licenças livres, recortadas em quadrado à volta
+                  do rosto e reduzidas (as únicas alterações). Quem não tem uma fotografia de licença clara aparece com as iniciais.
+                  <ul className="fontes-fotos">
+                    {Object.entries(FOTOS).sort(([a], [b]) => a.localeCompare(b, "pt")).map(([nome, f]) => (
+                      <li key={nome}>
+                        {nome}: <a href={f.origem}>{f.autor}, {f.ano}</a>, <a href={f.urlLicenca}>{f.licenca}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
               </ul>
               <p>
                 Quem reutilizar valores apresentados neste site deve indicar a fonte original, que consta da ficha técnica de

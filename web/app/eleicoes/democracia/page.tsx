@@ -29,8 +29,8 @@ export default function Pagina25Abril() {
           <IconeTema tema="cravo" tamanho={56} classe="tema-icone" />
           <h1>Desde o 25 de Abril</h1>
           <p className="tema-resumo">
-            Quem foi Presidente da República, quem chefiou o Governo e como estava a Assembleia em cada dia desde 1974. Arraste a
-            agulha pela régua do tempo, escolha umas eleições ou veja os anos passar.
+            Quem foi Presidente da República, quem chefiou o Governo e como estava a Assembleia em cada dia desde 1974. Puxe a
+            fita dos anos para a frente e para trás, escolha umas eleições ou veja os acontecimentos passar, um de cada vez.
           </p>
           <p className="parlamento-nota">
             {d.governos.length} governos, {d.presidentes.filter((p) => !p.nome.startsWith("Junta")).length} Presidentes da República e{" "}
@@ -40,7 +40,10 @@ export default function Pagina25Abril() {
               partidos de cada Governo são os que tinham membros nesse Governo; os seis governos provisórios (1974 a 1976) e os
               três de iniciativa presidencial (1978 e 1979) não se contam como de nenhum partido. Os deputados de cada partido são
               os dos resultados oficiais do Ministério da Administração Interna, como nas páginas das legislativas: uma coligação
-              tem a cor do partido que a lidera. Os dias e as contas vão até ao dia escolhido.
+              tem a cor do partido que a lidera. Os dias e as contas vão até ao dia escolhido. As fotografias vêm da Wikimedia
+              Commons, com licenças livres, e foram recortadas à volta do rosto; quem não tem uma fotografia de licença clara
+              aparece com as iniciais. O autor e a licença de cada uma aparecem ao passar o rato ou ao tocar na fotografia, e
+              estão todos nas <Link href="/fontes#fotografias">fontes</Link>.
             </Info>
           </p>
         </header>
@@ -52,7 +55,7 @@ export default function Pagina25Abril() {
           <span>
             Fontes: <a href="https://www.portugal.gov.pt/pt/gc25/governo/governos-anteriores/chefes-do-governo-desde-1821" rel="noopener">Portal do
             Governo, chefes do Governo desde 1821</a>; Presidência da República; Ministério da Administração Interna, resultados
-            eleitorais. Os resultados de cada eleição estão em <Link href="/eleicoes/legislativas">Legislativas</Link> e em{" "}
+            eleitorais; fotografias da Wikimedia Commons (<Link href="/fontes#fotografias">autores e licenças</Link>). Os resultados de cada eleição estão em <Link href="/eleicoes/legislativas">Legislativas</Link> e em{" "}
             <Link href="/eleicoes/presidenciais">Presidenciais</Link>.
           </span>
         </p>

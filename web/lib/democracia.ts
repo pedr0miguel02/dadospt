@@ -16,8 +16,9 @@ import path from "node:path";
 
 import { candidaturas } from "./eleicoesCalc";
 import { nacionais } from "./eleicoes";
-import { PRESIDENTES as MANDATOS_RECENTES } from "./presidente";
-import type { DadosDemocracia, GovernoD, PresidenteD } from "./democraciaTipos";
+import { eleitos, PRESIDENTES as MANDATOS_RECENTES } from "./presidente";
+import { nomeGoverno, type DadosDemocracia, type EventoD, type GovernoD, type PresidenteD } from "./democraciaTipos";
+import { partido } from "./partidos";
 
 export const INICIO = "1974-04-25";
 
@@ -75,6 +76,36 @@ function governoEmFuncoes(): { codigo: string; inicio: string } | null {
   return d.codigo && d.inicio ? { codigo: d.codigo, inicio: d.inicio } : null;
 }
 
+const lista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}` : xs[0] ?? "");
+const sigla = (id: string, data: string) => (id === "cds" && data < "1993-01-01" ? "CDS" : partido(id).sigla);
+
+/** A crónica: cada posse de um Governo ou de um Presidente e cada eleição, com o que mudou. */
+function cronica(governos: GovernoD[], presidentes: PresidenteD[], eleicoes: DadosDemocracia["eleicoes"]): EventoD[] {
+  const ev: EventoD[] = [];
+  for (const p of presidentes) {
+    if (p.nome.startsWith("Junta")) {
+      ev.push({ data: p.inicio, faixa: "pr", titulo: "Belém", texto: "A Junta de Salvação Nacional assume o poder", pessoa: p.nome });
+    } else {
+      ev.push({ data: p.inicio, faixa: "pr", titulo: "Belém", texto: `${p.nome} toma posse como Presidente da República`, pessoa: p.nome });
+    }
+  }
+  for (const g of governos) {
+    const ps = g.partidos.length ? `, com ${lista(g.partidos.map((x) => sigla(x, g.inicio)))}` : g.nota ? `, de ${g.nota.toLowerCase()}` : "";
+    ev.push({ data: g.inicio, faixa: "gov", titulo: "São Bento", texto: `Toma posse o ${nomeGoverno(g)}, chefiado por ${g.pm}${ps}`, pessoa: g.pm });
+  }
+  for (const e of eleicoes) {
+    const tot = e.cands.reduce((s, c) => s + c.mandatos, 0);
+    const mais = [...e.cands].sort((a, b) => b.mandatos - a.mandatos || b.votos - a.votos)[0];
+    const nome = mais && (mais.coligacao ? (mais.nome.startsWith("Coligação") ? `a c${mais.nome.slice(1)}` : `a ${mais.nome}`) : `o ${mais.sigla}`);
+    const quem = mais ? `${nome} elege ${mais.mandatos} dos ${tot} deputados${mais.mandatos * 2 > tot ? ", maioria absoluta" : ""}` : "";
+    ev.push({ data: e.data, faixa: "ar", titulo: "Assembleia", texto: `${e.constituinte ? "Eleições para a Assembleia Constituinte" : "Eleições legislativas"}${quem ? `: ${quem}` : ""}`, partidos: mais?.partidos.map((x) => x.id) });
+  }
+  for (const p of eleitos()) {
+    ev.push({ data: p.data, faixa: "pr", titulo: "Belém", texto: `Eleições presidenciais: ${p.nome} é eleito${p.segunda ? " na segunda volta" : ""}`, pessoa: p.nome });
+  }
+  return ev.sort((a, b) => a.data.localeCompare(b.data));
+}
+
 let cache: DadosDemocracia | null = null;
 export function dadosDemocracia(): DadosDemocracia {
   if (cache) return cache;
@@ -96,6 +127,6 @@ export function dadosDemocracia(): DadosDemocracia {
     constituinte: e.id === "1975",
     cands: candidaturas(e.total).filter((c) => c.mandatos > 0),
   }));
-  cache = { inicio: INICIO, hoje, governos, presidentes, eleicoes };
+  cache = { inicio: INICIO, hoje, governos, presidentes, eleicoes, eventos: cronica(governos, presidentes, eleicoes) };
   return cache;
 }

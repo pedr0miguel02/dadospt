@@ -1,16 +1,19 @@
 "use client";
 
 /**
- * Desde o 25 de Abril: uma régua do tempo com três faixas (Belém, São Bento e a Assembleia), uma agulha que se
- * arrasta ou que anda sozinha, o retrato do dia escolhido (quem chefiava o Estado e o Governo e a Assembleia em
- * hemiciclo), as contas até esse dia e os primeiros-ministros, cada um com os seus governos na mesma régua.
+ * Desde o 25 de Abril: uma fita dos anos que se puxa, uma régua do tempo com três faixas (Belém, São Bento e a
+ * Assembleia), uma reprodução que pára em cada posse e em cada eleição, o retrato do dia escolhido (quem chefiava
+ * o Estado e o Governo, com as fotografias, e a Assembleia em hemiciclo), as contas até esse dia e os
+ * primeiros-ministros, cada um com os seus governos na mesma régua.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { FitaAnos } from "@/components/eleicoes/FitaAnos";
 import { Hemiciclo } from "@/components/eleicoes/Hemiciclo";
 import { Simbolos } from "@/components/eleicoes/Pecas";
 import { Info } from "@/components/Info";
-import { nomeGoverno, type DadosDemocracia, type GovernoD } from "@/lib/democraciaTipos";
+import { Rosto } from "@/components/Rosto";
+import { nomeGoverno, type DadosDemocracia, type EventoD, type GovernoD } from "@/lib/democraciaTipos";
 import { numero } from "@/lib/formato";
 import { corVar, ordemEspetro, partido } from "@/lib/partidos";
 import { dataLonga } from "@/lib/periodos";
@@ -45,35 +48,69 @@ function useLargura(): [React.RefObject<HTMLDivElement | null>, number] {
 
 export function Democracia({ d }: { d: DadosDemocracia }) {
   const total = diasEntre(d.inicio, d.hoje);
-  const [dia, setDia] = useState(total);
+  const [dia, setDiaEstado] = useState(total);
+  const diaRef = useRef(total);
+  const setDia = (v: number) => { diaRef.current = v; setDiaEstado(v); };
   const [aTocar, setATocar] = useState(false);
+  const [depressa, setDepressa] = useState(false);
+  const depressaRef = useRef(false);
+  depressaRef.current = depressa;
   const [caixa, w] = useLargura();
   const estreito = w < 560;
   const svg = useRef<SVGSVGElement>(null);
   const arrastar = useRef(false);
 
-  // A reprodução: de 1974 até hoje em cerca de 45 segundos
+  // As paragens da reprodução: os dias com acontecimentos (posses e eleições)
+  const paragens = useMemo(() => {
+    const m = new Map<string, EventoD[]>();
+    for (const e of d.eventos) m.set(e.data, [...(m.get(e.data) ?? []), e]);
+    return [...m.entries()].map(([data, evs]) => ({ data, dia: diasEntre(d.inicio, data), evs }));
+  }, [d]);
+  const [paragem, setParagem] = useState<number | null>(null);
+  const rep = useRef({ k: 0, fase: "ir" as "ir" | "parar", t0: -1, de: 0 });
+
+  // A reprodução: a agulha corre até ao acontecimento seguinte e pára o tempo de o ler
   useEffect(() => {
     if (!aTocar) return;
-    let ultimo = performance.now();
+    const r = rep.current;
     let id = 0;
     const passo = (t: number) => {
-      const dt = t - ultimo;
-      ultimo = t;
-      let fim = false;
-      setDia((k) => {
-        const n = k + (dt * total) / 45_000;
-        if (n >= total) { fim = true; return total; }
-        return n;
-      });
-      if (fim) { setATocar(false); return; }
+      if (r.t0 < 0) r.t0 = t;
+      const vel = depressaRef.current ? 2.4 : 1;
+      if (r.fase === "ir") {
+        const alvo = r.k < paragens.length ? paragens[r.k].dia : total;
+        const dur = Math.min(1400, Math.max(420, ((alvo - r.de) / 365) * 380)) / vel;
+        const p = Math.min(1, (t - r.t0) / dur);
+        setDia(r.de + (alvo - r.de) * (1 - (1 - p) ** 3));
+        if (p >= 1) {
+          if (r.k >= paragens.length) { setATocar(false); setParagem(null); return; }
+          r.fase = "parar"; r.t0 = t; setParagem(r.k);
+        }
+      } else if (t - r.t0 > (1700 + 900 * (paragens[r.k].evs.length - 1)) / vel) {
+        r.k += 1; r.fase = "ir"; r.t0 = t; r.de = diaRef.current;
+      }
       id = requestAnimationFrame(passo);
     };
     id = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(id);
-  }, [aTocar, total]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aTocar, paragens, total]);
+
+  const tocar = () => {
+    if (aTocar) { setATocar(false); setParagem(null); return; }
+    let de = diaRef.current;
+    if (de >= total - 1) { de = 0; setDia(0); }
+    const k = de < 0.5 ? 0 : paragens.findIndex((p) => p.dia > de + 0.5);
+    rep.current = { k: k < 0 ? paragens.length : k, fase: "ir", t0: -1, de };
+    setATocar(true);
+  };
+  const parar = () => { setATocar(false); setParagem(null); };
 
   const data = dataDe(d.inicio, dia);
+  const atual = paragem !== null ? paragens[paragem] : null;
+  const mostrarData = aTocar && atual ? atual.data : data;
+  const diaMostrado = aTocar && atual ? atual.dia : dia;
+  const cronica = atual && aTocar ? atual : [...paragens].reverse().find((p) => p.data <= data) ?? null;
   const presidente = [...d.presidentes].reverse().find((p) => p.inicio <= data) ?? d.presidentes[0];
   const governo = [...d.governos].reverse().find((g) => g.inicio <= data) ?? null;
   const eleicao = [...d.eleicoes].reverse().find((e) => e.data <= data) ?? null;
@@ -200,10 +237,75 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
     <div className="dm">
       <section className="dm-heroi" aria-label="O dia escolhido">
         <div className="dm-dia" aria-live={aTocar ? "off" : "polite"}>
-          <p className="dm-data">{dataLonga(data)}</p>
-          <p className="dm-contador">{dia < 0.5 ? "O primeiro dia" : `Dia ${numero(Math.round(dia) + 1, 0)} desde o 25 de Abril`}</p>
+          {/* A reprodução mostra a data do acontecimento (fica parada o tempo de se ler); ao arrastar, a da agulha */}
+          <p className="dm-data" key={mostrarData}>{dataLonga(mostrarData)}</p>
+          <p className="dm-contador">{diaMostrado < 0.5 ? "O primeiro dia" : `Dia ${numero(Math.round(diaMostrado) + 1, 0)} desde o 25 de Abril`}</p>
+          {cronica && (
+            <ul className="dm-cronica" key={`${cronica.data}-${aTocar}`} aria-label={aTocar ? "O que aconteceu neste dia" : "O último acontecimento até este dia"}>
+              {!aTocar && cronica.data !== mostrarData && <li className="dm-cronica-quando">O último acontecimento: {dataLonga(cronica.data)}</li>}
+              {cronica.evs.map((e, k) => (
+                <li key={k} data-faixa={e.faixa} style={{ animationDelay: `${k * 0.45}s` }}>
+                  <b>{e.titulo}</b>
+                  <span className="dm-cronica-cara" aria-hidden="true">
+                    {e.pessoa ? <Rosto nome={e.pessoa} tamanho={estreito ? 40 : 44} />
+                      : e.partidos?.length ? <Simbolos ids={e.partidos} cores={e.partidos.map(corVar)} altura={24} /> : null}
+                  </span>
+                  <span className="dm-cronica-texto">{e.texto}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <dl className="dm-contas">
+      </section>
+
+      <FitaAnos inicio={d.inicio} hoje={d.hoje} total={total} dia={dia} paragens={paragens} largura={w} estreito={estreito}
+        aoMudar={setDia} aoPegar={parar} />
+
+      <section className="dm-regua-seccao" aria-labelledby="dm-regua">
+        <h2 id="dm-regua" className="sr-only">A régua do tempo desde 1974</h2>
+        <div className="dm-controlos">
+          <button type="button" className="dm-tocar" aria-pressed={aTocar} onClick={tocar}>
+            <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
+              {aTocar ? <path d="M8 5.5v13M16 5.5v13" /> : <path d="M8 5.2v13.6L19 12z" />}
+            </svg>
+            <span>{aTocar ? "Pausar" : dia >= total - 1 ? "Ver desde 1974" : "Continuar"}</span>
+          </button>
+          <button type="button" className="dm-depressa" aria-pressed={depressa} onClick={() => setDepressa((x) => !x)}
+            title="Passar os acontecimentos mais depressa">2×</button>
+          <div className="dm-eleicoes" role="group" aria-label="Ir para o dia de umas eleições">
+            {d.eleicoes.map((e) => (
+              <button key={e.id} type="button" onClick={() => { parar(); setDia(diasEntre(d.inicio, e.data)); }}
+                aria-pressed={eleicao?.id === e.id} title={`${e.constituinte ? "Assembleia Constituinte" : "Legislativas"} de ${dataLonga(e.data)}`}>
+                {e.id.slice(2, 4)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="dm-regua" ref={caixa}>
+          <svg ref={svg} viewBox={`0 0 ${w} ${L.altura}`} width={w} height={L.altura} role="img"
+            aria-label={`Régua do tempo de 1974 a ${d.hoje.slice(0, 4)}: os Presidentes da República, os governos coloridos pelos partidos e os deputados de cada partido na Assembleia.`}
+            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); arrastar.current = true; parar(); mover(e.clientX); }}
+            onPointerMove={(e) => { if (arrastar.current) mover(e.clientX); }}
+            onPointerUp={() => { arrastar.current = false; }} onPointerCancel={() => { arrastar.current = false; }}>
+            {camadas}
+            {aTocar && atual && atual.evs.map((e) => {
+              const y = e.faixa === "pr" ? L.pr.y + L.pr.h / 2 : e.faixa === "gov" ? L.gov.y + L.gov.h / 2 : L.ar.y + L.ar.h / 2;
+              return <circle key={`${atual.data}-${e.faixa}`} className="dm-pulso" cx={X(atual.dia)} cy={y} r={10} aria-hidden="true" />;
+            })}
+            <g className="dm-agulha" style={{ transform: `translateX(${X(dia)}px)` }} aria-hidden="true">
+              <line x1={0} x2={0} y1={L.pr.y - 4} y2={L.ar.y + L.ar.h + 4} />
+              <circle cx={0} cy={L.pr.y - 4} r={5} />
+            </g>
+          </svg>
+        </div>
+        <ul className="dm-legenda" aria-hidden="true">
+          <li><i className="dm-legenda-prov" />Governo provisório</li>
+          <li><i className="dm-legenda-pres" />Iniciativa presidencial</li>
+          <li><i className="dm-legenda-metade" />Metade dos deputados</li>
+        </ul>
+      </section>
+
+        <dl className="dm-contas" aria-label="As contas até ao dia escolhido">
           <div><dt>Governos</dt><dd>{contas.governos}</dd></div>
           <div><dt>Primeiros-ministros</dt><dd>{contas.pms}</dd></div>
           <div><dt>Presidentes da República</dt><dd>{contas.presidentes}</dd></div>
@@ -215,61 +317,24 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
             <dd>{contas.eleicoes}</dd>
           </div>
         </dl>
-      </section>
-
-      <section className="dm-regua-seccao" aria-labelledby="dm-regua">
-        <h2 id="dm-regua" className="sr-only">A régua do tempo desde 1974</h2>
-        <div className="dm-controlos">
-          <button type="button" className="dm-tocar" aria-pressed={aTocar}
-            onClick={() => { if (!aTocar && dia >= total - 1) setDia(0); setATocar((x) => !x); }}>
-            <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
-              {aTocar ? <path d="M8 5.5v13M16 5.5v13" /> : <path d="M8 5.2v13.6L19 12z" />}
-            </svg>
-            <span>{aTocar ? "Pausar" : dia >= total - 1 ? "Ver desde 1974" : "Continuar"}</span>
-          </button>
-          <div className="dm-eleicoes" role="group" aria-label="Ir para o dia de umas eleições">
-            {d.eleicoes.map((e) => (
-              <button key={e.id} type="button" onClick={() => { setATocar(false); setDia(diasEntre(d.inicio, e.data)); }}
-                aria-pressed={eleicao?.id === e.id} title={`${e.constituinte ? "Assembleia Constituinte" : "Legislativas"} de ${dataLonga(e.data)}`}>
-                {e.id.slice(2, 4)}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="dm-regua" ref={caixa}>
-          <svg ref={svg} viewBox={`0 0 ${w} ${L.altura}`} width={w} height={L.altura} role="img"
-            aria-label={`Régua do tempo de 1974 a ${d.hoje.slice(0, 4)}: os Presidentes da República, os governos coloridos pelos partidos e os deputados de cada partido na Assembleia.`}
-            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); arrastar.current = true; setATocar(false); mover(e.clientX); }}
-            onPointerMove={(e) => { if (arrastar.current) mover(e.clientX); }}
-            onPointerUp={() => { arrastar.current = false; }} onPointerCancel={() => { arrastar.current = false; }}>
-            {camadas}
-            <g className="dm-agulha" style={{ transform: `translateX(${X(dia)}px)` }} aria-hidden="true">
-              <line x1={0} x2={0} y1={L.pr.y - 4} y2={L.ar.y + L.ar.h + 4} />
-              <circle cx={0} cy={L.pr.y - 4} r={5} />
-            </g>
-          </svg>
-          <input className="dm-cursor" type="range" min={0} max={total} step={30} value={Math.round(dia)} aria-label="Dia"
-            aria-valuetext={dataLonga(data)} onChange={(e) => { setATocar(false); setDia(Number(e.target.value)); }} />
-        </div>
-        <ul className="dm-legenda" aria-hidden="true">
-          <li><i className="dm-legenda-prov" />Governo provisório</li>
-          <li><i className="dm-legenda-pres" />Iniciativa presidencial</li>
-          <li><i className="dm-legenda-metade" />Metade dos deputados</li>
-        </ul>
-      </section>
 
       <section className="dm-retrato" aria-label="Quem estava em funções no dia escolhido">
           <dl className="dm-cargos">
           <div>
             <dt>Presidente da República</dt>
-            <dd>
-              <strong>{presidente.nome}</strong>
-              <small>{presidente.nome.startsWith("Junta") ? "Até à nomeação do Presidente" : `Desde ${dataLonga(presidente.inicio)}`}</small>
+            <dd className="dm-cara">
+              <Rosto nome={presidente.nome} tamanho={64} key={presidente.nome} classe="dm-rosto" />
+              <span>
+                <strong>{presidente.nome}</strong>
+                <small>{presidente.nome.startsWith("Junta") ? "Até à nomeação do Presidente" : `Desde ${dataLonga(presidente.inicio)}`}</small>
+              </span>
             </dd>
           </div>
           <div>
             <dt>Governo</dt>
-            <dd>
+            <dd className="dm-cara">
+              <Rosto nome={governo ? governo.pm : "Junta de Salvação Nacional"} tamanho={64} key={governo?.pm ?? "junta"} classe="dm-rosto" />
+              <span>
               {governo ? (
                 <>
                   <strong>
@@ -285,6 +350,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
               ) : (
                 <><strong>Junta de Salvação Nacional</strong><small>O I Governo Provisório toma posse a 16 de maio de 1974</small></>
               )}
+              </span>
             </dd>
           </div>
           <div className="dm-cargo-ar">
@@ -330,7 +396,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
             const atual = governo && p.governos.includes(governo);
             return (
               <li key={p.nome} data-atual={atual ? "" : undefined} data-futuro={diasAte <= 0 ? "" : undefined}>
-                <span className="dm-pm-nome">{p.nome}</span>
+                <span className="dm-pm-nome"><Rosto nome={p.nome} tamanho={30} /><span>{p.nome}</span></span>
                 <span className="dm-pm-pista">
                   {p.governos.map((g) => (
                     <i key={`${g.tipo}-${g.n}`} title={`${nomeGoverno(g)}: ${dataLonga(g.inicio)} a ${g.fim ? dataLonga(g.fim) : "hoje"}`}

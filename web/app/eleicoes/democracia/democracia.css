@@ -1,22 +1,58 @@
 /* Desde o 25 de Abril (prefixo dm-) */
-.pagina-democracia { --dm-pr-a: #c9ced6; --dm-pr-b: #aeb5c0; --dm-cravo: #c41f2e; }
-:root[data-theme="dark"] .pagina-democracia { --dm-pr-a: #3a4451; --dm-pr-b: #2c3540; --dm-cravo: #ec5b63; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-democracia { --dm-pr-a: #3a4451; --dm-pr-b: #2c3540; --dm-cravo: #ec5b63; } }
-.pagina-democracia .tema-icone { color: var(--dm-cravo); }
+.pagina-democracia { --dm-pr-a: #c9ced6; --dm-pr-b: #aeb5c0; }
+:root[data-theme="dark"] .pagina-democracia { --dm-pr-a: #3a4451; --dm-pr-b: #2c3540; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-democracia { --dm-pr-a: #3a4451; --dm-pr-b: #2c3540; } }
 
 /* --- O dia escolhido -------------------------------------------------------------- */
-.dm-heroi { display: grid; gap: 22px 40px; margin-top: 24px; align-items: start; }
-@media (min-width: 980px) { .dm-heroi { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); } }
+/* No computador, as contas ficam ao lado da data; no telemóvel, depois da régua (para a data, a fita e a régua
+   caberem juntas no ecrã durante a reprodução) */
+.dm-heroi { margin-top: 24px; min-width: 0; }
+@media (min-width: 980px) {
+  .dm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); column-gap: 40px; }
+  .dm > * { grid-column: 1 / -1; }
+  .dm > .dm-heroi { grid-column: 1; grid-row: 1; }
+  .dm > .dm-contas { grid-column: 2; grid-row: 1; align-self: start; margin-top: 24px; }
+}
+@media (max-width: 979px) { .dm > .dm-contas { margin-top: 22px; } }
 .dm-data {
   margin: 0; font-size: clamp(2.3rem, 6.4vw, 4.4rem); font-weight: 850; font-stretch: 78%; line-height: 0.95; letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums; color: var(--tinta);
 }
 .dm-contador { margin: 8px 0 0; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .dm-data { animation: dm-entra 0.35s var(--saida); }
+  @keyframes dm-entra { from { opacity: 0; transform: translateY(6px); } }
+}
+/* A crónica: o que aconteceu no dia em que a reprodução parou (ou o último acontecimento antes da agulha) */
+.dm-cronica { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; max-width: 44rem; align-content: start; }
+/* Espaço para dois acontecimentos, para a régua não saltar durante a reprodução */
+@media (min-width: 561px) { .dm-cronica { min-height: 5.4rem; } }
+@media (max-width: 560px) { .dm-cronica { min-height: 6rem; } }
+.dm-cronica li { display: grid; grid-template-columns: 5.6rem 48px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 14px; border-radius: 14px;
+  background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
+.dm-cronica li b { font-size: 0.78rem; font-weight: 700; color: var(--azulejo); }
+.dm-cronica-cara { display: grid; place-items: center; min-height: 44px; }
+.dm-cronica-texto { font-size: 1.02rem; line-height: 1.4; color: var(--tinta); }
+.dm-cronica .dm-cronica-quando { display: block; padding: 0; background: none; box-shadow: none; font-size: 0.84rem; color: var(--tinta-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .dm-cronica li { animation: dm-entra 0.4s var(--saida) both; }
+}
+@media (max-width: 560px) {
+  .dm-cronica li { grid-template-columns: 40px minmax(0, 1fr); gap: 1px 12px; padding: 8px 12px; }
+  .dm-cronica li b { grid-column: 2; grid-row: 1; }
+  .dm-cronica-cara { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
+  .dm-cronica-texto { grid-column: 2; grid-row: 2; font-size: 0.96rem; }
+}
 .dm-cargos { display: grid; gap: 1px; margin: 0; background: var(--linha); border-top: 2px solid var(--tinta); }
 @media (min-width: 720px) { .dm-cargos { grid-template-columns: 1fr 1fr 1.2fr; } }
 .dm-cargos > div { display: grid; gap: 6px; align-content: start; padding: 14px 16px 16px; background: var(--pedra); min-width: 0; }
 .dm-cargos dt { font-size: 0.82rem; font-weight: 650; color: var(--tinta-2); }
 .dm-cargos dd { margin: 0; display: grid; gap: 4px; }
+.dm-cargos dd.dm-cara { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.dm-cara > span { display: grid; gap: 4px; min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .dm-rosto { animation: dm-entra 0.35s var(--saida); }
+}
 .dm-cargos strong { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 780; font-stretch: 90%; line-height: 1.15; }
 .dm-cargos small { font-size: 0.84rem; color: var(--tinta-2); line-height: 1.4; }
 .dm-cargos .dm-nota { font-style: italic; }
@@ -38,7 +74,50 @@
 .dm-tocar svg { fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .dm-tocar[aria-pressed="true"] svg { fill: none; }
 .dm-tocar:hover { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); }
+.dm-depressa {
+  height: 40px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--superficie); color: var(--tinta-2);
+  box-shadow: inset 0 0 0 1px var(--linha); font: inherit; font-size: 0.88rem; font-weight: 750; cursor: pointer;
+}
+.dm-depressa[aria-pressed="true"] { background: var(--tinta); color: var(--pedra); box-shadow: none; }
 .dm-eleicoes { display: flex; flex-wrap: wrap; gap: 4px; }
+/* No telemóvel, as eleições numa só linha que desliza */
+@media (max-width: 560px) {
+  .dm-controlos { flex-wrap: wrap; }
+  .dm-eleicoes { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 4px; margin: 0 -2px; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .dm-eleicoes::-webkit-scrollbar { display: none; }
+  .dm-eleicoes button { flex: none; }
+}
+
+/* --- A fita dos anos ---------------------------------------------------------------- */
+.dm-fita {
+  position: relative; height: 66px; margin-top: 20px; overflow: hidden; border-radius: 14px; background: var(--superficie);
+  box-shadow: inset 0 0 0 1px var(--linha); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none;
+}
+.dm-fita:active { cursor: grabbing; }
+.dm-fita:focus-visible { box-shadow: inset 0 0 0 2px var(--azulejo); }
+.dm-fita::before, .dm-fita::after { content: ""; position: absolute; top: 0; bottom: 0; width: 18%; z-index: 1; pointer-events: none; }
+.dm-fita::before { left: 0; background: linear-gradient(to right, var(--superficie), transparent); }
+.dm-fita::after { right: 0; background: linear-gradient(to left, var(--superficie), transparent); }
+.dm-fita-faixa {
+  position: absolute; left: 0; top: 0; bottom: 0; will-change: transform;
+  /* Os meses: um traço pequeno em cada um */
+  background: repeating-linear-gradient(to right, var(--tinta-3) 0 1px, transparent 1px var(--mes)) var(--desvio-mes) 30px / 100% 7px no-repeat;
+}
+.dm-fita-faixa[data-volta] { transition: transform 0.35s var(--saida); }
+.dm-fita-ano { position: absolute; top: 0; bottom: 0; width: 0; }
+.dm-fita-ano::before { content: ""; position: absolute; left: -1px; top: 24px; width: 2px; height: 16px; border-radius: 1px; background: var(--tinta-2); }
+.dm-fita-ano b {
+  position: absolute; left: 0; top: 4px; transform: translateX(-50%); font-size: 0.8rem; font-weight: 600; color: var(--tinta-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.dm-fita-ano[data-decada] b { font-weight: 800; color: var(--tinta); }
+.dm-fita-ano[data-atual] b { color: var(--azulejo); font-weight: 800; }
+/* Os acontecimentos: um ponto por dia com posses ou eleições */
+.dm-fita-ev { position: absolute; top: 47px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--tinta-3); transition: transform 0.2s var(--saida), background-color 0.2s; }
+.dm-fita-ev[data-aqui] { background: var(--azulejo); transform: scale(1.6); }
+.dm-fita-ponteiro { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 3px; margin-left: -1.5px; border-radius: 2px; z-index: 2; pointer-events: none;
+  background: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--superficie) 70%, transparent); }
 .dm-eleicoes button {
   min-width: 34px; height: 30px; padding: 0 6px; border: 0; border-radius: 8px; background: var(--superficie); color: var(--tinta-2);
   box-shadow: inset 0 0 0 1px var(--linha); font: inherit; font-size: 0.8rem; font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer;
@@ -48,7 +127,6 @@
 .dm-regua { position: relative; border-radius: 10px; }
 .dm-regua:has(:focus-visible) { outline: 2px solid var(--azulejo); outline-offset: 4px; }
 .dm-regua > svg { display: block; width: 100%; height: auto; overflow: visible; cursor: ew-resize; touch-action: pan-y; user-select: none; }
-.dm-cursor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .dm-faixa-nome { font-size: 12px; font-weight: 700; fill: var(--tinta-2); }
 .dm-pr rect { fill: var(--dm-pr-a); }
 .dm-pr[data-par] rect { fill: var(--dm-pr-b); }
@@ -61,7 +139,13 @@
 .dm-ano text { font-size: 11.5px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .dm-agulha { pointer-events: none; }
 .dm-agulha line { stroke: var(--tinta); stroke-width: 2; }
-.dm-agulha circle { fill: var(--dm-cravo); stroke: var(--pedra); stroke-width: 2; }
+.dm-agulha circle { fill: var(--azulejo); stroke: var(--pedra); stroke-width: 2; }
+/* O acontecimento: um anel que se abre na faixa onde aconteceu */
+.dm-pulso { fill: none; stroke: var(--tinta); stroke-width: 2.4; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .dm-pulso { animation: dm-pulso 1.1s var(--saida) both; }
+  @keyframes dm-pulso { from { transform: scale(0.3); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+}
 .dm-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.82rem; color: var(--tinta-2); }
 .dm-legenda li { display: inline-flex; align-items: center; gap: 7px; }
 .dm-legenda i { width: 18px; height: 12px; border-radius: 3px; }
@@ -72,7 +156,9 @@
 /* --- Os primeiros-ministros ---------------------------------------------------------- */
 .dm-pms { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .dm-pms li { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 6.5em; align-items: center; gap: 12px; padding: 3px 0; }
-.dm-pm-nome { font-size: 0.9rem; font-weight: 600; color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-pm-nome { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.9rem; font-weight: 600; color: var(--tinta); }
+.dm-pm-nome > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-pms li[data-futuro] .rosto { opacity: 0.4; filter: grayscale(1); }
 .dm-pms li[data-futuro] .dm-pm-nome { color: var(--tinta-2); font-weight: 500; }
 .dm-pms li[data-atual] .dm-pm-nome { font-weight: 800; }
 .dm-pm-pista { position: relative; height: 16px; border-radius: 4px; background: var(--evento); }

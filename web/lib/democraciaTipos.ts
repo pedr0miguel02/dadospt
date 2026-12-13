@@ -18,12 +18,26 @@ export interface PresidenteD { nome: string; curto: string; inicio: string; fim:
 
 export interface EleicaoD { id: string; data: string; constituinte: boolean; cands: Candidatura[] }
 
+/** Um acontecimento da crónica: uma posse, umas eleições. `faixa` diz onde aparece na régua. */
+export interface EventoD {
+  data: string;
+  faixa: "pr" | "gov" | "ar";
+  titulo: string;
+  texto: string;
+  /** Quem tomou posse ou foi eleito (para a fotografia). */
+  pessoa?: string;
+  /** Nas legislativas: os partidos da candidatura com mais deputados (para os símbolos). */
+  partidos?: string[];
+}
+
 export interface DadosDemocracia {
   inicio: string;
   hoje: string;
   governos: GovernoD[];
   presidentes: PresidenteD[];
   eleicoes: EleicaoD[];
+  /** Por ordem de data. */
+  eventos: EventoD[];
 }
 
 export const nomeGoverno = (g: GovernoD) => `${g.n} Governo ${g.tipo === "provisorio" ? "Provisório" : "Constitucional"}`;

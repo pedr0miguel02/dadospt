@@ -13,6 +13,29 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Desde o 25 de Abril: crónica, fita dos anos e fotografias (13 dez., mais tarde)
+
+- A reprodução deixou de correr os 52 anos de seguida: a agulha anda até ao acontecimento seguinte (posse de um
+  Presidente ou de um Governo, legislativas, presidenciais) e pára ali o tempo de se ler; a data grande mostra o dia
+  do acontecimento e por baixo aparece a crónica ("O que mudou"), com a faixa (Belém, São Bento, Assembleia), a
+  fotografia de quem tomou posse ou foi eleito, ou os símbolos do partido mais votado. Botão "2×" para mais depressa.
+  Parada, a crónica mostra o último acontecimento até ao dia da agulha. Os textos vêm de `cronica()` em
+  `lib/democracia.ts`, a partir dos mesmos dados.
+- Fita dos anos (`components/eleicoes/FitaAnos.tsx`): anos e meses que se puxam para a frente e para trás, 1:1 com o
+  dedo; ao soltar segue com a inércia do gesto e encaixa no acontecimento mais próximo; rodinha, toque e teclado
+  (setas: um mês; Page Up/Down: um ano; cima/baixo: acontecimento seguinte/anterior). Substitui o cursor escondido
+  da régua.
+- No telemóvel, as contas passaram para depois da régua e as eleições ficaram numa linha que desliza, para a data,
+  a fita e a régua caberem juntas no ecrã. O ícone voltou ao azul dos outros.
+- Fotografias dos Presidentes e dos primeiros-ministros (`lib/fotos.ts`, `components/Rosto.tsx`,
+  `web/public/fotos/pessoas/`): só da Wikimedia Commons com licença livre (domínio público, CC BY, CC BY-SA ou
+  reutilização com atribuição), recortadas à volta do rosto e reduzidas a 240 px. As de "uso restrito" da Wikipédia
+  em português (Spínola, Costa Gomes, Soares e Sampaio nas fotos oficiais) e as de licença duvidosa ou só GFDL
+  ficaram de fora; quem não tem uma fotografia de licença clara (Palma Carlos, Vasco Gonçalves, Pinheiro de
+  Azevedo, Nobre da Costa, Mota Pinto, Sá Carneiro) aparece com as iniciais. O autor e a licença ficam no título de
+  cada fotografia e em `/fontes#fotografias`. A página do Presidente da República passou a usar a fotografia oficial
+  de António José Seguro (Presidência da República, CC BY 4.0) em vez da anterior, de origem desconhecida.
+
 ## Desde o 25 de Abril (13 dez., noite)
 
 - `/eleicoes/democracia` ("Desde o 25 de Abril", no menu Política e na página inicial): uma régua do tempo de
