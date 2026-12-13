@@ -261,6 +261,27 @@ button, input, select { font: inherit; color: inherit; }
 .logo-nome, .logo-sub { font-stretch: 122%; letter-spacing: -0.02em; font-size: 1.02rem; color: var(--tinta); text-transform: uppercase; }
 .logo-nome { font-weight: 820; }
 .logo-sub { font-weight: 400; font-size: 0.7rem; letter-spacing: 0.03em; margin-top: 2px; }
+/* Natal: gorro de Pai Natal no último «O» (components/Moldura.tsx, de 1 de dezembro a 6 de janeiro).
+   Ao passar o rato pelo logótipo, a ponta do gorro abana. */
+.logo-o-natal { position: relative; display: inline-block; }
+.gorro-natal {
+  position: absolute; left: 50%; bottom: 0.5em; width: 1.36em; height: auto; overflow: visible; pointer-events: none;
+  transform: translateX(-46%) rotate(-12deg); transform-origin: 40% 90%;
+}
+.gorro-pano { fill: #d3312f; }
+.gorro-dobra { fill: none; stroke: #a5201f; stroke-width: 1.1; stroke-linecap: round; opacity: 0.55; }
+.gorro-pompom, .gorro-pelo { fill: #ffffff; stroke: #c9ced3; stroke-width: 0.9; }
+:root[data-theme="dark"] .gorro-pompom, :root[data-theme="dark"] .gorro-pelo { stroke: none; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .gorro-pompom, :root:where(:not([data-theme="light"])) .gorro-pelo { stroke: none; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .gorro-natal { animation: gorro-abana 0.9s var(--mola) both; }
+}
+@keyframes gorro-abana {
+  0% { transform: translateX(-46%) rotate(-12deg); }
+  30% { transform: translateX(-46%) rotate(-20deg); }
+  60% { transform: translateX(-46%) rotate(-6deg); }
+  100% { transform: translateX(-46%) rotate(-12deg); }
+}
 .nav-principal {
   display: flex; align-items: center; gap: 4px; font-size: 0.94rem;
   order: 3; width: calc(100% + 32px); margin: 6px -16px 0; padding: 0 12px 6px;

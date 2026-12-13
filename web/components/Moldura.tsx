@@ -16,12 +16,34 @@ import { MenuPainel, MenuTemas, type ItemMenu, type ItemMenuTema } from "./MenuT
 import { Procurar } from "./Procurar";
 import { TrocaTema } from "./TrocaTema";
 
-export function Logotipo({ classe = "", anima = false }: { classe?: string; anima?: boolean }) {
+/** Época do Natal, em Lisboa: de 1 de dezembro ao Dia de Reis (6 de janeiro). Conta a data da compilação,
+ *  que corre todos os dias com a recolha dos dados. */
+function epocaNatal(): boolean {
+  const [mes, dia] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", month: "2-digit", day: "2-digit" })
+    .format(new Date()).split("-").map(Number);
+  return mes === 12 || (mes === 1 && dia <= 6);
+}
+
+/** Gorro de Pai Natal no último «O» do nome, só na barra de cima e só na época do Natal. */
+function GorroNatal() {
+  return (
+    <svg className="gorro-natal" viewBox="0 0 36 30" aria-hidden="true" focusable="false">
+      <path className="gorro-pano" d="M5.5 21.5C6.5 12.5 11.5 4.5 19.5 3.6C25 3 29.5 6.5 32 12.6L28.6 14C27.6 11.6 26.2 10.6 24.8 11C26.8 14.5 28 18 28.6 21.5Z" />
+      <path className="gorro-dobra" d="M20.5 6.2C23.5 6.6 26 9.4 27 12.4" />
+      <circle className="gorro-pompom" cx="31.2" cy="13.6" r="3.4" />
+      <rect className="gorro-pelo" x="4" y="19" width="26" height="6.5" rx="3.25" />
+    </svg>
+  );
+}
+
+export function Logotipo({ classe = "", anima = false, natal = false }: { classe?: string; anima?: boolean; natal?: boolean }) {
   return (
     <span className={`logo ${classe}`}>
       {anima ? <MarcaViva className="logo-sinal-viva" classe="logo-sinal" /> : <Marca classe="logo-sinal" />}
       <span className="logo-texto">
-        <span className="logo-nome">Lusómetro</span>
+        <span className="logo-nome">
+          {natal ? <>Lusómetr<span className="logo-o-natal">o<GorroNatal /></span></> : "Lusómetro"}
+        </span>
         <span className="logo-sub">Um país em dados</span>
       </span>
     </span>
@@ -71,7 +93,7 @@ export function Cabecalho({ temas }: { temas: ItemMenuTema[] }) {
       <AlturaCabecalho />
       <div className="cabecalho-linha">
         <Link href="/" className="logo-ligacao">
-          <Logotipo anima />
+          <Logotipo anima natal={epocaNatal()} />
           <span className="sr-only"> (página inicial)</span>
         </Link>
         <nav aria-label="Principal" className="nav-principal">
