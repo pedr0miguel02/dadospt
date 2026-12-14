@@ -16,7 +16,7 @@ import "./transportes.css";
 
 export const metadata: Metadata = {
   title: "Transportes públicos: o mapa das redes de Lisboa e do Porto e o caminho entre dois pontos",
-  description: "As redes de autocarros e de metro de Lisboa e do Porto num mapa, com todas as paragens e estações, e o caminho entre dois pontos: que linha apanhar, onde mudar e onde sair, com os tempos do horário oficial de cada operador.",
+  description: "As redes de autocarros e de metro de Lisboa e do Porto num mapa, com todas as linhas, paragens e estações, e o caminho entre dois pontos: que linha apanhar, onde mudar e onde sair.",
   alternates: { canonical: "/transportes" },
 };
 
@@ -31,7 +31,7 @@ export default function PaginaTransportes() {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: "Redes de transportes públicos de Lisboa e do Porto: linhas, traçados, paragens e percursos",
-    description: "As linhas, o traçado, as paragens e os percursos com os tempos do horário da Carris Metropolitana, do Metro de Lisboa, da STCP e do Metro do Porto, a partir do plano oficial de cada rede (GTFS).",
+    description: "As linhas, o traçado, as paragens e os percursos da Carris Metropolitana, do Metro de Lisboa, da STCP e do Metro do Porto, a partir do plano oficial de cada rede (GTFS).",
     url: `${URL_SITE}/transportes`,
     inLanguage: "pt-PT",
     isAccessibleForFree: true,
@@ -57,16 +57,15 @@ export default function PaginaTransportes() {
           <p className="parlamento-nota">
             Dos planos oficiais das redes, verificados pela última vez a {dataHora(verificado)}.
             <Info sobre="os dados">
-              Cada operador publica o plano da sua rede em GTFS, o formato dos horários de transportes: as paragens, as linhas,
-              o traçado e a hora de cada viagem. Aqui entram a Carris Metropolitana e o Metro de Lisboa, em Lisboa, e a STCP e o
-              Metro do Porto, no Porto; não entram a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os
-              barcos nem outras empresas. As viagens são as marcadas num dia útil de referência (a próxima quarta-feira do plano),
-              contadas nos dois sentidos; a extensão é a do percurso mais longo de cada linha, publicada no plano ou, sem ela,
-              medida no traçado. O caminho entre dois pontos usa os percursos desse dia e os minutos entre paragens de uma
-              viagem do horário (a que parte mais perto do meio-dia); não conta o tempo de espera e os troços a pé são uma
-              estimativa. O mapa de fundo é o da Carta Administrativa Oficial de Portugal, com os estuários das massas de água
-              de transição da Agência Portuguesa do Ambiente. Os nomes escritos todos em maiúsculas no plano da STCP aparecem em
-              maiúsculas e minúsculas; as linhas amarelas aparecem a ocre (e as rápidas da Carris Metropolitana, a laranja).
+              Cada operador publica o plano da sua rede em GTFS: as paragens, as linhas, o traçado e os percursos de cada linha.
+              Aqui entram a Carris Metropolitana e o Metro de Lisboa, em Lisboa, e a STCP e o Metro do Porto, no Porto; não entram
+              a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos nem outras empresas. A extensão é
+              a do percurso mais longo de cada linha, publicada no plano ou, sem ela, medida no traçado; uma paragem conta para uma
+              linha quando um dos percursos da linha lá para. O caminho entre dois pontos junta os percursos das linhas e as
+              paragens a pé de distância (no máximo um quilómetro em cada ponta e 350 metros nas mudanças) e põe primeiro os mais
+              rápidos e os das linhas com mais serviço, segundo o plano; as distâncias a pé são em linha reta. O mapa de fundo é o
+              da Carta Administrativa Oficial de Portugal, com os estuários das massas de água de transição da Agência Portuguesa
+              do Ambiente. Os nomes escritos todos em maiúsculas nos planos aparecem em maiúsculas e minúsculas.
             </Info>
           </p>
         </header>

@@ -135,8 +135,8 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
       for (const pass of [0, 1]) {
         for (const d of r.desenhos) {
           if (!visivel(d) || !d.caminho) continue;
-          g.strokeStyle = pass === 0 ? cores.terra : realce ? cores.paragem : d.cor;
-          g.lineWidth = (pass === 0 ? largura + 2.4 : largura) / v.s;
+          g.strokeStyle = pass === 0 ? (!realce && d.borda ? d.borda : cores.terra) : realce ? cores.paragem : d.cor;
+          g.lineWidth = (pass === 0 ? largura + (!realce && d.borda ? 1.8 : 2.4) : largura) / v.s;
           g.stroke(d.caminho);
         }
       }
@@ -254,7 +254,7 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
       const r = dados.redes[esc.rede], dz = r?.porId.get(esc.id);
       if (r && dz) {
         const larg = r.modo === "metro" ? Math.min(8, Math.max(3.5, 2 + 40 / mpp)) : Math.min(5.5, Math.max(2.4, 1.5 + 20 / mpp));
-        for (const a of dz.pontos) traco(a, dz.cor, larg, cores.fundo);
+        for (const a of dz.pontos) traco(a, dz.cor, larg, dz.borda ?? cores.fundo);
         const rr = Math.min(5, Math.max(2.6, 2 + 12 / mpp));
         for (const i of r.paragensDaLinha.get(esc.id) ?? []) circulo(r.X[i], r.Y[i], rr, cores.fundo, dz.cor, 1.6);
       }
@@ -275,7 +275,7 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
         }
         const r = dados.redes[t.rede], dz = r?.porId.get(t.linha), seq = gr.pSeq[t.percurso];
         const a = seq[t.embarque], b = seq[t.saida];
-        const cor = dz?.cor ?? cores.tinta;
+        const cor = dz?.cor ?? cores.tinta, casca = dz?.borda ?? cores.fundo;
         const parte = dz ? troco(dz.pontos, gr.X[a], gr.Y[a], gr.X[b], gr.Y[b]) : null;
         let linha = parte;
         if (!linha) {
@@ -283,7 +283,7 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
           linha = new Float32Array(k * 2);
           for (let j = 0; j < k; j++) { linha[2 * j] = gr.X[seq[t.embarque + j]]; linha[2 * j + 1] = gr.Y[seq[t.embarque + j]]; }
         }
-        traco(linha, cor, r?.modo === "metro" ? 6 : 5, cores.fundo);
+        traco(linha, cor, r?.modo === "metro" ? 6 : 5, casca);
         for (let j = t.embarque + 1; j < t.saida; j++) circulo(gr.X[seq[j]], gr.Y[seq[j]], 2.4, cores.fundo, cor, 1.4);
       }
       for (const t of op.trocos) {

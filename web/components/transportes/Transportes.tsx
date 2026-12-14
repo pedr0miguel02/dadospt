@@ -2,12 +2,13 @@
 
 /**
  * A página dos transportes: Lisboa ou Porto; os números das redes; o caminho entre dois pontos; o mapa; e as listas
- * (as linhas com mais viagens, as mais compridas, as paragens com mais linhas, os municípios e as linhas de metro).
+ * (as linhas de metro, as linhas com mais paragens, as mais compridas, as paragens com mais linhas e os municípios).
+ * Sem horários: só as linhas, as paragens e o caminho (que linha apanhar, onde mudar e onde sair).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { numero } from "@/lib/formato";
-import { corInsignia, type LinhaCarris, type Regiao, type ResumoRegiao } from "@/lib/transportesTipos";
+import { corInsignia, tintaInsignia, type LinhaCarris, type Regiao, type ResumoRegiao } from "@/lib/transportesTipos";
 
 import { carregarNomes, carregarPercursos, carregarRegiao, deGraus, lugares, nomeDoPonto, procurarLugares, type DadosRegiao, type Lugar } from "./dadosRegiao";
 import { MapaTransportes, type ControloMapa, type Escolha, type QualPonto } from "./MapaTransportes";
@@ -15,14 +16,7 @@ import { criarGrafo, planear, type Grafo, type Opcao, type Ponto } from "./plane
 
 type PontoComNome = Ponto & { nome: string };
 
-const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const diaCurto = (iso: string | null) => (iso ? `na ${DIAS[new Date(`${iso}T12:00:00Z`).getUTCDay()]}` : "num dia útil");
-const diaLongo = (iso: string | null) => {
-  if (!iso) return "num dia útil";
-  const d = new Date(`${iso}T12:00:00Z`);
-  return `${DIAS[d.getUTCDay()]}, ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
-};
 const dataCurta = (iso: string | null) => {
   if (!iso) return "";
   const d = new Date(`${iso}T12:00:00Z`);
@@ -30,7 +24,7 @@ const dataCurta = (iso: string | null) => {
 };
 
 function Insignia({ id, cor }: { id: string; cor: string }) {
-  return <b className="tr-insignia" style={{ background: corInsignia(cor) }}>{id}</b>;
+  return <b className="tr-insignia" style={{ background: corInsignia(cor), color: tintaInsignia(cor) }}>{id}</b>;
 }
 
 /** Um campo de partida ou de chegada, com sugestões (lugares, paragens, estações) e a escolha no mapa. */
@@ -285,7 +279,6 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
     const r = dados.redes[escolha.rede], l = r?.linhas.get(escolha.id);
     if (r && l) {
       const municipios = r.onde ? [...new Set((r.paragensDaLinha.get(l[0]) ?? []).map((i) => r.onde!(i)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-PT")) : [];
-      const info = resumo.redes.find((x) => x.chave === r.chave);
       cartao = (
         <div className="tr-cartao" role="dialog" aria-label={`Linha ${l[0]}`}>
           <button type="button" className="tr-cartao-fechar" onClick={() => setEscolha(null)} aria-label="Fechar">×</button>
@@ -293,7 +286,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
           <dl className="tr-cartao-numeros">
             <div><dt>Extensão</dt><dd>{numero(l[3], 1)}{" "}km</dd></div>
             <div><dt>{r.modo === "metro" ? "Estações" : "Paragens"}</dt><dd>{numero(l[5], 0)}</dd></div>
-            <div><dt>Viagens {diaCurto(info?.diaReferencia ?? null)}</dt><dd>{numero(l[4], 0)}</dd></div>
+            {municipios.length > 0 && <div><dt>Municípios</dt><dd>{numero(municipios.length, 0)}</dd></div>}
           </dl>
           {municipios.length > 0 && <p className="tr-cartao-meta">{municipios.join(", ")}</p>}
         </div>
@@ -345,7 +338,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         itens.push(
           <li key={k} className="tr-passo tr-passo-pe">
             <span className="tr-passo-icone" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8.5" cy="2.6" r="1.6" fill="currentColor" /><path d="M8 5.2 6.2 9l2.3 1.6L7.6 15M7.5 5.5l2.4 2.6 2.1.6M6.4 8.5 4.2 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-            <span className="tr-passo-texto">{texto}<small>{t.minutos ? `${numero(t.minutos, 0)} min, cerca de ${numero(Math.round(t.metros / 10) * 10, 0)} m` : "Ao lado"}</small></span>
+            <span className="tr-passo-texto">{texto}<small>{t.metros >= 40 ? `Cerca de ${numero(Math.round(t.metros / 10) * 10, 0)} m` : "Ao lado"}</small></span>
           </li>,
         );
         return;
@@ -353,7 +346,6 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
       const r = dados.redes[t.rede], l = linhaDe(t.rede, t.linha), seq = grafo.pSeq[t.percurso];
       const nome = (j: number) => nomeParagem(grafo.rede[seq[j]], grafo.local[seq[j]]);
       const sentido = nome(seq.length - 1);
-      const info = resumo.redes.find((x) => x.chave === r.chave);
       const anterior = o.trocos[k - 1];
       const mudaAqui = linhas.indexOf(t) > 0 && (anterior?.tipo !== "pe");
       itens.push(
@@ -362,10 +354,10 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
           <span className="tr-passo-texto">
             <span className="tr-passo-cabeca">
               <Insignia id={t.linha} cor={l?.[2] ?? "#6b7684"} />
-              <span>{mudaAqui ? "Mudar para " : ""}{r.modo === "metro" ? `${r.nome}, sentido ${sentido}` : `${r.nome}, sentido ${sentido}`}</span>
+              <span>{mudaAqui ? "Mudar para o " : ""}{`${r.nome}, sentido ${sentido}`}</span>
             </span>
             <span className="tr-passo-paragens"><b>{nome(t.embarque)}</b>{" → "}<b>{nome(t.saida)}</b></span>
-            <small>{t.paragens === 1 ? "1 paragem" : `${numero(t.paragens, 0)} ${r.modo === "metro" ? "estações" : "paragens"}`}, {numero(t.minutos, 0)} min · {numero(t.viagens, 0)} viagens {diaCurto(info?.diaReferencia ?? null)}</small>
+            <small>{t.paragens === 1 ? (r.modo === "metro" ? "1 estação" : "1 paragem") : `${numero(t.paragens, 0)} ${r.modo === "metro" ? "estações" : "paragens"}`}</small>
           </span>
         </li>,
       );
@@ -374,7 +366,6 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
   };
 
   const caducados = resumo.redes.filter((r) => r.caducado);
-  const dia = resumo.redes[0]?.diaReferencia ?? null;
   const mapaRotulo = `Mapa dos transportes de ${resumo.nome}: ${resumo.redes.map((r) => `${r.nome}, ${numero(r.linhas, 0)} linhas e ${numero(r.paragens, 0)} ${r.modo === "metro" ? "estações" : "paragens"}`).join("; ")}. Setas para mover, mais e menos para aproximar, zero para ver tudo, Escape para limpar.`;
 
   return (
@@ -466,18 +457,21 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                 <ol className="tr-opcoes-lista">
                   {opcoes.map((o, k) => {
                     const linhas = o.trocos.filter((t) => t.tipo === "linha");
+                    const paragens = o.trocos.reduce((s, t) => s + (t.tipo === "linha" ? t.paragens : 0), 0);
+                    const aPe = Math.round(o.trocos.reduce((s, t) => s + (t.tipo === "pe" ? t.metros : 0), 0) / 10) * 10;
+                    const resumoOpcao = linhas.length === 0 ? "A pé" : o.mudancas === 0 ? "Direto" : o.mudancas === 1 ? "1 mudança" : `${o.mudancas} mudanças`;
                     return (
                       <li key={o.chave}>
                         <button type="button" className="tr-opcao" aria-pressed={k === opcao} onClick={() => { setOpcao(k); if (grafo) enquadrarOpcao(o, grafo); }}>
-                          <span className="tr-opcao-min"><b>{numero(o.minutos, 0)}</b> min</span>
+                          <span className="tr-opcao-min"><b>{resumoOpcao}</b></span>
                           <span className="tr-opcao-linhas">
                             {linhas.length === 0
                               ? <span className="tr-opcao-pe">Só a pé</span>
                               : linhas.map((t, j) => (t.tipo === "linha" ? <Insignia key={j} id={t.linha} cor={linhaDe(t.rede, t.linha)?.[2] ?? "#6b7684"} /> : null))}
                           </span>
                           <span className="tr-opcao-meta">
-                            {linhas.length === 0 ? "" : o.mudancas === 0 ? "Sem mudanças" : o.mudancas === 1 ? "1 mudança" : `${o.mudancas} mudanças`}
-                            {linhas.length > 0 && o.aPe > 0 ? ` · ${numero(o.aPe, 0)} min a pé` : ""}
+                            {linhas.length > 0 ? `${numero(paragens, 0)} ${linhas.every((t) => t.tipo === "linha" && dados?.redes[t.rede]?.modo === "metro") ? (paragens === 1 ? "estação" : "estações") : paragens === 1 ? "paragem" : "paragens"}` : ""}
+                            {aPe >= 40 ? `${linhas.length > 0 ? " · " : ""}${numero(aPe, 0)} m a pé` : ""}
                           </span>
                         </button>
                       </li>
@@ -486,12 +480,8 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                 </ol>
                 {opcoes[opcao] && passos(opcoes[opcao])}
                 <p className="tr-nota">
-                  {new Set(resumo.redes.map((r) => r.diaReferencia)).size === 1
-                    ? `Os minutos em viagem são os do horário publicado para ${diaLongo(dia)}`
-                    : `Os minutos em viagem são os do horário publicado (${resumo.redes.map((r) => `${r.nome}: ${diaLongo(r.diaReferencia)}`).join("; ")})`}
-                  , sem contar o tempo de espera; os troços a pé são uma estimativa (a distância em linha reta, mais um quarto para
-                  as ruas, a 4,7 km/h).
-                  {caducados.map((r) => ` O plano mais recente da ${r.nome} acabou a ${dataCurta(r.validoAte)}: os tempos são os do último dia útil desse plano.`).join("")}
+                  As distâncias a pé são em linha reta.
+                  {caducados.map((r) => ` As linhas e as paragens da ${r.nome} são as do último plano que publicou (até ${dataCurta(r.validoAte)}).`).join("")}
                   {regiao === "lisboa"
                     ? " Só entram a Carris Metropolitana e o Metro de Lisboa: ficam de fora a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos e outras empresas."
                     : " Só entram a STCP e o Metro do Porto: ficam de fora os comboios e outras empresas de autocarros."}
@@ -510,14 +500,14 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         {resumo.metro.length > 0 && metro && (
           <section aria-labelledby="tr-metro-t">
             <h2 id="tr-metro-t" className="titulo-seccao">As linhas do {metro.nome}</h2>
-            <p className="tr-sub">Estações, extensão e viagens marcadas {diaCurto(metro.diaReferencia)}, nos dois sentidos.</p>
+            <p className="tr-sub">Os terminais, a extensão e as estações de cada linha.</p>
             <ol className="tr-linhas tr-metro">
               {resumo.metro.map((l) => (
                 <li key={l[0]}>
                   <button type="button" onClick={() => escolherLinha(1, l[0], true)} aria-pressed={escolha?.tipo === "linha" && escolha.rede === 1 && escolha.id === l[0]}>
                     <Insignia id={l[0]} cor={l[2]} />
-                    <span className="tr-linha-nome">{l[1].replace(/^Linha [^:]+: /, "")}<small>{numero(l[5], 0)} estações · {numero(l[3], 1)} km</small></span>
-                    <span className="tr-linha-n">{numero(l[4], 0)}</span>
+                    <span className="tr-linha-nome">{l[1].replace(/^Linha [^:]+: /, "")}<small>{numero(l[3], 1)} km</small></span>
+                    <span className="tr-linha-n">{numero(l[5], 0)}</span>
                   </button>
                 </li>
               ))}
@@ -526,16 +516,16 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         )}
 
         {autocarros && (
-          <section aria-labelledby="tr-viagens-t">
-            <h2 id="tr-viagens-t" className="titulo-seccao">As linhas com mais viagens</h2>
-            <p className="tr-sub">{autocarros.nome}: viagens marcadas {diaCurto(autocarros.diaReferencia)}{autocarros.caducado ? ` (${dataCurta(autocarros.diaReferencia)}, o último dia útil do plano publicado)` : ""}, nos dois sentidos.</p>
+          <section aria-labelledby="tr-mais-paragens-t">
+            <h2 id="tr-mais-paragens-t" className="titulo-seccao">As linhas com mais paragens</h2>
+            <p className="tr-sub">{autocarros.nome}: paragens de cada linha, nos dois sentidos.</p>
             <ol className="tr-linhas">
-              {resumo.maisViagens.map((l) => (
+              {resumo.maisParagens.map((l) => (
                 <li key={l[0]}>
                   <button type="button" onClick={() => escolherLinha(0, l[0], true)} aria-pressed={escolha?.tipo === "linha" && escolha.rede === 0 && escolha.id === l[0]}>
                     <Insignia id={l[0]} cor={l[2]} />
                     <span className="tr-linha-nome">{l[1]}</span>
-                    <span className="tr-linha-n">{numero(l[4], 0)}</span>
+                    <span className="tr-linha-n">{numero(l[5], 0)}</span>
                   </button>
                 </li>
               ))}

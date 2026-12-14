@@ -4,13 +4,15 @@
  * cosseno da latitude, para as distâncias saírem certas no ecrã).
  */
 import {
-  corSite, descodificar, semAcentos,
+  bordaLinha, corSite, descodificar, semAcentos,
   type LinhaCarris, type MapaBase, type MapaCarris, type Modo, type Percurso, type RedeGtfsMapa, type Regiao, type TracadosCarris,
 } from "@/lib/transportesTipos";
 
 export interface Desenho {
   id: string;
   cor: string;
+  /** Margem escura das linhas amarelas */
+  borda: string | null;
   pontos: Float32Array[];
   caminho: Path2D | null;
   x0: number; y0: number; x1: number; y1: number;
@@ -119,7 +121,7 @@ export async function carregarRegiao(regiao: Regiao): Promise<DadosRegiao> {
       }
       for (const i of p) { linhasDaParagem[i]?.push(id); x0 = Math.min(x0, X[i]); x1 = Math.max(x1, X[i]); y0 = Math.min(y0, Y[i]); y1 = Math.max(y1, Y[i]); }
       paragensDaLinha.set(id, p);
-      desenhos.push({ id, cor: corSite(l[2]), pontos, caminho: typeof Path2D !== "undefined" ? caminho(pontos, false) : null, x0, y0, x1, y1 });
+      desenhos.push({ id, cor: corSite(l[2]), borda: bordaLinha(corSite(l[2])), pontos, caminho: typeof Path2D !== "undefined" ? caminho(pontos, false) : null, x0, y0, x1, y1 });
     }
     // As linhas compridas por baixo, as curtas por cima
     desenhos.sort((a, b) => (porNumero.get(b.id)![3] - porNumero.get(a.id)![3]));

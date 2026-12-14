@@ -13,6 +13,19 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Transportes sem horários e linhas amarelas com texto a preto (14 dez., 2h)
+
+- **Pedido do autor: nada de horários** em /transportes, só linhas, paragens e o caminho entre dois pontos. Saíram os
+  minutos (por troço, a pé e no total), as viagens marcadas (cartão da linha, passos, lista do metro) e as notas sobre o
+  horário e o dia de referência. A lista «As linhas com mais viagens» passou a «As linhas com mais paragens»; o cartão
+  da linha mostra extensão, paragens e municípios; as opções do caminho mostram «Direto / 1 mudança», as linhas, as
+  paragens e os metros a pé (em linha reta). O planeador continua a usar o plano (minutos e viagens do dia de
+  referência) só para ordenar as opções, sem os mostrar.
+- **Amarelo permitido, com texto a preto** (regra do autor: «como nos avisos amarelos da meteorologia»): `corSite` deixou
+  de passar o amarelo a ocre e as rápidas da Carris Metropolitana a laranja; as insígnias amarelas (Linha Amarela do
+  Metro de Lisboa, D do Metro do Porto, rápidas da Carris Metropolitana, série 500 da STCP) ficam com a cor do operador
+  e o texto a #1b1b1b (`eAmarelo`, `tintaInsignia`); no mapa, as linhas amarelas têm uma margem escura (`bordaLinha`).
+
 ## Transportes públicos: metro de Lisboa e do Porto, STCP, mapa com terra e mar e caminho entre dois pontos (14 dez.)
 
 - **Redes novas** (`pipeline/pipeline/redes_transportes.py` → `data/transportes/<rede>.json` e
@@ -55,8 +68,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   aproximam; botões + − e ver tudo; **ecrã inteiro** (Fullscreen API onde há; no iPhone, o mapa ocupa a janela).
   Camadas: mar, terra, costa, limites tracejados, autocarros finos, metro grosso com margem, paragens, estações; nomes
   sem se sobreporem (municípios; estações abaixo de 32 m/píxel; freguesias abaixo de 40; paragens de autocarro abaixo
-  de 4,5, pedindo os nomes da Carris Metropolitana só então). Linhas amarelas a ocre (#B88300) e pretas a cinzento
-  (`corSite`): **a Linha Amarela do Metro de Lisboa e a D do Metro do Porto aparecem a ocre**.
+  de 4,5, pedindo os nomes da Carris Metropolitana só então). Linhas pretas a cinzento (`corSite`); as amarelas, ver a
+  entrada seguinte.
 - Fontes, privacidade (localização também em /transportes), acessibilidade e o resumo da página atualizados.
 
 ## Carris Metropolitana, declaração de acessibilidade e textos legais revistos (14 dez., madrugada)

@@ -87,7 +87,7 @@ export interface ResumoRegiao {
   regiao: Regiao;
   nome: string;
   redes: RedeInfo[];
-  maisViagens: (LinhaCarris & { rede?: string })[];
+  maisParagens: LinhaCarris[];
   maisCompridas: LinhaCarris[];
   paragensMaisLinhas: { nome: string; onde: string; linhas: number; i: number }[];
   porMunicipio: { codigo: string; nome: string; paragens: number; linhas: number; i: number }[];
@@ -109,30 +109,35 @@ export interface ResumoCarris {
   porMunicipio: { codigo: string; nome: string; paragens: number; linhas: number; i: number }[];
 }
 
-/**
- * A cor de uma linha no site: o site não usa amarelo fora dos avisos do IPMA, por isso as linhas amarelas passam a
- * ocre (as rápidas da Carris Metropolitana, a laranja, como antes); o preto passa a cinzento, para se ver no escuro.
- */
-export function corSite(cor: string): string {
-  const c = cor.toUpperCase();
-  if (c === "#FDB71A") return "#E07B39";
-  const h = c.replace("#", "");
-  if (!/^[0-9A-F]{6}$/.test(h)) return "#6B7684";
+/** Uma cor amarela (tom entre 40° e 66°, viva e clara). */
+export function eAmarelo(cor: string): boolean {
+  const h = cor.replace("#", "").toUpperCase();
+  if (!/^[0-9A-F]{6}$/.test(h)) return false;
   const [r, g, b] = [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16) / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
-  if (max < 0.14) return "#6B7684";
-  if (max !== min) {
-    const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    let hue = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    hue *= 60;
-    if (hue >= 40 && hue <= 66 && s > 0.5 && l > 0.4) return "#B88300";
-  }
+  if (max === min) return false;
+  const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const hue = (max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  return hue >= 40 && hue <= 66 && s > 0.5 && l > 0.4;
+}
+
+/** A cor de uma linha no site: a do operador; só o preto passa a cinzento, para se ver no modo escuro. */
+export function corSite(cor: string): string {
+  const c = cor.toUpperCase();
+  const h = c.replace("#", "");
+  if (!/^[0-9A-F]{6}$/.test(h)) return "#6B7684";
+  if (Math.max(...[0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16))) < 36) return "#6B7684";
   return c;
 }
 
-/** A cor de fundo das insígnias com o número da linha (texto branco): escurecida o necessário para o contraste de 4,5:1. */
+/**
+ * O fundo das insígnias com o número da linha. Nas amarelas, a cor da linha com o texto a preto (como nos avisos
+ * amarelos da meteorologia); nas outras, texto branco, com a cor escurecida o necessário para o contraste de 4,5:1.
+ */
 export function corInsignia(cor: string): string {
-  const c = corSite(cor).replace("#", "");
+  const base = corSite(cor);
+  if (eAmarelo(base)) return base;
+  const c = base.replace("#", "");
   let [r, g, b] = [0, 2, 4].map((k) => parseInt(c.slice(k, k + 2), 16));
   const lum = (x: number, y: number, z: number) => {
     const f = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
@@ -140,6 +145,18 @@ export function corInsignia(cor: string): string {
   };
   for (let i = 0; i < 20 && 1.05 / (lum(r, g, b) + 0.05) < 4.6; i++) { r *= 0.92; g *= 0.92; b *= 0.92; }
   return `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/** O texto das insígnias: preto no amarelo, branco nas outras. */
+export function tintaInsignia(cor: string): string {
+  return eAmarelo(corSite(cor)) ? "#1b1b1b" : "#fff";
+}
+
+/** A margem das linhas amarelas no mapa (escurecida, para se verem sobre a terra clara); nas outras, nenhuma. */
+export function bordaLinha(cor: string): string | null {
+  if (!eAmarelo(cor)) return null;
+  const h = cor.replace("#", "");
+  return `#${[0, 2, 4].map((k) => Math.round(parseInt(h.slice(k, k + 2), 16) * 0.6).toString(16).padStart(2, "0")).join("")}`;
 }
 
 /** Descodifica um traçado em pares [x, y] (1/passo de grau a partir do canto da caixa). */

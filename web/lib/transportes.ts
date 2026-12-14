@@ -165,7 +165,7 @@ export function resumoRegiao(regiao: Regiao): ResumoRegiao | null {
   }
   return {
     regiao, nome, redes, autocarros,
-    maisViagens: [...linhas].sort((a, b) => b[4] - a[4] || pt(a[0], b[0])).slice(0, 10),
+    maisParagens: [...linhas].sort((a, b) => b[5] - a[5] || pt(a[0], b[0])).slice(0, 10),
     maisCompridas: [...linhas].sort((a, b) => b[3] - a[3] || pt(a[0], b[0])).slice(0, 10),
     paragensMaisLinhas,
     porMunicipio,
