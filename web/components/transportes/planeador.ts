@@ -280,7 +280,8 @@ export function planear(g: Grafo, o: Ponto, d: Ponto): Opcao[] {
     const minutos = trocos.reduce((s, t) => s + t.minutos, 0);
     opcoes.push({ trocos, custo, minutos, aPe: trocos.reduce((s, t) => s + (t.tipo === "pe" ? t.minutos : 0), 0), mudancas: trocos.filter((t) => t.tipo === "linha").length - 1, chave });
   }
-  opcoes.sort((a, b) => a.custo - b.custo || a.minutos - b.minutos);
+  // Escolhidos pelo custo (as linhas com poucas viagens e as mudanças pesam), mostrados do mais rápido para o mais lento
+  opcoes.sort((a, b) => a.minutos - b.minutos || a.mudancas - b.mudancas || a.custo - b.custo);
   if (soAPe && soAPe.minutos <= opcoes[0].minutos + 5) opcoes.unshift(soAPe);
   else if (soAPe && soAPe.minutos <= SO_A_PE) opcoes.push(soAPe);
   return opcoes.slice(0, 4);

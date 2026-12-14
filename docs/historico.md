@@ -13,6 +13,14 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Tempo de viagem de volta no caminho entre dois pontos (14 dez., 3h)
+
+- O autor quer o tempo de viagem («antes dizia o tempo de viagem de um ponto ao outro»): o «sem horários» era não mostrar
+  horas de partida nem viagens por dia. Voltam os minutos: no total de cada opção (grande, com «Direto / 1 mudança», as
+  paragens e os metros a pé por baixo), em cada troço («5 estações, cerca de 10 min») e a pé («4 min, cerca de 290 m»).
+  Nota: aproximados, sem a espera; viagem segundo o plano (dia útil, a meio do dia); a pé em linha reta + 25% a 4,7 km/h.
+  Continuam fora as viagens por dia e as datas do dia de referência.
+
 ## Lugares conhecidos no mapa dos transportes e revisão das fontes (14 dez., 2h30)
 
 - **Pedido do autor**: poder escolher o destino por lugares conhecidos (ex.: Estádio José Alvalade) sem adivinhar onde

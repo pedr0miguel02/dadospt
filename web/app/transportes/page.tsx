@@ -63,7 +63,9 @@ export default function PaginaTransportes() {
               a do percurso mais longo de cada linha, publicada no plano ou, sem ela, medida no traçado; uma paragem conta para uma
               linha quando um dos percursos da linha lá para. O caminho entre dois pontos junta os percursos das linhas e as
               paragens a pé de distância (no máximo um quilómetro em cada ponta e 350 metros nas mudanças) e põe primeiro os mais
-              rápidos e os das linhas com mais serviço, segundo o plano; as distâncias a pé são em linha reta. O mapa de fundo é o
+              rápidos e os das linhas com mais serviço. Os tempos são aproximados e não contam a espera: os da viagem são os de
+              uma viagem de cada percurso no plano, num dia útil, a que parte mais perto do meio-dia; os a pé, a distância em
+              linha reta mais um quarto, a 4,7 km/h. O mapa de fundo é o
               da Carta Administrativa Oficial de Portugal, com os estuários das massas de água de transição da Agência Portuguesa
               do Ambiente; os lugares conhecidos (estádios, museus, hospitais, universidades, estações de comboio e outros) vêm
               do Wikidata, só os que têm página na Wikipédia. Os nomes escritos todos em maiúsculas nos planos aparecem em

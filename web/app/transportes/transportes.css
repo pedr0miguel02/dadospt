@@ -150,8 +150,8 @@ html.tr-sem-rolar, html.tr-sem-rolar body { overflow: hidden; }
 }
 .tr-opcao[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--tinta); }
 .tr-opcao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
-.tr-opcao-min { grid-area: min; }
-.tr-opcao-min b { color: var(--tinta); font-size: 1.05rem; font-weight: 800; }
+.tr-opcao-min { grid-area: min; color: var(--tinta-2); font-size: 0.85rem; }
+.tr-opcao-min b { color: var(--tinta); font-size: 1.6rem; font-weight: 850; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums; }
 .tr-opcao-linhas { grid-area: linhas; display: flex; flex-wrap: wrap; gap: 4px; }
 .tr-opcao-linhas .tr-insignia { min-width: 2.6em; height: 1.6em; font-size: 0.78rem; }
 .tr-opcao-pe { font-weight: 700; }

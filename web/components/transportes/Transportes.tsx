@@ -354,7 +354,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         itens.push(
           <li key={k} className="tr-passo tr-passo-pe">
             <span className="tr-passo-icone" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8.5" cy="2.6" r="1.6" fill="currentColor" /><path d="M8 5.2 6.2 9l2.3 1.6L7.6 15M7.5 5.5l2.4 2.6 2.1.6M6.4 8.5 4.2 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-            <span className="tr-passo-texto">{texto}<small>{t.metros >= 40 ? `Cerca de ${numero(Math.round(t.metros / 10) * 10, 0)} m` : "Ao lado"}</small></span>
+            <span className="tr-passo-texto">{texto}<small>{t.metros >= 40 ? `${numero(t.minutos, 0)} min, cerca de ${numero(Math.round(t.metros / 10) * 10, 0)} m` : "Ao lado"}</small></span>
           </li>,
         );
         return;
@@ -373,7 +373,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
               <span>{mudaAqui ? "Mudar para o " : ""}{`${r.nome}, sentido ${sentido}`}</span>
             </span>
             <span className="tr-passo-paragens"><b>{nome(t.embarque)}</b>{" → "}<b>{nome(t.saida)}</b></span>
-            <small>{t.paragens === 1 ? (r.modo === "metro" ? "1 estação" : "1 paragem") : `${numero(t.paragens, 0)} ${r.modo === "metro" ? "estações" : "paragens"}`}</small>
+            <small>{t.paragens === 1 ? (r.modo === "metro" ? "1 estação" : "1 paragem") : `${numero(t.paragens, 0)} ${r.modo === "metro" ? "estações" : "paragens"}`}, cerca de {numero(Math.max(1, t.minutos), 0)} min</small>
           </span>
         </li>,
       );
@@ -479,14 +479,14 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                     return (
                       <li key={o.chave}>
                         <button type="button" className="tr-opcao" aria-pressed={k === opcao} onClick={() => { setOpcao(k); if (grafo) enquadrarOpcao(o, grafo); }}>
-                          <span className="tr-opcao-min"><b>{resumoOpcao}</b></span>
+                          <span className="tr-opcao-min"><b>{numero(o.minutos, 0)}</b> min</span>
                           <span className="tr-opcao-linhas">
                             {linhas.length === 0
                               ? <span className="tr-opcao-pe">Só a pé</span>
                               : linhas.map((t, j) => (t.tipo === "linha" ? <Insignia key={j} id={t.linha} cor={linhaDe(t.rede, t.linha)?.[2] ?? "#6b7684"} /> : null))}
                           </span>
                           <span className="tr-opcao-meta">
-                            {linhas.length > 0 ? `${numero(paragens, 0)} ${linhas.every((t) => t.tipo === "linha" && dados?.redes[t.rede]?.modo === "metro") ? (paragens === 1 ? "estação" : "estações") : paragens === 1 ? "paragem" : "paragens"}` : ""}
+                            {linhas.length > 0 ? `${resumoOpcao} · ${numero(paragens, 0)} ${linhas.every((t) => t.tipo === "linha" && dados?.redes[t.rede]?.modo === "metro") ? (paragens === 1 ? "estação" : "estações") : paragens === 1 ? "paragem" : "paragens"}` : ""}
                             {aPe >= 40 ? `${linhas.length > 0 ? " · " : ""}${numero(aPe, 0)} m a pé` : ""}
                           </span>
                         </button>
@@ -496,9 +496,10 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                 </ol>
                 {opcoes[opcao] && passos(opcoes[opcao])}
                 <p className="tr-nota">
-                  É uma indicação a partir dos planos publicados pelos operadores: antes de viajar, confirme no operador. As
-                  distâncias a pé são em linha reta.
-                  {caducados.map((r) => ` As linhas e as paragens da ${r.nome} são as do último plano que publicou (até ${dataCurta(r.validoAte)}).`).join("")}
+                  Os tempos são aproximados e não contam a espera: os da viagem vêm dos planos publicados pelos operadores (num dia
+                  útil, a meio do dia) e os a pé da distância em linha reta, mais um quarto para as ruas, a 4,7 km/h. É uma
+                  indicação: antes de viajar, confirme no operador.
+                  {caducados.map((r) => ` As linhas, as paragens e os tempos da ${r.nome} são os do último plano que publicou (até ${dataCurta(r.validoAte)}).`).join("")}
                   {regiao === "lisboa"
                     ? " Só entram a Carris Metropolitana e o Metro de Lisboa: ficam de fora a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos e outras empresas."
                     : " Só entram a STCP e o Metro do Porto: ficam de fora os comboios e outras empresas de autocarros."}
