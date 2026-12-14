@@ -11,7 +11,7 @@ import { IconeTema } from "@/components/IconeTema";
 import { IconeTempo } from "@/components/meteorologia/IconeTempo";
 import { DIAS_SEMANA, MESES, diaDaSemana, diasEntre, feriadosNacionais, finsDeSemanaProlongados, fimDeSemana, hojeLisboa, proximasMudancas, somar } from "@/lib/calendario";
 import { numero, numeroComSinal, partesDoValor } from "@/lib/formato";
-import type { CidadeHoje, DiaHoje, NumeroDoDia, PacoteHoje, SismoHoje } from "@/lib/hoje";
+import type { BaseHoje, CidadeHoje, CombustivelHoje, DiaHoje, NumeroDoDia, PacoteHoje, PublicadaHoje, SismoHoje } from "@/lib/hoje";
 import { CLASSES_INCENDIO, CLASSES_TEMPERATURA, NIVEIS_AVISO, ceuDoTipo, classeUv } from "@/lib/meteoClasses";
 import type { FaseLua } from "@/lib/meteorologia";
 import { pontosAgrupados } from "@/lib/agendaPontos";
@@ -106,7 +106,7 @@ function Ceu({ dia, agora }: { dia: DiaHoje; agora: number | null }) {
   const luaY = luaAgora && agoraX !== null ? 100 - 44 * Math.sin((Math.PI * (agoraX - luaAgora[0])) / Math.max(0.001, luaAgora[1] - luaAgora[0])) : null;
 
   return (
-    <figure className="hj-ceu">
+    <figure className="hj-ceu" id="hj-ceu">
       <div className="hj-ceu-faixa" style={{ background: fundo }}>
         {ESTRELAS.filter(([x]) => x < ci - 0.015 || x > cf + 0.015).map(([x, y, o], k) => (
           <span key={k} className="hj-ceu-estrela" style={{ left: pct(x), top: pct(y), opacity: o }} />
@@ -147,6 +147,22 @@ const ANCORAS: [number, string][] = [[0, CLASSES_TEMPERATURA[0].cor], [7.5, CLAS
 function gradienteTemperatura(lo: number, hi: number): string {
   const paradas = ANCORAS.map(([t, c]) => `${c} ${(((t - lo) / (hi - lo)) * 100).toFixed(1)}%`);
   return `linear-gradient(90deg, ${paradas.join(", ")})`;
+}
+
+/** A temperatura medida agora: a estação mais fria e a mais quente nas pontas de uma régua com a cor da temperatura. */
+function Agora({ agora }: { agora: NonNullable<PacoteHoje["agora"]> }) {
+  const lo = Math.floor(agora.fria.valor) - 1, hi = Math.ceil(agora.quente.valor) + 1;
+  const t = (v: number) => `${numero(v, 1)}\u00a0°C`;
+  return (
+    <div className="hj-agora">
+      <p className="hj-agora-titulo">Medido às {Number(PARTES.format(new Date(agora.hora)).slice(0, 2))}h, em {agora.estacoes} estações do IPMA</p>
+      <div className="hj-agora-regua" style={{ backgroundImage: gradienteTemperatura(lo, hi) }} aria-hidden="true" />
+      <p className="hj-agora-pontas">
+        <span><small>A mais fria</small><strong>{t(agora.fria.valor)}</strong> {agora.fria.nome}</span>
+        <span><small>A mais quente</small><strong>{t(agora.quente.valor)}</strong> {agora.quente.nome}</span>
+      </p>
+    </div>
+  );
 }
 
 function TempoCapitais({ cidades }: { cidades: CidadeHoje[] }) {
@@ -318,7 +334,7 @@ function Calendario({ dia }: { dia: string }) {
 
 // ---------------------------------------------------------------------------------------------------
 
-function LinhaPequena({ serie }: { serie: number[] }) {
+function LinhaPequena({ serie, clara = false }: { serie: number[]; clara?: boolean }) {
   if (serie.length < 2) return null;
   const lo = Math.min(...serie), hi = Math.max(...serie);
   const w = 120, h = 34;
@@ -326,7 +342,7 @@ function LinhaPequena({ serie }: { serie: number[] }) {
   const y = (v: number) => (hi === lo ? h / 2 : h - 3 - ((v - lo) / (hi - lo)) * (h - 6));
   const d = serie.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
   return (
-    <svg className="hj-linha" viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true" preserveAspectRatio="none">
+    <svg className={clara ? "hj-linha hj-linha-clara" : "hj-linha"} viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true" preserveAspectRatio="none">
       <path d={d} />
       <path d={`M${x(serie.length - 1).toFixed(1)},${y(serie.at(-1)!).toFixed(1)}h0`} className="hj-linha-ponto" />
     </svg>
@@ -378,7 +394,149 @@ function ListaPublicacoes({ itens, vazio, detalhe }: { itens: DiaHoje["esperadas
   );
 }
 
-// ---------------------------------------------------------------------------------------------------
+
+/** A diferença face ao valor anterior, como nos números do dia. */
+function diferenca(valor: number, anterior: number | null, unidade: string, casas: number): { texto: string; sentido: "sobe" | "desce" | "igual" } | null {
+  if (anterior === null) return null;
+  const dif = valor - anterior;
+  const p = partesDoValor(valor, unidade, casas);
+  const sufixo = unidade.startsWith("%") ? " p.p." : p.sufixo.startsWith("€") ? " €" : "";
+  if (dif === 0 || Math.round(Math.abs(dif) * 10 ** casas) === 0) return { texto: dif === 0 ? "igual" : "quase igual", sentido: "igual" };
+  return { texto: `${numeroComSinal(dif, casas)}${sufixo}`, sentido: dif > 0 ? "sobe" : "desce" };
+}
+
+/** Um indicador com valores novos hoje: o nome, o período, a linha, o valor e a diferença. */
+function Publicada({ p }: { p: PublicadaHoje }) {
+  const v = partesDoValor(p.valor, p.unidade, p.casas);
+  const dif = diferenca(p.valor, p.anterior, p.unidade, p.casas);
+  return (
+    <li>
+      <Link href={`/indicadores/${p.slug}`} className="hj-pub" data-tipo={p.tipo}>
+        <IconeTema tema={p.tema} tamanho={20} />
+        <span className="hj-pub-nome">
+          {p.nome}
+          <small>{p.tipo === "revisto" ? `Valores revistos (último: ${p.periodo})` : maiuscula(p.periodo)}. {p.fonte}</small>
+        </span>
+        <LinhaPequena serie={p.serie} clara />
+        <span className="hj-pub-valor"><strong>{v.numero}</strong>{v.sufixo && <span>{v.sufixo}</span>}</span>
+        <span className="hj-pub-dif" data-sentido={dif?.sentido}>{dif?.texto ?? ""}</span>
+      </Link>
+    </li>
+  );
+}
+
+const DA_FONTE: Record<string, string> = { INE: "do INE", Eurostat: "do Eurostat", "Banco de Portugal": "do Banco de Portugal" };
+const QUANDO_LIDO = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+/** Os indicadores sem página própria atualizados hoje nas bases de dados das fontes, uma lista que se abre por fonte. */
+function Bases({ bases, catalogoIne }: { bases: BaseHoje[]; catalogoIne: string | null }) {
+  const lido = catalogoIne ? QUANDO_LIDO.format(new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(catalogoIne) ? catalogoIne : `${catalogoIne}Z`)) : null;
+  return (
+    <div className="hj-bases">
+      <h3 className="hj-subtitulo">Nas bases de dados das fontes</h3>
+      {bases.length === 0 && <p className="hj-vazio">Nenhum indicador das bases de dados do INE, do Eurostat e do Banco de Portugal tem a data de hoje.</p>}
+      {bases.map((b) => (
+        <details key={b.fonte} className="hj-base">
+          <summary>
+            <strong>{numero(b.n, 0)}</strong> {b.n === 1 ? "indicador atualizado" : "indicadores atualizados"} na base de dados {DA_FONTE[b.fonte] ?? b.fonte}
+          </summary>
+          <ul>
+            {b.itens.slice(0, 60).map((i) => (
+              <li key={i.href}><IconeTema tema={i.tema} tamanho={16} /><Link href={i.href}>{i.nome}</Link></li>
+            ))}
+          </ul>
+          {b.itens.length > 60 && <p className="hj-nota">E mais {b.itens.length - 60}, que se encontram na procura e em <Link href="/indicadores">Todos os indicadores</Link>.</p>}
+        </details>
+      ))}
+      {lido && <p className="hj-nota">As datas da base de dados do INE são as do catálogo lido a {lido}; o que o INE publicar depois entra na leitura seguinte.</p>}
+    </div>
+  );
+}
+
+/** Quantos postos em cada cêntimo: uma barra por cêntimo, a dos mais baratos destacada. */
+function Histograma({ t }: { t: CombustivelHoje }) {
+  const max = Math.max(...t.contagens);
+  const w = 100 / t.contagens.length;
+  return (
+    <svg className="hj-histo" viewBox="0 0 100 45" preserveAspectRatio="none" role="img" aria-label={`${t.nome}: ${t.postos} postos, de ${numero(t.min, 3)} a ${numero(t.max, 3)} euros por litro`}>
+      {t.contagens.map((n, k) => n > 0 && (
+        <rect key={k} x={k * w + w * 0.12} width={w * 0.76} y={40 - Math.max(1.2, (n / max) * 40)} height={Math.max(1.2, (n / max) * 40)} data-barato={k === 0 ? "" : undefined} />
+      ))}
+      <rect x={0} width={Math.max(w, 1.6)} y={42.5} height={2.5} className="hj-histo-marca" />
+    </svg>
+  );
+}
+
+function Combustiveis({ c }: { c: NonNullable<PacoteHoje["combustiveis"]> }) {
+  const euros = (v: number) => `${numero(v, 3)}\u00a0€`;
+  return (
+    <>
+      {c.tipos.map((t) => (
+        <div key={t.id} className="hj-comb">
+          <p className="hj-comb-cabeca"><strong>{t.nome}</strong> de {euros(t.min)} a {euros(t.max)} por litro, em {numero(t.postos, 0)} postos</p>
+          <Histograma t={t} />
+          <ol className="hj-comb-baratos">
+            {t.baratos.map((b) => (
+              <li key={`${b.nome}-${b.concelho}`}><strong>{euros(b.preco)}</strong><span>{b.nome}<small>{b.concelho}</small></span></li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Albufeiras({ a }: { a: NonNullable<PacoteHoje["albufeiras"]> }) {
+  const [, m, d] = a.data.split("-").map(Number);
+  return (
+    <>
+      <div className="hj-tanque" style={{ "--p": `${a.percentagem}%`, "--a": a.haUmAno === null ? undefined : `${a.haUmAno}%` } as React.CSSProperties} role="img" aria-label={`${numero(a.percentagem, 0)} % da capacidade${a.haUmAno !== null ? `; há um ano, ${numero(a.haUmAno, 0)} %` : ""}`}>
+        <span className="hj-tanque-agua" />
+        {a.haUmAno !== null && <span className="hj-tanque-antes"><span>Há um ano, {numero(a.haUmAno, 0)}&nbsp;%</span></span>}
+        <span className="hj-tanque-valor" data-baixo={a.percentagem < 30 ? "" : undefined}>{numero(a.percentagem, 0)}<small>&nbsp;%</small></span>
+      </div>
+      <p>Da capacidade das albufeiras do continente, no boletim de {d} de {MESES[m - 1]}{a.variacao !== null ? `: ${a.variacao >= 0 ? "subiu" : "desceu"} ${numero(Math.abs(a.variacao), 2)}\u00a0% face ao boletim anterior` : ""}.</p>
+      <p className="hj-suave">{a.acimaDaMedia} das {a.bacias} bacias com dados estão acima da média de {MESES[m - 1]} desde 1990/91.</p>
+    </>
+  );
+}
+
+function Ar({ ar }: { ar: NonNullable<PacoteHoje["ar"]> }) {
+  return (
+    <>
+      <p className="hj-grande"><strong>{ar.estacoes}</strong> estações com medições nas últimas 24 horas</p>
+      <ul className="hj-ar">
+        {ar.acima.map((x) => (
+          <li key={x.poluente} data-acima={x.n > 0 ? "" : undefined}>
+            <span className="hj-calmo-marca" aria-hidden="true" />
+            <span>
+              {x.n === 0 ? `Nenhuma ultrapassou o ${x.limite} do ${x.poluente}.` : `${x.n} ${x.n === 1 ? "estação ultrapassou" : "estações ultrapassaram"} o ${x.limite} do ${x.poluente}.`}
+              {x.max && (
+                <span className="hj-ar-max">
+                  <span className="hj-ar-pista" aria-hidden="true"><i style={{ width: `${Math.min(100, (x.max.valor / x.limiteValor) * 100).toFixed(1)}%` }} /></span>
+                  <small>Valor horário mais alto: {numero(x.max.valor, 0)}&nbsp;µg/m³, em {x.max.estacao}. O limiar é {x.limiteValor}&nbsp;µg/m³.</small>
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/** O dia num relance: os factos principais, cada um com ligação para a sua secção. */
+function Relance({ itens }: { itens: { href: string; icone: string; texto: React.ReactNode }[] }) {
+  return (
+    <nav className="hj-relance" aria-label="O dia num relance">
+      <ul>
+        {itens.map((i) => (
+          <li key={i.href + i.icone}><a href={i.href}><IconeTema tema={i.icone} tamanho={18} /><span>{i.texto}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 // ---------------------------------------------------------------------------------------------------
 // A linha do dia: o que acontece hoje, à hora a que acontece, por baixo do céu (no telemóvel, uma lista)
@@ -497,6 +655,24 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
   }, [dia, diaId, pacote.fases, pacote.agendaAR]); // eslint-disable-line react-hooks/exhaustive-deps
   const sismosHoje = pacote.sismos.filter((s) => doDia(s.hora));
 
+  const relance: { href: string; icone: string; texto: React.ReactNode }[] = [];
+  if (dia.feriados.length) relance.push({ href: "#hj-feriado", icone: "calendario", texto: dia.feriados[0].nome });
+  if (dia.sol) relance.push({ href: "#hj-ceu", icone: "sol", texto: <>Sol durante <strong>{duracao((Date.parse(dia.sol.poe) - Date.parse(dia.sol.nasce)) / 60000)}</strong></> });
+  if (dia.tempo.length) {
+    const quente = dia.tempo.reduce((a, b) => (b.max > a.max ? b : a));
+    relance.push({ href: "#hj-tempo", icone: "meteorologia", texto: <>Máxima de <strong>{Math.round(quente.max)}&nbsp;°C</strong> em {quente.nome}</> });
+  }
+  {
+    const n = dia.avisos.length;
+    const pior = dia.avisos[0]?.nivel;
+    relance.push({ href: "#hj-avisos", icone: "aviso", texto: n ? <><strong>{n}</strong> {n === 1 ? `aviso ${pior}` : dia.avisos.every((a) => a.nivel === pior) ? `avisos ${pior}s` : `avisos, até ${pior}`}</> : "Sem avisos do IPMA" });
+  }
+  relance.push({ href: "#hj-publicacoes", icone: "calendario", texto: dia.publicadas.length ? <><strong>{dia.publicadas.length}</strong> {dia.publicadas.length === 1 ? "indicador com valores novos" : "indicadores com valores novos"}</> : "Sem valores novos, por agora" });
+  const gasoleo = pacote.combustiveis?.tipos.find((t) => t.id === "gasoleo");
+  if (gasoleo) relance.push({ href: "#hj-combustiveis", icone: "custo-carro", texto: <>Gasóleo desde <strong>{numero(gasoleo.min, 3)}&nbsp;€</strong></> });
+  if (pacote.albufeiras) relance.push({ href: "#hj-agua", icone: "albufeira", texto: <>Albufeiras a <strong>{numero(pacote.albufeiras.percentagem, 0)}&nbsp;%</strong></> });
+  if (dia.lua) relance.push({ href: "#hj-lua", icone: "lua", texto: NOME_FASE[dia.lua.fase] });
+
   return (
     <>
       <header className="hj-cabeca">
@@ -505,17 +681,19 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           <span className="hj-h1-data">{dataExtensa(diaId, true)}</span>
         </h1>
         <p className="tema-resumo">
-          O dia em Portugal nos dados oficiais: o Sol e a Lua, o tempo e os avisos, os feriados, os números que mudam todos os dias e o que as fontes publicam.
+          O dia em Portugal nos dados oficiais: o Sol e a Lua, o tempo e os avisos, o que as fontes publicaram, os preços nos postos, as albufeiras, a qualidade do ar e os números que mudam todos os dias.
         </p>
         {desatualizado && <p className="hj-aviso-dados">Os dados desta página são de {dataExtensa(diaId)}: a página volta a ser atualizada na próxima recolha.</p>}
       </header>
+
+      <Relance itens={relance} />
 
       <Ceu dia={dia} agora={desatualizado ? null : agora} />
       <LinhaDoDia eventos={eventos} sismos={sismosHoje} agoraX={agoraX} />
 
       {(dia.feriados.length > 0 || dia.municipais.length > 0) && (
-        <section className="hj-feriado" aria-labelledby="hj-feriado">
-          <h2 id="hj-feriado" className="hj-sr">Feriados de hoje</h2>
+        <section className="hj-feriado" id="hj-feriado" aria-labelledby="hj-feriado-t">
+          <h2 id="hj-feriado-t" className="hj-sr">Feriados de hoje</h2>
           {dia.feriados.map((f) => (
             <p key={f.nome} className="hj-feriado-principal"><span className="hj-feriado-ambito">{f.ambito}</span> {f.nome}</p>
           ))}
@@ -537,7 +715,8 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         <div className="hj-tempo-principal">
           <h2 id="hj-tempo" className="hj-titulo">O tempo nas capitais de distrito</h2>
           <TempoCapitais cidades={dia.tempo} />
-          <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link></p>
+          {pacote.agora && !desatualizado && <Agora agora={pacote.agora} />}
+          <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link> <Link href="/meteorologia#mt-agora">O tempo nas estações, hora a hora</Link></p>
         </div>
         <div className="hj-tempo-lado">
           <section aria-labelledby="hj-avisos">
@@ -577,21 +756,17 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         </div>
       </section>
 
-      <section className="hj-quadro" aria-labelledby="hj-numeros">
-        <div className="hj-quadro-cabeca">
-          <h2 id="hj-numeros" className="hj-quadro-titulo">Os números do dia</h2>
-          <p>Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente e a variação face ao anterior.</p>
+      <section className="hj-publicacoes-bloco" id="hj-publicacoes" aria-labelledby="hj-publicacoes-t">
+        <div className="hj-publicacoes-principal">
+          <h2 id="hj-publicacoes-t" className="hj-titulo">O que as fontes publicaram hoje <span className="hj-contagem">{dia.publicadas.length}</span></h2>
+          {dia.publicadas.length ? (
+            <ul className="hj-pubs">{dia.publicadas.map((p) => <Publicada key={p.slug} p={p} />)}</ul>
+          ) : (
+            <p className="hj-vazio">Ainda não entrou nenhum valor novo hoje. O site lê as fontes quatro vezes por dia; o INE e o Eurostat publicam sobretudo às 11h.</p>
+          )}
+          <Bases bases={dia.bases} catalogoIne={pacote.catalogoIne} />
         </div>
-        <ul className="hj-numeros">
-          {pacote.numeros.map((n) => <Numero key={n.slug} n={n} />)}
-        </ul>
-      </section>
-
-      <div className="hj-jornal">
-        <section className="hj-coluna" aria-labelledby="hj-publicacoes">
-          <h2 id="hj-publicacoes" className="hj-titulo-coluna">Publicações</h2>
-          <h3 className="hj-subtitulo">Publicado hoje <span className="hj-contagem">{dia.publicadas.length}</span></h3>
-          <ListaPublicacoes itens={dia.publicadas} vazio="Ainda não entrou nenhum valor novo hoje." detalhe="valor" />
+        <aside className="hj-publicacoes-lado" aria-label="Publicações esperadas">
           <h3 className="hj-subtitulo">Esperado hoje <span className="hj-contagem">{dia.esperadas.length}</span></h3>
           <ListaPublicacoes itens={dia.esperadas} vazio="Nenhuma publicação com data prevista para hoje." detalhe="periodo" />
           {dia.proximas && (
@@ -605,8 +780,47 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
             </>
           )}
           <p className="hj-mais"><Link href="/calendario/publicacoes">Calendário de publicações</Link> <Link href="/semana">Esta semana em números</Link></p>
-        </section>
+        </aside>
+      </section>
 
+      <section className="hj-quadro" aria-labelledby="hj-numeros">
+        <div className="hj-quadro-cabeca">
+          <h2 id="hj-numeros" className="hj-quadro-titulo">Os números do dia</h2>
+          <p>Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente e a variação face ao anterior.</p>
+        </div>
+        <ul className="hj-numeros">
+          {pacote.numeros.map((n) => <Numero key={n.slug} n={n} />)}
+        </ul>
+      </section>
+
+      {(pacote.combustiveis || pacote.albufeiras || pacote.ar) && (
+        <div className="hj-recursos">
+          {pacote.combustiveis && (
+            <section id="hj-combustiveis" aria-labelledby="hj-combustiveis-t">
+              <h2 id="hj-combustiveis-t" className="hj-titulo-coluna">Combustíveis nos postos</h2>
+              <Combustiveis c={pacote.combustiveis} />
+              <p className="hj-nota">Os preços que cada posto comunicou à DGEG nos últimos 30 dias. As barras contam os postos em cada cêntimo; a primeira é a dos mais baratos.</p>
+              <p className="hj-mais"><Link href="/combustiveis">Os postos perto de si</Link></p>
+            </section>
+          )}
+          {pacote.albufeiras && (
+            <section id="hj-agua" aria-labelledby="hj-agua-t">
+              <h2 id="hj-agua-t" className="hj-titulo-coluna">Água nas albufeiras</h2>
+              <Albufeiras a={pacote.albufeiras} />
+              <p className="hj-mais"><Link href="/albufeiras">Bacia a bacia</Link></p>
+            </section>
+          )}
+          {pacote.ar && (
+            <section id="hj-ar" aria-labelledby="hj-ar-t">
+              <h2 id="hj-ar-t" className="hj-titulo-coluna">Qualidade do ar</h2>
+              <Ar ar={pacote.ar} />
+              <p className="hj-mais"><Link href="/qualidade-do-ar">Estação a estação, hora a hora</Link></p>
+            </section>
+          )}
+        </div>
+      )}
+
+      <div className="hj-jornal">
         <div className="hj-coluna">
           {(pacote.parlamento || pacote.agendaAR) && (
             <section aria-labelledby="hj-parlamento">
@@ -675,8 +889,8 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
         <div className="hj-coluna">
           {dia.lua && (
-            <section className="hj-lua" aria-labelledby="hj-lua">
-              <h2 id="hj-lua" className="hj-titulo-coluna">A Lua</h2>
+            <section className="hj-lua" id="hj-lua" aria-labelledby="hj-lua-t">
+              <h2 id="hj-lua-t" className="hj-titulo-coluna">A Lua</h2>
               <div className="hj-lua-corpo">
                 <DiscoLua iluminada={dia.lua.iluminada} crescer={A_CRESCER.has(dia.lua.fase)} />
                 <div>
@@ -694,7 +908,9 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
             <Sismos sismos={pacote.sismos} agora={agora} />
             <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
           </section>
+        </div>
 
+        <div className="hj-coluna">
           <section aria-labelledby="hj-calendario">
             <h2 id="hj-calendario" className="hj-titulo-coluna">Calendário</h2>
             {dia.feriados.length === 0 && dia.municipais.length === 0 && <p>Hoje não é feriado nacional nem municipal em nenhum concelho.</p>}
@@ -707,6 +923,20 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
             <Calendario dia={diaId} />
             <p className="hj-mais"><Link href="/calendario">Feriados e dias úteis</Link></p>
           </section>
+
+          {diaId === pacote.base && pacote.nesteDia.length > 0 && (
+            <section aria-labelledby="hj-neste-dia">
+              <h2 id="hj-neste-dia" className="hj-titulo-coluna">Neste dia</h2>
+              <ol className="hj-neste">
+                {pacote.nesteDia.map((e) => (
+                  <li key={e.data + e.texto}><span className="hj-neste-ano">{e.data.slice(0, 4)}</span><span>{e.texto}</span></li>
+                ))}
+              </ol>
+              <p className="hj-mais"><Link href="/eleicoes/democracia">Desde o 25 de Abril, dia a dia</Link></p>
+            </section>
+          )}
+
+
         </div>
       </div>
     </>

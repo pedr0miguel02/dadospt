@@ -9,7 +9,7 @@ import "./hoje.css";
 
 export const metadata: Metadata = {
   title: "Hoje em Portugal",
-  description: "O dia de hoje em Portugal nos dados oficiais: nascer e pôr do Sol, a Lua, a previsão do tempo nas capitais de distrito, os avisos do IPMA, os feriados, os números que mudam todos os dias e as publicações das fontes.",
+  description: "O dia de hoje em Portugal nos dados oficiais: o Sol e a Lua, o tempo previsto e medido, os avisos do IPMA, os feriados, o que as fontes publicaram, os preços nos postos, as albufeiras, a qualidade do ar e os números que mudam todos os dias.",
   alternates: { canonical: "/hoje" },
 };
 
@@ -24,10 +24,11 @@ export default async function PaginaHoje() {
         <Hoje pacote={pacote} />
         <footer className="hj-fontes">
           <p>
-            Fontes: IPMA (previsão, avisos, perigo de incêndio rural, índice ultravioleta e sismos), Observatório Naval dos Estados Unidos
-            (Sol e Lua em Lisboa), Código do Trabalho e deliberações municipais (feriados), Assembleia da República (agenda e votações),
-            Diário da República (atos da 1.ª série), INE com dados da Agência Portuguesa do Ambiente (águas balneares, no verão) e a fonte
-            de cada indicador. As horas são as de Portugal continental.
+            Fontes: IPMA (previsão, observações das estações, avisos, perigo de incêndio rural, índice ultravioleta e sismos), Observatório
+            Naval dos Estados Unidos (Sol e Lua em Lisboa), Código do Trabalho e deliberações municipais (feriados), Assembleia da República
+            (agenda e votações), Diário da República (atos da 1.ª série), Direção-Geral de Energia e Geologia (preços nos postos), Agência
+            Portuguesa do Ambiente (albufeiras, qualidade do ar e, no verão, águas balneares, com o INE), as bases de dados do INE, do
+            Eurostat e do Banco de Portugal e a fonte de cada indicador. As horas são as de Portugal continental.
           </p>
         </footer>
       </div>

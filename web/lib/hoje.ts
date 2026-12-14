@@ -4,25 +4,38 @@
  * Tudo vem de ficheiros que o site já guarda: a previsão, os avisos, o perigo de incêndio, o índice
  * ultravioleta e os sismos (IPMA), o Sol e a Lua em Lisboa (USNO), os feriados (a lei e as deliberações
  * municipais), os indicadores diários e as datas de publicação (cada fonte) e as votações (Assembleia da
- * República). Não se calcula nenhum indicador: só se escolhe o dia, se contam ocorrências e se ordena.
+ * República), os preços nos postos (DGEG), as albufeiras e a qualidade do ar (APA) e o tempo medido nas
+ * estações (IPMA). Não se calcula nenhum indicador: só se escolhe o dia, se contam ocorrências e se ordena.
  *
  * O site compila-se várias vezes por dia, mas a última compilação da noite fica no ar depois da meia-noite.
  * Por isso o pacote leva o dia da compilação e o seguinte, e a página escolhe no navegador o dia de Lisboa.
  */
 import "server-only";
 
-import { FERIADOS_MUNICIPAIS } from "./calendarioDados";
-import { carnaval, dataDaRegra, feriadosNacionais, feriadosRegionais, hojeLisboa, somar } from "./calendario";
-import { lerSerie, paginas } from "./dados";
-import { casasPadrao } from "./formato";
-import { dadosLua, dadosMeteorologia, dadosTempo, type FaseLua } from "./meteorologia";
-import { compararNomes } from "./ordem";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 import { dadosAgendaAR } from "./agendaAR";
 import { classesOrdenadas, dadosAguas } from "./aguasBalneares";
+import { boletimHaUmAno, dadosAlbufeiras } from "./albufeiras";
+import { carnaval, dataDaRegra, feriadosNacionais, feriadosRegionais, hojeLisboa, somar } from "./calendario";
+import { FERIADOS_MUNICIPAIS } from "./calendarioDados";
+import { itensBPortugal } from "./catalogoBPortugal";
+import { itensEurostat } from "./catalogoEurostat";
+import { catalogoINE, gruposForaDoSite, temaDoGrupo } from "./catalogoIne";
+import { dadosCombustiveis } from "./combustiveis";
+import { lerSerie, paginas, pastaDados } from "./dados";
+import { dadosDemocracia } from "./democracia";
 import { dadosDR, grupoDe } from "./diarioRepublica";
+import { casasPadrao } from "./formato";
+import type { GrupoINE } from "./ine";
+import { dadosLua, dadosMeteorologia, dadosObservacoes, dadosTempo, type FaseLua } from "./meteorologia";
+import { compararNomes } from "./ordem";
 import { dadosParlamento } from "./parlamento";
-import { concelhos } from "./territorio";
 import { anterior, periodoLongo } from "./periodos";
+import { dadosAr } from "./qualidadeAr";
+import { POLUENTES } from "./qualidadeArTipos";
+import { concelhos } from "./territorio";
 import type { Frequencia } from "./tipos";
 
 export interface SolDoDia { crepusculoInicio: string; nasce: string; poe: string; crepusculoFim: string }
@@ -32,6 +45,20 @@ export interface MunicipalHoje { codigo: string; slug: string | null; concelho: 
 export interface CidadeHoje { nome: string; min: number; max: number; prob: number | null; tipo: number; descricao: string }
 export interface AvisoHoje { nivel: "amarelo" | "laranja" | "vermelho"; tipo: string; areas: string[] }
 export interface PublicacaoHoje { slug: string; nome: string; tema: string; fonte: string; periodo: string }
+/** Um indicador com valores novos (ou revistos) no dia, com o último valor e a linha dos anteriores. */
+export interface PublicadaHoje extends PublicacaoHoje {
+  /** "novo": um período novo; "revisto": a fonte mudou valores já publicados. */
+  tipo: "novo" | "revisto";
+  valor: number;
+  unidade: string;
+  casas: number;
+  freq: Frequencia;
+  /** O valor do período anterior (para a variação). */
+  anterior: number | null;
+  serie: number[];
+}
+/** Os indicadores sem página própria (cópias da base de dados de cada fonte) atualizados no dia. */
+export interface BaseHoje { fonte: string; n: number; itens: { href: string; nome: string; tema: string }[] }
 
 export interface DiaHoje {
   data: string;
@@ -46,7 +73,9 @@ export interface DiaHoje {
   /** Concelhos em cada classe de perigo de incêndio rural (1 a 5). */
   incendio: number[] | null;
   esperadas: PublicacaoHoje[];
-  publicadas: PublicacaoHoje[];
+  publicadas: PublicadaHoje[];
+  /** Nas bases de dados das fontes (INE, Eurostat, Banco de Portugal): o que foi atualizado no dia. */
+  bases: BaseHoje[];
   /** O próximo dia, depois deste, com publicações esperadas. */
   proximas: { data: string; itens: PublicacaoHoje[] } | null;
 }
@@ -80,7 +109,30 @@ export interface PacoteHoje {
   diario: { data: string; total: number; grupos: { id: string; nome: string; n: number }[]; destaques: { tipo: string; numero: string; sumario: string; url: string }[] } | null;
   /** As águas balneares pela classe de qualidade da última época (para o cartão do verão). */
   aguas: { ano: string; total: number; excelentes: number; classes: { nome: string; tipo: string; n: number }[] } | null;
+  /** O tempo medido agora: a última hora com observações e a estação mais quente e a mais fria. */
+  agora: { hora: string; estacoes: number; quente: { nome: string; valor: number }; fria: { nome: string; valor: number } } | null;
+  /** Os combustíveis mais procurados nos postos (DGEG): o intervalo de preços, os mais baratos e quantos postos em cada cêntimo. */
+  combustiveis: { atualizado: string; tipos: CombustivelHoje[] } | null;
+  /** O último boletim das albufeiras (APA). */
+  albufeiras: { data: string; percentagem: number; haUmAno: number | null; variacao: number | null; acimaDaMedia: number; bacias: number; url: string } | null;
+  /** A qualidade do ar nas últimas 24 horas (APA): estações e ultrapassagens dos limiares horários legais. */
+  ar: { estacoes: number; hora: string; acima: { poluente: string; nome: string; limite: string; limiteValor: number; n: number; max: { valor: number; estacao: string } | null }[] } | null;
+  /** Neste dia, noutros anos: posses e eleições desde o 25 de Abril. */
+  nesteDia: { data: string; titulo: string; texto: string }[];
+  /** Quando o site leu o catálogo do INE (as datas da última atualização de cada indicador). */
+  catalogoIne: string | null;
   atualizado: { tempo: string | null; avisos: string | null };
+}
+
+export interface CombustivelHoje {
+  id: string;
+  nome: string;
+  postos: number;
+  min: number;
+  max: number;
+  /** Quantos postos em cada cêntimo, a começar no cêntimo do mais barato. */
+  contagens: number[];
+  baratos: { nome: string; concelho: string; preco: number; data: string }[];
 }
 
 /** As capitais de distrito e das regiões autónomas, com o nome que o IPMA dá a cada local. */
@@ -172,9 +224,17 @@ function incendioDoDia(d: string): number[] | null {
   return n;
 }
 
+/** O dia de Lisboa de uma data da fonte ("AAAA-MM-DD" fica como está; um instante passa para a hora de Lisboa). */
+function diaDe(s: string | null | undefined): string {
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? s.slice(0, 10) : hojeLisboa(new Date(t));
+}
+
 function publicacoes(d: string): Pick<DiaHoje, "esperadas" | "publicadas" | "proximas"> {
   const esperadas: PublicacaoHoje[] = [];
-  const publicadas: PublicacaoHoje[] = [];
+  const publicadas: PublicadaHoje[] = [];
   const depois = new Map<string, PublicacaoHoje[]>();
   for (const { slug, ficheiro: f } of paginas()) {
     if (f.frequencia === "diaria") continue;
@@ -188,18 +248,66 @@ function publicacoes(d: string): Pick<DiaHoje, "esperadas" | "publicadas" | "pro
     } else if (prevista && prevista > d) {
       depois.set(prevista, [...(depois.get(prevista) ?? []), { ...base, periodo: periodoLongo(anterior(ultimo, freq, -1), freq) }]);
     }
-    const ult = f.observacoes.filter((o) => o.valor !== null).at(-1) as { visto_pela_1a_vez?: string | null } | undefined;
-    if (f.datas.publicado_pela_fonte?.slice(0, 10) === d || ult?.visto_pela_1a_vez?.slice(0, 10) === d) {
-      publicadas.push({ ...base, periodo: periodoLongo(ultimo, freq) });
-    }
+    // Entrou hoje: um período novo (visto pela primeira vez hoje, ou com a data de publicação de
+    // hoje), ou valores que a fonte reviu (a recolha de hoje mudou o ficheiro sem período novo).
+    const obs = f.observacoes.filter((o) => o.valor !== null) as { periodo: string; valor: number; visto_pela_1a_vez?: string | null }[];
+    const ult = obs.at(-1);
+    if (!ult) continue;
+    const novo = diaDe(ult.visto_pela_1a_vez) === d || (diaDe(f.datas.publicado_pela_fonte) === d && diaDe(f.datas.recolhido_em) === d);
+    const revisto = !novo && (diaDe(f.datas.recolhido_em) === d || (f.revisoes ?? []).some((r) => diaDe(r.detetada_em) === d));
+    if (!novo && !revisto) continue;
+    publicadas.push({
+      ...base, periodo: periodoLongo(ultimo, freq), tipo: novo ? "novo" : "revisto",
+      valor: ult.valor, unidade: f.unidade, casas: casasPadrao(f.unidade, f.tipo_valor, f.casas), freq,
+      anterior: obs.at(-2)?.valor ?? null, serie: obs.slice(-24).map((o) => Number(o.valor.toPrecision(6))),
+    });
   }
   const ordem = (a: PublicacaoHoje, b: PublicacaoHoje) => compararNomes(a.nome, b.nome);
   const seguinte = [...depois.keys()].sort()[0];
   return {
     esperadas: esperadas.sort(ordem),
-    publicadas: publicadas.sort(ordem),
+    publicadas: publicadas.sort((a, b) => (a.tipo === b.tipo ? 0 : a.tipo === "novo" ? -1 : 1) || ordem(a, b)),
     proximas: seguinte ? { data: seguinte, itens: depois.get(seguinte)!.sort(ordem) } : null,
   };
+}
+
+/** Lê a data de atualização (na fonte) da cópia guardada de um indicador sem página própria. */
+function dataDaCopia(pasta: "eurostat" | "bportugal", codigo: string): string {
+  if (!/^[A-Za-z0-9._-]+$/.test(codigo)) return "";
+  const f = path.join(pastaDados(), pasta, `${codigo}.json`);
+  if (!existsSync(f)) return "";
+  try {
+    return diaDe((JSON.parse(readFileSync(f, "utf-8")) as { atualizado?: string }).atualizado);
+  } catch {
+    return "";
+  }
+}
+
+let cacheBases: { ine: { g: GrupoINE; dias: Set<string> }[]; eurostat: { c: string; t: string; tema: string; dia: string }[]; bportugal: { c: string; t: string; tema: string; dia: string }[] } | null = null;
+/**
+ * Os indicadores das bases de dados atualizados no dia d: no INE, a data da última atualização do
+ * catálogo (que o site lê de madrugada); no Eurostat e no Banco de Portugal, a data da tabela na
+ * cópia guardada. Um por nome, como nas listas.
+ */
+function bases(d: string): BaseHoje[] {
+  if (!cacheBases) {
+    cacheBases = {
+      ine: gruposForaDoSite().filter((g) => temaDoGrupo(g)).map((g) => ({ g, dias: new Set(g.versoes.map((v) => v[6])) })),
+      eurostat: itensEurostat().map((i) => ({ c: i.c, t: i.t, tema: i.tema, dia: dataDaCopia("eurostat", i.c) })),
+      bportugal: itensBPortugal().map((i) => ({ c: i.c, t: i.t, tema: i.tema, dia: dataDaCopia("bportugal", i.c) })),
+    };
+  }
+  const r: BaseHoje[] = [];
+  const ine = cacheBases.ine.filter((x) => x.dias.has(d)).map(({ g }) => {
+    const v = g.versoes.find((x) => x[6] === d) ?? g.versoes[0];
+    return { href: `/indicadores/ver?c=${v[0]}`, nome: g.nome, tema: temaDoGrupo(g) ?? "" };
+  });
+  if (ine.length) r.push({ fonte: "INE", n: ine.length, itens: ine.sort((a, b) => compararNomes(a.nome, b.nome)) });
+  for (const [fonte, lista, rota] of [["Eurostat", cacheBases.eurostat, "eurostat"], ["Banco de Portugal", cacheBases.bportugal, "bportugal"]] as const) {
+    const itens = lista.filter((x) => x.dia === d).map((x) => ({ href: `/indicadores/${rota}?c=${encodeURIComponent(x.c)}`, nome: x.t, tema: x.tema }));
+    if (itens.length) r.push({ fonte, n: itens.length, itens: itens.sort((a, b) => compararNomes(a.nome, b.nome)) });
+  }
+  return r;
 }
 
 function solELua(d: string): Pick<DiaHoje, "sol" | "lua"> {
@@ -270,6 +378,93 @@ function agendaAR(base: string): PacoteHoje["agendaAR"] {
   return { plenarios, reunioes };
 }
 
+
+/** A última hora com observações na maior parte das estações, e os extremos da temperatura nessa hora. */
+function agora(): PacoteHoje["agora"] {
+  const o = dadosObservacoes();
+  const t = o?.valores.temperatura;
+  if (!o || !t) return null;
+  const ids = Object.keys(t);
+  for (let h = o.horas.length - 1; h >= 0; h--) {
+    const comValor = ids.filter((id) => typeof t[id]?.[h] === "number");
+    if (comValor.length < ids.length * 0.6) continue;
+    let quente = comValor[0], fria = comValor[0];
+    for (const id of comValor) {
+      if (t[id][h]! > t[quente][h]!) quente = id;
+      if (t[id][h]! < t[fria][h]!) fria = id;
+    }
+    return {
+      hora: o.horas[h], estacoes: comValor.length,
+      quente: { nome: o.estacoes[quente]?.nome ?? quente, valor: t[quente][h]! },
+      fria: { nome: o.estacoes[fria]?.nome ?? fria, valor: t[fria][h]! },
+    };
+  }
+  return null;
+}
+
+const COMBUSTIVEIS_HOJE = ["gasoleo", "gasolina95"];
+/** Os preços nos postos: ordenar e contar (nenhuma média). Só entram os preços dos últimos 30 dias. */
+function combustiveis(): PacoteHoje["combustiveis"] {
+  const d = dadosCombustiveis();
+  if (!d) return null;
+  const limite = new Date(Date.parse(d.atualizado) - 30 * 86_400_000).toISOString().slice(0, 10);
+  const tipos: CombustivelHoje[] = [];
+  for (const id of COMBUSTIVEIS_HOJE) {
+    const lista = d.postos
+      .filter((p) => p.p[id] && p.p[id][0] > 0 && p.p[id][1].slice(0, 10) >= limite)
+      .map((p) => ({ nome: p.n, concelho: p.mun, preco: p.p[id][0], data: p.p[id][1] }))
+      .sort((a, b) => a.preco - b.preco || compararNomes(a.concelho, b.concelho));
+    if (lista.length < 10) continue;
+    const c0 = Math.round(lista[0].preco * 100), c1 = Math.round(lista.at(-1)!.preco * 100);
+    const contagens = Array.from({ length: c1 - c0 + 1 }, () => 0);
+    for (const p of lista) contagens[Math.round(p.preco * 100) - c0] += 1;
+    tipos.push({ id, nome: d.combustiveis[id] ?? id, postos: lista.length, min: lista[0].preco, max: lista.at(-1)!.preco, contagens, baratos: lista.slice(0, 3) });
+  }
+  return tipos.length ? { atualizado: d.atualizado, tipos } : null;
+}
+
+function albufeiras(): PacoteHoje["albufeiras"] {
+  const d = dadosAlbufeiras();
+  const b = d?.boletins.at(-1);
+  if (!d || !b) return null;
+  const antes = boletimHaUmAno(d, b);
+  const bacias = Object.values(b.bacias).filter((x) => x.atual !== null);
+  return {
+    data: b.data, percentagem: b.percentagem, haUmAno: antes?.percentagem ?? null, variacao: b.variacao_pct, url: b.url,
+    bacias: bacias.length, acimaDaMedia: bacias.filter((x) => x.atual! >= x.media).length,
+  };
+}
+
+/** Ultrapassagens dos limiares horários legais (NO₂ e ozono) nas últimas 24 horas: contam-se estações. */
+function ar(): PacoteHoje["ar"] {
+  const d = dadosAr();
+  if (!d) return null;
+  const comDados = new Set<string>();
+  for (const pol of Object.values(d.valores)) for (const [id, v] of Object.entries(pol)) if (v.some((x) => x !== null)) comDados.add(id);
+  const acima = POLUENTES.filter((p) => p.limite !== null).map((p) => {
+    let max: { valor: number; estacao: string } | null = null;
+    for (const [id, v] of Object.entries(d.valores[p.id] ?? {})) {
+      for (const x of v) if (x !== null && (!max || x > max.valor)) max = { valor: x, estacao: d.estacoes[id]?.nome ?? id };
+    }
+    return {
+      poluente: p.formula, nome: p.nome, limite: p.limiteNome!, limiteValor: p.limite!, max,
+      n: Object.values(d.valores[p.id] ?? {}).filter((v) => v.some((x) => x !== null && x > p.limite!)).length,
+    };
+  });
+  return { estacoes: comDados.size, hora: d.horas.at(-1) ?? d.atualizado, acima };
+}
+
+/** Os acontecimentos da democracia (posses, eleições) que fazem anos no dia. */
+function nesteDia(d: string): PacoteHoje["nesteDia"] {
+  try {
+    return dadosDemocracia().eventos
+      .filter((e) => e.data.slice(5) === d.slice(5) && e.data < d)
+      .map((e) => ({ data: e.data, titulo: e.titulo, texto: e.texto }));
+  } catch {
+    return [];
+  }
+}
+
 export async function pacoteHoje(): Promise<PacoteHoje> {
   const base = hojeLisboa();
   const slugs = new Map((await concelhos()).map((c) => [c.codigo, c.slug]));
@@ -284,6 +479,7 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
       avisos: avisosDoDia(d),
       incendio: incendioDoDia(d),
       ...publicacoes(d),
+      bases: bases(d),
     };
   }
   const lua = dadosLua();
@@ -297,6 +493,12 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
     agendaAR: agendaAR(base),
     diario: diario(),
     aguas: aguas(),
+    agora: agora(),
+    combustiveis: combustiveis(),
+    albufeiras: albufeiras(),
+    ar: ar(),
+    nesteDia: nesteDia(base),
+    catalogoIne: catalogoINE().extraido_em || null,
     atualizado: { tempo: dadosTempo()?.atualizado ?? null, avisos: dadosMeteorologia()?.avisos_lidos ?? null },
   };
 }

@@ -233,7 +233,7 @@
 .la-area { font-size: 0.88rem; font-weight: 650; line-height: 1.2; }
 .la-pista { position: relative; height: 34px; border-radius: 10px; background: var(--superficie); }
 .la-divisao { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--linha); }
-.la-barra { position: absolute; top: 4px; bottom: 4px; min-width: 6px; display: flex; align-items: center; padding: 0 8px; border: 0; border-radius: 7px; color: #1d1708; font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; overflow: hidden; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.la-barra { position: absolute; top: 4px; bottom: 4px; min-width: 24px; display: flex; align-items: center; padding: 0 8px; border: 0; border-radius: 7px; color: #1d1708; font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; overflow: hidden; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .la-barra span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .la-barra.la-vermelho { color: #fff; }
 .la-barra:hover, .la-barra.ativa { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45); z-index: 2; }

@@ -1,5 +1,5 @@
 /* Hoje (components/hoje/Hoje.tsx) */
-.pagina-hoje { display: grid; gap: 0; padding-bottom: 56px; }
+.pagina-hoje { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 56px; }
 .hj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hj-suave { color: var(--tinta-3); }
 
@@ -187,7 +187,8 @@
 .hj-linha .hj-linha-ponto { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
 @media (max-width: 640px) {
   .hj-quadro { padding: 20px 16px 6px; margin-top: 44px; }
-  .hj-numero { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome valor" "linha dif"; gap: 6px 14px; }
+  .hj-numero { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome nome" "linha valor" "linha dif"; gap: 4px 14px; }
+  .hj-numero-nome { margin-bottom: 4px; }
   .hj-numero-nome { grid-area: nome; }
   .hj-numero-valor { grid-area: valor; }
   .hj-linha { grid-area: linha; }
@@ -337,3 +338,158 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-diario-barra [data-grupo="portarias"] { background: #6b7684; }
 .hj-diario-barra [data-grupo="presidente"] { background: #8a1846; }
 .hj-diario-barra [data-grupo="regioes"] { background: #077fa8; }
+
+/* O dia num relance: os factos principais, com ligação para cada secção */
+.hj-relance { margin: -6px 0 22px; border-block: 1px solid var(--linha); }
+.hj-relance ul { display: flex; flex-wrap: wrap; gap: 0 6px; list-style: none; margin: 0 0 0 -10px; padding: 4px 0; }
+.hj-relance li { display: flex; }
+.hj-relance a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--tinta-2); text-decoration: none;
+  font-size: 0.92rem; line-height: 1.25; white-space: nowrap; transition: color 0.18s var(--curva), background 0.18s var(--curva);
+}
+.hj-relance a strong { color: var(--tinta); font-weight: 720; font-variant-numeric: tabular-nums; }
+.hj-relance .icone { flex: none; color: var(--azulejo); }
+.hj-relance a:hover { color: var(--tinta); background: var(--calcario); }
+.hj-relance a:focus-visible { outline: 2px solid var(--azulejo); outline-offset: -2px; border-radius: 6px; }
+@media (max-width: 719px) {
+  .hj-relance { margin-inline: calc(-1 * var(--margem, 16px)); padding-inline: var(--margem, 16px); }
+  .hj-relance ul { margin-left: -6px; }
+  .hj-relance ul {
+    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+  .hj-relance ul::-webkit-scrollbar { display: none; }
+  .hj-relance li { scroll-snap-align: start; }
+}
+
+/* O tempo medido agora: a régua da mais fria à mais quente */
+.hj-agora { display: grid; gap: 8px; margin-top: 22px; padding: 14px 16px 12px; border-radius: var(--raio); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
+.hj-agora-titulo { font-size: 0.84rem; color: var(--tinta-3); }
+.hj-agora-regua { height: 8px; border-radius: 999px; }
+.hj-agora-pontas { display: flex; justify-content: space-between; gap: 16px; line-height: 1.3; }
+.hj-agora-pontas > span { display: grid; gap: 1px; min-width: 0; color: var(--tinta-2); font-size: 0.92rem; }
+.hj-agora-pontas > span:last-child { text-align: right; }
+.hj-agora-pontas small { font-size: 0.78rem; color: var(--tinta-3); }
+.hj-agora-pontas strong { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* O que as fontes publicaram hoje */
+.hj-publicacoes-bloco { display: grid; gap: 34px; margin-top: 56px; }
+@media (min-width: 980px) {
+  .hj-publicacoes-bloco { grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr); gap: 0; }
+  .hj-publicacoes-lado { padding-left: 28px; margin-left: 28px; border-left: 1px solid var(--linha); }
+}
+.hj-publicacoes-principal { min-width: 0; }
+.hj-publicacoes-principal .hj-titulo { display: flex; align-items: center; gap: 10px; }
+.hj-publicacoes-lado { min-width: 0; padding-top: 14px; }
+.hj-pubs { display: grid; list-style: none; margin: 0; padding: 0; }
+.hj-pubs li { border-bottom: 1px solid var(--grelha); }
+.hj-pub {
+  display: grid; grid-template-columns: 20px minmax(0, 1.7fr) minmax(70px, 1fr) minmax(6.5em, auto) 6.6em; align-items: center; gap: 16px;
+  padding: 11px 6px; color: inherit; text-decoration: none; border-radius: 8px; transition: background 0.18s var(--curva);
+}
+.hj-pub:hover { background: var(--calcario); }
+.hj-pub:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; }
+.hj-pub > .icone { color: var(--azulejo); }
+.hj-pub-nome { display: grid; gap: 2px; font-weight: 650; line-height: 1.25; }
+.hj-pub-nome small { font-size: 0.8rem; font-weight: 450; color: var(--tinta-3); }
+.hj-pub[data-tipo="revisto"] .hj-pub-nome small { color: var(--tinta-2); font-style: italic; }
+.hj-pub-valor { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; white-space: nowrap; }
+.hj-pub-valor strong { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; line-height: 1; }
+.hj-pub-valor span { font-size: 0.78rem; color: var(--tinta-3); }
+.hj-pub-dif { justify-self: end; font-size: 0.84rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--tinta-2); white-space: nowrap; }
+.hj-pub-dif[data-sentido="sobe"]::before { content: "▲ "; font-size: 0.7em; color: var(--azulejo); }
+.hj-pub-dif[data-sentido="desce"]::before { content: "▼ "; font-size: 0.7em; color: var(--azulejo); }
+.hj-pub-dif[data-sentido="igual"] { color: var(--tinta-3); font-weight: 500; }
+.hj-linha-clara path { stroke: var(--azulejo); }
+.hj-linha-clara .hj-linha-ponto { stroke: var(--tinta); }
+@media (max-width: 640px) {
+  .hj-pub { grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-areas: "icone nome nome" "icone linha valor" "icone linha dif"; gap: 4px 14px; align-items: center; }
+  .hj-pub > .icone { grid-area: icone; align-self: start; margin-top: 2px; }
+  .hj-pub-nome { grid-area: nome; margin-bottom: 4px; }
+  .hj-pub-valor { grid-area: valor; }
+  .hj-pub .hj-linha { grid-area: linha; height: 34px; }
+  .hj-pub-dif { grid-area: dif; }
+}
+
+.hj-bases { margin-top: 18px; }
+.hj-base { border-top: 1px solid var(--grelha); }
+.hj-base:last-of-type { border-bottom: 1px solid var(--grelha); }
+.hj-base summary { display: flex; align-items: baseline; gap: 8px; padding: 10px 2px; cursor: pointer; list-style: none; color: var(--tinta-2); }
+.hj-base summary::-webkit-details-marker { display: none; }
+.hj-base summary::before { content: ""; flex: none; align-self: center; width: 7px; height: 7px; border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3); transform: rotate(-45deg); transition: transform 0.2s var(--curva); margin-right: 4px; }
+.hj-base[open] summary::before { transform: rotate(45deg); }
+.hj-base summary strong { color: var(--tinta); font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hj-base summary:hover { color: var(--tinta); }
+.hj-base summary:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 4px; }
+.hj-base ul { display: grid; gap: 7px 28px; list-style: none; margin: 2px 0 14px; padding: 0 0 0 20px; }
+@media (min-width: 720px) { .hj-base ul { grid-template-columns: 1fr 1fr; } }
+.hj-base li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; font-size: 0.92rem; line-height: 1.35; }
+.hj-base li .icone { color: var(--tinta-3); margin-top: 2px; }
+.hj-base li a { color: var(--tinta); }
+.hj-base li a:hover { color: var(--azulejo); }
+.hj-bases > .hj-nota { margin-top: 10px; }
+
+/* Combustíveis, albufeiras e qualidade do ar: três colunas, como o jornal */
+.hj-recursos { display: grid; gap: 40px; margin-top: 56px; }
+@media (min-width: 720px) { .hj-recursos { grid-template-columns: 1fr 1fr; gap: 40px 36px; } .hj-recursos > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 1100px) {
+  .hj-recursos { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .hj-recursos > :first-child { grid-column: auto; }
+  .hj-recursos > section + section { padding-left: 28px; margin-left: 28px; border-left: 1px solid var(--linha); }
+}
+.hj-recursos > section { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.hj-comb { display: grid; gap: 8px; }
+.hj-comb + .hj-comb { margin-top: 14px; }
+.hj-comb-cabeca { color: var(--tinta-2); line-height: 1.4; }
+.hj-comb-cabeca strong { color: var(--tinta); margin-right: 4px; }
+.hj-histo { width: 100%; height: 46px; display: block; }
+.hj-histo .hj-histo-marca { fill: var(--melhoria); }
+.hj-histo rect { fill: color-mix(in srgb, var(--tinta-3) 45%, transparent); }
+.hj-histo rect[data-barato] { fill: var(--melhoria); }
+.hj-histo { overflow: visible; }
+.hj-comb-baratos { display: grid; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
+.hj-comb-baratos li { display: grid; grid-template-columns: 5.4em 1fr; gap: 10px; align-items: baseline; font-size: 0.9rem; line-height: 1.3; }
+.hj-comb-baratos strong { font-variant-numeric: tabular-nums; font-weight: 760; }
+.hj-comb-baratos span { color: var(--tinta-2); overflow-wrap: anywhere; }
+.hj-comb-baratos small { display: block; font-size: 0.8rem; color: var(--tinta-3); }
+
+.pagina-hoje { --hj-agua: #2b78b8; --hj-agua-2: #1d5a91; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-hoje { --hj-agua: #3f8fd0; --hj-agua-2: #24639d; } }
+:root[data-theme="dark"] .pagina-hoje { --hj-agua: #3f8fd0; --hj-agua-2: #24639d; }
+.hj-tanque {
+  position: relative; height: 112px; border-radius: 14px 14px 22px 22px; overflow: hidden;
+  background: repeating-linear-gradient(0deg, transparent 0 21px, var(--grelha) 21px 22px), var(--calcario);
+  box-shadow: inset 0 0 0 1px var(--linha);
+}
+.hj-tanque-agua {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--p);
+  background: linear-gradient(180deg, var(--hj-agua) 0%, var(--hj-agua-2) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.hj-tanque-antes { position: absolute; left: 0; right: 0; bottom: var(--a); border-top: 2px dashed var(--tinta); }
+.hj-tanque-valor {
+  position: absolute; left: 14px; bottom: 10px; color: #fff; font-size: 2.1rem; font-weight: 820; font-stretch: 110%; letter-spacing: -0.02em;
+  line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(8, 30, 60, 0.35);
+}
+.hj-tanque-valor small { font-size: 0.55em; font-weight: 650; }
+.hj-tanque-valor[data-baixo] { bottom: calc(var(--p) + 8px); color: var(--tinta); text-shadow: none; }
+.hj-tanque-antes span {
+  position: absolute; right: 8px; bottom: 4px; padding: 1px 7px; border-radius: 999px; background: var(--pedra); color: var(--tinta);
+  font-size: 0.76rem; font-weight: 650; white-space: nowrap;
+}
+.hj-recursos #hj-agua > p strong { font-weight: 800; }
+.hj-ar { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.hj-ar li { display: grid; grid-template-columns: 10px 1fr; gap: 10px; align-items: baseline; line-height: 1.45; color: var(--tinta-2); }
+.hj-ar li[data-acima] .hj-calmo-marca { background: var(--agravamento); box-shadow: 0 0 0 4px color-mix(in srgb, var(--agravamento) 18%, transparent); }
+.hj-ar .hj-calmo-marca { transform: translateY(-1px); }
+.hj-ar-max { display: grid; gap: 5px; margin-top: 6px; }
+.hj-ar-pista { display: block; height: 6px; border-radius: 999px; background: var(--calcario); overflow: hidden; }
+.hj-ar-pista i { display: block; height: 100%; border-radius: 999px; background: color-mix(in srgb, var(--tinta-3) 70%, transparent); }
+.hj-ar li[data-acima] .hj-ar-pista i { background: var(--agravamento); }
+.hj-ar-max small { font-size: 0.82rem; color: var(--tinta-3); line-height: 1.4; }
+.hj-ar li { margin-bottom: 6px; }
+
+/* Neste dia */
+.hj-neste { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.hj-neste li { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: baseline; line-height: 1.45; }
+.hj-neste-ano { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--azulejo); }

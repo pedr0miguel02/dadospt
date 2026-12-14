@@ -217,7 +217,6 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
                           data-ramo={c}
                           data-pai={col.pai}
                           aria-pressed={escolhido === c}
-                          aria-label={`${nomeDe(c)}: ${eur(v(c))}, ${pct(v(c), vp)}${temFilhos ? ". Abrir" : ""}`}
                           title={nomeDe(c)}
                           onClick={() => escolher(c, k)}
                           onPointerEnter={(e) => { if (e.pointerType === "mouse") setSobre(c); }}
@@ -226,6 +225,7 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
                           <span className="arv-ramo-valor">{eur(v(c))} <small>{pct(v(c), vp)}</small></span>
                           <span className="arv-ramo-barra" aria-hidden="true"><i style={{ width: `${Math.min(100, (v(c) / vp) * 100)}%` }} /></span>
                           {temFilhos && <span className="arv-ramo-mais" aria-hidden="true" />}
+                          {temFilhos && <span className="sr-only">, abrir</span>}
                         </button>
                       );
                     })}

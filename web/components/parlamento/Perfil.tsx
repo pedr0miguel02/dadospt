@@ -19,13 +19,13 @@ function Pessoas({ F, M }: { F: number; M: number }) {
 }
 
 /** Barras para os dois lados: mulheres à esquerda, homens à direita. */
-function Piramide({ linhas, rotulo }: { linhas: { r: string; F: number; M: number }[]; rotulo: string }) {
+function Piramide({ linhas, rotulo, cabeca = "Grupo" }: { linhas: { r: string; F: number; M: number }[]; rotulo: string; cabeca?: string }) {
   const max = Math.max(...linhas.flatMap((l) => [l.F, l.M]), 1);
   return (
     <div className="perfil-piramide" role="table" aria-label={rotulo}>
       <div className="perfil-pir-topo" role="row">
         <span role="columnheader" className="cor-mulheres">Mulheres</span>
-        <span role="columnheader" />
+        <span role="columnheader"><span className="sr-only">{cabeca}</span></span>
         <span role="columnheader" className="cor-homens">Homens</span>
       </div>
       {linhas.map((l) => (
@@ -77,11 +77,11 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
       <div className="perfil-paineis">
         <section className="perfil-painel" aria-labelledby="perfil-idades">
           <h3 id="perfil-idades">Idades</h3>
-          <Piramide linhas={idades} rotulo="Deputados por idade, mulheres e homens" />
+          <Piramide linhas={idades} rotulo="Deputados por idade, mulheres e homens" cabeca="Idade" />
         </section>
         <section className="perfil-painel" aria-labelledby="perfil-habilitacoes">
           <h3 id="perfil-habilitacoes">Habilitação mais alta</h3>
-          <Piramide linhas={p.habilitacoes.map((h) => ({ r: h.nivel, F: h.F, M: h.M }))} rotulo="Deputados pela habilitação mais alta concluída, mulheres e homens" />
+          <Piramide linhas={p.habilitacoes.map((h) => ({ r: h.nivel, F: h.F, M: h.M }))} rotulo="Deputados pela habilitação mais alta concluída, mulheres e homens" cabeca="Habilitação" />
         </section>
         <section className="perfil-painel" aria-labelledby="perfil-profissoes">
           <h3 id="perfil-profissoes">As profissões mais declaradas</h3>

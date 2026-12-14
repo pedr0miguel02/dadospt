@@ -27,19 +27,21 @@ export interface ItemMenu {
  * o que cobre e, quando faz sentido, quantos tem. Fecha quando a página muda, quando se carrega
  * fora dele ou com Escape.
  */
-export function MenuPainel({ rotulo, itens, prefixo, todas }: {
+export function MenuPainel({ rotulo, itens, prefixo, todas, destaque }: {
   rotulo: string;
   itens: ItemMenu[];
-  /** O menu fica marcado como atual nas páginas com este começo de endereço. */
-  prefixo: string;
+  /** O menu fica marcado como atual nas páginas com este começo de endereço (ou com um destes). */
+  prefixo: string | string[];
   /** Ligação para a página que reúne tudo (ex.: "/eleicoes"), no fim do painel. */
   todas?: { href: string; rotulo: string };
+  /** A página principal do menu, em cima, a toda a largura (ex.: "Hoje"). */
+  destaque?: ItemMenu;
 }) {
   const [aberto, setAberto] = useState(false);
   const caminho = usePathname() ?? "";
   const raiz = useRef<HTMLDivElement>(null);
   const id = useId();
-  const dentro = caminho === prefixo || caminho.startsWith(`${prefixo}/`);
+  const dentro = (Array.isArray(prefixo) ? prefixo : [prefixo]).some((p) => caminho === p || caminho.startsWith(`${p}/`));
 
   useEffect(() => setAberto(false), [caminho]);
 
@@ -77,11 +79,18 @@ export function MenuPainel({ rotulo, itens, prefixo, todas }: {
         </svg>
       </button>
       <div className="menu-temas-painel" id={id} inert={!aberto}>
+        {destaque && (
+          <Link href={destaque.href} className="menu-destaque" aria-current={caminho === destaque.href ? "page" : undefined} onClick={() => setAberto(false)}>
+            <IconeTema tema={destaque.icone} tamanho={30} />
+            <span className="menu-destaque-nome">{destaque.nome}</span>
+            <span className="menu-destaque-resumo">{destaque.resumo}</span>
+          </Link>
+        )}
         <ul>
           {itens.map((t, i) => {
             const atual = caminho === t.href;
             return (
-              <li key={t.href} style={{ "--i": i } as React.CSSProperties}>
+              <li key={t.href} style={{ "--i": i + (destaque ? 1 : 0) } as React.CSSProperties}>
                 <Link href={t.href} aria-current={atual ? "page" : undefined} onClick={() => setAberto(false)}>
                   <IconeTema tema={t.icone} tamanho={22} />
                   <span className="menu-temas-nome">{t.nome}</span>
@@ -109,6 +118,7 @@ export function MenuTemas({ temas }: { temas: ItemMenuTema[] }) {
       rotulo="Temas"
       prefixo="/temas"
       itens={temas.map((t) => ({ href: `/temas/${t.id}`, nome: t.nome, resumo: t.resumo, icone: t.id, total: t.total }))}
+      todas={{ href: "/indicadores", rotulo: "Todos os indicadores, por tema e por fonte" }}
     />
   );
 }

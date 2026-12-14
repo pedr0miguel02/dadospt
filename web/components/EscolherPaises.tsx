@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import { BandeiraPais, temBandeira } from "./BandeiraPais";
+
 interface Opcao { id: string; rotulo: string }
 
 /** Textos da lista: por omissão, para países; outras listas (categorias) passam os seus. */
@@ -119,6 +121,7 @@ export function EscolherPaises({ opcoes, escolhidos, cor, maximo, onEscolher, ro
                   <span className="escolher-marca" style={on && c ? { background: c, borderColor: c } : undefined} aria-hidden="true">
                     {on && <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2 4.2 7.4 8 3" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                   </span>
+                  {textos === TEXTOS_PAISES && temBandeira(o.id) && <BandeiraPais pais={o.id} largura={18} />}
                   {o.rotulo}
                 </button>
               </li>

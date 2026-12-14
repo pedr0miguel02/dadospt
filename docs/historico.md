@@ -13,6 +13,54 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Revisão final antes da divulgação: página Hoje, menu de cima, logótipos e auditoria (14 dez., tarde)
+
+Página Hoje
+- "Publicado hoje" estava incompleto: só contava as séries com período novo visto hoje ou com a data de
+  publicação de hoje. Passa a contar também os valores revistos na recolha do dia (`recolhido_em` ou
+  `revisoes[].detetada_em` de hoje), com a etiqueta "Valores revistos", e as datas passam para o dia de
+  Lisboa (`diaDe` em lib/hoje.ts). Hoje eram 7; passam a 10.
+- Nova secção "O que as fontes publicaram hoje", a toda a largura: cada indicador com o período, a linha
+  dos últimos valores, o valor e a diferença face ao anterior; ao lado, o esperado hoje e amanhã. Por baixo,
+  "Nas bases de dados das fontes": os indicadores sem página própria do INE (data do catálogo), do Eurostat
+  e do Banco de Portugal (data da tabela na cópia) atualizados no dia, em listas que se abrem por fonte, e a
+  hora a que o catálogo do INE foi lido.
+- O catálogo do INE corre de madrugada (5h11 UTC), antes das publicações das 11h, e o GitHub atrasa ou
+  salta corridas agendadas (a de hoje não correu até às 13h). Juntei uma segunda corrida nos dias úteis,
+  às 11h41 UTC (`.github/workflows/catalogo-ine.yml`).
+- Novos blocos, só com dados oficiais e sem indicadores calculados (só se ordena e conta): "O dia num
+  relance" (faixa com os factos do dia e ligações para cada secção); o tempo medido agora (estação mais
+  fria e mais quente na última hora com observações, IPMA); combustíveis nos postos (DGEG: intervalo de
+  preços, postos por cêntimo e os três mais baratos, preços dos últimos 30 dias); água nas albufeiras
+  (APA: último boletim, há um ano, bacias acima da média do mês); qualidade do ar (APA: estações com
+  medições, ultrapassagens dos limiares horários legais do NO₂ e do ozono e o valor horário mais alto);
+  "Neste dia" (posses e eleições desde o 25 de Abril, quando as há).
+- Corrigido: no telemóvel a página ficava mais larga do que o ecrã (grelha sem `minmax(0, 1fr)`).
+
+Menu de cima e rodapé
+- Todas as páginas passam a estar na barra de cima, em menus com painel: Temas (com "Todos os
+  indicadores"), Hoje (a página Hoje em destaque e as páginas do dia a dia), Território, Europa e mundo,
+  Política (com "As leis da semana"), Explorar (o jogo, as histórias, a máquina do tempo, o ano em números,
+  Desde o 25 de Abril, infográficos, comparar), Simuladores, Indicadores e Sobre. `MenuPainel` aceita vários
+  começos de endereço e uma entrada em destaque. O rodapé usa as mesmas secções.
+
+Logótipos
+- Manifesto da aplicação (`app/manifest.ts`) com o símbolo do site (com as ilhas) em 192 e 512 px e uma
+  versão para ícones recortados (`public/icones/`), para o ecrã principal do telemóvel.
+- Bandeiras na lista "Outros países da UE" dos gráficos. Os símbolos dos partidos já estavam em todas as
+  páginas com partidos. Não se usam logótipos de operadores nem de instituições (marcas registadas).
+
+Auditoria
+- HTML exportado: 0 ligações partidas, 0 textos estragados. 246 páginas no navegador (todas as páginas fixas
+  e amostras de indicadores e concelhos), em computador e telemóvel: sem erros, sem pedidos falhados e sem
+  transbordo horizontal. `npm audit`: 0 vulnerabilidades.
+- axe: corrigidos os nomes acessíveis da árvore das contas das câmaras e o contraste do valor escolhido no
+  modo escuro, o cabeçalho vazio das pirâmides do perfil dos deputados e o tamanho mínimo (24 px) das
+  barras dos avisos na meteorologia.
+- Segurança: o cabeçalho Permissions-Policy tinha `geolocation=()`, que desligava o "perto de si" nos
+  combustíveis, hospitais e lojas do cidadão; passa a `geolocation=(self)`. As imagens estáticas (símbolos,
+  bandeiras, brasões, fotografias, ícones) passam a ficar um dia em cache.
+
 ## Tempo de viagem de volta no caminho entre dois pontos (14 dez., 3h)
 
 - O autor quer o tempo de viagem («antes dizia o tempo de viagem de um ponto ao outro»): o «sem horários» era não mostrar

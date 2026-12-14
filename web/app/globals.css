@@ -1632,7 +1632,11 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
   display: grid; gap: 36px; font-size: 0.93rem;
 }
 @media (min-width: 720px) { .rodape-grelha { grid-template-columns: 1fr 1fr; padding: 64px 40px 48px; } }
-@media (min-width: 1200px) { .rodape-grelha { grid-template-columns: 1.2fr 1.55fr 0.7fr 1fr; gap: 48px; } }
+@media (min-width: 1200px) { .rodape-grelha { grid-template-columns: 1fr 1.25fr 1fr; gap: 48px 56px; } }
+/* As secções do menu de cima, em colunas (o mesmo arrumo da barra superior), por baixo do resto */
+.rodape-secoes { order: 5; display: grid; gap: 36px 28px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); padding-top: 8px; }
+@media (min-width: 720px) { .rodape-secoes { grid-column: 1 / -1; } }
+@media (min-width: 1200px) { .rodape-secoes { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .rodape-sobre { display: grid; gap: 16px; align-content: start; }
 .logo-rodape .logo-sinal { width: 48px; height: 48px; }
 .logo-rodape .logo-nome, .logo-rodape .logo-sub { color: #fff; }
@@ -2886,6 +2890,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .arv-ramo-nome { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 0.83rem; font-weight: 600; line-height: 1.28; }
 .arv-ramo-valor { font-size: 0.92rem; font-weight: 760; font-variant-numeric: tabular-nums; }
 .arv-ramo-valor small { margin-left: 4px; font-size: 0.76rem; font-weight: 500; color: var(--tinta-3); }
+.arv-ramo.escolhido .arv-ramo-valor small { color: var(--tinta-2); }
 .arv-ramo-barra { display: block; height: 4px; border-radius: 2px; background: var(--superficie-2); overflow: hidden; }
 .arv-ramo:hover .arv-ramo-barra, .arv-ramo.sobre .arv-ramo-barra { background: var(--superficie); }
 .arv-ramo-barra i { display: block; height: 100%; border-radius: 2px; background: var(--arv-cor); transition: width 0.4s var(--curva); }
@@ -3108,3 +3113,18 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .rosto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rosto:not([data-sem-foto])::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); pointer-events: none; }
 .rosto .icone { color: var(--azulejo); }
+
+/* A página principal de um menu (ex.: "Hoje"), em cima, a toda a largura */
+.menu-destaque {
+  display: grid; grid-template-columns: 30px 1fr; grid-template-areas: "icone nome" "icone resumo"; gap: 2px 14px; align-items: center;
+  margin-bottom: 8px; padding: 14px 16px; border-radius: 14px; color: var(--tinta); text-decoration: none;
+  background: var(--azulejo-fundo); transition: background-color 0.18s var(--curva);
+}
+.menu-destaque .icone { grid-area: icone; color: var(--azulejo); transition: transform 0.4s var(--mola); }
+.menu-destaque:hover .icone { transform: scale(1.1) rotate(-4deg); }
+.menu-destaque:hover { background: color-mix(in srgb, var(--azulejo) 14%, var(--superficie)); }
+.menu-destaque-nome { grid-area: nome; font-size: 1.12rem; font-weight: 780; font-stretch: 110%; letter-spacing: -0.01em; }
+.menu-destaque-resumo { grid-area: resumo; font-size: 0.88rem; line-height: 1.4; color: var(--tinta-2); }
+.menu-destaque[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--azulejo); }
+.menu-temas-painel .menu-destaque { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s linear, transform 0.3s var(--curva), background-color 0.18s var(--curva); }
+.menu-temas[data-aberto] .menu-temas-painel .menu-destaque { opacity: 1; transform: none; transition-delay: 40ms; }

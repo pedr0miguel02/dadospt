@@ -13,6 +13,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "11 5 * * *"
+    # Nos dias úteis, outra vez depois das publicações das 11h do INE: as datas de atualização do
+    # próprio dia entram logo na página Hoje (as cópias renovam-se na madrugada seguinte).
+    - cron: "41 11 * * 1-5"
 
 permissions:
   contents: read
