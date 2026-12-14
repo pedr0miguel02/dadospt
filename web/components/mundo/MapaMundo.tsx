@@ -81,6 +81,7 @@ function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
   const rot = useRef<[number, number]>([-PORTUGAL[0], -PORTUGAL[1] + 4]);
   const vel = useRef<[number, number]>([0, 0]);
   const anim = useRef<number | null>(null);
+  const rodou = useRef(false);
   const arrasto = useRef<{ x: number; y: number; t: number; mexeu: number } | null>(null);
   const porId = useMemo(() => new Map(geo.formas.map((f) => [String(f.id), f])), [geo]);
   const proj = useMemo(() => geoOrthographic().scale(R).translate([R + M, R + M]).clipAngle(90).precision(0.6), []);
@@ -120,7 +121,11 @@ function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
     let d0 = ((alvo[0] - de[0] + 540) % 360) - 180;
     if (Math.abs(d0) < 0.01) d0 = 0;
     parar();
-    if (reduzido()) { rot.current = [de[0] + d0, alvo[1]]; desenhar(); return; }
+    // Ao abrir a página, o globo aparece logo virado para o país (sem rodar: a animação de abertura
+    // redesenhava todos os países em cada imagem enquanto a página ainda estava a carregar)
+    const primeira = !rodou.current;
+    rodou.current = true;
+    if (primeira || reduzido()) { rot.current = [de[0] + d0, alvo[1]]; desenhar(); return; }
     const t0 = performance.now(), dur = 900;
     const passo = (t: number) => {
       const k = Math.min(1, (t - t0) / dur);

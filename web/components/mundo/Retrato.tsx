@@ -15,7 +15,7 @@ import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
 
 import { Bandeira } from "./Bandeira";
 import { nome, ordenar, valorCurto, valorTxt } from "./comum";
-import { useContagem, useFlip, useVisivel } from "./movimento";
+import { useContagem, useFlip, usePerto, useVisivel } from "./movimento";
 
 const ALTURA = 46;
 const MARGEM = 10;
@@ -46,15 +46,20 @@ function enxame(xs: { x: number }[], r: number, meia: number): number[] {
   const y = new Array<number>(xs.length).fill(0);
   const postos: { x: number; y: number }[] = [];
   const d = 2 * r + 0.6, passo = r * 1.15;
+  const d2 = d * d;
   let inicio = 0;
   for (const [x, k] of ordem) {
     while (inicio < postos.length && postos[inicio].x < x - d) inicio++;
-    const vizinhos = postos.slice(inicio);
+    // Sem cópias nem listas novas a cada tentativa: esta conta corre para cada país de cada faixa
     let escolhido = 0, melhor = Infinity;
     for (let n = 0; n < 40; n++) {
       const off = n === 0 ? 0 : (n % 2 ? 1 : -1) * Math.ceil(n / 2) * passo;
       if (Math.abs(off) > meia) break;
-      const choques = vizinhos.filter((p) => (p.x - x) ** 2 + (p.y - off) ** 2 < d * d).length;
+      let choques = 0;
+      for (let j = inicio; j < postos.length && choques < melhor; j++) {
+        const p = postos[j];
+        if ((p.x - x) ** 2 + (p.y - off) ** 2 < d2) choques++;
+      }
       if (choques === 0) { escolhido = off; melhor = 0; break; }
       if (choques < melhor) { melhor = choques; escolhido = off; }
     }
@@ -87,9 +92,12 @@ function Faixa({ i, largura, ativa, onEscolher, realce, onRealce }: {
   i: IndicadorLeve; largura: number; ativa: boolean; onEscolher: (pais?: string) => void; realce: string | null; onRealce: (p: string | null) => void;
 }) {
   const [linha, visivel] = useVisivel<HTMLDivElement>();
+  // As contas do enxame e os ~200 pontos só se fazem quando a faixa se aproxima do ecrã (antes estão invisíveis)
+  const perto = usePerto(linha);
   const [sobre, setSobre] = useState<Ponto | null>(null);
   const r = largura < 420 ? 1.9 : 2.5;
   const pontos = useMemo(() => {
+    if (!perto) return { outros: [] as Ponto[], pt: undefined, ue: null, mundo: null, porPais: new Map<string, Ponto>() };
     const f = escala(i);
     const util = largura - 2 * MARGEM;
     const base = i.pontos.map(([pais, valor, ano]) => { const s = f(valor); return { pais, valor, ano, x: MARGEM + s.u * util, y: 0, fora: s.fora }; });
@@ -101,7 +109,7 @@ function Faixa({ i, largura, ativa, onEscolher, realce, onRealce }: {
     // A União Europeia e o mundo só aparecem quando caem dentro da escala (na população, por exemplo, ficam de fora)
     const marca = (v: [number, string] | null) => { if (!v) return null; const s = f(v[0]); return s.fora ? null : MARGEM + s.u * util; };
     return { outros, pt, ue: marca(i.ue), mundo: marca(i.mundo), porPais: new Map(base.map((p) => [p.pais, p])) };
-  }, [i, largura, r]);
+  }, [i, largura, r, perto]);
   const ord = useMemo(() => ordenar(i, i.pontos), [i]);
   const lugares = useMemo(() => new Map(ord.map((o) => [o.pais, o.lugar])), [ord]);
   const ptOrd = ord.find((o) => o.pais === "PT");

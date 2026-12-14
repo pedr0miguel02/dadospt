@@ -68,6 +68,20 @@ export function useContagem(alvo: number, chave: string, ativo = true, duracao =
 }
 
 /** Passa a verdadeiro (de vez) quando o elemento entra no ecrã. */
+/** O elemento já esteve a menos de ~um ecrã de distância? (Para só fazer as contas e desenhar perto do ecrã.) */
+export function usePerto<T extends HTMLElement>(ref: React.RefObject<T | null>): boolean {
+  const [perto, setPerto] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || perto) return;
+    if (!("IntersectionObserver" in window)) { setPerto(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setPerto(true); io.disconnect(); } }, { rootMargin: "700px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, perto]);
+  return perto;
+}
+
 export function useVisivel<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [visivel, setVisivel] = useState(false);

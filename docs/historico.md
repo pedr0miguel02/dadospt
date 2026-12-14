@@ -39,6 +39,17 @@ Contacto do projeto: lusometropt@outlook.pt (em
   em ambiente no INE). As recolhas das 6h, 11h, 14h e 19h e as recolhas extra estão em dia.
 - **Página inicial mais leve**: os ladrilhos das séries diárias e semanais levam só os últimos 14 valores (bastam
   para a variação face ao período anterior); antes levavam um ano.
+- **Auditoria de velocidade** (site publicado, telemóvel simulado: CPU 4× mais lenta, 4G lenta, sem cache; script
+  com Playwright que lê FCP, LCP, CLS e o tempo bloqueado pelas tarefas longas): nas 16 páginas mais pesadas, primeiro
+  conteúdo em 1,0–2,1 s, maior conteúdo em 1,2–2,7 s, CLS ≤ 0,09; tempo bloqueado de 190–490 ms na maioria. Piores:
+  `/mundo` (1,4 s), `/eleicoes/legislativas` (0,7 s) e `/meteorologia` (0,65 s).
+- **`/mundo`**: as contas do enxame e os ~6 000 pontos só se fazem quando cada faixa se aproxima do ecrã (`usePerto`
+  em `components/mundo/movimento.ts`; antes eram todas ao abrir, 8 400 elementos), o enxame deixou de criar listas a
+  cada tentativa, e o globo abre já virado para o país em vez de rodar 0,9 s a redesenhar os 154 países em cada
+  imagem. Tempo bloqueado de cerca de 1,6 s para 0,3–0,4 s (medido localmente); 3 200 elementos ao abrir.
+- **Por fazer, se for preciso**: as páginas dos combustíveis (433 kB comprimidos: as séries semanais dos 27 países
+  desde 2005, duas vezes, para a comparação europeia) e `/indicadores` (488 kB) ganhariam com a comparação pedida só
+  quando se abre.
 
 ## Desemprego registado por concelho, praias, óbitos por semana e a população no mundo (13 dez., noite)
 
