@@ -480,7 +480,8 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                 </ol>
                 {opcoes[opcao] && passos(opcoes[opcao])}
                 <p className="tr-nota">
-                  As distâncias a pé são em linha reta.
+                  É uma indicação a partir dos planos publicados pelos operadores: antes de viajar, confirme no operador. As
+                  distâncias a pé são em linha reta.
                   {caducados.map((r) => ` As linhas e as paragens da ${r.nome} são as do último plano que publicou (até ${dataCurta(r.validoAte)}).`).join("")}
                   {regiao === "lisboa"
                     ? " Só entram a Carris Metropolitana e o Metro de Lisboa: ficam de fora a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos e outras empresas."

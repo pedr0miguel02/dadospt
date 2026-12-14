@@ -62,6 +62,12 @@ export default function Termos() {
             resultados são aproximações para fins informativos: não substituem as liquidações, as simulações nem as decisões
             das entidades competentes (por exemplo, a Autoridade Tributária e Aduaneira ou o banco), que prevalecem sempre.
           </p>
+          <p>
+            O caminho entre dois pontos da página dos transportes públicos junta as linhas e as paragens que cada operador
+            publica no plano da sua rede. É uma indicação: as linhas podem mudar, ter desvios ou não funcionar em certos dias, e
+            o Lusómetro não tem ligação aos operadores. Antes de viajar, confirme no operador (Carris Metropolitana, Metro de
+            Lisboa, STCP ou Metro do Porto).
+          </p>
         </section>
 
         <section>
