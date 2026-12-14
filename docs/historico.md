@@ -25,6 +25,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   símbolos dos partidos, hemiciclo, mapas por concelho, distrito e NUTS III, localizador (no continente, o
   continente; nos Açores e na Madeira, só o arquipélago, em grande), pontos no mapa, listas, faixas no
   tempo (Presidentes e Governos desde 1974), redes de metro e o resultado dos simuladores.
+- A caixa do último valor de cada indicador (páginas próprias e as do INE, Eurostat e Banco de Portugal)
+  tem também o botão: a imagem repete a caixa (o número, o período anterior e o homólogo com a seta e
+  "melhorou"/"piorou", e a linha dos últimos períodos), na frequência que estiver escolhida no gráfico
+  (`components/Destaque.tsx`, peça `ultimo` em `web/lib/imagemPartilha.ts`).
 - Simuladores: a imagem lê no momento o formulário e o resultado que estão no ecrã
   (`web/lib/cartaoSimulador.ts`), com a mesma marcação nos 16 (`.sim-campos`, `.sim-resultado`).
 - Em todas as imagens (as novas, as dos indicadores, mapas, rankings e tabelas, e as de pré-visualização

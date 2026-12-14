@@ -16,7 +16,7 @@ interface Props {
   nomeFicheiro: () => string;
   titulo: string;
   /** O que se partilha: muda só os textos do menu. */
-  objeto?: "grafico" | "tabela" | "plano" | "pagina";
+  objeto?: "grafico" | "tabela" | "plano" | "pagina" | "valor";
   /** Página do gráfico para incorporar noutros sites (/incorporar/<indicador>), quando existe. */
   incorporar?: string | null;
 }
@@ -66,6 +66,7 @@ const TEXTOS = {
   tabela: { menu: "Partilhar esta tabela", ligacao: "Abre a tabela com este ano e esta ordem", imagem: "PNG com as linhas à vista, o ano, a unidade e a fonte", campo: "Ligação para esta tabela" },
   plano: { menu: "Partilhar este plano", ligacao: "Abre o planeador com estas escolhas", imagem: "PNG com os períodos, os dias a marcar e o calendário", campo: "Ligação para este plano" },
   pagina: { menu: "Partilhar esta página", ligacao: "Abre esta página", imagem: "PNG para as redes sociais, com a fonte e @lusometropt", campo: "Ligação para esta página" },
+  valor: { menu: "Partilhar este valor", ligacao: "Abre a página do indicador", imagem: "PNG com o último valor, as comparações e a fonte", campo: "Ligação para este indicador" },
 };
 
 export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "grafico", incorporar = null }: Props) {

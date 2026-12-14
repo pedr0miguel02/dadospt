@@ -604,6 +604,159 @@ async function pecaLocalizador(v: Extract<Visual, { tipo: "localizador" }>): Pro
 }
 
 // ---------------------------------------------------------------------------------------------
+// O último valor de um indicador (a caixa ao lado do título, na página do indicador)
+
+function pecaUltimo(v: Extract<Visual, { tipo: "ultimo" }>): Peca {
+  const X_COMP = 560;
+  const ALT_COMP = 92;
+  const topoEsq = 40 + (v.face ? 30 : 0) + 124 + (v.nota ? 30 : 0);
+  const topoDir = 10 + v.comparacoes.length * ALT_COMP;
+  const temLinha = v.serie.length > 2;
+  const altura = Math.max(topoEsq, topoDir) + (temLinha ? 34 + 170 + 34 : 10) + 12;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x = p.x + DENTRO;
+      let y = p.y + 40;
+      // O período: "Último valor  Novembro de 2026", e a comparação da taxa por baixo
+      letra(ctx, 500, 18);
+      ctx.fillStyle = c("--tinta-3");
+      ctx.fillText(v.rotulo, x, y);
+      const wr = ctx.measureText(v.rotulo).width;
+      letra(ctx, 750, 20);
+      ctx.fillStyle = c("--tinta");
+      ctx.fillText(v.periodo, x + wr + 12, y);
+      if (v.provisorio) {
+        const wp = ctx.measureText(v.periodo).width;
+        letra(ctx, 600, 14);
+        ctx.fillStyle = c("--tinta-3");
+        ctx.fillText("provisório", x + wr + 12 + wp + 12, y);
+      }
+      if (v.face) {
+        y += 30;
+        letra(ctx, 400, 18);
+        ctx.fillStyle = c("--tinta-3");
+        ctx.fillText(v.face, x, y);
+      }
+      // O número grande: o maior tamanho que cabe na coluna da esquerda
+      const wMax = X_COMP - DENTRO - 40;
+      const suf = v.sufixo ? ` ${v.sufixo}` : "";
+      let tam = 124;
+      for (; tam > 48; tam -= 4) {
+        letra(ctx, 820, tam, "semi-expanded");
+        const wv = ctx.measureText(v.valor).width;
+        letra(ctx, 600, Math.round(tam * 0.32));
+        if (wv + ctx.measureText(suf).width + 6 <= wMax) break;
+      }
+      y += 112;
+      letra(ctx, 820, tam, "semi-expanded");
+      ctx.fillStyle = c("--tinta");
+      ctx.fillText(v.valor, x, y);
+      if (suf) {
+        const wv = ctx.measureText(v.valor).width;
+        letra(ctx, 600, Math.round(tam * 0.32));
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(suf, x + wv + 6, y);
+      }
+      if (v.nota) {
+        letra(ctx, 400, 15);
+        ctx.fillStyle = c("--tinta-3");
+        ctx.fillText(partir(ctx, v.nota, wMax, 1)[0] ?? "", x, y + 30);
+      }
+      // As comparações, à direita: o período, o valor e a diferença com a seta e a palavra
+      const xc = p.x + X_COMP, xd = p.x + p.w - DENTRO;
+      let yc = p.y + 10;
+      v.comparacoes.forEach((cmp, i) => {
+        if (i) {
+          ctx.strokeStyle = c("--linha");
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(xc, yc + 0.5);
+          ctx.lineTo(xd, yc + 0.5);
+          ctx.stroke();
+        }
+        letra(ctx, 700, 20);
+        ctx.fillStyle = c("--tinta");
+        ctx.fillText(cmp.rotulo, xc, yc + 32);
+        letra(ctx, 400, 17);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(cmp.periodo, xc, yc + 58);
+        letra(ctx, 500, 18);
+        ctx.fillText(cmp.valor, xc, yc + 82);
+        // À direita: a palavra numa pastilha com contorno e, antes dela, a seta e a diferença
+        const cor = COR_JUIZO[cmp.tom];
+        let xr = xd;
+        if (cmp.juizo) {
+          letra(ctx, 600, 16);
+          const wj = ctx.measureText(cmp.juizo).width + 26;
+          ctx.strokeStyle = cor;
+          ctx.lineWidth = 1.5;
+          retanguloRedondo(ctx, xr - wj, yc + 38, wj, 30, 15);
+          ctx.stroke();
+          ctx.fillStyle = cor;
+          ctx.fillText(cmp.juizo, xr - wj + 13, yc + 58);
+          xr -= wj + 14;
+        }
+        if (cmp.variacao) {
+          letra(ctx, 750, 22);
+          ctx.fillStyle = c("--tinta");
+          ctx.textAlign = "right";
+          ctx.fillText(cmp.variacao, xr, yc + 60);
+          const wv = ctx.measureText(cmp.variacao).width;
+          ctx.fillStyle = cor;
+          letra(ctx, 700, 24);
+          ctx.fillText(cmp.sentido === "sobe" ? "↑" : cmp.sentido === "desce" ? "↓" : "→", xr - wv - 8, yc + 61);
+          ctx.textAlign = "left";
+        }
+        yc += ALT_COMP;
+      });
+      // A linha dos últimos períodos, com a área por baixo, a toda a largura
+      if (temLinha) {
+        const yTopo = p.y + Math.max(topoEsq, topoDir) + 34;
+        ctx.strokeStyle = c("--linha");
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, yTopo - 18 + 0.5);
+        ctx.lineTo(xd, yTopo - 18 + 0.5);
+        ctx.stroke();
+        const H = 150;
+        const lo = Math.min(...v.serie), hi = Math.max(...v.serie);
+        const d0 = lo === hi ? lo - 1 : lo - (hi - lo) * 0.06, d1 = lo === hi ? hi + 1 : hi + (hi - lo) * 0.06;
+        const px = (i: number) => x + 4 + (i / (v.serie.length - 1)) * (xd - x - 14);
+        const py = (val: number) => yTopo + H - ((val - d0) / (d1 - d0)) * H;
+        ctx.beginPath();
+        v.serie.forEach((val, i) => (i ? ctx.lineTo(px(i), py(val)) : ctx.moveTo(px(i), py(val))));
+        ctx.lineTo(px(v.serie.length - 1), yTopo + H);
+        ctx.lineTo(px(0), yTopo + H);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(36, 67, 181, 0.10)";
+        ctx.fill();
+        ctx.beginPath();
+        v.serie.forEach((val, i) => (i ? ctx.lineTo(px(i), py(val)) : ctx.moveTo(px(i), py(val))));
+        ctx.strokeStyle = c("--azulejo");
+        ctx.lineWidth = 3;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+        const ux = px(v.serie.length - 1), uy = py(v.serie[v.serie.length - 1]);
+        ctx.beginPath();
+        ctx.arc(ux, uy, 8, 0, Math.PI * 2);
+        ctx.fillStyle = c("--azulejo");
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = c("--superficie");
+        ctx.stroke();
+        letra(ctx, 400, 17);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(v.inicio, x, yTopo + H + 30);
+        ctx.textAlign = "right";
+        ctx.fillText(v.fim, xd, yTopo + H + 30);
+        ctx.textAlign = "left";
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Lista de textos (atos do Diário da República, feriados, sessões…)
 
 function pecaLista(v: Extract<Visual, { tipo: "lista" }>): Peca {
@@ -886,6 +1039,7 @@ async function peca(v: Visual): Promise<Peca> {
     case "numeros": return pecaNumeros(v.itens, v.colunas);
     case "barras": return pecaBarras(v);
     case "hemiciclo": return pecaHemiciclo(v);
+    case "ultimo": return pecaUltimo(v);
     case "pontos": return pecaPontos(v);
     case "localizador": return pecaLocalizador(v);
     case "lista": return pecaLista(v);

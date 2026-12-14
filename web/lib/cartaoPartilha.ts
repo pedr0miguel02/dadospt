@@ -50,6 +50,18 @@ export interface ParteResultado { rotulo: string; valor: number; texto: string; 
 
 export interface PontoMapa { lat: number; lon: number; regiao: "continente" | "acores" | "madeira"; cor: string; r?: number }
 
+export interface ComparacaoUltimo {
+  rotulo: string;
+  periodo: string;
+  valor: string;
+  /** "−0,34 p.p." (vazio numa quebra de série). */
+  variacao: string;
+  sentido: "sobe" | "desce" | "igual";
+  /** "melhorou", "piorou", "estável", "quebra de série" ou nada. */
+  juizo: string | null;
+  tom: "melhorou" | "piorou" | "neutro";
+}
+
 export interface SegmentoFaixa { de: number; ate: number; cor: string; texto?: string }
 
 export type Visual =
@@ -70,6 +82,12 @@ export type Visual =
   | { tipo: "resultado"; destaque?: { rotulo: string; valor: string; sufixo?: string }; titulo?: string; partes?: ParteResultado[]; linhas: { rotulo: string; valor: string }[] }
   | { tipo: "faixas"; inicio: number; fim: number; linhas: { rotulo: string; segmentos: SegmentoFaixa[] }[]; marcas?: number[] }
   | { tipo: "rede"; redes: { nome: string; detalhe?: string; linhas: { cor: string; tracos: [number, number][][] }[]; estacoes: [number, number][] }[] }
+  | {
+      /** A caixa do último valor de um indicador: o número, as duas comparações e a linha recente. */
+      tipo: "ultimo"; rotulo: string; periodo: string; face?: string; provisorio?: boolean; valor: string; sufixo?: string; nota?: string;
+      comparacoes: ComparacaoUltimo[];
+      serie: number[]; inicio: string; fim: string;
+    }
   | { tipo: "compor"; partes: Visual[] };
 
 export interface CartaoPartilha {

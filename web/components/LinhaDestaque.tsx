@@ -10,7 +10,8 @@ import { area, curveMonotoneX, line } from "d3-shape";
 import { meio, periodoLongo } from "@/lib/periodos";
 import type { Frequencia, Ponto } from "@/lib/tipos";
 
-const QUANTOS: Record<Frequencia, number> = { anual: 15, letivo: 15, semestral: 16, trimestral: 24, mensal: 60, semanal: 104, diaria: 365 };
+/** Quantos períodos a linha mostra, em cada frequência (também na imagem do valor). */
+export const QUANTOS: Record<Frequencia, number> = { anual: 15, letivo: 15, semestral: 16, trimestral: 24, mensal: 60, semanal: 104, diaria: 365 };
 const L = 600;
 const A = 100;
 

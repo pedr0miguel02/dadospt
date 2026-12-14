@@ -7,16 +7,18 @@
  */
 import { createContext, useCallback, useContext, useMemo, useRef, useState, ViewTransition } from "react";
 
-import { partesDoValor, sufixoFluxo, valorComUnidade } from "@/lib/formato";
+import type { CartaoPartilha, ComparacaoUltimo } from "@/lib/cartaoPartilha";
+import { numero, palavraPontos, partesDoValor, sufixoFluxo, unidadeCurta, valorComUnidade } from "@/lib/formato";
 import { faceAoPeriodo } from "@/lib/frases";
 import { anterior, converter, dataCurta, NOMES_FREQ_PLURAL, periodoLongo, POR_ANO } from "@/lib/periodos";
 import type { Agregacao, Frequencia, Ponto, SerieCliente } from "@/lib/tipos";
-import { variacaoDe } from "@/lib/variacao";
+import { variacaoDe, type Variacao as VariacaoValor } from "@/lib/variacao";
 import { usarSerieViva } from "@/lib/vivo";
 import { paginaDaFonte } from "@/lib/fonte";
 
 
-import { LinhaDestaque } from "./LinhaDestaque";
+import { LinhaDestaque, QUANTOS } from "./LinhaDestaque";
+import { Partilhar } from "./Partilhar";
 import { Rolo } from "./Rolo";
 import { Variacao } from "./Variacao";
 
@@ -76,6 +78,22 @@ function notaAgregacao(agregacao: Agregacao | null, periodo: string, freq: Frequ
 
 const subAnualDe = (f: Frequencia) => f !== "anual" && f !== "letivo";
 
+/** A diferença como na caixa: "−0,34 p.p.", com a seta e a palavra (a mesma escrita de components/Variacao). */
+function comparacaoParaImagem(v: VariacaoValor, rotulo: string, periodo: string, valor: string, unidade: string): ComparacaoUltimo {
+  if (v.quebra && v.juizo === null) return { rotulo, periodo, valor, variacao: "", sentido: "igual", juizo: "quebra de série", tom: "neutro" };
+  const abs = v.unidade === "abs" && unidade ? partesDoValor(Math.abs(v.diferenca), unidade, v.casas) : null;
+  const suf = v.unidade === "pp" ? palavraPontos(unidade) : v.unidade === "%" ? "%" : abs ? unidadeCurta(abs.sufixo) : unidade ? unidadeCurta(unidade) : "";
+  const sinal = v.direcao === "sobe" ? "+" : v.direcao === "desce" ? "−" : "";
+  const texto = v.direcao === "estavel" ? "sem alteração" : `${sinal}${abs ? abs.numero : numero(Math.abs(v.diferenca), v.casas)}${suf ? `${suf === "%" ? "\u202f" : "\u00a0"}${suf}` : ""}`;
+  const juizo = v.juizo === "melhorou" ? "melhorou" : v.juizo === "piorou" ? "piorou" : v.juizo === "estavel" ? "estável" : null;
+  return {
+    rotulo, periodo, valor, variacao: texto,
+    sentido: v.direcao === "sobe" ? "sobe" : v.direcao === "desce" ? "desce" : "igual",
+    juizo: v.quebra ? "quebra de série" : juizo,
+    tom: v.juizo === "melhorou" ? "melhorou" : v.juizo === "piorou" ? "piorou" : "neutro",
+  };
+}
+
 interface Props {
   slug: string;
   serie: SerieCliente;
@@ -120,14 +138,50 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado }: Props
   const fm = fonteMostrada ?? fonte;
   const url = paginaDaFonte(fm);
 
+  // A imagem da caixa, feita no momento com o que está à vista (a mesma frequência e as mesmas contas)
+  const maiuscula = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
+  const cartao = (): CartaoPartilha => {
+    const pts = pontos.filter((x) => x[1] !== null).slice(-QUANTOS[freq]);
+    return {
+      titulo: s.nome,
+      subtitulo: `Portugal: o último valor publicado e a comparação com o período anterior${comparacoes.length > 1 ? " e com o mesmo período do ano anterior" : ""}.`,
+      fonte: `Fonte: ${fm.entidade}${!fonteMostrada && publicado ? `, publicado a ${dataCurta(publicado)}` : ""}`,
+      endereco: `lusometro.pt${window.location.pathname}`,
+      ficheiro: `${slug}-${ult[0]}`,
+      visual: {
+        tipo: "ultimo",
+        rotulo: "Último valor",
+        periodo,
+        face: face ?? undefined,
+        provisorio: !!ult[2],
+        valor: p0.numero,
+        sufixo: sufixo || undefined,
+        nota: nota ?? undefined,
+        comparacoes: comparacoes.map(({ v, rotulo }) => comparacaoParaImagem(v, rotulo, maiuscula(periodoLongo(v.anterior[0], freq)), valorComUnidade(v.anterior[1] as number, s.unidade, s.casas), s.unidade)),
+        serie: pts.map((x) => x[1] as number),
+        inicio: pts.length ? periodoLongo(pts[0][0], freq) : "",
+        fim: pts.length ? periodoLongo(pts[pts.length - 1][0], freq) : "",
+      },
+    };
+  };
+
   return (
     <div className="indicador-resposta">
-      <p className="valor-periodo">
-        <span className="valor-periodo-rotulo">Último valor</span>
-        <strong>{periodo}</strong>
-        {face && <span className="valor-periodo-face">{face}</span>}
-        {ult[2] ? <span className="valor-provisorio">provisório</span> : null}
-      </p>
+      <div className="valor-periodo-linha">
+        <p className="valor-periodo">
+          <span className="valor-periodo-rotulo">Último valor</span>
+          <strong>{periodo}</strong>
+          {face && <span className="valor-periodo-face">{face}</span>}
+          {ult[2] ? <span className="valor-provisorio">provisório</span> : null}
+        </p>
+        <Partilhar
+          ligacao={() => window.location.href.split("#")[0]}
+          imagem={async () => (await import("@/lib/imagemPartilha")).desenharCartao(cartao())}
+          nomeFicheiro={() => `lusometro-${cartao().ficheiro}.png`}
+          titulo={s.nome}
+          objeto="valor"
+        />
+      </div>
       <ViewTransition name={`numero-${slug}`} share="morfar" default="none">
         <p className="numero-grande">
           <Rolo texto={p0.numero} />

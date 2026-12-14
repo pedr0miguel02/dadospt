@@ -3139,3 +3139,8 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .titulo-seccao-linha { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
 .titulo-seccao-linha > .titulo-seccao { margin-bottom: 0; }
 .titulo-seccao-linha { margin-bottom: 20px; }
+
+/* A caixa do último valor: o período à esquerda e o botão Partilhar à direita */
+.valor-periodo-linha { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 12px; }
+.valor-periodo-linha > .valor-periodo { flex: 1 1 auto; min-width: 0; }
+.valor-periodo-linha > .partilhar { margin-left: auto; flex-shrink: 0; margin-top: -4px; }
