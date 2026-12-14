@@ -292,6 +292,22 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         </div>
       );
     }
+  } else if (escolha?.tipo === "lugar" && dados) {
+    const c = dados.conhecidos[escolha.i];
+    if (c) {
+      const p = { x: c.x, y: c.y };
+      cartao = (
+        <div className="tr-cartao" role="dialog" aria-label={c.nome}>
+          <button type="button" className="tr-cartao-fechar" onClick={() => setEscolha(null)} aria-label="Fechar">×</button>
+          <p className="tr-cartao-paragem">{c.nome}</p>
+          <p className="tr-cartao-meta">{c.tipo}</p>
+          <div className="tr-cartao-acoes">
+            <button type="button" onClick={() => definir("origem", { ...p, nome: c.nome })}>Partir daqui</button>
+            <button type="button" onClick={() => definir("destino", { ...p, nome: c.nome })}>Chegar aqui</button>
+          </div>
+        </div>
+      );
+    }
   } else if (escolha?.tipo === "paragem" && dados) {
     const r = dados.redes[escolha.rede];
     if (r) {
@@ -492,8 +508,9 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
           </div>
         )}
         <p className="tr-mapa-nota">
-          Cada ponto cinzento é uma paragem de autocarro e cada círculo branco uma estação de metro; cada traço é uma linha, com a
-          cor do operador. Arraste com um dedo, aproxime com dois ou com dois toques; toque numa paragem ou numa linha para a ver.
+          Cada ponto cinzento é uma paragem de autocarro, cada círculo branco uma estação de metro e cada quadrado roxo um lugar
+          conhecido (estádios, museus, hospitais, estações de comboio…); cada traço é uma linha, com a cor do operador. Arraste
+          com um dedo, aproxime com dois ou com dois toques; toque num lugar, numa paragem ou numa linha para a ver.
         </p>
       </section>
 

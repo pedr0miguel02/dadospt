@@ -65,7 +65,9 @@ export default function PaginaTransportes() {
               paragens a pé de distância (no máximo um quilómetro em cada ponta e 350 metros nas mudanças) e põe primeiro os mais
               rápidos e os das linhas com mais serviço, segundo o plano; as distâncias a pé são em linha reta. O mapa de fundo é o
               da Carta Administrativa Oficial de Portugal, com os estuários das massas de água de transição da Agência Portuguesa
-              do Ambiente. Os nomes escritos todos em maiúsculas nos planos aparecem em maiúsculas e minúsculas.
+              do Ambiente; os lugares conhecidos (estádios, museus, hospitais, universidades, estações de comboio e outros) vêm
+              do Wikidata, só os que têm página na Wikipédia. Os nomes escritos todos em maiúsculas nos planos aparecem em
+              maiúsculas e minúsculas.
             </Info>
           </p>
         </header>
@@ -85,7 +87,8 @@ export default function PaginaTransportes() {
             <a href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop" rel="noopener">CAOP 2025</a> (Direção-Geral do
             Território, licença CC BY 4.0) e{" "}
             <a href="https://dados.gov.pt/pt/datasets/massas-de-agua-superficiais-de-transicao-de-portugal-continental-conjunto-de-dados-geografico-sniamb-2" rel="noopener">águas de transição</a>{" "}
-            da Agência Portuguesa do Ambiente. Os indicadores dos transportes estão no tema <Link href="/temas/transportes">Transportes</Link>.
+            da Agência Portuguesa do Ambiente; lugares conhecidos do <a href="https://www.wikidata.org/" rel="noopener">Wikidata</a>{" "}
+            (domínio público, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt" rel="noopener">CC0</a>). Os indicadores dos transportes estão no tema <Link href="/temas/transportes">Transportes</Link>.
           </span>
         </p>
       </div>

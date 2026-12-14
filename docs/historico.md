@@ -13,6 +13,27 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Lugares conhecidos no mapa dos transportes e revisão das fontes (14 dez., 2h30)
+
+- **Pedido do autor**: poder escolher o destino por lugares conhecidos (ex.: Estádio José Alvalade) sem adivinhar onde
+  ficam. Fonte escolhida por ele: **Wikidata** (CC0; não é fonte oficial, mas não há fonte oficial com estes lugares
+  para as duas áreas; os portais das câmaras só têm equipamentos municipais das duas cidades).
+- `pipeline/pipeline/lugares.py` (recolha extra `lugares`, uma vez por semana) → `data/transportes/lugares-<região>.json`:
+  consulta SPARQL com `wikibase:box` (caixa de cada região) e as classes de 14 tipos (estádio, aeroporto, estação de
+  comboio, terminal fluvial, hospital, universidade, centro comercial, museu, mercado, teatro, praça, parque, praia,
+  monumento), nome em português, sem os extintos (P576); um tipo por lugar (o primeiro da lista); mínimo de páginas na
+  Wikipédia: 1 (3 nos monumentos, 2 nos parques, teatros e praias). Lisboa ~560 lugares, Porto ~270.
+- No mapa: quadrados roxos (`--tr-lugar`), com nome abaixo de 25 m/píxel; todos abaixo de 5 m/píxel, os com 4 ou mais
+  Wikipédias abaixo de 15 e os com 12 ou mais abaixo de 40; tocar abre um cartão com «Partir daqui / Chegar aqui». Na procura entram com o tipo («Estádio») e pesam
+  mais do que as freguesias; escolher um ponto no mapa a menos de 150 m de um lugar dá-lhe o nome do lugar.
+- **Revisão das fontes dos transportes** (pedido do autor): Carris Metropolitana CC BY 4.0 (repositório do GTFS; em
+  dados.gov.pt o conjunto aparece sem licença indicada), Metro de Lisboa CC BY 4.0 (dados.gov.pt), STCP CC0 (portal do
+  Porto), Metro do Porto sem licença escrita no portal atual (CC0 no antigo) e empresa pública de transportes, abrangida
+  pela reutilização da Lei 26/2016 alterada pela Lei 68/2021 (transpõe a Diretiva 2019/1024, que inclui as empresas
+  públicas); CAOP e águas de transição da APA CC BY 4.0; Wikidata CC0. Atribuição com ligação à licença e indicação das
+  alterações no rodapé da página e em /fontes; sem logótipos dos operadores. Acrescentado aviso de que o caminho é uma
+  indicação a confirmar no operador (página e termos).
+
 ## Transportes sem horários e linhas amarelas com texto a preto (14 dez., 2h)
 
 - **Pedido do autor: nada de horários** em /transportes, só linhas, paragens e o caminho entre dois pontos. Saíram os

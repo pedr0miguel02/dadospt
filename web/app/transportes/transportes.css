@@ -1,11 +1,11 @@
 /* Transportes públicos (app/transportes/page.tsx; prefixo tr-) */
 .pagina-transportes {
   padding-bottom: 48px;
-  --tr-paragem: #8f98a3; --tr-mar: #d3e1e8; --tr-terra: #f8f8f4; --tr-costa: #a9bfca; --tr-limite: #b9bfc4;
+  --tr-paragem: #8f98a3; --tr-lugar: #6a4c93; --tr-mar: #d3e1e8; --tr-terra: #f8f8f4; --tr-costa: #a9bfca; --tr-limite: #b9bfc4;
 }
-:root[data-theme="dark"] .pagina-transportes { --tr-paragem: #6c7784; --tr-mar: #070b10; --tr-terra: #1a222c; --tr-costa: #31475a; --tr-limite: #3d4a57; }
+:root[data-theme="dark"] .pagina-transportes { --tr-paragem: #6c7784; --tr-lugar: #c4a6ee; --tr-mar: #070b10; --tr-terra: #1a222c; --tr-costa: #31475a; --tr-limite: #3d4a57; }
 @media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) .pagina-transportes { --tr-paragem: #6c7784; --tr-mar: #070b10; --tr-terra: #1a222c; --tr-costa: #31475a; --tr-limite: #3d4a57; }
+  :root:where(:not([data-theme="light"])) .pagina-transportes { --tr-paragem: #6c7784; --tr-lugar: #c4a6ee; --tr-mar: #070b10; --tr-terra: #1a222c; --tr-costa: #31475a; --tr-limite: #3d4a57; }
 }
 html.tr-sem-rolar, html.tr-sem-rolar body { overflow: hidden; }
 

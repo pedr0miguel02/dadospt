@@ -5,7 +5,7 @@
  */
 import {
   bordaLinha, corSite, descodificar, semAcentos,
-  type LinhaCarris, type MapaBase, type MapaCarris, type Modo, type Percurso, type RedeGtfsMapa, type Regiao, type TracadosCarris,
+  type LinhaCarris, type LugarConhecido, type MapaBase, type MapaCarris, type Modo, type Percurso, type RedeGtfsMapa, type Regiao, type TracadosCarris,
 } from "@/lib/transportesTipos";
 
 export interface Desenho {
@@ -39,6 +39,9 @@ export interface RedeCliente {
 
 export interface Rotulo { nome: string; x: number; y: number; area: number; municipio?: string }
 
+/** Um lugar conhecido no mapa (estádio, museu, hospital, estação…): `links` é o número de Wikipédias que o têm. */
+export interface Conhecido { nome: string; tipo: string; x: number; y: number; links: number }
+
 export interface DadosRegiao {
   regiao: Regiao;
   caixa: [number, number, number, number];
@@ -47,6 +50,7 @@ export interface DadosRegiao {
   limites: Path2D;
   municipios: Rotulo[];
   freguesias: Rotulo[];
+  conhecidos: Conhecido[];
   /** O enquadramento inicial: as paragens de todas as redes */
   x0: number; y0: number; x1: number; y1: number;
   /** Os limites do mapa de base (para não se perder o mapa ao arrastar) */
@@ -78,7 +82,10 @@ function caminho(aneis: Float32Array[], fechar: boolean): Path2D {
 }
 
 export async function carregarRegiao(regiao: Regiao): Promise<DadosRegiao> {
-  const base = await pedir<MapaBase>(`/dados/transportes/mapa-${regiao}.json`);
+  const [base, lugaresJ] = await Promise.all([
+    pedir<MapaBase>(`/dados/transportes/mapa-${regiao}.json`),
+    pedir<{ lugares: LugarConhecido[] }>(`/dados/transportes/lugares-${regiao}.json`).catch(() => ({ lugares: [] as LugarConhecido[] })),
+  ]);
   const [lon0, lat0, lon1, lat1] = base.caixa;
   const cosf = Math.cos((((lat0 + lat1) / 2) * Math.PI) / 180);
   const passo = base.passo;
@@ -89,6 +96,9 @@ export async function carregarRegiao(regiao: Regiao): Promise<DadosRegiao> {
   };
   const terra = caminho(base.terra.map((t) => emMundo(t)), true);
   const limites = caminho(base.limites.map((t) => emMundo(t)), false);
+  const conhecidos: Conhecido[] = lugaresJ.lugares
+    .filter(([, , lon, lat]) => lon > lon0 && lon < lon1 && lat > lat0 && lat < lat1)
+    .map(([nome, tipo, lon, lat, links]) => ({ nome, tipo, x: (lon - lon0) * passo * cosf, y: (lat1 - lat) * passo, links }));
   const rotulos = (l: (MapaBase["municipios"][number] | MapaBase["freguesias"][number])[]) =>
     l.map(([, nome, x, y, area, municipio]) => ({ nome, x: x * cosf, y, area, municipio: municipio as string | undefined }));
 
@@ -137,7 +147,7 @@ export async function carregarRegiao(regiao: Regiao): Promise<DadosRegiao> {
     x0 = Math.min(x0, r.X[i]); x1 = Math.max(x1, r.X[i]); y0 = Math.min(y0, r.Y[i]); y1 = Math.max(y1, r.Y[i]);
   }
   return {
-    regiao, caixa: base.caixa, cosf, terra, limites, municipios: rotulos(base.municipios), freguesias: rotulos(base.freguesias),
+    regiao, caixa: base.caixa, cosf, terra, limites, municipios: rotulos(base.municipios), freguesias: rotulos(base.freguesias), conhecidos,
     x0, y0, x1, y1, largura: (lon1 - lon0) * passo * cosf, altura: (lat1 - lat0) * passo, redes,
   };
 }
@@ -182,6 +192,7 @@ export function lugares(d: DadosRegiao): Lugar[] {
       });
     }
   }
+  for (const c of d.conhecidos) saida.push({ nome: c.nome, detalhe: c.tipo, x: c.x, y: c.y, peso: 350 + c.links * 4, chave: `c|${c.nome}|${c.x}`, procura: semAcentos(c.nome) });
   for (const m of d.municipios) saida.push({ nome: m.nome, detalhe: "Município", x: m.x, y: m.y, peso: 300, chave: `m|${m.nome}`, procura: semAcentos(m.nome) });
   for (const f of d.freguesias) saida.push({ nome: f.nome, detalhe: f.municipio ? `Freguesia, ${f.municipio}` : "Freguesia", x: f.x, y: f.y, peso: 200, chave: `f|${f.nome}|${f.x}`, procura: semAcentos(f.nome) });
   return saida;
@@ -201,8 +212,12 @@ export function procurarLugares(todos: Lugar[], texto: string, max = 8): Lugar[]
   return pontuados.slice(0, max).map(([, l]) => l);
 }
 
-/** O nome de um ponto escolhido no mapa: a paragem mais perto (a menos de 250 m) ou a freguesia. */
+/** O nome de um ponto escolhido no mapa: um lugar conhecido (a menos de 150 m), a paragem mais perto (a menos de
+ * 250 m) ou a freguesia. */
 export function nomeDoPonto(d: DadosRegiao, x: number, y: number): string {
+  let conhecido = "", dc = (150 / 11.12) ** 2;
+  for (const c of d.conhecidos) { const d2 = (c.x - x) ** 2 + (c.y - y) ** 2; if (d2 < dc) { dc = d2; conhecido = c.nome; } }
+  if (conhecido) return conhecido;
   let melhor = "", dist = (250 / 11.12) ** 2;
   for (const r of d.redes) {
     if (!r.nomes) continue;

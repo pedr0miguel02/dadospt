@@ -6,7 +6,7 @@ import path from "node:path";
 
 import { pastaDados } from "./dados";
 import type {
-  LinhaCarris, MapaBase, MapaCarris, MunicipioCarris, Percurso, RedeGtfsMapa, RedeInfo, Regiao, ResumoCarris, ResumoRegiao, TracadosCarris,
+  LinhaCarris, LugarConhecido, MapaBase, MapaCarris, MunicipioCarris, Percurso, RedeGtfsMapa, RedeInfo, Regiao, ResumoCarris, ResumoRegiao, TracadosCarris,
 } from "./transportesTipos";
 
 export interface RedeCarris {
@@ -98,6 +98,11 @@ export function mapaBase(regiao: Regiao): MapaBase | null {
   const m = ler<MapaBase & Record<string, unknown>>(`mapa-${regiao}.json`);
   if (!m) return null;
   return { caixa: m.caixa, passo: m.passo, terra: m.terra, limites: m.limites, municipios: m.municipios, freguesias: m.freguesias };
+}
+
+/** Os lugares conhecidos de uma região (estádios, museus, hospitais, estações…), do Wikidata. */
+export function lugaresConhecidos(regiao: Regiao): { lugares: LugarConhecido[] } {
+  return { lugares: ler<{ lugares: LugarConhecido[] }>(`lugares-${regiao}.json`)?.lugares ?? [] };
 }
 
 export function percursosRede(chave: string): { percursos: Percurso[] } {

@@ -16,7 +16,7 @@ import { METROS_POR_UNIDADE } from "@/lib/transportesTipos";
 import type { DadosRegiao } from "./dadosRegiao";
 import type { Grafo, Opcao, Ponto } from "./planeador";
 
-export type Escolha = { tipo: "linha"; rede: number; id: string } | { tipo: "paragem"; rede: number; i: number } | null;
+export type Escolha = { tipo: "linha"; rede: number; id: string } | { tipo: "paragem"; rede: number; i: number } | { tipo: "lugar"; i: number } | null;
 export type QualPonto = "origem" | "destino";
 
 export interface ControloMapa {
@@ -48,14 +48,17 @@ interface Props {
 const MARGEM = 0.3; // da camada guardada, à volta do ecrã, para se ver o mapa ao arrastar
 const MPP_MINIMO = 1.3; // metros por píxel com o mapa todo aproximado
 
-interface Cores { mar: string; terra: string; costa: string; limite: string; paragem: string; tinta: string; tinta2: string; tinta3: string; fundo: string; letra: string }
+/** Os lugares conhecidos aparecem ao aproximar; mais afastado, só os mais conhecidos. */
+const lugarVisivel = (links: number, mpp: number) => mpp < 5 || (mpp < 15 && links >= 4) || (mpp < 40 && links >= 12);
+
+interface Cores { mar: string; terra: string; costa: string; limite: string; paragem: string; lugar: string; tinta: string; tinta2: string; tinta3: string; fundo: string; letra: string }
 
 function lerCores(el: HTMLElement): Cores {
   const cs = getComputedStyle(el);
   const v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d;
   return {
     mar: v("--tr-mar", "#d6e3e9"), terra: v("--tr-terra", "#f6f6f2"), costa: v("--tr-costa", "#b9c9d1"), limite: v("--tr-limite", "#c3c8cc"),
-    paragem: v("--tr-paragem", "#8f98a3"), tinta: v("--tinta", "#18202b"), tinta2: v("--tinta-2", "#3c4652"), tinta3: v("--tinta-3", "#56606c"),
+    paragem: v("--tr-paragem", "#8f98a3"), lugar: v("--tr-lugar", "#6a4c93"), tinta: v("--tinta", "#18202b"), tinta2: v("--tinta-2", "#3c4652"), tinta3: v("--tinta-3", "#56606c"),
     fundo: v("--superficie", "#ffffff"), letra: getComputedStyle(document.body).fontFamily,
   };
 }
@@ -168,7 +171,17 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
       }
     }
 
-    // Nomes: municípios, estações, freguesias e, bem perto, as paragens; sem se sobreporem
+    // Lugares conhecidos: um quadrado pequeno
+    const ladoL = mpp > 15 ? 7 : 9;
+    for (const c of dados.conhecidos) {
+      if (!lugarVisivel(c.links, mpp)) continue;
+      const x = c.x * v.s + v.tx, y = c.y * v.s + v.ty;
+      if (x < -10 || y < -10 || x > w + 10 || y > h + 10) continue;
+      g.beginPath(); g.roundRect(x - ladoL / 2, y - ladoL / 2, ladoL, ladoL, 2);
+      g.fillStyle = cores.lugar; g.fill(); g.lineWidth = 1.5; g.strokeStyle = cores.fundo; g.stroke();
+    }
+
+    // Nomes: municípios, estações, lugares conhecidos, freguesias e, bem perto, as paragens; sem se sobreporem
     const ocupados: [number, number, number, number][] = [];
     const livre = (x0: number, y0: number, x1: number, y1: number) => {
       for (const [a, b, c, d] of ocupados) if (x0 < c && x1 > a && y0 < d && y1 > b) return false;
@@ -193,6 +206,11 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
         ocupados.push([x - raio - 1, y - raio - 1, x + raio + 1, y + raio + 1]);
       }
     }
+    for (const c of dados.conhecidos) {
+      if (!lugarVisivel(c.links, mpp)) continue;
+      const x = c.x * v.s + v.tx, y = c.y * v.s + v.ty;
+      ocupados.push([x - ladoL / 2 - 1, y - ladoL / 2 - 1, x + ladoL / 2 + 1, y + ladoL / 2 + 1]);
+    }
     const municipios = dados.municipios.filter((m) => m.area > (mpp > 70 ? 40 : 0));
     for (const m of municipios) escrever(m.nome, m.x * v.s + v.tx, m.y * v.s + v.ty, mpp > 60 ? 12 : 13.5, 700, cores.tinta2, "center", cores.terra);
     if (mpp < 32) {
@@ -203,6 +221,12 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
           if (!r.nomes[i]) continue;
           escrever(r.nomes[i], r.X[i] * v.s + v.tx + raio + 4, r.Y[i] * v.s + v.ty + 4, 12, 650, cores.tinta, "left", cores.terra);
         }
+      }
+    }
+    if (mpp < 25) {
+      for (const c of dados.conhecidos) {
+        if (!lugarVisivel(c.links, mpp)) continue;
+        escrever(c.nome, c.x * v.s + v.tx + ladoL / 2 + 4, c.y * v.s + v.ty + 4, 11.5, 650, cores.lugar, "left", cores.terra);
       }
     }
     if (mpp < 40) {
@@ -257,6 +281,14 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
         for (const a of dz.pontos) traco(a, dz.cor, larg, dz.borda ?? cores.fundo);
         const rr = Math.min(5, Math.max(2.6, 2 + 12 / mpp));
         for (const i of r.paragensDaLinha.get(esc.id) ?? []) circulo(r.X[i], r.Y[i], rr, cores.fundo, dz.cor, 1.6);
+      }
+    }
+    if (esc?.tipo === "lugar") {
+      const c = dados.conhecidos[esc.i];
+      if (c) {
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.beginPath(); g.arc(c.x * v.s + v.tx, c.y * v.s + v.ty, 11, 0, Math.PI * 2);
+        g.lineWidth = 2.5; g.strokeStyle = cores.lugar; g.stroke();
       }
     }
     if (esc?.tipo === "paragem") {
@@ -429,6 +461,14 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
     const qual = estado.current.aEscolher;
     if (qual) { aoPonto(qual, { x: (px - v.tx) / v.s, y: (py - v.ty) / v.s }); return; }
     setMenu(null);
+    const mpp = METROS_POR_UNIDADE / v.s;
+    let lugar = -1, dlug = 14 * 14;
+    dados.conhecidos.forEach((c, i) => {
+      if (!lugarVisivel(c.links, mpp)) return;
+      const d2 = (c.x * v.s + v.tx - px) ** 2 + (c.y * v.s + v.ty - py) ** 2;
+      if (d2 < dlug) { dlug = d2; lugar = i; }
+    });
+    if (lugar >= 0) { aoEscolher({ tipo: "lugar", i: lugar }); return; }
     // Estações primeiro (mais fáceis de acertar), depois paragens
     let melhor: { rede: number; i: number } | null = null, dist = Infinity;
     dados.redes.forEach((r, ri) => {

@@ -58,6 +58,9 @@ export interface MapaBase {
   freguesias: [string, string, number, number, number, string][];
 }
 
+/** Um lugar conhecido (Wikidata): [nome, tipo, longitude, latitude, páginas na Wikipédia] */
+export type LugarConhecido = [string, string, number, number, number];
+
 /** [linha, viagens no dia de referência, paragens pela ordem, minutos desde a primeira paragem] */
 export type Percurso = [string, number, number[], number[]];
 
