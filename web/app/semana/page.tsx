@@ -14,6 +14,8 @@ import type { Frequencia } from "@/lib/tipos";
 import { semQuebraNoHifen } from "@/lib/texto";
 import { estadoDe } from "@/lib/variacao";
 
+import { cartaoSemana } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Esta semana em números",
   description: "Os valores novos dos indicadores oficiais sobre Portugal nos últimos sete dias, com a variação e a evolução de cada um, e o que se espera na semana seguinte.",
@@ -74,6 +76,7 @@ function dados(hoje: string) {
 }
 
 export default function Semana() {
+  const cartao = cartaoSemana();
   const hoje = hojeLisboa();
   const { inicio, novos, seguintes } = dados(hoje);
   const recolha = ultimaRecolha();
@@ -97,9 +100,12 @@ export default function Semana() {
   return (
     <Pagina>
       <div className="pagina-semana">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca semana-cabeca">
           <h1>Esta semana em números</h1>
           <p className="tema-resumo">

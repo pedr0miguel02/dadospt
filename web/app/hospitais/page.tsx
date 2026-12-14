@@ -11,6 +11,8 @@ import { dataHora, periodoLongo } from "@/lib/periodos";
 
 import "./hospitais.css";
 
+import { cartaoHospitais } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Hospitais do SNS perto de si",
   description: "Os hospitais e as unidades locais de saúde do SNS no mapa, os mais perto de si e como está cada um: consultas e cirurgias dentro do prazo, dias antes da cirurgia, cirurgias em ambulatório e ocupação do internamento.",
@@ -18,17 +20,21 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaHospitais() {
+  const cartao = cartaoHospitais();
   const d = dadosHospitais();
   if (!d) notFound();
   const periodos = [...new Set(d.indicadores.map((i) => i.periodo))];
   return (
     <Pagina>
       <div className="pagina-tema pagina-hospitais">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/temas/saude">Saúde</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/temas/saude">Saúde</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="saude" tamanho={56} classe="tema-icone" />
           <h1>Hospitais do SNS perto de si</h1>

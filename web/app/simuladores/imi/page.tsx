@@ -12,6 +12,7 @@ import type { TaxaImi } from "@/lib/simuladoresCalc";
 import { concelhos as todosConcelhos, DISTRITOS } from "@/lib/territorio";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "IMI: simulador e taxas por concelho",
   description: "Simulador do IMI a partir do valor patrimonial tributário da caderneta predial, com as taxas de cada município desde 2003 num mapa. Dados da Autoridade Tributária.",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Imi() {
+  const cartao = { titulo: "IMI: quanto se paga", endereco: "lusometro.pt/simuladores/imi", ficheiro: "simulador-imi" };
   const dados = dadosImi();
   if (!dados) notFound();
   const lista = await todosConcelhos();
@@ -40,11 +42,14 @@ export default async function Imi() {
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>IMI</h1>
           <p className="tema-resumo">

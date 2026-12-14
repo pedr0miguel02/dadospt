@@ -4,6 +4,8 @@ import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";
 import { CONTACTO } from "@/lib/site";
 
+import { cartaoIndice } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Termos de utilização",
   description: "Condições de utilização do Lusómetro: natureza informativa dos dados, fontes oficiais, reutilização, responsabilidade e contacto.",
@@ -11,12 +13,16 @@ export const metadata: Metadata = {
 };
 
 export default function Termos() {
+  const cartao = cartaoIndice("Os termos de utilização do Lusómetro", "O que é o site, a natureza informativa dos dados, os simuladores, a reutilização e o contacto.", ["1. O site", "2. Natureza da informação", "3. Simuladores", "4. Exatidão e disponibilidade", "5. Responsabilidade", "6. Reutilização", "7. Ligações externas", "8. Alterações e lei aplicável", "9. Contacto"], "termos");
   return (
     <Pagina>
       <div className="pagina-texto">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Termos de utilização</h1>
           <p className="tema-resumo">Última atualização: 14 de dezembro de 2026.</p>

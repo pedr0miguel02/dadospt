@@ -9,6 +9,7 @@ import { numero } from "@/lib/formato";
 import { PARAMETROS } from "@/lib/irsCalc";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Simulador do IRS 2025 (entrega em 2026) e 2026",
   description:
@@ -19,16 +20,20 @@ export const metadata: Metadata = {
 const CIRS = "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/codigo-do-irs-indice.aspx";
 
 export default function Irs() {
+  const cartao = { titulo: "IRS: reembolso ou pagamento", endereco: "lusometro.pt/simuladores/irs", ficheiro: "simulador-irs" };
   const a = PARAMETROS[2025];
   const b = PARAMETROS[2026];
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>IRS</h1>
           <p className="tema-resumo">

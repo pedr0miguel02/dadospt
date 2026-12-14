@@ -17,6 +17,8 @@ import { MESES, MESES_CURTOS } from "@/lib/calendario";
 import { dataHora } from "@/lib/periodos";
 import type { Concelho } from "@/lib/territorio";
 
+import { cartaoFinancasCamaras } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const eurosCurto = (v: number) => (v >= 1e9
   ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
@@ -37,6 +39,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
   ffd: DadosFfd | null;
 }) {
   const porCodigo = new Map(concelhos.map((c) => [c.codigo, c]));
+  const cartao = cartaoFinancasCamaras(new Map(concelhos.map((c) => [c.codigo, c.nome])));
   const anos = anosDivida(dados);
   const ano = anos[anos.length - 1];
   const divida = dados.divida_anos[ano];
@@ -118,9 +121,12 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
   return (
     <div className="pagina-parlamento pagina-contratos pagina-camaras">
-      <nav aria-label="Localização" className="caminho">
-        <Link href="/">Portugal</Link>
-      </nav>
+      <div className="caminho-linha">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+        </nav>
+        {cartao && <PartilharPagina cartao={cartao} />}
+      </div>
       <header className="tema-cabeca parlamento-cabeca">
         <h1>Finanças das câmaras</h1>
         <p className="tema-resumo">

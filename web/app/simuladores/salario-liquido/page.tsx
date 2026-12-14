@@ -7,6 +7,7 @@ import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { SimuladorSalario } from "@/components/simuladores/Salario";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Salário líquido 2026: simulador",
   description: "Simulador do salário líquido de 2026: o líquido a receber por mês, nos meses dos subsídios e por ano, o gasto total para a empresa e quanto recebe o Estado, com as tabelas de retenção de IRS em vigor no continente, nos Açores e na Madeira. Com IRS Jovem, deficiência, horas extra e prémios. Também 2027, provisório.",
@@ -14,14 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default function SalarioLiquido() {
+  const cartao = { titulo: "Salário líquido em Portugal", endereco: "lusometro.pt/simuladores/salario-liquido", ficheiro: "simulador-salario-liquido" };
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Salário líquido</h1>
           <p className="tema-resumo">

@@ -7,7 +7,7 @@
  */
 import { ficheiroBandeira, larguraBandeira } from "./bandeiras";
 import { numero, partesDoValor } from "./formato";
-import { c, carregarLetra, desenharAssinatura, ESCALA, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
+import { ALTURA_ASSINATURA, c, carregarLetra, desenharAssinatura, desenharContaX, ESCALA, larguraAssinatura, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
 
 const L = 1200;
 
@@ -20,6 +20,8 @@ export interface Moldura {
   fonte: string;
   notas?: string[];
   endereco: string;
+  /** Uma bandeira à esquerda do título (as imagens de um só país). */
+  bandeira?: { src: string; proporcao: number } | null;
 }
 
 /** Desenha título, subtítulo e rodapé à volta de um painel com a altura pedida. */
@@ -27,19 +29,25 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
   await carregarLetra();
   const medir = document.createElement("canvas").getContext("2d");
   if (!medir) throw new Error("Este navegador não consegue desenhar a imagem.");
+  const imgBandeira = m.bandeira ? await carregarImagem(m.bandeira.src) : null;
+  const wBandeira = imgBandeira && m.bandeira ? Math.round(30 * m.bandeira.proporcao) + 16 : 0;
   letra(medir, 800, 38, "semi-expanded");
-  const tamTitulo = medir.measureText(m.titulo).width > L - 2 * MARGEM ? 32 : 38;
+  const tamTitulo = medir.measureText(m.titulo).width > L - 2 * MARGEM - wBandeira ? 32 : 38;
   letra(medir, 800, tamTitulo, "semi-expanded");
-  const titulo = partir(medir, m.titulo, L - 2 * MARGEM, 2);
+  const titulo = partir(medir, m.titulo, L - 2 * MARGEM - wBandeira, 2);
   letra(medir, 400, 19);
   const sub = partir(medir, m.subtitulo, L - 2 * MARGEM, 2);
   letra(medir, 600, 17);
   const dest = m.destaque ? partir(medir, m.destaque, L - 2 * MARGEM, 2) : [];
   letra(medir, 400, 13);
-  const notas = m.notas?.length ? partir(medir, m.notas.join(" "), L - 2 * MARGEM - 240, 2) : [];
+  const wAssinatura = larguraAssinatura(medir, m.endereco) + 10;
+  letra(medir, 400, 13);
+  const notas = m.notas?.length ? partir(medir, m.notas.join(" "), L - 2 * MARGEM - wAssinatura, 3) : [];
+  letra(medir, 500, 15);
+  const fonte = partir(medir, m.fonte, L - 2 * MARGEM - wAssinatura, 2);
 
   const topoPainel = 44 + titulo.length * (tamTitulo + 4) + 18 + sub.length * 26 + (dest.length ? 8 + dest.length * 24 : 0) + 18;
-  const A = topoPainel + alturaPainel + 86 + notas.length * 17;
+  const A = topoPainel + alturaPainel + 18 + Math.max(ALTURA_ASSINATURA + 8, 38 + fonte.length * 19 + notas.length * 17);
   const tela = document.createElement("canvas");
   tela.width = L * ESCALA;
   tela.height = A * ESCALA;
@@ -49,11 +57,21 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = c("--pedra");
   ctx.fillRect(0, 0, L, A);
+  desenharContaX(ctx);
 
   let y = 44;
+  if (imgBandeira && m.bandeira) {
+    // A bandeira com a altura das maiúsculas do título, com um contorno fino (as bandeiras brancas)
+    const h = 30, w = Math.round(h * m.bandeira.proporcao);
+    const yb = y + tamTitulo - h + 2;
+    ctx.drawImage(imgBandeira, MARGEM, yb, w, h);
+    ctx.strokeStyle = "rgba(24, 32, 43, 0.2)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(MARGEM + 0.5, yb + 0.5, w - 1, h - 1);
+  }
   letra(ctx, 800, tamTitulo, "semi-expanded");
   ctx.fillStyle = c("--tinta");
-  for (const t of titulo) { y += tamTitulo; ctx.fillText(t, MARGEM, y); y += 4; }
+  for (const t of titulo) { y += tamTitulo; ctx.fillText(t, MARGEM + wBandeira, y); y += 4; }
   y += 18;
   letra(ctx, 400, 19);
   ctx.fillStyle = c("--tinta-2");
@@ -75,11 +93,11 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
   const rodape = painel.y + painel.h + 18;
   letra(ctx, 500, 15);
   ctx.fillStyle = c("--tinta-2");
-  ctx.fillText(partir(ctx, m.fonte, L - 2 * MARGEM - 240, 1)[0], MARGEM, rodape + 26);
+  fonte.forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 26 + i * 19));
   if (notas.length) {
     letra(ctx, 400, 13);
     ctx.fillStyle = c("--tinta-3");
-    notas.forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 47 + i * 17));
+    notas.forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 28 + fonte.length * 19 + i * 17));
   }
   desenharAssinatura(ctx, L - MARGEM, rodape, m.endereco);
 
@@ -308,8 +326,10 @@ export async function desenharMapaTerritorio(o: OpcoesMapaTerritorio): Promise<B
     ? [{ titulo: "Valores mais altos", itens: ordem.slice(0, N) }, { titulo: "Valores mais baixos", itens: ordem.slice(-N) }]
     : [{ titulo: null, itens: ordem }];
   const linhasLista = grupos.reduce((n, g) => n + g.itens.length + (g.titulo ? 2 : 0), 0);
-  const alturaPainel = Math.max(640, 40 + 30 + classes.length * 26 + 34 + 30 + linhasLista * LINHA + 20);
   const { formas, caixas, vista } = o.geometria;
+  // As áreas sem valor ficam a cinzento: a legenda diz o que isso quer dizer
+  const semValor = formas.some((f) => porCodigo.get(f.codigo) === undefined);
+  const alturaPainel = Math.max(640, 40 + 30 + (classes.length + (semValor ? 1 : 0)) * 26 + 34 + 30 + linhasLista * LINHA + 20);
 
   return comMoldura(o, alturaPainel, (ctx, painel) => {
     const [vx, vy, vw, vh] = vista;
@@ -365,6 +385,15 @@ export async function desenharMapaTerritorio(o: OpcoesMapaTerritorio): Promise<B
       letra(ctx, 500, 15);
       ctx.fillStyle = c("--tinta");
       ctx.fillText(cl.rotulo, xd + 40, y + 17);
+      y += 26;
+    }
+    if (semValor) {
+      ctx.fillStyle = c("--linha");
+      retanguloRedondo(ctx, xd, y + 4, 28, 16, 4);
+      ctx.fill();
+      letra(ctx, 500, 15);
+      ctx.fillStyle = c("--tinta-2");
+      ctx.fillText("Sem valor publicado", xd + 40, y + 17);
       y += 26;
     }
     y += 34;

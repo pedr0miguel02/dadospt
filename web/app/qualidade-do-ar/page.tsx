@@ -13,6 +13,8 @@ import { URL_SITE } from "@/lib/site";
 import "../parlamento/parlamento.css";
 import "./ar.css";
 
+import { cartaoQualidadeAr } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Qualidade do ar: as estações de Portugal continental, hora a hora",
   description: "O dióxido de azoto, as partículas PM10 e PM2,5 e o ozono medidos em cada estação das redes de qualidade do ar de Portugal continental, hora a hora, nas últimas 24 horas, com os dados da Agência Portuguesa do Ambiente.",
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function QualidadeDoAr() {
+  const cartao = cartaoQualidadeAr();
   const d = dadosAr();
   if (!d || !d.horas.length || !Object.keys(d.estacoes).length) notFound();
   const n = d.horas.length;
@@ -47,9 +50,12 @@ export default function QualidadeDoAr() {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
       <div className="pagina-parlamento pagina-ar">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="ar" tamanho={56} classe="tema-icone" />
           <h1>Qualidade do ar</h1>

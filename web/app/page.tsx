@@ -26,6 +26,8 @@ import { NOME_TEMA, TEMAS } from "@/lib/temas";
 import { estadoDe, SETA, variacaoCurta } from "@/lib/ladrilho";
 import { URL_SITE, X_URL } from "@/lib/site";
 
+import { cartaoInicio } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 /** As partes do site, na secção «Explorar o Lusómetro» (por ordem alfabética). */
 const ANO = anosComPagina().at(-1);
 const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; dado?: string }[] = [
@@ -72,6 +74,7 @@ const DADOS_SITE = JSON.stringify({
 
 export default function Inicio() {
   const principais: Resumo[] = PRINCIPAIS.map((s) => paginaPorSlug(s)).filter((p) => p !== null).map((p) => resumo(p, 10));
+  const cartao = cartaoInicio(principais);
   const temas = resumosPorTema();
   const totalDoTema = totalPorTema();
   const recentes = publicacoesRecentes(8);
@@ -125,7 +128,10 @@ export default function Inicio() {
       <MeusConcelhos />
 
       <section className="momento" aria-labelledby="momento">
-        <h2 id="momento" className="titulo-seccao">Indicadores principais</h2>
+        <div className="titulo-seccao-linha">
+          <h2 id="momento" className="titulo-seccao">Indicadores principais</h2>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <ol className="momento-grelha">
           {principais.map((r, j) => (
             <li key={r.slug}>

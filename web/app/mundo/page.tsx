@@ -16,6 +16,8 @@ import { dataHora } from "@/lib/periodos";
 
 import "./mundo.css";
 
+import { cartaoMundo } from "@/lib/cartoes/mundo";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Portugal no mundo",
   description: "Portugal entre os países do mundo em 32 indicadores do Banco Mundial: nível de vida, emprego, inflação, população, saúde, educação, internet, emissões e floresta, com o lugar de Portugal no mundo, na União Europeia e entre os países de língua portuguesa.",
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function Mundo() {
+  const cartao = cartaoMundo();
   const d = dadosMundo();
   if (!d) notFound();
   // A população de Portugal: o Banco Mundial usa estimativas internacionais; o INE tem uma estimativa mais recente
@@ -45,11 +48,14 @@ export default function Mundo() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-mundo">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/europa">Europa</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/europa">Europa</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="mundo" tamanho={56} classe="tema-icone" />
           <h1>Portugal no mundo</h1>

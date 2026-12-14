@@ -19,6 +19,8 @@ import "../aguas-balneares/aguas.css";
 import "../meteorologia/meteorologia.css";
 import "./praias.css";
 
+import { cartaoPraias } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Praias",
   description: "As praias com Bandeira Azul do continente num mapa, o estado do mar previsto ao longo da costa, o índice ultravioleta e a qualidade da água das águas balneares.",
@@ -28,6 +30,7 @@ export const metadata: Metadata = {
 const n0 = (v: number) => numero(v, 0);
 
 export default async function Praias() {
+  const cartao = cartaoPraias();
   const d = dadosPraias();
   if (!d) notFound();
   const tempo = dadosTempo();
@@ -55,11 +58,14 @@ export default async function Praias() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-praias">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="mar" tamanho={56} classe="tema-icone" />
           <h1>Praias</h1>

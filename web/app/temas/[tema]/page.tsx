@@ -17,6 +17,8 @@ import { anoDoCodigo, rotuloCodigoPeriodo } from "@/lib/ine";
 import { periodoLongo } from "@/lib/periodos";
 import { TEMAS } from "@/lib/temas";
 
+import { cartaoTema } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -50,6 +52,7 @@ export default async function PaginaTema({ params }: Params) {
   const i = grupos.findIndex((x) => x.tema.id === tema);
   if (i < 0) notFound();
   const g = grupos[i];
+  const cartao = cartaoTema(g.tema, g.itens);
   const anterior = grupos[(i - 1 + grupos.length) % grupos.length].tema;
   const seguinte = grupos[(i + 1) % grupos.length].tema;
   const naEuropa = new Set(indicadoresEuropeus().map((x) => x.slug));
@@ -84,11 +87,14 @@ export default async function PaginaTema({ params }: Params) {
   return (
     <Pagina>
       <div className="pagina-tema">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <span>Temas</span>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <span>Temas</span>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema={g.tema.id} tamanho={56} classe="tema-icone" />
           <h1>{g.tema.nome}</h1>

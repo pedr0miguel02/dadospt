@@ -7,17 +7,23 @@ import { concelhos } from "@/lib/territorio";
 import { Pagina } from "../Pagina";
 import { VistaNacional } from "./Nacional";
 
+import { cartaoEleicaoNacional } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export async function PaginaNacional({ tipo, titulo, resumo }: { tipo: TipoNacional; titulo: string; resumo: (n: number, primeira: string) => string }) {
   const { fonte, eleicoes } = nacionais(tipo);
   const lista = await concelhos();
+  const cartao = cartaoEleicaoNacional(tipo);
   return (
     <Pagina>
       <div className="pagina-ele">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/eleicoes">Política</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/eleicoes">Política</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>{titulo}</h1>
           <p className="tema-resumo">{resumo(eleicoes.length, rotuloEleicao(eleicoes[0]?.id ?? "").slice(0, 4))}</p>

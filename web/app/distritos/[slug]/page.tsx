@@ -8,6 +8,8 @@ import { Pagina } from "@/components/Pagina";
 import { PerfilTerritorio } from "@/components/PerfilTerritorio";
 import { concelhos, DISTRITOS, valoresDoDistrito } from "@/lib/territorio";
 
+import { cartaoDistrito } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -34,15 +36,19 @@ export default async function PaginaDistrito({ params }: Params) {
   if (!d) notFound();
   const regiao = d.codigo > "18";
   const valores = valoresDoDistrito(d.codigo);
+  const cartao = cartaoDistrito(d, valores);
   const seus = (await concelhos()).filter((c) => c.distrito === d.codigo);
   return (
     <Pagina>
       <div className="pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/distritos">Distritos</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/distritos">Distritos</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <div className="perfil-abertura">
           <header className="tema-cabeca">
             <h1>{d.nome}</h1>

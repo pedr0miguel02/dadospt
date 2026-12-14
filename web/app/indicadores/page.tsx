@@ -16,6 +16,8 @@ import { periodoCurto } from "@/lib/periodos";
 import { NOME_TEMA, TEMAS } from "@/lib/temas";
 import { estadoDe as estadoDaVariacao } from "@/lib/variacao";
 
+import { cartaoIndicadores } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Todos os indicadores",
   description: "Todos os indicadores oficiais sobre Portugal reunidos no site, com procura, filtros por tema e evolução, e ordenação.",
@@ -46,6 +48,7 @@ function Cartao({ r }: { r: Resumo }) {
 
 export default function Indicadores() {
   const todos = resumosPorTema().flatMap((g) => g.itens);
+  const cartao = cartaoIndicadores(todos);
   const eur = new Set(indicadoresEuropeus().map((x) => x.slug));
   const itens: ItemExplorar[] = todos.map((r) => ({
     slug: r.slug,
@@ -62,9 +65,12 @@ export default function Indicadores() {
   return (
     <Pagina>
       <div className="pagina-explorar">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Todos os indicadores</h1>
           <p className="tema-resumo">

@@ -23,6 +23,8 @@ import { semJuntor } from "@/lib/texto";
 import "./parlamento.css";
 import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
+import { cartaoParlamento } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Parlamento: deputados, iniciativas e votações",
   description: "A Assembleia da República na legislatura atual: o hemiciclo com os deputados de cada grupo parlamentar e de cada círculo, as iniciativas apresentadas e o voto de cada partido em cada votação em plenário.",
@@ -221,6 +223,7 @@ export default function Parlamento() {
   const gov = dadosGoverno();
   const perfil = dadosPerfil();
   const escrutinio = dadosEscrutinio();
+  const cartao = cartaoParlamento();
   const apoios = apoio(d, siglasMz, autoresMz);
   const MIN_VOTACOES = 10;
   const doTipo = (t: string) => resumo.porTipo.find(([x]) => x === t)?.[1] ?? 0;
@@ -232,9 +235,12 @@ export default function Parlamento() {
   return (
     <Pagina>
       <div className="pagina-parlamento">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <h1>Parlamento</h1>
           <p className="tema-resumo">

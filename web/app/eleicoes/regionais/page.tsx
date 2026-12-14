@@ -6,6 +6,8 @@ import { Pagina } from "@/components/Pagina";
 import { regionais } from "@/lib/eleicoes";
 import { concelhos } from "@/lib/territorio";
 
+import { cartaoRegionais } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Eleições regionais",
   description: "Resultados das eleições para as assembleias legislativas da Madeira (desde 2007) e dos Açores (2024): votos, percentagens, mandatos e participação, por círculo e por concelho.",
@@ -13,16 +15,20 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaRegionais() {
+  const cartao = cartaoRegionais();
   const { fonte, eleicoes } = regionais();
   const lista = await concelhos();
   return (
     <Pagina>
       <div className="pagina-ele">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/eleicoes">Política</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/eleicoes">Política</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Eleições regionais</h1>
           <p className="tema-resumo">

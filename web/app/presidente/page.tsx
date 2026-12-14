@@ -14,6 +14,8 @@ import { dataHora } from "@/lib/periodos";
 import "../parlamento/parlamento.css";
 import "./presidente.css";
 
+import { cartaoPresidente } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Presidente da República: promulgações e vetos",
   description: "O que o Presidente da República decidiu sobre cada decreto da Assembleia da República nesta legislatura: promulgações, vetos, decretos à espera de decisão e quanto tempo demora cada decisão.",
@@ -102,6 +104,7 @@ export default function PaginaPresidente() {
   if (!d) notFound();
   const leg = d.legislatura;
   const hoje = d.atualizado.slice(0, 10);
+  const cartao = cartaoPresidente();
   const atual = PRESIDENTES[PRESIDENTES.length - 1];
   const eleicoes = eleitos();
   const eleicaoAtual = [...eleicoes].reverse().find((e) => e.nome === atual.nome);
@@ -129,9 +132,12 @@ export default function PaginaPresidente() {
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-presidente">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <h1>Presidente da República</h1>
           <p className="tema-resumo">

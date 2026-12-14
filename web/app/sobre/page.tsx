@@ -15,6 +15,8 @@ import { CONTACTO, X_URL } from "@/lib/site";
 import { TEMAS } from "@/lib/temas";
 import { semQuebraNoHifen as t } from "@/lib/texto";
 
+import { cartaoSobre } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Sobre o Lusómetro",
   description:
@@ -121,6 +123,7 @@ function Pictograma({ tamanho, children }: { tamanho: number; children: React.Re
 }
 
 export default function Sobre() {
+  const cartao = cartaoSobre();
   const n = numerosCompletos();
   const recolha = ultimaRecolha();
   const maxFonte = Math.max(...n.porFonte.map((x) => x.n));
@@ -135,9 +138,12 @@ export default function Sobre() {
   return (
     <Pagina>
       <div className="pagina-sobre">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
 
         <header className="sobre-abertura">
           <div className="sobre-abertura-texto">

@@ -5,6 +5,9 @@ import { CompararTerritorios } from "@/components/CompararTerritorios";
 import { Pagina } from "@/components/Pagina";
 import { indicadoresParaComparar, territoriosParaComparar } from "@/lib/comparar";
 
+import { cartaoCompararConcelhos } from "@/lib/cartoes/territorio";
+import { concelhos as todosOsConcelhos } from "@/lib/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Comparar concelhos",
   description: "Até quatro concelhos lado a lado, com os mesmos indicadores oficiais do INE e o valor do país: população, habitação, rendimentos, saúde, educação e mais.",
@@ -12,14 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaCompararConcelhos() {
+  const cartao = cartaoCompararConcelhos(await todosOsConcelhos());
   return (
     <Pagina>
       <div className="pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/concelhos">Concelhos</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/concelhos">Concelhos</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Comparar concelhos</h1>
           <p className="tema-resumo">

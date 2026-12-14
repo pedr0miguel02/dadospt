@@ -1,6 +1,6 @@
 /**
  * As imagens de partilha (1200 × 630) das páginas principais: o símbolo do site, o tema, o título e, quando há, o
- * valor mais recente com o período e a fonte, e uma linha com a evolução. Geradas ao compilar.
+ * valor mais recente com o período e a fonte, uma linha com a evolução e a conta do X. Geradas ao compilar.
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -54,14 +54,23 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: FUNDO, padding: "56px 64px 48px", position: "relative", fontFamily: "Texto" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          {/* O símbolo do site, tal como no rodapé (fundo escuro) */}
-          <svg width="64" height="64" viewBox="0 0 40 40">
-            <path d={FRONTEIRA} fill="none" stroke="#dfe6f7" strokeWidth="2.1" strokeLinejoin="round" />
-            <path d={COSTA} fill="none" stroke={ACENTO} strokeWidth="2.1" strokeLinejoin="round" />
-            {ILHAS.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={ACENTO} />)}
-          </svg>
-          <span style={{ fontFamily: "Forte", fontSize: 28, color: ACENTO }}>{c.rotulo}</span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            {/* O símbolo do site, tal como no rodapé (fundo escuro) */}
+            <svg width="64" height="64" viewBox="0 0 40 40">
+              <path d={FRONTEIRA} fill="none" stroke="#dfe6f7" strokeWidth="2.1" strokeLinejoin="round" />
+              <path d={COSTA} fill="none" stroke={ACENTO} strokeWidth="2.1" strokeLinejoin="round" />
+              {ILHAS.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={ACENTO} />)}
+            </svg>
+            <span style={{ fontFamily: "Forte", fontSize: 28, color: ACENTO }}>{c.rotulo}</span>
+          </div>
+          {/* A conta do Lusómetro no X, no canto superior direito (logótipo do Simple Icons, CC0; marca da X Corp.) */}
+          <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 26, color: TINTA }}>
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill={TINTA} />
+            </svg>
+            <span style={{ fontFamily: "Forte" }}>@lusometropt</span>
+          </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 34, maxWidth: 1040 }}>
           <span style={{ fontFamily: "Titulo", fontSize: grande ? 92 : 70, lineHeight: 1.04, color: TINTA }}>{titulo}</span>
@@ -80,7 +89,7 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
           </svg>
         )}
         <div style={{ position: "absolute", left: 64, right: 64, bottom: 44, display: "flex", justifyContent: "space-between", fontSize: 26, color: TINTA_2 }}>
-          <span>{c.fonte ? `Fonte: ${c.fonte}` : "Dados oficiais sobre Portugal"}</span>
+          <span style={{ maxWidth: 800, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>{c.fonte ? `Fonte: ${c.fonte}` : "Dados oficiais sobre Portugal"}</span>
           <span style={{ fontFamily: "Forte", color: TINTA }}>lusometro.pt</span>
         </div>
       </div>

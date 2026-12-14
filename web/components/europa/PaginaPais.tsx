@@ -16,6 +16,8 @@ import { MapaRegiao } from "./MapaRegiao";
 import { PortugalEPais } from "./PortugalEPais";
 import { PosicoesPais, type GrupoTema, type LinhaIndicador } from "./PosicoesPais";
 
+import { cartaoPaisUE } from "@/lib/cartoes/mundo";
+import { PartilharPagina } from "@/components/PartilharPagina";
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 
@@ -52,15 +54,19 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
   const comparaveis = comValor.filter((l) => l.referencia && (l.polaridade === "mais_melhor" || l.polaridade === "menos_melhor"));
   const acima = comparaveis.filter((l) => (l.polaridade === "mais_melhor" ? l.valores[k]! > l.referencia!.valor : l.valores[k]! < l.referencia!.valor));
   const fb = ficheiroBandeira(pais.codigo)!;
+  const cartao = cartaoPaisUE(pais);
   const fmt = (l: LinhaIndicador) => valorComUnidade(l.valores[k]!, l.unidade, l.casas);
 
   return (
     <div className="pagina-pais">
-      <nav aria-label="Localização" className="caminho">
-        <Link href="/">Portugal</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/europa">Europa</Link>
-      </nav>
+      <div className="caminho-linha">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/europa">Europa</Link>
+        </nav>
+        {cartao && <PartilharPagina cartao={cartao} />}
+      </div>
 
       <header className="pp-abertura">
         <div className="pp-identidade">

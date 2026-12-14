@@ -6,6 +6,8 @@ import { IndiceCartoes } from "@/components/IndiceCartoes";
 import { menuEleicoes } from "@/components/Moldura";
 import { Pagina } from "@/components/Pagina";
 
+import { cartaoPolitica } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Política: eleições, Parlamento e contas públicas",
   description: "Resultados de todas as eleições, o Parlamento, o Presidente da República, o Orçamento do Estado, os contratos públicos, os fundos europeus e as finanças das câmaras.",
@@ -13,12 +15,16 @@ export const metadata: Metadata = {
 };
 
 export default function Politica() {
+  const cartao = cartaoPolitica();
   return (
     <Pagina>
       <div className="pagina-tema">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="eleicoes" tamanho={56} classe="tema-icone" />
           <h1>Política</h1>

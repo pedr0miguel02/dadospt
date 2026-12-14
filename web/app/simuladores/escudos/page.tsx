@@ -7,6 +7,7 @@ import { ConversorEscudos } from "@/components/simuladores/Escudos";
 import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { dadosInflacao } from "@/lib/simuladores";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Escudos e euros: conversor",
   description: "Converta escudos em euros e euros em escudos à taxa fixa de 200,482 escudos por euro, com a conta e o arredondamento explicados.",
@@ -14,15 +15,19 @@ export const metadata: Metadata = {
 };
 
 export default function Escudos() {
+  const cartao = { titulo: "Escudos e euros", endereco: "lusometro.pt/simuladores/escudos", ficheiro: "simulador-escudos" };
   const ipc = dadosInflacao();
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Escudos e euros</h1>
           <p className="tema-resumo">

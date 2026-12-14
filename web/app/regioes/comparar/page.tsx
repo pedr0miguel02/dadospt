@@ -5,6 +5,9 @@ import { CompararTerritorios } from "@/components/CompararTerritorios";
 import { Pagina } from "@/components/Pagina";
 import { indicadoresParaComparar, territoriosParaComparar } from "@/lib/comparar";
 
+import { cartaoRegioes } from "@/lib/cartoes/territorio";
+import { regioesNuts3 } from "@/lib/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Comparar regiões",
   description: "Até quatro sub-regiões NUTS III lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
@@ -12,14 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaCompararRegioes() {
+  const cartao = cartaoRegioes(new Map((await regioesNuts3()).map((r) => [r.codigo, r.nome])), "lusometro.pt/regioes/comparar");
   return (
     <Pagina>
       <div className="pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/regioes">Regiões</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/regioes">Regiões</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Comparar regiões</h1>
           <p className="tema-resumo">

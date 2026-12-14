@@ -15,6 +15,8 @@ import { dadosParlamento, daEsquerdaParaADireita, urlIniciativa } from "@/lib/pa
 import { dataHora } from "@/lib/periodos";
 import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
+import { cartaoOrcamento } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
 const dataExtensa = (iso: string) => {
@@ -26,6 +28,7 @@ const FASES: Record<string, string> = { generalidade: "Na generalidade", "final 
 
 export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: OrcamentoAno }) {
   const par = dadosParlamento();
+  const cartao = cartaoOrcamento(o.ano === dados.orcamentos[0]?.ano ? undefined : o.ano);
   const nomes = Object.fromEntries((par?.grupos ?? []).map((g) => [g.sigla, g.nome]));
   const partidos = daEsquerdaParaADireita(o.partidos.filter((p) => p.favor + p.abstencao + p.contra > 0 || p.apresentadas > 0));
   const comVotos = partidos.filter((p) => p.favor + p.abstencao + p.contra >= MIN_VOTACOES).map((p) => p.sigla);
@@ -37,10 +40,13 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
   const ultimo = dados.orcamentos[0].ano;
   return (
     <div className="pagina-parlamento pagina-orcamento">
-      <nav aria-label="Localização" className="caminho">
-        <Link href="/">Portugal</Link>
-        {o.ano !== ultimo && (<><span aria-hidden="true">/</span><Link href="/orcamento">Orçamento do Estado</Link></>)}
-      </nav>
+      <div className="caminho-linha">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          {o.ano !== ultimo && (<><span aria-hidden="true">/</span><Link href="/orcamento">Orçamento do Estado</Link></>)}
+        </nav>
+        {cartao && <PartilharPagina cartao={cartao} />}
+      </div>
       <header className="tema-cabeca parlamento-cabeca">
         <h1>Orçamento do Estado para {o.ano}</h1>
         <p className="tema-resumo">Como cada partido votou o Orçamento e as {n(o.propostas)} propostas de alteração apresentadas na Assembleia da República.</p>

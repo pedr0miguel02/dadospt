@@ -16,6 +16,8 @@ import { concelhos } from "@/lib/territorio";
 import "../parlamento/parlamento.css";
 import "./alojamento.css";
 
+import { cartaoAlojamento } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Alojamento local: os estabelecimentos registados em cada concelho e freguesia",
   description: "Quantos alojamentos locais há em cada concelho e freguesia do continente, de que tipo, com que capacidade e quando se registaram, a partir do Registo Nacional de Alojamento Local do Turismo de Portugal.",
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
 const MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 
 export default async function AlojamentoLocal() {
+  const cartao = cartaoAlojamento();
   const d = dadosAlojamento();
   if (!d) notFound();
   const slugs = new Map((await concelhos()).map((c) => [c.codigo, c.slug]));
@@ -56,9 +59,12 @@ export default async function AlojamentoLocal() {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
       <div className="pagina-parlamento pagina-alojamento">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="alojamento" tamanho={56} classe="tema-icone" />
           <h1>Alojamento local</h1>

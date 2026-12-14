@@ -17,6 +17,8 @@ import { URL_SITE } from "@/lib/site";
 import "../parlamento/parlamento.css";
 import "./albufeiras.css";
 
+import { cartaoAlbufeiras } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Albufeiras: a água armazenada em Portugal continental, semana a semana",
   description: "Quanta água têm as albufeiras de Portugal continental, em cada uma das 15 bacias hidrográficas, comparada com a média do mês e com o ano anterior, segundo o boletim semanal da Agência Portuguesa do Ambiente.",
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
 export default function Albufeiras() {
+  const cartao = cartaoAlbufeiras();
   const d = dadosAlbufeiras();
   if (!d || !d.boletins.length) notFound();
   const ultimo = d.boletins[d.boletins.length - 1];
@@ -64,9 +67,12 @@ export default function Albufeiras() {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
       <div className="pagina-parlamento pagina-albufeiras">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="albufeira" tamanho={56} classe="tema-icone" />
           <h1>Albufeiras</h1>

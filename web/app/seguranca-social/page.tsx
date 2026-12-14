@@ -13,6 +13,8 @@ import { concelhos as listaConcelhos, DISTRITOS } from "@/lib/territorio";
 
 import "./seguranca.css";
 
+import { cartaoSeguranca } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Segurança Social em cada concelho",
   description: "O rendimento social de inserção, a pensão média, o subsídio de desemprego, a baixa por doença, o abono de família e as licenças parentais em cada um dos 308 concelhos, com os dados do INE.",
@@ -25,6 +27,7 @@ export default async function SegurancaSocial() {
   const indicadores = dadosSeguranca();
   if (!indicadores.length) notFound();
   const todos = await listaConcelhos();
+  const cartao = cartaoSeguranca(new Map(todos.map((c) => [c.codigo, c.nome])));
   const nomes = new Map(todos.map((c) => [c.codigo, c]));
   const concelhos: ConcelhoSS[] = todos.map((c) => ({
     codigo: c.codigo, nome: c.nome, slug: c.slug,
@@ -35,11 +38,14 @@ export default async function SegurancaSocial() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-seguranca">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/temas/protecao-social">Proteção social</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/temas/protecao-social">Proteção social</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="protecao-social" tamanho={56} classe="tema-icone" />
           <h1>Segurança Social em cada concelho</h1>

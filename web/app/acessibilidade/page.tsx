@@ -4,6 +4,8 @@ import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";
 import { CONTACTO } from "@/lib/site";
 
+import { cartaoIndice } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Declaração de acessibilidade",
   description: "O que o Lusómetro faz para que o site possa ser usado por todas as pessoas, as limitações conhecidas e como assinalar um problema.",
@@ -15,12 +17,16 @@ export const metadata: Metadata = {
  * uma das limitações do ponto 4 for resolvida.
  */
 export default function Acessibilidade() {
+  const cartao = cartaoIndice("A acessibilidade do Lusómetro", "O que o site faz para poder ser usado por todas as pessoas e as limitações conhecidas.", ["1. Compromisso", "2. Estado de conformidade", "3. O que o site faz", "4. Limitações conhecidas", "5. Como foi feita esta declaração", "6. Contacto"], "acessibilidade");
   return (
     <Pagina>
       <div className="pagina-texto">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Declaração de acessibilidade</h1>
           <p className="tema-resumo">Última atualização: 14 de dezembro de 2026.</p>

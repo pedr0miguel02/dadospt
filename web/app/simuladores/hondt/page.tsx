@@ -13,6 +13,7 @@ import { cssCores } from "@/lib/partidos";
 import "@/components/eleicoes/eleicoes.css";
 import "./hondt.css";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Simulador do método de Hondt",
   description: "E se os votos tivessem sido outros? Mude os resultados das legislativas, junte listas ou experimente um círculo nacional e veja quantos deputados teria cada partido, com o método de Hondt da lei eleitoral.",
@@ -20,17 +21,21 @@ export const metadata: Metadata = {
 };
 
 export default function Hondt() {
+  const cartao = { titulo: "Método de Hondt: a Assembleia simulada", endereco: "lusometro.pt/simuladores/hondt", ficheiro: "simulador-hondt" };
   const { eleicoes, fonte } = dadosHondt();
   if (!eleicoes.length) notFound();
   return (
     <Pagina>
       <style>{cssCores()}</style>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Simulador do método de Hondt</h1>
           <p className="tema-resumo">

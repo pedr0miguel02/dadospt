@@ -18,6 +18,8 @@ import { PerfilTerritorio } from "@/components/PerfilTerritorio";
 import { brasao } from "@/lib/brasoes";
 import { concelhos, DISTRITOS, valoresDoConcelho } from "@/lib/territorio";
 
+import { cartaoConcelho } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -50,18 +52,22 @@ export default async function PaginaConcelho({ params }: Params) {
   if (!c) notFound();
   const distrito = DISTRITOS.find((d) => d.codigo === c.distrito)!;
   const valores = valoresDoConcelho(c.codigo);
+  const cartao = cartaoConcelho(c, distrito.nome, valores);
   const vizinhos = todos.filter((x) => x.distrito === c.distrito && x.codigo !== c.codigo);
   const b = brasao(c.codigo);
   return (
     <Pagina>
       <div className="pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/concelhos">Concelhos</Link>
-          <span aria-hidden="true">/</span>
-          <Link href={`/distritos/${distrito.slug}`}>{distrito.nome}</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/concelhos">Concelhos</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={`/distritos/${distrito.slug}`}>{distrito.nome}</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <div className="perfil-abertura">
           <header className="tema-cabeca">
             <div className="concelho-titulo">

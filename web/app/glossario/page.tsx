@@ -8,6 +8,8 @@ import { TERMOS } from "@/lib/glossario";
 import { URL_SITE } from "@/lib/site";
 import { semJuntor } from "@/lib/texto";
 
+import { cartaoGlossario } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Glossário",
   description:
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaGlossario() {
+  const cartao = cartaoGlossario(TERMOS);
   const nomes = new Map(paginas().map((p) => [p.slug, p.ficheiro.nome]));
   const porId = new Map(TERMOS.map((x) => [x.id, x]));
   const termos: TermoPronto[] = TERMOS.map((x) => ({
@@ -52,9 +55,12 @@ export default function PaginaGlossario() {
     <Pagina>
       <div className="pagina-glossario">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados).replace(/</g, "\\u003c") }} />
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Glossário</h1>
           <p className="tema-resumo">

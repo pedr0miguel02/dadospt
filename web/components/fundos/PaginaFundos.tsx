@@ -15,6 +15,8 @@ import { dataHora, dataLonga } from "@/lib/periodos";
 import { semQuebraNoHifen } from "@/lib/texto";
 import type { Concelho } from "@/lib/territorio";
 
+import { cartaoFundos } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const pctTxt = (a: number, b: number) => `${(b > 0 ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 0 })} %`;
 const euros = (v: number) => {
@@ -45,6 +47,7 @@ function Legenda() {
 
 export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelhos: Concelho[] }) {
   const { prr, pt2030: pt } = dados;
+  const cartao = cartaoFundos();
   const maxComp = Math.max(...prr.componentes.map((c) => c.aprovado), 1);
   const maxInv = Math.max(...prr.investimentos.map((c) => c.aprovado), 1);
   const maxProg = Math.max(...pt.programas.map((c) => c.aprovado), 1);
@@ -69,9 +72,12 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
   const estados = Object.entries(pt.estados);
   return (
     <div className="pagina-parlamento pagina-contratos pagina-fundos">
-      <nav aria-label="Localização" className="caminho">
-        <Link href="/">Portugal</Link>
-      </nav>
+      <div className="caminho-linha">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+        </nav>
+        {cartao && <PartilharPagina cartao={cartao} />}
+      </div>
       <header className="tema-cabeca parlamento-cabeca">
         <h1>Fundos europeus</h1>
         <p className="tema-resumo">

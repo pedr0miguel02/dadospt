@@ -10,6 +10,8 @@ import { historia, historias } from "@/lib/historias";
 import "../../parlamento/parlamento.css";
 import "../historias.css";
 
+import { cartaoHistoria } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 type Params = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
@@ -30,13 +32,17 @@ export default async function PaginaHistoria({ params }: Params) {
   const h = historia(slug);
   if (!h) notFound();
   const outras = historias().filter((x) => x.slug !== h.slug);
+  const cartao = cartaoHistoria(h);
   return (
     <Pagina>
       <article className="pagina-parlamento pagina-historia">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <Link href="/historias">Histórias com dados</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <Link href="/historias">Histórias com dados</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="hi-cabeca">
           <p className="hi-tipo">História com dados</p>
           <h1>{h.titulo}</h1>

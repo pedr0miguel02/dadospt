@@ -13,6 +13,8 @@ import { concelhos as listaConcelhos, DISTRITOS } from "@/lib/territorio";
 
 import "./combustiveis.css";
 
+import { cartaoCombustiveis } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Preços dos combustíveis em cada posto",
   description: "O preço do gasóleo, da gasolina e do GPL em cada posto de abastecimento de Portugal continental, os mais baratos perto de si e em cada concelho, com os dados da Direção-Geral de Energia e Geologia.",
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaCombustiveis() {
+  const cartao = cartaoCombustiveis();
   const d = dadosCombustiveis();
   if (!d) notFound();
   const todos = await listaConcelhos();
@@ -35,11 +38,14 @@ export default async function PaginaCombustiveis() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-combustiveis">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="energia-e-ambiente" tamanho={56} classe="tema-icone" />
           <h1>Combustíveis, posto a posto</h1>

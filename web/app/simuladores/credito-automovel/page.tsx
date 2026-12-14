@@ -11,6 +11,7 @@ import { numero } from "@/lib/formato";
 import { dataHora } from "@/lib/periodos";
 import { taxasLegais } from "@/lib/taxasLegais";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Crédito automóvel: simulador da prestação e da TAEG",
   description: "Calcule a prestação de um crédito para comprar carro, a TAEG, o imposto do selo, as comissões, o valor residual e o montante total a pagar, com o plano mês a mês.",
@@ -20,17 +21,21 @@ export const metadata: Metadata = {
 const URL_TAXAS_MAXIMAS = "https://clientebancario.bportugal.pt";
 
 export default function PaginaCreditoAutomovel() {
+  const cartao = { titulo: "Crédito automóvel: a prestação", endereco: "lusometro.pt/simuladores/credito-automovel", ficheiro: "simulador-credito-automovel" };
   const t = taxasLegais();
   if (!t) notFound();
   const s = t.selo;
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Crédito automóvel</h1>
           <p className="tema-resumo">

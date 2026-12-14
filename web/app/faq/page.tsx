@@ -6,6 +6,8 @@ import { Perguntas } from "@/components/Perguntas";
 import { FAQ, textoDaResposta } from "@/lib/faq";
 import { CONTACTO } from "@/lib/site";
 
+import { cartaoFaq } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "FAQs",
   description:
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function Faq() {
+  const cartao = cartaoFaq();
   const total = FAQ.reduce((s, c) => s + c.perguntas.length, 0);
   const dados = {
     "@context": "https://schema.org",
@@ -31,9 +34,12 @@ export default function Faq() {
     <Pagina>
       <div className="pagina-faq">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados).replace(/</g, "\\u003c") }} />
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>FAQs</h1>
           <p className="tema-resumo">

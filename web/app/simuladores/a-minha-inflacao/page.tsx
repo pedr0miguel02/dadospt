@@ -10,6 +10,7 @@ import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { dadosInflacaoClasses } from "@/lib/inflacaoClasses";
 import { numero } from "@/lib/formato";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "A minha inflação: a subida de preços do seu cabaz",
   description: "Simulador da inflação pessoal: escreva quanto gasta por mês em cada tipo de despesa e veja quanto subiram os preços do seu cabaz num ano, com a inflação de cada classe do IHPC (Eurostat).",
@@ -19,17 +20,21 @@ export const metadata: Metadata = {
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
 export default function AMinhaInflacao() {
+  const cartao = { titulo: "A minha inflação: a simulação", endereco: "lusometro.pt/simuladores/a-minha-inflacao", ficheiro: "simulador-a-minha-inflacao" };
   const d = dadosInflacaoClasses();
   if (!d) notFound();
   const mes = `${MESES[Number(d.mes.slice(5, 7)) - 1]} de ${d.mes.slice(0, 4)}`;
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>A minha inflação</h1>
           <p className="tema-resumo">

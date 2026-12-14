@@ -12,6 +12,8 @@ import { encontrarConcelho, grupoDoProcedimento, GRUPOS_PROCEDIMENTO, urlContrat
 import { dataHora } from "@/lib/periodos";
 import type { Concelho } from "@/lib/territorio";
 
+import { cartaoContratos } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
 const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
@@ -58,6 +60,7 @@ function Evolucao({ anos, campo, rotulo, atual }: { anos: AnoContratos[]; campo:
 
 export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos; a: AnoContratos; concelhos: Concelho[] }) {
   const ultimo = dados.anos[dados.anos.length - 1].ano;
+  const cartao = cartaoContratos(a.ano === ultimo ? undefined : a.ano);
   const emCurso = a.ano === ultimo && a.ano >= new Date(dados.atualizado).getUTCFullYear();
   const atualizadoFonte = dados.recursos?.[String(a.ano)]?.atualizado ?? null;
   const grupos = GRUPOS_PROCEDIMENTO.map((g) => {
@@ -75,10 +78,13 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
   const totalCamaras = a.municipios.reduce((s, m) => s + m.valor, 0);
   return (
     <div className="pagina-parlamento pagina-contratos">
-      <nav aria-label="Localização" className="caminho">
-        <Link href="/">Portugal</Link>
-        {a.ano !== ultimo && (<><span aria-hidden="true">/</span><Link href="/contratos">Contratos públicos</Link></>)}
-      </nav>
+      <div className="caminho-linha">
+        <nav aria-label="Localização" className="caminho">
+          <Link href="/">Portugal</Link>
+          {a.ano !== ultimo && (<><span aria-hidden="true">/</span><Link href="/contratos">Contratos públicos</Link></>)}
+        </nav>
+        {cartao && <PartilharPagina cartao={cartao} />}
+      </div>
       <header className="tema-cabeca parlamento-cabeca">
         <h1>Contratos públicos em {a.ano}</h1>
         <p className="tema-resumo">

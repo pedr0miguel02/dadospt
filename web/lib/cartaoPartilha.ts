@@ -1,0 +1,97 @@
+/**
+ * As imagens para partilhar de cada página do site (botão «Partilhar» ao lado do caminho): o que
+ * a imagem leva, descrito em dados simples (servem no servidor, que os prepara ao compilar, e no
+ * navegador, que desenha a imagem só quando se carrega no botão, em lib/imagemPartilha.ts).
+ *
+ * Todas as imagens têm a mesma moldura das imagens dos indicadores: título, subtítulo, um painel
+ * claro com o desenho, a fonte, a assinatura do Lusómetro e a conta do X (@lusometropt). O desenho
+ * é de um dos tipos abaixo, ou vários, uns por baixo dos outros ("compor").
+ */
+import type { Frequencia, Ponto } from "./tipos";
+
+/** Um número em destaque, com o nome, o período e, quando há, a variação e a linha dos últimos valores. */
+export interface ItemNumero {
+  rotulo: string;
+  /** O número já escrito (ex.: "2,45"), com a unidade à parte. */
+  valor: string;
+  sufixo?: string;
+  detalhe?: string;
+  variacao?: { texto: string; sentido: "sobe" | "desce" | "igual"; juizo?: "melhorou" | "piorou" | "neutro" } | null;
+  serie?: number[];
+  /** Cor de destaque do número (ex.: a cor de um partido); por omissão, a tinta. */
+  cor?: string;
+}
+
+/** Uma barra: o nome (com bandeira ou símbolos de partidos), o valor e o texto do valor. */
+export interface ItemBarra {
+  nome: string;
+  valor: number;
+  texto: string;
+  /** Cor da barra (hexadecimal); por omissão, o azul do site. */
+  cor?: string;
+  /** Código do país (ISO ou Eurostat) para a bandeira. */
+  pais?: string;
+  /** Símbolos dos partidos (ficheiros em public/partidos), por ordem. */
+  simbolos?: string[];
+  realce?: boolean;
+  /** Um traço de referência na barra (ex.: a média do mês). */
+  referencia?: number;
+  /** Texto pequeno a seguir ao nome. */
+  detalhe?: string;
+}
+
+export interface PartidoHemiciclo { sigla: string; nome: string; lugares: number; cor: string; simbolos: string[] }
+
+export interface ItemLista { titulo: string; texto?: string; etiqueta?: string; cor?: string }
+
+export interface SerieLinha { rotulo: string; pontos: Ponto[]; freq: Frequencia; cor?: string; principal?: boolean }
+
+export interface ParteResultado { rotulo: string; valor: number; texto: string; cor: string }
+
+export interface PontoMapa { lat: number; lon: number; regiao: "continente" | "acores" | "madeira"; cor: string; r?: number }
+
+export interface SegmentoFaixa { de: number; ate: number; cor: string; texto?: string }
+
+export type Visual =
+  | { tipo: "numeros"; itens: ItemNumero[]; colunas?: number }
+  | {
+      tipo: "barras"; itens: ItemBarra[]; coluna?: string; referencia?: string; minimo?: number; maximo?: number;
+      /** As cores das barras e o que querem dizer, por cima das barras. */
+      legenda?: { cor: string; rotulo: string }[];
+      /** Com o eixo cortado (mínimo acima de zero), pontos em vez de barras: uma barra tem de começar no zero. */
+      estilo?: "barras" | "pontos";
+    }
+  | { tipo: "hemiciclo"; total: number; partidos: PartidoHemiciclo[]; maioria?: number; legenda?: string }
+  | { tipo: "mapa"; nivel: "distrito" | "concelho" | "nuts3" | "nuts2"; versao?: string | null; linhas: { codigo: string; nome: string; valor: number }[]; unidade: string; casas: number; coluna: string; continente?: boolean }
+  | { tipo: "localizador"; nivel: "distrito" | "concelho"; codigo: string; itens: ItemNumero[] }
+  | { tipo: "pontos"; pontos: PontoMapa[]; legenda: { cor: string; rotulo: string }[]; lado?: ItemNumero[]; titulo?: string }
+  | { tipo: "lista"; itens: ItemLista[]; colunas?: 1 | 2 }
+  | { tipo: "linha"; series: SerieLinha[]; unidade: string; tituloEixo?: string; grafico?: "linhas" | "barras" | "area"; zero?: boolean }
+  | { tipo: "resultado"; destaque?: { rotulo: string; valor: string; sufixo?: string }; titulo?: string; partes?: ParteResultado[]; linhas: { rotulo: string; valor: string }[] }
+  | { tipo: "faixas"; inicio: number; fim: number; linhas: { rotulo: string; segmentos: SegmentoFaixa[] }[]; marcas?: number[] }
+  | { tipo: "rede"; redes: { nome: string; detalhe?: string; linhas: { cor: string; tracos: [number, number][][] }[]; estacoes: [number, number][] }[] }
+  | { tipo: "compor"; partes: Visual[] };
+
+export interface CartaoPartilha {
+  titulo: string;
+  /** Código do país cuja bandeira fica à esquerda do título. */
+  bandeira?: string;
+  subtitulo: string;
+  /** Uma frase a negro por baixo do subtítulo. */
+  destaque?: string | null;
+  fonte: string;
+  notas?: string[];
+  /** O endereço da página, sem "https://" (ex.: "lusometro.pt/hoje"). */
+  endereco: string;
+  /** O nome do ficheiro, sem "lusometro-" nem ".png" (ex.: "hoje-2026-12-14"). */
+  ficheiro: string;
+  visual: Visual;
+}
+
+/** "Cáritas & Ação 2026" → "caritas-acao-2026" (para os nomes dos ficheiros). */
+export function paraFicheiro(texto: string): string {
+  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+}
+
+/** O endereço de uma página do site para pôr nas imagens. */
+export const enderecoDe = (caminho: string) => `lusometro.pt${caminho === "/" ? "" : caminho}`;

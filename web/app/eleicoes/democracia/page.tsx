@@ -10,6 +10,8 @@ import { dadosDemocracia } from "@/lib/democracia";
 import "../../parlamento/parlamento.css";
 import "./democracia.css";
 
+import { cartaoDemocracia } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Desde o 25 de Abril: Presidentes, governos e a Assembleia, dia a dia",
   description: "Quem foi Presidente da República e quem chefiou o Governo em cada dia desde 1974, com os partidos de cada Governo e os deputados de cada partido na Assembleia, numa régua do tempo que se percorre ou se vê passar.",
@@ -17,14 +19,18 @@ export const metadata: Metadata = {
 };
 
 export default function Pagina25Abril() {
+  const cartao = cartaoDemocracia();
   const d = dadosDemocracia();
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-democracia">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <Link href="/eleicoes">Política</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <Link href="/eleicoes">Política</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="cravo" tamanho={56} classe="tema-icone" />
           <h1>Desde o 25 de Abril</h1>

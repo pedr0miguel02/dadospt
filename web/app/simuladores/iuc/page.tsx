@@ -8,6 +8,7 @@ import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { ANO_TAXAS, ISENCAO_DEFICIENCIA, URL_TAXAS } from "@/lib/iucCalc";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: `IUC ${ANO_TAXAS}: simulador do Imposto Único de Circulação`,
   description: `Calcule o IUC de ${ANO_TAXAS} de um carro ou de uma mota: categoria A ou B, cilindrada, emissões de CO₂ (NEDC ou WLTP), coeficiente do ano, adicional do gasóleo e o mês em que se paga.`,
@@ -15,14 +16,18 @@ export const metadata: Metadata = {
 };
 
 export default function Iuc() {
+  const cartao = { titulo: "IUC: quanto se paga", endereco: "lusometro.pt/simuladores/iuc", ficheiro: "simulador-iuc" };
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>IUC</h1>
           <p className="tema-resumo">

@@ -13,6 +13,8 @@ import { DISTRITOS } from "@/lib/territorio";
 import "../parlamento/parlamento.css";
 import "./incendios.css";
 
+import { cartaoIncendios } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Incêndios rurais: a área ardida e os incêndios, ano a ano e distrito a distrito",
   description: "A área ardida e o número de incêndios rurais em Portugal continental desde 2001, em cada distrito, com os dados do INE e do Instituto da Conservação da Natureza e das Florestas.",
@@ -33,6 +35,7 @@ const A_N = 96;
 const M = { esq: 8, dir: 8 };
 
 export default function Incendios() {
+  const cartao = cartaoIncendios();
   const area = lerSerie("pt.ambiente.area-ardida");
   const n = lerSerie("pt.ambiente.incendios-rurais");
   const dArea = lerDistritos("pt.ambiente.area-ardida");
@@ -75,9 +78,12 @@ export default function Incendios() {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
       <div className="pagina-parlamento pagina-incendios">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="incendio" tamanho={56} classe="tema-icone" />
           <h1>Incêndios rurais</h1>

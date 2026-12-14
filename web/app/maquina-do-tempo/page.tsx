@@ -10,6 +10,8 @@ import { indicadoresMaquina } from "@/lib/maquina";
 import "../parlamento/parlamento.css";
 import "./maquina.css";
 
+import { cartaoMaquina } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Máquina do tempo: Portugal num ano à escolha, ao lado de hoje",
   description: "Escolha um ano desde 1960 e veja como era Portugal nesse ano, ao lado do valor mais recente: população, esperança de vida, filhos, inflação, desemprego, salários, dívida e energia, com dados oficiais.",
@@ -18,12 +20,16 @@ export const metadata: Metadata = {
 
 export default function Maquina() {
   const indicadores = indicadoresMaquina();
+  const cartao = cartaoMaquina(indicadores);
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-maquina">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="maquina" tamanho={56} classe="tema-icone" />
           <h1>Máquina do tempo</h1>

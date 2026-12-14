@@ -9,6 +9,8 @@ import { anterior, dataCurta, dataHora, periodoLongo } from "@/lib/periodos";
 import type { Frequencia } from "@/lib/tipos";
 import { Info } from "@/components/Info";
 
+import { cartaoPublicacoes } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Calendário de publicações",
   description: "Quando se espera o próximo valor de cada indicador oficial sobre Portugal: datas indicativas, semana a semana.",
@@ -91,14 +93,18 @@ function Lista({ itens }: { itens: Item[] }) {
 }
 
 export default function Calendario() {
+  const cartao = cartaoPublicacoes();
   const { lista, total } = grupos();
   return (
     <Pagina>
       <div className="pagina-calendario">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <Link href="/calendario">Calendário</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <Link href="/calendario">Calendário</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Calendário de publicações</h1>
           <p className="tema-resumo">

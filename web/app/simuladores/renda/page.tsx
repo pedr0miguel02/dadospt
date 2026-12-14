@@ -10,6 +10,7 @@ import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { coeficientesRendas } from "@/lib/coeficientesRendas";
 import { numero } from "@/lib/formato";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Quanto sobe a minha renda: o coeficiente de atualização das rendas",
   description: "Simulador da atualização da renda com o coeficiente legal fixado em Diário da República, incluindo os coeficientes de anos em que a renda não foi atualizada.",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function Renda() {
+  const cartao = { titulo: "Quanto sobe a minha renda", endereco: "lusometro.pt/simuladores/renda", ficheiro: "simulador-renda" };
   const cs = coeficientesRendas();
   if (!cs || !cs.length) notFound();
   const ultimo = cs[cs.length - 1];
@@ -24,11 +26,14 @@ export default function Renda() {
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Quanto sobe a minha renda</h1>
           <p className="tema-resumo">

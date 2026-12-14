@@ -8,6 +8,7 @@ import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { dadosCredito } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Crédito à habitação: simulador da prestação",
   description: "Calcule a prestação do crédito à habitação a partir do montante, do prazo e da taxa de juro, simule um crédito em curso e veja quanto muda a prestação se a Euribor subir ou descer.",
@@ -15,15 +16,19 @@ export const metadata: Metadata = {
 };
 
 export default function CreditoHabitacao() {
+  const cartao = { titulo: "Crédito à habitação: a prestação", endereco: "lusometro.pt/simuladores/credito-habitacao", ficheiro: "simulador-credito-habitacao" };
   const { euribor, mesEuribor, referencia } = dadosCredito();
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Crédito à habitação</h1>
           <p className="tema-resumo">

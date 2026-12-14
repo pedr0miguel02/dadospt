@@ -10,6 +10,8 @@ import { IndiceMetodo } from "@/components/IndiceMetodo";
 import { Pagina } from "@/components/Pagina";
 import { TabelaFontes, type LinhaFonte } from "@/components/TabelaFontes";
 
+import { cartaoFontes } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Fontes e metodologia",
   description: "Fontes, critérios de inclusão, recolha, validação, tratamento dos dados e licenças dos indicadores oficiais sobre Portugal publicados no site.",
@@ -38,6 +40,7 @@ const INDICE = [
 ];
 
 export default function Fontes() {
+  const cartao = cartaoFontes();
   const lista = paginas();
   const total = totalIndicadores();
   const recolha = ultimaRecolha();
@@ -89,9 +92,12 @@ export default function Fontes() {
   return (
     <Pagina>
       <div className="pagina-metodo">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Fontes e metodologia</h1>
           <p className="tema-resumo">

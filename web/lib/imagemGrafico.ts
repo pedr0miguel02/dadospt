@@ -152,12 +152,60 @@ export function desenharMarca(ctx: CanvasRenderingContext2D, x: number, y: numbe
   ctx.restore();
 }
 
+/** O logótipo do X (Simple Icons, CC0; marca da X Corp., usada só para indicar a conta do Lusómetro). */
+const LOGO_X = "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z";
+/** A conta do Lusómetro no X, em todas as imagens. */
+export const CONTA_X = "@lusometropt";
+/** Altura que a assinatura ocupa por baixo do topo do rodapé (nome, endereço e a conta do X). */
+export const ALTURA_ASSINATURA = 56;
+
+/**
+ * A conta do X no canto superior direito de todas as imagens: o logótipo e @lusometropt, a tinta,
+ * sem caixa. Fica por cima da linha do título (o título começa mais abaixo), sem lhe roubar largura.
+ */
+export function desenharContaX(ctx: CanvasRenderingContext2D) {
+  const TAM = 15;
+  const BASE = 40;
+  letra(ctx, 650, 15);
+  const wTexto = ctx.measureText(CONTA_X).width;
+  const x = L - MARGEM - wTexto - 7 - TAM;
+  ctx.save();
+  ctx.translate(x, BASE - TAM + 2);
+  ctx.scale(TAM / 24, TAM / 24);
+  ctx.fillStyle = c("--tinta");
+  ctx.fill(new Path2D(LOGO_X));
+  ctx.restore();
+  ctx.fillStyle = c("--tinta");
+  ctx.textAlign = "left";
+  ctx.fillText(CONTA_X, x + TAM + 7, BASE);
+}
+
 /**
  * Assinatura das imagens, à direita do rodapé: o símbolo e o nome como no cabeçalho do site
- * (LUSÓMETRO, maiúsculas, peso 820, largura 122 %, cor da tinta, 1,02 rem), com o endereço
- * por baixo. `direita` é a margem direita; `topo`, o topo do rodapé.
+ * (LUSÓMETRO, maiúsculas, peso 820, largura 122 %, cor da tinta, 1,02 rem) e o endereço do site
+ * por baixo. A conta do X fica no canto superior direito (desenharContaX). `direita` é a margem
+ * direita; `topo`, o topo do rodapé.
  */
-export function desenharAssinatura(ctx: CanvasRenderingContext2D, direita: number, topo: number, endereco: string) {
+/** Na assinatura fica só o endereço do site, nunca o da página: o rodapé fica limpo em todas as imagens. */
+const ENDERECO_ASSINATURA = "lusometro.pt";
+
+/**
+ * A largura que a assinatura ocupa à direita do rodapé (marca, nome, endereço e conta do X), com a
+ * folga para o texto da fonte: os endereços compridos (uma história, um concelho) pedem mais espaço.
+ */
+export function larguraAssinatura(ctx: CanvasRenderingContext2D, _endereco?: string): number {
+  const endereco = ENDERECO_ASSINATURA;
+  ctx.save();
+  letra(ctx, 820, 16.32, "expanded");
+  const wNome = ctx.measureText("LUSÓMETRO").width * (122 / 125);
+  letra(ctx, 400, 13);
+  const wEnd = ctx.measureText(endereco).width;
+  ctx.restore();
+  return Math.max(220, Math.max(wNome, wEnd) + 40 + 28);
+}
+
+export function desenharAssinatura(ctx: CanvasRenderingContext2D, direita: number, topo: number, _endereco?: string) {
+  const endereco = ENDERECO_ASSINATURA;
   const NOME = "LUSÓMETRO";
   const espacar = (v: string) => {
     const e = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
@@ -191,7 +239,7 @@ export async function carregarLetra() {
   if (typeof document === "undefined" || !document.fonts) return;
   const amostra = "Lusómetro LUSÓMETRO ÁÉÍÓÚáéíóúãõçâêô 0123456789 %€";
   await Promise.all(
-    ["400 16px", "600 16px", "700 16px", "800 40px", "820 expanded 16px"].map((f) => document.fonts.load(`${f} "Archivo Variable"`, amostra).catch(() => [])),
+    ["400 16px", "500 16px", "600 16px", "650 16px", "700 16px", "800 40px", "820 expanded 16px"].map((f) => document.fonts.load(`${f} "Archivo Variable"`, amostra).catch(() => [])),
   );
 }
 
@@ -208,6 +256,7 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
   // Fundo
   ctx.fillStyle = c("--pedra");
   ctx.fillRect(0, 0, L, A);
+  desenharContaX(ctx);
 
   // --- Título, lugar e período --------------------------------------------------------
   let yy = 44;
@@ -263,10 +312,10 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
   }
 
   // --- Rodapé: fonte, notas e assinatura -------------------------------------------------
-  const assinaturaL = 230;
+  const assinaturaL = larguraAssinatura(ctx, o.endereco);
   letra(ctx, 400, 13);
   const linhasNotas = o.notas.length ? partir(ctx, o.notas.join(" "), L - 2 * MARGEM - assinaturaL, 2) : [];
-  const rodapeTopo = A - 70 - linhasNotas.length * 17 + (linhasNotas.length ? 17 : 0) - (linhasNotas.length > 1 ? 4 : 0);
+  const rodapeTopo = A - ALTURA_ASSINATURA - 6 - Math.max(0, linhasNotas.length - 2) * 17;
   letra(ctx, 500, 15);
   ctx.fillStyle = c("--tinta-2");
   const linhasFonte = partir(ctx, o.fonte, L - 2 * MARGEM - assinaturaL, 1);
@@ -284,7 +333,9 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
   retanguloRedondo(ctx, painel.x, painel.y, painel.w, painel.h, 16);
   ctx.fill();
 
-  const y = scaleLinear().domain(o.y).range([painel.y + painel.h - 40, painel.y + (o.tituloEixo || o.tituloEixo2 ? 52 : 30)]);
+  // Com título do eixo e faixas de contexto, os nomes das faixas ficam por baixo do título (sem se tocarem)
+  const comFaixas = o.eventos.some((ev) => ev.b >= o.x[0] && ev.a <= o.x[1]);
+  const y = scaleLinear().domain(o.y).range([painel.y + painel.h - 40, painel.y + (o.tituloEixo || o.tituloEixo2 ? (comFaixas ? 64 : 52) : 30)]);
   const marcasY = o.marcasY ?? y.ticks(5);
   const passoY = marcasY.length > 1 ? marcasY[1] - marcasY[0] : 1;
   const y2 = o.y2 ? scaleLinear().domain(o.y2).range(y.range()) : null;

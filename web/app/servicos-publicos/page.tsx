@@ -15,6 +15,8 @@ import { concelhos as listaConcelhos } from "@/lib/territorio";
 
 import "./servicos.css";
 
+import { cartaoServicos } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Lojas do Cidadão e Espaços Cidadão",
   description: "Onde tratar de assuntos com o Estado: as Lojas do Cidadão e os Espaços Cidadão abertos em cada concelho, no mapa, com a morada, o horário e as entidades que atendem em cada um.",
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicosPublicos() {
+  const cartao = cartaoServicos();
   const d = dadosServicos();
   if (!d || !d.pontos.length) notFound();
   const todos = await listaConcelhos();
@@ -48,11 +51,14 @@ export default async function ServicosPublicos() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-servicos">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/concelhos">Concelhos</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/concelhos">Concelhos</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="camara" tamanho={56} classe="tema-icone" />
           <h1>Lojas do Cidadão e Espaços Cidadão</h1>

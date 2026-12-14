@@ -6,6 +6,8 @@ import { IrParaTerritorio } from "@/components/IrParaTerritorio";
 import { Pagina } from "@/components/Pagina";
 import { DISTRITOS, indicadoresTerritorio } from "@/lib/territorio";
 
+import { cartaoDistritos } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Distritos",
   description: "Os 18 distritos e as regiões autónomas dos Açores e da Madeira em números: indicadores oficiais do INE por distrito, num mapa, e a página de cada distrito.",
@@ -13,13 +15,17 @@ export const metadata: Metadata = {
 };
 
 export default function Distritos() {
+  const cartao = cartaoDistritos();
   const lista = indicadoresTerritorio("distritos");
   return (
     <Pagina>
       <div className="pagina-europa pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <div className="territorio-abertura">
           <header className="tema-cabeca">
             <h1>Distritos</h1>

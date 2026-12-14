@@ -14,6 +14,8 @@ import { NOME_TEMA } from "@/lib/temas";
 import "@/components/eleicoes/eleicoes.css";
 import "../ano.css";
 
+import { cartaoAno } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 type Params = { params: Promise<{ ano: string }> };
 
 export const dynamicParams = false;
@@ -193,14 +195,18 @@ export default async function AnoEmNumeros({ params }: Params) {
   const ano = Number(texto);
   if (!anosComPagina().includes(ano)) notFound();
   const d = dadosDoAno(ano);
+  const cartao = cartaoAno(d);
   const outros = anosComPagina().filter((a) => a !== ano);
 
   return (
     <Pagina>
       <div className="pagina-ano">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
 
         <header className="an-cabeca">
           <h1 className="an-h1">

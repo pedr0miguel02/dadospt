@@ -3128,3 +3128,14 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .menu-destaque[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--azulejo); }
 .menu-temas-painel .menu-destaque { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s linear, transform 0.3s var(--curva), background-color 0.18s var(--curva); }
 .menu-temas[data-aberto] .menu-temas-painel .menu-destaque { opacity: 1; transform: none; transition-delay: 40ms; }
+
+/* O caminho e o botão «Partilhar» da página, na mesma linha */
+.caminho-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-top: 28px; }
+.caminho-linha > .caminho { padding-top: 0; flex: 1 1 auto; min-width: 0; }
+.caminho-linha > .partilhar { margin-left: auto; }
+.pagina-sobre > .caminho-linha { margin-bottom: calc(-1 * clamp(64px, 9vw, 112px) + 8px); }
+
+/* Um título de secção com o botão Partilhar à direita (página inicial) */
+.titulo-seccao-linha { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.titulo-seccao-linha > .titulo-seccao { margin-bottom: 0; }
+.titulo-seccao-linha { margin-bottom: 20px; }

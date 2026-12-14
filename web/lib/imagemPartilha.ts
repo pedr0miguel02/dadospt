@@ -1,0 +1,962 @@
+/**
+ * Desenha as imagens para partilhar das páginas (lib/cartaoPartilha.ts) num canvas, com a mesma
+ * moldura, a mesma letra e as mesmas cores claras das imagens dos indicadores: título, subtítulo,
+ * o painel com o desenho, a fonte e a assinatura com a conta do X. Só corre no navegador, quando
+ * se carrega em «Guardar imagem» ou «Enviar imagem».
+ *
+ * As regras são as do resto do site: os números vêm escritos de origem (nenhum se calcula aqui),
+ * as barras começam no zero, um só eixo, e o texto em cima de uma cor clara (o amarelo) é preto.
+ */
+import { scaleLinear } from "d3-scale";
+
+import { PROPORCAO } from "./bandeiras";
+import type { CartaoPartilha, ItemBarra, ItemNumero, PartidoHemiciclo, Visual } from "./cartaoPartilha";
+import { c, desenharImagem, letra, partir, retanguloRedondo, type LinhaImagem } from "./imagemGrafico";
+import { comMoldura } from "./imagemRanking";
+import { numero } from "./formato";
+import { fimDe, inicio } from "./periodos";
+import TAMANHOS from "./simbolosPartidos.json";
+
+type Ctx = CanvasRenderingContext2D;
+interface Caixa { x: number; y: number; w: number; h: number }
+/** Um desenho já pronto a pôr no painel: a altura que precisa e como se desenha. */
+interface Peca { altura: number; desenhar: (ctx: Ctx, p: Caixa) => void }
+
+const L = 1200;
+const LARGURA_PAINEL = L - 80;
+const DENTRO = 28;
+const SIMBOLOS = TAMANHOS as unknown as Record<string, [number, number]>;
+const CORES_SERIES = ["#2443b5", "#e2553a", "#1a9e77", "#c14e95", "#077fa8", "#8c5a2b"];
+
+// ---------------------------------------------------------------------------------------------
+// Ajudas
+
+const medidor = (() => {
+  let ctx: Ctx | null = null;
+  return () => {
+    if (!ctx) ctx = document.createElement("canvas").getContext("2d");
+    if (!ctx) throw new Error("Este navegador não consegue desenhar a imagem.");
+    return ctx;
+  };
+})();
+
+function carregarImagem(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+}
+
+/** Luminância relativa de uma cor hexadecimal (para escolher texto preto ou branco por cima dela). */
+function luminancia(hex: string): number {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return 0;
+  const n = parseInt(m[1], 16);
+  const canal = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * canal((n >> 16) & 255) + 0.7152 * canal((n >> 8) & 255) + 0.0722 * canal(n & 255);
+}
+/** Texto por cima de uma cor: preto nas claras (o amarelo, como nos avisos do IPMA), branco nas escuras. */
+export const tintaSobre = (fundo: string) => (luminancia(fundo) > 0.42 ? "#1b1b1b" : "#ffffff");
+
+/** A bandeira de um país: as dos Estados-membros nas proporções oficiais, as outras em 4:3. */
+function bandeira(codigo: string): { src: string; proporcao: number } | null {
+  const iso = codigo === "EU27_2020" || codigo === "EU" ? "eu" : codigo === "EL" ? "gr" : codigo === "UK" ? "gb" : codigo.toLowerCase();
+  if (!/^[a-z]{2}$/.test(iso)) return null;
+  if (PROPORCAO[iso]) return { src: `/bandeiras/${iso}.svg`, proporcao: PROPORCAO[iso] };
+  return { src: `/bandeiras/mundo/${iso}.webp`, proporcao: 4 / 3 };
+}
+
+async function carregarTodas(srcs: string[]): Promise<Map<string, HTMLImageElement | null>> {
+  const unicos = [...new Set(srcs)];
+  const imgs = await Promise.all(unicos.map(carregarImagem));
+  return new Map(unicos.map((s, i) => [s, imgs[i]]));
+}
+
+/** Os símbolos dos partidos lado a lado, à altura dada; devolve a largura ocupada. */
+function desenharSimbolos(ctx: Ctx, imgs: Map<string, HTMLImageElement | null>, ids: string[], x: number, yCentro: number, altura: number, medir = false): number {
+  let xx = x;
+  for (const id of ids) {
+    const im = imgs.get(`/partidos/${id}.webp`);
+    const t = SIMBOLOS[id];
+    if (!im || !t) continue;
+    const w = Math.min((t[0] / t[1]) * altura, altura * 2.2);
+    if (!medir) ctx.drawImage(im, xx, yCentro - altura / 2, w, altura);
+    xx += w + 4;
+  }
+  return xx > x ? xx - x - 4 : 0;
+}
+
+function linhaPequena(ctx: Ctx, serie: number[], x: number, y: number, w: number, h: number, cor: string) {
+  if (serie.length < 2) return;
+  const lo = Math.min(...serie), hi = Math.max(...serie);
+  const px = (k: number) => x + (k / (serie.length - 1)) * w;
+  const py = (v: number) => (hi === lo ? y + h / 2 : y + h - 3 - ((v - lo) / (hi - lo)) * (h - 6));
+  ctx.strokeStyle = cor;
+  ctx.lineWidth = 2.2;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  serie.forEach((v, k) => (k ? ctx.lineTo(px(k), py(v)) : ctx.moveTo(px(k), py(v))));
+  ctx.stroke();
+  ctx.fillStyle = c("--tinta");
+  ctx.beginPath();
+  ctx.arc(px(serie.length - 1), py(serie.at(-1)!), 4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+const COR_JUIZO = { melhorou: "#147447", piorou: "#b3261e", neutro: "#5d6774" } as const;
+
+// ---------------------------------------------------------------------------------------------
+// Números em destaque
+
+function pecaNumeros(itens: ItemNumero[], colunasPedidas?: number, largura = LARGURA_PAINEL, dentro = DENTRO): Peca {
+  const n = itens.length;
+  const colunas = Math.max(1, Math.min(n, colunasPedidas ?? (n === 4 ? 2 : n <= 3 ? n : 3)));
+  const linhas = Math.ceil(n / colunas);
+  const wCelula = (largura - 2 * dentro) / colunas;
+  const ctx = medidor();
+  // A altura de cada linha de células: a da célula mais alta
+  const alturaCelula = (it: ItemNumero) => {
+    letra(ctx, 650, 18);
+    const rot = partir(ctx, it.rotulo, wCelula - 36, 2).length;
+    letra(ctx, 400, 15);
+    const det = it.detalhe ? partir(ctx, it.detalhe, wCelula - 36, 2).length : 0;
+    return 8 + rot * 23 + 70 + (it.variacao ? 26 : 0) + det * 19 + (it.serie && it.serie.length > 1 ? 58 : 0) + 14;
+  };
+  const alturas: number[] = [];
+  for (let r = 0; r < linhas; r++) alturas.push(Math.max(...itens.slice(r * colunas, r * colunas + colunas).map(alturaCelula)));
+  const altura = 24 + alturas.reduce((a, b) => a + b, 0) + (linhas - 1) * 22 + 10;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      let y = p.y + 24;
+      for (let r = 0; r < linhas; r++) {
+        const linha = itens.slice(r * colunas, r * colunas + colunas);
+        linha.forEach((it, k) => {
+          const x = p.x + dentro + k * wCelula + (k ? 18 : 0);
+          const w = wCelula - (k ? 18 : 0) - 18;
+          if (k) {
+            ctx.strokeStyle = c("--linha");
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x - 18 + 0.5, y);
+            ctx.lineTo(x - 18 + 0.5, y + alturas[r] - 10);
+            ctx.stroke();
+          }
+          let yy = y + 8;
+          letra(ctx, 650, 18);
+          ctx.fillStyle = c("--tinta-2");
+          for (const t of partir(ctx, it.rotulo, w, 2)) { yy += 19; ctx.fillText(t, x, yy); yy += 4; }
+          // O número: o maior tamanho que cabe na célula
+          let tam = 60;
+          const suf = it.sufixo ? ` ${it.sufixo}` : "";
+          for (; tam > 26; tam -= 2) {
+            letra(ctx, 820, tam, "semi-expanded");
+            const wv = ctx.measureText(it.valor).width;
+            letra(ctx, 600, Math.round(tam * 0.42));
+            if (wv + ctx.measureText(suf).width + 4 <= w) break;
+          }
+          yy += 60;
+          letra(ctx, 820, tam, "semi-expanded");
+          ctx.fillStyle = it.cor ?? c("--tinta");
+          ctx.fillText(it.valor, x, yy);
+          const wv = ctx.measureText(it.valor).width;
+          if (suf) {
+            letra(ctx, 600, Math.round(tam * 0.42));
+            ctx.fillStyle = c("--tinta-2");
+            ctx.fillText(suf, x + wv + 2, yy);
+          }
+          yy += 10;
+          if (it.variacao) {
+            yy += 20;
+            letra(ctx, 650, 16);
+            const seta = it.variacao.sentido === "sobe" ? "▲ " : it.variacao.sentido === "desce" ? "▼ " : "";
+            ctx.fillStyle = it.variacao.juizo ? COR_JUIZO[it.variacao.juizo] : c("--azulejo");
+            ctx.fillText(`${seta}${it.variacao.texto}`, x, yy);
+          }
+          if (it.detalhe) {
+            letra(ctx, 400, 15);
+            ctx.fillStyle = c("--tinta-3");
+            for (const t of partir(ctx, it.detalhe, w, 2)) { yy += 19; ctx.fillText(t, x, yy); }
+          }
+          if (it.serie && it.serie.length > 1) linhaPequena(ctx, it.serie, x, yy + 14, Math.min(w, 320), 38, it.cor ?? c("--azulejo"));
+        });
+        y += alturas[r] + 22;
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Barras horizontais
+
+async function pecaBarras(v: Extract<Visual, { tipo: "barras" }>): Promise<Peca> {
+  const itens = v.itens;
+  const srcs: string[] = [];
+  for (const it of itens) {
+    if (it.pais) { const b = bandeira(it.pais); if (b) srcs.push(b.src); }
+    for (const s of it.simbolos ?? []) srcs.push(`/partidos/${s}.webp`);
+  }
+  const imgs = await carregarTodas(srcs);
+  const LINHA = itens.length > 22 ? 28 : 34;
+  const cabeca = (v.coluna || v.referencia ? 40 : 14) + (v.legenda?.length ? 30 : 0);
+  const pontos = v.estilo === "pontos" || (v.minimo !== undefined && v.minimo > 0);
+  const altura = cabeca + itens.length * LINHA + 18 + (v.estilo === "pontos" || (v.minimo !== undefined && v.minimo > 0) ? 18 : 0);
+  const vals = itens.map((i) => i.valor).concat(itens.flatMap((i) => (i.referencia !== undefined ? [i.referencia] : [])));
+  const lo = v.minimo ?? Math.min(0, ...vals);
+  const hi = v.maximo ?? Math.max(0, ...vals);
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const tamNome = LINHA < 30 ? 15 : 16;
+      // O espaço dos nomes: bandeira ou símbolos, depois o nome
+      const largMarca = (it: ItemBarra) => {
+        if (it.pais) { const b = bandeira(it.pais); return b && imgs.get(b.src) ? Math.round(16 * b.proporcao) + 10 : 0; }
+        if (it.simbolos?.length) { const w = desenharSimbolos(ctx, imgs, it.simbolos, 0, 0, 20, true); return w ? w + 10 : 0; }
+        return 0;
+      };
+      letra(ctx, 650, tamNome);
+      const maiorNome = Math.max(0, ...itens.map((it) => largMarca(it) + ctx.measureText(it.nome).width + (it.detalhe ? 8 + ctx.measureText(it.detalhe).width * 0.85 : 0)));
+      letra(ctx, 700, tamNome);
+      const maiorValor = Math.max(0, ...itens.map((it) => ctx.measureText(it.texto).width));
+      const xNome = p.x + DENTRO;
+      const xBarra = Math.min(p.x + 440, xNome + maiorNome + 18);
+      const xValor = p.x + p.w - DENTRO;
+      const wBarra = xValor - maiorValor - 18 - xBarra;
+      const escala = (val: number) => xBarra + ((val - lo) / (hi - lo || 1)) * wBarra;
+      const zero = escala(Math.max(lo, Math.min(hi, 0)));
+      if (v.coluna) {
+        letra(ctx, 600, 14);
+        ctx.fillStyle = c("--tinta-3");
+        ctx.fillText(v.coluna, xBarra, p.y + 30);
+      }
+      if (v.legenda?.length) {
+        let lx = xBarra;
+        const ly = p.y + (v.coluna || v.referencia ? 58 : 28);
+        for (const l of v.legenda) {
+          ctx.fillStyle = l.cor;
+          retanguloRedondo(ctx, lx, ly - 11, 22, 12, 3);
+          ctx.fill();
+          letra(ctx, 500, 14);
+          ctx.fillStyle = c("--tinta-2");
+          ctx.fillText(l.rotulo, lx + 30, ly);
+          lx += 30 + ctx.measureText(l.rotulo).width + 24;
+        }
+      }
+      if (pontos) {
+        // O eixo cortado diz-se: o valor de cada ponta por baixo da última linha
+        letra(ctx, 500, 13);
+        ctx.fillStyle = c("--tinta-3");
+        const yEixo = p.y + cabeca + itens.length * LINHA + 12;
+        // A mesma escrita dos valores: as mesmas casas decimais e a mesma unidade
+        const t0 = itens[0]?.texto ?? "";
+        const casas = /,(\d+)/.exec(t0)?.[1].length ?? 0;
+        const unidade = t0.replace(/^[−+-]?[\d\s\u202f\u00a0.,]+/, "");
+        const fmt = (x: number) => `${numero(x, casas)}${unidade ? `\u00a0${unidade.trim()}` : ""}`;
+        ctx.fillText(fmt(lo), xBarra, yEixo);
+        ctx.textAlign = "right";
+        ctx.fillText(fmt(hi), xBarra + wBarra, yEixo);
+        ctx.textAlign = "left";
+      }
+      if (v.referencia) {
+        letra(ctx, 500, 14);
+        ctx.textAlign = "right";
+        const t = v.referencia;
+        const w = ctx.measureText(t).width;
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(t, xValor, p.y + 30);
+        ctx.fillStyle = c("--tinta");
+        ctx.fillRect(xValor - w - 12, p.y + 17, 2.5, 16);
+        ctx.textAlign = "left";
+      }
+      let y = p.y + cabeca;
+      for (const it of itens) {
+        const base = y + LINHA / 2 + 5;
+        let xx = xNome;
+        if (it.pais) {
+          const b = bandeira(it.pais);
+          const im = b ? imgs.get(b.src) : null;
+          if (b && im) {
+            const hB = 16, wB = Math.round(hB * b.proporcao);
+            ctx.save();
+            retanguloRedondo(ctx, xx, base - 13, wB, hB, 2);
+            ctx.clip();
+            ctx.drawImage(im, xx, base - 13, wB, hB);
+            ctx.restore();
+            ctx.strokeStyle = "rgba(24, 32, 43, 0.15)";
+            ctx.lineWidth = 1;
+            retanguloRedondo(ctx, xx, base - 13, wB, hB, 2);
+            ctx.stroke();
+            xx += wB + 10;
+          }
+        } else if (it.simbolos?.length) {
+          const w = desenharSimbolos(ctx, imgs, it.simbolos, xx, base - 5, 20);
+          if (w) xx += w + 10;
+        }
+        letra(ctx, it.realce ? 800 : 650, tamNome);
+        ctx.fillStyle = it.realce ? c("--azulejo") : c("--tinta");
+        // O nome cabe antes das barras (cortado com reticências quando é comprido); o detalhe só se couber
+        const livre = xBarra - 14 - xx;
+        const nome = partir(ctx, it.nome, livre, 1)[0] ?? it.nome;
+        ctx.fillText(nome, xx, base);
+        if (it.detalhe) {
+          const wn = ctx.measureText(nome).width;
+          letra(ctx, 400, tamNome - 2);
+          if (nome === it.nome && wn + 8 + ctx.measureText(it.detalhe).width <= livre) {
+            ctx.fillStyle = c("--tinta-3");
+            ctx.fillText(it.detalhe, xx + wn + 8, base);
+          }
+        }
+        const hBarra = LINHA < 30 ? 12 : 14;
+        if (pontos) {
+          // Eixo cortado: uma pista fina e um ponto no valor
+          ctx.fillStyle = c("--grelha");
+          retanguloRedondo(ctx, xBarra, base - 5 - 2, wBarra, 4, 2);
+          ctx.fill();
+          ctx.fillStyle = it.cor ?? (it.realce ? c("--azulejo") : "#3a5cc2");
+          ctx.beginPath();
+          ctx.arc(escala(it.valor), base - 5, 7, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // A barra, do zero ao valor
+          const xa = Math.min(zero, escala(it.valor));
+          const wb = Math.max(2, Math.abs(escala(it.valor) - zero));
+          ctx.fillStyle = it.cor ?? (it.realce ? c("--azulejo") : "#6d8edd");
+          retanguloRedondo(ctx, xa, base - 5 - hBarra / 2 - 1, wb, hBarra, 3);
+          ctx.fill();
+        }
+        if (it.referencia !== undefined) {
+          ctx.fillStyle = c("--tinta");
+          ctx.fillRect(escala(it.referencia) - 1.25, base - 5 - hBarra / 2 - 5, 2.5, hBarra + 8);
+        }
+        letra(ctx, 700, tamNome);
+        ctx.fillStyle = c("--tinta");
+        ctx.textAlign = "right";
+        ctx.fillText(it.texto, xValor, base);
+        ctx.textAlign = "left";
+        y += LINHA;
+      }
+      if (lo < 0) {
+        ctx.strokeStyle = c("--tinta-3");
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(zero + 0.5, p.y + cabeca - 4);
+        ctx.lineTo(zero + 0.5, y);
+        ctx.stroke();
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Hemiciclo
+
+/** Os lugares do hemiciclo, em filas, ordenados da esquerda para a direita (como no gráfico do site). */
+function lugaresHemiciclo(total: number, cx: number, cy: number, raio: number): { x: number; y: number; r: number }[] {
+  // Número de filas: as que deixam os lugares com um tamanho parecido ao espaço entre filas
+  let filas = Math.max(3, Math.round(Math.sqrt(total / 4.2)));
+  filas = Math.min(filas, 16);
+  const r0 = raio * 0.38;
+  const passo = (raio - r0) / filas;
+  const raios = Array.from({ length: filas }, (_, i) => r0 + passo * (i + 0.5));
+  const comprimento = raios.reduce((a, r) => a + r, 0);
+  const porFila = raios.map((r) => Math.round((total * r) / comprimento));
+  let dif = total - porFila.reduce((a, b) => a + b, 0);
+  for (let i = filas - 1; dif !== 0; i = (i - 1 + filas) % filas) { porFila[i] += Math.sign(dif); dif -= Math.sign(dif); }
+  const lugares: { x: number; y: number; r: number; a: number }[] = [];
+  const rLugar = Math.min(passo * 0.42, ((Math.PI * raios[0]) / Math.max(1, porFila[0])) * 0.42);
+  raios.forEach((r, i) => {
+    const n = porFila[i];
+    for (let k = 0; k < n; k++) {
+      const a = Math.PI - (n === 1 ? Math.PI / 2 : (k / (n - 1)) * Math.PI);
+      lugares.push({ x: cx + r * Math.cos(a), y: cy - r * Math.sin(a), r: rLugar, a });
+    }
+  });
+  return lugares.sort((p, q) => q.a - p.a);
+}
+
+async function pecaHemiciclo(v: Extract<Visual, { tipo: "hemiciclo" }>): Promise<Peca> {
+  const imgs = await carregarTodas(v.partidos.flatMap((p) => p.simbolos.map((s) => `/partidos/${s}.webp`)));
+  const legenda = v.partidos.filter((p) => p.lugares > 0);
+  const altura = Math.max(400, 60 + legenda.length * 34);
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const raio = Math.min(320, altura - 90);
+      const cx = p.x + DENTRO + raio + 6;
+      const cy = p.y + 30 + raio;
+      const lugares = lugaresHemiciclo(v.total, cx, cy, raio);
+      let i = 0;
+      for (const pt of v.partidos) {
+        for (let k = 0; k < pt.lugares && i < lugares.length; k++, i++) {
+          const l = lugares[i];
+          ctx.fillStyle = pt.cor;
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      for (; i < lugares.length; i++) {
+        ctx.fillStyle = c("--linha");
+        ctx.beginPath();
+        ctx.arc(lugares[i].x, lugares[i].y, lugares[i].r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // O total ao centro
+      letra(ctx, 820, 46, "semi-expanded");
+      ctx.fillStyle = c("--tinta");
+      ctx.textAlign = "center";
+      ctx.fillText(String(v.total), cx, cy - 18);
+      letra(ctx, 500, 15);
+      ctx.fillStyle = c("--tinta-2");
+      ctx.fillText(v.legenda ?? "lugares", cx, cy + 4);
+      if (v.maioria) ctx.fillText(`Maioria: ${v.maioria}`, cx, cy + 24);
+      ctx.textAlign = "left";
+      // A legenda: símbolo, sigla, nome e lugares
+      const xl = cx + raio + 56;
+      const xv = p.x + p.w - DENTRO;
+      let y = p.y + 40 + Math.max(0, (altura - 60 - legenda.length * 34) / 2);
+      for (const pt of legenda) {
+        ctx.fillStyle = pt.cor;
+        retanguloRedondo(ctx, xl, y - 13, 14, 14, 3);
+        ctx.fill();
+        let xx = xl + 24;
+        const w = desenharSimbolos(ctx, imgs, pt.simbolos, xx, y - 6, 22);
+        if (w) xx += w + 10;
+        letra(ctx, 750, 17);
+        ctx.fillStyle = c("--tinta");
+        ctx.fillText(pt.sigla, xx, y);
+        const ws = ctx.measureText(pt.sigla).width;
+        letra(ctx, 800, 19);
+        ctx.textAlign = "right";
+        ctx.fillText(String(pt.lugares), xv, y);
+        ctx.textAlign = "left";
+        letra(ctx, 400, 14);
+        ctx.fillStyle = c("--tinta-3");
+        const espaco = xv - 50 - (xx + ws + 10);
+        if (pt.nome !== pt.sigla && espaco > 60) ctx.fillText(partir(ctx, pt.nome, espaco, 1)[0], xx + ws + 10, y);
+        y += 34;
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Pontos num mapa de Portugal (continente, Açores e Madeira em caixas)
+
+async function pecaPontos(v: Extract<Visual, { tipo: "pontos" }>): Promise<Peca> {
+  const { MAPA_TEMPO } = await import("./mapaTempo");
+  // As caixas dos Açores e da Madeira só aparecem quando há pontos nas ilhas; só com o continente, o mapa fica maior
+  const partes = (["continente", "acores", "madeira"] as const).filter((n) => n === "continente" || v.pontos.some((pt) => pt.regiao === n));
+  const soContinente = partes.length === 1;
+  const altura = soContinente ? 660 : 600;
+  const k = soContinente ? (altura - 30) / 600 : (altura - 30) / 620;
+  const xdRel = soContinente ? 40 + 320 * k + 64 : 660 * k + 40;
+  const lado = v.lado ? pecaNumeros(v.lado, 1, LARGURA_PAINEL - xdRel + DENTRO) : null;
+  return {
+    altura: Math.max(altura, lado ? lado.altura + 60 : 0),
+    desenhar: (ctx, p) => {
+      const x0 = soContinente ? p.x + 40 - 300 * k : p.x + 10;
+      const y0 = soContinente ? p.y + 15 - 20 * k : p.y + 8;
+      const proj = (parte: "continente" | "acores" | "madeira", lat: number, lon: number): [number, number] => {
+        const q = MAPA_TEMPO[parte].proj;
+        return [q.dx + (lon - q.lon0) * q.k * q.escala, q.dy + (q.lat1 - lat) * q.escala];
+      };
+      ctx.save();
+      ctx.translate(x0, y0);
+      ctx.scale(k, k);
+      for (const nome of partes) {
+        const parte = MAPA_TEMPO[nome];
+        if (nome !== "continente") {
+          const [bx, by, bw, bh] = parte.caixa;
+          ctx.strokeStyle = c("--linha");
+          ctx.lineWidth = 1.2 / k;
+          retanguloRedondo(ctx, bx - 6, by - 8, bw + 12, bh + 16, 8);
+          ctx.stroke();
+          letra(ctx, 600, 12 / k);
+          ctx.fillStyle = c("--tinta-3");
+          ctx.fillText(nome === "acores" ? "Açores" : "Madeira", bx, by - 14);
+        }
+        const forma = new Path2D(parte.d);
+        ctx.fillStyle = "#e3e8e5";
+        ctx.fill(forma);
+        ctx.strokeStyle = "#b8c0bc";
+        ctx.lineWidth = 1 / k;
+        ctx.stroke(forma);
+      }
+      // Os pontos maiores primeiro, para os pequenos ficarem por cima
+      const pts = [...v.pontos].sort((a, b) => (b.r ?? 4) - (a.r ?? 4));
+      for (const pt of pts) {
+        const [x, y] = proj(pt.regiao, pt.lat, pt.lon);
+        ctx.beginPath();
+        ctx.arc(x, y, (pt.r ?? 4) / k * 0.9, 0, Math.PI * 2);
+        ctx.fillStyle = pt.cor;
+        ctx.fill();
+        ctx.lineWidth = 0.9 / k;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.stroke();
+      }
+      ctx.restore();
+      // À direita: a legenda e, quando há, os números
+      const xd = p.x + xdRel;
+      let y = p.y + 44;
+      if (v.titulo) {
+        letra(ctx, 700, 18);
+        ctx.fillStyle = c("--tinta");
+        for (const t of partir(ctx, v.titulo, p.x + p.w - DENTRO - xd, 2)) { ctx.fillText(t, xd, y); y += 24; }
+        y += 6;
+      }
+      for (const l of v.legenda) {
+        ctx.beginPath();
+        ctx.arc(xd + 8, y - 6, 7, 0, Math.PI * 2);
+        ctx.fillStyle = l.cor;
+        ctx.fill();
+        letra(ctx, 500, 16);
+        ctx.fillStyle = c("--tinta");
+        ctx.fillText(partir(ctx, l.rotulo, p.x + p.w - DENTRO - xd - 24, 1)[0], xd + 24, y);
+        y += 28;
+      }
+      if (lado) lado.desenhar(ctx, { x: xd - DENTRO, y: y + 4, w: p.x + p.w - xd + DENTRO, h: lado.altura });
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Onde fica: o mapa dos distritos ou dos concelhos com uma área a azul, e números ao lado
+
+/** O retângulo que contém as formas (caminhos só com M, L e Z, em coordenadas absolutas). */
+function caixaDasFormas(formas: { d: string }[]): [number, number, number, number] {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const f of formas) {
+    for (const m of f.d.matchAll(/(-?\d+(?:\.\d+)?)[ ,](-?\d+(?:\.\d+)?)/g)) {
+      const x = Number(m[1]), y = Number(m[2]);
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+  }
+  return [x0, y0, x1 - x0, y1 - y0];
+}
+
+/**
+ * Onde fica a área: no continente, o mapa do continente; nos Açores ou na Madeira, só o arquipélago,
+ * em grande (com os concelhos; numa região autónoma inteira, todos a azul).
+ */
+async function pecaLocalizador(v: Extract<Visual, { tipo: "localizador" }>): Promise<Peca> {
+  const { geometria, concelhoInsular } = await import("./mapaTerritorio");
+  const insular = v.nivel === "concelho" ? concelhoInsular(v.codigo) : v.codigo === "20" || v.codigo === "30";
+  let formas: { codigo: string; d: string }[];
+  let vista: [number, number, number, number];
+  let escolhida: (codigo: string) => boolean;
+  if (!insular) {
+    const g = await geometria(v.nivel, null, true);
+    formas = g.formas;
+    vista = [...g.vista] as [number, number, number, number];
+    escolhida = (codigo) => codigo === v.codigo;
+  } else {
+    const madeira = v.nivel === "concelho" ? v.codigo.startsWith("3") : v.codigo === "30";
+    const g = await geometria("concelho", null, false);
+    formas = g.formas.filter((f) => concelhoInsular(f.codigo) && f.codigo.startsWith(madeira ? "3" : "4"));
+    const [bx, by, bw, bh] = caixaDasFormas(formas);
+    const folga = Math.max(bw, bh) * 0.04;
+    vista = [bx - folga, by - folga, bw + 2 * folga, bh + 2 * folga];
+    escolhida = v.nivel === "concelho" ? (codigo) => codigo === v.codigo : () => true;
+  }
+  const [vx, vy, vw, vh] = vista;
+  // O mapa cabe num retângulo de 440 × 500; os números ficam no resto do painel, em duas colunas
+  const k = Math.min(440 / vw, 500 / vh);
+  const wMapa = vw * k, hMapa = vh * k;
+  const xNumeros = 28 + wMapa + 36;
+  const n = pecaNumeros(v.itens, 2, LARGURA_PAINEL - xNumeros, 0);
+  const altura = Math.max(hMapa + 48, n.altura + 20);
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x0 = p.x + 28, y0 = p.y + (altura - hMapa) / 2;
+      ctx.save();
+      ctx.translate(x0, y0);
+      ctx.scale(k, k);
+      ctx.translate(-vx, -vy);
+      // Contorno exterior primeiro, para as ilhas pequenas se verem
+      for (const f of formas) {
+        ctx.strokeStyle = "#97a39c";
+        ctx.lineWidth = 1.6 / k;
+        ctx.lineJoin = "round";
+        ctx.stroke(new Path2D(f.d));
+      }
+      for (const f of formas) {
+        const forma = new Path2D(f.d);
+        ctx.fillStyle = escolhida(f.codigo) ? c("--azulejo") : "#d6ddd9";
+        ctx.fill(forma, "evenodd");
+        ctx.strokeStyle = c("--superficie");
+        ctx.lineWidth = (v.nivel === "concelho" || insular ? 0.6 : 1) / k;
+        ctx.stroke(forma);
+      }
+      // A área escolhida por cima, com contorno escuro
+      ctx.strokeStyle = c("--marca");
+      ctx.lineWidth = 1.6 / k;
+      ctx.lineJoin = "round";
+      for (const f of formas) if (escolhida(f.codigo) && !(insular && v.nivel === "distrito")) ctx.stroke(new Path2D(f.d));
+      ctx.restore();
+      n.desenhar(ctx, { x: p.x + xNumeros, y: p.y + (altura - n.altura) / 2, w: LARGURA_PAINEL - xNumeros - 24, h: n.altura });
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Lista de textos (atos do Diário da República, feriados, sessões…)
+
+function pecaLista(v: Extract<Visual, { tipo: "lista" }>): Peca {
+  const colunas = v.colunas ?? 1;
+  const wCol = (LARGURA_PAINEL - 2 * DENTRO - (colunas - 1) * 32) / colunas;
+  const ctx = medidor();
+  const medidas = v.itens.map((it) => {
+    let wEt = 0;
+    if (it.etiqueta) { letra(ctx, 700, 13); wEt = ctx.measureText(it.etiqueta).width + 18; }
+    letra(ctx, 700, 18);
+    const tit = partir(ctx, it.titulo, wCol - (wEt ? wEt + 10 : 0), 2);
+    letra(ctx, 400, 15);
+    const txt = it.texto ? partir(ctx, it.texto, wCol, 2) : [];
+    return { tit, txt, wEt, h: 14 + tit.length * 24 + txt.length * 20 + 14 };
+  });
+  const porColuna = Math.ceil(v.itens.length / colunas);
+  const alturasCol = Array.from({ length: colunas }, (_, k) => medidas.slice(k * porColuna, k * porColuna + porColuna).reduce((a, m) => a + m.h, 0));
+  const altura = 16 + Math.max(...alturasCol) + 12;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const yCol = Array.from({ length: colunas }, () => p.y + 16);
+      v.itens.forEach((it, i) => {
+        const col = Math.floor(i / porColuna);
+        const m = medidas[i];
+        const x = p.x + DENTRO + col * (wCol + 32);
+        let y = yCol[col];
+        if (i % porColuna) {
+          ctx.strokeStyle = c("--grelha");
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, y + 0.5);
+          ctx.lineTo(x + wCol, y + 0.5);
+          ctx.stroke();
+        }
+        y += 14;
+        let xt = x;
+        if (it.etiqueta) {
+          const cor = it.cor ?? c("--azulejo");
+          ctx.fillStyle = cor;
+          retanguloRedondo(ctx, x, y + 3, m.wEt, 22, 11);
+          ctx.fill();
+          letra(ctx, 700, 13);
+          ctx.fillStyle = tintaSobre(cor);
+          ctx.fillText(it.etiqueta, x + 9, y + 18.5);
+          xt = x + m.wEt + 10;
+        }
+        letra(ctx, 700, 18);
+        ctx.fillStyle = c("--tinta");
+        m.tit.forEach((t, k) => ctx.fillText(t, k === 0 ? xt : x, y + 20 + k * 24));
+        y += m.tit.length * 24;
+        letra(ctx, 400, 15);
+        ctx.fillStyle = c("--tinta-2");
+        m.txt.forEach((t, k) => ctx.fillText(t, x, y + 18 + k * 20));
+        y += m.txt.length * 20 + 14;
+        yCol[col] = y;
+      });
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Resultado de um simulador: o número principal, a repartição numa barra e as escolhas
+
+function pecaResultado(v: Extract<Visual, { tipo: "resultado" }>): Peca {
+  const partes = (v.partes ?? []).filter((x) => x.valor > 0);
+  const linhasTabela = Math.ceil(v.linhas.length / 2);
+  const medir = medidor();
+  letra(medir, 650, 19);
+  const rotulo = v.destaque ? partir(medir, v.destaque.rotulo, LARGURA_PAINEL - 2 * DENTRO, 2) : [];
+  const alturaDestaque = v.destaque ? 30 + rotulo.length * 24 + 80 : 0;
+  const alturaTitulo = v.titulo ? 40 : 0;
+  const altura = (v.destaque ? 0 : 14) + alturaDestaque + alturaTitulo + (partes.length ? 96 + Math.ceil(partes.length / 3) * 26 : 0) + (v.linhas.length ? 28 + linhasTabela * 36 : 0) + 10;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x = p.x + DENTRO;
+      const w = p.w - 2 * DENTRO;
+      let y = p.y + (v.destaque ? 30 : 14);
+      if (v.destaque) {
+        letra(ctx, 650, 19);
+        ctx.fillStyle = c("--tinta-2");
+        rotulo.forEach((t, i) => ctx.fillText(t, x, y + 18 + i * 24));
+        y += (rotulo.length - 1) * 24;
+        // O número grande: o maior tamanho que cabe na largura
+        const suf = v.destaque.sufixo ? ` ${v.destaque.sufixo}` : "";
+        let tam = 72;
+        for (; tam > 36; tam -= 4) {
+          letra(ctx, 820, tam, "semi-expanded");
+          const wv = ctx.measureText(v.destaque.valor).width;
+          letra(ctx, 600, Math.round(tam * 0.39));
+          if (wv + ctx.measureText(suf).width <= w) break;
+        }
+        letra(ctx, 820, tam, "semi-expanded");
+        ctx.fillStyle = c("--tinta");
+        ctx.fillText(v.destaque.valor, x, y + 92);
+        if (suf) {
+          const wv = ctx.measureText(v.destaque.valor).width;
+          letra(ctx, 600, Math.round(tam * 0.39));
+          ctx.fillStyle = c("--tinta-2");
+          ctx.fillText(suf, x + wv, y + 92);
+        }
+        y += 104;
+      }
+      if (v.titulo) {
+        y += 22;
+        letra(ctx, 650, 15);
+        ctx.fillStyle = c("--tinta-3");
+        ctx.fillText(v.titulo, x, y);
+        y += 4;
+      }
+      if (partes.length) {
+        y += 18;
+        const total = partes.reduce((a, b) => a + b.valor, 0);
+        let xx = x;
+        partes.forEach((pt) => {
+          const wp = (pt.valor / total) * w;
+          ctx.fillStyle = pt.cor;
+          retanguloRedondo(ctx, xx, y, Math.max(2, wp - 3), 34, 6);
+          ctx.fill();
+          xx += wp;
+        });
+        y += 56;
+        const wLeg = w / 3;
+        partes.forEach((pt, i) => {
+          const lx = x + (i % 3) * wLeg;
+          const ly = y + Math.floor(i / 3) * 26;
+          ctx.fillStyle = pt.cor;
+          retanguloRedondo(ctx, lx, ly - 12, 14, 14, 3);
+          ctx.fill();
+          letra(ctx, 500, 16);
+          ctx.fillStyle = c("--tinta");
+          const rot = `${pt.rotulo}: `;
+          ctx.fillText(rot, lx + 22, ly);
+          letra(ctx, 750, 16);
+          ctx.fillText(pt.texto, lx + 22 + ctx.measureText(rot).width + 2, ly);
+        });
+        y += Math.ceil(partes.length / 3) * 26 + 14;
+      }
+      if (v.linhas.length) {
+        y += 12;
+        const wCol = (w - 40) / 2;
+        v.linhas.forEach((l, i) => {
+          const cx = x + (i % 2) * (wCol + 40);
+          const cy = y + Math.floor(i / 2) * 36;
+          ctx.strokeStyle = c("--grelha");
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + 0.5);
+          ctx.lineTo(cx + wCol, cy + 0.5);
+          ctx.stroke();
+          // O valor primeiro (é o que importa); o nome fica com o resto da largura
+          letra(ctx, 700, 16);
+          const valor = partir(ctx, l.valor, wCol * 0.5, 1)[0] ?? "";
+          const wv = ctx.measureText(valor).width;
+          ctx.fillStyle = c("--tinta");
+          ctx.textAlign = "right";
+          ctx.fillText(valor, cx + wCol, cy + 24);
+          ctx.textAlign = "left";
+          letra(ctx, 400, 16);
+          ctx.fillStyle = c("--tinta-2");
+          ctx.fillText(partir(ctx, l.rotulo, wCol - wv - 16, 1)[0] ?? "", cx, cy + 24);
+        });
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Faixas no tempo (presidentes, governos, legislaturas)
+
+function pecaFaixas(v: Extract<Visual, { tipo: "faixas" }>): Peca {
+  const ALT = 46;
+  const altura = 24 + v.linhas.length * (ALT + 14) + 40;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      letra(ctx, 650, 16);
+      const wRot = Math.max(...v.linhas.map((l) => ctx.measureText(l.rotulo).width)) + 20;
+      const xa = p.x + DENTRO + wRot;
+      const xb = p.x + p.w - DENTRO;
+      const x = scaleLinear().domain([v.inicio, v.fim]).range([xa, xb]);
+      let y = p.y + 24;
+      for (const l of v.linhas) {
+        letra(ctx, 650, 16);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(l.rotulo, p.x + DENTRO, y + ALT / 2 + 6);
+        for (const s of l.segmentos) {
+          const x0 = x(Math.max(v.inicio, s.de)), x1 = x(Math.min(v.fim, s.ate));
+          if (x1 <= x0) continue;
+          ctx.fillStyle = s.cor;
+          retanguloRedondo(ctx, x0 + 0.75, y, Math.max(1.5, x1 - x0 - 1.5), ALT, 4);
+          ctx.fill();
+          if (s.texto) {
+            letra(ctx, 700, 13);
+            const wt = ctx.measureText(s.texto).width;
+            if (wt + 10 < x1 - x0) {
+              ctx.fillStyle = tintaSobre(s.cor);
+              ctx.fillText(s.texto, x0 + 6, y + ALT / 2 + 5);
+            }
+          }
+        }
+        y += ALT + 14;
+      }
+      // Anos
+      letra(ctx, 500, 14);
+      ctx.fillStyle = c("--tinta-3");
+      ctx.textAlign = "center";
+      const marcas = v.marcas ?? x.ticks(10).map(Number);
+      for (const m of marcas) {
+        ctx.fillText(String(Math.round(m)), x(m), y + 16);
+        ctx.fillRect(x(m) - 0.5, y - 6, 1, 6);
+      }
+      ctx.textAlign = "left";
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Redes de transporte: as linhas com as suas cores, lado a lado, cada rede na sua caixa
+
+function pecaRede(v: Extract<Visual, { tipo: "rede" }>): Peca {
+  const altura = 560;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const n = v.redes.length;
+      const wCaixa = (p.w - 2 * DENTRO - (n - 1) * 28) / n;
+      v.redes.forEach((r, i) => {
+        const bx = p.x + DENTRO + i * (wCaixa + 28);
+        const by = p.y + 22;
+        letra(ctx, 750, 19);
+        ctx.fillStyle = c("--tinta");
+        ctx.fillText(r.nome, bx, by + 18);
+        if (r.detalhe) {
+          letra(ctx, 400, 15);
+          ctx.fillStyle = c("--tinta-3");
+          ctx.fillText(partir(ctx, r.detalhe, wCaixa, 1)[0], bx, by + 40);
+        }
+        const pts = [...r.linhas.flatMap((l) => l.tracos.flat()), ...r.estacoes];
+        if (!pts.length) return;
+        const x0 = Math.min(...pts.map((q) => q[0])), x1 = Math.max(...pts.map((q) => q[0]));
+        const y0 = Math.min(...pts.map((q) => q[1])), y1 = Math.max(...pts.map((q) => q[1]));
+        const area = { x: bx + 10, y: by + 62, w: wCaixa - 20, h: altura - 62 - 44 };
+        const k = Math.min(area.w / (x1 - x0 || 1), area.h / (y1 - y0 || 1));
+        const ox = area.x + (area.w - (x1 - x0) * k) / 2, oy = area.y + (area.h - (y1 - y0) * k) / 2;
+        const X = (x: number) => ox + (x - x0) * k, Y = (y: number) => oy + (y - y0) * k;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        for (const l of r.linhas) {
+          // Uma orla escura por baixo das linhas claras (o amarelo), para se verem no fundo claro
+          for (const fase of [0, 1]) {
+            ctx.strokeStyle = fase === 0 ? (luminancia(l.cor) > 0.42 ? "rgba(24, 32, 43, 0.55)" : "rgba(255, 255, 255, 0)") : l.cor;
+            ctx.lineWidth = fase === 0 ? 8 : 5.5;
+            for (const t of l.tracos) {
+              ctx.beginPath();
+              t.forEach(([x, y], j) => (j ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
+              ctx.stroke();
+            }
+          }
+        }
+        for (const [x, y] of r.estacoes) {
+          ctx.beginPath();
+          ctx.arc(X(x), Y(y), 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = c("--tinta");
+          ctx.stroke();
+        }
+      });
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+
+async function peca(v: Visual): Promise<Peca> {
+  switch (v.tipo) {
+    case "numeros": return pecaNumeros(v.itens, v.colunas);
+    case "barras": return pecaBarras(v);
+    case "hemiciclo": return pecaHemiciclo(v);
+    case "pontos": return pecaPontos(v);
+    case "localizador": return pecaLocalizador(v);
+    case "lista": return pecaLista(v);
+    case "resultado": return pecaResultado(v);
+    case "faixas": return pecaFaixas(v);
+    case "rede": return pecaRede(v);
+    case "compor": {
+      const partes = await Promise.all(v.partes.map(peca));
+      const ESPACO = 6;
+      return {
+        altura: partes.reduce((a, q) => a + q.altura, 0) + (partes.length - 1) * ESPACO,
+        desenhar: (ctx, p) => {
+          let y = p.y;
+          partes.forEach((q, i) => {
+            if (i) {
+              ctx.strokeStyle = c("--linha");
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x + DENTRO, y + ESPACO / 2 + 0.5);
+              ctx.lineTo(p.x + p.w - DENTRO, y + ESPACO / 2 + 0.5);
+              ctx.stroke();
+              y += ESPACO;
+            }
+            q.desenhar(ctx, { x: p.x, y, w: p.w, h: q.altura });
+            y += q.altura;
+          });
+        },
+      };
+    }
+    default:
+      throw new Error(`Desenho sem suporte: ${(v as { tipo: string }).tipo}`);
+  }
+}
+
+/** Um gráfico de linhas, de barras ou de área, com as regras e a moldura dos gráficos dos indicadores. */
+async function desenharLinha(cartao: CartaoPartilha, v: Extract<Visual, { tipo: "linha" }>): Promise<Blob> {
+  const linhas: LinhaImagem[] = v.series.map((s, i) => ({
+    rotulo: s.rotulo, pontos: s.pontos, freq: s.freq, cor: s.cor ?? CORES_SERIES[i % CORES_SERIES.length],
+    espessura: s.principal === false ? 2 : 2.6, principal: s.principal ?? i === 0, regiao: false,
+  }));
+  const tempos = linhas.flatMap((l) => l.pontos.map((p) => [inicio(p[0], l.freq), fimDe(p[0], l.freq)])).flat();
+  const valores = linhas.flatMap((l) => l.pontos.map((p) => p[1]).filter((x): x is number => x !== null));
+  const comZero = v.zero ?? v.grafico === "barras";
+  const y = scaleLinear().domain([comZero ? Math.min(0, ...valores) : Math.min(...valores), comZero ? Math.max(0, ...valores) : Math.max(...valores)]).nice(5);
+  return desenharImagem({
+    titulo: cartao.titulo, subtitulo: cartao.subtitulo, linhas, x: [Math.min(...tempos), Math.max(...tempos)], y: y.domain() as [number, number],
+    unidade: v.unidade, eventos: [], quebras: [], referencia: null, fonte: cartao.fonte, notas: cartao.notas ?? [], endereco: cartao.endereco,
+    rotularSempre: linhas.length > 1, tituloEixo: v.tituloEixo, tipo: v.grafico ?? "linhas",
+  });
+}
+
+/** A imagem de uma página, pronta a guardar ou a enviar. */
+export async function desenharCartao(cartao: CartaoPartilha): Promise<Blob> {
+  const v = cartao.visual;
+  if (v.tipo === "linha") return desenharLinha(cartao, v);
+  if (v.tipo === "mapa") {
+    const [{ geometria }, { desenharMapaTerritorio }] = await Promise.all([import("./mapaTerritorio"), import("./imagemRanking")]);
+    const g = await geometria(v.nivel, v.versao ?? null, !!v.continente);
+    return desenharMapaTerritorio({
+      titulo: cartao.titulo, subtitulo: cartao.subtitulo, destaque: cartao.destaque, fonte: cartao.fonte, notas: cartao.notas, endereco: cartao.endereco,
+      linhas: v.linhas, unidade: v.unidade, casas: v.casas, colunaValor: v.coluna, geometria: g, fino: v.nivel !== "distrito", extremos: v.linhas.length > 30,
+    });
+  }
+  const q = await peca(v);
+  return comMoldura(
+    { titulo: cartao.titulo, subtitulo: cartao.subtitulo, destaque: cartao.destaque, fonte: cartao.fonte, notas: cartao.notas, endereco: cartao.endereco, bandeira: cartao.bandeira ? bandeira(cartao.bandeira) : null },
+    q.altura,
+    (ctx, p) => q.desenhar(ctx, p),
+  );
+}
+
+export const nomeDoFicheiro = (cartao: CartaoPartilha) => `lusometro-${cartao.ficheiro}.png`;
+
+export type { PartidoHemiciclo };

@@ -12,6 +12,7 @@ import { ANO_TAXAS } from "@/lib/iucCalc";
 import { dataLonga } from "@/lib/periodos";
 import { concelhos as listaConcelhos, DISTRITOS } from "@/lib/territorio";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Quanto custa ter carro: simulador do custo por ano e por quilómetro",
   description: "Some o combustível, o IUC, a prestação do crédito, o seguro e a manutenção e veja quanto custa ter carro por ano, por mês e por quilómetro, com os preços dos combustíveis de hoje.",
@@ -27,6 +28,7 @@ function medio(id: string): PrecoMedio | undefined {
 }
 
 export default async function PaginaCustoCarro() {
+  const cartao = { titulo: "Quanto custa ter carro em Portugal", endereco: "lusometro.pt/simuladores/custo-do-carro", ficheiro: "simulador-custo-do-carro" };
   const medios: Partial<Record<Energia, PrecoMedio>> = {};
   const g = medio("pt.energia.gasolina"), d = medio("pt.energia.gasoleo");
   if (g) medios.gasolina95 = g;
@@ -39,11 +41,14 @@ export default async function PaginaCustoCarro() {
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Quanto custa ter carro</h1>
           <p className="tema-resumo">

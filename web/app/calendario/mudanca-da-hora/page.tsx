@@ -5,6 +5,8 @@ import { MudancaHora } from "@/components/calendario/MudancaHora";
 import { Pagina } from "@/components/Pagina";
 import { anosDoCalendario } from "@/lib/calendarioDados";
 
+import { cartaoMudancaHora } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Mudança da hora",
   description: "Quando mudam os relógios em Portugal: data e hora da mudança no continente, na Madeira e nos Açores.",
@@ -12,13 +14,17 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaMudancaHora() {
+  const cartao = cartaoMudancaHora();
   return (
     <Pagina>
       <div className="pagina-cal">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <Link href="/calendario">Calendário</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <Link href="/calendario">Calendário</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Mudança da hora</h1>
           <p className="tema-resumo">

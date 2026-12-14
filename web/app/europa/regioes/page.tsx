@@ -10,6 +10,8 @@ import { dadosRegioes, REGIOES_PT } from "@/lib/regioesUE";
 
 import "./regioes.css";
 
+import { cartaoRegioesUE } from "@/lib/cartoes/mundo";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "As regiões de Portugal na Europa",
   description: "As nove regiões de Portugal entre as regiões da União Europeia: PIB por habitante, emprego, desemprego, educação, esperança de vida, pobreza, investigação e internet, com os dados do Eurostat.",
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function RegioesNaEuropa() {
+  const cartao = cartaoRegioesUE();
   const d = dadosRegioes();
   if (!d || !d.indicadores.length) notFound();
   const indicadores: IndicadorRegioesCliente[] = d.indicadores.map((i) => ({
@@ -31,11 +34,14 @@ export default function RegioesNaEuropa() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-regioes">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/europa">Europa</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/europa">Europa</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="europa" tamanho={56} classe="tema-icone" />
           <h1>As regiões de Portugal na Europa</h1>

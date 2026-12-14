@@ -11,6 +11,8 @@ import { dispersaoRiquezaDesigualdade, indicadoresEuropeus } from "@/lib/dados";
 import { PAISES_UE } from "@/lib/paisesUE";
 import { TEMAS } from "@/lib/temas";
 
+import { cartaoEuropa } from "@/lib/cartoes/mundo";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Portugal na Europa",
   description: "Portugal comparado com os outros Estados-membros da União Europeia, a média da UE e a Zona Euro, em indicadores harmonizados pelo Eurostat.",
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function Europa() {
+  const cartao = cartaoEuropa();
   // Pela ordem em que a lista os mostra (temas e, em cada tema, ordem alfabética), para que o
   // indicador aberto por omissão seja o primeiro da lista.
   const ordemTema = new Map<string, number>(TEMAS.map((t, k) => [t.id, k]));
@@ -26,9 +29,12 @@ export default function Europa() {
   return (
     <Pagina>
       <div className="pagina-europa">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <div className="europa-abertura">
           <header className="tema-cabeca">
             <IconeTema tema="europa" tamanho={56} classe="tema-icone" />

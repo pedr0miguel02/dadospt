@@ -1,0 +1,186 @@
+/**
+ * As imagens para partilhar das páginas da Europa e do mundo: a comparação com os Estados-membros,
+ * cada país da UE, as regiões europeias, os países de língua portuguesa e as migrações.
+ */
+import "server-only";
+
+import type { CartaoPartilha, ItemBarra, ItemNumero } from "../cartaoPartilha";
+import { indicadoresEuropeus } from "../dados";
+import { numero } from "../formato";
+import { dadosMigracoes, isoDe } from "../migracoes";
+import { CPLP, dadosMundo } from "../mundo";
+import { fichaPais, indicadoresParaPaises, lugarBom, numerosPais } from "../paises";
+import { nomePais } from "../paisesMundo";
+import { PAISES_UE, type PaisUE } from "../paisesUE";
+import { periodoLongo } from "../periodos";
+import { dadosRegioes } from "../regioesUE";
+import type { Frequencia } from "../tipos";
+import { n0 } from "./comum";
+
+const CINZA_REFERENCIA = "#8d9893";
+
+/** Os Estados-membros num indicador europeu, do mais alto ao mais baixo, com a média da UE no seu lugar. */
+export function cartaoEuropa(slug = "pib-per-capita"): CartaoPartilha | null {
+  const ind = indicadoresEuropeus().find((i) => i.slug === slug);
+  // Só os Estados-membros (a média da UE e a da Zona Euro entram à parte, como referência)
+  const membros = new Set(PAISES_UE.map((p) => p.codigo));
+  const paises = ind ? ind.paises.filter((p) => membros.has(p.codigo)) : [];
+  if (!ind || paises.length < 20) return null;
+  const texto = (v: number) => numero(v, ind.casas);
+  const itens: ItemBarra[] = [...paises]
+    .sort((a, b) => b.valor - a.valor)
+    .map((p) => ({ nome: p.nome, valor: p.valor, texto: texto(p.valor), pais: p.codigo, realce: p.codigo === "PT" }));
+  if (ind.referencia) {
+    const r = ind.referencia;
+    const k = itens.findIndex((it) => it.valor < r.valor);
+    itens.splice(k < 0 ? itens.length : k, 0, { nome: r.nome, valor: r.valor, texto: texto(r.valor), pais: "EU", cor: CINZA_REFERENCIA });
+  }
+  const vPT = paises.find((x) => x.codigo === "PT")?.valor;
+  const lugar = vPT === undefined ? null : 1 + paises.filter((p) => p.valor > vPT).length;
+  const quando = periodoLongo(ind.periodo, ind.freq as Frequencia);
+  return {
+    titulo: `${ind.nome}: Portugal e os outros países da UE`,
+    subtitulo: `${ind.nome} em ${quando}, em ${ind.unidade}, nos ${paises.length} Estados-membros.${lugar ? ` Portugal fica em ${lugar}.º lugar.` : ""}`,
+    fonte: `Fonte: ${ind.fonte}`,
+    endereco: "lusometro.pt/europa",
+    ficheiro: `europa-${slug}-${ind.periodo}`,
+    visual: { tipo: "barras", coluna: ind.unidade.charAt(0).toUpperCase() + ind.unidade.slice(1), itens },
+  };
+}
+
+/** A ficha de um Estado-membro: os números principais ao lado dos de Portugal. */
+export function cartaoPaisUE(pais: PaisUE): CartaoPartilha | null {
+  const ficha = fichaPais(pais.codigo);
+  const pt = fichaPais("PT");
+  if (!ficha) return null;
+  const ePT = pais.codigo === "PT";
+  const comPT = (v: string) => (ePT ? undefined : `Portugal: ${v}`);
+  const itens: ItemNumero[] = [];
+  if (ficha.populacao) itens.push({ rotulo: "População", valor: n0(ficha.populacao), sufixo: "pessoas", detalhe: [ficha.ano_dados ? `Em ${ficha.ano_dados}` : null, pt?.populacao ? comPT(n0(pt.populacao)) : null].filter(Boolean).join("; ") || undefined });
+  if (ficha.superficie) itens.push({ rotulo: "Superfície", valor: n0(ficha.superficie), sufixo: "km²", detalhe: pt?.superficie ? comPT(`${n0(pt.superficie)} km²`) : undefined });
+  const numeros = numerosPais(pais.codigo);
+  const idade = numeros.find((x) => x.chave === "idade_mediana");
+  if (idade) itens.push({ rotulo: "Idade mediana", valor: numero(idade.valor, 1), sufixo: "anos", detalhe: [`Em ${idade.ano}`, idade.pt !== null ? comPT(`${numero(idade.pt, 1)} anos`) : null].filter(Boolean).join("; ") });
+  if (ficha.deputados_pe) itens.push({ rotulo: "Deputados no Parlamento Europeu", valor: n0(ficha.deputados_pe), detalhe: pt?.deputados_pe ? comPT(n0(pt.deputados_pe)) : undefined });
+  if (ficha.adesao) itens.push({ rotulo: "Na União Europeia desde", valor: ficha.adesao.slice(-4), detalhe: ficha.euro ? `No euro desde ${ficha.euro.slice(-4)}` : ficha.moeda ? `Moeda: ${ficha.moeda}` : undefined });
+  // Em quantos indicadores o país está melhor do que a média da UE (como na página)
+  const k = PAISES_UE.findIndex((p) => p.codigo === pais.codigo);
+  const inds = indicadoresParaPaises();
+  const comparaveis = inds.filter((i) => i.valores[k] !== null && i.referencia && (i.polaridade === "mais_melhor" || i.polaridade === "menos_melhor"));
+  const acima = comparaveis.filter((i) => (i.polaridade === "mais_melhor" ? i.valores[k]! > i.referencia!.valor : i.valores[k]! < i.referencia!.valor));
+  const top3 = inds.filter((i) => { const b = lugarBom(i, k); return b !== null && b <= 3; }).length;
+  if (comparaveis.length) itens.push({ rotulo: "Melhor do que a média da UE", valor: `${acima.length} de ${comparaveis.length}`, detalhe: `Indicadores comparados no Lusómetro${top3 ? `; nos três melhores da UE em ${top3}` : ""}` });
+  if (itens.length < 3) return null;
+  return {
+    titulo: ePT ? "Portugal na União Europeia" : `${pais.nome} e Portugal`,
+    bandeira: pais.codigo,
+    subtitulo: ePT
+      ? "Os números de Portugal entre os 27 Estados-membros, e em quantos indicadores está melhor do que a média da UE."
+      : `Os números ${pais.de} ao lado dos de Portugal, e em quantos indicadores ${pais.sujeito} ${pais.plural ? "estão" : "está"} melhor do que a média da UE.`,
+    fonte: "Fontes: Eurostat e União Europeia (fichas dos Estados-membros)",
+    endereco: `lusometro.pt/europa/${pais.slug}`,
+    ficheiro: `europa-${pais.slug}`,
+    visual: { tipo: "numeros", itens: itens.slice(0, 6), colunas: 3 },
+  };
+}
+
+/** As regiões de Portugal entre as regiões da UE, com a mais rica e a mais pobre da UE e a média. */
+export function cartaoRegioesUE(chave = "pib"): CartaoPartilha | null {
+  const ind = dadosRegioes()?.indicadores.find((i) => i.chave === chave);
+  if (!ind) return null;
+  const casas = ind.casas;
+  const pt = ind.regioes.filter((r) => r.pais === "PT");
+  const ordem = [...ind.regioes].sort((a, b) => b.valor - a.valor);
+  const topo = ordem[0], fundo = ordem.at(-1)!;
+  // As regiões de fora de Portugal com o nome em português: o país quando é uma região só,
+  // as regiões ultraperiféricas francesas pelo nome português do território
+  const ULTRAPERIFERICAS: Record<string, string> = { FRY1: "GP", FRY2: "MQ", FRY3: "GF", FRY4: "RE", FRY5: "YT" };
+  const porPais = new Map<string, number>();
+  for (const r of ind.regioes) porPais.set(r.pais, (porPais.get(r.pais) ?? 0) + 1);
+  const nomeDe = (r: (typeof ordem)[number]) =>
+    r.pais === "PT" ? r.nome
+      : ULTRAPERIFERICAS[r.codigo] ? `${nomePais(ULTRAPERIFERICAS[r.codigo])} (${nomePais(isoDe(r.pais))})`
+      : porPais.get(r.pais) === 1 ? nomePais(isoDe(r.pais))
+      : `${r.nome} (${nomePais(isoDe(r.pais))})`;
+  const item = (r: (typeof ordem)[number], realce = false): ItemBarra => ({
+    nome: nomeDe(r), valor: r.valor, texto: numero(r.valor, casas), pais: r.pais, realce, detalhe: `${r.lugar}.º`,
+  });
+  const itens: ItemBarra[] = [item(topo), ...pt.sort((a, b) => b.valor - a.valor).map((r) => item(r, true)), item(fundo)];
+  if (ind.ue !== null) {
+    const k = itens.findIndex((it, j) => j > 0 && it.valor < ind.ue!);
+    itens.splice(k < 0 ? itens.length - 1 : k, 0, { nome: "Média da UE", valor: ind.ue, texto: numero(ind.ue, casas), pais: "EU", cor: CINZA_REFERENCIA });
+  }
+  return {
+    titulo: "As regiões de Portugal entre as regiões da UE",
+    subtitulo: `${ind.explicacao} Em ${ind.ano}, com o lugar entre as ${ind.regioes.length} regiões, a primeira e a última da UE.`,
+    fonte: "Fonte: Eurostat",
+    endereco: "lusometro.pt/europa/regioes",
+    ficheiro: `regioes-europa-${chave}-${ind.ano}`,
+    visual: { tipo: "barras", coluna: ind.unidade.charAt(0).toUpperCase() + ind.unidade.slice(1), itens },
+  };
+}
+
+/** Os países de língua portuguesa em dois indicadores do Banco Mundial. */
+export function cartaoMundo(): CartaoPartilha | null {
+  const d = dadosMundo();
+  if (!d) return null;
+  const barras = (id: string, casas: number) => {
+    const ind = d.indicadores.find((i) => i.id === id);
+    if (!ind) return null;
+    const anoPT = ind.ultimos.PT?.[0];
+    const itens: ItemBarra[] = CPLP.filter((p) => ind.ultimos[p])
+      .map((p) => {
+        const [ano, v] = ind.ultimos[p];
+        return { nome: nomePais(p), valor: v, texto: numero(v, casas), pais: p, realce: p === "PT", detalhe: ano !== anoPT ? ano : undefined };
+      })
+      .sort((a, b) => b.valor - a.valor);
+    const mundo = ind.ultimos["1W"];
+    if (mundo) {
+      const k = itens.findIndex((it) => it.valor < mundo[1]);
+      itens.splice(k < 0 ? itens.length : k, 0, { nome: "Mundo", valor: mundo[1], texto: numero(mundo[1], casas), cor: CINZA_REFERENCIA, detalhe: mundo[0] !== anoPT ? mundo[0] : undefined });
+    }
+    return { ind, anoPT, itens };
+  };
+  const pib = barras("NY.GDP.PCAP.PP.CD", 0);
+  const vida = barras("SP.DYN.LE00.IN", 1);
+  if (!pib || !vida) return null;
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  return {
+    titulo: "Portugal e os países de língua portuguesa",
+    subtitulo: `${pib.ind.nome} (${pib.anoPT}) e esperança de vida à nascença (${vida.anoPT}) nos países da CPLP. Ao lado do nome, o ano quando é outro.`,
+    fonte: `Fonte: ${d.fonte} (${d.licenca})`,
+    endereco: "lusometro.pt/mundo",
+    ficheiro: "mundo-cplp",
+    visual: {
+      tipo: "compor",
+      partes: [
+        { tipo: "barras", coluna: `${pib.ind.nome}, em ${pib.ind.unidade}`, itens: pib.itens },
+        { tipo: "barras", coluna: `${cap(vida.ind.nome)}, em ${vida.ind.unidade}`, itens: vida.itens },
+      ],
+    },
+  };
+}
+
+/** Os estrangeiros a viver em Portugal pelas nacionalidades com mais residentes. */
+export function cartaoMigracoes(): CartaoPartilha | null {
+  const d = dadosMigracoes();
+  if (!d) return null;
+  const p = d.populacao;
+  const top: ItemBarra[] = Object.entries(p.paises)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12)
+    .map(([c, v]) => ({ nome: nomePais(isoDe(c)), valor: v, texto: n0(v), pais: isoDe(c) }));
+  const numeros: ItemNumero[] = [
+    { rotulo: "Estrangeiros a viver em Portugal", valor: n0(p.estrangeiros), detalhe: `A 1 de janeiro de ${p.ano}${p.total ? `, entre ${n0(p.total)} residentes` : ""}` },
+    { rotulo: "Primeiras autorizações de residência", valor: n0(d.primeiras.total), detalhe: `Em ${d.primeiras.ano}` },
+    { rotulo: "Passaram a ser portugueses", valor: n0(d.nacionalidade.total), detalhe: `Aquisições da nacionalidade em ${d.nacionalidade.ano}` },
+  ];
+  return {
+    titulo: "Os estrangeiros que vivem em Portugal",
+    subtitulo: `Quantos são e as doze nacionalidades com mais residentes em Portugal a 1 de janeiro de ${p.ano}.`,
+    fonte: `Fonte: ${d.fonte}`,
+    endereco: "lusometro.pt/migracoes",
+    ficheiro: `migracoes-${p.ano}`,
+    visual: { tipo: "compor", partes: [{ tipo: "numeros", colunas: 3, itens: numeros }, { tipo: "barras", coluna: "Residentes estrangeiros, pela nacionalidade", itens: top }] },
+  };
+}

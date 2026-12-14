@@ -6,6 +6,9 @@ import { Pagina } from "@/components/Pagina";
 import { indicadoresParaComparar } from "@/lib/comparar";
 import { concelhos } from "@/lib/territorio";
 
+import { cartaoAtlas } from "@/lib/cartoes/territorio";
+import { concelhos as todosOsConcelhos } from "@/lib/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Atlas dos concelhos",
   description: "Os 308 concelhos de Portugal num gráfico, com dois indicadores oficiais à escolha: rendimentos, população, habitação, educação, saúde e mais.",
@@ -13,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaAtlas() {
+  const cartao = cartaoAtlas(await todosOsConcelhos());
   const indicadores = indicadoresParaComparar("concelho").map((i) => ({ id: i.id, nome: i.nome, tema: i.tema, temaNome: i.temaNome, unidade: i.unidade, casas: i.casas, frequencia: i.frequencia, href: i.href }));
   const lista = (await concelhos()).map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, distrito: c.distrito })).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
   const achar = (re: RegExp) => indicadores.find((i) => re.test(i.nome))?.id;
@@ -21,11 +25,14 @@ export default async function PaginaAtlas() {
   return (
     <Pagina>
       <div className="pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/concelhos">Concelhos</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/concelhos">Concelhos</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Atlas dos concelhos</h1>
           <p className="tema-resumo">

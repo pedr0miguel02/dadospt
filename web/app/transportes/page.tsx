@@ -14,6 +14,8 @@ import type { Regiao, ResumoRegiao } from "@/lib/transportesTipos";
 import "../parlamento/parlamento.css";
 import "./transportes.css";
 
+import { cartaoTransportes } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Transportes públicos: o mapa das redes de Lisboa e do Porto e o caminho entre dois pontos",
   description: "As redes de autocarros e de metro de Lisboa e do Porto num mapa, com todas as linhas, paragens e estações, e o caminho entre dois pontos: que linha apanhar, onde mudar e onde sair.",
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaTransportes() {
+  const cartao = cartaoTransportes();
   const lisboa = resumoRegiao("lisboa"), porto = resumoRegiao("porto");
   if (!lisboa || !porto) notFound();
   const resumos: Record<Regiao, ResumoRegiao> = { lisboa, porto };
@@ -45,9 +48,12 @@ export default function PaginaTransportes() {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
       <div className="pagina-parlamento pagina-transportes">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="transportes" tamanho={56} classe="tema-icone" />
           <h1>Transportes públicos</h1>

@@ -4,6 +4,8 @@ import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";
 import { CONTACTO } from "@/lib/site";
 
+import { cartaoIndice } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Tratamento de dados pessoais no site: registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, localização usada só no navegador, ligações diretas às fontes oficiais e direitos dos titulares.",
@@ -17,12 +19,16 @@ export const metadata: Metadata = {
  * de 24 horas, confirmados em novembro de 2026); rever se o plano de alojamento mudar.
  */
 export default function Privacidade() {
+  const cartao = cartaoIndice("Privacidade no Lusómetro", "Sem cookies, estatísticas anónimas de visitas e a localização usada só no navegador. O que o site faz com os dados.", ["1. Responsável pelo tratamento", "2. Dados recolhidos", "3. Registos técnicos do alojamento", "4. Estatísticas de visitas", "5. Cookies e armazenamento local", "6. Localização", "7. Fontes oficiais e serviços de terceiros", "8. Direitos dos titulares", "9. Alterações"], "privacidade");
   return (
     <Pagina>
       <div className="pagina-texto">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Política de privacidade</h1>
           <p className="tema-resumo">Última atualização: 14 de dezembro de 2026.</p>

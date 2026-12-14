@@ -4,7 +4,7 @@
  * título, o ano, a unidade, a ordem, a fonte e a assinatura do Lusómetro, e é sempre clara,
  * como as imagens dos gráficos.
  */
-import { c, carregarLetra, desenharAssinatura, ESCALA, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
+import { ALTURA_ASSINATURA, c, carregarLetra, desenharAssinatura, desenharContaX, ESCALA, larguraAssinatura, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
 
 export interface LinhaTabelaImagem {
   posicao: number;
@@ -34,7 +34,7 @@ export async function desenharTabela(o: OpcoesTabelaImagem): Promise<Blob> {
   const cabeca = 150;
   const painelTopo = cabeca + 10;
   const painelAltura = 52 + o.linhas.length * ALTURA_LINHA + 14;
-  const A = painelTopo + painelAltura + 100;
+  const A = painelTopo + painelAltura + 20 + ALTURA_ASSINATURA + 8;
   const tela = document.createElement("canvas");
   tela.width = L * ESCALA;
   tela.height = A * ESCALA;
@@ -44,6 +44,7 @@ export async function desenharTabela(o: OpcoesTabelaImagem): Promise<Blob> {
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = c("--pedra");
   ctx.fillRect(0, 0, L, A);
+  desenharContaX(ctx);
 
   // Título e subtítulo
   let tam = 38;
@@ -119,9 +120,10 @@ export async function desenharTabela(o: OpcoesTabelaImagem): Promise<Blob> {
 
   // Rodapé: fonte e assinatura
   const rodape = painelTopo + painelAltura + 20;
+  const wAssinatura = larguraAssinatura(ctx, o.endereco) + 10;
   letra(ctx, 500, 15);
   ctx.fillStyle = c("--tinta-2");
-  ctx.fillText(partir(ctx, o.fonte, L - 2 * MARGEM - 240, 1)[0], MARGEM, rodape + 26);
+  partir(ctx, o.fonte, L - 2 * MARGEM - wAssinatura, 2).forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 26 + i * 19));
   desenharAssinatura(ctx, L - MARGEM, rodape, o.endereco);
 
   return new Promise((resolve, reject) => tela.toBlob((b) => (b ? resolve(b) : reject(new Error("Não foi possível criar a imagem."))), "image/png"));

@@ -5,6 +5,9 @@ import { Feriados } from "@/components/calendario/Feriados";
 import { Pagina } from "@/components/Pagina";
 import { anosDoCalendario, FERIADOS_MUNICIPAIS, opcoesConcelhos } from "@/lib/calendarioDados";
 
+import { cartaoFeriados } from "@/lib/cartoes/dia";
+import { hojeLisboa } from "@/lib/calendario";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Feriados",
   description: "Feriados nacionais, regionais e municipais de 2026 em diante: o próximo feriado, os fins de semana prolongados, as pontes e os dias úteis de cada mês.",
@@ -12,14 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaFeriados() {
+  const cartao = cartaoFeriados(Number(hojeLisboa().slice(0, 4)));
   const concelhos = await opcoesConcelhos();
   return (
     <Pagina>
       <div className="pagina-cal">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <Link href="/calendario">Calendário</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <Link href="/calendario">Calendário</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Feriados</h1>
           <p className="tema-resumo">

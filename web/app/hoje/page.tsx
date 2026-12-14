@@ -7,6 +7,8 @@ import { pacoteHoje } from "@/lib/hoje";
 
 import "./hoje.css";
 
+import { cartaoHoje } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Hoje em Portugal",
   description: "O dia de hoje em Portugal nos dados oficiais: o Sol e a Lua, o tempo previsto e medido, os avisos do IPMA, os feriados, o que as fontes publicaram, os preços nos postos, as albufeiras, a qualidade do ar e os números que mudam todos os dias.",
@@ -15,12 +17,16 @@ export const metadata: Metadata = {
 
 export default async function PaginaHoje() {
   const pacote = await pacoteHoje();
+  const cartao = cartaoHoje(pacote);
   return (
     <Pagina>
       <div className="pagina-hoje">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <Hoje pacote={pacote} />
         <footer className="hj-fontes">
           <p>

@@ -7,6 +7,8 @@ import { Pagina } from "@/components/Pagina";
 import { autarquicas, idsComFreguesias, resumoAutarquicas } from "@/lib/eleicoes";
 import { concelhos, DISTRITOS } from "@/lib/territorio";
 
+import { cartaoAutarquicas } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Eleições autárquicas",
   description: "Resultados de todas as eleições autárquicas, desde 1976, em cada concelho e freguesia: Câmara, Assembleia Municipal e Assembleia de Freguesia, votos, percentagens, mandatos e participação, com mapa e câmaras ganhas por força política.",
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaAutarquicas() {
+  const cartao = cartaoAutarquicas();
   const { fonte, eleicoes } = autarquicas();
   const ultima = eleicoes[eleicoes.length - 1];
   const penultima = eleicoes[eleicoes.length - 2];
@@ -21,11 +24,14 @@ export default async function PaginaAutarquicas() {
   return (
     <Pagina>
       <div className="pagina-ele">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/eleicoes">Política</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/eleicoes">Política</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Eleições autárquicas</h1>
           <p className="tema-resumo">

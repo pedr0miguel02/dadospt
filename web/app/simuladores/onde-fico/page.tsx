@@ -10,6 +10,7 @@ import { dataCurta } from "@/lib/periodos";
 import { dadosDecis } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Onde fico eu? O seu lugar na distribuição do rendimento",
   description: "Em que decil do rendimento está o seu agregado familiar em Portugal, com os limites oficiais do Eurostat (inquérito às condições de vida e rendimento).",
@@ -19,17 +20,21 @@ export const metadata: Metadata = {
 const URL_TABELA = "https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table?lang=en";
 
 export default function OndeFico() {
+  const cartao = { titulo: "Onde fico eu? O decil de rendimento em Portugal", endereco: "lusometro.pt/simuladores/onde-fico", ficheiro: "simulador-onde-fico" };
   const dados = dadosDecis();
   if (!dados) notFound();
   const ultimo = dados.anos[dados.anos.length - 1];
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Onde fico eu?</h1>
           <p className="tema-resumo">

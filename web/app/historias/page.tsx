@@ -8,6 +8,8 @@ import { historias, type PontoH } from "@/lib/historias";
 import "../parlamento/parlamento.css";
 import "./historias.css";
 
+import { cartaoHistorias } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Histórias com dados",
   description: "Histórias sobre Portugal contadas com os dados oficiais: a crise da dívida, o envelhecimento, a eletricidade renovável e o turismo.",
@@ -29,12 +31,16 @@ function Miniatura({ pontos }: { pontos: PontoH[] }) {
 
 export default function Historias() {
   const lista = historias();
+  const cartao = cartaoHistorias(lista);
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-historias">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="historias" tamanho={56} classe="tema-icone" />
           <h1>Histórias com dados</h1>

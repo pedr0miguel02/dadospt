@@ -8,6 +8,7 @@ import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { dadosInvestimento } from "@/lib/simuladores";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Simulador de investimento e juros compostos",
   description: "Quanto vale no fim um investimento com entregas mensais: juros compostos, comissões, imposto de 28 % sobre os ganhos e inflação; ou quanto pôr por mês para chegar a um valor. Comparação com depósitos e Obrigações do Tesouro.",
@@ -15,15 +16,19 @@ export const metadata: Metadata = {
 };
 
 export default function Investimento() {
+  const cartao = { titulo: "Investimento: quanto pode render", endereco: "lusometro.pt/simuladores/investimento", ficheiro: "simulador-investimento" };
   const d = dadosInvestimento();
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Investimento</h1>
           <p className="tema-resumo">

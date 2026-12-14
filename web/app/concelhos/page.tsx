@@ -7,6 +7,8 @@ import { MeusConcelhos } from "@/components/MeusConcelhos";
 import { Pagina } from "@/components/Pagina";
 import { concelhos, DISTRITOS, indicadoresTerritorio } from "@/lib/territorio";
 
+import { cartaoConcelhos } from "@/lib/cartoes/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Concelhos",
   description: "Os 308 concelhos de Portugal em números: indicadores oficiais do INE com o valor de cada concelho, num mapa, e a página de cada concelho com todos os seus valores.",
@@ -16,13 +18,17 @@ export const metadata: Metadata = {
 export default async function Concelhos() {
   const lista = indicadoresTerritorio("concelhos");
   const cs = await concelhos();
+  const cartao = cartaoConcelhos(cs);
   const nomeDistrito = new Map(DISTRITOS.map((d) => [d.codigo, d.nome]));
   return (
     <Pagina>
       <div className="pagina-europa pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <div className="territorio-abertura">
           <header className="tema-cabeca">
             <h1>Concelhos</h1>

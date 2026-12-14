@@ -13,6 +13,28 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Botão Partilhar em todas as páginas, com imagem para as redes sociais (14 dez., fim da tarde)
+
+- Cada página tem agora o botão Partilhar ao lado do caminho (na inicial, ao lado de "Indicadores
+  principais"): copia a ligação, guarda ou envia uma imagem PNG feita com os dados da própria página.
+  São 860 páginas com o botão; só ficam sem ele as vistas por endereço (`/indicadores/ver`, `eurostat`,
+  `bportugal`, `fonte`) e o comparador, que já têm a partilha dos gráficos.
+- O cartão de cada página prepara-se na compilação (`web/lib/cartoes/`: `dia.ts`, `territorio.ts`,
+  `mundo.ts`, `politica.ts`, `explorar.ts`) e é desenhado só quando se pede a imagem
+  (`web/lib/imagemPartilha.ts`, carregado à parte). Formas: números com linha, barras com bandeiras ou
+  símbolos dos partidos, hemiciclo, mapas por concelho, distrito e NUTS III, localizador (no continente, o
+  continente; nos Açores e na Madeira, só o arquipélago, em grande), pontos no mapa, listas, faixas no
+  tempo (Presidentes e Governos desde 1974), redes de metro e o resultado dos simuladores.
+- Simuladores: a imagem lê no momento o formulário e o resultado que estão no ecrã
+  (`web/lib/cartaoSimulador.ts`), com a mesma marcação nos 16 (`.sim-campos`, `.sim-resultado`).
+- Em todas as imagens (as novas, as dos indicadores, mapas, rankings e tabelas, e as de pré-visualização
+  das ligações): a conta @lusometropt com o logótipo do X no canto superior direito, sem caixa; no rodapé,
+  o símbolo, LUSÓMETRO e só "lusometro.pt" (sem o endereço da página). A largura da fonte no rodapé
+  mede-se pela assinatura, para nunca se tocarem.
+- Regras dos dados nas imagens: só valores oficiais; as contagens e somas (câmaras ganhas, diplomas
+  promulgados, contratos) fazem-se só sobre os dados oficiais; as fontes de cada imagem são as dos valores
+  mostrados (nos mapas, a do ficheiro por concelho ou distrito).
+
 ## Revisão final antes da divulgação: página Hoje, menu de cima, logótipos e auditoria (14 dez., tarde)
 
 Página Hoje

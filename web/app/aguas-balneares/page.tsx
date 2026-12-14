@@ -13,6 +13,8 @@ import { concelhos as listaConcelhos } from "@/lib/territorio";
 
 import "./aguas.css";
 
+import { cartaoAguasBalneares } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Águas balneares",
   description: "Quantas águas balneares tem cada concelho e a qualidade da água de cada uma, pela classificação oficial da última época balnear.",
@@ -27,6 +29,7 @@ export default async function AguasBalneares() {
   const classes = classesOrdenadas(d);
   const total = d.pais[d.total] ?? 0;
   const todos = await listaConcelhos();
+  const cartao = cartaoAguasBalneares(new Map(todos.map((c) => [c.codigo, c.nome])));
   const nomes = new Map(todos.map((c) => [c.codigo, c]));
   const comAguas = Object.entries(d.concelhos).filter(([, v]) => (v[d.total] ?? 0) > 0);
   const top = [...comAguas].sort((a, b) => (b[1][d.total] ?? 0) - (a[1][d.total] ?? 0) || (nomes.get(a[0])?.nome ?? "").localeCompare(nomes.get(b[0])?.nome ?? "")).slice(0, 15);
@@ -36,11 +39,14 @@ export default async function AguasBalneares() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-aguas">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="energia-e-ambiente" tamanho={56} classe="tema-icone" />
           <h1>Águas balneares</h1>

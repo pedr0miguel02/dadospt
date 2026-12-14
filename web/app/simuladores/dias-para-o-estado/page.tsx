@@ -9,6 +9,7 @@ import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { numero } from "@/lib/formato";
 import { dadosDiaFiscal } from "@/lib/simuladores";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Até que dia trabalho para o Estado? Simulador",
   description: "O dia do ano até ao qual o salário paga impostos e contribuições: IRS, Segurança Social, IVA, impostos nos combustíveis, IUC e IMI, em dias do calendário e em horas de um dia de trabalho.",
@@ -16,16 +17,20 @@ export const metadata: Metadata = {
 };
 
 export default function DiasParaOEstado() {
+  const cartao = { titulo: "Até que dia trabalho para o Estado?", endereco: "lusometro.pt/simuladores/dias-para-o-estado", ficheiro: "simulador-dias-para-o-estado" };
   const dados = dadosDiaFiscal();
   const c = dados.combustiveis;
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Até que dia trabalho para o Estado?</h1>
           <p className="tema-resumo">

@@ -8,6 +8,8 @@ import { perguntas } from "@/lib/acha";
 
 import "./acha.css";
 
+import { cartaoAcha } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Acha que sabe? Adivinhe os números de Portugal",
   description: "Dez perguntas sobre Portugal com os valores oficiais mais recentes: desenhe a linha dos estrangeiros residentes, adivinhe o desemprego, a inflação, o salário médio, a dívida pública e mais.",
@@ -16,12 +18,16 @@ export const metadata: Metadata = {
 
 export default function AchaQueSabe() {
   const ps = perguntas();
+  const cartao = cartaoAcha(ps);
   return (
     <Pagina>
       <div className="pagina-acha">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca aq-cabeca">
           <IconeTema tema="acha" tamanho={56} classe="tema-icone" />
           <h1>Acha que sabe?</h1>

@@ -5,20 +5,27 @@ import { ExplorarTerritorio } from "@/components/ExplorarTerritorio";
 import { Pagina } from "@/components/Pagina";
 import { indicadoresTerritorio } from "@/lib/territorio";
 
+import { cartaoRegioes } from "@/lib/cartoes/territorio";
+import { regioesNuts3 } from "@/lib/territorio";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Regiões",
   description: "As regiões NUTS II e as sub-regiões NUTS III de Portugal em números: indicadores oficiais do INE por região, num mapa.",
   alternates: { canonical: "/regioes" },
 };
 
-export default function Regioes() {
+export default async function Regioes() {
+  const cartao = cartaoRegioes(new Map((await regioesNuts3()).map((r) => [r.codigo, r.nome])));
   const lista = indicadoresTerritorio("regioes");
   return (
     <Pagina>
       <div className="pagina-europa pagina-territorio">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Regiões</h1>
           <p className="tema-resumo">

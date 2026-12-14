@@ -13,6 +13,8 @@ import { dataHora } from "@/lib/periodos";
 import "../parlamento.css";
 import "./agenda.css";
 
+import { cartaoAgendaParlamento } from "@/lib/cartoes/politica";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Agenda do Parlamento e comissões",
   description: "As reuniões marcadas na Assembleia da República, semana a semana: o Plenário com a ordem do dia, as comissões e a Conferência de Líderes. E as comissões parlamentares, com os membros de cada grupo e quem preside.",
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function AgendaParlamento() {
+  const cartao = cartaoAgendaParlamento(hojeLisboa());
   const a = dadosAgendaAR();
   const c = dadosComissoesAR();
   if (!a && !c) notFound();
@@ -28,11 +31,14 @@ export default function AgendaParlamento() {
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-agenda">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/parlamento">Parlamento</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/parlamento">Parlamento</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <h1>Agenda do Parlamento</h1>
           <p className="tema-resumo">

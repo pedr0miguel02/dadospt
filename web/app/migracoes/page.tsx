@@ -14,6 +14,8 @@ import { dataHora } from "@/lib/periodos";
 
 import "./migracoes.css";
 
+import { cartaoMigracoes } from "@/lib/cartoes/mundo";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Migrações",
   description: "Quantos estrangeiros vivem em Portugal e de que países, porque têm autorização de residência, quem chegou no último ano, quem passou a ser português, os pedidos de asilo e quem entra e sai do país, com os dados oficiais publicados pelo Eurostat.",
@@ -117,6 +119,7 @@ function MotivosPorPais({ a, n = 10 }: { a: Autorizacoes; n?: number }) {
 }
 
 export default function Migracoes() {
+  const cartao = cartaoMigracoes();
   const d = dadosMigracoes();
   if (!d) notFound();
   const p = d.populacao;
@@ -124,11 +127,14 @@ export default function Migracoes() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-migracoes">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/temas/populacao">População</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/temas/populacao">População</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="populacao" tamanho={56} classe="tema-icone" />
           <h1>Migrações</h1>

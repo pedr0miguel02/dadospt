@@ -22,6 +22,8 @@ import "../parlamento/parlamento.css";
 import "../fundos-europeus/fundos.css";
 import "./meteorologia.css";
 
+import { cartaoMeteorologia } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Meteorologia: previsão, avisos, mar, incêndios, chuva, Lua e sismos",
   description: "A previsão do IPMA para cinco dias em cada distrito e ilha, os avisos em vigor, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de cada concelho, as fases da Lua e os sismos dos últimos dias.",
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Meteorologia() {
+  const cartao = cartaoMeteorologia();
   const nomesConcelhos = Object.fromEntries((await concelhos()).map((c) => [c.codigo, c.nome]));
   const d = dadosMeteorologia();
   const p = dadosPrecipitacao();
@@ -49,9 +52,12 @@ export default async function Meteorologia() {
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-meteorologia">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="meteorologia" tamanho={56} classe="tema-icone" />
           <h1>Meteorologia</h1>

@@ -11,6 +11,8 @@ import { dataHora } from "@/lib/periodos";
 
 import "./diario.css";
 
+import { cartaoDiario } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "As leis da semana",
   description: "As leis, os decretos-leis, as portarias e as resoluções publicados na 1.ª série do Diário da República nos últimos dias, com o sumário oficial de cada um.",
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaDR() {
+  const cartao = cartaoDiario();
   const d = dadosDR();
   if (!d) notFound();
   const atos = d.atos.map((a) => ({ ...a, grupo: grupoDe(a.tipo) }));
@@ -28,11 +31,14 @@ export default function PaginaDR() {
   return (
     <Pagina>
       <div className="pagina-tema pagina-dr">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/parlamento">Parlamento</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/parlamento">Parlamento</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="parlamento" tamanho={56} classe="tema-icone" />
           <h1>As leis da semana</h1>

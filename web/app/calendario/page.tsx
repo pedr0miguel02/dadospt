@@ -6,6 +6,8 @@ import { Relogio } from "@/components/calendario/Tempo";
 import { IconeTema } from "@/components/IconeTema";
 import { Pagina } from "@/components/Pagina";
 
+import { cartaoCalendario } from "@/lib/cartoes/dia";
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Calendário",
   description: "Feriados nacionais, regionais e municipais, mudança da hora, planeador de férias e a data esperada do próximo valor de cada indicador.",
@@ -55,12 +57,16 @@ function Desenho({ tipo }: { tipo: (typeof ENTRADAS)[number]["desenho"] }) {
 }
 
 export default function Calendario() {
+  const cartao = cartaoCalendario();
   return (
     <Pagina>
       <div className="pagina-cal">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
         <header className="tema-cabeca">
           <IconeTema tema="calendario" tamanho={56} classe="tema-icone" />
           <h1>Calendário</h1>

@@ -9,6 +9,7 @@ import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { dadosInflacao } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
+import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Poder de compra: quanto valem hoje os euros de outro ano",
   description: "Simulador do poder de compra com a inflação oficial do INE (IPC): quanto é preciso hoje para comprar o mesmo que um montante comprava noutro ano, desde 2000.",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function Inflacao() {
+  const cartao = { titulo: "O poder de compra do dinheiro em Portugal", endereco: "lusometro.pt/simuladores/inflacao", ficheiro: "simulador-inflacao" };
   const dados = dadosInflacao();
   if (!dados) notFound();
   const primeiro = dados.anos[0].ano;
@@ -23,11 +25,14 @@ export default function Inflacao() {
   return (
     <Pagina>
       <div className="pagina-sim">
-        <nav aria-label="Localização" className="caminho">
-          <Link href="/">Portugal</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
-        </nav>
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/simuladores" className="caminho-tema"><IconeTema tema="simuladores" tamanho={16} />Simuladores</Link>
+          </nav>
+          <PartilharPagina simulador={cartao} />
+        </div>
         <header className="tema-cabeca">
           <h1>Poder de compra</h1>
           <p className="tema-resumo">
