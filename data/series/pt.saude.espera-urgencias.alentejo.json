@@ -43,12 +43,12 @@
     }
   },
   "datas": {
-    "ultimo_periodo": "2026-12-10",
+    "ultimo_periodo": "2026-12-12",
     "publicado_pela_fonte": null,
-    "recolhido_em": "2026-12-13T06:17:30Z",
-    "ultima_verificacao": "2026-12-14T11:17:36Z",
-    "ultima_tentativa": "2026-12-14T11:17:36Z",
-    "proxima_publicacao_esperada": "2026-12-14"
+    "recolhido_em": "2026-12-14T14:17:43Z",
+    "ultima_verificacao": "2026-12-14T14:17:43Z",
+    "ultima_tentativa": "2026-12-14T14:17:43Z",
+    "proxima_publicacao_esperada": "2026-12-16"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -22057,11 +22057,30 @@
     },
     {
       "periodo": "2026-12-10",
-      "valor": 45.1088,
+      "valor": 45.1198,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-12-13T06:17:30Z"
+    },
+    {
+      "periodo": "2026-12-11",
+      "valor": 36.1585,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-14T14:17:43Z"
+    },
+    {
+      "periodo": "2026-12-12",
+      "valor": 33.4096,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-14T14:17:43Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-12-10",
+      "valor_anterior": 45.1088,
+      "valor_novo": 45.1198,
+      "detetada_em": "2026-12-14T14:17:43Z"
+    }
+  ],
   "assinatura_fonte": "08615102e3bdaccc"
 }
