@@ -31,7 +31,7 @@ const FORA_DO_SITE = [/^docs\//, /^\.github\//, /^pipeline\//, /^data\/brutos\//
 /** Valores por concelho, região ou distrito (um ficheiro por indicador). */
 const TERRITORIO = /^data\/(mapas|distritos)\/[^/]+\.json$/;
 /** Ficheiros de dados lidos pelo site (o resto de data/ e catalogo/ conta como código). */
-const DADOS = /^data\/(series|distritos|mapas|imi|parlamento|ine|eurostat|bportugal|fontes)\/[^/]+\.json$|^data\/estado\.json$|^catalogo\/ine-indicadores\.json$/;
+const DADOS = /^data\/(series|distritos|mapas|imi|parlamento|ine|eurostat|bportugal|fontes|transportes)\/[^/]+\.json$|^data\/estado\.json$|^catalogo\/ine-indicadores\.json$/;
 
 function publicar(motivo) {
   console.log(`Publicar: ${motivo}`);

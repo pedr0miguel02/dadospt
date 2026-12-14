@@ -36,7 +36,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
   },
   {
     titulo: "Recolha automática",
-    texto: "Várias vezes por dia útil, o site consulta cada fonte no período em que ela costuma publicar, e uma vez por semana fora desse período.",
+    texto: "Quatro vezes por dia, todos os dias, o site pergunta a cada fonte se há valores novos, logo a seguir às horas a que ela costuma publicar; uma vez por semana volta a ler tudo, para apanhar revisões.",
     icone: (
       <>
         <path d="M19.5 12a7.5 7.5 0 0 1-13.1 5" />
@@ -57,7 +57,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
   },
   {
     titulo: "Publicação",
-    texto: "O site volta a ser gerado com os valores aceites: o gráfico, a comparação europeia, as atualizações recentes e o calendário mudam sozinhos.",
+    texto: "O site volta a ser gerado com os valores aceites: o gráfico, a comparação europeia, as atualizações recentes e o calendário mudam sozinhos. Ao abrir uma página, o navegador ainda confirma na fonte se já há um valor mais recente.",
     icone: (
       <>
         <rect x="3.5" y="4.5" width="17" height="12" rx="1.5" />
@@ -81,11 +81,12 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
 
 const PRINCIPIOS: { titulo: string; texto: string }[] = [
   { titulo: "Só dados oficiais", texto: "Todos os valores vêm de entidades públicas ou de organismos oficiais de estatística, com a citação completa na ficha técnica de cada indicador." },
-  { titulo: "Tal como a fonte os publica", texto: "Sem estimativas, previsões ou indicadores próprios. As únicas somas, os totais nacionais dos dados do SNS, estão assinaladas." },
+  { titulo: "Tal como a fonte os publica", texto: "Sem estimativas, previsões ou indicadores próprios. Quando o site soma ou conta valores publicados (por exemplo, os totais nacionais do SNS ou as paragens de autocarro de um município), isso está dito na página." },
   { titulo: "Tudo à vista", texto: "Cada indicador mostra a fonte, a data de publicação, quando chega o valor seguinte, as revisões feitas pela fonte e as condições de reutilização." },
   { titulo: "Avaliação só quando é clara", texto: "Uma evolução só é dada como favorável ou desfavorável quando o sentido desejável é claro para a generalidade das pessoas." },
   { titulo: "Explicado sem jargão", texto: "Cada indicador diz o que mede e como se lê, e os termos técnicos estão no glossário." },
   { titulo: "Sem nada em troca", texto: "Sem publicidade, sem registo de utilizadores e sem cookies." },
+  { titulo: "Para todas as pessoas", texto: "Navegável com o teclado, legível com leitores de ecrã, em modo claro e escuro e com menos movimento para quem o pede." },
 ];
 
 const NAO_FAZ: string[] = [
@@ -100,6 +101,8 @@ const USOS: { titulo: string; texto: string; href: string; ligacao: string }[] =
   { titulo: "Pôr Portugal ao lado da Europa", texto: "Ver a posição do país entre os 27 e escolher os países com que comparar.", href: "/europa", ligacao: "Portugal na Europa" },
   { titulo: "Ver dois números lado a lado", texto: "Juntar dois indicadores no mesmo período, por exemplo a inflação e a taxa de juro do BCE.", href: "/comparar", ligacao: "Comparar indicadores" },
   { titulo: "Saber o que vem aí", texto: "Ver, mês a mês, a partir de quando se espera o valor seguinte de cada indicador.", href: "/calendario/publicacoes", ligacao: "Calendário de publicações" },
+  { titulo: "Conhecer o seu concelho", texto: "Os números do concelho onde vive, no mapa e ao lado dos outros 307.", href: "/concelhos", ligacao: "Concelhos" },
+  { titulo: "Fazer contas com as regras oficiais", texto: "O salário líquido, o IRS, o IMI, o custo de um crédito ou a sua inflação pessoal.", href: "/simuladores", ligacao: "Simuladores" },
 ];
 
 /** Primeira letra em minúscula, exceto em siglas ("PIB"). */
@@ -274,8 +277,8 @@ export default function Sobre() {
             <h2 id="contacto-titulo">Independente e aberto a sugestões</h2>
             <p>
               {t(`O Lusómetro é um projeto pessoal, gratuito e sem fins comerciais. Não tem qualquer ligação às entidades cujos
-              dados apresenta, nem representa a posição de nenhuma delas. Erros, sugestões de indicadores e outras questões
-              são bem-vindos no endereço de contacto do site.`)}
+              dados apresenta, nem representa a posição de nenhuma delas. Erros, barreiras de acessibilidade, sugestões de
+              indicadores e outras questões são bem-vindos no endereço de contacto do site.`)}
             </p>
           </div>
           <div className="fecho-escuro-acoes">
@@ -289,6 +292,8 @@ export default function Sobre() {
               <li><Link href="/glossario">Glossário</Link></li>
               <li><Link href="/faq">FAQs</Link></li>
               <li><Link href="/privacidade">Privacidade</Link></li>
+              <li><Link href="/termos">Termos</Link></li>
+              <li><Link href="/acessibilidade">Acessibilidade</Link></li>
             </ul>
           </div>
         </section>

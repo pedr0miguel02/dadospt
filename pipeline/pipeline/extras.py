@@ -26,6 +26,7 @@ RECOLHAS = {
     "observacoes": "O tempo medido nas estações (IPMA)",
     "desemprego_registado": "Desemprego registado por concelho (IEFP)",
     "praias": "Praias com Bandeira Azul (Turismo de Portugal)",
+    "carris_metropolitana": "Rede da Carris Metropolitana: linhas, traçados e paragens (GTFS da TML)",
 }
 
 

@@ -13,6 +13,36 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Carris Metropolitana, declaração de acessibilidade e textos legais revistos (14 dez., madrugada)
+
+- **`/transportes`** (`pipeline/pipeline/carris_metropolitana.py` → `data/transportes/carris-metropolitana.json` e
+  `carris-metropolitana-tracados.json`; `components/transportes/RedeCarris.tsx`): a rede da Carris Metropolitana a
+  partir do GTFS oficial (api.carrismetropolitana.pt/gtfs, ~60 MB, licença CC BY 4.0), lido uma vez por dia nas recolhas
+  extra. Mapa em canvas com as 12 799 paragens e o traçado das 711 linhas (o mais comprido de cada sentido,
+  simplificado com Douglas-Peucker a ~15 m e codificado em "encoded polyline" a 1/10 000 de grau), que se desenham ao
+  abrir; procurar uma linha pelo número (fica sozinha, com as paragens, e o mapa aproxima-se); tocar numa paragem
+  mostra as linhas que lá param. Listas: linhas com mais viagens marcadas na próxima quarta-feira com horários (contagem
+  das viagens do GTFS, nos dois sentidos), linhas mais compridas (`shape_dist_traveled`: uns operadores escrevem-no em
+  km e outros em metros; acima de 300 passa a km), paragens com mais linhas e, por município, paragens e linhas.
+- **Sem tempo real, por decisão do autor**: a posição dos autocarros (API v2 da Carris Metropolitana, sem licença
+  escrita) ficou de fora; só se usa o GTFS, com licença CC BY 4.0. O browser não contacta a Carris Metropolitana.
+- Cores: as da Carris Metropolitana, com o amarelo das linhas rápidas trocado por laranja; nas insígnias com o número,
+  escurecidas o necessário para 4,5:1 com texto branco (`corInsignia`). O workflow "Dados" passou a aceitar
+  `data/transportes` e `ignorar-publicacao.mjs` trata-o como dados.
+- **Postos de carregamento (por fazer)**: a fonte oficial da rede nacional é o Ponto de Acesso Nacional do IMT
+  (conjuntos 148, estáticos, e 149, dinâmicos, da MOBI.E); a consulta ao catálogo do PAN foi bloqueada por uma
+  verificação automática de segurança e fica à espera de autorização do autor. O MOBI.Data não tem descarga nem
+  licença indicada; os dados abertos de Lisboa só cobrem Lisboa.
+- **`/acessibilidade`**: declaração de acessibilidade (WCAG 2.1 AA, parcialmente conforme, limitações conhecidas dos
+  mapas em canvas e dos gráficos muito longos, avaliação com axe-core), ligada no rodapé, no Sobre, nos termos e no
+  mapa do site.
+- **Privacidade, termos, Sobre e FAQ revistos**: armazenamento local completo (tema, indicadores e concelhos guardados,
+  animação de abertura em sessionStorage), localização usada só no navegador (combustíveis, hospitais, Lojas do
+  Cidadão), pedidos diretos do navegador ao Eurostat e ao BPstat (e o INE pela função do alojamento), gráficos
+  incorporados; nos termos, simuladores, independência face às entidades, logótipos e brasões, fotografias do Wikimedia
+  Commons e contribuições voluntárias; no Sobre, a recolha quatro vezes por dia e a confirmação na fonte ao abrir; na
+  FAQ, o botão Descarregar CSV (a resposta dizia que não havia) e as fontes todas.
+
 ## Revisão das recolhas: testes do GitHub, datas das séries encadeadas e número de indicadores estável (13 dez., meia-noite)
 
 - **Testes do GitHub a falhar desde as 18h** (emails "Testes: Some jobs were not successful"): o `requirements-dev.lock`

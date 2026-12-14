@@ -209,14 +209,14 @@ export const FAQ: CategoriaFaq[] = [
         id: "origem-dos-dados",
         pergunta: "De onde vêm os dados?",
         resposta: [
-          ["Das fontes oficiais: INE, Banco de Portugal, Eurostat, Banco Central Europeu, Comissão Europeia, Portal da Transparência do SNS e OCDE. A ficha técnica de cada indicador tem a citação completa e a ligação para a série na fonte; a lista está em ", { href: "/fontes#fontes", texto: "Fontes e metodologia" }, "."],
+          ["Das fontes oficiais: sobretudo o INE, o Banco de Portugal e o Eurostat, e também o Banco Central Europeu, a Comissão Europeia, a OCDE, o Banco Mundial, o Portal da Transparência do SNS, o IEFP, o IPMA, a Agência Portuguesa do Ambiente, a DGEG, a Assembleia da República e outras entidades públicas. A ficha técnica de cada indicador tem a citação completa e a ligação para a série na fonte; a lista completa está em ", { href: "/fontes#fontes", texto: "Fontes e metodologia" }, "."],
         ],
       },
       {
         id: "atualizacao",
         pergunta: "Com que frequência é atualizado?",
         resposta: [
-          ["A recolha é automática e corre várias vezes por dia útil. Cada indicador muda quando a fonte publica um valor novo, depois de passar as verificações descritas em ", { href: "/fontes#recolha", texto: "Recolha e validação" }, "."],
+          ["A recolha é automática e corre quatro vezes por dia, todos os dias, logo a seguir às horas a que as fontes costumam publicar; uma vez por semana volta a ler tudo, para apanhar revisões. Cada indicador muda quando a fonte publica um valor novo, depois de passar as verificações descritas em ", { href: "/fontes#recolha", texto: "Recolha e validação" }, ". Nos indicadores do INE, do Eurostat e do Banco de Portugal, a página confirma ainda na fonte, quando abre, se já saiu um valor mais recente."],
         ],
       },
       {
@@ -230,14 +230,21 @@ export const FAQ: CategoriaFaq[] = [
         id: "descarregar",
         pergunta: "Posso descarregar os dados?",
         resposta: [
-          ["O site não tem um botão para descarregar os dados. A ficha técnica de cada indicador tem a ligação para a série na fonte oficial, onde os dados se podem descarregar, e a Tabela de valores, por baixo de cada gráfico, mostra os números do período escolhido."],
+          ["Sim: o botão Descarregar CSV, na página de cada indicador, dá os valores num ficheiro CSV, que abre no Excel. A ficha técnica de cada indicador tem também a ligação para a série na fonte oficial, onde estão todos os dados, e a Tabela de valores, por baixo de cada gráfico, mostra os números do período escolhido."],
         ],
       },
       {
         id: "cookies",
         pergunta: "O site usa cookies ou recolhe dados pessoais?",
         resposta: [
-          ["Não usa cookies. As estatísticas de visitas são anónimas e feitas sem cookies, e o alojamento guarda os registos técnicos habituais. O modo escuro e os indicadores guardados ficam só no navegador. Os pormenores estão na ", { href: "/privacidade", texto: "Política de privacidade" }, "."],
+          ["Não usa cookies. As estatísticas de visitas são anónimas e feitas sem cookies, e o alojamento guarda os registos técnicos habituais. O modo escuro e os indicadores e concelhos guardados ficam só no navegador, e a localização, quando a pede para ver o que fica mais perto, é usada só no navegador e nunca é enviada. Os pormenores estão na ", { href: "/privacidade", texto: "Política de privacidade" }, "."],
+        ],
+      },
+      {
+        id: "acessibilidade",
+        pergunta: "O site é acessível a quem usa leitores de ecrã ou só o teclado?",
+        resposta: [
+          ["Esse é o objetivo: o site segue as diretrizes WCAG 2.1, nível AA, e as páginas são verificadas antes de publicadas. O que já faz, as limitações conhecidas e como assinalar um problema estão na ", { href: "/acessibilidade", texto: "Declaração de acessibilidade" }, "."],
         ],
       },
       {

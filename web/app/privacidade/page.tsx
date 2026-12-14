@@ -6,7 +6,7 @@ import { CONTACTO } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Tratamento de dados pessoais no site: registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, e direitos dos titulares.",
+  description: "Tratamento de dados pessoais no site: registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, localização usada só no navegador, ligações diretas às fontes oficiais e direitos dos titulares.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -25,7 +25,7 @@ export default function Privacidade() {
         </nav>
         <header className="tema-cabeca">
           <h1>Política de privacidade</h1>
-          <p className="tema-resumo">Última atualização: 24 de novembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 14 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -92,25 +92,46 @@ export default function Privacidade() {
         <section>
           <h2>5. Cookies e armazenamento local</h2>
           <p>
-            O site não utiliza cookies. A escolha entre o modo claro e o modo escuro e, quando o utilizador a usa, a lista
-            &ldquo;Os meus indicadores&rdquo; são guardadas no armazenamento local do navegador (localStorage), apenas no
-            dispositivo do utilizador e sem serem transmitidas ao servidor. Trata-se de informação estritamente necessária às
-            funcionalidades pedidas pelo utilizador, que pode ser apagada a qualquer momento nas definições do navegador.
+            O site não utiliza cookies. A escolha entre o modo claro e o modo escuro e, quando o utilizador as usa, as listas
+            &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo; são guardadas no armazenamento local do
+            navegador (localStorage); o navegador guarda também, só até ser fechado (sessionStorage), a indicação de que a
+            animação de abertura já foi vista. Esta informação fica apenas no dispositivo do utilizador, não é transmitida ao
+            servidor, é estritamente necessária às funcionalidades pedidas e pode ser apagada a qualquer momento nas definições
+            do navegador.
           </p>
         </section>
 
         <section>
-          <h2>6. Serviços de terceiros</h2>
+          <h2>6. Localização</h2>
           <p>
-            Os tipos de letra, os scripts e os dados são servidos a partir do próprio site: ao abrir as páginas, o navegador
-            não contacta serviços de terceiros. Além das estatísticas de visitas descritas no ponto 4, o site não utiliza
-            ferramentas de publicidade nem de redes sociais. As ligações para as fontes oficiais (INE, Banco de Portugal, Eurostat e outras) conduzem a sites
-            externos, que têm as suas próprias políticas de privacidade.
+            Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra o que fica
+            mais perto pede a localização ao navegador, que só a dá depois de o utilizador autorizar. A localização é usada
+            apenas no próprio navegador, para calcular as distâncias: não é enviada ao servidor nem a terceiros, e não é
+            guardada.
           </p>
         </section>
 
         <section>
-          <h2>7. Direitos dos titulares</h2>
+          <h2>7. Fontes oficiais e serviços de terceiros</h2>
+          <p>
+            Os tipos de letra, os scripts, as imagens e os dados guardados são servidos a partir do próprio site. Para mostrar
+            o valor mais recente de alguns indicadores, o navegador pergunta-{"\u2060"}o diretamente às bases de dados públicas do
+            Eurostat (ec.europa.eu) e do Banco de Portugal (bpstat.bportugal.pt), que recebem, como qualquer site, o endereço
+            IP e os dados técnicos desse pedido, nos termos das suas próprias políticas de privacidade; o pedido identifica
+            apenas o indicador, sem qualquer dado sobre quem visita. Os valores do INE são pedidos por uma função do próprio
+            alojamento, pelo que o INE não recebe o endereço de quem visita.
+          </p>
+          <p>
+            Além das estatísticas de visitas descritas no ponto 4, o site não utiliza ferramentas de publicidade nem de redes
+            sociais. As ligações para as fontes oficiais, para a conta do Lusómetro no X e para a página de contribuições
+            voluntárias conduzem a sites externos, que só são contactados quando o utilizador as segue e têm as suas próprias
+            políticas de privacidade. Quando um gráfico do site é incorporado noutra página, quem visita essa página carrega o
+            gráfico a partir do Lusómetro, com os mesmos registos técnicos do ponto 3.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Direitos dos titulares</h2>
           <p>
             Nos termos do Regulamento Geral sobre a Proteção de Dados, os titulares têm direito de acesso, retificação,
             apagamento, limitação do tratamento e oposição, que podem exercer através do contacto indicado no ponto 1. Têm
@@ -119,11 +140,12 @@ export default function Privacidade() {
         </section>
 
         <section>
-          <h2>8. Alterações</h2>
+          <h2>9. Alterações</h2>
           <p>
             Esta política pode ser atualizada, nomeadamente se forem introduzidas novas funcionalidades. A data da última
             atualização consta do início da página. As condições de utilização do site constam dos{" "}
-            <Link href="/termos">termos de utilização</Link>.
+            <Link href="/termos">termos de utilização</Link>, e o que o site faz pela acessibilidade, da{" "}
+            <Link href="/acessibilidade">declaração de acessibilidade</Link>.
           </p>
         </section>
       </div>

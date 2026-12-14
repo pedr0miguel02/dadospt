@@ -144,7 +144,7 @@ jobs:
           python -m pipeline fontes --minutos 4 || echo "::warning::A atualização das cópias de outras fontes falhou; ficam as anteriores."
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
           # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
-          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/estado.json)" ]; then
+          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/estado.json)" ]; then
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           else
             echo "mudou=false" >> "$GITHUB_OUTPUT"
@@ -176,6 +176,7 @@ jobs:
             data/fundos/*.json
             data/meteorologia/*.json
             data/autarquias/*.json
+            data/transportes/*.json
             data/paises/*.json
             data/eurostat/*.json
             data/bportugal/*.json
@@ -205,7 +206,7 @@ jobs:
           NOVOS: ${{ runner.temp }}/novos
         run: |
           cd "$NOVOS"
-          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|paises|eurostat|bportugal|fontes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
+          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
           if [ -n "$estranhos" ]; then
             echo "::error::Ficheiros inesperados nos dados recebidos:"
             echo "$estranhos"
@@ -247,12 +248,13 @@ jobs:
           if [ -d "$NOVOS/fundos" ]; then mkdir -p data/fundos && cp "$NOVOS"/fundos/*.json data/fundos/; fi
           if [ -d "$NOVOS/meteorologia" ]; then mkdir -p data/meteorologia && cp "$NOVOS"/meteorologia/*.json data/meteorologia/; fi
           if [ -d "$NOVOS/autarquias" ]; then mkdir -p data/autarquias && cp "$NOVOS"/autarquias/*.json data/autarquias/; fi
+          if [ -d "$NOVOS/transportes" ]; then mkdir -p data/transportes && cp "$NOVOS"/transportes/*.json data/transportes/; fi
           if [ -d "$NOVOS/paises" ]; then mkdir -p data/paises && cp "$NOVOS"/paises/*.json data/paises/; fi
           # As cópias do Eurostat e do Banco de Portugal substituem-se todas (as que saíram do catálogo desaparecem)
           if [ -d "$NOVOS/eurostat" ]; then rm -rf data/eurostat && mkdir -p data/eurostat && cp "$NOVOS"/eurostat/*.json data/eurostat/; fi
           if [ -d "$NOVOS/bportugal" ]; then rm -rf data/bportugal && mkdir -p data/bportugal && cp "$NOVOS"/bportugal/*.json data/bportugal/; fi
           if [ -d "$NOVOS/fontes" ]; then rm -rf data/fontes && mkdir -p data/fontes && cp "$NOVOS"/fontes/*.json data/fontes/; fi
-          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/paises data/eurostat data/bportugal data/fontes data/estado.json
+          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/estado.json
           if git diff --cached --quiet; then
             echo "Sem alterações nos dados."
           else
