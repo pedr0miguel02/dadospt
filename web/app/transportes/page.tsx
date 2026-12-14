@@ -5,51 +5,40 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
-import { RedeCarris } from "@/components/transportes/RedeCarris";
-import { numero } from "@/lib/formato";
+import { Transportes } from "@/components/transportes/Transportes";
 import { dataHora } from "@/lib/periodos";
 import { URL_SITE } from "@/lib/site";
-import { redeCarris, resumoCarris } from "@/lib/transportes";
+import { resumoRegiao } from "@/lib/transportes";
+import type { Regiao, ResumoRegiao } from "@/lib/transportesTipos";
 
 import "../parlamento/parlamento.css";
 import "./transportes.css";
 
 export const metadata: Metadata = {
-  title: "Carris Metropolitana: o mapa de todas as linhas e paragens",
-  description: "A rede de autocarros da Carris Metropolitana na Área Metropolitana de Lisboa: o traçado de todas as linhas, as paragens, as linhas com mais viagens, as mais compridas e as paragens onde param mais linhas, com os dados oficiais da rede.",
+  title: "Transportes públicos: o mapa das redes de Lisboa e do Porto e o caminho entre dois pontos",
+  description: "As redes de autocarros e de metro de Lisboa e do Porto num mapa, com todas as paragens e estações, e o caminho entre dois pontos: que linha apanhar, onde mudar e onde sair, com os tempos do horário oficial de cada operador.",
   alternates: { canonical: "/transportes" },
 };
 
-const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
-const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-
-function diaPorExtenso(iso: string | null): string {
-  if (!iso) return "num dia útil";
-  const d = new Date(`${iso}T12:00:00Z`);
-  return `na ${DIAS[d.getUTCDay()]}, ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
-}
-
-export default function Transportes() {
-  const r = resumoCarris();
-  const rede = redeCarris();
-  if (!r || !rede) notFound();
-  const dia = diaPorExtenso(r.diaReferencia);
-  const diaCurto = r.diaReferencia ? `na ${DIAS[new Date(`${r.diaReferencia}T12:00:00Z`).getUTCDay()]}` : "num dia útil";
+export default function PaginaTransportes() {
+  const lisboa = resumoRegiao("lisboa"), porto = resumoRegiao("porto");
+  if (!lisboa || !porto) notFound();
+  const resumos: Record<Regiao, ResumoRegiao> = { lisboa, porto };
+  const redes = [...lisboa.redes, ...porto.redes];
+  const verificado = redes.map((r) => r.verificado).sort()[0];
 
   const dadosEstruturados = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Rede da Carris Metropolitana: linhas, traçados e paragens",
-    description: "As linhas, o traçado e as paragens da rede de autocarros da Carris Metropolitana na Área Metropolitana de Lisboa, e as viagens marcadas num dia útil, a partir do plano oficial da rede (GTFS).",
+    name: "Redes de transportes públicos de Lisboa e do Porto: linhas, traçados, paragens e percursos",
+    description: "As linhas, o traçado, as paragens e os percursos com os tempos do horário da Carris Metropolitana, do Metro de Lisboa, da STCP e do Metro do Porto, a partir do plano oficial de cada rede (GTFS).",
     url: `${URL_SITE}/transportes`,
     inLanguage: "pt-PT",
     isAccessibleForFree: true,
-    spatialCoverage: { "@type": "Place", name: "Área Metropolitana de Lisboa" },
-    creator: { "@type": "Organization", name: "Carris Metropolitana (TML, Transportes Metropolitanos de Lisboa)", url: rede.pagina },
+    spatialCoverage: [{ "@type": "Place", name: "Área Metropolitana de Lisboa" }, { "@type": "Place", name: "Área Metropolitana do Porto" }],
+    creator: redes.map((r) => ({ "@type": "Organization", name: r.operador, url: r.pagina })),
     publisher: { "@type": "Organization", name: "Lusómetro", url: URL_SITE },
-    license: "https://creativecommons.org/licenses/by/4.0/",
-    isBasedOn: rede.dados,
-    dateModified: rede.atualizado,
+    isBasedOn: redes.map((r) => r.dados),
   };
 
   return (
@@ -61,32 +50,43 @@ export default function Transportes() {
         </nav>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="transportes" tamanho={56} classe="tema-icone" />
-          <h1>Carris Metropolitana</h1>
+          <h1>Transportes públicos</h1>
           <p className="tema-resumo">
-            A rede de autocarros da Área Metropolitana de Lisboa no mapa: o traçado das {numero(r.linhas, 0)} linhas por cima das{" "}
-            {numero(r.paragens, 0)} paragens, as linhas com mais viagens, as mais compridas e as paragens onde param mais linhas.
+            O metro e os autocarros de Lisboa e do Porto num mapa, e que linha apanhar para ir de um sítio a outro.
           </p>
           <p className="parlamento-nota">
-            Do plano oficial da rede, verificado a {dataHora(rede.verificado)}.
+            Dos planos oficiais das redes, verificados pela última vez a {dataHora(verificado)}.
             <Info sobre="os dados">
-              A Carris Metropolitana é a rede de autocarros da Área Metropolitana de Lisboa, gerida pela TML (Transportes
-              Metropolitanos de Lisboa); não inclui a Carris, em Lisboa, a MobiCascais nem os Transportes Coletivos do Barreiro.
-              Os números vêm do plano da rede em GTFS (versão {rede.versao}): as viagens são as marcadas {dia}, contadas nos dois
-              sentidos; a extensão é a do percurso mais longo de cada linha, como vem no plano (uns operadores escrevem-na em
-              quilómetros, outros em metros: aqui está tudo em quilómetros). Uma paragem conta para uma linha quando pelo
-              menos um dos percursos da linha lá para.
+              Cada operador publica o plano da sua rede em GTFS, o formato dos horários de transportes: as paragens, as linhas,
+              o traçado e a hora de cada viagem. Aqui entram a Carris Metropolitana e o Metro de Lisboa, em Lisboa, e a STCP e o
+              Metro do Porto, no Porto; não entram a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os
+              barcos nem outras empresas. As viagens são as marcadas num dia útil de referência (a próxima quarta-feira do plano),
+              contadas nos dois sentidos; a extensão é a do percurso mais longo de cada linha, publicada no plano ou, sem ela,
+              medida no traçado. O caminho entre dois pontos usa os percursos desse dia e os minutos entre paragens de uma
+              viagem do horário (a que parte mais perto do meio-dia); não conta o tempo de espera e os troços a pé são uma
+              estimativa. O mapa de fundo é o da Carta Administrativa Oficial de Portugal, com os estuários das massas de água
+              de transição da Agência Portuguesa do Ambiente. Os nomes escritos todos em maiúsculas no plano da STCP aparecem em
+              maiúsculas e minúsculas; as linhas amarelas aparecem a ocre (e as rápidas da Carris Metropolitana, a laranja).
             </Info>
           </p>
         </header>
 
-        <RedeCarris resumo={r} dia={dia} diaCurto={diaCurto} />
+        <Transportes resumos={resumos} />
 
         <p className="parlamento-fonte">
           <IconeTema tema="fontes" tamanho={18} />
           <span>
-            Fonte: <a href={rede.pagina} rel="noopener">Carris Metropolitana</a> (TML), <a href={rede.dados} rel="noopener">plano
-            da rede em GTFS</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener">CC BY 4.0</a>.
-            Os indicadores dos transportes estão no tema <Link href="/temas/transportes">Transportes</Link>.
+            Fontes: planos das redes em GTFS da{" "}
+            <a href="https://github.com/carrismetropolitana/gtfs" rel="noopener">Carris Metropolitana</a> (TML, licença{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener">CC BY 4.0</a>), do{" "}
+            <a href="https://dados.gov.pt/pt/datasets/gtfs-do-metropolitano-de-lisboa/" rel="noopener">Metro de Lisboa</a> (licença CC BY 4.0), da{" "}
+            <a href="https://dadosabertos.cm-porto.pt/dataset/horarios-paragens-e-rotas-stcp" rel="noopener">STCP</a> (licença{" "}
+            <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt" rel="noopener">CC0</a>) e do{" "}
+            <a href="https://www.metrodoporto.pt/pages/337" rel="noopener">Metro do Porto</a>; mapa de fundo da{" "}
+            <a href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop" rel="noopener">CAOP 2025</a> (Direção-Geral do
+            Território, licença CC BY 4.0) e{" "}
+            <a href="https://dados.gov.pt/pt/datasets/massas-de-agua-superficiais-de-transicao-de-portugal-continental-conjunto-de-dados-geografico-sniamb-2" rel="noopener">águas de transição</a>{" "}
+            da Agência Portuguesa do Ambiente. Os indicadores dos transportes estão no tema <Link href="/temas/transportes">Transportes</Link>.
           </span>
         </p>
       </div>

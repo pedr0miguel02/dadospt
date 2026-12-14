@@ -13,6 +13,52 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Transportes públicos: metro de Lisboa e do Porto, STCP, mapa com terra e mar e caminho entre dois pontos (14 dez.)
+
+- **Redes novas** (`pipeline/pipeline/redes_transportes.py` → `data/transportes/<rede>.json` e
+  `<rede>-percursos.json`, recolha extra `redes_transportes`, uma vez por dia): o GTFS do Metro de Lisboa
+  (metrolisboa.pt, também em dados.gov.pt com CC BY 4.0), do Metro do Porto (página de horários de metrodoporto.pt;
+  empresa pública, sem licença escrita, regra da Lei 26/2016; o portal de dados abertos do Porto indicava CC0) e da
+  STCP (dadosabertos.cm-porto.pt, CKAN, CC0; usa-se o ficheiro mais recente do conjunto). As plataformas contam como a
+  estação; os traçados partilhados por duas linhas (B e Bx do Metro do Porto) servem as duas; sem extensão publicada,
+  mede-se no traçado. Os nomes da STCP, todos em maiúsculas, passam a maiúsculas e minúsculas (`gtfs.nome_proprio`:
+  «AV.ALIADOS» → «Av. Aliados», «S.TA» → «S.ta», siglas como EB, TIC, EN ficam). **O plano da STCP publicado acabou a
+  26 de novembro de 2026**: o dia de referência recua para a última quarta-feira do plano e a página di-lo.
+- **Leitura comum** (`pipeline/pipeline/gtfs.py`): dias com serviço (calendar + calendar_dates), dia de referência
+  (próxima quarta-feira; num plano acabado, a última) e, numa só passagem por `stop_times.txt`, as paragens de cada
+  linha e os **percursos** do dia de referência: sequência das paragens, minutos desde a primeira (da viagem que parte
+  mais perto do meio-dia) e quantas viagens fazem esse percurso. A Carris Metropolitana passou a usá-la e grava
+  também `carris-metropolitana-percursos.json` (~1 500 percursos, ~440 KB).
+- **Nomes das paragens da Carris Metropolitana**: deixou de se usar o `tts_stop_name` quando o nome vem em maiúsculas
+  (tinha acentos só de pronúncia: «Estevál», «Terminál», «Futeból»); usa-se o nome publicado com `nome_proprio`
+  («Bº Esteval (R Eça Queiroz) R J Gomes Ferr»).
+- **Mapa de base** (`web/scripts/mapa-base-transportes.py`, corre-se à mão; shapely e pyproj): terra = municípios da
+  CAOP 2025 juntos menos as massas de água de transição da APA (shapefile do SNIAmb; sem elas o Douro ficava terra,
+  porque a CAOP dá o rio ao Porto e a Gaia); limites entre municípios a partir dos troços da CAOP («Limite em Terra»
+  entre freguesias de municípios diferentes), cortados à terra; nomes dos municípios e das freguesias (designação
+  simplificada, com o município) no ponto mais afastado dos limites (polylabel). Caixas largas (Lisboa −10,05 a −7,85 /
+  38,05 a 39,45; Porto −9,15 a −8,05 / 40,95 a 41,52) para não se ver o fim da terra num ecrã largo nem num telemóvel.
+- **`/transportes`** reescrita (`components/transportes/Transportes.tsx`, `MapaTransportes.tsx`, `dadosRegiao.ts`,
+  `planeador.ts`; `RedeCarris.tsx` apagado): Lisboa ou Porto (`#porto`), números das redes, **caminho entre dois
+  pontos** (campos com sugestões de estações, paragens, freguesias e municípios; «No mapa»; toque longo ou botão direito
+  no mapa; localização do navegador; trocar), mapa e listas (linhas de metro, linhas com mais viagens, mais compridas,
+  paragens com mais linhas, por município). O título passou a «Transportes públicos» (início, rodapé, procura, tema).
+- **O planeador** (`planeador.ts`, no browser): paragens a até 1 km da partida e da chegada (1,8 km se houver menos de
+  três); uma viagem até cada paragem (A) e de cada paragem ao destino (B); sem mudanças, com uma mudança (a pé até
+  350 m) e, só quando é bem melhor ou não há outro caminho, com duas. Ordena por minutos + 4 min por mudança + um peso
+  para linhas com poucas viagens (480/viagens, até 25 min; não aparece nos minutos mostrados). A pé: linha reta × 1,25 a
+  78 m/min. Mostra até quatro opções (inclui «só a pé» se não for muito pior). Testado em dados reais: Odivelas → Cais
+  do Sodré dá Amarela + Verde em Campo Grande (27 min); Amadora Este → Aeroporto, Azul + Vermelha em São Sebastião;
+  Trindade → Hospital São João, linha D direta (12 min). Calcula em 2–25 ms.
+- **Mapa**: canvas com uma camada guardada (mais 30% à volta): ao arrastar e aproximar mexe-se a imagem já desenhada e
+  só se volta a desenhar tudo quando o mapa para (140 ms). Um dedo arrasta, com inércia; dois aproximam; dois toques
+  aproximam; botões + − e ver tudo; **ecrã inteiro** (Fullscreen API onde há; no iPhone, o mapa ocupa a janela).
+  Camadas: mar, terra, costa, limites tracejados, autocarros finos, metro grosso com margem, paragens, estações; nomes
+  sem se sobreporem (municípios; estações abaixo de 32 m/píxel; freguesias abaixo de 40; paragens de autocarro abaixo
+  de 4,5, pedindo os nomes da Carris Metropolitana só então). Linhas amarelas a ocre (#B88300) e pretas a cinzento
+  (`corSite`): **a Linha Amarela do Metro de Lisboa e a D do Metro do Porto aparecem a ocre**.
+- Fontes, privacidade (localização também em /transportes), acessibilidade e o resumo da página atualizados.
+
 ## Carris Metropolitana, declaração de acessibilidade e textos legais revistos (14 dez., madrugada)
 
 - **`/transportes`** (`pipeline/pipeline/carris_metropolitana.py` → `data/transportes/carris-metropolitana.json` e

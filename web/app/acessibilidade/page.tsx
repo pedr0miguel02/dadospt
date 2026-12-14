@@ -62,9 +62,10 @@ export default function Acessibilidade() {
           <h2>4. Limitações conhecidas</h2>
           <ul>
             <li>
-              <strong>Mapas que se arrastam e aproximam</strong> (por exemplo, a rede da Carris Metropolitana e o globo de
+              <strong>Mapas que se arrastam e aproximam</strong> (por exemplo, o mapa dos transportes públicos e o globo de
               Portugal no mundo): são desenhados como imagem e um leitor de ecrã não lê cada ponto. A informação principal está
-              repetida em listas na mesma página, e o mapa da Carris Metropolitana também se move com as setas do teclado.
+              repetida em listas na mesma página; o mapa dos transportes também se move com as setas do teclado e o caminho entre
+              dois pontos escolhe-se escrevendo o nome dos lugares, com o resultado em texto.
             </li>
             <li>
               <strong>Gráficos muito longos</strong>, com milhares de valores diários: a tabela por baixo mostra os valores, mas

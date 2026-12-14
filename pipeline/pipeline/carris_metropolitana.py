@@ -10,14 +10,17 @@ real). Daqui saem, tal como publicados:
   (`shape_dist_traveled` do último ponto; uns operadores escrevem-na em km, outros em metros: passa tudo a km), e as
   paragens por onde passa;
 - quantas viagens cada linha tem marcadas num dia útil de referência (a próxima quarta-feira com horários no plano):
-  uma contagem das viagens do GTFS, nos dois sentidos.
+  uma contagem das viagens do GTFS, nos dois sentidos;
+- os percursos desse dia (ver gtfs.py).
 
 Os traçados são simplificados (Douglas-Peucker, cerca de 15 m) e codificados como no "encoded polyline" da Google,
 em décimas de milésimo de grau, para o ficheiro ficar leve.
 
 Saídas:
 - data/transportes/carris-metropolitana.json: resumo, paragens, municípios e linhas (sem traçados);
-- data/transportes/carris-metropolitana-tracados.json: os traçados e as paragens de cada linha (pedidos pelo mapa).
+- data/transportes/carris-metropolitana-tracados.json: os traçados e as paragens de cada linha (pedidos pelo mapa);
+- data/transportes/carris-metropolitana-percursos.json: os percursos do dia de referência, com as paragens pela ordem
+  e os minutos entre elas segundo o horário (para indicar que linhas apanhar entre dois pontos; ver gtfs.py).
 """
 
 from __future__ import annotations
@@ -33,12 +36,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .concelhos_pt import CONCELHOS, chave_solta
+from .gtfs import GtfsInvalido, ler_viagens, nome_proprio, servicos_por_dia
 from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
 PASTA = RAIZ / "data" / "transportes"
 SAIDA = PASTA / "carris-metropolitana.json"
 SAIDA_TRACADOS = PASTA / "carris-metropolitana-tracados.json"
+SAIDA_PERCURSOS = PASTA / "carris-metropolitana-percursos.json"
 GTFS = "https://api.carrismetropolitana.pt/gtfs"
 PAGINA = "https://www.carrismetropolitana.pt/"
 PAGINA_DADOS = "https://github.com/carrismetropolitana/gtfs"
@@ -63,11 +68,11 @@ def _ler(z: zipfile.ZipFile, nome: str):
         raise RespostaInvalida(f"o GTFS não tem {nome}") from e
 
 
-def nome_paragem(nome: str, tts: str) -> str:
-    """O nome publicado; quando vem todo em maiúsculas, o nome para leitura em voz alta (mesma paragem)."""
-    nome = " ".join(nome.split())
-    if nome.upper() == nome and any(c.isalpha() for c in nome) and tts.strip():
-        nome = " ".join(tts.split())
+def nome_paragem(nome: str, tts: str = "") -> str:
+    """O nome publicado; quando vem todo em maiúsculas, em maiúsculas e minúsculas («BELA VISTA (R AFONSO
+    ALBUQUERQUE 9)» → «Bela Vista (R Afonso Albuquerque 9)»). O nome para leitura em voz alta (tts_stop_name) não
+    serve: tem acentos que só ajudam a pronunciar («Estevál», «Terminál»)."""
+    nome = nome_proprio(" ".join(nome.split()))
     return re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", nome))
 
 
@@ -124,7 +129,7 @@ def dia_de_referencia(datas: set[str], hoje: date) -> str | None:
     return None
 
 
-def ler_gtfs(conteudo: bytes, hoje: date) -> tuple[dict, dict]:
+def ler_gtfs(conteudo: bytes, hoje: date) -> tuple[dict, dict, dict]:
     z = zipfile.ZipFile(io.BytesIO(conteudo))
     versao = next(iter(_ler(z, "feed_info.txt")), {}).get("feed_version", "")
 
@@ -167,28 +172,23 @@ def ler_gtfs(conteudo: bytes, hoje: date) -> tuple[dict, dict]:
         raise RespostaInvalida(f"só {len(linhas)} linhas")
 
     # Dia de referência e viagens desse dia
-    servicos_dia: dict[str, set[str]] = defaultdict(set)
-    for c in _ler(z, "calendar_dates.txt"):
-        if c.get("exception_type") == "1":
-            servicos_dia[c["date"]].add(c["service_id"])
+    servicos_dia = servicos_por_dia(z)
     dia = dia_de_referencia(set(servicos_dia), hoje)
     ativos = servicos_dia.get(dia, set()) if dia else set()
     viagens: dict[str, int] = defaultdict(int)
     forma_linha: dict[str, tuple[str, str]] = {}  # shape_id → (linha, sentido)
-    viagem_padrao: dict[str, str] = {}  # pattern_id → uma viagem (para as paragens)
-    padrao_linha: dict[str, str] = {}
+    linha_viagem: dict[str, str] = {}
+    ativas: set[str] = set()
     for t in _ler(z, "trips.txt"):
         numero = rota_linha.get(t["route_id"])
         if numero is None:
             raise RespostaInvalida(f"viagem de uma linha que não existe: {t['route_id']}")
+        linha_viagem[t["trip_id"]] = numero
         if t.get("service_id") in ativos:
             viagens[numero] += 1
+            ativas.add(t["trip_id"])
         if t.get("shape_id"):
             forma_linha.setdefault(t["shape_id"], (numero, t.get("direction_id") or "0"))
-        padrao = t.get("pattern_id") or t.get("shape_id") or t["trip_id"]
-        if padrao not in viagem_padrao:
-            viagem_padrao[padrao] = t["trip_id"]
-            padrao_linha[padrao] = numero
 
     # Traçados: o mais comprido de cada sentido
     formas: dict[str, list[tuple[float, int, int]]] = defaultdict(list)
@@ -217,17 +217,11 @@ def ler_gtfs(conteudo: bytes, hoje: date) -> tuple[dict, dict]:
         if sid in formas and (atual is None or extensao[sid] > extensao[atual]):
             escolhida[(numero, sentido)] = sid
 
-    # Paragens de cada linha: as de uma viagem de cada padrão
-    alvo = {v: p for p, v in viagem_padrao.items()}
-    paragens_linha: dict[str, set[int]] = defaultdict(set)
-    for st in _ler(z, "stop_times.txt"):
-        p = alvo.get(st["trip_id"])
-        if p is None:
-            continue
-        i = indice.get(st["stop_id"])
-        if i is None:
-            raise RespostaInvalida(f"horário com uma paragem que não existe: {st['stop_id']}")
-        paragens_linha[padrao_linha[p]].add(i)
+    # Paragens de cada linha (em qualquer viagem) e percursos do dia de referência, numa passagem pelos horários
+    try:
+        paragens_linha, percursos = ler_viagens(z, linha_viagem, ativas, indice.get)
+    except GtfsInvalido as e:
+        raise RespostaInvalida(str(e)) from e
 
     # Saídas
     municipios = sorted({p["municipio"] or p["municipio_nome"] for p in paragens})
@@ -269,7 +263,7 @@ def ler_gtfs(conteudo: bytes, hoje: date) -> tuple[dict, dict]:
     }
     if sum(1 for n in ordem if tracados["linhas"][n]["t"]) < 0.9 * len(ordem):
         raise RespostaInvalida("muitas linhas sem traçado")
-    return resumo, tracados
+    return resumo, tracados, {"versao": versao, "dia_referencia": resumo["dia_referencia"], "percursos": percursos}
 
 
 def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
@@ -283,7 +277,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
         return False
     cliente = cliente or Cliente(tempo_limite=180)
     r = cliente.obter(GTFS, tamanho_maximo=TAMANHO_MAXIMO)
-    resumo, tracados = ler_gtfs(r.conteudo, agora.astimezone(LISBOA).date())
+    resumo, tracados, percursos = ler_gtfs(r.conteudo, agora.astimezone(LISBOA).date())
     mudou = {k: antigo.get(k) for k in resumo} != resumo
     tempo = agora.strftime("%Y-%m-%dT%H:%M:%SZ")
     _gravar(SAIDA, {
@@ -298,5 +292,8 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     antigos = json.loads(SAIDA_TRACADOS.read_text(encoding="utf-8")) if SAIDA_TRACADOS.exists() else {}
     if antigos != tracados:
         _gravar(SAIDA_TRACADOS, tracados)
+    antigos = json.loads(SAIDA_PERCURSOS.read_text(encoding="utf-8")) if SAIDA_PERCURSOS.exists() else {}
+    if antigos != percursos:
+        _gravar(SAIDA_PERCURSOS, percursos)
     print(f"Carris Metropolitana: {len(resumo['linhas'])} linhas e {len(resumo['paragens']['ids'])} paragens (plano {resumo['versao']}){' (mudou)' if mudou else ''}.")
     return mudou

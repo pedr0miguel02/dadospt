@@ -41,7 +41,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/praias", nome: "Praias: as praias com Bandeira Azul, o mar de hoje e o sol" },
   ],
   saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si: consultas e cirurgias a tempo" }],
-  transportes: [{ href: "/transportes", nome: "Carris Metropolitana: o mapa de todas as linhas e paragens" }],
+  transportes: [{ href: "/transportes", nome: "Transportes públicos: o mapa das redes de Lisboa e do Porto e o caminho entre dois pontos" }],
 };
 
 export default async function PaginaTema({ params }: Params) {

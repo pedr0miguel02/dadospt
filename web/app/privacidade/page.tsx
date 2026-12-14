@@ -105,9 +105,10 @@ export default function Privacidade() {
           <h2>6. Localização</h2>
           <p>
             Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra o que fica
-            mais perto pede a localização ao navegador, que só a dá depois de o utilizador autorizar. A localização é usada
-            apenas no próprio navegador, para calcular as distâncias: não é enviada ao servidor nem a terceiros, e não é
-            guardada.
+            mais perto pede a localização ao navegador, que só a dá depois de o utilizador autorizar; na página dos transportes
+            públicos, o mesmo acontece com o botão que usa a localização como ponto de partida. A localização é usada apenas no
+            próprio navegador, para calcular as distâncias e o caminho: não é enviada ao servidor nem a terceiros, e não é
+            guardada. Os pontos de partida e de chegada escritos ou escolhidos no mapa também ficam só no navegador.
           </p>
         </section>
 

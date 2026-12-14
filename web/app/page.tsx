@@ -34,7 +34,6 @@ const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; da
   { href: "/albufeiras", icone: "albufeira", titulo: "Albufeiras", texto: "A água guardada nas barragens, bacia a bacia, semana a semana." },
   { href: "/alojamento-local", icone: "alojamento", titulo: "Alojamento local", texto: "As casas registadas para turistas, concelho a concelho e freguesia a freguesia." },
   { href: "/calendario", icone: "calendario", titulo: "Calendário", texto: "Feriados, mudança da hora e a data do próximo valor de cada indicador." },
-  { href: "/transportes", icone: "transportes", titulo: "Carris Metropolitana", texto: "Todas as linhas e paragens de autocarro da Área Metropolitana de Lisboa num mapa." },
   { href: "/concelhos", icone: "camara", titulo: "Concelhos", texto: "Os números de cada concelho, com o mapa e a posição no país.", dado: "308 concelhos" },
   { href: "/eleicoes/democracia", icone: "cravo", titulo: "Desde o 25 de Abril", texto: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
   { href: "/concelhos/encontrar", icone: "encontrar", titulo: "Encontrar concelhos", texto: "Os concelhos que estão entre os melhores em tudo o que escolher." },
@@ -52,6 +51,7 @@ const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; da
   { href: "/qualidade-do-ar", icone: "ar", titulo: "Qualidade do ar", texto: "O ar de cada estação de medição, hora a hora, nas últimas 24 horas." },
   { href: "/europa/regioes", icone: "europa", titulo: "Regiões na Europa", texto: "As regiões portuguesas entre as regiões da União Europeia.", dado: "9 regiões" },
   { href: "/simuladores", icone: "simuladores", titulo: "Simuladores", texto: "Salário líquido, IRS, crédito à habitação, IMT, custo do carro e outros.", dado: `${MENU_SIMULADORES.length} simuladores` },
+  { href: "/transportes", icone: "transportes", titulo: "Transportes públicos", texto: "Os autocarros e o metro de Lisboa e do Porto num mapa, e que linha apanhar de um sítio a outro." },
 ];
 
 /** Os seis indicadores principais, por ordem. */
