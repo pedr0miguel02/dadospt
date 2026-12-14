@@ -40,12 +40,12 @@
     "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012892&lang=PT&Dim2=PT"
   },
   "datas": {
-    "ultimo_periodo": "2024",
-    "publicado_pela_fonte": "2026-04-02",
-    "recolhido_em": "2026-12-01T09:21:56Z",
-    "ultima_verificacao": "2026-12-13T19:17:33Z",
-    "ultima_tentativa": "2026-12-13T19:17:33Z",
-    "proxima_publicacao_esperada": "2027-04-10"
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-14",
+    "recolhido_em": "2026-12-14T11:17:36Z",
+    "ultima_verificacao": "2026-12-14T11:17:36Z",
+    "ultima_tentativa": "2026-12-14T11:17:36Z",
+    "proxima_publicacao_esperada": "2028-04-09"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -64,11 +64,24 @@
     },
     {
       "periodo": "2024",
-      "valor": 81.4,
+      "valor": 81.8,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 81.5,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-14T11:17:36Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2024",
+      "valor_anterior": 81.4,
+      "valor_novo": 81.8,
+      "detetada_em": "2026-12-14T11:17:36Z"
+    }
+  ],
   "assinatura_fonte": "b470353ed788558a"
 }
