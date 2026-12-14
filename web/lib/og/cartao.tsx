@@ -54,7 +54,7 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: FUNDO, padding: "56px 64px 48px", position: "relative", fontFamily: "Texto" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             {/* O símbolo do site, tal como no rodapé (fundo escuro) */}
             <svg width="64" height="64" viewBox="0 0 40 40">
@@ -64,13 +64,6 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
             </svg>
             <span style={{ fontFamily: "Forte", fontSize: 28, color: ACENTO }}>{c.rotulo}</span>
           </div>
-          {/* A conta do Lusómetro no X, no canto superior direito (logótipo do Simple Icons, CC0; marca da X Corp.) */}
-          <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 26, color: TINTA }}>
-            <svg width="24" height="24" viewBox="0 0 24 24">
-              <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill={TINTA} />
-            </svg>
-            <span style={{ fontFamily: "Forte" }}>@lusometropt</span>
-          </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 34, maxWidth: 1040 }}>
           <span style={{ fontFamily: "Titulo", fontSize: grande ? 92 : 70, lineHeight: 1.04, color: TINTA }}>{titulo}</span>
@@ -84,12 +77,21 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
           ) : null}
         </div>
         {pontos.length > 2 && (
-          <svg width="1072" height="76" viewBox="0 0 1072 76" style={{ position: "absolute", left: 64, bottom: 96 }}>
+          <svg width="1072" height="76" viewBox="0 0 1072 76" style={{ position: "absolute", left: 64, bottom: 128 }}>
             <path d={linha(pontos, 1072, 76)} fill="none" stroke={ACENTO} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" opacity="0.55" />
           </svg>
         )}
-        <div style={{ position: "absolute", left: 64, right: 64, bottom: 44, display: "flex", justifyContent: "space-between", fontSize: 26, color: TINTA_2 }}>
-          <span style={{ maxWidth: 800, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>{c.fonte ? `Fonte: ${c.fonte}` : "Dados oficiais sobre Portugal"}</span>
+        <div style={{ position: "absolute", left: 64, right: 64, bottom: 40, display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26, color: TINTA_2 }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ maxWidth: 800, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>{c.fonte ? `Fonte: ${c.fonte}` : "Dados oficiais sobre Portugal"}</span>
+            {/* A conta do Lusómetro no X, por baixo da fonte (logótipo do Simple Icons, CC0; marca da X Corp.) */}
+            <span style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 24, color: TINTA }}>
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill={TINTA} />
+              </svg>
+              <span style={{ fontFamily: "Forte" }}>@lusometropt</span>
+            </span>
+          </div>
           <span style={{ fontFamily: "Forte", color: TINTA }}>lusometro.pt</span>
         </div>
       </div>

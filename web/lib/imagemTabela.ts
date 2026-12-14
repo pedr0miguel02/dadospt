@@ -4,7 +4,7 @@
  * título, o ano, a unidade, a ordem, a fonte e a assinatura do Lusómetro, e é sempre clara,
  * como as imagens dos gráficos.
  */
-import { ALTURA_ASSINATURA, c, carregarLetra, desenharAssinatura, desenharContaX, ESCALA, larguraAssinatura, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
+import { ALTURA_ASSINATURA, c, carregarLetra, desenharAssinatura, desenharContaX, ESCALA, ESPACO_CONTA_X, larguraAssinatura, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
 
 export interface LinhaTabelaImagem {
   posicao: number;
@@ -34,7 +34,14 @@ export async function desenharTabela(o: OpcoesTabelaImagem): Promise<Blob> {
   const cabeca = 150;
   const painelTopo = cabeca + 10;
   const painelAltura = 52 + o.linhas.length * ALTURA_LINHA + 14;
-  const A = painelTopo + painelAltura + 20 + ALTURA_ASSINATURA + 8;
+  // A fonte (até duas linhas) e, por baixo, afastada, a conta do X
+  const medir = document.createElement("canvas").getContext("2d");
+  if (!medir) throw new Error("Este navegador não consegue desenhar a imagem.");
+  const wAssinatura = larguraAssinatura(medir, o.endereco) + 10;
+  letra(medir, 500, 15);
+  const linhasFonte = partir(medir, o.fonte, L - 2 * MARGEM - wAssinatura, 2);
+  const ultimaLinha = 26 + (linhasFonte.length - 1) * 19;
+  const A = painelTopo + painelAltura + 20 + Math.max(ALTURA_ASSINATURA + 8, ultimaLinha + ESPACO_CONTA_X + 26);
   const tela = document.createElement("canvas");
   tela.width = L * ESCALA;
   tela.height = A * ESCALA;
@@ -44,7 +51,6 @@ export async function desenharTabela(o: OpcoesTabelaImagem): Promise<Blob> {
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = c("--pedra");
   ctx.fillRect(0, 0, L, A);
-  desenharContaX(ctx);
 
   // Título e subtítulo
   let tam = 38;
@@ -120,10 +126,10 @@ export async function desenharTabela(o: OpcoesTabelaImagem): Promise<Blob> {
 
   // Rodapé: fonte e assinatura
   const rodape = painelTopo + painelAltura + 20;
-  const wAssinatura = larguraAssinatura(ctx, o.endereco) + 10;
   letra(ctx, 500, 15);
   ctx.fillStyle = c("--tinta-2");
-  partir(ctx, o.fonte, L - 2 * MARGEM - wAssinatura, 2).forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 26 + i * 19));
+  linhasFonte.forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 26 + i * 19));
+  desenharContaX(ctx, MARGEM, rodape + ultimaLinha + ESPACO_CONTA_X);
   desenharAssinatura(ctx, L - MARGEM, rodape, o.endereco);
 
   return new Promise((resolve, reject) => tela.toBlob((b) => (b ? resolve(b) : reject(new Error("Não foi possível criar a imagem."))), "image/png"));

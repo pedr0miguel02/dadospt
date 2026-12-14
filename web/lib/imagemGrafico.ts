@@ -159,31 +159,31 @@ export const CONTA_X = "@lusometropt";
 /** Altura que a assinatura ocupa por baixo do topo do rodapé (nome, endereço e a conta do X). */
 export const ALTURA_ASSINATURA = 56;
 
+/** Espaço entre a última linha da fonte (ou das notas) e a conta do X, por baixo. */
+export const ESPACO_CONTA_X = 40;
+
 /**
- * A conta do X no canto superior direito de todas as imagens: o logótipo e @lusometropt, a tinta,
- * sem caixa. Fica por cima da linha do título (o título começa mais abaixo), sem lhe roubar largura.
+ * A conta do X no canto inferior esquerdo de todas as imagens, por baixo da fonte e afastada dela:
+ * o logótipo e @lusometropt, a tinta, sem caixa. `x` é a margem esquerda; `base`, a linha de base.
  */
-export function desenharContaX(ctx: CanvasRenderingContext2D) {
+export function desenharContaX(ctx: CanvasRenderingContext2D, x: number, base: number) {
   const TAM = 15;
-  const BASE = 40;
-  letra(ctx, 650, 15);
-  const wTexto = ctx.measureText(CONTA_X).width;
-  const x = L - MARGEM - wTexto - 7 - TAM;
   ctx.save();
-  ctx.translate(x, BASE - TAM + 2);
+  ctx.translate(x, base - TAM + 2);
   ctx.scale(TAM / 24, TAM / 24);
   ctx.fillStyle = c("--tinta");
   ctx.fill(new Path2D(LOGO_X));
   ctx.restore();
+  letra(ctx, 650, 15);
   ctx.fillStyle = c("--tinta");
   ctx.textAlign = "left";
-  ctx.fillText(CONTA_X, x + TAM + 7, BASE);
+  ctx.fillText(CONTA_X, x + TAM + 7, base);
 }
 
 /**
  * Assinatura das imagens, à direita do rodapé: o símbolo e o nome como no cabeçalho do site
  * (LUSÓMETRO, maiúsculas, peso 820, largura 122 %, cor da tinta, 1,02 rem) e o endereço do site
- * por baixo. A conta do X fica no canto superior direito (desenharContaX). `direita` é a margem
+ * por baixo. A conta do X fica no canto inferior esquerdo (desenharContaX). `direita` é a margem
  * direita; `topo`, o topo do rodapé.
  */
 /** Na assinatura fica só o endereço do site, nunca o da página: o rodapé fica limpo em todas as imagens. */
@@ -256,7 +256,6 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
   // Fundo
   ctx.fillStyle = c("--pedra");
   ctx.fillRect(0, 0, L, A);
-  desenharContaX(ctx);
 
   // --- Título, lugar e período --------------------------------------------------------
   let yy = 44;
@@ -315,7 +314,9 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
   const assinaturaL = larguraAssinatura(ctx, o.endereco);
   letra(ctx, 400, 13);
   const linhasNotas = o.notas.length ? partir(ctx, o.notas.join(" "), L - 2 * MARGEM - assinaturaL, 2) : [];
-  const rodapeTopo = A - ALTURA_ASSINATURA - 6 - Math.max(0, linhasNotas.length - 2) * 17;
+  // A fonte, as notas e, por baixo, afastada, a conta do X; o rodapé cresce com as notas
+  const ultimaLinha = linhasNotas.length ? 47 + (linhasNotas.length - 1) * 17 : 26;
+  const rodapeTopo = A - Math.max(ALTURA_ASSINATURA + 6, ultimaLinha + ESPACO_CONTA_X + 26);
   letra(ctx, 500, 15);
   ctx.fillStyle = c("--tinta-2");
   const linhasFonte = partir(ctx, o.fonte, L - 2 * MARGEM - assinaturaL, 1);
@@ -325,6 +326,7 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
     ctx.fillStyle = c("--tinta-3");
     linhasNotas.forEach((t, i) => ctx.fillText(t, MARGEM, rodapeTopo + 47 + i * 17));
   }
+  desenharContaX(ctx, MARGEM, rodapeTopo + ultimaLinha + ESPACO_CONTA_X);
   desenharAssinatura(ctx, L - MARGEM, rodapeTopo, o.endereco);
 
   // --- Painel do gráfico ------------------------------------------------------------------

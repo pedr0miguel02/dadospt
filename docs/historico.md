@@ -28,8 +28,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - Simuladores: a imagem lê no momento o formulário e o resultado que estão no ecrã
   (`web/lib/cartaoSimulador.ts`), com a mesma marcação nos 16 (`.sim-campos`, `.sim-resultado`).
 - Em todas as imagens (as novas, as dos indicadores, mapas, rankings e tabelas, e as de pré-visualização
-  das ligações): a conta @lusometropt com o logótipo do X no canto superior direito, sem caixa; no rodapé,
-  o símbolo, LUSÓMETRO e só "lusometro.pt" (sem o endereço da página). A largura da fonte no rodapé
+  das ligações): a conta @lusometropt com o logótipo do X no canto inferior esquerdo, por baixo da fonte
+  e afastada dela (`ESPACO_CONTA_X`), sem caixa; à direita do rodapé, o símbolo, LUSÓMETRO e só
+  "lusometro.pt" (sem o endereço da página). A largura da fonte no rodapé
   mede-se pela assinatura, para nunca se tocarem.
 - Regras dos dados nas imagens: só valores oficiais; as contagens e somas (câmaras ganhas, diplomas
   promulgados, contratos) fazem-se só sobre os dados oficiais; as fontes de cada imagem são as dos valores

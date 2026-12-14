@@ -7,7 +7,7 @@
  */
 import { ficheiroBandeira, larguraBandeira } from "./bandeiras";
 import { numero, partesDoValor } from "./formato";
-import { ALTURA_ASSINATURA, c, carregarLetra, desenharAssinatura, desenharContaX, ESCALA, larguraAssinatura, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
+import { ALTURA_ASSINATURA, c, carregarLetra, desenharAssinatura, desenharContaX, ESCALA, ESPACO_CONTA_X, larguraAssinatura, letra, MARGEM, partir, retanguloRedondo } from "./imagemGrafico";
 
 const L = 1200;
 
@@ -47,7 +47,9 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
   const fonte = partir(medir, m.fonte, L - 2 * MARGEM - wAssinatura, 2);
 
   const topoPainel = 44 + titulo.length * (tamTitulo + 4) + 18 + sub.length * 26 + (dest.length ? 8 + dest.length * 24 : 0) + 18;
-  const A = topoPainel + alturaPainel + 18 + Math.max(ALTURA_ASSINATURA + 8, 38 + fonte.length * 19 + notas.length * 17);
+  // A última linha do rodapé (fonte ou notas) e, por baixo, afastada, a conta do X
+  const ultimaLinha = notas.length ? 28 + fonte.length * 19 + (notas.length - 1) * 17 : 26 + (fonte.length - 1) * 19;
+  const A = topoPainel + alturaPainel + 18 + Math.max(ALTURA_ASSINATURA + 8, ultimaLinha + ESPACO_CONTA_X + 26);
   const tela = document.createElement("canvas");
   tela.width = L * ESCALA;
   tela.height = A * ESCALA;
@@ -57,7 +59,6 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = c("--pedra");
   ctx.fillRect(0, 0, L, A);
-  desenharContaX(ctx);
 
   let y = 44;
   if (imgBandeira && m.bandeira) {
@@ -99,6 +100,7 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
     ctx.fillStyle = c("--tinta-3");
     notas.forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 28 + fonte.length * 19 + i * 17));
   }
+  desenharContaX(ctx, MARGEM, rodape + ultimaLinha + ESPACO_CONTA_X);
   desenharAssinatura(ctx, L - MARGEM, rodape, m.endereco);
 
   return new Promise((resolve, reject) => tela.toBlob((b) => (b ? resolve(b) : reject(new Error("Não foi possível criar a imagem."))), "image/png"));
