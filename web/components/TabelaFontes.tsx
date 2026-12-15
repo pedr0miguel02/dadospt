@@ -38,7 +38,7 @@ const COLUNAS: { id: Coluna; rotulo: string; num?: boolean }[] = [
   { id: "fonte", rotulo: "Fonte" },
   { id: "periodicidade", rotulo: "Periodicidade" },
   { id: "periodo", rotulo: "Último período", num: true },
-  { id: "publicado", rotulo: "Publicado", num: true },
+  { id: "publicado", rotulo: "Atualizado na fonte", num: true },
   { id: "verificado", rotulo: "Verificado", num: true },
   { id: "estado", rotulo: "Estado" },
 ];

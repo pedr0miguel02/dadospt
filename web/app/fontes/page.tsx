@@ -260,6 +260,13 @@ export default function Fontes() {
                 A data do valor seguinte é indicativa: resulta do intervalo habitual entre o fim do período de referência e a
                 publicação, e não substitui o calendário oficial de cada entidade. Nenhum valor em falta é estimado.
               </p>
+              <p>
+                Junto ao último valor aparece a data em que a fonte o publicou. No Eurostat, essa data é a da última
+                atualização da tabela, que muda também quando chegam valores de outros países ou revisões dos agregados da
+                União Europeia. Quando a tabela é atualizada sem nada de novo para Portugal, aparece o dia em que os valores de
+                Portugal mudaram no site. As atualizações recentes da página inicial, a página Hoje e a ordem por atualização
+                mais recente seguem a mesma regra.
+              </p>
             </section>
 
             <section id="europa">

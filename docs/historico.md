@@ -13,6 +13,20 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Data junto ao último valor: só o que é novo para Portugal (15 dez., noite)
+
+- A página da produção automóvel dizia «Fonte: Eurostat, publicado a 15 dez. 2026» ao lado do valor de outubro, que
+  chegou a 7 dez. A 15 dez. o Eurostat só reviu valores da UE e da área do euro de 2001 a 2011 (confirmado nos
+  ficheiros por país e na API): nada de novo para Portugal nem para os outros países. A data que o Eurostat indica é
+  a da última atualização da tabela, não a do valor de Portugal; por isso a página dizia uma coisa e as Atualizações
+  recentes (regra decidida de manhã: o dia em que os valores de Portugal mudaram) diziam outra.
+- `dataDosValores` em `web/lib/dados.ts`: quando a tabela da fonte é posterior à última mudança dos valores de
+  Portugal, a caixa do valor diz «valores de Portugal atualizados a …» e a ficha técnica mostra as duas datas («Tabela
+  atualizada pela fonte: …, sem valores novos de Portugal»); nos outros casos fica «publicado a». A lista de
+  indicadores (ordem por atualização mais recente) e o cartão «Os últimos números publicados» usam o dia em que os
+  valores de Portugal mudaram. Nas vistas do Eurostat sem página própria: «tabela atualizada pelo Eurostat a …».
+  Em Fontes e metodologia, a coluna passa a «Atualizado na fonte» e a regra fica explicada em Leitura dos valores.
+
 ## Metodologia, privacidade, termos e acessibilidade revistos (15 dez., noite)
 
 - Fontes e metodologia, tudo confrontado com o código: critérios de inclusão completos (periodicidades e projeções

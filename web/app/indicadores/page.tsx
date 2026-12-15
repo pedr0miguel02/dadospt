@@ -57,7 +57,7 @@ export default function Indicadores() {
     estado: estadoDe(r),
     europa: eur.has(r.slug),
     termos: `${r.pergunta} ${NOME_TEMA[r.tema]} ${r.fonte}`,
-    publicado: r.publicado ?? "",
+    publicado: r.atualizado ?? "",
   }));
   const cartoes = Object.fromEntries(todos.map((r) => [r.slug, <Cartao key={r.slug} r={r} />]));
   // Os indicadores sem página própria (ver components/Explorar.tsx), contados aqui para o título.

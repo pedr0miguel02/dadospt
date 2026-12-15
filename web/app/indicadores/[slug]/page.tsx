@@ -26,7 +26,7 @@ import { QuemInscrito } from "@/components/emprego/QuemInscrito";
 import { SemanasObitos } from "@/components/populacao/SemanasObitos";
 import { dadosDesempregoRegistado } from "@/lib/desempregoRegistado";
 import { ListaResumos } from "@/components/Resumos";
-import { curvaRendimentos, dispersaoRiquezaDesigualdade, europeusDe, lerDistritos, lerMapa, modeloPagina, naFonte, paginas, piramide, resumo, vizinhos } from "@/lib/dados";
+import { curvaRendimentos, dataDosValores, dispersaoRiquezaDesigualdade, europeusDe, lerDistritos, lerMapa, modeloPagina, naFonte, paginas, piramide, resumo, vizinhos } from "@/lib/dados";
 import { EVENTOS } from "@/lib/eventos";
 import { textoComNumeros, unidadeCurta, valorComUnidade } from "@/lib/formato";
 import { licencaDe } from "@/lib/licencas";
@@ -92,6 +92,7 @@ export default async function PaginaIndicador({ params }: Params) {
   const m = modeloPagina(slug);
   if (!m) notFound();
   const { ficheiro: f, principal: p } = m;
+  const dataValores = dataDosValores(f.datas);
   const ult = [...p.pontos].reverse().find((x) => x[1] !== null)!;
   const primeiro = p.pontos.find((x) => x[1] !== null)!;
   const relacionados = paginas().filter((x) => x.ficheiro.tema === f.tema && x.slug !== slug).slice(0, 8).map((x) => resumo(x));
@@ -197,6 +198,7 @@ export default async function PaginaIndicador({ params }: Params) {
                 serie={p}
                 fonte={{ entidade: f.fonte.entidade, url: f.fonte.url ?? null, urlValor: f.fonte.url_valor ?? null }}
                 publicado={f.datas.publicado_pela_fonte ?? null}
+                notaData={dataValores.texto}
               />
               <EstadoDados estado={f.estado} verificado={f.datas.ultima_verificacao ?? null} proxima={f.datas.proxima_publicacao_esperada ?? null} serie={p} />
             </div>
@@ -390,7 +392,14 @@ export default async function PaginaIndicador({ params }: Params) {
             <div><dt>Periodicidade</dt><dd>{NOMES_FREQ[p.freq]}{p.ajustada ? ", ajustada de sazonalidade" : ""}</dd></div>
             <div><dt>Série disponível</dt><dd>{periodoLongo(primeiro[0], p.freq)} a {periodoLongo(ult[0], p.freq)}</dd></div>
             <div><dt>Último valor</dt><dd>{periodoLongo(ult[0], p.freq)}{ult[2] ? " (provisório)" : ""}</dd></div>
-            <div><dt>Publicado pela fonte</dt><dd>{f.datas.publicado_pela_fonte ? dataCurta(f.datas.publicado_pela_fonte) : "a fonte não indica"}</dd></div>
+            {dataValores.fonteDepois ? (
+              <>
+                <div><dt>Valores de Portugal atualizados</dt><dd>{dataCurta(f.datas.recolhido_em!)}</dd></div>
+                <div><dt>Tabela atualizada pela fonte</dt><dd>{dataCurta(f.datas.publicado_pela_fonte!)}, sem valores novos de Portugal</dd></div>
+              </>
+            ) : (
+              <div><dt>Publicado pela fonte</dt><dd>{f.datas.publicado_pela_fonte ? dataCurta(f.datas.publicado_pela_fonte) : "a fonte não indica"}</dd></div>
+            )}
             <div><dt>Próxima publicação (indicativa)</dt><dd>{f.datas.proxima_publicacao_esperada ? `a partir de ${dataCurta(f.datas.proxima_publicacao_esperada)}` : "a fonte não indica"}</dd></div>
           </dl>
           <p className="ficha-nota">Critérios de recolha, validação e cálculo: <Link href="/fontes">Fontes e metodologia</Link>.</p>

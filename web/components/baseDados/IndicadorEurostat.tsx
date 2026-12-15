@@ -235,6 +235,7 @@ export function IndicadorEurostat() {
                 serie={pt}
                 fonte={{ entidade: "Eurostat", url: urlNoEurostat(fonte), urlValor: urlNoEurostat(fonte) }}
                 publicado={tabela?.atualizado || null}
+                notaData={tabela?.atualizado ? `tabela atualizada pelo Eurostat a ${dataCurta(tabela.atualizado)}` : null}
               />
               {tabela?.aoVivo && <EstadoDados estado="ok" verificado={new Date().toISOString()} proxima={null} />}
               </>

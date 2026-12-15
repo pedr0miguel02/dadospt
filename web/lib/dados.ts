@@ -11,7 +11,7 @@ import path from "node:path";
 import { casasPadrao, unidadeCurta } from "./formato";
 import { MEDIDA_EUROPA } from "./medidasEuropa";
 import { compararNomes } from "./ordem";
-import { anterior, POR_ANO } from "./periodos";
+import { anterior, dataCurta, POR_ANO } from "./periodos";
 import { TEMAS } from "./temas";
 import type {
   Agregacao, Comparacao, Frequencia, GrupoCliente, OutraFrequencia, Polaridade, Ponto, Referencia, SerieCliente, TipoValor,
@@ -444,6 +444,32 @@ export interface Resumo {
   fonte: string;
   proxima: string | null;
   publicado: string | null;
+  /** O dia em que os valores de Portugal mudaram no site (a regra das Atualizações recentes e da página Hoje). */
+  atualizado: string | null;
+}
+
+/** O dia (AAAA-MM-DD) de um instante, na hora de Lisboa. */
+function diaEmLisboa(s: string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date(s));
+}
+
+/**
+ * A data a mostrar junto ao último valor de Portugal. A data que a fonte indica é a da última
+ * atualização da tabela: no Eurostat muda também quando chegam valores de outros países ou revisões
+ * dos agregados da UE, sem nada de novo para Portugal. Quando essa data é posterior ao dia em que os
+ * valores de Portugal mudaram no site, mostra-se este dia, dito como tal; senão, a data da fonte.
+ */
+export function dataDosValores(datas: { publicado_pela_fonte: string | null; recolhido_em?: string | null }): {
+  texto: string | null;
+  /** A fonte atualizou a tabela depois da última mudança dos valores de Portugal. */
+  fonteDepois: boolean;
+} {
+  const pub = datas.publicado_pela_fonte;
+  const mud = datas.recolhido_em ?? null;
+  const fonteDepois = !!pub && !!mud && diaEmLisboa(pub) > diaEmLisboa(mud);
+  if (pub && !fonteDepois) return { texto: `publicado a ${dataCurta(pub)}`, fonteDepois };
+  if (mud) return { texto: `valores de Portugal atualizados a ${dataCurta(diaEmLisboa(mud))}`, fonteDepois };
+  return { texto: null, fonteDepois };
 }
 
 export function resumo(p: Pagina, anos = 10): Resumo {
@@ -466,6 +492,7 @@ export function resumo(p: Pagina, anos = 10): Resumo {
     fonte: f.fonte.entidade,
     proxima: f.datas.proxima_publicacao_esperada,
     publicado: f.datas.publicado_pela_fonte,
+    atualizado: f.datas.recolhido_em ?? f.datas.publicado_pela_fonte,
   };
 }
 

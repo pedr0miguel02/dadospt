@@ -99,9 +99,11 @@ interface Props {
   serie: SerieCliente;
   fonte: { entidade: string; url: string | null; urlValor?: string | null };
   publicado: string | null;
+  /** O texto da data junto à fonte (por exemplo, «valores de Portugal atualizados a 7 dez. 2026»); sem ele, «publicado a». */
+  notaData?: string | null;
 }
 
-export function Destaque({ slug, serie: serieGuardada, fonte, publicado }: Props) {
+export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaData }: Props) {
   // O valor mais recente da fonte, pedido ao abrir a página (ver lib/vivo.ts)
   const { serie } = usarSerieViva(serieGuardada);
   const estado = useContext(Contexto)?.estado ?? null;
@@ -136,6 +138,7 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado }: Props
   if (chave !== `${serie.id}|${serie.freq}`) mudou.current = true;
 
   const fm = fonteMostrada ?? fonte;
+  const sufixoData = notaData !== undefined ? notaData : publicado ? `publicado a ${dataCurta(publicado)}` : null;
   const url = paginaDaFonte(fm);
 
   // A imagem da caixa, feita no momento com o que está à vista (a mesma frequência e as mesmas contas)
@@ -145,7 +148,7 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado }: Props
     return {
       titulo: s.nome,
       subtitulo: `Portugal: o último valor publicado e a comparação com o período anterior${comparacoes.length > 1 ? " e com o mesmo período do ano anterior" : ""}.`,
-      fonte: `Fonte: ${fm.entidade}${!fonteMostrada && publicado ? `, publicado a ${dataCurta(publicado)}` : ""}`,
+      fonte: `Fonte: ${fm.entidade}${!fonteMostrada && sufixoData ? `, ${sufixoData}` : ""}`,
       endereco: `lusometro.pt${window.location.pathname}`,
       ficheiro: `${slug}-${ult[0]}`,
       visual: {
@@ -204,7 +207,7 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado }: Props
         <LinhaDestaque pontos={pontos} freq={freq} />
         <p className="indicador-meta">
           Fonte: {url ? <a href={url} rel="noopener">{fm.entidade}</a> : fm.entidade}
-          {!fonteMostrada && publicado ? `, publicado a ${dataCurta(publicado)}` : ""}.
+          {!fonteMostrada && sufixoData ? `, ${sufixoData}` : ""}.
         </p>
       </div>
     </div>

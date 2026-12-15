@@ -462,11 +462,11 @@ export function cartaoTema(tema: { id: string; nome: string }, itensTema: Resumo
 
 /** A lista de indicadores: os últimos que as fontes publicaram. */
 export function cartaoIndicadores(todos: Resumo[]): CartaoPartilha | null {
-  const recentes = todos.filter((r) => r.publicado && typeof r.ultimo[1] === "number").sort((a, b) => (b.publicado ?? "").localeCompare(a.publicado ?? "") || a.nome.localeCompare(b.nome, "pt")).slice(0, 10);
+  const recentes = todos.filter((r) => r.atualizado && typeof r.ultimo[1] === "number").sort((a, b) => (b.atualizado ?? "").localeCompare(a.atualizado ?? "") || a.nome.localeCompare(b.nome, "pt")).slice(0, 10);
   if (recentes.length < 4) return null;
   return {
     titulo: "Os últimos números publicados no Lusómetro",
-    subtitulo: `Os ${recentes.length} indicadores que as fontes oficiais atualizaram mais recentemente, com o valor novo e a data em que saiu.`,
+    subtitulo: `Os ${recentes.length} indicadores cujos valores de Portugal mudaram mais recentemente, com o último valor e a data dessa mudança.`,
     fonte: `Fontes: ${lista([...new Set(recentes.flatMap((r) => r.fonte.split(/\s*\/\s*/)))])}`,
     endereco: "lusometro.pt/indicadores",
     ficheiro: "indicadores-ultimos-publicados",
@@ -475,7 +475,7 @@ export function cartaoIndicadores(todos: Resumo[]): CartaoPartilha | null {
       colunas: 2,
       itens: recentes.map((r) => ({
         titulo: r.nome,
-        etiqueta: dataCurta(r.publicado!),
+        etiqueta: dataCurta(r.atualizado!),
         texto: `${valorComUnidade(r.ultimo[1] as number, r.unidade, r.casas)}, ${periodoLongo(r.ultimo[0], r.freq)}`,
       })),
     },
