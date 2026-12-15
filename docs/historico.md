@@ -13,6 +13,32 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Portugal no mundo mais leve; Partilhar junto ao resultado dos simuladores; mapa dos concelhos; página inicial (15 dez.)
+
+- A página Portugal no mundo estava lenta no computador. Três causas, medidas num Chrome sem cabeça:
+  1. o retrato tinha cerca de 2 300 pontos, cada um com a sua animação de entrada (420 animações ao
+     mesmo tempo ao rolar). Agora cada faixa entra de uma vez, com um varrimento da esquerda para a direita
+     (`clip-path` na faixa; `web/app/mundo/mundo.css`, `.mn-r-faixa > svg`);
+  2. os números animados (valor e lugar de Portugal) faziam redesenhar a página inteira, incluindo o
+     globo, cerca de 50 vezes por cada mudança de indicador. Agora só o número se redesenha
+     (`Contador` em `web/components/mundo/PortugalNoMundo.tsx`), e o globo e o retrato estão em `memo`;
+  3. o ficheiro `/dados/mundo.json` (830 KB, 321 KB comprimido) carregava-se logo ao abrir. Agora só se
+     pede quando o gráfico "Ao longo dos anos" se aproxima do ecrã.
+- Resultado: tarefas longas ao abrir de 1 674 ms para cerca de 360 ms; ao rolar a página, de 3 254 ms e
+  36 imagens lentas para cerca de 250 ms e 7; arrastar o globo a 60 imagens por segundo.
+- Verificado também: o site é estático (HTML feito na compilação e servido pela CDN da Vercel, com
+  compressão Brotli em HTML e JSON); não há base de dados; os valores em tempo real das fontes (INE,
+  Eurostat, BPstat) só se pedem depois de a página estar à vista e não a bloqueiam.
+- Os 16 simuladores têm agora o botão Partilhar também no canto do resultado
+  (`web/components/simuladores/PartilharResultado.tsx`; a página diz o título com `<ComPartilha>`), além
+  do botão do topo. A imagem é a mesma: o resultado e os dados escolhidos.
+- Páginas dos concelhos: o mapa do distrito ficou maior (coluna de 440 px em vez de 360 px), afastado do botão
+  Partilhar, com o recorte a seguir a forma do distrito (até 2,4 de largo por 1 de alto, sem faixas vazias) e o
+  mapa do país por baixo, ao lado da legenda, para não tapar nenhum concelho (`web/components/concelho/MapaDistrito.tsx`).
+- Página inicial: "Atualizações recentes" (6 entradas) ao lado de "Acompanhar os dados" (calendário de
+  publicações, comparar, esta semana em números, estado de atualização, fontes), com os títulos e as linhas
+  alinhados; o RSS passou para a nota por baixo das atualizações.
+
 ## Botão Partilhar em todas as páginas, com imagem para as redes sociais (14 dez., fim da tarde)
 
 - Cada página tem agora o botão Partilhar ao lado do caminho (na inicial, ao lado de "Indicadores

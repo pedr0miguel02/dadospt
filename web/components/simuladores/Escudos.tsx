@@ -13,6 +13,7 @@ import { escudo, escudosParaEuros, eurosParaEscudos, ESCUDOS_POR_EURO } from "@/
 import { useAnimado } from "@/lib/useAnimado";
 
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 type Sentido = "escudos" | "euros";
 
@@ -114,6 +115,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {conta === null || valor === null ? (
             <p className="sim-frase">Escreva um montante para ver a conversão.</p>
           ) : (

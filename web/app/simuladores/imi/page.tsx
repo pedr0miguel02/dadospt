@@ -13,6 +13,7 @@ import { concelhos as todosConcelhos, DISTRITOS } from "@/lib/territorio";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "IMI: simulador e taxas por concelho",
   description: "Simulador do IMI a partir do valor patrimonial tributário da caderneta predial, com as taxas de cada município desde 2003 num mapa. Dados da Autoridade Tributária.",
@@ -58,7 +59,7 @@ export default async function Imi() {
           </p>
         </header>
 
-        <SimuladorImi anos={anos} taxas={taxas} concelhos={concelhos} incompleto={incompleto} fonte="Autoridade Tributária e Aduaneira" url={dados.url} />
+        <ComPartilha simulador={cartao}><SimuladorImi anos={anos} taxas={taxas} concelhos={concelhos} incompleto={incompleto} fonte="Autoridade Tributária e Aduaneira" url={dados.url} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

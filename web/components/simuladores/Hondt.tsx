@@ -22,6 +22,7 @@ import { hondt, votosEmFalta } from "@/lib/hondtCalc";
 import { identidade, ordemEspetro } from "@/lib/partidos";
 
 import { Info } from "../Info";
+import { PartilharResultado } from "./PartilharResultado";
 
 type Sistema = "circulos" | "nacional";
 interface Transferencia { de: string; para: string; pct: number }
@@ -252,6 +253,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
         </div>
 
         <div className="sim-resultado hd-resultado" aria-live="polite">
+          <PartilharResultado />
           <Hemiciclo cands={candsSim} rotulo={`Assembleia da República simulada: ${candsSim.map((c) => `${c.sigla} ${c.mandatos}`).join(", ")}`} classe="hd-hemiciclo" />
           <p className="hd-maioria">{MAIORIA} deputados para a maioria absoluta</p>
           <table className="hd-tabela">

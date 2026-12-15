@@ -16,6 +16,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 type Periodo = "mes14" | "mes12" | "ano";
 const VEZES: Record<Periodo, number> = { mes14: 14, mes12: 12, ano: 1 };
@@ -135,6 +136,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {decil === null || equivalente === null || anual === null ? (
             <p className="sim-frase">Escreva o rendimento do agregado para ver em que decil fica.</p>
           ) : (

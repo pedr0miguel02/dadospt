@@ -10,6 +10,7 @@ import { numero } from "@/lib/formato";
 import { dadosDiaFiscal } from "@/lib/simuladores";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Até que dia trabalho para o Estado? Simulador",
   description: "O dia do ano até ao qual o salário paga impostos e contribuições: IRS, Segurança Social, IVA, impostos nos combustíveis, IUC e IMI, em dias do calendário e em horas de um dia de trabalho.",
@@ -40,7 +41,7 @@ export default function DiasParaOEstado() {
           </p>
         </header>
 
-        <SimuladorDiaFiscal dados={dados} />
+        <ComPartilha simulador={cartao}><SimuladorDiaFiscal dados={dados} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

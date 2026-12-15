@@ -8,6 +8,7 @@ import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { dadosInflacao } from "@/lib/simuladores";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Escudos e euros: conversor",
   description: "Converta escudos em euros e euros em escudos à taxa fixa de 200,482 escudos por euro, com a conta e o arredondamento explicados.",
@@ -35,7 +36,7 @@ export default function Escudos() {
             1 € = 200,482 escudos.
           </p>
         </header>
-        <ConversorEscudos ultimoAnoIpc={ipc ? ipc.anos[ipc.anos.length - 1].ano : null} />
+        <ComPartilha simulador={cartao}><ConversorEscudos ultimoAnoIpc={ipc ? ipc.anos[ipc.anos.length - 1].ano : null} /></ComPartilha>
         <OutrosSimuladores atual="/simuladores/escudos" />
       </div>
     </Pagina>

@@ -9,6 +9,7 @@ import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { dadosInvestimento } from "@/lib/simuladores";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Simulador de investimento e juros compostos",
   description: "Quanto vale no fim um investimento com entregas mensais: juros compostos, comissões, imposto de 28 % sobre os ganhos e inflação; ou quanto pôr por mês para chegar a um valor. Comparação com depósitos e Obrigações do Tesouro.",
@@ -37,7 +38,7 @@ export default function Investimento() {
           </p>
         </header>
 
-        <SimuladorInvestimento depositos={d.depositos} ot={d.ot} inflacao={d.inflacao} />
+        <ComPartilha simulador={cartao}><SimuladorInvestimento depositos={d.depositos} ot={d.ot} inflacao={d.inflacao} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

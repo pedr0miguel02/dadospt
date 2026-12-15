@@ -77,7 +77,7 @@ export default function Inicio() {
   const cartao = cartaoInicio(principais);
   const temas = resumosPorTema();
   const totalDoTema = totalPorTema();
-  const recentes = publicacoesRecentes(8);
+  const recentes = publicacoesRecentes(6);
   // Todos os indicadores; com comparação europeia: os de página própria que a têm e todos os do Eurostat
   const total = totalIndicadores();
   const comEuropa = indicadoresEuropeus().length + itensEurostat().length;
@@ -208,16 +208,18 @@ export default function Inicio() {
               </li>
             ))}
           </ol>
-          <p className="recentes-nota">Data da última atualização dos dados, tal como indicada pela fonte. <Link href="/fontes#estado">Estado de todos os indicadores</Link></p>
-          <p className="recentes-nota"><Link href="/semana">Esta semana em números</Link>: os valores novos dos últimos sete dias, com a variação de cada um, e o que vem a seguir.</p>
-          <p className="recentes-nota"><a href="/rss.xml" type="application/rss+xml">Seguir as atualizações por RSS</a>, num leitor de notícias, sem conta nem email.</p>
+          <p className="recentes-nota">Data da última atualização dos dados, tal como indicada pela fonte. <a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem conta nem email.</p>
         </section>
 
-        <nav className="inicio-outras" aria-label="Outras formas de consultar">
+        <nav className="inicio-outras" aria-labelledby="outras-formas">
+          <h2 id="outras-formas" className="titulo-seccao">Acompanhar os dados</h2>
           <Sumario
             classe="sumario-uma"
             itens={[
+              { href: "/calendario/publicacoes", nome: "Calendário de publicações", resumo: "Quando se espera o próximo valor de cada indicador.", icone: "calendario" },
               { href: "/comparar", nome: "Comparar indicadores", resumo: "Dois indicadores lado a lado, com o mesmo eixo do tempo.", icone: "comparar" },
+              { href: "/semana", nome: "Esta semana em números", resumo: "Os valores novos dos últimos sete dias, com a variação de cada um.", icone: "hoje" },
+              { href: "/fontes#estado", nome: "Estado de atualização", resumo: "Os indicadores em dia e os que esperam o valor seguinte da fonte.", icone: "infograficos" },
               { href: "/fontes", nome: "Fontes e metodologia", resumo: "De onde vem cada número e como é verificado.", icone: "fontes" },
             ]}
           />

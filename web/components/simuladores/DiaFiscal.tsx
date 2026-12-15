@@ -20,6 +20,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 const MESES_CURTOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
@@ -231,6 +232,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
         </div>
 
         <div className="sim-resultado dia-resultado" aria-live="polite">
+          <PartilharResultado />
           {!temValor ? (
             <p className="sim-frase">Escreva o salário para ver até que dia trabalha para o Estado.</p>
           ) : (

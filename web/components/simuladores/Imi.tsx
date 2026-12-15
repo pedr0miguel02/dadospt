@@ -20,6 +20,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 export interface ConcelhoImi { codigo: string; nome: string; distrito: string }
 
@@ -235,6 +236,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           <p className="sim-frase">
             <strong>{concelho.nome}</strong>: IMI de {ano}, pago em {pago}
           </p>

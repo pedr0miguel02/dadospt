@@ -12,6 +12,7 @@ import { dataHora } from "@/lib/periodos";
 import { taxasLegais } from "@/lib/taxasLegais";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Crédito automóvel: simulador da prestação e da TAEG",
   description: "Calcule a prestação de um crédito para comprar carro, a TAEG, o imposto do selo, as comissões, o valor residual e o montante total a pagar, com o plano mês a mês.",
@@ -44,7 +45,7 @@ export default function PaginaCreditoAutomovel() {
           </p>
         </header>
 
-        <SimuladorCreditoAutomovel selo={s} />
+        <ComPartilha simulador={cartao}><SimuladorCreditoAutomovel selo={s} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

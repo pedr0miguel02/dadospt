@@ -11,6 +11,7 @@ import { dadosInflacaoClasses } from "@/lib/inflacaoClasses";
 import { numero } from "@/lib/formato";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "A minha inflação: a subida de preços do seu cabaz",
   description: "Simulador da inflação pessoal: escreva quanto gasta por mês em cada tipo de despesa e veja quanto subiram os preços do seu cabaz num ano, com a inflação de cada classe do IHPC (Eurostat).",
@@ -44,7 +45,7 @@ export default function AMinhaInflacao() {
           </p>
         </header>
 
-        <MinhaInflacao classes={d.classes} total={d.total} mes={mes} />
+        <ComPartilha simulador={cartao}><MinhaInflacao classes={d.classes} total={d.total} mes={mes} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

@@ -8,6 +8,7 @@ import { SimuladorSalario } from "@/components/simuladores/Salario";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Salário líquido 2026: simulador",
   description: "Simulador do salário líquido de 2026: o líquido a receber por mês, nos meses dos subsídios e por ano, o gasto total para a empresa e quanto recebe o Estado, com as tabelas de retenção de IRS em vigor no continente, nos Açores e na Madeira. Com IRS Jovem, deficiência, horas extra e prémios. Também 2027, provisório.",
@@ -37,7 +38,7 @@ export default function SalarioLiquido() {
           </p>
         </header>
 
-        <SimuladorSalario anos={["2026", "2027"]} />
+        <ComPartilha simulador={cartao}><SimuladorSalario anos={["2026", "2027"]} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

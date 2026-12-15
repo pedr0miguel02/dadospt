@@ -44,13 +44,15 @@
 .mn-r-faixa svg { display: block; overflow: visible; }
 .mn-r-eixo { stroke: var(--grelha); stroke-width: 1; }
 .mn-r-pais { fill: var(--mn-ponto); opacity: 0.55; }
-.mn-r-pontos circle, .mn-r-pt-g circle { transform-box: fill-box; transform-origin: center; }
+.mn-r-pt-g circle { transform-box: fill-box; transform-origin: center; }
 .mn-r-linha:not([data-visivel]) .mn-r-pontos, .mn-r-linha:not([data-visivel]) .mn-r-pt-g { opacity: 0; }
-.mn-r-linha[data-visivel] .mn-r-pontos circle { animation: mn-r-chegar 0.75s var(--saida) both; animation-delay: var(--atraso); }
+/* A chegada dos pontos: uma só animação por faixa (uma varredura da esquerda para a direita), em vez
+   de uma por ponto; no fim não fica recorte nenhum (fill "backwards"), para as marcas poderem sair da faixa */
+.mn-r-linha[data-visivel] .mn-r-faixa > svg { animation: mn-r-varrer 0.9s var(--saida) backwards; }
+@keyframes mn-r-varrer { from { clip-path: inset(-30px 100% -30px -30px); } to { clip-path: inset(-30px -30px -30px -30px); } }
 .mn-r-linha[data-visivel] .mn-r-pt { animation: mn-r-pt-entrar 0.6s var(--mola, var(--saida)) both; animation-delay: var(--atraso); }
 .mn-r-pt-onda { fill: none; stroke: var(--azulejo); stroke-width: 2; opacity: 0; pointer-events: none; }
 .mn-r-linha[data-visivel] .mn-r-pt-onda { animation: mn-r-onda 1.4s var(--saida) forwards; animation-delay: calc(var(--atraso) + 0.25s); }
-@keyframes mn-r-chegar { from { transform: translateY(var(--dy)) scale(0.2); opacity: 0; } }
 @keyframes mn-r-pt-entrar { from { transform: scale(0); } 60% { transform: scale(1.25); } }
 @keyframes mn-r-onda { from { transform: scale(1); opacity: 0.7; } to { transform: scale(3.2); opacity: 0; } }
 .mn-r-eco circle { fill: none; stroke: var(--tinta); stroke-width: 1.6; }
@@ -263,6 +265,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .mn-pais, .mn-escada-pista span, .mn-lugar-marca, .mn-r-linha, .mn-r-posicao i, .mn-duelo-pista i { transition: none; }
-  .mn-escolhido, .mn-r-pontos circle, .mn-r-pt, .mn-r-pt-onda, .mn-r-eco, .mn-r-dica, .mn-desenhar, .mn-linha-fim, .mn-duelo-pista i, .mn-lugar-outro { animation: none !important; }
+  .mn-escolhido, .mn-r-faixa > svg, .mn-r-pt, .mn-r-pt-onda, .mn-r-eco, .mn-r-dica, .mn-desenhar, .mn-linha-fim, .mn-duelo-pista i, .mn-lugar-outro { animation: none !important; }
   .mn-r-linha:not([data-visivel]) .mn-r-pontos, .mn-r-linha:not([data-visivel]) .mn-r-pt-g { opacity: 1; }
 }

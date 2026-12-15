@@ -10,6 +10,7 @@ import { PARAMETROS } from "@/lib/irsCalc";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Simulador do IRS 2025 (entrega em 2026) e 2026",
   description:
@@ -42,7 +43,7 @@ export default function Irs() {
           </p>
         </header>
 
-        <SimuladorIrs />
+        <ComPartilha simulador={cartao}><SimuladorIrs /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

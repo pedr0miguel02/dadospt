@@ -4,9 +4,9 @@
  * Portugal no mundo: o retrato (todos os indicadores, cada um numa faixa com todos os países) e, para o
  * indicador escolhido, o globo ou o mapa, o lugar de Portugal no mundo e em cada grupo de países e a
  * evolução desde 1990 ao lado de outros países (com as séries pedidas a /dados/mundo.json só quando
- * é preciso).
+ * o gráfico se aproxima do ecrã).
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { numero } from "@/lib/formato";
 import type { IndicadorLeve } from "@/lib/mundoComum";
@@ -33,6 +33,19 @@ function redondo(v: number) {
   return Math.round(v / p) * p;
 }
 
+/**
+ * Um número que conta até ao valor: fica num componente à parte para só ele se redesenhar a cada
+ * imagem da contagem (antes, a página inteira, com o globo e o retrato, redesenhava-se ~50 vezes).
+ */
+function Contador({ alvo, chave, texto }: { alvo: number; chave: string; texto: (v: number) => string }) {
+  const v = useContagem(alvo, chave);
+  return <>{texto(v)}</>;
+}
+
+/** O globo e o retrato só se redesenham quando mudam os seus dados (não quando o rato passa no gráfico). */
+const MapaMundoFixo = memo(MapaMundo);
+const RetratoFixo = memo(Retrato);
+
 export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indicadores: IndicadorLeve[]; ue: string[]; rendimentoElevado: string[] }) {
   const [id, setId] = useState(indicadores[0]?.id ?? "");
   const [pais, setPais] = useState("");
@@ -57,10 +70,21 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("indicador");
     if (q && indicadores.some((i) => i.id === q)) setId(q);
-    let vivo = true;
-    fetch("/dados/mundo.json").then((r) => (r.ok ? r.json() : null)).then((j: { series: Series } | null) => { if (vivo && j) setSeries(j.series); }).catch(() => {});
-    return () => { vivo = false; };
   }, [indicadores]);
+  // As séries de todos os anos (cerca de 800 KB) só se pedem quando o gráfico "Ao longo dos anos" está
+  // perto de entrar no ecrã: quem só vê o retrato e o mapa não as descarrega nem as lê
+  useEffect(() => {
+    const el = caixaGrafico.current;
+    if (!el) return;
+    let vivo = true;
+    const pedir = () => {
+      fetch("/dados/mundo.json").then((r) => (r.ok ? r.json() : null)).then((j: { series: Series } | null) => { if (vivo && j) setSeries(j.series); }).catch(() => {});
+    };
+    if (!("IntersectionObserver" in window)) { pedir(); return () => { vivo = false; }; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); pedir(); } }, { rootMargin: "900px 0px" });
+    io.observe(el);
+    return () => { vivo = false; io.disconnect(); };
+  }, []);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (id === indicadores[0]?.id) q.delete("indicador"); else q.set("indicador", id);
@@ -69,7 +93,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
   }, [id, indicadores]);
 
   const i = indicadores.find((x) => x.id === id) ?? indicadores[0];
-  const escolher = (novo: string, p?: string) => {
+  const escolher = useCallback((novo: string, p?: string) => {
     setId(novo);
     setTudo(false);
     if (p) setPais(p);
@@ -77,7 +101,8 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) {
       el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
-  };
+  }, []);
+  const escolherPais = useCallback((p: string) => setPais(p === "PT" ? "" : p), []);
 
   const ordem = useMemo(() => ordenar(i, i.pontos), [i]);
   const pt = ordem.find((o) => o.pais === "PT");
@@ -122,8 +147,6 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
   const maxAbs = Math.max(...noGrupo.map((o) => Math.abs(o.valor)), 1e-9);
   const escolhido = pais ? ordem.find((o) => o.pais === pais) : null;
   useFlip(escada, `${i.id}-${grupo}-${tudo}`);
-  const valorPt = useContagem(pt?.valor ?? 0, i.id);
-  const lugarPt = useContagem(pt?.lugar ?? 0, i.id);
   const naBarra = (lugar: number) => `${(1 - (lugar - 0.5) / ordem.length) * 100}%`;
   const maiorDuelo = escolhido && pt ? Math.max(Math.abs(escolhido.valor), Math.abs(pt.valor), 1e-9) : 1;
 
@@ -177,7 +200,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
           <h2 id="mn-retrato-titulo" className="titulo-seccao">O retrato de Portugal</h2>
           <p>Cada faixa é um indicador e cada ponto um país. Carregue numa faixa para a ver em pormenor.</p>
         </div>
-        <Retrato indicadores={indicadores} ativo={i.id} onEscolher={escolher} />
+        <RetratoFixo indicadores={indicadores} ativo={i.id} onEscolher={escolher} />
       </section>
 
       <section className="mn-detalhe" ref={detalhe} aria-labelledby="mn-detalhe-titulo">
@@ -205,7 +228,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
             {pt && (
               <p className="mn-pt">
                 <span><Bandeira pais="PT" largura={22} />Portugal, {pt.ano}</span>
-                <strong>{numero(valorPt, i.casas)}</strong>
+                <strong><Contador alvo={pt.valor} chave={i.id} texto={(v) => numero(v, i.casas)} /></strong>
                 <small>{i.unidade}</small>
               </p>
             )}
@@ -217,7 +240,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
             )}
             {pt && (
               <div className="mn-lugar" data-pol={i.polaridade}>
-                <p className="mn-lugar-n"><b>{Math.max(1, Math.round(lugarPt))}.º</b> de {ordem.length} países</p>
+                <p className="mn-lugar-n"><b><Contador alvo={pt.lugar} chave={i.id} texto={(v) => `${Math.max(1, Math.round(v))}.º`} /></b> de {ordem.length} países</p>
                 <div className="mn-lugar-barra" aria-hidden="true">
                   {escolhido && <span className="mn-lugar-marca mn-lugar-outro" style={{ left: naBarra(escolhido.lugar) }}><Bandeira pais={escolhido.pais} largura={20} redonda /></span>}
                   <span className="mn-lugar-marca" style={{ left: naBarra(pt.lugar) }}><Bandeira pais="PT" largura={26} redonda /></span>
@@ -257,7 +280,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
           </div>
 
           <figure className="mn-mapa">
-            <MapaMundo classe={classe} pais={pais || "PT"} onPais={(p) => setPais(p === "PT" ? "" : p)} modo={modo} />
+            <MapaMundoFixo classe={classe} pais={pais || "PT"} onPais={escolherPais} modo={modo} />
             <figcaption className="mn-legenda-mapa">
               {[0, ...limites].map((c, k) => (
                 <span key={k}><i data-c={k} aria-hidden="true" />{k === 0 ? `Menos de ${limiteTxt(limites[0])}` : k === limites.length ? `${limiteTxt(c)} ou mais` : `${limiteTxt(c)} a ${limiteTxt(limites[k])}`}</span>

@@ -9,6 +9,7 @@ import { dadosCredito } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Crédito à habitação: simulador da prestação",
   description: "Calcule a prestação do crédito à habitação a partir do montante, do prazo e da taxa de juro, simule um crédito em curso e veja quanto muda a prestação se a Euribor subir ou descer.",
@@ -37,7 +38,7 @@ export default function CreditoHabitacao() {
           </p>
         </header>
 
-        <SimuladorCredito euribor={euribor} referencia={referencia} mesEuribor={mesEuribor} />
+        <ComPartilha simulador={cartao}><SimuladorCredito euribor={euribor} referencia={referencia} mesEuribor={mesEuribor} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

@@ -17,6 +17,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { CampoValor } from "./CampoValor";
 import { Fatias } from "./Fatias";
 import { GraficoBarras } from "./GraficoBarras";
+import { PartilharResultado } from "./PartilharResultado";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
@@ -63,6 +64,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {capitalInvalido ? (
             <p className="sim-frase">A entrada tem de ser menor do que o preço do carro.</p>
           ) : !r ? (

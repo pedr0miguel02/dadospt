@@ -15,6 +15,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { GraficoBarras } from "./GraficoBarras";
+import { PartilharResultado } from "./PartilharResultado";
 
 export interface EuriborAtual { prazo: string; nome: string; valor: number; periodo: string }
 export interface ReferenciaTaxa { valor: number; periodo: string; texto: string }
@@ -144,6 +145,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {!plano || tan === null ? (
             <p className="sim-frase">Preencha o montante e a taxa para ver a prestação.</p>
           ) : (

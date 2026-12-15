@@ -17,6 +17,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { GraficoCaminho } from "./GraficoCaminho";
+import { PartilharResultado } from "./PartilharResultado";
 
 type Moeda = "euros" | "escudos";
 /** Último ano em que os preços eram em escudos. */
@@ -152,6 +153,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {resultado === null || emEuros === null ? (
             <p className="sim-frase">Escreva um montante para ver o resultado.</p>
           ) : de === para ? (

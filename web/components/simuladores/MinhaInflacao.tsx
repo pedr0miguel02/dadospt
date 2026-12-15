@@ -11,6 +11,7 @@ import { numero, numeroComSinal } from "@/lib/formato";
 import { useAnimado } from "@/lib/useAnimado";
 
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 export interface ClasseIhpc { codigo: string; nome: string; taxa: number; peso: number }
 
@@ -63,6 +64,7 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
         </ol>
       </div>
       <div className="sim-resultado mi-resultado" aria-live="polite">
+        <PartilharResultado />
         <div className="mi-talao">
           <p className="mi-talao-titulo">O seu cabaz</p>
           <p className="mi-talao-sub">Preços de {mes} face a um ano antes</p>

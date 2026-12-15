@@ -11,6 +11,7 @@ import { coeficientesRendas } from "@/lib/coeficientesRendas";
 import { numero } from "@/lib/formato";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Quanto sobe a minha renda: o coeficiente de atualização das rendas",
   description: "Simulador da atualização da renda com o coeficiente legal fixado em Diário da República, incluindo os coeficientes de anos em que a renda não foi atualizada.",
@@ -42,7 +43,7 @@ export default function Renda() {
           </p>
         </header>
 
-        <SimuladorRenda coeficientes={cs.map(({ ano, coeficiente, diploma }) => ({ ano, coeficiente, diploma }))} />
+        <ComPartilha simulador={cartao}><SimuladorRenda coeficientes={cs.map(({ ano, coeficiente, diploma }) => ({ ano, coeficiente, diploma }))} /></ComPartilha>
 
         <section className="sim-secao" aria-labelledby="rd-hist">
           <h2 id="rd-hist">O coeficiente de cada ano</h2>

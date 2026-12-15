@@ -20,6 +20,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { Fatias } from "./Fatias";
+import { PartilharResultado } from "./PartilharResultado";
 
 export type Energia = "gasolina95" | "gasoleo" | "gpl" | "eletrico";
 export interface PrecoMedio { valor: number; periodo: string; fonte: string; url: string }
@@ -194,6 +195,7 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           <div className="sim-fixo">
           <p className="sim-frase">Ter este carro custa, por ano</p>
           <p className="sim-grande"><span className="numero">{numero(animado, 0)}</span><span className="unidade">€</span></p>

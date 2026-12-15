@@ -10,6 +10,7 @@ import { dadosInflacao } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Poder de compra: quanto valem hoje os euros de outro ano",
   description: "Simulador do poder de compra com a inflação oficial do INE (IPC): quanto é preciso hoje para comprar o mesmo que um montante comprava noutro ano, desde 2000.",
@@ -41,7 +42,7 @@ export default function Inflacao() {
           </p>
         </header>
 
-        <SimuladorInflacao anos={dados.anos} />
+        <ComPartilha simulador={cartao}><SimuladorInflacao anos={dados.anos} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

@@ -19,6 +19,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
 const taxaTxt = (v: number, casas = 2) => `${numero(v, casas)} %`;
@@ -198,6 +199,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {!valido ? (
             <p className="sim-frase">Escreva os montantes e o prazo para ver o resultado.</p>
           ) : objetivo === "mensal" && precisa === null ? (

@@ -129,7 +129,7 @@ export function cartaoDoSimulador(d: DadosSimulador): CartaoPartilha {
       nota = txt(liquido.querySelector(".sim-liquido-nota"));
     } else {
       // Sem um número principal (ex.: o método de Hondt): a frase que resume o resultado
-      nota = txt(res.querySelector(".sim-frase, .hd-maioria, p"));
+      nota = txt([...res.querySelectorAll(".sim-frase, .hd-maioria, p")].find((e) => !e.closest(".partilhar")));
     }
     linhas = linhasDoResultado(res).slice(0, 12);
     // Sem nada para mostrar (o formulário ainda por preencher): a frase que o simulador mostra

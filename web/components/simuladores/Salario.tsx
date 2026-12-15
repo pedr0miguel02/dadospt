@@ -19,6 +19,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -358,6 +359,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
         </div>
 
         <div className="sim-resultado sim-recibo" aria-live="polite">
+          <PartilharResultado />
           {!mes || !pessoa || !anual || !taxaIRS ? (
             <p className="sim-frase">Escreva a remuneração base para ver o líquido.</p>
           ) : (

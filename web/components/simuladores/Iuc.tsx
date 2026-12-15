@@ -18,6 +18,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const euros = (v: number) => `${numero(v, 2)} €`;
@@ -158,6 +159,7 @@ export function SimuladorIuc() {
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {!r ? (
             <p className="sim-frase">Escreva a cilindrada{pedeCO2 ? " e as emissões de CO₂" : ""} para ver o imposto.</p>
           ) : (

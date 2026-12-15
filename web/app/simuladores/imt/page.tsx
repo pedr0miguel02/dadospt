@@ -12,6 +12,7 @@ import { dataHora } from "@/lib/periodos";
 import { taxasLegais } from "@/lib/taxasLegais";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "IMT e imposto do selo: quanto se paga na compra de uma casa",
   description: "Calcule o IMT e o imposto do selo na compra de uma casa, com o IMT Jovem, as regiões autónomas, a habitação secundária e o crédito à habitação, com as taxas em vigor lidas do Portal das Finanças.",
@@ -42,7 +43,7 @@ export default function PaginaImt() {
           </p>
         </header>
 
-        <SimuladorImt imt={t.imt} selo={t.selo} ano={ano} />
+        <ComPartilha simulador={cartao}><SimuladorImt imt={t.imt} selo={t.selo} ano={ano} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

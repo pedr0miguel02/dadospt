@@ -69,8 +69,12 @@ function enxame(xs: { x: number }[], r: number, meia: number): number[] {
   return y;
 }
 
-/** Os pontos dos países (não mudam quando o rato passa, por isso não se redesenham). */
-const Pontos = memo(function Pontos({ pontos, r, largura }: { pontos: Ponto[]; r: number; largura: number }) {
+/**
+ * Os pontos dos países (não mudam quando o rato passa, por isso não se redesenham). Chegam todos de uma
+ * vez, numa varredura da esquerda para a direita feita na faixa inteira (mundo.css): animar cada ponto
+ * (são mais de 2 000 na página) obrigava o navegador a recalcular o estilo de todos a cada imagem.
+ */
+const Pontos = memo(function Pontos({ pontos, r }: { pontos: Ponto[]; r: number }) {
   return (
     <g className="mn-r-pontos">
       {pontos.map((p) => (
@@ -81,7 +85,6 @@ const Pontos = memo(function Pontos({ pontos, r, largura }: { pontos: Ponto[]; r
           r={LUSOFONOS.has(p.pais) ? r + 0.9 : r}
           className={LUSOFONOS.has(p.pais) ? "mn-r-lus" : "mn-r-pais"}
           data-fora={p.fora || undefined}
-          style={{ "--dy": `${(ALTURA / 2 - p.y).toFixed(1)}px`, "--atraso": `${((p.x / largura) * 0.6).toFixed(3)}s` } as React.CSSProperties}
         />
       ))}
     </g>
@@ -149,7 +152,7 @@ function Faixa({ i, largura, ativa, onEscolher, realce, onRealce }: {
           <line x1={MARGEM} x2={largura - MARGEM} y1={ALTURA / 2} y2={ALTURA / 2} className="mn-r-eixo" />
           {pontos.mundo !== null && <line x1={pontos.mundo} x2={pontos.mundo} y1={7} y2={ALTURA - 3} className="mn-r-ref mn-r-ref-mundo" />}
           {pontos.ue !== null && <line x1={pontos.ue} x2={pontos.ue} y1={7} y2={ALTURA - 3} className="mn-r-ref mn-r-ref-ue" />}
-          <Pontos pontos={pontos.outros} r={r} largura={largura} />
+          <Pontos pontos={pontos.outros} r={r} />
           {pontos.pt && (
             <g className="mn-r-pt-g" style={{ "--atraso": `${((pontos.pt.x / largura) * 0.6 + 0.25).toFixed(3)}s` } as React.CSSProperties}>
               <circle cx={pontos.pt.x} cy={pontos.pt.y} r={largura < 420 ? 5 : 6.5} className="mn-r-pt-onda" />

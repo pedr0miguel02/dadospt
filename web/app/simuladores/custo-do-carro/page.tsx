@@ -13,6 +13,7 @@ import { dataLonga } from "@/lib/periodos";
 import { concelhos as listaConcelhos, DISTRITOS } from "@/lib/territorio";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Quanto custa ter carro: simulador do custo por ano e por quilómetro",
   description: "Some o combustível, o IUC, a prestação do crédito, o seguro e a manutenção e veja quanto custa ter carro por ano, por mês e por quilómetro, com os preços dos combustíveis de hoje.",
@@ -57,7 +58,7 @@ export default async function PaginaCustoCarro() {
           </p>
         </header>
 
-        <SimuladorCustoCarro medios={medios} concelhos={concelhos} />
+        <ComPartilha simulador={cartao}><SimuladorCustoCarro medios={medios} concelhos={concelhos} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

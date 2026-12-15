@@ -15,6 +15,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
+import { PartilharResultado } from "./PartilharResultado";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 
@@ -254,6 +255,7 @@ export function SimuladorIrs() {
         </div>
 
         <div className="sim-resultado irs-resultado" aria-live="polite">
+          <PartilharResultado />
           {!sim ? (
             <p className="sim-frase">Escreva os salários ou as pensões do ano para ver o IRS.</p>
           ) : (

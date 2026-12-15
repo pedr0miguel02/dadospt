@@ -14,6 +14,7 @@ import "@/components/eleicoes/eleicoes.css";
 import "./hondt.css";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Simulador do método de Hondt",
   description: "E se os votos tivessem sido outros? Mude os resultados das legislativas, junte listas ou experimente um círculo nacional e veja quantos deputados teria cada partido, com o método de Hondt da lei eleitoral.",
@@ -44,7 +45,7 @@ export default function Hondt() {
           </p>
         </header>
 
-        <SimuladorHondt eleicoes={eleicoes} />
+        <ComPartilha simulador={cartao}><SimuladorHondt eleicoes={eleicoes} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

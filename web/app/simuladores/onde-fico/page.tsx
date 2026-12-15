@@ -11,6 +11,7 @@ import { dadosDecis } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Onde fico eu? O seu lugar na distribuição do rendimento",
   description: "Em que decil do rendimento está o seu agregado familiar em Portugal, com os limites oficiais do Eurostat (inquérito às condições de vida e rendimento).",
@@ -43,7 +44,7 @@ export default function OndeFico() {
           </p>
         </header>
 
-        <SimuladorDecis anos={dados.anos} />
+        <ComPartilha simulador={cartao}><SimuladorDecis anos={dados.anos} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

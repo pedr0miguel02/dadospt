@@ -18,6 +18,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { SetaMetodo } from "./SetaMetodo";
+import { PartilharResultado } from "./PartilharResultado";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 const eurosRedondo = (v: number) => `${numero(v, 0)} €`;
@@ -149,6 +150,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
         </div>
 
         <div className="sim-resultado" aria-live="polite">
+          <PartilharResultado />
           {!r || !valor ? (
             <p className="sim-frase">Escreva o valor da casa para ver os impostos.</p>
           ) : (

@@ -9,6 +9,7 @@ import { ANO_TAXAS, ISENCAO_DEFICIENCIA, URL_TAXAS } from "@/lib/iucCalc";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: `IUC ${ANO_TAXAS}: simulador do Imposto Único de Circulação`,
   description: `Calcule o IUC de ${ANO_TAXAS} de um carro ou de uma mota: categoria A ou B, cilindrada, emissões de CO₂ (NEDC ou WLTP), coeficiente do ano, adicional do gasóleo e o mês em que se paga.`,
@@ -36,7 +37,7 @@ export default function Iuc() {
           </p>
         </header>
 
-        <SimuladorIuc />
+        <ComPartilha simulador={cartao}><SimuladorIuc /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>

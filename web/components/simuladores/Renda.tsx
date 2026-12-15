@@ -12,6 +12,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { CampoValor } from "./CampoValor";
 import { Seletor } from "../Seletor";
+import { PartilharResultado } from "./PartilharResultado";
 
 export interface Coef { ano: number; coeficiente: number; diploma: string }
 
@@ -60,6 +61,7 @@ export function SimuladorRenda({ coeficientes }: { coeficientes: Coef[] }) {
         </p>
       </div>
       <div className="sim-resultado" aria-live="polite">
+        <PartilharResultado />
         <p className="sim-rotulo">Nova renda mensal, no máximo</p>
         <p className="sim-grande"><span className="numero">{numero(animada, 2)}</span><span className="unidade">€</span></p>
         <p className="sim-grande-nota">
