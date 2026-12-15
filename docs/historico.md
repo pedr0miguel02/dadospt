@@ -26,6 +26,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   passaram). O "Catálogo do INE" falhou a 14 dez. porque o INE fechou a ligação sem responder; agora, nesse caso, fica o
   catálogo guardado, a execução termina sem erro com um aviso e a seguinte tenta de novo (teste em
   `pipeline/tests/test_catalogo_ine.py`).
+- Google Search Console (15 dez.): 614 páginas indexadas e 208 não. O sitemap (833 endereços) está limpo: todas as páginas
+  existem, nenhuma tem noindex e todas têm a canónica para si próprias. As 22 "rastreadas, não indexadas" têm texto que
+  chegue (600 a 3 300 palavras); 7 eram os anos dos contratos, com descrições quase iguais: cada ano tem agora uma descrição
+  com os seus números (contratos, valor e ajuste direto), em `web/app/contratos/[ano]/page.tsx`.
 
 ## Imagens dos simuladores com gráficos (15 dez., madrugada)
 
