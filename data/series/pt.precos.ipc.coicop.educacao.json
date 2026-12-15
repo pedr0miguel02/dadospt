@@ -42,16 +42,15 @@
     "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014647&lang=PT&Dim2=PT&Dim3=10"
   },
   "datas": {
-    "ultimo_periodo": "2026-10",
-    "publicado_pela_fonte": "2026-11-11",
-    "recolhido_em": "2026-11-23T21:44:10Z",
-    "ultima_verificacao": "2026-12-14T11:17:36Z",
-    "ultima_tentativa": "2026-12-14T19:17:36Z",
-    "proxima_publicacao_esperada": "2026-12-10",
-    "falha_desde": "2026-12-14T19:17:36Z"
+    "ultimo_periodo": "2026-11",
+    "publicado_pela_fonte": "2026-12-14",
+    "recolhido_em": "2026-12-15T06:17:37Z",
+    "ultima_verificacao": "2026-12-15T06:17:37Z",
+    "ultima_tentativa": "2026-12-15T06:17:37Z",
+    "proxima_publicacao_esperada": "2027-01-10"
   },
-  "estado": "fonte_indisponivel",
-  "mensagem_estado": "Fonte temporariamente indisponível; mantido o último valor válido.",
+  "estado": "ok",
+  "mensagem_estado": null,
   "observacoes": [
     {
       "periodo": "1949-01",
@@ -5656,8 +5655,14 @@
       "valor": 3.07,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
+    },
+    {
+      "periodo": "2026-11",
+      "valor": 3.25,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-15T06:17:37Z"
     }
   ],
   "revisoes": [],
-  "assinatura_fonte": null
+  "assinatura_fonte": "d8ddc8efd6efa304"
 }
