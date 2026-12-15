@@ -8,6 +8,7 @@ import { numero } from "@/lib/formato";
 import type { FichaPais as Ficha, NumeroPais } from "@/lib/paises";
 import { MAPAS_PAISES, PORTUGAL_CAIXA, PORTUGAL_ESCALA } from "@/lib/mapasPaises";
 import type { PaisUE } from "@/lib/paisesUE";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -165,7 +166,7 @@ export function FichaPais({ pais, ficha, fichaPT, numeros = [] }: { pais: PaisUE
 
   return (
     <section className="pp-ficha" aria-labelledby="pp-ficha-titulo">
-      <h2 id="pp-ficha-titulo" className="titulo-seccao">Em números</h2>
+      <TituloSeccao id="pp-ficha-titulo">Em números</TituloSeccao>
       <dl className="pp-ficha-linhas">
         {linhas.map((l) => (
           <div key={l.rotulo}>

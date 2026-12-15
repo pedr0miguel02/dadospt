@@ -18,6 +18,7 @@ import { desenharDispersao } from "@/lib/imagemRanking";
 import { ListaPendente } from "./ListaPendente";
 import { Partilhar } from "./Partilhar";
 import { Info } from "./Info";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** Tempo de cada ano na animação (as bandeiras deslizam durante a maior parte dele). */
 const PASSO_MS = 1200;
@@ -164,7 +165,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
     <section className="rd" id="pib-e-desigualdade" aria-labelledby="rd-titulo">
       <div className="ranking-cabeca">
         <div className="ranking-titulo">
-          <h2 id="rd-titulo">PIB per capita e desigualdade</h2>
+          <TituloSeccao base="" id="rd-titulo">PIB per capita e desigualdade</TituloSeccao>
           <Partilhar
             ligacao={() => `${window.location.origin}/europa?ano=${ano.ano}#pib-e-desigualdade`}
             imagem={imagem}

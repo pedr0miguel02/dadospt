@@ -15,6 +15,7 @@ import "./aguas.css";
 
 import { cartaoAguasBalneares } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Águas balneares",
   description: "Quantas águas balneares tem cada concelho e a qualidade da água de cada uma, pela classificação oficial da última época balnear.",
@@ -68,13 +69,13 @@ export default async function AguasBalneares() {
         </section>
 
         <section className="ab-seccao" aria-labelledby="ab-mapa">
-          <h2 id="ab-mapa" className="titulo-seccao">
+          <TituloSeccao id="ab-mapa">
             Em cada concelho
             <Info sobre="o mapa">
               O número de águas balneares de cada concelho, de todas as classes. Os concelhos sem águas balneares identificadas ficam a
               cinzento.
             </Info>
-          </h2>
+          </TituloSeccao>
           <PorTerritorio
             nome="Águas balneares"
             dados={{
@@ -86,7 +87,7 @@ export default async function AguasBalneares() {
         </section>
 
         <section className="ab-seccao" aria-labelledby="ab-mais">
-          <h2 id="ab-mais" className="titulo-seccao">Os concelhos com mais águas balneares</h2>
+          <TituloSeccao id="ab-mais">Os concelhos com mais águas balneares</TituloSeccao>
           <ol className="ab-lista">
             {top.map(([c, v], k) => {
               const x = nomes.get(c);
@@ -107,7 +108,7 @@ export default async function AguasBalneares() {
 
         {piores.length > 0 && (
           <section className="ab-seccao" aria-labelledby="ab-atencao">
-            <h2 id="ab-atencao" className="titulo-seccao">Onde a água não chegou a boa</h2>
+            <TituloSeccao id="ab-atencao">Onde a água não chegou a boa</TituloSeccao>
             <div className="ab-piores">
               {piores.map((c) => {
                 const lista = comAguas.filter(([, v]) => (v[c.c] ?? 0) > 0).sort((a, b) => (nomes.get(a[0])?.nome ?? "").localeCompare(nomes.get(b[0])?.nome ?? "", "pt"));

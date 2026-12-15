@@ -18,6 +18,7 @@ import "./alojamento.css";
 
 import { cartaoAlojamento } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Alojamento local: os estabelecimentos registados em cada concelho e freguesia",
   description: "Quantos alojamentos locais há em cada concelho e freguesia do continente, de que tipo, com que capacidade e quando se registaram, a partir do Registo Nacional de Alojamento Local do Turismo de Portugal.",
@@ -89,13 +90,13 @@ export default async function AlojamentoLocal() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="al-mapa">
-          <h2 id="al-mapa" className="titulo-seccao">
+          <TituloSeccao id="al-mapa">
             Onde estão
             <Info sobre="o mapa">
               O número de estabelecimentos registados em cada concelho, ou a capacidade, que é o número de hóspedes que podem
               receber ao mesmo tempo. Escolha um concelho para ver o valor e a posição.
             </Info>
-          </h2>
+          </TituloSeccao>
           <MapaAlojamento
             estabelecimentos={Object.fromEntries(lista.map((c) => [c.codigo, c.n]))}
             utentes={Object.fromEntries(lista.map((c) => [c.codigo, c.utentes]))}
@@ -114,25 +115,25 @@ export default async function AlojamentoLocal() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="al-tipo">
-          <h2 id="al-tipo" className="titulo-seccao">
+          <TituloSeccao id="al-tipo">
             Que tipo de casa
             <Info sobre="as modalidades">
               Cada casa do desenho são mil estabelecimentos (arredondados). Os quartos são alojamento na casa onde o dono vive; os
               estabelecimentos de hospedagem e os hostels são edifícios ou frações só para alojar.
             </Info>
-          </h2>
+          </TituloSeccao>
           <Bairro modalidades={d.modalidades} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="al-quando">
-          <h2 id="al-quando" className="titulo-seccao">
+          <TituloSeccao id="al-quando">
             Quando se registaram
             <Info sobre="os anos de registo">
               O registo só guarda os estabelecimentos que continuam abertos: quem fechou sai da lista. Por isso, cada barra é o
               número de estabelecimentos registados nesse ano que ainda estão ativos, e não todos os que abriram. O registo
               obrigatório começou em 2008; os mais antigos foram inscritos com a data em que abriram.
             </Info>
-          </h2>
+          </TituloSeccao>
           <div className="al-anos" role="img" aria-label={`Estabelecimentos ativos por ano de registo: ${anos.map((a) => `${a.ano}, ${numero(a.n, 0)}`).join("; ")}.`}>
             {anos.map((a, i) => (
               <div key={a.ano} className="al-ano" style={{ "--h": a.n / maxAno } as React.CSSProperties} data-antes={a.ano.startsWith("antes") ? "" : undefined}
@@ -157,7 +158,7 @@ export default async function AlojamentoLocal() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="al-freguesias">
-          <h2 id="al-freguesias" className="titulo-seccao">As freguesias com mais</h2>
+          <TituloSeccao id="al-freguesias">As freguesias com mais</TituloSeccao>
           <ol className="al-freguesias">
             {freg.map((f, k) => (
               <li key={f.codigo}>

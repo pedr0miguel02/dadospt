@@ -7,6 +7,7 @@
 import { useMemo, useState } from "react";
 
 import type { AtoDR } from "@/lib/diarioRepublica";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -96,7 +97,7 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
               <span className="dr-cabecalho-nome">Diário da República</span>
               <span>{numeros.length ? `n.º ${numeros.join(" e ")}, ` : ""}1.ª série</span>
             </p>
-            <h2 className="dr-dia-titulo">{dia(d)}<small>{lista.length} {lista.length === 1 ? "ato" : "atos"}{lista.some((a) => a.suplemento) ? ", com suplemento" : ""}</small></h2>
+            <TituloSeccao base="dr-dia-titulo">{dia(d)}<small>{lista.length} {lista.length === 1 ? "ato" : "atos"}{lista.some((a) => a.suplemento) ? ", com suplemento" : ""}</small></TituloSeccao>
             <div className="dr-composicao" role="group" aria-label="Atos do dia por tipo (escolha um para filtrar)">
               {doDia.map((g) => (
                 <button key={g.id} type="button" data-grupo={g.id} style={{ flexGrow: g.n }} title={`${g.nome}: ${g.n}`} aria-label={`${g.nome}: ${g.n}`} aria-pressed={filtro === g.id} onClick={() => setFiltro(filtro === g.id ? "" : g.id)}>

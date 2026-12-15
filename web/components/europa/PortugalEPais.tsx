@@ -7,6 +7,7 @@ import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import { numero } from "@/lib/formato";
 import type { LigacoesPais } from "@/lib/paises";
 import type { PaisUE } from "@/lib/paisesUE";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const milhoes = (v: number) => (v >= 1000 ? `${numero(v / 1000, 2)} mil milhões de €` : `${numero(v, 0)} milhões de €`);
 /** «da Alemanha» → «na Alemanha»; «de França» → «em França». */
@@ -46,7 +47,7 @@ export function PortugalEPais({ pais, ligacoes }: { pais: PaisUE; ligacoes: Liga
   if (!c && !r) return null;
   return (
     <section className="pep" aria-labelledby="pep-titulo">
-      <h2 id="pep-titulo" className="titulo-seccao">Portugal e {pais.nome}</h2>
+      <TituloSeccao id="pep-titulo">Portugal e {pais.nome}</TituloSeccao>
       <div className="pep-cartoes">
         {c && (
           <article className="pep-cartao">

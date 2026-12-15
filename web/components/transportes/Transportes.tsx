@@ -13,6 +13,7 @@ import { corInsignia, tintaInsignia, type LinhaCarris, type Regiao, type ResumoR
 import { carregarNomes, carregarPercursos, carregarRegiao, deGraus, lugares, nomeDoPonto, procurarLugares, type DadosRegiao, type Lugar } from "./dadosRegiao";
 import { MapaTransportes, type ControloMapa, type Escolha, type QualPonto } from "./MapaTransportes";
 import { criarGrafo, planear, type Grafo, type Opcao, type Ponto } from "./planeador";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 type PontoComNome = Ponto & { nome: string };
 
@@ -403,7 +404,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
       <section ref={seccaoMapa} className={`tr-mapa-seccao${ecraInteiro ? " tr-ecra-inteiro" : ""}`} aria-labelledby="tr-mapa-t">
         <div className="tr-planear">
-          <h2 id="tr-mapa-t" className="titulo-seccao">Como ir de um sítio a outro</h2>
+          <TituloSeccao id="tr-mapa-t">Como ir de um sítio a outro</TituloSeccao>
           <div className="tr-campos">
             <Campo
               qual="origem" valor={textoO}
@@ -518,7 +519,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
       <div className="tr-grelha">
         {resumo.metro.length > 0 && metro && (
           <section aria-labelledby="tr-metro-t">
-            <h2 id="tr-metro-t" className="titulo-seccao">As linhas do {metro.nome}</h2>
+            <TituloSeccao id="tr-metro-t">As linhas do {metro.nome}</TituloSeccao>
             <p className="tr-sub">Os terminais, a extensão e as estações de cada linha.</p>
             <ol className="tr-linhas tr-metro">
               {resumo.metro.map((l) => (
@@ -536,7 +537,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {autocarros && (
           <section aria-labelledby="tr-mais-paragens-t">
-            <h2 id="tr-mais-paragens-t" className="titulo-seccao">As linhas com mais paragens</h2>
+            <TituloSeccao id="tr-mais-paragens-t">As linhas com mais paragens</TituloSeccao>
             <p className="tr-sub">{autocarros.nome}: paragens de cada linha, nos dois sentidos.</p>
             <ol className="tr-linhas">
               {resumo.maisParagens.map((l) => (
@@ -554,7 +555,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {autocarros && (
           <section aria-labelledby="tr-compridas-t">
-            <h2 id="tr-compridas-t" className="titulo-seccao">As linhas mais compridas</h2>
+            <TituloSeccao id="tr-compridas-t">As linhas mais compridas</TituloSeccao>
             <p className="tr-sub">{autocarros.nome}: extensão do percurso mais longo, em quilómetros.</p>
             <ol className="tr-linhas">
               {resumo.maisCompridas.map((l) => (
@@ -572,7 +573,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {autocarros && (
           <section aria-labelledby="tr-paragens-t">
-            <h2 id="tr-paragens-t" className="titulo-seccao">As paragens com mais linhas</h2>
+            <TituloSeccao id="tr-paragens-t">As paragens com mais linhas</TituloSeccao>
             <p className="tr-sub">{autocarros.nome}: quantas linhas param em cada uma.</p>
             <ol className="tr-linhas tr-paragens">
               {resumo.paragensMaisLinhas.map((p) => (
@@ -589,7 +590,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {resumo.porMunicipio.length > 0 && (
           <section aria-labelledby="tr-mun-t">
-            <h2 id="tr-mun-t" className="titulo-seccao">Por município</h2>
+            <TituloSeccao id="tr-mun-t">Por município</TituloSeccao>
             <p className="tr-sub">{autocarros?.nome}: paragens e linhas que lá param. Toque num município para o ver no mapa.</p>
             <ol className="tr-municipios">
               <li className="tr-mun-cabeca" aria-hidden="true"><span /><span>Paragens</span><span>Linhas</span></li>

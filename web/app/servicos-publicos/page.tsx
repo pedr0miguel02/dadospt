@@ -17,6 +17,7 @@ import "./servicos.css";
 
 import { cartaoServicos } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Lojas do Cidadão e Espaços Cidadão",
   description: "Onde tratar de assuntos com o Estado: as Lojas do Cidadão e os Espaços Cidadão abertos em cada concelho, no mapa, com a morada, o horário e as entidades que atendem em cada um.",
@@ -82,13 +83,13 @@ export default async function ServicosPublicos() {
         <MapaServicos pontos={pontos} concelhos={concelhos} />
 
         <section className="sv-seccao" aria-labelledby="sv-entidades">
-          <h2 id="sv-entidades" className="titulo-seccao">
+          <TituloSeccao id="sv-entidades">
             Quem atende nas Lojas do Cidadão
             <Info sobre="as entidades">
               Cada Loja do Cidadão junta balcões de várias entidades. Conta-se em quantas das {lojas.length} Lojas abertas atende cada uma, tal
               como a ARTE as lista. Nos Espaços Cidadão, um só balcão trata de serviços de muitas entidades.
             </Info>
-          </h2>
+          </TituloSeccao>
           <ul className="sv-barras">
             {entidades.map(([e, n]) => (
               <li key={e}>

@@ -3190,3 +3190,19 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 @media (max-width: 760px) { .por-distrito-corpo.so-continente .mapa-distritos .mapa-zoom { max-width: 300px; margin: 0 auto; } }
 /* Nos mapas por concelho, as áreas têm cores claras e escuras (nos dois temas): nomes escuros com contorno claro */
 .mapa-distritos .mapa-zoom-lugar text { fill: #18202b; stroke: rgba(255, 255, 255, 0.8); }
+
+/* Partilhar uma parte da página (components/TituloSeccao.tsx): o botão à direita do título da secção. Só aparece
+   depois de a página carregar e se a secção não tiver já o seu «Partilhar» (gráficos, mapas, tabelas). */
+.titulo-partilhavel { position: relative; }
+.titulo-partilhavel[data-partilha] { padding-right: 124px; }
+.partilhar-seccao {
+  position: absolute; right: 0; top: 50%; z-index: 20; transform: translateY(-50%); display: none;
+  font-size: 1rem; font-weight: 400; font-stretch: normal; letter-spacing: normal; line-height: 1.2; text-transform: none;
+}
+.titulo-partilhavel[data-partilha] > .partilhar-seccao { display: block; }
+.partilhar-seccao .partilhar { display: block; margin: 0; }
+@media (max-width: 640px) {
+  .titulo-partilhavel[data-partilha] { padding-right: 46px; }
+  .partilhar-seccao .partilhar-botao { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
+  .partilhar-seccao .partilhar-texto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

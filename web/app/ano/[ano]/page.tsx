@@ -16,6 +16,7 @@ import "../ano.css";
 
 import { cartaoAno } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 type Params = { params: Promise<{ ano: string }> };
 
 export const dynamicParams = false;
@@ -231,7 +232,7 @@ export default async function AnoEmNumeros({ params }: Params) {
 
         <section className="an-seccao" aria-labelledby="an-lado">
           <div className="an-seccao-cabeca">
-            <h2 id="an-lado" className="titulo-seccao">{ano} ao lado de {ano - 1}</h2>
+            <TituloSeccao id="an-lado">{ano} ao lado de {ano - 1}</TituloSeccao>
             <p className="an-legenda">
               <span><i className="an-chave-ano" aria-hidden="true" />{ano}</span>
               <span><i className="an-chave-antes" aria-hidden="true" />{ano - 1}</span>
@@ -246,7 +247,7 @@ export default async function AnoEmNumeros({ params }: Params) {
         {(d.maximos.length > 0 || d.minimos.length > 0) && (
           <section className="an-seccao" aria-labelledby="an-recordes">
             <div className="an-seccao-cabeca">
-              <h2 id="an-recordes" className="titulo-seccao">
+              <TituloSeccao id="an-recordes">
                 Máximos e mínimos de sempre
                 <Info sobre="os máximos e mínimos de sempre">
                   Um valor de {ano} conta quando fica acima do mais alto, ou abaixo do mais baixo, de todos os valores anteriores da série, com as
@@ -254,7 +255,7 @@ export default async function AnoEmNumeros({ params }: Params) {
                   método (quebra de série), compara-se só com os valores depois da mudança. Nas séries em euros correntes, os máximos refletem
                   também a subida dos preços.
                 </Info>
-              </h2>
+              </TituloSeccao>
               <p className="an-legenda">
                 <span><i className="an-chave-bom" aria-hidden="true" />Bom sinal</span>
                 <span><i className="an-chave-mau" aria-hidden="true" />Mau sinal</span>
@@ -279,14 +280,14 @@ export default async function AnoEmNumeros({ params }: Params) {
         {(d.melhores.length > 0 || d.piores.length > 0) && (
           <section className="an-seccao" aria-labelledby="an-europa">
             <div className="an-seccao-cabeca">
-              <h2 id="an-europa" className="titulo-seccao">
+              <TituloSeccao id="an-europa">
                 Portugal na União Europeia
                 <Info sobre="o lugar de Portugal na UE">
                   Para cada indicador com comparação entre os 27 países da UE, conta-se quantos países estão melhor do que Portugal, no período mais
                   recente com valores ({ano - 1} ou {ano}). Só entram os indicadores em que é claro o que é melhor e onde Portugal fica entre os três
                   primeiros ou os três últimos. Países com valores iguais partilham o lugar.
                 </Info>
-              </h2>
+              </TituloSeccao>
               <p className="an-suave">Onde Portugal fica no topo ou no fundo da tabela, nos valores mais recentes.</p>
             </div>
             <div className="an-europa">
@@ -309,7 +310,7 @@ export default async function AnoEmNumeros({ params }: Params) {
 
         {(d.eleicoes.length > 0 || d.parlamento) && (
           <section className="an-seccao" aria-labelledby="an-politica">
-            <h2 id="an-politica" className="titulo-seccao">O ano político</h2>
+            <TituloSeccao id="an-politica">O ano político</TituloSeccao>
             {d.eleicoes.length > 0 && <ul className="an-eleicoes">{d.eleicoes.map((e) => <CartaoEleicao key={`${e.tipo}-${e.data}`} e={e} />)}</ul>}
             {d.parlamento && (
               <div className="an-parlamento">

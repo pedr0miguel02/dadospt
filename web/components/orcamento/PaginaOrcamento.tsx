@@ -17,6 +17,7 @@ import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/Sim
 
 import { cartaoOrcamento } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
 const dataExtensa = (iso: string) => {
@@ -94,14 +95,14 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       {dadosOrcamentoEstado() && <OrcamentoNumeros d={dadosOrcamentoEstado()!} ano={o.ano} />}
 
       <section className="parlamento-seccao" aria-labelledby="oe-partidos">
-        <h2 id="oe-partidos" className="titulo-seccao">
+        <TituloSeccao id="oe-partidos">
           Como vota cada partido
           <Info sobre="estas contas">
             À esquerda, as propostas que cada partido apresentou e quantas foram aprovadas (uma proposta conjunta conta para cada partido).
             À direita, o sentido de voto do partido em todas as votações de propostas de alteração, na comissão e no plenário; as
             ausências não contam.
           </Info>
-        </h2>
+        </TituloSeccao>
         <ul className="oe-partidos">
           {partidos.map((p) => {
             const total = p.favor + p.abstencao + p.contra;
@@ -128,13 +129,13 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
 
       {comVotos.length > 1 && (
         <section className="parlamento-seccao" aria-labelledby="oe-quem">
-          <h2 id="oe-quem" className="titulo-seccao">
+          <TituloSeccao id="oe-quem">
             Quem aprova as propostas de quem
             <Info sobre="esta conta">
               Para cada partido (nas linhas) e cada autor de propostas (nas colunas), a parte das votações das propostas desse autor em
               que o partido votou a favor. Com menos de {MIN_VOTACOES} votações, não se mostra a percentagem.
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="parlamento-nota mz-nota">Em cada linha, a percentagem de vezes que esse partido votou a favor das propostas do partido de cada coluna.</p>
           <div className="mz-caixa" tabIndex={0} role="region" aria-label="Matriz (desliza na horizontal)">
             <div className="mz" style={{ "--k": comPropostas.length } as React.CSSProperties} role="table" aria-label="Percentagem de votos a favor de cada partido nas propostas de cada autor">
@@ -170,7 +171,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       )}
 
       <section className="parlamento-seccao" aria-labelledby="oe-temas">
-        <h2 id="oe-temas" className="titulo-seccao">Por tema</h2>
+        <TituloSeccao id="oe-temas">Por tema</TituloSeccao>
         <ul className="oe-temas">
           {o.temas.map((t) => (
             <li key={t.tema}>
@@ -186,13 +187,13 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="oe-aprovadas">
-        <h2 id="oe-aprovadas" className="titulo-seccao">
+        <TituloSeccao id="oe-aprovadas">
           As propostas aprovadas
           <Info sobre="a lista">
             O título de cada proposta é o que a Assembleia regista: muitas vezes, o artigo da proposta de lei e o assunto. A ligação abre
             o texto da proposta no site da Assembleia.
           </Info>
-        </h2>
+        </TituloSeccao>
         <ListaAprovadas
           lista={o.lista_aprovadas}
           partidos={daEsquerdaParaADireita(comPropostas.map((s) => ({ sigla: s }))).map((x) => x.sigla)}

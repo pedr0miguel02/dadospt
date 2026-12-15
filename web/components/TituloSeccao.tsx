@@ -1,0 +1,136 @@
+"use client";
+
+/**
+ * O título de uma secção (h2.titulo-seccao) com o botão «Partilhar» à direita: a ligação abre a página nessa secção
+ * e a imagem é a secção tal como está à vista (lib/imagemSeccao.ts), com o título, a página, a fonte e a assinatura
+ * do Lusómetro. Assim, tudo o que tem um título na página se pode partilhar.
+ *
+ * O botão só aparece depois de a página carregar e não aparece nas secções que já têm o seu próprio «Partilhar»
+ * (gráficos, mapas, tabelas), que se vê quando a secção muda (há gráficos que só se desenham no navegador).
+ */
+import { useEffect, useRef, useState } from "react";
+
+import { Partilhar } from "./Partilhar";
+import { paraFicheiro, enderecoDe } from "@/lib/cartaoPartilha";
+import { fontePagina } from "@/lib/fontePagina";
+
+const FORA_DO_TEXTO = ".info, .partilhar, .partilhar-seccao, .sr-only, button, script, style";
+
+/** Texto de um elemento sem os ícones «i», os botões e o que só os leitores de ecrã leem, com um espaço entre blocos. */
+function textoLimpo(el: Element | null | undefined): string {
+  if (!el) return "";
+  const partes: string[] = [];
+  const ler = (n: Node) => {
+    if (n.nodeType === Node.TEXT_NODE) { partes.push(n.textContent ?? ""); return; }
+    if (n.nodeType !== Node.ELEMENT_NODE) return;
+    const e = n as Element;
+    if (e.matches(FORA_DO_TEXTO)) return;
+    const bloco = !/^inline/.test(getComputedStyle(e).display);
+    if (bloco) partes.push(" ");
+    e.childNodes.forEach(ler);
+    if (bloco) partes.push(" ");
+  };
+  el.childNodes.forEach(ler);
+  return partes.join("").replace(/\s+/g, " ").trim();
+}
+
+const COMECA_FONTE = /^Fontes?\b\s*:?/i;
+
+/** A nota da fonte dentro da secção (o último elemento cujo texto começa por «Fonte»), se houver. */
+function fonteDaSeccao(seccao: Element): Element | null {
+  const candidatos = Array.from(seccao.querySelectorAll("p, small, footer, figcaption, span, div, li"))
+    .filter((e) => COMECA_FONTE.test(textoLimpo(e)) && textoLimpo(e).length < 400);
+  // O mais pequeno dos que começam por «Fonte» (não a secção inteira, se esta começar assim)
+  const folhas = candidatos.filter((e) => !candidatos.some((o) => o !== e && e.contains(o)));
+  return folhas[folhas.length - 1] ?? null;
+}
+
+/**
+ * O que a imagem de um título leva: a secção onde ele está, ou só o bocado que vai do título até ao título
+ * seguinte, quando a mesma secção tem vários títulos.
+ */
+function partes(h: HTMLHeadingElement): { contentor: HTMLElement; fora: Set<Element> } {
+  const contentor = (h.closest("section") as HTMLElement | null) ?? (h.parentElement as HTMLElement);
+  const fora = new Set<Element>();
+  const outros = Array.from(contentor.querySelectorAll(".titulo-partilhavel")).filter((o) => o !== h);
+  const doMesmo = outros.filter((o) => ((o.closest("section") as HTMLElement | null) ?? o.parentElement) === contentor);
+  if (doMesmo.length) {
+    // O filho do contentor onde está o título e os seguintes, até ao próximo título
+    let bloco: Element = h;
+    while (bloco.parentElement && bloco.parentElement !== contentor) bloco = bloco.parentElement;
+    const filhos = Array.from(contentor.children);
+    const i = filhos.indexOf(bloco);
+    let fim = filhos.length;
+    for (let j = i + 1; j < filhos.length; j++) if (doMesmo.some((o) => filhos[j] === o || filhos[j].contains(o))) { fim = j; break; }
+    filhos.forEach((f, j) => { if (j < i || j >= fim) fora.add(f); });
+  }
+  return { contentor, fora };
+}
+
+function PartilharSeccao({ titulo }: { titulo: React.RefObject<HTMLHeadingElement | null> }) {
+
+  const nomeTitulo = () => textoLimpo(titulo.current);
+  const nomePagina = () => textoLimpo(document.querySelector("main h1")) || "Lusómetro";
+  const [nome, setNome] = useState("");
+  useEffect(() => {
+    const h = titulo.current;
+    if (!h) return;
+    setNome(nomeTitulo());
+    const s = partes(h).contentor;
+    let pedido = 0;
+    const ver = () => {
+      const { fora } = partes(h);
+      const propria = Array.from(s.querySelectorAll(".partilhar")).some((x) => !x.closest(".partilhar-seccao") && ![...fora].some((f) => f.contains(x)));
+      if (propria) h.removeAttribute("data-partilha");
+      else h.setAttribute("data-partilha", "");
+    };
+    ver();
+    const mo = new MutationObserver(() => { cancelAnimationFrame(pedido); pedido = requestAnimationFrame(ver); });
+    mo.observe(s, { childList: true, subtree: true });
+    return () => { mo.disconnect(); cancelAnimationFrame(pedido); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const imagem = async () => {
+    const h = titulo.current!;
+    const { contentor: s, fora } = partes(h);
+    const notaFonte = fonteDaSeccao(s);
+    let fonte = notaFonte ? textoLimpo(notaFonte) : fontePagina() ?? "";
+    if (fonte && !COMECA_FONTE.test(fonte)) fonte = `Fonte: ${fonte}`;
+    const { desenharSeccao } = await import("@/lib/imagemSeccao");
+    return desenharSeccao({
+      alvo: s,
+      titulo: nomeTitulo(),
+      subtitulo: nomePagina(),
+      fonte: fonte || "Lusómetro, a partir das fontes indicadas na página.",
+      endereco: enderecoDe(window.location.pathname),
+      excluir: (el) => el === h || el === notaFonte || fora.has(el) || el.matches(".partilhar, .partilhar-seccao, .info, .sr-only, .mapa-zoom-botoes, .mapa-zoom-aviso, [data-sem-imagem]"),
+    });
+  };
+
+  return (
+    <span className="partilhar-seccao">
+      <Partilhar
+        emLinha
+        objeto="seccao"
+        titulo={nome}
+        ligacao={() => {
+          const id = titulo.current?.id;
+          return `${window.location.href.split("#")[0]}${id ? `#${id}` : ""}`;
+        }}
+        imagem={imagem}
+        nomeFicheiro={() => `lusometro-${paraFicheiro(`${nomePagina()} ${nomeTitulo()}`)}.png`}
+      />
+    </span>
+  );
+}
+
+/** `base`: a classe do título (por omissão, a dos títulos de secção do site; "" para nenhuma). */
+export function TituloSeccao({ base = "titulo-seccao", className, children, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & { base?: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  return (
+    <h2 ref={ref} {...resto} className={[base, "titulo-partilhavel", className].filter(Boolean).join(" ")}>
+      {children}
+      <PartilharSeccao titulo={ref} />
+    </h2>
+  );
+}

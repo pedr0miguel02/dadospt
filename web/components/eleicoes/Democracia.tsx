@@ -17,6 +17,7 @@ import { nomeGoverno, type DadosDemocracia, type EventoD, type GovernoD } from "
 import { numero } from "@/lib/formato";
 import { corVar, ordemEspetro, partido } from "@/lib/partidos";
 import { dataLonga } from "@/lib/periodos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const DIA = 86_400_000;
 /** A sigla do partido na data: o CDS só passou a chamar-se CDS-PP em 1993. */
@@ -394,13 +395,13 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="dm-pms">
-        <h2 id="dm-pms" className="titulo-seccao">
+        <TituloSeccao id="dm-pms">
           Quem chefiou o Governo
           <Info sobre="os primeiros-ministros">
             Uma linha por primeiro-ministro, pela ordem em que chegou ao cargo, com os seus governos na mesma régua do tempo. À
             direita, os dias como primeiro-ministro até ao dia escolhido (a soma dos dias dos seus governos).
           </Info>
-        </h2>
+        </TituloSeccao>
         <ol className="dm-pms" style={{ "--agora": `${agoraPct}%` } as React.CSSProperties}>
           <li className="dm-pms-eixo" aria-hidden="true">
             <span />

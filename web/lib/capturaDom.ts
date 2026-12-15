@@ -1,0 +1,318 @@
+/**
+ * A fotografia de um bocado da página (uma secção) para as imagens de partilha, sem bibliotecas: copia os elementos
+ * com o estilo que o navegador calculou para dentro de um SVG (foreignObject), com as letras e as imagens embutidas,
+ * e desenha esse SVG num canvas. Só corre no navegador, quando se pede a imagem.
+ *
+ * As imagens de partilha são sempre claras: se a página estiver escura, o tema claro aplica-se só durante a cópia
+ * dos estilos, que é síncrona (o ecrã não chega a mudar).
+ */
+
+type Estilos = Map<string, string>;
+
+const NS_XHTML = "http://www.w3.org/1999/xhtml";
+const NS_SVG = "http://www.w3.org/2000/svg";
+
+/** Propriedades que não se copiam: animações (no SVG voltariam ao início), interação e o desenho dos caminhos (já está no atributo). */
+const IGNORAR = /^(animation|transition|will-change|cursor|pointer-events|user-select|-webkit-user-select|touch-action|-webkit-tap-highlight-color|caret-color|d$|view-transition|scroll-|overscroll)/;
+
+/** Elementos de SVG que não se desenham sozinhos mas que outros usam. */
+const DEFINICOES = /^(defs|lineargradient|radialgradient|stop|clippath|mask|pattern|symbol|marker|filter|fe[a-z]+)$/i;
+
+let sandbox: HTMLIFrameElement | null = null;
+const defeitos = new Map<string, Estilos>();
+
+function lerEstilos(cs: CSSStyleDeclaration): Estilos {
+  const m: Estilos = new Map();
+  for (let i = 0; i < cs.length; i++) {
+    const p = cs[i];
+    if (!IGNORAR.test(p)) m.set(p, cs.getPropertyValue(p));
+  }
+  return m;
+}
+
+/** O estilo de um elemento sem nenhuma folha de estilos (num iframe vazio), para só copiar o que muda. */
+function estiloPorDefeito(el: Element): Estilos {
+  const chave = `${el.namespaceURI}|${el.localName}`;
+  const ja = defeitos.get(chave);
+  if (ja) return ja;
+  if (!sandbox) {
+    sandbox = document.createElement("iframe");
+    sandbox.setAttribute("aria-hidden", "true");
+    sandbox.tabIndex = -1;
+    sandbox.style.cssText = "position:fixed;left:-10000px;top:0;width:10px;height:10px;border:0;visibility:hidden";
+    document.body.appendChild(sandbox);
+  }
+  const doc = sandbox.contentDocument!;
+  if (!doc.body) doc.write("<!doctype html><html><body></body></html>");
+  let novo: Element;
+  if (el.namespaceURI === NS_SVG && el.localName !== "svg") {
+    const svg = doc.createElementNS(NS_SVG, "svg");
+    novo = doc.createElementNS(NS_SVG, el.localName);
+    svg.appendChild(novo);
+    doc.body.appendChild(svg);
+  } else {
+    novo = el.namespaceURI === NS_SVG ? doc.createElementNS(NS_SVG, "svg") : doc.createElement(el.localName);
+    doc.body.appendChild(novo);
+  }
+  const m = lerEstilos(sandbox.contentWindow!.getComputedStyle(novo));
+  ((novo.parentNode === doc.body ? novo : novo.parentNode) as Element).remove();
+  defeitos.set(chave, m);
+  return m;
+}
+
+function paraDataUrl(blob: Blob): Promise<string> {
+  return new Promise((ok, falha) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result as string);
+    r.onerror = () => falha(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+const cacheUrls = new Map<string, Promise<string | null>>();
+function embutir(url: string): Promise<string | null> {
+  if (url.startsWith("data:")) return Promise.resolve(url);
+  let p = cacheUrls.get(url);
+  if (!p) {
+    p = fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject())).then(paraDataUrl).catch(() => null);
+    cacheUrls.set(url, p);
+  }
+  return p;
+}
+
+/** As letras do site (só as de alfabeto latino), embutidas para o SVG as usar. */
+let letrasCss: Promise<string> | null = null;
+function letrasEmbutidas(): Promise<string> {
+  if (letrasCss) return letrasCss;
+  letrasCss = (async () => {
+    const regras: CSSFontFaceRule[] = [];
+    for (const folha of Array.from(document.styleSheets)) {
+      let lista: CSSRuleList;
+      try { lista = folha.cssRules; } catch { continue; }
+      const ver = (rs: CSSRuleList) => {
+        for (const r of Array.from(rs)) {
+          if (r instanceof CSSFontFaceRule) regras.push(r);
+          else if ("cssRules" in r && (r as CSSGroupingRule).cssRules) ver((r as CSSGroupingRule).cssRules);
+        }
+      };
+      ver(lista);
+    }
+    // Só os bocados das letras com o alfabeto latino (o «A» e o «ã»); o Chrome escreve os intervalos sem zeros (U+0-FF)
+    const cobre = (u: string, cp: number) => u.split(",").some((parte) => {
+      const m = /U\+([0-9A-F?]+)(?:-([0-9A-F]+))?/i.exec(parte.trim());
+      if (!m) return false;
+      const a = parseInt(m[1].replace(/\?/g, "0"), 16), b = m[2] ? parseInt(m[2], 16) : parseInt(m[1].replace(/\?/g, "F"), 16);
+      return cp >= a && cp <= b;
+    });
+    const latinas = regras.filter((r) => {
+      const u = r.style.getPropertyValue("unicode-range");
+      return !u || cobre(u, 0x41) || cobre(u, 0xe3) || cobre(u, 0x2013);
+    });
+    const partes = await Promise.all(latinas.map(async (r) => {
+      const src = r.style.getPropertyValue("src");
+      const m = /url\(["']?([^"')]+)["']?\)\s*format\(["']?woff2/i.exec(src) ?? /url\(["']?([^"')]+)["']?\)/.exec(src);
+      if (!m) return "";
+      const absoluto = new URL(m[1], (r.parentStyleSheet?.href) ?? location.href).href;
+      const dados = await embutir(absoluto);
+      if (!dados) return "";
+      return r.cssText.replace(/src:[^;]+;/, `src: url("${dados}") format("woff2");`);
+    }));
+    return partes.join("\n");
+  })();
+  return letrasCss;
+}
+
+interface Opcoes {
+  /** Elementos que não entram na imagem (o título, que vai na moldura, e os botões). */
+  excluir?: (el: Element) => boolean;
+  /** Largura máxima do canvas, em píxeis. */
+  larguraMaxima?: number;
+  /** Escala pedida (píxeis do canvas por píxel CSS). */
+  escala: number;
+}
+
+/** Copia o elemento e devolve o canvas com o desenho, à escala pedida. */
+export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: HTMLCanvasElement; largura: number; altura: number }> {
+  const raiz = document.documentElement;
+  const temaAntes = raiz.getAttribute("data-theme");
+  const semTransicoes = document.createElement("style");
+  semTransicoes.textContent = "*,*::before,*::after{transition:none!important}";
+  const pseudo: string[] = [];
+  const imagens: { el: Element; atributo: string; url: string }[] = [];
+  const urlsCss: { el: HTMLElement | SVGElement; prop: string; valor: string }[] = [];
+  let contador = 0;
+  let largura = 0, altura = 0;
+  // url("https://…/esta-pagina#id") → url("#id"): referências a desenhos dentro da própria secção
+  const ESTA_PAGINA = new RegExp(`url\\(["']?${location.href.split("#")[0].replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}#`, "g");
+  let copia: Element;
+
+  // --- 1. Cópia síncrona, com o tema claro (o ecrã não muda durante uma tarefa síncrona) ---------------------------
+  document.head.appendChild(semTransicoes);
+  if (temaAntes !== "light") raiz.setAttribute("data-theme", "light");
+  try {
+    const caixa = alvo.getBoundingClientRect();
+    let extra = 0;
+
+    /** O estilo a pôr no elemento copiado: o que difere do normal ou do elemento pai (propriedades herdadas). */
+    const estiloCopiado = (el: Element, cs: CSSStyleDeclaration, paiEstilo: Estilos | null, meu = lerEstilos(cs), novo?: Element): string[] => {
+      const base = estiloPorDefeito(el);
+      const css: string[] = [];
+      for (const [p, v0] of meu) {
+        if (v0 === base.get(p) && (!paiEstilo || v0 === paiEstilo.get(p))) continue;
+        const v = v0.includes("url(") ? v0.replace(ESTA_PAGINA, 'url("#') : v0;
+        if (/url\(\s*(?!["']?#)/.test(v)) {
+          if (novo) urlsCss.push({ el: novo as HTMLElement, prop: p, valor: v });
+          continue;
+        }
+        css.push(`${p}:${v}`);
+      }
+      return css;
+    };
+
+    const copiar = (no: Node, paiEstilo: Estilos | null): Node | null => {
+      if (no.nodeType === Node.TEXT_NODE) return no.cloneNode(false);
+      if (no.nodeType !== Node.ELEMENT_NODE) return null;
+      const el = no as Element;
+      const nome = el.localName;
+      if (["script", "noscript", "template", "iframe", "style", "link", "dialog"].includes(nome)) return null;
+      const cs = getComputedStyle(el);
+      // O que fica de fora (o título, os botões) fica invisível mas no mesmo lugar e do mesmo tamanho: tirá-lo
+      // mudaria a arrumação das grelhas, que vêm com as medidas do ecrã
+      if (el !== alvo && o.excluir?.(el)) {
+        if (cs.display === "none") return null;
+        const r = el.getBoundingClientRect();
+        const vazio = el.namespaceURI === NS_SVG ? document.createElementNS(NS_SVG, "g") : document.createElementNS(NS_XHTML, "span");
+        if (el.namespaceURI === NS_SVG) return vazio;
+        const css = [...estiloCopiado(el, cs, paiEstilo)].filter((c) => !/^(display|visibility|width|height|box-sizing):/.test(c));
+        css.push(`display:${/^inline$|^contents$/.test(cs.display) ? "inline-block" : cs.display === "inline-flex" || cs.display === "inline-grid" ? "inline-block" : "block"}`,
+          "visibility:hidden", `width:${r.width}px`, `height:${r.height}px`, "box-sizing:border-box");
+        vazio.setAttribute("style", css.join(";"));
+        return vazio;
+      }
+      // Escondidos ficam de fora; as definições dos SVG (gradientes, recortes, símbolos) ficam sempre
+      if (cs.display === "none" && !(el.namespaceURI === NS_SVG && (DEFINICOES.test(nome) || el.closest("defs")))) return null;
+
+      let novo: Element;
+      if (nome === "canvas") {
+        novo = document.createElementNS(NS_XHTML, "img");
+        try { novo.setAttribute("src", (el as HTMLCanvasElement).toDataURL()); } catch { /* canvas de outra origem */ }
+      } else {
+        novo = el.cloneNode(false) as Element;
+      }
+      novo.removeAttribute("id"); // ids repetidos não fazem mal, mas os do resto da página podiam colidir
+      if (el.id && el.closest("svg")) novo.setAttribute("id", el.id); // dentro de um SVG, os ids servem (gradientes, recortes)
+      for (const a of ["class", "tabindex", "aria-describedby", "aria-labelledby", "aria-controls", "title", "loading", "srcset", "sizes"]) novo.removeAttribute(a);
+      for (const a of Array.from(novo.attributes)) if (a.name.startsWith("on") || a.name.startsWith("data-")) novo.removeAttribute(a.name);
+
+      const meu = lerEstilos(cs);
+      const css = estiloCopiado(el, cs, paiEstilo, meu, novo);
+      // Caixas com barra de deslocamento: na imagem, mostram tudo
+      const he = el as HTMLElement;
+      if (he.scrollWidth > he.clientWidth + 1 && /auto|scroll/.test(cs.overflowX)) {
+        css.push("overflow:visible", `width:${he.scrollWidth}px`, "max-width:none");
+        extra = Math.max(extra, he.scrollWidth - he.clientWidth);
+      } else if (he.scrollHeight > he.clientHeight + 1 && /auto|scroll/.test(cs.overflowY) && el !== alvo) {
+        css.push("overflow:visible", `height:${he.scrollHeight}px`, "max-height:none");
+      }
+      if (el === alvo) css.push("margin:0", "position:relative", "left:0", "top:0", "transform:none");
+      novo.setAttribute("style", css.join(";"));
+
+      // ::before e ::after
+      for (const qual of ["::before", "::after"] as const) {
+        const ps = getComputedStyle(el, qual);
+        const conteudo = ps.getPropertyValue("content");
+        if (!conteudo || conteudo === "none" || conteudo === "normal") continue;
+        const classe = `cap${++contador}`;
+        novo.setAttribute("class", `${novo.getAttribute("class") ?? ""} ${classe}`.trim());
+        const pm = lerEstilos(ps);
+        const baseSpan = estiloPorDefeito(document.createElement("span"));
+        const regras = [...pm].filter(([p, v]) => v !== baseSpan.get(p) || v !== meu.get(p) || p === "content").map(([p, v]) => `${p}:${v}`);
+        pseudo.push(`.${classe}${qual}{${regras.join(";")}}`);
+      }
+
+      // Valores dos campos e imagens
+      if (el instanceof HTMLInputElement) {
+        if (el.type === "checkbox" || el.type === "radio") { if (el.checked) novo.setAttribute("checked", ""); else novo.removeAttribute("checked"); }
+        else novo.setAttribute("value", el.value);
+      }
+      if (el instanceof HTMLOptionElement && el.selected) novo.setAttribute("selected", "");
+      if (el instanceof HTMLImageElement && el.currentSrc) imagens.push({ el: novo, atributo: "src", url: el.currentSrc });
+      if (nome === "image" && el.namespaceURI === NS_SVG) {
+        const href = el.getAttribute("href") ?? el.getAttribute("xlink:href");
+        if (href) imagens.push({ el: novo, atributo: "href", url: new URL(href, location.href).href });
+      }
+
+      for (const filho of Array.from(el.childNodes)) {
+        const c = copiar(filho, meu);
+        if (c) novo.appendChild(c);
+      }
+      return novo;
+    };
+
+    copia = copiar(alvo, null) as Element;
+    largura = Math.ceil(caixa.width + extra);
+    altura = Math.ceil(Math.max(caixa.height, alvo.scrollHeight));
+
+    // <use> que aponta para um desenho fora da secção: leva-se uma cópia
+    for (const u of Array.from(copia.querySelectorAll("use"))) {
+      const ref = (u.getAttribute("href") ?? u.getAttribute("xlink:href") ?? "").replace(/^.*#/, "");
+      if (!ref || copia.querySelector(`[id="${CSS.escape(ref)}"]`)) continue;
+      const original = document.getElementById(ref);
+      if (!original) continue;
+      const defs = document.createElementNS(NS_SVG, "svg");
+      defs.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
+      defs.appendChild(original.cloneNode(true));
+      copia.appendChild(defs);
+    }
+  } finally {
+    // Volta o tema, com um cálculo de estilo antes de as transições voltarem (para nada se animar)
+    if (temaAntes === null) raiz.removeAttribute("data-theme");
+    else raiz.setAttribute("data-theme", temaAntes);
+    void raiz.offsetHeight;
+    semTransicoes.remove();
+  }
+
+  // --- 2. Imagens e letras embutidas -------------------------------------------------------------------------------
+  await Promise.all([
+    ...imagens.map(async (i) => { const d = await embutir(i.url); if (d) i.el.setAttribute(i.atributo, d); else i.el.removeAttribute(i.atributo); }),
+    ...urlsCss.map(async (u) => {
+      let v = u.valor;
+      for (const m of v.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+        const d = await embutir(new URL(m[1], location.href).href);
+        v = v.replace(m[0], d ? `url("${d}")` : "none");
+      }
+      u.el.setAttribute("style", `${u.el.getAttribute("style") ?? ""};${u.prop}:${v}`);
+    }),
+  ]);
+  const letras = await letrasEmbutidas();
+
+  // --- 3. SVG e canvas ---------------------------------------------------------------------------------------------
+  const embrulho = document.createElementNS(NS_XHTML, "div");
+  embrulho.setAttribute("style", `width:${largura}px;height:${altura}px;overflow:visible`);
+  const estilo = document.createElementNS(NS_XHTML, "style");
+  estilo.textContent = `${letras}\n${pseudo.join("\n")}`;
+  embrulho.appendChild(estilo);
+  embrulho.appendChild(copia!);
+  const xhtml = new XMLSerializer().serializeToString(embrulho);
+
+  let escala = o.escala;
+  if (o.larguraMaxima) escala = Math.min(escala, o.larguraMaxima / largura);
+  escala = Math.min(escala, Math.sqrt(30e6 / (largura * altura))); // até 30 milhões de píxeis
+  const W = Math.round(largura * escala), H = Math.round(altura * escala);
+  const svg = `<svg xmlns="${NS_SVG}" width="${W}" height="${H}" viewBox="0 0 ${largura} ${altura}"><foreignObject x="0" y="0" width="${largura}" height="${altura}">${xhtml}</foreignObject></svg>`;
+
+  const img = new Image();
+  img.width = W;
+  img.height = H;
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  await img.decode();
+  // O Safari às vezes só aplica as letras embutidas à segunda vez
+  await new Promise((r) => setTimeout(r, 60));
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Este navegador não consegue desenhar a imagem.");
+  ctx.drawImage(img, 0, 0, W, H);
+  return { canvas, largura, altura };
+}

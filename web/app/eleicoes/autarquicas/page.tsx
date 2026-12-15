@@ -9,6 +9,7 @@ import { concelhos, DISTRITOS } from "@/lib/territorio";
 
 import { cartaoAutarquicas } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Eleições autárquicas",
   description: "Resultados de todas as eleições autárquicas, desde 1976, em cada concelho e freguesia: Câmara, Assembleia Municipal e Assembleia de Freguesia, votos, percentagens, mandatos e participação, com mapa e câmaras ganhas por força política.",
@@ -52,7 +53,7 @@ export default async function PaginaAutarquicas() {
         )}
         {ultima && penultima && (
           <section className="ele-seccao mud-seccao" aria-labelledby="ele-mudancas">
-            <h2 id="ele-mudancas">As câmaras que mudaram de mãos em {ultima.data.slice(0, 4)}</h2>
+            <TituloSeccao base="" id="ele-mudancas">As câmaras que mudaram de mãos em {ultima.data.slice(0, 4)}</TituloSeccao>
             <MudancasCamaras antes={penultima} agora={ultima} concelhos={lista} />
           </section>
         )}

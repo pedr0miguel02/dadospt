@@ -15,6 +15,7 @@ import { compararNomes } from "@/lib/ordem";
 
 import { LinhaEurostat, type FonteExtra } from "./ResumosEurostat";
 import { LinhaINE } from "./ResumosINE";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 type Item = { eu: false; i: ItemINETema; t: string; s: string; texto: string } | { eu: true; fonte: FonteExtra; i: ItemEurostat; t: string; s: string; texto: string };
 
@@ -77,7 +78,7 @@ export function IndicadoresINETema({ itens: doINE, eurostat = [], bportugal = []
 
   return (
     <section className="ine-tema" aria-labelledby="t-ine-tema">
-      <h2 id="t-ine-tema" className="titulo-seccao">Mais indicadores</h2>
+      <TituloSeccao id="t-ine-tema">Mais indicadores</TituloSeccao>
       <p className="seccao-nota">
         Outros {numeroPT(itens.length)} indicadores sobre {tema.toLowerCase()}, agrupados por assunto. O valor mais recente
         de cada um é lido na fonte quando abre o grupo.

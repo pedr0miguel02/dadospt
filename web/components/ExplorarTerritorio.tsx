@@ -16,6 +16,7 @@ import { IconeTema } from "./IconeTema";
 import { ListaPendente } from "./ListaPendente";
 import { PorDistrito } from "./PorDistrito";
 import { PorTerritorio } from "./PorTerritorio";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 type Carregado = { tipo: "mapa"; d: MapaDados } | { tipo: "distrito"; d: PorDistritoDados } | "erro";
 
@@ -76,7 +77,7 @@ export function ExplorarTerritorio({ tipo, indicadores }: { tipo: TipoTerritorio
       </nav>
       <div className="europa-resultado">
         <div className="territorio-cabeca">
-          <h2>{ind.nome}</h2>
+          <TituloSeccao base="">{ind.nome}</TituloSeccao>
           <Link href={ind.href}>Página do indicador</Link>
         </div>
         {!atual ? (

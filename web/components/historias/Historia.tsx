@@ -9,6 +9,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 
 import { numero } from "@/lib/formato";
 import type { PassoH, SerieH } from "@/lib/historias";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** "**assim**" → <strong>assim</strong> */
 function Texto({ t }: { t: string }) {
@@ -200,7 +201,7 @@ export function HistoriaPassos({ passos }: { passos: PassoH[] }) {
           <section key={k} ref={(el) => { refs.current[k] = el; }} data-indice={k} className="hi-passo" data-ativo={k === ativo ? "" : undefined}
             aria-labelledby={`hi-p-${k}`}>
             <div className="hi-cartao">
-              <h2 id={`hi-p-${k}`}>{p.titulo}</h2>
+              <TituloSeccao base="" id={`hi-p-${k}`}>{p.titulo}</TituloSeccao>
               <p><Texto t={p.texto} /></p>
             </div>
           </section>

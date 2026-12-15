@@ -13,6 +13,7 @@ import { BarrasPeriodos, type PeriodoBarra } from "@/components/GraficosPeriodo"
 import { Info } from "@/components/Info";
 import { contasDaCamara, dadosContas, dadosFfd, dadosTrabalhadores, financasDaCamara } from "@/lib/autarquias";
 import { MESES, MESES_CURTOS } from "@/lib/calendario";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const eur = (v: number) => (v >= 999_995_000
   ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
@@ -80,7 +81,7 @@ export function FinancasCamara({ codigo, nome }: { codigo: string; nome: string 
 
   return (
     <section className="ct-camara cm-camara" aria-labelledby="cm-camara-titulo">
-      <h2 id="cm-camara-titulo">Finanças da Câmara Municipal</h2>
+      <TituloSeccao base="" id="cm-camara-titulo">Finanças da Câmara Municipal</TituloSeccao>
       {contas.length > 0 && (
         <>
           <h3 className="mt-concelho-sub">De onde vem e para onde vai o dinheiro</h3>

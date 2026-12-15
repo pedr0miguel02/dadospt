@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { partesDoValor, valorComUnidade } from "@/lib/formato";
 import { minuscula } from "@/lib/texto";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** Valor curto, para não repetir a unidade: "82,9 %", "1 234 €", "82,5". */
 function curto(v: number, unidade: string, casas: number): string {
@@ -145,7 +146,7 @@ export function PortugalEntre27({ linhas, titulo = "Portugal entre os 27" }: { l
   return (
     <figure ref={raiz} className="ue27" aria-labelledby="ue27-titulo" data-fase={fase}>
       <div className="ue27-cabeca">
-        <h2 id="ue27-titulo" className="titulo-seccao ue27-titulo">{titulo}</h2>
+        <TituloSeccao id="ue27-titulo" className="ue27-titulo">{titulo}</TituloSeccao>
         <p className="ue27-legenda" aria-hidden="true">
           <span><i className="ue27-chave-pt" />Portugal</span>
           <span><i className="ue27-chave-ponto" />Outro Estado-{"\u2060"}membro</span>

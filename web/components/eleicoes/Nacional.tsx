@@ -34,6 +34,7 @@ import { MapaVencedores, type AreaMapa } from "./MapaVencedores";
 import { NOMES_CIRCULOS, Numeros } from "./Numeros";
 import { Simbolos } from "./Pecas";
 import { pct, TabelaResultados } from "./Tabela";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export type TipoNacional = "legislativas" | "presidenciais" | "europeias";
 
@@ -325,7 +326,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       <section className="ele-seccao" aria-labelledby="ele-resultados">
         <header className="ele-cabeca ele-entra" key={`${e.id}|${lugar}`}>
-          <h2 id="ele-resultados">{lugar}</h2>
+          <TituloSeccao base="" id="ele-resultados">{lugar}</TituloSeccao>
           <p className="ele-cabeca-data">{subLugar ? `${subLugar[0].toUpperCase()}${subLugar.slice(1)}. ` : ""}{tituloTipo(tipo)}, {dataPorExtenso(e.data)}</p>
         </header>
         {carregando ? (
@@ -437,13 +438,13 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       {fregsConc && concelho && !fregValida && Object.keys(fregsConc).length > 0 && (
         <section className="ele-seccao" aria-labelledby="ele-freg">
-          <h2 id="ele-freg">Freguesias do concelho de {conc?.nome}</h2>
+          <TituloSeccao base="" id="ele-freg">Freguesias do concelho de {conc?.nome}</TituloSeccao>
           <Freguesias fregs={fregsConc} pr={pr ? e.id : undefined} realce={realce} chave={chave} onEscolher={setFreguesia} />
         </section>
       )}
 
       {(seriesPartidos.length > 0 || temPart) && <section className="ele-seccao" aria-labelledby="ele-evolucao">
-        <h2 id="ele-evolucao">Evolução {concelho ? `no concelho de ${conc?.nome}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</h2>
+        <TituloSeccao base="" id="ele-evolucao">Evolução {concelho ? `no concelho de ${conc?.nome}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
         {concelho && Object.keys(porConcelho).length < eleicoes.length && <p className="ele-nota">A carregar as eleições anteriores…</p>}
         {seriesPartidos.length > 0 && (
           <>
@@ -458,7 +459,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       <section className="ele-seccao" aria-labelledby="ele-mapa">
         <div className="ele-titulo-linha">
-          <h2 id="ele-mapa">Quem ficou à frente{realce ? `: onde ganhou ${nomeRealce}` : ""}</h2>
+          <TituloSeccao base="" id="ele-mapa">Quem ficou à frente{realce ? `: onde ganhou ${nomeRealce}` : ""}</TituloSeccao>
           {realce && <button type="button" className="ele-botao" onClick={() => setRealce(null)}>Mostrar todos</button>}
         </div>
         {realce && <p className="ele-lead" aria-live="polite"><strong>{nomeRealce}</strong> ficou à frente em {ganhosRealce || "nenhuma área deste âmbito"}.</p>}

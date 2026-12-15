@@ -14,6 +14,7 @@ import type { IndicadorHospital, Instituicao } from "@/lib/hospitais";
 import { numero } from "@/lib/formato";
 import { caixaDe, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const REGIOES: Record<string, string> = { LVT: "Lisboa e Vale do Tejo" };
 const regiao = (r: string) => REGIOES[r] ?? r;
@@ -170,7 +171,7 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
 
           {inst && <Ficha inst={inst} d={dEscolhida} indicadores={indicadores} ordens={ordens} ativo={i.id} onIndicador={setId} />}
 
-          <h2 className="hs-titulo">{i.nome}: {i.polaridade === "neutra" ? "do mais alto para o mais baixo" : "do melhor para o pior"}</h2>
+          <TituloSeccao base="hs-titulo">{i.nome}: {i.polaridade === "neutra" ? "do mais alto para o mais baixo" : "do melhor para o pior"}</TituloSeccao>
           <ol className="hs-lista">
             {ordem.map(({ x, lugar, grupo: g }) => (
               <li key={x.n} data-sel={x.n === escolhida || undefined} data-perto={pertoSet.has(x.n) || undefined}>

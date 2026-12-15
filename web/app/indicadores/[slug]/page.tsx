@@ -36,6 +36,7 @@ import type { Agregacao, Frequencia, SerieCliente } from "@/lib/tipos";
 import { maiorPalavra, semJuntor } from "@/lib/texto";
 import { NOME_TEMA } from "@/lib/temas";
 import { URL_SITE } from "@/lib/site";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export const dynamicParams = false;
 
@@ -208,7 +209,7 @@ export default async function PaginaIndicador({ params }: Params) {
           <NavLocal seccoes={seccoes} titulo={f.nome} />
 
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <h2 id="t-evolucao" className="titulo-seccao">Evolução</h2>
+            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
             <Explorador
               vistas={m.vistas}
               eventos={EVENTOS}
@@ -221,13 +222,13 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {m.composicoes.map((c, i) => (
           <section key={c.titulo} id={i === 0 ? "reparticao" : undefined} className="seccao-indicador" aria-labelledby={`t-comp-${i}`}>
-            <h2 id={`t-comp-${i}`} className="titulo-seccao">
+            <TituloSeccao id={`t-comp-${i}`}>
               {c.titulo}
               <Info sobre="esta repartição">
                 Valores publicados pela fonte, em percentagem do total
                 {c.outras.length ? `, para Portugal, ${c.outras.map((o) => (o.rotulo === "União Europeia" ? "a União Europeia" : o.rotulo)).join(" e ")}` : ""}.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Composicao c={c} />
           </section>
         ))}
@@ -236,21 +237,21 @@ export default async function PaginaIndicador({ params }: Params) {
           <section id="uls" className="seccao-indicador" aria-labelledby="t-uls">
             {m.unidades.titulo === "Hospital" ? (
               <>
-                <h2 id="t-uls" className="titulo-seccao">
+                <TituloSeccao id="t-uls">
                   Por hospital
                   <Info sobre="os valores por hospital">
                     Os valores de cada hospital, como o Portal da Transparência do SNS os publica. Na maior parte dos casos, há
                     valores desde {p.freq === "anual" ? "2024" : "janeiro de 2024"}, quando os hospitais passaram a fazer parte das
                     ULS: cada ULS aparece pelo nome da região que serve. O Hospital de Cascais e os IPO aparecem à parte.
                   </Info>
-                </h2>
+                </TituloSeccao>
               </>
             ) : (
               <>
-                <h2 id="t-uls" className="titulo-seccao">
+                <TituloSeccao id="t-uls">
                   Por Unidade Local de Saúde
                   <Info sobre="uma Unidade Local de Saúde">Os valores de cada ULS, como o Portal da Transparência do SNS os publica. Por ULS, há valores desde janeiro de 2024, quando as ULS passaram a cobrir todo o continente.</Info>
-                </h2>
+                </TituloSeccao>
               </>
             )}
             <PorULS grupo={m.unidades} nome={f.nome} unidade={f.unidade} />
@@ -259,13 +260,13 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {m.paises && (
           <section id="paises" className="seccao-indicador" aria-labelledby="t-paises">
-            <h2 id="t-paises" className="titulo-seccao">
+            <TituloSeccao id="t-paises">
               Por país {/^Importações/.test(f.nome) ? "de origem" : "de destino"}
               <Info sobre="os valores por país">
                 {/serviços/.test(f.nome) ? "Os serviços" : "Os bens"} que Portugal {/^Importações/.test(f.nome) ? "compra a" : "vende a"} cada país.
                 Escolha um país e junte-lhe outros para comparar. Os principais países têm valores por mês; os restantes, só por ano.
               </Info>
-            </h2>
+            </TituloSeccao>
             <PorPais
               grupo={m.paises}
               mensal={m.paisesMensal}
@@ -278,42 +279,42 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {distritos && (
           <section id="distritos" className="seccao-indicador" aria-labelledby="t-distritos">
-            <h2 id="t-distritos" className="titulo-seccao">Por distrito</h2>
+            <TituloSeccao id="t-distritos">Por distrito</TituloSeccao>
             <PorDistrito dados={distritos} nome={f.nome} />
           </section>
         )}
 
         {mapa && (
           <section id={idMapa} className="seccao-indicador" aria-labelledby={`t-${idMapa}`}>
-            <h2 id={`t-${idMapa}`} className="titulo-seccao">{tituloMapa}</h2>
+            <TituloSeccao id={`t-${idMapa}`}>{tituloMapa}</TituloSeccao>
             <PorTerritorio dados={mapa} nome={f.nome} />
           </section>
         )}
 
         {semanas && (
           <section id="ano-a-ano" className="seccao-indicador" aria-labelledby="t-ano-a-ano">
-            <h2 id="t-ano-a-ano" className="titulo-seccao">Ano a ano</h2>
+            <TituloSeccao id="t-ano-a-ano">Ano a ano</TituloSeccao>
             <SemanasObitos pontos={semanas} />
           </section>
         )}
 
         {desemprego && (
           <section id="quem" className="seccao-indicador" aria-labelledby="t-quem">
-            <h2 id="t-quem" className="titulo-seccao">Quem está inscrito</h2>
+            <TituloSeccao id="t-quem">Quem está inscrito</TituloSeccao>
             <QuemInscrito d={desemprego} />
           </section>
         )}
 
         {curva && (
           <section id="curva" className="seccao-indicador" aria-labelledby="t-curva">
-            <h2 id="t-curva" className="titulo-seccao">A curva</h2>
+            <TituloSeccao id="t-curva">A curva</TituloSeccao>
             <CurvaRendimentos dias={curva.dias} prazos={curva.prazos} />
           </section>
         )}
 
         {pir && (
           <section id="idades" className="seccao-indicador" aria-labelledby="t-idades">
-            <h2 id="t-idades" className="titulo-seccao">Estrutura etária</h2>
+            <TituloSeccao id="t-idades">Estrutura etária</TituloSeccao>
             <Piramide dados={pir} />
           </section>
         )}
@@ -321,7 +322,7 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {eur && (
           <section id="europa" className="seccao-indicador" aria-labelledby="t-europa">
-            <h2 id="t-europa" className="titulo-seccao">{eur.ambito === "UE" ? "Na União Europeia" : "Na Zona Euro"}</h2>
+            <TituloSeccao id="t-europa">{eur.ambito === "UE" ? "Na União Europeia" : "Na Zona Euro"}</TituloSeccao>
             <EuropaFaixa todos={europeus} />
             {dispersaoDesde && (
               <p className="ligacao-dispersao">
@@ -335,13 +336,13 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {revisoes.length > 0 && (
           <section id="revisoes" className="seccao-indicador" aria-labelledby="t-revisoes">
-            <h2 id="t-revisoes" className="titulo-seccao">Revisões da fonte</h2>
+            <TituloSeccao id="t-revisoes">Revisões da fonte</TituloSeccao>
             <Revisoes revisoes={revisoes} unidade={p.unidade} casas={p.casas} freq={p.freq} />
           </section>
         )}
 
         <section id="ficha" className="seccao-indicador ficha" aria-labelledby="t-ficha">
-          <h2 id="t-ficha" className="titulo-seccao">Ficha técnica</h2>
+          <TituloSeccao id="t-ficha">Ficha técnica</TituloSeccao>
           <dl className="ficha-lista">
             <div className="ficha-larga"><dt>Fonte</dt><dd>{f.fonte.url ? <a href={f.fonte.url}>{citacao}</a> : citacao}</dd></div>
             {onde && onde.escolhas.length > 0 && (
@@ -410,7 +411,7 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {relacionados.length > 0 && (
           <section className="relacionados" aria-labelledby="relacionados">
-            <h2 id="relacionados" className="titulo-seccao">Outros indicadores do tema {tema}</h2>
+            <TituloSeccao id="relacionados">Outros indicadores do tema {tema}</TituloSeccao>
             <ListaResumos itens={relacionados} morfar />
           </section>
         )}

@@ -13,6 +13,7 @@ import type { Posto } from "@/lib/combustiveis";
 import { numero } from "@/lib/formato";
 import { caixaDe, caixaEm, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export interface ConcelhoComb { codigo: string; nome: string; slug: string; distrito: string }
 
@@ -260,10 +261,10 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
             <EscolherPais opcoes={opcoes} valor={slug} onEscolher={(v) => { setSlug(v); setOnde(null); }} rotulo="Concelho" textos={CAIXA} classe="escolher-coluna" />
             {semLocal && <p className="cb-aviso">{semLocal}</p>}
           </div>
-          <h2 className="cb-titulo">
+          <TituloSeccao base="cb-titulo">
             {onde ? `Até ${RAIO_KM} km de si, do mais barato ao mais caro` : concelho ? `${concelho.nome}, do mais barato ao mais caro` : "Os 10 mais baratos do país"}
             {(onde || concelho) && <button type="button" className="cb-limpar" onClick={() => { setOnde(null); setSlug(""); }}>Ver o país</button>}
-          </h2>
+          </TituloSeccao>
           {postos ? <Lista postos={lista} comb={comb} distancia={!!onde} nomeComb={nomes[comb]} /> : <p className="cb-vazio">{erro ? "Não foi possível carregar os preços." : "A carregar os preços…"}</p>}
         </div>
       </div>

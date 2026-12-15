@@ -16,6 +16,7 @@ import "./migracoes.css";
 
 import { cartaoMigracoes } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Migrações",
   description: "Quantos estrangeiros vivem em Portugal e de que países, porque têm autorização de residência, quem chegou no último ano, quem passou a ser português, os pedidos de asilo e quem entra e sai do país, com os dados oficiais publicados pelo Eurostat.",
@@ -163,7 +164,7 @@ export default function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-origem">
-          <h2 id="mg-origem" className="titulo-seccao">De onde vêm</h2>
+          <TituloSeccao id="mg-origem">De onde vêm</TituloSeccao>
           <p className="mg-intro">Os residentes estrangeiros pela nacionalidade, a 1 de janeiro de {p.ano}. Os arcos ligam a Portugal as dez nacionalidades com mais residentes.</p>
           <div className="mg-origem">
             <MapaOrigens paises={p.paises} ano={p.ano} />
@@ -173,14 +174,14 @@ export default function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-porque">
-          <h2 id="mg-porque" className="titulo-seccao">
+          <TituloSeccao id="mg-porque">
             Porque estão cá
             <Info sobre="as autorizações de residência">
               Autorizações de residência válidas a 31 de dezembro, para cidadãos de fora da União Europeia, pelo motivo com que foram
               dadas. «Outros motivos» junta, entre outros, as autorizações de longa duração e as de quem já vive cá há muitos anos. Os
               cidadãos da UE não precisam de autorização de residência.
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="mg-intro">{n0(d.autorizacoes.total)} autorizações de residência válidas no fim de {d.autorizacoes.ano}, pelo motivo.</p>
           <Motivos a={d.autorizacoes} />
           <h3 className="mg-subtitulo">Cada nacionalidade, os seus motivos</h3>
@@ -188,12 +189,12 @@ export default function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-chegaram">
-          <h2 id="mg-chegaram" className="titulo-seccao">
+          <TituloSeccao id="mg-chegaram">
             Quem chegou em {d.primeiras.ano}
             <Info sobre="as primeiras autorizações">
               Primeiras autorizações de residência dadas durante o ano a cidadãos de fora da UE (de pelo menos três meses), pelo motivo.
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="mg-intro">{n0(d.primeiras.total)} primeiras autorizações de residência em {d.primeiras.ano}.</p>
           <Motivos a={d.primeiras} />
           <div className="mg-duas">
@@ -209,7 +210,7 @@ export default function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-portugueses">
-          <h2 id="mg-portugueses" className="titulo-seccao">Novos portugueses</h2>
+          <TituloSeccao id="mg-portugueses">Novos portugueses</TituloSeccao>
           <p className="mg-intro">{n0(d.nacionalidade.total)} estrangeiros passaram a ter a nacionalidade portuguesa em {d.nacionalidade.ano}, pela nacionalidade que tinham antes.</p>
           <div className="mg-duas">
             <ListaPaises paises={d.nacionalidade.paises} n={10} />
@@ -218,10 +219,10 @@ export default function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-asilo">
-          <h2 id="mg-asilo" className="titulo-seccao">
+          <TituloSeccao id="mg-asilo">
             Pedidos de asilo
             <Info sobre="os pedidos de asilo">Pessoas que pediram proteção internacional em Portugal pela primeira vez durante o ano, pela nacionalidade.</Info>
-          </h2>
+          </TituloSeccao>
           <p className="mg-intro">{n0(d.asilo.total)} pedidos de asilo pela primeira vez em {d.asilo.ano}.</p>
           <div className="mg-duas">
             <ListaPaises paises={d.asilo.paises} n={10} />
@@ -230,13 +231,13 @@ export default function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-fluxos">
-          <h2 id="mg-fluxos" className="titulo-seccao">
+          <TituloSeccao id="mg-fluxos">
             Quem entra e quem sai
             <Info sobre="os imigrantes e os emigrantes">
               Imigrantes e emigrantes de cada ano, portugueses e estrangeiros, como o INE os estima e envia ao Eurostat: quem passou a viver
               em Portugal, ou deixou de viver, por um ano ou mais.
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="mg-legenda-linhas">
             <span><i className="mg-chave-imi" aria-hidden="true" />Imigrantes</span>
             <span><i className="mg-chave-emi" aria-hidden="true" />Emigrantes</span>

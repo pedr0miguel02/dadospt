@@ -34,6 +34,7 @@ import { ListaPendente } from "../ListaPendente";
 import { NavLocal } from "../NavLocal";
 import { PorTerritorio } from "../PorTerritorio";
 import { ListaResumosEurostat } from "./ResumosEurostat";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** Países com valor no mesmo período para mostrar Portugal entre os 27. */
 const MINIMO_PAISES = 20;
@@ -262,7 +263,7 @@ export function IndicadorEurostat() {
 
         {tabela && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <h2 id="t-evolucao" className="titulo-seccao">Evolução</h2>
+            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
             {dimsComEscolha.length > 0 && (
               <div className="bd-escolhas" role="group" aria-label="Escolher o que mostrar">
                 {dimsComEscolha.map((d) => (
@@ -294,21 +295,21 @@ export function IndicadorEurostat() {
 
       {mapaINE && (
         <section id="territorio" className="seccao-indicador" aria-labelledby="t-territorio">
-          <h2 id="t-territorio" className="titulo-seccao">{mapaINE.nivel === "concelho" ? "Por concelho" : "Por região"}</h2>
+          <TituloSeccao id="t-territorio">{mapaINE.nivel === "concelho" ? "Por concelho" : "Por região"}</TituloSeccao>
           <PorTerritorio dados={mapaINE} nome={mapaINE.nome ?? ""} />
         </section>
       )}
 
       {europa && (
         <section id="europa" className="seccao-indicador" aria-labelledby="t-europa">
-          <h2 id="t-europa" className="titulo-seccao">Na União Europeia</h2>
+          <TituloSeccao id="t-europa">Na União Europeia</TituloSeccao>
           <EuropaFaixa key={`${JSON.stringify(escolhas)}-${europa.periodo}`} todos={[europa]} soNestaPagina />
         </section>
       )}
 
       {tabela && (
         <section id="ficha" className="seccao-indicador ficha" aria-labelledby="t-ficha">
-          <h2 id="t-ficha" className="titulo-seccao">Ficha técnica</h2>
+          <TituloSeccao id="t-ficha">Ficha técnica</TituloSeccao>
           <dl className="ficha-lista">
             <div className="ficha-larga">
               <dt>Fonte</dt>
@@ -326,7 +327,7 @@ export function IndicadorEurostat() {
 
       {relacionados.length > 0 && (
         <section className="relacionados" aria-labelledby="relacionados">
-          <h2 id="relacionados" className="titulo-seccao">Outros indicadores: {ind.assunto.charAt(0).toLowerCase() + ind.assunto.slice(1)}</h2>
+          <TituloSeccao id="relacionados">Outros indicadores: {ind.assunto.charAt(0).toLowerCase() + ind.assunto.slice(1)}</TituloSeccao>
           <ListaResumosEurostat key={codigo} itens={relacionados} />
         </section>
       )}

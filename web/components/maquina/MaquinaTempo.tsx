@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/Ligacao";
 import { numero } from "@/lib/formato";
 import { GRUPOS_MAQUINA, type IndicadorMaquina } from "@/lib/maquinaTipos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const PX_ANO = 18;
 const MARCOS = [
@@ -71,10 +72,10 @@ export function MaquinaTempo({ indicadores }: { indicadores: IndicadorMaquina[] 
   return (
     <div className="mq">
       <section className="mq-comando" aria-labelledby="mq-ano">
-        <h2 id="mq-ano" className="mq-ano">
+        <TituloSeccao id="mq-ano" base="mq-ano">
           <span className="sr-only">Ano escolhido: </span>
           {String(ano).split("").map((c, k) => <span key={`${k}-${c}`} className="mq-digito">{c}</span>)}
-        </h2>
+        </TituloSeccao>
         <p className="mq-resumo">
           {comDados} dos {indicadores.length} indicadores têm um valor de {ano}. Do lado direito, o valor mais recente de cada um.
         </p>
@@ -98,7 +99,7 @@ export function MaquinaTempo({ indicadores }: { indicadores: IndicadorMaquina[] 
         if (!lista.length) return null;
         return (
           <section key={g} className="mq-grupo" aria-labelledby={`mq-${g}`}>
-            <h2 id={`mq-${g}`} className="titulo-seccao">{g}</h2>
+            <TituloSeccao id={`mq-${g}`}>{g}</TituloSeccao>
             <ul className="mq-linhas">
               {lista.map((i) => {
                 const v = i.valores[ano];

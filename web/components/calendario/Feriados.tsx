@@ -18,6 +18,7 @@ import { Faixa, Legenda, MesMini, QuadradoData, SemCorte, type TipoDia } from ".
 import { EscolhaLocal, useLocal, type ConcelhoOpcao } from "./Local";
 import { CartaoPonte } from "./Planeador";
 import { Info } from "../Info";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const TIPO: Record<Feriado["tipo"], string> = { nacional: "Nacional", regional: "Regional", municipal: "Municipal", facultativo: "Facultativo" };
 
@@ -85,7 +86,7 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
 
       <section aria-labelledby="cal-ano" className="cal-seccao">
         <div className="cal-cabeca-ano">
-          <h2 id="cal-ano">Feriados de {ano}</h2>
+          <TituloSeccao base="" id="cal-ano">Feriados de {ano}</TituloSeccao>
           <ListaPendente rotulo="Ano" valor={String(ano)} onMudar={(v) => setAno(Number(v))} opcoes={anos.map((a) => ({ valor: String(a), rotulo: String(a) }))} />
         </div>
         <ul className="cal-numeros" aria-label={`Resumo de ${ano}`}>
@@ -118,10 +119,10 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
       </section>
 
       <section aria-labelledby="cal-prol" className="cal-seccao">
-        <h2 id="cal-prol">
+        <TituloSeccao base="" id="cal-prol">
           Fins de semana prolongados
           <Info sobre="um fim de semana prolongado">Três ou mais dias seguidos de descanso, sem gastar dias de férias.</Info>
-        </h2>
+        </TituloSeccao>
         {prolongados.length ? (
           <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-prol">
             {prolongados.map((f) => (
@@ -137,10 +138,10 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
       </section>
 
       <section aria-labelledby="cal-pontes" className="cal-seccao">
-        <h2 id="cal-pontes">
+        <TituloSeccao base="" id="cal-pontes">
           Pontes
           <Info sobre="uma ponte">Um dia de férias entre um feriado e o fim de semana (ou outro feriado) dá quatro ou mais dias seguidos de descanso.</Info>
-        </h2>
+        </TituloSeccao>
         {asPontes.length ? (
           <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-pontes">
             {asPontes.map((f) => (
@@ -158,12 +159,12 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
       </section>
 
       <section aria-labelledby="cal-meses" className="cal-seccao">
-        <h2 id="cal-meses">
+        <TituloSeccao base="" id="cal-meses">
           Mês a mês
           <Info sobre="um dia útil">
             Dias úteis de cada mês: de segunda a sexta-feira, sem os feriados{local.municipal ? " (com o municipal)" : ""}{e.comCarnaval ? " e o Carnaval" : ""}.
           </Info>
-        </h2>
+        </TituloSeccao>
         <ol className="cal-meses">
           {uteis.map((m) => (
             <li key={m.mes} className="cal-mes">

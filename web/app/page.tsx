@@ -28,6 +28,7 @@ import { URL_SITE, X_URL } from "@/lib/site";
 
 import { cartaoInicio } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 /** As partes do site, na secção «Explorar o Lusómetro» (por ordem alfabética). */
 const ANO = anosComPagina().at(-1);
 const EXPLORAR: { href: string; icone: string; titulo: string; texto: string; dado?: string }[] = [
@@ -102,7 +103,7 @@ export default function Inicio() {
           </div>
           {/* As três publicações mais recentes logo no primeiro ecrã, para quem regressa ao site. */}
           <div className="abertura-novidades">
-            <h2 id="novidades" className="abertura-novidades-titulo">Atualizações recentes</h2>
+            <TituloSeccao id="novidades" base="abertura-novidades-titulo">Atualizações recentes</TituloSeccao>
             <ol className="recentes-lista recentes-lista-curta">
               {recentes.slice(0, 3).map((p) => (
                 <li key={p.slug}>
@@ -129,7 +130,7 @@ export default function Inicio() {
 
       <section className="momento" aria-labelledby="momento">
         <div className="titulo-seccao-linha">
-          <h2 id="momento" className="titulo-seccao">Indicadores principais</h2>
+          <TituloSeccao id="momento">Indicadores principais</TituloSeccao>
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <ol className="momento-grelha">
@@ -156,12 +157,12 @@ export default function Inicio() {
 
       {/* O que há no site, logo a seguir aos números principais, para quem chega pela primeira vez. */}
       <section className="explorar" aria-labelledby="explorar">
-        <h2 id="explorar" className="titulo-seccao">Explorar o Lusómetro</h2>
+        <TituloSeccao id="explorar">Explorar o Lusómetro</TituloSeccao>
         <Sumario itens={EXPLORAR.map((a) => ({ href: a.href, nome: a.titulo, resumo: a.texto, icone: a.icone, dado: a.dado }))} classe="inicio-sumario" />
       </section>
 
       <section className="painel-seccao" aria-labelledby="painel">
-        <h2 id="painel" className="titulo-seccao">Painel de indicadores</h2>
+        <TituloSeccao id="painel">Painel de indicadores</TituloSeccao>
         <div className="painel">
           {temas.map(({ tema, itens }) => (
             <section key={tema.id} className="painel-tema" aria-labelledby={`p-${tema.id}`} style={{ "--n": itens.length } as React.CSSProperties}>
@@ -198,7 +199,7 @@ export default function Inicio() {
 
       <div className="inicio-fim">
         <section className="recentes" aria-labelledby="recentes">
-          <h2 id="recentes" className="titulo-seccao">Atualizações recentes</h2>
+          <TituloSeccao id="recentes">Atualizações recentes</TituloSeccao>
           <ol className="recentes-lista">
             {recentes.map((p) => (
               <li key={p.slug}>
@@ -212,7 +213,7 @@ export default function Inicio() {
         </section>
 
         <nav className="inicio-outras" aria-labelledby="outras-formas">
-          <h2 id="outras-formas" className="titulo-seccao">Acompanhar os dados</h2>
+          <TituloSeccao id="outras-formas">Acompanhar os dados</TituloSeccao>
           <Sumario
             classe="sumario-uma"
             itens={[

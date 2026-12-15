@@ -13,6 +13,7 @@ import { TEMAS } from "@/lib/temas";
 
 import { cartaoEuropa } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Portugal na Europa",
   description: "Portugal comparado com os outros Estados-membros da União Europeia, a média da UE e a Zona Euro, em indicadores harmonizados pelo Eurostat.",
@@ -50,7 +51,7 @@ export default function Europa() {
           <MapaEuropa />
         </div>
         <section className="europa-paises" aria-labelledby="europa-paises-titulo">
-          <h2 id="europa-paises-titulo" className="titulo-seccao">Os 27 Estados-{"\u2060"}membros</h2>
+          <TituloSeccao id="europa-paises-titulo">Os 27 Estados-{"\u2060"}membros</TituloSeccao>
           <ul>
             {PAISES_UE.map((p, k) => (
               <li key={p.codigo} className={p.codigo === "PT" ? "europa-paises-pt" : undefined}>

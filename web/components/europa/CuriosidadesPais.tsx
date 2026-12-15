@@ -10,6 +10,7 @@ import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import type { PaisUE } from "@/lib/paisesUE";
 
 import { RelogioPais } from "./RelogioPais";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const duracao = (min: number) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min`;
@@ -102,7 +103,7 @@ export function CuriosidadesPais({ pais, capital }: { pais: PaisUE; capital: str
   const expressoes = EXPRESSOES[pais.codigo] ?? [];
   return (
     <section className="cur" aria-labelledby="cur-titulo">
-      <h2 id="cur-titulo" className="titulo-seccao">{pais.nome} de perto</h2>
+      <TituloSeccao id="cur-titulo">{pais.nome} de perto</TituloSeccao>
       <div className="cur-grelha-cartoes" data-portugal={ePortugal || undefined}>
         <article className="cur-cartao cur-hora">
           <h3>Hora local</h3>

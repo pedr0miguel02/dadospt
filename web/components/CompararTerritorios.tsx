@@ -15,6 +15,7 @@ import type { Frequencia } from "@/lib/tipos";
 
 import { EscolherPais, type OpcaoPais } from "./EscolherPais";
 import { IconeTema } from "./IconeTema";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export interface TerritorioOpcao { slug: string; nome: string; codigo: string; grupo: string }
 export type TipoComparar = "concelho" | "distrito" | "regiao";
@@ -180,7 +181,7 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
           <div className="perfil">
             {grupos.map((g) => (
               <section key={g.tema} className="perfil-tema" aria-labelledby={`comparar-${tipo}-${g.tema}`}>
-                <h2 id={`comparar-${tipo}-${g.tema}`}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</h2>
+                <TituloSeccao base="" id={`comparar-${tipo}-${g.tema}`}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</TituloSeccao>
                 <table className="perfil-tabela comparar-tabela" data-n={escolhidos.length}>
                   <thead>
                     <tr>

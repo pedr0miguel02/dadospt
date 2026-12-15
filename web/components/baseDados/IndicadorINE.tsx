@@ -36,6 +36,7 @@ import { Info } from "../Info";
 import { PorTerritorio } from "../PorTerritorio";
 import { TEXTO_NUTS } from "./NotaNUTS";
 import { ListaResumosINE } from "./ResumosINE";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** Categorias de uma dimensão que se comparam no gráfico, no máximo. */
 const MAX_COMPARAR = 40;
@@ -573,7 +574,7 @@ export function IndicadorINE() {
 
         {m && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <h2 id="t-evolucao" className="titulo-seccao">Evolução</h2>
+            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
             {m.dims.slice(1).some((d) => d.categorias.length > 1) && (
               <div className="bd-escolhas" role="group" aria-label="Escolher o que mostrar">
                 {m.dims.slice(1).map((d) =>
@@ -635,7 +636,7 @@ export function IndicadorINE() {
 
       {m && dimTerritorio && valores.tipo === "ok" && ultimo && (
         <section id="territorio" ref={seccaoTerritorio} className="seccao-indicador" aria-labelledby="t-territorio">
-          <h2 id="t-territorio" className="titulo-seccao">{niveisMapa.length ? tituloMapa : tituloTerritorio}</h2>
+          <TituloSeccao id="t-territorio">{niveisMapa.length ? tituloMapa : tituloTerritorio}</TituloSeccao>
           {niveisMapa.length > 0 ? (
             <>
               {niveisMapa.length > 1 && (
@@ -724,7 +725,7 @@ export function IndicadorINE() {
 
       {m && !freq && linhas.length > 0 && principais.length > 0 && (
         <section id="valores" className="seccao-indicador" aria-labelledby="t-valores">
-          <h2 id="t-valores" className="titulo-seccao">Valores</h2>
+          <TituloSeccao id="t-valores">Valores</TituloSeccao>
           <p className="seccao-nota">{rotuloPrincipal}, tal como o INE escreve cada valor.</p>
           <div className="tabela-caixa">
             <table>
@@ -747,7 +748,7 @@ export function IndicadorINE() {
 
       {m && (
         <section id="ficha" className="seccao-indicador ficha" aria-labelledby="t-ficha">
-          <h2 id="t-ficha" className="titulo-seccao">Ficha técnica</h2>
+          <TituloSeccao id="t-ficha">Ficha técnica</TituloSeccao>
           <dl className="ficha-lista">
             <div className="ficha-larga">
               <dt>Fonte</dt>
@@ -780,7 +781,7 @@ export function IndicadorINE() {
 
       {relacionados.length > 0 && (
         <section className="relacionados" aria-labelledby="relacionados">
-          <h2 id="relacionados" className="titulo-seccao">Outros indicadores: {subtema.charAt(0).toLowerCase() + subtema.slice(1)}</h2>
+          <TituloSeccao id="relacionados">Outros indicadores: {subtema.charAt(0).toLowerCase() + subtema.slice(1)}</TituloSeccao>
           <ListaResumosINE key={codigo} soCopia itens={relacionados.map(({ nome, i }) => ({ c: i[0], t: nome, u: rotuloCodigoPeriodo(i[5]) }))} />
         </section>
       )}

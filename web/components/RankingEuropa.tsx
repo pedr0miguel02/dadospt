@@ -20,6 +20,7 @@ import { IconeTema } from "./IconeTema";
 import { ListaPendente } from "./ListaPendente";
 import { Partilhar } from "./Partilhar";
 import type { Frequencia, Polaridade } from "@/lib/tipos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 interface Indicador {
   slug: string;
@@ -140,7 +141,7 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
       <div className="europa-resultado">
       <div className="ranking-cabeca">
         <div className="ranking-titulo">
-          <h2>{ind.nome}</h2>
+          <TituloSeccao base="">{ind.nome}</TituloSeccao>
           <Partilhar
             ligacao={() => `${window.location.origin}/europa#${ind.slug}`}
             imagem={imagem}

@@ -7,6 +7,7 @@
 import { Info } from "@/components/Info";
 import { numero } from "@/lib/formato";
 import { NOMES_FUNCOES, type DadosOrcamentoEstado } from "@/lib/orcamento";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const mil = (v: number) => numero(v / 1000, 1);
 /** Nomes curtos, para o mosaico. */
@@ -71,7 +72,7 @@ export function OrcamentoNumeros({ d, ano }: { d: DadosOrcamentoEstado; ano: num
   const divida = a.ap?.["DÍVIDA DE MAASTRICHT (% PIB)"];
   return (
     <section className="parlamento-seccao oe-contas" aria-labelledby="oe-contas">
-      <h2 id="oe-contas" className="titulo-seccao">
+      <TituloSeccao id="oe-contas">
         O Orçamento em números
         <Info sobre="estes números">
           O Orçamento do Estado tal como foi aprovado, publicado pela Entidade Orçamental (Direção-Geral do Orçamento). A despesa e a
@@ -80,7 +81,7 @@ export function OrcamentoNumeros({ d, ano }: { d: DadosOrcamentoEstado; ano: num
           Social) estão em contabilidade nacional, a que conta para as regras europeias. São os valores previstos no Orçamento, não os
           que se vieram a verificar.
         </Info>
-      </h2>
+      </TituloSeccao>
       <p className="oe-contas-intro">
         {mostrado === String(ano)
           ? <>O Orçamento para {ano}, tal como foi aprovado.</>

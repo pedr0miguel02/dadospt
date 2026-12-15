@@ -12,6 +12,7 @@ import { lerChave, serieDaChave, urlDaChave } from "@/lib/chaves";
 import { retirarFavorito, useFavoritos } from "@/lib/favoritos";
 import { dadosLadrilho, type Ladrilho } from "@/lib/ladrilho";
 import { variacaoSerie } from "@/lib/variacao";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 async function ladrilhoDaChave(chave: string): Promise<Ladrilho | null> {
   const r = await serieDaChave(chave);
@@ -56,7 +57,7 @@ export function MeusIndicadores() {
 
   return (
     <section className="meus" aria-labelledby="meus">
-      <h2 id="meus" className="titulo-seccao">Os meus indicadores</h2>
+      <TituloSeccao id="meus">Os meus indicadores</TituloSeccao>
       {carregando && !lista.length ? (
         <p className="meus-nota">A carregar…</p>
       ) : (

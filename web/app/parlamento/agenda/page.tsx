@@ -15,6 +15,7 @@ import "./agenda.css";
 
 import { cartaoAgendaParlamento } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Agenda do Parlamento e comissões",
   description: "As reuniões marcadas na Assembleia da República, semana a semana: o Plenário com a ordem do dia, as comissões e a Conferência de Líderes. E as comissões parlamentares, com os membros de cada grupo e quem preside.",
@@ -50,14 +51,14 @@ export default function AgendaParlamento() {
 
         {a && (
           <section className="parlamento-seccao" aria-labelledby="ag-agenda">
-            <h2 id="ag-agenda" className="titulo-seccao">
+            <TituloSeccao id="ag-agenda">
               Semana a semana
               <Info sobre="a agenda">
                 A agenda que a Assembleia publica nos dados abertos, com as reuniões já marcadas. Do Plenário mostram-se os pontos da ordem
                 do dia; das comissões, o nome, a hora e o número da reunião (a ordem de trabalhos está na página de cada comissão, no sítio da
                 Assembleia). As horas são as de Lisboa e a agenda pode mudar até à véspera.
               </Info>
-            </h2>
+            </TituloSeccao>
             <AgendaSemana eventos={a.eventos} base={hojeLisboa()} />
             <p className="parlamento-nota"><a href={a.url} rel="noopener">Agenda completa no sítio da Assembleia da República</a></p>
           </section>
@@ -65,14 +66,14 @@ export default function AgendaParlamento() {
 
         {c && (
           <section className="parlamento-seccao" aria-labelledby="ag-comissoes">
-            <h2 id="ag-comissoes" className="titulo-seccao">
+            <TituloSeccao id="ag-comissoes">
               As comissões
               <Info sobre="as comissões">
                 Nas comissões discutem-se e votam-se na especialidade as leis, fazem-se audições e acompanha-se o Governo, cada uma na sua
                 área. Os lugares de cada grupo seguem o peso que tem no Plenário. Contam-se os membros efetivos (cada grupo tem também
                 suplentes) e as reuniões feitas desde o início da {c.legislatura} Legislatura.
               </Info>
-            </h2>
+            </TituloSeccao>
             <h3 className="cp-subtitulo">Permanentes <span className="cp-conta">{permanentes.length}</span></h3>
             <Comissoes comissoes={permanentes} />
             {outras.length > 0 && (

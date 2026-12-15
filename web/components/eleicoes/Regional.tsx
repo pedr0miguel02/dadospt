@@ -18,6 +18,7 @@ import { MapaVencedores, type AreaMapa } from "./MapaVencedores";
 import { Numeros } from "./Numeros";
 import { Simbolos } from "./Pecas";
 import { pct, TabelaResultados } from "./Tabela";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export interface EleicaoRegionalCli {
   id: string;
@@ -113,7 +114,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
       </div>
 
       <section className="ele-seccao" aria-labelledby="ele-resultados">
-        <h2 id="ele-resultados">{lugar}, {dataPorExtenso(e.data)}</h2>
+        <TituloSeccao base="" id="ele-resultados">{lugar}, {dataPorExtenso(e.data)}</TituloSeccao>
         {!r || cands.length === 0 ? (
           <p className="ele-lead">Sem resultados para {lugar} nesta eleição.</p>
         ) : (
@@ -149,7 +150,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
 
       {daRegiao.length > 1 && (
         <section className="ele-seccao" aria-labelledby="ele-evolucao">
-          <h2 id="ele-evolucao">Evolução desde {daRegiao[0].id.split("-")[1]}: {REGIOES[regiao]}</h2>
+          <TituloSeccao base="" id="ele-evolucao">Evolução desde {daRegiao[0].id.split("-")[1]}: {REGIOES[regiao]}</TituloSeccao>
           <p className="ele-sub">Votos por partido (%), em toda a região</p>
           <Evolucao rotulos={anos} series={evolucao.series} marcado={i} onMarcar={(k) => setId(daRegiao[k].id)} realce={realce} titulo={`Percentagem dos votos por partido, ${REGIOES[regiao]}`} />
           <div className="ele-multiplos">
@@ -172,7 +173,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
       )}
 
       <section className="ele-seccao" aria-labelledby="ele-mapa">
-        <h2 id="ele-mapa">Lista mais votada em cada concelho, {REGIOES[regiao]} {ano}</h2>
+        <TituloSeccao base="" id="ele-mapa">Lista mais votada em cada concelho, {REGIOES[regiao]} {ano}</TituloSeccao>
         <div className="ele-mapas so-portugal">
           <MapaVencedores nivel="concelho" areas={areas} escolhido={concelho} onEscolher={setConcelho} zoom={cods.map((c) => c.codigo)} titulo={`Mapa: lista mais votada em cada concelho, ${REGIOES[regiao]}, ${ano}`} realce={realce} />
           <div className="ele-mapa-lado">

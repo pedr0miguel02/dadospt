@@ -21,6 +21,7 @@ import "./praias.css";
 
 import { cartaoPraias } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Praias",
   description: "As praias com Bandeira Azul do continente num mapa, o estado do mar previsto ao longo da costa, o índice ultravioleta e a qualidade da água das águas balneares.",
@@ -95,46 +96,46 @@ export default async function Praias() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pr-bandeira">
-          <h2 id="pr-bandeira" className="titulo-seccao">
+          <TituloSeccao id="pr-bandeira">
             Praias com Bandeira Azul
             <Info sobre="a Bandeira Azul">
               A Bandeira Azul é um galardão que a Associação Bandeira Azul da Europa atribui em cada época balnear às praias que cumprem
               critérios de qualidade da água, de segurança, de serviços e de informação ambiental. A lista e a localização de cada praia
               são as dos dados abertos do Turismo de Portugal (licença CC BY 4.0), que só têm o continente.
             </Info>
-          </h2>
+          </TituloSeccao>
           <MapaPraias praias={d.praias} concelhos={concelhos} />
         </section>
 
         {mar && mar.locais.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-mar">
-            <h2 id="pr-mar" className="titulo-seccao">
+            <TituloSeccao id="pr-mar">
               O mar
               <Info sobre="o estado do mar">
                 A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
                 período, a direção de onde vem a ondulação e a temperatura da água à superfície.
               </Info>
-            </h2>
+            </TituloSeccao>
             <EstadoMar datas={mar.datas} locais={mar.locais} valores={mar.valores} />
           </section>
         )}
 
         {tempo?.uv && Object.keys(tempo.uv.dias).length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-uv">
-            <h2 id="pr-uv" className="titulo-seccao">
+            <TituloSeccao id="pr-uv">
               O sol: índice ultravioleta
               <Info sobre="o índice ultravioleta">
                 O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha. As
                 classes são as da Organização Mundial da Saúde: a partir de 3 recomenda-se proteção e, a partir de 8, proteção reforçada.
               </Info>
-            </h2>
+            </TituloSeccao>
             <IndiceUv dias={tempo.uv.dias} locais={tempo.uv.locais} />
           </section>
         )}
 
         {aguas && totalAguas > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-agua">
-            <h2 id="pr-agua" className="titulo-seccao">A qualidade da água</h2>
+            <TituloSeccao id="pr-agua">A qualidade da água</TituloSeccao>
             <p className="pr-agua-txt">
               Na época balnear de {aguas.ano}, o país tinha <strong>{n0(totalAguas)}</strong> águas balneares (praias de mar, de rio e de
               albufeira vigiadas pelo Estado){excelente && aguas.pais[excelente.c] !== undefined && <>, <strong>{n0(aguas.pais[excelente.c])}</strong> delas com água de qualidade excelente</>}.

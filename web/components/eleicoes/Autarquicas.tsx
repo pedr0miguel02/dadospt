@@ -26,6 +26,7 @@ import { Freguesias } from "./Nacional";
 import { NOMES_CIRCULOS, Numeros } from "./Numeros";
 import { Simbolos } from "./Pecas";
 import { pct, TabelaResultados } from "./Tabela";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export interface AnoAutarquicas {
   id: string;
@@ -238,7 +239,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
             {concelho && c ? (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${concelho}|${fregValida}|${orgaoValido}`}>
-                  <h2 id="ele-quadro">{fregValida ? `Freguesia de ${fregValida}` : `Concelho de ${c.nome}`}</h2>
+                  <TituloSeccao base="" id="ele-quadro">{fregValida ? `Freguesia de ${fregValida}` : `Concelho de ${c.nome}`}</TituloSeccao>
                   <p className="ele-cabeca-data">
                     {orgaoValido === "AF" && !fregValida ? "Assembleias de Freguesia (votos somados de todas as freguesias)" : NOME_ORGAO[orgaoValido]}, {dataPorExtenso(dados.data)}.{" "}
                     {fregValida ? `Concelho de ${c.nome}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito de ${NOMES_CIRCULOS[c.distrito]}.`) : ""}
@@ -273,7 +274,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
             ) : (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${distrito}|${orgaoMapa}`}>
-                  <h2 id="ele-quadro">{lugarDistrito}: {distrito === "PT" ? `os ${resumo.n} concelhos` : `os ${resumo.n} concelhos`}</h2>
+                  <TituloSeccao base="" id="ele-quadro">{lugarDistrito}: {distrito === "PT" ? `os ${resumo.n} concelhos` : `os ${resumo.n} concelhos`}</TituloSeccao>
                   <p className="ele-cabeca-data">{NOME_ORGAO_PL[orgaoMapa]}, {dataPorExtenso(dados.data)}. Resultados de todos os concelhos{distrito === "PT" ? " do país" : " do distrito"}, somados.</p>
                 </header>
                 <div className="ele-resultados">
@@ -300,21 +301,21 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
 
           {concelho && c && !fregValida && fregsOrgao && Object.keys(fregsOrgao).length > 0 && (
             <section className="ele-seccao" aria-labelledby="ele-freg">
-              <h2 id="ele-freg">Freguesias do concelho de {c.nome}</h2>
+              <TituloSeccao base="" id="ele-freg">Freguesias do concelho de {c.nome}</TituloSeccao>
               <p className="ele-nota">{orgaoValido === "AF" ? "A lista mais votada para cada Assembleia de Freguesia, que elege o presidente da Junta." : `Os votos para a ${NOME_ORGAO[orgaoValido]} em cada freguesia.`} Carregue numa freguesia para ver os resultados.</p>
               <Freguesias fregs={fregsOrgao} realce={null} chave={(x) => x.id} onEscolher={setFreguesia} />
             </section>
           )}
 
           <section className="ele-seccao" aria-labelledby="ele-evolucao">
-            <h2 id="ele-evolucao">Câmaras ganhas por partido, {anos[0]} a {anos[anos.length - 1]}</h2>
+            <TituloSeccao base="" id="ele-evolucao">Câmaras ganhas por partido, {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
             <TabelaEvolucao resumos={resumos} anos={anos} marcado={ano} />
             <p className="ele-nota">Em todo o país, sozinho ou à frente de uma coligação. Entre parênteses, as câmaras com maioria absoluta (em 2005 não se sabe: o sítio de resultados não tem os mandatos).</p>
           </section>
 
           <section className="ele-seccao" aria-labelledby="ele-mapa">
             <div className="ele-titulo-linha">
-              <h2 id="ele-mapa">{realce ? `Onde ganhou: ${nomeRealce}` : `Mais votado em cada concelho`}, {NOME_ORGAO_PL[orgaoMapa]}, {ano}</h2>
+              <TituloSeccao base="" id="ele-mapa">{realce ? `Onde ganhou: ${nomeRealce}` : `Mais votado em cada concelho`}, {NOME_ORGAO_PL[orgaoMapa]}, {ano}</TituloSeccao>
               {realce && <button type="button" className="ele-botao" onClick={() => setRealce(null)}>Mostrar todos</button>}
             </div>
             <div className="ele-mapas so-portugal">

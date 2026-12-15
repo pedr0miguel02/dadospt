@@ -15,6 +15,7 @@ import "./incendios.css";
 
 import { cartaoIncendios } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Incêndios rurais: a área ardida e os incêndios, ano a ano e distrito a distrito",
   description: "A área ardida e o número de incêndios rurais em Portugal continental desde 2001, em cada distrito, com os dados do INE e do Instituto da Conservação da Natureza e das Florestas.",
@@ -98,13 +99,13 @@ export default function Incendios() {
         </header>
 
         <section className="ic-anos" aria-labelledby="ic-anos">
-          <h2 id="ic-anos" className="titulo-seccao">
+          <TituloSeccao id="ic-anos">
             Os anos do fogo
             <Info sobre="a área ardida">
               A superfície atingida por incêndios rurais em cada ano (povoamentos florestais, matos e terrenos agrícolas), em milhares de
               hectares. Mil hectares são 10 quilómetros quadrados.
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="ic-frase">
             Em {ultimo.ano} arderam <strong>{numero(ultimo.mil_ha, 1)} mil hectares</strong>
             {lugarUltimo <= 5 ? <>, a {lugarUltimo === 1 ? "maior" : `${lugarUltimo}.ª maior`} área ardida desde {anos[0].ano}</> : null}.
@@ -137,14 +138,14 @@ export default function Incendios() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-mapa">
-          <h2 id="ic-mapa" className="titulo-seccao">
+          <TituloSeccao id="ic-mapa">
             Distrito a distrito, ano a ano
             <Info sobre="a grelha dos distritos">
               Cada quadrado é a área ardida num distrito num ano, de norte (em cima) a sul. O valor de cada distrito é a soma dos seus
               concelhos publicada pelo INE, apresentada nos anos em que confere com o total do continente. Passe o rato por um quadrado
               para ver o valor.
             </Info>
-          </h2>
+          </TituloSeccao>
           <div className="ic-grelha-caixa" tabIndex={0} role="region" aria-label="Grelha da área ardida por distrito e por ano (desliza na horizontal)">
             <table className="ic-grelha">
               <caption className="sr-only">Área ardida em hectares, por distrito (linhas, de norte a sul) e por ano (colunas)</caption>
@@ -177,7 +178,7 @@ export default function Incendios() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-ultimo">
-          <h2 id="ic-ultimo" className="titulo-seccao">Onde ardeu em {ultimo.ano}</h2>
+          <TituloSeccao id="ic-ultimo">Onde ardeu em {ultimo.ano}</TituloSeccao>
           <ol className="ic-ranking">
             {doUltimo.map((d) => (
               <li key={d.nome} style={{ "--f": d.ha / maxDistrito } as React.CSSProperties}>

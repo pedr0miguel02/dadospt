@@ -11,6 +11,7 @@ import { Info } from "@/components/Info";
 
 import { cartaoPublicacoes } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Calendário de publicações",
   description: "Quando se espera o próximo valor de cada indicador oficial sobre Portugal: datas indicativas, semana a semana.",
@@ -120,12 +121,12 @@ export default function Calendario() {
         {lista.map((g) =>
           g.aberto ? (
             <section key={g.titulo} className="calendario-grupo" aria-label={g.titulo}>
-              <h2 className="titulo-seccao">{g.titulo}</h2>
+              <TituloSeccao>{g.titulo}</TituloSeccao>
               <Lista itens={g.itens} />
             </section>
           ) : (
             <details key={g.titulo} className="calendario-grupo">
-              <summary><h2 className="titulo-seccao">{g.titulo}</h2><span className="calendario-conta">{g.itens.length}</span></summary>
+              <summary><TituloSeccao>{g.titulo}</TituloSeccao><span className="calendario-conta">{g.itens.length}</span></summary>
               <Lista itens={g.itens} />
             </details>
           ),

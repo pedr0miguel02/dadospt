@@ -19,6 +19,7 @@ import "./albufeiras.css";
 
 import { cartaoAlbufeiras } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Albufeiras: a água armazenada em Portugal continental, semana a semana",
   description: "Quanta água têm as albufeiras de Portugal continental, em cada uma das 15 bacias hidrográficas, comparada com a média do mês e com o ano anterior, segundo o boletim semanal da Agência Portuguesa do Ambiente.",
@@ -124,14 +125,14 @@ export default function Albufeiras() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ab-bacias">
-          <h2 id="ab-bacias" className="titulo-seccao">
+          <TituloSeccao id="ab-bacias">
             As bacias, de norte a sul
             <Info sobre="as bacias">
               Cada tubo é uma bacia hidrográfica, com a percentagem do volume total das suas albufeiras e um traço na média de
               armazenamento de {mes} desde 1990/91 (nas albufeiras enchidas pela primeira vez depois de outubro de 1990, só a partir
               daí). O Cávado inclui as ribeiras costeiras. Uma bacia sem dados numa semana fica vazia.
             </Info>
-          </h2>
+          </TituloSeccao>
           <Bacias bacias={d.bacias} valores={ultimo.bacias} mes={mes} />
           <ul className="ab-bacias-legenda" aria-hidden="true">
             <li data-estado="acima"><i />Acima da média de {mes}</li>
@@ -141,25 +142,25 @@ export default function Albufeiras() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ab-ano">
-          <h2 id="ab-ano" className="titulo-seccao">
+          <TituloSeccao id="ab-ano">
             O ano hidrológico
             <Info sobre="o ano hidrológico">
               O ano hidrológico vai de 1 de outubro a 30 de setembro: começa com as primeiras chuvas do outono e acaba no fim do verão,
               quando as albufeiras estão mais vazias. Um ponto por boletim semanal; as semanas sem boletim ficam por ligar.
             </Info>
-          </h2>
+          </TituloSeccao>
           <AnoHidrologico pontos={pontos} bacias={d.bacias} />
         </section>
 
         {ultimo.classes && (
           <section className="parlamento-seccao" aria-labelledby="ab-classes">
-            <h2 id="ab-classes" className="titulo-seccao">
+            <TituloSeccao id="ab-classes">
               As albufeiras uma a uma
               <Info sobre="os escalões">
                 Um quadrado por albufeira monitorizada, pelo escalão da percentagem do seu volume total. O boletim só publica quantas
                 estão em cada escalão.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Classes classes={ultimo.classes} monitorizadas={ultimo.albufeiras_monitorizadas} />
           </section>
         )}

@@ -19,6 +19,7 @@ import { Info } from "@/components/Info";
 
 import { cartaoInfograficos } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Portugal em infográficos",
   description: "Os números principais de Portugal desenhados a partir dos dados oficiais: população, nascimentos e óbitos, migrações, diferenças entre mulheres e homens, escola, trabalho, salário mínimo, pobreza, preços, casas, turismo, energia, dívida pública e o lugar de Portugal na União Europeia. Atualizam-se sozinhos.",
@@ -347,7 +348,7 @@ export default function Infograficos() {
 
         {capitulos.map((c) => (
           <section key={c.id} id={c.id} className="ig-capitulo" aria-labelledby={`c-${c.id}`}>
-            <h2 id={`c-${c.id}`} className="ig-capitulo-titulo"><IconeTema tema={c.tema} tamanho={26} />{c.titulo}</h2>
+            <TituloSeccao id={`c-${c.id}`} base="ig-capitulo-titulo"><IconeTema tema={c.tema} tamanho={26} />{c.titulo}</TituloSeccao>
             {c.paineis}
           </section>
         ))}

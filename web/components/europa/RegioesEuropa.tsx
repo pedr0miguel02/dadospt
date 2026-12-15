@@ -14,6 +14,7 @@ import { geometria as carregarGeometria, type Geometria } from "@/lib/mapaTerrit
 import type { Polaridade } from "@/lib/tipos";
 
 import { IconeTema } from "../IconeTema";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export interface IndicadorRegioesCliente {
   chave: string;
@@ -433,7 +434,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
       </div>
 
       <section className="rg-retrato" aria-labelledby="rg-retrato">
-        <h2 id="rg-retrato" className="titulo-seccao">O retrato das nove regiões</h2>
+        <TituloSeccao id="rg-retrato">O retrato das nove regiões</TituloSeccao>
         <p className="rg-retrato-texto">O lugar de cada região de Portugal entre as regiões da UE, em cada indicador. Escolha um lugar para o ver no gráfico.</p>
         <div className="rg-tabela-caixa">
           <table className="rg-tabela">

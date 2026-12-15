@@ -8,6 +8,7 @@ import { dataAbrev, dataExtenso, hojeLisboa, instanteDaMudanca, mudancasDaHora, 
 
 import { Contagem, horaNoFuso, Relogio, useAgora } from "./Tempo";
 import { Info } from "../Info";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const ZONAS = [
   { nome: "Continente", zona: "Europe/Lisbon", chave: "continente" as const },
@@ -81,10 +82,10 @@ export function MudancaHora({ anos }: { anos: number[] }) {
       </ul>
 
       <section aria-labelledby="cal-hora-lista" className="cal-seccao">
-        <h2 id="cal-hora-lista">
+        <TituloSeccao base="" id="cal-hora-lista">
           De {anos[0]} a {anos[anos.length - 1]}
           <Info sobre="a hora da mudança">Sempre num domingo, à 01:00 no continente e na Madeira para começar a hora de verão (às 02:00 para acabar) e uma hora antes nos Açores.</Info>
-        </h2>
+        </TituloSeccao>
         <ol className="cal-anos">
           {porAno.map(({ ano, m }) => (
             <li key={ano} className={`cal-ano${hoje && m.every((x) => x.data < hoje) ? " cal-passado" : ""}`}>

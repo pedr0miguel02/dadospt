@@ -24,6 +24,7 @@ import "./meteorologia.css";
 
 import { cartaoMeteorologia } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Meteorologia: previsão, avisos, mar, incêndios, chuva, Lua e sismos",
   description: "A previsão do IPMA para cinco dias em cada distrito e ilha, os avisos em vigor, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de cada concelho, as fases da Lua e os sismos dos últimos dias.",
@@ -71,7 +72,7 @@ export default async function Meteorologia() {
 
         {obs && obs.horas.length > 0 && (
           <section className="parlamento-seccao ob-seccao" aria-labelledby="mt-agora">
-            <h2 id="mt-agora" className="titulo-seccao">
+            <TituloSeccao id="mt-agora">
               <IconeTema tema="meteorologia" tamanho={28} classe="titulo-icone" />
               O tempo nas estações
               <Info sobre="as medições das estações">
@@ -79,7 +80,7 @@ export default async function Meteorologia() {
                 e na Madeira, tal como o IPMA publica. Os dados são lidos quatro vezes por dia, por isso a última hora pode ter algumas
                 horas. Toque ou passe por cima de uma estação para ver o valor.
               </Info>
-            </h2>
+            </TituloSeccao>
             <p className="ob-lead">
               Medições até às {new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" }).format(new Date(obs.horas[obs.horas.length - 1]))}h
               de {new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(new Date(obs.horas[obs.horas.length - 1]))},
@@ -108,7 +109,7 @@ export default async function Meteorologia() {
         )}
 
         <section className="parlamento-seccao" aria-labelledby="mt-avisos">
-          <h2 id="mt-avisos" className="titulo-seccao">
+          <TituloSeccao id="mt-avisos">
             <IconeTema tema="aviso" tamanho={28} classe="titulo-icone" />
             Avisos meteorológicos
             <Info sobre="os avisos">
@@ -117,13 +118,13 @@ export default async function Meteorologia() {
               O amarelo pede atenção, o laranja indica tempo perigoso e o vermelho, tempo muito perigoso. Cada área de aviso
               tem uma fila, e cada aviso uma barra, do início ao fim.
             </Info>
-          </h2>
+          </TituloSeccao>
           <LinhaAvisos avisos={d.avisos} lido={d.avisos_lidos ?? d.atualizado} />
         </section>
 
         {tempo?.uv && Object.keys(tempo.uv.dias).length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-uv">
-            <h2 id="mt-uv" className="titulo-seccao">
+            <TituloSeccao id="mt-uv">
               <IconeTema tema="sol" tamanho={28} classe="titulo-icone" />
               Índice ultravioleta
               <Info sobre="o índice ultravioleta">
@@ -131,35 +132,35 @@ export default async function Meteorologia() {
                 o valor mais alto de cada distrito ou região. As classes são as da Organização Mundial da Saúde: a partir de 3 recomenda-se
                 proteção e, a partir de 8, proteção reforçada.
               </Info>
-            </h2>
+            </TituloSeccao>
             <IndiceUv dias={tempo.uv.dias} locais={tempo.uv.locais} />
           </section>
         )}
 
         {tempo?.mar && tempo.mar.locais.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-mar">
-            <h2 id="mt-mar" className="titulo-seccao">
+            <TituloSeccao id="mt-mar">
               <IconeTema tema="mar" tamanho={28} classe="titulo-icone" />
               Estado do mar
               <Info sobre="o estado do mar">
                 A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
                 período, a direção de onde vem a ondulação e a temperatura da água à superfície.
               </Info>
-            </h2>
+            </TituloSeccao>
             <EstadoMar datas={tempo.mar.datas} locais={tempo.mar.locais} valores={tempo.mar.valores} />
           </section>
         )}
 
         {d.incendio?.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-incendio">
-            <h2 id="mt-incendio" className="titulo-seccao">
+            <TituloSeccao id="mt-incendio">
               <IconeTema tema="incendio" tamanho={28} classe="titulo-icone" />
               Perigo de incêndio rural
               <Info sobre="o perigo de incêndio">
                 A classe de perigo de incêndio rural que o IPMA calcula para cada concelho do continente, de reduzido a máximo, a partir das
                 condições meteorológicas e do estado da vegetação. Serve, por exemplo, para as regras sobre queimadas e o uso de fogo.
               </Info>
-            </h2>
+            </TituloSeccao>
             <PerigoIncendio dias={d.incendio} nomes={nomesConcelhos} />
             <p className="mt-painel-nota">
               Quanto ardeu em cada ano desde 2001, no país e em cada distrito, em <Link href="/incendios">Incêndios rurais</Link>.
@@ -169,7 +170,7 @@ export default async function Meteorologia() {
 
         {datasPrec.length > 0 && p && (
           <section className="parlamento-seccao" aria-labelledby="mt-chuva">
-            <h2 id="mt-chuva" className="titulo-seccao">
+            <TituloSeccao id="mt-chuva">
               <IconeTema tema="chuva" tamanho={28} classe="titulo-icone" />
               Chuva em cada concelho
               <Info sobre="a precipitação">
@@ -177,7 +178,7 @@ export default async function Meteorologia() {
                 interpolação dos dados das estações meteorológicas automáticas. O IPMA publica os últimos 20 dias; o Lusómetro guarda os
                 últimos 60. Os Açores e a Madeira não estão incluídos.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Precipitacao datas={datasPrec} valores={valoresPrec} url={p.url} />
             <p className="mt-painel-nota">
               Onde a chuva fica guardada: a água nas barragens de cada bacia hidrográfica, semana a semana, em{" "}
@@ -188,7 +189,7 @@ export default async function Meteorologia() {
 
         {lua && lua.dias.some((x) => x.data === hoje) && (
           <section className="parlamento-seccao" aria-labelledby="mt-lua">
-            <h2 id="mt-lua" className="titulo-seccao">
+            <TituloSeccao id="mt-lua">
               <IconeTema tema="lua" tamanho={28} classe="titulo-icone" />
               Lua
               <Info sobre="a Lua">
@@ -197,14 +198,14 @@ export default async function Meteorologia() {
                 noutros pontos do país diferem alguns minutos. Arraste a régua para ver os próximos 30 dias. A imagem da Lua é feita a
                 partir do mapa de cor da sonda Lunar Reconnaissance Orbiter, da NASA, e a parte escura de cada dia é desenhada no site.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Lua dados={lua} hojeConstrucao={hoje} />
           </section>
         )}
 
         {tempo?.sismos && tempo.sismos.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="mt-sismos">
-            <h2 id="mt-sismos" className="titulo-seccao">
+            <TituloSeccao id="mt-sismos">
               <IconeTema tema="sismo" tamanho={28} classe="titulo-icone" />
               Sismos
               <Info sobre="os sismos">
@@ -212,7 +213,7 @@ export default async function Meteorologia() {
                 com a magnitude, a profundidade e a hora (UTC). Os sentidos pela população têm a intensidade máxima que o IPMA indica, na
                 escala de Mercalli modificada. A maioria dos sismos é tão fraca que só os sismógrafos a registam.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Sismos sismos={tempo.sismos} />
           </section>
         )}

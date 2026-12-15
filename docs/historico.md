@@ -13,6 +13,28 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Partilhar qualquer parte das páginas (15 dez., noite)
+
+- Todos os títulos de secção (`h2.titulo-seccao`, 148 em 42 ficheiros) passaram a `web/components/TituloSeccao.tsx`, e
+  também os títulos das partes do Hoje, das eleições, do calendário, das páginas de concelho e distrito, das histórias,
+  dos infográficos, do Diário da República, da máquina do tempo e de outras (prop `base` com a classe do título).
+  Cada um tem um botão «Partilhar» à direita (só o ícone no telemóvel): copiar a ligação (abre a página nessa parte,
+  pelo id do título), guardar ou enviar a imagem.
+- O botão só aparece depois de a página carregar e não aparece onde a secção já tem o seu «Partilhar» (gráficos,
+  mapas, tabelas); a verificação repete-se quando a secção muda (gráficos que se desenham no navegador). Quando a
+  mesma secção tem vários títulos, cada imagem leva só o bocado até ao título seguinte.
+- A imagem é a secção tal como está à vista (com as escolhas feitas), fotografada por `web/lib/capturaDom.ts`, sem
+  bibliotecas (a instalação do modern-screenshot pelo npm foi recusada por uma verificação automática): copia os
+  elementos com o estilo calculado (só o que difere do normal ou do pai) para um SVG com foreignObject, embute a
+  letra Archivo (só os bocados latinos; o Chrome escreve os intervalos sem zeros, U+0-FF) e as imagens, e desenha num
+  canvas. Sempre clara: o tema claro aplica-se só durante a cópia, que é síncrona (o ecrã não muda). O que fica de
+  fora (o título, que vai na moldura, os botões, os «i») fica invisível no mesmo lugar, para as grelhas não se
+  desarrumarem; as margens vazias cortam-se. `web/lib/imagemSeccao.ts` põe-na na moldura de sempre (título, nome
+  da página, fonte, logótipo e @lusometropt). A fonte é a nota «Fonte…» da secção ou, sem ela, a da página
+  (`web/lib/fontePagina.ts`, definida pelo `PartilharPagina`).
+- O `Partilhar` ganhou `emLinha` (só spans, para caber num h2 com HTML válido) e o texto do botão num span
+  (`.partilhar-texto`).
+
 ## Zoom nos mapas (15 dez., fim da tarde)
 
 - Novo `web/components/MapaZoom.tsx`, usado nos mapas de pontos (combustíveis, Lojas do Cidadão, hospitais, praias) e

@@ -15,6 +15,7 @@ import { Seletor } from "@/components/Seletor";
 import { numero } from "@/lib/formato";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
 import { nomeRede, ORDEM_REDES, POLUENTES, type DadosAr, type Poluente } from "@/lib/qualidadeArTipos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const FMT_HORA = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" });
 const FMT_DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" });
@@ -369,13 +370,13 @@ function Grelha({ d, ordem, pol, h, max, est, onEscolher }: {
 
   return (
     <section className="parlamento-seccao ar-grelha-seccao" aria-labelledby="ar-grelha">
-      <h2 id="ar-grelha" className="titulo-seccao">
+      <TituloSeccao id="ar-grelha">
         Hora a hora, estação a estação
         <Info sobre="a grelha">
           Cada linha é uma estação e cada quadrado uma hora, com a mesma cor do mapa. As estações estão por rede, de norte a sul, e
           por ordem alfabética. Um quadrado vazio é uma hora sem medição válida. A coluna marcada é a hora escolhida no mapa.
         </Info>
-      </h2>
+      </TituloSeccao>
       <p className="ar-grelha-lead">{info.nome} ({info.formula}), em µg/m³, das {hora(d.horas[0])} de {dia(d.horas[0])} às {horaFim(d.horas[n - 1])} de {dia(d.horas[n - 1])}.</p>
       <div className="ar-grelha-caixa" ref={caixa} onPointerLeave={() => setDica(null)}>
         <div className="ar-grelha" style={{ gridTemplateRows: `auto repeat(${linhas.length}, auto)` }}
@@ -437,13 +438,13 @@ function Estacao({ d, est, h, tetos, opcoes, onMudar }: {
   const x = (i: number) => M.e + ((L - M.e - M.d) * i) / (n - 1);
   return (
     <section className="parlamento-seccao ar-estacao-seccao" aria-labelledby="ar-estacao">
-      <h2 id="ar-estacao" className="titulo-seccao">
+      <TituloSeccao id="ar-estacao">
         Uma estação
         <Info sobre="a estação">
           Os poluentes que a estação mede nas últimas 24 horas, cada um com a escala de cores do mapa. Uma linha interrompida é uma
           hora sem medição. Escolha a estação na lista, no mapa, na lista dos valores mais altos ou na grelha.
         </Info>
-      </h2>
+      </TituloSeccao>
       <div className="ar-estacao-cabeca">
         <ListaPendente rotulo="Estação" opcoes={opcoes} valor={est} onMudar={onMudar} procurar mostrarRotulo={false} />
         <p>{e.rede}</p>

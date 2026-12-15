@@ -29,6 +29,7 @@ import { IconeTema } from "../IconeTema";
 import { ListaPendente } from "../ListaPendente";
 import { NavLocal } from "../NavLocal";
 import { ListaResumosEurostat } from "./ResumosEurostat";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 
 /** `fonte`: o Banco de Portugal (/indicadores/bportugal) ou as outras fontes (/indicadores/fonte). */
@@ -177,7 +178,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
 
         {copia && vistas && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <h2 id="t-evolucao" className="titulo-seccao">Evolução</h2>
+            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
             <Explorador key={serie} vistas={vistas} eventos={EVENTOS} endereco={false} tituloGrupo={grupo?.nome ?? ind.nome} />
           </section>
         )}
@@ -185,7 +186,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
 
       {copia && (
         <section id="ficha" className="seccao-indicador ficha" aria-labelledby="t-ficha">
-          <h2 id="t-ficha" className="titulo-seccao">Ficha técnica</h2>
+          <TituloSeccao id="t-ficha">Ficha técnica</TituloSeccao>
           <dl className="ficha-lista">
             <div className="ficha-larga">
               <dt>Fonte</dt>
@@ -209,7 +210,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
 
       {relacionados.length > 0 && (
         <section className="relacionados" aria-labelledby="relacionados">
-          <h2 id="relacionados" className="titulo-seccao">Outros indicadores: {ind.assunto.charAt(0).toLowerCase() + ind.assunto.slice(1)}</h2>
+          <TituloSeccao id="relacionados">Outros indicadores: {ind.assunto.charAt(0).toLowerCase() + ind.assunto.slice(1)}</TituloSeccao>
           <ListaResumosEurostat key={serie} itens={relacionados} fonte={fonte} />
         </section>
       )}

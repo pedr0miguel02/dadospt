@@ -16,6 +16,7 @@ import { CLASSES_INCENDIO, CLASSES_TEMPERATURA, NIVEIS_AVISO, ceuDoTipo, classeU
 import type { FaseLua } from "@/lib/meteorologia";
 import { pontosAgrupados } from "@/lib/agendaPontos";
 import { periodoLongo } from "@/lib/periodos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const HORA = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit" });
 const PARTES = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -713,7 +714,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
       <section className="hj-bloco hj-bloco-tempo" aria-labelledby="hj-tempo">
         <div className="hj-tempo-principal">
-          <h2 id="hj-tempo" className="hj-titulo">O tempo nas capitais de distrito</h2>
+          <TituloSeccao id="hj-tempo" base="hj-titulo">O tempo nas capitais de distrito</TituloSeccao>
           <TempoCapitais cidades={dia.tempo} />
           {pacote.agora && !desatualizado && <Agora agora={pacote.agora} />}
           <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link> <Link href="/meteorologia#mt-agora">O tempo nas estações, hora a hora</Link></p>
@@ -758,7 +759,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
       <section className="hj-publicacoes-bloco" id="hj-publicacoes" aria-labelledby="hj-publicacoes-t">
         <div className="hj-publicacoes-principal">
-          <h2 id="hj-publicacoes-t" className="hj-titulo">O que as fontes publicaram hoje <span className="hj-contagem">{dia.publicadas.length}</span></h2>
+          <TituloSeccao id="hj-publicacoes-t" base="hj-titulo">O que as fontes publicaram hoje <span className="hj-contagem">{dia.publicadas.length}</span></TituloSeccao>
           {dia.publicadas.length ? (
             <ul className="hj-pubs">{dia.publicadas.map((p) => <Publicada key={p.slug} p={p} />)}</ul>
           ) : (
@@ -785,7 +786,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
       <section className="hj-quadro" aria-labelledby="hj-numeros">
         <div className="hj-quadro-cabeca">
-          <h2 id="hj-numeros" className="hj-quadro-titulo">Os números do dia</h2>
+          <TituloSeccao id="hj-numeros" base="hj-quadro-titulo">Os números do dia</TituloSeccao>
           <p>Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente e a variação face ao anterior.</p>
         </div>
         <ul className="hj-numeros">
@@ -797,7 +798,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         <div className="hj-recursos">
           {pacote.combustiveis && (
             <section id="hj-combustiveis" aria-labelledby="hj-combustiveis-t">
-              <h2 id="hj-combustiveis-t" className="hj-titulo-coluna">Combustíveis nos postos</h2>
+              <TituloSeccao id="hj-combustiveis-t" base="hj-titulo-coluna">Combustíveis nos postos</TituloSeccao>
               <Combustiveis c={pacote.combustiveis} />
               <p className="hj-nota">Os preços que cada posto comunicou à DGEG nos últimos 30 dias. As barras contam os postos em cada cêntimo; a primeira é a dos mais baratos.</p>
               <p className="hj-mais"><Link href="/combustiveis">Os postos perto de si</Link></p>
@@ -805,14 +806,14 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           )}
           {pacote.albufeiras && (
             <section id="hj-agua" aria-labelledby="hj-agua-t">
-              <h2 id="hj-agua-t" className="hj-titulo-coluna">Água nas albufeiras</h2>
+              <TituloSeccao id="hj-agua-t" base="hj-titulo-coluna">Água nas albufeiras</TituloSeccao>
               <Albufeiras a={pacote.albufeiras} />
               <p className="hj-mais"><Link href="/albufeiras">Bacia a bacia</Link></p>
             </section>
           )}
           {pacote.ar && (
             <section id="hj-ar" aria-labelledby="hj-ar-t">
-              <h2 id="hj-ar-t" className="hj-titulo-coluna">Qualidade do ar</h2>
+              <TituloSeccao id="hj-ar-t" base="hj-titulo-coluna">Qualidade do ar</TituloSeccao>
               <Ar ar={pacote.ar} />
               <p className="hj-mais"><Link href="/qualidade-do-ar">Estação a estação, hora a hora</Link></p>
             </section>
@@ -824,7 +825,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         <div className="hj-coluna">
           {(pacote.parlamento || pacote.agendaAR) && (
             <section aria-labelledby="hj-parlamento">
-              <h2 id="hj-parlamento" className="hj-titulo-coluna">No Parlamento</h2>
+              <TituloSeccao id="hj-parlamento" base="hj-titulo-coluna">No Parlamento</TituloSeccao>
               {pacote.agendaAR && (() => {
                 const pl = pacote.agendaAR.plenarios.find((p) => p.data >= diaId);
                 const reunioesHoje = pacote.agendaAR.reunioes[diaId] ?? 0;
@@ -867,7 +868,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
           {pacote.diario && (
             <section aria-labelledby="hj-diario">
-              <h2 id="hj-diario" className="hj-titulo-coluna">No Diário da República</h2>
+              <TituloSeccao id="hj-diario" base="hj-titulo-coluna">No Diário da República</TituloSeccao>
               <p>
                 {pacote.diario.data === diaId ? "Hoje" : maiuscula(dataExtensa(pacote.diario.data).replace(/-feira/, ""))}, na 1.ª série:{" "}
                 {pacote.diario.grupos.map((g, k) => (
@@ -890,7 +891,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         <div className="hj-coluna">
           {dia.lua && (
             <section className="hj-lua" id="hj-lua" aria-labelledby="hj-lua-t">
-              <h2 id="hj-lua-t" className="hj-titulo-coluna">A Lua</h2>
+              <TituloSeccao id="hj-lua-t" base="hj-titulo-coluna">A Lua</TituloSeccao>
               <div className="hj-lua-corpo">
                 <DiscoLua iluminada={dia.lua.iluminada} crescer={A_CRESCER.has(dia.lua.fase)} />
                 <div>
@@ -904,7 +905,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           )}
 
           <section aria-labelledby="hj-sismos">
-            <h2 id="hj-sismos" className="hj-titulo-coluna">Sismos</h2>
+            <TituloSeccao id="hj-sismos" base="hj-titulo-coluna">Sismos</TituloSeccao>
             <Sismos sismos={pacote.sismos} agora={agora} />
             <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
           </section>
@@ -912,7 +913,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
         <div className="hj-coluna">
           <section aria-labelledby="hj-calendario">
-            <h2 id="hj-calendario" className="hj-titulo-coluna">Calendário</h2>
+            <TituloSeccao id="hj-calendario" base="hj-titulo-coluna">Calendário</TituloSeccao>
             {dia.feriados.length === 0 && dia.municipais.length === 0 && <p>Hoje não é feriado nacional nem municipal em nenhum concelho.</p>}
             {dia.proximoFeriado && (
               <p className="hj-proximo">
@@ -926,7 +927,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
           {diaId === pacote.base && pacote.nesteDia.length > 0 && (
             <section aria-labelledby="hj-neste-dia">
-              <h2 id="hj-neste-dia" className="hj-titulo-coluna">Neste dia</h2>
+              <TituloSeccao id="hj-neste-dia" base="hj-titulo-coluna">Neste dia</TituloSeccao>
               <ol className="hj-neste">
                 {pacote.nesteDia.map((e) => (
                   <li key={e.data + e.texto}><span className="hj-neste-ano">{e.data.slice(0, 4)}</span><span>{e.texto}</span></li>

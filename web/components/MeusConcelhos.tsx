@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 
 import { retirarConcelho, useConcelhosFavoritos } from "@/lib/favoritos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 interface Concelho { valor: string; rotulo: string; grupo: string; codigo: string; brasao: boolean }
 
@@ -26,7 +27,7 @@ export function MeusConcelhos({ titulo = "Os meus concelhos" }: { titulo?: strin
   const meus = favoritos.map((s) => todos?.get(s)).filter((c): c is Concelho => !!c);
   return (
     <section className="meus meus-concelhos" aria-labelledby="meus-concelhos">
-      <h2 id="meus-concelhos" className="titulo-seccao">{titulo}</h2>
+      <TituloSeccao id="meus-concelhos">{titulo}</TituloSeccao>
       {!todos ? (
         <p className="meus-nota">A carregar…</p>
       ) : (

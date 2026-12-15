@@ -15,6 +15,7 @@ import "./seguranca.css";
 
 import { cartaoSeguranca } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Segurança Social em cada concelho",
   description: "O rendimento social de inserção, a pensão média, o subsídio de desemprego, a baixa por doença, o abono de família e as licenças parentais em cada um dos 308 concelhos, com os dados do INE.",
@@ -63,18 +64,18 @@ export default async function SegurancaSocial() {
         </section>
 
         <section aria-labelledby="ss-mapas" className="ss-seccao">
-          <h2 id="ss-mapas" className="titulo-seccao">
+          <TituloSeccao id="ss-mapas">
             Os mapas
             <Info sobre="os mapas">
               Só as taxas e os valores médios, que se comparam entre concelhos de tamanhos diferentes. Os números de beneficiários
               estão nas páginas de cada indicador.
             </Info>
-          </h2>
+          </TituloSeccao>
           <MapasSeguranca opcoes={taxas.map((i) => ({ id: i.id, curto: i.curto, nome: i.nome }))} />
         </section>
 
         <section aria-labelledby="ss-extremos" className="ss-seccao">
-          <h2 id="ss-extremos" className="titulo-seccao">Os extremos</h2>
+          <TituloSeccao id="ss-extremos">Os extremos</TituloSeccao>
           <p className="ss-intro">Os três concelhos com o valor mais alto e os três com o mais baixo, em {ano}.</p>
           <div className="ss-extremos">
             {taxas.map((i) => {

@@ -9,6 +9,7 @@ import { candidaturas, maioriaAbsoluta, participacao, totalMandatos } from "@/li
 import { cssCores } from "@/lib/partidos";
 
 import { Simbolos, pct } from "./Pecas";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string }) {
   const anos = historicoCamara(codigo).reverse();
@@ -16,7 +17,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
   return (
     <section className="ele-historico" id="eleicoes" aria-labelledby="ele-historico-titulo">
       <style>{cssCores()}</style>
-      <h2 id="ele-historico-titulo">Eleições para a Câmara Municipal</h2>
+      <TituloSeccao base="" id="ele-historico-titulo">Eleições para a Câmara Municipal</TituloSeccao>
       <p className="ele-nota">
         A lista mais votada elege o presidente da Câmara. Percentagens sobre o total de votantes, como nos resultados do MAI; cada quadrado é um vereador.
       </p>

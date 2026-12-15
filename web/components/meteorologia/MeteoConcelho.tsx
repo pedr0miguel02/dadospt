@@ -13,6 +13,7 @@ import { CLASSES_INCENDIO, dadosMeteorologia, dadosTempo, precipitacaoDoConcelho
 import { IconeTempo } from "./IconeTempo";
 
 import { AvisosConcelho } from "./AvisosConcelho";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** Nas ilhas, a previsão do local do IPMA na mesma ilha (pelos dois primeiros algarismos do código do concelho). */
 const ILHAS: Record<string, string> = {
@@ -41,7 +42,7 @@ export function MeteoConcelho({ codigo, distrito, nomeDistrito }: { codigo: stri
   const onde = distrito === "20" ? "nos Açores" : distrito === "30" ? "na Madeira" : `no distrito de ${nomeDistrito}`;
   return (
     <section className="ct-camara mt-concelho" aria-labelledby="mt-concelho-titulo">
-      <h2 id="mt-concelho-titulo">Meteorologia</h2>
+      <TituloSeccao base="" id="mt-concelho-titulo">Meteorologia</TituloSeccao>
       {previsao && previsao.dias[0].d && (() => {
         const hoje = previsao.dias[0].d!;
         const [c1, c2, brilho] = CEUS[ceuDoTipo(hoje[3])];

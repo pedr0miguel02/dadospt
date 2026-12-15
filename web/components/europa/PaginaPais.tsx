@@ -18,6 +18,7 @@ import { PosicoesPais, type GrupoTema, type LinhaIndicador } from "./PosicoesPai
 
 import { cartaoPaisUE } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 
@@ -96,13 +97,13 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
 
       {(melhores.length > 0 || piores.length > 0) && (
         <section className="pp-destaques" aria-labelledby="pp-destaques-titulo">
-          <h2 id="pp-destaques-titulo" className="titulo-seccao">
+          <TituloSeccao id="pp-destaques-titulo">
             Onde {pais.sujeito} se {pais.plural ? "destacam" : "destaca"}
             <Info sobre="os destaques">
               Os indicadores em que {pais.sujeito} {pais.plural ? "estão" : "está"} entre os três melhores ou os três piores lugares da UE, contando só aqueles em
               que mais (ou menos) é claramente melhor. O lugar compara os Estados-{"⁠"}membros com valor publicado no mesmo período.
             </Info>
-          </h2>
+          </TituloSeccao>
           <div className="pp-destaques-colunas">
             {[{ titulo: "Entre os melhores da UE", lista: melhores, classe: "bom" }, { titulo: "Entre os piores da UE", lista: piores, classe: "mau" }].map((c) => (
               <div key={c.titulo} className={`pp-destaques-col ${c.classe}`}>
@@ -128,20 +129,20 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
 
       {grupos.length > 0 && (
         <section aria-labelledby="pp-indicadores-titulo">
-          <h2 id="pp-indicadores-titulo" className="titulo-seccao">
+          <TituloSeccao id="pp-indicadores-titulo">
             {maiuscula(pais.sujeito)} em cada indicador
             <Info sobre="a posição em cada indicador">
               Cada ponto é um Estado-{"⁠"}membro, ao longo da escala dos valores do período mais recente com valores de quase todos os
               países. O lugar ordena os países do valor mais alto (1.º) para o mais baixo; a cor do lugar diz se o país está entre os três
               melhores ou os três piores, quando mais (ou menos) é claramente melhor. Os valores são os da página Europa (sobretudo do Eurostat).
             </Info>
-          </h2>
+          </TituloSeccao>
           <PosicoesPais grupos={grupos} k={k} kPT={kPT} nomes={PAISES_UE.map((p) => p.nome)} codigos={PAISES_UE.map((p) => p.codigo)} nome={pais.nome} />
         </section>
       )}
 
       <section className="pp-outros" aria-labelledby="pp-outros-titulo">
-        <h2 id="pp-outros-titulo" className="titulo-seccao">Os outros Estados-{"⁠"}membros</h2>
+        <TituloSeccao id="pp-outros-titulo">Os outros Estados-{"⁠"}membros</TituloSeccao>
         <ul>
           {PAISES_UE.filter((p) => p.codigo !== pais.codigo).map((p) => (
             <li key={p.codigo}>

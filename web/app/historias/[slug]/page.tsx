@@ -12,6 +12,7 @@ import "../historias.css";
 
 import { cartaoHistoria } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 type Params = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
@@ -53,14 +54,14 @@ export default async function PaginaHistoria({ params }: Params) {
         <HistoriaPassos passos={h.passos} />
 
         <footer className="hi-rodape">
-          <h2 className="titulo-seccao">Os dados desta história</h2>
+          <TituloSeccao>Os dados desta história</TituloSeccao>
           <p>Todos os números vêm das séries oficiais do site e atualizam-se sozinhos quando sai um valor novo.</p>
           <ul className="hi-fontes">
             {h.fontes.map((f) => <li key={f.href + f.nome}><Link href={f.href}>{f.nome}</Link></li>)}
           </ul>
           {outras.length > 0 && (
             <>
-              <h2 className="titulo-seccao">Outras histórias</h2>
+              <TituloSeccao>Outras histórias</TituloSeccao>
               <ul className="hi-outras">
                 {outras.map((o) => (
                   <li key={o.slug}>

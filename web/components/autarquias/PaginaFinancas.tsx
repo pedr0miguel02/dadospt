@@ -19,6 +19,7 @@ import type { Concelho } from "@/lib/territorio";
 
 import { cartaoFinancasCamaras } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const eurosCurto = (v: number) => (v >= 1e9
   ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
@@ -165,7 +166,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
       {contas && anoContas && Object.keys(valoresContas).length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-dinheiro">
-          <h2 id="cm-dinheiro" className="titulo-seccao">
+          <TituloSeccao id="cm-dinheiro">
             De onde vem e para onde vai o dinheiro
             <Info sobre="as contas">
               A receita cobrada e a despesa paga de cada câmara em {anoContas}, pelos capítulos da classificação económica, como a DGAL
@@ -174,7 +175,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
               das câmaras, rubrica a rubrica. Na árvore, cada rubrica abre-se nas suas partes (grupo, artigo, subartigo e alínea), com o
               valor de cada ano desde {anosContas[0]}.
             </Info>
-          </h2>
+          </TituloSeccao>
           <ExploradorContas
             ano={anoContas}
             chavesR={contas.receitas}
@@ -188,26 +189,26 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
       {medidasImpostos.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-impostos">
-          <h2 id="cm-impostos" className="titulo-seccao">
+          <TituloSeccao id="cm-impostos">
             Os impostos municipais
             <Info sobre="os impostos municipais">
               O que cada câmara cobrou de IMI, IMT, IUC e derrama em cada ano (receita cobrada líquida). As taxas do IMI de cada concelho
               estão na página de cada concelho.
             </Info>
-          </h2>
+          </TituloSeccao>
           <MapaMedidas medidas={medidasImpostos} fonte="DGAL" url={contas!.url} rotulo="Imposto" />
         </section>
       )}
 
       <section className="parlamento-seccao" aria-labelledby="cm-pmp">
-        <h2 id="cm-pmp" className="titulo-seccao">
+        <TituloSeccao id="cm-pmp">
           Quanto tempo demoram a pagar
           <Info sobre="o prazo médio de pagamentos">
             O prazo médio de pagamentos (PMP) é o número médio de dias que a câmara demora a pagar aos fornecedores, calculado pela DGAL no
             fim de cada trimestre com a fórmula do Despacho n.º 9870/2009. A DGAL publica todos os municípios uma vez por ano (os cinco
             fins de trimestre até dezembro) e, em cada trimestre, só os que ficam acima de 60 ou de 90 dias.
           </Info>
-        </h2>
+        </TituloSeccao>
         <MapaSerieConcelhos
           nome="Prazo médio de pagamentos das câmaras municipais"
           periodos={Object.keys(valoresPmp).sort()}
@@ -223,13 +224,13 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
       {recente && listaRecente.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-recente">
-          <h2 id="cm-recente" className="titulo-seccao">
+          <TituloSeccao id="cm-recente">
             Acima de {recente.limiar} dias no {recente.trimestre.slice(-1)}.º trimestre de {recente.trimestre.slice(0, 4)}
             <Info sobre="esta lista">
               A lista mais recente da DGAL, com os municípios que tinham um prazo médio de pagamentos acima de {recente.limiar} dias no fim
               do trimestre e o valor de cada um nos quatro trimestres anteriores.{recente.universo ? ` A DGAL analisou ${n(recente.universo)} municípios com informação validada.` : ""}
             </Info>
-          </h2>
+          </TituloSeccao>
           <ol className="cm-recente">
             {listaRecente.map(([c, vs]) => (
               <li key={c}>
@@ -253,14 +254,14 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
       )}
 
       <section className="parlamento-seccao" aria-labelledby="cm-divida">
-        <h2 id="cm-divida" className="titulo-seccao">
+        <TituloSeccao id="cm-divida">
           Quanto devem
           <Info sobre="a dívida total">
             A dívida total de cada município no fim do ano, como a DGAL a apura a partir da prestação de contas: empréstimos, dívidas a
             fornecedores e as dívidas dos serviços municipalizados, das associações de municípios e das empresas locais que lhe cabem. Os
             valores não são por habitante: os concelhos maiores devem mais.
           </Info>
-        </h2>
+        </TituloSeccao>
         <MapaSerieConcelhos
           nome="Dívida total das câmaras municipais"
           periodos={anos}
@@ -276,14 +277,14 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
       {acima.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-acima">
-          <h2 id="cm-acima" className="titulo-seccao">
+          <TituloSeccao id="cm-acima">
             Acima do limite da dívida em {ano}
             <Info sobre="o limite">
               A Lei n.º 73/2013 (artigo 52.º) proíbe que a dívida total de um município passe 1,5 vezes a média da receita corrente dos três
               anos anteriores. Para o limite não contam as dívidas não orçamentais, as exceções previstas na lei e no Orçamento do Estado e a
               contribuição para o Fundo de Apoio Municipal, por isso a dívida comparada com o limite é menor do que a dívida total.
             </Info>
-          </h2>
+          </TituloSeccao>
           <ul className="cm-acima">
             {acima.map(([c, v]) => (
               <li key={c}>
@@ -302,14 +303,14 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
       {trabalhadores && totalT && (
         <section className="parlamento-seccao" aria-labelledby="cm-pessoas">
-          <h2 id="cm-pessoas" className="titulo-seccao">
+          <TituloSeccao id="cm-pessoas">
             Quem trabalha nas câmaras
             <Info sobre="os trabalhadores">
               Os trabalhadores dos serviços municipais de cada câmara no fim de cada ano, por sexo, como a DGAL os publica (sem os serviços
               municipalizados). Os números incluem os trabalhadores que passaram para as câmaras com a transferência de competências do
               Estado, como o pessoal não docente das escolas.
             </Info>
-          </h2>
+          </TituloSeccao>
           <div className="tb-topo">
             <div className="tb-resumo">
               <DezPessoas mulheres={totalT[1]} homens={totalT[0]} />
@@ -326,14 +327,14 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
 
       {ffd && medidasFfd.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-ffd">
-          <h2 id="cm-ffd" className="titulo-seccao">
+          <TituloSeccao id="cm-ffd">
             O que o Estado paga pelas competências transferidas
             <Info sobre="o Fundo de Financiamento da Descentralização">
               Desde 2019, o Estado transferiu para as câmaras do continente competências na educação, na saúde, na cultura e na ação social.
               O Fundo de Financiamento da Descentralização, gerido pela DGAL, paga-as. O valor de cada câmara é a soma das rubricas anuais
               que a DGAL publica para cada área; os montantes globais são os fixados na Lei do Orçamento do Estado.
             </Info>
-          </h2>
+          </TituloSeccao>
           {glob && (
             <div className="ffd-global">
               <p className="ffd-global-titulo">Em {glob.ano}, até <b>{eurosCurto(glob.total)}</b>, fixados na Lei do Orçamento do Estado</p>
@@ -354,7 +355,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
       )}
 
       <section className="parlamento-seccao" aria-labelledby="cm-todas">
-        <h2 id="cm-todas" className="titulo-seccao">Todas as câmaras</h2>
+        <TituloSeccao id="cm-todas">Todas as câmaras</TituloSeccao>
         <TabelaCamaras linhas={linhas} ano={ano} trimestre={trimCurto(ultimaPmp)} />
       </section>
 

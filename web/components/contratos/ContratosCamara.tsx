@@ -5,6 +5,7 @@ import Link from "@/components/Ligacao";
 
 import { BarrasPeriodos } from "@/components/GraficosPeriodo";
 import { contratosDoConcelho } from "@/lib/contratos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 const eur = (v: number) => (v >= 999_950 ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}\u00a0M€` : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, "\u202f")}\u00a0mil\u00a0€`);
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
@@ -15,7 +16,7 @@ export function ContratosCamara({ concelho }: { concelho: { nome: string; distri
     const ultimo = anos[anos.length - 1];
   return (
     <section className="ct-camara" aria-labelledby="ct-camara-titulo">
-      <h2 id="ct-camara-titulo">Contratos públicos da Câmara Municipal</h2>
+      <TituloSeccao base="" id="ct-camara-titulo">Contratos públicos da Câmara Municipal</TituloSeccao>
       <p className="ele-nota">
         Em {ultimo.ano}, {n(ultimo.n)} contratos, {eur(ultimo.valor)} sem IVA, {Math.round((ultimo.ajuste_valor / Math.max(ultimo.valor, 1)) * 100)}&nbsp;% do valor em ajuste direto.
         A parte mais escura de cada barra é o ajuste direto.

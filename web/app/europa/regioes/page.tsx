@@ -12,6 +12,7 @@ import "./regioes.css";
 
 import { cartaoRegioesUE } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "As regiões de Portugal na Europa",
   description: "As nove regiões de Portugal entre as regiões da União Europeia: PIB por habitante, emprego, desemprego, educação, esperança de vida, pobreza, investigação e internet, com os dados do Eurostat.",
@@ -57,7 +58,7 @@ export default function RegioesNaEuropa() {
         <RegioesEuropa indicadores={indicadores} nomes={nomes} nomesPT={REGIOES_PT} />
 
         <section className="rg-notas" aria-labelledby="rg-notas">
-          <h2 id="rg-notas" className="titulo-seccao">Como ler</h2>
+          <TituloSeccao id="rg-notas">Como ler</TituloSeccao>
           <ul>
             <li>As regiões são as NUTS 2, a divisão que o Eurostat usa para comparar as regiões da Europa. Em Portugal são nove desde 2024: Norte, Centro, Oeste e Vale do Tejo, Grande Lisboa, Península de Setúbal, Alentejo, Algarve e as regiões autónomas dos Açores e da Madeira.</li>
             <li>Cada indicador mostra o ano mais recente com valores para a maior parte das regiões. Os valores que o Eurostat marca como estimados não entram; os provisórios e os de baixa fiabilidade entram e estão assinalados.</li>

@@ -16,9 +16,11 @@ interface Props {
   nomeFicheiro: () => string;
   titulo: string;
   /** O que se partilha: muda só os textos do menu. */
-  objeto?: "grafico" | "tabela" | "plano" | "pagina" | "valor" | "resultado";
+  objeto?: "grafico" | "tabela" | "plano" | "pagina" | "valor" | "resultado" | "seccao";
   /** Página do gráfico para incorporar noutros sites (/incorporar/<indicador>), quando existe. */
   incorporar?: string | null;
+  /** Dentro de um título (h2): só elementos de linha (span), para o HTML ficar válido. */
+  emLinha?: boolean;
 }
 
 async function copiar(texto: string): Promise<boolean> {
@@ -68,9 +70,10 @@ const TEXTOS = {
   pagina: { menu: "Partilhar esta página", ligacao: "Abre esta página", imagem: "PNG para as redes sociais, com a fonte e @lusometropt", campo: "Ligação para esta página" },
   resultado: { menu: "Partilhar este resultado", ligacao: "Abre este simulador", imagem: "PNG com o resultado, os dados escolhidos e a fonte", campo: "Ligação para este simulador" },
   valor: { menu: "Partilhar este valor", ligacao: "Abre a página do indicador", imagem: "PNG com o último valor, as comparações e a fonte", campo: "Ligação para este indicador" },
+  seccao: { menu: "Partilhar esta parte da página", ligacao: "Abre a página nesta parte", imagem: "PNG com o que está à vista, a fonte e @lusometropt", campo: "Ligação para esta parte da página" },
 };
 
-export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "grafico", incorporar = null }: Props) {
+export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "grafico", incorporar = null, emLinha = false }: Props) {
   const t = TEXTOS[objeto];
   const id = useId().replace(/:/g, "");
   const [aberto, setAberto] = useState(false);
@@ -78,9 +81,11 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
   const [ocupado, setOcupado] = useState(false);
   const [enviar, setEnviar] = useState(false);
   const [manual, setManual] = useState<string | null>(null);
-  const caixa = useRef<HTMLDivElement>(null);
+  const caixa = useRef<HTMLElement>(null);
   const botao = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLElement>(null);
+  const Caixa = emLinha ? "span" : "div";
+  const Estado = emLinha ? "span" : "p";
 
   useEffect(() => setEnviar(podeEnviarFicheiros()), []);
 
@@ -159,7 +164,7 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
   };
 
   return (
-    <div className="partilhar" ref={caixa}>
+    <Caixa className="partilhar" ref={caixa as React.RefObject<HTMLDivElement & HTMLSpanElement>}>
       <button
         ref={botao}
         type="button"
@@ -172,10 +177,10 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M8 10.5V2.2M4.9 5.1 8 2l3.1 3.1M3 8.5v4.3c0 .7.5 1.2 1.2 1.2h7.6c.7 0 1.2-.5 1.2-1.2V8.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        Partilhar
+        <span className="partilhar-texto">Partilhar</span>
       </button>
       {aberto && (
-        <div className="partilhar-menu" id={`${id}-menu`} role="menu" aria-label={t.menu} ref={menu}>
+        <Caixa className="partilhar-menu" id={`${id}-menu`} role="menu" aria-label={t.menu} ref={menu as React.RefObject<HTMLDivElement & HTMLSpanElement>}>
           {ligacao && (
             <button type="button" role="menuitem" className="partilhar-opcao" onClick={copiarLigacao}>
               <span className="partilhar-opcao-nome">Copiar ligação</span>
@@ -205,9 +210,9 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
             </a>
           )}
           {manual && <input className="partilhar-manual" readOnly value={manual} onFocus={(e) => e.currentTarget.select()} aria-label={t.campo} />}
-        </div>
+        </Caixa>
       )}
-      <p className="partilhar-estado" role="status" aria-live="polite">{estado}</p>
-    </div>
+      <Estado className="partilhar-estado" role="status" aria-live="polite">{estado}</Estado>
+    </Caixa>
   );
 }

@@ -11,6 +11,7 @@ import { porTema, type ValorTerritorio } from "@/lib/territorio";
 
 import { IconeTema } from "./IconeTema";
 import { LinhaEvolucao } from "./LinhaEvolucao";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 function Valor({ v, valor }: { v: ValorTerritorio; valor: number }) {
   const p = partesDoValor(valor, v.unidade, v.casas);
@@ -30,7 +31,7 @@ export function PerfilTerritorio({ valores, nomeTerritorio }: {
     <div className="perfil">
       {porTema(valores).map((g) => (
         <section key={g.tema} className="perfil-tema" aria-labelledby={`perfil-${g.tema}`}>
-          <h2 id={`perfil-${g.tema}`}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</h2>
+          <TituloSeccao base="" id={`perfil-${g.tema}`}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</TituloSeccao>
           <table className="perfil-tabela">
             <thead>
               <tr>

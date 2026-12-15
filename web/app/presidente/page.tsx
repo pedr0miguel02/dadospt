@@ -16,6 +16,7 @@ import "./presidente.css";
 
 import { cartaoPresidente } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Presidente da República: promulgações e vetos",
   description: "O que o Presidente da República decidiu sobre cada decreto da Assembleia da República nesta legislatura: promulgações, vetos, decretos à espera de decisão e quanto tempo demora cada decisão.",
@@ -189,7 +190,7 @@ export default function PaginaPresidente() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pr-quem">
-          <h2 id="pr-quem" className="titulo-seccao">
+          <TituloSeccao id="pr-quem">
             As decisões de cada Presidente
             <Info sobre="as decisões">
               São os decretos da Assembleia da República enviados para promulgação nesta legislatura, com a decisão e a data que a
@@ -197,7 +198,7 @@ export default function PaginaPresidente() {
               abertos da Assembleia.
               {semData > 0 && <> {n(semData)} {semData === 1 ? "decreto foi publicado como lei sem que a Assembleia tenha registado" : "decretos foram publicados como lei sem que a Assembleia tenha registado"} a data da promulgação: contam como promulgados, mas não aqui.</>}
             </Info>
-          </h2>
+          </TituloSeccao>
           <ul className="pr-presidentes">
             {porPresidente.map((p) => {
               const prom = p.lista.filter((x) => x.decisao === "promulgacao").length;
@@ -221,7 +222,7 @@ export default function PaginaPresidente() {
 
         {pendentes.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-espera">
-            <h2 id="pr-espera" className="titulo-seccao">À espera de decisão</h2>
+            <TituloSeccao id="pr-espera">À espera de decisão</TituloSeccao>
             <ul className="pr-pendentes">
               {pendentes.map((x) => {
                 const passados = dias(x.envio!, hoje);
@@ -252,14 +253,14 @@ export default function PaginaPresidente() {
 
         {pontos.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-tempo">
-            <h2 id="pr-tempo" className="titulo-seccao">Quanto tempo demorou cada decisão</h2>
+            <TituloSeccao id="pr-tempo">Quanto tempo demorou cada decisão</TituloSeccao>
             <TempoDeDecisao pontos={pontos} />
           </section>
         )}
 
         {vetos.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-vetos">
-            <h2 id="pr-vetos" className="titulo-seccao">Os vetos</h2>
+            <TituloSeccao id="pr-vetos">Os vetos</TituloSeccao>
             <ul className="pr-vetos">
               {vetos.map((v) => {
                 const nova = v.nova_versao ? porNumero.get(v.nova_versao) : undefined;
@@ -284,7 +285,7 @@ export default function PaginaPresidente() {
         )}
 
         <section className="parlamento-seccao" aria-labelledby="pr-ultimas">
-          <h2 id="pr-ultimas" className="titulo-seccao">As últimas decisões</h2>
+          <TituloSeccao id="pr-ultimas">As últimas decisões</TituloSeccao>
           <ol className="pr-ultimas">
             {ultimas.map((x) => (
               <li key={x.numero}>
@@ -304,14 +305,14 @@ export default function PaginaPresidente() {
 
         {gov && (
           <section className="parlamento-seccao" aria-labelledby="pr-governo">
-            <h2 id="pr-governo" className="titulo-seccao">
+            <TituloSeccao id="pr-governo">
               Os diplomas do Governo
               <Info sobre="os diplomas do Governo">
                 Os decretos-leis e os outros diplomas do Governo também precisam da promulgação do Presidente, mas não estão nos dados abertos
                 da Assembleia. Vêm dos anúncios que a Presidência publica na secção Atividade Legislativa do seu sítio. O Lusómetro guarda
                 esses anúncios desde {dataExtensa(gov.desde)}, e a lista cresce a cada recolha.
               </Info>
-            </h2>
+            </TituloSeccao>
             <p className="perfil-total">
               Desde <time dateTime={gov.desde}>{dataExtensa(gov.desde)}</time>, a Presidência anunciou <b>{n(govProm)}</b>{" "}
               {govProm === 1 ? "diploma do Governo promulgado" : "diplomas do Governo promulgados"}
@@ -337,7 +338,7 @@ export default function PaginaPresidente() {
 
         {eleicoes.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-eleitos">
-            <h2 id="pr-eleitos" className="titulo-seccao">Os Presidentes eleitos desde {eleicoes[0].ano}</h2>
+            <TituloSeccao id="pr-eleitos">Os Presidentes eleitos desde {eleicoes[0].ano}</TituloSeccao>
             <ol className="pr-eleitos">
               {eleicoes.map((e) => (
                 <li key={e.ano} data-atual={e.nome === atual.nome ? "" : undefined}>

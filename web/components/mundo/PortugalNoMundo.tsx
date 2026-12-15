@@ -18,6 +18,7 @@ import { nome, ordenar, valorCurto, valorTxt } from "./comum";
 import { MapaMundo } from "./MapaMundo";
 import { useContagem, useFlip } from "./movimento";
 import { Retrato } from "./Retrato";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 type Series = Record<string, Record<string, Record<string, number>>>;
 const CORES_LINHAS = ["var(--mn-a)", "var(--mn-b)", "var(--mn-c)"];
@@ -197,7 +198,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     <div className="mn">
       <section className="mn-seccao" aria-labelledby="mn-retrato-titulo">
         <div className="mn-seccao-cabeca">
-          <h2 id="mn-retrato-titulo" className="titulo-seccao">O retrato de Portugal</h2>
+          <TituloSeccao id="mn-retrato-titulo">O retrato de Portugal</TituloSeccao>
           <p>Cada faixa é um indicador e cada ponto um país. Carregue numa faixa para a ver em pormenor.</p>
         </div>
         <RetratoFixo indicadores={indicadores} ativo={i.id} onEscolher={escolher} />
@@ -223,7 +224,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
 
         <div className="mn-palco">
           <div className="mn-ficha">
-            <h2 id="mn-detalhe-titulo">{i.nome}</h2>
+            <TituloSeccao base="" id="mn-detalhe-titulo">{i.nome}</TituloSeccao>
             <p className="mn-descricao">{i.descricao}</p>
             {pt && (
               <p className="mn-pt">

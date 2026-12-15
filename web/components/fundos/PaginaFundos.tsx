@@ -17,6 +17,7 @@ import type { Concelho } from "@/lib/territorio";
 
 import { cartaoFundos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const pctTxt = (a: number, b: number) => `${(b > 0 ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 0 })} %`;
 const euros = (v: number) => {
@@ -90,7 +91,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
 
       <div className="fu-programas">
         <section className="fu-programa" aria-labelledby="fu-prr">
-          <h2 id="fu-prr">
+          <TituloSeccao base="" id="fu-prr">
             Plano de Recuperação e Resiliência
             <Info sobre="o PRR">
               O programa português do Mecanismo de Recuperação e Resiliência da União Europeia, com subvenções e empréstimos. O montante
@@ -99,7 +100,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
               beneficiários intermediários ({euros(prr.contratualizado.subvencoes)} em subvenções e {euros(prr.contratualizado.emprestimos)} em
               empréstimos) e transferiu-lhes {euros(prr.contratualizado.transferido)}.
             </Info>
-          </h2>
+          </TituloSeccao>
           <dl className="governo-numeros oe-numeros">
             <div><dt>Aprovado</dt><dd>{eurosCurto(prr.aprovado)}</dd><dd className="numero-nota">{n(prr.projetos)} projetos</dd></div>
             <div><dt>Pago</dt><dd>{eurosCurto(prr.pago)}</dd><dd className="numero-nota">{pctTxt(prr.pago, prr.aprovado)} do aprovado</dd></div>
@@ -108,7 +109,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
           <Barra aprovado={prr.aprovado} pago={prr.pago} max={prr.aprovado} />
         </section>
         <section className="fu-programa" aria-labelledby="fu-pt">
-          <h2 id="fu-pt">
+          <TituloSeccao base="" id="fu-pt">
             Portugal 2030
             <Info sobre="o Portugal 2030">
               O acordo de parceria entre Portugal e a Comissão Europeia para os fundos da política de coesão de 2021 a 2027: FEDER, Fundo
@@ -116,7 +117,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
               paga pelos fundos europeus (fundo aprovado), sem a parte nacional. O fundo executado é a despesa já validada,{" "}
               {euros(pt.executado)}; o pago inclui adiantamentos aos beneficiários.
             </Info>
-          </h2>
+          </TituloSeccao>
           <dl className="governo-numeros oe-numeros">
             <div><dt>Fundo aprovado</dt><dd>{eurosCurto(pt.aprovado)}</dd><dd className="numero-nota">{n(pt.operacoes)} operações</dd></div>
             <div><dt>Fundo pago</dt><dd>{eurosCurto(pt.pago)}</dd><dd className="numero-nota">{pctTxt(pt.pago, pt.aprovado)} do aprovado</dd></div>
@@ -128,13 +129,13 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       <Legenda />
 
       <section className="parlamento-seccao" aria-labelledby="fu-areas">
-        <h2 id="fu-areas" className="titulo-seccao">
+        <TituloSeccao id="fu-areas">
           O PRR por área
           <Info sobre="as áreas do PRR">
             As 21 componentes do plano. A área de cada bloco é o montante aprovado nos projetos dessa componente; a cor diz que parte
             desse montante já foi paga aos beneficiários finais.
           </Info>
-        </h2>
+        </TituloSeccao>
         <BlocosAreas blocos={prr.componentes} />
         <details className="fu-lista">
           <summary>Ver em lista, com o pago de cada área</summary>
@@ -151,7 +152,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="fu-investimentos">
-        <h2 id="fu-investimentos" className="titulo-seccao">Os maiores investimentos do PRR</h2>
+        <TituloSeccao id="fu-investimentos">Os maiores investimentos do PRR</TituloSeccao>
         <ol className="ct-ranking fu-ranking">
           {prr.investimentos.slice(0, 10).map((c) => (
             <li key={c.codigo}>
@@ -167,12 +168,12 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="fu-programas-pt">
-        <h2 id="fu-programas-pt" className="titulo-seccao">
+        <TituloSeccao id="fu-programas-pt">
           O Portugal 2030 por programa
           <Info sobre="os programas">
             Os programas temáticos são nacionais; os regionais aplicam os fundos em cada região. A barra mais escura é a parte já paga.
           </Info>
-        </h2>
+        </TituloSeccao>
         <ul className="ct-barras fu-barras">
           {pt.programas.map((c) => (
             <li key={c.nome}>
@@ -194,7 +195,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="fu-areas-pt">
-        <h2 id="fu-areas-pt" className="titulo-seccao">O Portugal 2030 por área</h2>
+        <TituloSeccao id="fu-areas-pt">O Portugal 2030 por área</TituloSeccao>
         <ul className="ct-barras fu-barras">
           {pt.areas.filter((c) => c.operacoes >= 10).map((c) => (
             <li key={c.nome}>
@@ -210,7 +211,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="fu-concelhos">
-        <h2 id="fu-concelhos" className="titulo-seccao">
+        <TituloSeccao id="fu-concelhos">
           Por concelho
           <Info sobre="os valores por concelho">
             No PRR, cada projeto reparte-se pelos concelhos segundo as percentagens que a Recuperar Portugal publica; os projetos de âmbito
@@ -218,7 +219,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
             aprovados. No Portugal 2030, os valores de cada concelho são os que a Agência para o Desenvolvimento e Coesão publica nas
             operações regionalizadas. Os valores não são por habitante: os concelhos maiores e as sedes de entidades nacionais recebem mais.
           </Info>
-        </h2>
+        </TituloSeccao>
         <MapaFundos medidas={medidas} />
         <h3 className="fu-sub">Todos os concelhos</h3>
         <TabelaFundos linhas={linhas} />

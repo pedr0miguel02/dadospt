@@ -14,6 +14,7 @@ import type { Concelho } from "@/lib/territorio";
 
 import { cartaoContratos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
 const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
@@ -112,13 +113,13 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </dl>
 
       <section className="parlamento-seccao" aria-labelledby="ct-evolucao">
-        <h2 id="ct-evolucao" className="titulo-seccao">
+        <TituloSeccao id="ct-evolucao">
           Desde {dados.anos[0].ano}
           <Info sobre="a evolução">
             Cada ano conta os contratos do ficheiro desse ano no dados.gov.pt. O último ano ainda está em curso. A parte mais escura de cada
             barra é a dos contratos por ajuste direto.
           </Info>
-        </h2>
+        </TituloSeccao>
         <div className="ct-evolucoes">
           <Evolucao anos={dados.anos} campo="valor" rotulo="Valor dos contratos" atual={a.ano} />
           <Evolucao anos={dados.anos} campo="n" rotulo="Número de contratos" atual={a.ano} />
@@ -127,14 +128,14 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="ct-procedimentos">
-        <h2 id="ct-procedimentos" className="titulo-seccao">
+        <TituloSeccao id="ct-procedimentos">
           Como se contrata
           <Info sobre="os procedimentos">
             No concurso, qualquer empresa pode apresentar proposta; no ajuste direto e na consulta prévia, a entidade convida uma ou
             algumas. O ajuste direto é legal abaixo de certos valores ou em casos previstos na lei, como a urgência ou haver uma só
             empresa capaz de fazer o trabalho.
           </Info>
-        </h2>
+        </TituloSeccao>
         <div className="ct-grupos" role="list">
           {grupos.filter((g) => g.valor > 0).map((g) => (
             <div key={g.chave} role="listitem" className="ct-grupo" data-grupo={g.chave} style={{ flexGrow: g.valor }}>
@@ -155,7 +156,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="ct-tipos">
-        <h2 id="ct-tipos" className="titulo-seccao">O que se contrata</h2>
+        <TituloSeccao id="ct-tipos">O que se contrata</TituloSeccao>
         <ul className="ct-barras">
           {a.tipos.filter((t) => t.n >= 10).map((t) => (
             <li key={t.nome}>
@@ -169,7 +170,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
 
       <div className="ct-duas">
         <section className="parlamento-seccao" aria-labelledby="ct-entidades">
-          <h2 id="ct-entidades" className="titulo-seccao">Quem mais contratou</h2>
+          <TituloSeccao id="ct-entidades">Quem mais contratou</TituloSeccao>
           <ol className="ct-ranking">
             {a.entidades.map((e) => (
               <li key={e.nif ?? e.nome}>
@@ -181,13 +182,13 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           </ol>
         </section>
         <section className="parlamento-seccao" aria-labelledby="ct-empresas">
-          <h2 id="ct-empresas" className="titulo-seccao">
+          <TituloSeccao id="ct-empresas">
             Quem mais recebeu
             <Info sobre="esta lista">
               Empresas e outras pessoas coletivas, pelo valor dos contratos ganhos (um contrato com vários adjudicatários divide-se em partes
               iguais). As pessoas singulares não aparecem pelo nome: {n(a.outros_adjudicatarios.n)} contratos, {euros(a.outros_adjudicatarios.valor)}.
             </Info>
-          </h2>
+          </TituloSeccao>
           <ol className="ct-ranking">
             {a.empresas.map((e) => (
               <li key={e.nif ?? e.nome}>
@@ -201,7 +202,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </div>
 
       <section className="parlamento-seccao" aria-labelledby="ct-maiores">
-        <h2 id="ct-maiores" className="titulo-seccao">Os maiores contratos do ano</h2>
+        <TituloSeccao id="ct-maiores">Os maiores contratos do ano</TituloSeccao>
         <ol className="ct-maiores">
           {a.maiores.slice(0, 10).map((m) => (
             <li key={m.id}>
@@ -221,13 +222,13 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="ct-camaras">
-        <h2 id="ct-camaras" className="titulo-seccao">
+        <TituloSeccao id="ct-camaras">
           As câmaras municipais
           <Info sobre="as câmaras">
             Os contratos em que a entidade que contrata é o município. Ficam de fora as empresas municipais, os serviços municipalizados e
             as freguesias, que registam os seus contratos em nome próprio.
           </Info>
-        </h2>
+        </TituloSeccao>
         <TabelaMunicipios linhas={linhas} />
       </section>
 

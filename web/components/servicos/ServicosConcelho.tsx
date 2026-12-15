@@ -3,6 +3,7 @@
  */
 import Link from "@/components/Ligacao";
 import { servicosDoConcelho } from "@/lib/servicosPublicos";
+import { TituloSeccao } from "@/components/TituloSeccao";
 
 export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: string }) {
   const lista = servicosDoConcelho(codigo);
@@ -11,7 +12,7 @@ export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: strin
   if (!lista.length) return null;
   return (
     <section className="ct-camara svc" aria-labelledby="svc-titulo">
-      <h2 id="svc-titulo">Atendimento ao público</h2>
+      <TituloSeccao base="" id="svc-titulo">Atendimento ao público</TituloSeccao>
       <p className="svc-resumo">
         {lista.filter((p) => p.t === "loja").length > 0 && <>{lista.filter((p) => p.t === "loja").length === 1 ? "1 Loja do Cidadão" : `${lista.filter((p) => p.t === "loja").length} Lojas do Cidadão`}{lista.some((p) => p.t === "espaco") ? " e " : ""}</>}
         {lista.some((p) => p.t === "espaco") && <>{lista.filter((p) => p.t === "espaco").length === 1 ? "1 Espaço Cidadão" : `${lista.filter((p) => p.t === "espaco").length} Espaços Cidadão`}</>}

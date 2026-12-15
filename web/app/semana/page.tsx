@@ -16,6 +16,7 @@ import { estadoDe } from "@/lib/variacao";
 
 import { cartaoSemana } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Esta semana em números",
   description: "Os valores novos dos indicadores oficiais sobre Portugal nos últimos sete dias, com a variação e a evolução de cada um, e o que se espera na semana seguinte.",
@@ -158,7 +159,7 @@ export default function Semana() {
 
         {destaques.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-destaques">
-            <h2 id="semana-destaques" className="titulo-seccao">Em destaque</h2>
+            <TituloSeccao id="semana-destaques">Em destaque</TituloSeccao>
             <ol className="momento-grelha semana-destaques">
               {destaques.map((n, j) => (
                 <li key={n.r.slug}>
@@ -184,7 +185,7 @@ export default function Semana() {
 
         {porTema.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-todos">
-            <h2 id="semana-todos" className="titulo-seccao">{destaques.length ? "Os outros valores novos" : "Os valores novos"}</h2>
+            <TituloSeccao id="semana-todos">{destaques.length ? "Os outros valores novos" : "Os valores novos"}</TituloSeccao>
             {porTema.map(({ tema, itens }) => (
               <section key={tema.id} className="semana-tema" aria-labelledby={`semana-${tema.id}`}>
                 <h3 id={`semana-${tema.id}`}><IconeTema tema={tema.id} tamanho={20} />{tema.nome}</h3>
@@ -212,7 +213,7 @@ export default function Semana() {
         )}
 
         <section className="semana-seccao" aria-labelledby="semana-seguinte">
-          <h2 id="semana-seguinte" className="titulo-seccao">Nos próximos sete dias</h2>
+          <TituloSeccao id="semana-seguinte">Nos próximos sete dias</TituloSeccao>
           {seguintes.length === 0 ? (
             <p className="semana-vazio">Não há publicações previstas para os próximos sete dias.</p>
           ) : (

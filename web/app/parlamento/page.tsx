@@ -25,6 +25,7 @@ import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/Sim
 
 import { cartaoParlamento } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Parlamento: deputados, iniciativas e votações",
   description: "A Assembleia da República na legislatura atual: o hemiciclo com os deputados de cada grupo parlamentar e de cada círculo, as iniciativas apresentadas e o voto de cada partido em cada votação em plenário.",
@@ -255,7 +256,7 @@ export default function Parlamento() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="p-numeros">
-          <h2 id="p-numeros" className="titulo-seccao">A legislatura em números</h2>
+          <TituloSeccao id="p-numeros">A legislatura em números</TituloSeccao>
           <dl className="parlamento-numeros">
             <div>
               <dt><Pictograma nome="iniciativas" />Iniciativas</dt>
@@ -286,14 +287,14 @@ export default function Parlamento() {
         <ProximasSessoes />
 
         <section className="parlamento-seccao" aria-labelledby="p-votacoes">
-          <h2 id="p-votacoes" className="titulo-seccao">
+          <TituloSeccao id="p-votacoes">
             Votações
             <Info sobre="as votações">
               Cada iniciativa votada em plenário, com o resultado e o sentido de voto de cada grupo parlamentar, tal como a Assembleia o
               regista. Quando parte de um grupo vota de outra forma, aparece o número desses deputados (por exemplo, «6 do PSD»). O
               hemiciclo pequeno de cada votação abre o hemiciclo inteiro, deputado a deputado.
             </Info>
-          </h2>
+          </TituloSeccao>
           {todas.length > 0 && (
             <p className="parlamento-nota votacoes-ultima">
               Última votação nos dados abertos da Assembleia: {dataExtensa(todas.reduce((a, b) => (b.data > a ? b.data : a), todas[0].data))}. A
@@ -304,26 +305,26 @@ export default function Parlamento() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="p-mesa">
-          <h2 id="p-mesa" className="titulo-seccao">
+          <TituloSeccao id="p-mesa">
             A Mesa da Assembleia
             <Info sobre="a Mesa">
               O Presidente da Assembleia da República, eleito pelos deputados, dirige os trabalhos com a Mesa: vice-presidentes,
               secretários e vice-secretários, de vários grupos parlamentares. É também quem substitui o Presidente da República, se for
               preciso.
             </Info>
-          </h2>
+          </TituloSeccao>
           <Mesa deputados={deputados} nomes={Object.fromEntries(d.grupos.map((g) => [g.sigla, g.nome]))} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="p-grupos">
-          <h2 id="p-grupos" className="titulo-seccao">
+          <TituloSeccao id="p-grupos">
             Os grupos parlamentares
             <Info sobre="as contas por grupo">
               Iniciativas: as de que o grupo é autor, sozinho ou com outros, e quantas foram aprovadas na última votação em plenário.
               Como votou: a parte das {n(resumo.votacoes)} votações em que o grupo votou a favor, se absteve ou votou contra (as
               votações por unanimidade contam como votos a favor dos grupos presentes).
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="gt-legenda-movel" aria-hidden="true">
             Como votou: <VotoIcone sentido="favor" tamanho={14} comTexto /> <VotoIcone sentido="abstencao" tamanho={14} comTexto /> <VotoIcone sentido="contra" tamanho={14} comTexto />
           </p>
@@ -386,20 +387,20 @@ export default function Parlamento() {
 
         {perfil && (
           <section className="parlamento-seccao" aria-labelledby="p-perfil">
-            <h2 id="p-perfil" className="titulo-seccao">
+            <TituloSeccao id="p-perfil">
               Quem são os deputados
               <Info sobre="os deputados">
                 Totais do registo biográfico que a Assembleia publica para cada deputado em funções: o sexo, a idade a{" "}
                 {dataExtensa(perfil.data_referencia)}, a habilitação mais alta concluída, a profissão declarada (as formas feminina e
                 masculina contam juntas) e as legislaturas em que já foi deputado. Sem informação: o deputado não declarou habilitações.
               </Info>
-            </h2>
+            </TituloSeccao>
             <PerfilDosDeputados p={perfil} grupos={grupos} />
           </section>
         )}
 
         <section className="parlamento-seccao" aria-labelledby="p-quem">
-          <h2 id="p-quem" className="titulo-seccao">
+          <TituloSeccao id="p-quem">
             Quem vota a favor de quem
             <Info sobre="esta conta">
               Para cada grupo (nas linhas) e cada autor de propostas (nas colunas), contam-se as votações em plenário das iniciativas
@@ -407,7 +408,7 @@ export default function Parlamento() {
               unanimidade contam como votos a favor; as iniciativas com vários autores contam para cada um deles. Com menos de 10 votações,
               não se mostra a percentagem.
             </Info>
-          </h2>
+          </TituloSeccao>
           <p className="parlamento-nota mz-nota">Em cada linha, a percentagem de vezes que esse grupo votou a favor das propostas do grupo de cada coluna.</p>
           <div className="mz-caixa" tabIndex={0} role="region" aria-label="Matriz (desliza na horizontal)">
             <div className="mz" style={{ "--k": autoresMz.length } as React.CSSProperties} role="table" aria-label="Percentagem de votos a favor de cada grupo nas propostas de cada autor">
@@ -448,27 +449,27 @@ export default function Parlamento() {
 
         {gov && (
           <section className="parlamento-seccao" aria-labelledby="p-governo">
-            <h2 id="p-governo" className="titulo-seccao">
+            <TituloSeccao id="p-governo">
               O Governo
               <Info sobre="o Governo">
                 A composição do Governo, as datas e as fotografias são do <a href={gov.url} rel="noopener">Portal do Governo</a>; os
                 secretários de Estado aparecem com o ministério onde o portal os coloca.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Governo g={gov} />
           </section>
         )}
 
         {escrutinio && (
           <section className="parlamento-seccao" aria-labelledby="p-perguntas">
-            <h2 id="p-perguntas" className="titulo-seccao">
+            <TituloSeccao id="p-perguntas">
               O Governo responde?
               <Info sobre="as perguntas ao Governo">
                 Os deputados fazem perguntas escritas ao Governo; o Regimento da Assembleia diz que a resposta não deve exceder{" "}
                 {escrutinio.perguntas.prazo} dias, e o prazo pode ser prorrogado. Contam as perguntas desta legislatura e a primeira
                 resposta que a Assembleia registou; as retiradas ficam de fora.
               </Info>
-            </h2>
+            </TituloSeccao>
             <p className="perfil-total"><b>{n(escrutinio.perguntas.total)}</b> perguntas dos deputados ao Governo nesta legislatura.</p>
             <PerguntasAoGoverno e={escrutinio.perguntas} grupos={grupos} />
           </section>
@@ -476,21 +477,21 @@ export default function Parlamento() {
 
         {escrutinio && escrutinio.peticoes.total > 0 && (
           <section className="parlamento-seccao" aria-labelledby="p-peticoes">
-            <h2 id="p-peticoes" className="titulo-seccao">
+            <TituloSeccao id="p-peticoes">
               Petições
               <Info sobre="as petições">
                 Qualquer pessoa pode apresentar uma petição à Assembleia. Pela lei do direito de petição, as que têm mais de 7500 assinaturas
                 são debatidas no plenário e as que têm entre 2501 e 7500 são debatidas na comissão.
               </Info>
-            </h2>
+            </TituloSeccao>
             <Peticoes e={escrutinio.peticoes} />
           </section>
         )}
 
         <section className="parlamento-seccao" aria-labelledby="p-deputados">
-          <h2 id="p-deputados" className="titulo-seccao">
+          <TituloSeccao id="p-deputados">
             Os deputados de cada círculo
-          </h2>
+          </TituloSeccao>
           <Deputados lista={deputados} circulos={circulos} grupos={grupos} />
         </section>
 
@@ -518,7 +519,7 @@ function ProximasSessoes() {
   const comissoes = a.eventos.filter((e) => e.data >= hoje && e.tipo !== "plenario" && e.tipo !== "presidente").length;
   return (
     <section className="parlamento-seccao" aria-labelledby="p-agenda">
-      <h2 id="p-agenda" className="titulo-seccao">Na agenda</h2>
+      <TituloSeccao id="p-agenda">Na agenda</TituloSeccao>
       {proximas.length > 0 ? (
         <ol className="p-proximas">
           {proximas.map((e) => {
