@@ -67,19 +67,18 @@
         "tra_infr": "MWAY"
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_if_motorwa?lang=EN&geo=DE&unit=KM&tra_infr=MWAY&sinceTimePeriod=2023"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_if_motorwa?lang=EN&geo=DE&unit=KM&tra_infr=MWAY&sinceTimePeriod=2025"
   },
   "datas": {
-    "ultimo_periodo": "2023",
-    "publicado_pela_fonte": "2026-10-06T23:00:00+0200",
-    "recolhido_em": "2026-12-01T11:07:07Z",
-    "ultima_verificacao": "2026-12-12T04:31:37Z",
-    "ultima_tentativa": "2026-12-15T14:17:35Z",
-    "proxima_publicacao_esperada": "2026-05-15",
-    "falha_desde": "2026-12-14T02:41:30Z"
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-13T23:00:00+0100",
+    "recolhido_em": "2026-12-15T19:17:38Z",
+    "ultima_verificacao": "2026-12-15T19:17:38Z",
+    "ultima_tentativa": "2026-12-15T19:17:38Z",
+    "proxima_publicacao_esperada": "2028-05-14"
   },
-  "estado": "validacao_falhou",
-  "mensagem_estado": "Dados novos rejeitados pela validação; mantido o último valor válido.",
+  "estado": "ok",
+  "mensagem_estado": null,
   "observacoes": [
     {
       "periodo": "1963",
@@ -338,6 +337,12 @@
       "valor": 13210.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 13259.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-15T19:17:38Z"
     }
   ],
   "revisoes": [],
