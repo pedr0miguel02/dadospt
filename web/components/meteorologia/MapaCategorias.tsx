@@ -5,8 +5,10 @@
  * sua classe. Ao passar o rato, tocar ou chegar com o teclado a uma área, o quadro ao lado mostra
  * o nome, a classe e o pormenor. Os desenhos só se carregam no navegador.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
+import { MapaZoom } from "@/components/MapaZoom";
+import { lugaresConcelhos } from "@/lib/lugaresMapa";
 import { geometria as carregar, type Geometria } from "@/lib/mapaTerritorio";
 import { semQuebraNoHifen } from "@/lib/texto";
 
@@ -35,6 +37,8 @@ export function MapaCategorias({ nivel, continente, categorias, valores, titulo,
     carregar(nivel, null, continente).then((g) => { if (vivo) setGeo(g); });
     return () => { vivo = false; };
   }, [nivel, continente]);
+  const fino = nivel === "concelho";
+  const lugares = useMemo(() => (fino ? lugaresConcelhos(continente) : undefined), [fino, continente]);
   const porId = new Map(categorias.map((c) => [c.id, c]));
   const contagem = new Map<string, number>();
   for (const f of geo?.formas ?? []) {
@@ -62,45 +66,52 @@ export function MapaCategorias({ nivel, continente, categorias, valores, titulo,
             resumo ?? <p className="por-distrito-quadro-pos">Escolha uma área no mapa para ver o pormenor.</p>
           )}
         </div>
-        <figure className={`mapa-distritos${nivel === "concelho" ? " mapa-fino" : ""}`}>
+        <figure className={`mapa-distritos${fino ? " mapa-fino" : ""}`}>
           {geo ? (
-            <svg viewBox={geo.vista.join(" ")} role="group" aria-label={`Mapa: ${titulo}`}>
-              {geo.caixas.map((r) => (
-                <g key={`caixa-${r.codigo}`} aria-hidden="true">
-                  <rect className="mapa-caixa" x={r.caixa[0]} y={r.caixa[1]} width={r.caixa[2]} height={r.caixa[3]} rx={6} />
-                  <text className="mapa-caixa-nome" x={r.rotulo[0]} y={r.rotulo[1]}>{r.nomeCurto}</text>
-                </g>
-              ))}
-              <g className="mapa-contorno" aria-hidden="true">
-                {geo.formas.map((f) => <path key={f.codigo} d={f.d} />)}
-              </g>
-              <g>
-                {geo.formas.map((f) => {
-                  const c = porId.get(valores[f.codigo]);
-                  const alternar = () => setEscolhido((x) => (x === f.codigo ? null : f.codigo));
-                  return (
-                    <path
-                      key={f.codigo}
-                      d={f.d}
-                      fillRule="evenodd"
-                      className="mapa-distrito mt-area"
-                      style={{ fill: c?.cor ?? "var(--superficie-2)" }}
-                      role="button"
-                      tabIndex={0}
-                      aria-pressed={escolhido === f.codigo}
-                      aria-label={`${f.nome}: ${c?.rotulo ?? vazio}`}
-                      onPointerEnter={(e) => { if (e.pointerType === "mouse") setAtivo(f.codigo); }}
-                      onPointerLeave={(e) => { if (e.pointerType === "mouse") setAtivo(null); }}
-                      onFocus={() => setAtivo(f.codigo)}
-                      onBlur={() => setAtivo(null)}
-                      onClick={alternar}
-                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } }}
-                    />
-                  );
-                })}
-              </g>
-              {forma && <path className="mapa-realce" d={forma.d} aria-hidden="true" />}
-            </svg>
+            (() => {
+              const desenho = (
+                <>
+                  {geo.caixas.map((r) => (
+                    <g key={`caixa-${r.codigo}`} aria-hidden="true">
+                      <rect className="mapa-caixa" x={r.caixa[0]} y={r.caixa[1]} width={r.caixa[2]} height={r.caixa[3]} rx={6} />
+                      <text className="mapa-caixa-nome" x={r.rotulo[0]} y={r.rotulo[1]}>{r.nomeCurto}</text>
+                    </g>
+                  ))}
+                  <g className="mapa-contorno" aria-hidden="true">
+                    {geo.formas.map((f) => <path key={f.codigo} d={f.d} />)}
+                  </g>
+                  <g>
+                    {geo.formas.map((f) => {
+                      const c = porId.get(valores[f.codigo]);
+                      const alternar = () => setEscolhido((x) => (x === f.codigo ? null : f.codigo));
+                      return (
+                        <path
+                          key={f.codigo}
+                          d={f.d}
+                          fillRule="evenodd"
+                          className="mapa-distrito mt-area"
+                          style={{ fill: c?.cor ?? "var(--superficie-2)" }}
+                          role="button"
+                          tabIndex={0}
+                          aria-pressed={escolhido === f.codigo}
+                          aria-label={`${f.nome}: ${c?.rotulo ?? vazio}`}
+                          onPointerEnter={(e) => { if (e.pointerType === "mouse") setAtivo(f.codigo); }}
+                          onPointerLeave={(e) => { if (e.pointerType === "mouse") setAtivo(null); }}
+                          onFocus={() => setAtivo(f.codigo)}
+                          onBlur={() => setAtivo(null)}
+                          onClick={alternar}
+                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } }}
+                        />
+                      );
+                    })}
+                  </g>
+                  {forma && <path className="mapa-realce" d={forma.d} aria-hidden="true" />}
+                </>
+              );
+              return fino
+                ? <MapaZoom vista={geo.vista} max={8} lugares={lugares} role="group" aria-label={`Mapa: ${titulo}`}>{desenho}</MapaZoom>
+                : <svg viewBox={geo.vista.join(" ")} role="group" aria-label={`Mapa: ${titulo}`}>{desenho}</svg>;
+            })()
           ) : (
             <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: continente ? "274 / 536" : "442 / 536" }} />
           )}

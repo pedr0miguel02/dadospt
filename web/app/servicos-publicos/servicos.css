@@ -84,3 +84,6 @@
 .sv-fonte-topo { margin-top: 4px; }
 @media (max-width: 560px) { .sv-barras li { grid-template-columns: 1fr 2.4em; } .sv-barras-pista { grid-column: 1 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .sv-ponto, .sv-perto { transition: none; } }
+/* Nomes dos concelhos ao aproximar: claros, sobre o mapa escuro */
+.sv-mapa .mapa-zoom-lugar text { fill: rgba(255, 255, 255, 0.78); stroke: rgba(20, 27, 35, 0.78); }
+.sv-mapa .mapa-zoom-lugar[data-principal] text { fill: #fff; }

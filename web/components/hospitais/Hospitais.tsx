@@ -9,8 +9,10 @@
 import { useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
+import { MapaZoom } from "@/components/MapaZoom";
 import type { IndicadorHospital, Instituicao } from "@/lib/hospitais";
 import { numero } from "@/lib/formato";
+import { caixaDe, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
 
 const REGIOES: Record<string, string> = { LVT: "Lisboa e Vale do Tejo" };
@@ -108,6 +110,11 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
   const ativo = sobre ? instituicoes.find((x) => x.n === sobre) : null;
   const ondeXY = onde ? ponto("11", onde[0], onde[1]) : null;
   const pertoSet = new Set(perto.map((p) => p.x.n));
+  // Com a localização, o mapa aproxima-se de quem vê e das instituições mais perto
+  const foco = useMemo(
+    () => (onde ? caixaDe([ponto("11", onde[0], onde[1]), ...perto.slice(0, 2).map((p) => ponto("11", p.x.lat, p.x.lon))]) : null),
+    [onde, perto],
+  );
 
   return (
     <div className="hs" data-pol={i.polaridade}>
@@ -118,7 +125,7 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
 
       <div className="hs-corpo">
         <figure className="hs-mapa">
-          <svg viewBox="292 12 340 616" role="img" aria-label={`${i.nome} em ${ordem.length} hospitais e unidades locais de saúde do SNS`}>
+          <MapaZoom vista={[292, 12, 340, 616]} max={10} foco={foco} lugares={LUGARES_PONTOS} role="img" aria-label={`${i.nome} em ${ordem.length} hospitais e unidades locais de saúde do SNS`}>
             <path className="hs-terra" d={MAPA_TEMPO.continente.d} />
             {inst && ondeXY && (() => { const [x, y] = ponto("11", inst.lat, inst.lon); return <line x1={ondeXY[0]} y1={ondeXY[1]} x2={x} y2={y} className="hs-linha" />; })()}
             {ordem.map(({ x }) => {
@@ -132,7 +139,7 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
               );
             })}
             {ondeXY && <circle cx={ondeXY[0]} cy={ondeXY[1]} r={5} className="hs-eu" />}
-          </svg>
+          </MapaZoom>
           <figcaption>
             <span className="hs-dica" aria-live="polite">
               {ativo && ativo.v[i.id] !== undefined ? <><strong>{ativo.n}</strong> {valorTxt(ativo.v[i.id], i)}</> : "Carregue numa instituição para ver a sua ficha."}

@@ -8,8 +8,10 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
+import { MapaZoom } from "@/components/MapaZoom";
 import type { Posto } from "@/lib/combustiveis";
 import { numero } from "@/lib/formato";
+import { caixaDe, caixaEm, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
 
 export interface ConcelhoComb { codigo: string; nome: string; slug: string; distrito: string }
@@ -17,6 +19,7 @@ export interface ConcelhoComb { codigo: string; nome: string; slug: string; dist
 const CAIXA = { placeholder: "Escreva ou escolha um concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
 const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const RAIO_KM = 15;
+const KM_POR_UNIDADE = 0.96; // no desenho do continente (lib/mapaTempo.ts)
 
 /** "2026-12-12 09:05" → "12 dez., 09:05" */
 export function quando(t: string): string {
@@ -196,6 +199,13 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
   const ativo = sobre !== null ? comEste.find((p) => p.id === sobre) : null;
   const ondeXY = onde ? ponto("11", onde[0], onde[1]) : null;
   const realcados = new Set(onde || concelho ? lista.map((p) => p.id) : []);
+  // O mapa aproxima-se da zona escolhida: à volta de quem vê ou os postos do concelho
+  const foco = useMemo(() => {
+    if (ondeXY) return caixaEm(ondeXY[0], ondeXY[1], RAIO_KM / KM_POR_UNIDADE);
+    if (concelho) return caixaDe(pontos.filter(({ p }) => p.c === concelho.codigo).map(({ x, y }) => [x, y]));
+    return null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ondeXY?.[0], ondeXY?.[1], concelho, pontos]);
 
   return (
     <div className="cb">
@@ -218,7 +228,7 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
 
       <div className="cb-corpo">
         <figure className="cb-mapa">
-          <svg viewBox="292 12 340 616" role="img" aria-label={`Preço de ${nomes[comb]} em ${comEste.length} postos de Portugal continental`}>
+          <MapaZoom vista={[292, 12, 340, 616]} max={20} maxFoco={10} foco={foco} lugares={LUGARES_PONTOS} role="img" aria-label={`Preço de ${nomes[comb]} em ${comEste.length} postos de Portugal continental`}>
             <path className="cb-terra" d={MAPA_TEMPO.continente.d} />
             <g>
               {pontos.map(({ p, x, y }) => (
@@ -227,7 +237,7 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
               ))}
             </g>
             {ondeXY && <circle cx={ondeXY[0]} cy={ondeXY[1]} r={4.5} className="cb-eu" />}
-          </svg>
+          </MapaZoom>
           <figcaption>
             <span className="cb-dica" aria-live="polite">
               {ativo ? <><strong>{ativo.n}</strong> {euros(ativo.p[comb][0])} por litro, {ativo.mun} ({quando(ativo.p[comb][1])})</> : postos ? `${numero(comEste.length, 0)} postos com ${nomes[comb].toLowerCase()}. Passe o rato num ponto.` : erro ? "Não foi possível carregar os preços." : "A carregar os preços…"}

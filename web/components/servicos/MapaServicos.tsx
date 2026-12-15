@@ -7,7 +7,9 @@
 import { useEffect, useMemo, useState } from "react";
 
 import Link from "@/components/Ligacao";
-import { MAPA_TEMPO } from "@/lib/mapaTempo";
+import { MapaZoom, useVistaMapa } from "@/components/MapaZoom";
+import { caixaDe, LUGARES_PONTOS } from "@/lib/lugaresMapa";
+import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
 
 /** [x, y, tipo (0 Loja, 1 Espaço), índice do concelho, sábado (1)] */
 export type PontoMapa = [number, number, 0 | 1, number, 0 | 1];
@@ -55,6 +57,25 @@ function Cartao({ p, entidades, dist, concelho }: { p: Detalhe; entidades: Recor
       )}
       {mapa && <a className="sv-ver" href={mapa} rel="noopener">Ver no mapa</a>}
     </li>
+  );
+}
+
+/** O nome do concelho e o tipo de balcão, junto ao ponto; do mesmo tamanho com o mapa aproximado ou não. */
+function Dica({ x, y, nome, tipo }: { x: number; y: number; nome: string; tipo: string }) {
+  const vista = useVistaMapa()?.();
+  const k = vista?.k ?? 1;
+  const direita = vista ? x + 190 / k > vista.x + vista.w : x + 190 > 626;
+  const cima = vista ? y - 32 / k < vista.y : y - 28 < 16;
+  return (
+    <g className="sv-dica" transform={`translate(${x} ${y})`} pointerEvents="none">
+      <g className="mapa-zoom-fixo">
+        <g transform={`translate(${direita ? -180 : 10} ${cima ? 10 : -28})`}>
+          <rect x={0} y={0} width={170} height={36} rx={8} />
+          <text x={10} y={15}>{nome}</text>
+          <text x={10} y={29} className="sv-dica-tipo">{tipo}</text>
+        </g>
+      </g>
+    </g>
   );
 }
 
@@ -113,6 +134,12 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
 
   const doConcelho = escolhido !== null && detalhe ? detalhe.pontos.filter((p) => p.c === concelhos[escolhido].c && passa(filtro, p.t, p.s)) : [];
   const ativos = new Set(perto?.map((x) => indiceDe.get(x.p.c)) ?? []);
+  // O mapa aproxima-se do concelho escolhido ou dos balcões mais perto
+  const foco = useMemo(() => {
+    if (perto) return caixaDe(perto.filter(({ p }) => p.lat !== undefined && p.lon !== undefined).map(({ p }) => ponto("11", p.lat!, p.lon!)));
+    if (escolhido !== null) return caixaDe(pontos.filter((q) => q[3] === escolhido).map((q) => [q[0], q[1]]));
+    return null;
+  }, [perto, escolhido, pontos]);
 
   return (
     <div className="sv">
@@ -123,7 +150,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
       </div>
       <div className="sv-corpo">
         <figure className="sv-mapa">
-          <svg viewBox="292 12 340 616" role="img" aria-label="Mapa das Lojas do Cidadão e dos Espaços Cidadão em Portugal continental">
+          <MapaZoom vista={[292, 12, 340, 616]} max={14} maxFoco={8} foco={foco} lugares={LUGARES_PONTOS} role="img" aria-label="Mapa das Lojas do Cidadão e dos Espaços Cidadão em Portugal continental">
             <path className="sv-terra" d={MAPA_TEMPO.continente.d} />
             {pontos.map(([x, y, t, ci, sab], k) => {
               if (!passa(filtro, t === 0 ? "loja" : "espaco", sab === 1)) return null;
@@ -143,13 +170,9 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
               );
             })}
             {sobre !== null && pontos[sobre] && (
-              <g className="sv-dica" transform={`translate(${Math.min(pontos[sobre][0] + 10, 626 - 180)} ${Math.max(pontos[sobre][1] - 28, 16)})`} pointerEvents="none">
-                <rect x={0} y={0} width={170} height={36} rx={8} />
-                <text x={10} y={15}>{concelhos[pontos[sobre][3]].n}</text>
-                <text x={10} y={29} className="sv-dica-tipo">{pontos[sobre][2] === 0 ? "Loja do Cidadão" : "Espaço Cidadão"}</text>
-              </g>
+              <Dica x={pontos[sobre][0]} y={pontos[sobre][1]} nome={concelhos[pontos[sobre][3]].n} tipo={pontos[sobre][2] === 0 ? "Loja do Cidadão" : "Espaço Cidadão"} />
             )}
-          </svg>
+          </MapaZoom>
           <figcaption className="sv-legenda">
             <span><i className="sv-chave-loja" aria-hidden="true" />Loja do Cidadão</span>
             <span><i className="sv-chave-espaco" aria-hidden="true" />Espaço Cidadão</span>

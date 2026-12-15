@@ -8,7 +8,9 @@
 import { useMemo, useState } from "react";
 
 import Link from "@/components/Ligacao";
+import { MapaZoom } from "@/components/MapaZoom";
 import { numero } from "@/lib/formato";
+import { caixaDe, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
 import { NOME_TIPO, type Praia, type TipoPraia } from "@/lib/praiasTipos";
 
@@ -21,6 +23,8 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
   const [concelho, setConcelho] = useState("");
   const [escolhida, setEscolhida] = useState<number | null>(null);
   const [busca, setBusca] = useState("");
+  /** O concelho de que o mapa se aproxima: só quando se escolhe na lista ou na procura, não ao tocar no mapa. */
+  const [focar, setFocar] = useState("");
 
   const pos = useMemo(() => praias.map((p) => ponto("11", p.lat, p.lon)), [praias]);
   const visiveis = praias.map((p) => !tipo || p.tipo === tipo);
@@ -37,6 +41,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
   const doConcelho = concelho ? praias.map((p, k) => ({ p, k })).filter(({ p }) => p.concelho === concelho).sort((a, b) => a.p.nome.localeCompare(b.p.nome, "pt")) : [];
   const e = escolhida !== null ? praias[escolhida] : null;
   const escolher = (k: number) => { setEscolhida(k); setConcelho(praias[k].concelho); };
+  const foco = useMemo(() => (focar ? caixaDe(praias.flatMap((p, k) => (p.concelho === focar ? [pos[k]] : []))) : null), [focar, praias, pos]);
 
   return (
     <div className="pr">
@@ -50,7 +55,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
 
       <div className="pr-palco">
         <div className="pr-mapa-caixa">
-          <svg className="pr-mapa" viewBox="300 10 330 620" role="img"
+          <MapaZoom className="pr-mapa" vista={[300, 10, 330, 620]} max={12} foco={foco} lugares={LUGARES_PONTOS} role="img"
             aria-label={`Mapa do continente com as ${contagem(tipo)} praias com Bandeira Azul${tipo ? ` do tipo ${NOME_TIPO[tipo].toLowerCase()}` : ""}`}>
             <path className="pr-terra" d={MAPA_TEMPO.continente.d} />
             {praias.map((p, k) => {
@@ -67,7 +72,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
               );
             })}
             {e && <circle className="pr-anel" cx={pos[escolhida!][0]} cy={pos[escolhida!][1]} r={12} key={`anel-${escolhida}`} aria-hidden="true" />}
-          </svg>
+          </MapaZoom>
           <p className="pr-mapa-nota">Só o continente: os Açores e a Madeira não estão na lista do Turismo de Portugal.</p>
         </div>
 
@@ -93,7 +98,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
           {resultados.length > 0 && (
             <ul className="pr-resultados">
               {resultados.map(({ p, k }) => (
-                <li key={k}><button type="button" onClick={() => { escolher(k); setBusca(""); }}><span>{p.nome}</span><small>{concelhos[p.concelho].nome}</small></button></li>
+                <li key={k}><button type="button" onClick={() => { escolher(k); setFocar(p.concelho); setBusca(""); }}><span>{p.nome}</span><small>{concelhos[p.concelho].nome}</small></button></li>
               ))}
             </ul>
           )}
@@ -103,7 +108,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
             <div className="pr-concelho">
               <div className="pr-concelho-topo">
                 <h3>{concelhos[concelho].nome}</h3>
-                <button type="button" onClick={() => { setConcelho(""); setEscolhida(null); }}>Ver todos</button>
+                <button type="button" onClick={() => { setConcelho(""); setEscolhida(null); setFocar(""); }}>Ver todos</button>
               </div>
               <ul>
                 {doConcelho.map(({ p, k }) => (
@@ -121,7 +126,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
               <ol>
                 {ranking.map(([c, n]) => (
                   <li key={c}>
-                    <button type="button" onClick={() => { setConcelho(c); setEscolhida(null); }}>
+                    <button type="button" onClick={() => { setConcelho(c); setEscolhida(null); setFocar(c); }}>
                       <span>{concelhos[c].nome}</span>
                       <span className="pr-barra" aria-hidden="true"><i style={{ width: `${(n / maxRank) * 100}%` }} /></span>
                       <b>{n}</b>

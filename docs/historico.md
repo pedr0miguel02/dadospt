@@ -13,6 +13,29 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Zoom nos mapas (15 dez., fim da tarde)
+
+- Novo `web/components/MapaZoom.tsx`, usado nos mapas de pontos (combustíveis, Lojas do Cidadão, hospitais, praias) e
+  nos mapas por concelho (`MapaTerritorio` ao nível do concelho, que serve as páginas de indicadores, alojamento local,
+  fundos europeus, finanças das câmaras, precipitação e o simulador do IMI; `MapaCategorias` do perigo de incêndio).
+  Botões + e − (e "ver o mapa todo" quando aproximado), Ctrl ou ⌘ com a roda do rato, beliscar no trackpad (também no
+  Safari, pelos eventos «gesture») e no ecrã tátil, duplo clique ou dois toques, arrastar com inércia quando
+  aproximado, teclas + − 0 e setas. A roda sem Ctrl continua a descer a página e mostra um aviso (no máximo 3 vezes).
+  No telemóvel, um dedo desce a página com o mapa todo à vista e arrasta o mapa quando está aproximado.
+- Só muda o viewBox. Os pontos crescem menos do que o mapa (k^0,35), para os que estão juntos se separarem; as linhas
+  não engrossam (`vector-effect: non-scaling-stroke`). Os tamanhos vão em variáveis CSS (--zoom-p, --zoom-t): mudá-las
+  no desenho todo custa ~30 ms com 2 930 pontos, por isso durante o gesto mudam aos degraus e acertam quando o mapa
+  para; os nomes têm as variáveis no seu grupo e acompanham cada imagem.
+- Ao aproximar aparecem os nomes dos concelhos, cada um quando cabe (as capitais de distrito primeiro):
+  `web/lib/rotulosConcelhos.ts`, gerado por `web/scripts/rotulos-concelhos.py` (ponto mais afastado das fronteiras de
+  cada concelho da CAOP, nos dois desenhos; a passagem para o desenho dos mapas de pontos faz-se pela latitude e
+  longitude, com a Mercator ajustada às pontas do continente).
+- O mapa aproxima-se sozinho da zona escolhida: concelho e "perto de mim" nos combustíveis e nas Lojas do Cidadão,
+  "perto de mim" nos hospitais, concelho escolhido na lista ou na procura nas praias (não ao tocar num ponto).
+- Ficaram sem zoom: o mapa das eleições (já se aproxima do distrito escolhido e as riscas das coligações teriam de ser
+  redesenhadas), o da qualidade do ar (tem as lupas do Porto e de Lisboa) e os mapas por distrito ou NUTS.
+- A classe `mz` já existia (matriz de votações do Orçamento): o componente usa o prefixo `mapa-zoom`.
+
 ## Revisão das execuções automáticas (15 dez., tarde)
 
 - Falhas desde 12 dez. (repositório público; o antigo está arquivado e não corre nada): Testes de 13 dez. (pyarrow, já
