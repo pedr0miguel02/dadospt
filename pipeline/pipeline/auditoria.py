@@ -13,8 +13,9 @@ diferentes (revisões por apanhar ou filtros errados) e ligações que não abre
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import armazenamento, catalogo
@@ -80,6 +81,17 @@ def _periodo_ine(rotulo: str) -> str | None:
     return None
 
 
+def _periodo_eurostat(cod: str, periodo_site: str | None) -> str:
+    """O período do Eurostat escrito como no site: 2026M09 → 2026-09; e, nas séries semanais, cuja data
+    no site é a segunda-feira da semana, 2026W40 (ou 2026-W40) → 2026-09-28."""
+    if len(cod) == 7 and cod[4] == "M":
+        return cod.replace("M", "-")
+    semana = re.fullmatch(r"(\d{4})-?W(\d{2})", cod)
+    if semana and periodo_site and re.fullmatch(r"\d{4}-\d{2}-\d{2}", periodo_site):
+        return date.fromisocalendar(int(semana.group(1)), int(semana.group(2)), 1).isoformat()
+    return cod
+
+
 def _eurostat(texto: str, periodo_site: str | None) -> tuple[str | None, float | None, str]:
     """Valor da fonte para o período do site; ou a nota de que há um período mais recente."""
     doc = json.loads(texto)
@@ -98,7 +110,7 @@ def _eurostat(texto: str, periodo_site: str | None) -> tuple[str | None, float |
         if v is None:
             continue
         estado = str(estados.get(str(i), "") or "")
-        serie.append((cod.replace("M", "-") if len(cod) == 7 and cod[4] == "M" else cod, float(v), estado))
+        serie.append((_periodo_eurostat(cod, periodo_site), float(v), estado))
     oficiais = [x for x in serie if "e" not in x[2]]
     novos = [x for x in oficiais if periodo_site and x[0] > periodo_site]
     if novos:

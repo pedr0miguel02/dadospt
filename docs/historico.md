@@ -13,6 +13,12 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Auditoria: semanas do Eurostat (15 dez.)
+
+- A auditoria de 15 dez. falhou com um falso alarme: nos óbitos por semana, o Eurostat escreve a semana (2026-W40) e o
+  site a segunda-feira dessa semana (2026-09-28); como texto, "2026-W40" parecia mais recente. A auditoria passa a ler a
+  semana do Eurostat como a segunda-feira (`_periodo_eurostat` em `pipeline/pipeline/auditoria.py`, com teste).
+
 ## Atualizações recentes com a mesma regra da página Hoje (15 dez.)
 
 - "Atualizações recentes" (página inicial e RSS) usava a data de atualização que a fonte indica; "O que as fontes
