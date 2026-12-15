@@ -150,8 +150,12 @@ jobs:
             echo "Sem alterações."
           else
             git commit -m "dados: cópias do INE $(date -u +%Y-%m-%dT%H:%MZ)"
-            for i in 1 2 3; do
-              git pull --rebase --quiet && git push && break
-              sleep 10
+            # Enviar com várias tentativas: outra recolha pode ter enviado entretanto (o pull junta as duas)
+            enviado=false
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --quiet && git push --quiet; then enviado=true; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
             done
+            if [ "$enviado" != true ]; then echo "::error::Não foi possível enviar as cópias do INE ao fim de 5 tentativas."; exit 1; fi
           fi

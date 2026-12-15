@@ -205,7 +205,12 @@ def _auditar_uma(d: Definicao, raiz: Path, cliente: Cliente, origem: Definicao |
     elif periodo and periodo != linha.periodo_site:
         linha.resultado, linha.nota = "diferente", f"período da fonte {periodo}, no site {linha.periodo_site}"
     elif not _igual(valor, linha.valor_site):
-        linha.resultado, linha.nota = "diferente", f"valor da fonte {valor}, no site {linha.valor_site}"
+        # Um valor revisto pela fonte há pouco tempo também só entra na recolha seguinte
+        atualizado = _atualizado_na_fonte(texto, fonte.fonte.adaptador)
+        if atualizado and (agora or datetime.now(timezone.utc)) - atualizado < TOLERANCIA_RECOLHA:
+            linha.resultado, linha.nota = "a_recolher", f"a fonte reviu o valor ({valor}) em {atualizado:%Y-%m-%d %H:%M}; a recolha seguinte apanha-o"
+        else:
+            linha.resultado, linha.nota = "diferente", f"valor da fonte {valor}, no site {linha.valor_site}"
     return linha
 
 

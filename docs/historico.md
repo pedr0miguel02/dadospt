@@ -13,6 +13,21 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Revisão das execuções automáticas (15 dez., tarde)
+
+- Falhas desde 12 dez. (repositório público; o antigo está arquivado e não corre nada): Testes de 13 dez. (pyarrow, já
+  resolvido), Catálogo do INE de 14 dez. (INE sem resposta, já resolvido) e Auditoria de 15 dez. (semanas do Eurostat,
+  já resolvido). Nenhuma das 48 recolhas falhou; a Vercel não teve publicações falhadas.
+- Falhas que iam aparecer, corrigidas antes:
+  - autoestradas da Alemanha: o Eurostat tem 2025 e não tem 2024, e a validação recusava a série inteira ("faltam
+    períodos recentes"); ia entrar no resumo semanal de segunda. Nas séries anuais, UM ano sem valor entre anos com valor
+    passa a ser aviso (`pipeline/pipeline/validacao.py`, com teste); mais anos seguidos continuam a ser erro;
+  - auditoria: um valor que a fonte reviu há menos de 36 horas passa a "a recolher" em vez de "diferente" (como já
+    acontecia com os períodos novos), para não falhar entre a revisão e a recolha seguinte;
+  - envio dos dados: Dados, Catálogo do INE e Cópias do INE podem gravar ao mesmo tempo (ex.: Dados às 11h17 dura até
+    25 min e o Catálogo corre às 11h41). O envio passa a ter 5 tentativas, juntando o que a outra enviou; nas Cópias
+    do INE, se as 5 falharem, a execução fica falhada em vez de perder os dados sem aviso.
+
 ## Auditoria: semanas do Eurostat (15 dez.)
 
 - A auditoria de 15 dez. falhou com um falso alarme: nos óbitos por semana, o Eurostat escreve a semana (2026-W40) e o

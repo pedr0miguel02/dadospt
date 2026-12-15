@@ -50,6 +50,16 @@ def test_recusa_buraco_nos_periodos_recentes(d_mensal):
     assert any("faltam períodos recentes" in e for e in r.erros)
 
 
+def test_ano_sem_valor_na_fonte_e_aviso_e_nao_recusa():
+    # Caso real (Eurostat, dez. 2026): Alemanha com 2025 publicado e sem valor para 2024.
+    d = definicao(frequencia="anual", unidade="km", tipo_valor="nivel", validacao={"minimo": 0, "maximo": 100000})
+    antigas = obs([("2022", 13172.0), ("2023", 13210.0)])
+    novas = obs([("2022", 13172.0), ("2023", 13210.0), ("2025", 13230.0)])
+    r = validar(d, novas, antigas)
+    assert r.aceite
+    assert any("2024" in a for a in r.avisos)
+
+
 def test_periodos_so_com_estimativas_nao_contam_como_em_falta(d_mensal):
     # Caso real (Eurostat, out. 2026): França com 2016 a 2023 marcados como estimativas
     # e 2024 publicado como valor oficial. Os anos estimados não são um buraco na resposta.

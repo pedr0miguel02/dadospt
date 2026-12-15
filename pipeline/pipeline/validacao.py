@@ -111,7 +111,13 @@ def validar(
             p for p in em_falta
             if ultimo_antigo is not None and periodos.chave(p, freq) > periodos.chave(ultimo_antigo, freq)
         ]
-        if depois_do_ultimo:
+        if freq == "anual" and len(depois_do_ultimo) == 1:
+            # Nos dados anuais, UM ano sem valor seguido de um ano com valor é uma falta da própria
+            # fonte, não uma resposta cortada (caso real, Eurostat, dez. 2026: as autoestradas da
+            # Alemanha com 2025 e sem 2024). Aceita-se, com aviso. Mais anos seguidos em falta
+            # continuam a ser erro: costuma ser uma série publicada de N em N anos sem "intervalo".
+            r.avisos.append(f"a fonte não tem valor para {', '.join(depois_do_ultimo[:5])} (ano sem valor entre anos com valor)")
+        elif depois_do_ultimo:
             r.erros.append(f"faltam períodos recentes: {', '.join(depois_do_ultimo[:5])}")
         historicos = [p for p in em_falta if p not in depois_do_ultimo]
         if historicos:
