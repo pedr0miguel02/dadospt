@@ -25,7 +25,7 @@ export default function Termos() {
         </div>
         <header className="tema-cabeca">
           <h1>Termos de utilização</h1>
-          <p className="tema-resumo">Última atualização: 14 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 15 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -40,8 +40,8 @@ export default function Termos() {
           </p>
           <p>
             O Lusómetro não tem qualquer ligação às entidades cujos dados apresenta nem representa a posição de nenhuma delas.
-            Os nomes, os logótipos dos partidos e os brasões dos municípios servem apenas para identificar a quem os dados dizem
-            respeito. As contribuições voluntárias, através do botão &ldquo;Oferecer um café&rdquo;, não dão acesso a nada nem
+            Os nomes, os símbolos dos partidos e os brasões dos municípios pertencem aos respetivos titulares e servem apenas
+            para identificar a quem os dados dizem respeito. As contribuições voluntárias, através do botão &ldquo;Oferecer um café&rdquo;, não dão acesso a nada nem
             influenciam o conteúdo do site.
           </p>
         </section>
@@ -101,9 +101,19 @@ export default function Termos() {
             <Link href="/fontes#licencas">Licenças e reutilização</Link>. Quem reutilizar valores apresentados neste site deve
             citar a fonte original e respeitar as condições dessa fonte (por exemplo, a Euribor só pode ser usada para fins não
             comerciais). As fotografias de titulares de cargos públicos vêm do Wikimedia Commons, com licenças livres e o
-            autor indicado em <Link href="/fontes#fotografias">Fontes</Link>. Os gráficos podem ser incorporados noutros sites
-            com o código que o próprio site dá, mantendo a indicação da fonte. Os textos e o grafismo do site podem ser
-            citados em excertos, com indicação da origem.
+            autor indicado em <Link href="/fontes#fotografias">Fontes</Link>; as fotografias oficiais de deputados e de membros do
+            Governo pertencem às entidades que as publicam.
+          </p>
+          <p>
+            Os gráficos podem ser incorporados noutros sites com o código que o próprio site dá, mantendo a indicação da
+            fonte. As imagens criadas pelos botões &ldquo;Partilhar&rdquo; podem ser partilhadas livremente, sem retirar nem
+            alterar a fonte, o nome e o endereço do Lusómetro que nelas constam; as condições de cada fonte continuam a
+            aplicar-{"\u2060"}se aos valores que mostram.
+          </p>
+          <p>
+            Os textos, o desenho, o símbolo e o código do Lusómetro pertencem ao seu autor, com todos os direitos reservados.
+            Podem ser citados em excertos, com indicação da origem; outras utilizações precisam de autorização prévia, pedida
+            pelo contacto do ponto 9.
           </p>
         </section>
 

@@ -2,7 +2,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "@/components/baseDados/baseDados.css";
 
-import { Analytics } from "@vercel/analytics/next";
+import { Estatisticas } from "@/components/Estatisticas";
 import type { Metadata, Viewport } from "next";
 
 import { DicaToque } from "@/components/DicaToque";
@@ -53,8 +53,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Cabecalho temas={temas} />
         <main id="conteudo" className="conteudo">{children}</main>
         <Rodape atualizado={ultimaRecolha()} total={totalIndicadores()} />
-        {/* Estatísticas anónimas de visitas (Vercel Web Analytics): sem cookies, servidas pelo próprio domínio. */}
-        <Analytics />
+        {/* Estatísticas anónimas de visitas (Vercel Web Analytics): sem cookies, servidas pelo próprio domínio,
+            sem contar quem se opõe (sinal Global Privacy Control ou o botão da política de privacidade). */}
+        <Estatisticas />
         <DicaToque />
       </body>
     </html>

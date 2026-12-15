@@ -13,6 +13,28 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Metodologia, privacidade, termos e acessibilidade revistos (15 dez., noite)
+
+- Fontes e metodologia, tudo confrontado com o código: critérios de inclusão completos (periodicidades e projeções
+  do INE, séries que deixaram de ser atualizadas com os limites de 12/15/18/36 meses, a exceção dos 2 valores
+  decidida a 13 dez., anos-limite calculados na compilação), a verificação semanal de revisões, as outras recolhas,
+  a regra dos períodos em falta (um ano isolado aceite com aviso), contagens e somas de registos feitas pelo site
+  (contratos, fundos, alojamento local), simuladores, Portugal no mundo (valor até 4 anos antes do de Portugal).
+  Elementos não oficiais todos ditos (Natural Earth, Wikidata, Wikimedia Commons, bandeiras, símbolos de partidos).
+- Licenças em falta acrescentadas: Assembleia da República, Presidência, Portal do Governo, resultados eleitorais
+  (escrutínio provisório do MAI), símbolos dos partidos (Tribunal Constitucional), Entidade Orçamental (CC BY 4.0),
+  IMPIC (domínio público, em dados.gov.pt), ARTE (CC BY 4.0), USNO, União Europeia (CC BY 4.0), feriados municipais,
+  fotografias oficiais de deputados e membros do Governo (AR, Parlamento Europeu, Portal do Governo) e o tipo de
+  letra Archivo (SIL OFL 1.1). Fundos: os termos do dados.gov.pt dão CC BY 4.0 por omissão aos dados do Estado.
+- Privacidade: oposição às estatísticas de visitas (`web/components/Estatisticas.tsx`: não se conta a visita com o
+  sinal Global Privacy Control ou com o botão do ponto 4, guardado em localStorage `sem-estatisticas`); partilha de
+  imagens feita no navegador; a caixa do contacto é do Outlook.com; origem das fotografias oficiais.
+- Termos: símbolos e brasões pertencem aos titulares; imagens de partilha livres sem tirar a fonte; textos, desenho e
+  código do site com todos os direitos reservados (como o LICENSE). Acessibilidade: DL 82/2022 (Ato Europeu da
+  Acessibilidade) não se aplica; botões e teclas nos mapas com zoom; imagens de partilha sem texto alternativo.
+- axe-core nas páginas mudadas hoje: só um erro, o botão de partilhar no quadro escuro de Hoje (texto escuro sobre
+  basalto), corrigido em `app/hoje/hoje.css`.
+
 ## Fontes certas e arrumadas (15 dez., noite)
 
 - Nova lista única `web/lib/fontesOficiais.ts` com as 35 entidades oficiais do site (9 dos indicadores e 26 das

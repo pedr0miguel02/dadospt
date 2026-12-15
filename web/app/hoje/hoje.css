@@ -493,3 +493,8 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-neste { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .hj-neste li { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: baseline; line-height: 1.45; }
 .hj-neste-ano { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--azulejo); }
+
+/* O botão de partilhar a secção no quadro escuro dos números do dia: claro sobre o basalto (contraste AA). */
+.hj-quadro .partilhar-seccao .partilhar-botao:not([aria-expanded="true"]) { color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+.hj-quadro .partilhar-seccao .partilhar-botao:not([aria-expanded="true"]):hover { border-color: #fff; }
+.hj-quadro .partilhar-estado { color: rgba(238, 242, 246, 0.85); }

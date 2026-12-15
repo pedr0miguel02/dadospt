@@ -6,6 +6,7 @@ import { CONTACTO } from "@/lib/site";
 
 import { cartaoIndice } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { OpcaoEstatisticas } from "@/components/OpcaoEstatisticas";
 export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Tratamento de dados pessoais no site: o que é recolhido e por quem, registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, localização usada só no navegador, dados de titulares de cargos públicos, uso de inteligência artificial e direitos dos titulares.",
@@ -66,7 +67,9 @@ export default function Privacidade() {
           <p>
             Se alguém optar por escrever para o endereço de contacto, o nome, o endereço e o conteúdo da mensagem são usados
             apenas para responder, com fundamento no interesse legítimo do responsável, e apagados quando deixarem de ser
-            necessários para esse fim.
+            necessários para esse fim. As mensagens ficam na caixa de correio desse endereço, um serviço Outlook.com da
+            Microsoft, que as trata nos termos da sua{" "}
+            <a href="https://privacy.microsoft.com/pt-pt/privacystatement" rel="noopener">declaração de privacidade</a>.
           </p>
         </section>
 
@@ -99,7 +102,8 @@ export default function Privacidade() {
             O site usa o Vercel Web Analytics, o serviço de estatísticas do próprio alojamento, para saber quantas pessoas o
             visitam e que páginas são mais consultadas. Por cada página vista são registados o endereço da página, a página de
             origem (quando existe), a localização aproximada (país, região e cidade), o navegador, o sistema operativo e o tipo
-            de dispositivo. Não são usados cookies nem é guardada qualquer informação no dispositivo de quem visita.
+            de dispositivo. Para contar as visitas, não são usados cookies nem é guardada qualquer informação no dispositivo de
+            quem visita.
           </p>
           <p>
             Para distinguir visitas sem identificar ninguém, a Vercel calcula um código a partir dos dados técnicos do pedido,
@@ -108,14 +112,21 @@ export default function Privacidade() {
             tratamento tem fundamento no interesse legítimo do responsável em conhecer a utilização do site, e a transferência
             de dados para os Estados Unidos segue o regime descrito no ponto 3.
           </p>
+          <p>
+            Quem não quiser ser contado pode opor-se a qualquer momento, sem que nada mude no site: as visitas não são
+            enviadas para as estatísticas se o navegador transmitir o sinal Global Privacy Control ou se o pedir com o botão
+            abaixo, que guarda essa escolha só neste navegador (ponto 5).
+          </p>
+          <OpcaoEstatisticas />
         </section>
 
         <section>
           <h2>5. Cookies e armazenamento local</h2>
           <p>
             O site não utiliza cookies. A escolha entre o modo claro e o modo escuro e, quando o utilizador as usa, as listas
-            &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo; são guardadas no armazenamento local do
-            navegador (localStorage); o navegador guarda também, só até ser fechado (sessionStorage), a indicação de que a
+            &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo; e, se for pedido, a indicação de que as
+            visitas não devem ser contadas nas estatísticas (ponto 4) são guardadas no armazenamento local do navegador
+            (localStorage); o navegador guarda também, só até ser fechado (sessionStorage), a indicação de que a
             animação de abertura já foi vista. Esta informação fica apenas no dispositivo do utilizador, não é transmitida ao
             servidor, é estritamente necessária às funcionalidades pedidas e pode ser apagada a qualquer momento nas definições
             do navegador.
@@ -150,6 +161,11 @@ export default function Privacidade() {
             políticas de privacidade. Quando um gráfico do site é incorporado noutra página, quem visita essa página carrega o
             gráfico a partir do Lusómetro, com os mesmos registos técnicos do ponto 3.
           </p>
+          <p>
+            Os botões &ldquo;Partilhar&rdquo; criam as imagens no próprio navegador, sem enviar nada ao Lusómetro. A imagem e
+            o texto só saem do dispositivo quando o utilizador escolhe descarregá-{"\u2060"}los, copiá-{"\u2060"}los ou enviá-{"\u2060"}los para
+            outra aplicação, que os trata nos termos das suas próprias condições.
+          </p>
         </section>
 
         <section>
@@ -161,7 +177,9 @@ export default function Privacidade() {
           <p>
             Algumas páginas mostram o nome de titulares de cargos públicos e de candidatos a eleições (por exemplo, deputados,
             membros do Governo, Presidentes da República e presidentes de câmara), tal como constam das fontes oficiais, e, quando
-            a reutilização é permitida, a fotografia oficial ou com licença livre, com indicação da origem. Este tratamento tem
+            a reutilização é permitida, a fotografia oficial (da Assembleia da República, do Parlamento Europeu ou do Portal do
+            Governo) ou com licença livre (da Wikimedia Commons), com a origem indicada em{" "}
+            <Link href="/fontes#licencas">Licenças e reutilização</Link>. Este tratamento tem
             fundamento no interesse legítimo de informar sobre o exercício de cargos públicos e limita-se ao que as fontes
             oficiais já tornaram público. Nos contratos públicos, as pessoas singulares não são identificadas pelo nome.
           </p>
@@ -190,7 +208,8 @@ export default function Privacidade() {
           <h2>10. Direitos dos titulares</h2>
           <p>
             Nos termos do Regulamento Geral sobre a Proteção de Dados, os titulares têm direito de acesso, retificação,
-            apagamento, limitação do tratamento e oposição, que podem exercer através do contacto indicado no ponto 1. Têm
+            apagamento, limitação do tratamento e oposição, que podem exercer através do contacto indicado no ponto 1 (a
+            oposição às estatísticas de visitas faz-{"\u2060"}se também diretamente no ponto 4). Têm
             igualmente o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (www.cnpd.pt).
           </p>
         </section>

@@ -237,7 +237,7 @@ export const FAQ: CategoriaFaq[] = [
         id: "cookies",
         pergunta: "O site usa cookies ou recolhe dados pessoais?",
         resposta: [
-          ["Não usa cookies. As estatísticas de visitas são anónimas e feitas sem cookies, e o alojamento guarda os registos técnicos habituais. O modo escuro e os indicadores e concelhos guardados ficam só no navegador, e a localização, quando a pede para ver o que fica mais perto, é usada só no navegador e nunca é enviada. Os pormenores estão na ", { href: "/privacidade", texto: "Política de privacidade" }, "."],
+          ["Não usa cookies. As estatísticas de visitas são anónimas e feitas sem cookies, e quem não quiser ser contado pode pedi-lo na política de privacidade; o alojamento guarda os registos técnicos habituais. O modo escuro e os indicadores e concelhos guardados ficam só no navegador, e a localização, quando a pede para ver o que fica mais perto, é usada só no navegador e nunca é enviada. Os pormenores estão na ", { href: "/privacidade", texto: "Política de privacidade" }, "."],
         ],
       },
       {
