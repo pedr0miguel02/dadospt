@@ -11,7 +11,7 @@ import { numero, numeroComSinal } from "@/lib/formato";
 import { useAnimado } from "@/lib/useAnimado";
 
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
 export interface ClasseIhpc { codigo: string; nome: string; taxa: number; peso: number }
 
@@ -33,6 +33,40 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
     .sort((a, b) => Math.abs(b.contributo) - Math.abs(a.contributo));
   const eMedia = classes.every((c) => (gastos[c.codigo] ?? 0) === media[c.codigo]);
   const maxTaxa = Math.max(...classes.map((c) => Math.abs(c.taxa)), 1);
+
+  // A imagem para partilhar: a minha inflação em grande e os preços de cada coisa, com o que gasto
+  useImagemSimulador(() => {
+    if (minha === null) return null;
+    const frase = Math.abs(minha - total) < 0.05
+      ? "O meu cabaz subiu como a média."
+      : minha > total
+        ? `O meu cabaz subiu mais do que a média, sobretudo por causa de **${pesos[0]?.nome.toLowerCase()}**.`
+        : `O meu cabaz subiu menos do que a média${pesos[0] && pesos[0].contributo > 0 ? `; o que mais pesou foi **${pesos[0].nome.toLowerCase()}**` : ""}.`;
+    return {
+      semDados: true,
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "manchete",
+            rotulo: `A minha inflação: preços de ${mes} face a um ano antes`,
+            valor: numeroComSinal(minha, 1),
+            sufixo: "%",
+            frase,
+            lado: [
+              { rotulo: "Inflação média (IHPC)", valor: pct(total) },
+              { rotulo: "O meu cabaz, por mês", valor: euros(soma) },
+            ],
+          },
+          {
+            tipo: "barras",
+            coluna: "Preços num ano; ao lado, o que gasto por mês",
+            itens: pesos.map((c) => ({ nome: c.nome, valor: c.taxa, texto: pct(c.taxa), cor: c.taxa >= 0 ? "#c8452c" : "#2463c7", detalhe: euros(gastos[c.codigo] ?? 0) })),
+          },
+        ],
+      },
+    };
+  });
 
   return (
     <div className="sim-painel mi-painel">

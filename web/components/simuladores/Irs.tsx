@@ -15,7 +15,8 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import type { Visual } from "@/lib/cartaoPartilha";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 
@@ -105,6 +106,42 @@ export function SimuladorIrs() {
   const r: ResultadoIRS | null = sim ? (casal ? (melhorConjunta ? sim.conjunta! : null) : sim.principal) : null;
   const saldo = sim ? (casal ? (melhorConjunta ? sim.conjunta!.saldo : sim.separada!.saldo) : sim.principal.saldo) : 0;
   const animado = useAnimado(Math.abs(saldo));
+
+  // A imagem para partilhar: o reembolso (ou o que há a pagar) em grande e o caminho do rendimento ao imposto
+  useImagemSimulador(() => {
+    if (!sim) return null;
+    const estado = saldo < 0 ? "A receber de reembolso" : saldo > 0 ? "A pagar às Finanças" : "Nem reembolso nem pagamento";
+    const comparar = casal && sim.conjunta && sim.separada
+      ? Math.abs(sim.conjunta.imposto - sim.separada.imposto) < 0.5
+        ? " A tributação conjunta e a separada dão o mesmo imposto."
+        : ` A tributação ${melhorConjunta ? "conjunta" : "separada"} poupa **${euros(Math.abs(sim.conjunta.imposto - sim.separada.imposto))}**.`
+      : "";
+    const partes: Visual[] = [{
+      tipo: "manchete",
+      rotulo: `IRS de ${ano}, a entregar em ${p.entrega}${casal ? (melhorConjunta ? ", tributação conjunta" : ", tributação separada") : ""}`,
+      valor: numero(Math.abs(saldo), 2),
+      sufixo: "€",
+      frase: `**${estado}**.${comparar}`,
+      lado: r ? [
+        { rotulo: "IRS do ano", valor: euros(r.imposto) },
+        { rotulo: "Escalão do rendimento coletável", valor: `${r.escalao}.º`, sufixo: `taxa de ${numero(r.taxaMarginal, 1)} %` },
+      ] : undefined,
+    }];
+    if (r) {
+      partes.push({
+        tipo: "barras",
+        coluna: r.saldo < 0 ? "Do rendimento ao reembolso" : "Do rendimento ao imposto",
+        itens: [
+          { nome: "Rendimento bruto", valor: r.rendimentoBruto, texto: euros(r.rendimentoBruto), cor: "#8fa6ea" },
+          { nome: "Rendimento coletável", valor: r.rendimentoColetavel, texto: euros(r.rendimentoColetavel), cor: "#2443b5" },
+          { nome: "IRS do ano", valor: r.imposto, texto: euros(r.imposto), cor: "#c8452c", detalhe: `${numero(r.taxaEfetiva, 1)} % do bruto` },
+          { nome: "Já retido", valor: r.retido, texto: euros(r.retido), cor: "#6f7a96" },
+          { nome: r.saldo < 0 ? "Reembolso" : "A pagar", valor: Math.abs(r.saldo), texto: euros(Math.abs(r.saldo)), cor: r.saldo < 0 ? "#1a9e77" : "#b3261e", realce: true },
+        ],
+      });
+    }
+    return { visual: { tipo: "compor", partes } };
+  });
 
   const opcoesJovem = [{ valor: "nao", rotulo: "Não" }, ...JOVEM_PERCENTAGEM.map((pc, i) => ({ valor: String(i + 1), rotulo: `${i + 1}.º ano (${pc} % isento)` }))];
 

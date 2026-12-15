@@ -12,7 +12,8 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { CampoValor } from "./CampoValor";
 import { Seletor } from "../Seletor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import type { Visual } from "@/lib/cartaoPartilha";
 
 export interface Coef { ano: number; coeficiente: number; diploma: string }
 
@@ -40,6 +41,33 @@ export function SimuladorRenda({ coeficientes }: { coeficientes: Coef[] }) {
   const opcoes = [Y - 1, Y - 2, Y - 3].map((a) => ({ valor: String(a), rotulo: String(a) }))
     .concat([{ valor: String(Y - 4), rotulo: `${Y - 4} ou antes` }]);
   const maxR = Math.max(nova, 1);
+
+  // A imagem para partilhar: a nova renda em grande e os degraus de cada coeficiente
+  useImagemSimulador(() => {
+    if (renda === null) return null;
+    const partes: Visual[] = [{
+      tipo: "manchete",
+      rotulo: `Nova renda mensal, no máximo, em ${Y}`,
+      valor: numero(nova, 2),
+      sufixo: "€",
+      frase: aumento > 0 ? `Mais **${euros(aumento)}** por mês, ${euros(aumento * 12)} por ano (${numero((nova / (renda || 1) - 1) * 100, 2)} %).` : "Sem aumento.",
+      lado: [
+        { rotulo: "Renda atual", valor: euros(renda) },
+        { rotulo: `Coeficiente de ${Y}`, valor: coef(ultimo.coeficiente) },
+      ],
+    }];
+    if (passos.length) {
+      partes.push({
+        tipo: "barras",
+        coluna: "A renda com cada coeficiente",
+        itens: [
+          { nome: "Renda atual", valor: renda, texto: euros(renda), cor: "#8fa6ea" },
+          ...passos.map((q, i) => ({ nome: `Em ${q.ano}`, detalhe: `× ${coef(q.c)}`, valor: q.depois, texto: euros(q.depois), cor: "#2443b5", realce: i === passos.length - 1 })),
+        ],
+      });
+    }
+    return { visual: { tipo: "compor", partes } };
+  });
 
   return (
     <div className="sim-painel">

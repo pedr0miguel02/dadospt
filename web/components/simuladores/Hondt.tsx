@@ -19,10 +19,12 @@ import { candidaturaDe, type Candidatura } from "@/lib/eleicoesCalc";
 import { numero } from "@/lib/formato";
 import type { EleicaoHondt } from "@/lib/hondt";
 import { hondt, votosEmFalta } from "@/lib/hondtCalc";
-import { identidade, ordemEspetro } from "@/lib/partidos";
+import { identidade, ordemEspetro, partido } from "@/lib/partidos";
 
 import { Info } from "../Info";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import TAMANHOS_SIMBOLOS from "@/lib/simbolosPartidos.json";
+const TEM_SIMBOLO = new Set(Object.keys(TAMANHOS_SIMBOLOS as Record<string, unknown>));
 
 type Sistema = "circulos" | "nacional";
 interface Transferencia { de: string; para: string; pct: number }
@@ -163,6 +165,43 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
   const semLugar = linhas.filter((l) => l.sim === 0 && l.oficial === 0);
   const mudou = linhas.some((l) => l.sim !== l.oficial);
   const candsSim = linhas.filter((l) => l.sim > 0).map((l) => candDe(l.id, l.sim));
+
+  // A imagem para partilhar: o hemiciclo simulado e os votos de cada lista, com os deputados
+  useImagemSimulador(() => {
+    if (!candsSim.length) return null;
+    const simbolos = (ids: string[]) => ids.flatMap((id) => (id === "cdu" ? ["pcp", "pev"] : [id])).filter((id) => TEM_SIMBOLO.has(id));
+    const corDe = (c: Candidatura) => partido(c.partidos[0]?.id ?? c.id).claro;
+    const ordem = [...candsSim].sort((a, b) => ordemEspetro(a.id) - ordemEspetro(b.id) || b.mandatos - a.mandatos);
+    return {
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "hemiciclo",
+            total: candsSim.reduce((s, c) => s + c.mandatos, 0),
+            maioria: MAIORIA,
+            legenda: "deputados",
+            partidos: ordem.map((c) => ({ sigla: c.sigla, nome: c.nome || c.sigla, lugares: c.mandatos, cor: corDe(c), simbolos: simbolos(c.partidos.map((x) => x.id)) })),
+          },
+          {
+            tipo: "barras",
+            coluna: mudou ? "Votos; deputados na simulação (e os oficiais)" : "Votos; deputados na simulação",
+            itens: comLugar.slice(0, 10).map((l) => {
+              const c = candDe(l.id, l.sim);
+              return {
+                nome: c.sigla,
+                valor: c.pct,
+                texto: `${numero(c.pct, 1)} %`,
+                cor: corDe(c),
+                simbolos: simbolos(partidosForca(l.id)),
+                detalhe: `${l.sim} ${l.sim === 1 ? "deputado" : "deputados"}${mudou && l.sim !== l.oficial ? ` (oficial: ${l.oficial})` : ""}`,
+              };
+            }),
+          },
+        ],
+      },
+    };
+  });
 
   // Maiorias: combinações de até três forças com 116 ou mais, sem forças a mais
   const maiorias = useMemo(() => {

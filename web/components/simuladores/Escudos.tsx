@@ -13,7 +13,7 @@ import { escudo, escudosParaEuros, eurosParaEscudos, ESCUDOS_POR_EURO } from "@/
 import { useAnimado } from "@/lib/useAnimado";
 
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
 type Sentido = "escudos" | "euros";
 
@@ -76,6 +76,16 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
   const voltaDiferente = valor !== null && volta !== null && Math.abs(volta.arredondado - valor) >= 0.005;
   const contos = valor !== null && sentido === "escudos" ? emContos(valor) : null;
   const escudosDoValor = valor === null ? null : sentido === "escudos" ? valor : conta?.arredondado ?? null;
+  // A imagem para partilhar: a conversão em grande
+  useImagemSimulador(() => (conta === null || valor === null ? null : {
+    visual: {
+      tipo: "manchete",
+      rotulo: `${de(valor)}${contos ? ` (${contos})` : ""} ${sentido === "escudos" ? "são" : "equivalem a"}`,
+      valor: sentido === "escudos" ? numero(conta.arredondado, 2) : escudo(conta.arredondado),
+      sufixo: sentido === "escudos" ? "€" : undefined,
+      frase: `À taxa fixa de **1 € = 200,482 escudos**, arredondado ao ${sentido === "escudos" ? "cêntimo" : "centavo"}.`,
+    },
+  }));
   const ligacaoInflacao = ultimoAnoIpc && escudosDoValor !== null
     ? `/simuladores/inflacao?valor=${Math.round(escudosDoValor)}&de=2001&para=${ultimoAnoIpc}&moeda=escudos`
     : null;

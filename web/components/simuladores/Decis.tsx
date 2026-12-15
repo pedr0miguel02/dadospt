@@ -16,7 +16,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
 type Periodo = "mes14" | "mes12" | "ano";
 const VEZES: Record<Periodo, number> = { mes14: 14, mes12: 12, ano: 1 };
@@ -84,6 +84,43 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
 
   // O que falta ao agregado para chegar ao decil seguinte (até ao 10.º)
   const falta = decil !== null && equivalente !== null && decil < 10 ? (L[decil - 1] - equivalente) * escala : null;
+
+  // A imagem para partilhar: o decil em grande e os dez decis, com o meu realçado
+  useImagemSimulador(() => {
+    if (decil === null || equivalente === null) return null;
+    const resumo = decil === 1
+      ? "Está entre os **10 % da população com menos rendimento**."
+      : decil === 10
+        ? dados.p99 !== null && equivalente > dados.p99 ? "Está entre os **1 % da população com mais rendimento**."
+          : dados.p95 !== null && equivalente > dados.p95 ? "Está entre os **5 % da população com mais rendimento**."
+            : "Está entre os **10 % da população com mais rendimento**."
+        : `Tem mais rendimento do que **${(decil - 1) * 10} %** da população e menos do que **${(10 - decil) * 10} %**.`;
+    return {
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "manchete",
+            rotulo: "O rendimento do agregado, por adulto equivalente, fica no",
+            valor: ordinal(decil),
+            sufixo: "decil",
+            frase: resumo,
+            lado: [
+              { rotulo: "Por adulto equivalente, por ano", valor: euros(equivalente) },
+              { rotulo: "Mediana do país, por adulto equivalente", valor: euros(L[4]) },
+            ],
+          },
+          {
+            tipo: "escala",
+            titulo: `Os dez decis do rendimento por adulto equivalente, por ano (rendimentos de ${dados.ano - 1})`,
+            degraus: Array.from({ length: 10 }, (_, j) => ({ rotulo: ordinal(j + 1), detalhe: j === 9 ? `mais de ${euros(L[8])}` : `até ${euros(L[j])}` })),
+            ativo: decil - 1,
+            nota: "O meu agregado",
+          },
+        ],
+      },
+    };
+  });
 
   const opcoesAnos = useMemo(() => [...anos].reverse().map((x) => ({
     valor: String(x.ano),

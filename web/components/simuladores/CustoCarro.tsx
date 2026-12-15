@@ -20,7 +20,8 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { Fatias } from "./Fatias";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import { fatiasDe } from "@/lib/imagemSimuladores";
 
 export type Energia = "gasolina95" | "gasoleo" | "gpl" | "eletrico";
 export interface PrecoMedio { valor: number; periodo: string; fonte: string; url: string }
@@ -106,6 +107,24 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
   const total = partes.reduce((s, p) => s + p.valor, 0);
   const porKm = km ? total / km : 0;
   const animado = useAnimado(total);
+
+  // A imagem para partilhar: o custo do ano e para onde vai
+  useImagemSimulador(() => (total <= 0 ? null : {
+    visual: {
+      tipo: "compor",
+      partes: [
+        {
+          tipo: "manchete",
+          rotulo: "Ter este carro custa, por ano",
+          valor: numero(total, 0),
+          sufixo: "€",
+          frase: `**${euros(total / 12)}** por mês.`,
+          lado: km ? [{ rotulo: "Cada quilómetro custa", valor: numero(porKm, 2), sufixo: "€/km" }, { rotulo: "Quilómetros por ano", valor: numero(km, 0), sufixo: "km" }] : undefined,
+        },
+        { tipo: "fatias", titulo: "Para onde vai o dinheiro do carro num ano", partes: fatiasDe(partes, total) },
+      ],
+    },
+  }));
   const opcoes: OpcaoPais[] = useMemo(() => concelhos.map((c) => ({ valor: c.codigo, rotulo: c.nome, grupo: c.distrito })), [concelhos]);
   const anos = Array.from({ length: ANO_ATUAL - 1980 }, (_, i) => String(ANO_ATUAL - i));
   const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];

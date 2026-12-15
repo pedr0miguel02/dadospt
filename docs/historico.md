@@ -13,6 +13,22 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Imagens dos simuladores com gráficos (15 dez., madrugada)
+
+- As imagens para partilhar dos 16 simuladores deixaram de ser tabelas de texto. Cada simulador regista o seu desenho com
+  `useImagemSimulador` (`web/components/simuladores/PartilharResultado.tsx`; o registo está em `web/lib/cartaoSimulador.ts`),
+  feito com os números que já tem calculados; os dados escolhidos vêm do formulário, em etiquetas ("Com estes dados").
+- Peças novas em `web/lib/imagemPartilha.ts` (tipos em `web/lib/cartaoPartilha.ts`): `manchete` (o resultado em grande, uma
+  frase com negritos e números ao lado), `fatias` (barra repartida com percentagens dentro, legenda e, se houver, grupos por
+  cima, como "Trabalhador" e "Estado" no salário líquido), `calendario` (o ano em quadrados, nos dias para o Estado),
+  `escala` (os decis; os meses do IUC) e `etiquetas`. Cores das partes em `web/lib/imagemSimuladores.ts`, as mesmas da página.
+- Por simulador: salário (líquido e para onde vai o gasto da empresa), dias para o Estado (calendário), créditos (prestação e
+  o que se paga até ao fim), custo do carro, decis, escudos, Hondt (hemiciclo e votos), IMI (taxa do concelho entre a mais
+  baixa e a mais alta), IMT (partes e a mesma casa noutras situações), inflação, investimento, IRS (do rendimento ao
+  reembolso), IUC (parcelas e mês de pagamento), a minha inflação e renda.
+- Dentro das barras repartidas vai a percentagem do total (sem casas); o valor em euros e a percentagem com uma casa ficam
+  na legenda, para não se repetir o mesmo número.
+
 ## Portugal no mundo mais leve; Partilhar junto ao resultado dos simuladores; mapa dos concelhos; página inicial (15 dez.)
 
 - A página Portugal no mundo estava lenta no computador. Três causas, medidas num Chrome sem cabeça:

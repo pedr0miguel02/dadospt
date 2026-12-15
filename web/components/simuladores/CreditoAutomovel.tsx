@@ -17,7 +17,8 @@ import { useAnimado } from "@/lib/useAnimado";
 import { CampoValor } from "./CampoValor";
 import { Fatias } from "./Fatias";
 import { GraficoBarras } from "./GraficoBarras";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import { fatiasDe } from "@/lib/imagemSimuladores";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
@@ -38,6 +39,40 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
   }, selo) : null), [preco, entrada, meses, tan, abertura, mensal, seguro, residual, selo]);
   const animado = useAnimado(r?.pagamento1 ?? 0);
   const capitalInvalido = preco !== null && (entrada ?? 0) >= preco;
+
+  // A imagem para partilhar: o pagamento mensal e para onde vai o dinheiro
+  useImagemSimulador(() => {
+    if (!r || capitalInvalido || tan === null) return null;
+    return {
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "manchete",
+            rotulo: "Pagamento mensal",
+            valor: numero(r.pagamento1, 2),
+            sufixo: "€",
+            frase: `Crédito de **${euros(r.capital)}** a ${meses} meses, com TAN de ${numero(tan, 2)} %${Number.isFinite(r.taeg) ? ` e TAEG de **${numero(r.taeg, 1)} %**` : ""}.`,
+            lado: [
+              { rotulo: "Montante total a pagar (MTIC)", valor: euros(r.mtic) },
+              { rotulo: "O crédito custa", valor: euros(r.mtic - r.capital) },
+            ],
+          },
+          {
+            tipo: "fatias",
+            titulo: `Para onde vão os ${euros(r.mtic)} a pagar ao todo`,
+            partes: fatiasDe([
+              { id: "capital", nome: "O empréstimo", valor: r.capital },
+              { id: "juros", nome: "Juros", valor: r.juros },
+              { id: "selo", nome: "Imposto do selo", valor: r.seloCapital + r.seloJuros + r.seloComissoes },
+              { id: "comissoes", nome: "Comissões", valor: r.comissoes },
+              { id: "seguro", nome: "Seguro", valor: r.seguro },
+            ], r.mtic),
+          },
+        ],
+      },
+    };
+  });
 
   return (
     <>

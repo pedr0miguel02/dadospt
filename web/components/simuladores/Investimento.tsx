@@ -19,7 +19,8 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import type { Visual } from "@/lib/cartaoPartilha";
 
 const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
 const taxaTxt = (v: number, casas = 2) => `${numero(v, casas)} %`;
@@ -75,6 +76,47 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
   const animadoMensal = useAnimado(valido && objetivo === "mensal" ? precisa ?? 0 : 0);
   const grande = objetivo === "mensal" ? animadoMensal : animadoValor;
   const duplica = anosParaDuplicar(r.taxaLiquida);
+
+  // A imagem para partilhar: o resultado em grande, o que o dinheiro rendeu e o mesmo dinheiro noutros sítios
+  useImagemSimulador(() => {
+    if (!valido || (objetivo === "mensal" && precisa === null)) return null;
+    const ganhos = r.final - r.investido;
+    const partes: Visual[] = [{
+      tipo: "manchete",
+      rotulo: objetivo === "mensal" ? `Para chegar a ${euros(meta ?? 0)}${metaHoje ? " de hoje" : ""} em ${anos} anos, tenho de pôr por mês` : `Ao fim de ${anos} ${anos === 1 ? "ano" : "anos"}, terei`,
+      valor: numero(Math.round(objetivo === "mensal" ? precisa ?? 0 : r.final), 0),
+      sufixo: "€",
+      frase: objetivo === "mensal" ? `No fim, ${euros(r.final)}, ou **${euros(r.real)}** em euros de hoje.` : `Em euros de hoje, com ${taxaTxt(inflacaoEsc ?? 0, 1)} de inflação por ano: **${euros(r.real)}**.`,
+      lado: [
+        { rotulo: "Investi", valor: euros(r.investido) },
+        { rotulo: "Rentabilidade depois de custos e impostos, ao ano", valor: taxaTxt(r.taxaLiquida) },
+      ],
+    }];
+    if (ganhos > 0) {
+      partes.push({
+        tipo: "fatias",
+        titulo: "O que o dinheiro rendeu, antes de custos e impostos",
+        partes: [
+          { rotulo: "O que investi", valor: r.investido, cor: "#2443b5" },
+          { rotulo: "Ganhos que ficam", valor: ganhos, cor: "#1a9e77" },
+          { rotulo: "Comissões", valor: r.comissoes, cor: "#f2a48e" },
+          { rotulo: "Impostos", valor: r.impostos, cor: "#9a3420" },
+        ].filter((f) => f.valor > 0.5).map((f, _i, todas) => {
+          // Dentro da barra, a percentagem do total; o valor em euros fica na legenda
+          const soma = todas.reduce((t, x) => t + x.valor, 0) || 1;
+          return { ...f, texto: euros(f.valor), dentro: `${numero((f.valor / soma) * 100, 0)} %`, detalhe: `${numero((f.valor / soma) * 100, 1)} %` };
+        }),
+      });
+    }
+    if (comparacao.length > 1) {
+      partes.push({
+        tipo: "barras",
+        coluna: "O mesmo dinheiro noutros sítios: o valor no fim, em euros de hoje",
+        itens: comparacao.map((l) => ({ nome: l.nome, valor: l.r.real, texto: euros(l.r.real), cor: l.minha ? "#2443b5" : "#8fa6ea", realce: !!l.minha })),
+      });
+    }
+    return { visual: { tipo: "compor", partes } };
+  });
 
   // As mesmas entregas noutras aplicações (com o imposto de cada uma)
   const comparacao = useMemo(() => {

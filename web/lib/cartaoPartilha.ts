@@ -64,6 +64,18 @@ export interface ComparacaoUltimo {
 
 export interface SegmentoFaixa { de: number; ate: number; cor: string; texto?: string }
 
+/** Uma parte de um todo (o salário, o empréstimo, o custo do carro): o valor dá o tamanho, o texto é o que se escreve. */
+export interface Fatia {
+  rotulo: string; valor: number; texto: string; cor: string; detalhe?: string;
+  /** O que se escreve dentro da barra, se couber (por omissão, o texto). */
+  dentro?: string;
+  /** O grupo da parte (ex.: "Trabalhador", "Estado"): as partes seguidas do mesmo grupo levam uma linha por cima. */
+  grupo?: string;
+}
+
+/** Um número pequeno ao lado do número principal. */
+export interface NumeroLado { rotulo: string; valor: string; sufixo?: string }
+
 export type Visual =
   | { tipo: "numeros"; itens: ItemNumero[]; colunas?: number }
   | {
@@ -88,6 +100,18 @@ export type Visual =
       comparacoes: ComparacaoUltimo[];
       serie: number[]; inicio: string; fim: string;
     }
+  | {
+      /** O resultado de um simulador em grande: o que é, o número, uma frase (**negrito** entre asteriscos) e, ao lado, números menores. */
+      tipo: "manchete"; rotulo: string; valor: string; sufixo?: string; frase?: string; lado?: NumeroLado[]; cor?: string;
+    }
+  /** Uma barra dividida nas partes de um todo, com a legenda por baixo (a ordem é a das partes). */
+  | { tipo: "fatias"; titulo?: string; partes: Fatia[]; colunas?: number; grupos?: { nome: string; cor: string }[] }
+  /** O ano em quadrados, um por dia, pintados de 0 a `dias` com a cor da parte de cada dia (inicio e fim em dias). */
+  | { tipo: "calendario"; dias: number; partes: { rotulo: string; texto: string; detalhe?: string; cor: string; inicio: number; fim: number }[]; livre?: { indice: number; texto: string } }
+  /** Uma escala em degraus (ex.: os decis), com um realçado e o texto de cada um por baixo. */
+  | { tipo: "escala"; titulo?: string; degraus: { rotulo: string; detalhe?: string }[]; ativo: number; nota?: string }
+  /** Os dados escolhidos num simulador, em etiquetas. */
+  | { tipo: "etiquetas"; titulo: string; itens: { rotulo: string; valor: string }[] }
   | { tipo: "compor"; partes: Visual[] };
 
 export interface CartaoPartilha {

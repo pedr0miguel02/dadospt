@@ -18,7 +18,9 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { SetaMetodo } from "./SetaMetodo";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import type { Visual } from "@/lib/cartaoPartilha";
+import { fatiasDe } from "@/lib/imagemSimuladores";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 const eurosRedondo = (v: number) => `${numero(v, 0)} €`;
@@ -104,6 +106,37 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
   }, [dados, habitacao, imt, selo]);
   const taxaMax = Math.max(8, ...(r?.partes.map((p) => p.taxa) ?? [8]));
   const escaloes = regiao === "regioes" ? escaloesRegioes(imt.hpp) : imt.hpp;
+
+  // A imagem para partilhar: os impostos da compra, as partes e a mesma casa noutras situações
+  useImagemSimulador(() => {
+    if (!r || !valor) return null;
+    const poupa = r.imtSemJovem - r.imt + r.seloCompraSemJovem - r.seloCompra;
+    const partes: Visual[] = [
+      {
+        tipo: "manchete",
+        rotulo: "Impostos a pagar na compra",
+        valor: numero(r.total, 2),
+        sufixo: "€",
+        frase: `Casa de **${eurosRedondo(valor)}**: o IMT e o imposto do selo da compra são ${numero(((r.imt + r.seloCompra) / valor) * 100, 2)} % do valor da casa.${poupa > 0.5 ? ` Com o IMT Jovem, poupa **${euros(poupa)}**.` : ""}`,
+      },
+      {
+        tipo: "fatias",
+        partes: fatiasDe([
+          { id: "capital", nome: "IMT", valor: r.imt },
+          { id: "selo", nome: "Imposto do selo da compra", valor: r.seloCompra },
+          { id: "juros", nome: "Imposto do selo do crédito", valor: r.seloCredito },
+        ], r.total),
+      },
+    ];
+    if (outras.length) {
+      partes.push({
+        tipo: "barras",
+        coluna: "A mesma casa noutras situações (IMT e imposto do selo da compra)",
+        itens: outras.map((o) => ({ nome: o.nome, valor: o.r.imt + o.r.seloCompra, texto: euros(o.r.imt + o.r.seloCompra), cor: "#2443b5" })),
+      });
+    }
+    return { visual: { tipo: "compor", partes } };
+  });
 
   return (
     <>

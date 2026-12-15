@@ -17,7 +17,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { GraficoCaminho } from "./GraficoCaminho";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
 type Moeda = "euros" | "escudos";
 /** Último ano em que os preços eram em escudos. */
@@ -93,6 +93,37 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
   const opcoesAnos = [...anos].reverse().map((x) => ({ valor: String(x.ano), rotulo: String(x.ano) }));
   const montanteTexto = montante === null ? "" : moeda === "escudos" ? `${escudo(montante)} (${euros(emEuros!)})` : montanteEuros(montante);
   const exemplos = [primeiro, 2010, 2020].filter((x, i, xs) => x >= primeiro && x < ultimo && xs.indexOf(x) === i);
+
+  // A imagem para partilhar: o valor em grande e o que custam as mesmas compras nos dois anos
+  useImagemSimulador(() => {
+    if (resultado === null || emEuros === null || de === para) return null;
+    const anosBarras = [{ ano: de, v: emEuros }, { ano: para, v: resultado }].sort((x, y) => x.ano - y.ano);
+    return {
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "manchete",
+            rotulo: para > de ? `Para comprar em ${para} o mesmo que ${montanteTexto} compravam em ${de}, seriam precisos` : `${montanteTexto} de ${de} equivaliam, em ${para}, a`,
+            valor: numero(resultado, 2),
+            sufixo: "€",
+            frase: para > de
+              ? `Com a inflação oficial, medida pelo INE, ${montanteTexto} de ${de} valem, em ${para}, apenas **${euros(emEuros / F)}** de poder de compra.`
+              : `Com a inflação oficial, medida pelo INE, com **${euros(resultado)}** em ${para} comprava-se o mesmo que com ${montanteTexto} em ${de}.`,
+            lado: [
+              { rotulo: `Inflação acumulada, ${a} a ${b}`, valor: `${numeroComSinal(acumulada, 2)} %` },
+              { rotulo: "Inflação média por ano", valor: `${numero(media, 2)} %` },
+            ],
+          },
+          {
+            tipo: "barras",
+            coluna: "O que custam as mesmas compras",
+            itens: anosBarras.map((x) => ({ nome: `Em ${x.ano}`, valor: x.v, texto: euros(x.v), cor: x.ano === Math.max(de, para) ? "#2443b5" : "#8fa6ea" })),
+          },
+        ],
+      },
+    };
+  });
 
   return (
     <>

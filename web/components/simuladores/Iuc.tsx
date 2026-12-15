@@ -18,7 +18,9 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import type { Visual } from "@/lib/cartaoPartilha";
+import { CORES_PARTES } from "@/lib/imagemSimuladores";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const euros = (v: number) => `${numero(v, 2)} €`;
@@ -60,6 +62,34 @@ export function SimuladorIuc() {
       : { veiculo, ano: Number(ano), mes: Number(mes), combustivel, cilindrada: cilindrada ?? 0, co2, norma, deficiencia };
   const r = useMemo(() => (dados ? calcularIUC(dados) : null), [JSON.stringify(dados)]); // eslint-disable-line react-hooks/exhaustive-deps
   const animado = useAnimado(r?.total ?? 0);
+
+  // A imagem para partilhar: o imposto em grande, as parcelas e o mês de pagamento
+  useImagemSimulador(() => {
+    if (!r) return null;
+    const partes: Visual[] = [{
+      tipo: "manchete",
+      rotulo: `IUC de ${ANO_TAXAS}${r.categoria ? `, categoria ${r.categoria}` : ""}`,
+      valor: numero(r.total, 2),
+      sufixo: "€",
+      frase: r.motivo ?? `Paga-se todos os anos até ao fim de **${MESES[r.mesPagamento - 1]}**, o mês da matrícula.`,
+    }];
+    const somaParcelas = r.parcelas.reduce((s, q) => s + q.valor, 0);
+    if (!r.motivo && r.isencao <= 0 && r.parcelas.length > 1 && Math.abs(somaParcelas - r.total) < 0.01) {
+      // Dentro da barra, a percentagem do total; o valor em euros fica na legenda
+      partes.push({
+        tipo: "fatias",
+        titulo: "Como se chega ao imposto",
+        partes: r.parcelas.map((q, i) => ({
+          rotulo: q.nome, valor: q.valor, texto: euros(q.valor), cor: CORES_PARTES[i % CORES_PARTES.length],
+          dentro: `${numero((q.valor / r.total) * 100, 0)} %`, detalhe: `${numero((q.valor / r.total) * 100, 1)} %`,
+        })),
+      });
+    }
+    if (!r.motivo) {
+      partes.push({ tipo: "escala", titulo: "O mês de pagamento, todos os anos", degraus: MESES.map((m) => ({ rotulo: `${m.slice(0, 3)}.` })), ativo: r.mesPagamento - 1, nota: "Pagar até ao fim do mês" });
+    }
+    return { visual: { tipo: "compor", partes } };
+  });
 
   const anos = Array.from({ length: ANO_TAXAS - 1975 + 1 }, (_, i) => ANO_TAXAS - i).map((a) => ({ valor: String(a), rotulo: String(a) }));
   const opcoesMeses = MESES.map((m, i) => ({ valor: String(i + 1), rotulo: m.charAt(0).toUpperCase() + m.slice(1) }));

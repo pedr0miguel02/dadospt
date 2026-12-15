@@ -926,6 +926,408 @@ function pecaResultado(v: Extract<Visual, { tipo: "resultado" }>): Peca {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Simuladores: o resultado em grande, as partes de um todo, o ano em dias, uma escala e os dados escolhidos
+
+const INTERIOR = LARGURA_PAINEL - 2 * DENTRO;
+
+interface Palavra { t: string; forte: boolean; junto?: boolean }
+/** "São **119 dias** de 365" → palavras, com as que estão entre asteriscos a negro (e a pontuação colada à palavra anterior). */
+function palavrasRicas(texto: string): Palavra[] {
+  const res: Palavra[] = [];
+  let antes = "";
+  texto.split("**").forEach((bocado, i) => {
+    // Colada à anterior só quando nada as separa (ex.: "**30 de abril**," → a vírgula fica junto)
+    const colada = !!antes && !/\s$/.test(antes) && !/^\s/.test(bocado);
+    bocado.split(/\s+/).forEach((t, k) => {
+      if (!t) return;
+      res.push({ t, forte: i % 2 === 1, junto: k === 0 && res.length > 0 && colada });
+    });
+    if (bocado) antes = bocado;
+  });
+  return res;
+}
+const larguraPalavra = (ctx: Ctx, w: Palavra, tam: number) => { letra(ctx, w.forte ? 760 : 450, tam); return ctx.measureText(w.t).width; };
+function partirRico(ctx: Ctx, texto: string, tam: number, max: number, maxLinhas: number): Palavra[][] {
+  const linhas: Palavra[][] = [];
+  let atual: Palavra[] = [];
+  let w = 0;
+  letra(ctx, 450, tam);
+  const espaco = ctx.measureText(" ").width;
+  for (const p of palavrasRicas(texto)) {
+    const wp = larguraPalavra(ctx, p, tam);
+    if (atual.length && !p.junto && w + espaco + wp > max) { linhas.push(atual); atual = []; w = 0; }
+    w += (atual.length && !p.junto ? espaco : 0) + wp;
+    atual.push(p);
+  }
+  if (atual.length) linhas.push(atual);
+  return linhas.slice(0, maxLinhas);
+}
+function desenharRico(ctx: Ctx, linha: Palavra[], x: number, y: number, tam: number) {
+  letra(ctx, 450, tam);
+  const espaco = ctx.measureText(" ").width;
+  let xx = x;
+  linha.forEach((p, i) => {
+    if (i && !p.junto) xx += espaco;
+    letra(ctx, p.forte ? 760 : 450, tam);
+    ctx.fillStyle = p.forte ? c("--tinta") : c("--tinta-2");
+    ctx.fillText(p.t, xx, y);
+    xx += ctx.measureText(p.t).width;
+  });
+}
+
+function pecaManchete(v: Extract<Visual, { tipo: "manchete" }>): Peca {
+  const ctx = medidor();
+  const lado = v.lado ?? [];
+  const wEsq = lado.length ? Math.round(INTERIOR * 0.63) : INTERIOR;
+  const GAP = 48;
+  const wLado = INTERIOR - wEsq - GAP;
+  letra(ctx, 650, 21);
+  const rotulo = partir(ctx, v.rotulo, wEsq, 2);
+  const suf = v.sufixo ? ` ${v.sufixo}` : "";
+  let tam = 132;
+  for (; tam > 44; tam -= 4) {
+    letra(ctx, 820, tam, "semi-expanded");
+    const wv = ctx.measureText(v.valor).width;
+    letra(ctx, 680, Math.round(tam * 0.36));
+    if (wv + ctx.measureText(suf).width + 8 <= wEsq) break;
+  }
+  const frase = v.frase ? partirRico(ctx, v.frase, 19, wEsq, 4) : [];
+  const altNumero = Math.round(tam * 0.9);
+  const altEsq = 30 + rotulo.length * 27 + 10 + altNumero + (frase.length ? 22 + frase.length * 28 : 0) + 22;
+  letra(ctx, 600, 15);
+  const rotLado = lado.map((n) => partir(ctx, n.rotulo, wLado, 2));
+  const altLado = lado.length ? 30 + rotLado.reduce((a, r) => a + r.length * 20 + 50 + 22, 0) : 0;
+  return {
+    altura: Math.max(altEsq, altLado),
+    desenhar: (ctx, p) => {
+      const x = p.x + DENTRO;
+      let y = p.y + 30;
+      letra(ctx, 650, 21);
+      ctx.fillStyle = c("--tinta-2");
+      rotulo.forEach((t) => { y += 21; ctx.fillText(t, x, y); y += 6; });
+      y += 10 + altNumero;
+      letra(ctx, 820, tam, "semi-expanded");
+      ctx.fillStyle = v.cor ?? c("--tinta");
+      ctx.fillText(v.valor, x, y);
+      const wv = ctx.measureText(v.valor).width;
+      if (suf) {
+        letra(ctx, 680, Math.round(tam * 0.36));
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(suf, x + wv + 4, y);
+      }
+      if (frase.length) {
+        y += 22;
+        frase.forEach((l) => { y += 24; desenharRico(ctx, l, x, y, 19); y += 4; });
+      }
+      if (lado.length) {
+        const xl = x + wEsq + GAP;
+        ctx.strokeStyle = c("--linha");
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(xl - GAP / 2 + 0.5, p.y + 30);
+        ctx.lineTo(xl - GAP / 2 + 0.5, p.y + p.h - 22);
+        ctx.stroke();
+        let yl = p.y + 30;
+        lado.forEach((n, i) => {
+          letra(ctx, 600, 15);
+          ctx.fillStyle = c("--tinta-3");
+          rotLado[i].forEach((t) => { yl += 16; ctx.fillText(t, xl, yl); yl += 4; });
+          yl += 42;
+          letra(ctx, 800, 36, "semi-expanded");
+          ctx.fillStyle = c("--tinta");
+          ctx.fillText(n.valor, xl, yl);
+          if (n.sufixo) {
+            const w = ctx.measureText(n.valor).width;
+            letra(ctx, 650, 17);
+            ctx.fillStyle = c("--tinta-2");
+            ctx.fillText(` ${n.sufixo}`, xl + w + 2, yl);
+          }
+          yl += 30;
+        });
+      }
+    },
+  };
+}
+
+/** A legenda de partes coloridas, em colunas: o quadrado, o nome e, por baixo, o valor. */
+function legendaPartes(itens: { rotulo: string; texto: string; cor: string | null; detalhe?: string; contorno?: boolean }[], colunas: number) {
+  const ALT = 66;
+  const linhas = Math.ceil(itens.length / colunas);
+  return {
+    altura: linhas * ALT,
+    desenhar: (ctx: Ctx, x0: number, y0: number) => {
+      const wCel = INTERIOR / colunas;
+      itens.forEach((it, i) => {
+        const x = x0 + (i % colunas) * wCel;
+        const y = y0 + Math.floor(i / colunas) * ALT;
+        if (it.cor) {
+          ctx.fillStyle = it.cor;
+          retanguloRedondo(ctx, x, y + 4, 18, 18, 4);
+          ctx.fill();
+        }
+        if (it.contorno) {
+          ctx.strokeStyle = c("--tinta");
+          ctx.lineWidth = 2.5;
+          retanguloRedondo(ctx, x + 1.25, y + 5.25, 15.5, 15.5, 4);
+          ctx.stroke();
+        }
+        letra(ctx, 500, 16);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(partir(ctx, it.rotulo, wCel - 44, 1)[0] ?? "", x + 28, y + 19);
+        letra(ctx, 760, 21);
+        ctx.fillStyle = c("--tinta");
+        const t = partir(ctx, it.texto, wCel - 44, 1)[0] ?? "";
+        ctx.fillText(t, x + 28, y + 47);
+        if (it.detalhe) {
+          const wt = ctx.measureText(t).width;
+          letra(ctx, 500, 15);
+          ctx.fillStyle = c("--tinta-3");
+          ctx.fillText(partir(ctx, it.detalhe, wCel - 56 - wt, 1)[0] ?? "", x + 28 + wt + 8, y + 47);
+        }
+      });
+    },
+  };
+}
+
+function pecaFatias(v: Extract<Visual, { tipo: "fatias" }>): Peca {
+  const partes = v.partes.filter((x) => x.valor > 0);
+  const colunas = v.colunas ?? (partes.length <= 3 ? Math.max(1, partes.length) : partes.length === 4 ? 2 : 3);
+  const leg = legendaPartes(partes.map((x) => ({ rotulo: x.rotulo, texto: x.texto, cor: x.cor, detalhe: x.detalhe })), colunas);
+  const BARRA = 60;
+  const GRUPOS = v.grupos?.length ? 40 : 0;
+  const altura = 28 + (v.titulo ? 32 : 0) + GRUPOS + BARRA + 28 + leg.altura + 4;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x = p.x + DENTRO;
+      let y = p.y + 28;
+      if (v.titulo) {
+        letra(ctx, 650, 17);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(partir(ctx, v.titulo, INTERIOR, 1)[0] ?? "", x, y + 14);
+        y += 32;
+      }
+      const total = partes.reduce((a, b) => a + b.valor, 0) || 1;
+      if (GRUPOS) {
+        // Os grupos por cima da barra (como na página): o nome e uma linha da cor do grupo, sobre as suas partes
+        const gs = (v.grupos ?? []).map((g) => {
+          let ini = -1;
+          let fim = -1;
+          let acc = 0;
+          partes.forEach((pt) => {
+            const a = x + (acc / total) * INTERIOR;
+            acc += pt.valor;
+            const b = x + (acc / total) * INTERIOR;
+            if (pt.grupo === g.nome) { if (ini < 0) ini = a; fim = b; }
+          });
+          return { ...g, ini, fim };
+        }).filter((g) => g.ini >= 0);
+        gs.forEach((g, i) => {
+          const ultimo = i === gs.length - 1 && gs.length > 1;
+          ctx.fillStyle = g.cor;
+          ctx.fillRect(g.ini + (i ? 3 : 0), y + GRUPOS - 12, g.fim - g.ini - (i ? 3 : 0), 4);
+          letra(ctx, 700, 16);
+          ctx.fillStyle = c("--tinta");
+          ctx.textAlign = ultimo ? "right" : "left";
+          ctx.fillText(g.nome, ultimo ? g.fim : g.ini + (i ? 3 : 0), y + GRUPOS - 20);
+          ctx.textAlign = "left";
+        });
+        y += GRUPOS;
+      }
+      ctx.save();
+      retanguloRedondo(ctx, x, y, INTERIOR, BARRA, 12);
+      ctx.clip();
+      let xx = x;
+      partes.forEach((pt, i) => {
+        const w = (pt.valor / total) * INTERIOR;
+        ctx.fillStyle = pt.cor;
+        ctx.fillRect(xx, y, w + 1, BARRA);
+        if (i) {
+          ctx.fillStyle = c("--superficie");
+          ctx.fillRect(xx - 1.5, y, 3, BARRA);
+        }
+        letra(ctx, 720, 18);
+        const dentro = pt.dentro ?? pt.texto;
+        const tw = ctx.measureText(dentro).width;
+        if (w >= tw + 22) {
+          ctx.fillStyle = tintaSobre(pt.cor);
+          ctx.textAlign = "center";
+          ctx.fillText(dentro, xx + w / 2, y + BARRA / 2 + 6);
+          ctx.textAlign = "left";
+        }
+        xx += w;
+      });
+      ctx.restore();
+      leg.desenhar(ctx, x, y + BARRA + 28);
+    },
+  };
+}
+
+const DIAS_MESES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const NOMES_MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+
+function pecaCalendario(v: Extract<Visual, { tipo: "calendario" }>): Peca {
+  const ROT = 58;
+  const passo = (INTERIOR - ROT) / 31;
+  const lado = passo - 5;
+  const passoY = lado + 6;
+  const itens: { rotulo: string; texto: string; detalhe?: string; cor: string | null; contorno?: boolean }[] = v.partes.map((x) => ({ rotulo: x.rotulo, texto: x.texto, detalhe: x.detalhe, cor: x.cor }));
+  if (v.livre) itens.push({ rotulo: "Primeiro dia para mim", texto: v.livre.texto, cor: c("--grelha"), contorno: true });
+  const leg = legendaPartes(itens, 4);
+  const altura = 30 + 12 * passoY + 30 + leg.altura + 4;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x0 = p.x + DENTRO;
+      const y0 = p.y + 30;
+      const parteDe = (i: number) => {
+        const meio = Math.min(i + 0.5, v.dias - 1e-6);
+        return v.partes.find((q) => meio >= q.inicio && meio < q.fim) ?? v.partes[v.partes.length - 1];
+      };
+      let i = 0;
+      DIAS_MESES.forEach((n, m) => {
+        const y = y0 + m * passoY;
+        letra(ctx, 600, 15);
+        ctx.fillStyle = c("--tinta-3");
+        ctx.fillText(NOMES_MESES[m], x0, y + lado * 0.5 + 5);
+        for (let d = 0; d < n; d++, i++) {
+          const x = x0 + ROT + d * passo;
+          ctx.fillStyle = c("--grelha");
+          retanguloRedondo(ctx, x, y, lado, lado, 4);
+          ctx.fill();
+          if (i < v.dias && v.partes.length) {
+            const parte = Math.min(1, v.dias - i);
+            ctx.save();
+            retanguloRedondo(ctx, x, y, lado, lado, 4);
+            ctx.clip();
+            ctx.fillStyle = parteDe(i).cor;
+            ctx.fillRect(x, y, lado * parte, lado);
+            ctx.restore();
+          }
+          if (v.livre && i === v.livre.indice) {
+            ctx.strokeStyle = c("--tinta");
+            ctx.lineWidth = 2.5;
+            retanguloRedondo(ctx, x + 1.25, y + 1.25, lado - 2.5, lado - 2.5, 4);
+            ctx.stroke();
+          }
+        }
+      });
+      leg.desenhar(ctx, x0, y0 + 12 * passoY + 24);
+    },
+  };
+}
+
+function pecaEscala(v: Extract<Visual, { tipo: "escala" }>): Peca {
+  const n = v.degraus.length;
+  const GAP = 6;
+  const w = (INTERIOR - GAP * (n - 1)) / n;
+  const ALT = 70;
+  const ctx = medidor();
+  // Com muitos degraus, o texto de baixo fica mais pequeno para caber numa linha
+  const tamDet = n >= 10 ? 12 : 13;
+  letra(ctx, 500, tamDet);
+  const detalhes = v.degraus.map((d) => (d.detalhe ? partir(ctx, d.detalhe, w + GAP - 2, 2) : []));
+  const maxDet = Math.max(0, ...detalhes.map((d) => d.length));
+  const altura = 26 + (v.titulo ? 32 : 0) + (v.nota ? 40 : 0) + ALT + (maxDet ? 14 + maxDet * 17 : 0) + 18;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x0 = p.x + DENTRO;
+      let y = p.y + 26;
+      if (v.titulo) {
+        letra(ctx, 650, 17);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(v.titulo, x0, y + 14);
+        y += 32;
+      }
+      const xAtivo = x0 + v.ativo * (w + GAP) + w / 2;
+      if (v.nota) {
+        letra(ctx, 720, 17);
+        const tw = ctx.measureText(v.nota).width;
+        const xt = Math.max(x0, Math.min(x0 + INTERIOR - tw, xAtivo - tw / 2));
+        ctx.fillStyle = c("--azulejo");
+        ctx.fillText(v.nota, xt, y + 16);
+        ctx.beginPath();
+        ctx.moveTo(xAtivo - 8, y + 26);
+        ctx.lineTo(xAtivo + 8, y + 26);
+        ctx.lineTo(xAtivo, y + 35);
+        ctx.closePath();
+        ctx.fill();
+        y += 40;
+      }
+      v.degraus.forEach((d, i) => {
+        const x = x0 + i * (w + GAP);
+        const ativo = i === v.ativo;
+        ctx.fillStyle = ativo ? c("--azulejo") : c("--grelha");
+        retanguloRedondo(ctx, x, y, w, ALT, 10);
+        ctx.fill();
+        letra(ctx, ativo ? 800 : 650, 19);
+        ctx.fillStyle = ativo ? "#ffffff" : c("--tinta-2");
+        ctx.textAlign = "center";
+        ctx.fillText(partir(ctx, d.rotulo, w - 8, 1)[0] ?? "", x + w / 2, y + ALT / 2 + 7);
+        letra(ctx, ativo ? 650 : 500, tamDet);
+        ctx.fillStyle = ativo ? c("--tinta") : c("--tinta-3");
+        detalhes[i].forEach((t, k) => ctx.fillText(t, x + w / 2, y + ALT + 24 + k * 17));
+        ctx.textAlign = "left";
+      });
+    },
+  };
+}
+
+function pecaEtiquetas(v: Extract<Visual, { tipo: "etiquetas" }>): Peca {
+  const ctx = medidor();
+  const ALT = 38;
+  const GAP = 10;
+  const PAD = 14;
+  // As etiquetas, linha a linha (no máximo quatro linhas)
+  const medidas = v.itens.map((it) => {
+    letra(ctx, 500, 15);
+    const wr = ctx.measureText(it.rotulo).width;
+    letra(ctx, 720, 15);
+    const wv = ctx.measureText(it.valor).width;
+    return Math.min(INTERIOR, PAD * 2 + wr + 8 + wv);
+  });
+  const pos: { x: number; linha: number }[] = [];
+  let x = 0;
+  let linha = 0;
+  medidas.forEach((w) => {
+    if (x && x + w > INTERIOR) { x = 0; linha++; }
+    pos.push({ x, linha });
+    x += w + GAP;
+  });
+  const usadas = pos.filter((q) => q.linha < 4).length;
+  const nLinhas = Math.min(4, linha + 1);
+  const altura = 26 + 30 + nLinhas * (ALT + GAP) + 10;
+  return {
+    altura,
+    desenhar: (ctx, p) => {
+      const x0 = p.x + DENTRO;
+      const y0 = p.y + 26;
+      letra(ctx, 650, 16);
+      ctx.fillStyle = c("--tinta-3");
+      ctx.fillText(v.titulo, x0, y0 + 14);
+      v.itens.slice(0, usadas).forEach((it, i) => {
+        const x = x0 + pos[i].x;
+        const y = y0 + 30 + pos[i].linha * (ALT + GAP);
+        ctx.fillStyle = c("--pedra");
+        retanguloRedondo(ctx, x, y, medidas[i], ALT, ALT / 2);
+        ctx.fill();
+        ctx.strokeStyle = c("--linha");
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        letra(ctx, 500, 15);
+        ctx.fillStyle = c("--tinta-2");
+        ctx.fillText(it.rotulo, x + PAD, y + ALT / 2 + 5);
+        const wr = ctx.measureText(it.rotulo).width;
+        letra(ctx, 720, 15);
+        ctx.fillStyle = c("--tinta");
+        ctx.fillText(it.valor, x + PAD + wr + 8, y + ALT / 2 + 5);
+      });
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Faixas no tempo (presidentes, governos, legislaturas)
 
 function pecaFaixas(v: Extract<Visual, { tipo: "faixas" }>): Peca {
@@ -1046,6 +1448,11 @@ async function peca(v: Visual): Promise<Peca> {
     case "resultado": return pecaResultado(v);
     case "faixas": return pecaFaixas(v);
     case "rede": return pecaRede(v);
+    case "manchete": return pecaManchete(v);
+    case "fatias": return pecaFatias(v);
+    case "calendario": return pecaCalendario(v);
+    case "escala": return pecaEscala(v);
+    case "etiquetas": return pecaEtiquetas(v);
     case "compor": {
       const partes = await Promise.all(v.partes.map(peca));
       const ESPACO = 6;

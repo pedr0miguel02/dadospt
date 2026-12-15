@@ -8,10 +8,10 @@
  * A página diz o título, o endereço e o nome do ficheiro com <ComPartilha>, à volta do simulador;
  * o simulador põe <PartilharResultado /> como primeiro filho de .sim-resultado.
  */
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 
 import { Partilhar } from "@/components/Partilhar";
-import { cartaoDoSimulador, type DadosSimulador } from "@/lib/cartaoSimulador";
+import { cartaoDoSimulador, registarImagemSimulador, type DadosSimulador, type ImagemSimulador } from "@/lib/cartaoSimulador";
 
 const Contexto = createContext<DadosSimulador | null>(null);
 
@@ -34,4 +34,17 @@ export function PartilharResultado() {
       />
     </div>
   );
+}
+
+/**
+ * O desenho próprio do resultado na imagem para partilhar (lib/cartaoSimulador.ts): a função corre só
+ * quando se pede a imagem, com os valores desse momento.
+ */
+export function useImagemSimulador(f: () => ImagemSimulador | null) {
+  const atual = useRef(f);
+  useEffect(() => { atual.current = f; });
+  useEffect(() => {
+    registarImagemSimulador(() => atual.current());
+    return () => registarImagemSimulador(null);
+  }, []);
 }

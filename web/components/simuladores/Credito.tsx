@@ -15,7 +15,8 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { GraficoBarras } from "./GraficoBarras";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import { fatiasDe } from "@/lib/imagemSimuladores";
 
 export interface EuriborAtual { prazo: string; nome: string; valor: number; periodo: string }
 export interface ReferenciaTaxa { valor: number; periodo: string; texto: string }
@@ -62,6 +63,36 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
   };
   const novaPrestacao = prestacaoCom(variacao);
   const diferenca = novaPrestacao - prestacaoTotal;
+
+  // A imagem para partilhar: a prestação em grande e o que se paga até ao fim
+  useImagemSimulador(() => {
+    if (!plano || tan === null || !capital) return null;
+    const extra = modo === "curso" && Number(mesesExtra) > 0 ? ` e ${mesesExtra} ${mesesExtra === "1" ? "mês" : "meses"}` : "";
+    const totalPagar = capital + plano.juros + plano.selo;
+    return {
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "manchete",
+            rotulo: `Prestação mensal${tipoTaxa === "variavel" ? ", com a taxa de hoje" : ""}`,
+            valor: numero(prestacaoTotal, 2),
+            sufixo: "€",
+            frase: `${modo === "novo" ? "Empréstimo de" : "Capital em dívida de"} **${euros(capital)}** a ${anos} ${anos === "1" ? "ano" : "anos"}${extra}, com taxa de **${numero(tan, 3)} %**${tipoTaxa === "variavel" && euriborEscolhida ? ` (${euriborEscolhida.nome} + spread)` : ""}.`,
+            lado: [
+              { rotulo: `Juros até ao fim${selo > 0 ? ", com imposto do selo" : ""}`, valor: euros(plano.juros + plano.selo) },
+              { rotulo: "Total a pagar, capital e juros", valor: euros(totalPagar) },
+            ],
+          },
+          {
+            tipo: "fatias",
+            titulo: `O que se paga até ao fim (${euros(totalPagar)})`,
+            partes: fatiasDe([{ id: "capital", nome: "O empréstimo", valor: capital }, { id: "juros", nome: "Juros", valor: plano.juros }, { id: "selo", nome: "Imposto do selo", valor: plano.selo }], totalPagar),
+          },
+        ],
+      },
+    };
+  });
 
   const opcoesAnos = Array.from({ length: modo === "novo" ? 36 : 41 }, (_, i) => (modo === "novo" ? i + 5 : i)).map((a) => ({ valor: String(a), rotulo: `${a} ${a === 1 ? "ano" : "anos"}` }));
   const opcoesMeses = Array.from({ length: 12 }, (_, i) => ({ valor: String(i), rotulo: `${i} ${i === 1 ? "mês" : "meses"}` }));

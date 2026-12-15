@@ -13,6 +13,24 @@ export interface DadosSimulador {
   ficheiro: string;
 }
 
+/**
+ * O desenho próprio de um simulador: cada simulador regista, com useImagemSimulador
+ * (components/simuladores/PartilharResultado.tsx), uma função que faz o desenho do resultado com os
+ * números que tem à mão (o calendário dos dias para o Estado, a barra do salário, o hemiciclo...).
+ * Sem ela, a imagem faz-se com o texto do resultado. Os dados escolhidos vêm sempre do formulário.
+ */
+export interface ImagemSimulador {
+  visual: Visual;
+  /** A frase a negro por baixo do subtítulo (por omissão, nenhuma: o desenho já diz o resultado). */
+  destaque?: string | null;
+  /** Sem a lista dos dados escolhidos (quando o desenho já os mostra, como os gastos do cabaz). */
+  semDados?: boolean;
+}
+let proprio: (() => ImagemSimulador | null) | null = null;
+export function registarImagemSimulador(f: (() => ImagemSimulador | null) | null) {
+  proprio = f;
+}
+
 const txt = (e: Element | null | undefined) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
 
 /**
@@ -135,15 +153,16 @@ export function cartaoDoSimulador(d: DadosSimulador): CartaoPartilha {
     // Sem nada para mostrar (o formulário ainda por preencher): a frase que o simulador mostra
     if (!destaque && !linhas.length) nota = txt(res.querySelector(".sim-frase")) || nota;
   }
-  const dados = campos(raiz).slice(0, 10);
+  const dados = campos(raiz).slice(0, 14);
   const fonte = txt(raiz.querySelector(".sim-fonte"));
-  const partes: Visual[] = [{ tipo: "resultado", destaque, linhas }];
-  if (dados.length) partes.push({ tipo: "resultado", titulo: "Com estes dados", linhas: dados });
+  const meu = proprio?.() ?? null;
+  const partes: Visual[] = meu ? [meu.visual] : [{ tipo: "resultado", destaque, linhas }];
+  if (dados.length && !meu?.semDados) partes.push({ tipo: "etiquetas", titulo: "Com estes dados", itens: dados });
   return {
     titulo: d.titulo,
     subtitulo: "O resultado do simulador do Lusómetro com os dados escolhidos, que ficam por baixo.",
-    destaque: nota ? notaCurta(nota.charAt(0).toUpperCase() + nota.slice(1)) : null,
-    fonte: fonte ? (/^Fontes?:/.test(fonte) ? fonte : `Fonte: ${fonte}`) : "Cálculo do simulador do Lusómetro com os dados escolhidos",
+    destaque: meu ? (meu.destaque ?? null) : nota ? notaCurta(nota.charAt(0).toUpperCase() + nota.slice(1)) : null,
+    fonte: fonte ? (/^Fontes?\b/.test(fonte) ? fonte : `Fonte: ${fonte}`) : "Cálculo do simulador do Lusómetro com os dados escolhidos",
     endereco: d.endereco,
     ficheiro: d.ficheiro,
     visual: { tipo: "compor", partes },

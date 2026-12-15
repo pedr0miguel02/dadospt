@@ -20,7 +20,12 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+
+/** As cores de cada parte no tema claro (as mesmas de [data-imposto] em simuladores.css), para a imagem. */
+const COR_PARTE: Record<ChaveParte, string> = {
+  empresa: "#6f7f95", ss: "#2463c7", irs: "#d4500f", iva: "#8a3ccf", combustiveis: "#0d8579", iuc: "#c42660", imi: "#5a7d16",
+};
 
 const MESES_CURTOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
@@ -74,6 +79,32 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
   const fim = dataDoDia(Math.max(1, r.ultimoDia));
   const livre = dataDoDia(Math.min(DIAS_ANO, r.ultimoDia + 1));
   const diaPais = dados.cargaFiscal ? Math.ceil((dados.cargaFiscal.valor / 100) * DIAS_ANO) : null;
+
+  // A imagem para partilhar: a data em grande e o ano em quadrados, como no calendário da página
+  useImagemSimulador(() => (!temValor ? null : {
+    visual: {
+      tipo: "compor",
+      partes: [
+        {
+          tipo: "manchete",
+          rotulo: "Trabalho para pagar impostos e contribuições até",
+          valor: String(fim.dia),
+          sufixo: `de ${fim.texto.split(" de ")[1]}`,
+          frase: `São **${numero(Math.round(r.dias), 0)} dias** de 365: ${pct(r.fracao)} do que ${vista === "pessoal" ? "ganho em bruto" : "custo à empresa"} vai para o Estado. A partir de **${livre.texto}**, o que ganho é para mim.`,
+          lado: [
+            { rotulo: "Impostos e contribuições por ano", valor: euros(r.total) },
+            { rotulo: "Num dia de 8 horas de trabalho, para o Estado", valor: horasMinutos(r.fracao * HORAS_DIA) },
+          ],
+        },
+        {
+          tipo: "calendario",
+          dias: r.dias,
+          partes: r.partes.map((p) => ({ rotulo: p.nome, texto: `${numero(p.dias, 0)} dias`, detalhe: euros(p.valor), cor: COR_PARTE[p.chave], inicio: p.inicio, fim: p.fim })),
+          livre: r.ultimoDia < DIAS_ANO ? { indice: r.ultimoDia, texto: livre.texto } : undefined,
+        },
+      ],
+    },
+  }));
 
   return (
     <>

@@ -19,7 +19,7 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
 const euros = (v: number) => `${numero(v, 2)} €`;
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -127,6 +127,52 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
   const ondeVive = REGIOES.find((r) => r.valor === regiao)!.onde;
   const taxaEmpresa = base.ssEmpresaReduzida ? TAXA_SS_EMPRESA_DEFICIENCIA : TAXA_SS_EMPRESA;
   const horasMes = base.horasUteis + base.horasDescanso;
+
+  // A imagem para partilhar: o líquido em grande e o gasto da empresa repartido, como em «Para onde vai o dinheiro»
+  useImagemSimulador(() => {
+    if (!mes || !anual) return null;
+    const dinheiro = anual.alimentacao - anual.cartao;
+    const total = anual.custoEmpresa || 1;
+    // As mesmas partes, cores e grupos de «Para onde vai o dinheiro» (DestinoDinheiro, mais abaixo)
+    const partes = [
+      { rotulo: "Remuneração líquida", valor: anual.naConta - dinheiro, cor: "#2443b5", grupo: "Trabalhador" },
+      { rotulo: "Subsídio de alimentação", valor: dinheiro + anual.cartao, cor: "#8fa6ea", grupo: "Trabalhador" },
+      { rotulo: "Outros descontos", valor: anual.outros, cor: "#6f7a96", grupo: "Trabalhador" },
+      { rotulo: "IRS retido na fonte", valor: anual.irs, cor: "#9a3420", grupo: "Estado" },
+      { rotulo: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, valor: anual.ss, cor: "#c8452c", grupo: "Estado" },
+      { rotulo: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, valor: anual.ssEmpresa, cor: "#f2a48e", grupo: "Estado" },
+    ].filter((f) => f.valor > 0.004).map((f) => ({
+      ...f,
+      texto: euros(f.valor),
+      detalhe: `${numero((f.valor / total) * 100, 1)} %`,
+      dentro: `${numero((f.valor / total) * 100, 0)} %`,
+    }));
+    return {
+      visual: {
+        tipo: "compor",
+        partes: [
+          {
+            tipo: "manchete",
+            rotulo: `Líquido a receber por mês, em ${ano}`,
+            valor: numero(mes.naConta, 2),
+            sufixo: "€",
+            frase: mes.cartao > 0 ? `Mais **${euros(mes.cartao)}** por mês de subsídio de alimentação em cartão (${euros(anual.cartao)} por ano).` : undefined,
+            lado: [
+              { rotulo: "Líquido a receber por ano", valor: euros(anual.naConta) },
+              { rotulo: "Gasto total para a empresa, por ano", valor: euros(anual.custoEmpresa) },
+            ],
+          },
+          {
+            tipo: "fatias",
+            titulo: `Para onde vai o gasto total da empresa num ano (${euros(anual.custoEmpresa)})`,
+            partes,
+            colunas: 3,
+            grupos: [{ nome: "Trabalhador", cor: "#2443b5" }, { nome: "Estado", cor: "#c8452c" }],
+          },
+        ],
+      },
+    };
+  });
 
   return (
     <>

@@ -20,7 +20,8 @@ import { useAnimado } from "@/lib/useAnimado";
 
 import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
-import { PartilharResultado } from "./PartilharResultado";
+import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import type { Visual } from "@/lib/cartaoPartilha";
 
 export interface ConcelhoImi { codigo: string; nome: string; distrito: string }
 
@@ -132,6 +133,34 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
   const doAno = Object.values(taxas[ano] ?? {}).map((r) => r.taxa).filter((t): t is number => t !== null);
   const minimo = doAno.length ? Math.min(...doAno) : null;
   const maximo = doAno.length ? Math.max(...doAno) : null;
+
+  // A imagem para partilhar: o IMI em grande e a taxa do concelho entre a mais baixa e a mais alta
+  useImagemSimulador(() => {
+    if (!reg || taxa === null || !estimativa || vpt === null) return null;
+    const partes: Visual[] = [{
+      tipo: "manchete",
+      rotulo: `${concelho.nome}: IMI de ${ano}, pago em ${pago}`,
+      valor: numero(estimativa.imposto, 2),
+      sufixo: "€",
+      frase: `**${montante(vpt)}** de valor patrimonial tributário à taxa de **${pct(taxa)}**${estimativa.deducao > 0 ? `, menos ${euros(estimativa.deducao)} de IMI familiar` : ""}.${estimativa.prestacoes.length ? ` ${pagamento(estimativa.prestacoes, pago)}` : ""}`,
+    }];
+    if (tipo === "urbano" && minimo !== null && maximo !== null) {
+      partes.push({
+        tipo: "barras",
+        coluna: `Taxa de IMI dos prédios urbanos em ${ano}${ano === incompleto ? " (nos concelhos já publicados)" : ""}`,
+        itens: [
+          { nome: "A mais baixa dos concelhos", valor: minimo, texto: pct(minimo), cor: "#8fa6ea" },
+          {
+            nome: concelho.nome,
+            detalhe: [taxaFreguesia !== undefined ? freguesia : "", usaAnterior ? `taxa de ${anterior}` : ""].filter(Boolean).join(", ") || undefined,
+            valor: taxa, texto: pct(taxa), cor: "#2443b5", realce: true,
+          },
+          { nome: "A mais alta dos concelhos", valor: maximo, texto: pct(maximo), cor: "#8fa6ea" },
+        ],
+      });
+    }
+    return { visual: { tipo: "compor", partes } };
+  });
   const nomeDistrito = new Map(concelhos.map((c) => [c.codigo, c.distrito]));
 
   const opcoesConcelhos = concelhos
