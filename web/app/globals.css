@@ -1030,6 +1030,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .pagina-texto section { display: grid; gap: 10px; }
 .pagina-texto h2 { font-size: 1.2rem; font-weight: 760; font-stretch: 110%; }
 .pagina-texto p { color: var(--tinta-2); }
+.pagina-texto section > ul { display: grid; gap: 6px; padding-left: 20px; list-style: disc; color: var(--tinta-2); }
 
 /* --- Glossário e FAQs ------------------------------------------------------------------- */
 @media (min-width: 760px) { .glossario > div { grid-template-columns: 15rem minmax(0, 1fr); gap: 24px; } }

@@ -13,6 +13,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Política de privacidade revista (15 dez.)
+
+- Verificado: o site não aceita envio de ficheiros, não tem base de dados nem armazenamento de dados de quem visita (nenhum
+  serviço de "storage"), não usa IA durante as visitas e não tem testemunhos; o repositório público não tem chaves nem tokens
+  (procurados no código e no histórico). O navegador só contacta o próprio site, o Eurostat e o BPstat (CSP em `web/vercel.json`).
+- `web/app/privacidade/page.tsx`: resumo do que se recolhe e por quem (a Vercel, como subcontratante); os valores dos
+  simuladores que ficam no endereço da página; novo ponto 8 (nomes e fotografias de titulares de cargos públicos, das fontes
+  oficiais; pessoas singulares dos contratos sem nome); novo ponto 9 (inteligência artificial usada na programação, na
+  tradução dos nomes do Eurostat e nos textos explicativos; os números vêm das fontes). Listas com marcas nas páginas de texto.
+
 ## Imagens dos simuladores com gráficos (15 dez., madrugada)
 
 - As imagens para partilhar dos 16 simuladores deixaram de ser tabelas de texto. Cada simulador regista o seu desenho com

@@ -8,7 +8,7 @@ import { cartaoIndice } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Tratamento de dados pessoais no site: registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, localização usada só no navegador, ligações diretas às fontes oficiais e direitos dos titulares.",
+  description: "Tratamento de dados pessoais no site: o que é recolhido e por quem, registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, localização usada só no navegador, dados de titulares de cargos públicos, uso de inteligência artificial e direitos dos titulares.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  * de 24 horas, confirmados em novembro de 2026); rever se o plano de alojamento mudar.
  */
 export default function Privacidade() {
-  const cartao = cartaoIndice("Privacidade no Lusómetro", "Sem cookies, estatísticas anónimas de visitas e a localização usada só no navegador. O que o site faz com os dados.", ["1. Responsável pelo tratamento", "2. Dados recolhidos", "3. Registos técnicos do alojamento", "4. Estatísticas de visitas", "5. Cookies e armazenamento local", "6. Localização", "7. Fontes oficiais e serviços de terceiros", "8. Direitos dos titulares", "9. Alterações"], "privacidade");
+  const cartao = cartaoIndice("Privacidade no Lusómetro", "Sem cookies, estatísticas anónimas de visitas e a localização usada só no navegador. O que o site faz com os dados.", ["1. Responsável pelo tratamento", "2. Dados recolhidos", "3. Registos técnicos do alojamento", "4. Estatísticas de visitas", "5. Cookies e armazenamento local", "6. Localização", "7. Fontes oficiais e serviços de terceiros", "8. Dados pessoais publicados no site", "9. Inteligência artificial", "10. Direitos dos titulares", "11. Alterações"], "privacidade");
   return (
     <Pagina>
       <div className="pagina-texto">
@@ -31,7 +31,7 @@ export default function Privacidade() {
         </div>
         <header className="tema-cabeca">
           <h1>Política de privacidade</h1>
-          <p className="tema-resumo">Última atualização: 14 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 15 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -40,13 +40,28 @@ export default function Privacidade() {
             O responsável pelo tratamento dos dados pessoais associados a este site é o autor do Lusómetro, que o mantém a
             título pessoal e pode ser contactado através do endereço <a href={`mailto:${CONTACTO}`}>{CONTACTO}</a>.
           </p>
+          <p>
+            O responsável não recolhe diretamente dados de quem visita o site. Os registos técnicos e as estatísticas de visitas
+            descritos nos pontos 3 e 4 são feitos pela Vercel Inc., a empresa que aloja o site, por conta do responsável e na
+            qualidade de subcontratante.
+          </p>
         </section>
 
         <section>
           <h2>2. Dados recolhidos</h2>
+          <p>Ao visitar o site, são recolhidos apenas:</p>
+          <ul>
+            <li>os registos técnicos de cada pedido feito ao alojamento, que incluem o endereço IP (ponto 3);</li>
+            <li>as estatísticas de visitas, sem cookies e sem associação ao endereço IP (ponto 4).</li>
+          </ul>
           <p>
-            O site não solicita dados pessoais. Não existem contas de utilizador, formulários, comentários, subscrições nem
-            qualquer outra funcionalidade que implique a introdução de dados por parte de quem o visita.
+            O site não solicita dados pessoais. Não existem contas de utilizador, formulários, comentários, subscrições, envio
+            de ficheiros nem qualquer outra funcionalidade que implique a introdução de dados por parte de quem o visita. Os
+            valores escritos nos simuladores são calculados no próprio navegador; em alguns simuladores ficam também no endereço
+            da página, para se poderem partilhar, e esse endereço só chega ao alojamento, como qualquer outro pedido (ponto 3),
+            se a página for recarregada ou a ligação aberta. A localização (ponto 6) e as listas guardadas no navegador (ponto
+            5) ficam no dispositivo de quem visita. O site não guarda dados de quem o visita em bases de dados nem em serviços de
+            armazenamento.
           </p>
           <p>
             Se alguém optar por escrever para o endereço de contacto, o nome, o endereço e o conteúdo da mensagem são usados
@@ -138,7 +153,41 @@ export default function Privacidade() {
         </section>
 
         <section>
-          <h2>8. Direitos dos titulares</h2>
+          <h2>8. Dados pessoais publicados no site</h2>
+          <p>
+            Os dados estatísticos do site são recolhidos automaticamente das fontes oficiais indicadas em cada página e
+            publicados tal como as fontes os divulgam. Não incluem dados de quem visita o site.
+          </p>
+          <p>
+            Algumas páginas mostram o nome de titulares de cargos públicos e de candidatos a eleições (por exemplo, deputados,
+            membros do Governo, Presidentes da República e presidentes de câmara), tal como constam das fontes oficiais, e, quando
+            a reutilização é permitida, a fotografia oficial ou com licença livre, com indicação da origem. Este tratamento tem
+            fundamento no interesse legítimo de informar sobre o exercício de cargos públicos e limita-se ao que as fontes
+            oficiais já tornaram público. Nos contratos públicos, as pessoas singulares não são identificadas pelo nome.
+          </p>
+          <p>
+            Quem constar destas páginas pode pedir a correção ou a remoção dos seus dados através do contacto indicado no ponto
+            1.
+          </p>
+        </section>
+
+        <section>
+          <h2>9. Inteligência artificial</h2>
+          <p>
+            O Lusómetro foi desenvolvido com o auxílio de ferramentas de inteligência artificial, usadas na programação do site,
+            na tradução para português dos nomes dos indicadores do Eurostat (que os publica em inglês, francês e alemão) e na
+            redação dos textos que explicam os indicadores.
+          </p>
+          <p>
+            Os números publicados não são produzidos por inteligência artificial: são recolhidos automaticamente das fontes
+            oficiais e mostrados tal como as fontes os publicam. O site não usa inteligência artificial durante as visitas, e
+            nenhum dado de quem o visita é enviado a serviços de inteligência artificial. Em caso de dúvida sobre um texto ou um
+            nome, prevalece a informação da fonte oficial, para a qual cada indicador tem ligação.
+          </p>
+        </section>
+
+        <section>
+          <h2>10. Direitos dos titulares</h2>
           <p>
             Nos termos do Regulamento Geral sobre a Proteção de Dados, os titulares têm direito de acesso, retificação,
             apagamento, limitação do tratamento e oposição, que podem exercer através do contacto indicado no ponto 1. Têm
@@ -147,7 +196,7 @@ export default function Privacidade() {
         </section>
 
         <section>
-          <h2>9. Alterações</h2>
+          <h2>11. Alterações</h2>
           <p>
             Esta política pode ser atualizada, nomeadamente se forem introduzidas novas funcionalidades. A data da última
             atualização consta do início da página. As condições de utilização do site constam dos{" "}
