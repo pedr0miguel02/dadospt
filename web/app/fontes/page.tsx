@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
 import { linhasDasCopias, totalIndicadores } from "@/lib/contagem";
+import { FONTES_OFICIAIS, NOME_GRUPO, type GrupoFonte } from "@/lib/fontesOficiais";
 import { FOTOS } from "@/lib/fotos";
 import { paginas, ultimaRecolha } from "@/lib/dados";
 import { dataCurta, dataHora, fimDe, NOMES_FREQ, periodoCurto } from "@/lib/periodos";
@@ -122,25 +123,26 @@ export default function Fontes() {
 
             <section id="fontes">
               <h2><span className="metodo-num" aria-hidden="true">2</span>Fontes</h2>
-              <p>Todos os valores provêm de entidades públicas ou de organismos oficiais de estatística:</p>
-              <ul className="metodo-lista">
-                <li><strong>Instituto Nacional de Estatística (INE)</strong>: estatísticas oficiais nacionais, incluindo os dados de outras entidades que o INE difunde.</li>
-                <li><strong>Banco de Portugal</strong>: finanças públicas, sistema bancário, crédito, taxas de juro, endividamento e contas externas.</li>
-                <li><strong>Eurostat</strong>: estatísticas harmonizadas dos países da União Europeia.</li>
-                <li><strong>Banco Central Europeu</strong>: Euribor, taxas de juro do BCE, câmbios de referência do euro e juro das obrigações do Tesouro.</li>
-                <li><strong>Comissão Europeia</strong>: preços semanais dos combustíveis (Weekly Oil Bulletin).</li>
-                <li><strong>Portal da Transparência do SNS</strong>: atividade, acesso e recursos do Serviço Nacional de Saúde.</li>
-                <li><strong>OCDE</strong>: habitação, salários, carga fiscal sobre o trabalho e horas trabalhadas.</li>
-                <li><strong>Banco Mundial</strong>: indicadores de governação (Worldwide Governance Indicators) e os indicadores do desenvolvimento mundial que comparam Portugal com outros países.</li>
-                <li><strong>Instituto Português do Mar e da Atmosfera (IPMA)</strong>: as medições horárias das estações meteorológicas, a previsão, os avisos, o perigo de incêndio rural, a precipitação por concelho, o índice ultravioleta, o estado do mar e os sismos.</li>
-                <li><strong>Recuperar Portugal e Agência para o Desenvolvimento e Coesão</strong>: fundos europeus do PRR e do Portugal 2030, publicados em dados.gov.pt.</li>
-                <li><strong>Direção-Geral das Autarquias Locais (DGAL)</strong>: dívida total e prazo médio de pagamentos de cada câmara municipal.</li>
-                <li><strong>Direção-Geral de Energia e Geologia (DGEG)</strong>: preço dos combustíveis em cada posto de abastecimento do continente.</li>
-                <li><strong>Turismo de Portugal</strong>: o Registo Nacional de Alojamento Local (só contagens e somas).</li>
-                <li><strong>Agência Portuguesa do Ambiente (APA)</strong>: o armazenamento nas albufeiras, do boletim semanal com os dados do SNIRH, e a lista das estações de qualidade do ar.</li>
-                <li><strong>Agência Europeia do Ambiente (AEA)</strong>: as medições horárias das estações de qualidade do ar da APA, ainda por validar (dados atualizados do serviço de descarga da AEA).</li>
-                <li><strong>Diário da República</strong>: os atos da 1.ª série, com o sumário oficial de cada um, e o coeficiente de atualização das rendas de cada ano (2.ª série).</li>
-              </ul>
+              <p>
+                Todos os valores provêm de {FONTES_OFICIAIS.length} entidades públicas ou organismos oficiais de estatística, por
+                área. Os dados que o INE difunde em nome de outras entidades (por exemplo, a Direção-Geral da Política de
+                Justiça ou o ICNF) contam como INE.
+              </p>
+              {(Object.keys(NOME_GRUPO) as GrupoFonte[]).map((g) => (
+                <div key={g} className="metodo-fontes-grupo">
+                  <h3>{NOME_GRUPO[g]}</h3>
+                  <ul className="metodo-lista">
+                    {FONTES_OFICIAIS.filter((f) => f.grupo === g).map((f) => (
+                      <li key={f.id}><strong>{f.url ? <a href={f.url} rel="noopener">{f.nome}</a> : f.nome}</strong>: {f.texto.charAt(0).toLowerCase() + f.texto.slice(1)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <p>
+                Fora das fontes oficiais, só os mapas: os lugares conhecidos do mapa dos transportes vêm da Wikidata e os
+                contornos dos países nos mapas da Europa e do mundo e nos mapas de pontos (tempo, combustíveis, praias e
+                outros), da Natural Earth.
+              </p>
               <p>
                 Cada indicador aparece uma só vez: quando o INE e o Eurostat publicam o mesmo indicador, usa-se a série do
                 Eurostat, que permite comparar Portugal com os outros países. A ficha técnica de cada indicador indica a fonte e
@@ -167,8 +169,8 @@ export default function Fontes() {
             <section id="recolha">
               <h2><span className="metodo-num" aria-hidden="true">4</span>Recolha e atualização</h2>
               <p>
-                A recolha é automática. O site guarda uma cópia de cada série, atualizada todos os dias úteis, que é
-                mostrada de imediato quando a página abre. Nos indicadores do INE, do Eurostat e do Banco de Portugal, a página
+                A recolha é automática. O site guarda uma cópia de cada série, atualizada quatro vezes por dia, todos os dias,
+                que é mostrada de imediato quando a página abre. Nos indicadores do INE, do Eurostat e do Banco de Portugal, a página
                 consulta também a fonte no momento em que é aberta: se houver um valor mais recente do que o guardado, é esse o
                 apresentado, com as mesmas regras de inclusão. Nas restantes fontes, um valor novo aparece na recolha seguinte.
               </p>

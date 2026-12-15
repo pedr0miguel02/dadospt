@@ -1,0 +1,76 @@
+/**
+ * Todas as fontes oficiais do site, numa só lista: a página Sobre (o número e a lista), a página Fontes e
+ * metodologia e o rodapé leem daqui, para dizerem todos o mesmo. O `id` das fontes de indicadores é o nome da
+ * entidade na ficha de cada indicador (a contagem por fonte, em lib/contagem.ts, usa-o).
+ *
+ * Ao juntar uma fonte nova ao site, junta-se aqui.
+ */
+
+export type GrupoFonte = "estatistica" | "estado" | "ambiente" | "servicos" | "territorio";
+
+export interface FonteOficial {
+  id: string;
+  nome: string;
+  url?: string;
+  grupo: GrupoFonte;
+  /** O que esta fonte dá ao site. */
+  texto: string;
+}
+
+export const NOME_GRUPO: Record<GrupoFonte, string> = {
+  estatistica: "Estatísticas e indicadores",
+  estado: "Política, Estado e autarquias",
+  ambiente: "Tempo, ambiente e céu",
+  servicos: "Serviços e dia a dia",
+  territorio: "Mapas e países",
+};
+
+export const FONTES_OFICIAIS: FonteOficial[] = [
+  // Estatísticas e indicadores (as fontes dos indicadores)
+  { id: "INE", nome: "Instituto Nacional de Estatística (INE)", url: "https://www.ine.pt", grupo: "estatistica", texto: "Contas nacionais, preços, emprego, população, habitação e empresas, e os valores por concelho, distrito e região. Inclui os dados que o INE difunde em nome de outras entidades." },
+  { id: "Eurostat", nome: "Eurostat", url: "https://ec.europa.eu/eurostat", grupo: "estatistica", texto: "Séries harmonizadas para os 27 países da União Europeia, as regiões da UE e as migrações." },
+  { id: "Banco de Portugal", nome: "Banco de Portugal", url: "https://bpstat.bportugal.pt", grupo: "estatistica", texto: "Dívida pública, crédito, depósitos, juros, endividamento e contas externas." },
+  { id: "SNS", nome: "Portal da Transparência do SNS", url: "https://transparencia.sns.gov.pt", grupo: "estatistica", texto: "Atividade, acesso e recursos do Serviço Nacional de Saúde, e os números de cada hospital." },
+  { id: "BCE", nome: "Banco Central Europeu", url: "https://data.ecb.europa.eu", grupo: "estatistica", texto: "A Euribor, as taxas do BCE, os câmbios do euro e o juro das obrigações." },
+  { id: "OCDE", nome: "OCDE", url: "https://data-explorer.oecd.org", grupo: "estatistica", texto: "Preço das casas face ao rendimento, salário médio, carga fiscal sobre o salário e horas trabalhadas." },
+  { id: "Comissão Europeia", nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en", grupo: "estatistica", texto: "Preços semanais dos combustíveis, do GPL auto e do gasóleo de aquecimento (Weekly Oil Bulletin)." },
+  { id: "Banco Mundial", nome: "Banco Mundial", url: "https://data.worldbank.org", grupo: "estatistica", texto: "Indicadores de governação (corrupção, eficácia do governo, estado de direito e outros) e os indicadores do desenvolvimento mundial da página Portugal no mundo." },
+  { id: "IEFP", nome: "Instituto do Emprego e Formação Profissional (IEFP)", url: "https://www.iefp.pt/estatisticas", grupo: "estatistica", texto: "Desemprego registado nos centros de emprego, no país e em cada concelho." },
+
+  // Política, Estado e autarquias
+  { id: "AR", nome: "Assembleia da República", url: "https://www.parlamento.pt", grupo: "estado", texto: "Deputados, iniciativas, votações e agenda do Parlamento, e as votações do Orçamento do Estado." },
+  { id: "PR", nome: "Presidência da República", url: "https://www.presidencia.pt", grupo: "estado", texto: "Promulgações, vetos e diplomas à espera de decisão do Presidente." },
+  { id: "Governo", nome: "Portal do Governo", url: "https://www.portugal.gov.pt", grupo: "estado", texto: "A composição do Governo." },
+  { id: "MAI", nome: "Ministério da Administração Interna", url: "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx", grupo: "estado", texto: "Os resultados de todas as eleições, desde 1975." },
+  { id: "TC", nome: "Tribunal Constitucional", url: "https://www.tribunalconstitucional.pt/tc/partidos.html", grupo: "estado", texto: "O registo dos partidos políticos: nomes, siglas e símbolos." },
+  { id: "DGO", nome: "Entidade Orçamental (Direção-Geral do Orçamento)", url: "https://www.dgo.gov.pt", grupo: "estado", texto: "O Orçamento do Estado em números, publicado em dados.gov.pt." },
+  { id: "DR", nome: "Diário da República", url: "https://diariodarepublica.pt", grupo: "estado", texto: "Os atos da 1.ª série, o coeficiente de atualização das rendas e os feriados fixados por lei." },
+  { id: "IMPIC", nome: "Instituto dos Mercados Públicos, do Imobiliário e da Construção (Portal BASE)", url: "https://www.base.gov.pt", grupo: "estado", texto: "Os contratos públicos do Estado e das autarquias." },
+  { id: "DGAL", nome: "Direção-Geral das Autarquias Locais", url: "https://portalautarquico.dgal.gov.pt", grupo: "estado", texto: "As contas, a dívida e o prazo de pagamentos de cada câmara, os presidentes de câmara e os brasões." },
+  { id: "Recuperar Portugal", nome: "Estrutura de Missão Recuperar Portugal", url: "https://recuperarportugal.gov.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Plano de Recuperação e Resiliência (PRR)." },
+  { id: "AD&C", nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Portugal 2030." },
+  { id: "AT", nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt", grupo: "estado", texto: "As taxas do IMI de cada município e as regras do IMT e do imposto do selo usadas nos simuladores." },
+  { id: "Assembleias municipais", nome: "Assembleias municipais", grupo: "estado", texto: "O feriado de cada concelho." },
+
+  // Tempo, ambiente e céu
+  { id: "IPMA", nome: "Instituto Português do Mar e da Atmosfera (IPMA)", url: "https://www.ipma.pt", grupo: "ambiente", texto: "As estações meteorológicas hora a hora, a previsão, os avisos, o perigo de incêndio rural, a precipitação por concelho, o índice ultravioleta, o estado do mar e os sismos." },
+  { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), as estações de qualidade do ar e, com o INE, a qualidade das águas balneares." },
+  { id: "AEA", nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu", grupo: "ambiente", texto: "As medições horárias das estações de qualidade do ar, ainda por validar." },
+  { id: "USNO", nome: "Observatório Naval dos Estados Unidos (USNO)", url: "https://aa.usno.navy.mil", grupo: "ambiente", texto: "O Sol e a Lua em Lisboa: horas a que nascem e se põem, fases e parte iluminada da Lua." },
+
+  // Serviços e dia a dia
+  { id: "DGEG", nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt", grupo: "servicos", texto: "O preço dos combustíveis em cada posto do continente." },
+  { id: "Turismo de Portugal", nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt", grupo: "servicos", texto: "O Registo Nacional de Alojamento Local e as praias com Bandeira Azul." },
+  { id: "ARTE", nome: "Agência para a Reforma Tecnológica do Estado", url: "https://dados.gov.pt/pt/datasets/pontos-de-atendimento-de-servicos-publicos/", grupo: "servicos", texto: "As Lojas e os Espaços Cidadão, com morada e horário." },
+  { id: "TML", nome: "Transportes Metropolitanos de Lisboa (Carris Metropolitana)", url: "https://www.carrismetropolitana.pt", grupo: "servicos", texto: "Linhas, paragens e horários dos autocarros da Área Metropolitana de Lisboa." },
+  { id: "Metro de Lisboa", nome: "Metropolitano de Lisboa", url: "https://www.metrolisboa.pt", grupo: "servicos", texto: "Linhas, estações e horários do metro de Lisboa." },
+  { id: "Metro do Porto", nome: "Metro do Porto", url: "https://www.metrodoporto.pt", grupo: "servicos", texto: "Linhas, estações e horários do metro do Porto." },
+  { id: "STCP", nome: "Sociedade de Transportes Colectivos do Porto", url: "https://www.stcp.pt", grupo: "servicos", texto: "Linhas, paragens e horários dos autocarros do Porto." },
+
+  // Mapas e países
+  { id: "DGT", nome: "Direção-Geral do Território", url: "https://www.dgterritorio.gov.pt", grupo: "territorio", texto: "Os limites dos concelhos, distritos e regiões nos mapas (Carta Administrativa Oficial de Portugal)." },
+  { id: "UE", nome: "União Europeia (european-union.europa.eu)", url: "https://european-union.europa.eu", grupo: "territorio", texto: "A ficha de cada país da União Europeia." },
+];
+
+/** As fontes dos indicadores (as que têm um número de indicadores na página Sobre). */
+export const FONTES_DOS_INDICADORES = FONTES_OFICIAIS.filter((f) => f.grupo === "estatistica");

@@ -19,6 +19,7 @@ import type {
 } from "./tipos";
 import { prepararTextos, semQuebraNoHifen } from "./texto";
 import { variacaoSerie, type Variacao } from "./variacao";
+import { FONTES_DOS_INDICADORES } from "./fontesOficiais";
 
 export type Estado = "ok" | "atrasado" | "fonte_indisponivel" | "validacao_falhou" | "sem_dados";
 
@@ -741,17 +742,8 @@ export function ultimaRecolha(): string | null {
 
 // --- Números do próprio site (página Sobre) ---------------------------------------------------------
 
-/** As fontes como aparecem no site; "INE / APA" e semelhantes contam como INE, que os difunde. */
-export const FONTES_DO_SITE: { id: string; nome: string; resumo: string }[] = [
-  { id: "Eurostat", nome: "Eurostat", resumo: "Séries harmonizadas para os 27 países da União Europeia." },
-  { id: "INE", nome: "INE", resumo: "Contas nacionais, preços, emprego, população, habitação e empresas." },
-  { id: "Banco de Portugal", nome: "Banco de Portugal", resumo: "Dívida pública, crédito, depósitos, juros, endividamento e contas externas." },
-  { id: "SNS", nome: "Portal da Transparência do SNS", resumo: "Atividade, acesso e recursos do Serviço Nacional de Saúde." },
-  { id: "BCE", nome: "Banco Central Europeu", resumo: "Euribor, taxas do BCE, câmbios do euro e juro das obrigações." },
-  { id: "Comissão Europeia", nome: "Comissão Europeia", resumo: "Preços semanais dos combustíveis, do GPL auto e do gasóleo de aquecimento." },
-  { id: "OCDE", nome: "OCDE", resumo: "Preço das casas face ao rendimento, salário médio, carga fiscal sobre o salário e horas trabalhadas." },
-  { id: "Banco Mundial", nome: "Banco Mundial", resumo: "Indicadores de governação: corrupção, eficácia do governo, estado de direito e outros." },
-];
+/** As fontes dos indicadores (lib/fontesOficiais.ts); "INE / APA" e semelhantes contam como INE, que os difunde. */
+export const FONTES_DO_SITE: { id: string; nome: string; resumo: string }[] = FONTES_DOS_INDICADORES.map((f) => ({ id: f.id, nome: f.nome, resumo: f.texto }));
 
 export interface NumerosSite {
   indicadores: number;
@@ -764,6 +756,8 @@ export interface NumerosSite {
   desdeIndicador: { slug: string; nome: string } | null;
   porFonte: { id: string; nome: string; resumo: string; n: number }[];
   porTema: Record<string, number>;
+  /** Indicadores que só aparecem em páginas de comparação (ex.: os do Banco Mundial em Portugal no mundo). */
+  comparacao?: { fonte: string; n: number; href: string; pagina: string }[];
 }
 
 export function numerosDoSite(): NumerosSite {

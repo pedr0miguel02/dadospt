@@ -17,6 +17,7 @@ import { periodoLongo } from "../periodos";
 import { NOME_TEMA, TEMAS } from "../temas";
 import type { Frequencia } from "../tipos";
 import { itemDeResumo, itensDe, lista, maiuscula, n0 } from "./comum";
+import { FONTES_OFICIAIS } from "../fontesOficiais";
 
 /** A frequência de uma série das histórias pelo passo entre pontos (x é o ano com fração). */
 function frequenciaDe(xs: number[]): Frequencia {
@@ -241,7 +242,7 @@ export function cartaoSobre(): CartaoPartilha {
       itens: [
         { rotulo: "Indicadores", valor: n0(n.indicadores), detalhe: "Todos de fontes oficiais" },
         { rotulo: "Valores oficiais", valor: n0(n.valores), detalhe: "Guardados nas séries do site" },
-        { rotulo: "Fontes", valor: n0(n.porFonte.filter((f) => f.n > 0).length), detalhe: "INE, Eurostat, Banco de Portugal e outras" },
+        { rotulo: "Fontes", valor: n0(FONTES_OFICIAIS.length), detalhe: "INE, Eurostat, Banco de Portugal e outras entidades oficiais" },
         { rotulo: "Temas", valor: n0(TEMAS.length), detalhe: `Da ${TEMAS[0].nome.toLowerCase()} à ${TEMAS[TEMAS.length - 1].nome.toLowerCase()}` },
         ...(n.desde ? [{ rotulo: "Desde", valor: n.desde, detalhe: n.desdeIndicador ? `O valor mais antigo: ${n.desdeIndicador.nome.toLowerCase()}` : undefined }] : []),
       ],

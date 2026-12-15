@@ -16,6 +16,7 @@ import { autarquicas, nacionais, regionais } from "@/lib/eleicoes";
 import { MenuPainel, MenuTemas, type ItemMenu, type ItemMenuTema } from "./MenuTemas";
 import { Procurar } from "./Procurar";
 import { TrocaTema } from "./TrocaTema";
+import { FONTES_DOS_INDICADORES, FONTES_OFICIAIS } from "@/lib/fontesOficiais";
 
 /** Época do Natal, em Lisboa: de 1 de dezembro ao Dia de Reis (6 de janeiro). Conta a data da compilação,
  *  que corre todos os dias com a recolha dos dados. */
@@ -193,27 +194,8 @@ export function Cabecalho({ temas }: { temas: ItemMenuTema[] }) {
 /** O ano mais recente com página "… em números". */
 const ANO_RODAPE = anosComPagina().at(-1);
 
-const FONTES = [
-  { nome: "Instituto Nacional de Estatística", url: "https://www.ine.pt" },
-  { nome: "Banco de Portugal", url: "https://bpstat.bportugal.pt" },
-  { nome: "Eurostat", url: "https://ec.europa.eu/eurostat" },
-  { nome: "Banco Central Europeu", url: "https://data.ecb.europa.eu" },
-  { nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" },
-  { nome: "Portal da Transparência do SNS", url: "https://transparencia.sns.gov.pt" },
-  { nome: "Instituto Português do Mar e da Atmosfera", url: "https://www.ipma.pt" },
-  { nome: "Agência Portuguesa do Ambiente", url: "https://snirh.apambiente.pt" },
-  { nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu" },
-  { nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt" },
-  { nome: "Recuperar Portugal", url: "https://recuperarportugal.gov.pt" },
-  { nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt" },
-  { nome: "Direção-Geral das Autarquias Locais", url: "https://portalautarquico.dgal.gov.pt" },
-  { nome: "Ministério da Administração Interna", url: "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx" },
-  { nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt" },
-  { nome: "OCDE", url: "https://data-explorer.oecd.org" },
-  { nome: "Banco Mundial", url: "https://data.worldbank.org" },
-  { nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt" },
-  { nome: "Diário da República", url: "https://diariodarepublica.pt" },
-];
+/** No rodapé, as fontes dos indicadores; as outras estão na página Fontes e metodologia. */
+const FONTES = FONTES_DOS_INDICADORES.map((f) => ({ nome: f.nome.replace(/ \((INE|IEFP)\)$/, ""), url: f.url ?? "" }));
 
 export function Rodape({ atualizado, total }: { atualizado: string | null; total: number }) {
   return (
@@ -261,6 +243,7 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
           <p className="rodape-titulo">Fontes oficiais</p>
           <ul>
             {FONTES.map((f) => <li key={f.url}><a href={f.url} rel="noopener">{f.nome}</a></li>)}
+            <li><Link href="/fontes#fontes">Todas as {FONTES_OFICIAIS.length} fontes</Link></li>
           </ul>
         </div>
       </div>

@@ -13,6 +13,20 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Fontes certas e arrumadas (15 dez., noite)
+
+- Nova lista única `web/lib/fontesOficiais.ts` com as 35 entidades oficiais do site (9 dos indicadores e 26 das
+  outras páginas), por área. A página Sobre (o número «fontes oficiais» e a secção «De onde vêm os números»), a página
+  Fontes e metodologia (secção 2) e o rodapé leem daqui; antes, cada uma tinha a sua lista e diziam coisas
+  diferentes (o Sobre contava só as 8 fontes com indicadores).
+- Faltava o IEFP (o indicador «Desemprego registado»): as fontes somavam 1 002 indicadores e não 1 003.
+- O Banco Mundial aparecia com 2 indicadores (os de governação com página própria). Passa a contar também os 32
+  indicadores do desenvolvimento mundial de Portugal no mundo (34) e o Eurostat os 11 regionais de As regiões na
+  Europa; cada linha diz quantos têm página própria e quantos estão nessas páginas.
+- O rodapé mostra as 9 fontes dos indicadores e «Todas as 35 fontes» (Fontes e metodologia). A Wikidata e a Natural
+  Earth (não oficiais) ficam ditas à parte. Corrigido em Fontes e metodologia: a cópia de cada série atualiza-se
+  quatro vezes por dia, todos os dias (dizia «todos os dias úteis»).
+
 ## Partilhar qualquer parte das páginas (15 dez., noite)
 
 - Todos os títulos de secção (`h2.titulo-seccao`, 148 em 42 ficheiros) passaram a `web/components/TituloSeccao.tsx`, e

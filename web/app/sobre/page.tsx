@@ -8,6 +8,7 @@ import { Pagina } from "@/components/Pagina";
 import { Revelar } from "@/components/Revelar";
 import { Rolo } from "@/components/Rolo";
 import { numerosCompletos } from "@/lib/contagem";
+import { FONTES_OFICIAIS, NOME_GRUPO, type GrupoFonte } from "@/lib/fontesOficiais";
 import { ultimaRecolha } from "@/lib/dados";
 import { numero } from "@/lib/formato";
 import { dataHora } from "@/lib/periodos";
@@ -107,6 +108,8 @@ const USOS: { titulo: string; texto: string; href: string; ligacao: string }[] =
   { titulo: "Fazer contas com as regras oficiais", texto: "O salário líquido, o IRS, o IMI, o custo de um crédito ou a sua inflação pessoal.", href: "/simuladores", ligacao: "Simuladores" },
 ];
 
+const GRUPOS_OUTRAS: GrupoFonte[] = ["estado", "ambiente", "servicos", "territorio"];
+
 /** Primeira letra em minúscula, exceto em siglas ("PIB"). */
 function minuscula(s: string): string {
   return /^\p{Lu}\p{Ll}/u.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
@@ -127,10 +130,13 @@ export default function Sobre() {
   const n = numerosCompletos();
   const recolha = ultimaRecolha();
   const maxFonte = Math.max(...n.porFonte.map((x) => x.n));
+  const comparacao = n.comparacao ?? [];
+  // As outras fontes: as que não publicam indicadores com página própria
+  const outras = FONTES_OFICIAIS.filter((f) => f.grupo !== "estatistica");
   const NUMEROS = [
     { valor: numero(n.indicadores, 0), rotulo: "indicadores oficiais" },
     { valor: String(TEMAS.length), rotulo: "temas, da economia à justiça" },
-    { valor: String(n.porFonte.length), rotulo: "fontes oficiais" },
+    { valor: String(FONTES_OFICIAIS.length), rotulo: "fontes oficiais" },
     { valor: numero(n.valores, 0), rotulo: "valores oficiais guardados, contando os dos outros países da UE" },
     ...(n.desde && n.desdeIndicador ? [{ valor: n.desde, rotulo: `ano do valor mais antigo (${minuscula(n.desdeIndicador.nome)})` }] : []),
   ];
@@ -199,20 +205,51 @@ export default function Sobre() {
         <section id="fontes" className="sobre-seccao" aria-labelledby="fontes-titulo">
           <div className="sobre-seccao-cabeca">
             <h2 id="fontes-titulo">De onde vêm os números</h2>
-            <p>{t("Número de indicadores do site que cada fonte publica. Os dados que o INE difunde em nome de outras entidades, como a Direção-Geral da Política de Justiça, contam como INE.")}</p>
+            <p>
+              {t(`Os dados vêm de ${FONTES_OFICIAIS.length} entidades oficiais. Primeiro, as fontes dos indicadores e quantos tem cada uma: os ${numero(n.indicadores, 0)} com página própria`)}
+              {comparacao.length > 0 && <>{t(" e, nas páginas de comparação, ")}{comparacao.map((c, i) => (
+                <span key={c.href}>{i > 0 ? (i === comparacao.length - 1 ? " e " : ", ") : ""}{t(`os ${c.n} ${c.fonte === "Banco Mundial" ? "do Banco Mundial" : `regionais do ${c.fonte}`} em `)}<Link href={c.href}>{c.pagina}</Link></span>
+              ))}</>}
+              {t(". Os dados que o INE difunde em nome de outras entidades, como a Direção-Geral da Política de Justiça, contam como INE.")}
+            </p>
           </div>
           <Revelar como="ul" className="sobre-fontes" limiar={0.25}>
-            {n.porFonte.map((f, i) => (
-              <li key={f.id} style={{ "--i": i, "--parte": f.n / maxFonte } as React.CSSProperties}>
-                <div className="sobre-fonte-nome">
-                  <strong>{f.nome}</strong>
-                  <span>{t(f.resumo)}</span>
-                </div>
-                <div className="sobre-fonte-barra" aria-hidden="true"><span /></div>
-                <span className="sobre-fonte-n">{f.n}<span className="sr-only"> indicadores</span></span>
-              </li>
-            ))}
+            {n.porFonte.map((f, i) => {
+              const extra = comparacao.filter((c) => c.fonte === f.id);
+              return (
+                <li key={f.id} style={{ "--i": i, "--parte": f.n / maxFonte } as React.CSSProperties}>
+                  <div className="sobre-fonte-nome">
+                    <strong>{f.nome}</strong>
+                    <span>{t(f.resumo)}</span>
+                    {extra.map((c) => (
+                      <span key={c.href} className="sobre-fonte-extra">{t(`${f.n - c.n} com página própria e ${c.n} em `)}<Link href={c.href}>{c.pagina}</Link></span>
+                    ))}
+                  </div>
+                  <div className="sobre-fonte-barra" aria-hidden="true"><span /></div>
+                  <span className="sobre-fonte-n">{f.n}<span className="sr-only">{f.n === 1 ? " indicador" : " indicadores"}</span></span>
+                </li>
+              );
+            })}
           </Revelar>
+          <h3 className="sobre-outras-titulo">{t(`E as fontes das outras páginas (${outras.length})`)}</h3>
+          <div className="sobre-outras">
+            {GRUPOS_OUTRAS.map((g) => (
+              <div key={g}>
+                <h4>{NOME_GRUPO[g]}</h4>
+                <ul>
+                  {outras.filter((f) => f.grupo === g).map((f) => (
+                    <li key={f.id}>
+                      <strong>{f.url ? <a href={f.url} rel="noopener">{f.nome}</a> : f.nome}</strong>
+                      <span>{t(f.texto)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="sobre-mais">
+            {t("Fora das fontes oficiais, só os mapas: os lugares conhecidos do mapa dos transportes vêm da Wikidata e os contornos dos países nos mapas da Europa e do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros), da Natural Earth.")}
+          </p>
         </section>
 
         <section id="temas" className="sobre-seccao" aria-labelledby="temas-titulo">

@@ -64,6 +64,17 @@ function valoresDasCopias(): number {
   return n;
 }
 
+/** Indicadores que só aparecem em páginas de comparação: os do Banco Mundial (Portugal no mundo) e os regionais do Eurostat (As regiões na Europa). */
+function indicadoresDeComparacao(): { fonte: string; n: number; href: string; pagina: string }[] {
+  const ler = (f: string): number => {
+    try { return ((JSON.parse(readFileSync(path.resolve(raiz(), "data", "paises", f), "utf-8")) as { indicadores?: unknown[] }).indicadores ?? []).length; } catch { return 0; }
+  };
+  return [
+    { fonte: "Banco Mundial", n: ler("mundo.json"), href: "/mundo", pagina: "Portugal no mundo" },
+    { fonte: "Eurostat", n: ler("regioes.json"), href: "/europa/regioes", pagina: "As regiões na Europa" },
+  ].filter((x) => x.n > 0);
+}
+
 /** Os números do site (página Sobre), com todos os indicadores, por fonte e por tema. */
 export function numerosCompletos(): NumerosSite {
   const n = numerosDoSite();
@@ -74,6 +85,8 @@ export function numerosCompletos(): NumerosSite {
   somar("Banco de Portugal", itensBPortugal().length);
   const cat = catalogoFontes();
   for (const i of itensFontes()) somar(String((cat.indicadores[i.c] as { entidade?: string } | undefined)?.entidade ?? ""), 1);
+  const comparacao = indicadoresDeComparacao();
+  for (const c of comparacao) somar(c.fonte, c.n);
   const porTema = totalPorTema();
   return {
     ...n,
@@ -81,6 +94,7 @@ export function numerosCompletos(): NumerosSite {
     valores: n.valores + valoresDasCopias(),
     porFonte: FONTES_DO_SITE.map((f) => ({ ...f, n: porFonte.get(f.id) ?? 0 })).filter((f) => f.n > 0).sort((a, b) => b.n - a.n),
     porTema,
+    comparacao,
   };
 }
 
