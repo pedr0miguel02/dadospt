@@ -200,7 +200,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.comando == "catalogo-ine":
         from .catalogo_ine import atualizar
-        mudou, n = atualizar(RAIZ, args.xml.read_text(encoding="utf-8") if args.xml else None)
+        from .rede import FonteIndisponivel
+        try:
+            mudou, n = atualizar(RAIZ, args.xml.read_text(encoding="utf-8") if args.xml else None)
+        except FonteIndisponivel as e:
+            # O INE às vezes fecha a ligação sem responder: fica o catálogo que já está guardado e a
+            # execução seguinte (no mesmo dia) tenta outra vez. Não é uma falha do site, por isso não
+            # marca a execução como falhada (nem manda email); fica um aviso no registo da execução.
+            print(f"::warning::Catálogo do INE: o INE não respondeu ({e}). Fica o catálogo guardado; a próxima execução tenta de novo.")
+            return 0
         print(f"Catálogo do INE: {n} indicadores ({'gravado' if mudou else 'sem alterações'}).")
         return 0
 

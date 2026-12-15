@@ -71,3 +71,17 @@ def test_so_grava_quando_muda(tmp_path):
     assert gravar(tmp_path, {**c, "extraido_em": "2026-12-08T02:00:00"}) is False
     c["indicadores"][0][6] = "2026-12-07"
     assert gravar(tmp_path, c) is True
+
+
+def test_ine_sem_resposta_nao_falha_a_execucao(monkeypatch, capsys):
+    """Quando o INE não responde, fica o catálogo guardado e a execução termina sem erro, com um aviso."""
+    from pipeline import __main__ as principal
+    from pipeline.rede import FonteIndisponivel
+
+    def sem_resposta(raiz, xml=None):
+        raise FonteIndisponivel("https://www.ine.pt/ine/xml_indic.jsp: Server disconnected")
+
+    monkeypatch.setattr(catalogo_ine, "atualizar", sem_resposta)
+    monkeypatch.setattr("sys.argv", ["pipeline", "catalogo-ine"])
+    assert principal.main() == 0
+    assert "::warning::Catálogo do INE" in capsys.readouterr().out

@@ -22,6 +22,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   simuladores que ficam no endereço da página; novo ponto 8 (nomes e fotografias de titulares de cargos públicos, das fontes
   oficiais; pessoas singulares dos contratos sem nome); novo ponto 9 (inteligência artificial usada na programação, na
   tradução dos nomes do Eurostat e nos textos explicativos; os números vêm das fontes). Listas com marcas nas páginas de texto.
+- Execuções falhadas no GitHub: as dos "Testes" de 13 dez. (faltava o pyarrow) já estavam resolvidas (todas as seguintes
+  passaram). O "Catálogo do INE" falhou a 14 dez. porque o INE fechou a ligação sem responder; agora, nesse caso, fica o
+  catálogo guardado, a execução termina sem erro com um aviso e a seguinte tenta de novo (teste em
+  `pipeline/tests/test_catalogo_ine.py`).
 
 ## Imagens dos simuladores com gráficos (15 dez., madrugada)
 
