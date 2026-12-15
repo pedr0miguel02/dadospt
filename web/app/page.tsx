@@ -108,7 +108,7 @@ export default function Inicio() {
                 <li key={p.slug}>
                   <time dateTime={p.data}>{dataCurta(p.data).replace(/ \d{4}$/, "")}</time>
                   <Link href={`/indicadores/${p.slug}`}>{p.nome}</Link>
-                  <span>Último valor: {periodoCurto(p.periodo, p.freq)}. {p.fonte}</span>
+                  <span>{p.revisto ? `Valores revistos (último: ${periodoCurto(p.periodo, p.freq)})` : `Último valor: ${periodoCurto(p.periodo, p.freq)}`}. {p.fonte}</span>
                 </li>
               ))}
             </ol>
@@ -204,11 +204,11 @@ export default function Inicio() {
               <li key={p.slug}>
                 <time dateTime={p.data}>{dataCurta(p.data).replace(/ \d{4}$/, "")}</time>
                 <Link href={`/indicadores/${p.slug}`}>{p.nome}</Link>
-                <span>Último valor: {periodoCurto(p.periodo, p.freq)}. {p.fonte}</span>
+                <span>{p.revisto ? `Valores revistos (último: ${periodoCurto(p.periodo, p.freq)})` : `Último valor: ${periodoCurto(p.periodo, p.freq)}`}. {p.fonte}</span>
               </li>
             ))}
           </ol>
-          <p className="recentes-nota">Data da última atualização dos dados, tal como indicada pela fonte. <a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem conta nem email.</p>
+          <p className="recentes-nota">Data em que os valores de Portugal mudaram no site: um valor novo ou valores revistos pela fonte. <a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem conta nem email.</p>
         </section>
 
         <nav className="inicio-outras" aria-labelledby="outras-formas">

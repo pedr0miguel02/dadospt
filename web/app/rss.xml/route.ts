@@ -16,7 +16,8 @@ const dataRss = (dia: string) => new Date(`${dia}T12:00:00Z`).toUTCString();
 const maiuscula = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 
 export function GET(): Response {
-  const lista = publicacoesRecentes(60);
+  // Só os valores novos; as revisões de valores já publicados não são notícia para quem segue o RSS
+  const lista = publicacoesRecentes(80).filter((p) => !p.revisto).slice(0, 60);
   const itens = lista.map((p) => {
     const ficheiro = paginaPorSlug(p.slug)?.ficheiro;
     const obs = ficheiro?.observacoes?.filter((o) => o.valor !== null).at(-1);
@@ -26,7 +27,7 @@ export function GET(): Response {
     const ligacao = `${URL_SITE}/indicadores/${p.slug}`;
     const texto = [
       valor ? `${periodo}: ${valor}.` : `Novo valor de ${periodoLongo(p.periodo, p.freq)}.`,
-      `Fonte: ${p.fonte}, publicado a ${dataCurta(p.data)}.`,
+      `Fonte: ${p.fonte}. No Lusómetro desde ${dataCurta(p.data)}.`,
     ].join(" ");
     return `    <item>
       <title>${xml(p.nome)}</title>

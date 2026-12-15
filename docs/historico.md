@@ -13,6 +13,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Atualizações recentes com a mesma regra da página Hoje (15 dez.)
+
+- "Atualizações recentes" (página inicial e RSS) usava a data de atualização que a fonte indica; "O que as fontes
+  publicaram hoje" (página Hoje) usa o dia em que os valores de Portugal mudaram. Por isso não batiam: a 15 dez. o
+  Eurostat atualizou a produção automóvel e mineira (valores de outros países, nada novo para Portugal) e a OCDE reviu o
+  preço das casas face ao rendimento (sem data de publicação).
+- Agora as duas usam o dia em que os valores de Portugal mudaram no site (`recolhido_em`), com "Valores revistos" quando
+  não há período novo (`publicacoesRecentes` em `web/lib/dados.ts`). O RSS só leva os valores novos.
+
 ## Política de privacidade revista (15 dez.)
 
 - Verificado: o site não aceita envio de ficheiros, não tem base de dados nem armazenamento de dados de quem visita (nenhum

@@ -689,19 +689,33 @@ export interface Publicacao {
   fonte: string;
   periodo: string;
   freq: Frequencia;
+  /** Sem período novo: a fonte reviu valores já publicados. */
+  revisto: boolean;
 }
 
-/** As publicações mais recentes das fontes (pela data de publicação que a própria fonte indica). */
+/** O dia (AAAA-MM-DD) de um instante, na hora de Lisboa. */
+const diaLisboa = (s: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date(s));
+
+/**
+ * As atualizações mais recentes: o dia em que os valores de Portugal mudaram no site (um período
+ * novo, ou valores que a fonte reviu), com a mesma regra da página Hoje («O que as fontes publicaram
+ * hoje», em lib/hoje.ts). Não serve a data de atualização que a fonte indica: o Eurostat, por
+ * exemplo, atualiza um conjunto de dados quando chegam valores de outros países, sem nada de novo
+ * para Portugal.
+ */
 export function publicacoesRecentes(n = 10): Publicacao[] {
   const lista: Publicacao[] = [];
   for (const p of paginas()) {
     // Os indicadores diários (câmbio do euro, taxa de juro do BCE) mudam todos os dias úteis e
     // ficariam sempre no topo da lista, a tapar as publicações que são mesmo novidade.
     if (p.ficheiro.frequencia === "diaria") continue;
-    const d = p.ficheiro.datas.publicado_pela_fonte;
+    const mudou = p.ficheiro.datas.recolhido_em;
     const ult = p.ficheiro.datas.ultimo_periodo;
-    if (!d || !ult) continue;
-    lista.push({ data: d.slice(0, 10), slug: p.slug, nome: p.ficheiro.nome, tema: p.ficheiro.tema, fonte: p.ficheiro.fonte.entidade, periodo: ult, freq: p.ficheiro.frequencia });
+    if (!mudou || !ult) continue;
+    const data = diaLisboa(mudou);
+    const ultima = p.ficheiro.observacoes.filter((o) => o.valor !== null).at(-1) as { visto_pela_1a_vez?: string | null } | undefined;
+    const novo = !!ultima?.visto_pela_1a_vez && diaLisboa(ultima.visto_pela_1a_vez) === data;
+    lista.push({ data, slug: p.slug, nome: p.ficheiro.nome, tema: p.ficheiro.tema, fonte: p.ficheiro.fonte.entidade, periodo: ult, freq: p.ficheiro.frequencia, revisto: !novo });
   }
   return lista.sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : a.nome.localeCompare(b.nome))).slice(0, n);
 }
