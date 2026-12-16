@@ -71,15 +71,15 @@
         "nace_r2": "C29"
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=EN&geo=RO&unit=PCH_SM&s_adj=CA&indic_bt=PRD&nace_r2=C29&sinceTimePeriod=2026-09"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=EN&geo=RO&unit=PCH_SM&s_adj=CA&indic_bt=PRD&nace_r2=C29&sinceTimePeriod=2026-10"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-12-15T11:00:00+0100",
-    "recolhido_em": "2026-11-23T21:55:46Z",
-    "ultima_verificacao": "2026-12-15T11:17:34Z",
-    "ultima_tentativa": "2026-12-15T11:17:34Z",
-    "proxima_publicacao_esperada": "2026-12-15"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-15T23:00:00+0100",
+    "recolhido_em": "2026-12-16T05:17:00Z",
+    "ultima_verificacao": "2026-12-16T05:17:00Z",
+    "ultima_tentativa": "2026-12-16T05:17:00Z",
+    "proxima_publicacao_esperada": "2027-01-14"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -1934,11 +1934,24 @@
     },
     {
       "periodo": "2026-09",
-      "valor": -14.2,
-      "provisorio": true,
+      "valor": -13.4,
+      "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:55:46Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": -12.5,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-16T05:17:00Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-09",
+      "valor_anterior": -14.2,
+      "valor_novo": -13.4,
+      "detetada_em": "2026-12-16T05:17:00Z"
+    }
+  ],
   "assinatura_fonte": "e3f1eae72fb5f698"
 }
