@@ -75,10 +75,10 @@
   },
   "datas": {
     "ultimo_periodo": "2025",
-    "publicado_pela_fonte": "2026-11-13T11:00:00+0100",
-    "recolhido_em": "2026-11-30T18:57:47Z",
-    "ultima_verificacao": "2026-12-15T06:17:37Z",
-    "ultima_tentativa": "2026-12-15T06:17:37Z",
+    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
+    "recolhido_em": "2026-12-16T11:17:37Z",
+    "ultima_verificacao": "2026-12-16T11:17:37Z",
+    "ultima_tentativa": "2026-12-16T11:17:37Z",
     "proxima_publicacao_esperada": "2027-04-30"
   },
   "estado": "ok",
@@ -134,29 +134,54 @@
     },
     {
       "periodo": "2022",
-      "valor": 63620.3,
+      "valor": 63099.9,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
     },
     {
       "periodo": "2023",
-      "valor": 84764.8,
+      "valor": 89838.7,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
     },
     {
       "periodo": "2024",
-      "valor": 95987.0,
+      "valor": 95844.4,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
     },
     {
       "periodo": "2025",
-      "valor": 102951.0,
+      "valor": 95974.5,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2022",
+      "valor_anterior": 63620.3,
+      "valor_novo": 63099.9,
+      "detetada_em": "2026-12-16T11:17:37Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 84764.8,
+      "valor_novo": 89838.7,
+      "detetada_em": "2026-12-16T11:17:37Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 95987.0,
+      "valor_novo": 95844.4,
+      "detetada_em": "2026-12-16T11:17:37Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 102951.0,
+      "valor_novo": 95974.5,
+      "detetada_em": "2026-12-16T11:17:37Z"
+    }
+  ],
   "assinatura_fonte": "6eeafb1091eff441"
 }

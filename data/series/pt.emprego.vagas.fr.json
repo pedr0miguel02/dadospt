@@ -74,10 +74,10 @@
   },
   "datas": {
     "ultimo_periodo": "2026-Q3",
-    "publicado_pela_fonte": "2026-11-19T11:00:00+0100",
-    "recolhido_em": "2026-11-23T21:44:10Z",
-    "ultima_verificacao": "2026-12-09T07:17:27Z",
-    "ultima_tentativa": "2026-12-09T07:17:27Z",
+    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
+    "recolhido_em": "2026-12-16T11:17:37Z",
+    "ultima_verificacao": "2026-12-16T11:17:37Z",
+    "ultima_tentativa": "2026-12-16T11:17:37Z",
     "proxima_publicacao_esperada": "2027-03-21"
   },
   "estado": "ok",
@@ -283,7 +283,7 @@
     },
     {
       "periodo": "2019-Q3",
-      "valor": 2.0,
+      "valor": 1.9,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -445,11 +445,24 @@
     },
     {
       "periodo": "2026-Q3",
-      "valor": 2.3,
-      "provisorio": true,
+      "valor": 2.2,
+      "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2019-Q3",
+      "valor_anterior": 2.0,
+      "valor_novo": 1.9,
+      "detetada_em": "2026-12-16T11:17:37Z"
+    },
+    {
+      "periodo": "2026-Q3",
+      "valor_anterior": 2.3,
+      "valor_novo": 2.2,
+      "detetada_em": "2026-12-16T11:17:37Z"
+    }
+  ],
   "assinatura_fonte": "004c8c38eaab5b49"
 }
