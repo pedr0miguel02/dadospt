@@ -94,7 +94,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
   const montanteTexto = montante === null ? "" : moeda === "escudos" ? `${escudo(montante)} (${euros(emEuros!)})` : montanteEuros(montante);
   const exemplos = [primeiro, 2010, 2020].filter((x, i, xs) => x >= primeiro && x < ultimo && xs.indexOf(x) === i);
 
-  // A imagem para partilhar: o valor em grande e o que custam as mesmas compras nos dois anos
+  // A imagem para partilhar: o valor em grande, a perda de poder de compra, a inflação e o que custam as mesmas compras nos dois anos
   useImagemSimulador(() => {
     if (resultado === null || emEuros === null || de === para) return null;
     const anosBarras = [{ ano: de, v: emEuros }, { ano: para, v: resultado }].sort((x, y) => x.ano - y.ano);
@@ -111,6 +111,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
               ? `Com a inflação oficial, medida pelo INE, ${montanteTexto} de ${de} valem, em ${para}, apenas **${euros(emEuros / F)}** de poder de compra.`
               : `Com a inflação oficial, medida pelo INE, com **${euros(resultado)}** em ${para} comprava-se o mesmo que com ${montanteTexto} em ${de}.`,
             lado: [
+              { rotulo: `Perda de poder de compra, ${a} a ${b}`, valor: `${numeroComSinal(-perda, 2)} %` },
               { rotulo: `Inflação acumulada, ${a} a ${b}`, valor: `${numeroComSinal(acumulada, 2)} %` },
               { rotulo: "Inflação média por ano", valor: `${numero(media, 2)} %` },
             ],

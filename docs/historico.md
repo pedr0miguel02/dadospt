@@ -13,6 +13,12 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Imagem do simulador da inflação com a perda de poder de compra (16 dez.)
+
+- A imagem de partilha do simulador do poder de compra mostrava só a inflação acumulada e a média por ano; passa a
+  mostrar também a perda de poder de compra (a mesma conta da página, `1 − 1/F`), em primeiro lugar
+  (`web/components/simuladores/Inflacao.tsx`).
+
 ## Data junto ao último valor: só o que é novo para Portugal (15 dez., noite)
 
 - A página da produção automóvel dizia «Fonte: Eurostat, publicado a 15 dez. 2026» ao lado do valor de outubro, que
