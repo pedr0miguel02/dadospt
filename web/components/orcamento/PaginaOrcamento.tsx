@@ -34,6 +34,12 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
   const partidos = daEsquerdaParaADireita(o.partidos.filter((p) => p.favor + p.abstencao + p.contra > 0 || p.apresentadas > 0));
   const comVotos = partidos.filter((p) => p.favor + p.abstencao + p.contra >= MIN_VOTACOES).map((p) => p.sigla);
   const comPropostas = partidos.filter((p) => p.apresentadas > 0).map((p) => p.sigla);
+  // Partidos que aparecem em menos de metade das votações registadas pela AR: a sua linha conta só essas
+  const votacoesDe = (p: (typeof partidos)[number]) => p.favor + p.abstencao + p.contra;
+  const totalVotacoes = Math.max(0, ...partidos.map(votacoesDe));
+  const notasPoucas = partidos
+    .filter((p) => comVotos.includes(p.sigla) && votacoesDe(p) < totalVotacoes / 2)
+    .map((p) => `${p.sigla}: votou em ${n(votacoesDe(p))} das ${n(totalVotacoes)} votações registadas pela Assembleia da República, por isso a sua linha conta menos votações.`);
   const ppl = propostaDoOrcamento(o.ano);
   const votos = (ppl?.votos ?? []).filter((v) => FASES[v.fase]);
   const maxTema = Math.max(...o.temas.map((t) => t.apresentadas), 1);
@@ -142,6 +148,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
               simbolos: Object.fromEntries([...comVotos, ...comPropostas].filter((s) => SIMBOLO_GP[s]).map((s) => [s, SIMBOLO_GP[s]])),
               notas: [
                 `«–»: menos de ${MIN_VOTACOES} votações das propostas desse partido.`,
+                ...notasPoucas,
                 "Percentagens calculadas pelo Lusómetro a partir das votações publicadas pela Assembleia da República.",
               ],
             }}
@@ -150,6 +157,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
             <Info sobre="esta conta">
               Para cada partido (nas linhas) e cada autor de propostas (nas colunas), a parte das votações das propostas desse autor em
               que o partido votou a favor. Com menos de {MIN_VOTACOES} votações, não se mostra a percentagem.
+              {notasPoucas.map((t) => ` ${t}`).join("")}
             </Info>
           </TituloSeccao>
           <p className="parlamento-nota mz-nota">Em cada linha, a percentagem de vezes que esse partido votou a favor das propostas do partido de cada coluna.</p>
