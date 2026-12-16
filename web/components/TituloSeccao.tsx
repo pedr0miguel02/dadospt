@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { Partilhar } from "./Partilhar";
 import { paraFicheiro, enderecoDe } from "@/lib/cartaoPartilha";
 import { fontePagina } from "@/lib/fontePagina";
+import type { DadosMatriz } from "@/lib/imagemMatriz";
 
 const FORA_DO_TEXTO = ".info, .partilhar, .partilhar-seccao, .sr-only, button, script, style";
 
@@ -67,7 +68,7 @@ function partes(h: HTMLHeadingElement): { contentor: HTMLElement; fora: Set<Elem
   return { contentor, fora };
 }
 
-function PartilharSeccao({ titulo }: { titulo: React.RefObject<HTMLHeadingElement | null> }) {
+function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadingElement | null>; matriz?: DadosMatriz }) {
 
   const nomeTitulo = () => textoLimpo(titulo.current);
   const nomePagina = () => textoLimpo(document.querySelector("main h1")) || "Lusómetro";
@@ -96,6 +97,14 @@ function PartilharSeccao({ titulo }: { titulo: React.RefObject<HTMLHeadingElemen
     const notaFonte = fonteDaSeccao(s);
     let fonte = notaFonte ? textoLimpo(notaFonte) : fontePagina() ?? "";
     if (fonte && !COMECA_FONTE.test(fonte)) fonte = `Fonte: ${fonte}`;
+    if (matriz) {
+      // Uma matriz (ex.: quem aprova as propostas de quem): desenhada de raiz, grande, com os símbolos dos partidos
+      const { desenharMatriz } = await import("@/lib/imagemMatriz");
+      return desenharMatriz(
+        { titulo: nomeTitulo(), subtitulo: nomePagina(), fonte: fonte || "Lusómetro, a partir das fontes indicadas na página.", endereco: enderecoDe(window.location.pathname) },
+        matriz,
+      );
+    }
     const { desenharSeccao } = await import("@/lib/imagemSeccao");
     return desenharSeccao({
       alvo: s,
@@ -124,13 +133,16 @@ function PartilharSeccao({ titulo }: { titulo: React.RefObject<HTMLHeadingElemen
   );
 }
 
-/** `base`: a classe do título (por omissão, a dos títulos de secção do site; "" para nenhuma). */
-export function TituloSeccao({ base = "titulo-seccao", className, children, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & { base?: string }) {
+/**
+ * `base`: a classe do título (por omissão, a dos títulos de secção do site; "" para nenhuma).
+ * `matriz`: os dados de uma matriz, para a imagem ser desenhada de raiz em vez de fotografada da página.
+ */
+export function TituloSeccao({ base = "titulo-seccao", className, children, matriz, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & { base?: string; matriz?: DadosMatriz }) {
   const ref = useRef<HTMLHeadingElement>(null);
   return (
     <h2 ref={ref} {...resto} className={[base, "titulo-partilhavel", className].filter(Boolean).join(" ")}>
       {children}
-      <PartilharSeccao titulo={ref} />
+      <PartilharSeccao titulo={ref} matriz={matriz} />
     </h2>
   );
 }

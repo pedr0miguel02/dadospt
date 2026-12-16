@@ -13,6 +13,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Imagem própria para a matriz «Quem aprova as propostas de quem» (16 dez., noite)
+
+- A imagem de partilha da matriz do Orçamento era a fotografia da secção: ficava pequena no meio de uma moldura
+  larga e sem os símbolos dos partidos (as imagens `loading="lazy"` ainda por carregar não entravam na captura).
+- Agora é desenhada de raiz (`web/lib/imagemMatriz.ts`): quase quadrada (2400 × 2450), células grandes com as
+  mesmas cores da página, símbolos dos partidos nas colunas, nas linhas e na diagonal, e no rodapé o que quer dizer
+  «–» e que as percentagens são calculadas pelo Lusómetro a partir das votações da AR. `TituloSeccao` aceita
+  `matriz` (dados serializáveis) para desenhar assim em vez de fotografar.
+- Captura de secções (`web/lib/capturaDom.ts`): as imagens ainda por carregar entram pelo `src`.
+
 ## Imagem do simulador da inflação com a perda de poder de compra (16 dez.)
 
 - A imagem de partilha do simulador do poder de compra mostrava só a inflação acumulada e a média por ano; passa a

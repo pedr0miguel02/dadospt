@@ -236,7 +236,7 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
         else novo.setAttribute("value", el.value);
       }
       if (el instanceof HTMLOptionElement && el.selected) novo.setAttribute("selected", "");
-      if (el instanceof HTMLImageElement && el.currentSrc) imagens.push({ el: novo, atributo: "src", url: el.currentSrc });
+      if (el instanceof HTMLImageElement && (el.currentSrc || el.src)) imagens.push({ el: novo, atributo: "src", url: el.currentSrc || el.src });
       if (nome === "image" && el.namespaceURI === NS_SVG) {
         const href = el.getAttribute("href") ?? el.getAttribute("xlink:href");
         if (href) imagens.push({ el: novo, atributo: "href", url: new URL(href, location.href).href });

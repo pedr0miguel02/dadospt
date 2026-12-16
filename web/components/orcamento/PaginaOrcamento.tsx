@@ -129,7 +129,23 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
 
       {comVotos.length > 1 && (
         <section className="parlamento-seccao" aria-labelledby="oe-quem">
-          <TituloSeccao id="oe-quem">
+          <TituloSeccao
+            id="oe-quem"
+            matriz={{
+              nota: "Em cada linha, a percentagem de vezes que esse partido votou a favor das propostas do partido de cada coluna.",
+              colunas: comPropostas,
+              linhas: comVotos,
+              valores: comVotos.map((a) => comPropostas.map((b) => {
+                const c = o.apoio[a]?.[b];
+                return a !== b && c && c.n >= MIN_VOTACOES ? (c.favor / c.n) * 100 : null;
+              })),
+              simbolos: Object.fromEntries([...comVotos, ...comPropostas].filter((s) => SIMBOLO_GP[s]).map((s) => [s, SIMBOLO_GP[s]])),
+              notas: [
+                `«–»: menos de ${MIN_VOTACOES} votações das propostas desse partido.`,
+                "Percentagens calculadas pelo Lusómetro a partir das votações publicadas pela Assembleia da República.",
+              ],
+            }}
+          >
             Quem aprova as propostas de quem
             <Info sobre="esta conta">
               Para cada partido (nas linhas) e cada autor de propostas (nas colunas), a parte das votações das propostas desse autor em
