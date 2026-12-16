@@ -1,7 +1,7 @@
 {
   "fonte": "Autoridade Tributária e Aduaneira, Portal das Finanças: Consultar Taxas IMI/CA por Município e Ano",
   "url": "https://www.portaldasfinancas.gov.pt/pt/main.jsp?body=/imi/consultarTaxasIMIForm.jsp",
-  "ultima_verificacao": "2026-12-16T14:20:11Z",
+  "ultima_verificacao": "2026-12-16T19:22:48Z",
   "detalhes_em": {
     "2024": "2026-12-08T17:47:31Z",
     "2025": "2026-12-15T19:22:12Z",
@@ -31553,6 +31553,15 @@
         "taxa": 0.4,
         "rusticos": 0.8
       },
+      "1016": {
+        "taxa": 0.3,
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
+      },
       "1102": {
         "taxa": 0.36,
         "rusticos": 0.8,
@@ -31717,7 +31726,20 @@
           "3": 140.0
         }
       },
+      "1312": {
+        "taxa": 0.324,
+        "rusticos": 0.8
+      },
       "1313": {
+        "taxa": 0.3,
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
+      },
+      "1314": {
         "taxa": 0.3,
         "rusticos": 0.8,
         "deducao": {
@@ -31732,6 +31754,13 @@
         "deducao": {
           "1": 30.0,
           "2": 70.0,
+          "3": 140.0
+        }
+      },
+      "1317": {
+        "taxa": 0.36,
+        "rusticos": 0.8,
+        "deducao": {
           "3": 140.0
         }
       },
@@ -31851,6 +31880,15 @@
       },
       "1606": {
         "taxa": 0.34,
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
+      },
+      "1607": {
+        "taxa": 0.32,
         "rusticos": 0.8,
         "deducao": {
           "1": 30.0,
@@ -32019,6 +32057,15 @@
           "3": 140.0
         }
       },
+      "4201": {
+        "taxa": 0.3,
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
+      },
       "4204": {
         "taxa": 0.3,
         "rusticos": 0.8,
@@ -32084,5 +32131,5 @@
       }
     }
   },
-  "atualizado_em": "2026-12-16T11:23:35Z"
+  "atualizado_em": "2026-12-16T19:22:48Z"
 }
