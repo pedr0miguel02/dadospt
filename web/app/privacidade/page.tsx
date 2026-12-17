@@ -127,7 +127,8 @@ export default function Privacidade() {
             &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo; e, se for pedido, a indicação de que as
             visitas não devem ser contadas nas estatísticas (ponto 4) são guardadas no armazenamento local do navegador
             (localStorage); o navegador guarda também, só até ser fechado (sessionStorage), a indicação de que a
-            animação de abertura já foi vista. Esta informação fica apenas no dispositivo do utilizador, não é transmitida ao
+            animação de abertura já foi vista e, depois de uma atualização do site, a de que a página já foi recarregada
+            para a mostrar. Esta informação fica apenas no dispositivo do utilizador, não é transmitida ao
             servidor, é estritamente necessária às funcionalidades pedidas e pode ser apagada a qualquer momento nas definições
             do navegador.
           </p>

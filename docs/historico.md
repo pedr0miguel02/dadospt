@@ -13,6 +13,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Páginas abertas antes de uma atualização recarregam sozinhas (17 dez.)
+
+- No telemóvel, a app do ecrã principal (e qualquer separador esquecido) retoma a página sem a recarregar: o Pedro
+  continuava a gerar a imagem antiga da matriz depois de a nova estar publicada.
+- `web/components/AtualizarVersao.tsx` (no layout): quando a página volta a ficar à vista depois de pelo menos um
+  minuto escondida, compara a sua versão com `/versao.json` (o commit compilado pela Vercel, `NEXT_PUBLIC_VERSAO`
+  em `next.config.ts`) e recarrega se o site mudou; só uma vez por versão (sessionStorage `versao-recarregada`),
+  para nunca entrar em ciclo. Testado: mesma versão não recarrega; versão nova recarrega uma vez; sem ciclo.
+  Política de privacidade atualizada (ponto 5).
+
 ## Imagem própria para a matriz «Quem aprova as propostas de quem» (16 dez., noite)
 
 - A imagem de partilha da matriz do Orçamento era a fotografia da secção: ficava pequena no meio de uma moldura

@@ -3,6 +3,7 @@ import "./globals.css";
 import "@/components/baseDados/baseDados.css";
 
 import { Estatisticas } from "@/components/Estatisticas";
+import { AtualizarVersao } from "@/components/AtualizarVersao";
 import type { Metadata, Viewport } from "next";
 
 import { DicaToque } from "@/components/DicaToque";
@@ -56,6 +57,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {/* Estatísticas anónimas de visitas (Vercel Web Analytics): sem cookies, servidas pelo próprio domínio,
             sem contar quem se opõe (sinal Global Privacy Control ou o botão da política de privacidade). */}
         <Estatisticas />
+        <AtualizarVersao />
         <DicaToque />
       </body>
     </html>

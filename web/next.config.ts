@@ -13,6 +13,9 @@ const config: NextConfig = {
   // package-lock.json acima (evita o aviso "multiple lockfiles").
   turbopack: { root: path.resolve(__dirname) },
   reactStrictMode: true,
+  // A versão publicada (o commit que a Vercel compila), para as páginas abertas há muito tempo saberem que o
+  // site mudou e recarregarem (components/AtualizarVersao.tsx e app/versao.json)
+  env: { NEXT_PUBLIC_VERSAO: process.env.VERCEL_GIT_COMMIT_SHA ?? "local" },
 };
 
 export default config;
