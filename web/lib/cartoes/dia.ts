@@ -9,7 +9,7 @@ import { classesOrdenadas, dadosAguas } from "../aguasBalneares";
 import { DIAS_SEMANA, MESES, diaDaSemana, feriadosNacionais, finsDeSemanaProlongados, hojeLisboa, proximasMudancas, somar } from "../calendario";
 import type { CartaoPartilha, ItemBarra, ItemLista, ItemNumero, PontoMapa } from "../cartaoPartilha";
 import { dadosCombustiveis } from "../combustiveis";
-import { lerSerie, paginas, resumo, type Resumo } from "../dados";
+import { lerSerie, paginas, resumo, soEntrouNoSite, type Resumo } from "../dados";
 import { dadosDR, grupoDe } from "../diarioRepublica";
 import { classesMapa, AZUIS_MAPA } from "../escalaMapa";
 import { numero, partesDoValor, valorComUnidade } from "../formato";
@@ -86,7 +86,7 @@ export function cartaoSemana(): CartaoPartilha {
   const novos: { r: ReturnType<typeof resumo>; estado: string }[] = [];
   for (const p of paginas()) {
     const f = p.ficheiro;
-    if (f.frequencia === "diaria") continue;
+    if (f.frequencia === "diaria" || soEntrouNoSite(f.datas)) continue;
     const ult = f.observacoes.filter((o) => o.valor !== null).at(-1) as { visto_pela_1a_vez?: string | null } | undefined;
     const visto = ult?.visto_pela_1a_vez?.slice(0, 10);
     if (visto && visto >= inicio && visto <= hoje) {
@@ -462,7 +462,7 @@ export function cartaoTema(tema: { id: string; nome: string }, itensTema: Resumo
 
 /** A lista de indicadores: os últimos que as fontes publicaram. */
 export function cartaoIndicadores(todos: Resumo[]): CartaoPartilha | null {
-  const recentes = todos.filter((r) => r.atualizado && typeof r.ultimo[1] === "number").sort((a, b) => (b.atualizado ?? "").localeCompare(a.atualizado ?? "") || a.nome.localeCompare(b.nome, "pt")).slice(0, 10);
+  const recentes = todos.filter((r) => r.atualizado && !r.soEntrou && typeof r.ultimo[1] === "number").sort((a, b) => (b.atualizado ?? "").localeCompare(a.atualizado ?? "") || a.nome.localeCompare(b.nome, "pt")).slice(0, 10);
   if (recentes.length < 4) return null;
   return {
     titulo: "Os últimos números publicados no Lusómetro",

@@ -24,7 +24,7 @@ import { itensBPortugal } from "./catalogoBPortugal";
 import { itensEurostat } from "./catalogoEurostat";
 import { catalogoINE, gruposForaDoSite, temaDoGrupo } from "./catalogoIne";
 import { dadosCombustiveis } from "./combustiveis";
-import { lerSerie, paginas, pastaDados } from "./dados";
+import { lerSerie, paginas, pastaDados, soEntrouNoSite } from "./dados";
 import { dadosDemocracia } from "./democracia";
 import { dadosDR, grupoDe } from "./diarioRepublica";
 import { casasPadrao } from "./formato";
@@ -252,7 +252,8 @@ function publicacoes(d: string): Pick<DiaHoje, "esperadas" | "publicadas" | "pro
     // hoje), ou valores que a fonte reviu (a recolha de hoje mudou o ficheiro sem período novo).
     const obs = f.observacoes.filter((o) => o.valor !== null) as { periodo: string; valor: number; visto_pela_1a_vez?: string | null }[];
     const ult = obs.at(-1);
-    if (!ult) continue;
+    // Um indicador que entrou hoje no site não foi publicado hoje pela fonte
+    if (!ult || soEntrouNoSite(f.datas)) continue;
     const novo = diaDe(ult.visto_pela_1a_vez) === d || (diaDe(f.datas.publicado_pela_fonte) === d && diaDe(f.datas.recolhido_em) === d);
     const revisto = !novo && (diaDe(f.datas.recolhido_em) === d || (f.revisoes ?? []).some((r) => diaDe(r.detetada_em) === d));
     if (!novo && !revisto) continue;

@@ -30,6 +30,8 @@ export interface Datas {
   ultima_verificacao: string | null;
   ultima_tentativa: string | null;
   proxima_publicacao_esperada: string | null;
+  /** Dia da primeira recolha (o indicador entrou no site); só nos ficheiros criados desde 17 dez. 2026. */
+  entrou_no_site?: string | null;
 }
 
 export interface Ficheiro {
@@ -446,11 +448,22 @@ export interface Resumo {
   publicado: string | null;
   /** O dia em que os valores de Portugal mudaram no site (a regra das Atualizações recentes e da página Hoje). */
   atualizado: string | null;
+  /** A última mudança foi a entrada do indicador no site, não uma publicação da fonte. */
+  soEntrou: boolean;
 }
 
 /** O dia (AAAA-MM-DD) de um instante, na hora de Lisboa. */
 function diaEmLisboa(s: string): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date(s));
+}
+
+/**
+ * A última mudança do ficheiro foi a entrada do indicador no site (a primeira recolha): os
+ * valores chegaram todos de uma vez, sem que a fonte tenha publicado nada nesse dia. Não conta
+ * como novidade nas atualizações recentes, na página Hoje nem nos cartões de partilha.
+ */
+export function soEntrouNoSite(datas: Pick<Datas, "recolhido_em" | "entrou_no_site">): boolean {
+  return !!datas.entrou_no_site && !!datas.recolhido_em && diaEmLisboa(datas.entrou_no_site) === diaEmLisboa(datas.recolhido_em);
 }
 
 /**
@@ -492,7 +505,9 @@ export function resumo(p: Pagina, anos = 10): Resumo {
     fonte: f.fonte.entidade,
     proxima: f.datas.proxima_publicacao_esperada,
     publicado: f.datas.publicado_pela_fonte,
-    atualizado: f.datas.recolhido_em ?? f.datas.publicado_pela_fonte,
+    // Na entrada no site, o dia da recolha não diz nada sobre a fonte: fica a data que ela indica
+    atualizado: soEntrouNoSite(f.datas) ? f.datas.publicado_pela_fonte : f.datas.recolhido_em ?? f.datas.publicado_pela_fonte,
+    soEntrou: soEntrouNoSite(f.datas),
   };
 }
 
@@ -739,7 +754,7 @@ export function publicacoesRecentes(n = 10): Publicacao[] {
     if (p.ficheiro.frequencia === "diaria") continue;
     const mudou = p.ficheiro.datas.recolhido_em;
     const ult = p.ficheiro.datas.ultimo_periodo;
-    if (!mudou || !ult) continue;
+    if (!mudou || !ult || soEntrouNoSite(p.ficheiro.datas)) continue;
     const data = diaLisboa(mudou);
     const ultima = p.ficheiro.observacoes.filter((o) => o.valor !== null).at(-1) as { visto_pela_1a_vez?: string | null } | undefined;
     const novo = !!ultima?.visto_pela_1a_vez && diaLisboa(ultima.visto_pela_1a_vez) === data;

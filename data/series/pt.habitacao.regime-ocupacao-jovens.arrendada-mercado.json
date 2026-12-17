@@ -1,0 +1,132 @@
+{
+  "id": "pt.habitacao.regime-ocupacao-jovens.arrendada-mercado",
+  "slug": null,
+  "nome": "Jovens dos 25 aos 34 anos por regime de ocupação da casa (Casa arrendada a preço de mercado)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Casa arrendada a preço de mercado",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% dos jovens",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps05/default/table?lang=pt",
+    "citacao": "Eurostat, Distribution of population by sex, age and tenure status (ilc_lvps05), 25 to 34 years (Casa arrendada a preço de mercado)",
+    "codigo": {
+      "dataset": "ilc_lvps05",
+      "filtros": {
+        "age": "Y25-34",
+        "sex": "T",
+        "unit": "PC",
+        "geo": "PT",
+        "tenure": [
+          "OWN_NL",
+          "OWN_L",
+          "RENT_MKT",
+          "RENT_FR"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvps05?lang=EN&age=Y25-34&sex=T&unit=PC&geo=PT&tenure=RENT_MKT&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-17T23:00:00+0100",
+    "recolhido_em": "2026-12-17T23:22:57Z",
+    "ultima_verificacao": "2026-12-17T23:22:57Z",
+    "ultima_tentativa": "2026-12-17T23:22:57Z",
+    "proxima_publicacao_esperada": "2027-10-27",
+    "entrou_no_site": "2026-12-17T23:22:57Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2015",
+      "valor": 21.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 21.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 21.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 21.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 22.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 18.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 17.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 17.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 25.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 27.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "7fc60a20540c3079"
+}

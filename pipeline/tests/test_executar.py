@@ -83,6 +83,32 @@ def test_um_pedido_serve_varias_series_e_grava_tudo(tmp_path):
     assert not rel.falhas
 
 
+def test_primeira_recolha_fica_registada_e_nao_muda_depois(tmp_path):
+    raiz = _projeto(tmp_path, [_serie("pt.t", "PT")])
+    cliente, _ = _fonte([httpx.Response(200, json=JSONSTAT_EUROSTAT)])
+    executar(raiz, agora=AGORA, cliente=cliente)
+    pt = armazenamento.ler(raiz / "data", "pt.t")
+    assert pt.datas.entrou_no_site == pt.datas.recolhido_em == "2026-09-18T07:00:00Z"
+
+    cliente2, _ = _fonte([httpx.Response(200, json=JSONSTAT_EUROSTAT)])
+    executar(raiz, agora=AGORA.replace(day=19), forcar=True, cliente=cliente2)
+    assert armazenamento.ler(raiz / "data", "pt.t").datas.entrou_no_site == "2026-09-18T07:00:00Z"
+
+
+def test_ficheiros_antigos_ficam_sem_o_campo_da_primeira_recolha(tmp_path):
+    raiz = _projeto(tmp_path, [_serie("pt.t", "PT")])
+    cliente, _ = _fonte([httpx.Response(200, json=JSONSTAT_EUROSTAT)])
+    executar(raiz, agora=AGORA, cliente=cliente)
+    caminho = raiz / "data" / "series" / "pt.t.json"
+    dados = json.loads(caminho.read_text(encoding="utf-8"))
+    del dados["datas"]["entrou_no_site"]
+    caminho.write_text(json.dumps(dados), encoding="utf-8")
+
+    cliente2, _ = _fonte([httpx.Response(200, json=JSONSTAT_EUROSTAT)])
+    executar(raiz, agora=AGORA.replace(day=19), forcar=True, cliente=cliente2)
+    assert "entrou_no_site" not in json.loads(caminho.read_text(encoding="utf-8"))["datas"]
+
+
 def test_fora_da_janela_nao_contacta_a_fonte(tmp_path):
     raiz = _projeto(tmp_path, [_serie("pt.t", "PT")])
     cliente, _ = _fonte([httpx.Response(200, json=JSONSTAT_EUROSTAT)])

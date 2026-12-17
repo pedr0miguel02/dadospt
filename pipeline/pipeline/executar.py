@@ -194,6 +194,8 @@ def _processar(
     f.datas.ultimo_periodo = com_valor[-1] if com_valor else None
     if tabela.atualizado_em and _e_data(tabela.atualizado_em):
         f.datas.publicado_pela_fonte = tabela.atualizado_em
+    if f.datas.recolhido_em is None and com_valor:
+        f.datas.entrou_no_site = momento
     if juncao.mudou or f.datas.recolhido_em is None:
         f.datas.recolhido_em = momento
     f.datas.ultima_verificacao = momento

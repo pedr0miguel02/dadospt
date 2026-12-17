@@ -1,0 +1,223 @@
+{
+  "id": "pt.habitacao.jovens-casa-dos-pais.ee",
+  "slug": null,
+  "nome": "Jovens a viver em casa dos pais (Estónia)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Estónia",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das pessoas dos 25 aos 34 anos que vivem em casa dos pais, no mesmo agregado familiar que o pai, a mãe ou ambos.",
+  "como_ler": "Conta todos os jovens desta idade, estejam a trabalhar, a estudar ou noutra situação; estudos que contam só os jovens que trabalham ou procuram trabalho chegam a valores diferentes. Os valores vêm do inquérito às condições de vida e rendimento (EU-SILC).",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% dos jovens",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps08/default/table?lang=pt",
+    "citacao": "Eurostat, Persons living with their parents (ilc_lvps08), 25 to 34 years, total (Estónia)",
+    "codigo": {
+      "dataset": "ilc_lvps08",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "age": "Y25-34",
+        "sex": "T",
+        "unit": "PC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvps08?lang=EN&geo=EE&age=Y25-34&sex=T&unit=PC&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-16T23:00:00+0100",
+    "recolhido_em": "2026-12-17T23:22:57Z",
+    "ultima_verificacao": "2026-12-17T23:22:57Z",
+    "ultima_tentativa": "2026-12-17T23:22:57Z",
+    "proxima_publicacao_esperada": "2027-10-27",
+    "entrou_no_site": "2026-12-17T23:22:57Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 26.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 27.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 25.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 24.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 21.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 20.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 20.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 21.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 22.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2015",
+      "valor": 22.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 22.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 18.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 15.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 14.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 15.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 14.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 16.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 14.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 14.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e618248f5d5344e4"
+}

@@ -7031,6 +7031,143 @@ series:
       valores: {"OWN_NL": "Casa própria sem crédito", "OWN_L": "Casa própria com crédito", "RENT_MKT": "Casa arrendada a preço de mercado", "RENT_FR": "Casa arrendada a preço reduzido ou cedida"}
       sufixos: {"OWN_NL": propria-sem-credito, "OWN_L": propria-com-credito, "RENT_MKT": arrendada-mercado, "RENT_FR": arrendada-reduzida}
     por_confirmar: false
+  - id: pt.habitacao.jovens-casa-dos-pais
+    slug: jovens-em-casa-dos-pais
+    nome: Jovens a viver em casa dos pais
+    pergunta: Quantos jovens dos 25 aos 34 anos ainda vivem com os pais?
+    explicacao: >-
+      Parte das pessoas dos 25 aos 34 anos que vivem em casa dos pais, no mesmo agregado familiar que
+      o pai, a mãe ou ambos.
+    como_ler: >-
+      Conta todos os jovens desta idade, estejam a trabalhar, a estudar ou noutra situação; estudos
+      que contam só os jovens que trabalham ou procuram trabalho chegam a valores diferentes. Os
+      valores vêm do inquérito às condições de vida e rendimento (EU-SILC).
+    tema: habitacao
+    unidade: "% dos jovens"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 300
+    validacao: {minimo: 0, maximo: 100}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Persons living with their parents (ilc_lvps08), 25 to 34 years, total"
+      parametros: {dataset: ilc_lvps08, filtros: {geo: *geo_ea21, age: Y25-34, sex: T, unit: PC}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps08/default/table?lang=pt
+    variantes: {dimensao: geo, titulo: Europa, valores: *paises_ea21}
+    por_confirmar: false
+
+  - id: pt.habitacao.idade-saida-casa-pais
+    slug: idade-de-saida-de-casa-dos-pais
+    nome: Idade média de saída de casa dos pais
+    pergunta: Com que idade se sai de casa dos pais?
+    explicacao: >-
+      Estimativa do Eurostat da idade a que os jovens saem de casa dos pais: a idade a partir da qual
+      mais de metade já não vive no mesmo agregado familiar que os pais.
+    como_ler: >-
+      Calculada a partir do Inquérito ao Emprego. Em 2021 o inquérito mudou de método e o Eurostat
+      assinala quebra de série nesse ano.
+    tema: habitacao
+    unidade: "anos"
+    casas: 1
+    tipo_valor: nivel
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 110
+    validacao: {minimo: 15, maximo: 45}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Estimated average age of young persons leaving the parental household (yth_demo_030), total"
+      parametros: {dataset: yth_demo_030, filtros: {geo: *geo_ea21, sex: T, unit: AVG}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=pt
+    variantes: {dimensao: geo, titulo: Europa, valores: *paises_ea21}
+    por_confirmar: false
+
+  - id: pt.habitacao.jovens-casa-propria
+    slug: jovens-em-casa-propria
+    nome: Jovens em casa própria
+    pergunta: Quantos jovens dos 25 aos 34 anos vivem em casa própria?
+    explicacao: >-
+      Parte das pessoas dos 25 aos 34 anos que vivem numa casa que pertence a alguém do agregado
+      familiar, com ou sem crédito à habitação por pagar. Mais abaixo, a repartição entre casa
+      própria com e sem crédito e casa arrendada.
+    como_ler: >-
+      Conta a casa onde o jovem vive, seja de quem for no agregado: um jovem que vive com os pais,
+      numa casa que é deles, conta como casa própria. Os valores vêm do inquérito às condições de
+      vida e rendimento (EU-SILC).
+    tema: habitacao
+    unidade: "% dos jovens"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 300
+    validacao: {minimo: 0, maximo: 100}
+    comparar_com: [pt.habitacao.regime-ocupacao-jovens, pt.habitacao.regime-ocupacao-jovens-ze]
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Distribution of population by sex, age and tenure status (ilc_lvps05), owner, 25 to 34 years"
+      parametros: {dataset: ilc_lvps05, filtros: {geo: *geo_ea21, age: Y25-34, sex: T, unit: PC, tenure: OWN}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps05/default/table?lang=pt
+    variantes: {dimensao: geo, titulo: Europa, valores: *paises_ea21}
+    por_confirmar: false
+
+  - id: pt.habitacao.regime-ocupacao-jovens
+    nome: Jovens dos 25 aos 34 anos por regime de ocupação da casa
+    tema: habitacao
+    unidade: "% dos jovens"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 300
+    validacao: {minimo: 0, maximo: 100}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Distribution of population by sex, age and tenure status (ilc_lvps05), 25 to 34 years"
+      parametros: {dataset: ilc_lvps05, filtros: {age: Y25-34, sex: T, unit: PC, geo: PT, tenure: [OWN_NL, OWN_L, RENT_MKT, RENT_FR]}}
+      seletor: {geo: PT}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps05/default/table?lang=pt
+    variantes:
+      dimensao: tenure
+      titulo: "Por cada 100 jovens"
+      incluir_base: false
+      valores: {"OWN_NL": "Casa própria sem crédito", "OWN_L": "Casa própria com crédito", "RENT_MKT": "Casa arrendada a preço de mercado", "RENT_FR": "Casa arrendada a preço reduzido ou cedida"}
+      sufixos: {"OWN_NL": propria-sem-credito, "OWN_L": propria-com-credito, "RENT_MKT": arrendada-mercado, "RENT_FR": arrendada-reduzida}
+    por_confirmar: false
+
+  - id: pt.habitacao.regime-ocupacao-jovens-ze
+    nome: Jovens dos 25 aos 34 anos por regime de ocupação da casa (Zona Euro)
+    tema: habitacao
+    unidade: "% dos jovens"
+    casas: 1
+    tipo_valor: taxa
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 300
+    validacao: {minimo: 0, maximo: 100}
+    fonte:
+      adaptador: eurostat
+      entidade: Eurostat
+      citacao: "Eurostat, Distribution of population by sex, age and tenure status (ilc_lvps05), 25 to 34 years"
+      parametros: {dataset: ilc_lvps05, filtros: {age: Y25-34, sex: T, unit: PC, geo: EA21, tenure: [OWN_NL, OWN_L, RENT_MKT, RENT_FR]}}
+      seletor: {geo: EA21}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps05/default/table?lang=pt
+    variantes:
+      dimensao: tenure
+      titulo: "Por cada 100 jovens (Zona Euro)"
+      incluir_base: false
+      valores: {"OWN_NL": "Casa própria sem crédito", "OWN_L": "Casa própria com crédito", "RENT_MKT": "Casa arrendada a preço de mercado", "RENT_FR": "Casa arrendada a preço reduzido ou cedida"}
+      sufixos: {"OWN_NL": propria-sem-credito, "OWN_L": propria-com-credito, "RENT_MKT": arrendada-mercado, "RENT_FR": arrendada-reduzida}
+    por_confirmar: false
 
   - id: pt.habitacao.custo-construcao
     slug: custo-de-construcao

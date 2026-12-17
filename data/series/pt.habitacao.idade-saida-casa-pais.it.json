@@ -1,0 +1,222 @@
+{
+  "id": "pt.habitacao.idade-saida-casa-pais.it",
+  "slug": null,
+  "nome": "Idade média de saída de casa dos pais (Itália)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Itália",
+  "rotulo_categoria": null,
+  "explicacao": "Estimativa do Eurostat da idade a que os jovens saem de casa dos pais: a idade a partir da qual mais de metade já não vive no mesmo agregado familiar que os pais.",
+  "como_ler": "Calculada a partir do Inquérito ao Emprego. Em 2021 o inquérito mudou de método e o Eurostat assinala quebra de série nesse ano.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=pt",
+    "citacao": "Eurostat, Estimated average age of young persons leaving the parental household (yth_demo_030), total (Itália)",
+    "codigo": {
+      "dataset": "yth_demo_030",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sex": "T",
+        "unit": "AVG"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&geo=IT&sex=T&unit=AVG&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-04-16T23:00:00+0200",
+    "recolhido_em": "2026-12-17T23:22:57Z",
+    "ultima_verificacao": "2026-12-17T23:22:57Z",
+    "ultima_tentativa": "2026-12-17T23:22:57Z",
+    "proxima_publicacao_esperada": "2027-04-20",
+    "entrou_no_site": "2026-12-17T23:22:57Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 29.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 29.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 29.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 29.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 29.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 29.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 29.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 29.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 29.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 29.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 30.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 29.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 30.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 30.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 30.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 30.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T23:22:57Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "72b7a1fb8d186b1b"
+}

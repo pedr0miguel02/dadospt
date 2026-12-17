@@ -13,6 +13,26 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Três indicadores novos sobre jovens e habitação (17 dez., noite)
+
+- A pedido do autor, depois do Boletim Económico do Banco de Portugal sobre os jovens e o acesso à habitação. Todos do
+  Eurostat, no tema Habitação, com a Europa (27 países, média da UE e Zona Euro, EA21):
+  - **Jovens a viver em casa dos pais** (`ilc_lvps08`, 25 a 34 anos, 2004–2025): Portugal 42,1 % em 2025, Zona Euro
+    29,0 %. Conta todos os jovens; o Banco de Portugal conta só os ativos (por isso os 44 % do boletim, do ISFF, não
+    coincidem). A subida de Portugal em 2020–2023 (52 % a 56 %) não tem quebra assinalada pelo Eurostat.
+  - **Idade média de saída de casa dos pais** (`yth_demo_030`, Inquérito ao Emprego, 2000–2025): 28,8 anos em 2025;
+    quebras assinaladas pelo Eurostat em 2003, 2010, 2011 e 2021 (33,3 anos em 2021).
+  - **Jovens em casa própria** (`ilc_lvps05`, 25 a 34 anos, 2015–2025): 56,6 % em 2025, com a repartição «Por cada 100
+    jovens» em Portugal e na Zona Euro. Conta a casa onde o jovem vive (um jovem em casa dos pais, se for deles, conta).
+- Os números do ISFF/HFCS e dos Censos do boletim não entram (cálculos sobre microdados; Censos de 2021 fora do prazo).
+- **Entrada no site não é publicação**: na primeira recolha o pipeline grava `datas.entrou_no_site`. Enquanto
+  `recolhido_em` for desse dia, o indicador não aparece nas atualizações recentes (página inicial e RSS), na página Hoje
+  nem nos cartões «Os últimos números» e da semana, e a lista de indicadores ordena-o pela data da fonte
+  (`soEntrouNoSite` em `web/lib/dados.ts`). Os ficheiros antigos não têm o campo e ficam como estavam. Testes novos em
+  `test_executar.py`.
+- Valores conferidos um a um com a API do Eurostat (1 691 valores, sem diferenças; a média da UE de 2010 a 2018 em
+  `ilc_lvps08` fica de fora por ser estimativa).
+
 ## Códigos de categoria do INE com pontos (17 dez., noite)
 
 - No indicador 0010849 (salários na construção por profissão), escolher uma profissão dava «O INE recusou o pedido:

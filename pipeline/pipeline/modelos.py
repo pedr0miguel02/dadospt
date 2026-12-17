@@ -376,6 +376,10 @@ class Datas(BaseModel):
     # Primeira de uma sequência de tentativas falhadas (vazio quando a última correu bem).
     # Serve para só dar o alerta quando uma falha dura, e não por um soluço da fonte.
     falha_desde: str | None = None
+    # Dia da primeira recolha: o indicador entrou no site. Enquanto recolhido_em for desse dia, a
+    # última mudança foi a entrada no site e não uma publicação da fonte (o site não a dá como
+    # novidade nas atualizações recentes nem na página Hoje).
+    entrou_no_site: str | None = None
 
     @model_serializer(mode="wrap")
     def _sem_falha_vazia(self, handler: Any) -> dict[str, Any]:
@@ -383,6 +387,8 @@ class Datas(BaseModel):
         dados = handler(self)
         if dados.get("falha_desde") is None:
             dados.pop("falha_desde", None)
+        if dados.get("entrou_no_site") is None:
+            dados.pop("entrou_no_site", None)
         return dados
 
 
