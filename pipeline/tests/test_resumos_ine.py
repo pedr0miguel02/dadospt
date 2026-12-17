@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import httpx
 
 from pipeline.rede import Cliente
-from pipeline.resumos_ine import atualizar, categoria_por_omissao, codigos_do_site, fim_do_periodo, no_site, tarefas
+from pipeline.resumos_ine import _categorias, atualizar, categoria_por_omissao, codigos_do_site, fim_do_periodo, no_site, tarefas
 
 HOJE = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
 
@@ -59,6 +59,19 @@ def test_categoria_por_omissao():
     assert categoria_por_omissao(3, [{"categ_cod": "1"}, {"categ_cod": "T"}]) == "T"
     assert categoria_por_omissao(3, [{"categ_cod": "B", "categ_nivel": "2", "categ_ord": "1"},
                                      {"categ_cod": "A", "categ_nivel": "1", "categ_ord": "2"}]) == "A"
+
+
+def test_categorias_usa_o_codigo_sem_pontos_que_o_ine_aceita():
+    # 0010849: os metadados dizem «7112.1», mas o pedido de valores só aceita «71121» (o do nome do grupo)
+    meta = {"Dimensoes": {"Categoria_Dim": [
+        {"Dim_Num1_S3A202607": [{"dim_num": "1", "categ_cod": "S3A202607"}]},
+        {"Dim_Num3_T": [{"dim_num": "3", "categ_cod": "T", "categ_nivel": "1"}]},
+        {"Dim_Num3_71121": [{"dim_num": "3", "categ_cod": "7112.1", "categ_dsg": "Pedreiro", "categ_nivel": "2"}]},
+    ]}}
+    assert [c["categ_cod"] for c in _categorias(meta)[3]] == ["T", "71121"]
+    # Como o pipeline guarda as cópias (grupos sem sufixo), o código fica como está
+    assert [c["categ_cod"] for c in _categorias({"Dimensoes": {"Categoria_Dim": [
+        {"Dim_Num3": [{"dim_num": "3", "categ_cod": "T"}]}]}})[3]] == ["T"]
 
 
 def _fabrica(pedidos):

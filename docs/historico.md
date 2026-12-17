@@ -13,6 +13,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Códigos de categoria do INE com pontos (17 dez., noite)
+
+- No indicador 0010849 (salários na construção por profissão), escolher uma profissão dava «O INE recusou o pedido:
+  Código(s) em Dim3 não válido(s)». Os metadados do INE escrevem o código com pontos («7112.1», Pedreiro), mas o
+  pedido de valores só aceita o código sem pontos («71121»), que é o que vem no nome do grupo («Dim_Num3_71121»).
+- `metaDaResposta` (`web/lib/ine.ts`) e `_categorias` (`pipeline/pipeline/resumos_ine.py`) usam agora o código do
+  nome do grupo quando só difere nos pontos; endereços antigos com `d3=7112.1` abrem a profissão certa. Teste novo
+  em `test_resumos_ine.py`. Nenhuma cópia guardada tinha códigos com pontos.
+
 ## Teste da Carris Metropolitana preso a uma data (17 dez.)
 
 - O workflow Testes falhava desde 17 dez.: `test_recolher_grava_os_dois_ficheiros` usava o dia real e os horários de

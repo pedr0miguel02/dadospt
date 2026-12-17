@@ -165,8 +165,10 @@ export function IndicadorINE() {
         const pedidas = pedidoEndereco.current?.escolhas ?? {};
         const e: Record<number, string> = {};
         for (const d of m.dims.slice(1)) {
-          const v = pedidas[d.num];
-          e[d.num] = v && d.categorias.some((c) => c.cod === v) ? v : categoriaPorOmissao(d);
+          // Endereços antigos podem trazer o código com pontos («7112.1»), que o INE não aceita
+          const v = pedidas[d.num] && (d.categorias.find((c) => c.cod === pedidas[d.num])
+            ?? d.categorias.find((c) => c.cod === pedidas[d.num].replace(/[.\s]/g, "")))?.cod;
+          e[d.num] = v ?? categoriaPorOmissao(d);
         }
         setEscolhas(e);
         setComparar((k) => (k && m.dims.some((d) => d.num === k && d.categorias.length > 1) ? k : null));

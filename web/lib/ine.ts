@@ -293,10 +293,14 @@ export function metaDaResposta(codigo: string, o: Record<string, unknown>): Meta
   }
   const porDim = new Map<number, Map<string, Categoria>>();
   for (const grupo of dimsObj.Categoria_Dim ?? []) {
-    for (const lista of Object.values(grupo ?? {})) {
+    for (const [chave, lista] of Object.entries(grupo ?? {})) {
+      // O INE às vezes escreve o código com pontos nos metadados («7112.1») e só aceita nos pedidos de
+      // valores o código sem eles, que é o que vai no nome do grupo («Dim_Num3_71121»): usa-se esse.
+      const doGrupo = /^Dim_Num\d+_(.+)$/.exec(chave)?.[1];
       for (const c of lista ?? []) {
         const num = Number(c.dim_num);
-        const cod = String(c.categ_cod ?? "").trim();
+        const bruto = String(c.categ_cod ?? "").trim();
+        const cod = doGrupo && doGrupo !== bruto && doGrupo === bruto.replace(/[.\s]/g, "") ? doGrupo : bruto;
         if (!num || !cod) continue;
         if (!porDim.has(num)) porDim.set(num, new Map());
         const m = porDim.get(num)!;

@@ -152,13 +152,19 @@ def categoria_por_omissao(num: int, categorias: list[dict]) -> str:
 def _categorias(meta: dict) -> dict[int, list[dict]]:
     por_dim: dict[int, dict[str, dict]] = {}
     for grupo in (meta.get("Dimensoes") or {}).get("Categoria_Dim") or []:
-        for lista in (grupo or {}).values():
+        for chave, lista in (grupo or {}).items():
+            # O INE às vezes escreve o código com pontos («7112.1») e só aceita nos pedidos de valores o
+            # código sem eles, que é o que vai no nome do grupo («Dim_Num3_71121»): usa-se esse.
+            do_grupo = re.match(r"^Dim_Num\d+_(.+)$", str(chave))
             for c in lista or []:
                 try:
                     num = int(c.get("dim_num"))
                 except (TypeError, ValueError):
                     continue
                 cod = str(c.get("categ_cod") or "").strip()
+                if do_grupo and do_grupo.group(1) != cod and do_grupo.group(1) == re.sub(r"[.\s]", "", cod):
+                    c = {**c, "categ_cod": do_grupo.group(1)}
+                    cod = do_grupo.group(1)
                 if cod:
                     por_dim.setdefault(num, {}).setdefault(cod, {k: c[k] for k in CAMPOS_CATEGORIA if k in c})
     return {n: list(d.values()) for n, d in por_dim.items()}
