@@ -71,15 +71,15 @@
         "nace_r2": "B"
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=EN&geo=SE&unit=PCH_SM&s_adj=CA&indic_bt=PRD&nace_r2=B&sinceTimePeriod=2026-09"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=EN&geo=SE&unit=PCH_SM&s_adj=CA&indic_bt=PRD&nace_r2=B&sinceTimePeriod=2026-10"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
-    "recolhido_em": "2026-11-23T21:44:10Z",
-    "ultima_verificacao": "2026-12-16T11:17:37Z",
-    "ultima_tentativa": "2026-12-16T11:17:37Z",
-    "proxima_publicacao_esperada": "2026-12-15"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-16T23:00:00+0100",
+    "recolhido_em": "2026-12-17T06:17:36Z",
+    "ultima_verificacao": "2026-12-17T06:17:36Z",
+    "ultima_tentativa": "2026-12-17T06:17:36Z",
+    "proxima_publicacao_esperada": "2027-01-14"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -1923,22 +1923,41 @@
     {
       "periodo": "2026-07",
       "valor": -9.6,
-      "provisorio": true,
+      "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
     {
       "periodo": "2026-08",
-      "valor": -8.1,
-      "provisorio": true,
+      "valor": -8.0,
+      "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
     {
       "periodo": "2026-09",
-      "valor": -6.3,
-      "provisorio": true,
+      "valor": -6.0,
+      "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": -3.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-17T06:17:36Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-08",
+      "valor_anterior": -8.1,
+      "valor_novo": -8.0,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor_anterior": -6.3,
+      "valor_novo": -6.0,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    }
+  ],
   "assinatura_fonte": "fb64f8a18096f644"
 }

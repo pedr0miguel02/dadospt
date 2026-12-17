@@ -71,15 +71,15 @@
         "nace_r2": "C29"
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=EN&geo=HU&unit=PCH_SM&s_adj=CA&indic_bt=PRD&nace_r2=C29&sinceTimePeriod=2026-09"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=EN&geo=HU&unit=PCH_SM&s_adj=CA&indic_bt=PRD&nace_r2=C29&sinceTimePeriod=2026-10"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
-    "recolhido_em": "2026-11-23T21:44:10Z",
-    "ultima_verificacao": "2026-12-16T11:17:37Z",
-    "ultima_tentativa": "2026-12-16T11:17:37Z",
-    "proxima_publicacao_esperada": "2026-12-15"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-16T23:00:00+0100",
+    "recolhido_em": "2026-12-17T06:17:36Z",
+    "ultima_verificacao": "2026-12-17T06:17:36Z",
+    "ultima_tentativa": "2026-12-17T06:17:36Z",
+    "proxima_publicacao_esperada": "2027-01-14"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -1106,7 +1106,7 @@
     },
     {
       "periodo": "2015-03",
-      "valor": 13.8,
+      "valor": 13.9,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1178,7 +1178,7 @@
     },
     {
       "periodo": "2016-03",
-      "valor": -3.1,
+      "valor": -3.2,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1208,7 +1208,7 @@
     },
     {
       "periodo": "2016-08",
-      "valor": 2.0,
+      "valor": 2.2,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1280,7 +1280,7 @@
     },
     {
       "periodo": "2017-08",
-      "valor": 4.8,
+      "valor": 4.7,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1460,7 +1460,7 @@
     },
     {
       "periodo": "2020-02",
-      "valor": 8.1,
+      "valor": 8.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1532,7 +1532,7 @@
     },
     {
       "periodo": "2021-02",
-      "valor": -8.8,
+      "valor": -8.7,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1676,7 +1676,7 @@
     },
     {
       "periodo": "2023-02",
-      "valor": 5.8,
+      "valor": 5.7,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1748,7 +1748,7 @@
     },
     {
       "periodo": "2024-02",
-      "valor": 0.2,
+      "valor": 0.3,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -1937,8 +1937,63 @@
       "valor": 36.6,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 37.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T06:17:36Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2015-03",
+      "valor_anterior": 13.8,
+      "valor_novo": 13.9,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2016-03",
+      "valor_anterior": -3.1,
+      "valor_novo": -3.2,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2016-08",
+      "valor_anterior": 2.0,
+      "valor_novo": 2.2,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2017-08",
+      "valor_anterior": 4.8,
+      "valor_novo": 4.7,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2020-02",
+      "valor_anterior": 8.1,
+      "valor_novo": 8.0,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2021-02",
+      "valor_anterior": -8.8,
+      "valor_novo": -8.7,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2023-02",
+      "valor_anterior": 5.8,
+      "valor_novo": 5.7,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    },
+    {
+      "periodo": "2024-02",
+      "valor_anterior": 0.2,
+      "valor_novo": 0.3,
+      "detetada_em": "2026-12-17T06:17:36Z"
+    }
+  ],
   "assinatura_fonte": "db8b66fcbd4d92a0"
 }
