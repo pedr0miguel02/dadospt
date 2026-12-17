@@ -75,15 +75,15 @@
         ]
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppd_m?lang=EN&geo=PT&unit=PCH_SM&s_adj=NSA&indic_bt=PRC_PRR_DOM&nace_r2=MIG_COG&sinceTimePeriod=2026-10"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppd_m?lang=EN&geo=PT&unit=PCH_SM&s_adj=NSA&indic_bt=PRC_PRR_DOM&nace_r2=MIG_COG&sinceTimePeriod=2026-11"
   },
   "datas": {
-    "ultimo_periodo": "2026-10",
-    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
-    "recolhido_em": "2026-11-21T20:08:33Z",
-    "ultima_verificacao": "2026-12-17T06:17:36Z",
-    "ultima_tentativa": "2026-12-17T06:17:36Z",
-    "proxima_publicacao_esperada": "2026-12-20"
+    "ultimo_periodo": "2026-11",
+    "publicado_pela_fonte": "2026-12-17T11:00:00+0100",
+    "recolhido_em": "2026-12-17T11:17:37Z",
+    "ultima_verificacao": "2026-12-17T11:17:37Z",
+    "ultima_tentativa": "2026-12-17T11:17:37Z",
+    "proxima_publicacao_esperada": "2027-01-20"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -1944,11 +1944,24 @@
     },
     {
       "periodo": "2026-10",
-      "valor": 2.5,
+      "valor": 2.4,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-21T20:08:33Z"
+    },
+    {
+      "periodo": "2026-11",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T11:17:37Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-10",
+      "valor_anterior": 2.5,
+      "valor_novo": 2.4,
+      "detetada_em": "2026-12-17T11:17:37Z"
+    }
+  ],
   "assinatura_fonte": "0fc0b5e26ab33397"
 }

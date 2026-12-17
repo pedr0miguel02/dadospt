@@ -40,12 +40,12 @@
     "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014672&lang=PT&Dim2=PT"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-11-18",
-    "recolhido_em": "2026-12-01T00:29:31Z",
-    "ultima_verificacao": "2026-12-16T19:17:39Z",
-    "ultima_tentativa": "2026-12-16T19:17:39Z",
-    "proxima_publicacao_esperada": "2026-12-30"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-17",
+    "recolhido_em": "2026-12-17T11:17:37Z",
+    "ultima_verificacao": "2026-12-17T11:17:37Z",
+    "ultima_tentativa": "2026-12-17T11:17:37Z",
+    "proxima_publicacao_esperada": "2027-01-29"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -2680,23 +2680,48 @@
     },
     {
       "periodo": "2026-07",
-      "valor": 4.3,
+      "valor": 3.7,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
     },
     {
       "periodo": "2026-08",
-      "valor": 11.9,
+      "valor": 12.5,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
     },
     {
       "periodo": "2026-09",
-      "valor": 0.6,
+      "valor": -0.7,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": -0.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T11:17:37Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 4.3,
+      "valor_novo": 3.7,
+      "detetada_em": "2026-12-17T11:17:37Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 11.9,
+      "valor_novo": 12.5,
+      "detetada_em": "2026-12-17T11:17:37Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor_anterior": 0.6,
+      "valor_novo": -0.7,
+      "detetada_em": "2026-12-17T11:17:37Z"
+    }
+  ],
   "assinatura_fonte": "e40b6724134b3b29"
 }
