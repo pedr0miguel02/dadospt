@@ -37,12 +37,12 @@
     "url_valor": "https://bpstat.bportugal.pt/serie/12099330"
   },
   "datas": {
-    "ultimo_periodo": "2026-10",
-    "publicado_pela_fonte": "2026-11-19T17:00:00Z",
-    "recolhido_em": "2026-11-23T21:44:10Z",
-    "ultima_verificacao": "2026-12-16T06:17:38Z",
-    "ultima_tentativa": "2026-12-16T06:17:38Z",
-    "proxima_publicacao_esperada": "2026-12-30"
+    "ultimo_periodo": "2026-11",
+    "publicado_pela_fonte": "2026-12-17T17:00:00Z",
+    "recolhido_em": "2026-12-17T19:17:45Z",
+    "ultima_verificacao": "2026-12-17T19:17:45Z",
+    "ultima_tentativa": "2026-12-17T19:17:45Z",
+    "proxima_publicacao_esperada": "2027-01-30"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -3529,13 +3529,13 @@
     },
     {
       "periodo": "2026-05",
-      "valor": 3.1,
+      "valor": 3.2,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
     {
       "periodo": "2026-06",
-      "valor": 3.0,
+      "valor": 3.1,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -3547,7 +3547,7 @@
     },
     {
       "periodo": "2026-08",
-      "valor": 2.8,
+      "valor": 2.9,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
     },
@@ -3562,8 +3562,33 @@
       "valor": 2.4,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T21:44:10Z"
+    },
+    {
+      "periodo": "2026-11",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T19:17:45Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 3.1,
+      "valor_novo": 3.2,
+      "detetada_em": "2026-12-17T19:17:45Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor_anterior": 3.0,
+      "valor_novo": 3.1,
+      "detetada_em": "2026-12-17T19:17:45Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 2.8,
+      "valor_novo": 2.9,
+      "detetada_em": "2026-12-17T19:17:45Z"
+    }
+  ],
   "assinatura_fonte": "7190d2e2476fbf5f"
 }
