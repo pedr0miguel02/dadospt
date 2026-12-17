@@ -13,6 +13,13 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Data de publicação das séries encadeadas (17 dez.)
+
+- A intensidade exportadora (valor de 2025, saído a 17 dez. 2026) dizia «publicado a 31 dez. 2025»: as séries que
+  juntam versões do mesmo indicador (`metodo: encadear`) não tinham data de publicação própria e ficava uma data
+  errada ou nenhuma. Agora a data é a da versão que traz o período mais recente (`adapters/derivada.py`), e acerta-se
+  mesmo quando não há valores novos (`executar.py`). Corrigidas 17 séries nos dados; teste novo em `test_derivada.py`.
+
 ## Páginas abertas antes de uma atualização recarregam sozinhas (17 dez.)
 
 - No telemóvel, a app do ecrã principal (e qualquer separador esquecido) retoma a página sem a recarregar: o Pedro

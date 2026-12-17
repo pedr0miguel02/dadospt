@@ -103,3 +103,11 @@ def test_juncao_contigua_por_versao(tmp_path):
 def test_juncao_desconhecida(tmp_path):
     with pytest.raises(PedidoInvalido):
         derivada.obter(None, {"metodo": "encadear", "series": ["a", "n"], "juncoes": {"n": "colar"}}, _anual(tmp_path, a=[], n=[]))
+
+
+def test_encadear_usa_a_data_de_publicacao_da_versao_mais_recente(tmp_path):
+    ctx = _ctx_series(tmp_path, a=[("2023-01", 11.0, False)], n=[("2023-01", 11.0, False), ("2023-02", 12.0, False)])
+    ctx.series["a"].datas.publicado_pela_fonte = "2023-02-10"
+    ctx.series["n"].datas.publicado_pela_fonte = "2023-03-15"
+    t = derivada.obter(None, {"metodo": "encadear", "series": ["a", "n"]}, ctx)
+    assert t.atualizado_em == "2023-03-15"

@@ -203,8 +203,12 @@ def _processar(
 
     if d.fonte.adaptador == "derivada" and not juncao.mudou:
         # Recalculada em cada execução: sem mudanças, o ficheiro fica como estava
-        # (senão cada execução gravaria uma data nova e geraria um commit inútil).
+        # (senão cada execução gravaria uma data nova e geraria um commit inútil),
+        # menos a data de publicação, que vem da versão de origem mais recente.
+        publicado = f.datas.publicado_pela_fonte
         f.datas = datas_antes
+        if publicado and _e_data(publicado):
+            f.datas.publicado_pela_fonte = publicado
     f.datas.falha_desde = None
     resultado.novos_periodos = juncao.novos_periodos
     resultado.revisoes = len(revisoes)

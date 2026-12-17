@@ -44,14 +44,18 @@ METODOS = {"encadear"}
 TOLERANCIA_ENCADEAR = 0.005
 
 
-def _serie(contexto: Contexto, serie_id: str) -> list[Observacao]:
-    """Observações de uma série: da execução em curso ou, em alternativa, do disco."""
+def _ficheiro(contexto: Contexto, serie_id: str) -> FicheiroSerie:
+    """Uma série de origem: da execução em curso ou, em alternativa, do disco."""
     if contexto.series and serie_id in contexto.series:
-        return contexto.series[serie_id].observacoes
+        return contexto.series[serie_id]
     caminho = Path(contexto.pasta_catalogo).parent / "data" / "series" / f"{serie_id}.json"
     if not caminho.exists():
         raise RespostaInesperada(f"série de origem {serie_id} ainda sem dados")
-    return FicheiroSerie.model_validate_json(caminho.read_text(encoding="utf-8")).observacoes
+    return FicheiroSerie.model_validate_json(caminho.read_text(encoding="utf-8"))
+
+
+def _serie(contexto: Contexto, serie_id: str) -> list[Observacao]:
+    return _ficheiro(contexto, serie_id).observacoes
 
 
 def obter(cliente: Cliente, parametros: dict, contexto: Contexto) -> Tabela:
@@ -78,8 +82,15 @@ def _encadear(
     juncoes: dict[str, str] | None = None,
 ) -> Tabela:
     juntas: dict[str, Observacao] = {}
+    # A data de publicação é a da versão que traz o período mais recente (a da fonte, não uma conta do site)
+    publicado: str | None = None
+    ultimo = ""
     for sid in ids:
-        novas = {o.periodo: o for o in _serie(contexto, sid) if o.valor is not None}
+        origem = _ficheiro(contexto, sid)
+        novas = {o.periodo: o for o in origem.observacoes if o.valor is not None}
+        if novas and max(novas) >= ultimo:
+            ultimo = max(novas)
+            publicado = origem.datas.publicado_pela_fonte
         comuns = sorted(p for p in novas if p in juntas)
         tipo = (juncoes or {}).get(sid)
         if tipo and juntas and novas:
@@ -109,7 +120,7 @@ def _encadear(
         Linha(dimensoes={}, periodo_bruto=p, valor=o.valor, provisorio=o.provisorio, quebra=o.quebra)
         for p, o in sorted(juntas.items())
     ]
-    return Tabela(linhas=linhas, atualizado_em=None, url=None, bruto=None)
+    return Tabela(linhas=linhas, atualizado_em=publicado, url=None, bruto=None)
 
 
 def _juntar(sid: str, tipo: str, juntas: dict[str, Observacao], novas: dict[str, Observacao], comuns: list[str]) -> None:
