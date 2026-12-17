@@ -13,6 +13,13 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Teste da Carris Metropolitana preso a uma data (17 dez.)
+
+- O workflow Testes falhava desde 17 dez.: `test_recolher_grava_os_dois_ficheiros` usava o dia real e os horários de
+  exemplo só têm a quarta-feira 16 dez. 2026, por isso deixou de haver percursos. Passa agora um dia fixo. Os testes
+  do pipeline correm também como se fosse 4 jan. 2027, 15 jun. 2027 e 29 fev. 2028 (time-machine), sem falhas.
+  Não afetou o site nem a recolha.
+
 ## Data de publicação das séries encadeadas (17 dez.)
 
 - A intensidade exportadora (valor de 2025, saído a 17 dez. 2026) dizia «publicado a 31 dez. 2025»: as séries que

@@ -1,7 +1,7 @@
 import io
 import json
 import zipfile
-from datetime import date
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -96,9 +96,12 @@ def test_recolher_grava_os_dois_ficheiros(tmp_path, monkeypatch):
             assert url == cm.GTFS
             return type("R", (), {"conteudo": conteudo})()
 
-    assert cm.recolher(forcar=True, cliente=Cliente()) is True
+    # Dia fixo: os horários de exemplo só têm a quarta-feira 16 dez. 2026 (com o dia real, o teste deixava de
+    # passar depois dessa data)
+    agora = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
+    assert cm.recolher(forcar=True, cliente=Cliente(), agora=agora) is True
     d = json.loads((tmp_path / "cm.json").read_text(encoding="utf-8"))
     assert d["licenca"] == "CC BY 4.0" and d["verificado"] == d["atualizado"]
     assert "1000" in json.loads((tmp_path / "tracados.json").read_text(encoding="utf-8"))["linhas"]
     assert json.loads((tmp_path / "percursos.json").read_text(encoding="utf-8"))["percursos"]
-    assert cm.recolher(forcar=True, cliente=Cliente()) is False
+    assert cm.recolher(forcar=True, cliente=Cliente(), agora=agora) is False
