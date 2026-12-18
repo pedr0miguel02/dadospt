@@ -13,6 +13,14 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Desemprego dos imigrantes: nomes das linhas (18 dez.)
+
+- Com as linhas por país de nascimento, a linha principal chamava-se «Portugal» e parecia o país todo; é a dos
+  imigrantes todos (nascidos no estrangeiro). Passa a «Todos os imigrantes» (`rotulo_categoria`), e a dos nascidos em
+  Portugal a «Nascidos em Portugal (não imigrantes)»; nomes das séries «Taxa de desemprego em Portugal: …».
+- Imagem de partilha dos gráficos (`lib/imagemGrafico.ts`): com título do eixo e faixas de contexto, os nomes das
+  faixas descem uma linha (encostavam ao título) e, quando dois se sobrepõem, o segundo passa para uma segunda linha.
+
 ## Taxa de juro do BCE: mudança já decidida (18 dez.)
 
 - O BCE decidiu a 17 dez. subir as taxas (depósito 2,75 %, refinanciamento 2,90 %), com efeitos a partir de 23 dez.;

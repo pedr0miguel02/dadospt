@@ -337,7 +337,7 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
 
   // Com título do eixo e faixas de contexto, os nomes das faixas ficam por baixo do título (sem se tocarem)
   const comFaixas = o.eventos.some((ev) => ev.b >= o.x[0] && ev.a <= o.x[1]);
-  const y = scaleLinear().domain(o.y).range([painel.y + painel.h - 40, painel.y + (o.tituloEixo || o.tituloEixo2 ? (comFaixas ? 64 : 52) : 30)]);
+  const y = scaleLinear().domain(o.y).range([painel.y + painel.h - 40, painel.y + (o.tituloEixo || o.tituloEixo2 ? (comFaixas ? 80 : 52) : 30)]);
   const marcasY = o.marcasY ?? y.ticks(5);
   const passoY = marcasY.length > 1 ? marcasY[1] - marcasY[0] : 1;
   const y2 = o.y2 ? scaleLinear().domain(o.y2).range(y.range()) : null;
@@ -355,7 +355,8 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
   const dir = painel.x + painel.w - (y2 ? 20 + maiorY2 + 10 : comRotulo.length ? 34 + maiorRotulo : 24);
   // A unidade por cima do eixo dos valores, alinhada com os rótulos do eixo.
   const comTituloEixo = !!o.tituloEixo || !!o.tituloEixo2;
-  const topo = painel.y + (comTituloEixo ? 52 : 30);
+  // Com título do eixo e faixas, os nomes das faixas descem uma linha, para não encostarem ao título
+  const topo = painel.y + (comTituloEixo ? (comFaixas ? 68 : 52) : 30);
   const base = painel.y + painel.h - 40;
   if (o.tituloEixo) {
     letra(ctx, 600, 14);
@@ -373,13 +374,22 @@ export async function desenharImagem(o: OpcoesImagem): Promise<Blob> {
 
   // Contexto histórico
   letra(ctx, 400, 12);
-  for (const ev of o.eventos) {
+  // Os nomes das faixas não se sobrepõem: quando um encostaria ao anterior, desce para uma segunda linha
+  // (dentro da faixa, acima dos dados); se também não couber aí, fica sem nome.
+  const fimLinha = [-Infinity, -Infinity];
+  const linhasNomes = comFaixas && comTituloEixo ? [topo - 13, topo + 3] : [topo - 13];
+  for (const ev of [...o.eventos].sort((p, q) => p.a - q.a)) {
     if (ev.b < o.x[0] || ev.a > o.x[1]) continue;
     const xa = Math.max(esq, x(ev.a));
     const xb = Math.min(dir, x(ev.b));
     ctx.fillStyle = "rgba(24, 32, 43, 0.05)";
     ctx.fillRect(xa, topo - 8, Math.max(1.5, xb - xa), base - topo + 8);
-    if (ctx.measureText(ev.rotulo).width + 10 < dir - xa) textoComHalo(ctx, ev.rotulo, xa + 5, topo - 13, c("--superficie"), c("--tinta-3"));
+    const w = ctx.measureText(ev.rotulo).width;
+    if (w + 10 >= dir - xa) continue;
+    const k = linhasNomes.findIndex((_, i) => xa + 5 >= fimLinha[i] + 8);
+    if (k < 0) continue;
+    textoComHalo(ctx, ev.rotulo, xa + 5, linhasNomes[k], c("--superficie"), c("--tinta-3"));
+    fimLinha[k] = xa + 5 + w;
   }
 
   // Grelha e eixos

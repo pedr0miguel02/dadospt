@@ -13889,8 +13889,8 @@ series:
     explicacao: >-
       Taxa de desemprego das pessoas dos 15 aos 74 anos que nasceram fora do país onde vivem,
       segundo o Inquérito ao Emprego, tal como o Eurostat a publica para todos os países da UE.
-      As linhas «Por país de nascimento» mostram, para Portugal, os nascidos em Portugal, noutro país
-      da UE e fora da UE.
+      As linhas «Por país de nascimento» mostram, para Portugal, os imigrantes nascidos noutro país
+      da UE e fora da UE e, para comparação, os nascidos em Portugal, que não são imigrantes.
     como_ler: >-
       Conta como imigrante quem nasceu no estrangeiro, qualquer que seja a nacionalidade: inclui
       portugueses nascidos fora (por exemplo, nas antigas colónias ou filhos de emigrantes). Os
@@ -13904,6 +13904,9 @@ series:
     atraso_tipico_dias: 120
     validacao: {minimo: 0, maximo: 60}
     comparar_com: [pt.emprego.desemprego-por-nascimento]
+    # Ao lado das linhas por país de nascimento, a linha principal não é «Portugal» (o país todo), mas todos
+    # os imigrantes em Portugal
+    rotulo_categoria: Todos os imigrantes
     fonte:
       adaptador: eurostat
       entidade: Eurostat
@@ -13940,8 +13943,9 @@ series:
     variantes:
       dimensao: c_birth
       titulo: Por país de nascimento
+      nome: "Taxa de desemprego em Portugal: {rotulo}"
       incluir_base: false
-      valores: {NAT: Nascidos em Portugal, EU27_2020_FOR: Nascidos noutro país da UE, NEU27_2020_FOR: Nascidos fora da UE}
+      valores: {NAT: Nascidos em Portugal (não imigrantes), EU27_2020_FOR: Nascidos noutro país da UE, NEU27_2020_FOR: Nascidos fora da UE}
       sufixos: {NAT: portugal, EU27_2020_FOR: ue, NEU27_2020_FOR: fora-ue}
     por_confirmar: false
 
