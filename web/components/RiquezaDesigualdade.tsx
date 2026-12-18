@@ -143,7 +143,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
   const imagem = () => desenharDispersao({
     titulo: `PIB per capita e desigualdade na UE, ${ano.ano}`,
     subtitulo: frase,
-    fonte: "Fonte: Eurostat (nama_10_pc e ilc_di01).",
+    fonte: "Fonte: Eurostat (prc_ppp_ind_1 e ilc_di01).",
     notas: [`As linhas tracejadas são a média da UE.${avisoMedia ? ` ${avisoMedia}` : ""}`, "O rendimento é o do inquérito às condições de vida de cada ano, que se refere aos rendimentos do ano anterior."],
     endereco: window.location.host,
     pontos: ano.pontos.map((p) => ({ codigo: p.codigo, nome: p.nome, x: p.topo, y: p.pib })),
@@ -268,7 +268,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
       </p>
       <p className="ranking-nota">
         {ano.semValor.length > 0 && <>Sem valor para {ano.ano}: {ano.semValor.join(", ")}. </>}
-        Fonte: Eurostat (PIB per capita em paridades de poder de compra, nama_10_pc; distribuição do rendimento por decis,
+        Fonte: Eurostat (PIB per capita em paridades de poder de compra, prc_ppp_ind_1; distribuição do rendimento por decis,
         ilc_di01). O rendimento é o do inquérito às condições de vida de cada ano, que se refere aos rendimentos do ano
         anterior.{" "}
         {dados.slugPib && dados.slugTopo && (

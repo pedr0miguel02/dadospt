@@ -694,9 +694,10 @@ series:
       europeia. Uma subida significa que Portugal cresceu mais do que a média da UE
       (convergência), e não que o PIB real aumentou: esse crescimento está na vista Crescimento
       real por habitante. O Eurostat destina este indicador sobretudo à comparação entre
-      países e não à medição da evolução ao longo do tempo.
+      países e não à medição da evolução ao longo do tempo, e publica-o em números inteiros.
     tema: economia
     unidade: "% da média da UE"
+    casas: 0
     tipo_valor: taxa
     frequencia: anual
     polaridade: mais_melhor
@@ -711,11 +712,14 @@ series:
     fonte:
       adaptador: eurostat
       entidade: Eurostat
-      citacao: "Eurostat, GDP per capita in PPS, EU27 (2020) = 100 (nama_10_pc)"
-      parametros: {dataset: nama_10_pc, filtros: {geo: *geo, unit: PC_EU27_2020_HAB_MPPS_CP, na_item: B1GQ}}
+      citacao: "Eurostat, Purchasing power parities, price level indices, nominal and real expenditures by analytical categories, based on COICOP 2018, gross domestic product, volume indices of real expenditure per capita in PPS (EU27_2020 = 100) (prc_ppp_ind_1)"
+      # dez. 2026: passou do quadro das contas nacionais (nama_10_pc, com paridades mais antigas e valores de Portugal
+      # sem mudança desde outubro) para o das paridades de poder de compra, que é o indicador principal do Eurostat
+      # (tec00114) e a base do comunicado do INE de 17 dez. 2026.
+      parametros: {dataset: prc_ppp_ind_1, filtros: {geo: *geo_ea21, ppp_cat18: GDP, indic_ppp: VI_PPS_EU27_2020_HAB}}
       seletor: {geo: PT}
-      url_publica: https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=pt
-    variantes: {dimensao: geo, titulo: Europa, valores: {EU27_2020: União Europeia, EA: Zona Euro, BE: Bélgica, BG: Bulgária, CZ: Chéquia, DK: Dinamarca, DE: Alemanha, EE: Estónia, IE: Irlanda, EL: Grécia, ES: Espanha, FR: França, HR: Croácia, IT: Itália, CY: Chipre, LV: Letónia, LT: Lituânia, LU: Luxemburgo, HU: Hungria, MT: Malta, NL: Países Baixos, AT: Áustria, PL: Polónia, RO: Roménia, SI: Eslovénia, SK: Eslováquia, FI: Finlândia, SE: Suécia}}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=pt
+    variantes: {dimensao: geo, titulo: Europa, valores: *paises_ea21}
     mapa:
       varcd: "0014105"
       nivel: nuts3
@@ -763,7 +767,7 @@ series:
       todos os países, eliminando as diferenças de preços. 30 000 € PPC compram em Portugal o mesmo
       que 30 000 € compram ao nível médio de preços da UE. Os valores são a preços correntes de cada
       ano, pelo que a evolução inclui a inflação; o crescimento sem esse efeito está na vista
-      Crescimento real por habitante.
+      Crescimento real por habitante. O Eurostat publica estes valores arredondados às centenas.
     tema: economia
     unidade: "€ PPC"
     casas: 0
@@ -776,11 +780,12 @@ series:
     fonte:
       adaptador: eurostat
       entidade: Eurostat
-      citacao: "Eurostat, Main GDP aggregates per capita (nama_10_pc), gross domestic product at market prices, current prices, purchasing power standard (PPS, EU27 from 2020) per capita"
-      parametros: {dataset: nama_10_pc, filtros: {geo: *geo, unit: CP_PPS_EU27_2020_HAB, na_item: B1GQ}}
+      citacao: "Eurostat, Purchasing power parities, price level indices, nominal and real expenditures by analytical categories, based on COICOP 2018, gross domestic product, nominal expenditure per inhabitant in PPS (EU27_2020) (prc_ppp_ind_1)"
+      # dez. 2026: do mesmo quadro que a vista em % da média da UE (antes, nama_10_pc).
+      parametros: {dataset: prc_ppp_ind_1, filtros: {geo: *geo_ea21, ppp_cat18: GDP, indic_ppp: EXP_PPS_EU27_2020_HAB}}
       seletor: {geo: PT}
-      url_publica: https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=pt
-    variantes: {dimensao: geo, titulo: Europa, valores: *paises}
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=pt
+    variantes: {dimensao: geo, titulo: Europa, valores: *paises_ea21}
     por_confirmar: false
 
   - id: pt.europa.pib-per-capita-eur

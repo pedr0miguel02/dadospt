@@ -9,7 +9,7 @@
   "rotulo": "Dinamarca",
   "rotulo_categoria": null,
   "explicacao": "Produto interno bruto por habitante, a preços correntes, em paridades de poder de compra (PPC), uma unidade que corrige as diferenças de preços entre países.",
-  "como_ler": "Euros em paridades de poder de compra (€ PPC): euros convertidos para que valham o mesmo em todos os países, eliminando as diferenças de preços. 30 000 € PPC compram em Portugal o mesmo que 30 000 € compram ao nível médio de preços da UE. Os valores são a preços correntes de cada ano, pelo que a evolução inclui a inflação; o crescimento sem esse efeito está na vista Crescimento real por habitante.",
+  "como_ler": "Euros em paridades de poder de compra (€ PPC): euros convertidos para que valham o mesmo em todos os países, eliminando as diferenças de preços. 30 000 € PPC compram em Portugal o mesmo que 30 000 € compram ao nível médio de preços da UE. Os valores são a preços correntes de cada ano, pelo que a evolução inclui a inflação; o crescimento sem esse efeito está na vista Crescimento real por habitante. O Eurostat publica estes valores arredondados às centenas.",
   "como_ler_agregado": null,
   "vistas": [],
   "unidade": "€ PPC",
@@ -29,15 +29,15 @@
   "alvo": null,
   "fonte": {
     "entidade": "Eurostat",
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=pt",
-    "citacao": "Eurostat, Main GDP aggregates per capita (nama_10_pc), gross domestic product at market prices, current prices, purchasing power standard (PPS, EU27 from 2020) per capita (Dinamarca)",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=pt",
+    "citacao": "Eurostat, Purchasing power parities, price level indices, nominal and real expenditures by analytical categories, based on COICOP 2018, gross domestic product, nominal expenditure per inhabitant in PPS (EU27_2020) (prc_ppp_ind_1) (Dinamarca)",
     "codigo": {
-      "dataset": "nama_10_pc",
+      "dataset": "prc_ppp_ind_1",
       "filtros": {
         "geo": [
           "PT",
           "EU27_2020",
-          "EA",
+          "EA21",
           "BE",
           "BG",
           "CZ",
@@ -65,18 +65,18 @@
           "FI",
           "SE"
         ],
-        "unit": "CP_PPS_EU27_2020_HAB",
-        "na_item": "B1GQ"
+        "ppp_cat18": "GDP",
+        "indic_ppp": "EXP_PPS_EU27_2020_HAB"
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?lang=EN&geo=DK&unit=CP_PPS_EU27_2020_HAB&na_item=B1GQ&sinceTimePeriod=2025"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?lang=EN&geo=DK&ppp_cat18=GDP&indic_ppp=EXP_PPS_EU27_2020_HAB&sinceTimePeriod=2025"
   },
   "datas": {
     "ultimo_periodo": "2025",
     "publicado_pela_fonte": "2026-12-17T11:00:00+0100",
-    "recolhido_em": "2026-11-23T16:39:16Z",
-    "ultima_verificacao": "2026-12-17T11:17:37Z",
-    "ultima_tentativa": "2026-12-17T11:17:37Z",
+    "recolhido_em": "2026-12-18T01:22:35Z",
+    "ultima_verificacao": "2026-12-18T01:22:35Z",
+    "ultima_tentativa": "2026-12-18T01:22:35Z",
     "proxima_publicacao_esperada": "2027-06-14"
   },
   "estado": "ok",
@@ -84,191 +84,191 @@
   "observacoes": [
     {
       "periodo": "1995",
-      "valor": 19000.6,
+      "valor": 19000.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "1996",
-      "valor": 20102.3,
+      "valor": 20100.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "1997",
-      "valor": 20821.9,
+      "valor": 20800.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "1998",
-      "valor": 21469.4,
+      "valor": 21500.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "1999",
-      "valor": 22270.6,
+      "valor": 22300.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2000",
-      "valor": 23799.3,
+      "valor": 23800.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2001",
-      "valor": 24394.5,
+      "valor": 24400.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2002",
-      "valor": 25143.7,
+      "valor": 25100.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2003",
-      "valor": 25351.8,
+      "valor": 25400.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2004",
-      "valor": 26987.5,
+      "valor": 27000.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2005",
-      "valor": 28049.7,
+      "valor": 28000.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2006",
-      "valor": 29738.4,
+      "valor": 29700.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2007",
-      "valor": 30885.9,
+      "valor": 30900.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2008",
-      "valor": 32185.8,
+      "valor": 32200.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2009",
-      "valor": 30595.6,
+      "valor": 30600.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2010",
-      "valor": 32584.5,
+      "valor": 32600.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2011",
-      "valor": 33121.4,
+      "valor": 33100.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2012",
-      "valor": 33054.7,
+      "valor": 33100.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2013",
-      "valor": 33840.5,
+      "valor": 33800.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2014",
-      "valor": 34318.7,
+      "valor": 34300.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2015",
-      "valor": 35165.0,
+      "valor": 35200.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2016",
-      "valor": 35992.7,
+      "valor": 36000.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2017",
-      "valor": 37964.1,
+      "valor": 38000.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2018",
-      "valor": 38810.6,
+      "valor": 38800.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2019",
-      "valor": 39393.0,
+      "valor": 39400.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2020",
-      "valor": 40054.4,
+      "valor": 40100.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2021",
-      "valor": 44240.3,
+      "valor": 44300.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2022",
-      "valor": 48465.5,
+      "valor": 48500.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2023",
-      "valor": 48240.3,
+      "valor": 47500.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2024",
-      "valor": 51785.4,
+      "valor": 51800.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     },
     {
       "periodo": "2025",
-      "valor": 53940.8,
+      "valor": 53600.0,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-23T16:39:16Z"
     }
   ],
   "revisoes": [],
-  "assinatura_fonte": "405a732ef511ef3b"
+  "assinatura_fonte": "76d6216defd0416d"
 }

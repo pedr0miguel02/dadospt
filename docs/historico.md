@@ -13,6 +13,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## PIB per capita: quadro das paridades de poder de compra (18 dez.)
+
+- A notícia de 17 dez. (INE: 82,2 % da média da UE em 2025, 82,9 % em 2024; 15.º na zona euro, 18.º na UE) não batia
+  com a página PIB per capita (81,4 % e 82,3 %), que lia o quadro das contas nacionais `nama_10_pc` (paridades mais
+  antigas, valores de Portugal sem mudança desde outubro). A página e a vista Em € PPC passam para `prc_ppp_ind_1`
+  (PIB, `VI_PPS_EU27_2020_HAB` e `EXP_PPS_EU27_2020_HAB`), o quadro do indicador principal do Eurostat (`tec00114`),
+  com a Zona Euro EA21. O Eurostat publica o índice em números inteiros: 83 % em 2024, 82 % em 2025 (provisório),
+  18.º na UE e 15.º na zona euro, como na notícia; o € PPC vem arredondado às centenas. Valores conferidos com a API
+  (1 798, sem diferenças). Nota do gráfico Riqueza e desigualdade atualizada.
+
 ## Mapa dos epicentros na secção dos sismos (18 dez.)
 
 - A pedido do autor, a secção dos sismos (página Meteorologia) passa a ter o mapa dos epicentros, nas duas zonas em que o
