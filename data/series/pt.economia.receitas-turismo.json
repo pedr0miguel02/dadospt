@@ -37,12 +37,12 @@
     "url_valor": "https://bpstat.bportugal.pt/serie/12511581"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-11-19T10:30:00Z",
-    "recolhido_em": "2026-11-21T20:07:07Z",
-    "ultima_verificacao": "2026-12-15T06:17:37Z",
-    "ultima_tentativa": "2026-12-15T06:17:37Z",
-    "proxima_publicacao_esperada": "2026-12-22"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-18T10:30:00Z",
+    "recolhido_em": "2026-12-18T11:17:48Z",
+    "ultima_verificacao": "2026-12-18T11:17:48Z",
+    "ultima_tentativa": "2026-12-18T11:17:48Z",
+    "proxima_publicacao_esperada": "2027-01-21"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -2185,7 +2185,7 @@
     },
     {
       "periodo": "2025-09",
-      "valor": 2444.96,
+      "valor": 2444.95,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
     },
@@ -2233,7 +2233,7 @@
     },
     {
       "periodo": "2026-05",
-      "valor": 2547.31,
+      "valor": 2547.32,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
     },
@@ -2245,13 +2245,13 @@
     },
     {
       "periodo": "2026-07",
-      "valor": 2451.08,
+      "valor": 2450.77,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
     },
     {
       "periodo": "2026-08",
-      "valor": 2443.48,
+      "valor": 2444.67,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
     },
@@ -2260,8 +2260,39 @@
       "valor": 2532.1,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 2578.07,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-18T11:17:48Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2025-09",
+      "valor_anterior": 2444.96,
+      "valor_novo": 2444.95,
+      "detetada_em": "2026-12-18T11:17:48Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 2547.31,
+      "valor_novo": 2547.32,
+      "detetada_em": "2026-12-18T11:17:48Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 2451.08,
+      "valor_novo": 2450.77,
+      "detetada_em": "2026-12-18T11:17:48Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 2443.48,
+      "valor_novo": 2444.67,
+      "detetada_em": "2026-12-18T11:17:48Z"
+    }
+  ],
   "assinatura_fonte": "4fa16c3f1eadc75e"
 }
