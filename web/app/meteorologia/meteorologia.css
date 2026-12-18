@@ -74,8 +74,12 @@
 .sm-numeros dt { font-size: 0.76rem; color: var(--tinta-3); }
 .sm-numeros dd { margin: 0; font-size: 1.3rem; font-weight: 780; font-variant-numeric: tabular-nums; }
 .sm-numeros dd small { display: block; font-size: 0.74rem; font-weight: 500; color: var(--tinta-2); }
-.sm-quadro { min-height: 3em; padding: 10px 14px; border-radius: 12px; background: var(--superficie); font-size: 0.88rem; line-height: 1.45; }
+/* Altura reservada para o texto mais comprido (sismo sentido, com as coordenadas): o que está por baixo não salta
+   quando se passa o rato por um ponto */
+.sm-quadro { min-height: calc(3 * 1.45em + 20px); padding: 10px 14px; border-radius: 12px; background: var(--superficie); font-size: 0.88rem; line-height: 1.45; }
 .sm-quadro p { margin: 0; }
+@media (max-width: 900px) { .sm-quadro { min-height: calc(4 * 1.45em + 20px); } }
+@media (max-width: 560px) { .sm-quadro { min-height: calc(6 * 1.45em + 20px); } }
 .sm-ajuda { color: var(--tinta-3); }
 .sm-grafico { touch-action: pan-y; }
 .sm-grafico svg { display: block; width: 100%; height: auto; cursor: crosshair; }

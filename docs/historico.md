@@ -27,6 +27,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
   (desenho, cerca de 60 KB comprimido, só se carrega quando a secção chega perto do ecrã). Fontes e licenças atualizadas.
 - A secção tem agora a sua nota de fonte (IPMA e Natural Earth): a imagem de partilha da secção dizia «observações das
   estações meteorológicas», a fonte do painel do tempo. No tema escuro, os pontos do continente ficam mais claros.
+- O quadro do sismo escolhido tem a altura do texto mais comprido (3, 4 ou 6 linhas, conforme a largura): o mapa, o
+  gráfico e a lista já não saltam quando se passa o rato por um ponto (no Safari estreito, o salto fazia falhar o clique
+  na lista dos sentidos).
 
 ## Três indicadores novos sobre jovens e habitação (17 dez., noite)
 
