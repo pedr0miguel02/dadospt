@@ -1,7 +1,7 @@
 {
   "fonte": "Autoridade Tributária e Aduaneira, Portal das Finanças: Consultar Taxas IMI/CA por Município e Ano",
   "url": "https://www.portaldasfinancas.gov.pt/pt/main.jsp?body=/imi/consultarTaxasIMIForm.jsp",
-  "ultima_verificacao": "2026-12-18T11:23:19Z",
+  "ultima_verificacao": "2026-12-18T14:20:45Z",
   "detalhes_em": {
     "2024": "2026-12-08T17:47:31Z",
     "2025": "2026-12-15T19:22:12Z",
@@ -31145,6 +31145,15 @@
       }
     },
     "2026": {
+      "0101": {
+        "taxa": 0.3,
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
+      },
       "0102": {
         "taxa": 0.3,
         "rusticos": 0.8,
@@ -31425,6 +31434,15 @@
       "0702": {
         "taxa": 0.3,
         "rusticos": 0.8
+      },
+      "0708": {
+        "taxa": 0.325,
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
       },
       "0711": {
         "taxa": 0.35,
@@ -31731,6 +31749,10 @@
         }
       },
       "1209": {
+        "taxa": 0.3,
+        "rusticos": 0.8
+      },
+      "1210": {
         "taxa": 0.3,
         "rusticos": 0.8
       },
@@ -32241,5 +32263,5 @@
       }
     }
   },
-  "atualizado_em": "2026-12-18T11:23:19Z"
+  "atualizado_em": "2026-12-18T14:20:45Z"
 }
