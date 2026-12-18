@@ -41,12 +41,12 @@
     "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012094&lang=PT&Dim2=PT&Dim3=T"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-11-13",
-    "recolhido_em": "2026-11-13T14:41:45Z",
-    "ultima_verificacao": "2026-12-18T11:17:48Z",
-    "ultima_tentativa": "2026-12-18T11:17:48Z",
-    "proxima_publicacao_esperada": "2026-12-15"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-18",
+    "recolhido_em": "2026-12-18T16:57:37Z",
+    "ultima_verificacao": "2026-12-18T16:57:37Z",
+    "ultima_tentativa": "2026-12-18T16:57:37Z",
+    "proxima_publicacao_esperada": "2027-01-14"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -89,21 +89,27 @@
     },
     {
       "periodo": "2026-07",
-      "valor": 7643.0,
+      "valor": 7652.0,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
     },
     {
       "periodo": "2026-08",
-      "valor": 7298.0,
+      "valor": 7317.0,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-10-16T19:58:58Z"
     },
     {
       "periodo": "2026-09",
-      "valor": 7714.0,
+      "valor": 7794.0,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 7348.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-18T16:57:37Z"
     }
   ],
   "revisoes": [
@@ -196,7 +202,25 @@
       "valor_anterior": 7228.0,
       "valor_novo": 7298.0,
       "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 7643.0,
+      "valor_novo": 7652.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 7298.0,
+      "valor_novo": 7317.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor_anterior": 7714.0,
+      "valor_novo": 7794.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
     }
   ],
-  "assinatura_fonte": null
+  "assinatura_fonte": "40a305907c366b57"
 }
