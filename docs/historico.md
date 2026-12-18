@@ -13,6 +13,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Taxa de juro do BCE: mudança já decidida (18 dez.)
+
+- O BCE decidiu a 17 dez. subir as taxas (depósito 2,75 %, refinanciamento 2,90 %), com efeitos a partir de 23 dez.;
+  a série diária do BCE só tem o valor novo nesse dia, e a página mostrava 2,50 % (certo, mas sem aviso).
+- Recolha nova `pipeline/bce_taxas.py` (nas `extras`): lê o quadro oficial das taxas diretoras (linhas «with effect
+  from» depois de hoje) e o canal RSS de comunicados («Monetary policy decisions», até 21 dias antes) e grava
+  `data/bce/taxas-anunciadas.json` só quando muda. Quadro com forma inesperada: falha e fica o ficheiro anterior.
+- A página Taxa de juro do BCE mostra a nota «Já decidido pelo BCE» (`components/banca/DecisaoBce.tsx`,
+  `lib/bce.ts`) enquanto a data de entrada em vigor for depois do último dia da série; com ligação ao comunicado em
+  português. Testes em `test_bce_taxas.py`. Fontes atualizadas.
+
 ## PIB per capita: quadro das paridades de poder de compra (18 dez.)
 
 - A notícia de 17 dez. (INE: 82,2 % da média da UE em 2025, 82,9 % em 2024; 15.º na zona euro, 18.º na UE) não batia

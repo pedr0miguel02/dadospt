@@ -21,6 +21,8 @@ import { PorPais } from "@/components/PorPais";
 import { PorULS } from "@/components/PorULS";
 import { Revisoes } from "@/components/Revisoes";
 import { Composicao } from "@/components/Composicao";
+import { DecisaoBce } from "@/components/banca/DecisaoBce";
+import { decisaoBcePorEntrar } from "@/lib/bce";
 import { CurvaRendimentos } from "@/components/CurvaRendimentos";
 import { QuemInscrito } from "@/components/emprego/QuemInscrito";
 import { SemanasObitos } from "@/components/populacao/SemanasObitos";
@@ -200,6 +202,7 @@ export default async function PaginaIndicador({ params }: Params) {
                 publicado={f.datas.publicado_pela_fonte ?? null}
                 notaData={dataValores.texto}
               />
+              {f.id === "pt.banca.taxa-bce" && (() => { const d = decisaoBcePorEntrar(); return d ? <DecisaoBce d={d} /> : null; })()}
               <EstadoDados estado={f.estado} verificado={f.datas.ultima_verificacao ?? null} proxima={f.datas.proxima_publicacao_esperada ?? null} serie={p} />
             </div>
             <div className="indicador-pe">
