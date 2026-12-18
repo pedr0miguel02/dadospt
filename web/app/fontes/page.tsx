@@ -146,7 +146,8 @@ export default function Fontes() {
               ))}
               <p>
                 Fora das fontes oficiais não há valores, só elementos gráficos: os contornos dos países nos mapas da Europa e
-                do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros) vêm da Natural Earth; os lugares
+                do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros) vêm da Natural Earth, tal como a profundidade
+                do mar no mapa dos sismos; os lugares
                 conhecidos do mapa dos transportes, da Wikidata; as fotografias dos Presidentes da República e dos
                 primeiros-{"⁠"}ministros, da Wikimedia Commons; os desenhos das bandeiras, de dois projetos abertos; e o símbolo de
                 alguns partidos, do sítio oficial do próprio partido. As condições de cada um estão em{" "}
@@ -323,6 +324,7 @@ export default function Fontes() {
                 <li><strong>Feriados municipais</strong>: fixados por deliberação de cada assembleia municipal; os feriados nacionais, pela lei. São factos públicos, sem direitos de autor.</li>
                 <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>
                 <li><strong>Mapa da Europa</strong>: fronteiras da Natural Earth (domínio público), simplificadas.</li>
+                <li><strong>Mapa dos sismos</strong>: terra, fronteiras e profundidade do mar da Natural Earth (domínio público), simplificadas.</li>
                 <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato e convertidas em imagens pequenas. As bandeiras nacionais são do domínio público.</li>
                 <li>
                   <strong>Fotografias dos deputados e dos membros do Governo</strong>: as fotografias oficiais publicadas pela

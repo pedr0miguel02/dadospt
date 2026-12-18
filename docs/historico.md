@@ -13,6 +13,21 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Mapa dos epicentros na secção dos sismos (18 dez.)
+
+- A pedido do autor, a secção dos sismos (página Meteorologia) passa a ter o mapa dos epicentros, nas duas zonas em que o
+  IPMA os separa: «Continente e Madeira» e «Açores» (`components/meteorologia/MapaSismos.tsx`). Em «Todas» aparecem os
+  dois mapas lado a lado (um por baixo do outro no telemóvel); cada zona do seletor mostra só o seu.
+- Pontos com as cores, o tamanho e os anéis do gráfico; a escolha é partilhada: passar o rato ou tocar num ponto do mapa,
+  do gráfico ou da lista dos sentidos acende-o nos três, com uma onda à volta do epicentro (sem animação com movimento
+  reduzido). Na lista dos sentidos, cada sismo é um botão que aproxima o mapa dele. O quadro diz agora as coordenadas.
+- Mapa com zoom (`MapaZoom`), nomes das cidades à medida que se aproxima, quadrícula de 5 em 5 graus e a profundidade do
+  mar em faixas (200, 1000, 2000, 3000 e 4000 m). Terra e mar: Natural Earth 1:10 milhões (domínio público), gerados por
+  `web/scripts/mapa-sismos.py` em `lib/zonasSismos.ts` (zonas e projeção de Mercator, leve) e `lib/mapaSismos.ts`
+  (desenho, cerca de 60 KB comprimido, só se carrega quando a secção chega perto do ecrã). Fontes e licenças atualizadas.
+- A secção tem agora a sua nota de fonte (IPMA e Natural Earth): a imagem de partilha da secção dizia «observações das
+  estações meteorológicas», a fonte do painel do tempo. No tema escuro, os pontos do continente ficam mais claros.
+
 ## Três indicadores novos sobre jovens e habitação (17 dez., noite)
 
 - A pedido do autor, depois do Boletim Económico do Banco de Portugal sobre os jovens e o acesso à habitação. Todos do

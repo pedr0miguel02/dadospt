@@ -211,7 +211,9 @@ export default async function Meteorologia() {
               <Info sobre="os sismos">
                 Os sismos que a rede sísmica do IPMA localizou nos últimos dias no continente e no mar em volta, na Madeira e nos Açores,
                 com a magnitude, a profundidade e a hora (UTC). Os sentidos pela população têm a intensidade máxima que o IPMA indica, na
-                escala de Mercalli modificada. A maioria dos sismos é tão fraca que só os sismógrafos a registam.
+                escala de Mercalli modificada. A maioria dos sismos é tão fraca que só os sismógrafos a registam. O mapa mostra o
+                epicentro de cada sismo (o ponto da superfície por cima do sítio onde começou), com a latitude e a longitude do IPMA,
+                nas duas zonas em que o IPMA os separa. A terra e a profundidade do mar são do Natural Earth (domínio público).
               </Info>
             </TituloSeccao>
             <Sismos sismos={tempo.sismos} />
