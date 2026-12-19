@@ -24,7 +24,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - No telemóvel a página está arrumada numa coluna, e as secções davam tiras altas e estreitas. Com ecrã com menos de
   1000 px, a secção é fotografada na mesma página aberta escondida à largura de computador (1280 px, num iframe:
   `lib/vistaLarga.ts`), com as escolhas feitas na secção (botões, listas, caixas) passadas para lá; se falhar, fica
-  a página à vista. A página escondida não conta nas estatísticas nem recarrega com versão nova.
+  a página à vista. A página escondida não conta nas estatísticas nem recarrega com versão nova. Para isso, os
+  cabeçalhos em `web/vercel.json` passam a deixar a página abrir-se num iframe do próprio site (`frame-ancestors
+  'self'`, `X-Frame-Options: SAMEORIGIN`); outros sites continuam sem poder (o que está em `/incorporar` é à parte).
 - A imagem começa a preparar-se quando o menu de partilha abre (no telemóvel leva uns segundos, e o «Enviar imagem»
   tem de chamar o envio pouco depois do toque).
 - Moldura adaptável (`lib/imagemSeccao.ts`, `comMoldura` em `lib/imagemRanking.ts`): a largura segue o conteúdo
