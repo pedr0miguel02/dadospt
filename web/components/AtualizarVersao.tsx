@@ -7,6 +7,12 @@
  */
 import { useEffect } from "react";
 
+import { instalarRevelar } from "@/lib/revelar";
+import { naVistaLarga } from "@/lib/vistaLarga";
+
+// Logo no arranque, antes de os componentes criarem os seus IntersectionObserver (para as imagens de partilha)
+instalarRevelar();
+
 const VERSAO = process.env.NEXT_PUBLIC_VERSAO ?? "local";
 const AUSENCIA_MINIMA = 60_000;
 const CHAVE = "versao-recarregada";
@@ -27,7 +33,7 @@ async function verificar() {
 
 export function AtualizarVersao() {
   useEffect(() => {
-    if (VERSAO === "local") return;
+    if (VERSAO === "local" || naVistaLarga()) return;
     let escondidaDesde = document.visibilityState === "hidden" ? Date.now() : 0;
     const mudou = () => {
       if (document.visibilityState === "hidden") {

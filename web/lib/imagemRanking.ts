@@ -24,41 +24,45 @@ export interface Moldura {
   bandeira?: { src: string; proporcao: number } | null;
 }
 
-/** Desenha título, subtítulo e rodapé à volta de um painel com a altura pedida. */
-export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ctx: CanvasRenderingContext2D, p: { x: number; y: number; w: number; h: number }) => void): Promise<Blob> {
+/**
+ * Desenha título, subtítulo e rodapé à volta de um painel com a altura pedida. A largura é a das outras imagens
+ * (1200), mas um desenho estreito pode pedir uma imagem mais estreita (quadrada ou ao alto), sem vazios dos lados.
+ * `escala`: píxeis da imagem por unidade (2 nas outras; menos numa imagem muito alta, para caber no limite do iPhone).
+ */
+export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ctx: CanvasRenderingContext2D, p: { x: number; y: number; w: number; h: number }) => void, largura = L, escala = ESCALA): Promise<Blob> {
   await carregarLetra();
   const medir = document.createElement("canvas").getContext("2d");
   if (!medir) throw new Error("Este navegador não consegue desenhar a imagem.");
   const imgBandeira = m.bandeira ? await carregarImagem(m.bandeira.src) : null;
   const wBandeira = imgBandeira && m.bandeira ? Math.round(30 * m.bandeira.proporcao) + 16 : 0;
   letra(medir, 800, 38, "semi-expanded");
-  const tamTitulo = medir.measureText(m.titulo).width > L - 2 * MARGEM - wBandeira ? 32 : 38;
+  const tamTitulo = medir.measureText(m.titulo).width > largura - 2 * MARGEM - wBandeira ? 32 : 38;
   letra(medir, 800, tamTitulo, "semi-expanded");
-  const titulo = partir(medir, m.titulo, L - 2 * MARGEM - wBandeira, 2);
+  const titulo = partir(medir, m.titulo, largura - 2 * MARGEM - wBandeira, 2);
   letra(medir, 400, 19);
-  const sub = partir(medir, m.subtitulo, L - 2 * MARGEM, 2);
+  const sub = partir(medir, m.subtitulo, largura - 2 * MARGEM, 2);
   letra(medir, 600, 17);
-  const dest = m.destaque ? partir(medir, m.destaque, L - 2 * MARGEM, 2) : [];
+  const dest = m.destaque ? partir(medir, m.destaque, largura - 2 * MARGEM, 2) : [];
   letra(medir, 400, 13);
   const wAssinatura = larguraAssinatura(medir, m.endereco) + 10;
   letra(medir, 400, 13);
-  const notas = m.notas?.length ? partir(medir, m.notas.join(" "), L - 2 * MARGEM - wAssinatura, 3) : [];
+  const notas = m.notas?.length ? partir(medir, m.notas.join(" "), largura - 2 * MARGEM - wAssinatura, 3) : [];
   letra(medir, 500, 15);
-  const fonte = partir(medir, m.fonte, L - 2 * MARGEM - wAssinatura, 2);
+  const fonte = partir(medir, m.fonte, largura - 2 * MARGEM - wAssinatura, 2);
 
   const topoPainel = 44 + titulo.length * (tamTitulo + 4) + 18 + sub.length * 26 + (dest.length ? 8 + dest.length * 24 : 0) + 18;
   // A última linha do rodapé (fonte ou notas) e, por baixo, afastada, a conta do X
   const ultimaLinha = notas.length ? 28 + fonte.length * 19 + (notas.length - 1) * 17 : 26 + (fonte.length - 1) * 19;
   const A = topoPainel + alturaPainel + 18 + Math.max(ALTURA_ASSINATURA + 8, ultimaLinha + ESPACO_CONTA_X + 26);
   const tela = document.createElement("canvas");
-  tela.width = L * ESCALA;
-  tela.height = A * ESCALA;
+  tela.width = Math.round(largura * escala);
+  tela.height = Math.round(A * escala);
   const ctx = tela.getContext("2d");
   if (!ctx) throw new Error("Este navegador não consegue desenhar a imagem.");
-  ctx.scale(ESCALA, ESCALA);
+  ctx.scale(escala, escala);
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = c("--pedra");
-  ctx.fillRect(0, 0, L, A);
+  ctx.fillRect(0, 0, largura, A);
 
   let y = 44;
   if (imgBandeira && m.bandeira) {
@@ -84,7 +88,7 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
     for (const t of dest) { y += 18; ctx.fillText(t, MARGEM, y); y += 6; }
   }
 
-  const painel = { x: 40, y: topoPainel, w: L - 80, h: alturaPainel };
+  const painel = { x: 40, y: topoPainel, w: largura - 80, h: alturaPainel };
   ctx.fillStyle = c("--superficie");
   retanguloRedondo(ctx, painel.x, painel.y, painel.w, painel.h, 16);
   ctx.fill();
@@ -101,7 +105,7 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
     notas.forEach((t, i) => ctx.fillText(t, MARGEM, rodape + 28 + fonte.length * 19 + i * 17));
   }
   desenharContaX(ctx, MARGEM, rodape + ultimaLinha + ESPACO_CONTA_X);
-  desenharAssinatura(ctx, L - MARGEM, rodape, m.endereco);
+  desenharAssinatura(ctx, largura - MARGEM, rodape, m.endereco);
 
   return new Promise((resolve, reject) => tela.toBlob((b) => (b ? resolve(b) : reject(new Error("Não foi possível criar a imagem."))), "image/png"));
 }

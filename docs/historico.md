@@ -13,6 +13,34 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Imagens de partilha das secções no telemóvel (19 dez.)
+
+- No iPhone, as imagens de partilha das secções saíam minúsculas e sem bandeiras: o Safari ignora o viewBox do SVG
+  no foreignObject com estas cópias, desenha-as ao tamanho natural num canto do quadro e perde as imagens. A escala
+  passa para um `transform: scale` dentro do foreignObject (`lib/capturaDom.ts`), e o SVG é desenhado três vezes,
+  com pausas, para o Safari ter as imagens prontas. Com o transform, o Safari estraga as sombras de fora (mancha
+  cinzenta ao lado dos botões): nas cópias do Safari passam a filtro `drop-shadow` (só em elementos com fundo); as
+  de dentro ficam. O «zoom» também amplia, mas no Safari muda a medida das letras e parte rótulos em duas linhas.
+- No telemóvel a página está arrumada numa coluna, e as secções davam tiras altas e estreitas. Com ecrã com menos de
+  1000 px, a secção é fotografada na mesma página aberta escondida à largura de computador (1280 px, num iframe:
+  `lib/vistaLarga.ts`), com as escolhas feitas na secção (botões, listas, caixas) passadas para lá; se falhar, fica
+  a página à vista. A página escondida não conta nas estatísticas nem recarrega com versão nova.
+- A imagem começa a preparar-se quando o menu de partilha abre (no telemóvel leva uns segundos, e o «Enviar imagem»
+  tem de chamar o envio pouco depois do toque).
+- Moldura adaptável (`lib/imagemSeccao.ts`, `comMoldura` em `lib/imagemRanking.ts`): a largura segue o conteúdo
+  (760 a 1200 px), o conteúdo pequeno é ampliado até 2 vezes, e a densidade desce nas imagens muito altas para ficar
+  abaixo do limite de píxeis do iPhone.
+- Secções muito altas (listas compridas: hospitais do melhor para o pior, máximos e mínimos do ano, votações, painel
+  de indicadores) arrumam-se em 2 a 4 colunas, cortadas nos espaços entre linhas, para a imagem ficar perto do
+  quadrado; sem cortes bons (um mapa alto), fica numa coluna.
+- O que só se desenha ou anima ao entrar no ecrã (contadores e gráficos dos infográficos) sai a zeros na imagem se
+  ainda não tinha passado pelo ecrã: `lib/revelar.ts` regista os IntersectionObserver da página (instalado no
+  arranque, em `AtualizarVersao.tsx`) e, antes da fotografia, dá como à vista os da secção e espera pelas animações;
+  depois repõe o estado verdadeiro. Na fotografia, `content-visibility: auto` (grupos do painel) fica desenhado.
+- Também: o título só com uma ligação ao lado (concelhos, distritos, regiões) passa a usar o bloco à volta (que tem
+  o seu próprio botão de partilha do mapa); o que vem antes do título na mesma caixa fica de fora (a caixa de escolher
+  o hospital); traços só de alguns lados da secção (separadores) ficam de fora da imagem.
+
 ## Desemprego dos imigrantes: nomes das linhas (18 dez.)
 
 - Com as linhas por país de nascimento, a linha principal chamava-se «Portugal» e parecia o país todo; é a dos

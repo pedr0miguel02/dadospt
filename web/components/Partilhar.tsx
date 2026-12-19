@@ -83,6 +83,20 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
   const [manual, setManual] = useState<string | null>(null);
   const caixa = useRef<HTMLElement>(null);
   const botao = useRef<HTMLButtonElement>(null);
+  // A imagem começa a preparar-se quando o menu abre: no telemóvel pode levar uns segundos (lib/vistaLarga.ts) e o
+  // «Enviar imagem» tem de chamar o envio pouco depois do toque. Ao fechar o menu, esquece-se (a página pode mudar).
+  const pedido = useRef<Promise<Blob> | null>(null);
+  const preparar = () => {
+    if (!pedido.current) {
+      pedido.current = imagem();
+      pedido.current.catch(() => { pedido.current = null; });
+    }
+    return pedido.current;
+  };
+  useEffect(() => {
+    if (aberto) void preparar().catch(() => {});
+    else pedido.current = null;
+  }, [aberto]); // eslint-disable-line react-hooks/exhaustive-deps
   const menu = useRef<HTMLElement>(null);
   const Caixa = emLinha ? "span" : "div";
   const Estado = emLinha ? "span" : "p";
@@ -137,7 +151,7 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
   const guardarImagem = async () => {
     setOcupado(true);
     try {
-      descarregar(await imagem(), nomeFicheiro());
+      descarregar(await preparar(), nomeFicheiro());
       setEstado("Imagem guardada.");
       fechar();
     } catch {
@@ -150,7 +164,7 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
   const enviarImagem = async () => {
     setOcupado(true);
     try {
-      const ficheiro = new File([await imagem()], nomeFicheiro(), { type: "image/png" });
+      const ficheiro = new File([await preparar()], nomeFicheiro(), { type: "image/png" });
       const url = ligacao?.();
       const nome = semJuntor(titulo);
       await navigator.share({ files: [ficheiro], title: nome, text: url ? `${nome}\n${url}` : nome });

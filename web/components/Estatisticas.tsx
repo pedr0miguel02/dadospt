@@ -6,6 +6,8 @@
  */
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 
+import { naVistaLarga } from "@/lib/vistaLarga";
+
 export const CHAVE_SEM_ESTATISTICAS = "sem-estatisticas";
 
 /** O navegador envia o sinal Global Privacy Control? */
@@ -27,6 +29,8 @@ export function semEstatisticas(): boolean {
 }
 
 function antesDeEnviar(evento: BeforeSendEvent): BeforeSendEvent | null {
+  // A página aberta escondida para as imagens de partilha no telemóvel (lib/vistaLarga.ts) não é uma visita
+  if (naVistaLarga()) return null;
   return comSinalGPC() || semEstatisticas() ? null : evento;
 }
 

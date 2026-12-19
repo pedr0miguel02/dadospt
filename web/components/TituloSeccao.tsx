@@ -26,7 +26,8 @@ function textoLimpo(el: Element | null | undefined): string {
     if (n.nodeType !== Node.ELEMENT_NODE) return;
     const e = n as Element;
     if (e.matches(FORA_DO_TEXTO)) return;
-    const bloco = !/^inline/.test(getComputedStyle(e).display);
+    // (no documento do elemento: pode ser a página larga, num iframe)
+    const bloco = !/^inline/.test((e.ownerDocument.defaultView ?? window).getComputedStyle(e).display);
     if (bloco) partes.push(" ");
     e.childNodes.forEach(ler);
     if (bloco) partes.push(" ");
@@ -51,20 +52,25 @@ function fonteDaSeccao(seccao: Element): Element | null {
  * seguinte, quando a mesma secção tem vários títulos.
  */
 function partes(h: HTMLHeadingElement): { contentor: HTMLElement; fora: Set<Element> } {
-  const contentor = (h.closest("section") as HTMLElement | null) ?? (h.parentElement as HTMLElement);
+  let contentor = (h.closest("section") as HTMLElement | null) ?? (h.parentElement as HTMLElement);
+  if (!h.closest("section")) {
+    // Título numa cabeça só com ele e uma ligação (os territórios): a secção é o elemento à volta, com o mapa
+    const alto = h.getBoundingClientRect().height;
+    while (alto > 0 && contentor.getBoundingClientRect().height < alto * 2.5 && contentor.parentElement
+      && !/^(MAIN|BODY|ARTICLE)$/.test(contentor.parentElement.tagName)) contentor = contentor.parentElement;
+  }
   const fora = new Set<Element>();
   const outros = Array.from(contentor.querySelectorAll(".titulo-partilhavel")).filter((o) => o !== h);
   const doMesmo = outros.filter((o) => ((o.closest("section") as HTMLElement | null) ?? o.parentElement) === contentor);
-  if (doMesmo.length) {
-    // O filho do contentor onde está o título e os seguintes, até ao próximo título
-    let bloco: Element = h;
-    while (bloco.parentElement && bloco.parentElement !== contentor) bloco = bloco.parentElement;
-    const filhos = Array.from(contentor.children);
-    const i = filhos.indexOf(bloco);
-    let fim = filhos.length;
-    for (let j = i + 1; j < filhos.length; j++) if (doMesmo.some((o) => filhos[j] === o || filhos[j].contains(o))) { fim = j; break; }
-    filhos.forEach((f, j) => { if (j < i || j >= fim) fora.add(f); });
-  }
+  // O filho do contentor onde está o título e os seguintes, até ao próximo título: o que vem antes do título é de
+  // outra coisa (no hospital, a caixa para escolher a unidade, antes da lista ordenada)
+  let bloco: Element = h;
+  while (bloco.parentElement && bloco.parentElement !== contentor) bloco = bloco.parentElement;
+  const filhos = Array.from(contentor.children);
+  const i = filhos.indexOf(bloco);
+  let fim = filhos.length;
+  for (let j = i + 1; j < filhos.length; j++) if (doMesmo.some((o) => filhos[j] === o || filhos[j].contains(o))) { fim = j; break; }
+  filhos.forEach((f, j) => { if (j < i || j >= fim) fora.add(f); });
   return { contentor, fora };
 }
 
@@ -106,14 +112,38 @@ function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadi
       );
     }
     const { desenharSeccao } = await import("@/lib/imagemSeccao");
-    return desenharSeccao({
-      alvo: s,
+    const base = {
       titulo: nomeTitulo(),
       subtitulo: nomePagina(),
       fonte: fonte || "Lusómetro, a partir das fontes indicadas na página.",
       endereco: enderecoDe(window.location.pathname),
-      excluir: (el) => el === h || el === notaFonte || fora.has(el) || el.matches(".partilhar, .partilhar-seccao, .info, .sr-only, .mapa-zoom-botoes, .mapa-zoom-aviso, [data-sem-imagem]"),
-    });
+    };
+    const excluirEm = (hh: Element, nota: Element | null, foraDe: Set<Element>) => (el: Element) =>
+      el === hh || el === nota || foraDe.has(el) || el.matches(".partilhar, .partilhar-seccao, .info, .sr-only, .mapa-zoom-botoes, .mapa-zoom-aviso, [data-sem-imagem]");
+    // No telemóvel, a secção fotografa-se na mesma página aberta à largura de computador (lib/vistaLarga.ts): a
+    // imagem sai como no computador e não como uma tira alta e estreita. Se falhar, fica a página à vista.
+    const { ECRA_ESTREITO, abrirVistaLarga } = await import("@/lib/vistaLarga");
+    if (window.innerWidth < ECRA_ESTREITO) {
+      const vista = await abrirVistaLarga(h, (x) => partes(x).contentor).catch(() => null);
+      if (vista) {
+        try {
+          const { contentor: s2, fora: fora2 } = partes(vista.titulo);
+          return await desenharSeccao({ ...base, alvo: s2, excluir: excluirEm(vista.titulo, fonteDaSeccao(s2), fora2) });
+        } catch {
+          // segue para a página à vista
+        } finally {
+          vista.fechar();
+        }
+      }
+    }
+    // O que ainda não passou pelo ecrã (contadores, gráficos que crescem) fica desenhado até ao fim
+    const { revelarDentro } = await import("@/lib/revelar");
+    const repor = await revelarDentro(s);
+    try {
+      return await desenharSeccao({ ...base, alvo: s, excluir: excluirEm(h, notaFonte, fora) });
+    } finally {
+      repor();
+    }
   };
 
   return (

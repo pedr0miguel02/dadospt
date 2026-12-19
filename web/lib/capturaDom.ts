@@ -5,6 +5,9 @@
  *
  * As imagens de partilha são sempre claras: se a página estiver escura, o tema claro aplica-se só durante a cópia
  * dos estilos, que é síncrona (o ecrã não chega a mudar).
+ *
+ * O elemento pode estar noutro documento da mesma origem (a página aberta à largura de computador num iframe
+ * escondido, no telemóvel: components/TituloSeccao.tsx): os estilos e os endereços vêm sempre do documento dele.
  */
 
 type Estilos = Map<string, string>;
@@ -131,12 +134,58 @@ interface Opcoes {
   escala: number;
 }
 
+/** Safari (e todos os navegadores do iPhone, que usam o motor dele). */
+const SAFARI = typeof navigator !== "undefined" && navigator.vendor === "Apple Computer, Inc.";
+
+/** Separa uma lista de sombras pelas vírgulas de fora dos parêntesis (as cores rgba têm vírgulas). */
+function sombras(valor: string): string[] {
+  const lista: string[] = [];
+  let nivel = 0, atual = "";
+  for (const c of valor) {
+    if (c === "(") nivel++;
+    if (c === ")") nivel--;
+    if (c === "," && nivel === 0) { lista.push(atual.trim()); atual = ""; } else atual += c;
+  }
+  if (atual.trim()) lista.push(atual.trim());
+  return lista;
+}
+
+/**
+ * No Safari, as sombras de fora («box-shadow» sem «inset»), ampliadas pelo transform, saem como uma mancha cinzenta
+ * ao lado do elemento. As de dentro saem bem e ficam; as de fora passam a filtro «drop-shadow», que o Safari
+ * desenha bem. O filtro segue o contorno do que se vê, por isso só se usa em elementos com fundo (nos outros
+ * sombrearia as letras) e não tem espalhamento: um espalhamento negativo encolhe o desfoque na mesma medida.
+ * Devolve as regras a pôr no lugar de «box-shadow» e «filter».
+ */
+function sombrasParaSafari(caixa: string, filtro: string, fundo: string): string[] {
+  const dentro: string[] = [], fora: string[] = [];
+  for (const s of sombras(caixa)) {
+    if (/\binset\b/.test(s)) { dentro.push(s); continue; }
+    const medidas = s.match(/-?[\d.]+px/g);
+    if (!medidas || medidas.length < 3) continue;
+    const [x, y, desfoque, espalhamento = 0] = medidas.map(parseFloat);
+    const cor = s.replace(/-?[\d.]+px/g, "").trim() || "rgba(0, 0, 0, 0.3)";
+    fora.push(`drop-shadow(${cor} ${x}px ${y}px ${Math.max(0, desfoque + Math.min(0, espalhamento))}px)`);
+  }
+  const transparente = /^(transparent|rgba\([^)]*,\s*0\))$/.test(fundo.trim());
+  const regras = [`box-shadow:${dentro.length ? dentro.join(", ") : "none"}`];
+  const filtros = [filtro && filtro !== "none" ? filtro : "", transparente ? "" : fora.join(" ")].filter(Boolean);
+  if (filtros.length) regras.push(`filter:${filtros.join(" ")}`);
+  return regras;
+}
+
 /** Copia o elemento e devolve o canvas com o desenho, à escala pedida. */
 export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: HTMLCanvasElement; largura: number; altura: number }> {
-  const raiz = document.documentElement;
+  const doc = alvo.ownerDocument;
+  const win = doc.defaultView ?? window;
+  const getComputedStyle = (el: Element, pseudo?: string) => win.getComputedStyle(el, pseudo);
+  const location = win.location;
+  const raiz = doc.documentElement;
   const temaAntes = raiz.getAttribute("data-theme");
-  const semTransicoes = document.createElement("style");
-  semTransicoes.textContent = "*,*::before,*::after{transition:none!important}";
+  const semTransicoes = doc.createElement("style");
+  // Sem transições; e com tudo desenhado: o que tem «content-visibility: auto» (os grupos do painel de indicadores)
+  // fica por desenhar enquanto está fora do ecrã, e sairia vazio na imagem
+  semTransicoes.textContent = "*,*::before,*::after{transition:none!important}*{content-visibility:visible!important}";
   const pseudo: string[] = [];
   const imagens: { el: Element; atributo: string; url: string }[] = [];
   const urlsCss: { el: HTMLElement | SVGElement; prop: string; valor: string }[] = [];
@@ -147,7 +196,7 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
   let copia: Element;
 
   // --- 1. Cópia síncrona, com o tema claro (o ecrã não muda durante uma tarefa síncrona) ---------------------------
-  document.head.appendChild(semTransicoes);
+  doc.head.appendChild(semTransicoes);
   if (temaAntes !== "light") raiz.setAttribute("data-theme", "light");
   try {
     const caixa = alvo.getBoundingClientRect();
@@ -165,6 +214,11 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
           continue;
         }
         css.push(`${p}:${v}`);
+      }
+      const caixa = meu.get("box-shadow");
+      if (SAFARI && caixa && caixa !== "none") {
+        return [...css.filter((c) => !/^(box-shadow|filter):/.test(c)),
+          ...sombrasParaSafari(caixa, meu.get("filter") ?? "none", meu.get("background-color") ?? "transparent")];
       }
       return css;
     };
@@ -214,7 +268,14 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
       } else if (he.scrollHeight > he.clientHeight + 1 && /auto|scroll/.test(cs.overflowY) && el !== alvo) {
         css.push("overflow:visible", `height:${he.scrollHeight}px`, "max-height:none");
       }
-      if (el === alvo) css.push("margin:0", "position:relative", "left:0", "top:0", "transform:none");
+      if (el === alvo) {
+        css.push("margin:0", "position:relative", "left:0", "top:0", "transform:none");
+        // Traços só de alguns lados da secção separam-na das outras na página (em cima, ou entre colunas): na imagem
+        // ficam de fora (com eles, os espaços vazios à volta não se cortavam). Uma caixa com os quatro lados fica.
+        const lados = ["top", "right", "bottom", "left"] as const;
+        const comTraco = lados.filter((l) => parseFloat(cs.getPropertyValue(`border-${l}-width`)) > 0);
+        if (comTraco.length && comTraco.length < 4) comTraco.forEach((l) => css.push(`border-${l}-color:transparent`));
+      }
       novo.setAttribute("style", css.join(";"));
 
       // ::before e ::after
@@ -226,17 +287,25 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
         novo.setAttribute("class", `${novo.getAttribute("class") ?? ""} ${classe}`.trim());
         const pm = lerEstilos(ps);
         const baseSpan = estiloPorDefeito(document.createElement("span"));
-        const regras = [...pm].filter(([p, v]) => v !== baseSpan.get(p) || v !== meu.get(p) || p === "content").map(([p, v]) => `${p}:${v}`);
+        let regras = [...pm].filter(([p, v]) => v !== baseSpan.get(p) || v !== meu.get(p) || p === "content").map(([p, v]) => `${p}:${v}`);
+        const sombraPs = pm.get("box-shadow");
+        if (SAFARI && sombraPs && sombraPs !== "none") {
+          regras = [...regras.filter((c) => !/^(box-shadow|filter):/.test(c)),
+            ...sombrasParaSafari(sombraPs, pm.get("filter") ?? "none", pm.get("background-color") ?? "transparent")];
+        }
         pseudo.push(`.${classe}${qual}{${regras.join(";")}}`);
       }
 
       // Valores dos campos e imagens
-      if (el instanceof HTMLInputElement) {
-        if (el.type === "checkbox" || el.type === "radio") { if (el.checked) novo.setAttribute("checked", ""); else novo.removeAttribute("checked"); }
-        else novo.setAttribute("value", el.value);
+      // (pelo nome, não por instanceof: o elemento pode ser de outro documento)
+      if (nome === "input") {
+        const inp = el as HTMLInputElement;
+        if (inp.type === "checkbox" || inp.type === "radio") { if (inp.checked) novo.setAttribute("checked", ""); else novo.removeAttribute("checked"); }
+        else novo.setAttribute("value", inp.value);
       }
-      if (el instanceof HTMLOptionElement && el.selected) novo.setAttribute("selected", "");
-      if (el instanceof HTMLImageElement && (el.currentSrc || el.src)) imagens.push({ el: novo, atributo: "src", url: el.currentSrc || el.src });
+      if (nome === "option" && (el as HTMLOptionElement).selected) novo.setAttribute("selected", "");
+      const im = el as HTMLImageElement;
+      if (nome === "img" && (im.currentSrc || im.src)) imagens.push({ el: novo, atributo: "src", url: im.currentSrc || im.src });
       if (nome === "image" && el.namespaceURI === NS_SVG) {
         const href = el.getAttribute("href") ?? el.getAttribute("xlink:href");
         if (href) imagens.push({ el: novo, atributo: "href", url: new URL(href, location.href).href });
@@ -257,7 +326,7 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
     for (const u of Array.from(copia.querySelectorAll("use"))) {
       const ref = (u.getAttribute("href") ?? u.getAttribute("xlink:href") ?? "").replace(/^.*#/, "");
       if (!ref || copia.querySelector(`[id="${CSS.escape(ref)}"]`)) continue;
-      const original = document.getElementById(ref);
+      const original = doc.getElementById(ref);
       if (!original) continue;
       const defs = document.createElementNS(NS_SVG, "svg");
       defs.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
@@ -287,32 +356,41 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
   const letras = await letrasEmbutidas();
 
   // --- 3. SVG e canvas ---------------------------------------------------------------------------------------------
+  let escala = o.escala;
+  if (o.larguraMaxima) escala = Math.min(escala, o.larguraMaxima / largura);
+  escala = Math.min(escala, Math.sqrt(16e6 / (largura * altura))); // até 16 milhões de píxeis (o limite do iPhone)
+  const W = Math.round(largura * escala), H = Math.round(altura * escala);
+  // A escala vai num transform CSS dentro do foreignObject, e não no viewBox do SVG: o Safari (iPhone incluído)
+  // ignora o viewBox no foreignObject com estas cópias, desenha-as ao tamanho natural num canto e perde as
+  // imagens (as bandeiras); com o transform desenha tudo, nos dois navegadores. (O «zoom» também amplia, mas no
+  // Safari muda a medida das letras e parte rótulos em duas linhas.)
   const embrulho = document.createElementNS(NS_XHTML, "div");
-  embrulho.setAttribute("style", `width:${largura}px;height:${altura}px;overflow:visible`);
+  embrulho.setAttribute("style", `width:${largura}px;height:${altura}px;overflow:visible;transform:scale(${escala});transform-origin:0 0`);
   const estilo = document.createElementNS(NS_XHTML, "style");
   estilo.textContent = `${letras}\n${pseudo.join("\n")}`;
   embrulho.appendChild(estilo);
   embrulho.appendChild(copia!);
   const xhtml = new XMLSerializer().serializeToString(embrulho);
 
-  let escala = o.escala;
-  if (o.larguraMaxima) escala = Math.min(escala, o.larguraMaxima / largura);
-  escala = Math.min(escala, Math.sqrt(30e6 / (largura * altura))); // até 30 milhões de píxeis
-  const W = Math.round(largura * escala), H = Math.round(altura * escala);
-  const svg = `<svg xmlns="${NS_SVG}" width="${W}" height="${H}" viewBox="0 0 ${largura} ${altura}"><foreignObject x="0" y="0" width="${largura}" height="${altura}">${xhtml}</foreignObject></svg>`;
+  const svg = `<svg xmlns="${NS_SVG}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><foreignObject x="0" y="0" width="${W}" height="${H}">${xhtml}</foreignObject></svg>`;
 
   const img = new Image();
   img.width = W;
   img.height = H;
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await img.decode();
-  // O Safari às vezes só aplica as letras embutidas à segunda vez
-  await new Promise((r) => setTimeout(r, 60));
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Este navegador não consegue desenhar a imagem.");
-  ctx.drawImage(img, 0, 0, W, H);
+  // O Safari só desenha as imagens de dentro do SVG (bandeiras, símbolos) e às vezes as letras embutidas depois de
+  // o SVG já ter sido desenhado uma vez: desenha-se, espera-se e volta-se a desenhar (nos outros navegadores, a
+  // segunda vez dá o mesmo).
+  for (let vez = 0; vez < 3; vez++) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    if (vez < 2) await new Promise((r) => setTimeout(r, 120));
+  }
   return { canvas, largura, altura };
 }
