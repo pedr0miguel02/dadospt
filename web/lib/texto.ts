@@ -75,3 +75,6 @@ export function valoresDePortugal(nome: string, id: string): boolean {
 export function nomeEmPortugal(nome: string, id: string): string {
   return /\b(Portugal|Zona Euro|euro|BCE)\b|€STR/.test(nome) || id.startsWith("zona-euro.") ? nome : `${nome} em Portugal`;
 }
+
+/** Um nome com uma palavra que não cabe num título grande ao lado do brasão, no telemóvel (Entroncamento). */
+export const nomeComprido = (nome: string) => nome.split(/[\s-]+/).some((p) => p.length > 11);

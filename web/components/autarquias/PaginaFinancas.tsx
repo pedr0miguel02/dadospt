@@ -4,6 +4,7 @@
  */
 import Link from "@/components/Ligacao";
 
+import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { BalancoCamara } from "@/components/autarquias/BalancoCamara";
@@ -16,6 +17,8 @@ import { DezPessoas, LinhasSexo } from "@/components/autarquias/Pessoal";
 import { TabelaCamaras, type LinhaCamara } from "@/components/autarquias/TabelaCamaras";
 import { TransferenciasOE } from "@/components/autarquias/TransferenciasOE";
 import { anosDivida, receitaPorAno, trimestreDe, type DadosAutarquias, type DadosContas, type DadosFfd, type DadosTrabalhadores } from "@/lib/autarquias";
+import { NuvemPercentagem } from "@/components/graficos/NuvemPercentagem";
+import { analiseContas } from "@/lib/analiseContas";
 import { comBrasao } from "@/lib/brasoes";
 import { MESES, MESES_CURTOS } from "@/lib/calendario";
 import { balancoDaCamara, camarasSemContas, camarasSemTipos, dadosOE, historicoDaCamara, TODAS } from "@/lib/contasLongas";
@@ -127,6 +130,9 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
   const historico = historicoDaCamara(TODAS);
   const balanco = balancoDaCamara(TODAS);
   const oe = dadosOE();
+  const analise = analiseContas(TODAS);
+  // Que parte do limite da dívida usa cada câmara
+  const usoLimite = Object.entries(divida).filter(([c, v]) => porCodigo.has(c) && v.limite > 0).map(([c, v]) => ({ codigo: c, nome: porCodigo.get(c)!.nome, valor: (v.relevante / v.limite) * 100, href: `/financas-das-camaras/${porCodigo.get(c)!.slug}` }));
   const anoOE = oe ? Object.keys(oe.totais).sort().at(-1) : undefined;
   const nomes = (cs: string[]) => cs.map(nomeDe).sort((a, b) => a.localeCompare(b, "pt")).join(", ").replace(/, ([^,]*)$/, " e $1");
   const faltas = [
@@ -178,6 +184,16 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
           </div>
         )}
       </dl>
+
+      {analise.length > 2 && (
+        <section className="parlamento-seccao" aria-labelledby="cm-analise">
+          <TituloSeccao id="cm-analise">
+            O que os números dizem
+            <Info sobre="esta análise">Frases escritas automaticamente a partir das contas publicadas das 308 câmaras, somadas. Mudam quando a DGAL publica dados novos.</Info>
+          </TituloSeccao>
+          <Analise itens={analise} />
+        </section>
+      )}
 
       {contas && anoContas && Object.keys(valoresContas).length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-dinheiro">
@@ -318,6 +334,17 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         />
       </section>
 
+      <section className="parlamento-seccao" aria-labelledby="cm-limite">
+        <TituloSeccao id="cm-limite">
+          Que parte do limite da dívida usa cada câmara
+          <Info sobre="o limite da dívida">
+            A dívida que conta para o limite, a dividir pelo limite da Lei n.º 73/2013 (1,5 vezes a média da receita corrente dos três anos
+            anteriores), no fim de {ano}. Quem passa os 100 % está acima do limite. Os dois valores são os que a DGAL publica.
+          </Info>
+        </TituloSeccao>
+        <NuvemPercentagem pontos={usoLimite} rotulo={`Parte do limite da dívida usada por cada câmara no fim de ${ano}`} />
+      </section>
+
       {acima.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-acima">
           <TituloSeccao id="cm-acima">
@@ -377,7 +404,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
               câmara está na página das contas de cada uma. O Fundo de Financiamento da Descentralização é pago à parte.
             </Info>
           </TituloSeccao>
-          <TransferenciasOE fundos={oe.totais[anoOE]} />
+          <TransferenciasOE fundos={oe.totais[anoOE]} ano={anoOE} />
         </section>
       )}
 

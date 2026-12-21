@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { BolhasMudanca } from "@/components/graficos/BolhasMudanca";
 import { Seletor } from "@/components/Seletor";
 import { SeletorPeriodo } from "@/components/SeletorPeriodo";
 import type { ContasDetalhe } from "@/lib/contasCamaras";
@@ -15,7 +16,7 @@ import { euros } from "@/lib/euros";
 const FORA = new Set(["1600000000"]);
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const nivel = (c: string) => { let n = 5; while (n > 1 && c.slice(2 * (n - 1), 2 * n) === "00") n--; return n; };
-const QUANTAS = 8;
+const QUANTAS = 6;
 
 /** Nomes que só se percebem com a rubrica de cima («Administração local: continente»). */
 const VAGOS = /^(outr[oa]s?|p[úu]blicas?|privadas?|continente|estado|diversas?|regi[ãa]o aut[óo]noma.*|servi[çc]os e fundos aut[óo]nomos.*|fam[íi]lias)$/i;
@@ -44,7 +45,7 @@ function mudancas(d: ContasDetalhe, lado: "r" | "d", k: number): Mudanca[] {
     .filter((m) => m.diferenca !== 0);
 }
 
-function Lista({ titulo, itens, max, sobe }: { titulo: string; itens: Mudanca[]; max: number; sobe: boolean }) {
+function Lista({ titulo, itens, sobe }: { titulo: string; itens: Mudanca[]; sobe: boolean }) {
   return (
     <div className="mu-coluna">
       <h3>{titulo}</h3>
@@ -54,7 +55,6 @@ function Lista({ titulo, itens, max, sobe }: { titulo: string; itens: Mudanca[];
             <li key={m.codigo}>
               <span className="mu-nome">{m.nome}{m.acima && <small>{m.acima}</small>}</span>
               <span className="mu-dif"><span aria-hidden="true">{sobe ? "↑" : "↓"}</span> {euros(Math.abs(m.diferenca))}</span>
-              <span className="mu-barra" aria-hidden="true"><i style={{ width: `${(Math.abs(m.diferenca) / max) * 100}%` }} /></span>
               <span className="mu-valores">de {euros(m.antes)} para {euros(m.agora)}</span>
             </li>
           ))}
@@ -90,7 +90,11 @@ export function MudancasContas({ codigo }: { codigo: string }) {
   const todas = useMemo(() => (dados ? mudancas(dados, lado, k) : []), [dados, lado, k]);
   const sobem = todas.filter((m) => m.diferenca > 0).sort((a, b) => b.diferenca - a.diferenca).slice(0, QUANTAS);
   const descem = todas.filter((m) => m.diferenca < 0).sort((a, b) => a.diferenca - b.diferenca).slice(0, QUANTAS);
-  const max = Math.max(...[...sobem, ...descem].map((m) => Math.abs(m.diferenca)), 1);
+  // No desenho, as rubricas que mudaram pelo menos meio por cento do que mudou a que mais mudou (as outras não se veriam)
+  const bolhas = useMemo(() => {
+    const max = Math.max(...todas.map((m) => Math.abs(m.diferenca)), 1);
+    return todas.filter((m) => Math.abs(m.diferenca) >= max * 0.005).map((m) => ({ chave: m.codigo, nome: m.nome, onde: m.acima, antes: m.antes, agora: m.agora }));
+  }, [todas]);
   return (
     <div ref={caixa} className="mu">
       {erro ? <p className="arv-espera">Não foi possível carregar as rubricas.</p> : !dados ? <p className="arv-espera">A carregar as rubricas…</p> : (
@@ -99,10 +103,10 @@ export function MudancasContas({ codigo }: { codigo: string }) {
             <Seletor legenda="Ver" valor={lado} opcoes={[{ valor: "d", rotulo: "Despesa" }, { valor: "r", rotulo: "Receita" }]} onMudar={(v) => setLado(v as "r" | "d")} />
             <SeletorPeriodo legenda="Ano" opcoes={anos.slice(1).map((a) => ({ valor: a, rotulo: a }))} valor={anos[k]} onMudar={setAno} />
           </div>
-          <p className="ele-nota">De {anos[k - 1]} para {anos[k]}, em euros.</p>
+          <BolhasMudanca itens={bolhas} formatar={euros} rotulo={`As rubricas da ${lado === "d" ? "despesa" : "receita"} que mudaram de ${anos[k - 1]} para ${anos[k]}`} />
           <div className="mu-colunas">
-            <Lista titulo="O que mais subiu" itens={sobem} max={max} sobe />
-            <Lista titulo="O que mais desceu" itens={descem} max={max} sobe={false} />
+            <Lista titulo={`O que mais subiu de ${anos[k - 1]} para ${anos[k]}`} itens={sobem} sobe />
+            <Lista titulo="O que mais desceu" itens={descem} sobe={false} />
           </div>
         </>
       )}

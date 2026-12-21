@@ -16,6 +16,7 @@ import { MapaDistrito } from "@/components/concelho/MapaDistrito";
 import { Pagina } from "@/components/Pagina";
 import { PerfilTerritorio } from "@/components/PerfilTerritorio";
 import { brasao } from "@/lib/brasoes";
+import { nomeComprido } from "@/lib/texto";
 import { concelhos, DISTRITOS, valoresDoConcelho } from "@/lib/territorio";
 
 import { cartaoConcelho } from "@/lib/cartoes/territorio";
@@ -72,7 +73,7 @@ export default async function PaginaConcelho({ params }: Params) {
           <header className="tema-cabeca">
             <div className="concelho-titulo">
               {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município de ${c.nome}`} />}
-              <h1>{c.nome}</h1>
+              <h1 className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}</h1>
             </div>
             <p className="tema-resumo">
               Concelho {deDistrito(distrito.nome)}. {valores.length} indicadores do INE, cada um com o valor mais recente

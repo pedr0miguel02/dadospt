@@ -8,7 +8,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 import Link from "@/components/Ligacao";
-import { BarrasPeriodos } from "@/components/GraficosPeriodo";
+import { AreasEmpilhadas } from "@/components/graficos/AreasEmpilhadas";
+import { NuvemCamaras } from "@/components/graficos/NuvemCamaras";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -167,10 +168,9 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
   };
   const slug = useMemo(() => new Map(camaras.map((c) => [c.codigo, c])), [camaras]);
   const comNegativos = soma.some((v) => v < 0);
-  // As câmaras com o valor mais alto no ano (a lista completa abre-se por baixo do mapa)
+  // As câmaras com valor no ano, por ordem
   const ordem = Object.entries(valores[anos[k]] ?? {}).filter(([c]) => slug.has(c)).sort((a, b) => b[1] - a[1]);
   const posicao = new Map(ordem.map(([c], i) => [c, i + 1]));
-  const topo = ordem.filter(([, v]) => v > 0).slice(0, 12);
 
   return (
     <div className="cr">
@@ -257,14 +257,17 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
                 </p>
               </div>
               {!comNegativos && (
-                <BarrasPeriodos
+                <AreasEmpilhadas
                   key={id}
-                  periodos={anos.map((a, i) => ({ curto: a.slice(2), longo: a, partes: [soma[i]], linhas: [{ nome: "Soma das câmaras", valor: euros(soma[i]) }, { nome: "Câmaras com valor", valor: String(quantas[i]) }] }))}
-                  classes={["hc-barra"]}
+                  anos={anos}
+                  camadas={[{ chave: id, nome, cor: escolha.lado === "r" ? 1 : escolha.lado === "d" ? 3 : 2, valores: soma }]}
+                  atual={k}
+                  aoMudar={(i) => setAno(anos[i])}
+                  escolhida={null}
+                  aoEscolher={() => {}}
+                  formatar={euros}
                   rotulo={`${nome}: soma das câmaras em cada ano`}
-                  altura={130}
-                  inicial={k}
-                  classe="hc-anos"
+                  altura={190}
                 />
               )}
             </div>
@@ -289,19 +292,15 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
               semValor="Sem valor nesta rubrica"
               quadroExtra={(c) => (slug.get(c) ? <p className="cr-abrir">{posicao.has(c) && <span>{posicao.get(c)}.º valor mais alto de {posicao.size}</span>}<Link href={`/financas-das-camaras/${slug.get(c)!.slug}`}>Ver as contas desta câmara</Link></p> : null)}
             />
-            {topo.length > 0 && (
+            {ordem.length > 5 && (
               <div className="cr-ordem">
-                <h3>{topo.length < 12 ? "Por ordem" : "Os 12 valores mais altos"}, em {anos[k]}</h3>
-                <ol>
-                  {topo.map(([c, v], i) => (
-                    <li key={c}>
-                      <span className="cr-lugar">{i + 1}.º</span>
-                      <Link href={`/financas-das-camaras/${slug.get(c)!.slug}`}>{slug.get(c)!.nome}</Link>
-                      <i style={{ width: `${(v / topo[0][1]) * 100}%` }} aria-hidden="true" />
-                      <b>{peso ? percentagem(v) : euros(v)}</b>
-                    </li>
-                  ))}
-                </ol>
+                <h3>Onde está cada câmara, em {anos[k]}</h3>
+                <NuvemCamaras
+                  pontos={ordem.map(([c, v]) => ({ codigo: c, nome: slug.get(c)!.nome, valor: v, href: `/financas-das-camaras/${slug.get(c)!.slug}` }))}
+                  formatar={peso ? percentagem : euros}
+                  log={!peso && ordem.every(([, v]) => v > 0)}
+                  rotulo={`${nome}, em ${anos[k]}`}
+                />
               </div>
             )}
           </>

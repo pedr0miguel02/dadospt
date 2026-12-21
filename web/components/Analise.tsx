@@ -1,0 +1,10 @@
+/** Frases escritas por regras a partir dos dados: um número ou uma palavra em grande e a frase ao lado. */
+import "@/app/analise.css";
+
+export interface Achado { destaque: string; texto: string }
+
+const negrito = (t: string) => t.split("**").map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : p));
+
+export function Analise({ itens }: { itens: Achado[] }) {
+  return <ul className="an">{itens.map((a) => <li key={a.texto}><b>{a.destaque}</b><p>{negrito(a.texto)}</p></li>)}</ul>;
+}

@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Gráficos com a forma que os dados pedem, e análises automáticas (21 dez., noite)
+
+- Pedido do autor: menos barras. Peças novas em `components/graficos` (cores e ordem escolhidas com o verificador de
+  daltonismo, nos dois temas): áreas empilhadas (a composição ao longo dos anos), mapa de calor (tipo de obra × ano),
+  cem moedas («de cada 100 euros»), bolhas (quanto mudou em percentagem e em dinheiro), cascata (dos rendimentos ao
+  resultado), dois blocos do mesmo tamanho (balanço, mapa de árvore), manómetro e linha (dívida e limite da lei), dias de
+  calendário (prazo de pagamentos), quadrados com desenho (FFD) e nuvem de pontos (as 308 câmaras numa linha).
+- Análises automáticas (`lib/analiseContas.ts`, `components/Analise.tsx`): frases escritas por regras a partir dos dados
+  publicados (posições, pesos, recordes, sequências), sem opinião nem estimativas. Mudam com os dados.
+- Os nomes compridos (Entroncamento) deixam de transbordar no telemóvel ao lado do brasão.
+
 ## Contas das câmaras em detalhe, desde 2003 (21 dez.)
 
 - Página nova para cada câmara, `/financas-das-camaras/<concelho>` (308): receita, despesa e investimento por tipo em cada

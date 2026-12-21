@@ -1,13 +1,11 @@
 "use client";
 
 /**
- * Página do concelho: os impostos municipais (quatro cartões que seguem o mesmo ano) e o Fundo de
- * Financiamento da Descentralização (um ano de cada vez).
+ * Página do concelho: os impostos municipais, em quatro cartões que seguem o mesmo ano.
  */
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { indicePonteiro, usePeriodo } from "@/components/GraficosPeriodo";
-import { SeletorPeriodo } from "@/components/SeletorPeriodo";
 
 const eur = (v: number) => (v >= 999_995_000
   ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
@@ -68,34 +66,6 @@ export function ImpostosCamara({ anos, series }: { anos: string[]; series: Serie
     >
       <ul className="cm-impostos">
         {series.map((s) => <Mini key={s.chave} serie={s} anos={anos} atual={estado.atual} estado={estado} />)}
-      </ul>
-    </div>
-  );
-}
-
-export interface FfdAno { ano: string; areas: { area: string; valor: number }[] }
-
-/** O que o Estado transfere para a câmara em cada área, um ano de cada vez. */
-export function FfdCamara({ anos }: { anos: FfdAno[] }) {
-  const [ano, setAno] = useState(anos[anos.length - 1].ano);
-  const atual = anos.find((a) => a.ano === ano) ?? anos[anos.length - 1];
-  // A mesma escala em todos os anos, para a barra crescer ou encolher de um ano para o outro
-  const max = Math.max(...anos.flatMap((a) => a.areas.map((x) => x.valor)), 1);
-  const todas = [...new Set(anos.flatMap((a) => a.areas.map((x) => x.area)))];
-  return (
-    <div className="cm-ffd-caixa">
-      {anos.length > 1 && <SeletorPeriodo legenda="Ano" opcoes={anos.map((a) => ({ valor: a.ano, rotulo: a.ano }))} valor={atual.ano} onMudar={setAno} />}
-      <ul className="cm-ffd" aria-live="polite">
-        {todas.map((area) => {
-          const v = atual.areas.find((x) => x.area === area)?.valor;
-          return (
-            <li key={area} className={v ? undefined : "vazio"}>
-              <span>{area}</span>
-              <span className="cm-ffd-barra"><span style={{ width: `${((v ?? 0) / max) * 100}%` }} /></span>
-              <b>{v ? eur(v) : "sem verba"}</b>
-            </li>
-          );
-        })}
       </ul>
     </div>
   );

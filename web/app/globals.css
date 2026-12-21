@@ -2939,7 +2939,8 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 
 /* Brasões dos municípios (DGAL) */
 .concelho-titulo { display: flex; align-items: center; gap: 18px; }
-.concelho-titulo h1 { margin: 0; }
+.concelho-titulo h1 { margin: 0; min-width: 0; }
+@media (max-width: 560px) { .concelho-titulo h1.nome-comprido { font-size: 7.3vw; } }
 .concelho-brasao { flex: none; width: auto; height: 84px; filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--tinta) 16%, transparent)); }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .concelho-brasao, :root:where(:not([data-theme="light"])) .fx-brasao { padding: 6px; border-radius: 14px; background: #e9ecef; filter: none; } }
 :root[data-theme="dark"] .concelho-brasao, :root[data-theme="dark"] .fx-brasao { padding: 6px; border-radius: 14px; background: #e9ecef; filter: none; }

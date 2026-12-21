@@ -5,6 +5,7 @@
  */
 import Link from "@/components/Ligacao";
 
+import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
@@ -19,11 +20,13 @@ import { NotaHistorico } from "@/components/autarquias/NotaHistorico";
 import { dividaCamara, ffdCamara, pagamentosCamara, trabalhadoresCamara } from "@/components/autarquias/PartesFinancas";
 import { TransferenciasOE } from "@/components/autarquias/TransferenciasOE";
 import { contasDaCamara, dadosAutarquias, dadosContas, dadosFfd, dadosTrabalhadores, financasDaCamara } from "@/lib/autarquias";
+import { analiseContas } from "@/lib/analiseContas";
 import { brasao } from "@/lib/brasoes";
 import { MESES } from "@/lib/calendario";
 import { balancoDaCamara, camarasSemContas, camarasSemTipos, historicoDaCamara, oeDaCamara } from "@/lib/contasLongas";
 import { cartaoContasCamara } from "@/lib/cartoes/politica";
 import { euros, percentagem } from "@/lib/euros";
+import { nomeComprido } from "@/lib/texto";
 import { DISTRITOS, type Concelho } from "@/lib/territorio";
 
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
@@ -43,8 +46,8 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
   const fluxo = dc ? Object.keys(dc.anos).sort().flatMap((a) => { const x = contasDaCamara(c.codigo, a); return x ? [{ ano: x.ano, receitas: x.receitas, despesas: x.despesas }] : []; }) : [];
   const balanco = balancoDaCamara(c.codigo);
   const oe = oeDaCamara(c.codigo);
-  const divida = dividaCamara(c.codigo, 160);
-  const pagamentos = pagamentosCamara(c.codigo, 120);
+  const divida = dividaCamara(c.codigo);
+  const pagamentos = pagamentosCamara(c.codigo);
   const trabalhadores = trabalhadoresCamara(c.codigo);
   const ffd = ffdCamara(c.codigo);
   const cartao = cartaoContasCamara(c);
@@ -62,6 +65,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
   const faltaContas = Object.entries(camarasSemContas()).filter(([, cs]) => cs.includes(c.codigo)).map(([a]) => a);
   const faltaTipos = Object.entries(camarasSemTipos()).filter(([, cs]) => cs.includes(c.codigo)).map(([a]) => a);
   const aut = dadosAutarquias();
+  const analise = analiseContas(c.codigo);
 
   return (
     <div className="pagina-parlamento pagina-contratos pagina-camaras pagina-contas">
@@ -76,7 +80,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
       <header className="tema-cabeca parlamento-cabeca">
         <div className="concelho-titulo">
           {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município de ${c.nome}`} />}
-          <h1>{c.nome}<span className="ctc-dois">, </span><span className="ctc-titulo-sub">As contas da câmara</span></h1>
+          <h1 className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}<span className="ctc-dois">, </span><span className="ctc-titulo-sub">As contas da câmara</span></h1>
         </div>
         <p className="tema-resumo">
           De onde vem e para onde vai o dinheiro da câmara municipal, rubrica a rubrica{h && <> e ano a ano, de {h.anos[0]} a {h.anos[k]}</>}.{" "}
@@ -123,6 +127,16 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
             </div>
           )}
         </dl>
+      )}
+
+      {analise.length > 2 && (
+        <section className="parlamento-seccao" aria-labelledby="ctc-analise">
+          <TituloSeccao id="ctc-analise">
+            O que os números dizem
+            <Info sobre="esta análise">Frases escritas automaticamente a partir das contas publicadas, com as mesmas regras em todas as câmaras. Mudam quando a DGAL publica dados novos. «O conjunto das câmaras» é a soma das 308.</Info>
+          </TituloSeccao>
+          <Analise itens={analise} />
+        </section>
       )}
 
       {fluxo.length > 0 && (
@@ -186,7 +200,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
               Fundo de Financiamento da Descentralização é pago à parte, pelas competências transferidas.
             </Info>
           </TituloSeccao>
-          <TransferenciasOE fundos={oe.fundos} />
+          <TransferenciasOE fundos={oe.fundos} ano={oe.ano} />
           {ffd && (
             <>
               <h3 className="mt-concelho-sub">Fundo de Financiamento da Descentralização</h3>
@@ -224,7 +238,6 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         </section>
       )}
 
-      <div className="ctc-duas">
       {divida && (
         <section className="parlamento-seccao" aria-labelledby="ctc-divida">
           <TituloSeccao id="ctc-divida">Dívida total</TituloSeccao>
@@ -237,7 +250,6 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
           {pagamentos}
         </section>
       )}
-      </div>
       {trabalhadores && (
         <section className="parlamento-seccao" aria-labelledby="ctc-trabalhadores">
           <TituloSeccao id="ctc-trabalhadores">Trabalhadores</TituloSeccao>

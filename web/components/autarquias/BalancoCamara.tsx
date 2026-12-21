@@ -2,12 +2,14 @@
 
 /**
  * O balanço de uma câmara (ou a soma dos de todas): o que tem (ativo) e de onde isso vem (património líquido e
- * passivo), em duas barras do mesmo tamanho, e as linhas todas em cada ano. Com `tipo="resultados"`, a demonstração
- * dos resultados: os rendimentos e os gastos de cada ano.
+ * passivo), em dois blocos do mesmo tamanho divididos pelas linhas do balanço, e o quadro com todos os anos. E a
+ * demonstração dos resultados, em cascata: dos rendimentos, tirando os gastos, até ao resultado do ano.
  */
 import { useEffect, useRef, useState } from "react";
 
+import { Cascata, type Degrau } from "@/components/graficos/Cascata";
 import { SeletorPeriodo } from "@/components/SeletorPeriodo";
+import { mapaArvore } from "@/lib/desenho";
 import { euros, percentagem } from "@/lib/euros";
 
 type Valores = Record<string, (number | null)[]>;
@@ -62,19 +64,6 @@ const RESULTADOS: Linha[] = [
   { cod: "DRX04", nome: "Resultado líquido do período", total: true },
 ];
 
-/** As partes de cada barra do balanço: somam o total publicado. */
-const PARTES_ATIVO: [string, string, (g: (c: string) => number) => number][] = [
-  ["bl-a1", "Ativos fixos tangíveis", (g) => g("B01")],
-  ["bl-a2", "Outro ativo não corrente", (g) => g("AT11") - g("B01")],
-  ["bl-a3", "Caixa e depósitos", (g) => g("B23")],
-  ["bl-a4", "Outro ativo corrente", (g) => g("AT12") - g("B23")],
-];
-const PARTES_ORIGEM: [string, string, (g: (c: string) => number) => number][] = [
-  ["bl-o1", "Património líquido", (g) => g("PL1")],
-  ["bl-o2", "Passivo não corrente", (g) => g("P11")],
-  ["bl-o3", "Passivo corrente", (g) => g("P12")],
-];
-
 function Quadro({ linhas, anos, valores, atual, legenda }: { linhas: Linha[]; anos: string[]; valores: Valores; atual: number; legenda: string }) {
   const comValores = linhas.filter((l) => l.total || valores[l.cod]?.some((v) => v));
   // Num ecrã estreito, o quadro abre nos anos mais recentes (a primeira coluna fica sempre à vista)
@@ -103,22 +92,37 @@ function Quadro({ linhas, anos, valores, atual, legenda }: { linhas: Linha[]; an
   );
 }
 
-function Barra({ titulo, total, partes, max }: { titulo: string; total: number; partes: { classe: string; nome: string; valor: number }[]; max: number }) {
-  // Um património líquido negativo não cabe na barra: fica só no quadro, com a barra do passivo inteira
-  const positivas = partes.filter((p) => p.valor > 0);
+interface Bloco { chave: string; nome: string; valor: number; classe: string }
+
+/** Um lado do balanço como mapa de árvore: a área de cada retângulo é o valor da linha. */
+function BlocoBalanco({ titulo, total, itens, grupos }: { titulo: string; total: number; itens: Bloco[]; grupos: Bloco[] }) {
+  const rs = mapaArvore(itens, 115, 100);
   return (
-    <div className="bl-lado">
+    <div className="bl-bloco">
       <p className="bl-lado-titulo"><span>{titulo}</span> <b>{euros(total)}</b></p>
-      <div className="bl-barra" style={{ width: `${(positivas.reduce((t, p) => t + p.valor, 0) / max) * 100}%` }} aria-hidden="true">
-        {positivas.map((p) => <span key={p.nome} className={p.classe} style={{ flexGrow: p.valor }} title={`${p.nome}: ${euros(p.valor)}`} />)}
+      <div className="bl-mapa" role="img" aria-label={itens.filter((i) => i.valor > 0).map((i) => `${i.nome}: ${euros(i.valor)}`).join("; ")}>
+        {rs.map(({ x, y, l, a, item }) => {
+          const cabe = l * a > 300 && l > 17 && a > 11;
+          return (
+            <div key={item.chave} className={`bl-ret ${item.classe}${l * a < 1100 ? " pequeno" : ""}`} style={{ left: `${(x / 115) * 100}%`, top: `${y}%`, width: `${(l / 115) * 100}%`, height: `${a}%` }} title={`${item.nome}: ${euros(item.valor)}`}>
+              <span>{cabe && <>{item.nome}<b>{euros(item.valor)}</b><small>{percentagem((item.valor / total) * 100)}</small></>}</span>
+            </div>
+          );
+        })}
       </div>
       <ul className="bl-legenda">
-        {partes.filter((p) => p.valor !== 0).map((p) => (
-          <li key={p.nome}><i className={p.classe} aria-hidden="true" /><span>{p.nome}</span> <b>{euros(p.valor)}</b> {p.valor > 0 && <small>{percentagem((p.valor / total) * 100)}</small>}</li>
-        ))}
+        {grupos.filter((g) => g.valor !== 0).map((g) => <li key={g.chave}><i className={g.classe} aria-hidden="true" /><span>{g.nome}</span> <b>{euros(g.valor)}</b> {g.valor > 0 && <small>{percentagem((g.valor / total) * 100)}</small>}</li>)}
       </ul>
     </div>
   );
+}
+
+/** As linhas positivas de um grupo; se houver negativas (que não têm área), fica só o total do grupo. */
+function linhasDe(linhas: Linha[], de: string, g: (c: string) => number, classe: string): Bloco[] {
+  const i = linhas.findIndex((l) => l.cod === de);
+  const fim = linhas.findIndex((l, j) => j > i && l.total);
+  const partes = linhas.slice(i + 1, fim).map((l) => ({ chave: l.cod, nome: l.nome, valor: g(l.cod), classe })).filter((p) => p.valor !== 0);
+  return partes.some((p) => p.valor < 0) || !partes.length ? [{ chave: de, nome: linhas[i].nome, valor: g(de), classe }] : partes;
 }
 
 export function BalancoCamara({ anos, valores, todas = false }: { anos: string[]; valores: Valores; todas?: boolean }) {
@@ -127,16 +131,21 @@ export function BalancoCamara({ anos, valores, todas = false }: { anos: string[]
   const [aberto, setAberto] = useState(false);
   const k = anos.indexOf(ano);
   const g = (c: string) => valores[c]?.[k] ?? 0;
-  const partes = (ps: typeof PARTES_ATIVO) => ps.map(([classe, nome, f]) => ({ classe, nome, valor: f(g) }));
-  const a = partes(PARTES_ATIVO);
-  const o = partes(PARTES_ORIGEM);
-  const max = Math.max(...[a, o].map((ps) => ps.reduce((t, p) => t + Math.max(p.valor, 0), 0)), 1);
+  const ativo = [...linhasDe(ATIVO, "AT11", g, "bl-nc"), ...linhasDe(ATIVO, "AT12", g, "bl-c")];
+  // O património líquido mostra-se inteiro: as suas parcelas (reservas, resultados de outros anos) não dizem de quem é o dinheiro
+  const origem = [{ chave: "PL1", nome: "Património líquido", valor: g("PL1"), classe: "bl-pl" }, ...linhasDe(ORIGEM, "P11", g, "bl-pn"), ...linhasDe(ORIGEM, "P12", g, "bl-pc")];
   return (
     <div className="bl">
       <div className="arv-controlos"><SeletorPeriodo legenda="Fim de" opcoes={comDados.map(({ a: x }) => ({ valor: x, rotulo: x }))} valor={ano} onMudar={setAno} /></div>
-      <div className="bl-caixa" aria-live="polite">
-        <Barra titulo={`O que ${todas ? "as câmaras têm" : "a câmara tem"} (ativo)`} total={g("AT1")} partes={a} max={max} />
-        <Barra titulo="De onde vem (património líquido e passivo)" total={g("PL1P1")} partes={o} max={max} />
+      <div className="bl-blocos" aria-live="polite">
+        <BlocoBalanco
+          titulo={`O que ${todas ? "as câmaras têm" : "a câmara tem"} (ativo)`} total={g("AT1")} itens={ativo}
+          grupos={[{ chave: "AT11", nome: "Não corrente", valor: g("AT11"), classe: "bl-nc" }, { chave: "AT12", nome: "Corrente", valor: g("AT12"), classe: "bl-c" }]}
+        />
+        <BlocoBalanco
+          titulo="De onde vem (património líquido e passivo)" total={g("PL1P1")} itens={origem}
+          grupos={[{ chave: "PL1", nome: "Património líquido", valor: g("PL1"), classe: "bl-pl" }, { chave: "P11", nome: "Passivo não corrente", valor: g("P11"), classe: "bl-pn" }, { chave: "P12", nome: "Passivo corrente", valor: g("P12"), classe: "bl-pc" }]}
+        />
       </div>
       {Math.abs(g("AT1") - g("PL1P1")) > 5 && <p className="ele-nota">Neste ano, os dois totais publicados pela DGAL não coincidem.</p>}
       {aberto && (
@@ -152,6 +161,29 @@ export function BalancoCamara({ anos, valores, todas = false }: { anos: string[]
   );
 }
 
+/** As linhas da demonstração dos resultados juntas em degraus: cada degrau é a soma das linhas publicadas que o formam. */
+const DEGRAUS: [string, string[]][] = [
+  ["Impostos, contribuições e taxas", ["DR01"]], ["Transferências e subsídios obtidos", ["DR04"]], ["Vendas e serviços", ["DR02", "DR03"]],
+  ["Outros rendimentos", ["DR18", "DR07", "DR22"]], ["Pessoal", ["DR10"]], ["Fornecimentos e serviços externos", ["DR09"]], ["Mercadorias e matérias consumidas", ["DR08"]],
+  ["Transferências e subsídios concedidos", ["DR11", "DR12"]], ["Outros gastos", ["DR19"]], ["Imparidades, provisões e outros ajustes", ["DR05", "DR06", "DR13", "DR14", "DR15", "DR16", "DR17"]],
+  ["Depreciações e amortizações", ["DR20", "DR21"]], ["Juros suportados", ["DR23"]], ["Imposto sobre o rendimento", ["DR24"]],
+];
+
 export function ResultadosCamara({ anos, valores }: { anos: string[]; valores: Valores }) {
-  return <Quadro linhas={RESULTADOS} anos={anos} valores={valores} atual={anos.length - 1} legenda="Demonstração dos resultados" />;
+  const comDados = anos.filter((_, i) => valores.DRX04?.[i] != null);
+  const [ano, setAno] = useState(comDados[comDados.length - 1] ?? anos[anos.length - 1]);
+  const [aberto, setAberto] = useState(false);
+  const k = anos.indexOf(ano);
+  const g = (c: string) => valores[c]?.[k] ?? 0;
+  const degraus: Degrau[] = [...DEGRAUS.map(([nome, cs]) => ({ nome, valor: cs.reduce((t, c) => t + g(c), 0) })).filter((d) => d.valor !== 0), { nome: "Resultado líquido do ano", valor: g("DRX04"), total: true }];
+  return (
+    <div className="bl">
+      <div className="arv-controlos"><SeletorPeriodo legenda="Ano" opcoes={comDados.map((a) => ({ valor: a, rotulo: a }))} valor={ano} onMudar={setAno} /></div>
+      <div className="bl-cascata"><Cascata degraus={degraus} formatar={euros} rotulo={`Dos rendimentos ao resultado de ${ano}`} /></div>
+      {aberto && <Quadro linhas={RESULTADOS} anos={anos} valores={valores} atual={k} legenda="Demonstração dos resultados" />}
+      <button type="button" className="oe-mais" data-sem-imagem="" aria-expanded={aberto} onClick={() => setAberto((x) => !x)}>
+        {aberto ? "Esconder o quadro" : `Ver o quadro completo, de ${anos[0]} a ${anos[anos.length - 1]}`}
+      </button>
+    </div>
+  );
 }
