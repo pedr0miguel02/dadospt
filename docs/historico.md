@@ -34,6 +34,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   habitação em curso (stock). Correção: os cartões da Euribor a 6 e 12 meses não apareciam (os ids das linhas estão
   em minúsculas); um cartão que não se encontre passa a dar aviso na compilação («Painel …: sem dados para …»). As
   ligações das secções ficam fora das imagens de partilha.
+- Glossário: crédito vencido, amortização antecipada, TAEG; «Taxa variável e taxa fixa» passa a «Taxa variável, fixa e
+  mista».
 
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 

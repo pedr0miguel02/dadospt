@@ -422,11 +422,25 @@ export const TERMOS: Termo[] = [
 
   // --- Juros, crédito e habitação -----------------------------------------------------------------
   {
+    id: "amortizacao-antecipada", termo: "Amortização antecipada", area: "banca",
+    texto: "Pagamento de um crédito, ou de parte dele, antes do prazo combinado. Na amortização total, o crédito fica saldado; na parcial, paga-se uma parte do que falta e baixa a prestação ou o prazo.",
+    tambem: ["amortização total", "amortização parcial", "pagar o crédito antes do prazo"],
+    ver: ["taxa-variavel-e-fixa"],
+    indicadores: ["credito-a-habitacao"],
+  },
+  {
     id: "avaliacao-bancaria", termo: "Avaliação bancária", area: "banca",
     texto: "Valor mediano por metro quadrado que os bancos atribuem às casas avaliadas nos pedidos de crédito à habitação. Não é o preço de venda: é a avaliação que o banco faz para decidir o crédito.",
     tambem: ["valor de avaliação", "metro quadrado"],
     ver: ["mediana"],
     indicadores: ["avaliacao-bancaria", "preco-por-metro-quadrado"],
+  },
+  {
+    id: "credito-vencido", termo: "Crédito vencido", area: "banca",
+    texto: "Parte de um empréstimo cujo pagamento já devia ter sido feito e não foi: prestações em atraso. O rácio de crédito vencido é o valor em atraso em percentagem do total emprestado. É uma medida mais estreita do que os empréstimos não produtivos (NPL), que incluem também os créditos que o banco considera de pagamento improvável.",
+    tambem: ["incumprimento", "prestações em atraso", "rácio de crédito vencido"],
+    ver: ["credito-malparado"],
+    indicadores: ["credito-malparado"],
   },
   {
     id: "credito-malparado", termo: "Empréstimos não produtivos (NPL)", area: "banca",
@@ -477,6 +491,13 @@ export const TERMOS: Termo[] = [
     indicadores: ["taxa-credito-habitacao", "juro-do-credito-a-habitacao"],
   },
   {
+    id: "taeg", termo: "TAEG", area: "banca",
+    texto: "Taxa anual de encargos efetiva global: o custo total de um crédito num ano, em percentagem do valor emprestado. Além do juro, inclui as comissões, os seguros obrigatórios e os impostos ligados ao crédito, por isso é mais alta do que a taxa de juro e é a que se deve usar para comparar propostas.",
+    tambem: ["custo total do crédito", "taxa anual de encargos efetiva global"],
+    ver: ["taa-e-taxa-implicita"],
+    indicadores: ["taxa-credito-habitacao"],
+  },
+  {
     id: "taxa-de-juro-do-bce", termo: "Taxas de juro do BCE", area: "banca",
     texto: "Taxas que o Banco Central Europeu fixa para a Zona Euro. A da facilidade permanente de depósito, o juro que os bancos recebem pelo dinheiro que deixam no banco central de um dia para o outro, é desde 2024 a taxa com que o BCE conduz a política monetária. A das operações principais de refinanciamento foi a referência mais usada até 2022.",
     tambem: ["BCE", "taxa diretora", "facilidade de depósito", "política monetária"],
@@ -484,9 +505,9 @@ export const TERMOS: Termo[] = [
     indicadores: ["taxa-de-juro-do-bce"],
   },
   {
-    id: "taxa-variavel-e-fixa", termo: "Taxa variável e taxa fixa", area: "banca",
-    texto: "Num crédito a taxa variável, o juro acompanha um indexante, quase sempre a Euribor, mais uma margem fixa, o spread; a prestação muda quando o indexante muda. Num crédito a taxa fixa, o juro mantém-se durante o prazo acordado.",
-    tambem: ["spread", "indexante", "prestação"],
+    id: "taxa-variavel-e-fixa", termo: "Taxa variável, fixa e mista", area: "banca",
+    texto: "Num crédito a taxa variável, o juro acompanha um indexante, quase sempre a Euribor, mais uma margem fixa, o spread; a prestação muda quando o indexante muda. Num crédito a taxa fixa, o juro mantém-se durante o prazo acordado. A taxa mista é fixa nos primeiros anos (por exemplo, 2 a 10) e variável depois.",
+    tambem: ["spread", "indexante", "prestação", "taxa mista"],
     ver: ["euribor", "taa-e-taxa-implicita"],
     indicadores: ["credito-habitacao-a-taxa-variavel", "prestacao-da-casa"],
   },
