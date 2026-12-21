@@ -52,7 +52,7 @@ export function TabelaCamaras({ linhas, ano, trimestre }: { linhas: LinhaCamara[
       <ol className="cm-lista">
         {visiveis.map((l) => (
           <li key={l.slug}>
-            <span className="cm-lista-nome"><Link href={`/concelhos/${l.slug}`}>{l.nome}</Link></span>
+            <span className="cm-lista-nome"><Link href={`/financas-das-camaras/${l.slug}`}>{l.nome}</Link></span>
             <span className="cm-lista-divida">
               <span className="ct-mun-barra" aria-hidden="true"><span style={{ width: `${((l.divida ?? 0) / maxDiv) * 100}%` }} /></span>
               <span className="cm-lista-valor">

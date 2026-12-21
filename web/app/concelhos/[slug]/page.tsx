@@ -92,7 +92,7 @@ export default async function PaginaConcelho({ params }: Params) {
         </div>
         <PerfilTerritorio valores={valores} nomeTerritorio={c.nome} />
         <HistoricoCamara codigo={c.codigo} nome={c.nome} />
-        <FinancasCamara codigo={c.codigo} nome={c.nome} />
+        <FinancasCamara codigo={c.codigo} nome={c.nome} slug={c.slug} />
         <ContratosCamara concelho={c} />
         <FundosConcelho codigo={c.codigo} />
         <MeteoConcelho codigo={c.codigo} distrito={c.distrito} nomeDistrito={distrito.nome} />

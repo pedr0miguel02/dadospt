@@ -43,6 +43,8 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
     { href: "/simuladores/hondt", nome: "Método de Hondt", detalhe: "Simulador", icone: "simuladores", tipo: "tema" as const, termos: "hondt método deputados mandatos círculos eleitorais legislativas simulação coligação maioria círculo nacional votos" },
     { href: "/parlamento/agenda", nome: "Agenda do Parlamento", detalhe: "Parlamento", icone: "parlamento", tipo: "tema" as const, termos: "agenda plenário ordem do dia comissões parlamentares comissão de inquérito conferência de líderes assembleia da república sessão debate" },
     { href: "/concelhos/encontrar", nome: "Encontrar concelhos", detalhe: "Concelhos", icone: "encontrar", tipo: "tema" as const, termos: "onde viver melhores concelhos escolher filtrar procurar município casa salário escola saúde segurança" },
+    { href: "/financas-das-camaras", nome: "Finanças das câmaras", detalhe: "Política", icone: "autarquicas", tipo: "tema" as const, termos: "câmaras municipais contas municipais dívida receitas despesas orçamento municipal prazo de pagamentos trabalhadores IMI IMT derrama descentralização autarquias" },
+    { href: "/financas-das-camaras/rubricas", nome: "Uma rubrica em todas as câmaras", detalhe: "Finanças das câmaras", icone: "autarquicas", tipo: "tema" as const, termos: "comparar câmaras rubricas quanto gasta habitação refeições escolares horas extraordinárias taxa turística publicidade iluminação pública seguros combustíveis consultadoria investimento balanço" },
     { href: "/simuladores/dias-para-o-estado", nome: "Até que dia trabalho para o Estado?", detalhe: "Simulador", icone: "dia-fiscal", tipo: "tema" as const, termos: "dias para o estado dia de trabalho impostos contribuições carga fiscal libertação independência IRS IVA segurança social combustíveis IUC IMI salário" },
     { href: "/simuladores/investimento", nome: "Investimento", detalhe: "Simulador", icone: "investimento", tipo: "tema" as const, termos: "juros compostos poupança investir aplicação depósito a prazo obrigações tesouro fundos ETF ações comissões imposto 28% mais-valias inflação rentabilidade quanto vou ter quanto poupar por mês" },
     { href: "/simuladores/salario-liquido", nome: "Salário líquido", detalhe: "Simulador", icone: "salario", tipo: "tema" as const, termos: "ordenado bruto líquido 2026 IRS retenção na fonte segurança social TSU custo empresa subsídio de férias natal duodécimos alimentação IRS Jovem deficiência Açores Madeira horas extra trabalho suplementar prémio quota sindical" },
@@ -74,6 +76,15 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
       icone: "camara",
       tipo: "tema" as const,
       termos: `concelho município câmara municipal ${nomeDistrito.get(c.distrito) ?? ""}`,
+    })),
+    // As contas de cada câmara: a seguir ao concelho, com um nome próprio
+    ...(await concelhos()).map((c) => ({
+      href: `/financas-das-camaras/${c.slug}`,
+      nome: `Contas da câmara: ${c.nome}`,
+      detalhe: "Finanças das câmaras",
+      icone: "autarquicas",
+      tipo: "tema" as const,
+      termos: "contas câmara municipal receitas despesas dívida investimento balanço orçamento",
     })),
     ...DISTRITOS.map((d) => ({
       href: `/distritos/${d.slug}`,

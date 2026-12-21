@@ -7,8 +7,9 @@ import "server-only";
 
 import SIMBOLOS from "../simbolosPartidos.json";
 import { dadosAgendaAR } from "../agendaAR";
-import { dadosAutarquias, anosDivida } from "../autarquias";
+import { dadosAutarquias, anosDivida, financasDaCamara } from "../autarquias";
 import type { CartaoPartilha, ItemBarra, ItemLista, ItemNumero, PartidoHemiciclo, SegmentoFaixa } from "../cartaoPartilha";
+import { historicoDaCamara, rubricaEmTodas } from "../contasLongas";
 import { dadosContratos } from "../contratos";
 import { dadosDemocracia } from "../democracia";
 import { autarquicas, nacionais, regionais, resumoAutarquicas, type TipoNacional } from "../eleicoes";
@@ -380,6 +381,53 @@ export function cartaoFinancasCamaras(nomes: Map<string, string>): CartaoPartilh
     endereco: "lusometro.pt/financas-das-camaras",
     ficheiro: `camaras-divida-${ano}`,
     visual: { tipo: "barras", coluna: "Dívida total", itens },
+  };
+}
+
+/** As contas de uma câmara: os números do último ano e a despesa e a receita por capítulo. */
+export function cartaoContasCamara(c: { codigo: string; nome: string; slug: string }): CartaoPartilha | null {
+  const h = historicoDaCamara(c.codigo);
+  if (!h) return null;
+  const k = h.anos.length - 1;
+  const ano = h.anos[k];
+  const lado = (id: "r" | "d") => h.lados.find((l) => l.id === id)!;
+  const serie = (vs: (number | null)[]) => vs.filter((v): v is number => v !== null);
+  const [r, d] = [lado("r"), lado("d")];
+  if (r.total[k] === null || d.total[k] === null) return null;
+  const inv = d.linhas.find((l) => l.chave === "investimento");
+  const f = financasDaCamara(c.codigo);
+  const div = f?.divida.at(-1);
+  const itens: ItemNumero[] = [
+    { rotulo: "Receita cobrada", ...partesEuros(r.total[k]!), detalhe: `Em ${ano}`, serie: serie(r.total) },
+    { rotulo: "Despesa paga", ...partesEuros(d.total[k]!), detalhe: `Em ${ano}`, serie: serie(d.total) },
+    ...(inv && inv.valores[k] ? [{ rotulo: "Investimento", ...partesEuros(inv.valores[k]!), detalhe: `Em ${ano}`, serie: serie(inv.valores) }] : []),
+    ...(div ? [{ rotulo: "Dívida total", ...partesEuros(div.total), detalhe: `No fim de ${div.ano}`, serie: f!.divida.map((x) => x.total) }] : []),
+  ];
+  const capitulos: ItemBarra[] = d.linhas.filter((l) => !l.nivel && l.valores[k]).sort((a, b) => b.valores[k]! - a.valores[k]!).slice(0, 7)
+    .map((l) => ({ nome: l.nome, valor: l.valores[k]!, texto: euros(l.valores[k]!) }));
+  return {
+    titulo: `As contas da câmara: ${c.nome}`,
+    subtitulo: `O que a câmara municipal cobrou e gastou em ${ano}, com a evolução desde ${h.anos[0]}, e para onde foi a despesa.`,
+    fonte: "Fonte: Direção-Geral das Autarquias Locais",
+    endereco: `lusometro.pt/financas-das-camaras/${c.slug}`,
+    ficheiro: `contas-camara-${c.slug}-${ano}`,
+    visual: { tipo: "compor", partes: [{ tipo: "numeros", colunas: Math.min(itens.length, 4), itens }, { tipo: "barras", coluna: `Despesa paga em ${ano}`, itens: capitulos }] },
+  };
+}
+
+/** O comparador de rubricas: o que cada câmara investiu em habitação no último ano. */
+export function cartaoRubricas(nomes: Map<string, string>): CartaoPartilha | null {
+  const d = rubricaEmTodas("d", "0701020000");
+  const ano = d?.anos.at(-1);
+  if (!d || !ano) return null;
+  const linhas = Object.entries(d.v).flatMap(([c, vs]) => (vs.at(-1) && nomes.has(c) ? [{ codigo: c, nome: nomes.get(c)!, valor: vs.at(-1)! }] : []));
+  return {
+    titulo: `Quanto investiu cada câmara municipal em habitação, em ${ano}`,
+    subtitulo: `A despesa paga na rubrica «Habitações», nas ${linhas.length} câmaras com valor. Na página comparam-se todas as rubricas das contas.`,
+    fonte: "Fonte: Direção-Geral das Autarquias Locais",
+    endereco: "lusometro.pt/financas-das-camaras/rubricas",
+    ficheiro: `camaras-habitacao-${ano}`,
+    visual: { tipo: "mapa", nivel: "concelho", linhas, unidade: "euros", casas: 0, coluna: "€", semValor: "Sem despesa nesta rubrica" },
   };
 }
 

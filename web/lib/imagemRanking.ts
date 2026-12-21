@@ -304,6 +304,8 @@ export async function desenharPiramide(o: OpcoesPiramide): Promise<Blob> {
 // --- Mapa dos distritos -------------------------------------------------------------------
 
 export interface OpcoesMapaTerritorio extends Moldura {
+  /** O que quer dizer uma área sem valor (por omissão, «Sem valor publicado»). */
+  semValor?: string;
   linhas: { codigo: string; nome: string; valor: number }[];
   unidade: string;
   casas: number;
@@ -399,7 +401,7 @@ export async function desenharMapaTerritorio(o: OpcoesMapaTerritorio): Promise<B
       ctx.fill();
       letra(ctx, 500, 15);
       ctx.fillStyle = c("--tinta-2");
-      ctx.fillText("Sem valor publicado", xd + 40, y + 17);
+      ctx.fillText(o.semValor ?? "Sem valor publicado", xd + 40, y + 17);
       y += 26;
     }
     y += 34;

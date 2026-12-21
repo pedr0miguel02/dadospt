@@ -67,7 +67,7 @@ export function menuEleicoes(): ItemMenu[] {
     { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },
     { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
     { href: "/eleicoes/europeias", nome: "Europeias", icone: "europeias", total: eur.length, resumo: `Parlamento Europeu, desde ${desde(eur)}.` },
-    { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas rubrica a rubrica, os impostos, a dívida e os trabalhadores de cada câmara." },
+    { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas de cada câmara desde 2003, rubrica a rubrica, a dívida e os trabalhadores." },
     { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },
     { href: "/eleicoes/legislativas", nome: "Legislativas", icone: "legislativas", total: leg.length, resumo: `Assembleia da República, desde a Constituinte de ${desde(leg)}.` },
     { href: "/orcamento", nome: "Orçamento do Estado", icone: "financas-publicas", resumo: "Como cada partido vota o Orçamento e as propostas de alteração." },

@@ -399,11 +399,23 @@ export const TERMOS: Termo[] = [
     indicadores: ["divida-publica", "divida-publica-em-euros", "juros-da-divida", "prazo-medio-da-divida"],
   },
   {
+    id: "fundo-de-equilibrio-financeiro", termo: "Fundo de Equilíbrio Financeiro", area: "financas",
+    texto: "A maior transferência do Orçamento do Estado para as câmaras municipais, prevista na Lei das Finanças Locais (Lei n.º 73/2013). Metade reparte-se por todas as câmaras para terem condições financeiras para as suas funções; a outra metade corrige desigualdades, a favor dos municípios menos desenvolvidos. Uma parte é para despesas correntes e outra para investimento.",
+    tambem: ["FEF", "Fundo Geral Municipal", "Fundo de Coesão Municipal", "transferências para os municípios"],
+    ver: ["administracoes-publicas"],
+  },
+  {
     id: "juro-das-obrigacoes", termo: "Juro das obrigações a 10 anos", area: "financas",
     texto: "Rendimento das Obrigações do Tesouro a 10 anos no mercado secundário, isto é, o juro que os investidores exigem para emprestar ao Estado a esse prazo. Sobe quando exigem mais para emprestar, por exemplo por verem mais risco ou por esperarem juros mais altos.",
     tambem: ["yield", "taxa de rendibilidade", "Obrigações do Tesouro", "OT"],
     ver: ["divida-publica"],
     indicadores: ["juro-obrigacoes-10-anos"],
+  },
+  {
+    id: "patrimonio-liquido", termo: "Património líquido", area: "financas",
+    texto: "No balanço de uma entidade pública, como uma câmara municipal, o que sobra do que ela tem (o ativo) depois de descontar o que deve (o passivo). É o mesmo que o capital próprio no balanço de uma empresa. O ativo é sempre igual à soma do património líquido e do passivo.",
+    tambem: ["balanço", "ativo", "passivo", "capital próprio", "SNC-AP"],
+    ver: ["divida-publica"],
   },
   {
     id: "prestacoes-sociais", termo: "Prestações sociais", area: "financas",

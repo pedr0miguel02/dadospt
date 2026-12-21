@@ -8,7 +8,7 @@
  * Os valores chegam já escritos (o servidor formata-os), para o mesmo gráfico servir euros, dias,
  * milímetros ou contratos.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface LinhaLeitura {
   nome: string;
@@ -69,7 +69,7 @@ export function Leitura({ periodo, linhas, classe = "" }: { periodo: string; lin
   );
 }
 
-export function BarrasPeriodos({ periodos, classes, rotulo, altura = 140, eixo = "todos", inicial, classe = "" }: {
+export function BarrasPeriodos({ periodos, classes, rotulo, altura = 140, eixo = "todos", inicial, classe = "", aoMudar }: {
   periodos: PeriodoBarra[];
   /** Classe de cada parte empilhada, de baixo para cima. */
   classes: string[];
@@ -80,10 +80,13 @@ export function BarrasPeriodos({ periodos, classes, rotulo, altura = 140, eixo =
   eixo?: "todos" | "pontas";
   inicial?: number;
   classe?: string;
+  /** Avisa do período que se está a ver (para o resto da página o seguir). */
+  aoMudar?: (indice: number) => void;
 }) {
   const n = periodos.length;
   const ultimoComDados = (() => { for (let k = n - 1; k >= 0; k--) if (periodos[k].partes.length) return k; return n - 1; })();
   const { atual, setFixo, setSobre, teclas } = usePeriodo(n, inicial ?? ultimoComDados);
+  useEffect(() => { aoMudar?.(atual); }, [atual]); // eslint-disable-line react-hooks/exhaustive-deps
   const fila = useRef<HTMLOListElement>(null);
   const max = Math.max(...periodos.map((p) => Math.max(p.partes.reduce((t, v) => t + v, 0), p.marca ?? 0)), 1e-9);
   const p = periodos[atual];

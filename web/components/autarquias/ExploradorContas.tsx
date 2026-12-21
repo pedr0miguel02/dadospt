@@ -69,7 +69,7 @@ export function ExploradorContas({ ano, chavesR, chavesD, camaras, valores, inic
           {atual.brasao && <img className="fx-brasao" src={`/brasoes/${atual.codigo}.webp`} alt="" width={22} height={26} />}
           {todas
             ? <>As <b>308 câmaras municipais</b> juntas, {ano}.</>
-            : <>Câmara Municipal de <b>{atual.nome}</b>, {ano}. <Link href={`/concelhos/${atual.slug}`}>Ver o concelho</Link></>}
+            : <>Câmara Municipal de <b>{atual.nome}</b>, {ano}. <Link href={`/financas-das-camaras/${atual.slug}`}>Ver as contas desta câmara em detalhe</Link></>}
           {!todas && <button type="button" className="fx-todas" onClick={() => escolher(TODAS)}>Ver todas as câmaras</button>}
         </p>
       </div>

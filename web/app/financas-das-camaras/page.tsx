@@ -10,6 +10,7 @@ import "../parlamento/parlamento.css";
 import "../orcamento/orcamento.css";
 import "../contratos/contratos.css";
 import "./camaras.css";
+import "./contas.css";
 
 export const metadata: Metadata = {
   title: "Finanças das câmaras: receitas, despesas, dívida e trabalhadores",

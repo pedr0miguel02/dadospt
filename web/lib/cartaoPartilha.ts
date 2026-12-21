@@ -86,7 +86,7 @@ export type Visual =
       estilo?: "barras" | "pontos";
     }
   | { tipo: "hemiciclo"; total: number; partidos: PartidoHemiciclo[]; maioria?: number; legenda?: string }
-  | { tipo: "mapa"; nivel: "distrito" | "concelho" | "nuts3" | "nuts2"; versao?: string | null; linhas: { codigo: string; nome: string; valor: number }[]; unidade: string; casas: number; coluna: string; continente?: boolean }
+  | { tipo: "mapa"; nivel: "distrito" | "concelho" | "nuts3" | "nuts2"; versao?: string | null; linhas: { codigo: string; nome: string; valor: number }[]; unidade: string; casas: number; coluna: string; continente?: boolean; semValor?: string }
   | { tipo: "localizador"; nivel: "distrito" | "concelho"; codigo: string; itens: ItemNumero[] }
   | { tipo: "pontos"; pontos: PontoMapa[]; legenda: { cor: string; rotulo: string }[]; lado?: ItemNumero[]; titulo?: string }
   | { tipo: "lista"; itens: ItemLista[]; colunas?: 1 | 2 }

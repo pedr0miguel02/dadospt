@@ -6,14 +6,19 @@ import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
+import { BalancoCamara } from "@/components/autarquias/BalancoCamara";
 import { ExploradorContas } from "@/components/autarquias/ExploradorContas";
+import { HistoricoContas } from "@/components/autarquias/HistoricoContas";
+import { NotaHistorico } from "@/components/autarquias/NotaHistorico";
 import { MapaMedidas, type Medida } from "@/components/autarquias/MapaMedidas";
 import { MapaSerieConcelhos } from "@/components/autarquias/MapaSerieConcelhos";
 import { DezPessoas, LinhasSexo } from "@/components/autarquias/Pessoal";
 import { TabelaCamaras, type LinhaCamara } from "@/components/autarquias/TabelaCamaras";
+import { TransferenciasOE } from "@/components/autarquias/TransferenciasOE";
 import { anosDivida, receitaPorAno, trimestreDe, type DadosAutarquias, type DadosContas, type DadosFfd, type DadosTrabalhadores } from "@/lib/autarquias";
 import { comBrasao } from "@/lib/brasoes";
 import { MESES, MESES_CURTOS } from "@/lib/calendario";
+import { balancoDaCamara, camarasSemContas, camarasSemTipos, dadosOE, historicoDaCamara, TODAS } from "@/lib/contasLongas";
 import { dataHora } from "@/lib/periodos";
 import type { Concelho } from "@/lib/territorio";
 
@@ -118,6 +123,16 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
     }))
     : [];
   const nomeDe = (c: string) => porCodigo.get(c)?.nome ?? c;
+  // Todas as câmaras desde 2003, o balanço e o Orçamento do Estado
+  const historico = historicoDaCamara(TODAS);
+  const balanco = balancoDaCamara(TODAS);
+  const oe = dadosOE();
+  const anoOE = oe ? Object.keys(oe.totais).sort().at(-1) : undefined;
+  const nomes = (cs: string[]) => cs.map(nomeDe).sort((a, b) => a.localeCompare(b, "pt")).join(", ").replace(/, ([^,]*)$/, " e $1");
+  const faltas = [
+    ...Object.entries(camarasSemContas()).map(([a, cs]) => `${a} (${nomes(cs)})`),
+  ];
+  const faltasTipos = Object.entries(camarasSemTipos()).map(([a, cs]) => `${a} (${nomes(cs)})`);
   const slugDe = (c: string) => porCodigo.get(c)?.slug;
 
   return (
@@ -186,6 +201,34 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
           />
         </section>
       )}
+
+      {historico && (
+        <section className="parlamento-seccao" aria-labelledby="cm-historico">
+          <TituloSeccao id="cm-historico">
+            As contas de todas as câmaras desde {historico.anos[0]}
+            <Info sobre="as contas de cada ano">
+              <NotaHistorico todas />
+              {faltas.length > 0 && <> A DGAL não publicou as contas de {faltas.join(" nem as de ")}, que faltam na soma desses anos.</>}
+              {faltasTipos.length > 0 && <> No investimento por tipo faltam também {faltasTipos.join(" e ")}, porque as rubricas publicadas não somam o total.</>}
+            </Info>
+          </TituloSeccao>
+          <HistoricoContas dados={historico} todas />
+        </section>
+      )}
+
+      <section className="parlamento-seccao cm-destinos" aria-labelledby="cm-aprofundar">
+        <h2 id="cm-aprofundar" className="titulo-seccao">Ver uma rubrica em todas as câmaras</h2>
+        <p className="tema-resumo">
+          Quanto investe cada câmara em habitação, quanto gasta em refeições escolares ou em horas extraordinárias, quanto cobra de taxa
+          turística: qualquer rubrica das contas, no mapa e por ordem.
+        </p>
+        <ul className="cr-exemplos" aria-label="Exemplos de rubricas">
+          {([["Habitação", ""], ["Refeições confecionadas", "d0201050000"], ["Horas extraordinárias", "d0102020000"], ["Publicidade", "d0202170000"], ["Taxa turística", "r0401239904"], ["Transferência de competências", "r0603010600"], ["Caixa e depósitos", "bB23"]] as const).map(([nome, r]) => (
+            <li key={nome}><a href={`/financas-das-camaras/rubricas${r ? `?rubrica=${r}` : ""}`}>{nome}</a></li>
+          ))}
+        </ul>
+        <p className="cm-aprofundar"><Link href="/financas-das-camaras/rubricas"><b>Comparar rubricas</b><span>As rubricas todas da receita, da despesa e do balanço, com procura.</span></Link></p>
+      </section>
 
       {medidasImpostos.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-impostos">
@@ -325,6 +368,33 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         </section>
       )}
 
+      {oe && anoOE && (
+        <section className="parlamento-seccao" aria-labelledby="cm-oe">
+          <TituloSeccao id="cm-oe">
+            O que o Orçamento do Estado de {anoOE} transfere para os municípios
+            <Info sobre="as transferências do Orçamento do Estado">
+              O que a Lei do Orçamento do Estado fixa para os 308 municípios no ano (Mapa 12), pelas regras da Lei n.º 73/2013. O valor de cada
+              câmara está na página das contas de cada uma. O Fundo de Financiamento da Descentralização é pago à parte.
+            </Info>
+          </TituloSeccao>
+          <TransferenciasOE fundos={oe.totais[anoOE]} />
+        </section>
+      )}
+
+      {balanco && (
+        <section className="parlamento-seccao" aria-labelledby="cm-balanco">
+          <TituloSeccao id="cm-balanco">
+            O balanço das câmaras
+            <Info sobre="o balanço">
+              A soma dos balanços das 308 câmaras no fim do ano, linha a linha: o que têm (edifícios, estradas, terrenos, dinheiro, o que lhes
+              devem) e de onde isso vem (o que devem a outros e o que sobra). É uma soma simples: o que umas câmaras devem a outras conta dos
+              dois lados. O passivo do balanço não é a dívida total que conta para o limite da lei, que tem regras próprias.
+            </Info>
+          </TituloSeccao>
+          <BalancoCamara anos={balanco.anos} valores={balanco.valores} todas />
+        </section>
+      )}
+
       {ffd && medidasFfd.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="cm-ffd">
           <TituloSeccao id="cm-ffd">
@@ -366,8 +436,9 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
           total</a>, <a href={dados.url_pmp} rel="noopener">prazo médio de pagamentos</a>
           {contas && <>, <a href={contas.url} rel="noopener">contas de gerência</a></>}
           {trabalhadores && <>, <a href={trabalhadores.url} rel="noopener">recursos humanos</a></>}
+          {oe && <>, <a href={oe.url} rel="noopener">transferências para os municípios</a></>}
           {ffd && <> e <a href={ffd.url} rel="noopener">Fundo de Financiamento da Descentralização</a></>}), de uso livre sem fins
-          lucrativos com indicação da fonte. As receitas e as despesas de cada câmara, do INE, estão na página de cada concelho, em <Link href="/concelhos">Concelhos</Link>.
+          lucrativos com indicação da fonte. As contas de cada câmara em detalhe abrem-se na lista de todas as câmaras.
         </span>
       </p>
     </div>

@@ -21,7 +21,7 @@ function escalaPmp(linhas: { codigo: string; valor: number }[]): { porCodigo: Ma
   };
 }
 
-export function MapaSerieConcelhos({ nome, periodos, frequencia, valores, unidade, escala, fonte, url, descricao }: {
+export function MapaSerieConcelhos({ nome, periodos, frequencia, valores, unidade, escala, fonte, url, descricao, casas = 0, periodo, onPeriodo, quadroExtra, semValor }: {
   nome: string;
   periodos: string[];
   frequencia: Frequencia;
@@ -31,6 +31,12 @@ export function MapaSerieConcelhos({ nome, periodos, frequencia, valores, unidad
   fonte: string;
   url: string;
   descricao: string;
+  casas?: number;
+  /** O período escolhido de fora (a página mostra-o também noutros sítios). */
+  periodo?: string;
+  onPeriodo?: (p: string) => void;
+  quadroExtra?: (codigo: string) => React.ReactNode;
+  semValor?: string;
 }) {
   const [geo, setGeo] = useState<Geometria | null>(null);
   useEffect(() => {
@@ -43,8 +49,11 @@ export function MapaSerieConcelhos({ nome, periodos, frequencia, valores, unidad
       nome={nome}
       nivel="concelho"
       geometria={geo}
-      dados={{ periodos, frequencia, unidade, casas: 0, continente: false, valores, total: {}, fonte, url }}
+      dados={{ periodos, frequencia, unidade, casas, continente: false, valores, total: {}, fonte, url }}
       escala={escala === "pmp" ? escalaPmp : classesMapa}
+      periodo={periodo}
+      onPeriodo={onPeriodo}
+      quadroExtra={quadroExtra}
       textos={{
         porNivel: "por concelho",
         ficheiro: "concelhos",
@@ -52,6 +61,7 @@ export function MapaSerieConcelhos({ nome, periodos, frequencia, valores, unidad
         descricao,
         rotuloTotal: () => "",
         fonteImagem: `Fonte: ${fonte}.`,
+        semValor,
       }}
     />
   );

@@ -14,6 +14,7 @@
     python -m pipeline fundos [--forcar]        # fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais
     python -m pipeline meteorologia             # IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)
     python -m pipeline financas-locais [--forcar]  # DGAL: dívida, prazo de pagamentos, contas, trabalhadores e FFD
+    python -m pipeline contas-historico [--pasta P]  # DGAL: contas das câmaras de 2003 a 2019 (à mão: não mudam)
     python -m pipeline paises [--forcar]        # ficha de cada Estado-membro da UE (uma vez por semana)
     python -m pipeline brasoes [--forcar]       # brasões dos municípios (DGAL), só quando é preciso
     python -m pipeline simbolos [--forcar]      # símbolos dos partidos (Tribunal Constitucional)
@@ -102,6 +103,9 @@ def main(argv: list[str] | None = None) -> int:
     fu = sub.add_parser("fundos", help="fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais")
     fu.add_argument("--forcar", action="store_true", help="lê de novo os ficheiros, mesmo que não tenham mudado")
     sub.add_parser("meteorologia", help="IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)")
+    ch = sub.add_parser("contas-historico", help="DGAL: contas das câmaras de 2003 a 2019 (à mão: não mudam)")
+    ch.add_argument("--pasta", type=Path, help="usa os ficheiros já descarregados desta pasta ({ano}-{quadro}.bin)")
+
     fl = sub.add_parser("financas-locais", help="DGAL: dívida e prazo médio de pagamentos das câmaras municipais")
     fl.add_argument("--forcar", action="store_true", help="lê de novo todos os PDF")
     pa_ue = sub.add_parser("paises", help="ficha de cada Estado-membro da UE (european-union.europa.eu)")
@@ -163,11 +167,18 @@ def main(argv: list[str] | None = None) -> int:
         recolher_meteorologia()
         return 0
 
+    if args.comando == "contas-historico":
+        from .contas_historico import recolher as recolher_historico
+
+        return 0 if recolher_historico(pasta_local=args.pasta) else 1
+
     if args.comando == "financas-locais":
+        from .autarquias_balanco import recolher as recolher_balanco
         from .autarquias_dgal import recolher as recolher_dgal
         from .financas_locais import recolher as recolher_financas
         recolher_financas(forcar=args.forcar)
         recolher_dgal(forcar=args.forcar)
+        recolher_balanco(forcar=args.forcar)
         return 0
 
     if args.comando == "extras":

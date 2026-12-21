@@ -49,6 +49,8 @@ export interface TextosTerritorio {
   nota?: string;
   /** Fonte na imagem partilhada. */
   fonteImagem: string;
+  /** O que quer dizer uma área sem valor (por omissão, «Sem valor publicado»). */
+  semValor?: string;
 }
 
 const LIMITE_LISTA_IMAGEM = 30;
@@ -121,6 +123,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
     fino,
     extremos: linhas.length > LIMITE_LISTA_IMAGEM,
     fonte: textos.fonteImagem,
+    semValor: textos.semValor,
     endereco: window.location.host,
     escala,
     formatar: formatarValor,
@@ -169,7 +172,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
           ) : mostrar && nomeMostrado ? (
             <>
               <p className="por-distrito-quadro-nome">{nomeMostrado}</p>
-              <p className="por-distrito-quadro-pos">Sem valor publicado {emPeriodo(ano, freq)}.</p>
+              <p className="por-distrito-quadro-pos">{textos.semValor ?? "Sem valor publicado"} {emPeriodo(ano, freq)}.</p>
               {mostrar && quadroExtra?.(mostrar)}
             </>
           ) : total !== undefined ? (

@@ -1508,7 +1508,7 @@ export async function desenharCartao(cartao: CartaoPartilha): Promise<Blob> {
     const g = await geometria(v.nivel, v.versao ?? null, !!v.continente);
     return desenharMapaTerritorio({
       titulo: cartao.titulo, subtitulo: cartao.subtitulo, destaque: cartao.destaque, fonte: cartao.fonte, notas: cartao.notas, endereco: cartao.endereco,
-      linhas: v.linhas, unidade: v.unidade, casas: v.casas, colunaValor: v.coluna, geometria: g, fino: v.nivel !== "distrito", extremos: v.linhas.length > 30,
+      linhas: v.linhas, unidade: v.unidade, casas: v.casas, colunaValor: v.coluna, geometria: g, fino: v.nivel !== "distrito", extremos: v.linhas.length > 30, semValor: v.semValor,
     });
   }
   const q = await peca(v);

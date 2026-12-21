@@ -21,7 +21,7 @@ const TEXTOS = {
   },
 };
 
-export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, valor = "" }: {
+export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, valor = "", pasta }: {
   /** As opções, quando são poucas (os distritos). */
   opcoes?: OpcaoPais[];
   /** Em vez das opções: o ficheiro com a lista, pedido só quando se usa a caixa (os 308 concelhos). */
@@ -31,9 +31,11 @@ export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, va
   rotulo: string;
   tipo: "concelho" | "distrito";
   valor?: string;
+  /** A pasta das páginas, quando não é a do próprio território (ex.: "/financas-das-camaras"). */
+  pasta?: string;
 }) {
   const router = useRouter();
-  const base = tipo === "concelho" ? "/concelhos" : "/distritos";
+  const base = pasta ?? (tipo === "concelho" ? "/concelhos" : "/distritos");
   const textos = TEXTOS[tipo];
   const [pedidas, setPedidas] = useState<OpcaoPais[] | null>(null);
   const [aPedir, setAPedir] = useState(false);

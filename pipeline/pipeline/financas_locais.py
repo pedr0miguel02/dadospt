@@ -69,7 +69,7 @@ class Municipios:
         onde = f"{par.group(1) if par else ''} {regiao}"
         acores = re.search(r"a[çc]ores|s[ãa]o miguel|terceira|faial|pico|flores|graciosa|jorge|corvo", onde, re.I)
         madeira = re.search(r"madeira|porto santo", onde, re.I)
-        k = _chave_nome(nome.title())
+        k = _chave_nome(re.sub(r"^vila (da )?(?=praia da vit)", "", nome, flags=re.I).title())
         cands = self.por_chave.get(k, [])
         if acores or madeira:
             ilha = (lambda c: c[0] == "4") if acores else (lambda c: c[:2] in ("31", "32"))

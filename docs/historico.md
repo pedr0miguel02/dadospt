@@ -17,6 +17,35 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Contas das câmaras em detalhe, desde 2003 (21 dez.)
+
+- Página nova para cada câmara, `/financas-das-camaras/<concelho>` (308): receita, despesa e investimento por tipo em cada
+  ano desde 2003, com o peso de cada rubrica e o mesmo peso nas contas de todas as câmaras; as rubricas que mais subiram
+  e desceram de um ano para o outro; a árvore das contas; as transferências do Orçamento do Estado do ano e o FFD; o
+  balanço e a demonstração dos resultados desde 2020; a dívida, o prazo de pagamentos e os trabalhadores
+  (`components/autarquias/PaginaContasCamara.tsx`, dados em `lib/contasLongas.ts`).
+- Comparador novo, `/financas-das-camaras/rubricas`: qualquer das 888 rubricas (receita, despesa, balanço e resultados) nas
+  308 câmaras, com a soma de cada ano, o mapa e a ordem, em euros ou em peso na receita, na despesa ou no ativo da câmara.
+  Um ficheiro por rubrica em `/dados/rubricas`; a escolha fica no endereço (`?rubrica=d0202180000&medida=peso`).
+- Página nacional: as contas de todas as câmaras desde 2003, as transferências do Orçamento do Estado, a soma dos balanços
+  e ligações para cada câmara e para o comparador. A lista «Todas as câmaras» passa a abrir as contas de cada uma.
+- Contas de 2003 a 2019 (`pipeline/contas_historico.py`, `python -m pipeline contas-historico`, à mão: são contas fechadas):
+  102 ficheiros ODS da DGAL, em POCAL, com a mesma classificação económica (DL 26/2002) das contas desde 2020. Em cada
+  município e ano, a soma dos capítulos tem de dar o total publicado (2 € de tolerância): deu em todos. De 2015 a 2019
+  confirmou-se também com os quadros do total da receita. O que falta na fonte: Setúbal em 2006; Amadora, Santa Cruz e
+  Tomar em 2007. Investimento por tipo sem valores, porque as rubricas publicadas não somam o total: Lisboa em 2006,
+  Barrancos e Alcochete em 2004.
+- Atenção aos códigos que mudaram de sentido: até 2006, 06.03.01.01 a 03 eram o Fundo Geral Municipal, o Fundo de Coesão
+  Municipal e o Fundo de Base Municipal; só desde 2007 são o FEF, o FSM e a participação no IRS (`LONGAS`).
+- Balanço e resultados (`pipeline/autarquias_balanco.py` → `balanco.json`, com a recolha `financas-locais`): ativo igual a
+  património mais passivo e o mesmo resultado líquido nos dois mapas em 308 câmaras e 6 anos, com uma exceção na própria
+  fonte (Póvoa de Varzim, 2020), dita na página.
+- Orçamento do Estado (`transferencias_oe.json`): Mapa 12, em PDF; a soma dos municípios dá ao euro os totais que a DGAL
+  cita da lei (o FEF da lei inclui o excedente do artigo 35.º). Cada ano novo junta-se aos anteriores.
+- A DGAL escreve «Vila Praia da Vitória» nalguns ficheiros: passa a ser reconhecida em todas as leituras.
+- Nada de valores por habitante (seria um cálculo do site): para comparar câmaras de tamanhos diferentes há o peso.
+- As páginas das contas abrem-se por inteiro, como as dos concelhos (sem o ficheiro de navegação do Next.js).
+
 ## Parlamento parado desde 17 dez., migrações e matriz de votos (21 dez.)
 
 - Desde 17 dez. às 17h55 as páginas de dados abertos em www.parlamento.pt respondem 403 aos pedidos automáticos (no
