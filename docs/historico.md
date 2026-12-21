@@ -13,6 +13,23 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
+
+- Página nova `/habitacao` (`app/habitacao/`, `lib/painelHabitacao.ts`): o mercado da habitação num só sítio, por
+  secções (incumprimento e dívidas, crédito, taxas de juro, taxa fixa/mista/variável, prestações, vendas e preços,
+  construção). Cada cartão é um indicador que já existe no site (página própria, uma linha de uma página, como a
+  Euribor a 12 meses, ou uma série do Banco de Portugal), com o valor e a variação que essa página mostra e a
+  ligação para ela; nada se calcula de novo. Cartões dos indicadores principais (`.momento-grelha`, um pouco mais
+  pequenos), botão de partilha em cada secção, valores confirmados na fonte ao abrir (NumerosVivos). No menu
+  Explorar, nas ligações do tema Habitação, no mapa do site e na procura.
+- Crédito à habitação vencido: o BPstat só publica o rácio por região (NUTS II, pela residência do devedor), sem o
+  total do país; a página mostra as 9 regiões, com o mesmo mês do ano anterior.
+- Séries novas do Banco de Portugal (`catalogo/bportugal-indicadores.json`, 98 no total): crédito à habitação em
+  curso (stock); prestação mensal do crédito à casa própria permanente (média e percentis 10 a 90); amortizações
+  antecipadas totais e parciais; novos créditos por finalidade; crédito em curso por indexante; juro dos contratos
+  novos, das renegociações e das transferências; crédito à habitação e ao consumo vencido por região. Juros do
+  Banco de Portugal com a unidade «% ao ano».
+
 ## Imagens de partilha das secções no telemóvel (19 dez.)
 
 - No iPhone, as imagens de partilha das secções saíam minúsculas e sem bandeiras: o Safari ignora o viewBox do SVG

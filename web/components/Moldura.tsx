@@ -129,6 +129,7 @@ export function menuExplorar(): ItemMenu[] {
     { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
     { href: "/historias", nome: "Histórias com dados", icone: "historias", resumo: "Temas do país contados passo a passo, com gráficos que mudam ao descer." },
     { href: "/maquina-do-tempo", nome: "Máquina do tempo", icone: "maquina", resumo: "Portugal num ano à escolha, desde 1960, ao lado de hoje." },
+    { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção, lado a lado." },
     { href: "/infograficos", nome: "Portugal em infográficos", icone: "infograficos", resumo: "Os números principais do país, desenhados a partir dos dados." },
   ];
 }
