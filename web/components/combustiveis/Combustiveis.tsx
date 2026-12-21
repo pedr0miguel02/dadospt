@@ -9,11 +9,14 @@ import { useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
 import { MapaZoom } from "@/components/MapaZoom";
+import "@/components/graficos/graficos.css";
 import type { Posto } from "@/lib/combustiveis";
 import { numero } from "@/lib/formato";
 import { caixaDe, caixaEm, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
 import { TituloSeccao } from "@/components/TituloSeccao";
+
+import { FitasPostos } from "./FitasPostos";
 
 export interface ConcelhoComb { codigo: string; nome: string; slug: string; distrito: string }
 
@@ -268,6 +271,13 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
           {postos ? <Lista postos={lista} comb={comb} distancia={!!onde} nomeComb={nomes[comb]} /> : <p className="cb-vazio">{erro ? "Não foi possível carregar os preços." : "A carregar os preços…"}</p>}
         </div>
       </div>
+      {postos && (
+        <section className="cb-postos" aria-labelledby="cb-postos">
+          <TituloSeccao id="cb-postos" base="cb-titulo">Todos os postos, do mais barato ao mais caro</TituloSeccao>
+          <FitasPostos postos={comEste} comb={comb} nomeComb={nomes[comb]} classe={classe} />
+          <p className="cb-nota-fitas" data-sem-imagem="">O combustível é o escolhido no totem, em cima. Os preços dos 0,5 % de postos em cada extremo ficam encostados à margem.</p>
+        </section>
+      )}
     </div>
   );
 }

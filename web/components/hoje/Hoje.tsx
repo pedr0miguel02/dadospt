@@ -7,7 +7,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import Link from "@/components/Ligacao";
+import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
+import { Info } from "@/components/Info";
 import { IconeTempo } from "@/components/meteorologia/IconeTempo";
 import { DIAS_SEMANA, MESES, diaDaSemana, diasEntre, feriadosNacionais, finsDeSemanaProlongados, fimDeSemana, hojeLisboa, proximasMudancas, somar } from "@/lib/calendario";
 import { numero, numeroComSinal, partesDoValor } from "@/lib/formato";
@@ -677,7 +679,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
   return (
     <>
       <header className="hj-cabeca">
-        <h1>
+        <h1 data-nome={`Hoje, ${dataExtensa(diaId, true)}`}>
           <span className="hj-h1">Hoje</span>
           <span className="hj-h1-data">{dataExtensa(diaId, true)}</span>
         </h1>
@@ -709,6 +711,16 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
               ))}.
             </p>
           )}
+        </section>
+      )}
+
+      {dia.frases.length > 2 && (
+        <section className="hj-bloco" aria-labelledby="hj-frases">
+          <TituloSeccao id="hj-frases" base="hj-titulo">
+            O dia em frases
+            <Info sobre="estas frases">Escritas automaticamente a partir dos dados oficiais desta página, sempre com as mesmas regras. Mudam em cada recolha.</Info>
+          </TituloSeccao>
+          <Analise itens={dia.frases} />
         </section>
       )}
 

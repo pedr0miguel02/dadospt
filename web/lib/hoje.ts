@@ -15,7 +15,10 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import type { Achado } from "@/components/Analise";
+
 import { dadosAgendaAR } from "./agendaAR";
+import { analiseHoje } from "./analiseDia";
 import { classesOrdenadas, dadosAguas } from "./aguasBalneares";
 import { boletimHaUmAno, dadosAlbufeiras } from "./albufeiras";
 import { carnaval, dataDaRegra, feriadosNacionais, feriadosRegionais, hojeLisboa, somar } from "./calendario";
@@ -76,6 +79,8 @@ export interface DiaHoje {
   publicadas: PublicadaHoje[];
   /** Nas bases de dados das fontes (INE, Eurostat, Banco de Portugal): o que foi atualizado no dia. */
   bases: BaseHoje[];
+  /** O dia em frases, escritas por regras (lib/analiseDia.ts). */
+  frases: Achado[];
   /** O próximo dia, depois deste, com publicações esperadas. */
   proximas: { data: string; itens: PublicacaoHoje[] } | null;
 }
@@ -471,7 +476,7 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
   const slugs = new Map((await concelhos()).map((c) => [c.codigo, c.slug]));
   const dias: Record<string, DiaHoje> = {};
   for (const d of [base, somar(base, 1)]) {
-    dias[d] = {
+    const dia = {
       data: d,
       ...solELua(d),
       ...feriados(d, slugs),
@@ -482,6 +487,7 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
       ...publicacoes(d),
       bases: bases(d),
     };
+    dias[d] = { ...dia, frases: analiseHoje(dia, { combustiveis: combustiveis(), albufeiras: albufeiras() }) };
   }
   const lua = dadosLua();
   return {

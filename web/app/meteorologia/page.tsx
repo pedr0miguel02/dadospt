@@ -5,15 +5,19 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
+import { Analise } from "@/components/Analise";
+import { RiscasCalor } from "@/components/clima/RiscasCalor";
+import { TempoConcelhos } from "@/components/clima/TempoConcelhos";
 import { LinhaAvisos } from "@/components/meteorologia/LinhaAvisos";
 import { PainelTempo } from "@/components/meteorologia/PainelTempo";
 import { PerigoIncendio } from "@/components/meteorologia/PerigoIncendio";
 import { EstadoMar } from "@/components/meteorologia/EstadoMar";
 import { IndiceUv } from "@/components/meteorologia/IndiceUv";
 import { Lua } from "@/components/meteorologia/Lua";
-import { Precipitacao } from "@/components/meteorologia/Precipitacao";
 import { Sismos } from "@/components/meteorologia/Sismos";
 import { TempoAgora } from "@/components/meteorologia/TempoAgora";
+import { analiseClima, analiseTempoPais, chuvaIsolada } from "@/lib/analiseTempo";
+import { dadosClima, dadosTemperatura, regioesClima } from "@/lib/clima";
 import { dadosLua, dadosMeteorologia, dadosObservacoes, dadosPrecipitacao, dadosTempo } from "@/lib/meteorologia";
 import { dataHora } from "@/lib/periodos";
 import { concelhos } from "@/lib/territorio";
@@ -26,14 +30,15 @@ import { cartaoMeteorologia } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Meteorologia: previsão, avisos, mar, incêndios, chuva, Lua e sismos",
-  description: "A previsão do IPMA para cinco dias em cada distrito e ilha, os avisos em vigor, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de cada concelho, as fases da Lua e os sismos dos últimos dias.",
+  title: "Meteorologia: previsão, avisos, temperatura e chuva por concelho, mar e sismos",
+  description: "A previsão do IPMA para cinco dias em cada distrito e ilha, os avisos em vigor, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a temperatura e a chuva de cada concelho dia a dia, o calor e o frio desde 1980, a Lua e os sismos.",
   alternates: { canonical: "/meteorologia" },
 };
 
 export default async function Meteorologia() {
   const cartao = cartaoMeteorologia();
-  const nomesConcelhos = Object.fromEntries((await concelhos()).map((c) => [c.codigo, c.nome]));
+  const lista = await concelhos();
+  const nomesConcelhos = Object.fromEntries(lista.map((c) => [c.codigo, c.nome]));
   const d = dadosMeteorologia();
   const p = dadosPrecipitacao();
   const tempo = dadosTempo();
@@ -41,15 +46,15 @@ export default async function Meteorologia() {
   const obs = dadosObservacoes();
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   if (!d) notFound();
-  const valoresPrec: Record<string, Record<string, number>> = {};
-  if (p) {
-    p.datas.forEach((data, k) => {
-      const doDia: Record<string, number> = {};
-      for (const [c, vs] of Object.entries(p.concelhos)) if (vs[k] !== null && vs[k] !== undefined) doDia[c] = vs[k] as number;
-      if (Object.keys(doDia).length > 100) valoresPrec[data] = doDia;
-    });
-  }
-  const datasPrec = Object.keys(valoresPrec).sort();
+  // Os últimos 30 dias de cada concelho (a página não leva os 60 guardados)
+  const temperatura = dadosTemperatura();
+  const ultimos = <T,>(x: { datas: string[]; concelhos: Record<string, T[]> }) => ({
+    datas: x.datas.slice(-30), concelhos: Object.fromEntries(Object.entries(x.concelhos).map(([c, v]) => [c, v.slice(-30)])),
+  });
+  const slugs = Object.fromEntries(lista.map((c) => [c.codigo, c.slug]));
+  const clima = await regioesClima();
+  const achados = analiseTempoPais(nomesConcelhos);
+  const isolados = chuvaIsolada(nomesConcelhos);
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-meteorologia">
@@ -63,9 +68,10 @@ export default async function Meteorologia() {
           <IconeTema tema="meteorologia" tamanho={56} classe="tema-icone" />
           <h1>Meteorologia</h1>
           <p className="tema-resumo">
-            O tempo medido nas estações hora a hora, a previsão para os próximos dias, os avisos, o índice ultravioleta, o estado do mar, o perigo de incêndio rural, a chuva de
-            cada concelho, as fases da Lua e os sismos, com os dados do Instituto Português do Mar e da Atmosfera e, para a Lua, do
-            Observatório Naval dos Estados Unidos.
+            O tempo medido nas estações hora a hora, a previsão para os próximos dias, os avisos, o índice ultravioleta, o estado do mar,
+            o perigo de incêndio rural, a temperatura e a chuva de cada concelho dia a dia, o calor e o frio desde 1980, as fases da Lua e
+            os sismos, com os dados do Instituto Português do Mar e da Atmosfera, do Eurostat e, para a Lua, do Observatório Naval dos
+            Estados Unidos.
           </p>
           <p className="parlamento-nota">Dados do IPMA lidos a {dataHora(d.atualizado)}. Horas de Portugal continental.</p>
         </header>
@@ -168,21 +174,62 @@ export default async function Meteorologia() {
           </section>
         )}
 
-        {datasPrec.length > 0 && p && (
+        {temperatura && temperatura.datas.length > 1 && (
           <section className="parlamento-seccao" aria-labelledby="mt-chuva">
             <TituloSeccao id="mt-chuva">
               <IconeTema tema="chuva" tamanho={28} classe="titulo-icone" />
-              Chuva em cada concelho
-              <Info sobre="a precipitação">
-                O valor médio da precipitação acumulada das 0 às 24 horas na área de cada concelho do continente, que o IPMA obtém por
-                interpolação dos dados das estações meteorológicas automáticas. O IPMA publica os últimos 20 dias; o Lusómetro guarda os
-                últimos 60. Os Açores e a Madeira não estão incluídos.
+              Cada concelho, dia a dia
+              <Info sobre="a temperatura e a chuva dos concelhos">
+                A temperatura mínima e a máxima e a precipitação das 0 às 24 horas em cada concelho do continente: valores médios da área do
+                concelho, que o IPMA obtém por interpolação dos dados das estações meteorológicas automáticas. Na fita da temperatura, cada
+                dia vai do concelho com o valor mais baixo ao que tem o mais alto; na da chuva, o tamanho do círculo é a parte dos concelhos
+                com 1 mm ou mais. O IPMA publica os últimos 20 dias e o Lusómetro guarda os últimos 60. Os Açores e a Madeira não estão
+                incluídos.
               </Info>
             </TituloSeccao>
-            <Precipitacao datas={datasPrec} valores={valoresPrec} url={p.url} />
+            <TempoConcelhos temperatura={ultimos(temperatura)} chuva={p ? ultimos(p) : null} nomes={nomesConcelhos} slugs={slugs} />
             <p className="mt-painel-nota">
-              Onde a chuva fica guardada: a água nas barragens de cada bacia hidrográfica, semana a semana, em{" "}
-              <Link href="/albufeiras">Albufeiras</Link>.
+              Fonte: IPMA, <a href={temperatura.url} rel="noopener">temperatura</a>{p && <> e <a href={p.url} rel="noopener">precipitação</a></>} por
+              concelho. A água nas barragens de cada bacia hidrográfica, semana a semana, está em <Link href="/albufeiras">Albufeiras</Link>.
+            </p>
+          </section>
+        )}
+
+        {achados.length > 2 && (
+          <section className="parlamento-seccao" aria-labelledby="mt-analise">
+            <TituloSeccao id="mt-analise">
+              O que o tempo diz
+              <Info sobre="esta análise">
+                Frases escritas automaticamente a partir dos valores do IPMA para os concelhos do continente, sempre com as mesmas regras.
+                Mudam todos os dias.
+              </Info>
+            </TituloSeccao>
+            <Analise itens={achados} />
+            <p className="mt-painel-nota">
+              Fonte: IPMA.
+              {isolados.length > 0 && <> {isolados.map((x) => `A ${x.dia}, o IPMA publicou ${x.mm} em ${x.nome}, muito acima do resto do país. `)}Um valor tão isolado pode ser um erro de medição: está no mapa como foi publicado, mas as frases sobre a chuva não contam com esse dia.</>}
+            </p>
+          </section>
+        )}
+
+        {clima && clima.regioes.length > 0 && (
+          <section className="parlamento-seccao" aria-labelledby="mt-clima">
+            <TituloSeccao id="mt-clima">
+              <IconeTema tema="sol" tamanho={28} classe="titulo-icone" />
+              O calor e o frio desde {clima.anos[0]}
+              <Info sobre="os graus-dia">
+                Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar, e por isso juntam a força e a duração do calor
+                ou do frio. O Eurostat conta o calor quando a média do dia chega a 24 °C (os graus acima de 21 °C) e o frio quando fica em
+                15 °C ou menos (os graus abaixo de 18 °C). Servem para saber quanta energia é preciso para arrefecer ou aquecer as casas. Cada
+                risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma região: não dá para comparar a cor de duas
+                regiões. Por baixo está cada mês de cada ano.
+              </Info>
+            </TituloSeccao>
+            <RiscasCalor anos={clima.anos} regioes={clima.regioes} />
+            <Analise itens={analiseClima(clima.anos, clima.regioes[0])} />
+            <p className="mt-painel-nota">
+              Fonte: <a href={dadosClima()!.url} rel="noopener">Eurostat, graus-dia de aquecimento e de arrefecimento</a>, com os dados
+              meteorológicos do Centro Comum de Investigação da Comissão Europeia. O continente e as suas sub-regiões; os Açores e a Madeira não estão incluídos.
             </p>
           </section>
         )}
@@ -225,7 +272,7 @@ export default async function Meteorologia() {
           <span>
             Fonte: <a href="https://api.ipma.pt/" rel="noopener">IPMA, dados abertos</a>, de uso livre sem fins lucrativos com indicação da
             fonte. Mais pormenor no <a href="https://www.ipma.pt/" rel="noopener">sítio do IPMA</a>. Cada concelho tem a previsão, o perigo
-            de incêndio, a chuva e os avisos do seu distrito na sua página, em <Link href="/concelhos">Concelhos</Link>. O ar de cada
+            de incêndio, a temperatura, a chuva e os avisos do seu distrito na sua página, em <Link href="/concelhos">Concelhos</Link>. O ar de cada
             estação de medição, hora a hora, está em <Link href="/qualidade-do-ar">Qualidade do ar</Link>.
             {lua && (
               <>

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { Combustiveis, type ConcelhoComb } from "@/components/combustiveis/Combustiveis";
+import { Analise } from "@/components/Analise";
+import { analiseCombustiveis } from "@/lib/analiseDia";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
@@ -15,6 +17,7 @@ import "./combustiveis.css";
 
 import { cartaoCombustiveis } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Preços dos combustíveis em cada posto",
   description: "O preço do gasóleo, da gasolina e do GPL em cada posto de abastecimento de Portugal continental, os mais baratos perto de si e em cada concelho, com os dados da Direção-Geral de Energia e Geologia.",
@@ -35,6 +38,7 @@ export default async function PaginaCombustiveis() {
     const v = d.postos.filter((p) => p.p[k]).map((p) => p.p[k][0]);
     return [k, { n: v.length, min: Math.min(...v) }];
   }));
+  const achados = analiseCombustiveis(d);
   return (
     <Pagina>
       <div className="pagina-tema pagina-combustiveis">
@@ -64,6 +68,16 @@ export default async function PaginaCombustiveis() {
         </header>
 
         <Combustiveis nomes={d.combustiveis} ordem={ordem} concelhos={concelhos} resumo={resumo} />
+
+        {achados.length > 1 && (
+          <section className="cb-analise" aria-labelledby="cb-analise">
+            <TituloSeccao id="cb-analise" base="cb-titulo">
+              O que os preços dizem
+              <Info sobre="esta análise">Frases escritas automaticamente a partir dos preços comunicados pelos postos nos últimos 30 dias, sempre com as mesmas regras. O preço do meio é o do posto que fica a meio da lista, do mais barato ao mais caro.</Info>
+            </TituloSeccao>
+            <Analise itens={achados} />
+          </section>
+        )}
 
         <p className="cb-fonte">
           Fonte: <a href={d.url} rel="noopener">{d.fonte}</a>. Preços em euros por litro, com IVA, como os postos os comunicam, com a data e a

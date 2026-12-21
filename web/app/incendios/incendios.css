@@ -62,16 +62,21 @@
 .ic-escala i { width: 14px; height: 14px; border-radius: 3px; }
 
 /* Onde ardeu no último ano */
-.ic-ranking { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.ic-ranking li { display: grid; grid-template-columns: minmax(7em, 10em) minmax(0, 1fr) 6.6em 7.6em; align-items: center; gap: 12px; font-size: 0.92rem; }
-.ic-ranking-nome a { color: var(--tinta); text-decoration: none; font-weight: 600; }
-.ic-ranking-nome a:hover { text-decoration: underline; }
-.ic-ranking-barra { height: 12px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
-.ic-ranking-barra i { display: block; height: 100%; width: calc(var(--f) * 100%); min-width: 2px; border-radius: 999px; background: var(--ic-brasa); }
-.ic-ranking-valor { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
-.ic-ranking-n { font-size: 0.82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
-@media (max-width: 560px) {
-  .ic-ranking li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
-  .ic-ranking-barra { grid-column: 1 / -1; grid-row: 2; }
-  .ic-ranking-n { display: none; }
-}
+.mf { display: grid; gap: 18px; min-width: 0; }
+.mf-fita { display: flex; align-items: flex-end; gap: 2px; min-width: 0; }
+.mf-fita > button { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 4px; padding: 6px 0; border: 0; border-radius: 8px; background: none; color: var(--tinta-3); cursor: pointer; font: inherit; }
+.mf-fita > button span { width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+.mf-fita > button i { aspect-ratio: 1; border-radius: 50%; background: var(--ic-brasa); opacity: 0.62; }
+.mf-fita small { font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+.mf-fita > button[aria-pressed="true"] { background: var(--superficie-2); color: var(--tinta); font-weight: 700; } .mf-fita > button[aria-pressed="true"] i, .mf-fita > button:hover i { opacity: 1; }
+.mf-fita > .mf-play { flex: 0 0 40px; width: 40px; height: 40px; margin-right: 8px; padding: 0; place-items: center; align-self: center; border-radius: 50%; background: var(--tinta); color: var(--pedra); } .mf-play svg { fill: currentColor; }
+.mf-corpo { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 24px 72px; }
+.mf-mapa { display: block; width: 100%; height: auto; max-height: 620px; overflow: visible; }
+.mf-terra { fill: var(--superficie-2); stroke: var(--pedra); stroke-width: 1.2; } .mf-terra.ativa { fill: color-mix(in srgb, var(--ic-brasa) 18%, var(--superficie-2)); }
+.mf-fogo { fill: var(--ic-brasa); fill-opacity: 0.66; stroke: var(--pedra); stroke-width: 1.2; pointer-events: none; transition: r 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); } .mf-fogo.ativo { fill-opacity: 0.95; }
+@media (prefers-reduced-motion: reduce) { .mf-fogo { transition: none; } }
+.mf-ano { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 18px; min-height: 3.6em; margin: 0 0 14px; color: var(--tinta-2); line-height: 1.4; } .mf-ano b { font-size: 2.6rem; font-weight: 780; font-stretch: 78%; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; } .mf-ano strong { color: var(--tinta); }
+.mf-lista { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 0.94rem; font-variant-numeric: tabular-nums; } .mf-lista th, .mf-lista td { padding: 8px 0; border-bottom: 1px solid var(--linha); text-align: right; } .mf-lista th:first-child { text-align: left; font-weight: 600; } .mf-lista thead th { font-size: 0.8rem; font-weight: 500; color: var(--tinta-3); } .mf-lista a { color: var(--tinta); text-decoration: none; } .mf-lista a:hover { text-decoration: underline; } .mf-lista td:nth-child(2) { font-weight: 700; }
+.mf-nota { margin: 12px 0 0; font-size: 0.86rem; color: var(--tinta-3); }
+@media (max-width: 860px) { .mf-corpo { grid-template-columns: minmax(0, 1fr); } .mf-mapa { max-width: 280px; justify-self: center; } }
+@media (max-width: 640px) { .mf-fita { flex-wrap: wrap; gap: 0; } .mf-fita > button:not(.mf-play) { flex: 0 0 calc((100% - 48px) / 9); } .mf-fita > button span { width: 80%; } }

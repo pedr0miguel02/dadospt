@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
+import { Analise } from "@/components/Analise";
+import { analiseAr } from "@/lib/analiseDia";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
@@ -15,6 +17,7 @@ import "./ar.css";
 
 import { cartaoQualidadeAr } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Qualidade do ar: as estações de Portugal continental, hora a hora",
   description: "O dióxido de azoto, as partículas PM10 e PM2,5 e o ozono medidos em cada estação das redes de qualidade do ar de Portugal continental, hora a hora, nas últimas 24 horas, com os dados da Agência Portuguesa do Ambiente.",
@@ -74,6 +77,14 @@ export default function QualidadeDoAr() {
         </header>
 
         <QualidadeAr d={d} />
+
+        <section className="parlamento-seccao" aria-labelledby="ar-analise">
+          <TituloSeccao id="ar-analise">
+            O que as medições dizem
+            <Info sobre="esta análise">Frases escritas automaticamente a partir das médias horárias das últimas 24 horas, sempre com as mesmas regras. Os limiares são os do Decreto-Lei n.º 102/2010 para médias horárias; as partículas não têm limiar por hora.</Info>
+          </TituloSeccao>
+          <Analise itens={analiseAr(d)} />
+        </section>
 
         <p className="parlamento-fonte">
           <IconeTema tema="fontes" tamanho={18} />

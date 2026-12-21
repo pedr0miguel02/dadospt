@@ -16,6 +16,9 @@ import { dadosMeteorologia, dadosPrecipitacao } from "@/lib/meteorologia";
 import { cssCores } from "@/lib/partidos";
 import { petalas, type Medida } from "@/lib/perfis";
 import { DISTRITOS, distritoDoConcelho, indicadoresTerritorio, type Concelho, type ValorTerritorio } from "@/lib/territorio";
+import { RiscasCalor } from "@/components/clima/RiscasCalor";
+import { analiseClima } from "@/lib/analiseTempo";
+import { nuts3De, regioesClima } from "@/lib/clima";
 import { votoDoGrupo } from "@/lib/votoGrupo";
 
 import { CamarasGrupo } from "./CamarasGrupo";
@@ -33,7 +36,7 @@ import "@/app/contratos/contratos.css";
 import "@/app/financas-das-camaras/contas.css";
 import "./territorio.css";
 
-export function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, valores, medidas, entre, distrito, analise, pesos }: {
+export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, valores, medidas, entre, distrito, analise, pesos }: {
   nome: string;
   /** Nome da coluna da tabela («Açores»). */
   curto: string;
@@ -62,6 +65,9 @@ export function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, valores, 
   const seusDistritos = [...new Set(concelhos.map((c) => distritoDoConcelho(c.codigo)))];
   const avisos = meteo?.avisos.filter((a) => seusDistritos.includes(a.regiao)) ?? [];
   const nomesDistritos = seusDistritos.map((d) => DISTRITOS.find((x) => x.codigo === d)!.nome).sort((a, b) => a.localeCompare(b, "pt"));
+  const clima = await regioesClima([...new Set(codigos.flatMap((c) => nuts3De(c) ?? []))]);
+  const climaPais = clima?.regioes.length ? await regioesClima(["PT"]) : null;
+  const regioesDoClima = clima && climaPais ? [...clima.regioes.sort((a, b) => a.nome.localeCompare(b.nome, "pt")), ...climaPais.regioes] : [];
   const lista = concelhos.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug }));
   return (
     <>
@@ -157,6 +163,18 @@ export function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, valores, 
             Fonte: IPMA.{comChuva.length > 0 && " A chuva é o valor médio da precipitação acumulada em cada dia na área do concelho."}
             {!distrito && avisos.length > 0 && ` Os avisos são por distrito: ${nomesDistritos.join(", ")}.`} <Link href="/meteorologia" data-sem-imagem="">Todo o país em meteorologia</Link>
           </p>
+        </section>
+      )}
+
+      {regioesDoClima.length > 0 && (
+        <section className="tg-seccao" aria-labelledby="clima">
+          <TituloSeccao base="" id="clima">
+            O calor e o frio desde {clima!.anos[0]}
+            <Info sobre="os graus-dia">Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar: juntam a força e a duração do calor ou do frio. O Eurostat publica-os por sub-região. Cada risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma sub-região; por baixo está cada mês.</Info>
+          </TituloSeccao>
+          <RiscasCalor anos={clima!.anos} regioes={regioesDoClima} />
+          {regioesDoClima.length === 2 && <Analise itens={analiseClima(clima!.anos, regioesDoClima[0])} />}
+          <p className="ranking-nota">Fonte: Eurostat, com os dados meteorológicos do Centro Comum de Investigação da Comissão Europeia.</p>
         </section>
       )}
 

@@ -82,7 +82,7 @@
 .cb-localizar:disabled { opacity: 0.7; cursor: progress; }
 .cb-ou { text-align: center; font-size: 0.82rem; color: var(--tinta-3); }
 .cb-aviso { font-size: 0.86rem; color: #c8363a; }
-.cb-titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; font-size: 1.1rem; font-weight: 760; }
+.cb-titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 1.1rem; font-weight: 760; }
 .cb-limpar { border: 0; background: none; padding: 0; font: inherit; font-size: 0.88rem; font-weight: 500; color: var(--tinta-2); text-decoration: underline; cursor: pointer; }
 .cb-vazio { color: var(--tinta-2); }
 .cb-lista { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
@@ -97,3 +97,11 @@
 .cb-preco small { font-size: 0.78rem; font-weight: 500; color: var(--tinta-3); }
 .cb-fonte { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.86rem; color: var(--tinta-3); line-height: 1.55; max-width: 110ch; }
 @media (prefers-reduced-motion: reduce) { .cb-mapa circle[data-c], .cb-hist-barra, .cb-hist-realce, .cb-segmentos .ligado { transition: none; } }
+
+/* Cada posto, um ponto */
+.fp { display: grid; gap: 14px; min-width: 0; } .fp-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; } .fp-topo > :first-child { flex: none; } .fp-topo .mc-quadro { flex: 1 1 340px; align-items: center; }
+.fp-campo { position: relative; touch-action: pan-y; } .fp-campo svg, .fp-campo canvas { position: absolute; inset: 0 auto auto 0; display: block; } .fp-linha { stroke: var(--linha); } .fp-grelha { stroke: var(--grelha); stroke-dasharray: 2 5; } .fp-campo text { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.fp-nomes { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; } .fp-nomes li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.92rem; } .fp-nomes span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 560; } .fp-nomes b { font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+.fp-alvo { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border: 2px solid var(--tinta); border-radius: 50%; pointer-events: none; }
+@media (max-width: 640px) { .fp-nomes li { font-size: 0.8rem; } .fp-nomes span { max-width: 98px; } }
+.cb-postos, .cb-analise { margin-top: 56px; } .cb-nota-fitas { margin: 10px 0 0; font-size: 0.86rem; color: var(--tinta-3); }

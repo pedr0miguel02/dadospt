@@ -145,3 +145,12 @@
 .aq-caixa { display: flex; align-items: flex-end; aspect-ratio: 1; border-bottom: 1px solid var(--linha); margin-bottom: 6px; }
 .aq-quadrado { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px 6px 0 0; background: var(--gc); overflow: hidden; } .aq-quadrado svg { width: 46%; min-width: 0; }
 @media (max-width: 760px) { .aq-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* A escala da água: a chuva e as albufeiras */
+.mc-chuva { --mc-1: #d6e6f7; --mc-2: #a3c6ec; --mc-3: #5f9bdc; --mc-4: #2a68b8; --mc-5: #123a78; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mc.mc-chuva { --mc-1: #1b2e47; --mc-2: #24507f; --mc-3: #3a7cc4; --mc-4: #79b0ec; --mc-5: #cfe5ff; } }
+:root[data-theme="dark"] .mc.mc-chuva { --mc-1: #1b2e47; --mc-2: #24507f; --mc-3: #3a7cc4; --mc-4: #79b0ec; --mc-5: #cfe5ff; }
+.mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 92px; } .mc-chuva .mc-topo i { white-space: nowrap; margin: 0 -10px; }
+@media (max-width: 760px) { .mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 1fr) auto; } }
+/* A chuva é muito repetida (um concelho por linha): linhas mais baixas */
+.mc-chuva .mc-c { height: 20px; } @media (max-width: 760px) { .mc-chuva .mc-c { height: 14px; } }

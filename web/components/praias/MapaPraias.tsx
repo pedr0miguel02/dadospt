@@ -30,11 +30,11 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
   const visiveis = praias.map((p) => !tipo || p.tipo === tipo);
   const contagem = (t: TipoPraia | "") => praias.filter((p) => !t || p.tipo === t).length;
   const ranking = useMemo(() => {
-    const m = new Map<string, number>();
-    praias.forEach((p) => { if (!tipo || p.tipo === tipo) m.set(p.concelho, (m.get(p.concelho) ?? 0) + 1); });
-    return [...m.entries()].sort((a, b) => b[1] - a[1] || concelhos[a[0]].nome.localeCompare(concelhos[b[0]].nome, "pt")).slice(0, 10);
+    const m = new Map<string, TipoPraia[]>();
+    praias.forEach((p) => { if (!tipo || p.tipo === tipo) m.set(p.concelho, [...(m.get(p.concelho) ?? []), p.tipo]); });
+    for (const v of m.values()) v.sort((a, b) => TIPOS.indexOf(a) - TIPOS.indexOf(b));
+    return [...m.entries()].sort((a, b) => b[1].length - a[1].length || concelhos[a[0]].nome.localeCompare(concelhos[b[0]].nome, "pt")).slice(0, 10);
   }, [praias, tipo, concelhos]);
-  const maxRank = ranking[0]?.[1] ?? 1;
   const resultados = busca.trim().length >= 2
     ? praias.map((p, k) => ({ p, k })).filter(({ p }) => semAcentos(`${p.nome} ${concelhos[p.concelho].nome}`).includes(semAcentos(busca.trim()))).slice(0, 8)
     : [];
@@ -124,12 +124,12 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
             <div className="pr-ranking">
               <h3>Os concelhos com mais praias</h3>
               <ol>
-                {ranking.map(([c, n]) => (
+                {ranking.map(([c, tipos]) => (
                   <li key={c}>
                     <button type="button" onClick={() => { setConcelho(c); setEscolhida(null); setFocar(c); }}>
                       <span>{concelhos[c].nome}</span>
-                      <span className="pr-barra" aria-hidden="true"><i style={{ width: `${(n / maxRank) * 100}%` }} /></span>
-                      <b>{n}</b>
+                      <span className="pr-pontos" aria-hidden="true">{tipos.map((t, k) => <i key={k} data-tipo={t} />)}</span>
+                      <b>{tipos.length}</b>
                     </button>
                   </li>
                 ))}

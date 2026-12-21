@@ -99,13 +99,6 @@
 @media (max-width: 760px) { .pp { --pp-nome: 128px; --pp-valor: 56px; } .pp li { min-height: 42px; } .pp-nome { font-size: 0.85rem; } .pp-nome small { display: none; } .pp-eixo i:nth-child(even) { display: none; } }
 
 /* A chuva */
-.mc-chuva { --mc-1: #d6e6f7; --mc-2: #a3c6ec; --mc-3: #5f9bdc; --mc-4: #2a68b8; --mc-5: #123a78; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mc.mc-chuva { --mc-1: #1b2e47; --mc-2: #24507f; --mc-3: #3a7cc4; --mc-4: #79b0ec; --mc-5: #cfe5ff; } }
-:root[data-theme="dark"] .mc.mc-chuva { --mc-1: #1b2e47; --mc-2: #24507f; --mc-3: #3a7cc4; --mc-4: #79b0ec; --mc-5: #cfe5ff; }
-.mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 92px; } .mc-chuva .mc-topo i { white-space: nowrap; margin: 0 -10px; }
-@media (max-width: 760px) { .mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 1fr) auto; } }
-/* A chuva é muito repetida (um concelho por linha): linhas mais baixas */
-.mc-chuva .mc-c { height: 20px; } @media (max-width: 760px) { .mc-chuva .mc-c { height: 14px; } }
 
 /* As regiões: a ligação à região de cima e às partes */
 .rg-partes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }

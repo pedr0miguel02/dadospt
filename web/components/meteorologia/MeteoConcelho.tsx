@@ -1,11 +1,16 @@
 /**
  * Página de cada concelho: a previsão para a capital do distrito, os avisos do IPMA para o distrito (ou
- * região), o perigo de incêndio rural de hoje e amanhã e a chuva dos últimos dias.
+ * região), o perigo de incêndio rural de hoje e amanhã, a temperatura e a chuva dos últimos dias e o calor e o frio desde 1980.
  */
 import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
 
-import { BarrasPeriodos } from "@/components/GraficosPeriodo";
+import { Analise } from "@/components/Analise";
+import { Meteograma } from "@/components/clima/Meteograma";
+import { RiscasCalor } from "@/components/clima/RiscasCalor";
+import { Info } from "@/components/Info";
+import { analiseTempoConcelho } from "@/lib/analiseTempo";
+import { dadosTemperatura, nuts3De, regioesClima } from "@/lib/clima";
 import { CEUS, corTemp } from "@/lib/ceus";
 import { ANGULO_RUMO, ceuDoTipo, RUMOS, VENTO } from "@/lib/meteoClasses";
 import { CLASSES_INCENDIO, dadosMeteorologia, dadosTempo, precipitacaoDoConcelho } from "@/lib/meteorologia";
@@ -27,13 +32,18 @@ const nomeDia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
 const grau = (v: number | null) => (v === null ? "—" : `${Math.round(v)}°`);
 const mm = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm`;
 
-export function MeteoConcelho({ codigo, distrito, nomeDistrito }: { codigo: string; distrito: string; nomeDistrito: string }) {
+export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { codigo: string; nome: string; distrito: string; nomeDistrito: string }) {
   const d = dadosMeteorologia();
   if (!d) return null;
   const avisos = d.avisos.filter((a) => a.regiao === distrito);
   const incendio = (d.incendio ?? []).map((x) => ({ data: x.data, classe: CLASSES_INCENDIO.find((c) => c.id === x.valores[codigo]) })).filter((x) => x.classe);
-  const chuva = precipitacaoDoConcelho(codigo, 30);
-  const maisChuva = chuva.length ? chuva.reduce((a, b) => (b.mm > a.mm ? b : a)) : null;
+  const temp = dadosTemperatura();
+  const prec = new Map(precipitacaoDoConcelho(codigo, 60).map((x) => [x.data, x.mm]));
+  const dias = temp?.concelhos[codigo]
+    ? temp.datas.map((data, k) => ({ data, min: temp.concelhos[codigo][k]?.[0] ?? null, max: temp.concelhos[codigo][k]?.[1] ?? null, mm: prec.get(data) ?? null })).filter((x) => x.max !== null).slice(-30)
+    : [];
+  const sub = nuts3De(codigo);
+  const clima = sub ? await regioesClima([sub, "PT"]) : null;
   // A previsão da capital do distrito (nas regiões autónomas, a da ilha)
   const tempo = dadosTempo();
   const ilha = ILHAS[codigo.slice(0, 2)];
@@ -41,6 +51,7 @@ export function MeteoConcelho({ codigo, distrito, nomeDistrito }: { codigo: stri
   const previsao = tempo?.previsao && local ? { local, dias: tempo.previsao.datas.map((data, k) => ({ data, d: tempo.previsao!.valores[local.id]?.[k] ?? null })) } : null;
   const onde = distrito === "20" ? "nos Açores" : distrito === "30" ? "na Madeira" : `no distrito de ${nomeDistrito}`;
   return (
+    <>
     <section className="ct-camara mt-concelho" aria-labelledby="mt-concelho-titulo">
       <TituloSeccao base="" id="mt-concelho-titulo">Meteorologia</TituloSeccao>
       {previsao && previsao.dias[0].d && (() => {
@@ -105,32 +116,32 @@ export function MeteoConcelho({ codigo, distrito, nomeDistrito }: { codigo: stri
           </ul>
         </>
       )}
-      {chuva.length > 1 && (
+      {dias.length > 1 && (
         <>
-          <h3 className="mt-concelho-sub"><IconeTema tema="chuva" tamanho={22} classe="sub-icone" />Chuva nos últimos {chuva.length} dias</h3>
-          <BarrasPeriodos
-            periodos={chuva.map((x) => ({
-              curto: DIA_CURTO.format(new Date(`${x.data}T12:00:00Z`)),
-              longo: nomeDia(x.data).replace(/^./, (l) => l.toUpperCase()),
-              partes: [x.mm],
-              linhas: [{ nome: "Precipitação", valor: mm(x.mm) }],
-            }))}
-            classes={["gp-azul"]}
-            rotulo="Precipitação em cada dia, em milímetros"
-            altura={110}
-            eixo="pontas"
-            classe="gp-estreitas"
-          />
-          <p className="ele-nota">
-            De {DIA_CURTO.format(new Date(`${chuva[0].data}T12:00:00Z`))} a {DIA_CURTO.format(new Date(`${chuva[chuva.length - 1].data}T12:00:00Z`))}.
-            {maisChuva && maisChuva.mm > 0 ? <> O dia com mais chuva foi {nomeDia(maisChuva.data)}, com {mm(maisChuva.mm)}.</> : <> Não choveu nestes dias.</>}
-          </p>
+          <h3 className="mt-concelho-sub"><IconeTema tema="meteorologia" tamanho={22} classe="sub-icone" />Os últimos {dias.length} dias</h3>
+          <Meteograma dias={dias} nome={nome} />
+          <Analise itens={analiseTempoConcelho(codigo, nome)} />
         </>
       )}
       <p className="ranking-nota">
-        Fonte: IPMA. A chuva é o valor médio da precipitação acumulada em cada dia na área do concelho. Todo o país em{" "}
+        Fonte: IPMA. A temperatura e a chuva são valores médios da área do concelho em cada dia. Todo o país em{" "}
         <Link href="/meteorologia">meteorologia</Link>.
       </p>
     </section>
+    {clima && clima.regioes.length > 0 && (
+      <section className="ct-camara mt-concelho" aria-labelledby="mt-clima-titulo">
+        <TituloSeccao base="" id="mt-clima-titulo">
+          O calor e o frio desde {clima.anos[0]}
+          <Info sobre="os graus-dia">
+            Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar: juntam a força e a duração do calor ou do frio.
+            O Eurostat publica-os por sub-região. Cada risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma região;
+            por baixo está cada mês.
+          </Info>
+        </TituloSeccao>
+        <RiscasCalor anos={clima.anos} regioes={clima.regioes} />
+        <p className="ranking-nota">Fonte: Eurostat, com os dados meteorológicos do Centro Comum de Investigação da Comissão Europeia.</p>
+      </section>
+    )}
+    </>
   );
 }

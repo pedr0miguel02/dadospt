@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
+import { Analise } from "@/components/Analise";
+import { Info } from "@/components/Info";
+import { recorde } from "@/lib/recordes";
 import { IconeTema } from "@/components/IconeTema";
 import { NumerosVivos } from "@/components/NumerosVivos";
 import { Pagina } from "@/components/Pagina";
@@ -96,6 +99,9 @@ export default function Semana() {
   const seguintesPorDia = new Map<string, Seguinte[]>();
   for (const s of seguintes) seguintesPorDia.set(s.data, [...(seguintesPorDia.get(s.data) ?? []), s]);
 
+  const comNovos = new Set(novos.map((n) => n.r.slug));
+  const recordes = paginas().filter((p) => comNovos.has(p.slug)).flatMap((p) => recorde(p) ?? []).sort((a, b) => Number(b.total) - Number(a.total) || b.anos - a.anos).slice(0, 8);
+
   let ordem = 0;
 
   return (
@@ -180,6 +186,16 @@ export default function Semana() {
                 </li>
               ))}
             </ol>
+          </section>
+        )}
+
+        {recordes.length > 0 && (
+          <section className="semana-seccao" aria-labelledby="semana-recordes">
+            <TituloSeccao id="semana-recordes">
+              Há quanto tempo não se via
+              <Info sobre="estas frases">Os valores novos da semana que há dois anos ou mais não eram tão altos ou tão baixos, comparados com a própria série. Escrito automaticamente; as séries com quebras de método não entram.</Info>
+            </TituloSeccao>
+            <Analise itens={recordes.map((x) => ({ destaque: x.destaque, texto: x.texto }))} />
           </section>
         )}
 

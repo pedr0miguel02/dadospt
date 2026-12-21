@@ -124,7 +124,7 @@ export default async function PaginaConcelho({ params }: Params) {
         <FinancasCamara codigo={c.codigo} nome={c.nome} slug={c.slug} />
         <ContratosCamara concelho={c} ficha={await fichaDoConcelho(c.codigo)} />
         <FundosConcelho codigo={c.codigo} />
-        <MeteoConcelho codigo={c.codigo} distrito={c.distrito} nomeDistrito={distrito.nome} />
+        <MeteoConcelho codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} />
         <ServicosConcelho codigo={c.codigo} nome={c.nome} />
         {vizinhos.length > 0 && (
           <section className="perfil-vizinhos" aria-labelledby="vizinhos">

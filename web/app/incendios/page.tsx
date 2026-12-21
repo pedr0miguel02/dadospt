@@ -5,7 +5,11 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
+import { Analise } from "@/components/Analise";
+import { MapaFogo, type DistritoFogo } from "@/components/incendios/MapaFogo";
+import { analiseIncendios } from "@/lib/analiseDia";
 import { lerDistritos, lerSerie } from "@/lib/dados";
+import { FORMAS_DISTRITOS, VISTA_CONTINENTE } from "@/lib/mapaDistritos";
 import { numero } from "@/lib/formato";
 import { URL_SITE } from "@/lib/site";
 import { DISTRITOS } from "@/lib/territorio";
@@ -29,6 +33,22 @@ const NORTE_SUL = ["Viana do Castelo", "Braga", "Vila Real", "Bragança", "Porto
 const ESCALOES = [100, 1000, 5000, 20000, 50000];
 const ROTULOS_ESCALOES = ["Menos de 100 ha", "100 a 1000 ha", "1000 a 5000 ha", "5000 a 20 000 ha", "20 000 a 50 000 ha", "50 000 ha ou mais"];
 const escalao = (ha: number) => ESCALOES.filter((e) => ha >= e).length;
+
+/** O centro de massa do maior contorno de um desenho (só com pontos absolutos M/L). */
+function centro(d: string): [number, number] {
+  let melhor: [number, number, number] = [0, 0, 0];
+  for (const parte of d.split("M").filter(Boolean)) {
+    const v = (parte.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+    let a = 0, x = 0, y = 0;
+    for (let i = 0; i + 1 < v.length; i += 2) {
+      const [x1, y1, x2, y2] = [v[i], v[i + 1], v[(i + 2) % v.length], v[(i + 3) % v.length]];
+      const c = x1 * y2 - x2 * y1;
+      a += c; x += (x1 + x2) * c; y += (y1 + y2) * c;
+    }
+    if (Math.abs(a) > Math.abs(melhor[2])) melhor = [x / (3 * a), y / (3 * a), a];
+  }
+  return [melhor[0], melhor[1]];
+}
 
 const L = 1000;
 const A_AREA = 250;
@@ -55,9 +75,13 @@ export default function Incendios() {
 
   const distritos = NORTE_SUL.map((nome) => dArea.distritos.find((d) => d.nome === nome)).filter((d): d is NonNullable<typeof d> => !!d);
   const slug = (nome: string) => DISTRITOS.find((d) => d.nome === nome)?.slug;
-  const doUltimo = [...distritos].map((d) => ({ nome: d.nome, ha: d.valores[ultimo.ano] ?? 0, n: dN?.distritos.find((x) => x.nome === d.nome)?.valores[ultimo.ano] ?? null }))
-    .sort((a, b) => b.ha - a.ha);
-  const maxDistrito = Math.max(...doUltimo.map((d) => d.ha), 1);
+  // O centro de cada distrito (o da caixa do desenho) para os círculos do mapa
+  const fogo: DistritoFogo[] = distritos.flatMap((d) => {
+    const f = FORMAS_DISTRITOS.find((x) => x.nome === d.nome);
+    if (!f) return [];
+    const [x, y] = centro(f.d);
+    return [{ nome: d.nome, slug: slug(d.nome) ?? null, d: f.d, x, y, ha: d.valores as Record<string, number>, n: (dN?.distritos.find((q) => q.nome === d.nome)?.valores ?? {}) as Record<string, number> }];
+  });
 
   const dadosEstruturados = {
     "@context": "https://schema.org",
@@ -137,6 +161,19 @@ export default function Incendios() {
           </figure>
         </section>
 
+        <section className="parlamento-seccao" aria-labelledby="ic-analise">
+          <TituloSeccao id="ic-analise">
+            O que os números dizem
+            <Info sobre="esta análise">Frases escritas automaticamente a partir dos valores publicados pelo INE, sempre com as mesmas regras.</Info>
+          </TituloSeccao>
+          <Analise itens={analiseIncendios(anos, nPorAno, distritos)} />
+        </section>
+
+        <section className="parlamento-seccao" aria-labelledby="ic-ultimo">
+          <TituloSeccao id="ic-ultimo">Onde ardeu em cada ano</TituloSeccao>
+          <MapaFogo anos={anos.filter((a) => distritos.some((d) => d.valores[a.ano] !== undefined))} distritos={fogo} vista={VISTA_CONTINENTE} />
+        </section>
+
         <section className="parlamento-seccao" aria-labelledby="ic-mapa">
           <TituloSeccao id="ic-mapa">
             Distrito a distrito, ano a ano
@@ -175,20 +212,6 @@ export default function Incendios() {
           <ul className="ic-escala" aria-hidden="true">
             {ROTULOS_ESCALOES.map((r, k) => <li key={r} data-e={k}><i />{r}</li>)}
           </ul>
-        </section>
-
-        <section className="parlamento-seccao" aria-labelledby="ic-ultimo">
-          <TituloSeccao id="ic-ultimo">Onde ardeu em {ultimo.ano}</TituloSeccao>
-          <ol className="ic-ranking">
-            {doUltimo.map((d) => (
-              <li key={d.nome} style={{ "--f": d.ha / maxDistrito } as React.CSSProperties}>
-                <span className="ic-ranking-nome">{slug(d.nome) ? <Link href={`/distritos/${slug(d.nome)}`}>{d.nome}</Link> : d.nome}</span>
-                <span className="ic-ranking-barra" aria-hidden="true"><i /></span>
-                <span className="ic-ranking-valor">{numero(d.ha, 0)}{" "}ha</span>
-                <span className="ic-ranking-n">{d.n !== null ? `${numero(d.n, 0)} ${d.n === 1 ? "incêndio" : "incêndios"}` : ""}</span>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <p className="parlamento-fonte">

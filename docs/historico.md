@@ -17,6 +17,23 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Meteorologia, Hoje e o clima desde 1980 (21 de dezembro de 2026)
+
+- **Meteorologia**: «Cada concelho, dia a dia» junta a máxima, a mínima e a chuva de cada concelho num mapa com uma fita dos
+  últimos 30 dias (`components/clima/TempoConcelhos.tsx`), em vez das barras da chuva. «O que o tempo diz» são frases escritas por
+  regras (`lib/analiseTempo.ts`). «O calor e o frio desde 1980» usa os graus-dia mensais do Eurostat por sub-região
+  (`components/clima/RiscasCalor.tsx`): uma risca por ano e um quadrado por mês; a cor é o lugar do ano na própria região.
+- **Chuva isolada**: a 17 de dezembro o IPMA publicou 251 mm em Matosinhos, sete vezes o que choveu em 95 % dos concelhos. O valor
+  fica no mapa como foi publicado, mas um dia com 100 mm ou mais num concelho e mais do triplo do percentil 95 do país não entra
+  nas frases, e a página di-lo. O mesmo na qualidade do ar: um valor cinco vezes acima da segunda estação fica fora da frase.
+- **Concelhos**: os últimos dias passaram a um meteograma (da mínima à máxima, com a cor da temperatura, e um círculo pela chuva).
+  Concelhos, distritos e regiões ganharam as riscas da sua sub-região.
+- **Hoje**: «O dia em frases» (`lib/analiseDia.ts`), com os recordes dos valores novos (`lib/recordes.ts`: há quantos anos um
+  indicador não estava tão alto ou tão baixo; as séries com quebras não entram). Esta semana: «Há quanto tempo não se via».
+- **Combustíveis**: cada posto é um ponto, por distrito ou por marca (`FitasPostos.tsx`), e frases. **Incêndios**: um mapa com
+  círculos à mesma escala em todos os anos e um botão que os percorre (`MapaFogo.tsx`), em vez das barras do último ano.
+  **Albufeiras**: cada bacia semana a semana. **Praias**: um ponto por praia em vez de barras.
+
 ## Contratos à lupa: os sinais nos contratos públicos (21 dez., noite)
 
 - Pedido do autor: aprofundar os contratos «como forma de vigilância». Página `/contratos/lupa` e `pipeline/contratos_lupa.py`

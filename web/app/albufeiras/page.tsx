@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
+import { Analise } from "@/components/Analise";
+import { BaciasSemanas } from "@/components/albufeiras/BaciasSemanas";
+import { analiseAlbufeiras } from "@/lib/analiseDia";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
@@ -124,6 +127,14 @@ export default function Albufeiras() {
           </dl>
         </section>
 
+        <section className="parlamento-seccao" aria-labelledby="ab-analise">
+          <TituloSeccao id="ab-analise">
+            O que o boletim diz
+            <Info sobre="esta análise">Frases escritas automaticamente a partir dos boletins da APA, sempre com as mesmas regras. Mudam em cada boletim.</Info>
+          </TituloSeccao>
+          <Analise itens={analiseAlbufeiras(d)} />
+        </section>
+
         <section className="parlamento-seccao" aria-labelledby="ab-bacias">
           <TituloSeccao id="ab-bacias">
             As bacias, de norte a sul
@@ -150,6 +161,14 @@ export default function Albufeiras() {
             </Info>
           </TituloSeccao>
           <AnoHidrologico pontos={pontos} bacias={d.bacias} />
+        </section>
+
+        <section className="parlamento-seccao" aria-labelledby="ab-semanas">
+          <TituloSeccao id="ab-semanas">
+            Cada bacia, semana a semana
+            <Info sobre="os quadrados">Uma linha por bacia, de norte a sul, e um quadrado por boletim, desde {dataLonga(d.boletins[0].data)}: quanto mais escuro, mais cheias estavam as suas albufeiras, em percentagem da capacidade.</Info>
+          </TituloSeccao>
+          <BaciasSemanas datas={d.boletins.map((b) => b.data)} linhas={d.bacias.map((b) => ({ chave: b.id, nome: b.nome, valores: d.boletins.map((x) => x.bacias[b.id]?.atual ?? null), medias: d.boletins.map((x) => x.bacias[b.id]?.media ?? null) }))} />
         </section>
 
         {ultimo.classes && (
