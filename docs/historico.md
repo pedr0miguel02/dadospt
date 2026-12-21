@@ -62,6 +62,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
   baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
   e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
   A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
+- Página inicial: por baixo dos indicadores principais, ligações aos três painéis («Os números de um tema, lado a
+  lado»). Painéis: os textos das secções dizem o que os cartões mostram (a taxa de desemprego é do Eurostat, não do
+  INE); no desemprego, ligação à taxa de desemprego por região do INE (0012136).
 - Mercado da habitação: «Vendas e preços» (12 cartões, imagem de partilha muito alta) passa a duas secções, «Casas
   vendidas» (todas, por domicílio fiscal do comprador, valor médio e peso do crédito) e «Preços e rendas»; o preço das
   casas face ao rendimento e o aumento das rendas passam para «O peso da casa na vida das famílias». As 18 imagens de

@@ -156,6 +156,13 @@ export default function Inicio() {
             </li>
           ))}
         </ol>
+        {/* Os painéis temáticos: os números de um tema lado a lado (lib/paineis.ts) */}
+        <nav className="momento-paineis" aria-label="Painéis temáticos">
+          <span>Os números de um tema, lado a lado:</span>
+          <Link href="/conjuntura" className="chip">Conjuntura económica</Link>
+          <Link href="/habitacao" className="chip">Mercado da habitação</Link>
+          <Link href="/trabalho" className="chip">Mercado de trabalho</Link>
+        </nav>
       </section>
 
       {/* O que há no site, logo a seguir aos números principais, para quem chega pela primeira vez. */}

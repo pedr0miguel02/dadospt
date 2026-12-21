@@ -3157,6 +3157,9 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .pagina-sobre > .caminho-linha { margin-bottom: calc(-1 * clamp(64px, 9vw, 112px) + 8px); }
 
 /* Um título de secção com o botão Partilhar à direita (página inicial) */
+.momento-paineis { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 0.9rem; color: var(--tinta-2); }
+.momento-paineis > span { margin-right: 4px; }
+.momento-paineis .chip { text-decoration: none; color: var(--tinta); }
 .titulo-seccao-linha { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
 .titulo-seccao-linha > .titulo-seccao { margin-bottom: 0; }
 .titulo-seccao-linha { margin-bottom: 20px; }
