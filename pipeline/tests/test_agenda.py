@@ -63,14 +63,18 @@ def test_eurostat_no_verao_publica_as_9h_utc():
     assert agenda.deve_verificar(d, f, _utc(2026, 7, 27, 9, 17))[0]
 
 
-def test_ine_verifica_todas_as_series_depois_das_11h_15h_e_19h():
+def test_ine_verifica_todas_as_series_depois_das_11h_14h_e_19h():
+    # As mesmas horas das recolhas (6h17, 11h17, 14h17 e 19h17 de Lisboa, em .github/workflows/dados.yml)
     d = definicao(atraso_tipico_dias=30, fonte=_fonte("ine"))
     f = _ficheiro(d, "2026-08", "2026-10-28T06:17:00Z")
     assert not agenda.deve_verificar(d, f, _utc(2026, 10, 28, 9, 17))[0]
     assert agenda.deve_verificar(d, f, _utc(2026, 10, 28, 11, 17))[0]  # 11h em Lisboa = 11h UTC no inverno
     f2 = _ficheiro(d, "2026-08", "2026-10-28T11:17:00Z")
-    assert not agenda.deve_verificar(d, f2, _utc(2026, 10, 28, 14, 17))[0]
-    assert agenda.deve_verificar(d, f2, _utc(2026, 10, 28, 15, 17))[0]  # 4 horas depois
+    assert not agenda.deve_verificar(d, f2, _utc(2026, 10, 28, 13, 17))[0]
+    assert agenda.deve_verificar(d, f2, _utc(2026, 10, 28, 14, 17))[0]  # a recolha das 14h17
+    f3 = _ficheiro(d, "2026-08", "2026-10-28T14:17:00Z")
+    assert not agenda.deve_verificar(d, f3, _utc(2026, 10, 28, 17, 17))[0]
+    assert agenda.deve_verificar(d, f3, _utc(2026, 10, 28, 19, 17))[0]
 
 
 def test_varrimento_semanal_de_revisoes():

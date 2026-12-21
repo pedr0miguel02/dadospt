@@ -4,7 +4,7 @@ Todas as séries são verificadas várias vezes por dia, sem exceção:
 
 - Eurostat e Banco de Portugal: em todas as execuções (de hora a hora nos dias úteis), através
   dos índices de atualização destas fontes (ver indice.py); só se descarregam os dados que mudaram.
-- INE: todas as séries às 11h (hora a que o INE publica), às 15h e às 19h de Lisboa.
+- INE: todas as séries às 11h (hora a que o INE publica), às 14h e às 19h de Lisboa.
 - Restantes fontes (BCE, OCDE, SNS, DGEG) e séries calculadas: em todas as execuções.
 - Uma vez por semana, tudo de novo, ignorando os índices (revisões que um índice não mostre).
 
@@ -35,12 +35,14 @@ INTERVALO_NA_JANELA = timedelta(minutes=50)
 #   Eurostat: a base de dados é atualizada às 11h e às 23h (hora de Bruxelas), segundo o próprio
 #             Eurostat (página "Web services").
 #   INE: publica às 11h (hora de Lisboa). Todas as séries do INE são verificadas logo a seguir às
-#        11h e outra vez depois das 15h e das 19h, para apanhar atualizações fora de hora. (O INE
+#        11h e outra vez depois das 14h e das 19h, para apanhar atualizações fora de hora (as horas
+#        das recolhas: ver .github/workflows/dados.yml; o INE às vezes só põe os valores de um
+#        indicador na API depois das 11h). (O INE
 #        não tem um índice de atualizações que se possa pedir de uma vez; verificar todas as
 #        séries de hora a hora gastaria mais minutos do GitHub do que o plano gratuito tem.)
 HORAS_DE_PUBLICACAO: dict[str, tuple[ZoneInfo, tuple[time, ...]]] = {
     "eurostat": (BRUXELAS, (time(11, 0), time(23, 0))),
-    "ine": (LISBOA, (time(11, 0), time(15, 0), time(19, 0))),
+    "ine": (LISBOA, (time(11, 0), time(14, 0), time(19, 0))),
 }
 # Margem depois da hora de publicação (a fonte demora uns minutos a pôr tudo disponível).
 MARGEM_PUBLICACAO = timedelta(minutes=10)
@@ -117,10 +119,10 @@ def deve_verificar(d: Definicao, f: FicheiroSerie | None, agora: datetime, ind: 
             if quando > ultima:
                 return True, f"o Banco de Portugal atualizou a série em {quando.isoformat()}"
             return False, "sem atualizações no Banco de Portugal desde a última verificação"
-    # INE: todas as séries depois das 11h, das 15h e das 19h.
+    # INE: todas as séries depois das 11h, das 14h e das 19h.
     if adaptador == "ine":
         if publicou_desde("ine", ultima, agora):
-            return True, "verificação de todas as séries do INE (11h, 15h e 19h)"
+            return True, "verificação de todas as séries do INE (11h, 14h e 19h)"
         return False, "INE: já verificada depois da última hora de verificação"
     # Sem índice (Eurostat ou BPstat com o índice em falha, ou dataset fora do índice) e Banco
     # Mundial (indicadores anuais, sem índice de atualizações): janela de publicação. O que sair

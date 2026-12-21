@@ -4,7 +4,7 @@ name: Auditoria dos valores
 # (INE e Eurostat; as séries encadeadas, com a série mais recente da cadeia). Usa as mesmas
 # ligações "Ver este valor na fonte" da ficha técnica, num caminho independente da recolha.
 # Fica "falhada" (email do GitHub) se algum indicador estiver desatualizado ou diferente da fonte.
-# Corre às segundas e quintas, depois da recolha das 15h, e quando se pedir à mão.
+# Corre às segundas e quintas, depois da recolha das 14h17, e quando se pedir à mão.
 
 on:
   workflow_dispatch:

@@ -54,6 +54,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   das exportações e importações de bens pediam uma imagem que não existe.
 - Glossário: «Taxa de esforço (DSTI)», com o limite de 45 % da recomendação macroprudencial n.º 1/2026 do Banco de
   Portugal (desde 1 de agosto de 2026).
+- Recolha: as verificações de todas as séries do INE passam a ser às 11h, 14h e 19h de Lisboa (eram 11h, 15h e 19h),
+  as horas das recolhas do workflow «Dados» (6h17, 11h17, 14h17 e 19h17). Com as 15h, a recolha das 14h17 não
+  verificava o INE e um valor que o INE pusesse na API depois das 11h17 só entrava às 19h17 (aconteceu a 21 dez. com
+  a prestação média de novembro).
 
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 
@@ -1740,7 +1744,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   úteis) pede-se o índice do Eurostat (dia da última atualização de cada dataset; o Eurostat só
   atualiza às 11h e às 23h de Bruxelas) e os metadados do BPstat (hora da última atualização de
   cada série). Todas as séries destas fontes ficam verificadas de hora a hora e só se descarregam
-  as que mudaram. INE: todas as séries depois das 11h, 15h e 19h (o INE não tem índice; de hora a
+  as que mudaram. INE: todas as séries depois das 11h, 14h e 19h (o INE não tem índice; de hora a
   hora não cabia nos 2000 minutos grátis do GitHub, repositório privado por decisão do autor).
   BCE, OCDE, SNS e DGEG: todas, de hora a hora. Pedidos em paralelo entre fontes diferentes (um
   de cada vez em cada fonte). Mapas e distritos só se refazem quando os dados mudam.
