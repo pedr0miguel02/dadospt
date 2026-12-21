@@ -2491,6 +2491,12 @@ th.num .por-pais-ordem { justify-content: flex-end; }
   .linha-evolucao { max-width: none; }
 }
 
+.recolher-botao { display: none; }
+@media (max-width: 760px) {
+  .recolher:not(.aberta) .perfil-tabela tbody tr:nth-child(n + 5) { display: none; }
+  .recolher-botao { display: block; width: 100%; margin-top: 14px; padding: 11px 18px; border: 1px solid var(--linha); border-radius: 999px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .recolher-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+}
 .perfil-vizinhos { margin-top: 48px; }
 .perfil-vizinhos h2 { font-size: 1.2rem; font-weight: 720; margin-bottom: 12px; }
 .perfil-vizinhos ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }

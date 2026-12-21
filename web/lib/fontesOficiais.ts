@@ -53,7 +53,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "Assembleias municipais", nome: "Assembleias municipais", grupo: "estado", texto: "O feriado de cada concelho." },
 
   // Tempo, ambiente e céu
-  { id: "IPMA", nome: "Instituto Português do Mar e da Atmosfera (IPMA)", url: "https://www.ipma.pt", grupo: "ambiente", texto: "As estações meteorológicas hora a hora, a previsão, os avisos, o perigo de incêndio rural, a precipitação por concelho, o índice ultravioleta, o estado do mar e os sismos." },
+  { id: "IPMA", nome: "Instituto Português do Mar e da Atmosfera (IPMA)", url: "https://www.ipma.pt", grupo: "ambiente", texto: "As estações meteorológicas hora a hora, a previsão, os avisos, o perigo de incêndio rural, a precipitação e a temperatura por concelho, o índice ultravioleta, o estado do mar e os sismos." },
   { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), as estações de qualidade do ar e, com o INE, a qualidade das águas balneares." },
   { id: "AEA", nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu", grupo: "ambiente", texto: "As medições horárias das estações de qualidade do ar, ainda por validar." },
   { id: "USNO", nome: "Observatório Naval dos Estados Unidos (USNO)", url: "https://aa.usno.navy.mil", grupo: "ambiente", texto: "O Sol e a Lua em Lisboa: horas a que nascem e se põem, fases e parte iluminada da Lua." },

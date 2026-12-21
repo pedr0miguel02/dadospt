@@ -86,7 +86,8 @@ export function partesDoValor(valor: number, unidade: string, casas: number, ref
     if (r >= 1e9) return { numero: numero(valor / 1e9, 2), sufixo: u ? `mil milhões de ${u}` : "mil milhões" };
     if (r >= 1e7) return { numero: numero(valor / 1e6, 1), sufixo: u ? `milhões de ${u}` : "milhões" };
   }
-  return { numero: numero(valor, casas), sufixo: u };
+  // O INE escreve «Ano» e «Dia» no singular
+  return { numero: numero(valor, casas), sufixo: u === "Ano" || u === "Anos" ? "anos" : u === "Dia" ? "dias" : u };
 }
 
 export function valorComUnidade(valor: number, unidade: string, casas: number): string {

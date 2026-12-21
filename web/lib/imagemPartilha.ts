@@ -545,7 +545,7 @@ function caixaDasFormas(formas: { d: string }[]): [number, number, number, numbe
  */
 async function pecaLocalizador(v: Extract<Visual, { tipo: "localizador" }>): Promise<Peca> {
   const { geometria, concelhoInsular } = await import("./mapaTerritorio");
-  const insular = v.nivel === "concelho" ? concelhoInsular(v.codigo) : v.codigo === "20" || v.codigo === "30";
+  const insular = v.nivel === "concelho" ? concelhoInsular(v.codigo) : /^[23]0/.test(v.codigo);
   let formas: { codigo: string; d: string }[];
   let vista: [number, number, number, number];
   let escolhida: (codigo: string) => boolean;
@@ -555,7 +555,7 @@ async function pecaLocalizador(v: Extract<Visual, { tipo: "localizador" }>): Pro
     vista = [...g.vista] as [number, number, number, number];
     escolhida = (codigo) => codigo === v.codigo;
   } else {
-    const madeira = v.nivel === "concelho" ? v.codigo.startsWith("3") : v.codigo === "30";
+    const madeira = v.nivel === "concelho" ? v.codigo.startsWith("3") : v.codigo.startsWith("30");
     const g = await geometria("concelho", null, false);
     formas = g.formas.filter((f) => concelhoInsular(f.codigo) && f.codigo.startsWith(madeira ? "3" : "4"));
     const [bx, by, bw, bh] = caixaDasFormas(formas);
@@ -597,7 +597,7 @@ async function pecaLocalizador(v: Extract<Visual, { tipo: "localizador" }>): Pro
       ctx.strokeStyle = c("--marca");
       ctx.lineWidth = 1.6 / k;
       ctx.lineJoin = "round";
-      for (const f of formas) if (escolhida(f.codigo) && !(insular && v.nivel === "distrito")) ctx.stroke(new Path2D(f.d));
+      for (const f of formas) if (escolhida(f.codigo) && !(insular && v.nivel !== "concelho")) ctx.stroke(new Path2D(f.d));
       ctx.restore();
       n.desenhar(ctx, { x: p.x + xNumeros, y: p.y + (altura - n.altura) / 2, w: LARGURA_PAINEL - xNumeros - 24, h: n.altura });
     },

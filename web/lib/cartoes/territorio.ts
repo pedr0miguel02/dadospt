@@ -89,6 +89,25 @@ export function cartaoDistrito(d: { codigo: string; nome: string; slug: string }
   };
 }
 
+export function cartaoRegiao(r: { codigo: string; nome: string; slug: string; nivel: "nuts2" | "nuts3"; ambas: boolean }, valores: ValorTerritorio[], de: string): CartaoPartilha {
+  const por = new Map(valores.map((v) => [v.indicador.id.replace(/\.regioes$/, ""), v]));
+  const ids = r.nivel === "nuts3" || r.ambas
+    ? ["ine.0014103", "pt.rendimentos.ganho-medio", "pt.habitacao.vendas-m2", "pt.habitacao.rendas.novos-contratos", "pt.populacao.envelhecimento", "pt.saude.medicos"]
+    : ["pt.rendimentos.salario-liquido", "ine.0012136", "ine.0014080", "ine.0014107", "ine.0014472", "ine.0013277"];
+  const escolhidos = ids.flatMap((id) => { const v = por.get(id); return v ? [v] : []; });
+  return {
+    titulo: `${r.nome}: a região em números`,
+    subtitulo: `Os indicadores oficiais mais recentes ${de} e o lugar entre as ${r.nivel === "nuts3" || r.ambas ? "26 sub-regiões NUTS III" : "9 regiões NUTS II"}.`,
+    fonte: "Fonte: Instituto Nacional de Estatística",
+    endereco: `lusometro.pt/regioes/${r.slug}`,
+    ficheiro: `regiao-${r.slug}`,
+    visual: { tipo: "localizador", nivel: r.nivel, codigo: r.codigo, itens: escolhidos.map((v) => {
+      const p = partesDoValor(v.valor, v.unidade, v.casas);
+      return { rotulo: v.indicador.nome, valor: p.numero, sufixo: p.sufixo || undefined, detalhe: `${maiuscula(periodoLongo(v.periodo, v.frequencia))}; ${v.posicao}.º entre ${v.de} regiões`, serie: v.evolucao.length > 2 ? v.evolucao.map((e) => e[2]) : undefined };
+    }) },
+  };
+}
+
 /** Um mapa por concelho de um indicador (o período mais recente). */
 function mapaConcelhos(id: string, nomes: Map<string, string>, titulo: string, endereco: string, ficheiro: string): CartaoPartilha | null {
   const m = lerMapa(id);

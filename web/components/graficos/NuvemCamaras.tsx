@@ -13,7 +13,7 @@ import "./graficos.css";
 
 export interface PontoCamara { codigo: string; nome: string; valor: number; href?: string }
 
-export function NuvemCamaras({ pontos, formatar, log = false, destaque, rotulo, procurar = true, soma = "câmaras" }: {
+export function NuvemCamaras({ pontos, formatar, log = false, destaque, rotulo, procurar = true, soma = "câmaras", grupo, nomeGrupo, ativo: ativoFora, aoAtivar }: {
   pontos: PontoCamara[];
   formatar: (v: number) => string;
   log?: boolean;
@@ -23,10 +23,19 @@ export function NuvemCamaras({ pontos, formatar, log = false, destaque, rotulo, 
   procurar?: boolean;
   /** O que se conta («câmaras», «concelhos»). */
   soma?: string;
+  /** Os códigos de um grupo (os concelhos de um distrito): ficam a cor e os outros a cinzento. */
+  grupo?: string[];
+  nomeGrupo?: string;
+  /** O ponto ativo partilhado com outro desenho (o mapa ao lado). */
+  ativo?: string | null;
+  aoAtivar?: (codigo: string | null) => void;
 }) {
   const caixa = useRef<HTMLDivElement>(null);
   const [largura, setLargura] = useState(1000);
-  const [ativo, setAtivo] = useState<string | null>(null);
+  const [ativoDentro, setAtivoDentro] = useState<string | null>(null);
+  const ativo = ativoFora !== undefined ? ativoFora : ativoDentro;
+  const setAtivo = (c: string | null) => { setAtivoDentro(c); aoAtivar?.(c); };
+  const doGrupo = useMemo(() => (grupo ? new Set(grupo) : null), [grupo]);
   const [texto, setTexto] = useState("");
   useEffect(() => {
     if (!caixa.current) return;
@@ -75,7 +84,7 @@ export function NuvemCamaras({ pontos, formatar, log = false, destaque, rotulo, 
           {marcado
             ? <><b>{marcado.href ? <a href={marcado.href}>{marcado.nome}</a> : marcado.nome}</b><span>{formatar(marcado.valor)}, {marcado.lugar}.º valor mais alto de {lista.length}</span></>
             : texto.trim().length > 1 && !achado ? <span>Nenhum concelho com valor tem «{texto.trim()}» no nome.</span>
-            : <span>Cada ponto é {soma === "câmaras" ? "uma câmara" : "um concelho"}. {mediana && <>Metade tem {formatar(mediana.valor)} ou mais.</>}</span>}
+            : <span>Cada ponto é {soma === "câmaras" ? "uma câmara" : "um concelho"} do país{nomeGrupo && <>; a azul, os <b>{nomeGrupo}</b></>}. {mediana && <>Metade tem {formatar(mediana.valor)} ou mais.</>}</span>}
         </p>
         {procurar && (
           <label className="nc-procura" data-sem-imagem="">
@@ -88,7 +97,7 @@ export function NuvemCamaras({ pontos, formatar, log = false, destaque, rotulo, 
         {marcas.map((m) => (
           <g key={m} className="bm-marca"><line x1={xDe(m)} x2={xDe(m)} y1={0} y2={altura} /><text x={Math.max(16, Math.min(largura - 16, xDe(m)))} y={altura + 38} textAnchor="middle">{formatar(m)}</text></g>
         ))}
-        {lista.map((p) => <circle key={p.codigo} cx={p.x} cy={p.y} r={p.r} className={`nc-ponto${p.codigo === marcado?.codigo ? " ativo" : ""}`} />)}
+        {(doGrupo ? [...lista].sort((a, b) => Number(doGrupo.has(a.codigo)) - Number(doGrupo.has(b.codigo))) : lista).map((p) => <circle key={p.codigo} cx={p.x} cy={p.y} r={p.r} className={`nc-ponto${doGrupo ? (doGrupo.has(p.codigo) ? " dentro" : " fora") : ""}${p.codigo === marcado?.codigo ? " ativo" : ""}`} />)}
         {etiquetas.map((p) => (
           <text key={p.codigo} className="nc-nome" x={Math.max(2, Math.min(largura - 2, p.x))} y={altura + 16} textAnchor={p.x > largura * 0.85 ? "end" : p.x < largura * 0.15 ? "start" : "middle"} data-marcado={p.codigo === marcado?.codigo || undefined}>{p.nome}</text>
         )).filter((_, i) => { const p = etiquetas[i]; return p.codigo === marcado?.codigo || !marcado || Math.abs(p.x - marcado.x) > 130; })}

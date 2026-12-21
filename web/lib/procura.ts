@@ -1,5 +1,6 @@
 import type { ItemProcura } from "@/components/Procurar";
 
+import { regioesComPagina } from "./grupos";
 import { dadosAguas } from "./aguasBalneares";
 import { anosComPagina } from "./anos";
 import { lerDistritos, paginas } from "./dados";
@@ -93,6 +94,15 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
       icone: "capital",
       tipo: "tema" as const,
       termos: "distrito região autónoma",
+    })),
+    // (as regiões autónomas já estão entre os distritos)
+    ...(await regioesComPagina()).filter((r) => r.codigo !== "20" && r.codigo !== "30").map((r) => ({
+      href: `/regioes/${r.slug}`,
+      nome: r.nome,
+      detalhe: r.nivel === "nuts2" ? "Região" : "Sub-região",
+      icone: "superficie",
+      tipo: "tema" as const,
+      termos: "região sub-região NUTS",
     })),
   ];
 }

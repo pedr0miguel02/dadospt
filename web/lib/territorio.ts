@@ -234,12 +234,12 @@ export async function regioesNuts3(): Promise<{ codigo: string; nome: string; sl
   return [...continente.sort((a, b) => compararNomes(a.nome, b.nome)), ...ilhas];
 }
 
-/** Todos os valores de uma sub-região NUTS III (só os indicadores com a divisão de 2024), um por indicador. */
-export function valoresDaRegiao(codigo: string): ValorTerritorio[] {
+/** Todos os valores de uma sub-região NUTS III ou de uma região NUTS II (só os indicadores com a divisão de 2024), um por indicador. */
+export function valoresDaRegiao(codigo: string, nivel: "nuts3" | "nuts2" = "nuts3"): ValorTerritorio[] {
   const res: ValorTerritorio[] = [];
   for (const ind of indicadoresTerritorio("regioes")) {
     const m = lerMapa(ind.id);
-    if (!m || m.nivel !== "nuts3" || m.versao === "2013") continue;
+    if (!m || m.nivel !== nivel || m.versao === "2013") continue;
     const v = valorEm(ind, m.periodos, (p) => m.valores[p] ?? {}, codigo, {
       frequencia: m.frequencia, unidade: m.unidade, casas: m.casas, total: m.total, continente: m.ambito === "continente",
     });

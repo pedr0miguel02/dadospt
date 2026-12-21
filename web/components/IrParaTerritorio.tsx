@@ -1,7 +1,6 @@
 "use client";
 
 /** Procura de um concelho ou distrito: ao escolher, abre a página com todos os seus valores. */
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "./EscolherPais";
@@ -19,6 +18,12 @@ const TEXTOS = {
     fechar: "Fechar a lista de distritos",
     vazio: "Nenhum distrito com esse nome.",
   },
+  regiao: {
+    placeholder: "Escreva ou escolha uma região",
+    abrir: "Abrir a lista de regiões",
+    fechar: "Fechar a lista de regiões",
+    vazio: "Nenhuma região com esse nome.",
+  },
 };
 
 export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, valor = "", pasta }: {
@@ -29,13 +34,12 @@ export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, va
   /** Com `lista`: a opção da página, para o campo mostrar o nome antes de a lista chegar. */
   atual?: OpcaoPais;
   rotulo: string;
-  tipo: "concelho" | "distrito";
+  tipo: "concelho" | "distrito" | "regiao";
   valor?: string;
   /** A pasta das páginas, quando não é a do próprio território (ex.: "/financas-das-camaras"). */
   pasta?: string;
 }) {
-  const router = useRouter();
-  const base = pasta ?? (tipo === "concelho" ? "/concelhos" : "/distritos");
+  const base = pasta ?? { concelho: "/concelhos", distrito: "/distritos", regiao: "/regioes" }[tipo];
   const textos = TEXTOS[tipo];
   const [pedidas, setPedidas] = useState<OpcaoPais[] | null>(null);
   const [aPedir, setAPedir] = useState(false);
@@ -48,12 +52,10 @@ export function IrParaTerritorio({ opcoes: dadas, lista, atual, rotulo, tipo, va
       .catch(() => setAPedir(false));
   };
   const opcoes = dadas ?? pedidas ?? (atual ? [atual] : []);
-  // As páginas dos concelhos abrem-se por inteiro (não têm ficheiro de navegação, para a publicação
-  // ocupar menos espaço); as dos distritos abrem-se dentro do site.
+  // Estas páginas abrem-se por inteiro (não têm ficheiro de navegação, para a publicação ocupar menos espaço).
   const ir = (v: string) => {
     if (v === valor) return;
-    if (tipo === "concelho") window.location.assign(`${base}/${v}`);
-    else router.push(`${base}/${v}`);
+    window.location.assign(`${base}/${v}`);
   };
   return (
     <div className="territorio-procura" onFocusCapture={pedir} onPointerDownCapture={pedir}>

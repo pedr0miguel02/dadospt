@@ -10,6 +10,7 @@ import { periodoLongo } from "@/lib/periodos";
 import { porTema, type ValorTerritorio } from "@/lib/territorio";
 
 import { IconeTema } from "./IconeTema";
+import { Recolher } from "./Recolher";
 import { LinhaEvolucao } from "./LinhaEvolucao";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
@@ -32,6 +33,7 @@ export function PerfilTerritorio({ valores, nomeTerritorio }: {
       {porTema(valores).map((g) => (
         <section key={g.tema} className="perfil-tema" aria-labelledby={`perfil-${g.tema}`}>
           <TituloSeccao base="" id={`perfil-${g.tema}`}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</TituloSeccao>
+          <Recolher quantos={g.itens.length} nome={g.temaNome}>
           <table className="perfil-tabela">
             <thead>
               <tr>
@@ -71,6 +73,7 @@ export function PerfilTerritorio({ valores, nomeTerritorio }: {
               })}
             </tbody>
           </table>
+          </Recolher>
         </section>
       ))}
     </div>

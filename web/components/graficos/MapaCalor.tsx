@@ -11,7 +11,7 @@ import "./graficos.css";
 
 export interface LinhaCalor { chave: string; nome: string; valores: (number | null)[] }
 
-export function MapaCalor({ colunas, linhas, limites, textoClasses, ler, atual, aoMudar, rotulo, fim, tituloFim }: {
+export function MapaCalor({ colunas, linhas, limites, textoClasses, ler, atual, aoMudar, rotulo, fim, tituloFim, classe: tom = "", dica, passo: passoDado, curto = (c) => c.slice(2) }: {
   colunas: string[];
   linhas: LinhaCalor[];
   /** Os limites entre as classes de cor, por ordem (cinco limites dão seis classes; a primeira é «nada»). */
@@ -26,22 +26,29 @@ export function MapaCalor({ colunas, linhas, limites, textoClasses, ler, atual, 
   /** O que se escreve à direita de cada linha, no ano escolhido. */
   fim?: (linha: LinhaCalor, k: number) => string;
   tituloFim?: string;
+  /** Outra escala de cor (ex.: "mc-chuva"). */
+  classe?: string;
+  /** O que o quadro diz antes de se passar por um quadrado. */
+  dica?: React.ReactNode;
+  /** De quantas em quantas colunas se escreve o rótulo, e como (por omissão, os dois últimos algarismos do ano). */
+  passo?: number;
+  curto?: (coluna: string) => string;
 }) {
   const [ativa, setAtiva] = useState<number | null>(null);
   const classe = (v: number | null) => (v === null ? "x" : limites.filter((l) => v > l).length);
   const mostrada = ativa !== null ? linhas[ativa] : null;
-  const passo = colunas.length > 14 ? 4 : 2;
+  const passo = passoDado ?? (colunas.length > 14 ? 4 : 2);
   const n = colunas.length;
   return (
-    <div className="mc" onPointerLeave={() => setAtiva(null)}>
+    <div className={`mc ${tom}`.trim()} onPointerLeave={() => setAtiva(null)}>
       <p className="mc-quadro" aria-live="polite">
-        {mostrada ? <><b>{mostrada.nome}</b><span>{ler(mostrada, atual)}</span></> : <span>Passe por um quadrado para ver o valor. Está marcado o ano de <b>{colunas[atual]}</b>.</span>}
+        {mostrada ? <><b>{mostrada.nome}</b><span>{ler(mostrada, atual)}</span></> : dica ?? <span>Passe por um quadrado para ver o valor. Está marcado o ano de <b>{colunas[atual]}</b>.</span>}
       </p>
       <div className="mc-grelha" role="group" aria-label={rotulo}>
         <div className="mc-linha mc-topo" aria-hidden="true">
           <span />
           <span className="mc-celulas" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-            {colunas.map((c, k) => <span key={c} className={k === atual ? "ativo" : undefined}>{(n - 1 - k) % passo === 0 || k === atual ? <i>{c.slice(2)}</i> : null}</span>)}
+            {colunas.map((c, k) => <span key={c} className={k === atual ? "ativo" : undefined}>{(n - 1 - k) % passo === 0 || k === atual ? <i>{curto(c)}</i> : null}</span>)}
           </span>
           <span className="mc-fim">{tituloFim ?? colunas[atual]}</span>
         </div>

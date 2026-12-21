@@ -15,7 +15,7 @@ import { paraFicheiro, enderecoDe } from "@/lib/cartaoPartilha";
 import { fontePagina } from "@/lib/fontePagina";
 import type { DadosMatriz } from "@/lib/imagemMatriz";
 
-const FORA_DO_TEXTO = ".info, .partilhar, .partilhar-seccao, .sr-only, button, script, style";
+const FORA_DO_TEXTO = ".info, .partilhar, .partilhar-seccao, .sr-only, [data-sem-imagem], button, script, style";
 
 /** Texto de um elemento sem os ícones «i», os botões e o que só os leitores de ecrã leem, com um espaço entre blocos. */
 function textoLimpo(el: Element | null | undefined): string {
@@ -77,7 +77,7 @@ function partes(h: HTMLHeadingElement): { contentor: HTMLElement; fora: Set<Elem
 function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadingElement | null>; matriz?: DadosMatriz }) {
 
   const nomeTitulo = () => textoLimpo(titulo.current);
-  const nomePagina = () => textoLimpo(document.querySelector("main h1")) || "Lusómetro";
+  const nomePagina = () => { const h1 = document.querySelector<HTMLElement>("main h1"); return h1?.dataset.nome || textoLimpo(h1) || "Lusómetro"; };
   const [nome, setNome] = useState("");
   useEffect(() => {
     const h = titulo.current;

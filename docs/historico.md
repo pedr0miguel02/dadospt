@@ -17,6 +17,24 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Território: páginas das regiões, distritos com o mesmo detalhe dos concelhos (21 dez., noite)
+
+- `/regioes/<slug>` (30: as nove NUTS II e as sub-regiões NUTS III que não coincidem com a sua NUTS II; Algarve, Grande Lisboa,
+  Península de Setúbal, Açores e Madeira são uma só página). `lib/grupos.ts`; o concelho → NUTS III vem dos códigos do INE
+  (`lib/nuts3Concelhos.json`, indicador 0012841, divisão de 2024). As páginas dos distritos usam o mesmo corpo
+  (`components/territorio/PaginaGrupo.tsx`).
+- Secções: análise automática (`lib/analiseTerritorio.ts`: pontas, distância ao país, o que mudou em cinco anos, lugares
+  ganhos, recordes, diferenças entre concelhos, eleições), perfil em rosa (uma pétala por indicador, o comprimento é o lugar),
+  peso no país ao lado do peso na população (distritos), mapa ligado à nuvem dos 308 concelhos com qualquer indicador, matriz dos
+  concelhos, votos nas 19 legislativas em camadas, quem ganhou cada câmara desde 1976, contas das câmaras somadas, chuva por
+  concelho e por dia, e todos os indicadores.
+- A soma dos votos dos concelhos de uma região e a soma das contas das câmaras vão assinaladas como somas.
+- As páginas dos concelhos ganham a análise e o perfil. No telemóvel, as tabelas de indicadores mostram quatro linhas e um botão.
+- Páginas de distritos e regiões abrem-se por inteiro (sem o ficheiro .txt), como as dos concelhos.
+- Pipeline: `temperatura.json` (IPMA, mínima e máxima diárias por concelho, 60 dias) e `clima.json` (Eurostat nrg_chddr2_m,
+  graus-dia por mês desde 1980, país e 24 sub-regiões; uma vez por semana), ambos na recolha da meteorologia.
+- O INE indica por engano a escala dos milhões em percentagens (0014153): a escala é ignorada quando a unidade é % ou ‰.
+
 ## Gráficos com a forma que os dados pedem, e análises automáticas (21 dez., noite)
 
 - Pedido do autor: menos barras. Peças novas em `components/graficos` (cores e ordem escolhidas com o verificador de

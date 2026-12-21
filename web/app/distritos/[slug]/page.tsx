@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
 import { Localizador } from "@/components/Localizador";
 import { Pagina } from "@/components/Pagina";
-import { PerfilTerritorio } from "@/components/PerfilTerritorio";
+import { PaginaGrupo } from "@/components/territorio/PaginaGrupo";
+import { analiseEleicoes, analisePesos, analiseTerritorio, pesosDoDistrito } from "@/lib/analiseTerritorio";
+import { MEDIDAS_DISTRITO } from "@/lib/perfis";
 import { concelhos, DISTRITOS, valoresDoDistrito } from "@/lib/territorio";
 
 import { cartaoDistrito } from "@/lib/cartoes/territorio";
@@ -52,7 +54,7 @@ export default async function PaginaDistrito({ params }: Params) {
         </div>
         <div className="perfil-abertura">
           <header className="tema-cabeca">
-            <h1>{d.nome}</h1>
+            <h1 data-nome={regiao ? undefined : `Distrito de ${d.nome}`}>{d.nome}</h1>
             <p className="tema-resumo">
               {regiao ? "Região autónoma" : "Distrito"} com {seus.length} concelhos. {valores.length} indicadores do INE, cada um
               com o valor mais recente, a posição entre os distritos e regiões autónomas (1.º é o valor mais alto) e o valor do país.
@@ -67,7 +69,23 @@ export default async function PaginaDistrito({ params }: Params) {
           </header>
           <Localizador distrito={d.codigo} nome={d.nome} />
         </div>
-        <PerfilTerritorio valores={valores} nomeTerritorio={regiao ? (d.codigo === "20" ? "Açores" : "Madeira") : d.nome} />
+        <PaginaGrupo
+          nome={d.nome}
+          curto={regiao ? (d.codigo === "20" ? "Açores" : "Madeira") : d.nome}
+          do={regiao ? `da ${d.nome}` : `do distrito de ${d.nome}`}
+          no={regiao ? `na ${d.nome}` : `no distrito de ${d.nome}`}
+          concelhos={seus}
+          valores={valores}
+          medidas={[]}
+          entre="os distritos e regiões autónomas"
+          distrito={d.codigo}
+          pesos={pesosDoDistrito(valores)}
+          analise={[
+            ...analisePesos(valores),
+            ...analiseTerritorio(valores, MEDIDAS_DISTRITO, { codigo: d.codigo, entre: (n) => `os ${n} distritos e regiões autónomas`, tipo: "distrito", concelhos: seus, dentro: regiao ? "Dentro da região" : "Dentro do distrito" }),
+            ...analiseEleicoes(seus.map((c) => c.codigo), d.codigo, regiao ? "na região" : "no distrito"),
+          ]}
+        />
         <section className="perfil-vizinhos" aria-labelledby="concelhos-do-distrito">
           <h2 id="concelhos-do-distrito">Concelhos {regiao ? `da ${d.nome}` : `do distrito de ${d.nome}`}</h2>
           <ul>

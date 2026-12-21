@@ -273,7 +273,7 @@ function listaPT(itens: string[]): string {
 export function unidadeDoSite(unidadeINE: string, potencia: number): string {
   const simbolo = (/\(([^()]*)\)\s*$/.exec(unidadeINE)?.[1] ?? unidadeINE).trim().replace(/\/ /g, "/").replace(/\.$/, "");
   const escala = potencia === 3 ? "milhares" : potencia === 6 ? "milhões" : potencia === 9 ? "mil milhões" : "";
-  if (simbolo === "%" || simbolo === "‰") return escala ? `${escala} (${simbolo})` : simbolo;
+  if (simbolo === "%" || simbolo === "‰") return simbolo; // a escala dos milhões numa percentagem é um engano dos metadados do INE
   if (simbolo === "€") return escala ? `${escala} de euros` : "euros";
   if (simbolo === "N.º" || simbolo === "-" || simbolo === "") return escala;
   return escala ? `${escala} de ${simbolo}` : simbolo;

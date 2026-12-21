@@ -72,3 +72,42 @@ def test_previsao_uv_mar_sismos():
     s = m.sismos({7: [{"time": "2026-12-12T06:40:25", "magnitud": "2.5", "obsRegion": "W  Cascais", "lat": "38.7", "lon": "-9.6", "magType": "L", "depth": 10, "sensed": True, "degree": "II", "local": "Cascais (Lisboa)"},
                       {"time": "2026-12-11T06:40:25", "magnitud": "-99", "obsRegion": "x"}]})
     assert len(s) == 1 and s[0]["sentido"] and s[0]["intensidade"] == "II" and s[0]["area"] == "Continente e Madeira"
+
+
+def test_temperatura():
+    csv = (
+        "time,zname,zid,mean_maxt2m,mean_meant2m,mean_mint2m\n"
+        "2026-12-10 00:00:00+00:00,Águeda,0101,15.24,9.9,6.13\n"
+        "2026-12-11 00:00:00+00:00,Águeda,0101,14,9,-1.26\n"
+        "2026-12-11 00:00:00+00:00,Lisboa,1106,,12,10\n"
+        "2026-12-11 00:00:00+00:00,Porto,1312,3,5,8\n"
+    )
+    r = m.temperatura(csv)
+    assert r == {"2026-12-10": {"0101": [6.1, 15.2]}, "2026-12-11": {"0101": [-1.3, 14.0]}}
+    serie = m.juntar_precipitacao({"datas": ["2026-12-09"], "concelhos": {"0101": [[1.0, 2.0]]}}, r, 2)
+    assert serie == {"datas": ["2026-12-10", "2026-12-11"], "concelhos": {"0101": [[6.1, 15.2], [-1.3, 14.0]]}}
+
+
+def _jsonstat(regioes: list[str], anos: list[int]) -> dict:
+    meses = [f"{a}-{k:02d}" for a in anos for k in range(1, 13)]
+    d = {"id": ["freq", "indic_nrg", "geo", "time"], "size": [1, 2, len(regioes), len(meses)], "updated": "2026-05-08T11:00:00+0200", "value": {},
+         "dimension": {"freq": {"category": {"index": {"M": 0}}}, "indic_nrg": {"category": {"index": {"HDD": 0, "CDD": 1}}},
+                       "geo": {"category": {"index": {g: i for i, g in enumerate(regioes)}}}, "time": {"category": {"index": {x: i for i, x in enumerate(meses)}}}}}
+    for m_ in range(2):
+        for g in range(len(regioes)):
+            for t in range(len(meses)):
+                d["value"][str(m_ * len(regioes) * len(meses) + g * len(meses) + t)] = 1000 * m_ + 10 * g + t / 100
+    return d
+
+
+def test_clima_graus_dia():
+    from pipeline import clima
+
+    regioes = ["PT"] + [f"PT{c}" for c in clima.SUB_REGIOES]
+    d = _jsonstat(regioes, list(range(1980, 2025)))
+    d["value"].pop("0")
+    r = clima.ler(d)
+    assert r["anos"][0] == "1980" and len(r["regioes"]) == 25 and len(r["regioes"]["PT"]["CDD"]) == 45 * 12
+    assert r["regioes"]["PT"]["HDD"][0] is None and r["regioes"]["111"]["CDD"][0] == 1010.0
+    with pytest.raises(ValueError):
+        clima.ler(_jsonstat(["PT"], list(range(1980, 2025))))

@@ -15,6 +15,13 @@ import { CamaraHoje } from "@/components/concelho/CamaraHoje";
 import { MapaDistrito } from "@/components/concelho/MapaDistrito";
 import { Pagina } from "@/components/Pagina";
 import { PerfilTerritorio } from "@/components/PerfilTerritorio";
+import { Analise } from "@/components/Analise";
+import { Info } from "@/components/Info";
+import { RosaPosicoes } from "@/components/territorio/RosaPosicoes";
+import { TituloSeccao } from "@/components/TituloSeccao";
+import { analiseTerritorio } from "@/lib/analiseTerritorio";
+import { regiaoDoConcelho } from "@/lib/grupos";
+import { MEDIDAS, petalas } from "@/lib/perfis";
 import { brasao } from "@/lib/brasoes";
 import { nomeComprido } from "@/lib/texto";
 import { concelhos, DISTRITOS, valoresDoConcelho } from "@/lib/territorio";
@@ -56,6 +63,9 @@ export default async function PaginaConcelho({ params }: Params) {
   const cartao = cartaoConcelho(c, distrito.nome, valores);
   const vizinhos = todos.filter((x) => x.distrito === c.distrito && x.codigo !== c.codigo);
   const b = brasao(c.codigo);
+  const rosa = petalas(valores, MEDIDAS);
+  const analise = analiseTerritorio(valores, MEDIDAS, { codigo: c.codigo, entre: (n) => (n === 308 ? "os 308 concelhos" : `os ${n} concelhos com valor`) });
+  const sub = await regiaoDoConcelho(c.codigo);
   return (
     <Pagina>
       <div className="pagina-territorio">
@@ -73,10 +83,10 @@ export default async function PaginaConcelho({ params }: Params) {
           <header className="tema-cabeca">
             <div className="concelho-titulo">
               {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município de ${c.nome}`} />}
-              <h1 className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}</h1>
+              <h1 data-nome={`Concelho: ${c.nome}`} className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}</h1>
             </div>
             <p className="tema-resumo">
-              Concelho {deDistrito(distrito.nome)}. {valores.length} indicadores do INE, cada um com o valor mais recente
+              Concelho {deDistrito(distrito.nome)}{sub && c.distrito < "20" && <>, na sub-região <Link href={`/regioes/${sub.slug}`}>{sub.nome}</Link></>}. {valores.length} indicadores do INE, cada um com o valor mais recente
               publicado para o concelho, a posição entre os concelhos (1.º é o valor mais alto) e o valor do país.
             </p>
             <CamaraHoje codigo={c.codigo} />
@@ -91,6 +101,23 @@ export default async function PaginaConcelho({ params }: Params) {
           </header>
           <MapaDistrito codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} doDistrito={todos.filter((x) => x.distrito === c.distrito)} />
         </div>
+        {analise.length > 2 && (
+          <section className="tg-seccao tg-primeira" aria-labelledby="analise">
+            <TituloSeccao base="" id="analise">
+              O que os números dizem
+              <Info sobre="esta análise">Frases escritas automaticamente a partir dos dados publicados, com as mesmas regras em todos os concelhos. Mudam quando sai um valor novo.</Info>
+            </TituloSeccao>
+            <Analise itens={analise} />
+            <p className="ranking-nota">Fonte: INE.</p>
+          </section>
+        )}
+        {rosa.length > 5 && (
+          <section className="tg-seccao tg-antes" aria-labelledby="perfil">
+            <TituloSeccao base="" id="perfil">O perfil do concelho</TituloSeccao>
+            <RosaPosicoes petalas={rosa} entre="os concelhos" />
+            <p className="ranking-nota">Fonte: INE.</p>
+          </section>
+        )}
         <PerfilTerritorio valores={valores} nomeTerritorio={c.nome} />
         <HistoricoCamara codigo={c.codigo} nome={c.nome} />
         <FinancasCamara codigo={c.codigo} nome={c.nome} slug={c.slug} />

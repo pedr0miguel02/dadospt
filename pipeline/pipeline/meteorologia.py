@@ -11,13 +11,16 @@ sem fins lucrativos, indicando sempre a fonte.
   IPMA publica só os últimos 20 dias; o site guarda os últimos 60 (DIAS_GUARDADOS), para o ficheiro
   não crescer: cada dia novo entra e o mais antigo sai.
 
+- Temperatura diária por concelho do continente: a média, na área do concelho, da máxima e da mínima de cada dia
+  (o mesmo método e os mesmos 20 dias da precipitação); o site guarda os últimos 60.
 - Previsão diária a cinco dias para cada capital de distrito e cada ilha, índice ultravioleta, estado do mar
   na costa (três dias) e os sismos localizados pelo IPMA nos últimos dias. Estes substituem-se a cada leitura.
 
+O clima desde 1980 (os graus-dia do Eurostat por sub-região) é lido em pipeline/clima.py, também a partir daqui.
 A Lua (fases e disco iluminado) vem do USNO e é lida em pipeline/lua.py, a partir daqui.
 
 Saída: data/meteorologia/meteorologia.json (avisos e perigo de incêndio),
-data/meteorologia/precipitacao.json (a série diária dos últimos 60 dias) e data/meteorologia/tempo.json
+data/meteorologia/precipitacao.json e temperatura.json (as séries diárias dos últimos 60 dias) e data/meteorologia/tempo.json
 (previsão, UV, mar e sismos).
 """
 
@@ -39,6 +42,7 @@ API = "https://api.ipma.pt/open-data/"
 AVISOS = API + "forecast/warnings/warnings_www.json"
 RCM = API + "forecast/meteorology/rcm/rcm-d{}.json"
 PRECIPITACAO = API + "observation/climate/precipitation/prec-p1d-continental-obssup-idw-concelhos-20d.csv"
+TEMPERATURA = API + "observation/climate/temperature/t2m-p1d-continental-obssup-idw-concelhos-20d.csv"
 LISBOA = ZoneInfo("Europe/Lisbon")
 DIAS_GUARDADOS = 60
 
@@ -120,8 +124,23 @@ def precipitacao(texto: str) -> dict[str, dict[str, float]]:
     return res
 
 
-def juntar_precipitacao(antigo: dict, novo: dict[str, dict[str, float]], dias_guardados: int = DIAS_GUARDADOS) -> dict:
-    """Os últimos `dias_guardados` dias: os dias novos entram, os que o IPMA voltou a publicar substituem os
+def temperatura(texto: str) -> dict[str, dict[str, list[float]]]:
+    """{data: {DICO: [mínima, máxima]}} do ficheiro dos últimos 20 dias, em graus Celsius."""
+    res: dict[str, dict[str, list[float]]] = {}
+    for r in csv.DictReader(io.StringIO(texto)):
+        dia = (r.get("time") or "")[:10]
+        dico = (r.get("zid") or "").strip()
+        try:
+            minima, maxima = float(r.get("mean_mint2m") or ""), float(r.get("mean_maxt2m") or "")
+        except ValueError:
+            continue
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dia) and re.fullmatch(r"\d{4}", dico) and -30 < minima <= maxima < 55:
+            res.setdefault(dia, {})[dico] = [round(minima, 1), round(maxima, 1)]
+    return res
+
+
+def juntar_precipitacao(antigo: dict, novo: dict[str, dict], dias_guardados: int = DIAS_GUARDADOS) -> dict:
+    """(Serve também para as temperaturas.) Os últimos `dias_guardados` dias: os dias novos entram, os que o IPMA voltou a publicar substituem os
     antigos e os mais antigos saem."""
     dias: dict[str, dict[str, float]] = {}
     for k, dia in enumerate(antigo.get("datas") or []):
@@ -273,6 +292,18 @@ def recolher(cliente: Cliente | None = None) -> bool:
             mudou = True
     except Exception as e:  # noqa: BLE001
         print(f"Meteorologia (precipitação): não foi possível atualizar ({str(e)[:200]}); fica a versão anterior.")
+    saida_g = PASTA / "temperatura.json"
+    antigo_g = json.loads(saida_g.read_text(encoding="utf-8")) if saida_g.exists() else {}
+    try:
+        graus = temperatura(cliente.obter(TEMPERATURA).texto)
+        if len(graus) < 5:
+            raise ValueError(f"só {len(graus)} dias")
+        serie = juntar_precipitacao(antigo_g, graus)
+        if serie["datas"] != antigo_g.get("datas") or serie["concelhos"] != antigo_g.get("concelhos"):
+            _gravar(saida_g, {**serie, "fonte": "IPMA", "url": TEMPERATURA, "atualizado": agora})
+            mudou = True
+    except Exception as e:  # noqa: BLE001
+        print(f"Meteorologia (temperatura): não foi possível atualizar ({str(e)[:200]}); fica a versão anterior.")
     # Previsão, índice UV, estado do mar e sismos: substituem-se a cada leitura (não se acumulam)
     saida_t = PASTA / "tempo.json"
     antigo_t = json.loads(saida_t.read_text(encoding="utf-8")) if saida_t.exists() else {}
@@ -287,5 +318,12 @@ def recolher(cliente: Cliente | None = None) -> bool:
             mudou = True
     except Exception as e:  # noqa: BLE001
         print(f"Lua (USNO): não foi possível atualizar ({str(e)[:200]}); fica a versão anterior.")
+    # Os graus-dia do Eurostat desde 1980: uma vez por semana
+    try:
+        from .clima import recolher as recolher_clima
+        if recolher_clima(cliente):
+            mudou = True
+    except Exception as e:  # noqa: BLE001
+        print(f"Clima (Eurostat): não foi possível atualizar ({str(e)[:200]}); fica a versão anterior.")
     print("Meteorologia: atualizado." if mudou else "Meteorologia: sem alterações.")
     return mudou

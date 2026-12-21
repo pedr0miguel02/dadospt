@@ -1,3 +1,4 @@
+import { regioesComPagina } from "@/lib/grupos";
 import type { MetadataRoute } from "next";
 
 import { dadosAguas } from "@/lib/aguasBalneares";
@@ -20,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const territorio = [
     ...DISTRITOS.map((d) => `/distritos/${d.slug}`),
+    ...(await regioesComPagina()).map((r) => `/regioes/${r.slug}`),
     ...(await concelhos()).flatMap((c) => [`/concelhos/${c.slug}`, `/financas-das-camaras/${c.slug}`]),
   ].map((p) => ({ url: `${URL_SITE}${p}` }));
   const orcamentos = (dadosOrcamento()?.orcamentos.slice(1) ?? []).map((o) => ({ url: `${URL_SITE}/orcamento/${o.ano}` }));

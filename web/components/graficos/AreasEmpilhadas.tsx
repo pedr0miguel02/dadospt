@@ -18,13 +18,15 @@ export interface Camada {
   nome: string;
   /** Número da cor (1 a 6); 0 é o cinzento das «outras». */
   cor: number;
+  /** Cor própria (ex.: a de um partido), em vez das seis do gráfico. */
+  fundo?: string;
   valores: (number | null)[];
 }
 
 const L = 1000;
 const A = 320;
 
-export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEscolher, peso = false, formatar, rotulo, altura = 300 }: {
+export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEscolher, peso = false, formatar, rotulo, altura = 300, passo }: {
   anos: string[];
   camadas: Camada[];
   atual: number;
@@ -36,6 +38,8 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
   formatar: (v: number) => string;
   rotulo: string;
   altura?: number;
+  /** De quantos em quantos se escreve um rótulo no eixo (por omissão, conforme o número de anos). */
+  passo?: number;
 }) {
   const caixa = useRef<HTMLDivElement>(null);
   const n = anos.length;
@@ -89,7 +93,7 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
     if (e.key === "End") { e.preventDefault(); aoMudar(n - 1); }
   };
   const linhas = marcas.map((m) => ({ f: m / marcas[marcas.length - 1], texto: peso ? `${m.toLocaleString("pt-PT")} %` : formatar(m) }));
-  const passoEixo = n > 14 ? (n > 24 ? 5 : 4) : n > 8 ? 2 : 1;
+  const passoEixo = passo ?? (n > 14 ? (n > 24 ? 5 : 4) : n > 8 ? 2 : 1);
   return (
     <div className="ge">
       <div
@@ -110,7 +114,7 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
         {linhas.map((l) => <span key={l.f} className="ge-grelha" style={{ bottom: `${l.f * 100}%` }}><small>{l.texto}</small></span>)}
         <svg viewBox={`0 0 ${L} ${A}`} preserveAspectRatio="none" aria-hidden="true">
           {formas.map((f) => (
-            <g key={f.c.chave} className={`ge-camada gc-${f.c.cor}`} onClick={() => aoEscolher(escolhida === f.c.chave ? null : f.c.chave)}>
+            <g key={f.c.chave} className={`ge-camada gc-${f.c.cor}`} style={f.c.fundo ? { "--gc": f.c.fundo } as React.CSSProperties : undefined} onClick={() => aoEscolher(escolhida === f.c.chave ? null : f.c.chave)}>
               <path d={f.d} className="ge-forma" />
               <path d={f.topoLinha} className="ge-separador" vectorEffect="non-scaling-stroke" />
             </g>

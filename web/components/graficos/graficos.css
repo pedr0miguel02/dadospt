@@ -104,6 +104,7 @@
 .nc svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; }
 .nc-ponto { fill: var(--cat-1); fill-opacity: 0.55; stroke: var(--pedra); stroke-width: 0.8; }
 .nc-ponto.ativo { fill: var(--cat-3); fill-opacity: 1; stroke: var(--tinta); stroke-width: 1.6; }
+.nc-ponto.dentro { fill-opacity: 0.95; } .nc-ponto.fora { fill: var(--tinta-3); fill-opacity: 0.24; } .nc-ponto.fora.ativo { fill: var(--cat-3); fill-opacity: 1; }
 .nc-fio { stroke: var(--tinta-2); stroke-width: 1; }
 .nc text, .dl text { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .nc .nc-nome { font-size: 12px; font-weight: 600; fill: var(--tinta-2); } .nc .nc-nome[data-marcado] { fill: var(--tinta); font-weight: 740; }

@@ -220,6 +220,32 @@ export function historicoDaCamara(codigo: string): HistoricoContas | null {
   return { anos, lados };
 }
 
+/** O mesmo para um grupo de câmaras (as de um distrito ou de uma região): a soma das contas de cada uma. */
+export function historicoDoGrupo(codigos: string[]): HistoricoContas | null {
+  const hs = codigos.map(historicoDaCamara).filter((h): h is HistoricoContas => h !== null);
+  if (!hs.length) return null;
+  const juntar = (vs: (number | null)[][]) => anosLongos().map((_, i) => {
+    const com = vs.map((v) => v[i]).filter((x): x is number => x !== null);
+    return com.length ? com.reduce((t, x) => t + x, 0) : null;
+  });
+  return {
+    anos: hs[0].anos,
+    lados: (["r", "d", "i"] as const).map((id, k): LadoHistorico => {
+      const tn = totaisNacionais()[id];
+      const seus = hs.map((h) => h.lados[k]);
+      return {
+        id, nome: NOMES_LADO[id].nome, nomeTotal: NOMES_LADO[id].total, total: juntar(seus.map((l) => l.total)),
+        linhas: NOMES_LADO[id].defs.flatMap((d): LinhaHistorico[] => {
+          const com = seus.flatMap((l) => l.linhas.filter((x) => x.chave === d.chave));
+          if (!com.length) return [];
+          const nac = nacionais().get(`${id}:${d.chave}`)!;
+          return [{ chave: d.chave, nome: d.nome, nivel: d.nivel ?? 0, valores: juntar(com.map((x) => x.valores)), todas: nac.map((x, i) => (x === null || !tn[i] ? null : Math.round((x / tn[i]!) * 1000))) }];
+        }),
+      };
+    }),
+  };
+}
+
 /** Os anos em que faltam contas de câmaras (para a nota da soma de todas): {ano: códigos}. */
 export function camarasSemContas(): Record<string, string[]> {
   const res: Record<string, string[]> = {};

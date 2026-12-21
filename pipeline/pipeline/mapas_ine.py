@@ -67,7 +67,7 @@ def unidade_do_site(unidade_ine: str, potencia: int) -> str:
     simbolo = (m.group(1) if m else unidade_ine).strip().replace("/ ", "/").rstrip(".")
     escala = {3: "milhares", 6: "milhões", 9: "mil milhões"}.get(potencia, "")
     if simbolo in ("%", "‰"):
-        return f"{escala} ({simbolo})" if escala else simbolo
+        return simbolo  # o INE indica às vezes a escala dos milhões numa percentagem: é um engano dos metadados
     if simbolo == "€":
         return f"{escala} de euros" if escala else "euros"
     if simbolo in ("N.º", "-", ""):
