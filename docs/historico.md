@@ -54,6 +54,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   das exportações e importações de bens pediam uma imagem que não existe.
 - Glossário: «Taxa de esforço (DSTI)», com o limite de 45 % da recomendação macroprudencial n.º 1/2026 do Banco de
   Portugal (desde 1 de agosto de 2026).
+- Páginas mais leves: as pequenas linhas (`components/Sparkline.tsx`) ficam, nas séries longas, com o valor mais
+  baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
+  e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
+  A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
 - Recolha: as verificações de todas as séries do INE passam a ser às 11h, 14h e 19h de Lisboa (eram 11h, 15h e 19h),
   as horas das recolhas do workflow «Dados» (6h17, 11h17, 14h17 e 19h17). Com as 15h, a recolha das 14h17 não
   verificava o INE e um valor que o INE pusesse na API depois das 11h17 só entrava às 19h17 (aconteceu a 21 dez. com
