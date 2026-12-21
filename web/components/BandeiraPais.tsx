@@ -6,10 +6,17 @@
  * mundo ("1W") tem um pequeno globo e a União Europeia ("EU") a sua bandeira. É decorativa: o nome vai sempre
  * ao lado. Um código que não é de um país (um bloco, um grupo) não mostra nada.
  */
-const ISO: Record<string, string> = { EL: "GR", UK: "GB" };
+export const ISO_BANDEIRA: Record<string, string> = {
+  EL: "GR", UK: "GB",
+  // Códigos do comércio externo (Eurostat e INE): Reino Unido sem a Irlanda do Norte, Sérvia, Ceuta e Melilha.
+  XU: "GB", XS: "RS", XC: "ES", XL: "ES",
+};
+const ISO = ISO_BANDEIRA;
+/** Territórios sem bandeira própria nas imagens (a Irlanda do Norte, no comércio externo). */
+const SEM_BANDEIRA = new Set(["XI"]);
 
 export function temBandeira(codigo: string): boolean {
-  return /^[A-Za-z]{2}$/.test(codigo) || codigo === "1W";
+  return (/^[A-Za-z]{2}$/.test(codigo) && !SEM_BANDEIRA.has(codigo.toUpperCase())) || codigo === "1W";
 }
 
 export function BandeiraPais({ pais, largura = 20, redonda = false, classe = "" }: { pais: string; largura?: number; redonda?: boolean; classe?: string }) {

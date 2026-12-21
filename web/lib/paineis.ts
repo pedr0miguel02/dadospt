@@ -11,6 +11,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { serieBP, urlIndicadorBP, type CopiaBP } from "./bportugal";
+import type { CartaoPartilha } from "./cartaoPartilha";
+import { itemDeResumo, lista } from "./cartoes/comum";
 import { catalogoBPortugal } from "./catalogoBPortugal";
 import { modeloPagina, paginaPorSlug, resumo, type Resumo } from "./dados";
 import { anterior, POR_ANO } from "./periodos";
@@ -30,6 +32,8 @@ export interface CartaoPainel extends Resumo {
 /** Um indicador do Banco de Portugal publicado só por região: uma linha por região, sem total do país. */
 export interface RegioesPainel {
   nome: string;
+  /** A explicação do indicador no catálogo do Banco de Portugal (vai para o «i»). */
+  explicacao: string;
   href: string;
   unidade: string;
   casas: number;
@@ -104,6 +108,9 @@ const HABITACAO: ConfigSeccao[] = [
       { bportugal: "12710773", nome: "Crédito em curso a taxa mista" },
       { bportugal: "12710777", nome: "Crédito em curso indexado à Euribor a 12 meses" },
     ],
+    ligacoes: [
+      { href: "/indicadores/credito-habitacao-a-taxa-variavel", nome: "Crédito à habitação a taxa variável em Portugal e nos países da Zona Euro (BCE)" },
+    ],
   },
   {
     id: "h-prestacoes",
@@ -124,6 +131,8 @@ const HABITACAO: ConfigSeccao[] = [
       { pagina: "transacoes", linha: /transacoes\.ue$/, nome: "Casas vendidas a compradores de outros países da UE" },
       { pagina: "transacoes", linha: /transacoes\.fora-ue$/, nome: "Casas vendidas a compradores de fora da UE" },
       { pagina: "preco-das-casas" },
+      { pagina: "preco-das-casas", linha: /precos\.homologa\.novas$/, nome: "Preço das casas novas" },
+      { pagina: "preco-das-casas", linha: /precos\.homologa\.usadas$/, nome: "Preço das casas usadas" },
       { pagina: "preco-por-metro-quadrado" },
       { pagina: "avaliacao-bancaria" },
       { pagina: "rendas" },
@@ -141,6 +150,21 @@ const HABITACAO: ConfigSeccao[] = [
       { pagina: "licencas-de-construcao" },
       { pagina: "construcao" },
       { pagina: "custo-de-construcao" },
+      { pagina: "reabilitacao-face-a-construcao-nova" },
+    ],
+  },
+  {
+    id: "h-orcamento",
+    titulo: "O peso da casa na vida das famílias",
+    texto: "Quanto do rendimento vai para a casa, quantas famílias vivem apertadas ou com frio e quando os jovens conseguem sair de casa dos pais.",
+    fontes: [
+      { pagina: "peso-da-habitacao-no-rendimento" },
+      { pagina: "casa-pesa-demasiado" },
+      { pagina: "casas-sobrelotadas" },
+      { pagina: "casa-sem-aquecimento-adequado" },
+      { pagina: "casa-propria" },
+      { pagina: "jovens-em-casa-dos-pais" },
+      { pagina: "idade-de-saida-de-casa-dos-pais" },
     ],
   },
 ];
@@ -260,7 +284,35 @@ const CONJUNTURA: ConfigSeccao[] = [
       { pagina: "exportacoes-de-bens" },
       { pagina: "importacoes-de-bens" },
       { pagina: "exportacoes-de-servicos" },
+      { pagina: "importacoes-de-servicos" },
       { pagina: "contas-com-o-exterior" },
+      { pagina: "remessas-dos-emigrantes" },
+    ],
+  },
+  {
+    id: "c-empresas",
+    titulo: "Empresas",
+    texto: "O que as empresas faturam e produzem, quantas nascem e quantas fecham, e como veem os próximos meses.",
+    fontes: [
+      { pagina: "volume-de-negocios" },
+      { pagina: "producao-na-construcao" },
+      { pagina: "empresas-criadas" },
+      { pagina: "insolvencias" },
+      { pagina: "clima-economico" },
+      { pagina: "confianca-na-industria" },
+    ],
+  },
+  {
+    id: "c-energia",
+    titulo: "Energia e combustíveis",
+    texto: "O preço dos combustíveis nas bombas, o da eletricidade e do gás das famílias e a eletricidade que o país consome e produz com fontes renováveis.",
+    fontes: [
+      { pagina: "preco-da-gasolina" },
+      { pagina: "preco-do-gasoleo" },
+      { pagina: "preco-da-eletricidade" },
+      { pagina: "preco-do-gas" },
+      { pagina: "consumo-de-eletricidade" },
+      { pagina: "eletricidade-renovavel" },
     ],
   },
   {
@@ -280,6 +332,8 @@ export interface Painel {
   resumo: string;
   descricao: string;
   seccoes: ConfigSeccao[];
+  /** Os cartões da imagem de partilha da página inteira, pelo slug (o da página, «bp-<série>» ou «<página>-<linha>»). */
+  imagem: string[];
 }
 
 export const PAINEIS: Painel[] = [
@@ -287,17 +341,19 @@ export const PAINEIS: Painel[] = [
     id: "conjuntura",
     titulo: "Conjuntura económica",
     tema: "economia",
-    resumo: "Atividade, preços, consumo, juros, contas com o exterior e finanças públicas: os últimos valores oficiais da economia portuguesa, lado a lado, com a evolução dos últimos dez anos.",
-    descricao: "A economia portuguesa agora: crescimento do PIB, indicadores de atividade, inflação, consumo, confiança, juros, exportações, importações, balança corrente e dívida pública, com os últimos valores do INE, do Banco de Portugal, do Eurostat e do BCE.",
+    resumo: "Atividade, preços, consumo, juros, contas com o exterior, empresas, energia e finanças públicas: os últimos valores oficiais da economia portuguesa, lado a lado, com a evolução dos últimos dez anos.",
+    descricao: "A economia portuguesa agora: crescimento do PIB, indicadores de atividade, inflação, consumo, confiança, juros, exportações, importações, balança corrente, empresas, combustíveis, eletricidade e dívida pública, com os últimos valores do INE, do Banco de Portugal, do Eurostat, do BCE e da Comissão Europeia.",
     seccoes: CONJUNTURA,
+    imagem: ["crescimento-do-pib", "indicador-coincidente-da-atividade", "inflacao", "inflacao-subjacente", "confianca-dos-consumidores", "taxa-de-juro-do-bce", "juro-obrigacoes-10-anos", "contas-com-o-exterior", "divida-publica"],
   },
   {
     id: "habitacao",
     titulo: "Mercado da habitação",
     tema: "habitacao",
-    resumo: "Crédito, juros, prestações, vendas, preços e construção: os últimos valores oficiais do mercado da habitação, lado a lado, com a evolução dos últimos dez anos.",
-    descricao: "O mercado da habitação em Portugal num só sítio: crédito vencido, novos créditos, taxas de juro e Euribor, taxa fixa, mista ou variável, prestações, casas vendidas, preços, avaliação bancária e construção, com os últimos valores do Banco de Portugal, do INE, do Eurostat e do BCE.",
+    resumo: "Crédito, juros, prestações, vendas, preços, construção e o peso da casa no orçamento das famílias: os últimos valores oficiais do mercado da habitação, lado a lado, com a evolução dos últimos dez anos.",
+    descricao: "O mercado da habitação em Portugal num só sítio: crédito vencido, novos créditos, taxas de juro e Euribor, taxa fixa, mista ou variável, prestações, casas vendidas, preços das casas novas e usadas, avaliação bancária, construção e o peso da habitação no rendimento, com os últimos valores do Banco de Portugal, do INE, do Eurostat e do BCE.",
     seccoes: HABITACAO,
+    imagem: ["credito-a-habitacao", "taxa-credito-habitacao", "bp-12710766", "bp-12710797", "transacoes", "preco-das-casas", "avaliacao-bancaria", "licencas-de-construcao", "construcao"],
   },
   {
     id: "trabalho",
@@ -306,6 +362,7 @@ export const PAINEIS: Painel[] = [
     resumo: "Emprego, desemprego, ofertas de emprego, salários e condições de trabalho: os últimos valores oficiais, lado a lado, com a evolução dos últimos dez anos.",
     descricao: "O mercado de trabalho em Portugal num só sítio: emprego, taxa de desemprego, desemprego jovem e registado, ofertas de emprego, vagas, salário médio, líquido e mínimo e condições de trabalho, com os últimos valores do INE, do IEFP e do Eurostat.",
     seccoes: TRABALHO,
+    imagem: ["desemprego", "emprego", "desemprego-jovem", "desemprego-registado", "ofertas-de-emprego-no-iefp", "salario-medio", "salario-minimo", "salario-real", "contratos-temporarios"],
   },
 ];
 
@@ -370,7 +427,7 @@ function regioes(grupo: string): RegioesPainel | null {
     const antes = i >= 0 ? c.pontos.find((p) => p[0] === anterior(periodo, c.freq, POR_ANO[c.freq]))?.[1] ?? null : null;
     return { nome: cat.indicadores[m]?.rotulo_grupo ?? m, valor: i >= 0 ? (c.pontos[i][1] as number) : NaN, antes: antes as number | null };
   }).filter((l) => Number.isFinite(l.valor));
-  return { nome: g.nome, href: urlIndicadorBP(membros[0].m), unidade: s.unidade, casas: s.casas, periodo, freq: s.freq, linhas };
+  return { nome: g.nome, explicacao: ind.explicacao ?? "", href: urlIndicadorBP(membros[0].m), unidade: s.unidade, casas: s.casas, periodo, freq: s.freq, linhas };
 }
 
 export function seccoesDoPainel(id: string): SeccaoPainel[] {
@@ -389,4 +446,30 @@ export function seccoesDoPainel(id: string): SeccaoPainel[] {
     regioes: s.regioes ? regioes(s.regioes) : null,
     ligacoes: s.ligacoes ?? [],
   })).filter((s) => s.cartoes.length > 0);
+}
+
+/** A imagem de partilha da página inteira: o primeiro cartão de cada secção, com o valor, a variação e a linha. */
+export function cartaoPainel(id: string): CartaoPartilha | null {
+  const p = PAINEIS.find((x) => x.id === id);
+  if (!p) return null;
+  const seccoes = seccoesDoPainel(id);
+  const porSlug = new Map(seccoes.flatMap((s) => s.cartoes).filter((c) => typeof c.ultimo[1] === "number").map((c) => [c.slug, c]));
+  for (const sl of p.imagem) if (!porSlug.has(sl)) console.warn(`Painel ${id}: o cartão «${sl}» da imagem de partilha não existe`);
+  const escolhidos = p.imagem.map((sl) => porSlug.get(sl)).filter((c): c is CartaoPainel => !!c);
+  // Se faltar algum, entram os primeiros das secções; a grelha fica sempre cheia (3 colunas)
+  for (const s of seccoes) {
+    const c = s.cartoes[0];
+    if (c && escolhidos.length < 9 && porSlug.has(c.slug) && !escolhidos.some((x) => x.slug === c.slug)) escolhidos.push(c);
+  }
+  escolhidos.splice(escolhidos.length - (escolhidos.length % 3));
+  if (escolhidos.length < 3) return null;
+  const fontes = [...new Set(escolhidos.flatMap((c) => c.fonte.split(/\s*\/\s*/)))].sort((a, b) => a.localeCompare(b, "pt"));
+  return {
+    titulo: `${p.titulo} em Portugal`,
+    subtitulo: "Os últimos valores oficiais, lado a lado, com a variação e a linha dos últimos anos.",
+    fonte: `${fontes.length > 1 ? "Fontes" : "Fonte"}: ${lista(fontes)}`,
+    endereco: `lusometro.pt/${p.id}`,
+    ficheiro: p.id,
+    visual: { tipo: "numeros", colunas: 3, itens: escolhidos.map((c) => itemDeResumo(c)) },
+  };
 }

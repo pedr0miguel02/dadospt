@@ -62,8 +62,9 @@ export const tintaSobre = (fundo: string) => (luminancia(fundo) > 0.42 ? "#1b1b1
 
 /** A bandeira de um país: as dos Estados-membros nas proporções oficiais, as outras em 4:3. */
 function bandeira(codigo: string): { src: string; proporcao: number } | null {
-  const iso = codigo === "EU27_2020" || codigo === "EU" ? "eu" : codigo === "EL" ? "gr" : codigo === "UK" ? "gb" : codigo.toLowerCase();
-  if (!/^[a-z]{2}$/.test(iso)) return null;
+  const outro: Record<string, string> = { EL: "gr", UK: "gb", XU: "gb", XS: "rs", XC: "es", XL: "es" };
+  const iso = codigo === "EU27_2020" || codigo === "EU" ? "eu" : outro[codigo] ?? codigo.toLowerCase();
+  if (!/^[a-z]{2}$/.test(iso) || iso === "xi") return null;
   if (PROPORCAO[iso]) return { src: `/bandeiras/${iso}.svg`, proporcao: PROPORCAO[iso] };
   return { src: `/bandeiras/mundo/${iso}.webp`, proporcao: 4 / 3 };
 }

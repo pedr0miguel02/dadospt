@@ -11,7 +11,8 @@ import { Sparkline } from "@/components/Sparkline";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { serieMinima } from "@/lib/dados";
 import { valorComUnidade } from "@/lib/formato";
-import { PAINEIS, seccoesDoPainel, type RegioesPainel } from "@/lib/paineis";
+import { PartilharPagina } from "@/components/PartilharPagina";
+import { cartaoPainel, PAINEIS, seccoesDoPainel, type RegioesPainel } from "@/lib/paineis";
 import { periodoLongo } from "@/lib/periodos";
 import { TEMAS } from "@/lib/temas";
 
@@ -26,10 +27,7 @@ function Regioes({ r }: { r: RegioesPainel }) {
     <figure className="pn-regioes">
       <figcaption className="pn-regioes-titulo">
         <Link href={r.href}>{r.nome}</Link>
-        <Info sobre="este indicador">
-          Parte do crédito à habitação das famílias que tem prestações em atraso, em cada região (NUTS II), pela residência de quem deve. O Banco de
-          Portugal publica este rácio por região, sem o total do país.
-        </Info>
+        {r.explicacao && <Info sobre="este indicador">{r.explicacao}</Info>}
       </figcaption>
       <p className="pn-regioes-periodo">{quando.replace(/^./, (c) => c.toUpperCase())}, e o mesmo mês do ano anterior. Banco de Portugal.</p>
       <ul className="pn-regioes-lista">
@@ -63,6 +61,7 @@ export function PainelTematico({ id }: { id: string }) {
   const tema = TEMAS.find((t) => t.id === p.tema);
   const seccoes = seccoesDoPainel(id);
   const outros = PAINEIS.filter((x) => x.id !== id);
+  const cartao = cartaoPainel(id);
   return (
     <Pagina>
       <div className="pagina-tema pagina-painel">
@@ -72,6 +71,7 @@ export function PainelTematico({ id }: { id: string }) {
             <span aria-hidden="true">/</span>
             <Link href={`/temas/${p.tema}`}>{tema?.nome ?? p.tema}</Link>
           </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
           <IconeTema tema={p.tema} tamanho={56} classe="tema-icone" />

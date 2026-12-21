@@ -3629,6 +3629,7 @@ series:
   - id: pt.habitacao.precos.homologa
     slug: preco-das-casas
     nome: Preço das casas
+    rotulo: Todas as casas
     pergunta: As casas estão mais caras?
     explicacao: >-
       Variação dos preços das casas face ao mesmo trimestre do ano anterior, medida pelo índice de
@@ -3656,9 +3657,16 @@ series:
       adaptador: eurostat
       entidade: Eurostat
       citacao: "Eurostat, House price index (prc_hpi_q), quarterly data, annual rate of change, total, Portugal"
-      parametros: {dataset: prc_hpi_q, filtros: {geo: PT, unit: RCH_A, purchase: TOTAL}}
+      parametros: {dataset: prc_hpi_q, filtros: {geo: PT, unit: RCH_A, purchase: [TOTAL, DW_NEW, DW_EXST]}}
+      seletor: {purchase: TOTAL}
       url_publica: https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=pt
     por_confirmar: false
+    variantes:
+      dimensao: purchase
+      titulo: Casas novas e usadas
+      nome: "Preço das casas, por tipo: {rotulo}"
+      valores: {"DW_NEW": "Casas novas", "DW_EXST": "Casas usadas"}
+      sufixos: {"DW_NEW": novas, "DW_EXST": usadas}
 
   - id: pt.habitacao.precos-rendimento
     slug: precos-das-casas-face-ao-rendimento

@@ -472,8 +472,8 @@ export const TERMOS: Termo[] = [
   {
     id: "sobrecarga-habitacao", termo: "Sobrecarga das despesas com habitação", area: "banca",
     texto: "Situação das pessoas que vivem em agregados cujas despesas com a casa (renda ou juros do crédito, condomínio, água, eletricidade e gás) excedem 40 % do rendimento disponível.",
-    tambem: ["taxa de esforço", "custo da habitação"],
-    ver: ["sobrelotacao"],
+    tambem: ["custo da habitação"],
+    ver: ["sobrelotacao", "taxa-de-esforco"],
     indicadores: ["casa-pesa-demasiado"],
   },
   {
@@ -496,6 +496,13 @@ export const TERMOS: Termo[] = [
     tambem: ["custo total do crédito", "taxa anual de encargos efetiva global"],
     ver: ["taa-e-taxa-implicita"],
     indicadores: ["taxa-credito-habitacao"],
+  },
+  {
+    id: "taxa-de-esforco", termo: "Taxa de esforço (DSTI)", area: "banca",
+    texto: "Parte do rendimento líquido mensal de uma família que vai para as prestações de todos os seus créditos (em inglês, debt service to income, DSTI). Os bancos calculam-na quando analisam um pedido de crédito. Desde 1 de agosto de 2026, pela recomendação macroprudencial n.º 1/2026 do Banco de Portugal, a taxa de esforço dos novos créditos à habitação e ao consumo não deve ultrapassar 45 % (até então, 50 %).",
+    tambem: ["DSTI", "recomendação macroprudencial", "limite ao crédito"],
+    ver: ["sobrecarga-habitacao", "taeg"],
+    indicadores: ["prestacao-da-casa", "credito-a-habitacao"],
   },
   {
     id: "taxa-de-juro-do-bce", termo: "Taxas de juro do BCE", area: "banca",

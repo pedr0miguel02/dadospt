@@ -36,6 +36,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
   ligações das secções ficam fora das imagens de partilha.
 - Glossário: crédito vencido, amortização antecipada, TAEG; «Taxa variável e taxa fixa» passa a «Taxa variável, fixa e
   mista».
+- Preço das casas novas e usadas (Eurostat prc_hpi_q, purchase DW_NEW e DW_EXST): variantes da página
+  `preco-das-casas` (a linha base chama-se «Todas as casas») e dois cartões no mercado da habitação.
+- Mercado da habitação: secção nova «O peso da casa na vida das famílias» (peso da habitação no rendimento, sobrecarga,
+  sobrelotação, casas sem aquecimento adequado, casa própria, jovens em casa dos pais e idade de saída) e a reabilitação
+  na construção. Conjuntura: secções novas «Empresas» (volume de negócios, produção na construção, empresas criadas,
+  insolvências, clima económico, confiança na indústria) e «Energia e combustíveis», e mais importações de serviços e
+  remessas dos emigrantes nas contas com o exterior.
+- Cada painel tem imagem de partilha da página inteira (o primeiro cartão de cada secção) ao lado do caminho; a nota
+  do crédito vencido por região passa a usar a explicação do catálogo do Banco de Portugal.
 
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 
