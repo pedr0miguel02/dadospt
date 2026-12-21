@@ -113,7 +113,7 @@ export function PainelTematico({ id }: { id: string }) {
             </ol>
             <p className="pn-fontes">{textoFontes([...s.cartoes.map((c) => c.fonte), ...(s.regioes ? ["Banco de Portugal"] : [])])}</p>
             {s.ligacoes.length > 0 && (
-              <ul className="pn-ligacoes">
+              <ul className="pn-ligacoes" data-sem-imagem="">
                 {s.ligacoes.map((l) => <li key={l.href}><Link href={l.href}>{l.nome}</Link></li>)}
               </ul>
             )}

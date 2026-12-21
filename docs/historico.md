@@ -30,6 +30,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - Cada secção dos painéis tem a nota «Fontes: …» (as entidades dos cartões, por ordem alfabética), que vai também
   para as imagens de partilha. Os painéis entram na lista «Explorar o Lusómetro» da página inicial.
 - Títulos dos distritos: «Distrito de Lisboa em números», para não repetir o título do concelho com o mesmo nome.
+- Banco de Portugal: TAEG dos novos créditos à habitação (no painel, nas taxas de juro) e juro médio do crédito à
+  habitação em curso (stock). Correção: os cartões da Euribor a 6 e 12 meses não apareciam (os ids das linhas estão
+  em minúsculas); um cartão que não se encontre passa a dar aviso na compilação («Painel …: sem dados para …»). As
+  ligações das secções ficam fora das imagens de partilha.
 
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 

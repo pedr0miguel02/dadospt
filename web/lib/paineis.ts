@@ -80,9 +80,10 @@ const HABITACAO: ConfigSeccao[] = [
     texto: "O juro dos créditos novos, o juro médio de todos os créditos em curso e as taxas de referência.",
     fontes: [
       { pagina: "taxa-credito-habitacao" },
+      { bportugal: "12533714" },
       { pagina: "juro-do-credito-a-habitacao" },
-      { pagina: "euribor", linha: /EURIBOR1YD_/, nome: "Euribor a 12 meses" },
-      { pagina: "euribor", linha: /EURIBOR6MD_/, nome: "Euribor a 6 meses" },
+      { pagina: "euribor", linha: /euribor1yd_$/i, nome: "Euribor a 12 meses" },
+      { pagina: "euribor", linha: /euribor6md_$/i, nome: "Euribor a 6 meses" },
       { pagina: "taxa-de-juro-do-bce" },
       { bportugal: "13201816" },
     ],
@@ -244,7 +245,7 @@ const CONJUNTURA: ConfigSeccao[] = [
     texto: "As taxas do BCE e do mercado e o que custa pedir dinheiro aos bancos.",
     fontes: [
       { pagina: "taxa-de-juro-do-bce" },
-      { pagina: "euribor", linha: /EURIBOR1YD_/, nome: "Euribor a 12 meses" },
+      { pagina: "euribor", linha: /euribor1yd_$/i, nome: "Euribor a 12 meses" },
       { pagina: "juro-obrigacoes-10-anos" },
       { pagina: "taxa-credito-habitacao" },
       { pagina: "juro-do-credito-as-empresas" },
@@ -379,7 +380,12 @@ export function seccoesDoPainel(id: string): SeccaoPainel[] {
     id: s.id,
     titulo: s.titulo,
     texto: s.texto,
-    cartoes: s.fontes.map(cartao).filter((c): c is CartaoPainel => c !== null),
+    cartoes: s.fontes.map((f) => {
+      const c = cartao(f);
+      // Um cartão que não se encontra (página retirada, série sem valores) sai do painel, com aviso na compilação
+      if (!c) console.warn(`Painel ${id}: sem dados para ${JSON.stringify(f, (_, v) => (v instanceof RegExp ? String(v) : v))}`);
+      return c;
+    }).filter((c): c is CartaoPainel => c !== null),
     regioes: s.regioes ? regioes(s.regioes) : null,
     ligacoes: s.ligacoes ?? [],
   })).filter((s) => s.cartoes.length > 0);
