@@ -66,6 +66,9 @@ const HABITACAO: ConfigSeccao[] = [
       { pagina: "credito-malparado" },
       { pagina: "dividas-das-familias" },
     ],
+    ligacoes: [
+      { href: "/glossario#credito-vencido", nome: "O que é o crédito vencido (glossário)" },
+    ],
   },
   {
     id: "h-credito",
@@ -79,23 +82,30 @@ const HABITACAO: ConfigSeccao[] = [
       { bportugal: "12710760", nome: "Amortizações antecipadas totais" },
       { bportugal: "12710761", nome: "Amortizações antecipadas parciais" },
     ],
+    ligacoes: [
+      { href: "/glossario#amortizacao-antecipada", nome: "O que é uma amortização antecipada (glossário)" },
+    ],
   },
   {
     id: "h-juros",
     titulo: "Taxas de juro",
-    texto: "O juro dos créditos novos, o juro médio de todos os créditos em curso e as taxas de referência.",
+    texto: "O juro dos créditos novos (e o das renegociações e transferências), o juro médio de todos os créditos em curso e as taxas de referência.",
     fontes: [
       { pagina: "taxa-credito-habitacao" },
       { bportugal: "12533714" },
+      { bportugal: "13201816" },
+      { bportugal: "13201817" },
       { pagina: "juro-do-credito-a-habitacao" },
+      { pagina: "taxa-de-juro-do-bce" },
       { pagina: "euribor", linha: /euribor1yd_$/i, nome: "Euribor a 12 meses" },
       { pagina: "euribor", linha: /euribor6md_$/i, nome: "Euribor a 6 meses" },
-      { pagina: "taxa-de-juro-do-bce" },
-      { bportugal: "13201816" },
+      { pagina: "euribor", nome: "Euribor a 3 meses" },
     ],
     ligacoes: [
       { href: "/indicadores/custo-do-credito-a-habitacao-na-zona-euro", nome: "O custo dos novos créditos à habitação em Portugal e nos outros países da Zona Euro (BCE)" },
       { href: "/indicadores/bportugal?c=13201814", nome: "Juro dos contratos novos, das renegociações e das transferências de crédito à habitação" },
+      { href: "/glossario#taeg", nome: "O que é a TAEG e porque é mais alta do que a taxa de juro (glossário)" },
+      { href: "/glossario#euribor", nome: "O que é a Euribor (glossário)" },
     ],
   },
   {
@@ -112,6 +122,7 @@ const HABITACAO: ConfigSeccao[] = [
     ],
     ligacoes: [
       { href: "/indicadores/credito-habitacao-a-taxa-variavel", nome: "Crédito à habitação a taxa variável em Portugal e nos países da Zona Euro (BCE)" },
+      { href: "/glossario#taxa-variavel-e-fixa", nome: "Taxa variável, fixa e mista: o que muda na prestação (glossário)" },
     ],
   },
   {
@@ -122,6 +133,9 @@ const HABITACAO: ConfigSeccao[] = [
       { bportugal: "12710797", nome: "Prestação média do crédito à casa própria permanente" },
       { pagina: "prestacao-da-casa" },
       { bportugal: "13201813" },
+    ],
+    ligacoes: [
+      { href: "/glossario#taxa-de-esforco", nome: "Taxa de esforço e o limite de 45 % do Banco de Portugal (glossário)" },
     ],
   },
   {
@@ -156,12 +170,14 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-construcao",
     titulo: "Construção",
-    texto: "As casas que começam a ser feitas (licenças), as que ficam prontas e quanto custa construí-las.",
+    texto: "As casas que começam a ser feitas (licenças), as que ficam prontas, quanto custa construí-las e a atividade da construção.",
     fontes: [
       { pagina: "licencas-de-construcao" },
       { pagina: "construcao" },
       { pagina: "custo-de-construcao" },
       { pagina: "reabilitacao-face-a-construcao-nova" },
+      { pagina: "producao-na-construcao" },
+      { pagina: "vendas-de-cimento" },
     ],
   },
   {
@@ -185,9 +201,16 @@ const HABITACAO: ConfigSeccao[] = [
 const TRABALHO: ConfigSeccao[] = [
   {
     id: "t-emprego",
-    titulo: "Emprego",
-    texto: "Quantas pessoas trabalham e que parte da população em idade de trabalhar tem emprego.",
-    fontes: [{ pagina: "emprego" }, { pagina: "taxa-de-emprego" }, { pagina: "populacao-ativa" }, { pagina: "taxa-de-atividade" }],
+    titulo: "Emprego, ofertas e vagas",
+    texto: "Quantas pessoas trabalham, que parte da população em idade de trabalhar tem emprego e os postos de trabalho que as empresas procuram preencher.",
+    fontes: [
+      { pagina: "emprego" },
+      { pagina: "taxa-de-emprego" },
+      { pagina: "populacao-ativa" },
+      { pagina: "taxa-de-atividade" },
+      { pagina: "ofertas-de-emprego-no-iefp" },
+      { pagina: "vagas-de-emprego" },
+    ],
   },
   {
     id: "t-desemprego",
@@ -204,12 +227,6 @@ const TRABALHO: ConfigSeccao[] = [
     ligacoes: [
       { href: "/indicadores/ver?c=0012136", nome: "Taxa de desemprego por região (NUTS) e por sexo, em cada trimestre (INE)" },
     ],
-  },
-  {
-    id: "t-ofertas",
-    titulo: "Ofertas e vagas",
-    texto: "Os postos de trabalho que as empresas procuram preencher.",
-    fontes: [{ pagina: "ofertas-de-emprego-no-iefp" }, { pagina: "vagas-de-emprego" }],
   },
   {
     id: "t-salarios",
@@ -338,8 +355,15 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-financas",
     titulo: "Finanças públicas",
-    texto: "A dívida pública, os juros que custa e o saldo das contas públicas.",
-    fontes: [{ pagina: "divida-publica" }, { pagina: "divida-publica-em-euros" }, { pagina: "saldo-orcamental" }, { pagina: "juros-da-divida" }],
+    texto: "A dívida pública, os juros que custa, o saldo das contas públicas e quanto o Estado recebe e gasta.",
+    fontes: [
+      { pagina: "divida-publica" },
+      { pagina: "divida-publica-em-euros" },
+      { pagina: "saldo-orcamental" },
+      { pagina: "juros-da-divida" },
+      { pagina: "receita-publica" },
+      { pagina: "despesa-publica" },
+    ],
   },
 ];
 

@@ -62,6 +62,12 @@ Contacto do projeto: lusometropt@outlook.pt (em
   baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
   e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
   A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
+- Painéis com as filas cheias (três cartões por fila): taxas de juro do crédito à habitação com as renegociações, as
+  transferências e a Euribor a 3, 6 e 12 meses; construção com a produção na construção e as vendas de cimento;
+  finanças públicas com a receita e a despesa públicas; no mercado de trabalho, «Emprego, ofertas e vagas» numa só
+  secção. Ligações ao glossário nas secções do mercado da habitação (crédito vencido, amortização antecipada, TAEG,
+  Euribor, taxa fixa, mista e variável, taxa de esforço). As 42 imagens de partilha das secções dos três painéis
+  (WebKit e Chromium) ficam entre 0,5 e 1,12 de altura por largura.
 - Imagens de partilha com números em destaque (`itemDeResumo`): nas séries diárias e semanais, a pequena linha usa o
   último valor de cada mês (40 meses), em vez dos últimos 40 dias (a taxa do BCE aparecia como uma linha reta).
 - Página inicial: por baixo dos indicadores principais, ligações aos três painéis («Os números de um tema, lado a
