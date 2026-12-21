@@ -37,12 +37,12 @@
     "url_valor": "https://bpstat.bportugal.pt/serie/12834071,12834002,12834145,12834305"
   },
   "datas": {
-    "ultimo_periodo": "2026-10",
+    "ultimo_periodo": "2026-11",
     "publicado_pela_fonte": "2026-11-17T10:30:00Z",
-    "recolhido_em": "2026-12-12T21:01:34Z",
-    "ultima_verificacao": "2026-12-21T06:17:58Z",
-    "ultima_tentativa": "2026-12-21T06:17:58Z",
-    "proxima_publicacao_esperada": "2026-12-20"
+    "recolhido_em": "2026-12-21T11:17:40Z",
+    "ultima_verificacao": "2026-12-21T11:17:40Z",
+    "ultima_tentativa": "2026-12-21T11:17:40Z",
+    "proxima_publicacao_esperada": "2027-01-20"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -2701,11 +2701,24 @@
     },
     {
       "periodo": "2026-10",
-      "valor": 51506.76,
+      "valor": 51950.54,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-12-12T21:01:34Z"
+    },
+    {
+      "periodo": "2026-11",
+      "valor": 52029.99,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T11:17:40Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-10",
+      "valor_anterior": 51506.76,
+      "valor_novo": 51950.54,
+      "detetada_em": "2026-12-21T11:17:40Z"
+    }
+  ],
   "assinatura_fonte": "c211f7b14c3d04ed"
 }
