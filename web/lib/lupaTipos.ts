@@ -40,8 +40,10 @@ export interface Lupa {
 export interface FichaEntidade {
   n: string; t: Par; g: Record<string, Par>; c: Par; l: Par; r: number; s: number; d: number | null; f: Par; v: number;
   a: [number, number, number, number, number][]; e: [string, string | null, number, number][];
+  /** As empresas que mais receberam em todos os procedimentos (e: só por ajuste direto e consulta prévia) e quantas foram ao todo. */
+  p: [string, string | null, number, number, string][]; q: number;
 }
-export interface FichaEmpresa { n: string; t: Par; g: Record<string, Par>; q: number; a: [number, number, number][]; e: [string, string | null, number, number][] }
+export interface FichaEmpresa { n: string; t: Par; g: Record<string, Par>; q: number; /** A divisão do CPV em que mais recebeu. */ x: string; a: [number, number, number][]; e: [string, string | null, number, number][] }
 
 export const urlBase = (id: string) => `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`;
 
@@ -73,6 +75,25 @@ export const DIVISOES: Record<string, string> = {
   "77": "Jardins e florestas", "79": "Consultoria, segurança e outros serviços", "80": "Ensino e formação", "85": "Saúde e apoio social", "90": "Lixo, esgotos e limpeza",
   "92": "Cultura, lazer e desporto", "98": "Outros serviços",
 };
+
+/** A rede: entidades [nif, nome, contratos, valor, empresas], empresas [nif, nome, contratos, valor, entidades, CPV] e ligações [entidade, empresa, contratos, valor]. */
+export interface ModoRede {
+  e: [string | null, string, number, number, number][];
+  m: [string | null, string, number, number, number, string][];
+  l: [number, number, number, number][];
+  total: { entidades: number; empresas: number; pares: number; valor: number; milhao: number; uma_so: number; cem: number; mais: [string | null, string, number, number][] };
+}
+export interface Rede { de: string; ate: string; todos: ModoRede; sem: ModoRede; atualizado: string }
+/** O que as empresas vendem, em grupos de divisões do CPV (a cor na rede). */
+export const RAMOS: { nome: string; cor: number; cpv: string[] }[] = [
+  { nome: "Saúde", cor: 2, cpv: ["33", "85"] },
+  { nome: "Obras e projetos", cor: 3, cpv: ["43", "44", "45", "71"] },
+  { nome: "Energia e combustíveis", cor: 5, cpv: ["09", "65", "76"] },
+  { nome: "Informática e comunicações", cor: 1, cpv: ["30", "32", "48", "64", "72"] },
+  { nome: "Transportes e veículos", cor: 4, cpv: ["34", "60", "63"] },
+  { nome: "Limpeza, refeições e outros serviços", cor: 6, cpv: ["15", "50", "55", "66", "75", "77", "79", "80", "90", "92", "98"] },
+];
+export const ramoDe = (cpv: string | undefined) => RAMOS.find((r) => cpv && r.cpv.includes(cpv))?.cor ?? 0;
 
 /** Em quantas partes se dividem as fichas, para o navegador só pedir a que precisa. */
 export const FATIAS = { e: 20, m: 40 } as const;

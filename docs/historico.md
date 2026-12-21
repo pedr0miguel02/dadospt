@@ -34,6 +34,19 @@ Contacto do projeto: lusometropt@outlook.pt (em
   círculos à mesma escala em todos os anos e um botão que os percorre (`MapaFogo.tsx`), em vez das barras do último ano.
   **Albufeiras**: cada bacia semana a semana. **Praias**: um ponto por praia em vez de barras.
 
+## A rede dos contratos (21 de dezembro de 2026)
+
+- `data/contratos/rede.json` (`rede_de_contratos` em `pipeline/contratos_lupa.py`): as 90 entidades com mais valor contratado nos
+  últimos três anos e, de cada uma, as oito empresas que mais receberam dela, em dois modos: todos os contratos e sem concurso
+  (ajuste direto e consulta prévia). Só entram contratos com uma única empresa vencedora; as pessoas singulares nunca entram.
+- `components/contratos/lupa/Rede.tsx` desenha qualquer rede num canvas: uma simulação de forças com começo fixo (os mesmos dados
+  dão sempre o mesmo desenho), nomes que não se tapam, pontos que correm da entidade para a empresa e um botão que os pára. Não
+  se move com «reduzir movimento» ligado, nem fora do ecrã.
+- `RedeContratos.tsx` é a rede do país, com o painel do ponto escolhido; `RedeFicha.tsx` é a rede à volta de uma entidade ou de uma
+  empresa, dentro da ficha, feita com as fichas em partes. As entidades ganharam `p` (as empresas que mais receberam em todos os
+  procedimentos) e `q` (quantas foram), e as empresas `x` (a divisão do CPV em que mais venderam).
+- É uma visualização dos registos, não um modelo que dá notas: o site não calcula um «grau de suspeita».
+
 ## Contratos à lupa: os sinais nos contratos públicos (21 dez., noite)
 
 - Pedido do autor: aprofundar os contratos «como forma de vigilância». Página `/contratos/lupa` e `pipeline/contratos_lupa.py`

@@ -11,6 +11,8 @@ import { cemPartes } from "@/lib/desenho";
 import { euros, percentagem } from "@/lib/euros";
 import { FATIAS, fatiaDe, GRUPOS, type FichaEmpresa, type FichaEntidade } from "@/lib/lupaTipos";
 
+import { RedeFicha } from "./RedeFicha";
+
 type Linha = [string, string, number];
 interface Indice { e: Linha[]; m: Linha[] }
 export interface Referencia { perto: number; um: number; mais: number; dias: number }
@@ -87,6 +89,12 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
     const k = p.get("nif");
     if (k) abrir(p.get("empresa") ? "m" : "e", k, true);
   }, [abrir]);
+  // «Abrir a ficha» num ponto da rede do país
+  useEffect(() => {
+    const ouvir = (ev: Event) => { const { t, k } = (ev as CustomEvent<{ t: "e" | "m"; k: string }>).detail; abrir(t, k, true); };
+    window.addEventListener("lupa:abrir", ouvir);
+    return () => window.removeEventListener("lupa:abrir", ouvir);
+  }, [abrir]);
 
   const achados = useMemo(() => {
     const q = limpar(texto.trim());
@@ -157,6 +165,7 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
               </ol>
             </div>
           </div>
+          <RedeFicha key={`${ficha.t}${ficha.k}`} ficha={ficha} onAbrir={(t, k) => abrir(t, k, true)} />
         </div>
       )}
     </div>

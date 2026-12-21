@@ -4,7 +4,7 @@ import "server-only";
 import type { Achado } from "@/components/Analise";
 
 import { euros, percentagem } from "./euros";
-import type { AnoLupa, Lupa } from "./lupaTipos";
+import type { AnoLupa, Lupa, Rede } from "./lupaTipos";
 
 const n = (x: number) => x.toLocaleString("pt-PT");
 const soma = (v: number[]) => v.reduce((t, x) => t + x, 0);
@@ -58,5 +58,23 @@ export function analiseContratos(d: Lupa): Achado[] {
   const f = cheio.fecho;
   const tf = f.igual + f.menos + f.mais;
   if (tf) fora.push({ destaque: percentagem((f.mais / tf) * 100), texto: `Dos contratos de ${cheio.ano} já fechados, **${percentagem((f.mais / tf) * 100)} custaram mais** do que o preço contratado, ${percentagem((f.menos / tf) * 100)} menos e os outros o mesmo.` });
+  return fora;
+}
+
+/** O que a rede de contratos mostra: quem tem mais ligações, quem só tem uma e onde se concentra o valor. */
+export function analiseRede(r: Rede): Achado[] {
+  const fora: Achado[] = [];
+  const t = r.todos.total;
+  const [k, nome, q] = t.mais[0];
+  fora.push({ destaque: n(q), texto: `A empresa com mais ligações é a **${nome}**: tem contratos com ${n(q)} das ${n(t.entidades)} entidades públicas com registos desde ${r.de}. Seguem-se ${t.mais[1][1]} (${n(t.mais[1][2])}) e ${t.mais[2][1]} (${n(t.mais[2][2])}).` });
+  fora.push({ destaque: percentagem((t.cem / t.valor) * 100), texto: `As **cem empresas** que mais receberam ficaram com ${percentagem((t.cem / t.valor) * 100)} do valor dos contratos. Ao todo foram contratadas ${n(t.empresas)} empresas.` });
+  fora.push({ destaque: n(t.uma_so), texto: `**${n(t.uma_so)} das ${n(t.milhao)} empresas** que receberam um milhão de euros ou mais têm contratos com uma só entidade pública (${percentagem((t.uma_so / t.milhao) * 100)}).` });
+  // Dentro da rede: a empresa que está entre as que mais recebem de mais entidades
+  const liga = new Map<number, number>();
+  for (const [, b] of r.todos.l) liga.set(b, (liga.get(b) ?? 0) + 1);
+  const [b, m] = [...liga].sort((x, y) => y[1] - x[1])[0];
+  if (r.todos.m[b][0] !== k) fora.push({ destaque: `${m} em ${r.todos.e.length}`, texto: `**${r.todos.m[b][1]}** está entre as oito empresas que mais recebem de ${m} das ${r.todos.e.length} entidades da rede. É a que se repete mais vezes.` });
+  const s = r.sem.total;
+  fora.push({ destaque: euros(s.valor), texto: `Sem concurso, por ajuste direto e consulta prévia, foram **${euros(s.valor)}** desde ${r.de}: ${percentagem((s.valor / t.valor) * 100)} do valor, mas ${percentagem((s.pares / t.pares) * 100)} dos pares de entidade e empresa passaram por aí pelo menos uma vez.` });
   return fora;
 }

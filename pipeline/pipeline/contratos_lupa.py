@@ -19,7 +19,7 @@ casos que a lei prevê, e os registos do BASE podem ter erros. Aqui só se conta
 
 Pessoas singulares nunca aparecem pelo nome (a regra de contratos.py).
 
-Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json e lupa-empresas.json (os últimos três anos).
+Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json e rede.json (os últimos três anos).
 """
 
 from __future__ import annotations
@@ -41,6 +41,7 @@ PASTA = SAIDA_CONTRATOS.parent
 SAIDA = PASTA / "lupa.json"
 ENTIDADES = PASTA / "lupa-entidades.json"
 EMPRESAS = PASTA / "lupa-empresas.json"
+REDE = PASTA / "rede.json"
 JANELA = 3
 NOVA_LEI = "2026-10-01"
 VERSAO = 1
@@ -308,10 +309,14 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
         if r[EMP]:
             nomes[r[EMP]][r[NEMP]] += 1
     nome = {k: nome_da_entidade(c) for k, c in nomes.items()}
+    ramo: dict[str, Counter] = defaultdict(Counter)  # o que cada empresa mais vende (a divisão do CPV)
+    for r in linhas:
+        if r[EMP]:
+            ramo[r[EMP]][r[CPV][:2]] += r[VAL]
     quem = lambda k: {"nif": k if k.isdigit() else None, "nome": nome[k]}  # noqa: E731
     ent = {}
     for r in linhas:
-        e = ent.setdefault(r[ENT], {"t": [0, 0.0], "g": defaultdict(lambda: [0, 0.0]), "conc": {}, "perto": [0, 0], "rep": 0, "seg": 0, "atr": [], "fecho": [0, 0], "emp": defaultdict(lambda: [0, 0.0]),
+        e = ent.setdefault(r[ENT], {"t": [0, 0.0], "g": defaultdict(lambda: [0, 0.0]), "conc": {}, "perto": [0, 0], "rep": 0, "seg": 0, "atr": [], "fecho": [0, 0], "emp": defaultdict(lambda: [0, 0.0]), "todas": defaultdict(lambda: [0, 0.0]),
                                     "anos": defaultdict(lambda: [0, 0.0, 0, 0.0])})
         v = r[VAL]
         e["t"][0] += 1
@@ -336,6 +341,9 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
         if r[EFE] > 0 and v > 0 and 1 / 50 <= r[EFE] / v <= 3:
             e["fecho"][1] += 1
             e["fecho"][0] += r[EFE] / v > 1.0005
+        if r[EMP]:
+            e["todas"][r[EMP]][0] += 1
+            e["todas"][r[EMP]][1] += v
         if r[EMP] and r[GRU] in ("a", "c"):
             e["emp"][r[EMP]][0] += 1
             e["emp"][r[EMP]][1] += v
@@ -414,6 +422,7 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
             "d": statistics.median(e["atr"]) if e["atr"] else None, "f": e["fecho"], "v": round(soma_emp),
             "a": [[int(k), q, round(v), qa, round(va)] for k, (q, v, qa, va) in sorted(e["anos"].items())[-JANELA:]],
             "e": [[nome[b], b if b.isdigit() else None, q, round(v)] for b, (q, v) in topo],
+            "p": [[nome[b], b if b.isdigit() else None, q, round(v), ramo[b].most_common(1)[0][0]] for b, (q, v) in sorted(e["todas"].items(), key=lambda x: -x[1][1])[:8]], "q": len(e["todas"]),
         }
     emp: dict[str, dict] = {}
     for r in linhas:
@@ -428,7 +437,7 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
         if x["t"][0] < 15 and x["t"][1] < 2_000_000:
             continue
         topo = sorted(x["ent"].items(), key=lambda y: -y[1][1])[:6]
-        empresas[b] = {"n": nome[b], "t": [x["t"][0], round(x["t"][1])], "g": {k: [q, round(v)] for k, (q, v) in x["g"].items()}, "q": len(x["ent"]),
+        empresas[b] = {"n": nome[b], "t": [x["t"][0], round(x["t"][1])], "g": {k: [q, round(v)] for k, (q, v) in x["g"].items()}, "q": len(x["ent"]), "x": ramo[b].most_common(1)[0][0],
                        "a": [[int(k), q, round(v)] for k, (q, v) in sorted(x["anos"].items())[-JANELA:]], "e": [[nome[a], a if a.isdigit() else None, q, round(v)] for a, (q, v) in topo]}
     valor_ano = [r for r in linhas if r[PV] and r[DIA][:4] == str(ano)]
     repetidos.sort(key=lambda x: x[0][DIA], reverse=True)
@@ -445,6 +454,44 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
         },
         "entidades": entidades,
         "empresas": empresas,
+        "rede": {"de": min(r[DIA] for r in linhas)[:4], "ate": max(r[DIA] for r in linhas), "todos": rede_de_contratos(linhas, nome, None), "sem": rede_de_contratos(linhas, nome, ("a", "c"))},
+    }
+
+
+def rede_de_contratos(linhas: list[tuple], nome: dict[str, str], grupos: tuple[str, ...] | None, entidades: int = 90, cada: int = 8) -> dict:
+    """A rede de quem contrata quem: as entidades com mais valor contratado e, de cada uma, as empresas que mais receberam dela.
+    Só entram contratos com uma única empresa vencedora (nos outros não se sabe quanto coube a cada uma) e nunca pessoas singulares."""
+    ent: dict[str, list] = defaultdict(lambda: [0, 0.0])
+    emp: dict[str, list] = defaultdict(lambda: [0, 0.0])
+    pares: dict[tuple[str, str], list] = defaultdict(lambda: [0, 0.0])
+    ramos: dict[str, Counter] = defaultdict(Counter)
+    for r in linhas:
+        if not r[EMP] or (grupos and r[GRU] not in grupos):
+            continue
+        for alvo in (ent[r[ENT]], emp[r[EMP]], pares[(r[ENT], r[EMP])]):
+            alvo[0] += 1
+            alvo[1] += r[VAL]
+        ramos[r[EMP]][r[CPV][:2]] += r[VAL]
+    de_ent, de_emp = defaultdict(list), Counter()
+    for (a, b), (q, v) in pares.items():
+        de_ent[a].append((v, q, b))
+        de_emp[b] += 1
+    topo = sorted(ent, key=lambda a: (-ent[a][1], a))[:entidades]
+    empresas: dict[str, int] = {}
+    ligacoes = []
+    for i, a in enumerate(topo):
+        for v, q, b in sorted(de_ent[a], key=lambda x: (-x[0], x[2]))[:cada]:
+            ligacoes.append([i, empresas.setdefault(b, len(empresas)), q, round(v)])
+    ident = lambda k: k if k.isdigit() else None  # noqa: E731
+    milhao = [b for b, x in emp.items() if x[1] >= 1_000_000]
+    cem = sorted((x[1] for x in emp.values()), reverse=True)
+    return {
+        "e": [[ident(a), nome[a], ent[a][0], round(ent[a][1]), len(de_ent[a])] for a in topo],
+        "m": [[ident(b), nome[b], emp[b][0], round(emp[b][1]), de_emp[b], ramos[b].most_common(1)[0][0]] for b in empresas],
+        "l": ligacoes,
+        "total": {"entidades": len(ent), "empresas": len(emp), "pares": len(pares), "valor": round(sum(x[1] for x in ent.values())),
+                  "milhao": len(milhao), "uma_so": sum(1 for b in milhao if de_emp[b] == 1), "cem": round(sum(cem[:100])),
+                  "mais": [[ident(b), nome[b], q, round(emp[b][1])] for b, q in sorted(de_emp.items(), key=lambda x: (-x[1], x[0]))[:6]]},
     }
 
 
@@ -461,7 +508,7 @@ def ler_ano(caminho: Path, ano: int, com_linhas: bool) -> tuple[dict, list[tuple
 
 
 def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path | None = None) -> bool:
-    """Atualiza os três ficheiros quando o ficheiro do ano corrente mudou no dados.gov.pt. Os três últimos anos lêem-se
+    """Atualiza os quatro ficheiros quando o ficheiro do ano corrente mudou no dados.gov.pt. Os três últimos anos lêem-se
     sempre juntos (a regra dos três anos precisa deles); os mais antigos, só uma vez. `pasta`: ZIP já descarregados."""
     from .parlamento import _gravar
 
@@ -494,6 +541,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     if linhas:
         _gravar(ENTIDADES, {**base, "entidades": dict(sorted(s["entidades"].items()))})
         _gravar(EMPRESAS, {**base, "empresas": dict(sorted(s["empresas"].items()))})
+        _gravar(REDE, {**base, **s["rede"]})
     _gravar(SAIDA, {**base, "publicados_ate": disponiveis[ultimo]["atualizado"], "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
     print(f"Contratos à lupa: {len(anos)} anos, {len(linhas)} contratos nos últimos {JANELA}.")
     return True

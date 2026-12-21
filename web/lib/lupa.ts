@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { arrumarNome, encontrarConcelho } from "./contratos";
-import type { FichaEmpresa, FichaEntidade, Lupa } from "./lupaTipos";
+import type { FichaEmpresa, FichaEntidade, Lupa, ModoRede, Rede } from "./lupaTipos";
 import { concelhos } from "./territorio";
 
 const PASTA = path.join(process.cwd(), "..", "data", "contratos");
@@ -31,13 +31,28 @@ const limpas = <T extends { n: string; e: [string, string | null, number, number
   Object.fromEntries(Object.entries(o).map(([k, f]) => [k, { ...f, n: arrumarNome(f.n), e: f.e.map(([n, ...r]) => [arrumarNome(n), ...r] as T["e"][number]) }]));
 let entidades: Record<string, FichaEntidade> | null = null;
 export function fichasEntidades(): Record<string, FichaEntidade> {
-  entidades ??= limpas(ler<{ entidades: Record<string, FichaEntidade> }>("lupa-entidades.json")?.entidades ?? {});
+  entidades ??= Object.fromEntries(Object.entries(limpas(ler<{ entidades: Record<string, FichaEntidade> }>("lupa-entidades.json")?.entidades ?? {}))
+    .map(([k, f]) => [k, { ...f, p: (f.p ?? []).map(([n, ...r]) => [arrumarNome(n), ...r] as FichaEntidade["p"][number]) }]));
   return entidades;
 }
 let empresas: Record<string, FichaEmpresa> | null = null;
 export function fichasEmpresas(): Record<string, FichaEmpresa> {
   empresas ??= limpas(ler<{ empresas: Record<string, FichaEmpresa> }>("lupa-empresas.json")?.empresas ?? {});
   return empresas;
+}
+
+let rede: Rede | null | undefined;
+/** A rede de quem contrata quem (data/contratos/rede.json). */
+export function dadosRede(): Rede | null {
+  if (rede === undefined) {
+    const d = ler<Rede>("rede.json");
+    const nomes = (m: ModoRede): ModoRede => ({
+      ...m, e: m.e.map(([k, n, ...r]) => [k, arrumarNome(n), ...r]), m: m.m.map(([k, n, ...r]) => [k, arrumarNome(n), ...r]),
+      total: { ...m.total, mais: m.total.mais.map(([k, n, ...r]) => [k, arrumarNome(n), ...r]) },
+    });
+    rede = d ? { ...d, todos: nomes(d.todos), sem: nomes(d.sem) } : null;
+  }
+  return rede;
 }
 
 let porConcelho: Map<string, string> | null = null;

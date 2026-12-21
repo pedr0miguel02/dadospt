@@ -93,3 +93,12 @@ def test_pessoas_singulares_sem_nome():
 def test_nome_da_entidade():
     assert l.nome_da_entidade(Counter({"Universidade Fictícia - Reitoria": 5, "Universidade Fictícia - Faculdade de Letras": 3})) == "Universidade Fictícia"
     assert l.nome_da_entidade(Counter({"ISCTE - Instituto Universitário": 5})) == "ISCTE - Instituto Universitário"
+
+
+def test_rede():
+    linhas = [x for c in (contrato(1, "2026-02-01", 9000), contrato(2, "2026-02-10", 7000, tipoprocedimento="Concurso público"),
+                          contrato(3, "2026-03-01", 5000, adjudicatarios=[{"nifEntContrato": "211111110", "descEntContrato": "Maria Fictícia"}])) if (x := l.linha(c))]
+    r = l.sinais(linhas, 2026)["rede"]
+    assert len(r["todos"]["e"]) == 1 and len(r["todos"]["m"]) == 1 and r["todos"]["l"] == [[0, 0, 2, 16000]]
+    assert r["sem"]["l"] == [[0, 0, 1, 9000]] and r["todos"]["total"]["pares"] == 1
+    assert "Maria" not in str(r)
