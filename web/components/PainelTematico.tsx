@@ -30,7 +30,7 @@ function Regioes({ r }: { r: RegioesPainel }) {
         {r.explicacao && <Info sobre="este indicador">{r.explicacao}</Info>}
       </figcaption>
       <p className="pn-regioes-periodo">{quando.replace(/^./, (c) => c.toUpperCase())}, e o mesmo mês do ano anterior. Banco de Portugal.</p>
-      <ul className="pn-regioes-lista">
+      <ul className="pn-regioes-lista" style={{ "--linhas": Math.ceil(r.linhas.length / 2) } as React.CSSProperties}>
         {r.linhas.map((l) => (
           <li key={l.nome}>
             <span className="pn-regiao-nome">{l.nome}</span>
@@ -91,7 +91,7 @@ export function PainelTematico({ id }: { id: string }) {
           <section key={s.id} className="pn-seccao" aria-labelledby={s.id}>
             <TituloSeccao id={s.id}>{s.titulo}</TituloSeccao>
             <p className="pn-intro">{s.texto}</p>
-            {s.regioes && <Regioes r={s.regioes} />}
+            {s.regioes && !s.regioesNoFim && <Regioes r={s.regioes} />}
             <ol className="momento-grelha pn-grelha">
               {s.cartoes.map((c, j) => (
                 <li key={c.slug}>
@@ -111,6 +111,7 @@ export function PainelTematico({ id }: { id: string }) {
                 </li>
               ))}
             </ol>
+            {s.regioes && s.regioesNoFim && <Regioes r={s.regioes} />}
             <p className="pn-fontes">{textoFontes([...s.cartoes.map((c) => c.fonte), ...(s.regioes ? ["Banco de Portugal"] : [])])}</p>
             {s.ligacoes.length > 0 && (
               <ul className="pn-ligacoes" data-sem-imagem="">

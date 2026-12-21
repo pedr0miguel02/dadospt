@@ -48,11 +48,13 @@ export interface SeccaoPainel {
   texto: string;
   cartoes: CartaoPainel[];
   regioes: RegioesPainel | null;
+  /** O bloco das regiões vai depois dos cartões (por omissão, antes). */
+  regioesNoFim: boolean;
   /** Outros indicadores do tema para ir mais longe (as páginas do INE com as escolhas por dentro). */
   ligacoes: { href: string; nome: string }[];
 }
 
-interface ConfigSeccao { id: string; titulo: string; texto: string; fontes: Fonte[]; regioes?: string; ligacoes?: { href: string; nome: string }[] }
+interface ConfigSeccao { id: string; titulo: string; texto: string; fontes: Fonte[]; regioes?: string; regioesNoFim?: boolean; ligacoes?: { href: string; nome: string }[] }
 
 const HABITACAO: ConfigSeccao[] = [
   {
@@ -253,7 +255,9 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-consumo",
     titulo: "Consumo e confiança",
-    texto: "O que as famílias gastam, quanto pedem emprestado para consumir e como veem a economia.",
+    texto: "O que as famílias gastam, quanto pedem emprestado para consumir, que parte desse crédito está em atraso em cada região e como veem a economia.",
+    regioes: "vencido-consumo-regiao",
+    regioesNoFim: true,
     fontes: [
       { pagina: "consumo" },
       { pagina: "indicador-de-consumo-privado" },
@@ -292,7 +296,9 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-empresas",
     titulo: "Empresas",
-    texto: "O que as empresas faturam e produzem, quantas nascem e quantas fecham, e como veem os próximos meses.",
+    texto: "O que as empresas faturam e produzem, quantas nascem e quantas fecham, como veem os próximos meses e que parte do crédito às empresas está em atraso em cada região.",
+    regioes: "vencido-empresas-regiao",
+    regioesNoFim: true,
     fontes: [
       { pagina: "volume-de-negocios" },
       { pagina: "producao-na-construcao" },
@@ -444,6 +450,7 @@ export function seccoesDoPainel(id: string): SeccaoPainel[] {
       return c;
     }).filter((c): c is CartaoPainel => c !== null),
     regioes: s.regioes ? regioes(s.regioes) : null,
+    regioesNoFim: s.regioesNoFim ?? false,
     ligacoes: s.ligacoes ?? [],
   })).filter((s) => s.cartoes.length > 0);
 }

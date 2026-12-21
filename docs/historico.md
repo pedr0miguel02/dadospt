@@ -43,8 +43,17 @@ Contacto do projeto: lusometropt@outlook.pt (em
   na construção. Conjuntura: secções novas «Empresas» (volume de negócios, produção na construção, empresas criadas,
   insolvências, clima económico, confiança na indústria) e «Energia e combustíveis», e mais importações de serviços e
   remessas dos emigrantes nas contas com o exterior.
-- Cada painel tem imagem de partilha da página inteira (o primeiro cartão de cada secção) ao lado do caminho; a nota
-  do crédito vencido por região passa a usar a explicação do catálogo do Banco de Portugal.
+- Cada painel tem imagem de partilha da página inteira ao lado do caminho, com nove cartões escolhidos em
+  `imagem` (em `lib/paineis.ts`); a nota do crédito vencido por região passa a usar a explicação do catálogo do
+  Banco de Portugal.
+- Banco de Portugal: crédito às empresas vencido por região (NUTS II, grupo `vencido-empresas-regiao`). Na conjuntura,
+  o crédito ao consumo vencido e o crédito às empresas vencido por região aparecem depois dos cartões
+  (`regioesNoFim`).
+- Bandeiras dos códigos do comércio externo: XU (Reino Unido sem a Irlanda do Norte) com a do Reino Unido, XS com a
+  da Sérvia, XC e XL (Ceuta e Melilha) com a de Espanha; XI (Irlanda do Norte) fica sem bandeira. Antes, as páginas
+  das exportações e importações de bens pediam uma imagem que não existe.
+- Glossário: «Taxa de esforço (DSTI)», com o limite de 45 % da recomendação macroprudencial n.º 1/2026 do Banco de
+  Portugal (desde 1 de agosto de 2026).
 
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 
