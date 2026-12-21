@@ -55,3 +55,12 @@ export function minuscula(s: string): string {
   if (/^\p{Lu}{2}/u.test(s)) return s;
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
+
+/**
+ * O nome de um indicador com «em Portugal» (títulos, descrições, RSS), menos quando o nome já diz de onde são os
+ * valores ou eles não são de Portugal: «Competitividade de Portugal pelos preços», «Câmbio do euro face ao dólar»,
+ * «Taxa de juro do BCE», «Curva de rendimentos da Zona Euro», a Euribor (ids zona-euro.*).
+ */
+export function nomeEmPortugal(nome: string, id: string): string {
+  return /\b(Portugal|Zona Euro|euro|BCE)\b|€STR/.test(nome) || id.startsWith("zona-euro.") ? nome : `${nome} em Portugal`;
+}

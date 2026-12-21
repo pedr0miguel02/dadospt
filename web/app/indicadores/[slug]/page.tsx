@@ -35,7 +35,7 @@ import { licencaDe } from "@/lib/licencas";
 import { MEDIDA_EUROPA } from "@/lib/medidasEuropa";
 import { dataCurta, frequenciasPossiveis, modoEm, NOMES_FREQ, NOMES_FREQ_PLURAL, periodoLongo } from "@/lib/periodos";
 import type { Agregacao, Frequencia, SerieCliente } from "@/lib/tipos";
-import { maiorPalavra, semJuntor } from "@/lib/texto";
+import { maiorPalavra, nomeEmPortugal, semJuntor } from "@/lib/texto";
 import { NOME_TEMA } from "@/lib/temas";
 import { URL_SITE } from "@/lib/site";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -70,7 +70,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const ult = [...m.principal.pontos].reverse().find((p) => p[1] !== null)!;
   const valor = valorComUnidade(ult[1] as number, m.principal.unidade, m.principal.casas);
   return {
-    title: semJuntor(`${m.ficheiro.nome} em Portugal: ${valor} (${periodoLongo(ult[0], m.principal.freq)})`),
+    // Nas comparações da Zona Euro (o nome termina em «na Zona Euro»), o valor é o de Portugal: diz-se
+    title: semJuntor(/ na Zona Euro$/.test(m.ficheiro.nome)
+      ? `${m.ficheiro.nome}: ${valor} em Portugal (${periodoLongo(ult[0], m.principal.freq)})`
+      : `${nomeEmPortugal(m.ficheiro.nome, m.ficheiro.id)}: ${valor} (${periodoLongo(ult[0], m.principal.freq)})`),
     description: semJuntor(descricaoCurta(m.ficheiro.explicacao, m.ficheiro.fonte.entidade)),
     alternates: { canonical: `/indicadores/${slug}`, types: { "application/rss+xml": [{ url: `/rss/${slug}.xml`, title: semJuntor(`Lusómetro: ${m.ficheiro.nome}`) }] } },
   };
@@ -159,7 +162,7 @@ export default async function PaginaIndicador({ params }: Params) {
   const dadosEstruturados = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: `${f.nome} em Portugal`,
+    name: nomeEmPortugal(f.nome, f.id),
     description: `${(f.explicacao ?? f.nome).replace(/\s+/g, " ").trim()} ${serieTexto} Fonte: ${citacao}.`,
     url: `${URL_SITE}/indicadores/${slug}`,
     identifier: f.id,

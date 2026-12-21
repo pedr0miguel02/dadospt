@@ -42,6 +42,8 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/aguas-balneares", nome: "Águas balneares: a qualidade da água em cada concelho" },
     { href: "/praias", nome: "Praias: as praias com Bandeira Azul, o mar de hoje e o sol" },
   ],
+  economia: [{ href: "/conjuntura", nome: "Conjuntura económica: atividade, preços, consumo, juros, exterior e contas públicas, lado a lado" }],
+  "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho: emprego, desemprego, ofertas, salários e condições de trabalho, lado a lado" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação: crédito, juros, prestações, vendas, preços e construção, lado a lado" }],
   saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si: consultas e cirurgias a tempo" }],
   transportes: [{ href: "/transportes", nome: "Transportes públicos: o mapa das redes de Lisboa e do Porto e o caminho entre dois pontos" }],

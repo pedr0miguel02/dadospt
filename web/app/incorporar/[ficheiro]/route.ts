@@ -16,6 +16,7 @@ import { comparacaoExplicita } from "@/lib/frases";
 import { variacaoCurta } from "@/lib/ladrilho";
 import { meio, periodoLongo, POR_ANO } from "@/lib/periodos";
 import { URL_SITE } from "@/lib/site";
+import { nomeEmPortugal } from "@/lib/texto";
 import { NOME_TEMA } from "@/lib/temas";
 import type { Frequencia } from "@/lib/tipos";
 
@@ -101,7 +102,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ ficheiro: 
   const ultY = yp(pts[pts.length - 1][1]);
 
   const titulo = `${f.nome}: ${valorComUnidade(ult[1] as number, f.unidade, casas)} (${periodoLongo(ult[0], freq)})`;
-  const descricao = `${f.nome} em Portugal, de ${periodoLongo(pts[0][0], freq)} a ${periodoLongo(pts[pts.length - 1][0], freq)}. Valor mais recente: ${valorComUnidade(ult[1] as number, f.unidade, casas)}. Fonte: ${f.fonte.entidade}.`;
+  const descricao = `${nomeEmPortugal(f.nome, f.id)}, de ${periodoLongo(pts[0][0], freq)} a ${periodoLongo(pts[pts.length - 1][0], freq)}. Valor mais recente: ${valorComUnidade(ult[1] as number, f.unidade, casas)}. Fonte: ${f.fonte.entidade}.`;
   const html = `<!doctype html>
 <html lang="pt-PT">
 <head>

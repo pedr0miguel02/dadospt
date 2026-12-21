@@ -126,10 +126,12 @@ export function menuExplorar(): ItemMenu[] {
     ...(ANO_RODAPE ? [{ href: `/ano/${ANO_RODAPE}`, nome: `${ANO_RODAPE} em números`, icone: "ano", resumo: "O ano nos números principais e o lugar de Portugal na UE." }] : []),
     { href: "/acha-que-sabe", nome: "Acha que sabe?", icone: "acha", resumo: "O jogo: adivinhe os números de Portugal antes de os ver." },
     { href: "/comparar", nome: "Comparar indicadores", icone: "comparar", resumo: "Dois indicadores no mesmo gráfico, ao longo do tempo." },
+    { href: "/conjuntura", nome: "Conjuntura económica", icone: "economia", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
     { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
     { href: "/historias", nome: "Histórias com dados", icone: "historias", resumo: "Temas do país contados passo a passo, com gráficos que mudam ao descer." },
     { href: "/maquina-do-tempo", nome: "Máquina do tempo", icone: "maquina", resumo: "Portugal num ano à escolha, desde 1960, ao lado de hoje." },
     { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção, lado a lado." },
+    { href: "/trabalho", nome: "Mercado de trabalho", icone: "emprego-e-rendimentos", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho, lado a lado." },
     { href: "/infograficos", nome: "Portugal em infográficos", icone: "infograficos", resumo: "Os números principais do país, desenhados a partir dos dados." },
   ];
 }

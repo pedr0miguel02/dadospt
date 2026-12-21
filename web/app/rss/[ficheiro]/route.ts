@@ -7,6 +7,7 @@ import { paginaPorSlug, paginas } from "@/lib/dados";
 import { casasPadrao, valorComUnidade } from "@/lib/formato";
 import { dataCurta, periodoLongo } from "@/lib/periodos";
 import { URL_SITE } from "@/lib/site";
+import { minuscula, nomeEmPortugal } from "@/lib/texto";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -48,7 +49,7 @@ export async function GET(_pedido: Request, { params }: { params: Promise<{ fich
     <title>${xml(`Lusómetro: ${f.nome}`)}</title>
     <link>${xml(ligacao)}</link>
     <atom:link href="${xml(`${URL_SITE}/rss/${slug}.xml`)}" rel="self" type="application/rss+xml"/>
-    <description>${xml(`Os novos valores de ${f.nome.charAt(0).toLowerCase()}${f.nome.slice(1)} em Portugal, à medida que a fonte (${f.fonte.entidade}) os publica.`)}</description>
+    <description>${xml(`Os novos valores de ${minuscula(nomeEmPortugal(f.nome, f.id))}, à medida que a fonte (${f.fonte.entidade}) os publica.`)}</description>
     <language>pt-PT</language>
 ${itens.join("\n")}
   </channel>

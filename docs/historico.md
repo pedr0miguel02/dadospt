@@ -13,6 +13,18 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Painéis temáticos: habitação, trabalho e conjuntura (21 dez.)
+
+- Painéis num só sítio, com o mesmo modelo (`lib/paineis.ts`, `components/PainelTematico.tsx`, `components/painel.css`):
+  `/habitacao` (mercado da habitação), `/trabalho` (mercado de trabalho: emprego, desemprego, ofertas e vagas,
+  salários, condições de trabalho) e `/conjuntura` (conjuntura económica: atividade, preços, consumo e confiança,
+  juros e crédito, contas com o exterior, finanças públicas). Para acrescentar um painel ou um cartão, basta a
+  configuração em `lib/paineis.ts` (páginas do site, uma linha de uma página ou séries do Banco de Portugal).
+  No menu Explorar, nas ligações dos temas, no mapa do site e na procura.
+- Títulos das páginas, RSS e incorporações: «em Portugal» deixa de ir atrás de nomes que já dizem de onde são os
+  valores ou que não são de Portugal (Euribor, €STR, taxa do BCE, câmbio do euro, «Competitividade de Portugal…»);
+  nas comparações «na Zona Euro», o título diz que o valor é o de Portugal (`nomeEmPortugal` em `lib/texto.ts`).
+
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 
 - Página nova `/habitacao` (`app/habitacao/`, `lib/painelHabitacao.ts`): o mercado da habitação num só sítio, por

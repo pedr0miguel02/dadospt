@@ -1,8 +1,9 @@
 /**
- * O mercado da habitação num só sítio (/habitacao): os últimos valores oficiais do crédito, dos juros, das
- * prestações, das vendas, dos preços e da construção, arrumados como quem segue o mercado os procura. Cada
- * cartão é um indicador que já existe no site (com página própria, do Banco de Portugal ou do INE): aqui só
- * se juntam, com o valor e a variação que cada página mostra e a ligação para ela. Nada se calcula de novo.
+ * Painéis temáticos: um assunto num só sítio, com os últimos valores oficiais arrumados como quem o segue os
+ * procura. O mercado da habitação (/habitacao: crédito, juros, prestações, vendas, preços e construção), o
+ * mercado de trabalho (/trabalho) e a conjuntura económica (/conjuntura). Cada cartão é um indicador que já
+ * existe no site (com página própria, uma das suas linhas, ou uma série do Banco de Portugal): aqui só se
+ * juntam, com o valor e a variação que cada página mostra e a ligação para ela. Nada se calcula de novo.
  */
 import "server-only";
 
@@ -47,7 +48,9 @@ export interface SeccaoPainel {
   ligacoes: { href: string; nome: string }[];
 }
 
-const SECCOES: { id: string; titulo: string; texto: string; fontes: Fonte[]; regioes?: string; ligacoes?: { href: string; nome: string }[] }[] = [
+interface ConfigSeccao { id: string; titulo: string; texto: string; fontes: Fonte[]; regioes?: string; ligacoes?: { href: string; nome: string }[] }
+
+const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-incumprimento",
     titulo: "Incumprimento e dívidas",
@@ -139,6 +142,170 @@ const SECCOES: { id: string; titulo: string; texto: string; fontes: Fonte[]; reg
   },
 ];
 
+const TRABALHO: ConfigSeccao[] = [
+  {
+    id: "t-emprego",
+    titulo: "Emprego",
+    texto: "Quantas pessoas trabalham e que parte da população em idade de trabalhar tem emprego.",
+    fontes: [{ pagina: "emprego" }, { pagina: "taxa-de-emprego" }, { pagina: "populacao-ativa" }, { pagina: "taxa-de-atividade" }],
+  },
+  {
+    id: "t-desemprego",
+    titulo: "Desemprego",
+    texto: "A taxa de desemprego do INE, a dos jovens e a de longa duração, e os desempregados inscritos nos centros de emprego.",
+    fontes: [
+      { pagina: "desemprego" },
+      { pagina: "desemprego-jovem" },
+      { pagina: "desemprego-de-longa-duracao" },
+      { pagina: "subutilizacao-do-trabalho" },
+      { pagina: "desemprego-registado" },
+      { pagina: "novos-desempregados-no-iefp" },
+    ],
+  },
+  {
+    id: "t-ofertas",
+    titulo: "Ofertas e vagas",
+    texto: "Os postos de trabalho que as empresas procuram preencher.",
+    fontes: [{ pagina: "ofertas-de-emprego-no-iefp" }, { pagina: "vagas-de-emprego" }],
+  },
+  {
+    id: "t-salarios",
+    titulo: "Salários",
+    texto: "Quanto se ganha, antes e depois de impostos, o salário mínimo e o peso dos salários na economia.",
+    fontes: [
+      { pagina: "salario-medio" },
+      { pagina: "salario-liquido-medio" },
+      { pagina: "salario-minimo" },
+      { pagina: "salario-real" },
+      { pagina: "custo-do-trabalho" },
+      { pagina: "peso-das-remuneracoes-no-pib" },
+    ],
+  },
+  {
+    id: "t-condicoes",
+    titulo: "Condições de trabalho",
+    texto: "Contratos, horários, trabalho a partir de casa, acidentes e quem trabalha e continua pobre.",
+    fontes: [
+      { pagina: "contratos-temporarios" },
+      { pagina: "trabalho-a-tempo-parcial" },
+      { pagina: "horas-de-trabalho" },
+      { pagina: "teletrabalho" },
+      { pagina: "acidentes-de-trabalho-mortais" },
+      { pagina: "trabalhadores-pobres" },
+    ],
+  },
+];
+
+const CONJUNTURA: ConfigSeccao[] = [
+  {
+    id: "c-atividade",
+    titulo: "Atividade económica",
+    texto: "O crescimento do PIB e os indicadores mensais que mostram, antes dele, para onde vai a economia.",
+    fontes: [
+      { pagina: "crescimento-do-pib" },
+      { pagina: "indicador-coincidente-da-atividade" },
+      { pagina: "indicador-de-atividade-economica" },
+      { pagina: "industria" },
+      { pagina: "vendas-no-comercio" },
+      { pagina: "vendas-de-cimento" },
+    ],
+  },
+  {
+    id: "c-precos",
+    titulo: "Preços",
+    texto: "A inflação, a que fica sem os preços que mais mexem, e os preços dos alimentos, da energia, das fábricas e das rendas.",
+    fontes: [
+      { pagina: "inflacao" },
+      { pagina: "inflacao-subjacente" },
+      { pagina: "precos-dos-alimentos" },
+      { pagina: "precos-da-energia" },
+      { pagina: "precos-na-producao-industrial" },
+      { pagina: "aumento-das-rendas" },
+    ],
+  },
+  {
+    id: "c-consumo",
+    titulo: "Consumo e confiança",
+    texto: "O que as famílias gastam, quanto pedem emprestado para consumir e como veem a economia.",
+    fontes: [
+      { pagina: "consumo" },
+      { pagina: "indicador-de-consumo-privado" },
+      { pagina: "confianca-dos-consumidores" },
+      { pagina: "credito-ao-consumo" },
+      { pagina: "turismo" },
+      { pagina: "receitas-do-turismo" },
+    ],
+  },
+  {
+    id: "c-juros",
+    titulo: "Juros e crédito",
+    texto: "As taxas do BCE e do mercado e o que custa pedir dinheiro aos bancos.",
+    fontes: [
+      { pagina: "taxa-de-juro-do-bce" },
+      { pagina: "euribor", linha: /EURIBOR1YD_/, nome: "Euribor a 12 meses" },
+      { pagina: "juro-obrigacoes-10-anos" },
+      { pagina: "taxa-credito-habitacao" },
+      { pagina: "juro-do-credito-as-empresas" },
+      { pagina: "novos-emprestimos-as-empresas" },
+    ],
+  },
+  {
+    id: "c-externo",
+    titulo: "Contas com o exterior",
+    texto: "O que Portugal vende e compra ao resto do mundo e o saldo da balança corrente.",
+    fontes: [
+      { pagina: "exportacoes-de-bens" },
+      { pagina: "importacoes-de-bens" },
+      { pagina: "exportacoes-de-servicos" },
+      { pagina: "contas-com-o-exterior" },
+    ],
+  },
+  {
+    id: "c-financas",
+    titulo: "Finanças públicas",
+    texto: "A dívida do Estado e o saldo das contas públicas.",
+    fontes: [{ pagina: "divida-publica" }, { pagina: "divida-publica-em-euros" }, { pagina: "saldo-orcamental" }, { pagina: "juros-da-divida" }],
+  },
+];
+
+export interface Painel {
+  /** Endereço da página (sem a barra) e nome. */
+  id: string;
+  titulo: string;
+  /** O tema do site (ícone e caminho). */
+  tema: string;
+  resumo: string;
+  descricao: string;
+  seccoes: ConfigSeccao[];
+}
+
+export const PAINEIS: Painel[] = [
+  {
+    id: "conjuntura",
+    titulo: "Conjuntura económica",
+    tema: "economia",
+    resumo: "Atividade, preços, consumo, juros, contas com o exterior e finanças públicas: os últimos valores oficiais da economia portuguesa, lado a lado, com a evolução dos últimos dez anos.",
+    descricao: "A economia portuguesa agora: crescimento do PIB, indicadores de atividade, inflação, consumo, confiança, juros, exportações, importações, balança corrente e dívida pública, com os últimos valores do INE, do Banco de Portugal, do Eurostat e do BCE.",
+    seccoes: CONJUNTURA,
+  },
+  {
+    id: "habitacao",
+    titulo: "Mercado da habitação",
+    tema: "habitacao",
+    resumo: "Crédito, juros, prestações, vendas, preços e construção: os últimos valores oficiais do mercado da habitação, lado a lado, com a evolução dos últimos dez anos.",
+    descricao: "O mercado da habitação em Portugal num só sítio: crédito vencido, novos créditos, taxas de juro e Euribor, taxa fixa, mista ou variável, prestações, casas vendidas, preços, avaliação bancária e construção, com os últimos valores do Banco de Portugal, do INE, do Eurostat e do BCE.",
+    seccoes: HABITACAO,
+  },
+  {
+    id: "trabalho",
+    titulo: "Mercado de trabalho",
+    tema: "emprego-e-rendimentos",
+    resumo: "Emprego, desemprego, ofertas de emprego, salários e condições de trabalho: os últimos valores oficiais, lado a lado, com a evolução dos últimos dez anos.",
+    descricao: "O mercado de trabalho em Portugal num só sítio: emprego, taxa de desemprego, desemprego jovem e registado, ofertas de emprego, vagas, salário médio, líquido e mínimo e condições de trabalho, com os últimos valores do INE, do IEFP e do Eurostat.",
+    seccoes: TRABALHO,
+  },
+];
+
 /** Os últimos 10 anos da série, para a pequena linha; o valor e a variação vêm da série toda. */
 function deSerie(base: Omit<CartaoPainel, "ultimo" | "variacao" | "serie" | "casas" | "unidade" | "freq">, s: SerieCliente): CartaoPainel | null {
   const ultimo = [...s.pontos].reverse().find((x) => x[1] !== null) as Ponto | undefined;
@@ -203,8 +370,10 @@ function regioes(grupo: string): RegioesPainel | null {
   return { nome: g.nome, href: urlIndicadorBP(membros[0].m), unidade: s.unidade, casas: s.casas, periodo, freq: s.freq, linhas };
 }
 
-export function painelHabitacao(): SeccaoPainel[] {
-  return SECCOES.map((s) => ({
+export function seccoesDoPainel(id: string): SeccaoPainel[] {
+  const p = PAINEIS.find((x) => x.id === id);
+  if (!p) return [];
+  return p.seccoes.map((s) => ({
     id: s.id,
     titulo: s.titulo,
     texto: s.texto,
