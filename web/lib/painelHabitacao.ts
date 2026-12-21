@@ -83,6 +83,10 @@ const SECCOES: { id: string; titulo: string; texto: string; fontes: Fonte[]; reg
       { pagina: "taxa-de-juro-do-bce" },
       { bportugal: "13201816" },
     ],
+    ligacoes: [
+      { href: "/indicadores/custo-do-credito-a-habitacao-na-zona-euro", nome: "O custo dos novos créditos à habitação em Portugal e nos outros países da Zona Euro (BCE)" },
+      { href: "/indicadores/bportugal?c=13201814", nome: "Juro dos contratos novos, das renegociações e das transferências de crédito à habitação" },
+    ],
   },
   {
     id: "h-taxa",

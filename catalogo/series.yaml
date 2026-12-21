@@ -7383,6 +7383,112 @@ series:
       sufixos: {U2: ea, ES: es, DE: de, FR: fr, IT: it, NL: nl, BE: be, AT: at, IE: ie, FI: fi, GR: el}
     por_confirmar: false
 
+  - id: pt.banca.custo-credito-habitacao
+    slug: custo-do-credito-a-habitacao-na-zona-euro
+    nome: Custo dos novos créditos à habitação na Zona Euro
+    pergunta: Em que países da Zona Euro é mais caro pedir dinheiro para comprar casa?
+    explicacao: >-
+      Indicador do BCE que junta, numa só taxa anual, os juros dos novos empréstimos à habitação
+      feitos em cada mês, com todos os prazos de fixação da taxa (variável, mista ou fixa), pesados
+      pelo valor de cada um. É calculado da mesma forma em todos os países da Zona Euro, para os
+      comparar.
+    como_ler: >-
+      É o custo médio dos créditos novos do mês, não o dos créditos já em curso. Para Portugal, o
+      Banco de Portugal publica também o juro dos novos créditos à habitação, com um método próprio:
+      os dois valores são próximos, mas não iguais.
+    tema: banca-e-credito
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: mensal
+    comparacao: periodo_anterior
+    polaridade: menos_melhor
+    atraso_tipico_dias: 35
+    validacao: {minimo: 0, maximo: 20}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "BCE, MFI interest rate statistics (MIR), composite cost of borrowing indicator for new loans to households for house purchase"
+      parametros: {fluxo: MIR, chave: "M.PT+U2+AT+BE+BG+CY+DE+EE+ES+FI+FR+GR+HR+IE+IT+LT+LU+LV+MT+NL+SI+SK.B.A2C.AM.R.A.2250.EUR.N", inicio: "2003-01"}
+      seletor: {REF_AREA: PT}
+      url_publica: https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.A2C.AM.R.A.2250.EUR.N
+    variantes:
+      dimensao: REF_AREA
+      titulo: Europa
+      valores: {U2: Zona Euro, DE: Alemanha, AT: Áustria, BE: Bélgica, BG: Bulgária, CY: Chipre, HR: Croácia, SK: Eslováquia, SI: Eslovénia, ES: Espanha, EE: Estónia, FI: Finlândia, FR: França, GR: Grécia, IE: Irlanda, IT: Itália, LV: Letónia, LT: Lituânia, LU: Luxemburgo, MT: Malta, NL: Países Baixos}
+      sufixos: {U2: ea, DE: de, AT: at, BE: be, BG: bg, CY: cy, HR: hr, SK: sk, SI: si, ES: es, EE: ee, FI: fi, FR: fr, GR: el, IE: ie, IT: it, LV: lv, LT: lt, LU: lu, MT: mt, NL: nl}
+    por_confirmar: false
+
+  - id: pt.empresas.custo-credito-ze
+    slug: custo-do-credito-as-empresas-na-zona-euro
+    nome: Custo dos novos empréstimos às empresas na Zona Euro
+    pergunta: Em que países da Zona Euro é mais caro para as empresas pedir dinheiro aos bancos?
+    explicacao: >-
+      Indicador do BCE que junta, numa só taxa anual, os juros dos novos empréstimos dos bancos às
+      empresas (sociedades não financeiras) feitos em cada mês, de todos os montantes e prazos,
+      pesados pelo valor de cada um. É calculado da mesma forma em todos os países da Zona Euro,
+      para os comparar.
+    como_ler: >-
+      É o custo médio dos empréstimos novos do mês. Para Portugal, o Banco de Portugal publica também
+      o juro dos novos empréstimos às empresas, com um método próprio: os dois valores são próximos,
+      mas não iguais.
+    tema: empresas
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: mensal
+    comparacao: periodo_anterior
+    polaridade: menos_melhor
+    atraso_tipico_dias: 35
+    validacao: {minimo: 0, maximo: 25}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "BCE, MFI interest rate statistics (MIR), composite cost of borrowing indicator for new loans to non-financial corporations"
+      parametros: {fluxo: MIR, chave: "M.PT+U2+AT+BE+BG+CY+DE+EE+ES+FI+FR+GR+HR+IE+IT+LT+LU+LV+MT+NL+SI+SK.B.A2I.AM.R.A.2240.EUR.N", inicio: "2003-01"}
+      seletor: {REF_AREA: PT}
+      url_publica: https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.A2I.AM.R.A.2240.EUR.N
+    variantes:
+      dimensao: REF_AREA
+      titulo: Europa
+      valores: {U2: Zona Euro, DE: Alemanha, AT: Áustria, BE: Bélgica, BG: Bulgária, CY: Chipre, HR: Croácia, SK: Eslováquia, SI: Eslovénia, ES: Espanha, EE: Estónia, FI: Finlândia, FR: França, GR: Grécia, IE: Irlanda, IT: Itália, LV: Letónia, LT: Lituânia, LU: Luxemburgo, MT: Malta, NL: Países Baixos}
+      sufixos: {U2: ea, DE: de, AT: at, BE: be, BG: bg, CY: cy, HR: hr, SK: sk, SI: si, ES: es, EE: ee, FI: fi, FR: fr, GR: el, IE: ie, IT: it, LV: lv, LT: lt, LU: lu, MT: mt, NL: nl}
+    por_confirmar: false
+
+  - id: pt.banca.juro-consumo-ze
+    slug: juro-do-credito-ao-consumo-na-zona-euro
+    nome: Juro dos novos créditos ao consumo na Zona Euro
+    pergunta: Em que países da Zona Euro é mais caro o crédito ao consumo?
+    explicacao: >-
+      Taxa de juro anual média dos novos créditos ao consumo das famílias feitos em cada mês (sem
+      cartões de crédito nem descobertos), segundo as estatísticas de taxas de juro do BCE, que usam
+      o mesmo método em todos os países da Zona Euro.
+    como_ler: >-
+      É o juro acordado, sem comissões nem outros encargos (que entram na TAEG). Para Portugal, o
+      Banco de Portugal publica também o juro dos novos créditos ao consumo, com um método próprio.
+    tema: banca-e-credito
+    unidade: "% ao ano"
+    casas: 2
+    tipo_valor: taxa
+    frequencia: mensal
+    comparacao: periodo_anterior
+    polaridade: menos_melhor
+    atraso_tipico_dias: 35
+    validacao: {minimo: 0, maximo: 30}
+    fonte:
+      adaptador: bce
+      entidade: BCE
+      citacao: "BCE, MFI interest rate statistics (MIR), annualised agreed rate on new loans to households for consumption"
+      parametros: {fluxo: MIR, chave: "M.PT+U2+AT+BE+BG+CY+DE+EE+ES+FI+FR+GR+HR+IE+IT+LT+LU+LV+MT+SI+SK.B.A2B.A.R.A.2250.EUR.N", inicio: "2003-01"}
+      seletor: {REF_AREA: PT}
+      url_publica: https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.A2B.A.R.A.2250.EUR.N
+    variantes:
+      dimensao: REF_AREA
+      titulo: Europa
+      valores: {U2: Zona Euro, DE: Alemanha, AT: Áustria, BE: Bélgica, BG: Bulgária, CY: Chipre, HR: Croácia, SK: Eslováquia, SI: Eslovénia, ES: Espanha, EE: Estónia, FI: Finlândia, FR: França, GR: Grécia, IE: Irlanda, IT: Itália, LV: Letónia, LT: Lituânia, LU: Luxemburgo, MT: Malta}
+      sufixos: {U2: ea, DE: de, AT: at, BE: be, BG: bg, CY: cy, HR: hr, SK: sk, SI: si, ES: es, EE: ee, FI: fi, FR: fr, GR: el, IE: ie, IT: it, LV: lv, LT: lt, LU: lu, MT: mt}
+    por_confirmar: false
+
   - id: pt.banca.banca-online
     slug: banca-online
     nome: Banca pela internet

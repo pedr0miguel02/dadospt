@@ -29,6 +29,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   antecipadas totais e parciais; novos créditos por finalidade; crédito em curso por indexante; juro dos contratos
   novos, das renegociações e das transferências; crédito à habitação e ao consumo vencido por região. Juros do
   Banco de Portugal com a unidade «% ao ano».
+- Três páginas novas com a comparação na Zona Euro (BCE, estatísticas de taxas de juro MIR, os 21 países e a média):
+  custo dos novos créditos à habitação (indicador compósito), custo dos novos empréstimos às empresas (compósito) e
+  juro dos novos créditos ao consumo (sem os Países Baixos, que deixaram de publicar em 2002). Para Portugal, o
+  Banco de Portugal publica valores próximos com método próprio; a página explica a diferença e não os junta.
 
 ## Imagens de partilha das secções no telemóvel (19 dez.)
 
