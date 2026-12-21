@@ -35,7 +35,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .rede import Cliente
+from .rede import Cliente, FonteIndisponivel, PedidoInvalido
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "parlamento" / "legislatura.json"
@@ -344,14 +344,27 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
         print("Parlamento: verificado há menos de 2 horas; nada a fazer.")
         return False
     cliente = cliente or Cliente(tempo_limite=300)
+    # O Governo vem de outro site: não depende de a Assembleia responder
+    atualizar_governo(cliente, agora)
     ficheiros = {}
     sigla_leg = None
+    enderecos: dict[str, str] = {}
+    guardados = antigo.get("enderecos") or {}
     for chave, (pagina, prefixo) in PAGINAS.items():
-        sigla, pasta = pasta_mais_recente(cliente.obter(pagina).texto)
-        sigla_leg = sigla_leg or sigla
-        if sigla != sigla_leg:
-            raise ValueError(f"legislaturas diferentes nas duas páginas ({sigla_leg} e {sigla})")
-        url = endereco_json(cliente.obter(pasta).texto, prefixo, sigla)
+        try:
+            sigla, pasta = pasta_mais_recente(cliente.obter(pagina).texto)
+            sigla_leg = sigla_leg or sigla
+            if sigla != sigla_leg:
+                raise ValueError(f"legislaturas diferentes nas duas páginas ({sigla_leg} e {sigla})")
+            url = endereco_json(cliente.obter(pasta).texto, prefixo, sigla)
+        except (PedidoInvalido, FonteIndisponivel):
+            # A página que lista os ficheiros não respondeu: serve o endereço do próprio ficheiro de dados
+            # abertos, lido nessa página da última vez que respondeu (é noutro servidor da Assembleia).
+            url = guardados.get(chave)
+            if not url or not url.startswith("https://app.parlamento.pt/"):
+                raise
+            sigla_leg = sigla_leg or (antigo.get("legislatura") or {}).get("sigla")
+        enderecos[chave] = url
         maximo = TAMANHO_INICIATIVAS if chave == "iniciativas" else None
         ficheiros[chave] = _ler_json(cliente.obter(url, tamanho_maximo=maximo).texto)
     dados = compor(ficheiros["base"], ficheiros["iniciativas"])
@@ -365,16 +378,16 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
         d["foto"] = bool(d.get("id")) and (FOTOS / f"{d['id']}.webp").exists()
     if novas:
         print(f"Parlamento: {novas} fotografias novas.")
-    mudou = {k: v for k, v in antigo.items() if k not in ("ultima_verificacao", "atualizado")} != {**dados, "fonte": "Assembleia da República", "url": PAGINA_DADOS}
+    mudou = {k: v for k, v in antigo.items() if k not in ("ultima_verificacao", "atualizado", "enderecos")} != {**dados, "fonte": "Assembleia da República", "url": PAGINA_DADOS}
     saida = {
         **dados,
         "fonte": "Assembleia da República",
         "url": PAGINA_DADOS,
         "atualizado": agora.strftime("%Y-%m-%dT%H:%M:%SZ") if mudou or not antigo.get("atualizado") else antigo["atualizado"],
         "ultima_verificacao": agora.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "enderecos": enderecos,
     }
     _gravar(SAIDA, saida)
-    atualizar_governo(cliente, agora)
     from . import parlamento_extra
     parlamento_extra.atualizar(
         cliente, ficheiros["iniciativas"], sigla_leg, dados["lista_deputados"], agora, SAIDA.parent, _gravar,

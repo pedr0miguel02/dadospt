@@ -1,3 +1,4 @@
+import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
@@ -147,6 +148,7 @@ export default function PaginaPresidente() {
           </p>
           <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(d.atualizado)}.</p>
         </header>
+        <AvisoParagem />
 
         <section className="pr-topo" aria-label="O Presidente em funções">
           <div className="governo-pm pr-atual-caixa">

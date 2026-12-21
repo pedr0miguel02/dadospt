@@ -1,5 +1,6 @@
 /**
- * A imagem de partilha da matriz «Quem aprova as propostas de quem» (Orçamento do Estado): desenhada de raiz, em
+ * A imagem de partilha das matrizes «Quem aprova as propostas de quem» (Orçamento do Estado) e «Quem vota a favor de
+ * quem» (Parlamento): desenhada de raiz, em
  * tamanho grande e quase quadrada, com os símbolos dos partidos nas linhas, nas colunas e na diagonal, e as mesmas
  * cores da página. Só corre no navegador, quando se pede a imagem.
  */
@@ -16,6 +17,8 @@ export interface DadosMatriz {
   valores: (number | null)[][];
   /** O ficheiro do símbolo de cada sigla (em /partidos/, sem extensão). */
   simbolos: Record<string, string>;
+  /** O nome escrito de uma coluna ou linha, quando não é a sigla (ex.: Governo). */
+  nomes?: Record<string, string>;
   /** Notas do rodapé (o que quer dizer «–», como se fez a conta). */
   notas: string[];
 }
@@ -100,7 +103,7 @@ export async function desenharMatriz(m: Moldura, d: DadosMatriz): Promise<Blob> 
       letra(ctx, 800, 17);
       ctx.fillStyle = c("--tinta");
       ctx.textAlign = "center";
-      ctx.fillText(s, cx, y + 70, celW);
+      ctx.fillText(d.nomes?.[s] ?? s, cx, y + 70, celW);
     });
     y += CABECA;
 

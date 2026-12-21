@@ -1,3 +1,4 @@
+import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
@@ -227,6 +228,13 @@ export default function Parlamento() {
   const cartao = cartaoParlamento();
   const apoios = apoio(d, siglasMz, autoresMz);
   const MIN_VOTACOES = 10;
+  const temPoucasMz = siglasMz.some((a, ia) => autoresMz.some((b, ib) => a !== b && apoios.n[ia][ib] < MIN_VOTACOES));
+  const ultimaVotacaoMz = d.iniciativas.flatMap((i) => (i.votos ?? []).map((v) => v.data ?? "")).reduce((a, b) => (b > a ? b : a), "");
+  // Como se lê, com um exemplo dos próprios dados (a primeira linha com valor na segunda coluna)
+  const exemploMz = (() => {
+    const v = siglasMz.length > 1 && apoios.n[0][1] >= MIN_VOTACOES ? apoios.pct[0][1] : null;
+    return v === null ? null : `Como ler: na linha do ${siglasMz[0]}, a coluna do ${siglasMz[1]} diz que o ${siglasMz[0]} votou a favor de ${Math.round(v)} % das propostas do ${siglasMz[1]}.`;
+  })();
   const doTipo = (t: string) => resumo.porTipo.find(([x]) => x === t)?.[1] ?? 0;
 
   const circulos = Object.entries(
@@ -250,6 +258,7 @@ export default function Parlamento() {
           </p>
           <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(d.atualizado)}.</p>
         </header>
+        <AvisoParagem />
 
         <section className="parlamento-seccao parlamento-primeira" aria-label="Composição">
           <Hemiciclo grupos={grupos} deputados={deputados} />
@@ -400,7 +409,21 @@ export default function Parlamento() {
         )}
 
         <section className="parlamento-seccao" aria-labelledby="p-quem">
-          <TituloSeccao id="p-quem">
+          <TituloSeccao
+            id="p-quem"
+            matriz={{
+              nota: exemploMz ?? "Cada linha é o partido que vota; cada coluna, o autor das propostas.",
+              colunas: autoresMz,
+              linhas: siglasMz,
+              valores: siglasMz.map((a, ia) => autoresMz.map((b, ib) => (a !== b && apoios.n[ia][ib] >= MIN_VOTACOES ? apoios.pct[ia][ib] : null))),
+              simbolos: Object.fromEntries(siglasMz.filter((s) => SIMBOLO_GP[s]).map((s) => [s, SIMBOLO_GP[s]])),
+              nomes: { Governo: "Governo" },
+              notas: [
+                `Votações em plenário da ${d.legislatura.sigla} Legislatura, até ${dataExtensa(ultimaVotacaoMz)}.${temPoucasMz ? ` «–»: menos de ${MIN_VOTACOES} votações.` : ""}`,
+                "Percentagens calculadas pelo Lusómetro a partir das votações publicadas pela Assembleia da República.",
+              ],
+            }}
+          >
             Quem vota a favor de quem
             <Info sobre="esta conta">
               Para cada grupo (nas linhas) e cada autor de propostas (nas colunas), contam-se as votações em plenário das iniciativas
@@ -409,7 +432,9 @@ export default function Parlamento() {
               não se mostra a percentagem.
             </Info>
           </TituloSeccao>
-          <p className="parlamento-nota mz-nota">Em cada linha, a percentagem de vezes que esse grupo votou a favor das propostas do grupo de cada coluna.</p>
+          <p className="parlamento-nota mz-nota">
+            Cada linha é o grupo que vota; cada coluna, o autor das propostas. {exemploMz}
+          </p>
           <div className="mz-caixa" tabIndex={0} role="region" aria-label="Matriz (desliza na horizontal)">
             <div className="mz" style={{ "--k": autoresMz.length } as React.CSSProperties} role="table" aria-label="Percentagem de votos a favor de cada grupo nas propostas de cada autor">
               <div className="mz-linha" role="row">
@@ -445,6 +470,10 @@ export default function Parlamento() {
               ))}
             </div>
           </div>
+          <p className="parlamento-nota mz-pe">
+            Votações em plenário da {d.legislatura.sigla} Legislatura, até {dataExtensa(ultimaVotacaoMz)}. Percentagens calculadas pelo Lusómetro a partir
+            das votações publicadas pela Assembleia da República.{temPoucasMz ? ` «–»: menos de ${MIN_VOTACOES} votações.` : ""}
+          </p>
         </section>
 
         {gov && (

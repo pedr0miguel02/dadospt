@@ -2,6 +2,7 @@
  * Um Orçamento do Estado na Assembleia: a votação da proposta de lei, as propostas de alteração de
  * cada partido, como cada partido votou, quem aprova as propostas de quem e o que foi aprovado.
  */
+import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
@@ -68,6 +69,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
         )}
         <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(dados.atualizado)}.</p>
       </header>
+      <AvisoParagem />
 
       {votos.length > 0 && (
         <section className="oe-votacoes" aria-label="Votação da proposta de lei">

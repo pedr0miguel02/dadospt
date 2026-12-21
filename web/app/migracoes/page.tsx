@@ -178,14 +178,17 @@ export default function Migracoes() {
             Porque estão cá
             <Info sobre="as autorizações de residência">
               Autorizações de residência válidas a 31 de dezembro, para cidadãos de fora da União Europeia, pelo motivo com que foram
-              dadas. «Outros motivos» junta, entre outros, as autorizações de longa duração e as de quem já vive cá há muitos anos. Os
-              cidadãos da UE não precisam de autorização de residência.
+              dadas (as primeiras, as renovadas e as que mudaram de motivo). «Outros motivos» são as que não cabem nos anteriores: por
+              exemplo, só residência (como a de um reformado), razões humanitárias, vítimas de tráfico de pessoas ou menores não
+              acompanhados; o Eurostat não publica quantas são de cada tipo. São registos administrativos da AIMA, contados um a um, e
+              não uma estimativa. Os cidadãos da UE não precisam de autorização de residência.
             </Info>
           </TituloSeccao>
           <p className="mg-intro">{n0(d.autorizacoes.total)} autorizações de residência válidas no fim de {d.autorizacoes.ano}, pelo motivo.</p>
           <Motivos a={d.autorizacoes} />
           <h3 className="mg-subtitulo">Cada nacionalidade, os seus motivos</h3>
           <MotivosPorPais a={d.autorizacoes} />
+          <p className="mg-nota">Fonte: Eurostat, com os registos de autorizações de residência da AIMA.</p>
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-chegaram">
@@ -207,6 +210,7 @@ export default function Migracoes() {
               <Linhas series={[{ valores: d.primeiras.serie, classe: "mg-s-primeiras", nome: "Primeiras autorizações de residência" }]} altura={280} rotulos />
             </div>
           </div>
+          <p className="mg-nota">Fonte: Eurostat, com os registos de autorizações de residência da AIMA.</p>
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-portugueses">

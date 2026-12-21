@@ -6,15 +6,19 @@
 # - se já houver, junta um comentário com a lista atual (também avisa);
 # - se já não houver falhas, fecha a issue.
 #
-# Corre às segundas de manhã e quando se pedir à mão. Só lê data/estado.json; não muda o código
-# nem os dados.
+# Além das séries, vê as outras recolhas (Parlamento, contratos, meteorologia, transportes…), que quando falham só
+# deixam um aviso nos registos: se a última leitura com sucesso for mais antiga do que o prazo de cada uma, entram na
+# mesma issue. (Em dez. 2026 a Assembleia passou a recusar os pedidos e só se deu por isso quatro dias depois.)
+#
+# Corre todos os dias de manhã: abre ou fecha a issue em qualquer dia, mas só junta comentários às segundas. Só lê
+# os dados; não muda o código nem os dados.
 
 name: Resumo das falhas
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 7 * * 1"
+    - cron: "37 7 * * *"
 
 permissions:
   contents: read
@@ -28,7 +32,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          sparse-checkout: data/estado.json
+          sparse-checkout: |
+            data/estado.json
+            data/autarquias
+            data/contratos
+            data/imi
+            data/meteorologia
+            data/paises
+            data/parlamento
+            data/transportes
           sparse-checkout-cone-mode: false
 
       - name: Listar as falhas
@@ -48,14 +60,45 @@ jobs:
                   continue
               tipo = "série principal" if s.get("slug") else "secundária"
               linhas.append(f"| `{s['id']}` | {s['nome']} | {tipo} | {s['fonte']} | {inicio:%Y-%m-%d} | {(s.get('mensagem_estado') or '').replace('|', '/')[:160]} |")
+          # As outras recolhas: ficheiro, campo com a data da última leitura e quantos dias pode ter
+          RECOLHAS = [
+              ("parlamento/legislatura.json", "ultima_verificacao", 3, "Parlamento (dados abertos da Assembleia)"),
+              ("parlamento/diario-republica.json", "atualizado", 7, "Diário da República"),
+              ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
+              ("imi/taxas.json", "ultima_verificacao", 4, "Taxas de IMI (Portal das Finanças)"),
+              ("meteorologia/meteorologia.json", "atualizado", 2, "Meteorologia (IPMA)"),
+              ("meteorologia/qualidade-ar.json", "lido", 3, "Qualidade do ar"),
+              ("meteorologia/albufeiras.json", "lido", 7, "Albufeiras"),
+              ("autarquias/combustiveis.json", "atualizado", 3, "Preços dos combustíveis (DGEG)"),
+              ("autarquias/saude-hospitais.json", "atualizado", 7, "Hospitais do SNS"),
+              ("autarquias/alojamento-local.json", "lido", 7, "Alojamento local"),
+              ("autarquias/desemprego-registado.json", "verificado", 7, "Desemprego registado (IEFP)"),
+              ("paises/migracoes.json", "verificado", 7, "Migrações (Eurostat)"),
+              ("paises/numeros.json", "verificado", 14, "Países da UE"),
+              ("transportes/carris-metropolitana.json", "verificado", 7, "Transportes: Carris Metropolitana"),
+              ("transportes/metro-lisboa.json", "verificado", 7, "Transportes: Metro de Lisboa"),
+          ]
+          paradas = []
+          for ficheiro, campo, dias, nome in RECOLHAS:
+              try:
+                  lido = json.load(open(f"data/{ficheiro}", encoding="utf-8")).get(campo) or ""
+                  quando = datetime.fromisoformat(lido.replace("Z", "+00:00"))
+                  quando = quando if quando.tzinfo else quando.replace(tzinfo=timezone.utc)
+              except (OSError, ValueError) as e:
+                  paradas.append(f"| {nome} | `{ficheiro}` | sem data ({type(e).__name__}) | {dias} dias |")
+                  continue
+              if agora - quando > timedelta(days=dias):
+                  paradas.append(f"| {nome} | `{ficheiro}` | {quando:%Y-%m-%d} | {dias} dias |")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"total={len(linhas)}\n")
+              f.write(f"total={len(linhas) + len(paradas)}\n")
           corpo = (
               f"Séries que falham há 3 dias ou mais ({agora:%Y-%m-%d}): **{len(linhas)}**.\n\n"
               "As páginas continuam a mostrar o último valor bom destas séries. As séries principais "
               "também deixam a recolha de hora a hora \"falhada\".\n\n"
               "| Série | Nome | Tipo | Fonte | Falha desde | Mensagem |\n|---|---|---|---|---|---|\n"
-              + "\n".join(linhas) + "\n"
+              + "\n".join(linhas) + "\n\n"
+              + f"Outras recolhas paradas: **{len(paradas)}**.\n\n"
+              + "| Recolha | Ficheiro | Última leitura | Prazo |\n|---|---|---|---|\n" + "\n".join(paradas) + "\n"
           )
           open("resumo.md", "w", encoding="utf-8").write(corpo)
           FIM
@@ -72,11 +115,11 @@ jobs:
           if [ "$TOTAL" != "0" ]; then
             if [ -z "$numero" ]; then
               gh issue create --title "$TITULO" --body-file resumo.md
-            else
+            elif [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
               gh issue comment "$numero" --body-file resumo.md
             fi
           elif [ -n "$numero" ]; then
-            gh issue close "$numero" --comment "Já não há séries a falhar há 3 dias ou mais."
+            gh issue close "$numero" --comment "Já não há séries nem recolhas paradas."
           else
             echo "Sem falhas a assinalar."
           fi

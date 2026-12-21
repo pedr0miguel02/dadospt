@@ -1,3 +1,4 @@
+import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -48,6 +49,7 @@ export default function AgendaParlamento() {
           </p>
           {a && <p className="parlamento-nota">Agenda publicada pela Assembleia da República, verificada a {dataHora(a.atualizado)}.</p>}
         </header>
+        <AvisoParagem />
 
         {a && (
           <section className="parlamento-seccao" aria-labelledby="ag-agenda">

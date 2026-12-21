@@ -17,6 +17,22 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Parlamento parado desde 17 dez., migrações e matriz de votos (21 dez.)
+
+- Desde 17 dez. às 17h55 as páginas de dados abertos em www.parlamento.pt respondem 403 aos pedidos automáticos (no
+  GitHub e aqui); não se contorna a recusa (nada de fingir um navegador). As páginas com esses dados (Parlamento,
+  agenda, Presidente, Orçamento) mostram um aviso com a data da última leitura (`AvisoParagem`, só com três dias ou mais
+  de paragem). O endereço direto dos ficheiros (app.parlamento.pt, que responde) passa a ficar guardado em
+  `legislatura.json` (`enderecos`) e serve quando a página que os lista não responder; ainda não há nenhum guardado,
+  porque só se passou a guardar agora. O Governo (portugal.gov.pt) deixa de depender da Assembleia.
+- O «Resumo das falhas» passa a correr todos os dias e a ver também as outras recolhas (15 ficheiros, cada um com o seu
+  prazo): quando falhavam só deixavam um aviso nos registos.
+- Migrações: a nota de «Outros motivos» dizia que incluía as autorizações de longa duração, o que nem o Eurostat nem a
+  AIMA dizem; passa a ter a definição do Eurostat (guia técnico RESPER). As secções das autorizações de residência
+  dizem a fonte: Eurostat, com os registos da AIMA.
+- «Quem vota a favor de quem»: imagem de partilha desenhada de raiz (a da matriz do Orçamento, `lib/imagemMatriz.ts`),
+  com exemplo de leitura, a data da última votação e a nota da conta.
+
 ## Recolha das 19h17 de 21 dez. (falhou a gravação)
 
 - O passo «gravar» parou em `estado.json: ficheiro demasiado grande`: com as séries novas, o ficheiro passou os 5 MB
