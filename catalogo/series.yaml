@@ -4002,6 +4002,7 @@ series:
   - id: pt.habitacao.transacoes
     slug: transacoes
     nome: Casas vendidas
+    rotulo: Todos os compradores
     pergunta: Quantas casas se vendem?
     explicacao: >-
       Total de alojamentos familiares, novos e usados, transacionados em cada trimestre, segundo
@@ -4025,9 +4026,16 @@ series:
       adaptador: ine
       entidade: INE
       citacao: "Instituto Nacional de Estatística, IP - Portugal, Transações de alojamentos familiares, Estatísticas de preços da habitação (indicador 0012785)"
-      parametros: {varcd: "0012785", dimensoes: {Dim2: PT, Dim3: H1, Dim4: T, Dim5: T}}
-      seletor: {geocod: PT}
+      parametros: {varcd: "0012785", dimensoes: {Dim2: PT, Dim3: H1, Dim4: "T,1,2,3", Dim5: T}}
+      seletor: {geocod: PT, dim_4: T}
       url_publica: https://www.ine.pt/xurl/indx/0012785/PT
+    variantes:
+      dimensao: dim_4
+      titulo: Domicílio fiscal do comprador
+      parte_do_total: true
+      nome: "Casas vendidas a compradores com domicílio fiscal: {rotulo}"
+      valores: {"1": "Em Portugal", "2": "Noutro país da União Europeia", "3": "Fora da União Europeia"}
+      sufixos: {"1": portugal, "2": ue, "3": fora-ue}
     mapa:
       varcd: "0014363"
       nivel: concelho

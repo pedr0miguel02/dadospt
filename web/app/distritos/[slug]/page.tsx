@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!d) return {};
   const regiao = d.codigo > "18";
   return {
-    title: `${d.nome} em números`,
+    // «Distrito de Lisboa», para não ter o mesmo título que o concelho com o mesmo nome
+    title: `${regiao ? d.nome : `Distrito de ${d.nome}`} em números`,
     description: `Indicadores oficiais do INE para ${regiao ? "a" : "o distrito de"} ${d.nome}, comparados com os outros distritos e com o país, e os seus concelhos.`,
     alternates: { canonical: `/distritos/${slug}` },
   };

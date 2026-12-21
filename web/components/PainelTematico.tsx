@@ -51,6 +51,13 @@ function Regioes({ r }: { r: RegioesPainel }) {
   );
 }
 
+/** «Fontes: Banco de Portugal, Eurostat e INE.» (por ordem alfabética, sem repetir): a nota que vai também para as imagens de partilha. */
+function textoFontes(lista: string[]): string {
+  const f = [...new Set(lista.flatMap((x) => x.split(/\s*\/\s*/)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt"));
+  if (f.length === 1) return `Fonte: ${f[0]}.`;
+  return `Fontes: ${f.slice(0, -1).join(", ")} e ${f[f.length - 1]}.`;
+}
+
 export function PainelTematico({ id }: { id: string }) {
   const p = PAINEIS.find((x) => x.id === id)!;
   const tema = TEMAS.find((t) => t.id === p.tema);
@@ -104,6 +111,7 @@ export function PainelTematico({ id }: { id: string }) {
                 </li>
               ))}
             </ol>
+            <p className="pn-fontes">{textoFontes([...s.cartoes.map((c) => c.fonte), ...(s.regioes ? ["Banco de Portugal"] : [])])}</p>
             {s.ligacoes.length > 0 && (
               <ul className="pn-ligacoes">
                 {s.ligacoes.map((l) => <li key={l.href}><Link href={l.href}>{l.nome}</Link></li>)}

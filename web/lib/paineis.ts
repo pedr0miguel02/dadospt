@@ -120,6 +120,8 @@ const HABITACAO: ConfigSeccao[] = [
     texto: "Quantas casas se vendem, a que preço e quanto os bancos as avaliam.",
     fontes: [
       { pagina: "transacoes" },
+      { pagina: "transacoes", linha: /transacoes\.ue$/, nome: "Casas vendidas a compradores de outros países da UE" },
+      { pagina: "transacoes", linha: /transacoes\.fora-ue$/, nome: "Casas vendidas a compradores de fora da UE" },
       { pagina: "preco-das-casas" },
       { pagina: "preco-por-metro-quadrado" },
       { pagina: "avaliacao-bancaria" },

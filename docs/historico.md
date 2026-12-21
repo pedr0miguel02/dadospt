@@ -24,6 +24,12 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - Títulos das páginas, RSS e incorporações: «em Portugal» deixa de ir atrás de nomes que já dizem de onde são os
   valores ou que não são de Portugal (Euribor, €STR, taxa do BCE, câmbio do euro, «Competitividade de Portugal…»);
   nas comparações «na Zona Euro», o título diz que o valor é o de Portugal (`nomeEmPortugal` em `lib/texto.ts`).
+- Casas vendidas por domicílio fiscal do comprador (INE 0012785, Dim4: 1 Portugal, 2 outro país da UE, 3 fora da
+  UE): variantes da página `transacoes` (parte do total; a linha base chama-se «Todos os compradores») e dois cartões
+  no mercado da habitação. Os compradores estrangeiros não se somam (seria um cálculo do site): ficam as duas partes.
+- Cada secção dos painéis tem a nota «Fontes: …» (as entidades dos cartões, por ordem alfabética), que vai também
+  para as imagens de partilha. Os painéis entram na lista «Explorar o Lusómetro» da página inicial.
+- Títulos dos distritos: «Distrito de Lisboa em números», para não repetir o título do concelho com o mesmo nome.
 
 ## Mercado da habitação (/habitacao) e mais séries do Banco de Portugal (21 dez.)
 
