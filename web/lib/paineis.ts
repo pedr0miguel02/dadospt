@@ -68,6 +68,7 @@ const HABITACAO: ConfigSeccao[] = [
     ],
     ligacoes: [
       { href: "/glossario#credito-vencido", nome: "O que é o crédito vencido (glossário)" },
+      { href: "/glossario#credito-malparado", nome: "Empréstimos não produtivos (NPL): a diferença para o crédito vencido (glossário)" },
     ],
   },
   {
