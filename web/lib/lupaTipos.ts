@@ -1,0 +1,79 @@
+/** Os tipos de «Contratos à lupa» (data/contratos/lupa*.json, pipeline/contratos_lupa.py), sem ficheiros: servem no navegador. */
+export type Par = [number, number];
+export interface Quem { nif: string | null; nome: string }
+export type Tipo = "bens" | "obras";
+export interface AnoLupa {
+  ano: number;
+  n: number;
+  /** a: ajuste direto, c: consulta prévia, p: concursos, q: acordos-quadro, o: outros → [contratos, valor]. */
+  grupos: Record<string, Par>;
+  limites: Record<Tipo, number[]>;
+  /** Os ajustes diretos celebrados desde 1 de outubro de 2026, com os limites novos. */
+  limites_nova?: Record<Tipo, number[]>;
+  razoes: Record<string, Par>;
+  /** Concursos com 1, 2, … 9 e 10 ou mais concorrentes. */
+  concorrentes: number[];
+  concursos: number;
+  dias: number[];
+  atrasos: number[];
+  atraso_mediano: number | null;
+  cpv: Record<string, Par>;
+  fecho: { igual: number; menos: number; mais: number; fora: number; contratado: number; efetivo: number };
+  fluxos: (Quem & { valor: number; empresas: (Quem & { valor: number })[]; outras: number })[];
+}
+export interface ParLupa { entidade: Quem; empresa: Quem; n: number; valor: number; de: string; ate: string; ids: string[] }
+export interface Repetido { entidade: Quem; empresa: Quem; dia: string; valor: number; acumulado: number; limite: number; consulta: boolean; id: string; objeto: string }
+export interface Seguido { entidade: Quem; empresa: Quem; valor: number; limite: number; contratos: [string, number, string, string][] }
+export interface Acima { entidade: Quem; empresa: Quem | null; contratado: number; efetivo: number; dia: string; id: string; objeto: string; causa: string; obra: boolean }
+export interface Lupa {
+  fonte: string; url: string; atualizado: string; publicados_ate: string | null;
+  anos: AnoLupa[];
+  janela: {
+    ano: number; de: string; pares: ParLupa[];
+    repetidos: { n: number; de: number; valor: number; entidades: (Quem & { n: number; de: number })[]; lista: Repetido[] };
+    seguidos: { n: number; lista: Seguido[] };
+    acima: Acima[];
+    so_um: (Quem & { um: number; concursos: number })[];
+  };
+}
+/** Uma entidade nos últimos três anos (as chaves são curtas para o ficheiro ser leve; ver o pipeline). */
+export interface FichaEntidade {
+  n: string; t: Par; g: Record<string, Par>; c: Par; l: Par; r: number; s: number; d: number | null; f: Par; v: number;
+  a: [number, number, number, number, number][]; e: [string, string | null, number, number][];
+}
+export interface FichaEmpresa { n: string; t: Par; g: Record<string, Par>; q: number; a: [number, number, number][]; e: [string, string | null, number, number][] }
+
+export const urlBase = (id: string) => `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`;
+
+export const GRUPOS: { chave: string; nome: string; cor: number }[] = [
+  { chave: "a", nome: "Ajuste direto", cor: 3 },
+  { chave: "c", nome: "Consulta prévia", cor: 5 },
+  { chave: "p", nome: "Concurso", cor: 2 },
+  { chave: "q", nome: "Acordo-quadro", cor: 4 },
+  { chave: "o", nome: "Outros", cor: 0 },
+];
+export const RAZOES: Record<string, { nome: string; texto: string; cor: number }> = {
+  valor: { nome: "Valor baixo", texto: "o preço fica abaixo do limite da lei (artigos 19.º, 20.º e 21.º do CCP)", cor: 1 },
+  urgencia: { nome: "Urgência imperiosa", texto: "acontecimentos que não se podiam prever (artigo 24.º, n.º 1, alínea c)", cor: 3 },
+  exclusivo: { nome: "Só um o pode fazer", texto: "obra de arte ou espetáculo, razões técnicas ou direitos exclusivos (artigo 24.º, n.º 1, alínea e)", cor: 2 },
+  continuidade: { nome: "Casos previstos na lei", texto: "repetição ou continuidade com o mesmo fornecedor e outros casos próprios das obras, dos bens e dos serviços (artigos 25.º a 27.º)", cor: 4 },
+  deserto: { nome: "Concurso sem propostas", texto: "houve um concurso e ninguém concorreu, ou todas as propostas foram excluídas (artigo 24.º, n.º 1, alíneas a e b)", cor: 5 },
+  outros: { nome: "Outras razões", texto: "outros artigos e regimes especiais", cor: 6 },
+  sem: { nome: "Sem indicação", texto: "a entidade não registou o artigo", cor: 0 },
+};
+/** As divisões do vocabulário comum da contratação pública (CPV), com nomes curtos. */
+export const DIVISOES: Record<string, string> = {
+  "03": "Produtos agrícolas e da pesca", "09": "Combustíveis e eletricidade", "14": "Minerais e metais", "15": "Alimentos e bebidas", "16": "Máquinas agrícolas",
+  "18": "Vestuário e calçado", "19": "Têxteis, couro e plástico", "22": "Livros e impressos", "24": "Produtos químicos", "30": "Computadores e escritório",
+  "31": "Material elétrico", "32": "Telecomunicações e som", "33": "Medicamentos e material médico", "34": "Veículos e transporte", "35": "Segurança, bombeiros e defesa",
+  "37": "Desporto, música e jogos", "38": "Laboratório e precisão", "39": "Mobiliário e limpeza", "41": "Água", "42": "Máquinas industriais", "43": "Máquinas de construção",
+  "44": "Materiais de construção", "45": "Obras", "48": "Programas informáticos", "50": "Reparação e manutenção", "51": "Instalação de equipamento", "55": "Refeições e alojamento",
+  "60": "Transporte de pessoas e carga", "63": "Viagens e apoio ao transporte", "64": "Correio e comunicações", "65": "Água, luz e gás", "66": "Bancos e seguros",
+  "70": "Imobiliário", "71": "Arquitetura e engenharia", "72": "Serviços informáticos", "73": "Investigação", "75": "Administração e defesa", "76": "Petróleo e gás",
+  "77": "Jardins e florestas", "79": "Consultoria, segurança e outros serviços", "80": "Ensino e formação", "85": "Saúde e apoio social", "90": "Lixo, esgotos e limpeza",
+  "92": "Cultura, lazer e desporto", "98": "Outros serviços",
+};
+
+/** Em quantas partes se dividem as fichas, para o navegador só pedir a que precisa. */
+export const FATIAS = { e: 20, m: 40 } as const;
+export const fatiaDe = (chave: string, n: number) => { let h = 0; for (const c of chave) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % n; };

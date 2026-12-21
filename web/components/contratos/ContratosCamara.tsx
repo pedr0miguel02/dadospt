@@ -10,7 +10,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 const eur = (v: number) => (v >= 999_950 ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}\u00a0M€` : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, "\u202f")}\u00a0mil\u00a0€`);
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 
-export function ContratosCamara({ concelho }: { concelho: { nome: string; distrito: string } }) {
+export function ContratosCamara({ concelho, ficha }: { concelho: { nome: string; distrito: string }; ficha: string | null }) {
   const anos = contratosDoConcelho(concelho);
   if (anos.length < 2) return null;
     const ultimo = anos[anos.length - 1];
@@ -36,6 +36,7 @@ export function ContratosCamara({ concelho }: { concelho: { nome: string; distri
         rotulo="Contratos públicos da câmara em cada ano, com o ajuste direto"
         altura={150}
       />
+      {ficha && <p className="ele-mais" data-sem-imagem=""><Link href={`/contratos/lupa?nif=${ficha}`}>Ver esta câmara à lupa: ajustes diretos, limites, concorrentes e as empresas que mais receberam</Link></p>}
       <p className="ranking-nota">
         Fonte: IMPIC, Portal BASE (dados.gov.pt). Valores sem IVA, como a câmara os registou; ficam de fora as empresas municipais e as
         freguesias. Todos os concelhos nos <Link href="/contratos">contratos públicos</Link>.

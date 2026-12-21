@@ -155,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "contratos":
         from .contratos import recolher as recolher_contratos
         recolher_contratos(forcar=args.forcar)
+        from .contratos_lupa import recolher as recolher_lupa
+        recolher_lupa(forcar=args.forcar)
         return 0
 
     if args.comando == "fundos":

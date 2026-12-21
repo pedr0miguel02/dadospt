@@ -7,6 +7,11 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { TabelaMunicipios, type LinhaMunicipio } from "@/components/contratos/TabelaMunicipios";
+import { EvolucaoGrupos } from "@/components/contratos/EvolucaoGrupos";
+import { QuemPagaAQuem } from "@/components/contratos/lupa/QuemPagaAQuem";
+import { ArvoreAnos } from "@/components/graficos/ArvoreAnos";
+import { dadosLupa } from "@/lib/lupa";
+import { DIVISOES } from "@/lib/lupaTipos";
 import { MESES } from "@/lib/calendario";
 import { encontrarConcelho, grupoDoProcedimento, GRUPOS_PROCEDIMENTO, urlContrato, type AnoContratos, type DadosContratos } from "@/lib/contratos";
 import { dataHora } from "@/lib/periodos";
@@ -15,6 +20,10 @@ import type { Concelho } from "@/lib/territorio";
 import { cartaoContratos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
+/** A cor de cada divisão, por família: obras, saúde, informática, serviços, energia e ambiente, o resto. */
+const FAMILIAS: [number, string][] = [[3, "44 45 43 51 71 70 50"], [2, "33 85 38"], [4, "30 48 72 32 64 31"], [1, "79 75 66 80 73 92 98 35"], [5, "09 65 90 41 76 77 14 24"], [6, "34 60 63 15 55 03 16 18 19 22 37 39 42"]];
+const DIVISOES_COR = Object.entries(DIVISOES).map(([chave, nome]) => ({ chave, nome, cor: FAMILIAS.find(([, c]) => c.includes(chave))?.[0] ?? 0 }));
+
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
 const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
@@ -29,36 +38,6 @@ const dataCurta = (iso: string) => {
   return `${d} ${MESES[m - 1].slice(0, 3)}. ${a}`;
 };
 
-/** Barras por ano: o total e, por dentro, a parte em ajuste direto. */
-function Evolucao({ anos, campo, rotulo, atual }: { anos: AnoContratos[]; campo: "valor" | "n"; rotulo: string; atual: number }) {
-  const W = 560, H = 190, ESQ = 4, BASE = H - 22;
-  const max = Math.max(...anos.map((a) => a[campo]), 1);
-  const passo = (W - ESQ) / anos.length;
-  const larg = Math.max(6, passo - 6);
-  const parte = (a: AnoContratos) => (campo === "valor" ? a.ajuste_valor : a.ajuste_n);
-  const fmt = (a: AnoContratos) => (campo === "valor" ? eurosCurto(a.valor) : n(a.n));
-  return (
-    <figure className="ct-evolucao">
-      <figcaption>{rotulo}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${rotulo}, por ano: ${anos.map((a) => `${a.ano}: ${fmt(a)}`).join("; ")}`}>
-        {anos.map((a, i) => {
-          const x = ESQ + i * passo + (passo - larg) / 2;
-          const h = (a[campo] / max) * (BASE - 16);
-          const hp = (parte(a) / max) * (BASE - 16);
-          return (
-            <g key={a.ano} data-atual={a.ano === atual ? "" : undefined}>
-              <title>{`${a.ano}: ${fmt(a)}, dos quais ${pctTxt(parte(a), a[campo])} em ajuste direto`}</title>
-              <rect x={x} y={BASE - h} width={larg} height={h} rx={2} className="ct-barra-total" />
-              <rect x={x} y={BASE - hp} width={larg} height={hp} rx={2} className="ct-barra-ajuste" />
-              {(i % 2 === anos.length % 2 || a.ano === atual) && <text x={x + larg / 2} y={H - 6} textAnchor="middle" className="ct-ano">{String(a.ano).slice(2) === String(atual).slice(2) ? a.ano : `’${String(a.ano).slice(2)}`}</text>}
-            </g>
-          );
-        })}
-      </svg>
-    </figure>
-  );
-}
-
 export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos; a: AnoContratos; concelhos: Concelho[] }) {
   const ultimo = dados.anos[dados.anos.length - 1].ano;
   const cartao = cartaoContratos(a.ano === ultimo ? undefined : a.ano);
@@ -68,7 +47,8 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
     const ps = a.procedimentos.filter((p) => grupoDoProcedimento(p.nome) === g.chave);
     return { ...g, n: ps.reduce((s, p) => s + p.n, 0), valor: ps.reduce((s, p) => s + p.valor, 0) };
   });
-  const maxTipo = Math.max(...a.tipos.map((t) => t.valor), 1);
+  const lupa = dadosLupa();
+  const doAno = lupa?.anos.find((x) => x.ano === a.ano);
   const maxEnt = Math.max(...a.entidades.map((e) => e.valor), 1);
   const maxEmp = Math.max(...a.empresas.map((e) => e.valor), 1);
   // As câmaras municipais, ligadas à página de cada concelho
@@ -105,6 +85,11 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         </p>
       </header>
 
+      <Link href="/contratos/lupa" className="ct-lupa">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M30 30l12 12" /></svg>
+        <span><b>Contratos à lupa</b>Preços encostados ao limite da lei, as mesmas empresas nas mesmas entidades, concursos com um só concorrente. Procure uma câmara, um hospital ou uma empresa.</span>
+      </Link>
+
       <dl className="governo-numeros oe-numeros">
         <div><dt>Contratos</dt><dd>{n(a.n)}</dd><dd className="numero-nota">registados no Portal BASE</dd></div>
         <div><dt>Valor</dt><dd>{eurosCurto(a.valor)}</dd><dd className="numero-nota">{euros(a.valor)}, sem IVA</dd></div>
@@ -116,15 +101,11 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         <TituloSeccao id="ct-evolucao">
           Desde {dados.anos[0].ano}
           <Info sobre="a evolução">
-            Cada ano conta os contratos do ficheiro desse ano no dados.gov.pt. O último ano ainda está em curso. A parte mais escura de cada
-            barra é a dos contratos por ajuste direto.
+            Cada ano conta os contratos do ficheiro desse ano no dados.gov.pt. O último ano ainda está em curso.
           </Info>
         </TituloSeccao>
-        <div className="ct-evolucoes">
-          <Evolucao anos={dados.anos} campo="valor" rotulo="Valor dos contratos" atual={a.ano} />
-          <Evolucao anos={dados.anos} campo="n" rotulo="Número de contratos" atual={a.ano} />
-        </div>
-        <p className="parlamento-nota"><span className="ct-legenda ct-legenda-ajuste" aria-hidden="true" /> ajuste direto <span className="ct-legenda ct-legenda-total" aria-hidden="true" /> outros procedimentos</p>
+        {lupa && <EvolucaoGrupos anos={lupa.anos.map((x) => ({ ano: x.ano, grupos: x.grupos }))} atual={a.ano} />}
+        <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="ct-procedimentos">
@@ -156,17 +137,24 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="ct-tipos">
-        <TituloSeccao id="ct-tipos">O que se contrata</TituloSeccao>
-        <ul className="ct-barras">
-          {a.tipos.filter((t) => t.n >= 10).map((t) => (
-            <li key={t.nome}>
-              <span className="ct-barras-nome">{t.nome}</span>
-              <span className="ct-barras-barra" aria-hidden="true"><span style={{ width: `${(t.valor / maxTipo) * 100}%` }} /></span>
-              <span className="ct-barras-valor">{eurosCurto(t.valor)}<small>{n(t.n)} contratos</small></span>
-            </li>
-          ))}
-        </ul>
+        <TituloSeccao id="ct-tipos">
+          O que se contrata
+          <Info sobre="os tipos de compra">Cada contrato leva um código do vocabulário comum da contratação pública (CPV), igual em toda a União Europeia. Aqui juntam-se pelas 45 divisões, com nomes encurtados. Quando um contrato tem vários códigos, conta o primeiro.</Info>
+        </TituloSeccao>
+        {lupa && <ArvoreAnos partes={DIVISOES_COR} anos={lupa.anos.filter((x) => x.ano <= a.ano).map((x) => ({ ano: x.ano, valores: x.cpv }))} rotulo="Contratos pelo que se comprou" max={24} />}
+        <p className="parlamento-nota">{a.tipos.filter((t) => t.n >= 10).slice(0, 4).map((t, i) => <span key={t.nome}>{i > 0 ? "; " : "Pelo tipo de contrato, os maiores são: "}{t.nome.toLowerCase()}, {eurosCurto(t.valor)}</span>)}. Fonte: IMPIC, Portal BASE.</p>
       </section>
+
+      {doAno && doAno.fluxos.length > 2 && (
+        <section className="parlamento-seccao" aria-labelledby="ct-fluxos">
+          <TituloSeccao id="ct-fluxos">
+            Quem contrata quem
+            <Info sobre="as fitas">As oito entidades com mais valor contratado no ano e, em cada uma, as cinco empresas que mais receberam. A espessura da fita é o valor. Um contrato com vários adjudicatários divide-se em partes iguais.</Info>
+          </TituloSeccao>
+          <QuemPagaAQuem fluxos={doAno.fluxos} ano={a.ano} />
+          <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
+        </section>
+      )}
 
       <div className="ct-duas">
         <section className="parlamento-seccao" aria-labelledby="ct-entidades">
@@ -174,8 +162,8 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           <ol className="ct-ranking">
             {a.entidades.map((e) => (
               <li key={e.nif ?? e.nome}>
-                <span className="ct-ranking-nome">{e.nome}<small>{n(e.n)} contratos, {pctTxt(e.ajuste_valor ?? 0, e.valor)} do valor em ajuste direto</small></span>
-                <span className="ct-ranking-barra" aria-hidden="true"><span style={{ width: `${(e.valor / maxEnt) * 100}%` }} /></span>
+                <span className="ct-ranking-nome">{e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}, {pctTxt(e.ajuste_valor ?? 0, e.valor)} do valor em ajuste direto</small></span>
+                <span className="ct-bola" aria-hidden="true"><i style={{ width: `${Math.sqrt(e.valor / maxEnt) * 100}%` }} /></span>
                 <span className="ct-ranking-valor">{eurosCurto(e.valor)}</span>
               </li>
             ))}
@@ -192,8 +180,8 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           <ol className="ct-ranking">
             {a.empresas.map((e) => (
               <li key={e.nif ?? e.nome}>
-                <span className="ct-ranking-nome">{e.nome}<small>{n(e.n)} contratos</small></span>
-                <span className="ct-ranking-barra" aria-hidden="true"><span style={{ width: `${(e.valor / maxEmp) * 100}%` }} /></span>
+                <span className="ct-ranking-nome">{e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}</small></span>
+                <span className="ct-bola ct-bola-emp" aria-hidden="true"><i style={{ width: `${Math.sqrt(e.valor / maxEmp) * 100}%` }} /></span>
                 <span className="ct-ranking-valor">{eurosCurto(e.valor)}</span>
               </li>
             ))}

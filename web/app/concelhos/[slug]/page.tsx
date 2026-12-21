@@ -20,6 +20,7 @@ import { Info } from "@/components/Info";
 import { RosaPosicoes } from "@/components/territorio/RosaPosicoes";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { analiseTerritorio } from "@/lib/analiseTerritorio";
+import { fichaDoConcelho } from "@/lib/lupa";
 import { regiaoDoConcelho } from "@/lib/grupos";
 import { MEDIDAS, petalas } from "@/lib/perfis";
 import { brasao } from "@/lib/brasoes";
@@ -121,7 +122,7 @@ export default async function PaginaConcelho({ params }: Params) {
         <PerfilTerritorio valores={valores} nomeTerritorio={c.nome} />
         <HistoricoCamara codigo={c.codigo} nome={c.nome} />
         <FinancasCamara codigo={c.codigo} nome={c.nome} slug={c.slug} />
-        <ContratosCamara concelho={c} />
+        <ContratosCamara concelho={c} ficha={await fichaDoConcelho(c.codigo)} />
         <FundosConcelho codigo={c.codigo} />
         <MeteoConcelho codigo={c.codigo} distrito={c.distrito} nomeDistrito={distrito.nome} />
         <ServicosConcelho codigo={c.codigo} nome={c.nome} />

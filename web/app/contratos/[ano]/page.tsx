@@ -11,6 +11,8 @@ import "../../parlamento/parlamento.css";
 import "../../presidente/presidente.css";
 import "../../orcamento/orcamento.css";
 import "../contratos.css";
+import "../lupa/lupa.css";
+import "@/components/territorio/territorio.css";
 
 export const dynamicParams = false;
 

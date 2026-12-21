@@ -17,6 +17,22 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Contratos à lupa: os sinais nos contratos públicos (21 dez., noite)
+
+- Pedido do autor: aprofundar os contratos «como forma de vigilância». Página `/contratos/lupa` e `pipeline/contratos_lupa.py`
+  (corre a seguir a `contratos`, quando o IMPIC muda os ficheiros: lê os três últimos anos; os mais antigos, só uma vez).
+- O tom é neutro por decisão: «um sinal não é uma irregularidade», cada secção tem a regra escrita e cada caso a ligação ao BASE.
+  Pessoas singulares nunca pelo nome.
+- Sinais: preços dos ajustes diretos em degraus, com o limite da lei de cada época (75 000 € até 2017, 20 000 € de 2018 a
+  setembro de 2026, 75 000 € desde 1 de outubro de 2026, Decreto-Lei n.º 177/2026); pares entidade e empresa; contratos com o limite
+  de três anos já somado (artigo 113.º, n.º 2); compras seguidas em 30 dias com o mesmo CPV; concorrentes por concurso; razões
+  invocadas; preço efetivo ao lado do contratual (diferenças acima do triplo ficam de fora: erros de registo); dias até publicar;
+  calendário das assinaturas.
+- NIF inválidos (as empresas estrangeiras vêm com «-») identificam-se pelo nome; sem isso, juntavam-se empresas diferentes.
+- Procura de entidades e empresas com 15 ou mais contratos nos três últimos anos: fichas em `/dados/contratos/*.json`
+  (`?nif=` no endereço). As páginas dos concelhos ligam à ficha da sua câmara.
+- `/contratos`: camadas por procedimento, mapa de árvore das 45 divisões do CPV, fitas «quem contrata quem» e círculos em vez de barras.
+
 ## Território: páginas das regiões, distritos com o mesmo detalhe dos concelhos (21 dez., noite)
 
 - `/regioes/<slug>` (30: as nove NUTS II e as sub-regiões NUTS III que não coincidem com a sua NUTS II; Algarve, Grande Lisboa,

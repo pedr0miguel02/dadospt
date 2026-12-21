@@ -5,6 +5,8 @@
  */
 import "server-only";
 
+import { dadosLupa } from "../lupa";
+
 import SIMBOLOS from "../simbolosPartidos.json";
 import { dadosAgendaAR } from "../agendaAR";
 import { dadosAutarquias, anosDivida, financasDaCamara } from "../autarquias";
@@ -362,6 +364,32 @@ export function cartaoContratos(ano?: number): CartaoPartilha | null {
         { tipo: "barras", coluna: "As entidades com mais valor contratado", itens: top },
       ],
     },
+  };
+}
+
+/** Contratos à lupa: os números dos sinais. */
+export function cartaoLupa(): CartaoPartilha | null {
+  const d = dadosLupa();
+  if (!d) return null;
+  const u = d.anos[d.anos.length - 1];
+  const antes = d.anos[d.anos.length - 2] ?? u;
+  const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}`;
+  const soma = (v: number[]) => v.reduce((t, x) => t + x, 0);
+  const f = antes.fecho;
+  return {
+    titulo: "Contratos públicos à lupa",
+    subtitulo: "Os padrões que merecem uma segunda leitura nos contratos registados no Portal BASE. Um sinal não é uma irregularidade.",
+    fonte: `Fonte: ${d.fonte}`,
+    endereco: "lusometro.pt/contratos/lupa",
+    ficheiro: "contratos-a-lupa",
+    visual: { tipo: "numeros", colunas: 3, itens: [
+      { rotulo: "Encostados ao limite", valor: pc(antes.limites.bens[19], soma(antes.limites.bens)), sufixo: "%", detalhe: `Ajustes diretos de bens e serviços entre 19 e 20 mil euros, em ${antes.ano}` },
+      { rotulo: "Um só concorrente", valor: pc(u.concorrentes[0], soma(u.concorrentes)), sufixo: "%", detalhe: `Dos concursos públicos de ${u.ano}` },
+      { rotulo: "Limite já somado", valor: n0(d.janela.repetidos.n), detalhe: `Contratos de ${d.janela.ano} com empresas que já o tinham atingido` },
+      { rotulo: "Compras seguidas", valor: n0(d.janela.seguidos.n), detalhe: `Casos em 30 dias, desde ${d.janela.de}` },
+      { rotulo: "Por urgência", valor: n0(antes.razoes.urgencia?.[0] ?? 0), detalhe: `Ajustes diretos em ${antes.ano}` },
+      { rotulo: "Custaram mais", valor: pc(f.mais, f.igual + f.mais + f.menos), sufixo: "%", detalhe: `Dos contratos fechados de ${antes.ano}` },
+    ] },
   };
 }
 
