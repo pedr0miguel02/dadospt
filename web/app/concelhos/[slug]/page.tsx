@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import "@/components/eleicoes/eleicoes.css";
 import { HistoricoCamara } from "@/components/eleicoes/HistoricoCamara";
 import { ContratosCamara } from "@/components/contratos/ContratosCamara";
+import { RecentesConcelho } from "@/components/contratos/recentes/RecentesConcelho";
 import { FinancasCamara } from "@/components/autarquias/FinancasCamara";
 import { FundosConcelho } from "@/components/fundos/FundosConcelho";
 import { MeteoConcelho } from "@/components/meteorologia/MeteoConcelho";
@@ -123,6 +124,7 @@ export default async function PaginaConcelho({ params }: Params) {
         <HistoricoCamara codigo={c.codigo} nome={c.nome} />
         <FinancasCamara codigo={c.codigo} nome={c.nome} slug={c.slug} />
         <ContratosCamara concelho={c} ficha={await fichaDoConcelho(c.codigo)} />
+        <RecentesConcelho codigo={c.codigo} nome={c.nome} slug={c.slug} />
         <FundosConcelho codigo={c.codigo} />
         <MeteoConcelho codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} />
         <ServicosConcelho codigo={c.codigo} nome={c.nome} />

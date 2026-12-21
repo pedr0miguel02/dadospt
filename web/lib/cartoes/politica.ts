@@ -3,6 +3,8 @@
  * Orçamento do Estado, contratos públicos, finanças das câmaras e fundos europeus.
  * As cores e os símbolos dos partidos são os das páginas.
  */
+import { dataLonga } from "@/lib/periodos";
+import { dadosRecentes, dosUltimosDias } from "@/lib/recentes";
 import "server-only";
 
 import { dadosLupa } from "../lupa";
@@ -389,6 +391,30 @@ export function cartaoLupa(): CartaoPartilha | null {
       { rotulo: "Compras seguidas", valor: n0(d.janela.seguidos.n), detalhe: `Casos em 30 dias, desde ${d.janela.de}` },
       { rotulo: "Por urgência", valor: n0(antes.razoes.urgencia?.[0] ?? 0), detalhe: `Ajustes diretos em ${antes.ano}` },
       { rotulo: "Custaram mais", valor: pc(f.mais, f.igual + f.mais + f.menos), sufixo: "%", detalhe: `Dos contratos fechados de ${antes.ano}` },
+    ] },
+  };
+}
+
+/** Os contratos acabados de publicar: quantos, quanto e os maiores. */
+export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
+  const d = await dadosRecentes();
+  if (!d) return null;
+  const cs = dosUltimosDias(d);
+  const ad = cs.filter((c) => c[6] === "a");
+  const topo: ItemBarra[] = [...cs].sort((a, b) => b[5] - a[5]).slice(0, 7).map((c) => ({ nome: c[7].length > 52 ? `${c[7].slice(0, 50).trimEnd()}…` : c[7], valor: c[5], texto: euros(c[5]), detalhe: d.nomes[c[3]][1] }));
+  return {
+    titulo: "Contratos públicos acabados de publicar",
+    subtitulo: `Publicados no Portal BASE de ${dataLonga(d.dias[0][0]).replace(/ de \d{4}$/, "")} a ${dataLonga(d.ate)}.`,
+    fonte: "Fonte: IMPIC, Portal BASE",
+    endereco: "lusometro.pt/contratos/recentes",
+    ficheiro: `contratos-recentes-${d.ate}`,
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Contratos", valor: n0(cs.length), detalhe: `Em ${d.dias.length} dias` },
+        { rotulo: "Valor", ...partesEuros(cs.reduce((t, c) => t + c[5], 0)), detalhe: "Soma do preço contratual, sem IVA" },
+        { rotulo: "Ajustes diretos", valor: n0(ad.length), detalhe: `No valor de ${euros(ad.reduce((t, c) => t + c[5], 0))}` },
+      ] },
+      { tipo: "barras", coluna: "Os maiores contratos", itens: topo },
     ] },
   };
 }

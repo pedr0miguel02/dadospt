@@ -102,3 +102,30 @@ def test_rede():
     assert len(r["todos"]["e"]) == 1 and len(r["todos"]["m"]) == 1 and r["todos"]["l"] == [[0, 0, 2, 16000]]
     assert r["sem"]["l"] == [[0, 0, 1, 9000]] and r["todos"]["total"]["pares"] == 1
     assert "Maria" not in str(r)
+
+
+def test_recentes():
+    from pipeline.contratos_recentes import POR_LOCAL, Recentes
+
+    r = Recentes()
+    pessoa = [{"nifEntContrato": "211111110", "descEntContrato": "Maria Fictícia"}]
+    cpv = [{"cpvID": "79110000-8", "cpvdescricao": "Serviços jurídicos"}]
+    r.juntar(contrato(1, "2026-12-01", 5000, dataPublicacao="2026-12-10", localExecucao=["Portugal, Lisboa, Loures", "Portugal"]), "2026-12-20")
+    r.juntar(contrato(2, "2026-12-01", 700, dataPublicacao="2026-12-09", adjudicatarios=pessoa, objectoContrato="Avença com Maria Fictícia", CPV=cpv), "2026-12-20")
+    r.juntar(contrato(3, "2026-01-01", 900, dataPublicacao="2026-01-10"), "2026-12-20")  # antigo e sem concelho: não entra
+    r.juntar(contrato(4, "2026-01-01", 900, dataPublicacao="2027-01-10"), "2026-12-20")  # data no futuro: erro de registo
+    for i in range(10, 10 + POR_LOCAL + 3):
+        r.juntar(contrato(i, "2025-01-01", 900, dataPublicacao=f"2025-02-{i - 9:02d}", localExecucao=["Portugal, Beja, Barrancos"]), "2026-12-20")
+    x = r.resumo()
+    assert x["ate"] == "2026-12-10" and x["locais"] == ["Lisboa|Loures", "Beja|Barrancos"]
+    assert [c[0] for c in x["contratos"][:3]] == ["1", "2", str(9 + POR_LOCAL + 3)] and len(x["contratos"]) == 2 + POR_LOCAL
+    assert "Maria" not in str(x) and x["contratos"][1][4] == -1 and x["contratos"][1][7] == "Serviços jurídicos"
+
+
+def test_apelidos_que_parecem_empresas():
+    from pipeline.contratos import _coletiva
+
+    for nome in ("PEDRO FICTICIO CAMARA LOPES", "Ana Fictícia Câmara", "JOAO FICTICIO SA", "Rui Fictício Sá"):
+        assert not _coletiva("", nome)
+    for nome in ("Ficticia, SA", "Ficticia S.A.", "Câmara Municipal de Fictícia", "Ficticia Lda", "Universidad de Ficticia", "Ficticia GmbH"):
+        assert _coletiva("", nome)

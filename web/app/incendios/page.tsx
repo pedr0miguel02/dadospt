@@ -9,6 +9,7 @@ import { Analise } from "@/components/Analise";
 import { MapaFogo, type DistritoFogo } from "@/components/incendios/MapaFogo";
 import { analiseIncendios } from "@/lib/analiseDia";
 import { lerDistritos, lerSerie } from "@/lib/dados";
+import { centro } from "@/lib/desenho";
 import { FORMAS_DISTRITOS, VISTA_CONTINENTE } from "@/lib/mapaDistritos";
 import { numero } from "@/lib/formato";
 import { URL_SITE } from "@/lib/site";
@@ -33,22 +34,6 @@ const NORTE_SUL = ["Viana do Castelo", "Braga", "Vila Real", "Bragança", "Porto
 const ESCALOES = [100, 1000, 5000, 20000, 50000];
 const ROTULOS_ESCALOES = ["Menos de 100 ha", "100 a 1000 ha", "1000 a 5000 ha", "5000 a 20 000 ha", "20 000 a 50 000 ha", "50 000 ha ou mais"];
 const escalao = (ha: number) => ESCALOES.filter((e) => ha >= e).length;
-
-/** O centro de massa do maior contorno de um desenho (só com pontos absolutos M/L). */
-function centro(d: string): [number, number] {
-  let melhor: [number, number, number] = [0, 0, 0];
-  for (const parte of d.split("M").filter(Boolean)) {
-    const v = (parte.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
-    let a = 0, x = 0, y = 0;
-    for (let i = 0; i + 1 < v.length; i += 2) {
-      const [x1, y1, x2, y2] = [v[i], v[i + 1], v[(i + 2) % v.length], v[(i + 3) % v.length]];
-      const c = x1 * y2 - x2 * y1;
-      a += c; x += (x1 + x2) * c; y += (y1 + y2) * c;
-    }
-    if (Math.abs(a) > Math.abs(melhor[2])) melhor = [x / (3 * a), y / (3 * a), a];
-  }
-  return [melhor[0], melhor[1]];
-}
 
 const L = 1000;
 const A_AREA = 250;

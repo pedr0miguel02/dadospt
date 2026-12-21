@@ -82,3 +82,19 @@ export function marcasEixo(max: number): number[] {
   const passo = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5].map((m) => m * p).find((q) => max / q <= 4.6) ?? p * 2.5;
   return Array.from({ length: Math.ceil(max / passo - 1e-9) }, (_, i) => Math.round((i + 1) * passo * 1e6) / 1e6);
 }
+
+/** O centro de massa do maior contorno de um desenho (só com pontos absolutos M/L). */
+export function centro(d: string): [number, number] {
+  let melhor: [number, number, number] = [0, 0, 0];
+  for (const parte of d.split("M").filter(Boolean)) {
+    const v = (parte.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+    let a = 0, x = 0, y = 0;
+    for (let i = 0; i + 1 < v.length; i += 2) {
+      const [x1, y1, x2, y2] = [v[i], v[i + 1], v[(i + 2) % v.length], v[(i + 3) % v.length]];
+      const c = x1 * y2 - x2 * y1;
+      a += c; x += (x1 + x2) * c; y += (y1 + y2) * c;
+    }
+    if (Math.abs(a) > Math.abs(melhor[2])) melhor = [x / (3 * a), y / (3 * a), a];
+  }
+  return [melhor[0], melhor[1]];
+}

@@ -34,6 +34,16 @@ Contacto do projeto: lusometropt@outlook.pt (em
   círculos à mesma escala em todos os anos e um botão que os percorre (`MapaFogo.tsx`), em vez das barras do último ano.
   **Albufeiras**: cada bacia semana a semana. **Praias**: um ponto por praia em vez de barras.
 
+## Contratos recentes, no país e por concelho (21 de dezembro de 2026)
+
+- `pipeline/contratos_recentes.py` escreve `data/contratos/recentes.json` na mesma passagem pelos ZIP que faz «Contratos à lupa»:
+  todos os contratos publicados nos últimos dez dias do ficheiro e os últimos 25 com local de execução em cada concelho. O
+  ficheiro do IMPIC muda cerca de duas vezes por semana. Quando o contrato é com uma pessoa singular, sai a descrição do CPV em vez
+  do objeto, porque há entidades que lá escrevem o nome da pessoa.
+- `/contratos/recentes`: a fita dos dias, o mapa dos concelhos, a procura e os filtros. Os dados vêm de
+  `/dados/contratos/recentes.json` e de `/dados/contratos/concelho-CCCC.json`. O endereço guarda o concelho (`?concelho=braga`).
+- As páginas dos concelhos têm os seis contratos mais recentes para executar no concelho.
+
 ## A rede dos contratos (21 de dezembro de 2026)
 
 - `data/contratos/rede.json` (`rede_de_contratos` em `pipeline/contratos_lupa.py`): as 90 entidades com mais valor contratado nos

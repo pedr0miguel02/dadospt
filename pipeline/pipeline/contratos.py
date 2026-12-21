@@ -46,9 +46,12 @@ def _lista(v) -> list:
     return v if isinstance(v, list) else [v] if v else []
 
 
+# Sem NIF, só conta como empresa um nome com a forma jurídica escrita. «SA» sozinho não chega: há pessoas com esse apelido (Sá), e
+# «Câmara» também é apelido; tem de vir com pontos, com vírgula antes ou, na câmara, com «municipal» ou «de comércio».
 COLETIVA = re.compile(
-    r"\b(lda|limitada|s\.?\s?a|sa|unipessoal|s\.?l\.?u?|gmbh|ltd|limited|inc|llc|b\.?v|sas|s\.?p\.?a|ag|plc|cooperativa|crl|"
-    r"associa[çc][ãa]o|funda[çc][ãa]o|instituto|universidade|munic[íi]pio|c[âa]mara|freguesia|sociedade|companhia|empresa|group|grupo)\b",
+    r"\b(lda|limitada|unipessoal|s\.?l\.?u?|gmbh|ltd|limited|inc|llc|b\.?v|sas|s\.?p\.?a|ag|plc|cooperativa|crl|"
+    r"associa[çc][ãa]o|funda[çc][ãa]o|instituto|universidade?|universidad|munic[íi]pio|c[âa]mara\s+(?:municipal|de\s+com[ée]rcio)|freguesia|"
+    r"sociedade|companhia|empresa|group|grupo)\b|,\s*s\.?\s?a\b|\bs\.\s?a\b",
     re.I,
 )
 

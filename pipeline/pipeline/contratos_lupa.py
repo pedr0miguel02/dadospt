@@ -19,7 +19,7 @@ casos que a lei prevê, e os registos do BASE podem ter erros. Aqui só se conta
 
 Pessoas singulares nunca aparecem pelo nome (a regra de contratos.py).
 
-Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json e rede.json (os últimos três anos).
+Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json, rede.json e recentes.json (os últimos três anos).
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos
+from .contratos_recentes import Recentes
 from .rede import Cliente
 
 PASTA = SAIDA_CONTRATOS.parent
@@ -42,6 +43,7 @@ SAIDA = PASTA / "lupa.json"
 ENTIDADES = PASTA / "lupa-entidades.json"
 EMPRESAS = PASTA / "lupa-empresas.json"
 REDE = PASTA / "rede.json"
+RECENTES = PASTA / "recentes.json"
 JANELA = 3
 NOVA_LEI = "2026-10-01"
 VERSAO = 1
@@ -495,7 +497,7 @@ def rede_de_contratos(linhas: list[tuple], nome: dict[str, str], grupos: tuple[s
     }
 
 
-def ler_ano(caminho: Path, ano: int, com_linhas: bool) -> tuple[dict, list[tuple]]:
+def ler_ano(caminho: Path, ano: int, com_linhas: bool, recentes: Recentes | None = None) -> tuple[dict, list[tuple]]:
     contas, linhas = Ano(ano), []
     with zipfile.ZipFile(caminho) as z:
         nomes = [x for x in z.namelist() if x.lower().endswith(".json")]
@@ -504,11 +506,13 @@ def ler_ano(caminho: Path, ano: int, com_linhas: bool) -> tuple[dict, list[tuple
                 contas.juntar(c)
                 if com_linhas and (x := linha(c)):
                     linhas.append(x)
+                if recentes and com_linhas:
+                    recentes.juntar(c)
     return contas.resumo(), linhas
 
 
 def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path | None = None) -> bool:
-    """Atualiza os quatro ficheiros quando o ficheiro do ano corrente mudou no dados.gov.pt. Os três últimos anos lêem-se
+    """Atualiza os cinco ficheiros quando o ficheiro do ano corrente mudou no dados.gov.pt. Os três últimos anos lêem-se
     sempre juntos (a regra dos três anos precisa deles); os mais antigos, só uma vez. `pasta`: ZIP já descarregados."""
     from .parlamento import _gravar
 
@@ -525,12 +529,13 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         print("Contratos à lupa: sem alterações.")
         return False
     linhas: list[tuple] = []
-    for ano in alvo:
+    recentes = Recentes()
+    for ano in sorted(alvo, reverse=True):
         with tempfile.TemporaryDirectory() as tmp:
             destino = (pasta / f"{ano}.zip") if pasta else Path(tmp) / f"{ano}.zip"
             if not destino.exists():
                 destino.write_bytes(cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO_ZIP).conteudo or b"")
-            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos)
+            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos, recentes)
         if resumo["n"] < 1000:
             raise ValueError(f"contratos de {ano}: só {resumo['n']}")
         anos[ano] = resumo
@@ -542,6 +547,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         _gravar(ENTIDADES, {**base, "entidades": dict(sorted(s["entidades"].items()))})
         _gravar(EMPRESAS, {**base, "empresas": dict(sorted(s["empresas"].items()))})
         _gravar(REDE, {**base, **s["rede"]})
+        _gravar(RECENTES, {**base, **recentes.resumo()})
     _gravar(SAIDA, {**base, "publicados_ate": disponiveis[ultimo]["atualizado"], "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
     print(f"Contratos à lupa: {len(anos)} anos, {len(linhas)} contratos nos últimos {JANELA}.")
     return True

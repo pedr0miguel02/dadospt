@@ -85,10 +85,16 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         </p>
       </header>
 
+      <div className="ct-portas" data-sem-imagem="">
+      <Link href="/contratos/recentes" className="ct-lupa">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h16l9 9v27H12z" /><path d="M27 7v10h9M18 26h13M18 33h9" /></svg>
+        <span><b>Acabados de publicar</b>Os contratos dos últimos dias, no país e em cada concelho: o que foi comprado, a quem e por quanto.</span>
+      </Link>
       <Link href="/contratos/lupa" className="ct-lupa">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M30 30l12 12" /></svg>
         <span><b>Contratos à lupa</b>Preços encostados ao limite da lei, as mesmas empresas nas mesmas entidades, concursos com um só concorrente. Procure uma câmara, um hospital ou uma empresa.</span>
       </Link>
+      </div>
 
       <dl className="governo-numeros oe-numeros">
         <div><dt>Contratos</dt><dd>{n(a.n)}</dd><dd className="numero-nota">registados no Portal BASE</dd></div>
