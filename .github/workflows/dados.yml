@@ -214,9 +214,15 @@ jobs:
           fi
           python3 - <<'FIM'
           import json, pathlib, sys
+          # O estado.json tem uma linha por série e cresce com o catálogo: tem um limite próprio, maior.
+          # Um ficheiro que chegue a 80 % do limite dá um aviso, antes de poder parar a gravação.
           for p in pathlib.Path(".").rglob("*.json"):
-              if p.stat().st_size > 5_000_000:
+              limite = 25_000_000 if p.name == "estado.json" and len(p.parts) == 1 else 5_000_000
+              tamanho = p.stat().st_size
+              if tamanho > limite:
                   sys.exit(f"{p}: ficheiro demasiado grande")
+              if tamanho > 0.8 * limite:
+                  print(f"::warning::{p} tem {tamanho / 1e6:.1f} MB, perto do limite de {limite / 1e6:.0f} MB")
               json.loads(p.read_text(encoding="utf-8"))
           # As fotografias dos deputados e do Governo: imagens WebP pequenas e mais nada
           for p in pathlib.Path(".").rglob("*.webp"):

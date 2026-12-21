@@ -37,7 +37,17 @@ def ler(pasta_dados: Path, serie_id: str) -> FicheiroSerie | None:
 
 def escrever_json(caminho: Path, conteudo: dict) -> bool:
     """Escreve só se o conteúdo mudou. Devolve True se escreveu."""
-    texto = json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n"
+    return _escrever_texto(caminho, json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n")
+
+
+def escrever_json_por_linhas(caminho: Path, chave: str, linhas: list[dict]) -> bool:
+    """Um objeto com uma lista, um elemento por linha: ocupa muito menos do que com avanços e as
+    diferenças entre versões continuam a ler-se linha a linha (estado.json, com milhares de séries)."""
+    corpo = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in linhas)
+    return _escrever_texto(caminho, f"{{{json.dumps(chave)}: [\n{corpo}\n]}}\n")
+
+
+def _escrever_texto(caminho: Path, texto: str) -> bool:
     if caminho.exists() and caminho.read_text(encoding="utf-8") == texto:
         return False
     caminho.parent.mkdir(parents=True, exist_ok=True)

@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Recolha das 19h17 de 21 dez. (falhou a gravação)
+
+- O passo «gravar» parou em `estado.json: ficheiro demasiado grande`: com as séries novas, o ficheiro passou os 5 MB
+  que a verificação aceita, e todas as recolhas seguintes falhariam. O `estado.json` passa a ter uma série por linha
+  (`escrever_json_por_linhas`, 3,8 MB em vez de 5,0 MB) e um limite próprio de 25 MB; qualquer ficheiro que chegue a
+  80 % do limite dá um aviso na execução, antes de poder parar a gravação.
+- Os dados dessa recolha (718 ficheiros) foram recuperados do artefacto da execução, com as mesmas verificações.
+- Nessa noite o INE não respondeu a muitos pedidos (58 séries com falha, outras adiadas pelo tempo máximo de 30 min).
+  Em cada fonte, passa a perguntar-se primeiro pelas séries há mais tempo por verificar: as adiadas vão à frente na
+  recolha seguinte, em vez de ficarem sempre para o fim as mesmas.
+
 ## Painéis temáticos: habitação, trabalho e conjuntura (21 dez.)
 
 - Painéis num só sítio, com o mesmo modelo (`lib/paineis.ts`, `components/PainelTematico.tsx`, `components/painel.css`):

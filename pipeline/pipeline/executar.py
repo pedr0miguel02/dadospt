@@ -321,6 +321,11 @@ def executar(
     for chave, membros in ordenados:
         if membros[0][0].fonte.adaptador != "derivada":
             por_fonte[membros[0][0].fonte.adaptador].append((chave, membros))
+    # Em cada fonte, primeiro o que está há mais tempo por verificar: o que ficou adiado numa execução (fonte
+    # lenta) vai à frente na seguinte, em vez de ficarem sempre para o fim as mesmas séries do catálogo.
+    # (Com a mesma data mantém-se a ordem do catálogo.)
+    for lista in por_fonte.values():
+        lista.sort(key=lambda cm: min((m[1].datas.ultima_verificacao or "") for m in cm[1]))
     try:
         if len(por_fonte) <= 1:
             for lista in por_fonte.values():
@@ -449,7 +454,7 @@ def _gravar_estado(pasta_dados: Path, definicoes: list[Definicao]) -> bool:
             "mensagem_estado": f.mensagem_estado if f else None,
             "datas": f.datas.model_dump() if f else None,
         })
-    return armazenamento.escrever_json(pasta_dados / "estado.json", {"series": linhas})
+    return armazenamento.escrever_json_por_linhas(pasta_dados / "estado.json", "series", linhas)
 
 
 def relatorio_json(rel: Relatorio) -> str:

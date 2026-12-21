@@ -1,3 +1,5 @@
+import json
+
 from pipeline import armazenamento
 from pipeline.modelos import FicheiroSerie
 
@@ -55,3 +57,13 @@ def test_diferencas_por_mudanca_no_catalogo_nao_sao_revisoes_da_fonte():
     assert armazenamento.revisoes_da_fonte(f, r, armazenamento.assinatura(d)) == r
     # Pedido diferente (ex.: outra escala): a diferença é nossa e não fica registada.
     assert armazenamento.revisoes_da_fonte(f, r, "outra-assinatura") == []
+
+
+def test_json_por_linhas_um_elemento_por_linha(tmp_path):
+    p = tmp_path / "estado.json"
+    linhas = [{"id": "a", "nome": "Ação"}, {"id": "b", "nome": None}]
+    assert armazenamento.escrever_json_por_linhas(p, "series", linhas)
+    assert not armazenamento.escrever_json_por_linhas(p, "series", linhas)  # sem mudanças não escreve
+    texto = p.read_text(encoding="utf-8")
+    assert json.loads(texto) == {"series": linhas}
+    assert texto.count("\n") == len(linhas) + 2
