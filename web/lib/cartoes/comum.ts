@@ -29,8 +29,18 @@ export function itemDeResumo(r: Resumo, rotulo?: string): ItemNumero {
           juizo: v.juizo === "melhorou" ? "melhorou" : v.juizo === "piorou" ? "piorou" : "neutro",
         }
       : null,
-    serie: r.serie.pontos.filter((x) => x[1] !== null).slice(-40).map((x) => x[1] as number),
+    serie: linhaDaImagem(r),
   };
+}
+
+/** Os valores da pequena linha das imagens: os últimos 40; nas séries diárias e semanais, o último de cada mês (40
+ * dias de uma taxa diária davam uma linha quase sempre reta). */
+function linhaDaImagem(r: Resumo): number[] {
+  let pts = r.serie.pontos.filter((x) => x[1] !== null);
+  if (r.freq === "diaria" || r.freq === "semanal") {
+    pts = pts.filter((x, i) => i === pts.length - 1 || pts[i + 1][0].slice(0, 7) !== x[0].slice(0, 7));
+  }
+  return pts.slice(-40).map((x) => x[1] as number);
 }
 
 let porSlug: Map<string, ReturnType<typeof paginas>[number]> | null = null;

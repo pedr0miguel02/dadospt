@@ -62,6 +62,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
   e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
   A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
+- Imagens de partilha com números em destaque (`itemDeResumo`): nas séries diárias e semanais, a pequena linha usa o
+  último valor de cada mês (40 meses), em vez dos últimos 40 dias (a taxa do BCE aparecia como uma linha reta).
 - Página inicial: por baixo dos indicadores principais, ligações aos três painéis («Os números de um tema, lado a
   lado»). Painéis: os textos das secções dizem o que os cartões mostram (a taxa de desemprego é do Eurostat, não do
   INE); no desemprego, ligação à taxa de desemprego por região do INE (0012136).
