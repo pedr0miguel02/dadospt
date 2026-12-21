@@ -117,7 +117,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-prestacoes",
     titulo: "Prestações",
-    texto: "Quanto as famílias pagam por mês ao banco pela casa.",
+    texto: "Quanto as famílias pagam por mês ao banco pela casa. O Banco de Portugal publica a prestação dos créditos para a casa onde a família vive e o INE a de todos os contratos de crédito à habitação, por isso os valores não são iguais.",
     fontes: [
       { bportugal: "12710797", nome: "Prestação média do crédito à casa própria permanente" },
       { pagina: "prestacao-da-casa" },

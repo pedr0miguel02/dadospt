@@ -58,6 +58,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
   baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
   e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
   A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
+- Imagens de partilha da caixa do último valor: o subtítulo diz de onde é o valor («Alentejo: o último valor…» no
+  crédito vencido por região do Banco de Portugal) e deixa de dizer «Portugal» na Euribor, na €STR, na taxa do BCE,
+  no câmbio do euro e na curva de rendimentos (`valoresDePortugal` em `lib/texto.ts`, prop `onde` do `Destaque`).
+- Mercado da habitação, prestações: a nota da secção explica porque a prestação média do Banco de Portugal (créditos
+  para a casa onde a família vive) e a do INE (todos os contratos de crédito à habitação) não são iguais.
 - Recolha: as verificações de todas as séries do INE passam a ser às 11h, 14h e 19h de Lisboa (eram 11h, 15h e 19h),
   as horas das recolhas do workflow «Dados» (6h17, 11h17, 14h17 e 19h17). Com as 15h, a recolha das 14h17 não
   verificava o INE e um valor que o INE pusesse na API depois das 11h17 só entrava às 19h17 (aconteceu a 21 dez. com

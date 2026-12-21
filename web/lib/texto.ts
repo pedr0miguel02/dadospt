@@ -61,6 +61,17 @@ export function minuscula(s: string): string {
  * valores ou eles não são de Portugal: «Competitividade de Portugal pelos preços», «Câmbio do euro face ao dólar»,
  * «Taxa de juro do BCE», «Curva de rendimentos da Zona Euro», a Euribor (ids zona-euro.*).
  */
+/**
+ * Se o valor em destaque de uma página é o de Portugal (para dizer «Portugal: …» nas imagens de partilha). Não é na
+ * Euribor, na €STR, na taxa do BCE, no câmbio do euro nem na curva de rendimentos da Zona Euro; é nas comparações
+ * «… na Zona Euro», em que o número grande é o de Portugal.
+ */
+export function valoresDePortugal(nome: string, id: string): boolean {
+  if (id.startsWith("zona-euro.")) return false;
+  if (/ na Zona Euro$/.test(nome) || /\bPortugal\b/.test(nome)) return true;
+  return !/\b(Zona Euro|euro|BCE)\b|€STR/.test(nome);
+}
+
 export function nomeEmPortugal(nome: string, id: string): string {
   return /\b(Portugal|Zona Euro|euro|BCE)\b|€STR/.test(nome) || id.startsWith("zona-euro.") ? nome : `${nome} em Portugal`;
 }

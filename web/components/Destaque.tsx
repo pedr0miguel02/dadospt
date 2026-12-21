@@ -101,9 +101,11 @@ interface Props {
   publicado: string | null;
   /** O texto da data junto à fonte (por exemplo, «valores de Portugal atualizados a 7 dez. 2026»); sem ele, «publicado a». */
   notaData?: string | null;
+  /** De onde é o valor, no subtítulo da imagem de partilha («Portugal», uma região); null quando não é de um sítio (a Euribor). */
+  onde?: string | null;
 }
 
-export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaData }: Props) {
+export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaData, onde = "Portugal" }: Props) {
   // O valor mais recente da fonte, pedido ao abrir a página (ver lib/vivo.ts)
   const { serie } = usarSerieViva(serieGuardada);
   const estado = useContext(Contexto)?.estado ?? null;
@@ -147,7 +149,7 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaDat
     const pts = pontos.filter((x) => x[1] !== null).slice(-QUANTOS[freq]);
     return {
       titulo: s.nome,
-      subtitulo: `Portugal: o último valor publicado e a comparação com o período anterior${comparacoes.length > 1 ? " e com o mesmo período do ano anterior" : ""}.`,
+      subtitulo: `${onde ? `${onde}: o` : "O"} último valor publicado e a comparação com o período anterior${comparacoes.length > 1 ? " e com o mesmo período do ano anterior" : ""}.`,
       fonte: `Fonte: ${fm.entidade}${!fonteMostrada && sufixoData ? `, ${sufixoData}` : ""}`,
       endereco: `lusometro.pt${window.location.pathname}`,
       ficheiro: `${slug}-${ult[0]}`,

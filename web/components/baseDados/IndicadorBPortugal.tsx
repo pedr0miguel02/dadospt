@@ -146,6 +146,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
                 serie={pt}
                 fonte={{ entidade: fonte === "bportugal" ? "Banco de Portugal" : cfg.entidade(copia), url: cfg.naFonte(serie, copia), urlValor: cfg.aoVivo(serie) }}
                 publicado={copia?.atualizado || null}
+                onde={ind?.grupo?.endsWith("-regiao") && ind.rotulo_grupo ? ind.rotulo_grupo : "Portugal"}
               />
               {/* As outras fontes não têm leitura em tempo real: a data dos valores está na ficha. */}
               {fonte === "bportugal" && <EstadoDados estado="ok" verificado={copia?.lido ?? null} proxima={null} serie={pt} />}

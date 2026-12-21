@@ -35,7 +35,7 @@ import { licencaDe } from "@/lib/licencas";
 import { MEDIDA_EUROPA } from "@/lib/medidasEuropa";
 import { dataCurta, frequenciasPossiveis, modoEm, NOMES_FREQ, NOMES_FREQ_PLURAL, periodoLongo } from "@/lib/periodos";
 import type { Agregacao, Frequencia, SerieCliente } from "@/lib/tipos";
-import { maiorPalavra, nomeEmPortugal, semJuntor } from "@/lib/texto";
+import { maiorPalavra, nomeEmPortugal, semJuntor, valoresDePortugal } from "@/lib/texto";
 import { NOME_TEMA } from "@/lib/temas";
 import { URL_SITE } from "@/lib/site";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -204,6 +204,7 @@ export default async function PaginaIndicador({ params }: Params) {
                 fonte={{ entidade: f.fonte.entidade, url: f.fonte.url ?? null, urlValor: f.fonte.url_valor ?? null }}
                 publicado={f.datas.publicado_pela_fonte ?? null}
                 notaData={dataValores.texto}
+                onde={valoresDePortugal(f.nome, f.id) ? "Portugal" : null}
               />
               {f.id === "pt.banca.taxa-bce" && (() => { const d = decisaoBcePorEntrar(); return d ? <DecisaoBce d={d} /> : null; })()}
               <EstadoDados estado={f.estado} verificado={f.datas.ultima_verificacao ?? null} proxima={f.datas.proxima_publicacao_esperada ?? null} serie={p} />
