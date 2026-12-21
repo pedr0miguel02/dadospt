@@ -70,7 +70,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-credito",
     titulo: "Crédito à habitação",
-    texto: "Quanto os bancos emprestam todos os meses para comprar casa e quanto as famílias ainda devem.",
+    texto: "Quanto os bancos emprestam todos os meses para comprar casa, quanto as famílias ainda devem, as renegociações e transferências de créditos e as amortizações antecipadas.",
     fontes: [
       { pagina: "credito-a-habitacao" },
       { bportugal: "12557378" },
@@ -192,7 +192,7 @@ const TRABALHO: ConfigSeccao[] = [
   {
     id: "t-desemprego",
     titulo: "Desemprego",
-    texto: "A taxa de desemprego do INE, a dos jovens e a de longa duração, e os desempregados inscritos nos centros de emprego.",
+    texto: "A taxa de desemprego, a dos jovens e a de longa duração, a subutilização do trabalho e os desempregados inscritos nos centros de emprego.",
     fontes: [
       { pagina: "desemprego" },
       { pagina: "desemprego-jovem" },
@@ -200,6 +200,9 @@ const TRABALHO: ConfigSeccao[] = [
       { pagina: "subutilizacao-do-trabalho" },
       { pagina: "desemprego-registado" },
       { pagina: "novos-desempregados-no-iefp" },
+    ],
+    ligacoes: [
+      { href: "/indicadores/ver?c=0012136", nome: "Taxa de desemprego por região (NUTS) e por sexo, em cada trimestre (INE)" },
     ],
   },
   {
@@ -266,7 +269,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-consumo",
     titulo: "Consumo e confiança",
-    texto: "O que as famílias gastam, quanto pedem emprestado para consumir, que parte desse crédito está em atraso em cada região e como veem a economia.",
+    texto: "O que as famílias gastam, quanto pedem emprestado para consumir, que parte desse crédito está em atraso em cada região, como veem a economia e o turismo.",
     regioes: "vencido-consumo-regiao",
     regioesNoFim: true,
     fontes: [
@@ -294,7 +297,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-externo",
     titulo: "Contas com o exterior",
-    texto: "O que Portugal vende e compra ao resto do mundo e o saldo da balança corrente.",
+    texto: "O que Portugal vende e compra ao resto do mundo, as remessas dos emigrantes e o saldo da balança corrente.",
     fontes: [
       { pagina: "exportacoes-de-bens" },
       { pagina: "importacoes-de-bens" },
@@ -335,7 +338,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-financas",
     titulo: "Finanças públicas",
-    texto: "A dívida do Estado e o saldo das contas públicas.",
+    texto: "A dívida pública, os juros que custa e o saldo das contas públicas.",
     fontes: [{ pagina: "divida-publica" }, { pagina: "divida-publica-em-euros" }, { pagina: "saldo-orcamental" }, { pagina: "juros-da-divida" }],
   },
 ];
