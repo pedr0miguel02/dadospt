@@ -62,6 +62,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
   e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
   A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
+- Mercado da habitação: «Vendas e preços» (12 cartões, imagem de partilha muito alta) passa a duas secções, «Casas
+  vendidas» (todas, por domicílio fiscal do comprador, valor médio e peso do crédito) e «Preços e rendas»; o preço das
+  casas face ao rendimento e o aumento das rendas passam para «O peso da casa na vida das famílias». As 18 imagens de
+  partilha das secções (WebKit e Chromium) ficam entre 0,6 e 1,07 de altura por largura.
 - Banco de Portugal (BPstat, com dados do INE): peso do crédito bancário no valor das casas vendidas (13201808) e valor
   médio de venda das casas, todas, novas e usadas (grupo `valor-medio-venda`), no mercado da habitação, nas vendas e
   preços. Os cartões de séries do Banco de Portugal com dados de outra entidade dizem «Banco de Portugal / INE».

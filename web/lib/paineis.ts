@@ -126,24 +126,31 @@ const HABITACAO: ConfigSeccao[] = [
   },
   {
     id: "h-vendas",
-    titulo: "Vendas e preços",
-    texto: "Quantas casas se vendem, a quem, a que preço, que parte é paga com crédito dos bancos e quanto os bancos as avaliam.",
+    titulo: "Casas vendidas",
+    texto: "Quantas casas se vendem, a quem (pelo domicílio fiscal do comprador), por quanto em média e que parte do valor é paga com crédito dos bancos.",
     fontes: [
       { pagina: "transacoes" },
+      { pagina: "transacoes", linha: /transacoes\.portugal$/, nome: "Casas vendidas a compradores com domicílio em Portugal" },
       { pagina: "transacoes", linha: /transacoes\.ue$/, nome: "Casas vendidas a compradores de outros países da UE" },
       { pagina: "transacoes", linha: /transacoes\.fora-ue$/, nome: "Casas vendidas a compradores de fora da UE" },
+      { bportugal: "13201806", nome: "Valor médio de venda das casas" },
+      { bportugal: "13201808", nome: "Parte do valor das casas vendidas paga com crédito" },
+    ],
+    ligacoes: [
+      { href: "/indicadores/ver?c=0014769", nome: "Casas compradas por famílias, pelo país de naturalidade do comprador" },
+    ],
+  },
+  {
+    id: "h-precos",
+    titulo: "Preços e rendas",
+    texto: "Quanto sobem os preços das casas, novas e usadas, o preço por metro quadrado, quanto os bancos as avaliam e as rendas dos novos contratos.",
+    fontes: [
       { pagina: "preco-das-casas" },
       { pagina: "preco-das-casas", linha: /precos\.homologa\.novas$/, nome: "Preço das casas novas" },
       { pagina: "preco-das-casas", linha: /precos\.homologa\.usadas$/, nome: "Preço das casas usadas" },
       { pagina: "preco-por-metro-quadrado" },
-      { bportugal: "13201806", nome: "Valor médio de venda das casas" },
-      { bportugal: "13201808", nome: "Parte do valor das casas vendidas paga com crédito" },
       { pagina: "avaliacao-bancaria" },
       { pagina: "rendas" },
-      { pagina: "precos-das-casas-face-ao-rendimento" },
-    ],
-    ligacoes: [
-      { href: "/indicadores/ver?c=0014769", nome: "Casas compradas por famílias, pelo país de naturalidade do comprador" },
     ],
   },
   {
@@ -160,12 +167,14 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-orcamento",
     titulo: "O peso da casa na vida das famílias",
-    texto: "Quanto do rendimento vai para a casa, quantas famílias vivem apertadas ou com frio e quando os jovens conseguem sair de casa dos pais.",
+    texto: "O preço das casas face ao rendimento, quanto do rendimento vai para a casa, quanto sobem as rendas, quantas famílias vivem apertadas ou com frio e quando os jovens conseguem sair de casa dos pais.",
     fontes: [
+      { pagina: "precos-das-casas-face-ao-rendimento" },
       { pagina: "peso-da-habitacao-no-rendimento" },
       { pagina: "casa-pesa-demasiado" },
       { pagina: "casas-sobrelotadas" },
       { pagina: "casa-sem-aquecimento-adequado" },
+      { pagina: "aumento-das-rendas" },
       { pagina: "casa-propria" },
       { pagina: "jovens-em-casa-dos-pais" },
       { pagina: "idade-de-saida-de-casa-dos-pais" },
