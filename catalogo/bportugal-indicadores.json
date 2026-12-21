@@ -212,6 +212,15 @@
     "12760367",
     "12760359"
    ]
+  },
+  "valor-medio-venda": {
+   "nome": "Valor médio de venda das casas",
+   "escolha": "Casas",
+   "membros": [
+    "13201806",
+    "13201805",
+    "13201807"
+   ]
   }
  },
  "indicadores": {
@@ -1147,6 +1156,39 @@
    "polaridade": "menos_melhor",
    "unidade": "%",
    "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "13201808": {
+   "nome": "Peso do crédito bancário no valor das casas vendidas",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "explicacao": "Parte do valor total das casas vendidas em cada trimestre, novas e usadas, que foi financiada com crédito dos bancos, em percentagem. Publicado pelo Banco de Portugal (BPstat), com dados do INE."
+  },
+  "13201806": {
+   "nome": "Valor médio de venda das casas",
+   "tema": "habitacao",
+   "assunto": "Preços da habitação",
+   "grupo": "valor-medio-venda",
+   "polaridade": "menos_melhor",
+   "explicacao": "Valor médio por que foram vendidas as casas em cada trimestre (todas, só as novas ou só as usadas), em euros: o valor total das vendas a dividir pelo número de casas vendidas. Publicado pelo Banco de Portugal (BPstat), com dados do INE.",
+   "rotulo_grupo": "Todas"
+  },
+  "13201805": {
+   "nome": "Valor médio de venda das casas novas",
+   "tema": "habitacao",
+   "assunto": "Preços da habitação",
+   "grupo": "valor-medio-venda",
+   "polaridade": "menos_melhor",
+   "explicacao": "Valor médio por que foram vendidas as casas em cada trimestre (todas, só as novas ou só as usadas), em euros: o valor total das vendas a dividir pelo número de casas vendidas. Publicado pelo Banco de Portugal (BPstat), com dados do INE.",
+   "rotulo_grupo": "Novas"
+  },
+  "13201807": {
+   "nome": "Valor médio de venda das casas usadas",
+   "tema": "habitacao",
+   "assunto": "Preços da habitação",
+   "grupo": "valor-medio-venda",
+   "polaridade": "menos_melhor",
+   "explicacao": "Valor médio por que foram vendidas as casas em cada trimestre (todas, só as novas ou só as usadas), em euros: o valor total das vendas a dividir pelo número de casas vendidas. Publicado pelo Banco de Portugal (BPstat), com dados do INE.",
+   "rotulo_grupo": "Usadas"
   }
  },
  "unidades": {

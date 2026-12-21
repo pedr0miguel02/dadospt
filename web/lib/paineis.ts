@@ -127,7 +127,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-vendas",
     titulo: "Vendas e preços",
-    texto: "Quantas casas se vendem, a que preço e quanto os bancos as avaliam.",
+    texto: "Quantas casas se vendem, a quem, a que preço, que parte é paga com crédito dos bancos e quanto os bancos as avaliam.",
     fontes: [
       { pagina: "transacoes" },
       { pagina: "transacoes", linha: /transacoes\.ue$/, nome: "Casas vendidas a compradores de outros países da UE" },
@@ -136,6 +136,8 @@ const HABITACAO: ConfigSeccao[] = [
       { pagina: "preco-das-casas", linha: /precos\.homologa\.novas$/, nome: "Preço das casas novas" },
       { pagina: "preco-das-casas", linha: /precos\.homologa\.usadas$/, nome: "Preço das casas usadas" },
       { pagina: "preco-por-metro-quadrado" },
+      { bportugal: "13201806", nome: "Valor médio de venda das casas" },
+      { bportugal: "13201808", nome: "Parte do valor das casas vendidas paga com crédito" },
       { pagina: "avaliacao-bancaria" },
       { pagina: "rendas" },
       { pagina: "precos-das-casas-face-ao-rendimento" },
@@ -397,8 +399,11 @@ function cartao(f: Fonte): CartaoPainel | null {
     const copia = JSON.parse(readFileSync(ficheiro, "utf-8")) as CopiaBP;
     const nome = f.nome ?? ind.nome;
     const s = serieBP(copia, ind, cat, nome, nome);
+    // As séries que o Banco de Portugal publica com dados de outra entidade (o INE) levam as duas na fonte
+    const outra = copia.entidade === "Instituto Nacional de Estatística" ? "INE" : copia.entidade;
+    const fonte = outra && outra !== "Banco de Portugal" ? `Banco de Portugal / ${outra}` : "Banco de Portugal";
     return deSerie({
-      slug: `bp-${f.bportugal}`, id: s.id, nome, pergunta: nome, tema: ind.tema, fonte: "Banco de Portugal",
+      slug: `bp-${f.bportugal}`, id: s.id, nome, pergunta: nome, tema: ind.tema, fonte,
       proxima: null, publicado: null, atualizado: copia.atualizado ?? null, soEntrou: false, href: urlIndicadorBP(f.bportugal),
     }, s);
   }

@@ -1,5 +1,9 @@
 # Histórico do projeto (para retomar numa nova tarefa)
 
+Estado em 21 dez. 2026: **painéis temáticos (/habitacao, /trabalho, /conjuntura), 109 séries do Banco de Portugal sem
+página própria (em /indicadores/bportugal), 395 indicadores com página própria, 7 899 ficheiros de séries em
+data/series, 383 testes do pipeline a passar** (o resto deste parágrafo é o estado de 1 dez.).
+
 Estado em 1 dez. 2026: **84 indicadores novos do INE, mapas por concelho e por região NUTS, mapas por distrito, listas de indicadores por ordem alfabética, fontes revistas (INE para Portugal, Eurostat quando há comparação europeia). Site publicado em www.lusometro.pt** (lusometro.pt e lusometro.vercel.app também respondem; repositório
 público pedr0miguel02/dadospt no GitHub, Vercel Hobby). O site chama-se Lusómetro. 375 indicadores com página própria em 15 temas, só Portugal e a Europa, 7 465 séries com
 todo o histórico disponível até ao último valor publicado, todas tal como as fontes as publicam
@@ -58,6 +62,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
   baixo e o mais alto de cada intervalo de dois píxeis (a taxa do BCE diária de dez anos tinha 100 KB numa só linha)
   e, com um ponto a cada 4 píxeis ou menos, segmentos retos em vez de curvas (o mesmo desenho, um terço do tamanho).
   A conjuntura passou de 920 KB para 509 KB (102 KB comprimida) e o mercado da habitação de 767 KB para 460 KB.
+- Banco de Portugal (BPstat, com dados do INE): peso do crédito bancário no valor das casas vendidas (13201808) e valor
+  médio de venda das casas, todas, novas e usadas (grupo `valor-medio-venda`), no mercado da habitação, nas vendas e
+  preços. Os cartões de séries do Banco de Portugal com dados de outra entidade dizem «Banco de Portugal / INE».
 - Imagens de partilha da caixa do último valor: o subtítulo diz de onde é o valor («Alentejo: o último valor…» no
   crédito vencido por região do Banco de Portugal) e deixa de dizer «Portugal» na Euribor, na €STR, na taxa do BCE,
   no câmbio do euro e na curva de rendimentos (`valoresDePortugal` em `lib/texto.ts`, prop `onde` do `Destaque`).
