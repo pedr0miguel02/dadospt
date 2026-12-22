@@ -7,6 +7,7 @@ import { extenso } from "@/lib/dias";
 import type { DadosDoacoes } from "@/lib/doacoesTipos";
 import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
 import { type DadosInternamentos, MOTIVO, somar } from "@/lib/internamentosTipos";
+import { type LinhaTC, TEMAS_TC } from "@/lib/tribunalContasTipos";
 import { ultimoDia } from "@/lib/urgencias";
 import { type DadosDiarios, type DadosUrgencias, REGIOES_URG } from "@/lib/urgenciasTipos";
 
@@ -81,5 +82,17 @@ export function cartaoDoacoes(d: DadosDoacoes): CartaoPartilha {
     endereco: "lusometro.pt/patrimonio-doado",
     ficheiro: "patrimonio-doado",
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.para!, valor: x.valor, texto: `${x.valor.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €` })) },
+  };
+}
+
+export function cartaoTribunal(l: LinhaTC[]): CartaoPartilha {
+  const a = l.filter((x) => x[1] === "a"), itens = TEMAS_TC.map((t) => ({ nome: t.nome, valor: a.filter((x) => x[7] === t.id).length })).sort((x, y) => y.valor - x.valor);
+  return {
+    titulo: "O que o Tribunal de Contas foi ver",
+    subtitulo: `As ${a.length.toLocaleString("pt-PT", { useGrouping: "always" })} auditorias publicadas de ${Math.min(...a.map((x) => x[0]))} a ${Math.max(...a.map((x) => x[0]))}, por tema.`,
+    fonte: "Fonte: Tribunal de Contas",
+    endereco: "lusometro.pt/tribunal-de-contas",
+    ficheiro: "tribunal-de-contas",
+    visual: { tipo: "barras", itens: itens.map((x) => ({ ...x, texto: String(x.valor) })) },
   };
 }

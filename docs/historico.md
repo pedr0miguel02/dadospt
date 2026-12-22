@@ -17,6 +17,14 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O que o Tribunal de Contas foi ver (22 de dezembro de 2026)
+
+- **Página nova, `/tribunal-de-contas`**: os 2433 relatórios publicados desde 1999 (auditorias, contas verificadas, apuramentos de
+  responsabilidades e execução do orçamento), só com número, data, secção, título e ligação. `pipeline/tribunal_contas.py` lê uma página
+  por ano e por espécie → `data/temas/tribunal-contas.json`; os anos fechados não se voltam a pedir.
+- Parede com um tijolo por relatório, mapa dos concelhos que aparecem nos títulos e lista com procura; os filtros são comuns. O tema de
+  cada relatório tira-se das palavras do título (`web/lib/tribunalContas.ts`), e a página di-lo.
+
 ## O património que o Estado deu (22 de dezembro de 2026)
 
 - **Página nova, `/patrimonio-doado`** (Política, ao lado dos apoios públicos). As 305 doações de bens que as entidades públicas

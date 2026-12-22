@@ -174,6 +174,7 @@ export function areas(): Area[] {
           { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },
           { href: "/apoios-publicos", nome: "Apoios públicos", icone: "protecao-social", resumo: "Os subsídios a empresas, associações e pessoas: quem dá, quem recebe e para quê." },
           { href: "/patrimonio-doado", nome: "Património doado", icone: "protecao-social", resumo: "Terrenos, viaturas e equipamento que as entidades públicas deram, um a um." },
+          { href: "/tribunal-de-contas", nome: "Tribunal de Contas", icone: "justica-e-seguranca", resumo: "Todos os relatórios desde 1999, por tema e por concelho." },
           { href: "/beneficios-fiscais", nome: "Benefícios fiscais", icone: "irs", resumo: "O imposto que empresas e associações deixam de pagar, e quais mais beneficiam." },
         ] },
         { titulo: "Contratos públicos", itens: [
