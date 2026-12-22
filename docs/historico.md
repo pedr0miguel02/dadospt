@@ -17,6 +17,18 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Porque se vai parar ao hospital (22 de dezembro de 2026)
+
+- **Página nova, `/internamentos`**. Portal da Transparência do SNS, «Morbilidade e Mortalidade Hospitalar»: internamentos, dias de cama,
+  óbitos e episódios de ambulatório por capítulo do diagnóstico, idade, sexo, mês e hospital. `pipeline/internamentos.py` pede as somas já
+  feitas ao portal (`pipeline/sns.py`, API v2.1) → `data/temas/internamentos.json`.
+- **Só entram anos fechados há 18 meses ou mais**: a codificação de alguns hospitais chega com muito atraso (em 2025 há unidades com menos
+  25 % de episódios do que em 2024 só por isso), e os meses recentes davam quedas que não existem.
+- Três colunas ligadas por faixas (quem entra, quem ocupa as camas, quem morre), doze pétalas por motivo com o calendário do ano, idades e
+  sexo, internar ou tratar no mesmo dia, e o peso de cada motivo em cada um dos 43 hospitais. Não se comparam óbitos entre hospitais: o
+  portal não ajusta pela gravidade dos doentes.
+- O botão «Partilhar» dos títulos passava por cima do cabeçalho ao descer a página (`z-index`), em todo o site: corrigido.
+
 ## As escolas, uma a uma (22 de dezembro de 2026)
 
 - **Página nova, `/escolas`**. Bases de dados do portal InfoEscolas (DGEEC, edição de março de 2026): 4929 escolas do Continente, do

@@ -3,6 +3,7 @@ import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
+import { type DadosInternamentos, MOTIVO, somar } from "@/lib/internamentosTipos";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -27,5 +28,17 @@ export function cartaoEscolas(d: DadosEscolas): CartaoPartilha {
     endereco: "lusometro.pt/escolas",
     ficheiro: "escolas-conclusao-no-tempo-esperado",
     visual: { tipo: "barras", itens: NIVEIS_ESCOLA.map((n) => ({ nome: n.nome, valor: u(n.id), texto: `${n1(u(n.id))} %` })) },
+  };
+}
+
+export function cartaoInternamentos(d: DadosInternamentos): CartaoPartilha {
+  const ano = d.anos[d.anos.length - 1], l = somar(d, ano, "T", null).map((v, i) => ({ nome: MOTIVO[d.capitulos[i][0]].nome, v: v[0] })).sort((a, b) => b.v - a.v).slice(0, 10);
+  return {
+    titulo: `Porque se vai parar ao hospital, em ${ano}`,
+    subtitulo: "Internamentos nos hospitais do SNS do Continente, pelo motivo principal.",
+    fonte: "Fonte: Portal da Transparência do SNS",
+    endereco: "lusometro.pt/internamentos",
+    ficheiro: `internamentos-${ano}`,
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: x.v.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }
