@@ -49,7 +49,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }],
   "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
-  saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/internamentos", nome: "Porque se vai parar ao hospital" }, { href: "/causas-de-morte", nome: "De que se morre" }],
+  saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/urgencias", nome: "As urgências, dia a dia" }, { href: "/emergencia-medica", nome: "Quando se liga para o 112" }, { href: "/internamentos", nome: "Porque se vai parar ao hospital" }, { href: "/causas-de-morte", nome: "De que se morre" }],
   "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
   educacao: [{ href: "/escolas", nome: "As escolas, uma a uma" }, { href: "/cursos-superiores", nome: "Cursos superiores" }],
   turismo: [{ href: "/alojamento-local", nome: "Alojamento local" }],

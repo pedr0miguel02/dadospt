@@ -31,3 +31,8 @@ def somar(http: Cliente, base: str, campos: list[str], por: list[str], onde: str
 def ultimo_periodo(http: Cliente, base: str, campo: str = "periodo") -> str:
     r = json.loads(http.obter(f"{API}{base}/records?{urlencode({'select': f'max({campo}) as m', 'limit': 1})}").texto)
     return str(r["results"][0]["m"])[:10]
+
+
+def exportar(http: Cliente, base: str, onde: str | None = None) -> list[dict]:
+    """Todas as linhas de uma base de dados (ou as que cumprem a condição)."""
+    return json.loads(http.obter(f"{API}{base}/exports/json" + (f"?{urlencode({'where': onde})}" if onde else "")).texto)

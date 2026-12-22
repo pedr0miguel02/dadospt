@@ -3,7 +3,11 @@ import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
+import { extenso } from "@/lib/dias";
+import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
 import { type DadosInternamentos, MOTIVO, somar } from "@/lib/internamentosTipos";
+import { ultimoDia } from "@/lib/urgencias";
+import { type DadosDiarios, type DadosUrgencias, REGIOES_URG } from "@/lib/urgenciasTipos";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -39,6 +43,30 @@ export function cartaoInternamentos(d: DadosInternamentos): CartaoPartilha {
     fonte: "Fonte: Portal da Transparência do SNS",
     endereco: "lusometro.pt/internamentos",
     ficheiro: `internamentos-${ano}`,
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: x.v.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
+  };
+}
+
+export function cartaoUrgencias(d: DadosUrgencias, s: DadosDiarios): CartaoPartilha {
+  const u = ultimoDia(s), l = REGIOES_URG.map(([id, nome]) => ({ nome, v: s.valores[id].espera[u.k] })).filter((x): x is { nome: string; v: number } => x.v != null).sort((a, b) => b.v - a.v);
+  return {
+    titulo: "Quanto se esperou nas urgências",
+    subtitulo: `Tempo médio entre a triagem e o médico, em minutos, a ${extenso(u.iso)}.`,
+    fonte: "Fonte: Portal da Transparência do SNS",
+    endereco: "lusometro.pt/urgencias",
+    ficheiro: `urgencias-${u.iso}`,
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: `${x.v} min` })) },
+  };
+}
+
+export function cartaoEmergencia(d: DadosEmergencia): CartaoPartilha {
+  const n = d.meses.length, l = Object.keys(TIPOLOGIAS).filter((k) => d.tipos[k] && k !== "outros_problemas" && k !== "geral").map((k) => ({ nome: TIPOLOGIAS[k], v: d.tipos[k].slice(n - 12).reduce((a, b) => a + b, 0) })).sort((a, b) => b.v - a.v).slice(0, 10);
+  return {
+    titulo: "Porque se liga para o 112",
+    subtitulo: "Chamadas encaminhadas para o INEM em doze meses, pelos motivos mais frequentes.",
+    fonte: "Fonte: INEM, Portal da Transparência do SNS",
+    endereco: "lusometro.pt/emergencia-medica",
+    ficheiro: `emergencia-medica-${d.meses[n - 1]}`,
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: x.v.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }

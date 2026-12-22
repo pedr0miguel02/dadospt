@@ -160,3 +160,15 @@
 .mpv-area { stroke: var(--pedra); stroke-width: 0.35; cursor: pointer; transition: fill 0.45s linear; } .mpv-area.vazia { fill: var(--superficie-2); } .mpv-area:hover { stroke: var(--tinta); stroke-width: 1.1; }
 .mpv-eleito { fill: none; stroke: #e4572e; stroke-width: 1.8; pointer-events: none; }
 .mpv-escala { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 0.84rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .mpv-escala i { flex: 0 1 180px; height: 10px; border-radius: 5px; }
+
+/* Um valor por dia, em muitos anos (CodigoDias.tsx) */
+.cdd { --cdd-extremo: #a3241a; position: relative; overflow-x: clip; } .cdd svg { display: block; cursor: crosshair; touch-action: pan-y; } .cdd text { font-size: 12px; fill: var(--tinta-3); } .cdd .ano { font-size: 13px; font-weight: 640; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .cdd { --cdd-extremo: #e4572e; } } :root[data-theme="dark"] .cdd { --cdd-extremo: #e4572e; }
+.cdd .mes { stroke: var(--pedra); stroke-width: 1.5; opacity: 0.55; } .cdd .escolhido { fill: none; stroke: var(--tinta); stroke-width: 2.4; } .cdd .passar { fill: none; stroke: var(--tinta); stroke-width: 1.4; }
+.cdd-dica { position: absolute; z-index: 4; translate: -50% calc(-100% - 8px); display: grid; padding: 7px 12px; border-radius: 9px; background: var(--tinta); color: var(--pedra); white-space: nowrap; pointer-events: none; } .cdd-dica small { font-size: 0.78rem; opacity: 0.8; } .cdd-dica b { font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.cdd-legenda { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 12px 0 0; font-size: 0.86rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .cdd-legenda span { display: inline-flex; align-items: center; gap: 6px; } .cdd-legenda i { width: 16px; height: 12px; border-radius: 3px; }
+
+/* Desenhos pequenos lado a lado (MiniAreas.tsx) */
+.mna { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 30px 36px; } .mna figure { margin: 0; display: grid; align-content: space-between; } .mna figcaption { display: grid; gap: 1px; margin-bottom: 8px; } .mna figcaption span { font-weight: 680; line-height: 1.25; } .mna figcaption em { font-style: normal; font-size: 0.86rem; line-height: 1.35; color: var(--tinta-2); } .mna figcaption b { font-size: 1.55rem; font-weight: 780; font-stretch: 88%; line-height: 1.15; font-variant-numeric: tabular-nums; } .mna small { font-size: 0.86rem; color: var(--tinta-3); }
+.mna svg { display: block; width: 100%; } .mna .mancha { fill: var(--c); opacity: 0.16; } .mna .linha { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linejoin: round; } .mna rect { fill: transparent; } .mna circle { fill: var(--c); opacity: 0; transition: opacity 0.15s; } .mna .fim, .mna .ponto:hover circle { opacity: 1; } .mna text { font-size: 11px; fill: var(--tinta-3); }
+@media (max-width: 1000px) { .mna { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .mna { gap: 26px 20px; } }

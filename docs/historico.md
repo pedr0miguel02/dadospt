@@ -17,6 +17,20 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## As urgências e as chamadas para o 112 (22 de dezembro de 2026)
+
+- **Página nova, `/urgencias`**. Um risco por dia desde novembro de 2016 (`components/graficos/CodigoDias.tsx`), com espera, episódios,
+  verdes e azuis e internados, no Continente e em cinco regiões; o dia escolhido por extenso e a espera de cada região em relógios (uma
+  volta, 60 minutos); as cores de Manchester por ano e por hospital; os tipos de urgência. `pipeline/urgencias.py` →
+  `data/temas/urgencias.json` e `urgencias-diario.json` (cada recolha volta a ler só os últimos 45 dias).
+- **Os valores mensais da triagem de Manchester e dos tipos são acumulados desde janeiro** (não vem escrito no portal): o ano é o valor de
+  dezembro, e o ano em curso compara-se com o mesmo mês do ano anterior. Há um teste para o dia em que isso mude.
+- O Algarve deixou de ter espera, verdes e internados no portal em 14 de junho de 2026: a página di-lo por baixo dos relógios.
+- **Página nova, `/emergencia-medica`**. Chamadas de cada dia por prioridade, meios que saíram, 30 motivos mês a mês desde 2013 e as saídas
+  de cada meio por ano. `pipeline/emergencia.py` → `data/temas/emergencia.json`. Em janeiro de 2026 a triagem passou de três para cinco
+  níveis: os níveis não se comparam com os de antes, só o total.
+- `components/graficos/MiniAreas.tsx`: séries pequenas lado a lado, reutilizável. `lib/dias.ts`: séries diárias guardadas como lista.
+
 ## Porque se vai parar ao hospital (22 de dezembro de 2026)
 
 - **Página nova, `/internamentos`**. Portal da Transparência do SNS, «Morbilidade e Mortalidade Hospitalar»: internamentos, dias de cama,
