@@ -24,6 +24,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Página inicial.** A água de todas as bacias cabe no quadro e mede-se da mesma base; a barra do salário tem a legenda por baixo.
 - Autárquicas: a tabela por partido abre nas eleições mais recentes, com o partido sempre à vista. Contratos: a lista das câmaras em duas linhas certas.
 - Nomes das manchas fora dos números do eixo; coordenadas arredondadas em `Pares` (o servidor e o navegador davam algarismos diferentes).
+- **Listas de indicadores.** Os cartões passam a uma lista compacta (valor à esquerda, evolução à direita); saiu o traço de cor à esquerda dos cartões. Na semana em números, o nome do tema aparece uma vez por tema.
+- **Títulos de secção com um só estilo**, também nas regiões, distritos, concelhos e eleições. A nota da fonte no fim da página tem o mesmo aspeto em todas (`.parlamento-fonte`, `.nota-fim`).
+- Fundos europeus por concelho em duas linhas; a matriz dos incêndios cabe no ecrã; o plenário dia a dia passa a barras; nas legislativas de cada partido, o número de deputados só aparece onde cabe no círculo.
+- **Por dentro de um indicador:** as idades mostram-se até ao grupo mais velho, com a unidade no fim do quadro.
+- Listas de escolha nunca saem do ecrã; bandeiras das contas do Estado sem sobreposição; o último valor dos gráficos das eleições fica do lado onde a linha não passa.
 
 ## Comprar ou arrendar, e a abertura dos simuladores (22 de dezembro de 2026)
 

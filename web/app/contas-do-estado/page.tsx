@@ -42,7 +42,7 @@ export default function ContasDoEstado() {
           </p>
         </header>
         <ContasEstado dados={d} nomes={Object.fromEntries(PAISES_UE.map((p) => [p.codigo, p.nome]))} />
-        <p className="parlamento-nota">
+        <p className="parlamento-nota nota-fim">
           Fonte: Eurostat, <a href={d.urls.gov_10a_exp}>despesa por função</a>, <a href={d.urls.gov_10a_taxag}>impostos e contribuições</a> e <a href={d.urls.gov_10a_main}>receita e despesa</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. O orçamento de cada ano está no{" "}
           <Link href="/orcamento">Orçamento do Estado</Link>.
         </p>

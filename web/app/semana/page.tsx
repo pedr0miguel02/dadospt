@@ -204,9 +204,9 @@ export default function Semana() {
             <TituloSeccao id="semana-todos">{destaques.length ? "Os outros valores novos" : "Os valores novos"}</TituloSeccao>
             {/* Uma grelha só, por ordem de tema, com o tema por cima de cada cartão: sem linhas a meio por preencher */}
             <ul className="cartoes semana-cartoes">
-              {porTema.flatMap(({ tema, itens }) => itens.map((n) => (
+              {porTema.flatMap(({ tema, itens }) => itens.map((n, k) => (
                     <li key={n.r.slug}>
-                      <p className="semana-rotulo"><IconeTema tema={tema.id} tamanho={16} />{tema.nome}</p>
+                      <p className="semana-rotulo" data-repetido={k > 0 || undefined}><IconeTema tema={tema.id} tamanho={16} />{tema.nome}</p>
                       <Link href={`/indicadores/${n.r.slug}`} className="cartao" data-estado={n.estado}>
                         <span className="cartao-nome">{n.r.nome}</span>
                         <NumerosVivos

@@ -32,7 +32,7 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
       const dx = q.x - p.x || 0.1 * (j - i), dy = q.y - p.y || 0.1, d = Math.hypot(dx, dy);
       if (d < 50) { const k = ((50 - d) / d) * 0.25; p.x -= dx * k; p.y = Math.min(p.y - dy * k, FAV[1] - 2); q.x += dx * k; q.y = Math.min(q.y + dy * k, FAV[1] - 2); }
     }
-    return ps.map((p) => ({ ...p, x: Math.max(26, Math.min(L - 26, p.x)), y: Math.max(26, Math.min(FAV[1] - 2, p.y)) }));
+    return ps.map((p) => ({ ...p, x: +Math.max(26, Math.min(L - 26, p.x)).toFixed(1), y: +Math.max(26, Math.min(FAV[1] - 2, p.y)).toFixed(1) }));
   }, [partidos, por, autor]);
   const e = pontos.find((p) => p.sigla === ativo);
   const pc = (v: number) => `${Math.round(v * 100)} %`;

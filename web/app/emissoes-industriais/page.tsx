@@ -42,7 +42,7 @@ export default function EmissoesIndustriais() {
           </header>
         </div>
         <Emissoes dados={d} />
-        <p className="parlamento-nota">Fonte: Comissão Europeia, <a href={d.pagina}>Registo da União</a>; Agência Portuguesa do Ambiente (localização). Lido a {dataLonga(d.atualizado.slice(0, 10))}. O total do país está em <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>.</p>
+        <p className="parlamento-nota nota-fim">Fonte: Comissão Europeia, <a href={d.pagina}>Registo da União</a>; Agência Portuguesa do Ambiente (localização). Lido a {dataLonga(d.atualizado.slice(0, 10))}. O total do país está em <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>.</p>
       </div>
     </Pagina>
   );

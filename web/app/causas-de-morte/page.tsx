@@ -39,7 +39,7 @@ export default function CausasDeMorte() {
           </p>
         </header>
         <Causas dados={d} />
-        <p className="parlamento-nota" style={{ marginTop: 40 }}>Fonte: <a href={d.url}>Eurostat</a>, com os dados do INE. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Mais sobre a saúde em <Link href="/temas/saude">Saúde</Link>.</p>
+        <p className="parlamento-nota nota-fim">Fonte: <a href={d.url}>Eurostat</a>, com os dados do INE. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Mais sobre a saúde em <Link href="/temas/saude">Saúde</Link>.</p>
       </div>
     </Pagina>
   );

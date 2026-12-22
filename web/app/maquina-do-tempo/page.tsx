@@ -42,7 +42,7 @@ export default function Maquina() {
           </p>
         </header>
         <MaquinaTempo dados={dados} />
-        <p className="parlamento-nota">
+        <p className="parlamento-nota nota-fim">
           Fontes: {dados.fontes.join(", ")}; Ministério da Administração Interna (eleições). Para converter escudos, use o <Link href="/simuladores/escudos">simulador dos escudos</Link>; para o poder de compra mês a mês, o da <Link href="/simuladores/inflacao">inflação</Link>.
         </p>
       </div>

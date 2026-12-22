@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
+import { useLargura } from "@/lib/useLargura";
 import { LinhaAnos } from "@/components/graficos/LinhaAnos";
 import { Seletor } from "@/components/Seletor";
 import type { DadosContas } from "@/lib/contasEstadoTipos";
@@ -55,6 +56,7 @@ function ReguaSaldos({ dados, k, aoMudar }: { dados: DadosContas; k: number; aoM
 function Entre27({ dados, id, nome, nomes }: { dados: DadosContas; id: string; nome: string; nomes: Record<string, string> }) {
   const l = Object.entries(dados.paises.valores).filter(([g, f]) => g !== "EU" && f[id] !== undefined).map(([g, f]) => ({ g, v: f[id] })).sort((a, b) => a.v - b.v);
   const ue = dados.paises.valores.EU?.[id];
+  const [caixa, L] = useLargura<HTMLDivElement>(520);
   const max = Math.max(...l.map((q) => q.v));
   const paises = l;
   const pos = paises.findIndex((q) => q.g === "PT");
@@ -64,7 +66,7 @@ function Entre27({ dados, id, nome, nomes }: { dados: DadosContas; id: string; n
   const marcas = paises.map((q) => {
     const x = (q.v / max) * 100;
     let a = 0;
-    while (postos.some((p) => p.a === a && Math.abs(p.x - x) < 5.2)) a++;
+    while (postos.some((p) => p.a === a && Math.abs(p.x - x) < 2400 / Math.max(L, 200))) a++;
     postos.push({ x, a });
     return { ...q, x, a };
   });
@@ -73,7 +75,7 @@ function Entre27({ dados, id, nome, nomes }: { dados: DadosContas; id: string; n
     <div className="cst-27">
       <h3>{nome} nos 27, em {dados.paises.ano}</h3>
       <p>Portugal gasta {pib(paises[pos].v)}, o {paises.length - pos}.º valor mais alto{ue !== undefined ? `; a média da União é ${dec(ue, 1)} %` : ""}.</p>
-      <div className="cst-27-pista" style={{ height: andares * 25 + 26 }}>
+      <div className="cst-27-pista" ref={caixa} style={{ height: andares * 25 + 26 }}>
         {ue !== undefined && <span className="cst-27-ue" style={{ left: `${(ue / max) * 100}%` }} data-dica={`Média da UE: ${pib(ue)}`} />}
         {marcas.map((m) => (
           <span key={m.g} className={`cst-27-pais${m.g === "PT" ? " pt" : ""}`} style={{ left: `${m.x}%`, bottom: 22 + m.a * 25 }} data-dica={`${nomes[m.g] ?? m.g}: ${pib(m.v)}`} tabIndex={-1}>

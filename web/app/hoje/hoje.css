@@ -189,10 +189,10 @@
 .hj-linha .hj-linha-ponto { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
 @media (max-width: 640px) {
   .hj-quadro { padding: 20px 16px 6px; margin-top: 44px; }
-  .hj-numero { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome nome" "linha valor" "linha dif"; gap: 4px 14px; }
+  .hj-numero { grid-template-columns: minmax(110px, 1fr) minmax(0, auto); grid-template-areas: "nome nome" "linha valor" "linha dif"; gap: 4px 14px; }
   .hj-numero-nome { margin-bottom: 4px; }
   .hj-numero-nome { grid-area: nome; }
-  .hj-numero-valor { grid-area: valor; }
+  .hj-numero-valor { grid-area: valor; flex-wrap: wrap; justify-content: flex-end; white-space: normal; text-align: right; }
   .hj-linha { grid-area: linha; }
   .hj-numero-dif { grid-area: dif; }
 }
@@ -405,10 +405,10 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-linha-clara path { stroke: var(--azulejo); }
 .hj-linha-clara .hj-linha-ponto { stroke: var(--tinta); }
 @media (max-width: 640px) {
-  .hj-pub { grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-areas: "icone nome nome" "icone linha valor" "icone linha dif"; gap: 4px 14px; align-items: center; }
+  .hj-pub { grid-template-columns: 20px minmax(110px, 1fr) minmax(0, auto); grid-template-areas: "icone nome nome" "icone linha valor" "icone linha dif"; gap: 4px 14px; align-items: center; }
   .hj-pub > .icone { grid-area: icone; align-self: start; margin-top: 2px; }
   .hj-pub-nome { grid-area: nome; margin-bottom: 4px; }
-  .hj-pub-valor { grid-area: valor; }
+  .hj-pub-valor { grid-area: valor; flex-wrap: wrap; white-space: normal; text-align: right; }
   .hj-pub .hj-linha { grid-area: linha; height: 34px; }
   .hj-pub-dif { grid-area: dif; }
 }

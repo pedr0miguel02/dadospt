@@ -77,7 +77,7 @@ export default async function ApoiosPublicos() {
           <TituloSeccao id="apo-procura">Procurar uma entidade</TituloSeccao>
           <ProcurarNome ficheiro="apoios-lista.json" exemplo="Nome da empresa, clube ou associação" unidade={["apoio", "apoios"]} principal="Quem mais deu" sugestoes={["Bombeiros", "Santa Casa", "Futebol", "Teatro", "Universidade", "Banda"]} />
         </section>
-        <p className="parlamento-nota">Fonte: <a href={r.pagina}>Inspeção-Geral de Finanças</a>, em dados.gov.pt. Lido a {dataLonga(r.atualizado.slice(0, 10))}. Os impostos que as empresas não pagam estão nos <Link href="/beneficios-fiscais">benefícios fiscais</Link>.</p>
+        <p className="parlamento-nota nota-fim">Fonte: <a href={r.pagina}>Inspeção-Geral de Finanças</a>, em dados.gov.pt. Lido a {dataLonga(r.atualizado.slice(0, 10))}. Os impostos que as empresas não pagam estão nos <Link href="/beneficios-fiscais">benefícios fiscais</Link>.</p>
       </div>
     </Pagina>
   );

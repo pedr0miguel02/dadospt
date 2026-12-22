@@ -34,7 +34,7 @@ function Fita({ i, escolhido }: { i: IndicadorSS; escolhido: string }) {
   const log = !i.taxa;
   const f = (v: number) => (log ? Math.log10(Math.max(v, 1)) : v);
   const lo = Math.min(...vs.map(f)), hi = Math.max(...vs.map(f));
-  const x = (v: number) => M + ((f(v) - lo) / (hi - lo || 1)) * (W - 2 * M);
+  const x = (v: number) => +(M + ((f(v) - lo) / (hi - lo || 1)) * (W - 2 * M)).toFixed(2);
   const v0 = escolhido ? i.valores[escolhido] : undefined;
   return (
     <svg className="ss-fita" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">

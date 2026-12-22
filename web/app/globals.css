@@ -187,7 +187,9 @@ button, input, select { font: inherit; color: inherit; }
 .conteudo { flex: 1; width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 16px 72px; }
 @media (min-width: 720px) { .conteudo { padding: 0 40px 96px; } }
 
-.titulo-seccao {
+/* Um só estilo para os títulos de secção, também nas páginas que não usam a classe */
+.titulo-seccao, .tg-todos,
+:where(.conteudo) :is(.tg-seccao, .ct-camara, .ele-historico, .ele-seccao, .ele-cabeca, .ele-titulo-linha, .ele-notas) > h2 {
   text-wrap: balance;
   font-size: 1.5rem;
   font-weight: 760;
@@ -196,6 +198,11 @@ button, input, select { font: inherit; color: inherit; }
   line-height: 1.15;
   margin-bottom: 20px;
 }
+/* A fonte no fim da secção e no fim da página */
+.parlamento-nota { font-size: 0.85rem; color: var(--tinta-3); line-height: 1.5; }
+.parlamento-nota.nota-fim { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.parlamento-fonte { display: flex; gap: 10px; align-items: flex-start; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 0.85rem; color: var(--tinta-2); line-height: 1.55; }
+.parlamento-fonte .icone { color: var(--azulejo); flex: none; margin-top: 2px; }
 .seccao-lead { color: var(--tinta-2); max-width: 70ch; margin: -8px 0 22px; }
 
 .botao-principal, .botao-secundario {
@@ -286,7 +293,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Listas pendentes no resto do site: o mesmo aspeto e o mesmo movimento do menu Temas
    (components/ListaPendente.tsx; também o painel dos outros países da UE). */
-.lista-pendente { position: relative; display: inline-block; }
+.lista-pendente { position: relative; display: inline-block; max-width: 100%; }
 .lista-botao {
   display: inline-flex; align-items: center; gap: 6px;
   color: var(--tinta-2); cursor: pointer; white-space: nowrap; font: inherit;
@@ -294,7 +301,8 @@ button, input, select { font: inherit; color: inherit; }
   transition: color 0.2s var(--curva), background-color 0.2s var(--curva);
 }
 .lista-botao:hover, .lista-pendente[data-aberto] > .lista-botao { color: var(--tinta); background: var(--superficie-2); }
-.lista-botao-valor { color: var(--tinta); font-weight: 650; }
+.lista-botao { max-width: 100%; }
+.lista-botao-valor { color: var(--tinta); font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
 .lista-botao svg { transition: transform 0.35s var(--mola); }
 .lista-pendente[data-aberto] > .lista-botao svg { transform: rotate(180deg); }
 .lista-painel {
@@ -614,7 +622,7 @@ button, input, select { font: inherit; color: inherit; }
 .momento-nome { font-size: 1.12rem; font-weight: 720; font-stretch: 108%; line-height: 1.2; }
 .momento-numero { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: clamp(3rem, 5vw, 4.3rem); font-weight: 760; font-stretch: 70%; line-height: 0.95; letter-spacing: -0.02em; margin-top: 2px; }
 .momento-numero .rolo { --lh: 0.95; }
-.momento-sufixo { font-size: 1.02rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--tinta-2); }
+.momento-sufixo { line-height: 1.25; font-size: 1.02rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--tinta-2); }
 .momento-variacao .variacao { font-size: 0.92rem; }
 .momento-variacao .variacao-texto { order: 3; flex-basis: 100%; }
 .momento-linha path { vector-effect: non-scaling-stroke; }
@@ -1468,9 +1476,6 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
   transition: transform 0.35s var(--mola), box-shadow 0.35s var(--curva), border-color 0.2s;
   animation: aparecer 0.4s var(--curva) both;
 }
-.cartao::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; }
-.cartao[data-estado="melhorou"]::before { background: var(--melhoria); }
-.cartao[data-estado="piorou"]::before { background: var(--agravamento); }
 .cartao:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgba(24, 32, 43, 0.6); border-color: var(--tinta-3); }
 .cartao:hover .sparkline-linha { stroke-width: 2.4; }
 .cartao-tema { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--tinta-3); }
@@ -1482,6 +1487,17 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 .cartao-var .variacao { font-size: 0.82rem; }
 .cartao-linha { width: 100%; height: auto; margin-top: auto; }
 .cartao-periodo { font-size: 0.76rem; color: var(--tinta-3); }
+/* No telemóvel, uma lista: o valor à esquerda e a evolução à direita, sem caixas */
+@media (max-width: 559px) {
+  .cartoes { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--linha); }
+  .cartao {
+    display: grid; grid-template-columns: minmax(0, 1fr) 36%; grid-template-areas: "tema periodo" "nome nome" "valor linha" "var linha"; align-items: center; gap: 3px 16px;
+    height: auto; padding: 13px 0 14px; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0; background: none; overflow: visible;
+  }
+  .cartao:hover { transform: none; box-shadow: none; }
+  .cartao-tema { grid-area: tema; } .cartao-nome { grid-area: nome; min-height: 0; font-size: 1.02rem; } .cartao-valor { grid-area: valor; } .cartao-var { grid-area: var; }
+  .cartao-linha { grid-area: linha; margin: 0; } .cartao-periodo { grid-area: periodo; justify-self: end; text-align: right; }
+}
 
 /* --- Metodologia ---------------------------------------------------------------------------------- */
 
@@ -2352,7 +2368,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 .localizador-caixa-nome { font-size: 11px; font-weight: 600; fill: var(--tinta-3); }
 
 .perfil { display: grid; gap: 44px; }
-.perfil-tema h2 { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 740; margin-bottom: 6px; }
+.perfil-tema h2 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 740; font-stretch: 110%; line-height: 1.2; margin-bottom: 8px; }
 .perfil-icone { color: var(--azulejo); flex-shrink: 0; }
 .perfil-tabela { width: 100%; border-collapse: collapse; }
 .perfil-tabela thead th {
@@ -2426,7 +2442,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
   .recolher-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
 }
 .perfil-vizinhos { margin-top: 48px; }
-.perfil-vizinhos h2 { font-size: 1.2rem; font-weight: 720; margin-bottom: 12px; }
+.perfil-vizinhos h2 { font-size: 1.2rem; font-weight: 740; font-stretch: 110%; line-height: 1.2; margin-bottom: 12px; }
 .perfil-vizinhos ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .perfil-vizinhos a {
   display: inline-block; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 999px; background: var(--superficie);
@@ -2646,6 +2662,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .semana-cartoes { gap: 18px 10px; align-items: start; }
 .semana-rotulo { display: flex; align-items: center; gap: 7px; margin: 0 0 7px; font-size: 0.84rem; font-weight: 640; color: var(--tinta-2); }
 .semana-rotulo .icone { flex: none; color: var(--azulejo); }
+@media (max-width: 640px) { .semana-rotulo { margin: 14px 0 0; } .semana-rotulo[data-repetido] { display: none; } .semana-cartoes { gap: 0; } }
 .semana-cartoes { list-style: none; margin: 0; padding: 0; }
 
 /* Os próximos sete dias, dia a dia */

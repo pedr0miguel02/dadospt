@@ -28,16 +28,20 @@ function seguidas<T extends { nome: string }>(linhas: T[]): T[] {
   };
   const com = linhas.map((l) => ({ l, i: limites(l.nome) })).filter((x): x is { l: T; i: [number, number] } => !!x.i).sort((a, b) => a.i[0] - b.i[0] || a.i[1] - b.i[1]);
   if (com.length < 4) return linhas;
+  // De cada escalão, a melhor cadeia que lá chega com 1, 2, 3… escalões: ganha a que cobre mais idades com menos degraus
   let melhor: T[] = [], nota = -Infinity;
-  const andar = (cadeia: typeof com, i: number) => {
-    const ult = cadeia[cadeia.length - 1];
-    const n = cadeia.length, alcance = Math.min(ult.i[1], 80) - cadeia[0].i[0];
-    const p = alcance - 9 * Math.abs(n - 6) - (n < 3 ? 100 : 0);
-    if (p > nota) { nota = p; melhor = cadeia.map((c) => c.l); }
-    if (n >= 10) return;
-    for (let k = i + 1; k < com.length; k++) if (com[k].i[0] === ult.i[1] + 1) andar([...cadeia, com[k]], k);
-  };
-  com.forEach((c, i) => andar([c], i));
+  com.forEach((c, inicio) => {
+    const passos: Map<number, { de: number; n: number } | null>[] = com.map(() => new Map());
+    passos[inicio].set(1, null);
+    for (let k = inicio; k < com.length; k++) for (const n of passos[k].keys()) {
+      const p = (Math.min(com[k].i[1], 95) - c.i[0]) * 2 - 4 * Math.abs(n - 6) - (n < 3 ? 100 : 0);
+      if (p > nota) {
+        nota = p; melhor = [];
+        for (let a: number = k, m = n; ;) { melhor.unshift(com[a].l); const v = passos[a].get(m); if (!v) break; a = v.de; m = v.n; }
+      }
+      if (n < 22) for (let j = k + 1; j < com.length; j++) if (com[j].i[0] === com[k].i[1] + 1 && !passos[j].has(n + 1)) passos[j].set(n + 1, { de: k, n });
+    }
+  });
   return melhor.length >= 3 ? melhor : linhas;
 }
 
@@ -91,7 +95,7 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
     .filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null && (c.nivel ?? 0) <= minNivel);
   if (linhas.length < 2) linhas = f.categorias.map((c, i) => ({ ...c, v: valores[i], i })).filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null);
   if (!linhas.length) return null;
-  if (/idade|etário/i.test(f.nome) && !/nacionalidade/i.test(f.nome)) linhas = seguidas(linhas);
+  if (/^idade|etário/i.test(f.nome)) linhas = seguidas(linhas);
   // Se o indicador é só uma parte (os de fora da UE, um grupo de idades), o total não entra na lista das partes
   const partes = linhas.filter((l) => !/^(total|tod[oa]s?)\b/i.test(l.nome));
   if (partes.length > 1) linhas = partes;
@@ -102,7 +106,9 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
   const max = Math.max(...todos, 0), min = Math.min(...todos, 0);
   // Quantidades que são partes do total: a barra mede-se contra a maior categoria e não contra o total
   const x = (v: number) => ((v - min) / (max - min || 1)) * 100;
-  const mostradas = tudo ? linhas : linhas.slice(0, MAX_LINHAS);
+  // As idades mostram-se todas: cortar a meio escondia os mais velhos
+  const limite = /^idade|etário/i.test(f.nome) ? 22 : MAX_LINHAS;
+  const mostradas = tudo ? linhas : linhas.slice(0, limite);
   const fmt = (v: number) => `${numero(v, casas)}${unidade ? (unidade === "%" || unidade === "‰" ? `\u202f${unidade}` : "") : ""}`;
   const sexo = /^sexo$/i.test(f.nome) && linhas.length === 2;
 
@@ -134,8 +140,8 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
       <footer>
         {taxa && !sexo && <span className="pdt-chave"><i aria-hidden="true" />{f.categorias[iBase]?.nome}: {fmt(total)}</span>}
         {sexo && <span className="pdt-chave">Total: {fmt(total)}</span>}
-        {linhas.length > MAX_LINHAS && <button type="button" className="pdt-mais" onClick={() => setTudo((t) => !t)}>{tudo ? "Mostrar menos" : `Ver as ${linhas.length} categorias`}</button>}
-        <span className="pdt-periodo">{f.ultimo!.periodo}</span>
+        {linhas.length > limite && <button type="button" className="pdt-mais" onClick={() => setTudo((t) => !t)}>{tudo ? "Mostrar menos" : `Ver as ${linhas.length} categorias`}</button>}
+        <span className="pdt-periodo">{unidade && !/^[%‰]$/.test(unidade) ? `${unidade.charAt(0).toUpperCase()}${unidade.slice(1)}, ` : ""}{f.ultimo!.periodo}</span>
       </footer>
     </section>
   );

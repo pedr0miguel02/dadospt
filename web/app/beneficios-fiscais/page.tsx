@@ -56,7 +56,7 @@ export default function BeneficiosFiscais() {
           <TituloSeccao id="bnf-procura">Quem mais beneficia</TituloSeccao>
           <ProcurarNome ficheiro="beneficios-lista.json" exemplo="Nome da empresa ou associação" unidade={["imposto", "impostos"]} nomes={d.nomes} principal="O maior" />
         </section>
-        <p className="parlamento-nota">Fonte: Autoridade Tributária e Aduaneira, <a href={d.pagina}>benefícios fiscais das pessoas coletivas</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. O dinheiro entregue pelo Estado está nos <Link href="/apoios-publicos">apoios públicos</Link>.</p>
+        <p className="parlamento-nota nota-fim">Fonte: Autoridade Tributária e Aduaneira, <a href={d.pagina}>benefícios fiscais das pessoas coletivas</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. O dinheiro entregue pelo Estado está nos <Link href="/apoios-publicos">apoios públicos</Link>.</p>
       </div>
     </Pagina>
   );

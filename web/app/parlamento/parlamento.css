@@ -29,7 +29,6 @@
 [data-sentido="nenhum"] { --v: var(--voto-nenhum); }
 
 .parlamento-cabeca { padding-bottom: 12px; }
-.parlamento-nota { font-size: 0.85rem; color: var(--tinta-3); line-height: 1.5; }
 .parlamento-seccao { margin-top: 64px; }
 .parlamento-seccao > .titulo-seccao { margin-bottom: 18px; }
 .parlamento-seccao.parlamento-primeira { margin-top: 8px; }
@@ -233,6 +232,7 @@ div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
   .gt th, .gt td { padding: 0; border: 0; }
   .gt td[data-rotulo]::before { content: attr(data-rotulo); display: block; font-size: 0.66rem; font-weight: 600; color: var(--tinta-3); }
   .gt td.gt-col-num b, .gt-lugares b { font-size: 1.1rem; }
+  .gt tbody tr { align-items: start; }
   .gt-lugares { min-width: 0; }
   .gt-barra { display: none; }
   .gt td.gt-col-voto { grid-column: 1 / -1; width: auto; }
@@ -253,8 +253,6 @@ div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
 .deputados-grelha li { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .deputado-nome { font-size: 0.88rem; font-weight: 600; line-height: 1.25; color: var(--tinta); }
 
-.parlamento-fonte { display: flex; gap: 10px; align-items: flex-start; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 0.85rem; color: var(--tinta-2); line-height: 1.55; }
-.parlamento-fonte .icone { color: var(--azulejo); flex: none; margin-top: 2px; }
 
 /* O Governo */
 [data-gp="GOV"] { --c: var(--tinta-2); }

@@ -7,7 +7,7 @@ const p1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1, 
 
 export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[]; sigla: string }) {
   const [caixa, L] = useLargura<HTMLDivElement>(1000);
-  const [A, E, est] = [L < 620 ? 270 : 330, L < 620 ? 34 : 44, L < 620 ? 0.62 : 1];
+  const [A, E, est] = [L < 620 ? 270 : 330, L < 620 ? 34 : 44, L < 620 ? 0.36 : 1];
   const com = pontos.filter((p) => p.pct !== null);
   const max = Math.max(...com.map((p) => p.pct!), 5) * 1.16;
   const maxM = Math.max(...pontos.map((p) => p.mandatos), 1);
@@ -22,6 +22,9 @@ export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[];
   const passo = max > 30 ? 10 : max > 12 ? 5 : max > 5 ? 2 : 1;
   const melhor = com.reduce((a, b) => (b.pct! > a.pct! ? b : a));
   let ultimoX = -99;
+  // O número de deputados só se escreve onde não fica por cima de outro
+  const escritos: [number, number][] = [];
+  const cabe = (cx: number, cy: number) => { if (escritos.some(([a, b]) => Math.abs(a - cx) < 25 && Math.abs(b - cy) < 17)) return false; escritos.push([cx, cy]); return true; };
   return (
     <div ref={caixa}>
     <svg className="pe" width={L} height={A} viewBox={`0 0 ${L} ${A}`} data-gp={sigla} role="img" aria-label={`Resultados nas legislativas: ${com.map((p) => `${p.ano}, ${p1(p.pct!)} %, ${p.mandatos} deputados`).join("; ")}`}>
@@ -34,8 +37,8 @@ export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[];
           <g key={p.data}>
             {rotulo && <text x={cx} y={A - 12} textAnchor="middle" className="pe-ano">{p.ano}</text>}
             {p.pct === null ? null : <>
-              <circle cx={cx} cy={y(p.pct)} r={r(p.mandatos)} className="pe-bola"><title>{`${p.ano}: ${p1(p.pct)} %, ${p.mandatos} ${p.mandatos === 1 ? "deputado" : "deputados"}`}</title></circle>
-              {p.mandatos > 0 && r(p.mandatos) > 11 && <text x={cx} y={y(p.pct) + 4.5} textAnchor="middle" className="pe-dep">{p.mandatos}</text>}
+              <circle cx={cx} cy={y(p.pct)} r={r(p.mandatos)} className="pe-bola" data-dica={`${p.ano}: ${p1(p.pct)} %\n${p.mandatos} ${p.mandatos === 1 ? "deputado" : "deputados"}`} />
+              {p.mandatos > 0 && r(p.mandatos) * 2 > String(p.mandatos).length * 8 + 3 && cabe(cx, y(p.pct)) && <text x={cx} y={y(p.pct) + 4.5} textAnchor="middle" className="pe-dep">{p.mandatos}</text>}
               {(p === melhor || p === com[com.length - 1]) && <text x={cx} y={p === melhor ? y(p.pct) - r(p.mandatos) - 8 : y(p.pct) + r(p.mandatos) + 18} textAnchor="middle" className="pe-valor">{p1(p.pct)} %</text>}
             </>}
           </g>

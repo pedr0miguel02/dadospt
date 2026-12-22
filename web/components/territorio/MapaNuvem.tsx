@@ -79,7 +79,7 @@ export function MapaNuvem({ indicadores, inicial, concelhos, nomeGrupo, pasta = 
     <div className="nuv">
       <div className="nuv-topo">
         <ListaPendente rotulo="Indicador" valor={id} procurar onMudar={(v) => { setId(v); setAtivo(null); }} opcoes={indicadores.map((i) => ({ valor: i.id, rotulo: i.nome, grupo: i.temaNome, iconeGrupo: i.tema }))} />
-        {m && <p className="nuv-periodo">{periodoLongo(periodo, m.frequencia).replace(/^./, (c) => c.toUpperCase())}{m.unidade ? `, em ${m.unidade}` : ""}. <a href={ind.href}>Ver o indicador</a></p>}
+        {m && <p className="nuv-periodo">{periodoLongo(periodo, m.frequencia).replace(/^./, (c) => c.toUpperCase())}{m.unidade ? `, ${/^por /.test(m.unidade) ? "" : "em "}${m.unidade}` : ""}. <a href={ind.href}>Ver o indicador</a></p>}
       </div>
       {erro ? <p className="arv-espera">Não foi possível carregar este indicador.</p> : (
         <div className="nuv-corpo">

@@ -80,3 +80,9 @@
 .mf-nota { margin: 12px 0 0; font-size: 0.86rem; color: var(--tinta-3); }
 @media (max-width: 860px) { .mf-corpo { grid-template-columns: minmax(0, 1fr); } .mf-mapa { max-width: 280px; justify-self: center; } }
 @media (max-width: 640px) { .mf-fita { flex-wrap: wrap; gap: 0; } .mf-fita > button:not(.mf-play) { flex: 0 0 calc((100% - 48px) / 9); } .mf-fita > button span { width: 80%; } }
+/* No telemóvel, os anos todos cabem no ecrã: quadrados mais estreitos, sem deslizar */
+@media (max-width: 620px) {
+  .ic-grelha { min-width: 0; border-spacing: 1.5px 2px; }
+  .ic-grelha thead th:first-child { width: 7.4em; } .ic-grelha thead th { font-size: 0.7rem; } .ic-grelha thead th span { white-space: nowrap; }
+  .ic-grelha tbody th { font-size: 0.76rem; padding-right: 5px; } .ic-grelha td { height: 19px; border-radius: 2px; }
+}

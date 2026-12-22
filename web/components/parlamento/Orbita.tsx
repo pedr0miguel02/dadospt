@@ -21,7 +21,7 @@ export function Orbita({ partidos, iguais, inicial, fixo = false }: { partidos: 
     const i = outros.findIndex((o) => o.sigla === s);
     const p = pct(iguais[centro][s]) ?? 0;
     const a = Math.PI + ((i + 0.5) / outros.length) * 2 * Math.PI;
-    return { x: C + raio(p) * Math.cos(a), y: C + raio(p) * Math.sin(a), p };
+    return { x: +(C + raio(p) * Math.cos(a)).toFixed(1), y: +(C + raio(p) * Math.sin(a)).toFixed(1), p };
   };
   const ordem = outros.map((o) => ({ ...o, p: pct(iguais[centro][o.sigla]), n: iguais[centro][o.sigla][1] })).sort((a, b) => (b.p ?? 0) - (a.p ?? 0));
   return (
@@ -29,7 +29,7 @@ export function Orbita({ partidos, iguais, inicial, fixo = false }: { partidos: 
       <svg className="orb-mapa" viewBox={`0 0 ${L} ${L}`} role="group" aria-label={`Quem vota da mesma forma que ${centro}: ${ordem.map((o) => `${o.sigla} ${Math.round(o.p ?? 0)} %`).join(", ")}`}>
         {[25, 50, 75].map((p) => <g key={p}><circle cx={C} cy={C} r={raio(p)} className="orb-anel" /><text x={C - raio(p)} y={C + 5} textAnchor="middle" className="orb-rotulo">{p} %</text></g>)}
         <circle cx={C} cy={C} r={raio(0)} className="orb-anel orb-fora" />
-        {outros.map((o) => { const q = pos(o.sigla); return <line key={o.sigla} x1={C} y1={C} x2={q.x} y2={q.y} data-gp={o.sigla} className="orb-raio" style={{ strokeWidth: 1 + ((q.p ?? 0) / 100) * 7 }} />; })}
+        {outros.map((o) => { const q = pos(o.sigla); return <line key={o.sigla} x1={C} y1={C} x2={q.x} y2={q.y} data-gp={o.sigla} className="orb-raio" style={{ strokeWidth: +(1 + ((q.p ?? 0) / 100) * 7).toFixed(1) }} />; })}
         {partidos.map((o) => {
           const q = pos(o.sigla), eCentro = o.sigla === centro, r = eCentro ? 40 : 27;
           const s = SIMBOLO_GP[o.sigla];

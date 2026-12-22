@@ -17,7 +17,9 @@ export function DiasPlenario({ dias }: { dias: { data: string; a: number; r: num
   const q = Math.min((passo - 2) / cols, 7);
   const linhas = (n: number) => Math.ceil(n / cols);
   const [ma, mr] = [Math.max(...dias.map((d) => linhas(d.a))), Math.max(...dias.map((d) => linhas(d.r)))];
-  const y0 = ma * q + 6, H = y0 + mr * q + 26;
+  // Num ecrã estreito os quadrados ficavam do tamanho de um grão: passam a barras
+  const barras = q < 2.6, u = 170 / Math.max(1, Math.max(...dias.map((d) => d.a)) + Math.max(...dias.map((d) => d.r)));
+  const y0 = (barras ? Math.max(...dias.map((d) => d.a)) * u : ma * q) + 6, H = y0 + (barras ? Math.max(...dias.map((d) => d.r)) * u : mr * q) + 26;
   const d = dias[k];
   const mover = (e: React.PointerEvent<SVGSVGElement>) => { const r = e.currentTarget.getBoundingClientRect(); setK(Math.max(0, Math.min(dias.length - 1, Math.floor((e.clientX - r.left) / passo)))); };
   const meses = dias.map((x, i) => (i === 0 || x.data.slice(0, 7) !== dias[i - 1].data.slice(0, 7) ? i : -1)).filter((i) => i >= 0);
@@ -28,10 +30,17 @@ export function DiasPlenario({ dias }: { dias: { data: string; a: number; r: num
       <svg width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Votações em cada um dos ${dias.length} dias de votação da legislatura`} onPointerMove={mover} onPointerDown={mover}>
         <rect x={k * passo} width={passo} y={0} height={H - 18} rx={4} className="mg-foco" />
         {dias.map((x, i) => (
+          barras ? (
+          <g key={x.data}>
+            <rect className="dp2-a" x={i * passo + 0.5} width={Math.max(1.5, passo - 1)} y={y0 - 2 - x.a * u} height={x.a * u} rx={1} />
+            <rect className="dp2-r" x={i * passo + 0.5} width={Math.max(1.5, passo - 1)} y={y0 + 2} height={x.r * u} rx={1} />
+          </g>
+          ) : (
           <g key={x.data}>
             <path className="dp2-a" d={Array.from({ length: x.a }, (_, j) => `M${(i * passo + (passo - cols * q) / 2 + (j % cols) * q).toFixed(1)} ${(y0 - 3 - (Math.floor(j / cols) + 1) * q).toFixed(1)}h${(q - 1).toFixed(1)}v${(q - 1).toFixed(1)}h-${(q - 1).toFixed(1)}z`).join("")} />
             <path className="dp2-r" d={Array.from({ length: x.r }, (_, j) => `M${(i * passo + (passo - cols * q) / 2 + (j % cols) * q).toFixed(1)} ${(y0 + 3 + Math.floor(j / cols) * q).toFixed(1)}h${(q - 1).toFixed(1)}v${(q - 1).toFixed(1)}h-${(q - 1).toFixed(1)}z`).join("")} />
           </g>
+          )
         ))}
         {meses.map((i) => comRotulo.has(i) && i * passo < L - 30 && <text key={i} x={Math.min(i * passo + 2, L - 34)} y={H - 4}>{MES.format(data(dias[i].data)).replace(/\.| de /g, " ").replace(/\s+/g, " ").trim()}</text>)}
       </svg>

@@ -2,7 +2,6 @@
 .tg-seccao { margin-top: 64px; }
 .tg-seccao > .titulo-seccao { margin-bottom: 18px; }
 .tg-seccao > .ranking-nota { margin-top: 16px; }
-.tg-todos { font-size: 1.5rem; font-weight: 740; margin-bottom: 4px; }
 .tg-avisos { margin-bottom: 22px; }
 
 /* A rosa das posições */
@@ -28,7 +27,7 @@
 @media (max-width: 860px) { .rp { grid-template-columns: minmax(0, 1fr); } .rp-rosa { max-width: 460px; justify-self: center; } .rp-petala text { font-size: 15px; } .rp-ficha { min-height: 9.5em; } }
 
 /* O mapa e a nuvem */
-.nuv { display: grid; gap: 16px; }
+.nuv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .nuv-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; } .nuv-periodo { margin: 0; font-size: 0.92rem; color: var(--tinta-2); } .nuv-periodo a { white-space: nowrap; }
 .nuv-corpo { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: center; gap: 24px 48px; min-height: 420px; }
 .nuv-mapa { display: grid; gap: 14px; justify-items: center; }

@@ -122,10 +122,13 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
             style={{ fill: s.cor, opacity: realce && realce !== s.id ? 0.18 : 1 }}
           />
         )))}
-        {compacto && [...series].sort((a, b) => (b.valores[i] ?? -1) - (a.valores[i] ?? -1)).map((s, ordem) => {
+        {compacto && [...series].sort((a, b) => (b.valores[i] ?? -1) - (a.valores[i] ?? -1)).map((s) => {
           const v = s.valores[i];
+          // O número fica do lado da linha onde ela não passa
+          const aoLado = s.valores[x(i) > L - 60 ? i - 1 : i + 1];
+          const abaixo = v !== null && v !== undefined && aoLado !== null && aoLado !== undefined && aoLado > v && y(v) + 16 < A - M.b;
           return v !== null && v !== undefined && (
-            <text key={`v-${s.id}`} className="ele-eixo forte" x={x(i) > L - 60 ? x(i) - 8 : x(i) + 7} y={ordem === 0 ? y(v) - 8 : y(v) + 16} textAnchor={x(i) > L - 60 ? "end" : "start"}>
+            <text key={`v-${s.id}`} className="ele-eixo forte" x={x(i) > L - 60 ? x(i) - 8 : x(i) + 7} y={abaixo ? y(v) + 16 : y(v) - 8} textAnchor={x(i) > L - 60 ? "end" : "start"}>
               {numero(v, casas)}{unidade === "%" ? " %" : ""}
             </text>
           );

@@ -40,7 +40,7 @@ export function PorTerritorio({ dados, nome }: { dados: MapaDados; nome: string 
       {dados.nome && (
         <p className="por-territorio-medida">
           {/* Sem repetir a unidade quando o nome já a diz (ex.: "Dormidas por 100 habitantes") */}
-          {dados.unidade && !dados.nome.toLowerCase().includes(dados.unidade.toLowerCase()) ? `${dados.nome}, em ${dados.unidade}.` : `${dados.nome}.`}
+          {dados.unidade && !dados.nome.toLowerCase().includes(dados.unidade.toLowerCase()) && !(/^por /.test(dados.unidade) && / por (mil|cem|\d)/.test(dados.nome)) ? `${dados.nome}, ${/^por /.test(dados.unidade) ? "" : "em "}${dados.unidade}.` : `${dados.nome}.`}
         </p>
       )}
       <MapaTerritorio
