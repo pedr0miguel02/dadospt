@@ -1,6 +1,7 @@
 "use client";
 
 /** Os indicadores em pequenos gráficos, todos presos ao mesmo ano: passar por um deles muda o ano em toda a página. */
+import { TituloSeccao } from "@/components/TituloSeccao";
 import { memo, useMemo, useRef } from "react";
 
 import Link from "@/components/Ligacao";
@@ -11,6 +12,8 @@ const W = 300, A = 62;
 
 export const valorEm = (s: SerieMaquina, a: number): number | null => s.v[a - s.de] ?? null;
 export const escrever = (s: SerieMaquina, v: number) => `${numero(v, s.c)}${s.s}`;
+/** «% do emprego» não cabe ao lado de cada valor: fica «%» no valor e «% do emprego» no nome. */
+const partes = (s: SerieMaquina): [curto: string, base: string] => { const m = /^(\s*[%‰])\s(.+)$/.exec(s.s); return m ? [m[1], `${m[1].trim()} ${m[2]}`] : [s.s, ""]; };
 /** O último ano com valor até ao ano pedido (o ano de comparação pode ainda não ter saído). */
 export function ateAo(s: SerieMaquina, a: number): number | null {
   for (let x = Math.min(a, s.de + s.v.length - 1); x >= s.de; x--) if (valorEm(s, x) !== null) return x;
@@ -47,12 +50,13 @@ const Quadro = memo(function Quadro({ s, ano, com, min, max, onAno }: { s: Serie
     if (a >= min && a <= max) onAno(a);
   };
   const ultimoAno = s.de + s.v.length - 1;
+  const [curto, base] = partes(s);
   return (
     <li className="mq-quadro" data-sem={vA === null || undefined}>
-      <h3>{s.h ? <Link href={s.h}>{s.n}</Link> : s.n}</h3>
+      <h3>{s.h ? <Link href={s.h}>{s.n}</Link> : s.n}{base && <small>, {base}</small>}</h3>
       <div className="mq-par">
-        <b>{vA === null ? <small>{ano < s.de ? `desde ${s.de}` : ano > ultimoAno ? `até ${ultimoAno}` : "sem valor"}</small> : escrever(s, vA)}</b>
-        {vB !== null && anoB !== ano && <span>{escrever(s, vB)}<small>{anoB}</small></span>}
+        <b>{vA === null ? <small>{ano < s.de ? `desde ${s.de}` : ano > ultimoAno ? `até ${ultimoAno}` : "sem valor"}</small> : `${numero(vA, s.c)}${curto}`}</b>
+        {vB !== null && anoB !== ano && <span>{numero(vB, s.c)}{curto}<small>{anoB}</small></span>}
       </div>
       <div className="mq-traco" ref={caixa} data-sem-dica onPointerMove={(e) => { if (e.pointerType === "mouse" || e.buttons) mover(e); }} onPointerDown={mover}>
         <svg data-denso viewBox={`0 0 ${W} ${A}`} preserveAspectRatio="none" aria-hidden="true"><path d={area} className="a" /><path d={linha} className="l" vectorEffect="non-scaling-stroke" /></svg>
@@ -72,7 +76,7 @@ export function Quadros({ series, ano, com, min, max, onAno }: { series: SerieMa
         if (!l.length) return null;
         return (
           <section key={g.id} id={`mq-${g.id}`} aria-labelledby={`mq-t-${g.id}`}>
-            <h2 id={`mq-t-${g.id}`} className="titulo-seccao">{g.nome}<small>{ano}</small></h2>
+            <TituloSeccao id={`mq-t-${g.id}`}>{g.nome} <small>em {ano}</small></TituloSeccao>
             <ul>{l.map((s) => <Quadro key={s.id} s={s} ano={ano} com={com} min={min} max={max} onAno={onAno} />)}</ul>
           </section>
         );

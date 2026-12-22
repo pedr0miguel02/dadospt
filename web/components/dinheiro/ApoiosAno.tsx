@@ -1,6 +1,7 @@
 "use client";
 
 /** Os apoios públicos de um ano: as colunas dos anos (para escolher), quem dá em blocos que se abrem, e os maiores apoios com a finalidade. */
+import { TituloSeccao } from "@/components/TituloSeccao";
 import { useEffect, useMemo, useState } from "react";
 
 import { Blocos, type BlocoAberto } from "@/components/graficos/Blocos";
@@ -70,12 +71,12 @@ export function ApoiosAno({ anos, inicial }: { anos: ResumoAno[]; inicial: AnoAp
         </div>
       </section>
       <section aria-labelledby="apo-quem" className={d ? undefined : "apo-espera"}>
-        <h2 id="apo-quem" className="titulo-seccao">Quem dá, em {visto.ano}</h2>
+        <TituloSeccao id="apo-quem">Quem dá, em {visto.ano}</TituloSeccao>
         <Blocos key={visto.ano} blocos={blocos} formatar={euros} rotulo="Entidades públicas, pelo valor dos apoios que deram" aberto={aberto} aoAbrir={setAberto} />
       </section>
       <section aria-labelledby="apo-recebe" className={d ? undefined : "apo-espera"}>
         <div className="apo-cabeca">
-          <h2 id="apo-recebe" className="titulo-seccao">{lista === "recebe" ? "Quem mais recebe" : "Os maiores apoios"}, em {visto.ano}</h2>
+          <TituloSeccao id="apo-recebe">{lista === "recebe" ? "Quem mais recebe" : "Os maiores apoios"}, em {visto.ano}</TituloSeccao>
           <Seletor legenda="Mostrar" valor={lista} onMudar={(v) => { setLista(v as "recebe" | "maiores"); setMais(false); }} opcoes={[{ valor: "recebe", rotulo: "Por entidade" }, { valor: "maiores", rotulo: "Apoio a apoio" }]} />
         </div>
         <ol className="din-lista larga">

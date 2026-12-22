@@ -48,16 +48,16 @@ export function ContasSalario({ perfil, taxa, mesTaxa, imt, selo }: { perfil: Pe
         <label className="cts-campo">
           <span>Salário bruto por mês</span>
           <output>{eur(bruto)}</output>
-          <input type="range" className="sim-deslizar" min={SALARIO_MINIMO} max={6000} step={10} value={bruto} onChange={(e) => setBruto(Number(e.target.value))} aria-valuetext={eur(bruto)}
+          <input type="range" data-sem-imagem="" className="sim-deslizar" min={SALARIO_MINIMO} max={6000} step={10} value={bruto} onChange={(e) => setBruto(Number(e.target.value))} aria-valuetext={eur(bruto)}
             style={{ "--p": `${((bruto - SALARIO_MINIMO) / (6000 - SALARIO_MINIMO)) * 100}%` } as React.CSSProperties} />
-          <small><i>{eur(SALARIO_MINIMO)}, o salário mínimo</i><i>{eur(6000)}</i></small>
+          <small data-sem-imagem=""><i>{eur(SALARIO_MINIMO)}, o salário mínimo</i><i>{eur(6000)}</i></small>
         </label>
         <label className="cts-campo">
           <span>Preço da casa</span>
           <output>{eur(casa)}</output>
-          <input type="range" className="sim-deslizar" min={50_000} max={600_000} step={5000} value={casa} onChange={(e) => setCasa(Number(e.target.value))} aria-valuetext={eur(casa)}
+          <input type="range" data-sem-imagem="" className="sim-deslizar" min={50_000} max={600_000} step={5000} value={casa} onChange={(e) => setCasa(Number(e.target.value))} aria-valuetext={eur(casa)}
             style={{ "--p": `${((casa - 50_000) / 550_000) * 100}%` } as React.CSSProperties} />
-          <small><i>{eur(50_000)}</i><i>{eur(600_000)}</i></small>
+          <small data-sem-imagem=""><i>{eur(50_000)}</i><i>{eur(600_000)}</i></small>
         </label>
         <p className="cts-nota">
           Solteiro, sem filhos, no continente. Crédito de {numero(PARTE_FINANCIADA * 100, 0)} % do preço a {ANOS} anos, com a taxa média dos novos créditos em {mesTaxa}: {numero(taxa, 2)} %.

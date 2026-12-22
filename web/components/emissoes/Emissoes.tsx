@@ -4,6 +4,7 @@
  * As emissões de cada fábrica, central e companhia aérea portuguesa, ano a ano: o mapa (a área de cada círculo é o que a instalação
  * emitiu), as camadas por setor, que servem de régua dos anos, e a lista das que mais emitem, que troca de ordem à medida que os anos passam.
  */
+import { TituloSeccao } from "@/components/TituloSeccao";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AreasEmpilhadas, type Camada } from "@/components/graficos/AreasEmpilhadas";
@@ -97,7 +98,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
         </figure>
       </div>
       <section aria-labelledby="emi-quem">
-        <h2 id="emi-quem" className="titulo-seccao">Quem mais emite{setor ? `: ${dados.setores[setor].toLowerCase()}` : ""}, em {anos[k]}</h2>
+        <TituloSeccao id="emi-quem">Quem mais emite{setor ? `: ${dados.setores[setor].toLowerCase()}` : ""}, em {anos[k]}</TituloSeccao>
         <div className="emi-corrida" style={{ height: Math.min(12, topo.length) * 42 }}>
           {corrida.map((i) => {
             const p = lugar.get(i) ?? 99, v = i.v[k] ?? 0, dentro = p < 12;
