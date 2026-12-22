@@ -21,8 +21,5 @@ def tudo(c, desde=0):
     t = d['Dimensoes']['Categoria_Dim'][0]
     for k in t:
         if k.startswith('Dim_Num1_') and int(k[-4:]) >= desde: ler(f'ine-{c}-{k[-4:]}.json', f'{I}pindica.jsp?op=2&varcd={c}&Dim1={k[9:]}&lang=PT')
-with cf.ThreadPoolExecutor(3) as ex:
-    f = {c: ex.submit(tudo, c) for c in ['0014353', '0014359', '0014354', '0014355']}
-    for c, x in f.items():
-        try: x.result()
-        except Exception as e: print(c, 'erro', e, flush=True)
+for a in range(2014, 2024):
+    ler(f'ine-0008273-{a}.json', f'{I}pindica.jsp?op=2&varcd=0008273&Dim1=S7A{a}&Dim3=T&Dim4=T&lang=PT')
