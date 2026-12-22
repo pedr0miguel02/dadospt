@@ -161,7 +161,7 @@ function Longa({ dados, paises, com, aoEscolher }: { dados: DadosPrecos; paises:
           <path d={linha(com)} className="com" /><path d={linha("PT")} className="pt" />
           <line x1={x(k)} x2={x(k)} y1={0} y2={A} className="cursor" />
           {b !== null && <circle cx={x(k)} cy={y(b)} r={5} className="com" />}{a !== null && <circle cx={x(k)} cy={y(a)} r={6} className="pt" />}
-          {anos.map((t, i) => (i % 5 === 0 || i === k ? <text key={t} x={Math.min(Math.max(x(i), 14), L - D - 2)} y={A + 20} textAnchor="middle" className={i === k ? "ativo" : "ano"} display={i !== k && Math.abs(i - k) < 2 ? "none" : undefined}>{t}</text> : null))}
+          {anos.map((t, i) => (i % 5 === 0 || i === k ? <text key={t} x={Math.min(Math.max(x(i), 14), D > 20 ? L - D : L - 17)} y={A + 20} textAnchor="middle" className={i === k ? "ativo" : "ano"} display={i !== k && Math.abs(i - k) < 2 ? "none" : undefined}>{t}</text> : null))}
           {D > 20 && nomes.map((q) => <text key={q.g} x={L - D + 10} y={q.y + 5} className={`nome ${q.g === "PT" ? "pt" : q.g === com ? "com" : "ue"}`}>{q.nome}</text>)}
         </svg>
       </div>
