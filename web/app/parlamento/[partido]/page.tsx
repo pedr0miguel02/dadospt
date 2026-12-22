@@ -76,7 +76,7 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
           <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(d.atualizado)}.</p>
           <nav className="pt-outros" aria-label="Outros partidos">{partidos.map((q) => q.sigla === p.sigla ? <span key={q.sigla} aria-current="page" title={q.nome}><SimboloGrupo sigla={q.sigla} altura={20} /><span className="sr-only">{q.nome}</span></span> : <Link key={q.sigla} href={`/parlamento/${q.slug}`} title={q.nome}><SimboloGrupo sigla={q.sigla} altura={20} /><span className="sr-only">{q.nome}</span></Link>)}</nav>
         </header>
-        <AvisoParagem />
+        <AvisoParagem partes={["votacoes", "escrutinio", "perfil"]} />
 
         <section className="parlamento-seccao" aria-labelledby="pt-analise">
           <TituloSeccao id="pt-analise">O que os números dizem<Info sobre="esta análise">Frases escritas automaticamente a partir dos registos da Assembleia e dos resultados eleitorais, com as mesmas regras para todos os partidos.</Info></TituloSeccao>

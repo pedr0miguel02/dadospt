@@ -148,7 +148,7 @@ export default function PaginaPresidente() {
           </p>
           <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(d.atualizado)}.</p>
         </header>
-        <AvisoParagem />
+        <AvisoParagem partes={["decretos"]} />
 
         <section className="pr-topo" aria-label="O Presidente em funções">
           <div className="governo-pm pr-atual-caixa">

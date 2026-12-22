@@ -49,7 +49,7 @@ export default function AgendaParlamento() {
           </p>
           {a && <p className="parlamento-nota">Agenda publicada pela Assembleia da República, verificada a {dataHora(a.atualizado)}.</p>}
         </header>
-        <AvisoParagem />
+        <AvisoParagem partes={["agenda", "comissoes"]} />
 
         {a && (
           <section className="parlamento-seccao" aria-labelledby="ag-agenda">

@@ -69,7 +69,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
         )}
         <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(dados.atualizado)}.</p>
       </header>
-      <AvisoParagem />
+      <AvisoParagem partes={["orcamento", "votacoes"]} />
 
       {votos.length > 0 && (
         <section className="oe-votacoes" aria-label="Votação da proposta de lei">

@@ -265,7 +265,7 @@ export default function Parlamento() {
           </p>
           <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(d.atualizado)}.</p>
         </header>
-        <AvisoParagem />
+        <AvisoParagem partes={["votacoes", "agenda", "comissoes", "escrutinio", "perfil"]} />
 
         <section className="parlamento-seccao parlamento-primeira" aria-label="Composição">
           <Hemiciclo grupos={grupos} deputados={deputados} />

@@ -62,7 +62,14 @@ jobs:
               linhas.append(f"| `{s['id']}` | {s['nome']} | {tipo} | {s['fonte']} | {inicio:%Y-%m-%d} | {(s.get('mensagem_estado') or '').replace('|', '/')[:160]} |")
           # As outras recolhas: ficheiro, campo com a data da última leitura e quantos dias pode ter
           RECOLHAS = [
-              ("parlamento/legislatura.json", "ultima_verificacao", 3, "Parlamento (dados abertos da Assembleia)"),
+              ("parlamento/legislatura.json", "ultima_verificacao", 3, "Parlamento (deputados, iniciativas e votações)"),
+              ("parlamento/legislatura.json", "atualizado", 21, "Parlamento (iniciativas e votações sem registos novos: o endereço guardado ainda serve?)"),
+              ("parlamento/agenda.json", "lido", 3, "Parlamento (agenda)"),
+              ("parlamento/comissoes.json", "lido", 3, "Parlamento (comissões)"),
+              ("parlamento/presidente.json", "atualizado", 3, "Parlamento (decretos e decisão do Presidente)"),
+              ("parlamento/escrutinio.json", "atualizado", 3, "Parlamento (perguntas ao Governo e petições)"),
+              ("parlamento/perfil.json", "atualizado", 3, "Parlamento (perfil dos deputados)"),
+              ("parlamento/orcamento.json", "atualizado", 3, "Parlamento (alterações ao Orçamento)"),
               ("parlamento/diario-republica.json", "atualizado", 7, "Diário da República"),
               ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
               ("contratos/lupa.json", "atualizado", 21, "Contratos à lupa (Portal BASE)"),

@@ -214,41 +214,33 @@ def _ler_json(texto: str):
 
 
 def _ficheiro(cliente: Cliente, pagina: str, prefixo: str, com_sigla: bool, tamanho: int | None = None):
-    from .parlamento import endereco_json, pasta_mais_recente
-    sigla, pasta = pasta_mais_recente(cliente.obter(pagina).texto)
-    pag = cliente.obter(pasta).texto
-    if com_sigla:
-        url = endereco_json(pag, prefixo, sigla)
-    else:
-        nome = f"{prefixo}_json.txt"
-        url = next((html.unescape(h) for h in re.findall(r'href="([^"]+)"', pag) if f"fich={nome}" in html.unescape(h)), None)
-        if not url or not url.startswith("https://app.parlamento.pt/"):
-            raise ValueError(f"página sem o ficheiro {nome}")
+    from .parlamento_ficheiros import ficheiro
+
+    sigla, url = ficheiro(cliente, pagina, prefixo, com_sigla)
     return sigla, _ler_json(cliente.obter(url, tamanho_maximo=tamanho).texto)
 
 
-def recolher(cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
-    """Atualiza a agenda e as comissões (em todas as recolhas). Devolve True se algo mudou."""
-    agora = agora or datetime.now(timezone.utc)
-    hoje = agora.astimezone(LISBOA).date()
-    cliente = cliente or Cliente(tempo_limite=300)
-    mudou = False
-
+def _recolher_agenda(cliente: Cliente, agora: datetime, hoje: date) -> bool:
     _, eventos = _ficheiro(cliente, PAGINA_AGENDA, "AgendaParlamentar", com_sigla=False)
     lista = agenda(eventos if isinstance(eventos, list) else [], hoje)
     if not lista:
         raise ValueError("agenda vazia")
     antigo = json.loads(SAIDA_AGENDA.read_text(encoding="utf-8")) if SAIDA_AGENDA.exists() else {}
-    if antigo.get("eventos") != lista:
+    mudou = antigo.get("eventos") != lista
+    momento = agora.strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Sem alterações, grava-se uma vez por dia, só para o site saber que a agenda foi lida
+    if mudou or (antigo.get("lido") or "")[:10] != momento[:10]:
         _gravar(SAIDA_AGENDA, {"eventos": lista, "fonte": "Assembleia da República", "url": URL_AGENDA_PUBLICA,
-                               "atualizado": agora.strftime("%Y-%m-%dT%H:%M:%SZ")})
-        mudou = True
+                               "atualizado": momento if mudou else antigo["atualizado"], "lido": momento})
     print(f"Agenda da AR: {len(lista)} acontecimentos{' (sem alterações)' if not mudou else ''}.")
+    return mudou
 
+
+def _recolher_comissoes(cliente: Cliente, agora: datetime, hoje: date) -> bool:
     antigo = json.loads(SAIDA_COMISSOES.read_text(encoding="utf-8")) if SAIDA_COMISSOES.exists() else {}
     lido = antigo.get("lido")
     if lido and agora - datetime.fromisoformat(lido.replace("Z", "+00:00")) < INTERVALO_ORGAOS and antigo.get("dia") == hoje.isoformat():
-        return mudou
+        return False
     sigla, orgaos = _ficheiro(cliente, PAGINA_ORGAOS, "OrgaoComposicao", com_sigla=True, tamanho=TAMANHO_ORGAOS)
     lista_c = comissoes(orgaos, hoje)
     if len([c for c in lista_c if c["tipo"] == "permanente"]) < 8:
@@ -257,3 +249,20 @@ def recolher(cliente: Cliente | None = None, agora: datetime | None = None) -> b
                               "url": PAGINA_ORGAOS, "dia": hoje.isoformat(), "lido": agora.strftime("%Y-%m-%dT%H:%M:%SZ")})
     print(f"Comissões da AR: {len(lista_c)} comissões.")
     return True
+
+
+def recolher(cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
+    """Atualiza a agenda e as comissões (em todas as recolhas). Devolve True se algo mudou. Uma não depende da outra: se
+    uma falhar, lê-se a outra e só depois se dá o erro."""
+    agora = agora or datetime.now(timezone.utc)
+    hoje = agora.astimezone(LISBOA).date()
+    cliente = cliente or Cliente(tempo_limite=300)
+    mudou, erros = False, []
+    for parte in (_recolher_agenda, _recolher_comissoes):
+        try:
+            mudou = parte(cliente, agora, hoje) or mudou
+        except Exception as e:  # noqa: BLE001 - a outra parte continua
+            erros.append(e)
+    if erros:
+        raise erros[0]
+    return mudou

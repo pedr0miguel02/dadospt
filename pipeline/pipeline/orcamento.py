@@ -7,7 +7,6 @@ Só contagens e percentagens simples das votações publicadas; os títulos das 
 
 from __future__ import annotations
 
-import html
 import re
 from collections import Counter, defaultdict
 
@@ -139,16 +138,10 @@ def resumo(propostas: list[dict], ano: int) -> dict:
 
 def ficheiros_da_legislatura(cliente: Cliente) -> list[tuple[int, str]]:
     """(ano, endereço) das propostas de alteração de cada Orçamento na pasta da legislatura mais recente."""
-    from .parlamento import pasta_mais_recente
+    from .parlamento_ficheiros import ficheiros
 
-    _, pasta = pasta_mais_recente(cliente.obter(PAGINA).texto)
-    pagina = cliente.obter(pasta).texto
-    res = {}
-    for href in re.findall(r'href="([^"]+)"', pagina):
-        h = html.unescape(href)
-        m = re.search(r"fich=OEPropostasAlteracao(\d{4})Or_json\.txt", h)
-        if m and h.startswith("https://app.parlamento.pt/"):
-            res[int(m.group(1))] = h
+    _, lista = ficheiros(cliente, PAGINA, r"OEPropostasAlteracao\d{4}Or_json\.txt")
+    res = {int(re.search(r"\d{4}", nome).group()): url for nome, url in lista.items()}
     return sorted(res.items())
 
 

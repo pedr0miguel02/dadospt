@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import date
+import json
+from datetime import date, datetime, timezone
+
+import pytest
 
 from pipeline import parlamento_agenda as pa
 
@@ -65,3 +68,28 @@ def test_comissoes():
     assert s["presidente"] == {"nome": "A", "grupo": "PSD"} and s["vices"] == [{"nome": "B", "grupo": "PS"}]
     assert s["reunioes"] == 1 and s["ultima"] == "2026-12-10" and s["proxima"] == "2026-12-17 14:00"
     assert r[1]["tipo"] == "inquerito"
+
+
+def test_uma_parte_a_falhar_nao_impede_a_outra(monkeypatch):
+    lidas = []
+
+    def falha(*_):
+        raise ValueError("agenda recusada")
+
+    monkeypatch.setattr(pa, "_recolher_agenda", falha)
+    monkeypatch.setattr(pa, "_recolher_comissoes", lambda *_: lidas.append(1) or True)
+    with pytest.raises(ValueError, match="agenda recusada"):
+        pa.recolher(cliente=object())
+    assert lidas == [1]
+
+
+def test_agenda_sem_alteracoes_grava_so_o_dia_da_leitura(monkeypatch, tmp_path):
+    saida = tmp_path / "agenda.json"
+    monkeypatch.setattr(pa, "SAIDA_AGENDA", saida)
+    monkeypatch.setattr(pa, "_ficheiro", lambda *a, **k: (None, [{}]))
+    monkeypatch.setattr(pa, "agenda", lambda *_: [{"id": 1}])
+    dia1, dia2 = (datetime(2026, 12, d, 9, tzinfo=timezone.utc) for d in (21, 22))
+    assert pa._recolher_agenda(None, dia1, dia1.date()) is True
+    assert pa._recolher_agenda(None, dia2, dia2.date()) is False
+    d = json.loads(saida.read_text(encoding="utf-8"))
+    assert (d["atualizado"][:10], d["lido"][:10]) == ("2026-12-21", "2026-12-22")

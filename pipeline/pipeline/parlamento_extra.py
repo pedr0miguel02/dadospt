@@ -351,13 +351,12 @@ def peticoes(lista: list[dict]) -> dict:
 # --- Recolha ------------------------------------------------------------------------------------------
 
 def _descarregar(cliente: Cliente, chave: str, sigla: str):
-    from .parlamento import _ler_json, endereco_json, pasta_mais_recente
+    from .parlamento import _ler_json
+    from .parlamento_ficheiros import ficheiro
 
-    pagina, prefixo = PAGINAS_EXTRA[chave]
-    s, pasta = pasta_mais_recente(cliente.obter(pagina).texto)
+    s, url = ficheiro(cliente, *PAGINAS_EXTRA[chave])
     if s != sigla:
         raise ValueError(f"{chave}: legislatura {s} em vez de {sigla}")
-    url = endereco_json(cliente.obter(pasta).texto, prefixo, sigla)
     return _ler_json(cliente.obter(url, tamanho_maximo=TAMANHO_EXTRA).texto)
 
 

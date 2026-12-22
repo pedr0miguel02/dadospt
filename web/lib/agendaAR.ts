@@ -24,7 +24,7 @@ export interface EventoAR {
   pontos?: string[];
 }
 
-export interface AgendaAR { eventos: EventoAR[]; fonte: string; url: string; atualizado: string }
+export interface AgendaAR { eventos: EventoAR[]; fonte: string; url: string; atualizado: string; lido?: string }
 
 export interface ComissaoAR {
   id: number | null;

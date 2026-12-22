@@ -11,7 +11,6 @@ import json
 import pytest
 
 from pipeline import parlamento
-from pipeline.rede import PedidoInvalido
 
 PAGINA = """
 <div class="archive-item"><a title="Pasta XVII Legislatura" class="TextoRegular" href="/Cidadania/Paginas/DAIniciativas.aspx?t=1&amp;Path=aaa">XVII Legislatura</a></div>
@@ -38,18 +37,6 @@ def test_pasta_mais_recente():
 def test_pasta_mais_recente_sem_pastas():
     with pytest.raises(ValueError):
         parlamento.pasta_mais_recente("<p>nada</p>")
-
-
-def test_endereco_json():
-    url = parlamento.endereco_json(PASTA, "Iniciativas", "XVII")
-    assert url == "https://app.parlamento.pt/webutils/docs/doc.txt?path=y&fich=IniciativasXVII_json.txt&Inline=true"
-    with pytest.raises(ValueError):
-        parlamento.endereco_json(PASTA, "InformacaoBase", "XVII")
-
-
-def test_endereco_json_fora_da_ar():
-    with pytest.raises(ValueError):
-        parlamento.endereco_json('<a href="https://exemplo.com/?fich=IniciativasXVII_json.txt">x</a>', "Iniciativas", "XVII")
 
 
 def test_posicoes():
@@ -167,39 +154,3 @@ def test_em_funcoes_cargo_na_mesa():
     a, b = parlamento.em_funcoes(base)
     assert (a["cargo"], a["cargo_desde"]) == ("Vice-Presidente", "2025-09-22")
     assert "cargo" not in b
-
-
-def _cliente_falso(paginas):
-    class C:
-        pedidos = []
-        def obter(self, url, **_):
-            self.pedidos.append(url)
-            r = paginas.get(url)
-            if r is None:
-                raise PedidoInvalido(f"HTTP 403 em {url}")
-            return type("R", (), {"texto": r})()
-    return C()
-
-
-def test_recolher_usa_o_endereco_guardado_quando_a_pagina_recusa(tmp_path, monkeypatch):
-    """Se a página que lista os ficheiros recusar o pedido, lê-se o ficheiro pelo endereço guardado."""
-    saida = tmp_path / "legislatura.json"
-    fich = {"base": "https://app.parlamento.pt/b", "iniciativas": "https://app.parlamento.pt/i"}
-    saida.write_text(json.dumps({"legislatura": {"sigla": "XVII"}, "enderecos": fich}), encoding="utf-8")
-    monkeypatch.setattr(parlamento, "SAIDA", saida)
-    monkeypatch.setattr(parlamento, "atualizar_governo", lambda *a: None)
-    vistos = {}
-    def compor(base, ini):
-        vistos.update(base=base, ini=ini)
-        raise RuntimeError("chega")
-    monkeypatch.setattr(parlamento, "compor", compor)
-    with pytest.raises(RuntimeError, match="chega"):
-        parlamento.recolher(forcar=True, cliente=_cliente_falso({fich["base"]: '{"a": 1}', fich["iniciativas"]: "[2]"}))
-    assert vistos == {"base": {"a": 1}, "ini": [2]}
-
-
-def test_recolher_sem_endereco_guardado_falha(tmp_path, monkeypatch):
-    monkeypatch.setattr(parlamento, "SAIDA", tmp_path / "legislatura.json")
-    monkeypatch.setattr(parlamento, "atualizar_governo", lambda *a: None)
-    with pytest.raises(PedidoInvalido):
-        parlamento.recolher(forcar=True, cliente=_cliente_falso({}))

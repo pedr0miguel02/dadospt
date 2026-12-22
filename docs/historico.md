@@ -17,6 +17,20 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O Parlamento volta a atualizar-se (22 de dezembro de 2026)
+
+- **Os endereços dos ficheiros** da Assembleia ficam em `data/parlamento/enderecos.json` (nome do ficheiro → endereço em
+  app.parlamento.pt), para todas as recolhas: `parlamento_ficheiros.py`. Quando a página que os lista responde, atualizam-se; quando
+  recusa (403 desde 17 dez.), usam-se os guardados. Já lá estão `InformacaoBaseXVII_json.txt` (deputados e grupos) e
+  `IniciativasXVII_json.txt` (iniciativas e votações), copiados à mão da página, e a recolha voltou a correr com eles.
+- **Faltam** os endereços de: `AgendaParlamentar_json.txt`, `OrgaoComposicaoXVII_json.txt`, `DiplomasXVII_json.txt`,
+  `RequerimentosXVII_json.txt`, `PeticoesXVII_json.txt`, `RegistoBiograficoXVII_json.txt` e
+  `OEPropostasAlteracao2026Or_json.txt` / `2027`. Basta copiar a ligação de cada um para o ficheiro. Esses dados são de 17 dez.
+- **Aviso por página**: `AvisoParagem` diz só os conjuntos parados que a página mostra. A agenda e as comissões deixam de depender uma
+  da outra; a agenda guarda também o dia em que foi lida (`lido`).
+- **Resumo das falhas**: um prazo para cada ficheiro da Assembleia, e outro (21 dias) para as votações sem registos novos: não se sabe
+  se o endereço guardado continua a servir a versão mais recente do ficheiro.
+
 ## O movimento e o espaço das páginas (22 de dezembro de 2026)
 
 - **Movimento num só sítio** (`lib/movimento.ts`, ligado em `components/Movimento.tsx`): quando um gráfico chega ao ecrã, as linhas

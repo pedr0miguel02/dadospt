@@ -35,7 +35,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from .rede import Cliente, FonteIndisponivel, PedidoInvalido
+from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "parlamento" / "legislatura.json"
@@ -90,18 +90,6 @@ def pasta_mais_recente(pagina: str) -> tuple[str, str]:
     sigla, href = max(pastas, key=lambda x: romano(x[0]))
     href = html.unescape(href)
     return sigla, href if href.startswith("http") else BASE + href
-
-
-def endereco_json(pagina: str, prefixo: str, sigla: str) -> str:
-    """O endereço do ficheiro JSON (prefixo + sigla + "_json.txt") na página de uma pasta."""
-    nome = f"{prefixo}{sigla}_json.txt"
-    for href in re.findall(r'href="([^"]+)"', pagina):
-        h = html.unescape(href)
-        if f"fich={nome}" in h:
-            if not h.startswith("https://app.parlamento.pt/"):
-                raise ValueError(f"endereço inesperado para {nome}: {h[:120]}")
-            return h
-    raise ValueError(f"página sem o ficheiro {nome}")
 
 
 def _ler_json(texto: str):
@@ -346,25 +334,16 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     cliente = cliente or Cliente(tempo_limite=300)
     # O Governo vem de outro site: não depende de a Assembleia responder
     atualizar_governo(cliente, agora)
+    from .parlamento_ficheiros import ficheiro
+
     ficheiros = {}
     sigla_leg = None
-    enderecos: dict[str, str] = {}
-    guardados = antigo.get("enderecos") or {}
     for chave, (pagina, prefixo) in PAGINAS.items():
-        try:
-            sigla, pasta = pasta_mais_recente(cliente.obter(pagina).texto)
-            sigla_leg = sigla_leg or sigla
-            if sigla != sigla_leg:
-                raise ValueError(f"legislaturas diferentes nas duas páginas ({sigla_leg} e {sigla})")
-            url = endereco_json(cliente.obter(pasta).texto, prefixo, sigla)
-        except (PedidoInvalido, FonteIndisponivel):
-            # A página que lista os ficheiros não respondeu: serve o endereço do próprio ficheiro de dados
-            # abertos, lido nessa página da última vez que respondeu (é noutro servidor da Assembleia).
-            url = guardados.get(chave)
-            if not url or not url.startswith("https://app.parlamento.pt/"):
-                raise
-            sigla_leg = sigla_leg or (antigo.get("legislatura") or {}).get("sigla")
-        enderecos[chave] = url
+        # (a página que lista os ficheiros recusa pedidos automáticos desde 17 dez. 2026: ver parlamento_ficheiros.py)
+        sigla, url = ficheiro(cliente, pagina, prefixo)
+        sigla_leg = sigla_leg or sigla
+        if sigla != sigla_leg:
+            raise ValueError(f"legislaturas diferentes nas duas páginas ({sigla_leg} e {sigla})")
         maximo = TAMANHO_INICIATIVAS if chave == "iniciativas" else None
         ficheiros[chave] = _ler_json(cliente.obter(url, tamanho_maximo=maximo).texto)
     dados = compor(ficheiros["base"], ficheiros["iniciativas"])
@@ -378,14 +357,13 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
         d["foto"] = bool(d.get("id")) and (FOTOS / f"{d['id']}.webp").exists()
     if novas:
         print(f"Parlamento: {novas} fotografias novas.")
-    mudou = {k: v for k, v in antigo.items() if k not in ("ultima_verificacao", "atualizado", "enderecos")} != {**dados, "fonte": "Assembleia da República", "url": PAGINA_DADOS}
+    mudou = {k: v for k, v in antigo.items() if k not in ("ultima_verificacao", "atualizado")} != {**dados, "fonte": "Assembleia da República", "url": PAGINA_DADOS}
     saida = {
         **dados,
         "fonte": "Assembleia da República",
         "url": PAGINA_DADOS,
         "atualizado": agora.strftime("%Y-%m-%dT%H:%M:%SZ") if mudou or not antigo.get("atualizado") else antigo["atualizado"],
         "ultima_verificacao": agora.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "enderecos": enderecos,
     }
     _gravar(SAIDA, saida)
     from . import parlamento_extra
