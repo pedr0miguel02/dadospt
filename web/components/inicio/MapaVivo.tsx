@@ -30,7 +30,7 @@ export function MapaVivo({ medidas, codigos, slugs, children }: { medidas: Medid
     setReduzido(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     // O desenho dos concelhos só se carrega depois de a página estar pronta (e de a animação de entrada acabar)
     const ir = () => geometria("concelho", null, false).then(setGeo);
-    const espera = document.documentElement.hasAttribute("data-intro") ? 4200 : 250;
+    const espera = document.documentElement.hasAttribute("data-intro") ? Math.max(250, 2900 - performance.now()) : 250;
     const t = window.setTimeout(ir, espera);
     const obs = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { threshold: 0.25 });
     if (raiz.current) obs.observe(raiz.current);

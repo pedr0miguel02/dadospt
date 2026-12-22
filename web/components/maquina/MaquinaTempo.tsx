@@ -130,7 +130,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
     const x = q.ate ? ateAo(s, ano) : valorEm(s, ano) === null ? null : ano, y = ateAo(s, com);
     if (x === null || y === null || x === y) return [];
     const a = valorEm(s, x)!, b = valorEm(s, y)!;
-    const esc = (v: number) => `${numero(v, s.c)}${s.s.replace(/ ‰/, "")}`;
+    const esc = (v: number) => `${numero(v, s.c)}${s.s.replace(/ ‰/, "").replace(/^ /, NB)}`;
     const [t1, forte, t2] = q.f(esc(a), esc(b), a, b);
     const troca = (t: string) => t.replace("{B}", y === ultimo || (com === ultimo && y >= ultimo - 2) ? "Hoje" : `Em ${y}`).replace("{X}", String(x)).replace("{Y}", String(y));
     return [{ id: q.id, t1: troca(t1), forte, t2: troca(t2) }];

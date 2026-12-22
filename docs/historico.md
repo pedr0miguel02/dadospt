@@ -25,6 +25,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - A lista dos produtos escolhe o que se vê no mapa e na fila de bandeiras; carregar num país do mapa ou numa bandeira troca o país que se
   compara com Portugal em toda a página.
 - **Imagens para partilhar em colunas**: um subtítulo já não fica sozinho no fim de uma coluna (`lib/imagemSeccao.ts`).
+- **Página inicial**: o mapa dos concelhos aparece logo que a abertura acaba (esperava mais um segundo e meio do que era preciso).
+- **Endereço que não existe**: a página passa a ter a procura e as sete áreas do site, em vez de só um aviso.
+- **Mapa do tempo**: o valor das Flores já não fica meio tapado pela lista das camadas nos ecrãs de 1440 px.
 
 ## De onde vem a eletricidade (22 de dezembro de 2026)
 

@@ -286,7 +286,8 @@ export class Motor {
     c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
     for (const p of pontos) {
       if (n >= maximo) break;
-      const x = this.px(p.lon), y = this.py(p.lat);
+      // Um valor meio tapado pela lista das camadas chega-se um pouco para a direita
+      const x0 = this.px(p.lon), y = this.py(p.lat), m0 = this.margens[0], x = m0 > 100 && x0 > m0 - 24 && x0 < m0 + 4 ? m0 + 4 : x0;
       if (x < -20 || y < -20 || x > this.w + 20 || y > this.h + 20) continue;
       if (sat) {
         if (!cabe(x, y, p.nome.length * 7 + 14, 26)) continue;
