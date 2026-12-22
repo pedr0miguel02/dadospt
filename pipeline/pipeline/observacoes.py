@@ -15,6 +15,7 @@ Saída: data/meteorologia/observacoes.json.
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -75,7 +76,7 @@ def valor(registo: dict | None, campo: str, casas: int) -> float | int | None:
         return None
     if v <= -90:  # -99: sem medição
         return None
-    return int(round(v)) if casas == 0 else round(v, casas)
+    return math.floor(v + 0.5) if casas == 0 else round(v, casas)
 
 
 def agregar(obs: dict[str, dict], estacoes: dict[str, dict]) -> dict:

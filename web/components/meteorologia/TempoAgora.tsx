@@ -13,6 +13,7 @@ import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { numero } from "@/lib/formato";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
+import { useObservacoes } from "@/lib/estacoesVivas";
 import type { DadosObservacoes, Grandeza } from "@/lib/observacoesTipos";
 
 const FMT_HORA = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" });
@@ -56,7 +57,22 @@ const NOMES: Record<Grandeza, string> = { temperatura: "Temperatura", vento: "Ve
 const REGIOES = { continente: "Continente", acores: "Açores", madeira: "Madeira" } as const;
 const CODIGO_REGIAO = { continente: "1", acores: "20", madeira: "30" } as const;
 
-export function TempoAgora({ d }: { d: DadosObservacoes }) {
+const fHora = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" });
+const fDia = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" });
+
+/** As medições da página ou, se o IPMA já publicou horas novas, as que se acabaram de ler: o quadro recomeça na hora mais recente. */
+export function TempoAgora({ d: daPagina }: { d: DadosObservacoes }) {
+  const d = useObservacoes(daPagina)!;
+  const ultima = d.horas[d.horas.length - 1];
+  return (
+    <>
+      <p className="ob-lead">Medições até às {fHora.format(new Date(ultima))}h de {fDia.format(new Date(ultima))}.</p>
+      <Estacoes key={ultima} d={d} />
+    </>
+  );
+}
+
+function Estacoes({ d }: { d: DadosObservacoes }) {
   const n = d.horas.length;
   // A escala da temperatura destas 24 horas (fica igual em todas as horas, para se poder comparar)
   const todas = Object.values(d.valores.temperatura).flat().filter((v): v is number => v !== null);

@@ -31,6 +31,7 @@ import { lerSerie, paginas, pastaDados, soEntrouNoSite } from "./dados";
 import { dadosDemocracia } from "./democracia";
 import { dadosDR, grupoDe } from "./diarioRepublica";
 import { casasPadrao } from "./formato";
+import { type MedidoAgora, medidoAgora } from "./estacoes";
 import type { GrupoINE } from "./ine";
 import { dadosLua, dadosMeteorologia, dadosObservacoes, dadosTempo, type FaseLua } from "./meteorologia";
 import { compararNomes } from "./ordem";
@@ -115,7 +116,7 @@ export interface PacoteHoje {
   /** As águas balneares pela classe de qualidade da última época (para o cartão do verão). */
   aguas: { ano: string; total: number; excelentes: number; classes: { nome: string; tipo: string; n: number }[] } | null;
   /** O tempo medido agora: a última hora com observações e a estação mais quente e a mais fria. */
-  agora: { hora: string; estacoes: number; quente: { nome: string; valor: number }; fria: { nome: string; valor: number } } | null;
+  agora: MedidoAgora | null;
   /** Os combustíveis mais procurados nos postos (DGEG): o intervalo de preços, os mais baratos e quantos postos em cada cêntimo. */
   combustiveis: { atualizado: string; tipos: CombustivelHoje[] } | null;
   /** O último boletim das albufeiras (APA). */
@@ -385,28 +386,6 @@ function agendaAR(base: string): PacoteHoje["agendaAR"] {
 }
 
 
-/** A última hora com observações na maior parte das estações, e os extremos da temperatura nessa hora. */
-function agora(): PacoteHoje["agora"] {
-  const o = dadosObservacoes();
-  const t = o?.valores.temperatura;
-  if (!o || !t) return null;
-  const ids = Object.keys(t);
-  for (let h = o.horas.length - 1; h >= 0; h--) {
-    const comValor = ids.filter((id) => typeof t[id]?.[h] === "number");
-    if (comValor.length < ids.length * 0.6) continue;
-    let quente = comValor[0], fria = comValor[0];
-    for (const id of comValor) {
-      if (t[id][h]! > t[quente][h]!) quente = id;
-      if (t[id][h]! < t[fria][h]!) fria = id;
-    }
-    return {
-      hora: o.horas[h], estacoes: comValor.length,
-      quente: { nome: o.estacoes[quente]?.nome ?? quente, valor: t[quente][h]! },
-      fria: { nome: o.estacoes[fria]?.nome ?? fria, valor: t[fria][h]! },
-    };
-  }
-  return null;
-}
 
 const COMBUSTIVEIS_HOJE = ["gasoleo", "gasolina95"];
 /** Os preços nos postos: ordenar e contar (nenhuma média). Só entram os preços dos últimos 30 dias. */
@@ -500,7 +479,7 @@ export async function pacoteHoje(): Promise<PacoteHoje> {
     agendaAR: agendaAR(base),
     diario: diario(),
     aguas: aguas(),
-    agora: agora(),
+    agora: medidoAgora(dadosObservacoes()),
     combustiveis: combustiveis(),
     albufeiras: albufeiras(),
     ar: ar(),

@@ -17,6 +17,12 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## As estações do IPMA na última hora publicada (22 de dezembro de 2026)
+
+- A recolha corre quatro vezes por dia; as estações publicam todas as horas. A página da meteorologia (mapa e «O tempo nas estações») e a do dia pedem agora, ao abrir, `/fonte/estacoes.json` (`web/api/estacoes.mjs`), que lê o IPMA e devolve a mesma forma de `observacoes.json`, com cópia de dez minutos na CDN. Se o IPMA não responder, fica a medição da última recolha.
+- A conversão foi comparada com a do pipeline, estação a estação e hora a hora: iguais (os meios quilómetros por hora arredondam-se agora para cima nos dois lados).
+- Contas do Estado: os nomes compridos do lado esquerdo já não saem da página.
+
 ## O site no telemóvel, de ponta a ponta (22 de dezembro de 2026)
 
 - **Rodapé.** As oito áreas abrem com um toque (`GrupoRodape`); a lista inteira ocupava quatro ecrãs em todas as páginas.

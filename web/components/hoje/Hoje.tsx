@@ -14,6 +14,7 @@ import { IconeTempo } from "@/components/meteorologia/IconeTempo";
 import { DIAS_SEMANA, MESES, diaDaSemana, diasEntre, feriadosNacionais, finsDeSemanaProlongados, fimDeSemana, hojeLisboa, proximasMudancas, somar } from "@/lib/calendario";
 import { numero, numeroComSinal, partesDoValor } from "@/lib/formato";
 import type { BaseHoje, CidadeHoje, CombustivelHoje, DiaHoje, NumeroDoDia, PacoteHoje, PublicadaHoje, SismoHoje } from "@/lib/hoje";
+import { useMedidoAgora } from "@/lib/estacoesVivas";
 import { CLASSES_INCENDIO, CLASSES_TEMPERATURA, NIVEIS_AVISO, ceuDoTipo, classeUv } from "@/lib/meteoClasses";
 import type { FaseLua } from "@/lib/meteorologia";
 import { pontosAgrupados } from "@/lib/agendaPontos";
@@ -153,7 +154,8 @@ function gradienteTemperatura(lo: number, hi: number): string {
 }
 
 /** A temperatura medida agora: a estação mais fria e a mais quente nas pontas de uma régua com a cor da temperatura. */
-function Agora({ agora }: { agora: NonNullable<PacoteHoje["agora"]> }) {
+function Agora({ agora: daPagina }: { agora: NonNullable<PacoteHoje["agora"]> }) {
+  const agora = useMedidoAgora(daPagina);
   const lo = Math.floor(agora.fria.valor) - 1, hi = Math.ceil(agora.quente.valor) + 1;
   const t = (v: number) => `${numero(v, 1)}\u00a0°C`;
   return (

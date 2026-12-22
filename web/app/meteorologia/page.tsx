@@ -7,31 +7,18 @@ import Link from "@/components/Ligacao";
 import { FonteTempo } from "@/components/meteorologia/FonteTempo";
 import { Janelas } from "@/components/meteorologia/Janelas";
 import { Agora } from "@/components/meteorologia/mapa/Agora";
-import type { EstacoesMapa } from "@/components/meteorologia/mapa/MapaMeteo";
 import { TempoAgora } from "@/components/meteorologia/TempoAgora";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoMeteorologia } from "@/lib/cartoes/dia";
 import { dadosMeteorologia, dadosObservacoes } from "@/lib/meteorologia";
-import type { DadosObservacoes } from "@/lib/observacoesTipos";
-import { dataHora } from "@/lib/periodos";
 
 export const metadata: Metadata = {
   title: "Meteorologia: mapa do tempo, temperatura, vento, chuva, nuvens e ondas",
   description: "O mapa do tempo em Portugal: temperatura do ar, do solo e do mar, vento, chuva, nuvens, pressão, ondas e imagens de satélite, o tempo de cada concelho hora a hora e as medições das estações do IPMA.",
   alternates: { canonical: "/meteorologia" },
 };
-
-/** A última hora com medições na maior parte das estações, para pôr por cima do mapa. */
-function ultimaHora(o: DadosObservacoes): EstacoesMapa | null {
-  const t = o.valores.temperatura, ids = Object.keys(o.estacoes);
-  let h = o.horas.length - 1;
-  for (; h >= 0; h--) if (ids.filter((i) => typeof t[i]?.[h] === "number").length >= Object.keys(t).length * 0.6) break;
-  if (h < 0) return null;
-  const v = (g: "temperatura" | "vento" | "chuva", i: string) => o.valores[g][i]?.[h] ?? null;
-  return { hora: o.horas[h], lista: ids.map((i) => ({ nome: o.estacoes[i].nome, lat: o.estacoes[i].lat, lon: o.estacoes[i].lon, ar: v("temperatura", i), vento: v("vento", i), chuva: v("chuva", i) })) };
-}
 
 const NIVEIS = ["vermelho", "laranja", "amarelo"] as const;
 
@@ -45,7 +32,7 @@ export default async function Meteorologia() {
   return (
     <Pagina>
       <h1 className="sr-only">Meteorologia</h1>
-      <Agora estacoes={obs ? ultimaHora(obs) : null}>
+      <Agora obs={obs}>
         {emVigor.length > 0 && (
           <Link href="/meteorologia/avisos" className="ceu-avisos">
             <b>Avisos do IPMA</b>
@@ -61,15 +48,10 @@ export default async function Meteorologia() {
               O tempo nas estações
               <Info sobre="as medições das estações">
                 O que as estações meteorológicas automáticas do IPMA mediram em cada hora das últimas 24 horas, no continente, nos Açores
-                e na Madeira, tal como o IPMA publica. Os dados são lidos quatro vezes por dia, por isso a última hora pode ter algumas
-                horas. Toque ou passe por cima de uma estação para ver o valor.
+                e na Madeira, tal como o IPMA publica. O IPMA publica cada hora cerca de uma hora depois, e a página vai
+                buscá-la quando abre. Toque ou passe por cima de uma estação para ver o valor.
               </Info>
             </TituloSeccao>
-            <p className="ob-lead">
-              Medições até às {new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" }).format(new Date(obs.horas[obs.horas.length - 1]))}h
-              de {new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(new Date(obs.horas[obs.horas.length - 1]))},
-              lidas a {dataHora(obs.lido)}.
-            </p>
             <TempoAgora d={obs} />
           </section>
         )}

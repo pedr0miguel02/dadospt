@@ -42,6 +42,10 @@
       "destination": "/api/ine?tipo=:tipo"
     },
     {
+      "source": "/fonte/estacoes.json",
+      "destination": "/api/estacoes"
+    },
+    {
       "source": "/fonte/tempo/:f",
       "destination": "/api/tempo?f=:f"
     }

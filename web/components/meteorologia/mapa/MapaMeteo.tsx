@@ -5,6 +5,7 @@
  * aberta do ECMWF), e as nuvens vistas do satélite (EUMETSAT). O valor aparece junto ao cursor; carregar num ponto abre o tempo desse
  * lugar. Aproxima-se com os botões, com Ctrl e a roda, ou com dois dedos.
  */
+import type { EstacoesMapa } from "@/lib/estacoes";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { CAMADAS, deOnde, type IdCamada, legenda } from "./camadas";
@@ -20,7 +21,6 @@ const fSo = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", 
 const MEIA_HORA = 1800e3;
 const IMAGENS = 13;
 
-export interface EstacoesMapa { hora: string; lista: { nome: string; lat: number; lon: number; ar: number | null; vento: number | null; chuva: number | null }[] }
 export interface PontoMapa { lat: number; lon: number; nome: string }
 
 function imagemSatelite(t: number) {

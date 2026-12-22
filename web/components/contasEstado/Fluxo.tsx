@@ -32,7 +32,7 @@ export function Fluxo({ dados, k, modo, escolhido, aoEscolher, formatar }: {
 }) {
   const [ref, L] = useLargura<HTMLDivElement>(1160);
   const [em, setEm] = useState<string | null>(null);
-  const estreito = L < 720;
+  const estreito = L < 860;
   const H = estreito ? 940 : 640;
   const saldo = dados.saldo[modo][k];
   const nos = useMemo(() => {
@@ -60,10 +60,11 @@ export function Fluxo({ dados, k, modo, escolhido, aoEscolher, formatar }: {
   })();
   const yE = empilhar(vE, escala, topo, util, linha), yD = empilhar(vD, escala, topo, util, linha);
   const barra = estreito ? 7 : 12;
-  const texto = estreito ? 0 : 268;
-  const xE = texto, xD = L - texto - barra;
+  // À esquerda os nomes são mais compridos («Fundos europeus e outras transferências»)
+  const [textoE, textoD] = estreito ? [0, 0] : [326, 246];
+  const xE = textoE, xD = L - textoD - barra;
   const centroW = estreito ? 10 : 128;
-  const xC = L / 2 - centroW / 2;
+  const xC = (xE + barra + xD) / 2 - centroW / 2;
   const hC = total * escala, yC = topo + (util - hC) / 2;
   const acum = (vs: number[]) => { let y = yC; return vs.map((v) => { const y0 = y; y += v * escala; return y0; }); };
   const cE = acum(vE), cD = acum(vD);
@@ -93,7 +94,7 @@ export function Fluxo({ dados, k, modo, escolhido, aoEscolher, formatar }: {
       >
         <path d={d} className="cst-faixa" style={{ fill: n.cor }} />
         <rect x={lado === "e" ? xE : xD} y={y} width={barra} height={h} rx={Math.min(3, h / 2)} style={{ fill: n.cor }} />
-        <rect x={estreito ? (lado === "e" ? 0 : L / 2 + centroW) : lado === "e" ? 0 : xD} y={Math.min(y, meio - linha / 2)} width={estreito ? L / 2 - centroW : texto + barra} height={Math.max(h, linha)} fill="transparent" />
+        <rect x={estreito ? (lado === "e" ? 0 : L / 2 + centroW) : lado === "e" ? 0 : xD} y={Math.min(y, meio - linha / 2)} width={estreito ? L / 2 - centroW : (lado === "e" ? textoE : textoD) + barra} height={Math.max(h, linha)} fill="transparent" />
         <text x={xT} y={meio} textAnchor={ancora} className="cst-rotulo">
           {duas ? <><tspan x={xT} dy="-0.25em">{n.nome}</tspan><tspan x={xT} dy="1.2em" className="cst-valor">{formatar(v)}</tspan></>
             : <><tspan dy="0.35em">{n.nome}</tspan><tspan className="cst-valor" dx="6">{formatar(v)}</tspan></>}
@@ -109,10 +110,10 @@ export function Fluxo({ dados, k, modo, escolhido, aoEscolher, formatar }: {
         <rect x={xC} y={yC} width={centroW} height={hC} rx={estreito ? 4 : 6} className="cst-centro" />
         {!estreito && (
           <g className="cst-centro-texto" textAnchor="middle">
-            <text x={L / 2} y={H / 2 - 74} className="cst-ano">{dados.anos[k]}</text>
-            <text x={L / 2} y={H / 2 - 36}>Recebeu</text><text x={L / 2} y={H / 2 - 16} className="forte">{formatar(dados.receita[modo][k])}</text>
-            <text x={L / 2} y={H / 2 + 14}>Gastou</text><text x={L / 2} y={H / 2 + 34} className="forte">{formatar(dados.despesa[modo][k])}</text>
-            <text x={L / 2} y={H / 2 + 64}>{saldo < 0 ? "Faltou" : "Sobrou"}</text><text x={L / 2} y={H / 2 + 84} className="forte">{formatar(Math.abs(saldo))}</text>
+            <text x={xC + centroW / 2} y={H / 2 - 74} className="cst-ano">{dados.anos[k]}</text>
+            <text x={xC + centroW / 2} y={H / 2 - 36}>Recebeu</text><text x={xC + centroW / 2} y={H / 2 - 16} className="forte">{formatar(dados.receita[modo][k])}</text>
+            <text x={xC + centroW / 2} y={H / 2 + 14}>Gastou</text><text x={xC + centroW / 2} y={H / 2 + 34} className="forte">{formatar(dados.despesa[modo][k])}</text>
+            <text x={xC + centroW / 2} y={H / 2 + 64}>{saldo < 0 ? "Faltou" : "Sobrou"}</text><text x={xC + centroW / 2} y={H / 2 + 84} className="forte">{formatar(Math.abs(saldo))}</text>
           </g>
         )}
       </svg>

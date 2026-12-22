@@ -2,17 +2,22 @@
 
 /** O mapa do tempo e o tempo do lugar escolhido, ligados: carregar no mapa muda o lugar, e mudar o lugar põe a marca no mapa. */
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { LugarTempo } from "./LugarTempo";
-import { type EstacoesMapa, MapaMeteo, type PontoMapa } from "./MapaMeteo";
+import { MapaMeteo, type PontoMapa } from "./MapaMeteo";
+import { estacoesDoMapa } from "@/lib/estacoes";
+import { useObservacoes } from "@/lib/estacoesVivas";
+import type { DadosObservacoes } from "@/lib/observacoesTipos";
 
 const CHAVE = "lusometro:tempo-lugar";
 const LISBOA: PontoMapa = { nome: "Lisboa", lat: 38.72, lon: -9.14 };
 /** As ligações antigas para as partes da página única. */
 const ANTIGAS: Record<string, string> = { "#mt-avisos": "avisos", "#mt-incendio": "avisos#mt-incendio", "#mt-uv": "previsao#mt-uv", "#mt-mar": "mar", "#mt-chuva": "clima", "#mt-analise": "clima#mt-analise", "#mt-clima": "clima#mt-clima", "#mt-lua": "lua", "#mt-sismos": "sismos" };
 
-export function Agora({ estacoes, children }: { estacoes: EstacoesMapa | null; children?: React.ReactNode }) {
+export function Agora({ obs, children }: { obs: DadosObservacoes | null; children?: React.ReactNode }) {
+  const vivas = useObservacoes(obs);
+  const estacoes = useMemo(() => estacoesDoMapa(vivas), [vivas]);
   const [ponto, setPonto] = useState<PontoMapa>(LISBOA);
   const quadro = useRef<HTMLElement>(null);
   const router = useRouter();
