@@ -25,7 +25,8 @@
 .prc-mapa path.pt { stroke: var(--tinta); stroke-width: 1.1; } .prc-mapa path.com { stroke: var(--prc-com); stroke-width: 1.4; } .prc-mapa path:not(.fora):not(button path):hover { stroke: var(--tinta); stroke-width: 1.5; }
 .prc-escala { display: flex; align-items: center; gap: 8px; margin: 6px 8px 6px; font-size: 0.82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .prc-escala span { white-space: nowrap; } .prc-escala i { flex: 0 1 110px; height: 9px; border-radius: 5px; background: linear-gradient(90deg in oklab, #0a4f66, #eceae4); } .prc-escala i + span + i { background: linear-gradient(90deg in oklab, #eceae4, #8f2f12); }
 
-.prc-fila { position: relative; margin-top: 8px; }
+/* As bandeiras partem de uma largura provável e vão para a do ecrã: enquanto andam, não alargam a página */
+.prc-fila { position: relative; margin-top: 8px; overflow-x: clip; overflow-clip-margin: 8px; }
 .prc-tick { position: absolute; top: 0; bottom: 20px; border-left: 1px solid var(--grelha); } .prc-tick small { position: absolute; top: 100%; left: 0; padding-top: 4px; translate: -50% 0; font-size: 0.8rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; white-space: nowrap; } .prc-tick.ue { border-left: 2px solid var(--tinta); } .prc-tick.ue small { font-weight: 720; color: var(--tinta); }
 .prc-fila button { position: absolute; left: 0; bottom: 26px; padding: 0; border: 0; border-radius: 50%; background: none; line-height: 0; cursor: pointer; transition: transform 0.75s var(--saida); } .prc-fila button :is(img, svg) { box-shadow: 0 1px 4px rgb(16 24 38 / 0.22); border-radius: 50%; }
 .prc-fila button:hover { z-index: 3; } .prc-fila button.pt { z-index: 2; border-radius: 50%; box-shadow: 0 0 0 3px var(--pedra), 0 0 0 6px var(--azulejo); } .prc-fila button.com { z-index: 1; box-shadow: 0 0 0 3px var(--pedra), 0 0 0 5.5px var(--prc-com); } .prc-fila button:focus-visible { outline: 3px solid var(--azulejo); outline-offset: 4px; }

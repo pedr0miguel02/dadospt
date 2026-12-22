@@ -316,6 +316,8 @@ button, input, select { font: inherit; color: inherit; }
   clip-path: inset(0 0 100% 0 round 18px); opacity: 0; visibility: hidden;
   transition: clip-path 0.42s var(--curva), opacity 0.2s linear, visibility 0s linear 0.42s;
 }
+/* Até a página ficar viva, um painel fechado não alarga o ecrã do telemóvel */
+.lista-painel[role="listbox"][inert]:not([data-pronto]) { display: none; }
 .lista-pendente[data-aberto] > .lista-painel {
   clip-path: inset(0 0 0 0 round 18px); opacity: 1; visibility: visible;
   transition: clip-path 0.48s var(--curva), opacity 0.12s linear, visibility 0s;

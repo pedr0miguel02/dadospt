@@ -54,6 +54,7 @@ export function ListaPendente({ rotulo, opcoes, valor, onMudar, classe = "", mos
     const ajustar = () => {
       const el = painel.current;
       if (!el) return;
+      el.dataset.pronto = ""; // antes disto, o painel fechado nem ocupa lugar (ver .lista-painel)
       el.style.translate = "";
       const r = el.getBoundingClientRect();
       const largura = document.documentElement.clientWidth;
