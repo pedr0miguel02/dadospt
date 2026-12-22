@@ -1,8 +1,8 @@
 import io
 import json
+import zipfile
 from pathlib import Path
 
-import openpyxl
 import pytest
 
 from pipeline import agua
@@ -22,14 +22,18 @@ def test_ano_no_nome_do_ficheiro():
 
 
 def livro(cab, linhas):
-    w = openpyxl.Workbook()
-    w.active.title = "Indicadores_2023"
-    f = w.create_sheet("Dados_2023")
-    f.append(cab)
-    for l in linhas:
-        f.append(l)
+    """Um ficheiro Excel mínimo, com a folha dos indicadores e a dos dados."""
+    def celula(v):
+        return f'<c t="inlineStr"><is><t>{v}</t></is></c>' if isinstance(v, str) else f"<c><v>{v}</v></c>"
+
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
     b = io.BytesIO()
-    w.save(b)
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("xl/workbook.xml", f'<workbook {ns} xmlns:r="{rel}"><sheets><sheet name="Indicadores_2023" sheetId="1" r:id="r1"/><sheet name="Dados_2023" sheetId="2" r:id="r2"/></sheets></workbook>')
+        z.writestr("xl/_rels/workbook.xml.rels", '<Relationships><Relationship Id="r1" Target="worksheets/a.xml"/><Relationship Id="r2" Target="worksheets/b.xml"/></Relationships>')
+        z.writestr("xl/worksheets/a.xml", f"<worksheet {ns}><sheetData/></worksheet>")
+        z.writestr("xl/worksheets/b.xml", f"<worksheet {ns}><sheetData>{''.join('<row>' + ''.join(map(celula, l)) + '</row>' for l in [cab, *linhas])}</sheetData></worksheet>")
     return b.getvalue()
 
 

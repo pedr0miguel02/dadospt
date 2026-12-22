@@ -17,13 +17,13 @@ Saída: data/temas/agua.json.
 from __future__ import annotations
 
 import html
-import io
 import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+from .folhas import Livro
 from .ine_dados import INE, municipio, numero
 from .rede import Cliente, PedidoInvalido
 
@@ -69,11 +69,8 @@ def ligacoes(pagina: str) -> dict[int, str]:
 
 def ler_ficheiro(conteudo: bytes, completo: bool) -> dict:
     """O encargo de cada entidade por ramo; com `completo`, também o tarifário social, o modelo de gestão e o balanço da água."""
-    import openpyxl
-
-    livro = openpyxl.load_workbook(io.BytesIO(conteudo), read_only=True, data_only=True)
-    folha = next(f for f in livro.worksheets if f.title.lower().startswith("dados"))
-    linhas = folha.iter_rows(values_only=True)
+    livro = Livro(conteudo)
+    linhas = livro.linhas(next(f for f in livro.folhas if f.lower().startswith("dados")))
     cab = [re.sub(r"\s+", "", str(c or "")).lower() for c in next(linhas)]
 
     def coluna(*nomes: str) -> int:
@@ -83,6 +80,7 @@ def ler_ficheiro(conteudo: bytes, completo: bool) -> dict:
     out: dict = {r: {} for r in RAMOS}
     extra: dict = {}
     for l in linhas:
+        l += [None] * (len(cab) - len(l))
         ramo, nome, texto = l[ir], str(l[ie] or "").strip(), str(l[iv] or "")
         if l[it] != "Baixa" or ramo not in out or not nome:
             continue
