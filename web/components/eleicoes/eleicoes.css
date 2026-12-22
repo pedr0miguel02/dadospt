@@ -504,3 +504,5 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
   .cm-pessoas { grid-template-columns: minmax(0, 1fr); }
   .cm-ffd li { grid-template-columns: 100px minmax(0, 1fr) 90px; }
 }
+/* A primeira coluna fica à vista ao deslizar a tabela */
+@media (max-width: 760px) { .ele-evol-tabela :is(thead, tbody) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--pedra); } }

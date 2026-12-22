@@ -17,6 +17,14 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O site no telemóvel, de ponta a ponta (22 de dezembro de 2026)
+
+- **Rodapé.** As oito áreas abrem com um toque (`GrupoRodape`); a lista inteira ocupava quatro ecrãs em todas as páginas.
+- **Concelhos e distritos.** Cada indicador passou de cinco linhas para três: o nome, o valor com a evolução ao lado, e o país com a posição. As eleições antigas e os balcões de atendimento abrem com um botão. A página de Braga passou de 31 700 para 25 800 px.
+- **Página inicial.** A água de todas as bacias cabe no quadro e mede-se da mesma base; a barra do salário tem a legenda por baixo.
+- Autárquicas: a tabela por partido abre nas eleições mais recentes, com o partido sempre à vista. Contratos: a lista das câmaras em duas linhas certas.
+- Nomes das manchas fora dos números do eixo; coordenadas arredondadas em `Pares` (o servidor e o navegador davam algarismos diferentes).
+
 ## Comprar ou arrendar, e a abertura dos simuladores (22 de dezembro de 2026)
 
 - **Simulador novo, `/simuladores/comprar-ou-arrendar`** (`lib/compraRendaCalc.ts`). Quem compra e quem arrenda partem do mesmo dinheiro; em cada ano, quem gasta menos põe a diferença a render. Compara-se o valor da casa menos a dívida (mais a poupança) com a poupança de quem arrenda. As subidas dos preços, da renda e o rendimento são hipóteses de quem usa. As contas foram refeitas à parte e deram o mesmo.

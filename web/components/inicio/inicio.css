@@ -80,15 +80,21 @@
 @media (max-width: 959px) { .bmt-tema, .bmt-resto { grid-column: 1 / -1; } .bmt-resto { justify-content: center; padding: 0; min-height: 0; } .bmt-resto a { width: 14px; height: 14px; } .bmt-lado:not(.bmt-resto) a { width: 24px; height: 24px; } }
 
 /* A água de cada bacia, de norte para sul; o traço é a média do mês. Cresce para ocupar o espaço que sobra no quadro */
-.prt-agua { flex: 1 1 150px; display: grid; grid-template-rows: auto minmax(110px, 1fr); gap: 10px; min-height: 150px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.2); }
+.prt-agua { flex: 1 1 150px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(110px, 1fr); gap: 10px; min-height: 150px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.2); }
 .prt-agua p { margin: 0; font-size: 1rem; } .prt-agua a { color: #fff; text-decoration: none; } .prt-agua a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prt-agua ul { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.prt-agua li { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 5px; }
+.prt-agua li { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 5px; }
 .prt-agua i { position: relative; border-radius: 3px 3px 7px 7px; background: rgb(10 30 74 / 0.28); overflow: hidden; }
 .prt-agua i::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--v) * 100%); background: linear-gradient(180deg, #cfe6ff, #7fb6ee); animation: prt-encher 1s var(--curva) both; animation-delay: calc(var(--i) * 40ms); transform-origin: bottom; }
 .prt-agua i::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--m) * 100%); height: 2px; background: #16356f; }
 .prt-agua li:hover i::before { filter: brightness(1.08); }
 .prt-agua span { font-size: 0.72rem; text-align: center; color: #dbe7f7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes prt-encher { from { transform: scaleY(0); } }
-@media (max-width: 760px) { .prt-agua ul { gap: 3px; } .prt-agua span { writing-mode: vertical-rl; justify-self: center; font-size: 0.78rem; text-align: right; overflow: visible; } }
+@media (max-width: 760px) { .prt-agua ul { gap: 3px; } .prt-agua { grid-template-rows: auto minmax(168px, 1fr); } .prt-agua li { grid-template-rows: minmax(0, 1fr) 4.5rem; } .prt-agua span { writing-mode: vertical-rl; justify-self: center; font-size: 0.78rem; text-align: left; overflow: visible; } }
 @media (prefers-reduced-motion: reduce) { .prt-agua i::before { animation: none; } }
+.prt-barra-chave { display: none; flex-wrap: wrap; gap: 5px 18px; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; } .prt-barra-chave li { display: inline-flex; align-items: center; gap: 7px; } .prt-barra-chave i { width: 12px; height: 12px; border-radius: 3px; }
+@media (max-width: 559px) {
+  .prt-contraste > div { grid-template-columns: minmax(0, 1fr) 4.6em 5em; }
+  .prt-barra { min-height: 34px; } .prt-barra span { padding: 0; font-size: 0; }
+  .prt-barra-chave { display: flex; }
+}

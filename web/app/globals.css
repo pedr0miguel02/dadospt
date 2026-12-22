@@ -1558,7 +1558,17 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 @media (min-width: 640px) { .rodape-mapa > * { grid-template-columns: 150px minmax(0, 1fr); } }
 .rodape-mapa p { margin: 0; font-weight: 720; color: #fff; } .rodape-mapa p a { color: #fff; }
 .rodape-mapa ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; margin: 0; padding: 0; } .rodape-mapa li a { display: inline-block; padding: 2px 0; line-height: 1.5; }
-@media (max-width: 639px) { .rodape-mapa li a { padding: 6px 0; } }
+.rodape-abrir { display: none; }
+/* No telemóvel, cada área do rodapé abre com um toque: a lista inteira ocupava quatro ecrãs */
+@media (max-width: 639px) {
+  .rodape-mapa li a { padding: 6px 0; }
+  .rodape-mapa > * { padding: 0; } .rodape-mapa > :first-child { padding: 0; }
+  .rodape-mapa p { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 46px; }
+  .rodape-abrir { display: grid; place-items: center; width: 46px; height: 46px; margin-right: -14px; border: 0; background: none; color: #b9c1cb; cursor: pointer; }
+  .rodape-abrir svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.25s var(--curva); }
+  .rodape-mapa [data-aberto] .rodape-abrir svg { rotate: 180deg; }
+  .rodape-mapa > :not([data-aberto]) ul { display: none; } .rodape-mapa ul { padding-bottom: 12px; }
+}
 .rodape-sobre { display: grid; gap: 16px; align-content: start; }
 .logo-rodape .logo-sinal { width: 48px; height: 48px; }
 .logo-rodape .logo-nome, .logo-rodape .logo-sub { color: #fff; }
@@ -2392,20 +2402,26 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 @media (max-width: 760px) {
   .perfil-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .perfil-tabela tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--grelha); }
-  .perfil-tabela tbody th { grid-column: 1 / -1; padding: 0 0 4px; border: 0; }
+  .perfil-tabela tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
   .perfil-tabela td { padding: 0; border: 0; text-align: left !important; white-space: normal !important; }
   .perfil-tabela td::before { content: attr(data-rotulo); display: block; font-size: 0.75rem; color: var(--tinta-3); margin-bottom: 2px; }
   .perfil-traco { display: none; }
   .perfil-tabela td.perfil-pos > span:last-child { margin-left: 0; }
-  /* A evolução numa linha à parte, a toda a largura, depois dos três valores */
-  .perfil-tabela td.perfil-evolucao { grid-column: 1 / -1; order: 1; margin-top: 8px; }
   .perfil-tabela td.perfil-evolucao-vazia { display: none; }
+  /* O nome e o período em cima; o valor com a linha ao lado; o país e a posição na última linha */
+  .perfil-tabela:not(.comparar-tabela) tr { grid-template-columns: minmax(0, 1fr) 116px; gap: 5px 18px; padding: 13px 0 12px; align-items: center; }
+  .perfil-tabela:not(.comparar-tabela) td.perfil-valor { grid-area: 2 / 1; } .perfil-tabela:not(.comparar-tabela) td.perfil-valor::before { content: none; }
+  .perfil-valor .numero { font-size: 1.32rem; font-stretch: 84%; } .perfil-valor .unidade, .perfil-pais .unidade { display: inline; }
+  .perfil-tabela:not(.comparar-tabela) td.perfil-evolucao { grid-area: 2 / 2; } .perfil-tabela td.perfil-evolucao::before { content: none; }
+  .perfil-tabela .linha-evolucao-periodos, .perfil-tabela:not(.comparar-tabela) .perfil-continente { display: none; }
+  .perfil-tabela:not(.comparar-tabela) td.perfil-pais { grid-area: 3 / 1; font-size: 0.86rem; } .perfil-tabela:not(.comparar-tabela) td.perfil-pais::before { display: inline; margin: 0 5px 0 0; font-size: inherit; }
+  .perfil-tabela:not(.comparar-tabela) td.perfil-pos { grid-area: 3 / 2; text-align: right !important; font-size: 0.86rem; } .perfil-tabela:not(.comparar-tabela) td.perfil-pos::before { content: none; }
   .linha-evolucao { max-width: none; }
 }
 
 .recolher-botao { display: none; }
 @media (max-width: 760px) {
-  .recolher:not(.aberta) .perfil-tabela tbody tr:nth-child(n + 5) { display: none; }
+  .recolher:not(.aberta) .perfil-tabela tbody tr:nth-child(n + 5), .recolher:not(.aberta) > :is(ul, ol) > li:nth-child(n + 5) { display: none; }
   .recolher-botao { display: block; width: 100%; margin-top: 14px; padding: 11px 18px; border: 1px solid var(--linha); border-radius: 999px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
   .recolher-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
 }

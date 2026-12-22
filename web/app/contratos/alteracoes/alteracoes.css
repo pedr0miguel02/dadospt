@@ -19,3 +19,4 @@
   .pcs-campo { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pcs-campo button { padding: 10px 4px; } .al-lista li { grid-template-columns: minmax(0, 1fr); } .al-preco { text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
   .gr .dac-eixo, .mm .dac-eixo, .gr-nota, .mm-nota { font-size: 20px; } .mo-lista { display: block; } .al-duas svg.mo { display: none; } .pc .dac-eixo { font-size: 18px; }
 }
+.gr-nota, .mm-nota { paint-order: stroke; stroke: var(--pedra); stroke-width: 5px; stroke-linejoin: round; }

@@ -84,7 +84,9 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
     const ateFim = [...pilha];
     const meio = Math.ceil((((f.c.nome.length * 7.4 + 12) / 2) / largura) * (n - 1) * 10) / 10;
     let folga = 0, x = 0, y = 0;
-    for (let i = meio; i <= n - 1 - meio; i += 0.5) {
+    // À esquerda ficam os números do eixo: o nome só começa depois deles
+    const eixo = (44 / largura) * (n - 1);
+    for (let i = Math.min(meio + eixo, n - 1 - meio); i <= n - 1 - meio; i += 0.5) {
       const de = Math.floor(i - meio), ate = Math.ceil(i + meio);
       let baixo = 0, cima = 1;
       for (let j = Math.max(0, de); j <= Math.min(n - 1, ate); j++) {

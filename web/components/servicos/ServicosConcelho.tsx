@@ -3,6 +3,7 @@
  */
 import Link from "@/components/Ligacao";
 import { servicosDoConcelho } from "@/lib/servicosPublicos";
+import { Recolher } from "@/components/Recolher";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: string }) {
@@ -18,6 +19,7 @@ export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: strin
         {lista.some((p) => p.t === "espaco") && <>{lista.filter((p) => p.t === "espaco").length === 1 ? "1 Espaço Cidadão" : `${lista.filter((p) => p.t === "espaco").length} Espaços Cidadão`}</>}
         {" "}em {nome}, na lista da Agência para a Reforma Tecnológica do Estado.
       </p>
+      <Recolher quantos={lista.length} nome={nome} texto={`Ver os ${lista.length} balcões`}>
       <ul className="svc-lista">
         {lista.map((p) => (
           <li key={p.n} data-tipo={p.t}>
@@ -28,6 +30,7 @@ export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: strin
           </li>
         ))}
       </ul>
+      </Recolher>
       <p className="svc-mais"><Link href="/servicos-publicos">Todos os balcões no mapa e os mais perto de si</Link></p>
     </section>
   );

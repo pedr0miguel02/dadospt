@@ -11,7 +11,7 @@
  * por distrito (/dados/eleicoes/freguesias/autarquicas/<ano>/<distrito>).
  */
 import Link from "@/components/Ligacao";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   candidaturas, dataPorExtenso, diferencas, ganhos, maioriaAbsoluta, somar, totalMandatos, vencedor, type Candidatura, type GanhoPartido,
@@ -461,8 +461,11 @@ function Ganhos({ ganhos: gs, n, orgao, comMandatos, realce, onRealce }: {
 function TabelaEvolucao({ resumos, anos, marcado }: { resumos: ResumoAno[]; anos: string[]; marcado: string }) {
   const ids = [...new Set(resumos.flatMap((r) => r.camaras.map((c) => c.id)))].sort((a, b) => ordemEspetro(a) - ordemEspetro(b));
   const max = Math.max(...resumos.flatMap((r) => r.camaras.map((c) => c.total)), 1);
+  // Num ecrã estreito, a tabela abre nas eleições mais recentes
+  const caixa = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (caixa.current) caixa.current.scrollLeft = caixa.current.scrollWidth; }, []);
   return (
-    <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+    <div className="ele-tabela-rolar" ref={caixa} tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
       <table className="ele-tabela ele-evol-tabela">
         <caption className="sr-only">Câmaras ganhas por partido em cada eleição</caption>
         <thead>

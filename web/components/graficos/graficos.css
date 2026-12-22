@@ -61,6 +61,7 @@
 .mc-topo { font-size: 11px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .mc-topo .mc-celulas > span { text-align: center; } .mc-topo i { font-style: normal; } .mc-topo .ativo { color: var(--tinta); font-weight: 760; }
 .mc-fim { text-align: right; font-size: 0.86rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mc-topo .mc-celulas > span:last-child { display: flex; justify-content: flex-end; } .mc-topo .mc-celulas > span:last-child i { flex: none; margin-right: 0; }
 .mc-topo .mc-fim { font-size: 11px; font-weight: 740; color: var(--tinta); }
 .mc-legenda { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 0.78rem; color: var(--tinta-3); }
 .mc-legenda i { width: 24px; height: 12px; border-radius: 3px; } .mc-legenda span:first-child { margin-right: 6px; } .mc-legenda span:last-child { margin-left: 6px; }

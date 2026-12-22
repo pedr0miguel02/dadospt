@@ -33,7 +33,7 @@ export function LinhaEvolucao({ pontos, frequencia, unidade, casas }: {
   const [, pb, vb] = pontos[pontos.length - 1];
   const descricao = `${periodoCurto(pa, frequencia)}: ${valorComUnidade(va, unidade, casas)}. ${periodoCurto(pb, frequencia)}: ${valorComUnidade(vb, unidade, casas)}.`;
   return (
-    <span className="linha-evolucao" role="img" aria-label={`Evolução. ${descricao}`} title={descricao}>
+    <span className="linha-evolucao" role="img" aria-label={`Evolução. ${descricao}`} data-dica={descricao.slice(0, -1).replace(". ", "\n")}>
       <span className="linha-evolucao-traco">
         <svg viewBox={`0 0 100 ${ALTURA}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d={d} vectorEffect="non-scaling-stroke" />

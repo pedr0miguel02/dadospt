@@ -85,7 +85,7 @@ export async function Portas() {
             ))}
           </ul>
         )}
-        {d.agora && <p className="prt-frase">Agora, o mais quente é {d.agora.quente.nome}, com {numero(d.agora.quente.valor, 1)} °C, e o mais frio {d.agora.fria.nome}, com {numero(d.agora.fria.valor, 1)} °C.</p>}
+        {d.agora && <p className="prt-frase">Agora, o mais quente é {d.agora.quente.nome}, com {numero(d.agora.quente.valor, 1)}&nbsp;°C, e o mais frio {d.agora.fria.nome}, com {numero(d.agora.fria.valor, 1)}&nbsp;°C.</p>}
         {d.bacias.length > 0 && d.albufeiras && (
           <div className="prt-agua">
             <p><Link href="/albufeiras">Água nas albufeiras: <b>{numero(d.albufeiras.percentagem, 0)} %</b></Link></p>
@@ -149,6 +149,7 @@ export async function Portas() {
         <div className="prt-barra">
           {partes.map((p) => <span key={p.nome} className={p.classe} style={{ flexGrow: p.v }} data-dica={`${p.nome}: ${numero(p.v, 0)} €`}><i>{p.nome}</i>{numero(p.v, 0)} €</span>)}
         </div>
+        <ul className="prt-barra-chave">{partes.map((p) => <li key={p.nome}><i className={p.classe} />{p.nome} <b>{numero(p.v, 0)} €</b></li>)}</ul>
         <Paginas area={mapa.simuladores} />
       </section>
 

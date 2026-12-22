@@ -7,7 +7,7 @@ const n = (x: number) => x.toLocaleString("pt-PT");
 
 /** Cada quadrado junta os contratos com o mesmo preço inicial (na horizontal) e a mesma mudança (na vertical). */
 export function Grelha({ grelha }: { grelha: ResumoAlteracoes["grelha"] }) {
-  const L = 760, A = 470, e = 72, b = 38, c = 10;
+  const L = 760, A = 470, e = 84, b = 38, c = 10;
   const [x0, x1] = [15, 45];
   const [y0, y1] = [-12, 24];
   const lado = (L - e) / (x1 - x0), alto = (A - b - c) / (y1 - y0 + 1);

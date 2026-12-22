@@ -53,9 +53,10 @@
   .ct-barras li { grid-template-columns: minmax(0, 1fr) 110px; }
   .ct-barras-barra { grid-column: 1 / -1; grid-row: 2; }
   .ct-maiores li { grid-template-columns: minmax(0, 1fr); }
-  .ct-mun-lista li { grid-template-columns: minmax(0, 1fr) 96px; }
+  .ct-mun-lista li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 11px 0; }
   .ct-mun-barra { grid-column: 1 / -1; }
-  .ct-mun-n, .ct-mun-ajuste { text-align: left; }
+  .ct-mun-barra { order: 1; } .ct-mun-n, .ct-mun-ajuste { order: 2; text-align: left; font-size: 0.86rem; } .ct-mun-ajuste { text-align: right; white-space: nowrap; }
+  .ct-mun-nome { font-size: 0.98rem; } .ct-mun-valor { font-size: 0.98rem; }
   .ct-procura input { min-width: 0; width: 100%; }
   .ct-tabela td:nth-child(2) { display: none; }
   .ct-tabela thead th:nth-child(2) { display: none; }

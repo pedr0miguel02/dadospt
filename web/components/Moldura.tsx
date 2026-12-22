@@ -1,4 +1,5 @@
 import Link from "@/components/Ligacao";
+import { GrupoRodape } from "@/components/GrupoRodape";
 
 import { dataCurta } from "@/lib/periodos";
 import { CONTACTO, X_URL } from "@/lib/site";
@@ -98,18 +99,14 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
         </div>
         <div className="rodape-mapa">
           {areas().map((a) => (
-            <nav key={a.id} aria-label={a.nome}>
-              <p>{a.href ? <Link href={a.href}>{a.nome}</Link> : a.nome}</p>
-              <ul>{a.grupos.flatMap((g) => g.itens).map((i) => <li key={i.href}><Link href={i.href}>{i.nome}</Link></li>)}</ul>
-            </nav>
+            <GrupoRodape key={a.id} nome={a.nome} titulo={a.href ? <Link href={a.href}>{a.nome}</Link> : a.nome}>
+              {a.grupos.flatMap((g) => g.itens).map((i) => <li key={i.href}><Link href={i.href}>{i.nome}</Link></li>)}
+            </GrupoRodape>
           ))}
-          <div>
-            <p>Fontes oficiais</p>
-            <ul>
-              {FONTES.map((f) => <li key={f.url}><a href={f.url} rel="noopener">{f.nome}</a></li>)}
-              <li><Link href="/fontes#fontes">Todas as {FONTES_OFICIAIS.length} fontes</Link></li>
-            </ul>
-          </div>
+          <GrupoRodape nome="Fontes oficiais" titulo="Fontes oficiais">
+            {FONTES.map((f) => <li key={f.url}><a href={f.url} rel="noopener">{f.nome}</a></li>)}
+            <li><Link href="/fontes#fontes">Todas as {FONTES_OFICIAIS.length} fontes</Link></li>
+          </GrupoRodape>
         </div>
       </div>
       <div className="rodape-base">

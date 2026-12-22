@@ -23,8 +23,10 @@ export function Pares({ pares, limite }: { pares: ParLupa[]; limite: number }) {
   const vs = pares.map((p) => p.valor).filter((v) => v > 0);
   const [n0, n1] = [Math.min(...ns) - 0.3, Math.max(...ns) * 1.08];
   const [v0, v1] = [Math.max(Math.min(...vs) * 0.8, 500), Math.max(...vs) * 1.3];
-  const x = (v: number) => E + (Math.log(v / n0) / Math.log(n1 / n0)) * (L - E - D);
-  const y = (v: number) => A - B - (Math.log(Math.max(v, v0) / v0) / Math.log(v1 / v0)) * (A - B - T);
+  // Uma casa decimal: o último algarismo de Math.log não é igual no servidor e no navegador
+  const d1 = (v: number) => Math.round(v * 10) / 10;
+  const x = (v: number) => d1(E + (Math.log(v / n0) / Math.log(n1 / n0)) * (L - E - D));
+  const y = (v: number) => d1(A - B - (Math.log(Math.max(v, v0) / v0) / Math.log(v1 / v0)) * (A - B - T));
   // Pares com o mesmo número de contratos afastam-se um pouco, para não se taparem
   const pontos = pares.map((p, k) => ({ p, k, cx: x(p.n + ((k * 7) % 5 - 2) * 0.05 * (p.n < 12 ? 1 : 2)), cy: y(p.valor) }));
   const a = pares[i];

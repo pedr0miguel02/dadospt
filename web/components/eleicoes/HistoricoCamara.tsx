@@ -9,6 +9,7 @@ import { candidaturas, maioriaAbsoluta, participacao, totalMandatos } from "@/li
 import { cssCores } from "@/lib/partidos";
 
 import { Simbolos, pct } from "./Pecas";
+import { Recolher } from "@/components/Recolher";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string }) {
@@ -21,6 +22,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
       <p className="ele-nota">
         A lista mais votada elege o presidente da Câmara. Percentagens sobre o total de votantes, como nos resultados do MAI; cada quadrado é um vereador.
       </p>
+      <Recolher quantos={anos.length} nome={nome} texto={`Ver as ${anos.length} eleições desde ${anos[anos.length - 1].data.slice(0, 4)}`}>
       <ol className="ele-historico-lista">
         {anos.map(({ id, data, pagina, resultado }) => {
           const cands = candidaturas(resultado);
@@ -54,6 +56,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
           );
         })}
       </ol>
+      </Recolher>
       <p className="ele-mais">
         <Link href={`/eleicoes/autarquicas?concelho=${codigo}`}>Todos os resultados de {nome}, também na Assembleia Municipal</Link>
       </p>
