@@ -28,8 +28,10 @@ export function Enxame({ linhas, classe, classes, formatar, ativo, onAtivo, onEs
     const lo = Math.min(...vs), hi = Math.max(...vs), ord = [...vs].sort((a, b) => a - b), med = ord[Math.floor(ord.length / 2)];
     if (hi === lo) return null;
     // Quando poucas áreas têm valores muito maiores do que as outras (a população, por exemplo), a escala é logarítmica
-    const log = lo > 0 && hi / med > 7;
-    const t = (v: number) => (log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo));
+    // Os zeros (valores pequenos que a fonte arredonda, por exemplo) ficam encostados ao princípio
+    const menor = ord.find((v) => v > 0) ?? 1, zeros = ord.filter((v) => v === 0).length;
+    const log = lo >= 0 && hi / (med || menor) > 7 && zeros < vs.length * 0.4, z = zeros ? 0.07 : 0;
+    const t = (v: number) => (log ? (v <= 0 ? 0 : z + (1 - z) * (Math.log(v / menor) / Math.log(hi / menor))) : (v - lo) / (hi - lo));
     const r = vs.length > 150 ? 3.7 : vs.length > 40 ? 4.8 : 7;
     const x = (v: number) => M + t(v) * (W - 2 * M);
     // Cada ponto fica o mais perto possível da linha, sem tapar os que já lá estão
@@ -46,12 +48,12 @@ export function Enxame({ linhas, classe, classes, formatar, ativo, onAtivo, onEs
     const alto = Math.min(150, Math.max(40, Math.max(...postos.map((p) => Math.abs(p.y))) * 2 + 2 * r + 6));
     const cheio = Math.max(...postos.map((p) => Math.abs(p.y))) || 1, aperta = Math.min(1, (alto / 2 - r - 2) / cheio);
     const ticks = (() => {
-      if (log) return Array.from({ length: 4 }, (_, i) => { const v = lo * (hi / lo) ** (i / 3), p = 10 ** Math.floor(Math.log10(v)); return i === 0 ? lo : i === 3 ? hi : Math.round(v / p) * p; });
+      if (log) return Array.from({ length: 4 }, (_, i) => { const v = menor * (hi / menor) ** (i / 3), p = 10 ** Math.floor(Math.log10(v)); return i === 0 ? menor : i === 3 ? hi : Math.round(v / p) * p; });
       const b = (hi - lo) / 3, p = 10 ** Math.floor(Math.log10(b)), passo = [1, 2, 2.5, 5, 10].map((m) => m * p).find((q) => q >= b) ?? b, out: number[] = [];
       for (let v = Math.ceil(lo / passo) * passo; v <= hi + 1e-9; v += passo) out.push(Math.round(v * 1e6) / 1e6);
       return out;
     })();
-    return { postos, r, alto, aperta, x, ticks, log, lo, hi };
+    return { postos, r, alto, aperta, x, ticks: log && zeros ? [0, ...ticks.slice(1)] : ticks, log, lo, hi };
   }, [linhas]);
   if (!g) return null;
   const meio = g.alto / 2 + 16, a = ativo ? g.postos.find((p) => p.codigo === ativo) : null;

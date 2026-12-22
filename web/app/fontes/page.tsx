@@ -204,7 +204,8 @@ export default function Fontes() {
               <p>
                 As outras recolhas (Parlamento, Orçamento do Estado, contratos públicos, fundos europeus, finanças das câmaras,
                 tempo, combustíveis, serviços públicos, transportes e as restantes) correm nas mesmas quatro horas e só leem de
-                novo o que a fonte mudou. Algumas fontes são consultadas com menos frequência, ao ritmo a que publicam: as taxas
+                novo o que a fonte mudou. As medições das estações do IPMA são lidas também quando a página abre, para mostrar a
+                última hora publicada. Algumas fontes são consultadas com menos frequência, ao ritmo a que publicam: as taxas
                 do IMI, no máximo uma vez por dia, e as fichas dos países da União Europeia, uma vez por semana.
               </p>
             </section>

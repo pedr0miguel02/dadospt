@@ -61,6 +61,21 @@ type Zona = "pais" | "continente" | "madeira" | "acores";
 const ZONAS: { valor: Zona; rotulo: string }[] = [{ valor: "pais", rotulo: "Portugal" }, { valor: "continente", rotulo: "Continente" }, { valor: "madeira", rotulo: "Madeira" }, { valor: "acores", rotulo: "Açores" }];
 const DE_ZONA: Record<Zona, string> = { pais: "do país", continente: "do continente", madeira: "da Madeira", acores: "dos Açores" };
 
+/** Quando há mais de cinco áreas com o mesmo valor na ponta, cinco delas seriam escolhidas ao acaso: diz-se quantas são e mostram-se os nomes. */
+function Empate({ linhas, valor, onAtivo, onEscolher }: { linhas: { codigo: string; nome: string }[]; valor: string; onAtivo: (c: string | null) => void; onEscolher: (c: string) => void }) {
+  const [todas, setTodas] = useState(false);
+  const ordem = [...linhas].sort((a, b) => a.nome.localeCompare(b.nome, "pt")), vistas = todas ? ordem : ordem.slice(0, 14);
+  return (
+    <div className="exm-empate">
+      <p><b>{linhas.length}</b> com o mesmo valor, <b>{valor}</b></p>
+      <p>
+        {vistas.map((l) => <button key={l.codigo} type="button" onClick={() => onEscolher(l.codigo)} onPointerEnter={(e) => { if (e.pointerType === "mouse") onAtivo(l.codigo); }} onPointerLeave={() => onAtivo(null)}>{l.nome}</button>)}
+        {ordem.length > vistas.length && <button type="button" className="mais" onClick={() => setTodas(true)}>e mais {ordem.length - vistas.length}</button>}
+      </p>
+    </div>
+  );
+}
+
 export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, textos, periodo, onPeriodo, semSeletorPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
   dados: DadosTerritorio;
   nome: string;
@@ -109,7 +124,9 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
     .sort((a, b) => b.valor - a.valor);
   const { porCodigo, classes } = (escala ?? classesMapa)(linhas);
   // Os números aparecem por extenso, com todos os algarismos
-  const num = (v: number) => (formatarValor ? formatarValor(v) : numero(v, casas));
+  // Um valor muito pequeno não se escreve «0,0»: leva as casas decimais que precisa para se ver
+  const casasDe = (v: number) => (v === 0 ? 0 : Math.abs(v) < 0.5 * 10 ** -casas ? Math.min(6, Math.ceil(-Math.log10(Math.abs(v)))) : casas);
+  const num = (v: number) => (formatarValor ? formatarValor(v) : numero(v, casasDe(v)));
   const valorComUnidade = (v: number) => `${num(v)} ${unidade}`;
   const coluna = (() => {
     const u = unidade.replace(/^euros\b/, "€");
@@ -262,6 +279,9 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
                   {(linhas.length < 11 ? [["Do mais alto ao mais baixo", linhas] as const] : [["Mais altos", linhas.slice(0, 5)], ["Mais baixos", linhas.slice(-5).reverse()]] as const).map(([t, xs]) => (
                     <div key={t}>
                       <h4>{t}</h4>
+                      {xs.length === 5 && linhas.length > 10 && linhas.filter((l) => l.valor === xs[0].valor).length > 5 ? (
+                        <Empate linhas={linhas.filter((l) => l.valor === xs[0].valor)} valor={num(xs[0].valor)} onAtivo={setAtivo} onEscolher={alternar} />
+                      ) : (
                       <ol>
                         {xs.map((l) => (
                           <li key={l.codigo}>
@@ -272,6 +292,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
                           </li>
                         ))}
                       </ol>
+                      )}
                     </div>
                   ))}
               </div>

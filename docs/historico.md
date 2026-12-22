@@ -22,6 +22,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As 399 páginas de indicadores e as 138 famílias de páginas foram abertas a 390 px na versão final: quatro saíam do ecrã (nomes compridos nos filtros e unidades compridas na régua do período). Os filtros passam a duas linhas e a régua a três linhas.
 - Página inicial: as albufeiras já não tapam as ligações, cada grupo de páginas tem o nome por cima, a temperatura é a da última hora medida.
 - Mais secções com botão de partilhar: cada grupo da máquina do tempo («Saúde em 1986»), quem dá e quem recebe apoios, quem mais emite. Na máquina do tempo, a base das percentagens passa para o nome do gráfico.
+- Mapas por concelho: quando mais de cinco concelhos têm o mesmo valor na ponta, dizem-se quantos são e quais; os valores muito pequenos escrevem-se com as casas decimais que precisam; a nuvem de pontos usa a escala logarítmica também quando há zeros.
 - Tablets: nos ecrãs ao alto o mapa do tempo abre no continente (o país inteiro deixava-o cortado). Se a previsão não chegar, o mapa encolhe para uma frase. A linha do tempo dos concursos cabe a 1024 px.
 - Saíram os traços de cor à esquerda das notas e dos cartões; o tipo de balcão passa a um ponto.
 
