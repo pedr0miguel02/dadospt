@@ -4,6 +4,7 @@ import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
 import { extenso } from "@/lib/dias";
+import { type CrimeNoConcelho, CRIMES } from "@/lib/crimeTipos";
 import type { DadosDoacoes } from "@/lib/doacoesTipos";
 import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
 import { type DadosInternamentos, MOTIVO, somar } from "@/lib/internamentosTipos";
@@ -94,5 +95,17 @@ export function cartaoTribunal(l: LinhaTC[]): CartaoPartilha {
     endereco: "lusometro.pt/tribunal-de-contas",
     ficheiro: "tribunal-de-contas",
     visual: { tipo: "barras", itens: itens.map((x) => ({ ...x, texto: String(x.valor) })) },
+  };
+}
+
+export function cartaoCrime(p: CrimeNoConcelho, anos: number[]): CartaoPartilha {
+  const u = anos.length - 1, l = CRIMES.filter((c) => c.grupo === "concretos" && c.id !== "integridade").map((c) => ({ nome: c.nome, v: p.n[c.id][u] ?? 0 })).sort((a, b) => b.v - a.v);
+  return {
+    titulo: `Os crimes registados em ${anos[u]}`,
+    subtitulo: `Crimes registados pelas polícias, em sete tipos concretos. Ao todo, foram ${(p.n.total[u] ?? 0).toLocaleString("pt-PT", { useGrouping: "always" })}.`,
+    fonte: "Fonte: INE e DGPJ",
+    endereco: "lusometro.pt/crime",
+    ficheiro: `crime-${anos[u]}`,
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: x.v.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }

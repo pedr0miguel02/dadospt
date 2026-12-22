@@ -17,6 +17,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O crime, das queixas às prisões (22 de dezembro de 2026)
+
+- **Página nova, `/crime`**. INE, com dados da DGPJ e da DGRSP: crimes registados em cada concelho de 2011 a 2025, em 16 categorias (número
+  e, em sete delas, taxa por mil habitantes), com o tempo a correr no mapa; vítimas e suspeitos por sexo desde 1998; arguidos, condenados e
+  reclusos. `pipeline/crime.py` → `data/temas/crime.json`; lê-se uma vez por semana, e só os dois últimos anos por concelho.
+- `pipeline/ine_dados.py`: leitor do INE para quadros inteiros. **O INE recusa pedidos de fora do GitHub Actions**: para trabalhar noutro
+  sítio, `Pasta` lê as mesmas respostas guardadas em ficheiro (obtidas com um trabalho pontual num ramo temporário).
+- A interface de dados abertos da DGPJ (apiestatisticas.justica.gov.pt) não responde nem daqui nem do GitHub: usa-se só o que o INE publica.
+- `MapaValores` aceita as classes já feitas (`classe`), para a cor querer dizer o mesmo em todos os anos.
+
 ## O que o Tribunal de Contas foi ver (22 de dezembro de 2026)
 
 - **Página nova, `/tribunal-de-contas`**: os 2433 relatórios publicados desde 1999 (auditorias, contas verificadas, apuramentos de

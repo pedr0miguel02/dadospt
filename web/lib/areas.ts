@@ -90,6 +90,9 @@ export function areas(): Area[] {
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "habitacao", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
         ] },
+        { titulo: "Justiça", itens: [
+          { href: "/crime", nome: "Crime", icone: "justica-e-seguranca", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
+        ] },
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "De que se morre", icone: "saude", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
           { href: "/urgencias", nome: "Urgências", icone: "saude", resumo: "Quanto se espera em cada dia, por região, e as cores da triagem em cada hospital." },
