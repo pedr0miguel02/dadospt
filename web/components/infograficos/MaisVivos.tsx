@@ -27,13 +27,13 @@ export function MilBebes({ serie, fim }: { serie: [number, number][]; fim: strin
   );
 }
 
-export function Camadas({ periodos, camadas, rotulo, sufixo, casas = 0, peso = false, passo, altura = 330 }: { periodos: string[]; camadas: Camada[]; rotulo: string; sufixo: string; casas?: number; peso?: boolean; passo?: number; altura?: number }) {
+export function Camadas({ periodos, camadas, rotulo, sufixo, casas = 0, peso = false, passo, eixo, altura = 330 }: { periodos: string[]; camadas: Camada[]; rotulo: string; sufixo: string; casas?: number; peso?: boolean; passo?: number; eixo?: (string | null)[]; altura?: number }) {
   const [k, setK] = useState(periodos.length - 1);
   const [e, setE] = useState<string | null>(null);
   const f = (v: number) => `${numero(v, casas)}${sufixo}`;
   return (
     <div className="ig-camadas">
-      <AreasEmpilhadas anos={periodos} camadas={camadas} atual={k} aoMudar={setK} escolhida={e} aoEscolher={setE} formatar={f} rotulo={rotulo} altura={altura} peso={peso} passo={passo} />
+      <AreasEmpilhadas anos={periodos} camadas={camadas} atual={k} aoMudar={setK} escolhida={e} aoEscolher={setE} formatar={f} rotulo={rotulo} altura={altura} peso={peso} passo={passo} eixo={eixo} />
       <ul>
         {[...camadas].reverse().map((c) => (
           <li key={c.chave}><button type="button" aria-pressed={e === c.chave} onClick={() => setE(e === c.chave ? null : c.chave)}><i style={{ background: c.fundo }} aria-hidden="true" />{c.nome}<b>{c.valores[k] === null ? "" : f(c.valores[k]!)}</b></button></li>

@@ -194,7 +194,7 @@ export function PainelLuz() {
   const ML = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
   return (
     <Painel id="luz" classe="ig-cheio" tema="energia-e-ambiente" nomeTema="Eletricidade" titulo={`O carvão chegou a dar ${n0(max[1])} % da eletricidade num mês; em ${periodoLongo(ult, "mensal")}, ${(carvao.get(ult) ?? 0) < 0.05 ? "não deu nenhuma" : `deu ${numero(carvao.get(ult)!, 1)} %`} e o sol deu ${n0(sol.get(ult) ?? 0)} %`} frase={<>Em {periodoLongo(`2017-${ult.slice(5)}`, "mensal")}, o sol dava {numero(sol0, 1)} %. A água depende da chuva: vê-se nos altos e baixos de cada inverno. Carregue numa fonte para a ver sozinha.</>} fonte={`Eurostat, ${periodoLongo(ult, "mensal")}`} href="/indicadores/eletricidade-renovavel" ligacao="Ver o indicador">
-      <Camadas periodos={meses.map((p) => `${ML[Number(p.slice(5)) - 1]} ${p.slice(0, 4)}`)} camadas={camadas} rotulo="Eletricidade por fonte" sufixo=" %" casas={1} passo={24} altura={360} peso />
+      <Camadas periodos={meses.map((p) => `${ML[Number(p.slice(5)) - 1]} ${p.slice(0, 4)}`)} camadas={camadas} rotulo="Eletricidade por fonte" sufixo=" %" casas={1} eixo={meses.map((p) => (p.endsWith("-01") && Number(p.slice(0, 4)) % 2 ? p.slice(0, 4) : null))} altura={360} peso />
     </Painel>
   );
 }

@@ -57,6 +57,7 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
   const rotulos = useMemo(() => dados.meses.map(curto), [dados.meses]);
   const [cima, L] = useLargura<HTMLDivElement>(1160);
   const largo = L > 960;
+  const eixo = useMemo(() => dados.meses.map((m) => (m.endsWith("-01") && (largo || Number(m.slice(0, 4)) % 2) ? m.slice(0, 4) : null)), [dados.meses, largo]);
   const ren = useAnimado(dados.pc.RA000[k] ?? 0, 420);
   const max = Math.max(...fontes.map((f) => dados.pc[f.id]?.[k] ?? 0), 1);
 
@@ -90,7 +91,7 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
             <Seletor legenda="Mostrar" valor={unidade} onMudar={(v) => setUnidade(v as "pc" | "gwh")} opcoes={[{ valor: "gwh", rotulo: "Quantidade" }, { valor: "pc", rotulo: "Em 100 %" }]} />
             {so && <button type="button" className="elt-todas" onClick={() => setSo(null)}>Ver todas as fontes</button>}
           </div>
-          <AreasEmpilhadas anos={rotulos} camadas={camadas} atual={k} aoMudar={mudar} escolhida={so} aoEscolher={setSo} peso={unidade === "pc"} formatar={(v) => `${n0(v)}\u00a0GWh`} rotulo="Eletricidade produzida em cada mês, por fonte" altura={largo ? 560 : 340} passo={24} />
+          <AreasEmpilhadas anos={rotulos} camadas={camadas} atual={k} aoMudar={mudar} escolhida={so} aoEscolher={setSo} peso={unidade === "pc"} formatar={(v) => `${n0(v)}\u00a0GWh`} rotulo="Eletricidade produzida em cada mês, por fonte" altura={largo ? 560 : 340} eixo={eixo} />
         </div>
       </div>
 

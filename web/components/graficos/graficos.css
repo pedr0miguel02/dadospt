@@ -18,8 +18,7 @@
 .ge-nome { position: absolute; z-index: 1; translate: -50% -50%; white-space: nowrap; font-size: 0.82rem; font-weight: 680; line-height: 1.15; text-align: center; color: #fff; text-shadow: 0 0 4px rgba(10, 16, 28, 0.55), 0 0 1px rgba(10, 16, 28, 0.6); pointer-events: none; }
 .ge-cursor { position: absolute; z-index: 2; top: -4px; bottom: 0; width: 0; border-left: 1.5px dashed var(--tinta); pointer-events: none; }
 .ge-eixo { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; font-size: 11px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.ge-eixo span { position: absolute; translate: -50% 0; }
-.ge-eixo span:first-child { translate: 0 0; } .ge-eixo span:last-child { translate: -100% 0; }
+.ge-eixo span { position: absolute; white-space: nowrap; }
 .ge-eixo .ativo { color: var(--tinta); font-weight: 740; }
 
 /* De cada 100 euros */

@@ -27,7 +27,7 @@ export interface Camada {
 const L = 1000;
 const A = 320;
 
-export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEscolher, peso = false, formatar, rotulo, altura = 300, passo }: {
+export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEscolher, peso = false, formatar, rotulo, altura = 300, passo, eixo }: {
   anos: string[];
   camadas: Camada[];
   atual: number;
@@ -41,6 +41,8 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
   altura?: number;
   /** De quantos em quantos se escreve um rótulo no eixo (por omissão, conforme o número de anos). */
   passo?: number;
+  /** O que se escreve no eixo em cada posição, em vez do rótulo (ex.: só o ano, em janeiro, numa série mensal). */
+  eixo?: (string | null)[];
 }) {
   const [caixa, largura] = useLargura<HTMLDivElement>(620);
   const n = anos.length;
@@ -139,9 +141,13 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
         <span className="ge-cursor" style={{ left: `${(atual / (n - 1)) * 100}%` }} />
       </div>
       <div className="ge-eixo" aria-hidden="true">
-        {anos.map((a, i) => ((n - 1 - i) % passoEixo === 0 || i === atual ? (
-          <span key={a} className={i === atual ? "ativo" : undefined} hidden={i !== atual && Math.abs(i - atual) < passoEixo * 0.6} style={{ left: `${(i / (n - 1)) * 100}%` }}>{a}</span>
-        ) : null))}
+        {anos.map((a, i) => {
+          const texto = i === atual ? a : eixo ? eixo[i] : (n - 1 - i) % passoEixo === 0 ? a : null, f = n > 1 ? i / (n - 1) : 0.5;
+          if (!texto) return null;
+          // Um rótulo que tocaria no do ano escolhido dá-lhe o lugar; nas pontas, encosta-se à margem em vez de sair dela
+          const perto = i !== atual && (Math.abs(i - atual) / Math.max(1, n - 1)) * largura < (texto.length + anos[atual].length) * 3.6 + 12 + (atual === n - 1 || atual === 0 ? anos[atual].length * 3 : 0);
+          return <span key={a} className={i === atual ? "ativo" : undefined} hidden={perto} style={{ left: `${f * 100}%`, translate: f < 0.03 ? "0 0" : f > 0.97 ? "-100% 0" : "-50% 0" }}>{texto}</span>;
+        })}
       </div>
     </div>
   );
