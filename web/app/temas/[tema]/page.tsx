@@ -51,6 +51,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
   saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/causas-de-morte", nome: "De que se morre" }],
   "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
+  educacao: [{ href: "/cursos-superiores", nome: "Cursos superiores" }],
   turismo: [{ href: "/alojamento-local", nome: "Alojamento local" }],
   transportes: [{ href: "/transportes", nome: "Transportes públicos" }],
 };

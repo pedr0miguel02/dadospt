@@ -84,12 +84,15 @@ export function areas(): Area[] {
       id: "indicadores", nome: "Indicadores", href: "/indicadores", icone: "infograficos", resumo: "Os números oficiais do país, tema a tema, com a evolução, os filtros da fonte e a comparação europeia.",
       grupos: [
         ...FAMILIAS.map(([titulo, ids]) => ({ titulo, itens: ids.map(tema) })),
-        { titulo: "Painéis", itens: [
+        { titulo: "Economia e casa", itens: [
           { href: "/conjuntura", nome: "Conjuntura económica", icone: "economia", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
           { href: "/trabalho", nome: "Mercado de trabalho", icone: "emprego-e-rendimentos", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "habitacao", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
+        ] },
+        { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "De que se morre", icone: "saude", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
+          { href: "/cursos-superiores", nome: "Cursos superiores", icone: "educacao", resumo: "Notas de entrada, quem fica, quem acaba a tempo e o desemprego, curso a curso." },
         ] },
         { titulo: "Acompanhar", itens: [
           { href: "/indicadores", nome: "Todos os indicadores", icone: "infograficos", resumo: "A lista completa, com procura e filtros." },

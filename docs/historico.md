@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Cursos superiores (22 de dezembro de 2026)
+
+- **Página nova, `/cursos-superiores`**. Base de dados do portal InfoCursos (DGEEC), 4225 cursos: nota média de entrada de 2012 a 2025, por
+  onde se entra, onde estão os alunos um ano depois, conclusão, notas finais, sexo, idade, nacionalidade e desemprego registado.
+  `pipeline/cursos.py` → `data/temas/cursos.json`; a edição só se lê quando muda (uma vez por ano, com correções).
+- A área de estudo e o distrito não vêm na base de dados: tiram-se da pesquisa do portal e ficam em `catalogo/cursos-areas.json`. Uma
+  edição nova com muitos cursos sem área dá um aviso na recolha.
+- Um só desenho com cinco leituras: por área (enxame) e contra o que aconteceu depois (quem continua, quem acaba a tempo, desemprego
+  registado, mulheres). A ficha de cada curso pede-se só quando se abre (`/dados/cursos/<escola>.json`); `?curso=` no endereço abre-a.
+- O desemprego só se mostra nos cursos em que a DGEEC aceita a amostra; nos gráficos de percentagens só entram cursos com dez ou mais alunos.
+
 ## O trabalho «Tempo» aguenta falhas do ECMWF (22 de dezembro de 2026)
 
 - Às 20h03 e às 20h18 o servidor do ECMWF cortou a ligação a meio da leitura e o trabalho falhou (email do GitHub). O mapa do site
