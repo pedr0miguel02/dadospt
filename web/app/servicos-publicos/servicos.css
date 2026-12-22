@@ -56,8 +56,9 @@
 .sv-titulo { font-size: 1.15rem; font-weight: 760; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px; }
 .sv-ligacao { font-size: 0.86rem; font-weight: 600; color: var(--azulejo); }
 .sv-lista { display: grid; gap: 10px; }
-.sv-cartao { padding: 14px 16px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--superficie); display: grid; gap: 5px; border-left: 4px solid var(--azulejo); }
-.sv-cartao[data-tipo="espaco"] { border-left-color: #8da2ff; }
+.sv-cartao { padding: 14px 16px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--superficie); display: grid; gap: 5px; }
+.sv-cartao-topo > :first-child::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--azulejo); }
+.sv-cartao[data-tipo="espaco"] .sv-cartao-topo > :first-child::before { background: #8da2ff; }
 .sv-cartao-topo { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; font-weight: 650; color: var(--tinta-3); }
 .sv-dist { color: var(--azulejo); font-variant-numeric: tabular-nums; }
 .sv-nome { font-weight: 700; line-height: 1.3; }

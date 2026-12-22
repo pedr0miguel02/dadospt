@@ -2,6 +2,7 @@
  * As áreas do site na página inicial. Cada uma mostra um desenho com os dados do dia (o céu das cidades, os lugares do Parlamento,
  * Portugal entre os 27…) e, por baixo, as páginas que lá estão, pelos grupos do menu (lib/areas.ts).
  */
+import { MedidoAgora } from "./MedidoAgora";
 import { CaixaProcura } from "@/components/CaixaProcura";
 import { IconeTempo } from "@/components/meteorologia/IconeTempo";
 import Link from "@/components/Ligacao";
@@ -85,7 +86,7 @@ export async function Portas() {
             ))}
           </ul>
         )}
-        {d.agora && <p className="prt-frase">Agora, o mais quente é {d.agora.quente.nome}, com {numero(d.agora.quente.valor, 1)}&nbsp;°C, e o mais frio {d.agora.fria.nome}, com {numero(d.agora.fria.valor, 1)}&nbsp;°C.</p>}
+        {d.agora && <MedidoAgora agora={d.agora} />}
         {d.bacias.length > 0 && d.albufeiras && (
           <div className="prt-agua">
             <p><Link href="/albufeiras">Água nas albufeiras: <b>{numero(d.albufeiras.percentagem, 0)} %</b></Link></p>

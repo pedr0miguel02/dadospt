@@ -302,6 +302,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 .lista-botao:hover, .lista-pendente[data-aberto] > .lista-botao { color: var(--tinta); background: var(--superficie-2); }
 .lista-botao { max-width: 100%; }
+.lista-botao-rotulo, .lista-botao-valor { min-width: 0; }
+@media (max-width: 640px) { .lista-botao { flex-wrap: wrap; row-gap: 1px; white-space: normal; text-align: left; } .lista-botao svg { flex: none; } .lista-botao-valor { max-width: calc(100% - 24px); overflow: visible; } }
 .lista-botao-valor { color: var(--tinta); font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
 .lista-botao svg { transition: transform 0.35s var(--mola); }
 .lista-pendente[data-aberto] > .lista-botao svg { transform: rotate(180deg); }
@@ -1113,7 +1115,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .nav-local a[aria-current="location"]::after { transform: scaleX(1); }
 
 .seccao-indicador { padding-top: 56px; }
-.nota-leitura { margin-top: 28px; display: grid; gap: 6px; max-width: 72ch; padding: 18px 22px; border-left: 3px solid var(--azulejo); background: var(--superficie); border-radius: 0 12px 12px 0; }
+.nota-leitura { margin-top: 28px; display: grid; gap: 6px; max-width: 72ch; padding: 18px 22px; background: var(--superficie); border-radius: 14px; }
 .nota-leitura-titulo { font-size: 1rem; font-weight: 720; font-stretch: 108%; }
 .nota-leitura p { color: var(--tinta-2); }
 .nota-leitura-texto { display: grid; gap: 6px; }
@@ -1280,7 +1282,7 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 .indicador-titulo .nota-leitura p { font-size: 0.94rem; line-height: 1.55; }
 .evolucao { display: grid; gap: 8px; }
 .evolucao h3 { font-size: 1.02rem; font-weight: 740; font-stretch: 108%; }
-.evolucao p { max-width: 70ch; padding-left: 16px; border-left: 3px solid var(--azulejo-fundo); }
+.evolucao p { max-width: 70ch; }
 /* Números do período: blocos curtos por baixo do gráfico */
 .numeros-periodo { display: grid; gap: 12px; align-content: start; }
 .numeros-periodo h3 { font-size: 1rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
@@ -3065,8 +3067,9 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 /* Atendimento ao público na página do concelho (components/servicos/ServicosConcelho.tsx) */
 .svc-resumo { color: var(--tinta-2); }
 .svc-lista { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); margin: 10px 0; }
-.svc-lista li { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--superficie); border-left: 4px solid var(--azulejo); }
-.svc-lista li[data-tipo="espaco"] { border-left-color: color-mix(in srgb, var(--azulejo) 45%, var(--linha)); }
+.svc-lista li { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--superficie); }
+.svc-lista .svc-tipo::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--azulejo); }
+.svc-lista li[data-tipo="espaco"] .svc-tipo::before { background: color-mix(in srgb, var(--azulejo) 45%, var(--linha)); }
 .svc-tipo { font-size: 0.75rem; font-weight: 650; color: var(--tinta-3); }
 .svc-nome { font-weight: 650; line-height: 1.3; }
 .svc-detalhe { font-size: 0.84rem; color: var(--tinta-2); line-height: 1.4; }
@@ -3159,8 +3162,9 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .partilhar-seccao .partilhar { display: block; margin: 0; }
 @media (max-width: 640px) {
   .titulo-partilhavel[data-partilha] { padding-right: 46px; }
-  .partilhar-seccao .partilhar-botao { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
-  .partilhar-seccao .partilhar-texto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .titulo-seccao-linha { flex-wrap: nowrap; }
+  :is(.partilhar-seccao, .titulo-seccao-linha) .partilhar-botao { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
+  :is(.partilhar-seccao, .titulo-seccao-linha) .partilhar-texto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 .metodo-fontes-grupo h3 { margin: 22px 0 8px; font-size: 1rem; font-weight: 700; color: var(--tinta); }
 .metodo-lista strong a { color: inherit; text-underline-offset: 2px; }
@@ -3170,7 +3174,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .opcao-estatisticas p, p.opcao-estatisticas { margin: 0; color: var(--tinta-2); }
 
 /* Recolha parada numa fonte: até quando são os dados (components/parlamento/AvisoParagem.tsx) */
-.aviso-paragem { margin: 0 0 28px; padding: 12px 16px; max-width: 86ch; border: 1px solid var(--linha); border-left: 3px solid var(--azulejo); border-radius: 0 8px 8px 0; background: var(--superficie); font-size: 0.92rem; line-height: 1.5; color: var(--tinta-2); }
+.aviso-paragem { margin: 0 0 28px; padding: 12px 16px; max-width: 86ch; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); font-size: 0.92rem; line-height: 1.5; color: var(--tinta-2); }
 .aviso-paragem strong { color: var(--tinta); }
 
 /* Página do concelho: ligação para as contas da câmara em detalhe */

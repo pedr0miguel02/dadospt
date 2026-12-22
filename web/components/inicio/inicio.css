@@ -32,6 +32,7 @@
 .prt-frase { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--tinta-2); max-width: 62ch; } .prt-frase strong { color: var(--tinta); }
 .prt-paginas { display: grid; gap: 7px; margin-top: auto; padding-top: 14px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
 .prt-paginas p { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 0.93rem; line-height: 1.5; } .prt-paginas span { flex: none; color: var(--tinta-3); }
+@media (max-width: 639px) { .prt-paginas { gap: 14px; } .prt-paginas span { flex: 1 0 100%; font-size: 0.84rem; font-weight: 620; } }
 @media (min-width: 640px) { .prt-paginas p { display: block; padding-left: 10.6em; text-indent: -10.6em; } .prt-paginas span { display: inline-block; width: 10.6em; text-indent: 0; } .prt-paginas a { margin-right: 15px; text-indent: 0; display: inline-block; } }
 .prt-paginas a { color: var(--tinta); text-decoration: none; padding: 3px 0; } .prt-paginas a:hover { color: var(--azulejo); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -90,7 +91,7 @@
 .prt-agua li:hover i::before { filter: brightness(1.08); }
 .prt-agua span { font-size: 0.72rem; text-align: center; color: #dbe7f7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes prt-encher { from { transform: scaleY(0); } }
-@media (max-width: 760px) { .prt-agua ul { gap: 3px; } .prt-agua { grid-template-rows: auto minmax(168px, 1fr); } .prt-agua li { grid-template-rows: minmax(0, 1fr) 4.5rem; } .prt-agua span { writing-mode: vertical-rl; justify-self: center; font-size: 0.78rem; text-align: left; overflow: visible; } }
+@media (max-width: 760px) { .prt-agua ul { gap: 3px; } .prt-agua { flex: none; grid-template-rows: auto minmax(168px, 1fr); } .prt-agua li { grid-template-rows: minmax(0, 1fr) 4.5rem; } .prt-agua span { writing-mode: vertical-rl; justify-self: center; font-size: 0.78rem; text-align: left; overflow: visible; } }
 @media (prefers-reduced-motion: reduce) { .prt-agua i::before { animation: none; } }
 .prt-barra-chave { display: none; flex-wrap: wrap; gap: 5px 18px; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; } .prt-barra-chave li { display: inline-flex; align-items: center; gap: 7px; } .prt-barra-chave i { width: 12px; height: 12px; border-radius: 3px; }
 @media (max-width: 559px) {
@@ -98,3 +99,4 @@
   .prt-barra { min-height: 34px; } .prt-barra span { padding: 0; font-size: 0; }
   .prt-barra-chave { display: flex; }
 }
+@media (max-width: 559px) { .prt-barra span i { display: none; } }
