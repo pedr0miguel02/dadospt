@@ -111,6 +111,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Ar e fogo", itens: [
           { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Cada estação de medição, hora a hora, nas últimas 24 horas." },
+          { href: "/emissoes-industriais", nome: "Emissões industriais", icone: "energia-e-ambiente", resumo: "O CO₂ de cada central, fábrica e companhia aérea, no mapa e desde 2008." },
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
         ] },
       ],
@@ -152,9 +153,12 @@ export function areas(): Area[] {
         ] },
         { titulo: "Eleições", itens: menuEleicoes() },
         { titulo: "Dinheiro público", itens: [
+          { href: "/contas-do-estado", nome: "Contas do Estado", icone: "decis", resumo: "De onde vem e para onde vai cada euro, ano a ano desde 1995." },
           { href: "/orcamento", nome: "Orçamento do Estado", icone: "financas-publicas", resumo: "Como cada partido vota o Orçamento e as propostas de alteração." },
           { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas de cada câmara desde 2003, rubrica a rubrica, a dívida e os trabalhadores." },
           { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },
+          { href: "/apoios-publicos", nome: "Apoios públicos", icone: "protecao-social", resumo: "Os subsídios a empresas, associações e pessoas: quem dá, quem recebe e para quê." },
+          { href: "/beneficios-fiscais", nome: "Benefícios fiscais", icone: "irs", resumo: "O imposto que empresas e associações deixam de pagar, e quais mais beneficiam." },
         ] },
         { titulo: "Contratos públicos", itens: [
           { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },

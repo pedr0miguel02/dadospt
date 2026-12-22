@@ -33,7 +33,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "SNS", nome: "Portal da Transparência do SNS", url: "https://transparencia.sns.gov.pt", grupo: "estatistica", texto: "Atividade, acesso e recursos do Serviço Nacional de Saúde, e os números de cada hospital." },
   { id: "BCE", nome: "Banco Central Europeu", url: "https://data.ecb.europa.eu", grupo: "estatistica", texto: "A Euribor, as taxas do BCE, os câmbios do euro e o juro das obrigações." },
   { id: "OCDE", nome: "OCDE", url: "https://data-explorer.oecd.org", grupo: "estatistica", texto: "Preço das casas face ao rendimento, salário médio, carga fiscal sobre o salário e horas trabalhadas." },
-  { id: "Comissão Europeia", nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en", grupo: "estatistica", texto: "Preços semanais dos combustíveis, do GPL auto e do gasóleo de aquecimento (Weekly Oil Bulletin)." },
+  { id: "Comissão Europeia", nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en", grupo: "estatistica", texto: "As emissões de cada instalação no comércio europeu de licenças e os preços semanais dos combustíveis, do GPL auto e do gasóleo de aquecimento (Weekly Oil Bulletin)." },
   { id: "Banco Mundial", nome: "Banco Mundial", url: "https://data.worldbank.org", grupo: "estatistica", texto: "Indicadores de governação (corrupção, eficácia do governo, estado de direito e outros) e os indicadores do desenvolvimento mundial da página Portugal no mundo." },
   { id: "IEFP", nome: "Instituto do Emprego e Formação Profissional (IEFP)", url: "https://www.iefp.pt/estatisticas", grupo: "estatistica", texto: "Desemprego registado nos centros de emprego, no país e em cada concelho." },
 
@@ -49,14 +49,15 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "DGAL", nome: "Direção-Geral das Autarquias Locais", url: "https://portalautarquico.dgal.gov.pt", grupo: "estado", texto: "As contas de cada câmara desde 2003, o balanço, a dívida, o prazo de pagamentos e o que o Orçamento do Estado lhes transfere, os presidentes de câmara e os brasões." },
   { id: "Recuperar Portugal", nome: "Estrutura de Missão Recuperar Portugal", url: "https://recuperarportugal.gov.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Plano de Recuperação e Resiliência (PRR)." },
   { id: "AD&C", nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Portugal 2030." },
-  { id: "AT", nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt", grupo: "estado", texto: "As taxas do IMI de cada município e as regras do IMT e do imposto do selo usadas nos simuladores." },
+  { id: "AT", nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt", grupo: "estado", texto: "Os benefícios fiscais das empresas e de outras entidades, as taxas do IMI de cada município e as regras do IMT e do imposto do selo usadas nos simuladores." },
+  { id: "IGF", nome: "Inspeção-Geral de Finanças", url: "https://www.igf.gov.pt", grupo: "estado", texto: "As subvenções e os benefícios que cada entidade pública dá, todos os anos (Lei n.º 64/2013)." },
   { id: "Assembleias municipais", nome: "Assembleias municipais", grupo: "estado", texto: "O feriado de cada concelho." },
 
   // Tempo, ambiente e céu
   { id: "IPMA", nome: "Instituto Português do Mar e da Atmosfera (IPMA)", url: "https://www.ipma.pt", grupo: "ambiente", texto: "As estações meteorológicas hora a hora, a previsão, os avisos, o perigo de incêndio rural, a precipitação e a temperatura por concelho, o índice ultravioleta, o estado do mar e os sismos." },
   { id: "ECMWF", nome: "Centro Europeu de Previsão do Tempo a Médio Prazo (ECMWF)", url: "https://www.ecmwf.int/en/forecasts/datasets/open-data", grupo: "ambiente", texto: "A previsão aberta que alimenta o mapa do tempo: temperatura, vento, chuva, nuvens, pressão e ondas, da Madeira e dos Açores ao Continente." },
   { id: "EUMETSAT", nome: "Organização Europeia para a Exploração de Satélites Meteorológicos (EUMETSAT)", url: "https://view.eumetsat.int/", grupo: "ambiente", texto: "As imagens do satélite Meteosat no mapa do tempo, de meia em meia hora." },
-  { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), as estações de qualidade do ar e, com o INE, a qualidade das águas balneares." },
+  { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), a localização das instalações do comércio de emissões, as estações de qualidade do ar e, com o INE, a qualidade das águas balneares." },
   { id: "AEA", nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu", grupo: "ambiente", texto: "As medições horárias das estações de qualidade do ar, ainda por validar." },
   { id: "USNO", nome: "Observatório Naval dos Estados Unidos (USNO)", url: "https://aa.usno.navy.mil", grupo: "ambiente", texto: "O Sol e a Lua em Lisboa: horas a que nascem e se põem, fases e parte iluminada da Lua." },
 

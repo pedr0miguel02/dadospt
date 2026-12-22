@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O dinheiro público e as emissões, com quatro páginas novas (22 de dezembro de 2026)
+
+- **Contas do Estado** (`/contas-do-estado`): de onde vem e para onde vai cada euro das administrações públicas, ano a ano desde 1995, num só desenho em que a largura de cada faixa é o valor. A régua dos saldos escolhe o ano; carregar numa faixa abre-a por dentro, com a evolução e a posição entre os 27. Eurostat (`gov_10a_exp`, `gov_10a_taxag`, `gov_10a_main`), em `pipeline/contas_estado.py`.
+- **Apoios públicos** (`/apoios-publicos`): as subvenções que as entidades públicas comunicam à Inspeção-Geral de Finanças, de 2020 a 2025: quem dá, em blocos que se abrem, quem recebe, os maiores apoios com a finalidade, o mapa das câmaras e a procura por entidade. As pessoas singulares só se somam. As garantias do Fundo de Contragarantia Mútuo ficam de fora, por não serem dinheiro entregue. `pipeline/subvencoes.py`.
+- **Benefícios fiscais** (`/beneficios-fiscais`): o imposto que as pessoas coletivas deixaram de pagar, por imposto e por benefício, e as maiores beneficiárias, com procura. Autoridade Tributária, `pipeline/beneficios_fiscais.py`.
+- **Emissões industriais** (`/emissoes-industriais`): as emissões verificadas de cada central, fábrica e companhia aérea desde 2008, no mapa, por setor e numa lista que troca de ordem com os anos. Registo da União (Comissão Europeia) e localização da APA, `pipeline/emissoes.py`.
+- Peças novas: `components/graficos/LinhaAnos.tsx` (linhas anuais com o valor junto ao cursor), `components/graficos/Blocos.tsx` (blocos proporcionais que se abrem), `lib/blocos.ts`, `lib/nomeEntidade.ts` (nomes em maiúsculas passados a forma legível) e `pipeline/folhas.py` (leitura em corrente de XLSX grandes, sem bibliotecas).
+- O mapa do site (`sitemap.xml`) sai agora do mesmo sítio que o menu (`lib/areas.ts`): uma página nova no menu entra sozinha.
+
 ## O site por áreas, a meteorologia e os filtros das fontes (22 de dezembro de 2026)
 
 - **Menu e páginas por áreas** (`web/lib/areas.ts`, o único sítio com o mapa do site): Indicadores, Tempo e ambiente, Território,

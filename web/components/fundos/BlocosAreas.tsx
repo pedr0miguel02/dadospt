@@ -3,45 +3,10 @@
  * desse montante já paga. Os blocos pequenos mostram o nome ao passar o rato; a lista completa fica
  * por baixo, em «Ver em lista».
  */
+import { dispor } from "@/lib/blocos";
 import { semQuebraNoHifen } from "@/lib/texto";
 
 export interface Bloco { codigo: string; nome: string; aprovado: number; pago: number; projetos: number }
-
-interface Retangulo { x: number; y: number; w: number; h: number }
-
-/** Disposição «squarified» (Bruls, Huizing e van Wijk): blocos o mais quadrados possível. */
-function dispor(valores: number[], r: Retangulo): Retangulo[] {
-  const total = valores.reduce((s, v) => s + v, 0);
-  const area = valores.map((v) => (v / total) * r.w * r.h);
-  const res: Retangulo[] = [];
-  let livre = { ...r };
-  let i = 0;
-  const pior = (linha: number[], lado: number) => {
-    const s = linha.reduce((a, b) => a + b, 0);
-    const max = Math.max(...linha), min = Math.min(...linha);
-    return Math.max((lado * lado * max) / (s * s), (s * s) / (lado * lado * min));
-  };
-  while (i < area.length) {
-    const lado = Math.min(livre.w, livre.h);
-    const linha = [area[i]];
-    let j = i + 1;
-    while (j < area.length && pior([...linha, area[j]], lado) <= pior(linha, lado)) linha.push(area[j++]);
-    const s = linha.reduce((a, b) => a + b, 0);
-    if (livre.w >= livre.h) {
-      const w = s / livre.h;
-      let y = livre.y;
-      for (const a of linha) { const h = a / w; res.push({ x: livre.x, y, w, h }); y += h; }
-      livre = { x: livre.x + w, y: livre.y, w: livre.w - w, h: livre.h };
-    } else {
-      const h = s / livre.w;
-      let x = livre.x;
-      for (const a of linha) { const w = a / h; res.push({ x, y: livre.y, w, h }); x += w; }
-      livre = { x: livre.x, y: livre.y + h, w: livre.w, h: livre.h - h };
-    }
-    i = j;
-  }
-  return res;
-}
 
 /** Classes da parte paga (cores da escala azul do site). */
 const CLASSES = [

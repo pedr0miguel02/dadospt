@@ -31,6 +31,9 @@ RECOLHAS = {
     "praias": "Praias com Bandeira Azul (Turismo de Portugal)",
     "carris_metropolitana": "Rede da Carris Metropolitana: linhas, traçados e paragens (GTFS da TML)",
     "redes_transportes": "Metro de Lisboa, Metro do Porto e STCP: linhas, traçados, paragens e percursos (GTFS)",
+    "subvencoes": "Subvenções e benefícios públicos (Inspeção-Geral de Finanças)",
+    "beneficios_fiscais": "Benefícios fiscais das pessoas coletivas (Autoridade Tributária)",
+    "emissoes": "Emissões das instalações no comércio europeu de licenças (Comissão Europeia, APA)",
     "contas_estado": "Contas do Estado por função e por imposto (Eurostat)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }

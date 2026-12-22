@@ -1,0 +1,53 @@
+/* Listas e desenhos do dinheiro público */
+.pagina-apoios, .pagina-beneficios { display: grid; gap: 52px; }
+.pagina-apoios > *, .pagina-beneficios > * { min-width: 0; }
+.pagina-apoios .tema-cabeca, .pagina-beneficios .tema-cabeca { padding-bottom: 0; }
+.din-procura { display: grid; gap: 14px; }
+.din-procura .fl-procura { max-width: 560px; }
+.din-conta { margin: 0; color: var(--tinta-2); } .din-conta b { color: var(--tinta); }
+.din-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 0 44px; margin: 0; padding: 0; list-style: none; }
+.din-lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 5px 16px; padding: 13px 0; border-bottom: 1px solid var(--linha); }
+.din-nome { font-weight: 640; line-height: 1.3; overflow-wrap: anywhere; }
+.din-lista li > b { font-weight: 760; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.din-lista li > i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.din-lista i i { display: block; height: 100%; border-radius: 3px; background: var(--azulejo); transition: width 0.5s var(--saida); }
+.din-lista small { grid-column: 1 / -1; font-size: 0.86rem; line-height: 1.4; color: var(--tinta-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.din-mais { justify-self: start; margin-top: 16px; min-height: 42px; padding: 0 20px; border: 1px solid var(--tinta-3); border-radius: 99px; background: none; color: var(--tinta); font: inherit; font-weight: 620; cursor: pointer; }
+.din-mais:hover { background: var(--superficie-2); }
+.apo-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: end; gap: 28px 64px; }
+.apo-frase p { margin: 0; line-height: 1.5; color: var(--tinta-2); max-width: 44ch; }
+.apo-frase .apo-grande { font-size: clamp(2.9rem, 2rem + 3.6vw, 4.9rem); font-weight: 800; font-stretch: 88%; line-height: 1; letter-spacing: -0.03em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.apo-legenda { display: grid; gap: 7px; margin: 20px 0 0; padding: 0; list-style: none; max-width: 420px; font-size: 0.94rem; }
+.apo-legenda li { display: flex; align-items: center; gap: 10px; } .apo-legenda i { width: 12px; height: 12px; border-radius: 3px; } .apo-legenda b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.apo-colunas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; height: 290px; }
+.apo-coluna { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 6px; padding: 0; border: 0; background: none; color: var(--tinta-2); font: inherit; cursor: pointer; min-height: 0; }
+.apo-poste { position: relative; flex: 1; min-height: 0; }
+.apo-poste b { position: absolute; left: 0; right: 0; margin-bottom: 5px; font-size: 0.95rem; text-align: center; font-variant-numeric: tabular-nums; }
+.apo-coluna small { padding: 3px 0; border-radius: 99px; font-size: 0.86rem; text-align: center; }
+.apo-pilha { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; border-radius: 6px 6px 2px 2px; overflow: hidden; opacity: 0.38; transition: opacity 0.25s; }
+.apo-pilha i { flex: 1 1 0; min-height: 1px; }
+.apo-coluna:hover .apo-pilha { opacity: 0.7; } .apo-coluna[aria-checked="true"] .apo-pilha { opacity: 1; }
+.apo-coluna[aria-checked="true"] { color: var(--tinta); } .apo-coluna[aria-checked="true"] small { background: var(--tinta); color: var(--superficie); font-weight: 720; }
+.apo-coluna:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 4px; border-radius: 6px; }
+.apo-cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.apo-espera { opacity: 0.5; transition: opacity 0.2s; }
+/* Cem quadrados */
+.con { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); align-items: center; gap: 28px 56px; }
+.con-grelha { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.con-grelha i { aspect-ratio: 1; border-radius: 4px; transition: opacity 0.2s; }
+.con-0 { background: #142a66; } .con-1 { background: #3a5cc2; } .con-2 { background: #8ea8e6; } .con-3 { background: var(--superficie-2); }
+:root[data-theme="dark"] .con-0 { box-shadow: inset 0 0 0 1px #4d6bd0; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .con-0 { box-shadow: inset 0 0 0 1px #4d6bd0; } }
+.con .fora { opacity: 0.3; }
+.con-frase { margin: 0 0 20px; max-width: 34ch; font-size: clamp(1.3rem, 1rem + 1.3vw, 1.9rem); font-weight: 680; line-height: 1.22; letter-spacing: -0.012em; }
+.con-lado ul { display: grid; margin: 0; padding: 0; list-style: none; max-width: 460px; }
+.con-lado li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); transition: opacity 0.2s; }
+.con-lado li i { width: 16px; height: 16px; border-radius: 4px; } .con-lado li b { margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .pagina-apoios, .pagina-beneficios { gap: 40px; }
+  .apo-topo { grid-template-columns: minmax(0, 1fr); } .apo-colunas { height: 230px; gap: 7px; }
+  .con { grid-template-columns: minmax(0, 1fr); } .con-grelha { max-width: 300px; }
+}
+.din-sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.din-sugestoes button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--superficie-2); color: var(--tinta); font: inherit; cursor: pointer; }
+.din-sugestoes button:hover { background: var(--azulejo-fundo); }

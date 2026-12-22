@@ -1,0 +1,26 @@
+.blz { min-width: 0; display: flex; flex-direction: column-reverse; gap: 10px; }
+.blz-area { position: relative; overflow: hidden; border-radius: 10px; }
+.blz-bloco { position: absolute; display: flex; padding: 7px 9px; border: 0; border-radius: 4px; background: var(--blz); color: #fff; font: inherit; text-align: left; overflow: hidden; cursor: pointer;
+  transition: left 0.55s var(--saida), top 0.55s var(--saida), width 0.55s var(--saida), height 0.55s var(--saida), opacity 0.3s, filter 0.18s; }
+.blz-bloco.clara { color: #18202b; }
+.blz-bloco:disabled { cursor: default; opacity: 1; }
+.blz-bloco:hover { filter: brightness(1.12) saturate(1.08); }
+.blz-bloco:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
+.blz-bloco.fora { opacity: 0; pointer-events: none; }
+.blz-bloco.filho { cursor: default; background: color-mix(in srgb, var(--blz) calc(100% - var(--blz-n) * 4.5%), var(--basalto)); }
+.blz-bloco.pai { display: block; padding: 0; cursor: default; background: color-mix(in srgb, var(--blz) 62%, #0d1420); }
+.blz-bloco.pai:hover { filter: none; }
+.blz-topo { position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 0; background: none; color: #fff; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.blz-topo span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 620; } .blz-topo b { flex: none; font-weight: 760; font-variant-numeric: tabular-nums; }
+.blz-topo:hover span { text-decoration: underline; text-underline-offset: 3px; } .blz-topo:focus-visible { outline: 2px solid #fff; outline-offset: -3px; border-radius: 4px; }
+.blz-dentro { position: absolute; display: flex; padding: 6px 8px; border-radius: 3px; overflow: hidden; color: #fff; cursor: pointer; background: color-mix(in srgb, var(--blz) calc(100% - var(--blz-n) * 2.4%), #0d1420); transition: filter 0.18s; }
+.blz-dentro:hover { filter: brightness(1.18); }
+.blz-texto { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; animation: blz-entra 0.35s 0.15s both; }
+.blz-nome { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; font-weight: 560; }
+.blz-texto b { font-weight: 760; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blz-texto small { margin-top: 5px; font-size: 0.8em; opacity: 0.85; }
+.blz-volta { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 0.95rem; min-width: 0; }
+.blz-volta button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 16px 0 12px; border: 1px solid var(--tinta-3); border-radius: 99px; background: none; color: var(--tinta); font: inherit; font-weight: 620; cursor: pointer; }
+.blz-volta button:hover { background: var(--superficie-2); }
+@keyframes blz-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .blz-bloco { transition: none; } .blz-texto { animation: none; } }

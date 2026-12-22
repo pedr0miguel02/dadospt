@@ -1,0 +1,62 @@
+/** As imagens para partilhar das páginas do dinheiro público (contas do Estado, apoios públicos, benefícios fiscais) e das emissões. */
+import "server-only";
+
+import type { CartaoPartilha } from "../cartaoPartilha";
+import type { DadosContas } from "../contasEstadoTipos";
+import type { AnoApoios, DadosBeneficios } from "../dinheiroTipos";
+import type { DadosEmissoes } from "../emissoesTipos";
+import { euros } from "../euros";
+
+const CORES = ["#1a9e77", "#e2553a", "#8d9893", "#2443b5", "#d09a2a", "#0b8fbd", "#5b6b2a", "#c14e95", "#4f8f3a", "#8c5a2b"];
+
+export function cartaoContasEstado(d: DadosContas): CartaoPartilha {
+  const k = d.anos.length - 1;
+  const f = [...d.funcoes].sort((a, b) => b.e[k] - a.e[k]);
+  const pct = (v: number) => `${((v / d.despesa.e[k]) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+  return {
+    titulo: `Para onde vai o dinheiro do Estado, em ${d.anos[k]}`,
+    subtitulo: `Despesa das administrações públicas por função: ${euros(d.despesa.e[k] * 1e6)} no total.`,
+    fonte: "Fonte: Eurostat",
+    endereco: "lusometro.pt/contas-do-estado",
+    ficheiro: `contas-do-estado-${d.anos[k]}`,
+    visual: { tipo: "barras", itens: f.map((x, i) => ({ nome: x.nome, valor: x.e[k], texto: `${euros(x.e[k] * 1e6)} · ${pct(x.e[k])}`, cor: CORES[i] })) },
+  };
+}
+
+export function cartaoApoios(d: AnoApoios): CartaoPartilha {
+  return {
+    titulo: `Quem mais recebeu apoios públicos em ${d.ano}`,
+    subtitulo: `${euros(d.total)} em subsídios e outros apoios das entidades públicas a empresas, associações e pessoas.`,
+    fonte: "Fonte: Inspeção-Geral de Finanças",
+    endereco: "lusometro.pt/apoios-publicos",
+    ficheiro: `apoios-publicos-${d.ano}`,
+    visual: { tipo: "barras", itens: d.recebe.slice(0, 10).map((x) => ({ nome: x.nome, valor: x.valor, texto: euros(x.valor) })) },
+  };
+}
+
+export function cartaoBeneficios(d: DadosBeneficios): CartaoPartilha {
+  return {
+    titulo: `Os benefícios fiscais das empresas e associações, em ${d.ano}`,
+    subtitulo: `${euros(d.total)} de imposto que ${d.n.toLocaleString("pt-PT", { useGrouping: "always" })} entidades deixaram de pagar, por imposto.`,
+    fonte: "Fonte: Autoridade Tributária e Aduaneira",
+    endereco: "lusometro.pt/beneficios-fiscais",
+    ficheiro: `beneficios-fiscais-${d.ano}`,
+    visual: { tipo: "barras", itens: Object.entries(d.impostos).sort((a, b) => b[1][0] - a[1][0]).map(([k, [v]]) => ({ nome: d.nomes[k] ?? k, valor: v, texto: euros(v) })) },
+  };
+}
+
+export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
+  const k = d.anos.length - 1;
+  const l = d.instalacoes.filter((i) => i.v[k]).sort((a, b) => b.v[k]! - a.v[k]!).slice(0, 10);
+  const total = d.instalacoes.reduce((s, i) => s + (i.v[k] ?? 0), 0);
+  const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
+  return {
+    titulo: `Quem mais emite CO₂ em Portugal, em ${d.anos[k]}`,
+    subtitulo: `As instalações do comércio europeu de licenças emitiram ${(total / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} milhões de toneladas.`,
+    fonte: "Fonte: Comissão Europeia, Registo da União",
+    endereco: "lusometro.pt/emissoes-industriais",
+    ficheiro: `emissoes-industriais-${d.anos[k]}`,
+    visual: { tipo: "barras", itens: l.map((i) => ({ nome: i.n, valor: i.v[k]!, texto: `${n(i.v[k]!)} t`, detalhe: i.l })) },
+  };
+}
+
