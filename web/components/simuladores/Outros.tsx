@@ -1,7 +1,7 @@
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
-import { MENU_SIMULADORES } from "@/components/Moldura";
+import { MENU_SIMULADORES } from "@/lib/areas";
 
 const TODOS = MENU_SIMULADORES;
 

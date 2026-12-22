@@ -308,7 +308,7 @@ const semJuntorCargo = (t: string) => t.replace(/\u2060/gu, "");
 /* --- Da esquerda para a direita, como nas páginas das eleições ---------------------------------------- */
 
 /** O partido (da lista das eleições) de cada grupo parlamentar. */
-const PARTIDO_DO_GRUPO: Record<string, string> = {
+export const PARTIDO_DO_GRUPO: Record<string, string> = {
   PSD: "psd", CH: "ch", PS: "ps", IL: "il", L: "livre", PCP: "cdu", "CDS-PP": "cds", BE: "be", JPP: "jpp", PAN: "pan", PEV: "pev",
 };
 export const ordemDoGrupo = (sigla: string) => ordemEspetro(PARTIDO_DO_GRUPO[sigla] ?? sigla.toLowerCase());

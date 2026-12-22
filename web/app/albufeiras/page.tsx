@@ -190,7 +190,7 @@ export default function Albufeiras() {
             Fonte: <a href={ultimo.url} rel="noopener">Agência Portuguesa do Ambiente, Boletim semanal de albufeiras</a>, com os dados do
             Sistema Nacional de Informação de Recursos Hídricos (<a href="https://snirh.apambiente.pt/" rel="noopener">SNIRH</a>). Os
             boletins anteriores estão na <a href={d.pagina} rel="noopener">página da APA</a>. A chuva de cada concelho está em{" "}
-            <Link href="/meteorologia#mt-chuva">Meteorologia</Link>.
+            <Link href="/meteorologia/clima">Meteorologia</Link>.
           </span>
         </p>
       </div>

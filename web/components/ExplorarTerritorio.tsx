@@ -15,7 +15,7 @@ import { TEMAS } from "@/lib/temas";
 import { IconeTema } from "./IconeTema";
 import { ListaPendente } from "./ListaPendente";
 import { PorDistrito } from "./PorDistrito";
-import { PorTerritorio } from "./PorTerritorio";
+import { MapaFiltros } from "./porDentro/MapaFiltros";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 type Carregado = { tipo: "mapa"; d: MapaDados } | { tipo: "distrito"; d: PorDistritoDados } | "erro";
@@ -87,7 +87,7 @@ export function ExplorarTerritorio({ tipo, indicadores }: { tipo: TipoTerritorio
         ) : atual.tipo === "distrito" ? (
           <PorDistrito key={ind.id} dados={atual.d} nome={ind.nome} />
         ) : (
-          <PorTerritorio key={ind.id} dados={atual.d} nome={ind.nome} />
+          <MapaFiltros key={ind.id} dados={atual.d} nome={ind.nome} />
         )}
       </div>
     </div>

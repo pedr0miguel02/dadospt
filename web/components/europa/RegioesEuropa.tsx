@@ -5,6 +5,7 @@
  * (cada ponto é uma região, pelo valor), as nove de Portugal a azul e com nome, o mapa das regiões de
  * Portugal pela posição na Europa e o retrato das nove regiões em todos os indicadores.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
@@ -343,7 +344,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
       <div className="rg-portugal">
         <figure className="rg-mapa">
           {geo ? (
-            <svg viewBox={geo.vista.join(" ")} role="group" aria-label={`Mapa das regiões de Portugal: posição de cada uma entre as regiões da UE em ${ind.nome.toLowerCase()}`}>
+            <MapaZoom vista={geo.vista.join(" ")} max={5} role="group" aria-label={`Mapa das regiões de Portugal: posição de cada uma entre as regiões da UE em ${ind.nome.toLowerCase()}`}>
               {geo.caixas.map((c) => (
                 <g key={c.codigo} aria-hidden="true">
                   <rect className="mapa-caixa" x={c.caixa[0]} y={c.caixa[1]} width={c.caixa[2]} height={c.caixa[3]} rx={6} />
@@ -371,7 +372,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
               {escolhida && geo.formas.find((f) => `PT${f.codigo}` === escolhida) && (
                 <path className="mapa-realce" d={geo.formas.find((f) => `PT${f.codigo}` === escolhida)!.d} aria-hidden="true" />
               )}
-            </svg>
+            </MapaZoom>
           ) : (
             <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "442 / 536" }} />
           )}

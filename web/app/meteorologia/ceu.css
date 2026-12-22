@@ -1,0 +1,36 @@
+/* A área de meteorologia (prefixo ceu-): o cabeçalho, o fundo e a barra ganham a cor do céu */
+:root:has(.ceu) { --pedra: #e4eef9; --superficie: #f7fbff; --superficie-2: #d6e5f5; --linha: #c3d5e8; --fundo-ceu: #1c4f97; }
+:root[data-theme="dark"]:has(.ceu) { --pedra: #0a1833; --superficie: #11254a; --superficie-2: #1b355f; --linha: #28446f; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])):has(.ceu) { --pedra: #0a1833; --superficie: #11254a; --superficie-2: #1b355f; --linha: #28446f; } }
+html:has(.ceu) { overflow-x: clip; }
+body:has(.ceu) { background: linear-gradient(180deg, color-mix(in srgb, #7fb2e8 34%, var(--pedra)) 0, var(--pedra) 1400px); }
+.ceu-barra, .ceu > .pagina > .mm, .ceu .mm { width: 100vw; margin-left: calc(50% - 50vw); }
+
+.ceu-barra { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--ceu, linear-gradient(100deg, #184a94, #3f83cc 60%, #7db4e6)); transition: background 0.6s linear; }
+.ceu-barra[data-momento="noite"] { --ceu: radial-gradient(1.2px 1.2px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 27% 68%, #cfe0ff, transparent), radial-gradient(1.4px 1.4px at 44% 22%, #fff, transparent), radial-gradient(1px 1px at 58% 74%, #dbe6ff, transparent), radial-gradient(1.3px 1.3px at 71% 34%, #fff, transparent), radial-gradient(1px 1px at 83% 62%, #cfe0ff, transparent), radial-gradient(1.2px 1.2px at 93% 24%, #fff, transparent), linear-gradient(100deg, #081633, #152c5c 62%, #23457f); }
+.ceu-barra[data-momento="aurora"] { --ceu: linear-gradient(100deg, #1d3a73, #5d6fae 45%, #d98f86 82%, #f2b58f); }
+.ceu-barra[data-momento="ocaso"] { --ceu: linear-gradient(100deg, #1a2f63, #5a4f94 45%, #c9687a 80%, #ee9a6d); }
+.ceu-astro { position: absolute; z-index: -1; right: 7%; top: 50%; width: 180px; height: 180px; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, rgb(255 236 214 / 0.95) 0 13%, rgb(255 214 170 / 0.38) 15%, transparent 68%); }
+.ceu-barra[data-momento="noite"] .ceu-astro { background: radial-gradient(circle, rgb(232 240 255 / 0.95) 0 9%, rgb(170 195 240 / 0.2) 11%, transparent 60%); } .ceu-barra:is([data-momento="aurora"], [data-momento="ocaso"]) .ceu-astro { top: 88%; }
+.ceu-barra nav { display: flex; align-items: center; gap: 26px; max-width: 1500px; margin: 0 auto; padding: 0 16px; min-height: 62px; }
+.ceu-barra p { flex: none; margin: 0; font-size: 1.24rem; font-weight: 790; font-stretch: 114%; letter-spacing: -0.01em; }
+.ceu-barra ul { display: flex; gap: 2px; min-width: 0; margin: 0 -16px 0 0; padding: 0 16px 0 0; list-style: none; overflow-x: auto; scrollbar-width: none; } .ceu-barra ul::-webkit-scrollbar { display: none; } .ceu-barra li { flex: none; }
+.ceu-barra a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 999px; color: #fff; font-size: 0.97rem; font-weight: 560; text-decoration: none; transition: background-color 0.16s; } .ceu-barra a:hover { background: rgb(255 255 255 / 0.18); } .ceu-barra a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.ceu-barra a[aria-current] { background: #fff; color: #12346a; font-weight: 700; }
+@media (max-width: 699px) { .ceu-barra nav { display: grid; gap: 0; padding-top: 11px; padding-bottom: 8px; } .ceu-barra ul { margin-inline: -16px; padding-inline: 10px 16px; } .ceu-astro { top: 24%; right: -30px; } }
+
+/* A página «Agora»: o mapa ocupa a largura toda, e o resto segue por baixo */
+.ceu-corpo { min-width: 0; }
+.ceu-lugar { padding: 40px 0 8px; }
+.ceu-mapa-largo { margin-bottom: 8px; }
+
+.ceu-titulo { margin: 0; padding: 30px 0 22px; display: grid; gap: 8px; } .ceu-titulo h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1; font-weight: 810; font-stretch: 118%; letter-spacing: -0.025em; } .ceu-titulo p { margin: 0; max-width: 68ch; font-size: 1.08rem; line-height: 1.5; color: var(--tinta-2); }
+
+/* Os avisos em vigor, logo por baixo do mapa */
+.ceu-avisos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 26px 0 0; padding: 12px 18px; border-radius: 14px; background: var(--superficie); color: var(--tinta); text-decoration: none; } .ceu-avisos:hover b { text-decoration: underline; text-underline-offset: 3px; } .ceu-avisos i { width: 14px; height: 14px; border-radius: 4px; }
+.ceu-avisos [data-n="amarelo"] { background: #f6c945; } .ceu-avisos [data-n="laranja"] { background: #ea7a1d; } .ceu-avisos [data-n="vermelho"] { background: #c8262b; } .ceu-avisos span { display: inline-flex; align-items: center; gap: 7px; }
+
+/* As outras páginas da área, cada uma com o seu desenho */
+.ceu-janelas { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; } @media (min-width: 700px) { .ceu-janelas { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1060px) { .ceu-janelas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ceu-janelas a { display: grid; grid-template-rows: 150px auto; height: 100%; overflow: hidden; border-radius: 18px; background: var(--superficie); color: var(--tinta); text-decoration: none; transition: translate 0.2s var(--saida); } .ceu-janelas a:active { scale: 0.985; } .ceu-janelas a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ceu-janelas svg { display: block; width: 100%; height: 100%; } .ceu-janelas div:last-child { padding: 14px 18px 18px; } .ceu-janelas h3 { margin: 0; font-size: 1.22rem; font-weight: 770; font-stretch: 110%; } .ceu-janelas p { margin: 4px 0 0; font-size: 0.95rem; line-height: 1.45; color: var(--tinta-2); } .ceu-janelas p b { color: var(--tinta); }

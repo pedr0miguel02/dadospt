@@ -6,15 +6,14 @@ import { Estatisticas } from "@/components/Estatisticas";
 import { AtualizarVersao } from "@/components/AtualizarVersao";
 import type { Metadata, Viewport } from "next";
 
-import { DicaToque } from "@/components/DicaToque";
+import { Dica } from "@/components/Dica";
 import { Movimento } from "@/components/Movimento";
 import { Cabecalho, Rodape } from "@/components/Moldura";
 import { Intro, SCRIPT_INTRO } from "@/components/Intro";
 import { SCRIPT_TEMA } from "@/components/TrocaTema";
 import { ultimaRecolha } from "@/lib/dados";
-import { totalIndicadores, totalPorTema } from "@/lib/contagem";
+import { totalIndicadores } from "@/lib/contagem";
 import { URL_SITE, X_CONTA } from "@/lib/site";
-import { TEMAS } from "@/lib/temas";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITE),
@@ -36,9 +35,6 @@ export const viewport: Viewport = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  // Quantos indicadores tem cada tema: todos, como nas páginas dos temas (ver lib/contagem.ts)
-  const porTema = totalPorTema();
-  const temas = TEMAS.map((t) => ({ ...t, total: porTema[t.id] ?? 0 }));
   return (
     <html lang="pt-PT" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -52,14 +48,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <Intro />
         <a href="#conteudo" className="saltar">Saltar para o conteúdo</a>
-        <Cabecalho temas={temas} />
+        <Cabecalho />
         <main id="conteudo" className="conteudo">{children}</main>
         <Rodape atualizado={ultimaRecolha()} total={totalIndicadores()} />
         {/* Estatísticas anónimas de visitas (Vercel Web Analytics): sem cookies, servidas pelo próprio domínio,
             sem contar quem se opõe (sinal Global Privacy Control ou o botão da política de privacidade). */}
         <Estatisticas />
         <AtualizarVersao />
-        <DicaToque />
+        <Dica />
         <Movimento />
       </body>
     </html>

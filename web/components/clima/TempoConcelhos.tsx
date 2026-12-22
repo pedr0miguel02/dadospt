@@ -4,6 +4,7 @@
  * Cada concelho do continente, dia a dia: a máxima, a mínima ou a chuva no mapa, com uma fita dos dias por cima. Na fita da
  * temperatura, cada dia vai do concelho mais frio ao mais quente; na da chuva, cada gota é a parte do país onde choveu.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useMemo, useState } from "react";
 
 import { Seletor } from "@/components/Seletor";
@@ -86,9 +87,9 @@ export function TempoConcelhos({ temperatura, chuva, nomes, slugs }: {
       </div>
       <div className="tc2-corpo">
         {geo && (
-          <svg className="tc2-mapa" viewBox={geo.vista.join(" ")} role="group" aria-label={`${medida === "max" ? "Temperatura máxima" : medida === "min" ? "Temperatura mínima" : "Chuva"} em cada concelho do continente`} onPointerLeave={() => setAtivo(null)}>
+          <MapaZoom className="tc2-mapa" vista={geo.vista.join(" ")} max={8} role="group" aria-label={`${medida === "max" ? "Temperatura máxima" : medida === "min" ? "Temperatura mínima" : "Chuva"} em cada concelho do continente`} onPointerLeave={() => setAtivo(null)}>
             {geo.formas.map((f) => { const v = vs[f.codigo]; return <a key={f.codigo} href={`/concelhos/${slugs[f.codigo]}`} tabIndex={-1} aria-label={`${f.nome}: ${v === undefined ? "sem valor" : ler(v)}`} onPointerEnter={() => setAtivo(f.codigo)}><path d={f.d} fillRule="evenodd" className={`tc2-area${v === undefined ? " vazia" : classe(v)}${f.codigo === a ? " ativa" : ""}`} style={v === undefined ? undefined : { fill: cor(v) }} /></a>; })}
-          </svg>
+          </MapaZoom>
         )}
         <div className="tc2-lados">
           {([[medida === "mm" ? "Onde choveu mais" : "Os mais quentes", ordem.slice(0, 6)], [medida === "mm" ? "Onde choveu menos" : "Os mais frios", ordem.slice(-6).reverse()]] as const).map(([t, l]) => (

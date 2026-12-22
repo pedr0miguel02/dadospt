@@ -171,18 +171,14 @@ button, input, select { font: inherit; color: inherit; }
 .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: var(--pedra); padding: 8px 12px; z-index: 50; border-radius: 6px; }
 .saltar:focus { left: 16px; }
 
-/* O balão do valor ao tocar numa barra ou num ponto (components/DicaToque.tsx) */
-.dica-toque {
-  position: fixed; z-index: 60; transform: translate(-50%, calc(-100% - 18px)); max-width: min(78vw, 320px);
-  padding: 7px 11px; border-radius: 10px; background: var(--tinta); color: var(--pedra); box-shadow: var(--sombra);
-  font-size: 0.84rem; font-weight: 600; line-height: 1.35; text-align: center; font-variant-numeric: tabular-nums;
-  pointer-events: none; white-space: pre-line;
+/* O balão do valor, junto ao cursor ou ao dedo, em todo o site (components/Dica.tsx) */
+.dica-cursor {
+  position: fixed; z-index: 70; left: 0; top: 0; display: grid; gap: 1px; width: max-content; max-width: min(78vw, 330px); padding: 8px 12px 9px;
+  border-radius: 10px; background: var(--tinta); color: var(--pedra); box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5);
+  font-size: 0.86rem; line-height: 1.35; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s linear, visibility 0s 0.12s;
 }
-.dica-toque[data-baixo] { transform: translate(-50%, 22px); }
-@media (prefers-reduced-motion: no-preference) {
-  .dica-toque { animation: dica-toque 0.16s var(--saida); }
-  @keyframes dica-toque { from { opacity: 0; } }
-}
+.dica-cursor[data-visivel] { opacity: 1; visibility: visible; transition: opacity 0.1s linear; }
+.dica-cursor b { font-weight: 720; font-size: 0.98rem; } .dica-cursor b:first-child:not(:last-child) { font-weight: 560; font-size: 0.84rem; opacity: 0.82; }
 [data-tocado] { filter: brightness(1.22) saturate(1.1); }
 .num, .tabular { font-variant-numeric: tabular-nums; }
 .icone { flex: none; display: block; }
@@ -224,21 +220,6 @@ button, input, select { font: inherit; color: inherit; }
   backdrop-filter: blur(12px) saturate(1.2);
   border-bottom: 1px solid var(--linha);
 }
-.cabecalho-linha {
-  max-width: var(--largura);
-  margin: 0 auto;
-  padding: 10px 16px 0;
-  display: flex;
-  align-items: center;
-  gap: 8px 20px;
-  flex-wrap: wrap;
-}
-/* Com o menu numa só linha a partir de 1320 px (abaixo disso, o menu passa para uma segunda linha) */
-@media (min-width: 1000px) { .cabecalho-linha { padding-left: 40px; padding-right: 40px; } }
-@media (min-width: 1320px) { .cabecalho-linha { padding: 0 40px; min-height: var(--cabecalho); flex-wrap: nowrap; gap: 28px; } }
-/* Numa só linha, o logótipo, o menu e os botões não cabem nos 1240 px do conteúdo: a barra é mais larga
-   (até 1520 px) e fica centrada no ecrã, com a mesma margem dos dois lados */
-@media (min-width: 1320px) { .cabecalho-linha { max-width: 1520px; } }
 .logo-ligacao { color: var(--tinta); text-decoration: none; border-radius: 8px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; }
 /* Símbolo: o contorno de Portugal com as ilhas (components/Marca.tsx). A fronteira terrestre
@@ -299,90 +280,8 @@ button, input, select { font: inherit; color: inherit; }
   60% { transform: translateX(-46%) rotate(-6deg); }
   100% { transform: translateX(-46%) rotate(-12deg); }
 }
-.nav-principal {
-  display: flex; align-items: center; gap: 4px; font-size: 0.94rem;
-  order: 3; width: calc(100% + 32px); margin: 6px -16px 0; padding: 0 12px 6px;
-  overflow-x: auto; scrollbar-width: none;
-}
-.nav-principal::-webkit-scrollbar { display: none; }
-/* Abaixo de 1320 px o menu desliza para o lado: um esbatido à direita mostra que há mais entradas. */
-@media (max-width: 1319px) {
-  .nav-principal::after {
-    content: ""; flex: none; align-self: stretch; width: 44px; position: sticky; right: -12px; margin-right: -12px;
-    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--pedra) 96%, transparent) 70%);
-    pointer-events: none;
-  }
-}
-@media (min-width: 1000px) { .nav-principal { width: calc(100% + 80px); margin: 6px -40px 0; padding: 0 36px 6px; } }
-@media (min-width: 1320px) { .nav-principal { order: 0; width: auto; margin: 0; padding: 0; overflow: visible; } }
-/* Numa só linha, o nome e o subtítulo do logótipo cabem inteiros: o menu aperta um pouco. */
-@media (min-width: 1320px) { .cabecalho-linha { gap: 18px; } .nav-principal { gap: 2px; } .nav-principal > a, .menu-temas > button { padding-left: 8px; padding-right: 8px; } .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 8px; right: 8px; } }
-/* Entre 1320 e 1419 px, mais apertado, para nada passar da margem do ecrã */
-@media (min-width: 1320px) and (max-width: 1419px) {
-  .cabecalho-linha { padding: 0 24px; gap: 12px; }
-  .nav-principal > a, .menu-temas > button { padding-left: 6px; padding-right: 6px; }
-  .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 6px; right: 6px; }
-}
-.nav-principal > a, .menu-temas > button {
-  position: relative; display: inline-flex; align-items: center; gap: 6px;
-  color: var(--tinta-2); text-decoration: none; cursor: pointer; white-space: nowrap;
-  padding: 8px 10px; border-radius: 8px; background: none; border: 0;
-  transition: color 0.2s var(--curva), background-color 0.2s var(--curva);
-}
-.nav-principal > a:hover, .menu-temas > button:hover { color: var(--tinta); background: var(--superficie-2); }
-.nav-principal > a[aria-current="page"], .menu-temas > button[aria-current="page"] { color: var(--tinta); font-weight: 650; }
-.nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after {
-  content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--tinta);
-}
 .cabecalho-acoes { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
-/* Menu de temas */
-.menu-temas { position: static; }
-.menu-temas > button svg { transition: transform 0.35s var(--mola); }
-.menu-temas[data-aberto] > button svg { transform: rotate(180deg); }
-.menu-temas-painel {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 1px);
-  translate: -50% 0;
-  z-index: 30;
-  width: min(1160px, calc(100vw - 24px));
-  max-height: calc(100dvh - 120px);
-  overflow: auto;
-  background: var(--superficie);
-  border: 1px solid var(--linha);
-  border-radius: 0 0 18px 18px;
-  box-shadow: var(--sombra);
-  padding: 14px;
-  clip-path: inset(0 0 100% 0);
-  opacity: 0;
-  visibility: hidden;
-  transition: clip-path 0.42s var(--curva), opacity 0.2s linear, visibility 0s linear 0.42s;
-}
-.menu-temas[data-aberto] .menu-temas-painel {
-  clip-path: inset(0 0 0 0);
-  opacity: 1;
-  visibility: visible;
-  transition: clip-path 0.48s var(--curva), opacity 0.12s linear, visibility 0s;
-}
-.menu-temas-painel ul { display: grid; gap: 4px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .menu-temas-painel ul { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .menu-temas-painel ul { grid-template-columns: repeat(3, 1fr); } }
-.menu-temas-painel li { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s linear, transform 0.3s var(--curva); }
-.menu-temas[data-aberto] .menu-temas-painel li { opacity: 1; transform: none; transition-delay: calc(var(--i) * 22ms + 60ms); }
-.menu-temas-painel li a {
-  display: grid; grid-template-columns: 22px 1fr auto; grid-template-areas: "icone nome total" ". resumo resumo";
-  gap: 2px 12px; align-items: center;
-  padding: 12px 14px; border-radius: 12px; color: var(--tinta); text-decoration: none;
-  transition: background-color 0.18s var(--curva);
-}
-.menu-temas-painel li a .icone { grid-area: icone; color: var(--azulejo); transition: transform 0.4s var(--mola); }
-.menu-temas-painel li a:hover { background: var(--superficie-2); }
-.menu-temas-painel li a:hover .icone { transform: scale(1.12) rotate(-4deg); }
-.menu-temas-nome { grid-area: nome; font-weight: 700; font-stretch: 108%; }
-.menu-temas-total { grid-area: total; font-size: 0.8rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.menu-temas-resumo { grid-area: resumo; font-size: 0.84rem; line-height: 1.4; color: var(--tinta-2); }
-.menu-temas-painel li a[aria-current="page"] { background: var(--azulejo-fundo); }
 
 /* Listas pendentes no resto do site: o mesmo aspeto e o mesmo movimento do menu Temas
    (components/ListaPendente.tsx; também o painel dos outros países da UE). */
@@ -485,19 +384,7 @@ button, input, select { font: inherit; color: inherit; }
 .botao-procurar span, .botao-procurar kbd { display: none; }
 .botao-procurar { padding: 7px 9px; }
 @media (min-width: 560px) { .botao-procurar span, .botao-procurar kbd { display: inline; } .botao-procurar { padding: 6px 8px 6px 12px; } }
-/* Com o menu numa só linha, o botão de procurar fica só com a lupa (o menu ocupa o resto). */
-@media (min-width: 1320px) {
-  .botao-procurar span, .botao-procurar kbd { display: none; }
-  .botao-procurar { padding: 7px 9px; }
-  .nav-principal > a, .menu-temas > button { padding-left: 7px; padding-right: 7px; }
-  .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 7px; right: 7px; }
-}
-/* Entre 1320 e 1420 px, com dez entradas, o menu aperta mais um pouco para caber numa linha. */
-@media (min-width: 1320px) and (max-width: 1419px) {
-  .nav-principal { font-size: 0.9rem; }
-  .nav-principal > a, .menu-temas > button { padding-left: 5px; padding-right: 5px; }
-  .nav-principal > a[aria-current="page"]::after, .menu-temas > button[aria-current="page"]::after { left: 5px; right: 5px; }
-}
+@media (min-width: 1180px) { .botao-procurar span, .botao-procurar kbd { display: none; } .botao-procurar { padding: 7px 9px; } }
 
 /* Procura */
 .procura { border: 0; padding: 0; background: transparent; width: min(660px, calc(100vw - 24px)); margin-top: 10vh; color: var(--tinta); }
@@ -1174,7 +1061,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 }
 /* Em ecrãs estreitos o cabeçalho tem duas linhas (113 px): o índice fica logo por baixo. */
 /* Abaixo de 1240 px o cabeçalho tem duas linhas (logótipo e menu) */
-@media (max-width: 1319px) { :root { --cabecalho: 112px; } .nav-local { top: var(--cabecalho-real, 112px); } html { scroll-padding-top: 176px; } }
+
 @media (min-width: 720px) { .nav-local { margin: 0 -40px; padding: 0 40px; } }
 .nav-local { display: flex; align-items: center; }
 .nav-local ul { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
@@ -1649,16 +1536,15 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 /* --- Rodapé ---------------------------------------------------------------------------------- */
 
 .rodape { background: var(--basalto); color: #b9c1cb; }
-.rodape-grelha {
-  max-width: var(--largura); margin: 0 auto; padding: 56px 16px 40px;
-  display: grid; gap: 36px; font-size: 0.93rem;
-}
-@media (min-width: 720px) { .rodape-grelha { grid-template-columns: 1fr 1fr; padding: 64px 40px 48px; } }
-@media (min-width: 1200px) { .rodape-grelha { grid-template-columns: 1fr 1.25fr 1fr; gap: 48px 56px; } }
-/* As secções do menu de cima, em colunas (o mesmo arrumo da barra superior), por baixo do resto */
-.rodape-secoes { order: 5; display: grid; gap: 36px 28px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); padding-top: 8px; }
-@media (min-width: 720px) { .rodape-secoes { grid-column: 1 / -1; } }
-@media (min-width: 1200px) { .rodape-secoes { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.rodape-grelha { max-width: var(--largura); margin: 0 auto; padding: 48px 16px 34px; display: grid; gap: 40px; }
+@media (min-width: 720px) { .rodape-grelha { padding: 56px 40px 40px; } }
+@media (min-width: 1080px) { .rodape-grelha { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; } }
+.rodape-mapa { display: grid; align-content: start; font-size: 0.94rem; }
+.rodape-mapa > * { display: grid; gap: 4px 24px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.11); } .rodape-mapa > :first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 640px) { .rodape-mapa > * { grid-template-columns: 150px minmax(0, 1fr); } }
+.rodape-mapa p { margin: 0; font-weight: 720; color: #fff; } .rodape-mapa p a { color: #fff; }
+.rodape-mapa ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; margin: 0; padding: 0; } .rodape-mapa li a { display: inline-block; padding: 2px 0; line-height: 1.5; }
+@media (max-width: 639px) { .rodape-mapa li a { padding: 6px 0; } }
 .rodape-sobre { display: grid; gap: 16px; align-content: start; }
 .logo-rodape .logo-sinal { width: 48px; height: 48px; }
 .logo-rodape .logo-nome, .logo-rodape .logo-sub { color: #fff; }
@@ -1679,12 +1565,7 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 .rodape-sociais { display: flex; flex-wrap: wrap; gap: 10px; justify-self: start; }
 .rodape .botao-cafe.rodape-social { color: #dfe4ea; background: none; }
 .rodape .botao-cafe.rodape-social .botao-cafe-texto { display: inline; }
-.rodape-coluna { display: grid; gap: 12px; align-content: start; }
-.rodape-titulo { font-size: 0.8rem; font-weight: 650; color: #8e98a4; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.rodape-coluna ul { display: grid; gap: 7px; }
 /* Duas colunas que correm de cima para baixo: um nome em duas linhas não abre um buraco na outra coluna. */
-.rodape-coluna ul.rodape-temas { display: block; columns: 2; column-gap: 20px; }
-.rodape-temas li { break-inside: avoid; margin-bottom: 7px; }
 .rodape-base {
   max-width: calc(var(--largura) - 80px); margin: 0 16px; padding: 18px 0 28px;
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
@@ -2407,7 +2288,10 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 @media (min-width: 860px) { figure.mapa-distrito { max-width: none; margin-top: 22px; } }
 .mapa-distrito-quadro { position: relative; padding: 14px; border-radius: 22px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha); }
 .mapa-distrito-quadro { overflow: hidden; }
-.mapa-distrito-quadro > svg { display: block; width: 100%; height: auto; max-height: 480px; margin: 0 auto; overflow: hidden; }
+.mapa-distrito-quadro .mapa-zoom-svg { display: block; width: 100%; height: auto; max-height: 480px; margin: 0 auto; }
+.md-todos { fill: color-mix(in oklab, var(--azulejo) 58%, var(--superficie)); }
+.md-ligacao:hover .md-todos, .md-ligacao:focus-visible .md-todos { fill: var(--azulejo); }
+.mapa-distrito-quadro .mapa-zoom-lugar text { fill: #18202b; stroke: rgba(255, 255, 255, 0.75); }
 .md-fora { fill: color-mix(in srgb, var(--linha) 55%, transparent); stroke: var(--superficie); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
 .md-concelho { fill: color-mix(in oklab, var(--azulejo) 16%, var(--linha)); stroke: var(--superficie); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 0.2s var(--curva); }
 .md-ligacao { cursor: pointer; }
@@ -2575,18 +2459,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 .rd-media line.estimada { opacity: 0.45; }
 
 /* Ligação para a página que reúne tudo, no fim dos menus do cabeçalho (Eleições, Simuladores) */
-.menu-temas-todas { margin-top: 8px; padding: 10px 14px 2px; border-top: 1px solid var(--linha); }
-.menu-temas-todas a { font-weight: 650; color: var(--azulejo); text-decoration: none; }
-.menu-temas-todas a:hover { text-decoration: underline; }
 
-/* --- Azulejos nas margens da página inicial (AzulejosLaterais) ------------------------------ */
-.azulejos-laterais { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 0.9s var(--curva); }
-.azulejos-laterais.pronto { opacity: 1; }
-.azulejos-laterais i { position: absolute; width: var(--az-lado); height: var(--az-lado); background: var(--az-claro) center / 100% 100% no-repeat; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .azulejos-laterais i { background-image: var(--az-escuro); } }
-:root[data-theme="dark"] .azulejos-laterais i { background-image: var(--az-escuro); }
-@media (prefers-reduced-motion: reduce) { .azulejos-laterais { transition: none; } }
-@media print { .azulejos-laterais { display: none; } }
 
 /* --- Abertura do site (components/Intro.tsx) -------------------------------------------------
    Só existe com data-intro="a-correr" no <html> (posto pelo SCRIPT_INTRO): primeira visita da
@@ -2998,6 +2871,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 
 /* Ícones do tempo (meteorologia e páginas dos concelhos) */
 .icone-tempo { display: block; flex: none; overflow: visible; }
+.it-lua { fill: #8fa6c9; }
 .it-sol circle { fill: #f19a3e; }
 .it-sol line { stroke: #f19a3e; stroke-width: 2.4; stroke-linecap: round; }
 .it-nuvem { fill: #ffffff; stroke: color-mix(in srgb, var(--tinta) 30%, transparent); stroke-width: 1.4; stroke-linejoin: round; }
@@ -3157,19 +3031,6 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .rosto .icone { color: var(--azulejo); }
 
 /* A página principal de um menu (ex.: "Hoje"), em cima, a toda a largura */
-.menu-destaque {
-  display: grid; grid-template-columns: 30px 1fr; grid-template-areas: "icone nome" "icone resumo"; gap: 2px 14px; align-items: center;
-  margin-bottom: 8px; padding: 14px 16px; border-radius: 14px; color: var(--tinta); text-decoration: none;
-  background: var(--azulejo-fundo); transition: background-color 0.18s var(--curva);
-}
-.menu-destaque .icone { grid-area: icone; color: var(--azulejo); transition: transform 0.4s var(--mola); }
-.menu-destaque:hover .icone { transform: scale(1.1) rotate(-4deg); }
-.menu-destaque:hover { background: color-mix(in srgb, var(--azulejo) 14%, var(--superficie)); }
-.menu-destaque-nome { grid-area: nome; font-size: 1.12rem; font-weight: 780; font-stretch: 110%; letter-spacing: -0.01em; }
-.menu-destaque-resumo { grid-area: resumo; font-size: 0.88rem; line-height: 1.4; color: var(--tinta-2); }
-.menu-destaque[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--azulejo); }
-.menu-temas-painel .menu-destaque { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s linear, transform 0.3s var(--curva), background-color 0.18s var(--curva); }
-.menu-temas[data-aberto] .menu-temas-painel .menu-destaque { opacity: 1; transform: none; transition-delay: 40ms; }
 
 /* O caminho e o botão «Partilhar» da página, na mesma linha */
 .caminho-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-top: 28px; }

@@ -93,7 +93,7 @@ export default function Lupa() {
               A rede dos contratos
               <Info sobre="a rede">Os contratos celebrados desde {rede.de}, no Portal BASE. Entram as {rede.todos.e.length} entidades públicas com mais valor contratado e, de cada uma, as oito empresas que mais receberam dela. O tamanho de cada ponto é o valor de todos os seus contratos e a grossura da linha é o valor entre os dois. A posição vem de uma simulação: quem partilha ligações fica perto, e por isso os hospitais e os laboratórios, ou as câmaras e as construtoras, juntam-se sozinhos. A cor é o que a empresa mais vendeu, pelo código CPV dos contratos. Só contam os contratos com uma única empresa vencedora, porque nos outros não se sabe quanto coube a cada uma. As pessoas singulares não entram.</Info>
             </TituloSeccao>
-            <p className="lp-intro">Cada ponto branco é uma entidade pública e cada ponto de cor é uma empresa. As linhas são o dinheiro dos contratos entre as duas.</p>
+            <p className="lp-intro">Os pontos sem cor são entidades públicas e os de cor são empresas; a linha é o valor dos contratos entre as duas. Aproxime, arraste e carregue num ponto para seguir as ligações.</p>
             <RedeContratos entidades={rede.todos.e.length} cada={8} />
             <Analise itens={analiseRede(rede)} />
             <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. Contratos celebrados de {rede.de} a {dataLonga(rede.ate)}, com uma única empresa vencedora. Trabalhar para muitas entidades, ou só para uma, não é uma irregularidade.</p>

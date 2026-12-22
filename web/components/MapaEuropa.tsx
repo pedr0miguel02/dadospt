@@ -4,6 +4,7 @@
  * e os outros países seguem-se por ordem de distância a Lisboa; no fim, uma onda passa pela
  * costa portuguesa. Ao passar o rato sobre um Estado-membro, aparece o nome; cada um abre a página do país.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { EUROPA_ALTURA, EUROPA_LARGURA, EUROPA_PT_CENTRO, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { PAISES_UE } from "@/lib/paisesUE";
 
@@ -17,9 +18,10 @@ export function MapaEuropa() {
   return (
     <figure className="mapa-europa">
       <DicaMapa>
-        <svg
+        <MapaZoom
           className="me-svg"
-          viewBox={`0 0 ${EUROPA_LARGURA} ${EUROPA_ALTURA}`}
+          vista={`0 0 ${EUROPA_LARGURA} ${EUROPA_ALTURA}`}
+          max={6}
                     aria-label="Mapa da Europa com Portugal assinalado a azul e os outros 26 Estados-membros da União Europeia a cinzento."
           focusable="false"
         >
@@ -43,7 +45,7 @@ export function MapaEuropa() {
               <path d={pt.d} className="me-pt" data-nome="Portugal" />
             </g>
           </a>
-        </svg>
+        </MapaZoom>
       </DicaMapa>
       <figcaption className="me-legenda" aria-hidden="true">
         <span><i className="me-chave-pt" />Portugal</span>

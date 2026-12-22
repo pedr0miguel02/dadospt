@@ -4,6 +4,7 @@
  * Onde ardeu, ano a ano: um círculo por distrito, com a área proporcional à área ardida e a mesma escala em todos os anos, para
  * se ver o fogo mudar de sítio e de tamanho. A fita de cima escolhe o ano; o botão percorre-os todos.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useState } from "react";
 
 import { numero } from "@/lib/formato";
@@ -41,10 +42,10 @@ export function MapaFogo({ anos, distritos, vista }: { anos: { ano: string; mil_
         ))}
       </div>
       <div className="mf-corpo">
-        <svg className="mf-mapa" viewBox={vista.join(" ")} role="img" aria-label={`Área ardida em ${ano} por distrito: ${ordem.slice(0, 5).map((d) => `${d.nome}, ${numero(d.ha[ano] ?? 0, 0)} hectares`).join("; ")}.`}>
-          {distritos.map((d) => <path key={d.nome} d={d.d} className={`mf-terra${d.nome === ativo ? " ativa" : ""}`} onPointerEnter={() => setAtivo(d.nome)} onPointerLeave={() => setAtivo(null)} />)}
-          {[...ordem].map((d) => <circle key={d.nome} cx={d.x} cy={d.y} r={Math.max(raio(d.ha[ano] ?? 0), 0.8)} className={`mf-fogo${d.nome === ativo ? " ativo" : ""}`} />)}
-        </svg>
+        <MapaZoom className="mf-mapa" vista={vista.join(" ")} max={5} role="img" aria-label={`Área ardida em ${ano} por distrito: ${ordem.slice(0, 5).map((d) => `${d.nome}, ${numero(d.ha[ano] ?? 0, 0)} hectares`).join("; ")}.`}>
+          {distritos.map((d) => <path key={d.nome} d={d.d} className={`mf-terra${d.nome === ativo ? " ativa" : ""}`} data-dica={`${d.nome}, ${ano}: ${numero(d.ha[ano] ?? 0, 0)} hectares${d.n[ano] !== undefined ? ` em ${numero(d.n[ano], 0)} incêndios` : ""}`} onPointerEnter={() => setAtivo(d.nome)} onPointerLeave={() => setAtivo(null)} />)}
+          {[...ordem].map((d) => <circle key={d.nome} cx={d.x} cy={d.y} r={Math.max(raio(d.ha[ano] ?? 0), 0.8)} className={`mf-fogo${d.nome === ativo ? " ativo" : ""}`} data-dica={`${d.nome}, ${ano}: ${numero(d.ha[ano] ?? 0, 0)} hectares${d.n[ano] !== undefined ? ` em ${numero(d.n[ano], 0)} incêndios` : ""}`} />)}
+        </MapaZoom>
         <div className="mf-lado">
           <p className="mf-ano" aria-live="polite"><b>{ano}</b><span>{numero(anos[k].mil_ha, 1)} mil hectares{a && <><br /><strong>{a.nome}</strong>: {numero(a.ha[ano] ?? 0, 0)} ha{a.n[ano] !== undefined && ` em ${numero(a.n[ano], 0)} incêndios`}</>}</span></p>
           <table className="mf-lista">

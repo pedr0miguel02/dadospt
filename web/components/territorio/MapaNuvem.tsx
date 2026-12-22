@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { NuvemCamaras } from "@/components/graficos/NuvemCamaras";
 import { ListaPendente } from "@/components/ListaPendente";
+import { MapaZoom } from "@/components/MapaZoom";
 import { classesMapa } from "@/lib/escalaMapa";
 import { numero, partesDoValor } from "@/lib/formato";
 import { geometria as carregar, type FormaArea } from "@/lib/mapaTerritorio";
@@ -84,7 +85,7 @@ export function MapaNuvem({ indicadores, inicial, concelhos, nomeGrupo, pasta = 
         <div className="nuv-corpo">
           <div className="nuv-mapa">
             {vista && (
-              <svg viewBox={`${vista.x0} ${vista.y0} ${vista.w} ${vista.h}`} role="group" aria-label={`${ind.nome} nos concelhos ${nomeGrupo}`} onPointerLeave={() => setAtivo(null)}>
+              <MapaZoom vista={[vista.x0, vista.y0, vista.w, vista.h]} max={6} role="group" aria-label={`${ind.nome} nos concelhos ${nomeGrupo}`} onPointerLeave={() => setAtivo(null)}>
                 {dentro.map((f) => {
                   const cl = porCodigo.get(f.codigo);
                   const v = valorDe(f.codigo);
@@ -95,7 +96,7 @@ export function MapaNuvem({ indicadores, inicial, concelhos, nomeGrupo, pasta = 
                     </a>
                   );
                 })}
-              </svg>
+              </MapaZoom>
             )}
             <ul className="nuv-legenda">{classes.map((c) => <li key={c.indice}><i className={`nuv-c${c.indice + 1}`} />{c.rotulo}</li>)}</ul>
           </div>

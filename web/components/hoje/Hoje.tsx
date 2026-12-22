@@ -735,13 +735,13 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           <section aria-labelledby="hj-avisos">
             <h3 id="hj-avisos" className="hj-titulo-coluna">Avisos meteorológicos</h3>
             <Avisos dia={dia} />
-            <p className="hj-mais"><Link href="/meteorologia#mt-avisos">Avisos por distrito</Link></p>
+            <p className="hj-mais"><Link href="/meteorologia/avisos">Avisos por distrito</Link></p>
           </section>
           {dia.incendio && (
             <section aria-labelledby="hj-incendio">
               <h3 id="hj-incendio" className="hj-titulo-coluna">Perigo de incêndio rural</h3>
               <Incendio n={dia.incendio} />
-              <p className="hj-mais"><Link href="/meteorologia#mt-incendio">Mapa por concelho</Link></p>
+              <p className="hj-mais"><Link href="/meteorologia/avisos#mt-incendio">Mapa por concelho</Link></p>
             </section>
           )}
           {dia.uv && uv && (
@@ -751,7 +751,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
                 <span className="hj-uv-valor" style={{ background: uv.cor }} data-escuro={uv.id === "baixo" || uv.id === "moderado" ? undefined : ""}>{numero(dia.uv.valor, 1)}</span>
                 <span>Máximo previsto, em {dia.uv.onde}. Classe {uv.rotulo.replace(/ \(.*\)$/, "").toLowerCase()}.</span>
               </p>
-              <p className="hj-mais"><Link href="/meteorologia#mt-uv">Índice por local</Link></p>
+              <p className="hj-mais"><Link href="/meteorologia/previsao#mt-uv">Índice por local</Link></p>
             </section>
           )}
           {verao && pacote.aguas && (
@@ -912,14 +912,14 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
                   {proximaFase && <p className="hj-suave">{NOME_FASE[proximaFase.fase]}: {QUANDO_FASE.format(new Date(proximaFase.instante))}.</p>}
                 </div>
               </div>
-              <p className="hj-mais"><Link href="/meteorologia#mt-lua">Os próximos 30 dias</Link></p>
+              <p className="hj-mais"><Link href="/meteorologia/lua">Os próximos 30 dias</Link></p>
             </section>
           )}
 
           <section aria-labelledby="hj-sismos">
             <TituloSeccao id="hj-sismos" base="hj-titulo-coluna">Sismos</TituloSeccao>
             <Sismos sismos={pacote.sismos} agora={agora} />
-            <p className="hj-mais"><Link href="/meteorologia#mt-sismos">Todos os sismos registados</Link></p>
+            <p className="hj-mais"><Link href="/meteorologia/sismos">Todos os sismos registados</Link></p>
           </section>
         </div>
 

@@ -35,7 +35,7 @@ const TERRITORIO = /^data\/(mapas|distritos)\/[^/]+\.json$/;
 /** Onde estão os ficheiros da Assembleia (pipeline/parlamento_ficheiros.py). */
 const ENDERECOS_AR = "data/parlamento/enderecos.json";
 /** Ficheiros de dados lidos pelo site (o resto de data/ e catalogo/ conta como código). */
-const DADOS = /^data\/(series|distritos|mapas|imi|parlamento|ine|eurostat|bportugal|fontes|transportes)\/[^/]+\.json$|^data\/estado\.json$|^catalogo\/ine-indicadores\.json$/;
+const DADOS = /^data\/(series|distritos|mapas|imi|parlamento|ine|eurostat|bportugal|fontes|transportes|filtros|temas)\/[^/]+\.json$|^data\/estado\.json$|^catalogo\/ine-indicadores\.json$/;
 
 function publicar(motivo) {
   console.log(`Publicar: ${motivo}`);

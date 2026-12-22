@@ -8,6 +8,7 @@
  * unidade tem a cor da candidatura mais votada lá; Portugal fica a cinzento-escuro, como
  * referência; os países sem votos ficam claros. Carregar numa unidade escolhe-a.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { geoEqualEarth, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { useEffect, useId, useMemo, useState } from "react";
 import { feature, merge } from "topojson-client";
@@ -106,13 +107,13 @@ export function MapaMundo({ areas, escolhido, onEscolher, realce, titulo }: {
   return (
     <figure className="ele-mundo">
       {desenho ? (
-        <svg viewBox={desenho.vista} role="group" aria-label={titulo}>
+        <MapaZoom vista={desenho.vista} max={12} role="group" aria-label={titulo}>
           <Padroes areas={Object.values(areas)} passo={7} prefixo={uid} />
           <g>{desenho.formas.map((f) => <path key={f.chave} d={f.d} {...props(f.chave)} />)}</g>
           <g>{desenho.pontos.map((p) => <circle key={p.chave} cx={p.x} cy={p.y} r={3.4} {...props(p.chave)} />)}</g>
           {/* A unidade escolhida (ou sob o rato) com o contorno por cima de tudo */}
           {mostrar && desenho.formas.filter((f) => f.chave === mostrar).map((f) => <path key="contorno" d={f.d} className="mundo-contorno" aria-hidden="true" />)}
-        </svg>
+        </MapaZoom>
       ) : (
         <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "1000 / 469" }} />
       )}

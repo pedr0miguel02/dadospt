@@ -283,6 +283,9 @@ export async function lerMetadados(codigo: string, sinal?: AbortSignal): Promise
   return metaDaResposta(codigo, await pedir("metadados", { varcd: codigo, lang: "PT" }, sinal));
 }
 
+/** «HM», «H» e «M», como o INE abrevia o sexo, por extenso. */
+export const nomeCategoriaINE = (n: string) => (n === "HM" ? "Total" : n === "H" ? "Homens" : n === "M" ? "Mulheres" : n);
+
 /** Metadados a partir da resposta do INE (pindicaMeta.jsp), pedida agora ou guardada pelo pipeline. */
 export function metaDaResposta(codigo: string, o: Record<string, unknown>): MetaINE {
   const dimsObj = (o.Dimensoes ?? {}) as { Descricao_Dim?: Record<string, string>[]; Categoria_Dim?: Record<string, Record<string, string>[]>[] };
@@ -305,7 +308,7 @@ export function metaDaResposta(codigo: string, o: Record<string, unknown>): Meta
         if (!porDim.has(num)) porDim.set(num, new Map());
         const m = porDim.get(num)!;
         if (!m.has(cod)) {
-          m.set(cod, { cod, nome: String(c.categ_dsg ?? cod).trim(), ordem: Number(c.categ_ord ?? 0) || 0, nivel: Number(c.categ_nivel ?? 1) || 1 });
+          m.set(cod, { cod, nome: nomeCategoriaINE(String(c.categ_dsg ?? cod).trim()), ordem: Number(c.categ_ord ?? 0) || 0, nivel: Number(c.categ_nivel ?? 1) || 1 });
         }
       }
     }

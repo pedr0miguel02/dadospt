@@ -21,6 +21,7 @@ import { EscolherPaises, TEXTOS_CATEGORIAS } from "./EscolherPaises";
 import { Partilhar } from "./Partilhar";
 import { Seletor } from "./Seletor";
 import { Variacao } from "./Variacao";
+import { ReguaPeriodo } from "./porDentro/ReguaPeriodo";
 import { marcasTempo } from "@/lib/eixos";
 import { desenharImagem, nomeFicheiro } from "@/lib/imagemGrafico";
 import { figurasEvolucao, notaEvolucao } from "@/lib/frases";
@@ -712,7 +713,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
             setAlcance(doPreset(anos, completo));
           }}
         />
-        <Seletor
+        {freqs.length > 1 && <Seletor
           legenda="Frequência"
           opcoes={(p.freq === "letivo" || p.freq === "semanal" || p.freq === "diaria" ? [p.freq] : ORDEM_FREQ).map((f) => ({
             valor: f,
@@ -726,7 +727,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
           }))}
           valor={freqEfetiva}
           onMudar={(v) => { mexeu.current = true; setFreq(v as Frequencia); }}
-        />
+        />}
         <Seletor
           legenda="Gráfico"
           opcoes={[
@@ -1062,19 +1063,8 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
         <div className="leituras">
           {aoLado}
           {numeros && (
-            <div className="numeros-periodo" aria-live="polite">
-              <h3>Números do período <span>{numeros.de} a {numeros.ate}</span></h3>
-              <dl className="figuras">
-                {numeros.figuras.map((f) => (
-                  <div key={f.rotulo} className="figura">
-                    <dt>{f.rotulo}</dt>
-                    <dd className="figura-valor">
-                      {f.variacao ? <Variacao v={f.variacao} freq={principal.freq} unidade={mostrada.unidade} semTexto /> : f.valor}
-                    </dd>
-                    <dd className="figura-detalhe">{f.detalhe}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div>
+              <ReguaPeriodo figuras={numeros.figuras} pontos={visPrincipal} freq={principal.freq} unidade={mostrada.unidade} casas={mostrada.casas} de={numeros.de} ate={numeros.ate} />
               {numeros.quebra && <p className="figuras-nota">{numeros.quebra}</p>}
             </div>
           )}

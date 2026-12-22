@@ -6,6 +6,7 @@
  * a mais votada não tem a maioria absoluta. Com um partido realçado, só as áreas que ganhou ficam
  * com cor. Ao escolher um distrito, o mapa aproxima-se dos concelhos desse distrito.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { geometria as carregarGeometria, type Geometria, type Nivel } from "@/lib/mapaTerritorio";
@@ -159,7 +160,7 @@ export function MapaVencedores({ nivel, areas, escolhido, onEscolher, zoom, titu
   return (
     <figure className={`mapa-distritos ele-mapa${fino ? " mapa-fino" : ""}`}>
       {geo ? (
-        <svg viewBox={vistaVisivel ?? vista ?? geo.vista.join(" ")} role="group" aria-label={titulo} data-zoom={vista ? "" : undefined}>
+        <MapaZoom vista={vistaVisivel ?? vista ?? geo.vista.join(" ")} max={8} role="group" aria-label={titulo}>
           <Padroes areas={Object.values(areas)} passo={passo} prefixo={uid} />
           {!vista && geo.caixas.map((r) => (
             <g key={`caixa-${r.codigo}`} aria-hidden="true">
@@ -195,7 +196,7 @@ export function MapaVencedores({ nivel, areas, escolhido, onEscolher, zoom, titu
             })}
           </g>
           {formaMostrada && <path className="mapa-realce" d={formaMostrada.d} aria-hidden="true" />}
-        </svg>
+        </MapaZoom>
       ) : (
         <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "442 / 536" }} />
       )}

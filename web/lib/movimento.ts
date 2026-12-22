@@ -23,7 +23,7 @@ const denso = () => (estreito() ? 90 : 300);
 /** Numa lista comprida, só as primeiras marcas se movem: as outras ainda não se veem. */
 const maximoHtml = () => (estreito() ? 48 : 140);
 const GRAFICO = "svg, canvas";
-const FORA = "header, nav, footer, dialog, button svg, a.partilhar, .icone, .partilhar, .info, .sparkline, .azulejos-laterais, .segmentado, fieldset, [data-sem-movimento], [data-rolar], [data-pronto]";
+const FORA = "header, nav, footer, dialog, button svg, a.partilhar, .icone, .partilhar, .info, .sparkline, .segmentado, fieldset, [data-sem-movimento], [data-rolar], [data-pronto]";
 const MARCAS = "rect, circle, ellipse, path, polyline, polygon, line, image, use";
 
 type Efeito = { el: Element; quadros: Keyframe[]; duracao: number; atraso: number; curva: string };

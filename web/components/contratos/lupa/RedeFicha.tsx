@@ -66,7 +66,7 @@ export function RedeFicha({ ficha, onAbrir }: { ficha: Ficha; onAbrir: (t: "e" |
           ? <>{no.nome}: {direta ? `${euros(direta.v)} em ${n(direta.n)} ${direta.n === 1 ? "contrato" : "contratos"} com a escolhida` : "sem ligação direta entre as maiores"}</>
           : ficha.t === "e" ? "As empresas que mais receberam dela, em todos os procedimentos, e com quem elas também trabalham." : "As entidades que mais a contrataram e as empresas que mais recebem dessas entidades."}</span>
       </p>
-      <Rede nos={nos} ligs={ligs} altura={(l) => (l > 700 ? 520 : 420)} foco={foco} onFoco={setPassa} centro={0}
+      <Rede nos={nos} ligs={ligs} altura={(l) => (l > 700 ? 520 : 420)} foco={foco} fixo={fixo} onFoco={setPassa} centro={0}
         onEscolher={(i) => { if (i === null) { setFixo(null); return; } const x = nos[i]; if (i === fixo && i !== 0 && x.k) onAbrir(x.t, x.k); else setFixo(i); }}
         rotulo={`Rede de ${ficha.f.n}: ${vizinhosDe(ficha.t, ficha.f).map(([nome, , , v]) => `${nome}, ${euros(v)}`).join("; ")}.`} />
       <p className="rd-ficha-pe">

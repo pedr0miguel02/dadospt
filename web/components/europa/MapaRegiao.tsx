@@ -3,6 +3,7 @@
  * capital marcada. Os vizinhos da UE levam à página de cada um. No canto, o lugar do país na Europa.
  * Fronteiras e capitais: Natural Earth (domínio público), em lib/mapasPaises.ts.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { FORMAS_PAISES } from "@/lib/formasPaises";
 import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { MAPA_ALTURA, MAPA_LARGURA, MAPAS_PAISES } from "@/lib/mapasPaises";
@@ -22,7 +23,7 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
   return (
     <figure className="pp-regiao">
       <Quadro codigo={pais.codigo} nome={pais.nome} satelite={temSatelite(pais.codigo)}>
-        <svg viewBox={`0 0 ${MAPA_LARGURA} ${MAPA_ALTURA}`} role="group" aria-label={`Mapa ${pais.de} e dos países vizinhos`}>
+        <MapaZoom vista={`0 0 ${MAPA_LARGURA} ${MAPA_ALTURA}`} max={6} role="group" aria-label={`Mapa ${pais.de} e dos países vizinhos`}>
           <defs>
             <linearGradient id="pp-relevo" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="var(--pp-terra-1)" />
@@ -61,7 +62,7 @@ export function MapaRegiao({ pais, capital }: { pais: PaisUE; capital: string | 
               )}
             </g>
           )}
-        </svg>
+        </MapaZoom>
         <svg className="pp-regiao-europa" viewBox={`0 0 ${EUROPA_LARGURA} ${EUROPA_ALTURA}`} role="img" aria-label={`Localização ${pais.de} na Europa`}>
           {PAISES_MAPA.map((p) => (
             <path key={p.id} d={p.d} className={p.id === pais.numerico ? "pp-loc-pais" : p.nome ? "pp-loc-ue" : "pp-loc-fora"} />

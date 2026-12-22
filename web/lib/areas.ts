@@ -1,0 +1,206 @@
+/**
+ * O mapa do site. Tudo o que é navegação sai daqui: o menu de cima, o do telemóvel, a barra de cada área, a página inicial e o
+ * rodapé. Cada página aparece uma só vez, no grupo onde faz mais sentido; dentro do grupo, da mais procurada para a menos.
+ */
+import "server-only";
+
+import { anosComPagina } from "./anos";
+import type { Area, ItemMenu } from "./areasTipos";
+import { totalPorTema } from "./contagem";
+import { autarquicas, nacionais, regionais } from "./eleicoes";
+import { TEMAS } from "./temas";
+
+export type { Area, GrupoArea, ItemMenu } from "./areasTipos";
+
+const FAMILIAS: [string, string[]][] = [
+  ["Economia", ["economia", "comercio-externo", "empresas", "turismo", "agricultura-e-pescas"]],
+  ["Dinheiro", ["financas-publicas", "habitacao", "banca-e-credito", "mercados-financeiros"]],
+  ["Pessoas", ["populacao", "emprego-e-rendimentos", "protecao-social", "saude", "educacao", "cultura-e-desporto"]],
+  ["Sociedade e território", ["energia-e-ambiente", "transportes", "justica-e-seguranca", "ciencia-e-digital"]],
+];
+
+/** Os simuladores, por assunto. */
+export const SIMULADORES: { titulo: string; itens: ItemMenu[] }[] = [
+  { titulo: "Trabalho e impostos", itens: [
+    { href: "/simuladores/salario-liquido", nome: "Salário líquido", icone: "salario", resumo: "O líquido, os descontos e o custo para a empresa." },
+    { href: "/simuladores/irs", nome: "IRS", icone: "irs", resumo: "O imposto do ano, as deduções e o reembolso." },
+    { href: "/simuladores/dias-para-o-estado", nome: "Dias para o Estado", icone: "dia-fiscal", resumo: "Até que dia do ano o salário paga impostos." },
+    { href: "/simuladores/onde-fico", nome: "Onde fico eu?", icone: "decis", resumo: "O lugar do seu agregado na distribuição do rendimento." },
+  ] },
+  { titulo: "Casa", itens: [
+    { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
+    { href: "/simuladores/imt", nome: "IMT e imposto do selo", icone: "imt", resumo: "Os impostos a pagar na compra de uma casa, com o IMT Jovem." },
+    { href: "/simuladores/imi", nome: "IMI", icone: "imi", resumo: "O imposto da casa com a taxa de cada município." },
+    { href: "/simuladores/renda", nome: "Quanto sobe a minha renda", icone: "renda", resumo: "A nova renda com o coeficiente de atualização do ano." },
+  ] },
+  { titulo: "Carro", itens: [
+    { href: "/simuladores/custo-do-carro", nome: "Quanto custa ter carro", icone: "custo-carro", resumo: "Combustível, IUC, crédito e o resto, por ano e por quilómetro." },
+    { href: "/simuladores/iuc", nome: "IUC", icone: "iuc", resumo: "O imposto anual de um carro ou de uma mota." },
+    { href: "/simuladores/credito-automovel", nome: "Crédito automóvel", icone: "credito-auto", resumo: "A prestação, a TAEG e o imposto do selo do crédito para o carro." },
+  ] },
+  { titulo: "Poupança e preços", itens: [
+    { href: "/simuladores/inflacao", nome: "Poder de compra", icone: "inflacao", resumo: "Quanto vale hoje o dinheiro de outros anos." },
+    { href: "/simuladores/a-minha-inflacao", nome: "A minha inflação", icone: "cabaz", resumo: "A subida dos preços do que compra, classe a classe." },
+    { href: "/simuladores/investimento", nome: "Investimento", icone: "investimento", resumo: "Juros compostos, comissões, impostos e inflação." },
+    { href: "/simuladores/escudos", nome: "Escudos e euros", icone: "escudos", resumo: "A conversão nos dois sentidos, à taxa fixa." },
+  ] },
+  { titulo: "Eleições", itens: [
+    { href: "/simuladores/hondt", nome: "Método de Hondt", icone: "legislativas", resumo: "Quantos deputados com outros votos ou um círculo nacional." },
+  ] },
+];
+export const MENU_SIMULADORES: ItemMenu[] = SIMULADORES.flatMap((g) => g.itens);
+
+/** As eleições, com quantas há e desde quando. */
+export function menuEleicoes(): ItemMenu[] {
+  const leg = nacionais("legislativas").eleicoes, pres = nacionais("presidenciais").eleicoes, eur = nacionais("europeias").eleicoes;
+  const aut = autarquicas().eleicoes, reg = regionais().eleicoes;
+  const desde = (l: { id: string }[]) => l[0]?.id.slice(0, 4) ?? "";
+  return [
+    { href: "/eleicoes/legislativas", nome: "Legislativas", icone: "legislativas", total: leg.length, resumo: `Assembleia da República, desde a Constituinte de ${desde(leg)}.` },
+    { href: "/eleicoes/autarquicas", nome: "Autárquicas", icone: "autarquicas", total: aut.length, resumo: `Câmaras, assembleias municipais e de freguesia, desde ${desde(aut)}.` },
+    { href: "/eleicoes/presidenciais", nome: "Presidenciais", icone: "presidenciais", total: pres.length, resumo: `Presidente da República, desde ${desde(pres)}, com as segundas voltas.` },
+    { href: "/eleicoes/europeias", nome: "Europeias", icone: "europeias", total: eur.length, resumo: `Parlamento Europeu, desde ${desde(eur)}.` },
+    { href: "/eleicoes/regionais", nome: "Regionais", icone: "regionais", total: reg.length, resumo: "Assembleias legislativas da Madeira e dos Açores." },
+  ];
+}
+
+let guardadas: Area[] | null = null;
+export function areas(): Area[] {
+  if (guardadas) return guardadas;
+  const porTema = totalPorTema();
+  const ano = anosComPagina().at(-1);
+  const tema = (id: string): ItemMenu => {
+    const t = TEMAS.find((x) => x.id === id)!;
+    return { href: `/temas/${id}`, nome: t.nome, resumo: t.resumo, icone: id, total: porTema[id] ?? 0 };
+  };
+  guardadas = [
+    {
+      id: "indicadores", nome: "Indicadores", href: "/indicadores", icone: "infograficos", resumo: "Os números oficiais do país, tema a tema, com a evolução, os filtros da fonte e a comparação europeia.",
+      grupos: [
+        ...FAMILIAS.map(([titulo, ids]) => ({ titulo, itens: ids.map(tema) })),
+        { titulo: "Painéis", itens: [
+          { href: "/conjuntura", nome: "Conjuntura económica", icone: "economia", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
+          { href: "/trabalho", nome: "Mercado de trabalho", icone: "emprego-e-rendimentos", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },
+          { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
+          { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "habitacao", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
+        ] },
+        { titulo: "Acompanhar", itens: [
+          { href: "/indicadores", nome: "Todos os indicadores", icone: "infograficos", resumo: "A lista completa, com procura e filtros." },
+          { href: "/comparar", nome: "Comparar indicadores", icone: "comparar", resumo: "Dois indicadores no mesmo gráfico, ao longo do tempo." },
+          { href: "/semana", nome: "Esta semana em números", icone: "hoje", resumo: "Os valores novos dos últimos sete dias e o que vem a seguir." },
+          { href: "/calendario/publicacoes", nome: "Calendário de publicações", icone: "calendario", resumo: "Quando se espera o próximo valor de cada indicador." },
+        ] },
+      ],
+    },
+    {
+      id: "tempo", nome: "Tempo e ambiente", href: "/meteorologia", icone: "meteorologia", resumo: "O tempo de agora e dos próximos dias, o mar, o ar, a água e o fogo.",
+      grupos: [
+        { titulo: "Meteorologia", itens: [
+          { href: "/meteorologia", nome: "O tempo agora", icone: "meteorologia", resumo: "O mapa do vento, da chuva, das nuvens e da temperatura, e o seu concelho hora a hora." },
+          { href: "/meteorologia/previsao", nome: "Previsão", icone: "sol", resumo: "Cinco dias em cada distrito e em cada ilha, segundo o IPMA." },
+          { href: "/meteorologia/avisos", nome: "Avisos", icone: "aviso", resumo: "Os avisos em vigor e o perigo de incêndio rural." },
+          { href: "/meteorologia/mar", nome: "Mar", icone: "mar", resumo: "As ondas, a direção e a temperatura da água na costa." },
+          { href: "/meteorologia/clima", nome: "Clima", icone: "chuva", resumo: "Cada concelho dia a dia, e o calor e o frio desde 1980." },
+          { href: "/meteorologia/lua", nome: "Lua", icone: "lua", resumo: "A fase de cada dia e as horas a que nasce e se põe." },
+          { href: "/meteorologia/sismos", nome: "Sismos", icone: "sismo", resumo: "Os sismos dos últimos dias, com a magnitude e a intensidade." },
+        ] },
+        { titulo: "Água", itens: [
+          { href: "/albufeiras", nome: "Albufeiras", icone: "albufeira", resumo: "A água guardada nas barragens, bacia a bacia, semana a semana." },
+          { href: "/praias", nome: "Praias", icone: "mar", resumo: "As praias com Bandeira Azul, o mar de hoje e a qualidade da água." },
+          { href: "/aguas-balneares", nome: "Águas balneares", icone: "mar", resumo: "A qualidade da água de cada praia e rio na última época balnear." },
+        ] },
+        { titulo: "Ar e fogo", itens: [
+          { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Cada estação de medição, hora a hora, nas últimas 24 horas." },
+          { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
+        ] },
+      ],
+    },
+    {
+      id: "territorio", nome: "Território", href: "/concelhos", icone: "camara", resumo: "Os números de cada concelho, distrito e região, e os serviços perto de si.",
+      grupos: [
+        { titulo: "Escolher um lugar", itens: [
+          { href: "/concelhos", nome: "Concelhos", icone: "camara", total: 308, resumo: "Os números de cada concelho, com o mapa e a posição no país." },
+          { href: "/distritos", nome: "Distritos", icone: "capital", resumo: "Os 18 distritos e as regiões autónomas, num mapa." },
+          { href: "/regioes", nome: "Regiões", icone: "superficie", resumo: "As regiões NUTS II e as sub-regiões NUTS III, num mapa." },
+        ] },
+        { titulo: "Comparar lugares", itens: [
+          { href: "/concelhos/atlas", nome: "Atlas dos concelhos", icone: "camara", resumo: "Os 308 concelhos num gráfico, com dois indicadores à escolha." },
+          { href: "/concelhos/comparar", nome: "Comparar concelhos", icone: "comparar", resumo: "Até quatro concelhos lado a lado, com o valor do país." },
+          { href: "/concelhos/encontrar", nome: "Encontrar concelhos", icone: "encontrar", resumo: "Os concelhos entre os melhores em tudo o que escolher." },
+        ] },
+        { titulo: "Perto de si", itens: [
+          { href: "/hospitais", nome: "Hospitais do SNS", icone: "saude", resumo: "Os hospitais no mapa, os mais perto de si e como está cada um." },
+          { href: "/transportes", nome: "Transportes públicos", icone: "transportes", resumo: "O metro e os autocarros de Lisboa e do Porto, e que linha apanhar." },
+          { href: "/combustiveis", nome: "Combustíveis", icone: "custo-carro", resumo: "O preço em cada posto e os mais baratos perto de si." },
+          { href: "/servicos-publicos", nome: "Lojas e Espaços Cidadão", icone: "fontes", resumo: "Onde tratar de assuntos com o Estado, com a morada e o horário." },
+        ] },
+        { titulo: "Concelho a concelho", itens: [
+          { href: "/alojamento-local", nome: "Alojamento local", icone: "alojamento", resumo: "As casas registadas para turistas, por concelho e freguesia." },
+          { href: "/seguranca-social", nome: "Segurança Social", icone: "protecao-social", resumo: "Pensões, subsídios, abono e licenças parentais em cada concelho." },
+        ] },
+      ],
+    },
+    {
+      id: "politica", nome: "Política", href: "/eleicoes", icone: "parlamento", resumo: "Quem decide, como se votou e para onde vai o dinheiro público.",
+      grupos: [
+        { titulo: "Quem decide", itens: [
+          { href: "/parlamento", nome: "Parlamento", icone: "parlamento", resumo: "Os deputados, as iniciativas e as votações da legislatura atual." },
+          { href: "/parlamento/agenda", nome: "Agenda do Parlamento", icone: "calendario", resumo: "O Plenário e as comissões, semana a semana, e quem está em cada comissão." },
+          { href: "/presidente", nome: "Presidente da República", icone: "presidenciais", resumo: "Promulgações, vetos e decretos à espera de decisão." },
+          { href: "/diario-da-republica", nome: "As leis da semana", icone: "justica-e-seguranca", resumo: "O que saiu na 1.ª série do Diário da República, com o sumário oficial." },
+          { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
+        ] },
+        { titulo: "Eleições", itens: menuEleicoes() },
+        { titulo: "Dinheiro público", itens: [
+          { href: "/orcamento", nome: "Orçamento do Estado", icone: "financas-publicas", resumo: "Como cada partido vota o Orçamento e as propostas de alteração." },
+          { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas de cada câmara desde 2003, rubrica a rubrica, a dívida e os trabalhadores." },
+          { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },
+        ] },
+        { titulo: "Contratos públicos", itens: [
+          { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },
+          { href: "/contratos/lupa", nome: "Contratos à lupa", icone: "encontrar", resumo: "Ajustes diretos encostados ao limite, as mesmas empresas e concursos com um só concorrente." },
+          { href: "/contratos/recentes", nome: "Acabados de publicar", icone: "hoje", resumo: "Os contratos dos últimos dias, no país e em cada concelho." },
+          { href: "/contratos/concursos", nome: "Concursos abertos", icone: "calendario", resumo: "Os concursos públicos que ainda recebem propostas, com prazos, preço base e lotes." },
+          { href: "/contratos/alteracoes", nome: "Alterações a contratos", icone: "comparar", resumo: "Os contratos que mudaram de preço ou de prazo depois de assinados, e porquê." },
+        ] },
+      ],
+    },
+    {
+      id: "mundo", nome: "Europa e mundo", href: "/europa", icone: "europa", resumo: "Portugal ao lado dos outros países.",
+      grupos: [
+        { titulo: "Na Europa", itens: [
+          { href: "/europa", nome: "Portugal na Europa", icone: "europa", resumo: "A posição de Portugal entre os 27 países da União Europeia." },
+          { href: "/europa/regioes", nome: "As regiões na Europa", icone: "superficie", resumo: "As regiões portuguesas entre as regiões da União Europeia." },
+          { href: "/europa/orcamento", nome: "Quem paga e quem recebe", icone: "financas-publicas", resumo: "O que cada país entrega ao orçamento da União Europeia e o que recebe dele." },
+        ] },
+        { titulo: "No mundo", itens: [
+          { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },
+          { href: "/migracoes", nome: "Migrações", icone: "populacao", resumo: "Quem vive cá vindo de fora, de que países, e quem entra e sai." },
+        ] },
+      ],
+    },
+    { id: "simuladores", nome: "Simuladores", href: "/simuladores", icone: "simuladores", resumo: "Contas feitas com as regras e os dados oficiais em vigor.", grupos: SIMULADORES },
+    {
+      id: "explorar", nome: "Explorar", icone: "infograficos", resumo: "O país contado, desenhado e posto à prova.",
+      grupos: [
+        { titulo: "Ver o país", itens: [
+          { href: "/maquina-do-tempo", nome: "Máquina do tempo", icone: "maquina", resumo: "Portugal num ano à escolha, desde 1960, ao lado de hoje." },
+          { href: "/infograficos", nome: "Portugal em infográficos", icone: "infograficos", resumo: "Os números principais do país, desenhados a partir dos dados." },
+          { href: "/historias", nome: "Histórias com dados", icone: "historias", resumo: "Temas do país contados passo a passo, com gráficos que mudam ao descer." },
+          ...(ano ? [{ href: `/ano/${ano}`, nome: `${ano} em números`, icone: "ano", resumo: "O ano nos números principais e o lugar de Portugal na UE." }] : []),
+        ] },
+        { titulo: "Jogar e planear", itens: [
+          { href: "/acha-que-sabe", nome: "Acha que sabe?", icone: "acha", resumo: "O jogo: adivinhe os números de Portugal antes de os ver." },
+          { href: "/calendario", nome: "Feriados e férias", icone: "calendario", resumo: "Feriados nacionais, regionais e municipais, pontes, mudança da hora e o planeador de férias." },
+        ] },
+        { titulo: "Sobre os dados", itens: [
+          { href: "/fontes", nome: "Fontes e metodologia", icone: "fontes", resumo: "De onde vêm os dados, como se recolhem e validam, e as licenças." },
+          { href: "/glossario", nome: "Glossário", icone: "lingua", resumo: "Os termos dos indicadores, explicados em português simples." },
+          { href: "/faq", nome: "Perguntas frequentes", icone: "acha", resumo: "O que é o site, de onde vêm os números e como os usar." },
+          { href: "/sobre", nome: "Sobre o Lusómetro", icone: "hoje", resumo: "Quem faz o site, porquê, e como contactar." },
+        ] },
+      ],
+    },
+  ];
+  return guardadas;
+}

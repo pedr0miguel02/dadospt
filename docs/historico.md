@@ -17,6 +17,26 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O site por áreas, a meteorologia e os filtros das fontes (22 de dezembro de 2026)
+
+- **Menu e páginas por áreas** (`web/lib/areas.ts`, o único sítio com o mapa do site): Indicadores, Tempo e ambiente, Território,
+  Política, Europa e mundo, Simuladores e Explorar, cada uma com grupos. Serve o menu (`components/navegacao`), a barra com as páginas
+  do mesmo grupo, o rodapé, a página inicial e os índices. Uma página nova tem de entrar aí.
+- **Página inicial**: sem azulejos; mapa vivo dos 308 concelhos que muda de indicador (`components/inicio/MapaVivo.tsx`), as áreas com
+  dados do dia (`Portas.tsx`) e o barómetro do que melhorou e piorou (`Barometro.tsx`), em vez do painel de ladrilhos.
+- **Meteorologia é uma área** (`app/meteorologia/layout.tsx`, `ceu.css`): páginas Agora, Previsão, Avisos, Mar, Clima, Lua e Sismos, com
+  as cores do céu. O mapa (`components/meteorologia/mapa`) tem temperatura do ar, do solo e do mar, vento, rajadas, chuva, nuvens,
+  pressão e ondas (previsão aberta do ECMWF, de três em três horas) e as imagens do Meteosat (EUMETSAT). O tempo de um ponto vem do
+  Open-Meteo, pedido pelo navegador; se ele falhar, dos campos do mapa. As ligações antigas (#mt-…) reencaminham.
+- **Ramo `tempo`**: os campos do mapa ficam num ramo à parte, sempre com um só commit (`.github/workflows/tempo.yml`,
+  `python -m pipeline mapas-tempo`, `requirements-tempo.txt`), e o site lê-os por `/fonte/tempo` (`web/api/tempo.mjs`).
+- **Filtros das fontes** (`data/filtros`, `python -m pipeline filtros`, uma vez por dia): sexo, idade, região, tipo… em cada indicador do
+  Eurostat e do INE, por cima do gráfico (`components/porDentro/EvolucaoFiltros.tsx`), com o último valor por categoria
+  (`PorDentro.tsx`). Os mapas do INE têm os filtros do próprio quadro (`MapaFiltros.tsx`).
+- **Mapas**: todos se aproximam e afastam (`MapaZoom`); os mapas por concelho mostram Portugal, só o continente, só a Madeira ou só os
+  Açores; nas páginas da Madeira e dos Açores aparece só a região. O valor aparece junto ao cursor em todo o site (`components/Dica.tsx`).
+- **Rede dos contratos** (`components/contratos/lupa/Rede.tsx`): cores planas, aproximar, arrastar e nomes que aparecem com o espaço.
+
 ## O Parlamento volta a atualizar-se (22 de dezembro de 2026)
 
 - **Os endereços dos ficheiros** da Assembleia ficam em `data/parlamento/enderecos.json` (nome do ficheiro → endereço em

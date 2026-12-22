@@ -13,7 +13,7 @@ import { ServicosConcelho } from "@/components/servicos/ServicosConcelho";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
 import { AcoesConcelho } from "@/components/concelho/AcoesConcelho";
 import { CamaraHoje } from "@/components/concelho/CamaraHoje";
-import { MapaDistrito } from "@/components/concelho/MapaDistrito";
+import { MapaLugar } from "@/components/concelho/MapaLugar";
 import { Pagina } from "@/components/Pagina";
 import { PerfilTerritorio } from "@/components/PerfilTerritorio";
 import { Analise } from "@/components/Analise";
@@ -101,7 +101,13 @@ export default async function PaginaConcelho({ params }: Params) {
             />
             <AcoesConcelho slug={c.slug} nome={c.nome} />
           </header>
-          <MapaDistrito codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} doDistrito={todos.filter((x) => x.distrito === c.distrito)} />
+          <MapaLugar
+            nome={c.nome}
+            este={c.codigo}
+            distrito={c.distrito}
+            dentro={todos.filter((x) => x.distrito === c.distrito)}
+            legenda={`${distrito.nome.startsWith("Região") ? distrito.nome : `Distrito de ${distrito.nome}`}: ${todos.filter((x) => x.distrito === c.distrito).length} concelhos. Escolha outro no mapa.`}
+          />
         </div>
         {analise.length > 2 && (
           <section className="tg-seccao tg-primeira" aria-labelledby="analise">

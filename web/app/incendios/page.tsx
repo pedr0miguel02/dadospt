@@ -103,7 +103,7 @@ export default function Incendios() {
           </p>
           <p className="parlamento-nota">
             {ultimo.provisorio ? `Os valores de ${ultimo.ano} são provisórios. ` : ""}O perigo de incêndio de hoje está em{" "}
-            <Link href="/meteorologia#mt-incendio">Meteorologia</Link>.
+            <Link href="/meteorologia/avisos#mt-incendio">Meteorologia</Link>.
           </p>
         </header>
 

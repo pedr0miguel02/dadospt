@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
-import { IndiceCartoes } from "@/components/IndiceCartoes";
-import { menuEleicoes } from "@/components/Moldura";
+import { IndiceGrupos } from "@/components/navegacao/IndiceGrupos";
+import { areas } from "@/lib/areas";
 import { Pagina } from "@/components/Pagina";
 
 import { cartaoPolitica } from "@/lib/cartoes/politica";
@@ -30,7 +30,7 @@ export default function Politica() {
           <h1>Política</h1>
           <p className="tema-resumo">Os resultados de todas as eleições, o Parlamento e o Presidente da República, e o destino do dinheiro público.</p>
         </header>
-        <IndiceCartoes itens={menuEleicoes()} />
+        <IndiceGrupos grupos={areas().find((a) => a.id === "politica")!.grupos} />
       </div>
     </Pagina>
   );

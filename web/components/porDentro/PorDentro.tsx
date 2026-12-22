@@ -1,0 +1,149 @@
+"use client";
+
+/**
+ * O último valor visto por dentro: para cada filtro da fonte, o valor de cada categoria ao lado do valor do indicador.
+ * Carregar numa categoria mostra a evolução dela no gráfico de cima; «Ver a evolução» põe todas lado a lado.
+ */
+import { useState } from "react";
+
+import { Homem, Mulher } from "@/components/Pictogramas";
+import { numero } from "@/lib/formato";
+import type { FiltroFonte, FiltrosIndicador } from "@/lib/filtrosTipos";
+
+import { baseDe, EVENTO_FILTRO } from "./EvolucaoFiltros";
+import "./porDentro.css";
+
+const MAX_LINHAS = 9;
+/** Filtros com ordem própria (idades, escolaridade, escalões): não se ordenam pelo valor. */
+const COM_ORDEM = /idade|etário|escolaridade|escalão|dimensão|nível|consumo|tempo|frequência|estado de saúde|ciclo/i;
+
+/** As idades que a fonte publica sobrepõem-se («15 aos 24», «15 aos 29»…): fica a sequência de escalões seguidos mais completa. */
+function seguidas<T extends { nome: string }>(linhas: T[]): T[] {
+  const limites = (n: string): [number, number] | null => {
+    let m: RegExpExecArray | null;
+    if ((m = /^(?:dos )?(\d+) (?:aos|a|-) (\d+) anos/i.exec(n)) || (m = /^(\d+)\s*[-–]\s*(\d+)/.exec(n))) return [Number(m[1]), Number(m[2])];
+    if ((m = /^menos de (\d+) ano/i.exec(n))) return [0, Number(m[1]) - 1];
+    if ((m = /^(\d+) ou mais|^(\d+) e mais|^(\d+) \+/i.exec(n))) return [Number(m[1] ?? m[2] ?? m[3]), 200];
+    return null;
+  };
+  const com = linhas.map((l) => ({ l, i: limites(l.nome) })).filter((x): x is { l: T; i: [number, number] } => !!x.i).sort((a, b) => a.i[0] - b.i[0] || a.i[1] - b.i[1]);
+  if (com.length < 4) return linhas;
+  let melhor: T[] = [], nota = -Infinity;
+  const andar = (cadeia: typeof com, i: number) => {
+    const ult = cadeia[cadeia.length - 1];
+    const n = cadeia.length, alcance = Math.min(ult.i[1], 80) - cadeia[0].i[0];
+    const p = alcance - 9 * Math.abs(n - 6) - (n < 3 ? 100 : 0);
+    if (p > nota) { nota = p; melhor = cadeia.map((c) => c.l); }
+    if (n >= 10) return;
+    for (let k = i + 1; k < com.length; k++) if (com[k].i[0] === ult.i[1] + 1) andar([...cadeia, com[k]], k);
+  };
+  com.forEach((c, i) => andar([c], i));
+  return melhor.length >= 3 ? melhor : linhas;
+}
+
+const mandar = (id: string, cod: string | null) => window.dispatchEvent(new CustomEvent(EVENTO_FILTRO, { detail: { id, cod } }));
+
+/**
+ * Homens e mulheres: numa taxa, cada figura de pé no seu valor, com a distância entre as duas e o total assinalado; numa quantidade, a
+ * parte de cada um no total.
+ */
+function ParSexo({ linhas, total, fmt, unidade, casas, onEscolher }: { linhas: { cod: string; nome: string; v: number }[]; total: number | null; fmt: (v: number) => string; unidade: string; casas: number; onEscolher: (cod: string) => void }) {
+  const homem = linhas.find((l) => /^homens/i.test(l.nome)) ?? linhas[0], mulher = linhas.find((l) => l !== homem)!;
+  const dica = (l: { nome: string; v: number }) => `${l.nome}: ${numero(l.v, casas)} ${unidade}`;
+  // Também são partes as taxas em que os dois somam o total (médicos por 100 mil habitantes, por exemplo)
+  const partes = total === null || Math.abs(homem.v + mulher.v - total) < Math.abs(total) * 0.012;
+  if (partes && homem.v > 0 && mulher.v > 0) {
+    const p = (homem.v / (homem.v + mulher.v)) * 100;
+    return (
+      <div className="pdt-parte">
+        {([[homem, p, "pdt-h", <Homem key="h" />], [mulher, 100 - p, "pdt-m", <Mulher key="m" />]] as const).map(([l, q, c, icone]) => (
+          <button type="button" key={l.cod} className={c} style={{ width: `${Math.max(22, Math.min(78, q))}%` }} onClick={() => onEscolher(l.cod)} data-dica={dica(l)}>
+            {icone}<span><b>{numero(q, 1)} %</b>{l.nome}<small>{fmt(l.v)}</small></span>
+          </button>
+        ))}
+      </div>
+    );
+  }
+  const vs = [homem.v, mulher.v, ...(total === null ? [] : [total])], lo = Math.min(...vs), hi = Math.max(...vs), x = (v: number) => (hi === lo ? 50 : 26 + ((v - lo) / (hi - lo)) * 48);
+  const primeiro = homem.v <= mulher.v ? homem : mulher;
+  return (
+    <div className="pdt-distancia">
+      <i className="pdt-chao" /><i className="pdt-fio" style={{ left: `${x(lo)}%`, right: `${100 - x(hi)}%` }} />
+      {total !== null && <i className="pdt-meio" style={{ left: `${x(total)}%` }} data-dica={`Total: ${numero(total, casas)} ${unidade}`} />}
+      {[homem, mulher].map((l) => (
+        <button type="button" key={l.cod} className={l === homem ? "pdt-h" : "pdt-m"} data-lado={l === primeiro ? "esq" : "dir"} style={{ left: `${x(l.v)}%` }} onClick={() => onEscolher(l.cod)} data-dica={dica(l)}>
+          {l === homem ? <Homem /> : <Mulher />}<span><b>{fmt(l.v)}</b>{l.nome}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroFonte; unidade: string; casas: number; taxa: boolean }) {
+  const [tudo, setTudo] = useState(false);
+  const base = baseDe(d, f);
+  const valores = f.ultimo!.valores;
+  const iBase = f.categorias.findIndex((c) => c.cod === base);
+  const total = valores[iBase] as number;
+  const minNivel = Math.min(...f.categorias.filter((c, i) => i !== iBase && valores[i] !== null).map((c) => c.nivel ?? 0));
+  let linhas = f.categorias
+    .map((c, i) => ({ ...c, v: valores[i], i }))
+    .filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null && (c.nivel ?? 0) <= minNivel);
+  if (linhas.length < 2) linhas = f.categorias.map((c, i) => ({ ...c, v: valores[i], i })).filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null);
+  if (!linhas.length) return null;
+  if (/idade|etário/i.test(f.nome) && !/nacionalidade/i.test(f.nome)) linhas = seguidas(linhas);
+  // Os países vão do que tem mais para o que tem menos
+  if (/nacionalidade|naturalidade|^país/i.test(f.nome)) linhas = linhas.map((l) => ({ ...l, grupo: undefined }));
+  if (!COM_ORDEM.test(f.nome) && !linhas.some((l) => l.grupo)) linhas = [...linhas].sort((a, b) => b.v - a.v);
+  const todos = [...linhas.map((l) => l.v), ...(taxa ? [total] : [])];
+  const max = Math.max(...todos, 0), min = Math.min(...todos, 0);
+  // Quantidades que são partes do total: a barra mede-se contra a maior categoria e não contra o total
+  const x = (v: number) => ((v - min) / (max - min || 1)) * 100;
+  const mostradas = tudo ? linhas : linhas.slice(0, MAX_LINHAS);
+  const fmt = (v: number) => `${numero(v, casas)}${unidade ? (unidade === "%" || unidade === "‰" ? `\u202f${unidade}` : "") : ""}`;
+  const sexo = /^sexo$/i.test(f.nome) && linhas.length === 2;
+
+  return (
+    <section className={`pdt-bloco${sexo ? " pdt-sexo" : ""}`} aria-label={f.nome}>
+      <header>
+        <h3>{f.nome}</h3>
+        <button type="button" onClick={() => mandar(f.id, null)}>Ver a evolução</button>
+      </header>
+      {sexo ? (
+        <ParSexo linhas={linhas} total={taxa ? total : null} fmt={fmt} unidade={unidade} casas={casas} onEscolher={(c) => mandar(f.id, c)} />
+      ) : (
+        <ol className="pdt-linhas">
+          {mostradas.map((l, k) => (
+            <li key={l.cod}>
+              {l.grupo && l.grupo !== mostradas[k - 1]?.grupo && <p className="pdt-grupo">{l.grupo}</p>}
+              <button type="button" onClick={() => mandar(f.id, l.cod)} data-dica={`${l.nome}: ${numero(l.v, casas)} ${unidade}`}>
+                <span className="pdt-nome">{l.nome}</span>
+                <span className="pdt-trilho" aria-hidden="true">
+                  <span className="pdt-barra" style={{ left: `${x(Math.min(l.v, 0))}%`, width: `${Math.max(0.6, x(Math.max(l.v, 0)) - x(Math.min(l.v, 0)))}%` }} data-acima={taxa ? l.v >= total || undefined : undefined} />
+                  {taxa && <span className="pdt-total" style={{ left: `${x(total)}%` }} />}
+                </span>
+                <span className="pdt-valor">{fmt(l.v)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+      <footer>
+        {taxa && !sexo && <span className="pdt-chave"><i aria-hidden="true" />{f.categorias[iBase]?.nome}: {fmt(total)}</span>}
+        {taxa && sexo && <span className="pdt-chave">Total: {fmt(total)}</span>}
+        {linhas.length > MAX_LINHAS && <button type="button" className="pdt-mais" onClick={() => setTudo((t) => !t)}>{tudo ? "Mostrar menos" : `Ver as ${linhas.length} categorias`}</button>}
+        <span className="pdt-periodo">{f.ultimo!.periodo}</span>
+      </footer>
+    </section>
+  );
+}
+
+export function PorDentro({ dados, unidade, casas, taxa }: { dados: FiltrosIndicador; unidade: string; casas: number; taxa: boolean }) {
+  const com = dados.filtros.filter((f) => f.ultimo && f.ultimo.valores.filter((v) => v !== null).length > 1 && f.ultimo.valores[f.categorias.findIndex((c) => c.cod === baseDe(dados, f))] !== null);
+  if (!com.length) return null;
+  return (
+    <div className="pdt" data-n={Math.min(3, com.length)}>
+      {com.map((f) => <Bloco key={f.id} d={dados} f={f} unidade={unidade} casas={casas} taxa={taxa} />)}
+    </div>
+  );
+}

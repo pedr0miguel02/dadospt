@@ -119,6 +119,11 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     return { classe: m, limites: cortes };
   }, [i]);
 
+  const dizer = useCallback((p: string) => {
+    const o = ordem.find((x) => x.pais === p);
+    return `${nome(p)}: ${o ? `${valorTxt(o.valor, i)}, ${o.lugar}.º de ${ordem.length}` : "sem valor"}`;
+  }, [ordem, i]);
+
   // O lugar no grupo escolhido
   const membros = useMemo(() => ({
     mundo: null as Set<string> | null,
@@ -281,7 +286,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
           </div>
 
           <figure className="mn-mapa">
-            <MapaMundoFixo classe={classe} pais={pais || "PT"} onPais={escolherPais} modo={modo} />
+            <MapaMundoFixo classe={classe} pais={pais || "PT"} onPais={escolherPais} modo={modo} dizer={dizer} />
             <figcaption className="mn-legenda-mapa">
               {[0, ...limites].map((c, k) => (
                 <span key={k}><i data-c={k} aria-hidden="true" />{k === 0 ? `Menos de ${limiteTxt(limites[0])}` : k === limites.length ? `${limiteTxt(c)} ou mais` : `${limiteTxt(c)} a ${limiteTxt(limites[k])}`}</span>

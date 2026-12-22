@@ -152,7 +152,9 @@ export default function Privacidade() {
             o valor mais recente de alguns indicadores, o navegador pergunta-{"\u2060"}o diretamente às bases de dados públicas do
             Eurostat (ec.europa.eu) e do Banco de Portugal (bpstat.bportugal.pt), que recebem, como qualquer site, o endereço
             IP e os dados técnicos desse pedido, nos termos das suas próprias políticas de privacidade; o pedido identifica
-            apenas o indicador, sem qualquer dado sobre quem visita. Os valores do INE são pedidos por uma função do próprio
+            apenas o indicador, sem qualquer dado sobre quem visita. Na página da meteorologia, o navegador pede também a previsão do
+            lugar escolhido ao Open-Meteo (open-meteo.com), com a latitude e a longitude desse lugar, e as imagens do satélite à EUMETSAT
+            (view.eumetsat.int). O lugar escolhido fica guardado só no navegador. Os valores do INE são pedidos por uma função do próprio
             alojamento, pelo que o INE não recebe o endereço de quem visita.
           </p>
           <p>

@@ -17,6 +17,11 @@ const Sol = ({ cx = 24, cy = 22, r = 8 }: { cx?: number; cy?: number; r?: number
   </g>
 );
 
+/** À noite, a Lua em vez do Sol. */
+const Luar = ({ cx = 24, cy = 22, r = 8 }: { cx?: number; cy?: number; r?: number }) => (
+  <path className="it-lua" d={`M${r2(cx + r * 0.42)} ${r2(cy - r * 1.02)}a${r2(r * 1.1)} ${r2(r * 1.1)} 0 1 0 ${r2(r * 0.72)} ${r2(r * 1.56)}a${r2(r * 0.9)} ${r2(r * 0.9)} 0 0 1 ${r2(-r * 0.72)} ${r2(-r * 1.56)}z`} />
+);
+
 const Nuvem = ({ x = 0, y = 0, escura = false }: { x?: number; y?: number; escura?: boolean }) => (
   <path
     className={escura ? "it-nuvem escura" : "it-nuvem"}
@@ -46,10 +51,10 @@ const Flocos = () => (
   </g>
 );
 
-export function IconeTempo({ ceu, tamanho = 44, titulo, x, y }: { ceu: Ceu; tamanho?: number; titulo?: string; x?: number; y?: number }) {
+export function IconeTempo({ ceu, tamanho = 44, titulo, x, y, noite = false }: { ceu: Ceu; tamanho?: number; titulo?: string; x?: number; y?: number; noite?: boolean }) {
   return (
     <svg className={`icone-tempo it-${ceu}`} x={x} y={y} viewBox="0 0 48 48" width={tamanho} height={tamanho} role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
-      {ceu === "limpo" && <Sol cx={24} cy={24} r={9} />}
+      {ceu === "limpo" && (noite ? <Luar cx={24} cy={24} r={11} /> : <Sol cx={24} cy={24} r={9} />)}
       {ceu === "geada" && (
         <>
           <Sol cx={17} cy={17} r={6} />
@@ -62,7 +67,7 @@ export function IconeTempo({ ceu, tamanho = 44, titulo, x, y }: { ceu: Ceu; tama
       )}
       {ceu === "pouco-nublado" && (
         <>
-          <Sol cx={18} cy={17} r={7} />
+          {noite ? <Luar cx={19} cy={16} r={8} /> : <Sol cx={18} cy={17} r={7} />}
           <Nuvem x={4} y={6} />
         </>
       )}

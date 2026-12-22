@@ -3,7 +3,7 @@ import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
 
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
-import { Localizador } from "@/components/Localizador";
+import { MapaLugar } from "@/components/concelho/MapaLugar";
 import { Pagina } from "@/components/Pagina";
 import { PaginaGrupo } from "@/components/territorio/PaginaGrupo";
 import { analiseEleicoes, analisePesos, analiseTerritorio, pesosDoDistrito } from "@/lib/analiseTerritorio";
@@ -67,7 +67,7 @@ export default async function PaginaDistrito({ params }: Params) {
             />
             <p className="perfil-comparar"><Link href={`/distritos/comparar?a=${d.slug}`}>Comparar com outro distrito ou região autónoma</Link></p>
           </header>
-          <Localizador distrito={d.codigo} nome={d.nome} />
+          <MapaLugar nome={d.nome} distrito={d.codigo} dentro={seus} legenda={`${seus.length} concelhos. Escolha um no mapa.`} />
         </div>
         <PaginaGrupo
           nome={d.nome}

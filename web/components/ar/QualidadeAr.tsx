@@ -7,6 +7,7 @@
  *
  * As cores vão do valor mais baixo ao mais alto medido em 24 horas, num só tom: não são escalões de qualidade do ar.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Info } from "@/components/Info";
@@ -144,7 +145,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
       <section className="ar-heroi" aria-labelledby="ar-agora">
         <h2 id="ar-agora" className="sr-only">O mapa das estações, hora a hora</h2>
         <div className="ar-mapa-caixa">
-          <svg className="ar-mapa" viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} role="img"
+          <MapaZoom className="ar-mapa" vista={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} max={8} role="img"
             aria-label={`Mapa de Portugal continental com as ${medem.length} estações que medem ${info.nome.toLowerCase()}, coloridas pelo valor das ${nomeHora}`}
             onPointerLeave={() => setDica(null)}>
             <defs>
@@ -206,7 +207,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
                 })}
               </g>
             ))}
-          </svg>
+          </MapaZoom>
           {dica && (
             <div className="ar-dica" role="status" style={{ left: `${((dica.x - VB.x) / VB.w) * 100}%`, top: `${((dica.y - VB.y) / VB.h) * 100}%` }}>
               <strong>{d.estacoes[dica.codigo].nome}</strong>

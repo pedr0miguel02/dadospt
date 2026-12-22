@@ -142,9 +142,13 @@ jobs:
           python -m pipeline bportugal --minutos 4 || echo "::warning::A atualização das cópias do Banco de Portugal falhou; ficam as anteriores."
           # E para os do BCE, da Comissão Europeia, do SNS, da OCDE e do Banco Mundial.
           python -m pipeline fontes --minutos 4 || echo "::warning::A atualização das cópias de outras fontes falhou; ficam as anteriores."
+          # Os filtros que as fontes têm em cada indicador (sexo, idade, região…): uma vez por dia, na recolha das 6h.
+          if [ "$(TZ=Europe/Lisbon date +%H)" = "06" ] || [ "$FORCAR" = "true" ]; then
+            python -m pipeline filtros || echo "::warning::A leitura dos filtros das fontes falhou; ficam os anteriores."
+          fi
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
           # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
-          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/estado.json)" ]; then
+          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/estado.json)" ]; then
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           else
             echo "mudou=false" >> "$GITHUB_OUTPUT"
@@ -181,6 +185,8 @@ jobs:
             data/eurostat/*.json
             data/bportugal/*.json
             data/fontes/*.json
+            data/filtros/*.json
+            data/temas/*.json
             data/estado.json
           if-no-files-found: error
           retention-days: 1
@@ -206,7 +212,7 @@ jobs:
           NOVOS: ${{ runner.temp }}/novos
         run: |
           cd "$NOVOS"
-          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
+          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes|filtros|temas)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
           if [ -n "$estranhos" ]; then
             echo "::error::Ficheiros inesperados nos dados recebidos:"
             echo "$estranhos"
@@ -260,7 +266,9 @@ jobs:
           if [ -d "$NOVOS/eurostat" ]; then rm -rf data/eurostat && mkdir -p data/eurostat && cp "$NOVOS"/eurostat/*.json data/eurostat/; fi
           if [ -d "$NOVOS/bportugal" ]; then rm -rf data/bportugal && mkdir -p data/bportugal && cp "$NOVOS"/bportugal/*.json data/bportugal/; fi
           if [ -d "$NOVOS/fontes" ]; then rm -rf data/fontes && mkdir -p data/fontes && cp "$NOVOS"/fontes/*.json data/fontes/; fi
-          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/estado.json
+          if [ -d "$NOVOS/filtros" ]; then mkdir -p data/filtros && cp "$NOVOS"/filtros/*.json data/filtros/; fi
+          if [ -d "$NOVOS/temas" ]; then mkdir -p data/temas && cp "$NOVOS"/temas/*.json data/temas/; fi
+          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/filtros data/temas data/estado.json
           if git diff --cached --quiet; then
             echo "Sem alterações nos dados."
           else

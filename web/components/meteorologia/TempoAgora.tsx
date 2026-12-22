@@ -5,6 +5,7 @@
  * temperatura, o vento (setas no sentido para onde sopra), a humidade ou a chuva de cada estação, a barra das horas
  * que se arrasta ou se reproduz, os extremos da hora e as 24 horas da estação escolhida.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Info } from "@/components/Info";
@@ -165,7 +166,7 @@ export function TempoAgora({ d }: { d: DadosObservacoes }) {
     <div className="ob">
       <div className="ob-heroi">
         <div className="ob-mapa-caixa">
-          <svg className="ob-mapa" viewBox="0 0 640 640" role="img"
+          <MapaZoom className="ob-mapa" vista="0 0 640 640" max={8} role="img"
             aria-label={`Mapa de Portugal com as ${comValor.length} estações do IPMA com ${NOMES[g].toLowerCase()} medida às ${hora(d.horas[h])}`}>
             {(["acores", "madeira"] as const).map((p) => {
               const [x, y, w, ht] = MAPA_TEMPO[p].caixa;
@@ -219,7 +220,7 @@ export function TempoAgora({ d }: { d: DadosObservacoes }) {
                 </g>
               );
             })}
-          </svg>
+          </MapaZoom>
         </div>
 
         <div className="ob-painel">

@@ -9,13 +9,16 @@ import { paginaDaFonte } from "@/lib/fonte";
 import { EstadoDados } from "@/components/EstadoDados";
 import { EuropaFaixa } from "@/components/EuropaFaixa";
 import { Explorador } from "@/components/Explorador";
+import { EvolucaoFiltros } from "@/components/porDentro/EvolucaoFiltros";
+import { PorDentro } from "@/components/porDentro/PorDentro";
+import { filtrosDoIndicador } from "@/lib/filtrosFonte";
 import { IconeTema } from "@/components/IconeTema";
 import { NavLocal } from "@/components/NavLocal";
 import { Pagina } from "@/components/Pagina";
 import { Piramide } from "@/components/Piramide";
 import { PorDistrito } from "@/components/PorDistrito";
 import { Info } from "@/components/Info";
-import { PorTerritorio } from "@/components/PorTerritorio";
+import { MapaFiltros } from "@/components/porDentro/MapaFiltros";
 import { territorioDaPagina } from "@/lib/catalogoIne";
 import { PorPais } from "@/components/PorPais";
 import { PorULS } from "@/components/PorULS";
@@ -122,6 +125,8 @@ export default async function PaginaIndicador({ params }: Params) {
   const europeus = europeusDe(slug);
   const dispersaoDesde = slug === "pib-per-capita" || slug === "desigualdade" ? dispersaoRiquezaDesigualdade()?.anos[0]?.ano ?? null : null;
   const eur = europeus[0] ?? null;
+  const filtros = filtrosDoIndicador(slug, p.pontos);
+  const porDentro = !!filtros?.filtros.some((x) => (x.ultimo?.valores.filter((v) => v !== null).length ?? 0) > 1);
   const viz = vizinhos(slug);
   const tema = NOME_TEMA[f.tema] ?? f.tema;
   // "Série mensal de janeiro de 1999 a outubro de 2026, ajustada de sazonalidade."
@@ -142,6 +147,7 @@ export default async function PaginaIndicador({ params }: Params) {
 
   const seccoes = [
     { id: "evolucao", rotulo: "Evolução" },
+    ...(porDentro ? [{ id: "por-dentro", rotulo: "Por dentro" }] : []),
     ...(distritos ? [{ id: "distritos", rotulo: "Por distrito" }] : []),
     ...(mapa ? [{ id: idMapa, rotulo: tituloMapa }] : []),
     ...(desemprego ? [{ id: "quem", rotulo: "Quem está inscrito" }] : []),
@@ -219,15 +225,39 @@ export default async function PaginaIndicador({ params }: Params) {
 
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
             <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
-            <Explorador
-              vistas={m.vistas}
-              eventos={EVENTOS}
-              tituloGrupo={tituloDoGrupo(f.nome, m.vistas)}
-              medida={MEDIDA_EUROPA[slug] ?? null}
-              incorporar={`/incorporar/${slug}`}
-            />
+            {filtros ? (
+              <EvolucaoFiltros
+                dados={filtros}
+                nome={f.nome}
+                vistas={m.vistas}
+                eventos={EVENTOS}
+                tituloGrupo={tituloDoGrupo(f.nome, m.vistas)}
+                medida={MEDIDA_EUROPA[slug] ?? null}
+                incorporar={`/incorporar/${slug}`}
+              />
+            ) : (
+              <Explorador
+                vistas={m.vistas}
+                eventos={EVENTOS}
+                tituloGrupo={tituloDoGrupo(f.nome, m.vistas)}
+                medida={MEDIDA_EUROPA[slug] ?? null}
+                incorporar={`/incorporar/${slug}`}
+              />
+            )}
           </section>
         </ProvedorDestaque>
+
+        {porDentro && filtros && (
+          <section id="por-dentro" className="seccao-indicador" aria-labelledby="t-por-dentro">
+            <TituloSeccao id="t-por-dentro">
+              O último valor por dentro
+              <Info sobre="estas divisões">
+                O valor mais recente de cada categoria que a fonte publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.
+              </Info>
+            </TituloSeccao>
+            <PorDentro dados={filtros} unidade={unidadeCurta(p.unidade)} casas={p.casas} taxa={!["", "nivel"].includes(p.tipo) || /^%|‰/.test(p.unidade)} />
+          </section>
+        )}
 
         {m.composicoes.map((c, i) => (
           <section key={c.titulo} id={i === 0 ? "reparticao" : undefined} className="seccao-indicador" aria-labelledby={`t-comp-${i}`}>
@@ -296,7 +326,7 @@ export default async function PaginaIndicador({ params }: Params) {
         {mapa && (
           <section id={idMapa} className="seccao-indicador" aria-labelledby={`t-${idMapa}`}>
             <TituloSeccao id={`t-${idMapa}`}>{tituloMapa}</TituloSeccao>
-            <PorTerritorio dados={mapa} nome={f.nome} />
+            <MapaFiltros dados={mapa} nome={f.nome} />
           </section>
         )}
 

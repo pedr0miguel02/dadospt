@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
-import { IndiceCartoes } from "@/components/IndiceCartoes";
-import { MENU_SIMULADORES } from "@/components/Moldura";
+import { IndiceGrupos } from "@/components/navegacao/IndiceGrupos";
+import { MENU_SIMULADORES, SIMULADORES } from "@/lib/areas";
 import { Pagina } from "@/components/Pagina";
 
 import { cartaoSimuladores } from "@/lib/cartoes/explorar";
-import { MENU_SIMULADORES as MENU_SIM_CARTAO } from "@/components/Moldura";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Simuladores",
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function Simuladores() {
-  const cartao = cartaoSimuladores(MENU_SIM_CARTAO);
+  const cartao = cartaoSimuladores(MENU_SIMULADORES);
   return (
     <Pagina>
       <div className="pagina-tema">
@@ -31,7 +30,7 @@ export default function Simuladores() {
           <h1>Simuladores</h1>
           <p className="tema-resumo">Contas feitas com as regras e os dados oficiais em vigor. Os valores ficam só no seu navegador.</p>
         </header>
-        <IndiceCartoes itens={MENU_SIMULADORES} />
+        <IndiceGrupos grupos={SIMULADORES} />
       </div>
     </Pagina>
   );

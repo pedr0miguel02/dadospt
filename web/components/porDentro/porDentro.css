@@ -1,0 +1,58 @@
+/* Os filtros da fonte, por cima do gráfico da evolução */
+.efi { display: grid; gap: 18px; min-width: 0; }
+.efi-barra { display: flex; align-items: flex-start; gap: 10px 22px; padding: 14px 0; border-block: 1px solid var(--linha); }
+.efi-titulo { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; margin: 0; font-weight: 720; font-stretch: 108%; white-space: nowrap; }
+.efi-titulo > svg { fill: none; stroke: var(--azulejo); stroke-width: 2; stroke-linecap: round; }
+.efi-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; min-width: 0; }
+.efi-filtro { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; max-width: 100%; min-width: 0; }
+.efi-filtro .lista-pendente { max-width: 100%; min-width: 0; }
+.efi-filtro .lista-botao { max-width: 100%; text-align: left; }
+.efi-filtro .lista-botao-valor { max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.efi-filtro[data-mudado] .lista-botao-valor { color: var(--azulejo); }
+.efi-lado { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 11px; border: 1px solid var(--linha); border-radius: 999px; background: none; color: var(--tinta-2); font: inherit; font-size: 0.86rem; cursor: pointer; transition: background-color 0.16s, color 0.16s, border-color 0.16s, scale 0.12s; }
+.efi-lado svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.efi-lado:hover { border-color: var(--tinta-3); color: var(--tinta); } .efi-lado:active { scale: 0.96; }
+.efi-lado[aria-pressed="true"] { background: var(--azulejo); border-color: var(--azulejo); color: var(--pedra); }
+.efi-repor { min-height: 34px; padding: 5px 2px; border: 0; background: none; color: var(--azulejo); font: inherit; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.efi-aviso { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--superficie-2); } .efi-aviso button { border: 0; padding: 0; background: none; color: var(--azulejo); font: inherit; font-weight: 650; text-decoration: underline; cursor: pointer; }
+.efi-grafico { position: relative; min-width: 0; transition: opacity 0.2s linear; }
+.efi-grafico[data-ler] { opacity: 0.55; }
+.efi-grafico[data-ler]::before { content: ""; position: absolute; z-index: 2; inset: -10px 0 auto; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--azulejo), transparent) 0 0 / 40% 100% no-repeat; animation: efi-ler 1.1s linear infinite; }
+@keyframes efi-ler { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+@media (max-width: 759px) {
+  .efi-barra { display: grid; gap: 2px; padding: 12px 0 14px; }
+  .efi-lista { gap: 10px 14px; } .efi-filtro { width: 100%; justify-content: space-between; }
+  .efi-filtro .lista-botao-valor { max-width: 19ch; }
+  .efi-filtro .lista-pendente { position: static; } .efi-barra { position: relative; }
+}
+
+/* O último valor por dentro */
+.pdt { columns: 2 440px; column-gap: 52px; }
+.pdt[data-n="1"] { columns: 1; max-width: 760px; }
+.pdt-bloco { min-width: 0; display: flex; flex-direction: column; break-inside: avoid; margin-bottom: 34px; }
+.pdt-bloco > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--tinta); }
+.pdt-bloco h3 { margin: 0; font-size: 1.08rem; font-weight: 740; font-stretch: 108%; }
+.pdt-bloco > header button, .pdt-mais { flex: none; border: 0; padding: 4px 0; background: none; color: var(--azulejo); font: inherit; font-size: 0.88rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--azulejo) 40%, transparent); }
+.pdt-bloco > header button:hover, .pdt-mais:hover { text-decoration-color: currentColor; }
+.pdt-linhas { list-style: none; margin: 0; padding: 6px 0 0; }
+.pdt-linhas button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; width: 100%; padding: 6px 8px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pdt-linhas button:hover { background: var(--superficie-2); }
+.pdt-nome { font-size: 0.93rem; line-height: 1.3; }
+.pdt-valor { grid-row: 1; grid-column: 2; align-self: end; font-weight: 720; font-stretch: 86%; font-variant-numeric: tabular-nums; }
+.pdt-trilho { grid-column: 1 / -1; position: relative; height: 10px; }
+.pdt-trilho::before { content: ""; position: absolute; inset: 4px 0 auto; height: 2px; border-radius: 2px; background: var(--linha); }
+.pdt-barra { position: absolute; top: 1px; height: 8px; border-radius: 0 4px 4px 0; background: var(--mapa-3); }
+.pdt-barra[data-acima] { background: var(--s-pt); }
+.pdt-total { position: absolute; top: -3px; width: 2px; height: 16px; margin-left: -1px; border-radius: 2px; background: var(--tinta); }
+.pdt-grupo { margin: 10px 0 2px; font-size: 0.82rem; font-weight: 650; color: var(--tinta-3); }
+.pdt-bloco > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-top: 10px; font-size: 0.85rem; color: var(--tinta-3); }
+.pdt-periodo { margin-left: auto; }
+.pdt-chave { display: inline-flex; align-items: center; gap: 8px; color: var(--tinta-2); } .pdt-chave i { width: 2px; height: 14px; border-radius: 2px; background: var(--tinta); }
+.efi-mapa { margin-bottom: 18px; } .efi-estado { margin: 0; font-size: 0.92rem; color: var(--tinta-2); } .efi-mapa-corpo { transition: opacity 0.2s linear; } .efi-mapa-corpo[data-a-ler] { opacity: 0.5; }
+
+.pdt-h { --cor: var(--s-pt); } .pdt-m { --cor: var(--s-fr); } .pdt-sexo svg { fill: var(--cor); }
+.pdt-distancia { position: relative; height: 138px; margin-top: 12px; } .pdt-chao { position: absolute; inset: 104px 0 auto; height: 2px; border-radius: 2px; background: var(--linha); } .pdt-fio { position: absolute; top: 102px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--tinta-3), var(--tinta-2)); } .pdt-meio { position: absolute; top: 94px; width: 14px; height: 22px; margin-left: -7px; } .pdt-meio::before { content: ""; position: absolute; inset: 0 5.5px; border-radius: 3px; background: var(--tinta); }
+.pdt-distancia button { position: absolute; top: 18px; width: 38px; height: 86px; margin-left: -19px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; cursor: pointer; } .pdt-distancia svg { display: block; width: 38px; height: 84px; transition: translate 0.2s var(--saida); } .pdt-distancia button:hover svg { translate: 0 -4px; }
+.pdt-distancia span { position: absolute; top: 14px; display: grid; font-size: 0.95rem; color: var(--tinta-2); white-space: nowrap; } .pdt-distancia [data-lado="esq"] span { right: 46px; text-align: right; } .pdt-distancia [data-lado="dir"] span { left: 46px; text-align: left; } .pdt-distancia b { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1; font-weight: 780; font-stretch: 78%; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.pdt-parte { display: flex; gap: 4px; padding: 16px 0 6px; } .pdt-parte button { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 96px; padding: 10px 14px; border: 0; border-top: 6px solid var(--cor); background: color-mix(in srgb, var(--cor) 9%, var(--superficie)); color: var(--tinta-2); font: inherit; font-size: 0.93rem; text-align: left; cursor: pointer; transition: background-color 0.16s; } .pdt-parte button:hover { background: color-mix(in srgb, var(--cor) 17%, var(--superficie)); } .pdt-parte svg { flex: none; width: 28px; height: 60px; } .pdt-parte button > span { display: grid; min-width: 0; line-height: 1.3; } .pdt-parte b { font-size: 1.5rem; line-height: 1.05; font-weight: 780; font-stretch: 80%; color: var(--tinta); font-variant-numeric: tabular-nums; } .pdt-parte small { font-size: 0.86rem; }
+.pdt-parte button:first-child { border-radius: 10px 0 0 10px; } .pdt-parte button:last-child { flex-direction: row-reverse; text-align: right; border-radius: 0 10px 10px 0; justify-content: flex-start; } .pdt-parte button:last-child > span { flex: 1; } 

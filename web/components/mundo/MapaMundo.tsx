@@ -6,6 +6,7 @@
  * ao país que se escolhe; e o mapa-mundo plano. As cores são cinco grupos de valores, do mais baixo
  * (claro) ao mais alto (escuro).
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { geoCentroid, geoDistance, geoEqualEarth, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { feature } from "topojson-client";
@@ -21,11 +22,13 @@ const PORTUGAL: [number, number] = [-8.2, 39.6];
 const GRAUS_POR_PX = 180 / (Math.PI * R);
 const reduzido = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function MapaMundo({ classe, pais, onPais, modo }: {
+export function MapaMundo({ classe, pais, onPais, modo, dizer }: {
   classe: Map<string, number>;
   pais: string;
   onPais: (iso: string) => void;
   modo: "globo" | "mapa";
+  /** «Espanha: 34 900 €, 32.º de 190», para o balão junto ao cursor. */
+  dizer: (iso: string) => string;
 }) {
   const [mod, setMod] = useState<Modulo | null>(null);
   useEffect(() => {
@@ -46,18 +49,19 @@ export function MapaMundo({ classe, pais, onPais, modo }: {
 
   if (!geo) return <div className="mapa-a-carregar mn-mapa-vazio" aria-hidden="true" />;
   return modo === "globo"
-    ? <Globo geo={geo} classe={classe} pais={pais} onPais={onPais} />
-    : <Plano geo={geo} classe={classe} pais={pais} onPais={onPais} />;
+    ? <Globo geo={geo} classe={classe} pais={pais} onPais={onPais} dizer={dizer} />
+    : <Plano geo={geo} classe={classe} pais={pais} onPais={onPais} dizer={dizer} />;
 }
 
 interface Geo { todos: { features: Forma[] }; formas: Forma[]; ilhas: { id: string; ll: [number, number] }[] }
 
-function atributos(id: string, classe: Map<string, number>, pais: string) {
+type Dizer = (iso: string) => string;
+function atributos(id: string, classe: Map<string, number>, pais: string, dizer: Dizer) {
   const c = classe.get(id);
-  return { "data-c": c === undefined ? "sem" : String(c), "data-pt": id === "PT" || undefined, "data-sel": id === pais || undefined };
+  return { "data-c": c === undefined ? "sem" : String(c), "data-pt": id === "PT" || undefined, "data-sel": id === pais || undefined, "data-dica": dizer(id) };
 }
 
-function Plano({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, number>; pais: string; onPais: (iso: string) => void }) {
+function Plano({ geo, classe, pais, onPais, dizer }: { geo: Geo; classe: Map<string, number>; pais: string; onPais: (iso: string) => void; dizer: Dizer }) {
   const desenho = useMemo(() => {
     const proj = geoEqualEarth().rotate([-10, 0]).fitWidth(1000, geo.todos as unknown as GeoPermissibleObjects);
     const caminho = geoPath(proj).digits(1);
@@ -69,14 +73,17 @@ function Plano({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
     };
   }, [geo]);
   return (
-    <svg className="mn-plano" viewBox={desenho.vista} role="img" aria-label="Mapa do mundo com os valores de cada país">
-      {desenho.formas.map((f) => <path key={f.id} d={f.d} className="mn-pais" {...atributos(f.id, classe, pais)} onClick={() => classe.has(f.id) && onPais(f.id)} />)}
-      {desenho.ilhas.map((p) => <circle key={p.id} cx={p.x} cy={p.y} r={4.5} className="mn-pais" {...atributos(p.id, classe, pais)} onClick={() => onPais(p.id)} />)}
-    </svg>
+    <MapaZoom className="mn-plano" vista={desenho.vista} max={14} role="img" aria-label="Mapa do mundo com os valores de cada país">
+      {desenho.formas.map((f) => <path key={f.id} d={f.d} className="mn-pais" {...atributos(f.id, classe, pais, dizer)} onClick={() => classe.has(f.id) && onPais(f.id)} />)}
+      {desenho.ilhas.map((p) => <circle key={p.id} cx={p.x} cy={p.y} r={4.5} className="mn-pais" {...atributos(p.id, classe, pais, dizer)} onClick={() => onPais(p.id)} />)}
+    </MapaZoom>
   );
 }
 
-function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, number>; pais: string; onPais: (iso: string) => void }) {
+const ZOOM_GLOBO = 6;
+function Globo({ geo, classe, pais, onPais, dizer }: { geo: Geo; classe: Map<string, number>; pais: string; onPais: (iso: string) => void; dizer: Dizer }) {
+  const [z, setZ] = useState(1);
+  const zAlvo = useRef(1);
   const svg = useRef<SVGSVGElement>(null);
   const rot = useRef<[number, number]>([-PORTUGAL[0], -PORTUGAL[1] + 4]);
   const vel = useRef<[number, number]>([0, 0]);
@@ -92,7 +99,7 @@ function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
   const desenhar = () => {
     const el = svg.current;
     if (!el) return;
-    proj.rotate([rot.current[0], rot.current[1], 0]);
+    proj.scale(R * z).rotate([rot.current[0], rot.current[1], 0]);
     el.querySelectorAll<SVGPathElement>("path[data-id]").forEach((p) => {
       const f = porId.get(p.dataset.id!);
       p.setAttribute("d", (f && caminho(f)) || "");
@@ -150,7 +157,7 @@ function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
     const escalaEcra = (svg.current?.getBoundingClientRect().width ?? 2 * (R + M)) / (2 * (R + M));
     const dx = (e.clientX - a.x) / escalaEcra, dy = (e.clientY - a.y) / escalaEcra;
     const agora = performance.now(), dt = Math.max(8, agora - a.t);
-    const gx = dx * GRAUS_POR_PX, gy = -dy * GRAUS_POR_PX;
+    const gx = (dx * GRAUS_POR_PX) / z, gy = (-dy * GRAUS_POR_PX) / z;
     rot.current = [rot.current[0] + gx, Math.max(-70, Math.min(70, rot.current[1] + gy))];
     vel.current = [0.8 * (gx / dt) + 0.2 * vel.current[0], 0.8 * (gy / dt) + 0.2 * vel.current[1]];
     arrasto.current = { x: e.clientX, y: e.clientY, t: agora, mexeu: a.mexeu + Math.abs(dx) + Math.abs(dy) };
@@ -180,7 +187,30 @@ function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
     anim.current = requestAnimationFrame(inercia);
   };
 
+  // Ctrl (ou ⌘) com a roda aproxima, como nos outros mapas
+  useEffect(() => {
+    const el = svg.current;
+    if (!el) return;
+    const roda = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zAlvo.current = Math.min(ZOOM_GLOBO, Math.max(1, zAlvo.current * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.01)));
+      setZ(zAlvo.current);
+    };
+    el.addEventListener("wheel", roda, { passive: false });
+    return () => el.removeEventListener("wheel", roda);
+  }, []);
+  const aproximar = (f: number) => {
+    const de = z, ate = Math.min(ZOOM_GLOBO, Math.max(1, zAlvo.current * f));
+    zAlvo.current = ate;
+    if (reduzido()) { setZ(ate); return; }
+    const t0 = performance.now();
+    const passo = (t: number) => { const k = Math.min(1, (t - t0) / 260), e = 1 - (1 - k) ** 3; setZ(de * (ate / de) ** e); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  };
+
   return (
+    <div className="mapa-zoom mn-globo-caixa">
     <svg ref={svg} className="mn-globo" viewBox={`0 0 ${2 * (R + M)} ${2 * (R + M)}`} role="img" aria-label="Globo com os valores de cada país; arraste para rodar"
       onPointerDown={abaixo} onPointerMove={mexer} onPointerUp={acima} onPointerCancel={() => { arrasto.current = null; }}>
       <defs>
@@ -190,12 +220,17 @@ function Globo({ geo, classe, pais, onPais }: { geo: Geo; classe: Map<string, nu
           <stop offset="100%" stopColor="#000" stopOpacity="0.18" />
         </radialGradient>
       </defs>
-      <circle cx={R + M} cy={R + M} r={R} className="mn-mar" />
+      <circle cx={R + M} cy={R + M} r={R * z} className="mn-mar" />
       <path className="mn-grelha-globo" />
-      {geo.formas.map((f) => <path key={String(f.id)} data-id={String(f.id)} className="mn-pais" {...atributos(String(f.id), classe, pais)} />)}
-      {geo.ilhas.map((p) => <circle key={p.id} data-ilha={p.id} r={4.5} className="mn-pais" {...atributos(p.id, classe, pais)} />)}
-      <circle cx={R + M} cy={R + M} r={R} fill="url(#mn-luz)" pointerEvents="none" />
-      <circle cx={R + M} cy={R + M} r={R} className="mn-orla" pointerEvents="none" />
+      {geo.formas.map((f) => <path key={String(f.id)} data-id={String(f.id)} className="mn-pais" {...atributos(String(f.id), classe, pais, dizer)} />)}
+      {geo.ilhas.map((p) => <circle key={p.id} data-ilha={p.id} r={4.5} className="mn-pais" {...atributos(p.id, classe, pais, dizer)} />)}
+      <circle cx={R + M} cy={R + M} r={R * z} fill="url(#mn-luz)" pointerEvents="none" />
+      <circle cx={R + M} cy={R + M} r={R * z} className="mn-orla" pointerEvents="none" />
     </svg>
+      <div className="mapa-zoom-botoes" role="group" aria-label="Aproximar ou afastar o globo">
+        <button type="button" onClick={() => aproximar(1.7)} disabled={z >= ZOOM_GLOBO * 0.99} aria-label="Aproximar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
+        <button type="button" onClick={() => aproximar(1 / 1.7)} disabled={z <= 1.01} aria-label="Afastar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
+      </div>
+    </div>
   );
 }

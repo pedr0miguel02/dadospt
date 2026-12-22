@@ -103,6 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     fu = sub.add_parser("fundos", help="fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais")
     fu.add_argument("--forcar", action="store_true", help="lê de novo os ficheiros, mesmo que não tenham mudado")
     sub.add_parser("meteorologia", help="IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)")
+    sub.add_parser("mapas-tempo", help="ECMWF: os campos do tempo para os mapas da meteorologia (pasta tempo/, fora do repositório)")
+    sub.add_parser("filtros", help="os filtros que as fontes têm em cada indicador (sexo, idade, região…): Eurostat, INE e Banco de Portugal")
     ch = sub.add_parser("contas-historico", help="DGAL: contas das câmaras de 2003 a 2019 (à mão: não mudam)")
     ch.add_argument("--pasta", type=Path, help="usa os ficheiros já descarregados desta pasta ({ano}-{quadro}.bin)")
 
@@ -167,6 +169,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "meteorologia":
         from .meteorologia import recolher as recolher_meteorologia
         recolher_meteorologia()
+        return 0
+
+    if args.comando == "mapas-tempo":
+        from .tempo_mapas import recolher as recolher_mapas_tempo
+        recolher_mapas_tempo()
+        return 0
+
+    if args.comando == "filtros":
+        from . import filtros_bportugal, filtros_eurostat, filtros_ine
+        for m in (filtros_eurostat, filtros_bportugal, filtros_ine):
+            try:
+                m.atualizar()
+            except Exception as e:  # noqa: BLE001 - as outras fontes seguem; fica o que havia
+                print(f"::warning::{m.__name__} falhou ({e}); ficam os filtros anteriores.")
         return 0
 
     if args.comando == "contas-historico":

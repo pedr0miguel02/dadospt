@@ -4,14 +4,13 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
-import { Localizador } from "@/components/Localizador";
+import { MapaLugar } from "@/components/concelho/MapaLugar";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { PaginaGrupo } from "@/components/territorio/PaginaGrupo";
 import { analiseEleicoes, analiseTerritorio } from "@/lib/analiseTerritorio";
 import { cartaoRegiao } from "@/lib/cartoes/territorio";
 import { regioesComPagina, type RegiaoPagina } from "@/lib/grupos";
-import { FORMAS_NUTS2_2024, FORMAS_NUTS3_2024 } from "@/lib/mapaNuts";
 import { MEDIDAS, MEDIDAS_NUTS2 } from "@/lib/perfis";
 import { nomeComprido } from "@/lib/texto";
 import { valoresDaRegiao } from "@/lib/territorio";
@@ -57,7 +56,6 @@ export default async function PaginaRegiao({ params }: Params) {
   const v3 = r.nivel === "nuts3" || r.ambas ? valoresDaRegiao(r.nivel === "nuts3" ? r.codigo : `${r.codigo}0`) : [];
   const v2 = r.nivel === "nuts2" ? valoresDaRegiao(r.codigo, "nuts2") : [];
   const valores = [...v3, ...v2];
-  const forma = (r.nivel === "nuts3" ? FORMAS_NUTS3_2024 : FORMAS_NUTS2_2024).find((f) => f.codigo === r.codigo)?.d;
   const { de, em } = artigo(r.nome);
   const cartao = cartaoRegiao(r, valores, de);
   const medidas = v3.length ? MEDIDAS : MEDIDAS_NUTS2;
@@ -92,7 +90,7 @@ export default async function PaginaRegiao({ params }: Params) {
             />
             {n3 && <p className="perfil-comparar"><Link href={`/regioes/comparar?a=${r.slug}`}>Comparar com outra região</Link></p>}
           </header>
-          <Localizador distrito={autonoma ? r.codigo : ""} concelho={forma} nome={r.nome} />
+          <MapaLugar nome={r.nome} distrito={null} dentro={r.concelhos} legenda={`${r.concelhos.length} concelhos. Escolha um no mapa.`} />
         </div>
         <PaginaGrupo
           nome={r.nome}

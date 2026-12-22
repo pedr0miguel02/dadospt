@@ -12,14 +12,16 @@ import { classesMapa } from "@/lib/escalaMapa";
 import { numero } from "@/lib/formato";
 import { desenharMapaTerritorio } from "@/lib/imagemRanking";
 import { lugaresConcelhos } from "@/lib/lugaresMapa";
-import type { Geometria, Nivel } from "@/lib/mapaTerritorio";
+import { type Geometria, type Nivel, recorteDoCodigo, vistaDe } from "@/lib/mapaTerritorio";
 import { emPeriodo, periodoCurto, periodoNoAno } from "@/lib/periodos";
 import { semJuntor, semQuebraNoHifen } from "@/lib/texto";
 import type { Frequencia } from "@/lib/tipos";
 
 import { MapaZoom } from "./MapaZoom";
 import { Partilhar } from "./Partilhar";
+import { Seletor } from "./Seletor";
 import { SeletorPeriodo } from "./SeletorPeriodo";
+import { Enxame } from "./territorio/Enxame";
 
 export interface DadosTerritorio {
   periodos: string[];
@@ -55,7 +57,11 @@ export interface TextosTerritorio {
 
 const LIMITE_LISTA_IMAGEM = 30;
 
-export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo, onPeriodo, semSeletorPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
+type Zona = "pais" | "continente" | "madeira" | "acores";
+const ZONAS: { valor: Zona; rotulo: string }[] = [{ valor: "pais", rotulo: "Portugal" }, { valor: "continente", rotulo: "Continente" }, { valor: "madeira", rotulo: "Madeira" }, { valor: "acores", rotulo: "Açores" }];
+const DE_ZONA: Record<Zona, string> = { pais: "do país", continente: "do continente", madeira: "da Madeira", acores: "dos Açores" };
+
+export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, textos, periodo, onPeriodo, semSeletorPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
   dados: DadosTerritorio;
   nome: string;
   nivel: Nivel;
@@ -84,6 +90,17 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
   const [escolhidoDentro, setEscolhidoDentro] = useState<string | null>(null);
   const escolhido = escolhidoFora !== undefined ? escolhidoFora : escolhidoDentro;
 
+  // Nos mapas por concelho escolhe-se ver só o continente, a Madeira ou os Açores: a região fica sozinha e grande, com as cores refeitas
+  const doPeriodo = dados.valores[ano];
+  const comIlhas = nivel === "concelho" && !continente && !!doPeriodo && Object.keys(doPeriodo).some((c) => recorteDoCodigo(c) !== null);
+  const [zonaEscolhida, setZona] = useState<Zona>("pais");
+  const zona: Zona = comIlhas ? zonaEscolhida : "pais";
+  const geometria = useMemo((): Geometria | null => {
+    if (!geometriaPais || zona === "pais") return geometriaPais;
+    const formas = geometriaPais.formas.filter((f) => (recorteDoCodigo(f.codigo) ?? "continente") === zona);
+    return { formas, caixas: [], vista: vistaDe(formas, 0.05, zona === "continente" ? 0.5 : 1.25) };
+  }, [geometriaPais, zona]);
+
   const nomes = new Map((geometria?.formas ?? []).map((f) => [f.codigo, semQuebraNoHifen(f.nome)]));
   const doAno = dados.valores[ano] ?? {};
   const linhas = Object.entries(doAno)
@@ -98,13 +115,13 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
     const u = unidade.replace(/^euros\b/, "€");
     return u.charAt(0).toUpperCase() + u.slice(1);
   })();
-  const titulo = `${semJuntor(nome)} ${textos.porNivel}, ${emPeriodo(ano, freq)}`;
+  const titulo = `${semJuntor(nome)} ${textos.porNivel}${zona === "pais" ? "" : ` ${DE_ZONA[zona]}`}, ${emPeriodo(ano, freq)}`;
   const total = dados.total[ano];
   const lugar = continente ? "Continente" : "Portugal";
   const totalTexto = total !== undefined ? `${lugar}: ${valorComUnidade(total)}` : "";
   const fino = nivel === "concelho";
   // Por concelho, o mapa aproxima-se (os de Lisboa e do Porto são pequenos) e os nomes aparecem quando cabem
-  const lugares = useMemo(() => (fino ? lugaresConcelhos(continente) : undefined), [fino, continente]);
+  const lugares = useMemo(() => (fino ? lugaresConcelhos(continente || zona === "continente") : undefined), [fino, continente, zona]);
 
   const mostrar = ativo ?? escolhido;
   const linhaMostrada = mostrar ? linhas.find((l) => l.codigo === mostrar) : undefined;
@@ -151,6 +168,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
             onMudar={setAno}
           />
         )}
+        {comIlhas && <Seletor legenda="Mostrar" valor={zona} opcoes={ZONAS} onMudar={(z) => { setZona(z as Zona); setAtivo(null); }} />}
         {geometria && <Partilhar ligacao={null} imagem={imagem} nomeFicheiro={nomeFicheiro} titulo={titulo} />}
       </div>
 
@@ -229,9 +247,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
                   {formaMostrada && <path className="mapa-realce" d={formaMostrada.d} aria-hidden="true" />}
                 </>
               );
-              return fino
-                ? <MapaZoom vista={geometria.vista} max={8} lugares={lugares} role="group" aria-label={`Mapa: ${titulo}`}>{desenho}</MapaZoom>
-                : <svg viewBox={geometria.vista.join(" ")} role="group" aria-label={`Mapa: ${titulo}`}>{desenho}</svg>;
+              return <MapaZoom key={zona} vista={geometria.vista} max={fino && (zona === "pais" || zona === "continente") ? 8 : 5} lugares={lugares} role="group" aria-label={`Mapa: ${titulo}`}>{desenho}</MapaZoom>;
             })()
           ) : (
             <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: continente ? "274 / 536" : "442 / 536" }} />
@@ -239,6 +255,28 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
         </figure>
 
         <div className="por-distrito-painel">
+          {linhas.length >= 5 && linhas[0].valor !== linhas[linhas.length - 1].valor ? (
+            <>
+              <Enxame linhas={linhas} classe={porCodigo} classes={classes} formatar={num} ativo={mostrar} onAtivo={setAtivo} onEscolher={alternar} unidade={unidade} referencia={total !== undefined ? { nome: lugar, valor: total } : null} />
+              <div className="exm-pontas">
+                  {(linhas.length < 11 ? [["Do mais alto ao mais baixo", linhas] as const] : [["Mais altos", linhas.slice(0, 5)], ["Mais baixos", linhas.slice(-5).reverse()]] as const).map(([t, xs]) => (
+                    <div key={t}>
+                      <h4>{t}</h4>
+                      <ol>
+                        {xs.map((l) => (
+                          <li key={l.codigo}>
+                            <button type="button" data-ativo={l.codigo === mostrar || undefined} onClick={() => alternar(l.codigo)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setAtivo(l.codigo); }} onPointerLeave={() => setAtivo(null)}
+                              style={{ "--p": Math.max(0.02, Math.abs(l.valor) / Math.max(Math.abs(linhas[0].valor), Math.abs(linhas[linhas.length - 1].valor))), "--c": `var(--mapa-${(porCodigo.get(l.codigo) ?? 0) + 1})` } as React.CSSProperties}>
+                              <span>{l.nome}</span><b>{num(l.valor)}</b>
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
+              </div>
+            </>
+          ) : (
           <div className="mapa-legenda">
             <p className="mapa-legenda-titulo">{coluna}</p>
             <ul>
@@ -250,11 +288,12 @@ export function MapaTerritorio({ dados, nome, nivel, geometria, textos, periodo,
               ))}
             </ul>
           </div>
+          )}
         </div>
       </div>
 
       <details className="por-distrito-valores">
-        <summary>Valores de {textos.todos}</summary>
+        <summary>Valores de {zona === "pais" ? textos.todos : `todos os concelhos ${DE_ZONA[zona]}`}</summary>
         <ol data-poucos={linhas.length <= 30 || undefined}>
           {linhas.map((l, k) => (
             <li key={l.codigo} data-escolhido={l.codigo === mostrar || undefined}>
