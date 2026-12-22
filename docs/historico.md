@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O cinema em Portugal (22 de dezembro de 2026)
+
+- **Página nova, `/cinema`**. INE, Estatísticas da Cultura: bilhetes, recintos, ecrãs, sessões e receitas desde 1950, a origem dos filmes
+  desde 2020, e as 26 regiões NUTS III com a ocupação das salas e os bilhetes de cada mês. `pipeline/cinema.py` → `data/temas/cinema.json`,
+  uma vez por semana. As séries longas de espectadores e receitas vêm em milhares.
+- **Não se usam os dados do sítio do ICA**: as condições dele não o permitem. O INE publica os mesmos registos em dados abertos.
+- Portugal está dentro da União Europeia no quadro das origens: mostra-se à parte e o «Resto da UE» é a diferença.
+- `MapaValores` desenha também as regiões NUTS III (`nivel="nuts3"`).
+
 ## Os donos dos media (22 de dezembro de 2026)
 
 - **Página nova, `/donos-dos-media`**. Portal da Transparência da ERC: os 1849 títulos registados, as entidades que os têm e quem tem o capital

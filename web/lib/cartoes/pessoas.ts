@@ -1,4 +1,5 @@
 /** Os cartões para partilhar das páginas de educação, saúde e justiça. */
+import type { DadosCinema } from "@/lib/cinemaTipos";
 import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
@@ -130,5 +131,17 @@ export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
     endereco: "lusometro.pt/agua-da-torneira",
     ficheiro: `agua-da-torneira-${ano}`,
     visual: { tipo: "barras", itens: total.map((v, i) => ({ nome: nomes[i], valor: v, texto: `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} litros` })) },
+  };
+}
+
+export function cartaoCinema(d: DadosCinema): CartaoPartilha {
+  const L = d.longo, l = L.anos.map((a, i) => ({ a, v: L.espectadores[i] })).filter((x) => x.a % 10 === 0 || x.a === L.anos[L.anos.length - 1]);
+  return {
+    titulo: "Bilhetes de cinema vendidos em Portugal",
+    subtitulo: `Milhões de bilhetes em alguns anos, de ${L.anos[0]} a ${L.anos[L.anos.length - 1]}.`,
+    fonte: "Fonte: INE",
+    endereco: "lusometro.pt/cinema",
+    ficheiro: "cinema",
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: String(x.a), valor: x.v ?? 0, texto: `${((x.v ?? 0) / 1000).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões` })) },
   };
 }

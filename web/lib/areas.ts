@@ -93,7 +93,8 @@ export function areas(): Area[] {
         { titulo: "Justiça", itens: [
           { href: "/crime", nome: "Crime", icone: "justica-e-seguranca", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
         ] },
-        { titulo: "Comunicação social", itens: [
+        { titulo: "Cultura e media", itens: [
+          { href: "/cinema", nome: "Cinema", icone: "cultura-e-desporto", resumo: "Bilhetes, salas e filmes desde 1950, e cada região mês a mês." },
           { href: "/donos-dos-media", nome: "Donos dos media", icone: "cultura-e-desporto", resumo: "De quem é cada jornal, rádio, canal e sítio de notícias, e os donos dos donos." },
         ] },
         { titulo: "Saúde e educação", itens: [

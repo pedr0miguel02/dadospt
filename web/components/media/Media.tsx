@@ -204,7 +204,7 @@ function Contas({ contas, nomes, ano, aoAbrir }: { contas: ContasM[]; nomes: str
   const M = (v: number) => (Math.abs(v) >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M€` : `${n0(v / 1e3)} mil €`), max = Math.max(...l.map((c) => c.r)), pior = Math.max(...l.map((c) => Math.abs(c.l)));
   return (
     <section aria-labelledby="mdi-contas">
-      <TituloSeccao id="mdi-contas">{`O que as empresas receberam e o que sobrou, em ${ano}`}<Info sobre="as contas">São as contas entregues à ERC pelas sociedades anónimas de comunicação social e pelas empresas com quatro ou mais títulos. Os rendimentos incluem tudo o que a empresa recebeu, e não só o que veio dos títulos. As que pediram confidencialidade não aparecem. Os operadores de televisão por cabo ficam de fora.</Info></TituloSeccao>
+      <TituloSeccao id="mdi-contas">{`O que as empresas receberam e o que sobrou, em ${ano}`}<Info sobre="as contas">São as contas entregues à ERC pelas sociedades anónimas de comunicação social e pelas empresas com quatro ou mais títulos. Os rendimentos incluem tudo o que a empresa recebeu, e não só o que veio dos títulos. As que pediram confidencialidade, ou ainda não as entregaram, não aparecem. Os operadores de televisão por cabo ficam de fora.</Info></TituloSeccao>
       <div ref={caixa} className="mdi-contas">
         <p className="cab" aria-hidden="true"><span /><span>Rendimentos</span><span>Resultado do ano</span></p>
         <ol>{l.map((c, i) => (

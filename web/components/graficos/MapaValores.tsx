@@ -10,7 +10,7 @@ import { MapaZoom } from "@/components/MapaZoom";
 import { classesMapa } from "@/lib/escalaMapa";
 import { geometria, type Geometria } from "@/lib/mapaTerritorio";
 
-export function MapaValores({ valores, dica, rotulo, cor, classe, continente = false, escolhido, aoEscolher, legenda }: {
+export function MapaValores({ valores, dica, rotulo, cor, classe, continente = false, nivel = "concelho", escolhido, aoEscolher, legenda }: {
   valores: Record<string, number | null | undefined>;
   /** O texto do balão, por baixo do nome do concelho. */
   dica: (codigo: string, v: number | null) => string;
@@ -19,12 +19,14 @@ export function MapaValores({ valores, dica, rotulo, cor, classe, continente = f
   /** A classe (0 a 4) de cada concelho, quando os limites têm de ser os mesmos em vários anos. */
   classe?: (codigo: string) => number | undefined;
   continente?: boolean;
+  /** «nuts3» desenha as regiões de 2024 em vez dos concelhos. */
+  nivel?: "concelho" | "nuts3";
   escolhido?: string | null;
   aoEscolher?: (codigo: string) => void;
   legenda?: React.ReactNode;
 }) {
   const [geo, setGeo] = useState<Geometria | null>(null);
-  useEffect(() => { let vivo = true; void geometria("concelho", null, continente).then((g) => { if (vivo) setGeo(g); }); return () => { vivo = false; }; }, [continente]);
+  useEffect(() => { let vivo = true; void geometria(nivel, null, continente).then((g) => { if (vivo) setGeo(g); }); return () => { vivo = false; }; }, [continente, nivel]);
   const classes = useMemo(() => {
     const l = Object.entries(valores).flatMap(([codigo, valor]) => (valor === null || valor === undefined ? [] : [{ codigo, valor }]));
     return cor || classe || !l.length ? null : classesMapa(l).porCodigo;
