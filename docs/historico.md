@@ -33,6 +33,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Prefixos das classes**: as folhas de estilo vão todas juntas. A 21 de dezembro, `.ob` do Parlamento desarrumou «O tempo nas
   estações», na Meteorologia. `pipeline/tests/test_css.py` falha quando duas folhas definem a mesma classe.
 
+## A auditoria dos valores deixou de esperar por uma fonte parada (22 de dezembro de 2026)
+
+- A auditoria esgotou os 40 minutos duas vezes sem dizer nada: cada pedido a uma fonte que não responde demora minutos. Ao fim de
+  quatro falhas seguidas, a fonte deixa de ser perguntada e as linhas ficam como «erro», com o motivo (`FALHAS_SEGUIDAS`).
+
 ## Concursos abertos, alterações a contratos, filtros e o orçamento da UE (22 de dezembro de 2026)
 
 - **Concursos abertos** (`/contratos/concursos`): `pipeline/contratos_anuncios.py` lê o conjunto «Anúncios» do IMPIC e escreve

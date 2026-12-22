@@ -29,3 +29,24 @@ def test_semana_do_eurostat_e_a_segunda_feira_do_site():
     doc["value"]["2"] = 2100
     doc["size"] = [3]
     assert _eurostat(json.dumps(doc), "2026-09-28")[:2] == ("2026-10-05", 2100.0)
+
+
+def test_uma_fonte_que_nao_responde_deixa_de_ser_perguntada(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from pipeline import auditoria
+
+    feitas = []
+    definicoes = [SimpleNamespace(id=f"s{i}", slug=f"s{i}", por_confirmar=False, fonte=SimpleNamespace(adaptador="ine" if i % 2 else "eurostat", parametros={})) for i in range(20)]
+
+    def uma(d, _raiz, _cliente, _origem=None):
+        feitas.append(d.id)
+        falhou = d.fonte.adaptador == "ine"
+        return auditoria.Linha(slug=d.slug, id=d.id, fonte=d.fonte.adaptador, url="x", periodo_site=None, valor_site=None, resultado="erro" if falhou else "ok")
+
+    monkeypatch.setattr(auditoria.catalogo, "carregar", lambda _f: definicoes)
+    monkeypatch.setattr(auditoria, "_auditar_uma", uma)
+    linhas = auditoria.auditar(tmp_path, {"ine", "eurostat"}, cliente=object())
+    assert len(linhas) == 20
+    assert len([x for x in feitas if int(x[1:]) % 2]) == auditoria.FALHAS_SEGUIDAS
+    assert len([x for x in feitas if not int(x[1:]) % 2]) == 10

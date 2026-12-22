@@ -44,6 +44,7 @@ class Linha:
 # corre de hora a hora nos dias úteis, das 6h às 20h): fica "a_recolher" e não "desatualizado".
 # Ex.: o Eurostat publica às 23h e a auditoria das 4h da manhã seguinte não é falha da recolha.
 TOLERANCIA_RECOLHA = timedelta(hours=36)
+FALHAS_SEGUIDAS = 4
 
 
 def _atualizado_na_fonte(texto: str, adaptador: str) -> datetime | None:
@@ -142,6 +143,18 @@ def auditar(raiz: Path, fontes: set[str], cliente: Cliente | None = None) -> lis
     proprio = cliente is None
     cliente = cliente or Cliente()
     res: list[Linha] = []
+    # Uma fonte que falhou várias vezes seguidas não volta a ser perguntada: cada pedido sem resposta demora minutos, e a auditoria
+    # inteira esgotava o tempo sem dizer nada.
+    seguidas: dict[str, int] = {}
+
+    def uma(d: Definicao, origem: Definicao | None = None) -> Linha:
+        fonte = (origem or d).fonte.adaptador
+        if seguidas.get(fonte, 0) >= FALHAS_SEGUIDAS:
+            return Linha(slug=d.slug or "", id=d.id, fonte=fonte, url="", periodo_site=None, valor_site=None, resultado="erro", nota="a fonte não está a responder; não se perguntou")
+        linha = _auditar_uma(d, raiz, cliente, origem)
+        seguidas[fonte] = seguidas.get(fonte, 0) + 1 if linha.resultado == "erro" else 0
+        return linha
+
     try:
         por_id = {d.id: d for d in definicoes}
         for d in definicoes:
@@ -151,11 +164,11 @@ def auditar(raiz: Path, fontes: set[str], cliente: Cliente | None = None) -> lis
                 # O último valor de uma série encadeada vem da série mais recente da cadeia.
                 origem = por_id.get((d.fonte.parametros.get("series") or [""])[-1])
                 if origem is not None and origem.fonte.adaptador in fontes:
-                    res.append(_auditar_uma(d, raiz, cliente, origem))
+                    res.append(uma(d, origem))
                 continue
             if d.fonte.adaptador not in fontes:
                 continue
-            res.append(_auditar_uma(d, raiz, cliente))
+            res.append(uma(d))
     finally:
         if proprio:
             cliente.fechar()
