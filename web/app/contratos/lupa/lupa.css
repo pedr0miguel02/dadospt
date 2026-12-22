@@ -59,8 +59,8 @@
 
 /* Calendário */
 .cl { --mc-1: #d9e3f8; --mc-2: #a6bcee; --mc-3: #6d8edd; --mc-4: #3a5cc2; --mc-5: #1c3381; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .cl.mc { --mc-1: #22304f; --mc-2: #30498a; --mc-3: #4a6bc9; --mc-4: #7f9bea; --mc-5: #c6d4fb; } }
-:root[data-theme="dark"] .cl.mc { --mc-1: #22304f; --mc-2: #30498a; --mc-3: #4a6bc9; --mc-4: #7f9bea; --mc-5: #c6d4fb; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .cl.mc { --mc-1: #c3cff0; --mc-2: #93abe6; --mc-3: #6484d8; --mc-4: #4062c8; --mc-5: #2743a0; } }
+:root[data-theme="dark"] .cl.mc { --mc-1: #c3cff0; --mc-2: #93abe6; --mc-3: #6484d8; --mc-4: #4062c8; --mc-5: #2743a0; }
 .cl-rolo { overflow-x: auto; padding-bottom: 4px; } .cl-meses, .cl-grelha { display: grid; gap: 3px; min-width: 640px; } .cl-grelha { grid-auto-flow: column; grid-template-rows: repeat(7, minmax(0, 1fr)); }
 .cl-meses { margin-bottom: 5px; font-size: 11px; color: var(--tinta-3); } .cl-meses span { white-space: nowrap; }
 .cl-grelha i { aspect-ratio: 1; border-radius: 3px; } .cl-grelha i.ativo { outline: 2px solid var(--tinta); outline-offset: 1px; } .cl-vazio { visibility: hidden; }

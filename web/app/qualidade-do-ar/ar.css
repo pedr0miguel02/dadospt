@@ -4,9 +4,9 @@
   --ar-baixo: #d6cef5; --ar-alto: #33035e;
   --ar-mar: var(--superficie); --ar-terra: #dde1dd;
 }
-:root[data-theme="dark"] .pagina-ar { --ar-baixo: #4a4069; --ar-alto: #ecc9ff; --ar-terra: #222a33; }
+:root[data-theme="dark"] .pagina-ar { --ar-baixo: #d3c9f4; --ar-alto: #54209a; --ar-terra: #222a33; }
 @media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) .pagina-ar { --ar-baixo: #4a4069; --ar-alto: #ecc9ff; --ar-terra: #222a33; }
+  :root:where(:not([data-theme="light"])) .pagina-ar { --ar-baixo: #d3c9f4; --ar-alto: #54209a; --ar-terra: #222a33; }
 }
 
 /* --- O mapa e o painel ------------------------------------------------------------- */

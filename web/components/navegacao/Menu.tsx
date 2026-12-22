@@ -104,7 +104,7 @@ export function MenuMovel({ areas }: { areas: Area[] }) {
       const i = f.indexOf(document.activeElement as HTMLElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     };
-    const largo = window.matchMedia("(min-width: 1180px)");
+    const largo = window.matchMedia("(min-width: 1270px)");
     largo.addEventListener("change", fechar);
     document.addEventListener("keydown", tecla);
     return () => { document.documentElement.style.overflow = antes; document.removeEventListener("keydown", tecla); largo.removeEventListener("change", fechar); };

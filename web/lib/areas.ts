@@ -24,6 +24,10 @@ export const SIMULADORES: { titulo: string; itens: ItemMenu[] }[] = [
   { titulo: "Trabalho e impostos", itens: [
     { href: "/simuladores/salario-liquido", nome: "Salário líquido", icone: "salario", resumo: "O líquido, os descontos e o custo para a empresa." },
     { href: "/simuladores/irs", nome: "IRS", icone: "irs", resumo: "O imposto do ano, as deduções e o reembolso." },
+    { href: "/simuladores/recibos-verdes", nome: "Recibos verdes", icone: "recibos-verdes", resumo: "O que fica depois do IRS, do IVA e da Segurança Social." },
+    { href: "/simuladores/subsidio-de-desemprego", nome: "Subsídio de desemprego", icone: "sim-desemprego", resumo: "Quanto se recebe por mês, a regra que o decide e até quando." },
+    { href: "/simuladores/fim-do-contrato", nome: "Compensação no fim do contrato", icone: "fim-do-contrato", resumo: "Os dias de salário por cada ano, com a lei de cada período." },
+    { href: "/simuladores/reforma", nome: "Quando me posso reformar", icone: "sim-reforma", resumo: "A idade sem corte, o corte por antecipar e o aumento por esperar." },
     { href: "/simuladores/dias-para-o-estado", nome: "Dias para o Estado", icone: "dia-fiscal", resumo: "Até que dia do ano o salário paga impostos." },
     { href: "/simuladores/onde-fico", nome: "Onde fico eu?", icone: "decis", resumo: "O lugar do seu agregado na distribuição do rendimento." },
   ] },
@@ -42,6 +46,7 @@ export const SIMULADORES: { titulo: string; itens: ItemMenu[] }[] = [
     { href: "/simuladores/inflacao", nome: "Poder de compra", icone: "inflacao", resumo: "Quanto vale hoje o dinheiro de outros anos." },
     { href: "/simuladores/a-minha-inflacao", nome: "A minha inflação", icone: "cabaz", resumo: "A subida dos preços do que compra, classe a classe." },
     { href: "/simuladores/investimento", nome: "Investimento", icone: "investimento", resumo: "Juros compostos, comissões, impostos e inflação." },
+    { href: "/simuladores/certificados-de-aforro", nome: "Certificados de Aforro", icone: "sim-aforro", resumo: "Os juros da série F ano a ano, com os prémios e o IRS." },
     { href: "/simuladores/escudos", nome: "Escudos e euros", icone: "escudos", resumo: "A conversão nos dois sentidos, à taxa fixa." },
   ] },
   { titulo: "Eleições", itens: [

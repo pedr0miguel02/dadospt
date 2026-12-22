@@ -44,8 +44,8 @@
 
 /* Mapa de calor */
 .mc { display: grid; gap: 12px; --mc-0: var(--superficie-2); --mc-1: #d3eadf; --mc-2: #9fd3bd; --mc-3: #5db393; --mc-4: #1f8a66; --mc-5: #0b5740; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mc { --mc-1: #17372d; --mc-2: #1c5644; --mc-3: #238062; --mc-4: #3fb48c; --mc-5: #9ce6c9; } }
-:root[data-theme="dark"] .mc { --mc-1: #17372d; --mc-2: #1c5644; --mc-3: #238062; --mc-4: #3fb48c; --mc-5: #9ce6c9; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mc { --mc-1: #bfe0d2; --mc-2: #8cc7ae; --mc-3: #55a98a; --mc-4: #2c8767; --mc-5: #175f48; } }
+:root[data-theme="dark"] .mc { --mc-1: #bfe0d2; --mc-2: #8cc7ae; --mc-3: #55a98a; --mc-4: #2c8767; --mc-5: #175f48; }
 .mc-quadro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 2.9em; margin: 0; font-size: 0.94rem; line-height: 1.45; color: var(--tinta-2); }
 .mc-quadro b { color: var(--tinta); }
 .mc-grelha { display: grid; gap: 3px; }
@@ -148,8 +148,8 @@
 
 /* A escala da água: a chuva e as albufeiras */
 .mc-chuva { --mc-1: #d6e6f7; --mc-2: #a3c6ec; --mc-3: #5f9bdc; --mc-4: #2a68b8; --mc-5: #123a78; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mc.mc-chuva { --mc-1: #1b2e47; --mc-2: #24507f; --mc-3: #3a7cc4; --mc-4: #79b0ec; --mc-5: #cfe5ff; } }
-:root[data-theme="dark"] .mc.mc-chuva { --mc-1: #1b2e47; --mc-2: #24507f; --mc-3: #3a7cc4; --mc-4: #79b0ec; --mc-5: #cfe5ff; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .mc.mc-chuva { --mc-1: #c2d6ec; --mc-2: #93b8e2; --mc-3: #5c93d2; --mc-4: #2f6bb8; --mc-5: #1c4a8c; } }
+:root[data-theme="dark"] .mc.mc-chuva { --mc-1: #c2d6ec; --mc-2: #93b8e2; --mc-3: #5c93d2; --mc-4: #2f6bb8; --mc-5: #1c4a8c; }
 .mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 92px; } .mc-chuva .mc-topo i { white-space: nowrap; margin: 0 -10px; }
 @media (max-width: 760px) { .mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 1fr) auto; } }
 /* A chuva é muito repetida (um concelho por linha): linhas mais baixas */

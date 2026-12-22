@@ -46,7 +46,7 @@ export function filtrosDoIndicador(slug: string, pontos: Ponto[] = []): FiltrosI
   if (bp && existsSync(path.join(process.cwd(), "..", "data", "filtros", `bp-${slug}.json`))) {
     return {
       origem: { tipo: "bportugal", ficheiro: `/dados/filtros/${slug}.json`, series: Object.fromEntries(bp.filtros.flatMap((f) => f.categorias.map((c) => [`${f.id}.${c[0]}`, String(c[2])]))) },
-      filtros: bp.filtros.map((f): FiltroFonte => ({ id: f.id!, nome: f.nome, categorias: f.categorias.map((c): CategoriaFiltro => ({ cod: String(c[0]), nome: String(c[1]) })) })),
+      filtros: bp.filtros.map((f): FiltroFonte => ({ id: f.id!, nome: f.nome, categorias: f.categorias.map((c): CategoriaFiltro => ({ cod: String(c[0]), nome: String(c[1]).replace("Todos(as)", "Todos").replace("Todos os Países", "Todos os países") })) })),
     };
   }
   const ine = ler("ine")[slug];

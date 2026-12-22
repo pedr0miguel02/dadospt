@@ -217,12 +217,12 @@
     repeating-radial-gradient(circle at 104% 30%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px 58px);
 }
 .pt-mapa { display: grid; align-content: start; gap: 6px; min-width: 0; container-type: inline-size; }
-.pt-mapa-caixa { overflow: hidden; }
-.pt-mapa-caixa > svg { display: block; width: 100%; height: auto; max-height: 640px; }
+.pt-mapa-caixa .mapa-zoom-svg circle { scale: 1; }
+.pt-mapa-caixa .mapa-zoom-svg { display: block; width: 100%; height: auto; max-height: 640px; }
 /* Num contentor estreito, mostra-se só o continente (o recorte 286 8 348 624 do mapa), maior, e as ilhas vão para a lista */
 @container (max-width: 559px) {
   .pt-mapa-caixa { aspect-ratio: 348 / 624; }
-  .pt-mapa-caixa > svg { width: 183.908%; max-width: none; max-height: none; margin: -2.299% 0 0 -82.184%; }
+  .pt-mapa-caixa .mapa-zoom-svg { max-height: none; }
   .pt-so-largo { display: none; }
 }
 @container (min-width: 560px) { .pt-mapa .pt-ilhas { display: none; } }
@@ -514,13 +514,13 @@
   --ob-terra: #dde1dd;
 }
 :root[data-theme="dark"] .pagina-meteorologia {
-  --ob-frio: #6f9bff; --ob-meio: #5d6170; --ob-quente: #ff8a6b; --ob-seco: #3a434d; --ob-humido: #5fc2d0;
-  --ob-calmo: #4f5a67; --ob-forte: #dfe6f7; --ob-chuva-0: #34477e; --ob-chuva-1: #8da2ff; --ob-terra: #222a33;
+  --ob-frio: #3059bd; --ob-meio: #d3cfdc; --ob-quente: #b8402a; --ob-seco: #cfe3e6; --ob-humido: #14707c;
+  --ob-calmo: #c3ccd8; --ob-forte: #33499a; --ob-chuva-0: #c3d4f5; --ob-chuva-1: #3056c8; --ob-terra: #222a33;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .pagina-meteorologia {
-    --ob-frio: #6f9bff; --ob-meio: #5d6170; --ob-quente: #ff8a6b; --ob-seco: #3a434d; --ob-humido: #5fc2d0;
-    --ob-calmo: #4f5a67; --ob-forte: #dfe6f7; --ob-chuva-0: #34477e; --ob-chuva-1: #8da2ff; --ob-terra: #222a33;
+    --ob-frio: #3059bd; --ob-meio: #d3cfdc; --ob-quente: #b8402a; --ob-seco: #cfe3e6; --ob-humido: #14707c;
+    --ob-calmo: #c3ccd8; --ob-forte: #33499a; --ob-chuva-0: #c3d4f5; --ob-chuva-1: #3056c8; --ob-terra: #222a33;
   }
 }
 .ob-heroi { display: grid; gap: 22px 40px; align-items: start; }

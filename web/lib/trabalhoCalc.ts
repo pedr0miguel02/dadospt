@@ -148,6 +148,8 @@ export interface PontoRF { idade: number; anos: number; ano: number; mes: number
 export function percursoReforma(e: EntradaRF): PontoRF[] {
   const idadeHoje = (e.hoje.ano - e.nascimento.ano) * 12 + e.hoje.mes - e.nascimento.mes;
   const pontos: PontoRF[] = [];
+  /** O primeiro mês em que se chega à idade pessoal: é a partir daí que se contam os meses de aumento. */
+  let chegou: number | null = null;
   for (let idade = Math.max(60 * 12, idadeHoje); idade <= 70 * 12; idade++) {
     const mm = e.nascimento.ano * 12 + (e.nascimento.mes - 1) + idade, ano = Math.floor(mm / 12), mes = (mm % 12) + 1;
     const anos = e.anosDescontos + (idade - idadeHoje) / 12;
@@ -157,7 +159,8 @@ export function percursoReforma(e: EntradaRF): PontoRF[] {
     let fracao: number | null = null, motivo: PontoRF["motivo"] = "sem direito", meses = 0;
     if (anos >= 48 || (anos >= 46 && e.antesDos17)) { fracao = 1; motivo = "longa"; }
     if (idade >= pessoal && anos >= 15) {
-      meses = idade - pessoal;
+      chegou ??= idade;
+      meses = idade - chegou;
       const taxa = anos >= 40 ? 0.01 : anos >= 35 ? 0.0065 : anos >= 25 ? 0.005 : 0.0033;
       fracao = 1 + meses * taxa; motivo = meses ? "bonificada" : "normal";
     } else if (fracao === null && anos >= 40) {

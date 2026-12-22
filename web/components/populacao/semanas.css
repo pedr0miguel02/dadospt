@@ -3,8 +3,8 @@
   --so-0: #eef1f6; --so-1: #d3dbec; --so-2: #aebde2; --so-3: #8197d1; --so-4: #5670bb; --so-5: #34489c; --so-6: #1b2967;
   display: grid; gap: 28px 40px;
 }
-:root[data-theme="dark"] .so { --so-0: #1e2633; --so-1: #26344f; --so-2: #2f4675; --so-3: #4461a6; --so-4: #6e8bd6; --so-5: #a3b8ef; --so-6: #dbe4ff; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .so { --so-0: #1e2633; --so-1: #26344f; --so-2: #2f4675; --so-3: #4461a6; --so-4: #6e8bd6; --so-5: #a3b8ef; --so-6: #dbe4ff; } }
+:root[data-theme="dark"] .so { --so-0: #dfe5f0; --so-1: #c3cee6; --so-2: #9fb2dd; --so-3: #7690cf; --so-4: #5270bf; --so-5: #3a54a6; --so-6: #263a85; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .so { --so-0: #dfe5f0; --so-1: #c3cee6; --so-2: #9fb2dd; --so-3: #7690cf; --so-4: #5270bf; --so-5: #3a54a6; --so-6: #263a85; } }
 @media (min-width: 1100px) { .so { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 .so h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 750; }
 .so-quadro-caixa { min-width: 0; overflow-x: auto; border-radius: 6px; }

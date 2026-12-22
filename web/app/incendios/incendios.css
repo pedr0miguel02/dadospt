@@ -4,11 +4,11 @@
   --ic-brasa: #af402d; --ic-cinza: #8a94a1;
 }
 :root[data-theme="dark"] .pagina-incendios {
-  --ic-0: #3b2624; --ic-1: #5e3029; --ic-2: #8c3a2c; --ic-3: #c04a32; --ic-4: #e8704f; --ic-5: #ffa184; --ic-brasa: #f0846c;
+  --ic-0: #ecd2c8; --ic-1: #e3b09d; --ic-2: #d98467; --ic-3: #c65a3f; --ic-4: #a23a2b; --ic-5: #7a261d; --ic-brasa: #f0846c;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .pagina-incendios {
-    --ic-0: #3b2624; --ic-1: #5e3029; --ic-2: #8c3a2c; --ic-3: #c04a32; --ic-4: #e8704f; --ic-5: #ffa184; --ic-brasa: #f0846c;
+    --ic-0: #ecd2c8; --ic-1: #e3b09d; --ic-2: #d98467; --ic-3: #c65a3f; --ic-4: #a23a2b; --ic-5: #7a261d; --ic-brasa: #f0846c;
   }
 }
 .ic-anos { margin-top: 28px; }

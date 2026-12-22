@@ -3,8 +3,8 @@
   --qi-1: #c9d8f4; --qi-2: #9fbbec; --qi-3: #7097dd; --qi-4: #4673c8; --qi-5: #2a53a8; --qi-6: #183882;
   display: grid; gap: 28px; scroll-margin-top: 120px;
 }
-:root[data-theme="dark"] .qi { --qi-1: #24375c; --qi-2: #2f5190; --qi-3: #4470c2; --qi-4: #6f95e2; --qi-5: #9db8f1; --qi-6: #cddcfb; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .qi { --qi-1: #24375c; --qi-2: #2f5190; --qi-3: #4470c2; --qi-4: #6f95e2; --qi-5: #9db8f1; --qi-6: #cddcfb; } }
+:root[data-theme="dark"] .qi { --qi-1: #c3cff0; --qi-2: #9db5ea; --qi-3: #7694df; --qi-4: #5273d0; --qi-5: #3a59b8; --qi-6: #27418f; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .qi { --qi-1: #c3cff0; --qi-2: #9db5ea; --qi-3: #7694df; --qi-4: #5273d0; --qi-5: #3a59b8; --qi-6: #27418f; } }
 .qi h3 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 750; }
 .qi h4 { margin: 0 0 8px; font-size: 0.9rem; font-weight: 700; color: var(--tinta-2); }
 

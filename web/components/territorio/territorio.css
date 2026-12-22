@@ -36,8 +36,8 @@
 .nuv-area { stroke: var(--pedra); stroke-width: 1; transition: fill 0.3s ease; } .nuv-area.vazia { fill: var(--superficie-2); }
 .nuv-mapa a:focus-visible { outline: none; } .nuv-mapa a:focus-visible .nuv-area, .nuv-area.ativa { stroke: var(--tinta); stroke-width: 2.5; }
 .nuv { --mn-1: #d9e3f8; --mn-2: #a6bcee; --mn-3: #6d8edd; --mn-4: #3a5cc2; --mn-5: #1c3381; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .nuv { --mn-1: #22304f; --mn-2: #30498a; --mn-3: #4a6bc9; --mn-4: #7f9bea; --mn-5: #c6d4fb; } }
-:root[data-theme="dark"] .nuv { --mn-1: #22304f; --mn-2: #30498a; --mn-3: #4a6bc9; --mn-4: #7f9bea; --mn-5: #c6d4fb; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .nuv { --mn-1: #c3cff0; --mn-2: #93abe6; --mn-3: #6484d8; --mn-4: #4062c8; --mn-5: #2743a0; } }
+:root[data-theme="dark"] .nuv { --mn-1: #c3cff0; --mn-2: #93abe6; --mn-3: #6484d8; --mn-4: #4062c8; --mn-5: #2743a0; }
 .nuv-c1 { fill: var(--mn-1); background: var(--mn-1); } .nuv-c2 { fill: var(--mn-2); background: var(--mn-2); } .nuv-c3 { fill: var(--mn-3); background: var(--mn-3); } .nuv-c4 { fill: var(--mn-4); background: var(--mn-4); } .nuv-c5 { fill: var(--mn-5); background: var(--mn-5); }
 .nuv-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .nuv-legenda li { display: flex; align-items: center; gap: 6px; } .nuv-legenda i { width: 14px; height: 14px; border-radius: 4px; }
 @media (max-width: 860px) { .nuv-corpo { grid-template-columns: minmax(0, 1fr); } .nuv-mapa svg { max-height: 380px; } }

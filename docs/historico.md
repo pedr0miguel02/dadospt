@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Cinco simuladores novos, filtros do Banco de Portugal e escalas de cor (22 de dezembro de 2026)
+
+- **Simuladores novos** (`lib/trabalhoCalc.ts`, `components/simuladores/`): recibos verdes, subsídio de desemprego, compensação no fim do contrato, idade da reforma e Certificados de Aforro. As regras são as de 2026 nas páginas da Segurança Social, da Autoridade Tributária, da DGERT, do IGCP e do gov.pt; cada página diz como se calcula e de onde vem. O esqueleto comum é `PaginaSimulador.tsx`.
+- **Filtros do Banco de Portugal.** `filtros_bportugal.py` passou a guardar também os valores de cada categoria (`data/filtros/bp-<indicador>.json`), servidos em `/dados/filtros/<indicador>.json` só quando se usa um filtro. São 16 indicadores: finalidade, prazo, instrumento, país, atividade, valor do empréstimo, fixação da taxa e de quem é o depósito. Divide-se por um filtro de cada vez, porque as séries publicadas são essas.
+- **Escalas de cor.** Mais escuro é sempre mais extremo, também no modo escuro. Estavam ao contrário no modo escuro os quadros de calor, os incêndios, o mapa do mundo, o clima, os inscritos, os óbitos por semana, a nuvem do território, a qualidade do ar e as estações meteorológicas.
+- **Mapa da previsão** com aproximar e afastar.
+- **Gráfico principal.** Os nomes compridos ao fim das linhas partem-se em até três linhas, em vez de encolherem o gráfico.
+- **Cabeçalho.** Entre 1180 e 1320 píxeis o menu não cabia e a página ganhava deslocamento lateral. O menu completo aparece a partir de 1270; abaixo disso fica o botão «Menu».
+
 ## A máquina do tempo refeita, mais infográficos e as causas de morte (22 de dezembro de 2026)
 
 - **Máquina do tempo**: um palco que muda de tom com a época, a população por idades de cada ano desde 1960 com o ano de comparação por cima, quem governava, as eleições do ano, o valor do dinheiro e 123 séries em gráficos pequenos presos ao mesmo ano. A fita dos anos arrasta-se com balanço; o ano fica no endereço (`?ano=1986&com=2025`). Dados novos em `pipeline/maquina.py` (Eurostat `demo_pjan` e Banco Mundial). O valor do dinheiro usa a inflação média anual do INE.

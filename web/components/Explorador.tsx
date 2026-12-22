@@ -180,6 +180,19 @@ function usarVistasVivas(vistas: VistaCliente[]): VistaCliente[] {
   );
 }
 
+/** Um nome em linhas de até n letras (três no máximo; a última leva reticências se não couber). */
+function partirRotulo(texto: string, n: number): string[] {
+  const linhas = [""];
+  for (const p of texto.split(" ")) {
+    const u = linhas[linhas.length - 1];
+    if (!u) linhas[linhas.length - 1] = p;
+    else if (u.length + 1 + p.length <= n) linhas[linhas.length - 1] = `${u} ${p}`;
+    else linhas.push(p);
+  }
+  if (linhas.length <= 3) return linhas;
+  return [linhas[0], linhas[1], `${linhas[2].slice(0, n - 1)}…`];
+}
+
 export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, freqInicial, tituloGrupo, medida = null, ligadasIniciais = [], aoLado = null, incorporar = null }: Props) {
   const vistas = usarVistasVivas(vistasGuardadas);
   const uid = useId().replace(/:/g, "");
@@ -446,7 +459,9 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
   const altura = estreito ? 300 : 400;
   const nRotulos = linhas.filter((l) => !l.regiao || l.id === destaque).length;
   // À direita, espaço para o rótulo mais comprido das linhas ("União Europeia", "Continente").
-  const maiorRotulo = Math.max(0, ...linhas.filter((l) => !l.regiao || l.id === destaque).map((l) => l.rotulo.length));
+  // Os nomes compridos partem-se em linhas, para não encolherem o gráfico
+  const letrasRotulo = Math.max(16, Math.min(34, Math.floor((largura * 0.23 - 26) / 6.8)));
+  const maiorRotulo = Math.max(0, ...linhas.filter((l) => !l.regiao || l.id === destaque).flatMap((l) => partirRotulo(l.rotulo, letrasRotulo).map((t) => t.length)));
   const margem = { t: 26, r: estreito ? 12 : Math.max(nRotulos > 1 ? 112 : 72, 26 + maiorRotulo * 6.8), b: 30, l: estreito ? 40 : 52 };
   const y = scaleLinear().domain([dom.y0, dom.y1]).range([altura - margem.b, margem.t]);
   const marcasY = y.ticks(estreito ? 4 : 5);
@@ -551,13 +566,20 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
       .map((l) => {
         let ult: Ponto | null = null;
         for (const pt of l.pontos) if (pt[1] !== null && meio(pt[0], l.freq) <= dom.x1 + 1) ult = pt;
-        return ult ? { l, y: y(ult[1] as number), x: x(Math.min(meio(ult[0], l.freq), dom.x1)) } : null;
+        return ult ? { l, texto: partirRotulo(l.rotulo, letrasRotulo), y: y(ult[1] as number), x: x(Math.min(meio(ult[0], l.freq), dom.x1)) } : null;
       })
-      .filter((r): r is { l: Linha; y: number; x: number } => !!r && r.x >= margem.l)
+      .filter((r): r is { l: Linha; texto: string[]; y: number; x: number } => !!r && r.x >= margem.l)
       .sort((a, b) => a.y - b.y);
-    for (let i = 1; i < lista.length; i++) if (lista[i].y - lista[i - 1].y < 15) lista[i].y = lista[i - 1].y + 15;
+    // Cada nome ocupa a altura das suas linhas; se a pilha passar do fundo, sobe
+    const folga = (i: number) => 1 + 7 * (lista[i].texto.length + lista[i - 1].texto.length);
+    for (let i = 1; i < lista.length; i++) if (lista[i].y - lista[i - 1].y < folga(i)) lista[i].y = lista[i - 1].y + folga(i);
+    const fundo = altura - 8;
+    if (lista.length && lista[lista.length - 1].y > fundo) {
+      lista[lista.length - 1].y = fundo;
+      for (let i = lista.length - 1; i > 0; i--) if (lista[i].y - lista[i - 1].y < folga(i)) lista[i - 1].y = lista[i].y - folga(i);
+    }
     return lista;
-  }, [linhas, destaque, dom.x1, x, y, estreito, margem.l]);
+  }, [linhas, destaque, dom.x1, x, y, estreito, margem.l, letrasRotulo, altura]);
 
   const quebrasVisiveis = principal.quebras.map((q) => inicio(q, principal.freq)).filter((t) => t >= dom.x0 && t <= dom.x1);
 
@@ -965,10 +987,10 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
               <text className="referencia-texto" x={margem.l + 6} y={y(p.referencia.valor) - 6}>{p.referencia.rotulo}</text>
             )}
 
-            {rotulos.map(({ l, y: yy }) => (
+            {rotulos.map(({ l, texto, y: yy }) => (
               <g key={l.id} className="rotulo-linha" transform={`translate(${largura - margem.r + 8}, ${yy})`}>
                 <line x1={0} x2={10} y1={0} y2={0} stroke={l.estilo.cor} strokeWidth={2.5} strokeDasharray={l.estilo.traco} />
-                <text x={14} dy="0.32em">{l.rotulo}</text>
+                <text x={14} y={-7 * (texto.length - 1)} dy="0.32em">{texto.map((t, i) => <tspan key={i} x={14} dy={i ? 14 : undefined}>{t}</tspan>)}</text>
               </g>
             ))}
 

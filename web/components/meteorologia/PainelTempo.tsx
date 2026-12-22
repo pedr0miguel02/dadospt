@@ -13,7 +13,12 @@ import type { Aviso, DiaMar, DiaPrevisao, LocalTempo } from "@/lib/meteorologia"
 import { CEUS, corTemp } from "@/lib/ceus";
 import { MAPA_TEMPO, ponto, TEMPO_ALTURA, TEMPO_LARGURA } from "@/lib/mapaTempo";
 
+import { MapaZoom, type Caixa } from "../MapaZoom";
+import { useLargura } from "@/lib/useLargura";
 import { IconeTempo } from "./IconeTempo";
+
+/** Num ecrã estreito o mapa mostra só o continente (as ilhas passam para a lista por baixo). */
+const TODO: Caixa = [0, 0, TEMPO_LARGURA, TEMPO_ALTURA], SO_CONTINENTE: Caixa = [286, 8, 348, 624];
 
 const SEMANA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long" });
 const DIA_MES = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
@@ -58,6 +63,7 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
   const [k, setK] = useState(0);
   const [id, setId] = useState(() => locais.find((l) => l.nome === "Lisboa")?.id ?? locais[0].id);
   const [sobre, setSobre] = useState<string | null>(null);
+  const [caixaMapa, larguraMapa] = useLargura<HTMLDivElement>(640);
   const local = locais.find((l) => l.id === id)!;
   const dias = valores[id] ?? [];
   const d = dias[k];
@@ -110,8 +116,8 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
     <div className="painel-tempo" style={{ "--ceu-1": c1, "--ceu-2": c2, "--brilho": brilho } as React.CSSProperties} data-ceu={ceu}>
       <div className="pt-mapa">
         {/* Num ecrã estreito, o CSS recorta o mapa ao continente (consultas de contentor) e as ilhas passam para a lista por baixo */}
-        <div className="pt-mapa-caixa">
-        <svg viewBox={`0 0 ${TEMPO_LARGURA} ${TEMPO_ALTURA}`} role="img" aria-label={`Mapa do tempo previsto para ${nomeDia(datas[k], k).toLowerCase()}, ${DIA_MES.format(dt(datas[k]))}`}>
+        <div className="pt-mapa-caixa" ref={caixaMapa}>
+        <MapaZoom vista={larguraMapa < 560 ? SO_CONTINENTE : TODO} max={5} role="group" aria-label={`Mapa do tempo previsto para ${nomeDia(datas[k], k).toLowerCase()}, ${DIA_MES.format(dt(datas[k]))}`}>
           {(["acores", "madeira"] as const).map((p) => {
             const [x, y, w, h] = MAPA_TEMPO[p].caixa;
             return (
@@ -161,16 +167,18 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
                 onPointerEnter={() => setSobre(l.id)}
                 onPointerLeave={() => setSobre(null)}
               >
+                <g className="mapa-zoom-fixo">
                 <circle className="pt-alvo" r={22} />
                 {aviso && <circle className={`pt-aviso pt-aviso-${aviso}`} r={s / 2 + 3} />}
                 <circle className="pt-ponto" r={2.4} />
                 <IconeTempo ceu={ceuDoTipo(v[3])} tamanho={s} x={-s / 2} y={-s / 2 - 2} />
                 <text className="pt-temp" x={esq ? -s / 2 - 3 : s / 2 + 3} y={-1} textAnchor={esq ? "end" : "start"}>{grau(v[1])}</text>
                 <text className="pt-temp-min" x={esq ? -s / 2 - 3 : s / 2 + 3} y={12} textAnchor={esq ? "end" : "start"}>{grau(v[0])}</text>
+                </g>
               </g>
             );
           })}
-        </svg>
+        </MapaZoom>
         </div>
         <ul className="pt-ilhas">
             {ilhasLista.map((l) => {

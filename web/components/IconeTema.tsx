@@ -352,6 +352,46 @@ const DESENHOS: Record<string, React.ReactNode> = {
       <path d="M14.8 4h3.8v3.8" />
     </>
   ),
+  // Recibos verdes: o recibo com o picotado em baixo
+  "recibos-verdes": (
+    <>
+      <path d="M5.5 3.5h13v17l-2.2-1.6-2.1 1.6-2.2-1.6-2.2 1.6-2.1-1.6-2.2 1.6z" />
+      <path d="M8.5 7.5h7M8.5 10.7h4" />
+      <path d="M8.6 14.4l1.8 1.7 4.6-4.4" />
+    </>
+  ),
+  // Subsídio de desemprego: a pasta e a boia
+  "sim-desemprego": (
+    <>
+      <rect x="3.5" y="7.5" width="13" height="10" rx="1.6" />
+      <path d="M7.4 7.5V5.6c0-.6.5-1.1 1.1-1.1h3c.6 0 1.1.5 1.1 1.1v1.9M3.5 11.6h8.4" />
+      <circle cx="17" cy="16.4" r="4.1" /><circle cx="17" cy="16.4" r="1.5" />
+    </>
+  ),
+  // Fim do contrato: o contrato assinado e a porta de saída
+  "fim-do-contrato": (
+    <>
+      <path d="M12.5 20.5H5.6c-.6 0-1.1-.5-1.1-1.1V4.6c0-.6.5-1.1 1.1-1.1h6.6l4.3 4.3v3.4" />
+      <path d="M12 3.6v4.3h4.4M7.5 11.5h5M7.5 14.6h3.6" />
+      <path d="M13.8 17.4h6.7M18 14.8l2.6 2.6L18 20" />
+    </>
+  ),
+  // Reforma: o sol a pôr-se e a cadeira de praia dos anos
+  "sim-reforma": (
+    <>
+      <circle cx="12" cy="12" r="8.5" /><path d="M12 7v5.2l3.4 2" />
+      <path d="M19.6 4.4l1.2-1.2M4.4 4.4L3.2 3.2" />
+      <path d="M6.6 19.2l-1.2 1.6M17.4 19.2l1.2 1.6" />
+    </>
+  ),
+  // Certificados de Aforro: o certificado com o selo
+  "sim-aforro": (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="11.5" rx="1.4" />
+      <path d="M6.8 8.2h6M6.8 11.2h3.6" />
+      <circle cx="16" cy="12.4" r="2.6" /><path d="M14.6 14.7v5.6l1.5-1.1 1.5 1.1v-5.6" />
+    </>
+  ),
   // Dias para o Estado: o calendário com parte dos dias riscados e uma moeda
   "dia-fiscal": (
     <>

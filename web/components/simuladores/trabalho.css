@@ -1,0 +1,76 @@
+/* Simuladores do trabalho, da reforma e dos Certificados de Aforro */
+.smt-datas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.smt-datas input, .smt-datas select { width: 100%; min-width: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 1rem; font-weight: 600; height: 46px; outline: none; }
+:root[data-theme="dark"] .smt-datas input, :root[data-theme="dark"] .smt-datas select { color-scheme: dark; }
+
+/* A barra do ano: o que fica e o que se entrega */
+.smt-ano { display: flex; gap: 3px; height: 58px; }
+.smt-ano > span { display: grid; align-items: end; min-width: 4px; padding: 8px 10px; border-radius: 6px; flex-basis: 0; color: #fff; transition: flex-grow 0.6s var(--curva); }
+.smt-ano > span:first-child { border-radius: 12px 6px 6px 12px; } .smt-ano > span:last-child { border-radius: 6px 12px 12px 6px; }
+.smt-ano b { font-size: 1.05rem; font-weight: 760; font-variant-numeric: tabular-nums; }
+[data-parte="fica"] { --smt: #2443b5; } [data-parte="ss"] { --smt: #a4561c; } [data-parte="irs"] { --smt: #7a2a4a; }
+.smt-ano > span { background: var(--smt); }
+.smt-chaves { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; color: var(--tinta-2); }
+.smt-chaves li { display: inline-flex; align-items: center; gap: 7px; } .smt-chaves i { width: 12px; height: 12px; border-radius: 3px; background: var(--smt); } .smt-chaves strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* O recibo, com o picotado em baixo */
+.smt-recibo { padding: 18px 20px 26px; background: var(--superficie-2); border-radius: 10px 10px 0 0; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+.smt-recibo h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 750; color: var(--tinta); }
+.smt-recibo dl { margin: 0; } .smt-recibo dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; font-size: 0.95rem; }
+.smt-recibo dt { color: var(--tinta-2); } .smt-recibo dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--tinta); }
+.smt-recibo [data-sinal="menos"] dd { color: var(--agravamento); }
+.smt-recibo .smt-recebe { margin: 4px 0; padding: 10px 0; border-block: 1.5px solid var(--tinta); font-size: 1.05rem; font-weight: 750; } .smt-recibo .smt-recebe dt { color: var(--tinta); }
+
+/* A régua com as quatro regras do subsídio */
+.smt-regua { position: relative; height: 46px; border-radius: 10px; background: var(--superficie-2); }
+.smt-regua-cheia { position: absolute; inset: 0 auto 0 0; border-radius: 10px 4px 4px 10px; background: var(--azulejo); transition: width 0.6s var(--curva); }
+.smt-marca { position: absolute; top: -7px; bottom: -7px; width: 22px; margin-left: -11px; transition: left 0.6s var(--curva); }
+.smt-marca::before { content: ""; position: absolute; inset: 0 auto 0 10px; width: 2px; background: var(--tinta-3); }
+.smt-marca[data-decide]::before { width: 4px; left: 9px; border-radius: 2px; background: var(--tinta); }
+.smt-regras { display: grid; margin: 0; padding: 0; list-style: none; }
+.smt-regras li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-top: 1px solid var(--linha); font-size: 0.95rem; color: var(--tinta-2); }
+.smt-regras small { display: block; margin-top: 1px; font-size: 0.85rem; color: var(--tinta-3); } .smt-regras strong { font-variant-numeric: tabular-nums; color: var(--tinta); font-weight: 640; text-align: right; }
+.smt-regras li[data-decide] { color: var(--tinta); font-weight: 650; } .smt-regras li[data-decide] strong { font-weight: 780; color: var(--marca); }
+.smt-regras button { padding: 4px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+
+.smt-tempo p { margin: 0; line-height: 1.5; color: var(--tinta-2); } .smt-tempo p strong { color: var(--tinta); }
+.smt-tempo ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; margin: 12px 0 8px; padding: 0; list-style: none; }
+.smt-tempo li { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--superficie-2); }
+.smt-tempo li::before { content: ""; position: absolute; inset: 0; background: var(--azulejo); transform-origin: left; transform: scaleX(var(--k)); animation: smt-mes 0.4s var(--curva) backwards; animation-delay: calc(var(--i) * 22ms); }
+.smt-tempo li[data-extra]::before { background: color-mix(in srgb, var(--azulejo) 58%, var(--superficie)); }
+@keyframes smt-mes { from { transform: scaleX(0); } }
+
+/* A duração, idade a idade */
+.smt-duracao { display: grid; gap: 14px; }
+.smt-duracao-topo, .smt-duracao-linha { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 0 18px; align-items: center; }
+.smt-duracao-topo { font-size: 0.88rem; color: var(--tinta-3); }
+.smt-duracao-linha > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; min-width: 0; }
+.smt-duracao-barra { display: flex; gap: 2px; flex: 0 0 100%; } .smt-duracao-barra i, .smt-duracao-barra em { flex: none; height: 12px; border-radius: 3px; background: var(--azulejo); } .smt-duracao-barra em { flex: 0 1 auto; background: color-mix(in srgb, var(--azulejo) 34%, var(--superficie)); }
+.smt-duracao-linha b { font-variant-numeric: tabular-nums; } .smt-duracao-linha small { font-size: 0.85rem; color: var(--tinta-3); } .smt-duracao-meses { display: none; }
+@media (max-width: 700px) {
+  .smt-duracao-topo { display: none; } .smt-duracao-linha { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+  .smt-duracao-linha .smt-duracao-meses { display: block; flex: 1 1 100%; color: var(--tinta-2); }
+}
+
+/* Os degraus do contrato, os anos do aforro e a curva da reforma */
+.smt-degraus, .smt-aforro, .smt-reforma { margin: 0; min-width: 0; } .smt-degraus svg, .smt-aforro svg, .smt-reforma svg { display: block; width: 100%; overflow: visible; }
+.smt-degraus figcaption, .smt-aforro figcaption, .smt-reforma figcaption { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.45; color: var(--tinta-2); }
+.smt-degraus text, .smt-aforro text, .smt-reforma text { font-size: 13px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.smt-degraus rect { fill: var(--azulejo); } .smt-degraus line { stroke: var(--tinta-3); } .smt-degraus .smt-dias { fill: var(--tinta); font-weight: 700; font-size: 14px; } .smt-degraus .smt-dentro { fill: var(--tinta); font-weight: 620; }
+.smt-aforro figcaption { display: flex; flex-wrap: wrap; gap: 4px 18px; } .smt-aforro figcaption span { display: inline-flex; align-items: center; gap: 7px; }
+.smt-aforro figcaption i { width: 14px; height: 12px; border-radius: 3px; background: var(--azulejo); } .smt-aforro figcaption i[data-v="precos"] { height: 3px; background: var(--agravamento); }
+.smt-aforro svg { cursor: pointer; touch-action: pan-y; } .smt-aforro rect { fill: var(--azulejo); } .smt-aforro .smt-capital { fill: color-mix(in srgb, var(--azulejo) 16%, var(--superficie-2)); } .smt-aforro figcaption i[data-v="capital"] { background: color-mix(in srgb, var(--azulejo) 16%, var(--superficie-2)); } .smt-aforro .smt-alvo { fill: transparent; } .smt-aforro g[data-ativo] rect:not(.smt-alvo) { stroke: var(--tinta); stroke-width: 2; } .smt-aforro g[data-ativo] text { fill: var(--tinta); font-weight: 750; }
+.smt-aforro path { fill: none; stroke: var(--agravamento); stroke-width: 2.5; stroke-dasharray: 5 4; pointer-events: none; }
+.smt-reforma svg { cursor: ew-resize; touch-action: pan-y; } .smt-reforma svg:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 6px; border-radius: 6px; }
+[data-motivo="antecipada-fs"] { --smt: #a33a22; } [data-motivo="antecipada"] { --smt: #d0793f; } [data-motivo="longa"], [data-motivo="normal"] { --smt: #6d8ae0; } [data-motivo="bonificada"] { --smt: #2443b5; }
+.smt-reforma path { fill: var(--smt); } .smt-grelha line { stroke: var(--grelha); }
+.smt-cursor line { stroke: var(--tinta); stroke-width: 2; } .smt-cursor circle { fill: var(--superficie); stroke: var(--tinta); stroke-width: 3; }
+.smt-tabela-idades { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.smt-tabela-idades li { display: grid; gap: 1px; padding: 11px 0; border-top: 1px solid var(--linha); font-variant-numeric: tabular-nums; } .smt-tabela-idades span { font-size: 0.88rem; color: var(--tinta-3); } .smt-tabela-idades strong { font-weight: 700; }
+:root[data-theme="dark"] [data-parte="fica"] { --smt: #5a74dd; } :root[data-theme="dark"] [data-parte="ss"] { --smt: #b9692c; } :root[data-theme="dark"] [data-parte="irs"] { --smt: #a34569; }
+@media (prefers-reduced-motion: reduce) { .smt-tempo li::before { animation: none; } }
+
+/* O gráfico ao fundo do painel, a toda a largura */
+.sim-painel > .smt-largo { grid-column: 1 / -1; padding: 22px 24px 20px; border-top: 1px solid var(--linha); }
+.smt-degraus .smt-dentro[data-claro] { fill: #fff; }
+.smt-regras strong { flex: none; max-width: 55%; }
