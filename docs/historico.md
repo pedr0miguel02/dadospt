@@ -17,6 +17,13 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O trabalho «Tempo» aguenta falhas do ECMWF (22 de dezembro de 2026)
+
+- Às 20h03 e às 20h18 o servidor do ECMWF cortou a ligação a meio da leitura e o trabalho falhou (email do GitHub). O mapa do site
+  continuou a funcionar, com a corrida das 0h.
+- `pipeline/tempo_mapas.py`: cada pedido tenta-se até cinco vezes, com espera; uma corrida que já está no site não se volta a ler (antes
+  lia-se toda, de hora a hora); e uma falha da fonte só dá erro quando a previsão que está no site já não chega para 24 horas.
+
 ## Quanto custam as coisas na Europa (22 de dezembro de 2026)
 
 - **Página nova, `/precos-na-europa`**, na área Europa e mundo. Índices do nível de preços do Eurostat (`prc_ppp_ind_1`, média da União

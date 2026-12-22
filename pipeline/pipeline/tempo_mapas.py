@@ -15,6 +15,7 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -28,6 +29,8 @@ OESTE, ESTE, SUL, NORTE, PASSO = -34.0, -4.0, 28.0, 46.0, 0.25
 NX = round((ESTE - OESTE) / PASSO) + 1
 NY = round((NORTE - SUL) / PASSO) + 1
 HORAS = 84
+ESPERAS = (3, 8, 20, 45)  # segundos antes de cada nova tentativa, quando o servidor do ECMWF falha
+FOLGA = 24  # com menos horas de previsão do que isto pela frente, uma falha da fonte já é um problema do site
 
 # nome no site: (parâmetros do ECMWF, fluxo, mínimo, máximo, raiz quadrada?)
 VARIAVEIS: dict[str, tuple[list[str], str, float, float, bool]] = {
@@ -102,35 +105,81 @@ def _recortar(grib: bytes) -> list[float | None]:
     return saida
 
 
+def pedir(http: httpx.Client, metodo: str, endereco: str, cabecalhos: dict[str, str] | None = None) -> httpx.Response:
+    """Um pedido ao ECMWF. O servidor às vezes corta a ligação ou diz que está ocupado: espera-se e tenta-se outra vez."""
+    for espera in (*ESPERAS, None):
+        try:
+            r = http.request(metodo, endereco, headers=cabecalhos)
+            if r.status_code != 429 and r.status_code < 500:
+                return r
+            erro: Exception = httpx.HTTPStatusError(f"HTTP {r.status_code} em {endereco}", request=r.request, response=r)
+        except httpx.TransportError as e:
+            erro = e
+        if espera is None:
+            raise erro
+        time.sleep(espera)
+    raise AssertionError
+
+
+def _publicado(saida: Path) -> dict:
+    """O índice que está no site (o trabalho «Tempo» traz-o para a pasta antes de começar)."""
+    try:
+        return json.loads((saida / "indice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def ainda_serve(indice: dict, agora: datetime) -> bool:
+    """A previsão que está no site ainda chega para um dia inteiro?"""
+    horas = indice.get("horas") or []
+    return bool(horas) and datetime.strptime(horas[-1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) - agora >= timedelta(hours=FOLGA)
+
+
 def recolher(saida: Path = SAIDA, agora: datetime | None = None) -> bool:
+    """Lê a corrida mais recente, se ainda não estiver no site. Uma falha passageira da fonte só é erro quando a previsão que está no
+    site já não chega para um dia: até lá, a execução seguinte volta a tentar."""
     agora = agora or datetime.now(timezone.utc)
+    antes = _publicado(saida)
+    try:
+        return _recolher(saida, agora, antes)
+    except (httpx.TransportError, httpx.HTTPStatusError) as e:
+        if not ainda_serve(antes, agora):
+            raise
+        print(f"::warning::O ECMWF não respondeu ({type(e).__name__}); fica a corrida de {antes.get('corrida')}, que ainda serve.")
+        return False
+
+
+def _recolher(saida: Path, agora: datetime, antes: dict) -> bool:
     inicio = agora.replace(minute=0, second=0, microsecond=0) - timedelta(hours=agora.hour % 3)
     with httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": "Lusometro (dados oficiais; lusometro.pt)"},
-                      transport=httpx.HTTPTransport(retries=3)) as http:
+                      transport=httpx.HTTPTransport(retries=3), limits=httpx.Limits(max_connections=4)) as http:
         for corrida in _corridas(agora):
             primeiro = int((inicio - corrida).total_seconds() // 3600)
             passos = [p for p in range(max(primeiro, 0), primeiro + HORAS + 1, 3)]
-            if http.head(_endereco(corrida, "wave", passos[-1]) + ".index").status_code == 200:
+            if pedir(http, "HEAD", _endereco(corrida, "wave", passos[-1]) + ".index").status_code == 200:
                 break
         else:
             raise ValueError("nenhuma corrida recente completa")
+        if antes.get("corrida") == corrida.strftime("%Y-%m-%dT%H:%MZ"):
+            print(f"Mapas do tempo: a corrida das {corrida:%H}h de {corrida:%d/%m} já está no site.")
+            return False
 
         def indice(fluxo: str, passo: int) -> dict[str, tuple[int, int]]:
-            r = http.get(_endereco(corrida, fluxo, passo) + ".index")
+            r = pedir(http, "GET", _endereco(corrida, fluxo, passo) + ".index")
             r.raise_for_status()
             linhas = [json.loads(x) for x in r.text.splitlines()]
             return {x["param"]: (x["_offset"], x["_length"]) for x in linhas if x["levtype"] == "sfc"}
 
         def campo(fluxo: str, passo: int, param: str, ind: dict) -> list[float | None]:
             o, n = ind[param]
-            r = http.get(_endereco(corrida, fluxo, passo) + ".grib2", headers={"Range": f"bytes={o}-{o + n - 1}"})
+            r = pedir(http, "GET", _endereco(corrida, fluxo, passo) + ".grib2", {"Range": f"bytes={o}-{o + n - 1}"})
             if r.status_code != 206:
                 raise ValueError(f"HTTP {r.status_code} em {param} {passo}h")
             return _recortar(r.content)
 
         # A chuva vem somada desde o início: a de cada hora é a diferença para três horas antes
         todos = sorted({p for p in passos} | {p - 3 for p in passos if p >= 3})
-        with ThreadPoolExecutor(6) as ex:
+        with ThreadPoolExecutor(4) as ex:
             ind = {(f, p): x for (f, p), x in zip([(f, p) for f in ("oper", "wave") for p in todos],
                                                   ex.map(lambda a: indice(*a), [(f, p) for f in ("oper", "wave") for p in todos]))}
             tarefas = []
