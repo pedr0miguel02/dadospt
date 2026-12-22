@@ -16,5 +16,5 @@ def anos(c, l):
     ler(f'ine-{c}-meta.json', f'{I}pindicaMeta.jsp?varcd={c}&lang=PT')
     for a in l: ler(f'ine-{c}-{a}.json', f'{I}pindica.jsp?op=2&varcd={c}&Dim1=S7A{a}&lang=PT')
 with cf.ThreadPoolExecutor(5) as ex:
-    f = [ex.submit(anos, '0012260', [2024, 2023, 2022, 2021]), ex.submit(anos, '0014041', [2024, 2023, 2022, 2021, 2020]), ex.submit(anos, '0008662', [2024, 2022, 2021]), ex.submit(anos, '0013560', [2023, 2022]), ex.submit(anos, '0008074', [2019, 2016, 2013, 2011]), ex.submit(anos, '0008663', [2019, 2015, 2011]), ex.submit(anos, '0008073', [2020, 2018, 2017, 2015, 2014, 2012])]
+    f = [ex.submit(anos, '0013219', [2023]), ex.submit(anos, '0010247', [2023, 2018, 2013]), ex.submit(anos, '0013220', [2023]), ex.submit(anos, '0008662', [2024])]
     for x in f: x.result()
