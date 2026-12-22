@@ -17,6 +17,12 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Comprar ou arrendar, e a abertura dos simuladores (22 de dezembro de 2026)
+
+- **Simulador novo, `/simuladores/comprar-ou-arrendar`** (`lib/compraRendaCalc.ts`). Quem compra e quem arrenda partem do mesmo dinheiro; em cada ano, quem gasta menos põe a diferença a render. Compara-se o valor da casa menos a dívida (mais a poupança) com a poupança de quem arrenda. As subidas dos preços, da renda e o rendimento são hipóteses de quem usa. As contas foram refeitas à parte e deram o mesmo.
+- **Abertura de `/simuladores`** (`ContasSalario`): um salário e o preço de uma casa, e o dinheiro a descer do custo para a empresa ao que sobra depois da prestação. Usa as contas dos próprios simuladores e cada degrau leva ao simulador que o detalha.
+- O preço mediano por m² só se compara desde o 4.º trimestre de 2019, quando o INE mudou o método.
+
 ## Filtros em todos os indicadores do Eurostat e hospitais do SNS (22 de dezembro de 2026)
 
 - **Indicadores do Eurostat sem página própria.** As tabelas resumidas só têm o total. Para 30 deles indicou-se a base de dados completa de onde saem (`BASES` em `pipeline/pipeline/filtros_eurostat.py`), com sexo, idade, escolaridade, nacionalidade, atividade… O programa só grava os filtros depois de confirmar que os valores de Portugal são iguais nas duas em todos os períodos comuns. Resultado em `data/filtros/eurostat-base.json`, servido em `/dados/filtros/eu-<código>.json`.

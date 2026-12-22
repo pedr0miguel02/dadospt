@@ -32,6 +32,7 @@ export const SIMULADORES: { titulo: string; itens: ItemMenu[] }[] = [
     { href: "/simuladores/onde-fico", nome: "Onde fico eu?", icone: "decis", resumo: "O lugar do seu agregado na distribuição do rendimento." },
   ] },
   { titulo: "Casa", itens: [
+    { href: "/simuladores/comprar-ou-arrendar", nome: "Comprar ou arrendar", icone: "sim-compra-renda", resumo: "Ao fim de quantos anos compensa comprar, com as suas hipóteses." },
     { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
     { href: "/simuladores/imt", nome: "IMT e imposto do selo", icone: "imt", resumo: "Os impostos a pagar na compra de uma casa, com o IMT Jovem." },
     { href: "/simuladores/imi", nome: "IMI", icone: "imi", resumo: "O imposto da casa com a taxa de cada município." },

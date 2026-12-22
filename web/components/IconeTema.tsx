@@ -385,6 +385,12 @@ const DESENHOS: Record<string, React.ReactNode> = {
     </>
   ),
   // Certificados de Aforro: o certificado com o selo
+  "sim-compra-renda": (
+    <>
+      <path d="M3.5 11.2 9 6.4l5.5 4.8M5 10v7.5h8V10M8 17.5v-4h2v4" />
+      <circle cx="18.2" cy="8" r="2.4" /><path d="M18.2 10.4v7.1M18.2 14.2h2M18.2 16.6h1.5" />
+    </>
+  ),
   "sim-aforro": (
     <>
       <rect x="3.5" y="4.5" width="17" height="11.5" rx="1.4" />
