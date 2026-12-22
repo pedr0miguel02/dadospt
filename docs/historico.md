@@ -17,6 +17,13 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O património que o Estado deu (22 de dezembro de 2026)
+
+- **Página nova, `/patrimonio-doado`** (Política, ao lado dos apoios públicos). As 305 doações de bens que as entidades públicas
+  comunicaram à Inspeção-Geral de Finanças de 2020 a 2025, uma a uma: cada ponto é uma doação, arrumada pelo valor.
+  `pipeline/doacoes.py` → `data/temas/doacoes.json`. O tipo de bem tira-se das palavras da finalidade (regras fixas, com testes).
+- As pessoas singulares (casas e terrenos para habitação) ficam sem nome, NIF nem finalidade: só o valor, a data e o tipo de bem.
+
 ## As urgências e as chamadas para o 112 (22 de dezembro de 2026)
 
 - **Página nova, `/urgencias`**. Um risco por dia desde novembro de 2016 (`components/graficos/CodigoDias.tsx`), com espera, episódios,

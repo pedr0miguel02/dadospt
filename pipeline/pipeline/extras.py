@@ -38,6 +38,7 @@ RECOLHAS = {
     "maquina": "Máquina do tempo: população por idades desde 1960 e séries longas (Eurostat, Banco Mundial)",
     "contas_estado": "Contas do Estado por função e por imposto (Eurostat)",
     "eletricidade": "De onde vem a eletricidade, mês a mês (Eurostat)",
+    "doacoes": "Património público doado (Inspeção-Geral de Finanças)",
     "urgencias": "Urgências: valores diários por região, triagem de Manchester e tipos (Portal da Transparência do SNS)",
     "emergencia": "Chamadas para o INEM: ocorrências, meios e motivos (Portal da Transparência do SNS)",
     "internamentos": "Internamentos por motivo, idade, mês e hospital (Portal da Transparência do SNS)",

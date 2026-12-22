@@ -173,6 +173,7 @@ export function areas(): Area[] {
           { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "autarquicas", resumo: "As contas de cada câmara desde 2003, rubrica a rubrica, a dívida e os trabalhadores." },
           { href: "/fundos-europeus", nome: "Fundos europeus", icone: "europa", resumo: "O que o PRR e o Portugal 2030 aprovaram e pagaram, por área e por concelho." },
           { href: "/apoios-publicos", nome: "Apoios públicos", icone: "protecao-social", resumo: "Os subsídios a empresas, associações e pessoas: quem dá, quem recebe e para quê." },
+          { href: "/patrimonio-doado", nome: "Património doado", icone: "protecao-social", resumo: "Terrenos, viaturas e equipamento que as entidades públicas deram, um a um." },
           { href: "/beneficios-fiscais", nome: "Benefícios fiscais", icone: "irs", resumo: "O imposto que empresas e associações deixam de pagar, e quais mais beneficiam." },
         ] },
         { titulo: "Contratos públicos", itens: [

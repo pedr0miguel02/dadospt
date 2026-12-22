@@ -4,6 +4,7 @@ import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
 import { extenso } from "@/lib/dias";
+import type { DadosDoacoes } from "@/lib/doacoesTipos";
 import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
 import { type DadosInternamentos, MOTIVO, somar } from "@/lib/internamentosTipos";
 import { ultimoDia } from "@/lib/urgencias";
@@ -68,5 +69,17 @@ export function cartaoEmergencia(d: DadosEmergencia): CartaoPartilha {
     endereco: "lusometro.pt/emergencia-medica",
     ficheiro: `emergencia-medica-${d.meses[n - 1]}`,
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: x.v.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
+  };
+}
+
+export function cartaoDoacoes(d: DadosDoacoes): CartaoPartilha {
+  const l = d.doacoes.filter((x) => x.para).sort((a, b) => b.valor - a.valor).slice(0, 8);
+  return {
+    titulo: "O património público que foi doado",
+    subtitulo: `As doações mais valiosas declaradas de ${Math.min(...d.doacoes.map((x) => x.ano))} a ${Math.max(...d.doacoes.map((x) => x.ano))}, por quem as recebeu.`,
+    fonte: "Fonte: Inspeção-Geral de Finanças",
+    endereco: "lusometro.pt/patrimonio-doado",
+    ficheiro: "patrimonio-doado",
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.para!, valor: x.valor, texto: `${x.valor.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €` })) },
   };
 }
