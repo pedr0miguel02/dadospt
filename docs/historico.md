@@ -24,8 +24,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   recusa (403 desde 17 dez.), usam-se os guardados. Já lá estão `InformacaoBaseXVII_json.txt` (deputados e grupos) e
   `IniciativasXVII_json.txt` (iniciativas e votações), copiados à mão da página, e a recolha voltou a correr com eles.
 - Já lá estão também `AgendaParlamentar_json.txt`, `OrgaoComposicaoXVII_json.txt`, `DiplomasXVII_json.txt`,
-  `RequerimentosXVII_json.txt`, `PeticoesXVII_json.txt` e `RegistoBiograficoXVII_json.txt`: tudo lido a 22 dez. **Faltam** só as
-  propostas de alteração ao Orçamento (`OEPropostasAlteracao2027Or_json.txt` e `2026`, em DAOE.aspx), que são de 17 dez.
+  `RequerimentosXVII_json.txt`, `PeticoesXVII_json.txt`, `RegistoBiograficoXVII_json.txt` e
+  `OEPropostasAlteracao2027Or_json.txt`: tudo lido a 22 dez., já não falta nenhum. O Orçamento de 2026 está fechado e fica como estava.
 - Um endereço novo em `enderecos.json` publica o site logo, sem esperar pela janela das 6 horas (`ignorar-publicacao.mjs`).
 - **Aviso por página**: `AvisoParagem` diz só os conjuntos parados que a página mostra. A agenda e as comissões deixam de depender uma
   da outra; a agenda guarda também o dia em que foi lida (`lido`).
