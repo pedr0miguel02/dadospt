@@ -40,6 +40,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "energia-e-ambiente": [
     { href: "/emissoes-industriais", nome: "Emissões industriais" },
     { href: "/albufeiras", nome: "Albufeiras" },
+    { href: "/eletricidade", nome: "De onde vem a eletricidade" },
     { href: "/incendios", nome: "Incêndios rurais" },
     { href: "/combustiveis", nome: "Combustíveis" },
     { href: "/aguas-balneares", nome: "Águas balneares" },

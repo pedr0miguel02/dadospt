@@ -18,7 +18,7 @@
 .elt-fontes small { text-align: right; font-size: 0.86rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .elt-fontes i { grid-column: 2 / -1; height: 5px; margin-top: 5px; border-radius: 3px; background: var(--grelha); overflow: hidden; } .elt-fontes em { display: block; height: 100%; border-radius: 3px; background: var(--c); transition: width 0.4s var(--saida); }
 .elt-fontes button:hover span, .elt-fontes button[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 3px; } .elt-fontes button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
-.elt-fontes li[data-zero] :is(svg, span, b, small) { opacity: 0.5; }
+.elt-fontes li[data-zero] :is(svg, span, b, small) { color: var(--tinta-3); }
 .elt-camadas { display: grid; gap: 22px; min-width: 0; } .elt-camadas .ge-eixo span { white-space: nowrap; }
 .elt-comandos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-bottom: 14px; } .elt-camadas .elt-comandos { margin: 0; }
 .elt-todas { padding: 0; border: 0; background: none; color: var(--azulejo); font: inherit; font-weight: 620; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -33,7 +33,7 @@
 .elt-matriz > b { padding-bottom: 4px; font-size: 0.86rem; font-weight: 640; text-align: center; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .elt-matriz-linha { display: contents; } .elt-matriz-linha > span { align-self: center; font-size: 0.93rem; color: var(--tinta-2); } .elt-matriz abbr { display: none; text-decoration: none; }
 .elt-matriz button { height: 34px; padding: 0; border: 0; border-radius: 5px; background: color-mix(in oklab, var(--e) var(--t), var(--clara)); color: #fff; font: inherit; font-size: 0.86rem; font-weight: 660; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.35s linear, transform 0.14s var(--saida); animation: elt-surge 0.4s var(--d) both; }
-.elt-matriz button[data-clara] { color: #18202b; } .elt-matriz button:hover { transform: scale(1.08); } .elt-matriz button.ativo { outline: 2.5px solid var(--tinta); outline-offset: 1.5px; } .elt-matriz button:focus-visible { outline: 2.5px solid var(--azulejo); outline-offset: 2px; }
+.elt-matriz button[data-clara] { color: #0b1118; } .elt-matriz button:hover { transform: scale(1.08); } .elt-matriz button.ativo { outline: 2.5px solid var(--tinta); outline-offset: 1.5px; } .elt-matriz button:focus-visible { outline: 2.5px solid var(--azulejo); outline-offset: 2px; }
 @keyframes elt-surge { from { opacity: 0; transform: scale(0.7); } }
 .elt-regua { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 0.84rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; } .elt-regua i { width: 180px; height: 9px; border-radius: 5px; background: linear-gradient(90deg in oklab, color-mix(in oklab, var(--e) 6%, #e3e9ef), var(--e)); }
 
