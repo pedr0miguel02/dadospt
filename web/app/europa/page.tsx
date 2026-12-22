@@ -53,9 +53,6 @@ export default function Europa() {
               indicador mostra-se o período mais recente com valores de quase todos os países; os que ainda não publicaram são
               indicados por baixo da ordenação.
             </p>
-            <p className="perfil-comparar"><Link href="/europa/orcamento">Quem paga e quem recebe do orçamento da União Europeia</Link></p>
-            <p className="perfil-comparar"><Link href="/europa/regioes">As nove regiões de Portugal entre as regiões da União Europeia</Link></p>
-            <p className="perfil-comparar"><Link href="/mundo">Portugal no mundo: ao lado do Brasil, dos Estados Unidos, da China e de outros países</Link></p>
           </header>
           <MapaEuropa />
         </div>

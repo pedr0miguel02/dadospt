@@ -188,6 +188,7 @@ button, input, select { font: inherit; color: inherit; }
 @media (min-width: 720px) { .conteudo { padding: 0 40px 96px; } }
 
 .titulo-seccao {
+  text-wrap: balance;
   font-size: 1.5rem;
   font-weight: 760;
   font-stretch: 115%;
@@ -418,6 +419,7 @@ button, input, select { font: inherit; color: inherit; }
 .caminho { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 28px; font-size: 0.9rem; color: var(--tinta-3); }
 .caminho a { color: var(--tinta-2); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .caminho a:hover { color: var(--azulejo); text-decoration: underline; }
+.caminho > a + a::before { content: "/"; margin-right: 2px; color: var(--tinta-3); }
 .caminho-tema .icone { color: var(--azulejo); }
 /* Secções sem página própria (Eleições, Simuladores): o nome fica como texto */
 .caminho-texto { color: var(--tinta-2); display: inline-flex; align-items: center; gap: 6px; }
@@ -614,9 +616,18 @@ button, input, select { font: inherit; color: inherit; }
 .momento-numero .rolo { --lh: 0.95; }
 .momento-sufixo { font-size: 1.02rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--tinta-2); }
 .momento-variacao .variacao { font-size: 0.92rem; }
+.momento-variacao .variacao-texto { order: 3; flex-basis: 100%; }
+.momento-linha path { vector-effect: non-scaling-stroke; }
 .momento-frase { font-size: 0.96rem; line-height: 1.45; max-width: 42ch; color: var(--tinta-2); }
 .momento-linha { width: 100%; height: auto; margin-top: auto; padding-top: 6px; }
 .momento-meta { font-size: 0.8rem; line-height: 1.35; color: var(--tinta-3); }
+/* No telemóvel, o número e a linha lado a lado, sem a frase: cabem dois a três indicadores no ecrã */
+@media (max-width: 559px) {
+  .momento-grelha .momento-celula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); grid-auto-flow: dense; align-items: center; gap: 5px 16px; padding: 16px 0; }
+  .momento-celula > :not(.momento-numero, .momento-linha) { grid-column: 1 / -1; }
+  .momento-grelha .momento-numero { grid-column: 1; font-size: 2.7rem; } .momento-grelha .momento-linha { grid-column: 2; margin: 0; padding: 0; }
+  .momento-grelha .momento-frase { display: none; }
+}
 @supports (animation-timeline: view()) {
   .momento-linha .sparkline-linha { stroke-dasharray: 1; animation: desenhar linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
 }
@@ -894,8 +905,9 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
   transition: background-color 0.2s var(--curva);
 }
 @media (min-width: 560px) {
-  .resumo { grid-template-columns: minmax(0, 1fr) auto 120px; grid-template-areas: "nome valor linha" "periodo var linha"; align-items: center; }
+  .resumo { grid-template-columns: minmax(0, 1fr) 170px minmax(120px, auto); grid-template-areas: "nome linha valor" "periodo linha var"; align-items: center; }
 }
+@media (min-width: 960px) { .resumo { grid-template-columns: minmax(0, 1fr) minmax(0, 300px) 250px; gap: 2px 32px; } }
 .resumo:hover { background: var(--superficie); }
 .resumo:active { scale: 0.99; transition: scale 0.15s var(--curva); }
 .resumo:hover .sparkline-linha { stroke-width: 2.5; }
@@ -908,7 +920,9 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 @media (min-width: 960px) { .resumo-sufixo { max-width: 26ch; } }
 .resumo-variacao { grid-area: var; font-size: 0.85rem; justify-self: end; }
 .resumo-variacao .variacao { font-size: 0.85rem; }
-.resumo-linha { grid-area: linha; justify-self: end; width: 120px; }
+.resumo-linha { grid-area: linha; display: block; width: 100%; height: auto; max-width: 340px; justify-self: end; }
+.resumo-linha path { vector-effect: non-scaling-stroke; }
+@media (max-width: 559px) { .resumo-linha { max-width: none; margin-top: 8px; } }
 .resumo-periodo { grid-area: periodo; font-size: 0.8rem; color: var(--tinta-3); }
 
 .paginacao { margin-top: 72px; display: grid; gap: 12px; }
@@ -1104,7 +1118,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .controlos { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 14px; }
 .segmentado { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .segmentado-legenda { font-size: 0.85rem; color: var(--tinta-2); }
-.segmentado-opcoes { position: relative; display: inline-flex; flex-wrap: wrap; background: var(--superficie-2); border-radius: 999px; padding: 3px; gap: 2px; isolation: isolate; }
+.segmentado-opcoes { position: relative; display: inline-flex; flex-wrap: wrap; background: var(--superficie-2); border-radius: 22px; padding: 3px; gap: 2px; isolation: isolate; }
 .segmentado-pastilha { position: absolute; top: 0; left: 0; z-index: -1; border-radius: 999px; background: var(--tinta); box-shadow: 0 2px 8px -3px rgba(16, 21, 27, 0.4); pointer-events: none; }
 .segmentado-pastilha.anima { transition: transform 0.5s var(--mola), width 0.5s var(--mola), height 0.3s var(--curva); }
 .segmento { position: relative; border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; color: var(--tinta-2); transition: color 0.25s var(--curva), transform 0.2s var(--mola); }
@@ -2496,6 +2510,11 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 
 /* --- Comparar concelhos (components/CompararConcelhos.tsx) ------------------------------------ */
 .perfil-comparar { margin-top: 8px; font-size: 0.95rem; }
+/* Páginas do mesmo assunto, em pastilhas com seta */
+.ver-tambem { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+.ver-tambem a { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--linha); border-radius: 999px; background: var(--superficie); font-size: 0.94rem; font-weight: 600; color: var(--tinta); text-decoration: none; transition: border-color 0.2s var(--curva), color 0.2s var(--curva); }
+.ver-tambem a .icone { color: var(--azulejo); }
+.ver-tambem a:hover { border-color: var(--azulejo); color: var(--azulejo); }
 .comparar-concelhos { display: grid; gap: 28px; }
 .comparar-escolha { display: grid; gap: 16px; align-items: end; }
 @media (min-width: 720px) {

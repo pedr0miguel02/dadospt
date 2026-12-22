@@ -3,7 +3,7 @@
 /**
  * Portugal no mundo: o retrato (todos os indicadores, cada um numa faixa com todos os países) e, para o
  * indicador escolhido, o globo ou o mapa, o lugar de Portugal no mundo e em cada grupo de países e a
- * evolução desde 1990 ao lado de outros países (com as séries pedidas a /dados/mundo.json só quando
+ * evolução desde 1990 ao lado de outros países (com cada série pedida a /dados/mundo só quando
  * o gráfico se aproxima do ecrã).
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -72,20 +72,23 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     const q = new URLSearchParams(window.location.search).get("indicador");
     if (q && indicadores.some((i) => i.id === q)) setId(q);
   }, [indicadores]);
-  // As séries de todos os anos (cerca de 800 KB) só se pedem quando o gráfico "Ao longo dos anos" está
-  // perto de entrar no ecrã: quem só vê o retrato e o mapa não as descarrega nem as lê
+  // A série de cada indicador só se pede quando o gráfico "Ao longo dos anos" está perto de entrar no ecrã
+  const [perto, setPerto] = useState(false);
   useEffect(() => {
     const el = caixaGrafico.current;
     if (!el) return;
-    let vivo = true;
-    const pedir = () => {
-      fetch("/dados/mundo.json").then((r) => (r.ok ? r.json() : null)).then((j: { series: Series } | null) => { if (vivo && j) setSeries(j.series); }).catch(() => {});
-    };
-    if (!("IntersectionObserver" in window)) { pedir(); return () => { vivo = false; }; }
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); pedir(); } }, { rootMargin: "900px 0px" });
+    if (!("IntersectionObserver" in window)) { setPerto(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); setPerto(true); } }, { rootMargin: "900px 0px" });
     io.observe(el);
-    return () => { vivo = false; io.disconnect(); };
+    return () => io.disconnect();
   }, []);
+  const temSerie = !!series?.[id];
+  useEffect(() => {
+    if (!perto || temSerie) return;
+    let vivo = true;
+    fetch(`/dados/mundo/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((j: Series[string] | null) => { if (vivo && j) setSeries((s) => ({ ...s, [id]: j })); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [perto, temSerie, id]);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (id === indicadores[0]?.id) q.delete("indicador"); else q.set("indicador", id);

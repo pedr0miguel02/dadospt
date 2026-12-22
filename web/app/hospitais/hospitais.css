@@ -1,7 +1,7 @@
 /* Hospitais do SNS perto de si (app/hospitais/page.tsx e components/hospitais/Hospitais.tsx) */
 .pagina-hospitais { padding-bottom: 48px; --hs-0: #0b7a8a; --hs-1: #4fb3bf; --hs-2: #a1a9b3; --hs-3: #e98a6c; --hs-4: #c8363a; }
 .pagina-hospitais [data-pol="neutra"] { --hs-0: #1f3a9e; --hs-1: #4a65cf; --hs-2: #7f95e4; --hs-3: #b3c1f1; --hs-4: #dde4fa; }
-.hs-nota { font-size: 0.86rem; color: var(--tinta-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.hs-nota { font-size: 0.86rem; color: var(--tinta-3);  }
 .hs { display: grid; gap: 16px; }
 .hs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .hs-descricao { color: var(--tinta-2); max-width: 75ch; line-height: 1.5; }

@@ -34,7 +34,7 @@ export function ListaResumos({ itens, morfar = false, europa }: { itens: Resumo[
                 ultimo={r.ultimo}
                 variacao={r.variacao}
                 morfar={morfar}
-                linha={<Sparkline serie={r.serie} largura={120} altura={34} classe="resumo-linha" />}
+                linha={<Sparkline serie={r.serie} largura={300} altura={46} classe="resumo-linha" />}
               />
             </Link>
           </li>

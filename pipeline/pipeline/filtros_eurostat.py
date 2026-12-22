@@ -220,6 +220,12 @@ def nome_idade(cod: str) -> str | None:
     return None
 
 
+# As componentes do PIB nas contas nacionais trimestrais (a despesa e, do lado da oferta, os ramos)
+CONTAS_PIB = "namq_10_gdp"
+COMPONENTES = {"B1GQ": "PIB", "P31_S14_S15": "Consumo das famílias", "P3_S13": "Consumo público", "P51G": "Investimento (FBCF)", "P6": "Exportações", "P7": "Importações",
+               "P311_S14": "Bens duradouros das famílias", "P61": "Exportações de bens", "P62": "Exportações de serviços", "P71": "Importações de bens", "P72": "Importações de serviços"}
+
+
 def nomear(dim: str, cod: str, limiar: bool = False) -> tuple[str, str] | None:
     """O nome da categoria em português e, quando as há, o grupo a que pertence."""
     if dim == "age":
@@ -231,7 +237,7 @@ def nomear(dim: str, cod: str, limiar: bool = False) -> tuple[str, str] | None:
         n = (LIMIARES if limiar else POBREZA).get(cod)
         return (n, "") if n else None
     if dim == "na_item":
-        n = TIPOS_IMPOSTO.get(cod)
+        n = TIPOS_IMPOSTO.get(cod) or COMPONENTES.get(cod)
         return (n, "") if n else None
     if dim in ("partner", "citizen"):
         if cod in AGREGADOS_PAIS:
@@ -242,7 +248,7 @@ def nomear(dim: str, cod: str, limiar: bool = False) -> tuple[str, str] | None:
 
 
 def divide(dim: str, dataset: str) -> bool:
-    return dim in NOMES_DIM and (dim != "na_item" or dataset == "gov_10a_taxag")
+    return dim in NOMES_DIM and (dim != "na_item" or dataset in ("gov_10a_taxag", CONTAS_PIB))
 
 
 def _primeiro(v):
@@ -292,6 +298,8 @@ def filtros_de(j: dict, filtros: dict, dataset: str = "") -> list[dict]:
         cats, vistos = [], set()
         for c in ([bases[i]] if bases[i] in presentes else []) + [c for c in presentes if c != bases[i]]:
             n = nomear(dim, c, limiar)
+            if dim == "na_item" and dataset == CONTAS_PIB and c not in COMPONENTES:
+                continue
             if n and n[0] not in vistos:
                 vistos.add(n[0])
                 cats.append([c, n[0], n[1]] if n[1] else [c, n[0]])
@@ -299,7 +307,7 @@ def filtros_de(j: dict, filtros: dict, dataset: str = "") -> list[dict]:
             cats = [c for c in cats if not re.fullmatch(r"Y\d+", c[0]) or c[0] == bases[i]]
         if len(cats) < 2 or cats[0][0] != bases[i]:
             continue
-        d = {"id": dim, "nome": NOMES_DIM[dim], "categorias": cats}
+        d = {"id": dim, "nome": "Componente" if dataset == CONTAS_PIB and dim == "na_item" else NOMES_DIM[dim], "categorias": cats}
         # O período mais recente em que o indicador e pelo menos metade das categorias têm valor
         melhor = None
         for t in tempos:

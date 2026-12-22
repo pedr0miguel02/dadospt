@@ -85,7 +85,19 @@ export async function Portas() {
             ))}
           </ul>
         )}
-        {d.agora && <p className="prt-frase">Agora, o mais quente é {d.agora.quente.nome}, com {numero(d.agora.quente.valor, 1)} °C, e o mais frio {d.agora.fria.nome}, com {numero(d.agora.fria.valor, 1)} °C.{d.albufeiras ? ` As albufeiras estão a ${numero(d.albufeiras.percentagem, 0)} %.` : ""}</p>}
+        {d.agora && <p className="prt-frase">Agora, o mais quente é {d.agora.quente.nome}, com {numero(d.agora.quente.valor, 1)} °C, e o mais frio {d.agora.fria.nome}, com {numero(d.agora.fria.valor, 1)} °C.</p>}
+        {d.bacias.length > 0 && d.albufeiras && (
+          <div className="prt-agua">
+            <p><Link href="/albufeiras">Água nas albufeiras: <b>{numero(d.albufeiras.percentagem, 0)} %</b></Link></p>
+            <ul>
+              {d.bacias.map((b, k) => (
+                <li key={b.nome} style={{ "--v": b.atual / 100, "--m": b.media / 100, "--i": k } as React.CSSProperties} data-dica={`${b.nome}: ${numero(b.atual, 0)} % da capacidade\nA média deste mês desde 1990 é ${numero(b.media, 0)} %`}>
+                  <i aria-hidden="true" /><span>{b.nome.replace("Ribeiras do ", "").replace("Cávado e ribeiras costeiras", "Cávado")}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <Paginas area={mapa.tempo} />
       </section>
 

@@ -86,12 +86,12 @@ export function LinhaAnos({ anos, linhas, formatar, rotulo, altura = 220, ano, a
         {marcas.map((m) => (
           <g key={m} className={m === 0 ? "lan-zero" : "lan-grelha"}>
             <line x1={M.e} x2={L - M.d} y1={y(m)} y2={y(m)} />
-            <text x={M.e} y={y(m) - 4}>{formatar(m)}</text>
           </g>
         ))}
         {anos.map((a, k) => ((n - 1 - k) % passo === 0 && k !== ponto && Math.abs(x(k) - x(ponto)) > 34 ? <text key={a} className="lan-ano" x={x(k)} y={altura - 6} textAnchor={k === n - 1 ? "end" : k === 0 ? "start" : "middle"}>{a}</text> : null))}
         {area && primeira && ultimoBom > primeiroBom && <path d={`${primeira}L${x(ultimoBom)} ${y(Math.max(0, lo))}L${x(primeiroBom)} ${y(Math.max(0, lo))}Z`} fill={`url(#${id})`} />}
         {linhas.map((l, i) => <path key={l.nome} d={caminho(i)} className={`lan-linha${l.fina ? " fina" : ""}`} style={{ stroke: l.cor }} />)}
+        {marcas.map((m) => <g key={m} className="lan-grelha"><text x={M.e} y={y(m) - 4}>{formatar(m)}</text></g>)}
         <g className="lan-cursor">
           <line x1={x(ponto)} x2={x(ponto)} y1={M.t} y2={altura - M.b} />
           {visiveis.map((q) => <circle key={q.l.nome} cx={x(ponto)} cy={y(vivos[q.i * n + ponto])} r={q.l.fina ? 3.4 : 5} style={{ fill: q.l.cor }} />)}

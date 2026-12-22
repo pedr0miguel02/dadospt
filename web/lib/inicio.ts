@@ -1,4 +1,5 @@
 /** O que a página inicial mostra de cada área: o mapa vivo dos concelhos, o tempo, o Parlamento, a Europa e um exemplo de conta. */
+import { dadosAlbufeiras } from "./albufeiras";
 import "server-only";
 
 import type { MedidaMapa } from "@/components/inicio/MapaVivo";
@@ -64,5 +65,8 @@ export async function areasInicio() {
   const bruto = Math.round(ult ?? 1500);
   const pessoa: Pessoa = { ...EXTRAS, ano: anoRegras, bruto, situacao: "nao-casado", dependentes: 0, alimentacao: 0, formaAlimentacao: "cartao", dias: 0, duodecimos: "nao" } as Pessoa;
   const mes = calcularMes(pessoa, null);
-  return { dia, agora: h.agora, combustiveis: h.combustiveis, albufeiras: h.albufeiras, parlamento, europa, conta: { bruto, mes, ano: anoRegras } };
+  // A água em cada bacia hidrográfica, de norte para sul, no último boletim
+  const agua = dadosAlbufeiras(), boletim = agua?.boletins.at(-1);
+  const bacias = agua && boletim ? agua.bacias.flatMap((b) => { const v = boletim.bacias[b.id]; return v && v.atual !== null ? [{ nome: b.nome, atual: v.atual, media: v.media }] : []; }) : [];
+  return { dia, agora: h.agora, combustiveis: h.combustiveis, albufeiras: h.albufeiras, bacias, parlamento, europa, conta: { bruto, mes, ano: anoRegras } };
 }

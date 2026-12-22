@@ -4,7 +4,7 @@ export type Polaridade = "mais_melhor" | "menos_melhor" | "neutra";
 export interface IndicadorMundo {
   id: string;
   nome: string;
-  tema: "economia" | "pessoas" | "estado";
+  tema: "economia" | "pessoas" | "estado" | "ambiente";
   unidade: string;
   casas: number;
   polaridade: Polaridade;
@@ -29,7 +29,8 @@ export const CPLP = ["PT", "AO", "BR", "CV", "GW", "GQ", "MZ", "ST", "TL"];
 export const TEMAS_MUNDO: { id: IndicadorMundo["tema"]; nome: string }[] = [
   { id: "economia", nome: "Economia e trabalho" },
   { id: "pessoas", nome: "Pessoas" },
-  { id: "estado", nome: "Estado, saúde e ambiente" },
+  { id: "estado", nome: "Estado e saúde" },
+  { id: "ambiente", nome: "Energia, ambiente e território" },
 ];
 
 /** O indicador como a página o usa: os países com valor até quatro anos antes do de Portugal. */

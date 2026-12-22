@@ -6,10 +6,11 @@
  * grossas levam o nome no próprio desenho.
  */
 import { area, curveMonotoneX, line } from "d3-shape";
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 
 import { marcasEixo } from "@/lib/desenho";
 import { useAnimadoLista } from "@/lib/useAnimado";
+import { useLargura } from "@/lib/useLargura";
 
 import "./graficos.css";
 
@@ -41,7 +42,7 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
   /** De quantos em quantos se escreve um rótulo no eixo (por omissão, conforme o número de anos). */
   passo?: number;
 }) {
-  const caixa = useRef<HTMLDivElement>(null);
+  const [caixa, largura] = useLargura<HTMLDivElement>(620);
   const n = anos.length;
   const x = (i: number) => (n > 1 ? (i / (n - 1)) * L : L / 2);
   const totais = useMemo(() => anos.map((_, i) => (camadas.some((c) => c.valores[i] !== null) ? camadas.reduce((t, c) => t + Math.max(c.valores[i] ?? 0, 0), 0) : null)), [anos, camadas]);
@@ -75,12 +76,24 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
     const topoLinha = trechos.filter((t) => t.length > 1).map((t) => line<number>().digits(1).curve(curveMonotoneX).x(x).y((i) => A - ate[i] * A)(t) ?? "").join("");
     return { c, k, de, ate, d, topoLinha };
   });
-  // O nome vai onde a camada é mais grossa, se lá couber
-  const nomes = camadas.length < 2 ? [] : formas.flatMap((f) => {
-    let m = 0;
-    let onde = 0;
-    anos.forEach((_, i) => { if (i < n * 0.1 || i > n * 0.88) return; const g = f.ate[i] - f.de[i]; if (g > m) { m = g; onde = i; } });
-    return m * altura > 26 ? [{ chave: f.c.chave, nome: f.c.nome, x: Math.max(14, Math.min(84, (onde / (n - 1)) * 100)), y: (1 - (f.de[onde] + f.ate[onde]) / 2) * 100 }] : [];
+  // O nome vai onde a camada tem mais folga em toda a largura do nome (nunca sai para fora da mancha)
+  const pilha = anos.map(() => 0);
+  const nomes = camadas.length < 2 || n < 3 ? [] : formas.flatMap((f, k) => {
+    const deFim = [...pilha];
+    anos.forEach((_, i) => { pilha[i] += alvo[k * n + i] ?? 0; });
+    const ateFim = [...pilha];
+    const meio = Math.ceil((((f.c.nome.length * 7.4 + 12) / 2) / largura) * (n - 1) * 10) / 10;
+    let folga = 0, x = 0, y = 0;
+    for (let i = meio; i <= n - 1 - meio; i += 0.5) {
+      const de = Math.floor(i - meio), ate = Math.ceil(i + meio);
+      let baixo = 0, cima = 1;
+      for (let j = Math.max(0, de); j <= Math.min(n - 1, ate); j++) {
+        if (totais[j] === null) { cima = -1; break; }
+        baixo = Math.max(baixo, deFim[j]); cima = Math.min(cima, ateFim[j]);
+      }
+      if (cima - baixo > folga) { folga = cima - baixo; x = (i / (n - 1)) * 100; y = (1 - (cima + baixo) / 2) * 100; }
+    }
+    return folga * altura > 19 ? [{ chave: f.c.chave, nome: f.c.nome, x, y }] : [];
   });
   const indice = (e: React.PointerEvent) => {
     const r = caixa.current?.getBoundingClientRect();

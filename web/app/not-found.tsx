@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NaoEncontrada() {
   return (
     <Pagina>
-      <div className="pagina-texto">
+      <div className="pagina-texto" style={{ paddingTop: 48 }}>
         <header className="tema-cabeca">
           <h1>Página não encontrada</h1>
           <p className="tema-resumo">

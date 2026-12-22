@@ -24,6 +24,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Escalas de cor.** Mais escuro é sempre mais extremo, também no modo escuro. Estavam ao contrário no modo escuro os quadros de calor, os incêndios, o mapa do mundo, o clima, os inscritos, os óbitos por semana, a nuvem do território, a qualidade do ar e as estações meteorológicas.
 - **Mapa da previsão** com aproximar e afastar.
 - **Gráfico principal.** Os nomes compridos ao fim das linhas partem-se em até três linhas, em vez de encolherem o gráfico.
+- **Portugal no mundo** passou de 38 para 71 indicadores do Banco Mundial, em quatro temas; a série de cada um pede-se só quando é precisa (`/dados/mundo/<código>.json`).
+- **Componentes do PIB** nos filtros do crescimento, do PIB real e do nominal, do consumo, do investimento, das exportações e das importações.
+- **Revisão página a página** em computador e telemóvel: a lista dos maiores investimentos do PRR (tinha as colunas trocadas), os nomes das manchas nos gráficos empilhados (só onde cabem), as listas de cada tema com a evolução em grande, as ligações do mesmo assunto em pastilhas, a água de cada bacia na página inicial, os quadros mais curtos no telemóvel, o resultado dos simuladores sempre à vista e «Encontrar concelhos» já com um exemplo.
 - **Cabeçalho.** Entre 1180 e 1320 píxeis o menu não cabia e a página ganhava deslocamento lateral. O menu completo aparece a partir de 1270; abaixo disso fica o botão «Menu».
 
 ## A máquina do tempo refeita, mais infográficos e as causas de morte (22 de dezembro de 2026)

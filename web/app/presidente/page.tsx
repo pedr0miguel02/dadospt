@@ -62,7 +62,7 @@ function TempoDeDecisao({ pontos }: { pontos: { numero: number; dias: number; pr
       pilha.set(q.dias, k + 1);
       return { ...q, k };
     });
-    return { nome: p.nome, pos, altura: Math.max(...pilha.values(), 1) * PASSO + 34, med: mediana(meus.map((q) => q.dias)) };
+    return { nome: p.nome, pos, altura: Math.max(...pilha.values(), 1) * PASSO + 48, med: mediana(meus.map((q) => q.dias)) };
   });
   const H = linhas.reduce((s, l) => s + l.altura, 0) + 30;
   let y0 = 0;
@@ -76,7 +76,7 @@ function TempoDeDecisao({ pontos }: { pontos: { numero: number; dias: number; pr
           const base = y0 + l.altura - 14;
           const g = (
             <g key={l.nome}>
-              <text x={ESQ} y={y0 + 26} className="pr-linha-nome">{l.nome}</text>
+              <text x={ESQ} y={y0 + 20} className="pr-linha-nome">{l.nome}</text>
               <line x1={ESQ} x2={W - DIR} y1={base + RAIO + 3} y2={base + RAIO + 3} className="pr-eixo" />
               {l.pos.map((p) => (
                 <circle key={p.numero} cx={x(p.dias)} cy={base - p.k * PASSO} r={RAIO} data-veto={p.veto ? "" : undefined} data-atual={l.nome === PRESIDENTES[PRESIDENTES.length - 1].nome ? "" : undefined}>

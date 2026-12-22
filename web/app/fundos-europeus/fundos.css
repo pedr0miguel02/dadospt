@@ -10,6 +10,8 @@
 .fu-barra > span { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--azulejo) 30%, var(--superficie-2)); overflow: hidden; }
 .fu-barra > span > span { display: block; height: 100%; background: var(--azulejo); }
 .fu-legenda { margin-top: 10px; }
+/* As chaves das cores */
+.fu-legenda-pago, .fu-legenda-aprovado { display: inline-block; width: 12px; height: 12px; margin: 0 5px -1px 0; border-radius: 3px; } .fu-legenda-aprovado { margin-left: 14px; }
 .fu-legenda-pago { background: var(--azulejo); }
 .fu-legenda-aprovado { background: color-mix(in srgb, var(--azulejo) 30%, var(--superficie-2)); }
 
@@ -17,7 +19,8 @@
 .fu-barras .ct-barras-nome { display: grid; gap: 1px; }
 .fu-barras .ct-barras-nome small { font-size: 0.74rem; color: var(--tinta-3); }
 .fu-ranking li { grid-template-columns: minmax(0, 1fr) 84px; }
-.ct-ranking-barra-fu { grid-column: 1; }
+.fu-ranking li { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) 84px; gap: 4px 22px; }
+.fu-ranking .ct-ranking-nome { grid-column: 1; } .fu-ranking .ct-ranking-barra-fu { grid-column: 2; grid-row: 1; } .fu-ranking .ct-ranking-valor { grid-column: 3; }
 
 .fu-fundos { display: flex; gap: 3px; margin-top: 22px; }
 .fu-fundo { display: grid; align-content: start; gap: 2px; min-width: 120px; flex-basis: 0; padding: 12px 14px; border-top: 4px solid var(--azulejo); background: color-mix(in srgb, var(--azulejo) 8%, var(--superficie)); }
@@ -41,6 +44,8 @@
   .fu-programa .governo-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fu-barras li { grid-template-columns: minmax(0, 1fr) 120px; }
   .fu-barras .fu-barra { grid-column: 1 / -1; grid-row: 2; }
+  .fu-ranking li { grid-template-columns: minmax(0, 1fr) 84px; }
+  .fu-ranking .ct-ranking-barra-fu { grid-column: 1 / -1; grid-row: 2; } .fu-ranking .ct-ranking-valor { grid-column: 2; }
   .fu-fundos { flex-direction: column; }
   .fu-tabela-cabeca { display: none; }
   .fu-mun-lista li { grid-template-columns: minmax(0, 1fr); }

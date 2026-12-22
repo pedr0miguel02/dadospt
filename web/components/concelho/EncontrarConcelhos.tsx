@@ -81,6 +81,10 @@ export function EncontrarConcelhos() {
       const ids = new Set(dados.indicadores.map((i) => i.id));
       setEscolhas(m.escolhas.filter((e) => ids.has(e.id)));
       setFracao(m.fracao);
+    } else {
+      // Sem escolhas na morada, começa com o primeiro exemplo, para o mapa já dizer alguma coisa
+      const pol = new Map(dados.indicadores.map((i) => [i.id, i.pol]));
+      setEscolhas(EXEMPLOS[0].ids.filter((id) => pol.has(id)).map((id) => ({ id, sentido: (pol.get(id)! < 0 ? -1 : 1) as 1 | -1 })));
     }
   }, [dados]);
   useEffect(() => {
@@ -176,7 +180,7 @@ export function EncontrarConcelhos() {
         <h2 id="ec-1" className="ec-passo-titulo"><span className="ec-numero" aria-hidden="true">1</span> O que conta para si</h2>
         <p className="ec-passo-texto">Escolha até {MAXIMO} indicadores e, em cada um, se procura os valores mais altos ou os mais baixos.</p>
 
-        {m > 0 ? (
+        {m > 0 && (
           <ol className="ec-escolhas">
             {escolhas.map((e) => {
               const i = porId.get(e.id)!;
@@ -198,9 +202,9 @@ export function EncontrarConcelhos() {
               );
             })}
           </ol>
-        ) : (
+        )}
           <div className="ec-exemplos">
-            <p>Para começar, experimente um exemplo:</p>
+            <p>{m > 0 ? "Outros exemplos:" : "Para começar, experimente um exemplo:"}</p>
             <ul>
               {EXEMPLOS.map((x) => (
                 <li key={x.nome}>
@@ -211,7 +215,6 @@ export function EncontrarConcelhos() {
               ))}
             </ul>
           </div>
-        )}
 
         <div className="ec-catalogo">
           <div className="ec-filtros">

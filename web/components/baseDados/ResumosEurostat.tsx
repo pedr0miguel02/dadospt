@@ -79,7 +79,7 @@ export function LinhaEurostat({ i, fonte = "eurostat" }: { i: ItemResumoEurostat
           ) : falhou ? <span className="resumo-numero" aria-hidden="true">—</span> : <span className="resumo-numero resumo-espera" aria-hidden="true" />}
         </span>
         <span className="resumo-variacao">{s && v && <Variacao v={v} freq={s.freq} unidade={s.unidade} curta />}</span>
-        {s && <Sparkline serie={s} largura={120} altura={34} classe="resumo-linha" />}
+        {s && <Sparkline serie={s} largura={300} altura={46} classe="resumo-linha" />}
         <span className="resumo-periodo">{periodo ?? (falhou ? "Indisponível neste momento" : "A carregar…")}</span>
       </Link>
     </li>

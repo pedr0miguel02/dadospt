@@ -123,7 +123,7 @@ export function LinhaINE({ i, soCopia = false }: { i: ItemResumoINE; soCopia?: b
           )}
         </span>
         <span className="resumo-variacao">{s && v && <Variacao v={v} freq={s.freq} unidade={s.unidade} curta />}</span>
-        {s && <Sparkline serie={s} largura={120} altura={34} classe="resumo-linha" />}
+        {s && <Sparkline serie={s} largura={300} altura={46} classe="resumo-linha" />}
         <span className="resumo-periodo">
           {periodo ?? (erro ? "Indisponível neste momento" : i.u ? `Último período: ${i.u}` : semCopia ? "\u00a0" : "A carregar…")}
         </span>

@@ -36,10 +36,6 @@ export default async function Concelhos() {
               {lista.length} indicadores com o valor de cada um dos 308 concelhos, tal como o INE os publica. Escolha um
               indicador para ver o mapa, ou um concelho para ver todos os seus valores.
             </p>
-            <p className="perfil-comparar"><Link href="/concelhos/comparar">Comparar dois concelhos lado a lado</Link></p>
-            <p className="perfil-comparar"><Link href="/concelhos/atlas">Atlas: os 308 concelhos num gráfico, com dois indicadores à escolha</Link></p>
-            <p className="perfil-comparar"><Link href="/servicos-publicos">Lojas do Cidadão e Espaços Cidadão de cada concelho, no mapa</Link></p>
-            <p className="perfil-comparar"><Link href="/concelhos/encontrar">Encontrar os concelhos que estão entre os melhores em vários indicadores ao mesmo tempo</Link></p>
           </header>
           <IrParaTerritorio
             rotulo="Concelho"

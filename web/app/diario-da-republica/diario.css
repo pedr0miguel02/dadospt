@@ -1,6 +1,6 @@
 /* As leis da semana (app/diario-da-republica/page.tsx e components/diario/DiarioRepublica.tsx) */
 .pagina-dr { padding-bottom: 48px; }
-.dr-nota { font-size: 0.86rem; color: var(--tinta-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.dr-nota { font-size: 0.86rem; color: var(--tinta-3); }
 .dr { display: grid; gap: 26px; }
 .dr-vazio { color: var(--tinta-2); }
 .pagina-dr { --dr-leis: #c8363a; --dr-decretos-lei: #2443b5; --dr-resolucoes-cm: #1a9e77; --dr-resolucoes-ar: #8c5a2b; --dr-portarias: #6b7684; --dr-presidente: #8a1846; --dr-regioes: #077fa8; --dr-outros: #a1a9b3; }

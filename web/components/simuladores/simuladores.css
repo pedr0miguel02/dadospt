@@ -42,7 +42,11 @@
 .sim-resultado {
   display: grid; gap: 16px; padding: 24px 26px; align-content: start; border-top: 1px solid var(--linha);
 }
-@media (min-width: 880px) { .sim-resultado { border-top: 0; border-left: 1px solid var(--linha); padding: 28px 30px; } }
+@media (min-width: 880px) {
+  /* O resultado acompanha a página enquanto se preenchem os campos */
+  .sim-resultado { border-top: 0; padding: 28px 30px; align-self: start; position: sticky; top: calc(var(--cabecalho) + 56px); }
+  .sim-painel:has(> .sim-campos) > .sim-campos { border-right: 1px solid var(--linha); }
+}
 /* O botão «Partilhar» no canto do resultado, ao lado da primeira linha, que encolhe para lhe dar lugar;
    numa caixa estreita (telemóvel), o botão fica numa linha só sua, para não apertar o resultado */
 .sim-resultado { grid-template-columns: minmax(0, 1fr) auto; container: resultado / inline-size; }

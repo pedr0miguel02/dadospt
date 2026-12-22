@@ -86,7 +86,7 @@ export default function Mundo() {
             Onde Portugal se destaca
             <Info sobre="o retrato">Cada ponto é um indicador do Banco Mundial com um lado melhor e o lugar de Portugal entre todos os países com valor, do pior para o melhor. Escolha um ponto para abrir o indicador. Os indicadores sem um lado melhor, como a população ou a floresta, ficam de fora.</Info>
           </TituloSeccao>
-          <Retrato pontos={retratoMundo(leves)} temas={TEMAS_MUNDO.map((t) => ({ ...t, icone: { economia: "economia", pessoas: "populacao", estado: "saude" }[t.id] }))} mundo />
+          <Retrato pontos={retratoMundo(leves)} temas={TEMAS_MUNDO.map((t) => ({ ...t, icone: { economia: "economia", pessoas: "populacao", estado: "saude", ambiente: "energia-e-ambiente" }[t.id] }))} mundo />
           <Analise itens={analiseMundo(leves)} />
         </section>
 

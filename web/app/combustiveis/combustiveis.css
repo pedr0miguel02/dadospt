@@ -1,6 +1,6 @@
 /* Combustíveis, posto a posto (app/combustiveis/page.tsx e components/combustiveis/Combustiveis.tsx) */
 .pagina-combustiveis { padding-bottom: 48px; --cb-0: #0b7a8a; --cb-1: #4fb3bf; --cb-2: #a1a9b3; --cb-3: #e98a6c; --cb-4: #c8363a; }
-.cb-nota { font-size: 0.86rem; color: var(--tinta-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cb-nota { font-size: 0.86rem; color: var(--tinta-3);  }
 .cb { display: grid; gap: 20px; }
 /* O totem: o mais barato de cada combustível, em algarismos de sete segmentos; cada linha escolhe o combustível */
 .cb-topo { display: grid; gap: 20px; align-items: stretch; }

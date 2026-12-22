@@ -36,17 +36,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /** Páginas próprias de cada tema, ligadas por baixo do título. */
 const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }],
-  populacao: [{ href: "/migracoes", nome: "Migrações: os estrangeiros que vivem em Portugal, de onde vêm e porquê" }],
+  populacao: [{ href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
-    { href: "/combustiveis", nome: "Combustíveis: o preço em cada posto de abastecimento" },
-    { href: "/aguas-balneares", nome: "Águas balneares: a qualidade da água em cada concelho" },
-    { href: "/praias", nome: "Praias: as praias com Bandeira Azul, o mar de hoje e o sol" },
+    { href: "/emissoes-industriais", nome: "Emissões industriais" },
+    { href: "/albufeiras", nome: "Albufeiras" },
+    { href: "/incendios", nome: "Incêndios rurais" },
+    { href: "/combustiveis", nome: "Combustíveis" },
+    { href: "/aguas-balneares", nome: "Águas balneares" },
+    { href: "/praias", nome: "Praias" },
   ],
-  economia: [{ href: "/conjuntura", nome: "Conjuntura económica: atividade, preços, consumo, juros, exterior e contas públicas, lado a lado" }],
-  "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho: emprego, desemprego, ofertas, salários e condições de trabalho, lado a lado" }],
-  habitacao: [{ href: "/habitacao", nome: "Mercado da habitação: crédito, juros, prestações, vendas, preços e construção, lado a lado" }],
-  saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si: consultas e cirurgias a tempo" }],
-  transportes: [{ href: "/transportes", nome: "Transportes públicos: o mapa das redes de Lisboa e do Porto e o caminho entre dois pontos" }],
+  economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }],
+  "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }],
+  habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
+  saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/causas-de-morte", nome: "De que se morre" }],
+  "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
+  turismo: [{ href: "/alojamento-local", nome: "Alojamento local" }],
+  transportes: [{ href: "/transportes", nome: "Transportes públicos" }],
 };
 
 export default async function PaginaTema({ params }: Params) {
@@ -107,7 +112,11 @@ export default async function PaginaTema({ params }: Params) {
             {nEuropaSite + doEurostat.length > 0 && <>, {nEuropaSite + doEurostat.length} com comparação europeia</>}.
           </p>
         </header>
-        {(VER_TAMBEM[g.tema.id] ?? []).filter((v) => v.href !== "/aguas-balneares" || dadosAguas()).map((v) => <p key={v.href} className="perfil-comparar"><Link href={v.href}>{v.nome}</Link></p>)}
+        {VER_TAMBEM[g.tema.id] && (
+          <ul className="ver-tambem">
+            {VER_TAMBEM[g.tema.id].filter((v) => v.href !== "/aguas-balneares" || dadosAguas()).map((v) => <li key={v.href}><Link href={v.href}><IconeTema tema={g.tema.id} tamanho={18} />{v.nome}</Link></li>)}
+          </ul>
+        )}
         <ListaResumos itens={g.itens} morfar europa={[...naEuropa]} />
         {naUE.length > 0 && <PortugalEntre27 linhas={naUE} />}
         {doINE.length + doEurostat.length + doBP.length + deFontes.length > 0 && <IndicadoresINETema itens={doINE} eurostat={doEurostat} bportugal={doBP} fontes={deFontes} tema={g.tema.nome} />}
