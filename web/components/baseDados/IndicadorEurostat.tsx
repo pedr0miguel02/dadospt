@@ -20,8 +20,10 @@ import { chaveDe } from "@/lib/chaves";
 import { csv, descarregar } from "@/lib/csv";
 import { EVENTOS } from "@/lib/eventos";
 import { dataCurta, NOMES_FREQ, periodoLongo } from "@/lib/periodos";
+import { unidadeCurta } from "@/lib/formato";
 import { NOME_TEMA } from "@/lib/temas";
 import { maiorPalavra } from "@/lib/texto";
+import type { FiltrosIndicador } from "@/lib/filtrosTipos";
 import type { GrupoCliente, VistaCliente } from "@/lib/tipos";
 
 import { AcoesIndicador } from "../AcoesIndicador";
@@ -29,13 +31,18 @@ import { Destaque, ProvedorDestaque } from "../Destaque";
 import { EstadoDados } from "../EstadoDados";
 import { EuropaFaixa } from "../EuropaFaixa";
 import { Explorador } from "../Explorador";
+import { Info } from "../Info";
 import { IconeTema } from "../IconeTema";
 import { ListaPendente } from "../ListaPendente";
 import { NavLocal } from "../NavLocal";
+import { EVENTO_FILTRO, EvolucaoFiltros } from "../porDentro/EvolucaoFiltros";
+import { PorDentro } from "../porDentro/PorDentro";
 import { PorTerritorio } from "../PorTerritorio";
 import { ListaResumosEurostat } from "./ResumosEurostat";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
+/** Categorias de uma dimensão ligadas ao comparar; as outras ficam na lista. */
+const AO_LADO = 5;
 /** Países com valor no mesmo período para mostrar Portugal entre os 27. */
 const MINIMO_PAISES = 20;
 
@@ -74,6 +81,17 @@ export function IndicadorEurostat() {
     return () => { vivo = false; };
   }, [doINE]);
   const ind = cat && codigo ? cat.indicadores[codigo] ?? null : null;
+  // Uma dimensão com as categorias todas no mesmo gráfico
+  const [lado, setLado] = useState<string | null>(null);
+  // Os filtros da base de dados completa, quando a tabela deste indicador só tem o total
+  const comFiltros = !!codigo && !!cat?.comFiltros?.includes(codigo);
+  const [filtros, setFiltros] = useState<FiltrosIndicador | null>(null);
+  useEffect(() => {
+    if (!comFiltros) return;
+    let vivo = true;
+    fetch(`/dados/filtros/eu-${codigo}.json`).then((r) => (r.ok ? (r.json() as Promise<FiltrosIndicador>) : null)).then((f) => { if (vivo) setFiltros(f); }, () => {});
+    return () => { vivo = false; };
+  }, [comFiltros, codigo]);
 
   // A cópia guardada primeiro; depois, o Eurostat (só os períodos desde o último da cópia)
   useEffect(() => {
@@ -116,10 +134,42 @@ export function IndicadorEurostat() {
       .filter((g) => !eAgregado(g) || g === media)
       .map((g) => serieEU(tabela, escolhas, g, codigo, ind, `${ind.nome} (${nomeGeo(g)})`, nomeGeo(g)))
       .filter((s) => s.pontos.length);
-    const grupos: GrupoCliente[] = series.length ? [{ titulo: "Europa", series }] : [];
+    // As outras categorias da dimensão que se está a comparar (com a mesma unidade), antes dos países
+    const d = tabela.dims.find((x) => x.id === lado);
+    const irmas = d ? categoriasVisiveis(d, ind).filter((c) => c.cod !== escolhas[d.id]).flatMap((c) => {
+      const s = serieEU(tabela, { ...escolhas, [d.id]: c.cod }, "PT", codigo, ind, `${ind.nome} (${c.nome})`, c.nome);
+      return s.pontos.length && s.unidade === serie.unidade ? [{ ...s, id: `${s.id}.${d.id}-${c.cod.toLowerCase()}`, rotuloCategoria: c.nome }] : [];
+    }) : [];
+    if (d && irmas.length) serie.rotulo = d.categorias.find((c) => c.cod === escolhas[d.id])?.nome ?? serie.rotulo;
+    const grupos: GrupoCliente[] = [...(irmas.length ? [{ titulo: d!.nome, series: irmas }] : []), ...(series.length ? [{ titulo: "Europa", series }] : [])];
     return [{ rotulo: "Valores", serie, grupos }];
-  }, [tabela, ind, codigo, escolhas]);
+  }, [tabela, ind, codigo, escolhas, lado]);
   const pt = vistas?.[0].serie ?? null;
+
+  // O último valor de cada categoria da tabela, para a secção «O último valor por dentro» (com a unidade do indicador)
+  const locais = useMemo<FiltrosIndicador | null>(() => {
+    if (!tabela || !ind || !pt || filtros) return null;
+    const periodo = [...pt.pontos].reverse().find((p) => p[1] !== null)?.[0];
+    if (!periodo) return null;
+    const dims = tabela.dims.filter((d) => d.id !== "unit" && categoriasVisiveis(d, ind).length > 1).flatMap((d) => {
+      const cats = categoriasVisiveis(d, ind).filter((c) => medidaDe(tabela, { ...escolhas, [d.id]: c.cod }, ind).unidade === pt.unidade);
+      const ordenadas = [...cats.filter((c) => c.cod === escolhas[d.id]), ...cats.filter((c) => c.cod !== escolhas[d.id])];
+      const valores = ordenadas.map((c) => pontosDe(tabela, { ...escolhas, [d.id]: c.cod }, "PT").pontos.find((p) => p[0] === periodo)?.[1] ?? null);
+      return ordenadas.length > 1 ? [{ id: d.id, nome: d.nome, categorias: ordenadas.map((c) => ({ cod: c.cod, nome: c.nome })), ultimo: { periodo: periodoLongo(periodo, tabela.freq), valores } }] : [];
+    });
+    return dims.length ? { origem: { tipo: "eurostat", dataset: tabela.fonte, fixos: {}, escala: 1 }, filtros: dims } : null;
+  }, [tabela, ind, pt, escolhas, filtros]);
+  const temLocais = !!locais;
+  useEffect(() => {
+    if (!temLocais) return;
+    const ouvir = (e: Event) => {
+      const d = (e as CustomEvent<{ id: string; cod: string | null }>).detail;
+      if (d.cod === null) setLado(d.id); else { setLado(null); setEscolhas((x) => ({ ...x, [d.id]: d.cod! })); }
+      document.getElementById("evolucao")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    };
+    window.addEventListener(EVENTO_FILTRO, ouvir);
+    return () => window.removeEventListener(EVENTO_FILTRO, ouvir);
+  }, [temLocais]);
 
   // Portugal entre os 27: o período mais recente em que pelo menos 20 países têm valor
   const europa = useMemo<IndicadorEuropeu | null>(() => {
@@ -132,7 +182,9 @@ export function IndicadorEurostat() {
         .filter((g) => !eAgregado(g) && typeof porPais.get(g)?.get(periodo) === "number")
         .map((g) => ({ codigo: g, nome: nomeGeo(g), valor: porPais.get(g)!.get(periodo) as number }));
       if (paises.length < MINIMO_PAISES || !paises.some((p) => p.codigo === "PT")) continue;
-      const vUE = media ? porPais.get(media)?.get(periodo) : null;
+      const daUE = media ? porPais.get(media)?.get(periodo) : null;
+      // Nas contagens (pessoas, toneladas) o valor da União é a soma dos países e não uma média: não serve de comparação
+      const vUE = typeof daUE === "number" && daUE <= Math.max(...paises.map((p) => p.valor)) ? daUE : null;
       return {
         slug: codigo, nome: ind.nome, tema: ind.tema, unidade, casas, freq: tabela.freq, polaridade: ind.polaridade ?? "neutra",
         periodo, paises: typeof vUE === "number" ? [...paises, { codigo: "EU27_2020", nome: "União Europeia", valor: vUE }] : paises,
@@ -176,12 +228,18 @@ export function IndicadorEurostat() {
   const membros = doGrupo(cat!, ind.grupo);
   const grupo = ind.grupo ? cat!.grupos[ind.grupo] : null;
   const dimsComEscolha = (tabela?.dims ?? []).filter((d) => categoriasVisiveis(d, ind).length > 1);
+  // Só se comparam categorias medidas da mesma maneira (não euros com percentagens)
+  const comparaveis = new Set(tabela && pt ? dimsComEscolha.filter((d) => d.id !== "unit" && categoriasVisiveis(d, ind).filter((c) =>
+    medidaDe(tabela, { ...escolhas, [d.id]: c.cod }, ind).unidade === pt.unidade).length > 1).map((d) => d.id) : []);
   const dimsTexto = dimsComEscolha.length ? dimsComEscolha.map((d) => d.nome.charAt(0).toLowerCase() + d.nome.slice(1)).join(", ").replace(/, ([^,]*)$/, " e $1") : null;
   const primeiro = pt?.pontos.find((p) => p[1] !== null) ?? null;
   const ultimo = pt ? [...pt.pontos].reverse().find((p) => p[1] !== null) ?? null : null;
   const unidadeMostrada = tabela ? medidaDe(tabela, escolhas, ind).unidade : "";
+  const divisoes = filtros ?? locais;
+  const porDentro = !!pt && !!divisoes?.filtros.some((f) => (f.ultimo?.valores.filter((v) => v !== null).length ?? 0) > 1 && f.ultimo!.valores[0] !== null);
   const seccoes = [
     { id: "evolucao", rotulo: "Evolução" },
+    ...(porDentro ? [{ id: "por-dentro", rotulo: "Por dentro" }] : []),
     ...(mapaINE ? [{ id: "territorio", rotulo: mapaINE.nivel === "concelho" ? "Por concelho" : "Por região" }] : []),
     ...(europa ? [{ id: "europa", rotulo: "Na União Europeia" }] : []),
     { id: "ficha", rotulo: "Ficha técnica" },
@@ -265,23 +323,39 @@ export function IndicadorEurostat() {
         {tabela && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
             <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
-            {dimsComEscolha.length > 0 && (
-              <div className="bd-escolhas" role="group" aria-label="Escolher o que mostrar">
-                {dimsComEscolha.map((d) => (
-                  <ListaPendente
-                    key={d.id}
-                    rotulo={d.nome}
-                    procurar={categoriasVisiveis(d, ind).length > 12}
-                    valor={escolhas[d.id] ?? ""}
-                    onMudar={(v) => setEscolhas((e) => ({ ...e, [d.id]: v }))}
-                    opcoes={categoriasVisiveis(d, ind).map((c) => ({ valor: c.cod, rotulo: c.nome }))}
-                  />
-                ))}
+            {dimsComEscolha.length > 0 && !filtros && (
+              <div className="efi-barra" role="group" aria-label="Escolher o que mostrar">
+                <p className="efi-titulo">
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 5h15M5.5 10h9M8.5 15h3" /></svg>
+                  Filtros
+                </p>
+                <div className="efi-lista">
+                  {dimsComEscolha.map((d) => (
+                    <div key={d.id} className="efi-filtro" data-mudado={lado === d.id || undefined}>
+                      <ListaPendente
+                        rotulo={d.nome}
+                        procurar={categoriasVisiveis(d, ind).length > 12}
+                        valor={escolhas[d.id] ?? ""}
+                        onMudar={(v) => setEscolhas((e) => ({ ...e, [d.id]: v }))}
+                        opcoes={categoriasVisiveis(d, ind).map((c) => ({ valor: c.cod, rotulo: c.nome }))}
+                      />
+                      {comparaveis.has(d.id) && (
+                        <button type="button" className="efi-lado" aria-pressed={lado === d.id} onClick={() => setLado((l) => (l === d.id ? null : d.id))} aria-label={`Comparar todas as categorias: ${d.nome.toLowerCase()}`}>
+                          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2.5 14.5 7 9l4 3 6.5-7M2.5 17.5 8 14l4 1 5.5-4" /></svg>
+                          Comparar
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
-            {vistas ? (
+            {vistas && filtros ? (
+              <EvolucaoFiltros dados={filtros} nome={ind.nome} vistas={vistas} eventos={EVENTOS} endereco={false} tituloGrupo={ind.nome} />
+            ) : vistas ? (
               <Explorador
-                key={`${codigo}-${JSON.stringify(escolhas)}-${tabela.periodos[tabela.periodos.length - 1]}`}
+                key={`${codigo}-${lado}-${JSON.stringify(escolhas)}-${tabela.periodos[tabela.periodos.length - 1]}`}
+                ligadasIniciais={lado ? vistas[0].grupos[0]?.series.slice(0, AO_LADO).map((s) => s.id) : undefined}
                 vistas={vistas}
                 eventos={EVENTOS}
                 endereco={false}
@@ -293,6 +367,16 @@ export function IndicadorEurostat() {
           </section>
         )}
       </ProvedorDestaque>
+
+      {porDentro && pt && divisoes && (
+        <section id="por-dentro" className="seccao-indicador" aria-labelledby="t-por-dentro">
+          <TituloSeccao id="t-por-dentro">
+            O último valor por dentro
+            <Info sobre="estas divisões">O valor mais recente de cada categoria que o Eurostat publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.</Info>
+          </TituloSeccao>
+          <PorDentro key={JSON.stringify(escolhas)} dados={divisoes} unidade={unidadeCurta(pt.unidade)} casas={pt.casas} taxa={pt.tipo !== "nivel" || /^%|‰/.test(pt.unidade)} />
+        </section>
+      )}
 
       {mapaINE && (
         <section id="territorio" className="seccao-indicador" aria-labelledby="t-territorio">

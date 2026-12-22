@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Filtros em todos os indicadores do Eurostat e hospitais do SNS (22 de dezembro de 2026)
+
+- **Indicadores do Eurostat sem página própria.** As tabelas resumidas só têm o total. Para 30 deles indicou-se a base de dados completa de onde saem (`BASES` em `pipeline/pipeline/filtros_eurostat.py`), com sexo, idade, escolaridade, nacionalidade, atividade… O programa só grava os filtros depois de confirmar que os valores de Portugal são iguais nas duas em todos os períodos comuns. Resultado em `data/filtros/eurostat-base.json`, servido em `/dados/filtros/eu-<código>.json`.
+- Os outros 60 e tal, em que a tabela já tem categorias, ganharam o botão «Comparar» (todas as categorias no mesmo gráfico) e a secção «O último valor por dentro».
+- **Rubricas como filtro** (`ESPECIAIS`): renováveis por uso, idade mediana por sexo, população por idades, nível de preços por tipo de bem, balança com o exterior por rubrica, produtividade por hora e por pessoa, consumo público individual e coletivo.
+- **SNS por hospital.** Consultas, cirurgias, partos, trabalhadores e dívida vencida de cada hospital ou ULS, e a despesa com medicamentos por região de saúde. A soma dos hospitais dá o total que o site já mostrava.
+- **Erros corrigidos.** Em quatro indicadores de contagens, o total da União Europeia aparecia como se fosse a média («abaixo da média da UE»): deixou de se comparar. Nas taxas por sexo (mortes por 100 mil habitantes), homens e mulheres apareciam como partes de um todo: agora aparece cada taxa no seu valor. As nacionalidades e as atividades económicas passaram a estar ordenadas pelo valor.
+- Ao comparar categorias sem ordem própria, o gráfico abre com as cinco maiores. As séries com dois ou três anos abrem em barras, desde o zero.
+
 ## Cinco simuladores novos, filtros do Banco de Portugal e escalas de cor (22 de dezembro de 2026)
 
 - **Simuladores novos** (`lib/trabalhoCalc.ts`, `components/simuladores/`): recibos verdes, subsídio de desemprego, compensação no fim do contrato, idade da reforma e Certificados de Aforro. As regras são as de 2026 nas páginas da Segurança Social, da Autoridade Tributária, da DGERT, do IGCP e do gov.pt; cada página diz como se calcula e de onde vem. O esqueleto comum é `PaginaSimulador.tsx`.

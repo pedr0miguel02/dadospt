@@ -20,6 +20,8 @@ from .rede import Cliente
 RAIZ = Path(__file__).resolve().parents[2]
 CATALOGO = RAIZ / "catalogo" / "series.yaml"
 SAIDA = RAIZ / "data" / "filtros" / "eurostat.json"
+CATALOGO_BASE = RAIZ / "catalogo" / "eurostat-indicadores.json"
+SAIDA_BASE = RAIZ / "data" / "filtros" / "eurostat-base.json"
 URL = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 
 # Dimensões que dividem o mesmo indicador (as outras, como na_item ou unit, dizem o que ele é e ficam como estão)
@@ -220,14 +222,94 @@ def nome_idade(cod: str) -> str | None:
     return None
 
 
+# Os indicadores sem página própria (catalogo/eurostat-indicadores.json) vêm de tabelas resumidas do Eurostat, quase todas só com o
+# total. Aqui diz-se a base de dados completa de onde sai cada uma e a combinação que dá o mesmo valor; antes de se gravar, confirma-se
+# que os valores de Portugal são iguais nas duas em todos os anos (iguais_a_pagina).
+_NET = {"unit": "PC_IND", "ind_type": "IND_TOTAL"}
+BASES: dict[str, tuple[str, dict[str, str]]] = {
+    "tin00093": ("isoc_ci_ifp_iu", {"indic_is": "I_IUX", **_NET}),
+    "tin00094": ("isoc_ci_ac_i", {"indic_is": "I_IUEM", **_NET}),
+    "tin00098": ("isoc_ci_ac_i", {"indic_is": "I_IUSELL", **_NET}),
+    "tin00101": ("isoc_ci_ac_i", {"indic_is": "I_IHIF", **_NET}),
+    "tin00102": ("isoc_ci_ac_i", {"indic_is": "I_IUJOB", **_NET}),
+    "tin00103": ("isoc_ci_ac_i", {"indic_is": "I_IUOLC", **_NET}),
+    "tin00127": ("isoc_ci_ac_i", {"indic_is": "I_IUSNET", **_NET}),
+    "tin00110": ("isoc_ec_evaln2", {"indic_is": "E_ETURN", "unit": "PC_TURN", "size_emp": "GE10", "nace_r2": "C10-S951_X_K"}),
+    "tin00111": ("isoc_ec_eseln2", {"indic_is": "E_ESELL", "unit": "PC_ENT", "size_emp": "GE10", "nace_r2": "C10-S951_X_K"}),
+    "tesem040": ("nama_10_a10_e", {"unit": "PCH_PRE_PER", "na_item": "EMP_DC", "nace_r2": "TOTAL"}),
+    "tesem050": ("lfsi_emp_a", {"indic_em": "EMP_LFS", "unit": "PC_POP", "age": "Y55-64", "sex": "T"}),
+    "tesem070": ("lfsa_ergaed", {"unit": "PC", "age": "Y20-29", "sex": "T", "isced11": "TOTAL"}),
+    "tesem080": ("lfsa_ergaed", {"unit": "PC", "age": "Y20-64", "sex": "T", "isced11": "ED0-2"}),
+    "tesem090": ("lfsa_ergan", {"unit": "PC", "age": "Y20-64", "sex": "T", "citizen": "NEU27_2020_FOR"}),
+    "tesem210": ("ilc_li04", {"statinfo": "MED_EI", "wstatus": "UNE", "rskpovth": "B_60", "sex": "T", "age": "Y_GE18", "unit": "PC"}),
+    "tespm100": ("ilc_pnp3", {"sex": "T", "unit": "PC"}),
+    "tespn020": ("ilc_pnp2", {"sex": "T", "age": "Y_GE65"}),
+    "tepsr_spi110": ("ilc_li02", {"statinfo": "MED_EI", "rskpovth": "B_60", "sex": "T", "age": "Y_LT18", "unit": "PC"}),
+    "tsc00006": ("rd_p_femres", {"sectperf": "TOTAL", "unit": "PC_FTE"}),
+    "tps00103": ("spr_exp_pens", {"unit": "PC_GDP", "spdepm": "TOTAL", "spdepb": "TOTAL"}),
+    "tps00151": ("ilc_li07", {"statinfo": "MED_EI", "rskpovth": "B_60", "unit": "PC", "sex": "T", "age": "Y_GE18", "isced11": "ED0-2"}),
+    "tps00170": ("migr_resfirst", {"unit": "PER", "duration": "TOTAL", "citizen": "TOTAL", "reason": "TOTAL"}),
+    "tps00178": ("migr_pop3ctb", {"c_birth": "FOR", "age": "TOTAL", "unit": "NR", "sex": "T"}),
+    "tps00192": ("migr_asydcfsta", {"unit": "PER", "citizen": "EXT_EU27_2020", "sex": "T", "age": "TOTAL", "decision": "TOTAL"}),
+    "sdg_01_10": ("ilc_peps01n", {"unit": "PC", "sex": "T", "age": "TOTAL"}),
+    "sdg_10_30": ("ilc_li11", {"statinfo": "MED_EI", "rskpovth": "B_60", "sex": "T", "age": "TOTAL", "unit": "PC"}),
+    "cei_pc034": ("env_wasgen", {"unit": "KG_HAB", "hazard": "HAZ_NHAZ", "nace_r2": "TOTAL_HH", "waste": "TOTAL"}),
+    "cei_pc040": ("env_waspac", {"unit": "KG_HAB", "wst_oper": "GEN", "waste": "W1501"}),
+    "cei_pc050": ("env_waspac", {"unit": "KG_HAB", "wst_oper": "GEN", "waste": "W150102"}),
+    "tipsna50": ("nama_10_an6", {"unit": "PC_GDP", "asset10": "N111G"}),
+}
+# Dimensões e nomes que só estas bases têm
+NOMES_DIM_BASE = {"waste": "Tipo de resíduo", "hazard": "Perigosidade", "asset10": "Tipo de investimento", "spdepb": "Tipo de pensão", "decision": "Decisão",
+                  "duration": "Duração", "rskpovth": "Limiar de pobreza"}
+NOMES_BASE: dict[str, dict[str, str]] = {
+    "waste": {"W1501": "Todas as embalagens", "W150101": "Papel e cartão", "W150102": "Plástico", "W150103": "Madeira", "W150104": "Metal", "W150107": "Vidro", "W150199": "Outras",
+              "TOTAL": "Todos os resíduos", "W01-05": "Químicos e hospitalares", "W06": "Metal", "W071": "Vidro", "W072": "Papel e cartão", "W073": "Borracha", "W074": "Plástico", "W075": "Madeira",
+              "W076": "Têxteis", "W08A": "Equipamentos elétricos e outros", "W081": "Veículos em fim de vida", "W0841": "Pilhas e baterias", "W091": "Restos de comida", "W092": "Resíduos de plantas",
+              "W101": "Lixo doméstico e equiparado", "W103": "Refugo da triagem", "W11": "Lamas", "W121": "Obras e demolições", "W124": "Cinzas e escórias", "W126": "Solos"},
+    "hazard": {"HAZ_NHAZ": "Todos", "HAZ": "Perigosos", "NHAZ": "Não perigosos"},
+    "asset10": {"N11G": "Todo o investimento", "N111G": "Habitação", "N112G": "Outras construções", "N1131G": "Material de transporte", "N1132G": "Equipamento informático e de comunicações",
+                "N11OG": "Outras máquinas e equipamentos", "N115G": "Recursos biológicos cultivados", "N117G": "Propriedade intelectual"},
+    "spdepb": {"TOTAL": "Todas as pensões", "OLD": "Velhice", "AOLD": "Velhice antecipada", "PART": "Parciais", "DIS": "Invalidez", "SRV": "Sobrevivência",
+               "ERRC": "Reforma antecipada por incapacidade", "ERLM": "Reforma antecipada por desemprego"},
+    "decision": {"TOTAL": "Todas as decisões", "POS": "Positivas", "POS_RFG": "Estatuto de refugiado", "POS_HUM": "Razões humanitárias", "POS_SPROT": "Proteção subsidiária", "NEG": "Negativas"},
+    "reason": {"TOTAL": "Todos os motivos", "FAM": "Família", "EDUC": "Estudos", "EMP": "Trabalho", "OTH": "Outros motivos"},
+    "duration": {"TOTAL": "Qualquer duração", "M3-5": "De 3 a 5 meses", "M6-11": "De 6 a 11 meses", "M_GE12": "12 meses ou mais"},
+    "nace_r2": {"C10-S951_X_K": "Todas as atividades", "TOTAL_HH": "Atividades económicas e famílias", "EP_HH": "Famílias", "G-U_X_G4677": "Serviços", "C10-C12": "Alimentação, bebidas e tabaco",
+                "C13-C15": "Têxteis, vestuário e calçado", "C29_C30": "Automóveis e outro material de transporte", "D_E": "Energia, água e resíduos", "G45": "Comércio e reparação de automóveis",
+                "G46": "Comércio por grosso", "G47": "Comércio a retalho", "I55": "Alojamento", "L": "Imobiliário", "ICT": "Tecnologias de informação e comunicação"},
+    "size_emp": {"GE10": "10 ou mais pessoas"},
+    "sex": {"T": "Homens e mulheres"},
+}
+
+# Indicadores em que é a própria rubrica da tabela que se divide (a energia renovável por uso, os preços por tipo de bem…)
+ESPECIAIS: dict[str, dict[str, tuple[str, dict[str, str]]]] = {
+    "energia-renovavel": {"nrg_bal": ("Onde se usa", {"REN": "Total", "REN_ELC": "Eletricidade", "REN_TRA": "Transportes", "REN_HEAT_CL": "Aquecimento e arrefecimento"})},
+    "idade-mediana": {"indic_de": ("Sexo", {"MEDAGEPOP": "Total", "MMEDAGEPOP": "Homens", "FMEDAGEPOP": "Mulheres"})},
+    "populacao-com-65-ou-mais-anos": {"indic_de": ("Idade", {
+        "PC_Y65_MAX": "65 ou mais anos", "PC_Y0_14": "Dos 0 aos 14 anos", "PC_Y15_24": "Dos 15 aos 24 anos", "PC_Y25_49": "Dos 25 aos 49 anos", "PC_Y50_64": "Dos 50 aos 64 anos",
+        "PC_Y65_79": "Dos 65 aos 79 anos", "PC_Y80_MAX": "80 ou mais anos"})},
+    "nivel-de-precos": {"ppp_cat": ("Bens e serviços", {
+        "A01": "Consumo das famílias", "A0101": "Alimentação e bebidas não alcoólicas", "A01010101": "Pão e cereais", "A01010102": "Carne", "A01010103": "Peixe", "A01010104": "Leite, queijo e ovos",
+        "A01010105": "Azeite, óleos e gorduras", "A01010106": "Fruta, legumes e batatas", "A010201": "Bebidas alcoólicas", "A010202": "Tabaco", "A010301": "Roupa", "A010302": "Calçado",
+        "A0104": "Habitação, água, eletricidade e gás", "A010405": "Eletricidade, gás e outros combustíveis", "A010501": "Mobiliário", "A010503": "Eletrodomésticos", "A0106": "Saúde",
+        "A010701": "Automóveis e outros veículos", "A010703": "Transportes de passageiros", "A0108": "Comunicações", "A0109": "Lazer e cultura", "A0110": "Educação", "A0111": "Restaurantes e hotéis"})},
+    "contas-com-o-exterior": {"bop_item": ("Balança", {
+        "CA": "Balança corrente", "G": "Bens", "S": "Serviços", "IN1": "Rendimento primário (juros, dividendos, salários)", "IN2": "Rendimento secundário (remessas, transferências)",
+        "KA": "Balança de capital", "CKA": "Balança corrente e de capital"})},
+    "produtividade": {"na_item": ("Medida", {"NLPR_HW": "Por hora trabalhada", "NLPR_PER": "Por pessoa empregada"})},
+    "consumo-publico-em-percentagem-do-pib": {"na_item": ("Tipo de consumo", {"P3_S13": "Todo o consumo público", "P31_S13": "Individual (saúde, educação, apoio social)", "P32_S13": "Coletivo (defesa, justiça, segurança)"})},
+}
+
 # As componentes do PIB nas contas nacionais trimestrais (a despesa e, do lado da oferta, os ramos)
 CONTAS_PIB = "namq_10_gdp"
 COMPONENTES = {"B1GQ": "PIB", "P31_S14_S15": "Consumo das famílias", "P3_S13": "Consumo público", "P51G": "Investimento (FBCF)", "P6": "Exportações", "P7": "Importações",
                "P311_S14": "Bens duradouros das famílias", "P61": "Exportações de bens", "P62": "Exportações de serviços", "P71": "Importações de bens", "P72": "Importações de serviços"}
 
 
-def nomear(dim: str, cod: str, limiar: bool = False) -> tuple[str, str] | None:
+def nomear(dim: str, cod: str, limiar: bool = False, base: bool = False) -> tuple[str, str] | None:
     """O nome da categoria em português e, quando as há, o grupo a que pertence."""
+    if base and (n := NOMES_BASE.get(dim, {}).get(cod)):
+        return n, ""
     if dim == "age":
         n = nome_idade(cod)
         return (n, "") if n else None
@@ -239,7 +321,7 @@ def nomear(dim: str, cod: str, limiar: bool = False) -> tuple[str, str] | None:
     if dim == "na_item":
         n = TIPOS_IMPOSTO.get(cod) or COMPONENTES.get(cod)
         return (n, "") if n else None
-    if dim in ("partner", "citizen"):
+    if dim in ("partner", "citizen") or (base and dim == "c_birth" and re.fullmatch(r"[A-Z]{2}", cod)):
         if cod in AGREGADOS_PAIS:
             return AGREGADOS_PAIS[cod], ""
         return (f"@{cod}", "Países") if re.fullmatch(r"[A-Z]{2}", cod) else None  # @ES: o site põe o nome do país
@@ -247,7 +329,9 @@ def nomear(dim: str, cod: str, limiar: bool = False) -> tuple[str, str] | None:
     return (n, "") if n else None
 
 
-def divide(dim: str, dataset: str) -> bool:
+def divide(dim: str, dataset: str, base: bool = False) -> bool:
+    if base and dim in NOMES_DIM_BASE:
+        return True
     return dim in NOMES_DIM and (dim != "na_item" or dataset in ("gov_10a_taxag", CONTAS_PIB))
 
 
@@ -255,14 +339,14 @@ def _primeiro(v):
     return v[0] if isinstance(v, list) else v
 
 
-def _tabela(cliente: Cliente, dataset: str, filtros: dict) -> dict:
-    fixos = {k: str(_primeiro(v)) for k, v in filtros.items() if not divide(k, dataset) and k != "geo"}
+def _tabela(cliente: Cliente, dataset: str, filtros: dict, base: bool = False, especial: dict | None = None) -> dict:
+    fixos = {k: str(_primeiro(v)) for k, v in filtros.items() if not divide(k, dataset, base) and k != "geo" and k not in (especial or {})}
     params = {"format": "JSON", "lang": "en", "geo": "PT", "lastTimePeriod": "6", **fixos}
     r = cliente.obter(URL + dataset, params=params, tamanho_maximo=60_000_000)
     return json.loads(r.texto)
 
 
-def filtros_de(j: dict, filtros: dict, dataset: str = "") -> list[dict]:
+def filtros_de(j: dict, filtros: dict, dataset: str = "", da_base: bool = False, especial: dict | None = None) -> list[dict]:
     """As dimensões da resposta com mais do que uma categoria com valores, e o último valor de cada categoria (com as outras
     dimensões na categoria do indicador)."""
     ids, tamanhos, valores = j["id"], j["size"], j.get("value", {})
@@ -290,24 +374,27 @@ def filtros_de(j: dict, filtros: dict, dataset: str = "") -> list[dict]:
 
     saida = []
     for i, dim in enumerate(ids):
-        if not divide(dim, dataset) or bases[i] is None:
+        nome_esp, cats_esp = (especial or {}).get(dim, (None, {}))
+        if not (nome_esp or divide(dim, dataset, da_base)) or bases[i] is None:
             continue
         cod = {x: c for c, x in indice[i].items()}
         presentes = [cod[x] for x in sorted(com[i])]
         limiar = dim == "rskpovth" and "TOTAL" not in presentes
         cats, vistos = [], set()
         for c in ([bases[i]] if bases[i] in presentes else []) + [c for c in presentes if c != bases[i]]:
-            n = nomear(dim, c, limiar)
+            n = ((cats_esp[c], "") if c in cats_esp else None) if nome_esp else nomear(dim, c, limiar, da_base)
             if dim == "na_item" and dataset == CONTAS_PIB and c not in COMPONENTES:
                 continue
             if n and n[0] not in vistos:
                 vistos.add(n[0])
                 cats.append([c, n[0], n[1]] if n[1] else [c, n[0]])
+        if nome_esp:  # pela ordem da lista
+            cats.sort(key=lambda c: list(cats_esp).index(c[0]))
         if dim == "age" and len(cats) > MAX_CATEGORIAS:  # idades ano a ano: ficam os escalões
             cats = [c for c in cats if not re.fullmatch(r"Y\d+", c[0]) or c[0] == bases[i]]
         if len(cats) < 2 or cats[0][0] != bases[i]:
             continue
-        d = {"id": dim, "nome": "Componente" if dataset == CONTAS_PIB and dim == "na_item" else NOMES_DIM[dim], "categorias": cats}
+        d = {"id": dim, "nome": nome_esp or "Componente" if nome_esp or dataset == CONTAS_PIB and dim == "na_item" else (NOMES_DIM_BASE.get(dim) if da_base else None) or NOMES_DIM[dim], "categorias": cats}
         # O período mais recente em que o indicador e pelo menos metade das categorias têm valor
         melhor = None
         for t in tempos:
@@ -318,10 +405,73 @@ def filtros_de(j: dict, filtros: dict, dataset: str = "") -> list[dict]:
             n = sum(x is not None for x in linha)
             if linha[0] is not None and n > 1 and (melhor is None or n > 1.5 * melhor[0]):
                 melhor = (n, t, linha)
-        if melhor:
-            d["periodo"], d["valores"] = melhor[1], melhor[2]
+        if not melhor:  # nenhuma outra categoria tem valores na combinação do indicador: o filtro só daria páginas vazias
+            continue
+        d["periodo"], d["valores"] = melhor[1], melhor[2]
         saida.append(d)
     return saida
+
+
+def _da_pagina(codigo: str, ind: dict) -> dict[str, float]:
+    """Os valores de Portugal que a página mostra ao abrir (a mesma escolha de escolhasPorOmissao, em web/lib/eurostat.ts)."""
+    j = json.loads((RAIZ / "data" / "eurostat" / f"{codigo}.json").read_text(encoding="utf-8"))
+    dims, v = j["dimensoes"], j["valores"]
+    passo = [1] * len(dims)
+    for k in range(len(dims) - 2, -1, -1):
+        passo[k] = passo[k + 1] * len(dims[k + 1]["categorias"])
+    inicio, it = 0, None
+    for k, d in enumerate(dims):
+        cods = [c[0] for c in d["categorias"]]
+        if d["id"] == "time":
+            it = k
+            continue
+        vis = [c for c in cods if c not in ind.get("sem", {}).get(d["id"], [])]
+        pedida = "PT" if d["id"] == "geo" else ind.get("omissao", {}).get(d["id"])
+        e = pedida if pedida in cods else next((c for c in vis if c in ("TOTAL", "T")), None) or next((c for c in vis if d["id"] == "unit" and re.match(r"PC(_|$)", c)), vis[0])
+        inicio += cods.index(e) * passo[k]
+    ler = (lambda n: v.get(str(n))) if isinstance(v, dict) else (lambda n: v[n] if n < len(v) else None)
+    saida = {t[0]: ler(inicio + n * passo[it]) for n, t in enumerate(dims[it]["categorias"])}
+    return {t: x for t, x in saida.items() if x is not None}
+
+
+def iguais_a_pagina(cliente: Cliente, dataset: str, filtros: dict[str, str], pagina: dict[str, float]) -> bool:
+    """A combinação da base de dados dá, em todos os períodos comuns, o valor que a página mostra?"""
+    j = json.loads(cliente.obter(URL + dataset, params={"format": "JSON", "lang": "en", "geo": "PT", **filtros}, tamanho_maximo=60_000_000).texto)
+    if any(n != 1 for d, n in zip(j["id"], j["size"]) if d != "time"):
+        return False
+    tempo = {i: t for t, i in j["dimension"]["time"]["category"]["index"].items()}
+    v = j["value"].items() if isinstance(j["value"], dict) else enumerate(j["value"])
+    fonte = {tempo[int(k)]: x for k, x in v if x is not None}
+    comuns = [t for t in pagina if t in fonte]
+    return len(comuns) >= min(3, len(pagina)) and all(abs(pagina[t] - fonte[t]) <= 0.051 + abs(pagina[t]) * 1e-3 for t in comuns)
+
+
+def atualizar_base(cliente: Cliente | None = None) -> bool:
+    """Os filtros dos indicadores sem página própria, tirados das bases de dados completas (BASES)."""
+    cliente = cliente or Cliente(tempo_limite=120)
+    catalogo = json.loads(CATALOGO_BASE.read_text(encoding="utf-8"))["indicadores"]
+    antes = json.loads(SAIDA_BASE.read_text(encoding="utf-8")) if SAIDA_BASE.exists() else {}
+    saida, falhas = {}, []
+    for codigo, (dataset, filtros) in BASES.items():
+        if codigo not in catalogo:
+            continue
+        try:
+            if not iguais_a_pagina(cliente, dataset, filtros, _da_pagina(codigo, catalogo[codigo])):
+                falhas.append(f"{codigo}: {dataset} já não dá os valores da página")
+                continue
+            dims = filtros_de(_tabela(cliente, dataset, filtros, True), filtros, dataset, True)
+        except Exception as e:  # noqa: BLE001 - fica o que havia
+            falhas.append(f"{codigo}: {e}"[:160])
+            if codigo in antes:
+                saida[codigo] = antes[codigo]
+            continue
+        if dims:
+            saida[codigo] = {"dataset": dataset, "fixos": {k: v for k, v in filtros.items() if k not in {d["id"] for d in dims}}, "filtros": dims}
+    SAIDA_BASE.write_text(json.dumps(dict(sorted(saida.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Filtros do Eurostat sem página própria: {len(saida)} indicadores, {sum(len(v['filtros']) for v in saida.values())} filtros; {len(falhas)} falhas.")
+    for f in falhas:
+        print("  ", f)
+    return saida != antes
 
 
 def atualizar(cliente: Cliente | None = None) -> bool:
@@ -340,7 +490,8 @@ def atualizar(cliente: Cliente | None = None) -> bool:
             continue
         p = base["fonte"]["parametros"]
         try:
-            dims = filtros_de(_tabela(cliente, p["dataset"], p["filtros"]), p["filtros"], p["dataset"])
+            esp = ESPECIAIS.get(s["slug"])
+            dims = filtros_de(_tabela(cliente, p["dataset"], p["filtros"], especial=esp), p["filtros"], p["dataset"], especial=esp)
         except Exception as e:  # noqa: BLE001 - fica o que havia
             falhas.append(f"{s['slug']}: {e}"[:160])
             if s["slug"] in antes:

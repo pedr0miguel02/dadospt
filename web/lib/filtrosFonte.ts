@@ -15,8 +15,9 @@ type Cru = Record<string, {
   filtros: { id?: string; num?: number; nome: string; categorias: (string | number)[][]; periodo?: string; valores?: (number | null)[] }[];
 }>;
 
-const cache: Partial<Record<"eurostat" | "ine" | "bportugal", Cru>> = {};
-function ler(nome: "eurostat" | "ine" | "bportugal"): Cru {
+type Ficheiro = "eurostat" | "eurostat-base" | "ine" | "bportugal";
+const cache: Partial<Record<Ficheiro, Cru>> = {};
+function ler(nome: Ficheiro): Cru {
   if (!cache[nome]) {
     const f = path.join(process.cwd(), "..", "data", "filtros", `${nome}.json`);
     cache[nome] = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Cru) : {};
@@ -26,22 +27,28 @@ function ler(nome: "eurostat" | "ine" | "bportugal"): Cru {
 
 const textoEU = (p: string) => { const f = frequenciaDoPeriodo(p); return f ? periodoLongo(p, f) : p; };
 
+function doEurostat(eu: Cru[string]): FiltrosIndicador {
+  return {
+    origem: { tipo: "eurostat", dataset: eu.dataset!, fixos: eu.fixos ?? {}, escala: eu.escala ?? 1 },
+    filtros: eu.filtros.map((f): FiltroFonte => ({
+      id: f.id!, nome: f.nome,
+      categorias: f.categorias.map((c): CategoriaFiltro => {
+        const nome = String(c[1]);
+        return { cod: String(c[0]), nome: nome.startsWith("@") ? nomeGeo(nome.slice(1)) : nome, ...(c[2] ? { grupo: String(c[2]) } : {}) };
+      }),
+      ...(f.periodo && f.valores ? { ultimo: { periodo: textoEU(f.periodo), valores: f.valores.map((v) => (v === null ? null : v * (eu.escala ?? 1))) } } : {}),
+    })),
+  };
+}
+
+/** Os filtros dos indicadores do Eurostat sem página própria, tirados das bases de dados completas. */
+export const codigosEurostatBase = (): string[] => Object.keys(ler("eurostat-base"));
+export const filtrosEurostatBase = (codigo: string): FiltrosIndicador | null => { const f = ler("eurostat-base")[codigo]; return f ? doEurostat(f) : null; };
+
 /** Os filtros da fonte de um indicador com página própria, ou null quando a fonte só publica o que a página já mostra. */
 export function filtrosDoIndicador(slug: string, pontos: Ponto[] = []): FiltrosIndicador | null {
   const eu = ler("eurostat")[slug];
-  if (eu) {
-    return {
-      origem: { tipo: "eurostat", dataset: eu.dataset!, fixos: eu.fixos ?? {}, escala: eu.escala ?? 1 },
-      filtros: eu.filtros.map((f): FiltroFonte => ({
-        id: f.id!, nome: f.nome,
-        categorias: f.categorias.map((c): CategoriaFiltro => {
-          const nome = String(c[1]);
-          return { cod: String(c[0]), nome: nome.startsWith("@") ? nomeGeo(nome.slice(1)) : nome, ...(c[2] ? { grupo: String(c[2]) } : {}) };
-        }),
-        ...(f.periodo && f.valores ? { ultimo: { periodo: textoEU(f.periodo), valores: f.valores.map((v) => (v === null ? null : v * (eu.escala ?? 1))) } } : {}),
-      })),
-    };
-  }
+  if (eu) return doEurostat(eu);
   const bp = ler("bportugal")[slug];
   if (bp && existsSync(path.join(process.cwd(), "..", "data", "filtros", `bp-${slug}.json`))) {
     return {

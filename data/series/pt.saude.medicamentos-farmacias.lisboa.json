@@ -1,0 +1,1198 @@
+{
+  "id": "pt.saude.medicamentos-farmacias.lisboa",
+  "slug": null,
+  "nome": "Despesa do SNS com medicamentos nas farmácias (Lisboa e Vale do Tejo)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Lisboa e Vale do Tejo",
+  "rotulo_categoria": null,
+  "explicacao": "Parte do preço dos medicamentos receitados e vendidos nas farmácias que é paga pelo SNS, em cada mês, em Portugal continental. A outra vista mostra a parte paga pelos utentes.",
+  "como_ler": "O Portal da Transparência do SNS publica estes valores por região de saúde, sem um total do país: o total mostrado aqui é a soma, feita por nós, das cinco regiões. Não inclui os medicamentos dados nos hospitais. Os meses com mais dias úteis têm mais vendas, por isso a comparação é feita com o mesmo mês do ano anterior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "milhões de euros",
+  "casas": 1,
+  "agregacao": "soma",
+  "frequencias": {},
+  "rotulo_vista": "Pago pelo SNS",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "mensal",
+  "ajustada_sazonalidade": false,
+  "comparacao": "ano_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/despesa-com-medicamentos-no-ambulatorio-sns/",
+    "citacao": "Portal da Transparência do SNS, Despesa com Medicamentos no Ambulatório, encargos do SNS (convertido de euros para milhões de euros); total de Portugal continental somado por nós a partir dos valores publicados por região (Lisboa e Vale do Tejo)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "despesa-com-medicamentos-no-ambulatorio-sns",
+          "data": "tempo",
+          "unidade": "regiao",
+          "campos": [
+            "encargos_sns_ambulatorio",
+            "encargos_utentes_ambulatorio"
+          ]
+        }
+      ]
+    },
+    "escala": 1e-06
+  },
+  "datas": {
+    "ultimo_periodo": "2026-09",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-22T16:49:58Z",
+    "ultima_verificacao": "2026-12-22T16:49:58Z",
+    "ultima_tentativa": "2026-12-22T16:49:58Z",
+    "proxima_publicacao_esperada": "2027-01-29",
+    "entrou_no_site": "2026-12-22T16:49:58Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2011-01",
+      "valor": 36.41228104,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-02",
+      "valor": 36.11554196,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-03",
+      "valor": 40.33681341,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-04",
+      "valor": 36.17173488,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-05",
+      "valor": 40.57300613,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-06",
+      "valor": 39.78882107,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-07",
+      "valor": 40.5155697,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-08",
+      "valor": 34.40235198,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-09",
+      "valor": 36.85993113,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-10",
+      "valor": 37.42952311,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-11",
+      "valor": 37.44489523,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2011-12",
+      "valor": 41.15311563,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-01",
+      "valor": 36.53354103,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-02",
+      "valor": 34.78917544,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-03",
+      "valor": 38.07825789,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-04",
+      "valor": 32.97055723,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-05",
+      "valor": 35.99455885,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-06",
+      "valor": 31.85020881,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-07",
+      "valor": 32.60940307,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-08",
+      "valor": 30.13035717,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-09",
+      "valor": 30.62446397,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-10",
+      "valor": 34.59647948,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-11",
+      "valor": 32.17129909,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2012-12",
+      "valor": 32.8624714,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-01",
+      "valor": 32.25673459,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-02",
+      "valor": 29.63794265,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-03",
+      "valor": 31.35745778,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-04",
+      "valor": 35.59708023,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-05",
+      "valor": 36.88412719,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-06",
+      "valor": 32.66694732,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-07",
+      "valor": 36.5081519,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-08",
+      "valor": 30.92645415,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-09",
+      "valor": 32.46851197,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-10",
+      "valor": 36.56582942,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-11",
+      "valor": 35.2564594,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2013-12",
+      "valor": 35.28048931,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-01",
+      "valor": 36.57006274,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-02",
+      "valor": 33.23383417,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-03",
+      "valor": 34.89907071,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-04",
+      "valor": 33.05367083,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-05",
+      "valor": 35.20128741,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-06",
+      "valor": 32.59775565,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-07",
+      "valor": 35.80091864,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-08",
+      "valor": 29.43364977,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-09",
+      "valor": 33.05536083,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-10",
+      "valor": 36.1193897,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-11",
+      "valor": 33.41158309,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2014-12",
+      "valor": 35.55478122,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-01",
+      "valor": 35.56426898,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-02",
+      "valor": 32.82446853,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-03",
+      "valor": 35.59206075,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-04",
+      "valor": 34.22985222,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-05",
+      "valor": 33.92891912,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-06",
+      "valor": 33.76219846,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-07",
+      "valor": 36.32804448,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-08",
+      "valor": 30.16970945,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-09",
+      "valor": 33.31729598,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-10",
+      "valor": 36.09533018,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-11",
+      "valor": 34.42905049,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2015-12",
+      "valor": 36.00924043,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-01",
+      "valor": 34.5137658,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-02",
+      "valor": 33.84773065,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-03",
+      "valor": 35.9865861,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-04",
+      "valor": 34.58615263,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-05",
+      "valor": 35.50733201,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-06",
+      "valor": 33.96404101,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-07",
+      "valor": 34.7564192,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-08",
+      "valor": 31.40524623,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-09",
+      "valor": 33.26214433,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-10",
+      "valor": 35.08683276,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-11",
+      "valor": 35.35559279,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2016-12",
+      "valor": 35.60537847,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-01",
+      "valor": 35.85333989,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-02",
+      "valor": 32.79464517,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-03",
+      "valor": 38.16658776,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-04",
+      "valor": 32.73553475,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-05",
+      "valor": 36.56019294,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-06",
+      "valor": 34.7173376,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-07",
+      "valor": 36.15863201,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-08",
+      "valor": 32.00703603,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-09",
+      "valor": 34.00236472,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-10",
+      "valor": 35.56316798,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-11",
+      "valor": 35.83062119,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2017-12",
+      "valor": 34.71167175,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-01",
+      "valor": 37.25403346,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-02",
+      "valor": 33.29358096,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-03",
+      "valor": 36.90213067,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-04",
+      "valor": 36.03860363,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-05",
+      "valor": 36.70084105,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-06",
+      "valor": 35.82014213,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-07",
+      "valor": 37.72544515,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-08",
+      "valor": 32.65226077,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-09",
+      "valor": 33.59043251,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-10",
+      "valor": 39.05384968,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-11",
+      "valor": 38.36955378,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2018-12",
+      "valor": 37.97208177,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-01",
+      "valor": 22.23956845,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-02",
+      "valor": 36.82412333,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-03",
+      "valor": 37.32781037,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-04",
+      "valor": 36.60211258,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-05",
+      "valor": 40.38721208,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-06",
+      "valor": 35.31387739,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-07",
+      "valor": 41.2259966,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-08",
+      "valor": 34.72413785,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-09",
+      "valor": 35.20644644,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-10",
+      "valor": 40.83200942,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-11",
+      "valor": 38.70721742,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2019-12",
+      "valor": 39.46832403,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-01",
+      "valor": 40.92419788,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-02",
+      "valor": 38.44453643,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-03",
+      "valor": 50.34672367,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-04",
+      "valor": 34.63233365,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-05",
+      "valor": 33.71759534,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-06",
+      "valor": 35.50395847,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-07",
+      "valor": 39.68482067,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-08",
+      "valor": 32.85615852,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-09",
+      "valor": 36.66303751,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-10",
+      "valor": 39.89486758,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-11",
+      "valor": 39.14573248,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2020-12",
+      "valor": 39.02329389,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-01",
+      "valor": 39.82171525,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-02",
+      "valor": 36.222848,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-03",
+      "valor": 41.04037674,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-04",
+      "valor": 38.452282,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-05",
+      "valor": 39.61931651,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-06",
+      "valor": 39.09043706,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-07",
+      "valor": 42.53241185,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-08",
+      "valor": 37.20065462,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-09",
+      "valor": 39.85261765,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-10",
+      "valor": 42.09305692,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-11",
+      "valor": 43.47506463,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2021-12",
+      "valor": 43.40280892,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-01",
+      "valor": 42.32875988,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-02",
+      "valor": 40.18952429,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-03",
+      "valor": 46.51733333,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-04",
+      "valor": 42.12267885,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-05",
+      "valor": 45.47106638,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-06",
+      "valor": 43.31691416,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-07",
+      "valor": 45.14507259,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-08",
+      "valor": 41.7559388,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-09",
+      "valor": 43.99225061,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-10",
+      "valor": 48.60064912,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-11",
+      "valor": 46.07219994,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2022-12",
+      "valor": 45.12180462,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-01",
+      "valor": 45.36438936,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-02",
+      "valor": 41.43590171,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-03",
+      "valor": 47.07793729,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-04",
+      "valor": 42.32320998,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-05",
+      "valor": 47.77497228,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-06",
+      "valor": 44.33890011,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-07",
+      "valor": 46.82184078,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-08",
+      "valor": 41.62817683,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-09",
+      "valor": 43.77158039,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-10",
+      "valor": 45.68618873,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-11",
+      "valor": 44.45337308,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2023-12",
+      "valor": 44.56658971,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-01",
+      "valor": 46.33341325,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-02",
+      "valor": 43.27264481,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-03",
+      "valor": 45.29785987,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-04",
+      "valor": 47.68862664,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-05",
+      "valor": 47.97301029,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-06",
+      "valor": 44.74499062,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-07",
+      "valor": 49.32505094,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-08",
+      "valor": 43.89352387,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-09",
+      "valor": 45.35472969,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-10",
+      "valor": 50.56039012,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-11",
+      "valor": 48.45143636,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2024-12",
+      "valor": 49.65683827,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-01",
+      "valor": 52.63130733,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-02",
+      "valor": 48.18596574,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-03",
+      "valor": 52.12309279,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-04",
+      "valor": 51.31755343,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-05",
+      "valor": 55.10826885,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-06",
+      "valor": 50.60138072,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-07",
+      "valor": 56.02153802,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-08",
+      "valor": 48.59337706,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-09",
+      "valor": 53.40424355,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-10",
+      "valor": 55.99026155,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-11",
+      "valor": 53.36016627,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025-12",
+      "valor": 54.54056597,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-01",
+      "valor": 57.21877105,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 52.16644707,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor": 58.48559928,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 56.48146359,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor": 56.08867119,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor": 54.92169049,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 59.27074647,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 50.66658743,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 54.61710439,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1503f263186fd691"
+}

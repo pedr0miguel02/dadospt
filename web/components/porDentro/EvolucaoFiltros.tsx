@@ -19,6 +19,8 @@ import type { GrupoCliente, SerieCliente, VistaCliente } from "@/lib/tipos";
 
 import "./porDentro.css";
 
+/** Categorias com ordem própria (idades, escolaridade, escalões); as outras comparam-se a partir das que têm o valor mais alto. */
+const COM_ORDEM = /^idade|etário|escolaridade|escalão|dimensão|nível|consumo|tempo|frequência|ciclo|duração/i;
 const AO_LADO = 5; // linhas ligadas ao comparar; as outras ficam nos botões ou na lista
 const MAX_LADO = 40;
 
@@ -97,7 +99,10 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
     setEstado("a ler");
     const rotulo = Object.keys(omissao).filter((k) => escolhas[k] !== omissao[k]).map((k) => nomeDe(k, escolhas[k])).join(", ");
     const doFiltro = dados.filtros.find((f) => f.id === lado) ?? null;
-    const outras = doFiltro ? doFiltro.categorias.filter((c) => c.cod !== escolhas[doFiltro.id]).slice(0, MAX_LADO) : [];
+    const ultimoDe = (cod: string) => { const v = /^total$/i.test(doFiltro?.categorias.find((c) => c.cod === cod)?.nome ?? "") ? null : doFiltro?.ultimo?.valores[doFiltro.categorias.findIndex((c) => c.cod === cod)]; return typeof v === "number" ? v : -Infinity; };
+    const irmas = doFiltro ? doFiltro.categorias.filter((c) => c.cod !== escolhas[doFiltro.id]) : [];
+    if (doFiltro?.ultimo && irmas.length > AO_LADO && !COM_ORDEM.test(doFiltro.nome) && !irmas.some((c) => c.grupo && c.grupo !== "Países")) irmas.sort((a, b) => ultimoDe(b.cod) - ultimoDe(a.cod));
+    const outras = irmas.slice(0, MAX_LADO);
     const molde = { frequencias: {}, comoLer: null, alvo: null, fonte: { ...pagina.fonte, urlValor: null } };
     const prefixo = `filtro.${pagina.id}`;
 

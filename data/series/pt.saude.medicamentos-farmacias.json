@@ -4,8 +4,26 @@
   "nome": "Despesa do SNS com medicamentos nas farmácias",
   "pergunta": "Quanto paga o SNS pelos medicamentos comprados nas farmácias?",
   "tema": "saude",
-  "comparacoes": [],
-  "grupos_comparacao": [],
+  "comparacoes": [
+    "pt.saude.medicamentos-farmacias.norte",
+    "pt.saude.medicamentos-farmacias.centro",
+    "pt.saude.medicamentos-farmacias.lisboa",
+    "pt.saude.medicamentos-farmacias.alentejo",
+    "pt.saude.medicamentos-farmacias.algarve"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Região de saúde",
+      "ids": [
+        "pt.saude.medicamentos-farmacias.norte",
+        "pt.saude.medicamentos-farmacias.centro",
+        "pt.saude.medicamentos-farmacias.lisboa",
+        "pt.saude.medicamentos-farmacias.alentejo",
+        "pt.saude.medicamentos-farmacias.algarve"
+      ],
+      "parte_do_total": true
+    }
+  ],
   "rotulo": "Continente",
   "rotulo_categoria": null,
   "explicacao": "Parte do preço dos medicamentos receitados e vendidos nas farmácias que é paga pelo SNS, em cada mês, em Portugal continental. A outra vista mostra a parte paga pelos utentes.",
@@ -55,8 +73,8 @@
     "ultimo_periodo": "2026-09",
     "publicado_pela_fonte": null,
     "recolhido_em": "2026-12-04T19:45:56Z",
-    "ultima_verificacao": "2026-12-22T14:17:47Z",
-    "ultima_tentativa": "2026-12-22T14:17:47Z",
+    "ultima_verificacao": "2026-12-22T16:49:35Z",
+    "ultima_tentativa": "2026-12-22T16:49:35Z",
     "proxima_publicacao_esperada": "2027-01-29"
   },
   "estado": "ok",

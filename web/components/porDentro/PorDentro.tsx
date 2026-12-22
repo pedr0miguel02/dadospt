@@ -15,7 +15,7 @@ import "./porDentro.css";
 
 const MAX_LINHAS = 9;
 /** Filtros com ordem própria (idades, escolaridade, escalões): não se ordenam pelo valor. */
-const COM_ORDEM = /idade|etário|escolaridade|escalão|dimensão|nível|consumo|tempo|frequência|estado de saúde|ciclo/i;
+const COM_ORDEM = /^idade|a partir de que idade|etário|escolaridade|escalão|dimensão|nível|consumo|tempo|frequência|estado de saúde|ciclo/i;
 
 /** As idades que a fonte publica sobrepõem-se («15 aos 24», «15 aos 29»…): fica a sequência de escalões seguidos mais completa. */
 function seguidas<T extends { nome: string }>(linhas: T[]): T[] {
@@ -51,7 +51,7 @@ function ParSexo({ linhas, total, fmt, unidade, casas, onEscolher }: { linhas: {
   const homem = linhas.find((l) => /^homens/i.test(l.nome)) ?? linhas[0], mulher = linhas.find((l) => l !== homem)!;
   const dica = (l: { nome: string; v: number }) => `${l.nome}: ${numero(l.v, casas)} ${unidade}`;
   // Também são partes as taxas em que os dois somam o total (médicos por 100 mil habitantes, por exemplo)
-  const partes = total === null || Math.abs(homem.v + mulher.v - total) < Math.abs(total) * 0.012;
+  const partes = total !== null && Math.abs(homem.v + mulher.v - total) < Math.abs(total) * 0.012;
   if (partes && homem.v > 0 && mulher.v > 0) {
     const p = (homem.v / (homem.v + mulher.v)) * 100;
     return (
@@ -92,6 +92,9 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
   if (linhas.length < 2) linhas = f.categorias.map((c, i) => ({ ...c, v: valores[i], i })).filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null);
   if (!linhas.length) return null;
   if (/idade|etário/i.test(f.nome) && !/nacionalidade/i.test(f.nome)) linhas = seguidas(linhas);
+  // Se o indicador é só uma parte (os de fora da UE, um grupo de idades), o total não entra na lista das partes
+  const partes = linhas.filter((l) => !/^(total|tod[oa]s?)\b/i.test(l.nome));
+  if (partes.length > 1) linhas = partes;
   // Os países vão do que tem mais para o que tem menos
   if (/nacionalidade|naturalidade|^país/i.test(f.nome)) linhas = linhas.map((l) => ({ ...l, grupo: undefined }));
   if (!COM_ORDEM.test(f.nome) && !linhas.some((l) => l.grupo)) linhas = [...linhas].sort((a, b) => b.v - a.v);
@@ -110,7 +113,7 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
         <button type="button" onClick={() => mandar(f.id, null)}>Ver a evolução</button>
       </header>
       {sexo ? (
-        <ParSexo linhas={linhas} total={taxa ? total : null} fmt={fmt} unidade={unidade} casas={casas} onEscolher={(c) => mandar(f.id, c)} />
+        <ParSexo linhas={linhas} total={total} fmt={fmt} unidade={unidade} casas={casas} onEscolher={(c) => mandar(f.id, c)} />
       ) : (
         <ol className="pdt-linhas">
           {mostradas.map((l, k) => (
@@ -130,7 +133,7 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
       )}
       <footer>
         {taxa && !sexo && <span className="pdt-chave"><i aria-hidden="true" />{f.categorias[iBase]?.nome}: {fmt(total)}</span>}
-        {taxa && sexo && <span className="pdt-chave">Total: {fmt(total)}</span>}
+        {sexo && <span className="pdt-chave">Total: {fmt(total)}</span>}
         {linhas.length > MAX_LINHAS && <button type="button" className="pdt-mais" onClick={() => setTudo((t) => !t)}>{tudo ? "Mostrar menos" : `Ver as ${linhas.length} categorias`}</button>}
         <span className="pdt-periodo">{f.ultimo!.periodo}</span>
       </footer>

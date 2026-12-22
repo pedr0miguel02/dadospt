@@ -183,6 +183,10 @@ def main(argv: list[str] | None = None) -> int:
                 m.atualizar()
             except Exception as e:  # noqa: BLE001 - as outras fontes seguem; fica o que havia
                 print(f"::warning::{m.__name__} falhou ({e}); ficam os filtros anteriores.")
+        try:
+            filtros_eurostat.atualizar_base()
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::filtros dos indicadores sem página própria falharam ({e}); ficam os anteriores.")
         return 0
 
     if args.comando == "contas-historico":

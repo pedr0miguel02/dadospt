@@ -8129,6 +8129,12 @@ series:
         nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Dão-Lafões": "Viseu Dão-Lafões", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Vila Nova de Gaia/Espinho": "Gaia / Espinho", "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra", "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: no_de_consultas_medicas_total}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/01_sica_evolucao-mensal-das-consultas-medicas-hospitalares/
+    variantes:
+      dimensao: uls
+      titulo: Hospital
+      parte_do_total: true
+      valores: {"Alto Ave": "Alto Ave", "Alto Minho": "Alto Minho", "Barcelos / Esposende": "Barcelos / Esposende", "Braga": "Braga", "Entre Douro e Vouga": "Entre Douro e Vouga", "Gaia / Espinho": "Gaia / Espinho", "Matosinhos": "Matosinhos", "Médio Ave": "Médio Ave", "Nordeste": "Nordeste", "Póvoa Varzim / Vila Conde": "Póvoa Varzim / Vila Conde", "Santo António": "Santo António", "São João": "São João", "Trás-os-Montes Alto Douro": "Trás-os-Montes Alto Douro", "Tâmega e Sousa": "Tâmega e Sousa", "Baixo Mondego": "Baixo Mondego", "Castelo Branco": "Castelo Branco", "Coimbra": "Coimbra", "Cova da Beira": "Cova da Beira", "Guarda": "Guarda", "Região de Aveiro": "Região de Aveiro", "Região de Leiria": "Região de Leiria", "Viseu Dão-Lafões": "Viseu Dão-Lafões", "Almada / Seixal": "Almada / Seixal", "Amadora / Sintra": "Amadora / Sintra", "Arco Ribeirinho": "Arco Ribeirinho", "Arrábida": "Arrábida", "Estuário do Tejo": "Estuário do Tejo", "Lezíria": "Lezíria", "Lisboa Ocidental": "Lisboa Ocidental", "Loures / Odivelas": "Loures / Odivelas", "Médio Tejo": "Médio Tejo", "Oeste": "Oeste", "Santa Maria": "Santa Maria", "São José": "São José", "Alentejo Central": "Alentejo Central", "Alto Alentejo": "Alto Alentejo", "Baixo Alentejo": "Baixo Alentejo", "Litoral Alentejano": "Litoral Alentejano", "Algarve": "Algarve", "Hospital de Cascais": "Hospital de Cascais", "IPO Coimbra": "IPO Coimbra", "IPO Lisboa": "IPO Lisboa", "IPO Porto": "IPO Porto"}
+      sufixos: {"Alto Ave": "alto-ave", "Alto Minho": "alto-minho", "Barcelos / Esposende": "barcelos-esposende", "Braga": "braga", "Entre Douro e Vouga": "entre-douro-e-vouga", "Gaia / Espinho": "gaia-espinho", "Matosinhos": "matosinhos", "Médio Ave": "medio-ave", "Nordeste": "nordeste", "Póvoa Varzim / Vila Conde": "povoa-varzim-vila-conde", "Santo António": "santo-antonio", "São João": "sao-joao", "Trás-os-Montes Alto Douro": "tras-os-montes-alto-douro", "Tâmega e Sousa": "tamega-e-sousa", "Baixo Mondego": "baixo-mondego", "Castelo Branco": "castelo-branco", "Coimbra": "coimbra", "Cova da Beira": "cova-da-beira", "Guarda": "guarda", "Região de Aveiro": "regiao-de-aveiro", "Região de Leiria": "regiao-de-leiria", "Viseu Dão-Lafões": "viseu-dao-lafoes", "Almada / Seixal": "almada-seixal", "Amadora / Sintra": "amadora-sintra", "Arco Ribeirinho": "arco-ribeirinho", "Arrábida": "arrabida", "Estuário do Tejo": "estuario-do-tejo", "Lezíria": "leziria", "Lisboa Ocidental": "lisboa-ocidental", "Loures / Odivelas": "loures-odivelas", "Médio Tejo": "medio-tejo", "Oeste": "oeste", "Santa Maria": "santa-maria", "São José": "sao-jose", "Alentejo Central": "alentejo-central", "Alto Alentejo": "alto-alentejo", "Baixo Alentejo": "baixo-alentejo", "Litoral Alentejano": "litoral-alentejano", "Algarve": "algarve", "Hospital de Cascais": "hospital-de-cascais", "IPO Coimbra": "ipo-coimbra", "IPO Lisboa": "ipo-lisboa", "IPO Porto": "ipo-porto"}
     por_confirmar: false
 
   - id: pt.saude.consultas-hospitais-primeiras
@@ -8189,6 +8195,12 @@ series:
         nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Dão-Lafões": "Viseu Dão-Lafões", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Vila Nova de Gaia/Espinho": "Gaia / Espinho", "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra", "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: no_intervencoes_cirurgicas_programadas}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/intervencoes-cirurgicas/
+    variantes:
+      dimensao: uls
+      titulo: Hospital
+      parte_do_total: true
+      valores: {"Alto Ave": "Alto Ave", "Alto Minho": "Alto Minho", "Barcelos / Esposende": "Barcelos / Esposende", "Braga": "Braga", "Entre Douro e Vouga": "Entre Douro e Vouga", "Gaia / Espinho": "Gaia / Espinho", "Matosinhos": "Matosinhos", "Médio Ave": "Médio Ave", "Nordeste": "Nordeste", "Póvoa Varzim / Vila Conde": "Póvoa Varzim / Vila Conde", "Santo António": "Santo António", "São João": "São João", "Trás-os-Montes Alto Douro": "Trás-os-Montes Alto Douro", "Tâmega e Sousa": "Tâmega e Sousa", "Baixo Mondego": "Baixo Mondego", "Castelo Branco": "Castelo Branco", "Coimbra": "Coimbra", "Cova da Beira": "Cova da Beira", "Guarda": "Guarda", "Região de Aveiro": "Região de Aveiro", "Região de Leiria": "Região de Leiria", "Viseu Dão-Lafões": "Viseu Dão-Lafões", "Almada / Seixal": "Almada / Seixal", "Amadora / Sintra": "Amadora / Sintra", "Arco Ribeirinho": "Arco Ribeirinho", "Arrábida": "Arrábida", "Estuário do Tejo": "Estuário do Tejo", "Lezíria": "Lezíria", "Lisboa Ocidental": "Lisboa Ocidental", "Loures / Odivelas": "Loures / Odivelas", "Médio Tejo": "Médio Tejo", "Oeste": "Oeste", "Santa Maria": "Santa Maria", "São José": "São José", "Alentejo Central": "Alentejo Central", "Alto Alentejo": "Alto Alentejo", "Baixo Alentejo": "Baixo Alentejo", "Litoral Alentejano": "Litoral Alentejano", "Algarve": "Algarve", "Hospital de Cascais": "Hospital de Cascais", "IPO Coimbra": "IPO Coimbra", "IPO Lisboa": "IPO Lisboa", "IPO Porto": "IPO Porto"}
+      sufixos: {"Alto Ave": "alto-ave", "Alto Minho": "alto-minho", "Barcelos / Esposende": "barcelos-esposende", "Braga": "braga", "Entre Douro e Vouga": "entre-douro-e-vouga", "Gaia / Espinho": "gaia-espinho", "Matosinhos": "matosinhos", "Médio Ave": "medio-ave", "Nordeste": "nordeste", "Póvoa Varzim / Vila Conde": "povoa-varzim-vila-conde", "Santo António": "santo-antonio", "São João": "sao-joao", "Trás-os-Montes Alto Douro": "tras-os-montes-alto-douro", "Tâmega e Sousa": "tamega-e-sousa", "Baixo Mondego": "baixo-mondego", "Castelo Branco": "castelo-branco", "Coimbra": "coimbra", "Cova da Beira": "cova-da-beira", "Guarda": "guarda", "Região de Aveiro": "regiao-de-aveiro", "Região de Leiria": "regiao-de-leiria", "Viseu Dão-Lafões": "viseu-dao-lafoes", "Almada / Seixal": "almada-seixal", "Amadora / Sintra": "amadora-sintra", "Arco Ribeirinho": "arco-ribeirinho", "Arrábida": "arrabida", "Estuário do Tejo": "estuario-do-tejo", "Lezíria": "leziria", "Lisboa Ocidental": "lisboa-ocidental", "Loures / Odivelas": "loures-odivelas", "Médio Tejo": "medio-tejo", "Oeste": "oeste", "Santa Maria": "santa-maria", "São José": "sao-jose", "Alentejo Central": "alentejo-central", "Alto Alentejo": "alto-alentejo", "Baixo Alentejo": "baixo-alentejo", "Litoral Alentejano": "litoral-alentejano", "Algarve": "algarve", "Hospital de Cascais": "hospital-de-cascais", "IPO Coimbra": "ipo-coimbra", "IPO Lisboa": "ipo-lisboa", "IPO Porto": "ipo-porto"}
     por_confirmar: false
 
   - id: pt.saude.cirurgias-urgentes
@@ -8250,6 +8262,12 @@ series:
         nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Dão-Lafões": "Viseu Dão-Lafões", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Vila Nova de Gaia/Espinho": "Gaia / Espinho", "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra", "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: no_de_partos}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/partos-e-cesarianas/
+    variantes:
+      dimensao: uls
+      titulo: Hospital
+      parte_do_total: true
+      valores: {"Alto Ave": "Alto Ave", "Alto Minho": "Alto Minho", "Braga": "Braga", "Entre Douro e Vouga": "Entre Douro e Vouga", "Gaia / Espinho": "Gaia / Espinho", "Matosinhos": "Matosinhos", "Médio Ave": "Médio Ave", "Nordeste": "Nordeste", "Póvoa Varzim / Vila Conde": "Póvoa Varzim / Vila Conde", "Santo António": "Santo António", "São João": "São João", "Trás-os-Montes Alto Douro": "Trás-os-Montes Alto Douro", "Tâmega e Sousa": "Tâmega e Sousa", "Castelo Branco": "Castelo Branco", "Coimbra": "Coimbra", "Cova da Beira": "Cova da Beira", "Guarda": "Guarda", "Região de Aveiro": "Região de Aveiro", "Região de Leiria": "Região de Leiria", "Viseu Dão-Lafões": "Viseu Dão-Lafões", "Almada / Seixal": "Almada / Seixal", "Amadora / Sintra": "Amadora / Sintra", "Arco Ribeirinho": "Arco Ribeirinho", "Arrábida": "Arrábida", "Estuário do Tejo": "Estuário do Tejo", "Lezíria": "Lezíria", "Lisboa Ocidental": "Lisboa Ocidental", "Loures / Odivelas": "Loures / Odivelas", "Médio Tejo": "Médio Tejo", "Oeste": "Oeste", "Santa Maria": "Santa Maria", "São José": "São José", "Alentejo Central": "Alentejo Central", "Alto Alentejo": "Alto Alentejo", "Baixo Alentejo": "Baixo Alentejo", "Algarve": "Algarve", "Hospital de Cascais": "Hospital de Cascais"}
+      sufixos: {"Alto Ave": "alto-ave", "Alto Minho": "alto-minho", "Braga": "braga", "Entre Douro e Vouga": "entre-douro-e-vouga", "Gaia / Espinho": "gaia-espinho", "Matosinhos": "matosinhos", "Médio Ave": "medio-ave", "Nordeste": "nordeste", "Póvoa Varzim / Vila Conde": "povoa-varzim-vila-conde", "Santo António": "santo-antonio", "São João": "sao-joao", "Trás-os-Montes Alto Douro": "tras-os-montes-alto-douro", "Tâmega e Sousa": "tamega-e-sousa", "Castelo Branco": "castelo-branco", "Coimbra": "coimbra", "Cova da Beira": "cova-da-beira", "Guarda": "guarda", "Região de Aveiro": "regiao-de-aveiro", "Região de Leiria": "regiao-de-leiria", "Viseu Dão-Lafões": "viseu-dao-lafoes", "Almada / Seixal": "almada-seixal", "Amadora / Sintra": "amadora-sintra", "Arco Ribeirinho": "arco-ribeirinho", "Arrábida": "arrabida", "Estuário do Tejo": "estuario-do-tejo", "Lezíria": "leziria", "Lisboa Ocidental": "lisboa-ocidental", "Loures / Odivelas": "loures-odivelas", "Médio Tejo": "medio-tejo", "Oeste": "oeste", "Santa Maria": "santa-maria", "São José": "sao-jose", "Alentejo Central": "alentejo-central", "Alto Alentejo": "alto-alentejo", "Baixo Alentejo": "baixo-alentejo", "Algarve": "algarve", "Hospital de Cascais": "hospital-de-cascais"}
     por_confirmar: false
 
   - id: pt.saude.cesarianas
@@ -8312,8 +8330,15 @@ series:
       parametros:
         conjuntos:
           - {id: trabalhadores-por-grupo-profissional, unidade: instituicao, campos: [total_geral, medicos_s_internos, medicos_internos, enfermeiros]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia e Espinho": "Gaia / Espinho", "S. João": "São João", "Instituto Português de Oncologia de Coimbra Francisco Gentil": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa Francisco Gentil": "IPO Lisboa", "Instituto Português de Oncologia do Porto Francisco Gentil": "IPO Porto", "Instituto Português Oncologia Francisco Gentil - Coimbra": "IPO Coimbra", "Instituto Português Oncologia Francisco Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia Francisco Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: total_geral}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/trabalhadores-por-grupo-profissional/
+    variantes:
+      dimensao: uls
+      titulo: Hospital
+      parte_do_total: true
+      valores: {"Alto Ave": "Alto Ave", "Alto Minho": "Alto Minho", "Barcelos / Esposende": "Barcelos / Esposende", "Braga": "Braga", "Entre Douro e Vouga": "Entre Douro e Vouga", "Gaia / Espinho": "Gaia / Espinho", "Matosinhos": "Matosinhos", "Médio Ave": "Médio Ave", "Nordeste": "Nordeste", "Póvoa Varzim / Vila Conde": "Póvoa Varzim / Vila Conde", "Santo António": "Santo António", "São João": "São João", "Trás-os-Montes Alto Douro": "Trás-os-Montes Alto Douro", "Tâmega e Sousa": "Tâmega e Sousa", "Baixo Mondego": "Baixo Mondego", "Castelo Branco": "Castelo Branco", "Coimbra": "Coimbra", "Cova da Beira": "Cova da Beira", "Guarda": "Guarda", "Região de Aveiro": "Região de Aveiro", "Região de Leiria": "Região de Leiria", "Viseu Dão-Lafões": "Viseu Dão-Lafões", "Almada / Seixal": "Almada / Seixal", "Amadora / Sintra": "Amadora / Sintra", "Arco Ribeirinho": "Arco Ribeirinho", "Arrábida": "Arrábida", "Estuário do Tejo": "Estuário do Tejo", "Lezíria": "Lezíria", "Lisboa Ocidental": "Lisboa Ocidental", "Loures / Odivelas": "Loures / Odivelas", "Médio Tejo": "Médio Tejo", "Oeste": "Oeste", "Santa Maria": "Santa Maria", "São José": "São José", "Alentejo Central": "Alentejo Central", "Alto Alentejo": "Alto Alentejo", "Baixo Alentejo": "Baixo Alentejo", "Litoral Alentejano": "Litoral Alentejano", "Algarve": "Algarve", "IPO Coimbra": "IPO Coimbra", "IPO Lisboa": "IPO Lisboa", "IPO Porto": "IPO Porto"}
+      sufixos: {"Alto Ave": "alto-ave", "Alto Minho": "alto-minho", "Barcelos / Esposende": "barcelos-esposende", "Braga": "braga", "Entre Douro e Vouga": "entre-douro-e-vouga", "Gaia / Espinho": "gaia-espinho", "Matosinhos": "matosinhos", "Médio Ave": "medio-ave", "Nordeste": "nordeste", "Póvoa Varzim / Vila Conde": "povoa-varzim-vila-conde", "Santo António": "santo-antonio", "São João": "sao-joao", "Trás-os-Montes Alto Douro": "tras-os-montes-alto-douro", "Tâmega e Sousa": "tamega-e-sousa", "Baixo Mondego": "baixo-mondego", "Castelo Branco": "castelo-branco", "Coimbra": "coimbra", "Cova da Beira": "cova-da-beira", "Guarda": "guarda", "Região de Aveiro": "regiao-de-aveiro", "Região de Leiria": "regiao-de-leiria", "Viseu Dão-Lafões": "viseu-dao-lafoes", "Almada / Seixal": "almada-seixal", "Amadora / Sintra": "amadora-sintra", "Arco Ribeirinho": "arco-ribeirinho", "Arrábida": "arrabida", "Estuário do Tejo": "estuario-do-tejo", "Lezíria": "leziria", "Lisboa Ocidental": "lisboa-ocidental", "Loures / Odivelas": "loures-odivelas", "Médio Tejo": "medio-tejo", "Oeste": "oeste", "Santa Maria": "santa-maria", "São José": "sao-jose", "Alentejo Central": "alentejo-central", "Alto Alentejo": "alto-alentejo", "Baixo Alentejo": "baixo-alentejo", "Litoral Alentejano": "litoral-alentejano", "Algarve": "algarve", "IPO Coimbra": "ipo-coimbra", "IPO Lisboa": "ipo-lisboa", "IPO Porto": "ipo-porto"}
     por_confirmar: false
 
   - id: pt.saude.sns-medicos
@@ -8338,6 +8363,7 @@ series:
       parametros:
         conjuntos:
           - {id: trabalhadores-por-grupo-profissional, unidade: instituicao, campos: [total_geral, medicos_s_internos, medicos_internos, enfermeiros]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia e Espinho": "Gaia / Espinho", "S. João": "São João", "Instituto Português de Oncologia de Coimbra Francisco Gentil": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa Francisco Gentil": "IPO Lisboa", "Instituto Português de Oncologia do Porto Francisco Gentil": "IPO Porto", "Instituto Português Oncologia Francisco Gentil - Coimbra": "IPO Coimbra", "Instituto Português Oncologia Francisco Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia Francisco Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: medicos_s_internos}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/trabalhadores-por-grupo-profissional/
     por_confirmar: false
@@ -8364,6 +8390,7 @@ series:
       parametros:
         conjuntos:
           - {id: trabalhadores-por-grupo-profissional, unidade: instituicao, campos: [total_geral, medicos_s_internos, medicos_internos, enfermeiros]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia e Espinho": "Gaia / Espinho", "S. João": "São João", "Instituto Português de Oncologia de Coimbra Francisco Gentil": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa Francisco Gentil": "IPO Lisboa", "Instituto Português de Oncologia do Porto Francisco Gentil": "IPO Porto", "Instituto Português Oncologia Francisco Gentil - Coimbra": "IPO Coimbra", "Instituto Português Oncologia Francisco Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia Francisco Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: medicos_internos}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/trabalhadores-por-grupo-profissional/
     por_confirmar: false
@@ -8390,6 +8417,7 @@ series:
       parametros:
         conjuntos:
           - {id: trabalhadores-por-grupo-profissional, unidade: instituicao, campos: [total_geral, medicos_s_internos, medicos_internos, enfermeiros]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia e Espinho": "Gaia / Espinho", "S. João": "São João", "Instituto Português de Oncologia de Coimbra Francisco Gentil": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa Francisco Gentil": "IPO Lisboa", "Instituto Português de Oncologia do Porto Francisco Gentil": "IPO Porto", "Instituto Português Oncologia Francisco Gentil - Coimbra": "IPO Coimbra", "Instituto Português Oncologia Francisco Gentil - Lisboa": "IPO Lisboa", "Instituto Português Oncologia Francisco Gentil - Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: enfermeiros}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/trabalhadores-por-grupo-profissional/
     por_confirmar: false
@@ -8496,6 +8524,7 @@ series:
       O Portal da Transparência do SNS publica estes valores por entidade, sem um total do país: o total
       mostrado aqui é a soma, feita por nós, dos valores de todas as entidades em cada mês. Descidas bruscas
       costumam coincidir com reforços de verbas para pagar dívidas antigas.
+      Nalguns meses e nalguns hospitais o portal publica valores negativos; mostram-se tal como estão na fonte.
     tema: saude
     unidade: "milhões de euros"
     casas: 1
@@ -8505,7 +8534,7 @@ series:
     polaridade: menos_melhor
     rotulo_vista: Dívida vencida
     atraso_tipico_dias: 65
-    validacao: {minimo: 0, maximo: 10000}
+    validacao: {minimo: -100, maximo: 10000}
     vistas:
       - {serie: pt.saude.divida-sns-atraso, rotulo: Pagamentos em atraso}
       - {serie: pt.saude.divida-sns-total, rotulo: Dívida total}
@@ -8516,9 +8545,16 @@ series:
       parametros:
         conjuntos:
           - {id: divida-total-vencida-e-pagamentos, unidade: entidade, campos: [divida_vencida_fornecedores_externos, pagamentos_em_atraso, divida_total_fornecedores_externos]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia/Espinho": "Gaia / Espinho", "ALTO MINHO": "Alto Minho", "GUARDA": "Guarda", "MATOSINHOS": "Matosinhos", "UNIDADE LOCAL DE SAUDE DE CASTELO BRANCO": "Castelo Branco", "UNIDADE LOCAL DO BAIXO ALENTEJO": "Baixo Alentejo", "UNIDADE LOCAL DE SAUDE DO NORDESTE": "Nordeste", "UNIDADE LOCAL DE SAUDE DO LITORAL ALENTEJANO": "Litoral Alentejano", "INSTITUTO PORTUGUES DE ONCOLOGIA DE COIMBRA": "IPO Coimbra", "INSTITUTO PORTUGUES DE ONCOLOGIA DE LISBOA": "IPO Lisboa", "INSTITUTO PORTUGUES DE ONCOLOGIA DO PORTO": "IPO Porto", "Instituto Português de Oncologia de Coimbra": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa": "IPO Lisboa", "Instituto Português de Oncologia do Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: divida_vencida_fornecedores_externos}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/divida-total-vencida-e-pagamentos/
       escala: 0.000001
+    variantes:
+      dimensao: uls
+      titulo: Hospital
+      parte_do_total: true
+      valores: {"Alto Ave": "Alto Ave", "Alto Minho": "Alto Minho", "Barcelos / Esposende": "Barcelos / Esposende", "Braga": "Braga", "Entre Douro e Vouga": "Entre Douro e Vouga", "Gaia / Espinho": "Gaia / Espinho", "Matosinhos": "Matosinhos", "Médio Ave": "Médio Ave", "Nordeste": "Nordeste", "Póvoa Varzim / Vila Conde": "Póvoa Varzim / Vila Conde", "Santo António": "Santo António", "São João": "São João", "Trás-os-Montes Alto Douro": "Trás-os-Montes Alto Douro", "Tâmega e Sousa": "Tâmega e Sousa", "Baixo Mondego": "Baixo Mondego", "Castelo Branco": "Castelo Branco", "Coimbra": "Coimbra", "Cova da Beira": "Cova da Beira", "Guarda": "Guarda", "Região de Aveiro": "Região de Aveiro", "Região de Leiria": "Região de Leiria", "Viseu Dão-Lafões": "Viseu Dão-Lafões", "Almada / Seixal": "Almada / Seixal", "Amadora / Sintra": "Amadora / Sintra", "Arco Ribeirinho": "Arco Ribeirinho", "Arrábida": "Arrábida", "Estuário do Tejo": "Estuário do Tejo", "Lezíria": "Lezíria", "Lisboa Ocidental": "Lisboa Ocidental", "Loures / Odivelas": "Loures / Odivelas", "Médio Tejo": "Médio Tejo", "Oeste": "Oeste", "Santa Maria": "Santa Maria", "São José": "São José", "Alentejo Central": "Alentejo Central", "Alto Alentejo": "Alto Alentejo", "Baixo Alentejo": "Baixo Alentejo", "Litoral Alentejano": "Litoral Alentejano", "Algarve": "Algarve", "IPO Coimbra": "IPO Coimbra", "IPO Lisboa": "IPO Lisboa", "IPO Porto": "IPO Porto"}
+      sufixos: {"Alto Ave": "alto-ave", "Alto Minho": "alto-minho", "Barcelos / Esposende": "barcelos-esposende", "Braga": "braga", "Entre Douro e Vouga": "entre-douro-e-vouga", "Gaia / Espinho": "gaia-espinho", "Matosinhos": "matosinhos", "Médio Ave": "medio-ave", "Nordeste": "nordeste", "Póvoa Varzim / Vila Conde": "povoa-varzim-vila-conde", "Santo António": "santo-antonio", "São João": "sao-joao", "Trás-os-Montes Alto Douro": "tras-os-montes-alto-douro", "Tâmega e Sousa": "tamega-e-sousa", "Baixo Mondego": "baixo-mondego", "Castelo Branco": "castelo-branco", "Coimbra": "coimbra", "Cova da Beira": "cova-da-beira", "Guarda": "guarda", "Região de Aveiro": "regiao-de-aveiro", "Região de Leiria": "regiao-de-leiria", "Viseu Dão-Lafões": "viseu-dao-lafoes", "Almada / Seixal": "almada-seixal", "Amadora / Sintra": "amadora-sintra", "Arco Ribeirinho": "arco-ribeirinho", "Arrábida": "arrabida", "Estuário do Tejo": "estuario-do-tejo", "Lezíria": "leziria", "Lisboa Ocidental": "lisboa-ocidental", "Loures / Odivelas": "loures-odivelas", "Médio Tejo": "medio-tejo", "Oeste": "oeste", "Santa Maria": "santa-maria", "São José": "sao-jose", "Alentejo Central": "alentejo-central", "Alto Alentejo": "alto-alentejo", "Baixo Alentejo": "baixo-alentejo", "Litoral Alentejano": "litoral-alentejano", "Algarve": "algarve", "IPO Coimbra": "ipo-coimbra", "IPO Lisboa": "ipo-lisboa", "IPO Porto": "ipo-porto"}
     por_confirmar: false
 
   - id: pt.saude.divida-sns-atraso
@@ -8543,6 +8579,7 @@ series:
       parametros:
         conjuntos:
           - {id: divida-total-vencida-e-pagamentos, unidade: entidade, campos: [divida_vencida_fornecedores_externos, pagamentos_em_atraso, divida_total_fornecedores_externos]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia/Espinho": "Gaia / Espinho", "ALTO MINHO": "Alto Minho", "GUARDA": "Guarda", "MATOSINHOS": "Matosinhos", "UNIDADE LOCAL DE SAUDE DE CASTELO BRANCO": "Castelo Branco", "UNIDADE LOCAL DO BAIXO ALENTEJO": "Baixo Alentejo", "UNIDADE LOCAL DE SAUDE DO NORDESTE": "Nordeste", "UNIDADE LOCAL DE SAUDE DO LITORAL ALENTEJANO": "Litoral Alentejano", "INSTITUTO PORTUGUES DE ONCOLOGIA DE COIMBRA": "IPO Coimbra", "INSTITUTO PORTUGUES DE ONCOLOGIA DE LISBOA": "IPO Lisboa", "INSTITUTO PORTUGUES DE ONCOLOGIA DO PORTO": "IPO Porto", "Instituto Português de Oncologia de Coimbra": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa": "IPO Lisboa", "Instituto Português de Oncologia do Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: pagamentos_em_atraso}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/divida-total-vencida-e-pagamentos/
       escala: 0.000001
@@ -8570,6 +8607,7 @@ series:
       parametros:
         conjuntos:
           - {id: divida-total-vencida-e-pagamentos, unidade: entidade, campos: [divida_vencida_fornecedores_externos, pagamentos_em_atraso, divida_total_fornecedores_externos]}
+        nomes: {"Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde", "Almada-Seixal": "Almada / Seixal", "Amadora/Sintra": "Amadora / Sintra", "Barcelos/Esposende": "Barcelos / Esposende", "Loures-Odivelas": "Loures / Odivelas", "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro", "Gaia/Espinho": "Gaia / Espinho", "ALTO MINHO": "Alto Minho", "GUARDA": "Guarda", "MATOSINHOS": "Matosinhos", "UNIDADE LOCAL DE SAUDE DE CASTELO BRANCO": "Castelo Branco", "UNIDADE LOCAL DO BAIXO ALENTEJO": "Baixo Alentejo", "UNIDADE LOCAL DE SAUDE DO NORDESTE": "Nordeste", "UNIDADE LOCAL DE SAUDE DO LITORAL ALENTEJANO": "Litoral Alentejano", "INSTITUTO PORTUGUES DE ONCOLOGIA DE COIMBRA": "IPO Coimbra", "INSTITUTO PORTUGUES DE ONCOLOGIA DE LISBOA": "IPO Lisboa", "INSTITUTO PORTUGUES DE ONCOLOGIA DO PORTO": "IPO Porto", "Instituto Português de Oncologia de Coimbra": "IPO Coimbra", "Instituto Português de Oncologia de Lisboa": "IPO Lisboa", "Instituto Português de Oncologia do Porto": "IPO Porto"}
       seletor: {uls: Continente, medida: divida_total_fornecedores_externos}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/divida-total-vencida-e-pagamentos/
       escala: 0.000001
@@ -8611,6 +8649,12 @@ series:
       seletor: {uls: Continente, medida: encargos_sns_ambulatorio}
       url_publica: https://transparencia.sns.gov.pt/explore/dataset/despesa-com-medicamentos-no-ambulatorio-sns/
       escala: 0.000001
+    variantes:
+      dimensao: uls
+      titulo: Região de saúde
+      parte_do_total: true
+      valores: {"Norte": "Norte", "Centro": "Centro", "Lisboa": "Lisboa e Vale do Tejo", "Alentejo": "Alentejo", "Algarve": "Algarve"}
+      sufixos: {"Norte": "norte", "Centro": "centro", "Lisboa": "lisboa", "Alentejo": "alentejo", "Algarve": "algarve"}
     por_confirmar: false
 
   - id: pt.saude.medicamentos-farmacias-utentes

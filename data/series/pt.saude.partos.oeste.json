@@ -1,0 +1,89 @@
+{
+  "id": "pt.saude.partos.oeste",
+  "slug": null,
+  "nome": "Partos nos hospitais do SNS (Oeste)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Oeste",
+  "rotulo_categoria": null,
+  "explicacao": "Partos feitos nos hospitais do SNS em Portugal continental, em cada ano. A outra vista mostra as cesarianas, que fazem parte dos partos. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.",
+  "como_ler": "O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais. O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro. Não inclui os partos nos hospitais privados, por isso fica abaixo do número de nascimentos no país.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "partos",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Todos",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/partos-e-cesarianas/",
+    "citacao": "Portal da Transparência do SNS, Partos e Cesarianas nos Cuidados de Saúde Hospitalares, partos (valor acumulado até dezembro); total de Portugal continental somado por nós a partir dos valores publicados por hospital (Oeste)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "partos-e-cesarianas",
+          "data": "tempo",
+          "unidade": "instituicao",
+          "anual": true,
+          "campos": [
+            "no_de_partos",
+            "no_de_cesarianas"
+          ]
+        }
+      ],
+      "nomes": {
+        "Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde",
+        "Almada-Seixal": "Almada / Seixal",
+        "Amadora/Sintra": "Amadora / Sintra",
+        "Barcelos/Esposende": "Barcelos / Esposende",
+        "Dão-Lafões": "Viseu Dão-Lafões",
+        "Loures-Odivelas": "Loures / Odivelas",
+        "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro",
+        "Vila Nova de Gaia/Espinho": "Gaia / Espinho",
+        "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra",
+        "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa",
+        "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"
+      }
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-22T16:49:58Z",
+    "ultima_verificacao": "2026-12-22T16:49:58Z",
+    "ultima_tentativa": "2026-12-22T16:49:58Z",
+    "proxima_publicacao_esperada": "2027-03-16",
+    "entrou_no_site": "2026-12-22T16:49:58Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2024",
+      "valor": 1040.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 1166.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1eb76803296ab387"
+}

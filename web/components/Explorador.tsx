@@ -392,7 +392,9 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
   const podeArea = true;
   const semBarras: string | undefined = undefined;
   const semArea: string | undefined = undefined;
-  const tipoPadrao: TipoGrafico = podeBarras && mostrada.agregacao === "soma" && freqEfetiva === "anual" ? "barras" : "linhas";
+  // Com dois ou três valores anuais, uma linha num eixo cortado faz parecer grande uma diferença pequena: barras desde o zero
+  const poucos = mostrada.pontos.filter((p) => p[1] !== null).length <= 3;
+  const tipoPadrao: TipoGrafico = podeBarras && freqEfetiva === "anual" && (mostrada.agregacao === "soma" || poucos) ? "barras" : "linhas";
   const tipo: TipoGrafico =
     tipoEscolhido === "linhas" ? "linhas"
     : tipoEscolhido === "barras" && podeBarras ? "barras"

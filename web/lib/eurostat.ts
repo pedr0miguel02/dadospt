@@ -46,6 +46,8 @@ export interface CatalogoEU {
   categorias: Record<string, string>;
   /** O mesmo indicador no INE, com valores por região (código e nome no INE); ver /dados/mapa. */
   territorio?: Record<string, { c: string; nome: string }>;
+  /** Os que têm filtros tirados da base de dados completa do Eurostat (/dados/filtros/eu-<código>.json). */
+  comFiltros?: string[];
 }
 
 export interface CopiaEU {
@@ -97,6 +99,7 @@ export function nomeGeo(geo: string): string {
   if (geo.startsWith("EU")) return "União Europeia";
   if (geo.startsWith("EA")) return "Zona Euro";
   if (geo === "EL") return "Grécia";
+  if (geo === "UK") return "Reino Unido";
   return nomePais(geo);
 }
 
