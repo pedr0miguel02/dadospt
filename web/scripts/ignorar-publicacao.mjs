@@ -15,6 +15,8 @@
 //   publica-se apenas se a última publicação tiver mais de 24 horas;
 // - apareceu um ficheiro novo de valores por território (data/mapas, data/distritos) com valores: é um
 //   indicador novo nas páginas Concelhos, Distritos e Regiões, e publica-se logo.
+// - mudou um endereço dos ficheiros da Assembleia (data/parlamento/enderecos.json): dados que estavam parados voltaram a
+//   ler-se, e publica-se logo.
 //
 // Na dúvida (sem o commit anterior, erro ao ler o Git, ficheiro ilegível), publica-se.
 // Códigos de saída da Vercel (ao contrário do habitual): 0 = não publicar, 1 = publicar.
@@ -30,6 +32,8 @@ const JANELAS = [0, 9, 13, 17];
 const FORA_DO_SITE = [/^docs\//, /^\.github\//, /^pipeline\//, /^data\/brutos\//, /^README\.md$/, /^atualizar-dados\.bat$/];
 /** Valores por concelho, região ou distrito (um ficheiro por indicador). */
 const TERRITORIO = /^data\/(mapas|distritos)\/[^/]+\.json$/;
+/** Onde estão os ficheiros da Assembleia (pipeline/parlamento_ficheiros.py). */
+const ENDERECOS_AR = "data/parlamento/enderecos.json";
 /** Ficheiros de dados lidos pelo site (o resto de data/ e catalogo/ conta como código). */
 const DADOS = /^data\/(series|distritos|mapas|imi|parlamento|ine|eurostat|bportugal|fontes|transportes)\/[^/]+\.json$|^data\/estado\.json$|^catalogo\/ine-indicadores\.json$/;
 
@@ -94,6 +98,7 @@ try {
 
   const codigo = mudados.find((f) => !DADOS.test(f));
   if (codigo) publicar(`mudou ${codigo}`);
+  if (mudados.includes(ENDERECOS_AR)) publicar(`mudou ${ENDERECOS_AR}`);
 
   // Um indicador novo nas páginas do território (o pipeline grava um ficheiro curto, sem valores,
   // quando o INE não tem território: esses não contam)
