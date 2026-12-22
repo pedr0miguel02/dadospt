@@ -2,6 +2,7 @@
 import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
+import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -14,5 +15,17 @@ export function cartaoCursos(d: DadosCursos): CartaoPartilha {
     endereco: "lusometro.pt/cursos-superiores",
     ficheiro: `cursos-superiores-${d.anos[k]}`,
     visual: { tipo: "barras", itens: l.map((p) => ({ nome: `${p.nome}, ${d.escolas[p.escola][0].replace("Universidade", "Univ.").replace("Instituto Politécnico", "IP")}`, valor: p.notas[k]!, texto: n1(p.notas[k]!) })) },
+  };
+}
+
+export function cartaoEscolas(d: DadosEscolas): CartaoPartilha {
+  const u = (n: NivelEscola) => d.pais[n].cte[d.pais[n].cte.length - 1][1];
+  return {
+    titulo: "Quantos alunos acabam a tempo",
+    subtitulo: `Alunos que concluíram cada nível de ensino no número de anos previsto, em ${d.anos.sc[d.anos.sc.length - 1]}, em percentagem. Continente.`,
+    fonte: "Fonte: DGEEC, InfoEscolas",
+    endereco: "lusometro.pt/escolas",
+    ficheiro: "escolas-conclusao-no-tempo-esperado",
+    visual: { tipo: "barras", itens: NIVEIS_ESCOLA.map((n) => ({ nome: n.nome, valor: u(n.id), texto: `${n1(u(n.id))} %` })) },
   };
 }

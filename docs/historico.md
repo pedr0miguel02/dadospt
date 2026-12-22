@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## As escolas, uma a uma (22 de dezembro de 2026)
+
+- **Página nova, `/escolas`**. Bases de dados do portal InfoEscolas (DGEEC, edição de março de 2026): 4929 escolas do Continente, do
+  1.º ciclo ao secundário e profissional. Quantos alunos acabam cada ciclo no tempo previsto e quantos seria de esperar, com o valor
+  esperado que a própria DGEEC calcula para alunos com um perfil semelhante. `pipeline/escolas.py` → `data/temas/escolas.json`.
+- Nuvem de pontos (esperado contra observado), mapa por concelho, lista das escolas de cada concelho e a distância entre alunos com e
+  sem ação social escolar. Os pontos pedem-se por ciclo e as escolas por concelho (`/dados/escolas/<x>.json`).
+- As folhas por escola e por região não começam no mesmo ano: os valores arrumam-se pelo nome do ano. Onde a fonte esconde o valor
+  (poucos alunos), a página diz que não o publica.
+- `components/graficos/MapaValores.tsx`: mapa por concelho reutilizável, com zoom, balão e escolha.
+
 ## Cursos superiores (22 de dezembro de 2026)
 
 - **Página nova, `/cursos-superiores`**. Base de dados do portal InfoCursos (DGEEC), 4225 cursos: nota média de entrada de 2012 a 2025, por

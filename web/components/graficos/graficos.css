@@ -154,3 +154,9 @@
 @media (max-width: 760px) { .mc.mc-chuva .mc-linha { grid-template-columns: minmax(0, 1fr) auto; } }
 /* A chuva é muito repetida (um concelho por linha): linhas mais baixas */
 .mc-chuva .mc-c { height: 20px; } @media (max-width: 760px) { .mc-chuva .mc-c { height: 14px; } }
+
+/* MapaValores: o mapa por concelho das páginas com painel próprio */
+.mpv { min-width: 0; } .mpv svg:not(button svg) { display: block; width: 100%; height: auto; max-height: 640px; } .mpv-espera { aspect-ratio: 0.8; max-height: 640px; width: 100%; }
+.mpv-area { stroke: var(--pedra); stroke-width: 0.35; cursor: pointer; transition: fill 0.45s linear; } .mpv-area.vazia { fill: var(--superficie-2); } .mpv-area:hover { stroke: var(--tinta); stroke-width: 1.1; }
+.mpv-eleito { fill: none; stroke: #e4572e; stroke-width: 1.8; pointer-events: none; }
+.mpv-escala { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 0.84rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .mpv-escala i { flex: 0 1 180px; height: 10px; border-radius: 5px; }

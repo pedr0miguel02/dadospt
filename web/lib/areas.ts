@@ -92,6 +92,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "De que se morre", icone: "saude", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
+          { href: "/escolas", nome: "Escolas", icone: "educacao", resumo: "Quantos alunos acabam a tempo em cada escola, e o que seria de esperar." },
           { href: "/cursos-superiores", nome: "Cursos superiores", icone: "educacao", resumo: "Notas de entrada, quem fica, quem acaba a tempo e o desemprego, curso a curso." },
         ] },
         { titulo: "Acompanhar", itens: [
