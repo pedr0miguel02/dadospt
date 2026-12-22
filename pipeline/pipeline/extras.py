@@ -37,6 +37,7 @@ RECOLHAS = {
     "causas_morte": "Causas de morte por idade e sexo (Eurostat)",
     "maquina": "Máquina do tempo: população por idades desde 1960 e séries longas (Eurostat, Banco Mundial)",
     "contas_estado": "Contas do Estado por função e por imposto (Eurostat)",
+    "eletricidade": "De onde vem a eletricidade, mês a mês (Eurostat)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }
 

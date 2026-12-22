@@ -116,7 +116,8 @@ export function areas(): Area[] {
           { href: "/praias", nome: "Praias", icone: "mar", resumo: "As praias com Bandeira Azul, o mar de hoje e a qualidade da água." },
           { href: "/aguas-balneares", nome: "Águas balneares", icone: "mar", resumo: "A qualidade da água de cada praia e rio na última época balnear." },
         ] },
-        { titulo: "Ar e fogo", itens: [
+        { titulo: "Energia, ar e fogo", itens: [
+          { href: "/eletricidade", nome: "Eletricidade", icone: "sol", resumo: "De onde vem a eletricidade de cada mês: água, vento, sol, gás e o que se importa." },
           { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Cada estação de medição, hora a hora, nas últimas 24 horas." },
           { href: "/emissoes-industriais", nome: "Emissões industriais", icone: "energia-e-ambiente", resumo: "O CO₂ de cada central, fábrica e companhia aérea, no mapa e desde 2008." },
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },

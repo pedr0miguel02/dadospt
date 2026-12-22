@@ -17,6 +17,13 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## De onde vem a eletricidade (22 de dezembro de 2026)
+
+- **Página nova, `/eletricidade`**, na área Tempo e ambiente. Produção por fonte em cada mês desde janeiro de 2017 (Eurostat, `nrg_cb_pem`), importações, exportações e consumo (`nrg_cb_em`), e os 27 no mesmo mês. Recolha em `pipeline/pipeline/eletricidade.py`, saída em `data/temas/eletricidade.json`.
+- Começa em 2017 porque antes a tabela não tem todas as fontes por mês: o ponto de partida é o primeiro mês em que as fontes somam o total, e os testes confirmam-no em todos os meses.
+- As percentagens são as que o Eurostat publica; as diferenças entre o que se importa e exporta são subtrações dos dois valores.
+- O tempo real da rede elétrica não entrou: os termos do portal da REN não autorizam a reprodução dos dados sem consentimento.
+
 ## Últimas correções no telemóvel (22 de dezembro de 2026)
 
 - As 399 páginas de indicadores e as 138 famílias de páginas foram abertas a 390 px na versão final: quatro saíam do ecrã (nomes compridos nos filtros e unidades compridas na régua do período). Os filtros passam a duas linhas e a régua a três linhas.

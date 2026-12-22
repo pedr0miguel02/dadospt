@@ -1,4 +1,6 @@
 /** As imagens para partilhar das páginas do dinheiro público (contas do Estado, apoios públicos, benefícios fiscais) e das emissões. */
+import { type DadosEletricidade, FONTES_ELETRICAS } from "@/lib/eletricidadeTipos";
+import { periodoLongo } from "@/lib/periodos";
 import "server-only";
 
 import type { CartaoPartilha } from "../cartaoPartilha";
@@ -58,6 +60,19 @@ export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
     endereco: "lusometro.pt/emissoes-industriais",
     ficheiro: `emissoes-industriais-${d.anos[k]}`,
     visual: { tipo: "barras", itens: l.map((i) => ({ nome: i.n, valor: i.v[k]!, texto: `${n(i.v[k]!)} t`, detalhe: i.l })) },
+  };
+}
+
+export function cartaoEletricidade(d: DadosEletricidade): CartaoPartilha {
+  const k = d.meses.length - 1, mes = periodoLongo(d.meses[k], "mensal").toLowerCase();
+  const p = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+  return {
+    titulo: `De onde veio a eletricidade em ${mes}`,
+    subtitulo: `${p(d.pc.RA000[k]!)} da eletricidade produzida em Portugal veio de fontes renováveis.`,
+    fonte: "Fonte: Eurostat",
+    endereco: "lusometro.pt/eletricidade",
+    ficheiro: `eletricidade-${d.meses[k]}`,
+    visual: { tipo: "barras", itens: FONTES_ELETRICAS.filter((f) => (d.pc[f.id]?.[k] ?? 0) > 0).sort((a, b) => d.pc[b.id][k]! - d.pc[a.id][k]!).map((f) => ({ nome: f.nome, valor: d.pc[f.id][k]!, texto: p(d.pc[f.id][k]!) })) },
   };
 }
 
