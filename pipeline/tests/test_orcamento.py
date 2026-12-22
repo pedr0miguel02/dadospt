@@ -45,3 +45,8 @@ def test_resumo():
     (a,) = r["lista_aprovadas"]
     assert a == {"numero": "10C", "partidos": ["PSD", "CDS-PP"], "assunto": "Bicicletas nas escolas", "temas": ["Educação e Ciência", "Saúde"],
                  "estado": "Aprovado(a) em Comissão", "url": "https://app.parlamento.pt/x.pdf"}
+
+
+def test_juntar_mantem_os_anos_que_nao_se_leram():
+    antes = [{"ano": 2027, "propostas": 1}, {"ano": 2026, "propostas": 2}]
+    assert oe.juntar(antes, [{"ano": 2027, "propostas": 5}]) == [{"ano": 2027, "propostas": 5}, {"ano": 2026, "propostas": 2}]

@@ -398,7 +398,11 @@ def atualizar(cliente: Cliente, iniciativas: list[dict], sigla: str, deputados: 
 
     def orcamento():
         from . import orcamento as oe
-        return oe.recolher(cliente)
+        novo = oe.recolher(cliente)
+        # Com o endereço de um só Orçamento guardado, os outros anos ficam como estavam
+        saida = pasta / "orcamento.json"
+        antes = json.loads(saida.read_text(encoding="utf-8"))["orcamentos"] if saida.exists() else []
+        return {**novo, "orcamentos": oe.juntar(antes, novo["orcamentos"])}
 
     def presidencia():
         from . import presidencia as pr

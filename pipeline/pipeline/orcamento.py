@@ -145,6 +145,11 @@ def ficheiros_da_legislatura(cliente: Cliente) -> list[tuple[int, str]]:
     return sorted(res.items())
 
 
+def juntar(antes: list[dict], novos: list[dict]) -> list[dict]:
+    """Os Orçamentos lidos agora e, dos anos que não se leram, os que já havia; do mais recente para o mais antigo."""
+    return sorted({o["ano"]: o for o in [*antes, *novos]}.values(), key=lambda o: -o["ano"])
+
+
 def recolher(cliente: Cliente) -> dict:
     from .parlamento import _ler_json
 
