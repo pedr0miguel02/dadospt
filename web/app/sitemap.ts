@@ -5,6 +5,8 @@ import { dadosAguas } from "@/lib/aguasBalneares";
 import { anosComPagina } from "@/lib/anos";
 import { paginas } from "@/lib/dados";
 import { dadosContratos } from "@/lib/contratos";
+import { dadosParlamento } from "@/lib/parlamento";
+import { partidosAR } from "@/lib/votosParlamento";
 import { dadosOrcamento } from "@/lib/orcamento";
 import { concelhos, DISTRITOS } from "@/lib/territorio";
 import { URL_SITE } from "@/lib/site";
@@ -26,5 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map((p) => ({ url: `${URL_SITE}${p}` }));
   const orcamentos = (dadosOrcamento()?.orcamentos.slice(1) ?? []).map((o) => ({ url: `${URL_SITE}/orcamento/${o.ano}` }));
   const contratos = (dadosContratos()?.anos.slice(0, -1) ?? []).map((a) => ({ url: `${URL_SITE}/contratos/${a.ano}` }));
-  return [...fixas, ...indicadores, ...territorio, ...orcamentos, ...contratos];
+  const parlamento = dadosParlamento();
+  const partidos = (parlamento ? partidosAR(parlamento) : []).map((p) => ({ url: `${URL_SITE}/parlamento/${p.slug}` }));
+  return [...fixas, ...partidos, ...indicadores, ...territorio, ...orcamentos, ...contratos];
 }

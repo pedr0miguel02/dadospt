@@ -11,6 +11,11 @@ import { Hemiciclo } from "@/components/parlamento/Hemiciclo";
 import { Homem, Mulher } from "@/components/Pictogramas";
 import { Avatar, VotoIcone } from "@/components/parlamento/comum";
 import { Votacoes } from "@/components/parlamento/Votacoes";
+import { Analise } from "@/components/Analise";
+import { DiasPlenario } from "@/components/parlamento/DiasPlenario";
+import { Orbita } from "@/components/parlamento/Orbita";
+import { Triangulo } from "@/components/parlamento/Triangulo";
+import { analiseParlamento, diasDeVotacao, partidosAR, SLUG_GP, votosDesenho } from "@/lib/votosParlamento";
 import { PerguntasAoGoverno, Peticoes } from "@/components/parlamento/Escrutinio";
 import { PerfilDosDeputados } from "@/components/parlamento/Perfil";
 import { DIAS_SEMANA, MESES, diaDaSemana, hojeLisboa } from "@/lib/calendario";
@@ -21,6 +26,7 @@ import { apoio, contasPorGrupo, daEsquerdaParaADireita, dadosEscrutinio, dadosGo
 import { dataHora } from "@/lib/periodos";
 import { semJuntor } from "@/lib/texto";
 
+import "@/components/graficos/graficos.css";
 import "./parlamento.css";
 import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
@@ -215,7 +221,8 @@ export default function Parlamento() {
   // Da esquerda para a direita, como nos hemiciclos das eleições
   const grupos = daEsquerdaParaADireita(d.grupos);
   const contasOrd = daEsquerdaParaADireita(contas);
-  const maxLugares = Math.max(...contas.map((g) => g.lugares), 1);
+  const partidosDaAR = partidosAR(d);
+  const desenho = votosDesenho(d);
   const siglasOrd = grupos.map((g) => g.sigla);
   // Na grelha, só os grupos com votos registados pela AR (um deputado que acabou de ficar não
   // inscrito ainda não tem) e só as percentagens com pelo menos 10 votações
@@ -313,6 +320,41 @@ export default function Parlamento() {
           <Votacoes iniciais={todas.slice(0, 40)} total={todas.length} grupos={grupos} deputados={deputados} />
         </section>
 
+        <section className="parlamento-seccao" aria-labelledby="p-dias">
+          <TituloSeccao id="p-dias">
+            O plenário, dia a dia
+            <Info sobre="os quadrados">Um quadrado por votação, no dia em que se votou: para cima as aprovadas, para baixo as rejeitadas. Os dias sem votações não aparecem.</Info>
+          </TituloSeccao>
+          <DiasPlenario dias={diasDeVotacao(d)} />
+        </section>
+
+        <section className="parlamento-seccao" aria-labelledby="p-analise">
+          <TituloSeccao id="p-analise">
+            O que as votações dizem
+            <Info sobre="esta análise">Frases escritas automaticamente a partir dos registos da Assembleia, com as mesmas regras para todos os partidos.</Info>
+          </TituloSeccao>
+          <Analise itens={analiseParlamento(d)} />
+          <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
+        </section>
+
+        <section className="parlamento-seccao" aria-labelledby="p-triangulo">
+          <TituloSeccao id="p-triangulo">
+            O triângulo do voto
+            <Info sobre="o triângulo">Um partido que votasse sempre a favor estaria no canto direito; sempre contra, no esquerdo; sempre com abstenção, em cima. Contam as votações em plenário em que votou como grupo; as unanimidades contam como votos a favor. Quando dois partidos ficam quase no mesmo sítio, os símbolos afastam-se e um traço liga cada um ao seu lugar exato. Só entram os partidos com dez votações ou mais.</Info>
+          </TituloSeccao>
+          <Triangulo partidos={partidosDaAR} por={desenho.por} autores={[{ valor: "todos", rotulo: "Todos os autores" }, { valor: "Governo", rotulo: "Governo" }, ...partidosDaAR.map((p) => ({ valor: p.sigla, rotulo: p.nome }))]} />
+          <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
+        </section>
+
+        <section className="parlamento-seccao" aria-labelledby="p-orbita">
+          <TituloSeccao id="p-orbita">
+            Quem vota com quem
+            <Info sobre="a distância">Para cada par de partidos, a parte das votações em que os dois votaram e o fizeram da mesma forma (a favor, contra ou abstenção). As votações por unanimidade ficam de fora, porque nelas todos votam igual. Quanto mais perto do centro, mais vezes votaram como o partido do centro. O ângulo não tem significado.</Info>
+          </TituloSeccao>
+          <Orbita partidos={partidosDaAR} iguais={desenho.iguais} inicial={[...partidosDaAR].sort((a, b) => b.lugares - a.lugares)[0].sigla} />
+          <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
+        </section>
+
         <section className="parlamento-seccao" aria-labelledby="p-mesa">
           <TituloSeccao id="p-mesa">
             A Mesa da Assembleia
@@ -359,10 +401,10 @@ export default function Parlamento() {
                   return (
                     <tr key={g.sigla} data-gp={g.sigla}>
                       <th scope="row">
-                        <span className="gt-grupo"><SimboloGrupo sigla={g.sigla} altura={18} /><b>{g.sigla}</b><span>{g.nome}</span></span>
+                        <span className="gt-grupo"><SimboloGrupo sigla={g.sigla} altura={18} /><b>{SLUG_GP[g.sigla] && comVotos.has(g.sigla) ? <Link href={`/parlamento/${SLUG_GP[g.sigla]}`}>{g.sigla}</Link> : g.sigla}</b><span>{g.nome}</span></span>
                       </th>
                       <td className="gt-col-num" data-rotulo="Deputados">
-                        <span className="gt-lugares"><b>{g.lugares}</b><span className="gt-barra" aria-hidden="true"><span style={{ width: `${(g.lugares / maxLugares) * 100}%` }} /></span></span>
+                        <span className="gt-lugares"><b>{g.lugares}</b></span>
                       </td>
                       <td className="gt-col-num" data-rotulo="Iniciativas">
                         <b>{n(g.apresentadas)}</b>
@@ -370,10 +412,8 @@ export default function Parlamento() {
                       </td>
                       <td className="gt-col-voto">
                         {!comVotos.has(g.sigla) ? <span className="gt-nota">Ainda sem votos registados</span> : (
-                        <span className="gt-sentidos" role="img" aria-label={`A favor ${Math.round(p(g.favor))} %, abstenção ${Math.round(p(g.abstencao))} %, contra ${Math.round(p(g.contra))} %`}>
-                          <span data-s="favor" style={{ width: `${p(g.favor)}%` }}>{p(g.favor) >= 9 ? `${Math.round(p(g.favor))} %` : ""}</span>
-                          <span data-s="abstencao" style={{ width: `${p(g.abstencao)}%` }}>{p(g.abstencao) >= 9 ? `${Math.round(p(g.abstencao))} %` : ""}</span>
-                          <span data-s="contra" style={{ width: `${p(g.contra)}%` }}>{p(g.contra) >= 9 ? `${Math.round(p(g.contra))} %` : ""}</span>
+                        <span className="gt-votos">
+                          {([["favor", g.favor], ["abstencao", g.abstencao], ["contra", g.contra]] as const).map(([st, x]) => <span key={st}><VotoIcone sentido={st} tamanho={16} />{Math.round(p(x))}&nbsp;%</span>)}
                         </span>
                         )}
                       </td>
@@ -392,6 +432,7 @@ export default function Parlamento() {
               </tbody>
             </table>
           </div>
+          <p className="parlamento-nota">Cada partido tem a sua página, com quem vota, o destino das suas propostas, os deputados e a história eleitoral: {partidosDaAR.map((p, i) => <span key={p.sigla}>{i > 0 && ", "}<Link href={`/parlamento/${p.slug}`}>{p.nome}</Link></span>)}.</p>
         </section>
 
         {perfil && (

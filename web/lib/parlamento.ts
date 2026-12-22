@@ -319,7 +319,7 @@ export function daEsquerdaParaADireita<T extends { sigla: string; lugares?: numb
 }
 
 type SentidoAR = "favor" | "contra" | "abstencao";
-function sentidoDe(v: VotoAR, sigla: string): SentidoAR | null {
+export function sentidoDe(v: VotoAR, sigla: string): SentidoAR | null {
   if (v.ausentes?.includes(sigla)) return null;
   for (const s of ["favor", "contra", "abstencao"] as const) if (v[s]?.includes(sigla)) return s;
   return null;

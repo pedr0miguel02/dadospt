@@ -3,6 +3,7 @@
  * Orçamento do Estado, contratos públicos, finanças das câmaras e fundos europeus.
  * As cores e os símbolos dos partidos são os das páginas.
  */
+import { destinoDe, partidosAR, votosDesenho } from "@/lib/votosParlamento";
 import { dataLonga } from "@/lib/periodos";
 import { dadosRecentes, dosUltimosDias } from "@/lib/recentes";
 import "server-only";
@@ -215,6 +216,33 @@ export function cartaoParlamento(): CartaoPartilha | null {
         { tipo: "numeros", colunas: 3, itens: numeros },
       ],
     },
+  };
+}
+
+/** Um partido no Parlamento: os números e quem vota como ele. */
+export function cartaoPartido(sigla: string): CartaoPartilha | null {
+  const d = dadosParlamento();
+  const ps = d ? partidosAR(d) : [];
+  const p = ps.find((x) => x.sigla === sigla);
+  if (!d || !p) return null;
+  const suas = d.iniciativas.filter((i) => i.autores.includes(sigla));
+  const v = votosDesenho(d).iguais[sigla];
+  const barras: ItemBarra[] = ps.filter((x) => x.sigla !== sigla && v[x.sigla][1] >= 50).map((x) => ({ x, pct: (v[x.sigla][0] / v[x.sigla][1]) * 100 })).sort((a, b) => b.pct - a.pct)
+    .map(({ x, pct }) => ({ nome: x.sigla, valor: pct, texto: `${Math.round(pct)} %`, cor: corDoGrupo(x.sigla), simbolos: simboloDoGrupo(x.sigla) }));
+  return {
+    titulo: `${p.nome} no Parlamento`,
+    subtitulo: `Na ${d.legislatura.sigla} Legislatura, desde ${dataPorExtenso(d.legislatura.inicio)}: as propostas e quem vota da mesma forma.`,
+    fonte: "Fonte: Assembleia da República (dados abertos)",
+    endereco: `lusometro.pt/parlamento/${p.slug}`,
+    ficheiro: `parlamento-${p.slug}`,
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Deputados", valor: n0(p.lugares), detalhe: `Dos ${d.deputados} da Assembleia` },
+        { rotulo: "Iniciativas", valor: n0(suas.length), detalhe: "Sozinho ou com outros autores" },
+        { rotulo: "Aprovadas", valor: n0(suas.filter((i) => ["publicada", "aprovada"].includes(destinoDe(i))).length), detalhe: "Na última votação em plenário" },
+      ] },
+      { tipo: "barras", coluna: `Em quantas votações, em cada 100, votou como o ${sigla} (sem as unânimes)`, itens: barras, minimo: 0, maximo: 100 },
+    ] },
   };
 }
 

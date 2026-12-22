@@ -34,6 +34,16 @@ Contacto do projeto: lusometropt@outlook.pt (em
   círculos à mesma escala em todos os anos e um botão que os percorre (`MapaFogo.tsx`), em vez das barras do último ano.
   **Albufeiras**: cada bacia semana a semana. **Praias**: um ponto por praia em vez de barras.
 
+## Parlamento: menos barras, quem vota com quem e uma página por partido (22 de dezembro de 2026)
+
+- `lib/votosParlamento.ts` conta as votações da legislatura: como votou cada partido nas propostas de cada autor, em quantas
+  votações cada par votou igual (sem as unânimes) e quantas houve em cada dia. As frases (`analiseParlamento`, `analisePartido`)
+  têm as mesmas regras para todos os partidos.
+- `/parlamento`: «O plenário, dia a dia» (um quadrado por votação), «O triângulo do voto», «Quem vota com quem» (um partido ao
+  centro e os outros à distância a que votam dele), anéis por ministério nas perguntas, círculos em quem pergunta e nas petições.
+- `/parlamento/<partido>`: dez páginas, com quem vota, o destino de cada proposta, como os outros votam as suas, os últimos votos,
+  as legislativas desde 1975 e os deputados por círculo. Fazem-se sozinhas a partir dos grupos com votos registados.
+
 ## Contratos recentes, no país e por concelho (21 de dezembro de 2026)
 
 - `pipeline/contratos_recentes.py` escreve `data/contratos/recentes.json` na mesma passagem pelos ZIP que faz «Contratos à lupa»:

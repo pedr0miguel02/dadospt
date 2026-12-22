@@ -49,7 +49,6 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
   const totalF = Object.values(p.grupos).reduce((s, g) => s + g.F, 0);
   const total = Object.values(p.grupos).reduce((s, g) => s + g.F + g.M, 0);
   const estreantes = p.legislaturas.find((l) => l.n === 1)?.deputados ?? 0;
-  const maxLeg = Math.max(...p.legislaturas.map((l) => l.deputados), 1);
   const idades = p.idades.filter((i) => i.F || i.M).map((i) => ({ r: i.de === 70 ? "70 ou mais" : `${i.de} a ${i.de + 9}`, F: i.F, M: i.M }));
   const linhas = grupos.filter((g) => p.grupos[g.sigla]);
   return (
@@ -102,7 +101,7 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
             {p.legislaturas.map((l) => (
               <li key={l.n}>
                 <span>{l.n === 6 ? "6 ou mais" : l.n}</span>
-                <span className="perfil-leg-barra" aria-hidden="true"><span style={{ width: `${(l.deputados / maxLeg) * 100}%` }} /></span>
+                <span className="perfil-leg-pontos" aria-hidden="true">{Array.from({ length: l.deputados }, (_, i) => <i key={i} />)}</span>
                 <span className="perfil-leg-n">{n(l.deputados)}</span>
               </li>
             ))}
