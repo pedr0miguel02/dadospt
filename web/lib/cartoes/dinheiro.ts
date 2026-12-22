@@ -4,6 +4,7 @@ import "server-only";
 import type { CartaoPartilha } from "../cartaoPartilha";
 import type { DadosContas } from "../contasEstadoTipos";
 import type { AnoApoios, DadosBeneficios } from "../dinheiroTipos";
+import type { DadosCausas } from "../causasMorteTipos";
 import type { DadosEmissoes } from "../emissoesTipos";
 import { euros } from "../euros";
 
@@ -60,3 +61,16 @@ export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
   };
 }
 
+export function cartaoCausas(d: DadosCausas): CartaoPartilha {
+  const k = d.anos.length - 1, total = d.total.anos[k];
+  const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
+  const l = d.grupos.filter((g) => g.id !== "outras").sort((a, b) => b.anos[k] - a.anos[k]).slice(0, 10);
+  return {
+    titulo: `De que se morre em Portugal, em ${d.anos[k]}`,
+    subtitulo: `${n(total)} óbitos de residentes, por causa.`,
+    fonte: "Fonte: Eurostat",
+    endereco: "lusometro.pt/causas-de-morte",
+    ficheiro: `causas-de-morte-${d.anos[k]}`,
+    visual: { tipo: "barras", itens: l.map((g) => ({ nome: g.n, valor: g.anos[k], texto: `${n(g.anos[k])} · ${((g.anos[k] / total) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
+  };
+}

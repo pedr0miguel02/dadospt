@@ -6,6 +6,9 @@
  */
 import "server-only";
 
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 import { europeuDe, lerSerie, paginaPorSlug, piramide, type Ficheiro } from "./dados";
 import { dadosInflacao } from "./simuladores";
 import type { Frequencia } from "./tipos";
@@ -284,4 +287,13 @@ export function turismo() {
     unidade: lerSerie("pt.economia.hospedes")?.unidade ?? "milhões de hóspedes",
     fonte: lerSerie("pt.economia.hospedes")?.fonte.entidade ?? "INE",
   };
+}
+
+/** A população média do último ano em cada concelho (INE, 0012915). */
+export function populacaoPorConcelho(): { ano: string; valores: Record<string, number> } | null {
+  const f = path.join(process.cwd(), "..", "data", "mapas", "ine.0012915.json");
+  if (!existsSync(f)) return null;
+  const d = JSON.parse(readFileSync(f, "utf-8")) as { periodos: string[]; valores: Record<string, Record<string, number>> };
+  const ano = d.periodos[d.periodos.length - 1];
+  return { ano: ano.slice(0, 4), valores: d.valores[ano] };
 }

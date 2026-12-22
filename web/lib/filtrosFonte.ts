@@ -15,8 +15,8 @@ type Cru = Record<string, {
   filtros: { id?: string; num?: number; nome: string; categorias: (string | number)[][]; periodo?: string; valores?: (number | null)[] }[];
 }>;
 
-const cache: Partial<Record<"eurostat" | "ine", Cru>> = {};
-function ler(nome: "eurostat" | "ine"): Cru {
+const cache: Partial<Record<"eurostat" | "ine" | "bportugal", Cru>> = {};
+function ler(nome: "eurostat" | "ine" | "bportugal"): Cru {
   if (!cache[nome]) {
     const f = path.join(process.cwd(), "..", "data", "filtros", `${nome}.json`);
     cache[nome] = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Cru) : {};
@@ -42,6 +42,13 @@ export function filtrosDoIndicador(slug: string, pontos: Ponto[] = []): FiltrosI
       })),
     };
   }
+  const bp = ler("bportugal")[slug];
+  if (bp && existsSync(path.join(process.cwd(), "..", "data", "filtros", `bp-${slug}.json`))) {
+    return {
+      origem: { tipo: "bportugal", ficheiro: `/dados/filtros/${slug}.json`, series: Object.fromEntries(bp.filtros.flatMap((f) => f.categorias.map((c) => [`${f.id}.${c[0]}`, String(c[2])]))) },
+      filtros: bp.filtros.map((f): FiltroFonte => ({ id: f.id!, nome: f.nome, categorias: f.categorias.map((c): CategoriaFiltro => ({ cod: String(c[0]), nome: String(c[1]) })) })),
+    };
+  }
   const ine = ler("ine")[slug];
   if (!ine) return null;
   // Milhares na fonte e unidades na página (ou o contrário): o fator é a razão entre os dois no mesmo período
@@ -63,3 +70,9 @@ export function filtrosDoIndicador(slug: string, pontos: Ponto[] = []): FiltrosI
     })),
   };
 }
+
+/** Os indicadores do Banco de Portugal com as séries de cada categoria guardadas (app/dados/filtros). */
+export function slugsBportugal(): string[] {
+  return Object.keys(ler("bportugal")).filter((s) => existsSync(path.join(process.cwd(), "..", "data", "filtros", `bp-${s}.json`)));
+}
+export const seriesBportugal = (slug: string): string => readFileSync(path.join(process.cwd(), "..", "data", "filtros", `bp-${slug}.json`), "utf8");

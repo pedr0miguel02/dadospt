@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -104,21 +105,23 @@ def recolher(forcar: bool = False) -> bool:
         if idade.total_seconds() < HORAS * 3600:
             print("Máquina do tempo: lida há pouco.")
             return False
-    http = Cliente(tempo_limite=90)
+    http = Cliente(tempo_limite=60, dormir=lambda s: time.sleep(min(s, 4)))
     pir = piramides(json.loads(http.obter(PJAN).texto))
     if len(pir["anos"]) < 60:
         raise ValueError(f"só {len(pir['anos'])} anos de população por idade")
-    series = {}
-    for cod, (nome, suf, casas, grupo, sentido) in MUNDIAL.items():
+    # O servidor do Banco Mundial pode demorar meio minuto numa série que ninguém pediu há pouco: pedem-se seis de cada vez
+    def uma(item):
+        cod, (nome, suf, casas, grupo, sentido) = item
         try:
-            r = json.loads(http.obter(WB + cod, params={"format": "json", "per_page": "200"}).texto)
+            r = json.loads(Cliente(tempo_limite=120, dormir=lambda s: time.sleep(min(s, 4))).obter(WB + cod, params={"format": "json", "per_page": "200"}).texto)
         except Exception as e:  # noqa: BLE001 - uma série que falhe não estraga as outras
             print(f"  {cod}: {e}")
-            continue
+            return cod, None
         obs = {int(x["date"]): round(x["value"], 4) for x in (r[1] or []) if x["value"] is not None} if len(r) > 1 else {}
-        if len(obs) >= 10:
-            series[cod] = {"n": nome, "s": suf, "c": casas, "g": grupo, "b": sentido, "v": dict(sorted(obs.items()))}
-        time.sleep(0.15)
+        return cod, {"n": nome, "s": suf, "c": casas, "g": grupo, "b": sentido, "v": dict(sorted(obs.items()))} if len(obs) >= 10 else None
+
+    with ThreadPoolExecutor(6) as ex:
+        series = {c: x for c, x in ex.map(uma, MUNDIAL.items()) if x}
     if len(series) < 25:
         raise ValueError(f"só {len(series)} séries do Banco Mundial")
     SAIDA.write_text(json.dumps({"piramides": pir, "mundial": series, "fonte": "Eurostat (demo_pjan); Banco Mundial (World Development Indicators)",

@@ -58,6 +58,30 @@ export function lerEurostat(o: Extract<OrigemFiltros, { tipo: "eurostat" }>, fil
   return p;
 }
 
+const ficheirosBP = new Map<string, Promise<{ series: Record<string, [string, number][]> }>>();
+/** As séries das categorias de um filtro do Banco de Portugal, na escala da página. */
+export async function lerBportugal(o: Extract<OrigemFiltros, { tipo: "bportugal" }>, pagina: SerieCliente, chaves: string[]): Promise<Map<string, Ponto[]>> {
+  let p = ficheirosBP.get(o.ficheiro);
+  if (!p) { p = fetch(o.ficheiro, { signal: AbortSignal.timeout(ESPERA) }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }); ficheirosBP.set(o.ficheiro, p); p.catch(() => ficheirosBP.delete(o.ficheiro)); }
+  const d = await p;
+  // Milhões na fonte e milhares de milhões na página (ou o contrário): a razão entre as duas no mesmo período, numa categoria que a página já mostra
+  const daPagina = new Map(pagina.pontos.filter((x) => x[1]).map((x) => [x[0], x[1] as number]));
+  let fator = 1;
+  procura: for (const sid of new Set(Object.values(o.series))) {
+    const l = d.series[sid] ?? [];
+    let iguais = 0, f = 1;
+    for (const [per, v] of l.slice(-12)) {
+      const q = daPagina.get(per);
+      if (!q || !v) continue;
+      const e = Math.log10(q / v);
+      if (Math.abs(e - Math.round(e)) > 0.002) { iguais = 0; break; }
+      f = 10 ** Math.round(e); iguais++;
+    }
+    if (iguais >= 3) { fator = f; break procura; }
+  }
+  return new Map(chaves.map((c) => [c, (d.series[o.series[c]] ?? []).map(([per, v]): Ponto => [per, v * fator, 0])]));
+}
+
 const metas = new Map<string, Promise<MetaINE>>();
 export function metadadosINE(varcd: string): Promise<MetaINE> {
   let p = metas.get(varcd);

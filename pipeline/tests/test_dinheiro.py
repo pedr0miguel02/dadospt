@@ -66,3 +66,24 @@ def test_os_dados_guardados_batem_certo():
     k = len(c["anos"]) - 1
     r = {q: (v["e"][k] or 0) for q, v in c["receitas"].items()}
     assert abs(r["D2REC"] + r["D5REC"] + r["D61REC"] + r["P11_P12_P131"] + r["D4REC"] + r["D39REC"] + r["D7REC"] + r["D9REC"] - r["TR"]) < 1
+
+
+def test_piramides_em_grupos_de_cinco():
+    from pipeline import maquina
+    idades = ["TOTAL", "Y_LT1", *[f"Y{a}" for a in range(1, 100)], "Y_OPEN", "UNK"]
+    n = len(idades)
+    j = {"id": ["age", "sex", "time"], "size": [n, 2, 1], "value": {},
+         "dimension": {"age": {"category": {"index": {a: i for i, a in enumerate(idades)}}}, "sex": {"category": {"index": {"M": 0, "F": 1}}}, "time": {"category": {"index": {"2020": 0}}}}}
+    for i, a in enumerate(idades):
+        for s in (0, 1):
+            j["value"][str(i * 2 + s)] = 101 if a == "TOTAL" else 0 if a == "UNK" else 1
+    p = maquina.piramides(j)
+    assert p["anos"] == [2020] and len(p["grupos"]) == 18
+    assert p["h"][0] == [5] * 17 + [16]
+
+
+def test_causas_de_morte_somam_o_total():
+    d = json.loads((DADOS / "causas-morte.json").read_text(encoding="utf-8"))
+    for sexo in ("M", "F", "anos"):
+        for i, t in enumerate(d["total"][sexo]):
+            assert abs(sum(g[sexo][i] for g in d["grupos"]) - t) <= 5, (sexo, i)

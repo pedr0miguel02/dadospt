@@ -10,5 +10,7 @@ export interface FiltroFonte {
 }
 export type OrigemFiltros =
   | { tipo: "eurostat"; dataset: string; fixos: Record<string, string>; escala: number }
-  | { tipo: "ine"; varcd: string; base: Record<string, string>; territorio: number };
+  | { tipo: "ine"; varcd: string; base: Record<string, string>; territorio: number }
+  /** As séries de cada categoria estão num ficheiro do site; só se divide por um filtro de cada vez. */
+  | { tipo: "bportugal"; ficheiro: string; series: Record<string, string> };
 export interface FiltrosIndicador { origem: OrigemFiltros; filtros: FiltroFonte[] }

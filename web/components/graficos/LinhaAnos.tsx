@@ -98,13 +98,14 @@ export function LinhaAnos({ anos, linhas, formatar, rotulo, altura = 220, ano, a
           <text className="lan-ano ativo" x={Math.max(16, Math.min(L - 18, x(ponto)))} y={altura - 6} textAnchor="middle">{anos[ponto]}</text>
         </g>
       </svg>
-      {visiveis.length > 0 && (
+      {visiveis.length > 0 && (nLinhas === 1 || em !== null) && (
         <div className="lan-balao" style={x(ponto) > L * 0.55 ? { right: L - x(ponto) + 12 } : { left: x(ponto) + 12 }} aria-hidden="true">
           {[...visiveis].sort((a, b) => b.v! - a.v!).slice(0, 9).map((q) => (
             <span key={q.l.nome}>{nLinhas > 1 && <i style={{ background: q.l.cor }} />}{nLinhas > 1 && <small>{q.l.nome}</small>}<b>{formatar(q.v!)}</b></span>
           ))}
         </div>
       )}
+      {nLinhas > 1 && <ul className="lan-legenda">{linhas.map((l, i) => { const v = l.valores[ponto]; return <li key={l.nome}><i style={{ background: l.cor }} aria-hidden="true" />{l.nome}{v !== null && v !== undefined && <b>{formatar(linhas[i].valores[ponto]!)}</b>}</li>; })}</ul>}
     </div>
   );
 }

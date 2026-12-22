@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
@@ -14,11 +15,15 @@ import { numero, partesDoValor } from "@/lib/formato";
 import { casas, desemprego, divida, esperancaVida, europa, idades, precos, renovaveis } from "@/lib/infograficos";
 import { periodoCurto, periodoLongo } from "@/lib/periodos";
 
+import "@/components/graficos/graficos.css";
+import "@/components/eleicoes/eleicoes.css";
 import "./infograficos.css";
+import "./mais.css";
 import { Info } from "@/components/Info";
 
 import { cartaoInfograficos } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { PainelArdida, PainelBarragens, PainelCarros, PainelCausas, PainelCemEuros, PainelGovernar, PainelLigados, PainelLitro, PainelLuz, PainelMetade, PainelMilBebes, PainelNacionalidades, PainelParlamentos, PainelSairDeCasa, PainelSetores, PainelVotar } from "@/components/infograficos/Mais";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Portugal em infográficos",
@@ -303,11 +308,14 @@ export default function Infograficos() {
         );
 
   const capitulos: { id: string; titulo: string; tema: string; paineis: React.ReactNode[] }[] = [
-    { id: "pessoas", titulo: "Pessoas", tema: "populacao", paineis: [painelIdades, painelVida, <PainelFilhos key="f" />, <PainelNascerMorrer key="n" />, <PainelMigracoes key="m" />] },
+    { id: "pessoas", titulo: "Pessoas", tema: "populacao", paineis: [painelIdades, <PainelMetade key="metade" />, <PainelFilhos key="f" />, <PainelNascerMorrer key="n" />, <PainelMigracoes key="m" />, <PainelNacionalidades key="nac" />] },
+    { id: "saude", titulo: "Saúde e vida", tema: "saude", paineis: [<PainelMilBebes key="mil" />, <PainelCausas key="causas" />, painelVida] },
     { id: "mulheres-e-homens", titulo: "Mulheres e homens", tema: "sexos", paineis: [<PainelVidaPorSexo key="v" />, <PainelSexoPorIdade key="s" />, <PainelDiplomados key="d" />, <PainelGanho key="g" />, <PainelLer key="l" />] },
-    { id: "escola-e-trabalho", titulo: "Escola e trabalho", tema: "educacao", paineis: [<PainelEscola key="e" />, painelDesemprego, <PainelSalarioMinimo key="s" />] },
-    { id: "dinheiro-e-casas", titulo: "Dinheiro e casas", tema: "habitacao", paineis: [<PainelPobreza key="p" />, painelPrecos, painelCasas] },
-    { id: "pais", titulo: "Turismo, energia e contas públicas", tema: "economia", paineis: [<PainelTurismo key="t" />, painelRenovaveis, painelDivida] },
+    { id: "escola-e-trabalho", titulo: "Escola e trabalho", tema: "educacao", paineis: [<PainelEscola key="e" />, <PainelSetores key="set" />, painelDesemprego, <PainelSalarioMinimo key="s" />] },
+    { id: "dinheiro-e-casas", titulo: "Dinheiro e casas", tema: "habitacao", paineis: [<PainelCemEuros key="cem" />, <PainelPobreza key="p" />, painelPrecos, <PainelLitro key="litro" />, painelCasas, <PainelSairDeCasa key="sair" />, painelDivida] },
+    { id: "energia-agua-e-fogo", titulo: "Energia, água e fogo", tema: "energia-e-ambiente", paineis: [<PainelLuz key="luz" />, painelRenovaveis, <PainelBarragens key="bar" />, <PainelArdida key="fogo" />] },
+    { id: "politica", titulo: "Política", tema: "parlamento", paineis: [<PainelParlamentos key="par" />, <PainelVotar key="votar" />, <PainelGovernar key="gov" />] },
+    { id: "dia-a-dia", titulo: "Dia a dia", tema: "ciencia-e-digital", paineis: [<PainelLigados key="lig" />, <PainelCarros key="car" />, <PainelTurismo key="t" />] },
     { id: "europa", titulo: "Portugal na Europa", tema: "europa", paineis: [painelEuropa] },
   ];
 
@@ -349,7 +357,7 @@ export default function Infograficos() {
         {capitulos.map((c) => (
           <section key={c.id} id={c.id} className="ig-capitulo" aria-labelledby={`c-${c.id}`}>
             <TituloSeccao id={`c-${c.id}`} base="ig-capitulo-titulo"><IconeTema tema={c.tema} tamanho={26} />{c.titulo}</TituloSeccao>
-            {c.paineis}
+            {c.paineis.map((p, i) => <Fragment key={i}>{p}</Fragment>)}
           </section>
         ))}
 

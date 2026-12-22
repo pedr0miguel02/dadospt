@@ -17,6 +17,12 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## A máquina do tempo refeita, mais infográficos e as causas de morte (22 de dezembro de 2026)
+
+- **Máquina do tempo**: um palco que muda de tom com a época, a população por idades de cada ano desde 1960 com o ano de comparação por cima, quem governava, as eleições do ano, o valor do dinheiro e 123 séries em gráficos pequenos presos ao mesmo ano. A fita dos anos arrasta-se com balanço; o ano fica no endereço (`?ano=1986&com=2025`). Dados novos em `pipeline/maquina.py` (Eurostat `demo_pjan` e Banco Mundial). O valor do dinheiro usa a inflação média anual do INE.
+- **Portugal em infográficos**: de 22 para 38 desenhos, em nove capítulos: saúde, território, contas do Estado, combustíveis, eletricidade, barragens, fogo, Parlamentos, participação, governos, telefones, automóveis. As frases saem dos números e mudam com eles.
+- **De que se morre** (`/causas-de-morte`): os óbitos por causa, idade e sexo desde 2011 (Eurostat `hlth_cd_aro`), em `pipeline/causas_morte.py`.
+
 ## O dinheiro público e as emissões, com quatro páginas novas (22 de dezembro de 2026)
 
 - **Contas do Estado** (`/contas-do-estado`): de onde vem e para onde vai cada euro das administrações públicas, ano a ano desde 1995, num só desenho em que a largura de cada faixa é o valor. A régua dos saldos escolhe o ano; carregar numa faixa abre-a por dentro, com a evolução e a posição entre os 27. Eurostat (`gov_10a_exp`, `gov_10a_taxag`, `gov_10a_main`), em `pipeline/contas_estado.py`.

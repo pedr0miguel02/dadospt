@@ -13,7 +13,7 @@ import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { nomeGeo } from "@/lib/eurostat";
 import type { FiltroFonte, FiltrosIndicador } from "@/lib/filtrosTipos";
-import { fatorINE, lerEurostat, lerINE, metadadosINE, PAISES, type Escolhas, type Lida } from "@/lib/filtrosLer";
+import { fatorINE, lerBportugal, lerEurostat, lerINE, metadadosINE, PAISES, type Escolhas, type Lida } from "@/lib/filtrosLer";
 import type { Dimensao } from "@/lib/ine";
 import type { GrupoCliente, SerieCliente, VistaCliente } from "@/lib/tipos";
 
@@ -118,6 +118,14 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
         if (!principal) return null;
         return { vista: { rotulo: "Valores", serie: principal, grupos: grupos.filter((g) => g.series.length) }, ligadas: doFiltro ? grupos[0]?.series.slice(0, AO_LADO).map((s) => s.id) ?? [] : [] };
       }
+      if (dados.origem.tipo === "bportugal") {
+        const o = dados.origem;
+        const f = doFiltro ?? dados.filtros.find((x) => escolhas[x.id] !== omissao[x.id]) ?? dados.filtros[0];
+        const lidas = await lerBportugal(o, pagina, f.categorias.map((c) => `${f.id}.${c.cod}`));
+        const serie = (cod: string, r: string): SerieCliente => ({ ...pagina, ...molde, id: `${prefixo}.${f.id}-${cod}`, rotulo: r, rotuloCategoria: r, pontos: lidas.get(`${f.id}.${cod}`) ?? [], estimados: [], quebras: [] });
+        const grupos: GrupoCliente[] = doFiltro ? [{ titulo: f.nome, series: outras.map((c) => serie(c.cod, c.nome)).filter((s) => s.pontos.length) }] : [];
+        return { vista: { rotulo: "Valores", serie: serie(escolhas[f.id], nomeDe(f.id, escolhas[f.id])), grupos }, ligadas: grupos[0]?.series.slice(0, AO_LADO).map((s) => s.id) ?? [] };
+      }
       const o = dados.origem;
       const [so, porCategoria] = await Promise.all([lerINE(o, escolhas, null, []), doFiltro ? lerINE(o, escolhas, doFiltro.id, outras.map((c) => c.cod)) : null]);
       const base = so.get("");
@@ -152,7 +160,8 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
     ? territorio.categorias.map((c) => ({ valor: c.cod, rotulo: c.nome, grupo: nivelDe(c.cod) }))
     : [{ valor: escolhas["2"] ?? "PT", rotulo: escolhas["2"] === "PT" || !escolhas["2"] ? "Portugal" : "A carregar…" }];
   const curto = (f: FiltroFonte) => f.categorias.length <= 4 && f.categorias.reduce((s, c) => s + c.nome.length, 0) <= 46;
-  const escolher = (id: string, cod: string) => setEscolhas((e) => ({ ...e, [id]: cod }));
+  // O Banco de Portugal só publica as categorias de um filtro com os outros na escolha da página
+  const escolher = (id: string, cod: string) => setEscolhas((e) => (dados.origem.tipo === "bportugal" ? { ...omissao, [id]: cod } : { ...e, [id]: cod }));
 
   return (
     <div className="efi" ref={raiz}>
@@ -161,7 +170,7 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 5h15M5.5 10h9M8.5 15h3" /></svg>
           Filtros
           <Info sobre="estes filtros">
-            As divisões que {ine ? "o INE" : "o Eurostat"} publica para este indicador. O botão «Comparar» põe todas as categorias de um filtro no mesmo gráfico.
+            As divisões que {ine ? "o INE" : dados.origem.tipo === "bportugal" ? "o Banco de Portugal" : "o Eurostat"} publica para este indicador. O botão «Comparar» põe todas as categorias de um filtro no mesmo gráfico.
           </Info>
         </p>
         <div className="efi-lista">

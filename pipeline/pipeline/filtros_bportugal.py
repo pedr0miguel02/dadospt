@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from .adapters import bpstat
 from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -61,6 +62,32 @@ def filtros_de(cliente: Cliente, sid: str) -> dict | None:
     return {"dominio": s["domain_ids"][0], "quadro": s["dataset_id"], "filtros": filtros} if filtros else None
 
 
+def periodo(dia: str, freq: str) -> str | None:
+    """«2026-06-30» → «2026-06», «2026-Q2», «2026» ou o próprio dia, conforme a frequência da página."""
+    a, m = dia[:4], int(dia[5:7])
+    if freq == "mensal":
+        return dia[:7]
+    if freq == "trimestral":
+        return f"{a}-Q{m // 3}" if m % 3 == 0 else None
+    if freq == "anual":
+        return a if m == 12 else None
+    return dia[:10]
+
+
+def series_de(cliente: Cliente, f: dict, freq: str) -> dict[str, list]:
+    """Todos os valores de cada categoria, para o gráfico da página: {série: [[período, valor], …]}."""
+    out = {}
+    for sid in {c[2] for x in f["filtros"] for c in x["categorias"]}:
+        t = bpstat.obter(cliente, {"serie": sid, "dominio": f["dominio"], "dataset": f["quadro"]}, None)  # type: ignore[arg-type]
+        pares = {}
+        for linha in t.linhas:
+            p = periodo(linha.periodo_bruto, freq)
+            if p and linha.valor is not None:
+                pares[p] = round(float(linha.valor), 6)
+        out[sid] = [[p, v] for p, v in sorted(pares.items())]
+    return out
+
+
 def atualizar(cliente: Cliente | None = None) -> bool:
     cliente = cliente or Cliente(tempo_limite=60)
     antes = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
@@ -71,6 +98,10 @@ def atualizar(cliente: Cliente | None = None) -> bool:
         sid = str(s["fonte"]["parametros"]["serie"]).split(",")[0]
         try:
             f = filtros_de(cliente, sid)
+            if f:
+                valores = series_de(cliente, f, s["frequencia"])
+                SAIDA.parent.mkdir(parents=True, exist_ok=True)
+                (SAIDA.parent / f"bp-{s['slug']}.json").write_text(json.dumps({"frequencia": s["frequencia"], "series": valores}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         except Exception as e:  # noqa: BLE001 - fica o que havia
             falhas.append(f"{s['slug']}: {e}"[:160])
             f = antes.get(s["slug"])

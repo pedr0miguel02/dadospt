@@ -83,6 +83,7 @@ export function areas(): Area[] {
           { href: "/trabalho", nome: "Mercado de trabalho", icone: "emprego-e-rendimentos", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "habitacao", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
+          { href: "/causas-de-morte", nome: "De que se morre", icone: "saude", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
         ] },
         { titulo: "Acompanhar", itens: [
           { href: "/indicadores", nome: "Todos os indicadores", icone: "infograficos", resumo: "A lista completa, com procura e filtros." },
