@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!c) return {};
   return {
     title: `${c.nome} em números`,
-    description: `Indicadores oficiais do INE para o concelho de ${c.nome}: população, habitação, rendimentos, saúde, educação e mais, comparados com os outros concelhos e com o país.`,
+    description: `Indicadores oficiais do INE para o concelho ${deLugar(c.nome)}: população, habitação, rendimentos, saúde, educação e mais, comparados com os outros concelhos e com o país.`,
     alternates: { canonical: `/concelhos/${slug}` },
     openGraph: { images: [{ url: `/partilha/concelhos/${c.codigo}.jpg`, width: 1200, height: 630, alt: `${c.nome}: brasão do município e localização no mapa de Portugal` }] },
     twitter: { card: "summary_large_image", images: [`/partilha/concelhos/${c.codigo}.jpg`] },
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 function deDistrito(nome: string): string {
-  return nome.startsWith("Região") ? `da ${nome}` : `do distrito de ${nome}`;
+  return nome.startsWith("Região") ? `da ${nome}` : `do distrito ${deLugar(nome)}`;
 }
 
 export default async function PaginaConcelho({ params }: Params) {
@@ -84,7 +85,7 @@ export default async function PaginaConcelho({ params }: Params) {
         <div className="perfil-abertura">
           <header className="tema-cabeca">
             <div className="concelho-titulo">
-              {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município de ${c.nome}`} />}
+              {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município ${deLugar(c.nome)}`} />}
               <h1 data-nome={`Concelho: ${c.nome}`} className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}</h1>
             </div>
             <p className="tema-resumo">

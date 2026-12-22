@@ -5,6 +5,7 @@
  * escolher um concelho, a lista passa a ter também os contratos mais antigos dele (os últimos 25 publicados). O endereço guarda
  * o concelho (?concelho=braga), para se poder partilhar.
  */
+import { emLugar } from "@/lib/lugares";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
@@ -141,7 +142,7 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
             <CampoEscolha rotulo="Valor" valor={minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...MINIMOS.map(([valor, rotulo]) => ({ valor, rotulo }))]} aoMudar={(v) => { setMinimo(v); recomecar(); }} />
           </PainelFiltros>
           <p className="crc-conta" aria-live="polite">
-            {tudo || codigo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>, {euros(soma)}{escolhido && <> em {escolhido.nome}</>}{dia && <>, publicados {LONGO.format(data(dia))}</>}{codigo && !dia && base.contratos.length > 0 && <>, publicados desde {LONGO.format(data(base.contratos[base.contratos.length - 1][1])).replace(/^[^,]+, /, "")} de {base.contratos[base.contratos.length - 1][1].slice(0, 4)}</>}</> : erro ? "Não foi possível carregar todos os contratos; estão aqui os últimos." : "A carregar os contratos dos últimos dias…"}
+            {tudo || codigo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>, {euros(soma)}{escolhido && <> {emLugar(escolhido.nome)}</>}{dia && <>, publicados {LONGO.format(data(dia))}</>}{codigo && !dia && base.contratos.length > 0 && <>, publicados desde {LONGO.format(data(base.contratos[base.contratos.length - 1][1])).replace(/^[^,]+, /, "")} de {base.contratos[base.contratos.length - 1][1].slice(0, 4)}</>}</> : erro ? "Não foi possível carregar todos os contratos; estão aqui os últimos." : "A carregar os contratos dos últimos dias…"}
           </p>
           {lista.length > 0 ? <Linhas contratos={lista.slice(0, quantos)} nomes={base.nomes} concelhos={mapaDe} esconder={codigo || undefined} /> : <p className="crc-vazio">Nenhum contrato com estes filtros.</p>}
           {lista.length > quantos && <button type="button" className="crc-mais" onClick={() => setQuantos(quantos + PASSO)} data-sem-imagem="">Ver mais {n(Math.min(PASSO, lista.length - quantos))}</button>}

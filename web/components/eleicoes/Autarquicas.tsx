@@ -10,6 +10,7 @@
  * vêm com a página carregam-se quando se escolhem (/dados/eleicoes/autarquicas/<ano>), as freguesias
  * por distrito (/dados/eleicoes/freguesias/autarquicas/<ano>/<distrito>).
  */
+import { deLugar } from "@/lib/lugares";
 import Link from "@/components/Ligacao";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -239,10 +240,10 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
             {concelho && c ? (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${concelho}|${fregValida}|${orgaoValido}`}>
-                  <TituloSeccao base="" id="ele-quadro">{fregValida ? `Freguesia de ${fregValida}` : `Concelho de ${c.nome}`}</TituloSeccao>
+                  <TituloSeccao base="" id="ele-quadro">{fregValida ? `Freguesia de ${fregValida}` : `Concelho ${deLugar(c.nome)}`}</TituloSeccao>
                   <p className="ele-cabeca-data">
                     {orgaoValido === "AF" && !fregValida ? "Assembleias de Freguesia (votos somados de todas as freguesias)" : NOME_ORGAO[orgaoValido]}, {dataPorExtenso(dados.data)}.{" "}
-                    {fregValida ? `Concelho de ${c.nome}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito de ${NOMES_CIRCULOS[c.distrito]}.`) : ""}
+                    {fregValida ? `Concelho ${deLugar(c.nome)}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito de ${NOMES_CIRCULOS[c.distrito]}.`) : ""}
                   </p>
                 </header>
                 {!rc || cands.length === 0 ? (
@@ -266,7 +267,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                       />
                     </div>
                     {!fregValida && (
-                      <p className="ele-mais"><Link href={`/concelhos/${c.slug}#eleicoes`}>A Câmara de {c.nome} em todas as eleições</Link></p>
+                      <p className="ele-mais"><Link href={`/concelhos/${c.slug}#eleicoes`}>A Câmara {deLugar(c.nome)} em todas as eleições</Link></p>
                     )}
                   </>
                 )}
@@ -301,7 +302,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
 
           {concelho && c && !fregValida && fregsOrgao && Object.keys(fregsOrgao).length > 0 && (
             <section className="ele-seccao" aria-labelledby="ele-freg">
-              <TituloSeccao base="" id="ele-freg">Freguesias do concelho de {c.nome}</TituloSeccao>
+              <TituloSeccao base="" id="ele-freg">Freguesias do concelho {deLugar(c.nome)}</TituloSeccao>
               <p className="ele-nota">{orgaoValido === "AF" ? "A lista mais votada para cada Assembleia de Freguesia, que elege o presidente da Junta." : `Os votos para a ${NOME_ORGAO[orgaoValido]} em cada freguesia.`} Carregue numa freguesia para ver os resultados.</p>
               <Freguesias fregs={fregsOrgao} realce={null} chave={(x) => x.id} onEscolher={setFreguesia} />
             </section>

@@ -3,6 +3,7 @@
  * investimento por tipo desde 2003, o que mais mudou de um ano para o outro, o balanço e os resultados, o que o
  * Orçamento do Estado transfere, a dívida, o prazo de pagamentos e os trabalhadores. Tudo da DGAL.
  */
+import { deLugar } from "@/lib/lugares";
 import Link from "@/components/Ligacao";
 
 import { Analise } from "@/components/Analise";
@@ -79,7 +80,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
       </div>
       <header className="tema-cabeca parlamento-cabeca">
         <div className="concelho-titulo">
-          {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município de ${c.nome}`} />}
+          {b && <img className="concelho-brasao" src={b.src} width={b.largura} height={b.altura} alt={`Brasão do município ${deLugar(c.nome)}`} />}
           <h1 className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}<span className="ctc-dois">, </span><span className="ctc-titulo-sub">As contas da câmara</span></h1>
         </div>
         <p className="tema-resumo">
@@ -142,7 +143,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
       {fluxo.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="ctc-fluxo">
           <TituloSeccao id="ctc-fluxo">De onde vem e para onde vai o dinheiro</TituloSeccao>
-          <FluxoDinheiro anos={fluxo} nome={`Câmara Municipal de ${c.nome}`} />
+          <FluxoDinheiro anos={fluxo} nome={`Câmara Municipal ${deLugar(c.nome)}`} />
         </section>
       )}
 

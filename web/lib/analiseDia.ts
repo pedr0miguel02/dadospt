@@ -1,4 +1,5 @@
 /** Frases escritas por regras sobre o dia: combustíveis, albufeiras, ar, incêndios e a página Hoje. Só ordena, conta e subtrai. */
+import { prepEm } from "@/lib/lugares";
 import "server-only";
 
 import type { Achado } from "@/components/Analise";
@@ -157,7 +158,7 @@ export function analiseHoje(d: Omit<DiaHoje, "frases">, p: Pick<PacoteHoje, "com
   if (d.tempo.length > 10) {
     const q = d.tempo.reduce((a, b) => (b.max > a.max ? b : a)), f = d.tempo.reduce((a, b) => (b.min < a.min ? b : a));
     const chuva = d.tempo.filter((c) => (c.prob ?? 0) >= 50).length;
-    r.push({ destaque: `${Math.round(f.min)}° a ${Math.round(q.max)}°`.replace(/-/g, "−"), texto: `O IPMA prevê para as capitais de distrito entre os ${String(Math.round(f.min)).replace("-", "−")} °C de mínima em **${f.nome}** e os ${Math.round(q.max)} °C de máxima em **${q.nome}**. ${chuva === 0 ? "Em nenhuma a chuva é o mais provável." : chuva === d.tempo.length ? "Em todas, o mais provável é chover." : `Em ${chuva} das ${d.tempo.length}, o mais provável é chover.`}` });
+    r.push({ destaque: `${Math.round(f.min)}° a ${Math.round(q.max)}°`.replace(/-/g, "−"), texto: `O IPMA prevê para as capitais de distrito entre os ${String(Math.round(f.min)).replace("-", "−")} °C de mínima ${prepEm(f.nome)} **${f.nome}** e os ${Math.round(q.max)} °C de máxima ${prepEm(q.nome)} **${q.nome}**. ${chuva === 0 ? "Em nenhuma a chuva é o mais provável." : chuva === d.tempo.length ? "Em todas, o mais provável é chover." : `Em ${chuva} das ${d.tempo.length}, o mais provável é chover.`}` });
   }
   if (d.avisos.length) {
     const areas = new Set(d.avisos.flatMap((a) => a.areas));

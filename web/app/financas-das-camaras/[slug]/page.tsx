@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const anos = anosLongos();
   return {
     title: `${c.nome}: as contas da câmara municipal`,
-    description: `Receitas, despesas e investimento da câmara municipal de ${c.nome} em cada ano, de ${anos[0]} a ${anos.at(-1)}: rubrica a rubrica, por tipo de obra, com o balanço, a dívida, o prazo de pagamentos e o que o Orçamento do Estado transfere.`,
+    description: `Receitas, despesas e investimento da câmara municipal ${deLugar(c.nome)} em cada ano, de ${anos[0]} a ${anos.at(-1)}: rubrica a rubrica, por tipo de obra, com o balanço, a dívida, o prazo de pagamentos e o que o Orçamento do Estado transfere.`,
     alternates: { canonical: `/financas-das-camaras/${slug}` },
   };
 }

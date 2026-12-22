@@ -6,6 +6,7 @@
  * prestação do crédito e os outros custos que a pessoa indicar. O resultado aparece por ano, por mês e
  * por quilómetro, num conta-quilómetros.
  */
+import { emLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
@@ -162,7 +163,7 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
                   <p className="sim-ajuda">
                     {!concelho ? "O preço do posto mais barato do concelho, da Direção-Geral de Energia e Geologia."
                       : !postos ? "A carregar os preços…"
-                        : maisBarato ? <>{numero(maisBarato.p[energia][0], 3)}{" "}€ por litro em {maisBarato.n} (atualizado a {maisBarato.p[energia][1].slice(8, 10)}/{maisBarato.p[energia][1].slice(5, 7)}). <Link href={`/combustiveis?combustivel=${energia}`}>Ver os postos</Link></>
+                        : maisBarato ? <>{numero(maisBarato.p[energia][0], 3)}{" "}€ por litro {emLugar(maisBarato.n)} (atualizado a {maisBarato.p[energia][1].slice(8, 10)}/{maisBarato.p[energia][1].slice(5, 7)}). <Link href={`/combustiveis?combustivel=${energia}`}>Ver os postos</Link></>
                           : "Nenhum posto deste concelho vende este combustível."}
                   </p>
                 </>

@@ -2,6 +2,7 @@
  * Os grupos de concelhos com página própria: os distritos (e regiões autónomas) e as regiões NUTS II e NUTS III de 2024. Cada
  * concelho pertence a um distrito (o código) e a uma sub-região NUTS III (lib/nuts3Concelhos.json, dos códigos do INE).
  */
+import { deLugar } from "@/lib/lugares";
 import "server-only";
 
 import NUTS3 from "./nuts3Concelhos.json";
@@ -61,5 +62,5 @@ export async function regiaoDoConcelho(codigo: string): Promise<RegiaoPagina | n
 }
 
 /** «o distrito de Aveiro», «a Região Autónoma da Madeira». */
-export const doDistrito = (d: { codigo: string; nome: string }) => (d.codigo > "18" ? `da ${d.nome}` : `do distrito de ${d.nome}`);
+export const doDistrito = (d: { codigo: string; nome: string }) => (d.codigo > "18" ? `da ${d.nome}` : `do distrito ${deLugar(d.nome)}`);
 export { DISTRITOS };

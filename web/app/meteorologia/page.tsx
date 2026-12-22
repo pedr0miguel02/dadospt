@@ -6,6 +6,7 @@ import { Info } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { FonteTempo } from "@/components/meteorologia/FonteTempo";
 import { Janelas } from "@/components/meteorologia/Janelas";
+import { AvisosAgora } from "@/components/meteorologia/AvisosAgora";
 import { Agora } from "@/components/meteorologia/mapa/Agora";
 import { TempoAgora } from "@/components/meteorologia/TempoAgora";
 import { Pagina } from "@/components/Pagina";
@@ -20,25 +21,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/meteorologia" },
 };
 
-const NIVEIS = ["vermelho", "laranja", "amarelo"] as const;
-
 export default async function Meteorologia() {
   const cartao = cartaoMeteorologia();
   const d = dadosMeteorologia();
   const obs = dadosObservacoes();
   if (!d) notFound();
-  const agora = new Date().toISOString();
-  const emVigor = NIVEIS.map((n) => ({ n, areas: new Set(d.avisos.filter((a) => a.nivel === n && a.fim > agora).map((a) => a.area)).size })).filter((x) => x.areas);
   return (
     <Pagina>
       <h1 className="sr-only">Meteorologia</h1>
       <Agora obs={obs}>
-        {emVigor.length > 0 && (
-          <Link href="/meteorologia/avisos" className="ceu-avisos">
-            <b>Avisos do IPMA</b>
-            {emVigor.map((x) => <span key={x.n}><i data-n={x.n} />{x.n} em {x.areas} {x.areas === 1 ? "área" : "áreas"}</span>)}
-          </Link>
-        )}
+        <AvisosAgora avisos={d.avisos} lido={d.avisos_lidos ?? d.atualizado} />
       </Agora>
       <div className="pagina-parlamento pagina-meteorologia">
         {obs && obs.horas.length > 0 && (

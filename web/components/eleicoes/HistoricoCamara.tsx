@@ -2,6 +2,7 @@
  * Página de cada concelho: quem ganhou a Câmara Municipal em cada eleição autárquica, com a
  * percentagem, os vereadores de cada candidatura e a participação.
  */
+import { deLugar } from "@/lib/lugares";
 import Link from "@/components/Ligacao";
 
 import { historicoCamara } from "@/lib/eleicoes";
@@ -58,7 +59,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
       </ol>
       </Recolher>
       <p className="ele-mais">
-        <Link href={`/eleicoes/autarquicas?concelho=${codigo}`}>Todos os resultados de {nome}, também na Assembleia Municipal</Link>
+        <Link href={`/eleicoes/autarquicas?concelho=${codigo}`}>Todos os resultados {deLugar(nome)}, também na Assembleia Municipal</Link>
       </p>
       <p className="ranking-nota">Fonte: Ministério da Administração Interna, resultados do escrutínio provisório das eleições autárquicas.</p>
     </section>

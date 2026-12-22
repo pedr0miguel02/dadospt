@@ -2,6 +2,7 @@
  * As imagens para partilhar das páginas do território: concelhos, distritos, regiões, transportes,
  * hospitais, lojas do cidadão, Segurança Social e alojamento local.
  */
+import { deLugar } from "@/lib/lugares";
 import "server-only";
 
 import { existsSync, readFileSync } from "node:fs";
@@ -80,7 +81,7 @@ export function cartaoDistrito(d: { codigo: string; nome: string; slug: string }
   const regiao = d.codigo === "20" || d.codigo === "30";
   const t = itensTerritorio(valores, "distritos e regiões", "distrito");
   return {
-    titulo: `${regiao ? `A ${d.nome}` : `O distrito de ${d.nome}`} em números`,
+    titulo: `${regiao ? `A ${d.nome}` : `O distrito ${deLugar(d.nome)}`} em números`,
     subtitulo: `Os indicadores oficiais mais recentes ${regiao ? "da região autónoma" : "do distrito"} e o lugar entre os 18 distritos e as duas regiões autónomas.`,
     fonte: t.fonte,
     endereco: `lusometro.pt/distritos/${d.slug}`,

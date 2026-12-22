@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const regiao = d.codigo > "18";
   return {
     // «Distrito de Lisboa», para não ter o mesmo título que o concelho com o mesmo nome
-    title: `${regiao ? d.nome : `Distrito de ${d.nome}`} em números`,
+    title: `${regiao ? d.nome : `Distrito ${deLugar(d.nome)}`} em números`,
     description: `Indicadores oficiais do INE para ${regiao ? "a" : "o distrito de"} ${d.nome}, comparados com os outros distritos e com o país, e os seus concelhos.`,
     alternates: { canonical: `/distritos/${slug}` },
   };
@@ -54,7 +55,7 @@ export default async function PaginaDistrito({ params }: Params) {
         </div>
         <div className="perfil-abertura">
           <header className="tema-cabeca">
-            <h1 data-nome={regiao ? undefined : `Distrito de ${d.nome}`}>{d.nome}</h1>
+            <h1 data-nome={regiao ? undefined : `Distrito ${deLugar(d.nome)}`}>{d.nome}</h1>
             <p className="tema-resumo">
               {regiao ? "Região autónoma" : "Distrito"} com {seus.length} concelhos. {valores.length} indicadores do INE, cada um
               com o valor mais recente, a posição entre os distritos e regiões autónomas (1.º é o valor mais alto) e o valor do país.
@@ -72,8 +73,8 @@ export default async function PaginaDistrito({ params }: Params) {
         <PaginaGrupo
           nome={d.nome}
           curto={regiao ? (d.codigo === "20" ? "Açores" : "Madeira") : d.nome}
-          do={regiao ? `da ${d.nome}` : `do distrito de ${d.nome}`}
-          no={regiao ? `na ${d.nome}` : `no distrito de ${d.nome}`}
+          do={regiao ? `da ${d.nome}` : `do distrito ${deLugar(d.nome)}`}
+          no={regiao ? `na ${d.nome}` : `no distrito ${deLugar(d.nome)}`}
           concelhos={seus}
           valores={valores}
           medidas={[]}
@@ -87,7 +88,7 @@ export default async function PaginaDistrito({ params }: Params) {
           ]}
         />
         <section className="perfil-vizinhos" aria-labelledby="concelhos-do-distrito">
-          <h2 id="concelhos-do-distrito">Concelhos {regiao ? `da ${d.nome}` : `do distrito de ${d.nome}`}</h2>
+          <h2 id="concelhos-do-distrito">Concelhos {regiao ? `da ${d.nome}` : `do distrito ${deLugar(d.nome)}`}</h2>
           <ul>
             {seus.map((c) => <li key={c.codigo}><Link href={`/concelhos/${c.slug}`}>{c.nome}</Link></li>)}
           </ul>

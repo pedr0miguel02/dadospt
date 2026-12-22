@@ -5,6 +5,7 @@
  * O resto (vinte e três anos de contas, investimento por tipo, balanço, rubrica a rubrica) está na página das
  * contas da câmara (/financas-das-camaras/<concelho>).
  */
+import { deLugar } from "@/lib/lugares";
 import Link from "@/components/Ligacao";
 
 import { ArvoreContas } from "@/components/autarquias/ArvoreContas";
@@ -40,7 +41,7 @@ export function FinancasCamara({ codigo, nome, slug }: { codigo: string; nome: s
       {contas.length > 0 && (
         <>
           <h3 className="mt-concelho-sub">De onde vem e para onde vai o dinheiro</h3>
-          <FluxoDinheiro anos={contas} nome={`Câmara Municipal de ${nome}`} />
+          <FluxoDinheiro anos={contas} nome={`Câmara Municipal ${deLugar(nome)}`} />
           <p className="cm-aprofundar" data-sem-imagem="">
             <Link href={pagina}>
               <b>Ver as contas em detalhe</b>

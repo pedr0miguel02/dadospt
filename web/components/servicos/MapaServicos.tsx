@@ -4,6 +4,7 @@
  * Lojas do Cidadão e Espaços Cidadão: o mapa com todos os balcões, a lista de cada concelho e os mais perto
  * de quem consulta (a localização fica no navegador; a distância é a direta, em linha reta).
  */
+import { emLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useState } from "react";
 
 import Link from "@/components/Ligacao";
@@ -215,7 +216,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
           )}
 
           {escolhido !== null && (
-            <section aria-label={`Balcões em ${concelhos[escolhido].n}`}>
+            <section aria-label={`Balcões ${emLugar(concelhos[escolhido].n)}`}>
               <h3 className="sv-titulo">
                 {concelhos[escolhido].n}
                 <Link href={`/concelhos/${concelhos[escolhido].s}`} className="sv-ligacao">Página do concelho</Link>

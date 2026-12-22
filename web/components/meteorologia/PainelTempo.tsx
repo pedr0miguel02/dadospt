@@ -6,6 +6,7 @@
  * (a barra de cada dia vai da mínima à máxima, na escala dos cinco dias). Escolher um dia na lista muda o mapa;
  * tocar numa localidade do mapa muda o local. O fundo do painel segue o céu do local e do dia escolhidos.
  */
+import { emLugar } from "@/lib/lugares";
 import { useMemo, useState } from "react";
 
 import { ANGULO_RUMO, ceuDoTipo, classeUv, NIVEIS_AVISO, RUMOS, VENTO } from "@/lib/meteoClasses";
@@ -270,7 +271,7 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
             </ul>
           </div>
         )}
-        <ol className="pt-dias" aria-label={`Próximos dias em ${local.nome}`}>
+        <ol className="pt-dias" aria-label={`Próximos dias ${emLugar(local.nome)}`}>
           {dias.map((x, j) => x && (
             <li key={datas[j]}>
               <button type="button" className={j === k ? "ativo" : undefined} aria-pressed={j === k} onClick={() => setK(j)}>

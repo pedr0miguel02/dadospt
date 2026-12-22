@@ -15,6 +15,7 @@ import { DIAS_SEMANA, MESES, diaDaSemana, diasEntre, feriadosNacionais, finsDeSe
 import { numero, numeroComSinal, partesDoValor } from "@/lib/formato";
 import type { BaseHoje, CidadeHoje, CombustivelHoje, DiaHoje, NumeroDoDia, PacoteHoje, PublicadaHoje, SismoHoje } from "@/lib/hoje";
 import { useMedidoAgora } from "@/lib/estacoesVivas";
+import { emLugar, prepDe } from "@/lib/lugares";
 import { CLASSES_INCENDIO, CLASSES_TEMPERATURA, NIVEIS_AVISO, ceuDoTipo, classeUv } from "@/lib/meteoClasses";
 import type { FaseLua } from "@/lib/meteorologia";
 import { pontosAgrupados } from "@/lib/agendaPontos";
@@ -180,7 +181,7 @@ function TempoCapitais({ cidades }: { cidades: CidadeHoje[] }) {
   return (
     <>
       <p className="hj-tempo-resumo">
-        A máxima mais alta prevista é a de <strong>{mais.nome}</strong>, com {Math.round(mais.max)}&nbsp;°C; a mínima mais baixa, a de <strong>{menos.nome}</strong>, com {Math.round(menos.min)}&nbsp;°C.
+        A máxima mais alta prevista é a {prepDe(mais.nome)} <strong>{mais.nome}</strong>, com {Math.round(mais.max)}&nbsp;°C; a mínima mais baixa, a {prepDe(menos.nome)} <strong>{menos.nome}</strong>, com {Math.round(menos.min)}&nbsp;°C.
       </p>
       <ul className="hj-tempo">
         {cidades.map((c) => {
@@ -665,12 +666,12 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
   if (dia.sol) relance.push({ href: "#hj-ceu", icone: "sol", texto: <>Sol durante <strong>{duracao((Date.parse(dia.sol.poe) - Date.parse(dia.sol.nasce)) / 60000)}</strong></> });
   if (dia.tempo.length) {
     const quente = dia.tempo.reduce((a, b) => (b.max > a.max ? b : a));
-    relance.push({ href: "#hj-tempo", icone: "meteorologia", texto: <>Máxima de <strong>{Math.round(quente.max)}&nbsp;°C</strong> em {quente.nome}</> });
+    relance.push({ href: "#hj-tempo", icone: "meteorologia", texto: <>Máxima de <strong>{Math.round(quente.max)}&nbsp;°C</strong> {emLugar(quente.nome)}</> });
   }
   {
     const n = dia.avisos.length;
     const pior = dia.avisos[0]?.nivel;
-    relance.push({ href: "#hj-avisos", icone: "aviso", texto: n ? <><strong>{n}</strong> {n === 1 ? `aviso ${pior}` : dia.avisos.every((a) => a.nivel === pior) ? `avisos ${pior}s` : `avisos, até ${pior}`}</> : "Sem avisos do IPMA" });
+    relance.push({ href: "#hj-avisos", icone: "aviso", texto: n ? <><strong>{n}</strong> {n === 1 ? `aviso ${pior}` : dia.avisos.every((a) => a.nivel === pior) ? `avisos ${pior}s` : `avisos, até ${pior}`}</> : "Sem avisos do IPMA para hoje" });
   }
   relance.push({ href: "#hj-publicacoes", icone: "calendario", texto: dia.publicadas.length ? <><strong>{dia.publicadas.length}</strong> {dia.publicadas.length === 1 ? "indicador com valores novos" : "indicadores com valores novos"}</> : "Sem valores novos, por agora" });
   const gasoleo = pacote.combustiveis?.tipos.find((t) => t.id === "gasoleo");

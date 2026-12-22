@@ -14,6 +14,7 @@
  * Os resultados por concelho carregam-se quando fazem falta (/dados/eleicoes/<tipo>/<id>); os de
  * freguesia, por distrito, quando se escolhe um concelho (/dados/eleicoes/freguesias/...).
  */
+import { deLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -158,8 +159,8 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
   const cands = useMemo(() => (r ? candidaturas(r, pr ? e.id : undefined) : []), [r, pr, e.id]);
   const venc = cands[0];
   const nMandatos = r ? totalMandatos(r) : 0;
-  const lugar = fregValida ? `Freguesia de ${fregValida}` : conc ? `Concelho de ${conc.nome}` : nomeTerritorio(terrValido, tipo, comEstr);
-  const subLugar = fregValida && conc ? `concelho de ${conc.nome}` : conc ? (NOME_REGIAO[conc.distrito] ?? `distrito de ${NOMES_CIRCULOS[conc.distrito]}`) : "";
+  const lugar = fregValida ? `Freguesia de ${fregValida}` : conc ? `Concelho ${deLugar(conc.nome)}` : nomeTerritorio(terrValido, tipo, comEstr);
+  const subLugar = fregValida && conc ? `concelho ${deLugar(conc.nome)}` : conc ? (NOME_REGIAO[conc.distrito] ?? `distrito de ${NOMES_CIRCULOS[conc.distrito]}`) : "";
 
   // Mudar de eleição limpa o que deixou de existir
   useEffect(() => { setSimul(new Set()); }, [e.id, terrValido]);
@@ -438,13 +439,13 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       {fregsConc && concelho && !fregValida && Object.keys(fregsConc).length > 0 && (
         <section className="ele-seccao" aria-labelledby="ele-freg">
-          <TituloSeccao base="" id="ele-freg">Freguesias do concelho de {conc?.nome}</TituloSeccao>
+          <TituloSeccao base="" id="ele-freg">Freguesias do concelho {deLugar(conc?.nome ?? "")}</TituloSeccao>
           <Freguesias fregs={fregsConc} pr={pr ? e.id : undefined} realce={realce} chave={chave} onEscolher={setFreguesia} />
         </section>
       )}
 
       {(seriesPartidos.length > 0 || temPart) && <section className="ele-seccao" aria-labelledby="ele-evolucao">
-        <TituloSeccao base="" id="ele-evolucao">Evolução {concelho ? `no concelho de ${conc?.nome}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
+        <TituloSeccao base="" id="ele-evolucao">Evolução {concelho ? `no concelho ${deLugar(conc?.nome ?? "")}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
         {concelho && Object.keys(porConcelho).length < eleicoes.length && <p className="ele-nota">A carregar as eleições anteriores…</p>}
         {seriesPartidos.length > 0 && (
           <>

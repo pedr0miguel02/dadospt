@@ -66,7 +66,7 @@ export function Rolo({ texto, atraso = 0, className, sempre = false }: { texto: 
             );
           }
           return (
-            <span key={chave} className="rolo-c" style={{ transitionDelay: `${atrasoCar}ms` }}>{ch === " " ? "\u202f" : ch}</span>
+            <span key={chave} className="rolo-c" style={{ transitionDelay: `${atrasoCar}ms` }}>{ch !== " " ? ch : /\p{L}/u.test(`${chars[i - 1] ?? ""}${chars[i + 1] ?? ""}`) ? "\u00a0" : "\u202f"}</span>
           );
         })}
       </span>

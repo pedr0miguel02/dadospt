@@ -1,6 +1,7 @@
 /**
  * Na página de cada concelho: as Lojas do Cidadão e os Espaços Cidadão abertos no concelho (ARTE).
  */
+import { emLugar } from "@/lib/lugares";
 import Link from "@/components/Ligacao";
 import { servicosDoConcelho } from "@/lib/servicosPublicos";
 import { Recolher } from "@/components/Recolher";
@@ -17,7 +18,7 @@ export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: strin
       <p className="svc-resumo">
         {lista.filter((p) => p.t === "loja").length > 0 && <>{lista.filter((p) => p.t === "loja").length === 1 ? "1 Loja do Cidadão" : `${lista.filter((p) => p.t === "loja").length} Lojas do Cidadão`}{lista.some((p) => p.t === "espaco") ? " e " : ""}</>}
         {lista.some((p) => p.t === "espaco") && <>{lista.filter((p) => p.t === "espaco").length === 1 ? "1 Espaço Cidadão" : `${lista.filter((p) => p.t === "espaco").length} Espaços Cidadão`}</>}
-        {" "}em {nome}, na lista da Agência para a Reforma Tecnológica do Estado.
+        {" "}{emLugar(nome)}, na lista da Agência para a Reforma Tecnológica do Estado.
       </p>
       <Recolher quantos={lista.length} nome={nome} texto={`Ver os ${lista.length} balcões`}>
       <ul className="svc-lista">

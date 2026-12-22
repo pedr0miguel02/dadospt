@@ -2,6 +2,7 @@
  * As imagens para partilhar das páginas do dia a dia: Hoje, a semana, o calendário, o tempo, a água,
  * o ar, os incêndios, os combustíveis e o Diário da República. Só ordenam e contam valores oficiais.
  */
+import { emLugar } from "@/lib/lugares";
 import "server-only";
 
 import { boletimHaUmAno, dadosAlbufeiras } from "../albufeiras";
@@ -51,7 +52,7 @@ export function cartaoHoje(p: PacoteHoje): CartaoPartilha {
   if (dia.tempo.length) {
     const q = dia.tempo.reduce((a, b) => (b.max > a.max ? b : a));
     const f = dia.tempo.reduce((a, b) => (b.min < a.min ? b : a));
-    itens.push({ rotulo: "Máxima mais alta prevista", valor: n0(q.max), sufixo: "°C", detalhe: `${q.nome}; a mínima mais baixa, ${n0(f.min)} °C, em ${f.nome}` });
+    itens.push({ rotulo: "Máxima mais alta prevista", valor: n0(q.max), sufixo: "°C", detalhe: `${q.nome}; a mínima mais baixa, ${n0(f.min)} °C, ${emLugar(f.nome)}` });
   }
   itens.push({
     rotulo: "Avisos meteorológicos", valor: String(dia.avisos.length), sufixo: dia.avisos.length === 1 ? "aviso" : "avisos",

@@ -1,3 +1,4 @@
+import { emLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -76,7 +77,7 @@ export default async function Clima() {
             <Analise itens={achados} />
             <p className="mt-painel-nota">
               Fonte: IPMA.
-              {isolados.length > 0 && <> {isolados.map((x) => `A ${x.dia}, o IPMA publicou ${x.mm} em ${x.nome}, muito acima do resto do país. `)}Um valor tão isolado pode ser um erro de medição: está no mapa como foi publicado, mas as frases sobre a chuva não contam com esse dia.</>}
+              {isolados.length > 0 && <> {isolados.map((x) => `A ${x.dia}, o IPMA publicou ${x.mm} ${emLugar(x.nome)}, muito acima do resto do país. `)}Um valor tão isolado pode ser um erro de medição: está no mapa como foi publicado, mas as frases sobre a chuva não contam com esse dia.</>}
             </p>
           </section>
         )}

@@ -26,6 +26,10 @@ Contacto do projeto: lusometropt@outlook.pt (em
   compara com Portugal em toda a página.
 - **Imagens para partilhar em colunas**: um subtítulo já não fica sozinho no fim de uma coluna (`lib/imagemSeccao.ts`).
 - **Página inicial**: o mapa dos concelhos aparece logo que a abertura acaba (esperava mais um segundo e meio do que era preciso).
+- **Nomes dos concelhos nas frases**: `lib/lugares.ts` dá o artigo certo («na Guarda», «no Funchal», «do Porto», «em Lisboa»); as frases e
+  os títulos que juntavam uma preposição ao nome passam todos por aí.
+- **Avisos do IPMA por cima do mapa do tempo**: dizem a região e se estão em vigor ou a partir de quando, pela hora do aparelho.
+- **Números com palavras nas análises** («13 em 29», «9 h 28 min»): os espaços entre as palavras voltaram a ver-se.
 - **Endereço que não existe**: a página passa a ter a procura e as sete áreas do site, em vez de só um aviso.
 - **Mapa do tempo**: o valor das Flores já não fica meio tapado pela lista das camadas nos ecrãs de 1440 px.
 

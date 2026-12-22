@@ -4,6 +4,7 @@
  * A página nacional: escolher uma câmara (ou todas) e ver de onde vem e para onde vai o seu dinheiro, e
  * depois cada rubrica aberta na árvore de decomposição.
  */
+import { deLugar, prepDe } from "@/lib/lugares";
 import { useMemo, useState } from "react";
 
 import Link from "@/components/Ligacao";
@@ -38,7 +39,7 @@ export function ExploradorContas({ ano, chavesR, chavesD, camaras, valores, inic
   }, [opcoes, procura]);
   const v = valores[codigo];
   const escolher = (c: CamaraContas) => { setCodigo(c.codigo); setProcura(""); setAberto(false); };
-  const nome = todas ? "Todas as câmaras municipais" : `Câmara Municipal de ${atual.nome}`;
+  const nome = todas ? "Todas as câmaras municipais" : `Câmara Municipal ${deLugar(atual.nome)}`;
   return (
     <div className="fx-explorador">
       <div className="fx-escolha">
@@ -69,7 +70,7 @@ export function ExploradorContas({ ano, chavesR, chavesD, camaras, valores, inic
           {atual.brasao && <img className="fx-brasao" src={`/brasoes/${atual.codigo}.webp`} alt="" width={22} height={26} />}
           {todas
             ? <>As <b>308 câmaras municipais</b> juntas, {ano}.</>
-            : <>Câmara Municipal de <b>{atual.nome}</b>, {ano}. <Link href={`/financas-das-camaras/${atual.slug}`}>Ver as contas desta câmara em detalhe</Link></>}
+            : <>Câmara Municipal {prepDe(atual.nome)} <b>{atual.nome}</b>, {ano}. <Link href={`/financas-das-camaras/${atual.slug}`}>Ver as contas desta câmara em detalhe</Link></>}
           {!todas && <button type="button" className="fx-todas" onClick={() => escolher(TODAS)}>Ver todas as câmaras</button>}
         </p>
       </div>
