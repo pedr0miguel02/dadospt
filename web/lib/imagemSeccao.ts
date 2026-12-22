@@ -96,6 +96,12 @@ function cortesPossiveis(canvas: HTMLCanvasElement, r: { x: number; y: number; w
   return meios;
 }
 
+/** Onde acabam os subtítulos, em px do ecrã a partir do topo do desenho: não se corta logo a seguir, para não ficar um sozinho no fim de uma coluna. */
+function fimDosSubtitulos(o: ImagemSeccao, margem: number): number[] {
+  const topo = o.alvo.getBoundingClientRect().top + margem; // o que fica de fora da imagem guarda o seu lugar na captura
+  return [...o.alvo.querySelectorAll("h3, h4, h5")].map((h) => h.getBoundingClientRect().bottom - topo);
+}
+
 /** A imagem final (sem contar os píxeis), para um desenho de w × h já à escala da imagem. */
 const larguraDaImagem = (w: number) => Math.round(Math.min(LARGURA_IMAGEM, Math.max(LARGURA_MINIMA, w + 2 * DENTRO + 80)));
 const alturaDaImagem = (h: number) => h + 2 * DENTRO + MOLDURA;
@@ -147,8 +153,9 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
   // O desenho ocupa a largura da imagem (até ao triplo do tamanho no ecrã)
   const f = Math.min(LARGURA_UTIL / largura, AMPLIACAO_MAXIMA);
   // Muito alta: em colunas (os pedaços, em px do ecrã × f)
+  const fins = altura / largura >= 1.6 ? fimDosSubtitulos(o, r.y / escalaCaptura) : [];
   const pedacos = emColunas(largura * f, altura * f,
-    altura / largura >= 1.6 ? cortesPossiveis(captura.canvas, r, escalaCaptura).map((y) => y * f) : []);
+    altura / largura >= 1.6 ? cortesPossiveis(captura.canvas, r, escalaCaptura).filter((y) => !fins.some((s) => y > s - 8 && y < s + 24)).map((y) => y * f) : []);
   const k = pedacos.length;
   const wColuna = largura * f;
   const total = k * wColuna + (k - 1) * ESPACO_COLUNAS;

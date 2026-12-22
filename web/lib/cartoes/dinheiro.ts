@@ -1,4 +1,5 @@
 /** As imagens para partilhar das páginas do dinheiro público (contas do Estado, apoios públicos, benefícios fiscais) e das emissões. */
+import { type DadosPrecos, PRODUTOS } from "@/lib/precosEuropaTipos";
 import { type DadosEletricidade, FONTES_ELETRICAS } from "@/lib/eletricidadeTipos";
 import { periodoLongo } from "@/lib/periodos";
 import "server-only";
@@ -73,6 +74,19 @@ export function cartaoEletricidade(d: DadosEletricidade): CartaoPartilha {
     endereco: "lusometro.pt/eletricidade",
     ficheiro: `eletricidade-${d.meses[k]}`,
     visual: { tipo: "barras", itens: FONTES_ELETRICAS.filter((f) => (d.pc[f.id]?.[k] ?? 0) > 0).sort((a, b) => d.pc[b.id][k]! - d.pc[a.id][k]!).map((f) => ({ nome: f.nome, valor: d.pc[f.id][k]!, texto: p(d.pc[f.id][k]!) })) },
+  };
+}
+
+export function cartaoPrecosEuropa(d: DadosPrecos): CartaoPartilha {
+  const k = d.anos.length - 1, n = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const l = PRODUTOS.filter((p) => d.produtos[p.id]?.PT?.[k]).map((p) => ({ nome: p.nome, v: d.produtos[p.id].PT[k]! })).sort((a, b) => b.v - a.v);
+  return {
+    titulo: `Quanto custam as coisas em Portugal, em ${d.anos[k]}`,
+    subtitulo: "Os cinco grupos de produtos mais caros e os cinco mais baratos face à média da União Europeia (100).",
+    fonte: "Fonte: Eurostat",
+    endereco: "lusometro.pt/precos-na-europa",
+    ficheiro: `precos-na-europa-${d.anos[k]}`,
+    visual: { tipo: "barras", itens: [...l.slice(0, 5), ...l.slice(-5)].map((p) => ({ nome: p.nome, valor: p.v, texto: n(p.v) })) },
   };
 }
 

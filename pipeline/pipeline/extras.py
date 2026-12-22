@@ -38,6 +38,7 @@ RECOLHAS = {
     "maquina": "Máquina do tempo: população por idades desde 1960 e séries longas (Eurostat, Banco Mundial)",
     "contas_estado": "Contas do Estado por função e por imposto (Eurostat)",
     "eletricidade": "De onde vem a eletricidade, mês a mês (Eurostat)",
+    "precos_europa": "Nível de preços em cada país da Europa, por produto (Eurostat)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }
 

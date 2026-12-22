@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Quanto custam as coisas na Europa (22 de dezembro de 2026)
+
+- **Página nova, `/precos-na-europa`**, na área Europa e mundo. Índices do nível de preços do Eurostat (`prc_ppp_ind_1`, média da União
+  igual a 100) para 29 grupos de produtos, em Portugal e em mais 30 países; `pipeline/precos_europa.py` → `data/temas/precos-europa.json`,
+  com teste. Produto a produto há valores desde 2022 (a classificação mudou); o conjunto do consumo das famílias vem desde 1995.
+- A lista dos produtos escolhe o que se vê no mapa e na fila de bandeiras; carregar num país do mapa ou numa bandeira troca o país que se
+  compara com Portugal em toda a página.
+- **Imagens para partilhar em colunas**: um subtítulo já não fica sozinho no fim de uma coluna (`lib/imagemSeccao.ts`).
+
 ## De onde vem a eletricidade (22 de dezembro de 2026)
 
 - **Página nova, `/eletricidade`**, na área Tempo e ambiente. Produção por fonte em cada mês desde janeiro de 2017 (Eurostat, `nrg_cb_pem`), importações, exportações e consumo (`nrg_cb_em`), e os 27 no mesmo mês. Recolha em `pipeline/pipeline/eletricidade.py`, saída em `data/temas/eletricidade.json`.

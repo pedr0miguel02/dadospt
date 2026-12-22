@@ -183,6 +183,7 @@ export function areas(): Area[] {
         { titulo: "Na Europa", itens: [
           { href: "/europa", nome: "Portugal na Europa", icone: "europa", resumo: "A posição de Portugal entre os 27 países da União Europeia." },
           { href: "/europa/regioes", nome: "As regiões na Europa", icone: "superficie", resumo: "As regiões portuguesas entre as regiões da União Europeia." },
+          { href: "/precos-na-europa", nome: "Preços na Europa", icone: "cabaz", resumo: "Quanto custam as mesmas coisas em cada país, dos alimentos aos restaurantes." },
           { href: "/europa/orcamento", nome: "Quem paga e quem recebe", icone: "financas-publicas", resumo: "O que cada país entrega ao orçamento da União Europeia e o que recebe dele." },
         ] },
         { titulo: "No mundo", itens: [

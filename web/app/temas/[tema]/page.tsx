@@ -46,7 +46,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/aguas-balneares", nome: "Águas balneares" },
     { href: "/praias", nome: "Praias" },
   ],
-  economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }],
+  economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }],
   "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
   saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/causas-de-morte", nome: "De que se morre" }],
