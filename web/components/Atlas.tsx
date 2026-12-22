@@ -148,7 +148,7 @@ export function Atlas({ indicadores, concelhos, x0, y0 }: { indicadores: Indicad
             <b>{pa.c.nome}</b>{REGIOES[pa.c.distrito] ? ` (${REGIOES[pa.c.distrito]})` : ""}: {IX.nome.toLowerCase()} {fmtX(pa.x)}; {IY.nome.toLowerCase()} {fmtY(pa.y)}.{" "}
             <Link href={`/concelhos/${pa.c.slug}`}>Abrir o concelho</Link>
           </p>
-        ) : <p className="atlas-ajuda">{sx && sy ? `${pontos.length} concelhos com os dois valores. Passe o rato ou toque num ponto.` : "A carregar os valores…"}</p>}
+        ) : <p className="atlas-ajuda">{sx && sy ? `${pontos.length} concelhos com os dois valores. Passe ou toque num ponto.` : "A carregar os valores…"}</p>}
       </div>
       <div ref={caixa} className="atlas-grafico">
         <svg

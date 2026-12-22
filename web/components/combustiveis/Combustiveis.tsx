@@ -87,7 +87,7 @@ function Histograma({ precos, realce, classe, ambito }: { precos: number[]; real
     <figure className="cb-hist">
       <figcaption className="cb-hist-cabeca">
         <strong>Quantos postos a cada preço</strong>
-        <span aria-live="polite">{sobre !== null ? legenda(sobre) : realce.length ? `As barras escuras são os ${numero(realce.length, 0)} postos ${ambito.grupo}; as de cor, todos os do continente.` : "Cada barra é um cêntimo. Passe o rato numa barra."}</span>
+        <span aria-live="polite">{sobre !== null ? legenda(sobre) : realce.length ? `As barras escuras são os ${numero(realce.length, 0)} postos ${ambito.grupo}; as de cor, todos os do continente.` : "Cada barra é um cêntimo. Passe ou toque numa barra."}</span>
       </figcaption>
       <div className="cb-hist-barras" data-realce={realce.length > 0 || undefined} onPointerLeave={() => setSobre(null)}>
         {conta.map((k, i) => (

@@ -164,7 +164,7 @@ export default function Incendios() {
             Distrito a distrito, ano a ano
             <Info sobre="a grelha dos distritos">
               Cada quadrado é a área ardida num distrito num ano, de norte (em cima) a sul. O valor de cada distrito é a soma dos seus
-              concelhos publicada pelo INE, apresentada nos anos em que confere com o total do continente. Passe o rato por um quadrado
+              concelhos publicada pelo INE, apresentada nos anos em que confere com o total do continente. Passe ou toque num quadrado
               para ver o valor.
             </Info>
           </TituloSeccao>

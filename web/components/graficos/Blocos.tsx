@@ -102,7 +102,7 @@ export function Blocos({ blocos, formatar, rotulo, alturaLarga = 520, alturaEstr
         ) : (
           <button
             key={b.id} type="button" className={`blz-bloco${b.clara ? " clara" : ""}${pai ? " fora" : ""}`} style={estilo(rs[i], b.cor)} disabled={!!pai || !b.filhos?.length} tabIndex={pai ? -1 : 0}
-            data-dica={`${b.nome}: ${formatar(b.valor)}${b.detalhe ? `\n${b.detalhe}` : ""}${b.filhos?.length ? "\nCarregue para abrir" : ""}`} onClick={() => abrir(b.id)}
+            data-dica={`${b.nome}: ${formatar(b.valor)}${b.detalhe ? `\n${b.detalhe}` : ""}${b.filhos?.length ? "\nCarregue para abrir" : ""}`} onClick={() => abrir(b.id)} aria-label={`${b.nome}: ${formatar(b.valor)}`}
           >
             {conteudo(b.nome, b.valor, rs[i], b.detalhe)}
           </button>

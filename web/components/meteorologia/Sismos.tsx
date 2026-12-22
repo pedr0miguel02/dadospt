@@ -107,7 +107,7 @@ export function Sismos({ sismos }: { sismos: Sismo[] }) {
             {coordenadas(sel) && <> Epicentro em {coordenadas(sel)}.</>}
             {sel.sentido && <> Sentido pela população{sel.intensidade ? `, com intensidade máxima ${sel.intensidade} (escala de Mercalli modificada)` : ""}.</>}
           </p>
-        ) : <p className="sm-ajuda">Passe o rato ou toque num ponto, no mapa ou no gráfico, para ver o sismo.</p>}
+        ) : <p className="sm-ajuda">Passe ou toque num ponto, no mapa ou no gráfico, para ver o sismo.</p>}
       </div>
       <div ref={mapas} className="sm-mapas-caixa">
         <MapaSismos sismos={lista} area={area} ativo={ativo} onSobre={setSobre} onEscolher={setFixo} voo={voo} />

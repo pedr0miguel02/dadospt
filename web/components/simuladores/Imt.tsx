@@ -72,7 +72,7 @@ function Escada({ partes, valor, unica, taxaMax }: { partes: { de: number; ate: 
           ? <>De {eurosRedondo(ativo.de)} a {eurosRedondo(ativo.ate)}: {pct(ativo.taxa)}, <strong>{euros(ativo.imposto)}</strong> de IMT.</>
           : unica
             ? "Neste valor, a taxa aplica-se ao preço todo, não por escalões."
-            : "Cada degrau é a parte do preço que cai num escalão: a altura é a taxa e a área é o imposto. Passe o rato num degrau."}
+            : "Cada degrau é a parte do preço que cai num escalão: a altura é a taxa e a área é o imposto. Passe ou toque num degrau."}
       </figcaption>
     </figure>
   );

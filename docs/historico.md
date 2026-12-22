@@ -22,6 +22,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - A recolha corre quatro vezes por dia; as estações publicam todas as horas. A página da meteorologia (mapa e «O tempo nas estações») e a do dia pedem agora, ao abrir, `/fonte/estacoes.json` (`web/api/estacoes.mjs`), que lê o IPMA e devolve a mesma forma de `observacoes.json`, com cópia de dez minutos na CDN. Se o IPMA não responder, fica a medição da última recolha.
 - A conversão foi comparada com a do pipeline, estação a estação e hora a hora: iguais (os meios quilómetros por hora arredondam-se agora para cima nos dois lados).
 - Contas do Estado: os nomes compridos do lado esquerdo já não saem da página.
+- Acessibilidade verificada com o axe em 50 páginas, nos dois modos: contraste dos blocos (apoios públicos e benefícios fiscais), nome dos blocos pequenos para leitores de ecrã, números sobre rosa no modo escuro.
+- Infográficos: o mapa de onde vive metade do país também se aproxima. Página inicial: mais linhas em «1974 e hoje». As ajudas dos gráficos servem para o rato e para o dedo.
 
 ## O site no telemóvel, de ponta a ponta (22 de dezembro de 2026)
 

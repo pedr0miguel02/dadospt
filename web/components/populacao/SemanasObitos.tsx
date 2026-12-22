@@ -93,7 +93,7 @@ export function SemanasObitos({ pontos }: { pontos: [string, number][] }) {
           <span>Mais óbitos</span>
         </div>
         <p className="so-leitura" aria-live="polite">
-          {aqui ? <>Semana de {dataLonga(aqui.p)}: <b>{numero(aqui.v, 0)}</b> óbitos</> : "Passe o rato ou toque numa semana para ver o número."}
+          {aqui ? <>Semana de {dataLonga(aqui.p)}: <b>{numero(aqui.v, 0)}</b> óbitos</> : "Passe ou toque numa semana para ver o número."}
         </p>
       </div>
 

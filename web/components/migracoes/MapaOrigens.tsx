@@ -110,7 +110,7 @@ export function MapaOrigens({ paises, ano, destaques = 10 }: { paises: Record<st
         <span className="mg-dica" aria-live="polite">
           {ativo && ativo !== "PT" ? (
             porIso[ativo] ? <><BandeiraPais pais={ativo} largura={20} /> <strong>{nomePais(ativo)}</strong> {fmt.format(porIso[ativo])} residentes</> : <><BandeiraPais pais={ativo} largura={20} /> <strong>{nomePais(ativo)}</strong> sem valor publicado</>
-          ) : "Passe o rato ou carregue num país."}
+          ) : "Passe ou toque num país."}
         </span>
         <span className="mg-legenda">
           {CLASSES_ORIGEM.map((c, k) => <span key={c.rotulo}><i data-c={k} aria-hidden="true" />{c.rotulo}</span>)}

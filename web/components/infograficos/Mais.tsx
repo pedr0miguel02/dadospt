@@ -2,6 +2,7 @@
  * Mais infográficos: saúde, território, dinheiro público, energia, água e fogo, política e dia a dia. Cada um lê os dados oficiais já
  * usados noutras páginas do site e escreve o título a partir dos números.
  */
+import { MapaZoom } from "@/components/MapaZoom";
 import { BandeiraPais } from "@/components/BandeiraPais";
 import Link from "@/components/Ligacao";
 import { Revelar } from "@/components/Revelar";
@@ -102,10 +103,10 @@ export async function PainelMetade() {
   return (
     <Painel id="metade" tema="populacao" nomeTema="Onde vivemos" titulo={`Metade do país vive em ${q} dos ${l.length} concelhos`} frase={<>Pintados, os {q} concelhos com mais gente, que juntos chegam a metade da população. O maior é {l[0].c.nome}, com {n0(l[0].v)} pessoas. A outra metade vive nos restantes {l.length - q}.</>} fonte={`INE, população média de ${p.ano}`} href="/concelhos" ligacao="Ver os concelhos">
       <div className="ig-metade">
-        <svg viewBox={vista} role="img" aria-label={`Os ${q} concelhos com metade da população`}>
+        <MapaZoom vista={vista} role="img" aria-label={`Os ${q} concelhos com metade da população`}>
           {CAIXAS_CONCELHOS.map((c) => <CaixaIlha key={c.codigo} c={c} />)}
           {FORMAS_CONCELHOS.map((f) => { const v = por.get(f.codigo); return <path key={f.codigo} d={f.d} className={metade.has(f.codigo) ? "sim" : undefined} data-dica={v ? `${v.c.nome}: ${n0(v.v)} pessoas` : undefined} />; })}
-        </svg>
+        </MapaZoom>
         <ol>{l.slice(0, 8).map((x) => <li key={x.c.codigo}><Link href={`/concelhos/${x.c.slug}`}>{x.c.nome}</Link><b>{n0(x.v)}</b></li>)}</ol>
       </div>
     </Painel>

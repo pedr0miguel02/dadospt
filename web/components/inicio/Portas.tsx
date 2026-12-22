@@ -53,10 +53,10 @@ export async function Portas() {
     { nome: "IRS", v: mes.irs, classe: "prt-c2" },
     { nome: "Segurança Social", v: mes.ss, classe: "prt-c3" },
   ];
-  // Quatro contrastes entre um ano de outro tempo e hoje
+  // Oito contrastes entre um ano de outro tempo e hoje
   const maquina = indicadoresMaquina();
-  const pares = (["pt.saude.mortalidade-infantil", "pt.populacao.filhos-por-mulher", "pt.saude.esperanca-vida", "pt.populacao.esperanca-vida", "pt.populacao.idade-mediana", "pt.precos.ipc.media12", "pt.populacao.nados-vivos", "pt.populacao.fora-casamento", "pt.saude.medicos-habitante"])
-    .flatMap((id) => maquina.filter((m) => m.id === id && m.valores[1974] !== undefined)).slice(0, 6);
+  const pares = (["pt.saude.mortalidade-infantil", "pt.populacao.fecundidade", "pt.saude.esperanca-vida", "pt.populacao.esperanca-vida", "pt.populacao.idade-mediana", "pt.precos.ipc.media12", "pt.populacao.nados-vivos", "pt.populacao.casamentos-catolicos", "pt.populacao.fora-casamento", "pt.saude.medicos-inscritos"])
+    .flatMap((id) => maquina.filter((m) => m.id === id && m.valores[1974] !== undefined)).slice(0, 8);
   const contraste = pares.length >= 3 ? pares : maquina.filter((m) => m.valores[1974] !== undefined).slice(0, 4);
 
 

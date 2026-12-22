@@ -135,7 +135,7 @@ export function Hemiciclo({ grupos, deputados, voto = null, compacto = false }: 
           <li className="hemiciclo-info">
             <Info sobre="o hemiciclo">
               Cada ponto é um lugar ocupado por um deputado em funções. Os grupos estão da esquerda para a direita, pela mesma ordem
-              dos hemiciclos das eleições. Passe o rato ou toque num ponto para ver o deputado.
+              dos hemiciclos das eleições. Passe ou toque num ponto para ver o deputado.
             </Info>
           </li>
         </ul>

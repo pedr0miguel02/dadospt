@@ -156,7 +156,7 @@ export function AnoHidrologico({ pontos, bacias }: { pontos: PontoAno[]; bacias:
             {doOutro && doOutro.v !== null && <>; {dataCurta(doOutro.data)}: {numero(doOutro.v, 0)}{" "}%</>}
           </>
         ) : ultimo && ultimo.v !== null ? (
-          <><b>{dataCurta(ultimo.data)}</b>: {numero(ultimo.v, 0)}{" "}% em {nomeEscolha}. Passe o rato pelo gráfico para ver cada semana.</>
+          <><b>{dataCurta(ultimo.data)}</b>: {numero(ultimo.v, 0)}{" "}% em {nomeEscolha}. Passe ou toque no gráfico para ver cada semana.</>
         ) : (
           <>Sem dados de {nomeEscolha} no ano atual.</>
         )}

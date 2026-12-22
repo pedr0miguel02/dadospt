@@ -320,6 +320,8 @@
 .si-m { background: var(--mulheres); }
 .si-h { background: var(--homens); }
 .si-valor { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--m) - 22px); font-size: 0.7rem; font-weight: 760; color: #fff; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .si-valor { color: #10151b; } }
+:root[data-theme="dark"] .si-valor { color: #10151b; }
 .si-idade { font-size: 0.7rem; color: var(--tinta-3); text-align: center; visibility: hidden; font-variant-numeric: tabular-nums; }
 .si-idade[data-mostrar] { visibility: visible; }
 [data-pronto] .si-coluna { transition: grid-template-rows 0.9s var(--saida); transition-delay: calc(var(--i) * 40ms + 200ms); }
