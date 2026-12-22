@@ -109,3 +109,26 @@ export function cartaoCrime(p: CrimeNoConcelho, anos: number[]): CartaoPartilha 
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: x.v.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }
+
+export function cartaoMedia(g: { nome: string; titulos: number }[], total: number, quando: string): CartaoPartilha {
+  return {
+    titulo: "Os grupos com mais títulos",
+    subtitulo: `Jornais, rádios, canais e sítios de notícias no mesmo grupo, entre os ${total.toLocaleString("pt-PT", { useGrouping: "always" })} registados.`,
+    fonte: `Fonte: ERC, Portal da Transparência, recolhido a ${quando}`,
+    endereco: "lusometro.pt/donos-dos-media",
+    ficheiro: "donos-dos-media",
+    visual: { tipo: "barras", itens: g.map((x) => ({ nome: x.nome, valor: x.titulos, texto: String(x.titulos) })) },
+  };
+}
+
+export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
+  const nomes = ["Chegam ao contador e são pagos", "Perdem-se em fugas e ruturas", "Falham no contador", "Usam-se sem ser cobrados", "São tirados sem autorização"];
+  return {
+    titulo: "Para onde vão cem litros de água",
+    subtitulo: `De cada cem litros que entraram nas redes do continente em ${ano}.`,
+    fonte: "Fontes: © ERSAR, www.ersar.pt, e INE",
+    endereco: "lusometro.pt/agua-da-torneira",
+    ficheiro: `agua-da-torneira-${ano}`,
+    visual: { tipo: "barras", itens: total.map((v, i) => ({ nome: nomes[i], valor: v, texto: `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} litros` })) },
+  };
+}

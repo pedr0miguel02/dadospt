@@ -17,6 +17,27 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Os donos dos media (22 de dezembro de 2026)
+
+- **Página nova, `/donos-dos-media`**. Portal da Transparência da ERC: os 1849 títulos registados, as entidades que os têm e quem tem o capital
+  de cada empresa, seguido de dono em dono. Faixas de capital (a largura é a parte que cada um tem no de cima), um quadrado por título que se
+  arruma por tipo de dono, meio, grupo e distrito, mapa por distrito e contas das empresas. `pipeline/media.py` → `data/temas/media.json`.
+- **Nunca se guardam nomes de pessoas singulares**, nem os identificadores que o portal lhes dá; também não os de heranças, nem os de
+  titulares registados como entidade cujo nome não o confirme (`organizacao`). Um título com o nome do dono fica sem nome.
+- O portal é lento (um segundo por empresa, dez a quarenta por ficha financeira): lê-se aos poucos, 90 empresas e 6 fichas por dia.
+- Os avisos legais do portal pedem a fonte, **a data e a hora da recolha**, e excluem o uso comercial: vão na página e nas imagens.
+- «Grupo»: sobe-se de dono em dono enquanto uma entidade tiver mais de metade do capital. A regra está explicada na página.
+
+## A água da torneira (22 de dezembro de 2026)
+
+- **Página nova, `/agua-da-torneira`**. A conta de uma família (água, saneamento e lixo) em cada concelho do continente, para onde vão cem litros
+  de água, a água segura desde 2014 em 308 concelhos, a classificação do regulador e o preço por modelo de gestão. `pipeline/agua.py` →
+  `data/temas/agua.json`, com os ficheiros de dados de base da ERSAR (um por ano), a interface dos indicadores da ERSAR e o INE (0008663).
+- **Quebra de série em 2022**: o encargo passou a incluir taxas e IVA (guias técnicos 22 e 27 da ERSAR). As linhas nunca ligam os dois troços.
+- O ficheiro de 2013 está na página da ERSAR mas não existe. Lê-se uma vez por semana, e só os anos que faltam.
+- A ERSAR deixa reproduzir com a referência a www.ersar.pt e a nota de direitos: estão na página e nas imagens.
+- O balanço só se mostra quando fecha (o que entra é o que sai, com 5 % de folga); duas entidades não o entregam completo.
+
 ## O crime, das queixas às prisões (22 de dezembro de 2026)
 
 - **Página nova, `/crime`**. INE, com dados da DGPJ e da DGRSP: crimes registados em cada concelho de 2011 a 2025, em 16 categorias (número

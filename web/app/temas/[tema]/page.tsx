@@ -39,6 +39,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   populacao: [{ href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
     { href: "/emissoes-industriais", nome: "Emissões industriais" },
+    { href: "/agua-da-torneira", nome: "A água da torneira" },
     { href: "/albufeiras", nome: "Albufeiras" },
     { href: "/eletricidade", nome: "De onde vem a eletricidade" },
     { href: "/incendios", nome: "Incêndios rurais" },
@@ -49,6 +50,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }],
   "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
+  "cultura-e-desporto": [{ href: "/donos-dos-media", nome: "Quem são os donos dos media" }],
   "justica-e-seguranca": [{ href: "/crime", nome: "O crime, das queixas às prisões" }],
   saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/urgencias", nome: "As urgências, dia a dia" }, { href: "/emergencia-medica", nome: "Quando se liga para o 112" }, { href: "/internamentos", nome: "Porque se vai parar ao hospital" }, { href: "/causas-de-morte", nome: "De que se morre" }],
   "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/patrimonio-doado", nome: "O património que o Estado deu" }, { href: "/tribunal-de-contas", nome: "O que o Tribunal de Contas foi ver" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],

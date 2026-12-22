@@ -93,6 +93,9 @@ export function areas(): Area[] {
         { titulo: "Justiça", itens: [
           { href: "/crime", nome: "Crime", icone: "justica-e-seguranca", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
         ] },
+        { titulo: "Comunicação social", itens: [
+          { href: "/donos-dos-media", nome: "Donos dos media", icone: "cultura-e-desporto", resumo: "De quem é cada jornal, rádio, canal e sítio de notícias, e os donos dos donos." },
+        ] },
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "De que se morre", icone: "saude", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
           { href: "/urgencias", nome: "Urgências", icone: "saude", resumo: "Quanto se espera em cada dia, por região, e as cores da triagem em cada hospital." },
@@ -122,6 +125,7 @@ export function areas(): Area[] {
           { href: "/meteorologia/sismos", nome: "Sismos", icone: "sismo", resumo: "Os sismos dos últimos dias, com a magnitude e a intensidade." },
         ] },
         { titulo: "Água", itens: [
+          { href: "/agua-da-torneira", nome: "Água da torneira", icone: "energia-e-ambiente", resumo: "Quanto custa em cada concelho, quanta se perde e se é segura." },
           { href: "/albufeiras", nome: "Albufeiras", icone: "albufeira", resumo: "A água guardada nas barragens, bacia a bacia, semana a semana." },
           { href: "/praias", nome: "Praias", icone: "mar", resumo: "As praias com Bandeira Azul, o mar de hoje e a qualidade da água." },
           { href: "/aguas-balneares", nome: "Águas balneares", icone: "mar", resumo: "A qualidade da água de cada praia e rio na última época balnear." },

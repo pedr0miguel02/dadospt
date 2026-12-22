@@ -39,6 +39,8 @@ RECOLHAS = {
     "contas_estado": "Contas do Estado por função e por imposto (Eurostat)",
     "eletricidade": "De onde vem a eletricidade, mês a mês (Eurostat)",
     "crime": "Crime registado por concelho, vítimas, condenados e reclusos (INE)",
+    "agua": "Água da torneira: preço, perdas e qualidade por concelho (ERSAR e INE)",
+    "media": "Donos dos órgãos de comunicação social (ERC)",
     "tribunal_contas": "Relatórios do Tribunal de Contas",
     "doacoes": "Património público doado (Inspeção-Geral de Finanças)",
     "urgencias": "Urgências: valores diários por região, triagem de Manchester e tipos (Portal da Transparência do SNS)",

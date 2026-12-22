@@ -35,6 +35,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "OCDE", nome: "OCDE", url: "https://data-explorer.oecd.org", grupo: "estatistica", texto: "Preço das casas face ao rendimento, salário médio, carga fiscal sobre o salário e horas trabalhadas." },
   { id: "Comissão Europeia", nome: "Comissão Europeia", url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en", grupo: "estatistica", texto: "As emissões de cada instalação no comércio europeu de licenças e os preços semanais dos combustíveis, do GPL auto e do gasóleo de aquecimento (Weekly Oil Bulletin)." },
   { id: "Banco Mundial", nome: "Banco Mundial", url: "https://data.worldbank.org", grupo: "estatistica", texto: "Indicadores de governação (corrupção, eficácia do governo, estado de direito e outros) e os indicadores do desenvolvimento mundial da página Portugal no mundo." },
+  { id: "DGEEC", nome: "Direção-Geral de Estatísticas da Educação e Ciência (InfoEscolas e Infocursos)", url: "https://infoescolas.medu.pt", grupo: "estatistica", texto: "Os resultados de cada escola e os alunos, as notas e o desemprego de cada curso superior." },
   { id: "IEFP", nome: "Instituto do Emprego e Formação Profissional (IEFP)", url: "https://www.iefp.pt/estatisticas", grupo: "estatistica", texto: "Desemprego registado nos centros de emprego, no país e em cada concelho." },
 
   // Política, Estado e autarquias
@@ -50,6 +51,8 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "Recuperar Portugal", nome: "Estrutura de Missão Recuperar Portugal", url: "https://recuperarportugal.gov.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Plano de Recuperação e Resiliência (PRR)." },
   { id: "AD&C", nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Portugal 2030." },
   { id: "AT", nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt", grupo: "estado", texto: "Os benefícios fiscais das empresas e de outras entidades, as taxas do IMI de cada município e as regras do IMT e do imposto do selo usadas nos simuladores." },
+  { id: "TdC", nome: "Tribunal de Contas", url: "https://www.tcontas.pt", grupo: "estado", texto: "Os relatórios de auditoria, de verificação de contas e de apuramento de responsabilidades, desde 1999." },
+  { id: "ERC", nome: "Entidade Reguladora para a Comunicação Social (ERC)", url: "https://portaltransparencia.erc.pt", grupo: "estado", texto: "Os jornais, rádios, canais e sítios de notícias registados, quem são os donos e as contas das empresas." },
   { id: "IGF", nome: "Inspeção-Geral de Finanças", url: "https://www.igf.gov.pt", grupo: "estado", texto: "As subvenções e os benefícios que cada entidade pública dá, todos os anos (Lei n.º 64/2013)." },
   { id: "Assembleias municipais", nome: "Assembleias municipais", grupo: "estado", texto: "O feriado de cada concelho." },
 
@@ -62,6 +65,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "USNO", nome: "Observatório Naval dos Estados Unidos (USNO)", url: "https://aa.usno.navy.mil", grupo: "ambiente", texto: "O Sol e a Lua em Lisboa: horas a que nascem e se põem, fases e parte iluminada da Lua." },
 
   // Serviços e dia a dia
+  { id: "ERSAR", nome: "Entidade Reguladora dos Serviços de Águas e Resíduos (ERSAR)", url: "https://www.ersar.pt", grupo: "ambiente", texto: "O preço da água, do saneamento e do lixo em cada concelho, as perdas nas redes e a avaliação de quem presta o serviço." },
   { id: "DGEG", nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt", grupo: "servicos", texto: "O preço dos combustíveis em cada posto do continente." },
   { id: "Turismo de Portugal", nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt", grupo: "servicos", texto: "O Registo Nacional de Alojamento Local e as praias com Bandeira Azul." },
   { id: "ARTE", nome: "Agência para a Reforma Tecnológica do Estado", url: "https://dados.gov.pt/pt/datasets/pontos-de-atendimento-de-servicos-publicos/", grupo: "servicos", texto: "As Lojas e os Espaços Cidadão, com morada e horário." },
