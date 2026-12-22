@@ -1,4 +1,5 @@
 /** As outras páginas da meteorologia, cada uma com um desenho feito com os dados do dia: o mar, o clima, a Lua e os sismos. */
+import { prepEm } from "@/lib/lugares";
 import Link from "@/components/Ligacao";
 import { porAno, regioesClima } from "@/lib/clima";
 import { numero } from "@/lib/formato";
@@ -35,7 +36,7 @@ export async function Janelas() {
               return <path key={o.nome} data-dica={`${o.nome}: ondas até ${numero(o.v, 1)} m`} fill={AZUIS[Math.min(5, Math.floor(o.v))]} d={`M${k * w} 150V${150 - h}q${w * 0.25} -9 ${w * 0.5} 0t${w * 0.5} 0V150z`} />;
             })}
           </svg></div>
-          <div><h3>Mar</h3><p>Hoje as maiores ondas são em <b>{ondas[0].nome}</b>, até <b>{numero(ondas[0].v, 1)} m</b>.{ondas[0].agua !== null && ondas[0].agua !== undefined ? ` Água a ${numero(ondas[0].agua, 0)} °C.` : ""}</p></div>
+          <div><h3>Mar</h3><p>Hoje as maiores ondas são {prepEm(ondas[0].nome.split(",")[0])} <b>{ondas[0].nome}</b>, até <b>{numero(ondas[0].v, 1)} m</b>.{ondas[0].agua !== null && ondas[0].agua !== undefined ? ` Água a ${numero(ondas[0].agua, 0)} °C.` : ""}</p></div>
         </Link></li>
       )}
       {calor.length > 0 && (

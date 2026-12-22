@@ -2,6 +2,7 @@
  * Dados das páginas do Calendário (no servidor): os feriados municipais dos 308 concelhos
  * (lib/feriados-municipais.json) e a lista de concelhos para escolher, por distrito.
  */
+import { deLugar } from "@/lib/lugares";
 import type { FeriadoMunicipal } from "./calendario";
 import lista from "./feriados-municipais.json";
 import { concelhos, DISTRITOS } from "./territorio";
@@ -22,7 +23,7 @@ export async function opcoesConcelhos(): Promise<ConcelhoOpcao[]> {
     codigo: c.codigo,
     nome: c.nome,
     regiao: c.distrito === "20" ? "acores" : c.distrito === "30" ? "madeira" : "continente",
-    distrito: c.distrito === "20" ? "Região Autónoma dos Açores" : c.distrito === "30" ? "Região Autónoma da Madeira" : `Distrito de ${nomes.get(c.distrito)}`,
+    distrito: c.distrito === "20" ? "Região Autónoma dos Açores" : c.distrito === "30" ? "Região Autónoma da Madeira" : `Distrito ${deLugar(nomes.get(c.distrito) ?? "")}`,
   }));
   // Os distritos pela ordem dos códigos, os Açores e a Madeira no fim; dentro de cada um, por nome.
   const ordem = new Map<string, number>();

@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,7 +33,7 @@ export default async function SegurancaSocial() {
   const nomes = new Map(todos.map((c) => [c.codigo, c]));
   const concelhos: ConcelhoSS[] = todos.map((c) => ({
     codigo: c.codigo, nome: c.nome, slug: c.slug,
-    distrito: REGIOES[c.distrito] ?? `Distrito de ${DISTRITOS.find((d) => d.codigo === c.distrito)?.nome ?? ""}`,
+    distrito: REGIOES[c.distrito] ?? `Distrito ${deLugar(DISTRITOS.find((d) => d.codigo === c.distrito)?.nome ?? "")}`,
   }));
   const taxas = indicadores.filter((i) => i.taxa);
   const ano = indicadores.map((i) => i.periodo).sort().at(-1);

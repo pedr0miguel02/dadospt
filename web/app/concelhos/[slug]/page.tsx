@@ -107,7 +107,7 @@ export default async function PaginaConcelho({ params }: Params) {
             este={c.codigo}
             distrito={c.distrito}
             dentro={todos.filter((x) => x.distrito === c.distrito)}
-            legenda={`${distrito.nome.startsWith("Região") ? distrito.nome : `Distrito de ${distrito.nome}`}: ${todos.filter((x) => x.distrito === c.distrito).length} concelhos. Escolha outro no mapa.`}
+            legenda={`${distrito.nome.startsWith("Região") ? distrito.nome : `Distrito ${deLugar(distrito.nome)}`}: ${todos.filter((x) => x.distrito === c.distrito).length} concelhos. Escolha outro no mapa.`}
           />
         </div>
         {analise.length > 2 && (

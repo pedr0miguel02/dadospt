@@ -2,6 +2,7 @@
  * Página de cada concelho: a previsão para a capital do distrito, os avisos do IPMA para o distrito (ou
  * região), o perigo de incêndio rural de hoje e amanhã, a temperatura e a chuva dos últimos dias e o calor e o frio desde 1980.
  */
+import { deLugar } from "@/lib/lugares";
 import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
 
@@ -49,7 +50,7 @@ export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { 
   const ilha = ILHAS[codigo.slice(0, 2)];
   const local = tempo?.previsao?.locais.find((l) => l.regiao === distrito && l.nome === (ilha ?? nomeDistrito));
   const previsao = tempo?.previsao && local ? { local, dias: tempo.previsao.datas.map((data, k) => ({ data, d: tempo.previsao!.valores[local.id]?.[k] ?? null })) } : null;
-  const onde = distrito === "20" ? "nos Açores" : distrito === "30" ? "na Madeira" : `no distrito de ${nomeDistrito}`;
+  const onde = distrito === "20" ? "nos Açores" : distrito === "30" ? "na Madeira" : `no distrito ${deLugar(nomeDistrito)}`;
   return (
     <>
     <section className="ct-camara mt-concelho" aria-labelledby="mt-concelho-titulo">

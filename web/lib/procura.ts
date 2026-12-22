@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { ItemProcura } from "@/components/Procurar";
 
 import { regioesComPagina } from "./grupos";
@@ -14,7 +15,7 @@ import { NOME_TEMA, TEMAS } from "./temas";
  */
 export async function indiceProcura(): Promise<ItemProcura[]> {
   const nomeDistrito = new Map(DISTRITOS.map((d) => [d.codigo, d.nome]));
-  const regiao = (codigo: string) => (codigo === "20" ? "Região Autónoma dos Açores" : codigo === "30" ? "Região Autónoma da Madeira" : `distrito de ${nomeDistrito.get(codigo) ?? ""}`);
+  const regiao = (codigo: string) => (codigo === "20" ? "Região Autónoma dos Açores" : codigo === "30" ? "Região Autónoma da Madeira" : `distrito ${deLugar(nomeDistrito.get(codigo) ?? "")}`);
   return [
     ...TEMAS.map((t) => ({ href: `/temas/${t.id}`, nome: t.nome, detalhe: "Tema", icone: t.id, tipo: "tema" as const, termos: t.resumo })),
     { href: "/hoje", nome: "Hoje", detalhe: "O dia em Portugal", icone: "hoje", tipo: "tema" as const, termos: "hoje dia agora nascer do sol pôr do sol lua tempo previsão avisos feriado sismos câmbio publicações" },

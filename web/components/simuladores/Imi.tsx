@@ -5,6 +5,7 @@
  * Autoridade Tributária (Portal das Finanças); o imposto estimado é VPT × taxa, menos a dedução
  * do IMI familiar quando o município a aplica.
  */
+import { deLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ListaPendente } from "@/components/ListaPendente";
@@ -355,7 +356,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
           formatarValor={(v) => numero(v, tresCasas(v) ? 3 : 2)}
           quadroExtra={(c) => (
             <>
-              <p className="por-distrito-quadro-pos">{(nomeDistrito.get(c) ?? "").startsWith("Região") ? nomeDistrito.get(c) : `Distrito de ${nomeDistrito.get(c) ?? ""}`}</p>
+              <p className="por-distrito-quadro-pos">{(nomeDistrito.get(c) ?? "").startsWith("Região") ? nomeDistrito.get(c) : `Distrito ${deLugar(nomeDistrito.get(c) ?? "")}`}</p>
               <button type="button" className="sim-ir-simulador" onClick={() => { setCodigo(c); painel.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
                 Ver o IMI estimado
               </button>

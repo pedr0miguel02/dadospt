@@ -66,7 +66,7 @@ function itensTerritorio(valores: ValorTerritorio[], de: string, nivel: "concelh
 
 export function cartaoConcelho(c: Concelho, distrito: string, valores: ValorTerritorio[]): CartaoPartilha {
   const t = itensTerritorio(valores, "concelhos", "concelho");
-  const onde = distrito.startsWith("Região Autónoma") ? distrito : `distrito de ${distrito}`;
+  const onde = distrito.startsWith("Região Autónoma") ? distrito : `distrito ${deLugar(distrito)}`;
   return {
     titulo: `${c.nome} em números`,
     subtitulo: `Os indicadores oficiais mais recentes do concelho (${onde}) e o lugar entre os concelhos com valor publicado.`,

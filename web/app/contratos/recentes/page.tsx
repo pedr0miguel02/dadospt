@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -28,7 +29,7 @@ export default async function ContratosRecentes() {
   if (!d || !d.contratos.length) notFound();
   const lista = await concelhos();
   const cartao = await cartaoRecentes();
-  const nomeGrupo = (c: { codigo: string; distrito: string }) => (c.codigo.startsWith("3") ? "Madeira" : c.codigo.startsWith("4") ? "Açores" : `Distrito de ${DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? ""}`);
+  const nomeGrupo = (c: { codigo: string; distrito: string }) => (c.codigo.startsWith("3") ? "Madeira" : c.codigo.startsWith("4") ? "Açores" : `Distrito ${deLugar(DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? "")}`);
   return (
     <Pagina>
       <div className="pagina-parlamento pagina-contratos pagina-recentes">

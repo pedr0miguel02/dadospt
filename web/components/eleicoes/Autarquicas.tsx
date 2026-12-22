@@ -165,7 +165,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
   // O resultado do concelho (ou da freguesia) escolhido
   const rc: Resultado | undefined = fregValida ? fregsOrgao![fregValida] : concelho ? (orgaoValido === "AF" ? (fregsOrgao ? somar("", Object.values(fregsOrgao)) : undefined) : resultados[concelho]) : undefined;
   const cands = rc ? candidaturas(rc) : [];
-  const lugarDistrito = distrito === "PT" ? "Portugal" : distrito === "20" || distrito === "30" ? nomeDistrito.get(distrito) ?? "" : `Distrito de ${nomeDistrito.get(distrito) ?? ""}`;
+  const lugarDistrito = distrito === "PT" ? "Portugal" : distrito === "20" || distrito === "30" ? nomeDistrito.get(distrito) ?? "" : `Distrito ${deLugar(nomeDistrito.get(distrito) ?? "")}`;
 
   // A anterior eleição no mesmo concelho (diferenças)
   const iAno = anos.indexOf(ano);
@@ -243,7 +243,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                   <TituloSeccao base="" id="ele-quadro">{fregValida ? `Freguesia de ${fregValida}` : `Concelho ${deLugar(c.nome)}`}</TituloSeccao>
                   <p className="ele-cabeca-data">
                     {orgaoValido === "AF" && !fregValida ? "Assembleias de Freguesia (votos somados de todas as freguesias)" : NOME_ORGAO[orgaoValido]}, {dataPorExtenso(dados.data)}.{" "}
-                    {fregValida ? `Concelho ${deLugar(c.nome)}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito de ${NOMES_CIRCULOS[c.distrito]}.`) : ""}
+                    {fregValida ? `Concelho ${deLugar(c.nome)}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito ${deLugar(NOMES_CIRCULOS[c.distrito])}.`) : ""}
                   </p>
                 </header>
                 {!rc || cands.length === 0 ? (

@@ -3,6 +3,7 @@
  * pontas, a distância ao país, os recordes, o que mais mudou em cinco anos, as subidas e descidas de lugar, as diferenças
  * entre concelhos e, nos distritos, o que pesa mais do que a população. Cada regra só escreve quando os dados a sustentam.
  */
+import { prepEm } from "@/lib/lugares";
 import "server-only";
 
 import type { Achado } from "@/components/Analise";
@@ -121,7 +122,7 @@ export function analiseTerritorio(valores: ValorTerritorio[], medidas: Medida[],
       const vs = Object.entries(mapa.valores[p]).filter(([c]) => nomes.has(c)).sort((a, b) => a[1] - b[1]);
       if (vs.length < concelhos.length * 0.6) continue;
       const [a, b] = [vs[0], vs[vs.length - 1]];
-      fora.push({ destaque: `${numero(b[1] / a[1], 1)}×`, texto: `${dentro}, ${m.nome} vai de ${escreverValor(mapa, a[1])} em **${nomes.get(a[0])}** a ${escreverValor(mapa, b[1])} em **${nomes.get(b[0])}** (${periodoLongo(p, mapa.frequencia)}).` });
+      fora.push({ destaque: `${numero(b[1] / a[1], 1)}×`, texto: `${dentro}, ${m.nome} vai de ${escreverValor(mapa, a[1])} ${prepEm(nomes.get(a[0]) ?? "")} **${nomes.get(a[0])}** a ${escreverValor(mapa, b[1])} ${prepEm(nomes.get(b[0]) ?? "")} **${nomes.get(b[0])}** (${periodoLongo(p, mapa.frequencia)}).` });
     }
   }
   return fora;

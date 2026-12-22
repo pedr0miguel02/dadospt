@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 
 import Link from "@/components/Ligacao";
@@ -37,7 +38,7 @@ export default async function PaginaCustoCarro() {
   const comb = dadosCombustiveis();
   const usados = new Set(comb?.postos.map((p) => p.c) ?? []);
   const concelhos: ConcelhoCusto[] = (await listaConcelhos()).filter((c) => usados.has(c.codigo)).map((c) => ({
-    codigo: c.codigo, nome: c.nome, distrito: `Distrito de ${DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? ""}`,
+    codigo: c.codigo, nome: c.nome, distrito: `Distrito ${deLugar(DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? "")}`,
   }));
   return (
     <Pagina>

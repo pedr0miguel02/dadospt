@@ -1,3 +1,4 @@
+import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -31,7 +32,7 @@ export default async function PaginaCombustiveis() {
   const todos = await listaConcelhos();
   const usados = new Set(d.postos.map((p) => p.c));
   const concelhos: ConcelhoComb[] = todos.filter((c) => usados.has(c.codigo)).map((c) => ({
-    codigo: c.codigo, nome: c.nome, slug: c.slug, distrito: `Distrito de ${DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? ""}`,
+    codigo: c.codigo, nome: c.nome, slug: c.slug, distrito: `Distrito ${deLugar(DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? "")}`,
   }));
   const ordem = ORDEM_COMBUSTIVEIS.filter((k) => d.combustiveis[k]);
   const resumo = Object.fromEntries(ordem.map((k) => {
