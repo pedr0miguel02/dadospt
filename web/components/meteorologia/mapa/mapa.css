@@ -2,6 +2,8 @@
 .mm { --vidro: rgb(11 27 56 / 0.86); --letra: #f3f8ff; --letra-2: #bcd0ec; position: relative; isolation: isolate; overflow: hidden; background: #b9d3ea; color: var(--letra); }
 .mm-tela { position: relative; height: clamp(520px, calc(100svh - 128px), 860px); overflow: hidden; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -3px; }
 .mm[data-baixo] .mm-tela { height: clamp(440px, 64svh, 620px); }
+/* Sem os campos da previsão não há mapa: fica só a frase, sem um vazio do tamanho do ecrã */
+.mm[data-falhou] .mm-tela, .mm[data-falhou][data-baixo] .mm-tela { height: 180px; } .mm[data-falhou] > :not(.mm-tela):not(.mm-espera) { display: none; }
 .mm[data-cheio] .mm-tela { height: 100vh; }
 .mm-tela[data-perto] { touch-action: none; cursor: grab; } .mm-tela[data-perto]:active { cursor: grabbing; }
 .mm-tela canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s linear; } .mm[data-pronto] .mm-tela canvas { opacity: 1; }

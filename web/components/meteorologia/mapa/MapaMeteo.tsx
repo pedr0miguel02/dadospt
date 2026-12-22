@@ -70,7 +70,8 @@ export function MapaMeteo({ estacoes, ponto, onPonto, inicial = "ar", baixo = fa
         const r = tela.current.getBoundingClientRect();
         m.margens = window.matchMedia("(min-width: 800px)").matches ? [150, 6, 60, 118] : [26, 82, 6, 6];
         m.redimensionar(r.width, r.height);
-        m.enquadrar(r.width < 700 ? QUADROS.continente : QUADROS.tudo, false);
+        // Num ecrã ao alto (telemóvel ou tablet) o país inteiro deixava o continente cortado
+        m.enquadrar(r.width < 700 || r.width / r.height < 1.3 ? QUADROS.continente : QUADROS.tudo, false);
         m.aoMudar = () => {
           const novo = { min: m.s <= m.minimo * 1.02, max: m.s >= m.maximo * 0.98, perto: m.s > m.base * 1.08 };
           setLimites((a) => (a.min === novo.min && a.max === novo.max && a.perto === novo.perto ? a : novo));
@@ -290,7 +291,7 @@ export function MapaMeteo({ estacoes, ponto, onPonto, inicial = "ar", baixo = fa
   const n = ix ? ix.horas.length - 1 : 1;
 
   return (
-    <div className="mm" ref={raiz} data-pronto={pronto || undefined} data-cheio={cheio || undefined} data-baixo={baixo || undefined} data-camada={id} data-sem-movimento>
+    <div className="mm" ref={raiz} data-pronto={pronto || undefined} data-falhou={falhou || undefined} data-cheio={cheio || undefined} data-baixo={baixo || undefined} data-camada={id} data-sem-movimento>
       <div ref={tela} className="mm-tela" data-perto={limites.perto || undefined} tabIndex={0} role="application" aria-label={`Mapa do tempo: ${camada.nome}. ${camada.explica} Setas para mover, mais e menos para aproximar.`}
         onPointerDown={baixar} onPointerMove={mexer} onPointerUp={largar} onPointerCancel={largar} onKeyDown={teclas}
         onPointerLeave={(e) => { if (e.pointerType === "mouse") { cursor.current = null; atualizarBalao(); } }}
