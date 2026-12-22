@@ -4,10 +4,14 @@
  * Os atos da 1.ª série do Diário da República, por dia, com filtros pelo tipo de ato e uma caixa
  * para procurar no sumário.
  */
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import type { AtoDR } from "@/lib/diarioRepublica";
+import { CampoEscolha, CampoProcura, PainelFiltros, type Escolhido } from "@/components/filtros/Filtros";
+import { limparTexto, procurador, useFiltros } from "@/components/filtros/useFiltros";
 import { TituloSeccao } from "@/components/TituloSeccao";
+
+const INICIO = { q: "", ato: "", emissor: "", dia: "" };
 
 const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -17,15 +21,19 @@ function dia(iso: string) {
   const t = `${DIAS[dt.getUTCDay()]}, ${d} de ${MESES[m - 1]}`;
   return t[0].toUpperCase() + t.slice(1);
 }
-const semAcentos = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: string })[]; grupos: { id: string; nome: string; n: number }[] }) {
-  const [filtro, setFiltro] = useState<string>("");
-  const [procura, setProcura] = useState("");
+  const { f, mudar, limpar, ativos } = useFiltros(INICIO);
+  const filtro = f.ato;
+  const setFiltro = (ato: string) => mudar({ ato });
   const visiveis = useMemo(() => {
-    const q = semAcentos(procura.trim());
-    return atos.filter((a) => (!filtro || a.grupo === filtro) && (!q || semAcentos(`${a.tipo} ${a.numero} ${a.emissor} ${a.sumario}`).includes(q)));
-  }, [atos, filtro, procura]);
+    const acha = procurador(f.q);
+    return atos.filter((a) => (!f.ato || a.grupo === f.ato) && (!f.emissor || a.emissor === f.emissor) && (!f.dia || a.data === f.dia) && (!f.q || acha(limparTexto(`${a.tipo} ${a.numero} ${a.emissor} ${a.sumario}`))));
+  }, [atos, f]);
+  const emissores = useMemo(() => { const m = new Map<string, number>(); for (const a of atos) if (a.emissor) m.set(a.emissor, (m.get(a.emissor) ?? 0) + 1); return [...m].sort((a, b) => a[0].localeCompare(b[0], "pt")); }, [atos]);
+  const datas = useMemo(() => [...new Set(atos.map((a) => a.data))].sort().reverse(), [atos]);
+  const nomes: Partial<Record<keyof typeof INICIO, string>> = { q: `«${f.q}»`, ato: grupos.find((g) => g.id === f.ato)?.nome, emissor: f.emissor, dia: f.dia && dia(f.dia) };
+  const escolhidos: Escolhido[] = ativos.filter((k) => nomes[k]).map((k) => ({ chave: k, texto: nomes[k]!, tirar: () => mudar({ [k]: "" }) }));
   const porDia = useMemo(() => {
     const m = new Map<string, typeof visiveis>();
     for (const a of visiveis) m.set(a.data, [...(m.get(a.data) ?? []), a]);
@@ -74,17 +82,16 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
           </div>
         </figure>
       )}
-      <div className="dr-filtros">
-        <div className="dr-chips" role="group" aria-label="Tipo de ato">
-          <button type="button" className="chip" aria-pressed={!filtro} onClick={() => setFiltro("")}>Todos <small>{atos.length}</small></button>
-          {grupos.filter((g) => g.n > 0).map((g) => (
-            <button key={g.id} type="button" className="chip" aria-pressed={filtro === g.id} onClick={() => setFiltro(filtro === g.id ? "" : g.id)}>{g.nome} <small>{g.n}</small></button>
-          ))}
-        </div>
-        <label className="dr-procura">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-          <input type="search" value={procura} onChange={(e) => setProcura(e.target.value)} placeholder="Procurar no sumário (ex.: IRS, rendas, escolas)" aria-label="Procurar no sumário" />
-        </label>
+      <div className="dr-painel">
+        <PainelFiltros
+          rotulo="Filtrar os atos" escolhidos={escolhidos} aoLimpar={limpar}
+          procura={<CampoProcura rotulo="Procurar no sumário" valor={f.q} exemplo="IRS, rendas, escolas…" aoMudar={(q) => mudar({ q })} />}
+          conta={<b>{visiveis.length.toLocaleString("pt-PT")} {visiveis.length === 1 ? "ato" : "atos"}</b>}
+        >
+          <CampoEscolha rotulo="Tipo de ato" valor={f.ato} opcoes={[{ valor: "", rotulo: "Todos" }, ...grupos.filter((g) => g.n > 0).map((g) => ({ valor: g.id, rotulo: g.nome, quantos: g.n }))]} aoMudar={setFiltro} />
+          <CampoEscolha rotulo="Quem o publicou" valor={f.emissor} opcoes={[{ valor: "", rotulo: "Todos" }, ...emissores.map(([e, n]) => ({ valor: e, rotulo: e, quantos: n }))]} aoMudar={(emissor) => mudar({ emissor })} />
+          <CampoEscolha rotulo="Dia" valor={f.dia} opcoes={[{ valor: "", rotulo: "Todos" }, ...datas.map((d) => ({ valor: d, rotulo: dia(d) }))]} aoMudar={(d) => mudar({ dia: d })} />
+        </PainelFiltros>
       </div>
       {porDia.length === 0 && <p className="dr-vazio">Nenhum ato com esse filtro.</p>}
       {porDia.map(([d, lista]) => {

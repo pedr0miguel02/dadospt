@@ -7,6 +7,7 @@ import { AtualizarVersao } from "@/components/AtualizarVersao";
 import type { Metadata, Viewport } from "next";
 
 import { DicaToque } from "@/components/DicaToque";
+import { Movimento } from "@/components/Movimento";
 import { Cabecalho, Rodape } from "@/components/Moldura";
 import { Intro, SCRIPT_INTRO } from "@/components/Intro";
 import { SCRIPT_TEMA } from "@/components/TrocaTema";
@@ -59,6 +60,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Estatisticas />
         <AtualizarVersao />
         <DicaToque />
+        <Movimento />
       </body>
     </html>
   );

@@ -9,10 +9,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
 import { MapaZoom } from "@/components/MapaZoom";
-import { Seletor } from "@/components/Seletor";
+import { CampoEscolha, CampoProcura, PainelFiltros, type Escolhido } from "@/components/filtros/Filtros";
 import { centro } from "@/lib/desenho";
 import { euros } from "@/lib/euros";
-import { GRUPOS } from "@/lib/lupaTipos";
+import { DIVISOES, GRUPOS } from "@/lib/lupaTipos";
 import { geometria as carregar, type Geometria } from "@/lib/mapaTerritorio";
 import type { ContratoRecente, NomeRecente } from "@/lib/recentesTipos";
 
@@ -28,6 +28,7 @@ const data = (d: string) => new Date(`${d}T12:00:00Z`);
 const n = (x: number) => x.toLocaleString("pt-PT");
 const limpar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const PASSO = 20;
+const MINIMOS: [string, string][] = [["20", "20 mil € ou mais"], ["75", "75 mil € ou mais"], ["250", "250 mil € ou mais"], ["1000", "1 M€ ou mais"], ["5000", "5 M€ ou mais"]];
 
 export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: [string, number, number][]; concelhos: ConcelhoRecente[] }) {
   const [tudo, setTudo] = useState<Pacote | null>(null);
@@ -38,6 +39,8 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
   const [tipo, setTipo] = useState("");
   const [ordem, setOrdem] = useState<"data" | "valor">("data");
   const [texto, setTexto] = useState("");
+  const [area, setArea] = useState("");
+  const [minimo, setMinimo] = useState("");
   const [quantos, setQuantos] = useState(12);
   const [geo, setGeo] = useState<Geometria | null>(null);
   const [passa, setPassa] = useState<string | null>(null);
@@ -65,21 +68,33 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
 
   const base: Pacote = codigo && doLocal?.codigo === codigo ? doLocal.p : codigo && tudo ? { nomes: tudo.nomes, contratos: tudo.contratos.filter((c) => c[8].includes(codigo)) } : tudo ?? inicial;
   const pesquisa = useMemo(() => base.nomes.map((x) => limpar(x[1])), [base]);
-  const { lista, contas } = useMemo(() => {
+  const { lista, contas, areas } = useMemo(() => {
     const partes = limpar(texto.trim()).split(/\s+/).filter(Boolean);
     const passaTexto = (c: ContratoRecente) => partes.every((p) => limpar(c[7]).includes(p) || pesquisa[c[3]].includes(p) || (c[4] >= 0 && pesquisa[c[4]].includes(p)) || base.nomes[c[3]][0] === p || (c[4] >= 0 && base.nomes[c[4]][0] === p));
-    const semTipo = base.contratos.filter((c) => (!dia || c[1] === dia) && (!partes.length || passaTexto(c)));
+    const comFiltros = (c: ContratoRecente) => (!dia || c[1] === dia) && (!minimo || c[5] >= Number(minimo) * 1000) && (!partes.length || passaTexto(c));
+    const areas = new Map<string, number>();
+    for (const c of base.contratos) if (comFiltros(c) && (!tipo || c[6] === tipo)) areas.set(c[9], (areas.get(c[9]) ?? 0) + 1);
+    const semTipo = base.contratos.filter((c) => comFiltros(c) && (!area || c[9] === area));
     const contas: Record<string, number> = {};
     for (const c of semTipo) contas[c[6]] = (contas[c[6]] ?? 0) + 1;
     const lista = tipo ? semTipo.filter((c) => c[6] === tipo) : semTipo;
-    return { lista: ordem === "valor" ? [...lista].sort((a, b) => b[5] - a[5]) : lista, contas };
-  }, [base, pesquisa, texto, tipo, dia, ordem]);
+    return { lista: ordem === "valor" ? [...lista].sort((a, b) => b[5] - a[5]) : lista, contas, areas };
+  }, [base, pesquisa, texto, tipo, dia, ordem, area, minimo]);
   // Quantos contratos há em cada concelho, com os mesmos filtros (menos o do concelho)
   const porConcelho = useMemo(() => {
     const m = new Map<string, number>();
-    for (const c of tudo?.contratos ?? []) if ((!dia || c[1] === dia) && (!tipo || c[6] === tipo)) for (const l of c[8]) m.set(l, (m.get(l) ?? 0) + 1);
+    for (const c of tudo?.contratos ?? []) if ((!dia || c[1] === dia) && (!tipo || c[6] === tipo) && (!area || c[9] === area) && (!minimo || c[5] >= Number(minimo) * 1000)) for (const l of c[8]) m.set(l, (m.get(l) ?? 0) + 1);
     return m;
-  }, [tudo, dia, tipo]);
+  }, [tudo, dia, tipo, area, minimo]);
+  const recomecar = () => setQuantos(12);
+  const escolhidos: Escolhido[] = [
+    ...(texto ? [{ chave: "texto", texto: `«${texto}»`, tirar: () => { setTexto(""); recomecar(); } }] : []),
+    ...(dia ? [{ chave: "dia", texto: `Publicados ${LONGO.format(data(dia))}`, tirar: () => { setDia(null); recomecar(); } }] : []),
+    ...(tipo ? [{ chave: "tipo", texto: GRUPOS.find((g) => g.chave === tipo)!.nome, tirar: () => { setTipo(""); recomecar(); } }] : []),
+    ...(area ? [{ chave: "area", texto: DIVISOES[area] ?? area, tirar: () => { setArea(""); recomecar(); } }] : []),
+    ...(minimo ? [{ chave: "minimo", texto: MINIMOS.find((m) => m[0] === minimo)![1], tirar: () => { setMinimo(""); recomecar(); } }] : []),
+  ];
+  const limparTudo = () => { setTexto(""); setDia(null); setTipo(""); setArea(""); setMinimo(""); recomecar(); };
   const maxC = Math.max(...porConcelho.values(), 1);
   const centros = useMemo(() => geo?.formas.map((f) => ({ ...f, c: centro(f.d) })) ?? [], [geo]);
   const opcoes: OpcaoPais[] = useMemo(() => [{ valor: "", rotulo: "Todos os concelhos", grupo: "Portugal" }, ...concelhos.map((c) => ({ valor: c.codigo, rotulo: c.nome, grupo: c.grupo }))], [concelhos]);
@@ -116,14 +131,15 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
         </div>
 
         <div className="crc-lado">
-          <div className="crc-filtros" data-sem-imagem="">
-            <label className="crc-procura"><span>Procurar</span><input type="search" value={texto} placeholder="Entidade, empresa, NIF ou o que foi comprado" onChange={(e) => { setTexto(e.target.value); setQuantos(12); }} /></label>
-            <Seletor legenda="Ordenar" valor={ordem} opcoes={[{ valor: "data", rotulo: "Mais recentes" }, { valor: "valor", rotulo: "Maior valor" }]} onMudar={(v) => setOrdem(v as "data" | "valor")} />
-          </div>
-          <div className="crc-tipos" role="group" aria-label="Procedimento">
-            <button type="button" aria-pressed={!tipo} onClick={() => setTipo("")}>Todos</button>
-            {GRUPOS.map((g) => <button key={g.chave} type="button" aria-pressed={tipo === g.chave} onClick={() => { setTipo(tipo === g.chave ? "" : g.chave); setQuantos(12); }}><i className={`gc-ponto gc-${g.cor}`} />{g.nome}{tudo && <b>{n(contas[g.chave] ?? 0)}</b>}</button>)}
-          </div>
+          <PainelFiltros
+            rotulo="Filtros dos contratos" escolhidos={escolhidos} aoLimpar={limparTudo}
+            procura={<CampoProcura rotulo="Procurar" valor={texto} exemplo="Entidade, empresa, NIF ou o que foi comprado" aoMudar={(v) => { setTexto(v); recomecar(); }} />}
+          >
+            <CampoEscolha rotulo="Ordenar por" valor={ordem} opcoes={[{ valor: "data", rotulo: "Mais recentes" }, { valor: "valor", rotulo: "Maior valor" }]} aoMudar={(v) => setOrdem(v as "data" | "valor")} />
+            <CampoEscolha rotulo="Procedimento" valor={tipo} opcoes={[{ valor: "", rotulo: "Todos" }, ...GRUPOS.map((g) => ({ valor: g.chave, rotulo: g.nome, quantos: tudo ? contas[g.chave] ?? 0 : undefined }))]} aoMudar={(v) => { setTipo(v); recomecar(); }} />
+            <CampoEscolha rotulo="O que se comprou" valor={area} opcoes={[{ valor: "", rotulo: "Tudo" }, ...Object.entries(DIVISOES).filter(([k]) => areas.get(k) || area === k).sort((x, y) => x[1].localeCompare(y[1], "pt")).map(([k, v]) => ({ valor: k, rotulo: v, quantos: areas.get(k) ?? 0 }))]} aoMudar={(v) => { setArea(v); recomecar(); }} />
+            <CampoEscolha rotulo="Valor" valor={minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...MINIMOS.map(([valor, rotulo]) => ({ valor, rotulo }))]} aoMudar={(v) => { setMinimo(v); recomecar(); }} />
+          </PainelFiltros>
           <p className="crc-conta" aria-live="polite">
             {tudo || codigo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>, {euros(soma)}{escolhido && <> em {escolhido.nome}</>}{dia && <>, publicados {LONGO.format(data(dia))}</>}{codigo && !dia && base.contratos.length > 0 && <>, publicados desde {LONGO.format(data(base.contratos[base.contratos.length - 1][1])).replace(/^[^,]+, /, "")} de {base.contratos[base.contratos.length - 1][1].slice(0, 4)}</>}</> : erro ? "Não foi possível carregar todos os contratos; estão aqui os últimos." : "A carregar os contratos dos últimos dias…"}
           </p>

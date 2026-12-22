@@ -560,7 +560,7 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-deputados">
           <TituloSeccao id="p-deputados">
-            Os deputados de cada círculo
+            Os deputados
           </TituloSeccao>
           <Deputados lista={deputados} circulos={circulos} grupos={grupos} />
         </section>

@@ -39,7 +39,6 @@
 .oe-legenda-aprov { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--voto-favor); vertical-align: -1px; }
 
 .oe-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
-.oe-filtros-conta { margin: 0 0 0 auto; font-size: 0.85rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .oe-lista { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
 .oe-lista li { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: start; gap: 6px 16px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
 .oe-lista-numero { font-size: 0.8rem; font-weight: 650; color: var(--tinta-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
@@ -116,3 +115,5 @@
   .oe-linha-valor { font-size: 17px; }
   .oe-linha-ano { font-size: 16px; }
 }
+
+.oe-aprovadas { display: grid; gap: 18px; justify-items: stretch; } .oe-aprovadas .oe-mais { justify-self: start; }

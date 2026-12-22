@@ -52,8 +52,8 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
         <text x={ABS[0]} y={ABS[1] - 18} textAnchor="middle" className="tv-canto">Abstém-se</text>
         {pontos.map((p) => Math.hypot(p.x - p.x0, p.y - p.y0) > 8 && <g key={p.sigla} data-gp={p.sigla} className="tv-fio"><line x1={p.x0} y1={p.y0} x2={p.x} y2={p.y} /><circle cx={p.x0} cy={p.y0} r={4.5} /></g>)}
         {pontos.map((p) => { const s = SIMBOLO_GP[p.sigla]; return (
-          <g key={p.sigla} data-gp={p.sigla} className="ob-no" style={{ transform: `translate(${p.x}px, ${p.y}px)` }} tabIndex={0} role="img" aria-label={`${p.nome}: a favor ${pc(p.f)}, abstenção ${pc(p.a)}, contra ${pc(p.c)}`} onFocus={() => setAtivo(p.sigla)} onPointerEnter={() => setAtivo(p.sigla)}>
-            <circle r={23} className="ob-bola" />
+          <g key={p.sigla} data-gp={p.sigla} className="orb-no" style={{ transform: `translate(${p.x}px, ${p.y}px)` }} tabIndex={0} role="img" aria-label={`${p.nome}: a favor ${pc(p.f)}, abstenção ${pc(p.a)}, contra ${pc(p.c)}`} onFocus={() => setAtivo(p.sigla)} onPointerEnter={() => setAtivo(p.sigla)}>
+            <circle r={23} className="orb-bola" />
             {s && <image href={`/partidos/${s}.webp`} x={-14} y={-14} width={28} height={28} preserveAspectRatio="xMidYMid meet" />}
           </g>); })}
       </svg>

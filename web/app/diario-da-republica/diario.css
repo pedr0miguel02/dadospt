@@ -2,13 +2,6 @@
 .pagina-dr { padding-bottom: 48px; }
 .dr-nota { font-size: 0.86rem; color: var(--tinta-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .dr { display: grid; gap: 26px; }
-.dr-filtros { display: grid; gap: 12px; }
-.dr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.dr-chips small { margin-left: 4px; font-variant-numeric: tabular-nums; opacity: 0.7; }
-.dr-procura { display: flex; align-items: center; gap: 10px; max-width: 560px; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta-3); }
-.dr-procura:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
-.dr-procura input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--tinta); }
-.dr-procura input:focus { outline: none; }
 .dr-vazio { color: var(--tinta-2); }
 .pagina-dr { --dr-leis: #c8363a; --dr-decretos-lei: #2443b5; --dr-resolucoes-cm: #1a9e77; --dr-resolucoes-ar: #8c5a2b; --dr-portarias: #6b7684; --dr-presidente: #8a1846; --dr-regioes: #077fa8; --dr-outros: #a1a9b3; }
 .pagina-dr [data-grupo="leis"] { --dr-c: var(--dr-leis); }

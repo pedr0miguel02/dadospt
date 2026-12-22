@@ -53,6 +53,14 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
   const caixa = useRef<HTMLDivElement>(null);
   const conteudo = useRef<HTMLDivElement>(null);
   const [ligacoes, setLigacoes] = useState<Ligacao[]>([]);
+  const [largo, setLargo] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(min-width: 1100px)");
+    const ver = () => setLargo(q.matches);
+    ver();
+    q.addEventListener("change", ver);
+    return () => q.removeEventListener("change", ver);
+  }, []);
 
   // Pede os dados só quando a árvore está perto do ecrã
   useEffect(() => {
@@ -95,16 +103,19 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
 
   // Começa aberta no maior capítulo; ao mudar de ano, o caminho para onde já não há valores
   const inicial = filhosDe(RAIZ)[0];
-  const cam = (caminho ?? (inicial ? [inicial] : [])).filter((c, k, todos) => (valores[c]?.[i] ?? 0) > 0 && (k === 0 || pai(c) === todos[k - 1]));
+  const escolhidos = (caminho ?? (inicial ? [inicial] : [])).filter((c, k, todos) => (valores[c]?.[i] ?? 0) > 0 && (k === 0 || pai(c) === todos[k - 1]));
+  // Num ecrã largo cabem três colunas: a terceira mostra o que está dentro do maior ramo da segunda
+  const seguinte = largo && escolhidos.length === 1 ? filhosDe(escolhidos[0])[0] : undefined;
+  const cam = seguinte ? [...escolhidos, seguinte] : escolhidos;
   const colunas = [RAIZ, ...cam].map((p) => ({ pai: p, itens: filhosDe(p) })).filter((c) => c.itens.length);
-  const foco = sobre ?? cam[cam.length - 1] ?? RAIZ;
+  const foco = sobre ?? escolhidos[escolhidos.length - 1] ?? RAIZ;
   const total = raiz(i);
   const rotuloRaiz = lado === "r" ? "Receita cobrada" : "Despesa paga";
   const nomeDe = (c: string) => (c === RAIZ ? rotuloRaiz : maiuscula(nomes[c] ?? c));
 
   const escolher = (c: string, coluna: number) => {
     const novo = cam.slice(0, coluna);
-    setCaminho(cam[coluna] === c ? novo : [...novo, c]);
+    setCaminho(escolhidos[coluna] === c ? novo : [...novo, c]);
   };
 
   // As ligações entre o ramo escolhido e os seus filhos (desenhadas depois de a árvore estar no ecrã)

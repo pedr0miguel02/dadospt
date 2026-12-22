@@ -66,6 +66,8 @@ jobs:
               ("parlamento/diario-republica.json", "atualizado", 7, "Diário da República"),
               ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
               ("contratos/lupa.json", "atualizado", 21, "Contratos à lupa (Portal BASE)"),
+              ("contratos/concursos.json", "atualizado", 21, "Concursos abertos (Portal BASE)"),
+              ("contratos/alteracoes.json", "atualizado", 21, "Alterações a contratos (Portal BASE)"),
               ("imi/taxas.json", "ultima_verificacao", 4, "Taxas de IMI (Portal das Finanças)"),
               ("meteorologia/meteorologia.json", "atualizado", 2, "Meteorologia (IPMA)"),
               ("meteorologia/qualidade-ar.json", "lido", 3, "Qualidade do ar"),
@@ -76,6 +78,9 @@ jobs:
               ("autarquias/desemprego-registado.json", "verificado", 7, "Desemprego registado (IEFP)"),
               ("paises/migracoes.json", "verificado", 7, "Migrações (Eurostat)"),
               ("paises/numeros.json", "verificado", 14, "Países da UE"),
+              ("paises/orcamento-ue.json", "verificado", 21, "Orçamento da UE (Comissão Europeia)"),
+              ("paises/jovens-casa.json", "verificado", 21, "Os jovens e a casa (Eurostat e BCE)"),
+              ("paises/regioes.json", "verificado", 21, "Regiões da UE (Eurostat)"),
               ("transportes/carris-metropolitana.json", "verificado", 7, "Transportes: Carris Metropolitana"),
               ("transportes/metro-lisboa.json", "verificado", 7, "Transportes: Metro de Lisboa"),
           ]

@@ -440,25 +440,20 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
           <table className="rg-tabela">
             <thead>
               <tr>
-                <th scope="col"><span className="sr-only">Região</span></th>
-                {indicadores.map((i) => (
-                  <th key={i.chave} scope="col" title={`${i.nome}, ${i.ano}`}>
-                    <IconeTema tema={i.tema} tamanho={16} />
-                    <span>{i.nome}</span>
-                  </th>
-                ))}
+                <th scope="col"><span className="sr-only">Indicador</span></th>
+                {CODIGOS_PT.map((c) => <th key={c} scope="col">{nomesPT[c]?.curto ?? nomesPT[c]?.nome ?? c}</th>)}
               </tr>
             </thead>
             <tbody>
-              {CODIGOS_PT.map((c) => (
-                <tr key={c}>
-                  <th scope="row">{nomesPT[c]?.nome ?? c}</th>
-                  {indicadores.map((i) => {
+              {indicadores.map((i) => (
+                <tr key={i.chave}>
+                  <th scope="row" title={`${i.nome}, ${i.ano}`}><span><IconeTema tema={i.tema} tamanho={16} />{i.nome}</span></th>
+                  {CODIGOS_PT.map((c) => {
                     const x = i.regioes.find((y) => y[0] === c);
-                    if (!x) return <td key={i.chave} className="rg-vazio">–</td>;
+                    if (!x) return <td key={c} className="rg-vazio">–</td>;
                     const q = quarto(x[2], i.regioes.length);
                     return (
-                      <td key={i.chave}>
+                      <td key={c}>
                         <button
                           type="button"
                           className={`rg-celula rg-q${q}`}

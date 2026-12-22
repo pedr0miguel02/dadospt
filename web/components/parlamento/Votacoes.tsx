@@ -9,8 +9,8 @@
  */
 import { useEffect, useMemo, useState } from "react";
 
-import { ListaPendente } from "@/components/ListaPendente";
-import { Seletor } from "@/components/Seletor";
+import { CampoCaixa, CampoData, CampoEscolha, CampoProcura, PainelFiltros, type Escolhido } from "@/components/filtros/Filtros";
+import { limparTexto, procurador, useFiltros } from "@/components/filtros/useFiltros";
 import { dataCurta } from "@/lib/periodos";
 import { semJuntor, semQuebraNoHifen } from "@/lib/texto";
 
@@ -32,7 +32,8 @@ const FASES: Record<string, string> = {
 const AUTORES_EXTENSO: Record<string, string> = { PAR: "Presidente da Assembleia" };
 
 const url = (id: string) => `https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=${encodeURIComponent(id)}`;
-const semAcentos = (t: string) => semJuntor(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const INICIO = { q: "", resultado: "", autor: "", tipo: "", fase: "", grupo: "", voto: "favor", desde: "", ate: "", divididas: "" };
+const VOTOS: Record<string, string> = { favor: "a favor", contra: "contra", abstencao: "abstenção" };
 
 /** O hemiciclo pequeno: uma fatia por grupo, com a cor do sentido de voto do grupo. */
 function MiniHemiciclo({ v, grupos }: { v: Votacao; grupos: Grupo[] }) {
@@ -96,15 +97,10 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
   const nomes = useMemo(() => Object.fromEntries(grupos.map((g) => [g.sigla, g.nome])), [grupos]);
   const [todas, setTodas] = useState<Votacao[] | null>(null);
   const [erro, setErro] = useState(false);
-  const [resultado, setResultado] = useState("todas");
-  const [autor, setAutor] = useState("");
-  const [tipo, setTipo] = useState("");
-  const [grupo, setGrupo] = useState("");
-  const [posicao, setPosicao] = useState("favor");
-  const [procura, setProcura] = useState("");
+  const { f, mudar, limpar, ativos } = useFiltros(INICIO);
   const [mostrar, setMostrar] = useState(POR_PAGINA);
 
-  const filtrado = resultado !== "todas" || autor || tipo || grupo || procura.trim() !== "";
+  const filtrado = ativos.some((k) => k !== "voto");
   const precisa = filtrado || mostrar > iniciais.length;
   useEffect(() => {
     if (!precisa || todas || erro) return;
@@ -118,19 +114,20 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
 
   const base = todas ?? iniciais;
   const lista = useMemo(() => {
-    const q = semAcentos(procura.trim());
+    const acha = procurador(semJuntor(f.q));
     return base.filter((v) => {
-      if (resultado === "aprovadas" && v.resultado !== "Aprovado") return false;
-      if (resultado === "rejeitadas" && v.resultado !== "Rejeitado") return false;
-      if (autor && !(autor === "outros" ? v.autores.every((a) => !(a in nomes) && a !== "Governo" && a !== "PAR") : v.autores.includes(autor))) return false;
-      if (tipo && semJuntor(v.tipo) !== tipo) return false;
-      if (grupo && sentidoDoGrupo(v, grupo) !== posicao) return false;
-      if (q && !semAcentos(`${v.titulo} ${v.tipo} ${v.nr}`).includes(q)) return false;
-      return true;
+      if (f.resultado && v.resultado !== f.resultado) return false;
+      if (f.autor && !(f.autor === "outros" ? v.autores.every((a) => !(a in nomes) && a !== "Governo" && a !== "PAR") : v.autores.includes(f.autor))) return false;
+      if (f.tipo && semJuntor(v.tipo) !== f.tipo) return false;
+      if (f.fase && v.fase !== f.fase) return false;
+      if (f.grupo && sentidoDoGrupo(v, f.grupo) !== f.voto) return false;
+      if ((f.desde && v.data.slice(0, 10) < f.desde) || (f.ate && v.data.slice(0, 10) > f.ate)) return false;
+      if (f.divididas && v.unanime) return false;
+      return !f.q || acha(limparTexto(semJuntor(`${v.titulo} ${v.tipo} ${v.nr}`)));
     });
-  }, [base, resultado, autor, tipo, grupo, posicao, procura, nomes]);
+  }, [base, f, nomes]);
 
-  useEffect(() => setMostrar(POR_PAGINA), [resultado, autor, tipo, grupo, posicao, procura]);
+  useEffect(() => setMostrar(POR_PAGINA), [f]);
 
   const tipos = useMemo(() => [...new Set(base.map((v) => semJuntor(v.tipo)))].sort((a, b) => a.localeCompare(b, "pt")), [base]);
   const opcoesAutor = [
@@ -140,53 +137,31 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
     { valor: "PAR", rotulo: "Presidente da Assembleia", grupo: "Outros" },
     { valor: "outros", rotulo: "Outros autores", grupo: "Outros" },
   ];
-  const opcoesGrupo = [{ valor: "", rotulo: "Qualquer grupo" }, ...grupos.map((g) => ({ valor: g.sigla, rotulo: g.sigla }))];
+  const fases = useMemo(() => [...new Set(base.map((v) => v.fase))].filter(Boolean).sort((a, b) => (FASES[a] ?? a).localeCompare(FASES[b] ?? b, "pt")), [base]);
+  const nomesF: Partial<Record<keyof typeof INICIO, string>> = {
+    q: `«${f.q}»`, resultado: f.resultado, autor: opcoesAutor.find((o) => o.valor === f.autor)?.rotulo, tipo: f.tipo, fase: FASES[f.fase] ?? f.fase, grupo: `${f.grupo} ${VOTOS[f.voto]}`,
+    desde: f.desde && `Desde ${dataCurta(f.desde)}`, ate: f.ate && `Até ${dataCurta(f.ate)}`, divididas: "Só as que dividiram o Parlamento",
+  };
+  const escolhidos: Escolhido[] = ativos.filter((k) => k !== "voto" && nomesF[k]).map((k) => ({ chave: k, texto: nomesF[k]!, tirar: () => mudar({ [k]: "" }) }));
   const carregando = precisa && !todas && !erro;
   const vistas = lista.slice(0, mostrar);
 
   return (
     <div className="votacoes">
-      <div className="votacoes-filtros" role="group" aria-label="Filtrar as votações">
-        <Seletor
-          legenda="Resultado"
-          opcoes={[{ valor: "todas", rotulo: "Todas" }, { valor: "aprovadas", rotulo: "Aprovadas" }, { valor: "rejeitadas", rotulo: "Rejeitadas" }]}
-          valor={resultado}
-          onMudar={setResultado}
-        />
-        <div className="votacoes-filtro">
-          <span className="votacoes-rotulo">Autor</span>
-          <ListaPendente rotulo="Autor" mostrarRotulo={false} opcoes={opcoesAutor} valor={autor} onMudar={setAutor} />
-        </div>
-        <div className="votacoes-filtro">
-          <span className="votacoes-rotulo">Tipo</span>
-          <ListaPendente rotulo="Tipo de iniciativa" mostrarRotulo={false} opcoes={[{ valor: "", rotulo: "Todos os tipos" }, ...tipos.map((t) => ({ valor: t, rotulo: t }))]} valor={tipo} onMudar={setTipo} />
-        </div>
-        <div className="votacoes-filtro">
-          <span className="votacoes-rotulo">Como votou</span>
-          <div className="votacoes-par">
-            <ListaPendente rotulo="Grupo parlamentar" mostrarRotulo={false} opcoes={opcoesGrupo} valor={grupo} onMudar={setGrupo} />
-            <div className="votacoes-sentidos" role="radiogroup" aria-label="Sentido do voto" data-desativado={!grupo ? "" : undefined}>
-              {SENTIDOS.map((s) => (
-                <button
-                  key={s.chave}
-                  type="button"
-                  role="radio"
-                  aria-checked={posicao === s.chave}
-                  disabled={!grupo}
-                  onClick={() => setPosicao(s.chave)}
-                  title={s.rotulo}
-                >
-                  <VotoIcone sentido={s.chave} tamanho={22} />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <label className="votacoes-filtro votacoes-procura">
-          <span className="votacoes-rotulo">Procurar</span>
-          <input type="search" value={procura} onChange={(e) => setProcura(e.target.value)} placeholder="Habitação, IRS, salário mínimo…" />
-        </label>
-      </div>
+      <PainelFiltros
+        rotulo="Filtrar as votações" escolhidos={escolhidos} aoLimpar={limpar}
+        procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="Habitação, IRS, salário mínimo…" aoMudar={(q) => mudar({ q })} />}
+      >
+        <CampoEscolha rotulo="Resultado" valor={f.resultado} opcoes={[{ valor: "", rotulo: "Todos" }, { valor: "Aprovado", rotulo: "Aprovadas" }, { valor: "Rejeitado", rotulo: "Rejeitadas" }]} aoMudar={(resultado) => mudar({ resultado })} />
+        <CampoEscolha rotulo="Autor" valor={f.autor} opcoes={opcoesAutor} aoMudar={(autor) => mudar({ autor })} />
+        <CampoEscolha rotulo="Tipo de iniciativa" valor={f.tipo} opcoes={[{ valor: "", rotulo: "Todos" }, ...tipos.map((t) => ({ valor: t, rotulo: t }))]} aoMudar={(tipo) => mudar({ tipo })} />
+        <CampoEscolha rotulo="Fase" valor={f.fase} opcoes={[{ valor: "", rotulo: "Todas" }, ...fases.map((t) => ({ valor: t, rotulo: FASES[t] ?? t }))]} aoMudar={(fase) => mudar({ fase })} />
+        <CampoEscolha rotulo="Como votou" valor={f.grupo} opcoes={[{ valor: "", rotulo: "Qualquer partido" }, ...grupos.map((g) => ({ valor: g.sigla, rotulo: g.sigla }))]} aoMudar={(grupo) => mudar({ grupo })} />
+        {f.grupo && <CampoEscolha rotulo={`Voto: ${f.grupo}`} valor={f.voto} opcoes={SENTIDOS.map((s) => ({ valor: s.chave, rotulo: s.rotulo }))} aoMudar={(voto) => mudar({ voto })} />}
+        <CampoData rotulo="Votadas desde" valor={f.desde} max={f.ate || undefined} aoMudar={(desde) => mudar({ desde })} />
+        <CampoData rotulo="Até" valor={f.ate} min={f.desde || undefined} aoMudar={(ate) => mudar({ ate })} />
+        <CampoCaixa rotulo="Só as que dividiram o Parlamento" valor={!!f.divididas} aoMudar={(v) => mudar({ divididas: v ? "1" : "" })} ajuda="Sem as aprovadas ou rejeitadas por unanimidade" />
+      </PainelFiltros>
 
       <div className="votacoes-conta" aria-live="polite">
         <span>

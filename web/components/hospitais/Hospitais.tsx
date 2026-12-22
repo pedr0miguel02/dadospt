@@ -14,6 +14,7 @@ import type { IndicadorHospital, Instituicao } from "@/lib/hospitais";
 import { numero } from "@/lib/formato";
 import { caixaDe, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
+import { CampoEscolha, PainelFiltros } from "@/components/filtros/Filtros";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 const REGIOES: Record<string, string> = { LVT: "Lisboa e Vale do Tejo" };
@@ -82,6 +83,7 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
   const [aLocalizar, setALocalizar] = useState(false);
   const [aviso, setAviso] = useState("");
   const [sobre, setSobre] = useState<string | null>(null);
+  const [reg, setReg] = useState("");
   const i = indicadores.find((x) => x.id === id) ?? indicadores[0];
 
   const ordens = useMemo(() => Object.fromEntries(indicadores.map((ind) => [ind.id, ordenar(instituicoes, ind)])), [indicadores, instituicoes]);
@@ -172,8 +174,11 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
           {inst && <Ficha inst={inst} d={dEscolhida} indicadores={indicadores} ordens={ordens} ativo={i.id} onIndicador={setId} />}
 
           <TituloSeccao base="hs-titulo">{i.nome}: {i.polaridade === "neutra" ? "do mais alto para o mais baixo" : "do melhor para o pior"}</TituloSeccao>
+          <PainelFiltros rotulo="Filtrar a lista" escolhidos={reg ? [{ chave: "reg", texto: regiao(reg), tirar: () => setReg("") }] : []}>
+            <CampoEscolha rotulo="Região de saúde" valor={reg} opcoes={[{ valor: "", rotulo: "Todas" }, ...[...new Set(instituicoes.map((x) => x.r))].sort((a, b) => regiao(a).localeCompare(regiao(b), "pt")).map((r) => ({ valor: r, rotulo: regiao(r), quantos: ordem.filter((o) => o.x.r === r).length }))]} aoMudar={setReg} />
+          </PainelFiltros>
           <ol className="hs-lista">
-            {ordem.map(({ x, lugar, grupo: g }) => (
+            {ordem.filter((o) => !reg || o.x.r === reg).map(({ x, lugar, grupo: g }) => (
               <li key={x.n} data-sel={x.n === escolhida || undefined} data-perto={pertoSet.has(x.n) || undefined}>
                 <button type="button" onClick={() => setEscolhida(x.n)} onPointerEnter={() => setSobre(x.n)} onPointerLeave={() => setSobre(null)}>
                   <span className="hs-n">{lugar}</span>

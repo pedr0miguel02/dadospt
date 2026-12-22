@@ -37,7 +37,7 @@
 
 .pr-tempo { margin: 0; }
 .pr-tempo-rolar { overflow-x: auto; }
-.pr-tempo svg { min-width: 620px; display: block; width: 100%; height: auto; max-width: 900px; overflow: visible; }
+.pr-tempo svg { min-width: 620px; display: block; width: 100%; height: auto; overflow: visible; }
 .pr-tempo circle { fill: var(--tinta-3); }
 .pr-tempo circle[data-atual] { fill: var(--azulejo); }
 .pr-tempo circle[data-veto] { fill: var(--superficie); stroke: var(--voto-contra); stroke-width: 2.2; }
@@ -46,7 +46,7 @@
 .pr-linha-nome { font-size: 13px; font-weight: 700; fill: var(--tinta); }
 .pr-eixo { stroke: var(--linha); stroke-width: 1; }
 .pr-escala { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.pr-tempo-legenda { margin-top: 10px; font-size: 0.85rem; color: var(--tinta-2); line-height: 1.55; max-width: 72ch; }
+.pr-tempo-legenda { margin-top: 10px; font-size: 0.85rem; color: var(--tinta-2); line-height: 1.55; }
 .pr-ponto-veto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--voto-contra); vertical-align: -1px; }
 
 .pr-vetos { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }

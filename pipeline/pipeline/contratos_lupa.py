@@ -19,7 +19,8 @@ casos que a lei prevê, e os registos do BASE podem ter erros. Aqui só se conta
 
 Pessoas singulares nunca aparecem pelo nome (a regra de contratos.py).
 
-Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json, rede.json e recentes.json (os últimos três anos).
+Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json, rede.json e recentes.json (os últimos três anos). Na mesma
+passagem recolhem-se os concursos (contratos_anuncios.py) e as alterações a contratos (contratos_alteracoes.py).
 """
 
 from __future__ import annotations
@@ -34,7 +35,10 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from . import contratos_alteracoes, contratos_anuncios
 from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos
+from .contratos_alteracoes import Alteracoes
+from .contratos_anuncios import Ligacoes
 from .contratos_recentes import Recentes
 from .rede import Cliente
 
@@ -497,7 +501,8 @@ def rede_de_contratos(linhas: list[tuple], nome: dict[str, str], grupos: tuple[s
     }
 
 
-def ler_ano(caminho: Path, ano: int, com_linhas: bool, recentes: Recentes | None = None) -> tuple[dict, list[tuple]]:
+def ler_ano(caminho: Path, ano: int, com_linhas: bool, leitores: tuple = ()) -> tuple[dict, list[tuple]]:
+    """`leitores`: quem mais precisa de ver os contratos dos três últimos anos (os recentes, os concursos, as alterações)."""
     contas, linhas = Ano(ano), []
     with zipfile.ZipFile(caminho) as z:
         nomes = [x for x in z.namelist() if x.lower().endswith(".json")]
@@ -506,14 +511,29 @@ def ler_ano(caminho: Path, ano: int, com_linhas: bool, recentes: Recentes | None
                 contas.juntar(c)
                 if com_linhas and (x := linha(c)):
                     linhas.append(x)
-                if recentes and com_linhas:
-                    recentes.juntar(c)
+                if com_linhas:
+                    for x in leitores:
+                        x.juntar(c)
     return contas.resumo(), linhas
 
 
-def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path | None = None) -> bool:
-    """Atualiza os cinco ficheiros quando o ficheiro do ano corrente mudou no dados.gov.pt. Os três últimos anos lêem-se
-    sempre juntos (a regra dos três anos precisa deles); os mais antigos, só uma vez. `pasta`: ZIP já descarregados."""
+def _alteracoes_dos_antigos(alt: Alteracoes, cliente: Cliente, disponiveis: dict[int, dict], pasta: Path | None) -> None:
+    """Os contratos de anos já fechados que receberam agora a primeira alteração: vão-se buscar ao ficheiro do ano deles."""
+    for ano in sorted(alt.em_falta(), reverse=True):
+        if ano not in disponiveis:
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            destino = (pasta / f"{ano}.zip") if pasta else Path(tmp) / f"{ano}.zip"
+            if not destino.exists():
+                destino.write_bytes(cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO_ZIP).conteudo or b"")
+            with zipfile.ZipFile(destino) as z, z.open(next(x for x in z.namelist() if x.lower().endswith(".json"))) as f:
+                for c in contratos_do_json(f):
+                    alt.juntar(c)
+
+
+def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path | None = None, pasta_alteracoes: Path | None = None, pasta_anuncios: Path | None = None) -> bool:
+    """Atualiza os ficheiros quando o ficheiro do ano corrente mudou no dados.gov.pt. Os três últimos anos lêem-se
+    sempre juntos (a regra dos três anos precisa deles); os mais antigos, só uma vez. `pasta…`: ficheiros já descarregados."""
     from .parlamento import _gravar
 
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
@@ -529,13 +549,20 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         print("Contratos à lupa: sem alterações.")
         return False
     linhas: list[tuple] = []
-    recentes = Recentes()
+    recentes, ligacoes, alteracoes = Recentes(), Ligacoes(), None
+    if mudou:
+        # Se o ficheiro das alterações falhar, o resto segue e fica a versão anterior
+        try:
+            alteracoes = Alteracoes(contratos_alteracoes.ler(cliente, pasta_alteracoes))
+            alteracoes.conhecidos(PASTA)
+        except Exception as e:  # noqa: BLE001
+            print(f"  alterações a contratos: {str(e)[:160]}")
     for ano in sorted(alvo, reverse=True):
         with tempfile.TemporaryDirectory() as tmp:
             destino = (pasta / f"{ano}.zip") if pasta else Path(tmp) / f"{ano}.zip"
             if not destino.exists():
                 destino.write_bytes(cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO_ZIP).conteudo or b"")
-            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos, recentes)
+            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos, tuple(x for x in (recentes, ligacoes, alteracoes) if x))
         if resumo["n"] < 1000:
             raise ValueError(f"contratos de {ano}: só {resumo['n']}")
         anos[ano] = resumo
@@ -548,6 +575,16 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         _gravar(EMPRESAS, {**base, "empresas": dict(sorted(s["empresas"].items()))})
         _gravar(REDE, {**base, **s["rede"]})
         _gravar(RECENTES, {**base, **recentes.resumo()})
+        try:
+            contratos_anuncios.recolher(cliente, PASTA, base, ligacoes, pasta_anuncios)
+        except Exception as e:  # noqa: BLE001
+            print(f"  concursos: {str(e)[:160]}")
+        if alteracoes:
+            try:
+                _alteracoes_dos_antigos(alteracoes, cliente, disponiveis, pasta)
+            except Exception as e:  # noqa: BLE001
+                print(f"  contratos antigos com alterações: {str(e)[:160]}")
+            contratos_alteracoes.gravar(alteracoes, PASTA, base)
     _gravar(SAIDA, {**base, "publicados_ate": disponiveis[ultimo]["atualizado"], "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
     print(f"Contratos à lupa: {len(anos)} anos, {len(linhas)} contratos nos últimos {JANELA}.")
     return True

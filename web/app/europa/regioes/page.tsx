@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
+import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
+import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { RegioesEuropa, type IndicadorRegioesCliente } from "@/components/europa/RegioesEuropa";
 import { dataCurta } from "@/lib/periodos";
-import { dadosRegioes, REGIOES_PT } from "@/lib/regioesUE";
+import { analiseRegioes, dadosRegioes, REGIOES_PT } from "@/lib/regioesUE";
 
 import "./regioes.css";
 
@@ -56,6 +58,11 @@ export default function RegioesNaEuropa() {
         </header>
 
         <RegioesEuropa indicadores={indicadores} nomes={nomes} nomesPT={REGIOES_PT} />
+
+        <section className="rg-notas" aria-labelledby="rg-analise">
+          <TituloSeccao id="rg-analise">O que se vê<Info sobre="esta análise">Frases escritas automaticamente a partir dos dados do Eurostat, com regras fixas. «Entre as melhores» e «entre as piores» são o primeiro e o último quarto das regiões com valor em cada indicador.</Info></TituloSeccao>
+          <Analise itens={analiseRegioes(d)} />
+        </section>
 
         <section className="rg-notas" aria-labelledby="rg-notas">
           <TituloSeccao id="rg-notas">Como ler</TituloSeccao>

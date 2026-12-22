@@ -13,7 +13,7 @@ import { TabelaFundos, type LinhaFundos } from "@/components/fundos/TabelaFundos
 import { nomeFundo, nomePrograma, type DadosFundos } from "@/lib/fundos";
 import { dataHora, dataLonga } from "@/lib/periodos";
 import { semQuebraNoHifen } from "@/lib/texto";
-import type { Concelho } from "@/lib/territorio";
+import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 
 import { cartaoFundos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -57,7 +57,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
     const a = prr.concelhos[c.codigo];
     const b = pt.concelhos[c.codigo];
     return {
-      nome: c.nome, slug: c.slug,
+      nome: c.nome, slug: c.slug, zona: zonaDoConcelho(c),
       prr: a?.aprovado ?? 0, prrPago: a?.pago ?? 0, prrProjetos: a?.projetos ?? 0,
       pt: b?.aprovado ?? 0, ptPago: b?.pago ?? 0, ptOperacoes: b?.operacoes ?? 0,
     };

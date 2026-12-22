@@ -6,11 +6,14 @@
 import { useMemo, useState } from "react";
 
 import Link from "@/components/Ligacao";
-import { ListaPendente } from "@/components/ListaPendente";
+import { CampoEscolha, CampoProcura, PainelFiltros, type Escolhido } from "@/components/filtros/Filtros";
+import { limparTexto, useFiltros } from "@/components/filtros/useFiltros";
 
 export interface LinhaFundos {
   nome: string;
   slug: string;
+  /** O distrito ou a região autónoma. */
+  zona: string;
   prr: number;
   prrPago: number;
   prrProjetos: number;
@@ -25,40 +28,38 @@ const euros = (v: number) => {
   return `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`;
 };
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
-const semAcentos = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const INICIO = { concelho: "", ordem: "prr", distrito: "", minimo: "" };
+const ORDENS = [{ valor: "prr", rotulo: "PRR aprovado" }, { valor: "pago", rotulo: "Parte do PRR já paga" }, { valor: "pt", rotulo: "Portugal 2030 aprovado" }, { valor: "nome", rotulo: "Nome" }];
 
 export function TabelaFundos({ linhas }: { linhas: LinhaFundos[] }) {
-  const [procura, setProcura] = useState("");
-  const [ordem, setOrdem] = useState("prr");
+  const { f, mudar, limpar, ativos } = useFiltros(INICIO);
   const [todas, setTodas] = useState(false);
   const lista = useMemo(() => {
-    const q = semAcentos(procura.trim());
-    const f = linhas.filter((l) => !q || semAcentos(l.nome).includes(q));
-    if (ordem === "nome") return [...f].sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
-    const chave = ordem as "prr" | "pt";
-    return [...f].sort((a, b) => b[chave] - a[chave]);
-  }, [linhas, procura, ordem]);
+    const q = limparTexto(f.concelho.trim());
+    const l = linhas.filter((x) => (!q || limparTexto(x.nome).includes(q)) && (!f.distrito || x.zona === f.distrito) && (!f.minimo || x.prr >= Number(f.minimo) * 1e6));
+    if (f.ordem === "nome") return l.sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
+    if (f.ordem === "pago") return l.sort((a, b) => (b.prr ? b.prrPago / b.prr : 0) - (a.prr ? a.prrPago / a.prr : 0));
+    const chave = f.ordem as "prr" | "pt";
+    return l.sort((a, b) => b[chave] - a[chave]);
+  }, [linhas, f]);
+  const zonas = useMemo(() => [...new Set(linhas.map((l) => l.zona))].filter(Boolean).sort((a, b) => a.localeCompare(b, "pt")), [linhas]);
+  const nomes: Partial<Record<keyof typeof INICIO, string>> = { concelho: `«${f.concelho}»`, distrito: f.distrito, minimo: `PRR de ${f.minimo} M€ ou mais` };
+  const escolhidos: Escolhido[] = ativos.filter((k) => nomes[k] && k !== "ordem").map((k) => ({ chave: k, texto: nomes[k]!, tirar: () => mudar({ [k]: "" }) }));
+  const procura = escolhidos.length > 0;
   const maxPrr = Math.max(...linhas.map((l) => l.prr), 1);
   const maxPt = Math.max(...linhas.map((l) => l.pt), 1);
   const visiveis = todas || procura ? lista : lista.slice(0, 20);
   return (
     <div className="ct-municipios">
-      <div className="oe-filtros">
-        <label className="ct-procura">
-          <span className="sr-only">Procurar concelho</span>
-          <input type="search" placeholder="Procurar concelho" value={procura} onChange={(e) => setProcura(e.target.value)} />
-        </label>
-        <ListaPendente
-          rotulo="Ordenar"
-          valor={ordem}
-          onMudar={setOrdem}
-          opcoes={[
-            { valor: "prr", rotulo: "PRR aprovado" },
-            { valor: "pt", rotulo: "Portugal 2030 aprovado" },
-            { valor: "nome", rotulo: "Nome" },
-          ]}
-        />
-      </div>
+      <PainelFiltros
+        rotulo="Filtros dos concelhos" escolhidos={escolhidos} aoLimpar={limpar}
+        procura={<CampoProcura rotulo="Procurar" valor={f.concelho} exemplo="Nome do concelho" aoMudar={(concelho) => mudar({ concelho })} />}
+        conta={procura ? <><b>{n(lista.length)} {lista.length === 1 ? "concelho" : "concelhos"}</b>: {euros(lista.reduce((t, l) => t + l.prr, 0))} do PRR e {euros(lista.reduce((t, l) => t + l.pt, 0))} do Portugal 2030</> : undefined}
+      >
+        <CampoEscolha rotulo="Ordenar por" valor={f.ordem} opcoes={ORDENS} aoMudar={(ordem) => mudar({ ordem })} />
+        <CampoEscolha rotulo="Distrito ou região" valor={f.distrito} opcoes={[{ valor: "", rotulo: "Todos" }, ...zonas.map((z) => ({ valor: z, rotulo: z }))]} aoMudar={(distrito) => mudar({ distrito })} />
+        <CampoEscolha rotulo="PRR aprovado" valor={f.minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "50", "100"].map((v) => ({ valor: v, rotulo: `${v} M€ ou mais` }))]} aoMudar={(minimo) => mudar({ minimo })} />
+      </PainelFiltros>
       <div className="fu-tabela-cabeca" aria-hidden="true">
         <span>Concelho</span><span>PRR</span><span>Portugal 2030</span>
       </div>

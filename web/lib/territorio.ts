@@ -47,6 +47,9 @@ export function distritoDoConcelho(dico: string): string {
   return d;
 }
 
+/** O distrito, ou a região autónoma, para os filtros das listas de concelhos. */
+export const zonaDoConcelho = (c: { distrito: string }) => DISTRITOS.find((d) => d.codigo === c.distrito)?.nome.replace("Região Autónoma dos ", "").replace("Região Autónoma da ", "") ?? "";
+
 export interface Concelho { codigo: string; nome: string; slug: string; distrito: string }
 
 /** Os 308 concelhos, com um endereço próprio (os dois concelhos chamados Lagoa levam a região). */

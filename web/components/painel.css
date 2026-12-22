@@ -18,13 +18,20 @@
 .pn-grelha { background: none; gap: 0; border-bottom: 0; }
 .pn-grelha > li { border-bottom: 1px solid var(--linha); }
 @media (min-width: 560px) and (max-width: 899px) { .pn-grelha > li:nth-child(2n + 1) { border-right: 1px solid var(--linha); } }
-@media (min-width: 900px) { .pn-grelha > li:not(:nth-child(3n)) { border-right: 1px solid var(--linha); } }
+/* Três por linha; na última, os que sobram repartem a largura toda */
+@media (min-width: 900px) {
+  .momento-grelha.pn-grelha { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pn-grelha > li { grid-column: span 2; }
+  .pn-grelha > li:nth-last-child(2):nth-child(3n + 1), .pn-grelha > li:last-child:nth-child(3n + 2) { grid-column: span 3; }
+  .pn-grelha > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .pn-grelha > li:not(:nth-child(3n), :last-child) { border-right: 1px solid var(--linha); }
+}
 .pn-grelha .momento-numero { font-size: clamp(2.4rem, 3.6vw, 3.2rem); }
 .pn-grelha .momento-nome { font-size: 1.04rem; }
 .pn-grelha .momento-frase { font-size: 0.9rem; }
 
 /* O crédito vencido por região: uma linha por região, com o valor do mês e o do ano anterior */
-.pn-regioes { margin: 0 0 24px; padding: 18px 20px 16px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 10px; max-width: 760px; }
+.pn-regioes { margin: 0 0 24px; padding: 18px 20px 16px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 10px; }
 .pn-grelha + .pn-regioes { margin: 24px 0 0; }
 .pn-regioes-titulo { display: flex; align-items: center; gap: 6px; font-size: 1.04rem; font-weight: 720; font-stretch: 108%; }
 .pn-regioes-titulo a { color: var(--tinta); text-decoration-thickness: 1px; text-underline-offset: 3px; }

@@ -64,7 +64,8 @@ export function arrumarNome(t: string): string {
   if (letras.length > 3 && letras === letras.toUpperCase()) {
     const pequenas = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em"]);
     s = s.toLowerCase().replace(/[\p{L}][\p{L}'’]*/gu, (p, i: number) => (i > 0 && pequenas.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)));
-    s = s.replace(/\b(Lda|Sa|Epe|Ip|Unipessoal)\b\.?/gu, (m) => ({ Lda: "Lda.", Sa: "S.A.", Epe: "E.P.E.", Ip: "I.P.", Unipessoal: "Unipessoal" } as Record<string, string>)[m.replace(".", "")] ?? m);
+    // O \b do JavaScript só conhece letras sem acento: «Saúde» ficaria «S.A.úde»
+    s = s.replace(/(?<!\p{L})(Lda|Sa|Epe|Ip|Unipessoal)(?!\p{L})\.?/gu, (m) => ({ Lda: "Lda.", Sa: "S.A.", Epe: "E.P.E.", Ip: "I.P.", Unipessoal: "Unipessoal" } as Record<string, string>)[m.replace(".", "")] ?? m);
     s = s.replace(/\bS\.\s?a\b\.?/gu, "S.A.").replace(/\bE\.\s?p\.\s?e\b\.?/gu, "E.P.E.");
   }
   return s;

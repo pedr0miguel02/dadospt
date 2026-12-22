@@ -17,6 +17,51 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O movimento e o espaço das páginas (22 de dezembro de 2026)
+
+- **Movimento num só sítio** (`lib/movimento.ts`, ligado em `components/Movimento.tsx`): quando um gráfico chega ao ecrã, as linhas
+  traçam-se, as barras crescem da base, os pontos aparecem da esquerda para a direita e os mapas de cima para baixo, uma vez e em
+  menos de 1,4 s. Reconhece as marcas (SVG, canvas e barras em HTML) sem ser preciso mexer em cada componente; um gráfico novo já o
+  tem. Fora disto: `data-sem-movimento`. Um gráfico com mais de 300 marcas (90 no telemóvel) entra inteiro, com uma varredura.
+- **Listas**: quando muda um filtro ou a ordem, cada linha desliza do lugar antigo para o novo (posições tiradas antes do clique).
+- **Mudanças de valor**: `app/movimento.css` põe transições nas marcas; com o rato em cima do gráfico não há, porque aí há réguas que
+  seguem o ponteiro.
+- Com «reduzir movimento» no aparelho, nada disto corre. O que já está à vista na primeira carga não se esconde para voltar a
+  aparecer. A imagem de partilha espera pelo fim das entradas (`lib/revelar.ts`), por isso nenhuma pode passar de 1,5 s.
+- **Cabeça das páginas**: no computador, o título fica à esquerda e o resumo à direita. Matrizes, cartões, notas e listas ocupam a
+  largura toda; a árvore das contas abre logo até à terceira coluna.
+- **Prefixos das classes**: as folhas de estilo vão todas juntas. A 21 de dezembro, `.ob` do Parlamento desarrumou «O tempo nas
+  estações», na Meteorologia. `pipeline/tests/test_css.py` falha quando duas folhas definem a mesma classe.
+
+## Concursos abertos, alterações a contratos, filtros e o orçamento da UE (22 de dezembro de 2026)
+
+- **Concursos abertos** (`/contratos/concursos`): `pipeline/contratos_anuncios.py` lê o conjunto «Anúncios» do IMPIC e escreve
+  `data/contratos/concursos.json` e `concursos-lotes.json`. Cada concurso tem o prazo para entregar propostas, o preço base, os
+  lotes, o critério, o prazo de execução e a ligação ao Diário da República. Só entram os que ainda aceitam propostas no dia em que
+  se vê a página. O ficheiro muda cerca de duas vezes por semana: um concurso publicado ontem pode ainda não estar cá, e a hora
+  exata confirma-se no anúncio. «Do anúncio ao contrato» usa o número do anúncio, que vem no contrato.
+- **Alterações a contratos** (`/contratos/alteracoes`): `pipeline/contratos_alteracoes.py` junta o conjunto «Modificações
+  Contratuais» aos contratos. `modifContratoPrecoAlterado` é o preço total depois da alteração, e não a diferença. Quando o preço
+  novo é dez ou mais vezes o anterior (ou um décimo ou menos), a alteração fica assinalada como «valor por confirmar» e fora das
+  somas. A lista vai por trimestres (`alteracoes-AAAA-tN.json`), que só se reescrevem quando mudam.
+- **O que ficou de fora**: contratos a terminar. A data do fim não vem nos dados; seria a da celebração mais o prazo, uma
+  estimativa que ignora suspensões e prorrogações.
+- **Filtros** (`components/filtros`): o mesmo painel em todas as listas, com o estado no endereço, para se poder partilhar a lista.
+  No telemóvel só a procura fica à vista. Usam-no: concursos, alterações, contratos recentes, contratos das câmaras, finanças das
+  câmaras, fundos europeus, votações, deputados, Diário da República, calendário das publicações, combustíveis (marca) e hospitais
+  (região). O valor inicial de um filtro não aparece no endereço. As chaves não se podem repetir na mesma página: em `/parlamento`
+  há duas listas (`autor`, `grupo`… nas votações; `deputado`, `circulo`, `partido` nos deputados).
+- **Quem paga e quem recebe na UE** (`/europa/orcamento`): `pipeline/orcamento_ue.py` lê a folha «EU spending and revenue» da
+  Comissão, de 2000 ao último ano. Saldo = o que o país recebeu do orçamento menos o que pagou, sem o NextGenerationEU (que se pode
+  juntar no botão) e com as despesas administrativas, que a Bélgica e o Luxemburgo recebem por lá estarem as instituições. A
+  Comissão não publica um saldo oficial; a página diz como a conta é feita.
+- **Os jovens e a casa** (`/habitacao/jovens`): `pipeline/jovens_casa.py` (Eurostat `ilc_lvps09` e quadro B3 do HFCS, do BCE) mais
+  as séries do Eurostat que já existiam. Os valores por tipo de ocupação dos jovens em Portugal vêm do Boletim Económico do Banco
+  de Portugal de dezembro de 2026 e estão em `lib/jovensCasa.ts` (`REGIMES_JOVENS`): foram copiados à mão, porque o site do Banco
+  recusa pedidos automáticos (403), e só mudam quando houver novo boletim.
+- **Europa e mundo**: três vistas de cada indicador (régua, mapa e ano a ano) e «O retrato de Portugal»; 17 indicadores por região
+  da UE e 38 do Banco Mundial, com frases automáticas (`lib/retratoEuropa.ts`, `lib/retratoMundo.ts`, `lib/regioesUE.ts`).
+
 ## Meteorologia, Hoje e o clima desde 1980 (21 de dezembro de 2026)
 
 - **Meteorologia**: «Cada concelho, dia a dia» junta a máxima, a mínima e a chuva de cada concelho num mapa com uma fita dos

@@ -163,8 +163,8 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-maiorias { color: var(--tinta-3); font-weight: 400; }
 
 /* Notas */
-.ele-notas { display: grid; gap: 12px; max-width: 80ch; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.55; }
-.ele-notas ul { display: grid; gap: 8px; padding-left: 18px; list-style: disc; }
+.ele-notas { display: grid; gap: 12px; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.55; }
+.ele-notas ul { columns: 2 420px; column-gap: 56px; padding-left: 18px; list-style: disc; } .ele-notas li { break-inside: avoid; margin-bottom: 8px; }
 
 /* Página Eleições: as entradas */
 .ele-entradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }

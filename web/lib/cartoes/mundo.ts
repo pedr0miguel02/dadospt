@@ -11,6 +11,9 @@ import { dadosMigracoes, isoDe } from "../migracoes";
 import { CPLP, dadosMundo } from "../mundo";
 import { fichaPais, indicadoresParaPaises, lugarBom, numerosPais } from "../paises";
 import { nomePais } from "../paisesMundo";
+import { dadosJovensCasa, emCasaDosPais, idadeDeSaida, REGIMES_JOVENS } from "../jovensCasa";
+import { dadosOrcamentoUE } from "../orcamentoUE";
+import { milhoes, saldo } from "../orcamentoUETipos";
 import { PAISES_UE, type PaisUE } from "../paisesUE";
 import { periodoLongo } from "../periodos";
 import { dadosRegioes } from "../regioesUE";
@@ -45,6 +48,49 @@ export function cartaoEuropa(slug = "pib-per-capita"): CartaoPartilha | null {
     endereco: "lusometro.pt/europa",
     ficheiro: `europa-${slug}-${ind.periodo}`,
     visual: { tipo: "barras", coluna: ind.unidade.charAt(0).toUpperCase() + ind.unidade.slice(1), itens },
+  };
+}
+
+/** O saldo de cada país com o orçamento da UE, de quem mais recebe a quem mais paga. */
+export function cartaoOrcamentoUE(): CartaoPartilha | null {
+  const d = dadosOrcamentoUE();
+  if (!d) return null;
+  const ano = Object.keys(d.anos).at(-1)!;
+  const x = d.anos[ano];
+  const itens: ItemBarra[] = PAISES_UE.filter((p) => x[p.codigo]).map((p) => ({ p, v: saldo(x[p.codigo], false) })).sort((a, b) => b.v - a.v)
+    .map(({ p, v }) => ({ nome: p.nome, valor: v, texto: `${v > 0 ? "+" : "−"}${milhoes(v)}`, pais: p.codigo, realce: p.codigo === "PT", cor: v > 0 ? "#1a9e77" : "#e2553a" }));
+  return {
+    titulo: `Quem recebe e quem paga na União Europeia, em ${ano}`,
+    subtitulo: `O que cada país recebeu do orçamento da União menos o que lhe entregou. Portugal recebeu ${milhoes(x.PT.r)} e entregou ${milhoes(x.PT.p)}.`,
+    fonte: "Fonte: Comissão Europeia. Sem o NextGenerationEU",
+    endereco: "lusometro.pt/europa/orcamento",
+    ficheiro: `orcamento-ue-${ano}`,
+    visual: { tipo: "barras", coluna: "Saldo", itens, legenda: [{ cor: "#1a9e77", rotulo: "Recebe mais do que paga" }, { cor: "#e2553a", rotulo: "Paga mais do que recebe" }] },
+  };
+}
+
+/** Os jovens e a casa: quantos vivem com os pais, a idade a que saem e o regime de ocupação das famílias jovens. */
+export function cartaoJovensCasa(): CartaoPartilha | null {
+  const d = dadosJovensCasa(), c = emCasaDosPais(), i = idadeDeSaida();
+  if (!d || !c || !i) return null;
+  const ano = Object.keys(d.situacoes.PT).at(-1)!;
+  const [r0, r1] = [REGIMES_JOVENS.find((x) => x.ano === 2010)!, REGIMES_JOVENS.find((x) => x.ano === 2024)!];
+  const cores = ["#2443b5", "#0b8fbd", "#e2553a", "#d09a2a"], nomes = ["Dono, com empréstimo", "Dono, sem empréstimo", "Inquilino", "Casa cedida, sem renda"];
+  const faixa = (x: typeof r0) => ({ tipo: "fatias" as const, titulo: `Famílias com pessoa de referência até 34 anos, em ${x.ano}`, partes: x.partes.map((v, k) => ({ rotulo: nomes[k], valor: v, texto: `${v} %`, cor: cores[k] })), colunas: 4 });
+  return {
+    titulo: "Os jovens e a casa em Portugal",
+    subtitulo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam.",
+    fonte: "Fontes: Eurostat; Banco de Portugal (Boletim Económico, dez. 2026) e INE",
+    endereco: "lusometro.pt/habitacao/jovens",
+    ficheiro: `jovens-e-a-casa-${ano}`,
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Vivem com os pais", valor: numero(c.pt.at(-1)!, 1), sufixo: "%", detalhe: `Dos 25 aos 34 anos, em ${c.anos.at(-1)}` },
+        { rotulo: "Desses, trabalham", valor: numero(d.situacoes.PT[ano][0], 1), sufixo: "%", detalhe: `A tempo inteiro, em ${ano}` },
+        { rotulo: "Idade de saída", valor: numero(i.paises.find((p) => p.codigo === "PT")!.valor, 1), sufixo: "anos", detalhe: `Estimativa do Eurostat, em ${i.periodo}` },
+      ] },
+      faixa(r0), faixa(r1),
+    ] },
   };
 }
 

@@ -75,14 +75,14 @@ export function MapaNuvem({ indicadores, inicial, concelhos, nomeGrupo, pasta = 
   const valorDe = (c: string) => m?.valores[periodo]?.[c];
   const mostrado = ativo && nomes.has(ativo) ? ativo : null;
   return (
-    <div className="mn">
-      <div className="mn-topo">
+    <div className="nuv">
+      <div className="nuv-topo">
         <ListaPendente rotulo="Indicador" valor={id} procurar onMudar={(v) => { setId(v); setAtivo(null); }} opcoes={indicadores.map((i) => ({ valor: i.id, rotulo: i.nome, grupo: i.temaNome, iconeGrupo: i.tema }))} />
-        {m && <p className="mn-periodo">{periodoLongo(periodo, m.frequencia).replace(/^./, (c) => c.toUpperCase())}{m.unidade ? `, em ${m.unidade}` : ""}. <a href={ind.href}>Ver o indicador</a></p>}
+        {m && <p className="nuv-periodo">{periodoLongo(periodo, m.frequencia).replace(/^./, (c) => c.toUpperCase())}{m.unidade ? `, em ${m.unidade}` : ""}. <a href={ind.href}>Ver o indicador</a></p>}
       </div>
       {erro ? <p className="arv-espera">Não foi possível carregar este indicador.</p> : (
-        <div className="mn-corpo">
-          <div className="mn-mapa">
+        <div className="nuv-corpo">
+          <div className="nuv-mapa">
             {vista && (
               <svg viewBox={`${vista.x0} ${vista.y0} ${vista.w} ${vista.h}`} role="group" aria-label={`${ind.nome} nos concelhos ${nomeGrupo}`} onPointerLeave={() => setAtivo(null)}>
                 {dentro.map((f) => {
@@ -91,13 +91,13 @@ export function MapaNuvem({ indicadores, inicial, concelhos, nomeGrupo, pasta = 
                   const c = slug.get(f.codigo);
                   return (
                     <a key={f.codigo} href={c ? `${pasta}/${c.slug}` : undefined} aria-label={`${f.nome}: ${v === undefined ? "sem valor publicado" : escrever(v)}`} onPointerEnter={() => setAtivo(f.codigo)} onFocus={() => setAtivo(f.codigo)}>
-                      <path d={f.d} fillRule="evenodd" className={`mn-area${cl === undefined ? " vazia" : ` mn-c${cl + 1}`}${f.codigo === mostrado ? " ativa" : ""}`} vectorEffect="non-scaling-stroke" />
+                      <path d={f.d} fillRule="evenodd" className={`nuv-area${cl === undefined ? " vazia" : ` nuv-c${cl + 1}`}${f.codigo === mostrado ? " ativa" : ""}`} vectorEffect="non-scaling-stroke" />
                     </a>
                   );
                 })}
               </svg>
             )}
-            <ul className="mn-legenda">{classes.map((c) => <li key={c.indice}><i className={`mn-c${c.indice + 1}`} />{c.rotulo}</li>)}</ul>
+            <ul className="nuv-legenda">{classes.map((c) => <li key={c.indice}><i className={`nuv-c${c.indice + 1}`} />{c.rotulo}</li>)}</ul>
           </div>
           {pontos.length > 0 && dados?.id === id && <NuvemCamaras key={id} pontos={pontos} formatar={(v) => (Math.abs(v) < 1e-9 ? "0" : m && linhas.some((l) => l.valor === v) ? escrever(v) : curto(v))} log={log} rotulo={ind.nome} soma="concelhos" grupo={codigos} nomeGrupo={nomeGrupo} ativo={mostrado} aoAtivar={setAtivo} procurar={false} />}
         </div>

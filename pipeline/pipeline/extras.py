@@ -14,6 +14,8 @@ RECOLHAS = {
     "orcamento_estado": "Orçamento do Estado aprovado (Entidade Orçamental)",
     "aguas_balneares": "Águas balneares por concelho (INE)",
     "mundo": "Portugal no mundo (Banco Mundial)",
+    "orcamento_ue": "Orçamento da União Europeia, país a país (Comissão Europeia)",
+    "jovens_casa": "Os jovens e a casa (Eurostat e BCE)",
     "combustiveis": "Preços dos combustíveis por posto (DGEG)",
     "saude_hospitais": "Hospitais do SNS (Portal da Transparência)",
     "diario_republica": "Diário da República, 1.ª série",

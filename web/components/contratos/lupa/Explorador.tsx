@@ -139,6 +139,7 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
           <header>
             <h3>{f.n}</h3>
             <p>{ficha.t === "e" ? "Contratou" : "Ganhou"} <b>{euros(f.t[1])}</b> em <b>{n(f.t[0])}</b> contratos desde {desde}{ficha.t === "m" && <>, com <b>{n(ficha.f.q)}</b> {ficha.f.q === 1 ? "entidade pública" : "entidades públicas"}</>}. {/^\d{9}$/.test(ficha.k) && <>NIF {ficha.k}.</>}</p>
+            {/^\d{9}$/.test(ficha.k) && <p className="ex-ligacoes" data-sem-imagem=""><a href={`/contratos/alteracoes?q=${ficha.k}&periodo=12#al-procurar`}>Alterações aos contratos</a>{ficha.t === "e" && <a href={`/contratos/concursos?q=${ficha.k}`}>Concursos abertos</a>}</p>}
             <p className="ex-anos">{f.a.map((x) => <span key={x[0]}><b>{x[0]}</b>{euros(x[2])}<small>{n(x[1])} contratos</small></span>)}</p>
           </header>
           <div className="ex-corpo">

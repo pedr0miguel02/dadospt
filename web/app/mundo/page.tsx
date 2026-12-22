@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
+import { Analise } from "@/components/Analise";
+import { Retrato } from "@/components/europa/Retrato";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
@@ -11,16 +13,19 @@ import { PortugalNoMundo } from "@/components/mundo/PortugalNoMundo";
 import { lerSerie } from "@/lib/dados";
 import { numero } from "@/lib/formato";
 import { dadosMundo, indicadoresLeves, TEMAS_MUNDO } from "@/lib/mundo";
+import { analiseMundo, retratoMundo } from "@/lib/retratoMundo";
 import { PAISES_UE } from "@/lib/paisesUE";
 import { dataHora } from "@/lib/periodos";
 
+import "../europa/europa.css";
 import "./mundo.css";
 
 import { cartaoMundo } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Portugal no mundo",
-  description: "Portugal entre os países do mundo em 32 indicadores do Banco Mundial: nível de vida, emprego, inflação, população, saúde, educação, internet, emissões e floresta, com o lugar de Portugal no mundo, na União Europeia e entre os países de língua portuguesa.",
+  description: "Portugal entre os países do mundo em dezenas de indicadores do Banco Mundial: nível de vida, emprego, inflação, população, saúde, educação, internet, emissões e floresta, com o lugar de Portugal no mundo, na União Europeia e entre os países de língua portuguesa.",
   alternates: { canonical: "/mundo" },
 };
 
@@ -75,6 +80,15 @@ export default function Mundo() {
         </header>
 
         <PortugalNoMundo indicadores={leves} ue={PAISES_UE.map((p) => p.codigo)} rendimentoElevado={rendimentoElevado} />
+
+        <section className="europa-retrato" aria-labelledby="mundo-retrato">
+          <TituloSeccao id="mundo-retrato">
+            Onde Portugal se destaca
+            <Info sobre="o retrato">Cada ponto é um indicador do Banco Mundial com um lado melhor e o lugar de Portugal entre todos os países com valor, do pior para o melhor. Escolha um ponto para abrir o indicador. Os indicadores sem um lado melhor, como a população ou a floresta, ficam de fora.</Info>
+          </TituloSeccao>
+          <Retrato pontos={retratoMundo(leves)} temas={TEMAS_MUNDO.map((t) => ({ ...t, icone: { economia: "economia", pessoas: "populacao", estado: "saude" }[t.id] }))} mundo />
+          <Analise itens={analiseMundo(leves)} />
+        </section>
 
         <details className="mn-tabela-detalhes">
           <summary>Todos os indicadores numa tabela</summary>

@@ -66,6 +66,30 @@ INDICADORES: dict[str, tuple[str, dict[str, str], dict]] = {
         "nome": "Famílias com internet em casa", "unidade": "% das famílias", "casas": 0, "polaridade": "mais_melhor", "tema": "ciencia-e-digital",
         "explicacao": "Percentagem das famílias com pelo menos uma pessoa dos 16 aos 74 anos que têm acesso à internet em casa.",
     }),
+    "rendimento": ("nama_10r_2hhinc", {"unit": "PPS_EU27_2020_HAB", "na_item": "B6N", "direct": "BAL"}, {
+        "nome": "Rendimento disponível das famílias", "unidade": "€ PPC por habitante", "casas": 0, "polaridade": "mais_melhor", "tema": "emprego-e-rendimentos",
+        "explicacao": "O que as famílias têm para gastar ou poupar depois dos impostos e das prestações sociais, por habitante, em paridades de poder de compra, que corrigem as diferenças de preços entre países.",
+    }),
+    "camas": ("hlth_rs_bdsrg2", {"unit": "P_HTHAB"}, {
+        "nome": "Camas de hospital", "unidade": "por 100 mil habitantes", "casas": 0, "polaridade": "mais_melhor", "tema": "saude",
+        "explicacao": "Número de camas dos hospitais, públicos e privados, por cada 100 mil habitantes da região.",
+    }),
+    "longa": ("lfst_r_lfu2ltu", {"sex": "T", "age": "Y20-64", "unit": "PC_ACT", "isced11": "TOTAL"}, {
+        "nome": "Desemprego de longa duração", "unidade": "% da população ativa", "casas": 1, "polaridade": "menos_melhor", "tema": "emprego-e-rendimentos",
+        "explicacao": "Percentagem das pessoas dos 20 aos 64 anos que procuram trabalho há um ano ou mais, entre as que trabalham ou procuram trabalho.",
+    }),
+    "formacao": ("trng_lfse_04", {"sex": "T", "age": "Y25-64", "unit": "PC"}, {
+        "nome": "Adultos em formação", "unidade": "% das pessoas dos 25 aos 64 anos", "casas": 1, "polaridade": "mais_melhor", "tema": "educacao",
+        "explicacao": "Percentagem das pessoas dos 25 aos 64 anos que estudaram ou fizeram formação nas quatro semanas anteriores ao inquérito.",
+    }),
+    "infantil": ("demo_r_minfind", {"unit": "RT"}, {
+        "nome": "Mortalidade infantil", "unidade": "por 1000 nados-vivos", "casas": 1, "polaridade": "menos_melhor", "tema": "saude",
+        "explicacao": "Crianças que morrem antes de fazer um ano, por cada 1000 nascidas vivas. Nas regiões com poucos nascimentos, o valor muda muito de um ano para o outro.",
+    }),
+    "estrada": ("tran_r_acci", {"unit": "P_MHAB", "victim": "KIL"}, {
+        "nome": "Mortos na estrada", "unidade": "por milhão de habitantes", "casas": 0, "polaridade": "menos_melhor", "tema": "transportes",
+        "explicacao": "Pessoas que morreram em acidentes de viação, por cada milhão de habitantes da região.",
+    }),
 }
 
 

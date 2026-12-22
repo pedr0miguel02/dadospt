@@ -202,12 +202,11 @@ export default function Semana() {
         {porTema.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-todos">
             <TituloSeccao id="semana-todos">{destaques.length ? "Os outros valores novos" : "Os valores novos"}</TituloSeccao>
-            {porTema.map(({ tema, itens }) => (
-              <section key={tema.id} className="semana-tema" aria-labelledby={`semana-${tema.id}`}>
-                <h3 id={`semana-${tema.id}`}><IconeTema tema={tema.id} tamanho={20} />{tema.nome}</h3>
-                <ul className="cartoes">
-                  {itens.map((n) => (
+            {/* Uma grelha só, por ordem de tema, com o tema por cima de cada cartão: sem linhas a meio por preencher */}
+            <ul className="cartoes semana-cartoes">
+              {porTema.flatMap(({ tema, itens }) => itens.map((n) => (
                     <li key={n.r.slug}>
+                      <p className="semana-rotulo"><IconeTema tema={tema.id} tamanho={16} />{tema.nome}</p>
                       <Link href={`/indicadores/${n.r.slug}`} className="cartao" data-estado={n.estado}>
                         <span className="cartao-nome">{n.r.nome}</span>
                         <NumerosVivos
@@ -221,10 +220,8 @@ export default function Semana() {
                         />
                       </Link>
                     </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+              )))}
+            </ul>
           </section>
         )}
 

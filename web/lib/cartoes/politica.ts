@@ -6,6 +6,9 @@
 import { destinoDe, partidosAR, votosDesenho } from "@/lib/votosParlamento";
 import { dataLonga } from "@/lib/periodos";
 import { dadosRecentes, dosUltimosDias } from "@/lib/recentes";
+import { dadosAlteracoes } from "@/lib/alteracoes";
+import { comPrazo, dadosConcursos } from "@/lib/concursos";
+import { diasAte, hojeLisboa } from "@/lib/concursosTipos";
 import "server-only";
 
 import { dadosLupa } from "../lupa";
@@ -443,6 +446,54 @@ export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
         { rotulo: "Ajustes diretos", valor: n0(ad.length), detalhe: `No valor de ${euros(ad.reduce((t, c) => t + c[5], 0))}` },
       ] },
       { tipo: "barras", coluna: "Os maiores contratos", itens: topo },
+    ] },
+  };
+}
+
+const curto = (t: string, max = 52) => (t.length > max ? `${t.slice(0, max - 2).trimEnd()}…` : t);
+/** Os concursos abertos: quantos, quanto e os maiores. */
+export function cartaoConcursos(): CartaoPartilha | null {
+  const d = dadosConcursos();
+  if (!d) return null;
+  const cs = d.abertos.filter(comPrazo);
+  const hoje = hojeLisboa();
+  const semana = cs.filter((c) => diasAte(hoje, c.l) <= 7).length;
+  const topo: ItemBarra[] = [...cs].sort((a, b) => (b.v ?? 0) - (a.v ?? 0)).slice(0, 7).map((c) => ({ nome: curto(c.o), valor: c.v ?? 0, texto: euros(c.v ?? 0), detalhe: c.e[1] }));
+  return {
+    titulo: "Concursos públicos abertos",
+    subtitulo: `A receber propostas a ${dataLonga(hoje)}, com os anúncios publicados até ${dataLonga(d.ate)}.`,
+    fonte: "Fonte: IMPIC, anúncios do Diário da República",
+    endereco: "lusometro.pt/contratos/concursos",
+    ficheiro: `concursos-abertos-${hoje}`,
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Abertos", valor: n0(cs.length), detalhe: "Concursos a receber propostas" },
+        { rotulo: "Preço base", ...partesEuros(cs.reduce((t, c) => t + (c.v ?? 0), 0)), detalhe: "Soma dos que o indicam, sem IVA" },
+        { rotulo: "Terminam em 7 dias", valor: n0(semana), detalhe: "Prazo para entregar propostas" },
+      ] },
+      { tipo: "barras", coluna: "Os de maior preço base", itens: topo },
+    ] },
+  };
+}
+
+/** As alterações a contratos nos últimos doze meses e os que mais subiram. */
+export function cartaoAlteracoes(): CartaoPartilha | null {
+  const d = dadosAlteracoes();
+  if (!d) return null;
+  const topo: ItemBarra[] = d.maiores.slice(0, 7).map((c) => ({ nome: curto(c[3]), valor: c[8] - c[6], texto: `+${euros(c[8] - c[6])}`, detalhe: `${curto(d.nomes[c[1]][1], 40)}: de ${euros(c[6])} para ${euros(c[8])}` }));
+  return {
+    titulo: "Contratos públicos alterados depois de assinados",
+    subtitulo: `Alterações publicadas no Portal BASE de ${dataLonga(d.desde)} a ${dataLonga(d.ate)}.`,
+    fonte: "Fonte: IMPIC, Portal BASE",
+    endereco: "lusometro.pt/contratos/alteracoes",
+    ficheiro: `alteracoes-a-contratos-${d.ate}`,
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Contratos alterados", valor: n0(d.doze.contratos), detalhe: `${n0(d.doze.n)} alterações` },
+        { rotulo: "Euros a mais", ...partesEuros(d.doze.mais), detalhe: "Soma das subidas de preço, sem IVA" },
+        { rotulo: "Mais de 50 % acima", valor: n0(d.doze.acima50), detalhe: "Contratos, face ao preço inicial" },
+      ] },
+      { tipo: "barras", coluna: "Os que mais subiram, desde a assinatura", itens: topo },
     ] },
   };
 }

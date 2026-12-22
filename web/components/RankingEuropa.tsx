@@ -1,21 +1,20 @@
 "use client";
 
 /**
- * Portugal e a Europa: para o indicador escolhido, os países ordenados pelo valor
- * mais recente em que todos têm dados. Portugal a cobalto; as médias europeias
- * marcadas. As barras reordenam-se com movimento quando muda o indicador.
+ * Portugal e a Europa: para o indicador escolhido, os países pelo valor mais recente em que
+ * todos têm dados, numa régua, no mapa ou ano a ano (VistasEuropa), e a lista por ordem.
  */
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
-import { paisPorCodigo } from "@/lib/paisesUE";
 import Link from "@/components/Ligacao";
 import { useEffect, useState } from "react";
 
-import { partesDoValor, valorComUnidade } from "@/lib/formato";
+import { valorComUnidade } from "@/lib/formato";
 import { desenharRanking } from "@/lib/imagemRanking";
 import { periodoLongo } from "@/lib/periodos";
 import { minuscula, semJuntor } from "@/lib/texto";
 import { TEMAS } from "@/lib/temas";
 
+import { VistasEuropa } from "./europa/VistasEuropa";
 import { IconeTema } from "./IconeTema";
 import { ListaPendente } from "./ListaPendente";
 import { Partilhar } from "./Partilhar";
@@ -42,8 +41,6 @@ interface Indicador {
   medida: string | null;
 }
 
-const ALTURA = 40;
-
 /** A unidade, uma só vez, por cima da coluna dos valores: "% do PIB", "€ por mês", "Anos". */
 function colunaUnidade(u: string): string {
   const curta = u.replace(/^euros\b/, "€");
@@ -60,6 +57,10 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
     // e não à altura onde estava a ligação na página anterior.
     // Uma âncora que existe na página (ex.: #pib-e-desigualdade) fica onde o navegador a pôs.
     if (window.location.hash && !document.getElementById(window.location.hash.slice(1))) window.scrollTo({ top: 0 });
+    // Um ponto do retrato de Portugal escolhe o indicador
+    const ouvir = (e: Event) => { const q = indicadores.findIndex((x) => x.slug === (e as CustomEvent<string>).detail); if (q >= 0) { setI(q); history.replaceState(null, "", `#${indicadores[q].slug}`); document.querySelector(".europa-resultado")?.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+    window.addEventListener("europa-indicador", ouvir);
+    return () => window.removeEventListener("europa-indicador", ouvir);
   }, [indicadores]);
   const mudar = (k: number) => {
     setI(k);
@@ -67,14 +68,7 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
   };
   const ind = indicadores[i];
   const ordem = [...ind.paises].sort((a, b) => b.valor - a.valor);
-  const posicao = new Map(ordem.map((p, k) => [p.codigo, k]));
-  const todos = [...new Set(indicadores.flatMap((x) => x.paises.map((p) => p.codigo)))];
   const porCodigo = new Map(ind.paises.map((p) => [p.codigo, p]));
-  const vals = ind.paises.map((p) => p.valor);
-  const lo = Math.min(0, ...vals);
-  const hi = Math.max(0, ...vals);
-  const escala = (v: number) => ((v - lo) / (hi - lo || 1)) * 100;
-  const zero = escala(0);
   const paisesSemMedias = ordem.filter((p) => !/^(EU|EA)/.test(p.codigo));
   const arred = (v: number) => Number(v.toFixed(ind.casas));
   const vPT = arred(porCodigo.get("PT")?.valor ?? 0);
@@ -152,30 +146,8 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
         <p>{frase}</p>
         {ind.medida && <p className="o-que-mede"><strong>O que mede:</strong> {minuscula(ind.medida)}.</p>}
       </div>
-      <div className="ranking-colunas" aria-hidden="true">
-        <span>Estado-{"\u2060"}membro</span>
-        <span className="ranking-colunas-unidade">{colunaUnidade(ind.unidade)}</span>
-      </div>
-      <ol className="ranking-barras" style={{ height: todos.length * ALTURA }} aria-label={`Ordenação: ${ind.nome}, em ${ind.unidade}`}>
-        {todos.map((c) => {
-          const p = porCodigo.get(c);
-          const k = posicao.get(c);
-          if (!p || k === undefined) return <li key={c} className="ranking-linha escondida" aria-hidden="true" style={{ transform: `translateY(${todos.length * ALTURA}px)` }} />;
-          const media = /^(EU|EA)/.test(c);
-          const x0 = Math.min(zero, escala(p.valor));
-          const w = Math.abs(escala(p.valor) - zero);
-          return (
-            <li key={c} className={`ranking-linha${c === "PT" ? " pt" : ""}${media ? " media" : ""}`} style={{ transform: `translateY(${k * ALTURA}px)` }}>
-              <span className="ranking-nome"><Bandeira codigo={c} />{paisPorCodigo(c) ? <Link className="ranking-pais" href={`/europa/${paisPorCodigo(c)!.slug}`}>{p.nome}</Link> : p.nome}</span>
-              <span className="ranking-trilho">
-                <span className="ranking-barra" style={{ left: `${x0}%`, width: `${Math.max(w, 0.4)}%` }} />
-                {lo < 0 && <span className="ranking-zero" style={{ left: `${zero}%` }} />}
-              </span>
-              <span className="ranking-valor">{partesDoValor(p.valor, ind.unidade, ind.casas).numero}<span className="sr-only"> {ind.unidade}</span></span>
-            </li>
-          );
-        })}
-      </ol>
+      <p className="ranking-colunas-unidade ve-unidade">Unidade: {ind.unidade}</p>
+      <VistasEuropa key={ind.slug} i={ind} />
       <p className="ranking-nota">
         {ind.semValor.length > 0 && <>Ainda sem valor para este período: {ind.semValor.join(", ")}. </>}
         {ind.fonte === "Eurostat" ? "Fonte: Eurostat; para Portugal, a mesma série do Eurostat sempre que existe." : `Fonte: ${ind.fonte}, com a mesma série para todos os países.`}

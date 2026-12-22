@@ -21,6 +21,18 @@ interface Bruto {
 }
 export interface Recentes { ate: string; atualizado: string; url: string; dias: [string, number, number][]; nomes: NomeRecente[]; contratos: ContratoRecente[] }
 
+/** «Lisboa|Loures» → o código do concelho. */
+export async function codigosDosLocais(locais: string[]): Promise<(string | null)[]> {
+  // Há concelhos com o mesmo nome no continente e nas ilhas (Lagoa, Calheta): o distrito ou a região desempata
+  const zona = (codigo: string) => (codigo.startsWith("3") ? "m" : codigo.startsWith("4") ? "a" : "c");
+  const porNome = new Map((await concelhos()).map((c) => [`${zona(c.codigo)}|${chaveConcelho(c.nome)}`, c.codigo]));
+  return locais.map((l) => {
+    const [distrito, nome] = l.split("|");
+    const z = /madeira/i.test(distrito) ? "m" : /a[cç]ores/i.test(distrito) ? "a" : "c";
+    return porNome.get(`${z}|${chaveConcelho(nome)}`) ?? (z === "a" && /praia da vit[oó]ria/i.test(nome) ? porNome.get("a|vila da praia da vitoria") : undefined) ?? null;
+  });
+}
+
 let cache: Recentes | null | undefined;
 /** Todos os contratos do ficheiro, com os locais já trocados pelo código do concelho. */
 export async function dadosRecentes(): Promise<Recentes | null> {
@@ -29,14 +41,7 @@ export async function dadosRecentes(): Promise<Recentes | null> {
   if (!existsSync(f)) return (cache = null);
   const d = JSON.parse(readFileSync(f, "utf-8")) as Bruto;
   const [fe, fm] = [fichasEntidades(), fichasEmpresas()];
-  // Há concelhos com o mesmo nome no continente e nas ilhas (Lagoa, Calheta): o distrito ou a região desempata
-  const zona = (codigo: string) => (codigo.startsWith("3") ? "m" : codigo.startsWith("4") ? "a" : "c");
-  const porNome = new Map((await concelhos()).map((c) => [`${zona(c.codigo)}|${chaveConcelho(c.nome)}`, c.codigo]));
-  const codigos = d.locais.map((l) => {
-    const [distrito, nome] = l.split("|");
-    const z = /madeira/i.test(distrito) ? "m" : /a[cç]ores/i.test(distrito) ? "a" : "c";
-    return porNome.get(`${z}|${chaveConcelho(nome)}`) ?? (z === "a" && /praia da vit[oó]ria/i.test(nome) ? porNome.get("a|vila da praia da vitoria") : undefined) ?? null;
-  });
+  const codigos = await codigosDosLocais(d.locais);
   const usos = d.contratos.reduce((m, c) => { m.e.add(c[3]); if (c[4] >= 0) m.m.add(c[4]); return m; }, { e: new Set<number>(), m: new Set<number>() });
   cache = {
     ate: d.ate, atualizado: d.atualizado, url: d.url, dias: d.dias,
@@ -46,7 +51,7 @@ export async function dadosRecentes(): Promise<Recentes | null> {
   return cache;
 }
 /** O objeto sem tudo em maiúsculas. */
-function frase(t: string): string {
+export function frase(t: string): string {
   const letras = t.replace(/[^\p{L}]/gu, "");
   if (letras.length < 8 || letras !== letras.toUpperCase()) return t;
   return t.toLowerCase().replace(/^\P{L}*\p{L}/u, (c) => c.toUpperCase());

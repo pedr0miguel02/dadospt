@@ -20,23 +20,23 @@ export function PesoNoPais({ populacao, itens }: { populacao: number; itens: Pes
   const x = (v: number) => (Math.log(Math.max(v, min) / min) / Math.log(max / min)) * 100;
   const zero = itens.filter((i) => i.peso === 0);
   return (
-    <div className="pp" style={{ "--pp-pop": x(populacao) / 100 } as React.CSSProperties}>
-      <p className="pp-cabeca" aria-hidden="true"><span><b>{pc(populacao)}</b> da população</span></p>
+    <div className="pnp" style={{ "--pp-pop": x(populacao) / 100 } as React.CSSProperties}>
+      <p className="pnp-cabeca" aria-hidden="true"><span><b>{pc(populacao)}</b> da população</span></p>
       <ul>
         {comValor.map((i) => {
           const [a, b] = [x(populacao), x(i.peso)];
           const mais = i.peso >= populacao;
           return (
             <li key={i.id} className={mais ? "mais" : "menos"}>
-              <Link href={i.href} className="pp-nome">{i.nome}<small>{i.periodo.slice(0, 4)}</small></Link>
-              <span className="pp-pista" aria-hidden="true"><i className="pp-fio" style={{ left: `${Math.min(a, b)}%`, width: `${Math.abs(b - a)}%` }} /><i className="pp-ponto" style={{ left: `${b}%` }} /></span>
-              <b className="pp-valor">{pc(i.peso)}</b>
+              <Link href={i.href} className="pnp-nome">{i.nome}<small>{i.periodo.slice(0, 4)}</small></Link>
+              <span className="pnp-pista" aria-hidden="true"><i className="pnp-fio" style={{ left: `${Math.min(a, b)}%`, width: `${Math.abs(b - a)}%` }} /><i className="pnp-ponto" style={{ left: `${b}%` }} /></span>
+              <b className="pnp-valor">{pc(i.peso)}</b>
             </li>
           );
         })}
       </ul>
-      <p className="pp-eixo" aria-hidden="true"><span>{MARCAS.filter((m) => m >= min && m <= max).map((m) => <i key={m} style={{ left: `${x(m)}%` }}>{numero(m, m < 1 ? 1 : 0)} %</i>)}</span></p>
-      {zero.length > 0 && <p className="pp-zero">Sem nenhum valor neste distrito: {zero.map((z) => z.nome.toLowerCase()).join(", ")}.</p>}
+      <p className="pnp-eixo" aria-hidden="true"><span>{MARCAS.filter((m) => m >= min && m <= max).map((m) => <i key={m} style={{ left: `${x(m)}%` }}>{numero(m, m < 1 ? 1 : 0)} %</i>)}</span></p>
+      {zero.length > 0 && <p className="pnp-zero">Sem nenhum valor neste distrito: {zero.map((z) => z.nome.toLowerCase()).join(", ")}.</p>}
     </div>
   );
 }

@@ -14,6 +14,7 @@ import type { Posto } from "@/lib/combustiveis";
 import { numero } from "@/lib/formato";
 import { caixaDe, caixaEm, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
+import { CampoEscolha, PainelFiltros } from "@/components/filtros/Filtros";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 import { FitasPostos } from "./FitasPostos";
@@ -136,6 +137,8 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
   const [semLocal, setSemLocal] = useState("");
   const [slug, setSlug] = useState("");
   const [sobre, setSobre] = useState<number | null>(null);
+  const [marca, setMarca] = useState("");
+  const [quantos, setQuantos] = useState(10);
 
   useEffect(() => {
     fetch("/dados/combustiveis.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((j: { postos: Posto[] }) => setPostos(j.postos)).catch(() => setErro(true));
@@ -153,12 +156,19 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
     if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
   }, [comb, slug, ordem]);
 
-  const comEste = useMemo(() => (postos ?? []).filter((p) => p.p[comb]), [postos, comb]);
+  const todosComEste = useMemo(() => (postos ?? []).filter((p) => p.p[comb]), [postos, comb]);
+  const comEste = useMemo(() => (marca ? todosComEste.filter((p) => p.m === marca) : todosComEste), [todosComEste, marca]);
+  // As marcas com postos do combustível escolhido, com o número de postos
+  const marcas = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of postos ?? []) if (p.p[comb] && p.m) m.set(p.m, (m.get(p.m) ?? 0) + 1);
+    return [...m].sort((a, b) => a[0].localeCompare(b[0], "pt"));
+  }, [postos, comb]);
   // Cinco grupos com o mesmo número de postos, do mais barato ao mais caro (só para as cores)
   const cortes = useMemo(() => {
-    const v = comEste.map((p) => p.p[comb][0]).sort((a, b) => a - b);
+    const v = todosComEste.map((p) => p.p[comb][0]).sort((a, b) => a - b);
     return [0.2, 0.4, 0.6, 0.8].map((q) => v[Math.floor(q * (v.length - 1))] ?? 0);
-  }, [comEste, comb]);
+  }, [todosComEste, comb]);
   const classe = (v: number) => cortes.filter((c) => v > c).length;
   const pontos = useMemo(() => comEste.map((p) => { const [x, y] = ponto("11", p.lat, p.lon); return { p, x, y }; }), [comEste]);
 
@@ -169,25 +179,26 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
         .sort((a, b) => a.p[comb][0] - b.p[comb][0] || a.d - b.d).slice(0, 25);
     }
     if (concelho) return comEste.filter((p) => p.c === concelho.codigo).sort((a, b) => a.p[comb][0] - b.p[comb][0]);
-    return [...comEste].sort((a, b) => a.p[comb][0] - b.p[comb][0]).slice(0, 10);
-  }, [onde, concelho, comEste, comb]);
+    return [...comEste].sort((a, b) => a.p[comb][0] - b.p[comb][0]).slice(0, quantos);
+  }, [onde, concelho, comEste, comb, quantos]);
 
   // O que está no âmbito (perto de mim, um concelho ou o país): o mais barato e quantos postos, por combustível
   const noAmbito = useMemo(() => {
     if (!postos) return null;
     const dentro = onde ? postos.filter((p) => km(onde, [p.lat, p.lon]) <= RAIO_KM) : concelho ? postos.filter((p) => p.c === concelho.codigo) : postos;
+    const daMarca = marca ? dentro.filter((p) => p.m === marca) : dentro;
     return Object.fromEntries(ordem.map((k) => {
-      const v = dentro.filter((p) => p.p[k]).map((p) => p.p[k][0]);
+      const v = daMarca.filter((p) => p.p[k]).map((p) => p.p[k][0]);
       return [k, { n: v.length, min: v.length ? Math.min(...v) : null }];
     })) as Record<string, { n: number; min: number | null }>;
-  }, [postos, onde, concelho, ordem]);
+  }, [postos, onde, concelho, ordem, marca]);
   // Sem preposições antes do nome do concelho ("no Porto", "em Lisboa", "na Amadora"): o nome fica à parte
   const ambito = onde
-    ? { totem: `O mais barato até ${RAIO_KM} km de si`, curto: `até ${RAIO_KM} km de si`, grupo: `até ${RAIO_KM} km de si` }
+    ? { totem: `O mais barato até ${RAIO_KM} km de si`, curto: `até ${RAIO_KM} km de si`, grupo: `${marca ? `da marca ${marca} ` : ""}até ${RAIO_KM} km de si` }
     : concelho
-      ? { totem: `${concelho.nome}: o mais barato`, curto: "no concelho escolhido", grupo: `do concelho escolhido (${concelho.nome})` }
-      : { totem: "O mais barato do continente", curto: "", grupo: "" };
-  const precosRealce = useMemo(() => (onde || concelho ? (onde ? comEste.filter((p) => km(onde, [p.lat, p.lon]) <= RAIO_KM) : comEste.filter((p) => p.c === concelho!.codigo)).map((p) => p.p[comb][0]) : []), [onde, concelho, comEste, comb]);
+      ? { totem: `${concelho.nome}: o mais barato`, curto: "no concelho escolhido", grupo: `${marca ? `da marca ${marca} ` : ""}do concelho escolhido (${concelho.nome})` }
+      : { totem: marca ? `${marca}: o mais barato` : "O mais barato do continente", curto: marca ? `da marca ${marca}` : "", grupo: marca ? `da marca ${marca}` : "" };
+  const precosRealce = useMemo(() => (onde || concelho ? (onde ? comEste.filter((p) => km(onde, [p.lat, p.lon]) <= RAIO_KM) : comEste.filter((p) => p.c === concelho!.codigo)).map((p) => p.p[comb][0]) : marca ? comEste.map((p) => p.p[comb][0]) : []), [onde, concelho, comEste, comb, marca]);
 
   const localizar = () => {
     if (!navigator.geolocation) { setSemLocal("Este navegador não dá a localização."); return; }
@@ -227,7 +238,7 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
             );
           })}
         </div>
-        {postos && <Histograma precos={comEste.map((p) => p.p[comb][0])} realce={precosRealce} classe={classe} ambito={ambito} />}
+        {postos && <Histograma precos={todosComEste.map((p) => p.p[comb][0])} realce={precosRealce} classe={classe} ambito={ambito} />}
       </div>
 
       <div className="cb-corpo">
@@ -264,17 +275,21 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
             <EscolherPais opcoes={opcoes} valor={slug} onEscolher={(v) => { setSlug(v); setOnde(null); }} rotulo="Concelho" textos={CAIXA} classe="escolher-coluna" />
             {semLocal && <p className="cb-aviso">{semLocal}</p>}
           </div>
+          <PainelFiltros rotulo="Filtrar os postos" escolhidos={marca ? [{ chave: "marca", texto: marca, tirar: () => setMarca("") }] : []}>
+            <CampoEscolha rotulo="Marca" valor={marca} opcoes={[{ valor: "", rotulo: "Todas" }, ...marcas.map(([m, q]) => ({ valor: m, rotulo: m, quantos: q }))]} aoMudar={(m) => { setMarca(m); setQuantos(10); }} />
+          </PainelFiltros>
           <TituloSeccao base="cb-titulo">
-            {onde ? `Até ${RAIO_KM} km de si, do mais barato ao mais caro` : concelho ? `${concelho.nome}, do mais barato ao mais caro` : "Os 10 mais baratos do país"}
+            {onde ? `Até ${RAIO_KM} km de si, do mais barato ao mais caro` : concelho ? `${concelho.nome}, do mais barato ao mais caro` : `Os ${quantos} mais baratos ${marca ? `da marca ${marca}` : "do país"}`}
             {(onde || concelho) && <button type="button" className="cb-limpar" onClick={() => { setOnde(null); setSlug(""); }}>Ver o país</button>}
           </TituloSeccao>
           {postos ? <Lista postos={lista} comb={comb} distancia={!!onde} nomeComb={nomes[comb]} /> : <p className="cb-vazio">{erro ? "Não foi possível carregar os preços." : "A carregar os preços…"}</p>}
+          {postos && !onde && !concelho && comEste.length > quantos && <button type="button" className="cb-limpar" onClick={() => setQuantos(quantos + 20)} data-sem-imagem="">Ver mais 20 postos</button>}
         </div>
       </div>
       {postos && (
         <section className="cb-postos" aria-labelledby="cb-postos">
           <TituloSeccao id="cb-postos" base="cb-titulo">Todos os postos, do mais barato ao mais caro</TituloSeccao>
-          <FitasPostos postos={comEste} comb={comb} nomeComb={nomes[comb]} classe={classe} />
+          <FitasPostos postos={todosComEste} comb={comb} nomeComb={nomes[comb]} classe={classe} />
           <p className="cb-nota-fitas" data-sem-imagem="">O combustível é o escolhido no totem, em cima. Os preços dos 0,5 % de postos em cada extremo ficam encostados à margem.</p>
         </section>
       )}

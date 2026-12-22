@@ -12,11 +12,12 @@ let hidratado = false;
  * Um número que rola como um conta-quilómetros: entra a rolar quando aparece
  * no ecrã e volta a rolar quando o valor muda (por exemplo, ao passar de
  * trimestral para anual). O texto real fica sempre disponível para leitores
- * de ecrã; sem JavaScript, mostra-se logo o valor (ver layout).
+ * de ecrã; sem JavaScript, mostra-se logo o valor (ver layout). Com `sempre`, rola também nas páginas
+ * abertas a partir de outra (as frases das análises, que ficam a meio da página).
  */
-export function Rolo({ texto, atraso = 0, className }: { texto: string; atraso?: number; className?: string }) {
-  const [rolou, setRolou] = useState(() => hidratado);
-  const [primeira, setPrimeira] = useState(() => !hidratado);
+export function Rolo({ texto, atraso = 0, className, sempre = false }: { texto: string; atraso?: number; className?: string; sempre?: boolean }) {
+  const [rolou, setRolou] = useState(() => hidratado && !sempre);
+  const [primeira, setPrimeira] = useState(() => !hidratado || sempre);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {

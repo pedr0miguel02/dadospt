@@ -197,7 +197,7 @@
 @property --ceu-1 { syntax: "<color>"; inherits: true; initial-value: #24538f; }
 @property --ceu-2 { syntax: "<color>"; inherits: true; initial-value: #7aa6d6; }
 @property --brilho { syntax: "<color>"; inherits: true; initial-value: rgba(255, 200, 150, 0.35); }
-.mt-painel-seccao { display: grid; gap: 10px; margin-bottom: 18px; }
+.mt-painel-seccao { display: grid; gap: 10px; margin: 40px 0 18px; }
 .mt-painel-nota { margin: 0; font-size: 0.8rem; color: var(--tinta-3); max-width: 80ch; }
 .painel-tempo {
   position: relative; isolation: isolate; overflow: hidden;

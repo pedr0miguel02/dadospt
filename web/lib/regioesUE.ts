@@ -8,7 +8,10 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import type { Achado } from "@/components/Analise";
+
 import { PAISES_UE } from "./paisesUE";
+import { minuscula } from "./texto";
 import type { Polaridade } from "./tipos";
 
 export interface RegiaoValor {
@@ -87,4 +90,26 @@ export function dadosRegioes(): DadosRegioes | null {
   // Por ordem alfabética do nome, como as outras listas do site
   indicadores.sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
   return (cache = { indicadores, verificado: bruto.verificado });
+}
+
+const juntar = (v: string[]) => v.join(", ").replace(/, ([^,]*)$/, " e $1");
+/** O que os lugares das nove regiões dizem, em frases. */
+export function analiseRegioes(d: DadosRegioes): Achado[] {
+  const r: Achado[] = [];
+  const quarto = (i: IndicadorRegioes, x: RegiaoValor) => (x.lugar - 1) / i.regioes.length;
+  const contas = Object.entries(REGIOES_PT).map(([c, n]) => {
+    const ps = d.indicadores.flatMap((i) => { const x = i.regioes.find((q) => q.codigo === c); return x ? [{ i, x, q: quarto(i, x) }] : []; });
+    return { c, nome: n.nome, ps, topo: ps.filter((p) => p.q < 0.25), fundo: ps.filter((p) => p.q >= 0.75) };
+  });
+  const m = [...contas].sort((a, b) => b.topo.length - a.topo.length || a.fundo.length - b.fundo.length)[0];
+  r.push({ destaque: m.nome, texto: `É a região portuguesa mais vezes entre as melhores da Europa: **${m.topo.length} dos ${m.ps.length} indicadores**. ${m.topo.length ? `Entre eles, ${juntar(m.topo.sort((a, b) => a.q - b.q).slice(0, 3).map((p) => `${minuscula(p.i.nome)} (${p.x.lugar}.º)`))}.` : ""}` });
+  const p = [...contas].sort((a, b) => b.fundo.length - a.fundo.length || a.topo.length - b.topo.length)[0];
+  r.push({ destaque: p.nome, texto: `É a que mais vezes fica entre as piores: **${p.fundo.length} dos ${p.ps.length} indicadores**, como ${juntar(p.fundo.sort((a, b) => b.q - a.q).slice(0, 3).map((x) => `${minuscula(x.i.nome)} (${x.x.lugar}.º em ${x.i.regioes.length})`))}.` });
+  const todas = d.indicadores.map((i) => ({ i, pt: i.regioes.filter((x) => x.pais === "PT") })).filter((x) => x.pt.length >= 5);
+  const largo = todas.map((x) => { const o = [...x.pt].sort((a, b) => a.lugar - b.lugar); return { ...x, a: o[0], b: o.at(-1)!, d: (o.at(-1)!.lugar - o[0].lugar) / x.i.regioes.length }; }).sort((a, b) => b.d - a.d)[0];
+  if (largo) r.push({ destaque: `${largo.b.lugar - largo.a.lugar} lugares`, texto: `A maior distância dentro do país é em **${minuscula(largo.i.nome)}**: ${largo.a.nome} está em ${largo.a.lugar}.º e ${largo.b.nome} em ${largo.b.lugar}.º, entre ${largo.i.regioes.length} regiões.` });
+  const bem = todas.filter((x) => x.pt.every((q) => quarto(x.i, q) < 0.5)), mal = todas.filter((x) => x.pt.every((q) => quarto(x.i, q) >= 0.5));
+  if (bem.length) r.push({ destaque: String(bem.length), texto: `${bem.length === 1 ? "Há um indicador" : `Há ${bem.length} indicadores`} em que **todas as regiões portuguesas estão na metade melhor** da Europa: ${juntar(bem.map((x) => minuscula(x.i.nome)))}.` });
+  if (mal.length) r.push({ destaque: String(mal.length), texto: `${mal.length === 1 ? "Há um" : `Há ${mal.length}`} em que **todas estão na metade pior**: ${juntar(mal.map((x) => minuscula(x.i.nome)))}.` });
+  return r;
 }

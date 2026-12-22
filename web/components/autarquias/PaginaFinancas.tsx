@@ -23,7 +23,7 @@ import { comBrasao } from "@/lib/brasoes";
 import { MESES, MESES_CURTOS } from "@/lib/calendario";
 import { balancoDaCamara, camarasSemContas, camarasSemTipos, dadosOE, historicoDaCamara, TODAS } from "@/lib/contasLongas";
 import { dataHora } from "@/lib/periodos";
-import type { Concelho } from "@/lib/territorio";
+import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 
 import { cartaoFinancasCamaras } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -80,7 +80,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
   const linhas: LinhaCamara[] = concelhos.map((c) => {
     const v = divida[c.codigo];
     const p = dados.pmp.municipios[c.codigo]?.[kUlt];
-    return { nome: c.nome, slug: c.slug, divida: v?.total ?? null, limite: v?.limite ?? null, acima: v ? v.relevante > v.limite : false, pmp: p ?? null };
+    return { nome: c.nome, slug: c.slug, zona: zonaDoConcelho(c), divida: v?.total ?? null, limite: v?.limite ?? null, acima: v ? v.relevante > v.limite : false, pmp: p ?? null };
   });
   const maxAcima = Math.max(...acima.map(([, v]) => Math.max(v.relevante, v.limite)), 1);
   // Contas: o último ano, para o explorador

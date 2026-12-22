@@ -15,7 +15,7 @@ import { DIVISOES } from "@/lib/lupaTipos";
 import { MESES } from "@/lib/calendario";
 import { encontrarConcelho, grupoDoProcedimento, GRUPOS_PROCEDIMENTO, urlContrato, type AnoContratos, type DadosContratos } from "@/lib/contratos";
 import { dataHora } from "@/lib/periodos";
-import type { Concelho } from "@/lib/territorio";
+import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 
 import { cartaoContratos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -54,7 +54,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
   // As câmaras municipais, ligadas à página de cada concelho
   const linhas: LinhaMunicipio[] = a.municipios.map((m) => {
     const c = encontrarConcelho(m, concelhos);
-    return { nome: c?.nome ?? m.nome.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase()), slug: c?.slug ?? null, n: m.n, valor: m.valor, ajuste: pct(m.ajuste_valor, m.valor) };
+    return { nome: c?.nome ?? m.nome.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase()), slug: c?.slug ?? null, zona: c ? zonaDoConcelho(c) : "", n: m.n, valor: m.valor, ajuste: pct(m.ajuste_valor, m.valor) };
   });
   const totalCamaras = a.municipios.reduce((s, m) => s + m.valor, 0);
   return (
@@ -89,6 +89,14 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       <Link href="/contratos/recentes" className="ct-lupa">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h16l9 9v27H12z" /><path d="M27 7v10h9M18 26h13M18 33h9" /></svg>
         <span><b>Acabados de publicar</b>Os contratos dos últimos dias, no país e em cada concelho: o que foi comprado, a quem e por quanto.</span>
+      </Link>
+      <Link href="/contratos/concursos" className="ct-lupa">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v30H8zM8 19h32M16 6v9M32 6v9" /><path d="M17 30l5 5 9-10" /></svg>
+        <span><b>Concursos abertos</b>O que está agora a concurso: prazos, preço base, critérios, lotes e a ligação às peças.</span>
+      </Link>
+      <Link href="/contratos/alteracoes" className="ct-lupa">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h10V28h10V18h10V8h6" /><path d="M36 14l6-6-6-6" transform="translate(0 0)" /></svg>
+        <span><b>Alterações a contratos</b>Os contratos que mudaram de preço ou de prazo depois de assinados, quanto e porquê.</span>
       </Link>
       <Link href="/contratos/lupa" className="ct-lupa">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M30 30l12 12" /></svg>

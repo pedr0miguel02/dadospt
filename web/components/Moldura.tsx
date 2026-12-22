@@ -62,8 +62,10 @@ export function menuEleicoes(): ItemMenu[] {
   const desde = (l: { id: string }[]) => l[0]?.id.slice(0, 4) ?? "";
   return [
     { href: "/parlamento/agenda", nome: "Agenda do Parlamento", icone: "parlamento", resumo: "O Plenário e as comissões, semana a semana, e quem está em cada comissão." },
+    { href: "/contratos/alteracoes", nome: "Alterações a contratos", icone: "financas-publicas", resumo: "Os contratos que mudaram de preço ou de prazo depois de assinados, e porquê." },
     { href: "/diario-da-republica", nome: "As leis da semana", icone: "justica-e-seguranca", resumo: "O que saiu na 1.ª série do Diário da República, com o sumário oficial." },
     { href: "/eleicoes/autarquicas", nome: "Autárquicas", icone: "autarquicas", total: aut.length, resumo: `Câmaras, assembleias municipais e de freguesia, desde ${desde(aut)}.` },
+    { href: "/contratos/concursos", nome: "Concursos abertos", icone: "financas-publicas", resumo: "Os concursos públicos que ainda recebem propostas, com prazos, preço base e lotes." },
     { href: "/contratos", nome: "Contratos públicos", icone: "financas-publicas", resumo: "O que o Estado e as autarquias contratam, e com quem, desde 2012." },
     { href: "/contratos/recentes", nome: "Contratos recentes", icone: "financas-publicas", resumo: "Os contratos acabados de publicar, no país e em cada concelho." },
     { href: "/contratos/lupa", nome: "Contratos à lupa", icone: "financas-publicas", resumo: "Ajustes diretos encostados ao limite, as mesmas empresas e concursos com um só concorrente." },
@@ -120,6 +122,7 @@ export const MENU_MUNDO: ItemMenu[] = [
   { href: "/migracoes", nome: "Migrações", icone: "populacao", resumo: "Quem vive cá vindo de fora, de que países, e quem entra e sai." },
   { href: "/europa", nome: "Portugal na Europa", icone: "europa", resumo: "A posição de Portugal entre os 27 países da União Europeia." },
   { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },
+  { href: "/europa/orcamento", nome: "Quem paga e quem recebe", icone: "europa", resumo: "O que cada país entrega ao orçamento da União Europeia e o que recebe dele." },
 ];
 
 /** As formas de explorar os dados (por ordem alfabética). */
@@ -134,6 +137,7 @@ export function menuExplorar(): ItemMenu[] {
     { href: "/maquina-do-tempo", nome: "Máquina do tempo", icone: "maquina", resumo: "Portugal num ano à escolha, desde 1960, ao lado de hoje." },
     { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção, lado a lado." },
     { href: "/trabalho", nome: "Mercado de trabalho", icone: "emprego-e-rendimentos", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho, lado a lado." },
+    { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "habitacao", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
     { href: "/infograficos", nome: "Portugal em infográficos", icone: "infograficos", resumo: "Os números principais do país, desenhados a partir dos dados." },
   ];
 }

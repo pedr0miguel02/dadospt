@@ -25,13 +25,13 @@
 @media (max-width: 860px) { .cc { grid-template-columns: minmax(0, 1fr); } }
 
 /* Pares */
-.pr { display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: center; gap: 20px 40px; } .pr-desenho { min-width: 0; } .pr svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; cursor: crosshair; }
-.pr text { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; } .pr-eixo { font-size: 12px; }
-.pr-ponto { fill: var(--cat-0); fill-opacity: 0.6; stroke: var(--pedra); stroke-width: 1; } .pr-ponto.acima { fill: var(--cat-3); fill-opacity: 0.62; } .pr-ponto.ativo { fill-opacity: 1; stroke: var(--tinta); stroke-width: 2; }
-.pr-limite { stroke: var(--tinta); stroke-width: 1.4; stroke-dasharray: 3 5; } .pr .pr-limite-texto { fill: var(--tinta-2); }
-.pr-ficha { display: grid; gap: 12px; min-height: 230px; align-content: center; } .pr-ficha p { margin: 0; } .pr-numeros { font-size: 1rem; color: var(--tinta-2); } .pr-numeros b { font-size: 1.7rem; font-weight: 760; font-stretch: 78%; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.pr-quem { display: grid; gap: 3px; line-height: 1.3; } .pr-quem strong { font-weight: 660; } .pr-quem span { font-size: 0.86rem; color: var(--tinta-3); } .pr-quando, .pr-ligacoes { font-size: 0.88rem; color: var(--tinta-2); } .pr-ligacoes a { display: inline-block; min-width: 26px; padding: 3px 4px; text-align: center; }
-@media (max-width: 860px) { .pr { grid-template-columns: minmax(0, 1fr); } .pr-ficha { min-height: 0; } }
+.prs { display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: center; gap: 20px 40px; } .prs-desenho { min-width: 0; } .prs svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; cursor: crosshair; }
+.prs text { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; } .prs-eixo { font-size: 12px; }
+.prs-ponto { fill: var(--cat-0); fill-opacity: 0.6; stroke: var(--pedra); stroke-width: 1; } .prs-ponto.acima { fill: var(--cat-3); fill-opacity: 0.62; } .prs-ponto.ativo { fill-opacity: 1; stroke: var(--tinta); stroke-width: 2; }
+.prs-limite { stroke: var(--tinta); stroke-width: 1.4; stroke-dasharray: 3 5; } .prs .prs-limite-texto { fill: var(--tinta-2); }
+.prs-ficha { display: grid; gap: 12px; min-height: 230px; align-content: center; } .prs-ficha p { margin: 0; } .prs-numeros { font-size: 1rem; color: var(--tinta-2); } .prs-numeros b { font-size: 1.7rem; font-weight: 760; font-stretch: 78%; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.prs-quem { display: grid; gap: 3px; line-height: 1.3; } .prs-quem strong { font-weight: 660; } .prs-quem span { font-size: 0.86rem; color: var(--tinta-3); } .prs-quando, .prs-ligacoes { font-size: 0.88rem; color: var(--tinta-2); } .prs-ligacoes a { display: inline-block; min-width: 26px; padding: 3px 4px; text-align: center; }
+@media (max-width: 860px) { .prs { grid-template-columns: minmax(0, 1fr); } .prs-ficha { min-height: 0; } }
 
 /* Pontos por entidade e casos */
 .lp-pontos { display: grid; list-style: none; margin: 0; padding: 0; } .lp-pontos li { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr) 40px; align-items: center; gap: 4px 20px; padding: 7px 0; border-bottom: 1px solid var(--linha); font-size: 0.92rem; } .lp-pontos-nome { line-height: 1.25; }
@@ -116,3 +116,5 @@
 .rd-ficha { display: grid; gap: 12px; min-width: 0; } .rd-ficha .rd-campo { border-radius: 18px; overflow: hidden; } .rd-ficha-topo { display: flex; flex-wrap: wrap; gap: 2px 14px; min-height: 1.5em; margin: 0; font-size: 0.94rem; color: var(--tinta-2); } .rd-ficha-topo b { color: var(--tinta); }
 .rd-ficha-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0; font-size: 0.84rem; color: var(--tinta-2); } .rd-legenda-mini, .rd-legenda-mini span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; } .rd-legenda-mini span { margin-left: 8px; } .rd-ficha .rd-abrir { background: var(--tinta); color: var(--pedra); }
 @media (max-width: 960px) { .rd-palco { grid-template-columns: minmax(0, 1fr); } .rd-lado { border-left: 0; border-top: 1px solid #ffffff14; padding: 20px 18px; min-height: 420px; } .rd-espera { min-height: 500px; } .rd-pequena { min-height: 420px; } }
+
+.ex-ligacoes { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 8px 0 0; font-size: 0.94rem; } .ex-ligacoes a { color: var(--azulejo); font-weight: 620; text-underline-offset: 3px; }

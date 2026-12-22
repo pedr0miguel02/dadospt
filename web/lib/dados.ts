@@ -545,6 +545,27 @@ export interface IndicadorEuropeu {
 }
 
 let cacheEuropa: IndicadorEuropeu[] | null = null;
+/** Todos os períodos de cada país, por indicador (para as vistas ao longo do tempo da página Europa). */
+const mapasEuropa = new Map<string, { codigos: string[]; mapas: Map<string, number>[]; periodo: string }>();
+
+export interface HistoriaEuropeia { periodos: string[]; paises: Record<string, (number | null)[]> }
+/**
+ * O indicador europeu ano a ano, para trás a partir do período mais recente («2026-10», «2025-10», «2024-10»…): o mesmo mês ou
+ * trimestre em todos os anos, para as comparações não apanharem a época do ano. Entram os anos com valor de Portugal e de pelo menos
+ * metade dos países.
+ */
+export function historiaEuropeia(slug: string): HistoriaEuropeia | null {
+  indicadoresEuropeus();
+  const h = mapasEuropa.get(slug);
+  if (!h) return null;
+  const pt = h.codigos.indexOf("PT");
+  const periodos: string[] = [];
+  for (let ano = Number(h.periodo.slice(0, 4)), falhas = 0; ano >= 1960 && falhas < 6; ano--) {
+    const p = `${ano}${h.periodo.slice(4)}`;
+    if (h.mapas[pt].has(p) && h.mapas.filter((m) => m.has(p)).length >= h.mapas.length / 2) { periodos.unshift(p); falhas = 0; } else falhas++;
+  }
+  return periodos.length ? { periodos, paises: Object.fromEntries(h.codigos.map((c, i) => [c, periodos.map((p) => h.mapas[i].get(p) ?? null)])) } : null;
+}
 
 export function europeuDe(slug: string): IndicadorEuropeu | null {
   return indicadoresEuropeus().find((i) => i.slug === slug) ?? null;
@@ -576,7 +597,7 @@ export function indicadoresEuropeus(): IndicadorEuropeu[] {
   for (const p of paginas()) {
     // Na página da Europa, cada indicador entra com a primeira comparação que tem
     for (const c of candidatosEuropa(p)) {
-      const ind = europeuDoCandidato(p, c);
+      const ind = europeuDoCandidato(p, c, true);
       if (ind) { res.push(ind); break; }
     }
   }
@@ -649,7 +670,7 @@ export function dispersaoRiquezaDesigualdade(): DispersaoEuropa | null {
   return { anos, slugPib: vista(sp, "pt.europa.pib-per-capita-pps"), slugTopo: vista(st, "pt.rendimentos.quota-10-mais-ricos") };
 }
 
-function europeuDoCandidato(p: Pagina, escolhido: { f: Ficheiro; vista: number }): IndicadorEuropeu | null {
+function europeuDoCandidato(p: Pagina, escolhido: { f: Ficheiro; vista: number }, guardar = false): IndicadorEuropeu | null {
   {
     const fc = escolhido.f;
     const g = (fc.grupos_comparacao ?? []).find((x) => /europa/i.test(x.titulo))!;
@@ -668,6 +689,7 @@ function europeuDoCandidato(p: Pagina, escolhido: { f: Ficheiro; vista: number }
     const minimo = Math.max(1, Math.ceil((mapas.length - 1) * 0.85));
     const periodo = periodos.find((per) => mapas.slice(1).filter((m) => m.has(per)).length >= minimo);
     if (!periodo) return null;
+    if (guardar) mapasEuropa.set(p.slug, { codigos: todas.map((x) => x.codigo), mapas, periodo });
     const semValor = todas.filter((_, i) => !mapas[i].has(periodo)).map((x) => x.nome);
     const paises = todas.filter((_, i) => mapas[i].has(periodo)).map((x) => ({ codigo: x.codigo, nome: x.nome, valor: mapas[todas.indexOf(x)].get(periodo) as number }));
     const mediaUE = paises.find((x) => x.codigo === "EU27_2020");
