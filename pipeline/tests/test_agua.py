@@ -19,6 +19,9 @@ def test_ano_no_nome_do_ficheiro():
     p = '<a href="https://x/d/Relatorio_Dados_Indicadores_13.xlsx">2013</a><a href="https://x/d/Relatório_Indicadores_Dados_2019.xlsx">2019</a><a href="https://x/d/r_2017.XLSX">2017</a>'
     l = agua.ligacoes(p)
     assert sorted(l) == [2013, 2017, 2019] and "%C3%B3" in l[2019]
+    # A página também já trouxe os ficheiros numa lista dentro do código, sem ligações
+    l = agua.ligacoes('var data=[\n{"path":"https://x.pt/d/Relatório_Dados_2021.xlsx","titulo":"2021"},\n{"path":"https://x.pt/d/Relatorio_Dados_13.XLSX","titulo":"2013"}\n]')
+    assert sorted(l) == [2013, 2021] and "%C3%B3" in l[2021]
 
 
 def livro(cab, linhas):

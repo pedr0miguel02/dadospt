@@ -86,9 +86,9 @@ def pais(v: dict, anos: list[int]) -> dict:
     return fora
 
 
-def recolher(cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
+def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
     agora = agora or datetime.now(timezone.utc)
-    if SAIDA.exists() and agora - datetime.fromisoformat(json.loads(SAIDA.read_text("utf-8"))["atualizado"]) < timedelta(days=14):
+    if SAIDA.exists() and not forcar and agora - datetime.fromisoformat(json.loads(SAIDA.read_text("utf-8"))["atualizado"]) < timedelta(days=14):
         return False
     c = cliente or Cliente()
     pt = json.loads(c.obter(API, params={"format": "JSON", "lang": "en", "unit": "T", "geo": "PT", "airpol": list(POLUENTES), "sinceTimePeriod": str(DESDE)}).texto)
