@@ -186,6 +186,7 @@ export function areas(): Area[] {
           { href: "/presidente", nome: "Presidente da República", icone: "presidenciais", resumo: "Promulgações, vetos e decretos à espera de decisão." },
           { href: "/diario-da-republica", nome: "As leis da semana", icone: "justica-e-seguranca", resumo: "O que saiu na 1.ª série do Diário da República, com o sumário oficial." },
           { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
+          { href: "/governos", nome: "Quem passou pelo Governo", icone: "hoje", resumo: "O Conselho de Ministros em cada data, quem ocupou cada pasta e por quanto tempo, desde 2015." },
           { href: "/chefes-do-governo", nome: "Dois séculos de governos", icone: "hoje", resumo: "Todos os chefes do Governo desde 1820 e quanto tempo esteve cada um." },
         ] },
         { titulo: "Eleições", itens: menuEleicoes() },

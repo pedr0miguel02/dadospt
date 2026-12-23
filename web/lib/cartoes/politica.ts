@@ -3,6 +3,7 @@
  * Orçamento do Estado, contratos públicos, finanças das câmaras e fundos europeus.
  * As cores e os símbolos dos partidos são os das páginas.
  */
+import { duracao as tempoNoGoverno, pessoas, type DadosGovernos } from "../governosTipos";
 import { destinoDe, partidosAR, votosDesenho } from "@/lib/votosParlamento";
 import { dataLonga } from "@/lib/periodos";
 import { dadosRecentes, dosUltimosDias } from "@/lib/recentes";
@@ -470,7 +471,7 @@ export function cartaoChefes(): CartaoPartilha | null {
         { rotulo: "Primeira República", valor: n0(rep.pessoas), detalhe: "Pessoas em 16 anos" },
         { rotulo: "Mulheres", valor: "1", detalhe: "Maria de Lourdes Pintasilgo" },
       ] },
-      { tipo: "barras", coluna: "Tempo no cargo", itens: d.pessoas.slice(0, 9).map((p) => ({ nome: p.nome, valor: p.dias, texto: duracao(p.dias).replace(/ e \d+ dias?$/, ""), detalhe: p.vezes > 1 ? `${p.vezes} passagens` : "1 passagem" })) },
+      { tipo: "barras", coluna: "Tempo no cargo", itens: d.pessoas.slice(0, 9).map((p) => ({ nome: p.nome, valor: p.dias, texto: tempoNoGoverno(p.dias).replace(/ e \d+ dias?$/, ""), detalhe: p.vezes > 1 ? `${p.vezes} passagens` : "1 passagem" })) },
     ] },
   };
 }
@@ -641,3 +642,16 @@ export function cartaoFundos(): CartaoPartilha | null {
 }
 
 export { DISTRITOS };
+
+/** Quem esteve mais tempo no Governo desde 2015. */
+export function cartaoGovernos(d: DadosGovernos): CartaoPartilha {
+  const l = pessoas(d).slice(0, 9);
+  return {
+    titulo: "Quem esteve mais tempo no Governo",
+    subtitulo: "Tempo somado em todos os cargos, nos Governos desde novembro de 2015.",
+    fonte: "Fonte: Portal do Governo",
+    endereco: "lusometro.pt/governos",
+    ficheiro: "governos",
+    visual: { tipo: "barras", itens: l.map((p) => ({ nome: p.nome, valor: p.dias, texto: tempoNoGoverno(p.dias) })) },
+  };
+}

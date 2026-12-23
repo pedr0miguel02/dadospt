@@ -26,6 +26,18 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## Quem passou pelo Governo (23 de dezembro de 2026)
+
+- **Página nova, `/governos`**. Portal do Governo, do XXI Governo Constitucional (novembro de 2015) em diante: o Conselho de Ministros à mesa em cada
+  data em que o elenco mudou, com os secretários de Estado atrás de cada ministro; o percurso de cada pessoa; quem ocupou cada pasta; quanto tempo
+  ficou cada um; e o peso das mulheres.
+- `pipeline/governos.py` → `data/parlamento/governos.json`, uma vez por semana. Lê as páginas de cada cargo com as funções de `governo.py`; um Governo
+  que já acabou lê-se uma só vez. O coletor recusa datas fora do período do Governo.
+- Correções ao portal, à mão e ditas na página: a saída de Eduardo Cabrita (4 de dezembro de 2021, e não de 2019: Decreto do Presidente da República
+  n.º 88/2021), o cargo de ministro do Ambiente de 2015 a 2018, que falta, e o sexo de três secretárias de Estado.
+- Antes de 2015 o elenco está num arquivo do portal (`historico.portugal.gov.pt`) que não responde.
+- As pastas juntam ministérios que mudaram de nome (`lib/governosTipos.ts`, `PASTAS`): uma pasta nova que não encaixe aparece como «outra».
+
 ## O que vai para o ar (23 de dezembro de 2026)
 
 - **Página nova, `/poluentes`**. Eurostat (`env_air_emis`), com o inventário que a APA entrega: seis poluentes desde 1990, por fonte, cada uma com
