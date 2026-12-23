@@ -26,6 +26,14 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## Aviso de falhas das recolhas novas (23 de dezembro de 2026)
+
+- O «Resumo das falhas» passou a ver também os ficheiros das páginas novas (`data/temas` e `parlamento/governos.json`), cada um com o seu prazo.
+- **O que se junta à mão nestas páginas**: as reações adversas a medicamentos (`REACOES`, uma vez por ano, quando sai o relatório do Infarmed) e a área
+  de estudo dos cursos superiores que abram de novo (`catalogo/cursos-areas.json`; até lá aparecem sem área e a recolha avisa). Os partidos de um
+  Governo novo juntam-se em `lib/democracia.ts`.
+- Uma pasta do Governo com um nome que não encaixe em nenhuma aparece como «Outra pasta».
+
 ## Quem passou pelo Governo (23 de dezembro de 2026)
 
 - **Página nova, `/governos`**. Portal do Governo, do XXI Governo Constitucional (novembro de 2015) em diante: o Conselho de Ministros à mesa em cada

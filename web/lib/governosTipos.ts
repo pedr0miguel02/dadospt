@@ -11,8 +11,9 @@ export const PASTAS: [string, string, RegExp][] = [
   ["economia", "Economia", /economia/], ["coesao", "Coesão Territorial", /coesão/], ["planeamento", "Planeamento", /planeamento/], ["mar", "Mar", /do mar/], ["presidencia", "Presidência", /presidência/], ["adjunto", "Ministro Adjunto", /adjunt/],
 ];
 /** Da esquerda para a direita à mesa e de cima para baixo no quadro. */
-export const ORDEM = ["presidencia", "negocios", "financas", "defesa", "interna", "justica", "parlamentares", "adjunto", "economia", "planeamento", "coesao", "infraestruturas", "habitacao", "ambiente", "agricultura", "mar", "trabalho", "saude", "educacao", "ciencia", "cultura", "estado"];
-export const NOME_PASTA = Object.fromEntries(PASTAS.map(([i, n]) => [i, n]));
+export const ORDEM = ["presidencia", "negocios", "financas", "defesa", "interna", "justica", "parlamentares", "adjunto", "economia", "planeamento", "coesao", "infraestruturas", "habitacao", "ambiente", "agricultura", "mar", "trabalho", "saude", "educacao", "ciencia", "cultura", "estado", "outra"];
+/** «outra»: uma pasta com um nome novo, que ainda não encaixa em nenhuma. */
+export const NOME_PASTA: Record<string, string> = { ...Object.fromEntries(PASTAS.map(([i, n]) => [i, n])), outra: "Outra pasta" };
 export const pasta = (c: Cargo) => (c.tipo === "pm" ? "pm" : (PASTAS.find(([, , r]) => r.test(c.cargo.toLowerCase()))?.[0] ?? "outra"));
 const MES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 export const dia = (d: string) => `${Number(d.slice(8))} ${MES[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;

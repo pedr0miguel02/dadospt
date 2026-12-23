@@ -40,6 +40,7 @@ jobs:
             data/meteorologia
             data/paises
             data/parlamento
+            data/temas
             data/transportes
           sparse-checkout-cone-mode: false
 
@@ -90,6 +91,29 @@ jobs:
               ("paises/regioes.json", "verificado", 21, "Regiões da UE (Eurostat)"),
               ("transportes/carris-metropolitana.json", "verificado", 7, "Transportes: Carris Metropolitana"),
               ("transportes/metro-lisboa.json", "verificado", 7, "Transportes: Metro de Lisboa"),
+              ("parlamento/governos.json", "atualizado", 21, "Membros dos Governos (Portal do Governo)"),
+              # Lidas a prazo certo
+              ("temas/media.json", "lido", 5, "Donos dos media (ERC)"),
+              ("temas/crime.json", "atualizado", 21, "Crime (INE)"),
+              ("temas/agua.json", "atualizado", 21, "Água da torneira (ERSAR e INE)"),
+              ("temas/cinema.json", "atualizado", 21, "Cinema (INE)"),
+              ("temas/tribunais.json", "atualizado", 21, "Tribunais (INE)"),
+              ("temas/ensaios-clinicos.json", "atualizado", 21, "Ensaios clínicos (Infarmed)"),
+              ("temas/minas.json", "atualizado", 21, "Minas e centrais elétricas (DGEG)"),
+              ("temas/desporto.json", "atualizado", 35, "Desporto (INE)"),
+              ("temas/poluentes-ar.json", "atualizado", 35, "Poluição do ar (Eurostat)"),
+              ("temas/estrangeiros.json", "atualizado", 75, "Estrangeiros por concelho (INE)"),
+              ("temas/educacao-ambiental.json", "atualizado", 75, "Educação ambiental (APA)"),
+              ("temas/chefes-governo.json", "atualizado", 75, "Chefes do Governo (Portal do Governo)"),
+              # Só mudam de data quando a fonte publica: o prazo é o intervalo habitual, com folga
+              ("temas/urgencias.json", "atualizado", 45, "Urgências (SNS)"),
+              ("temas/emergencia.json", "atualizado", 90, "Chamadas para o INEM (SNS)"),
+              ("temas/medicamentos.json", "atualizado", 90, "Medicamentos (SNS); as reações adversas juntam-se à mão"),
+              ("temas/internamentos.json", "atualizado", 180, "Internamentos (SNS)"),
+              ("temas/tribunal-contas.json", "atualizado", 120, "Relatórios do Tribunal de Contas"),
+              ("temas/cursos.json", "atualizado", 430, "Cursos superiores (DGEEC)"),
+              ("temas/escolas.json", "atualizado", 430, "Escolas (DGEEC)"),
+              ("temas/doacoes.json", "atualizado", 430, "Património doado (IGF)"),
           ]
           paradas = []
           for ficheiro, campo, dias, nome in RECOLHAS:
