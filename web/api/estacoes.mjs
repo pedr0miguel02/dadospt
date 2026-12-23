@@ -5,6 +5,9 @@
  * /fonte/estacoes.json (vercel.json reencaminha para aqui) para as páginas mostrarem a última hora publicada. O ficheiro do IPMA tem
  * um megabyte: esta função devolve só o que o site usa, na forma de data/meteorologia/observacoes.json, tal como publicado (−99 é
  * «sem medição»). A CDN guarda a resposta dez minutos; se o IPMA não responder, a página fica com a cópia da recolha.
+ *
+ * O endereço não tem parâmetros. Um pedido com eles é recusado logo: cada variação (?x=1, ?x=2…) passaria ao lado da cópia da CDN
+ * e obrigaria a ler de novo o megabyte do IPMA.
  */
 
 export const config = { maxDuration: 30 };
@@ -53,8 +56,9 @@ export function agregar(obs, estacoes) {
   };
 }
 
-/** @returns {Promise<Response>} */
-export async function GET() {
+/** @param {Request} pedido @returns {Promise<Response>} */
+export async function GET(pedido) {
+  if (new URL(pedido.url).search) return new Response("{}", { status: 400, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
   try {
     const [estacoes, obs] = await Promise.all(["stations.json", "observations.json"].map(async (f) => {
       const r = await fetch(BASE + f, { signal: AbortSignal.timeout(20_000) });

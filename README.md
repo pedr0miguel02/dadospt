@@ -227,6 +227,16 @@ npm run build
   `web/package-lock.json` (`npm ci`).
 - **Ações do GitHub fixas por SHA** (com a versão em comentário). Para atualizar, trocar o SHA pelo
   da nova versão publicada em github.com/actions.
+- **Vigia da segurança** (`.github/workflows/seguranca.yml`, todas as manhãs): confirma de fora os cabeçalhos, os
+  scripts, os endereços fechados, a versão publicada, o certificado, o domínio e as vulnerabilidades conhecidas das
+  versões usadas. Se falhar, o GitHub avisa por email e o resumo da execução diz o que é.
+- **Scripts reconhecidos**: depois da compilação, cada página recebe a lista dos scripts que essa compilação escreveu
+  (resumo SHA-256, em `web/scripts/depois-da-compilacao.mjs`); o browser não corre mais nenhum. Um script novo escrito
+  numa página entra na lista sozinho; atributos como `onclick="…"` em HTML não funcionam.
+- **Funções do servidor** (`web/api/`): recusam parâmetros desconhecidos e limitam os pedidos por visitante. Testes em
+  `web/testes/` (`npm test`).
+- **Instalação sem scripts**: a Vercel e os testes instalam os pacotes com `npm ci --ignore-scripts`, para um pacote
+  comprometido não poder correr código ao instalar-se.
 - **Pedidos às fontes** (`pipeline/pipeline/rede.py`): só https, redirecionamentos apenas para as
   fontes oficiais (no máximo 3), respostas limitadas a 64 MB, e uma fonte com defeito nunca impede
   as outras de serem atualizadas.

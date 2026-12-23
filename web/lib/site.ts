@@ -2,10 +2,11 @@
  * Endereço público do site, usado no sitemap, no robots.txt e nas metainformações.
  *
  * Por ordem: NEXT_PUBLIC_URL_SITE (se for definido um domínio próprio); o endereço de
- * produção que a Vercel indica em cada compilação (por exemplo, lusometro.vercel.app,
- * sem nada a configurar); e, em desenvolvimento, o servidor local.
+ * produção que a Vercel indica em cada compilação (www.lusometro.pt, sem nada a configurar); e, em desenvolvimento, o servidor local.
  */
-const producaoVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const daVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// O endereço antigo (….vercel.app) só reencaminha para o domínio: nunca é o endereço oficial das páginas
+const producaoVercel = daVercel?.endsWith(".vercel.app") ? "www.lusometro.pt" : daVercel;
 
 export const URL_SITE = (
   process.env.NEXT_PUBLIC_URL_SITE ||

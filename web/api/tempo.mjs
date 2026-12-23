@@ -3,7 +3,8 @@
  *
  * O site pede /fonte/tempo/<ficheiro> (vercel.json reencaminha para aqui, com f=<ficheiro>). Os ficheiros mudam quatro vezes por dia:
  * a CDN guarda o índice cinco minutos e os campos um dia, porque o nome de cada campo leva a corrida do modelo. Só passam os nomes
- * desta lista, para isto não servir de passagem para outros endereços.
+ * desta lista, para isto não servir de passagem para outros endereços, e sem mais parâmetros (cada variação passaria ao lado da
+ * cópia da CDN).
  */
 
 export const config = { maxDuration: 20 };
@@ -13,8 +14,9 @@ const FICHEIRO = /^(indice\.json|(mar|ar|solo|vento_u|vento_v|rajada|nuvens|chuv
 
 /** @param {Request} pedido @returns {Promise<Response>} */
 export async function GET(pedido) {
-  const f = new URL(pedido.url).searchParams.get("f") ?? "";
-  if (!FICHEIRO.test(f)) return new Response("{}", { status: 404, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  const params = new URL(pedido.url).searchParams;
+  const f = params.get("f") ?? "";
+  if (!FICHEIRO.test(f) || [...params.keys()].length !== 1) return new Response("{}", { status: 404, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
   try {
     const r = await fetch(RAMO + f, { signal: AbortSignal.timeout(15_000) });
     if (!r.ok) throw new Error(String(r.status));

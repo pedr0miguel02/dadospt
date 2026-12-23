@@ -10,7 +10,9 @@
  * Quando o INE demora, a página mostra a cópia guardada do site até chegar a resposta.
  *
  * Só passam os parâmetros da API do INE (código do indicador, língua, op e dimensões), para isto não
- * servir de passagem para outros endereços.
+ * servir de passagem para outros endereços. Cada visitante tem um limite de pedidos por minuto e a fila
+ * à espera do INE tem um tamanho máximo: um robô a inventar combinações não esgota os limites gratuitos
+ * da Vercel nem leva o INE a bloquear o site. Acima do limite, a página mostra a cópia guardada.
  */
 
 export const config = { maxDuration: 30 };
@@ -22,6 +24,8 @@ const DESTINOS = {
 
 const PARAMETRO = /^(varcd|lang|op|Dim\d{1,2})$/;
 const VALOR = /^[A-Za-z0-9,._\- ]{1,4000}$/;
+/** Os únicos valores que o site pede nestes dois parâmetros. */
+const FIXOS = { lang: /^PT$/, op: /^[12]$/ };
 /** Avarias passageiras do INE: não se guardam (o próximo pedido tenta de novo). */
 const AVARIA = /jdbc|conexao|connection|timeout/i;
 /** Tempo total para responder (o browser desiste aos 20 s e mostra a cópia guardada). */
@@ -34,6 +38,8 @@ const GUARDAR = "public, s-maxage=600, stale-while-revalidate=3000";
 
 /** No máximo quatro pedidos ao INE ao mesmo tempo em cada instância da função (o INE responde 429 a rajadas). */
 const MAX_SIMULTANEOS = 4;
+/** Pedidos à espera de vez; acima disto responde-se logo «ocupado», sem deixar a fila crescer. */
+const MAX_FILA = 40;
 let ativos = 0;
 /** @type {(() => void)[]} */
 const fila = [];
@@ -51,6 +57,21 @@ async function naVez(f) {
     ativos--;
     fila.shift()?.();
   }
+}
+
+/** Pedidos por visitante e por minuto que chegam aqui (os que a CDN já tem guardados não contam). */
+const MAX_POR_MINUTO = 120;
+/** @type {Map<string, number>} */
+let contagem = new Map();
+let minuto = 0;
+/** @param {string | null} visitante O endereço IP que a Vercel indica; só fica em memória durante esse minuto. */
+export function aMais(visitante, agora = Date.now()) {
+  const m = Math.floor(agora / 60_000);
+  if (m !== minuto) { minuto = m; contagem = new Map(); }
+  if (!visitante) return false;
+  const n = (contagem.get(visitante) ?? 0) + 1;
+  contagem.set(visitante, n);
+  return n > MAX_POR_MINUTO;
 }
 
 /**
@@ -78,10 +99,13 @@ export async function GET(request) {
   const params = new URLSearchParams();
   for (const [k, v] of url.searchParams) {
     if (k === "tipo") continue;
-    if (!PARAMETRO.test(k) || !VALOR.test(v)) return resposta('{"erro":"parâmetro inválido"}', 400, null);
+    const fixo = k === "lang" || k === "op" ? FIXOS[k] : null;
+    if (!PARAMETRO.test(k) || !VALOR.test(v) || params.has(k) || (fixo && !fixo.test(v))) return resposta('{"erro":"parâmetro inválido"}', 400, null);
     params.set(k, v);
   }
   if (!/^\d{7}$/.test(params.get("varcd") ?? "")) return resposta('{"erro":"código do indicador inválido"}', 400, null);
+  if (aMais(request.headers.get("x-real-ip"))) return resposta('{"erro":"pedidos a mais"}', 429, null);
+  if (fila.length >= MAX_FILA) return resposta('{"erro":"ocupado"}', 503, null);
 
   // O INE às vezes responde 502/503 ou com uma avaria passageira e, logo a seguir, responde bem:
   // tenta-se até três vezes, dentro do tempo limite.

@@ -7,6 +7,7 @@
 // <página>.txt. Os ficheiros __next.* nunca são pedidos e apagam-se: cada publicação fica com cerca
 // de metade do tamanho (o espaço de deployments do plano gratuito da Vercel é 10 GB).
 
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -95,4 +96,49 @@ for (const [pasta, nomeFonte] of [["eurostat", "Eurostat"], ["bportugal", "Banco
     total += texto.length;
   }
   console.log(`Depois da compilação: ${copiados} cópias (${nomeFonte}) em /dados/${pasta} (${(total / 1e6).toFixed(1)} MB).`);
+}
+
+// Política de scripts de cada página. O cabeçalho Content-Security-Policy (vercel.json) é igual para todas e tem de aceitar
+// scripts escritos na página ('unsafe-inline'), porque o Next.js põe lá os dados de cada uma. Aqui cada página recebe a sua
+// lista: só correm os ficheiros do próprio site e os scripts que esta compilação escreveu, reconhecidos pelo resumo SHA-256.
+// O browser aplica as duas regras ao mesmo tempo, por isso um script que venha escondido no texto de uma fonte não corre.
+{
+  const INICIO = /<meta charset="utf-8"\s*\/?>/i;
+  const SCRIPT = /<script([^>]*)>([\s\S]*?)<\/script>/g;
+  let paginas = 0;
+  let maior = 0;
+  const proteger = (pasta) => {
+    for (const nome of readdirSync(pasta, { withFileTypes: true })) {
+      const caminho = join(pasta, nome.name);
+      if (nome.isDirectory()) {
+        if (nome.name !== "_next") proteger(caminho);
+        continue;
+      }
+      if (!nome.name.endsWith(".html")) continue;
+      const texto = readFileSync(caminho, "utf-8");
+      const m = INICIO.exec(texto);
+      const primeiro = texto.indexOf("<script");
+      if (!m || (primeiro >= 0 && primeiro < m.index)) throw new Error(`${caminho}: página sem o início esperado; fica por proteger`);
+      const resumos = new Set();
+      for (const [, atributos, corpo] of texto.matchAll(SCRIPT)) {
+        if (/\ssrc=/.test(atributos) || /type="application\/(ld\+)?json"/.test(atributos)) continue;
+        resumos.add(`'sha256-${createHash("sha256").update(corpo).digest("base64")}'`);
+      }
+      const regra = `<meta http-equiv="Content-Security-Policy" content="script-src 'self' ${[...resumos].join(" ")}"/>`;
+      const fim = m.index + m[0].length;
+      writeFileSync(caminho, texto.slice(0, fim) + regra + texto.slice(fim));
+      paginas++;
+      maior = Math.max(maior, resumos.size);
+    }
+  };
+  proteger(SAIDA);
+  console.log(`Depois da compilação: ${paginas} páginas só com scripts reconhecidos (no máximo ${maior} por página).`);
+}
+
+// Contacto para quem encontrar uma falha de segurança (RFC 9116). A data de validade é obrigatória: um ano a partir de cada publicação.
+{
+  const pasta = join(SAIDA, ".well-known");
+  mkdirSync(pasta, { recursive: true });
+  const ate = new Date(Date.now() + 364 * 24 * 3600e3).toISOString().replace(/\.\d+Z$/, "Z");
+  writeFileSync(join(pasta, "security.txt"), `Contact: mailto:lusometropt@outlook.pt\nExpires: ${ate}\nPreferred-Languages: pt, en\nCanonical: https://www.lusometro.pt/.well-known/security.txt\n`);
 }
