@@ -55,6 +55,8 @@ def obter(cliente: Cliente, parametros: dict, contexto: Contexto) -> Tabela:
             estimativa=(reg.get("OBS_STATUS") or "").strip() in ESTADOS_ESTIMATIVA,
         )
         for reg in leitor
+        # Nas séries diárias, o BCE às vezes traz também os fins de semana, sem valor (estado «M»): não são dias com dados
+        if not (str(chave).startswith("D.") and (reg.get("OBS_STATUS") or "").strip() == "M" and not (reg.get("OBS_VALUE") or "").strip())
     ]
 
     atualizado = None

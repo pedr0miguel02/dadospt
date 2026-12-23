@@ -37,7 +37,7 @@ export function Piramide({ dados }: { dados: Dados }) {
   const menos15 = (k: number) => dados.homens[k].slice(0, 3).reduce((s, v) => s + v, 0) + dados.mulheres[k].slice(0, 3).reduce((s, v) => s + v, 0);
   const linhas = dados.grupos.map((g, k) => ({ g, k })).reverse();
   const resumoAno = (k: number) =>
-    `Em ${dados.anos[k]}: ${numero(total(k) / 1e6, 2)} milhões de pessoas; ${numero((mais65(k) / total(k)) * 100, 1)} % com 65 ou mais anos e ${numero((menos15(k) / total(k)) * 100, 1)} % com menos de 15.`;
+    `Em ${dados.anos[k]}: ${numero(total(k) / 1e6, 2)} milhões de pessoas; ${numero((mais65(k) / total(k)) * 100, 1)} % com 65 ou mais anos e ${numero((menos15(k) / total(k)) * 100, 1)} % com menos de 15.`;
   const imagem = () => desenharPiramide({
     titulo: `Pirâmide etária de Portugal em ${dados.anos[i]}`,
     subtitulo: resumoAno(i),
@@ -87,8 +87,8 @@ export function Piramide({ dados }: { dados: Dados }) {
       </div>
       <figcaption>
         <p>
-          Em {dados.anos[i]}: {numero(total(i) / 1e6, 2)} milhões de pessoas; {numero((mais65(i) / total(i)) * 100, 1)} % com 65 ou mais anos
-          e {numero((menos15(i) / total(i)) * 100, 1)} % com menos de 15 (em {dados.anos[0]}: {numero((mais65(0) / total(0)) * 100, 1)} % e {numero((menos15(0) / total(0)) * 100, 1)} %).
+          Em {dados.anos[i]}: {numero(total(i) / 1e6, 2)} milhões de pessoas; {numero((mais65(i) / total(i)) * 100, 1)} % com 65 ou mais anos
+          e {numero((menos15(i) / total(i)) * 100, 1)} % com menos de 15 (em {dados.anos[0]}: {numero((mais65(0) / total(0)) * 100, 1)} % e {numero((menos15(0) / total(0)) * 100, 1)} %).
         </p>
         <p>O contorno a tracejado é {dados.anos[0]}. Fonte: INE, Estimativas anuais da população residente (31 de dezembro).</p>
       </figcaption>

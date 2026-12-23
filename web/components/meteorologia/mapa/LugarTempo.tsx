@@ -79,8 +79,8 @@ export function LugarTempo({ ponto, onPonto }: { ponto: PontoMapa; onPonto: (p: 
             <p className="ltp-grande">{n0(d.temp[i])}°</p>
             <div className="ltp-frase">
               <p><b>{NOME_CEU[d.ceu[i]]}</b>{sobre === null ? " agora" : `, ${fDia.format(new Date(d.horas[i]))}, ${fHora.format(new Date(d.horas[i])).replace(/\D/g, "")}h`}</p>
-              <p>{d.sente && <>Sensação de {n0(d.sente[i])}°. </>}Vento {n0(d.vento[i])} km/h {deOnde(d.rumo[i])}, rajadas de {n0(d.rajada[i])} km/h.{d.humidade && <> Humidade {n0(d.humidade[i])} %.</>}</p>
-              <p>{d.chuva[i] >= 0.05 ? `Chuva: ${n1(d.chuva[i])} mm${d.passo === 3 ? " em três horas" : " nesta hora"}` : "Sem chuva"}{d.prob ? `, com ${n0(d.prob[i])} % de probabilidade.` : "."}</p>
+              <p>{d.sente && <>Sensação de {n0(d.sente[i])}°. </>}Vento {n0(d.vento[i])} km/h {deOnde(d.rumo[i])}, rajadas de {n0(d.rajada[i])} km/h.{d.humidade && <> Humidade {n0(d.humidade[i])} %.</>}</p>
+              <p>{d.chuva[i] >= 0.05 ? `Chuva: ${n1(d.chuva[i])} mm${d.passo === 3 ? " em três horas" : " nesta hora"}` : "Sem chuva"}{d.prob ? `, com ${n0(d.prob[i])} % de probabilidade.` : "."}</p>
             </div>
           </div>
 
@@ -117,7 +117,7 @@ export function LugarTempo({ ponto, onPonto }: { ponto: PontoMapa; onPonto: (p: 
                 <li key={x.data}>
                   <b>{k === 0 && new Date(x.data).getTime() <= Date.now() ? "Hoje" : fSemana.format(t).replace("-feira", "")}</b>
                   <IconeTempo ceu={x.ceu} tamanho={34} titulo={NOME_CEU[x.ceu]} />
-                  <span className="ltp-gota">{x.chuva >= 0.1 ? `${n1(x.chuva)} mm` : ""}{x.prob !== null && x.prob >= 10 ? <small>{n0(x.prob)} %</small> : null}</span>
+                  <span className="ltp-gota">{x.chuva >= 0.1 ? `${n1(x.chuva)} mm` : ""}{x.prob !== null && x.prob >= 10 ? <small>{n0(x.prob)} %</small> : null}</span>
                   <span>{n0(x.min)}°</span>
                   <i><em style={{ left: `${pos(x.min)}%`, right: `${100 - pos(x.max)}%`, background: `linear-gradient(90deg, ${corTemp(x.min)}, ${corTemp(x.max)})` }} /></i>
                   <span>{n0(x.max)}°</span>

@@ -22,7 +22,7 @@ export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, a
         {c.via && c.via.slice(1).some((x) => x) && (
           <section className="fic-bloco">
             <h3>Como entraram</h3>
-            <ul className="fic-vias">{VIAS.map((nome, i) => ({ nome, v: c.via![i + 1] ?? 0 })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).map((x) => <li key={x.nome}><span>{x.nome}</span><i style={{ width: `${x.v}%` }} /><b>{n1(x.v)} %</b></li>)}</ul>
+            <ul className="fic-vias">{VIAS.map((nome, i) => ({ nome, v: c.via![i + 1] ?? 0 })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).map((x) => <li key={x.nome}><span>{x.nome}</span><i style={{ width: `${x.v}%` }} /><b>{n1(x.v)} %</b></li>)}</ul>
           </section>
         )}
         {total !== null && total > 0 && (
@@ -37,7 +37,7 @@ export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, a
           <section className="fic-bloco">
             <h3>Quem acaba o curso</h3>
             <ul className="fic-fim">
-              {([[1, `Em ${n0(c.fim[4] ?? 0)} ${c.fim[4] === 1 ? "ano" : "anos"}, o tempo esperado`], [2, "Com mais um ano"], [3, "Com mais três anos"]] as const).map(([i, t]) => c.fim![i] !== null && <li key={i}><span>{t}</span><i><em style={{ width: `${c.fim![i]}%` }} /></i><b>{n1(c.fim![i]!)} %</b></li>)}
+              {([[1, `Em ${n0(c.fim[4] ?? 0)} ${c.fim[4] === 1 ? "ano" : "anos"}, o tempo esperado`], [2, "Com mais um ano"], [3, "Com mais três anos"]] as const).map(([i, t]) => c.fim![i] !== null && <li key={i}><span>{t}</span><i><em style={{ width: `${c.fim![i]}%` }} /></i><b>{n1(c.fim![i]!)} %</b></li>)}
             </ul>
           </section>
         )}
@@ -45,13 +45,13 @@ export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, a
           <section className="fic-bloco">
             <h3>Com que nota acabam</h3>
             <p className="fic-numero"><b>{n1(c.finais[1]!)}</b> de média final</p>
-            <Colunas v={c.finais.slice(2)} nomes={Array.from({ length: 11 }, (_, i) => String(10 + i))} dica={(i, v) => `Nota final ${10 + i}\n${n1(v)} % dos diplomados`} />
+            <Colunas v={c.finais.slice(2)} nomes={Array.from({ length: 11 }, (_, i) => String(10 + i))} dica={(i, v) => `Nota final ${10 + i}\n${n1(v)} % dos diplomados`} />
           </section>
         )}
         {c.desemprego && (
           <section className="fic-bloco dois">
             <h3>Desemprego registado</h3>
-            <p className="fic-numero"><b>{n1(c.desemprego[1])} %</b></p>
+            <p className="fic-numero"><b>{n1(c.desemprego[1])} %</b></p>
             <p className="fic-texto">dos {n0(c.desemprego[0])} diplomados dos últimos quatro anos letivos com dados estavam inscritos nos centros de emprego como desempregados.</p>
             <Regua pares={pares} id={c.id} valor={c.desemprego[1]} aoEscolher={aoEscolher} />
           </section>
@@ -97,9 +97,9 @@ function Regua({ pares, id, valor, aoEscolher }: { pares: PontoCurso[]; id: stri
     <div ref={caixa} className="fic-regua">
       <svg data-denso width={W} height={alto + 20} viewBox={`0 0 ${W} ${alto + 20}`} role="img" aria-label="Desemprego registado dos cursos da mesma área">
         <line x1={0} x2={W} y1={alto} y2={alto} className="eixo" />
-        {Array.from({ length: Math.floor(max / passo) + 1 }, (_, i) => i * passo).map((v) => <text key={v} x={Math.min(x(v), W - 14)} y={alto + 15} textAnchor={v ? "middle" : "start"}>{v} %</text>)}
-        {m.map(({ p, x: px, j }) => <circle key={p.id} cx={px} cy={alto - r - 2 - j * (2 * r + 1)} r={r} data-dica={`${p.nome}\nDesemprego registado: ${n1(p.desemprego!)} %`} onClick={() => aoEscolher(p.id)} />)}
-        <path d={`M${x(valor)} ${alto}V6`} className="eu" /><circle cx={x(valor)} cy={7} r={6} className="eu" data-dica={`Este curso: ${n1(valor)} %`} />
+        {Array.from({ length: Math.floor(max / passo) + 1 }, (_, i) => i * passo).map((v) => <text key={v} x={Math.min(x(v), W - 14)} y={alto + 15} textAnchor={v ? "middle" : "start"}>{v} %</text>)}
+        {m.map(({ p, x: px, j }) => <circle key={p.id} cx={px} cy={alto - r - 2 - j * (2 * r + 1)} r={r} data-dica={`${p.nome}\nDesemprego registado: ${n1(p.desemprego!)} %`} onClick={() => aoEscolher(p.id)} />)}
+        <path d={`M${x(valor)} ${alto}V6`} className="eu" /><circle cx={x(valor)} cy={7} r={6} className="eu" data-dica={`Este curso: ${n1(valor)} %`} />
       </svg>
       <p className="fic-texto">Cada ponto é outro curso da mesma área; a laranja, este.</p>
     </div>
@@ -120,8 +120,8 @@ function Cem({ v, grau }: { v: (number | null)[]; grau: Curso["grau"] }) {
     <section className="fic-bloco largo">
       <h3>De cada cem {grau === "M" ? "que começaram o mestrado" : "novos alunos"}, um ano depois</h3>
       <div className="fic-cem">
-        <div aria-hidden="true">{q.slice(0, 100).map((d, i) => <i key={i} style={{ background: d.cor, animationDelay: `${i * 6}ms` }} data-dica={`${d.nome}\n${n1(d.v)} %`} />)}</div>
-        <ul>{p.map((d) => <li key={d.nome}><i style={{ background: d.cor }} /><b>{n1(d.v)} %</b><span>{d.nome}</span></li>)}</ul>
+        <div aria-hidden="true">{q.slice(0, 100).map((d, i) => <i key={i} style={{ background: d.cor, animationDelay: `${i * 6}ms` }} data-dica={`${d.nome}\n${n1(d.v)} %`} />)}</div>
+        <ul>{p.map((d) => <li key={d.nome}><i style={{ background: d.cor }} /><b>{n1(d.v)} %</b><span>{d.nome}</span></li>)}</ul>
       </div>
     </section>
   );

@@ -31,8 +31,8 @@ export function analiseUrgencias(d: DadosUrgencias, s: DadosDiarios): Achado[] {
   const r = REGIOES_URG.slice(1).map(([id, nome]) => ({ nome, v: s.valores[id].espera[u.k] })).filter((x): x is { nome: string; v: number } => x.v != null).sort((x, y) => y.v - x.v);
   if (r.length > 2) out.push({ destaque: r[0].nome === "Lisboa e Vale do Tejo" ? "Lisboa" : r[0].nome, texto: `É a região onde mais se esperou nesse dia: **${minutos(r[0].v)}**, contra ${minutos(r[r.length - 1].v)} em ${r[r.length - 1].nome === "Lisboa e Vale do Tejo" ? r[r.length - 1].nome : `${r[r.length - 1].nome}`}.`.replace(" em Norte", " no Norte").replace(" em Centro", " no Centro").replace(" em Alentejo", " no Alentejo").replace(" em Algarve", " no Algarve") });
   const anos = Object.keys(d.cores.anos), z = d.cores.anos[anos[anos.length - 1]], y = d.cores.anos["2019"] ?? d.cores.anos[anos[0]], lv = (v: number[]) => (soma(v.slice(3, 6)) / soma(v)) * 100;
-  out.push({ destaque: `${n1(lv(z))} %`, texto: `Dos atendimentos de ${anos[anos.length - 1]} tiveram pulseira **verde, azul ou branca**. Em 2019 eram ${n1(lv(y))} %.` });
+  out.push({ destaque: `${n1(lv(z))} %`, texto: `Dos atendimentos de ${anos[anos.length - 1]} tiveram pulseira **verde, azul ou branca**. Em 2019 eram ${n1(lv(y))} %.` });
   const t = d.tipos.anos, p1 = t[anos[anos.length - 1]][1], p0 = t["2019"][1], dif = ((p1 - p0) / p0) * 100;
-  out.push({ destaque: `${dif > 0 ? "+" : "−"}${n1(Math.abs(dif))} %`, texto: `A **urgência pediátrica** teve ${n0(p1)} atendimentos em ${anos[anos.length - 1]}, contra ${n0(p0)} em 2019.` });
+  out.push({ destaque: `${dif > 0 ? "+" : "−"}${n1(Math.abs(dif))} %`, texto: `A **urgência pediátrica** teve ${n0(p1)} atendimentos em ${anos[anos.length - 1]}, contra ${n0(p0)} em 2019.` });
   return out;
 }

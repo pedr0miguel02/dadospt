@@ -68,7 +68,9 @@ def validar(
     # 2. Resposta íntegra ------------------------------------------------------
     antigos_com_valor = [o for o in antigas if o.valor is not None]
     novos_com_valor = [o for o in novas if o.valor is not None]
-    if antigos_com_valor and len(novos_com_valor) < FRACAO_MINIMA_PERIODOS * len(antigos_com_valor):
+    # (um período que a fonte passou a dar só como estimativa veio na resposta: não conta como perdido)
+    so_estimados = {o.periodo for o in antigos_com_valor} & set(estimados)
+    if antigos_com_valor and len(novos_com_valor) + len(so_estimados) < FRACAO_MINIMA_PERIODOS * len(antigos_com_valor):
         r.erros.append(
             f"a resposta encolheu: {len(novos_com_valor)} valores contra "
             f"{len(antigos_com_valor)} já guardados"

@@ -14,7 +14,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const eur = (v: number) => (v > 0 && v < 10 ? `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €`);
+const eur = (v: number) => (v > 0 && v < 10 ? `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €`);
 const quem = (d: Doacao) => (d.pessoa ? "uma pessoa singular" : (d.para ?? "")), semAcentos = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const nomeTipo = (t: TipoBem) => TIPOS_BEM.find((x) => x.id === t)!;
 const MARCAS: [number, string][] = [[0.01, "1 cêntimo"], [1, "1 €"], [100, "100 €"], [1000, "1000 €"], [10000, "10 mil €"], [100000, "100 mil €"], [1000000, "1 milhão €"]];

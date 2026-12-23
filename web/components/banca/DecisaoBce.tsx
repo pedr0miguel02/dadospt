@@ -6,7 +6,7 @@ import type { DecisaoBce as Decisao } from "@/lib/bce";
 import { numero } from "@/lib/formato";
 import { dataLonga } from "@/lib/periodos";
 
-const taxa = (v: number) => `${numero(v, 2)} %`;
+const taxa = (v: number) => `${numero(v, 2)} %`;
 const verbo = (de: number | null, para: number) => (de === null ? "passa para" : para > de ? "sobe para" : para < de ? "desce para" : "fica em");
 
 export function DecisaoBce({ d }: { d: Decisao }) {

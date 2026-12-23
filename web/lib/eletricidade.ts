@@ -16,7 +16,7 @@ export function dadosEletricidade(): DadosEletricidade | null {
   return (cache = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosEletricidade) : null);
 }
 
-const pc = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+const pc = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
 const gwh = (v: number) => `${Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")}\u00a0GWh`;
 const lista = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} e ${l[l.length - 1]}`);
 const mes = (m: string) => periodoLongo(m, "mensal").replace(/^./, (c) => c.toLowerCase());

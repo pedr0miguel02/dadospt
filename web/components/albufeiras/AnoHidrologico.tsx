@@ -114,7 +114,7 @@ export function AnoHidrologico({ pontos, bacias }: { pontos: PontoAno[]; bacias:
         viewBox={`0 0 ${L} ${A}`}
         className="ab-ano-svg"
         role="img"
-        aria-label={`Percentagem armazenada em ${nomeEscolha}, semana a semana, nos anos hidrológicos ${anos.map(rotulo).join(" e ")}.${ultimo ? ` No boletim de ${dataCurta(ultimo.data)}: ${numero(ultimo.v ?? 0, 0)} %.` : ""}`}
+        aria-label={`Percentagem armazenada em ${nomeEscolha}, semana a semana, nos anos hidrológicos ${anos.map(rotulo).join(" e ")}.${ultimo ? ` No boletim de ${dataCurta(ultimo.data)}: ${numero(ultimo.v ?? 0, 0)} %.` : ""}`}
         onPointerMove={mover}
         onPointerLeave={() => setFoco(null)}
       >

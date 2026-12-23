@@ -29,7 +29,7 @@ export interface ConcelhoImi { codigo: string; nome: string; distrito: string }
 /** Taxa dos prédios rústicos fixada na lei (CIMI, art. 112.º), quando a AT não a indica. */
 const RUSTICOS = 0.8;
 const tresCasas = (v: number) => Math.abs(v * 100 - Math.round(v * 100)) > 1e-9;
-const pct = (v: number) => `${numero(v, tresCasas(v) ? 3 : 2)} %`;
+const pct = (v: number) => `${numero(v, tresCasas(v) ? 3 : 2)} %`;
 
 /** Quando se paga (CIMI, art. 120.º). */
 function pagamento(meses: string[], ano: number): string {

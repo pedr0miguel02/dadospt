@@ -20,9 +20,9 @@ import { useLargura } from "@/lib/useLargura";
 import "@/components/graficos/graficos.css";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const sinal = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))} %`;
+const sinal = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))} %`;
 
-const mais = (v: number) => (Math.abs(v) < 0.05 ? "tantos como" : `${v > 0 ? "mais" : "menos"} ${n1(Math.abs(v))} % do que`);
+const mais = (v: number) => (Math.abs(v) < 0.05 ? "tantos como" : `${v > 0 ? "mais" : "menos"} ${n1(Math.abs(v))} % do que`);
 
 export function Censos({ anos, grupos, pop, tamanho, nomes, pais, primeiro, frases }: { anos: number[]; grupos: string[]; pop: Record<string, (number | null)[]>; tamanho: (number | null)[]; nomes: [string, string][]; pais: LugarCensos; primeiro: { codigo: string; dados: LugarCensos }; frases: React.ReactNode }) {
   const nome = useMemo(() => new Map(nomes), [nomes]), [con, setCon] = useState(primeiro.codigo), [d, setD] = useState<{ c: string; x: LugarCensos }>({ c: primeiro.codigo, x: primeiro.dados });
@@ -68,9 +68,9 @@ function Gente({ anos, pop, con, nome, escolher, lugar }: { anos: number[]; pop:
   const muda = (l: (number | null)[], j: number) => (l[j] && l[j - 1] ? (l[j]! / l[j - 1]! - 1) * 100 : null), m = indiceMaximo(p), v = q ? null : muda(p, i);
   const valores = useMemo(() => Object.fromEntries(Object.entries(tabela ?? {}).map(([c, l]) => [c, modo === "max" ? anos[indiceMaximo(l)] : modo === "muda" ? muda(l, i) : l[i]])), [tabela, modo, i, anos]);
   const cor = (z: number) => (q ? q.cores[classe(z, q.limites)] : modo === "max" ? EPOCAS.find((e) => z <= e.ate)!.cor : [...MUDA].reverse().find((e) => z >= e.de)!.cor);
-  const legenda = q ? q.cores.map((c, j) => ({ cor: c, nome: j === 0 ? `Menos de ${q.limites[0].toLocaleString("pt-PT")} %` : j === q.limites.length ? `${q.limites[j - 1]} % ou mais` : `${q.limites[j - 1].toLocaleString("pt-PT")} a ${q.limites[j].toLocaleString("pt-PT")}` })) : modo === "max" ? EPOCAS : MUDA;
+  const legenda = q ? q.cores.map((c, j) => ({ cor: c, nome: j === 0 ? `Menos de ${q.limites[0].toLocaleString("pt-PT")} %` : j === q.limites.length ? `${q.limites[j - 1]} % ou mais` : `${q.limites[j - 1].toLocaleString("pt-PT")} a ${q.limites[j].toLocaleString("pt-PT")}` })) : modo === "max" ? EPOCAS : MUDA;
   const [caixa, W] = useLargura<HTMLDivElement>(540), A = 250, max = Math.max(...p.map((z) => z ?? 0), q ? 1 : 0) * 1.08, x = (a: number) => 8 + ((a - anos[0]) / (anos[u] - anos[0])) * (W - 16), y = (z: number) => 14 + (1 - z / max) * (A - 14), pts = p.flatMap((z, j) => (z === null ? [] : [[x(anos[j]), y(z)]])), linha = pts.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join("L");
-  const txt = (z: number) => (q ? `${n1(z)} %` : n0(z)), prim = p.findIndex((z) => z !== null), ox = Math.min(W - 4, Math.max(4, x(anos[m]))), oy = p[m] === null ? 0 : y(p[m]!) - 12;
+  const txt = (z: number) => (q ? `${n1(z)} %` : n0(z)), prim = p.findIndex((z) => z !== null), ox = Math.min(W - 4, Math.max(4, x(anos[m]))), oy = p[m] === null ? 0 : y(p[m]!) - 12;
   const titulo = q ? `${q.titulo}, em ${anos[i]}` : modo === "max" ? "Quando é que cada concelho teve mais gente" : `Quem ganhou e quem perdeu gente, de ${anos[i - 1]} a ${anos[i]}`;
   return (
     <section aria-labelledby="cen-gente">
@@ -78,17 +78,17 @@ function Gente({ anos, pop, con, nome, escolher, lugar }: { anos: number[]; pop:
       <div className="cen-comandos">{lugar}<div data-sem-imagem><Seletor legenda="Mapa" valor={modo} onMudar={(z) => setModo(z as Modo)} opcoes={[{ valor: "max", rotulo: "Ano com mais gente" }, { valor: "muda", rotulo: "De censo em censo" }, ...(Object.keys(QUOTAS) as Quota[]).map((z) => ({ valor: z, rotulo: QUOTAS[z].opcao }))]} /></div></div>
       <div className="cen-duas">
         <div>
-          <MapaValores valores={valores} cor={cor} rotulo={titulo} escolhido={con} aoEscolher={escolher} dica={(c, z) => (z === null ? (pop[c]?.[i] ? `Sem dados em ${anos[i]}` : "O concelho ainda não existia") : q ? `${n1(z)} % ${q.frase} em ${anos[i]}` : modo === "max" ? `Mais gente em ${z}: ${n0(pop[c][anos.indexOf(z)]!)}\nEm ${anos[u]}: ${n0(pop[c][u]!)}` : `${sinal(z)} entre ${anos[i - 1]} e ${anos[i]}\n${n0(pop[c][i - 1]!)} para ${n0(pop[c][i]!)}`)}
+          <MapaValores valores={valores} cor={cor} rotulo={titulo} escolhido={con} aoEscolher={escolher} dica={(c, z) => (z === null ? (pop[c]?.[i] ? `Sem dados em ${anos[i]}` : "O concelho ainda não existia") : q ? `${n1(z)} % ${q.frase} em ${anos[i]}` : modo === "max" ? `Mais gente em ${z}: ${n0(pop[c][anos.indexOf(z)]!)}\nEm ${anos[u]}: ${n0(pop[c][u]!)}` : `${sinal(z)} entre ${anos[i - 1]} e ${anos[i]}\n${n0(pop[c][i - 1]!)} para ${n0(pop[c][i]!)}`)}
             legenda={<p className="cen-classes">{legenda.map((e) => <span key={e.nome}><i style={{ background: e.cor }} />{e.nome}</span>)}</p>} />
           {modo !== "max" && com.length > 0 && <Correr rotulo="Censo" anos={com.map((c) => anos[c])} k={Math.max(0, com.indexOf(i))} setK={(z) => setK(com[z])} />}
         </div>
         <div aria-live="polite">
           <h3 className="cen-nome">{n}</h3>
-          <p className="cen-grande"><b>{p[i] === null ? "s/d" : <Rolo texto={txt(p[i]!)} sempre />}</b><span>{q ? `${q.frase} em ${anos[i]}` : <>habitantes em {anos[i]}{v !== null && <>, {mais(v)} em {anos[i - 1]}</>}</>}{p[m] !== null && (q ? <small>{m === i ? "É o valor mais alto de todos os censos." : `O mais alto foi em ${anos[m]}: ${txt(p[m]!)}.`}</small> : <small>{m === u ? `Nunca teve tanta gente como em ${anos[u]}.` : `Teve mais gente em ${anos[m]}: ${n0(p[m]!)}. Em ${anos[u]} tinha menos ${n1((1 - p[u]! / p[m]!) * 100)} %.`}</small>)}</span></p>
+          <p className="cen-grande"><b>{p[i] === null ? "s/d" : <Rolo texto={txt(p[i]!)} sempre />}</b><span>{q ? `${q.frase} em ${anos[i]}` : <>habitantes em {anos[i]}{v !== null && <>, {mais(v)} em {anos[i - 1]}</>}</>}{p[m] !== null && (q ? <small>{m === i ? "É o valor mais alto de todos os censos." : `O mais alto foi em ${anos[m]}: ${txt(p[m]!)}.`}</small> : <small>{m === u ? `Nunca teve tanta gente como em ${anos[u]}.` : `Teve mais gente em ${anos[m]}: ${n0(p[m]!)}. Em ${anos[u]} tinha menos ${n1((1 - p[u]! / p[m]!) * 100)} %.`}</small>)}</span></p>
           <div ref={caixa}>
             {pts.length > 0 && <svg data-denso className="cen-linha" style={{ "--cl": q ? q.cores[4] : "var(--cat-1)" } as React.CSSProperties} width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label={`${q ? q.titulo : "População"} ${emLugar(n)} em cada censo`}>
               <line className="chao" x1={0} x2={W} y1={A} y2={A} /><path className="area" d={`M${pts[0][0].toFixed(1)} ${A}L${linha}L${pts[pts.length - 1][0].toFixed(1)} ${A}Z`} /><path className="traco" d={`M${linha}`} />
-              {p.map((z, j) => z !== null && <g key={j} className="ponto" data-dica={`${anos[j]}\n${q ? `${n1(z)} % ${q.frase}` : `${n0(z)} habitantes${muda(p, j) !== null ? `\n${mais(muda(p, j)!)} em ${anos[j - 1]}` : ""}`}`} onClick={() => { if (modo === "max") setModo("muda"); setK(j); }}><rect x={x(anos[j]) - 12} y={0} width={24} height={A} /><circle cx={x(anos[j])} cy={y(z)} r={j === m ? 7 : j === i ? 6 : 3.5} className={j === m ? "max" : j === i ? "aqui" : undefined} /></g>)}
+              {p.map((z, j) => z !== null && <g key={j} className="ponto" data-dica={`${anos[j]}\n${q ? `${n1(z)} % ${q.frase}` : `${n0(z)} habitantes${muda(p, j) !== null ? `\n${mais(muda(p, j)!)} em ${anos[j - 1]}` : ""}`}`} onClick={() => { if (modo === "max") setModo("muda"); setK(j); }}><rect x={x(anos[j]) - 12} y={0} width={24} height={A} /><circle cx={x(anos[j])} cy={y(z)} r={j === m ? 7 : j === i ? 6 : 3.5} className={j === m ? "max" : j === i ? "aqui" : undefined} /></g>)}
               <text x={ox} y={oy < 12 ? 11 : oy} textAnchor={ox > W - 60 ? "end" : ox < 60 ? "start" : "middle"} className="forte">{anos[m]}</text>
               <text x={x(anos[prim])} y={A + 18} textAnchor={prim ? "middle" : "start"}>{anos[prim]}</text><text x={W - 8} y={A + 18} textAnchor="end">{anos[u]}</text>
             </svg>}
@@ -114,14 +114,14 @@ function Idades({ anos, grupos, x, pais, n, lugar }: { anos: number[]; grupos: s
           {!q ? <p className="cen-aviso">{x.p[anos.indexOf(Number(a))] ? `As idades deste concelho no censo de ${a} não batem certo com o total e ficam de fora.` : `O concelho ainda não existia em ${a}.`}</p> : (
             <svg data-denso width={W} height={H + 56} viewBox={`0 -30 ${W} ${H + 56}`} role="group" aria-label={`Pirâmide das idades ${emLugar(n)} em ${a}`}>
               {grupos.map((g, i) => { const y = H - (i + 1) * h, et = g.replace(" anos", "").replace(" - ", " a ").replace(" e mais", " ou mais"); return (
-                <g key={g} className="degrau"><rect className="alvo" x={0} y={y} width={W} height={h} data-dica={`${et} anos em ${a}\nHomens: ${n0(q[0][i])} (${n1(alvo[i])} %)\nMulheres: ${n0(q[1][i])} (${n1(alvo[G + i])} %)`} /><rect className="h" x={W / 2 - eixo / 2 - w(v[i])} y={y + 1.5} width={w(v[i])} height={h - 3} rx={3} /><rect className="m" x={W / 2 + eixo / 2} y={y + 1.5} width={w(v[G + i])} height={h - 3} rx={3} /><text x={W / 2} y={y + h / 2 + 4} textAnchor="middle">{estreito ? et.replace(" ou mais", "+").replace(" a ", "-") : et}</text></g>); })}
+                <g key={g} className="degrau"><rect className="alvo" x={0} y={y} width={W} height={h} data-dica={`${et} anos em ${a}\nHomens: ${n0(q[0][i])} (${n1(alvo[i])} %)\nMulheres: ${n0(q[1][i])} (${n1(alvo[G + i])} %)`} /><rect className="h" x={W / 2 - eixo / 2 - w(v[i])} y={y + 1.5} width={w(v[i])} height={h - 3} rx={3} /><rect className="m" x={W / 2 + eixo / 2} y={y + 1.5} width={w(v[G + i])} height={h - 3} rx={3} /><text x={W / 2} y={y + h / 2 + 4} textAnchor="middle">{estreito ? et.replace(" ou mais", "+").replace(" a ", "-") : et}</text></g>); })}
               <path className="pais" d={contorno(-1)} /><path className="pais" d={contorno(1)} />
               <text className="t" x={W / 2 - eixo / 2} y={-12} textAnchor="end">Homens</text><text className="t" x={W / 2 + eixo / 2} y={-12}>Mulheres</text>
-              {(max > 11 ? [4, 8, 12] : [2, 4, 6]).filter((z) => z < max).map((z) => <g key={z}><text x={W / 2 - eixo / 2 - w(z)} y={H + 18} textAnchor="middle">{z} %</text><text x={W / 2 + eixo / 2 + w(z)} y={H + 18} textAnchor="middle">{z} %</text></g>)}
+              {(max > 11 ? [4, 8, 12] : [2, 4, 6]).filter((z) => z < max).map((z) => <g key={z}><text x={W / 2 - eixo / 2 - w(z)} y={H + 18} textAnchor="middle">{z} %</text><text x={W / 2 + eixo / 2 + w(z)} y={H + 18} textAnchor="middle">{z} %</text></g>)}
             </svg>)}
         </div>
         <Correr rotulo="Censo" anos={com} k={k} setK={setK} />
-        {q && <ul className="cen-partes">{[["menos de 15 anos", 0, 3], ["15 a 64 anos", 3, 13], ["65 anos ou mais", 13, G]].map(([t, de, ate]) => <li key={t as string}><b><Rolo texto={`${n1(soma(alvo, de as number, ate as number))} %`} sempre /></b><span>com {t}<small>No país: {n1(soma(alvoP, de as number, ate as number))} %</small></span></li>)}</ul>}
+        {q && <ul className="cen-partes">{[["menos de 15 anos", 0, 3], ["15 a 64 anos", 3, 13], ["65 anos ou mais", 13, G]].map(([t, de, ate]) => <li key={t as string}><b><Rolo texto={`${n1(soma(alvo, de as number, ate as number))} %`} sempre /></b><span>com {t}<small>No país: {n1(soma(alvoP, de as number, ate as number))} %</small></span></li>)}</ul>}
         <p className="cen-chave"><span><i className="h" />Homens</span><span><i className="m" />Mulheres</span><span><i className="p" />O país no mesmo ano</span></p>
       </div>
     </section>
@@ -156,8 +156,8 @@ function Civil({ anos, x, pais, n, lugar }: { anos: number[]; x: LugarCensos; pa
       <div ref={caixa} className="cen-civil">
         <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label="Estado civil em cada censo">
           {CIVIL.map((z, i) => <path key={z.nome} d={`M${pil.map((p) => `${px(p.a).toFixed(1)} ${p.y[i].toFixed(1)}`).join("L")}L${[...pil].reverse().map((p) => `${px(p.a).toFixed(1)} ${p.y[i + 1].toFixed(1)}`).join("L")}Z`} style={{ fill: z.cor }} />)}
-          {pil.map((p, i) => { const e = i ? (px(pil[i - 1].a) + px(p.a)) / 2 : 0, d = i < pil.length - 1 ? (px(p.a) + px(pil[i + 1].a)) / 2 : L; return <g key={p.a} className="faixa"><line x1={px(p.a)} x2={px(p.a)} y1={0} y2={A} /><rect x={e} y={0} width={d - e} height={A} data-dica={`${p.a}\n${CIVIL.map((z, j) => `${z.nome}: ${n1((p.c[j] / p.t) * 100)} %`).join("\n")}`} />{(i === 0 || i === pil.length - 1 || (W > 640 && [1911, 1940, 1970, 1991].includes(p.a))) && <text x={px(p.a)} y={A + 18} textAnchor={i === 0 ? "start" : i === pil.length - 1 ? "end" : "middle"}>{p.a}</text>}</g>; })}
-          {dir > 0 && ult && CIVIL.map((z, i) => { const h = ult.y[i + 1] - ult.y[i], meio = (ult.y[i] + ult.y[i + 1]) / 2; return h > 14 && <text key={z.nome} className="rot" x={L + 14} y={meio + 5}><tspan className="n">{n0((h / A) * 100)} %</tspan> {z.nome.toLowerCase().replace("separados ou ", "")}</text>; })}
+          {pil.map((p, i) => { const e = i ? (px(pil[i - 1].a) + px(p.a)) / 2 : 0, d = i < pil.length - 1 ? (px(p.a) + px(pil[i + 1].a)) / 2 : L; return <g key={p.a} className="faixa"><line x1={px(p.a)} x2={px(p.a)} y1={0} y2={A} /><rect x={e} y={0} width={d - e} height={A} data-dica={`${p.a}\n${CIVIL.map((z, j) => `${z.nome}: ${n1((p.c[j] / p.t) * 100)} %`).join("\n")}`} />{(i === 0 || i === pil.length - 1 || (W > 640 && [1911, 1940, 1970, 1991].includes(p.a))) && <text x={px(p.a)} y={A + 18} textAnchor={i === 0 ? "start" : i === pil.length - 1 ? "end" : "middle"}>{p.a}</text>}</g>; })}
+          {dir > 0 && ult && CIVIL.map((z, i) => { const h = ult.y[i + 1] - ult.y[i], meio = (ult.y[i] + ult.y[i + 1]) / 2; return h > 14 && <text key={z.nome} className="rot" x={L + 14} y={meio + 5}><tspan className="n">{n0((h / A) * 100)} %</tspan> {z.nome.toLowerCase().replace("separados ou ", "")}</text>; })}
         </svg>
         <ul className="cen-legenda">{CIVIL.map((z) => <li key={z.nome}><i style={{ background: z.cor }} />{z.nome}</li>)}</ul>
       </div>

@@ -16,7 +16,7 @@ const CORES = ["#0e9384", "#f2593d", "#8d9893", "#1764f2", "#d09a2a", "#0b8fbd",
 export function cartaoContasEstado(d: DadosContas): CartaoPartilha {
   const k = d.anos.length - 1;
   const f = [...d.funcoes].sort((a, b) => b.e[k] - a.e[k]);
-  const pct = (v: number) => `${((v / d.despesa.e[k]) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+  const pct = (v: number) => `${((v / d.despesa.e[k]) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
   return {
     titulo: `Para onde vai o dinheiro do Estado, em ${d.anos[k]}`,
     subtitulo: `Despesa das administrações públicas por função: ${euros(d.despesa.e[k] * 1e6)} no total.`,
@@ -66,7 +66,7 @@ export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
 
 export function cartaoEletricidade(d: DadosEletricidade): CartaoPartilha {
   const k = d.meses.length - 1, mes = periodoLongo(d.meses[k], "mensal").toLowerCase();
-  const p = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+  const p = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
   return {
     titulo: `De onde veio a eletricidade em ${mes}`,
     subtitulo: `${p(d.pc.RA000[k]!)} da eletricidade produzida em Portugal veio de fontes renováveis.`,
@@ -100,6 +100,6 @@ export function cartaoCausas(d: DadosCausas): CartaoPartilha {
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/causas-de-morte",
     ficheiro: `causas-de-morte-${d.anos[k]}`,
-    visual: { tipo: "barras", itens: l.map((g) => ({ nome: g.n, valor: g.anos[k], texto: `${n(g.anos[k])} · ${((g.anos[k] / total) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
+    visual: { tipo: "barras", itens: l.map((g) => ({ nome: g.n, valor: g.anos[k], texto: `${n(g.anos[k])} · ${((g.anos[k] / total) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
   };
 }

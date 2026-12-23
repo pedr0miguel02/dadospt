@@ -24,7 +24,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 const PASSO_MS = 1200;
 
 const ESPACO_FINO = " ";
-const pib = (v: number) => `${numero(v, 0)} € PPC`;
+const pib = (v: number) => `${numero(v, 0)} € PPC`;
 const pct = (v: number) => `${numero(v, 1)}${ESPACO_FINO}%`;
 
 /** Marcas "redondas" dentro de [lo, hi] (passo 1, 2, 2,5 ou 5 vezes uma potência de 10). */

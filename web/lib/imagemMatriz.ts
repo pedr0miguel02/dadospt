@@ -136,7 +136,7 @@ export async function desenharMatriz(m: Moldura, d: DadosMatriz): Promise<Blob> 
         letra(ctx, v !== null && v >= 60 ? 800 : 700, 22);
         ctx.fillStyle = c("--tinta");
         ctx.textAlign = "center";
-        ctx.fillText(v === null ? "–" : `${Math.round(v)} %`, x + celW / 2, cy + 8, celW - 8);
+        ctx.fillText(v === null ? "–" : `${Math.round(v)} %`, x + celW / 2, cy + 8, celW - 8);
       });
     });
     ctx.textAlign = "left";

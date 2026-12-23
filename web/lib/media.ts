@@ -81,14 +81,14 @@ export function analiseMedia(d: NonNullable<ReturnType<typeof dadosMedia>>): Ach
   const quantos = (i: number) => n0(d.meios.filter((x) => x[1] === i).length);
   out.push({ destaque: n0(total), texto: `Títulos registados: ${quantos(0)} de **imprensa**, ${quantos(1)} **online**, ${quantos(2)} **rádios** e ${quantos(3)} **canais de televisão**. Os restantes são distribuidores, serviços a pedido e agências.` });
   const pes = d.meios.filter((m) => m[2] === -1), on = pes.filter((m) => m[1] === 1).length;
-  out.push({ destaque: `${n1((pes.length / total) * 100)} %`, texto: `Dos títulos são de uma **pessoa singular**, sem empresa: ${n0(pes.length)}, dos quais ${n0(on)} só existem na internet.` });
+  out.push({ destaque: `${n1((pes.length / total) * 100)} %`, texto: `Dos títulos são de uma **pessoa singular**, sem empresa: ${n0(pes.length)}, dos quais ${n0(on)} só existem na internet.` });
   const g = gruposMedia(d)[0], publica = new Set(d.meios.filter((m) => m[2] >= 0 && topoDe(E, m[2]) === g.topo).map((m) => m[2]));
   out.push({ destaque: n0(g.titulos), texto: `É o maior número de títulos no mesmo grupo: **${E[g.topo].n}**${publica.size > 1 ? `, através de ${publica.size} empresas` : ""}.` });
   const donos = new Set(d.meios.map((m) => m[2]).filter((i) => i >= 0 && E[i].k === "empresa" && E[i].d.length)), so = [...donos].filter((i) => E[i].d.every(([q]) => q === -1 || (q >= 0 && E[q].k === "propria"))).length;
-  out.push({ destaque: `${n1((so / donos.size) * 100)} %`, texto: `Das ${n0(donos.size)} empresas que publicam títulos e têm o capital no portal pertencem **só a pessoas singulares**. Nas outras há pelo menos uma empresa, associação ou entidade religiosa entre os donos.` });
+  out.push({ destaque: `${n1((so / donos.size) * 100)} %`, texto: `Das ${n0(donos.size)} empresas que publicam títulos e têm o capital no portal pertencem **só a pessoas singulares**. Nas outras há pelo menos uma empresa, associação ou entidade religiosa entre os donos.` });
   const m = d.contas[0], perdas = d.contas.filter((x) => x.l < 0);
   if (m) {
-    out.push({ destaque: `${n1(m.r / 1e6)} M€`, texto: `Foram os rendimentos da **${E[m.e].n}** em ${d.ano}, os maiores entre as empresas de comunicação social aqui lidas.` });
+    out.push({ destaque: `${n1(m.r / 1e6)} M€`, texto: `Foram os rendimentos da **${E[m.e].n}** em ${d.ano}, os maiores entre as empresas de comunicação social aqui lidas.` });
     out.push({ destaque: `${perdas.length} em ${d.contas.length}`, texto: `Empresas de comunicação social com **prejuízo** em ${d.ano}, entre as sociedades anónimas e as que têm quatro ou mais títulos. O maior foi o da ${E[[...perdas].sort((a, b) => a.l - b.l)[0]?.e ?? m.e].n.replace(/\.$/, "")}.` });
   }
   return out;

@@ -5,7 +5,7 @@ import type { ContratoRecente, NomeRecente } from "@/lib/recentesTipos";
 
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short" });
 const dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
-const valor = (v: number) => (v === 0 ? "sem preço" : v < 100_000 ? `${v.toLocaleString("pt-PT")} €` : euros(v));
+const valor = (v: number) => (v === 0 ? "sem preço" : v < 100_000 ? `${v.toLocaleString("pt-PT")} €` : euros(v));
 
 export function Linhas({ contratos, nomes, concelhos, esconder }: {
   contratos: ContratoRecente[]; nomes: NomeRecente[]; concelhos: Record<string, { nome: string; slug: string }>;

@@ -23,7 +23,7 @@ import type { Visual } from "@/lib/cartaoPartilha";
 import { CORES_PARTES } from "@/lib/imagemSimuladores";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const euros = (v: number) => `${numero(v, 2)} €`;
+const euros = (v: number) => `${numero(v, 2)} €`;
 
 /** Exemplos para começar: carregam todos os campos. */
 const EXEMPLOS: { nome: string; d: Partial<DadosIUC> }[] = [
@@ -81,7 +81,7 @@ export function SimuladorIuc() {
         titulo: "Como se chega ao imposto",
         partes: r.parcelas.map((q, i) => ({
           rotulo: q.nome, valor: q.valor, texto: euros(q.valor), cor: CORES_PARTES[i % CORES_PARTES.length],
-          dentro: `${numero((q.valor / r.total) * 100, 0)} %`, detalhe: `${numero((q.valor / r.total) * 100, 1)} %`,
+          dentro: `${numero((q.valor / r.total) * 100, 0)} %`, detalhe: `${numero((q.valor / r.total) * 100, 1)} %`,
         })),
       });
     }
@@ -184,7 +184,7 @@ export function SimuladorIuc() {
             opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "sim", rotulo: "Sim" }]}
             valor={deficiencia ? "sim" : "nao"}
             onMudar={(v) => setDeficiencia(v === "sim")}
-            info={`Com um grau de incapacidade de 60 % ou mais, há isenção até ${ISENCAO_DEFICIENCIA} € por ano, num só veículo por pessoa: nas categorias A e E e, na categoria B, até 180 g/km de CO₂ (NEDC) ou 205 g/km (WLTP). Pede-se no Portal das Finanças.`}
+            info={`Com um grau de incapacidade de 60 % ou mais, há isenção até ${ISENCAO_DEFICIENCIA} € por ano, num só veículo por pessoa: nas categorias A e E e, na categoria B, até 180 g/km de CO₂ (NEDC) ou 205 g/km (WLTP). Pede-se no Portal das Finanças.`}
           />
         </div>
 

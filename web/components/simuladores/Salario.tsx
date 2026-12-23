@@ -22,7 +22,7 @@ import { Info } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
-const euros = (v: number) => `${numero(v, 2)} €`;
+const euros = (v: number) => `${numero(v, 2)} €`;
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const SITUACOES: { valor: Situacao; rotulo: string }[] = [
   { valor: "nao-casado", rotulo: "Não casado" },
@@ -140,13 +140,13 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
       { rotulo: "Subsídio de alimentação", valor: dinheiro + anual.cartao, cor: "#8fa6ea", grupo: "Trabalhador" },
       { rotulo: "Outros descontos", valor: anual.outros, cor: "#6f7a96", grupo: "Trabalhador" },
       { rotulo: "IRS retido na fonte", valor: anual.irs, cor: "#b23a26", grupo: "Estado" },
-      { rotulo: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, valor: anual.ss, cor: "#f2593d", grupo: "Estado" },
+      { rotulo: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, valor: anual.ss, cor: "#f2593d", grupo: "Estado" },
       { rotulo: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, valor: anual.ssEmpresa, cor: "#f2a48e", grupo: "Estado" },
     ].filter((f) => f.valor > 0.004).map((f) => ({
       ...f,
       texto: euros(f.valor),
-      detalhe: `${numero((f.valor / total) * 100, 1)} %`,
-      dentro: `${numero((f.valor / total) * 100, 0)} %`,
+      detalhe: `${numero((f.valor / total) * 100, 1)} %`,
+      dentro: `${numero((f.valor / total) * 100, 0)} %`,
     }));
     return {
       visual: {
@@ -671,7 +671,7 @@ function Aumento({ pessoa }: { pessoa: Pessoa }) {
         <div className="sim-bloco-destaque">
           <span className="sim-rotulo">Mais no líquido a receber, por mês</span>
           <strong><Euros v={liquidoAMais} sinal /></strong>
-          <span>{numero(parte, 0)} % dos {euros(aMais)} de aumento bruto.</span>
+          <span>{numero(parte, 0)} % dos {euros(aMais)} de aumento bruto.</span>
         </div>
         <div className="sim-bloco-tabela" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)"><table className="sim-folha">
           <thead>
@@ -804,16 +804,16 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
           <div className="sim-destino-trab">
             <dt>Trabalhador recebe</dt>
             <dd><Euros v={trabalhador} /></dd>
-            <dd className="numero-nota">{numero((trabalhador / total) * 100, 1)} % do gasto total</dd>
+            <dd className="numero-nota">{numero((trabalhador / total) * 100, 1)} % do gasto total</dd>
           </div>
           <div className="sim-destino-estado">
             <dt>O Estado recebe</dt>
             <dd><Euros v={v.estado} /></dd>
-            <dd className="numero-nota">{numero(pctEstado, 1)} % do gasto total</dd>
+            <dd className="numero-nota">{numero(pctEstado, 1)} % do gasto total</dd>
           </div>
         </dl>
         <Mosaico
-          partes={partes.map((p) => ({ id: p.chave, nome: p.nome, valor: p.valor, cor: p.azj, dica: `${p.nome}: ${euros(p.valor)} (${numero((p.valor / total) * 100, 1)} %)` }))}
+          partes={partes.map((p) => ({ id: p.chave, nome: p.nome, valor: p.valor, cor: p.azj, dica: `${p.nome}: ${euros(p.valor)} (${numero((p.valor / total) * 100, 1)} %)` }))}
           peca={peca} linhas={6} linhasTelemovel={10} destaque={em} aoPassar={setEm}
           rotulo={`De ${euros(v.custoEmpresa)} de gasto total da empresa: ${partes.map((p) => `${p.nome}, ${euros(p.valor)}`).join("; ")}.`}
         />
@@ -824,7 +824,7 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
               <span className="sim-destino-cor" style={{ background: `var(--mz-${p.azj})` }} aria-hidden="true" />
               <span className="sim-destino-nome">{p.nome}</span>
               <span className="sim-destino-valor">{euros(p.valor)}</span>
-              <span className="sim-destino-pct">{numero((p.valor / total) * 100, 1)} %</span>
+              <span className="sim-destino-pct">{numero((p.valor / total) * 100, 1)} %</span>
             </li>
           ))}
         </ul>

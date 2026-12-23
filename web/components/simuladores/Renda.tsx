@@ -50,7 +50,7 @@ export function SimuladorRenda({ coeficientes }: { coeficientes: Coef[] }) {
       rotulo: `Nova renda mensal, no máximo, em ${Y}`,
       valor: numero(nova, 2),
       sufixo: "€",
-      frase: aumento > 0 ? `Mais **${euros(aumento)}** por mês, ${euros(aumento * 12)} por ano (${numero((nova / (renda || 1) - 1) * 100, 2)} %).` : "Sem aumento.",
+      frase: aumento > 0 ? `Mais **${euros(aumento)}** por mês, ${euros(aumento * 12)} por ano (${numero((nova / (renda || 1) - 1) * 100, 2)} %).` : "Sem aumento.",
       lado: [
         { rotulo: "Renda atual", valor: euros(renda) },
         { rotulo: `Coeficiente de ${Y}`, valor: coef(ultimo.coeficiente) },

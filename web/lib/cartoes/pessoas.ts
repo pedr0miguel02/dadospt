@@ -41,7 +41,7 @@ export function cartaoEscolas(d: DadosEscolas): CartaoPartilha {
     fonte: "Fonte: DGEEC, InfoEscolas",
     endereco: "lusometro.pt/escolas",
     ficheiro: "escolas-conclusao-no-tempo-esperado",
-    visual: { tipo: "barras", itens: NIVEIS_ESCOLA.map((n) => ({ nome: n.nome, valor: u(n.id), texto: `${n1(u(n.id))} %` })) },
+    visual: { tipo: "barras", itens: NIVEIS_ESCOLA.map((n) => ({ nome: n.nome, valor: u(n.id), texto: `${n1(u(n.id))} %` })) },
   };
 }
 
@@ -89,7 +89,7 @@ export function cartaoDoacoes(d: DadosDoacoes): CartaoPartilha {
     fonte: "Fonte: Inspeção-Geral de Finanças",
     endereco: "lusometro.pt/patrimonio-doado",
     ficheiro: "patrimonio-doado",
-    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.para!, valor: x.valor, texto: `${x.valor.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €` })) },
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.para!, valor: x.valor, texto: `${x.valor.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €` })) },
   };
 }
 
@@ -170,7 +170,7 @@ export function cartaoMedicamentos(anos: { ano: string; v: number[] }[]): Cartao
     fonte: "Fonte: Portal da Transparência do SNS",
     endereco: "lusometro.pt/medicamentos",
     ficheiro: "medicamentos",
-    visual: { tipo: "barras", itens: anos.filter((_, i, l) => (l.length - 1 - i) % 2 === 0).map((x) => { const t = x.v.reduce((s, v) => s + v, 0); return { nome: x.ano, valor: t, texto: `${(t / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} M€` }; }) },
+    visual: { tipo: "barras", itens: anos.filter((_, i, l) => (l.length - 1 - i) % 2 === 0).map((x) => { const t = x.v.reduce((s, v) => s + v, 0); return { nome: x.ano, valor: t, texto: `${(t / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} M€` }; }) },
   };
 }
 
@@ -254,6 +254,6 @@ export function cartaoPoluentes(d: DadosPoluentes): CartaoPartilha {
     fonte: "Fonte: Eurostat, com o inventário nacional de emissões",
     endereco: "lusometro.pt/poluentes",
     ficheiro: "poluentes-do-ar",
-    visual: { tipo: "barras", itens: l.map(([f, v]) => ({ nome: FONTES_AR[f][0], valor: v[u], texto: `${((v[u] / t) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
+    visual: { tipo: "barras", itens: l.map(([f, v]) => ({ nome: FONTES_AR[f][0], valor: v[u], texto: `${((v[u] / t) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
   };
 }

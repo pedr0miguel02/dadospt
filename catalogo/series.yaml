@@ -13932,15 +13932,15 @@ series:
     tipo_valor: indice
     frequencia: diaria
     polaridade: neutra
-    atraso_tipico_dias: 10
+    atraso_tipico_dias: 4
     validacao: {minimo: 40, maximo: 200}
+    # Lida no próprio BCE: a cópia do BPstat chegou a ficar três semanas parada (dezembro de 2026)
     fonte:
-      adaptador: bpstat
+      adaptador: bce
       entidade: BCE
-      citacao: "Banco Central Europeu, taxa de câmbio efetiva nominal do euro face ao grupo EER-40, diária, divulgada pelo Banco de Portugal no BPstat (série 12893434)"
-      parametros: {serie: "12893434", inicio: "1999-01-01"}
-      seletor: {}
-      url_publica: https://bpstat.bportugal.pt/serie/12893434
+      citacao: "Banco Central Europeu, taxa de câmbio efetiva nominal do euro face ao grupo EER-40, diária (série EXR.D.E03.EUR.EN00.A)"
+      parametros: {fluxo: EXR, chave: D.E03.EUR.EN00.A, inicio: "1999-01-01"}
+      url_publica: https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.E03.EUR.EN00.A
     por_confirmar: false
 
   - id: mercados.competitividade

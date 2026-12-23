@@ -389,6 +389,8 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
   .ele-historico-ano { grid-template-columns: 52px minmax(0, 1fr); grid-template-areas: "data venc" "data ver" "data outros" "data part"; }
   .ele-historico-part { text-align: left; }
   .ele-tabela { font-size: 0.86rem; }
+  .ele-tabela thead th, .ele-tabela tbody th, .ele-tabela tbody td { padding-inline: 4px; }
+  .ele-tabela :is(th, td):first-child { padding-left: 0; } .ele-tabela :is(th, td):last-child { padding-right: 0; }
   .ele-nome { padding-left: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {

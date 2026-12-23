@@ -19,7 +19,7 @@ import "@/components/graficos/graficos.css";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const pct = (v: number) => (v > 0 && v < 0.05 ? "< 0,1 %" : `${n1(v)} %`);
+const pct = (v: number) => (v > 0 && v < 0.05 ? "< 0,1 %" : `${n1(v)} %`);
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 
 export function Internamentos({ d, frases }: { d: DadosInternamentos; frases: React.ReactNode }) {
@@ -207,7 +207,7 @@ function Hospitais({ d, ano }: { d: DadosInternamentos; ano: string }) {
       <p className="int-frase"><b>{nome}</b>: {n0(tot[h])} internamentos. Face ao conjunto do Continente, pesam mais {MOTIVO[d.capitulos[mais[0]][0]].nome.toLowerCase()} ({pct(parte(h, mais[0]))}, contra {pct(noPais(mais[0]))}) e menos {MOTIVO[d.capitulos[menos[0]][0]].nome.toLowerCase()} ({pct(parte(h, menos[0]))}, contra {pct(noPais(menos[0]))}).</p>
       <div ref={caixa} className="int-hosp">
         <svg data-denso width={W} height={topo + ord.length * alto + 6} viewBox={`0 0 ${W} ${topo + ord.length * alto + 6}`} role="group" aria-label={`O peso de cada motivo nos internamentos de cada hospital, com ${nome} em destaque`}>
-          {MARCAS.map((m) => <g key={m} className="marca"><line x1={x(m)} x2={x(m)} y1={topo - 6} y2={topo + ord.length * alto} /><text x={x(m)} y={12} textAnchor="middle">{m} %</text></g>)}
+          {MARCAS.map((m) => <g key={m} className="marca"><line x1={x(m)} x2={x(m)} y1={topo - 6} y2={topo + ord.length * alto} /><text x={x(m)} y={12} textAnchor="middle">{m} %</text></g>)}
           {ord.map((i, k) => {
             const m = MOTIVO[d.capitulos[i][0]];
             return (

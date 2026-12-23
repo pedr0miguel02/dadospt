@@ -62,10 +62,10 @@ export function Escolas({ inicial, anos, anosAlunos, pais, concelhos, nomes, pri
         </section>
         <section aria-labelledby="esc-mapa">
           <TituloSeccao id="esc-mapa">{info.curto}, concelho a concelho</TituloSeccao>
-          <p className="esc-frase">{(() => { const c = concelhos[concelho]?.[nivel]?.[k], d = dif(c); return c && c[1] !== null ? <>Em <b>{nomeC.get(concelho)}</b>, {n1(c[1])} % acabaram em {info.anos}{d !== null && <>, {palavras(d)}</>}.</> : <>A fonte não publica o valor {deLugar(nomeC.get(concelho) ?? "")} neste nível de ensino.</>; })()}</p>
+          <p className="esc-frase">{(() => { const c = concelhos[concelho]?.[nivel]?.[k], d = dif(c); return c && c[1] !== null ? <>Em <b>{nomeC.get(concelho)}</b>, {n1(c[1])} % acabaram em {info.anos}{d !== null && <>, {palavras(d)}</>}.</> : <>A fonte não publica o valor {deLugar(nomeC.get(concelho) ?? "")} neste nível de ensino.</>; })()}</p>
           <MapaValores continente rotulo={`${info.nome}: diferença para o esperado em cada concelho`} escolhido={concelho} aoEscolher={escolher} cor={corDiferenca}
             valores={Object.fromEntries(Object.entries(concelhos).map(([c, v]) => [c, dif(v[nivel]?.[k])]))}
-            dica={(c, v) => { const x = concelhos[c]?.[nivel]?.[k]; return v === null || !x ? "Sem valor publicado" : `Acabaram em ${info.anos}: ${n1(x[1]!)} %\nEsperado: ${n1(x[2]!)} %`; }}
+            dica={(c, v) => { const x = concelhos[c]?.[nivel]?.[k]; return v === null || !x ? "Sem valor publicado" : `Acabaram em ${info.anos}: ${n1(x[1]!)} %\nEsperado: ${n1(x[2]!)} %`; }}
             legenda={<p className="mpv-escala"><span>abaixo do esperado</span><i style={{ background: `linear-gradient(90deg, ${[-14, -7, -0.1].map(corDiferenca).join(", ")}, ${[0.1, 7, 14].map(corDiferenca).join(", ")})` }} /><span>acima</span></p>} />
         </section>
       </div>
@@ -93,9 +93,9 @@ function Nuvem({ pontos, k, concelho, nomeC, aoEscolher, media }: { pontos: Pont
         {ord.map((p) => {
           const c = p[3][k], d = dif(c)!, meu = p[2] === concelho;
           return <circle key={p[0]} r={meu ? r * 1.7 : r} style={{ transform: `translate(${x(c[2]!).toFixed(1)}px, ${y(c[1]!).toFixed(1)}px)`, fill: corDiferenca(d) }} className={meu ? "meu" : undefined}
-            data-dica={`${p[1]}\n${nomeC.get(p[2])}\nAcabaram a tempo: ${n1(c[1]!)} %\nEsperado: ${n1(c[2]!)} %`} onClick={() => aoEscolher(p[2])} />;
+            data-dica={`${p[1]}\n${nomeC.get(p[2])}\nAcabaram a tempo: ${n1(c[1]!)} %\nEsperado: ${n1(c[2]!)} %`} onClick={() => aoEscolher(p[2])} />;
         })}
-        {media !== undefined && <g className="media"><line x1={E} x2={W} y1={y(media)} y2={y(media)} /><text x={E + 6} y={y(media) - 6}>Média do Continente: {n1(media)} %</text></g>}
+        {media !== undefined && <g className="media"><line x1={E} x2={W} y1={y(media)} y2={y(media)} /><text x={E + 6} y={y(media) - 6}>Média do Continente: {n1(media)} %</text></g>}
       </svg>
       <p className="esc-eixos" aria-hidden="true"><span>↑ Acabaram a tempo, em %</span><span>Esperado, em %</span></p>
     </div>
@@ -130,9 +130,9 @@ function Lista({ lista, nivel, aoNivel, anos, anosAlunos, k, nomes, concelho, ao
                   <b>{e.nome}</b>
                   <span className="esc-alunos" data-dica={`Alunos\n${a.map((q, i) => `${anosAlunos[i]}: ${q === null ? "s/d" : n0(q)}`).join("\n")}`}>{a.map((q, i) => <i key={i} style={{ height: `${((q ?? 0) / max) * 100}%` }} />)}<em>{alunos(e) === null ? "s/d" : n0(alunos(e)!)}</em></span>
                   {c && c[1] !== null ? (
-                    <span className="esc-halter" data-dica={`${anos[nivel][k]}, ${n0(c[0] ?? 0)} alunos\nAcabaram a tempo: ${n1(c[1])} %${c[2] !== null ? `\nEsperado: ${n1(c[2])} %` : ""}`}>
+                    <span className="esc-halter" data-dica={`${anos[nivel][k]}, ${n0(c[0] ?? 0)} alunos\nAcabaram a tempo: ${n1(c[1])} %${c[2] !== null ? `\nEsperado: ${n1(c[2])} %` : ""}`}>
                       {c[2] !== null && <><i className="fio" style={{ left: x(Math.min(c[1], c[2])), right: `calc(100% - ${x(Math.max(c[1], c[2]))})`, background: corDiferenca(d! > 0 ? 12 : -12) }} /><i className="esp" style={{ left: x(c[2]) }} /></>}
-                      <i className="obs" style={{ left: x(c[1]), background: d === null ? "var(--tinta)" : corDiferenca(d > 0 ? 14 : -14) }} /><em>{n1(c[1])} %</em>
+                      <i className="obs" style={{ left: x(c[1]), background: d === null ? "var(--tinta)" : corDiferenca(d > 0 ? 14 : -14) }} /><em>{n1(c[1])} %</em>
                     </span>
                   ) : <span className="esc-sem">Poucos alunos: a fonte não publica</span>}
                   <span className="esc-anos">{(v.cte ?? []).map((q, i) => { const z = dif(q); return <i key={i} style={{ background: z === null ? "var(--superficie-2)" : corDiferenca(z) }} data-dica={`${anos[nivel][i]}\n${z === null ? "Sem valor publicado" : palavras(z)}`}>{z === null ? "" : sinal(z)}</i>; })}</span>
@@ -166,7 +166,7 @@ function Partida({ pais }: { pais: DadosEscolas["pais"] }) {
             <div key={n.id}>
               <h3>{n.nome}</h3>
               {p.anos.map((ano, i) => { const [u, v] = [p.v[i][1], q.v[i][1]]; return u === null || v === null ? null : (
-                <div key={ano} className="linha" data-dica={`${n.nome}, ${ano}\n${na}: ${n1(u)} %\n${nb}: ${n1(v)} %`}>
+                <div key={ano} className="linha" data-dica={`${n.nome}, ${ano}\n${na}: ${n1(u)} %\n${nb}: ${n1(v)} %`}>
                   <span>{ano}</span>
                   <i className="pista"><i className="fio" style={{ left: `${x(Math.min(u, v))}%`, right: `${100 - x(Math.max(u, v))}%` }} /><i className="um" style={{ left: `${x(u)}%` }} /><i className="dois" style={{ left: `${x(v)}%` }} /></i>
                   <b>{n1(Math.abs(v - u))} p.p.</b>

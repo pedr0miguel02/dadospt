@@ -115,8 +115,8 @@ export function rotuloEixo(valor: number, unidade: string, passo: number): strin
   const n = numero(valor, casas);
   if (unidade === "%" || unidade.startsWith("% ")) return `${n}${ESPACO_FINO}%`;
   // Unidade monetária no eixo, como no "%": "35 000 € PPC", "1 000 €".
-  if (unidade.startsWith("€ PPC")) return `${n} € PPC`;
-  if (unidade === "euros" || unidade.startsWith("euros por ") || unidade.startsWith("€ por ")) return `${n} €`;
+  if (unidade.startsWith("€ PPC")) return `${n} € PPC`;
+  if (unidade === "euros" || unidade.startsWith("euros por ") || unidade.startsWith("€ por ")) return `${n} €`;
   return n;
 }
 

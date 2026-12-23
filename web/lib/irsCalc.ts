@@ -252,7 +252,7 @@ function declaracao(p: ParametrosIRS, a: Agregado, titulares: Titular[], fracao:
       ? p.rendaLimite + (p.rendaLimiteBaixo - p.rendaLimite) * ((30000 - rcPorTitular) / (30000 - p.limites[0]))
       : p.rendaLimite;
   const rendas = Math.min(a.rendas * fracao * 0.15, limRenda * fracao);
-  if (rendas > 0) limitadas.push({ nome: "Renda da casa", valor: r2(rendas), detalhe: `15 %, até ${Math.round(limRenda)} €` });
+  if (rendas > 0) limitadas.push({ nome: "Renda da casa", valor: r2(rendas), detalhe: `15 %, até ${Math.round(limRenda)} €` });
   const lares = Math.min(a.lares * fracao * 0.25, 403.75 * fracao);
   if (lares > 0) limitadas.push({ nome: "Lares", valor: r2(lares), detalhe: "25 %, até 403,75 €" });
   const iva = Math.min(a.ivaFaturas * fracao, 250 * fracao);

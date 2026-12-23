@@ -5,7 +5,16 @@ Cada uma corre à parte: se uma falhar, fica a versão anterior dos seus dados e
 
 from __future__ import annotations
 
+import inspect
+import json
+import re
+from datetime import datetime
 from importlib import import_module
+from pathlib import Path
+from types import ModuleType
+from zoneinfo import ZoneInfo
+
+CATALOGO_INE = Path(__file__).resolve().parents[2] / "catalogo" / "ine-indicadores.json"
 
 # módulo: o que recolhe
 RECOLHAS = {
@@ -65,11 +74,43 @@ RECOLHAS = {
 }
 
 
+def datas_do_ine() -> dict[str, str]:
+    """A data da última atualização de cada indicador do INE, pelo catálogo que se lê todos os dias."""
+    try:
+        return {x[0]: x[6] for x in json.loads(CATALOGO_INE.read_text(encoding="utf-8"))["indicadores"]}
+    except (OSError, ValueError, KeyError, IndexError):
+        return {}
+
+
+def ine_atualizou(modulo: ModuleType, datas: dict[str, str]) -> bool:
+    """O INE atualizou algum indicador desta recolha depois da última leitura?
+
+    As recolhas do INE descansam uma a duas semanas entre leituras. Assim, quando sai um valor novo, a página não fica
+    à espera: lê-se na execução seguinte. O INE publica às 11h de Lisboa."""
+    saida = getattr(modulo, "SAIDA", None)
+    codigos = set(re.findall(r'"(00\d{5})"', inspect.getsource(modulo)))
+    if not codigos or not isinstance(saida, Path) or not saida.exists():
+        return False
+    try:
+        lido = datetime.fromisoformat(json.loads(saida.read_text(encoding="utf-8"))["atualizado"].replace("Z", "+00:00"))
+    except (ValueError, KeyError, AttributeError):
+        return False
+    if lido.tzinfo is None:
+        lido = lido.replace(tzinfo=ZoneInfo("UTC"))
+    saiu = [datetime.fromisoformat(f"{d}T11:00:00").replace(tzinfo=ZoneInfo("Europe/Lisbon")) for c, d in datas.items() if c in codigos and d]
+    return bool(saiu) and max(saiu) > lido
+
+
 def recolher(forcar: bool = False) -> dict[str, bool | None]:
     res: dict[str, bool | None] = {}
+    datas = {} if forcar else datas_do_ine()
     for modulo, descricao in RECOLHAS.items():
         try:
-            res[modulo] = import_module(f".{modulo}", __package__).recolher(forcar=forcar)
+            m = import_module(f".{modulo}", __package__)
+            novo = not forcar and ine_atualizou(m, datas)
+            if novo:
+                print(f"{descricao}: o INE atualizou desde a última leitura.")
+            res[modulo] = m.recolher(forcar=forcar or novo)
         except Exception as e:  # noqa: BLE001 — uma fonte em baixo não para as outras
             print(f"::warning::{descricao}: a recolha falhou ({str(e)[:200]}); fica a versão anterior.")
             res[modulo] = None

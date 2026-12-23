@@ -421,7 +421,7 @@ div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
 
 /* Quem vota com quem, o triângulo do voto e o plenário dia a dia */
 .orb { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); align-items: center; gap: 24px 64px; } .orb-mapa { display: block; width: 100%; height: auto; overflow: visible; }
-.orb-anel { fill: none; stroke: var(--linha); stroke-dasharray: 3 5; } .orb-fora { stroke-dasharray: none; } .orb-rotulo { font-size: 13px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.orb-anel { fill: none; stroke: var(--linha); stroke-dasharray: 3 5; } .orb-fora { stroke-dasharray: none; } .orb-rotulo { font-size: 13px; fill: var(--tinta-3); paint-order: stroke; stroke: var(--pedra); stroke-width: 5px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
 .orb-raio { stroke: var(--c, var(--tinta-3)); stroke-opacity: 0.42; stroke-linecap: round; transition: stroke-width 0.5s ease; }
 .orb-no { transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); } .orb-no[role="button"] { cursor: pointer; } .orb-no:focus { outline: none; } .orb-no:focus-visible .orb-bola { stroke-width: 6; } .orb-no[role="button"]:hover .orb-bola { stroke-width: 5; } @media (prefers-reduced-motion: reduce) { .orb-no, .orb-raio { transition: none; } }
 .orb-bola { fill: #fbfbfa; stroke: var(--c, var(--tinta-3)); stroke-width: 3; } .orb-valor { font-size: 15px; font-weight: 600; fill: var(--tinta); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--pedra); stroke-width: 4px; }

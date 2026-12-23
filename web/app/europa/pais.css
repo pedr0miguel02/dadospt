@@ -190,7 +190,7 @@
 .pep-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .pep-numero { display: grid; gap: 3px; align-content: start; }
 .pep-rotulo { font-size: 0.82rem; color: var(--tinta-2); }
-.pep-numero strong { font-size: 1.378rem; font-weight: 620; line-height: 1.15; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.pep-numero strong { font-size: clamp(1.02rem, 0.7rem + 1.5vw, 1.378rem); text-wrap: balance; font-weight: 620; line-height: 1.15; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
 .pep-numero-exp strong { color: var(--azulejo); }
 .pep-numero-imp strong { color: var(--tinta); }
 .pep-numero small { font-size: 0.8rem; color: var(--tinta-3); line-height: 1.35; }

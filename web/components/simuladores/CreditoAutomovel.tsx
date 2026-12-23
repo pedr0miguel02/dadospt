@@ -52,7 +52,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
             rotulo: "Pagamento mensal",
             valor: numero(r.pagamento1, 2),
             sufixo: "€",
-            frase: `Crédito de **${euros(r.capital)}** a ${meses} meses, com TAN de ${numero(tan, 2)} %${Number.isFinite(r.taeg) ? ` e TAEG de **${numero(r.taeg, 1)} %**` : ""}.`,
+            frase: `Crédito de **${euros(r.capital)}** a ${meses} meses, com TAN de ${numero(tan, 2)} %${Number.isFinite(r.taeg) ? ` e TAEG de **${numero(r.taeg, 1)} %**` : ""}.`,
             lado: [
               { rotulo: "Montante total a pagar (MTIC)", valor: euros(r.mtic) },
               { rotulo: "O crédito custa", valor: euros(r.mtic - r.capital) },

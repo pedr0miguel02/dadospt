@@ -18,14 +18,14 @@ export function dadosDoacoes(): DadosDoacoes | null {
   d.doacoes = d.doacoes.map((x) => ({ ...x, de: nomeEntidade(x.de), ...(x.para ? { para: nomeEntidade(x.para) } : {}) }));
   return (c = d);
 }
-const eur = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €`;
+const eur = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €`;
 
 export function analiseDoacoes(d: DadosDoacoes): Achado[] {
   const l = d.doacoes, total = l.reduce((s, x) => s + x.valor, 0), out: Achado[] = [], ord = [...l].sort((a, b) => b.valor - a.valor), im = l.filter((x) => x.tipo === "imoveis"), sv = l.filter((x) => x.valor <= 1);
   out.push({ destaque: `${l.length}`, texto: `Doações declaradas de ${Math.min(...l.map((x) => x.ano))} a ${Math.max(...l.map((x) => x.ano))}, avaliadas em **${eur(total)}** pelas próprias entidades.` });
   const m = ord.find((x) => x.para)!;
   out.push({ destaque: eur(m.valor), texto: `É a maior: **${m.de}** a ${m.para}, em ${m.ano}.` });
-  out.push({ destaque: `${Math.round((im.reduce((s, x) => s + x.valor, 0) / total) * 100)} %`, texto: `Do valor está em **terrenos e edifícios**, que são ${im.length} das ${l.length} doações.` });
+  out.push({ destaque: `${Math.round((im.reduce((s, x) => s + x.valor, 0) / total) * 100)} %`, texto: `Do valor está em **terrenos e edifícios**, que são ${im.length} das ${l.length} doações.` });
   out.push({ destaque: `${sv.length}`, texto: `Doações foram avaliadas em **um euro ou menos**: bens já sem valor contabilístico, como computadores e mobiliário usados.` });
   const b = l.filter((x) => /bombeiros/i.test(x.para ?? ""));
   out.push({ destaque: `${b.length}`, texto: `Foram para **corporações de bombeiros**, no valor de ${eur(b.reduce((s, x) => s + x.valor, 0))}.` });

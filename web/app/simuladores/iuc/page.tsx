@@ -63,7 +63,7 @@ export default function Iuc() {
               </li>
               <li>
                 Os carros exclusivamente elétricos estão isentos. As pessoas com deficiência (60 % ou mais) estão isentas até{" "}
-                {ISENCAO_DEFICIENCIA} € por ano, num só veículo.
+                {ISENCAO_DEFICIENCIA} € por ano, num só veículo.
               </li>
               <li>
                 Ficam de fora os veículos de mercadorias (categorias C e D), as embarcações de recreio (F) e as aeronaves (G), e

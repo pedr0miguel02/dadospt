@@ -48,7 +48,7 @@ export function PorConcelho({ anos, nacionalidades, nomesPais, cores, nomes, pai
       <div className="mgc-duas">
         <div>
           <MapaValores valores={valores} cor={(v) => TONS[grau(v, lim)]} rotulo="Mapa dos estrangeiros por concelho" escolhido={con} aoEscolher={(c) => { if (nome.has(c)) setCon(c); }}
-            dica={(c, v) => { const x = todos?.[c]; if (!x || v === null) return "Sem estrangeiros registados"; return modo === "peso" ? `${n1(v)} % dos estrangeiros\n${n0(x[k][ix])} ${de}, de ${n0(soma(x[k]))}` : `${n1(v)} vezes o número de ${anos[0]}\n${n0(soma(x[0]))} para ${n0(soma(x[k]))}`; }}
+            dica={(c, v) => { const x = todos?.[c]; if (!x || v === null) return "Sem estrangeiros registados"; return modo === "peso" ? `${n1(v)} % dos estrangeiros\n${n0(x[k][ix])} ${de}, de ${n0(soma(x[k]))}` : `${n1(v)} vezes o número de ${anos[0]}\n${n0(soma(x[0]))} para ${n0(soma(x[k]))}`; }}
             legenda={<p className="mgc-classes">{TONS.map((c, i) => <span key={c}><i style={{ background: c }} />{i === 0 ? `Menos de ${lim[0]}${un}` : i === lim.length ? `${lim[i - 1]}${un || " vezes"} ou mais` : `${lim[i - 1].toLocaleString("pt-PT")} a ${lim[i].toLocaleString("pt-PT")}`}</span>)}</p>} />
           <Correr anos={anos} k={k} setK={setK} />
         </div>
@@ -77,7 +77,7 @@ function Pilha({ anos, l, pais, k, setK, n, nacionalidades, nomesPais, cores, na
           <text x={0} y={A + 18}>{anos[0]}</text><text x={W} y={A + 18} textAnchor="end">{anos[u]}</text>
         </svg>
       </div>
-      <ul>{lista.map((i) => { const c = nacionalidades[i], p = t ? (l[k][i] / t) * 100 : 0; return <li key={c}><button type="button" aria-pressed={c === nac} onClick={() => setNac(c)} data-dica={`${nomesPais[c]}\n${n1(p)} % dos estrangeiros do concelho\nNo país: ${n1((pais[k][i] / tp) * 100)} %`}><i style={{ background: cores[c] }} />{c !== "OUTROS" && <BandeiraPais pais={c} largura={22} />}<span>{nomesPais[c]}</span><b>{n0(l[k][i])}</b></button></li>; })}</ul>
+      <ul>{lista.map((i) => { const c = nacionalidades[i], p = t ? (l[k][i] / t) * 100 : 0; return <li key={c}><button type="button" aria-pressed={c === nac} onClick={() => setNac(c)} data-dica={`${nomesPais[c]}\n${n1(p)} % dos estrangeiros do concelho\nNo país: ${n1((pais[k][i] / tp) * 100)} %`}><i style={{ background: cores[c] }} />{c !== "OUTROS" && <BandeiraPais pais={c} largura={22} />}<span>{nomesPais[c]}</span><b>{n0(l[k][i])}</b></button></li>; })}</ul>
     </div>
   );
 }

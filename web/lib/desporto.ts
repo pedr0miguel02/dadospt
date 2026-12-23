@@ -15,7 +15,7 @@ export function dadosDesporto(): DadosDesporto | null {
   return (c = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosDesporto) : null);
 }
 export function analiseDesporto(d: DadosDesporto): Achado[] {
-  const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }), p = (v: number) => `${Math.round(v)} %`, u = d.anos.length - 1, ano = d.anos[u], a0 = d.anos[0], T = d.praticantes.Total, mods = Object.keys(d.praticantes).filter((m) => m !== "Total" && m !== "Outras"), r: Achado[] = [];
+  const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }), p = (v: number) => `${Math.round(v)} %`, u = d.anos.length - 1, ano = d.anos[u], a0 = d.anos[0], T = d.praticantes.Total, mods = Object.keys(d.praticantes).filter((m) => m !== "Total" && m !== "Outras"), r: Achado[] = [];
   r.push({ destaque: n(soma(T[u])), texto: `Em ${ano} havia **${n(soma(T[u]))} inscrições** em federações desportivas. Em ${a0} eram ${n(soma(T[0]))}.` });
   const fut = soma(d.praticantes.Futebol[u]); r.push({ destaque: p((fut / soma(T[u])) * 100), texto: `**O futebol tem ${n(fut)} praticantes**, ${p((fut / soma(T[u])) * 100)} do total. Em ${a0} eram ${n(soma(d.praticantes.Futebol[0]))}, ${p((soma(d.praticantes.Futebol[0]) / soma(T[0])) * 100)}.` });
   r.push({ destaque: p(quota(T[u])), texto: `**${p(quota(T[u]))} dos praticantes são mulheres**; em ${a0} eram ${p(quota(T[0]))}.` });

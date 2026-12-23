@@ -390,7 +390,7 @@ export function Lua({ dados, hojeConstrucao }: { dados: DadosLua; hojeConstrucao
       <div className="lua-cartao">
         <div className="lua-corpo">
           <div className="lua-disco" ref={caixaDisco}>
-            <canvas ref={tela} role="img" aria-label={`${NOME[d.fase]}, ${d.iluminada} % do disco iluminado`} />
+            <canvas ref={tela} role="img" aria-label={`${NOME[d.fase]}, ${d.iluminada} % do disco iluminado`} />
           </div>
           <div className="lua-info" aria-live="polite">
             <p className="lua-quando">{k === iHoje ? `Hoje, ${DIA.format(dt(d.data))}` : maiuscula(DIA.format(dt(d.data)))}</p>
@@ -430,7 +430,7 @@ export function Lua({ dados, hojeConstrucao }: { dados: DadosLua; hojeConstrucao
           aria-valuemin={0}
           aria-valuemax={n - 1}
           aria-valuenow={k}
-          aria-valuetext={`${DIA.format(dt(d.data))}: ${NOME[d.fase].toLowerCase()}, ${d.iluminada} %`}
+          aria-valuetext={`${DIA.format(dt(d.data))}: ${NOME[d.fase].toLowerCase()}, ${d.iluminada} %`}
           onPointerDown={aoPressionar}
           onPointerMove={aoMover}
           onPointerUp={aoSoltar}

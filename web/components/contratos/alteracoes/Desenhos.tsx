@@ -17,10 +17,10 @@ export function Grelha({ grelha }: { grelha: ResumoAlteracoes["grelha"] }) {
   const dentro = grelha.filter((g) => g[0] >= x0 && g[0] < x1);
   return (
     <svg className="gr" viewBox={`0 0 ${L} ${A}`} role="img" aria-label="Contratos alterados pelo preço inicial e pela mudança do preço. A maior parte fica entre mais 5 e mais 50 por cento.">
-      {dentro.map(([a, v, q]) => <rect key={`${a}|${v}`} x={x(a) + 0.7} y={y(v) + 0.7} width={lado - 1.4} height={alto - 1.4} rx={2.5} className={v >= 10 ? "gr-alto" : v < 0 ? "gr-desce" : "gr-sobe"} style={{ fillOpacity: 0.14 + 0.86 * Math.sqrt(q / max) }}><title>{`${n(q)} ${q === 1 ? "contrato" : "contratos"}: de ${euros(10 ** (a / 5))} a ${euros(10 ** ((a + 1) / 5))}, ${v === y1 ? "mais de +120 %" : v === y0 ? "menos de −55 %" : `${v * 5 > 0 ? "+" : ""}${v * 5} a ${(v + 1) * 5 > 0 ? "+" : ""}${(v + 1) * 5} %`}`}</title></rect>)}
+      {dentro.map(([a, v, q]) => <rect key={`${a}|${v}`} x={x(a) + 0.7} y={y(v) + 0.7} width={lado - 1.4} height={alto - 1.4} rx={2.5} className={v >= 10 ? "gr-alto" : v < 0 ? "gr-desce" : "gr-sobe"} style={{ fillOpacity: 0.14 + 0.86 * Math.sqrt(q / max) }}><title>{`${n(q)} ${q === 1 ? "contrato" : "contratos"}: de ${euros(10 ** (a / 5))} a ${euros(10 ** ((a + 1) / 5))}, ${v === y1 ? "mais de +120 %" : v === y0 ? "menos de −55 %" : `${v * 5 > 0 ? "+" : ""}${v * 5} a ${(v + 1) * 5 > 0 ? "+" : ""}${(v + 1) * 5} %`}`}</title></rect>)}
       <line x1={e} x2={L} y1={y(-1)} y2={y(-1)} className="gr-zero" /><line x1={e} x2={L} y1={y(9)} y2={y(9)} className="gr-metade" />
       <text x={L - 4} y={y(9) - 7} textAnchor="end" className="gr-nota">mais de metade acima do preço inicial</text>
-      {[-10, 0, 10, 20].map((v) => <text key={v} x={e - 8} y={y(v - 1) + 4} textAnchor="end" className="dac-eixo">{v > 0 ? "+" : v < 0 ? "−" : ""}{Math.abs(v * 5)} %</text>)}
+      {[-10, 0, 10, 20].map((v) => <text key={v} x={e - 8} y={y(v - 1) + 4} textAnchor="end" className="dac-eixo">{v > 0 ? "+" : v < 0 ? "−" : ""}{Math.abs(v * 5)} %</text>)}
       {[[15, "1000 €"], [20, "10 mil €"], [25, "100 mil €"], [30, "1 M€"], [35, "10 M€"], [40, "100 M€"]].map(([v, t]) => <text key={t} x={x(v as number)} y={A - 12} textAnchor={v === 15 ? "start" : "middle"} className="dac-eixo">{t}</text>)}
     </svg>
   );

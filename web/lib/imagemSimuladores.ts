@@ -22,9 +22,9 @@ export function fatiasDe(partes: { id: string; nome: string; valor: number }[], 
       rotulo: p.nome,
       valor: p.valor,
       texto: `${numero(p.valor, 2)} ${unidade}`,
-      detalhe: `${numero(total > 0 ? (p.valor / total) * 100 : 0, 1)} %`,
+      detalhe: `${numero(total > 0 ? (p.valor / total) * 100 : 0, 1)} %`,
       // Dentro da barra, a percentagem sem casas, como na página (components/simuladores/Fatias.tsx)
-      dentro: `${numero(total > 0 ? (p.valor / total) * 100 : 0, 0)} %`,
+      dentro: `${numero(total > 0 ? (p.valor / total) * 100 : 0, 0)} %`,
       cor: COR_FATIA[p.id] ?? CORES_PARTES[0],
     }));
 }

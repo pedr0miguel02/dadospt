@@ -17,15 +17,15 @@ export function Concentracao({ partes, total, frase }: { partes: number[]; total
       <div className="con-grelha" aria-hidden="true">
         {Array.from({ length: 100 }, (_, q) => {
           const g = Math.max(cor(q), 0);
-          return <i key={q} className={`con-${g}${em !== null && em !== g ? " fora" : ""}`} style={{ "--con-n": q } as React.CSSProperties} onPointerEnter={() => setEm(g)} onPointerLeave={() => setEm(null)} data-dica={`${grupos[g].nome}: ${dec(grupos[g].ate - de(g))} % do valor`} />;
+          return <i key={q} className={`con-${g}${em !== null && em !== g ? " fora" : ""}`} style={{ "--con-n": q } as React.CSSProperties} onPointerEnter={() => setEm(g)} onPointerLeave={() => setEm(null)} data-dica={`${grupos[g].nome}: ${dec(grupos[g].ate - de(g))} % do valor`} />;
         })}
       </div>
       <div className="con-lado">
-        <p className="con-frase">{frase.replace("{p}", `${dec(partes[1])} %`)}</p>
+        <p className="con-frase">{frase.replace("{p}", `${dec(partes[1])} %`)}</p>
         <ul>
           {grupos.map((g, i) => (
             <li key={g.nome} className={em !== null && em !== i ? "fora" : undefined} onPointerEnter={() => setEm(i)} onPointerLeave={() => setEm(null)}>
-              <i className={`con-${i}`} aria-hidden="true" /><span>{g.nome}</span><b>{dec(g.ate - de(i))} %</b>
+              <i className={`con-${i}`} aria-hidden="true" /><span>{g.nome}</span><b>{dec(g.ate - de(i))} %</b>
             </li>
           ))}
         </ul>

@@ -68,7 +68,7 @@ function barrasVotos(cands: Candidatura[], n = 8, presidenciais = false): ItemBa
   const itens: ItemBarra[] = principais.map((c) => ({
     nome: presidenciais ? c.sigla : c.sigla,
     valor: c.pct,
-    texto: `${numero(c.pct, 1)} %`,
+    texto: `${numero(c.pct, 1)} %`,
     cor: cor(c.partidos[0]?.id ?? c.id),
     simbolos: presidenciais ? undefined : simbolosDe(c.partidos.map((p) => p.id)),
     detalhe: presidenciais ? c.nome || undefined : c.mandatos ? `${c.mandatos} ${c.mandatos === 1 ? "mandato" : "mandatos"}` : undefined,
@@ -76,7 +76,7 @@ function barrasVotos(cands: Candidatura[], n = 8, presidenciais = false): ItemBa
   const resto = cands.slice(n);
   if (resto.length) {
     const pct = resto.reduce((s, c) => s + c.pct, 0);
-    itens.push({ nome: `Outras ${resto.length} candidaturas`, valor: pct, texto: `${numero(pct, 1)} %`, cor: CINZA });
+    itens.push({ nome: `Outras ${resto.length} candidaturas`, valor: pct, texto: `${numero(pct, 1)} %`, cor: CINZA });
   }
   return itens;
 }
@@ -98,7 +98,7 @@ export function cartaoEleicaoNacional(tipo: TipoNacional): CartaoPartilha | null
   const titulo = tipo === "presidenciais"
     ? `Presidenciais de ${ano}${volta ? `, ${volta}.ª volta` : ""}: os resultados em Portugal`
     : `${NOMES_TIPO[tipo]} de ${ano}: os resultados em Portugal`;
-  const subtitulo = `${dataPorExtenso(e.data)}. Percentagens ${base}${part !== null ? `; participação de ${numero(part, 1)} %` : ""}.`;
+  const subtitulo = `${dataPorExtenso(e.data)}. Percentagens ${base}${part !== null ? `; participação de ${numero(part, 1)} %` : ""}.`;
   const total = cands.reduce((s, c) => s + c.mandatos, 0);
   // O hemiciclo só com muitos lugares (os 21 eurodeputados ficam melhor em barras, com os mandatos)
   const comHemiciclo = tipo !== "presidenciais" && total >= 100;
@@ -116,7 +116,7 @@ export function cartaoEleicaoNacional(tipo: TipoNacional): CartaoPartilha | null
         tipo: "compor",
         partes: [
           { tipo: "numeros", colunas: 2, itens: [
-            { rotulo: "Eleito", valor: eleito.sigla, detalhe: `${numero(eleito.pct, 1)} % na ${volta ?? "1"}.ª volta${eleito.nome ? `; apoio: ${eleito.nome}` : ""}`, cor: cor(eleito.partidos[0]?.id ?? eleito.id) },
+            { rotulo: "Eleito", valor: eleito.sigla, detalhe: `${numero(eleito.pct, 1)} % na ${volta ?? "1"}.ª volta${eleito.nome ? `; apoio: ${eleito.nome}` : ""}`, cor: cor(eleito.partidos[0]?.id ?? eleito.id) },
             { rotulo: "Participação", valor: part !== null ? numero(part, 1) : "—", sufixo: "%", detalhe: `Na ${volta ?? "1"}.ª volta` },
           ] },
           { tipo: "barras", coluna: volta === "2" ? "2.ª volta" : "Votos", itens: barrasVotos(cands, 8, true) },
@@ -181,7 +181,7 @@ export function cartaoRegionais(): CartaoPartilha | null {
     if (!e) return [];
     const cands = candidaturas(e.total).filter((c) => c.mandatos > 0);
     const total = cands.reduce((s, c) => s + c.mandatos, 0);
-    return [{ e, total, regiao, itens: cands.map((c): ItemBarra => ({ nome: c.sigla, valor: c.mandatos, texto: n0(c.mandatos), cor: cor(c.partidos[0]?.id ?? c.id), simbolos: simbolosDe(c.partidos.map((p) => p.id)), detalhe: `${numero(c.pct, 1)} %` })) }];
+    return [{ e, total, regiao, itens: cands.map((c): ItemBarra => ({ nome: c.sigla, valor: c.mandatos, texto: n0(c.mandatos), cor: cor(c.partidos[0]?.id ?? c.id), simbolos: simbolosDe(c.partidos.map((p) => p.id)), detalhe: `${numero(c.pct, 1)} %` })) }];
   });
   if (!partes.length) return null;
   const nomeRegiao = (r: string) => (r === "acores" ? "Açores" : "Madeira");
@@ -235,7 +235,7 @@ export function cartaoPartido(sigla: string): CartaoPartilha | null {
   const suas = d.iniciativas.filter((i) => i.autores.includes(sigla));
   const v = votosDesenho(d).iguais[sigla];
   const barras: ItemBarra[] = ps.filter((x) => x.sigla !== sigla && v[x.sigla][1] >= 50).map((x) => ({ x, pct: (v[x.sigla][0] / v[x.sigla][1]) * 100 })).sort((a, b) => b.pct - a.pct)
-    .map(({ x, pct }) => ({ nome: x.sigla, valor: pct, texto: `${Math.round(pct)} %`, cor: corDoGrupo(x.sigla), simbolos: simboloDoGrupo(x.sigla) }));
+    .map(({ x, pct }) => ({ nome: x.sigla, valor: pct, texto: `${Math.round(pct)} %`, cor: corDoGrupo(x.sigla), simbolos: simboloDoGrupo(x.sigla) }));
   return {
     titulo: `${p.nome} no Parlamento`,
     subtitulo: `Na ${d.legislatura.sigla} Legislatura, desde ${dataPorExtenso(d.legislatura.inicio)}: as propostas e quem vota da mesma forma.`,
@@ -372,7 +372,7 @@ export function cartaoOrcamento(ano?: number): CartaoPartilha | null {
   };
 }
 
-const euros = (v: number) => (v >= 1e9 ? `${numero(v / 1e9, 2)} mil milhões €` : v >= 1e6 ? `${numero(v / 1e6, 1)} milhões €` : `${n0(v)} €`);
+const euros = (v: number) => (v >= 1e9 ? `${numero(v / 1e9, 2)} mil milhões €` : v >= 1e6 ? `${numero(v / 1e6, 1)} milhões €` : `${n0(v)} €`);
 /** Um valor em euros como número grande e unidade ("1,23" e "mil milhões €"). */
 const partesEuros = (v: number): { valor: string; sufixo: string } =>
   v >= 1e9 ? { valor: numero(v / 1e9, 2), sufixo: "mil milhões €" } : v >= 1e6 ? { valor: numero(v / 1e6, 1), sufixo: "milhões €" } : { valor: n0(v), sufixo: "€" };

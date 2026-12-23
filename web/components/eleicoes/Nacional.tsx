@@ -211,7 +211,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
     const v = vencedor(rr, pr ? e.id : undefined);
     if (!v) return undefined;
     const maioria = porMandatos && totalMandatos(rr) > 1 ? maioriaAbsoluta(rr) : v.pctValidos > 50;
-    return { cores: v.cores, maioria, id: chave(v), rotulo: `${v.sigla}${v.coligacao ? ` (${v.nome.replace("Coligação ", "")})` : ""}, ${pct(v.pct)} %` };
+    return { cores: v.cores, maioria, id: chave(v), rotulo: `${v.sigla}${v.coligacao ? ` (${v.nome.replace("Coligação ", "")})` : ""}, ${pct(v.pct)} %` };
   };
   const areasDist = useMemo(() => {
     const out: Record<string, AreaMapa> = {};
@@ -343,7 +343,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                 <>
                   {pr ? (e.id.endsWith("-2") && terrValido === "PT" && !concelho ? "Eleito" : "Mais votado") : "Mais votada"}:{" "}
                   {!pr && <span className="ele-lead-simbolo"><Simbolos ids={venc.partidos.map((q) => q.id)} cores={venc.cores} soSimbolo /></span>}
-                  <strong>{venc.sigla}</strong>{pr && venc.nome ? ` (${venc.nome})` : venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
+                  <strong>{venc.sigla}</strong>{pr && venc.nome ? ` (${venc.nome})` : venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
                   {venc.mandatos && nMandatos > 1 ? ` e ${venc.mandatos} de ${nMandatos} mandatos` : ""}.
                   {pr && e.id.endsWith("-1") && venc.pctValidos <= 50 && terrValido === "PT" && !concelho ? " Nenhum candidato teve mais de metade dos votos: houve segunda volta entre os dois mais votados." : ""}
                 </>
@@ -556,10 +556,10 @@ export function Freguesias({ fregs, pr, realce, chave, onEscolher }: {
               <span className="ele-freg-venc">
                 <Simbolos ids={v.partidos.map((q) => q.id)} cores={v.cores} />
                 <span className="ele-sigla">{v.sigla}</span>
-                <span className="ele-pct">{pct(v.pct)} %</span>
+                <span className="ele-pct">{pct(v.pct)} %</span>
               </span>
             ) : <span className="ele-freg-venc">Sem resultados</span>}
-            {part !== null && <span className="ele-freg-part">Participação {pct(part)} %</span>}
+            {part !== null && <span className="ele-freg-part">Participação {pct(part)} %</span>}
           </button>
         </li>
       ))}

@@ -6,7 +6,7 @@
 .efi-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; min-width: 0; }
 .efi-filtro { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; max-width: 100%; min-width: 0; }
 .efi-filtro .lista-pendente { max-width: 100%; min-width: 0; }
-.efi-filtro .lista-botao { max-width: 100%; text-align: left; }
+.efi-filtro .lista-botao { flex-wrap: nowrap; max-width: 100%; text-align: left; }
 .efi-filtro .lista-botao-valor { max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .efi-filtro[data-mudado] .lista-botao-valor { color: var(--azulejo); }
 .efi-lado { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 11px; border: 1px solid var(--linha); border-radius: 999px; background: none; color: var(--tinta-2); font: inherit; font-size: 0.86rem; cursor: pointer; transition: background-color 0.16s, color 0.16s, border-color 0.16s, scale 0.12s; }

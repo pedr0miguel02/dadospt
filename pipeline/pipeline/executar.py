@@ -179,6 +179,14 @@ def _processar(
         return
 
     juncao = armazenamento.juntar(f.observacoes, novas, momento)
+    # Um valor já guardado que a fonte entretanto passou a dar só como estimativa deixou de existir como valor oficial:
+    # sai, em vez de ficar no site um número que a fonte já não publica
+    recebidos = {o.periodo for o in novas}
+    retirados = {o.periodo for o in juncao.observacoes if o.periodo in estimados and o.periodo not in recebidos}
+    if retirados:
+        juncao.observacoes = [o for o in juncao.observacoes if o.periodo not in retirados]
+        juncao.retirados = sorted(retirados)
+        resultado.avisos.append(f"passaram a estimativa na fonte e saíram: {', '.join(juncao.retirados)}")
     f.observacoes = juncao.observacoes
     assinatura = armazenamento.assinatura(d)
     revisoes = armazenamento.revisoes_da_fonte(f, juncao.revisoes, assinatura)

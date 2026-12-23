@@ -46,7 +46,7 @@ export function BolhasMudanca({ itens, formatar, rotulo }: { itens: Mudou[]; for
   const margem = Math.min(largura * 0.075, 58) + 4;
   const xDe = (p: number) => margem + ((posicao(p) - ESQ) / (DIR - ESQ)) * (largura - 2 * margem);
   const a = bolhas.find((b) => b.m.chave === ativa);
-  const variacao = (b: (typeof bolhas)[number]) => (b.nova ? "não existia no ano anterior" : `${b.pct >= 0 ? "mais" : "menos"} ${Math.abs(b.pct).toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(b.pct) < 10 ? 1 : 0 })} %`);
+  const variacao = (b: (typeof bolhas)[number]) => (b.nova ? "não existia no ano anterior" : `${b.pct >= 0 ? "mais" : "menos"} ${Math.abs(b.pct).toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(b.pct) < 10 ? 1 : 0 })} %`);
   // As maiores levam o nome dentro, se couber
   const comNome = [...bolhas].sort((p, q) => q.r - p.r).filter((b) => b.r > 26).slice(0, 10);
   return (
@@ -59,7 +59,7 @@ export function BolhasMudanca({ itens, formatar, rotulo }: { itens: Mudou[]; for
         {MARCAS.filter((p) => largura > 560 || [-100, 0, 50, 200].includes(p)).map((p) => (
           <g key={p} className={p === 0 ? "bm-zero" : "bm-marca"}>
             <line x1={xDe(p)} x2={xDe(p)} y1={0} y2={altura} />
-            <text x={xDe(p)} y={altura + 18} textAnchor="middle">{p === 0 ? "igual" : p === 200 ? (largura > 560 ? "+200 % ou mais" : "+200 %") : `${p > 0 ? "+" : "−"}${Math.abs(p)} %`}</text>
+            <text x={xDe(p)} y={altura + 18} textAnchor="middle">{p === 0 ? "igual" : p === 200 ? (largura > 560 ? "+200 % ou mais" : "+200 %") : `${p > 0 ? "+" : "−"}${Math.abs(p)} %`}</text>
           </g>
         ))}
         {bolhas.map((b) => (

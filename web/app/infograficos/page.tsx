@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/infograficos" },
 };
 
-const pct = (v: number, casas = 1) => `${numero(v, casas)} %`;
+const pct = (v: number, casas = 1) => `${numero(v, casas)} %`;
 
 export default function Infograficos() {
   const cartao = cartaoInfograficos();
@@ -111,7 +111,7 @@ export default function Infograficos() {
                   <svg viewBox="0 0 40 16" className="etiqueta-seta"><path d="M2 8h34M30 3l6 5-6 5" /></svg>
                   <span className="etiqueta etiqueta-final"><small>{pr.ultimo}</small><span><Contador valor={pr.final} de={100} casas={2} />&nbsp;€</span></span>
                 </div>
-                <ol className="escada" aria-label={`Inflação média anual: ${pr.passos.map((s) => `${s.ano}, ${numero(s.taxa, 2)} %`).join("; ")}.`}>
+                <ol className="escada" aria-label={`Inflação média anual: ${pr.passos.map((s) => `${s.ano}, ${numero(s.taxa, 2)} %`).join("; ")}.`}>
                   {pr.passos.map((s, k) => {
                     const antes = k === 0 ? 100 : pr.passos[k - 1].valor;
                     const baixo = Math.min(antes, s.valor);
@@ -150,7 +150,7 @@ export default function Infograficos() {
               </div>
               <div className="ig-grafico">
                 <p className="ig-numero"><Contador valor={ult.v} casas={1} sinal /><span>%</span></p>
-                <ol className="barras-casas" style={{ "--zero": `${zero}%` } as React.CSSProperties} aria-label={`Variação homóloga do preço das casas: ${ca.pontos.map((x) => `${periodoCurto(x.p, "trimestral")}, ${numero(x.v, 1)} %`).join("; ")}.`}>
+                <ol className="barras-casas" style={{ "--zero": `${zero}%` } as React.CSSProperties} aria-label={`Variação homóloga do preço das casas: ${ca.pontos.map((x) => `${periodoCurto(x.p, "trimestral")}, ${numero(x.v, 1)} %`).join("; ")}.`}>
                   {ca.pontos.map((x, k) => (
                     <li key={x.p} data-ultimo={k === ca.pontos.length - 1 ? "" : undefined} style={{ "--i": k } as React.CSSProperties}>
                       <span className="barra-casa" data-neg={x.v < 0 ? "" : undefined} style={{ height: `${Math.max(0.6, esc(Math.abs(x.v)))}%`, bottom: x.v >= 0 ? `${zero}%` : `${zero - esc(-x.v)}%` }} />
@@ -211,7 +211,7 @@ export default function Infograficos() {
           return (
             <Revelar como="section" className="ig ig-renovaveis" aria-labelledby="i-renovaveis">
               <div className="ig-texto">
-                <Cabeca tema="energia-e-ambiente" nomeTema="Energia" id="i-renovaveis" titulo={`${maiuscula(numero(ult.v, 0))} % da eletricidade produzida em ${periodoLongo(ult.p, "mensal")} veio de fontes renováveis`} />
+                <Cabeca tema="energia-e-ambiente" nomeTema="Energia" id="i-renovaveis" titulo={`${maiuscula(numero(ult.v, 0))} % da eletricidade produzida em ${periodoLongo(ult.p, "mensal")} veio de fontes renováveis`} />
                 <p className="ig-frase">
                   Água, vento, sol e biomassa. Nos últimos doze meses, a parte das renováveis variou entre {pct(re.min12.v, 0)}, em{" "}
                   {periodoLongo(re.min12.p, "mensal")}, e {pct(re.max12.v, 0)}, em {periodoLongo(re.max12.p, "mensal")}: depende da chuva,
@@ -220,7 +220,7 @@ export default function Infograficos() {
                 <Fonte fonte={re.fonte} periodo={periodoLongo(ult.p, "mensal")} slug="eletricidade-renovavel" />
               </div>
               <div className="ig-grafico">
-                <ol className="baterias" aria-label={`Parte das renováveis na eletricidade produzida, mês a mês: ${re.pontos.map((x) => `${periodoCurto(x.p, "mensal")}, ${numero(x.v, 0)} %`).join("; ")}.`}>
+                <ol className="baterias" aria-label={`Parte das renováveis na eletricidade produzida, mês a mês: ${re.pontos.map((x) => `${periodoCurto(x.p, "mensal")}, ${numero(x.v, 0)} %`).join("; ")}.`}>
                   {re.pontos.map((x, k) => (
                     <li key={x.p} data-ultimo={k === re.pontos.length - 1 ? "" : undefined} style={{ "--i": k, "--v": x.v / 100 } as React.CSSProperties}>
                       <span className="bateria"><span /></span>

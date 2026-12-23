@@ -14,7 +14,7 @@ import "./territorio.css";
 export interface PartidoVoto { id: string; sigla: string; nome: string; cor: string; simbolo: [string, number, number] | null; pct: (number | null)[]; mandatos: number[] }
 export interface DadosVoto { eleicoes: { id: string; data: string; participacao: number | null }[]; partidos: PartidoVoto[]; restantes: (number | null)[]; brancos: (number | null)[]; comMandatos: boolean }
 
-const pc = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+const pc = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 
 export function VotoGrupo({ dados, nome }: { dados: DadosVoto; nome: string }) {
   const { eleicoes, partidos, restantes, brancos, comMandatos } = dados;

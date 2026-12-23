@@ -18,7 +18,7 @@ import { classesMapa } from "@/lib/escalaMapa";
 import { emLugar } from "@/lib/lugares";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const variacao = (a: number | null, b: number | null) => (a && b !== null && a >= 10 ? `${b >= a ? "+" : "−"}${n0(Math.abs(((b - a) / a) * 100))} %` : "");
+const variacao = (a: number | null, b: number | null) => (a && b !== null && a >= 10 ? `${b >= a ? "+" : "−"}${n0(Math.abs(((b - a) / a) * 100))} %` : "");
 
 export function Crime({ anos, inicial, pais, nacionais, nomes, primeiro, frases }: { anos: number[]; inicial: CrimeNoMapa; pais: CrimeNoConcelho; nacionais: Nacionais; nomes: [string, string][]; primeiro: { codigo: string; dados: CrimeNoConcelho }; frases: React.ReactNode }) {
   return (
@@ -56,7 +56,7 @@ function NoMapa({ anos, inicial, pais, nomes, primeiro }: { anos: number[]; inic
   const ordem = usaTaxa && fonte ? Object.values(fonte).filter((l) => (l[k] ?? -1) > (linha[k] ?? 0)).length + 1 : null;
   return (
     <section aria-labelledby="cri-mapa">
-      <TituloSeccao id="cri-mapa">{nomeCrime(cat)}, concelho a concelho, em {anos[k]}<Info sobre="estes crimes">São os crimes de que as polícias tiveram conhecimento, por queixa ou por ação própria, contados no concelho onde aconteceram. Um crime que ninguém comunicou não aparece. A taxa divide pelos residentes: nos concelhos com muitos turistas ou muita gente a trabalhar de fora, parece mais alta. {semConcelho >= 1 && <> Em {anos[k]}, {n0(semConcelho)} % dos crimes não têm concelho atribuído.</>}</Info></TituloSeccao>
+      <TituloSeccao id="cri-mapa">{nomeCrime(cat)}, concelho a concelho, em {anos[k]}<Info sobre="estes crimes">São os crimes de que as polícias tiveram conhecimento, por queixa ou por ação própria, contados no concelho onde aconteceram. Um crime que ninguém comunicou não aparece. A taxa divide pelos residentes: nos concelhos com muitos turistas ou muita gente a trabalhar de fora, parece mais alta. {semConcelho >= 1 && <> Em {anos[k]}, {n0(semConcelho)} % dos crimes não têm concelho atribuído.</>}</Info></TituloSeccao>
       <div className="cri-comandos" data-sem-imagem>
         <label><span>Crime</span><select value={cat} onChange={(e) => setCat(e.target.value)}><option value="total">Todos os crimes</option><optgroup label="Grandes grupos">{CRIMES.filter((c) => c.grupo === "grandes").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</optgroup><optgroup label="Crimes concretos">{CRIMES.filter((c) => c.grupo === "concretos").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</optgroup></select></label>
         <Seletor legenda="Medida" valor={usaTaxa ? "t" : "n"} onMudar={(v) => setMedida(v as "t" | "n")} opcoes={[{ valor: "t", rotulo: "Por mil habitantes", desligado: !comTaxa, ajuda: comTaxa ? undefined : "O INE não publica a taxa deste crime" }, { valor: "n", rotulo: "Número" }]} />
@@ -99,7 +99,7 @@ function NoPais({ anos, pais }: { anos: number[]; pais: CrimeNoConcelho }) {
       <TituloSeccao id="cri-pais">O país, de {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
       <div className="cri-pais">
         <AreasEmpilhadas anos={an} camadas={l.map((c) => ({ chave: c.id, nome: c.nome.split(",")[0], cor: 0, fundo: c.cor, valores: pais.n[c.id] }))} atual={k} aoMudar={setK} escolhida={so} aoEscolher={setSo} formatar={n0} rotulo="Crimes registados por grande grupo" altura={360} />
-        <ul><li className="cab"><span>{anos[k]}</span><b>{n0(t)}</b></li>{l.map((c) => <li key={c.id}><button type="button" aria-pressed={so === c.id} className={so && so !== c.id ? "fora" : undefined} onClick={() => setSo(so === c.id ? null : c.id)}><i style={{ background: c.cor }} /><span>{c.nome}</span><b>{n0(pais.n[c.id][k] ?? 0)}</b><small>{n1(((pais.n[c.id][k] ?? 0) / t) * 100)} %</small></button></li>)}</ul>
+        <ul><li className="cab"><span>{anos[k]}</span><b>{n0(t)}</b></li>{l.map((c) => <li key={c.id}><button type="button" aria-pressed={so === c.id} className={so && so !== c.id ? "fora" : undefined} onClick={() => setSo(so === c.id ? null : c.id)}><i style={{ background: c.cor }} /><span>{c.nome}</span><b>{n0(pais.n[c.id][k] ?? 0)}</b><small>{n1(((pais.n[c.id][k] ?? 0) / t) * 100)} %</small></button></li>)}</ul>
       </div>
       <h3 className="cri-sub">Oito tipos de crime</h3>
       <MiniAreas anos={an} unidade="crimes" itens={CRIMES.filter((c) => c.grupo === "concretos").map((c) => ({ nome: c.nome, cor: c.cor!, valores: pais.n[c.id].map((v) => v ?? 0) }))} />
@@ -111,7 +111,7 @@ const CONTRA: [string, string][] = [["Total", "Todos os crimes"], ["Crimes contr
 function Quem({ n }: { n: Nacionais }) {
   const anos = n.lesados.anos, [k, setK] = useState(anos.length - 1), v = (s: Nacionais["lesados"], sexo: string, c: string, i = k) => s.v[`${sexo}|${c}`]?.[i] ?? 0, vd = n.vdLesados.anos.indexOf(anos[k]);
   const linhas = [...CONTRA.map(([c, nome]) => ({ nome, vh: v(n.lesados, "H", c), vm: v(n.lesados, "M", c), sh: v(n.suspeitos, "H", c), sm: v(n.suspeitos, "M", c) })), ...(vd >= 0 ? [{ nome: "Violência doméstica entre casais", vh: n.vdLesados.v.H[vd] ?? 0, vm: n.vdLesados.v.M[vd] ?? 0, sh: n.vdSuspeitos.v.H[vd] ?? 0, sm: n.vdSuspeitos.v.M[vd] ?? 0 }] : [])];
-  const barra = (h: number, m: number, tipo: string, nome: string) => { const t = h + m || 1; return <p className="cri-dupla" data-dica={`${nome}: ${tipo}\nMulheres: ${n0(m)} (${n1((m / t) * 100)} %)\nHomens: ${n0(h)} (${n1((h / t) * 100)} %)`}><i className="m" style={{ width: `${(m / t) * 100}%` }}><b>{n0((m / t) * 100)} %</b></i><i className="h" style={{ width: `${(h / t) * 100}%` }}><b>{n0((h / t) * 100)} %</b></i></p>; };
+  const barra = (h: number, m: number, tipo: string, nome: string) => { const t = h + m || 1; return <p className="cri-dupla" data-dica={`${nome}: ${tipo}\nMulheres: ${n0(m)} (${n1((m / t) * 100)} %)\nHomens: ${n0(h)} (${n1((h / t) * 100)} %)`}><i className="m" style={{ width: `${(m / t) * 100}%` }}><b>{n0((m / t) * 100)} %</b></i><i className="h" style={{ width: `${(h / t) * 100}%` }}><b>{n0((h / t) * 100)} %</b></i></p>; };
   return (
     <section aria-labelledby="cri-quem">
       <TituloSeccao id="cri-quem">Quem sofre e quem é suspeito, em {anos[k]}<Info sobre="vítimas e suspeitos">São as pessoas identificadas pela PSP e pela GNR: as vítimas (lesadas ou ofendidas) e os suspeitos de as terem lesado. Um suspeito não é um culpado: só o tribunal condena.</Info></TituloSeccao>
@@ -168,7 +168,7 @@ function Cem({ nome, partes, cores }: { nome: string; partes: [string, number][]
   return (
     <figure>
       <figcaption>{nome}</figcaption>
-      <svg data-denso viewBox="0 0 100 100" role="group" aria-label={`${nome}: ${partes.map((p, i) => `${p[0]} ${q[i]}`).join(", ")} em cada cem`}>{celulas.map((c, i) => <rect key={i} x={(i % 10) * 10 + 0.7} y={Math.floor(i / 10) * 10 + 0.7} width={8.6} height={8.6} rx={1.8} fill={cores[c]} data-dica={`${partes[c][0]}: ${n0(partes[c][1])}\n${n1(b[c])} % dos reclusos`} />)}</svg>
+      <svg data-denso viewBox="0 0 100 100" role="group" aria-label={`${nome}: ${partes.map((p, i) => `${p[0]} ${q[i]}`).join(", ")} em cada cem`}>{celulas.map((c, i) => <rect key={i} x={(i % 10) * 10 + 0.7} y={Math.floor(i / 10) * 10 + 0.7} width={8.6} height={8.6} rx={1.8} fill={cores[c]} data-dica={`${partes[c][0]}: ${n0(partes[c][1])}\n${n1(b[c])} % dos reclusos`} />)}</svg>
       <ul>{partes.map((p, i) => <li key={p[0]}><i style={{ background: cores[i] }} /><span>{p[0]}</span><b>{b[i] < 0.95 ? n1(b[i]) : q[i]}</b></li>)}</ul>
     </figure>
   );

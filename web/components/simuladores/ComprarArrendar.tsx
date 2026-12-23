@@ -63,7 +63,7 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
   ];
 
   useImagemSimulador(() => (valido ? { visual: { tipo: "compor", partes: [
-    { tipo: "manchete", rotulo: `Casa de ${euros(p)} ou renda de ${euros(renda ?? 0)}: ao fim de ${ano} anos`, valor: numero(Math.abs(dif), 0), sufixo: "€", frase: `**${dif >= 0 ? "Quem compra" : "Quem arrenda"}** fica com mais dinheiro, com as casas a subir ${numero(casaSobe, 1)} % por ano, as rendas ${numero(rendaSobe, 1)} % e a poupança a render ${numero(poupanca, 1)} %.` },
+    { tipo: "manchete", rotulo: `Casa de ${euros(p)} ou renda de ${euros(renda ?? 0)}: ao fim de ${ano} anos`, valor: numero(Math.abs(dif), 0), sufixo: "€", frase: `**${dif >= 0 ? "Quem compra" : "Quem arrenda"}** fica com mais dinheiro, com as casas a subir ${numero(casaSobe, 1)} % por ano, as rendas ${numero(rendaSobe, 1)} % e a poupança a render ${numero(poupanca, 1)} %.` },
     { tipo: "linha", unidade: "€", grafico: "linhas", zero: true, series: [
       { nome: "Compra", cor: "#1764f2", pontos: r.anos.map((x) => [x.ano, x.comprar] as [number, number]) }, { nome: "Arrenda", cor: "#d95f3b", pontos: r.anos.map((x) => [x.ano, x.arrendar] as [number, number]) }] },
   ] } as never } : null));
@@ -74,9 +74,9 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
       <div className="sim-campos">
         <CampoValor rotulo="Preço da casa" valor={preco} onMudar={setPreco} unidade="€" casas={0} maximo={10_000_000} />
         <CampoValor rotulo="Renda de uma casa igual" valor={renda} onMudar={setRenda} unidade="€ por mês" casas={0} maximo={50_000} />
-        <Deslizador id="cra-entrada" rotulo="Entrada" valor={entrada} onMudar={setEntrada} min={0} max={100} passo={5} texto={`${entrada} %, ${euros((p * entrada) / 100)}`} />
+        <Deslizador id="cra-entrada" rotulo="Entrada" valor={entrada} onMudar={setEntrada} min={0} max={100} passo={5} texto={`${entrada} %, ${euros((p * entrada) / 100)}`} />
         <Deslizador id="cra-prazo" rotulo="Prazo do crédito" valor={prazo} onMudar={setPrazo} min={5} max={40} texto={`${prazo} anos`} />
-        <CampoValor rotulo="Taxa de juro do crédito" valor={taxa} onMudar={setTaxa} unidade="%" casas={2} maximo={20} info={`A taxa média dos novos créditos à habitação foi de ${numero(taxaMedia, 2)} % em ${mesTaxa} (Banco de Portugal).`} />
+        <CampoValor rotulo="Taxa de juro do crédito" valor={taxa} onMudar={setTaxa} unidade="%" casas={2} maximo={20} info={`A taxa média dos novos créditos à habitação foi de ${numero(taxaMedia, 2)} % em ${mesTaxa} (Banco de Portugal).`} />
         <CampoValor rotulo="IMI, condomínio, seguros e obras" valor={custos} onMudar={setCustos} unidade="€ por ano" casas={0} maximo={100_000} info="O que só o dono paga. Sobe todos os anos ao ritmo da renda." />
         <div className="sim-campo"><Seletor legenda="IMT Jovem" opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "metade", rotulo: "Um dos dois" }, { valor: "todos", rotulo: "Sim" }]} valor={jovem} onMudar={(v) => setJovem(v as Jovem)} /></div>
       </div>
@@ -103,16 +103,16 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
       </div>
       <fieldset className="cra-hipoteses smt-largo">
         <legend>As suas hipóteses, por ano</legend>
-        <Deslizador id="cra-casa" rotulo="As casas sobem" valor={casaSobe} onMudar={setCasaSobe} min={-3} max={10} passo={0.5} texto={`${numero(casaSobe, 1)} %`}
+        <Deslizador id="cra-casa" rotulo="As casas sobem" valor={casaSobe} onMudar={setCasaSobe} min={-3} max={10} passo={0.5} texto={`${numero(casaSobe, 1)} %`}
           ajuda={precos ? `O preço mediano das casas vendidas passou de ${euros(precos.valorDe)} por m² no ${precos.de} para ${euros(precos.valorAte)} no ${precos.ate} (INE).` : undefined} />
-        <Deslizador id="cra-renda" rotulo="A renda e os custos sobem" valor={rendaSobe} onMudar={setRendaSobe} min={0} max={8} passo={0.5} texto={`${numero(rendaSobe, 1)} %`}
-          ajuda={coeficiente ? `Em ${coeficiente.ano}, as rendas em vigor podem subir ${numero(coeficiente.subida, 2)} %.` : undefined} />
-        <Deslizador id="cra-poup" rotulo="A poupança rende, já sem imposto" valor={poupanca} onMudar={setPoupanca} min={0} max={8} passo={0.5} texto={`${numero(poupanca, 1)} %`} />
+        <Deslizador id="cra-renda" rotulo="A renda e os custos sobem" valor={rendaSobe} onMudar={setRendaSobe} min={0} max={8} passo={0.5} texto={`${numero(rendaSobe, 1)} %`}
+          ajuda={coeficiente ? `Em ${coeficiente.ano}, as rendas em vigor podem subir ${numero(coeficiente.subida, 2)} %.` : undefined} />
+        <Deslizador id="cra-poup" rotulo="A poupança rende, já sem imposto" valor={poupanca} onMudar={setPoupanca} min={0} max={8} passo={0.5} texto={`${numero(poupanca, 1)} %`} />
       </fieldset>
       {valido && (
         <figure className="cra-grafico smt-largo">
           <figcaption>O dinheiro de cada um ao longo dos anos. A quem compra conta-se o valor da casa menos a dívida. Carregue num ano para o escolher.</figcaption>
-          <LinhaAnos anos={r.anos.map((x) => String(x.ano))} linhas={linhas} formatar={(v) => (Math.abs(v) >= 1000 ? `${numero(v / 1000, 0)} mil €` : euros(v))} altura={290} ano={ano} aoEscolher={setAno} area={false}
+          <LinhaAnos anos={r.anos.map((x) => String(x.ano))} linhas={linhas} formatar={(v) => (Math.abs(v) >= 1000 ? `${numero(v / 1000, 0)} mil €` : euros(v))} altura={290} ano={ano} aoEscolher={setAno} area={false}
             rotulo={`Quem compra tem ${euros(a.comprar)} e quem arrenda ${euros(a.arrendar)} ao fim de ${ano} anos`} />
           <dl className="cra-contas">
             <div><dt>Valor da casa</dt><dd>{euros(a.casa)}</dd></div>

@@ -44,7 +44,7 @@ export async function Portas() {
           <p>A água em cada bacia, de norte para sul. O traço marca a média do mês desde 1990. <Link href="/albufeiras">Ver as albufeiras</Link></p>
           <ul>
             {d.bacias.map((b, k) => (
-              <li key={b.nome} style={{ "--v": b.atual / 100, "--m": b.media / 100, "--i": k } as React.CSSProperties} data-dica={`${b.nome}: ${numero(b.atual, 0)} % da capacidade\nA média deste mês desde 1990 é ${numero(b.media, 0)} %`}>
+              <li key={b.nome} style={{ "--v": b.atual / 100, "--m": b.media / 100, "--i": k } as React.CSSProperties} data-dica={`${b.nome}: ${numero(b.atual, 0)} % da capacidade\nA média deste mês desde 1990 é ${numero(b.media, 0)} %`}>
                 <i aria-hidden="true"><u /></i><b>{numero(b.atual, 0)}</b><span>{semRibeiras(b.nome)}</span>
               </li>
             ))}
@@ -105,7 +105,7 @@ export async function Portas() {
         <p>O salário médio em Portugal, numa pessoa solteira e sem filhos, depois do IRS e da Segurança Social.</p>
         <div className="prt-salario">
           {[["Líquido", mes.naConta, "azul"], ["IRS", mes.irs, "coral"], ["Segurança Social", mes.ss, "marinho"]].map(([nome, v, cor]) => (
-            <span key={nome as string} data-cor={cor} style={{ flexGrow: v as number }} data-dica={`${nome}: ${numero(v as number, 0)} €`}><b>{numero(v as number, 0)}&nbsp;€</b><small>{nome}</small></span>
+            <span key={nome as string} data-cor={cor} style={{ flexGrow: v as number }} data-dica={`${nome}: ${numero(v as number, 0)} €`}><b>{numero(v as number, 0)}&nbsp;€</b><small>{nome}</small></span>
           ))}
         </div>
         <Link href="/simuladores/salario-liquido" className="prt-mais">Fazer a sua conta</Link>

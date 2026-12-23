@@ -156,7 +156,7 @@ function Desenho({ pontos, k, leitura, eixo, conta, areas, escolas, escolhido, a
           return (
             <circle key={p.id} r={p.id === escolhido ? r * 1.9 : r} className={`csu-ponto g${n === null ? 1 : degrau(n)}`} data-fora={!on || undefined} data-escolhido={p.id === escolhido || undefined}
               style={{ transform: l ? `translate(${l[0].toFixed(1)}px, ${l[1].toFixed(1)}px)` : `translate(${esq}px, ${alto}px)`, opacity: l ? undefined : 0, pointerEvents: l ? undefined : "none" }}
-              data-dica={l ? `${p.nome}\n${nomeEscola(escolas[p.escola])}\nNota média de entrada: ${n1(n!)}${v !== null ? `\n${eixo}: ${n1(v)} %` : ""}` : undefined} onClick={() => aoEscolher(p.id)} />
+              data-dica={l ? `${p.nome}\n${nomeEscola(escolas[p.escola])}\nNota média de entrada: ${n1(n!)}${v !== null ? `\n${eixo}: ${n1(v)} %` : ""}` : undefined} onClick={() => aoEscolher(p.id)} />
           );
         })}
       </svg>
@@ -199,7 +199,7 @@ function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, e
   const cm = chaveNome(mostra), l = pontos.filter((p) => chaveNome(p.nome) === cm);
   const val = (p: PontoCurso, c: Coluna) => (c === "nota" ? p.notas[k] : p[c]);
   const ord = [...l].sort((a, b) => { const [x, y] = [val(a, por), val(b, por)]; return x === null ? 1 : y === null ? -1 : por === "desemprego" ? x - y : y - x; });
-  const barra = (p: PontoCurso, c: Coluna, max: number, min = 0) => { const v = val(p, c); return <span className="csu-cel" data-c={c}><i style={{ width: v === null ? 0 : `${Math.max(1.5, ((v - min) / (max - min)) * 100)}%` }} /><b>{v === null ? "s/d" : c === "nota" ? n1(v) : `${n1(v)} %`}</b></span>; };
+  const barra = (p: PontoCurso, c: Coluna, max: number, min = 0) => { const v = val(p, c); return <span className="csu-cel" data-c={c}><i style={{ width: v === null ? 0 : `${Math.max(1.5, ((v - min) / (max - min)) * 100)}%` }} /><b>{v === null ? "s/d" : c === "nota" ? n1(v) : `${n1(v)} %`}</b></span>; };
   return (
     <section aria-labelledby="csu-mesmo">
       <TituloSeccao id="csu-mesmo">{mostra}, escola a escola</TituloSeccao>

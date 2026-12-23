@@ -28,7 +28,7 @@ const COR_PARTE: Record<ChaveParte, string> = {
 };
 
 const MESES_CURTOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
-const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
+const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
 const pct = (v: number, casas = 1) => `${numero(v * 100, casas)} %`;
 
 /** Exemplos para começar. */
@@ -172,7 +172,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
                 info={
                   <>
                     A parte do rendimento líquido que não se gasta (não paga IVA).{" "}
-                    {dados.poupanca ? `Começa na taxa de poupança das famílias portuguesas em ${dados.poupanca.ano}, ${numero(dados.poupanca.valor, 1)} % (Eurostat).` : ""}
+                    {dados.poupanca ? `Começa na taxa de poupança das famílias portuguesas em ${dados.poupanca.ano}, ${numero(dados.poupanca.valor, 1)} % (Eurostat).` : ""}
                   </>
                 }
               />
@@ -196,11 +196,11 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
               info={
                 dados.iva ? (
                   <>
-                    Começa no IVA médio do país: em {dados.iva.ano}, o Estado cobrou {numero(dados.iva.receita / 1000, 1)} mil milhões de euros de IVA, {numero(dados.iva.valor, 1)} € por cada 100 € de consumo final ({numero(dados.iva.consumo / 1000, 1)} mil milhões, Eurostat). Muda com o que se compra: os alimentos base pagam 6 %, a restauração 13 % e a maior parte das coisas 23 %; a saúde, o ensino e as rendas não pagam IVA.
+                    Começa no IVA médio do país: em {dados.iva.ano}, o Estado cobrou {numero(dados.iva.receita / 1000, 1)} mil milhões de euros de IVA, {numero(dados.iva.valor, 1)} € por cada 100 € de consumo final ({numero(dados.iva.consumo / 1000, 1)} mil milhões, Eurostat). Muda com o que se compra: os alimentos base pagam 6 %, a restauração 13 % e a maior parte das coisas 23 %; a saúde, o ensino e as rendas não pagam IVA.
                   </>
                 ) : "A taxa normal é 23 %, a intermédia 13 % e a reduzida 6 %."
               }
-              ajuda={ivaMedio !== ivaPartida ? <button type="button" className="dia-repor" onClick={() => setIvaMedio(ivaPartida)}>Voltar ao IVA médio do país ({numero(ivaPartida, 1)} €)</button> : undefined}
+              ajuda={ivaMedio !== ivaPartida ? <button type="button" className="dia-repor" onClick={() => setIvaMedio(ivaPartida)}>Voltar ao IVA médio do país ({numero(ivaPartida, 1)} €)</button> : undefined}
             />
           </fieldset>
 
@@ -299,7 +299,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
           <p className="sim-sub">
             Cada quadrado é um dia. Os dias coloridos pagam os impostos e as contribuições, pela ordem da lista; os outros são meus.
             {diaPais !== null && dados.cargaFiscal && (
-              <> O contorno marca o dia do país: em {dados.cargaFiscal.ano}, os impostos e as contribuições foram {numero(dados.cargaFiscal.valor, 1)} % do PIB, o mesmo que trabalhar até {dataDoDia(diaPais).texto}.</>
+              <> O contorno marca o dia do país: em {dados.cargaFiscal.ano}, os impostos e as contribuições foram {numero(dados.cargaFiscal.valor, 1)} % do PIB, o mesmo que trabalhar até {dataDoDia(diaPais).texto}.</>
             )}
           </p>
           <div className="dia-legenda" role="group" aria-label="Destacar no calendário">

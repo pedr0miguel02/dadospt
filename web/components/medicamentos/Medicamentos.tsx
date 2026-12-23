@@ -17,8 +17,8 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), eur = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-const M = (v: number) => `${n0(v / 1e6)} M€`;
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), eur = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+const M = (v: number) => `${n0(v / 1e6)} M€`;
 const MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const PARTES = [{ nome: "SNS, nos hospitais", cor: "var(--med-1)" }, { nome: "SNS, nas farmácias", cor: "var(--med-2)" }, { nome: "Utentes, nas farmácias", cor: "var(--med-3)" }];
 
@@ -42,7 +42,7 @@ function Frascos({ d, anos }: { d: DadosMedicamentos; anos: { ano: string; v: [n
     <section aria-labelledby="med-despesa">
       <TituloSeccao id="med-despesa">{`Quanto se gastou em medicamentos em ${eu.ano}`}<Info sobre="esta despesa">Junta o que os hospitais do SNS gastam em medicamentos com o que se gasta nas farmácias em medicamentos comparticipados, separando o que paga o SNS do que paga o utente. Só o Continente. Não entram os medicamentos sem comparticipação, os hospitais privados nem as Regiões Autónomas. Não se descontou a inflação.</Info></TituloSeccao>
       <div className="med-topo" aria-live="polite">
-        <p className="med-total"><b><Rolo texto={M(tot[k])} sempre /></b>{ant && <span>{tot[k] >= tot[k - 1] ? "mais" : "menos"} {n1(Math.abs(tot[k] / tot[k - 1] - 1) * 100)} % do que em {ant.ano}</span>}</p>
+        <p className="med-total"><b><Rolo texto={M(tot[k])} sempre /></b>{ant && <span>{tot[k] >= tot[k - 1] ? "mais" : "menos"} {n1(Math.abs(tot[k] / tot[k - 1] - 1) * 100)} % do que em {ant.ano}</span>}</p>
         <ul>{PARTES.map((p, i) => <li key={p.nome}><i style={{ background: p.cor }} /><b>{M(eu.v[i])}</b><span>{p.nome}</span></li>)}</ul>
       </div>
       <div ref={caixa}>
@@ -81,7 +81,7 @@ function Grupos({ g, ultimo }: { g: DadosMedicamentos["grupos"]; ultimo: string 
       <div ref={caixa}>
         <div className="med-blocos" style={{ height: H }}>
           {lista.map((x, i) => { const q = r[i], g2 = q.w > 92 && q.h > 58, gg = q.w > 190 && q.h > 100; return (
-            <button key={x.id} type="button" aria-pressed={x.id === e.id} className={gg ? "grande" : undefined} onClick={() => setEleito(x.id)} style={{ left: q.x, top: q.y, width: Math.max(0, q.w - 3), height: Math.max(0, q.h - 3), background: x.cor }} data-dica={`${x.oficial}\n${M(x.v[ia])} em ${ano}\n${n1((x.v[ia] / t) * 100)} % do total`} aria-label={`${x.nome}: ${M(x.v[ia])}`}>
+            <button key={x.id} type="button" aria-pressed={x.id === e.id} className={gg ? "grande" : undefined} onClick={() => setEleito(x.id)} style={{ left: q.x, top: q.y, width: Math.max(0, q.w - 3), height: Math.max(0, q.h - 3), background: x.cor }} data-dica={`${x.oficial}\n${M(x.v[ia])} em ${ano}\n${n1((x.v[ia] / t) * 100)} % do total`} aria-label={`${x.nome}: ${M(x.v[ia])}`}>
               {g2 && <><span>{x.nome}</span><b>{M(x.v[ia])}</b>{gg && x.ex && <small>{x.ex}</small>}</>}
             </button>); })}
         </div>
@@ -114,7 +114,7 @@ function Cartela({ d }: { d: DadosMedicamentos }) {
           </svg>
           <p className="med-chave"><span><i style={{ background: "var(--med-2)" }} />Genéricos</span><span><i style={{ background: "var(--med-vazio)" }} />Outros medicamentos</span></p>
           <Correr anos={g.anos} k={k} setK={setK} />
-          <ol className="med-regioes">{regioes.map((r) => <li key={r} data-dica={`${r}\n${n1(g.quota[r][k])} % em ${g.anos[k]}\n${n1(g.quota[r][0])} % em ${g.anos[0]}`}><span>{r}</span><i><em style={{ width: `${g.quota[r][k]}%` }} /></i><b>{n1(g.quota[r][k])} %</b></li>)}</ol>
+          <ol className="med-regioes">{regioes.map((r) => <li key={r} data-dica={`${r}\n${n1(g.quota[r][k])} % em ${g.anos[k]}\n${n1(g.quota[r][0])} % em ${g.anos[0]}`}><span>{r}</span><i><em style={{ width: `${g.quota[r][k]}%` }} /></i><b>{n1(g.quota[r][k])} %</b></li>)}</ol>
         </div>
         <div ref={caixa}>
           <h3 className="med-sub">Preço médio de uma embalagem em {p.anos[j]}</h3>

@@ -35,7 +35,7 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
     return ps.map((p) => ({ ...p, x: +Math.max(26, Math.min(L - 26, p.x)).toFixed(1), y: +Math.max(26, Math.min(FAV[1] - 2, p.y)).toFixed(1) }));
   }, [partidos, por, autor]);
   const e = pontos.find((p) => p.sigla === ativo);
-  const pc = (v: number) => `${Math.round(v * 100)} %`;
+  const pc = (v: number) => `${Math.round(v * 100)} %`;
   const linha = (a: readonly [number, number], b: readonly [number, number], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   return (
     <div className="tv">

@@ -78,7 +78,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
             rotulo: `Prestação mensal${tipoTaxa === "variavel" ? ", com a taxa de hoje" : ""}`,
             valor: numero(prestacaoTotal, 2),
             sufixo: "€",
-            frase: `${modo === "novo" ? "Empréstimo de" : "Capital em dívida de"} **${euros(capital)}** a ${anos} ${anos === "1" ? "ano" : "anos"}${extra}, com taxa de **${numero(tan, 3)} %**${tipoTaxa === "variavel" && euriborEscolhida ? ` (${euriborEscolhida.nome} + spread)` : ""}.`,
+            frase: `${modo === "novo" ? "Empréstimo de" : "Capital em dívida de"} **${euros(capital)}** a ${anos} ${anos === "1" ? "ano" : "anos"}${extra}, com taxa de **${numero(tan, 3)} %**${tipoTaxa === "variavel" && euriborEscolhida ? ` (${euriborEscolhida.nome} + spread)` : ""}.`,
             lado: [
               { rotulo: `Juros até ao fim${selo > 0 ? ", com imposto do selo" : ""}`, valor: euros(plano.juros + plano.selo) },
               { rotulo: "Total a pagar, capital e juros", valor: euros(totalPagar) },
@@ -140,7 +140,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
                   Euribor
                   {euriborEscolhida && (
                     <Info sobre="a Euribor">
-                      {euriborEscolhida.nome}: <strong>{numero(euriborEscolhida.valor, 3)} %</strong>, média de {mesEuribor} (Banco Central
+                      {euriborEscolhida.nome}: <strong>{numero(euriborEscolhida.valor, 3)} %</strong>, média de {mesEuribor} (Banco Central
                       Europeu). É o indexante do contrato, revisto de tantos em tantos meses quantos os do prazo escolhido.
                     </Info>
                   )}
@@ -163,7 +163,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
               unidade="%"
               casas={2}
               maximo={30}
-              info={referencia ? `Para comparar: ${referencia.texto} foi de ${numero(referencia.valor, 2)} % (${referencia.periodo}).` : undefined}
+              info={referencia ? `Para comparar: ${referencia.texto} foi de ${numero(referencia.valor, 2)} % (${referencia.periodo}).` : undefined}
             />
           )}
           <Seletor
@@ -189,7 +189,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
               <div className="sim-conta">
                 <p className="sim-conta-linha">
                   <span>Taxa usada{tipoTaxa === "variavel" ? ` (${euriborEscolhida?.nome} + spread)` : ""}</span>
-                  <span>{numero(tan, 3)} %</span>
+                  <span>{numero(tan, 3)} %</span>
                 </p>
                 <p className="sim-conta-linha">
                   <span>No 1.º mês: juros / capital</span>
@@ -221,7 +221,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
           <div className="sim-variacao">
             <div className="sim-campo">
               <label className="sim-rotulo" htmlFor="sim-variacao">
-                Variação da taxa: <strong>{pp(variacao)}</strong> (taxa de {numero(Math.max(0, tan + variacao), 3)} %)
+                Variação da taxa: <strong>{pp(variacao)}</strong> (taxa de {numero(Math.max(0, tan + variacao), 3)} %)
               </label>
               <input
                 id="sim-variacao"
@@ -262,7 +262,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
                   return (
                     <tr key={d} data-no-periodo={d === variacao ? "" : undefined}>
                       <td className="sim-ano">{pp(d)}</td>
-                      <td>{numero(Math.max(0, tan + d), 3)} %</td>
+                      <td>{numero(Math.max(0, tan + d), 3)} %</td>
                       <td>{euros(p)}</td>
                       <td className={dif > 0 ? "sim-mais" : "sim-menos"}>{numeroComSinal(dif, 2)}{" "}€</td>
                       <td>{numeroComSinal(dif * 12, 2)}{" "}€</td>

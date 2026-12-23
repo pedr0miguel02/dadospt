@@ -9,7 +9,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import { Icone } from "./Enfeite";
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v));
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v));
 
 export function Fios({ epocas, totais, k, setK, cat, setCat }: { epocas: number[]; totais: [number, number][][]; k: number; setK: (k: number) => void; cat: number | null; setCat: (c: number | null) => void }) {
   const [caixa, W] = useLargura<HTMLDivElement>(900), N = epocas.length, passo = W / N, max = Math.max(...totais.flat().map((x) => x[1])), R = Math.min(passo * 0.62, 34), raio = (v: number) => (v ? Math.max(1.6, Math.sqrt(v / max) * R) : 0), x = (i: number) => passo * (i + 0.5), soma = (i: number) => totais[i].reduce((s, y) => s + y[1], 0), topo = Math.max(...epocas.map((_, i) => soma(i)));

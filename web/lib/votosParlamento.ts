@@ -64,7 +64,7 @@ export function diasDeVotacao(d: DadosParlamento): { data: string; a: number; r:
 }
 
 const n = (x: number) => x.toLocaleString("pt-PT");
-const pc = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)} %`;
+const pc = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)} %`;
 const e = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}`);
 
 /** O que as votações da legislatura dizem. */
@@ -136,14 +136,14 @@ export function analisePartido(d: DadosParlamento, sigla: string): Achado[] {
   if (votadas.length > 4) r.push({ destaque: `${apr.length} em ${votadas.length}`, texto: `${O} é autor de ${n(suas.length)} iniciativas, sozinho ou com outros. Das ${n(votadas.length)} já votadas, **${n(apr.length)} foram aprovadas** (${pc(apr.length, votadas.length)}).`.replace("A Iniciativa Liberal é autor", "A Iniciativa Liberal é autora").replace("sozinho ou", sigla === "IL" ? "sozinha ou" : "sozinho ou") });
   const seus = apoio(d, ps.map((p) => p.sigla), [sigla]);
   const quem = ps.map((p, i) => ({ s: p.sigla, p: seus.pct[i][0], n: seus.n[i][0] })).filter((x) => x.p !== null && x.n >= 10).sort((a, b) => b.p! - a.p!);
-  if (quem.length > 2) r.push({ destaque: `${Math.round(quem[0].p!)} %`, texto: `Quem mais vota a favor das propostas ${doPartido(sigla)} é **${oPartido(quem[0].s)}** (${Math.round(quem[0].p!)} %). Quem menos vota é ${oPartido(quem[quem.length - 1].s)} (${Math.round(quem[quem.length - 1].p!)} %).` });
+  if (quem.length > 2) r.push({ destaque: `${Math.round(quem[0].p!)} %`, texto: `Quem mais vota a favor das propostas ${doPartido(sigla)} é **${oPartido(quem[0].s)}** (${Math.round(quem[0].p!)} %). Quem menos vota é ${oPartido(quem[quem.length - 1].s)} (${Math.round(quem[quem.length - 1].p!)} %).` });
   const gv = v.por.Governo[sigla], tg = gv[0] + gv[1] + gv[2];
   if (tg >= 20) r.push({ destaque: pc(gv[0], tg), texto: `Nas ${n(tg)} votações de propostas do Governo, ${o} votou a favor em **${pc(gv[0], tg)}**, absteve-se em ${pc(gv[1], tg)} e votou contra em ${pc(gv[2], tg)}.` });
   const el = percursoEleitoral(sigla);
   const com = el.filter((x) => x.pct !== null);
   if (com.length > 1) {
     const max = com.reduce((a, b) => (b.pct! > a.pct! ? b : a)), u = com[com.length - 1];
-    r.push({ destaque: `${u.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`, texto: `Foi o que teve nas legislativas de ${u.ano}${sigla === "PSD" ? ", com o CDS-PP na AD" : sigla === "PCP" ? ", na CDU" : ""}. O melhor resultado ${doPartido(sigla)} foi em **${max.ano}**: ${max.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %.` });
+    r.push({ destaque: `${u.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`, texto: `Foi o que teve nas legislativas de ${u.ano}${sigla === "PSD" ? ", com o CDS-PP na AD" : sigla === "PCP" ? ", na CDU" : ""}. O melhor resultado ${doPartido(sigla)} foi em **${max.ano}**: ${max.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %.` });
   }
   const esc = dadosEscrutinio();
   const q = esc?.perguntas.grupos[sigla];

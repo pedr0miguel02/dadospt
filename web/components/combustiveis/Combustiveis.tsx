@@ -80,7 +80,7 @@ function Histograma({ precos, realce, classe, ambito }: { precos: number[]; real
   const { lo, n, conta, contaR, max, maxR } = caixas;
   const c = (i: number) => (lo + i) / 100;
   const legenda = (i: number) => {
-    const base = i === 0 && caixas.primeiro < c(0) ? `a ${numero(c(1) - 0.001, 3)} € ou menos` : i === n - 1 && caixas.ultimo >= c(n) ? `a ${numero(c(i), 3)} € ou mais` : `entre ${numero(c(i), 3)} e ${numero(c(i) + 0.009, 3)} €`;
+    const base = i === 0 && caixas.primeiro < c(0) ? `a ${numero(c(1) - 0.001, 3)} € ou menos` : i === n - 1 && caixas.ultimo >= c(n) ? `a ${numero(c(i), 3)} € ou mais` : `entre ${numero(c(i), 3)} e ${numero(c(i) + 0.009, 3)} €`;
     return `${numero(conta[i], 0)} ${conta[i] === 1 ? "posto" : "postos"} ${base}${realce.length ? `; ${contaR[i]} ${ambito.curto}` : ""}`;
   };
   return (

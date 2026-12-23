@@ -15,6 +15,19 @@ def test_todas_as_recolhas_se_podem_chamar_da_mesma_maneira():
     assert sem == []
 
 
+def test_le_se_logo_o_que_o_ine_atualizou(tmp_path, monkeypatch):
+    from pipeline import desporto
+
+    saida = tmp_path / "desporto.json"
+    monkeypatch.setattr(desporto, "SAIDA", saida)
+    saida.write_text('{"atualizado": "2026-12-22T06:20:00+00:00"}', encoding="utf-8")
+    assert not extras.ine_atualizou(desporto, {"0014367": "2026-12-21", "9999999": "2026-12-23"})  # nada depois da leitura
+    assert extras.ine_atualizou(desporto, {"0014367": "2026-12-22"})  # no mesmo dia, depois das 11h
+    saida.write_text('{"atualizado": "2026-12-22T14:20:00Z"}', encoding="utf-8")
+    assert not extras.ine_atualizou(desporto, {"0014367": "2026-12-22"})  # já se leu depois de sair
+    assert not extras.ine_atualizou(desporto, {})  # sem catálogo, fica o ritmo normal
+
+
 # --- Migrações (Eurostat, JSON-stat) --------------------------------------------------------------
 
 def _doc(valores, status=None):

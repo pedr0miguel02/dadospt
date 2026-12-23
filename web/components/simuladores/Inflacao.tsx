@@ -111,9 +111,9 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
               ? `Com a inflação oficial, medida pelo INE, ${montanteTexto} de ${de} valem, em ${para}, apenas **${euros(emEuros / F)}** de poder de compra.`
               : `Com a inflação oficial, medida pelo INE, com **${euros(resultado)}** em ${para} comprava-se o mesmo que com ${montanteTexto} em ${de}.`,
             lado: [
-              { rotulo: `Perda de poder de compra, ${a} a ${b}`, valor: `${numeroComSinal(-perda, 2)} %` },
-              { rotulo: `Inflação acumulada, ${a} a ${b}`, valor: `${numeroComSinal(acumulada, 2)} %` },
-              { rotulo: "Inflação média por ano", valor: `${numero(media, 2)} %` },
+              { rotulo: `Perda de poder de compra, ${a} a ${b}`, valor: `${numeroComSinal(-perda, 2)} %` },
+              { rotulo: `Inflação acumulada, ${a} a ${b}`, valor: `${numeroComSinal(acumulada, 2)} %` },
+              { rotulo: "Inflação média por ano", valor: `${numero(media, 2)} %` },
             ],
           },
           {
@@ -208,14 +208,14 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
                 {para > de ? (
                   <>
                     Com a inflação oficial, medida pelo INE, {montanteTexto} de {de} valem, em {para}, apenas{" "}
-                    <strong>{euros(emEuros / F)}</strong> de poder de compra: o dinheiro parado encolheu {numero(perda, 2)} % em{" "}
-                    {b - a} {b - a === 1 ? "ano" : "anos"}, com uma inflação acumulada de {numero(acumulada, 2)} % (média de{" "}
-                    {numero(media, 2)} % ao ano).
+                    <strong>{euros(emEuros / F)}</strong> de poder de compra: o dinheiro parado encolheu {numero(perda, 2)} % em{" "}
+                    {b - a} {b - a === 1 ? "ano" : "anos"}, com uma inflação acumulada de {numero(acumulada, 2)} % (média de{" "}
+                    {numero(media, 2)} % ao ano).
                   </>
                 ) : (
                   <>
-                    Com a inflação oficial, medida pelo INE, os preços subiram {numero(acumulada, 2)} % de {para} a {de} (média de{" "}
-                    {numero(media, 2)} % ao ano): com <strong>{euros(resultado)}</strong> em {para} comprava-se o mesmo que com{" "}
+                    Com a inflação oficial, medida pelo INE, os preços subiram {numero(acumulada, 2)} % de {para} a {de} (média de{" "}
+                    {numero(media, 2)} % ao ano): com <strong>{euros(resultado)}</strong> em {para} comprava-se o mesmo que com{" "}
                     {montanteTexto} em {de}.
                   </>
                 )}
@@ -237,15 +237,15 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
                 </div>
                 <div>
                   <dt>Perda de poder de compra<Info sobre="a perda de poder de compra">Do dinheiro parado, sem juros, de {a} a {b}.</Info></dt>
-                  <dd>{numeroComSinal(-perda, 2)} %</dd>
+                  <dd>{numeroComSinal(-perda, 2)} %</dd>
                 </div>
                 <div>
                   <dt>Inflação acumulada<Info sobre="a inflação acumulada">{acumulada >= 0 ? "Subida" : "Descida"} dos preços de {a} a {b}.</Info></dt>
-                  <dd>{numeroComSinal(acumulada, 2)} %</dd>
+                  <dd>{numeroComSinal(acumulada, 2)} %</dd>
                 </div>
                 <div>
                   <dt>Inflação média por ano<Info sobre="a inflação média por ano">Taxa que, repetida todos os anos, daria a mesma subida.</Info></dt>
-                  <dd>{numero(media, 2)} %</dd>
+                  <dd>{numero(media, 2)} %</dd>
                 </div>
               </dl>
             </>
@@ -269,7 +269,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
             {moeda === "escudos" ? euros(emEuros) : montanteEuros(emEuros)} {de < para ? "×" : "÷"} {numero(de < para ? fator : 1 / fator, 6)} = <strong>{euros(resultado)}</strong>
             <Info sobre="o fator">
               O fator {numero(F, 6)} é o produto de (1 + inflação média anual) de {a + 1} a {b}
-              {b - a > 1 ? `: (1 + ${numero(taxaDe.get(a + 1) ?? 0, 2)} %) × … × (1 + ${numero(taxaDe.get(b) ?? 0, 2)} %)` : `: 1 + ${numero(taxaDe.get(b) ?? 0, 2)} %`}.
+              {b - a > 1 ? `: (1 + ${numero(taxaDe.get(a + 1) ?? 0, 2)} %) × … × (1 + ${numero(taxaDe.get(b) ?? 0, 2)} %)` : `: 1 + ${numero(taxaDe.get(b) ?? 0, 2)} %`}.
             </Info>
           </div>
           <details className="por-distrito-valores">
@@ -291,7 +291,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
                   {passos.map((p) => (
                     <tr key={p.ano}>
                       <td className="sim-ano">{p.ano}</td>
-                      <td>{p.taxa === null ? "partida" : `${numero(p.taxa, 2)} %`}</td>
+                      <td>{p.taxa === null ? "partida" : `${numero(p.taxa, 2)} %`}</td>
                       <td>{numero(p.fator, 6)}</td>
                       <td>{euros(aoCentimo(p.valor))}</td>
                     </tr>
@@ -336,7 +336,7 @@ function TabelaIpc({ anos, de, para }: { anos: AnoIpc[]; de: number; para: numbe
           {[...anos].reverse().map((x) => (
             <tr key={x.ano} data-no-periodo={x.ano > de && x.ano <= para ? "" : undefined}>
               <td className="sim-ano">{x.ano}</td>
-              <td>{numero(x.media, 2)} %</td>
+              <td>{numero(x.media, 2)} %</td>
               <td className="sim-barra-celula" aria-hidden="true">
                 <div className="sim-barra" style={{ "--zero": `${zero}%` } as React.CSSProperties}>
                   <span
@@ -345,7 +345,7 @@ function TabelaIpc({ anos, de, para }: { anos: AnoIpc[]; de: number; para: numbe
                   />
                 </div>
               </td>
-              <td>{x.dezembro === null ? "—" : `${numero(x.dezembro, 1)} %`}</td>
+              <td>{x.dezembro === null ? "—" : `${numero(x.dezembro, 1)} %`}</td>
             </tr>
           ))}
         </tbody>

@@ -13,7 +13,7 @@ import { useLargura } from "@/lib/useLargura";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const idade = (m: number) => `${Math.floor(m / 12)} anos${m % 12 ? ` e ${m % 12} ${m % 12 === 1 ? "mês" : "meses"}` : ""}`;
-const pct = (v: number) => `${numero(v * 100, 1)} %`;
+const pct = (v: number) => `${numero(v * 100, 1)} %`;
 const MOTIVO: Record<PontoRF["motivo"], string> = {
   "sem direito": "Ainda não pode pedir a pensão", antecipada: "Reforma antecipada, com corte", "antecipada-fs": "Reforma antecipada, com dois cortes",
   longa: "Carreira muito longa, sem corte", normal: "Idade da reforma, sem corte", bonificada: "Depois da idade, com aumento",
@@ -87,7 +87,7 @@ export function SimuladorReforma({ hoje }: { hoje: { ano: number; mes: number } 
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="slider" tabIndex={0} aria-label="Idade da reforma" aria-valuemin={60} aria-valuemax={70} aria-valuenow={Math.floor(atual.idade / 12)} aria-valuetext={`${idade(atual.idade)}: ${atual.fracao === null ? "sem direito" : pct(atual.fracao)}`} data-denso=""
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); mover(e); }} onPointerMove={(e) => e.buttons && mover(e)}
               onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 12, PageDown: -12 }[e.key]; if (d) { e.preventDefault(); setEscolha(Math.max(pontos[0].idade, Math.min(840, atual.idade + d))); } }}>
-              {[0.5, 1].map((v) => <g key={v} className="smt-grelha"><line x1={0} x2={L} y1={y(v)} y2={y(v)} /><text x={0} y={y(v) - 5}>{v * 100} %</text></g>)}
+              {[0.5, 1].map((v) => <g key={v} className="smt-grelha"><line x1={0} x2={L} y1={y(v)} y2={y(v)} /><text x={0} y={y(v) - 5}>{v * 100} %</text></g>)}
               {trocos.map((t) => <path key={t[0].idade} data-motivo={t[0].motivo} d={area(t)} />)}
               {Array.from({ length: 11 }, (_, k) => k).filter((k) => L > 420 || k % 2 === 0).map((k) => <text key={k} x={x(720 + k * 12)} y={B + 18} textAnchor={k === 0 ? "start" : k === 10 ? "end" : "middle"}>{60 + k}</text>)}
               <text x={0} y={A - 6}>Idade</text>

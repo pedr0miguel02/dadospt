@@ -11,7 +11,7 @@ import { compensacao, type FimContrato as Tipo } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
-const euros = (v: number, c = 2) => `${numero(v, c)} €`;
+const euros = (v: number, c = 2) => `${numero(v, c)} €`;
 const data = (iso: string) => { const [a, m, d] = iso.split("-").map(Number); return `${d} ${["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."][m - 1]} ${a}`; };
 const duracao = (anos: number) => { const m = Math.floor(anos * 12 + 0.02), a = Math.floor(m / 12), r = m % 12; return [a ? `${a} ${a === 1 ? "ano" : "anos"}` : "", r ? `${r} ${r === 1 ? "mês" : "meses"}` : ""].filter(Boolean).join(" e ") || "menos de um mês"; };
 

@@ -185,7 +185,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
               <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:31997R1103">Regulamento (CE) n.º 1103/97 do Conselho</a>{" "}
               (artigos 4.º e 5.º).
             </li>
-            <li>Um conto eram mil escudos: 1 000$00 são {numero(escudosParaEuros(1000).arredondado, 2)} €.</li>
+            <li>Um conto eram mil escudos: 1 000$00 são {numero(escudosParaEuros(1000).arredondado, 2)} €.</li>
           </ul>
           <h3>As notas e moedas de escudo</h3>
           <p>
@@ -196,7 +196,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
           <h3>E quanto valem hoje?</h3>
           <p>
             A conversão não tem em conta a inflação: os preços subiram desde 2001, por isso {escudo(1000)} compravam nessa altura
-            bem mais do que {numero(1000 / ESCUDOS_POR_EURO, 2)} € compram hoje.{" "}
+            bem mais do que {numero(1000 / ESCUDOS_POR_EURO, 2)} € compram hoje.{" "}
             {ligacaoInflacao ? (
               <>Para atualizar um montante de 2000 ou 2001, use o <Link href={ligacaoInflacao}>simulador do poder de compra</Link>, que aceita valores em escudos.</>
             ) : null}

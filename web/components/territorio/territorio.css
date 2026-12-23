@@ -76,7 +76,7 @@
 .tc td > i.coligacao::after { content: ""; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.88); }
 .tc .tc-agora { width: 164px; padding-left: 10px; text-align: left; } .tc td.tc-agora { white-space: nowrap; } .tc td.tc-agora > span:last-child { margin-left: 8px; font-size: 0.86rem; } .tc td.tc-agora .ele-simbolos { display: inline-flex; min-width: 26px; justify-content: center; vertical-align: middle; }
 @media (max-width: 760px) {
-  .tc { border-spacing: 1.5px; font-size: 0.84rem; } .tc th:first-child { width: 104px; } .tc tbody th { line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+  .tc { border-spacing: 1.5px; font-size: 0.84rem; } .tc th:first-child { width: 104px; } .tc tbody th { line-height: 1.15; overflow-wrap: break-word; }
   .tc thead th:not(.certo):not(.tc-agora) span { display: none; } .tc thead th.certo { white-space: nowrap; font-size: 0.66rem; } .tc thead th.certo span { display: inline-block; margin: 0 -8px; }
   .tc td > i { height: 26px; border-radius: 2px; } .tc td > i.coligacao::after { top: 3px; right: 3px; width: 4px; height: 4px; }
   .tc .tc-agora { width: 34px; padding-left: 4px; } .tc thead th.tc-agora { font-size: 0; } .tc td.tc-agora > span:last-child:not(.ele-simbolos) { display: none; }

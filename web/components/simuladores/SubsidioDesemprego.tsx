@@ -11,7 +11,7 @@ import type { Regiao, Situacao } from "@/lib/salarioCalc";
 import { DURACAO_SD, IAS, subsidioDesemprego, type LimiteSD } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-const euros = (v: number, c = 2) => `${numero(v, c)} €`;
+const euros = (v: number, c = 2) => `${numero(v, c)} €`;
 const REGRA: Record<LimiteSD, string> = {
   "65": "65 % da remuneração de referência, sem chegar a nenhum limite.",
   maximo: "O valor fica no máximo, 2,5 vezes o IAS.",
@@ -49,7 +49,7 @@ export function SimuladorDesemprego() {
   const lado = r.liquidoSalario > 0 ? r.valor / r.liquidoSalario : 0;
 
   useImagemSimulador(() => (r.temDireito ? { visual: { tipo: "compor", partes: [
-    { tipo: "manchete", rotulo: "Subsídio de desemprego por mês", valor: numero(r.valor, 2), sufixo: "€", frase: `Durante **${r.dias} dias**, cerca de ${nMeses} meses.`, lado: [{ rotulo: "Salário líquido", valor: euros(r.liquidoSalario) }, { rotulo: "Do salário líquido", valor: `${numero(lado * 100, 0)} %` }] },
+    { tipo: "manchete", rotulo: "Subsídio de desemprego por mês", valor: numero(r.valor, 2), sufixo: "€", frase: `Durante **${r.dias} dias**, cerca de ${nMeses} meses.`, lado: [{ rotulo: "Salário líquido", valor: euros(r.liquidoSalario) }, { rotulo: "Do salário líquido", valor: `${numero(lado * 100, 0)} %` }] },
     { tipo: "barras", coluna: "O que decide o valor", itens: marcas.map((m) => ({ nome: m.nome, valor: m.valor, texto: euros(m.valor), cor: r.limite === m.id ? "#1764f2" : "#b9c5ee", realce: r.limite === m.id })) },
   ] } } : null));
 
@@ -81,7 +81,7 @@ export function SimuladorDesemprego() {
           <div>
             <p className="sim-rotulo">Por mês</p>
             <p className="sim-grande"><span className="numero">{numero(animado, 2)}</span><span className="unidade">€</span></p>
-            <p className="sim-grande-nota">{numero(lado * 100, 0)} % do salário líquido de {euros(r.liquidoSalario)}. {REGRA[r.limite]}</p>
+            <p className="sim-grande-nota">{numero(lado * 100, 0)} % do salário líquido de {euros(r.liquidoSalario)}. {REGRA[r.limite]}</p>
           </div>
           <div className="smt-regua">
             <span className="smt-regua-cheia" style={{ width: `${(r.valor / max) * 100}%` }} aria-hidden="true" />

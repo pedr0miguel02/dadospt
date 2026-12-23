@@ -13,7 +13,7 @@ export function MiniAreas({ anos, itens, unidade, colunas = 4 }: { anos: string[
         const v = s.valores, max = Math.max(1, ...v), y = (q: number) => 14 + (1 - q / max) * (A - 14), dif = v[0] ? ((v[u] - v[0]) / v[0]) * 100 : 0, linha = v.map((q, k) => `${k ? "L" : "M"}${x(k).toFixed(1)} ${y(q).toFixed(1)}`).join("");
         return (
           <figure key={s.nome} style={{ "--c": s.cor } as React.CSSProperties}>
-            <figcaption><span>{s.nome}</span>{s.nota && <em>{s.nota}</em>}<b>{n0(v[u])}</b><small>{dif >= 0 ? "+" : "−"}{n1(Math.abs(dif))} % face a {anos[0]}</small></figcaption>
+            <figcaption><span>{s.nome}</span>{s.nota && <em>{s.nota}</em>}<b>{n0(v[u])}</b><small>{dif >= 0 ? "+" : "−"}{n1(Math.abs(dif))} % face a {anos[0]}</small></figcaption>
             <svg data-denso viewBox={`0 0 ${W} ${A + 20}`} role="group" aria-label={`${s.nome}: ${unidade} por ano`}>
               <path d={`${linha}L${x(u).toFixed(1)} ${A}L${x(0)} ${A}Z`} className="mancha" /><path d={linha} className="linha" />
               {v.map((q, k) => <g key={k} className="ponto" data-dica={`${s.nome}\n${anos[k]}: ${n0(q)} ${unidade}`}><rect x={x(k) - W / anos.length / 2} y={0} width={W / anos.length} height={A} /><circle cx={x(k)} cy={y(q)} r={k === u ? 4.5 : 3} className={k === u ? "fim" : undefined} /></g>)}

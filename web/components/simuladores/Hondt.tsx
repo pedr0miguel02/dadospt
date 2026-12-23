@@ -191,7 +191,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
               return {
                 nome: c.sigla,
                 valor: c.pct,
-                texto: `${numero(c.pct, 1)} %`,
+                texto: `${numero(c.pct, 1)} %`,
                 cor: corDe(c),
                 simbolos: simbolos(partidosForca(l.id)),
                 detalhe: `${l.sim} ${l.sim === 1 ? "deputado" : "deputados"}${mudou && l.sim !== l.oficial ? ` (oficial: ${l.oficial})` : ""}`,

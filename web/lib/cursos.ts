@@ -47,9 +47,9 @@ export function analiseCursos(d: DadosCursos): Achado[] {
   const cheio = p.filter((x) => x.ficou !== null), todos = cheio.filter((x) => x.ficou === 100).length;
   out.push({ destaque: n0(todos), texto: `Em **${n0(todos)} dos ${n0(cheio.length)} cursos** com dez ou mais novos alunos, todos continuavam no mesmo curso um ano depois.` });
   const des = p.filter((x) => x.desemprego !== null), zero = des.filter((x) => x.desemprego === 0).length, pior = [...des].sort((x, y) => y.desemprego! - x.desemprego!)[0];
-  if (pior) out.push({ destaque: n0(zero), texto: `**${n0(zero)} dos ${n0(des.length)} cursos** com valor publicado não tinham nenhum diplomado recente inscrito nos centros de emprego. O valor mais alto é o de ${pior.nome}, ${esc(pior)}: ${n1(pior.desemprego!)} %.` });
+  if (pior) out.push({ destaque: n0(zero), texto: `**${n0(zero)} dos ${n0(des.length)} cursos** com valor publicado não tinham nenhum diplomado recente inscrito nos centros de emprego. O valor mais alto é o de ${pior.nome}, ${esc(pior)}: ${n1(pior.desemprego!)} %.` });
   const mul = p.filter((x) => x.mulheres !== null && x.inscritos >= 100).sort((x, y) => y.mulheres! - x.mulheres!), m = mul[0], h = mul[mul.length - 1];
-  if (m && h) out.push({ destaque: `${n1(m.mulheres!)} %`, texto: `Entre os cursos com 100 ou mais alunos, o que tem mais mulheres é **${m.nome}**, ${esc(m)}. O que tem menos é ${h.nome}, ${esc(h)}: ${n1(h.mulheres!)} %.` });
+  if (m && h) out.push({ destaque: `${n1(m.mulheres!)} %`, texto: `Entre os cursos com 100 ou mais alunos, o que tem mais mulheres é **${m.nome}**, ${esc(m)}. O que tem menos é ${h.nome}, ${esc(h)}: ${n1(h.mulheres!)} %.` });
   return out;
 }
 

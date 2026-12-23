@@ -18,7 +18,7 @@ import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import type { Visual } from "@/lib/cartaoPartilha";
 
-const euros = (v: number) => `${numero(v, 2)} €`;
+const euros = (v: number) => `${numero(v, 2)} €`;
 
 interface CamposTitular {
   trabalho: number | null;
@@ -124,7 +124,7 @@ export function SimuladorIrs() {
       frase: `**${estado}**.${comparar}`,
       lado: r ? [
         { rotulo: "IRS do ano", valor: euros(r.imposto) },
-        { rotulo: "Escalão do rendimento coletável", valor: `${r.escalao}.º`, sufixo: `taxa de ${numero(r.taxaMarginal, 1)} %` },
+        { rotulo: "Escalão do rendimento coletável", valor: `${r.escalao}.º`, sufixo: `taxa de ${numero(r.taxaMarginal, 1)} %` },
       ] : undefined,
     }];
     if (r) {
@@ -134,7 +134,7 @@ export function SimuladorIrs() {
         itens: [
           { nome: "Rendimento bruto", valor: r.rendimentoBruto, texto: euros(r.rendimentoBruto), cor: "#8fa6ea" },
           { nome: "Rendimento coletável", valor: r.rendimentoColetavel, texto: euros(r.rendimentoColetavel), cor: "#1764f2" },
-          { nome: "IRS do ano", valor: r.imposto, texto: euros(r.imposto), cor: "#f2593d", detalhe: `${numero(r.taxaEfetiva, 1)} % do bruto` },
+          { nome: "IRS do ano", valor: r.imposto, texto: euros(r.imposto), cor: "#f2593d", detalhe: `${numero(r.taxaEfetiva, 1)} % do bruto` },
           { nome: "Já retido", valor: r.retido, texto: euros(r.retido), cor: "#6f7a96" },
           { nome: r.saldo < 0 ? "Reembolso" : "A pagar", valor: Math.abs(r.saldo), texto: euros(Math.abs(r.saldo)), cor: r.saldo < 0 ? "#0e9384" : "#b3261e", realce: true },
         ],
@@ -143,7 +143,7 @@ export function SimuladorIrs() {
     return { visual: { tipo: "compor", partes } };
   });
 
-  const opcoesJovem = [{ valor: "nao", rotulo: "Não" }, ...JOVEM_PERCENTAGEM.map((pc, i) => ({ valor: String(i + 1), rotulo: `${i + 1}.º ano (${pc} % isento)` }))];
+  const opcoesJovem = [{ valor: "nao", rotulo: "Não" }, ...JOVEM_PERCENTAGEM.map((pc, i) => ({ valor: String(i + 1), rotulo: `${i + 1}.º ano (${pc} % isento)` }))];
 
   const camposTitular = (c: CamposTitular, set: (c: CamposTitular) => void, n: number) => (
     <fieldset className="irs-titular">
@@ -191,7 +191,7 @@ export function SimuladorIrs() {
             IRS Jovem
             <Info sobre="o IRS Jovem">
               Até aos 35 anos, quem não é dependente pode isentar parte dos rendimentos do trabalho durante dez anos de rendimentos:
-              100 % no 1.º ano, 75 % do 2.º ao 4.º, 50 % do 5.º ao 7.º e 25 % do 8.º ao 10.º, até {numero(55 * p.ias, 2)} € isentos por
+              100 % no 1.º ano, 75 % do 2.º ao 4.º, 50 % do 5.º ao 7.º e 25 % do 8.º ao 10.º, até {numero(55 * p.ias, 2)} € isentos por
               ano (55 vezes o IAS). Os anos contam-se desde o primeiro ano com rendimentos de trabalho, sem contar os anos como
               dependente. A parte isenta conta para a taxa do resto.
             </Info>
@@ -280,7 +280,7 @@ export function SimuladorIrs() {
               <CampoValor rotulo="Educação" valor={educacao} onMudar={setEducacao} unidade="€" casas={0}
                 info="Creche, escola, propinas, explicações em estabelecimentos reconhecidos, manuais e refeições escolares. Deduzem 30 %, até 800 €." />
               <CampoValor rotulo="Renda da casa" valor={rendas} onMudar={setRendas} unidade="€" casas={0}
-                info={`Rendas da habitação permanente, com contrato registado. Deduzem 15 %, até ${p.rendaLimite} € (até ${p.rendaLimiteBaixo} € para rendimentos mais baixos, a descer até aos 30 000 € de rendimento coletável).`} />
+                info={`Rendas da habitação permanente, com contrato registado. Deduzem 15 %, até ${p.rendaLimite} € (até ${p.rendaLimiteBaixo} € para rendimentos mais baixos, a descer até aos 30 000 € de rendimento coletável).`} />
             </div>
             <div className="sim-linha">
               <CampoValor rotulo="Lares" valor={lares} onMudar={setLares} unidade="€" casas={0}
@@ -342,7 +342,7 @@ function Conta({ r, conjunta = false }: { r: ResultadoIRS; conjunta?: boolean })
       {r.isentoJovem > 0 && <p className="sim-conta-linha"><span>Isento pelo IRS Jovem</span><span>− {euros(r.isentoJovem)}</span></p>}
       <p className="sim-conta-linha"><span>Dedução específica</span><span>− {euros(r.deducaoEspecifica)}</span></p>
       {r.minimoExistencia > 0 && <p className="sim-conta-linha"><span>Mínimo de existência</span><span>− {euros(r.minimoExistencia)}</span></p>}
-      <p className="sim-conta-linha irs-forte"><span>Rendimento coletável <small className="iuc-detalhe">{r.escalao}.º escalão{conjunta ? " (com metade do rendimento)" : ""}, taxa de {numero(r.taxaMarginal, 1)} %</small></span><span>{euros(r.rendimentoColetavel)}</span></p>
+      <p className="sim-conta-linha irs-forte"><span>Rendimento coletável <small className="iuc-detalhe">{r.escalao}.º escalão{conjunta ? " (com metade do rendimento)" : ""}, taxa de {numero(r.taxaMarginal, 1)} %</small></span><span>{euros(r.rendimentoColetavel)}</span></p>
       <p className="sim-conta-linha"><span>Coleta</span><span>{euros(r.coleta)}</span></p>
       {r.adicional > 0 && <p className="sim-conta-linha"><span>Taxa adicional de solidariedade</span><span>+ {euros(r.adicional)}</span></p>}
       {r.deducoes.map((d) => (
@@ -351,7 +351,7 @@ function Conta({ r, conjunta = false }: { r: ResultadoIRS; conjunta?: boolean })
       {r.cortadoPeloLimite > 0 && (
         <p className="sim-conta-linha"><span>Acima do limite global das deduções <small className="iuc-detalhe">até {euros(r.limiteGlobal ?? 0)}</small></span><span>+ {euros(r.cortadoPeloLimite)}</span></p>
       )}
-      <p className="sim-conta-linha irs-forte"><span>IRS do ano <small className="iuc-detalhe">{numero(r.taxaEfetiva, 1)} % do rendimento bruto</small></span><span>{euros(r.imposto)}</span></p>
+      <p className="sim-conta-linha irs-forte"><span>IRS do ano <small className="iuc-detalhe">{numero(r.taxaEfetiva, 1)} % do rendimento bruto</small></span><span>{euros(r.imposto)}</span></p>
       <p className="sim-conta-linha"><span>Já retido</span><span>− {euros(r.retido)}</span></p>
       <p className="sim-conta-linha"><span>{r.saldo < 0 ? "Reembolso" : "A pagar"}</span><span>{euros(Math.abs(r.saldo))}</span></p>
     </div>
@@ -382,9 +382,9 @@ function Escaloes({ ano, escalao }: { ano: AnoIRS; escalao: number }) {
           <tbody>
             {linhas.map((l, i) => (
               <tr key={i} data-atual={i + 1 === escalao || undefined}>
-                <th scope="row">{l.de === null ? `Até ${numero(l.ate!, 0)} €` : l.ate === null ? `Mais de ${numero(l.de, 0)} €` : `${numero(l.de, 0)} € a ${numero(l.ate, 0)} €`}</th>
-                <td className="numero">{numero(l.taxa, 1)} %</td>
-                <td className="numero">{l.media === null ? "–" : `${numero(l.media, 3)} %`}</td>
+                <th scope="row">{l.de === null ? `Até ${numero(l.ate!, 0)} €` : l.ate === null ? `Mais de ${numero(l.de, 0)} €` : `${numero(l.de, 0)} € a ${numero(l.ate, 0)} €`}</th>
+                <td className="numero">{numero(l.taxa, 1)} %</td>
+                <td className="numero">{l.media === null ? "–" : `${numero(l.media, 3)} %`}</td>
               </tr>
             ))}
           </tbody>

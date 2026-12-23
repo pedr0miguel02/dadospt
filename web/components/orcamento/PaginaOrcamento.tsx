@@ -122,7 +122,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
                   <small><b>{n(p.aprovadas)}</b> de {n(p.apresentadas)} {p.apresentadas === 1 ? "aprovada" : "aprovadas"}</small>
                 </span>
                 {total > 0 ? (
-                  <span className="oe-sentido" role="img" aria-label={`${p.sigla}: ${pct(p.favor, total)} % a favor, ${pct(p.abstencao, total)} % abstenção, ${pct(p.contra, total)} % contra, em ${n(total)} votações`}>
+                  <span className="oe-sentido" role="img" aria-label={`${p.sigla}: ${pct(p.favor, total)} % a favor, ${pct(p.abstencao, total)} % abstenção, ${pct(p.contra, total)} % contra, em ${n(total)} votações`}>
                     <span className="oe-sentido-barra" aria-hidden="true">
                       {(["favor", "abstencao", "contra"] as const).map((s) => p[s] > 0 && <span key={s} data-sentido={s} style={{ flexGrow: p[s] }} />)}
                     </span>
@@ -183,7 +183,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
                         role="cell"
                         data-forte={v !== null && v >= 60 ? "" : undefined}
                         style={v === null ? undefined : ({ "--p": `${Math.round(v)}%` } as React.CSSProperties)}
-                        title={v === null ? undefined : `${a} votou a favor de ${Math.round(v)} % das propostas do ${b} (${n(c!.n)} votações)`}
+                        title={v === null ? undefined : `${a} votou a favor de ${Math.round(v)} % das propostas do ${b} (${n(c!.n)} votações)`}
                       >
                         {v === null ? "–" : `${Math.round(v)} %`}
                       </span>

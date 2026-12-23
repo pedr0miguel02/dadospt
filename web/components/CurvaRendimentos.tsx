@@ -37,7 +37,7 @@ export function CurvaRendimentos({ dias, prazos }: { dias: CurvaDia[]; prazos: s
         {marcas.map((v) => (
           <g key={v}>
             <line className="cr-grelha" x1={M.e} x2={W - M.d} y1={y(v)} y2={y(v)} />
-            <text className="cr-eixo" x={M.e - 8} y={y(v) + 4} textAnchor="end">{fmt(v).replace(/,00$/, "")} %</text>
+            <text className="cr-eixo" x={M.e - 8} y={y(v) + 4} textAnchor="end">{fmt(v).replace(/,00$/, "")} %</text>
           </g>
         ))}
         {lo < 0 && <line className="cr-zero" x1={M.e} x2={W - M.d} y1={y(0)} y2={y(0)} />}
@@ -51,7 +51,7 @@ export function CurvaRendimentos({ dias, prazos }: { dias: CurvaDia[]; prazos: s
               <path className="cr-linha" d={caminho(d.valores)} pathLength={1} />
               {d.valores.map((v, k) => v !== null && (
                 <circle key={k} className="cr-ponto" cx={x(k)} cy={y(v)} r={i === 0 ? 4.5 : 3}>
-                  <title>{`${prazos[k]}, ${dataLonga(d.data)}: ${fmt(v)} %`}</title>
+                  <title>{`${prazos[k]}, ${dataLonga(d.data)}: ${fmt(v)} %`}</title>
                 </circle>
               ))}
             </g>

@@ -496,6 +496,13 @@ def test_bce_estimativas_nao_entram_e_provisorios_ficam_assinalados():
     assert [(o.periodo, o.provisorio) for o in obs][-2:] == [("2026-08", False), ("2026-09", True)]
 
 
+def test_bce_fins_de_semana_sem_valor_ficam_de_fora():
+    csv_ = "KEY,FREQ,CURRENCY,TIME_PERIOD,OBS_VALUE,OBS_STATUS\n" \
+           "EXR.D.E03,D,E03,2026-12-11,125.0791,A\nEXR.D.E03,D,E03,2026-12-12,,M\nEXR.D.E03,D,E03,2026-12-14,124.7025,A\n"
+    t = bce.obter(_cliente(lambda r: httpx.Response(200, text=csv_)), {"fluxo": "EXR", "chave": "D.E03.EUR.EN00.A"}, _ctx(None))
+    assert [o.periodo for o in selecionar(t, {}, "diaria")] == ["2026-12-11", "2026-12-14"]
+
+
 def test_bce_pedido_condicional_304():
     desde = datetime(2026, 10, 1, 7, tzinfo=timezone.utc)
 

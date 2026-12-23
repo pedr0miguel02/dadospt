@@ -10,7 +10,7 @@ import { numero } from "@/lib/formato";
 import "./territorio.css";
 
 const MARCAS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
-const pc = (v: number) => `${numero(v, v < 10 ? 1 : 0)} %`;
+const pc = (v: number) => `${numero(v, v < 10 ? 1 : 0)} %`;
 
 export function PesoNoPais({ populacao, itens }: { populacao: number; itens: PesoPais[] }) {
   const comValor = itens.filter((i) => i.peso > 0).sort((a, b) => b.peso - a.peso);
@@ -35,7 +35,7 @@ export function PesoNoPais({ populacao, itens }: { populacao: number; itens: Pes
           );
         })}
       </ul>
-      <p className="pnp-eixo" aria-hidden="true"><span>{MARCAS.filter((m) => m >= min && m <= max).map((m) => <i key={m} style={{ left: `${x(m)}%` }}>{numero(m, m < 1 ? 1 : 0)} %</i>)}</span></p>
+      <p className="pnp-eixo" aria-hidden="true"><span>{MARCAS.filter((m) => m >= min && m <= max).map((m) => <i key={m} style={{ left: `${x(m)}%` }}>{numero(m, m < 1 ? 1 : 0)} %</i>)}</span></p>
       {zero.length > 0 && <p className="pnp-zero">Sem nenhum valor neste distrito: {zero.map((z) => z.nome.toLowerCase()).join(", ")}.</p>}
     </div>
   );

@@ -76,7 +76,7 @@ export function cartaoJovensCasa(): CartaoPartilha | null {
   const ano = Object.keys(d.situacoes.PT).at(-1)!;
   const [r0, r1] = [REGIMES_JOVENS.find((x) => x.ano === 2010)!, REGIMES_JOVENS.find((x) => x.ano === 2024)!];
   const cores = ["#1764f2", "#0b8fbd", "#f2593d", "#d09a2a"], nomes = ["Dono, com empréstimo", "Dono, sem empréstimo", "Inquilino", "Casa cedida, sem renda"];
-  const faixa = (x: typeof r0) => ({ tipo: "fatias" as const, titulo: `Famílias com pessoa de referência até 34 anos, em ${x.ano}`, partes: x.partes.map((v, k) => ({ rotulo: nomes[k], valor: v, texto: `${v} %`, cor: cores[k] })), colunas: 4 });
+  const faixa = (x: typeof r0) => ({ tipo: "fatias" as const, titulo: `Famílias com pessoa de referência até 34 anos, em ${x.ano}`, partes: x.partes.map((v, k) => ({ rotulo: nomes[k], valor: v, texto: `${v} %`, cor: cores[k] })), colunas: 4 });
   return {
     titulo: "Os jovens e a casa em Portugal",
     subtitulo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam.",

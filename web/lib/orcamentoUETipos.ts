@@ -25,6 +25,6 @@ export const ORIGENS_UE: { chave: string; nome: string }[] = [
   { chave: "ajustes", nome: "Descontos dados a outros países" },
 ];
 /** Milhões de euros por extenso curto: «1,14 mil M€», «834 M€». */
-export const milhoes = (v: number) => { const a = Math.abs(v); return a >= 1000 ? `${(a / 1000).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€` : `${a.toLocaleString("pt-PT", { maximumFractionDigits: a < 10 ? 1 : 0 })} M€`; };
+export const milhoes = (v: number) => { const a = Math.abs(v); return a >= 1000 ? `${(a / 1000).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€` : `${a.toLocaleString("pt-PT", { maximumFractionDigits: a < 10 ? 1 : 0 })} M€`; };
 /** O saldo de um país: positivo quando recebe mais do que paga. */
 export const saldo = (x: PaisOrcamento, comNGEU: boolean) => x.r + (comNGEU ? x.n ?? 0 : 0) - x.p;

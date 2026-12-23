@@ -80,7 +80,7 @@ function Sala({ d, k, setK }: { d: DadosCinema; k: number; setK: (k: number) => 
 function Contas({ d, k, setK }: { d: DadosCinema; k: number; setK: (k: number) => void }) {
   const L = d.longo, a = L.anos, l = [
     { nome: "Recintos", v: L.recintos, f: n0, cor: "var(--cat-1)" }, { nome: "Ecrãs", v: L.ecras, f: n0, cor: "var(--cat-4)" },
-    { nome: "Sessões", v: L.sessoes, f: n0, cor: "var(--cat-2)" }, { nome: "Receitas", v: L.receitas, f: (x: number) => `${n1(x / 1000)} M€`, cor: "var(--cat-5)" },
+    { nome: "Sessões", v: L.sessoes, f: n0, cor: "var(--cat-2)" }, { nome: "Receitas", v: L.receitas, f: (x: number) => `${n1(x / 1000)} M€`, cor: "var(--cat-5)" },
   ], W = 300, A = 120, x = (i: number) => 4 + (i / (a.length - 1)) * (W - 8);
   return (
     <section aria-labelledby="cin-contas">
@@ -112,8 +112,8 @@ function Fitas({ d }: { d: DadosCinema }) {
       <TituloSeccao id="cin-fitas">{`De onde são os filmes: ${{ espectadores: "quem os foi ver", sessoes: "as sessões", receitas: "o dinheiro dos bilhetes" }[medida]}`}<Info sobre="a origem dos filmes">Cada fita é um ano e cada fotograma tem a largura da parte que coube aos filmes dessa origem. Uma coprodução é um filme feito por empresas de mais do que um país; o INE junta-as à parte e não diz em quais entrou Portugal.</Info></TituloSeccao>
       <div className="cin-comandos"><div data-sem-imagem><Seletor legenda="Medir por" valor={medida} onMudar={(v) => setMedida(v as typeof medida)} opcoes={[{ valor: "espectadores", rotulo: "Espectadores" }, { valor: "sessoes", rotulo: "Sessões" }, { valor: "receitas", rotulo: "Receitas" }]} /></div></div>
       <div className="cin-bobine">
-        <Circular altura={420} miolo={0.16} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${n1(v * 100)}\u00a0%`} rotulo={`A origem dos filmes em ${O.anos[ano]}: ${ORIGENS.map((o) => `${o.nome}, ${n1((parteDe(s, o.id, ano) / (s.T[ano] ?? 1)) * 100)} %`).join("; ")}`}
-          fatias={ORIGENS.map((o) => { const v = parteDe(s, o.id, ano); return { id: o.id, nome: o.curto ?? o.nome, valor: v, cor: o.cor, dica: `${o.nome}, ${O.anos[ano]}\n${f(v)}\n${n1((v / (s.T[ano] ?? 1)) * 100)} %` }; })} />
+        <Circular altura={420} miolo={0.16} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${n1(v * 100)}\u00a0%`} rotulo={`A origem dos filmes em ${O.anos[ano]}: ${ORIGENS.map((o) => `${o.nome}, ${n1((parteDe(s, o.id, ano) / (s.T[ano] ?? 1)) * 100)} %`).join("; ")}`}
+          fatias={ORIGENS.map((o) => { const v = parteDe(s, o.id, ano); return { id: o.id, nome: o.curto ?? o.nome, valor: v, cor: o.cor, dica: `${o.nome}, ${O.anos[ano]}\n${f(v)}\n${n1((v / (s.T[ano] ?? 1)) * 100)} %` }; })} />
         <div>
           <p className="cin-bobine-ano">{O.anos[ano]}</p>
           <p>De cada cem {({ espectadores: "bilhetes", sessoes: "sessões", receitas: "euros de bilheteira" })[medida]}, <b>{n0((parteDe(s, "PT", ano) / (s.T[ano] ?? 1)) * 100)}</b> {medida === "receitas" ? "foram para" : "foram de"} filmes portugueses.</p>
@@ -124,7 +124,7 @@ function Fitas({ d }: { d: DadosCinema }) {
         {O.anos.map((a, k) => { const T = s.T[k] ?? 1; return (
           <div key={a} className="linha"><b>{a}</b>
             <div className="fita">{ORIGENS.map((o) => { const v = parteDe(s, o.id, k), p = (v / T) * 100; return (
-              <button type="button" key={o.id} className={so && so !== o.id ? "fora" : undefined} style={{ width: `${p}%`, background: o.cor, color: o.tinta }} onClick={() => setSo(so === o.id ? null : o.id)} data-dica={`${o.nome}, ${a}\n${n1(p)} % do total\n${f(v)}`} aria-label={`${o.nome}, ${n1(p)} %`}>{(p / 100) * (W - (W > 600 ? 76 : 14)) >= 36 && <span>{n0(p)} %</span>}</button>); })}</div>
+              <button type="button" key={o.id} className={so && so !== o.id ? "fora" : undefined} style={{ width: `${p}%`, background: o.cor, color: o.tinta }} onClick={() => setSo(so === o.id ? null : o.id)} data-dica={`${o.nome}, ${a}\n${n1(p)} % do total\n${f(v)}`} aria-label={`${o.nome}, ${n1(p)} %`}>{(p / 100) * (W - (W > 600 ? 76 : 14)) >= 36 && <span>{n0(p)} %</span>}</button>); })}</div>
           </div>); })}
         <ul className="cin-origens">{ORIGENS.map((o) => <li key={o.id}><button type="button" aria-pressed={so === o.id} className={so && so !== o.id ? "fora" : undefined} onClick={() => setSo(so === o.id ? null : o.id)}><i style={{ background: o.cor }} />{o.nome}</button></li>)}</ul>
       </div>

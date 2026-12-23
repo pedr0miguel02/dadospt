@@ -24,7 +24,7 @@ export const PAISES_PRECOS: PaisPrecos[] = [
 ].sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const pc = (v: number) => `${n1(Math.abs(v - 100))} %`;
+const pc = (v: number) => `${n1(Math.abs(v - 100))} %`;
 const maiuscula = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 
 export function analisePrecos(d: DadosPrecos): Achado[] {

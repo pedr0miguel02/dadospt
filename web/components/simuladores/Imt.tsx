@@ -117,7 +117,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
         rotulo: "Impostos a pagar na compra",
         valor: numero(r.total, 2),
         sufixo: "€",
-        frase: `Casa de **${eurosRedondo(valor)}**: o IMT e o imposto do selo da compra são ${numero(((r.imt + r.seloCompra) / valor) * 100, 2)} % do valor da casa.${poupa > 0.5 ? ` Com o IMT Jovem, poupa **${euros(poupa)}**.` : ""}`,
+        frase: `Casa de **${eurosRedondo(valor)}**: o IMT e o imposto do selo da compra são ${numero(((r.imt + r.seloCompra) / valor) * 100, 2)} % do valor da casa.${poupa > 0.5 ? ` Com o IMT Jovem, poupa **${euros(poupa)}**.` : ""}`,
       },
       {
         tipo: "fatias",

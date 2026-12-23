@@ -16,6 +16,9 @@ on:
     # Nos dias úteis, outra vez depois das publicações das 11h do INE: as datas de atualização do
     # próprio dia entram logo na página Hoje (as cópias renovam-se na madrugada seguinte).
     - cron: "41 11 * * 1-5"
+    # E mais duas vezes, para os dias em que o INE não responde a essas horas.
+    - cron: "11 15 * * 1-5"
+    - cron: "11 21 * * *"
 
 permissions:
   contents: read

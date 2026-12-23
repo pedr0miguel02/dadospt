@@ -93,7 +93,7 @@
 .bm svg:hover .bm-bolha:not(.ativa) { opacity: 0.62; }
 .bm-bolha.ativa { stroke: var(--tinta); stroke-width: 2.5; } .bm-bolha:focus-visible { outline: none; stroke: var(--tinta); stroke-width: 3; }
 .bm-nome { pointer-events: none; } .bm-nome div { display: grid; place-items: center; height: 100%; color: #fff; font-weight: 570; line-height: 1.12; text-align: center; }
-.bm-nome span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; }
+.bm-nome span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Nuvem de câmaras */
 .nc { display: grid; gap: 8px; min-width: 0; }

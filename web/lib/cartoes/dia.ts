@@ -60,7 +60,7 @@ export function cartaoHoje(p: PacoteHoje): CartaoPartilha {
   });
   const gasoleo = p.combustiveis?.tipos.find((t) => t.id === "gasoleo");
   if (gasoleo) itens.push({ rotulo: "Gasóleo simples mais barato", valor: numero(gasoleo.min, 3), sufixo: "€/l", detalhe: `${gasoleo.baratos[0].concelho}; o mais caro, ${euros(gasoleo.max)}, entre ${n0(gasoleo.postos)} postos` });
-  if (p.albufeiras) itens.push({ rotulo: "Água nas albufeiras", valor: n0(p.albufeiras.percentagem), sufixo: "%", detalhe: `Da capacidade, no boletim de ${dataSimples(p.albufeiras.data, false)}${p.albufeiras.haUmAno !== null ? `; há um ano, ${n0(p.albufeiras.haUmAno)} %` : ""}` });
+  if (p.albufeiras) itens.push({ rotulo: "Água nas albufeiras", valor: n0(p.albufeiras.percentagem), sufixo: "%", detalhe: `Da capacidade, no boletim de ${dataSimples(p.albufeiras.data, false)}${p.albufeiras.haUmAno !== null ? `; há um ano, ${n0(p.albufeiras.haUmAno)} %` : ""}` });
   if (p.agora) itens.push({ rotulo: `Temperatura medida às ${horaCheia(p.agora.hora)}`, valor: numero(p.agora.quente.valor, 1), sufixo: "°C", detalhe: `A mais alta, em ${p.agora.quente.nome}; a mais baixa, ${numero(p.agora.fria.valor, 1)} °C, em ${p.agora.fria.nome}` });
   const pubs: ItemLista[] = dia.publicadas.slice(0, 8).map((x) => {
     const v = partesDoValor(x.valor, x.unidade, x.casas);

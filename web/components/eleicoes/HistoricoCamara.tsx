@@ -37,7 +37,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
               <div className="ele-historico-vencedor">
                 <p>
                   <Simbolos ids={v.partidos.map((q) => q.id)} cores={v.cores} />
-                  <strong>{v.sigla}</strong> <span className="numero">{pct(v.pct)} %</span>
+                  <strong>{v.sigla}</strong> <span className="numero">{pct(v.pct)} %</span>
                   {n > 0 && <span className="ele-historico-maioria">{maioriaAbsoluta(resultado) ? "maioria absoluta" : "sem maioria absoluta"}</span>}
                 </p>
                 {denom && denom !== v.sigla && <p className="ele-nome">{denom}</p>}
@@ -52,7 +52,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
               <p className="ele-historico-outros">
                 {n > 0 ? cands.filter((c) => c.mandatos).map((c) => `${c.sigla} ${c.mandatos}`).join(", ") : "Sem os mandatos no sítio de resultados desta eleição"}
               </p>
-              <p className="ele-historico-part">{part !== null ? <>Participação <span className="numero">{pct(part)} %</span></> : null}</p>
+              <p className="ele-historico-part">{part !== null ? <>Participação <span className="numero">{pct(part)} %</span></> : null}</p>
             </li>
           );
         })}

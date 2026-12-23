@@ -72,16 +72,16 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
             </button>
             <p>{longo(dados.meses[k])}</p>
           </div>
-          <p className="elt-ren"><b>{p1(ren)} %</b><span>da eletricidade produzida em Portugal veio de fontes renováveis</span></p>
-          <Circular altura={330} minimo={0.05} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${p1(v * 100)}\u00a0%`} rotulo={`A eletricidade produzida em ${longo(dados.meses[k])}, por fonte: ${fontes.filter((f) => dados.gwh[f.id]?.[k]).map((f) => `${f.nome}, ${p1(dados.pc[f.id]?.[k] ?? 0)} %`).join("; ")}`}
-            fatias={fontes.map((f) => ({ id: f.id, nome: f.nome, valor: dados.gwh[f.id]?.[k] ?? 0, cor: f.cor, grupo: f.renovavel ? "renováveis" : "outras", dica: `${f.nome}: ${n0(dados.gwh[f.id]?.[k] ?? 0)}\u00a0GWh\n${p1(dados.pc[f.id]?.[k] ?? 0)} % da produção` }))} />
+          <p className="elt-ren"><b>{p1(ren)} %</b><span>da eletricidade produzida em Portugal veio de fontes renováveis</span></p>
+          <Circular altura={330} minimo={0.05} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${p1(v * 100)}\u00a0%`} rotulo={`A eletricidade produzida em ${longo(dados.meses[k])}, por fonte: ${fontes.filter((f) => dados.gwh[f.id]?.[k]).map((f) => `${f.nome}, ${p1(dados.pc[f.id]?.[k] ?? 0)} %`).join("; ")}`}
+            fatias={fontes.map((f) => ({ id: f.id, nome: f.nome, valor: dados.gwh[f.id]?.[k] ?? 0, cor: f.cor, grupo: f.renovavel ? "renováveis" : "outras", dica: `${f.nome}: ${n0(dados.gwh[f.id]?.[k] ?? 0)}\u00a0GWh\n${p1(dados.pc[f.id]?.[k] ?? 0)} % da produção` }))} />
           <ul className="elt-fontes">
             {fontes.map((f) => {
               const pc = dados.pc[f.id]?.[k] ?? 0, g = dados.gwh[f.id]?.[k] ?? 0;
               return (
                 <li key={f.id} style={{ "--c": f.cor } as React.CSSProperties} data-zero={!g || undefined}>
-                  <button type="button" aria-pressed={so === f.id} onClick={() => setSo(so === f.id ? null : f.id)} data-dica={`${f.nome}, ${longo(dados.meses[k])}: ${n0(g)}\u00a0GWh\n${p1(pc)} % da produção`}>
-                    <IconeFonte id={f.id} /><span>{f.nome}</span><b>{g ? `${p1(pc)} %` : "0"}</b><small>{n0(g)}&nbsp;GWh</small>
+                  <button type="button" aria-pressed={so === f.id} onClick={() => setSo(so === f.id ? null : f.id)} data-dica={`${f.nome}, ${longo(dados.meses[k])}: ${n0(g)}\u00a0GWh\n${p1(pc)} % da produção`}>
+                    <IconeFonte id={f.id} /><span>{f.nome}</span><b>{g ? `${p1(pc)} %` : "0"}</b><small>{n0(g)}&nbsp;GWh</small>
                   </button>
                 </li>
               );
@@ -135,12 +135,12 @@ function Matriz({ dados, fontes, k, aoMudar }: { dados: DadosEletricidade; fonte
               const q = onde.get(`${a}-${String(i + 1).padStart(2, "0")}`), x = q === undefined ? null : v[q];
               if (q === undefined || x === null) return <i key={a} />;
               const t = tom(x);
-              return <button key={a} type="button" className={q === k ? "ativo" : undefined} data-clara={t < 60 || undefined} style={{ "--t": `${t}%`, "--d": `${(i + Number(a) - Number(anos[0])) * 14}ms` } as React.CSSProperties} data-dica={`${o.nome}, ${m} de ${a}: ${p1(x)} %`} aria-label={`${m} de ${a}: ${p1(x)} %`} onClick={() => aoMudar(q)}>{Math.round(x)}</button>;
+              return <button key={a} type="button" className={q === k ? "ativo" : undefined} data-clara={t < 60 || undefined} style={{ "--t": `${t}%`, "--d": `${(i + Number(a) - Number(anos[0])) * 14}ms` } as React.CSSProperties} data-dica={`${o.nome}, ${m} de ${a}: ${p1(x)} %`} aria-label={`${m} de ${a}: ${p1(x)} %`} onClick={() => aoMudar(q)}>{Math.round(x)}</button>;
             })}
           </div>
         ))}
       </div>
-      <p className="elt-regua" aria-hidden="true" style={{ "--e": o.escura } as React.CSSProperties}><span>{p1(lo)} %</span><i /><span>{p1(hi)} %</span></p>
+      <p className="elt-regua" aria-hidden="true" style={{ "--e": o.escura } as React.CSSProperties}><span>{p1(lo)} %</span><i /><span>{p1(hi)} %</span></p>
     </section>
   );
 }
@@ -236,9 +236,9 @@ function Paises({ dados, nomes }: { dados: DadosEletricidade; nomes: Record<stri
             <li key={g} className={g === "PT" ? "pt" : g === "EU" ? "ue" : undefined} style={{ transform: `translateY(calc(${p ?? l.length} * var(--h)))` }} data-fora={!ha || undefined} aria-hidden={!ha || undefined}>
               <span><BandeiraPais pais={g} largura={22} /><em>{g === "EU" ? "União Europeia" : nomes[g] ?? g}</em></span>
               <span className="elt-barra">
-                {FONTES_ELETRICAS.map((f) => { const x = v[f.id]?.[j] ?? 0; return x > 0.05 ? <i key={f.id} style={{ width: `${x}%`, background: f.cor }} data-apagada={(por !== "RA000" && por !== f.id) || (por === "RA000" && !f.renovavel) || undefined} data-dica={`${g === "EU" ? "União Europeia" : nomes[g] ?? g}, ${f.nome.toLowerCase()}: ${p1(x)} %`} /> : null; })}
+                {FONTES_ELETRICAS.map((f) => { const x = v[f.id]?.[j] ?? 0; return x > 0.05 ? <i key={f.id} style={{ width: `${x}%`, background: f.cor }} data-apagada={(por !== "RA000" && por !== f.id) || (por === "RA000" && !f.renovavel) || undefined} data-dica={`${g === "EU" ? "União Europeia" : nomes[g] ?? g}, ${f.nome.toLowerCase()}: ${p1(x)} %`} /> : null; })}
               </span>
-              <b>{p1(v[por]?.[j] ?? 0)} %</b>
+              <b>{p1(v[por]?.[j] ?? 0)} %</b>
             </li>
           );
         })}

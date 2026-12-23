@@ -72,11 +72,11 @@ export default function DiasParaOEstado() {
                     {numero(dados.iva.receita / 1000, 1)} mil milhões de euros de IVA (<a href={dados.iva.urlReceita} rel="noopener">Eurostat, gov_10a_taxag</a>)
                     e a despesa de consumo final das famílias, das instituições sem fim lucrativo e do Estado foi{" "}
                     {numero(dados.iva.consumo / 1000, 1)} mil milhões (<a href={dados.iva.urlConsumo} rel="noopener">Eurostat, nama_10_gdp</a>):{" "}
-                    {numero(dados.iva.valor, 1)} € de IVA por cada 100 € de consumo.</>
+                    {numero(dados.iva.valor, 1)} € de IVA por cada 100 € de consumo.</>
                 )}
                 {dados.poupanca && (
                   <> A poupança começa na taxa de poupança bruta das famílias portuguesas em {dados.poupanca.ano},{" "}
-                    {numero(dados.poupanca.valor, 1)} % do rendimento disponível (<a href={dados.poupanca.url} rel="noopener">Eurostat, nasa_10_ki</a>).</>
+                    {numero(dados.poupanca.valor, 1)} % do rendimento disponível (<a href={dados.poupanca.url} rel="noopener">Eurostat, nasa_10_ki</a>).</>
                 )}
               </li>
               <li>
@@ -84,8 +84,8 @@ export default function DiasParaOEstado() {
                 petrolíferos, contribuição de serviço rodoviário, taxa de carbono e IVA)
                 {c ? (
                   <>, da diferença entre o preço com e sem impostos na semana de {c.semana.split("-").reverse().join("/")}:{" "}
-                    {numero(c.gasolina * 100, 0)} % na gasolina ({numero(c.precoGasolina, 3)} € por litro) e {numero(c.gasoleo * 100, 0)} % no
-                    gasóleo ({numero(c.precoGasoleo, 3)} € por litro), segundo o Weekly Oil Bulletin da Comissão Europeia (as mesmas séries
+                    {numero(c.gasolina * 100, 0)} % na gasolina ({numero(c.precoGasolina, 3)} € por litro) e {numero(c.gasoleo * 100, 0)} % no
+                    gasóleo ({numero(c.precoGasoleo, 3)} € por litro), segundo o Weekly Oil Bulletin da Comissão Europeia (as mesmas séries
                     das páginas do <Link href="/indicadores/preco-da-gasolina">preço da gasolina</Link> e do{" "}
                     <Link href="/indicadores/preco-do-gasoleo">preço do gasóleo</Link>).</>
                 ) : "."}
@@ -97,7 +97,7 @@ export default function DiasParaOEstado() {
               {dados.cargaFiscal && (
                 <li>
                   <strong>O dia do país</strong>: a <Link href="/indicadores/receita-fiscal">carga fiscal</Link> de {dados.cargaFiscal.ano},{" "}
-                  {numero(dados.cargaFiscal.valor, 1)} % do PIB (todos os impostos e contribuições sociais, de famílias e empresas, Eurostat),
+                  {numero(dados.cargaFiscal.valor, 1)} % do PIB (todos os impostos e contribuições sociais, de famílias e empresas, Eurostat),
                   passada a dias da mesma forma.
                 </li>
               )}

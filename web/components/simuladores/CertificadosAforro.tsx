@@ -10,7 +10,7 @@ import { certificadosAforro } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
-const euros = (v: number, c = 0) => `${numero(v, c)} €`;
+const euros = (v: number, c = 0) => `${numero(v, c)} €`;
 
 export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; periodo: string } | null }) {
   const [montante, setMontante] = useState<number | null>(10_000);
@@ -29,7 +29,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
   const escolher = (e: React.PointerEvent<SVGSVGElement>) => { const b = e.currentTarget.getBoundingClientRect(); setAno(Math.max(1, Math.min(15, Math.ceil(((e.clientX - b.left) / b.width) * 15)))); };
 
   useImagemSimulador(() => (valido ? { visual: { tipo: "compor", partes: [
-    { tipo: "manchete", rotulo: `${euros(capital)} em Certificados de Aforro, ao fim de ${ano} ${ano === 1 ? "ano" : "anos"}`, valor: numero(a.valor, 0), sufixo: "€", frase: `Mais **${euros(ganho)}** já sem o IRS, com a taxa base sempre em ${numero(base, 2)} %.`, lado: [{ rotulo: "IRS pago", valor: euros(a.imposto) }, { rotulo: "Taxa nesse ano", valor: `${numero(a.taxa, 2)} %` }] },
+    { tipo: "manchete", rotulo: `${euros(capital)} em Certificados de Aforro, ao fim de ${ano} ${ano === 1 ? "ano" : "anos"}`, valor: numero(a.valor, 0), sufixo: "€", frase: `Mais **${euros(ganho)}** já sem o IRS, com a taxa base sempre em ${numero(base, 2)} %.`, lado: [{ rotulo: "IRS pago", valor: euros(a.imposto) }, { rotulo: "Taxa nesse ano", valor: `${numero(a.taxa, 2)} %` }] },
     { tipo: "linha", unidade: "€", grafico: "area", zero: false, series: [{ nome: "Certificados", cor: "#1764f2", pontos: [[0, capital] as [number, number], ...anos.map((x) => [x.ano, x.valor] as [number, number])] }] },
   ] } as never } : null));
 
@@ -39,7 +39,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
       <div className="sim-campos">
         <CampoValor rotulo="Montante" valor={montante} onMudar={setMontante} unidade="€" casas={0} maximo={250_000} ajuda={capital > 0 && capital < 100 ? "O mínimo são 100 €." : undefined} info="Cada conta pode ter entre 100 € e 250 000 € na série F." />
         <div className="sim-campo">
-          <label className="sim-rotulo" htmlFor="smt-base">Taxa base: <strong>{numero(base, 2)} %</strong></label>
+          <label className="sim-rotulo" htmlFor="smt-base">Taxa base: <strong>{numero(base, 2)} %</strong></label>
           <input id="smt-base" type="range" className="sim-deslizar" min={0} max={2.5} step={0.05} value={base} onChange={(e) => setBase(Number(e.target.value))} style={{ "--p": `${(base / 2.5) * 100}%` } as React.CSSProperties} />
           <p className="sim-ajuda">Segue a Euribor a três meses, muda todos os meses e nunca passa de 2,5 %, o valor de dezembro de 2026.</p>
         </div>
@@ -47,7 +47,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
           <label className="sim-rotulo" htmlFor="smt-prazo">Resgatar ao fim de: <strong>{ano} {ano === 1 ? "ano" : "anos"}</strong></label>
           <input id="smt-prazo" type="range" className="sim-deslizar" min={1} max={15} value={ano} onChange={(e) => setAno(Number(e.target.value))} style={{ "--p": `${((ano - 1) / 14) * 100}%` } as React.CSSProperties} />
         </div>
-        <CampoValor rotulo="Inflação por ano, para comparar" valor={precos} onMudar={setPrecos} unidade="%" casas={1} maximo={50} info={inflacao ? `A inflação homóloga mais recente é ${numero(inflacao.valor, 1)} %, em ${inflacao.periodo} (INE). Mude-a para ver outros cenários.` : undefined} />
+        <CampoValor rotulo="Inflação por ano, para comparar" valor={precos} onMudar={setPrecos} unidade="%" casas={1} maximo={50} info={inflacao ? `A inflação homóloga mais recente é ${numero(inflacao.valor, 1)} %, em ${inflacao.periodo} (INE). Mude-a para ver outros cenários.` : undefined} />
       </div>
       <div className="sim-resultado" aria-live="polite">
         <PartilharResultado />
@@ -55,9 +55,9 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
           <div>
             <p className="sim-rotulo">Ao fim de {ano} {ano === 1 ? "ano" : "anos"}</p>
             <p className="sim-grande"><span className="numero">{numero(animado, 0)}</span><span className="unidade">€</span></p>
-            <p className="sim-grande-nota">Mais {euros(ganho)} do que pôs, já sem {euros(a.imposto)} de IRS (28 % dos juros). Com {numero(precos ?? 0, 1)} % de inflação por ano, compra o mesmo que {euros(poder)} de hoje{poder < capital ? ": perde poder de compra" : ""}.</p>
+            <p className="sim-grande-nota">Mais {euros(ganho)} do que pôs, já sem {euros(a.imposto)} de IRS (28 % dos juros). Com {numero(precos ?? 0, 1)} % de inflação por ano, compra o mesmo que {euros(poder)} de hoje{poder < capital ? ": perde poder de compra" : ""}.</p>
           </div>
-          <p className="sim-frase">No {ano}.º ano a taxa é <strong>{numero(a.taxa, 2)} %</strong>{a.premio > 0 && <>: {numero(base, 2)} % de base mais {numero(a.premio, 2)} de prémio de permanência</>}.</p>
+          <p className="sim-frase">No {ano}.º ano a taxa é <strong>{numero(a.taxa, 2)} %</strong>{a.premio > 0 && <>: {numero(base, 2)} % de base mais {numero(a.premio, 2)} de prémio de permanência</>}.</p>
         </>) : <p className="sim-frase">Escreva um montante entre 100 € e 250 000 €.</p>}
       </div>
       {valido && (
@@ -65,7 +65,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
             <figcaption><span><i data-v="capital" />O que pôs</span><span><i data-v="valor" />Juros sem o IRS, mais escuros com mais prémio</span><span><i data-v="precos" />O que era preciso para acompanhar os preços</span></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="img" aria-label={anos.map((x) => `Ano ${x.ano}: ${euros(x.valor)}`).join("; ")} onPointerDown={escolher} onPointerMove={(e) => e.buttons && escolher(e)}>
               {anos.map((x) => (
-                <g key={x.ano} data-ativo={x.ano === ano || undefined} data-dica={`Ano ${x.ano}: ${euros(x.valor)}\nTaxa de ${numero(x.taxa, 2)} % (${x.premio ? `${numero(base, 2)} + ${numero(x.premio, 2)} de prémio` : "sem prémio"}), ${euros(x.juros)} de juros no ano`}>
+                <g key={x.ano} data-ativo={x.ano === ano || undefined} data-dica={`Ano ${x.ano}: ${euros(x.valor)}\nTaxa de ${numero(x.taxa, 2)} % (${x.premio ? `${numero(base, 2)} + ${numero(x.premio, 2)} de prémio` : "sem prémio"}), ${euros(x.juros)} de juros no ano`}>
                   <rect className="smt-alvo" x={(x.ano - 1) * w} y={0} width={w} height={B} />
                   <rect className="smt-capital" x={(x.ano - 1) * w + 1.5} y={y(capital)} width={w - 3} height={B - y(capital)} rx={2} />
                   <rect x={(x.ano - 1) * w + 1.5} y={y(x.valor)} width={w - 3} height={Math.max(1, y(capital) - y(x.valor) - 1.5)} rx={2} style={{ fillOpacity: 0.4 + (0.6 * x.premio) / 1.75 }} />

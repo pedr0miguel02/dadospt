@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Revisão geral depois do novo desenho (23 de dezembro de 2026)
+
+- **Vírgulas**: o tipo de letra novo encosta a vírgula ao «1», e «37,1» lia-se quase «371». A vírgula e o ponto passaram a ter uma declaração `@font-face` própria (`globals.css`), com o mesmo ficheiro: o browser deixa de os juntar aos algarismos. Vale para as páginas e para as imagens de partilha feitas em canvas.
+- **Ícone da aplicação**: fundo branco, aro escuro e agulha azul, como no cabeçalho do site (iPhone, Android e manifesto).
+- **Telemóvel**: as listas pendentes já não partem o texto em duas linhas, «mil M€» fica inteiro, a tabela das legislativas cabe no ecrã, o Sol da meteorologia não tapa os separadores e nenhuma palavra se parte com hífen. Na roda «Com quem vota», as percentagens dos anéis procuram o intervalo com mais espaço.
+- **Nome repetido**: havia dois indicadores «Carga fiscal sobre o salário». O segundo passa a dizer que é o de quem tem filhos.
+- **Dados conferidos com as fontes**: releram-se as 6283 séries do Eurostat e do BCE e 60 indicadores do INE. Só três séries tinham valores que a fonte entretanto passou a dar como estimativa (os juros da Lituânia e o PIB de 1996 da União Europeia e da Zona Euro). Esses valores saem, e a regra fica automática em `executar.py`.
+- **Câmbio efetivo do euro**: lê-se no BCE, porque a cópia do BPstat parou a 3 de dezembro. Nas séries diárias, os fins de semana sem valor ficam de fora.
+- **Unidades**: «%», «€» e «M€» levam um espaço que não quebra, para nunca ficarem sozinhos na linha de baixo.
+- **Páginas com dados do INE** (desporto, cinema, crime, tribunais, água, censos, estrangeiros): descansavam uma a duas semanas entre leituras. Agora leem-se na execução seguinte à atualização no INE, pela data do catálogo (`extras.py`). O catálogo do INE tenta quatro vezes por dia.
+
 ## O país em campo (23 de dezembro de 2026)
 
 - **Página nova, `/desporto`**. INE, com dados do IPDJ: um pavilhão em que cada modalidade tem o seu campo, com as marcações e a área dos

@@ -15,7 +15,7 @@ import "./causas.css";
 
 type Sexo = "T" | "M" | "F";
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: v >= 10000 ? "always" : "auto" }).replace(/\s/g, " ");
-const pct = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 })} %`;
+const pct = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 })} %`;
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 
 export function Causas({ dados, resumo = false }: { dados: DadosCausas; resumo?: boolean }) {

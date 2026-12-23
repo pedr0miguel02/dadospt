@@ -20,7 +20,7 @@ const DE = 50, ATE = 150;
 const regua = (v: number) => `${((Math.min(ATE, Math.max(DE, v)) - DE) / (ATE - DE)) * 100}%`;
 /** Do mais claro, na média da União, ao mais escuro, em quem mais se afasta dela para cada lado. */
 const cor = (v: number) => (v >= 100 ? `color-mix(in oklab, #8f2f12 ${Math.min(100, (v - 100) * 1.7 + 6)}%, #eceae4)` : `color-mix(in oklab, #0a4f66 ${Math.min(100, (100 - v) * 2.1 + 6)}%, #eceae4)`);
-const contra = (v: number) => (Math.abs(v - 100) < 0.05 ? "o mesmo que na média da União" : `${v > 100 ? "mais" : "menos"} ${n1(Math.abs(v - 100))} % do que na média da União`);
+const contra = (v: number) => (Math.abs(v - 100) < 0.05 ? "o mesmo que na média da União" : `${v > 100 ? "mais" : "menos"} ${n1(Math.abs(v - 100))} % do que na média da União`);
 
 export function PrecosEuropa({ dados, paises, frases }: { dados: DadosPrecos; paises: PaisPrecos[]; frases: React.ReactNode }) {
   const k = dados.anos.length - 1, ano = dados.anos[k];
@@ -79,7 +79,7 @@ export function PrecosEuropa({ dados, paises, frases }: { dados: DadosPrecos; pa
         <section aria-labelledby="prc-mapa">
           <TituloSeccao id="prc-mapa">{produto.nome} em cada país</TituloSeccao>
           <p className="prc-frase" aria-live="polite">
-            O que custa 100 € na média da União custa <b>{n1(pt)} €</b> em Portugal{ou !== null && <> e <b>{n1(ou)} €</b> {outro.em}</>}. Portugal é o {lugar}.º mais caro dos {daUE.length}.
+            O que custa 100 € na média da União custa <b>{n1(pt)} €</b> em Portugal{ou !== null && <> e <b>{n1(ou)} €</b> {outro.em}</>}. Portugal é o {lugar}.º mais caro dos {daUE.length}.
           </p>
           <div className="prc-mapa">
             <MapaZoom vista={`0 0 ${EUROPA_LARGURA} ${EUROPA_ALTURA}`} max={6} role="group" aria-label={`${produto.nome}: nível de preços em cada país`}>

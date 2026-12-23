@@ -16,8 +16,8 @@ export function Bacias({ bacias, valores, mes }: { bacias: { id: string; nome: s
         if (!v) return null;
         const estado = v.atual === null ? "sem" : v.atual >= v.media ? "acima" : "abaixo";
         const texto = v.atual === null
-          ? `${b.nome}: sem dados nesta semana; média de ${mes}: ${numero(v.media, 0)} %`
-          : `${b.nome}: ${numero(v.atual, 1)} %, ${estado === "acima" ? "acima" : "abaixo"} da média de ${mes} (${numero(v.media, 1)} %)`;
+          ? `${b.nome}: sem dados nesta semana; média de ${mes}: ${numero(v.media, 0)} %`
+          : `${b.nome}: ${numero(v.atual, 1)} %, ${estado === "acima" ? "acima" : "abaixo"} da média de ${mes} (${numero(v.media, 1)} %)`;
         return (
           <li key={b.id} className="ab-bacia" data-estado={estado} style={{ "--p": `${v.atual ?? 0}%`, "--m": `${v.media}%` } as React.CSSProperties}>
             <span className="sr-only">{texto}</span>

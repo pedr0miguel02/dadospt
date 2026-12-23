@@ -46,7 +46,7 @@ export function Cordilheira({ serras }: { serras: Serra[] }) {
       <div className="cd-topo">
         <Seletor legenda="Contratos" valor={tipo} opcoes={[{ valor: "bens", rotulo: "Bens e serviços" }, { valor: "obras", rotulo: "Obras" }]} onMudar={(v) => { setTipo(v as Tipo); setFoco(null); }} />
         <p className="mc-quadro" aria-live="polite">
-          {f ? <><b>{f.l.s.rotulo}</b><span>{n(f.l.v[f.k])} contratos entre {n(f.k * passo)} € e {n((f.k + 1) * passo)} €, {percentagem(f.l.p[f.k])} dos {n(f.l.t)}</span></>
+          {f ? <><b>{f.l.s.rotulo}</b><span>{n(f.l.v[f.k])} contratos entre {n(f.k * passo)} € e {n((f.k + 1) * passo)} €, {percentagem(f.l.p[f.k])} dos {n(f.l.t)}</span></>
             : <span>Cada linha é um ano. Quanto mais alta a montanha, mais contratos com esse preço. A linha a vermelho é o limite da lei.</span>}
         </p>
       </div>
@@ -64,7 +64,7 @@ export function Cordilheira({ serras }: { serras: Serra[] }) {
           );
         })}
         {linhas.map((l, i) => { const lim = x(l.s.limite[tipo] / passo); return <line key={l.s.rotulo + (l.s.nota ?? "")} x1={lim} x2={lim} y1={y(i) - PASSO_Y + 6} y2={y(i)} className="cd-limite" />; })}
-        {marcas.map((m) => <text key={m} x={x((m * 1000) / passo)} y={H - 6} textAnchor="middle" className="cd-eixo">{m === 0 ? "0 €" : `${m} mil €`}</text>)}
+        {marcas.map((m) => <text key={m} x={x((m * 1000) / passo)} y={H - 6} textAnchor="middle" className="cd-eixo">{m === 0 ? "0 €" : `${m} mil €`}</text>)}
       </svg>
     </div>
   );

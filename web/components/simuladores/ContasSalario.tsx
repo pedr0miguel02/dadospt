@@ -32,11 +32,11 @@ export function ContasSalario({ perfil, taxa, mesTaxa, imt, selo }: { perfil: Pe
     const compra = calcularCompra({ valor: casa, tipo: "hpp", regioes: false, jovem: "nao", naoResidente: false, credito, prazoAnos: ANOS }, imt, selo);
     const degraus: Degrau[] = [
       { id: "custo", nome: "O que a empresa paga", valor: custo, de: 0, ate: custo, tipo: "total" },
-      { id: "sse", nome: "Segurança Social da empresa", nota: `${numero(TAXA_SS_EMPRESA * 100, 2)} %`, valor: -empresa, de: bruto, ate: custo, tipo: "sai" },
-      { id: "sst", nome: "Segurança Social do trabalhador", nota: `${numero(TAXA_SS * 100, 0)} %`, valor: -ss, de: bruto - ss, ate: bruto, tipo: "sai" },
-      { id: "irs", nome: "IRS retido", nota: `${numero((irs / bruto) * 100, 1)} %`, valor: -irs, de: liquido, ate: bruto - ss, tipo: "sai", href: "/simuladores/irs" },
+      { id: "sse", nome: "Segurança Social da empresa", nota: `${numero(TAXA_SS_EMPRESA * 100, 2)} %`, valor: -empresa, de: bruto, ate: custo, tipo: "sai" },
+      { id: "sst", nome: "Segurança Social do trabalhador", nota: `${numero(TAXA_SS * 100, 0)} %`, valor: -ss, de: bruto - ss, ate: bruto, tipo: "sai" },
+      { id: "irs", nome: "IRS retido", nota: `${numero((irs / bruto) * 100, 1)} %`, valor: -irs, de: liquido, ate: bruto - ss, tipo: "sai", href: "/simuladores/irs" },
       { id: "liquido", nome: "Salário líquido", valor: liquido, de: 0, ate: liquido, tipo: "meu", href: "/simuladores/salario-liquido" },
-      { id: "casa", nome: "Prestação da casa", nota: `${numero((prestacao / liquido) * 100, 0)} % do líquido`, valor: -prestacao, de: Math.max(0, sobra), ate: liquido, tipo: "sai", href: "/simuladores/credito-habitacao" },
+      { id: "casa", nome: "Prestação da casa", nota: `${numero((prestacao / liquido) * 100, 0)} % do líquido`, valor: -prestacao, de: Math.max(0, sobra), ate: liquido, tipo: "sai", href: "/simuladores/credito-habitacao" },
       { id: "sobra", nome: sobra >= 0 ? "O que sobra" : "O que falta", valor: sobra, de: 0, ate: Math.abs(sobra), tipo: "sobra" },
     ];
     return { custo, degraus, sobra, sd, compra, entrada: casa - credito };
@@ -60,7 +60,7 @@ export function ContasSalario({ perfil, taxa, mesTaxa, imt, selo }: { perfil: Pe
           <small data-sem-imagem=""><i>{eur(50_000)}</i><i>{eur(600_000)}</i></small>
         </label>
         <p className="cts-nota">
-          Solteiro, sem filhos, no continente. Crédito de {numero(PARTE_FINANCIADA * 100, 0)} % do preço a {ANOS} anos, com a taxa média dos novos créditos em {mesTaxa}: {numero(taxa, 2)} %.
+          Solteiro, sem filhos, no continente. Crédito de {numero(PARTE_FINANCIADA * 100, 0)} % do preço a {ANOS} anos, com a taxa média dos novos créditos em {mesTaxa}: {numero(taxa, 2)} %.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export function ContasSalario({ perfil, taxa, mesTaxa, imt, selo }: { perfil: Pe
             </>
           );
           return (
-            <li key={d.id} data-tipo={d.tipo} data-dica={`${d.nome}: ${numero(Math.abs(d.valor), 2)} € por mês${d.nota ? `\n${d.nota}` : ""}`}>
+            <li key={d.id} data-tipo={d.tipo} data-dica={`${d.nome}: ${numero(Math.abs(d.valor), 2)} € por mês${d.nota ? `\n${d.nota}` : ""}`}>
               {d.href ? <Link href={d.href}>{corpo}</Link> : <span className="cts-linha">{corpo}</span>}
             </li>
           );

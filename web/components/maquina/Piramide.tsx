@@ -36,7 +36,7 @@ export function Piramide({ dados, ano, com }: { dados: Piramides; ano: number; c
   const g1 = idade >= 0 && idade <= 100 ? Math.min(Math.floor(idade / 5), n - 1) : null;
   const total = (i: number) => (i < 0 ? 0 : dados.h[i].reduce((a, b) => a + b, 0) + dados.m[i].reduce((a, b) => a + b, 0));
   const parte = (i: number, de: number, ate: number) => { let s = 0; for (let g = de; g < ate; g++) s += dados.h[i][g] + dados.m[i][g]; return (s / total(i)) * 100; };
-  const pct = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0 })} %`;
+  const pct = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0 })} %`;
   return (
     <figure className="mq-piramide">
       <div ref={ref}>

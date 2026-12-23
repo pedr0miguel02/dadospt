@@ -19,7 +19,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import { CHAO, Marcas } from "./Campos";
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), pc = (v: number) => `${Math.round(v)} %`;
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), pc = (v: number) => `${Math.round(v)} %`;
 type Tira = { ids: number[]; pe: boolean };
 /** Parte o espaço em tiras, com os campos o mais quadrados possível, para o último ano; as mesmas tiras servem para todos. */
 function tiras(v: number[], w: number, h: number): Tira[] {

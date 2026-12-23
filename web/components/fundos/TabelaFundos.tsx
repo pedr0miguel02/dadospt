@@ -43,7 +43,7 @@ export function TabelaFundos({ linhas }: { linhas: LinhaFundos[] }) {
     return l.sort((a, b) => b[chave] - a[chave]);
   }, [linhas, f]);
   const zonas = useMemo(() => [...new Set(linhas.map((l) => l.zona))].filter(Boolean).sort((a, b) => a.localeCompare(b, "pt")), [linhas]);
-  const nomes: Partial<Record<keyof typeof INICIO, string>> = { concelho: `«${f.concelho}»`, distrito: f.distrito, minimo: `PRR de ${f.minimo} M€ ou mais` };
+  const nomes: Partial<Record<keyof typeof INICIO, string>> = { concelho: `«${f.concelho}»`, distrito: f.distrito, minimo: `PRR de ${f.minimo} M€ ou mais` };
   const escolhidos: Escolhido[] = ativos.filter((k) => nomes[k] && k !== "ordem").map((k) => ({ chave: k, texto: nomes[k]!, tirar: () => mudar({ [k]: "" }) }));
   const procura = escolhidos.length > 0;
   const maxPrr = Math.max(...linhas.map((l) => l.prr), 1);
@@ -58,7 +58,7 @@ export function TabelaFundos({ linhas }: { linhas: LinhaFundos[] }) {
       >
         <CampoEscolha rotulo="Ordenar por" valor={f.ordem} opcoes={ORDENS} aoMudar={(ordem) => mudar({ ordem })} />
         <CampoEscolha rotulo="Distrito ou região" valor={f.distrito} opcoes={[{ valor: "", rotulo: "Todos" }, ...zonas.map((z) => ({ valor: z, rotulo: z }))]} aoMudar={(distrito) => mudar({ distrito })} />
-        <CampoEscolha rotulo="PRR aprovado" valor={f.minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "50", "100"].map((v) => ({ valor: v, rotulo: `${v} M€ ou mais` }))]} aoMudar={(minimo) => mudar({ minimo })} />
+        <CampoEscolha rotulo="PRR aprovado" valor={f.minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "50", "100"].map((v) => ({ valor: v, rotulo: `${v} M€ ou mais` }))]} aoMudar={(minimo) => mudar({ minimo })} />
       </PainelFiltros>
       <div className="fu-tabela-cabeca" aria-hidden="true">
         <span>Concelho</span><span>PRR</span><span>Portugal 2030</span>

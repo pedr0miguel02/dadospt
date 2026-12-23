@@ -109,7 +109,7 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
     if (e.key === "Home") { e.preventDefault(); aoMudar(0); }
     if (e.key === "End") { e.preventDefault(); aoMudar(n - 1); }
   };
-  const linhas = marcas.map((m) => ({ f: m / marcas[marcas.length - 1], texto: peso ? `${m.toLocaleString("pt-PT")} %` : formatar(m) }));
+  const linhas = marcas.map((m) => ({ f: m / marcas[marcas.length - 1], texto: peso ? `${m.toLocaleString("pt-PT")} %` : formatar(m) }));
   const passoEixo = passo ?? (n > 14 ? (n > 24 ? 5 : 4) : n > 8 ? 2 : 1);
   return (
     <div className="ge">

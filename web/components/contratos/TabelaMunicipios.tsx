@@ -30,7 +30,7 @@ export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
     return f.ordem === "nome" ? l.sort((a, b) => a.nome.localeCompare(b.nome, "pt")) : l.sort((a, b) => b[chave] - a[chave]);
   }, [linhas, f]);
   const zonas = useMemo(() => [...new Set(linhas.map((l) => l.zona))].filter(Boolean).sort((a, b) => a.localeCompare(b, "pt")), [linhas]);
-  const nomes: Partial<Record<keyof typeof INICIO, string>> = { concelho: `«${f.concelho}»`, distrito: f.distrito, ajuste: `${f.ajuste} % ou mais em ajuste direto` };
+  const nomes: Partial<Record<keyof typeof INICIO, string>> = { concelho: `«${f.concelho}»`, distrito: f.distrito, ajuste: `${f.ajuste} % ou mais em ajuste direto` };
   const escolhidos: Escolhido[] = ativos.filter((k) => nomes[k] && k !== "ordem").map((k) => ({ chave: k, texto: nomes[k]!, tirar: () => mudar({ [k]: "" }) }));
   const procura = escolhidos.length > 0;
   const max = Math.max(...linhas.map((l) => l.valor), 1);
@@ -44,7 +44,7 @@ export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
       >
         <CampoEscolha rotulo="Ordenar por" valor={f.ordem} opcoes={ORDENS} aoMudar={(ordem) => mudar({ ordem })} />
         <CampoEscolha rotulo="Distrito ou região" valor={f.distrito} opcoes={[{ valor: "", rotulo: "Todos" }, ...zonas.map((z) => ({ valor: z, rotulo: z }))]} aoMudar={(distrito) => mudar({ distrito })} />
-        <CampoEscolha rotulo="Valor em ajuste direto" valor={f.ajuste} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "25", "50"].map((v) => ({ valor: v, rotulo: `${v} % ou mais` }))]} aoMudar={(ajuste) => mudar({ ajuste })} />
+        <CampoEscolha rotulo="Valor em ajuste direto" valor={f.ajuste} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "25", "50"].map((v) => ({ valor: v, rotulo: `${v} % ou mais` }))]} aoMudar={(ajuste) => mudar({ ajuste })} />
       </PainelFiltros>
       <ol className="ct-mun-lista">
         {visiveis.map((l) => (

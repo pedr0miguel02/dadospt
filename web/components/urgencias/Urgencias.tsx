@@ -95,7 +95,7 @@ function Meses({ inicio, valores, m, onde, dia, aoEscolher }: { inicio: string; 
 }
 
 function Traco({ parte }: { parte: number }) {
-  return <em><i style={{ left: `${parte}%` }} /><small>{parte >= 99.95 ? "O valor mais alto da série" : `Mais do que em ${n0(Math.floor(parte))} % dos dias desde 2016`}</small></em>;
+  return <em><i style={{ left: `${parte}%` }} /><small>{parte >= 99.95 ? "O valor mais alto da série" : `Mais do que em ${n0(Math.floor(parte))} % dos dias desde 2016`}</small></em>;
 }
 
 /** Uma volta são 60 minutos: quem espera hora e meia dá uma volta e meia. */
@@ -129,12 +129,12 @@ function Cores({ d }: { d: DadosUrgencias }) {
           <li className="cab"><span>{anos[k]}</span><b>{n0(t)}</b></li>
           {CORES_URG.map((x, i) => (
             <li key={x.nome}><button type="button" aria-pressed={so === String(i)} className={so && so !== String(i) ? "fora" : undefined} onClick={() => setSo(so === String(i) ? null : String(i))}>
-              <i style={{ background: x.cor }} /><span>{x.nome}<small>{x.classe}{x.alvo ? `, ${x.alvo === "imediato" ? "atendimento imediato" : `até ${x.alvo}`}` : ""}</small></span><b>{n1((v[i] / t) * 100)} %<small>{n0(v[i])}</small></b>
+              <i style={{ background: x.cor }} /><span>{x.nome}<small>{x.classe}{x.alvo ? `, ${x.alvo === "imediato" ? "atendimento imediato" : `até ${x.alvo}`}` : ""}</small></span><b>{n1((v[i] / t) * 100)} %<small>{n0(v[i])}</small></b>
             </button></li>
           ))}
         </ul>
       </div>
-      {c && <p className="urg-curso">De janeiro a {MESES[Number(c.mes.slice(5)) - 1]} de {c.mes.slice(0, 4)}: <b>{n0(soma(c.agora))}</b> atendimentos, contra {n0(soma(c.antes))} nos mesmos meses de {Number(c.mes.slice(0, 4)) - 1}. Verdes, azuis e brancas foram {n1((soma(c.agora.slice(3, 6)) / soma(c.agora)) * 100)} %, contra {n1((soma(c.antes.slice(3, 6)) / soma(c.antes)) * 100)} %.</p>}
+      {c && <p className="urg-curso">De janeiro a {MESES[Number(c.mes.slice(5)) - 1]} de {c.mes.slice(0, 4)}: <b>{n0(soma(c.agora))}</b> atendimentos, contra {n0(soma(c.antes))} nos mesmos meses de {Number(c.mes.slice(0, 4)) - 1}. Verdes, azuis e brancas foram {n1((soma(c.agora.slice(3, 6)) / soma(c.agora)) * 100)} %, contra {n1((soma(c.antes.slice(3, 6)) / soma(c.antes)) * 100)} %.</p>}
     </section>
   );
 }
@@ -154,7 +154,7 @@ function Hospitais({ d }: { d: DadosUrgencias }) {
           return (
             <li key={h.nome}>
               <span>{nomeUrg(h.nome)}</span>
-              <p>{h.cores.map((v, i) => (v ? <i key={i} style={{ width: `${(v / t) * 100}%`, background: CORES_URG[i].cor }} data-dica={`${nomeUrg(h.nome)}\n${CORES_URG[i].nome} (${CORES_URG[i].classe.toLowerCase()}): ${n1((v / t) * 100)} %\n${n0(v)} atendimentos`} /> : null))}</p>
+              <p>{h.cores.map((v, i) => (v ? <i key={i} style={{ width: `${(v / t) * 100}%`, background: CORES_URG[i].cor }} data-dica={`${nomeUrg(h.nome)}\n${CORES_URG[i].nome} (${CORES_URG[i].classe.toLowerCase()}): ${n1((v / t) * 100)} %\n${n0(v)} atendimentos`} /> : null))}</p>
               <b data-dica={`${nomeUrg(h.nome)}\n${n0(t)} atendimentos em ${d.anoHospitais}`}><i style={{ width: `${(t / max) * 100}%` }} /><em>{n0(t)}</em></b>
             </li>
           );

@@ -53,7 +53,7 @@ export async function Janelas() {
             <circle cx="140" cy="75" r="50" fill="#1d2f57" />
             <path fill="#eef3fb" transform={cresce ? undefined : "matrix(-1 0 0 1 280 0)"} d={`M140 25A50 50 0 0 1 140 125A${Math.abs(1 - 2 * f) * 50} 50 0 0 ${f > 0.5 ? 1 : 0} 140 25z`} />
           </svg></div>
-          <div><h3>Lua</h3><p>Hoje está <b>iluminada a {numero(dia.iluminada, 0)} %</b>.{seguinte ? ` ${FASES[seguinte.fase] ?? "Próxima fase"} a ${new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(new Date(seguinte.instante))}.` : ""}</p></div>
+          <div><h3>Lua</h3><p>Hoje está <b>iluminada a {numero(dia.iluminada, 0)} %</b>.{seguinte ? ` ${FASES[seguinte.fase] ?? "Próxima fase"} a ${new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(new Date(seguinte.instante))}.` : ""}</p></div>
         </Link></li>
       )}
       {maior && (

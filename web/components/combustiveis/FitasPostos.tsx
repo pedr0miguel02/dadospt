@@ -12,7 +12,7 @@ import { numero } from "@/lib/formato";
 import { useLargura } from "@/lib/useLargura";
 
 const NOMES: Record<string, string> = { "01": "Aveiro", "02": "Beja", "03": "Braga", "04": "Bragança", "05": "Castelo Branco", "06": "Coimbra", "07": "Évora", "08": "Faro", "09": "Guarda", 10: "Leiria", 11: "Lisboa", 12: "Portalegre", 13: "Porto", 14: "Santarém", 15: "Setúbal", 16: "Viana do Castelo", 17: "Vila Real", 18: "Viseu" };
-const e3 = (v: number) => `${numero(v, 3)} €`;
+const e3 = (v: number) => `${numero(v, 3)} €`;
 
 export function FitasPostos({ postos, comb, nomeComb, classe }: { postos: Posto[]; comb: string; nomeComb: string; classe: (v: number) => number }) {
   const [por, setPor] = useState<"distrito" | "marca">("distrito");

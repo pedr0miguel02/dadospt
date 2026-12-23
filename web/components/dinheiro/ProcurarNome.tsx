@@ -61,7 +61,7 @@ export function ProcurarNome({ ficheiro, exemplo, unidade, nomes, principal, sug
           {achadas.slice(0, quantas).map((l, i) => {
             const de = ok.de[l[3]] ?? "";
             return (
-              <li key={`${l[0]}-${i}`} data-dica={`${l[0]}: ${Math.round(l[1]).toLocaleString("pt-PT")} €`}>
+              <li key={`${l[0]}-${i}`} data-dica={`${l[0]}: ${Math.round(l[1]).toLocaleString("pt-PT")} €`}>
                 <span className="din-nome">{l[0]}</span>
                 <b>{euros(l[1])}</b>
                 <i aria-hidden="true"><i style={{ width: `${(l[1] / max) * 100}%` }} /></i>

@@ -122,7 +122,7 @@ function Barras({ d, p, mudar }: { d: DadosPoluentes; p: Poluente; mudar: (p: Po
               <span>{P[x].nome}</span><b>{variacao(v)}</b><small>{mal ? `Acima do limite, que é −${m1}\u00a0%` : `Abaixo do limite, que é −${m1}\u00a0%`}</small>
               <svg data-denso width={L} height={chao + 20} viewBox={`0 0 ${L} ${chao + 20}`} aria-hidden="true">
                 <path className="zero" d={`M0 ${Y(0)}H${L}`} /><path className="chao" d={`M0 ${chao}H${L}`} />
-                {([[2020, 2029, m1], [2030, 2033, m2]] as const).map(([a, b, m]) => <g key={a} data-dica={a === 2020 ? `Limite de 2020 a 2029\nMenos ${m} % do que em 2005` : `Limite a partir de 2030\nMenos ${m} % do que em 2005`}><path className="poste" d={`M${X(a) + 1.5} ${chao}V${Y(-m)}M${X(b) - 1.5} ${chao}V${Y(-m)}`} /><rect className="barra" x={X(a)} width={X(b) - X(a)} y={Y(-m) - 3} height={6} rx={3} /></g>)}
+                {([[2020, 2029, m1], [2030, 2033, m2]] as const).map(([a, b, m]) => <g key={a} data-dica={a === 2020 ? `Limite de 2020 a 2029\nMenos ${m} % do que em 2005` : `Limite a partir de 2030\nMenos ${m} % do que em 2005`}><path className="poste" d={`M${X(a) + 1.5} ${chao}V${Y(-m)}M${X(b) - 1.5} ${chao}V${Y(-m)}`} /><rect className="barra" x={X(a)} width={X(b) - X(a)} y={Y(-m) - 3} height={6} rx={3} /></g>)}
                 <path className="linha" d={s.map((z, j) => `${j ? "L" : "M"}${X(c.anos[j]).toFixed(1)} ${Y(z).toFixed(1)}`).join("")} pathLength={1} />
                 {s.map((z, j) => <rect key={j} className="alvo" x={X(c.anos[j]) - L / 56} width={L / 28} y={0} height={Y(-m1) - 8 > Y(z) + 14 ? Y(-m1) - 8 : chao} data-dica={`${P[x].nome}, ${c.anos[j]}\n${j ? `${variacao(z)} do que em 2005` : "Ano de partida"}\n${n0(c.paises[x].PT[j]!)} toneladas`} />)}
                 <circle cx={X(c.anos[u])} cy={Y(v)} r={6} />
@@ -151,7 +151,7 @@ function Paises({ d, nomes, p }: { d: DadosPoluentes; nomes: Record<string, stri
           <div key={n} className="fila" style={{ height: Y(inf) + 30 }}>
             {[0, -50].map((z) => <i key={z} className="nivel" style={{ top: Y(z) }}><em>{z === 0 ? "2005" : "metade"}</em></i>)}
             {f.map(({ g, v, m, m2 }, i) => (
-              <div key={g} className={`pais${v > -m ? " mal" : ""}${g === "PT" ? " pt" : ""}`} style={{ left: passo * i, width: passo }} data-dica={`${nomes[g]}\n${variacao(v)} de 2005 a ${c.anos[u]}\nLimite até 2029: −${m} %\nA partir de 2030: −${m2} %`}>
+              <div key={g} className={`pais${v > -m ? " mal" : ""}${g === "PT" ? " pt" : ""}`} style={{ left: passo * i, width: passo }} data-dica={`${nomes[g]}\n${variacao(v)} de 2005 a ${c.anos[u]}\nLimite até 2029: −${m} %\nA partir de 2030: −${m2} %`}>
                 <span className="trave" style={{ top: Y(-m), height: Y(inf) - Y(-m) }} /><b style={{ top: Y(v) }} /><strong style={{ top: v > -m ? Y(v) - 26 : Y(v) + 9 }}>{variacao(v).slice(0, -2)}</strong><BandeiraPais pais={g} largura={passo > 30 ? 24 : 18} />
               </div>
             ))}

@@ -27,8 +27,8 @@ export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[];
   const cabe = (cx: number, cy: number) => { if (escritos.some(([a, b]) => Math.abs(a - cx) < 25 && Math.abs(b - cy) < 17)) return false; escritos.push([cx, cy]); return true; };
   return (
     <div ref={caixa}>
-    <svg className="pe" width={L} height={A} viewBox={`0 0 ${L} ${A}`} data-gp={sigla} role="img" aria-label={`Resultados nas legislativas: ${com.map((p) => `${p.ano}, ${p1(p.pct!)} %, ${p.mandatos} deputados`).join("; ")}`}>
-      {Array.from({ length: Math.floor(max / passo) + 1 }, (_, i) => i * passo).map((v) => <g key={v} className="pe-grelha"><line x1={E} x2={L} y1={y(v)} y2={y(v)} /><text x={E - 8} y={y(v) + 5} textAnchor="end">{v} %</text></g>)}
+    <svg className="pe" width={L} height={A} viewBox={`0 0 ${L} ${A}`} data-gp={sigla} role="img" aria-label={`Resultados nas legislativas: ${com.map((p) => `${p.ano}, ${p1(p.pct!)} %, ${p.mandatos} deputados`).join("; ")}`}>
+      {Array.from({ length: Math.floor(max / passo) + 1 }, (_, i) => i * passo).map((v) => <g key={v} className="pe-grelha"><line x1={E} x2={L} y1={y(v)} y2={y(v)} /><text x={E - 8} y={y(v) + 5} textAnchor="end">{v} %</text></g>)}
       {linhas.map((d) => <path key={d} d={d} className="pe-linha" />)}
       {pontos.map((p) => {
         const cx = x(p.data);
@@ -37,9 +37,9 @@ export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[];
           <g key={p.data}>
             {rotulo && <text x={cx} y={A - 12} textAnchor="middle" className="pe-ano">{p.ano}</text>}
             {p.pct === null ? null : <>
-              <circle cx={cx} cy={y(p.pct)} r={r(p.mandatos)} className="pe-bola" data-dica={`${p.ano}: ${p1(p.pct)} %\n${p.mandatos} ${p.mandatos === 1 ? "deputado" : "deputados"}`} />
+              <circle cx={cx} cy={y(p.pct)} r={r(p.mandatos)} className="pe-bola" data-dica={`${p.ano}: ${p1(p.pct)} %\n${p.mandatos} ${p.mandatos === 1 ? "deputado" : "deputados"}`} />
               {p.mandatos > 0 && r(p.mandatos) * 2 > String(p.mandatos).length * 8 + 3 && cabe(cx, y(p.pct)) && <text x={cx} y={y(p.pct) + 4.5} textAnchor="middle" className="pe-dep">{p.mandatos}</text>}
-              {(p === melhor || p === com[com.length - 1]) && <text x={cx} y={p === melhor ? y(p.pct) - r(p.mandatos) - 8 : y(p.pct) + r(p.mandatos) + 18} textAnchor="middle" className="pe-valor">{p1(p.pct)} %</text>}
+              {(p === melhor || p === com[com.length - 1]) && <text x={cx} y={p === melhor ? y(p.pct) - r(p.mandatos) - 8 : y(p.pct) + r(p.mandatos) + 18} textAnchor="middle" className="pe-valor">{p1(p.pct)} %</text>}
             </>}
           </g>
         );

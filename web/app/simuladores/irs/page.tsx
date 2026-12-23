@@ -51,13 +51,13 @@ export default function Irs() {
             <ul>
               <li>
                 <strong>Rendimento coletável.</strong> Ao rendimento bruto tira-se a dedução específica de cada titular: 8,54 vezes o
-                IAS ({numero(8.54 * a.ias, 2)} € em 2025, {numero(8.54 * b.ias, 2)} € em 2026), ou as contribuições para a Segurança
+                IAS ({numero(8.54 * a.ias, 2)} € em 2025, {numero(8.54 * b.ias, 2)} € em 2026), ou as contribuições para a Segurança
                 Social, se forem maiores (artigos 25.º e 53.º). A parte isenta pelo IRS Jovem não entra, mas conta para a taxa.
               </li>
               <li>
                 <strong>Mínimo de existência.</strong> Para quem ganha pouco, abate-se ainda um montante que vai descendo com o
-                rendimento, para que o salário mínimo não pague IRS. O valor de referência é de {numero(a.minimoExistencia, 0)} € em
-                2025 e {numero(b.minimoExistencia, 0)} € em 2026 (artigo 70.º).
+                rendimento, para que o salário mínimo não pague IRS. O valor de referência é de {numero(a.minimoExistencia, 0)} € em
+                2025 e {numero(b.minimoExistencia, 0)} € em 2026 (artigo 70.º).
               </li>
               <li>
                 <strong>Coleta.</strong> A parte do rendimento coletável até ao fim do maior escalão que nele cabe paga a taxa média
@@ -68,7 +68,7 @@ export default function Irs() {
                 <strong>Deduções à coleta.</strong> Dependentes (600 € cada; 726 € até 3 anos; 900 € do segundo em diante até 6
                 anos), ascendentes, despesas gerais familiares e, com um limite global que desce com o rendimento, saúde, educação,
                 renda da casa, lares, IVA das faturas e PPR (artigos 78.º a 78.º-F e 84.º; artigo 21.º do Estatuto dos Benefícios
-                Fiscais). A renda da casa sobe por fases até 2027: até {a.rendaLimite} € em 2025 e {b.rendaLimite} € em 2026, e mais
+                Fiscais). A renda da casa sobe por fases até 2027: até {a.rendaLimite} € em 2025 e {b.rendaLimite} € em 2026, e mais
                 para rendimentos baixos (Lei n.º 36/2024).
               </li>
               <li>

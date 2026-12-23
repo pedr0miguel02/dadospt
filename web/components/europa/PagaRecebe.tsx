@@ -20,7 +20,7 @@ import "@/components/graficos/graficos.css";
 const NOME = new Map(PAISES_UE.map((p) => [p.codigo, p]));
 const INICIO = { ano: "", medida: "euros", pais: "PT", ngeu: "" };
 const LINHA = 31;
-const pct = (v: number) => `${Math.abs(v).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
+const pct = (v: number) => `${Math.abs(v).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
 
 function Bandeira({ c, a = 20 }: { c: string; a?: number }) {
   return <img src={ficheiroBandeira(c)!} width={larguraBandeira(c, a)} height={a} alt="" />;

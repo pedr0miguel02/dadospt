@@ -13,7 +13,7 @@ function Predio({ nome, valor, classe }: { nome: string; valor: number | null; c
   const acesas = valor === null ? 0 : Math.round(valor);
   return (
     <figure className={`jn-predio ${classe}`}>
-      <figcaption><b>{valor === null ? "sem valor" : `${valor.toLocaleString("pt-PT", { minimumFractionDigits: 1 })} %`}</b>{nome}</figcaption>
+      <figcaption><b>{valor === null ? "sem valor" : `${valor.toLocaleString("pt-PT", { minimumFractionDigits: 1 })} %`}</b>{nome}</figcaption>
       <svg viewBox="0 0 230 268" role="img" aria-label={`${nome}: ${acesas} em cada 100 vivem com os pais.`}>
         <path d="M8 20h214v248H8z" className="jn-parede" /><path d="M2 12h226v10H2z" className="jn-telhado" />
         {ORDEM.map((o, i) => <rect key={i} x={20 + (i % COLUNAS) * 19.4} y={32 + Math.floor(i / COLUNAS) * 21} width={14} height={15} rx={1.6} className={o < acesas ? "acesa" : "apagada"} />)}

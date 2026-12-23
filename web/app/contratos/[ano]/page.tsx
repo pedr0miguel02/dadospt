@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ano: stri
   return {
     title: `Contratos públicos em ${ano}`,
     description: a && a.n > 0
-      ? `Em ${ano}, ${numero(a.n, 0)} contratos públicos registados no Portal BASE, no valor de ${valor(a.valor)} sem IVA, ${numero((a.ajuste_n / a.n) * 100, 0)} % por ajuste direto. As entidades que mais contratam, as empresas que mais recebem, os maiores contratos e cada câmara municipal.`
+      ? `Em ${ano}, ${numero(a.n, 0)} contratos públicos registados no Portal BASE, no valor de ${valor(a.valor)} sem IVA, ${numero((a.ajuste_n / a.n) * 100, 0)} % por ajuste direto. As entidades que mais contratam, as empresas que mais recebem, os maiores contratos e cada câmara municipal.`
       : `Os contratos públicos registados no Portal BASE em ${ano}: valor, ajuste direto, entidades, empresas, maiores contratos e câmaras municipais.`,
     alternates: { canonical: `/contratos/${ano}` },
   };

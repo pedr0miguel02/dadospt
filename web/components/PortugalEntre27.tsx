@@ -21,7 +21,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 function curto(v: number, unidade: string, casas: number): string {
   const p = partesDoValor(v, unidade, casas);
   if (p.sufixo.startsWith("%")) return `${p.numero}\u2009%`;
-  if (p.sufixo.startsWith("€")) return `${p.numero} €`;
+  if (p.sufixo.startsWith("€")) return `${p.numero} €`;
   return p.numero;
 }
 

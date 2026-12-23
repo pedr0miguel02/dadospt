@@ -132,7 +132,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
     const out: Record<string, AreaMapa> = {};
     for (const [k, r] of Object.entries(resultados)) {
       const v = vencedor(r);
-      if (v) out[k] = { cores: v.cores, id: v.id, maioria: totalMandatos(r) ? maioriaAbsoluta(r) : v.pctValidos > 50, rotulo: `${v.sigla}${v.coligacao ? ` (${v.nome.replace("Coligação ", "")})` : ""}, ${pct(v.pct)} %` };
+      if (v) out[k] = { cores: v.cores, id: v.id, maioria: totalMandatos(r) ? maioriaAbsoluta(r) : v.pctValidos > 50, rotulo: `${v.sigla}${v.coligacao ? ` (${v.nome.replace("Coligação ", "")})` : ""}, ${pct(v.pct)} %` };
     }
     return out;
   }, [resultados]);
@@ -251,7 +251,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                 ) : (
                   <>
                     <p className="ele-lead">
-                      Mais votada: <strong>{cands[0].sigla}</strong>{cands[0].nome && cands[0].nome !== cands[0].sigla ? ` (${cands[0].nome})` : ""}, com {pct(cands[0].pct, 2)} % dos votos
+                      Mais votada: <strong>{cands[0].sigla}</strong>{cands[0].nome && cands[0].nome !== cands[0].sigla ? ` (${cands[0].nome})` : ""}, com {pct(cands[0].pct, 2)} % dos votos
                       {totalMandatos(rc) ? <> e {cands[0].mandatos} de {totalMandatos(rc)} mandatos{orgaoValido === "AF" && !fregValida ? " em todas as assembleias de freguesia." : maioriaAbsoluta(rc) ? ", com maioria absoluta." : ", sem maioria absoluta."}</> : "."}{" "}
                       {orgaoValido === "CM" && !fregValida && "A lista mais votada elege o presidente da Câmara."}
                       {orgaoValido === "AM" && !fregValida && "Na Assembleia Municipal contam-se só os eleitos diretamente; os presidentes de junta também têm lugar."}

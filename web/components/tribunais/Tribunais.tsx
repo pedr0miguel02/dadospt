@@ -176,7 +176,7 @@ function Pessoas({ d }: { d: DadosTribunais }) {
         return (
           <div key={g} data-dica={`${nome}, ${anos[k]}\n${n0(f)} mulheres\n${n0(h)} homens`}>
             <h3>{nome}</h3>
-            <p><b><Rolo texto={`${p} %`} sempre /></b><span>de {n0(h + f)}</span></p>
+            <p><b><Rolo texto={`${p} %`} sempre /></b><span>de {n0(h + f)}</span></p>
             <svg viewBox="0 0 200 204" role="img" aria-label={`${p} em cada cem são mulheres`}>{Array.from({ length: 100 }, (_, i) => <path key={i} className={i < p ? "m" : "h"} style={{ transitionDelay: `${i * 4}ms` }} transform={`translate(${(i % 10) * 20 + 10} ${Math.floor(i / 10) * 20.4 + 5.6})`} d="M0-4.6a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8ZM-7 13.4c0-5 2.8-8.6 7-8.6s7 3.6 7 8.6Z" />)}</svg>
           </div>
         );

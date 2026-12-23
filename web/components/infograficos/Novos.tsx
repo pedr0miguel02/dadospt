@@ -252,9 +252,9 @@ export function PainelSexoPorIdade() {
       <div className="ig-grafico">
         <div className="sexo-idade">
           <p className="si-quem"><Mulher className="picto-mulher" />Mulheres</p>
-          <ol className="si-colunas" aria-label={partes.map((p) => `${p.rotulo} anos: ${numero(p.m, 1)} % mulheres`).join("; ")}>
+          <ol className="si-colunas" aria-label={partes.map((p) => `${p.rotulo} anos: ${numero(p.m, 1)} % mulheres`).join("; ")}>
             {partes.map((p, k) => (
-              <li key={p.rotulo} style={css({ "--m": `${p.m}%`, "--i": k })} title={`${p.rotulo} anos: ${numero(p.m, 1)} % mulheres, ${numero(100 - p.m, 1)} % homens`}>
+              <li key={p.rotulo} style={css({ "--m": `${p.m}%`, "--i": k })} title={`${p.rotulo} anos: ${numero(p.m, 1)} % mulheres, ${numero(100 - p.m, 1)} % homens`}>
                 <span className="si-coluna">
                   <span className="si-m" />
                   <span className="si-h" />
@@ -369,7 +369,7 @@ export function PainelLer() {
         <Fonte fonte={d.fonte} periodo={`Censos de ${pri.p} a ${ult.p}, pessoas com 10 ou mais anos`} slug="analfabetismo" />
       </div>
       <div className="ig-grafico">
-        <div className="ler" role="img" aria-label={d.anos.map((x) => `${x.p}: mulheres ${numero(x.mulheres, 1)} %, homens ${numero(x.homens, 1)} %`).join("; ")}>
+        <div className="ler" role="img" aria-label={d.anos.map((x) => `${x.p}: mulheres ${numero(x.mulheres, 1)} %, homens ${numero(x.homens, 1)} %`).join("; ")}>
           <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
             {[0, 25, 50, 75, 100].map((v) => <line key={v} className="lg-grelha" x1="0" x2="1000" y1={yp(v) * 3} y2={yp(v) * 3} />)}
             <path className="ler-area" d={area} />
@@ -409,7 +409,7 @@ export function PainelEscola() {
         <Fonte fonte={d.fonte} periodo={ult.p} slug="abandono-escolar-precoce" />
       </div>
       <div className="ig-grafico">
-        <ol className="filas" aria-label={ms.map((x) => `${x.p}: ${numero(x.v, 1)} %`).join("; ")}>
+        <ol className="filas" aria-label={ms.map((x) => `${x.p}: ${numero(x.v, 1)} %`).join("; ")}>
           {ms.map((x, k) => (
             <li key={x.p} data-ultimo={k === ms.length - 1 ? "" : undefined} style={css({ "--i": k })}>
               <span className="filas-ano">{x.p}</span>

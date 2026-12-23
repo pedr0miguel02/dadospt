@@ -24,7 +24,7 @@ export function analiseContratos(d: Lupa): Achado[] {
   const limite = cheio.ano < 2018 || cheio.ano > 2026 ? 75 : 20;
   const colados = b[limite - 1];
   const tb = soma(b);
-  if (tb) fora.push({ destaque: percentagem((colados / tb) * 100), texto: `Em ${cheio.ano}, **${n(colados)} ajustes diretos** de bens e serviços custaram entre ${n((limite - 1) * 1000)} € e ${n(limite * 1000)} €, mesmo antes do limite da lei: ${percentagem((colados / tb) * 100)} de todos os que foram escolhidos pelo valor.` });
+  if (tb) fora.push({ destaque: percentagem((colados / tb) * 100), texto: `Em ${cheio.ano}, **${n(colados)} ajustes diretos** de bens e serviços custaram entre ${n((limite - 1) * 1000)} € e ${n(limite * 1000)} €, mesmo antes do limite da lei: ${percentagem((colados / tb) * 100)} de todos os que foram escolhidos pelo valor.` });
   if (u.limites_nova) {
     const nova = u.limites_nova.bens;
     const acima = soma(nova.slice(20, 75));

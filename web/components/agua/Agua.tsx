@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const eur = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`, n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }), n2 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eur = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`, n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }), n2 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const TUDO: Ramo[] = ["AA", "AR", "RU"];
 
 export function Agua({ anos, anosSegura, precos, primeiro, nomes, total, segPais, segura1, indicadores, anoInd, comTaxas, frases }: {
@@ -58,7 +58,7 @@ function Conta({ anos, precos, x, con, n, nome, escolher, comTaxas, lugar, ilhas
         <div className="agt-fatura" aria-live="polite">
           <header><span>Fatura de uma família</span><b>{n}</b><small>120 m³ de água, {ano}</small></header>
           {ilhas ? <p className="nada">A ERSAR só publica as contas das entidades do continente.</p> : <>
-            <ul>{RAMOS.map((r, i) => <li key={r.id} className={quais.includes(r.id) ? undefined : "fora"}><i style={{ background: r.cor }} /><span>{r.nome}<small>{x?.e[r.id]?.[0]?.[0] ?? "Entidade por indicar"}{(x?.e[r.id]?.filter((e) => e[1] > 0).length ?? 0) > 1 && ` (serve ${x!.e[r.id]![0][1]} % do concelho)`}</small></span><b>{p[i] == null ? "s/d" : eur(p[i]!)}</b></li>)}</ul>
+            <ul>{RAMOS.map((r, i) => <li key={r.id} className={quais.includes(r.id) ? undefined : "fora"}><i style={{ background: r.cor }} /><span>{r.nome}<small>{x?.e[r.id]?.[0]?.[0] ?? "Entidade por indicar"}{(x?.e[r.id]?.filter((e) => e[1] > 0).length ?? 0) > 1 && ` (serve ${x!.e[r.id]![0][1]} % do concelho)`}</small></span><b>{p[i] == null ? "s/d" : eur(p[i]!)}</b></li>)}</ul>
             <p className="soma"><span>Total</span><b>{tudo === null ? "s/d" : <Rolo texto={eur(tudo)} sempre />}</b></p>
             {tudo !== null && <p className="mes"><span>Dá por mês</span><b>{eur(tudo / 12)}</b></p>}
             {social !== null && <p className="mes"><span>Com tarifa social, num ano</span><b>{eur(social)}</b></p>}
@@ -186,7 +186,7 @@ function Segura({ anos, pais, inicial, d, con, n, nome, escolher }: { anos: numb
       <TituloSeccao id="agt-segura">{`É segura? Água controlada e de boa qualidade, em ${anos[k]}`}<Info sobre="a água segura">É a percentagem de água que foi analisada como manda a lei e cumpriu os limites. Junta duas coisas: as análises que se deviam fazer e se fizeram, e as que deram bom resultado. Para o regulador, a qualidade é boa a partir de 98,5 % e insatisfatória abaixo de 94,5 %. Os valores das ilhas vêm das entidades reguladoras das regiões autónomas.</Info></TituloSeccao>
       <div className="agt-duas">
         <div>
-          <MapaValores valores={valores} classe={(c) => { const v = valores[c]; return v == null ? undefined : classe(v); }} rotulo={`Água segura em cada concelho, em ${anos[k]}`} escolhido={con} aoEscolher={escolher} dica={(_, v) => (v === null ? "Sem valor publicado" : `${n2(v)} % de água segura em ${anos[k]}`)}
+          <MapaValores valores={valores} classe={(c) => { const v = valores[c]; return v == null ? undefined : classe(v); }} rotulo={`Água segura em cada concelho, em ${anos[k]}`} escolhido={con} aoEscolher={escolher} dica={(_, v) => (v === null ? "Sem valor publicado" : `${n2(v)} % de água segura em ${anos[k]}`)}
             legenda={<p className="agt-classes"><span>Percentagem:</span>{["", ...LIMITES].map((_, i) => <span key={i}><i style={{ background: `var(--mapa-${i + 1})` }} />{i === 0 ? "99,5 ou mais" : i === 4 ? "menos de 94,5" : `${n1(LIMITES[i])} a ${n1(LIMITES[i - 1])}`}</span>)}</p>} />
           <div className="agt-tempo" data-sem-imagem>
             <button type="button" disabled={!d} onClick={() => { if (anda) setAnda(false); else { if (k >= anos.length - 1) setK(0); setAnda(true); } }} aria-label={anda ? "Parar" : "Ver o tempo correr"}>{anda ? <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1" /><rect x="11.4" y="4" width="3.6" height="12" rx="1" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6v12.8L16.4 10z" /></svg>}</button>
@@ -195,13 +195,13 @@ function Segura({ anos, pais, inicial, d, con, n, nome, escolher }: { anos: numb
           </div>
         </div>
         <div>
-          <p className="agt-grande"><b>{aqui === null ? "s/d" : <Rolo texto={`${n2(aqui)} %`} sempre />}</b><span>{emLugar(n)}, contra {n2(pais[k])} % no país.<small>{abaixo === 0 ? "Nenhum concelho ficou" : abaixo === 1 ? "Um concelho ficou" : `${abaixo} concelhos ficaram`} abaixo de 98,5 %.</small></span></p>
+          <p className="agt-grande"><b>{aqui === null ? "s/d" : <Rolo texto={`${n2(aqui)} %`} sempre />}</b><span>{emLugar(n)}, contra {n2(pais[k])} % no país.<small>{abaixo === 0 ? "Nenhum concelho ficou" : abaixo === 1 ? "Um concelho ficou" : `${abaixo} concelhos ficaram`} abaixo de 98,5 %.</small></span></p>
           <div ref={caixa} className="agt-linhas">
             <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label="Uma linha por concelho">
               {[100, 95, 90, 85, 80].map((v) => <g key={v} className="eixo"><line x1={34} x2={W} y1={y(v)} y2={y(v)} /><text x={28} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
-              {d && Object.entries(d.segura).map(([c, l]) => <path key={c} className="uma" d={linha(l)} data-dica={`${nome.get(c)}\n${n2(l[anos.length - 1] ?? 0)} % em ${anos[anos.length - 1]}`} onClick={() => escolher(c)} />)}
+              {d && Object.entries(d.segura).map(([c, l]) => <path key={c} className="uma" d={linha(l)} data-dica={`${nome.get(c)}\n${n2(l[anos.length - 1] ?? 0)} % em ${anos[anos.length - 1]}`} onClick={() => escolher(c)} />)}
               <path className="pais" d={linha(pais)} />{serie && <path className="aqui" d={linha(serie)} />}
-              {serie?.map((v, i) => v !== null && <circle key={i} className={i === k ? "eleito" : undefined} cx={x(i)} cy={y(v)} r={i === k ? 6 : 3} data-dica={`${anos[i]}\n${n}: ${n2(v)} %\nPaís: ${n2(pais[i])} %`} onClick={() => setK(i)} />)}
+              {serie?.map((v, i) => v !== null && <circle key={i} className={i === k ? "eleito" : undefined} cx={x(i)} cy={y(v)} r={i === k ? 6 : 3} data-dica={`${anos[i]}\n${n}: ${n2(v)} %\nPaís: ${n2(pais[i])} %`} onClick={() => setK(i)} />)}
               {anos.map((a, i) => (i % 2 === 0 || W > 520) && <text key={a} x={x(i)} y={A + 19} textAnchor="middle">{a}</text>)}
             </svg>
           </div>
@@ -256,7 +256,7 @@ function Gestao({ d, con, nome, ano, u, escolher }: { d: DadosAgua | null; con: 
       <TituloSeccao id="agt-gestao">{`Quem gere a água e quanto custa, em ${ano}`}<Info sobre="esta comparação">Cada ponto é um concelho, na posição do que uma família paga num ano só pela água (120 m³, com taxas e IVA), em colunas de {largo} em {largo} euros. Os modelos de gestão são os que a ERSAR regista. O preço depende também do relevo, da distância às origens, do tamanho da rede e do que a câmara decide pagar do orçamento municipal: a diferença entre modelos não mostra, só por si, que um é melhor do que outro.</Info></TituloSeccao>
       <div ref={caixa} className="agt-gestao" style={{ minHeight: d ? undefined : 380 }}>
         {d && <svg data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Concelhos por modelo de gestão e por preço">
-          {[0, 50, 100, 150, 200, 250].map((v) => { const px = esq + 8 + (v / max) * (W - esq - 20); return <g key={v} className="eixo"><line x1={px} x2={px} y1={0} y2={H - 22} /><text x={px} y={H - 5} textAnchor="middle">{v} €</text></g>; })}
+          {[0, 50, 100, 150, 200, 250].map((v) => { const px = esq + 8 + (v / max) * (W - esq - 20); return <g key={v} className="eixo"><line x1={px} x2={px} y1={0} y2={H - 22} /><text x={px} y={H - 5} textAnchor="middle">{v} €</text></g>; })}
           {filas.map((f) => {
             const a = f.alto * (R * 2 + 1), base = y + cab + a + 8; y += cab + a + 34;
             return <g key={f.g.id}><text x={0} y={estreito ? base - a - 14 : base - a / 2 - 2} className="nome">{f.g.nome}</text>{!estreito && <text x={0} y={base - a / 2 + 16} className="q">{f.postos.length} concelhos</text>}<line className="chao" x1={esq} x2={W} y1={base + 1} y2={base + 1} />

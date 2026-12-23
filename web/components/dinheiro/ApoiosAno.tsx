@@ -60,7 +60,7 @@ export function ApoiosAno({ anos, inicial }: { anos: ResumoAno[]; inicial: AnoAp
           {anos.map((a) => (
             <button key={a.ano} type="button" role="radio" aria-checked={a.ano === ano} className="apo-coluna" onClick={() => { setAno(a.ano); setAberto(null); }}>
               <span className="apo-poste">
-                <b style={{ bottom: `${(a.total / max) * 88}%` }}>{euros(a.total).replace(" mil M€", "")}</b>
+                <b style={{ bottom: `${(a.total / max) * 88}%` }}>{euros(a.total).replace(/\s*mil\sM€/, "")}</b>
                 <span className="apo-pilha" style={{ height: `${(a.total / max) * 88}%` }}>
                   {[...TIPOS].reverse().map((t) => <i key={t.id} style={{ flexGrow: a.tipos[t.id] ?? 0, background: t.cor }} data-dica={`${t.nome}, ${a.ano}: ${euros(a.tipos[t.id] ?? 0)}`} />)}
                 </span>

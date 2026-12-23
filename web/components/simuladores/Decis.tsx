@@ -94,7 +94,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
         ? dados.p99 !== null && equivalente > dados.p99 ? "Está entre os **1 % da população com mais rendimento**."
           : dados.p95 !== null && equivalente > dados.p95 ? "Está entre os **5 % da população com mais rendimento**."
             : "Está entre os **10 % da população com mais rendimento**."
-        : `Tem mais rendimento do que **${(decil - 1) * 10} %** da população e menos do que **${(10 - decil) * 10} %**.`;
+        : `Tem mais rendimento do que **${(decil - 1) * 10} %** da população e menos do que **${(10 - decil) * 10} %**.`;
     return {
       visual: {
         tipo: "compor",
@@ -189,8 +189,8 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
                       : <>Está entre os <strong>10 % da população com mais rendimento</strong>.</>
                 ) : (
                   <>
-                    Tem mais rendimento do que <strong>{(decil - 1) * 10} %</strong> da população e menos do que{" "}
-                    <strong>{(10 - decil) * 10} %</strong>.
+                    Tem mais rendimento do que <strong>{(decil - 1) * 10} %</strong> da população e menos do que{" "}
+                    <strong>{(10 - decil) * 10} %</strong>.
                   </>
                 )}
                 {falta !== null && falta > 0 && (

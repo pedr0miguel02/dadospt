@@ -310,3 +310,23 @@ def test_so_falha_a_execucao_com_alertas_em_series_principais(tmp_path):
     assert sorted(s.id for s in rel.alertas) == ["pt.t", "pt.t.es"]
     assert [s.id for s in rel.alertas_essenciais] == ["pt.t"]
     assert "série principal" in rel.texto()
+
+
+def test_valor_que_passa_a_estimativa_na_fonte_sai_do_site(tmp_path):
+    raiz = _projeto(tmp_path, [_serie("pt.t", "PT")])
+    primeira = json.loads(json.dumps(JSONSTAT_EUROSTAT))
+    primeira["value"], primeira["status"] = {"3": 2.1, "4": 2.2, "5": 2.3}, {}
+    cliente, _ = _fonte([httpx.Response(200, json=primeira)])
+    executar(raiz, agora=AGORA, cliente=cliente)
+    assert armazenamento.ler(raiz / "data", "pt.t").datas.ultimo_periodo == "2026-08"
+
+    # A fonte revê agosto e passa a dá-lo só como estimativa ("e")
+    segunda = json.loads(json.dumps(primeira))
+    segunda["value"]["5"], segunda["status"] = 3.9, {"5": "e"}
+    cliente2, _ = _fonte([httpx.Response(200, json=segunda)])
+    rel = executar(raiz, agora=AGORA.replace(day=19), forcar=True, cliente=cliente2)
+
+    pt = armazenamento.ler(raiz / "data", "pt.t")
+    assert not rel.falhas
+    assert [(o.periodo, o.valor) for o in pt.observacoes] == [("2026-06", 2.1), ("2026-07", 2.2)]
+    assert pt.datas.ultimo_periodo == "2026-07"

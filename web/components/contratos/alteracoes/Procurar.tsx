@@ -16,7 +16,7 @@ const INICIO = { q: "", ordem: "recentes", periodo: "3", desde: "", ate: "", mot
 const ORDENS = [{ valor: "recentes", rotulo: "Mais recentes" }, { valor: "euros", rotulo: "Maior aumento (€)" }, { valor: "pct", rotulo: "Maior aumento (%)" }, { valor: "desce", rotulo: "Maior redução (€)" }, { valor: "preco", rotulo: "Maior preço" }, { valor: "vezes", rotulo: "Mais vezes alterado" }];
 const PERIODOS = [{ valor: "3", rotulo: "Últimos 3 meses" }, { valor: "12", rotulo: "Últimos 12 meses" }, { valor: "tudo", rotulo: "Desde 2024" }, { valor: "datas", rotulo: "Escolher datas" }];
 const n = (x: number) => x.toLocaleString("pt-PT");
-const valor = (v: number) => (Math.abs(v) < 1_000_000 ? `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0 })} €` : euros(v));
+const valor = (v: number) => (Math.abs(v) < 1_000_000 ? `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0 })} €` : euros(v));
 const CURTO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 const dia = (d: string) => CURTO.format(new Date(`${d}T12:00:00Z`)).replace(/ de /g, " ").replace(".", "");
 const menosMeses = (d: string, m: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCMonth(x.getUTCMonth() - m); return x.toISOString().slice(0, 10); };
@@ -69,7 +69,7 @@ export function Procurar({ trimestres, ate, concelhos }: { trimestres: [string, 
   }, [noPeriodo, f]);
   const ver = (x: Partial<typeof INICIO>) => { mudar(x); setQuantos(15); };
   const nomes: Partial<Record<keyof typeof INICIO, string>> = {
-    q: `«${f.q}»`, periodo: PERIODOS.find((p) => p.valor === f.periodo)?.rotulo, motivo: MOTIVOS[f.motivo]?.nome, ato: f.ato, variacao: `Variação de ${f.variacao} % ou mais`, tipo: tipoDe(f.tipo).nome,
+    q: `«${f.q}»`, periodo: PERIODOS.find((p) => p.valor === f.periodo)?.rotulo, motivo: MOTIVOS[f.motivo]?.nome, ato: f.ato, variacao: `Variação de ${f.variacao} % ou mais`, tipo: tipoDe(f.tipo).nome,
     concelho: concelhos.find((c) => c.codigo === f.concelho)?.nome, sobe: "Só aumentos", duvida: "Com preços por confirmar", desde: f.desde && `Desde ${dia(f.desde)}`, ate: f.ate && `Até ${dia(f.ate)}`,
   };
   const escolhidos: Escolhido[] = ativos.filter((k) => k !== "ordem" && !(k === "periodo" && f.periodo === "datas" && (f.desde || f.ate)) && nomes[k]).map((k) => ({ chave: k, texto: nomes[k]!, tirar: () => ver({ [k]: INICIO[k] }) }));
@@ -90,7 +90,7 @@ export function Procurar({ trimestres, ate, concelhos }: { trimestres: [string, 
         <CampoEscolha rotulo="Motivo" valor={f.motivo} opcoes={[{ valor: "", rotulo: "Todos" }, ...Object.entries(MOTIVOS).filter(([k]) => porMotivo.get(k) || f.motivo === k).sort((x, y) => x[1].nome.localeCompare(y[1].nome, "pt")).map(([k, m]) => ({ valor: k, rotulo: m.nome, quantos: porMotivo.get(k) ?? 0 }))]} aoMudar={(motivo) => ver({ motivo })} />
         <CampoEscolha rotulo="Tipo de ato" valor={f.ato} opcoes={[{ valor: "", rotulo: "Todos" }, ...["Acordo entre as partes", "Acto Administrativo", "Decisão Arbitral", "Decisão Judicial"].map((k) => ({ valor: k, rotulo: k.replace("Acto Administrativo", "Ato administrativo").replace("Judicial", "judicial").replace("Arbitral", "arbitral"), quantos: porAto.get(k) ?? 0 }))]} aoMudar={(ato) => ver({ ato })} />
         <CampoEscolha rotulo="Tipo de contrato" valor={f.tipo} opcoes={[{ valor: "", rotulo: "Todos" }, ...TIPOS.filter((t) => porTipo.get(t.chave) || f.tipo === t.chave).map((t) => ({ valor: t.chave, rotulo: t.nome, quantos: porTipo.get(t.chave) ?? 0 }))]} aoMudar={(tipo) => ver({ tipo })} />
-        <CampoEscolha rotulo="Variação mínima" valor={f.variacao} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "25", "50", "100"].map((v) => ({ valor: v, rotulo: `${v} %` }))]} aoMudar={(variacao) => ver({ variacao })} />
+        <CampoEscolha rotulo="Variação mínima" valor={f.variacao} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...["10", "25", "50", "100"].map((v) => ({ valor: v, rotulo: `${v} %` }))]} aoMudar={(variacao) => ver({ variacao })} />
         <CampoEscolha rotulo="Concelho onde se executa" valor={f.concelho} opcoes={[{ valor: "", rotulo: "Todos" }, ...concelhos.map((c) => ({ valor: c.codigo, rotulo: c.nome, grupo: c.grupo }))]} aoMudar={(concelho) => ver({ concelho })} />
         <CampoCaixa rotulo="Só aumentos de preço" valor={!!f.sobe} aoMudar={(v) => ver({ sobe: v ? "1" : "" })} />
         <CampoCaixa rotulo="Mostrar preços por confirmar" valor={!!f.duvida} aoMudar={(v) => ver({ duvida: v ? "1" : "" })} ajuda="Dez vezes acima ou abaixo do que o contrato tinha: quase sempre um engano de registo" />

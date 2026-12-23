@@ -8,6 +8,17 @@
    cada peça é uma parte de um todo.
    ========================================================================== */
 
+/* A vírgula e o ponto vêm do mesmo ficheiro, mas declarados à parte: a letra encosta-os tanto ao «1» que «37,1» se
+   lia «371», e o browser só junta assim os sinais que vêm da mesma declaração. */
+@font-face {
+  font-family: "Google Sans Flex Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url("../node_modules/@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-rond-normal.woff2") format("woff2-variations");
+  unicode-range: U+2C, U+2E;
+}
+
 :root {
   color-scheme: light;
   --pedra: #ffffff;
@@ -166,6 +177,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 :where(h1, h2, h3, h4, b, strong, th) { font-weight: 600; }
 /* O espaço entre letras herda-se já em píxeis: num gráfico com unidades pequenas (hemiciclos) sobrepunha os algarismos */
 :where(svg) { letter-spacing: 0; }
+:where(p, li, dd, figcaption) { text-wrap: pretty; }
 :where(h1, h2) { letter-spacing: -0.03em; } :where(h3) { letter-spacing: -0.02em; }
 ul, ol { padding: 0; list-style: none; }
 a { color: var(--azulejo); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -297,7 +309,7 @@ button, input, select { font: inherit; color: inherit; }
 .lista-botao:hover, .lista-pendente[data-aberto] > .lista-botao { color: var(--tinta); background: var(--superficie-2); }
 .lista-botao { max-width: 100%; }
 .lista-botao-rotulo, .lista-botao-valor { min-width: 0; }
-@media (max-width: 640px) { .lista-botao { flex-wrap: wrap; row-gap: 1px; white-space: normal; text-align: left; } .lista-botao svg { flex: none; } .lista-botao-valor { max-width: calc(100% - 24px); overflow: visible; } }
+@media (max-width: 640px) { .lista-botao { flex-wrap: wrap; row-gap: 1px; white-space: normal; text-align: left; } .lista-botao svg { flex: none; } .lista-botao-valor { max-width: calc(100% - 16px); overflow: visible; } }
 .lista-botao-valor { color: var(--tinta); font-weight: 570; overflow: hidden; text-overflow: ellipsis; }
 .lista-botao svg { transition: transform 0.35s var(--mola); }
 .lista-pendente[data-aberto] > .lista-botao svg { transform: rotate(180deg); }
@@ -1348,7 +1360,7 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 .europa-grelha { display: grid; gap: 24px; }
 @media (min-width: 960px) { .europa-grelha { grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; } }
 .europa-select { display: block; }
-.europa-select .lista-botao { white-space: normal; text-align: left; }
+.europa-select .lista-botao { white-space: normal; text-align: left; padding: 11px 17px; border-radius: 22px; background: var(--superficie); }
 .europa-lista { display: none; }
 @media (min-width: 960px) {
   .europa-select { display: none; }
@@ -1703,6 +1715,11 @@ html.tema-suave, html.tema-suave *, html.tema-suave *::before, html.tema-suave *
   details[open]::details-content { height: auto; }
 }
 details > summary { transition: color 0.2s var(--curva); }
+/* As tabelas que se abrem: uma seta fina que roda, em vez do triângulo do browser */
+:is(.por-distrito-valores, .tabela-valores, .rd-tabela, .fu-lista, .mn-tabela-detalhes) > summary { display: flex; align-items: center; gap: 9px; width: fit-content; list-style: none; }
+:is(.por-distrito-valores, .tabela-valores, .rd-tabela, .fu-lista, .mn-tabela-detalhes) > summary::-webkit-details-marker { display: none; }
+:is(.por-distrito-valores, .tabela-valores, .rd-tabela, .fu-lista, .mn-tabela-detalhes) > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; border-radius: 1px; rotate: -45deg; transition: rotate 0.3s var(--curva); }
+:is(.por-distrito-valores, .tabela-valores, .rd-tabela, .fu-lista, .mn-tabela-detalhes)[open] > summary::before { rotate: 45deg; }
 
 /* --- Por ULS (utentes sem médico de família) ------------------------------------ */
 .seccao-nota { color: var(--tinta-2); max-width: 72ch; margin: -6px 0 20px; }

@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 import "@/components/graficos/graficos.css";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 });
-const pc = (v: number | null) => (v === null ? "" : `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 && v % 1 ? 1 : 0 })} %`);
+const pc = (v: number | null) => (v === null ? "" : `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 && v % 1 ? 1 : 0 })} %`);
 const semAcentos = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const COR = new Map(NATUREZAS.map((n) => [n.id, n.cor])), NOMEK = new Map(NATUREZAS.map((n) => [n.id, n.nome]));
 const nat = (d: DadosMedia, m: Meio): NaturezaM => (m[2] === -1 ? "pessoa" : m[2] === -2 ? "semficha" : d.entidades[m[2]].k);
@@ -201,7 +201,7 @@ function Distritos({ d, aoAbrir }: { d: DadosMedia | null; aoAbrir: (m: Meio) =>
 
 function Contas({ contas, nomes, ano, aoAbrir }: { contas: ContasM[]; nomes: string[]; ano: number; aoAbrir?: (e: number) => void }) {
   const [caixa, W] = useLargura<HTMLDivElement>(1180), [todas, setTodas] = useState(false), estreito = W < 640, l = contas.slice(0, todas ? 30 : 14);
-  const M = (v: number) => (Math.abs(v) >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M€` : `${n0(v / 1e3)} mil €`), max = Math.max(...l.map((c) => c.r)), pior = Math.max(...l.map((c) => Math.abs(c.l)));
+  const M = (v: number) => (Math.abs(v) >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M€` : `${n0(v / 1e3)} mil €`), max = Math.max(...l.map((c) => c.r)), pior = Math.max(...l.map((c) => Math.abs(c.l)));
   return (
     <section aria-labelledby="mdi-contas">
       <TituloSeccao id="mdi-contas">{`O que as empresas receberam e o que sobrou, em ${ano}`}<Info sobre="as contas">São as contas entregues à ERC pelas sociedades anónimas de comunicação social e pelas empresas com quatro ou mais títulos. Os rendimentos incluem tudo o que a empresa recebeu, e não só o que veio dos títulos. As que pediram confidencialidade, ou ainda não as entregaram, não aparecem. Os operadores de televisão por cabo ficam de fora.</Info></TituloSeccao>

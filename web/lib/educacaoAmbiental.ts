@@ -23,6 +23,6 @@ export function analiseEducacaoAmbiental(d: DadosEducacaoAmbiental, nomes: Map<s
   r.push({ destaque: n(eq.length), texto: `Há **${n(eq.length)} equipamentos de educação ambiental** no registo da APA, em ${n(con.size)} dos 308 concelhos. Os mais comuns são os ${tipo[0].nome.toLowerCase()} (${n(tipo[1])}).` });
   r.push({ destaque: n(topo[0][1]), texto: `Os concelhos com mais são **${topo.map(([k, v]) => `${nomes.get(k)} (${n(v)})`).join(", ").replace(/, ([^,]*)$/, " e $1")}**.` });
   r.push({ destaque: n(desde), texto: `**${n(desde)} abriram já neste século.** O mais antigo do registo é ${velho.nome}, de ${velho.ano}.` });
-  r.push({ destaque: `${Math.round((sim / eq.length) * 100)} %`, texto: `${n(sim)} declaram ter **acesso para pessoas com mobilidade reduzida**; outros ${n(eq.filter((e) => e.acesso === 1).length)} têm-no só em parte.` });
+  r.push({ destaque: `${Math.round((sim / eq.length) * 100)} %`, texto: `${n(sim)} declaram ter **acesso para pessoas com mobilidade reduzida**; outros ${n(eq.filter((e) => e.acesso === 1).length)} têm-no só em parte.` });
   return r;
 }

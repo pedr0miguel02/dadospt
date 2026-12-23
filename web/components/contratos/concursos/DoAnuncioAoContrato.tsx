@@ -51,7 +51,7 @@ export function QuantosConcorrem({ linhas }: { linhas: Desfecho["concorrentes"] 
   const linha = (k: 2 | 3 | 4) => linhas.map((l, i) => `${x(i).toFixed(1)} ${y(l[k]).toFixed(1)}`);
   return (
     <svg className="qc" viewBox={`0 0 ${LL} ${AA}`} role="img" aria-label={`Preço do contrato em percentagem do preço base. ${linhas.map((l, i) => `${i === linhas.length - 1 ? `${l[0]} ou mais` : l[0]} ${l[0] === 1 ? "concorrente" : "concorrentes"}: ${percentagem(l[3])}`).join("; ")}.`}>
-      {Array.from({ length: (100 - min) / 10 + 1 }, (_, i) => min + i * 10).map((p) => <g key={p}><line x1={e} x2={LL} y1={y(p)} y2={y(p)} className="dac-grelha" /><text x={e - 8} y={y(p) + 4} textAnchor="end" className="dac-eixo">{p} %</text></g>)}
+      {Array.from({ length: (100 - min) / 10 + 1 }, (_, i) => min + i * 10).map((p) => <g key={p}><line x1={e} x2={LL} y1={y(p)} y2={y(p)} className="dac-grelha" /><text x={e - 8} y={y(p) + 4} textAnchor="end" className="dac-eixo">{p} %</text></g>)}
       <path d={`M${linha(4).join("L")}L${linha(2).reverse().join("L")}Z`} className="qc-faixa" />
       <path d={`M${linha(3).join("L")}`} className="qc-meio" />
       {linhas.map((l, i) => <g key={l[0]}><circle cx={x(i)} cy={y(l[3])} r={6.5} className="qc-ponto" /><text x={x(i)} y={y(l[3]) - 14} textAnchor={i === 0 ? "start" : "middle"} className="qc-valor">{Math.round(l[3])}</text><text x={x(i)} y={AA - 18} textAnchor="middle" className="dac-eixo qc-x">{i === linhas.length - 1 ? `${l[0]} +` : l[0]}</text></g>)}

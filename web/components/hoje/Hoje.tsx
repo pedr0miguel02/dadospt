@@ -496,7 +496,7 @@ function Albufeiras({ a }: { a: NonNullable<PacoteHoje["albufeiras"]> }) {
   const [, m, d] = a.data.split("-").map(Number);
   return (
     <>
-      <div className="hj-tanque" style={{ "--p": `${a.percentagem}%`, "--a": a.haUmAno === null ? undefined : `${a.haUmAno}%` } as React.CSSProperties} role="img" aria-label={`${numero(a.percentagem, 0)} % da capacidade${a.haUmAno !== null ? `; há um ano, ${numero(a.haUmAno, 0)} %` : ""}`}>
+      <div className="hj-tanque" style={{ "--p": `${a.percentagem}%`, "--a": a.haUmAno === null ? undefined : `${a.haUmAno}%` } as React.CSSProperties} role="img" aria-label={`${numero(a.percentagem, 0)} % da capacidade${a.haUmAno !== null ? `; há um ano, ${numero(a.haUmAno, 0)} %` : ""}`}>
         <span className="hj-tanque-agua" />
         {a.haUmAno !== null && <span className="hj-tanque-antes"><span>Há um ano, {numero(a.haUmAno, 0)}&nbsp;%</span></span>}
         <span className="hj-tanque-valor" data-baixo={a.percentagem < 30 ? "" : undefined}>{numero(a.percentagem, 0)}<small>&nbsp;%</small></span>

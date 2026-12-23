@@ -13,8 +13,8 @@ import { numero } from "@/lib/formato";
 import { COEFICIENTE_RV, LIMITE_IVA, recibosVerdes, RETENCAO_RV, type AtividadeRV } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-const euros = (v: number, c = 2) => `${numero(v, c)} €`;
-const pct = (v: number) => `${numero(v * 100, 1)} %`;
+const euros = (v: number, c = 2) => `${numero(v, c)} €`;
+const pct = (v: number) => `${numero(v * 100, 1)} %`;
 const IVAS = [{ valor: "0.23", rotulo: "Continente, 23 %" }, { valor: "0.22", rotulo: "Madeira, 22 %" }, { valor: "0.16", rotulo: "Açores, 16 %" }];
 
 export function SimuladorRecibos() {
@@ -53,7 +53,7 @@ export function SimuladorRecibos() {
           info="No primeiro ano não se paga Segurança Social e, sem ordenado nem pensão, o IRS conta só metade do rendimento tributável. No segundo ano conta três quartos." />
         <CampoValor rotulo="Ordenado bruto mensal, se também o tiver" valor={ordenado} onMudar={setOrdenado} unidade="€" maximo={50_000} info="Quem já desconta como trabalhador por conta de outrem só paga Segurança Social pelos recibos na parte acima de quatro IAS de rendimento relevante por mês. O IRS dos recibos junta-se ao do ordenado e paga a taxa mais alta dos dois." />
         <CampoValor rotulo="Despesas da atividade no e-fatura, por ano" valor={despesas} onMudar={setDespesas} unidade="€" maximo={500_000} info="No regime simplificado é preciso justificar despesas iguais a 15 % do que se fatura. Contam 4 587,09 € (ou as contribuições para a Segurança Social, se forem mais) sem papéis; o que faltar soma-se ao rendimento a tributar." />
-        <Seletor legenda="IVA" valor={iva} onMudar={setIva} opcoes={IVAS} info={`Até ${numero(LIMITE_IVA, 0)} € por ano não se cobra IVA (artigo 53.º do Código do IVA). Acima disso, o cliente paga o IVA e quem passa o recibo entrega-o ao Estado.`} />
+        <Seletor legenda="IVA" valor={iva} onMudar={setIva} opcoes={IVAS} info={`Até ${numero(LIMITE_IVA, 0)} € por ano não se cobra IVA (artigo 53.º do Código do IVA). Acima disso, o cliente paga o IVA e quem passa o recibo entrega-o ao Estado.`} />
       </div>
       <div className="sim-resultado" aria-live="polite">
         <PartilharResultado />
@@ -87,7 +87,7 @@ export function SimuladorRecibos() {
             <Info sobre="o acerto do IRS">Para uma pessoa sozinha, sem outros rendimentos além dos que indicou e só com a dedução das despesas gerais familiares. Saúde, educação, casa e dependentes baixam o imposto: veja o simulador do IRS.</Info>
           </p>
         )}
-        {!r.comIva && r.ano > 0 && <p className="sim-frase">Com {euros(r.ano, 0)} por ano está abaixo dos {numero(LIMITE_IVA, 0)} €: não cobra IVA nem precisa de retenção na fonte.</p>}
+        {!r.comIva && r.ano > 0 && <p className="sim-frase">Com {euros(r.ano, 0)} por ano está abaixo dos {numero(LIMITE_IVA, 0)} €: não cobra IVA nem precisa de retenção na fonte.</p>}
         {r.acrescimo > 0 && <p className="sim-frase">Faltam {euros(r.acrescimo, 0)} de despesas justificadas, que se somam ao rendimento a tributar.</p>}
       </div>
     </div>

@@ -17,11 +17,11 @@ export function BaciasSemanas({ datas, linhas }: { datas: string[]; linhas: { ch
       linhas={linhas}
       limites={[20, 40, 60, 75, 90]}
       textoClasses={["Menos de 20 %", "Mais de 90 %"]}
-      ler={(l, i) => { const m = medias.get(l.chave)?.[i]; return `${l.valores[i] === null ? "sem dados" : `${numero(l.valores[i]!, 0)} %`} a ${dataLonga(datas[i])}${m === null || m === undefined ? "" : `; a média do mês é ${numero(m, 0)} %`}`; }}
+      ler={(l, i) => { const m = medias.get(l.chave)?.[i]; return `${l.valores[i] === null ? "sem dados" : `${numero(l.valores[i]!, 0)} %`} a ${dataLonga(datas[i])}${m === null || m === undefined ? "" : `; a média do mês é ${numero(m, 0)} %`}`; }}
       atual={k}
       aoMudar={setK}
       rotulo="Água armazenada em cada bacia, por boletim"
-      fim={(l, i) => (l.valores[i] === null ? "s/ dados" : `${numero(l.valores[i]!, 0)} %`)}
+      fim={(l, i) => (l.valores[i] === null ? "s/ dados" : `${numero(l.valores[i]!, 0)} %`)}
       tituloFim=" "
       dica={<span>Passe por um quadrado para ver a bacia nessa semana. À direita está a semana escolhida.</span>}
       passo={9}

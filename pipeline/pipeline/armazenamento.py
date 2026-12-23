@@ -72,10 +72,12 @@ class ResultadoJuncao:
     observacoes: list[Observacao]
     novos_periodos: list[str] = field(default_factory=list)
     revisoes: list[Revisao] = field(default_factory=list)
+    retirados: list[str] = field(default_factory=list)
+    """Períodos que a fonte passou a publicar só como estimativa."""
 
     @property
     def mudou(self) -> bool:
-        return bool(self.novos_periodos or self.revisoes)
+        return bool(self.novos_periodos or self.revisoes or self.retirados)
 
 
 def _iguais(a: float | None, b: float | None) -> bool:

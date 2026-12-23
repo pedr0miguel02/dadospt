@@ -14,8 +14,8 @@ import { MosaicoContas } from "./MosaicoContas";
 
 const dec = (v: number, c: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\s/g, " ");
 /** Milhões de euros por extenso curto. */
-export const milhoes = (v: number) => (Math.abs(v) >= 1000 ? `${dec(v / 1000, 1)} mil M€` : `${dec(v, 0)} M€`);
-const pib = (v: number) => `${dec(v, 1)} % do PIB`;
+export const milhoes = (v: number) => (Math.abs(v) >= 1000 ? `${dec(v / 1000, 1)} mil M€` : `${dec(v, 0)} M€`);
+const pib = (v: number) => `${dec(v, 1)} % do PIB`;
 
 function ReguaSaldos({ dados, k, aoMudar }: { dados: DadosContas; k: number; aoMudar: (k: number) => void }) {
   const [toca, setToca] = useState(false);
@@ -75,7 +75,7 @@ function Entre27({ dados, id, nome, nomes }: { dados: DadosContas; id: string; n
   return (
     <div className="cst-27">
       <h3>{nome} nos 27, em {dados.paises.ano}</h3>
-      <p>Portugal gasta {pib(paises[pos].v)}, o {paises.length - pos}.º valor mais alto{ue !== undefined ? `; a média da União é ${dec(ue, 1)} %` : ""}.</p>
+      <p>Portugal gasta {pib(paises[pos].v)}, o {paises.length - pos}.º valor mais alto{ue !== undefined ? `; a média da União é ${dec(ue, 1)} %` : ""}.</p>
       <div className="cst-27-pista" ref={caixa} style={{ height: andares * 25 + 26 }}>
         {ue !== undefined && <span className="cst-27-ue" style={{ left: `${(ue / max) * 100}%` }} data-dica={`Média da UE: ${pib(ue)}`} />}
         {marcas.map((m) => (
@@ -83,7 +83,7 @@ function Entre27({ dados, id, nome, nomes }: { dados: DadosContas; id: string; n
             <BandeiraPais pais={m.g} largura={22} redonda />
           </span>
         ))}
-        <small>0 %</small><small>{dec(max, 1)} % do PIB</small>
+        <small>0 %</small><small>{dec(max, 1)} % do PIB</small>
       </div>
     </div>
   );
@@ -94,7 +94,7 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
   const [k, setK] = useState(n - 1);
   const [modo, setModo] = useState<"e" | "p">("e");
   const [id, setId] = useState("GF10");
-  const formatar = useCallback((v: number) => (modo === "e" ? milhoes(v) : `${dec(v, 1)} %`), [modo]);
+  const formatar = useCallback((v: number) => (modo === "e" ? milhoes(v) : `${dec(v, 1)} %`), [modo]);
   const f = dados.funcoes.find((x) => x.id === id), o = dados.origens.find((x) => x.id === id);
   const item = f ?? o!;
   const cor = f ? COR_FUNCAO[f.id] ?? "var(--cat-0)" : COR_GRUPO[o!.grupo];
@@ -113,7 +113,7 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
       <section className="cst-dentro" aria-live="polite" style={{ "--cst-cor": cor } as React.CSSProperties}>
         <header>
           <h2>{item.nome}</h2>
-          <p><b>{milhoes(item.e[k])}</b> em {dados.anos[k]}, {dec((item.e[k] / total) * 100, 1)} % {f ? "do que o Estado gastou" : "do que o Estado recebeu"} e {dec(item.p[k], 1)} % do PIB. {item.explica}</p>
+          <p><b>{milhoes(item.e[k])}</b> em {dados.anos[k]}, {dec((item.e[k] / total) * 100, 1)} % {f ? "do que o Estado gastou" : "do que o Estado recebeu"} e {dec(item.p[k], 1)} % do PIB. {item.explica}</p>
         </header>
         <div className="cst-dentro-corpo">
           <div>

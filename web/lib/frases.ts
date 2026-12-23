@@ -40,7 +40,7 @@ const ESPECIFICAS: Record<string, Modelo> = {
     const a = Number((v.atual[1] as number).toFixed(1));
     const b = Number((v.anterior[1] as number).toFixed(1));
     if (a === 0) return "A economia produziu o mesmo que há um ano.";
-    const base = a > 0 ? `A economia produziu ${numero(a, 1)} % mais do que há um ano` : `A economia produziu ${numero(-a, 1)} % menos do que há um ano`;
+    const base = a > 0 ? `A economia produziu ${numero(a, 1)} % mais do que há um ano` : `A economia produziu ${numero(-a, 1)} % menos do que há um ano`;
     if (v.direcao === "estavel") return `${base}.`;
     if (a > 0 && b <= 0) return `${base}: voltou a crescer.`;
     if (a < 0 && b >= 0) return `${base}: passou a contrair-se.`;
@@ -51,11 +51,11 @@ const ESPECIFICAS: Record<string, Modelo> = {
   "pt.habitacao.precos.homologa": (s, v) => {
     const a = Number((v.atual[1] as number).toFixed(1));
     const b = Number((v.anterior[1] as number).toFixed(1));
-    const agora = a > 0 ? `As casas ficaram ${numero(a, 1)} % mais caras num ano.`
-      : a < 0 ? `As casas ficaram ${numero(-a, 1)} % mais baratas num ano.`
+    const agora = a > 0 ? `As casas ficaram ${numero(a, 1)} % mais caras num ano.`
+      : a < 0 ? `As casas ficaram ${numero(-a, 1)} % mais baratas num ano.`
       : "As casas custam, em média, o mesmo que há um ano.";
-    const antes = b > 0 ? `a subida tinha sido de ${numero(b, 1)} %`
-      : b < 0 ? `os preços tinham descido ${numero(-b, 1)} %`
+    const antes = b > 0 ? `a subida tinha sido de ${numero(b, 1)} %`
+      : b < 0 ? `os preços tinham descido ${numero(-b, 1)} %`
       : "os preços estavam iguais aos de um ano antes";
     // O ritmo: é ele que o "melhorou/piorou" ao lado avalia (a taxa compara-se com a anterior).
     const ritmo = a > 0 && b > 0 && a !== b ? (a < b ? " A subida abrandou." : " A subida acelerou.")
@@ -246,7 +246,7 @@ export function notaEvolucao(c: Contexto): string[] {
     if (!alvo) continue;
     const vc = mapa.get(alvo[0]) as number;
     const va = alvo[1] as number;
-    const unidadeDif = s.tipo === "taxa" ? `${numero(Math.abs(va - vc), s.casas)} ${palavraDiferenca(s.unidade)}` : `${numero(Math.abs((va - vc) / vc) * 100, 0)} %`;
+    const unidadeDif = s.tipo === "taxa" ? `${numero(Math.abs(va - vc), s.casas)} ${palavraDiferenca(s.unidade)}` : `${numero(Math.abs((va - vc) / vc) * 100, 0)} %`;
     const media = comp.rotulo === "União Europeia" ? "média da União Europeia" : comp.rotulo === "Zona Euro" ? "média da Zona Euro" : null;
     if (Number((va - vc).toFixed(s.casas)) === 0) {
       frases.push(`${maiuscula(emPeriodo(alvo[0], freq))}, ${quem} estava ao nível ${media ? `da ${media}` : `de ${comp.rotulo}`} (${fmt(vc)}).`);

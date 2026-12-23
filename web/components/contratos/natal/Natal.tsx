@@ -23,7 +23,7 @@ import { Dias } from "./Dias";
 import { Icone } from "./Enfeite";
 import { Fios } from "./Fios";
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v)), qs = (n: number) => `${n0(n)} ${n === 1 ? "contrato" : "contratos"}`;
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v)), qs = (n: number) => `${n0(n)} ${n === 1 ? "contrato" : "contratos"}`;
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }), dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
 const quem = (e: ContratoNatal[6]) => (e === -1 ? "Pessoa singular" : e === -2 ? "Várias empresas" : e === -3 ? "Fornecedor de outro país" : e);
 const curto = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t), LUGARES = new Map(ROTULOS_CONCELHOS.map((r) => [r[0], [r[2], r[3]] as const]));
@@ -81,7 +81,7 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
             </p>
           </div>
           <ul className="nat-tipos">
-            {CATEGORIAS_NATAL.map((c, i) => <li key={c.id}><button type="button" aria-pressed={cat === i} className={cat !== null && cat !== i ? "fora" : undefined} onClick={() => { setCat(cat === i ? null : i); setEleito(null); setQuantos(6); }} data-dica={`${c.nome}\n${certo(porCat[i][1])}, em ${qs(porCat[i][0])}\n${vt ? ((porCat[i][1] / vt) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : 0} % do valor`}><Icone c={i} t={24} /><span>{c.nome}</span><b>{certo(porCat[i][1])}</b><i style={{ "--p": vt ? porCat[i][1] / vt : 0, background: c.cor } as React.CSSProperties} /></button></li>)}
+            {CATEGORIAS_NATAL.map((c, i) => <li key={c.id}><button type="button" aria-pressed={cat === i} className={cat !== null && cat !== i ? "fora" : undefined} onClick={() => { setCat(cat === i ? null : i); setEleito(null); setQuantos(6); }} data-dica={`${c.nome}\n${certo(porCat[i][1])}, em ${qs(porCat[i][0])}\n${vt ? ((porCat[i][1] / vt) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : 0} % do valor`}><Icone c={i} t={24} /><span>{c.nome}</span><b>{certo(porCat[i][1])}</b><i style={{ "--p": vt ? porCat[i][1] / vt : 0, background: c.cor } as React.CSSProperties} /></button></li>)}
           </ul>
         </div>
         {lista.length > 0 && (

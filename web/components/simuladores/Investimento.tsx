@@ -22,7 +22,7 @@ import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import type { Visual } from "@/lib/cartaoPartilha";
 
-const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
+const euros = (v: number) => `${numero(Math.round(v), 0)} €`;
 const taxaTxt = (v: number, casas = 2) => `${numero(v, casas)} %`;
 
 type Objetivo = "valor" | "mensal";
@@ -104,7 +104,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
         ].filter((f) => f.valor > 0.5).map((f, _i, todas) => {
           // Dentro da barra, a percentagem do total; o valor em euros fica na legenda
           const soma = todas.reduce((t, x) => t + x.valor, 0) || 1;
-          return { ...f, texto: euros(f.valor), dentro: `${numero((f.valor / soma) * 100, 0)} %`, detalhe: `${numero((f.valor / soma) * 100, 1)} %` };
+          return { ...f, texto: euros(f.valor), dentro: `${numero((f.valor / soma) * 100, 0)} %`, detalhe: `${numero((f.valor / soma) * 100, 1)} %` };
         }),
       });
     }
@@ -227,7 +227,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
                 unidade="% ao ano"
                 casas={1}
                 maximo={50}
-                info={inflacao ? `Começa na inflação média dos últimos 12 meses publicada pelo INE (${inflacao.periodo}: ${numero(inflacao.valor, 1)} %). O objetivo do Banco Central Europeu é 2 % a médio prazo.` : "O objetivo do Banco Central Europeu é 2 % a médio prazo."}
+                info={inflacao ? `Começa na inflação média dos últimos 12 meses publicada pelo INE (${inflacao.periodo}: ${numero(inflacao.valor, 1)} %). O objetivo do Banco Central Europeu é 2 % a médio prazo.` : "O objetivo do Banco Central Europeu é 2 % a médio prazo."}
               />
             </div>
             <Seletor
@@ -367,7 +367,7 @@ function GraficoCrescimento({ anos }: { anos: AnoInvestimento[] }) {
     const px = ((ev.clientX - r.left) / r.width) * L;
     setAqui(Math.max(0, Math.min(n, Math.round(((px - m.e) / (L - m.e - m.d)) * n))));
   };
-  const curto = (v: number) => (v >= 1e6 ? `${numero(v / 1e6, v % 1e6 ? 1 : 0)} M€` : v >= 1e3 ? `${numero(v / 1e3, v % 1e3 ? 1 : 0)} mil €` : `${numero(v, 0)} €`);
+  const curto = (v: number) => (v >= 1e6 ? `${numero(v / 1e6, v % 1e6 ? 1 : 0)} M€` : v >= 1e3 ? `${numero(v / 1e3, v % 1e3 ? 1 : 0)} mil €` : `${numero(v, 0)} €`);
   const sel = aqui !== null ? anos[aqui] : null;
   const passoAnos = n <= 12 ? 1 : n <= 30 ? 5 : 10;
   return (

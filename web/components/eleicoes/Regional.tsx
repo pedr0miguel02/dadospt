@@ -81,7 +81,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
     const out: Record<string, AreaMapa> = {};
     for (const [k, rx] of Object.entries(e.concelhos)) {
       const v = vencedor(rx);
-      if (v) out[k] = { cores: v.cores, id: v.id, maioria: v.pctValidos > 50, rotulo: `${v.sigla}${v.coligacao ? ` (${v.nome.replace("Coligação ", "")})` : ""}, ${pct(v.pct)} %` };
+      if (v) out[k] = { cores: v.cores, id: v.id, maioria: v.pctValidos > 50, rotulo: `${v.sigla}${v.coligacao ? ` (${v.nome.replace("Coligação ", "")})` : ""}, ${pct(v.pct)} %` };
     }
     return out;
   }, [e]);
@@ -120,7 +120,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
         ) : (
           <>
             <p className="ele-lead">
-              {ASSEMBLEIA[regiao]}. Lista mais votada: <span className="ele-lead-simbolo"><Simbolos ids={venc.partidos.map((q) => q.id)} cores={venc.cores} soSimbolo /></span><strong>{venc.sigla}</strong>{venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
+              {ASSEMBLEIA[regiao]}. Lista mais votada: <span className="ele-lead-simbolo"><Simbolos ids={venc.partidos.map((q) => q.id)} cores={venc.cores} soSimbolo /></span><strong>{venc.sigla}</strong>{venc.coligacao ? ` (${venc.nome})` : ""}, com {pct(venc.pct, 2)} % dos votos
               {venc.mandatos && nMandatos ? ` e ${venc.mandatos} de ${nMandatos} mandatos` : ""}.
               {circValido === "CP" && " O círculo de compensação reparte deputados pelas listas com os votos de todas as ilhas."}
             </p>

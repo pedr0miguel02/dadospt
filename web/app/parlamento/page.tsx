@@ -240,7 +240,7 @@ export default function Parlamento() {
   // Como se lê, com um exemplo dos próprios dados (a primeira linha com valor na segunda coluna)
   const exemploMz = (() => {
     const v = siglasMz.length > 1 && apoios.n[0][1] >= MIN_VOTACOES ? apoios.pct[0][1] : null;
-    return v === null ? null : `Como ler: na linha do ${siglasMz[0]}, a coluna do ${siglasMz[1]} diz que o ${siglasMz[0]} votou a favor de ${Math.round(v)} % das propostas do ${siglasMz[1]}.`;
+    return v === null ? null : `Como ler: na linha do ${siglasMz[0]}, a coluna do ${siglasMz[1]} diz que o ${siglasMz[0]} votou a favor de ${Math.round(v)} % das propostas do ${siglasMz[1]}.`;
   })();
   const doTipo = (t: string) => resumo.porTipo.find(([x]) => x === t)?.[1] ?? 0;
 
@@ -501,7 +501,7 @@ export default function Parlamento() {
                         data-forte={v !== null && v >= 50 ? "" : undefined}
                         data-governo={b === "Governo" ? "" : undefined}
                         style={v === null ? undefined : ({ "--p": `${Math.round(intensidadeMz(v))}%` } as React.CSSProperties)}
-                        title={v === null ? undefined : `${a} votou a favor de ${Math.round(v)} % das propostas ${b === "Governo" ? "do Governo" : `do ${b}`} (${n(apoios.n[ia][ib])} votações)`}
+                        title={v === null ? undefined : `${a} votou a favor de ${Math.round(v)} % das propostas ${b === "Governo" ? "do Governo" : `do ${b}`} (${n(apoios.n[ia][ib])} votações)`}
                       >
                         {v === null ? "–" : `${Math.round(v)}\u00a0%`}
                       </span>
