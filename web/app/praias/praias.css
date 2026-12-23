@@ -2,7 +2,7 @@
 .pagina-praias {
   padding-bottom: 48px;
   --pr-costeira: var(--azulejo); --pr-interior: #0f8a6c; --pr-transicao: #7a4fc4;
-  --ab-excelente: #0b7a8a; --ab-boa: #4fb3bf; --ab-aceitavel: #b98a5e; --ab-ma: #e2553a; --ab-sem: #a1a9b3; --ab-outra: #6b7684;
+  --ab-excelente: #0b7a8a; --ab-boa: #4fb3bf; --ab-aceitavel: #b98a5e; --ab-ma: #f2593d; --ab-sem: #9db0c6; --ab-outra: #6b7684;
 }
 :root[data-theme="dark"] .pagina-praias { --pr-costeira: #7f9cff; --pr-interior: #3fc7a0; --pr-transicao: #b394f2; }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-praias { --pr-costeira: #7f9cff; --pr-interior: #3fc7a0; --pr-transicao: #b394f2; } }
@@ -17,12 +17,12 @@
 .pagina-praias [data-tipo="transicao"] { --pr: var(--pr-transicao); }
 
 /* A abertura: três números grandes */
-.pr-abertura { display: grid; gap: 1px; margin-top: 8px; background: var(--linha); border-top: 2px solid var(--tinta); }
+.pr-abertura { display: grid; gap: 1px; margin-top: 8px; background: var(--linha); border-top: 1px solid var(--linha); }
 @media (min-width: 760px) { .pr-abertura { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pr-abertura > div { padding: 16px 18px 18px; background: var(--pedra); }
-.pr-n { margin: 0; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 850; font-stretch: 78%; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.pr-n span { margin: 0 0.06em; color: var(--tinta-2); font-weight: 600; }
-.pr-n small { font-size: 0.45em; font-weight: 700; color: var(--tinta-2); }
+.pr-n { margin: 0; font-size: clamp(2.161rem, 4.987vw, 2.992rem); font-weight: 620; line-height: 1; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
+.pr-n span { margin: 0 0.06em; color: var(--tinta-2); font-weight: 560; }
+.pr-n small { font-size: 0.45em; font-weight: 600; color: var(--tinta-2); }
 .pr-n-txt { margin: 8px 0 0; max-width: 30ch; color: var(--tinta-2); line-height: 1.4; }
 
 /* O mapa das praias */
@@ -30,10 +30,10 @@
 .pr-filtros { display: flex; flex-wrap: wrap; gap: 6px; }
 .pr-filtros button {
   display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
-  background: var(--superficie); color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--linha); font: inherit; font-size: 0.88rem; font-weight: 650; cursor: pointer;
+  background: var(--superficie); color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--linha); font: inherit; font-size: 0.88rem; font-weight: 570; cursor: pointer;
 }
 .pr-filtros button i { width: 10px; height: 10px; border-radius: 50%; background: var(--pr); }
-.pr-filtros button b { font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.pr-filtros button b { font-weight: 620; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .pr-filtros button[aria-pressed="true"] { background: var(--tinta); color: var(--pedra); box-shadow: none; }
 .pr-filtros button[aria-pressed="true"] b { color: var(--pedra); }
 .pr-palco { display: grid; gap: 20px 32px; align-items: start; }
@@ -55,32 +55,32 @@
 
 .pr-lado { display: grid; gap: 16px; align-content: start; }
 .pr-ficha { min-height: 92px; padding: 14px 16px; border-radius: var(--raio); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
-.pr-ficha-tipo { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 0.82rem; font-weight: 650; color: var(--tinta-2); }
+.pr-ficha-tipo { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 0.82rem; font-weight: 570; color: var(--tinta-2); }
 .pr-ficha-tipo i { width: 10px; height: 10px; border-radius: 50%; background: var(--pr); }
-.pr-ficha-nome { margin: 4px 0 2px; font-size: 1.35rem; font-weight: 780; font-stretch: 90%; line-height: 1.15; }
+.pr-ficha-nome { margin: 4px 0 2px; font-size: 1.266rem; font-weight: 620; line-height: 1.15; }
 .pr-ficha-onde { margin: 0; font-size: 0.92rem; }
 .pr-ficha-vazia { margin: 0; color: var(--tinta-2); font-size: 0.92rem; }
-.pr-busca { display: grid; gap: 6px; font-size: 0.86rem; font-weight: 650; color: var(--tinta-2); }
+.pr-busca { display: grid; gap: 6px; font-size: 0.86rem; font-weight: 570; color: var(--tinta-2); }
 .pr-busca input {
-  height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--superficie); color: var(--tinta);
+  height: 42px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--superficie); color: var(--tinta);
   box-shadow: inset 0 0 0 1px var(--linha); font: inherit; font-size: 1rem; font-weight: 500;
 }
 .pr-busca input:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; }
 .pr-resultados, .pr-concelho ul, .pr-ranking ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .pr-resultados button, .pr-concelho button, .pr-ranking button {
-  width: 100%; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; border-radius: 8px;
+  width: 100%; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; border-radius: 12px;
 }
 .pr-resultados button { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; background: var(--superficie); }
 .pr-resultados small { color: var(--tinta-2); }
 .pr-nada { margin: 0; color: var(--tinta-2); font-size: 0.9rem; }
-.pr-ranking h3, .pr-concelho h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 750; }
+.pr-ranking h3, .pr-concelho h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
 .pr-ranking button { display: grid; grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr) 2rem; align-items: center; gap: 10px; padding: 5px 6px; }
 .pr-ranking button:hover { background: var(--evento); }
-.pr-ranking span:first-child { font-size: 0.92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-ranking span:first-child { font-size: 0.92rem; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pr-pontos { display: flex; flex-wrap: wrap; gap: 3px; } .pr-pontos i { width: 9px; height: 9px; border-radius: 50%; background: var(--pr-costeira); } .pr-pontos i[data-tipo="interior"] { background: var(--pr-interior); } .pr-pontos i[data-tipo="transicao"] { background: var(--pr-transicao); }
 .pr-ranking b { text-align: right; font-variant-numeric: tabular-nums; }
 .pr-concelho-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.pr-concelho-topo button { width: auto; padding: 4px 10px; font-size: 0.84rem; font-weight: 650; color: var(--azulejo); }
+.pr-concelho-topo button { width: auto; padding: 4px 10px; font-size: 0.84rem; font-weight: 570; color: var(--azulejo); }
 .pr-concelho ul { max-height: 340px; overflow: auto; }
 .pr-concelho li button { display: flex; align-items: center; gap: 9px; padding: 7px 10px; font-size: 0.95rem; }
 .pr-concelho li button i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pr); }
@@ -89,7 +89,7 @@
 .pr-agua-txt { margin: 0 0 12px; max-width: 60ch; color: var(--tinta-2); line-height: 1.5; }
 .pr-agua-txt strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
 .pr-agua-barra { margin-bottom: 10px; }
-.pr-agua-mais { margin: 12px 0 0; font-weight: 650; }
+.pr-agua-mais { margin: 12px 0 0; font-weight: 570; }
 .pagina-praias .parlamento-seccao { margin-top: 52px; }
 .pagina-praias .pr-abertura + .parlamento-seccao { margin-top: 44px; }
 /* No telemóvel o mapa fica pequeno: os pontos crescem para se verem e tocarem */

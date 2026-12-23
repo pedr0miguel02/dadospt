@@ -23,7 +23,7 @@
 .ar-lupa-zona { fill: none; stroke: var(--tinta-3); stroke-width: 0.9; }
 .ar-lupa-fundo { fill: var(--ar-mar); }
 .ar-lupa-aro { fill: none; stroke: var(--tinta-3); stroke-width: 1.2; }
-.ar-lupa-titulo { font-size: 12.5px; font-weight: 650; fill: var(--tinta-2); }
+.ar-lupa-titulo { font-size: 12.5px; font-weight: 570; fill: var(--tinta-2); }
 @media (max-width: 640px) { .ar-lupa-titulo { font-size: 17px; } }
 
 .ar-halo { opacity: 0.34; pointer-events: none; }
@@ -40,22 +40,22 @@
 
 .ar-dica {
   position: absolute; z-index: 3; transform: translate(-50%, calc(-100% - 14px)); pointer-events: none;
-  display: grid; gap: 1px; padding: 7px 10px; border-radius: 10px; white-space: nowrap;
+  display: grid; gap: 1px; padding: 7px 10px; border-radius: 14px; white-space: nowrap;
   background: var(--tinta); color: var(--pedra); font-size: 0.8rem; box-shadow: var(--sombra);
 }
-.ar-dica strong { font-weight: 650; }
+.ar-dica strong { font-weight: 570; }
 .ar-dica span { font-variant-numeric: tabular-nums; opacity: 0.88; }
 
 .ar-painel { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .ar-relogio { display: flex; align-items: flex-end; gap: 14px; margin: 4px 0 0; }
 .ar-relogio-hora {
-  font-size: clamp(3.4rem, 8vw, 5.4rem); font-weight: 800; font-stretch: 78%; line-height: 0.82; letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums; color: var(--tinta); min-width: 2.1ch;
+  font-size: clamp(2.826rem, 6.649vw, 4.488rem); font-weight: 620; line-height: 0.82; letter-spacing: -0.035em;
+  font-variation-settings: "ROND" 100; font-variant-numeric: normal; color: var(--tinta); min-width: 2.1ch;
 }
-.ar-relogio-dia { display: grid; gap: 2px; padding-bottom: 4px; font-size: 0.95rem; font-weight: 600; color: var(--tinta); line-height: 1.3; }
+.ar-relogio-dia { display: grid; gap: 2px; padding-bottom: 4px; font-size: 0.95rem; font-weight: 560; color: var(--tinta); line-height: 1.3; }
 .ar-relogio-dia small { font-size: 0.82rem; font-weight: 400; color: var(--tinta-2); }
 
-.ar-titulo-lista { margin: 4px 0 0; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.ar-titulo-lista { margin: 4px 0 0; font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 4px; }
 .ar-ranking { position: relative; list-style: none; margin: 0; padding: 0; overflow: hidden; }
 .ar-ranking-linha { position: absolute; inset: 0 0 auto; height: 2.6rem; opacity: 0; pointer-events: none; }
 .ar-ranking-linha[data-visivel] { opacity: 1; pointer-events: auto; }
@@ -64,12 +64,12 @@
 }
 .ar-ranking-linha button {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(48px, 30%) 5.2em; align-items: center; gap: 12px;
-  width: 100%; height: calc(100% - 4px); padding: 0 8px; border: 0; border-radius: 10px; background: none; color: inherit;
+  width: 100%; height: calc(100% - 4px); padding: 0 8px; border: 0; border-radius: 14px; background: none; color: inherit;
   font: inherit; text-align: left; cursor: pointer;
 }
 .ar-ranking-linha button:hover { background: var(--evento); }
 .ar-ranking-linha button[aria-pressed="true"] { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
-.ar-ranking-nome { display: grid; min-width: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.15; }
+.ar-ranking-nome { display: grid; min-width: 0; font-size: 0.88rem; font-weight: 560; line-height: 1.15; }
 .ar-ranking-nome, .ar-ranking-nome small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ar-ranking-nome small { font-size: 0.74rem; font-weight: 400; color: var(--tinta-2); }
 .ar-ranking-barra { height: 8px; border-radius: 999px; background: var(--sem-valor); overflow: hidden; }
@@ -77,7 +77,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .ar-ranking-barra i { transition: width 0.5s var(--saida), background-color 0.5s var(--saida); }
 }
-.ar-ranking-valor { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+.ar-ranking-valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ar-ranking-valor small { font-size: 0.7rem; font-weight: 500; color: var(--tinta-2); }
 
 .ar-legenda { display: grid; gap: 6px; }
@@ -95,12 +95,12 @@
 .ar-tocar {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; margin-bottom: 22px;
   border: 1px solid var(--tinta); border-radius: 999px; background: var(--tinta); color: var(--pedra);
-  font: inherit; font-size: 0.88rem; font-weight: 650; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 0.88rem; font-weight: 570; cursor: pointer; white-space: nowrap;
 }
 .ar-tocar svg { fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .ar-tocar[aria-pressed="true"] svg { fill: none; }
 .ar-tocar:hover { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); }
-.ar-horas-trilho { position: relative; padding-bottom: 22px; cursor: ew-resize; touch-action: pan-y; user-select: none; border-radius: 8px; }
+.ar-horas-trilho { position: relative; padding-bottom: 22px; cursor: ew-resize; touch-action: pan-y; user-select: none; border-radius: 12px; }
 .ar-horas-trilho:has(:focus-visible) { outline: 2px solid var(--azulejo); outline-offset: 4px; }
 .ar-horas-barras { display: flex; align-items: flex-end; gap: 2px; height: 64px; border-bottom: 1px solid var(--linha); }
 .ar-horas-barras span { flex: 1; min-width: 0; border-radius: 3px 3px 0 0; opacity: 0.5; }
@@ -111,7 +111,7 @@
 .ar-horas-cursor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ar-horas-rotulos { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; font-size: 0.75rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .ar-horas-rotulos span { position: absolute; transform: translateX(-50%); }
-.ar-horas-rotulos span[data-ultima] { transform: translateX(-80%); font-weight: 650; color: var(--tinta); }
+.ar-horas-rotulos span[data-ultima] { transform: translateX(-80%); font-weight: 570; color: var(--tinta); }
 .ar-horas-nota { grid-column: 2; margin: -4px 0 0; font-size: 0.8rem; color: var(--tinta-2); display: flex; align-items: center; gap: 4px; }
 @media (max-width: 560px) {
   .ar-horas-rotulos span:not([data-seis]) { display: none; }
@@ -132,7 +132,7 @@
 .ar-grelha-hora { font-size: 0.72rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: visible; padding-bottom: 4px; }
 .ar-grelha-rede {
   grid-column: 1 / -1; margin: 10px 0 2px; padding-top: 8px; border-top: 1px solid var(--linha);
-  font-size: 0.8rem; font-weight: 700; color: var(--tinta);
+  font-size: 0.8rem; font-weight: 600; color: var(--tinta);
 }
 .ar-grelha-rede:first-of-type { margin-top: 0; }
 .ar-grelha-nome {
@@ -140,7 +140,7 @@
   text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; line-height: 18px;
 }
 .ar-grelha-nome:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 2px; }
-.ar-grelha-nome[aria-pressed="true"] { color: var(--tinta); font-weight: 700; }
+.ar-grelha-nome[aria-pressed="true"] { color: var(--tinta); font-weight: 600; }
 .ar-grelha-celula {
   height: 18px; border-radius: 3px; cursor: pointer;
   background: color-mix(in oklch, var(--ar-alto) calc(var(--p) * 1%), var(--ar-baixo));
@@ -175,10 +175,10 @@
 .ar-estacao-poluentes li[data-sem] { background: none; box-shadow: inset 0 0 0 1px var(--grelha); }
 .ar-poluente-nome { margin: 0; font-size: 0.85rem; color: var(--tinta-2); }
 .ar-poluente-nome strong { margin-right: 4px; font-size: 1rem; color: var(--tinta); }
-.ar-poluente-valor { margin: 0; font-size: 1.9rem; font-weight: 780; font-stretch: 80%; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.ar-poluente-valor small { font-size: 0.45em; font-weight: 550; font-stretch: 100%; color: var(--tinta-2); }
+.ar-poluente-valor { margin: 0; font-size: 1.613rem; font-weight: 620; line-height: 1.05; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.ar-poluente-valor small { font-size: 0.45em; font-weight: 550; color: var(--tinta-2); }
 .ar-poluente-sem { font-size: 0.88rem; font-weight: 400; color: var(--tinta-2); margin: 6px 0 0; }
-.ar-poluente-valor .ar-poluente-sem { display: inline-block; margin: 0; font-stretch: 100%; }
+.ar-poluente-valor .ar-poluente-sem { display: inline-block; margin: 0; }
 .ar-poluente-grafico { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
 .ar-poluente-base { stroke: var(--linha); stroke-width: 1; }
 .ar-poluente-limite { stroke: var(--tinta); stroke-width: 1; stroke-dasharray: 3 3; }

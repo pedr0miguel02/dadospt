@@ -1,0 +1,109 @@
+"use client";
+
+/**
+ * O mosaico: um todo partido em azulejos do mesmo tamanho, cada um com a mesma quantia, e cada parte com a sua cor. Conta-se
+ * em vez de se medir. Usa-se só quando os azulejos juntos fazem um total (as contas do Estado, cem euros, os 230 deputados,
+ * um salário), nunca em linhas, mapas ou comparações entre valores.
+ *
+ * Enche-se por colunas, da esquerda para a direita; um azulejo que cai entre duas partes reparte-se na proporção certa. Os
+ * quartos de círculo juntam-se quatro a quatro. Quando os valores mudam, só viram os azulejos que mudaram de parte.
+ */
+import { useEffect, useMemo, useRef, useState } from "react";
+
+export type CorMosaico = "azul" | "coral" | "marinho" | "amarelo" | "ceu" | "verde" | "vinho" | "palido" | "relva" | "nuvem" | "cinza";
+export interface ParteMosaico { id: string; nome: string; valor: number; cor?: CorMosaico; /** Cores próprias (os partidos). */ tinta?: string; dica?: string }
+
+const cores = (p: ParteMosaico): [string, string] => (p.tinta ? [p.tinta, `color-mix(in srgb, ${p.tinta} 62%, #fff)`] : [`var(--mz-${p.cor ?? "azul"})`, `var(--mz-${p.cor ?? "azul"}-2)`]);
+const f = (v: number) => Math.round(v * 1000) / 1000;
+
+interface Peca { x: number; y: number; bocados: { p: ParteMosaico; y0: number; h: number }[]; chave: string }
+
+function repartir(partes: ParteMosaico[], peca: number, linhas: number): { pecas: Peca[]; colunas: number } {
+  const com = partes.filter((p) => p.valor > 0);
+  const total = com.reduce((s, p) => s + p.valor, 0);
+  const n = Math.max(1, Math.ceil(total / peca - 1e-6));
+  const limites: { p: ParteMosaico; de: number; ate: number }[] = [];
+  let a = 0;
+  for (const p of com) { limites.push({ p, de: a, ate: a + p.valor }); a += p.valor; }
+  const pecas = Array.from({ length: n }, (_, i) => {
+    const t0 = i * peca, t1 = t0 + peca;
+    const bocados = limites.flatMap(({ p, de, ate }) => {
+      const m0 = Math.max(de, t0), m1 = Math.min(ate, t1);
+      return m1 - m0 > peca * 0.004 ? [{ p, y0: (m0 - t0) / peca, h: (m1 - m0) / peca }] : [];
+    });
+    return { x: Math.floor(i / linhas), y: i % linhas, bocados, chave: `${i}-${bocados.map((b) => b.p.id + b.h.toFixed(2)).join("-")}` };
+  });
+  return { pecas, colunas: Math.ceil(n / linhas) };
+}
+
+/** Um quarto de círculo com o centro no canto que o junta aos três vizinhos. */
+function quarto(x: number, y: number): string {
+  const [cx, cy, sx, sy] = [[1, 1, -1, -1], [0, 1, 1, -1], [1, 0, -1, 1], [0, 0, 1, 1]][(x % 2) + 2 * (y % 2)];
+  return `M${cx} ${cy}h${sx}A1 1 0 0 ${sx * sy > 0 ? 1 : 0} ${cx} ${cy + sy}z`;
+}
+
+function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes: ParteMosaico[]; peca: number; linhas: number; classe: string; destaque: string | null; aoPassar?: (id: string | null) => void }) {
+  const { pecas, colunas } = useMemo(() => repartir(partes, peca, linhas), [partes, peca, linhas]);
+  return (
+    <svg className={`mz-desenho ${classe}`} viewBox={`0 0 ${colunas} ${linhas}`} aria-hidden="true" onPointerLeave={() => aoPassar?.(null)}>
+      {pecas.map((q) => (
+        <g key={q.chave} className="mz-peca" style={{ "--i": q.x + q.y * 0.35 } as React.CSSProperties}>
+          {q.bocados.map((b) => {
+            const [fundo, tom] = cores(b.p);
+            const inteiro = b.h > 0.996;
+            const forma = <><rect width={1.006} height={1.006} fill={fundo} /><path d={quarto(q.x, q.y)} fill={tom} /></>;
+            return (
+              <g key={b.p.id} className="mz-bocado" data-apagado={(destaque && destaque !== b.p.id) || undefined} data-dica={b.p.dica} onPointerEnter={() => aoPassar?.(b.p.id)}>
+                {inteiro ? <g transform={`translate(${q.x} ${q.y})`}>{forma}</g> : (
+                  <svg x={q.x} y={f(q.y + b.y0)} width={1.006} height={f(b.h + 0.006)} viewBox={`0 ${f(b.y0)} 1.006 ${f(b.h + 0.006)}`}>{forma}</svg>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaque = null, aoPassar }: {
+  partes: ParteMosaico[];
+  /** Quanto vale cada azulejo, na unidade dos valores. */
+  peca: number;
+  /** Azulejos de alto, no computador e no telemóvel. */
+  linhas: number;
+  linhasTelemovel: number;
+  rotulo: string;
+  destaque?: string | null;
+  aoPassar?: (id: string | null) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visto, setVisto] = useState<"" | "espera" | "sim">("");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.8) { setVisto("sim"); return; }
+    setVisto("espera");
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisto("sim"); obs.disconnect(); } }, { threshold: 0.18 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div className="mz" ref={ref} role="img" aria-label={rotulo} data-visto={visto || undefined}>
+      <Desenho partes={partes} peca={peca} linhas={linhas} classe="mz-largo" destaque={destaque} aoPassar={aoPassar} />
+      <Desenho partes={partes} peca={peca} linhas={linhasTelemovel} classe="mz-estreito" destaque={destaque} aoPassar={aoPassar} />
+    </div>
+  );
+}
+
+/** A legenda de um mosaico: a cor, o valor e o nome de cada parte. */
+export function LegendaMosaico({ partes, formatar, destaque = null, aoPassar, aoEscolher }: { partes: ParteMosaico[]; formatar: (v: number) => string; destaque?: string | null; aoPassar?: (id: string | null) => void; aoEscolher?: (id: string) => void }) {
+  return (
+    <ul className="mz-legenda" onPointerLeave={() => aoPassar?.(null)}>
+      {partes.filter((p) => p.valor > 0).map((p) => {
+        const dentro = <><i style={{ background: cores(p)[0] }} aria-hidden="true" /><b>{formatar(p.valor)}</b><span>{p.nome}</span></>;
+        return <li key={p.id} data-apagado={(destaque && destaque !== p.id) || undefined} onPointerEnter={() => aoPassar?.(p.id)}>{aoEscolher ? <button type="button" onClick={() => aoEscolher(p.id)}>{dentro}</button> : dentro}</li>;
+      })}
+    </ul>
+  );
+}

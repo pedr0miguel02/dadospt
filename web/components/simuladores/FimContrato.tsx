@@ -32,7 +32,7 @@ export function SimuladorFimContrato({ hoje }: { hoje: string }) {
 
   useImagemSimulador(() => (r ? { visual: { tipo: "compor", partes: [
     { tipo: "manchete", rotulo: "Compensação no fim do contrato", valor: numero(r.valor, 2), sufixo: "€", frase: `Por **${duracao(r.anos)}** de contrato, com ${euros(salario ?? 0)} de retribuição base e diuturnidades.`, lado: [{ rotulo: "Meses de salário", valor: numero(r.valor / (salario || 1), 1) }] },
-    { tipo: "barras", coluna: "Dias de salário por ano, em cada período", itens: r.trocos.map((t) => ({ nome: t.nome, detalhe: `${t.dias} dias por ano`, valor: t.valor, texto: euros(t.valor, 0), cor: "#2443b5" })) },
+    { tipo: "barras", coluna: "Dias de salário por ano, em cada período", itens: r.trocos.map((t) => ({ nome: t.nome, detalhe: `${t.dias} dias por ano`, valor: t.valor, texto: euros(t.valor, 0), cor: "#1764f2" })) },
   ] } } : null));
 
   return (

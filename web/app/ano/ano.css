@@ -10,9 +10,8 @@
 .an-h1 { display: grid; gap: 0; }
 .an-ano {
   display: block;
-  font-size: clamp(6.5rem, 22vw, 15rem);
-  font-weight: 900;
-  font-stretch: 125%;
+  font-size: clamp(6.89rem, 23.32vw, 15.9rem);
+  font-weight: 620;
   letter-spacing: -0.055em;
   line-height: 0.82;
   margin-left: -0.04em;
@@ -27,9 +26,8 @@
   -webkit-text-fill-color: transparent;
 }
 .an-h1-texto {
-  font-size: clamp(1.7rem, 4.2vw, 3rem);
-  font-weight: 820;
-  font-stretch: 118%;
+  font-size: clamp(1.802rem, 4.452vw, 3.18rem);
+  font-weight: 620;
   letter-spacing: -0.028em;
   line-height: 1;
   margin-top: 10px;
@@ -38,7 +36,7 @@
 .an-contas { display: flex; flex-wrap: wrap; gap: 14px 40px; }
 .an-contas div { display: grid; gap: 2px; }
 .an-contas dt { font-size: 0.86rem; color: var(--tinta-3); order: 2; }
-.an-contas dd { font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 820; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; order: 1; }
+.an-contas dd { font-size: clamp(1.908rem, 3.816vw, 2.544rem); font-weight: 620; letter-spacing: -0.035em; line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; order: 1; }
 .an-nota-topo { font-size: 0.92rem; color: var(--tinta-2); max-width: 80ch; line-height: 1.5; }
 
 /* Secções */
@@ -54,10 +52,10 @@
 .an-chave-bom { background: var(--melhoria); }
 .an-chave-mau { background: var(--agravamento); }
 .an-chave-neutro { background: var(--tinta-3); }
-.an-subtitulo { font-size: 1.05rem; font-weight: 720; display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.an-contagem { min-width: 1.6em; padding: 1px 8px; border-radius: 999px; background: var(--calcario); color: var(--tinta-2); font-size: 0.8rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
+.an-subtitulo { font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.an-contagem { min-width: 1.6em; padding: 1px 8px; border-radius: 999px; background: var(--calcario); color: var(--tinta-2); font-size: 0.8rem; font-weight: 570; text-align: center; font-variant-numeric: tabular-nums; }
 .an-mais { font-size: 0.92rem; }
-.an-mais a { color: var(--azulejo); font-weight: 600; }
+.an-mais a { color: var(--azulejo); font-weight: 560; }
 
 /* Ao lado do ano anterior */
 .an-grelha { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
@@ -68,7 +66,7 @@
   gap: 8px;
   padding: 18px 18px 12px;
   border-radius: var(--raio);
-  border: 1px solid var(--linha);
+  border: 1px solid var(--borda);
   background: var(--superficie);
   color: var(--tinta);
   text-decoration: none;
@@ -79,18 +77,18 @@
 .an-cartao:focus-visible { outline: 3px solid var(--azulejo); outline-offset: 3px; }
 .an-cartao-tema { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--tinta-3); }
 .an-cartao-tema .icone { color: var(--azulejo); }
-.an-cartao-nome { font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
+.an-cartao-nome { font-weight: 600; font-size: 1.02rem; line-height: 1.25; }
 .an-cartao-atual { display: grid; gap: 4px; }
-.an-cartao-atual strong { font-size: 1.9rem; font-weight: 820; font-stretch: 110%; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--azulejo); }
+.an-cartao-atual strong { font-size: 2.014rem; font-weight: 620; letter-spacing: -0.035em; line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; color: var(--azulejo); }
 .an-sufixo { font-size: 0.86rem; color: var(--tinta-2); margin-left: 5px; }
 .an-cartao-atual .an-quando { font-size: 0.84rem; }
 .an-cartao-antes { font-variant-numeric: tabular-nums; color: var(--tinta-3); font-size: 0.86rem; line-height: 1.4; padding-top: 2px; }
-.an-cartao-antes strong { color: var(--tinta-2); font-weight: 650; }
+.an-cartao-antes strong { color: var(--tinta-2); font-weight: 570; }
 .an-grafico { width: 100%; height: auto; align-self: end; overflow: visible; }
 .an-grafico-eixo { stroke: var(--grelha); stroke-width: 1; }
 .an-grafico-zero { stroke: var(--linha); stroke-width: 1; stroke-dasharray: 2 3; }
 .an-grafico-rotulo { font-size: 11.5px; fill: var(--tinta-3); text-anchor: middle; }
-.an-grafico-rotulo[data-atual] { fill: var(--tinta); font-weight: 700; }
+.an-grafico-rotulo[data-atual] { fill: var(--tinta); font-weight: 600; }
 .an-linha-antes { fill: none; stroke: color-mix(in srgb, var(--tinta-3) 75%, transparent); stroke-width: 1.6; stroke-dasharray: 4 4; stroke-linejoin: round; }
 .an-linha-ano { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .an-ponto { fill: var(--azulejo); }
@@ -106,9 +104,9 @@
 .an-recorde[data-sinal="mau"] { --s: var(--agravamento); }
 .an-recorde[data-sinal="neutro"] { --s: var(--tinta-3); }
 .an-recorde-corpo, .an-podio-corpo { display: grid; gap: 3px; min-width: 0; }
-.an-recorde-nome { font-weight: 650; color: var(--tinta); line-height: 1.3; }
+.an-recorde-nome { font-weight: 570; color: var(--tinta); line-height: 1.3; }
 .an-recorde-valor { font-variant-numeric: tabular-nums; }
-.an-recorde-valor strong { font-size: 1.15rem; font-weight: 780; }
+.an-recorde-valor strong { font-size: 1.15rem; font-weight: 620; }
 .an-recorde-antes { font-size: 0.84rem; color: var(--tinta-3); line-height: 1.4; }
 
 /* Portugal na UE */
@@ -128,38 +126,38 @@
   color: var(--melhoria);
 }
 .an-podio li[data-tipo="pior"] .an-podio-lugar { background: var(--l-agravamento); color: var(--agravamento); }
-.an-podio-lugar strong { font-size: 1.35rem; font-weight: 850; font-stretch: 110%; }
-.an-podio-lugar span { font-size: 0.72rem; font-weight: 600; margin-top: 3px; }
+.an-podio-lugar strong { font-size: 1.431rem; font-weight: 620; }
+.an-podio-lugar span { font-size: 0.72rem; font-weight: 560; margin-top: 3px; }
 
 /* O ano político */
 .an-eleicoes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.an-eleicao { padding: 20px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--superficie); display: grid; gap: 6px; align-content: start; }
-.an-eleicao-titulo { font-weight: 760; font-size: 1.08rem; }
+.an-eleicao { padding: 20px; border-radius: var(--raio); border: 1px solid var(--borda); background: var(--superficie); display: grid; gap: 6px; align-content: start; }
+.an-eleicao-titulo { font-weight: 600; font-size: 1.08rem; }
 .an-eleicao-titulo a { color: var(--tinta); }
 .an-eleicao-lista { display: grid; gap: 10px; margin: 10px 0 6px; }
 .an-eleicao-lista li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
-.an-eleicao-nome { font-weight: 620; grid-column: 1 / -1; }
+.an-eleicao-nome { font-weight: 560; grid-column: 1 / -1; }
 .an-eleicao-nome .ele-simbolos { margin-right: 7px; vertical-align: -3px; }
 .an-eleicao-nome .ele-simbolo { max-height: 16px; }
 .an-eleicao-barra { height: 8px; border-radius: 999px; background: var(--calcario); overflow: hidden; }
 .an-eleicao-barra span { display: block; height: 100%; border-radius: 999px; background: color-mix(in srgb, var(--tinta-3) 60%, transparent); }
 .an-eleicao-barra span[data-primeiro] { background: var(--azulejo); }
-.an-eleicao-pct { font-weight: 750; font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
-.an-eleito { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--azulejo-fundo); color: var(--azulejo); font-size: 0.78rem; font-weight: 700; vertical-align: 2px; }
+.an-eleicao-pct { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
+.an-eleito { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--azulejo-fundo); color: var(--azulejo); font-size: 0.78rem; font-weight: 600; vertical-align: 2px; }
 .an-parlamento { display: grid; gap: 12px; margin-top: 10px; }
 .an-contas-parlamento dd { font-size: clamp(1.5rem, 3vw, 2rem); }
 .an-sim { color: var(--melhoria); }
 .an-nao { color: var(--agravamento); }
 
 .an-fim { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 0.9rem; color: var(--tinta-3); line-height: 1.6; }
-.an-fim a { color: var(--azulejo); font-weight: 600; margin-right: 12px; }
+.an-fim a { color: var(--azulejo); font-weight: 560; margin-right: 12px; }
 
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .an-ano {
     background:
       conic-gradient(from 90deg at 50% 50%, transparent 25%, rgba(255, 255, 255, 0.14) 0 50%, transparent 0 75%, rgba(255, 255, 255, 0.06) 0) 0 0 / 22px 22px,
       radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2) 0 2px, transparent 2.5px) 0 0 / 22px 22px,
-      linear-gradient(160deg, #a9b8ff 0%, #8da2ff 45%, #5f7bea 100%);
+      linear-gradient(160deg, #a9b8ff 0%, #7fb0ff 45%, #4d8bff 100%);
     -webkit-background-clip: text;
     background-clip: text;
   }
@@ -168,7 +166,7 @@
   background:
     conic-gradient(from 90deg at 50% 50%, transparent 25%, rgba(255, 255, 255, 0.14) 0 50%, transparent 0 75%, rgba(255, 255, 255, 0.06) 0) 0 0 / 22px 22px,
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2) 0 2px, transparent 2.5px) 0 0 / 22px 22px,
-    linear-gradient(160deg, #a9b8ff 0%, #8da2ff 45%, #5f7bea 100%);
+    linear-gradient(160deg, #a9b8ff 0%, #7fb0ff 45%, #4d8bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }

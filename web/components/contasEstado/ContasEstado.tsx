@@ -10,6 +10,7 @@ import { Seletor } from "@/components/Seletor";
 import type { DadosContas } from "@/lib/contasEstadoTipos";
 
 import { COR_FUNCAO, COR_GRUPO, Fluxo } from "./Fluxo";
+import { MosaicoContas } from "./MosaicoContas";
 
 const dec = (v: number, c: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\s/g, " ");
 /** Milhões de euros por extenso curto. */
@@ -108,6 +109,7 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
       </div>
       <div className="cst-lados" aria-hidden="true"><b>De onde vem</b><span>{dados.anos[k]}</span><b>Para onde vai</b></div>
       <Fluxo dados={dados} k={k} modo={modo} escolhido={id} aoEscolher={setId} formatar={formatar} />
+      <MosaicoContas dados={dados} k={k} titulo="h2" aoEscolher={setId} />
       <section className="cst-dentro" aria-live="polite" style={{ "--cst-cor": cor } as React.CSSProperties}>
         <header>
           <h2>{item.nome}</h2>

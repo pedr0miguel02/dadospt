@@ -61,7 +61,7 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
           {
             tipo: "barras",
             coluna: "Preços num ano; ao lado, o que gasto por mês",
-            itens: pesos.map((c) => ({ nome: c.nome, valor: c.taxa, texto: pct(c.taxa), cor: c.taxa >= 0 ? "#c8452c" : "#2463c7", detalhe: euros(gastos[c.codigo] ?? 0) })),
+            itens: pesos.map((c) => ({ nome: c.nome, valor: c.taxa, texto: pct(c.taxa), cor: c.taxa >= 0 ? "#f2593d" : "#2463c7", detalhe: euros(gastos[c.codigo] ?? 0) })),
           },
         ],
       },

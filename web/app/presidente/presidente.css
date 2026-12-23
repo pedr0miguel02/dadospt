@@ -4,7 +4,7 @@
 .pr-atual { display: grid; gap: 4px; min-width: 0; }
 .pr-atual-caixa { align-items: center; }
 .pr-foto { --c: var(--tinta-3); }
-.pr-atual b { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 780; font-stretch: 108%; line-height: 1.08; }
+.pr-atual b { font-size: clamp(1.908rem, 3.604vw, 2.756rem); font-weight: 620; line-height: 1.08; }
 .pr-atual .governo-nome { line-height: 1.5; }
 .pr-numeros { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .pr-cor-favor { color: var(--voto-favor); }
@@ -13,7 +13,7 @@
 .pr-presidentes { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
 .pr-presidentes li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 10px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--linha); }
 .pr-presidente-nome { display: grid; gap: 2px; }
-.pr-presidente-nome b { font-size: 1.02rem; font-weight: 720; }
+.pr-presidente-nome b { font-size: 1.02rem; font-weight: 600; }
 .pr-presidente-nome small { font-size: 0.8rem; color: var(--tinta-2); }
 .pr-quadrados { display: flex; flex-wrap: wrap; gap: 3px; }
 .pr-quadrados i { width: 11px; height: 11px; border-radius: 2px; background: var(--v); }
@@ -26,8 +26,8 @@
 .pr-pendentes { display: grid; gap: 0; list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linha); }
 .pr-pendentes li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 10px 28px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linha); }
 .pr-pendente-texto, .pr-veto-texto, .pr-ultima-texto { display: grid; gap: 3px; min-width: 0; }
-.pr-decreto { font-size: 0.8rem; font-weight: 650; color: var(--tinta-3); }
-.pr-pendente-texto a, .pr-veto-texto a, .pr-ultima-texto > a { color: var(--tinta); font-weight: 600; line-height: 1.35; text-decoration: none; }
+.pr-decreto { font-size: 0.8rem; font-weight: 570; color: var(--tinta-3); }
+.pr-pendente-texto a, .pr-veto-texto a, .pr-ultima-texto > a { color: var(--tinta); font-weight: 560; line-height: 1.35; text-decoration: none; }
 .pr-pendente-texto a:hover, .pr-veto-texto a:hover, .pr-ultima-texto > a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pr-relogio { display: grid; gap: 6px; }
 .pr-relogio small { font-size: 0.8rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
@@ -43,7 +43,7 @@
 .pr-tempo circle[data-veto] { fill: var(--superficie); stroke: var(--voto-contra); stroke-width: 2.2; }
 .pr-prazo { stroke: var(--tinta-2); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .pr-prazo-texto { font-size: 11.5px; fill: var(--tinta-2); }
-.pr-linha-nome { font-size: 13px; font-weight: 700; fill: var(--tinta); }
+.pr-linha-nome { font-size: 13px; font-weight: 600; fill: var(--tinta); }
 .pr-eixo { stroke: var(--linha); stroke-width: 1; }
 .pr-escala { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .pr-tempo-legenda { margin-top: 10px; font-size: 0.85rem; color: var(--tinta-2); line-height: 1.55; }
@@ -62,8 +62,8 @@
 
 .pr-eleitos { display: grid; gap: 0; list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linha); }
 .pr-eleitos li { display: grid; grid-template-columns: 52px minmax(0, 260px) minmax(0, 1fr) 64px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linha); }
-.pr-eleito-ano { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
-.pr-eleito-nome { font-weight: 650; }
+.pr-eleito-ano { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.pr-eleito-nome { font-weight: 570; }
 .pr-eleito-nome small { font-weight: 500; font-size: 0.78rem; color: var(--tinta-3); }
 .pr-eleito-barra { display: block; height: 10px; border-radius: 5px; background: var(--superficie-2); overflow: hidden; }
 .pr-eleito-barra span { display: block; height: 100%; border-radius: 5px; background: var(--tinta-3); }

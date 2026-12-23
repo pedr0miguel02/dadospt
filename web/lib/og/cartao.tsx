@@ -7,7 +7,7 @@ import path from "node:path";
 
 import { ImageResponse } from "next/og";
 
-import { COSTA, FRONTEIRA, ILHAS } from "@/components/Marca";
+import { AGULHA, ARO } from "@/components/Marca";
 
 export const TAMANHO = { width: 1200, height: 630 };
 
@@ -24,10 +24,10 @@ async function fontes() {
   return letras;
 }
 
-const FUNDO = "#10151b";
-const TINTA = "#e8ecef";
-const TINTA_2 = "#a9b2be";
-const ACENTO = "#8da2ff";
+const FUNDO = "#070d16";
+const TINTA = "#f1f5fa";
+const TINTA_2 = "#a3b1c3";
+const ACENTO = "#7fb0ff";
 
 export interface Cartao {
   /** Por cima do título (o tema ou o tipo de página). */
@@ -57,10 +57,9 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
         <div style={{ display: "flex", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             {/* O símbolo do site, tal como no rodapé (fundo escuro) */}
-            <svg width="64" height="64" viewBox="0 0 40 40">
-              <path d={FRONTEIRA} fill="none" stroke="#dfe6f7" strokeWidth="2.1" strokeLinejoin="round" />
-              <path d={COSTA} fill="none" stroke={ACENTO} strokeWidth="2.1" strokeLinejoin="round" />
-              {ILHAS.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={ACENTO} />)}
+            <svg width="60" height="60" viewBox="0 0 100 100">
+              <circle cx={ARO.x} cy={ARO.y} r={ARO.r} fill="none" stroke={TINTA} strokeWidth={ARO.traco} />
+              <path d={AGULHA} fill="none" stroke={ACENTO} strokeWidth={ARO.traco} strokeLinecap="round" />
             </svg>
             <span style={{ fontFamily: "Forte", fontSize: 28, color: ACENTO }}>{c.rotulo}</span>
           </div>
@@ -78,7 +77,7 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
         </div>
         {pontos.length > 2 && (
           <svg width="1072" height="76" viewBox="0 0 1072 76" style={{ position: "absolute", left: 64, bottom: 128 }}>
-            <path d={linha(pontos, 1072, 76)} fill="none" stroke={ACENTO} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" opacity="0.55" />
+            <path d={linha(pontos, 1072, 76)} fill="none" stroke={ACENTO} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" opacity="0.7" />
           </svg>
         )}
         <div style={{ position: "absolute", left: 64, right: 64, bottom: 40, display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26, color: TINTA_2 }}>

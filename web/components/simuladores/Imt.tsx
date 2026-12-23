@@ -132,7 +132,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
       partes.push({
         tipo: "barras",
         coluna: "A mesma casa noutras situações (IMT e imposto do selo da compra)",
-        itens: outras.map((o) => ({ nome: o.nome, valor: o.r.imt + o.r.seloCompra, texto: euros(o.r.imt + o.r.seloCompra), cor: "#2443b5" })),
+        itens: outras.map((o) => ({ nome: o.nome, valor: o.r.imt + o.r.seloCompra, texto: euros(o.r.imt + o.r.seloCompra), cor: "#1764f2" })),
       });
     }
     return { visual: { tipo: "compor", partes } };

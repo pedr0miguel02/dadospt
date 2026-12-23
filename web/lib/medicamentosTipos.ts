@@ -11,7 +11,7 @@ export interface DadosEnsaios { anos: number[]; trimestre: number; porAno: Recor
 
 /** Os grupos farmacoterapêuticos em linguagem corrente, com exemplos do que lá está. */
 export const GRUPOS: Record<string, { nome: string; ex?: string; cor: string }> = {
-  "Hormonas e medicamentos usados no tratamento das doenças endócrinas": { nome: "Hormonas e diabetes", ex: "insulinas, antidiabéticos, tiroide", cor: "#2443b5" },
+  "Hormonas e medicamentos usados no tratamento das doenças endócrinas": { nome: "Hormonas e diabetes", ex: "insulinas, antidiabéticos, tiroide", cor: "#1764f2" },
   "Aparelho cardiovascular": { nome: "Coração e circulação", ex: "tensão, colesterol", cor: "#c23a2b" },
   "Sistema nervoso central": { nome: "Sistema nervoso", ex: "depressão, ansiedade, epilepsia, dor", cor: "#6b3fa0" },
   Sangue: { nome: "Sangue", ex: "anticoagulantes, anemias", cor: "#8f1d3f" },

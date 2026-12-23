@@ -7,8 +7,8 @@ import { diasEntre, fimDeSemana, MESES_CURTOS, periodoAbrev, segundaDaSemana, so
 import { c, letra, partir, retanguloRedondo } from "./imagemGrafico";
 import { comMoldura, type Moldura } from "./imagemRanking";
 
-const AZULEJO_FUNDO = "#dde4fa";
-const PEDRA_2 = "#e2e6e4";
+const AZULEJO_FUNDO = "#dce8fe";
+const PEDRA_2 = "#e4ebf4";
 const INICIAIS = ["S", "T", "Q", "Q", "S", "S", "D"];
 const CEL = 26, ESP = 4, CALHA = 36;
 

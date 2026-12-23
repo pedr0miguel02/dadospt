@@ -1,9 +1,12 @@
 /** O que a página inicial mostra de cada área: o mapa vivo dos concelhos, o tempo, o Parlamento, a Europa e um exemplo de conta. */
-import { dadosAlbufeiras } from "./albufeiras";
 import "server-only";
 
-import type { MedidaMapa } from "@/components/inicio/MapaVivo";
 
+import type { ContasMosaico } from "@/components/contasEstado/MosaicoContas";
+import type { MedidaMapa } from "@/components/inicio/Pais";
+
+import { dadosAlbufeiras } from "./albufeiras";
+import { dadosContasEstado } from "./contasEstado";
 import { indicadoresEuropeus, lerMapa, paginaPorSlug, paginas as paginasTodas, resumo } from "./dados";
 import { pacoteHoje } from "./hoje";
 import { dadosParlamento } from "./parlamento";
@@ -15,11 +18,9 @@ import { concelhos } from "./territorio";
 const MAPAS: [string, string, string][] = [
   ["preco-por-metro-quadrado", "pt.habitacao.vendas-m2", "Preço das casas"],
   ["envelhecimento", "pt.populacao.envelhecimento", "Envelhecimento"],
-  ["saldo-migratorio", "pt.populacao.saldo-migratorio", "Quem chega e quem parte"],
   ["ganho-medio-mensal", "pt.rendimentos.ganho-medio", "Salários"],
   ["medicos-inscritos", "pt.saude.medicos", "Médicos"],
   ["turismo", "pt.economia.turismo", "Turismo"],
-  ["agua-da-torneira-segura", "pt.ambiente.agua-segura", "Água da torneira"],
 ];
 
 export async function mapaVivo(): Promise<{ medidas: MedidaMapa[]; codigos: string[]; slugs: string[] }> {
@@ -32,12 +33,20 @@ export async function mapaVivo(): Promise<{ medidas: MedidaMapa[]; codigos: stri
     // A página do indicador com este mapa; sem página com esse nome, a que tem o mesmo ficheiro
     const pagina = paginaPorSlug(slug) ?? paginaPorSlug(paginaDoMapa(id) ?? "");
     if (!pagina) return [];
-    return [{ slug: pagina.slug, nome: m.nome ?? pagina.ficheiro.nome, curto, unidade: m.unidade, casas: m.casas, periodo: periodoLongo(p, m.frequencia), valores: cs.map((c) => m.valores[p][c.codigo] ?? null) }];
+    return [{ slug: pagina.slug, nome: m.nome ?? pagina.ficheiro.nome, curto, unidade: m.unidade, casas: m.casas, periodo: periodoLongo(p, m.frequencia), fonte: pagina.ficheiro.fonte.entidade, valores: cs.map((c) => m.valores[p][c.codigo] ?? null) }];
   });
   return { medidas, codigos: cs.map((c) => c.codigo), slugs: cs.map((c) => c.slug) };
 }
 function paginaDoMapa(id: string): string | null {
   return paginasTodas().find((p) => p.ficheiro.id === id)?.slug ?? null;
+}
+
+/** O último ano das contas do Estado, só com o que o mosaico da página inicial precisa. */
+export function contasInicio(): ContasMosaico | null {
+  const d = dadosContasEstado();
+  if (!d) return null;
+  const u = d.anos.length - 1, so = (x: { e: number[]; p: number[] }) => ({ e: [x.e[u]], p: [x.p[u]] });
+  return { anos: [d.anos[u]], despesa: so(d.despesa), receita: so(d.receita), origens: d.origens.map((o) => ({ ...o, explica: "", ...so(o) })), funcoes: d.funcoes.map((f) => ({ ...f, explica: "", partes: [], ...so(f) })) };
 }
 
 export async function areasInicio() {

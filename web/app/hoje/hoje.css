@@ -6,8 +6,8 @@
 /* Cabeça: "Hoje" e o dia por extenso */
 .hj-cabeca { padding: 20px 0 28px; display: grid; gap: 14px; max-width: 78ch; }
 .hj-cabeca h1 { display: grid; gap: 6px; }
-.hj-h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 850; font-stretch: 122%; letter-spacing: -0.034em; line-height: 0.95; }
-.hj-h1-data { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 520; font-stretch: 105%; letter-spacing: -0.01em; color: var(--tinta-2); line-height: 1.2; }
+.hj-h1 { font-size: clamp(2.756rem, 6.36vw, 4.664rem); font-weight: 620; letter-spacing: -0.034em; line-height: 0.95; }
+.hj-h1-data { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 520; letter-spacing: -0.01em; color: var(--tinta-2); line-height: 1.2; }
 .hj-h1-data::first-letter { text-transform: uppercase; }
 .hj-aviso-dados { font-size: 0.92rem; color: var(--tinta-2); }
 
@@ -59,7 +59,7 @@
   background: rgba(14, 20, 34, 0.72);
   color: #fff;
   font-size: 0.8rem;
-  font-weight: 650;
+  font-weight: 570;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   backdrop-filter: blur(6px);
@@ -73,7 +73,7 @@
 .hj-ceu-escala span:last-child { transform: translateX(-100%); }
 .hj-ceu-factos { display: flex; justify-content: flex-end; font-size: 0.86rem; color: var(--tinta-3); margin-top: -2px; }
 .hj-ceu-factos > span { display: inline-flex; align-items: center; gap: 7px; }
-.hj-ceu-factos strong { color: var(--tinta); font-weight: 680; font-variant-numeric: tabular-nums; }
+.hj-ceu-factos strong { color: var(--tinta); font-weight: 570; font-variant-numeric: tabular-nums; }
 
 /* Feriado */
 .hj-feriado {
@@ -85,26 +85,26 @@
   display: grid;
   gap: 8px;
 }
-.hj-feriado-principal { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.hj-feriado-ambito { font-size: 0.85rem; font-weight: 650; font-stretch: 100%; color: var(--azulejo); }
+.hj-feriado-principal { font-size: clamp(1.272rem, 2.544vw, 1.59rem); font-weight: 600; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.hj-feriado-ambito { font-size: 0.85rem; font-weight: 570; color: var(--azulejo); }
 .hj-feriado-municipal { line-height: 1.55; color: var(--tinta-2); }
 .hj-feriado-municipal a { color: var(--tinta); }
 
 /* Títulos de coluna: um filete por cima, como as secções de um jornal */
-.hj-titulo { font-size: 1.15rem; font-weight: 780; font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.2; padding-top: 16px; border-top: 2px solid var(--tinta); margin-bottom: 16px; }
-.hj-titulo-coluna { font-size: 1.08rem; font-weight: 780; font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.2; padding-top: 10px; border-top: 2px solid var(--tinta); margin-bottom: 12px; }
-.hj-subtitulo { font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
+.hj-titulo { font-size: 1.219rem; font-weight: 620; letter-spacing: -0.01em; line-height: 1.2; padding-top: 16px; border-top: 1px solid var(--linha); margin-bottom: 16px; }
+.hj-titulo-coluna { font-size: 1.145rem; font-weight: 620; letter-spacing: -0.01em; line-height: 1.2; padding-top: 10px; border-top: 1px solid var(--linha); margin-bottom: 12px; }
+.hj-subtitulo { font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
 .hj-subtitulo:first-of-type { margin-top: 4px; }
 .hj-contagem {
   min-width: 1.6em; padding: 1px 7px; border-radius: 999px; background: var(--calcario); color: var(--tinta-2);
-  font-size: 0.8rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums;
+  font-size: 0.8rem; font-weight: 570; text-align: center; font-variant-numeric: tabular-nums;
 }
 .hj-mais { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; padding-top: 10px; }
-.hj-mais a { color: var(--azulejo); font-weight: 600; }
+.hj-mais a { color: var(--azulejo); font-weight: 560; }
 .hj-nota { font-size: 0.85rem; color: var(--tinta-3); line-height: 1.45; }
 .hj-vazio { color: var(--tinta-3); }
-.hj-grande { font-size: 1.12rem; font-weight: 650; line-height: 1.3; }
-.hj-grande strong { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.hj-grande { font-size: 1.12rem; font-weight: 570; line-height: 1.3; }
+.hj-grande strong { font-size: 1.5rem; font-weight: 620; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
 .hj-calmo { display: flex; align-items: center; gap: 10px; color: var(--tinta-2); }
 .hj-calmo-marca { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--melhoria); box-shadow: 0 0 0 4px color-mix(in srgb, var(--melhoria) 18%, transparent); }
 
@@ -131,14 +131,14 @@
 .hj-dia-eventos li::after { content: ""; position: absolute; left: -5.5px; top: calc(-1 * (var(--fila) * 46px + 26px)); width: 9px; height: 9px; border-radius: 50%; background: var(--cor); box-shadow: 0 0 0 2px var(--pedra); }
 /* O texto fica por cima dos fios dos outros momentos */
 .hj-dia-eventos li > * { position: relative; z-index: 1; justify-self: start; background: var(--pedra); }
-.hj-dia-eventos time { font-size: 0.9rem; font-weight: 760; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.hj-dia-eventos time { font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tinta); }
 .hj-dia-eventos span { font-size: 0.8rem; color: var(--tinta-2); }
 .hj-dia-eventos li[data-tipo="sol"] { --cor: #e3824f; }
 .hj-dia-eventos li[data-tipo="lua"] { --cor: #8590a6; }
 .hj-dia-eventos li[data-tipo="parlamento"] { --cor: var(--azulejo); }
 .hj-dia-eventos li[data-tipo="hora"] { --cor: var(--tinta); }
 .hj-dia-eventos li[data-passado] { --cor: color-mix(in srgb, var(--tinta-3) 70%, transparent); }
-.hj-dia-eventos li[data-passado] time { color: var(--tinta-2); font-weight: 650; }
+.hj-dia-eventos li[data-passado] time { color: var(--tinta-2); font-weight: 570; }
 .hj-dia-eventos li[data-passado] span { color: var(--tinta-3); }
 @media (max-width: 719px) {
   .hj-dia { height: auto; margin-bottom: 32px; padding-top: 24px; }
@@ -151,7 +151,7 @@
   .hj-dia-eventos li[data-agora-antes] { margin-top: 26px; position: relative; }
   .hj-dia-eventos li[data-agora-antes]::before {
     display: block; content: "Agora"; position: absolute; left: -3px; right: 0; top: -22px; bottom: auto; height: auto; border: 0;
-    border-top: 2px solid var(--azulejo); padding-top: 2px; font-size: 0.74rem; font-weight: 700; color: var(--azulejo);
+    border-top: 2px solid var(--azulejo); padding-top: 2px; font-size: 0.74rem; font-weight: 600; color: var(--azulejo);
   }
 }
 
@@ -165,27 +165,27 @@
 /* Os números do dia: um quadro escuro, uma linha por indicador */
 .hj-quadro { margin: 56px 0 0; padding: 26px 26px 10px; border-radius: calc(var(--raio) + 2px); background: var(--basalto); color: #eef2f6; }
 .hj-quadro-cabeca { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 2px solid rgba(255, 255, 255, 0.85); }
-.hj-quadro-titulo { font-size: 1.5rem; font-weight: 800; font-stretch: 115%; letter-spacing: -0.015em; color: #fff; }
+.hj-quadro-titulo { font-size: 1.59rem; font-weight: 620; letter-spacing: -0.015em; color: #fff; }
 .hj-quadro-cabeca p { font-size: 0.9rem; color: rgba(238, 242, 246, 0.66); max-width: 72ch; }
 .hj-numeros { display: grid; list-style: none; margin: 0; padding: 0; }
 .hj-numeros li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .hj-numero {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(90px, 1.5fr) minmax(9em, auto) 7.4em; align-items: center; gap: 22px;
-  padding: 14px 4px; color: inherit; text-decoration: none; border-radius: 8px; transition: background 0.2s var(--curva);
+  padding: 14px 4px; color: inherit; text-decoration: none; border-radius: 12px; transition: background 0.2s var(--curva);
 }
 .hj-numero:hover { background: rgba(255, 255, 255, 0.05); }
-.hj-numero:focus-visible { outline: 2px solid #8da2ff; outline-offset: 2px; }
-.hj-numero-nome { display: grid; gap: 2px; font-size: 0.95rem; font-weight: 650; line-height: 1.25; color: #fff; }
+.hj-numero:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 2px; }
+.hj-numero-nome { display: grid; gap: 2px; font-size: 0.95rem; font-weight: 570; line-height: 1.25; color: #fff; }
 .hj-numero-nome small { font-size: 0.78rem; font-weight: 450; color: rgba(238, 242, 246, 0.58); font-variant-numeric: tabular-nums; }
 .hj-numero-valor { display: flex; align-items: baseline; justify-content: flex-end; gap: 5px; white-space: nowrap; }
-.hj-numero-valor strong { font-size: 1.6rem; font-weight: 820; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+.hj-numero-valor strong { font-size: 1.696rem; font-weight: 620; letter-spacing: -0.035em; line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; color: #fff; }
 .hj-numero-sufixo { font-size: 0.78rem; color: rgba(238, 242, 246, 0.62); }
-.hj-numero-dif { justify-self: end; font-size: 0.84rem; font-weight: 650; font-variant-numeric: tabular-nums; color: rgba(238, 242, 246, 0.8); white-space: nowrap; }
-.hj-numero-dif[data-sentido="sobe"]::before { content: "▲ "; font-size: 0.7em; color: #8da2ff; }
-.hj-numero-dif[data-sentido="desce"]::before { content: "▼ "; font-size: 0.7em; color: #8da2ff; }
+.hj-numero-dif { justify-self: end; font-size: 0.84rem; font-weight: 570; font-variant-numeric: tabular-nums; color: rgba(238, 242, 246, 0.8); white-space: nowrap; }
+.hj-numero-dif[data-sentido="sobe"]::before { content: "▲ "; font-size: 0.7em; color: #7fb0ff; }
+.hj-numero-dif[data-sentido="desce"]::before { content: "▼ "; font-size: 0.7em; color: #7fb0ff; }
 .hj-numero-dif[data-sentido="igual"] { color: rgba(238, 242, 246, 0.5); font-weight: 500; }
 .hj-linha { width: 100%; height: 34px; overflow: visible; }
-.hj-linha path { fill: none; stroke: #8da2ff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hj-linha path { fill: none; stroke: #7fb0ff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .hj-linha .hj-linha-ponto { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
 @media (max-width: 640px) {
   .hj-quadro { padding: 20px 16px 6px; margin-top: 44px; }
@@ -229,16 +229,16 @@ section.hj-coluna > * + * { margin-top: 8px; }
   border-bottom: 1px solid var(--grelha);
   font-variant-numeric: tabular-nums;
 }
-.hj-tempo-cidade { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hj-tempo-cidade { font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hj-tempo-min { text-align: right; color: var(--tinta-3); }
-.hj-tempo-max { font-weight: 700; }
+.hj-tempo-max { font-weight: 600; }
 .hj-tempo-pista { position: relative; height: 6px; border-radius: 999px; background: var(--calcario); }
 .hj-tempo-barra { position: absolute; top: 0; bottom: 0; border-radius: 999px; background-repeat: no-repeat; }
 .hj-tempo-chuva { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: 0.82rem; color: var(--tinta-3); white-space: nowrap; }
 .pagina-hoje { --hj-chuva: #2f6db5; }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-hoje { --hj-chuva: #7fb0ec; } }
 :root[data-theme="dark"] .pagina-hoje { --hj-chuva: #7fb0ec; }
-.hj-tempo-chuva[data-forte] { color: var(--hj-chuva); font-weight: 650; }
+.hj-tempo-chuva[data-forte] { color: var(--hj-chuva); font-weight: 570; }
 .hj-gota { fill: currentColor; opacity: 0.85; }
 
 /* Avisos */
@@ -263,12 +263,12 @@ section.hj-coluna > * + * { margin-top: 8px; }
   flex: none;
   min-width: 56px;
   padding: 8px 10px;
-  border-radius: 12px;
+  border-radius: 18px;
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 620;
   text-align: center;
   color: #1e1838;
-  font-variant-numeric: tabular-nums;
+  font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em;
 }
 .hj-uv-valor[data-escuro] { color: #fff; }
 
@@ -276,7 +276,7 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-publicacoes { display: grid; gap: 10px; }
 .hj-publicacoes li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }
 .hj-publicacoes .icone { color: var(--azulejo); margin-top: 2px; }
-.hj-publicacoes a { font-weight: 600; color: var(--tinta); }
+.hj-publicacoes a { font-weight: 560; color: var(--tinta); }
 .hj-publicacoes small { display: block; color: var(--tinta-3); font-size: 0.84rem; line-height: 1.4; }
 
 /* Calendário e Lua */
@@ -296,11 +296,11 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-sentidos li { padding-left: 12px; border-left: 3px solid var(--agravamento); line-height: 1.45; }
 
 /* Parlamento */
-.hj-plenario { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--basalto); color: #f1f4f7; }
-.hj-plenario-quando { font-size: 0.84rem; font-weight: 700; color: #aebcff; }
-.hj-plenario-ponto { font-weight: 600; line-height: 1.35; }
+.hj-plenario { display: grid; gap: 4px; padding: 12px 14px; border-radius: 18px; background: var(--basalto); color: #f1f4f7; }
+.hj-plenario-quando { font-size: 0.84rem; font-weight: 600; color: #aebcff; }
+.hj-plenario-ponto { font-weight: 560; line-height: 1.35; }
 .hj-votos-numeros { display: flex; flex-wrap: wrap; gap: 6px 18px; font-variant-numeric: tabular-nums; }
-.hj-votos-numeros strong { font-size: 1.3rem; font-weight: 800; margin-right: 4px; }
+.hj-votos-numeros strong { font-size: 1.3rem; font-weight: 620; margin-right: 4px; }
 .hj-voto-sim strong { color: var(--melhoria); }
 .hj-voto-nao strong { color: var(--agravamento); }
 
@@ -317,25 +317,25 @@ section.hj-coluna > * + * { margin-top: 8px; }
 
 /* Praias e rios (de junho a setembro) e o Diário da República */
 .hj-verao-linha { line-height: 1.45; }
-.hj-verao-linha strong { font-size: 1.5rem; font-weight: 800; margin-right: 2px; font-variant-numeric: tabular-nums; }
+.hj-verao-linha strong { font-size: 1.5rem; font-weight: 620; margin-right: 2px; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
 .hj-verao-barra { display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; }
 .hj-verao-barra span { min-width: 3px; }
 .hj-verao-barra [data-tipo="excelente"] { background: #0b7a8a; }
 .hj-verao-barra [data-tipo="boa"] { background: #4fb3bf; }
 .hj-verao-barra [data-tipo="aceitavel"] { background: #b98a5e; }
-.hj-verao-barra [data-tipo="ma"] { background: #e2553a; }
-.hj-verao-barra [data-tipo="sem"] { background: #a1a9b3; }
+.hj-verao-barra [data-tipo="ma"] { background: #f2593d; }
+.hj-verao-barra [data-tipo="sem"] { background: #9db0c6; }
 .hj-verao-barra [data-tipo="outra"] { background: #6b7684; }
 .hj-diario-lista { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .hj-diario-lista li { display: grid; gap: 2px; padding-left: 12px; border-left: 3px solid var(--linha); }
-.hj-diario-lista a { font-weight: 700; color: var(--tinta); }
+.hj-diario-lista a { font-weight: 600; color: var(--tinta); }
 .hj-diario-lista a:hover { color: var(--azulejo); }
 .hj-diario-lista span { font-size: 0.9rem; color: var(--tinta-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hj-diario-barra { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; }
-.hj-diario-barra span { min-width: 4px; background: #a1a9b3; }
+.hj-diario-barra span { min-width: 4px; background: #9db0c6; }
 .hj-diario-barra [data-grupo="leis"] { background: #c8363a; }
-.hj-diario-barra [data-grupo="decretos-lei"] { background: #2443b5; }
-.hj-diario-barra [data-grupo="resolucoes-cm"] { background: #1a9e77; }
+.hj-diario-barra [data-grupo="decretos-lei"] { background: #1764f2; }
+.hj-diario-barra [data-grupo="resolucoes-cm"] { background: #0e9384; }
 .hj-diario-barra [data-grupo="resolucoes-ar"] { background: #8c5a2b; }
 .hj-diario-barra [data-grupo="portarias"] { background: #6b7684; }
 .hj-diario-barra [data-grupo="presidente"] { background: #8a1846; }
@@ -346,10 +346,10 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-relance ul { display: flex; flex-wrap: wrap; gap: 0 6px; list-style: none; margin: 0 0 0 -10px; padding: 4px 0; }
 .hj-relance li { display: flex; }
 .hj-relance a {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--tinta-2); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; color: var(--tinta-2); text-decoration: none;
   font-size: 0.92rem; line-height: 1.25; white-space: nowrap; transition: color 0.18s var(--curva), background 0.18s var(--curva);
 }
-.hj-relance a strong { color: var(--tinta); font-weight: 720; font-variant-numeric: tabular-nums; }
+.hj-relance a strong { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hj-relance .icone { flex: none; color: var(--azulejo); }
 .hj-relance a:hover { color: var(--tinta); background: var(--calcario); }
 .hj-relance a:focus-visible { outline: 2px solid var(--azulejo); outline-offset: -2px; border-radius: 6px; }
@@ -372,7 +372,7 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-agora-pontas > span { display: grid; gap: 1px; min-width: 0; color: var(--tinta-2); font-size: 0.92rem; }
 .hj-agora-pontas > span:last-child { text-align: right; }
 .hj-agora-pontas small { font-size: 0.78rem; color: var(--tinta-3); }
-.hj-agora-pontas strong { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.hj-agora-pontas strong { font-size: 1.3rem; font-weight: 620; letter-spacing: -0.035em; color: var(--tinta); font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 
 /* O que as fontes publicaram hoje */
 .hj-publicacoes-bloco { display: grid; gap: 34px; margin-top: 56px; }
@@ -387,18 +387,18 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-pubs li { border-bottom: 1px solid var(--grelha); }
 .hj-pub {
   display: grid; grid-template-columns: 20px minmax(0, 1.7fr) minmax(70px, 1fr) minmax(6.5em, auto) 6.6em; align-items: center; gap: 16px;
-  padding: 11px 6px; color: inherit; text-decoration: none; border-radius: 8px; transition: background 0.18s var(--curva);
+  padding: 11px 6px; color: inherit; text-decoration: none; border-radius: 12px; transition: background 0.18s var(--curva);
 }
 .hj-pub:hover { background: var(--calcario); }
 .hj-pub:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; }
 .hj-pub > .icone { color: var(--azulejo); }
-.hj-pub-nome { display: grid; gap: 2px; font-weight: 650; line-height: 1.25; }
+.hj-pub-nome { display: grid; gap: 2px; font-weight: 570; line-height: 1.25; }
 .hj-pub-nome small { font-size: 0.8rem; font-weight: 450; color: var(--tinta-3); }
 .hj-pub[data-tipo="revisto"] .hj-pub-nome small { color: var(--tinta-2); font-style: italic; }
 .hj-pub-valor { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; white-space: nowrap; }
-.hj-pub-valor strong { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; line-height: 1; }
+.hj-pub-valor strong { font-size: 1.3rem; font-weight: 620; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; line-height: 1; }
 .hj-pub-valor span { font-size: 0.78rem; color: var(--tinta-3); }
-.hj-pub-dif { justify-self: end; font-size: 0.84rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--tinta-2); white-space: nowrap; }
+.hj-pub-dif { justify-self: end; font-size: 0.84rem; font-weight: 570; font-variant-numeric: tabular-nums; color: var(--tinta-2); white-space: nowrap; }
 .hj-pub-dif[data-sentido="sobe"]::before { content: "▲ "; font-size: 0.7em; color: var(--azulejo); }
 .hj-pub-dif[data-sentido="desce"]::before { content: "▼ "; font-size: 0.7em; color: var(--azulejo); }
 .hj-pub-dif[data-sentido="igual"] { color: var(--tinta-3); font-weight: 500; }
@@ -420,7 +420,7 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-base summary::-webkit-details-marker { display: none; }
 .hj-base summary::before { content: ""; flex: none; align-self: center; width: 7px; height: 7px; border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3); transform: rotate(-45deg); transition: transform 0.2s var(--curva); margin-right: 4px; }
 .hj-base[open] summary::before { transform: rotate(45deg); }
-.hj-base summary strong { color: var(--tinta); font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hj-base summary strong { color: var(--tinta); font-size: 1.05rem; font-weight: 620; font-variant-numeric: tabular-nums; }
 .hj-base summary:hover { color: var(--tinta); }
 .hj-base summary:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 4px; }
 .hj-base ul { display: grid; gap: 7px 28px; list-style: none; margin: 2px 0 14px; padding: 0 0 0 20px; }
@@ -451,7 +451,7 @@ section.hj-coluna > * + * { margin-top: 8px; }
 .hj-histo { overflow: visible; }
 .hj-comb-baratos { display: grid; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
 .hj-comb-baratos li { display: grid; grid-template-columns: 5.4em 1fr; gap: 10px; align-items: baseline; font-size: 0.9rem; line-height: 1.3; }
-.hj-comb-baratos strong { font-variant-numeric: tabular-nums; font-weight: 760; }
+.hj-comb-baratos strong { font-variant-numeric: tabular-nums; font-weight: 600; }
 .hj-comb-baratos span { color: var(--tinta-2); overflow-wrap: anywhere; }
 .hj-comb-baratos small { display: block; font-size: 0.8rem; color: var(--tinta-3); }
 
@@ -470,16 +470,16 @@ section.hj-coluna > * + * { margin-top: 8px; }
 }
 .hj-tanque-antes { position: absolute; left: 0; right: 0; bottom: var(--a); border-top: 2px dashed var(--tinta); }
 .hj-tanque-valor {
-  position: absolute; left: 14px; bottom: 10px; color: #fff; font-size: 2.1rem; font-weight: 820; font-stretch: 110%; letter-spacing: -0.02em;
-  line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(8, 30, 60, 0.35);
+  position: absolute; left: 14px; bottom: 10px; color: #fff; font-size: 2.226rem; font-weight: 620; letter-spacing: -0.035em;
+  line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; text-shadow: 0 1px 8px rgba(8, 30, 60, 0.35);
 }
-.hj-tanque-valor small { font-size: 0.55em; font-weight: 650; }
+.hj-tanque-valor small { font-size: 0.55em; font-weight: 570; }
 .hj-tanque-valor[data-baixo] { bottom: calc(var(--p) + 8px); color: var(--tinta); text-shadow: none; }
 .hj-tanque-antes span {
   position: absolute; right: 8px; bottom: 4px; padding: 1px 7px; border-radius: 999px; background: var(--pedra); color: var(--tinta);
-  font-size: 0.76rem; font-weight: 650; white-space: nowrap;
+  font-size: 0.76rem; font-weight: 570; white-space: nowrap;
 }
-.hj-recursos #hj-agua > p strong { font-weight: 800; }
+.hj-recursos #hj-agua > p strong { font-weight: 620; }
 .hj-ar { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .hj-ar li { display: grid; grid-template-columns: 10px 1fr; gap: 10px; align-items: baseline; line-height: 1.45; color: var(--tinta-2); }
 .hj-ar li[data-acima] .hj-calmo-marca { background: var(--agravamento); box-shadow: 0 0 0 4px color-mix(in srgb, var(--agravamento) 18%, transparent); }
@@ -494,7 +494,7 @@ section.hj-coluna > * + * { margin-top: 8px; }
 /* Neste dia */
 .hj-neste { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .hj-neste li { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: baseline; line-height: 1.45; }
-.hj-neste-ano { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--azulejo); }
+.hj-neste-ano { font-weight: 620; font-variant-numeric: tabular-nums; color: var(--azulejo); }
 
 /* O botão de partilhar a secção no quadro escuro dos números do dia: claro sobre o basalto (contraste AA). */
 .hj-quadro .partilhar-seccao .partilhar-botao:not([aria-expanded="true"]) { color: #fff; border-color: rgba(255, 255, 255, 0.55); }

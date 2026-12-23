@@ -24,7 +24,7 @@ const TONS: [number, ...string[]][] = [
   [1978, "#a1441f", "#f0dcc4", "#dfa283", "#f39a72", "#361f14", "#864a30"],
   [1994, "#2f6b3c", "#dbe7cd", "#98bd90", "#8fce8b", "#17291a", "#3f6b43"],
   [2008, "#0f6a78", "#cde5e6", "#86bcc2", "#6fcbd6", "#0f2a30", "#2d656e"],
-  [2025, "#2443b5", "#d9e3f7", "#94abe6", "#8da2ff", "#182440", "#41568f"],
+  [2025, "#1764f2", "#dce8fe", "#8db6fa", "#7fb0ff", "#16294a", "#3f5f9f"],
 ];
 function tom(ano: number): React.CSSProperties {
   const i = Math.max(0, TONS.findLastIndex((t) => t[0] <= ano)), a = TONS[i], b = TONS[Math.min(i + 1, TONS.length - 1)];

@@ -7,12 +7,12 @@ import { numero } from "./formato";
 
 /** As cores das fatias no tema claro (.sim-fatias e .pagina-sim em components/simuladores/simuladores.css). */
 export const COR_FATIA: Record<string, string> = {
-  capital: "#2443b5", energia: "#2443b5", juros: "#c8452c", outros: "#c8452c", selo: "#9a3420", iuc: "#9a3420",
-  comissoes: "#f2a48e", inspecao: "#f2a48e", seguro: "#6f7a96", credito: "#8fa6ea", manutencao: "#1a9e77",
+  capital: "#1764f2", energia: "#1764f2", juros: "#f2593d", outros: "#f2593d", selo: "#b23a26", iuc: "#b23a26",
+  comissoes: "#f2a48e", inspecao: "#f2a48e", seguro: "#6f7a96", credito: "#8fa6ea", manutencao: "#0e9384",
 };
 
 /** Cores para partes sem cor própria na página. */
-export const CORES_PARTES = ["#2443b5", "#c8452c", "#1a9e77", "#8a3ccf", "#9a3420", "#6f7a96"];
+export const CORES_PARTES = ["#1764f2", "#f2593d", "#0e9384", "#8a3ccf", "#b23a26", "#6f7a96"];
 
 /** As partes de um total (como na barra «Para onde vai o dinheiro»): o valor em euros, a percentagem do total e, dentro da barra, a percentagem arredondada. */
 export function fatiasDe(partes: { id: string; nome: string; valor: number }[], total: number, unidade = "€"): Fatia[] {

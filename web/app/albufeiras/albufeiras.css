@@ -1,16 +1,16 @@
 /* Albufeiras (prefixo ab-) */
 .pagina-albufeiras {
-  --ab-agua-1: #5a7ee2; --ab-agua-2: #1c3381; --ab-terreno: #cfd3cf; --ab-muro: #e4e6e3; --ab-muro-linha: #8d959e;
-  --ab-acima: #2443b5; --ab-abaixo: #af402d;
+  --ab-agua-1: #5a7ee2; --ab-agua-2: #0b2f8a; --ab-terreno: #cfd3cf; --ab-muro: #e4e6e3; --ab-muro-linha: #8d959e;
+  --ab-acima: #1764f2; --ab-abaixo: #c8372d;
 }
 :root[data-theme="dark"] .pagina-albufeiras {
   --ab-agua-1: #4b68cf; --ab-agua-2: #172a66; --ab-terreno: #2a333d; --ab-muro: #3a4552; --ab-muro-linha: #6f7a87;
-  --ab-acima: #8da2ff; --ab-abaixo: #f0846c;
+  --ab-acima: #7fb0ff; --ab-abaixo: #ff8476;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .pagina-albufeiras {
     --ab-agua-1: #4b68cf; --ab-agua-2: #172a66; --ab-terreno: #2a333d; --ab-muro: #3a4552; --ab-muro-linha: #6f7a87;
-    --ab-acima: #8da2ff; --ab-abaixo: #f0846c;
+    --ab-acima: #7fb0ff; --ab-abaixo: #ff8476;
   }
 }
 
@@ -30,7 +30,7 @@
 .ab-onda { fill: rgba(255, 255, 255, 0.16); }
 .ab-superficie { stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; }
 .ab-ano line { stroke: var(--tinta); stroke-width: 1.4; stroke-dasharray: 5 4; }
-.ab-ano text { font-size: 13px; font-weight: 650; fill: var(--tinta); }
+.ab-ano text { font-size: 13px; font-weight: 570; fill: var(--tinta); }
 .ab-ano[data-na-agua] line { stroke: #fff; }
 @media (max-width: 640px) {
   .ab-escala text { font-size: 19px; }
@@ -45,25 +45,25 @@
   position: absolute; transform: translateY(-100%);
   display: grid; justify-items: start; gap: 0; padding-bottom: 2px; pointer-events: none;
 }
-.ab-heroi-sub { font-size: 0.9rem; font-weight: 650; color: var(--tinta-2); }
+.ab-heroi-sub { font-size: 0.9rem; font-weight: 570; color: var(--tinta-2); }
 .ab-heroi-pct {
-  font-size: clamp(3.4rem, 9vw, 6.4rem); font-weight: 800; font-stretch: 78%; line-height: 0.86; letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums; color: var(--tinta);
+  font-size: clamp(2.826rem, 7.48vw, 5.319rem); font-weight: 620; line-height: 0.86; letter-spacing: -0.035em;
+  font-variation-settings: "ROND" 100; font-variant-numeric: normal; color: var(--tinta);
 }
-.ab-heroi-pct small { font-size: 0.42em; font-weight: 700; letter-spacing: 0; }
-.ab-heroi-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--linha); border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linha); }
+.ab-heroi-pct small { font-size: 0.42em; font-weight: 600; letter-spacing: 0; }
+.ab-heroi-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--linha); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 .ab-heroi-dados > div { display: grid; gap: 4px; align-content: start; padding: 14px 16px; background: var(--pedra); }
-.ab-heroi-dados dt { font-size: 0.84rem; font-weight: 600; color: var(--tinta-2); }
-.ab-heroi-dados dd { font-size: 1.7rem; font-weight: 760; font-stretch: 78%; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.ab-heroi-dados dd small { font-size: 0.55em; font-weight: 600; color: var(--tinta-2); }
-.ab-heroi-dados dd.ab-nota { font-size: 0.8rem; font-weight: 400; font-stretch: 100%; line-height: 1.35; color: var(--tinta-2); }
+.ab-heroi-dados dt { font-size: 0.84rem; font-weight: 560; color: var(--tinta-2); }
+.ab-heroi-dados dd { font-size: 1.413rem; font-weight: 600; line-height: 1.05; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.ab-heroi-dados dd small { font-size: 0.55em; font-weight: 560; color: var(--tinta-2); }
+.ab-heroi-dados dd.ab-nota { font-size: 0.8rem; font-weight: 400; line-height: 1.35; color: var(--tinta-2); }
 .ab-heroi-dados [data-sinal="mais"] dd:not(.ab-nota) { color: var(--ab-acima); }
 .ab-heroi-dados [data-sinal="menos"] dd:not(.ab-nota) { color: var(--ab-abaixo); }
 
 /* --- As bacias: tubos de nível ----------------------------------------------------- */
 .ab-bacias { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ab-bacia { display: grid; grid-template-columns: minmax(7.5em, 11em) minmax(0, 1fr) 3.4em; align-items: center; gap: 12px; }
-.ab-bacia-nome { grid-column: 1; grid-row: 1; font-size: 0.9rem; font-weight: 600; color: var(--tinta); }
+.ab-bacia-nome { grid-column: 1; grid-row: 1; font-size: 0.9rem; font-weight: 560; color: var(--tinta); }
 .ab-nome-curto { display: none; }
 .ab-tubo {
   grid-column: 2; grid-row: 1; position: relative; display: block; height: 16px; border-radius: 999px;
@@ -74,9 +74,9 @@
   background: linear-gradient(to right, var(--ab-agua-2), var(--ab-agua-1));
 }
 .ab-tubo-media { position: absolute; top: -2px; bottom: -2px; left: var(--m); width: 0; border-left: 2px dashed var(--tinta); }
-.ab-bacia-valor { grid-column: 3; grid-row: 1; text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; font-size: 0.98rem; }
-.ab-bacia-valor small { font-size: 0.74em; font-weight: 600; color: var(--tinta-2); }
-.ab-bacia[data-estado="sem"] .ab-bacia-valor { font-size: 0.78rem; font-weight: 600; color: var(--tinta-3); }
+.ab-bacia-valor { grid-column: 3; grid-row: 1; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.98rem; }
+.ab-bacia-valor small { font-size: 0.74em; font-weight: 560; color: var(--tinta-2); }
+.ab-bacia[data-estado="sem"] .ab-bacia-valor { font-size: 0.78rem; font-weight: 560; color: var(--tinta-3); }
 .ab-bacia[data-estado="acima"] .ab-bacia-valor { color: var(--ab-acima); }
 .ab-bacia[data-estado="abaixo"] .ab-bacia-valor { color: var(--ab-abaixo); }
 @media (prefers-reduced-motion: no-preference) {
@@ -91,7 +91,7 @@
   .ab-nome-longo { display: none; }
   .ab-nome-curto { display: inline; }
   .ab-bacia-valor { grid-column: 1; grid-row: 1; text-align: center; font-size: 1.05rem; }
-  .ab-tubo { grid-column: 1; grid-row: 2; width: min(100%, 42px); height: 100%; border-radius: 21px; }
+  .ab-tubo { grid-column: 1; grid-row: 2; width: min(100%, 42px); height: 100%; border-radius: 32px; }
   .ab-tubo-agua { inset: auto 0 0 0; width: auto; height: var(--p); border-radius: 0 0 21px 21px; background: linear-gradient(to bottom, var(--ab-agua-1), var(--ab-agua-2)); }
   .ab-tubo-agua::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: rgba(255, 255, 255, 0.5); }
   .ab-tubo-media { inset: auto -5px var(--m) -5px; width: auto; height: 0; border-left: 0; border-top: 2px dashed var(--tinta); }
@@ -123,7 +123,7 @@
 .ab-ano-linha[data-atual] { stroke: var(--azulejo); stroke-width: 3; opacity: 1; }
 .ab-ano-media { stroke: var(--tinta); stroke-width: 2; stroke-dasharray: 4 4; }
 .ab-ano-fim circle { fill: var(--azulejo); stroke: var(--pedra); stroke-width: 2; }
-.ab-ano-fim text { font-size: 14px; font-weight: 800; fill: var(--azulejo); }
+.ab-ano-fim text { font-size: 14px; font-weight: 620; fill: var(--azulejo); }
 .ab-ano-foco line { stroke: var(--tinta-3); stroke-dasharray: 2 3; }
 .ab-ano-foco circle { fill: var(--tinta-3); stroke: var(--pedra); stroke-width: 2; }
 .ab-ano-foco circle[data-atual] { fill: var(--azulejo); }
@@ -135,12 +135,12 @@
 @media (min-width: 860px) { .ab-classes { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr); align-items: start; } }
 .ab-quadrados { display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; max-width: 560px; }
 .ab-quadrados li { aspect-ratio: 1; border-radius: 5px; background: var(--c); }
-.ab-classes [data-c="0"] { --c: #f0846c; }
+.ab-classes [data-c="0"] { --c: #ff8476; }
 .ab-classes [data-c="1"] { --c: #f3b9a8; }
-.ab-classes [data-c="2"] { --c: #d9e3f8; }
-.ab-classes [data-c="3"] { --c: #a6bcee; }
-.ab-classes [data-c="4"] { --c: #6d8edd; }
-.ab-classes [data-c="5"] { --c: #2443b5; }
+.ab-classes [data-c="2"] { --c: #dce8fe; }
+.ab-classes [data-c="3"] { --c: #a9c8fb; }
+.ab-classes [data-c="4"] { --c: #5c98f8; }
+.ab-classes [data-c="5"] { --c: #1764f2; }
 .ab-classes [data-c="sem"] { --c: transparent; }
 .ab-quadrados li[data-c="sem"] { box-shadow: inset 0 0 0 1.5px var(--tinta-3); }
 .ab-classes-legenda { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--tinta-2); }

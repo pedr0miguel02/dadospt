@@ -8,13 +8,12 @@
 import { useMemo, useState } from "react";
 
 import type { DadosContas, GrupoReceita } from "@/lib/contasEstadoTipos";
+import { COR_FUNCAO_MZ, COR_GRUPO_MZ } from "@/lib/contasMosaico";
 import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
-export const COR_GRUPO: Record<GrupoReceita, string> = { contribuicoes: "var(--cat-2)", consumo: "var(--cat-1)", rendimento: "var(--cat-4)", resto: "var(--cat-0)" };
-export const COR_FUNCAO: Record<string, string> = {
-  GF10: "var(--cat-2)", GF07: "var(--cat-3)", GF01: "var(--cat-0)", GF09: "var(--cat-1)", GF04: "var(--cat-5)", GF03: "var(--cat-4)", GF02: "var(--s-oliva)", GF08: "var(--cat-6)", GF05: "var(--cst-verde)", GF06: "var(--s-castanho)",
-};
+export const COR_GRUPO: Record<GrupoReceita, string> = Object.fromEntries(Object.entries(COR_GRUPO_MZ).map(([k, c]) => [k, `var(--mz-${c})`])) as Record<GrupoReceita, string>;
+export const COR_FUNCAO: Record<string, string> = Object.fromEntries(Object.entries(COR_FUNCAO_MZ).map(([k, c]) => [k, `var(--mz-${c})`]));
 
 interface No { id: string; nome: string; valor: number; cor: string; tipo: "receita" | "despesa" | "saldo" }
 

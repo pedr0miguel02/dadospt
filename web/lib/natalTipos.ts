@@ -14,7 +14,7 @@ export interface EpocaNatal {
 export interface PaisNatal { epocas: Record<string, EpocaNatal>; desde: Pick<EpocaNatal, "entidades" | "empresas"> }
 
 export const CATEGORIAS_NATAL = [
-  { id: "luzes", nome: "Luzes e decoração", cor: "#f7c548" },
+  { id: "luzes", nome: "Luzes e decoração", cor: "#ffc72e" },
   { id: "festas", nome: "Festas e animação", cor: "#d8405a" },
   { id: "cabazes", nome: "Cabazes e alimentos", cor: "#5cc4f0" },
   { id: "prendas", nome: "Prendas", cor: "#7d55d8" },

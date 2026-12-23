@@ -62,7 +62,7 @@ export function SimuladorRenda({ coeficientes }: { coeficientes: Coef[] }) {
         coluna: "A renda com cada coeficiente",
         itens: [
           { nome: "Renda atual", valor: renda, texto: euros(renda), cor: "#8fa6ea" },
-          ...passos.map((q, i) => ({ nome: `Em ${q.ano}`, detalhe: `× ${coef(q.c)}`, valor: q.depois, texto: euros(q.depois), cor: "#2443b5", realce: i === passos.length - 1 })),
+          ...passos.map((q, i) => ({ nome: `Em ${q.ano}`, detalhe: `× ${coef(q.c)}`, valor: q.depois, texto: euros(q.depois), cor: "#1764f2", realce: i === passos.length - 1 })),
         ],
       });
     }

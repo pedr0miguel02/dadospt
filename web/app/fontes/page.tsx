@@ -350,7 +350,7 @@ export default function Fontes() {
                     ))}
                   </ul>
                 </li>
-                <li><strong>Tipo de letra</strong>: Archivo, do projeto <a href="https://github.com/Omnibus-Type/Archivo">Omnibus-{"⁠"}Type</a>, com a licença SIL Open Font License 1.1.</li>
+                <li><strong>Tipo de letra</strong>: Google Sans Flex, do projeto <a href="https://fonts.google.com/specimen/Google+Sans+Flex">Google Fonts</a>, com a licença SIL Open Font License 1.1.</li>
               </ul>
               <p>
                 Quem reutilizar valores apresentados neste site deve indicar a fonte original, que consta da ficha técnica de

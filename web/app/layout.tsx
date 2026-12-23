@@ -1,4 +1,4 @@
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/google-sans-flex/rond.css";
 import "./globals.css";
 import "@/components/baseDados/baseDados.css";
 
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef0ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#10151b" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#070d16" },
   ],
   width: "device-width",
   initialScale: 1,

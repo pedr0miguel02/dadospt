@@ -1,13 +1,13 @@
 /* Histórias com dados (prefixo hi-) */
 .pagina-historia, .pagina-historias {
-  --hi-1: #2443b5; --hi-2: #17767d; --hi-3: #8a3a8f; --hi-4: #b23a24; --hi-5: #3b4048; --hi-6: #6b7a99; --hi-7: #c95a1f;
+  --hi-1: #1764f2; --hi-2: #17767d; --hi-3: #8a3a8f; --hi-4: #b23a24; --hi-5: #3b4048; --hi-6: #6b7a99; --hi-7: #c95a1f;
 }
 :root[data-theme="dark"] :is(.pagina-historia, .pagina-historias) {
-  --hi-1: #8da2ff; --hi-2: #5fc2d0; --hi-3: #d58ae0; --hi-4: #ff8a6b; --hi-5: #c3cad3; --hi-6: #93a1bf; --hi-7: #ff9b5e;
+  --hi-1: #7fb0ff; --hi-2: #5fc2d0; --hi-3: #d58ae0; --hi-4: #ff8a6b; --hi-5: #c3cad3; --hi-6: #93a1bf; --hi-7: #ff9b5e;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) :is(.pagina-historia, .pagina-historias) {
-    --hi-1: #8da2ff; --hi-2: #5fc2d0; --hi-3: #d58ae0; --hi-4: #ff8a6b; --hi-5: #c3cad3; --hi-6: #93a1bf; --hi-7: #ff9b5e;
+    --hi-1: #7fb0ff; --hi-2: #5fc2d0; --hi-3: #d58ae0; --hi-4: #ff8a6b; --hi-5: #c3cad3; --hi-6: #93a1bf; --hi-7: #ff9b5e;
   }
 }
 
@@ -24,15 +24,15 @@
 .hi-mini-area { fill: var(--azulejo-fundo); opacity: 0.7; }
 .hi-mini-linha { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; transition: stroke 0.2s; }
 .hi-indice-texto { display: grid; gap: 6px; }
-.hi-indice-texto strong { font-size: 1.45rem; font-weight: 800; font-stretch: 85%; line-height: 1.1; letter-spacing: -0.01em; }
+.hi-indice-texto strong { font-size: 1.295rem; font-weight: 620; line-height: 1.1; letter-spacing: -0.01em; }
 .hi-indice-texto span { color: var(--tinta-2); line-height: 1.45; }
 .hi-indice-texto small { color: var(--tinta-3); font-size: 0.82rem; }
 
 /* --- Uma história ------------------------------------------------------------------ */
 .hi-cabeca { max-width: 46rem; padding: 34px 0 10px; }
-.hi-tipo { margin: 0 0 10px; font-size: 0.9rem; font-weight: 650; color: var(--azulejo); }
+.hi-tipo { margin: 0 0 10px; font-size: 0.9rem; font-weight: 570; color: var(--azulejo); }
 .hi-cabeca h1 {
-  margin: 0; font-size: clamp(2.5rem, 7vw, 4.6rem); font-weight: 850; font-stretch: 82%; line-height: 0.98; letter-spacing: -0.025em;
+  margin: 0; font-size: clamp(2.167rem, 6.067vw, 3.987rem); font-weight: 620; line-height: 0.98; letter-spacing: -0.025em;
 }
 .hi-subtitulo { margin: 18px 0 0; font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.45; color: var(--tinta-2); }
 .hi-instrucao { margin: 22px 0 0; font-size: 0.88rem; color: var(--tinta-3); }
@@ -48,7 +48,7 @@
   height: calc(100dvh - var(--cabecalho-real, var(--cabecalho)) - 40px); max-height: 640px; min-height: 320px;
   display: grid; grid-template-rows: auto minmax(0, 1fr);
 }
-.hi-contador { margin: 0 0 6px; font-size: 0.8rem; font-weight: 650; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.hi-contador { margin: 0 0 6px; font-size: 0.8rem; font-weight: 570; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .hi-grafico { position: relative; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .hi-grafico > svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; }
 .hi-passos { padding: 16vh 0 30vh; }
@@ -59,9 +59,9 @@
   transition: background-color 0.35s var(--curva), box-shadow 0.35s var(--curva);
 }
 .hi-passo[data-ativo] .hi-cartao { background: var(--superficie); box-shadow: inset 0 0 0 1.5px var(--tinta), var(--sombra); }
-.hi-cartao h2 { margin: 0 0 10px; font-size: 1.35rem; font-weight: 800; font-stretch: 88%; line-height: 1.15; }
+.hi-cartao h2 { margin: 0 0 10px; font-size: 1.242rem; font-weight: 620; line-height: 1.15; }
 .hi-cartao p { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--tinta-2); }
-.hi-cartao strong { color: var(--tinta); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hi-cartao strong { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* No telemóvel o gráfico fica preso em cima e o texto passa por baixo dele */
 @media (max-width: 959px) {
@@ -83,20 +83,20 @@
 .hi-legenda li { display: inline-flex; align-items: center; gap: 7px; }
 .hi-legenda i { width: 16px; height: 3px; border-radius: 2px; background: var(--c); }
 .hi-legenda li[data-fraca] i { opacity: 0.5; }
-.hi-eixo-nome { font-size: 12px; fill: var(--tinta-2); font-weight: 600; }
+.hi-eixo-nome { font-size: 12px; fill: var(--tinta-2); font-weight: 560; }
 .hi-grelha line { stroke: var(--grelha); stroke-width: 1; }
 .hi-grelha[data-zero] line { stroke: var(--tinta-3); }
 .hi-grelha text, .hi-ano { font-size: 12px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .hi-marca line { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 3 4; }
-.hi-marca text { font-size: 11.5px; font-weight: 650; fill: var(--tinta-2); }
+.hi-marca text { font-size: 11.5px; font-weight: 570; fill: var(--tinta-2); }
 .hi-referencia line { stroke: var(--tinta); stroke-width: 1.2; stroke-dasharray: 6 4; }
-.hi-referencia text { font-size: 12px; font-weight: 650; fill: var(--tinta); paint-order: stroke; stroke: var(--pedra); stroke-width: 4px; }
+.hi-referencia text { font-size: 12px; font-weight: 570; fill: var(--tinta); paint-order: stroke; stroke: var(--pedra); stroke-width: 4px; }
 .hi-linha { fill: none; stroke: var(--c); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
 .hi-linha[data-fraca] { stroke-width: 1.6; opacity: 0.45; }
 .hi-barra { fill: var(--c); transform-box: fill-box; transform-origin: 50% 100%; }
 .hi-barra[data-negativa] { transform-origin: 50% 0; }
 .hi-destaque circle { fill: var(--c); stroke: var(--pedra); stroke-width: 2.5; }
-.hi-destaque text { font-size: 14px; font-weight: 800; fill: var(--tinta); paint-order: stroke; stroke: var(--pedra); stroke-width: 5px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.hi-destaque text { font-size: 14px; font-weight: 620; fill: var(--tinta); paint-order: stroke; stroke: var(--pedra); stroke-width: 5px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
   .hi-linha { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hi-desenhar 1.2s var(--saida) forwards; }
   .hi-barra { animation: hi-crescer 0.7s var(--saida) both; }
@@ -109,7 +109,7 @@
 .hi-guia circle { stroke: var(--pedra); stroke-width: 2; }
 .hi-dica {
   position: absolute; top: 34px; transform: translateX(12px); z-index: 3; pointer-events: none;
-  display: grid; gap: 2px; padding: 7px 10px; border-radius: 10px; background: var(--tinta); color: var(--pedra);
+  display: grid; gap: 2px; padding: 7px 10px; border-radius: 14px; background: var(--tinta); color: var(--pedra);
   font-size: 0.82rem; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: var(--sombra);
 }
 .hi-dica[data-esquerda] { transform: translateX(calc(-100% - 12px)); }

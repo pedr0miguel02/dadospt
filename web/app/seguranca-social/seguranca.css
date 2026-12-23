@@ -13,21 +13,21 @@
 .ss-escolhido { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 0.95rem; }
 .ss-escolhido strong { font-size: 1.15rem; }
 .ss-escolhido span { color: var(--tinta-3); }
-.ss-escolhido a { color: var(--azulejo); font-weight: 600; }
+.ss-escolhido a { color: var(--azulejo); font-weight: 560; }
 .ss-limpar { border: 0; background: none; padding: 0; font: inherit; color: var(--tinta-2); text-decoration: underline; cursor: pointer; }
 .ss-limpar:hover { color: var(--tinta); }
-.ss-grupo { font-size: 1.05rem; font-weight: 750; margin-top: 10px; }
+.ss-grupo { font-size: 1.05rem; font-weight: 600; margin-top: 10px; }
 .ss-grupo-nota { margin-top: -10px; font-size: 0.88rem; color: var(--tinta-3); }
 
 /* As fichas */
 .ss-fichas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 212px), 1fr)); list-style: none; margin: 0; padding: 0; }
-.ss-ficha { display: grid; gap: 6px; align-content: start; padding: 18px 18px 14px; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--linha); }
+.ss-ficha { display: grid; gap: 6px; align-content: start; padding: 18px 18px 14px; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); }
 .ss-ficha-cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.ss-ficha-nome { font-weight: 720; color: var(--tinta); text-decoration: none; }
+.ss-ficha-nome { font-weight: 600; color: var(--tinta); text-decoration: none; }
 .ss-ficha-nome:hover { color: var(--azulejo); text-decoration: underline; }
 .ss-ficha-ano { font-size: 0.8rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .ss-ficha-valor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2px; margin-top: 4px; }
-.ss-ficha-valor strong { font-size: 2.1rem; font-weight: 820; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.ss-ficha-valor strong { font-size: 2.226rem; font-weight: 620; letter-spacing: -0.035em; line-height: 1.05; font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 .ss-ficha-valor span { font-size: 0.92rem; color: var(--tinta-2); }
 .ss-ficha-medida { font-size: 0.84rem; color: var(--tinta-3); line-height: 1.4; min-height: 2.8em; }
 .ss-sem { color: var(--tinta-3); font-size: 1rem; }
@@ -38,7 +38,7 @@
 .ss-fita-eixo { stroke: var(--grelha); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .ss-fita-traco { stroke: var(--azulejo); stroke-opacity: 0.28; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .ss-fita-pais { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
-.ss-fita-ponto { fill: #e2553a; stroke: var(--superficie); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ss-fita-ponto { fill: #f2593d; stroke: var(--superficie); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .ss-ficha:not([data-taxa]) .ss-fita-traco { stroke: var(--tinta-2); }
 
 /* Os mapas */
@@ -48,14 +48,14 @@
 /* Os extremos */
 .ss-extremos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 212px), 1fr)); }
 .ss-extremo { display: grid; gap: 6px; align-content: start; padding: 16px 18px; border-radius: var(--raio); border: 1px solid var(--linha); }
-.ss-extremo h3 { font-size: 1rem; font-weight: 740; }
+.ss-extremo h3 { font-size: 1rem; font-weight: 600; }
 .ss-extremo h3 a { color: var(--tinta); text-decoration: none; }
 .ss-extremo h3 a:hover { color: var(--azulejo); text-decoration: underline; }
 .ss-extremo-medida { font-size: 0.8rem; color: var(--tinta-3); line-height: 1.4; }
-.ss-extremo-rotulo { margin-top: 6px; font-size: 0.78rem; font-weight: 700; color: var(--tinta-2); }
+.ss-extremo-rotulo { margin-top: 6px; font-size: 0.78rem; font-weight: 600; color: var(--tinta-2); }
 .ss-extremo-lista { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
 .ss-extremo-lista li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.9rem; }
 .ss-extremo-lista a { color: var(--tinta); }
-.ss-extremo-lista span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ss-extremo-lista span { font-weight: 600; font-variant-numeric: tabular-nums; }
 .ss-extremo-pais { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--grelha); font-size: 0.86rem; color: var(--tinta-2); }
 .ss-fonte { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.86rem; color: var(--tinta-3); line-height: 1.55; max-width: 110ch; }

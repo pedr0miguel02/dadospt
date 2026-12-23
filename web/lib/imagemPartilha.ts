@@ -26,7 +26,7 @@ const L = 1200;
 const LARGURA_PAINEL = L - 80;
 const DENTRO = 28;
 const SIMBOLOS = TAMANHOS as unknown as Record<string, [number, number]>;
-const CORES_SERIES = ["#2443b5", "#e2553a", "#1a9e77", "#c14e95", "#077fa8", "#8c5a2b"];
+const CORES_SERIES = ["#1764f2", "#f2593d", "#0e9384", "#c14e95", "#077fa8", "#8c5a2b"];
 
 // ---------------------------------------------------------------------------------------------
 // Ajudas
@@ -107,7 +107,7 @@ function linhaPequena(ctx: Ctx, serie: number[], x: number, y: number, w: number
   ctx.fill();
 }
 
-const COR_JUIZO = { melhorou: "#147447", piorou: "#b3261e", neutro: "#5d6774" } as const;
+const COR_JUIZO = { melhorou: "#0b7a55", piorou: "#b3261e", neutro: "#5b6b80" } as const;
 
 // ---------------------------------------------------------------------------------------------
 // Números em destaque
@@ -316,7 +316,7 @@ async function pecaBarras(v: Extract<Visual, { tipo: "barras" }>): Promise<Peca>
           ctx.fillStyle = c("--grelha");
           retanguloRedondo(ctx, xBarra, base - 5 - 2, wBarra, 4, 2);
           ctx.fill();
-          ctx.fillStyle = it.cor ?? (it.realce ? c("--azulejo") : "#3a5cc2");
+          ctx.fillStyle = it.cor ?? (it.realce ? c("--azulejo") : "#1764f2");
           ctx.beginPath();
           ctx.arc(escala(it.valor), base - 5, 7, 0, Math.PI * 2);
           ctx.fill();
@@ -324,7 +324,7 @@ async function pecaBarras(v: Extract<Visual, { tipo: "barras" }>): Promise<Peca>
           // A barra, do zero ao valor
           const xa = Math.min(zero, escala(it.valor));
           const wb = Math.max(2, Math.abs(escala(it.valor) - zero));
-          ctx.fillStyle = it.cor ?? (it.realce ? c("--azulejo") : "#6d8edd");
+          ctx.fillStyle = it.cor ?? (it.realce ? c("--azulejo") : "#5c98f8");
           retanguloRedondo(ctx, xa, base - 5 - hBarra / 2 - 1, wb, hBarra, 3);
           ctx.fill();
         }

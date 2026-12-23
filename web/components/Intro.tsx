@@ -77,7 +77,6 @@ export function Intro() {
           <Marca tamanho={132} classe="intro-marca" anima />
         </div>
         <div className="intro-nome">Lusómetro</div>
-        <div className="intro-sub">Um país em dados</div>
       </div>
     </div>
   );

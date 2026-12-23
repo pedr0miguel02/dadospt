@@ -30,7 +30,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
 
   useImagemSimulador(() => (valido ? { visual: { tipo: "compor", partes: [
     { tipo: "manchete", rotulo: `${euros(capital)} em Certificados de Aforro, ao fim de ${ano} ${ano === 1 ? "ano" : "anos"}`, valor: numero(a.valor, 0), sufixo: "€", frase: `Mais **${euros(ganho)}** já sem o IRS, com a taxa base sempre em ${numero(base, 2)} %.`, lado: [{ rotulo: "IRS pago", valor: euros(a.imposto) }, { rotulo: "Taxa nesse ano", valor: `${numero(a.taxa, 2)} %` }] },
-    { tipo: "linha", unidade: "€", grafico: "area", zero: false, series: [{ nome: "Certificados", cor: "#2443b5", pontos: [[0, capital] as [number, number], ...anos.map((x) => [x.ano, x.valor] as [number, number])] }] },
+    { tipo: "linha", unidade: "€", grafico: "area", zero: false, series: [{ nome: "Certificados", cor: "#1764f2", pontos: [[0, capital] as [number, number], ...anos.map((x) => [x.ano, x.valor] as [number, number])] }] },
   ] } as never } : null));
 
   return (

@@ -6,7 +6,7 @@
 
 :root {
   --p-ps: #d6337f;
-  --p-psd: #e8731a;
+  --p-psd: #f0912b;
   --p-cds: #1c7fc4;
   --p-cdu: #c41f2e;
   --p-be: #85194a;
@@ -43,12 +43,12 @@
 .pagina-ele { display: grid; gap: 28px; max-width: 1180px; }
 .ele { display: grid; gap: 40px; }
 .ele-seccao { display: grid; gap: 16px; align-content: start; }
-.ele-seccao h2, .ele-historico h2, .ele-notas h2 { font-size: 1.4rem; font-stretch: 112%; letter-spacing: -0.01em; }
-.ele-sub { font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
+.ele-seccao h2, .ele-historico h2, .ele-notas h2 { font-size: 1.484rem; letter-spacing: -0.01em; }
+.ele-sub { font-size: 1.05rem; font-weight: 600; margin-top: 8px; }
 .ele-lead { max-width: 72ch; color: var(--tinta-2); font-size: 1.02rem; line-height: 1.55; }
-.ele-lead strong { font-weight: 800; }
+.ele-lead strong { font-weight: 620; }
 .ele-nota { max-width: 72ch; color: var(--tinta-3); font-size: 0.88rem; line-height: 1.5; }
-.ele-mais a { font-weight: 650; color: var(--azulejo); }
+.ele-mais a { font-weight: 570; color: var(--azulejo); }
 
 /* Filtros: ao descer, ficam encostados à barra de cima, com fundo opaco (nada passa por trás) */
 .ele-controlos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; position: sticky; top: var(--cabecalho-real, var(--cabecalho)); z-index: 15;
@@ -64,32 +64,32 @@
 :root[data-theme="dark"] .ele-simbolo { padding: 1px; background: #f1f3f4; border-radius: 3px; }
 
 /* Participação, abstenção, votantes... */
-.ele-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 2px; border-radius: 14px; overflow: hidden; }
+.ele-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 2px; border-radius: 24px; overflow: hidden; }
 .ele-numeros > div { background: var(--superficie); padding: 12px 14px; display: grid; gap: 4px; }
 .ele-numeros dt { font-size: 0.8rem; color: var(--tinta-3); }
-.ele-numeros dd { margin: 0; font-size: 1.25rem; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.ele-numeros dd { margin: 0; font-size: 1.25rem; font-weight: 600; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; color: var(--tinta); }
 
 /* Hemiciclo e tabela */
 .ele-corpo { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr); gap: 28px; align-items: start; }
 .ele-corpo.so-tabela { grid-template-columns: minmax(0, 1fr); }
-.ele-hemiciclo-bloco { display: grid; gap: 14px; justify-items: center; background: var(--superficie); border-radius: 16px; padding: 22px 18px 18px; }
+.ele-hemiciclo-bloco { display: grid; gap: 14px; justify-items: center; background: var(--superficie); border-radius: 26px; padding: 22px 18px 18px; }
 svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
-.hemiciclo-total { font-size: 0.24px; font-weight: 800; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.hemiciclo-total { font-size: 0.24px; font-weight: 620; fill: var(--tinta); font-variant-numeric: tabular-nums; }
 .ele-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.86rem; color: var(--tinta-2); }
 .ele-legenda li { display: inline-flex; align-items: center; gap: 6px; }
 .ele-legenda strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
 .ele-legenda.vertical { flex-direction: column; gap: 6px; }
 
 .ele-tabela { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.ele-tabela thead th { font-size: 0.78rem; font-weight: 600; color: var(--tinta-3); text-align: left; padding: 0 8px 8px; border-bottom: 1px solid var(--linha); }
+.ele-tabela thead th { font-size: 0.78rem; font-weight: 560; color: var(--tinta-3); text-align: left; padding: 0 8px 8px; border-bottom: 1px solid var(--linha); }
 .ele-tabela tbody th, .ele-tabela tbody td { padding: 7px 8px 6px; border-bottom: 1px solid var(--grelha); vertical-align: top; }
 .ele-tabela tbody th { font-weight: 400; text-align: left; }
 .ele-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ele-pct { font-weight: 700; color: var(--tinta); }
-.ele-mand { font-weight: 700; }
+.ele-pct { font-weight: 600; color: var(--tinta); }
+.ele-mand { font-weight: 600; }
 .ele-cand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .ele-cand .ele-cor { align-self: center; }
-.ele-sigla { font-weight: 700; color: var(--tinta); }
+.ele-sigla { font-weight: 600; color: var(--tinta); }
 .ele-nome { font-size: 0.8rem; color: var(--tinta-3); flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ele-pastilhas-bloco { display: grid; gap: 8px; margin-top: 6px; }
 .ele-pastilhas-bloco .ele-sub { margin: 0; font-size: 0.95rem; }
@@ -116,14 +116,14 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-mapa-lado { display: grid; gap: 16px; align-content: start; }
 .ele-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .ele-botao {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--linha);
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borda);
   background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.9rem; cursor: pointer;
   transition: border-color 0.2s var(--curva), background 0.2s var(--curva);
 }
 .ele-botao:hover { border-color: var(--tinta-3); }
 .ele-botao[aria-pressed="true"] { border-color: var(--tinta); background: var(--superficie-2); }
 .ele-botao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
-.ele-botao-valor { font-weight: 700; color: var(--tinta-2); }
+.ele-botao-valor { font-weight: 600; color: var(--tinta-2); }
 
 /* Evolução */
 .ele-evolucao { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px; align-items: start; }
@@ -131,15 +131,15 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-evolucao svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
 .ele-grelha { stroke: var(--grelha); stroke-width: 1; }
 .ele-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.ele-eixo.forte { fill: var(--tinta); font-weight: 700; }
+.ele-eixo.forte { fill: var(--tinta); font-weight: 600; }
 .ele-linha { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .ele-ponto { stroke: var(--pedra); stroke-width: 1.5; }
 .ele-cursor { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 3 3; }
-.ele-evolucao-quadro { background: var(--superficie); border-radius: 14px; padding: 12px 14px; font-size: 0.86rem; }
-.ele-evolucao-ano { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
+.ele-evolucao-quadro { background: var(--superficie); border-radius: 24px; padding: 12px 14px; font-size: 0.86rem; }
+.ele-evolucao-ano { font-weight: 620; font-size: 1rem; margin-bottom: 6px; }
 .ele-evolucao-quadro ul { display: grid; gap: 4px; }
 .ele-evolucao-quadro li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; color: var(--tinta-2); }
-.ele-evolucao-quadro .ele-num { color: var(--tinta); font-weight: 700; }
+.ele-evolucao-quadro .ele-num { color: var(--tinta); font-weight: 600; }
 .ele-lead-simbolo { display: inline-flex; vertical-align: -3px; margin-right: 6px; }
 .ele-lead-simbolo .ele-simbolo { max-height: 20px; }
 .ele-evolucao-nome { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
@@ -152,8 +152,8 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-ganhos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 24px; }
 .ele-ganhos-lista li { display: block; }
 .ele-ganhos-lista .ele-cor { grid-row: 1; align-self: center; }
-.ele-ganhos-nome { font-weight: 650; color: var(--tinta); }
-.ele-ganhos-n { font-size: 1.15rem; font-weight: 800; justify-self: end; }
+.ele-ganhos-nome { font-weight: 570; color: var(--tinta); }
+.ele-ganhos-n { font-size: 1.15rem; font-weight: 620; justify-self: end; }
 .ele-ganhos-detalhe { grid-column: 2 / 4; font-size: 0.8rem; color: var(--tinta-3); }
 
 .ele-evol-tabela td { min-width: 92px; }
@@ -170,12 +170,12 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-entradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .ele-entrada {
   display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; align-content: start; padding: 20px 22px 20px;
-  border-radius: 18px; border: 1px solid var(--linha); background: var(--superficie); text-decoration: none; color: var(--tinta-2);
+  border-radius: 28px; border: 1px solid var(--borda); background: var(--superficie); text-decoration: none; color: var(--tinta-2);
   transition: border-color 0.2s var(--curva), transform 0.3s var(--mola);
 }
 .ele-entrada:hover { border-color: var(--azulejo); transform: translateY(-2px); }
 .ele-entrada:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
-.ele-entrada-titulo { font-size: 1.25rem; font-weight: 800; font-stretch: 112%; color: var(--tinta); }
+.ele-entrada-titulo { font-size: 1.325rem; font-weight: 620; color: var(--tinta); }
 .ele-entrada-texto { font-size: 0.94rem; line-height: 1.5; }
 .ele-entrada-icone { display: block; width: 44px; height: 44px; margin-bottom: 4px; color: var(--azulejo); transition: transform 0.45s var(--mola); }
 .ele-entrada:hover .ele-entrada-icone { transform: rotate(-4deg) scale(1.04); }
@@ -184,12 +184,12 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 
 /* Página do concelho: a Câmara em cada eleição */
 .ele-historico { display: grid; gap: 14px; scroll-margin-top: calc(var(--cabecalho) + 16px); }
-.ele-historico-lista { display: grid; gap: 2px; border-radius: 16px; overflow: hidden; }
+.ele-historico-lista { display: grid; gap: 2px; border-radius: 26px; overflow: hidden; }
 .ele-historico-ano {
   display: grid; grid-template-columns: 64px minmax(180px, 1.2fr) minmax(0, 1fr) 150px; grid-template-areas: "data venc ver part" "data venc outros part";
   gap: 4px 18px; align-items: center; background: var(--superficie); padding: 14px 18px;
 }
-.ele-historico-data { grid-area: data; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ele-historico-data { grid-area: data; font-size: 1.1rem; font-weight: 620; font-variant-numeric: tabular-nums; }
 .ele-historico-data a { color: var(--tinta); text-decoration: none; }
 .ele-historico-data a:hover { color: var(--azulejo); }
 .ele-historico-vencedor { grid-area: venc; display: grid; gap: 2px; }
@@ -200,12 +200,12 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-vereadores li { width: 14px; height: 14px; border-radius: 3px; }
 .ele-historico-outros { grid-area: outros; font-size: 0.8rem; color: var(--tinta-3); }
 .ele-historico-part { grid-area: part; font-size: 0.86rem; color: var(--tinta-2); text-align: right; }
-.ele-historico-part .numero { font-weight: 700; color: var(--tinta); }
+.ele-historico-part .numero { font-weight: 600; color: var(--tinta); }
 
 /* --- Cores, coligações e diferenças --- */
 .ele-cor.varias { width: 14px; }
 .ele-cor.grande { width: 16px; height: 16px; border-radius: 4px; }
-.ele-dif { font-size: 0.84rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.ele-dif { font-size: 0.84rem; font-weight: 570; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
 .ele-dif.sobe { color: var(--tinta); }
 .ele-dif.desce { color: var(--tinta-2); }
 .ele-dif.sem { color: var(--tinta-3); font-weight: 400; }
@@ -274,19 +274,19 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .ele-ligacao:hover { color: var(--azulejo); text-decoration-color: currentColor; }
 
 /* Onde ficou à frente (contagem por partido) */
-.ele-ganhou { background: var(--superficie); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
+.ele-ganhou { background: var(--superficie); border-radius: 26px; padding: 14px 16px; display: grid; gap: 8px; }
 .ele-ganhou .ele-sub { margin: 0; }
 .ele-ganhou-tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .ele-ganhou-tabela th, .ele-ganhou-tabela td { padding: 5px 6px; border-bottom: 1px solid var(--grelha); text-align: left; }
-.ele-ganhou-tabela thead th { font-size: 0.76rem; font-weight: 600; color: var(--tinta-3); vertical-align: bottom; }
-.ele-ganhou-tabela td { font-weight: 700; color: var(--tinta); }
+.ele-ganhou-tabela thead th { font-size: 0.76rem; font-weight: 560; color: var(--tinta-3); vertical-align: bottom; }
+.ele-ganhou-tabela td { font-weight: 600; color: var(--tinta); }
 .ele-ganhou-tabela tr.apagado { opacity: 0.4; }
 .ele-ganhou-n { display: block; font-weight: 400; }
 .ele-ganhou-tabela .ele-cand-botao { flex-wrap: nowrap; align-items: center; }
 
 /* Simulador de maioria */
 .ele-simulador { display: grid; gap: 10px; width: 100%; }
-.ele-simulador-titulo { font-weight: 700; color: var(--tinta); }
+.ele-simulador-titulo { font-weight: 600; color: var(--tinta); }
 .ele-simulador-titulo span { display: block; font-weight: 400; font-size: 0.8rem; color: var(--tinta-3); }
 .ele-simulador-lista, .ele-pastilhas { display: flex; flex-wrap: wrap; gap: 6px; }
 .ele-pastilha {
@@ -328,7 +328,7 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .ele-por-distrito ul { display: grid; gap: 2px; }
 .ele-por-distrito-item {
   display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 2rem; align-items: center; gap: 10px; width: 100%; padding: 4px 6px;
-  border: 0; border-radius: 8px; background: none; font: inherit; font-size: 0.86rem; color: var(--tinta-2); text-align: left; cursor: pointer;
+  border: 0; border-radius: 12px; background: none; font: inherit; font-size: 0.86rem; color: var(--tinta-2); text-align: left; cursor: pointer;
 }
 .ele-por-distrito-item:hover { background: var(--superficie); color: var(--tinta); }
 .ele-por-distrito-item:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 0; }
@@ -340,26 +340,26 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .ele-freg-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
 .ele-freg-lista li.apagado { opacity: 0.38; }
 .ele-freg-item {
-  display: grid; gap: 3px; width: 100%; height: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px;
+  display: grid; gap: 3px; width: 100%; height: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 18px;
   background: var(--superficie); font: inherit; color: var(--tinta-2); text-align: left; cursor: pointer;
   transition: border-color 0.2s var(--curva);
 }
 .ele-freg-item:hover { border-color: var(--tinta-3); }
 .ele-freg-item:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
 .ele-freg-lista li.ativo .ele-freg-item { border-color: var(--tinta); }
-.ele-freg-nome { font-weight: 700; color: var(--tinta); font-size: 0.92rem; line-height: 1.3; }
+.ele-freg-nome { font-weight: 600; color: var(--tinta); font-size: 0.92rem; line-height: 1.3; }
 .ele-freg-venc { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; }
 .ele-freg-venc .ele-pct { margin-left: auto; font-variant-numeric: tabular-nums; }
 .ele-freg-part { font-size: 0.78rem; color: var(--tinta-3); }
 
 /* Evolução: o gráfico grande e três pequenos */
 .ele-multiplos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-.ele-multiplo { margin: 0; display: grid; gap: 8px; align-content: start; background: var(--superficie); border-radius: 16px; padding: 14px 16px 12px; }
+.ele-multiplo { margin: 0; display: grid; gap: 8px; align-content: start; background: var(--superficie); border-radius: 26px; padding: 14px 16px 12px; }
 .ele-multiplo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
 .ele-multiplo .ele-sub { margin: 0; font-size: 1rem; }
 .ele-multiplo-unid { font-size: 0.78rem; color: var(--tinta-3); }
 .ele-tabela-rolar > .ele-multiplos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin: 18px 0 8px; }
-.ele-lado .ele-multiplos { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; background: var(--superficie); border-radius: 16px; padding: 14px 16px; }
+.ele-lado .ele-multiplos { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; background: var(--superficie); border-radius: 26px; padding: 14px 16px; }
 .ele-multiplos > div { display: grid; gap: 6px; align-content: start; }
 .ele-multiplos .ele-sub { margin: 0; font-size: 0.95rem; }
 .ele-evolucao.compacto { grid-template-columns: minmax(0, 1fr); }
@@ -367,7 +367,7 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 /* Autárquicas: os partidos que ganharam câmaras, como botões */
 .ele-ganhos-botao {
   display: grid; grid-template-columns: minmax(14px, max-content) auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; width: 100%;
-  padding: 6px 8px; margin: -6px -8px; border: 0; border-radius: 10px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  padding: 6px 8px; margin: -6px -8px; border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
   transition: background-color 0.2s var(--curva);
 }
 .ele-ganhos-botao:hover, .ele-ganhos-botao[aria-pressed="true"] { background: var(--superficie); }
@@ -409,7 +409,7 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .mud-seccao { margin-top: 56px; }
 .mud-seccao h2 { margin: 0 0 14px; }
 .mud-resumo { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; max-width: 72ch; }
-.mud-resumo b { font-weight: 760; }
+.mud-resumo b { font-weight: 600; }
 .mud-saldos { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0 0 18px; padding: 0; }
 .mud-saldos li { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; }
 .mud-saldos b { font-variant-numeric: tabular-nums; }
@@ -417,7 +417,7 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .mud-saldos b[data-sinal="menos"] { color: var(--agravamento); }
 .mud-lista { display: grid; gap: 0; list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--linha); }
 .mud-lista li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 24px; padding: 11px 0; border-bottom: 1px solid var(--linha); align-items: start; }
-.mud-par { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 650; }
+.mud-par { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 570; }
 .mud-de, .mud-para { display: inline-flex; align-items: center; gap: 6px; }
 .mud-seta { color: var(--tinta-3); }
 .mud-n { margin-left: auto; font-variant-numeric: tabular-nums; }
@@ -429,7 +429,7 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 
 /* Contratos públicos da câmara, na página do concelho */
 .ct-camara { margin-top: 48px; }
-.ct-camara h2 { font-size: 1.4rem; font-stretch: 112%; letter-spacing: -0.01em; margin: 0 0 8px; }
+.ct-camara h2 { font-size: 1.484rem; letter-spacing: -0.01em; margin: 0 0 8px; }
 .ct-camara-anos { display: flex; align-items: flex-end; gap: 4px; height: 150px; list-style: none; margin: 14px 0 10px; padding: 0; max-width: 640px; }
 .ct-camara-anos li { flex: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; align-items: end; gap: 4px; }
 .ct-camara-barra { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--azulejo) 28%, var(--superficie-2)); overflow: hidden; }
@@ -439,9 +439,9 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 /* Fundos europeus na página do concelho */
 .fu-cc-lista { display: grid; list-style: none; margin: 14px 0 10px; padding: 0; max-width: 760px; border-top: 1px solid var(--linha); }
 .fu-cc-lista li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 170px; align-items: center; gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
-.fu-cc-nome { display: grid; gap: 1px; font-weight: 650; }
+.fu-cc-nome { display: grid; gap: 1px; font-weight: 570; }
 .fu-cc-nome small, .fu-cc-valor small { font-size: 0.74rem; font-weight: 400; color: var(--tinta-3); }
-.fu-cc-valor { display: grid; text-align: right; font-weight: 700; }
+.fu-cc-valor { display: grid; text-align: right; font-weight: 600; }
 .fu-concelho .fu-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
 .fu-concelho .fu-barra > span { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--azulejo) 30%, var(--superficie-2)); overflow: hidden; }
 .fu-concelho .fu-barra > span > span { display: block; height: 100%; background: var(--azulejo); }
@@ -475,10 +475,10 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 
 /* Contas, impostos, trabalhadores e FFD na página do concelho */
 .cm-impostos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 10px 0 0; padding: 0; max-width: 900px; }
-.cm-impostos li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--superficie); }
-.cm-impostos-nome { font-size: 0.8rem; font-weight: 650; color: var(--tinta-2); }
-.cm-impostos-valor { font-size: 1.3rem; font-weight: 760; font-stretch: 80%; font-variant-numeric: tabular-nums; }
-.cm-impostos-caixa { max-width: 900px; border-radius: 16px; }
+.cm-impostos li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 24px; background: var(--superficie); }
+.cm-impostos-nome { font-size: 0.8rem; font-weight: 570; color: var(--tinta-2); }
+.cm-impostos-valor { font-size: 1.104rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cm-impostos-caixa { max-width: 900px; border-radius: 26px; }
 .cm-impostos-caixa:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 4px; }
 .cm-impostos-serie { display: flex; align-items: stretch; gap: 3px; height: 42px; margin-top: 4px; touch-action: pan-y; cursor: crosshair; }
 .cm-impostos-serie > span { flex: 1; display: flex; align-items: flex-end; border-radius: 3px 3px 0 0; transition: background-color 0.15s ease; }
@@ -486,14 +486,14 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 .cm-impostos-serie i { display: block; width: 100%; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--azulejo) 42%, var(--superficie-2)); transition: background-color 0.15s ease; }
 .cm-impostos-serie > span.ativo i { background: var(--azulejo); }
 .cm-impostos-anos { display: flex; justify-content: space-between; gap: 6px; font-size: 0.7rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.cm-impostos-anos b { color: var(--tinta); font-weight: 700; }
+.cm-impostos-anos b { color: var(--tinta); font-weight: 600; }
 .cm-ffd-caixa { display: grid; gap: 12px; }
 .cm-ffd li.vazio { color: var(--tinta-3); }
 .cm-ffd li.vazio b { font-weight: 500; }
 .cm-ffd-barra span { transition: width 0.45s var(--curva); }
 .cm-pessoas { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 16px 40px; max-width: 980px; }
 .cm-pessoas-numero { margin: 0 0 8px; font-size: 0.95rem; color: var(--tinta-2); }
-.cm-pessoas-numero b { font-size: 1.6rem; color: var(--tinta); font-stretch: 80%; }
+.cm-pessoas-numero b { font-size: 1.358rem; color: var(--tinta); }
 .cm-ffd { display: grid; gap: 0; list-style: none; margin: 8px 0 0; padding: 0; max-width: 640px; border-top: 1px solid var(--linha); }
 .cm-ffd li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 110px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 0.88rem; }
 .cm-ffd b { text-align: right; font-variant-numeric: tabular-nums; }

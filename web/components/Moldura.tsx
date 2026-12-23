@@ -44,7 +44,6 @@ export function Logotipo({ classe = "", anima = false, natal = false }: { classe
         <span className="logo-nome">
           {natal ? <>Lusómetr<span className="logo-o-natal">o<GorroNatal /></span></> : "Lusómetro"}
         </span>
-        <span className="logo-sub">Um país em dados</span>
       </span>
     </span>
   );

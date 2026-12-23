@@ -2,18 +2,18 @@
 @media (min-width: 980px) { .hd-painel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
 .hd-grupo { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
 .hd-grupo legend { display: flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 8px; }
-.hd-passar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--superficie-2); }
+.hd-passar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 18px; background: var(--superficie-2); }
 .hd-passar .lista-pendente { flex: 1 1 140px; min-width: 0; }
 .hd-de { font-size: 0.88rem; color: var(--tinta-2); }
-.hd-pct { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border: 1px solid var(--linha); border-radius: 8px; background: var(--superficie); }
-.hd-pct input { width: 3.2em; border: 0; background: none; font: inherit; font-weight: 700; color: var(--tinta); text-align: right; font-variant-numeric: tabular-nums; }
+.hd-pct { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
+.hd-pct input { width: 3.2em; border: 0; background: none; font: inherit; font-weight: 600; color: var(--tinta); text-align: right; font-variant-numeric: tabular-nums; }
 .hd-pct input:focus { outline: none; }
 .hd-pct:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
 .hd-tirar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 0; background: transparent; color: var(--tinta-3); cursor: pointer; margin-left: auto; }
 .hd-tirar:hover { color: var(--tinta); background: color-mix(in srgb, var(--tinta) 8%, transparent); }
 .hd-juntar-botao, .hd-repor {
   justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px;
-  border: 1px dashed var(--linha); background: transparent; color: var(--tinta-2); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  border: 1px dashed var(--linha); background: transparent; color: var(--tinta-2); font: inherit; font-size: 0.9rem; font-weight: 560; cursor: pointer;
   transition: color 0.2s var(--curva), border-color 0.2s var(--curva);
 }
 .hd-juntar-botao:hover { color: var(--azulejo); border-color: var(--azulejo); border-style: solid; }
@@ -28,14 +28,14 @@
 .hd-resultado svg.hemiciclo { max-width: 460px; }
 .hd-maioria { margin-top: -6px; font-size: 0.85rem; color: var(--tinta-3); }
 .hd-tabela { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
-.hd-tabela thead th { font-size: 0.78rem; font-weight: 600; color: var(--tinta-3); text-align: left; padding: 0 6px 8px; border-bottom: 1px solid var(--linha); }
+.hd-tabela thead th { font-size: 0.78rem; font-weight: 560; color: var(--tinta-3); text-align: left; padding: 0 6px 8px; border-bottom: 1px solid var(--linha); }
 .hd-tabela tbody th, .hd-tabela td { padding: 8px 6px; border-bottom: 1px solid var(--grelha); }
-.hd-tabela tbody th { font-weight: 650; text-align: left; }
+.hd-tabela tbody th { font-weight: 570; text-align: left; }
 .hd-lista { display: inline-flex; align-items: center; gap: 8px; }
 .hd-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hd-lugares { font-weight: 800; font-size: 1.05rem; }
+.hd-lugares { font-weight: 620; font-size: 1.05rem; }
 .hd-dif { color: var(--tinta-3); }
-.hd-dif b { margin-left: 6px; font-weight: 750; }
+.hd-dif b { margin-left: 6px; font-weight: 600; }
 .hd-dif b[data-sinal="+"] { color: #1a8a5a; }
 .hd-dif b[data-sinal="-"] { color: #c8363a; }
 .hd-mudou .hd-lugares { color: var(--azulejo); }
@@ -47,37 +47,37 @@
 .hd-maioria-barra span { height: 100%; box-shadow: inset -1px 0 0 var(--superficie); }
 .hd-maioria-barra span:first-child { border-radius: 4px 0 0 4px; }
 .hd-maioria-barra i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--tinta); border-radius: 1px; }
-.hd-maioria-nomes { font-weight: 650; order: 1; }
+.hd-maioria-nomes { font-weight: 570; order: 1; }
 .hd-maiorias strong { order: 3; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Círculo a círculo */
 .hd-circulos { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); list-style: none; margin: 0; padding: 0; }
 .hd-circulo {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-content: start; padding: 12px 14px; text-align: left;
-  border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); color: inherit; font: inherit; cursor: pointer;
+  border: 1px solid var(--borda); border-radius: 18px; background: var(--superficie); color: inherit; font: inherit; cursor: pointer;
   transition: border-color 0.2s var(--curva), transform 0.2s var(--curva);
 }
 .hd-circulo:hover { border-color: var(--tinta-3); }
 .hd-circulo:active { transform: scale(0.98); }
 .hd-circulo[aria-pressed="true"] { border-color: var(--azulejo); box-shadow: 0 0 0 2px color-mix(in srgb, var(--azulejo) 30%, transparent); }
-.hd-circulo-nome { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.hd-circulo-nome { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
 .hd-circulo-n { font-size: 0.85rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .hd-circulo-mudou { width: 7px; height: 7px; border-radius: 50%; background: var(--azulejo); }
 .hd-pontos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3px; }
 .hd-pontos i { width: 9px; height: 9px; border-radius: 50%; }
 
 /* As contas de um círculo */
-.hd-contas-tabela { overflow-x: auto; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); }
+.hd-contas-tabela { overflow-x: auto; border: 1px solid var(--borda); border-radius: 18px; background: var(--superficie); }
 .hd-contas-tabela:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
 .hd-contas-tabela table { border-collapse: collapse; font-size: 0.86rem; min-width: 100%; }
 .hd-contas-tabela th, .hd-contas-tabela td { padding: 8px 10px; border-bottom: 1px solid var(--grelha); white-space: nowrap; }
-.hd-contas-tabela thead th { font-size: 0.76rem; font-weight: 600; color: var(--tinta-3); text-align: left; position: sticky; top: 0; background: var(--superficie); }
-.hd-contas-tabela tbody th { position: sticky; left: 0; z-index: 1; background: var(--superficie); text-align: left; font-weight: 650; }
+.hd-contas-tabela thead th { font-size: 0.76rem; font-weight: 560; color: var(--tinta-3); text-align: left; position: sticky; top: 0; background: var(--superficie); }
+.hd-contas-tabela tbody th { position: sticky; left: 0; z-index: 1; background: var(--superficie); text-align: left; font-weight: 570; }
 .hd-contas-tabela tbody th > span:last-child { margin-left: 7px; }
 .hd-contas-tabela td { color: var(--tinta-3); }
-.hd-contas-tabela td.hd-eleito { color: var(--tinta); font-weight: 750; background: color-mix(in srgb, var(--azulejo) 12%, transparent); }
-.hd-contas-tabela sup { margin-left: 3px; font-size: 0.66rem; font-weight: 700; color: var(--azulejo); }
-.hd-sub { font-size: 1rem; font-weight: 720; margin-top: 8px; }
+.hd-contas-tabela td.hd-eleito { color: var(--tinta); font-weight: 600; background: color-mix(in srgb, var(--azulejo) 12%, transparent); }
+.hd-contas-tabela sup { margin-left: 3px; font-size: 0.66rem; font-weight: 600; color: var(--azulejo); }
+.hd-sub { font-size: 1rem; font-weight: 600; margin-top: 8px; }
 .hd-faltaram { display: grid; gap: 6px 26px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); list-style: none; margin: 0; padding: 0; }
 .hd-faltaram li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grelha); font-size: 0.92rem; }
 .hd-faltaram strong { font-variant-numeric: tabular-nums; }

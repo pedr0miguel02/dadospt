@@ -14,10 +14,10 @@
 .cst-saldo::before { content: ""; position: absolute; left: 0; right: 0; top: 24%; border-top: 1px solid var(--tinta-3); opacity: 0.5; }
 .cst-saldo:hover i { opacity: 0.75; } .cst-saldo.ativo i { opacity: 1; }
 .cst-saldo small { position: absolute; bottom: 0; left: 50%; translate: -50% 0; font-size: 11px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.cst-saldo.ativo small { z-index: 1; padding: 1px 7px; border-radius: 99px; background: var(--tinta); color: var(--superficie); font-weight: 720; font-size: 12px; }
+.cst-saldo.ativo small { z-index: 1; padding: 1px 7px; border-radius: 99px; background: var(--tinta); color: var(--superficie); font-weight: 600; font-size: 12px; }
 .cst-saldo:first-child small { left: 0; translate: 0 0; } .cst-saldo:last-child small { left: auto; right: 0; translate: 0 0; }
 .cst-lados { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: -10px; font-size: 1.02rem; }
-.cst-lados b:last-child { text-align: right; } .cst-lados span { display: none; font-weight: 800; font-size: 1.5rem; font-stretch: 112%; }
+.cst-lados b:last-child { text-align: right; } .cst-lados span { display: none; font-weight: 620; font-size: 1.59rem; }
 .cst-fluxo { min-width: 0; } .cst-fluxo svg { display: block; width: 100%; overflow: visible; }
 .cst-no { cursor: pointer; outline: none; transition: opacity 0.22s; }
 .cst-no.apagado { opacity: 0.34; }
@@ -25,21 +25,21 @@
 .cst-no.ativo .cst-faixa { fill-opacity: 0.52; }
 .cst-no:focus-visible .cst-rotulo { text-decoration: underline; text-underline-offset: 3px; }
 .cst-rotulo { fill: var(--tinta); font-size: 13.5px; }
-.cst-rotulo .cst-valor { font-weight: 740; font-variant-numeric: tabular-nums; }
+.cst-rotulo .cst-valor { font-weight: 600; font-variant-numeric: tabular-nums; }
 .cst-centro { fill: var(--basalto); }
-.cst-centro-texto text { fill: #b9c4d0; font-size: 12.5px; } .cst-centro-texto .forte { fill: #fff; font-size: 16px; font-weight: 740; }
-.cst-centro-texto .cst-ano { fill: #fff; font-size: 34px; font-weight: 800; font-stretch: 105%; letter-spacing: -0.02em; }
+.cst-centro-texto text { fill: #b9c4d0; font-size: 12.5px; } .cst-centro-texto .forte { fill: #fff; font-size: 16px; font-weight: 600; }
+.cst-centro-texto .cst-ano { fill: #fff; font-size: 34px; font-weight: 620; letter-spacing: -0.02em; }
 .cst-dentro { display: grid; gap: 22px; padding-top: 22px; border-top: 3px solid var(--cst-cor); transition: border-color 0.3s; }
 .cst-dentro h2 { margin: 0 0 6px; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); letter-spacing: -0.015em; }
 .cst-dentro header p { margin: 0; max-width: 78ch; line-height: 1.55; color: var(--tinta-2); } .cst-dentro header b { color: var(--tinta); }
-.cst-dentro h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
+.cst-dentro h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
 .cst-dentro-corpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 48px; }
 .cst-partes { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .cst-partes li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(60px, 1fr) 96px; align-items: center; gap: 12px; font-size: 0.9rem; line-height: 1.25; }
 .cst-partes li > i { height: 12px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
 .cst-partes i i { display: block; height: 100%; border-radius: 3px; background: var(--cst-cor); transition: width 0.5s var(--saida); }
-.cst-partes .outra i i { opacity: 0.4; } .cst-partes .ativo { font-weight: 700; }
-.cst-partes b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 680; }
+.cst-partes .outra i i { opacity: 0.4; } .cst-partes .ativo { font-weight: 600; }
+.cst-partes b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 570; }
 .cst-27 p { margin: -4px 0 14px; color: var(--tinta-2); max-width: 70ch; }
 .cst-27-pista { position: relative; margin: 0 14px; border-bottom: 0; }
 .cst-27-pista::after { content: ""; position: absolute; left: -10px; right: -10px; bottom: 18px; border-top: 1px solid var(--linha); }
@@ -56,3 +56,4 @@
   .cst-regua { flex-basis: 100%; } .cst-saldo small { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .cst-27-pais, .cst-partes i i, .cst-no { transition: none; } }
+.cst > .mzc { margin: 56px 0 40px; }

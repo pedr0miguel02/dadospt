@@ -63,7 +63,7 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
           <div className="nat-mapa">
             {geo ? (
               <MapaZoom vista={geo.vista} max={9} role="group" aria-label={`O valor dos contratos do Natal de ${ano} em cada concelho`}>
-                <defs><radialGradient id="nat-luz"><stop offset="0" stopColor="#ffe9a8" stopOpacity={0.95} /><stop offset="0.34" stopColor="#f7c548" stopOpacity={0.62} /><stop offset="1" stopColor="#f7a030" stopOpacity={0} /></radialGradient></defs>
+                <defs><radialGradient id="nat-luz"><stop offset="0" stopColor="#ffe9a8" stopOpacity={0.95} /><stop offset="0.34" stopColor="#ffc72e" stopOpacity={0.62} /><stop offset="1" stopColor="#f7a030" stopOpacity={0} /></radialGradient></defs>
                 {geo.caixas.map((c) => <rect key={c.codigo} className="mapa-caixa" x={c.caixa[0]} y={c.caixa[1]} width={c.caixa[2]} height={c.caixa[3]} rx={6} aria-hidden="true" />)}
                 {geo.formas.map((f) => { const x = e?.mapa[f.codigo]; return <path key={f.codigo} d={f.d} fillRule="evenodd" className={`nat-terra${f.codigo === lugar ? " eleita" : ""}`} data-dica={`${f.nome}\n${x ? `${certo(x[1])}\n${qs(x[0])}` : "Sem contratos de Natal nesta época"}`} onClick={() => escolher(f.codigo)} />; })}
                 <g className="nat-lampadas">

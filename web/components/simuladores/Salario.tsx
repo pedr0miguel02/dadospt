@@ -135,11 +135,11 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
     const total = anual.custoEmpresa || 1;
     // As mesmas partes, cores e grupos de «Para onde vai o dinheiro» (DestinoDinheiro, mais abaixo)
     const partes = [
-      { rotulo: "Remuneração líquida", valor: anual.naConta - dinheiro, cor: "#2443b5", grupo: "Trabalhador" },
+      { rotulo: "Remuneração líquida", valor: anual.naConta - dinheiro, cor: "#1764f2", grupo: "Trabalhador" },
       { rotulo: "Subsídio de alimentação", valor: dinheiro + anual.cartao, cor: "#8fa6ea", grupo: "Trabalhador" },
       { rotulo: "Outros descontos", valor: anual.outros, cor: "#6f7a96", grupo: "Trabalhador" },
-      { rotulo: "IRS retido na fonte", valor: anual.irs, cor: "#9a3420", grupo: "Estado" },
-      { rotulo: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, valor: anual.ss, cor: "#c8452c", grupo: "Estado" },
+      { rotulo: "IRS retido na fonte", valor: anual.irs, cor: "#b23a26", grupo: "Estado" },
+      { rotulo: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, valor: anual.ss, cor: "#f2593d", grupo: "Estado" },
       { rotulo: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, valor: anual.ssEmpresa, cor: "#f2a48e", grupo: "Estado" },
     ].filter((f) => f.valor > 0.004).map((f) => ({
       ...f,
@@ -167,7 +167,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
             titulo: `Para onde vai o gasto total da empresa num ano (${euros(anual.custoEmpresa)})`,
             partes,
             colunas: 3,
-            grupos: [{ nome: "Trabalhador", cor: "#2443b5" }, { nome: "Estado", cor: "#c8452c" }],
+            grupos: [{ nome: "Trabalhador", cor: "#1764f2" }, { nome: "Estado", cor: "#f2593d" }],
           },
         ],
       },

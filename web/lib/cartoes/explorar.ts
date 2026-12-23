@@ -34,7 +34,7 @@ function periodoDe(x: number, f: Frequencia): string {
   if (f === "semestral") return `${ano}-S${Math.round(fr * 2) + 1}`;
   return String(ano);
 }
-const CORES_HISTORIA = ["#2443b5", "#d6337f", "#1a9e77", "#e8731a", "#8d9893"];
+const CORES_HISTORIA = ["#1764f2", "#d6337f", "#0e9384", "#f0912b", "#8d9893"];
 
 /** Uma história: o gráfico do primeiro passo, com o texto da história. */
 export function cartaoHistoria(h: Historia): CartaoPartilha | null {
@@ -119,7 +119,7 @@ export function cartaoAcha(ps: { pergunta: string; quando?: string }[]): CartaoP
 /** O ano em números: quantos valores, os máximos e mínimos de sempre e os lugares na UE. */
 export function cartaoAno(a: Ano): CartaoPartilha {
   const recordes: ItemLista[] = [
-    ...a.maximos.slice(0, 4).map((r): ItemLista => ({ titulo: r.nome, etiqueta: "Máximo", cor: "#2443b5", texto: `${valorComUnidade(r.valor, r.unidade, r.casas)}, ${r.periodo}; o mais alto desde ${r.desde}` })),
+    ...a.maximos.slice(0, 4).map((r): ItemLista => ({ titulo: r.nome, etiqueta: "Máximo", cor: "#1764f2", texto: `${valorComUnidade(r.valor, r.unidade, r.casas)}, ${r.periodo}; o mais alto desde ${r.desde}` })),
     ...a.minimos.slice(0, 4).map((r): ItemLista => ({ titulo: r.nome, etiqueta: "Mínimo", cor: "#1a7f6b", texto: `${valorComUnidade(r.valor, r.unidade, r.casas)}, ${r.periodo}; o mais baixo desde ${r.desde}` })),
   ];
   return {

@@ -65,7 +65,7 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
   useImagemSimulador(() => (valido ? { visual: { tipo: "compor", partes: [
     { tipo: "manchete", rotulo: `Casa de ${euros(p)} ou renda de ${euros(renda ?? 0)}: ao fim de ${ano} anos`, valor: numero(Math.abs(dif), 0), sufixo: "€", frase: `**${dif >= 0 ? "Quem compra" : "Quem arrenda"}** fica com mais dinheiro, com as casas a subir ${numero(casaSobe, 1)} % por ano, as rendas ${numero(rendaSobe, 1)} % e a poupança a render ${numero(poupanca, 1)} %.` },
     { tipo: "linha", unidade: "€", grafico: "linhas", zero: true, series: [
-      { nome: "Compra", cor: "#2443b5", pontos: r.anos.map((x) => [x.ano, x.comprar] as [number, number]) }, { nome: "Arrenda", cor: "#d95f3b", pontos: r.anos.map((x) => [x.ano, x.arrendar] as [number, number]) }] },
+      { nome: "Compra", cor: "#1764f2", pontos: r.anos.map((x) => [x.ano, x.comprar] as [number, number]) }, { nome: "Arrenda", cor: "#d95f3b", pontos: r.anos.map((x) => [x.ano, x.arrendar] as [number, number]) }] },
   ] } as never } : null));
 
   return (

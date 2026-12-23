@@ -119,7 +119,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
           {
             tipo: "barras",
             coluna: "O que custam as mesmas compras",
-            itens: anosBarras.map((x) => ({ nome: `Em ${x.ano}`, valor: x.v, texto: euros(x.v), cor: x.ano === Math.max(de, para) ? "#2443b5" : "#8fa6ea" })),
+            itens: anosBarras.map((x) => ({ nome: `Em ${x.ano}`, valor: x.v, texto: euros(x.v), cor: x.ano === Math.max(de, para) ? "#1764f2" : "#8fa6ea" })),
           },
         ],
       },

@@ -50,7 +50,7 @@ export function SimuladorDesemprego() {
 
   useImagemSimulador(() => (r.temDireito ? { visual: { tipo: "compor", partes: [
     { tipo: "manchete", rotulo: "Subsídio de desemprego por mês", valor: numero(r.valor, 2), sufixo: "€", frase: `Durante **${r.dias} dias**, cerca de ${nMeses} meses.`, lado: [{ rotulo: "Salário líquido", valor: euros(r.liquidoSalario) }, { rotulo: "Do salário líquido", valor: `${numero(lado * 100, 0)} %` }] },
-    { tipo: "barras", coluna: "O que decide o valor", itens: marcas.map((m) => ({ nome: m.nome, valor: m.valor, texto: euros(m.valor), cor: r.limite === m.id ? "#2443b5" : "#b9c5ee", realce: r.limite === m.id })) },
+    { tipo: "barras", coluna: "O que decide o valor", itens: marcas.map((m) => ({ nome: m.nome, valor: m.valor, texto: euros(m.valor), cor: r.limite === m.id ? "#1764f2" : "#b9c5ee", realce: r.limite === m.id })) },
   ] } } : null));
 
   return (

@@ -58,7 +58,7 @@ function lerCores(el: HTMLElement): Cores {
   const v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d;
   return {
     mar: v("--tr-mar", "#d6e3e9"), terra: v("--tr-terra", "#f6f6f2"), costa: v("--tr-costa", "#b9c9d1"), limite: v("--tr-limite", "#c3c8cc"),
-    paragem: v("--tr-paragem", "#8f98a3"), lugar: v("--tr-lugar", "#6a4c93"), tinta: v("--tinta", "#18202b"), tinta2: v("--tinta-2", "#3c4652"), tinta3: v("--tinta-3", "#56606c"),
+    paragem: v("--tr-paragem", "#8f98a3"), lugar: v("--tr-lugar", "#6a4c93"), tinta: v("--tinta", "#0a1626"), tinta2: v("--tinta-2", "#3c4652"), tinta3: v("--tinta-3", "#5b6b80"),
     fundo: v("--superficie", "#ffffff"), letra: getComputedStyle(document.body).fontFamily,
   };
 }

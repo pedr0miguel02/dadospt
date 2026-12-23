@@ -97,10 +97,10 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
         tipo: "fatias",
         titulo: "O que o dinheiro rendeu, antes de custos e impostos",
         partes: [
-          { rotulo: "O que investi", valor: r.investido, cor: "#2443b5" },
-          { rotulo: "Ganhos que ficam", valor: ganhos, cor: "#1a9e77" },
+          { rotulo: "O que investi", valor: r.investido, cor: "#1764f2" },
+          { rotulo: "Ganhos que ficam", valor: ganhos, cor: "#0e9384" },
           { rotulo: "Comissões", valor: r.comissoes, cor: "#f2a48e" },
-          { rotulo: "Impostos", valor: r.impostos, cor: "#9a3420" },
+          { rotulo: "Impostos", valor: r.impostos, cor: "#b23a26" },
         ].filter((f) => f.valor > 0.5).map((f, _i, todas) => {
           // Dentro da barra, a percentagem do total; o valor em euros fica na legenda
           const soma = todas.reduce((t, x) => t + x.valor, 0) || 1;
@@ -112,7 +112,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
       partes.push({
         tipo: "barras",
         coluna: "O mesmo dinheiro noutros sítios: o valor no fim, em euros de hoje",
-        itens: comparacao.map((l) => ({ nome: l.nome, valor: l.r.real, texto: euros(l.r.real), cor: l.minha ? "#2443b5" : "#8fa6ea", realce: !!l.minha })),
+        itens: comparacao.map((l) => ({ nome: l.nome, valor: l.r.real, texto: euros(l.r.real), cor: l.minha ? "#1764f2" : "#8fa6ea", realce: !!l.minha })),
       });
     }
     return { visual: { tipo: "compor", partes } };

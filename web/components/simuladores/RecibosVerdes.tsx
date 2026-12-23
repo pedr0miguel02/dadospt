@@ -35,7 +35,7 @@ export function SimuladorRecibos() {
 
   useImagemSimulador(() => (r.ano ? { visual: { tipo: "compor", partes: [
     { tipo: "manchete", rotulo: "Fica para si, por mês, em média no ano", valor: numero(r.liquido / 12, 0), sufixo: "€", frase: `De **${euros(r.ano, 0)}** passados em recibos, ficam ${euros(r.liquido, 0)} (${pct(quota)}).`, lado: [{ rotulo: "Segurança Social", valor: euros(r.seguranca, 0) }, { rotulo: "IRS do ano", valor: euros(r.irs, 0) }] },
-    { tipo: "barras", coluna: "O ano inteiro, sem IVA", itens: [{ nome: "Recibos passados", valor: r.ano, texto: euros(r.ano, 0), cor: "#8fa6ea" }, ...partes.map((p) => ({ nome: p.nome, valor: p.valor, texto: euros(p.valor, 0), cor: p.id === "fica" ? "#2443b5" : "#b9662b", realce: p.id === "fica" }))] },
+    { tipo: "barras", coluna: "O ano inteiro, sem IVA", itens: [{ nome: "Recibos passados", valor: r.ano, texto: euros(r.ano, 0), cor: "#8fa6ea" }, ...partes.map((p) => ({ nome: p.nome, valor: p.valor, texto: euros(p.valor, 0), cor: p.id === "fica" ? "#1764f2" : "#b9662b", realce: p.id === "fica" }))] },
   ] } } : null));
 
   return (

@@ -273,7 +273,7 @@ export function cartaoAgendaParlamento(hoje: string): CartaoPartilha | null {
         titulo: e.tipo === "plenario" ? e.pontos?.[0] ?? "Sessão plenária" : e.titulo,
         etiqueta: `${dia(e.data)}${e.inicio ? `, ${e.inicio.slice(0, 5)}` : ""}`,
         texto: e.tipo === "plenario" ? "Plenário" : [e.reuniao, e.local].filter(Boolean).join(", ") || "Comissão",
-        cor: e.tipo === "plenario" ? "#2443b5" : "#1a7f6b",
+        cor: e.tipo === "plenario" ? "#1764f2" : "#1a7f6b",
       })),
     },
   };
@@ -305,7 +305,7 @@ export function cartaoPresidente(): CartaoPartilha | null {
           { rotulo: "Diplomas promulgados", valor: n0(promulgados), detalhe: `Em ${n0(doMandato.filter((a) => a.decisao === "promulgacao").length)} anúncios` },
           { rotulo: "Diplomas vetados", valor: n0(vetados), detalhe: "Devolvidos sem promulgação", cor: vetados ? "#b3261e" : undefined },
         ] },
-        ...(ultimos.length ? [{ tipo: "lista" as const, itens: ultimos.map((a): ItemLista => ({ titulo: a.titulo, etiqueta: a.decisao === "veto" ? "Veto" : "Promulgação", texto: `${dia(a.data)}${a.tipo ? `; ${a.tipo}` : ""}`, cor: a.decisao === "veto" ? "#b3261e" : "#2443b5" })) }] : []),
+        ...(ultimos.length ? [{ tipo: "lista" as const, itens: ultimos.map((a): ItemLista => ({ titulo: a.titulo, etiqueta: a.decisao === "veto" ? "Veto" : "Promulgação", texto: `${dia(a.data)}${a.tipo ? `; ${a.tipo}` : ""}`, cor: a.decisao === "veto" ? "#b3261e" : "#1764f2" })) }] : []),
       ],
     },
   };
@@ -316,7 +316,7 @@ export function cartaoDemocracia(): CartaoPartilha | null {
   const d = dadosDemocracia();
   const ano = (iso: string) => Number(iso.slice(0, 4)) + (Number(iso.slice(5, 7)) - 1) / 12 + (Number(iso.slice(8, 10)) - 1) / 365;
   const fim = ano(d.hoje);
-  const AZUIS = ["#2443b5", "#6d8edd"];
+  const AZUIS = ["#1764f2", "#5c98f8"];
   const presidentes: SegmentoFaixa[] = d.presidentes.filter((p) => !p.nome.startsWith("Junta")).map((p, k) => ({
     de: ano(p.inicio), ate: p.fim ? ano(p.fim) : fim, cor: AZUIS[k % 2], texto: p.curto || p.nome.split(" ").at(-1),
   }));

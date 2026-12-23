@@ -193,7 +193,7 @@ export function cartaoTransportes(): CartaoPartilha | null {
     const cosf = Math.cos((((lat0 + lat1) / 2) * Math.PI) / 180);
     const porId = new Map(r.linhas.map((l) => [l[0], l]));
     const linhas = Object.entries(r.tracados).filter(([id]) => porId.has(id)).map(([id, t]) => ({
-      cor: /^#[0-9a-f]{6}$/i.test(porId.get(id)![2]) ? porId.get(id)![2] : "#2443b5",
+      cor: /^#[0-9a-f]{6}$/i.test(porId.get(id)![2]) ? porId.get(id)![2] : "#1764f2",
       tracos: t.t.map((cod) => descodificar(cod).map(([x, y]) => [x * cosf, y] as [number, number])),
     }));
     const xy = (r.paragens as { xy?: number[] }).xy ?? [];
@@ -255,8 +255,8 @@ export function cartaoServicos(): CartaoPartilha | null {
     ficheiro: "lojas-e-espacos-cidadao",
     visual: {
       tipo: "pontos",
-      pontos: [...com.filter((p) => p.t === "espaco"), ...com.filter((p) => p.t === "loja")].map((p) => ({ lat: p.lat!, lon: p.lon!, regiao: regiaoDoConcelho(p.c), cor: p.t === "loja" ? "#2443b5" : "#1a9e77", r: p.t === "loja" ? 8 : 4.5 })),
-      legenda: [{ cor: "#2443b5", rotulo: "Loja do Cidadão" }, { cor: "#1a9e77", rotulo: "Espaço Cidadão" }],
+      pontos: [...com.filter((p) => p.t === "espaco"), ...com.filter((p) => p.t === "loja")].map((p) => ({ lat: p.lat!, lon: p.lon!, regiao: regiaoDoConcelho(p.c), cor: p.t === "loja" ? "#1764f2" : "#0e9384", r: p.t === "loja" ? 8 : 4.5 })),
+      legenda: [{ cor: "#1764f2", rotulo: "Loja do Cidadão" }, { cor: "#0e9384", rotulo: "Espaço Cidadão" }],
       lado: [
         { rotulo: "Lojas do Cidadão", valor: n0(lojas), detalhe: "Vários serviços públicos no mesmo espaço" },
         { rotulo: "Espaços Cidadão", valor: n0(espacos), detalhe: "Balcões de atendimento assistido, muitas vezes nas juntas e câmaras" },

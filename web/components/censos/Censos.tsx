@@ -48,8 +48,8 @@ export function Censos({ anos, grupos, pop, tamanho, nomes, pais, primeiro, fras
   );
 }
 
-const EPOCAS: { ate: number; nome: string; cor: string }[] = [{ ate: 1930, nome: "1930 ou antes", cor: "#7a1220" }, { ate: 1940, nome: "1940", cor: "#b3261e" }, { ate: 1950, nome: "1950", cor: "#e0603a" }, { ate: 1960, nome: "1960", cor: "#eda35e" }, { ate: 2001, nome: "1970 a 2001", cor: "#c9d3d8" }, { ate: 2011, nome: "2011", cor: "#7fa3dc" }, { ate: 2021, nome: "2021", cor: "#2443b5" }];
-const MUDA: { de: number; nome: string; cor: string }[] = [{ de: -Infinity, nome: "−20 % ou menos", cor: "#8f1622" }, { de: -20, nome: "−20 a −10", cor: "#d2553f" }, { de: -10, nome: "−10 a 0", cor: "#f0b89c" }, { de: 0, nome: "0 a 10", cor: "#b9cdee" }, { de: 10, nome: "10 a 20", cor: "#6b8fda" }, { de: 20, nome: "20 % ou mais", cor: "#2443b5" }];
+const EPOCAS: { ate: number; nome: string; cor: string }[] = [{ ate: 1930, nome: "1930 ou antes", cor: "#7a1220" }, { ate: 1940, nome: "1940", cor: "#b3261e" }, { ate: 1950, nome: "1950", cor: "#e0603a" }, { ate: 1960, nome: "1960", cor: "#eda35e" }, { ate: 2001, nome: "1970 a 2001", cor: "#c9d3d8" }, { ate: 2011, nome: "2011", cor: "#7fa3dc" }, { ate: 2021, nome: "2021", cor: "#1764f2" }];
+const MUDA: { de: number; nome: string; cor: string }[] = [{ de: -Infinity, nome: "−20 % ou menos", cor: "#8f1622" }, { de: -20, nome: "−20 a −10", cor: "#d2553f" }, { de: -10, nome: "−10 a 0", cor: "#f0b89c" }, { de: 0, nome: "0 a 10", cor: "#b9cdee" }, { de: 10, nome: "10 a 20", cor: "#6b8fda" }, { de: 20, nome: "20 % ou mais", cor: "#1764f2" }];
 type Quota = "velhos" | "fora" | "superior";
 type Modo = "max" | "muda" | Quota;
 // Os limites das classes são os mesmos em todos os censos, para o mapa escurecer ou clarear com os anos

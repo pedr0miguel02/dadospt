@@ -8,7 +8,7 @@
  */
 import { numero } from "./formato";
 
-export const AZUIS_MAPA = ["#d9e3f8", "#a6bcee", "#6d8edd", "#3a5cc2", "#1c3381"];
+export const AZUIS_MAPA = ["#dce8fe", "#a9c8fb", "#5c98f8", "#1764f2", "#0b2f8a"];
 
 export interface ClasseMapa {
   /** 0 (mais clara) a 4 (mais escura). */

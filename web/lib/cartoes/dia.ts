@@ -99,7 +99,7 @@ export function cartaoSemana(): CartaoPartilha {
   const conta = (e: string) => novos.filter((x) => x.estado === e).length;
   const itens: ItemNumero[] = [
     { rotulo: "Valores novos", valor: String(novos.length), detalhe: `De ${dataSimples(inicio, false)} a ${dataSimples(hoje)}` },
-    { rotulo: "Melhoraram", valor: String(conta("melhorou")), cor: "#147447", detalhe: "Face ao período anterior" },
+    { rotulo: "Melhoraram", valor: String(conta("melhorou")), cor: "#0b7a55", detalhe: "Face ao período anterior" },
     { rotulo: "Pioraram", valor: String(conta("piorou")), cor: "#b3261e", detalhe: "Face ao período anterior" },
   ];
   const destaques: ItemLista[] = novos.slice(0, 10).map(({ r, estado }) => {
@@ -107,7 +107,7 @@ export function cartaoSemana(): CartaoPartilha {
     return {
       titulo: r.nome,
       etiqueta: estado === "melhorou" ? "Melhorou" : estado === "piorou" ? "Piorou" : undefined,
-      cor: estado === "melhorou" ? "#147447" : "#b3261e",
+      cor: estado === "melhorou" ? "#0b7a55" : "#b3261e",
       texto: `${v.numero}${v.sufixo ? ` ${v.sufixo}` : ""}, ${periodoLongo(r.ultimo[0], r.freq)}. ${r.fonte}`,
     };
   });
@@ -139,7 +139,7 @@ export function cartaoPublicacoes(): CartaoPartilha {
     fonte: `Fontes: calendários de ${lista(prox.map((x) => x.fonte.split(" / ")[0]))}`,
     endereco: "lusometro.pt/calendario/publicacoes",
     ficheiro: `calendario-publicacoes-${hoje}`,
-    visual: { tipo: "lista", colunas: 2, itens: prox.map((x) => ({ etiqueta: curta(x.data), titulo: x.nome, texto: `Valor esperado: ${x.periodo}. ${x.fonte}`, cor: "#e9ece9" })) },
+    visual: { tipo: "lista", colunas: 2, itens: prox.map((x) => ({ etiqueta: curta(x.data), titulo: x.nome, texto: `Valor esperado: ${x.periodo}. ${x.fonte}`, cor: "#eef3f9" })) },
   };
 }
 
@@ -151,9 +151,9 @@ export function cartaoCalendario(): CartaoPartilha {
   const prolongados = [...finsDeSemanaProlongados(ano, continente), ...finsDeSemanaProlongados(ano + 1, continente)].filter((f) => f.inicio >= hoje).slice(0, 3);
   const mud = proximasMudancas(new Date(`${hoje}T12:00:00Z`), 1)[0];
   const itens: ItemLista[] = [
-    ...feriados.map((f) => ({ etiqueta: curta(f.data), titulo: f.nome, texto: `Feriado nacional, ${DIAS_SEMANA[diaDaSemana(f.data)]}`, cor: "#2443b5" })),
-    ...prolongados.map((f) => ({ etiqueta: curta(f.inicio), titulo: `Fim de semana prolongado de ${f.dias} dias`, texto: `De ${dataExtensa(f.inicio, false).replace(/-feira/, "")} a ${dataExtensa(f.fim, false).replace(/-feira/, "")}, no continente`, cor: "#1a9e77" })),
-    ...(mud ? [{ etiqueta: curta(mud.data), titulo: mud.verao ? "Os relógios adiantam uma hora" : "Os relógios atrasam uma hora", texto: `No continente, às ${mud.continente.de} passam a ser ${mud.continente.para}`, cor: "#18202b" }] : []),
+    ...feriados.map((f) => ({ etiqueta: curta(f.data), titulo: f.nome, texto: `Feriado nacional, ${DIAS_SEMANA[diaDaSemana(f.data)]}`, cor: "#1764f2" })),
+    ...prolongados.map((f) => ({ etiqueta: curta(f.inicio), titulo: `Fim de semana prolongado de ${f.dias} dias`, texto: `De ${dataExtensa(f.inicio, false).replace(/-feira/, "")} a ${dataExtensa(f.fim, false).replace(/-feira/, "")}, no continente`, cor: "#0e9384" })),
+    ...(mud ? [{ etiqueta: curta(mud.data), titulo: mud.verao ? "Os relógios adiantam uma hora" : "Os relógios atrasam uma hora", texto: `No continente, às ${mud.continente.de} passam a ser ${mud.continente.para}`, cor: "#0a1626" }] : []),
   ];
   return {
     titulo: "O calendário de Portugal",
@@ -175,7 +175,7 @@ export function cartaoFeriados(ano: number): CartaoPartilha {
     fonte: "Fonte: Código do Trabalho, artigo 234.º",
     endereco: "lusometro.pt/calendario/feriados",
     ficheiro: `feriados-${ano}`,
-    visual: { tipo: "lista", colunas: 2, itens: fs.map((f) => ({ etiqueta: curta(f.data), titulo: f.nome, texto: maiuscula(DIAS_SEMANA[diaDaSemana(f.data)]), cor: diaDaSemana(f.data) === 0 || diaDaSemana(f.data) === 6 ? "#e9ece9" : "#2443b5" })) },
+    visual: { tipo: "lista", colunas: 2, itens: fs.map((f) => ({ etiqueta: curta(f.data), titulo: f.nome, texto: maiuscula(DIAS_SEMANA[diaDaSemana(f.data)]), cor: diaDaSemana(f.data) === 0 || diaDaSemana(f.data) === 6 ? "#eef3f9" : "#1764f2" })) },
   };
 }
 
@@ -191,7 +191,7 @@ export function cartaoMudancaHora(): CartaoPartilha {
     visual: {
       tipo: "lista", colunas: 2,
       itens: ms.map((m) => ({
-        etiqueta: m.verao ? "Adianta" : "Atrasa", cor: m.verao ? "#e8731a" : "#2443b5",
+        etiqueta: m.verao ? "Adianta" : "Atrasa", cor: m.verao ? "#f0912b" : "#1764f2",
         titulo: maiuscula(dataExtensa(m.data)),
         texto: `Continente e Madeira: às ${m.continente.de} passam a ser ${m.continente.para}. Açores: às ${m.acores.de} passam a ser ${m.acores.para}.`,
       })),
@@ -240,7 +240,7 @@ export function cartaoAlbufeiras(): CartaoPartilha | null {
   const [, m] = b.data.split("-").map(Number);
   const barras: ItemBarra[] = d.bacias
     .filter((x) => b.bacias[x.id] && b.bacias[x.id].atual !== null)
-    .map((x) => ({ nome: x.nome, valor: b.bacias[x.id].atual as number, texto: `${numero(b.bacias[x.id].atual as number, 1)} %`, referencia: b.bacias[x.id].media, cor: (b.bacias[x.id].atual as number) >= b.bacias[x.id].media ? "#2b78b8" : "#a6bcee" }))
+    .map((x) => ({ nome: x.nome, valor: b.bacias[x.id].atual as number, texto: `${numero(b.bacias[x.id].atual as number, 1)} %`, referencia: b.bacias[x.id].media, cor: (b.bacias[x.id].atual as number) >= b.bacias[x.id].media ? "#2b78b8" : "#a9c8fb" }))
     .sort((p, q) => q.valor - p.valor);
   const acima = barras.filter((x) => x.valor >= (x.referencia ?? 0)).length;
   return {
@@ -259,13 +259,13 @@ export function cartaoAlbufeiras(): CartaoPartilha | null {
             ...(b.variacao_pct !== null ? [{ rotulo: "Face ao boletim anterior", valor: `${b.variacao_pct >= 0 ? "+" : "−"}${numero(Math.abs(b.variacao_pct), 2)}`, sufixo: "%", detalhe: "Variação do volume armazenado" }] : []),
           ],
         },
-        { tipo: "barras", itens: barras, coluna: "% da capacidade de cada bacia", referencia: `Média de ${MESES[m - 1]} desde 1990/91`, minimo: 0, maximo: 100, legenda: [{ cor: "#2b78b8", rotulo: "Acima da média do mês" }, { cor: "#a6bcee", rotulo: "Abaixo da média do mês" }] },
+        { tipo: "barras", itens: barras, coluna: "% da capacidade de cada bacia", referencia: `Média de ${MESES[m - 1]} desde 1990/91`, minimo: 0, maximo: 100, legenda: [{ cor: "#2b78b8", rotulo: "Acima da média do mês" }, { cor: "#a9c8fb", rotulo: "Abaixo da média do mês" }] },
       ],
     },
   };
 }
 
-const CORES_AGUAS: Record<string, string> = { excelente: "#0b7a8a", boa: "#4fb3bf", aceitavel: "#b98a5e", ma: "#e2553a", sem: "#a1a9b3", outra: "#6b7684" };
+const CORES_AGUAS: Record<string, string> = { excelente: "#0b7a8a", boa: "#4fb3bf", aceitavel: "#b98a5e", ma: "#f2593d", sem: "#9db0c6", outra: "#6b7684" };
 
 export function cartaoAguasBalneares(nomes: Map<string, string>): CartaoPartilha | null {
   const d = dadosAguas();
@@ -294,7 +294,7 @@ export function cartaoAguasBalneares(nomes: Map<string, string>): CartaoPartilha
 export function cartaoPraias(): CartaoPartilha | null {
   const d = dadosPraias();
   if (!d) return null;
-  const tipos = { costeira: "#2443b5", interior: "#1a9e77", transicao: "#c14e95" } as const;
+  const tipos = { costeira: "#1764f2", interior: "#0e9384", transicao: "#c14e95" } as const;
   const nomes = { costeira: "Costeiras", interior: "Interiores (rios e albufeiras)", transicao: "De transição" } as const;
   const conta = (t: keyof typeof tipos) => d.praias.filter((p) => p.tipo === t).length;
   return {
@@ -397,7 +397,7 @@ export function cartaoCombustiveis(): CartaoPartilha | null {
   };
 }
 
-const CORES_DR: Record<string, string> = { leis: "#c8363a", "decretos-lei": "#2443b5", "resolucoes-cm": "#1a9e77", "resolucoes-ar": "#8c5a2b", portarias: "#6b7684", presidente: "#8a1846", regioes: "#077fa8", outros: "#a1a9b3" };
+const CORES_DR: Record<string, string> = { leis: "#c8363a", "decretos-lei": "#1764f2", "resolucoes-cm": "#0e9384", "resolucoes-ar": "#8c5a2b", portarias: "#6b7684", presidente: "#8a1846", regioes: "#077fa8", outros: "#9db0c6" };
 const PESO_DR = ["leis", "decretos-lei", "resolucoes-cm", "portarias", "resolucoes-ar", "regioes", "outros", "presidente"];
 
 export function cartaoDiario(): CartaoPartilha | null {
@@ -414,7 +414,7 @@ export function cartaoDiario(): CartaoPartilha | null {
     fonte: "Fonte: Diário da República, 1.ª série (sumários oficiais)",
     endereco: "lusometro.pt/diario-da-republica",
     ficheiro: `leis-da-semana-${d.atos[0].data}`,
-    visual: { tipo: "lista", colunas: 2, itens: escolhidos.map((a) => ({ etiqueta: curta(a.data), cor: CORES_DR[a.grupo] ?? "#a1a9b3", titulo: `${a.tipo}${a.numero ? ` n.º ${a.numero}` : ""}`, texto: a.sumario })) },
+    visual: { tipo: "lista", colunas: 2, itens: escolhidos.map((a) => ({ etiqueta: curta(a.data), cor: CORES_DR[a.grupo] ?? "#9db0c6", titulo: `${a.tipo}${a.numero ? ` n.º ${a.numero}` : ""}`, texto: a.sumario })) },
   };
 }
 

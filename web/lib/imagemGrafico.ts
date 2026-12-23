@@ -11,7 +11,7 @@
 import { scaleLinear, scaleUtc } from "d3-scale";
 import { area, curveMonotoneX, line } from "d3-shape";
 
-import { COSTA, FRONTEIRA, ILHAS } from "@/components/Marca";
+import { AGULHA, ARO } from "@/components/Marca";
 
 import { marcasTempo } from "./eixos";
 import { rotuloEixo } from "./formato";
@@ -66,10 +66,10 @@ export interface OpcoesImagem {
 
 // Cores do tema claro (app/globals.css, :root). Se a paleta mudar lá, muda aqui.
 export const CLARO: Record<string, string> = {
-  "--pedra": "#eef0ee", "--superficie": "#f8f9f8", "--tinta": "#18202b", "--tinta-2": "#4a5462",
-  "--tinta-3": "#5d6774", "--linha": "#d3d9d6", "--grelha": "#e1e5e3", "--azulejo": "#2443b5",
-  "--marca": "#1f3268", "--s-pt": "#2443b5", "--s-es": "#e2553a", "--s-de": "#1a9e77", "--s-it": "#077fa8",
-  "--s-fr": "#c14e95", "--s-el": "#6d5bd0", "--s-castanho": "#8c5a2b", "--s-oliva": "#3b4a14", "--s-regiao": "#a1a9b3", "--destaque": "#18202b",
+  "--pedra": "#ffffff", "--superficie": "#f2f5f9", "--tinta": "#0a1626", "--tinta-2": "#46566b",
+  "--tinta-3": "#5b6b80", "--linha": "#e1e8f0", "--grelha": "#e9eef5", "--azulejo": "#1764f2",
+  "--marca": "#0a1626", "--s-pt": "#1764f2", "--s-es": "#f2593d", "--s-de": "#0e9384", "--s-it": "#077fa8",
+  "--s-fr": "#c14e95", "--s-el": "#6d5bd0", "--s-castanho": "#8c5a2b", "--s-oliva": "#3b4a14", "--s-regiao": "#9db0c6", "--destaque": "#0a1626",
 };
 export const c = (nome: string) => CLARO[nome];
 function corDe(valor: string): string {
@@ -82,15 +82,14 @@ const L = 1200;
 const A = 675;
 export const ESCALA = 2;
 export const MARGEM = 56;
-const LETRA = '"Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif';
+const LETRA = '"Google Sans Flex Variable", "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif';
 type Largura = "normal" | "semi-expanded" | "expanded";
 
-export function letra(ctx: CanvasRenderingContext2D, peso: number, tamanho: number, largura: Largura = "normal") {
-  ctx.font = `${peso} ${tamanho}px ${LETRA}`;
-  if (largura === "normal") return;
-  const comLargura = ctx as CanvasRenderingContext2D & { fontStretch?: string };
-  if ("fontStretch" in comLargura) comLargura.fontStretch = largura;
-  else ctx.font = `${peso} ${largura} ${tamanho}px ${LETRA}`;
+/** Os pesos do site: acima de 620 a letra fica pesada demais nos títulos grandes. */
+const pesoDe = (p: number) => (p >= 780 ? 620 : p >= 700 ? 600 : p >= 640 ? 570 : p >= 600 ? 560 : p);
+
+export function letra(ctx: CanvasRenderingContext2D, peso: number, tamanho: number, _largura: Largura = "normal") {
+  ctx.font = `${pesoDe(peso)} ${tamanho}px ${LETRA}`;
 }
 
 /** Parte um texto em linhas que cabem em `max` píxeis; a última leva reticências se faltar espaço. */
@@ -136,19 +135,15 @@ export function retanguloRedondo(ctx: CanvasRenderingContext2D, x: number, y: nu
 export function desenharMarca(ctx: CanvasRenderingContext2D, x: number, y: number, tamanho: number) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(tamanho / 40, tamanho / 40);
-  ctx.lineWidth = 2.4;
-  ctx.lineJoin = "round";
+  ctx.scale(tamanho / 100, tamanho / 100);
+  ctx.lineWidth = ARO.traco;
+  ctx.lineCap = "round";
   ctx.strokeStyle = c("--marca");
-  ctx.stroke(new Path2D(FRONTEIRA));
+  ctx.beginPath();
+  ctx.arc(ARO.x, ARO.y, ARO.r, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.strokeStyle = c("--azulejo");
-  ctx.stroke(new Path2D(COSTA));
-  ctx.fillStyle = c("--azulejo");
-  for (const [cx, cy, r] of ILHAS) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  ctx.stroke(new Path2D(AGULHA));
   ctx.restore();
 }
 
@@ -181,10 +176,9 @@ export function desenharContaX(ctx: CanvasRenderingContext2D, x: number, base: n
 }
 
 /**
- * Assinatura das imagens, à direita do rodapé: o símbolo e o nome como no cabeçalho do site
- * (LUSÓMETRO, maiúsculas, peso 820, largura 122 %, cor da tinta, 1,02 rem) e o endereço do site
- * por baixo. A conta do X fica no canto inferior esquerdo (desenharContaX). `direita` é a margem
- * direita; `topo`, o topo do rodapé.
+ * Assinatura das imagens, à direita do rodapé: o símbolo e o nome como no cabeçalho do site e o endereço por
+ * baixo. A conta do X fica no canto inferior esquerdo (desenharContaX). `direita` é a margem direita; `topo`, o
+ * topo do rodapé.
  */
 /** Na assinatura fica só o endereço do site, nunca o da página: o rodapé fica limpo em todas as imagens. */
 const ENDERECO_ASSINATURA = "lusometro.pt";
@@ -196,8 +190,8 @@ const ENDERECO_ASSINATURA = "lusometro.pt";
 export function larguraAssinatura(ctx: CanvasRenderingContext2D, _endereco?: string): number {
   const endereco = ENDERECO_ASSINATURA;
   ctx.save();
-  letra(ctx, 820, 16.32, "expanded");
-  const wNome = ctx.measureText("LUSÓMETRO").width * (122 / 125);
+  letra(ctx, 600, 21);
+  const wNome = ctx.measureText("Lusómetro").width;
   letra(ctx, 400, 13);
   const wEnd = ctx.measureText(endereco).width;
   ctx.restore();
@@ -206,29 +200,22 @@ export function larguraAssinatura(ctx: CanvasRenderingContext2D, _endereco?: str
 
 export function desenharAssinatura(ctx: CanvasRenderingContext2D, direita: number, topo: number, _endereco?: string) {
   const endereco = ENDERECO_ASSINATURA;
-  const NOME = "LUSÓMETRO";
+  const NOME = "Lusómetro";
   const espacar = (v: string) => {
     const e = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
     if ("letterSpacing" in e) e.letterSpacing = v;
   };
-  const letraNome = () => { letra(ctx, 820, 16.32, "expanded"); espacar("-0.33px"); };
-  // O cabeçalho usa a largura 122 %; a imagem só tem a de 125 % («expanded»): estreita-se o nome
-  // na mesma proporção, para ficar com as dimensões do cabeçalho.
-  const ESTREITAR = 122 / 125;
+  const letraNome = () => { letra(ctx, 600, 21); espacar("-0.42px"); };
   letraNome();
-  const wNome = ctx.measureText(NOME).width * ESTREITAR;
+  const wNome = ctx.measureText(NOME).width;
   espacar("0px");
   letra(ctx, 400, 13);
   const wEnd = ctx.measureText(endereco).width;
   const x = direita - Math.max(wNome, wEnd);
-  desenharMarca(ctx, x - 40, topo + 10, 34);
+  desenharMarca(ctx, x - 40, topo + 9, 33);
   letraNome();
   ctx.fillStyle = c("--tinta");
-  ctx.save();
-  ctx.translate(x, topo + 26);
-  ctx.scale(ESTREITAR, 1);
-  ctx.fillText(NOME, 0, 0);
-  ctx.restore();
+  ctx.fillText(NOME, x, topo + 26);
   espacar("0px");
   letra(ctx, 400, 13);
   ctx.fillStyle = c("--tinta-3");
@@ -239,7 +226,7 @@ export async function carregarLetra() {
   if (typeof document === "undefined" || !document.fonts) return;
   const amostra = "Lusómetro LUSÓMETRO ÁÉÍÓÚáéíóúãõçâêô 0123456789 %€";
   await Promise.all(
-    ["400 16px", "500 16px", "600 16px", "650 16px", "700 16px", "800 40px", "820 expanded 16px"].map((f) => document.fonts.load(`${f} "Archivo Variable"`, amostra).catch(() => [])),
+    ["400 16px", "500 16px", "600 16px", "650 16px", "700 16px", "800 40px", "600 40px"].map((f) => document.fonts.load(`${f} "Google Sans Flex Variable"`, amostra).catch(() => [])),
   );
 }
 

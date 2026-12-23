@@ -107,7 +107,7 @@ export function Fita({ dados, ano, com, onAno }: { dados: DadosMaquina; ano: num
             </span>
           );
         })}
-        {trocos.map((t) => <span key={t.de} className="mq-governo" style={{ left: (t.de - min) * PX, width: (t.ate - t.de + 1) * PX - 2, background: t.cor, color: t.cor === "#e8731a" ? "#1f1003" : undefined }}>{(t.ate - t.de + 1) * PX > curto(t.pm).length * 7 + 8 ? curto(t.pm) : ""}</span>)}
+        {trocos.map((t) => <span key={t.de} className="mq-governo" style={{ left: (t.de - min) * PX, width: (t.ate - t.de + 1) * PX - 2, background: t.cor, color: t.cor === "#f0912b" ? "#1f1003" : undefined }}>{(t.ate - t.de + 1) * PX > curto(t.pm).length * 7 + 8 ? curto(t.pm) : ""}</span>)}
       </div>
       <span className="mq-agulha" aria-hidden="true" />
       <input className="mq-cursor" type="range" min={min} max={max} step={1} value={ano} aria-label="Ano" onChange={(e) => onAno(Number(e.target.value))} />

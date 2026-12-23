@@ -1,13 +1,13 @@
 /* Orçamento do Estado */
 .oe-anos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
-.oe-anos a, .oe-anos span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: 0.86rem; font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; color: var(--tinta-2); }
+.oe-anos a, .oe-anos span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: 0.86rem; font-weight: 570; font-variant-numeric: tabular-nums; text-decoration: none; color: var(--tinta-2); }
 .oe-anos span[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--pedra); }
 .oe-anos a:hover { border-color: var(--tinta-2); color: var(--tinta); }
 
-.oe-votacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 40px; margin: 8px 0 28px; border-top: 2px solid var(--tinta); }
+.oe-votacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 40px; margin: 8px 0 28px; border-top: 1px solid var(--linha); }
 .oe-votacao { display: grid; gap: 8px; align-content: start; padding: 16px 0 18px; border-bottom: 1px solid var(--linha); }
-.oe-votacao-fase { font-size: 0.85rem; font-weight: 650; color: var(--tinta-2); }
-.oe-votacao-resultado { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 760; }
+.oe-votacao-fase { font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); }
+.oe-votacao-resultado { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 600; }
 .oe-sentidos { display: grid; gap: 6px; margin: 0; }
 .oe-sentidos > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: center; }
 .oe-sentidos dt { font-size: 0.84rem; }
@@ -41,13 +41,13 @@
 .oe-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
 .oe-lista { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
 .oe-lista li { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: start; gap: 6px 16px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
-.oe-lista-numero { font-size: 0.8rem; font-weight: 650; color: var(--tinta-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.oe-lista-numero { font-size: 0.8rem; font-weight: 570; color: var(--tinta-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
 .oe-lista-texto { display: grid; gap: 2px; min-width: 0; }
-.oe-lista-texto a, .oe-lista-texto b { color: var(--tinta); font-weight: 600; font-size: 0.92rem; line-height: 1.35; text-decoration: none; }
+.oe-lista-texto a, .oe-lista-texto b { color: var(--tinta); font-weight: 560; font-size: 0.92rem; line-height: 1.35; text-decoration: none; }
 .oe-lista-texto a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .oe-lista-texto small { font-size: 0.76rem; color: var(--tinta-3); }
 .oe-lista-partidos { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-.oe-mais { margin-top: 16px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 650; cursor: pointer; }
+.oe-mais { margin-top: 16px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; cursor: pointer; }
 .oe-mais:hover { border-color: var(--tinta-2); }
 
 @media (max-width: 640px) {
@@ -68,31 +68,31 @@
 .oe-contas-numeros { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); background: var(--linha); margin: 4px 0 8px; }
 .oe-contas-numeros > div { padding: 16px 18px; background: var(--superficie); display: grid; gap: 4px; align-content: start; }
 .oe-contas-numeros dt { font-size: 0.85rem; color: var(--tinta-2); }
-.oe-contas-numeros dd { font-size: 1.9rem; font-weight: 820; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.oe-contas-numeros dd { font-size: 2.014rem; font-weight: 620; letter-spacing: -0.035em; line-height: 1.05; font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 .oe-contas-numeros dd small { display: block; margin-top: 4px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--tinta-3); }
-.oe-contas-sub { font-size: 1.05rem; font-weight: 750; margin-top: 14px; }
+.oe-contas-sub { font-size: 1.05rem; font-weight: 600; margin-top: 14px; }
 .oe-contas-nota { font-size: 0.85rem; color: var(--tinta-3); }
 
 /* O mosaico: a despesa numa barra, uma peça por função, do maior para o menor */
-.oe-mosaico { display: flex; gap: 2px; height: 74px; border-radius: 12px; overflow: hidden; }
-.oe-mosaico > span { min-width: 4px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 8px 9px; overflow: hidden; color: #fff; background: var(--oe-m, #2443b5); }
-.oe-mosaico b { font-size: 0.78rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.oe-mosaico i { font-style: normal; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.oe-mosaico { display: flex; gap: 2px; height: 74px; border-radius: 18px; overflow: hidden; }
+.oe-mosaico > span { min-width: 4px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 8px 9px; overflow: hidden; color: #fff; background: var(--oe-m, #1764f2); }
+.oe-mosaico b { font-size: 0.78rem; font-weight: 570; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oe-mosaico i { font-style: normal; font-size: 1.05rem; font-weight: 620; font-variant-numeric: tabular-nums; }
 .oe-mosaico > span[data-k="0"] { --oe-m: #1b3290; }
-.oe-mosaico > span[data-k="1"] { --oe-m: #2443b5; }
+.oe-mosaico > span[data-k="1"] { --oe-m: #1764f2; }
 .oe-mosaico > span[data-k="2"] { --oe-m: #3d5ccc; }
 .oe-mosaico > span[data-k="3"] { --oe-m: #4d6ad3; }
 .oe-mosaico > span[data-k="4"] { --oe-m: #7f96e6; color: #10183a; }
 .oe-mosaico > span[data-k="5"] { --oe-m: #a2b3ee; color: #1b2340; }
 .oe-mosaico > span[data-k="6"] { --oe-m: #c3cff5; color: #1b2340; }
-@media (max-width: 720px) { .oe-mosaico { height: 30px; border-radius: 8px; } .oe-mosaico b, .oe-mosaico i { display: none; } }
+@media (max-width: 720px) { .oe-mosaico { height: 30px; border-radius: 12px; } .oe-mosaico b, .oe-mosaico i { display: none; } }
 
 .oe-funcoes { width: 100%; border-collapse: collapse; }
-.oe-funcoes thead th { font-size: 0.8rem; font-weight: 600; color: var(--tinta-3); text-align: left; padding: 0 8px 8px; border-bottom: 1px solid var(--linha); }
+.oe-funcoes thead th { font-size: 0.8rem; font-weight: 560; color: var(--tinta-3); text-align: left; padding: 0 8px 8px; border-bottom: 1px solid var(--linha); }
 .oe-funcoes tbody th, .oe-funcoes td { padding: 10px 8px; border-bottom: 1px solid var(--grelha); vertical-align: middle; }
-.oe-funcoes tbody th { font-weight: 600; text-align: left; }
-.oe-funcoes .oe-num { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; width: 9em; }
-.oe-funcoes thead .oe-num { font-weight: 600; }
+.oe-funcoes tbody th { font-weight: 560; text-align: left; }
+.oe-funcoes .oe-num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; width: 9em; }
+.oe-funcoes thead .oe-num { font-weight: 560; }
 .oe-funcoes .oe-evolucao { width: 150px; text-align: right; }
 .oe-barra { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: var(--grelha); overflow: hidden; max-width: 420px; }
 .oe-barra span { display: block; height: 100%; border-radius: 3px; background: var(--azulejo); }
@@ -104,12 +104,12 @@
 .oe-linhas { display: grid; gap: 18px; }
 @media (min-width: 860px) { .oe-linhas { grid-template-columns: 1fr 1fr; gap: 36px; } }
 .oe-linha { margin: 0; display: grid; gap: 6px; }
-.oe-linha figcaption { font-size: 0.9rem; font-weight: 650; color: var(--tinta-2); }
+.oe-linha figcaption { font-size: 0.9rem; font-weight: 570; color: var(--tinta-2); }
 .oe-linha svg { width: 100%; height: auto; overflow: visible; }
 .oe-linha polyline { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; }
 .oe-linha circle { fill: var(--superficie); stroke: var(--azulejo); stroke-width: 2; }
 .oe-linha-zero { stroke: var(--tinta-3); stroke-dasharray: 3 3; stroke-width: 1; }
-.oe-linha-valor { font-size: 11.5px; font-weight: 700; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.oe-linha-valor { font-size: 11.5px; font-weight: 600; fill: var(--tinta); font-variant-numeric: tabular-nums; }
 .oe-linha-ano { font-size: 11px; fill: var(--tinta-3); }
 @media (max-width: 600px) {
   .oe-linha-valor { font-size: 17px; }

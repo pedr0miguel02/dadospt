@@ -133,10 +133,10 @@ export function SimuladorIrs() {
         coluna: r.saldo < 0 ? "Do rendimento ao reembolso" : "Do rendimento ao imposto",
         itens: [
           { nome: "Rendimento bruto", valor: r.rendimentoBruto, texto: euros(r.rendimentoBruto), cor: "#8fa6ea" },
-          { nome: "Rendimento coletável", valor: r.rendimentoColetavel, texto: euros(r.rendimentoColetavel), cor: "#2443b5" },
-          { nome: "IRS do ano", valor: r.imposto, texto: euros(r.imposto), cor: "#c8452c", detalhe: `${numero(r.taxaEfetiva, 1)} % do bruto` },
+          { nome: "Rendimento coletável", valor: r.rendimentoColetavel, texto: euros(r.rendimentoColetavel), cor: "#1764f2" },
+          { nome: "IRS do ano", valor: r.imposto, texto: euros(r.imposto), cor: "#f2593d", detalhe: `${numero(r.taxaEfetiva, 1)} % do bruto` },
           { nome: "Já retido", valor: r.retido, texto: euros(r.retido), cor: "#6f7a96" },
-          { nome: r.saldo < 0 ? "Reembolso" : "A pagar", valor: Math.abs(r.saldo), texto: euros(Math.abs(r.saldo)), cor: r.saldo < 0 ? "#1a9e77" : "#b3261e", realce: true },
+          { nome: r.saldo < 0 ? "Reembolso" : "A pagar", valor: Math.abs(r.saldo), texto: euros(Math.abs(r.saldo)), cor: r.saldo < 0 ? "#0e9384" : "#b3261e", realce: true },
         ],
       });
     }

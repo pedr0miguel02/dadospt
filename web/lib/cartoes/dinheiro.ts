@@ -11,7 +11,7 @@ import type { DadosCausas } from "../causasMorteTipos";
 import type { DadosEmissoes } from "../emissoesTipos";
 import { euros } from "../euros";
 
-const CORES = ["#1a9e77", "#e2553a", "#8d9893", "#2443b5", "#d09a2a", "#0b8fbd", "#5b6b2a", "#c14e95", "#4f8f3a", "#8c5a2b"];
+const CORES = ["#0e9384", "#f2593d", "#8d9893", "#1764f2", "#d09a2a", "#0b8fbd", "#5b6b2a", "#c14e95", "#4f8f3a", "#8c5a2b"];
 
 export function cartaoContasEstado(d: DadosContas): CartaoPartilha {
   const k = d.anos.length - 1;

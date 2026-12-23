@@ -14,14 +14,14 @@
   display: grid; gap: 3px; padding: 14px 0; border-bottom: 1px solid var(--grelha);
 }
 .bd-item-titulo {
-  font-weight: 650; font-size: 1.02rem; line-height: 1.3; color: var(--tinta); text-decoration: none;
+  font-weight: 570; font-size: 1.02rem; line-height: 1.3; color: var(--tinta); text-decoration: none;
   text-wrap: pretty; overflow-wrap: break-word; hyphens: manual;
 }
 .bd-item-titulo:hover { color: var(--azulejo); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .bd-item-dims { color: var(--tinta-2); font-size: 0.92rem; line-height: 1.4; overflow-wrap: break-word; }
 .bd-item-meta { color: var(--tinta-3); font-size: 0.84rem; line-height: 1.45; }
 .bd-item-site { font-size: 0.86rem; color: var(--tinta-2); }
-.bd-item-site a { color: var(--azulejo); font-weight: 600; }
+.bd-item-site a { color: var(--azulejo); font-weight: 560; }
 
 .bd-mais { display: flex; align-items: center; gap: 16px; padding: 24px 0 0; color: var(--tinta-3); font-size: 0.88rem; }
 .bd-mais .botao-secundario { background: none; cursor: pointer; }
@@ -40,7 +40,7 @@
 .bd-estado { color: var(--tinta-2); padding: 12px 0; }
 .bd-aviso {
   display: grid; gap: 12px; justify-items: start; max-width: 72ch; margin: 8px 0;
-  padding: 16px 20px; background: var(--superficie); border-radius: 14px;
+  padding: 16px 20px; background: var(--superficie); border-radius: 24px;
 }
 .bd-aviso .botao-secundario { background: none; cursor: pointer; }
 
@@ -64,9 +64,9 @@
 
 .bd-no-site {
   max-width: 72ch; margin: 0 0 20px; padding: 14px 18px;
-  background: var(--superficie); border-radius: 14px; color: var(--tinta-2);
+  background: var(--superficie); border-radius: 24px; color: var(--tinta-2);
 }
-.bd-no-site a { color: var(--azulejo); font-weight: 650; }
+.bd-no-site a { color: var(--azulejo); font-weight: 570; }
 
 .tema-cabeca.bd-cabeca h1 { text-wrap: balance; overflow-wrap: break-word; hyphens: manual; font-size: clamp(1.75rem, 1.15rem + 2.3vw, 2.9rem); max-width: 30ch; }
 .tema-cabeca.bd-cabeca .tema-resumo { font-size: 1.05rem; }
@@ -80,11 +80,11 @@
 /* "Ver por": as versões do mesmo indicador (mesmo nome no INE) */
 .bd-versao { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 14px 0 2px; }
 .bd-versao .lista-pendente { max-width: 100%; min-width: 0; }
-.bd-versao .lista-botao { max-width: 100%; white-space: normal; text-align: left; border: 1px solid var(--linha); background: var(--superficie); border-radius: 999px; padding: 8px 14px; }
+.bd-versao .lista-botao { max-width: 100%; white-space: normal; text-align: left; border: 1px solid var(--borda); background: var(--superficie); border-radius: 999px; padding: 8px 14px; }
 .bd-versao .lista-botao { align-items: baseline; }
 .bd-versao .lista-botao-rotulo { white-space: nowrap; }
 .bd-versao .lista-botao svg { align-self: center; flex: none; }
-.bd-versao .lista-botao-valor { font-weight: 650; }
+.bd-versao .lista-botao-valor { font-weight: 570; }
 .bd-versao .lista-painel { max-width: min(560px, 100vw - 32px); }
 .bd-versao-n { font-size: 0.82rem; color: var(--tinta-3); }
 .bd-escolhas .lista-botao { max-width: 100%; white-space: normal; flex-wrap: wrap; text-align: left; row-gap: 0; }
@@ -112,7 +112,7 @@
 .bd-barra[data-negativo] { background: var(--agravamento); opacity: 0.7; }
 
 .bd-notas { display: grid; gap: 12px; max-width: 78ch; color: var(--tinta-2); white-space: pre-line; overflow-wrap: break-word; }
-.bd-notas strong { color: var(--tinta); font-weight: 650; }
+.bd-notas strong { color: var(--tinta); font-weight: 570; }
 
 .bd-relacionados .bd-item { padding: 10px 0; }
 .bd-rodape { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--linha); color: var(--tinta-3); font-size: 0.88rem; max-width: 78ch; }
@@ -128,7 +128,7 @@
 .ine-tema-grupo { border-bottom: 1px solid var(--linha); }
 .ine-tema-grupo > summary {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 14px 2px; cursor: pointer; font-weight: 650; list-style: none;
+  padding: 14px 2px; cursor: pointer; font-weight: 570; list-style: none;
 }
 .ine-tema-grupo > summary::-webkit-details-marker { display: none; }
 .ine-tema-grupo > summary > span:first-child { display: inline-flex; align-items: baseline; gap: 10px; }

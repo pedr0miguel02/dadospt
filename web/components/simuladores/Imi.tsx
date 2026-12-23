@@ -154,7 +154,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
           {
             nome: concelho.nome,
             detalhe: [taxaFreguesia !== undefined ? freguesia : "", usaAnterior ? `taxa de ${anterior}` : ""].filter(Boolean).join(", ") || undefined,
-            valor: taxa, texto: pct(taxa), cor: "#2443b5", realce: true,
+            valor: taxa, texto: pct(taxa), cor: "#1764f2", realce: true,
           },
           { nome: "A mais alta dos concelhos", valor: maximo, texto: pct(maximo), cor: "#8fa6ea" },
         ],
