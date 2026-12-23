@@ -1,11 +1,11 @@
 {
   "fonte": "Autoridade Tributária e Aduaneira, Portal das Finanças: Consultar Taxas IMI/CA por Município e Ano",
   "url": "https://www.portaldasfinancas.gov.pt/pt/main.jsp?body=/imi/consultarTaxasIMIForm.jsp",
-  "ultima_verificacao": "2026-12-22T18:27:29Z",
+  "ultima_verificacao": "2026-12-23T06:26:32Z",
   "detalhes_em": {
     "2024": "2026-12-08T17:47:31Z",
-    "2025": "2026-12-15T19:22:12Z",
-    "2026": "2026-12-15T19:22:12Z"
+    "2025": "2026-12-23T06:26:32Z",
+    "2026": "2026-12-23T06:26:32Z"
   },
   "anos": {
     "2003": {
@@ -31183,7 +31183,12 @@
       },
       "0111": {
         "taxa": 0.3,
-        "rusticos": 0.8
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
       },
       "0113": {
         "taxa": 0.3,
@@ -31410,7 +31415,12 @@
       },
       "0601": {
         "taxa": 0.3,
-        "rusticos": 0.8
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
       },
       "0602": {
         "taxa": 0.38,
@@ -31942,11 +31952,21 @@
       },
       "1209": {
         "taxa": 0.3,
-        "rusticos": 0.8
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
       },
       "1210": {
         "taxa": 0.3,
-        "rusticos": 0.8
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
       },
       "1212": {
         "taxa": 0.3,
@@ -32112,6 +32132,9 @@
       "1411": {
         "taxa": 0.3,
         "rusticos": 0.8,
+        "freguesias": {
+          "Águas Belas": 0.3
+        },
         "deducao": {
           "1": 30.0,
           "2": 70.0,
@@ -32221,7 +32244,12 @@
       },
       "1505": {
         "taxa": 0.3,
-        "rusticos": 0.8
+        "rusticos": 0.8,
+        "deducao": {
+          "1": 30.0,
+          "2": 70.0,
+          "3": 140.0
+        }
       },
       "1507": {
         "taxa": 0.31,
@@ -32719,5 +32747,5 @@
       }
     }
   },
-  "atualizado_em": "2026-12-22T18:27:29Z"
+  "atualizado_em": "2026-12-23T06:26:32Z"
 }

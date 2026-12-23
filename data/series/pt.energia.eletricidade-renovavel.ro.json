@@ -68,18 +68,18 @@
         "unit": "PC"
       }
     },
-    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=EN&geo=RO&siec=RA000&unit=PC&sinceTimePeriod=2026-09"
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=EN&geo=RO&siec=RA000&unit=PC&sinceTimePeriod=2026-10"
   },
   "datas": {
-    "ultimo_periodo": "2026-09",
-    "publicado_pela_fonte": "2026-12-21T23:00:00+0100",
-    "recolhido_em": "2026-11-24T17:54:20Z",
-    "ultima_verificacao": "2026-12-22T06:17:56Z",
-    "ultima_tentativa": "2026-12-22T06:17:56Z",
-    "proxima_publicacao_esperada": "2026-12-10"
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-22T23:00:00+0100",
+    "recolhido_em": "2026-12-23T06:18:00Z",
+    "ultima_verificacao": "2026-12-23T06:18:00Z",
+    "ultima_tentativa": "2026-12-23T06:18:00Z",
+    "proxima_publicacao_esperada": "2027-01-09"
   },
-  "estado": "atrasado",
-  "mensagem_estado": "Próxima publicação esperada a partir de 2026-12-10; ainda não disponível na fonte.",
+  "estado": "ok",
+  "mensagem_estado": null,
   "observacoes": [
     {
       "periodo": "2017-01",
@@ -779,9 +779,15 @@
     },
     {
       "periodo": "2026-09",
-      "valor": 63.648,
+      "valor": 64.242,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-11-24T17:54:20Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 63.236,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-23T06:18:00Z"
     }
   ],
   "revisoes": [
@@ -796,6 +802,12 @@
       "valor_anterior": 62.002,
       "valor_novo": 62.135,
       "detetada_em": "2026-11-24T17:54:20Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor_anterior": 63.648,
+      "valor_novo": 64.242,
+      "detetada_em": "2026-12-23T06:18:00Z"
     }
   ],
   "assinatura_fonte": "7f3552ba8c2a45e0"
