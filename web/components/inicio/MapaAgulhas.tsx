@@ -71,12 +71,12 @@ export function MapaAgulhas({ geo, valores, dizer, destaque, aoAbrir }: {
       dpr = Math.min(2, window.devicePixelRatio || 1); L = r.width; A = r.height;
       c.width = Math.round(L * dpr); c.height = Math.round(A * dpr); e.sujo = true;
     };
-    const escala = () => Math.min((L * 0.96) / vw, (A * 0.86) / (vh * INCLINA));
-    const altura = () => Math.min(A * 0.2, L * 0.24);
+    const escala = () => Math.min((L * 0.96) / vw, (A * 0.79) / (vh * INCLINA));
+    const altura = () => Math.min(A * 0.168, L * 0.24);
     /** Do mapa para o ecrã. */
     const ponto = (x: number, y: number) => {
       const s = escala(), dx = x - (vx + vw / 2), dy = y - (vy + vh / 2), co = Math.cos(e.roda), si = Math.sin(e.roda);
-      return [L / 2 + s * (dx * co - dy * si), A * 0.55 + s * (dx * si + dy * co) * INCLINA] as const;
+      return [L / 2 + s * (dx * co - dy * si), A * 0.585 + s * (dx * si + dy * co) * INCLINA] as const;
     };
     const desenhar = (agora: number) => {
       const s = escala() * dpr, co = Math.cos(e.roda), si = Math.sin(e.roda), H = altura();
