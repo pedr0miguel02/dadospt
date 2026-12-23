@@ -49,6 +49,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
   const ordem = useMemo(() => doSetor.filter((i) => i.v[k]).sort((a, b) => b.v[k]! - a.v[k]!), [doSetor, k]);
   const topo = ordem.slice(0, 12), maxT = topo[0]?.v[k] ?? 1;
   const noMapa = useMemo(() => dados.instalacoes.filter((i) => i.lat !== undefined).sort((a, b) => Math.max(...b.v.map((v) => v ?? 0)) - Math.max(...a.v.map((v) => v ?? 0))), [dados]);
+  const porSituar = useMemo(() => dados.instalacoes.filter((i) => i.lat === undefined && i.s !== "aviacao" && i.s !== "maritimo"), [dados]);
   const raio = (v: number) => Math.sqrt(v / 1e6) * 17;
   const escolhida = dados.instalacoes.find((i) => i.id === id) ?? null;
   // Uma linha por instalação que alguma vez esteve entre as doze primeiras: cada uma desliza para o seu lugar
@@ -93,7 +94,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
           </MapaZoom>
           <figcaption>
             <span className="emi-escala" aria-hidden="true">{[2e6, 5e5, 5e4].map((v) => <span key={v}><i style={{ width: raio(v) * 1.8, height: raio(v) * 1.8 }} />{mt(v)}</span>)}</span>
-            A aviação e os navios não têm lugar no mapa.
+            A aviação e os navios não têm lugar no mapa.{porSituar.length > 0 && ` Falta situar ${porSituar.length === 1 ? `uma instalação, a ${porSituar[0].n.replace(/\.$/, "")}` : `${porSituar.length} instalações`}.`}
           </figcaption>
         </figure>
       </div>

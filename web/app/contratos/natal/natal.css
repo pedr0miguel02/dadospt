@@ -140,7 +140,7 @@
   .nat-lista ol, .nat-listas { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  .nat-tipos { gap: 0 14px; }
+  .nat-tipos { gap: 0 14px; } .nat-tipos button > span { white-space: normal; line-height: 1.2; }
   .nat-tipos button { grid-template-columns: auto 1fr; gap: 2px 9px; font-size: 0.82rem; padding-bottom: 10px; }
   .nat-tipos button .nat-icone { grid-row: span 2; }
   .nat-tipos button > b { grid-column: 2; }

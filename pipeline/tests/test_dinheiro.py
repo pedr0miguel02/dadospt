@@ -4,7 +4,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from pipeline import emissoes, folhas, subvencoes
+from pipeline import folhas, subvencoes
 
 DADOS = Path(__file__).resolve().parents[2] / "data" / "temas"
 
@@ -48,10 +48,6 @@ def test_folhas_em_corrente():
     livro = folhas.Livro(_xlsx())
     assert list(livro.folhas) == ["Um"]
     assert list(livro.linhas("Um")) == [["Olá", None, 2.5], [None, "dois"]]
-
-
-def test_chave_sem_palavras_comuns():
-    assert emissoes.chave("Fábrica de Cimento de Souselas, S.A.") == {"cimento", "souselas"}
 
 
 def test_os_dados_guardados_batem_certo():

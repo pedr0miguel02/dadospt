@@ -26,6 +26,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## Emissões industriais no concelho certo (23 de dezembro de 2026)
+
+- O mapa de `/emissoes-industriais` punha a central de Sines em Constância. O lugar vinha do nome mais parecido no inventário da APA, e «EDP - Gestão da Produção
+  de Energia» parecia-se mais com «Caima Energia - Empresa de Gestão». Outras 15 instalações pequenas estavam noutro concelho, e 64 não apareciam no mapa, entre elas
+  a central a carvão do Pego.
+- `LUGARES`, em `pipeline/emissoes.py`, diz agora o concelho e as coordenadas de cada uma, pelo número no Registo da União. Um teste (`test_emissoes.py`) confirma que
+  cada ponto cai no concelho que diz. Uma instalação nova fica sem lugar até entrar na tabela, e a legenda do mapa diz quantas faltam (hoje, a Unigeração).
+- **Contratos de Natal**: os almoços e jantares passam a ter uns talheres.
+
 ## Página da passagem de ano retirada (23 de dezembro de 2026)
 
 - A página `/contratos/passagem-de-ano` esteve no ar cerca de meia hora, na madrugada de 23 de dezembro, e foi retirada, com a sua recolha, os dados e as ligações.

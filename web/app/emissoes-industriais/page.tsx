@@ -36,7 +36,7 @@ export default function EmissoesIndustriais() {
               O CO₂ de cada central, fábrica, refinaria e companhia aérea, ano a ano desde {d.anos[0]}.
               <Info sobre="estes valores">
                 São as emissões verificadas das instalações abrangidas pelo comércio europeu de licenças de emissão: as grandes consumidoras de energia, a aviação (os voos dentro do Espaço Económico Europeu das companhias registadas em Portugal) e, desde 2024, os
-                navios. O resto das emissões do país, como a dos carros, das casas e da agricultura, não entra. A localização de algumas instalações é a da localidade.
+                navios. O resto das emissões do país, como a dos carros, das casas e da agricultura, não entra. O lugar de algumas instalações é o da localidade, e por isso há pontos a poucos quilómetros do sítio exato.
               </Info>
             </p>
           </header>
