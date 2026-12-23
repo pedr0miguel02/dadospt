@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Minas, pedreiras e centrais elétricas (23 de dezembro de 2026)
+
+- **Página nova, `/minas`**. DGEG, camadas em dados abertos (CC BY 4.0): concessões e pedidos de minas com os elementos no lugar da tabela
+  periódica, pedreiras por rocha, minas antigas pelo estado da recuperação e águas minerais pela temperatura.
+- **Página nova, `/centrais-eletricas`**. Também da DGEG: um ponto por aerogerador, centrais solares, hídricas, a biomassa e de cogeração, pelo
+  ano da licença; os rotores à escala uns dos outros; e as centrais de cada concelho.
+- `pipeline/dgeg.py` → `data/temas/minas.json` e `centrais.json`, uma vez por semana. O serviço é `servergeo.dgeg.gov.pt` (o antigo da DGT não
+  responde). **Não se lê o diretor técnico das minas nem se guardam titulares em nome individual**: só passam nomes com marca de entidade.
+- As grandes barragens não têm potência no cadastro e as centrais a gás natural não estão lá: por isso não se somam potências.
+- `components/geologia/PontosMapa.tsx`: milhares de pontos num só traço por camada, com o balão no ponto mais próximo do cursor.
+
 ## Os medicamentos e os ensaios clínicos (23 de dezembro de 2026)
 
 - **Página nova, `/medicamentos`**. Portal da Transparência do SNS: despesa nos hospitais, do SNS nas farmácias e dos utentes, mês a mês desde

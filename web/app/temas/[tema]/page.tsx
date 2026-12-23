@@ -42,6 +42,8 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/agua-da-torneira", nome: "A água da torneira" },
     { href: "/albufeiras", nome: "Albufeiras" },
     { href: "/eletricidade", nome: "De onde vem a eletricidade" },
+    { href: "/centrais-eletricas", nome: "As centrais elétricas no mapa" },
+    { href: "/minas", nome: "Minas, pedreiras e águas minerais" },
     { href: "/incendios", nome: "Incêndios rurais" },
     { href: "/combustiveis", nome: "Combustíveis" },
     { href: "/aguas-balneares", nome: "Águas balneares" },

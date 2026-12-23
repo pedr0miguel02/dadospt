@@ -36,7 +36,8 @@ function textoLimpo(el: Element | null | undefined): string {
   return partes.join("").replace(/\s+/g, " ").trim();
 }
 
-const COMECA_FONTE = /^Fontes?\b\s*:?/i;
+// Com dois pontos: há lugares e pessoas com «Fonte» no nome («Fonte da Quelha», «Fonte Santa»)
+const COMECA_FONTE = /^Fontes?\b[^:]{0,40}:/i;
 
 /** A nota da fonte dentro da secção (o último elemento cujo texto começa por «Fonte»), se houver. */
 function fonteDaSeccao(seccao: Element): Element | null {

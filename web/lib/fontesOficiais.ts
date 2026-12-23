@@ -67,7 +67,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
 
   // Serviços e dia a dia
   { id: "ERSAR", nome: "Entidade Reguladora dos Serviços de Águas e Resíduos (ERSAR)", url: "https://www.ersar.pt", grupo: "ambiente", texto: "O preço da água, do saneamento e do lixo em cada concelho, as perdas nas redes e a avaliação de quem presta o serviço." },
-  { id: "DGEG", nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt", grupo: "servicos", texto: "O preço dos combustíveis em cada posto do continente." },
+  { id: "DGEG", nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt", grupo: "servicos", texto: "O preço dos combustíveis em cada posto do continente, as minas, as pedreiras, as águas minerais e as centrais elétricas." },
   { id: "Turismo de Portugal", nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt", grupo: "servicos", texto: "O Registo Nacional de Alojamento Local e as praias com Bandeira Azul." },
   { id: "ARTE", nome: "Agência para a Reforma Tecnológica do Estado", url: "https://dados.gov.pt/pt/datasets/pontos-de-atendimento-de-servicos-publicos/", grupo: "servicos", texto: "As Lojas e os Espaços Cidadão, com morada e horário." },
   { id: "TML", nome: "Transportes Metropolitanos de Lisboa (Carris Metropolitana)", url: "https://www.carrismetropolitana.pt", grupo: "servicos", texto: "Linhas, paragens e horários dos autocarros da Área Metropolitana de Lisboa." },

@@ -1,5 +1,6 @@
 /** Os cartões para partilhar das páginas de educação, saúde e justiça. */
 import type { DadosCinema } from "@/lib/cinemaTipos";
+import { type DadosCentrais, type DadosMinas, type TipoCentral, TIPOS_CENTRAL } from "@/lib/geologiaTipos";
 import type { DadosEnsaios } from "@/lib/medicamentosTipos";
 import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
@@ -178,5 +179,30 @@ export function cartaoEnsaios(d: DadosEnsaios): CartaoPartilha {
     endereco: "lusometro.pt/ensaios-clinicos",
     ficheiro: "ensaios-clinicos",
     visual: { tipo: "barras", itens: l.filter((_, i) => (l.length - 1 - i) % 2 === 0).map((a) => ({ nome: String(a), valor: d.porAno[a].submetidos, texto: String(d.porAno[a].submetidos) })) },
+  };
+}
+
+export function cartaoMinas(d: DadosMinas): CartaoPartilha {
+  const m = new Map<string, number>();
+  for (const t of d.titulos) for (const s of t.s) m.set(s, (m.get(s) ?? 0) + 1);
+  return {
+    titulo: "O que se tira e o que se procura no chão",
+    subtitulo: "Títulos e pedidos de minas que incluem cada mineral. Continente.",
+    fonte: "Fonte: DGEG",
+    endereco: "lusometro.pt/minas",
+    ficheiro: "minas",
+    visual: { tipo: "barras", itens: [...m].sort((a, b) => b[1] - a[1]).slice(0, 9).map(([nome, v]) => ({ nome, valor: v, texto: String(v) })) },
+  };
+}
+
+export function cartaoCentrais(d: DadosCentrais): CartaoPartilha {
+  const conta = (t: TipoCentral) => (t === "eolica" ? d.pontos.filter((p) => d.centrais[p[2]].t === t).length : d.centrais.filter((c) => c.t === t).length);
+  return {
+    titulo: "As centrais elétricas no mapa",
+    subtitulo: "Aerogeradores e centrais licenciados no Continente.",
+    fonte: "Fonte: DGEG",
+    endereco: "lusometro.pt/centrais-eletricas",
+    ficheiro: "centrais-eletricas",
+    visual: { tipo: "barras", itens: (Object.keys(TIPOS_CENTRAL) as TipoCentral[]).map((t) => ({ nome: TIPOS_CENTRAL[t].nome, valor: conta(t), texto: conta(t).toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }
