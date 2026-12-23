@@ -77,10 +77,10 @@
   },
   "datas": {
     "ultimo_periodo": "2026-Q3",
-    "publicado_pela_fonte": "2026-12-18T11:00:00+0100",
-    "recolhido_em": "2026-11-30T16:02:35Z",
-    "ultima_verificacao": "2026-12-19T06:17:46Z",
-    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "publicado_pela_fonte": "2026-12-23T11:00:00+0100",
+    "recolhido_em": "2026-12-23T11:17:48Z",
+    "ultima_verificacao": "2026-12-23T11:17:48Z",
+    "ultima_tentativa": "2026-12-23T11:17:48Z",
     "proxima_publicacao_esperada": "2027-03-21"
   },
   "estado": "ok",
@@ -832,23 +832,42 @@
     },
     {
       "periodo": "2026-Q1",
-      "valor": 437.789,
+      "valor": 437.807,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-11-30T16:02:35Z"
     },
     {
       "periodo": "2026-Q2",
-      "valor": 440.992,
+      "valor": 441.233,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-11-30T16:02:35Z"
     },
     {
       "periodo": "2026-Q3",
-      "valor": 448.442,
+      "valor": 449.396,
       "provisorio": true,
       "visto_pela_1a_vez": "2026-11-30T16:02:35Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-Q1",
+      "valor_anterior": 437.789,
+      "valor_novo": 437.807,
+      "detetada_em": "2026-12-23T11:17:48Z"
+    },
+    {
+      "periodo": "2026-Q2",
+      "valor_anterior": 440.992,
+      "valor_novo": 441.233,
+      "detetada_em": "2026-12-23T11:17:48Z"
+    },
+    {
+      "periodo": "2026-Q3",
+      "valor_anterior": 448.442,
+      "valor_novo": 449.396,
+      "detetada_em": "2026-12-23T11:17:48Z"
+    }
+  ],
   "assinatura_fonte": "6de74ac59ea3615e"
 }
