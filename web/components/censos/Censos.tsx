@@ -6,6 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 
+import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
 import { Info } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
@@ -47,18 +48,6 @@ export function Censos({ anos, grupos, pop, tamanho, nomes, pais, primeiro, fras
   );
 }
 
-function Tempo({ anos, k, setK, ms = 900 }: { anos: number[]; k: number; setK: (k: number) => void; ms?: number }) {
-  const [anda, setAnda] = useState(false);
-  useEffect(() => { if (!anda) return; if (k >= anos.length - 1) { setAnda(false); return; } const t = setTimeout(() => setK(k + 1), ms); return () => clearTimeout(t); }, [anda, k, anos.length, ms, setK]);
-  return (
-    <div className="cen-tempo" data-sem-imagem>
-      <button type="button" onClick={() => { if (anda) setAnda(false); else { if (k >= anos.length - 1) setK(0); setAnda(true); } }} aria-label={anda ? "Parar" : "Ver o tempo correr"}>{anda ? <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1" /><rect x="11.4" y="4" width="3.6" height="12" rx="1" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6v12.8L16.4 10z" /></svg>}</button>
-      <input type="range" min={0} max={anos.length - 1} value={k} onChange={(e) => { setAnda(false); setK(Number(e.target.value)); }} aria-label="Censo" aria-valuetext={String(anos[k])} style={{ "--p": `${(k / (anos.length - 1)) * 100}%` } as React.CSSProperties} />
-      <b>{anos[k]}</b>
-    </div>
-  );
-}
-
 const EPOCAS: { ate: number; nome: string; cor: string }[] = [{ ate: 1930, nome: "1930 ou antes", cor: "#7a1220" }, { ate: 1940, nome: "1940", cor: "#b3261e" }, { ate: 1950, nome: "1950", cor: "#e0603a" }, { ate: 1960, nome: "1960", cor: "#eda35e" }, { ate: 2001, nome: "1970 a 2001", cor: "#c9d3d8" }, { ate: 2011, nome: "2011", cor: "#7fa3dc" }, { ate: 2021, nome: "2021", cor: "#2443b5" }];
 const MUDA: { de: number; nome: string; cor: string }[] = [{ de: -Infinity, nome: "−20 % ou menos", cor: "#8f1622" }, { de: -20, nome: "−20 a −10", cor: "#d2553f" }, { de: -10, nome: "−10 a 0", cor: "#f0b89c" }, { de: 0, nome: "0 a 10", cor: "#b9cdee" }, { de: 10, nome: "10 a 20", cor: "#6b8fda" }, { de: 20, nome: "20 % ou mais", cor: "#2443b5" }];
 type Quota = "velhos" | "fora" | "superior";
@@ -91,7 +80,7 @@ function Gente({ anos, pop, con, nome, escolher, lugar }: { anos: number[]; pop:
         <div>
           <MapaValores valores={valores} cor={cor} rotulo={titulo} escolhido={con} aoEscolher={escolher} dica={(c, z) => (z === null ? (pop[c]?.[i] ? `Sem dados em ${anos[i]}` : "O concelho ainda não existia") : q ? `${n1(z)} % ${q.frase} em ${anos[i]}` : modo === "max" ? `Mais gente em ${z}: ${n0(pop[c][anos.indexOf(z)]!)}\nEm ${anos[u]}: ${n0(pop[c][u]!)}` : `${sinal(z)} entre ${anos[i - 1]} e ${anos[i]}\n${n0(pop[c][i - 1]!)} para ${n0(pop[c][i]!)}`)}
             legenda={<p className="cen-classes">{legenda.map((e) => <span key={e.nome}><i style={{ background: e.cor }} />{e.nome}</span>)}</p>} />
-          {modo !== "max" && com.length > 0 && <Tempo anos={com.map((c) => anos[c])} k={Math.max(0, com.indexOf(i))} setK={(z) => setK(com[z])} />}
+          {modo !== "max" && com.length > 0 && <Correr rotulo="Censo" anos={com.map((c) => anos[c])} k={Math.max(0, com.indexOf(i))} setK={(z) => setK(com[z])} />}
         </div>
         <div aria-live="polite">
           <h3 className="cen-nome">{n}</h3>
@@ -131,7 +120,7 @@ function Idades({ anos, grupos, x, pais, n, lugar }: { anos: number[]; grupos: s
               {(max > 11 ? [4, 8, 12] : [2, 4, 6]).filter((z) => z < max).map((z) => <g key={z}><text x={W / 2 - eixo / 2 - w(z)} y={H + 18} textAnchor="middle">{z} %</text><text x={W / 2 + eixo / 2 + w(z)} y={H + 18} textAnchor="middle">{z} %</text></g>)}
             </svg>)}
         </div>
-        <Tempo anos={com} k={k} setK={setK} />
+        <Correr rotulo="Censo" anos={com} k={k} setK={setK} />
         {q && <ul className="cen-partes">{[["menos de 15 anos", 0, 3], ["15 a 64 anos", 3, 13], ["65 anos ou mais", 13, G]].map(([t, de, ate]) => <li key={t as string}><b><Rolo texto={`${n1(soma(alvo, de as number, ate as number))} %`} sempre /></b><span>com {t}<small>No país: {n1(soma(alvoP, de as number, ate as number))} %</small></span></li>)}</ul>}
         <p className="cen-chave"><span><i className="h" />Homens</span><span><i className="m" />Mulheres</span><span><i className="p" />O país no mesmo ano</span></p>
       </div>
@@ -152,7 +141,7 @@ function Escola({ anos, x, pais, n, lugar }: { anos: number[]; x: LugarCensos; p
       <TituloSeccao id="cen-escola">{`Em cada cem pessoas, quem estudou até onde, em ${a}`}<Info sobre="estas cem pessoas">Conta o nível mais alto que cada pessoa completou. «Básico» junta tudo até ao 9.º ano, incluindo a antiga instrução primária. Quem não completou nenhum nível é a diferença para a população do censo e inclui as crianças. Em 1970 só há o total do país.</Info></TituloSeccao>
       <div className="cen-comandos">{lugar}</div>
       <div className="cen-escola">{grupo(x, n)}{grupo(pais, "Portugal")}</div>
-      <Tempo anos={com} k={k} setK={setK} ms={1100} />
+      <Correr rotulo="Censo" anos={com} k={k} setK={setK} ms={1100} />
     </section>
   );
 }

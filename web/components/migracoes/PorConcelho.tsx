@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
+import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
 import { Info } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
@@ -24,13 +25,12 @@ const TONS = ["#dfe4f3", "#cbd3ec", "#a3b2dd", "#7389c9", "#4a62b0", "#2c4290", 
 const grau = (v: number, l: number[]) => l.filter((x) => v >= x).length;
 
 export function PorConcelho({ anos, nacionalidades, nomesPais, cores, nomes, pais, primeiro }: { anos: number[]; nacionalidades: string[]; nomesPais: Record<string, string>; cores: Record<string, string>; nomes: [string, string][]; pais: number[][]; primeiro: { codigo: string; dados: number[][] } }) {
-  const nome = useMemo(() => new Map(nomes), [nomes]), [modo, setModo] = useState<"peso" | "vezes">("peso"), [nac, setNac] = useState("BR"), [con, setCon] = useState(primeiro.codigo), [todos, setTodos] = useState<Record<string, number[][]> | null>(null), [k, setK] = useState(anos.length - 1), [anda, setAnda] = useState(false), u = anos.length - 1, raiz = useRef<HTMLElement>(null);
+  const nome = useMemo(() => new Map(nomes), [nomes]), [modo, setModo] = useState<"peso" | "vezes">("peso"), [nac, setNac] = useState("BR"), [con, setCon] = useState(primeiro.codigo), [todos, setTodos] = useState<Record<string, number[][]> | null>(null), [k, setK] = useState(anos.length - 1), u = anos.length - 1, raiz = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = raiz.current; if (!el) return;
     const o = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; o.disconnect(); fetch("/dados/estrangeiros.json").then((r) => r.json()).then(setTodos).catch(() => {}); }, { rootMargin: "900px" });
     o.observe(el); return () => o.disconnect();
   }, []);
-  useEffect(() => { if (!anda) return; if (k >= u) { setAnda(false); return; } const t = setTimeout(() => setK(k + 1), 850); return () => clearTimeout(t); }, [anda, k, u]);
   const ix = nacionalidades.indexOf(nac), l = todos?.[con] ?? (con === primeiro.codigo ? primeiro.dados : null), n = nome.get(con) ?? "";
   const valores = useMemo(() => Object.fromEntries(Object.entries(todos ?? {}).filter(([c]) => c !== "PT").map(([c, x]) => { const t = soma(x[k]), t0 = soma(x[0]); return [c, modo === "peso" ? (t ? (x[k][ix] / t) * 100 : null) : t0 ? t / t0 : null]; })), [todos, k, ix, modo]);
   const lim = modo === "peso" ? PESO : VEZES, un = modo === "peso" ? " %" : "", quem = nomesPais[nac], de = nac === "OUTROS" ? "de outros países" : `com a nacionalidade: ${quem}`;
@@ -50,12 +50,9 @@ export function PorConcelho({ anos, nacionalidades, nomesPais, cores, nomes, pai
           <MapaValores valores={valores} cor={(v) => TONS[grau(v, lim)]} rotulo="Mapa dos estrangeiros por concelho" escolhido={con} aoEscolher={(c) => { if (nome.has(c)) setCon(c); }}
             dica={(c, v) => { const x = todos?.[c]; if (!x || v === null) return "Sem estrangeiros registados"; return modo === "peso" ? `${n1(v)} % dos estrangeiros\n${n0(x[k][ix])} ${de}, de ${n0(soma(x[k]))}` : `${n1(v)} vezes o número de ${anos[0]}\n${n0(soma(x[0]))} para ${n0(soma(x[k]))}`; }}
             legenda={<p className="mgc-classes">{TONS.map((c, i) => <span key={c}><i style={{ background: c }} />{i === 0 ? `Menos de ${lim[0]}${un}` : i === lim.length ? `${lim[i - 1]}${un || " vezes"} ou mais` : `${lim[i - 1].toLocaleString("pt-PT")} a ${lim[i].toLocaleString("pt-PT")}`}</span>)}</p>} />
-          <div className="mgc-tempo" data-sem-imagem>
-            <button type="button" onClick={() => { if (anda) setAnda(false); else { if (k >= u) setK(0); setAnda(true); } }} aria-label={anda ? "Parar" : "Ver os anos a passar"}>{anda ? <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1" /><rect x="11.4" y="4" width="3.6" height="12" rx="1" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6v12.8L16.4 10z" /></svg>}</button>
-            <input type="range" min={0} max={u} value={k} onChange={(e) => { setAnda(false); setK(Number(e.target.value)); }} aria-label="Ano" aria-valuetext={String(anos[k])} style={{ "--p": `${(k / u) * 100}%` } as React.CSSProperties} /><b>{anos[k]}</b>
-          </div>
+          <Correr anos={anos} k={k} setK={setK} />
         </div>
-        {l && <Pilha anos={anos} l={l} pais={pais} k={k} setK={(z) => { setAnda(false); setK(z); }} n={n} nacionalidades={nacionalidades} nomesPais={nomesPais} cores={cores} nac={nac} setNac={(c) => { setNac(c); setModo("peso"); }} />}
+        {l && <Pilha anos={anos} l={l} pais={pais} k={k} setK={setK} n={n} nacionalidades={nacionalidades} nomesPais={nomesPais} cores={cores} nac={nac} setNac={(c) => { setNac(c); setModo("peso"); }} />}
       </div>
       <p className="mg-nota">Fonte: INE, com os registos da AIMA publicados em 2024.</p>
     </section>

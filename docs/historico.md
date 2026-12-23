@@ -17,6 +17,19 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Os medicamentos e os ensaios clínicos (23 de dezembro de 2026)
+
+- **Página nova, `/medicamentos`**. Portal da Transparência do SNS: despesa nos hospitais, do SNS nas farmácias e dos utentes, mês a mês desde
+  2011; despesa por grupo farmacoterapêutico; genéricos e preço médio por embalagem. `pipeline/medicamentos.py` → `data/temas/medicamentos.json`.
+  O quadro por grupos de 2019 vem errado na fonte (a partir de junho, um oitavo do total): a recolha compara cada mês com a despesa e deixa o ano
+  de fora sozinha.
+- **Reações adversas**: os relatórios anuais do Infarmed são PDF com desenhos, e os números de 2016 a 2025 copiaram-se à mão (`REACOES`), com as
+  somas confirmadas nos testes. **Quando sair o relatório de um ano novo, é preciso juntar a linha.**
+- **Página nova, `/ensaios-clinicos`**. Infarmed, folhas de Excel de 2005 a 2022, 2023 e 2024, e 2025 em diante: uma cápsula por pedido, pela fase,
+  por quem pede e pelo tipo de medicamento; doenças; dias até à decisão. `pipeline/ensaios.py` → `data/temas/ensaios-clinicos.json`, uma vez por
+  semana. Os nomes das ligações mudam a cada trimestre: procuram-se na página pelo texto «Evolução anual».
+- `components/graficos/Correr.tsx`: a barra de anos com botão de andar, partilhada pelas páginas dos censos, das migrações e dos medicamentos.
+
 ## Os censos desde 1864 e os estrangeiros de cada concelho (23 de dezembro de 2026)
 
 - **Página nova, `/censos`**. INE, séries longas dos 16 recenseamentos: população, idades, instrução, estado civil e nacionalidade em cada

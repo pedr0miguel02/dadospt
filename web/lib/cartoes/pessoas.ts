@@ -1,5 +1,6 @@
 /** Os cartões para partilhar das páginas de educação, saúde e justiça. */
 import type { DadosCinema } from "@/lib/cinemaTipos";
+import type { DadosEnsaios } from "@/lib/medicamentosTipos";
 import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
@@ -154,5 +155,28 @@ export function cartaoCensos(anos: number[], pop: (number | null)[]): CartaoPart
     endereco: "lusometro.pt/censos",
     ficheiro: "censos",
     visual: { tipo: "barras", itens: anos.map((a, i) => ({ nome: String(a), valor: pop[i] ?? 0, texto: ((pop[i] ?? 0) / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })).filter((_, i, l) => i % 2 === 1 || i === 0 || i === l.length - 1) },
+  };
+}
+
+export function cartaoMedicamentos(anos: { ano: string; v: number[] }[]): CartaoPartilha {
+  return {
+    titulo: "Quanto se gasta em medicamentos",
+    subtitulo: `SNS e utentes, nas farmácias e nos hospitais do SNS, em milhões de euros. Continente.`,
+    fonte: "Fonte: Portal da Transparência do SNS",
+    endereco: "lusometro.pt/medicamentos",
+    ficheiro: "medicamentos",
+    visual: { tipo: "barras", itens: anos.filter((_, i, l) => (l.length - 1 - i) % 2 === 0).map((x) => { const t = x.v.reduce((s, v) => s + v, 0); return { nome: x.ano, valor: t, texto: `${(t / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} M€` }; }) },
+  };
+}
+
+export function cartaoEnsaios(d: DadosEnsaios): CartaoPartilha {
+  const l = d.anos.filter((a) => a < d.anos[d.anos.length - 1] || d.trimestre === 4);
+  return {
+    titulo: "Ensaios clínicos pedidos em Portugal",
+    subtitulo: "Pedidos de autorização de ensaios com medicamentos em cada ano.",
+    fonte: "Fonte: Infarmed",
+    endereco: "lusometro.pt/ensaios-clinicos",
+    ficheiro: "ensaios-clinicos",
+    visual: { tipo: "barras", itens: l.filter((_, i) => (l.length - 1 - i) % 2 === 0).map((a) => ({ nome: String(a), valor: d.porAno[a].submetidos, texto: String(d.porAno[a].submetidos) })) },
   };
 }

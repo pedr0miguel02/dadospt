@@ -105,6 +105,8 @@ export function areas(): Area[] {
           { href: "/urgencias", nome: "Urgências", icone: "saude", resumo: "Quanto se espera em cada dia, por região, e as cores da triagem em cada hospital." },
           { href: "/emergencia-medica", nome: "Chamadas para o 112", icone: "saude", resumo: "As chamadas de cada dia, os motivos e os meios que saem para a rua." },
           { href: "/internamentos", nome: "Internamentos", icone: "saude", resumo: "Porque se vai parar ao hospital: motivos, idades, meses e hospitais." },
+          { href: "/medicamentos", nome: "Medicamentos", icone: "saude", resumo: "Quanto custam, para que servem, os genéricos e as reações adversas." },
+          { href: "/ensaios-clinicos", nome: "Ensaios clínicos", icone: "saude", resumo: "Os que se pedem em cada ano, as fases, as doenças e o tempo de espera." },
           { href: "/escolas", nome: "Escolas", icone: "educacao", resumo: "Quantos alunos acabam a tempo em cada escola, e o que seria de esperar." },
           { href: "/cursos-superiores", nome: "Cursos superiores", icone: "educacao", resumo: "Notas de entrada, quem fica, quem acaba a tempo e o desemprego, curso a curso." },
         ] },
