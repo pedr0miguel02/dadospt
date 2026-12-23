@@ -48,6 +48,7 @@ RECOLHAS = {
     "cinema": "Cinema: espectadores, salas, origem dos filmes e regiões (INE)",
     "media": "Donos dos órgãos de comunicação social (ERC)",
     "tribunal_contas": "Relatórios do Tribunal de Contas",
+    "tribunais": "Tribunais judiciais: processos, duração e pessoal (INE, com dados da DGPJ)",
     "educacao_ambiental": "Educação ambiental: equipamentos e associações de ambiente (APA, SNIAmb)",
     "chefes_governo": "Chefes do Governo desde 1820 (Portal do Governo)",
     "doacoes": "Património público doado (Inspeção-Geral de Finanças)",

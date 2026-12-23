@@ -12,6 +12,7 @@ import { type CrimeNoConcelho, CRIMES } from "@/lib/crimeTipos";
 import type { DadosDoacoes } from "@/lib/doacoesTipos";
 import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
 import { type DadosInternamentos, MOTIVO, somar } from "@/lib/internamentosTipos";
+import type { DadosTribunais } from "@/lib/tribunaisTipos";
 import { type LinhaTC, TEMAS_TC } from "@/lib/tribunalContasTipos";
 import { ultimoDia } from "@/lib/urgencias";
 import { type DadosDiarios, type DadosUrgencias, REGIOES_URG } from "@/lib/urgenciasTipos";
@@ -216,5 +217,17 @@ export function cartaoEducacaoAmbiental(eq: Equipamento[]): CartaoPartilha {
     endereco: "lusometro.pt/educacao-ambiental",
     ficheiro: "educacao-ambiental",
     visual: { tipo: "barras", itens: TIPOS_EQUIPAMENTO.map((t) => ({ nome: t.nome, valor: eq.filter((e) => e.tipo === t.id).length, texto: String(eq.filter((e) => e.tipo === t.id).length) })) },
+  };
+}
+
+export function cartaoTribunais(d: DadosTribunais, pendentes: number[]): CartaoPartilha {
+  const u = d.anos.length - 1;
+  return {
+    titulo: "Os processos à espera nos tribunais",
+    subtitulo: `Processos por acabar a 31 de dezembro de cada ano, nos tribunais judiciais de 1.ª instância, de ${d.anos[0]} a ${d.anos[u]}.`,
+    fonte: "Fonte: INE, com dados da DGPJ",
+    endereco: "lusometro.pt/tribunais",
+    ficheiro: "tribunais",
+    visual: { tipo: "barras", itens: d.anos.map((a, i) => ({ a, i })).filter(({ i }) => (u - i) % 5 === 0).map(({ a, i }) => ({ nome: String(a), valor: pendentes[i], texto: pendentes[i].toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }

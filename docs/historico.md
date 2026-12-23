@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O tempo da justiça (23 de dezembro de 2026)
+
+- **Página nova, `/tribunais`**. INE, com dados da DGPJ: três pilhas de folhas (processos que entram, esperam e acabam) desde 1990; quanto demora
+  um processo; as 23 comarcas no mapa, com a duração média e o tempo de resolução; e, em cada cem, quantas são juízas, procuradoras e oficiais.
+- `pipeline/tribunais.py` → `data/temas/tribunais.json`, uma vez por semana (sete indicadores do INE). **2014 não se compara**: a reforma do mapa
+  judiciário mudou os processos de tribunal, e contam como entrados e findos; nas linhas, esse ano fica em branco.
+- Os concelhos de cada comarca (`comarcaDoConcelho`, em `web/lib/tribunaisTipos.ts`) são os do Decreto-Lei n.º 49/2014.
+- A interface de dados abertos da DGPJ (`apiestatisticas.justica.gov.pt`) não responde; se voltar, tem dados trimestrais.
+- **O INE bloqueia quem faz muitos pedidos ao mesmo tempo** (429 e 403 durante mais de uma hora). As leituras de exploração fazem-se uma a uma,
+  com pausas.
+
 ## Onde a natureza se aprende (23 de dezembro de 2026)
 
 - **Página nova, `/educacao-ambiental`**. Registo da APA (SNIAmb, em dados.gov.pt): os equipamentos de educação ambiental como as células de um

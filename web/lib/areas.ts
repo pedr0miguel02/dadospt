@@ -95,6 +95,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Justiça", itens: [
           { href: "/crime", nome: "Crime", icone: "justica-e-seguranca", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
+          { href: "/tribunais", nome: "Tribunais", icone: "justica-e-seguranca", resumo: "Os processos à espera, quanto demoram em cada comarca e quem lá trabalha." },
         ] },
         { titulo: "Cultura e media", itens: [
           { href: "/cinema", nome: "Cinema", icone: "cultura-e-desporto", resumo: "Bilhetes, salas e filmes desde 1950, e cada região mês a mês." },
