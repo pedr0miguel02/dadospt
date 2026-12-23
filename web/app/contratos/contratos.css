@@ -70,7 +70,7 @@
 .ct-municipios { display: grid; gap: 20px; } .ct-vazio { margin: 0; padding: 22px 0; border-top: 1px solid var(--linha); color: var(--tinta-2); }
 
 /* Cem euros em azulejos */
-.ct-cem { display: grid; gap: 22px; margin: 4px 0 34px; } .ct-cem > p { font-size: 1.06rem; color: var(--tinta-2); }
+.ct-cem { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 4px 0 34px; } .ct-cem > p { font-size: 1.06rem; color: var(--tinta-2); }
 .ct-cem-legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 28px; margin: 0; padding: 0; list-style: none; }
 .ct-cem-legenda li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 11px; align-items: center; align-content: start; } .ct-cem-legenda i { width: 16px; height: 16px; border-radius: 5px; }
 .ct-cem-legenda b { font-size: 1.6rem; line-height: 1.05; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; } .ct-cem-legenda span, .ct-cem-legenda small { grid-column: 2; } .ct-cem-legenda span { font-weight: 560; } .ct-cem-legenda small { font-size: 0.88rem; line-height: 1.35; color: var(--tinta-2); }

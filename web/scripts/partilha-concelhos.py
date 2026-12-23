@@ -2,7 +2,7 @@
 mapa de Portugal. Sem números (não ficam desatualizadas). Saída: web/public/partilha/concelhos/<código>.jpg (JPEG, cerca de 35 kB cada).
 
 Usa o brasão de web/public/brasoes (DGAL), os desenhos dos concelhos de lib/mapaConcelhos.ts (CAOP, DGT) e a
-letra Archivo do site. Correr quando mudarem os brasões ou os concelhos:
+letra do site (Google Sans Flex). Correr quando mudarem os brasões ou os concelhos:
     python3 -I scripts/partilha-concelhos.py
 """
 
@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 WEB = Path(__file__).resolve().parents[1]
 SAIDA = WEB / "public" / "partilha" / "concelhos"
 W, H, S = 1200, 630, 2  # tamanho final e supersampling
-PEDRA, TINTA, TINTA2, AZUL, CINZA, LINHA = (238, 240, 238), (16, 21, 27), (80, 88, 99), (36, 67, 181), (205, 211, 216), (226, 229, 226)
+PEDRA, TINTA, TINTA2, AZUL, CINZA = (255, 255, 255), (10, 22, 38), (70, 86, 107), (23, 100, 242), (211, 226, 251)
 DISTRITOS = {
     "01": "Aveiro", "02": "Beja", "03": "Braga", "04": "Bragança", "05": "Castelo Branco", "06": "Coimbra", "07": "Évora", "08": "Faro",
     "09": "Guarda", "10": "Leiria", "11": "Lisboa", "12": "Portalegre", "13": "Porto", "14": "Santarém", "15": "Setúbal",
@@ -27,7 +27,7 @@ DISTRITOS = {
 
 
 def letra(peso: int, tamanho: int) -> ImageFont.FreeTypeFont:
-    woff = WEB / "node_modules" / "@fontsource-variable" / "archivo" / "files" / "archivo-latin-wght-normal.woff2"
+    woff = WEB / "node_modules" / "@fontsource-variable" / "google-sans-flex" / "files" / "google-sans-flex-latin-wght-normal.woff2"
     f = TTFont(str(woff))
     f.flavor = None
     b = io.BytesIO()
@@ -61,7 +61,7 @@ def main() -> None:
     escala = altura_mapa / (y1 - y0)
     largura_mapa = (x1 - x0) * escala
     mx, my = W - 56 - largura_mapa, (H - altura_mapa) / 2
-    nome_f, dist_f, marca_f, marca2_f = letra(800, 78), letra(500, 28), letra(800, 24), letra(500, 17)
+    nome_f, dist_f, marca_f = letra(600, 78), letra(430, 28), letra(600, 30)
     for codigo, nome, _ in todas:
         im = Image.new("RGB", (W * S, H * S), PEDRA)
         d = ImageDraw.Draw(im)
@@ -82,15 +82,20 @@ def main() -> None:
         f = nome_f
         while d.textlength(nome, font=f) > (mx - x - 40) * S and tam > 40:
             tam -= 4
-            f = letra(800, tam)
+            f = letra(600, tam)
         d.text((x * S, 318 * S), nome, font=f, fill=TINTA)
         reg = codigo[:2]
         sub = "Região Autónoma dos Açores" if reg[0] == "4" else "Região Autónoma da Madeira" if reg[0] == "3" else f"Distrito de {DISTRITOS.get(reg, '')}"
         d.text((x * S, (318 + tam * 1.18) * S), f"Concelho · {sub}".replace(" · ", ", "), font=dist_f, fill=TINTA2)
-        # A marca
-        d.line(((x * S, 520 * S), ((x + 60) * S, 520 * S)), fill=AZUL, width=4 * S)
-        d.text((x * S, 538 * S), "LUSÓMETRO", font=marca_f, fill=TINTA)
-        d.text((x * S, 568 * S), "Um país em dados", font=marca2_f, fill=TINTA2)
+        # A marca: a Agulha (components/Marca.tsx) e o nome ao lado
+        k, ax, ay = 0.42 * S, (x - 4) * S, 528 * S
+        aro = [ax + (46 - 38) * k, ay + (62 - 38) * k, ax + (46 + 38) * k, ay + (62 + 38) * k]
+        d.ellipse(aro, outline=TINTA, width=round(13 * k))
+        p1, p2 = (ax + 75.86 * k, ay + 23.78 * k), (ax + 80.79 * k, ay + 17.48 * k)
+        d.line((p1, p2), fill=AZUL, width=round(13 * k))
+        for px, py in (p1, p2):
+            d.ellipse([px - 6.5 * k, py - 6.5 * k, px + 6.5 * k, py + 6.5 * k], fill=AZUL)
+        d.text(((x + 44) * S, 536 * S), "Lusómetro", font=marca_f, fill=TINTA)
         im = im.resize((W, H), Image.LANCZOS)
         im.save(SAIDA / f"{codigo}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
     print(f"{len(todas)} imagens em {SAIDA}")

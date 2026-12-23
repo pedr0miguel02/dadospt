@@ -5,7 +5,7 @@
 .an-quando { color: var(--tinta-3); font-weight: 450; }
 .an-nota { font-size: 0.85rem; color: var(--tinta-3); line-height: 1.45; }
 
-/* Cabeça: o ano em azulejo */
+/* Cabeça: o ano em grande */
 .an-cabeca { padding: 12px 0 40px; display: grid; gap: 18px; }
 .an-h1 { display: grid; gap: 0; }
 .an-ano {
@@ -16,14 +16,7 @@
   line-height: 0.82;
   margin-left: -0.04em;
   color: var(--azulejo);
-  /* Os algarismos cheios de azulejos: quadrados de quatro tons, como num painel */
-  background:
-    conic-gradient(from 90deg at 50% 50%, transparent 25%, rgba(255, 255, 255, 0.16) 0 50%, transparent 0 75%, rgba(255, 255, 255, 0.08) 0) 0 0 / 22px 22px,
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0 2px, transparent 2.5px) 0 0 / 22px 22px,
-    linear-gradient(160deg, #3253d1 0%, var(--azulejo) 45%, #1a2f86 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-variation-settings: "ROND" 100;
 }
 .an-h1-texto {
   font-size: clamp(1.802rem, 4.452vw, 3.18rem);

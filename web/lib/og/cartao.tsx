@@ -16,18 +16,18 @@ async function fontes() {
   if (!letras) {
     const pasta = path.join(process.cwd(), "lib", "og");
     letras = [
-      { name: "Titulo", data: await readFile(path.join(pasta, "ArchivoTitulo.ttf")), weight: 800, style: "normal" },
-      { name: "Texto", data: await readFile(path.join(pasta, "ArchivoTexto.ttf")), weight: 500, style: "normal" },
-      { name: "Forte", data: await readFile(path.join(pasta, "ArchivoForte.ttf")), weight: 700, style: "normal" },
+      { name: "Titulo", data: await readFile(path.join(pasta, "LetraTitulo.ttf")), weight: 800, style: "normal" },
+      { name: "Texto", data: await readFile(path.join(pasta, "LetraTexto.ttf")), weight: 500, style: "normal" },
+      { name: "Forte", data: await readFile(path.join(pasta, "LetraForte.ttf")), weight: 700, style: "normal" },
     ];
   }
   return letras;
 }
 
-const FUNDO = "#070d16";
-const TINTA = "#f1f5fa";
-const TINTA_2 = "#a3b1c3";
-const ACENTO = "#7fb0ff";
+const FUNDO = "#ffffff";
+const TINTA = "#0a1626";
+const TINTA_2 = "#46566b";
+const ACENTO = "#1764f2";
 
 export interface Cartao {
   /** Por cima do título (o tema ou o tipo de página). */
@@ -56,7 +56,7 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: FUNDO, padding: "56px 64px 48px", position: "relative", fontFamily: "Texto" }}>
         <div style={{ display: "flex", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            {/* O símbolo do site, tal como no rodapé (fundo escuro) */}
+            {/* O símbolo do site */}
             <svg width="60" height="60" viewBox="0 0 100 100">
               <circle cx={ARO.x} cy={ARO.y} r={ARO.r} fill="none" stroke={TINTA} strokeWidth={ARO.traco} />
               <path d={AGULHA} fill="none" stroke={ACENTO} strokeWidth={ARO.traco} strokeLinecap="round" />
@@ -65,10 +65,10 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 34, maxWidth: 1040 }}>
-          <span style={{ fontFamily: "Titulo", fontSize: grande ? 92 : 70, lineHeight: 1.04, color: TINTA }}>{titulo}</span>
+          <span style={{ fontFamily: "Titulo", fontSize: grande ? 92 : 70, lineHeight: 1.02, letterSpacing: "-0.03em", color: TINTA }}>{titulo}</span>
           {c.valor ? (
             <div style={{ display: "flex", alignItems: "flex-end", gap: 24, marginTop: 26 }}>
-              <span style={{ fontFamily: "Titulo", fontSize: 118, lineHeight: 0.9, color: ACENTO }}>{c.valor}</span>
+              <span style={{ fontFamily: "Titulo", fontSize: 118, lineHeight: 0.9, letterSpacing: "-0.04em", color: ACENTO }}>{c.valor}</span>
               {c.quando && <span style={{ fontSize: 30, lineHeight: 1.25, color: TINTA_2, paddingBottom: 6, maxWidth: 520 }}>{c.quando}</span>}
             </div>
           ) : c.subtitulo ? (
@@ -77,7 +77,7 @@ export async function cartao(c: Cartao): Promise<ImageResponse> {
         </div>
         {pontos.length > 2 && (
           <svg width="1072" height="76" viewBox="0 0 1072 76" style={{ position: "absolute", left: 64, bottom: 128 }}>
-            <path d={linha(pontos, 1072, 76)} fill="none" stroke={ACENTO} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" opacity="0.7" />
+            <path d={linha(pontos, 1072, 76)} fill="none" stroke={ACENTO} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" opacity="1" />
           </svg>
         )}
         <div style={{ position: "absolute", left: 64, right: 64, bottom: 40, display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26, color: TINTA_2 }}>
