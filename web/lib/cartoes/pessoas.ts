@@ -6,6 +6,7 @@ import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
+import { type DadosDesporto, soma } from "@/lib/desportoTipos";
 import { extenso } from "@/lib/dias";
 import { type Equipamento, TIPOS_EQUIPAMENTO } from "@/lib/educacaoAmbientalTipos";
 import { type CrimeNoConcelho, CRIMES } from "@/lib/crimeTipos";
@@ -229,5 +230,17 @@ export function cartaoTribunais(d: DadosTribunais, pendentes: number[]): CartaoP
     endereco: "lusometro.pt/tribunais",
     ficheiro: "tribunais",
     visual: { tipo: "barras", itens: d.anos.map((a, i) => ({ a, i })).filter(({ i }) => (u - i) % 5 === 0).map(({ a, i }) => ({ nome: String(a), valor: pendentes[i], texto: pendentes[i].toLocaleString("pt-PT", { useGrouping: "always" }) })) },
+  };
+}
+
+export function cartaoDesporto(d: DadosDesporto): CartaoPartilha {
+  const u = d.anos.length - 1, l = Object.keys(d.praticantes).filter((m) => m !== "Total" && m !== "Outras").sort((a, b) => soma(d.praticantes[b][u]) - soma(d.praticantes[a][u])).slice(0, 9);
+  return {
+    titulo: "As modalidades com mais praticantes",
+    subtitulo: `Praticantes inscritos nas federações desportivas em ${d.anos[u]}.`,
+    fonte: "Fonte: INE, com dados do IPDJ",
+    endereco: "lusometro.pt/desporto",
+    ficheiro: "desporto-federado",
+    visual: { tipo: "barras", itens: l.map((m) => ({ nome: m, valor: soma(d.praticantes[m][u]), texto: soma(d.praticantes[m][u]).toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }

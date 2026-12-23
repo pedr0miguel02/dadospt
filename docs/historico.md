@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O país em campo (23 de dezembro de 2026)
+
+- **Página nova, `/desporto`**. INE, com dados do IPDJ: um pavilhão em que cada modalidade tem o seu campo, com as marcações e a área dos
+  praticantes, desde 2004; a modalidade escolhida (homens, mulheres, clubes, treinadores e árbitros); o peso das mulheres em 2004 e hoje; e o
+  mapa dos distritos.
+- `pipeline/desporto.py` → `data/temas/desporto.json`, de duas em duas semanas (cinco indicadores do INE).
+- As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
+- As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
+
 ## O tempo da justiça (23 de dezembro de 2026)
 
 - **Página nova, `/tribunais`**. INE, com dados da DGPJ: três pilhas de folhas (processos que entram, esperam e acabam) desde 1990; quanto demora

@@ -99,6 +99,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Cultura e media", itens: [
           { href: "/cinema", nome: "Cinema", icone: "cultura-e-desporto", resumo: "Bilhetes, salas e filmes desde 1950, e cada região mês a mês." },
+          { href: "/desporto", nome: "Desporto", icone: "cultura-e-desporto", resumo: "Os praticantes de cada modalidade, as mulheres, os clubes e os treinadores." },
           { href: "/donos-dos-media", nome: "Donos dos media", icone: "cultura-e-desporto", resumo: "De quem é cada jornal, rádio, canal e sítio de notícias, e os donos dos donos." },
         ] },
         { titulo: "Saúde e educação", itens: [
