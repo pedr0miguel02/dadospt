@@ -21,7 +21,7 @@ import {
   candidaturas, dataPorExtenso, diferencas, ganhos, maioriaAbsoluta, participacao, pctBrancos, pctNulos, porPartido,
   rotuloCurto, rotuloEleicao, somar, totalMandatos, vencedor, type Candidatura, type Resultado,
 } from "@/lib/eleicoesCalc";
-import { corVar, partido } from "@/lib/partidos";
+import { corVar, ordemEspetro, partido } from "@/lib/partidos";
 import { naEuropa, nomePais } from "@/lib/paisesMundo";
 
 import { useAnimado } from "@/lib/useAnimado";
@@ -29,6 +29,8 @@ import { useAnimado } from "@/lib/useAnimado";
 import { ListaPendente, type OpcaoLista } from "../ListaPendente";
 import { Seletor } from "../Seletor";
 import { Evolucao, type SerieEvolucao } from "./Evolucao";
+import { Mosaico } from "@/components/graficos/Mosaico";
+
 import { Hemiciclo } from "./Hemiciclo";
 import { MapaMundo } from "./MapaMundo";
 import { MapaVencedores, type AreaMapa } from "./MapaVencedores";
@@ -350,6 +352,37 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
               )}
             </p>
             {!numerosAoLado && <Numeros r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
+            {simulador && (
+              <div className="ele-lugares">
+                <h3>Cada azulejo é um deputado</h3>
+                <Mosaico
+                  partes={[...comLugar].sort((x, y) => ordemEspetro(x.id) - ordemEspetro(y.id) || y.votos - x.votos).map((x) => ({ id: x.sigla, nome: x.sigla, valor: x.mandatos, tinta: x.cor, dica: `${x.sigla}: ${x.mandatos} mandatos, com ${pct(x.pct, 2)} % dos votos` }))}
+                  peca={1} linhas={nMandatos > 200 ? 8 : 6} linhasTelemovel={15} destaque={simul}
+                  rotulo={`Distribuição dos ${nMandatos} mandatos: ${comLugar.map((x) => `${x.sigla} ${x.mandatos}`).join(", ")}`}
+                />
+                <div className="ele-simulador">
+                  <p className="ele-simulador-titulo">Simulador de maioria <span>Escolha partidos para somar os mandatos</span></p>
+                  <ul className="ele-simulador-lista">
+                    {comLugar.map((c) => (
+                      <li key={c.sigla}>
+                        <button type="button" className="ele-pastilha" aria-pressed={simul.has(c.sigla)} onClick={() => alternarSimul(c.sigla)}>
+                          <Simbolos ids={c.partidos.map((q) => q.id)} cores={c.cores} />{c.sigla}<strong>{c.mandatos}</strong>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className={`ele-simulador-barra${somaSimul >= maioria ? " chega" : ""}`} role="img" aria-label={`${somaSimul} de ${nMandatos} mandatos; a maioria absoluta são ${maioria}`}>
+                    {comLugar.map((c) => (
+                      <span key={c.sigla} style={{ width: simul.has(c.sigla) ? `${(100 * c.mandatos) / nMandatos}%` : 0, background: c.cor }} />
+                    ))}
+                    <i style={{ left: `${(100 * maioria) / nMandatos}%` }} />
+                  </div>
+                  <p className={`ele-simulador-soma${somaSimul >= maioria ? " chega" : ""}`} aria-live="polite">
+                    <strong>{somaVisivel}</strong> de {nMandatos} mandatos{simul.size ? (somaSimul >= maioria ? ": maioria absoluta" : `: faltam ${maioria - somaSimul} para a maioria (${maioria})`) : `. Maioria absoluta: ${maioria}`}
+                  </p>
+                </div>
+              </div>
+            )}
             <div className="ele-resultados">
               <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
                 <TabelaResultados
@@ -369,33 +402,11 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
               </div>
               <aside className="ele-lado">
                 {numerosAoLado && <Numeros lado r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
-                {nMandatos > 1 && (
+                {nMandatos > 1 && !simulador && (
                   <div className="ele-hemiciclo-bloco">
-                    <Hemiciclo cands={cands} escolhidos={simulador ? simul : undefined}
+                    <Hemiciclo cands={cands}
                       rotulo={`Distribuição dos ${nMandatos} mandatos: ${comLugar.map((x) => `${x.sigla} ${x.mandatos}`).join(", ")}`} />
-                    {simulador ? (
-                      <div className="ele-simulador">
-                        <p className="ele-simulador-titulo">Simulador de maioria <span>Escolha partidos para somar os mandatos</span></p>
-                        <ul className="ele-simulador-lista">
-                          {comLugar.map((c) => (
-                            <li key={c.sigla}>
-                              <button type="button" className="ele-pastilha" aria-pressed={simul.has(c.sigla)} onClick={() => alternarSimul(c.sigla)}>
-                                <Simbolos ids={c.partidos.map((q) => q.id)} cores={c.cores} />{c.sigla}<strong>{c.mandatos}</strong>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className={`ele-simulador-barra${somaSimul >= maioria ? " chega" : ""}`} role="img" aria-label={`${somaSimul} de ${nMandatos} mandatos; a maioria absoluta são ${maioria}`}>
-                          {comLugar.map((c) => (
-                            <span key={c.sigla} style={{ width: simul.has(c.sigla) ? `${(100 * c.mandatos) / nMandatos}%` : 0, background: c.cor }} />
-                          ))}
-                          <i style={{ left: `${(100 * maioria) / nMandatos}%` }} />
-                        </div>
-                        <p className={`ele-simulador-soma${somaSimul >= maioria ? " chega" : ""}`} aria-live="polite">
-                          <strong>{somaVisivel}</strong> de {nMandatos} mandatos{simul.size ? (somaSimul >= maioria ? ": maioria absoluta" : `: faltam ${maioria - somaSimul} para a maioria (${maioria})`) : `. Maioria absoluta: ${maioria}`}
-                        </p>
-                      </div>
-                    ) : (
+                    {(
                       <ul className="ele-legenda">
                         {comLugar.map((x) => <li key={x.sigla}><Simbolos ids={x.partidos.map((q) => q.id)} cores={x.cores} />{x.sigla} <strong>{x.mandatos}</strong></li>)}
                       </ul>

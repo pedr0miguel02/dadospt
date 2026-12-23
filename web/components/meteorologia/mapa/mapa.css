@@ -17,7 +17,7 @@
 .mm-camadas button:hover { color: #fff; background: rgb(255 255 255 / 0.1); } .mm-camadas button[aria-checked="true"] { background: #fff; color: #10264d; font-weight: 570; } .mm-camadas button:active { scale: 0.97; }
 .mm-lado { position: absolute; z-index: 2; right: 16px; top: 16px; display: grid; gap: 8px; } .mm-lado > div { display: grid; border-radius: 19px; overflow: hidden; background: var(--vidro); }
 .mm-lado button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; background: none; color: var(--letra); transition: background-color 0.16s; } .mm-lado button:hover:not(:disabled) { background: rgb(255 255 255 / 0.14); } .mm-lado button:disabled { color: rgb(255 255 255 / 0.35); cursor: default; } .mm-lado button + button { border-top: 1px solid rgb(255 255 255 / 0.14); }
-.mm-lado svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mm-lado svg { fill: none; stroke: currentColor; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
 .mm-topo { position: absolute; z-index: 2; left: 158px; right: 74px; top: 16px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; pointer-events: none; } .mm-topo > * { pointer-events: auto; }
 .mm-regioes { display: flex; gap: 2px; padding: 4px; border-radius: 19px; background: var(--vidro); } .mm-regioes button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 13px; background: none; color: var(--letra-2); font-size: 0.88rem; } .mm-regioes button:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
 

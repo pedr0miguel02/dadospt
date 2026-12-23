@@ -119,7 +119,7 @@
 .lg-grelha { stroke: var(--grelha); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .lg-referencia { stroke: var(--tinta-3); stroke-width: 1.5px; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
 .lg-area { fill: var(--azulejo); opacity: 0.08; }
-.lg-linha { fill: none; stroke: var(--azulejo); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.lg-linha { fill: none; stroke: var(--azulejo); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 [data-pronto] .lg-linha { transition: stroke-dashoffset 2.2s var(--saida) 0.2s; }
 [data-pronto]:not([data-visto]) .lg-linha { stroke-dashoffset: 1; }
 [data-pronto] .lg-area, [data-pronto] .lg-marca { transition: opacity 0.6s var(--curva) 1.6s; }
@@ -353,7 +353,7 @@
 .ler { position: relative; height: 280px; margin: 0 64px 0 34px; }
 .ler > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ler-area { fill: var(--mulheres); opacity: 0.1; }
-.ler-linha { fill: none; stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ler-linha { fill: none; stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .ler-m { stroke: var(--mulheres); background: var(--mulheres); }
 .ler-h { stroke: var(--homens); background: var(--homens); }
 [data-pronto] .ler-linha { transition: stroke-dashoffset 2s var(--saida) 0.2s; }

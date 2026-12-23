@@ -227,7 +227,7 @@
 .mn-linhas-dica b { padding-left: 10px; }
 .mn-grelha { stroke: var(--grelha); stroke-width: 1; }
 .mn-eixo { font-size: 12px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.mn-linha path, .mn-linha-pt path { fill: none; stroke: var(--mn-cor); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.mn-linha path, .mn-linha-pt path { fill: none; stroke: var(--mn-cor); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .mn-linha-pt path { stroke-width: 3.4; }
 .mn-linha circle, .mn-linha-pt circle { fill: var(--superficie); stroke: var(--mn-cor); stroke-width: 2.2; }
 .mn-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.88rem; color: var(--tinta-2); }

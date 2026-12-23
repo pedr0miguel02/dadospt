@@ -629,7 +629,7 @@
 .ob-quadro-grafico { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
 .ob-quadro-base { stroke: var(--linha); stroke-width: 1; }
 .ob-quadro-zero { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 3 3; }
-.ob-quadro-linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--tinta); }
+.ob-quadro-linha { fill: none; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--tinta); }
 .ob-quadro-temperatura { stroke: var(--ob-quente); }
 .ob-quadro-humidade { stroke: var(--ob-humido); }
 .ob-quadro-alvo { fill: transparent; cursor: pointer; }

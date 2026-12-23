@@ -90,7 +90,7 @@
 .an-grafico-rotulo { font-size: 11.5px; fill: var(--tinta-3); text-anchor: middle; }
 .an-grafico-rotulo[data-atual] { fill: var(--tinta); font-weight: 600; }
 .an-linha-antes { fill: none; stroke: color-mix(in srgb, var(--tinta-3) 75%, transparent); stroke-width: 1.6; stroke-dasharray: 4 4; stroke-linejoin: round; }
-.an-linha-ano { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.an-linha-ano { fill: none; stroke: var(--azulejo); stroke-width: 3.8; stroke-linejoin: round; stroke-linecap: round; }
 .an-ponto { fill: var(--azulejo); }
 .an-ponto-ultimo { fill: var(--superficie); stroke: var(--azulejo); stroke-width: 2.4; }
 .an-ponto-antes { fill: var(--superficie); stroke: color-mix(in srgb, var(--tinta-3) 85%, transparent); stroke-width: 1.6; }
@@ -99,7 +99,7 @@
 .an-recordes { display: grid; gap: 10px 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 .an-recorde { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--grelha); }
 .an-recorde-marca { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--s) 14%, transparent); color: var(--s); }
-.an-recorde-marca svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.an-recorde-marca svg { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .an-recorde[data-sinal="bom"] { --s: var(--melhoria); }
 .an-recorde[data-sinal="mau"] { --s: var(--agravamento); }
 .an-recorde[data-sinal="neutro"] { --s: var(--tinta-3); }

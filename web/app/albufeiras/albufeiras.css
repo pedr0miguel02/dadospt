@@ -119,7 +119,7 @@
 .ab-ano-svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .ab-ano-grelha line { stroke: var(--grelha); }
 .ab-ano-grelha text, .ab-ano-mes { font-size: 12px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.ab-ano-linha { fill: none; stroke: var(--tinta-3); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: 0.75; }
+.ab-ano-linha { fill: none; stroke: var(--tinta-3); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; opacity: 0.75; }
 .ab-ano-linha[data-atual] { stroke: var(--azulejo); stroke-width: 3; opacity: 1; }
 .ab-ano-media { stroke: var(--tinta); stroke-width: 2; stroke-dasharray: 4 4; }
 .ab-ano-fim circle { fill: var(--azulejo); stroke: var(--pedra); stroke-width: 2; }

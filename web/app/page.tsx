@@ -22,8 +22,6 @@ import { URL_SITE, X_URL } from "@/lib/site";
 import { cartaoInicio } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
-import "@/components/graficos/graficos.css";
-
 /** Os seis indicadores principais, por ordem, e o nome curto do separador. */
 const PRINCIPAIS = ["inflacao", "crescimento-do-pib", "desemprego", "salario-medio", "preco-das-casas", "divida-publica"];
 const NOME_CURTO: Record<string, string> = { "crescimento-do-pib": "Crescimento do PIB", desemprego: "Desemprego" };

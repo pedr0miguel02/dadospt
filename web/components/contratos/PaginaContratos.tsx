@@ -10,6 +10,7 @@ import { TabelaMunicipios, type LinhaMunicipio } from "@/components/contratos/Ta
 import { EvolucaoGrupos } from "@/components/contratos/EvolucaoGrupos";
 import { QuemPagaAQuem } from "@/components/contratos/lupa/QuemPagaAQuem";
 import { ArvoreAnos } from "@/components/graficos/ArvoreAnos";
+import { Mosaico, type CorMosaico } from "@/components/graficos/Mosaico";
 import { dadosLupa } from "@/lib/lupa";
 import { DIVISOES } from "@/lib/lupaTipos";
 import { MESES } from "@/lib/calendario";
@@ -26,6 +27,8 @@ const DIVISOES_COR = Object.entries(DIVISOES).map(([chave, nome]) => ({ chave, n
 
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
+/** As cores dos quatro grupos de procedimentos, pela ordem de GRUPOS_PROCEDIMENTO. */
+const CORES_CEM: CorMosaico[] = ["azul", "amarelo", "verde", "cinza"];
 const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
 const euros = (v: number) => {
   if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil milhões\u00a0€`;
@@ -135,14 +138,15 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
             empresa capaz de fazer o trabalho.
           </Info>
         </TituloSeccao>
-        <div className="ct-grupos" role="list">
-          {grupos.filter((g) => g.valor > 0).map((g) => (
-            <div key={g.chave} role="listitem" className="ct-grupo" data-grupo={g.chave} style={{ flexGrow: g.valor }}>
-              <b>{pctTxt(g.valor, a.valor)}</b>
-              <span>{g.nome}</span>
-              <small>{g.nota}; {n(g.n)} contratos</small>
-            </div>
-          ))}
+        <div className="ct-cem">
+          <p>Em cada 100 € contratados, {pct(grupos.find((g) => g.chave === "aberta")?.valor ?? 0, a.valor).toLocaleString("pt-PT", { maximumFractionDigits: 0 })} passaram por concurso. Cada azulejo é 1 €.</p>
+          <Mosaico
+            partes={grupos.map((g, i) => ({ id: g.chave, nome: g.nome, valor: (g.valor / a.valor) * 100, cor: CORES_CEM[i] ?? "cinza", dica: `${g.nome}: ${pctTxt(g.valor, a.valor)} do valor, em ${n(g.n)} contratos` }))}
+            peca={1} linhas={5} linhasTelemovel={10} rotulo={`Em cada 100 euros: ${grupos.map((g) => `${g.nome} ${pctTxt(g.valor, a.valor)}`).join(", ")}`}
+          />
+          <ul className="ct-cem-legenda">
+            {grupos.filter((g) => g.valor > 0).map((g, i) => <li key={g.chave}><i style={{ background: `var(--mz-${CORES_CEM[i] ?? "cinza"})` }} /><b>{pctTxt(g.valor, a.valor)}</b><span>{g.nome}</span><small>{g.nota}; {n(g.n)} contratos</small></li>)}
+          </ul>
         </div>
         <table className="ct-tabela">
           <thead><tr><th scope="col">Procedimento</th><th scope="col">Contratos</th><th scope="col">Valor</th></tr></thead>

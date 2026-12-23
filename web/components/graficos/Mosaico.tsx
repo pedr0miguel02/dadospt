@@ -10,11 +10,16 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import "./mosaico.css";
+
 export type CorMosaico = "azul" | "coral" | "marinho" | "amarelo" | "ceu" | "verde" | "vinho" | "palido" | "relva" | "nuvem" | "cinza";
 export interface ParteMosaico { id: string; nome: string; valor: number; cor?: CorMosaico; /** Cores próprias (os partidos). */ tinta?: string; dica?: string }
 
 const cores = (p: ParteMosaico): [string, string] => (p.tinta ? [p.tinta, `color-mix(in srgb, ${p.tinta} 62%, #fff)`] : [`var(--mz-${p.cor ?? "azul"})`, `var(--mz-${p.cor ?? "azul"}-2)`]);
 const f = (v: number) => Math.round(v * 1000) / 1000;
+/** Uma parte em destaque, ou várias (o simulador de maioria); sem nenhuma, vê-se tudo por igual. */
+type Destaque = string | null | Set<string>;
+const apagada = (d: Destaque, id: string) => (d instanceof Set ? d.size > 0 && !d.has(id) : d !== null && d !== id) || undefined;
 
 interface Peca { x: number; y: number; bocados: { p: ParteMosaico; y0: number; h: number }[]; chave: string }
 
@@ -42,7 +47,7 @@ function quarto(x: number, y: number): string {
   return `M${cx} ${cy}h${sx}A1 1 0 0 ${sx * sy > 0 ? 1 : 0} ${cx} ${cy + sy}z`;
 }
 
-function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes: ParteMosaico[]; peca: number; linhas: number; classe: string; destaque: string | null; aoPassar?: (id: string | null) => void }) {
+function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes: ParteMosaico[]; peca: number; linhas: number; classe: string; destaque: Destaque; aoPassar?: (id: string | null) => void }) {
   const { pecas, colunas } = useMemo(() => repartir(partes, peca, linhas), [partes, peca, linhas]);
   return (
     <svg className={`mz-desenho ${classe}`} viewBox={`0 0 ${colunas} ${linhas}`} aria-hidden="true" onPointerLeave={() => aoPassar?.(null)}>
@@ -53,7 +58,7 @@ function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes:
             const inteiro = b.h > 0.996;
             const forma = <><rect width={1.006} height={1.006} fill={fundo} /><path d={quarto(q.x, q.y)} fill={tom} /></>;
             return (
-              <g key={b.p.id} className="mz-bocado" data-apagado={(destaque && destaque !== b.p.id) || undefined} data-dica={b.p.dica} onPointerEnter={() => aoPassar?.(b.p.id)}>
+              <g key={b.p.id} className="mz-bocado" data-apagado={apagada(destaque, b.p.id)} data-dica={b.p.dica} onPointerEnter={() => aoPassar?.(b.p.id)}>
                 {inteiro ? <g transform={`translate(${q.x} ${q.y})`}>{forma}</g> : (
                   <svg x={q.x} y={f(q.y + b.y0)} width={1.006} height={f(b.h + 0.006)} viewBox={`0 ${f(b.y0)} 1.006 ${f(b.h + 0.006)}`}>{forma}</svg>
                 )}
@@ -74,7 +79,7 @@ export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaqu
   linhas: number;
   linhasTelemovel: number;
   rotulo: string;
-  destaque?: string | null;
+  destaque?: Destaque;
   aoPassar?: (id: string | null) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -97,12 +102,12 @@ export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaqu
 }
 
 /** A legenda de um mosaico: a cor, o valor e o nome de cada parte. */
-export function LegendaMosaico({ partes, formatar, destaque = null, aoPassar, aoEscolher }: { partes: ParteMosaico[]; formatar: (v: number) => string; destaque?: string | null; aoPassar?: (id: string | null) => void; aoEscolher?: (id: string) => void }) {
+export function LegendaMosaico({ partes, formatar, destaque = null, aoPassar, aoEscolher }: { partes: ParteMosaico[]; formatar: (v: number) => string; destaque?: Destaque; aoPassar?: (id: string | null) => void; aoEscolher?: (id: string) => void }) {
   return (
     <ul className="mz-legenda" onPointerLeave={() => aoPassar?.(null)}>
       {partes.filter((p) => p.valor > 0).map((p) => {
         const dentro = <><i style={{ background: cores(p)[0] }} aria-hidden="true" /><b>{formatar(p.valor)}</b><span>{p.nome}</span></>;
-        return <li key={p.id} data-apagado={(destaque && destaque !== p.id) || undefined} onPointerEnter={() => aoPassar?.(p.id)}>{aoEscolher ? <button type="button" onClick={() => aoEscolher(p.id)}>{dentro}</button> : dentro}</li>;
+        return <li key={p.id} data-apagado={apagada(destaque, p.id)} onPointerEnter={() => aoPassar?.(p.id)}>{aoEscolher ? <button type="button" onClick={() => aoEscolher(p.id)}>{dentro}</button> : dentro}</li>;
       })}
     </ul>
   );

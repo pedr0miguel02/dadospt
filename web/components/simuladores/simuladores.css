@@ -185,7 +185,7 @@
 .sim-grafico svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .sim-grafico .grelha line { stroke: var(--grelha); }
 .sim-grafico .eixo text { fill: var(--tinta-3); font-size: 11px; font-variant-numeric: tabular-nums; }
-.sim-grafico .linha { fill: none; stroke: var(--azulejo); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sim-grafico .linha { fill: none; stroke: var(--azulejo); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
 .sim-grafico .area { fill: color-mix(in srgb, var(--azulejo) 12%, transparent); }
 .sim-grafico .base { stroke: var(--tinta-3); stroke-dasharray: 3 4; }
 .sim-grafico .ponto { fill: var(--azulejo); stroke: var(--superficie); stroke-width: 2; }
@@ -301,8 +301,8 @@
 .sim-destino-totais dd:not(.numero-nota) { margin: 0; font-size: 1.643rem; font-weight: 620; color: var(--tinta); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
 .sim-destino-totais .numero-nota { font-size: 0.8rem; color: var(--tinta-3); }
 .sim-destino-totais dt::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; background: var(--tinta-3); }
-.sim-destino-trab dt::before { background: var(--din-conta); }
-.sim-destino-estado dt::before { background: var(--din-ss); }
+.sim-destino-trab dt::before { background: var(--mz-azul); }
+.sim-destino-estado dt::before { background: linear-gradient(135deg, var(--mz-coral) 50%, var(--mz-marinho) 0); }
 .sim-destino-grupos { display: grid; gap: 2px; margin-bottom: 8px; font-size: 0.8rem; font-weight: 570; color: var(--tinta-2); transition: grid-template-columns 0.5s var(--curva); }
 .sim-destino-grupos span { min-width: 0; padding-bottom: 6px; border-bottom: 2px solid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sim-destino-grupos span:first-child { border-color: var(--din-conta); }
@@ -644,7 +644,7 @@
 .inv-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .inv-area-ganhos { fill: color-mix(in srgb, var(--azulejo) 34%, var(--superficie)); }
 .inv-area-investido { fill: color-mix(in srgb, var(--tinta) 16%, var(--superficie)); }
-.inv-linha-real { fill: none; stroke: var(--marca); stroke-width: 2.2; stroke-dasharray: 6 4; stroke-linejoin: round; }
+.inv-linha-real { fill: none; stroke: var(--marca); stroke-width: 3.5; stroke-dasharray: 6 4; stroke-linejoin: round; }
 .inv-cursor { stroke: var(--tinta-3); stroke-width: 1; }
 .inv-ponto { fill: var(--superficie); stroke: var(--azulejo); stroke-width: 2.5; }
 .inv-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
@@ -848,3 +848,5 @@
 .rd-historico li[data-atual] .rd-historico-barra { box-shadow: 0 0 0 2px var(--tinta); }
 .rd-historico-valor { font-weight: 600; color: var(--tinta); font-size: 0.92rem; }
 .rd-historico-ano { font-size: 0.8rem; color: var(--tinta-2); }
+
+.sim-destino .mz { border-radius: 28px; background: var(--superficie-2); } .sim-destino-peca { margin: -6px 0 0; font-size: 0.92rem; color: var(--tinta-2); } .sim-destino-legenda li { transition: opacity 0.2s linear; } .sim-destino-legenda li[data-apagado] { opacity: 0.4; }

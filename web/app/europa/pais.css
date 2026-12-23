@@ -196,8 +196,8 @@
 .pep-numero small { font-size: 0.8rem; color: var(--tinta-3); line-height: 1.35; }
 .pep-linhas { width: 100%; height: auto; display: block; }
 .pep-base { stroke: var(--linha); }
-.pep-exp { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-.pep-imp { fill: none; stroke: var(--tinta-3); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pep-exp { fill: none; stroke: var(--azulejo); stroke-width: 3.8; stroke-linejoin: round; stroke-linecap: round; }
+.pep-imp { fill: none; stroke: var(--tinta-3); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
 .pep-exp-ponto { fill: var(--azulejo); }
 .pep-imp-ponto { fill: var(--tinta-3); }
 .pep-ano { font-size: 11px; fill: var(--tinta-3); }
@@ -286,7 +286,7 @@
 .cur-luz-grafico { width: 100%; height: auto; display: block; }
 .cur-grelha { stroke: var(--linha); stroke-width: 1; }
 .cur-eixo { font-size: 10px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.cur-luz-capital { fill: none; stroke: var(--azulejo); stroke-width: 2.4; stroke-linejoin: round; }
+.cur-luz-capital { fill: none; stroke: var(--azulejo); stroke-width: 3.8; stroke-linejoin: round; }
 .cur-luz-lisboa { fill: none; stroke: var(--tinta-3); stroke-width: 1.8; stroke-dasharray: 4 3; }
 .cur-luz-ponto { fill: var(--azulejo); }
 .cur-luz .cur-nota i { display: inline-block; width: 16px; height: 0; margin: 0 6px 0 0; vertical-align: 3px; border-top: 2.5px solid var(--azulejo); }

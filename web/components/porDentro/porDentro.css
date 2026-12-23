@@ -10,7 +10,7 @@
 .efi-filtro .lista-botao-valor { max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .efi-filtro[data-mudado] .lista-botao-valor { color: var(--azulejo); }
 .efi-lado { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 11px; border: 1px solid var(--linha); border-radius: 999px; background: none; color: var(--tinta-2); font: inherit; font-size: 0.86rem; cursor: pointer; transition: background-color 0.16s, color 0.16s, border-color 0.16s, scale 0.12s; }
-.efi-lado svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.efi-lado svg { fill: none; stroke: currentColor; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
 .efi-lado:hover { border-color: var(--tinta-3); color: var(--tinta); } .efi-lado:active { scale: 0.96; }
 .efi-lado[aria-pressed="true"] { background: var(--azulejo); border-color: var(--azulejo); color: var(--pedra); }
 .efi-repor { min-height: 34px; padding: 5px 2px; border: 0; background: none; color: var(--azulejo); font: inherit; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

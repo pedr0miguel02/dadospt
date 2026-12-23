@@ -12,16 +12,16 @@ export interface Estilo {
 }
 
 const PAISES: Record<string, Estilo> = {
-  pt: { cor: "var(--s-pt)", espessura: 2.5, ordem: 10 },
-  es: { cor: "var(--s-es)", espessura: 1.75, ordem: 5 },
-  eu27_2020: { cor: "var(--tinta)", traco: "6 4", espessura: 1.75, ordem: 6 },
-  ea: { cor: "var(--tinta-2)", traco: "12 5", espessura: 2, ordem: 6 },
-  ea20: { cor: "var(--tinta-2)", traco: "12 5", espessura: 2, ordem: 6 },
-  ea21: { cor: "var(--tinta-2)", traco: "12 5", espessura: 2, ordem: 6 },
+  pt: { cor: "var(--s-pt)", espessura: 4.25, ordem: 10 },
+  es: { cor: "var(--s-es)", espessura: 2.6, ordem: 5 },
+  eu27_2020: { cor: "var(--tinta)", traco: "6 4", espessura: 2.6, ordem: 6 },
+  ea: { cor: "var(--tinta-2)", traco: "12 5", espessura: 2.4, ordem: 6 },
+  ea20: { cor: "var(--tinta-2)", traco: "12 5", espessura: 2.4, ordem: 6 },
+  ea21: { cor: "var(--tinta-2)", traco: "12 5", espessura: 2.4, ordem: 6 },
 };
 
-const REGIAO: Estilo = { cor: "var(--s-regiao)", espessura: 1.25, ordem: 2 };
-const OUTRO: Estilo = { cor: "var(--tinta-3)", espessura: 1.25, ordem: 1 };
+const REGIAO: Estilo = { cor: "var(--s-regiao)", espessura: 1.6, ordem: 2 };
+const OUTRO: Estilo = { cor: "var(--tinta-3)", espessura: 1.6, ordem: 1 };
 
 /** Código da entidade a partir do id da série (o sufixo das variantes). */
 export function codigoEntidade(id: string): string {
@@ -58,12 +58,12 @@ export function estiloDe(id: string, principal = false, grupo?: string, idsGrupo
   const c = codigoEntidade(id);
   if (grupo && /regi/i.test(grupo)) return REGIAO;
   if (PAISES[c]) return PAISES[c];
-  if (lugar !== undefined) return { cor: CORES_ESCOLHA[lugar % MAX_ESCOLHA], espessura: 1.75, ordem: 5 };
+  if (lugar !== undefined) return { cor: CORES_ESCOLHA[lugar % MAX_ESCOLHA], espessura: 2.6, ordem: 5 };
   if (grupo && /europa/i.test(grupo)) return OUTRO;
   const ocupadas = new Set(idsGrupo.map(codigoEntidade).filter((x) => PAISES[x]).map((x) => PAISES[x].cor));
   const livres = SLOTS.filter((cor) => !ocupadas.has(cor));
   const k = idsGrupo.filter((x) => !PAISES[codigoEntidade(x)]).indexOf(id);
-  if (k >= 0 && k < livres.length) return { cor: livres[k], espessura: 1.75, ordem: 5 };
+  if (k >= 0 && k < livres.length) return { cor: livres[k], espessura: 2.6, ordem: 5 };
   return OUTRO;
 }
 

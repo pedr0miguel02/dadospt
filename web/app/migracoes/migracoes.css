@@ -47,7 +47,7 @@
 /* Linhas */
 .mg-linhas { width: 100%; height: auto; overflow: visible; }
 .mg-eixo { stroke: var(--linha); stroke-width: 1; }
-.mg-linha { fill: none; stroke: var(--c, var(--azulejo)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.mg-linha { fill: none; stroke: var(--c, var(--azulejo)); stroke-width: 4.2; stroke-linejoin: round; stroke-linecap: round; }
 .mg-area { fill: color-mix(in srgb, var(--c, var(--azulejo)) 14%, transparent); }
 .mg-fim { fill: var(--superficie); stroke: var(--c, var(--azulejo)); stroke-width: 2.4; }
 .mg-rotulo { font-size: 13px; font-weight: 600; fill: var(--tinta); font-variant-numeric: tabular-nums; }

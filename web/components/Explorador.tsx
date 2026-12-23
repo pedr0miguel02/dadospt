@@ -934,7 +934,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
                         y={Math.min(y0, y1)}
                         width={w}
                         height={Math.max(0.5, Math.abs(y1 - y0))}
-                        rx={Math.min(3, w / 4)}
+                        rx={Math.min(9, w / 2)}
                         fill={l.estilo.cor}
                         fillOpacity={pt[2] ? 0.45 : 1}
                       />
@@ -962,7 +962,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
                       className={reduzido || l.estilo.traco ? "aparecer" : "desenho"}
                       fill="none"
                       stroke={realce ? "var(--destaque)" : l.estilo.cor}
-                      strokeWidth={realce ? 2.5 : l.estilo.espessura}
+                      strokeWidth={realce ? 3 : l.estilo.espessura}
                       strokeDasharray={l.estilo.traco}
                       strokeLinejoin="round"
                       strokeLinecap="round"
@@ -979,6 +979,18 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
                     {c.isolados.map((pt) => (
                       <circle key={pt[0]} className="aparecer" cx={x(meio(pt[0], l.freq))} cy={y(pt[1] as number)} r={Math.max(2.5, l.estilo.espessura + 0.5)} fill={l.estilo.cor} />
                     ))}
+                  </g>
+                );
+              })}
+              {/* A agulha do último valor: marca o agora, como na abertura do site */}
+              {tipo === "linhas" && linhas.filter((l) => l.principal).map((l) => {
+                const u = [...l.pontos].reverse().find((q) => q[1] !== null);
+                if (!u) return null;
+                const cx = x(meio(u[0], l.freq)), cy = y(u[1] as number), base = y(Math.min(Math.max(0, dom.y0), dom.y1));
+                return (
+                  <g key={`agora-${chaveDados}-${l.id}`} className="agora aparecer" style={{ color: l.estilo.cor }}>
+                    {Math.abs(base - cy) > 16 && <line x1={cx} x2={cx} y1={base + (cy < base ? -3 : 3)} y2={cy + (cy < base ? 9 : -9)} />}
+                    <circle className="agora-halo" cx={cx} cy={cy} r={12} /><circle className="agora-ponto" cx={cx} cy={cy} r={6.5} />
                   </g>
                 );
               })}

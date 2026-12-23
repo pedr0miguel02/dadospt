@@ -8,6 +8,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 
 import { ListaPendente } from "@/components/ListaPendente";
+import { Mosaico, type CorMosaico } from "@/components/graficos/Mosaico";
 import { Seletor } from "@/components/Seletor";
 import { numero, numeroComSinal } from "@/lib/formato";
 import {
@@ -749,7 +750,9 @@ function Inverso({ base, onUsar }: { base: Omit<Pessoa, "bruto">; onUsar: (v: nu
   );
 }
 
-type Parte = { chave: string; nome: string; cor: string; valor: number };
+type Parte = { chave: string; nome: string; mz: CorMosaico; valor: number };
+/** Quanto vale cada azulejo: a quantia redonda que dá à volta de cem. */
+const pecaPara = (total: number) => [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].reduce((a, b) => (Math.abs(Math.log(total / b / 100)) < Math.abs(Math.log(total / a / 100)) ? b : a));
 
 /** Para onde vai o dinheiro: o gasto total da empresa, repartido entre o trabalhador e o Estado. */
 function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEmpresa: number }) {
@@ -757,17 +760,19 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
   const v = vista === "ano" ? ano : mes;
   const total = v.custoEmpresa || 1;
   const dinheiro = v.alimentacao - v.cartao;
-  const partes: Parte[] = [
-    { chave: "liquido", nome: "Remuneração líquida", cor: "var(--din-conta)", valor: v.naConta - dinheiro },
-    { chave: "alim-dinheiro", nome: "Subsídio de alimentação (remuneração)", cor: "var(--din-cartao)", valor: dinheiro },
-    { chave: "alim-cartao", nome: "Subsídio de alimentação (cartão)", cor: "var(--din-cartao)", valor: v.cartao },
-    { chave: "outros", nome: "Outros descontos (quotas sindicais e outros)", cor: "var(--din-outros)", valor: v.outros },
-    { chave: "irs", nome: "IRS retido na fonte", cor: "var(--din-irs)", valor: v.irs },
-    { chave: "ss", nome: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, cor: "var(--din-ss)", valor: v.ss },
-    { chave: "ss-empresa", nome: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, cor: "var(--din-ss-empresa)", valor: v.ssEmpresa },
-  ].filter((p) => p.valor > 0.004);
+  const todas: Parte[] = [
+    { chave: "liquido", nome: "Remuneração líquida", mz: "azul", valor: v.naConta - dinheiro },
+    { chave: "alim-dinheiro", nome: "Subsídio de alimentação (remuneração)", mz: "palido", valor: dinheiro },
+    { chave: "alim-cartao", nome: "Subsídio de alimentação (cartão)", mz: "palido", valor: v.cartao },
+    { chave: "outros", nome: "Outros descontos (quotas sindicais e outros)", mz: "cinza", valor: v.outros },
+    { chave: "irs", nome: "IRS retido na fonte", mz: "coral", valor: v.irs },
+    { chave: "ss", nome: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, mz: "marinho", valor: v.ss },
+    { chave: "ss-empresa", nome: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, mz: "amarelo", valor: v.ssEmpresa },
+  ];
+  const partes = todas.filter((p) => p.valor > 0.004);
   const trabalhador = v.naConta + v.cartao;
-  const pctTrab = ((trabalhador + v.outros) / total) * 100;
+  const peca = pecaPara(total);
+  const [em, setEm] = useState<string | null>(null);
   const pctEstado = (v.estado / total) * 100;
   return (
     <section className="sim-secao" aria-labelledby="sim-destino">
@@ -807,30 +812,16 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
             <dd className="numero-nota">{numero(pctEstado, 1)} % do gasto total</dd>
           </div>
         </dl>
-        <div>
-          <div className="sim-destino-grupos" aria-hidden="true" style={{ gridTemplateColumns: `${pctTrab}fr ${pctEstado}fr` }}>
-            <span>Trabalhador</span>
-            <span>Estado</span>
-          </div>
-          <div
-            className="sim-destino-barra"
-            role="img"
-            aria-label={`De ${euros(v.custoEmpresa)} de gasto total da empresa: ${partes.map((p) => `${p.nome}, ${euros(p.valor)}`).join("; ")}.`}
-          >
-            {partes.map((p) => {
-              const pct = (p.valor / total) * 100;
-              return (
-                <span key={p.chave} data-parte={p.chave} style={{ width: `${pct}%`, background: p.cor }} title={`${p.nome}: ${euros(p.valor)} (${numero(pct, 1)} %)`}>
-                  {pct >= 7.5 && <em>{numero(pct, 0)} %</em>}
-                </span>
-              );
-            })}
-          </div>
-        </div>
+        <Mosaico
+          partes={partes.map((p) => ({ id: p.chave, nome: p.nome, valor: p.valor, cor: p.mz, dica: `${p.nome}: ${euros(p.valor)} (${numero((p.valor / total) * 100, 1)} %)` }))}
+          peca={peca} linhas={6} linhasTelemovel={10} destaque={em} aoPassar={setEm}
+          rotulo={`De ${euros(v.custoEmpresa)} de gasto total da empresa: ${partes.map((p) => `${p.nome}, ${euros(p.valor)}`).join("; ")}.`}
+        />
+        <p className="sim-destino-peca">Cada azulejo são {numero(peca, 0)}&nbsp;€.</p>
         <ul className="sim-destino-legenda">
           {partes.map((p) => (
-            <li key={p.chave}>
-              <span className="sim-destino-cor" style={{ background: p.cor }} aria-hidden="true" />
+            <li key={p.chave} data-apagado={(em && em !== p.chave) || undefined} onPointerEnter={() => setEm(p.chave)} onPointerLeave={() => setEm(null)}>
+              <span className="sim-destino-cor" style={{ background: `var(--mz-${p.mz})` }} aria-hidden="true" />
               <span className="sim-destino-nome">{p.nome}</span>
               <span className="sim-destino-valor">{euros(p.valor)}</span>
               <span className="sim-destino-pct">{numero((p.valor / total) * 100, 1)} %</span>

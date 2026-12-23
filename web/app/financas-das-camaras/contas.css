@@ -31,7 +31,7 @@
 .hc-parte .hc-nome { padding-left: 21px; font-weight: 450; font-size: 0.86rem; color: var(--tinta-2); }
 .hc-mini { position: relative; display: block; height: 30px; } .hc-parte .hc-mini { height: 22px; }
 .hc-mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hc-mini-area { fill: color-mix(in srgb, var(--gc) 24%, transparent); } .hc-mini-linha { fill: none; stroke: var(--gc); stroke-width: 1.8; stroke-linejoin: round; }
+.hc-mini-area { fill: color-mix(in srgb, var(--gc) 24%, transparent); } .hc-mini-linha { fill: none; stroke: var(--gc); stroke-width: 2.9; stroke-linejoin: round; }
 .hc-mini i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border: 1.5px solid var(--pedra); border-radius: 50%; background: var(--gc); }
 .hc-valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hc-parte .hc-valor { font-weight: 560; }
