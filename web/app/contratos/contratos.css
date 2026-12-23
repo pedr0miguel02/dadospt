@@ -65,5 +65,6 @@
 .ct-portas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; margin: 4px 0 30px; } .ct-portas .ct-lupa { margin: 0; max-width: none; }
 .ct-lupa { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 18px; max-width: 760px; margin: 4px 0 30px; padding: 16px 22px; border-radius: 18px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha); color: var(--tinta-2); text-decoration: none; line-height: 1.45; transition: box-shadow 0.2s ease; } .ct-lupa:hover { box-shadow: 0 0 0 1.5px var(--azulejo); } .ct-lupa:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
 .ct-lupa b { display: block; font-size: 1.15rem; color: var(--azulejo); } .ct-lupa svg { width: 48px; height: 48px; fill: none; stroke: var(--azulejo); stroke-width: 3.5; stroke-linecap: round; transition: rotate 0.35s var(--curva); } .ct-lupa:hover svg { rotate: -12deg; }
+.ct-natal { grid-column: 1 / -1; background: linear-gradient(100deg, #0a1328, #16244a); color: #c3cee6; box-shadow: none; } .ct-natal b { color: #ffe08a; } .ct-natal svg { stroke: #f7c548; } .ct-natal:hover { box-shadow: 0 0 0 2px #f7c548; }
 
 .ct-municipios { display: grid; gap: 20px; } .ct-vazio { margin: 0; padding: 22px 0; border-top: 1px solid var(--linha); color: var(--tinta-2); }

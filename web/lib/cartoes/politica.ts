@@ -19,6 +19,7 @@ import { dadosAutarquias, anosDivida, financasDaCamara } from "../autarquias";
 import type { CartaoPartilha, ItemBarra, ItemLista, ItemNumero, PartidoHemiciclo, SegmentoFaixa } from "../cartaoPartilha";
 import { historicoDaCamara, rubricaEmTodas } from "../contasLongas";
 import { dadosContratos } from "../contratos";
+import { dadosNatal, somaEpoca } from "../natal";
 import { dadosDemocracia } from "../democracia";
 import { autarquicas, nacionais, regionais, resumoAutarquicas, type TipoNacional } from "../eleicoes";
 import { candidaturas, dataPorExtenso, participacao, sobreValidos, type Candidatura } from "../eleicoesCalc";
@@ -28,7 +29,7 @@ import { dadosOrcamento } from "../orcamento";
 import { contasPorGrupo, daEsquerdaParaADireita, dadosGoverno, dadosParlamento, ePrimeiroMinistro, resumoLegislatura } from "../parlamento";
 import { ordemEspetro, partido } from "../partidos";
 import { dadosPresidencia, PRESIDENTES } from "../presidente";
-import { DISTRITOS } from "../territorio";
+import { concelhos, DISTRITOS } from "../territorio";
 import { lista, n0 } from "./comum";
 
 const TEM_SIMBOLO = new Set(Object.keys(SIMBOLOS as Record<string, unknown>));
@@ -446,6 +447,29 @@ export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
         { rotulo: "Ajustes diretos", valor: n0(ad.length), detalhe: `No valor de ${euros(ad.reduce((t, c) => t + c[5], 0))}` },
       ] },
       { tipo: "barras", coluna: "Os maiores contratos", itens: topo },
+    ] },
+  };
+}
+
+/** Os contratos de Natal da última época: quantos, quanto, os tipos de despesa e os concelhos com mais. */
+export async function cartaoNatal(): Promise<CartaoPartilha | null> {
+  const d = await dadosNatal();
+  if (!d) return null;
+  const u = d.epocas.length - 1, [q, v] = somaEpoca(d.totais[u]), [qa, va] = somaEpoca(d.totais[u - 1]), nomes = new Map((await concelhos()).map((c) => [c.codigo, c.nome]));
+  const onde = Object.entries(d.pais.epocas[d.epocas[u]].mapa).sort((a, b) => b[1][1] - a[1][1]);
+  return {
+    titulo: `Quanto custa o Natal de ${d.epocas[u]}`,
+    subtitulo: `O que o Estado e as autarquias contrataram para o Natal, em contratos publicados no Portal BASE até ${dataLonga(d.ate)}.`,
+    fonte: "Fonte: IMPIC, Portal BASE",
+    endereco: "lusometro.pt/contratos/natal",
+    ficheiro: `contratos-de-natal-${d.epocas[u]}`,
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Valor contratado", ...partesEuros(v), detalhe: `${euros(va)} no Natal de ${d.epocas[u - 1]}` },
+        { rotulo: "Contratos", valor: n0(q), detalhe: `${n0(qa)} no Natal de ${d.epocas[u - 1]}` },
+        { rotulo: "Concelhos", valor: n0(onde.length), detalhe: "Com contratos de Natal" },
+      ] },
+      { tipo: "barras", coluna: "Os concelhos com mais despesa contratada", itens: onde.slice(0, 8).map(([k, x]) => ({ nome: nomes.get(k) ?? k, valor: x[1], texto: euros(x[1]), detalhe: `${n0(x[0])} contratos` })) },
     ] },
   };
 }

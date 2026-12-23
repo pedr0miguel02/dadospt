@@ -100,7 +100,7 @@ function compativel(c: { distrito: string }, nuts: string): boolean {
 }
 
 /** As chaves possíveis de um município: "calheta - sao jorge" pode ser "Calheta de São Jorge" ou "Calheta". */
-function chavesDoMunicipio(nome: string): string[] {
+export function chavesDoMunicipio(nome: string): string[] {
   const limpo = nome.replace(/^\s*-\s*/, "").replace(/\s*\(.*\)$/, "");
   return [...new Set([chaveConcelho(limpo.replace(/\s+-\s+/, " de ")), chaveNome(limpo)])];
 }

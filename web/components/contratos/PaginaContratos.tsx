@@ -102,6 +102,10 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M30 30l12 12" /></svg>
         <span><b>Contratos à lupa</b>Preços encostados ao limite da lei, as mesmas empresas nas mesmas entidades, concursos com um só concorrente. Procure uma câmara, um hospital ou uma empresa.</span>
       </Link>
+      <Link href="/contratos/natal" className="ct-lupa ct-natal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l9 12h-5l8 10h-6l9 11H9l9-11h-6l8-10h-5zM24 38v6" /></svg>
+        <span><b>Quanto custa o Natal</b>As luzes, as festas, os cabazes e os almoços que cada concelho contratou, desde 2012, com um enfeite por contrato.</span>
+      </Link>
       </div>
 
       <dl className="governo-numeros oe-numeros">

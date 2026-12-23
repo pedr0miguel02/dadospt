@@ -17,6 +17,18 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Quanto custa o Natal (23 de dezembro de 2026)
+
+- **Página nova, `/contratos/natal`**. Portal BASE, desde 2012: um mapa às escuras com uma lâmpada por concelho, do tamanho do que contratou, e
+  uma árvore com um enfeite por contrato (forma e cor pelo tipo, área pelo valor); os fios de luzes por tipo e época; os dias em que se assina;
+  quem compra e quem vende.
+- `pipeline/contratos_natal.py` → `data/contratos/natal.json`, na mesma passagem de `contratos_lupa.py` pelos três últimos anos; os anteriores
+  ficam como estavam (o último elemento de cada contrato é o ano do ficheiro). Entra o que tem «Natal» no objeto; ficam de fora pré-natal, férias,
+  refeições escolares, voos e pessoas chamadas Natal. O tipo sai das palavras do objeto, por ordem fixa.
+- **Uma câmara que só registou «Portugal» conta no seu concelho** (`daCamara`, em `web/lib/natal.ts`); as outras entidades sem concelho ficam só no
+  total do país, como as iluminações da Madeira, contratadas pelo Governo Regional.
+- Os contratos com pessoas singulares saem sem nome e sem objeto.
+
 ## Minas, pedreiras e centrais elétricas (23 de dezembro de 2026)
 
 - **Página nova, `/minas`**. DGEG, camadas em dados abertos (CC BY 4.0): concessões e pedidos de minas com os elementos no lugar da tabela
