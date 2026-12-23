@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Dois séculos de governos (23 de dezembro de 2026)
+
+- **Página nova, `/chefes-do-governo`**. Todos os chefes do Governo desde a revolução de 1820: uma linha por década, cortada em cada mudança;
+  quem governava num dia à escolha; quanto durou cada um, por regime; quem somou mais tempo.
+- `pipeline/chefes_governo.py` → `data/temas/chefes-governo.json`, uma vez por mês, do Portal do Governo, até 25 de abril de 1974. Daí em diante
+  usam-se os governos de `web/lib/democracia.ts`. A mesma pessoa aparece na fonte com nomes diferentes: `PESSOAS` junta-os, e **um nome novo faz a
+  recolha falhar de propósito**. O endereço tem o número do Governo (`gc25`): muda quando houver outro.
+- Os ministros e secretários de Estado de todos os governos não se fizeram: o arquivo histórico do Portal do Governo não responde.
+
 ## Quanto custa o Natal (23 de dezembro de 2026)
 
 - **Página nova, `/contratos/natal`**. Portal BASE, desde 2012: um mapa às escuras com uma lâmpada por concelho, do tamanho do que contratou, e

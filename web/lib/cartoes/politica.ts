@@ -20,6 +20,8 @@ import type { CartaoPartilha, ItemBarra, ItemLista, ItemNumero, PartidoHemiciclo
 import { historicoDaCamara, rubricaEmTodas } from "../contasLongas";
 import { dadosContratos } from "../contratos";
 import { dadosNatal, somaEpoca } from "../natal";
+import { dadosChefes } from "../chefes";
+import { duracao } from "../chefesTipos";
 import { dadosDemocracia } from "../democracia";
 import { autarquicas, nacionais, regionais, resumoAutarquicas, type TipoNacional } from "../eleicoes";
 import { candidaturas, dataPorExtenso, participacao, sobreValidos, type Candidatura } from "../eleicoesCalc";
@@ -447,6 +449,28 @@ export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
         { rotulo: "Ajustes diretos", valor: n0(ad.length), detalhe: `No valor de ${euros(ad.reduce((t, c) => t + c[5], 0))}` },
       ] },
       { tipo: "barras", coluna: "Os maiores contratos", itens: topo },
+    ] },
+  };
+}
+
+/** Os chefes do Governo desde 1820: quantos e quem somou mais tempo. */
+export function cartaoChefes(): CartaoPartilha | null {
+  const d = dadosChefes();
+  if (!d) return null;
+  const rep = d.regimes.find((r) => r.id === "republica")!;
+  return {
+    titulo: "Quem mais tempo chefiou o Governo",
+    subtitulo: "Os chefes do Governo de Portugal desde a revolução de 1820 e o tempo que somaram no cargo.",
+    fonte: "Fonte: Portal do Governo",
+    endereco: "lusometro.pt/chefes-do-governo",
+    ficheiro: "chefes-do-governo",
+    visual: { tipo: "compor", partes: [
+      { tipo: "numeros", colunas: 3, itens: [
+        { rotulo: "Chefes do Governo", valor: n0(d.pessoas.length), detalhe: "Pessoas diferentes desde 1820" },
+        { rotulo: "Primeira República", valor: n0(rep.pessoas), detalhe: "Pessoas em 16 anos" },
+        { rotulo: "Mulheres", valor: "1", detalhe: "Maria de Lourdes Pintasilgo" },
+      ] },
+      { tipo: "barras", coluna: "Tempo no cargo", itens: d.pessoas.slice(0, 9).map((p) => ({ nome: p.nome, valor: p.dias, texto: duracao(p.dias).replace(/ e \d+ dias?$/, ""), detalhe: p.vezes > 1 ? `${p.vezes} passagens` : "1 passagem" })) },
     ] },
   };
 }

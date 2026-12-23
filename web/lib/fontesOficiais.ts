@@ -42,7 +42,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   // Política, Estado e autarquias
   { id: "AR", nome: "Assembleia da República", url: "https://www.parlamento.pt", grupo: "estado", texto: "Deputados, iniciativas, votações e agenda do Parlamento, e as votações do Orçamento do Estado." },
   { id: "PR", nome: "Presidência da República", url: "https://www.presidencia.pt", grupo: "estado", texto: "Promulgações, vetos e diplomas à espera de decisão do Presidente." },
-  { id: "Governo", nome: "Portal do Governo", url: "https://www.portugal.gov.pt", grupo: "estado", texto: "A composição do Governo." },
+  { id: "Governo", nome: "Portal do Governo", url: "https://www.portugal.gov.pt", grupo: "estado", texto: "A composição do Governo e os chefes do Governo desde 1820." },
   { id: "MAI", nome: "Ministério da Administração Interna", url: "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx", grupo: "estado", texto: "Os resultados de todas as eleições, desde 1975." },
   { id: "TC", nome: "Tribunal Constitucional", url: "https://www.tribunalconstitucional.pt/tc/partidos.html", grupo: "estado", texto: "O registo dos partidos políticos: nomes, siglas e símbolos." },
   { id: "DGO", nome: "Entidade Orçamental (Direção-Geral do Orçamento)", url: "https://www.dgo.gov.pt", grupo: "estado", texto: "O Orçamento do Estado em números, publicado em dados.gov.pt." },
