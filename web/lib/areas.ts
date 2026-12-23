@@ -207,6 +207,7 @@ export function areas(): Area[] {
           { href: "/contratos/concursos", nome: "Concursos abertos", icone: "calendario", resumo: "Os concursos públicos que ainda recebem propostas, com prazos, preço base e lotes." },
           { href: "/contratos/alteracoes", nome: "Alterações a contratos", icone: "comparar", resumo: "Os contratos que mudaram de preço ou de prazo depois de assinados, e porquê." },
           { href: "/contratos/natal", nome: "Contratos de Natal", icone: "cultura-e-desporto", resumo: "As luzes, as festas e os cabazes de Natal que cada concelho contratou, desde 2012." },
+          { href: "/contratos/passagem-de-ano", nome: "Contratos da passagem de ano", icone: "cultura-e-desporto", resumo: "O fogo de artifício, os concertos e os palcos da noite de 31 de dezembro, desde 2012." },
         ] },
       ],
     },

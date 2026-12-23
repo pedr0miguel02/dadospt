@@ -20,7 +20,8 @@ casos que a lei prevê, e os registos do BASE podem ter erros. Aqui só se conta
 Pessoas singulares nunca aparecem pelo nome (a regra de contratos.py).
 
 Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json, rede.json e recentes.json (os últimos três anos). Na mesma
-passagem recolhem-se os concursos (contratos_anuncios.py), as alterações a contratos (contratos_alteracoes.py) e os contratos de Natal (contratos_natal.py).
+passagem recolhem-se os concursos (contratos_anuncios.py), as alterações a contratos (contratos_alteracoes.py) e os contratos de Natal (contratos_natal.py)
+e da passagem de ano (contratos_ano_novo.py).
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import contratos_alteracoes, contratos_anuncios, contratos_natal
+from . import contratos_alteracoes, contratos_ano_novo, contratos_anuncios, contratos_natal
 from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos
 from .contratos_alteracoes import Alteracoes
 from .contratos_anuncios import Ligacoes
@@ -551,6 +552,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     linhas: list[tuple] = []
     recentes, ligacoes, alteracoes = Recentes(), Ligacoes(), None
     natal = contratos_natal.Natal(contratos_natal.ler_guardado(PASTA), tuple(ultimos))
+    ano_novo = contratos_ano_novo.AnoNovo(contratos_ano_novo.ler_guardado(PASTA), tuple(ultimos))
     if mudou:
         # Se o ficheiro das alterações falhar, o resto segue e fica a versão anterior
         try:
@@ -563,7 +565,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
             destino = (pasta / f"{ano}.zip") if pasta else Path(tmp) / f"{ano}.zip"
             if not destino.exists():
                 destino.write_bytes(cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO_ZIP).conteudo or b"")
-            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos, tuple(x for x in (recentes, ligacoes, natal, alteracoes) if x))
+            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos, tuple(x for x in (recentes, ligacoes, natal, ano_novo, alteracoes) if x))
         if resumo["n"] < 1000:
             raise ValueError(f"contratos de {ano}: só {resumo['n']}")
         anos[ano] = resumo
@@ -577,6 +579,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         _gravar(REDE, {**base, **s["rede"]})
         _gravar(RECENTES, {**base, **recentes.resumo()})
         _gravar(PASTA / "natal.json", {**base, "ate": recentes.ultimo, **natal.resumo()})
+        _gravar(PASTA / contratos_ano_novo.FICHEIRO, {**base, "ate": recentes.ultimo, **ano_novo.resumo()})
         try:
             contratos_anuncios.recolher(cliente, PASTA, base, ligacoes, pasta_anuncios)
         except Exception as e:  # noqa: BLE001

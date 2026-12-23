@@ -12,10 +12,11 @@ import { CATEGORIAS_NATAL, type ContratoNatal, type EpocaNatal, type LinhaNatal,
 import { codigosDosLocais, frase } from "./recentes";
 import { concelhos } from "./territorio";
 
-interface Bruto {
+export interface BrutoFestas {
   ate: string; atualizado: string; url: string; categorias: string[]; nomes: [string, string][]; locais: string[];
-  contratos: [string, string, string, number, number, number, number, number, string, number[], number][];
+  contratos: [string, string, string, number, number, number, number, number, string, number[], number, number?][];
 }
+type Bruto = BrutoFestas;
 export interface DadosNatal {
   ate: string; atualizado: string; url: string;
   epocas: number[];
@@ -31,19 +32,27 @@ export interface DadosNatal {
 }
 const TOPO = 70, LINHAS = 12, PREFIXO = /^(?:munic[ií]pio|c[âa]mara municipal)\s+(?:d[aeo]s?\s+)?/i;
 
+export function lerFestas(ficheiro: string): BrutoFestas | null {
+  const f = path.join(process.cwd(), "..", "data", "contratos", ficheiro);
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as BrutoFestas) : null;
+}
 let cache: DadosNatal | null | undefined;
 export async function dadosNatal(): Promise<DadosNatal | null> {
   if (cache !== undefined) return cache;
-  const f = path.join(process.cwd(), "..", "data", "contratos", "natal.json");
-  if (!existsSync(f)) return (cache = null);
-  const d = JSON.parse(readFileSync(f, "utf-8")) as Bruto, codigos = await codigosDosLocais(d.locais), ultima = Number(d.ate.slice(0, 4)) - (Number(d.ate.slice(5, 7)) <= 9 ? 1 : 0);
-  const cat = d.categorias.map((c) => CATEGORIAS_NATAL.findIndex((x) => x.id === c)), N = CATEGORIAS_NATAL.length;
+  const d = lerFestas("natal.json");
+  return (cache = d && (await arrumarFestas(d, CATEGORIAS_NATAL.map((c) => c.id), "12-25")));
+}
+
+/** Arruma os contratos de uma festa por época, tipo, concelho e dia. `festa`: o dia a partir do qual a publicação já vem depois. Também serve a passagem de ano (lib/passagem.ts). */
+export async function arrumarFestas(d: BrutoFestas, tipos: readonly string[], festa: string): Promise<DadosNatal> {
+  const codigos = await codigosDosLocais(d.locais), ultima = Number(d.ate.slice(0, 4)) - (Number(d.ate.slice(5, 7)) <= 9 ? 1 : 0);
+  const cat = d.categorias.map((c) => tipos.indexOf(c)), N = tipos.length;
   // Cada entidade com um só nome: o que mais vezes aparece com o seu NIF
   const usos = new Map<string, Map<string, number>>();
   for (const c of d.contratos) for (const i of [c[5], c[6]]) if (i >= 0) { const [k, n] = d.nomes[i], m = usos.get(k) ?? usos.set(k, new Map()).get(k)!; m.set(arrumarNome(n), (m.get(arrumarNome(n)) ?? 0) + 1); }
   const nome = new Map([...usos].map(([k, m]) => [k, [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt"))[0][0]]));
   const epocas = Array.from({ length: ultima - 2011 }, (_, i) => 2012 + i), linhas = d.contratos.filter((c) => c[3] >= 2012 && c[3] <= ultima);
-  const limpo = (c: Bruto["contratos"][number]): ContratoNatal => [c[0], c[2] || c[1], c[3], cat[c[4]], c[7], nome.get(d.nomes[c[5]][0])!, c[6] < 0 ? (c[6] as -1 | -2 | -3) : nome.get(d.nomes[c[6]][0])!, frase(c[8])];
+  const limpo = (c: Bruto["contratos"][number]): ContratoNatal => [c[0], c[2] || c[1], c[3], cat[c[4]], c[7], nome.get(d.nomes[c[5]][0])!, c[6] < 0 ? (c[6] as -1 | -2 | -3) : nome.get(d.nomes[c[6]][0])!, frase(c[8]), ...((c[11] ? [1] : []) as [1?])];
   const ordenar = (m: Map<string, { v: number; n: number; q: Set<string> }>, quem: boolean): LinhaNatal[] => [...m].sort((a, b) => b[1].v - a[1].v).slice(0, LINHAS).map(([k, x]) => [nome.get(k)!, x.v, x.n, ...(quem ? [x.q.size] : [])] as LinhaNatal);
   const listas = (l: Bruto["contratos"]) => {
     const e = new Map<string, { v: number; n: number; q: Set<string> }>(), m = new Map<string, { v: number; n: number; q: Set<string> }>();
@@ -67,7 +76,7 @@ export async function dadosNatal(): Promise<DadosNatal | null> {
   for (const c of linhas) {
     const t = totais[c[3] - 2012][cat[c[4]]]; t[0]++; t[1] += c[7];
     if (c[2]) { comDia++; const m = c[2].slice(5); if (m >= "10-01" || m <= "01-31") { const x = (dias[m] ??= [0, 0]); x[0]++; x[1] += c[7]; } }
-    if (c[1] >= `${c[3]}-12-25`) publicadosDepois++;
+    if (c[1] >= `${c[3]}-${festa}`) publicadosDepois++;
     const registo = [...new Set(c[9].flatMap((x) => codigos[x] ?? []))], casa = registo.length ? null : daCamara(c[5]), onde = casa ? [casa] : registo;
     if (onde.length === 1) (porConcelho[onde[0]] ??= []).push(limpo(c)); else semConcelho++;
   }
@@ -77,7 +86,7 @@ export async function dadosNatal(): Promise<DadosNatal | null> {
     por[a] = { mapa, maiores: [...l].sort((x, y) => y[7] - x[7]).slice(0, TOPO).map(limpo), ...listas(l) };
   }
   for (const l of Object.values(porConcelho)) l.sort((a, b) => b[2] - a[2] || b[4] - a[4]);
-  return (cache = { ate: d.ate, atualizado: d.atualizado, url: d.url, epocas, totais, pais: { epocas: por, desde: listas(linhas) }, porConcelho, dias, n: linhas.length, comDia, semConcelho, publicadosDepois });
+  return { ate: d.ate, atualizado: d.atualizado, url: d.url, epocas, totais, pais: { epocas: por, desde: listas(linhas) }, porConcelho, dias, n: linhas.length, comDia, semConcelho, publicadosDepois };
 }
 
 export const somaEpoca = (l: [number, number][]) => l.reduce((s, x) => [s[0] + x[0], s[1] + x[1]] as [number, number], [0, 0] as [number, number]);

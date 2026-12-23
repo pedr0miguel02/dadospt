@@ -26,6 +26,19 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## Quanto custa a meia-noite (23 de dezembro de 2026)
+
+- **Página nova, `/contratos/passagem-de-ano`**: 1719 contratos desde 2012. O céu à meia-noite, com um fogo por contrato (área proporcional ao valor, cor e
+  forma pelo tipo de despesa) e a contagem decrescente; o mapa dos concelhos, com os Açores a rebentar depois; uma taça por ano; um mostrador em que
+  cada minuto é um dia antes da meia-noite, com os contratos pelo dia de assinatura; quem contrata e quem vende.
+- `pipeline/contratos_ano_novo.py` → `data/contratos/passagem-de-ano.json`, na mesma leitura dos contratos. Usa a classe de `contratos_natal.py` com
+  outras regras: ficam de fora o fim do ano letivo, o material «até ao final do ano», as campanhas de segurança rodoviária, as viagens e as corridas.
+- **Contratos que juntam festas**: 471 falam também do Natal, do Carnaval ou de outras festas, e o registo não separa as parcelas. Levam uma marca, não
+  entram nos totais e podem juntar-se com um botão. Também estão na página do Natal: os dois totais não se somam.
+- A noite é a de 31 de dezembro do primeiro ano («2025/26»). Um contrato para várias passagens de ano conta inteiro na primeira: o do fogo da Madeira
+  de 2025/26 (2,4 M€) serve também a de 2026/27.
+- `arrumarFestas` (`lib/natal.ts`) arruma os contratos das duas páginas; a do Natal ficou igual.
+
 ## Aviso de falhas das recolhas novas (23 de dezembro de 2026)
 
 - O «Resumo das falhas» passou a ver também os ficheiros das páginas novas (`data/temas` e `parlamento/governos.json`), cada um com o seu prazo.
