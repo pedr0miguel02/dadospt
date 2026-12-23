@@ -6,6 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 
+import { Circular } from "@/components/graficos/Circular";
 import { MapaValores } from "@/components/graficos/MapaValores";
 import { Info } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
@@ -105,11 +106,20 @@ function Contas({ d, k, setK }: { d: DadosCinema; k: number; setK: (k: number) =
 }
 
 function Fitas({ d }: { d: DadosCinema }) {
-  const [medida, setMedida] = useState<"espectadores" | "sessoes" | "receitas">("espectadores"), [so, setSo] = useState<string | null>(null), [caixa, W] = useLargura<HTMLDivElement>(1180), O = d.origem, s = O[medida], f = (v: number) => (medida === "receitas" ? `${n1(v / 1e6)} milhões de euros` : medida === "sessoes" ? `${n0(v)} sessões` : `${n0(v)} espectadores`);
+  const [medida, setMedida] = useState<"espectadores" | "sessoes" | "receitas">("espectadores"), [ano, setAno] = useState(d.origem.anos.length - 1), [so, setSo] = useState<string | null>(null), [caixa, W] = useLargura<HTMLDivElement>(1180), O = d.origem, s = O[medida], f = (v: number) => (medida === "receitas" ? `${n1(v / 1e6)} milhões de euros` : medida === "sessoes" ? `${n0(v)} sessões` : `${n0(v)} espectadores`);
   return (
     <section aria-labelledby="cin-fitas">
       <TituloSeccao id="cin-fitas">{`De onde são os filmes: ${{ espectadores: "quem os foi ver", sessoes: "as sessões", receitas: "o dinheiro dos bilhetes" }[medida]}`}<Info sobre="a origem dos filmes">Cada fita é um ano e cada fotograma tem a largura da parte que coube aos filmes dessa origem. Uma coprodução é um filme feito por empresas de mais do que um país; o INE junta-as à parte e não diz em quais entrou Portugal.</Info></TituloSeccao>
       <div className="cin-comandos"><div data-sem-imagem><Seletor legenda="Medir por" valor={medida} onMudar={(v) => setMedida(v as typeof medida)} opcoes={[{ valor: "espectadores", rotulo: "Espectadores" }, { valor: "sessoes", rotulo: "Sessões" }, { valor: "receitas", rotulo: "Receitas" }]} /></div></div>
+      <div className="cin-bobine">
+        <Circular altura={420} miolo={0.16} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${n1(v * 100)}\u00a0%`} rotulo={`A origem dos filmes em ${O.anos[ano]}: ${ORIGENS.map((o) => `${o.nome}, ${n1((parteDe(s, o.id, ano) / (s.T[ano] ?? 1)) * 100)} %`).join("; ")}`}
+          fatias={ORIGENS.map((o) => { const v = parteDe(s, o.id, ano); return { id: o.id, nome: o.curto ?? o.nome, valor: v, cor: o.cor, dica: `${o.nome}, ${O.anos[ano]}\n${f(v)}\n${n1((v / (s.T[ano] ?? 1)) * 100)} %` }; })} />
+        <div>
+          <p className="cin-bobine-ano">{O.anos[ano]}</p>
+          <p>De cada cem {({ espectadores: "bilhetes", sessoes: "sessões", receitas: "euros de bilheteira" })[medida]}, <b>{n0((parteDe(s, "PT", ano) / (s.T[ano] ?? 1)) * 100)}</b> {medida === "receitas" ? "foram para" : "foram de"} filmes portugueses.</p>
+          <div className="cin-anos" role="radiogroup" aria-label="Ano" data-sem-imagem>{O.anos.map((a, i) => <button key={a} type="button" role="radio" aria-checked={i === ano} onClick={() => setAno(i)}>{a}</button>)}</div>
+        </div>
+      </div>
       <div className="cin-fitas" ref={caixa}>
         {O.anos.map((a, k) => { const T = s.T[k] ?? 1; return (
           <div key={a} className="linha"><b>{a}</b>

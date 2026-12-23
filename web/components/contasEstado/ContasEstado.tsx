@@ -45,7 +45,7 @@ function ReguaSaldos({ dados, k, aoMudar }: { dados: DadosContas; k: number; aoM
         {dados.anos.map((a, i) => (
           <span key={a} className={`cst-saldo${i === k ? " ativo" : ""}${v[i] < 0 ? " neg" : ""}`} data-dica={`Saldo de ${a}: ${v[i] > 0 ? "+" : ""}${pib(v[i])}`}>
             <i style={{ height: `${(Math.abs(v[i]) / max) * 100}%` }} />
-            <small>{i === k || i % 5 === 0 ? a : ""}</small>
+            <small>{i === k || (i % 5 === 0 && Math.abs(i - k) > 4) ? a : ""}</small>
           </span>
         ))}
       </div>

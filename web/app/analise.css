@@ -6,3 +6,5 @@
 .an p { margin: 0; font-size: 0.96rem; line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; } .an strong { font-weight: 570; color: var(--tinta); }
 @media (max-width: 900px) { .an { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .an li { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; } .an b { font-size: 1.3rem; } }
+/* Uma palavra em destaque (em vez de um número) que não cabe na coluna: a linha passa a uma só coluna */
+.an li[data-palavra] { grid-template-columns: minmax(0, 1fr); gap: 2px; }

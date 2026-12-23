@@ -8,12 +8,14 @@ import { useEffect, useMemo, useState } from "react";
 
 import { AreasEmpilhadas } from "@/components/graficos/AreasEmpilhadas";
 import { CodigoDias } from "@/components/graficos/CodigoDias";
+import { Distribuicao, type Vista } from "@/components/graficos/Distribuicao";
 import { MiniAreas } from "@/components/graficos/MiniAreas";
 import { Info } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { acimaDe, diaSemana, extenso, indiceDe, isoDe } from "@/lib/dias";
+import { caixa, type Grupo } from "@/lib/distribuicao";
 import { CORES_URG, type DadosUrgencias, type Dias, type Medida, MEDIDAS_URG, minutos, nomeUrg, REGIOES_URG, TIPOS_URG } from "@/lib/urgenciasTipos";
 import { useAnimado } from "@/lib/useAnimado";
 
@@ -45,7 +47,7 @@ function Dia({ inicio, pais, ultimos, ate }: { inicio: string; pais: Dias; ultim
   useEffect(() => { if (!todas[regiao]) fetch(`/dados/urgencias/${regiao}.json`).then((r) => r.json()).then((x: Dias) => setTodas((t) => ({ ...t, [regiao]: x }))).catch(() => {}); }, [regiao, todas]);
   const escolher = (k: number) => { if (k < 0 || k > fim) return; setDia(k); if (!esperas) fetch("/dados/urgencias/esperas.json").then((r) => r.json()).then(setEsperas).catch(() => {}); };
   const onde = regiao === "pt" ? "no Continente" : regiao === "norte" || regiao === "centro" ? `no ${nomeR}` : regiao === "lisboa" ? `em ${nomeR}` : `no ${nomeR}`;
-  return (
+  return (<>
     <section aria-labelledby="urg-dia">
       <TituloSeccao id="urg-dia">{m.titulo}, {onde}<Info sobre={m.nome.toLowerCase()}>{m.info} O portal publica estes valores desde novembro de 2016, com um ou dois dias de atraso, e corrige-os nas semanas seguintes.</Info></TituloSeccao>
       <div className="urg-comandos" data-sem-imagem>
@@ -71,6 +73,23 @@ function Dia({ inicio, pais, ultimos, ate }: { inicio: string; pais: Dias; ultim
         </div>
         {REGIOES_URG.filter(([id]) => ate[id] < iso).map(([id, nome]) => <p key={id} className="urg-falta">O portal não tem a espera {id === "pt" ? "do Continente" : id === "lisboa" ? `de ${nome}` : `do ${nome}`} depois de {extenso(ate[id])}.</p>)}
       </div>
+    </section>
+    <Meses inicio={inicio} valores={atual[medida]} m={m} onde={onde} dia={dia} aoEscolher={escolher} />
+  </>);
+}
+
+const dos = (m: Medida) => (m === "espera" ? "a espera" : m === "episodios" ? "o número de episódios" : m === "leves" ? "a parte de casos pouco urgentes" : "a parte de internados");
+/** Os mesmos dias, juntos por mês do ano: uma caixa por mês, com a metade dos dias que fica ao centro. */
+function Meses({ inicio, valores, m, onde, dia, aoEscolher }: { inicio: string; valores: (number | null)[]; m: (typeof MEDIDAS_URG)[number]; onde: string; dia: number; aoEscolher: (k: number) => void }) {
+  const [vista, setVista] = useState<Vista>("caixas");
+  const grupos = useMemo((): Grupo[] => { const g: Grupo[] = MESES.map((n, i) => ({ id: String(i), nome: n[0].toUpperCase() + n.slice(1), itens: [] })); valores.forEach((v, k) => { if (v === null) return; const iso = isoDe(inicio, k); g[Number(iso.slice(5, 7)) - 1].itens.push({ id: String(k), nome: extenso(iso), v }); }); return g.filter((x) => x.itens.length); }, [inicio, valores]);
+  const ord = [...grupos].map((g) => ({ n: g.nome.toLowerCase(), v: caixa(g.itens)!.med })).sort((x, y) => y.v - x.v), alto = ord[0], baixo = ord[ord.length - 1];
+  if (!alto || !baixo) return null;
+  return (
+    <section aria-labelledby="urg-meses">
+      <TituloSeccao id="urg-meses">{alto.n[0].toUpperCase() + alto.n.slice(1)} é o mês com {m.id === "espera" ? "mais espera" : m.id === "episodios" ? "mais gente nas urgências" : m.id === "leves" ? "mais casos pouco urgentes" : "mais internados"}, {baixo.n} o que tem menos<Info sobre="estas caixas">Todos os dias desde {extenso(inicio)}, juntos por mês. A caixa tem a metade dos dias que fica ao centro e a agulha é o dia do meio; os riscos vão até aos últimos dias normais; os pontos são dias fora do comum. Compara-se {dos(m.id)}, {onde}. O ponto amarelo é o dia escolhido em cima.</Info></TituloSeccao>
+      <div className="urg-comandos" data-sem-imagem><Seletor legenda="Ver em" valor={vista} onMudar={(v) => setVista(v as Vista)} opcoes={[{ valor: "caixas", rotulo: "Caixas" }, { valor: "violinos", rotulo: "Violinos" }]} /></div>
+      <Distribuicao key={vista} grupos={grupos} vista={vista} formatar={m.formatar} comUnidade={m.formatar} itens="dias" umItem="dia" rotulo={`${m.nome} ${onde}, em cada mês do ano`} destaque={String(dia)} aoEscolher={(id) => aoEscolher(Number(id))} />
     </section>
   );
 }

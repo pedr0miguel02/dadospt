@@ -235,7 +235,7 @@
 .pp-mar, .pp-viz, .pp-pais, .pp-sat-veu { transition: fill 0.45s var(--curva), stroke 0.45s var(--curva); }
 .pp-vistas {
   position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 999px;
-  background: color-mix(in srgb, var(--superficie) 78%, transparent); backdrop-filter: blur(12px) saturate(160%);
+  background: var(--superficie);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 10%, transparent), 0 6px 18px -10px rgba(0, 0, 0, 0.45);
 }
 .pp-vistas button {
@@ -246,7 +246,6 @@
 .pp-vistas button:active { transform: scale(0.96); }
 .pp-vistas button[aria-checked="true"] { background: var(--tinta); color: var(--superficie); }
 .pp-vistas button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
-@media (prefers-reduced-transparency: reduce) { .pp-vistas { background: var(--superficie); backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { .pp-sat, .pp-mar, .pp-viz, .pp-pais { transition: none; } }
 @container (max-width: 480px) { .pp-vistas { top: 8px; right: 8px; } .pp-vistas button { padding: 5px 9px; font-size: 0.74rem; } }
 

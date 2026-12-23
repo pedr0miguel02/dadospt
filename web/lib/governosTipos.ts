@@ -1,7 +1,11 @@
 /** Os membros dos Governos desde 2015 (Portal do Governo). */
 export interface Cargo { nome: string; sexo: "F" | "M" | null; tipo: "pm" | "ministro" | "se"; cargo: string; area: string; inicio: string; fim: string | null; url: string }
 export interface Governo { codigo: string; nome: string; inicio: string; fim: string | null; membros: Cargo[] }
-export interface DadosGovernos { atualizado: string; governos: Governo[] }
+export interface DadosGovernos {
+  atualizado: string; governos: Governo[];
+  /** Nome → caminho da fotografia oficial que o site já tem. Quem não está aqui aparece com as iniciais. */
+  fotos: Record<string, string>;
+}
 
 /** As cadeiras do Conselho de Ministros: os nomes das pastas mudam de Governo para Governo; cada uma junta as que tratam do mesmo. A primeira palavra encontrada decide. */
 export const PASTAS: [string, string, RegExp][] = [

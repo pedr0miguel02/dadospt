@@ -9,7 +9,7 @@ import { Info } from "./Info";
  * escura desliza para a opção escolhida.
  */
 
-export interface Opcao { valor: string; rotulo: string; desligado?: boolean; ajuda?: string }
+export interface Opcao { valor: string; rotulo: string; /** O nome num telemóvel, quando o outro não cabe numa linha. */ curto?: string; desligado?: boolean; ajuda?: string }
 
 export function Seletor({ legenda, opcoes, valor, onMudar, info }: {
   legenda: string;
@@ -58,7 +58,7 @@ export function Seletor({ legenda, opcoes, valor, onMudar, info }: {
             className="segmento"
             onClick={() => !o.desligado && onMudar(o.valor)}
           >
-            {o.rotulo}
+            {o.curto ? <><span className="seg-longo">{o.rotulo}</span><span className="seg-curto">{o.curto}</span></> : o.rotulo}
           </button>
         ))}
       </div>

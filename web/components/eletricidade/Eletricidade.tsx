@@ -8,6 +8,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
 import { AreasEmpilhadas, type Camada } from "@/components/graficos/AreasEmpilhadas";
+import { Circular } from "@/components/graficos/Circular";
+import { Colunas3D } from "@/components/graficos/Colunas3D";
 import { Info } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -59,7 +61,6 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
   const largo = L > 960;
   const eixo = useMemo(() => dados.meses.map((m) => (m.endsWith("-01") && (largo || Number(m.slice(0, 4)) % 2) ? m.slice(0, 4) : null)), [dados.meses, largo]);
   const ren = useAnimado(dados.pc.RA000[k] ?? 0, 420);
-  const max = Math.max(...fontes.map((f) => dados.pc[f.id]?.[k] ?? 0), 1);
 
   return (
     <div className="elt">
@@ -72,6 +73,8 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
             <p>{longo(dados.meses[k])}</p>
           </div>
           <p className="elt-ren"><b>{p1(ren)} %</b><span>da eletricidade produzida em Portugal veio de fontes renováveis</span></p>
+          <Circular altura={330} minimo={0.05} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${p1(v * 100)}\u00a0%`} rotulo={`A eletricidade produzida em ${longo(dados.meses[k])}, por fonte: ${fontes.filter((f) => dados.gwh[f.id]?.[k]).map((f) => `${f.nome}, ${p1(dados.pc[f.id]?.[k] ?? 0)} %`).join("; ")}`}
+            fatias={fontes.map((f) => ({ id: f.id, nome: f.nome, valor: dados.gwh[f.id]?.[k] ?? 0, cor: f.cor, grupo: f.renovavel ? "renováveis" : "outras", dica: `${f.nome}: ${n0(dados.gwh[f.id]?.[k] ?? 0)}\u00a0GWh\n${p1(dados.pc[f.id]?.[k] ?? 0)} % da produção` }))} />
           <ul className="elt-fontes">
             {fontes.map((f) => {
               const pc = dados.pc[f.id]?.[k] ?? 0, g = dados.gwh[f.id]?.[k] ?? 0;
@@ -79,7 +82,6 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
                 <li key={f.id} style={{ "--c": f.cor } as React.CSSProperties} data-zero={!g || undefined}>
                   <button type="button" aria-pressed={so === f.id} onClick={() => setSo(so === f.id ? null : f.id)} data-dica={`${f.nome}, ${longo(dados.meses[k])}: ${n0(g)}\u00a0GWh\n${p1(pc)} % da produção`}>
                     <IconeFonte id={f.id} /><span>{f.nome}</span><b>{g ? `${p1(pc)} %` : "0"}</b><small>{n0(g)}&nbsp;GWh</small>
-                    <i><em style={{ width: `${(pc / max) * 100}%` }} /></i>
                   </button>
                 </li>
               );
@@ -98,6 +100,7 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
       {frases}
 
       <Matriz dados={dados} fontes={fontes} k={k} aoMudar={mudar} />
+      <Relevo dados={dados} k={k} aoMudar={mudar} />
       <Estacoes dados={dados} fontes={fontes} k={k} />
       <Paises dados={dados} nomes={nomes} />
       <Trocas dados={dados} k={k} aoMudar={mudar} />
@@ -138,6 +141,25 @@ function Matriz({ dados, fontes, k, aoMudar }: { dados: DadosEletricidade; fonte
         ))}
       </div>
       <p className="elt-regua" aria-hidden="true" style={{ "--e": o.escura } as React.CSSProperties}><span>{p1(lo)} %</span><i /><span>{p1(hi)} %</span></p>
+    </section>
+  );
+}
+
+/** Da mais baixa à mais alta, para as colunas a três dimensões (as cores de cada fonte, do claro ao escuro). */
+const TONS: Record<string, string[]> = { RA400: ["#fbe6b4", "#f3b63a", "#c97a06"], RA300: ["#c9ece8", "#43b7ad", "#0b6a66"], RA100: ["#cfe0f8", "#4d8be0", "#123f86"], G3000: ["#e1e6ec", "#97a3b2", "#4a5667"], C0000: ["#dfe2e7", "#7d8795", "#20262f"] };
+const COMECO: Record<string, string> = { RA400: "O sol", RA300: "O vento", RA100: "A água", G3000: "O gás natural", C0000: "O carvão" };
+
+/** A mesma fonte com a estação do ano num lado e os anos no outro: vê-se ao mesmo tempo o que sobe no verão e o que cresce de ano para ano. */
+function Relevo({ dados, k, aoMudar }: { dados: DadosEletricidade; k: number; aoMudar: (k: number) => void }) {
+  const [id, setId] = useState("RA400"), v = dados.gwh[id], anos = useMemo(() => [...new Set(dados.meses.map((m) => m.slice(0, 4)))], [dados.meses]), onde = useMemo(() => new Map(dados.meses.map((m, i) => [m, i])), [dados.meses]), chave = (l: number, c: number) => `${anos[l]}-${String(c + 1).padStart(2, "0")}`;
+  const valores = useMemo(() => anos.map((a) => MESES.map((_, c) => { const i = onde.get(`${a}-${String(c + 1).padStart(2, "0")}`); return i === undefined ? null : (v[i] ?? null); })), [anos, onde, v]);
+  const topo = v.reduce<number>((m, x, i) => ((x ?? -1) > (v[m] ?? -1) ? i : m), 0), mes = dados.meses[topo], antigo = dados.meses.findIndex((m) => m.slice(5) === mes.slice(5)), escolhidoMes = dados.meses[k], sel: [number, number] = [anos.indexOf(escolhidoMes.slice(0, 4)), Number(escolhidoMes.slice(5)) - 1];
+  return (
+    <section className="c3d-seccao" aria-labelledby="elt-relevo">
+      <TituloSeccao id="elt-relevo">{COMECO[id]}, mês a mês e ano a ano<Info sobre="estas colunas">Cada coluna é um mês, e a altura é a eletricidade produzida em Portugal com esta fonte, em gigawatts-hora. Num lado estão os meses e no outro os anos: de lado vê-se a estação do ano, de frente vê-se o que mudou de um ano para o outro. Arraste para rodar; carregue numa coluna para escolher o mês em toda a página.</Info></TituloSeccao>
+      <div className="elt-escolha" role="radiogroup" aria-label="Fonte">{FONTES_ELETRICAS.filter((f) => TONS[f.id] && dados.gwh[f.id]).map((f) => <button key={f.id} type="button" role="radio" aria-checked={f.id === id} style={{ "--c": f.cor } as React.CSSProperties} onClick={() => setId(f.id)}><i />{f.nome}</button>)}</div>
+      <p className="c3d-frase">O mês mais alto foi <b>{longo(mes)}</b>, com <b>{n0(v[topo] ?? 0)}&nbsp;GWh</b>.{antigo !== topo && v[antigo] !== null && <> Em {longo(dados.meses[antigo])} foram <b>{n0(v[antigo] ?? 0)}</b>.</>}</p>
+      <Colunas3D linhas={anos} colunas={CURTOS} valores={valores} cores={TONS[id]} realce={id === "RA400" ? "#1764f2" : "#ffc72e"} escolhida={sel} aoEscolher={(l, c) => { const i = onde.get(chave(l, c)); if (i !== undefined) aoMudar(i); }} formatar={(x) => `${n0(x)}\u00a0GWh`} nome={(l, c) => `${MESES[c]} de ${anos[l]}`} rotulo={`${COMECO[id]}: eletricidade produzida em cada mês desde ${anos[0]}. O mês mais alto foi ${longo(mes)}, com ${n0(v[topo] ?? 0)} GWh.`} />
     </section>
   );
 }

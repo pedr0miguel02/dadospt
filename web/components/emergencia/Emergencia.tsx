@@ -7,10 +7,12 @@
 import { useMemo, useState } from "react";
 
 import { CodigoDias } from "@/components/graficos/CodigoDias";
+import { Histograma } from "@/components/graficos/Histograma";
 import { MiniAreas } from "@/components/graficos/MiniAreas";
 import { Info } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { caixa, type Item } from "@/lib/distribuicao";
 import { acimaDe, diaSemana, extenso, indiceDe, isoDe, limites, MESES_EIXO } from "@/lib/dias";
 import { type DadosEmergencia, MEIOS, PRIORIDADES, TIPOLOGIAS, totalDia } from "@/lib/emergenciaTipos";
 import { useLargura } from "@/lib/useLargura";
@@ -38,7 +40,9 @@ function Dias({ d }: { d: DadosEmergencia }) {
   const total = useMemo(() => totalDia(d), [d]), fim = total.length - 1, [dia, setDia] = useState(fim), iso = isoDe(d.inicio, dia), t = total[dia] ?? 0;
   const escolher = (k: number) => { if (k >= 0 && k <= fim) setDia(k); };
   const p = PRIORIDADES.map(([id, nome, nota, cor]) => ({ id, nome, nota, cor, v: d.prioridades[id][dia] })).filter((x) => x.v), saidas = MEIOS.map((m) => ({ ...m, v: d.meios[m.id][dia] ?? 0 })), maxS = Math.max(1, ...saidas.map((x) => x.v));
-  return (
+  // Os mesmos dias, contados por intervalo: o que é um dia normal
+  const itens = useMemo((): Item[] => total.map((v, k) => ({ id: String(k), nome: extenso(isoDe(d.inicio, k)), v: v ?? 0 })).filter((x) => x.v > 0), [total, d.inicio]), cx = useMemo(() => caixa(itens)!, [itens]);
+  return (<>
     <section aria-labelledby="eme-dias">
       <TituloSeccao id="eme-dias">As chamadas de cada dia<Info sobre="estas chamadas">São as chamadas para o 112 que passaram para os centros de orientação de doentes urgentes do INEM. As que são da polícia ou dos bombeiros não entram. Em janeiro de 2026 a triagem telefónica passou de três para cinco níveis de prioridade, e por isso os níveis de antes e de depois não se comparam; o total, sim.</Info></TituloSeccao>
       <CodigoDias inicio={d.inicio} valores={total} dia={dia} aoEscolher={escolher} formatar={(v) => `${n0(v)} chamadas`} rotulo={`Chamadas por dia desde ${extenso(d.inicio)}`} legenda="Chamadas por dia" />
@@ -65,7 +69,11 @@ function Dias({ d }: { d: DadosEmergencia }) {
         </div>
       </div>
     </section>
-  );
+    <section aria-labelledby="eme-normal">
+      <TituloSeccao id="eme-normal">Num dia normal, entre {n0(Math.round(cx.q1))} e {n0(Math.round(cx.q3))} chamadas<Info sobre="este histograma">Cada coluna junta os dias com um número parecido de chamadas, e a altura é quantos dias foram, desde {extenso(d.inicio)}. Metade dos dias está entre os dois números do título. A coluna amarela é a do dia escolhido em cima.</Info></TituloSeccao>
+      <Histograma itens={itens} formatar={n0} comUnidade={(v) => `${n0(Math.round(v))} chamadas`} nomeItens="dias" umItem="dia" rotulo={`Quantos dias tiveram cada número de chamadas, desde ${extenso(d.inicio)}`} destaque={String(dia)} referencia={{ nome: extenso(iso), v: t }} nomear={false} />
+    </section>
+  </>);
 }
 
 const CORES = ["var(--mapa-1)", "var(--mapa-2)", "var(--mapa-3)", "var(--mapa-4)", "var(--mapa-5)", "var(--cdd-extremo)"];

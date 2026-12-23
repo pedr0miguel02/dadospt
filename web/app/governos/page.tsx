@@ -44,7 +44,7 @@ export default function PaginaGovernos() {
           <Analise itens={analiseGovernos(d)} />
           <p className="parlamento-nota">Fonte: Portal do Governo.</p>
         </section>
-        <p className="parlamento-fonte"><span>Fonte: <a href="https://portugal.gov.pt/" rel="noopener">Portal do Governo</a>, páginas de cada cargo. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Correções ao portal: a saída de Eduardo Cabrita a 4 de dezembro de 2021 (Decreto do Presidente da República n.º 88/2021) e o cargo de João Pedro Matos Fernandes como ministro do Ambiente de 2015 a 2018, <a href="https://portugal.gov.pt/pt/gc21/comunicacao/noticias/novo-ministro-do-ambiente-e-da-transicao-energetica" rel="noopener">confirmado no mesmo portal</a>; e três secretárias de Estado que o portal regista como homens.</span></p>
+        <p className="parlamento-fonte"><span>Fonte: <a href="https://portugal.gov.pt/" rel="noopener">Portal do Governo</a>, páginas de cada cargo. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Fotografias: Portal do Governo e Assembleia da República; as dos antigos primeiros-ministros estão em <Link href="/fontes#fotografias">Fontes</Link>. Correções ao portal: a saída de Eduardo Cabrita a 4 de dezembro de 2021 (Decreto do Presidente da República n.º 88/2021) e o cargo de João Pedro Matos Fernandes como ministro do Ambiente de 2015 a 2018, <a href="https://portugal.gov.pt/pt/gc21/comunicacao/noticias/novo-ministro-do-ambiente-e-da-transicao-energetica" rel="noopener">confirmado no mesmo portal</a>; e três secretárias de Estado que o portal regista como homens.</span></p>
       </div>
     </Pagina>
   );

@@ -164,6 +164,8 @@ body {
 }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 :where(h1, h2, h3, h4, b, strong, th) { font-weight: 600; }
+/* O espaço entre letras herda-se já em píxeis: num gráfico com unidades pequenas (hemiciclos) sobrepunha os algarismos */
+:where(svg) { letter-spacing: 0; }
 :where(h1, h2) { letter-spacing: -0.03em; } :where(h3) { letter-spacing: -0.02em; }
 ul, ol { padding: 0; list-style: none; }
 a { color: var(--azulejo); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -1158,7 +1160,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 /* Partilhar o gráfico: ligação para a mesma vista e imagem pronta a enviar */
 .partilhar { position: relative; margin-left: auto; }
 .chip-contexto + .partilhar { margin-left: 0; }
-.partilhar-botao { color: var(--tinta); font-weight: 540; } .partilhar-botao:hover { background: color-mix(in srgb, var(--azulejo) 15%, transparent); }
+.partilhar-botao { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; color: var(--tinta); } .partilhar-botao:hover { background: color-mix(in srgb, var(--azulejo) 15%, transparent); }
 .partilhar-botao[aria-expanded="true"] { background: color-mix(in srgb, var(--azulejo) 18%, transparent); }
 .partilhar-menu {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: min(320px, calc(100vw - 32px));
@@ -2379,7 +2381,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 .perfil-pais { color: var(--tinta-2); }
 .perfil-pais .numero { font-weight: 560; }
 .perfil-continente, .perfil-sem { font-size: 0.8rem; color: var(--tinta-3); }
-.perfil-tabela td.perfil-pos { white-space: nowrap; font-size: 0.9rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.perfil-tabela td.perfil-pos { white-space: nowrap; padding-right: 18px; font-size: 0.9rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .perfil-tabela td.perfil-pos > span:last-child { margin-left: 10px; }
 .perfil-traco { position: relative; display: inline-block; width: 64px; height: 4px; border-radius: 2px; background: var(--grelha); vertical-align: middle; }
 .perfil-traco span { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--azulejo); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--pedra); }
@@ -2391,7 +2393,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
   .perfil-tabela:has(.perfil-evolucao) { table-layout: fixed; }
   .perfil-tabela:has(.perfil-evolucao) th:nth-child(2), .perfil-tabela:has(.perfil-evolucao) td:nth-child(2) { width: 18%; }
   .perfil-tabela:has(.perfil-evolucao) th:nth-child(3), .perfil-tabela:has(.perfil-evolucao) td:nth-child(3) { width: 150px; }
-  .perfil-tabela:has(.perfil-evolucao) th:nth-child(4), .perfil-tabela:has(.perfil-evolucao) td:nth-child(4) { width: 160px; }
+  .perfil-tabela:has(.perfil-evolucao) th:nth-child(4), .perfil-tabela:has(.perfil-evolucao) td:nth-child(4) { width: 186px; }
   .perfil-tabela:has(.perfil-evolucao) th:nth-child(5), .perfil-tabela:has(.perfil-evolucao) td:nth-child(5) { width: 16%; }
   .perfil-tabela td.perfil-evolucao { padding-left: 28px; }
 }
@@ -2944,21 +2946,18 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .atlas-grafico svg { display: block; width: 100%; height: auto; cursor: crosshair; overflow: visible; }
 .atlas-grelha { stroke: var(--linha); stroke-width: 1; }
 .atlas-eixo { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.atlas-ponto { fill: color-mix(in srgb, var(--azulejo) 55%, transparent); stroke: var(--pedra); stroke-width: 0.8; transition: r 0.15s ease; }
-.atlas-ponto.atlas-acores { fill: color-mix(in srgb, #2f8f83 70%, transparent); }
-.atlas-ponto.atlas-madeira { fill: color-mix(in srgb, #c46a2c 70%, transparent); }
-.atlas-ponto.ativo { fill: var(--tinta); stroke: var(--pedra); stroke-width: 2; }
+.atlas-ponto { fill: color-mix(in srgb, var(--azulejo) 62%, transparent); stroke: var(--pedra); stroke-width: 1; transition: transform 0.7s var(--curva), fill 0.25s, r 0.15s ease; } .atlas-ponto.acesa { fill: #f2593d; } .atlas-ponto.fora { fill: color-mix(in srgb, var(--tinta-3) 26%, transparent); }
+.atlas-escolhas .lista-botao { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; gap: 0 12px; width: 100%; min-height: 60px; padding: 9px 18px; border-radius: 20px; background: var(--superficie); text-align: left; } .atlas-escolhas .lista-botao > span { grid-column: 1; max-width: 100%; } .atlas-escolhas .lista-botao svg { grid-column: 2; grid-row: 1 / 3; } .atlas-escolhas .atlas-trocar { margin-bottom: 10px; } .atlas-escolhas > * { min-width: 0; } .atlas-modo { margin-bottom: 2px; }
+.atlas-meio line { stroke: var(--tinta-3); stroke-width: 1.4; stroke-dasharray: 3 6; stroke-linecap: round; }
+.atlas-ideias, .atlas-regioes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; } .atlas-ideias span { margin-right: 8px; font-size: 0.92rem; color: var(--tinta-2); } :is(.atlas-ideias, .atlas-regioes) button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--superficie); color: var(--tinta-2); font: inherit; font-size: 0.9rem; font-weight: 540; cursor: pointer; transition: background 0.2s, color 0.2s; } :is(.atlas-ideias, .atlas-regioes) button:hover { color: var(--tinta); } :is(.atlas-ideias, .atlas-regioes) button[aria-pressed="true"] { background: var(--tinta); color: var(--pedra); } .atlas-regioes button[aria-pressed="true"] { background: #f2593d; color: #fff; }
+.atlas .titulo-seccao { margin-top: 26px; font-size: clamp(1.7rem, 3.1vw, 2.6rem); } .atlas-eixos3 { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin: 0; font-size: 0.9rem; color: var(--tinta-2); } .atlas-eixos3 b { color: var(--tinta); font-weight: 570; } .atlas-escolhas.tres { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr); } .seg-curto { display: none; } @media (max-width: 560px) { .seg-longo { display: none; } .seg-curto { display: inline; } }
+.atlas-grafico[hidden] { display: none; } .atlas .c3d { height: clamp(330px, 40vw, 540px); }
+.atlas-ponto.ativo { fill: #ffc72e; stroke: var(--tinta); stroke-width: 2.5; }
 .atlas-nome { font-size: 11.5px; font-weight: 570; fill: var(--tinta-2); paint-order: stroke; stroke: var(--pedra); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
 .atlas-nome.ativo { font-size: 13px; font-weight: 620; fill: var(--tinta); }
 .atlas-rotulo-x { margin: 4px 0 0; text-align: center; font-size: 0.82rem; font-weight: 560; color: var(--tinta-2); }
 .atlas-rotulo-y { position: absolute; left: 0; top: 50%; margin: 0; transform: translate(-50%, -50%) rotate(-90deg) translateY(10px); transform-origin: center; white-space: nowrap; max-width: 520px; overflow: hidden; text-overflow: ellipsis; font-size: 0.82rem; font-weight: 560; color: var(--tinta-2); }
-.atlas-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 0.8rem; color: var(--tinta-2); }
-.atlas-legenda span { display: inline-flex; align-items: center; gap: 6px; }
-.atlas-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.atlas-chave-cont { background: color-mix(in srgb, var(--azulejo) 55%, transparent); }
-.atlas-chave-acores { background: color-mix(in srgb, #2f8f83 70%, transparent); }
-.atlas-chave-madeira { background: color-mix(in srgb, #c46a2c 70%, transparent); }
-@media (max-width: 640px) { .atlas-escolhas { grid-template-columns: minmax(0, 1fr); } .atlas-trocar { justify-self: center; } .atlas-rotulo-y { display: none; } .atlas-grafico { padding-left: 0; } }
+@media (max-width: 640px) { .atlas-escolhas, .atlas-escolhas.tres { grid-template-columns: minmax(0, 1fr); } .atlas-trocar { justify-self: center; } .atlas-rotulo-y { display: none; } .atlas-grafico { padding-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .atlas-trocar, .atlas-ponto { transition: none; } }
 
 /* ===== Previsão de um local (página de cada concelho): o céu de hoje e os cinco dias ===== */
@@ -3141,7 +3140,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 /* Partilhar uma parte da página (components/TituloSeccao.tsx): o botão à direita do título da secção. Só aparece
    depois de a página carregar e se a secção não tiver já o seu «Partilhar» (gráficos, mapas, tabelas). */
 .titulo-partilhavel { position: relative; }
-.titulo-partilhavel[data-partilha] { padding-right: 124px; }
+.titulo-partilhavel[data-partilha] { padding-right: 52px; }
 .partilhar-seccao {
   position: absolute; right: 0; top: 50%; z-index: 12; transform: translateY(-50%); display: none;
   font-size: 1rem; font-weight: 400; font-stretch: normal; letter-spacing: normal; line-height: 1.2; text-transform: none;
@@ -3150,10 +3149,7 @@ a.semana-azulejo:hover, a.semana-azulejo:focus-visible { transform: scale(1.3); 
 .titulo-partilhavel[data-partilha] > .partilhar-seccao { display: block; }
 .partilhar-seccao .partilhar { display: block; margin: 0; }
 @media (max-width: 640px) {
-  .titulo-partilhavel[data-partilha] { padding-right: 46px; }
   .titulo-seccao-linha { flex-wrap: nowrap; }
-  :is(.partilhar-seccao, .titulo-seccao-linha) .partilhar-botao { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
-  :is(.partilhar-seccao, .titulo-seccao-linha) .partilhar-texto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 .metodo-fontes-grupo h3 { margin: 22px 0 8px; font-size: 1rem; font-weight: 600; color: var(--tinta); }
 .metodo-lista strong a { color: inherit; text-underline-offset: 2px; }

@@ -508,4 +508,3 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
 @media (max-width: 760px) { .ele-evol-tabela :is(thead, tbody) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--pedra); } }
 
 /* Os lugares, um azulejo por deputado, com o simulador de maioria por baixo */
-.ele-lugares { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 6px 0 44px; } .ele-lugares > h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.04; letter-spacing: -0.034em; } .ele-lugares .ele-simulador { gap: 14px; } .ele-lugares .ele-pastilha { min-height: 40px; }

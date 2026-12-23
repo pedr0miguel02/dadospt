@@ -183,6 +183,7 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
         ref={botao}
         type="button"
         className="chip partilhar-botao"
+        aria-label="Partilhar"
         aria-haspopup="menu"
         aria-expanded={aberto}
         aria-controls={`${id}-menu`}
@@ -191,7 +192,6 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M8 10.5V2.2M4.9 5.1 8 2l3.1 3.1M3 8.5v4.3c0 .7.5 1.2 1.2 1.2h7.6c.7 0 1.2-.5 1.2-1.2V8.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="partilhar-texto">Partilhar</span>
       </button>
       {aberto && (
         <Caixa className="partilhar-menu" id={`${id}-menu`} role="menu" aria-label={t.menu} ref={menu as React.RefObject<HTMLDivElement & HTMLSpanElement>}>

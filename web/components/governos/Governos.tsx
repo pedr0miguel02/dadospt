@@ -19,6 +19,12 @@ const FONTE = "Fonte: Portal do Governo.", iniciais = (n: string) => { const p =
 const apelidos = (n: string) => { const p = n.split(" "); if (p.length <= 2) return n; let i = p.length - 1, c = 0; for (; i > 0; i--) if (/^[A-ZÀ-Ý]/.test(p[i]) && ++c === 2) break; return p.slice(Math.max(1, i)).join(" "); };
 const curto = (n: string) => (n.split(" ").length <= 3 ? n : apelidos(n));
 
+/** O rosto: as iniciais e, por cima, a fotografia oficial (se falhar, ficam as iniciais). */
+function Cara({ nome, foto, lado = 72 }: { nome: string; foto?: string; lado?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <>{iniciais(nome)}{foto && <img src={foto} alt="" width={lado} height={lado} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />}</>;
+}
+
 export function Governos({ d }: { d: DadosGovernos }) {
   const M = useMemo(() => momentos(d), [d]), [k, setK] = useState(M.length - 1), P = useMemo(() => pessoas(d), [d]), por = useMemo(() => new Map(P.map((p) => [p.nome, p])), [P]), [quem, setQuem] = useState(() => d.governos[d.governos.length - 1].membros.find((m) => m.tipo === "pm")!.nome);
   return (
@@ -26,6 +32,7 @@ export function Governos({ d }: { d: DadosGovernos }) {
       <Mesa d={d} M={M} k={k} setK={setK} quem={quem} setQuem={setQuem} />
       <Percurso d={d} P={P} p={por.get(quem) ?? P[0]} setQuem={setQuem} />
       <Pastas d={d} quem={quem} setQuem={setQuem} />
+      <Contagem d={d} quem={quem} setQuem={setQuem} />
       <Tempo P={P} d={d} quem={quem} setQuem={setQuem} />
       <Mulheres d={d} M={M} k={k} setK={setK} />
     </>
@@ -36,14 +43,14 @@ function Mesa({ d, M, k, setK, quem, setQuem }: { d: DadosGovernos; M: string[];
   const [caixa, W] = useLargura<HTMLDivElement>(1180), x = M[k], g = [...d.governos].reverse().find((y) => y.inicio <= x)!, la = useMemo(() => g.membros.filter((m) => presente(m, x)), [g, x]);
   const pm = la.find((m) => m.tipo === "pm")!, min = la.filter((m) => m.tipo === "ministro").sort((a, b) => ORDEM.indexOf(pasta(a)) - ORDEM.indexOf(pasta(b))), se = la.filter((m) => m.tipo === "se"), n = min.length + 1, pe = W < 760;
   // O primeiro-ministro fica a meio do lado de cima (ou no primeiro lugar, em ecrãs estreitos)
-  const cima = Math.ceil(n / 2), meio = Math.floor((cima - 1) / 2), lugares = pe ? [pm, ...min] : [...min.slice(0, meio), pm, ...min.slice(meio)], passo = pe ? 78 : W / cima, H = pe ? cima * passo + 24 : 446;
-  const pos = (i: number): [number, number, "c" | "b" | "e" | "d"] => (pe ? (i % 2 === 0 ? [W / 2 - 47, 40 + (i / 2) * passo, "e"] : [W / 2 + 47, 40 + ((i - 1) / 2) * passo, "d"]) : i < cima ? [passo * (i + 0.5), 158, "c"] : [(W / (n - cima)) * (i - cima + 0.5), H - 158, "b"]);
+  const cima = Math.ceil(n / 2), meio = Math.floor((cima - 1) / 2), lugares = pe ? [pm, ...min] : [...min.slice(0, meio), pm, ...min.slice(meio)], passo = pe ? 92 : W / cima, H = pe ? cima * passo + 24 : 486;
+  const pos = (i: number): [number, number, "c" | "b" | "e" | "d"] => (pe ? (i % 2 === 0 ? [W / 2 - 44, 46 + (i / 2) * passo, "e"] : [W / 2 + 44, 46 + ((i - 1) / 2) * passo, "d"]) : i < cima ? [passo * (i + 0.5), 172, "c"] : [(W / (n - cima)) * (i - cima + 0.5), H - 172, "b"]);
   const pessoasLa = new Set(la.map((m) => m.nome)).size, entram = g.membros.filter((m) => m.inicio === x && m.tipo !== "se"), saem = d.governos.flatMap((y) => y.membros).filter((m) => m.fim === x && m.tipo !== "se" && !la.some((z) => z.nome === m.nome)), posse = g.inicio === x, antes = k > 0 ? d.governos.flatMap((y) => y.membros).filter((m) => presente(m, M[k - 1])) : [], tipoDe = (m: Cargo) => { const a = antes.filter((z) => z.nome === m.nome); return a.some((z) => z.tipo !== "se") ? 1 : a.length ? 2 : 0; }, seE = g.membros.filter((m) => m.inicio === x && m.tipo === "se"), seS = g.membros.filter((m) => m.fim === x && m.tipo === "se");
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-mesa">
       <TituloSeccao id="gvn-mesa">
         O Conselho de Ministros {k === M.length - 1 ? "desde" : "a"} {dia(x)}
-        <Info sobre="a mesa">Cada lugar é um ministro ou uma ministra, e as bolas pequenas atrás são os seus secretários de Estado. A barra pára em cada data em que o elenco mudou. Quem acabou de entrar tem um aro. Escolha uma pessoa para ver o percurso. O lugar à mesa é uma arrumação do Lusómetro, não o protocolo.</Info>
+        <Info sobre="a mesa">Cada lugar é um ministro ou uma ministra, e as caras (ou bolas) pequenas ao lado são os seus secretários de Estado. O aro é azul nos homens e cor de vinho nas mulheres. Quem não tem uma fotografia oficial que o site possa usar aparece com as iniciais. A barra pára em cada data em que o elenco mudou. Quem acabou de entrar tem um aro. Escolha uma pessoa para ver o percurso. O lugar à mesa é uma arrumação do Lusómetro, não o protocolo.</Info>
       </TituloSeccao>
       <p className="gvn-conta"><span><b><Rolo texto={String(min.length)} sempre /></b> ministros</span><span><b><Rolo texto={String(se.length)} sempre /></b> secretários de Estado</span><span className="f"><b><Rolo texto={String(new Set(la.filter((m) => m.sexo === "F").map((m) => m.nome)).size)} sempre /></b> mulheres em {pessoasLa}</span><span className="gov">{g.nome}</span></p>
       <div ref={caixa} className={`gvn-mesa${pe ? " alta" : ""}`} style={{ height: H }}>
@@ -51,11 +58,11 @@ function Mesa({ d, M, k, setK, quem, setQuem }: { d: DadosGovernos; M: string[];
         {lugares.map((m, i) => {
           const [px, py, lado] = pos(i), eq = se.filter((s) => s.area === m.area), novo = m.inicio === x && !posse;
           return (
-            <button key={m.tipo === "pm" ? "pm" : `${pasta(m)}-${min.filter((z) => pasta(z) === pasta(m)).indexOf(m)}`} type="button" className={`lugar ${lado} ${sx(m.sexo)}${m.nome === quem ? " eleito" : ""}${m.tipo === "pm" ? " pm" : ""}${novo ? " novo" : ""}`} style={{ transform: `translate(${px}px, ${py}px)`, "--l": pe ? `${W / 2 - 92}px` : `${Math.min(138, (i < cima ? passo : W / (n - cima)) - 8)}px` } as React.CSSProperties} aria-pressed={m.nome === quem} onClick={() => setQuem(m.nome)} data-dica={`${m.nome}\n${m.cargo}\nDesde ${dia(m.inicio)}${eq.length ? `\nSecretários de Estado: ${eq.length}` : ""}`}>
-              <i>{iniciais(m.nome)}</i>
+            <button key={m.tipo === "pm" ? "pm" : `${pasta(m)}-${min.filter((z) => pasta(z) === pasta(m)).indexOf(m)}`} type="button" className={`lugar ${lado} ${sx(m.sexo)}${m.nome === quem ? " eleito" : ""}${m.tipo === "pm" ? " pm" : ""}${novo ? " novo" : ""}`} style={{ transform: `translate(${px}px, ${py}px)`, "--l": pe ? `${W / 2 - 82}px` : `${Math.min(138, (i < cima ? passo : W / (n - cima)) - 8)}px` } as React.CSSProperties} aria-pressed={m.nome === quem} onClick={() => setQuem(m.nome)} data-dica={`${m.nome}\n${m.cargo}\nDesde ${dia(m.inicio)}${eq.length ? `\nSecretários de Estado: ${eq.length}` : ""}`}>
+              <i><Cara nome={m.nome} foto={d.fotos[m.nome]} /></i>
               <span className="texto">
                 <span className="nome"><b>{m.nome.length > 24 ? curto(m.nome) : m.nome}</b><small>{m.tipo === "pm" ? m.cargo : NOME_PASTA[pasta(m)]}</small></span>
-                {eq.length > 0 && <span className="equipa">{eq.map((z) => <em key={z.cargo} className={sx(z.sexo)} data-dica={`${z.nome}\n${z.cargo}\nDesde ${dia(z.inicio)}`} />)}</span>}
+                {eq.length > 0 && <span className="equipa">{eq.map((z) => <em key={z.cargo} className={sx(z.sexo)} data-dica={`${z.nome}\n${z.cargo}\nDesde ${dia(z.inicio)}`}>{!pe && <Cara nome={z.nome} foto={d.fotos[z.nome]} lado={24} />}</em>)}</span>}
               </span>
             </button>
           );
@@ -75,7 +82,7 @@ function Percurso({ d, P, p, setQuem }: { d: DadosGovernos; P: Pessoa[]; p: Pess
   const [txt, setTxt] = useState(""), hoje = d.atualizado.slice(0, 10), i0 = t(d.governos[0].inicio), fim = t(hoje), X = (y: string) => ((t(y) - i0) / (fim - i0)) * 100;
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-percurso">
-      <TituloSeccao id="gvn-percurso">{p.nome}: {duracao(p.dias)} no Governo<Info sobre="o percurso">Os cargos desta pessoa nos Governos desde 26 de novembro de 2015, e só nesses: quem esteve em Governos anteriores tem aí mais tempo, que não está contado. Dias com dois cargos contam uma vez.</Info></TituloSeccao>
+      <TituloSeccao id="gvn-percurso">{d.fotos[p.nome] && <span className={`gvn-cara ${sx(p.sexo)}`} key={p.nome}><Cara nome={p.nome} foto={d.fotos[p.nome]} lado={88} /></span>}{p.nome}: {duracao(p.dias)} no Governo<Info sobre="o percurso">Os cargos desta pessoa nos Governos desde 26 de novembro de 2015, e só nesses: quem esteve em Governos anteriores tem aí mais tempo, que não está contado. Dias com dois cargos contam uma vez.</Info></TituloSeccao>
       <form className="gvn-procura" data-sem-imagem onSubmit={(e) => { e.preventDefault(); const q = txt.trim().toLowerCase(), a = P.find((z) => z.nome.toLowerCase() === q) ?? P.find((z) => z.nome.toLowerCase().includes(q)); if (q && a) { setQuem(a.nome); setTxt(""); } }}>
         <label htmlFor="gvn-quem">Outra pessoa</label><input id="gvn-quem" list="gvn-nomes" value={txt} placeholder="Escreva um nome" autoComplete="off" onChange={(e) => { const v = e.target.value; if (P.some((z) => z.nome === v)) { setQuem(v); setTxt(""); } else setTxt(v); }} /><datalist id="gvn-nomes">{P.map((z) => <option key={z.nome} value={z.nome} />)}</datalist>
       </form>
@@ -110,6 +117,25 @@ function Pastas({ d, quem, setQuem }: { d: DadosGovernos; quem: string; setQuem:
         </svg>
       </div>
       <ul className="gvn-chave"><li className="f"><i />Mulheres</li><li className="m"><i />Homens</li><li><u />Tomada de posse</li></ul>
+      <p className="parlamento-nota">{FONTE}</p>
+    </section>
+  );
+}
+
+/** Quantas pessoas diferentes tiveram cada pasta: uma cara por pessoa, contadas em fila, da pasta com mais mudanças à que tem menos. */
+function Contagem({ d, quem, setQuem }: { d: DadosGovernos; quem: string; setQuem: (n: string) => void }) {
+  const l = useMemo(() => {
+    const m = new Map<string, Map<string, Cargo[]>>();
+    for (const c of d.governos.flatMap((g) => g.membros)) if (c.tipo === "ministro" && pasta(c) !== "outra") { const k = pasta(c), q = m.get(k) ?? new Map<string, Cargo[]>(); q.set(c.nome, [...(q.get(c.nome) ?? []), c]); m.set(k, q); }
+    return [...m].map(([id, q]) => ({ id, gente: [...q.values()].sort((a, b) => a[0].inicio.localeCompare(b[0].inicio)) })).sort((a, b) => b.gente.length - a.gente.length || ORDEM.indexOf(a.id) - ORDEM.indexOf(b.id));
+  }, [d]), max = l[0].gente.length, topo = l.filter((x) => x.gente.length === max);
+  return (
+    <section className="parlamento-seccao" aria-labelledby="gvn-contagem">
+      <TituloSeccao id="gvn-contagem">{topo.length === 1 ? `${NOME_PASTA[topo[0].id]}: ${max} ministros desde ${d.governos[0].inicio.slice(0, 4)}` : `Quantos ministros teve cada pasta desde ${d.governos[0].inicio.slice(0, 4)}`}<Info sobre="esta contagem">Cada cara é uma pessoa diferente que teve a pasta desde 26 de novembro de 2015, da primeira à atual. Quem saiu e voltou conta uma vez. Os ministérios mudam de nome e de matérias: cada linha junta os que tratam do mesmo. Quem não tem uma fotografia oficial que o site possa usar aparece com as iniciais.</Info></TituloSeccao>
+      <ol className="gvn-contagem">
+        {l.map(({ id, gente }) => <li key={id}><b>{NOME_PASTA[id]}</b><span>{gente.map((c, i) => { const n = c[0].nome, atual = c.some((x) => !x.fim); return <button key={n} type="button" className={`${sx(c[0].sexo)}${n === quem ? " eleito" : ""}${atual ? " atual" : ""}`} style={{ "--i": i } as React.CSSProperties} aria-pressed={n === quem} aria-label={n} onClick={() => setQuem(n)} data-dica={`${n}\n${c.map((x) => `${dia(x.inicio)} a ${x.fim ? dia(x.fim) : "hoje"}`).join("\n")}`}><Cara nome={n} foto={d.fotos[n]} lado={44} /></button>; })}</span><em>{gente.length}</em></li>)}
+      </ol>
+      <ul className="gvn-chave"><li className="f"><i />Mulheres</li><li className="m"><i />Homens</li><li className="atual"><i />Tem a pasta hoje</li></ul>
       <p className="parlamento-nota">{FONTE}</p>
     </section>
   );

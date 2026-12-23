@@ -9,12 +9,15 @@ import { NumerosVivos } from "@/components/NumerosVivos";
 import { Pagina } from "@/components/Pagina";
 import { Sparkline } from "@/components/Sparkline";
 import { TituloSeccao } from "@/components/TituloSeccao";
-import { serieMinima } from "@/lib/dados";
+import { DistribuicaoPainel } from "@/components/territorio/DistribuicaoPainel";
+import { lerMapa, serieMinima } from "@/lib/dados";
 import { valorComUnidade } from "@/lib/formato";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { cartaoPainel, PAINEIS, seccoesDoPainel, type RegioesPainel } from "@/lib/paineis";
-import { periodoLongo } from "@/lib/periodos";
+import { emPeriodo, periodoLongo } from "@/lib/periodos";
 import { TEMAS } from "@/lib/temas";
+import { concelhos } from "@/lib/territorio";
+import { semQuebraNoHifen } from "@/lib/texto";
 
 import "./painel.css";
 
@@ -56,6 +59,20 @@ function textoFontes(lista: string[]): string {
   return `Fontes: ${f.slice(0, -1).join(", ")} e ${f[f.length - 1]}.`;
 }
 
+/** O indicador por concelho que abre cada painel, quando há um que ajuda a ver as diferenças dentro do país. */
+const POR_CONCELHO: Record<string, { id: string; href: string; nome: string }> = {
+  habitacao: { id: "pt.habitacao.vendas-m2", href: "/indicadores/preco-por-metro-quadrado", nome: "Preço por m² das casas vendidas" },
+  trabalho: { id: "pt.rendimentos.ganho-medio", href: "/indicadores/salario-medio", nome: "Ganho médio mensal" },
+};
+async function PorConcelho({ id }: { id: string }) {
+  const q = POR_CONCELHO[id], m = q && lerMapa(q.id);
+  if (!q || !m) return null;
+  const nomes = new Map((await concelhos()).map((c) => [c.codigo, c.nome])), p = [...m.periodos].reverse().find((x) => Object.keys(m.valores[x] ?? {}).length >= 250);
+  if (!p) return null;
+  const linhas = Object.entries(m.valores[p]).filter(([c]) => nomes.has(c)).map(([codigo, valor]) => ({ codigo, nome: semQuebraNoHifen(nomes.get(codigo)!), valor }));
+  return <DistribuicaoPainel linhas={linhas} nome={q.nome} href={q.href} unidade={m.unidade} casas={m.casas} total={m.total[p] ?? null} quando={emPeriodo(p, m.frequencia)} fonte="Fonte: INE." />;
+}
+
 export function PainelTematico({ id }: { id: string }) {
   const p = PAINEIS.find((x) => x.id === id)!;
   const tema = TEMAS.find((t) => t.id === p.tema);
@@ -87,6 +104,7 @@ export function PainelTematico({ id }: { id: string }) {
           </ul>
         </nav>
 
+        <PorConcelho id={id} />
         {seccoes.map((s) => (
           <section key={s.id} className="pn-seccao" aria-labelledby={s.id}>
             <TituloSeccao id={s.id}>{s.titulo}</TituloSeccao>

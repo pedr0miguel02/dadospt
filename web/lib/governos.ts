@@ -6,13 +6,39 @@ import path from "node:path";
 
 import type { Achado } from "@/components/Analise";
 
+import { FOTOS } from "./fotos";
 import { duracao, momentos, NOME_PASTA, pasta, pessoas, presente, type DadosGovernos } from "./governosTipos";
+
+const PASTA = path.join(process.cwd(), "..", "data", "parlamento");
+const ler = <T,>(f: string): T | null => { const p = path.join(PASTA, f); return existsSync(p) ? (JSON.parse(readFileSync(p, "utf-8")) as T) : null; };
+
+/**
+ * As fotografias que o site já tem: as do Portal do Governo (Governo em funções), as dos primeiros-ministros com
+ * licença livre e as da Assembleia da República, para quem é hoje deputado. Nestas o nome tem de ser igual e o grupo
+ * parlamentar tem de ser o do partido desse Governo: há deputados com o mesmo nome de um antigo governante.
+ */
+function fotografias(governos: DadosGovernos["governos"]): Record<string, string> {
+  type P = { nome: string; foto?: string | null };
+  const r: Record<string, string> = {}, existe = (f: string) => existsSync(path.join(PASTA, "fotos", `${f}.webp`)), g = ler<{ membros: P[]; saidas?: P[] }>("governo.json");
+  const deputados = new Map((ler<{ lista_deputados: { id: string; nome: string; grupo: string; foto?: boolean }[] }>("legislatura.json")?.lista_deputados ?? []).filter((x) => x.foto).map((x) => [x.nome.trim(), x]));
+  for (const m of [...(g?.saidas ?? []), ...(g?.membros ?? [])]) if (m.foto && existe(m.foto)) r[m.nome] = `/parlamento/fotos/${m.foto}.webp`;
+  for (const x of governos) {
+    const partidos = ["gc21", "gc22", "gc23"].includes(x.codigo) ? ["PS"] : ["gc24", "gc25"].includes(x.codigo) ? ["PSD", "CDS-PP"] : [];
+    for (const m of x.membros) {
+      if (r[m.nome]) continue;
+      const d = deputados.get(m.nome);
+      if (FOTOS[m.nome]) r[m.nome] = `/fotos/pessoas/${FOTOS[m.nome].ficheiro}.webp`;
+      else if (d && partidos.includes(d.grupo) && existe(d.id)) r[m.nome] = `/parlamento/fotos/${d.id}.webp`;
+    }
+  }
+  return r;
+}
 
 let c: DadosGovernos | null | undefined;
 export function dadosGovernos(): DadosGovernos | null {
   if (c !== undefined) return c;
-  const f = path.join(process.cwd(), "..", "data", "parlamento", "governos.json");
-  return (c = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosGovernos) : null);
+  const d = ler<Omit<DadosGovernos, "fotos">>("governos.json");
+  return (c = d ? { ...d, fotos: fotografias(d.governos) } : null);
 }
 export function analiseGovernos(d: DadosGovernos): Achado[] {
   const P = pessoas(d), todos = d.governos.flatMap((g) => g.membros), min = P.filter((p) => p.cargos.some((x) => x.tipo === "ministro")), r: Achado[] = [], lista = (l: string[]) => l.join(", ").replace(/, ([^,]*)$/, " e $1");

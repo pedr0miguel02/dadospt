@@ -161,7 +161,7 @@ export function areas(): Area[] {
           { href: "/regioes", nome: "Regiões", icone: "superficie", resumo: "As regiões NUTS II e as sub-regiões NUTS III, num mapa." },
         ] },
         { titulo: "Comparar lugares", itens: [
-          { href: "/concelhos/atlas", nome: "Atlas dos concelhos", icone: "camara", resumo: "Os 308 concelhos num gráfico, com dois indicadores à escolha." },
+          { href: "/concelhos/atlas", nome: "Atlas dos concelhos", icone: "camara", resumo: "Cruzar dois ou três indicadores nos 308 concelhos, também em 3D." },
           { href: "/concelhos/comparar", nome: "Comparar concelhos", icone: "comparar", resumo: "Até quatro concelhos lado a lado, com o valor do país." },
           { href: "/concelhos/encontrar", nome: "Encontrar concelhos", icone: "encontrar", resumo: "Os concelhos entre os melhores em tudo o que escolher." },
         ] },

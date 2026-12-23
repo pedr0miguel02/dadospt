@@ -21,6 +21,7 @@ import { MapaZoom } from "./MapaZoom";
 import { Partilhar } from "./Partilhar";
 import { Seletor } from "./Seletor";
 import { SeletorPeriodo } from "./SeletorPeriodo";
+import { DistribuicaoConcelhos } from "./territorio/DistribuicaoConcelhos";
 import { Enxame } from "./territorio/Enxame";
 
 export interface DadosTerritorio {
@@ -312,6 +313,11 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
           )}
         </div>
       </div>
+
+      {fino && geometria && linhas.length >= 60 && (
+        <DistribuicaoConcelhos linhas={linhas} formatar={num} unidade={unidade} total={zona === "pais" && total !== undefined ? { nome: lugar, valor: total } : null} quando={emPeriodo(ano, freq)} escolhido={mostrar} aoEscolher={alternar}
+          classe={(v) => { let c = 0, d = Infinity; for (const l of linhas) { const q = Math.abs(l.valor - v); if (q < d) { d = q; c = porCodigo.get(l.codigo) ?? 0; } } return c; }} />
+      )}
 
       <details className="por-distrito-valores">
         <summary>Valores de {zona === "pais" ? textos.todos : `todos os concelhos ${DE_ZONA[zona]}`}</summary>

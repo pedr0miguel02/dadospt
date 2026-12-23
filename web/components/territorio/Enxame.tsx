@@ -61,14 +61,14 @@ export function Enxame({ linhas, classe, classes, formatar, ativo, onAtivo, onEs
   return (
     <figure className="exm">
       <svg viewBox={`0 0 ${W} ${g.alto + 42}`} role="img" aria-label={`Distribuição das ${linhas.length} áreas, de ${formatar(g.lo)} a ${formatar(g.hi)}`} onPointerLeave={() => onAtivo(null)}>
-        {ref !== null && <><line x1={ref} x2={ref} y1={14} y2={g.alto + 18} className="exm-ref" /><text x={ref} y={10} className="exm-ref-nome" textAnchor={ref < 60 ? "start" : ref > W - 60 ? "end" : "middle"}>{referencia!.nome}</text></>}
+        {ref !== null && <><line x1={ref.toFixed(1)} x2={ref.toFixed(1)} y1={14} y2={g.alto + 18} className="exm-ref" /><text x={ref.toFixed(1)} y={10} className="exm-ref-nome" textAnchor={ref < 60 ? "start" : ref > W - 60 ? "end" : "middle"}>{referencia!.nome}</text></>}
         {g.postos.map((p) => (
           <circle key={p.codigo} cx={p.x.toFixed(1)} cy={(meio + p.y * g.aperta).toFixed(1)} r={g.r} className={`exm-p mapa-${(classe.get(p.codigo) ?? 0) + 1}`} data-fora={(ativo && ativo !== p.codigo) || undefined}
             onPointerEnter={(e) => { if (e.pointerType === "mouse") onAtivo(p.codigo); }} onClick={() => onEscolher(p.codigo)} data-dica={`${p.nome}: ${formatar(p.valor)} ${unidade}`} />
         ))}
         {a && <circle cx={a.x} cy={meio + a.y * g.aperta} r={g.r + 3} className="exm-ativo" />}
         <line x1={M} x2={W - M} y1={g.alto + 20} y2={g.alto + 20} className="exm-eixo" />
-        {g.ticks.map((v, i) => { const x = g.x(v); return <text key={v} x={x} y={g.alto + 37} textAnchor={x < 34 ? "start" : x > W - 34 ? "end" : "middle"}>{i === 0 || i === g.ticks.length - 1 || g.ticks.length < 7 ? formatar(v) : ""}</text>; })}
+        {g.ticks.map((v, i) => { const x = g.x(v); return <text key={v} x={x.toFixed(1)} y={g.alto + 37} textAnchor={x < 34 ? "start" : x > W - 34 ? "end" : "middle"}>{i === 0 || i === g.ticks.length - 1 || g.ticks.length < 7 ? formatar(v) : ""}</text>; })}
       </svg>
       <ul className="exm-legenda">{classes.map((c) => <li key={c.indice}><i className={`mapa-${c.indice + 1}`} />{c.rotulo}</li>)}</ul>
       {g.log && <figcaption>Escala logarítmica: a mesma distância é a mesma multiplicação.</figcaption>}

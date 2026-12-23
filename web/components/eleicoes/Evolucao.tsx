@@ -122,11 +122,13 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
             style={{ fill: s.cor, opacity: realce && realce !== s.id ? 0.18 : 1 }}
           />
         )))}
-        {compacto && [...series].sort((a, b) => (b.valores[i] ?? -1) - (a.valores[i] ?? -1)).map((s) => {
+        {compacto && [...series].sort((a, b) => (b.valores[i] ?? -1) - (a.valores[i] ?? -1)).map((s, ordem, todas) => {
           const v = s.valores[i];
+          // Duas linhas que se cruzam perto do fim: o número mais alto fica por cima e o mais baixo por baixo, sem se taparem
+          const perto = todas.length === 2 && todas.every((q) => typeof q.valores[i] === "number") && Math.abs(y(todas[0].valores[i]!) - y(todas[1].valores[i]!)) < 46;
           // O número fica do lado da linha onde ela não passa
           const aoLado = s.valores[x(i) > L - 60 ? i - 1 : i + 1];
-          const abaixo = v !== null && v !== undefined && aoLado !== null && aoLado !== undefined && aoLado > v && y(v) + 16 < A - M.b;
+          const abaixo = perto ? ordem === 1 : v !== null && v !== undefined && aoLado !== null && aoLado !== undefined && aoLado > v && y(v) + 16 < A - M.b;
           return v !== null && v !== undefined && (
             <text key={`v-${s.id}`} className="ele-eixo forte" x={x(i) > L - 60 ? x(i) - 8 : x(i) + 7} y={abaixo ? y(v) + 16 : y(v) - 8} textAnchor={x(i) > L - 60 ? "end" : "start"}>
               {numero(v, casas)}{unidade === "%" ? " %" : ""}

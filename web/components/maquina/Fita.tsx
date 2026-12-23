@@ -103,7 +103,7 @@ export function Fita({ dados, ano, com, onAno }: { dados: DadosMaquina; ano: num
           return (
             <span key={a} className={`mq-ano${a === ano ? " ativo" : ""}${a === com ? " com" : ""}`} style={{ left: (a - min) * PX, width: PX }}>
               <i style={{ height: v === null ? 2 : `${(v / maxN) * 100}%` }} />
-              {(a % 5 === 0 || a === ano) && <b>{a}</b>}
+              {((a % 5 === 0 && Math.abs(a - ano) > 2) || a === ano) && <b>{a}</b>}
             </span>
           );
         })}

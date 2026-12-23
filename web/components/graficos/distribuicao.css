@@ -1,0 +1,31 @@
+/* Distribuições: histogramas, caixas e violinos (Histograma.tsx e Distribuicao.tsx) */
+.dst { position: relative; --dst-corpo: color-mix(in srgb, var(--azulejo) 34%, var(--pedra)); }
+.dst-desenho { display: block; width: 100%; height: auto; overflow: visible; }
+.dst-desenho text { font-size: 13px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.dst-marca line { stroke: var(--linha); stroke-width: 1; } .dst-marca text, .dst-desenho .dst-limite { fill: var(--tinta-2); font-size: 12.5px; }
+.dst-marca.h text { paint-order: stroke; stroke: var(--pedra); stroke-width: 4px; }
+.dst-chao { stroke: var(--tinta-3); stroke-width: 1.2; }
+.dst-linha { cursor: pointer; outline: none; transition: transform 0.5s var(--curva); }
+.dst-linha .alvo { fill: transparent; transition: fill 0.2s; } .dst-linha:hover .alvo, .dst-linha[data-aberta] .alvo { fill: var(--superficie); } .dst-linha:focus-visible .alvo { stroke: var(--azulejo); stroke-width: 2; }
+.dst-linha .nome { fill: var(--tinta); font-size: 14.5px; font-weight: 560; } .dst-linha .meio { fill: var(--tinta); font-size: 14.5px; font-weight: 600; }
+.dst .corpo { fill: var(--dst-corpo); } .dst .violino .corpo { fill: color-mix(in srgb, var(--azulejo) 46%, var(--pedra)); }
+.dst .bigode { fill: none; stroke: var(--azulejo); stroke-width: 2; stroke-linecap: round; }
+.dst .metade { fill: none; stroke: var(--tinta); stroke-opacity: 0.55; stroke-width: 5; stroke-linecap: round; }
+.dst .agulha { stroke: var(--tinta); stroke-width: 4.5; stroke-linecap: round; }
+.dst .solto { fill: var(--azulejo); fill-opacity: 0.55; }
+.dst .marcado circle { fill: #ffc72e; stroke: var(--tinta); stroke-width: 2.5; }
+.dst-chave { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 0 0 18px; font-size: 0.9rem; color: var(--tinta-2); } .dst-chave span { display: inline-flex; align-items: center; gap: 9px; } .dst-chave svg { flex: none; overflow: visible; }
+.dst-aberta { display: grid; gap: 8px; margin-top: 16px; padding: 18px 20px; border-radius: 24px; background: var(--superficie); font-size: 0.95rem; line-height: 1.5; }
+.dst-aberta p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; } .dst-aberta p:first-child { display: block; } .dst-aberta span { min-width: 92px; color: var(--tinta-2); font-size: 0.86rem; }
+.dst-aberta em { font-style: normal; } .dst-aberta button { padding: 2px 0; border: 0; background: none; color: var(--tinta); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--tinta-3); text-underline-offset: 3px; } .dst-aberta button:hover { color: var(--azulejo); } .dst-aberta b { font-weight: 600; }
+.dst-coluna { cursor: pointer; outline: none; } .dst-coluna .alvo { fill: transparent; } .dst-coluna .barra { fill: var(--c, var(--azulejo)); stroke: color-mix(in srgb, var(--azulejo) 34%, transparent); stroke-width: 1; transition: opacity 0.2s, fill 0.3s; transform-origin: bottom; transform-box: fill-box; }
+.dst-hist:has(.dst-coluna:hover) .dst-coluna:not(:hover) .barra, .dst-hist:has(.dst-coluna[data-aberta]) .dst-coluna:not([data-aberta], :hover) .barra { opacity: 0.45; }
+.dst-coluna[data-destaque] .barra { fill: #ffc72e; } .dst-coluna:focus-visible .alvo { stroke: var(--azulejo); stroke-width: 2; }
+.dst-ref line { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; } .dst-ref text { font-size: 13.5px; paint-order: stroke; stroke: var(--pedra); stroke-width: 5px; stroke-linejoin: round; } .dst-ref tspan { fill: var(--tinta); font-weight: 600; } .dst-ref.pais line { stroke: var(--agora, #ffc72e); }
+@media (prefers-reduced-motion: no-preference) {
+  .dst-coluna .barra { animation: dst-sobe 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; animation-delay: calc(var(--i) * 16ms); }
+  .dst .caixa, .dst .violino { animation: dst-abre 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; animation-delay: calc(var(--i) * 22ms); transform-box: fill-box; transform-origin: center; }
+}
+@keyframes dst-sobe { from { transform: scaleY(0); } }
+@keyframes dst-abre { from { opacity: 0; transform: scaleX(0.3); } }
+.dco { margin-top: 52px; } :is(.dco, .urg, .eme, .csu) .dst { margin-top: 6px; } .dco-topo { display: grid; gap: 14px; margin-bottom: 22px; } .dco-topo .titulo-seccao { font-size: clamp(1.4rem, 2.3vw, 1.95rem); line-height: 1.12; }

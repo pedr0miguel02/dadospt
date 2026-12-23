@@ -7,10 +7,12 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { Distribuicao, type Vista } from "@/components/graficos/Distribuicao";
 import { Info } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { chaveNome, type Curso, type Escola, idEscola, type LinhaProcura, NOME_GRAU, nomeEscola, type PontoCurso } from "@/lib/cursosTipos";
+import { caixa, type Grupo } from "@/lib/distribuicao";
 import { useLargura } from "@/lib/useLargura";
 
 import { Ficha } from "./Ficha";
@@ -34,6 +36,7 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
   const [k, setK] = useState(anos.length - 1);
   const [anda, setAnda] = useState(false);
   const [leitura, setLeitura] = useState<Leitura>("area");
+  const [vista, setVista] = useState<"pontos" | Vista>("pontos");
   const [area, setArea] = useState(-1);
   const [distrito, setDistrito] = useState(-1);
   const [tipo, setTipo] = useState("todas");
@@ -66,6 +69,10 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
   const comNota = pontos.filter((p) => p.notas[k] !== null && conta(p) && (leitura === "area" || p[leitura] !== null));
   const altas = comNota.filter((p) => p.notas[k]! >= 16).length;
   const L = LEITURAS.find((x) => x.valor === leitura)!;
+  // As áreas pela nota do curso do meio, da mais alta à mais baixa
+  const porArea = useMemo((): Grupo[] => (vista === "pontos" ? [] : areas.map((nome, i) => ({ id: String(i), nome, itens: comNota.filter((p) => p.area === i).map((p) => ({ id: p.id, nome: `${p.nome}, ${nomeEscola(escolas[p.escola])}`, v: p.notas[k]! })) })).filter((g) => g.itens.length).sort((a, b) => caixa(b.itens)!.med - caixa(a.itens)!.med)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [vista, areas, k, area, distrito, tipo, escolas, pontos]);
 
   return (
     <div className="csu">
@@ -73,12 +80,15 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
         <TituloSeccao id="csu-mapa">Todos os cursos, pela nota de entrada, em {anos[k]}<Info sobre="as notas">É a média das notas de candidatura (0 a 20) de quem entrou no curso pelo regime geral do concurso nacional de acesso. Os cursos sem colocados nesse concurso, como muitos do privado, não têm nota. As outras medidas são as da última edição da base de dados, seja qual for o ano escolhido.</Info></TituloSeccao>
         <div className="csu-comandos" data-sem-imagem>
           <Seletor legenda="Ver" valor={leitura} onMudar={(v) => setLeitura(v as Leitura)} opcoes={LEITURAS.map(({ valor, rotulo }) => ({ valor, rotulo }))} />
+          {leitura === "area" && <Seletor legenda="Desenho" valor={vista} onMudar={(v) => setVista(v as typeof vista)} opcoes={[{ valor: "pontos", rotulo: "Pontos" }, { valor: "caixas", rotulo: "Caixas" }, { valor: "violinos", rotulo: "Violinos" }]} />}
           <Seletor legenda="Escolas" valor={tipo} onMudar={setTipo} opcoes={[{ valor: "todas", rotulo: "Todas" }, { valor: "pub", rotulo: "Públicas" }, { valor: "pri", rotulo: "Privadas" }]} />
           <label>Área <select value={area} onChange={(e) => setArea(Number(e.target.value))}><option value={-1}>Todas</option>{areas.map((a, i) => <option key={a} value={i}>{a}</option>)}</select></label>
           <label>Distrito <select value={distrito} onChange={(e) => setDistrito(Number(e.target.value))}><option value={-1}>Todos</option>{distritos.map((a, i) => <option key={a} value={i}>{a}</option>)}</select></label>
         </div>
-        <p className="csu-frase" aria-live="polite">{L.frase} {comNota.length ? <><b>{n0(altas)}</b> dos <b>{n0(comNota.length)}</b> cursos à vista têm média de 16 ou mais.</> : "Nenhum curso com estes filtros tem nota de entrada neste ano."}</p>
-        <Desenho pontos={pontos} k={k} leitura={leitura} eixo={L.eixo} conta={conta} areas={areas} escolas={escolas} escolhido={curso.id} aoEscolher={abrir} area={area} aoArea={(a) => setArea(a === area ? -1 : a)} />
+        <p className="csu-frase" aria-live="polite">{leitura === "area" && vista !== "pontos" ? "Cada linha é uma área, com as notas médias de entrada de todos os cursos dela. O ponto amarelo é o curso da ficha." : L.frase} {comNota.length ? <><b>{n0(altas)}</b> dos <b>{n0(comNota.length)}</b> cursos à vista têm média de 16 ou mais.</> : "Nenhum curso com estes filtros tem nota de entrada neste ano."}</p>
+        {leitura === "area" && vista !== "pontos" ? (
+          <Distribuicao key={vista} grupos={porArea} vista={vista} formatar={n1} comUnidade={(v) => `${n1(v)} valores`} itens="cursos" umItem="curso" rotulo={`As notas de entrada dos cursos de cada área, em ${anos[k]}`} destaque={curso.id} aoEscolher={abrir} limites={[9.5, 20]} />
+        ) : <Desenho pontos={pontos} k={k} leitura={leitura} eixo={L.eixo} conta={conta} areas={areas} escolas={escolas} escolhido={curso.id} aoEscolher={abrir} area={area} aoArea={(a) => setArea(a === area ? -1 : a)} />}
         <div className="csu-anos" data-sem-imagem>
           <button type="button" className="csu-tocar" aria-label={anda ? "Parar" : "Ver os anos a passar"} onClick={() => { if (!anda && k === anos.length - 1) setK(0); setAnda(!anda); }}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5.5v13l11-6.5z" />}</svg>

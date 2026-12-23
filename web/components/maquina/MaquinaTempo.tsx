@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { CampoEscolha } from "@/components/filtros/Filtros";
 import Link from "@/components/Ligacao";
+import { Relevo3D } from "@/components/graficos/Relevo3D";
 import { Rosto } from "@/components/Rosto";
 import { numero } from "@/lib/formato";
 import type { DadosMaquina } from "@/lib/maquinaTipos";
@@ -101,6 +102,9 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
   // Depois de o palco sair do ecrã, uma barra pequena continua a comandar os gráficos
   const palco = useRef<HTMLElement>(null);
   const [longe, setLonge] = useState(false);
+  // (menos enquanto o relevo está à vista: tem o seu próprio comando, e a barra tapava-o)
+  const relevo = useRef<HTMLDivElement>(null), [noRelevo, setNoRelevo] = useState(false);
+  useEffect(() => { const o = new IntersectionObserver(([e]) => setNoRelevo(e.isIntersecting), { rootMargin: "-25% 0px -25% 0px" }); if (relevo.current) o.observe(relevo.current); return () => o.disconnect(); }, []);
   useEffect(() => {
     const o = new IntersectionObserver(([e]) => setLonge(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
     if (palco.current) o.observe(palco.current);
@@ -196,8 +200,9 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
           {frases.map((q) => <p key={q.id}>{q.t1}<b>{q.forte}</b>{q.t2}</p>)}
         </section>
       )}
+      <div ref={relevo}><Relevo3D p={dados.piramides} /></div>
       <Quadros series={series} ano={ano} com={com} min={primeiro} max={ultimo} onAno={mudar} />
-      <div className="mq-barra" data-visivel={longe || undefined} inert={!longe}>
+      <div className="mq-barra" data-visivel={(longe && !noRelevo) || undefined} inert={!longe || noRelevo}>
         <b>{ano}</b>
         <input type="range" min={primeiro} max={ultimo} value={ano} aria-label="Ano" onChange={(e) => mudar(Number(e.target.value))} style={{ "--mq-q": `${((ano - primeiro) / (ultimo - primeiro)) * 100}%` } as React.CSSProperties} />
         <span>{com}</span>

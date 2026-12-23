@@ -181,11 +181,11 @@ function Painel({ zona, w, h, vista, mod, sismos, ativo, onSobre, onEscolher, vo
   const graus = useMemo(() => {
     const [x, y, zw, zh] = vista;
     const rot: { t: string; x: number; y: number; a: "start" | "end" }[] = [];
-    for (const lat of PARALELOS) { const yy = yDaLatitude(lat); if (yy > y + 14 / ppu && yy < y + zh - 14 / ppu) rot.push({ t: `${lat}° N`, x: x + 6 / ppu, y: yy - 4 / ppu, a: "start" }); }
+    for (const lat of PARALELOS) { const yy = yDaLatitude(lat); if (yy > y + 14 / ppu && yy < y + zh - 14 / ppu) { const yt = yy - 4 / ppu; /* sem escrever por cima do nome de um mar ou de um país */ if (!geo?.nomes.some((o) => Math.abs(o.y - yt) < 17 / ppu && o.x - o.nome.length * 3.6 / ppu < x + 48 / ppu && o.x > x)) rot.push({ t: `${lat}° N`, x: x + 6 / ppu, y: yt, a: "start" }); } }
     // Os meridianos em baixo, à esquerda dos botões de aproximar (o nome da zona está em cima)
     for (const lon of MERIDIANOS) { const xx = xDaLongitude(lon); if (xx > x + 30 / ppu && xx < x + zw - 70 / ppu) rot.push({ t: lon === 0 ? "0°" : `${Math.abs(lon)}° O`, x: xx - 4 / ppu, y: y + zh - 8 / ppu, a: "end" }); }
     return rot;
-  }, [vista, ppu]);
+  }, [vista, ppu, geo]);
 
   const n = daqui.length;
   const sentidos = daqui.filter((d) => d.s.sentido).length;
