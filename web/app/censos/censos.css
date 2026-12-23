@@ -15,3 +15,5 @@
 @media (max-width: 900px) { .cen-duas, .cen-escola, .cen-fam { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .cen { gap: 48px; } .cen-fam ol { gap: 3px; } .cen-fam li:nth-child(even) span { visibility: hidden; } .cen-fam li b { font-size: 0.8rem; } .cen-partes { grid-template-columns: minmax(0, 1fr); gap: 10px; } .cen-partes b { min-width: 4.2em; } }
 @media (prefers-reduced-motion: reduce) { .cen-escola path, .cen-fam .barras i, .cen-linha circle { transition: none; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.cen-linha, .cen-piramide > svg, .cen-civil > svg { max-width: 100%; }

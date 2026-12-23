@@ -10,3 +10,5 @@
 .cee-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px 32px; margin: 0; padding: 0; list-style: none; } .cee-lista li { display: flex; gap: 11px; min-width: 0; } .cee-lista li > i { flex: none; width: 13px; height: 13px; margin-top: 6px; border-radius: 50%; } .cee-lista div { display: grid; min-width: 0; } .cee-lista b { font-weight: 700; } .cee-lista span { font-size: 0.93rem; } .cee-lista small { font-size: 0.82rem; color: var(--tinta-3); overflow-wrap: anywhere; }
 @media (max-width: 900px) { .cee-duas, .cee-topos { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .cee-topos button { grid-template-columns: 9em minmax(0, 1fr) 4.2em; font-size: 0.9rem; } .cee-rotores text { font-size: 12px; } .cee-rotores .m { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .cee-rotores .pas { animation: none; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.cee-rotores > svg, .cee-anos figure > svg { max-width: 100%; }

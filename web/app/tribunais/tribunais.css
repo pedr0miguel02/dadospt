@@ -41,3 +41,5 @@
 @media (prefers-reduced-motion: reduce) { .trb-pilha .folha, .trb-pessoas path { transition: none; } }
 @media (max-width: 860px) { .trb-duas, .trb-mapa { grid-template-columns: minmax(0, 1fr); } .trb-pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 24px; } .trb-lado dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trb-lado .trb-pendentes { grid-column: 1 / -1; order: -1; } }
 @media (max-width: 480px) { .trb-lista button { grid-template-columns: 104px minmax(0, 1fr) 40px; gap: 9px; } .trb-pilha text { font-size: 12.5px; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.trb-pilhas > svg, .trb-linhas > svg, .trb-duracao > svg, .trb-percurso > svg { max-width: 100%; }

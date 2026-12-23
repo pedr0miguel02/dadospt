@@ -89,7 +89,7 @@ export function analiseMedia(d: NonNullable<ReturnType<typeof dadosMedia>>): Ach
   const m = d.contas[0], perdas = d.contas.filter((x) => x.l < 0);
   if (m) {
     out.push({ destaque: `${n1(m.r / 1e6)} M€`, texto: `Foram os rendimentos da **${E[m.e].n}** em ${d.ano}, os maiores entre as empresas de comunicação social aqui lidas.` });
-    out.push({ destaque: `${perdas.length} em ${d.contas.length}`, texto: `Empresas de comunicação social com **prejuízo** em ${d.ano}, entre as sociedades anónimas e as que têm quatro ou mais títulos. O maior foi o da ${E[[...perdas].sort((a, b) => a.l - b.l)[0]?.e ?? m.e].n}.` });
+    out.push({ destaque: `${perdas.length} em ${d.contas.length}`, texto: `Empresas de comunicação social com **prejuízo** em ${d.ano}, entre as sociedades anónimas e as que têm quatro ou mais títulos. O maior foi o da ${E[[...perdas].sort((a, b) => a.l - b.l)[0]?.e ?? m.e].n.replace(/\.$/, "")}.` });
   }
   return out;
 }

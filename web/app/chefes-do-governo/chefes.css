@@ -46,3 +46,5 @@
 }
 @media (max-width: 860px) { .chf-topo, .chf-mais { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .chf-ficha { gap: 14px; padding-left: 14px; } .chf-iniciais, .chf-ficha .rosto { width: 58px; height: 58px; font-size: 1.15rem; } .chf-tempo > b { font-size: 1.35rem; } .chf-peca > text { font-size: 11px; } .chf-decada { font-size: 12px; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.chf-decadas > svg, .chf-duracoes > svg { max-width: 100%; }

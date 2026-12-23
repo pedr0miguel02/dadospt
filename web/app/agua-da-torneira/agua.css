@@ -18,3 +18,5 @@
 @media (max-width: 1040px) { .agt-cima, .agt-duas { grid-template-columns: minmax(0, 1fr); } .agt-notas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .agt { gap: 50px; } .agt-notas { grid-template-columns: minmax(0, 1fr); } .agt-fatura { padding: 22px 18px 30px; } }
 @media (prefers-reduced-motion: reduce) { .agt-cano .gota { animation: none; } .agt-fila g, .agt-fila rect { transition: none; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.agt-fila > svg, .agt-cano > svg, .agt-linhas > svg { max-width: 100%; }

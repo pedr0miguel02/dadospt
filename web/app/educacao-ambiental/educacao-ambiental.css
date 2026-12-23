@@ -30,3 +30,5 @@
 @media (prefers-reduced-motion: no-preference) { .eam-anel { animation: eam-crescer 0.8s var(--saida) backwards; } .eam-ponto { animation: eam-surgir 0.4s var(--curva) backwards; } }
 @media (max-width: 860px) { .eam-duas, .eam-lista { grid-template-columns: minmax(0, 1fr); } .eam-assoc { columns: 2; } }
 @media (max-width: 560px) { .eam-assoc { columns: 1; } .eam-procura, .eam-procura input { width: 100%; } .eam-comandos label { width: 100%; } .eam-comandos select { flex: 1; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.eam-tronco > svg { max-width: 100%; }

@@ -21,3 +21,5 @@
 @media (prefers-reduced-motion: reduce) { .dsp-anos rect, .dsp-lista em { transition: none !important; } }
 @media (max-width: 860px) { .dsp-duas, .dsp-mapa, .dsp-mulheres { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .dsp-lista li { grid-template-columns: 104px minmax(0, 1fr) 40px 58px; gap: 8px; font-size: 0.86rem; } .dsp-mulheres button { grid-template-columns: 116px minmax(0, 1fr) 42px; gap: 10px; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.dsp-pavilhao > svg, .dsp-anos > svg { max-width: 100%; }

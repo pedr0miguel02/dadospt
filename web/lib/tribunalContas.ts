@@ -6,6 +6,7 @@ import path from "node:path";
 
 import type { Achado } from "@/components/Analise";
 
+import { deLugar } from "./lugares";
 import { concelhos } from "./territorio";
 import { COMUM_TC, type Especie, type LinhaTC, type TemaTC, TEMAS_TC } from "./tribunalContasTipos";
 
@@ -54,7 +55,7 @@ export function analiseTC(l: LinhaTC[], nome: (codigo: string) => string): Achad
   const te = por((x) => (x[7] === "outros" ? "" : x[7]));
   out.push({ destaque: `${Math.round((te[0][1] / aud.length) * 100)} %`, texto: `Das auditorias são a **${nomeT(te[0][0])}**, o alvo mais frequente. Seguem-se ${nomeT(te[1][0])} (${te[1][1]}) e ${nomeT(te[2][0])} (${te[2][1]}).` });
   const co = por((x) => x[8], l);
-  out.push({ destaque: String(co[0][1]), texto: `Relatórios têm o município de **${nome(co[0][0]).replace(/ \(.*/, "")}** no título, mais do que qualquer outro. Seguem-se ${nome(co[1][0])} (${co[1][1]}) e ${nome(co[2][0])} (${co[2][1]}).` });
+  out.push({ destaque: String(co[0][1]), texto: `Relatórios têm o município **${deLugar(nome(co[0][0]).replace(/ \(.*/, ""))}** no título, mais do que qualquer outro. Seguem-se ${nome(co[1][0])} (${co[1][1]}) e ${nome(co[2][0])} (${co[2][1]}).` });
   const pr = l.filter((x) => /\bPRR\b|Recupera[çc][ãa]o e Resili/i.test(x[5]));
   if (pr.length) out.push({ destaque: String(pr.length), texto: `São sobre o **Plano de Recuperação e Resiliência**, o mais recente de ${pr[0][0]}.` });
   const ultimo = aud.find((x) => x[3]);

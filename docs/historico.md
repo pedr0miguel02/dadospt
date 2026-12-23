@@ -26,6 +26,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## Os gráficos novos antes de medir o ecrã (23 de dezembro de 2026)
+
+- Doze páginas novas desenhavam os gráficos com a largura de um computador até o navegador medir o ecrã, e num telemóvel a página abria mais
+  larga do que o ecrã durante um instante. `max-width: 100%` nesses desenhos.
+
 ## O tempo da justiça (23 de dezembro de 2026)
 
 - **Página nova, `/tribunais`**. INE, com dados da DGPJ: três pilhas de folhas (processos que entram, esperam e acabam) desde 1990; quanto demora

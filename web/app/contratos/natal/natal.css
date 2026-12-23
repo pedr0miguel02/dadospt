@@ -145,3 +145,5 @@
   .nat-tipos button .nat-icone { grid-row: span 2; }
   .nat-tipos button > b { grid-column: 2; }
 }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.nat-arvore > svg, .nat-soma, .nat-fio > svg, .nat-velas { max-width: 100%; }

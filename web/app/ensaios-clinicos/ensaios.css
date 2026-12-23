@@ -10,3 +10,5 @@
 .ens-chave { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; font-size: 0.92rem; color: var(--tinta-2); } .ens-chave span { display: inline-flex; align-items: center; gap: 8px; } .ens-chave i { width: 14px; height: 14px; border-radius: 50%; } .ens-chave .a { background: var(--cat-0); } .ens-chave .b { background: var(--cat-1); } .ens-chave .c { background: var(--cat-2); }
 @media (max-width: 900px) { .ens-duas { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .ens-areas li { grid-template-columns: 10em minmax(0, 1fr) 2em; font-size: 0.88rem; } .ens-calor > g > text { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .ens-caps .caps rect, .ens-areas i { transition: none; } .ens-pista .via { animation: none; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.ens-caps, .ens-calor, .ens-pista { max-width: 100%; }

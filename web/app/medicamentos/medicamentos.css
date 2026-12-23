@@ -13,3 +13,5 @@
 .med-reac text { font-size: 15px; } .med-reac .n { font-weight: 740; fill: var(--tinta); } .med-reac .b { animation: med-cresce 0.7s both cubic-bezier(0.2, 0.8, 0.3, 1); transform-origin: 54px 0; } @keyframes med-cresce { from { transform: scaleX(0); } }
 @media (max-width: 900px) { .med-gen { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .med-regioes li { grid-template-columns: 8.5em minmax(0, 1fr) 3.6em; font-size: 0.88rem; } }
 @media (prefers-reduced-motion: reduce) { .med-blocos button, .med-cartela rect, .med-regioes em { transition: none; } .med-reac .b { animation: none; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.med-frascos, .med-meses, .med-serie > svg, .med-linhas, .med-reac { max-width: 100%; }
