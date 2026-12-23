@@ -14,4 +14,4 @@
 @media (max-width: 900px) { .med-gen { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .med-regioes li { grid-template-columns: 8.5em minmax(0, 1fr) 3.6em; font-size: 0.88rem; } }
 @media (prefers-reduced-motion: reduce) { .med-blocos button, .med-cartela rect, .med-regioes em { transition: none; } .med-reac .b { animation: none; } }
 /* antes de o navegador medir a largura, o gráfico não alarga a página */
-.med-frascos, .med-meses, .med-serie > svg, .med-linhas, .med-reac { max-width: 100%; }
+.med-frascos, .med-meses, .med-serie > svg, .med-linhas, .med-reac { max-width: 100%; } .med-blocos { overflow-x: clip; }

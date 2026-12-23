@@ -1,5 +1,6 @@
 /** Os cartões para partilhar das páginas de educação, saúde e justiça. */
 import type { DadosCinema } from "@/lib/cinemaTipos";
+import { FONTES as FONTES_AR, type DadosPoluentes } from "../poluentesTipos";
 import { type DadosCentrais, type DadosMinas, type TipoCentral, TIPOS_CENTRAL } from "@/lib/geologiaTipos";
 import type { DadosEnsaios } from "@/lib/medicamentosTipos";
 import type { CartaoPartilha } from "@/lib/cartaoPartilha";
@@ -242,5 +243,17 @@ export function cartaoDesporto(d: DadosDesporto): CartaoPartilha {
     endereco: "lusometro.pt/desporto",
     ficheiro: "desporto-federado",
     visual: { tipo: "barras", itens: l.map((m) => ({ nome: m, valor: soma(d.praticantes[m][u]), texto: soma(d.praticantes[m][u]).toLocaleString("pt-PT", { useGrouping: "always" }) })) },
+  };
+}
+
+export function cartaoPoluentes(d: DadosPoluentes): CartaoPartilha {
+  const u = d.anos.length - 1, l = Object.entries(d.poluentes.PM2_5.fontes).sort((a, b) => b[1][u] - a[1][u]).slice(0, 8), t = d.poluentes.PM2_5.total[u];
+  return {
+    titulo: "De onde vêm as partículas finas",
+    subtitulo: `Percentagem do total lançado para o ar em Portugal em ${d.anos[u]}, por fonte.`,
+    fonte: "Fonte: Eurostat, com o inventário nacional de emissões",
+    endereco: "lusometro.pt/poluentes",
+    ficheiro: "poluentes-do-ar",
+    visual: { tipo: "barras", itens: l.map(([f, v]) => ({ nome: FONTES_AR[f][0], valor: v[u], texto: `${((v[u] / t) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
   };
 }

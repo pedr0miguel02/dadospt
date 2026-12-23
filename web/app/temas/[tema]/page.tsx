@@ -38,6 +38,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }],
   populacao: [{ href: "/censos", nome: "Os censos, de 1864 a 2021" }, { href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
+    { href: "/poluentes", nome: "O que vai para o ar" },
     { href: "/emissoes-industriais", nome: "Emissões industriais" },
     { href: "/agua-da-torneira", nome: "A água da torneira" },
     { href: "/albufeiras", nome: "Albufeiras" },

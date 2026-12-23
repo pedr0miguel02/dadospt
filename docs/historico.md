@@ -26,6 +26,18 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## O que vai para o ar (23 de dezembro de 2026)
+
+- **Página nova, `/poluentes`**. Eurostat (`env_air_emis`), com o inventário que a APA entrega: seis poluentes desde 1990, por fonte, cada uma com
+  a sua nuvem (área proporcional às toneladas); a fonte escolhida ano a ano; e os compromissos da Diretiva (UE) 2016/2284 desenhados como barras
+  por baixo das quais é preciso passar, em Portugal e nos 27 países.
+- `pipeline/poluentes_ar.py` → `data/temas/poluentes-ar.json`, de duas em duas semanas. As fontes do inventário juntam-se em treze grupos, e o
+  coletor pára se a soma se afastar mais de 2 % do total publicado. Navios e aviões internacionais e incêndios florestais vêm à parte e não entram
+  no total do país.
+- Os compromissos medem-se com o total que o Eurostat publica para verificar o cumprimento, que em Portugal não tem os Açores nem a Madeira. Esse
+  total ainda inclui os óxidos de azoto e os compostos orgânicos do estrume e dos solos agrícolas, que a diretiva não conta: está dito na página.
+- As emissões de cada instalação, além do CO₂, continuam por ter: o serviço da Agência Europeia do Ambiente que as publica não responde.
+
 ## Os gráficos novos antes de medir o ecrã (23 de dezembro de 2026)
 
 - Doze páginas novas desenhavam os gráficos com a largura de um computador até o navegador medir o ecrã, e num telemóvel a página abria mais

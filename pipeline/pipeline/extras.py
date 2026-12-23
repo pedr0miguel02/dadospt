@@ -48,6 +48,7 @@ RECOLHAS = {
     "cinema": "Cinema: espectadores, salas, origem dos filmes e regiões (INE)",
     "media": "Donos dos órgãos de comunicação social (ERC)",
     "tribunal_contas": "Relatórios do Tribunal de Contas",
+    "poluentes_ar": "Poluição do ar: emissões por fonte e compromissos europeus (Eurostat)",
     "desporto": "Desporto federado: praticantes, clubes, treinadores e árbitros (INE, com dados do IPDJ)",
     "tribunais": "Tribunais judiciais: processos, duração e pessoal (INE, com dados da DGPJ)",
     "educacao_ambiental": "Educação ambiental: equipamentos e associações de ambiente (APA, SNIAmb)",

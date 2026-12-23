@@ -142,6 +142,7 @@ export function areas(): Area[] {
           { href: "/eletricidade", nome: "Eletricidade", icone: "sol", resumo: "De onde vem a eletricidade de cada mês: água, vento, sol, gás e o que se importa." },
           { href: "/centrais-eletricas", nome: "Centrais elétricas", icone: "sol", resumo: "Cada aerogerador, central solar e barragem no mapa, desde 1991." },
           { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Cada estação de medição, hora a hora, nas últimas 24 horas." },
+          { href: "/poluentes", nome: "Poluição do ar", icone: "ar", resumo: "De onde vêm as partículas, o amoníaco e os outros poluentes, e o que falta cumprir." },
           { href: "/emissoes-industriais", nome: "Emissões industriais", icone: "energia-e-ambiente", resumo: "O CO₂ de cada central, fábrica e companhia aérea, no mapa e desde 2008." },
           { href: "/minas", nome: "Minas e pedreiras", icone: "energia-e-ambiente", resumo: "Onde há minas e se procura lítio, as pedreiras, as minas antigas e as águas minerais." },
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
