@@ -1,7 +1,7 @@
 /** Os contratos de Natal, como chegam ao navegador (lib/natal.ts, app/dados/natal). */
 
-/** Número no BASE, dia da assinatura (ou, sem ele, da publicação), época, categoria, valor, entidade, empresa (-1 pessoa singular, -2 vários, -3 de outro país), objeto e, na passagem de ano, 1 se o contrato junta outras festas. */
-export type ContratoNatal = [string, string, number, number, number, string, string | -1 | -2 | -3, string, 1?];
+/** Número no BASE, dia da assinatura (ou, sem ele, da publicação), época, categoria, valor, entidade, empresa (-1 pessoa singular, -2 vários, -3 de outro país), objeto. */
+export type ContratoNatal = [string, string, number, number, number, string, string | -1 | -2 | -3, string];
 /** Nome, valor, contratos e, nas empresas, quantas entidades lhe compraram. */
 export type LinhaNatal = [string, number, number, number?];
 export interface EpocaNatal {

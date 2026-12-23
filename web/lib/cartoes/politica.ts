@@ -3,8 +3,6 @@
  * Orçamento do Estado, contratos públicos, finanças das câmaras e fundos europeus.
  * As cores e os símbolos dos partidos são os das páginas.
  */
-import { dadosPassagem } from "../passagem";
-import { noite, TIPOS } from "../passagemTipos";
 import { duracao as tempoNoGoverno, pessoas, type DadosGovernos } from "../governosTipos";
 import { destinoDe, partidosAR, votosDesenho } from "@/lib/votosParlamento";
 import { dataLonga } from "@/lib/periodos";
@@ -497,27 +495,6 @@ export async function cartaoNatal(): Promise<CartaoPartilha | null> {
         { rotulo: "Concelhos", valor: n0(onde.length), detalhe: "Com contratos de Natal" },
       ] },
       { tipo: "barras", coluna: "Os concelhos com mais despesa contratada", itens: onde.slice(0, 8).map(([k, x]) => ({ nome: nomes.get(k) ?? k, valor: x[1], texto: euros(x[1]), detalhe: `${n0(x[0])} contratos` })) },
-    ] },
-  };
-}
-
-/** A passagem de ano: a última noite completa e o que já está publicado para a próxima. */
-export async function cartaoPassagem(): Promise<CartaoPartilha | null> {
-  const d = await dadosPassagem();
-  if (!d) return null;
-  const u = d.epocas.length - 1, [q, v] = somaEpoca(d.so.totais[u]), [qa, va] = somaEpoca(d.so.totais[u - 1]), t = d.so.totais[u - 1].map((x, i) => [i, x[0], x[1]] as const).sort((a, b) => b[2] - a[2]).filter((x) => x[2]).slice(0, 7);
-  return {
-    titulo: "Quanto custa a passagem de ano",
-    subtitulo: `O que o Estado e as autarquias contrataram só para a noite de 31 de dezembro, em contratos publicados no Portal BASE até ${dataLonga(d.ate)}.`,
-    fonte: "Fonte: IMPIC, Portal BASE",
-    endereco: "lusometro.pt/contratos/passagem-de-ano",
-    ficheiro: `passagem-de-ano-${d.epocas[u]}`,
-    visual: { tipo: "compor", partes: [
-      { tipo: "numeros", colunas: 2, itens: [
-        { rotulo: noite(d.epocas[u - 1]), ...partesEuros(va), detalhe: `${n0(qa)} contratos` },
-        { rotulo: `${noite(d.epocas[u])}, até agora`, ...partesEuros(v), detalhe: `${n0(q)} contratos` },
-      ] },
-      { tipo: "barras", coluna: `Para que serviu o dinheiro na de ${noite(d.epocas[u - 1])}`, itens: t.map(([i, n, x]) => ({ nome: TIPOS[i].nome, valor: x, texto: euros(x), detalhe: `${n0(n)} contratos` })) },
     ] },
   };
 }

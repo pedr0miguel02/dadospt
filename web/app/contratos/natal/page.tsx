@@ -44,7 +44,7 @@ export default async function ContratosNatal() {
         <header className="tema-cabeca parlamento-cabeca">
           <h1>Quanto custa o Natal</h1>
           <p className="tema-resumo">As luzes nas ruas, as pistas de gelo, os cabazes e os almoços: o que o Estado e as autarquias contratam para o Natal, desde 2012.</p>
-          <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}. Valores sem IVA. O fogo de artifício e os concertos de 31 de dezembro estão em <Link href="/contratos/passagem-de-ano">Quanto custa a meia-noite</Link>.</p>
+          <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}. Valores sem IVA.</p>
         </header>
 
         <Natal epocas={d.epocas} totais={d.totais} inicial={d.pais.epocas[d.epocas[u]]} desde={d.pais.desde} nomes={nomes} dias={d.dias} comDia={d.comDia} ate={d.ate} />

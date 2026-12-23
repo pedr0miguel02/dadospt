@@ -106,10 +106,6 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l9 12h-5l8 10h-6l9 11H9l9-11h-6l8-10h-5zM24 38v6" /></svg>
         <span><b>Quanto custa o Natal</b>As luzes, as festas, os cabazes e os almoços que cada concelho contratou, desde 2012, com um enfeite por contrato.</span>
       </Link>
-      <Link href="/contratos/passagem-de-ano" className="ct-lupa ct-natal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 20V6M24 28v14M20 24H6M28 24h14M21 21L11 11M27 27l10 10M27 21l10-10M21 27L11 37" /></svg>
-        <span><b>Quanto custa a meia-noite</b>O fogo de artifício, os concertos e os palcos da passagem de ano, com um fogo por contrato e a contagem decrescente das assinaturas.</span>
-      </Link>
       </div>
 
       <dl className="governo-numeros oe-numeros">
