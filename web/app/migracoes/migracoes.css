@@ -63,7 +63,7 @@
 .mg-chave-emi { background: #c14e95; }
 
 /* Secções */
-.mg-seccao { padding-top: 44px; display: grid; gap: 14px; }
+.mg-seccao { padding-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .mg-seccao .titulo-seccao { margin-bottom: 0; display: flex; align-items: center; gap: 8px; }
 .mg-duas { display: grid; gap: 24px; align-items: start; }
 @media (min-width: 900px) { .mg-duas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }

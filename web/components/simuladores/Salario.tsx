@@ -750,7 +750,7 @@ function Inverso({ base, onUsar }: { base: Omit<Pessoa, "bruto">; onUsar: (v: nu
   );
 }
 
-type Parte = { chave: string; nome: string; mz: CorMosaico; valor: number };
+type Parte = { chave: string; nome: string; azj: CorMosaico; valor: number };
 /** Quanto vale cada azulejo: a quantia redonda que dá à volta de cem. */
 const pecaPara = (total: number) => [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].reduce((a, b) => (Math.abs(Math.log(total / b / 100)) < Math.abs(Math.log(total / a / 100)) ? b : a));
 
@@ -761,13 +761,13 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
   const total = v.custoEmpresa || 1;
   const dinheiro = v.alimentacao - v.cartao;
   const todas: Parte[] = [
-    { chave: "liquido", nome: "Remuneração líquida", mz: "azul", valor: v.naConta - dinheiro },
-    { chave: "alim-dinheiro", nome: "Subsídio de alimentação (remuneração)", mz: "palido", valor: dinheiro },
-    { chave: "alim-cartao", nome: "Subsídio de alimentação (cartão)", mz: "palido", valor: v.cartao },
-    { chave: "outros", nome: "Outros descontos (quotas sindicais e outros)", mz: "cinza", valor: v.outros },
-    { chave: "irs", nome: "IRS retido na fonte", mz: "coral", valor: v.irs },
-    { chave: "ss", nome: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, mz: "marinho", valor: v.ss },
-    { chave: "ss-empresa", nome: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, mz: "amarelo", valor: v.ssEmpresa },
+    { chave: "liquido", nome: "Remuneração líquida", azj: "azul", valor: v.naConta - dinheiro },
+    { chave: "alim-dinheiro", nome: "Subsídio de alimentação (remuneração)", azj: "palido", valor: dinheiro },
+    { chave: "alim-cartao", nome: "Subsídio de alimentação (cartão)", azj: "palido", valor: v.cartao },
+    { chave: "outros", nome: "Outros descontos (quotas sindicais e outros)", azj: "cinza", valor: v.outros },
+    { chave: "irs", nome: "IRS retido na fonte", azj: "coral", valor: v.irs },
+    { chave: "ss", nome: `Segurança Social do trabalhador (${numero(TAXA_SS * 100, 0)} %)`, azj: "marinho", valor: v.ss },
+    { chave: "ss-empresa", nome: `Segurança Social da empresa (${taxaTexto(taxaEmpresa)})`, azj: "amarelo", valor: v.ssEmpresa },
   ];
   const partes = todas.filter((p) => p.valor > 0.004);
   const trabalhador = v.naConta + v.cartao;
@@ -813,7 +813,7 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
           </div>
         </dl>
         <Mosaico
-          partes={partes.map((p) => ({ id: p.chave, nome: p.nome, valor: p.valor, cor: p.mz, dica: `${p.nome}: ${euros(p.valor)} (${numero((p.valor / total) * 100, 1)} %)` }))}
+          partes={partes.map((p) => ({ id: p.chave, nome: p.nome, valor: p.valor, cor: p.azj, dica: `${p.nome}: ${euros(p.valor)} (${numero((p.valor / total) * 100, 1)} %)` }))}
           peca={peca} linhas={6} linhasTelemovel={10} destaque={em} aoPassar={setEm}
           rotulo={`De ${euros(v.custoEmpresa)} de gasto total da empresa: ${partes.map((p) => `${p.nome}, ${euros(p.valor)}`).join("; ")}.`}
         />
@@ -821,7 +821,7 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
         <ul className="sim-destino-legenda">
           {partes.map((p) => (
             <li key={p.chave} data-apagado={(em && em !== p.chave) || undefined} onPointerEnter={() => setEm(p.chave)} onPointerLeave={() => setEm(null)}>
-              <span className="sim-destino-cor" style={{ background: `var(--mz-${p.mz})` }} aria-hidden="true" />
+              <span className="sim-destino-cor" style={{ background: `var(--mz-${p.azj})` }} aria-hidden="true" />
               <span className="sim-destino-nome">{p.nome}</span>
               <span className="sim-destino-valor">{euros(p.valor)}</span>
               <span className="sim-destino-pct">{numero((p.valor / total) * 100, 1)} %</span>

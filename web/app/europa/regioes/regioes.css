@@ -1,6 +1,6 @@
 /* As regiões de Portugal na Europa (components/europa/RegioesEuropa.tsx) */
 .rg-fonte-topo { font-size: 0.85rem; color: var(--tinta-3); }
-.rg { display: grid; gap: 28px; }
+.rg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .rg-escolha { display: flex; flex-wrap: wrap; gap: 8px; }
 .rg-chip { display: inline-flex; align-items: center; gap: 7px; }
 .rg-chip .icone { color: var(--azulejo); }
@@ -13,7 +13,7 @@
 .rg-q3 { --q: var(--mapa-1); }
 
 /* O enxame */
-.rg-figura { margin: 0; padding: 24px 24px 20px; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); display: grid; gap: 14px; scroll-margin-top: 120px; }
+.rg-figura { margin: 0; padding: 24px 24px 20px; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; scroll-margin-top: 120px; }
 .rg-legenda { display: grid; gap: 6px; }
 .rg-titulo { font-size: clamp(1.378rem, 2.756vw, 1.855rem); font-weight: 620; letter-spacing: -0.015em; line-height: 1.15; }
 .rg-explicacao { color: var(--tinta-2); max-width: 75ch; line-height: 1.5; }

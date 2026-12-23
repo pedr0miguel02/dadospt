@@ -402,7 +402,7 @@ div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
 }
 
 /* A Mesa da Assembleia */
-.mesa { display: grid; gap: 24px 48px; align-items: start; }
+.mesa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 48px; align-items: start; }
 @media (min-width: 960px) { .mesa { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 .mesa-par .governo-nome { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .mesa-outros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px 32px; }

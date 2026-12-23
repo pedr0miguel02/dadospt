@@ -50,15 +50,15 @@ function quarto(x: number, y: number): string {
 function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes: ParteMosaico[]; peca: number; linhas: number; classe: string; destaque: Destaque; aoPassar?: (id: string | null) => void }) {
   const { pecas, colunas } = useMemo(() => repartir(partes, peca, linhas), [partes, peca, linhas]);
   return (
-    <svg className={`mz-desenho ${classe}`} viewBox={`0 0 ${colunas} ${linhas}`} aria-hidden="true" onPointerLeave={() => aoPassar?.(null)}>
+    <svg className={`azj-desenho ${classe}`} viewBox={`0 0 ${colunas} ${linhas}`} aria-hidden="true" onPointerLeave={() => aoPassar?.(null)}>
       {pecas.map((q) => (
-        <g key={q.chave} className="mz-peca" style={{ "--i": q.x + q.y * 0.35 } as React.CSSProperties}>
+        <g key={q.chave} className="azj-peca" style={{ "--i": q.x + q.y * 0.35 } as React.CSSProperties}>
           {q.bocados.map((b) => {
             const [fundo, tom] = cores(b.p);
             const inteiro = b.h > 0.996;
             const forma = <><rect width={1.006} height={1.006} fill={fundo} /><path d={quarto(q.x, q.y)} fill={tom} /></>;
             return (
-              <g key={b.p.id} className="mz-bocado" data-apagado={apagada(destaque, b.p.id)} data-dica={b.p.dica} onPointerEnter={() => aoPassar?.(b.p.id)}>
+              <g key={b.p.id} className="azj-bocado" data-apagado={apagada(destaque, b.p.id)} data-dica={b.p.dica} onPointerEnter={() => aoPassar?.(b.p.id)}>
                 {inteiro ? <g transform={`translate(${q.x} ${q.y})`}>{forma}</g> : (
                   <svg x={q.x} y={f(q.y + b.y0)} width={1.006} height={f(b.h + 0.006)} viewBox={`0 ${f(b.y0)} 1.006 ${f(b.h + 0.006)}`}>{forma}</svg>
                 )}
@@ -94,9 +94,9 @@ export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaqu
     return () => obs.disconnect();
   }, []);
   return (
-    <div className="mz" ref={ref} role="img" aria-label={rotulo} data-visto={visto || undefined}>
-      <Desenho partes={partes} peca={peca} linhas={linhas} classe="mz-largo" destaque={destaque} aoPassar={aoPassar} />
-      <Desenho partes={partes} peca={peca} linhas={linhasTelemovel} classe="mz-estreito" destaque={destaque} aoPassar={aoPassar} />
+    <div className="azj" ref={ref} role="img" aria-label={rotulo} data-visto={visto || undefined}>
+      <Desenho partes={partes} peca={peca} linhas={linhas} classe="azj-largo" destaque={destaque} aoPassar={aoPassar} />
+      <Desenho partes={partes} peca={peca} linhas={linhasTelemovel} classe="azj-estreito" destaque={destaque} aoPassar={aoPassar} />
     </div>
   );
 }
@@ -104,7 +104,7 @@ export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaqu
 /** A legenda de um mosaico: a cor, o valor e o nome de cada parte. */
 export function LegendaMosaico({ partes, formatar, destaque = null, aoPassar, aoEscolher }: { partes: ParteMosaico[]; formatar: (v: number) => string; destaque?: Destaque; aoPassar?: (id: string | null) => void; aoEscolher?: (id: string) => void }) {
   return (
-    <ul className="mz-legenda" onPointerLeave={() => aoPassar?.(null)}>
+    <ul className="azj-legenda" onPointerLeave={() => aoPassar?.(null)}>
       {partes.filter((p) => p.valor > 0).map((p) => {
         const dentro = <><i style={{ background: cores(p)[0] }} aria-hidden="true" /><b>{formatar(p.valor)}</b><span>{p.nome}</span></>;
         return <li key={p.id} data-apagado={apagada(destaque, p.id)} onPointerEnter={() => aoPassar?.(p.id)}>{aoEscolher ? <button type="button" onClick={() => aoEscolher(p.id)}>{dentro}</button> : dentro}</li>;

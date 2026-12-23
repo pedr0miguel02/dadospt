@@ -1,10 +1,10 @@
 /* Encontrar concelhos (components/concelho/EncontrarConcelhos.tsx) */
-.ec { display: grid; gap: 40px; padding-bottom: 64px; }
+.ec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 64px; }
 .ec-a-carregar { height: 480px; border-radius: var(--raio); background: linear-gradient(90deg, var(--superficie) 0%, var(--superficie-2) 50%, var(--superficie) 100%); background-size: 200% 100%; animation: ec-brilho 1.4s linear infinite; }
 @keyframes ec-brilho { to { background-position: -200% 0; } }
 .ec-aviso { padding: 18px; border-radius: var(--raio); background: var(--superficie); }
 
-.ec-passo { display: grid; gap: 16px; }
+.ec-passo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .ec-passo-titulo { display: flex; align-items: center; gap: 12px; font-size: clamp(1.378rem, 2.756vw, 1.802rem); font-weight: 620; letter-spacing: -0.015em; }
 .ec-numero { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--tinta); color: var(--pedra); font-size: 1rem; font-weight: 620; }
 .ec-passo-texto { color: var(--tinta-2); }
