@@ -10,6 +10,6 @@ def ler(nome, url):
     except Exception as e:
         print(nome, 'falhou', e, flush=True); sys.exit()
     time.sleep(20)
-C = ['0000843', '0000844', '0000853', '0007348', '0007349', '0007461', '0008890', '0009062', '0010206']
+C = ['0001122', '0001134', '0011300', '0014366', '0014367', '0014368', '0014369']
 for c in C: ler(f'meta-{c}.json', f'{I}pindicaMeta.jsp?varcd={c}&lang=PT')
 for c in C: ler(f'ine-{c}.json', f'{I}pindica.jsp?op=2&varcd={c}&Dim1=T&lang=PT')
