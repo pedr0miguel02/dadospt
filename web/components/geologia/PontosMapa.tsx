@@ -14,15 +14,16 @@ import "./pontos.css";
 
 export interface CamadaPontos { id: string; cor: string; r: number; ix: number[]; opaco?: number }
 export const noMapa = (lon: number, lat: number): [number, number] => ponto(lat < 34 ? "30" : lon < -20 ? "20" : "11", lat, lon);
-/** Só o Continente: as camadas da DGEG não têm nada nas ilhas. */
-const VISTA = [296, 8, 328, 622] as const;
+/** Só o Continente (as camadas da DGEG não têm nada nas ilhas) ou o país todo, com `ilhas`. */
+const CONTINENTE = [296, 8, 328, 622] as const, PAIS = [2, 8, 622, 622] as const;
 
-export function PontosMapa({ pontos, camadas, dica, rotulo, escolhido, aoEscolher, children, filhosDica }: {
+export function PontosMapa({ pontos, camadas, dica, rotulo, escolhido, aoEscolher, children, filhosDica, ilhas = false }: {
   pontos: [number, number][]; camadas: CamadaPontos[]; dica: (i: number) => string; rotulo: string; escolhido?: number | null; aoEscolher?: (i: number) => void;
   /** Contornos por baixo dos pontos. */
-  children?: React.ReactNode; filhosDica?: string;
+  children?: React.ReactNode; filhosDica?: string; ilhas?: boolean;
 }) {
   const xy = useMemo(() => pontos.map(([a, b]) => noMapa(a, b)), [pontos]), [perto, setPerto] = useState<number | null>(null), visiveis = useMemo(() => camadas.flatMap((c) => c.ix), [camadas]);
+  const VISTA = ilhas ? PAIS : CONTINENTE;
   const d = useMemo(() => camadas.map((c) => c.ix.map((i) => `M${xy[i][0].toFixed(2)} ${xy[i][1].toFixed(2)}h0`).join("")), [camadas, xy]);
   const achar = (e: React.PointerEvent<SVGGElement>) => {
     const m = e.currentTarget.getScreenCTM(); if (!m) return;
@@ -35,6 +36,7 @@ export function PontosMapa({ pontos, camadas, dica, rotulo, escolhido, aoEscolhe
     <div className="pmp">
       <MapaZoom vista={VISTA} max={16} lugares={LUGARES_PONTOS} role="group" aria-label={rotulo}>
         <path className="pmp-terra" d={MAPA_TEMPO.continente.d} />
+        {ilhas && (["acores", "madeira"] as const).map((p) => { const [x, y, w, h] = MAPA_TEMPO[p].caixa; return <g key={p}><rect className="mapa-caixa" x={x} y={y} width={w} height={h} rx={6} /><path className="pmp-terra" d={MAPA_TEMPO[p].d} /></g>; })}
         <g onPointerMove={achar} onPointerDown={achar} onPointerLeave={() => setPerto(null)} onClick={() => { if (marca !== null) aoEscolher?.(marca); }} data-dica={marca !== null ? dica(marca) : filhosDica} style={marca !== null && aoEscolher ? { cursor: "pointer" } : undefined}>
           <rect className="pmp-alvo" x={VISTA[0]} y={VISTA[1]} width={VISTA[2]} height={VISTA[3]} />
           {children}

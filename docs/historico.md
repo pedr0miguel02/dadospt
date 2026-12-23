@@ -17,6 +17,16 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Onde a natureza se aprende (23 de dezembro de 2026)
+
+- **Página nova, `/educacao-ambiental`**. Registo da APA (SNIAmb, em dados.gov.pt): os equipamentos de educação ambiental como as células de um
+  tronco cortado (cada anel é um período), num mapa com as ilhas e numa lista com horário, acesso e distância; e as associações de ambiente.
+- `pipeline/educacao_ambiental.py` → `data/temas/educacao-ambiental.json`, uma vez por mês. O concelho de cada ponto pergunta-se à CAOP com
+  `INTERSECTS` (o `bbox` do WFS só compara retângulos e troca concelhos vizinhos). **Não se guardam moradas, telefones nem emails.**
+- **Os endereços da internet confirmam-se um a um** (`e_o_sitio`): no registo há domínios que hoje são de outros. Só há ligação quando a página
+  ainda fala da entidade ou o endereço é português e responde.
+- `components/geologia/PontosMapa.tsx` aceita `ilhas`, para mostrar o país todo.
+
 ## Dois séculos de governos (23 de dezembro de 2026)
 
 - **Página nova, `/chefes-do-governo`**. Todos os chefes do Governo desde a revolução de 1820: uma linha por década, cortada em cada mudança;

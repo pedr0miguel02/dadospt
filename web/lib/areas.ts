@@ -144,6 +144,9 @@ export function areas(): Area[] {
           { href: "/minas", nome: "Minas e pedreiras", icone: "energia-e-ambiente", resumo: "Onde há minas e se procura lítio, as pedreiras, as minas antigas e as águas minerais." },
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
         ] },
+        { titulo: "Natureza", itens: [
+          { href: "/educacao-ambiental", nome: "Aprender a natureza", icone: "energia-e-ambiente", resumo: "Centros de interpretação, museus e quintas para visitar, e as associações de ambiente." },
+        ] },
       ],
     },
     {

@@ -7,6 +7,7 @@ import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
 import { extenso } from "@/lib/dias";
+import { type Equipamento, TIPOS_EQUIPAMENTO } from "@/lib/educacaoAmbientalTipos";
 import { type CrimeNoConcelho, CRIMES } from "@/lib/crimeTipos";
 import type { DadosDoacoes } from "@/lib/doacoesTipos";
 import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
@@ -204,5 +205,16 @@ export function cartaoCentrais(d: DadosCentrais): CartaoPartilha {
     endereco: "lusometro.pt/centrais-eletricas",
     ficheiro: "centrais-eletricas",
     visual: { tipo: "barras", itens: (Object.keys(TIPOS_CENTRAL) as TipoCentral[]).map((t) => ({ nome: TIPOS_CENTRAL[t].nome, valor: conta(t), texto: conta(t).toLocaleString("pt-PT", { useGrouping: "always" }) })) },
+  };
+}
+
+export function cartaoEducacaoAmbiental(eq: Equipamento[]): CartaoPartilha {
+  return {
+    titulo: "Onde a natureza se aprende",
+    subtitulo: `Os ${eq.length} equipamentos de educação ambiental do registo da Agência Portuguesa do Ambiente, por tipo.`,
+    fonte: "Fonte: APA, SNIAmb",
+    endereco: "lusometro.pt/educacao-ambiental",
+    ficheiro: "educacao-ambiental",
+    visual: { tipo: "barras", itens: TIPOS_EQUIPAMENTO.map((t) => ({ nome: t.nome, valor: eq.filter((e) => e.tipo === t.id).length, texto: String(eq.filter((e) => e.tipo === t.id).length) })) },
   };
 }
