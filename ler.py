@@ -17,7 +17,7 @@ def ler(nome, url):
             print(nome, 'falhou', e, flush=True); time.sleep(15)
     falhas += 1
     if falhas >= 3: print('o INE não está a responder: paro aqui', flush=True); sys.exit()
-for a in [1864, 1878, 1890, 1900, 1911, 1920, 1930, 1940, 1950, 1960, 1970, 1981, 1991, 2001, 2011, 2021]:
-    ler(f'ine-0014353-{a}.json', f'{I}pindica.jsp?op=2&varcd=0014353&Dim1=S7A{a}&lang=PT')
 for c in ['0000843', '0000844', '0000853', '0007348', '0007349', '0007461', '0008890', '0009062', '0010206', '0013480', '0013484']:
     ler(f'ine-{c}.json', f'{I}pindica.jsp?op=2&varcd={c}&Dim1=T&lang=PT')
+for a in [1864, 1878, 1890, 1900, 1911, 1920, 1930, 1940, 1950, 1960, 1970, 1981, 1991, 2001, 2011, 2021]:
+    ler(f'ine-0014353-{a}.json', f'{I}pindica.jsp?op=2&varcd=0014353&Dim1=S7A{a}&lang=PT')
