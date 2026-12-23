@@ -1562,8 +1562,8 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: 0.15em; }
 .rodape { position: relative; overflow-x: clip; margin-top: 40px; padding-top: 58px; background: var(--superficie); color: var(--tinta-2); }
 /* A régua: um traço por milímetro, mais alto de dez em dez, e a agulha do símbolo a marcar um valor */
 .rodape::before { content: ""; position: absolute; inset: 0 0 auto; height: 34px; background: color-mix(in srgb, var(--azulejo) 26%, var(--superficie)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='34'%3E%3Cg stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7.500 0V28M22.500 0V14M37.500 0V14M52.500 0V14M67.500 0V14M82.500 0V20M97.500 0V14M112.500 0V14M127.500 0V14M142.500 0V14'/%3E%3C/g%3E%3C/svg%3E") 50% 0 repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='34'%3E%3Cg stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7.500 0V28M22.500 0V14M37.500 0V14M52.500 0V14M67.500 0V14M82.500 0V20M97.500 0V14M112.500 0V14M127.500 0V14M142.500 0V14'/%3E%3C/g%3E%3C/svg%3E") 50% 0 repeat-x; }
-.rodape::after { content: ""; position: absolute; left: calc(50% + 299.500px); top: -8px; width: 6px; height: 48px; border-radius: 6px; background: var(--azulejo); }
-@media (max-width: 720px) { .rodape::after { left: calc(50% + 74.500px); } }
+.rodape::after { content: ""; position: absolute; left: calc(50% + 304.500px); top: -8px; width: 6px; height: 48px; border-radius: 6px; background: var(--azulejo); }
+@media (max-width: 720px) { .rodape::after { left: calc(50% + 79.500px); } }
 .rodape-grelha { max-width: var(--largura); margin: 0 auto; padding: 48px 16px 34px; display: grid; gap: 40px; }
 @media (min-width: 720px) { .rodape-grelha { padding: 56px 40px 40px; } }
 @media (min-width: 1080px) { .rodape-grelha { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; } }
