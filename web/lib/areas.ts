@@ -84,6 +84,9 @@ export function areas(): Area[] {
       id: "indicadores", nome: "Indicadores", href: "/indicadores", icone: "infograficos", resumo: "Os números oficiais do país, tema a tema, com a evolução, os filtros da fonte e a comparação europeia.",
       grupos: [
         ...FAMILIAS.map(([titulo, ids]) => ({ titulo, itens: ids.map(tema) })),
+        { titulo: "População", itens: [
+          { href: "/censos", nome: "Os censos desde 1864", icone: "populacao", resumo: "Quanta gente teve cada concelho, com que idades, estudos e famílias." },
+        ] },
         { titulo: "Economia e casa", itens: [
           { href: "/conjuntura", nome: "Conjuntura económica", icone: "economia", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
           { href: "/trabalho", nome: "Mercado de trabalho", icone: "emprego-e-rendimentos", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },

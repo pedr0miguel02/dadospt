@@ -17,6 +17,19 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Os censos desde 1864 e os estrangeiros de cada concelho (23 de dezembro de 2026)
+
+- **Página nova, `/censos`**. INE, séries longas dos 16 recenseamentos: população, idades, instrução, estado civil e nacionalidade em cada
+  concelho, e o tamanho das famílias no país. `pipeline/censos.py` → `data/temas/censos.json`; volta a verificar de seis em seis meses. O navegador
+  só pede o concelho escolhido (`/dados/censos/<código>.json`) e, para os mapas de percentagens, `/dados/censos/mapa.json`.
+- **O que se corrigiu ao ler**: os nomes de Sesimbra e de Setúbal vêm trocados face aos códigos (os valores seguem o código, menos em 1940); até
+  1920, os concelhos do distrito de Setúbal têm código de Lisboa; em 1950, oito concelhos têm idades que não somam o total (Machico, por exemplo),
+  e fica o total do estado civil; em 1991, a instrução e a nacionalidade vêm com os limites de então e as idades com os de hoje.
+- **O que ficou de fora por não bater certo**: a população empregada por setor antes de 1981, a religião e o número de famílias por concelho.
+- **Secção nova em `/migracoes`**: dez nacionalidades em cada concelho, de 2014 a 2023 (`pipeline/estrangeiros.py`). A AIMA reviu depois o total
+  de 2023 de 1 044 606 para 1 304 833, sem o repartir por concelho: está dito na página. Não se mostra a percentagem de estrangeiros nos
+  habitantes porque a população já foi revista e estes números não.
+
 ## O cinema em Portugal (22 de dezembro de 2026)
 
 - **Página nova, `/cinema`**. INE, Estatísticas da Cultura: bilhetes, recintos, ecrãs, sessões e receitas desde 1950, a origem dos filmes

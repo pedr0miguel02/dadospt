@@ -7,10 +7,13 @@ import { Info } from "@/components/Info";
 import { BandeiraPais } from "@/components/BandeiraPais";
 import { Pagina } from "@/components/Pagina";
 import { MapaOrigens } from "@/components/migracoes/MapaOrigens";
+import { PorConcelho } from "@/components/migracoes/PorConcelho";
+import { dadosEstrangeiros } from "@/lib/estrangeiros";
 import { numero } from "@/lib/formato";
 import { dadosMigracoes, isoDe, MOTIVOS, type Autorizacoes } from "@/lib/migracoes";
 import { nomePais } from "@/lib/paisesMundo";
 import { dataHora } from "@/lib/periodos";
+import { concelhos } from "@/lib/territorio";
 
 import "./migracoes.css";
 
@@ -24,6 +27,7 @@ export const metadata: Metadata = {
 };
 
 const n0 = (v: number) => numero(v, 0);
+const CORES: Record<string, string> = { BR: "#1a9e4b", AO: "#c8102e", CV: "#2e6fd0", GB: "#23306b", GW: "#e0a100", CN: "#8f1d3f", ST: "#0b8f8f", UA: "#5aa9e6", RO: "#7a4bb0", MD: "#e0703a", OUTROS: "var(--mg-resto)" };
 const pais = (c: string) => nomePais(isoDe(c));
 
 /** Uma linha (ou duas) ao longo dos anos, com o primeiro e o último valor escritos. */
@@ -119,11 +123,12 @@ function MotivosPorPais({ a, n = 10 }: { a: Autorizacoes; n?: number }) {
   );
 }
 
-export default function Migracoes() {
+export default async function Migracoes() {
   const cartao = cartaoMigracoes();
   const d = dadosMigracoes();
   if (!d) notFound();
-  const p = d.populacao;
+  const p = d.populacao, e = dadosEstrangeiros();
+  const nomes = e ? (await concelhos()).filter((c) => e.lugares[c.codigo]).map((c) => [c.codigo, c.nome] as [string, string]).sort((a, b) => a[1].localeCompare(b[1], "pt")) : [];
   const [primeiro, ...outros] = Object.entries(p.paises);
   return (
     <Pagina>
@@ -172,6 +177,9 @@ export default function Migracoes() {
           </div>
           {outros.length > 0 && <p className="mg-nota">{Object.keys(p.paises).length} nacionalidades com residentes em Portugal no Eurostat. {p.apatridas ? `E ${n0(p.apatridas)} apátridas.` : ""}</p>}
         </section>
+
+        {e && <PorConcelho anos={e.anos} nacionalidades={e.nacionalidades} nomes={nomes} pais={e.lugares.PT} primeiro={{ codigo: "1111", dados: e.lugares["1111"] }} cores={CORES}
+          nomesPais={Object.fromEntries(e.nacionalidades.map((c) => [c, c === "OUTROS" ? "Outros países" : nomePais(c)]))} />}
 
         <section className="mg-seccao" aria-labelledby="mg-porque">
           <TituloSeccao id="mg-porque">
@@ -270,7 +278,7 @@ export default function Migracoes() {
         </section>
 
         <p className="mg-fonte">
-          Fonte: Eurostat, com os dados do Instituto Nacional de Estatística e da Agência para a Integração, Migrações e Asilo
+          Fontes: INE, com os registos da AIMA, nos números por concelho; no resto, Eurostat, com os dados do Instituto Nacional de Estatística e da Agência para a Integração, Migrações e Asilo
           (conjuntos migr_pop1ctz, migr_resvalid, migr_resfirst, migr_acq, migr_asyappctza, migr_imm1ctz e migr_emi1ctz).
           Os valores que o Eurostat marca como estimativa não entram. <a href={d.url} rel="noopener">Base de dados das migrações no Eurostat</a>.
         </p>

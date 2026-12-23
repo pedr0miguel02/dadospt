@@ -145,3 +145,14 @@ export function cartaoCinema(d: DadosCinema): CartaoPartilha {
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: String(x.a), valor: x.v ?? 0, texto: `${((x.v ?? 0) / 1000).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões` })) },
   };
 }
+
+export function cartaoCensos(anos: number[], pop: (number | null)[]): CartaoPartilha {
+  return {
+    titulo: "Quantos éramos em cada censo",
+    subtitulo: `Habitantes de Portugal, de ${anos[0]} a ${anos[anos.length - 1]}, em milhões.`,
+    fonte: "Fonte: INE, Recenseamentos da População",
+    endereco: "lusometro.pt/censos",
+    ficheiro: "censos",
+    visual: { tipo: "barras", itens: anos.map((a, i) => ({ nome: String(a), valor: pop[i] ?? 0, texto: ((pop[i] ?? 0) / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })).filter((_, i, l) => i % 2 === 1 || i === 0 || i === l.length - 1) },
+  };
+}

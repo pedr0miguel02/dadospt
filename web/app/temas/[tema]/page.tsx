@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /** Páginas próprias de cada tema, ligadas por baixo do título. */
 const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }],
-  populacao: [{ href: "/migracoes", nome: "Migrações" }],
+  populacao: [{ href: "/censos", nome: "Os censos, de 1864 a 2021" }, { href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
     { href: "/emissoes-industriais", nome: "Emissões industriais" },
     { href: "/agua-da-torneira", nome: "A água da torneira" },
