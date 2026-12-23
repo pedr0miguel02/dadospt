@@ -117,9 +117,9 @@ export async function Portas() {
           <div role="table" aria-label="Portugal em 1974 e hoje">
             {pares.map((m) => (
               <div role="row" key={m.id}>
-                <span role="cell">{numero(m.valores[1974], m.casas)}{m.sufixo}</span>
+                <span role="cell">{numero(m.valores[1974], m.casas)}<small>{m.sufixo}</small></span>
                 <span role="rowheader">{m.nome}</span>
-                <span role="cell">{numero(m.agora.v, m.casas)}{m.sufixo}</span>
+                <span role="cell">{numero(m.agora.v, m.casas)}<small>{m.sufixo}</small></span>
               </div>
             ))}
           </div>
