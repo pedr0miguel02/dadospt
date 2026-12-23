@@ -65,6 +65,9 @@ def primeiro_ministro(dados: dict) -> tuple[str, str | None]:
     oficial = _valor(dados, "props", "pageProps", "layoutData", "sitecore", "route", "fields", "Official") or {}
     nome = _valor(oficial, "fields", "FullName", "value")
     if not nome:
+        # No Governo em funções o portal mostra outra página, com o nome no bloco de pesquisa: lê-se como em governo.py
+        if m := membros_da_pagina(dados, "pm", "primeiro-ministro", ""):
+            return m[0]["nome"], m[0]["sexo"]
         raise ValueError("Governos: a página do primeiro-ministro não tem o nome")
     return nome.strip(), _sexo(oficial)
 
@@ -97,10 +100,10 @@ def montar(gc: str, nome: str, inicio: str | None, fim: str | None, membros: lis
     return {"codigo": gc, "nome": nome, "inicio": inicio, "fim": fim, "membros": membros}
 
 
-def recolher(cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
+def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: datetime | None = None) -> bool:
     agora = agora or datetime.now(timezone.utc)
     antes = json.loads(SAIDA.read_text("utf-8")) if SAIDA.exists() else None
-    if antes and agora - datetime.fromisoformat(antes["atualizado"]) < timedelta(days=7):
+    if antes and not forcar and agora - datetime.fromisoformat(antes["atualizado"]) < timedelta(days=7):
         return False
     c = cliente or Cliente()
     sitemap = c.obter(SITEMAP, tamanho_maximo=TAMANHO_SITEMAP).texto

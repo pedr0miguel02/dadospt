@@ -26,6 +26,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - As tiras do pavilhão calculam-se para o último ano e servem para todos, para os campos não trocarem de lugar quando os anos passam.
 - As contas das sociedades desportivas não têm fonte oficial aberta: os clubes publicam-nas em PDF, na CMVM.
 
+## Quatro recolhas que falhavam em silêncio (23 de dezembro de 2026)
+
+A primeira recolha automática depois da ampliação mostrou três avisos, e uma leitura forçada de todas as fontes novas mostrou um quarto problema. Os dados publicados estavam certos; o que falhava era a atualização.
+
+- **Governos e poluentes do ar**: as funções `recolher` não aceitavam o argumento `forcar`, que `extras.py` passa a todas. Um teste passa a exigir a mesma assinatura em todos os módulos de `RECOLHAS`.
+- **Governos**: no Governo em funções, a página do primeiro-ministro deixou de trazer o campo `Official`; o nome lê-se agora no bloco de pesquisa da mesma página, como já fazia `governo.py`.
+- **Propriedade dos media**: uma empresa sem ficha financeira entregue responde com 404 e parava a recolha toda. Agora fica sem contas e a recolha continua; se todas responderem 404, a recolha falha, porque nesse caso foi o portal que mudou.
+- **Água**: a ERSAR passou a pôr os ficheiros anuais numa lista dentro do código da página, em vez de ligações. Leem-se as duas formas, e a falta de ficheiros dá um erro claro.
+
 ## Emissões industriais no concelho certo (23 de dezembro de 2026)
 
 - O mapa de `/emissoes-industriais` punha a central de Sines em Constância. O lugar vinha do nome mais parecido no inventário da APA, e «EDP - Gestão da Produção

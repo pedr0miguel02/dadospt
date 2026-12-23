@@ -1,10 +1,18 @@
 """As outras recolhas (python -m pipeline extras): migrações, balcões, Orçamento aprovado e águas balneares."""
 
+from importlib import import_module
+from inspect import signature
 from types import SimpleNamespace
 
 import pytest
 
-from pipeline import aguas_balneares, migracoes, orcamento_estado, servicos_publicos
+from pipeline import aguas_balneares, extras, migracoes, orcamento_estado, servicos_publicos
+
+
+def test_todas_as_recolhas_se_podem_chamar_da_mesma_maneira():
+    # extras.recolher chama cada módulo com forcar=…; um que não o aceite falha todos os dias
+    sem = [m for m in extras.RECOLHAS if "forcar" not in signature(import_module(f"pipeline.{m}").recolher).parameters]
+    assert sem == []
 
 
 # --- Migrações (Eurostat, JSON-stat) --------------------------------------------------------------

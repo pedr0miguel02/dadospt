@@ -21,7 +21,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .rede import Cliente
+from .rede import Cliente, PedidoInvalido
 
 SAIDA = Path(__file__).resolve().parents[2] / "data" / "temas" / "media.json"
 SITIO = "https://portaltransparencia.erc.pt"
@@ -93,8 +93,14 @@ class Portal:
     def capital(self, entidade: str) -> dict:
         return json.loads(self.http.obter(f"{API}EstruturaCapitalSocial/GetEmpresasQueDetemEstaEmpresa?idEntidade={entidade}").texto)
 
-    def contas(self, entidade: str, ano: int) -> list:
-        return json.loads(self.http.obter(f"{API}CaracterizacaoFinanceira/GetDadosFinanceira?idEntidade={entidade}&anoFinanceiro={ano}&isEntidadeSingular=false").texto)
+    def contas(self, entidade: str, ano: int) -> list | None:
+        """A ficha financeira do ano; None quando o portal responde 404, que é o que faz quando a sociedade não a entregou."""
+        try:
+            return json.loads(self.http.obter(f"{API}CaracterizacaoFinanceira/GetDadosFinanceira?idEntidade={entidade}&anoFinanceiro={ano}&isEntidadeSingular=false").texto)
+        except PedidoInvalido as e:
+            if str(e).startswith("HTTP 404"):
+                return None
+            raise
 
 
 def ler_capital(resposta: dict, entidade: str, sociedades: dict[str, str]) -> tuple[list, dict[str, str]]:
@@ -115,7 +121,7 @@ def ler_capital(resposta: dict, entidade: str, sociedades: dict[str, str]) -> tu
     return sorted(donos, key=lambda l: (-(l[1] or 0), l[0])), nomes
 
 
-def ler_contas(resposta: list) -> list[float | None] | None:
+def ler_contas(resposta: list | None) -> list[float | None] | None:
     """[rendimentos, resultado líquido, ativo], ou None sem ficha ou com confidencialidade pedida."""
     if not resposta or not isinstance(resposta, list):
         return None
@@ -202,15 +208,19 @@ def recolher(forcar: bool = False, portal: Portal | None = None, capital: int = 
         if isinstance(m[2], str):
             n_meios[m[2]] = n_meios.get(m[2], 0) + 1
     alvo = [i for i, e in ents.items() if e["media"] and n_meios.get(i) and (e["tipo"] == "Sociedade anónima" or n_meios[i] >= 4)]
-    ano = agora.year - 1
+    ano, pedidos, sem_ficha = agora.year - 1, 0, 0
     for i in sorted(alvo, key=lambda i: (ents[i].get("vistas", ""), -n_meios[i], i))[:contas]:
         for a in (ano, ano - 1):
             if str(a) in ents[i].get("contas", {}) and a != ano:
                 continue
-            c = ler_contas(p.contas(i, a))
+            r = p.contas(i, a)
+            pedidos, sem_ficha = pedidos + 1, sem_ficha + (r is None)
+            c = ler_contas(r)
             if c:
                 ents[i].setdefault("contas", {})[str(a)] = c
         ents[i]["vistas"] = hoje
+    if pedidos >= 6 and sem_ficha == pedidos:
+        raise ValueError("o portal respondeu 404 a todas as fichas financeiras: o endereço pode ter mudado")
     # Só ficam de fora da lista os donos a que ainda se chega
     chega, pilha = set(), [i for i in ents if not ents[i].get("fora")]
     while pilha:

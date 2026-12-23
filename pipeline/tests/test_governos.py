@@ -32,5 +32,9 @@ def test_datas_fora_do_governo():
 def test_primeiro_ministro():
     d = {"props": {"pageProps": {"layoutData": {"sitecore": {"route": {"fields": {"Official": {"fields": {"FullName": {"value": "Ana "}, "Sex": {"name": "Female"}}}}}}}}}}
     assert primeiro_ministro(d) == ("Ana", "F")
+    # A página do Governo em funções traz o nome no bloco de pesquisa
+    oficial = {"fields": {"FullName": {"value": "Rui"}, "Sex": {"name": "Male"}}}
+    bloco = {"SearchResultsByOfficials": {"total": 1, "values": [{"name": "primeiro-ministro", "official": {"jsonValue": oficial}}]}}
+    assert primeiro_ministro({"props": {"pageProps": {"layoutData": {"sitecore": {"route": {"fields": {}, "bloco": bloco}}}}}}) == ("Rui", "M")
     with pytest.raises(ValueError):
         primeiro_ministro({})

@@ -57,9 +57,9 @@ def valor(v) -> float | None:
 
 
 def ligacoes(pagina: str) -> dict[int, str]:
-    """O endereço do ficheiro de cada ano, na página dos dados de base."""
+    """O endereço do ficheiro de cada ano, na página dos dados de base (em ligações ou na lista que a página lê)."""
     out = {}
-    for u in re.findall(r'href="([^"]+\.xlsx)"', pagina, flags=re.I):
+    for u in re.findall(r'(?:href=|"path"\s*:\s*)"([^"]+\.xlsx)"', pagina, flags=re.I):
         u = html.unescape(u)
         m = re.search(r"_(20)?(\d\d)\.xlsx$", u, flags=re.I)
         if m:
@@ -198,6 +198,8 @@ def recolher(forcar: bool = False, ine: INE | None = None, api: Indicadores | No
     http = Cliente(tempo_limite=180)
     if ficheiros is None:
         l = ligacoes(http.obter(PAGINA).texto)
+        if not l:
+            raise ValueError("Água: a página da ERSAR não tem nenhum ficheiro de dados de base")
         ultimo, ficheiros = max(l), {}
         for a, u in sorted(l.items()):
             if forcar or a == ultimo and a != antes.get("anoEncargo") or str(a) not in antes.get("anos", {}):
