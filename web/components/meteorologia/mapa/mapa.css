@@ -47,3 +47,6 @@
   .mm-fonte { order: 3; position: static; padding: 4px 16px 14px; color: var(--letra-2); }
 }
 @media (prefers-reduced-motion: reduce) { .mm-tela canvas, .mm-balao { transition: none; } }
+/* Num dia com pouco espaço na linha fica só o nome dele; sem espaço para isso, só o traço */
+.mm-dias .mm-dia { container-type: inline-size; height: 1.1em; } .mm-dia :is(b, i) { font: inherit; font-style: normal; } .mm-dia i { display: none; }
+@container (max-width: 70px) { .mm-dia b { display: none; } .mm-dia i { display: inline; } } @container (max-width: 52px) { .mm-dia i { display: none; } }

@@ -346,7 +346,7 @@ export function MapaMeteo({ estacoes, ponto, onPonto, inicial = "ar", baixo = fa
                 style={{ "--p": `${(hora / n) * 100}%` } as React.CSSProperties}
                 onKeyDown={(e) => { const d = e.key === "ArrowRight" ? 1 / 3 : e.key === "ArrowLeft" ? -1 / 3 : 0; if (d) { e.preventDefault(); irPara(Math.min(n, Math.max(0, hora + d))); } }}
                 onChange={(e) => { setAndar(false); irPara(Number(e.target.value)); }} />
-              <div className="mm-dias" aria-hidden="true">{dias.map((d) => <span key={d.x} style={{ left: `${d.x}%` }}>{d.nome}</span>)}</div>
+              <div className="mm-dias" aria-hidden="true">{dias.map((d, i) => <span key={d.x} className="mm-dia" style={{ left: `${d.x}%`, width: `${(dias[i + 1]?.x ?? 100) - d.x}%` }}><b>{d.nome}</b><i>{d.nome.split(",")[0]}</i></span>)}</div>
             </div>
           )}
         </div>
