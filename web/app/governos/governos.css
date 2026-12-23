@@ -25,3 +25,5 @@
 :root[data-theme="dark"] .gvn-mesa .lugar > i { color: #14202c; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gvn-mesa .lugar > i { color: #14202c; } }
 @media (prefers-reduced-motion: reduce) { .gvn-mesa, .gvn-mesa .lugar, .gvn-mesa .lugar > i, .gvn-tempo circle { transition: none; } .gvn-mesa .novo > i, .gvn-percurso .faixa i { animation: none; } }
 @media (max-width: 760px) { .gvn-conta { gap: 2px 18px; font-size: 0.87rem; } .gvn-conta b { font-size: 1.4rem; } .gvn-conta .gov { margin-left: 0; } .gvn-percurso .regua { margin-right: 0; } .gvn-percurso li { grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 9px 0; } .gvn-mesa .nome { font-size: 0.8rem; } .gvn-mesa .nome small { font-size: 0.75rem; } .gvn-mesa .equipa em { width: 9px; height: 9px; } }
+/* antes de o navegador medir a largura, a mesa não alarga a página */
+.gvn-mesa { overflow-x: clip; }

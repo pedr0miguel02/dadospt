@@ -29,4 +29,4 @@
 @media (max-width: 860px) { .fum-duas { grid-template-columns: minmax(0, 1fr); } .fum-quem { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .fum-quem dd { font-size: 1.45rem; } }
 @media (max-width: 620px) { .fum-metas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 22px; } .fum-metas button > b { font-size: 1.7rem; } .fum-paises strong { font-size: 0.66rem; } .fum-paises .pais > b { width: 12px; height: 12px; margin: -6px 0 0 -6px; } }
 /* antes de o navegador medir a largura, o gráfico não alarga a página */
-.fum-nuvens > svg, .fum-anos > svg { max-width: 100%; }
+.fum-nuvens > svg, .fum-anos > svg { max-width: 100%; } .fum-paises .fila { overflow-x: clip; }
