@@ -1,0 +1,162 @@
+{
+  "id": "pt.economia.saldo-comercial-bens.fi",
+  "slug": null,
+  "nome": "Saldo comercial de bens (Finlândia)",
+  "pergunta": null,
+  "tema": "comercio-externo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Finlândia",
+  "rotulo_categoria": null,
+  "explicacao": "Diferença entre o valor dos bens que Portugal exporta e o dos bens que importa, em cada ano. Um valor negativo quer dizer que o país compra ao estrangeiro mais bens do que vende.",
+  "como_ler": "Conta só bens (mercadorias). O turismo e os outros serviços, em que Portugal vende mais do que compra, estão no saldo das contas com o exterior. As linhas «Exportações» e «Importações» mostram os dois valores que dão o saldo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "milhões de euros",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 0.0,
+    "rotulo": "Equilíbrio"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tet00002/default/table?lang=pt",
+    "citacao": "Eurostat, International trade by SITC (tet00002), trade balance, all partners, total (Finlândia)",
+    "codigo": {
+      "dataset": "tet00002",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "partner": "WORLD",
+        "sitc06": "TOTAL",
+        "unit": "MIO_EUR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tet00002?lang=EN&geo=FI&partner=WORLD&sitc06=TOTAL&unit=MIO_EUR&indic_et=MIO_BAL_VAL&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
+    "recolhido_em": "2026-11-30T18:57:47Z",
+    "ultima_verificacao": "2026-12-17T06:17:36Z",
+    "ultima_tentativa": "2026-12-17T06:17:36Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2014",
+      "valor": -1796.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": -536.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": -2674.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": -2221.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": -2341.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": -232.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": -1882.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": -3396.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": -10584.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": -486.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": -2718.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": -1526.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "0c42efe5295f52c1"
+}

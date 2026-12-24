@@ -1,0 +1,40 @@
+# Vigia da segurança: todas as manhãs confirma, de fora, que o site publicado está como devia (cabeçalhos, scripts, ficheiros
+# internos fechados, versão, certificado, domínio) e que nenhuma das versões usadas tem uma falha conhecida já corrigida.
+# Só lê: não instala nada, não tem acesso a segredos e não pode escrever no repositório. Se encontrar um problema, fica
+# "falhada" e o GitHub avisa por email. Ver .github/vigia_seguranca.py.
+
+name: Vigia da segurança
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigia-seguranca
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/vigia_seguranca.py
+            pipeline/requirements.lock
+            pipeline/requirements-dev.lock
+            pipeline/requirements-tempo.lock
+            web/package.json
+            web/package-lock.json
+          sparse-checkout-cone-mode: false
+
+      - name: Vigiar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/vigia_seguranca.py

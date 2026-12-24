@@ -1,0 +1,105 @@
+{
+  "id": "pt.economia.turismo-revpar",
+  "slug": "rendimento-por-quarto-disponivel",
+  "nome": "Rendimento por quarto disponível (RevPAR)",
+  "pergunta": "Quanto rende, por noite, cada quarto dos alojamentos turísticos?",
+  "tema": "turismo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Receitas de aposento, isto é, só do alojamento, sem refeições nem outros serviços, a dividir pelo número de quartos disponíveis, em média por noite, em euros.",
+  "como_ler": "Junta o preço e a ocupação num só número: sobe quando os quartos estão mais cheios ou mais caros. Conta o alojamento local com 10 ou mais camas.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por quarto disponível",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0009929/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Rendimento médio por quarto (Rev Par) (€) nos estabelecimentos de alojamento turístico e Tipo (alojamento turístico), total, INE, Inquérito à permanência de hóspedes na hotelaria e outros alojamentos (indicador 0009929)",
+    "codigo": {
+      "varcd": "0009929",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009929&lang=PT&Dim2=PT&Dim3=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-07-09",
+    "recolhido_em": "2026-12-01T00:29:31Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2018",
+      "valor": 47.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 49.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 22.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 32.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 56.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 64.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 69.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 72.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "ea681cd542f1e9de"
+}

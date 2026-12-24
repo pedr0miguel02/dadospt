@@ -1,0 +1,480 @@
+/* ============================================================================
+   Calendário: feriados, planeador de férias e mudança da hora.
+   As cores de sempre (pedra, basalto, azulejo). Os dias têm quatro estados: férias (azulejo
+   cheio), feriado (quadriculado de azulejo, como um azulejo de padrão), fim de semana (pedra) e
+   dia útil (só o contorno). O padrão distingue o feriado das férias também sem cor.
+   ========================================================================== */
+
+.pagina-cal { display: grid; gap: 28px; }
+.cal { display: grid; gap: 32px; }
+.cal h2 { font-size: 1.484rem; letter-spacing: -0.01em; }
+.cal-seccao { display: grid; gap: 14px; }
+.cal-explica, .cal-aviso, .cal-total { max-width: 72ch; color: var(--tinta-2); font-size: 0.95rem; }
+.cal-aviso { color: var(--agravamento); }
+.cal-total strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* --- Os estados dos dias --------------------------------------------------- */
+.pagina-cal {
+  --cal-quadricula:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--azulejo) 30%, transparent) 0 1.2px, transparent 1.2px 5px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--azulejo) 30%, transparent) 0 1.2px, transparent 1.2px 5px);
+}
+.cal-t-ferias { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); }
+.cal-t-feriado { background-color: var(--azulejo-fundo); background-image: var(--cal-quadricula); border-color: color-mix(in srgb, var(--azulejo) 55%, transparent); color: var(--tinta); }
+.cal-t-fds { background: var(--superficie-2); border-color: var(--superficie-2); color: var(--tinta-2); }
+.cal-t-util { background: transparent; border-color: var(--grelha); color: var(--tinta-2); }
+.cal-t-facultativo { background: transparent; border: 1px dashed color-mix(in srgb, var(--azulejo) 60%, transparent); color: var(--tinta-2); }
+
+.cal-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.84rem; color: var(--tinta-2); }
+.cal-legenda li { display: inline-flex; align-items: center; gap: 7px; }
+.cal-amostra { display: inline-block; width: 16px; height: 16px; border-radius: 5px; border: 1px solid; }
+
+/* Célula de um dia (faixas, semanas e desenhos) */
+.cal-celula {
+  position: relative; display: grid; place-items: center; align-content: center;
+  border: 1px solid; border-radius: 14px; font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.cal-celula-num { font-weight: 600; }
+.cal-celula-sem { font-size: 0.66rem; font-weight: 560; }
+.cal-celula-mes { font-size: 0.56rem; font-weight: 600; line-height: 1; margin-top: -1px; }
+.cal-fora { border: 1px solid transparent; }
+
+/* Faixa de dias seguidos */
+.cal-faixa { display: flex; flex-wrap: wrap; gap: 4px; }
+.cal-faixa .cal-celula { width: 42px; height: 46px; gap: 1px; }
+.cal-faixa .cal-celula-num { font-size: 1rem; }
+
+/* Período em semanas (planeador) */
+.cal-semanas { display: grid; gap: 4px; width: max-content; }
+.cal-semanas-cabeca, .cal-semanas-linha { display: grid; grid-template-columns: 34px repeat(7, 38px); gap: 4px; }
+.cal-semanas-mes { align-self: center; font-size: 0.74rem; font-weight: 600; color: var(--tinta-2); }
+.cal-semanas-cabeca span { text-align: center; font-size: 0.72rem; font-weight: 570; color: var(--tinta-3); }
+.cal-semanas .cal-celula { height: 38px; font-size: 0.92rem; }
+@media (max-width: 420px) {
+  .cal-semanas { width: 100%; }
+  .cal-semanas-cabeca, .cal-semanas-linha { grid-template-columns: 30px repeat(7, minmax(0, 1fr)); }
+}
+
+/* --- Painel das escolhas --------------------------------------------------- */
+.cal-painel {
+  display: grid; gap: 20px; padding: 20px 22px; border: 1px solid var(--borda);
+  border-radius: 28px; background: var(--superficie);
+}
+.cal-periodo, .cal-local { display: grid; gap: 18px 28px; align-items: start; }
+.cal-periodo { grid-template-columns: repeat(2, minmax(160px, max-content)) 1fr; }
+/* Quantos dias, em quantos períodos, com que mínimo e a regra dos 10 dias */
+.cal-como { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 28px; padding-top: 20px; border-top: 1px solid var(--grelha); }
+.cal-regra { display: grid; gap: 8px; max-width: 300px; }
+.cal-regra .cal-dica { max-width: 34ch; }
+.cal-como .cal-campo .cal-dica { max-width: 20ch; }
+.cal-local { grid-template-columns: max-content minmax(220px, 1fr) max-content; }
+.cal-periodo + .cal-local { padding-top: 20px; border-top: 1px solid var(--grelha); }
+@media (max-width: 820px) {
+  .cal-local { grid-template-columns: 1fr max-content; }
+  .cal-local > .cal-concelho { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 560px) {
+  .cal-como { display: grid; grid-template-columns: 1fr 1fr; }
+  .cal-regra { grid-column: 1 / -1; max-width: none; }
+  .cal-painel { padding: 16px; }
+  .cal-periodo { grid-template-columns: 1fr 1fr; }
+  .cal-periodo > .cal-campo:last-child { grid-column: 1 / -1; }
+  .cal-local { grid-template-columns: 1fr; }
+  .cal-local > .cal-concelho { grid-row: auto; }
+}
+.cal-campo { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.cal-rotulo, .cal-concelho .por-uls-rotulo { font-size: 0.82rem; font-weight: 570; color: var(--tinta-2); }
+.cal-concelho .escolher-pais.escolher-coluna { gap: 8px; }
+.cal-concelho .escolher-pais-caixa { width: 100%; }
+.cal-concelho .escolher-pais-campo { font-size: 0.95rem; padding-top: 8px; padding-bottom: 8px; min-height: 40px; }
+.cal-dica { font-size: 0.84rem; color: var(--tinta-3); }
+.cal-dica strong { color: var(--tinta); font-weight: 570; }
+.cal-limpar {
+  font: inherit; font-size: 0.84rem; color: var(--azulejo); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--azulejo) 40%, transparent); text-underline-offset: 3px;
+}
+.cal-limpar:hover { text-decoration-color: currentColor; }
+
+/* Botões em grupo, com uma marca que desliza para o escolhido */
+.cal-segmentos {
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-self: start;
+  padding: 3px; border-radius: 999px; background: var(--pedra); border: 1px solid var(--linha);
+}
+.cal-segmentos button {
+  position: relative; z-index: 1; font: inherit; font-size: 0.92rem; white-space: nowrap;
+  padding: 7px 16px; min-height: 34px; border: 0; background: none; border-radius: 999px; color: var(--tinta-2); cursor: pointer;
+  transition: color 0.25s var(--curva);
+}
+.cal-segmentos button:hover { color: var(--tinta); }
+.cal-segmentos button[aria-checked="true"] { color: var(--pedra); }
+.cal-segmentos button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.cal-segmentos-marca {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n));
+  border-radius: 999px; background: var(--tinta);
+  transform: translateX(calc(var(--k) * 100%)); transition: transform 0.45s var(--mola);
+}
+
+/* Escolher uma data: o campo e o mês em calendário */
+.cal-data.lista-pendente { display: grid; gap: 8px; align-content: start; }
+.cal-data-botao { display: inline-flex; align-items: center; gap: 8px; min-width: 0; width: 100%; min-height: 40px; text-align: left; font-size: 0.95rem; white-space: nowrap; padding-right: 30px; background-position: right 10px center; }
+.cal-data-icone { flex: none; color: var(--azulejo); }
+@media (max-width: 400px) { .cal-data-icone { display: none; } }
+.cal-data-painel.lista-painel { width: 304px; min-width: 0; padding: 14px; top: calc(100% + 6px); }
+@media (max-width: 560px) { .cal-periodo > .cal-data:nth-child(2) .cal-data-painel { left: auto; right: 0; } }
+.cal-data-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cal-data-mes { font-weight: 600; text-transform: capitalize; }
+.cal-data-seta {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta-2); cursor: pointer;
+}
+.cal-data-seta:hover:not(:disabled) { color: var(--tinta); border-color: var(--tinta-3); }
+.cal-data-seta:disabled { opacity: 0.35; cursor: default; }
+.cal-data-grelha { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-data-inicial { text-align: center; font-size: 0.72rem; font-weight: 570; color: var(--tinta-3); padding-bottom: 4px; }
+.cal-data-dia {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center;
+  font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--tinta);
+  background: none; border: 0; border-radius: 14px; cursor: pointer;
+  transition: background-color 0.15s var(--curva);
+}
+.cal-data-dia:hover:not(:disabled) { background: var(--superficie-2); }
+.cal-data-fds { color: var(--tinta-3); }
+.cal-data-feriado { color: var(--azulejo); font-weight: 600; }
+.cal-data-feriado::after, .cal-data-ponto {
+  content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--azulejo);
+}
+.cal-data-feriado::after { position: absolute; bottom: 4px; left: calc(50% - 2px); }
+.cal-data-periodo { background: var(--azulejo-fundo); border-radius: 0; }
+.cal-data-inicio { border-radius: 10px 0 0 10px; }
+.cal-data-dia[aria-current="date"] { box-shadow: inset 0 0 0 1.5px var(--tinta-3); }
+.cal-data-dia[aria-pressed="true"] { background: var(--azulejo); color: var(--superficie); border-radius: 14px; font-weight: 600; }
+.cal-data-dia[aria-pressed="true"]::after { background: var(--superficie); }
+.cal-data-dia:disabled { opacity: 0.3; cursor: default; }
+.cal-data-dia:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; z-index: 1; }
+.cal-data-nota { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.78rem; color: var(--tinta-3); }
+
+/* Dias de férias: menos, o número, mais */
+.cal-numero {
+  display: inline-flex; align-items: center; justify-self: start; gap: 2px;
+  border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); padding: 3px;
+}
+.cal-numero button {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 0;
+  background: var(--pedra); color: var(--tinta); cursor: pointer; transition: transform 0.25s var(--mola), background-color 0.15s;
+}
+.cal-numero button:hover:not(:disabled) { background: var(--superficie-2); }
+.cal-numero button:active:not(:disabled) { transform: scale(0.9); }
+.cal-numero button:disabled { opacity: 0.35; cursor: default; }
+.cal-numero button:focus-visible, .cal-numero input:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.cal-numero input {
+  width: 3.2ch; border: 0; background: none; text-align: center; font: inherit; font-size: 1.15rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; color: var(--tinta); -moz-appearance: textfield; appearance: textfield;
+}
+.cal-numero input::-webkit-inner-spin-button, .cal-numero input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Números em linha (resumos) */
+.cal-numeros { display: flex; flex-wrap: wrap; gap: 8px; }
+.cal-numeros li {
+  display: inline-flex; align-items: baseline; gap: 7px; padding: 9px 14px; border-radius: 18px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta-2); font-size: 0.9rem;
+}
+.cal-numeros strong { font-size: 1.219rem; font-weight: 620; color: var(--tinta); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+@media (max-width: 560px) {
+  .cal-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cal-numeros li { display: grid; align-content: start; gap: 2px; padding: 10px 12px; font-size: 0.8rem; line-height: 1.3; }
+}
+
+.cal-selo {
+  justify-self: start; display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: var(--azulejo); color: var(--superficie);
+}
+
+/* --- Quadrado com a data ------------------------------------------------------ */
+.cal-quadrado {
+  flex: none; display: grid; grid-template-rows: auto 1fr; width: 52px; height: 56px; overflow: hidden;
+  border-radius: 18px; border: 1px solid var(--borda); background: var(--superficie); text-align: center;
+}
+.cal-quadrado-mes { background: var(--azulejo); color: var(--superficie); font-size: 0.68rem; font-weight: 600; line-height: 1; padding: 4px 0 3px; }
+.cal-quadrado-dia { display: grid; place-items: center; font-size: 1.334rem; font-weight: 620; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; color: var(--tinta); }
+.cal-quadrado-grande { width: 84px; height: 92px; border-radius: 26px; }
+.cal-quadrado-grande .cal-quadrado-mes { font-size: 0.85rem; padding: 6px 0 5px; }
+.cal-quadrado-grande .cal-quadrado-dia { font-size: 2.6rem; }
+
+/* --- Destaque escuro (próximo feriado, mudança da hora) ------------------------------ */
+.cal-heroi {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px;
+  padding: 24px 26px; border-radius: 32px; background: var(--basalto); color: #f1f5fa;
+  border: 1px solid color-mix(in srgb, var(--linha) 60%, transparent);
+  text-decoration: none;
+}
+/* O padrão de azulejo, só do lado direito */
+.cal-heroi::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(141, 162, 255, 0.14) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, rgba(141, 162, 255, 0.14) 0 1px, transparent 1px 16px);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+  mask-image: linear-gradient(to left, #000, transparent 70%);
+}
+.cal-heroi-texto { display: grid; gap: 4px; flex: 1 1 260px; min-width: 0; }
+.cal-heroi-rotulo { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 570; color: #a3b1c3; }
+.cal-heroi-valor { font-size: clamp(1.537rem, 3.604vw, 2.332rem); font-weight: 620; line-height: 1.1; letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
+.cal-resumo-hoje .cal-heroi-valor { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.cal-heroi-data { font-size: 1rem; color: #c9d0d9; }
+.cal-heroi-data::first-letter { text-transform: uppercase; }
+.cal-heroi-valor::first-letter { text-transform: uppercase; }
+.cal-heroi-falta {
+  align-self: center; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+  background: rgba(141, 162, 255, 0.16); color: #c7d1ff;
+}
+.cal-heroi .cal-quadrado { border: 0; }
+.cal-heroi .cal-quadrado-mes { background: #7fb0ff; color: #070d16; }
+.cal-heroi .cal-quadrado-dia { background: #f2f5f9; color: #0a1626; }
+.cal-heroi-ligacao { transition: transform 0.3s var(--mola), box-shadow 0.3s var(--curva); }
+.cal-heroi-ligacao:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.cal-heroi-ligacao:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
+
+/* Contagem decrescente */
+.cal-contagem-partes { display: flex; gap: 0; }
+.cal-contagem-parte { display: grid; justify-items: center; gap: 2px; min-width: 66px; padding: 0 12px; }
+.cal-contagem-parte + .cal-contagem-parte { border-left: 1px solid rgba(232, 236, 239, 0.16); }
+.cal-contagem-num { font-size: clamp(1.787rem, 4.467vw, 2.68rem); font-weight: 620; line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; color: #fff; }
+.cal-contagem-parte[data-segundos] .cal-contagem-num { color: #7fb0ff; }
+.cal-contagem-rotulo { font-size: 0.76rem; font-weight: 560; color: #a3b1c3; }
+@media (max-width: 560px) {
+  .cal-heroi { padding: 20px; }
+  .cal-contagem-heroi { width: 100%; }
+  .cal-contagem-partes { justify-content: space-between; }
+  .cal-contagem-parte { min-width: 0; flex: 1; padding: 0 6px; }
+}
+
+/* --- Lista dos feriados do ano ------------------------------------------------------- */
+.cal-cabeca-ano { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cal-cabeca-ano .lista-painel { left: auto; right: 0; min-width: 160px; }
+.cal-lista { display: grid; border-top: 1px solid var(--grelha); }
+@media (min-width: 760px) { .cal-lista { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+.cal-inteira { white-space: nowrap; }
+.cal-item {
+  position: relative; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 4px 16px;
+  padding: 12px 4px; border-bottom: 1px solid var(--grelha);
+}
+.cal-item-texto { display: grid; gap: 2px; min-width: 0; }
+.cal-item-nome { font-weight: 600; font-size: 1.02rem; color: var(--tinta); }
+.cal-item-sub { font-size: 0.86rem; color: var(--tinta-2); }
+.cal-item-nota { font-size: 0.82rem; color: var(--tinta-3); max-width: 62ch; }
+/* Passado: sem transparência (o texto tem de continuar legível). Fica sem cor e com a moldura tracejada. */
+.cal-item.cal-passado .cal-quadrado { background: transparent; border-style: dashed; }
+.cal-item.cal-passado .cal-quadrado-mes { background: var(--superficie-2); color: var(--tinta-2); }
+.cal-item.cal-passado .cal-quadrado-dia, .cal-item.cal-passado .cal-item-nome { color: var(--tinta-2); }
+.cal-item.cal-passado .cal-item-nome { font-weight: 560; }
+.cal-item.cal-passado .cal-item-sub { color: var(--tinta-3); }
+.cal-item.cal-passado .cal-tipo { background: transparent; border-color: var(--linha); color: var(--tinta-3); }
+.cal-item-facultativo .cal-quadrado-mes { background: var(--superficie-2); color: var(--tinta-2); }
+.cal-hoje-linha { grid-column: 1 / -1; position: relative; height: 0; border-top: 2px solid var(--azulejo); margin: 14px 0 4px; }
+.cal-hoje-linha span {
+  position: absolute; top: -12px; left: 0; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.74rem; font-weight: 600; background: var(--azulejo); color: var(--superficie);
+}
+.cal-tipo { justify-self: end; font-size: 0.76rem; font-weight: 570; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--linha); color: var(--tinta-2); white-space: nowrap; }
+.cal-tipo-nacional { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); }
+.cal-tipo-regional { border-color: var(--azulejo); color: var(--azulejo); }
+.cal-tipo-municipal { background-color: var(--azulejo-fundo); background-image: var(--cal-quadricula); border-color: color-mix(in srgb, var(--azulejo) 55%, transparent); color: var(--tinta); }
+.cal-tipo-facultativo { border-style: dashed; }
+@media (max-width: 560px) {
+  .cal-item { align-items: start; gap: 4px 12px; }
+  .cal-item > .cal-tipo { font-size: 0.7rem; padding: 2px 8px; margin-top: 2px; }
+}
+
+/* --- Cartões (fins de semana prolongados e pontes) ------------------------------------ */
+.cal-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 12px; }
+/* No telemóvel, os cartões passam-se para o lado (o seguinte espreita à direita) */
+@media (max-width: 560px) {
+  .cal-cartoes {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 16px;
+    margin: 0 -16px; padding: 2px 16px 10px; scrollbar-width: none;
+  }
+  .cal-cartoes::-webkit-scrollbar { display: none; }
+  .cal-cartoes > li { scroll-snap-align: start; }
+}
+.cal-cartao {
+  display: grid; gap: 10px; align-content: start; padding: 16px 18px; border-radius: 26px;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.cal-cartao.cal-passado { background: transparent; border-style: dashed; }
+.cal-cartao.cal-passado .cal-cartao-num { color: var(--tinta-2); }
+.cal-cartao.cal-passado .cal-cartao-sub { color: var(--tinta-2); }
+.cal-cartao-titulo { display: flex; align-items: baseline; gap: 8px; color: var(--tinta-2); font-size: 0.92rem; }
+.cal-cartao-num { font-size: 1.84rem; font-weight: 620; line-height: 1; color: var(--azulejo); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.cal-cartao-sub { font-weight: 570; color: var(--tinta); }
+.cal-cartao-sub::first-letter { text-transform: uppercase; }
+.cal-cartao-nota { font-size: 0.84rem; color: var(--tinta-3); }
+.cal-cartao-ligacao { justify-self: start; font-size: 0.86rem; font-weight: 570; color: var(--azulejo); text-underline-offset: 3px; }
+
+/* --- Opções do planeador --------------------------------------------------------------- */
+.cal-opcoes { display: grid; gap: 14px; }
+.cal-opcao {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: start;
+  padding: 22px 24px; border-radius: 28px; border: 1px solid var(--borda); background: var(--superficie);
+}
+.cal-opcao-melhor { border: 1.5px solid var(--azulejo); box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--azulejo) 70%, transparent); }
+.cal-opcao-texto { display: grid; gap: 8px; align-content: start; }
+.cal-opcao-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.cal-opcao-num { font-size: clamp(2.576rem, 5.52vw, 3.312rem); font-weight: 620; line-height: 0.9; color: var(--azulejo); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.cal-opcao-unid { font-size: 1.05rem; font-weight: 570; color: var(--tinta); }
+.cal-opcao-custo { color: var(--tinta-2); }
+.cal-opcao-custo strong { color: var(--tinta); }
+.cal-opcao-datas { font-weight: 570; color: var(--tinta); padding-top: 8px; border-top: 1px solid var(--grelha); }
+.cal-opcao-feriados { font-size: 0.88rem; color: var(--tinta-3); }
+.cal-opcao-calendario { display: grid; gap: 12px; justify-items: start; }
+@media (max-width: 720px) {
+  .cal-opcao { grid-template-columns: 1fr; padding: 18px; }
+}
+
+/* --- O melhor plano ------------------------------------------------------------------- */
+.cal-cabeca-plano { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.cal-cabeca-plano .partilhar { margin-left: 0; }
+.cal-plano { display: grid; gap: 14px; transition: opacity 0.2s linear; }
+.cal-a-calcular { opacity: 0.55; }
+.cal-plano-resumo {
+  display: grid; gap: 12px; padding: 22px 24px; border-radius: 28px;
+  background: var(--azulejo-fundo); border: 1px solid color-mix(in srgb, var(--azulejo) 30%, transparent);
+}
+.cal-plano-total { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.cal-plano-num { font-size: clamp(2.68rem, 6.253vw, 3.931rem); font-weight: 620; line-height: 0.9; color: var(--azulejo); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.cal-plano-txt { display: grid; gap: 2px; color: var(--tinta-2); }
+.cal-plano-txt strong { font-size: 1.15rem; color: var(--tinta); }
+.cal-plano-nota { font-size: 0.9rem; color: var(--tinta-2); max-width: 70ch; }
+
+/* Linha do tempo do período escolhido, com os períodos do plano */
+.cal-tempo { position: relative; padding: 22px 0 4px; }
+.cal-tempo-barra { position: relative; height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--superficie) 70%, transparent); }
+.cal-tempo-mes { position: absolute; top: -3px; bottom: -3px; width: 1px; background: color-mix(in srgb, var(--azulejo) 25%, transparent); }
+.cal-tempo-periodo { position: absolute; top: -5px; height: 22px; border-radius: 6px; background: var(--azulejo); }
+.cal-tempo-n { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: 0.78rem; font-weight: 620; color: var(--azulejo); }
+.cal-tempo-feriados { position: relative; height: 10px; margin-top: 6px; }
+.cal-tempo-feriados span { position: absolute; top: 2px; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--azulejo); opacity: 0.7; }
+.cal-tempo-meses { position: relative; height: 16px; font-size: 0.72rem; color: var(--tinta-2); }
+.cal-tempo-meses span { position: absolute; white-space: nowrap; }
+@media (max-width: 560px) { .cal-tempo-meses span:nth-child(even) { display: none; } }
+
+/* --- Mês a mês ----------------------------------------------------------------------- */
+.cal-meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 12px; }
+.cal-mes { display: grid; gap: 10px; padding: 14px; border-radius: 26px; border: 1px solid var(--borda); background: var(--superficie); }
+.cal-mes-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.cal-mes-nome { font-weight: 600; text-transform: capitalize; color: var(--tinta); }
+.cal-mes-uteis { font-size: 0.82rem; color: var(--tinta-2); }
+.cal-mes-uteis strong { font-size: 1.058rem; font-weight: 620; color: var(--azulejo); font-variant-numeric: tabular-nums; }
+.cal-mes-grelha { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal-mes-inicial { text-align: center; font-size: 0.62rem; font-weight: 570; color: var(--tinta-3); }
+.cal-mes-dia {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; border: 1px solid;
+  font-size: 0.7rem; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.cal-mes-dia.cal-t-util { border-color: transparent; color: var(--tinta); }
+.cal-mes-dia.cal-t-fds { border-color: transparent; }
+.cal-mes-dia.cal-t-feriado { font-weight: 620; }
+.cal-mes-dia.cal-passado { color: var(--tinta-3); }
+.cal-mes-dia.cal-hoje { box-shadow: 0 0 0 2px var(--tinta); opacity: 1; font-weight: 620; }
+.cal-meses-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+@media (max-width: 560px) {
+  .cal-meses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cal-mes { padding: 10px; gap: 8px; border-radius: 18px; }
+  .cal-mes-cabeca { display: grid; gap: 0; }
+  .cal-mes-grelha { gap: 2px; }
+  .cal-mes-dia { font-size: 0.6rem; border-radius: 4px; }
+}
+
+/* --- Mudança da hora --------------------------------------------------------------------- */
+.cal-zonas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cal-zona {
+  display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 26px;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.cal-zona-relogio { flex: none; }
+.cal-relogio { display: block; width: 76px; height: 76px; }
+.cal-relogio-vazio { border-radius: 50%; border: 1.5px solid var(--linha); }
+.cal-relogio-mostrador { fill: var(--pedra); stroke: var(--linha); stroke-width: 1.5; }
+.cal-relogio-marca { stroke: var(--tinta-3); stroke-width: 1.2; stroke-linecap: round; }
+.cal-relogio-marca-forte { stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; }
+.cal-relogio-horas { stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.cal-relogio-minutos { stroke: var(--tinta); stroke-width: 2.6; stroke-linecap: round; }
+.cal-relogio-segundos { stroke: var(--azulejo); stroke-width: 1.3; stroke-linecap: round; }
+.cal-relogio-centro { fill: var(--azulejo); }
+.cal-zona-texto { display: grid; gap: 4px; }
+.cal-zona-nome { font-weight: 600; color: var(--tinta); }
+.cal-zona-agora { font-size: 0.88rem; color: var(--tinta-2); }
+.cal-zona-agora strong { font-variant-numeric: tabular-nums; color: var(--tinta); }
+.cal-zona-mudanca { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.cal-hora-de, .cal-hora-para { padding: 3px 9px; border-radius: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cal-hora-de { background: var(--superficie-2); color: var(--tinta-2); }
+.cal-hora-para { background: var(--azulejo); color: var(--superficie); }
+.cal-seta { flex: none; color: var(--tinta-3); }
+
+.cal-anos { display: grid; border-top: 1px solid var(--grelha); }
+.cal-ano {
+  display: grid; grid-template-columns: 64px 1fr 1fr; gap: 8px 16px; align-items: center;
+  padding: 12px 4px; border-bottom: 1px solid var(--grelha);
+}
+.cal-ano-num { font-weight: 620; font-size: 1.058rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cal-ano-mudanca { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--tinta-2); }
+.cal-ano-mudanca .cal-estacao { color: var(--azulejo); }
+.cal-ano-data { font-weight: 600; color: var(--tinta); min-width: 4.4em; }
+.cal-ano-sentido { font-size: 0.88rem; }
+.cal-ano.cal-passado .cal-ano-num, .cal-ano-mudanca.cal-passado .cal-ano-data { color: var(--tinta-2); font-weight: 560; }
+.cal-ano-mudanca.cal-passado, .cal-ano-mudanca.cal-passado .cal-estacao { color: var(--tinta-3); }
+.cal-ano-mudanca .cal-selo { font-size: 0.7rem; padding: 2px 8px; }
+@media (max-width: 560px) {
+  .cal-ano { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* --- Página Calendário ------------------------------------------------------------------ */
+.cal-resumo-hoje { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 860px) { .cal-resumo-hoje { grid-template-columns: 1fr; } }
+.cal-resumo-hoje .cal-heroi { min-height: 170px; }
+.cal-cartao-feriado {
+  display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 32px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); text-decoration: none;
+  transition: transform 0.3s var(--mola), border-color 0.2s var(--curva);
+}
+.cal-cartao-feriado:hover { transform: translateY(-2px); border-color: var(--azulejo); }
+.cal-cartao-feriado:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
+.cal-cartao-feriado-texto { display: grid; gap: 4px; min-width: 0; }
+.cal-cartao-feriado .cal-heroi-rotulo { color: var(--tinta-2); }
+.cal-cartao-feriado-nome { font-size: 1.378rem; font-weight: 620; line-height: 1.15; }
+.cal-cartao-feriado-data { color: var(--tinta-2); font-size: 0.92rem; }
+.cal-cartao-feriado-data::first-letter { text-transform: uppercase; }
+
+.cal-entradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.cal-entrada {
+  display: grid; grid-template-rows: 64px auto 1fr; gap: 10px; align-content: start; padding: 18px 20px 20px;
+  border-radius: 28px; border: 1px solid var(--borda); background: var(--superficie); text-decoration: none; color: var(--tinta-2);
+  transition: border-color 0.2s var(--curva), transform 0.3s var(--mola);
+}
+.cal-entrada:hover { border-color: var(--azulejo); transform: translateY(-2px); }
+.cal-entrada:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; }
+.cal-entrada-titulo { font-size: 1.272rem; font-weight: 620; color: var(--tinta); }
+.cal-entrada-texto { font-size: 0.92rem; line-height: 1.45; }
+.cal-desenho { display: flex; align-items: center; gap: 4px; }
+.cal-desenho-fila .cal-celula { width: 38px; height: 44px; }
+.cal-desenho-semana .cal-celula { width: 26px; height: 28px; border-radius: 7px; font-size: 0.74rem; }
+.cal-desenho-hora { gap: 8px; }
+.cal-desenho-hora .cal-relogio { width: 50px; height: 50px; }
+.cal-desenho-lista { display: grid; gap: 7px; align-content: center; }
+.cal-desenho-lista span { display: block; height: 9px; border-radius: 5px; background: var(--superficie-2); }
+.cal-desenho-lista span:nth-child(1) { width: 140px; background: var(--azulejo); opacity: 0.85; }
+.cal-desenho-lista span:nth-child(2) { width: 110px; }
+.cal-desenho-lista span:nth-child(3) { width: 126px; }
+.cal-entrada:hover .cal-desenho-fila .cal-t-feriado { transform: translateY(-3px); }
+.cal-desenho-fila .cal-celula { transition: transform 0.35s var(--mola); }
+
+/* --- Fontes ------------------------------------------------------------------------------ */
+.cal-fontes { display: grid; gap: 12px; font-size: 0.92rem; color: var(--tinta-2); }
+.cal-fontes ul { columns: 2 380px; column-gap: 52px; list-style: disc; padding-left: 20px; } .cal-fontes li { break-inside: avoid; margin-bottom: 9px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-plano,
+  .cal-segmentos-marca, .cal-heroi-ligacao, .cal-cartao-feriado, .cal-entrada, .cal-desenho-fila .cal-celula, .cal-numero button { transition: none; }
+  .cal-heroi-ligacao:hover, .cal-cartao-feriado:hover, .cal-entrada:hover, .cal-entrada:hover .cal-desenho-fila .cal-t-feriado { transform: none; }
+}

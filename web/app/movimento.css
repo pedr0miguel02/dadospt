@@ -1,0 +1,7 @@
+/* Mudanças de valor: quando se escolhe outro ano, outro concelho ou outra medida, as marcas vão do valor antigo para o novo.
+   Com o rato em cima do gráfico não há transição, porque aí há pontos e réguas que seguem o ponteiro (lib/movimento.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  main svg:not(:hover, [data-denso], .icone) :is(rect, circle, ellipse) { transition: x 0.55s var(--saida), y 0.55s var(--saida), width 0.55s var(--saida), height 0.55s var(--saida), cx 0.55s var(--saida), cy 0.55s var(--saida), r 0.55s var(--saida), fill 0.35s var(--curva), fill-opacity 0.35s var(--curva); }
+  main svg:not(:hover, [data-denso], .icone) path { transition: d 0.55s var(--saida), fill 0.35s var(--curva), fill-opacity 0.35s var(--curva); }
+  main :is(i, span, b)[style*="%"]:empty { transition: width 0.55s var(--saida), height 0.55s var(--saida), left 0.55s var(--saida), bottom 0.55s var(--saida), background-color 0.35s var(--curva); }
+}

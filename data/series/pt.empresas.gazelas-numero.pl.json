@@ -1,0 +1,111 @@
+{
+  "id": "pt.empresas.gazelas-numero.pl",
+  "slug": null,
+  "nome": "Número de empresas gazela (Polónia)",
+  "pergunta": null,
+  "tema": "empresas",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Polónia",
+  "rotulo_categoria": null,
+  "explicacao": "Número de empresas com até cinco anos e pelo menos 10 trabalhadores que aumentaram o número de trabalhadores, em média, mais de 10 % por ano durante três anos, na indústria, na construção e nos serviços de mercado.",
+  "como_ler": "Contagem das empresas gazela em cada ano. Entre países, compare a vista Em % das empresas, porque o número depende do tamanho de cada economia.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "empresas",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Número",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/bd_hg/default/table?lang=pt",
+    "citacao": "Eurostat, High growth enterprises and related employment by NACE Rev. 2 activity (bd_hg), young high-growth enterprises measured in employment, number (ENT_HGRW_YNG_NR), industry, construction and market services (Polónia)",
+    "codigo": {
+      "dataset": "bd_hg",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_sbs": "ENT_HGRW_YNG_NR",
+        "nace_r2": "B-S_X_O_S94"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_hg?lang=EN&geo=PL&indic_sbs=ENT_HGRW_YNG_NR&nace_r2=B-S_X_O_S94&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-12T23:00:00+0100",
+    "recolhido_em": "2026-12-07T14:29:50Z",
+    "ultima_verificacao": "2026-12-21T19:17:47Z",
+    "ultima_tentativa": "2026-12-21T19:17:47Z",
+    "proxima_publicacao_esperada": "2026-11-16"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2026-11-16; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 1063.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:50Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 1041.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:50Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 1006.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:50Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 802.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-07T14:29:50Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1666a44a82726f61"
+}

@@ -1,0 +1,243 @@
+{
+  "id": "pt.saude.medicos.fi",
+  "slug": null,
+  "nome": "Médicos (Finlândia)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Finlândia",
+  "rotulo_categoria": null,
+  "explicacao": "Médicos em exercício, isto é, que prestam cuidados diretamente aos doentes, por cada 100 mil habitantes. Inclui os médicos do SNS e os do setor privado.",
+  "como_ler": "Portugal só publica o número de médicos em exercício desde 2021. Antes, contava os médicos inscritos na Ordem dos Médicos, um número maior, que inclui reformados e médicos que não exercem: por isso, a série começa em 2021. A Espanha só tem estimativas e fica de fora. Um valor de 430 corresponde a cerca de 46 mil médicos.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table?lang=pt",
+    "citacao": "Eurostat, Health personnel (hlth_rs_prs2), practising physicians, per hundred thousand inhabitants (Finlândia)",
+    "codigo": {
+      "dataset": "hlth_rs_prs2",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "P_HTHAB",
+        "med_spec": "PHYS",
+        "wstatus": "PRACT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&geo=FI&unit=P_HTHAB&med_spec=PHYS&wstatus=PRACT&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-07-13T11:00:00+0200",
+    "recolhido_em": "2026-11-21T01:39:34Z",
+    "ultima_verificacao": "2026-12-22T06:17:56Z",
+    "ultima_tentativa": "2026-12-22T06:17:56Z",
+    "proxima_publicacao_esperada": "2028-07-13"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 236.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 247.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 250.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 257.34,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 262.85,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2005",
+      "valor": 271.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 274.16,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 280.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 287.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 290.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 302.78,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 306.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 314.04,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 318.53,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 325.35,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 327.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 330.37,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 332.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 334.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 338.31,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 341.33,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 341.38,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 344.31,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 354.39,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 362.12,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 368.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e5685c119cd20538"
+}

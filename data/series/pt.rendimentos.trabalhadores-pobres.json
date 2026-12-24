@@ -1,0 +1,283 @@
+{
+  "id": "pt.rendimentos.trabalhadores-pobres",
+  "slug": "trabalhadores-pobres",
+  "nome": "Trabalhadores em risco de pobreza",
+  "pergunta": "Trabalhar chega para não ser pobre?",
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [
+    "pt.rendimentos.trabalhadores-pobres.eu27_2020",
+    "pt.rendimentos.trabalhadores-pobres.be",
+    "pt.rendimentos.trabalhadores-pobres.bg",
+    "pt.rendimentos.trabalhadores-pobres.cz",
+    "pt.rendimentos.trabalhadores-pobres.dk",
+    "pt.rendimentos.trabalhadores-pobres.de",
+    "pt.rendimentos.trabalhadores-pobres.ee",
+    "pt.rendimentos.trabalhadores-pobres.ie",
+    "pt.rendimentos.trabalhadores-pobres.el",
+    "pt.rendimentos.trabalhadores-pobres.es",
+    "pt.rendimentos.trabalhadores-pobres.fr",
+    "pt.rendimentos.trabalhadores-pobres.hr",
+    "pt.rendimentos.trabalhadores-pobres.it",
+    "pt.rendimentos.trabalhadores-pobres.cy",
+    "pt.rendimentos.trabalhadores-pobres.lv",
+    "pt.rendimentos.trabalhadores-pobres.lt",
+    "pt.rendimentos.trabalhadores-pobres.lu",
+    "pt.rendimentos.trabalhadores-pobres.hu",
+    "pt.rendimentos.trabalhadores-pobres.mt",
+    "pt.rendimentos.trabalhadores-pobres.nl",
+    "pt.rendimentos.trabalhadores-pobres.at",
+    "pt.rendimentos.trabalhadores-pobres.pl",
+    "pt.rendimentos.trabalhadores-pobres.ro",
+    "pt.rendimentos.trabalhadores-pobres.si",
+    "pt.rendimentos.trabalhadores-pobres.sk",
+    "pt.rendimentos.trabalhadores-pobres.fi",
+    "pt.rendimentos.trabalhadores-pobres.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.rendimentos.trabalhadores-pobres.eu27_2020",
+        "pt.rendimentos.trabalhadores-pobres.be",
+        "pt.rendimentos.trabalhadores-pobres.bg",
+        "pt.rendimentos.trabalhadores-pobres.cz",
+        "pt.rendimentos.trabalhadores-pobres.dk",
+        "pt.rendimentos.trabalhadores-pobres.de",
+        "pt.rendimentos.trabalhadores-pobres.ee",
+        "pt.rendimentos.trabalhadores-pobres.ie",
+        "pt.rendimentos.trabalhadores-pobres.el",
+        "pt.rendimentos.trabalhadores-pobres.es",
+        "pt.rendimentos.trabalhadores-pobres.fr",
+        "pt.rendimentos.trabalhadores-pobres.hr",
+        "pt.rendimentos.trabalhadores-pobres.it",
+        "pt.rendimentos.trabalhadores-pobres.cy",
+        "pt.rendimentos.trabalhadores-pobres.lv",
+        "pt.rendimentos.trabalhadores-pobres.lt",
+        "pt.rendimentos.trabalhadores-pobres.lu",
+        "pt.rendimentos.trabalhadores-pobres.hu",
+        "pt.rendimentos.trabalhadores-pobres.mt",
+        "pt.rendimentos.trabalhadores-pobres.nl",
+        "pt.rendimentos.trabalhadores-pobres.at",
+        "pt.rendimentos.trabalhadores-pobres.pl",
+        "pt.rendimentos.trabalhadores-pobres.ro",
+        "pt.rendimentos.trabalhadores-pobres.si",
+        "pt.rendimentos.trabalhadores-pobres.sk",
+        "pt.rendimentos.trabalhadores-pobres.fi",
+        "pt.rendimentos.trabalhadores-pobres.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das pessoas com 18 ou mais anos que trabalham e vivem numa família com rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país).",
+  "como_ler": "Depende do salário, mas também do número de pessoas na família e de quantas trabalham. O ano é o do inquérito: os rendimentos referem-se ao ano anterior.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das pessoas empregadas com 18 ou mais anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_iw01/default/table?lang=pt",
+    "citacao": "Eurostat, In-work at-risk-of-poverty rate (ilc_iw01), employed persons aged 18 and over",
+    "codigo": {
+      "dataset": "ilc_iw01",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC",
+        "sex": "T",
+        "age": "Y_GE18",
+        "wstatus": "EMP"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_iw01?lang=EN&geo=PT&unit=PC&sex=T&age=Y_GE18&wstatus=EMP&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-08T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:02:34Z",
+    "ultima_verificacao": "2026-12-23T06:18:00Z",
+    "ultima_tentativa": "2026-12-23T06:18:00Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 12.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 11.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 11.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 9.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 11.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 10.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 9.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 10.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 9.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 10.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 10.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 10.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 10.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 10.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 9.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 10.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 11.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 10.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 10.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 9.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 8.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "cab0cfaab28e27e7"
+}

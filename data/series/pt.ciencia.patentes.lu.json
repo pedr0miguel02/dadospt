@@ -1,0 +1,220 @@
+{
+  "id": "pt.ciencia.patentes.lu",
+  "slug": null,
+  "nome": "Pedidos de patentes europeias (Luxemburgo)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Luxemburgo",
+  "rotulo_categoria": null,
+  "explicacao": "Pedidos de patente apresentados ao Instituto Europeu de Patentes por empresas, instituições e pessoas residentes em Portugal, por milhão de habitantes.",
+  "como_ler": "Por exemplo, 34 pedidos por milhão de habitantes correspondem a cerca de 360 pedidos num ano. Conta o país de residência de quem pede a patente; o valor do último ano é provisório.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por milhão de habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_09_40/default/table?lang=pt",
+    "citacao": "Eurostat, Patent applications to the European Patent Office by applicants' / inventors' country of residence (sdg_09_40), applicant, per million inhabitants (Luxemburgo)",
+    "codigo": {
+      "dataset": "sdg_09_40",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "coop_ptn": "APPL",
+        "unit": "P_MHAB"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_09_40?lang=EN&geo=LU&coop_ptn=APPL&unit=P_MHAB&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-03-24T23:00:00+0100",
+    "recolhido_em": "2026-10-07T22:22:41Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2027-03-26"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 399.49,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 389.12,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 429.51,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 539.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 560.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 731.25,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 828.48,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 758.18,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 845.67,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2013",
+      "valor": 789.54,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 816.08,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 746.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 955.31,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 893.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2018",
+      "valor": 708.94,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 669.36,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 637.68,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 676.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 526.72,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 513.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 453.46,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 548.41,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "b6e8391dcd12dac6"
+}

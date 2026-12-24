@@ -1,0 +1,143 @@
+{
+  "id": "pt.europa.custo-trabalho.mt",
+  "slug": null,
+  "nome": "Custo de uma hora de trabalho (Malta)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Malta",
+  "rotulo_categoria": null,
+  "explicacao": "Custo médio de uma hora de trabalho para o empregador, incluindo salários, contribuições para a Segurança Social e outros custos, na indústria, construção e serviços, excluindo a administração pública.",
+  "como_ler": "Engloba mais do que o salário recebido pelo trabalhador e não se confunde com a remuneração líquida. Os valores estão em euros de cada ano, sem correção da inflação nem das diferenças de preços entre países.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por hora",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_lev/default/table?lang=pt",
+    "citacao": "Eurostat, Labour cost levels by NACE Rev. 2 activity (lc_lci_lev), labour cost for LCI, industry, construction and services except public administration, euro per hour (Malta)",
+    "codigo": {
+      "dataset": "lc_lci_lev",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "EUR",
+        "lcstruct": "D1_D4_MD5",
+        "nace_r2": "B-S_X_O"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_lev?lang=EN&geo=MT&unit=EUR&lcstruct=D1_D4_MD5&nace_r2=B-S_X_O&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-04-23T23:00:00+0200",
+    "recolhido_em": "2026-10-07T18:18:54Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2008",
+      "valor": 11.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 11.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 14.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 15.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 16.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 17.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 18.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 19.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 19.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "83409f62f135fa3e"
+}

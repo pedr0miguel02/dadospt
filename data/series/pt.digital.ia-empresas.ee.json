@@ -1,0 +1,116 @@
+{
+  "id": "pt.digital.ia-empresas.ee",
+  "slug": null,
+  "nome": "Empresas que usam inteligência artificial (Estónia)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Estónia",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem das empresas com 10 ou mais pessoas ao serviço que usam pelo menos uma tecnologia de inteligência artificial, como análise de texto, reconhecimento de voz ou de imagem, geração de texto ou aprendizagem automática. Exclui o setor financeiro, a agricultura e as indústrias extrativas.",
+  "como_ler": "Em 2025 passaram a contar também as ferramentas que geram imagens, vídeo ou som, o que alarga o âmbito face aos anos anteriores. Não houve recolha em 2022.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das empresas com 10 ou mais pessoas",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [
+    "2025"
+  ],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table?lang=pt",
+    "citacao": "Eurostat, Artificial intelligence by size class of enterprise (isoc_eb_ai), enterprises using at least one of the AI technologies, 10 persons employed or more, all activities except agriculture, mining and financial sector, percentage of enterprises (Estónia)",
+    "codigo": {
+      "dataset": "isoc_eb_ai",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_is": "E_AI_TANY",
+        "unit": "PC_ENT",
+        "size_emp": "GE10",
+        "nace_r2": "C10-S951_X_K"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=EN&geo=EE&indic_is=E_AI_TANY&unit=PC_ENT&size_emp=GE10&nace_r2=C10-S951_X_K&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-06-15T11:00:00+0200",
+    "recolhido_em": "2026-10-07T22:22:41Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2027-02-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 2.77,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 5.19,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 13.89,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 23.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "28fe656588ec2269"
+}

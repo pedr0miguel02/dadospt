@@ -1,0 +1,87 @@
+{
+  "id": "pt.justica.criminalidade.nuts2024",
+  "slug": null,
+  "nome": "Taxa de criminalidade (NUTS 2024, desde 2021)",
+  "pergunta": null,
+  "tema": "justica-e-seguranca",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por mil habitantes",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE / DGPJ",
+    "url": "https://www.ine.pt/xurl/indx/0012260/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, com dados da Direção-Geral da Política de Justiça, Taxa de criminalidade por localização geográfica (NUTS - 2024) e categoria de crime, total (indicador 0012260)",
+    "codigo": {
+      "varcd": "0012260",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012260&lang=PT&Dim2=PT&Dim3=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-06-26",
+    "recolhido_em": "2026-10-07T22:22:41Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-06-29"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 28.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 31.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 33.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 31.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 32.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": null
+}

@@ -1,0 +1,190 @@
+{
+  "id": "pt.emprego.acidentes-trabalho-mortais.at",
+  "slug": null,
+  "nome": "Acidentes de trabalho mortais (Áustria)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Áustria",
+  "rotulo_categoria": null,
+  "explicacao": "Acidentes de trabalho mortais por 100 mil trabalhadores, em todas as atividades, segundo as estatísticas europeias de acidentes de trabalho publicadas pelo Eurostat.",
+  "como_ler": "A taxa depende também da estrutura da economia: a construção, os transportes e a agricultura têm mais acidentes graves do que os serviços.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil trabalhadores",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hsw_n2_02/default/table?lang=pt",
+    "citacao": "Eurostat, Fatal accidents at work by NACE Rev. 2 activity, total, incidence rate (hsw_n2_02) (Áustria)",
+    "codigo": {
+      "dataset": "hsw_n2_02",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "nace_r2": "TOTAL",
+        "unit": "RT_INC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hsw_n2_02?lang=EN&geo=AT&nace_r2=TOTAL&unit=RT_INC&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-10-21T23:00:00+0200",
+    "recolhido_em": "2026-11-25T01:46:30Z",
+    "ultima_verificacao": "2026-12-23T11:17:48Z",
+    "ultima_tentativa": "2026-12-23T11:17:48Z",
+    "proxima_publicacao_esperada": "2027-10-22"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2008",
+      "valor": 4.18,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 4.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 4.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 3.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 3.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 3.43,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 3.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 3.23,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 2.58,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 2.25,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 3.41,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 2.49,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 2.36,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2021",
+      "valor": 2.86,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 2.85,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 3.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 2.55,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T01:46:30Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "ef2b32adc11c8ca9"
+}

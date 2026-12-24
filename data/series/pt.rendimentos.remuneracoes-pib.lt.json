@@ -1,0 +1,278 @@
+{
+  "id": "pt.rendimentos.remuneracoes-pib.lt",
+  "slug": null,
+  "nome": "Peso das remunerações no PIB (Lituânia)",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Lituânia",
+  "rotulo_categoria": null,
+  "explicacao": "Remunerações dos trabalhadores por conta de outrem em percentagem do PIB: os salários brutos e as contribuições sociais pagas pelos empregadores. As outras vistas separam as duas partes.",
+  "como_ler": "Responde a uma pergunta que o salário médio deixa em aberto: que parte do valor produzido na economia vai para os trabalhadores por conta de outrem. Não conta o rendimento de quem trabalha por conta própria nem dos empresários, que fica nos lucros e rendimentos mistos; por isso, o peso depende também de quantas pessoas trabalham por conta de outrem.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Total",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=pt",
+    "citacao": "Eurostat, GDP and main components (nama_10_gdp), compensation of employees, percentage of gross domestic product (Lituânia)",
+    "codigo": {
+      "dataset": "nama_10_gdp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_GDP",
+        "na_item": [
+          "D1",
+          "D11",
+          "D12"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=LT&unit=PC_GDP&na_item=D1&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-23T11:00:00+0100",
+    "recolhido_em": "2026-11-21T20:07:07Z",
+    "ultima_verificacao": "2026-12-23T11:17:48Z",
+    "ultima_tentativa": "2026-12-23T11:17:48Z",
+    "proxima_publicacao_esperada": "2027-03-11"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 37.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 37.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 38.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 41.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 42.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 39.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 37.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 38.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 38.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 39.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 40.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 42.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 42.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 43.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 44.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 41.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 39.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 39.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 39.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 40.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 41.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 43.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 43.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 44.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 45.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 46.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 47.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 48.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 47.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 49.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 50.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "c6d30aba95ef5fc2"
+}

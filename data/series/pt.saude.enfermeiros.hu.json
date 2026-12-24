@@ -1,0 +1,297 @@
+{
+  "id": "pt.saude.enfermeiros.hu",
+  "slug": null,
+  "nome": "Enfermeiros (Hungria)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Hungria",
+  "rotulo_categoria": null,
+  "explicacao": "Enfermeiros em exercício, que prestam cuidados diretamente aos doentes, por cada 100 mil habitantes, no SNS e no setor privado.",
+  "como_ler": "Portugal só publica o número de enfermeiros em exercício desde 2021. Um valor de 720 corresponde a cerca de 77 mil enfermeiros. Na comparação com outros países, convém saber que alguns, como a Croácia e a Roménia, contam só parte dos profissionais de enfermagem.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por 100 mil habitantes",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table?lang=pt",
+    "citacao": "Eurostat, Health personnel (hlth_rs_prs2), practising nurses, per hundred thousand inhabitants (Hungria)",
+    "codigo": {
+      "dataset": "hlth_rs_prs2",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "FI",
+          "SE"
+        ],
+        "unit": "P_HTHAB",
+        "med_spec": "NRS",
+        "wstatus": "PRACT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&geo=HU&unit=P_HTHAB&med_spec=NRS&wstatus=PRACT&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-07-13T11:00:00+0200",
+    "recolhido_em": "2026-11-21T01:39:34Z",
+    "ultima_verificacao": "2026-12-22T06:17:56Z",
+    "ultima_tentativa": "2026-12-22T06:17:56Z",
+    "proxima_publicacao_esperada": "2027-07-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1990",
+      "valor": 418.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 387.78,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 407.35,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 437.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 435.87,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 420.98,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 436.63,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 429.26,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 442.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 434.58,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 376.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2001",
+      "valor": 395.68,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 421.92,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 417.81,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 427.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 447.24,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 478.83,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 443.46,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 463.45,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 472.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 472.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 491.16,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 485.97,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 489.27,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 494.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 495.26,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 486.63,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 413.35,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2018",
+      "valor": 423.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 425.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 426.17,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 429.24,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 442.31,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 450.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 459.83,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "f504b606703e4e25"
+}

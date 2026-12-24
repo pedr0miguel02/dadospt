@@ -1,0 +1,93 @@
+{
+  "id": "pt.ciencia.orcamento-investigacao.eu27_2020",
+  "slug": null,
+  "nome": "Orçamento público para investigação (União Europeia)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "União Europeia",
+  "rotulo_categoria": null,
+  "explicacao": "Verbas para investigação e desenvolvimento inscritas nos orçamentos públicos, por habitante. É o financiamento planeado pelo Estado, diferente da despesa total em I&D, que inclui as empresas.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por habitante",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gba_nabsfin07/default/table?lang=pt",
+    "citacao": "Eurostat, Government budget allocations for R&D (gba_nabsfin07), total, euro per inhabitant (União Europeia)",
+    "codigo": {
+      "dataset": "gba_nabsfin07",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "EUR_HAB",
+        "nabs07": "TOTAL"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gba_nabsfin07?lang=EN&geo=EU27_2020&unit=EUR_HAB&nabs07=TOTAL&sinceTimePeriod=2016"
+  },
+  "datas": {
+    "ultimo_periodo": "2016",
+    "publicado_pela_fonte": "2026-09-25T23:00:00+0200",
+    "recolhido_em": "2026-11-21T16:12:45Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2018-07-19"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2018-07-19; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2016",
+      "valor": 187.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1934a06d6ddedc32"
+}

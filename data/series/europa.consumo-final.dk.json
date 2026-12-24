@@ -1,0 +1,322 @@
+{
+  "id": "europa.consumo-final.dk",
+  "slug": null,
+  "nome": "Consumo final de energia (Dinamarca)",
+  "pergunta": null,
+  "tema": "europa",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Dinamarca",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "mil tep",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=pt",
+    "citacao": "Eurostat, Final energy consumption by sector, thousand tonnes of oil equivalent (nrg_bal_c), total final energy consumption (Dinamarca)",
+    "codigo": {
+      "dataset": "nrg_bal_c",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "KTOE",
+        "siec": "TOTAL",
+        "nrg_bal": "FC_E"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=DK&unit=KTOE&siec=TOTAL&nrg_bal=FC_E&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-17T23:00:00+0100",
+    "recolhido_em": "2026-12-08T23:47:29Z",
+    "ultima_verificacao": "2026-12-18T06:17:34Z",
+    "ultima_tentativa": "2026-12-18T06:17:34Z",
+    "proxima_publicacao_esperada": "2028-02-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1990",
+      "valor": 12925.322,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 13727.397,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 13520.974,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 14004.761,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 13979.514,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 14266.91,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 14840.036,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 14483.748,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 14407.08,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 14324.953,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 14017.465,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 14411.403,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 14188.039,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 14496.413,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 14626.606,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 14726.376,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 14898.381,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 14939.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 14755.595,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 14145.495,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 14849.76,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 14133.665,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 13789.768,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:23Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 13645.528,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 13121.444,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 13558.927,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 13926.869,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 13999.863,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 13971.01,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 13725.14,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 13233.152,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 13930.625,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 13027.739,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 12984.029,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 12685.468,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T18:57:47Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 12307.483,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-08T23:47:29Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2022",
+      "valor_anterior": 13024.947,
+      "valor_novo": 13027.739,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2023",
+      "valor_anterior": 12957.952,
+      "valor_novo": 12984.029,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    },
+    {
+      "periodo": "2024",
+      "valor_anterior": 12665.8,
+      "valor_novo": 12685.468,
+      "detetada_em": "2026-12-08T23:47:29Z"
+    }
+  ],
+  "assinatura_fonte": "601b9717dcf66146"
+}

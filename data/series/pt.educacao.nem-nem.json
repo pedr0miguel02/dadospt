@@ -1,0 +1,318 @@
+{
+  "id": "pt.educacao.nem-nem",
+  "slug": "jovens-nem-nem",
+  "nome": "Jovens que não estudam nem trabalham",
+  "pergunta": "Quantos jovens não estudam nem trabalham?",
+  "tema": "educacao",
+  "comparacoes": [
+    "pt.educacao.nem-nem.eu27_2020",
+    "pt.educacao.nem-nem.ea21",
+    "pt.educacao.nem-nem.be",
+    "pt.educacao.nem-nem.bg",
+    "pt.educacao.nem-nem.cz",
+    "pt.educacao.nem-nem.dk",
+    "pt.educacao.nem-nem.de",
+    "pt.educacao.nem-nem.ee",
+    "pt.educacao.nem-nem.ie",
+    "pt.educacao.nem-nem.el",
+    "pt.educacao.nem-nem.es",
+    "pt.educacao.nem-nem.fr",
+    "pt.educacao.nem-nem.hr",
+    "pt.educacao.nem-nem.it",
+    "pt.educacao.nem-nem.cy",
+    "pt.educacao.nem-nem.lv",
+    "pt.educacao.nem-nem.lt",
+    "pt.educacao.nem-nem.lu",
+    "pt.educacao.nem-nem.hu",
+    "pt.educacao.nem-nem.mt",
+    "pt.educacao.nem-nem.nl",
+    "pt.educacao.nem-nem.at",
+    "pt.educacao.nem-nem.pl",
+    "pt.educacao.nem-nem.ro",
+    "pt.educacao.nem-nem.si",
+    "pt.educacao.nem-nem.sk",
+    "pt.educacao.nem-nem.fi",
+    "pt.educacao.nem-nem.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.educacao.nem-nem.eu27_2020",
+        "pt.educacao.nem-nem.ea21",
+        "pt.educacao.nem-nem.be",
+        "pt.educacao.nem-nem.bg",
+        "pt.educacao.nem-nem.cz",
+        "pt.educacao.nem-nem.dk",
+        "pt.educacao.nem-nem.de",
+        "pt.educacao.nem-nem.ee",
+        "pt.educacao.nem-nem.ie",
+        "pt.educacao.nem-nem.el",
+        "pt.educacao.nem-nem.es",
+        "pt.educacao.nem-nem.fr",
+        "pt.educacao.nem-nem.hr",
+        "pt.educacao.nem-nem.it",
+        "pt.educacao.nem-nem.cy",
+        "pt.educacao.nem-nem.lv",
+        "pt.educacao.nem-nem.lt",
+        "pt.educacao.nem-nem.lu",
+        "pt.educacao.nem-nem.hu",
+        "pt.educacao.nem-nem.mt",
+        "pt.educacao.nem-nem.nl",
+        "pt.educacao.nem-nem.at",
+        "pt.educacao.nem-nem.pl",
+        "pt.educacao.nem-nem.ro",
+        "pt.educacao.nem-nem.si",
+        "pt.educacao.nem-nem.sk",
+        "pt.educacao.nem-nem.fi",
+        "pt.educacao.nem-nem.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Peso, no total dos jovens dos 15 aos 29 anos, dos que não têm emprego e não estão a estudar nem em formação.",
+  "como_ler": "Conhecido pela sigla NEET, abrange tanto desempregados como inativos. Para 2030, a UE definiu como meta uma taxa inferior a 9 %.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% dos jovens dos 15 aos 29 anos",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 9.0,
+    "rotulo": "Meta da UE para 2030"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=pt",
+    "citacao": "Eurostat, Young people neither in employment nor in education and training by sex, age and labour status (edat_lfse_20), 15 to 29 years, not employed and not in education or training",
+    "codigo": {
+      "dataset": "edat_lfse_20",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sex": "T",
+        "age": "Y15-29",
+        "wstatus": "NEMP",
+        "training": "NO_FE_NO_NFE",
+        "unit": "PC"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?lang=EN&geo=PT&sex=T&age=Y15-29&wstatus=NEMP&training=NO_FE_NO_NFE&unit=PC&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-10-07T18:18:54Z",
+    "ultima_verificacao": "2026-12-18T11:17:48Z",
+    "ultima_tentativa": "2026-12-18T11:17:48Z",
+    "proxima_publicacao_esperada": "2027-05-10"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 10.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 10.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 11.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 12.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 12.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2005",
+      "valor": 12.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 12.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2007",
+      "valor": 12.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 11.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 12.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 13.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 13.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2012",
+      "valor": 15.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 16.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 14.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 13.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 12.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 10.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 9.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 11.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 9.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 8.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 8.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 8.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 8.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T18:18:54Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "2b4431e8cfbcb746"
+}

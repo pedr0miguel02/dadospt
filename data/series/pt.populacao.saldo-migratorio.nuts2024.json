@@ -1,0 +1,86 @@
+{
+  "id": "pt.populacao.saldo-migratorio.nuts2024",
+  "slug": null,
+  "nome": "Saldo migratório (NUTS 2024)",
+  "pergunta": null,
+  "tema": "populacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "pessoas",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0013179/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Saldo migratório (N.º) por local de residência (NUTS 2024), Indicadores demográficos (indicador 0013179)",
+    "codigo": {
+      "varcd": "0013179",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0013179&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-06-22",
+    "recolhido_em": "2026-11-30T13:42:42Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2021",
+      "valor": 250079.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:42:42Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 371277.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:42:42Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 307288.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:42:42Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 216629.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:42:42Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 70862.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:42:42Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "908f36fca859f211"
+}

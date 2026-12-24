@@ -1,0 +1,118 @@
+{
+  "id": "pt.digital.servicos-publicos-online.es",
+  "slug": null,
+  "nome": "Uso de serviços públicos pela internet (Espanha)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Espanha",
+  "rotulo_categoria": null,
+  "explicacao": "Parte das pessoas dos 16 aos 74 anos que, nos últimos 12 meses, usaram um site ou uma aplicação da administração pública (Finanças, Segurança Social, saúde, escolas, câmaras...).",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das pessoas dos 16 aos 74 anos",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ciegi_ac/default/table?lang=pt",
+    "citacao": "Eurostat, E-government activities of individuals via websites (isoc_ciegi_ac), use of a website or app of public authorities in the last 12 months (Espanha)",
+    "codigo": {
+      "dataset": "isoc_ciegi_ac",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_IND",
+        "ind_type": "IND_TOTAL",
+        "indic_is": "I_IGOVANYS"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=EN&geo=ES&unit=PC_IND&ind_type=IND_TOTAL&indic_is=I_IGOVANYS&sinceTimePeriod=2026"
+  },
+  "datas": {
+    "ultimo_periodo": "2026",
+    "publicado_pela_fonte": "2026-12-17T11:00:00+0100",
+    "recolhido_em": "2026-12-17T11:17:37Z",
+    "ultima_verificacao": "2026-12-18T06:17:34Z",
+    "ultima_tentativa": "2026-12-18T06:17:34Z",
+    "proxima_publicacao_esperada": "2028-04-29"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2022",
+      "valor": 79.75,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:00:13Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 79.68,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:00:13Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 79.69,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:00:13Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 80.72,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:00:13Z"
+    },
+    {
+      "periodo": "2026",
+      "valor": 80.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T11:17:37Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "7111fa0f0fdcee70"
+}

@@ -1,0 +1,46 @@
+.pagina-precos { display: grid; gap: 26px; } .pagina-precos > * { min-width: 0; }
+.prc { display: grid; gap: 60px; --prc-com: #b4581f; } .prc > * { min-width: 0; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .prc { --prc-com: #e08a52; } }
+:root[data-theme="dark"] .prc { --prc-com: #e08a52; }
+.prc-comandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-bottom: -32px; }
+.prc-comandos label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1.05rem; color: var(--tinta-2); }
+.prc-comandos .so-estreito { display: none; }
+.prc-comandos select { min-height: 42px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
+.prc-cima { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
+.prc-frase { max-width: 68ch; margin: 0 0 16px; font-size: 1.05rem; line-height: 1.5; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .prc-frase b { color: var(--tinta); }
+
+.prc-cabeca { display: flex; justify-content: space-between; margin: 0 58px 6px 200px; font-size: 0.76rem; color: var(--tinta-3); white-space: nowrap; } .prc-cabeca span { width: 0; display: flex; justify-content: center; } .prc-cabeca span:nth-child(3) { font-weight: 600; color: var(--tinta); }
+.prc-grupo { break-inside: avoid; } .prc-grupo + .prc-grupo { margin-top: 16px; } .prc-grupo h3 { break-after: avoid; margin: 0 0 2px; font-size: 0.86rem; font-weight: 570; color: var(--tinta-3); }
+.prc-grupo ul { list-style: none; margin: 0; padding: 0; }
+.prc-grupo button { position: relative; display: grid; grid-template-columns: 186px minmax(0, 1fr) 44px; align-items: center; gap: 14px; width: calc(100% + 20px); min-height: 35px; margin: 0 -10px; padding: 0 10px; border: 0; border-radius: 13px; background: none; color: var(--tinta); font: inherit; font-size: 0.95rem; line-height: 1.15; text-align: left; cursor: pointer; transition: background-color 0.16s; }
+.prc-grupo button:hover { background: var(--superficie-2); } .prc-grupo button[aria-pressed="true"] { background: var(--superficie); box-shadow: inset 0 0 0 1.5px var(--tinta); font-weight: 570; } .prc-grupo button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; }
+.prc-grupo button > b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.prc-pista { position: relative; height: 35px; } .prc-pista::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--tinta-3); } .prc-pista::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--linha); z-index: -1; }
+.prc-pista { isolation: isolate; } .prc-pista em { position: absolute; top: calc(50% - 3px); height: 6px; border-radius: 3px; transition: left 0.5s var(--saida), right 0.5s var(--saida); }
+.prc-pista u { position: absolute; top: 50%; z-index: 2; display: block; text-decoration: none; translate: -50% -50%; line-height: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--pedra); transition: left 0.55s var(--saida); } .prc-pista u.outro { z-index: 1; }
+
+.prc-lado { position: sticky; top: 84px; display: grid; gap: 30px; min-width: 0; } .prc-lado > * { min-width: 0; }
+.prc-mapa { padding: 8px; border-radius: 28px; background: var(--superficie); } .prc-mapa svg:not(button svg) { display: block; width: 100%; height: auto; }
+.prc-mapa path:not(button path) { stroke: var(--superficie); stroke-width: 0.7; transition: fill 0.45s linear; cursor: pointer; } .prc-mapa path.fora { fill: var(--superficie-2); cursor: default; }
+.prc-mapa path.pt { stroke: var(--tinta); stroke-width: 1.1; } .prc-mapa path.com { stroke: var(--prc-com); stroke-width: 1.4; } .prc-mapa path:not(.fora):not(button path):hover { stroke: var(--tinta); stroke-width: 1.5; }
+.prc-escala { display: flex; align-items: center; gap: 8px; margin: 6px 8px 6px; font-size: 0.82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .prc-escala span { white-space: nowrap; } .prc-escala i { flex: 0 1 110px; height: 9px; border-radius: 5px; background: linear-gradient(90deg in oklab, #0a4f66, #eceae4); } .prc-escala i + span + i { background: linear-gradient(90deg in oklab, #eceae4, #8f2f12); }
+
+/* As bandeiras partem de uma largura provável e vão para a do ecrã: enquanto andam, não alargam a página */
+.prc-fila { position: relative; margin-top: 8px; overflow-x: clip; overflow-clip-margin: 8px; }
+.prc-tick { position: absolute; top: 0; bottom: 20px; border-left: 1px solid var(--grelha); } .prc-tick small { position: absolute; top: 100%; left: 0; padding-top: 4px; translate: -50% 0; font-size: 0.8rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; white-space: nowrap; } .prc-tick.ue { border-left: 2px solid var(--tinta); } .prc-tick.ue small { font-weight: 600; color: var(--tinta); }
+.prc-fila button { position: absolute; left: 0; bottom: 26px; padding: 0; border: 0; border-radius: 50%; background: none; line-height: 0; cursor: pointer; transition: transform 0.75s var(--saida); } .prc-fila button :is(img, svg) { box-shadow: 0 1px 4px rgb(16 24 38 / 0.22); border-radius: 50%; }
+.prc-fila button:hover { z-index: 3; } .prc-fila button.pt { z-index: 2; border-radius: 50%; box-shadow: 0 0 0 3px var(--pedra), 0 0 0 6px var(--azulejo); } .prc-fila button.com { z-index: 1; box-shadow: 0 0 0 3px var(--pedra), 0 0 0 5.5px var(--prc-com); } .prc-fila button:focus-visible { outline: 3px solid var(--azulejo); outline-offset: 4px; }
+
+.prc-longa svg { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; } .prc-longa path { fill: none; stroke-linejoin: round; stroke-linecap: round; } .prc-longa path.outro { stroke: var(--tinta-3); stroke-width: 1.1; opacity: 0.32; cursor: pointer; } .prc-longa path.outro:hover { opacity: 1; stroke-width: 2.2; }
+.prc-longa path.pt { stroke: var(--azulejo); stroke-width: 3.6; } .prc-longa path.com { stroke: var(--prc-com); stroke-width: 2.8; } .prc-longa circle { stroke: var(--pedra); stroke-width: 2; } .prc-longa circle.pt { fill: var(--azulejo); } .prc-longa circle.com { fill: var(--prc-com); }
+.prc-longa .tick line { stroke: var(--grelha); } .prc-longa .ue line { stroke: var(--tinta); stroke-width: 1.6; } .prc-longa .cursor { stroke: var(--tinta-3); stroke-dasharray: 3 4; } .prc-longa text { font-size: 12px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; } .prc-longa text.ativo { font-weight: 600; fill: var(--tinta); }
+.prc-longa text.nome { font-size: 14px; font-weight: 600; fill: var(--tinta); } .prc-longa text.nome.pt { fill: var(--azulejo); } .prc-longa text.nome.com { fill: var(--prc-com); }
+.prc-chave { display: none; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.88rem; color: var(--tinta-2); } .prc-chave li { display: inline-flex; align-items: center; gap: 7px; } .prc-chave i { width: 18px; border-top: 2px solid var(--tinta-3); } .prc-chave .pt i { border-color: var(--azulejo); border-width: 4px; } .prc-chave .com i { border-color: var(--prc-com); border-width: 3px; }
+
+@media (max-width: 1000px) { .prc-comandos .so-estreito { display: inline-flex; } .prc-cima { grid-template-columns: minmax(0, 1fr); } .prc-lado { position: static; order: -1; } .prc-comandos { margin-bottom: -28px; } }
+@media (max-width: 640px) {
+  .prc { gap: 50px; } .prc-chave { display: flex; }
+  .prc-cabeca { margin: 0 50px 4px 128px; } .prc-cabeca span:is(:nth-child(2), :nth-child(4)) { visibility: hidden; }
+  .prc-grupo button { grid-template-columns: 112px minmax(0, 1fr) 40px; gap: 12px; min-height: 40px; font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) { .prc-fila button, .prc-pista em, .prc-pista u { transition: none; } }

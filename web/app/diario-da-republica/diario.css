@@ -1,0 +1,50 @@
+/* As leis da semana (app/diario-da-republica/page.tsx e components/diario/DiarioRepublica.tsx) */
+.pagina-dr { padding-bottom: 48px; }
+.dr-nota { font-size: 0.86rem; color: var(--tinta-3); }
+.dr { display: grid; gap: 26px; }
+.dr-vazio { color: var(--tinta-2); }
+.pagina-dr { --dr-leis: #c8363a; --dr-decretos-lei: #1764f2; --dr-resolucoes-cm: #0e9384; --dr-resolucoes-ar: #8c5a2b; --dr-portarias: #6b7684; --dr-presidente: #8a1846; --dr-regioes: #077fa8; --dr-outros: #9db0c6; }
+.pagina-dr [data-grupo="leis"] { --dr-c: var(--dr-leis); }
+.pagina-dr [data-grupo="decretos-lei"] { --dr-c: var(--dr-decretos-lei); }
+.pagina-dr [data-grupo="resolucoes-cm"] { --dr-c: var(--dr-resolucoes-cm); }
+.pagina-dr [data-grupo="resolucoes-ar"] { --dr-c: var(--dr-resolucoes-ar); }
+.pagina-dr [data-grupo="portarias"] { --dr-c: var(--dr-portarias); }
+.pagina-dr [data-grupo="presidente"] { --dr-c: var(--dr-presidente); }
+.pagina-dr [data-grupo="regioes"] { --dr-c: var(--dr-regioes); }
+.pagina-dr [data-grupo="outros"] { --dr-c: var(--dr-outros); }
+.dr-dia { display: grid; gap: 14px; scroll-margin-top: calc(var(--cabecalho) + 16px); }
+.dr-calendario { margin: 0; display: grid; gap: 8px; }
+.dr-calendario figcaption { font-size: 0.86rem; color: var(--tinta-2); }
+.dr-calendario-colunas { display: flex; align-items: stretch; gap: 3px; height: 130px; overflow-x: auto; padding-bottom: 2px; border-bottom: 1px solid var(--linha); }
+.dr-calendario-dia { flex: 1 0 16px; max-width: 46px; display: grid; grid-template-rows: 1fr auto; justify-items: stretch; gap: 4px; color: var(--tinta-3); text-decoration: none; }
+.dr-calendario-dia small { font-size: 0.68rem; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dr-calendario-dia small[data-mes] { color: var(--tinta); font-weight: 570; text-align: left; }
+.dr-calendario-dia[data-vazio] .dr-calendario-pilha { height: 3px; background: var(--grelha); }
+.dr-calendario-pilha { align-self: end; width: 100%; display: flex; flex-direction: column-reverse; gap: 1px; border-radius: 4px 4px 0 0; overflow: hidden; }
+.dr-calendario-pilha i { display: block; min-height: 2px; background: var(--dr-c); }
+.dr-calendario-dia:hover .dr-calendario-pilha { filter: brightness(1.12); }
+
+/* O cabeçalho de cada dia, à maneira da primeira página do Diário */
+.dr-cabecalho { display: grid; gap: 10px; padding-top: 12px; border-top: 4px solid var(--tinta); }
+.dr-cabecalho-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--tinta); font-size: 0.86rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.dr-cabecalho-nome { font-size: clamp(1.431rem, 2.756vw, 2.014rem); font-weight: 620; letter-spacing: -0.02em; line-height: 1.05; color: var(--tinta); }
+.dr-dia-titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 1.15rem; font-weight: 600; }
+.dr-dia-titulo small { font-size: 0.85rem; font-weight: 500; color: var(--tinta-3); }
+.dr-composicao { display: flex; gap: 3px; height: 34px; }
+.dr-composicao button { flex-basis: 0; min-width: 26px; border: 0; border-radius: 6px; padding: 0 8px; background: var(--dr-c); color: #fff; font: inherit; font-size: 0.86rem; font-weight: 600; text-align: left; cursor: pointer; transition: transform 0.15s var(--curva), filter 0.2s, opacity 0.2s; font-variant-numeric: tabular-nums; }
+.dr-composicao button:hover { filter: brightness(1.1); }
+.dr-composicao button:active { transform: scale(0.97); }
+.dr-composicao:has(button[aria-pressed="true"]) button:not([aria-pressed="true"]) { opacity: 0.35; }
+.dr-legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--tinta-2); }
+.dr-legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.dr-legenda li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--dr-c); }
+.dr-suplemento { font-size: 0.74rem; font-weight: 570; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--linha); color: var(--tinta-2); }
+.dr-atos { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+.dr-atos li { display: grid; gap: 4px; padding: 12px 0 12px 16px; border-bottom: 1px solid var(--grelha); border-left: 3px solid var(--dr-c, var(--linha)); }
+.dr-ato-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.dr-ato-nome { font-weight: 600; color: var(--tinta); }
+.dr-ato-nome:hover { color: var(--azulejo); }
+.dr-emissor { font-size: 0.85rem; color: var(--tinta-3); }
+.dr-sumario { color: var(--tinta-2); line-height: 1.5; max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { .dr-composicao button { transition: none; } }
+.dr-fonte { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.86rem; color: var(--tinta-3); line-height: 1.55; max-width: 110ch; }

@@ -1,0 +1,182 @@
+{
+  "id": "pt.habitacao.precos-rendimento.anual.sk",
+  "slug": null,
+  "nome": "Preço das casas face ao rendimento (anual) (Eslováquia)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Eslováquia",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": "Na vista anual mostra-se o valor anual publicado pela OCDE: a média dos quatro trimestres de cada ano, com 2015 = 100. O ano em curso só aparece quando a OCDE publicar o valor do ano completo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "índice (2015 = 100)",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 100.0,
+    "rotulo": "2015 = 100"
+  },
+  "tipo_valor": "indice",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": true,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "OCDE",
+    "url": "https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES%40DF_HOUSE_PRICES&df[ag]=OECD.ECO.MPD&df[vs]=1.0&dq=PRT.A.HPI_YDH.IX&to[TIME_PERIOD]=false",
+    "citacao": "OCDE, Analytical house prices indicators, price to income ratio (2015 = 100), dados anuais (Eslováquia)",
+    "codigo": {
+      "fluxo": "OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0",
+      "chave": "PRT+BEL+BGR+CZE+DNK+DEU+EST+IRL+GRC+ESP+FRA+HRV+ITA+LVA+LTU+LUX+HUN+NLD+AUT+POL+ROU+SVN+SVK+FIN+SWE.A.HPI_YDH.IX"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-02T17:39:06Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2005",
+      "valor": 104.291768977371,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 111.125221498803,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 128.146797537049,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 136.340852698424,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 116.961522788141,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 108.692270995248,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 106.234039337122,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 100.752518221102,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 101.305152622083,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 100.071369472028,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 100.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 103.716783860162,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 105.080419796637,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 102.931499961797,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 107.635751987597,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 113.109956865085,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 113.691334177602,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 118.81490903634,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 107.834180288475,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 103.620743916425,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 113.356155169276,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-02T17:39:06Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "1905e62aa3c0b448"
+}

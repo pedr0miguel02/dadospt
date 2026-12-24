@@ -1,0 +1,16 @@
+/* Comprar ou arrendar */
+@media (max-width: 859px) { .sim-painel > .cra-hipoteses { grid-template-columns: minmax(0, 1fr); } }
+.cra-hipoteses .sim-rotulo strong { white-space: nowrap; }
+.cra-hipoteses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px 34px; margin: 0; border-width: 1px 0 0; min-width: 0; }
+.cra-hipoteses legend { float: left; grid-column: 1 / -1; width: 100%; padding: 0; font-weight: 600; }
+.cra-mes h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
+.cra-mes > p { display: flex; justify-content: space-between; margin: 8px 0 4px; font-size: 0.94rem; color: var(--tinta-2); } .cra-mes > p b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cra-barra { display: flex; gap: 2px; height: 26px; } .cra-barra i { flex: none; border-radius: 4px; transition: width 0.45s var(--curva); }
+[data-c="juros"] { background: #a33a22; } [data-c="custos"] { background: #d0793f; } [data-c="capital"] { background: var(--azulejo); } [data-c="renda"] { background: #d95f3b; }
+.cra-mes ul { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--tinta-2); }
+.cra-mes li { display: inline-flex; align-items: center; gap: 7px; } .cra-mes li i { width: 12px; height: 12px; border-radius: 3px; } .cra-mes li b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cra-grafico { margin: 0; min-width: 0; } .cra-grafico figcaption { margin-bottom: 12px; font-size: 0.92rem; color: var(--tinta-2); }
+.cra-contas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 26px; margin: 18px 0 0; }
+.cra-contas > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--linha); }
+.cra-contas dt { font-size: 0.88rem; color: var(--tinta-2); } .cra-contas dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cra-hipoteses .sim-campo { align-content: start; }

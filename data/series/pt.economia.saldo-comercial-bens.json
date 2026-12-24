@@ -1,0 +1,232 @@
+{
+  "id": "pt.economia.saldo-comercial-bens",
+  "slug": "saldo-comercial-de-bens",
+  "nome": "Saldo comercial de bens",
+  "pergunta": "Portugal vende ao estrangeiro mais bens do que compra?",
+  "tema": "comercio-externo",
+  "comparacoes": [
+    "pt.economia.saldo-comercial-bens.be",
+    "pt.economia.saldo-comercial-bens.bg",
+    "pt.economia.saldo-comercial-bens.cz",
+    "pt.economia.saldo-comercial-bens.dk",
+    "pt.economia.saldo-comercial-bens.de",
+    "pt.economia.saldo-comercial-bens.ee",
+    "pt.economia.saldo-comercial-bens.ie",
+    "pt.economia.saldo-comercial-bens.el",
+    "pt.economia.saldo-comercial-bens.es",
+    "pt.economia.saldo-comercial-bens.fr",
+    "pt.economia.saldo-comercial-bens.hr",
+    "pt.economia.saldo-comercial-bens.it",
+    "pt.economia.saldo-comercial-bens.cy",
+    "pt.economia.saldo-comercial-bens.lv",
+    "pt.economia.saldo-comercial-bens.lt",
+    "pt.economia.saldo-comercial-bens.lu",
+    "pt.economia.saldo-comercial-bens.hu",
+    "pt.economia.saldo-comercial-bens.mt",
+    "pt.economia.saldo-comercial-bens.nl",
+    "pt.economia.saldo-comercial-bens.at",
+    "pt.economia.saldo-comercial-bens.pl",
+    "pt.economia.saldo-comercial-bens.ro",
+    "pt.economia.saldo-comercial-bens.si",
+    "pt.economia.saldo-comercial-bens.sk",
+    "pt.economia.saldo-comercial-bens.fi",
+    "pt.economia.saldo-comercial-bens.se",
+    "pt.economia.comercio-bens-fluxos.exportacoes",
+    "pt.economia.comercio-bens-fluxos.importacoes"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.economia.saldo-comercial-bens.be",
+        "pt.economia.saldo-comercial-bens.bg",
+        "pt.economia.saldo-comercial-bens.cz",
+        "pt.economia.saldo-comercial-bens.dk",
+        "pt.economia.saldo-comercial-bens.de",
+        "pt.economia.saldo-comercial-bens.ee",
+        "pt.economia.saldo-comercial-bens.ie",
+        "pt.economia.saldo-comercial-bens.el",
+        "pt.economia.saldo-comercial-bens.es",
+        "pt.economia.saldo-comercial-bens.fr",
+        "pt.economia.saldo-comercial-bens.hr",
+        "pt.economia.saldo-comercial-bens.it",
+        "pt.economia.saldo-comercial-bens.cy",
+        "pt.economia.saldo-comercial-bens.lv",
+        "pt.economia.saldo-comercial-bens.lt",
+        "pt.economia.saldo-comercial-bens.lu",
+        "pt.economia.saldo-comercial-bens.hu",
+        "pt.economia.saldo-comercial-bens.mt",
+        "pt.economia.saldo-comercial-bens.nl",
+        "pt.economia.saldo-comercial-bens.at",
+        "pt.economia.saldo-comercial-bens.pl",
+        "pt.economia.saldo-comercial-bens.ro",
+        "pt.economia.saldo-comercial-bens.si",
+        "pt.economia.saldo-comercial-bens.sk",
+        "pt.economia.saldo-comercial-bens.fi",
+        "pt.economia.saldo-comercial-bens.se"
+      ],
+      "parte_do_total": false
+    },
+    {
+      "titulo": "Comércio de bens",
+      "ids": [
+        "pt.economia.comercio-bens-fluxos.exportacoes",
+        "pt.economia.comercio-bens-fluxos.importacoes"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Saldo",
+  "rotulo_categoria": null,
+  "explicacao": "Diferença entre o valor dos bens que Portugal exporta e o dos bens que importa, em cada ano. Um valor negativo quer dizer que o país compra ao estrangeiro mais bens do que vende.",
+  "como_ler": "Conta só bens (mercadorias). O turismo e os outros serviços, em que Portugal vende mais do que compra, estão no saldo das contas com o exterior. As linhas «Exportações» e «Importações» mostram os dois valores que dão o saldo.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "milhões de euros",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 0.0,
+    "rotulo": "Equilíbrio"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tet00002/default/table?lang=pt",
+    "citacao": "Eurostat, International trade by SITC (tet00002), trade balance, all partners, total",
+    "codigo": {
+      "dataset": "tet00002",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "partner": "WORLD",
+        "sitc06": "TOTAL",
+        "unit": "MIO_EUR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tet00002?lang=EN&geo=PT&partner=WORLD&sitc06=TOTAL&unit=MIO_EUR&indic_et=MIO_BAL_VAL&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-16T11:00:00+0100",
+    "recolhido_em": "2026-11-21T15:02:34Z",
+    "ultima_verificacao": "2026-12-17T06:17:36Z",
+    "ultima_tentativa": "2026-12-17T06:17:36Z",
+    "proxima_publicacao_esperada": "2027-04-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2014",
+      "valor": -10978.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": -10710.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": -11385.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": -14670.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": -17589.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": -20074.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": -14388.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": -19527.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": -31158.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": -27808.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": -28348.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": -33105.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "42fedc851061e0b9"
+}

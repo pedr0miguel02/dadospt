@@ -1,0 +1,212 @@
+{
+  "id": "pt.habitacao.rendas.novos-contratos",
+  "slug": "rendas",
+  "nome": "Rendas de novos contratos",
+  "pergunta": "As rendas estão mais caras?",
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Renda mediana por metro quadrado dos novos contratos de arrendamento celebrados nos últimos 12 meses, com base nos contratos comunicados à Autoridade Tributária e Aduaneira (metodologia 2026).",
+  "como_ler": "Valor mensal: um T2 de 80 m² a 10 €/m² tem uma renda de 800 €. Abrange apenas contratos novos e não reflete as rendas dos contratos já em vigor.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por m²",
+  "casas": 2,
+  "agregacao": "fim",
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "trimestral",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0014696/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Valor mediano das rendas de novos contratos de arrendamento nos últimos 12 meses (Metodologia 2026), Estatísticas de Rendas da Habitação ao nível local (indicador 0014696)",
+    "codigo": {
+      "varcd": "0014696",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014696&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2026-Q2",
+    "publicado_pela_fonte": "2026-09-29",
+    "recolhido_em": "2026-10-06T21:13:23Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2026-12-29"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2020-Q1",
+      "valor": 5.56,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2020-Q2",
+      "valor": 5.62,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2020-Q3",
+      "valor": 5.71,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2020-Q4",
+      "valor": 5.79,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2021-Q1",
+      "valor": 5.86,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2021-Q2",
+      "valor": 5.99,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2021-Q3",
+      "valor": 6.13,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2021-Q4",
+      "valor": 6.31,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2022-Q1",
+      "valor": 6.44,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2022-Q2",
+      "valor": 6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2022-Q3",
+      "valor": 6.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2022-Q4",
+      "valor": 6.88,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2023-Q1",
+      "valor": 7.03,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2023-Q2",
+      "valor": 7.18,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2023-Q3",
+      "valor": 7.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2023-Q4",
+      "valor": 7.62,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2024-Q1",
+      "valor": 7.84,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2024-Q2",
+      "valor": 8.06,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2024-Q3",
+      "valor": 8.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2024-Q4",
+      "valor": 8.47,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2025-Q1",
+      "valor": 8.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2025-Q2",
+      "valor": 8.92,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2025-Q3",
+      "valor": 9.11,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2025-Q4",
+      "valor": 9.29,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2026-Q1",
+      "valor": 9.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    },
+    {
+      "periodo": "2026-Q2",
+      "valor": 9.76,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T21:13:23Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": null
+}

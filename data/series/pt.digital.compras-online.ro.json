@@ -1,0 +1,131 @@
+{
+  "id": "pt.digital.compras-online.ro",
+  "slug": null,
+  "nome": "Compras pela internet (Roménia)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Roménia",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que compraram ou encomendaram bens ou serviços pela internet, para uso privado, nos 12 meses anteriores à entrevista.",
+  "como_ler": "Conta qualquer compra, de roupa e refeições a viagens ou bilhetes de espetáculos. A série começa em 2020, com a nova versão do inquérito, e não se liga aos anos anteriores.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das pessoas dos 16 aos 74 anos",
+  "casas": 2,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table?lang=pt",
+    "citacao": "Eurostat, Internet purchases by individuals (2020 onwards) (isoc_ec_ib20), last online purchase: in the 12 months, all individuals (16 to 74 years), percentage of individuals (Roménia)",
+    "codigo": {
+      "dataset": "isoc_ec_ib20",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_is": "I_BLT12",
+        "unit": "PC_IND",
+        "ind_type": "IND_TOTAL"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ib20?lang=EN&geo=RO&indic_is=I_BLT12&unit=PC_IND&ind_type=IND_TOTAL&sinceTimePeriod=2026"
+  },
+  "datas": {
+    "ultimo_periodo": "2026",
+    "publicado_pela_fonte": "2026-12-17T11:00:00+0100",
+    "recolhido_em": "2026-12-17T11:17:37Z",
+    "ultima_verificacao": "2026-12-18T06:17:34Z",
+    "ultima_tentativa": "2026-12-18T06:17:34Z",
+    "proxima_publicacao_esperada": "2028-01-30"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2020",
+      "valor": 37.86,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 38.49,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 45.73,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 50.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 56.12,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 60.28,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2026",
+      "valor": 64.61,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T11:17:37Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "71d71cb6f77d7bb3"
+}

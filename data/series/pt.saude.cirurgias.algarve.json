@@ -1,0 +1,89 @@
+{
+  "id": "pt.saude.cirurgias.algarve",
+  "slug": null,
+  "nome": "Cirurgias nos hospitais do SNS (Algarve)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Algarve",
+  "rotulo_categoria": null,
+  "explicacao": "Cirurgias programadas feitas nos hospitais do SNS em Portugal continental, em cada ano, com ou sem internamento. A outra vista mostra as cirurgias urgentes. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.",
+  "como_ler": "O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais. O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "cirurgias",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Programadas",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/intervencoes-cirurgicas/",
+    "citacao": "Portal da Transparência do SNS, Intervenções Cirúrgicas nos Cuidados de Saúde Hospitalares, cirurgias programadas (valor acumulado até dezembro); total de Portugal continental somado por nós a partir dos valores publicados por hospital (Algarve)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "intervencoes-cirurgicas",
+          "data": "tempo",
+          "unidade": "instituicao",
+          "anual": true,
+          "campos": [
+            "no_intervencoes_cirurgicas_programadas",
+            "no_intervencoes_cirurgicas_urgentes"
+          ]
+        }
+      ],
+      "nomes": {
+        "Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde",
+        "Almada-Seixal": "Almada / Seixal",
+        "Amadora/Sintra": "Amadora / Sintra",
+        "Barcelos/Esposende": "Barcelos / Esposende",
+        "Dão-Lafões": "Viseu Dão-Lafões",
+        "Loures-Odivelas": "Loures / Odivelas",
+        "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro",
+        "Vila Nova de Gaia/Espinho": "Gaia / Espinho",
+        "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra",
+        "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa",
+        "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"
+      }
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-22T16:49:58Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-03-16",
+    "entrou_no_site": "2026-12-22T16:49:58Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2024",
+      "valor": 16656.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 14352.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:49:58Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "c3228e14616e191b"
+}

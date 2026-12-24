@@ -1,0 +1,412 @@
+/* --- Portugal em infográficos ---------------------------------------------------------------------
+   Cada infográfico: o texto (com a frase escrita a partir dos números) e o desenho, animado uma vez
+   quando entra no ecrã (Revelar: data-pronto → data-visto). Sem JavaScript ou com "reduzir
+   movimento", vê-se logo o estado final. */
+
+.ig-cabeca { padding-bottom: 8px; }
+
+/* Os capítulos e o índice */
+.ig-indice { margin: 20px 0 8px; }
+.ig-indice ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ig-indice a {
+  display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px 16px; border-radius: var(--raio);
+  background: var(--superficie); border: 1px solid var(--borda); color: var(--tinta); text-decoration: none;
+  font-weight: 570; font-size: 0.95rem; line-height: 1.25; transition: border-color 0.2s, transform 0.2s var(--curva);
+}
+.ig-indice a:hover { border-color: var(--azulejo); }
+.ig-indice a:active { transform: scale(0.98); }
+.ig-indice a:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.ig-indice .icone { color: var(--azulejo); flex: none; }
+.ig-capitulo { margin-top: 72px; scroll-margin-top: 90px; }
+.ig-capitulo-titulo {
+  display: flex; align-items: center; gap: 12px; padding: 18px 0 0; border-top: 1px solid var(--linha);
+  font-size: clamp(2.014rem, 3.816vw, 2.968rem); font-weight: 620; letter-spacing: -0.015em; line-height: 1.05;
+}
+.ig-capitulo-titulo .icone { color: var(--azulejo); flex: none; }
+.ig {
+  display: grid; gap: 28px 64px; align-items: center;
+  padding: 50px 0; border-top: 1px solid var(--linha);
+}
+.ig-capitulo > .ig:first-of-type { border-top: 0; padding-top: 40px; }
+@media (min-width: 1000px) {
+  .ig { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .ig:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ig:nth-of-type(even) .ig-texto { order: 2; }
+}
+.ig-texto { display: grid; gap: 14px; align-content: start; }
+.ig-tema { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 560; color: var(--tinta-3); }
+.ig-tema .icone { color: var(--azulejo); }
+.ig-titulo { font-size: clamp(1.696rem, 2.968vw, 2.438rem); font-weight: 620; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.ig-frase { font-size: 1.02rem; line-height: 1.6; color: var(--tinta-2); max-width: 52ch; }
+.ig-frase a { color: var(--tinta); }
+.ig-fonte { font-size: 0.82rem; color: var(--tinta-3); line-height: 1.5; }
+.ig-fonte a { color: var(--azulejo); }
+.ig-grafico { min-width: 0; }
+.ig-nota { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 0.85rem; color: var(--tinta-3); max-width: 80ch; line-height: 1.55; }
+.escada-legenda { margin-top: 10px; font-size: 0.8rem; color: var(--tinta-3); }
+.ig-numero { display: flex; align-items: baseline; gap: 6px; font-size: clamp(2.664rem, 5.18vw, 4.144rem); font-weight: 620; line-height: 0.9; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; margin-bottom: 18px; }
+.ig-numero > span:last-child { font-size: 0.4em; color: var(--tinta-2); font-weight: 570; }
+
+/* 1. As 100 pessoas */
+:where(.pagina-infograficos) .cem { display: grid; gap: 18px; justify-items: start; }
+.cem-grelha { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px 4px; width: 100%; }
+.cem-pessoa { display: block; color: var(--g); transition: color 0.5s var(--curva); transition-delay: calc(var(--i) * 6ms); }
+.cem-pessoa svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.cem-pessoa[data-grupo="0"], .cem-legenda [data-grupo="0"] { --g: var(--mapa-2); }
+.cem-pessoa[data-grupo="1"], .cem-legenda [data-grupo="1"] { --g: var(--mapa-4); }
+.cem-pessoa[data-grupo="2"], .cem-legenda [data-grupo="2"] { --g: var(--mapa-5); }
+:root[data-theme="dark"] .cem-pessoa[data-grupo="2"], :root[data-theme="dark"] .cem-legenda [data-grupo="2"] { --g: #f1f5fa; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) :is(.cem-pessoa, .cem-legenda li)[data-grupo="2"] { --g: #f1f5fa; } }
+.cem-legenda { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; }
+.cem-legenda li { display: flex; align-items: baseline; gap: 8px; }
+.cem-legenda i { width: 12px; height: 12px; border-radius: 3px; background: var(--g); align-self: center; }
+.cem-legenda b { font-size: 1.368rem; font-weight: 620; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; line-height: 1; }
+.cem-legenda span { font-size: 0.88rem; color: var(--tinta-2); }
+[data-pronto]:not([data-visto]) .cem-pessoa { opacity: 0; transform: translateY(10px); }
+[data-pronto] .cem-pessoa { transition: color 0.5s var(--curva), opacity 0.5s var(--curva), transform 0.6s var(--mola); transition-delay: calc(var(--i) * 7ms); }
+@media (max-width: 640px) { .cem-grelha { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px 6px; max-width: 320px; } }
+
+/* 2. Quadrados: em cada 100 */
+.ig-waffles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+:where(.pagina-infograficos) .waffle { margin: 0; display: grid; gap: 14px; }
+.waffle-grelha { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 320px; }
+.waffle-q { position: relative; aspect-ratio: 1; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.waffle-q::after { content: ""; position: absolute; inset: 0; width: calc(var(--cheio) * 100%); background: var(--azulejo); transform-origin: left; }
+[data-pronto] .waffle-q::after { transition: transform 0.45s var(--saida); transition-delay: calc(var(--i) * 14ms + 150ms); }
+[data-pronto]:not([data-visto]) .waffle-q::after { transform: scaleX(0); }
+:where(.pagina-infograficos) .waffle figcaption { font-size: 0.95rem; color: var(--tinta-2); }
+:where(.pagina-infograficos) .waffle figcaption b { font-size: 1.93rem; font-weight: 620; color: var(--tinta); margin-right: 6px; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.waffle-rotulo { display: block; font-size: 0.82rem; color: var(--tinta-3); }
+
+/* 3. A etiqueta do preço e a escada da inflação */
+.etiqueta-preco { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+:where(.pagina-infograficos) .etiqueta {
+  position: relative; display: inline-grid; padding: 10px 18px 10px 28px; border-radius: 6px 14px 14px 6px;
+  background: var(--superficie); border: 1.5px solid var(--linha); font-size: 1.52rem; font-weight: 620;
+  font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; line-height: 1; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+}
+:where(.pagina-infograficos) .etiqueta::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--linha); }
+:where(.pagina-infograficos) .etiqueta small { font-size: 0.8rem; font-weight: 560; color: var(--tinta-3); margin-bottom: 4px; }
+.etiqueta-final { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); font-size: 2.6rem; }
+.etiqueta-final small { color: color-mix(in srgb, var(--superficie) 80%, transparent); }
+.etiqueta-final::before { background: color-mix(in srgb, var(--superficie) 55%, transparent); }
+.etiqueta-seta { width: 44px; height: 18px; fill: none; stroke: var(--tinta-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:where(.pagina-infograficos) .escada { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .escada li { display: grid; grid-template-rows: auto 200px auto; gap: 6px; text-align: center; }
+.escada-taxa { font-size: 0.75rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.escada-coluna { position: relative; border-bottom: 1.5px solid var(--tinta); background: linear-gradient(to top, transparent, transparent); }
+.escada-degrau { position: absolute; left: 8%; right: 8%; border-radius: 3px; background: var(--azulejo); transform-origin: bottom; }
+.escada-degrau[data-desce] { background: var(--tinta-3); }
+.escada-coluna::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 0; background: repeating-linear-gradient(to top, transparent 0 39px, var(--grelha) 39px 40px); pointer-events: none; }
+.escada-ano { font-size: 0.72rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+[data-pronto] .escada-degrau { transition: transform 0.55s var(--mola), opacity 0.3s; transition-delay: calc(var(--i) * 90ms + 200ms); }
+[data-pronto]:not([data-visto]) .escada-degrau { transform: scaleY(0); opacity: 0; }
+
+/* 4. As barras das casas */
+.barras-casas { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; height: 220px; list-style: none; margin: 0; padding: 0; }
+.barras-casas::before { content: ""; position: absolute; left: 0; right: 0; bottom: var(--zero); border-top: 1.5px solid var(--tinta); }
+.barras-casas li { position: relative; }
+.barra-casa { position: absolute; left: 0; right: 0; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--azulejo) 35%, var(--superficie-2)); transform-origin: bottom; }
+.barra-casa[data-neg] { border-radius: 0 0 3px 3px; transform-origin: top; background: var(--tinta-3); }
+.barras-casas li[data-ultimo] .barra-casa { background: var(--azulejo); }
+[data-pronto] .barra-casa { transition: transform 0.6s var(--mola); transition-delay: calc(var(--i) * 45ms + 250ms); }
+[data-pronto]:not([data-visto]) .barra-casa { transform: scaleY(0); }
+.barras-eixo { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; color: var(--tinta-3); }
+
+/* 5. A linha da dívida */
+.linha-grande { position: relative; height: 300px; margin-left: 34px; }
+.linha-grande svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lg-grelha { stroke: var(--grelha); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.lg-referencia { stroke: var(--tinta-3); stroke-width: 1.5px; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.lg-area { fill: var(--azulejo); opacity: 0.08; }
+.lg-linha { fill: none; stroke: var(--azulejo); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-pronto] .lg-linha { transition: stroke-dashoffset 2.2s var(--saida) 0.2s; }
+[data-pronto]:not([data-visto]) .lg-linha { stroke-dashoffset: 1; }
+[data-pronto] .lg-area, [data-pronto] .lg-marca { transition: opacity 0.6s var(--curva) 1.6s; }
+[data-pronto]:not([data-visto]) .lg-area, [data-pronto]:not([data-visto]) .lg-marca { opacity: 0; }
+.lg-y { position: absolute; left: -34px; width: 28px; text-align: right; transform: translateY(-50%); font-size: 0.72rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.lg-ref { color: var(--tinta-2); font-weight: 600; }
+.lg-marca {
+  position: absolute; transform: translate(-50%, calc(-100% - 12px)); display: grid; justify-items: center; white-space: nowrap;
+  font-size: 0.75rem; color: var(--tinta-2); text-align: center; line-height: 1.25;
+  padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--pedra) 88%, transparent);
+}
+.lg-marca b { font-size: 1.15rem; font-weight: 620; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.lg-marca::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--azulejo); box-shadow: 0 0 0 2.5px var(--pedra); transform: translateY(50%); }
+.lg-marca[data-lado="fim"] { transform: translate(-100%, calc(-100% - 12px)); justify-items: end; text-align: right; }
+.lg-marca[data-lado="fim"] { transform: translate(calc(-100% + 6px), calc(-100% - 12px)); }
+.lg-marca[data-lado="fim"]::after { left: calc(100% - 6px); }
+.lg-x { position: relative; height: 18px; margin: 8px 0 0 34px; font-size: 0.72rem; color: var(--tinta-3); }
+.lg-x span { position: absolute; transform: translateX(-50%); }
+
+/* 6. As baterias das renováveis */
+:where(.pagina-infograficos) .baterias { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .baterias li { display: grid; grid-template-rows: 190px 18px; gap: 6px; position: relative; }
+:where(.pagina-infograficos) .bateria { position: relative; display: block; border-radius: 4px; background: var(--superficie-2); overflow: hidden; }
+:where(.pagina-infograficos) .bateria span { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v) * 100%); background: color-mix(in srgb, var(--azulejo) 40%, var(--superficie-2)); transform-origin: bottom; }
+:where(.pagina-infograficos) .baterias li[data-ultimo] .bateria span { background: var(--azulejo); }
+.bateria-mes { position: absolute; bottom: 0; left: 0; font-size: 0.7rem; color: var(--tinta-3); white-space: nowrap; }
+:where(.pagina-infograficos) .baterias li[data-ultimo] .bateria-mes { left: auto; right: 0; }
+[data-pronto] .bateria span { transition: transform 0.7s var(--saida); transition-delay: calc(var(--i) * 40ms + 200ms); }
+[data-pronto]:not([data-visto]) .bateria span { transform: scaleY(0); }
+
+/* 7. A esperança de vida */
+:where(.pagina-infograficos) .vidas { display: grid; gap: 14px; list-style: none; margin: 0 0 0; padding: 0; }
+:where(.pagina-infograficos) .vidas li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 12px; }
+.vida-ano { font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.vida-pista { position: relative; height: 2px; background: var(--grelha); }
+.vida-ponto { position: absolute; left: var(--x); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: color-mix(in srgb, var(--azulejo) 45%, var(--superficie-2)); }
+:where(.pagina-infograficos) .vidas li[data-ultimo] .vida-ponto { background: var(--azulejo); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.vida-ponto b { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font-size: 0.78rem; font-weight: 600; color: var(--tinta); white-space: nowrap; font-variant-numeric: tabular-nums; }
+[data-pronto] .vida-ponto { transition: left 1s var(--saida), opacity 0.4s; transition-delay: calc(var(--i) * 110ms + 200ms); }
+[data-pronto]:not([data-visto]) .vida-ponto { left: 0; opacity: 0; }
+:where(.pagina-infograficos) .vidas li { padding-top: 14px; }
+.vidas-eixo { position: relative; height: 18px; margin: 10px 0 0 60px; border-top: 1px solid var(--linha); font-size: 0.72rem; color: var(--tinta-3); }
+.vidas-eixo span { position: absolute; top: 4px; transform: translateX(-50%); }
+
+/* 8. Portugal entre os 27 */
+:where(.pagina-infograficos) .faixas { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .faixas li { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--grelha); }
+.faixa-nome { display: grid; font-size: 0.9rem; font-weight: 570; color: var(--tinta); text-decoration: none; }
+.faixa-nome:hover { color: var(--azulejo); }
+.faixa-nome span { font-size: 0.75rem; font-weight: 400; color: var(--tinta-3); }
+:where(.pagina-infograficos) .faixa { position: relative; height: 40px; margin: 0 10px; }
+:where(.pagina-infograficos) .faixa::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--linha); }
+.faixa-pais { position: absolute; left: var(--x); top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--tinta-3); opacity: 0.45; }
+.faixa-media { position: absolute; top: calc(50% - 11px); width: 2px; height: 22px; margin-left: -1px; background: var(--tinta); }
+.faixa-pt { position: absolute; left: var(--x); top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--azulejo); box-shadow: 0 0 0 3px var(--pedra); z-index: 1; }
+.faixa-rotulo { position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%); white-space: nowrap; font-size: 0.75rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.faixa-rotulo b { color: var(--azulejo); font-weight: 620; }
+.faixa-pt[data-lado="fim"] .faixa-rotulo { left: auto; right: -6px; transform: none; }
+.faixa-pt[data-lado="inicio"] .faixa-rotulo { left: -6px; transform: none; }
+[data-pronto] .faixa-pais, [data-pronto] .faixa-pt { transition: left 0.9s var(--saida), opacity 0.5s; transition-delay: calc(var(--j) * 120ms + var(--k, 0) * 12ms + 200ms); }
+[data-pronto]:not([data-visto]) .faixa-pais, [data-pronto]:not([data-visto]) .faixa-pt { left: 50%; opacity: 0; }
+@media (max-width: 640px) {
+  :where(.pagina-infograficos) .faixas li { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .ig { padding: 48px 0; }
+  :where(.pagina-infograficos) .baterias li { grid-template-rows: 140px 18px; }
+  :where(.pagina-infograficos) .escada li { grid-template-rows: auto 160px auto; }
+  .escada-taxa { font-size: 0.62rem; }
+  .linha-grande { height: 220px; }
+  .bateria-mes { font-size: 0.62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cem-pessoa { transition: color 0.2s; transition-delay: 0s; }
+}
+
+/* --- Peças comuns dos infográficos novos ------------------------------------------------------- */
+.ig-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 14px; font-size: 0.8rem; color: var(--tinta-3); }
+.ig-legenda > span { display: inline-flex; align-items: center; gap: 6px; }
+.ig-legenda-grande { font-size: 0.95rem; color: var(--tinta-2); gap: 8px 28px; }
+.ig-legenda-grande svg { width: 12px; height: 24px; }
+.ig-legenda-grande b { font-size: 1.633rem; font-weight: 620; line-height: 1; color: var(--tinta); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.ig-frase .info { vertical-align: -2px; margin-left: 4px; }
+
+/* Um pictograma cheio em parte: o desenho em tom claro e, por cima, a parte cheia */
+.pic { position: relative; display: block; line-height: 0; }
+.pic svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.pic-fundo { display: block; color: color-mix(in srgb, var(--tinta-3) 20%, transparent); }
+.pic-cheio { position: absolute; inset: 0; color: var(--pic-cor, var(--azulejo)); clip-path: inset(0 calc((1 - var(--parte)) * 100%) 0 0); }
+[data-pronto] .pic-cheio { transition: clip-path 0.5s var(--saida); transition-delay: calc(var(--i, 0) * 110ms + var(--j, 0) * 30ms + 250ms); }
+[data-pronto]:not([data-visto]) .pic-cheio { clip-path: inset(0 100% 0 0); }
+
+/* As filas de pictogramas (escola, salário mínimo) */
+:where(.pagina-infograficos) .filas { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .filas li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
+.filas-ano { font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.filas-icones { display: grid; gap: 3px; align-items: end; }
+.filas-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); max-width: 420px; }
+.filas-notas { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; max-width: 520px; }
+.filas-valor { font-size: 0.976rem; font-weight: 620; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.pagina-infograficos) .filas li[data-ultimo] .filas-valor { color: var(--azulejo); }
+:where(.pagina-infograficos) .filas li:not([data-ultimo]) .pic-cheio { --pic-cor: color-mix(in srgb, var(--azulejo) 55%, var(--superficie-2)); }
+.fila-nota .pic-cheio { --pic-cor: #1f8a5b; }
+:where(.pagina-infograficos) .filas li:not([data-ultimo]) .fila-nota .pic-cheio { --pic-cor: color-mix(in srgb, #1f8a5b 55%, var(--superficie-2)); }
+:root[data-theme="dark"] .fila-nota .pic-cheio { --pic-cor: #45c08a; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .fila-nota .pic-cheio { --pic-cor: #45c08a; } }
+
+/* Filhos por mulher */
+:where(.pagina-infograficos) .filhos { --w: 38px; --g: 8px; display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .filhos li { display: grid; grid-template-columns: 44px 30px auto 56px; align-items: end; gap: 10px; justify-content: start; }
+.filhos-ano { align-self: center; font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.filhos-mae { width: 30px; height: 60px; }
+.filhos-criancas { position: relative; display: grid; grid-template-columns: repeat(var(--max), var(--w)); gap: var(--g); padding: 0 4px; }
+.filhos-crianca { width: var(--w); }
+.filhos-criancas::after {
+  content: ""; position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--tinta-2);
+  left: calc(4px + 2 * (var(--w) + var(--g)) + 0.1 * var(--w));
+}
+.filhos-criancas[data-primeira]::before {
+  content: "2,1"; position: absolute; top: -26px; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600; color: var(--tinta-2);
+  left: calc(4px + 2 * (var(--w) + var(--g)) + 0.1 * var(--w));
+}
+:where(.pagina-infograficos) .filhos li:first-child { margin-top: 22px; }
+.filhos-valor { align-self: center; font-size: 1.098rem; font-weight: 620; font-variant-numeric: tabular-nums; }
+:where(.pagina-infograficos) .filhos li[data-ultimo] .filhos-valor { color: var(--azulejo); }
+:where(.pagina-infograficos) .filhos li:not([data-ultimo]) .pic-cheio { --pic-cor: color-mix(in srgb, var(--azulejo) 55%, var(--superficie-2)); }
+
+/* Nascer e morrer: a rosa dos meses */
+:where(.pagina-infograficos) .rosa { margin: 0; }
+.rosa-desenho { position: relative; max-width: 470px; margin: 0 auto; }
+.rosa-desenho svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rosa-grelha { fill: none; stroke: var(--grelha); stroke-width: 1px; }
+.rosa-mes { font-size: 13px; font-weight: 560; fill: var(--tinta-2); }
+.rosa-nasc { fill: var(--azulejo); background: var(--azulejo); }
+.rosa-obitos { fill: var(--tinta-2); background: var(--tinta-2); }
+.rosa-fatia { transform-box: view-box; transform-origin: 0 0; stroke: var(--pedra); stroke-width: 1px; }
+[data-pronto] .rosa-fatia { transition: transform 0.7s var(--mola), opacity 0.4s; transition-delay: calc(var(--i) * 60ms + 200ms); }
+[data-pronto]:not([data-visto]) .rosa-fatia { transform: scale(0.35); opacity: 0; }
+.rosa-centro {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 4px; text-align: center;
+  font-size: 0.68rem; color: var(--tinta-3); line-height: 1.1;
+}
+.rosa-centro span { display: grid; }
+.rosa-centro b { font-size: 0.98rem; font-weight: 620; font-variant-numeric: tabular-nums; }
+.rosa-c-nasc b { color: var(--azulejo); }
+.rosa-c-obitos b { color: var(--tinta); }
+.rosa-q, .migra-q, .ler-q { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.ler-q { height: 3px; width: 16px; border-radius: 2px; }
+
+/* Migrações: setas para cima (chegaram) e para baixo (partiram) */
+:where(.pagina-infograficos) .migra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .migra li { display: grid; grid-template-rows: 170px 30px 170px; }
+.migra-cima, .migra-baixo { position: relative; }
+.migra-seta { position: absolute; left: 18%; right: 18%; transform-origin: bottom; }
+.migra-cima .migra-seta { bottom: 0; clip-path: polygon(0 14px, 50% 0, 100% 14px, 100% 100%, 0 100%); }
+.migra-baixo .migra-seta { top: 0; transform-origin: top; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px)); }
+.migra-entra { background: var(--azulejo); }
+.migra-sai { background: var(--tinta-3); }
+.migra-valor { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.78rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.migra-ano { display: grid; place-items: center; border-top: 1.5px solid var(--tinta); border-bottom: 1.5px solid var(--tinta); font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-pronto] .migra-seta { transition: transform 0.7s var(--mola); transition-delay: calc(var(--i) * 90ms + 200ms); }
+[data-pronto]:not([data-visto]) .migra-seta { transform: scaleY(0); }
+[data-pronto] .migra-valor { transition: opacity 0.4s var(--curva); transition-delay: calc(var(--i) * 90ms + 600ms); }
+[data-pronto]:not([data-visto]) .migra-valor { opacity: 0; }
+
+/* A régua da vida: mulheres e homens */
+:where(.pagina-infograficos) .regua { position: relative; display: grid; gap: 40px; padding-top: 24px; }
+.regua-topo { position: relative; height: 16px; margin: 0 0 -6px 88px; }
+.regua-linha { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; gap: 12px; }
+.regua-rotulo { font-size: 0.88rem; font-weight: 570; padding-bottom: 2px; }
+.regua-linha[data-sexo="mulheres"] { --s: var(--mulheres); }
+.regua-linha[data-sexo="homens"] { --s: var(--homens); }
+.regua-linha .regua-rotulo { color: var(--s); }
+.regua-pista { position: relative; height: 56px; border-bottom: 1px solid var(--linha); }
+.regua-caminho { position: absolute; bottom: -2px; height: 2px; background: var(--s); }
+.regua-antes, .regua-agora { position: absolute; bottom: 0; left: var(--x); transform: translateX(-50%); display: grid; justify-items: center; }
+.regua-antes svg, .regua-agora svg { width: 24px; height: 48px; fill: var(--s); }
+.regua-antes svg { opacity: 0.28; }
+.regua-antes small { position: absolute; top: calc(100% + 4px); font-size: 0.7rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.regua-agora b { position: absolute; bottom: calc(100% + 2px); font-size: 1.1rem; font-weight: 620; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.regua-eixo { position: relative; height: 18px; margin: -12px 0 0 88px; font-size: 0.72rem; color: var(--tinta-3); }
+.regua-eixo span { position: absolute; transform: translateX(-50%); }
+.regua-dif {
+  position: absolute; top: 4px; bottom: 0; border: 1.5px solid var(--tinta-2); border-bottom: 0; border-radius: 4px 4px 0 0;
+  display: grid; justify-items: center;
+}
+/* O traço que desce até ao valor da linha de baixo, sem tocar nos números */
+.regua-dif::after { content: ""; position: absolute; left: -1.5px; top: 100%; height: 106px; border-left: 1.5px dashed var(--tinta-3); }
+.regua-dif b { position: absolute; bottom: calc(100% + 2px); font-size: 0.92rem; font-weight: 600; white-space: nowrap; color: var(--tinta-2); }
+[data-pronto] .regua-agora, [data-pronto] .regua-caminho { transition: left 1.1s var(--saida), width 1.1s var(--saida), opacity 0.4s; transition-delay: 0.25s; }
+[data-pronto]:not([data-visto]) .regua-agora { left: var(--x0, 0%); opacity: 0; }
+[data-pronto]:not([data-visto]) .regua-caminho { width: 0 !important; }
+
+/* Mulheres e homens por idade */
+.sexo-idade { display: grid; gap: 8px; }
+.si-quem { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); }
+.si-quem svg { width: 12px; height: 24px; }
+.si-colunas { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+.si-colunas::before { content: ""; position: absolute; left: -6px; right: -6px; top: 120px; border-top: 1.5px dashed var(--tinta); z-index: 1; pointer-events: none; }
+.si-colunas li { display: grid; grid-template-rows: 240px 20px; gap: 6px; }
+.si-coluna { position: relative; display: grid; grid-template-rows: var(--m) 1fr; border-radius: 4px; overflow: hidden; gap: 2px; }
+.si-m { background: var(--mulheres); }
+.si-h { background: var(--homens); }
+.si-valor { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--m) - 22px); font-size: 0.7rem; font-weight: 600; color: #fff; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .si-valor { color: #070d16; } }
+:root[data-theme="dark"] .si-valor { color: #070d16; }
+.si-idade { font-size: 0.7rem; color: var(--tinta-3); text-align: center; visibility: hidden; font-variant-numeric: tabular-nums; }
+.si-idade[data-mostrar] { visibility: visible; }
+[data-pronto] .si-coluna { transition: grid-template-rows 0.9s var(--saida); transition-delay: calc(var(--i) * 40ms + 200ms); }
+[data-pronto]:not([data-visto]) .si-coluna { grid-template-rows: 50% 1fr; }
+@media (min-width: 700px) { .si-idade { visibility: visible; } }
+
+/* 100 diplomados */
+.cem-sexo { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px 4px; max-width: 520px; }
+.cem-sexo span { display: block; }
+.cem-sexo svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.cs-m { color: var(--mulheres); }
+.cs-h { color: var(--homens); }
+[data-pronto] .cem-sexo span { transition: opacity 0.4s var(--curva), transform 0.5s var(--mola); transition-delay: calc(var(--i) * 8ms + 150ms); }
+[data-pronto]:not([data-visto]) .cem-sexo span { opacity: 0; transform: translateY(8px); }
+@media (max-width: 640px) { .cem-sexo { gap: 4px 2px; } }
+
+/* O ganho: moedas de 10 € */
+:where(.pagina-infograficos) .ganho { display: grid; gap: 18px; }
+.ganho-linha { display: grid; grid-template-columns: 96px minmax(0, 1fr) 92px; align-items: center; gap: 14px; }
+.ganho-quem { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 570; }
+.ganho-quem svg { width: 18px; height: 36px; }
+.ganho-linha[data-sexo="mulheres"] { --pic-cor: var(--mulheres); }
+.ganho-linha[data-sexo="homens"] { --pic-cor: var(--homens); }
+.ganho-linha .ganho-quem { color: var(--pic-cor); }
+.ganho-moedas { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 440px; }
+.ganho-valor { font-size: 1.061rem; font-weight: 620; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Ler e escrever */
+:where(.pagina-infograficos) .ler { position: relative; height: 280px; margin: 0 64px 0 34px; }
+:where(.pagina-infograficos) .ler > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ler-area { fill: var(--mulheres); opacity: 0.1; }
+.ler-linha { fill: none; stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ler-m { stroke: var(--mulheres); background: var(--mulheres); }
+.ler-h { stroke: var(--homens); background: var(--homens); }
+[data-pronto] .ler-linha { transition: stroke-dashoffset 2s var(--saida) 0.2s; }
+[data-pronto]:not([data-visto]) .ler-linha { stroke-dashoffset: 1; }
+[data-pronto] .ler-area, [data-pronto] .ler-fim { transition: opacity 0.6s var(--curva) 1.5s; }
+[data-pronto]:not([data-visto]) .ler-area, [data-pronto]:not([data-visto]) .ler-fim { opacity: 0; }
+.ler-ponta { position: absolute; transform: translate(8px, -50%); font-size: 0.78rem; }
+.ler-ponta b { font-weight: 600; }
+.ler-ponta[data-sexo="mulheres"] { color: var(--mulheres); transform: translate(8px, -110%); }
+.ler-ponta[data-sexo="homens"] { color: var(--homens); transform: translate(8px, 10%); }
+.ler-fim { position: absolute; left: 100%; display: flex; align-items: center; gap: 4px; transform: translate(8px, -100%); font-size: 0.82rem; }
+.ler-fim svg { width: 11px; height: 22px; }
+.ler-fim[data-sexo="mulheres"] { color: var(--mulheres); transform: translate(8px, -100%); }
+.ler-fim[data-sexo="homens"] { color: var(--homens); transform: translate(8px, 0); }
+.ler-x { margin-left: 34px; margin-right: 64px; }
+
+/* 100 pessoas: risco de pobreza */
+.cem-pessoas { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px 4px; max-width: 520px; }
+@media (max-width: 640px) { .cem-pessoas { gap: 4px 2px; } }
+
+/* Turismo: um quadrado por mês */
+:where(.pagina-infograficos) .calor { display: grid; grid-template-columns: 40px repeat(12, minmax(0, 1fr)); gap: 3px; max-width: 640px; }
+.calor-linha { display: contents; }
+.calor-mes { font-size: 0.68rem; color: var(--tinta-3); text-align: center; }
+.calor-ano { font-size: 0.72rem; font-weight: 570; color: var(--tinta-2); align-self: center; font-variant-numeric: tabular-nums; }
+.calor-q { aspect-ratio: 1.5; border-radius: 3px; background: color-mix(in srgb, var(--azulejo) var(--v, 0%), var(--superficie-2)); }
+.calor-q[data-vazio] { background: transparent; }
+.calor-q[data-max] { box-shadow: inset 0 0 0 2px var(--tinta); }
+[data-pronto] .calor-q { transition: opacity 0.5s var(--curva); transition-delay: calc(var(--i) * 50ms + 150ms); }
+[data-pronto]:not([data-visto]) .calor-q { opacity: 0; }
+.calor-escala { width: 120px; height: 10px; border-radius: 3px; background: linear-gradient(to right, var(--superficie-2), var(--azulejo)); }
+
+@media (max-width: 640px) {
+  :where(.pagina-infograficos) .filas li { grid-template-columns: 38px minmax(0, 1fr) 60px; gap: 8px; }
+  .filas-valor { font-size: 0.95rem; }
+  :where(.pagina-infograficos) .filhos { --w: 22px; --g: 4px; }
+  :where(.pagina-infograficos) .filhos li { grid-template-columns: 38px 20px auto 44px; gap: 6px; }
+  .filhos-mae { width: 20px; height: 40px; }
+  :where(.pagina-infograficos) .migra li { grid-template-rows: 130px 26px 130px; }
+  :where(.pagina-infograficos) .migra { gap: 6px; }
+  .migra-valor { font-size: 0.64rem; }
+  .regua-linha { grid-template-columns: 64px minmax(0, 1fr); }
+  .regua-eixo, .regua-topo { margin-left: 76px; }
+  .si-colunas li { grid-template-rows: 180px 18px; }
+  .si-colunas::before { top: 90px; }
+  .si-valor { display: none; }
+  .ganho-linha { grid-template-columns: 1fr 76px; }
+  .ganho-quem { grid-column: 1 / -1; }
+  .ganho-valor { font-size: 1.05rem; }
+  :where(.pagina-infograficos) .ler { margin-right: 52px; height: 220px; }
+  .ler-x { margin-right: 52px; }
+  .ig-capitulo { margin-top: 56px; }
+}
+.ig-filhos .ig-grafico, .ig-rosa .ig-grafico { display: grid; justify-items: center; }

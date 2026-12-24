@@ -1,0 +1,79 @@
+/* A navegação: a barra de cima, os painéis das áreas, a folha do telemóvel e a barra de cada área */
+.cabecalho-linha { max-width: 1520px; margin: 0 auto; padding: 0 16px; min-height: var(--cabecalho); display: flex; align-items: center; gap: 14px; }
+@media (min-width: 760px) { .cabecalho-linha { padding: 0 32px; } }
+@media (min-width: 1270px) { .cabecalho-linha { padding: 0 28px; gap: 16px; } }
+@media (min-width: 1360px) { .cabecalho-linha { padding: 0 40px; gap: 26px; } }
+
+.mnv { display: none; align-items: center; gap: 2px; font-size: 0.95rem; }
+@media (min-width: 1270px) { .mnv { display: flex; } }
+.mnv-botao { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 9px; border: 0; border-radius: 99px; background: none; color: var(--tinta-2); font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.16s, background-color 0.16s; }
+@media (min-width: 1360px) { .mnv-botao { padding-inline: 12px; } }
+.mnv-botao:hover, .mnv-area[data-aberta] > .mnv-botao { color: var(--tinta); background: var(--superficie-2); }
+.mnv-botao[aria-current] { color: var(--tinta); font-weight: 580; }
+.mnv-botao svg { transition: rotate 0.3s var(--saida); } .mnv-area[data-aberta] > .mnv-botao svg { rotate: 180deg; }
+
+.mnv-painel { position: absolute; top: calc(100% - 4px); left: 20px; right: 20px; max-width: 1480px; margin: 0 auto; border-radius: 34px; max-height: calc(100dvh - var(--cabecalho) - 8px); overflow: auto; overscroll-behavior: contain; background: var(--pedra); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 6%, transparent), var(--sombra); opacity: 0; visibility: hidden; clip-path: inset(0 0 100% 0 round 34px); transition: clip-path 0.18s cubic-bezier(0.4, 0, 1, 1), opacity 0.14s linear, visibility 0s 0.18s; }
+.mnv-area[data-aberta] .mnv-painel { opacity: 1; visibility: visible; clip-path: inset(-10px -60px -90px -60px round 34px); transition: clip-path 0.34s var(--saida), opacity 0.12s linear, visibility 0s; }
+.mnv-colunas { max-width: 1520px; margin: 0 auto; padding: 26px 40px 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px 34px; }
+.mnv-colunas[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 420px)); } .mnv-colunas[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 420px)); }
+.mnv-colunas[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 26px; }
+@media (max-width: 1359px) { .mnv-colunas[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mnv-colunas section { opacity: 0; translate: 0 -8px; transition: opacity 0.12s linear, translate 0.12s linear; }
+.mnv-area[data-aberta] .mnv-colunas section { opacity: 1; translate: 0; transition: opacity 0.24s linear, translate 0.4s var(--saida); transition-delay: calc(var(--i) * 28ms + 40ms); }
+.mnv-colunas h2 { margin: 0 0 4px; padding: 0 10px 5px; font-size: 1.06rem; font-weight: 600; }
+.mnv-colunas ul, .mnv-folha ul, .mnv-barra ul { list-style: none; margin: 0; padding: 0; }
+.mnv-item { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 1px 12px; align-items: center; padding: 8px 10px; border-radius: 14px; color: var(--tinta); text-decoration: none; transition: background-color 0.14s; }
+.mnv-item .icone { grid-row: 1 / span 2; align-self: start; margin-top: 2px; transition: scale 0.28s var(--mola); } .mnv-item:hover .icone { scale: 1.1; } .mnv-colunas[data-curto] .mnv-item .icone { grid-row: 1; margin: 0; align-self: center; }
+.mnv-item:hover { background: var(--superficie-2); } .mnv-item[aria-current="page"] { background: var(--azulejo-fundo); }
+.mnv-item-nome { font-weight: 560; line-height: 1.3; } .mnv-item-nome small { margin-left: 7px; font-size: 0.8rem; font-weight: 440; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.mnv-item-resumo { grid-column: 2; font-size: 0.84rem; line-height: 1.38; color: var(--tinta-2); }
+
+/* Telemóvel e ecrãs estreitos */
+.mnv-abrir { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.94rem; font-weight: 570; cursor: pointer; }
+.mnv-abrir:active { scale: 0.96; }
+@media (min-width: 1270px) { .mnv-abrir, .mnv-folha { display: none !important; } }
+.mnv-tracos { position: relative; width: 18px; height: 10px; } .mnv-tracos i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: translate 0.24s var(--saida), rotate 0.24s var(--saida); }
+.mnv-tracos i:first-child { top: 0; } .mnv-tracos i:last-child { bottom: 0; }
+.mnv-abrir[aria-expanded="true"] i:first-child { translate: 0 4px; rotate: 45deg; } .mnv-abrir[aria-expanded="true"] i:last-child { translate: 0 -4px; rotate: -45deg; }
+.mnv-folha { position: fixed; z-index: 19; inset: var(--cabecalho-real, var(--cabecalho)) 0 0; height: calc(100dvh - var(--cabecalho-real, var(--cabecalho))); overflow-y: auto; overscroll-behavior: contain; background: var(--pedra); opacity: 0; visibility: hidden; translate: 0 -10px; transition: opacity 0.14s linear, translate 0.16s linear, visibility 0s 0.16s; }
+.mnv-folha[data-aberta] { opacity: 1; visibility: visible; translate: 0; transition: opacity 0.18s linear, translate 0.36s var(--saida); }
+.mnv-folha > nav { max-width: 720px; margin: 0 auto; padding: 6px 16px calc(48px + env(safe-area-inset-bottom)); }
+.mnv-hoje, .mnv-folha h2 button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 8px 4px; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 1.293rem; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.mnv-hoje small { display: block; margin-top: 2px; font-size: 0.86rem; font-weight: 440; color: var(--tinta-2); }
+.mnv-folha section { border-top: 1px solid var(--linha); } .mnv-folha h2 { margin: 0; }
+.mnv-folha h2 svg:last-child { color: var(--tinta-3); transition: rotate 0.3s var(--saida); } .mnv-folha section[data-aberta] h2 svg:last-child { rotate: 180deg; }
+.mnv-dobra { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.34s var(--saida); } .mnv-dobra > div { min-height: 0; overflow: hidden; }
+.mnv-folha section[data-aberta] .mnv-dobra { grid-template-rows: 1fr; }
+.mnv-grupo { padding: 2px 0 14px 54px; } .mnv-grupo:last-child { padding-bottom: 22px; }
+.mnv-grupo h3 { margin: 0 0 2px; font-size: 0.9rem; font-weight: 560; color: var(--tinta-3); }
+.mnv-grupo a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; color: var(--tinta); font-size: 1.04rem; text-decoration: none; } .mnv-grupo a[aria-current="page"] { color: var(--azulejo); font-weight: 570; }
+
+/* A barra da área */
+.mnv-barra { background: var(--pedra); }
+.mnv-barra > div { max-width: var(--largura); margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 18px; }
+@media (min-width: 1000px) { .mnv-barra > div { padding: 0 40px; } }
+.mnv-barra p { flex: none; margin: 0; padding-right: 8px; font-size: 0.975rem; font-weight: 600; white-space: nowrap; } .mnv-barra p a { color: var(--tinta); text-decoration: none; } .mnv-barra p a:hover { color: var(--azulejo); }
+.mnv-barra ul { position: relative; display: flex; gap: 2px; min-width: 0; margin-right: -16px; padding-right: 16px; overflow-x: auto; scrollbar-width: none; } .mnv-barra ul::-webkit-scrollbar { display: none; }
+.mnv-barra li { flex: none; }
+.mnv-barra li a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; margin: 4px 0; padding: 0 14px 0 9px; border-radius: 99px; color: var(--tinta-2); font-size: 0.92rem; text-decoration: none; white-space: nowrap; } .mnv-barra li a:hover { color: var(--tinta); }
+.mnv-barra li a[aria-current] { color: var(--tinta); font-weight: 570; background: var(--superficie); }
+@media (max-width: 599px) { .mnv-barra > div { gap: 10px; } .mnv-barra p { padding-right: 12px; } }
+
+/* Onde há barra da área, o trilho «Portugal» sozinho não diz nada */
+body:has(.mnv-barra) .caminho > a[href="/"]:first-child:last-child { visibility: hidden; }
+
+/* O índice de uma área (Simuladores, Política): grupos com as páginas ao lado */
+.igr { display: grid; }
+.igr > section { display: grid; gap: 14px 40px; padding: 30px 0 38px; border-top: 1px solid var(--linha); }
+@media (min-width: 900px) { .igr > section { grid-template-columns: 210px minmax(0, 1fr); } }
+.igr h2 { margin: 0; font-size: 1.399rem; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+.igr ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 2px 14px; }
+.igr li a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 3px 16px; height: 100%; align-content: start; padding: 14px 14px 16px; margin: -4px 0; border-radius: 24px; color: var(--tinta); text-decoration: none; transition: background-color 0.16s, scale 0.14s; }
+.igr li a:hover { background: var(--superficie); } .igr li a:active { scale: 0.985; }
+.igr .icone { grid-row: 1 / 4; margin-top: 2px; transition: scale 0.32s var(--mola); } .igr li a:hover .icone { scale: 1.07; }
+.igr-nome { font-size: 1.166rem; font-weight: 600; line-height: 1.25; }
+.igr li a:hover .igr-nome { color: var(--azulejo); }
+.igr-resumo { font-size: 0.93rem; line-height: 1.45; color: var(--tinta-2); }
+.igr-exemplo { margin-top: 5px; font-size: 0.88rem; line-height: 1.4; color: var(--tinta-2); } .igr-exemplo b { color: var(--azulejo); font-size: 1.019rem; font-weight: 620; font-variant-numeric: tabular-nums; }
+@media (max-width: 559px) { .mnv-abrir { width: 44px; min-height: 44px; padding: 0; justify-content: center; border-radius: 50%; } .mnv-abrir-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } header .cabecalho-acoes { gap: 6px; } }
+@media (max-width: 359px) { .cabecalho-acoes .botao-cafe { display: none; } }

@@ -1,0 +1,431 @@
+{
+  "id": "pt.populacao.esperanca-vida-65.se",
+  "slug": null,
+  "nome": "Esperança de vida aos 65 anos (Suécia)",
+  "pergunta": null,
+  "tema": "populacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Suécia",
+  "rotulo_categoria": null,
+  "explicacao": "Número médio de anos que uma pessoa com 65 anos ainda viverá, se as taxas de mortalidade de cada idade desse ano se mantiverem. Calcula-se a partir dos óbitos e da população de cada idade.",
+  "como_ler": "Uma esperança de vida aos 65 anos de 21 anos quer dizer que, com a mortalidade desse ano, quem faz 65 anos vive em média até aos 86. Não é uma previsão: se a mortalidade continuar a descer, a maioria viverá mais.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "anos",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=pt",
+    "citacao": "Eurostat, Life expectancy by age and sex (demo_mlexpec), at 65 years (Suécia)",
+    "codigo": {
+      "dataset": "demo_mlexpec",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sex": "T",
+        "age": "Y65",
+        "unit": "YR"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?lang=EN&geo=SE&sex=T&age=Y65&unit=YR&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-12-10T23:00:00+0100",
+    "recolhido_em": "2026-12-01T11:11:35Z",
+    "ultima_verificacao": "2026-12-18T11:17:48Z",
+    "ultima_tentativa": "2026-12-18T11:17:48Z",
+    "proxima_publicacao_esperada": "2027-02-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1968",
+      "valor": 15.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1969",
+      "valor": 15.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1970",
+      "valor": 15.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1971",
+      "valor": 15.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1972",
+      "valor": 15.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1973",
+      "valor": 15.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1974",
+      "valor": 15.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1975",
+      "valor": 15.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1976",
+      "valor": 15.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1977",
+      "valor": 16.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1978",
+      "valor": 16.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1979",
+      "valor": 16.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 16.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1981",
+      "valor": 16.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1982",
+      "valor": 16.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1983",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1984",
+      "valor": 17.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1985",
+      "valor": 16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1986",
+      "valor": 17.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1987",
+      "valor": 17.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1988",
+      "valor": 17.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1989",
+      "valor": 17.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1990",
+      "valor": 17.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 17.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 17.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 17.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 18.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 18.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 18.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 18.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 18.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 18.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 18.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 18.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 18.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 19.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 19.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 19.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 19.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 19.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 19.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 20.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 19.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 20.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2015",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 20.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 20.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 20.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 20.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 20.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 20.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 20.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 21.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:11:35Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "62d044053c58cddf"
+}

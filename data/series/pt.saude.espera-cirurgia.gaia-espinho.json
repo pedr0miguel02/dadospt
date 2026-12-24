@@ -1,0 +1,279 @@
+{
+  "id": "pt.saude.espera-cirurgia.gaia-espinho",
+  "slug": null,
+  "nome": "Pessoas à espera de cirurgia (Gaia / Espinho)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Gaia / Espinho",
+  "rotulo_categoria": null,
+  "explicacao": "Pessoas inscritas na lista de espera para uma cirurgia programada nos hospitais do SNS em Portugal continental, no fim de cada mês. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.",
+  "como_ler": "O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais. Uma lista maior pode vir de mais pedidos de cirurgia e não só de menos operações: convém ler este número ao lado das cirurgias feitas em cada ano.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "pessoas",
+  "casas": 0,
+  "agregacao": "fim",
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "mensal",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/inscritos-em-lic-dentro-do-tmrg-180-dias/",
+    "citacao": "Portal da Transparência do SNS, Inscritos em LIC dentro do TMRG (270 dias, até 2017) e Inscritos em LIC dentro do TMRG (180 dias, desde 2018), número de doentes inscritos para cirurgia; total de Portugal continental somado por nós a partir dos valores publicados por hospital (Gaia / Espinho)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "inscritos-lic-dentro-tmrg",
+          "data": "tempo",
+          "unidade": "instituicao",
+          "campo": "no_de_doentes_inscritos_sigic",
+          "desde": "2015-01",
+          "ate": "2017-12"
+        },
+        {
+          "id": "inscritos-em-lic-dentro-do-tmrg-180-dias",
+          "data": "tempo",
+          "unidade": "instituicao",
+          "campo": "no_de_doentes_inscritos_sigic",
+          "desde": "2018-01"
+        }
+      ],
+      "nomes": {
+        "Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde",
+        "Almada-Seixal": "Almada / Seixal",
+        "Amadora/Sintra": "Amadora / Sintra",
+        "Barcelos/Esposende": "Barcelos / Esposende",
+        "Dão-Lafões": "Viseu Dão-Lafões",
+        "Loures-Odivelas": "Loures / Odivelas",
+        "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro",
+        "Vila Nova de Gaia/Espinho": "Gaia / Espinho",
+        "Instituto Português Oncologia F. Gentil - Centro": "IPO Coimbra",
+        "Instituto Português Oncologia F. Gentil - Lisboa": "IPO Lisboa",
+        "Instituto Português Oncologia F. Gentil - Porto": "IPO Porto"
+      }
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2026-09",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-17T17:21:31Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-01-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2024-01",
+      "valor": 11237.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-02",
+      "valor": 11364.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-03",
+      "valor": 11100.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-04",
+      "valor": 10786.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-05",
+      "valor": 11019.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-06",
+      "valor": 11159.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-07",
+      "valor": 10879.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-08",
+      "valor": 10669.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-09",
+      "valor": 10457.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-10",
+      "valor": 10638.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-11",
+      "valor": 10298.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2024-12",
+      "valor": 10480.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-01",
+      "valor": 10516.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-02",
+      "valor": 10586.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-03",
+      "valor": 10450.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-04",
+      "valor": 10582.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-05",
+      "valor": 10673.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-06",
+      "valor": 10606.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-07",
+      "valor": 10804.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-08",
+      "valor": 10781.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-09",
+      "valor": 10748.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-10",
+      "valor": 11124.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-11",
+      "valor": 11052.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2025-12",
+      "valor": 10978.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-01",
+      "valor": 11380.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 11328.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor": 11291.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 11502.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor": 11586.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor": 11533.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 11901.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 11781.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T17:37:53Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 11890.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-17T17:21:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "2135ff0b8278195a"
+}

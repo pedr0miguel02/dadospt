@@ -1,0 +1,289 @@
+{
+  "id": "pt.rendimentos.salario-real-ppc",
+  "slug": null,
+  "nome": "Salário real em poder de compra",
+  "pergunta": null,
+  "tema": "emprego-e-rendimentos",
+  "comparacoes": [
+    "pt.rendimentos.salario-real-ppc.at",
+    "pt.rendimentos.salario-real-ppc.be",
+    "pt.rendimentos.salario-real-ppc.cz",
+    "pt.rendimentos.salario-real-ppc.dk",
+    "pt.rendimentos.salario-real-ppc.ee",
+    "pt.rendimentos.salario-real-ppc.fi",
+    "pt.rendimentos.salario-real-ppc.fr",
+    "pt.rendimentos.salario-real-ppc.de",
+    "pt.rendimentos.salario-real-ppc.el",
+    "pt.rendimentos.salario-real-ppc.hu",
+    "pt.rendimentos.salario-real-ppc.ie",
+    "pt.rendimentos.salario-real-ppc.it",
+    "pt.rendimentos.salario-real-ppc.lv",
+    "pt.rendimentos.salario-real-ppc.lt",
+    "pt.rendimentos.salario-real-ppc.lu",
+    "pt.rendimentos.salario-real-ppc.nl",
+    "pt.rendimentos.salario-real-ppc.pl",
+    "pt.rendimentos.salario-real-ppc.sk",
+    "pt.rendimentos.salario-real-ppc.si",
+    "pt.rendimentos.salario-real-ppc.es",
+    "pt.rendimentos.salario-real-ppc.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.rendimentos.salario-real-ppc.at",
+        "pt.rendimentos.salario-real-ppc.be",
+        "pt.rendimentos.salario-real-ppc.cz",
+        "pt.rendimentos.salario-real-ppc.dk",
+        "pt.rendimentos.salario-real-ppc.ee",
+        "pt.rendimentos.salario-real-ppc.fi",
+        "pt.rendimentos.salario-real-ppc.fr",
+        "pt.rendimentos.salario-real-ppc.de",
+        "pt.rendimentos.salario-real-ppc.el",
+        "pt.rendimentos.salario-real-ppc.hu",
+        "pt.rendimentos.salario-real-ppc.ie",
+        "pt.rendimentos.salario-real-ppc.it",
+        "pt.rendimentos.salario-real-ppc.lv",
+        "pt.rendimentos.salario-real-ppc.lt",
+        "pt.rendimentos.salario-real-ppc.lu",
+        "pt.rendimentos.salario-real-ppc.nl",
+        "pt.rendimentos.salario-real-ppc.pl",
+        "pt.rendimentos.salario-real-ppc.sk",
+        "pt.rendimentos.salario-real-ppc.si",
+        "pt.rendimentos.salario-real-ppc.es",
+        "pt.rendimentos.salario-real-ppc.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Salário médio anual por trabalhador a tempo completo, a preços constantes e convertido em dólares com paridades de poder de compra, para comparar o que o salário compra em cada país.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "dólares PPC por ano",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "OCDE",
+    "url": "https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE&df[vs]=1.0&dq=PRT.WG.USD_PPP.A.Q.MEAN._Z&to[TIME_PERIOD]=false",
+    "citacao": "OCDE, Average annual wages, dólares a preços constantes e paridades de poder de compra",
+    "codigo": {
+      "fluxo": "OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0",
+      "chave": "PRT+AUT+BEL+CZE+DNK+EST+FIN+FRA+DEU+GRC+HUN+IRL+ITA+LVA+LTU+LUX+NLD+POL+SVK+SVN+ESP+SWE.WG.USD_PPP.A.Q.MEAN._Z"
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-11-21T15:02:34Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 34209.207,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 35476.066,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 36394.718,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 36826.278,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 38085.07,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 38603.888,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 38751.741,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 38741.065,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 38650.876,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 38695.393,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 38488.643,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 37649.321,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 37890.913,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 37765.253,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 39243.799,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 39084.241,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 38175.927,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 36473.318,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 37155.293,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 36537.765,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 36520.317,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 36501.388,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 36646.441,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 37322.861,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 38940.377,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 39460.921,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 40734.342,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 40469.94,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 42356.507,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 44144.449,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 44937.011,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e25d12e9374c8e93"
+}

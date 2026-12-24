@@ -1,0 +1,384 @@
+import { IconeTema } from "@/components/IconeTema";
+import type { Metadata } from "next";
+import Link from "@/components/Ligacao";
+
+import { linhasDasCopias, totalIndicadores } from "@/lib/contagem";
+import { FONTES_OFICIAIS, NOME_GRUPO, type GrupoFonte } from "@/lib/fontesOficiais";
+import { FOTOS } from "@/lib/fotos";
+import { paginas, ultimaRecolha } from "@/lib/dados";
+import { dataCurta, dataHora, fimDe, NOMES_FREQ, periodoCurto } from "@/lib/periodos";
+import { NOME_TEMA, TEMAS } from "@/lib/temas";
+import { IndiceMetodo } from "@/components/IndiceMetodo";
+import { Pagina } from "@/components/Pagina";
+import { TabelaFontes, type LinhaFonte } from "@/components/TabelaFontes";
+
+import { cartaoFontes } from "@/lib/cartoes/explorar";
+import { PartilharPagina } from "@/components/PartilharPagina";
+export const metadata: Metadata = {
+  title: "Fontes e metodologia",
+  description: "Fontes, critérios de inclusão, recolha, validação, tratamento dos dados e licenças dos indicadores oficiais sobre Portugal publicados no site.",
+  alternates: { canonical: "/fontes" },
+};
+
+const ESTADOS: Record<string, string> = {
+  ok: "Atualizado",
+  atrasado: "Valor seguinte por publicar",
+  fonte_indisponivel: "Fonte indisponível",
+  validacao_falhou: "Em verificação",
+  sem_dados: "Sem dados",
+};
+
+const INDICE = [
+  { id: "ambito", rotulo: "Âmbito" },
+  { id: "fontes", rotulo: "Fontes" },
+  { id: "criterios", rotulo: "Critérios de inclusão" },
+  { id: "recolha", rotulo: "Recolha e atualização" },
+  { id: "validacao", rotulo: "Validação" },
+  { id: "tratamento", rotulo: "Tratamento dos dados" },
+  { id: "leitura", rotulo: "Leitura dos valores" },
+  { id: "europa", rotulo: "Comparações europeias" },
+  { id: "licencas", rotulo: "Licenças e reutilização" },
+  { id: "estado", rotulo: "Estado de atualização" },
+];
+
+export default function Fontes() {
+  const cartao = cartaoFontes();
+  const lista = paginas();
+  const total = totalIndicadores();
+  const ano = new Date().getFullYear();
+  const recolha = ultimaRecolha();
+  const ordemTema = new Map(TEMAS.map((t, k) => [t.id, k]));
+  const ORDEM_FREQ_TABELA = ["diaria", "semanal", "mensal", "trimestral", "semestral", "anual", "letivo"];
+  // Todos os indicadores: os de página própria (estado da recolha) e os outros (estado da cópia guardada)
+  const linhasTabela: LinhaFonte[] = [
+    ...lista.map(({ slug, ficheiro: f }) => ({
+      href: `/indicadores/${slug}`,
+      nome: f.nome,
+      tema: NOME_TEMA[f.tema] ?? f.tema,
+      ordemTema: ordemTema.get(f.tema) ?? 99,
+      fonte: f.fonte.entidade,
+      url: f.fonte.url ?? null,
+      periodicidade: NOMES_FREQ[f.frequencia],
+      ordemPeriodicidade: ORDEM_FREQ_TABELA.indexOf(f.frequencia),
+      ultimoPeriodo: f.datas.ultimo_periodo ? periodoCurto(f.datas.ultimo_periodo, f.frequencia) : "sem data",
+      chavePeriodo: f.datas.ultimo_periodo ? new Date(fimDe(f.datas.ultimo_periodo, f.frequencia)).toISOString() : "",
+      publicado: f.datas.publicado_pela_fonte ? dataCurta(f.datas.publicado_pela_fonte) : "não indicado",
+      chavePublicado: f.datas.publicado_pela_fonte ? new Date(f.datas.publicado_pela_fonte).toISOString() : "",
+      verificado: f.datas.ultima_verificacao ? dataCurta(f.datas.ultima_verificacao) : "por verificar",
+      chaveVerificado: f.datas.ultima_verificacao ? new Date(f.datas.ultima_verificacao).toISOString() : "",
+      estado: f.estado,
+      rotuloEstado: ESTADOS[f.estado] ?? f.estado,
+    })),
+    ...linhasDasCopias().map((l) => ({
+      href: l.href,
+      nome: l.nome,
+      tema: NOME_TEMA[l.tema] ?? l.tema,
+      ordemTema: ordemTema.get(l.tema) ?? 99,
+      fonte: l.fonte,
+      url: l.url,
+      periodicidade: l.periodicidade || "Não periódica",
+      ordemPeriodicidade: l.freq ? ORDEM_FREQ_TABELA.indexOf(l.freq) : 99,
+      ultimoPeriodo: l.ultimoPeriodo,
+      chavePeriodo: l.chavePeriodo,
+      publicado: l.publicado ? dataCurta(l.publicado) : "não indicado",
+      chavePublicado: l.publicado ? new Date(l.publicado).toISOString() : "",
+      verificado: l.verificado ? dataCurta(l.verificado) : "ao abrir a página",
+      chaveVerificado: l.verificado ? new Date(l.verificado).toISOString() : "",
+      estado: l.estado,
+      rotuloEstado: ESTADOS[l.estado] ?? l.estado,
+    })),
+  ].sort((a, b) => a.ordemTema - b.ordemTema || a.nome.localeCompare(b.nome, "pt-PT"));
+  const emDia = linhasTabela.filter((x) => x.estado === "ok").length;
+  const aEspera = linhasTabela.filter((x) => x.estado === "atrasado").length;
+  const outros = linhasTabela.length - emDia - aEspera;
+
+  return (
+    <Pagina>
+      <div className="pagina-metodo">
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho">
+            <Link href="/">Portugal</Link>
+          </nav>
+          {cartao && <PartilharPagina cartao={cartao} />}
+        </div>
+        <header className="tema-cabeca">
+          <IconeTema tema="fontes" tamanho={72} classe="tema-icone" />
+          <h1>Fontes e metodologia</h1>
+          <p className="tema-resumo">
+            Origem dos dados, critérios de inclusão, procedimentos de recolha e validação, tratamento dos dados e condições de
+            reutilização.
+          </p>
+        </header>
+
+        <div className="metodo-grelha">
+          <IndiceMetodo capitulos={INDICE} />
+
+          <div className="metodo-texto">
+            <section id="ambito">
+              <h2><span className="metodo-num" aria-hidden="true">1</span>Âmbito</h2>
+              <p>
+                O site reúne {total.toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores oficiais sobre Portugal, organizados em {TEMAS.length} temas.
+                Cada indicador mostra o valor mais recente, a comparação com o período anterior e com o mesmo período do ano
+                anterior, a série histórica disponível na fonte, a ficha técnica e, quando há dados comparáveis, a posição de
+                Portugal na União Europeia.
+              </p>
+              <p>
+                Além dos indicadores, o site tem páginas feitas com outros dados públicos (eleições, Parlamento, Orçamento do
+                Estado, contratos públicos, fundos europeus, finanças das câmaras, serviços públicos, transportes, tempo e
+                ambiente) e simuladores. Cada página indica a fonte dos seus dados.
+              </p>
+            </section>
+
+            <section id="fontes">
+              <h2><span className="metodo-num" aria-hidden="true">2</span>Fontes</h2>
+              <p>
+                Todos os valores provêm de {FONTES_OFICIAIS.length} entidades públicas ou organismos oficiais de estatística, por
+                área. Os dados que o INE difunde em nome de outras entidades (por exemplo, a Direção-Geral da Política de
+                Justiça ou o ICNF) contam como INE.
+              </p>
+              {(Object.keys(NOME_GRUPO) as GrupoFonte[]).map((g) => (
+                <div key={g} className="metodo-fontes-grupo">
+                  <h3>{NOME_GRUPO[g]}</h3>
+                  <ul className="metodo-lista">
+                    {FONTES_OFICIAIS.filter((f) => f.grupo === g).map((f) => (
+                      <li key={f.id}><strong>{f.url ? <a href={f.url} rel="noopener">{f.nome}</a> : f.nome}</strong>: {f.texto.charAt(0).toLowerCase() + f.texto.slice(1)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <p>
+                Fora das fontes oficiais não há valores, só elementos gráficos: os contornos dos países nos mapas da Europa e
+                do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros) vêm da Natural Earth, tal como a profundidade
+                do mar no mapa dos sismos; os lugares
+                conhecidos do mapa dos transportes, da Wikidata; as fotografias dos Presidentes da República e dos
+                primeiros-{"⁠"}ministros, da Wikimedia Commons; os desenhos das bandeiras, de dois projetos abertos; e o símbolo de
+                alguns partidos, do sítio oficial do próprio partido. As condições de cada um estão em{" "}
+                <a href="#licencas">Licenças e reutilização</a>.
+              </p>
+              <p>
+                Cada indicador aparece uma só vez nas listas: um indicador do INE que já tem página própria abre essa página e,
+                quando o INE e o Eurostat publicam o mesmo indicador e nenhum tem página própria, usa-{"⁠"}se a série do
+                Eurostat, que permite comparar Portugal com os outros países. A ficha técnica de cada indicador indica a fonte e
+                o código da série.
+              </p>
+            </section>
+
+            <section id="criterios">
+              <h2><span className="metodo-num" aria-hidden="true">3</span>Critérios de inclusão</h2>
+              <p>
+                Só se publicam valores que a fonte divulga como estatística oficial. Os valores que a fonte assinala como
+                estimativa, previsão ou valor imputado e as estimativas rápidas ficam de fora: o período aparece quando a fonte
+                divulga o valor definitivo ou provisório. Os valores provisórios são incluídos e assinalados. As séries que o
+                INE apura regularmente sob a designação de estimativas, como a população residente ou o emprego mensal, são
+                estatística oficial e são incluídas.
+              </p>
+              <p>
+                Do catálogo do INE entram as séries mensais, trimestrais, semestrais e anuais sobre os temas do site. Ficam de
+                fora as projeções, as séries da União Europeia e da área do euro (que o site mostra a partir do Eurostat), os
+                assuntos fora do âmbito do site, as séries de pormenor técnico ou que repetem o que já está noutra página, e as
+                que deixaram de ser atualizadas: aquelas cujo último período terminou há mais de 12 meses, nas mensais, 15,
+                nas trimestrais, 18, nas semestrais, ou 36, nas anuais.
+              </p>
+              <p>
+                Cada indicador tem de ter pelo menos cinco valores oficiais. A exceção são alguns indicadores relevantes que o
+                INE recomeçou há pouco, com uma nova divisão do território, e cuja série anterior deixou de ser atualizada:
+                entram com pelo menos dois valores. Nas séries do Eurostat, do Banco de Portugal e das outras fontes
+                internacionais, o último valor tem também de ser recente: de {ano - 3} ou posterior, nas séries anuais, e de{" "}
+                {ano - 1} ou posterior, nas restantes.
+              </p>
+            </section>
+
+            <section id="recolha">
+              <h2><span className="metodo-num" aria-hidden="true">4</span>Recolha e atualização</h2>
+              <p>
+                A recolha é automática. O site guarda uma cópia de cada série, atualizada quatro vezes por dia, todos os dias,
+                que é mostrada de imediato quando a página abre. Nos indicadores do INE, do Eurostat e do Banco de Portugal, a página
+                consulta também a fonte no momento em que é aberta: se houver um valor mais recente do que o guardado, é esse o
+                apresentado, com as mesmas regras de inclusão. Nas restantes fontes, um valor novo aparece na recolha seguinte.
+                Cada série é também lida de novo na fonte pelo menos uma vez por semana, mesmo sem valor novo, para apanhar as
+                revisões.
+              </p>
+              <p>
+                Os valores por concelho, por distrito e por região vêm do INE e só são lidos na recolha, sem consulta no momento
+                em que a página abre. São atualizados, em geral, no dia seguinte à atualização do indicador no INE, que o
+                catálogo do INE indica.
+              </p>
+              <p>
+                As outras recolhas (Parlamento, Orçamento do Estado, contratos públicos, fundos europeus, finanças das câmaras,
+                tempo, combustíveis, serviços públicos, transportes e as restantes) correm nas mesmas quatro horas e só leem de
+                novo o que a fonte mudou. As medições das estações do IPMA são lidas também quando a página abre, para mostrar a
+                última hora publicada. Algumas fontes são consultadas com menos frequência, ao ritmo a que publicam: as taxas
+                do IMI, no máximo uma vez por dia, e as fichas dos países da União Europeia, uma vez por semana.
+              </p>
+            </section>
+
+            <section id="validacao">
+              <h2><span className="metodo-num" aria-hidden="true">5</span>Validação</h2>
+              <p>Antes de serem guardadas, as séries dos indicadores passam pelas seguintes verificações:</p>
+              <ul className="metodo-lista">
+                <li>os valores são números e estão num intervalo plausível para o indicador;</li>
+                <li>a série não perdeu mais de 10 % dos períodos já guardados;</li>
+                <li>a ordem de grandeza não mudou, o que indicaria uma alteração de unidade ou de escala;</li>
+                <li>os períodos e a frequência estão corretos e não há períodos repetidos;</li>
+                <li>não faltam períodos entre o último valor guardado e os novos. Nas séries anuais, um único ano sem valor na fonte, seguido de um ano com valor, é aceite e fica registado, porque a falta é da própria fonte.</li>
+              </ul>
+              <p>
+                Se uma verificação falha ou a fonte não responde, mantém-{"⁠"}se o último valor validado. As revisões de valores já
+                publicados são aceites; as revisões grandes e as variações invulgares no último período ficam registadas para
+                verificação. As outras recolhas têm verificações próprias e, se falharem, também mantêm a versão anterior.
+              </p>
+            </section>
+
+            <section id="tratamento">
+              <h2><span className="metodo-num" aria-hidden="true">6</span>Tratamento dos dados</h2>
+              <p>
+                Os valores são apresentados tal como a fonte os publica. O site não calcula indicadores próprios, como taxas por
+                habitante, rácios ou valores deflacionados. Fazem-se apenas as seguintes operações:
+              </p>
+              <ul className="metodo-lista">
+                <li><strong>Totais do SNS.</strong> O Portal da Transparência do SNS publica a maior parte dos dados por unidade de saúde, sem total nacional. Nesses indicadores, o total é a soma dos valores publicados para todas as unidades e está assinalado na página do indicador.</li>
+                <li><strong>Séries encadeadas.</strong> Quando a fonte publica o mesmo indicador em versões sucessivas, as versões são unidas depois de confirmada a coincidência dos valores nos períodos comuns. Nenhum valor é alterado.</li>
+                <li><strong>Distritos.</strong> O INE publica poucos indicadores por distrito. Nas contagens anuais publicadas por concelho (pessoas, empresas, hectares), o valor de cada distrito é a soma dos seus concelhos, apresentada só nos anos em que o total coincide com o valor nacional publicado pelo INE (diferença até 0,5 %), e assinalada no mapa.</li>
+                <li><strong>Unidades.</strong> Alguns valores mudam apenas de unidade: por exemplo, os preços dos combustíveis, publicados em euros por 1000 litros, são apresentados em euros por litro.</li>
+                <li><strong>Contagens e somas de registos.</strong> Quando a fonte publica os registos um a um (contratos públicos, projetos dos fundos europeus, estabelecimentos de alojamento local, postos de combustível e outros), as contagens, os totais e as ordenações são feitos pelo site a partir desses registos, sem os alterar. Nos fundos do PRR, o valor de cada concelho reparte cada projeto pelas percentagens publicadas; no desemprego registado, o total do continente é a soma dos concelhos, que confere com o publicado.</li>
+                <li><strong>Medianas e quartis.</strong> Nos histogramas, nas caixas e nos violinos, o valor do meio e os limites da metade central são calculados pelo site a partir dos valores publicados. No Atlas dos concelhos, a frase que diz se dois indicadores andam juntos usa a correlação de Spearman. Servem para ler o gráfico e não são indicadores novos.</li>
+                <li><strong>Simuladores.</strong> Aplicam as regras e as taxas oficiais aos valores que o utilizador escreve. O método e as fontes estão em cada simulador.</li>
+                <li><strong>Frequências nos gráficos.</strong> Ao escolher uma frequência mais baixa do que a publicada, usa-se a série oficial dessa frequência sempre que existe. Caso contrário, só se calcula quando o resultado é exato por definição (a soma dos meses num fluxo, o valor no fim do período num stock ou a média num índice). Os períodos incompletos não são apresentados e o gráfico indica sempre a origem dos valores.</li>
+              </ul>
+            </section>
+
+            <section id="leitura">
+              <h2><span className="metodo-num" aria-hidden="true">7</span>Leitura dos valores</h2>
+              <p>
+                A evolução é classificada como favorável ou desfavorável quando o sentido desejável é claro: uma subida do
+                emprego ou da esperança de vida é favorável; uma subida do desemprego, da dívida pública ou da inflação é
+                desfavorável. Os restantes indicadores, como as importações ou o crédito concedido, são apresentados sem
+                classificação. Nas séries sem ajustamento sazonal, a classificação usa a comparação com o mesmo período do ano
+                anterior, para que a época do ano não condicione a leitura.
+              </p>
+              <p>
+                Quando a fonte muda o método de apuramento, há uma quebra de série: os valores de antes e de depois não se
+                comparam diretamente. A quebra é assinalada nos gráficos com uma linha vertical pontilhada e a evolução entre
+                esses valores não é classificada. Os valores provisórios são desenhados a tracejado.
+              </p>
+              <p>
+                A data do valor seguinte é indicativa: resulta do intervalo habitual entre o fim do período de referência e a
+                publicação, e não substitui o calendário oficial de cada entidade. Nenhum valor em falta é estimado.
+              </p>
+              <p>
+                Junto ao último valor aparece a data em que a fonte o publicou. No Eurostat, essa data é a da última
+                atualização da tabela, que muda também quando chegam valores de outros países ou revisões dos agregados da
+                União Europeia. Quando a tabela é atualizada sem nada de novo para Portugal, aparece o dia em que os valores de
+                Portugal mudaram no site. As atualizações recentes da página inicial, a página Hoje e a ordem por atualização
+                mais recente seguem a mesma regra.
+              </p>
+            </section>
+
+            <section id="europa">
+              <h2><span className="metodo-num" aria-hidden="true">8</span>Comparações europeias</h2>
+              <p>
+                As comparações com outros países usam séries harmonizadas, calculadas com o mesmo método em todos os
+                Estados-{"\u2060"}membros, sobretudo do Eurostat. Cada comparação inclui só os países que a fonte publica, e a
+                ordenação usa o período mais recente com valores de pelo menos 85 % dos países. O valor de Portugal na
+                comparação é o da série harmonizada, que pode diferir ligeiramente do valor nacional. A média da União Europeia
+                é a publicada pelo Eurostat e aparece assinalada quando a fonte a indica como estimativa.
+              </p>
+              <p>
+                As regiões europeias usam as séries regionais do Eurostat (NUTS 2). Em Portugal no mundo, os valores vêm do
+                Banco Mundial: cada país entra com o seu valor mais recente, desde que não seja mais de quatro anos anterior ao
+                de Portugal.
+              </p>
+            </section>
+
+            <section id="licencas">
+              <h2><span className="metodo-num" aria-hidden="true">9</span>Licenças e reutilização</h2>
+              <p>
+                Os dados são reutilizados nas condições indicadas por cada fonte:
+              </p>
+              <ul className="metodo-lista">
+                <li><strong>INE</strong>: licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0), com indicação da fonte. Abrange também os dados de outras entidades que o INE difunde.</li>
+                <li><strong>Eurostat</strong>: reutilização livre, para fins comerciais ou não comerciais, com indicação da fonte e das alterações feitas, nos termos do <a href="https://ec.europa.eu/eurostat/help/copyright-notice">aviso de direitos de autor do Eurostat</a> (CC BY 4.0).</li>
+                <li><strong>Comissão Europeia</strong> (Weekly Oil Bulletin): reutilização livre, com indicação da fonte e das alterações feitas, nos termos da <a href="https://eur-lex.europa.eu/eli/dec/2011/833/oj">Decisão 2011/833/UE</a>. A conversão de euros por 1000 litros em euros por litro é a única alteração.</li>
+                <li><strong>Banco Central Europeu e Banco de Portugal</strong>: reutilização livre das estatísticas do Sistema Europeu de Bancos Centrais, com indicação da fonte e sem alteração dos dados, nos termos da <a href="https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html">política de reutilização do SEBC</a>. Esta autorização não abrange os dados de terceiros que estas entidades voltam a publicar, que seguem as condições de quem os produz. Na página da taxa de juro do BCE, a mudança já decidida e ainda por entrar em vigor lê-se no quadro oficial das taxas diretoras e no canal de comunicados do BCE, e deixa de aparecer quando o valor novo chega à série diária.</li>
+                <li><strong>Euribor</strong>: Euribor® é uma marca registada do European Money Markets Institute (EMMI). Apresentam-{"\u2060"}se as médias mensais publicadas pelo BCE, com dados fornecidos pela LSEG, apenas para fins informativos e não comerciais, nas condições do <a href="https://www.emmi-benchmarks.eu/benchmarks/euribor/">EMMI</a>; qualquer uso comercial exige licença do EMMI.</li>
+                <li><strong>OCDE</strong>: licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0), nos termos da política de acesso aberto da OCDE.</li>
+                <li><strong>Banco Mundial</strong>: licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0), nos termos das <a href="https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets">condições de uso dos dados do Banco Mundial</a>.</li>
+                <li><strong>Portal da Transparência do SNS</strong>: dados abertos do Ministério da Saúde; os conjuntos não indicam uma licença própria e são reutilizados com indicação da fonte, ao abrigo do regime de acesso e reutilização da informação do setor público (Lei n.º 26/2016). Os totais nacionais somados pelo site estão assinalados como tal.</li>
+                <li><strong>Inspeção-Geral de Finanças</strong> (subvenções e benefícios públicos): as listas anuais estão em <a href="https://dados.gov.pt/pt/organizations/inspecao-geral-de-financas/">dados.gov.pt</a>, com licença aberta e indicação da fonte.</li>
+                <li><strong>Comissão Europeia, Registo da União</strong> (emissões do comércio europeu de licenças): conteúdo reutilizável com indicação da fonte, ao abrigo da <a href="https://eur-lex.europa.eu/eli/dec/2011/833/oj">Decisão 2011/833/UE</a>.</li>
+                <li><strong>Autoridade Tributária e Aduaneira</strong> (benefícios fiscais das pessoas coletivas e taxas de IMI, de IMT e do imposto do selo dos simuladores): o Portal das Finanças permite a reprodução da informação desde que a fonte seja mencionada, se destine a fins não comerciais e tenha sido obtida de forma lícita, nos termos das <a href="https://info.portaldasfinancas.gov.pt/pt/quem_somos/privacidade/">condições do Portal das Finanças</a>. As taxas apresentam-{"\u2060"}se tal como publicadas, apenas para fins informativos e não comerciais.</li>
+                <li><strong>DGAL</strong> (Portal Autárquico): o aviso legal permite copiar e usar a informação para uso pessoal ou público, sem finalidades lucrativas ou ofensivas, mencionando a fonte. Os quadros da dívida e do prazo médio de pagamentos são lidos dos PDF publicados; as contas de gerência (com a classificação económica completa), os trabalhadores e o Fundo de Financiamento da Descentralização, dos ficheiros Excel. Os brasões dos municípios vêm da página de cada concelho no mesmo portal.</li>
+                <li><strong>DGEG</strong> (Preços dos Combustíveis Online): os preços reproduzem-{"\u2060"}se tal como cada posto os comunica, com a DGEG indicada como fonte e a data e a hora da última atualização de cada preço, como pedem as condições do portal.</li>
+                <li><strong>Diário da República</strong>: o site mostra apenas o tipo, o número, a data e o sumário oficial de cada ato da 1.ª série, lidos do canal RSS do próprio Diário da República, com a ligação para o texto no sítio oficial, que é o que faz fé; e, da 2.ª série, o valor do coeficiente de atualização das rendas fixado em cada ano. Os textos oficiais não estão protegidos por direitos de autor.</li>
+                <li><strong>Assembleia da República</strong> (deputados, iniciativas, votações e agenda): dados abertos que a Assembleia publica para reutilização, usados com indicação da fonte.</li>
+                <li><strong>Presidência da República</strong> (promulgações e vetos): o aviso legal da Presidência permite usar os conteúdos sem fins lucrativos, indicando a fonte. O site guarda só a data, a decisão e a descrição de cada diploma, com a ligação para o anúncio.</li>
+                <li><strong>Portal do Governo</strong> (composição do Governo): o aviso legal permite copiar e usar gratuitamente a informação do portal, para uso pessoal ou público, sem fins lucrativos nem ofensivos e com indicação da fonte. O site guarda os nomes, os cargos, as datas e a fotografia oficial (ver abaixo) e liga para o portal para o resto.</li>
+                <li><strong>Resultados eleitorais</strong> (Ministério da Administração Interna): os do escrutínio provisório, divulgados pela Secretaria-{"⁠"}Geral do MAI (Administração Eleitoral) e apresentados como tal; os resultados oficiais são os do apuramento geral. São informação pública, reutilizada com indicação da fonte.</li>
+                <li><strong>Símbolos dos partidos</strong>: do registo de partidos do Tribunal Constitucional e, quando o partido já usa outro símbolo, do sítio oficial do próprio partido. Aparecem em tamanho reduzido, só para identificar cada partido, e pertencem aos respetivos partidos.</li>
+                <li><strong>Entidade Orçamental</strong> (Orçamento do Estado, em dados.gov.pt): licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0).</li>
+                <li><strong>IMPIC</strong> (contratos públicos do Portal BASE, em dados.gov.pt): publicados como domínio público. O site guarda só totais por ano e os maiores contratos; as pessoas singulares não são identificadas pelo nome.</li>
+                <li><strong>Turismo de Portugal</strong> (Registo Nacional de Alojamento Local e praias com Bandeira Azul): licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0), nos dados abertos do Turismo de Portugal. No alojamento local, o site mostra só contagens e somas, sem nomes, moradas ou localizações dos estabelecimentos; nas praias, o nome, o tipo e a localização de cada praia galardoada, só do continente.</li>
+                <li><strong>Transportes públicos</strong> (planos das redes em GTFS): a <a href="https://github.com/carrismetropolitana/gtfs">Carris Metropolitana</a> (TML, Transportes Metropolitanos de Lisboa) e o <a href="https://dados.gov.pt/pt/datasets/gtfs-do-metropolitano-de-lisboa/">Metro de Lisboa</a> publicam-{"\u2060"}nos com a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0); a <a href="https://dadosabertos.cm-porto.pt/dataset/horarios-paragens-e-rotas-stcp">STCP</a>, no portal de dados abertos do Porto, com a licença <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt">CC0</a>; o <a href="https://www.metrodoporto.pt/pages/337">Metro do Porto</a>, empresa pública, publica-{"\u2060"}o na sua página de horários sem indicar uma licença própria (o portal de dados abertos do Porto indicava a CC0), e é reutilizado com indicação da fonte, ao abrigo da Lei n.º 26/2016. As linhas, os traçados, as paragens e os percursos vêm tal como publicados, com as cores de cada operador; os traçados são simplificados para o mapa e os nomes escritos todos em maiúsculas nos planos aparecem em maiúsculas e minúsculas. O mapa de fundo junta os limites da CAOP 2025 (Direção-{"\u2060"}Geral do Território, CC BY 4.0) e as <a href="https://dados.gov.pt/pt/datasets/massas-de-agua-superficiais-de-transicao-de-portugal-continental-conjunto-de-dados-geografico-sniamb-2">massas de água de transição</a> da Agência Portuguesa do Ambiente (CC BY 4.0); os lugares conhecidos marcados no mapa (estádios, museus, hospitais, universidades, estações de comboio e outros) vêm do <a href="https://www.wikidata.org/">Wikidata</a>, em domínio público (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt">CC0</a>).</li>
+                <li><strong>IEFP</strong> (desemprego registado): os ficheiros mensais do Instituto do Emprego e Formação Profissional não indicam uma licença própria e são reutilizados com indicação da fonte, ao abrigo do regime de acesso e reutilização da informação do setor público (Lei n.º 26/2016). O total do país vem da Informação Mensal do Mercado de Emprego; os valores de cada concelho do continente, das Estatísticas Mensais por Concelhos. Os totais do continente são a soma dos concelhos e conferem com os publicados.</li>
+                <li><strong>Agência Portuguesa do Ambiente</strong> (boletim semanal de albufeiras, com os dados do SNIRH): os boletins não indicam uma licença própria e são reutilizados com indicação da fonte, ao abrigo do regime de acesso e reutilização da informação do setor público (Lei n.º 26/2016).</li>
+                <li><strong>Qualidade do ar</strong> (Agência Europeia do Ambiente e Agência Portuguesa do Ambiente): as medições horárias vêm do serviço de descarga da AEA, cujos dados seguem a <a href="https://www.eea.europa.eu/en/datahub/eea-data-policy">política de dados da AEA</a> (licença aberta ODC-By, com indicação da fonte); as medições e a lista das estações da APA são conjuntos de dados de elevado valor (Regulamento de Execução (UE) 2023/138), de reutilização livre com indicação da fonte. Os valores mostram-{"\u2060"}se tal como publicados, por validar, sem médias nem índices calculados pelo site.</li>
+                <li><strong>ECMWF</strong>: dados abertos com licença CC BY 4.0. O mapa do tempo usa os campos da previsão, recortados e guardados com menos algarismos.</li>
+                <li><strong>EUMETSAT</strong>: as imagens do Meteosat são mostradas a partir do serviço de visualização da EUMETSAT, com indicação da origem.</li>
+                <li><strong>Open-Meteo</strong>: a previsão hora a hora de um ponto do mapa do tempo junta os modelos dos serviços meteorológicos nacionais e do ECMWF, com licença CC BY 4.0.</li>
+                <li><strong>IPMA</strong>: o aviso legal do IPMA permite usar a informação para uso pessoal ou público sem fins lucrativos, referindo sempre a fonte.</li>
+                <li><strong>Recuperar Portugal e Agência para o Desenvolvimento e Coesão</strong> (fundos europeus, em dados.gov.pt): os conjuntos não indicam uma licença própria; os <a href="https://dados.gov.pt/pt/docs/terms/">termos do dados.gov.pt</a> dão aos dados publicados por organismos do Estado a licença CC BY 4.0, salvo indicação em contrário, e são reutilizados com indicação da fonte. Os valores por concelho do PRR repartem cada projeto pelas percentagens publicadas.</li>
+                <li><strong>Agência para a Reforma Tecnológica do Estado</strong> (Lojas e Espaços Cidadão, em dados.gov.pt): licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0).</li>
+                <li><strong>Observatório Naval dos Estados Unidos</strong> (o Sol e a Lua): o aviso do sítio indica que a informação é pública e pode ser copiada e distribuída, pedindo que se indique a fonte.</li>
+                <li><strong>União Europeia</strong> (ficha de cada país, em european-{"⁠"}union.europa.eu): licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0), nos termos do <a href="https://european-union.europa.eu/legal-notice_pt">aviso legal</a> do sítio.</li>
+                <li><strong>Feriados municipais</strong>: fixados por deliberação de cada assembleia municipal; os feriados nacionais, pela lei. São factos públicos, sem direitos de autor.</li>
+                <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>
+                <li><strong>Mapa da Europa</strong>: fronteiras da Natural Earth (domínio público), simplificadas.</li>
+                <li><strong>Mapa dos sismos</strong>: terra, fronteiras e profundidade do mar da Natural Earth (domínio público), simplificadas.</li>
+                <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato. As bandeiras nacionais são do domínio público.</li>
+                <li>
+                  <strong>Fotografias dos deputados e dos membros do Governo</strong>: as fotografias oficiais publicadas pela
+                  Assembleia da República, pelo Parlamento Europeu (© União Europeia, fonte: Parlamento Europeu, para quem foi
+                  deputado europeu e não tem fotografia na Assembleia) e pelo Portal do Governo, reduzidas e servidas pelo próprio
+                  site, sem outras alterações. Quem não tem fotografia aparece com as iniciais.
+                </li>
+                <li id="fotografias">
+                  <strong>Fotografias dos Presidentes da República e dos primeiros-ministros</strong>: da{" "}
+                  <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, só com licenças livres, recortadas em quadrado à volta
+                  do rosto e reduzidas (as únicas alterações). Quem não tem uma fotografia de licença clara aparece com as iniciais.
+                  <ul className="fontes-fotos">
+                    {Object.entries(FOTOS).sort(([a], [b]) => a.localeCompare(b, "pt")).map(([nome, f]) => (
+                      <li key={nome}>
+                        {nome}: <a href={f.origem}>{f.autor}, {f.ano}</a>, <a href={f.urlLicenca}>{f.licenca}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+                <li><strong>Tipo de letra</strong>: Google Sans Flex, do projeto <a href="https://fonts.google.com/specimen/Google+Sans+Flex">Google Fonts</a>, com a licença SIL Open Font License 1.1.</li>
+              </ul>
+              <p>
+                Quem reutilizar valores apresentados neste site deve indicar a fonte original, que consta da ficha técnica de
+                cada indicador, e respeitar as condições dessa fonte: por exemplo, a Euribor e as taxas de IMI só podem ser usadas
+                para fins não comerciais.
+              </p>
+            </section>
+
+            <section id="estado" className="metodo-estado">
+              <h2><span className="metodo-num" aria-hidden="true">10</span>Estado de atualização</h2>
+              <p>Situação de cada um dos {total.toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores. Os títulos das colunas ordenam a tabela.</p>
+              <ul className="fontes-contagens">
+                <li><strong>{emDia}</strong> atualizados</li>
+                <li><strong>{aEspera}</strong> com o valor seguinte por publicar</li>
+                {outros > 0 && <li><strong>{outros}</strong> em verificação</li>}
+              </ul>
+              {recolha && <p className="fontes-ultima">Última verificação das fontes: {dataHora(recolha)}.</p>}
+            </section>
+          </div>
+        </div>
+
+        <div className="tabela-caixa tabela-estado">
+          <TabelaFontes linhas={linhasTabela} />
+        </div>
+      </div>
+    </Pagina>
+  );
+}

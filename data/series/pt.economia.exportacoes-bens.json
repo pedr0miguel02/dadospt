@@ -1,0 +1,3106 @@
+{
+  "id": "pt.economia.exportacoes-bens",
+  "slug": "exportacoes-de-bens",
+  "nome": "Exportações de bens",
+  "pergunta": "Quanto vendemos ao estrangeiro em cada mês?",
+  "tema": "comercio-externo",
+  "comparacoes": [
+    "pt.economia.exportacoes-bens.destino.intra",
+    "pt.economia.exportacoes-bens.destino.extra",
+    "pt.economia.exportacoes-bens.destino.es",
+    "pt.economia.exportacoes-bens.destino.fr",
+    "pt.economia.exportacoes-bens.destino.de",
+    "pt.economia.exportacoes-bens.destino.it",
+    "pt.economia.exportacoes-bens.destino.nl",
+    "pt.economia.exportacoes-bens.destino.be",
+    "pt.economia.exportacoes-bens.destino.ie",
+    "pt.economia.exportacoes-bens.destino.pl",
+    "pt.economia.exportacoes-bens.destino.se",
+    "pt.economia.exportacoes-bens.destino.us",
+    "pt.economia.exportacoes-bens.destino.br",
+    "pt.economia.exportacoes-bens.destino.cn",
+    "pt.economia.exportacoes-bens.destino.in",
+    "pt.economia.exportacoes-bens.destino.tr",
+    "pt.economia.exportacoes-bens.destino.ao",
+    "pt.economia.exportacoes-bens.destino.ma",
+    "pt.economia.exportacoes-bens.destino.ch",
+    "pt.economia.exportacoes-bens.destino.gb",
+    "pt.economia.exportacoes-bens.destino.xu",
+    "pt.economia.exportacoes-bens.tipo.1",
+    "pt.economia.exportacoes-bens.tipo.2",
+    "pt.economia.exportacoes-bens.tipo.3",
+    "pt.economia.exportacoes-bens.tipo.4",
+    "pt.economia.exportacoes-bens.tipo.5",
+    "pt.economia.exportacoes-bens.tipo.6",
+    "pt.economia.exportacoes-bens.tipo.7",
+    "pt.economia.exportacoes-bens.paises.af",
+    "pt.economia.exportacoes-bens.paises.al",
+    "pt.economia.exportacoes-bens.paises.de",
+    "pt.economia.exportacoes-bens.paises.ad",
+    "pt.economia.exportacoes-bens.paises.ao",
+    "pt.economia.exportacoes-bens.paises.ai",
+    "pt.economia.exportacoes-bens.paises.ag",
+    "pt.economia.exportacoes-bens.paises.ar",
+    "pt.economia.exportacoes-bens.paises.dz",
+    "pt.economia.exportacoes-bens.paises.am",
+    "pt.economia.exportacoes-bens.paises.aw",
+    "pt.economia.exportacoes-bens.paises.sa",
+    "pt.economia.exportacoes-bens.paises.au",
+    "pt.economia.exportacoes-bens.paises.az",
+    "pt.economia.exportacoes-bens.paises.bs",
+    "pt.economia.exportacoes-bens.paises.bd",
+    "pt.economia.exportacoes-bens.paises.bb",
+    "pt.economia.exportacoes-bens.paises.bh",
+    "pt.economia.exportacoes-bens.paises.bz",
+    "pt.economia.exportacoes-bens.paises.bj",
+    "pt.economia.exportacoes-bens.paises.bm",
+    "pt.economia.exportacoes-bens.paises.by",
+    "pt.economia.exportacoes-bens.paises.bo",
+    "pt.economia.exportacoes-bens.paises.bq",
+    "pt.economia.exportacoes-bens.paises.bw",
+    "pt.economia.exportacoes-bens.paises.br",
+    "pt.economia.exportacoes-bens.paises.bn",
+    "pt.economia.exportacoes-bens.paises.bg",
+    "pt.economia.exportacoes-bens.paises.bf",
+    "pt.economia.exportacoes-bens.paises.bi",
+    "pt.economia.exportacoes-bens.paises.bt",
+    "pt.economia.exportacoes-bens.paises.be",
+    "pt.economia.exportacoes-bens.paises.ba",
+    "pt.economia.exportacoes-bens.paises.cv",
+    "pt.economia.exportacoes-bens.paises.cm",
+    "pt.economia.exportacoes-bens.paises.kh",
+    "pt.economia.exportacoes-bens.paises.ca",
+    "pt.economia.exportacoes-bens.paises.kz",
+    "pt.economia.exportacoes-bens.paises.xc",
+    "pt.economia.exportacoes-bens.paises.td",
+    "pt.economia.exportacoes-bens.paises.cl",
+    "pt.economia.exportacoes-bens.paises.cn",
+    "pt.economia.exportacoes-bens.paises.cy",
+    "pt.economia.exportacoes-bens.paises.cz",
+    "pt.economia.exportacoes-bens.paises.co",
+    "pt.economia.exportacoes-bens.paises.km",
+    "pt.economia.exportacoes-bens.paises.cg",
+    "pt.economia.exportacoes-bens.paises.kp",
+    "pt.economia.exportacoes-bens.paises.kr",
+    "pt.economia.exportacoes-bens.paises.cr",
+    "pt.economia.exportacoes-bens.paises.ci",
+    "pt.economia.exportacoes-bens.paises.hr",
+    "pt.economia.exportacoes-bens.paises.cu",
+    "pt.economia.exportacoes-bens.paises.cw",
+    "pt.economia.exportacoes-bens.paises.dk",
+    "pt.economia.exportacoes-bens.paises.dm",
+    "pt.economia.exportacoes-bens.paises.eg",
+    "pt.economia.exportacoes-bens.paises.sv",
+    "pt.economia.exportacoes-bens.paises.ae",
+    "pt.economia.exportacoes-bens.paises.ec",
+    "pt.economia.exportacoes-bens.paises.er",
+    "pt.economia.exportacoes-bens.paises.sk",
+    "pt.economia.exportacoes-bens.paises.si",
+    "pt.economia.exportacoes-bens.paises.es",
+    "pt.economia.exportacoes-bens.paises.sz",
+    "pt.economia.exportacoes-bens.paises.us",
+    "pt.economia.exportacoes-bens.paises.ee",
+    "pt.economia.exportacoes-bens.paises.et",
+    "pt.economia.exportacoes-bens.paises.fj",
+    "pt.economia.exportacoes-bens.paises.ph",
+    "pt.economia.exportacoes-bens.paises.fi",
+    "pt.economia.exportacoes-bens.paises.fr",
+    "pt.economia.exportacoes-bens.paises.ga",
+    "pt.economia.exportacoes-bens.paises.gh",
+    "pt.economia.exportacoes-bens.paises.ge",
+    "pt.economia.exportacoes-bens.paises.gi",
+    "pt.economia.exportacoes-bens.paises.gd",
+    "pt.economia.exportacoes-bens.paises.gl",
+    "pt.economia.exportacoes-bens.paises.gr",
+    "pt.economia.exportacoes-bens.paises.gu",
+    "pt.economia.exportacoes-bens.paises.gt",
+    "pt.economia.exportacoes-bens.paises.gy",
+    "pt.economia.exportacoes-bens.paises.gn",
+    "pt.economia.exportacoes-bens.paises.gq",
+    "pt.economia.exportacoes-bens.paises.gw",
+    "pt.economia.exportacoes-bens.paises.gm",
+    "pt.economia.exportacoes-bens.paises.ht",
+    "pt.economia.exportacoes-bens.paises.hn",
+    "pt.economia.exportacoes-bens.paises.hk",
+    "pt.economia.exportacoes-bens.paises.hu",
+    "pt.economia.exportacoes-bens.paises.ky",
+    "pt.economia.exportacoes-bens.paises.ck",
+    "pt.economia.exportacoes-bens.paises.fk",
+    "pt.economia.exportacoes-bens.paises.fo",
+    "pt.economia.exportacoes-bens.paises.mp",
+    "pt.economia.exportacoes-bens.paises.mh",
+    "pt.economia.exportacoes-bens.paises.um",
+    "pt.economia.exportacoes-bens.paises.sb",
+    "pt.economia.exportacoes-bens.paises.tc",
+    "pt.economia.exportacoes-bens.paises.vi",
+    "pt.economia.exportacoes-bens.paises.vg",
+    "pt.economia.exportacoes-bens.paises.id",
+    "pt.economia.exportacoes-bens.paises.iq",
+    "pt.economia.exportacoes-bens.paises.ie",
+    "pt.economia.exportacoes-bens.paises.xi",
+    "pt.economia.exportacoes-bens.paises.ir",
+    "pt.economia.exportacoes-bens.paises.is",
+    "pt.economia.exportacoes-bens.paises.il",
+    "pt.economia.exportacoes-bens.paises.it",
+    "pt.economia.exportacoes-bens.paises.ye",
+    "pt.economia.exportacoes-bens.paises.jm",
+    "pt.economia.exportacoes-bens.paises.jp",
+    "pt.economia.exportacoes-bens.paises.dj",
+    "pt.economia.exportacoes-bens.paises.jo",
+    "pt.economia.exportacoes-bens.paises.xk",
+    "pt.economia.exportacoes-bens.paises.kw",
+    "pt.economia.exportacoes-bens.paises.la",
+    "pt.economia.exportacoes-bens.paises.ls",
+    "pt.economia.exportacoes-bens.paises.lv",
+    "pt.economia.exportacoes-bens.paises.lr",
+    "pt.economia.exportacoes-bens.paises.li",
+    "pt.economia.exportacoes-bens.paises.lt",
+    "pt.economia.exportacoes-bens.paises.lu",
+    "pt.economia.exportacoes-bens.paises.lb",
+    "pt.economia.exportacoes-bens.paises.ly",
+    "pt.economia.exportacoes-bens.paises.mo",
+    "pt.economia.exportacoes-bens.paises.mk",
+    "pt.economia.exportacoes-bens.paises.mg",
+    "pt.economia.exportacoes-bens.paises.mv",
+    "pt.economia.exportacoes-bens.paises.ml",
+    "pt.economia.exportacoes-bens.paises.mt",
+    "pt.economia.exportacoes-bens.paises.my",
+    "pt.economia.exportacoes-bens.paises.mw",
+    "pt.economia.exportacoes-bens.paises.ma",
+    "pt.economia.exportacoes-bens.paises.mr",
+    "pt.economia.exportacoes-bens.paises.mu",
+    "pt.economia.exportacoes-bens.paises.xl",
+    "pt.economia.exportacoes-bens.paises.mm",
+    "pt.economia.exportacoes-bens.paises.fm",
+    "pt.economia.exportacoes-bens.paises.md",
+    "pt.economia.exportacoes-bens.paises.mn",
+    "pt.economia.exportacoes-bens.paises.ms",
+    "pt.economia.exportacoes-bens.paises.me",
+    "pt.economia.exportacoes-bens.paises.mz",
+    "pt.economia.exportacoes-bens.paises.mx",
+    "pt.economia.exportacoes-bens.paises.na",
+    "pt.economia.exportacoes-bens.paises.np",
+    "pt.economia.exportacoes-bens.paises.ni",
+    "pt.economia.exportacoes-bens.paises.ng",
+    "pt.economia.exportacoes-bens.paises.nu",
+    "pt.economia.exportacoes-bens.paises.no",
+    "pt.economia.exportacoes-bens.paises.nc",
+    "pt.economia.exportacoes-bens.paises.nz",
+    "pt.economia.exportacoes-bens.paises.ne",
+    "pt.economia.exportacoes-bens.paises.om",
+    "pt.economia.exportacoes-bens.paises.pw",
+    "pt.economia.exportacoes-bens.paises.ps",
+    "pt.economia.exportacoes-bens.paises.pa",
+    "pt.economia.exportacoes-bens.paises.pg",
+    "pt.economia.exportacoes-bens.paises.pk",
+    "pt.economia.exportacoes-bens.paises.py",
+    "pt.economia.exportacoes-bens.paises.nl",
+    "pt.economia.exportacoes-bens.paises.pe",
+    "pt.economia.exportacoes-bens.paises.pf",
+    "pt.economia.exportacoes-bens.paises.pl",
+    "pt.economia.exportacoes-bens.paises.kg",
+    "pt.economia.exportacoes-bens.paises.ki",
+    "pt.economia.exportacoes-bens.paises.ke",
+    "pt.economia.exportacoes-bens.paises.gb",
+    "pt.economia.exportacoes-bens.paises.xu",
+    "pt.economia.exportacoes-bens.paises.cf",
+    "pt.economia.exportacoes-bens.paises.cd",
+    "pt.economia.exportacoes-bens.paises.do",
+    "pt.economia.exportacoes-bens.paises.ro",
+    "pt.economia.exportacoes-bens.paises.rw",
+    "pt.economia.exportacoes-bens.paises.ru",
+    "pt.economia.exportacoes-bens.paises.ws",
+    "pt.economia.exportacoes-bens.paises.as",
+    "pt.economia.exportacoes-bens.paises.sh",
+    "pt.economia.exportacoes-bens.paises.lc",
+    "pt.economia.exportacoes-bens.paises.va",
+    "pt.economia.exportacoes-bens.paises.sc",
+    "pt.economia.exportacoes-bens.paises.sn",
+    "pt.economia.exportacoes-bens.paises.sl",
+    "pt.economia.exportacoes-bens.paises.sg",
+    "pt.economia.exportacoes-bens.paises.so",
+    "pt.economia.exportacoes-bens.paises.lk",
+    "pt.economia.exportacoes-bens.paises.sd",
+    "pt.economia.exportacoes-bens.paises.ss",
+    "pt.economia.exportacoes-bens.paises.sr",
+    "pt.economia.exportacoes-bens.paises.se",
+    "pt.economia.exportacoes-bens.paises.ch",
+    "pt.economia.exportacoes-bens.paises.bl",
+    "pt.economia.exportacoes-bens.paises.kn",
+    "pt.economia.exportacoes-bens.paises.sm",
+    "pt.economia.exportacoes-bens.paises.sx",
+    "pt.economia.exportacoes-bens.paises.pm",
+    "pt.economia.exportacoes-bens.paises.st",
+    "pt.economia.exportacoes-bens.paises.vc",
+    "pt.economia.exportacoes-bens.paises.xs",
+    "pt.economia.exportacoes-bens.paises.sy",
+    "pt.economia.exportacoes-bens.paises.th",
+    "pt.economia.exportacoes-bens.paises.tw",
+    "pt.economia.exportacoes-bens.paises.tj",
+    "pt.economia.exportacoes-bens.paises.tz",
+    "pt.economia.exportacoes-bens.paises.io",
+    "pt.economia.exportacoes-bens.paises.tf",
+    "pt.economia.exportacoes-bens.paises.tl",
+    "pt.economia.exportacoes-bens.paises.tg",
+    "pt.economia.exportacoes-bens.paises.to",
+    "pt.economia.exportacoes-bens.paises.tk",
+    "pt.economia.exportacoes-bens.paises.tt",
+    "pt.economia.exportacoes-bens.paises.tn",
+    "pt.economia.exportacoes-bens.paises.tm",
+    "pt.economia.exportacoes-bens.paises.tr",
+    "pt.economia.exportacoes-bens.paises.tv",
+    "pt.economia.exportacoes-bens.paises.ua",
+    "pt.economia.exportacoes-bens.paises.ug",
+    "pt.economia.exportacoes-bens.paises.uy",
+    "pt.economia.exportacoes-bens.paises.uz",
+    "pt.economia.exportacoes-bens.paises.vu",
+    "pt.economia.exportacoes-bens.paises.ve",
+    "pt.economia.exportacoes-bens.paises.vn",
+    "pt.economia.exportacoes-bens.paises.wf",
+    "pt.economia.exportacoes-bens.paises.zw",
+    "pt.economia.exportacoes-bens.paises.zm",
+    "pt.economia.exportacoes-bens.paises.za",
+    "pt.economia.exportacoes-bens.paises.at",
+    "pt.economia.exportacoes-bens.paises.in"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Por destino",
+      "ids": [
+        "pt.economia.exportacoes-bens.destino.intra",
+        "pt.economia.exportacoes-bens.destino.extra",
+        "pt.economia.exportacoes-bens.destino.es",
+        "pt.economia.exportacoes-bens.destino.fr",
+        "pt.economia.exportacoes-bens.destino.de",
+        "pt.economia.exportacoes-bens.destino.it",
+        "pt.economia.exportacoes-bens.destino.nl",
+        "pt.economia.exportacoes-bens.destino.be",
+        "pt.economia.exportacoes-bens.destino.ie",
+        "pt.economia.exportacoes-bens.destino.pl",
+        "pt.economia.exportacoes-bens.destino.se",
+        "pt.economia.exportacoes-bens.destino.us",
+        "pt.economia.exportacoes-bens.destino.br",
+        "pt.economia.exportacoes-bens.destino.cn",
+        "pt.economia.exportacoes-bens.destino.in",
+        "pt.economia.exportacoes-bens.destino.tr",
+        "pt.economia.exportacoes-bens.destino.ao",
+        "pt.economia.exportacoes-bens.destino.ma",
+        "pt.economia.exportacoes-bens.destino.ch",
+        "pt.economia.exportacoes-bens.destino.gb",
+        "pt.economia.exportacoes-bens.destino.xu"
+      ],
+      "parte_do_total": true
+    },
+    {
+      "titulo": "Por tipo de bens",
+      "ids": [
+        "pt.economia.exportacoes-bens.tipo.1",
+        "pt.economia.exportacoes-bens.tipo.2",
+        "pt.economia.exportacoes-bens.tipo.3",
+        "pt.economia.exportacoes-bens.tipo.4",
+        "pt.economia.exportacoes-bens.tipo.5",
+        "pt.economia.exportacoes-bens.tipo.6",
+        "pt.economia.exportacoes-bens.tipo.7"
+      ],
+      "parte_do_total": true
+    },
+    {
+      "titulo": "Todos os países",
+      "ids": [
+        "pt.economia.exportacoes-bens.paises.af",
+        "pt.economia.exportacoes-bens.paises.al",
+        "pt.economia.exportacoes-bens.paises.de",
+        "pt.economia.exportacoes-bens.paises.ad",
+        "pt.economia.exportacoes-bens.paises.ao",
+        "pt.economia.exportacoes-bens.paises.ai",
+        "pt.economia.exportacoes-bens.paises.ag",
+        "pt.economia.exportacoes-bens.paises.ar",
+        "pt.economia.exportacoes-bens.paises.dz",
+        "pt.economia.exportacoes-bens.paises.am",
+        "pt.economia.exportacoes-bens.paises.aw",
+        "pt.economia.exportacoes-bens.paises.sa",
+        "pt.economia.exportacoes-bens.paises.au",
+        "pt.economia.exportacoes-bens.paises.az",
+        "pt.economia.exportacoes-bens.paises.bs",
+        "pt.economia.exportacoes-bens.paises.bd",
+        "pt.economia.exportacoes-bens.paises.bb",
+        "pt.economia.exportacoes-bens.paises.bh",
+        "pt.economia.exportacoes-bens.paises.bz",
+        "pt.economia.exportacoes-bens.paises.bj",
+        "pt.economia.exportacoes-bens.paises.bm",
+        "pt.economia.exportacoes-bens.paises.by",
+        "pt.economia.exportacoes-bens.paises.bo",
+        "pt.economia.exportacoes-bens.paises.bq",
+        "pt.economia.exportacoes-bens.paises.bw",
+        "pt.economia.exportacoes-bens.paises.br",
+        "pt.economia.exportacoes-bens.paises.bn",
+        "pt.economia.exportacoes-bens.paises.bg",
+        "pt.economia.exportacoes-bens.paises.bf",
+        "pt.economia.exportacoes-bens.paises.bi",
+        "pt.economia.exportacoes-bens.paises.bt",
+        "pt.economia.exportacoes-bens.paises.be",
+        "pt.economia.exportacoes-bens.paises.ba",
+        "pt.economia.exportacoes-bens.paises.cv",
+        "pt.economia.exportacoes-bens.paises.cm",
+        "pt.economia.exportacoes-bens.paises.kh",
+        "pt.economia.exportacoes-bens.paises.ca",
+        "pt.economia.exportacoes-bens.paises.kz",
+        "pt.economia.exportacoes-bens.paises.xc",
+        "pt.economia.exportacoes-bens.paises.td",
+        "pt.economia.exportacoes-bens.paises.cl",
+        "pt.economia.exportacoes-bens.paises.cn",
+        "pt.economia.exportacoes-bens.paises.cy",
+        "pt.economia.exportacoes-bens.paises.cz",
+        "pt.economia.exportacoes-bens.paises.co",
+        "pt.economia.exportacoes-bens.paises.km",
+        "pt.economia.exportacoes-bens.paises.cg",
+        "pt.economia.exportacoes-bens.paises.kp",
+        "pt.economia.exportacoes-bens.paises.kr",
+        "pt.economia.exportacoes-bens.paises.cr",
+        "pt.economia.exportacoes-bens.paises.ci",
+        "pt.economia.exportacoes-bens.paises.hr",
+        "pt.economia.exportacoes-bens.paises.cu",
+        "pt.economia.exportacoes-bens.paises.cw",
+        "pt.economia.exportacoes-bens.paises.dk",
+        "pt.economia.exportacoes-bens.paises.dm",
+        "pt.economia.exportacoes-bens.paises.eg",
+        "pt.economia.exportacoes-bens.paises.sv",
+        "pt.economia.exportacoes-bens.paises.ae",
+        "pt.economia.exportacoes-bens.paises.ec",
+        "pt.economia.exportacoes-bens.paises.er",
+        "pt.economia.exportacoes-bens.paises.sk",
+        "pt.economia.exportacoes-bens.paises.si",
+        "pt.economia.exportacoes-bens.paises.es",
+        "pt.economia.exportacoes-bens.paises.sz",
+        "pt.economia.exportacoes-bens.paises.us",
+        "pt.economia.exportacoes-bens.paises.ee",
+        "pt.economia.exportacoes-bens.paises.et",
+        "pt.economia.exportacoes-bens.paises.fj",
+        "pt.economia.exportacoes-bens.paises.ph",
+        "pt.economia.exportacoes-bens.paises.fi",
+        "pt.economia.exportacoes-bens.paises.fr",
+        "pt.economia.exportacoes-bens.paises.ga",
+        "pt.economia.exportacoes-bens.paises.gh",
+        "pt.economia.exportacoes-bens.paises.ge",
+        "pt.economia.exportacoes-bens.paises.gi",
+        "pt.economia.exportacoes-bens.paises.gd",
+        "pt.economia.exportacoes-bens.paises.gl",
+        "pt.economia.exportacoes-bens.paises.gr",
+        "pt.economia.exportacoes-bens.paises.gu",
+        "pt.economia.exportacoes-bens.paises.gt",
+        "pt.economia.exportacoes-bens.paises.gy",
+        "pt.economia.exportacoes-bens.paises.gn",
+        "pt.economia.exportacoes-bens.paises.gq",
+        "pt.economia.exportacoes-bens.paises.gw",
+        "pt.economia.exportacoes-bens.paises.gm",
+        "pt.economia.exportacoes-bens.paises.ht",
+        "pt.economia.exportacoes-bens.paises.hn",
+        "pt.economia.exportacoes-bens.paises.hk",
+        "pt.economia.exportacoes-bens.paises.hu",
+        "pt.economia.exportacoes-bens.paises.ky",
+        "pt.economia.exportacoes-bens.paises.ck",
+        "pt.economia.exportacoes-bens.paises.fk",
+        "pt.economia.exportacoes-bens.paises.fo",
+        "pt.economia.exportacoes-bens.paises.mp",
+        "pt.economia.exportacoes-bens.paises.mh",
+        "pt.economia.exportacoes-bens.paises.um",
+        "pt.economia.exportacoes-bens.paises.sb",
+        "pt.economia.exportacoes-bens.paises.tc",
+        "pt.economia.exportacoes-bens.paises.vi",
+        "pt.economia.exportacoes-bens.paises.vg",
+        "pt.economia.exportacoes-bens.paises.id",
+        "pt.economia.exportacoes-bens.paises.iq",
+        "pt.economia.exportacoes-bens.paises.ie",
+        "pt.economia.exportacoes-bens.paises.xi",
+        "pt.economia.exportacoes-bens.paises.ir",
+        "pt.economia.exportacoes-bens.paises.is",
+        "pt.economia.exportacoes-bens.paises.il",
+        "pt.economia.exportacoes-bens.paises.it",
+        "pt.economia.exportacoes-bens.paises.ye",
+        "pt.economia.exportacoes-bens.paises.jm",
+        "pt.economia.exportacoes-bens.paises.jp",
+        "pt.economia.exportacoes-bens.paises.dj",
+        "pt.economia.exportacoes-bens.paises.jo",
+        "pt.economia.exportacoes-bens.paises.xk",
+        "pt.economia.exportacoes-bens.paises.kw",
+        "pt.economia.exportacoes-bens.paises.la",
+        "pt.economia.exportacoes-bens.paises.ls",
+        "pt.economia.exportacoes-bens.paises.lv",
+        "pt.economia.exportacoes-bens.paises.lr",
+        "pt.economia.exportacoes-bens.paises.li",
+        "pt.economia.exportacoes-bens.paises.lt",
+        "pt.economia.exportacoes-bens.paises.lu",
+        "pt.economia.exportacoes-bens.paises.lb",
+        "pt.economia.exportacoes-bens.paises.ly",
+        "pt.economia.exportacoes-bens.paises.mo",
+        "pt.economia.exportacoes-bens.paises.mk",
+        "pt.economia.exportacoes-bens.paises.mg",
+        "pt.economia.exportacoes-bens.paises.mv",
+        "pt.economia.exportacoes-bens.paises.ml",
+        "pt.economia.exportacoes-bens.paises.mt",
+        "pt.economia.exportacoes-bens.paises.my",
+        "pt.economia.exportacoes-bens.paises.mw",
+        "pt.economia.exportacoes-bens.paises.ma",
+        "pt.economia.exportacoes-bens.paises.mr",
+        "pt.economia.exportacoes-bens.paises.mu",
+        "pt.economia.exportacoes-bens.paises.xl",
+        "pt.economia.exportacoes-bens.paises.mm",
+        "pt.economia.exportacoes-bens.paises.fm",
+        "pt.economia.exportacoes-bens.paises.md",
+        "pt.economia.exportacoes-bens.paises.mn",
+        "pt.economia.exportacoes-bens.paises.ms",
+        "pt.economia.exportacoes-bens.paises.me",
+        "pt.economia.exportacoes-bens.paises.mz",
+        "pt.economia.exportacoes-bens.paises.mx",
+        "pt.economia.exportacoes-bens.paises.na",
+        "pt.economia.exportacoes-bens.paises.np",
+        "pt.economia.exportacoes-bens.paises.ni",
+        "pt.economia.exportacoes-bens.paises.ng",
+        "pt.economia.exportacoes-bens.paises.nu",
+        "pt.economia.exportacoes-bens.paises.no",
+        "pt.economia.exportacoes-bens.paises.nc",
+        "pt.economia.exportacoes-bens.paises.nz",
+        "pt.economia.exportacoes-bens.paises.ne",
+        "pt.economia.exportacoes-bens.paises.om",
+        "pt.economia.exportacoes-bens.paises.pw",
+        "pt.economia.exportacoes-bens.paises.ps",
+        "pt.economia.exportacoes-bens.paises.pa",
+        "pt.economia.exportacoes-bens.paises.pg",
+        "pt.economia.exportacoes-bens.paises.pk",
+        "pt.economia.exportacoes-bens.paises.py",
+        "pt.economia.exportacoes-bens.paises.nl",
+        "pt.economia.exportacoes-bens.paises.pe",
+        "pt.economia.exportacoes-bens.paises.pf",
+        "pt.economia.exportacoes-bens.paises.pl",
+        "pt.economia.exportacoes-bens.paises.kg",
+        "pt.economia.exportacoes-bens.paises.ki",
+        "pt.economia.exportacoes-bens.paises.ke",
+        "pt.economia.exportacoes-bens.paises.gb",
+        "pt.economia.exportacoes-bens.paises.xu",
+        "pt.economia.exportacoes-bens.paises.cf",
+        "pt.economia.exportacoes-bens.paises.cd",
+        "pt.economia.exportacoes-bens.paises.do",
+        "pt.economia.exportacoes-bens.paises.ro",
+        "pt.economia.exportacoes-bens.paises.rw",
+        "pt.economia.exportacoes-bens.paises.ru",
+        "pt.economia.exportacoes-bens.paises.ws",
+        "pt.economia.exportacoes-bens.paises.as",
+        "pt.economia.exportacoes-bens.paises.sh",
+        "pt.economia.exportacoes-bens.paises.lc",
+        "pt.economia.exportacoes-bens.paises.va",
+        "pt.economia.exportacoes-bens.paises.sc",
+        "pt.economia.exportacoes-bens.paises.sn",
+        "pt.economia.exportacoes-bens.paises.sl",
+        "pt.economia.exportacoes-bens.paises.sg",
+        "pt.economia.exportacoes-bens.paises.so",
+        "pt.economia.exportacoes-bens.paises.lk",
+        "pt.economia.exportacoes-bens.paises.sd",
+        "pt.economia.exportacoes-bens.paises.ss",
+        "pt.economia.exportacoes-bens.paises.sr",
+        "pt.economia.exportacoes-bens.paises.se",
+        "pt.economia.exportacoes-bens.paises.ch",
+        "pt.economia.exportacoes-bens.paises.bl",
+        "pt.economia.exportacoes-bens.paises.kn",
+        "pt.economia.exportacoes-bens.paises.sm",
+        "pt.economia.exportacoes-bens.paises.sx",
+        "pt.economia.exportacoes-bens.paises.pm",
+        "pt.economia.exportacoes-bens.paises.st",
+        "pt.economia.exportacoes-bens.paises.vc",
+        "pt.economia.exportacoes-bens.paises.xs",
+        "pt.economia.exportacoes-bens.paises.sy",
+        "pt.economia.exportacoes-bens.paises.th",
+        "pt.economia.exportacoes-bens.paises.tw",
+        "pt.economia.exportacoes-bens.paises.tj",
+        "pt.economia.exportacoes-bens.paises.tz",
+        "pt.economia.exportacoes-bens.paises.io",
+        "pt.economia.exportacoes-bens.paises.tf",
+        "pt.economia.exportacoes-bens.paises.tl",
+        "pt.economia.exportacoes-bens.paises.tg",
+        "pt.economia.exportacoes-bens.paises.to",
+        "pt.economia.exportacoes-bens.paises.tk",
+        "pt.economia.exportacoes-bens.paises.tt",
+        "pt.economia.exportacoes-bens.paises.tn",
+        "pt.economia.exportacoes-bens.paises.tm",
+        "pt.economia.exportacoes-bens.paises.tr",
+        "pt.economia.exportacoes-bens.paises.tv",
+        "pt.economia.exportacoes-bens.paises.ua",
+        "pt.economia.exportacoes-bens.paises.ug",
+        "pt.economia.exportacoes-bens.paises.uy",
+        "pt.economia.exportacoes-bens.paises.uz",
+        "pt.economia.exportacoes-bens.paises.vu",
+        "pt.economia.exportacoes-bens.paises.ve",
+        "pt.economia.exportacoes-bens.paises.vn",
+        "pt.economia.exportacoes-bens.paises.wf",
+        "pt.economia.exportacoes-bens.paises.zw",
+        "pt.economia.exportacoes-bens.paises.zm",
+        "pt.economia.exportacoes-bens.paises.za",
+        "pt.economia.exportacoes-bens.paises.at",
+        "pt.economia.exportacoes-bens.paises.in"
+      ],
+      "parte_do_total": true
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": "Total",
+  "explicacao": "Valor, em milhões de euros, dos bens vendidos por Portugal ao resto do mundo, publicado mês a mês pelo INE, excluindo serviços como o turismo. Os meses mais recentes são preliminares e sujeitos a revisão.",
+  "como_ler": "Agosto é habitualmente o mês mais fraco e há meses com sistematicamente mais vendas, por isso cada mês compara-se com o mesmo mês do ano anterior. Os valores são nominais, a preços correntes.",
+  "como_ler_agregado": "Valores nominais, a preços correntes: uma subida pode refletir preços mais altos e não apenas mais vendas. Inclui só bens; o turismo e os outros serviços estão no indicador Exportações de bens e serviços.",
+  "vistas": [],
+  "unidade": "milhões de euros",
+  "casas": 0,
+  "agregacao": "soma",
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "mensal",
+  "ajustada_sazonalidade": false,
+  "comparacao": "ano_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0001400/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Exportações de bens, destino: mundo, total (indicador 0001400); valores convertidos em milhões de euros",
+    "codigo": {
+      "varcd": "0001400",
+      "dimensoes": {
+        "Dim2": "MUNDO,INTRA,EXTRA,ES,FR,DE,IT,NL,BE,IE,PL,SE,US,BR,CN,IN,TR,AO,MA,CH,GB,XU",
+        "Dim3": "T,1,2,3,4,5,6,7"
+      },
+      "periodos_por_pedido": 12,
+      "zeros_sem_valor": [
+        "GB",
+        "XU"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0001400&lang=PT&Dim2=MUNDO&Dim3=T",
+    "escala": 1e-06
+  },
+  "datas": {
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-10",
+    "recolhido_em": "2026-12-10T13:17:28Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-01-11"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1993-01",
+      "valor": 984.218635,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-02",
+      "valor": 972.616386,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-03",
+      "valor": 1180.384227,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-04",
+      "valor": 1045.897218,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-05",
+      "valor": 1031.43901,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-06",
+      "valor": 1109.042234,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-07",
+      "valor": 1329.802942,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-08",
+      "valor": 713.383873,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-09",
+      "valor": 1142.044347,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-10",
+      "valor": 1190.287061,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-11",
+      "valor": 1241.651979,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1993-12",
+      "valor": 1144.088977,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-01",
+      "valor": 1193.184615,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-02",
+      "valor": 1166.527118,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-03",
+      "valor": 1418.327156,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-04",
+      "valor": 1160.020157,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-05",
+      "valor": 1329.260022,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-06",
+      "valor": 1347.732805,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-07",
+      "valor": 1520.547291,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-08",
+      "valor": 912.458754,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-09",
+      "valor": 1438.277669,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-10",
+      "valor": 1403.836742,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-11",
+      "valor": 1562.829651,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1994-12",
+      "valor": 1294.813044,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-01",
+      "valor": 1432.317951,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-02",
+      "valor": 1375.364131,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-03",
+      "valor": 1653.593869,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-04",
+      "valor": 1231.901168,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-05",
+      "valor": 1502.083753,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-06",
+      "valor": 1590.331884,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-07",
+      "valor": 1595.915972,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-08",
+      "valor": 1048.360503,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-09",
+      "valor": 1527.766549,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-10",
+      "valor": 1658.010534,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-11",
+      "valor": 1729.879351,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1995-12",
+      "valor": 1453.512704,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-01",
+      "valor": 1557.61257,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-02",
+      "valor": 1598.474676,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-03",
+      "valor": 1741.010926,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-04",
+      "valor": 1556.943942,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-05",
+      "valor": 1749.895272,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-06",
+      "valor": 1562.974205,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-07",
+      "valor": 1884.305427,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-08",
+      "valor": 1097.777432,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-09",
+      "valor": 1587.473841,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-10",
+      "valor": 1820.370942,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-11",
+      "valor": 1679.28017,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1996-12",
+      "valor": 1486.757248,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-01",
+      "valor": 1676.905787,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-02",
+      "valor": 1626.016973,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-03",
+      "valor": 1736.113998,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-04",
+      "valor": 1766.327893,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-05",
+      "valor": 1709.228946,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-06",
+      "valor": 1862.573296,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-07",
+      "valor": 2145.535693,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-08",
+      "valor": 1214.828451,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-09",
+      "valor": 1797.130122,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-10",
+      "valor": 2142.153653,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-11",
+      "valor": 1963.574091,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1997-12",
+      "valor": 1754.767521,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-01",
+      "valor": 1792.367223,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-02",
+      "valor": 1795.025705,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-03",
+      "valor": 2088.937241,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-04",
+      "valor": 1968.431039,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-05",
+      "valor": 1947.981238,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-06",
+      "valor": 1938.901893,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-07",
+      "valor": 2299.140831,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-08",
+      "valor": 1230.251065,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-09",
+      "valor": 1933.439196,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-10",
+      "valor": 2086.440584,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-11",
+      "valor": 2018.375366,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1998-12",
+      "valor": 1730.926316,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-01",
+      "valor": 1821.739262,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-02",
+      "valor": 1806.46964,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-03",
+      "valor": 2115.972933,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-04",
+      "valor": 1925.624435,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-05",
+      "valor": 1976.35302,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-06",
+      "valor": 1971.04113,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-07",
+      "valor": 2289.354535,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-08",
+      "valor": 1361.26234,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-09",
+      "valor": 2061.906283,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-10",
+      "valor": 2149.212599,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-11",
+      "valor": 2224.672272,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "1999-12",
+      "valor": 2007.086826,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-01",
+      "valor": 2104.895591,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-02",
+      "valor": 2220.932145,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-03",
+      "valor": 2280.765198,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-04",
+      "valor": 1867.028107,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-05",
+      "valor": 2286.710203,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-06",
+      "valor": 2383.578661,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-07",
+      "valor": 2500.683567,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-08",
+      "valor": 1723.822693,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-09",
+      "valor": 2392.677388,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-10",
+      "valor": 2529.292188,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-11",
+      "valor": 2619.535586,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2000-12",
+      "valor": 2304.842147,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-01",
+      "valor": 2313.22857,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-02",
+      "valor": 2235.261989,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-03",
+      "valor": 2550.670164,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-04",
+      "valor": 2244.268002,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-05",
+      "valor": 2544.79424,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-06",
+      "valor": 2437.599847,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-07",
+      "valor": 2581.604992,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-08",
+      "valor": 1628.019537,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-09",
+      "valor": 2169.246417,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-10",
+      "valor": 2558.843141,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-11",
+      "valor": 2453.611937,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2001-12",
+      "valor": 2141.708783,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-01",
+      "valor": 2261.937573,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-02",
+      "valor": 2212.532741,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-03",
+      "valor": 2408.618392,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-04",
+      "valor": 2502.108227,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-05",
+      "valor": 2522.942779,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-06",
+      "valor": 2368.440249,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-07",
+      "valor": 2687.171345,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-08",
+      "valor": 1707.880049,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-09",
+      "valor": 2353.394588,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-10",
+      "valor": 2738.438105,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-11",
+      "valor": 2512.897473,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2002-12",
+      "valor": 2184.488769,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-01",
+      "valor": 2452.955833,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-02",
+      "valor": 2422.54438,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-03",
+      "valor": 2512.284554,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-04",
+      "valor": 2405.356178,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-05",
+      "valor": 2519.657401,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-06",
+      "valor": 2314.854044,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-07",
+      "valor": 2829.281289,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-08",
+      "valor": 1673.536685,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-09",
+      "valor": 2498.334805,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-10",
+      "valor": 2751.264498,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-11",
+      "valor": 2598.88471,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2003-12",
+      "valor": 2281.318687,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-01",
+      "valor": 2402.513906,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-02",
+      "valor": 2353.799879,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-03",
+      "valor": 2767.925225,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-04",
+      "valor": 2581.654303,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-05",
+      "valor": 2677.955889,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-06",
+      "valor": 2623.513216,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-07",
+      "valor": 2892.637223,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-08",
+      "valor": 1766.62134,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-09",
+      "valor": 2697.057295,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-10",
+      "valor": 2785.017934,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-11",
+      "valor": 2830.227016,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2004-12",
+      "valor": 2541.174358,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-01",
+      "valor": 2454.109466,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-02",
+      "valor": 2497.994889,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-03",
+      "valor": 2627.597232,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-04",
+      "valor": 2572.437516,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-05",
+      "valor": 2586.69507,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-06",
+      "valor": 2696.568221,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-07",
+      "valor": 2760.050684,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-08",
+      "valor": 1954.33393,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-09",
+      "valor": 2854.576522,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-10",
+      "valor": 2760.423201,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-11",
+      "valor": 2856.616181,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2005-12",
+      "valor": 2515.681453,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-01",
+      "valor": 2691.4105,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-02",
+      "valor": 2649.90352,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-03",
+      "valor": 3240.973741,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-04",
+      "valor": 2598.798093,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-05",
+      "valor": 3199.881236,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-06",
+      "valor": 3186.104059,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-07",
+      "valor": 3174.189398,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-08",
+      "valor": 2446.38104,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-09",
+      "valor": 3123.923917,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-10",
+      "valor": 3201.557039,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-11",
+      "valor": 3306.763179,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2006-12",
+      "valor": 2820.58775,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-01",
+      "valor": 3141.146575,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-02",
+      "valor": 3016.210312,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-03",
+      "valor": 3519.008531,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-04",
+      "valor": 2990.541077,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-05",
+      "valor": 3342.071812,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-06",
+      "valor": 3402.98944,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-07",
+      "valor": 3486.575486,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-08",
+      "valor": 2486.105301,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-09",
+      "valor": 3184.424716,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-10",
+      "valor": 3485.713636,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-11",
+      "valor": 3443.952816,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2007-12",
+      "valor": 2795.321842,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-01",
+      "valor": 3405.719108,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-02",
+      "valor": 3461.716431,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-03",
+      "valor": 3359.139746,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-04",
+      "valor": 3484.320305,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-05",
+      "valor": 3381.691787,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-06",
+      "valor": 3365.378325,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-07",
+      "valor": 3894.48646,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-08",
+      "valor": 2438.279334,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-09",
+      "valor": 3344.715397,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-10",
+      "valor": 3334.052939,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-11",
+      "valor": 2975.221174,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2008-12",
+      "valor": 2402.625192,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-01",
+      "valor": 2453.561282,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-02",
+      "valor": 2403.903905,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-03",
+      "valor": 2643.516435,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-04",
+      "valor": 2513.575905,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-05",
+      "valor": 2562.23024,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-06",
+      "valor": 2696.696931,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-07",
+      "valor": 3112.782928,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-08",
+      "valor": 2035.28393,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-09",
+      "valor": 2840.634438,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-10",
+      "valor": 2992.535915,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-11",
+      "valor": 2929.192169,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2009-12",
+      "valor": 2512.849324,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-01",
+      "valor": 2644.134191,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-02",
+      "valor": 2769.034173,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-03",
+      "valor": 3371.516911,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-04",
+      "valor": 3020.033512,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-05",
+      "valor": 3117.563833,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-06",
+      "valor": 3195.763607,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-07",
+      "valor": 3440.629456,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-08",
+      "valor": 2548.311681,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-09",
+      "valor": 3335.800305,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-10",
+      "valor": 3300.147768,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-11",
+      "valor": 3340.39715,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2010-12",
+      "valor": 3184.573921,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-01",
+      "valor": 3195.714314,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-02",
+      "valor": 3364.39085,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-03",
+      "valor": 3806.046456,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-04",
+      "valor": 3468.148834,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-05",
+      "valor": 3764.604853,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-06",
+      "valor": 3639.136671,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-07",
+      "valor": 3830.798006,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-08",
+      "valor": 2947.68401,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-09",
+      "valor": 3816.11701,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-10",
+      "valor": 3818.787063,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-11",
+      "valor": 3902.149373,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2011-12",
+      "valor": 3274.455952,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-01",
+      "valor": 3593.402818,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-02",
+      "valor": 3783.201655,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-03",
+      "valor": 4139.118366,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-04",
+      "valor": 3538.484399,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-05",
+      "valor": 4027.961211,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-06",
+      "valor": 3966.654797,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-07",
+      "valor": 4065.672782,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-08",
+      "valor": 3326.478237,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-09",
+      "valor": 3580.720188,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-10",
+      "valor": 4040.390061,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-11",
+      "valor": 3915.316277,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2012-12",
+      "valor": 3235.614837,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-01",
+      "valor": 3810.579222,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-02",
+      "valor": 3662.226109,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-03",
+      "valor": 3984.504294,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-04",
+      "valor": 4083.648058,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-05",
+      "valor": 4243.873385,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-06",
+      "valor": 3933.513273,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-07",
+      "valor": 4378.132057,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-08",
+      "valor": 3319.399358,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-09",
+      "valor": 3933.887064,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-10",
+      "valor": 4239.557506,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-11",
+      "valor": 4161.085141,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2013-12",
+      "valor": 3552.507852,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-01",
+      "valor": 3920.120445,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-02",
+      "valor": 3814.211693,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-03",
+      "valor": 3939.885042,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-04",
+      "valor": 3880.385653,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-05",
+      "valor": 4079.076272,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-06",
+      "valor": 4183.006506,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-07",
+      "valor": 4481.146853,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-08",
+      "valor": 3235.340809,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-09",
+      "valor": 4067.480864,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-10",
+      "valor": 4636.64174,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-11",
+      "valor": 4125.290223,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2014-12",
+      "valor": 3691.109544,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-01",
+      "valor": 3759.332416,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-02",
+      "valor": 3941.27228,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-03",
+      "valor": 4388.098555,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-04",
+      "valor": 4223.772116,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-05",
+      "valor": 4223.407973,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-06",
+      "valor": 4538.884272,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-07",
+      "valor": 4689.01064,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-08",
+      "valor": 3302.743251,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-09",
+      "valor": 4123.314912,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-10",
+      "valor": 4495.968004,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-11",
+      "valor": 4315.511089,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2015-12",
+      "valor": 3632.685855,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-01",
+      "valor": 3657.326353,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-02",
+      "valor": 4010.811839,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-03",
+      "valor": 4223.597699,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-04",
+      "valor": 4114.779184,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-05",
+      "valor": 4197.454841,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-06",
+      "valor": 4463.097769,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-07",
+      "valor": 4462.716347,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-08",
+      "valor": 3462.725752,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-09",
+      "valor": 4392.181764,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-10",
+      "valor": 4327.349028,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-11",
+      "valor": 4663.945575,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2016-12",
+      "valor": 4062.855079,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-01",
+      "valor": 4337.480669,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-02",
+      "valor": 4347.631444,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-03",
+      "valor": 5228.057695,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-04",
+      "valor": 4110.560286,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-05",
+      "valor": 4855.699808,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-06",
+      "valor": 4740.410954,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-07",
+      "valor": 4661.074966,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-08",
+      "valor": 3953.114115,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-09",
+      "valor": 4645.53485,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-10",
+      "valor": 4867.052438,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-11",
+      "valor": 5202.207745,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2017-12",
+      "valor": 4069.162727,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-01",
+      "valor": 4756.80233,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-02",
+      "valor": 4589.467812,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-03",
+      "valor": 4933.902749,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-04",
+      "valor": 4841.397561,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-05",
+      "valor": 5166.409571,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-06",
+      "valor": 5165.490664,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-07",
+      "valor": 5312.246617,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-08",
+      "valor": 4034.938075,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-09",
+      "valor": 4694.752793,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-10",
+      "valor": 5167.459574,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-11",
+      "valor": 4830.170915,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2018-12",
+      "valor": 4356.952957,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-01",
+      "valor": 4957.591851,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-02",
+      "valor": 4851.51024,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-03",
+      "valor": 5174.195724,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-04",
+      "valor": 4987.542051,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-05",
+      "valor": 5591.267388,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-06",
+      "valor": 4743.102219,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-07",
+      "valor": 5400.877215,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-08",
+      "valor": 3824.882656,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-09",
+      "valor": 4991.639352,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-10",
+      "valor": 5574.24499,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-11",
+      "valor": 5219.442994,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2019-12",
+      "valor": 4586.513264,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-01",
+      "valor": 5131.792879,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-02",
+      "valor": 4861.690406,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-03",
+      "valor": 4492.618008,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-04",
+      "valor": 2919.718969,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-05",
+      "valor": 3426.579716,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-06",
+      "valor": 4240.158587,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-07",
+      "valor": 5032.500415,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-08",
+      "valor": 3742.406916,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-09",
+      "valor": 5011.103145,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-10",
+      "valor": 5449.234842,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-11",
+      "valor": 5194.662683,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2020-12",
+      "valor": 4254.925998,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-01",
+      "valor": 4615.57014,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-02",
+      "valor": 4987.340594,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-03",
+      "valor": 5848.076521,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-04",
+      "valor": 5341.213136,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-05",
+      "valor": 5310.62253,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-06",
+      "valor": 5143.561293,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-07",
+      "valor": 5579.655004,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-08",
+      "valor": 4357.80492,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-09",
+      "valor": 5491.776007,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-10",
+      "valor": 5567.918094,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-11",
+      "valor": 6060.49556,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2021-12",
+      "valor": 5314.491489,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-01",
+      "valor": 5624.859032,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-02",
+      "valor": 5985.085819,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-03",
+      "valor": 6621.305549,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-04",
+      "valor": 6202.207386,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-05",
+      "valor": 7472.921431,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-06",
+      "valor": 7058.334791,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-07",
+      "valor": 7161.533846,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-08",
+      "valor": 5769.953602,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-09",
+      "valor": 6873.44034,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-10",
+      "valor": 6703.496341,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-11",
+      "valor": 7148.597273,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2022-12",
+      "valor": 5781.002961,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-01",
+      "valor": 6380.675798,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-02",
+      "valor": 6406.086749,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-03",
+      "valor": 7837.672104,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-04",
+      "valor": 5962.508205,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-05",
+      "valor": 6915.555318,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-06",
+      "valor": 6886.346721,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-07",
+      "valor": 6405.418717,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-08",
+      "valor": 5316.331536,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-09",
+      "valor": 6174.790253,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-10",
+      "valor": 6335.737925,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-11",
+      "valor": 6923.247731,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2023-12",
+      "valor": 5795.790336,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-01",
+      "valor": 6323.179749,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-02",
+      "valor": 6504.779607,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-03",
+      "valor": 6777.039193,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-04",
+      "valor": 6853.884634,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-05",
+      "valor": 6831.919986,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-06",
+      "valor": 6551.581826,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-07",
+      "valor": 7882.041009,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-08",
+      "valor": 5164.270017,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-09",
+      "valor": 6333.358193,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-10",
+      "valor": 7245.707982,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-11",
+      "valor": 6781.71205,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2024-12",
+      "valor": 5645.594514,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-01",
+      "valor": 6980.412519,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-02",
+      "valor": 7187.100601,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-03",
+      "valor": 6715.054242,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-04",
+      "valor": 6340.658442,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-05",
+      "valor": 6913.776267,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-06",
+      "valor": 6514.573212,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-07",
+      "valor": 6947.732955,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-08",
+      "valor": 5021.906856,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-09",
+      "valor": 7200.550867,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-10",
+      "valor": 6813.823727,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-11",
+      "valor": 6679.405221,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2025-12",
+      "valor": 5652.560322,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-01",
+      "valor": 5965.056138,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 6113.571921,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor": 7459.2958,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 7352.455588,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor": 7212.06506,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor": 7113.227923,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 7456.724207,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T12:50:01Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 5329.784562,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-09T22:53:56Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 7597.335762,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-09T16:34:12Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 7982.810724,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-10T13:17:28Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2026-04",
+      "valor_anterior": 7363.223954,
+      "valor_novo": 7352.455588,
+      "detetada_em": "2026-10-09T22:53:56Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 7288.174358,
+      "valor_novo": 7242.333267,
+      "detetada_em": "2026-10-09T22:53:56Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor_anterior": 7210.301329,
+      "valor_novo": 7158.320637,
+      "detetada_em": "2026-10-09T22:53:56Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 7402.656058,
+      "valor_novo": 7487.156149,
+      "detetada_em": "2026-10-09T22:53:56Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 7242.333267,
+      "valor_novo": 7212.06506,
+      "detetada_em": "2026-11-09T16:34:12Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor_anterior": 7158.320637,
+      "valor_novo": 7129.8169,
+      "detetada_em": "2026-11-09T16:34:12Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 7487.156149,
+      "valor_novo": 7464.953489,
+      "detetada_em": "2026-11-09T16:34:12Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 5361.948299,
+      "valor_novo": 5326.843075,
+      "detetada_em": "2026-11-09T16:34:12Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor_anterior": 7129.8169,
+      "valor_novo": 7113.227923,
+      "detetada_em": "2026-12-10T13:17:28Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 7464.953489,
+      "valor_novo": 7456.724207,
+      "detetada_em": "2026-12-10T13:17:28Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 5326.843075,
+      "valor_novo": 5329.784562,
+      "detetada_em": "2026-12-10T13:17:28Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor_anterior": 7609.58638,
+      "valor_novo": 7597.335762,
+      "detetada_em": "2026-12-10T13:17:28Z"
+    }
+  ],
+  "assinatura_fonte": "d7ffca0440e8ea57"
+}

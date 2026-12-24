@@ -1,0 +1,52 @@
+/* O mapa do tempo (components/meteorologia/mapa): telas com os comandos por cima, em vidro azul-escuro nos dois temas */
+div.mm { --vidro: rgb(11 27 56 / 0.86); --letra: #f3f8ff; --letra-2: #bcd0ec; position: relative; isolation: isolate; overflow: hidden; background: #b9d3ea; color: var(--letra); }
+.mm-tela { position: relative; height: clamp(520px, calc(100svh - 128px), 860px); overflow: hidden; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -3px; }
+.mm[data-baixo] .mm-tela { height: clamp(440px, 64svh, 620px); }
+/* Sem os campos da previsão não há mapa: fica só a frase, sem um vazio do tamanho do ecrã */
+.mm[data-falhou] .mm-tela, .mm[data-falhou][data-baixo] .mm-tela { height: 180px; } .mm[data-falhou] > :not(.mm-tela):not(.mm-espera) { display: none; }
+.mm[data-cheio] .mm-tela { height: 100vh; }
+.mm-tela[data-perto] { touch-action: none; cursor: grab; } .mm-tela[data-perto]:active { cursor: grabbing; }
+.mm-tela canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s linear; } .mm[data-pronto] .mm-tela canvas { opacity: 1; }
+.mm-balao { position: absolute; left: 0; top: 0; z-index: 3; display: grid; padding: 7px 12px 8px; border-radius: 14px; background: var(--vidro); color: var(--letra); font-size: 0.85rem; line-height: 1.25; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.12s linear; } .mm-balao[data-visivel] { opacity: 1; }
+.mm-balao b { font-size: 1.03rem; font-weight: 600; font-variant-numeric: tabular-nums; } .mm-balao span { color: var(--letra-2); } .mm-balao span:empty { display: none; }
+.mm-espera { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: #17335f; font-weight: 560; pointer-events: none; }
+.mm button { font: inherit; cursor: pointer; } .mm button:focus-visible, .mm input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.mm-camadas { position: absolute; z-index: 2; left: 16px; top: 16px; display: grid; padding: 5px; border-radius: 26px; background: var(--vidro); }
+.mm-camadas button { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 14px 0 10px; border: 0; border-radius: 15px; background: none; color: var(--letra-2); font-size: 0.92rem; text-align: left; transition: background-color 0.16s, color 0.16s; }
+.mm-camadas button:hover { color: #fff; background: rgb(255 255 255 / 0.1); } .mm-camadas button[aria-checked="true"] { background: #fff; color: #10264d; font-weight: 570; } .mm-camadas button:active { scale: 0.97; }
+.mm-lado { position: absolute; z-index: 2; right: 16px; top: 16px; display: grid; gap: 8px; } .mm-lado > div { display: grid; border-radius: 19px; overflow: hidden; background: var(--vidro); }
+.mm-lado button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; background: none; color: var(--letra); transition: background-color 0.16s; } .mm-lado button:hover:not(:disabled) { background: rgb(255 255 255 / 0.14); } .mm-lado button:disabled { color: rgb(255 255 255 / 0.35); cursor: default; } .mm-lado button + button { border-top: 1px solid rgb(255 255 255 / 0.14); }
+.mm-lado svg { fill: none; stroke: currentColor; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+.mm-topo { position: absolute; z-index: 2; left: 158px; right: 74px; top: 16px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; pointer-events: none; } .mm-topo > * { pointer-events: auto; }
+.mm-regioes { display: flex; gap: 2px; padding: 4px; border-radius: 19px; background: var(--vidro); } .mm-regioes button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 13px; background: none; color: var(--letra-2); font-size: 0.88rem; } .mm-regioes button:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
+
+.mm-painel { position: absolute; z-index: 2; inset: auto 16px 34px; display: grid; grid-template-columns: minmax(200px, auto) minmax(0, 1fr) minmax(180px, 280px); align-items: center; gap: 10px 30px; padding: 10px 22px 9px 20px; border-radius: 28px; background: var(--vidro); }
+.mm-quando { margin: 0; font-size: 1rem; line-height: 1.2; color: var(--letra-2); white-space: nowrap; } .mm-quando b { margin-right: 5px; font-size: 1.443rem; font-weight: 620; color: #fff; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.mm-explica { margin: 0; max-width: 46ch; padding: 10px 14px; border-radius: 19px; background: var(--vidro); font-size: 0.88rem; line-height: 1.35; color: var(--letra-2); }
+.mm-medido { min-height: 42px; padding: 3px 15px; border: 0; border-radius: 19px; background: var(--vidro); color: var(--letra); font-size: 0.88rem !important; } .mm-medido:hover { background: rgb(30 56 104 / 0.92); } .mm-medido[aria-pressed="true"] { background: #fff; color: #10264d; font-weight: 570; }
+.mm-tempo { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 16px; }
+.mm-andar { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #fff; color: #10264d; transition: scale 0.14s; } .mm-andar:hover { scale: 1.06; } .mm-andar:active { scale: 0.94; } .mm-andar svg { fill: currentColor; }
+.mm-regua { position: relative; padding-bottom: 20px; }
+.mm-regua input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 0; background: none; cursor: pointer; touch-action: none; }
+.mm-regua input::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #8ec5ff var(--p), rgb(255 255 255 / 0.26) var(--p)); } .mm-regua input::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #8ec5ff var(--p), rgb(255 255 255 / 0.26) var(--p)); }
+.mm-regua input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); } .mm-regua input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
+.mm-dias { position: absolute; inset: auto 10px 0; height: 20px; font-size: 0.8rem; color: var(--letra-2); } .mm-dias span { position: absolute; white-space: nowrap; padding-left: 5px; border-left: 1px solid rgb(255 255 255 / 0.4); line-height: 1.1; } .mm[data-camada="satelite"] .mm-dias span { translate: -50%; padding: 0; border: 0; } .mm[data-camada="satelite"] .mm-dias span:first-child { translate: 0; } .mm[data-camada="satelite"] .mm-dias span:last-child { translate: -100%; }
+.mm-legenda { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; align-items: center; } .mm-legenda i { height: 11px; border-radius: 4px; background-color: #dbe6ef !important; } .mm-legenda small { grid-row: 1; grid-column: 2; font-size: 0.84rem; color: var(--letra-2); } .mm-legenda div { position: relative; height: 15px; font-size: 0.79rem; color: var(--letra); font-variant-numeric: tabular-nums; } .mm-legenda div span { position: absolute; translate: -50%; } .mm-legenda div span:first-child { translate: 0; margin-left: -1px; }
+.mm-fonte { position: absolute; z-index: 2; right: 18px; bottom: 9px; margin: 0; font-size: 0.78rem; color: #14264a; } .mm-fonte a { color: inherit; } .mm[data-camada="satelite"] .mm-fonte { color: #e2efff; }
+
+@media (max-width: 1099px) { .mm-painel { grid-template-columns: minmax(0, 1fr) minmax(170px, 260px); } .mm-tempo { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 799px) {
+  /* No telemóvel os comandos ficam por cima e por baixo do mapa, sem o tapar */
+  .mm { display: flex; flex-direction: column; background: #0f2650; } .mm-camadas { order: 0; position: static; display: flex; gap: 2px; padding: 8px 12px; border-radius: 0; background: none; overflow-x: auto; scrollbar-width: none; } .mm-camadas::-webkit-scrollbar { display: none; }
+  .mm-camadas button { flex: none; min-height: 40px; gap: 7px; padding: 0 13px 0 9px; border-radius: 999px; }
+  .mm-tela { order: 1; height: min(58svh, 520px); background: #b9d3ea; } .mm[data-baixo] .mm-tela { height: min(52svh, 440px); } .mm[data-cheio] .mm-tela { flex: 1; height: auto; }
+  .mm-topo { left: 62px; right: 10px; top: 66px; justify-content: flex-end; } .mm-regioes button { min-height: 36px; padding: 0 10px; font-size: 0.84rem; } .mm-regioes button:first-child, .mm-explica { display: none; } .mm-medido { min-height: 38px; }
+  .mm-lado { top: auto; bottom: auto; left: 10px; right: auto; top: 66px; } .mm-inteiro { display: none !important; }
+  .mm-painel { order: 2; position: static; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 16px 6px; border-radius: 0; background: none; } .mm-tempo { grid-row: auto; } .mm-legenda { grid-row: 3; }
+  .mm-fonte { order: 3; position: static; padding: 4px 16px 14px; color: var(--letra-2); }
+}
+@media (prefers-reduced-motion: reduce) { .mm-tela canvas, .mm-balao { transition: none; } }
+/* Num dia com pouco espaço na linha fica só o nome dele; sem espaço para isso, só o traço */
+.mm-dias .mm-dia { container-type: inline-size; height: 1.1em; } .mm-dia :is(b, i) { font: inherit; font-style: normal; } .mm-dia i { display: none; }
+@container (max-width: 70px) { .mm-dia b { display: none; } .mm-dia i { display: inline; } } @container (max-width: 52px) { .mm-dia i { display: none; } }

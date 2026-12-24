@@ -1,0 +1,2 @@
+/* Pontos no mapa do Continente (PontosMapa.tsx) */
+.pmp { min-width: 0; } .pmp-terra { fill: var(--superficie-2); stroke: var(--linha); stroke-width: 0.8; } .pmp-alvo { fill: transparent; } .pmp-pontos { fill: none; stroke-linecap: round; stroke-width: calc(var(--r) * var(--zoom-p, 1) * 1px); pointer-events: none; transition: opacity 0.3s; } .pmp-marca { fill: none; stroke: var(--tinta); stroke-linecap: round; stroke-width: calc(8px * var(--zoom-p, 1)); pointer-events: none; }

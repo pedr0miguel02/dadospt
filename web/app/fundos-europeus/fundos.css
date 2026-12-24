@@ -1,0 +1,93 @@
+/* Fundos europeus */
+.fu-programas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px 48px; margin-top: 8px; }
+.fu-programa { display: grid; gap: 12px; align-content: start; }
+.fu-programa h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.325rem; letter-spacing: -0.01em; }
+.fu-programa .governo-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fu-programa { container-type: inline-size; }
+.fu-programa .governo-numeros { grid-template-columns: 1.25fr 1.15fr 0.95fr; }
+.fu-programa .governo-numeros dd:not(.numero-nota) { font-size: clamp(1.35rem, 6.2cqi, 2.1rem); }
+.fu-programa .governo-numeros > div { padding-inline: 14px 8px; min-width: 0; } .fu-programa .governo-numeros > div:first-child { padding-left: 0; }
+.fu-programa > .fu-barra { height: 14px; }
+
+.fu-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.fu-barra > span { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--azulejo) 30%, var(--superficie-2)); overflow: hidden; }
+.fu-barra > span > span { display: block; height: 100%; background: var(--azulejo); }
+.fu-legenda { margin-top: 10px; }
+/* As chaves das cores */
+.fu-legenda-pago, .fu-legenda-aprovado { display: inline-block; width: 12px; height: 12px; margin: 0 5px -1px 0; border-radius: 3px; } .fu-legenda-aprovado { margin-left: 14px; }
+.fu-legenda-pago { background: var(--azulejo); }
+.fu-legenda-aprovado { background: color-mix(in srgb, var(--azulejo) 30%, var(--superficie-2)); }
+
+.fu-barras li { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) 150px; }
+.fu-barras .ct-barras-nome { display: grid; gap: 1px; }
+.fu-barras .ct-barras-nome small { font-size: 0.74rem; color: var(--tinta-3); }
+.fu-ranking li { grid-template-columns: minmax(0, 1fr) 84px; }
+.fu-ranking li { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) 84px; gap: 4px 22px; }
+.fu-ranking .ct-ranking-nome { grid-column: 1; } .fu-ranking .ct-ranking-barra-fu { grid-column: 2; grid-row: 1; } .fu-ranking .ct-ranking-valor { grid-column: 3; }
+
+.fu-fundos { display: flex; gap: 3px; margin-top: 22px; }
+.fu-fundo { display: grid; align-content: start; gap: 2px; min-width: 120px; flex-basis: 0; padding: 12px 14px; border-top: 4px solid var(--azulejo); background: color-mix(in srgb, var(--azulejo) 8%, var(--superficie)); }
+.fu-fundo b { font-size: 1.027rem; font-weight: 600; }
+.fu-fundo span { font-size: 0.9rem; font-weight: 570; font-variant-numeric: tabular-nums; }
+.fu-fundo small { font-size: 0.74rem; color: var(--tinta-2); line-height: 1.35; }
+
+.fu-mapa-escolha { margin-bottom: 12px; }
+.fu-sub { font-size: 1.05rem; margin: 36px 0 12px; }
+.fu-tabela-cabeca { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 0 0 6px; font-size: 0.78rem; font-weight: 570; color: var(--tinta-2); border-bottom: 1px solid var(--linha); }
+.fu-mun-lista { display: grid; list-style: none; margin: 0; padding: 0; }
+.fu-mun-lista li { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6px 16px; padding: 9px 0; border-bottom: 1px solid var(--linha); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.fu-mun-nome a { color: var(--tinta); font-weight: 560; text-decoration: none; }
+.fu-mun-nome a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fu-mun-prog { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 2px 12px; }
+.fu-mun-rotulo { display: none; font-size: 0.74rem; font-weight: 570; color: var(--tinta-2); }
+.fu-mun-valor { display: grid; text-align: right; font-weight: 600; }
+.fu-mun-valor small { font-size: 0.72rem; font-weight: 400; color: var(--tinta-3); }
+
+@media (max-width: 760px) {
+  .fu-programa .governo-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fu-programa .governo-numeros > div:nth-child(3) { padding-left: 0; }
+  .fu-barras li { grid-template-columns: minmax(0, 1fr) 120px; }
+  .fu-barras .fu-barra { grid-column: 1 / -1; grid-row: 2; }
+  .fu-ranking li { grid-template-columns: minmax(0, 1fr) 84px; }
+  .fu-ranking .ct-ranking-barra-fu { grid-column: 1 / -1; grid-row: 2; } .fu-ranking .ct-ranking-valor { grid-column: 2; }
+  .fu-fundos { flex-direction: column; }
+  .fu-tabela-cabeca { display: none; }
+  .fu-mun-lista li { grid-template-columns: minmax(0, 1fr); }
+  .fu-mun-rotulo { display: block; font-size: 0.84rem; font-weight: 500; }
+  .fu-mun-lista li { gap: 9px; padding: 13px 0; } .fu-mun-nome { font-size: 1rem; }
+  .fu-mun-prog { grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; } .fu-mun-prog .fu-barra { grid-row: 2; grid-column: 1 / -1; }
+  .fu-mun-valor { display: flex; justify-content: flex-end; align-items: baseline; gap: 9px; font-size: 0.94rem; } .fu-mun-valor small { font-size: 0.8rem; } .fu-mun-valor small:last-child { display: none; }
+}
+
+/* Áreas do PRR em blocos proporcionais */
+.fu-blocos { margin: 4px 0 0; }
+.fu-blocos-area { position: relative; border-radius: 24px; overflow: hidden; background: var(--pedra); }
+.fu-blocos-alto { display: none; }
+.fu-bloco { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--pedra); overflow: hidden; color: #0a1626; transition: filter 0.15s ease; }
+.fu-bloco:hover { filter: brightness(1.08) saturate(1.05); }
+.fu-bloco.escuro { color: #fff; }
+.fu-bloco-nome { font-size: 0.86rem; font-weight: 570; line-height: 1.2; }
+.fu-bloco-valor { font-size: 1.086rem; font-weight: 600; line-height: 1.05; margin-top: auto; font-variant-numeric: tabular-nums; }
+.fu-bloco-pago { font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.fu-bloco.grande .fu-bloco-nome { font-size: 0.98rem; }
+.fu-bloco.grande .fu-bloco-valor { font-size: 1.9rem; }
+.fu-bloco.medio { padding: 7px 9px; }
+.fu-bloco.medio .fu-bloco-nome { font-size: 0.74rem; }
+.fu-bloco.medio .fu-bloco-valor { font-size: 1rem; }
+.fu-bloco.medio .fu-bloco-pago, .fu-bloco.pequeno > span { display: none; }
+.fu-blocos-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; font-size: 0.82rem; color: var(--tinta-2); }
+.fu-blocos-legenda-titulo { font-weight: 570; }
+.fu-blocos-legenda ul { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 0; padding: 0; }
+.fu-blocos-legenda li { display: flex; align-items: center; gap: 6px; }
+.fu-blocos-legenda-nota { flex-basis: 100%; color: var(--tinta-3); }
+.fu-lista { margin-top: 18px; }
+.fu-lista summary { cursor: pointer; font-weight: 570; color: var(--azulejo); }
+.fu-lista .ct-barras { margin-top: 12px; }
+@media (max-width: 760px) {
+  .fu-blocos-largo { display: none; }
+  .fu-blocos-alto { display: block; }
+  .fu-bloco { padding: 7px 8px; }
+  .fu-bloco.grande .fu-bloco-nome { font-size: 0.8rem; }
+  .fu-bloco.grande .fu-bloco-valor { font-size: 1.2rem; }
+  .fu-bloco.medio .fu-bloco-nome { font-size: 0.7rem; }
+  .fu-bloco.medio .fu-bloco-valor { font-size: 0.86rem; }
+}

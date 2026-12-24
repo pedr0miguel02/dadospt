@@ -1,0 +1,72 @@
+/* Contratos públicos */
+
+.ct-grupos { display: flex; gap: 3px; margin: 4px 0 22px; }
+.ct-grupo { display: grid; align-content: start; gap: 2px; min-width: 150px; flex-basis: 0; padding: 12px 14px; border-top: 4px solid var(--g); background: color-mix(in srgb, var(--g) 10%, var(--superficie)); }
+.ct-grupo[data-grupo="aberta"] { --g: var(--voto-favor); }
+.ct-grupo[data-grupo="limitada"] { --g: var(--azulejo); }
+.ct-grupo[data-grupo="acordo"] { --g: color-mix(in srgb, var(--voto-favor) 45%, var(--superficie-2)); }
+.ct-grupo[data-grupo="outros"] { --g: var(--tinta-3); }
+.ct-grupo b { font-size: 1.273rem; font-weight: 600; line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.ct-grupo span { font-size: 0.84rem; font-weight: 570; }
+.ct-grupo small { font-size: 0.76rem; color: var(--tinta-2); line-height: 1.35; }
+.ct-tabela { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.ct-tabela th, .ct-tabela td { padding: 8px 0; border-bottom: 1px solid var(--linha); text-align: right; font-variant-numeric: tabular-nums; }
+.ct-tabela th[scope="row"], .ct-tabela thead th:first-child { text-align: left; font-weight: 500; padding-right: 16px; }
+.ct-tabela thead th { font-size: 0.78rem; font-weight: 570; color: var(--tinta-2); border-bottom: 1px solid var(--linha); }
+.ct-tabela td { padding-left: 16px; white-space: nowrap; }
+
+.ct-barras, .ct-ranking { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.ct-barras li { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr) 130px; align-items: center; gap: 6px 18px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+.ct-barras-nome { font-size: 0.88rem; }
+.ct-barras-barra, .ct-ranking-barra, .ct-mun-barra { display: block; height: 10px; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
+.ct-barras-barra span, .ct-ranking-barra span, .ct-mun-barra span { display: block; height: 100%; border-radius: 3px; background: var(--azulejo); }
+.ct-barras-valor { display: grid; text-align: right; font-size: 0.88rem; font-weight: 570; font-variant-numeric: tabular-nums; }
+.ct-barras-valor small { font-size: 0.74rem; font-weight: 400; color: var(--tinta-3); }
+
+.ct-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 0 56px; }
+.ct-ranking li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 72px; align-items: center; gap: 4px 14px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+.ct-ranking-nome { grid-column: 2; grid-row: 1; display: grid; gap: 1px; font-size: 0.86rem; font-weight: 560; line-height: 1.3; min-width: 0; }
+.ct-ranking-nome small { font-size: 0.74rem; font-weight: 400; color: var(--tinta-3); }
+.ct-bola { display: grid; place-items: center; width: 40px; height: 40px; } .ct-bola i { aspect-ratio: 1; min-width: 5px; border-radius: 50%; background: var(--cat-1); } .ct-bola-emp i { background: var(--cat-2); }
+.ct-ranking-valor { grid-column: 3; grid-row: 1; text-align: right; font-size: 0.86rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.ct-maiores { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.ct-maiores li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 18px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.ct-maior-valor { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.ct-maior-texto { display: grid; gap: 3px; min-width: 0; }
+.ct-maior-texto a { color: var(--tinta); font-weight: 560; line-height: 1.35; text-decoration: none; }
+.ct-maior-texto a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ct-maior-texto small { font-size: 0.8rem; color: var(--tinta-2); line-height: 1.45; }
+
+.ct-procura input { min-width: 240px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.92rem; }
+.ct-procura input:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.ct-mun-lista { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.ct-mun-lista li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 96px 120px 170px; align-items: center; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.ct-mun-nome a { color: var(--tinta); font-weight: 560; text-decoration: none; }
+.ct-mun-nome a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ct-mun-valor { text-align: right; font-weight: 600; }
+.ct-mun-n, .ct-mun-ajuste { text-align: right; color: var(--tinta-2); font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .pagina-contratos .oe-numeros dd:not(.numero-nota) { font-size: 1.85rem; }
+  .ct-grupos { flex-direction: column; }
+  .ct-barras li { grid-template-columns: minmax(0, 1fr) 110px; }
+  .ct-barras-barra { grid-column: 1 / -1; grid-row: 2; }
+  .ct-maiores li { grid-template-columns: minmax(0, 1fr); }
+  .ct-mun-lista li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 11px 0; }
+  .ct-mun-barra { grid-column: 1 / -1; }
+  .ct-mun-barra { order: 1; } .ct-mun-n, .ct-mun-ajuste { order: 2; text-align: left; font-size: 0.86rem; } .ct-mun-ajuste { text-align: right; white-space: nowrap; }
+  .ct-mun-nome { font-size: 0.98rem; } .ct-mun-valor { font-size: 0.98rem; }
+  .ct-procura input { min-width: 0; width: 100%; }
+  .ct-tabela td:nth-child(2) { display: none; }
+  .ct-tabela thead th:nth-child(2) { display: none; }
+}
+
+
+.ct-municipios { display: grid; gap: 20px; } .ct-vazio { margin: 0; padding: 22px 0; border-top: 1px solid var(--linha); color: var(--tinta-2); }
+
+/* Cem euros em azulejos */
+.ct-cem { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 4px 0 34px; } .ct-cem > p { font-size: 1.06rem; color: var(--tinta-2); }
+.ct-cem-legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 28px; margin: 0; padding: 0; list-style: none; }
+.ct-cem-legenda li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 11px; align-items: center; align-content: start; } .ct-cem-legenda i { width: 16px; height: 16px; border-radius: 5px; }
+.ct-cem-legenda b { font-size: 1.6rem; line-height: 1.05; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; } .ct-cem-legenda span, .ct-cem-legenda small { grid-column: 2; } .ct-cem-legenda span { font-weight: 560; } .ct-cem-legenda small { font-size: 0.88rem; line-height: 1.35; color: var(--tinta-2); }

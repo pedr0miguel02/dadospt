@@ -1,0 +1,182 @@
+{
+  "id": "pt.transportes.autoestradas.el",
+  "slug": null,
+  "nome": "Autoestradas (Grécia)",
+  "pergunta": null,
+  "tema": "transportes",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Grécia",
+  "rotulo_categoria": null,
+  "explicacao": "Extensão da rede de autoestradas em Portugal, em quilómetros.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "km",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/road_if_motorwa/default/table?lang=pt",
+    "citacao": "Eurostat, Total length of motorways (road_if_motorwa) (Grécia)",
+    "codigo": {
+      "dataset": "road_if_motorwa",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "KM",
+        "tra_infr": "MWAY"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_if_motorwa?lang=EN&geo=EL&unit=KM&tra_infr=MWAY&sinceTimePeriod=1992"
+  },
+  "datas": {
+    "ultimo_periodo": "1992",
+    "publicado_pela_fonte": "2026-12-13T23:00:00+0100",
+    "recolhido_em": "2026-12-01T11:07:07Z",
+    "ultima_verificacao": "2026-12-21T06:17:58Z",
+    "ultima_tentativa": "2026-12-21T06:17:58Z",
+    "proxima_publicacao_esperada": "1995-05-15"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 1995-05-15; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "1970",
+      "valor": 65.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1975",
+      "valor": 76.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1979",
+      "valor": 86.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1981",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1982",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1983",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1984",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1985",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1986",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1987",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1988",
+      "valor": 91.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1989",
+      "valor": 120.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1990",
+      "valor": 190.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 225.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 280.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T11:07:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "7ed1b7b9916f28bb"
+}

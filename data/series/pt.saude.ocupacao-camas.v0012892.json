@@ -1,0 +1,87 @@
+{
+  "id": "pt.saude.ocupacao-camas.v0012892",
+  "slug": null,
+  "nome": "Ocupação das camas dos hospitais (indicador 0012892)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das camas",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0012892/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Taxa de ocupação das camas nos hospitais (%), INE, Inquérito aos hospitais (indicador 0012892)",
+    "codigo": {
+      "varcd": "0012892",
+      "dimensoes": {
+        "Dim2": "PT"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012892&lang=PT&Dim2=PT"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-14",
+    "recolhido_em": "2026-12-14T11:17:36Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2028-04-09"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2022",
+      "valor": 77.2,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 81.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 81.8,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 81.5,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-14T11:17:36Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2024",
+      "valor_anterior": 81.4,
+      "valor_novo": 81.8,
+      "detetada_em": "2026-12-14T11:17:36Z"
+    }
+  ],
+  "assinatura_fonte": "b470353ed788558a"
+}

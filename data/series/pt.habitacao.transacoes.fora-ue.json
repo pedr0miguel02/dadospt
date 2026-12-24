@@ -1,0 +1,486 @@
+{
+  "id": "pt.habitacao.transacoes.fora-ue",
+  "slug": null,
+  "nome": "Casas vendidas a compradores com domicílio fiscal: Fora da União Europeia",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Fora da União Europeia",
+  "rotulo_categoria": null,
+  "explicacao": "Total de alojamentos familiares, novos e usados, transacionados em cada trimestre, segundo as escrituras.",
+  "como_ler": "Valor trimestral: a soma dos quatro trimestres corresponde ao total de transações do ano.",
+  "como_ler_agregado": "Os totais incluem casas novas e usadas e não dizem nada sobre os preços, que estão nos indicadores Preço das casas e Preço por m² das casas vendidas.",
+  "vistas": [],
+  "unidade": "casas",
+  "casas": 0,
+  "agregacao": "soma",
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "trimestral",
+  "ajustada_sazonalidade": false,
+  "comparacao": "ano_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0012785/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Transações de alojamentos familiares, Estatísticas de preços da habitação (indicador 0012785) (Fora da União Europeia)",
+    "codigo": {
+      "varcd": "0012785",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "H1",
+        "Dim4": "T,1,2,3",
+        "Dim5": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012785&lang=PT&Dim2=PT&Dim3=H1&Dim4=3&Dim5=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2026-Q3",
+    "publicado_pela_fonte": "2026-12-23",
+    "recolhido_em": "2026-12-23T11:17:48Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-03-26",
+    "entrou_no_site": "2026-12-21T16:49:22Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2009-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2009-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2009-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2009-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2010-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2010-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2010-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2010-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2011-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2011-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2011-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2011-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2012-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2012-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2012-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2012-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2013-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2013-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2013-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2013-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2014-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2014-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2014-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2014-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2015-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2015-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2015-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2015-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2016-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2016-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2016-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2016-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2017-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2017-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2017-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2017-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2018-Q1",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2018-Q2",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2018-Q3",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2018-Q4",
+      "valor": null,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2019-Q1",
+      "valor": 586.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2019-Q2",
+      "valor": 603.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2019-Q3",
+      "valor": 611.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2019-Q4",
+      "valor": 669.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2020-Q1",
+      "valor": 745.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2020-Q2",
+      "valor": 516.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2020-Q3",
+      "valor": 665.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2020-Q4",
+      "valor": 697.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2021-Q1",
+      "valor": 626.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2021-Q2",
+      "valor": 753.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2021-Q3",
+      "valor": 1142.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2021-Q4",
+      "valor": 1845.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2022-Q1",
+      "valor": 1121.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2022-Q2",
+      "valor": 1228.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2022-Q3",
+      "valor": 1281.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2022-Q4",
+      "valor": 1280.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2023-Q1",
+      "valor": 1223.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2023-Q2",
+      "valor": 1361.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2023-Q3",
+      "valor": 1392.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2023-Q4",
+      "valor": 1390.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2024-Q1",
+      "valor": 1078.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2024-Q2",
+      "valor": 1222.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2024-Q3",
+      "valor": 1279.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2024-Q4",
+      "valor": 1312.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2025-Q1",
+      "valor": 989.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2025-Q2",
+      "valor": 995.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2025-Q3",
+      "valor": 1070.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2025-Q4",
+      "valor": 1001.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2026-Q1",
+      "valor": 847.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2026-Q2",
+      "valor": 944.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-21T16:49:22Z"
+    },
+    {
+      "periodo": "2026-Q3",
+      "valor": 1225.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-23T11:17:48Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "781643bb83e8e929"
+}

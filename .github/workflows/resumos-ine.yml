@@ -1,0 +1,161 @@
+# Cópia guardada de cada indicador do INE sem página própria (cerca de 6 700), para o site abrir
+# logo em vez de esperar pelo INE (ver pipeline/pipeline/resumos_ine.py). O site confirma no INE em
+# segundo plano; esta cópia só serve para não deixar o leitor à espera.
+#
+# Uma vez por dia, a seguir ao catálogo do INE (que diz quais o INE atualizou), até 40 minutos:
+# primeiro os que ainda não têm cópia (a primeira volta completa leva duas ou três corridas; pode
+# correr-se à mão em Actions), depois os que o INE atualizou, depois os de cópia mais antiga. Uma
+# vez por dia, e não de hora a hora, para poupar os minutos do GitHub Actions do repositório privado.
+# Como em dados.yml, dois trabalhos: "recolher" pede ao INE sem permissão para escrever no
+# repositório; "gravar" só recebe a pasta, confirma que é válida e faz o commit.
+
+name: Cópias do INE
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos a pedir cópias ao INE (até 170; a corrida diária usa 40)"
+        type: number
+        default: 40
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resumos-ine
+  cancel-in-progress: false
+
+jobs:
+  recolher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 205
+    permissions:
+      contents: read
+    outputs:
+      mudou: ${{ steps.copias.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.lock
+
+      - name: Instalar dependências (versões fixas, verificadas por hash)
+        run: pip install --require-hashes --no-deps -r pipeline/requirements.lock
+
+      - name: Pedir ao INE as cópias em falta ou antigas
+        id: copias
+        working-directory: pipeline
+        env:
+          CONTACTO_PROJETO: ${{ vars.CONTACTO_PROJETO }}
+          MINUTOS: ${{ inputs.minutos || 40 }}
+        run: |
+          minutos=$(( MINUTOS > 170 ? 170 : MINUTOS ))
+          python -m pipeline resumos-ine --minutos "$minutos"
+          # Valores por concelho, distrito e região dos mesmos indicadores (secções Concelhos,
+          # Distritos e Regiões do site; ver pipeline/pipeline/mapas_ine.py). Uma falha não estraga as cópias.
+          python -m pipeline mapas-ine --minutos 40 || echo "::warning::Os valores por território falharam; ficam os anteriores."
+          if [ -n "$(git status --porcelain -- ../data/ine ../data/mapas ../data/distritos)" ]; then
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Entregar a pasta ao passo seguinte
+        if: steps.copias.outputs.mudou == 'true'
+        run: |
+          mkdir -p data/mapas data/distritos
+          cd data
+          tar -czf "$RUNNER_TEMP/ine.tar.gz" ine $(ls mapas/ine.*.json distritos/ine.*.json 2>/dev/null)
+
+      - if: steps.copias.outputs.mudou == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: copias-ine-${{ github.run_id }}
+          path: ${{ runner.temp }}/ine.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  gravar:
+    needs: recolher
+    if: needs.recolher.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: copias-ine-${{ github.run_id }}
+          path: ${{ runner.temp }}/recebido
+
+      # Só entram ficheiros <código>.json, JSON válido, com menos de 2 MB, e nada mais.
+      - name: Verificar a pasta recebida
+        env:
+          RECEBIDO: ${{ runner.temp }}/recebido
+        run: |
+          mkdir -p "$RUNNER_TEMP/novo"
+          tar -xzf "$RECEBIDO/ine.tar.gz" -C "$RUNNER_TEMP/novo" --no-same-owner --no-same-permissions
+          cd "$RUNNER_TEMP/novo"
+          estranhos="$(find . -regextype posix-extended -mindepth 1 ! -path ./ine ! -path ./mapas ! -path ./distritos ! -regex '\./ine/[0-9]{7}\.json' ! -regex '\./(mapas|distritos)/ine\.[0-9]{7}(\.regioes)?\.json')"
+          if [ -n "$estranhos" ]; then
+            echo "::error::Ficheiros inesperados na pasta recebida"; echo "$estranhos" | head; exit 1
+          fi
+          python3 - <<'FIM'
+          import json, pathlib, sys
+          ficheiros = list(pathlib.Path("ine").glob("*.json"))
+          for f in ficheiros:
+              if f.is_symlink() or f.stat().st_size > 2_000_000:
+                  sys.exit(f"ficheiro inválido: {f}")
+              d = json.loads(f.read_text(encoding="utf-8"))
+              if not isinstance(d, dict) or d.get("codigo") != f.stem:
+                  sys.exit(f"conteúdo inesperado: {f}")
+          print(f"{len(ficheiros)} cópias")
+          territorio = list(pathlib.Path(".").glob("mapas/*.json")) + list(pathlib.Path(".").glob("distritos/*.json"))
+          for f in territorio:
+              if f.is_symlink() or f.stat().st_size > 2_000_000:
+                  sys.exit(f"ficheiro inválido: {f}")
+              d = json.loads(f.read_text(encoding="utf-8"))
+              if not isinstance(d, dict) or d.get("id") != f.stem:
+                  sys.exit(f"conteúdo inesperado: {f}")
+          print(f"{len(territorio)} ficheiros por território")
+          FIM
+
+      - name: Gravar as cópias
+        env:
+          GIT_AUTHOR_NAME: ${{ vars.AUTOR_NOME || 'github-actions[bot]' }}
+          GIT_AUTHOR_EMAIL: ${{ vars.AUTOR_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          rm -rf data/ine
+          cp -r "$RUNNER_TEMP/novo/ine" data/ine
+          # Os ficheiros por território dos indicadores sem página própria (ine.<código>.json) são
+          # substituídos todos; os das páginas próprias (pt.*) não se mexem.
+          mkdir -p data/mapas data/distritos
+          rm -f data/mapas/ine.*.json data/distritos/ine.*.json
+          if [ -d "$RUNNER_TEMP/novo/mapas" ]; then cp "$RUNNER_TEMP"/novo/mapas/*.json data/mapas/ 2>/dev/null || true; fi
+          if [ -d "$RUNNER_TEMP/novo/distritos" ]; then cp "$RUNNER_TEMP"/novo/distritos/*.json data/distritos/ 2>/dev/null || true; fi
+          git add -A data/ine data/mapas data/distritos
+          if git diff --cached --quiet; then
+            echo "Sem alterações."
+          else
+            git commit -m "dados: cópias do INE $(date -u +%Y-%m-%dT%H:%MZ)"
+            # Enviar com várias tentativas: outra recolha pode ter enviado entretanto (o pull junta as duas)
+            enviado=false
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --quiet && git push --quiet; then enviado=true; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            if [ "$enviado" != true ]; then echo "::error::Não foi possível enviar as cópias do INE ao fim de 5 tentativas."; exit 1; fi
+          fi

@@ -1,0 +1,221 @@
+{
+  "id": "pt.economia.exportacoes-bens.paises.es",
+  "slug": null,
+  "nome": "Exportações de bens de Portugal, destino: Espanha",
+  "pergunta": null,
+  "tema": "economia",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Espanha",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "milhões de euros",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0005720/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Exportações de bens por local de destino, total, anual (indicador 0005720); valores convertidos em milhões de euros (Espanha)",
+    "codigo": {
+      "varcd": "0005720",
+      "dimensoes": {
+        "Dim2": "AF,AL,DE,AD,AO,AI,AG,AR,DZ,AM,AW,SA,AU,AZ,BS,BD,BB,BH,BZ,BJ,BM,BY,BO,BQ,BW,BR,BN,BG,BF,BI,BT,BE,BA,CV,CM,KH,CA,KZ,XC,TD,CL,CN,CY,CZ,CO,KM,CG,KP,KR,CR,CI,HR,CU,CW,DK,DM,EG,SV,AE,EC,ER,SK,SI,ES,SZ,US,EE,ET,FJ,PH,FI,FR,GA,GH,GE,GI,GD,GL,GR,GU,GT,GY,GN,GQ,GW,GM,HT,HN,HK,HU,KY,CK,FK,FO,MP,MH,UM,SB,TC,VI,VG,ID,IQ,IE,XI,IR,IS,IL,IT,YE,JM,JP,DJ,JO,XK,KW,LA,LS,LV,LR,LI,LT,LU,LB,LY,MO,MK,MG,MV,ML,MT,MY,MW,MA,MR,MU,XL,MM,FM,MD,MN,MS,ME,MZ,MX,NA,NP,NI,NG,NU,NO,NC,NZ,NE,OM,PW,PS,PA,PG,PK,PY,NL,PE,PF,PL,KG,KI,KE,GB,XU,CF,CD,DO,RO,RW,RU,WS,AS,SH,LC,VA,SC,SN,SL,SG,SO,LK,SD,SS,SR,SE,CH,BL,KN,SM,SX,PM,ST,VC,XS,SY,TH,TW,TJ,TZ,IO,TF,TL,TG,TO,TK,TT,TN,TM,TR,TV,UA,UG,UY,UZ,VU,VE,VN,WF,ZW,ZM,ZA,AT,IN",
+        "Dim3": "T"
+      },
+      "lote_dim2": 60,
+      "periodos_por_pedido": 4,
+      "zeros_sem_valor": [
+        "GB",
+        "XU",
+        "XI"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0005720&lang=PT&Dim2=ES&Dim3=T",
+    "escala": 1e-06
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-08-07",
+    "recolhido_em": "2026-11-25T04:00:02Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-02-09"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": 5466.955655,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 5675.085503,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 6296.833787,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 7244.90355,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 8082.608625,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 8580.605399,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 10136.283154,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 10978.894577,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 10826.063867,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 8623.727161,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 10065.472889,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 10667.21971,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 10151.358731,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 11176.718813,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 11284.010333,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 12309.547767,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 12929.562009,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 13854.042929,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 14666.087736,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 14811.173123,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 13636.222146,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 17016.141443,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 20561.96948,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 19911.265853,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 20455.960548,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 20422.309265,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-25T04:00:02Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "0f994101ccf55784"
+}

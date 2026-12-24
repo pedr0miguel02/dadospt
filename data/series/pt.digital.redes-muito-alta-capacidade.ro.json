@@ -1,0 +1,133 @@
+{
+  "id": "pt.digital.redes-muito-alta-capacidade.ro",
+  "slug": null,
+  "nome": "Cobertura de internet de muito alta capacidade (Roménia)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Roménia",
+  "rotulo_categoria": null,
+  "explicacao": "Percentagem das habitações abrangidas por redes fixas de muito alta capacidade, como a fibra ótica até ao edifício ou redes de cabo de desempenho equivalente.",
+  "como_ler": "Mede a cobertura, isto é, a possibilidade de contratar o serviço, e não as casas que de facto o contratam. A meta da União Europeia é que todas as habitações estejam cobertas por redes de gigabit até 2030.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% das habitações",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": 100.0,
+    "rotulo": "Meta da UE para 2030"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_17_60/default/table?lang=pt",
+    "citacao": "Eurostat, High-speed internet coverage, by type of area (sdg_17_60), fixed very high capacity networks (VHCN), total, percentage of households (Roménia)",
+    "codigo": {
+      "dataset": "sdg_17_60",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "inet_tec": "VHCN_FX",
+        "terrtypo": "TOTAL",
+        "unit": "PC_HH"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_17_60?lang=EN&geo=RO&inet_tec=VHCN_FX&terrtypo=TOTAL&unit=PC_HH&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-06-17T23:00:00+0200",
+    "recolhido_em": "2026-10-07T22:22:41Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2027-06-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2019",
+      "valor": 68.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 75.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 87.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 95.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 95.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 95.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 96.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "5711607d1bdf7ffe"
+}

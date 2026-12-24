@@ -1,0 +1,161 @@
+# Resumo semanal das séries que falham há 3 dias ou mais e que não deixam a recolha "falhada"
+# (comparações com outros países, vistas, distritos: a página continua a mostrar o último valor
+# bom). Em vez de uma execução vermelha a cada hora, fica tudo numa só issue do GitHub:
+#
+# - se houver falhas e não houver issue aberta, abre uma (o GitHub avisa por email);
+# - se já houver, junta um comentário com a lista atual (também avisa);
+# - se já não houver falhas, fecha a issue.
+#
+# Além das séries, vê as outras recolhas (Parlamento, contratos, meteorologia, transportes…), que quando falham só
+# deixam um aviso nos registos: se a última leitura com sucesso for mais antiga do que o prazo de cada uma, entram na
+# mesma issue. (Em dez. 2026 a Assembleia passou a recusar os pedidos e só se deu por isso quatro dias depois.)
+#
+# Corre todos os dias de manhã: abre ou fecha a issue em qualquer dia, mas só junta comentários às segundas. Só lê
+# os dados; não muda o código nem os dados.
+
+name: Resumo das falhas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 7 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  resumir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/estado.json
+            data/autarquias
+            data/contratos
+            data/imi
+            data/meteorologia
+            data/paises
+            data/parlamento
+            data/temas
+            data/transportes
+          sparse-checkout-cone-mode: false
+
+      - name: Listar as falhas
+        id: lista
+        run: |
+          python3 - <<'FIM'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          agora = datetime.now(timezone.utc)
+          linhas = []
+          for s in json.load(open("data/estado.json", encoding="utf-8"))["series"]:
+              desde = (s.get("datas") or {}).get("falha_desde")
+              if not desde:
+                  continue
+              inicio = datetime.fromisoformat(desde.replace("Z", "+00:00"))
+              if agora - inicio < timedelta(days=3):
+                  continue
+              tipo = "série principal" if s.get("slug") else "secundária"
+              linhas.append(f"| `{s['id']}` | {s['nome']} | {tipo} | {s['fonte']} | {inicio:%Y-%m-%d} | {(s.get('mensagem_estado') or '').replace('|', '/')[:160]} |")
+          # As outras recolhas: ficheiro, campo com a data da última leitura e quantos dias pode ter
+          RECOLHAS = [
+              ("parlamento/legislatura.json", "ultima_verificacao", 3, "Parlamento (deputados, iniciativas e votações)"),
+              ("parlamento/legislatura.json", "atualizado", 21, "Parlamento (iniciativas e votações sem registos novos: o endereço guardado ainda serve?)"),
+              ("parlamento/agenda.json", "lido", 3, "Parlamento (agenda)"),
+              ("parlamento/comissoes.json", "lido", 3, "Parlamento (comissões)"),
+              ("parlamento/presidente.json", "atualizado", 3, "Parlamento (decretos e decisão do Presidente)"),
+              ("parlamento/escrutinio.json", "atualizado", 3, "Parlamento (perguntas ao Governo e petições)"),
+              ("parlamento/perfil.json", "atualizado", 3, "Parlamento (perfil dos deputados)"),
+              ("parlamento/orcamento.json", "atualizado", 3, "Parlamento (alterações ao Orçamento)"),
+              ("parlamento/diario-republica.json", "atualizado", 7, "Diário da República"),
+              ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
+              ("contratos/lupa.json", "atualizado", 21, "Contratos à lupa (Portal BASE)"),
+              ("contratos/concursos.json", "atualizado", 21, "Concursos abertos (Portal BASE)"),
+              ("contratos/alteracoes.json", "atualizado", 21, "Alterações a contratos (Portal BASE)"),
+              ("imi/taxas.json", "ultima_verificacao", 4, "Taxas de IMI (Portal das Finanças)"),
+              ("meteorologia/meteorologia.json", "atualizado", 2, "Meteorologia (IPMA)"),
+              ("meteorologia/qualidade-ar.json", "lido", 3, "Qualidade do ar"),
+              ("meteorologia/albufeiras.json", "lido", 7, "Albufeiras"),
+              ("autarquias/combustiveis.json", "atualizado", 3, "Preços dos combustíveis (DGEG)"),
+              ("autarquias/saude-hospitais.json", "atualizado", 7, "Hospitais do SNS"),
+              ("autarquias/alojamento-local.json", "lido", 7, "Alojamento local"),
+              ("autarquias/desemprego-registado.json", "verificado", 7, "Desemprego registado (IEFP)"),
+              ("paises/migracoes.json", "verificado", 7, "Migrações (Eurostat)"),
+              ("paises/numeros.json", "verificado", 14, "Países da UE"),
+              ("paises/orcamento-ue.json", "verificado", 21, "Orçamento da UE (Comissão Europeia)"),
+              ("paises/jovens-casa.json", "verificado", 21, "Os jovens e a casa (Eurostat e BCE)"),
+              ("paises/regioes.json", "verificado", 21, "Regiões da UE (Eurostat)"),
+              ("transportes/carris-metropolitana.json", "verificado", 7, "Transportes: Carris Metropolitana"),
+              ("transportes/metro-lisboa.json", "verificado", 7, "Transportes: Metro de Lisboa"),
+              ("parlamento/governos.json", "atualizado", 21, "Membros dos Governos (Portal do Governo)"),
+              # Lidas a prazo certo
+              ("temas/crime.json", "atualizado", 21, "Crime (INE)"),
+              ("temas/agua.json", "atualizado", 21, "Água da torneira (ERSAR e INE)"),
+              ("temas/cinema.json", "atualizado", 21, "Cinema (INE)"),
+              ("temas/tribunais.json", "atualizado", 21, "Tribunais (INE)"),
+              ("temas/ensaios-clinicos.json", "atualizado", 21, "Ensaios clínicos (Infarmed)"),
+              ("temas/minas.json", "atualizado", 21, "Minas e centrais elétricas (DGEG)"),
+              ("temas/desporto.json", "atualizado", 35, "Desporto (INE)"),
+              ("temas/poluentes-ar.json", "atualizado", 35, "Poluição do ar (Eurostat)"),
+              ("temas/estrangeiros.json", "atualizado", 75, "Estrangeiros por concelho (INE)"),
+              ("temas/chefes-governo.json", "atualizado", 75, "Chefes do Governo (Portal do Governo)"),
+              # Só mudam de data quando a fonte publica: o prazo é o intervalo habitual, com folga
+              ("temas/urgencias.json", "atualizado", 45, "Urgências (SNS)"),
+              ("temas/emergencia.json", "atualizado", 90, "Chamadas para o INEM (SNS)"),
+              ("temas/medicamentos.json", "atualizado", 90, "Medicamentos (SNS); as reações adversas juntam-se à mão"),
+              ("temas/internamentos.json", "atualizado", 180, "Internamentos (SNS)"),
+              ("temas/tribunal-contas.json", "atualizado", 120, "Relatórios do Tribunal de Contas"),
+              ("temas/cursos.json", "atualizado", 430, "Cursos superiores (DGEEC)"),
+              ("temas/escolas.json", "atualizado", 430, "Escolas (DGEEC)"),
+              ("temas/areas-protegidas-registo.json", "verificado", 21, "Áreas protegidas (ICNF): se o aviso da recolha disser que o registo mudou, correr web/scripts/preparar-areas-protegidas.py"),
+              ("temas/doacoes.json", "atualizado", 430, "Património doado (IGF)"),
+          ]
+          paradas = []
+          for ficheiro, campo, dias, nome in RECOLHAS:
+              try:
+                  lido = json.load(open(f"data/{ficheiro}", encoding="utf-8")).get(campo) or ""
+                  quando = datetime.fromisoformat(lido.replace("Z", "+00:00"))
+                  quando = quando if quando.tzinfo else quando.replace(tzinfo=timezone.utc)
+              except (OSError, ValueError) as e:
+                  paradas.append(f"| {nome} | `{ficheiro}` | sem data ({type(e).__name__}) | {dias} dias |")
+                  continue
+              if agora - quando > timedelta(days=dias):
+                  paradas.append(f"| {nome} | `{ficheiro}` | {quando:%Y-%m-%d} | {dias} dias |")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"total={len(linhas) + len(paradas)}\n")
+          corpo = (
+              f"Séries que falham há 3 dias ou mais ({agora:%Y-%m-%d}): **{len(linhas)}**.\n\n"
+              "As páginas continuam a mostrar o último valor bom destas séries. As séries principais "
+              "também deixam a recolha de hora a hora \"falhada\".\n\n"
+              "| Série | Nome | Tipo | Fonte | Falha desde | Mensagem |\n|---|---|---|---|---|---|\n"
+              + "\n".join(linhas) + "\n\n"
+              + f"Outras recolhas paradas: **{len(paradas)}**.\n\n"
+              + "| Recolha | Ficheiro | Última leitura | Prazo |\n|---|---|---|---|\n" + "\n".join(paradas) + "\n"
+          )
+          open("resumo.md", "w", encoding="utf-8").write(corpo)
+          FIM
+          cat resumo.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir, atualizar ou fechar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TOTAL: ${{ steps.lista.outputs.total }}
+        run: |
+          TITULO="Séries com falhas na recolha"
+          numero=$(gh issue list --state open --search "\"$TITULO\" in:title" --json number,title --jq ".[] | select(.title == \"$TITULO\") | .number" | head -n1)
+          if [ "$TOTAL" != "0" ]; then
+            if [ -z "$numero" ]; then
+              gh issue create --title "$TITULO" --body-file resumo.md
+            elif [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              gh issue comment "$numero" --body-file resumo.md
+            fi
+          elif [ -n "$numero" ]; then
+            gh issue close "$numero" --comment "Já não há séries nem recolhas paradas."
+          else
+            echo "Sem falhas a assinalar."
+          fi

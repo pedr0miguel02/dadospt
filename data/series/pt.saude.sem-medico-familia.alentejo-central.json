@@ -1,0 +1,274 @@
+{
+  "id": "pt.saude.sem-medico-familia.alentejo-central",
+  "slug": null,
+  "nome": "Utentes sem médico de família (Alentejo Central)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Alentejo Central",
+  "rotulo_categoria": null,
+  "explicacao": "Pessoas inscritas nos centros de saúde do SNS em Portugal continental que não têm médico de família atribuído. Não conta quem não tem médico de família por opção própria. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.",
+  "como_ler": "O Portal da Transparência do SNS publica estes números por Unidade Local de Saúde (ULS), sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todas as unidades em cada mês. Em julho de 2026 mudaram as regras de inscrição e de acesso a médico de família: desde então, contam só os utentes elegíveis (residentes e com contacto com o SNS nos últimos cinco anos). Por isso, os valores antes e depois de julho de 2026 não se comparam diretamente. As ULS têm tamanhos muito diferentes, o que pesa nos números de cada uma.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "pessoas",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [
+    "2026-07"
+  ],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "mensal",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/inscritoscuidadosdesaudeprimarios/",
+    "citacao": "Portal da Transparência do SNS, Utentes Inscritos em Cuidados de Saúde Primários (até junho de 2026) e Inscritos em Cuidados de Saúde Primários (desde julho de 2026), utentes sem médico de família atribuído; total de Portugal continental somado por nós a partir dos valores publicados por unidade (Alentejo Central)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "utentes-inscritos-em-cuidados-de-saude-primarios",
+          "campo": "total_utentes_sem_mdf_atribuido",
+          "unidade": "aces",
+          "ate": "2026-06"
+        },
+        {
+          "id": "inscritoscuidadosdesaudeprimarios",
+          "campo": "inscritos_em_csp_elegiveis_s_mdf_atribuido",
+          "unidade": "uls",
+          "desde": "2026-07"
+        }
+      ],
+      "nomes": {
+        "Póvoa Varzim / Vila do Conde": "Póvoa Varzim / Vila Conde"
+      }
+    }
+  },
+  "datas": {
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-03T07:44:52Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-01-04"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2024-01",
+      "valor": 20882.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-02",
+      "valor": 18442.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-03",
+      "valor": 18072.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-04",
+      "valor": 18999.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-05",
+      "valor": 17726.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-06",
+      "valor": 15137.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-07",
+      "valor": 16339.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-08",
+      "valor": 14971.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-09",
+      "valor": 9933.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-10",
+      "valor": 10398.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-11",
+      "valor": 12244.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2024-12",
+      "valor": 13929.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-01",
+      "valor": 13385.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-02",
+      "valor": 13597.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-03",
+      "valor": 13658.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-04",
+      "valor": 13108.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-05",
+      "valor": 15345.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-06",
+      "valor": 13566.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-07",
+      "valor": 12069.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-08",
+      "valor": 12139.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-09",
+      "valor": 12203.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-10",
+      "valor": 11272.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-11",
+      "valor": 10142.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2025-12",
+      "valor": 12457.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-01",
+      "valor": 13851.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 12260.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor": 12380.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 12471.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor": 12538.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor": 15467.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 9446.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 10154.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 10228.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:34:43Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 10146.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-03T07:44:52Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "11eea50570a6cc82"
+}

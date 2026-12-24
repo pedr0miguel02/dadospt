@@ -1,0 +1,17 @@
+/* Os números do período numa régua (components/porDentro/ReguaPeriodo.tsx) */
+.rgp { display: grid; gap: 22px 48px; align-items: start; } @media (min-width: 860px) { .rgp { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); } }
+.rgp p { margin: 0; } .rgp-muda h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 570; color: var(--tinta-2); } .rgp-muda p:last-child { font-size: 0.93rem; color: var(--tinta-2); }
+.rgp-variacao { font-size: 1.9rem; line-height: 1.15; } .rgp-variacao .variacao { font-size: inherit; font-weight: 620; flex-wrap: wrap; } .rgp-variacao .variacao :is(.etiqueta, [class*="etiqueta"], small) { }
+.rgp-escala { display: grid; gap: 10px; min-width: 0; }
+.rgp-trilho { position: relative; height: 54px; margin: 0 9px; } .rgp-trilho::before { content: ""; position: absolute; inset: 26px -9px auto; height: 2px; background: var(--linha); }
+.rgp-trilho i { position: absolute; top: 12px; width: 11px; height: 30px; margin-left: -5.5px; } .rgp-trilho i::before { content: ""; position: absolute; inset: 0 4.5px; border-radius: 2px; background: color-mix(in srgb, var(--azulejo) 46%, transparent); transition: inset 0.14s, background-color 0.14s; } .rgp-trilho i:hover { z-index: 2; } .rgp-trilho i:hover::before { inset: -7px 4px; background: var(--tinta); }
+.rgp-trilho .rgp-media { top: 34px; width: 16px; height: 18px; margin-left: -8px; z-index: 1; } .rgp-trilho .rgp-media::before, .rgp-trilho .rgp-media:hover::before { inset: 4px 3px 5px; border-radius: 0; background: var(--tinta-2); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.rgp-trilho .rgp-ultimo { top: 17px; width: 20px; height: 20px; margin-left: -10px; z-index: 3; } .rgp-trilho .rgp-ultimo::before, .rgp-trilho .rgp-ultimo:hover::before { inset: 0; border-radius: 50%; background: var(--azulejo); box-shadow: 0 0 0 3px var(--pedra); }
+.rgp-escala dl { display: flex; justify-content: space-between; gap: 18px; margin: 0; } .rgp-escala dl div:nth-child(2):not(:last-child) { text-align: center; } .rgp-escala dl div:last-child { text-align: right; } .rgp-escala dt { font-size: 0.86rem; color: var(--tinta-3); } .rgp-escala dd { margin: 0; font-size: 0.89rem; line-height: 1.4; color: var(--tinta-2); } .rgp-escala dd b { display: block; font-size: 1.051rem; font-weight: 600; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.rgp-outras { grid-column: 1 / -1; display: grid; gap: 0 48px; list-style: none; margin: 0; padding: 0; } @media (min-width: 860px) { .rgp-outras { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); } } .rgp-outras li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--linha); } .rgp-outras b { grid-row: span 2; font-size: 1.141rem; font-weight: 600; font-variant-numeric: tabular-nums; } .rgp-outras span { font-weight: 560; } .rgp-outras small { font-size: 0.89rem; color: var(--tinta-2); line-height: 1.4; }
+@media (max-width: 640px) {
+  .rgp-escala dl { display: grid; gap: 0; }
+  .rgp-escala dl div, .rgp-escala dl div:nth-child(2):not(:last-child), .rgp-escala dl div:last-child { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); align-items: baseline; padding: 7px 0; border-top: 1px solid var(--linha); text-align: left; }
+  .rgp-escala dd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+  .rgp-escala dd b { display: inline; }
+}

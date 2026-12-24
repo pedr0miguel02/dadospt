@@ -1,0 +1,107 @@
+{
+  "id": "pt.habitacao.regime-ocupacao-ue.propria-com-credito",
+  "slug": null,
+  "nome": "População por regime de ocupação da casa (União Europeia) (Casa própria com crédito)",
+  "pergunta": null,
+  "tema": "habitacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Casa própria com crédito",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da população",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho02/default/table?lang=pt",
+    "citacao": "Eurostat, Distribution of population by tenure status (ilc_lvho02) (Casa própria com crédito)",
+    "codigo": {
+      "dataset": "ilc_lvho02",
+      "filtros": {
+        "hhcomp": "TOTAL",
+        "rskpovth": "TOTAL",
+        "unit": "PC",
+        "geo": "EU27_2020",
+        "tenure": [
+          "OWN_NL",
+          "OWN_L",
+          "RENT_MKT",
+          "RENT_FR"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&geo=EU27_2020&tenure=OWN_L&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-16T23:00:00+0100",
+    "recolhido_em": "2026-11-21T15:02:34Z",
+    "ultima_verificacao": "2026-12-17T06:17:36Z",
+    "ultima_tentativa": "2026-12-17T06:17:36Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2019",
+      "valor": 25.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 26.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 26.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 24.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 24.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 24.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 24.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:02:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "88b625f146cde78c"
+}

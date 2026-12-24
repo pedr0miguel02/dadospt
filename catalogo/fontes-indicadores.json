@@ -1,0 +1,669 @@
+{
+ "nota": "Indicadores de outras fontes (BCE, Comissão Europeia, SNS, OCDE, Banco Mundial) sem página própria no site, lidos com os adaptadores do pipeline (\"adaptador\", \"parametros\", \"seletor\", \"escala\"). \"grupo\": indicadores que aparecem nas listas como um só (o primeiro de \"membros\"), com uma escolha na página. Cópias em data/fontes/<id>.json (python -m pipeline fontes).",
+ "grupos": {
+  "cambio-euro": {
+   "nome": "Câmbio do euro face a outras moedas",
+   "escolha": "Moeda",
+   "membros": [
+    "bce.cambio.gbp",
+    "bce.cambio.chf",
+    "bce.cambio.brl",
+    "bce.cambio.jpy",
+    "bce.cambio.cny",
+    "bce.cambio.cad"
+   ]
+  },
+  "urgencias-triagem": {
+   "nome": "Urgências por cor da triagem",
+   "escolha": "Cor da triagem",
+   "membros": [
+    "sns.triagem.vermelha",
+    "sns.triagem.laranja",
+    "sns.triagem.amarela",
+    "sns.triagem.verde",
+    "sns.triagem.azul"
+   ]
+  },
+  "carga-fiscal-salario": {
+   "nome": "Carga fiscal sobre o salário de quem tem filhos",
+   "escolha": "Agregado",
+   "membros": [
+    "ocde.carga-fiscal.s_c2",
+    "ocde.carga-fiscal.c_c2"
+   ]
+  },
+  "governacao-wgi": {
+   "nome": "Indicadores de governação do Banco Mundial",
+   "escolha": "Dimensão",
+   "membros": [
+    "bm.wgi.ge",
+    "bm.wgi.rq",
+    "bm.wgi.rl",
+    "bm.wgi.va",
+    "bm.wgi.pv"
+   ]
+  }
+ },
+ "indicadores": {
+  "bce.cambio.gbp": {
+   "nome": "Câmbio do euro face à libra esterlina",
+   "tema": "mercados-financeiros",
+   "assunto": "Câmbios",
+   "entidade": "BCE",
+   "freq": "mensal",
+   "unidade": "libras por euro",
+   "casas": 4,
+   "explicacao": "Quantas libras vale um euro, em média no mês, segundo as taxas de câmbio de referência publicadas pelo Banco Central Europeu em cada dia útil.",
+   "adaptador": "bce",
+   "parametros": {
+    "fluxo": "EXR",
+    "chave": "M.GBP+CHF+JPY+CNY+BRL+CAD.EUR.SP00.A",
+    "inicio": "1999-01"
+   },
+   "seletor": {
+    "CURRENCY": "GBP"
+   },
+   "url_publica": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.GBP.EUR.SP00.A",
+   "serie_fonte": "EXR.M.GBP.EUR.SP00.A",
+   "grupo": "cambio-euro",
+   "rotulo_grupo": "Libra esterlina"
+  },
+  "bce.cambio.chf": {
+   "nome": "Câmbio do euro face ao franco suíço",
+   "tema": "mercados-financeiros",
+   "assunto": "Câmbios",
+   "entidade": "BCE",
+   "freq": "mensal",
+   "unidade": "francos suíços por euro",
+   "casas": 4,
+   "explicacao": "Quantos francos suíços vale um euro, em média no mês, segundo as taxas de câmbio de referência publicadas pelo Banco Central Europeu em cada dia útil.",
+   "adaptador": "bce",
+   "parametros": {
+    "fluxo": "EXR",
+    "chave": "M.GBP+CHF+JPY+CNY+BRL+CAD.EUR.SP00.A",
+    "inicio": "1999-01"
+   },
+   "seletor": {
+    "CURRENCY": "CHF"
+   },
+   "url_publica": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.CHF.EUR.SP00.A",
+   "serie_fonte": "EXR.M.CHF.EUR.SP00.A",
+   "grupo": "cambio-euro",
+   "rotulo_grupo": "Franco suíço"
+  },
+  "bce.cambio.brl": {
+   "nome": "Câmbio do euro face ao real brasileiro",
+   "tema": "mercados-financeiros",
+   "assunto": "Câmbios",
+   "entidade": "BCE",
+   "freq": "mensal",
+   "unidade": "reais por euro",
+   "casas": 4,
+   "explicacao": "Quantos reais vale um euro, em média no mês, segundo as taxas de câmbio de referência publicadas pelo Banco Central Europeu em cada dia útil.",
+   "adaptador": "bce",
+   "parametros": {
+    "fluxo": "EXR",
+    "chave": "M.GBP+CHF+JPY+CNY+BRL+CAD.EUR.SP00.A",
+    "inicio": "1999-01"
+   },
+   "seletor": {
+    "CURRENCY": "BRL"
+   },
+   "url_publica": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.BRL.EUR.SP00.A",
+   "serie_fonte": "EXR.M.BRL.EUR.SP00.A",
+   "grupo": "cambio-euro",
+   "rotulo_grupo": "Real brasileiro"
+  },
+  "bce.cambio.jpy": {
+   "nome": "Câmbio do euro face ao iene japonês",
+   "tema": "mercados-financeiros",
+   "assunto": "Câmbios",
+   "entidade": "BCE",
+   "freq": "mensal",
+   "unidade": "ienes por euro",
+   "casas": 2,
+   "explicacao": "Quantos ienes vale um euro, em média no mês, segundo as taxas de câmbio de referência publicadas pelo Banco Central Europeu em cada dia útil.",
+   "adaptador": "bce",
+   "parametros": {
+    "fluxo": "EXR",
+    "chave": "M.GBP+CHF+JPY+CNY+BRL+CAD.EUR.SP00.A",
+    "inicio": "1999-01"
+   },
+   "seletor": {
+    "CURRENCY": "JPY"
+   },
+   "url_publica": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.JPY.EUR.SP00.A",
+   "serie_fonte": "EXR.M.JPY.EUR.SP00.A",
+   "grupo": "cambio-euro",
+   "rotulo_grupo": "Iene japonês"
+  },
+  "bce.cambio.cny": {
+   "nome": "Câmbio do euro face ao yuan chinês",
+   "tema": "mercados-financeiros",
+   "assunto": "Câmbios",
+   "entidade": "BCE",
+   "freq": "mensal",
+   "unidade": "yuans por euro",
+   "casas": 4,
+   "explicacao": "Quantos yuans vale um euro, em média no mês, segundo as taxas de câmbio de referência publicadas pelo Banco Central Europeu em cada dia útil.",
+   "adaptador": "bce",
+   "parametros": {
+    "fluxo": "EXR",
+    "chave": "M.GBP+CHF+JPY+CNY+BRL+CAD.EUR.SP00.A",
+    "inicio": "1999-01"
+   },
+   "seletor": {
+    "CURRENCY": "CNY"
+   },
+   "url_publica": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.CNY.EUR.SP00.A",
+   "serie_fonte": "EXR.M.CNY.EUR.SP00.A",
+   "grupo": "cambio-euro",
+   "rotulo_grupo": "Yuan chinês"
+  },
+  "bce.cambio.cad": {
+   "nome": "Câmbio do euro face ao dólar canadiano",
+   "tema": "mercados-financeiros",
+   "assunto": "Câmbios",
+   "entidade": "BCE",
+   "freq": "mensal",
+   "unidade": "dólares canadianos por euro",
+   "casas": 4,
+   "explicacao": "Quantos dólares canadianos vale um euro, em média no mês, segundo as taxas de câmbio de referência publicadas pelo Banco Central Europeu em cada dia útil.",
+   "adaptador": "bce",
+   "parametros": {
+    "fluxo": "EXR",
+    "chave": "M.GBP+CHF+JPY+CNY+BRL+CAD.EUR.SP00.A",
+    "inicio": "1999-01"
+   },
+   "seletor": {
+    "CURRENCY": "CAD"
+   },
+   "url_publica": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.CAD.EUR.SP00.A",
+   "serie_fonte": "EXR.M.CAD.EUR.SP00.A",
+   "grupo": "cambio-euro",
+   "rotulo_grupo": "Dólar canadiano"
+  },
+  "ce.gpl-auto": {
+   "nome": "Preço do GPL auto",
+   "tema": "energia-e-ambiente",
+   "assunto": "Energia",
+   "entidade": "Comissão Europeia",
+   "freq": "semanal",
+   "unidade": "€ por litro",
+   "casas": 3,
+   "polaridade": "menos_melhor",
+   "explicacao": "Preço médio de venda ao público de um litro de GPL auto em Portugal, na segunda-feira de cada semana, com todos os impostos, segundo o Boletim Petrolífero Semanal da Comissão Europeia.",
+   "adaptador": "petroleo",
+   "parametros": {},
+   "seletor": {
+    "pais": "PT",
+    "produto": "LPG",
+    "impostos": "com"
+   },
+   "escala": 0.001,
+   "url_publica": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "serie_fonte": "Weekly Oil Bulletin, LPG"
+  },
+  "ce.gasoleo-aquecimento": {
+   "nome": "Preço do gasóleo de aquecimento",
+   "tema": "energia-e-ambiente",
+   "assunto": "Energia",
+   "entidade": "Comissão Europeia",
+   "freq": "semanal",
+   "unidade": "€ por litro",
+   "casas": 3,
+   "polaridade": "menos_melhor",
+   "explicacao": "Preço médio de venda ao público de um litro de gasóleo de aquecimento em Portugal, na segunda-feira de cada semana, com todos os impostos, segundo o Boletim Petrolífero Semanal da Comissão Europeia.",
+   "adaptador": "petroleo",
+   "parametros": {},
+   "seletor": {
+    "pais": "PT",
+    "produto": "heating_oil",
+    "impostos": "com"
+   },
+   "escala": 0.001,
+   "url_publica": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "serie_fonte": "Weekly Oil Bulletin, heating gas oil"
+  },
+  "sns.telemedicina": {
+   "nome": "Consultas de telemedicina nos hospitais do SNS",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "consultas",
+   "casas": 0,
+   "explicacao": "Consultas médicas feitas à distância (telemedicina) nos hospitais do SNS do continente, no ano. É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "consultas-em-telemedicina",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "total_consultas_telemedicina"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "total_consultas_telemedicina"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/consultas-em-telemedicina/",
+   "serie_fonte": "consultas-em-telemedicina"
+  },
+  "sns.psicologia": {
+   "nome": "Consultas de psicologia nos hospitais do SNS",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "consultas",
+   "casas": 0,
+   "explicacao": "Consultas de psicologia nos hospitais do SNS do continente, no ano (primeiras e seguintes). É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "evolucao-mensal-das-consultas-de-psicologia",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "psicologia_total_de_consultas"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "psicologia_total_de_consultas"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/evolucao-mensal-das-consultas-de-psicologia/",
+   "serie_fonte": "evolucao-mensal-das-consultas-de-psicologia"
+  },
+  "sns.triagem.vermelha": {
+   "nome": "Urgências com pulseira vermelha",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "atendimentos",
+   "casas": 0,
+   "explicacao": "Atendimentos nas urgências dos hospitais do SNS do continente no ano, pela cor atribuída na triagem de Manchester, que diz a prioridade clínica de cada doente. É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "atendimentos-em-urgencia-triagem-manchester",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_vermelha",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_laranja",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_amarela",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_verde",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_azul"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "no_de_atendimentos_em_urgencia_su_triagem_manchester_vermelha"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/atendimentos-em-urgencia-triagem-manchester/",
+   "serie_fonte": "atendimentos-em-urgencia-triagem-manchester",
+   "grupo": "urgencias-triagem",
+   "rotulo_grupo": "Vermelha (emergente)"
+  },
+  "sns.triagem.laranja": {
+   "nome": "Urgências com pulseira laranja",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "atendimentos",
+   "casas": 0,
+   "explicacao": "Atendimentos nas urgências dos hospitais do SNS do continente no ano, pela cor atribuída na triagem de Manchester, que diz a prioridade clínica de cada doente. É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "atendimentos-em-urgencia-triagem-manchester",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_vermelha",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_laranja",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_amarela",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_verde",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_azul"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "no_de_atendimentos_em_urgencia_su_triagem_manchester_laranja"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/atendimentos-em-urgencia-triagem-manchester/",
+   "serie_fonte": "atendimentos-em-urgencia-triagem-manchester",
+   "grupo": "urgencias-triagem",
+   "rotulo_grupo": "Laranja (muito urgente)"
+  },
+  "sns.triagem.amarela": {
+   "nome": "Urgências com pulseira amarela",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "atendimentos",
+   "casas": 0,
+   "explicacao": "Atendimentos nas urgências dos hospitais do SNS do continente no ano, pela cor atribuída na triagem de Manchester, que diz a prioridade clínica de cada doente. É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "atendimentos-em-urgencia-triagem-manchester",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_vermelha",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_laranja",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_amarela",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_verde",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_azul"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "no_de_atendimentos_em_urgencia_su_triagem_manchester_amarela"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/atendimentos-em-urgencia-triagem-manchester/",
+   "serie_fonte": "atendimentos-em-urgencia-triagem-manchester",
+   "grupo": "urgencias-triagem",
+   "rotulo_grupo": "Amarela (urgente)"
+  },
+  "sns.triagem.verde": {
+   "nome": "Urgências com pulseira verde",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "atendimentos",
+   "casas": 0,
+   "explicacao": "Atendimentos nas urgências dos hospitais do SNS do continente no ano, pela cor atribuída na triagem de Manchester, que diz a prioridade clínica de cada doente. É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "atendimentos-em-urgencia-triagem-manchester",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_vermelha",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_laranja",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_amarela",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_verde",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_azul"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "no_de_atendimentos_em_urgencia_su_triagem_manchester_verde"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/atendimentos-em-urgencia-triagem-manchester/",
+   "serie_fonte": "atendimentos-em-urgencia-triagem-manchester",
+   "grupo": "urgencias-triagem",
+   "rotulo_grupo": "Verde (pouco urgente)"
+  },
+  "sns.triagem.azul": {
+   "nome": "Urgências com pulseira azul",
+   "tema": "saude",
+   "assunto": "Atividade do SNS",
+   "entidade": "SNS",
+   "freq": "anual",
+   "unidade": "atendimentos",
+   "casas": 0,
+   "explicacao": "Atendimentos nas urgências dos hospitais do SNS do continente no ano, pela cor atribuída na triagem de Manchester, que diz a prioridade clínica de cada doente. É a soma dos valores publicados para cada hospital.",
+   "adaptador": "sns",
+   "parametros": {
+    "conjuntos": [
+     {
+      "id": "atendimentos-em-urgencia-triagem-manchester",
+      "data": "tempo",
+      "unidade": "instituicao",
+      "anual": true,
+      "campos": [
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_vermelha",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_laranja",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_amarela",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_verde",
+       "no_de_atendimentos_em_urgencia_su_triagem_manchester_azul"
+      ]
+     }
+    ]
+   },
+   "seletor": {
+    "uls": "Continente",
+    "medida": "no_de_atendimentos_em_urgencia_su_triagem_manchester_azul"
+   },
+   "url_publica": "https://transparencia.sns.gov.pt/explore/dataset/atendimentos-em-urgencia-triagem-manchester/",
+   "serie_fonte": "atendimentos-em-urgencia-triagem-manchester",
+   "grupo": "urgencias-triagem",
+   "rotulo_grupo": "Azul (não urgente)"
+  },
+  "ocde.carga-fiscal.s_c2": {
+   "nome": "Carga fiscal sobre o salário de um solteiro com dois filhos (67 % do salário médio)",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Impostos sobre o trabalho",
+   "entidade": "OCDE",
+   "freq": "anual",
+   "unidade": "% do custo do trabalho",
+   "casas": 1,
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte do custo total do trabalho que vai para impostos sobre o rendimento e contribuições sociais (do trabalhador e da empresa), descontadas as prestações familiares, para um trabalhador solteiro com dois filhos que ganha 67 % do salário médio. Calculada pela OCDE com as regras fiscais de cada ano.",
+   "adaptador": "ocde",
+   "parametros": {
+    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1",
+    "chave": "PRT........"
+   },
+   "seletor": {
+    "MEASURE": "AV_TW",
+    "UNIT_MEASURE": "PT_COS_LB",
+    "HOUSEHOLD_TYPE": "S_C2",
+    "INCOME_PRINCIPAL": "AW67",
+    "INCOME_SPOUSE": "_Z"
+   },
+   "url_publica": "https://data-explorer.oecd.org/",
+   "serie_fonte": "Taxing Wages, average tax wedge",
+   "grupo": "carga-fiscal-salario",
+   "rotulo_grupo": "Solteiro com dois filhos, 67 % do salário médio"
+  },
+  "ocde.carga-fiscal.c_c2": {
+   "nome": "Carga fiscal sobre o salário de um casal com dois filhos e um só salário (salário médio)",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Impostos sobre o trabalho",
+   "entidade": "OCDE",
+   "freq": "anual",
+   "unidade": "% do custo do trabalho",
+   "casas": 1,
+   "polaridade": "menos_melhor",
+   "explicacao": "Parte do custo total do trabalho que vai para impostos sobre o rendimento e contribuições sociais (do trabalhador e da empresa), descontadas as prestações familiares, para um casal com dois filhos em que só um trabalha e ganha o salário médio. Calculada pela OCDE com as regras fiscais de cada ano.",
+   "adaptador": "ocde",
+   "parametros": {
+    "fluxo": "OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1",
+    "chave": "PRT........"
+   },
+   "seletor": {
+    "MEASURE": "AV_TW",
+    "UNIT_MEASURE": "PT_COS_LB",
+    "HOUSEHOLD_TYPE": "C_C2",
+    "INCOME_PRINCIPAL": "AW100",
+    "INCOME_SPOUSE": "NOEARN_UNEMP"
+   },
+   "url_publica": "https://data-explorer.oecd.org/",
+   "serie_fonte": "Taxing Wages, average tax wedge",
+   "grupo": "carga-fiscal-salario",
+   "rotulo_grupo": "Casal com dois filhos e um só salário, salário médio"
+  },
+  "ocde.horas-trabalhadas": {
+   "nome": "Horas trabalhadas por ano",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Emprego",
+   "entidade": "OCDE",
+   "freq": "anual",
+   "unidade": "horas por trabalhador",
+   "casas": 0,
+   "explicacao": "Média das horas efetivamente trabalhadas num ano por cada pessoa empregada, incluindo horas extraordinárias e descontando férias, feriados e faltas.",
+   "adaptador": "ocde",
+   "parametros": {
+    "fluxo": "OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0",
+    "chave": "PRT............"
+   },
+   "seletor": {
+    "WORKER_STATUS": "_T"
+   },
+   "url_publica": "https://data-explorer.oecd.org/",
+   "serie_fonte": "Average annual hours actually worked per worker"
+  },
+  "bm.wgi.ge": {
+   "nome": "Eficácia do governo",
+   "tema": "justica-e-seguranca",
+   "assunto": "Governação",
+   "entidade": "Banco Mundial",
+   "freq": "anual",
+   "unidade": "pontos (0 a 100)",
+   "casas": 1,
+   "polaridade": "mais_melhor",
+   "explicacao": "Pontuação do Banco Mundial, de 0 a 100: qualidade dos serviços públicos, da administração e da formulação e aplicação de políticas, e independência face a pressões políticas. É um indicador de perceção, que junta inquéritos a cidadãos, empresas e especialistas.",
+   "adaptador": "bancomundial",
+   "parametros": {
+    "indicador": "GOV_WGI_GE_SC",
+    "paises": [
+     "PT"
+    ]
+   },
+   "seletor": {
+    "pais": "PT"
+   },
+   "url_publica": "https://data.worldbank.org/indicator/GOV_WGI_GE_SC?locations=PT",
+   "serie_fonte": "GOV_WGI_GE_SC",
+   "grupo": "governacao-wgi",
+   "rotulo_grupo": "Eficácia do governo"
+  },
+  "bm.wgi.rq": {
+   "nome": "Qualidade da regulação",
+   "tema": "justica-e-seguranca",
+   "assunto": "Governação",
+   "entidade": "Banco Mundial",
+   "freq": "anual",
+   "unidade": "pontos (0 a 100)",
+   "casas": 1,
+   "polaridade": "mais_melhor",
+   "explicacao": "Pontuação do Banco Mundial, de 0 a 100: capacidade do governo de criar e aplicar regras que permitam e promovam o desenvolvimento do setor privado. É um indicador de perceção, que junta inquéritos a cidadãos, empresas e especialistas.",
+   "adaptador": "bancomundial",
+   "parametros": {
+    "indicador": "GOV_WGI_RQ_SC",
+    "paises": [
+     "PT"
+    ]
+   },
+   "seletor": {
+    "pais": "PT"
+   },
+   "url_publica": "https://data.worldbank.org/indicator/GOV_WGI_RQ_SC?locations=PT",
+   "serie_fonte": "GOV_WGI_RQ_SC",
+   "grupo": "governacao-wgi",
+   "rotulo_grupo": "Qualidade da regulação"
+  },
+  "bm.wgi.rl": {
+   "nome": "Estado de direito",
+   "tema": "justica-e-seguranca",
+   "assunto": "Governação",
+   "entidade": "Banco Mundial",
+   "freq": "anual",
+   "unidade": "pontos (0 a 100)",
+   "casas": 1,
+   "polaridade": "mais_melhor",
+   "explicacao": "Pontuação do Banco Mundial, de 0 a 100: confiança no cumprimento das regras da sociedade: execução dos contratos, direitos de propriedade, polícia e tribunais, e risco de crime e violência. É um indicador de perceção, que junta inquéritos a cidadãos, empresas e especialistas.",
+   "adaptador": "bancomundial",
+   "parametros": {
+    "indicador": "GOV_WGI_RL_SC",
+    "paises": [
+     "PT"
+    ]
+   },
+   "seletor": {
+    "pais": "PT"
+   },
+   "url_publica": "https://data.worldbank.org/indicator/GOV_WGI_RL_SC?locations=PT",
+   "serie_fonte": "GOV_WGI_RL_SC",
+   "grupo": "governacao-wgi",
+   "rotulo_grupo": "Estado de direito"
+  },
+  "bm.wgi.va": {
+   "nome": "Voz e responsabilização",
+   "tema": "justica-e-seguranca",
+   "assunto": "Governação",
+   "entidade": "Banco Mundial",
+   "freq": "anual",
+   "unidade": "pontos (0 a 100)",
+   "casas": 1,
+   "polaridade": "mais_melhor",
+   "explicacao": "Pontuação do Banco Mundial, de 0 a 100: liberdade dos cidadãos para escolher o governo, e liberdade de expressão, de associação e de imprensa. É um indicador de perceção, que junta inquéritos a cidadãos, empresas e especialistas.",
+   "adaptador": "bancomundial",
+   "parametros": {
+    "indicador": "GOV_WGI_VA_SC",
+    "paises": [
+     "PT"
+    ]
+   },
+   "seletor": {
+    "pais": "PT"
+   },
+   "url_publica": "https://data.worldbank.org/indicator/GOV_WGI_VA_SC?locations=PT",
+   "serie_fonte": "GOV_WGI_VA_SC",
+   "grupo": "governacao-wgi",
+   "rotulo_grupo": "Voz e responsabilização"
+  },
+  "bm.wgi.pv": {
+   "nome": "Estabilidade política e ausência de violência",
+   "tema": "justica-e-seguranca",
+   "assunto": "Governação",
+   "entidade": "Banco Mundial",
+   "freq": "anual",
+   "unidade": "pontos (0 a 100)",
+   "casas": 1,
+   "polaridade": "mais_melhor",
+   "explicacao": "Pontuação do Banco Mundial, de 0 a 100: probabilidade de instabilidade política ou de violência com motivação política, incluindo terrorismo. É um indicador de perceção, que junta inquéritos a cidadãos, empresas e especialistas.",
+   "adaptador": "bancomundial",
+   "parametros": {
+    "indicador": "GOV_WGI_PV_SC",
+    "paises": [
+     "PT"
+    ]
+   },
+   "seletor": {
+    "pais": "PT"
+   },
+   "url_publica": "https://data.worldbank.org/indicator/GOV_WGI_PV_SC?locations=PT",
+   "serie_fonte": "GOV_WGI_PV_SC",
+   "grupo": "governacao-wgi",
+   "rotulo_grupo": "Estabilidade política e ausência de violência"
+  }
+ },
+ "unidades": {}
+}

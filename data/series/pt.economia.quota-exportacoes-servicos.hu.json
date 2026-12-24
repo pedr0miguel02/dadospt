@@ -1,0 +1,254 @@
+{
+  "id": "pt.economia.quota-exportacoes-servicos.hu",
+  "slug": null,
+  "nome": "Quota nas exportações mundiais de serviços (Hungria)",
+  "pergunta": null,
+  "tema": "comercio-externo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Hungria",
+  "rotulo_categoria": null,
+  "explicacao": "Variação, em cinco anos, da parte de Portugal nas exportações mundiais de serviços.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "%",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Serviços",
+  "taxa_de_variacao": true,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": -6.0,
+    "rotulo": "Limiar de alerta da Comissão Europeia"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/bop_exms6_q/default/table?lang=pt",
+    "citacao": "Eurostat, Export market shares (bop_exms6_q), services, percentage of world total, 5-year change (Hungria)",
+    "codigo": {
+      "dataset": "bop_exms6_q",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": [
+          "PCH_WRL_5Y",
+          "PC_WRL"
+        ],
+        "partner": "WRL_REST",
+        "stk_flow": "CRE",
+        "bop_item": [
+          "GS",
+          "G",
+          "S"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_exms6_q?lang=EN&geo=HU&unit=PCH_WRL_5Y&partner=WRL_REST&stk_flow=CRE&bop_item=S&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-10-30T11:00:00+0100",
+    "recolhido_em": "2026-11-21T20:07:07Z",
+    "ultima_verificacao": "2026-12-22T06:17:56Z",
+    "ultima_tentativa": "2026-12-22T06:17:56Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2000",
+      "valor": -11.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": -2.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": -2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 6.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 3.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 4.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": -14.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": -6.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": -6.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 2.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": -0.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 5.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": -9.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": -11.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": -9.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": -11.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": -7.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 4.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 4.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": -0.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": -4.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": -9.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": -12.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": -4.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": -4.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 4.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "cc090be1543fa47b"
+}

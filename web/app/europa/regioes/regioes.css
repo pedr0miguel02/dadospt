@@ -1,0 +1,129 @@
+/* As regiões de Portugal na Europa (components/europa/RegioesEuropa.tsx) */
+.rg-fonte-topo { font-size: 0.85rem; color: var(--tinta-3); }
+.rg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.rg-escolha { display: flex; flex-wrap: wrap; gap: 8px; }
+.rg-chip { display: inline-flex; align-items: center; gap: 7px; }
+.rg-chip .icone { color: var(--azulejo); }
+.rg-chip[aria-pressed="true"] .icone { color: var(--pedra); }
+
+/* Posições entre as regiões da UE: quartos (escuro = melhor) */
+.rg-q0 { --q: var(--mapa-5); }
+.rg-q1 { --q: var(--mapa-4); }
+.rg-q2 { --q: var(--mapa-2); }
+.rg-q3 { --q: var(--mapa-1); }
+
+/* O enxame */
+.rg-figura { margin: 0; padding: 24px 24px 20px; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; scroll-margin-top: 120px; }
+.rg-legenda { display: grid; gap: 6px; }
+.rg-titulo { font-size: clamp(1.378rem, 2.756vw, 1.855rem); font-weight: 620; letter-spacing: -0.015em; line-height: 1.15; }
+.rg-explicacao { color: var(--tinta-2); max-width: 75ch; line-height: 1.5; }
+.rg-unidade { color: var(--tinta-3); }
+.rg-chave { font-size: 0.85rem; color: var(--tinta-3); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.rg-chave-item { display: inline-flex; align-items: baseline; gap: 6px; margin-right: 12px; }
+.rg-chave-item .rg-ponto { flex: none; transform: translateY(1px); }
+.rg-ponto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--tinta-3) 55%, transparent); }
+.rg-ponto-pt { width: 13px; height: 13px; background: var(--azulejo); }
+
+.rg-enxame { position: relative; width: 100%; min-height: 220px; }
+.rg-enxame svg { display: block; overflow: visible; }
+.rg-marca line { stroke: var(--linha); stroke-width: 1; }
+.rg-marca text { font-size: 11.5px; fill: var(--tinta-3); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.rg-melhor { font-size: 11.5px; font-weight: 570; fill: var(--tinta-2); }
+.rg-referencia line { stroke: var(--tinta-2); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.rg-referencia text { font-size: 11.5px; font-weight: 570; fill: var(--tinta-2); }
+.rg-referencia-pt line { stroke: var(--azulejo); }
+.rg-referencia-pt text { fill: var(--azulejo); }
+.rg-guia { stroke: color-mix(in srgb, var(--azulejo) 55%, transparent); stroke-width: 1; }
+.rg-regiao { fill: color-mix(in srgb, var(--tinta-3) 48%, transparent); transition: fill 0.2s var(--curva), r 0.25s var(--mola); }
+.rg-regiao:hover { fill: var(--tinta); }
+.rg-fraca { fill: color-mix(in srgb, var(--tinta-3) 26%, transparent); }
+.rg-destacada { fill: var(--tinta); stroke: var(--pedra); stroke-width: 2; }
+.rg-pt { fill: var(--azulejo); stroke: var(--superficie); stroke-width: 1.6; cursor: pointer; }
+.rg-pt:hover, .rg-pt:focus-visible { fill: var(--marca); outline: none; }
+.rg-escolhida { stroke: var(--tinta); stroke-width: 2.4; }
+.rg-rotulo { font-size: 12px; font-weight: 600; fill: var(--azulejo); }
+.rg-rotulo-escolhido { fill: var(--tinta); text-decoration: underline; }
+.rg-rotulo-outra { fill: var(--tinta); font-weight: 570; }
+@media (max-width: 639px) {
+  .rg-figura { padding: 18px 14px 16px; }
+  .rg-rotulo { font-size: 11px; }
+  .rg-marca text, .rg-melhor, .rg-referencia text { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rg-regiao { animation: rg-entra 0.6s var(--curva) both; }
+}
+@keyframes rg-entra { from { opacity: 0; } }
+
+.rg-dica {
+  position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 2;
+  display: grid; gap: 2px; min-width: 180px; max-width: 240px; padding: 10px 12px; border-radius: 14px;
+  background: var(--superficie); border: 1px solid var(--borda); box-shadow: var(--sombra); font-size: 0.82rem; color: var(--tinta-2);
+}
+.rg-dica-nome { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--tinta); line-height: 1.25; }
+.rg-dica-pais { color: var(--tinta-3); font-size: 0.78rem; }
+.rg-dica b { font-size: 1.15rem; font-weight: 620; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.rg-bandeira { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px var(--linha); vertical-align: -1px; }
+
+.rg-outra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: 0.9rem; }
+.rg-outra label { color: var(--tinta-2); font-weight: 560; }
+.rg-outra select { font: inherit; padding: 7px 10px; border-radius: 14px; border: 1px solid var(--linha); background: var(--pedra); color: var(--tinta); max-width: 100%; }
+.rg-outra-valor { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--tinta-2); }
+.rg-outra-valor b { color: var(--tinta); }
+
+/* Portugal: o mapa e a lista */
+.rg-portugal { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 860px) { .rg-portugal { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.rg-mapa { margin: 0; display: grid; gap: 12px; justify-items: center; }
+.rg-mapa svg { width: 100%; max-width: 420px; height: auto; display: block; }
+.rg-mapa-regiao { fill: var(--q); stroke: var(--pedra); stroke-width: 1.2; cursor: pointer; transition: fill 0.35s var(--curva); }
+.rg-mapa-regiao:hover, .rg-mapa-regiao:focus-visible { stroke: var(--tinta); stroke-width: 2; outline: none; }
+.rg-quartos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--tinta-2); }
+.rg-quartos li { display: inline-flex; align-items: center; gap: 6px; }
+.rg-amostra { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--q); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 10%, transparent); }
+
+.rg-lado { display: grid; gap: 12px; }
+.rg-cartao { padding: 20px 22px; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); display: grid; gap: 8px; }
+.rg-cartao-nome { font-size: 1.325rem; font-weight: 600; }
+.rg-cartao-valor { font-size: clamp(1.672rem, 3.8vw, 2.28rem); font-weight: 620; line-height: 1; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.rg-cartao-lugar { color: var(--tinta-2); }
+.rg-cartao-lugar b { color: var(--tinta); font-size: 1.15rem; }
+.rg-cartao-sub { font-size: 0.82rem; font-weight: 570; color: var(--tinta-3); margin-top: 6px; }
+.rg-vizinhas, .rg-lista-pt { list-style: none; margin: 0; padding: 0; display: grid; }
+.rg-vizinhas li, .rg-lista-pt button {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 8px 4px; border-top: 1px solid var(--linha); font-size: 0.92rem;
+}
+.rg-vizinhas li[data-esta] { background: color-mix(in srgb, var(--azulejo) 10%, transparent); border-radius: 12px; font-weight: 600; }
+.rg-lista-pt button { width: 100%; grid-template-columns: auto minmax(0, 1fr) auto 3.2rem; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.2s var(--curva); }
+.rg-lista-pt button:hover { background: color-mix(in srgb, var(--tinta) 5%, transparent); }
+.rg-vizinha-lugar { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tinta-2); text-align: right; min-width: 2.6rem; }
+.rg-vizinha-nome { display: grid; line-height: 1.25; min-width: 0; }
+.rg-vizinha-nome small { color: var(--tinta-3); font-size: 0.78rem; font-weight: 400; }
+.rg-vizinha-valor { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rg-fechar { justify-self: start; margin-top: 4px; font: inherit; font-size: 0.88rem; color: var(--azulejo); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.rg-nota { font-size: 0.82rem; color: var(--tinta-3); line-height: 1.5; }
+
+/* O retrato das nove regiões */
+.rg-retrato { margin-top: 36px; display: grid; gap: 14px; }
+.rg-retrato-texto { color: var(--tinta-2); max-width: 75ch; }
+.rg-tabela-caixa { overflow-x: auto; scrollbar-width: thin; }
+.rg-tabela { border-collapse: separate; border-spacing: 4px; min-width: 700px; width: 100%; table-layout: fixed; }
+.rg-tabela thead th:first-child { width: 27%; }
+.rg-tabela thead th { vertical-align: bottom; font-size: 0.82rem; font-weight: 570; color: var(--tinta-2); text-align: center; padding: 0 2px 6px; line-height: 1.2; }
+.rg-tabela tbody th span { display: flex; align-items: center; gap: 8px; line-height: 1.25; }
+.rg-tabela .icone { flex: none; color: var(--azulejo); }
+.rg-tabela tbody th { text-align: left; font-size: 0.88rem; font-weight: 570; padding-right: 10px; position: sticky; left: 0; background: var(--pedra); z-index: 1; }
+.rg-celula {
+  width: 100%; min-height: 40px; border: 0; border-radius: 12px; background: var(--q); cursor: pointer;
+  font: inherit; font-size: 0.86rem; font-weight: 600; font-variant-numeric: tabular-nums; color: #070d16;
+  transition: transform 0.25s var(--mola), box-shadow 0.2s var(--curva);
+}
+.rg-celula.rg-q0, .rg-celula.rg-q1 { color: #fff; }
+.rg-celula:hover { transform: scale(1.06); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.45); }
+.rg-vazio { text-align: center; color: var(--tinta-3); }
+.rg-quartos-linha { justify-content: flex-start; }
+
+.rg-notas { margin-top: 48px; padding-bottom: 56px; }
+.rg-notas > ul:not(.an) { columns: 2 400px; column-gap: 56px; padding-left: 18px; color: var(--tinta-2); line-height: 1.55; } .rg-notas > ul:not(.an) > li { break-inside: avoid; margin-bottom: 8px; }
+.rg-mapa-regiao.rg-sem-valor { fill: color-mix(in srgb, var(--tinta-3) 18%, transparent); }
+@media (max-width: 760px) { .rg-tabela { min-width: 620px; } .rg-tabela thead th:first-child { width: 150px; } .rg-tabela thead th { font-size: 0.74rem; } .rg-tabela tbody th { font-size: 0.8rem; } .rg-tabela tbody .icone { display: none; } }

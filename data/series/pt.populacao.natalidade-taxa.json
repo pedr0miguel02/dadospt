@@ -1,0 +1,545 @@
+{
+  "id": "pt.populacao.natalidade-taxa",
+  "slug": "taxa-de-natalidade",
+  "nome": "Taxa de natalidade",
+  "pergunta": "Quantos bebés nascem por cada mil habitantes?",
+  "tema": "populacao",
+  "comparacoes": [
+    "pt.populacao.natalidade-taxa.eu27_2020",
+    "pt.populacao.natalidade-taxa.be",
+    "pt.populacao.natalidade-taxa.bg",
+    "pt.populacao.natalidade-taxa.cz",
+    "pt.populacao.natalidade-taxa.dk",
+    "pt.populacao.natalidade-taxa.de",
+    "pt.populacao.natalidade-taxa.ee",
+    "pt.populacao.natalidade-taxa.ie",
+    "pt.populacao.natalidade-taxa.el",
+    "pt.populacao.natalidade-taxa.es",
+    "pt.populacao.natalidade-taxa.fr",
+    "pt.populacao.natalidade-taxa.hr",
+    "pt.populacao.natalidade-taxa.it",
+    "pt.populacao.natalidade-taxa.cy",
+    "pt.populacao.natalidade-taxa.lv",
+    "pt.populacao.natalidade-taxa.lt",
+    "pt.populacao.natalidade-taxa.lu",
+    "pt.populacao.natalidade-taxa.hu",
+    "pt.populacao.natalidade-taxa.mt",
+    "pt.populacao.natalidade-taxa.nl",
+    "pt.populacao.natalidade-taxa.at",
+    "pt.populacao.natalidade-taxa.pl",
+    "pt.populacao.natalidade-taxa.ro",
+    "pt.populacao.natalidade-taxa.si",
+    "pt.populacao.natalidade-taxa.sk",
+    "pt.populacao.natalidade-taxa.fi",
+    "pt.populacao.natalidade-taxa.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.populacao.natalidade-taxa.eu27_2020",
+        "pt.populacao.natalidade-taxa.be",
+        "pt.populacao.natalidade-taxa.bg",
+        "pt.populacao.natalidade-taxa.cz",
+        "pt.populacao.natalidade-taxa.dk",
+        "pt.populacao.natalidade-taxa.de",
+        "pt.populacao.natalidade-taxa.ee",
+        "pt.populacao.natalidade-taxa.ie",
+        "pt.populacao.natalidade-taxa.el",
+        "pt.populacao.natalidade-taxa.es",
+        "pt.populacao.natalidade-taxa.fr",
+        "pt.populacao.natalidade-taxa.hr",
+        "pt.populacao.natalidade-taxa.it",
+        "pt.populacao.natalidade-taxa.cy",
+        "pt.populacao.natalidade-taxa.lv",
+        "pt.populacao.natalidade-taxa.lt",
+        "pt.populacao.natalidade-taxa.lu",
+        "pt.populacao.natalidade-taxa.hu",
+        "pt.populacao.natalidade-taxa.mt",
+        "pt.populacao.natalidade-taxa.nl",
+        "pt.populacao.natalidade-taxa.at",
+        "pt.populacao.natalidade-taxa.pl",
+        "pt.populacao.natalidade-taxa.ro",
+        "pt.populacao.natalidade-taxa.si",
+        "pt.populacao.natalidade-taxa.sk",
+        "pt.populacao.natalidade-taxa.fi",
+        "pt.populacao.natalidade-taxa.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de nados-vivos no ano por cada mil habitantes (taxa bruta de natalidade). Calcula-se dividindo os nascimentos com vida pela população média residente do ano e multiplicando por mil.",
+  "como_ler": "Uma taxa de 8 ‰ quer dizer que nasceram 8 bebés por cada mil residentes. Depende muito da idade da população: um concelho envelhecido tem uma taxa mais baixa mesmo que as mulheres tenham tantos filhos como noutros sítios. Para comparar a fecundidade, veja os filhos por mulher.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "nados-vivos por mil habitantes",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=pt",
+    "citacao": "Eurostat, Population change (demo_gind), crude birth rate",
+    "codigo": {
+      "dataset": "demo_gind",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "indic_de": "GBIRTHRT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=EN&geo=PT&indic_de=GBIRTHRT&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-11-26T11:00:00+0100",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-22T11:17:50Z",
+    "ultima_tentativa": "2026-12-22T11:17:50Z",
+    "proxima_publicacao_esperada": "2027-07-19"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1960",
+      "valor": 24.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1961",
+      "valor": 24.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1962",
+      "valor": 24.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1963",
+      "valor": 23.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1964",
+      "valor": 24.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1965",
+      "valor": 23.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1966",
+      "valor": 23.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1967",
+      "valor": 22.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1968",
+      "valor": 22.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1969",
+      "valor": 21.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1970",
+      "valor": 20.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1971",
+      "valor": 21.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1972",
+      "valor": 20.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1973",
+      "valor": 20.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1974",
+      "valor": 19.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1975",
+      "valor": 19.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1976",
+      "valor": 20.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1977",
+      "valor": 19.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1978",
+      "valor": 17.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1979",
+      "valor": 16.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 16.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1981",
+      "valor": 15.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1982",
+      "valor": 15.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1983",
+      "valor": 14.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1984",
+      "valor": 14.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1985",
+      "valor": 13.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1986",
+      "valor": 12.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1987",
+      "valor": 12.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1988",
+      "valor": 12.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1989",
+      "valor": 11.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1990",
+      "valor": 11.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 11.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 11.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 11.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 10.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 10.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 11.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 11.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 11.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 11.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 11.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 10.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 11.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 10.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 10.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 10.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 10.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 9.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 9.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 9.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 9.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 9.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 8.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 8.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 8.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 8.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 8.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 8.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 8.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 7.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 7.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2023",
+      "valor": 7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 7.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 7.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "c9d3ce4941666189"
+}

@@ -1,0 +1,270 @@
+{
+  "id": "pt.saude.despesa-publica.at",
+  "slug": null,
+  "nome": "Despesa pública com a saúde (Áustria)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Áustria",
+  "rotulo_categoria": null,
+  "explicacao": "Parte da despesa das administrações públicas destinada à saúde, segundo a classificação internacional das funções do Estado (COFOG): hospitais e centros de saúde públicos, medicamentos e outros produtos comparticipados, saúde pública e a respetiva administração. Em percentagem da despesa pública total.",
+  "como_ler": "Mostra quantos euros vão para a saúde por cada 100 € que o Estado gasta. Pode subir por se gastar mais ou porque o resto da despesa desce. Conta só a despesa das administrações públicas; a das famílias e dos seguros entra no indicador Despesa em saúde. No gráfico, pode comparar com outras despesas do Estado; em % do PIB, na vista seguinte.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% da despesa pública",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Em % da despesa pública",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=pt",
+    "citacao": "Eurostat, General government expenditure by function (COFOG) (gov_10a_exp), health, total general government expenditure, percentage of total expenditure (Áustria)",
+    "codigo": {
+      "dataset": "gov_10a_exp",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sector": "S13",
+        "na_item": "TE",
+        "unit": "PC_TOT",
+        "cofog99": "GF07"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=EN&geo=AT&sector=S13&na_item=TE&unit=PC_TOT&cofog99=GF07&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-10-21T23:00:00+0200",
+    "recolhido_em": "2026-11-23T19:56:34Z",
+    "ultima_verificacao": "2026-12-23T06:18:00Z",
+    "ultima_tentativa": "2026-12-23T06:18:00Z",
+    "proxima_publicacao_esperada": "2027-02-24"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 12.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 12.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 13.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 13.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 14.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 14.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 14.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 14.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 14.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 14.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 14.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 14.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 15.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 15.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 14.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 15.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 15.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 15.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 15.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 15.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 16.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 16.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 16.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 17.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 17.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 16.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 18.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 17.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 17.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 17.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-23T19:56:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "204187315cb16da2"
+}

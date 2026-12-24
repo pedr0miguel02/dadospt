@@ -1,0 +1,39 @@
+/* Águas balneares (app/aguas-balneares/page.tsx) */
+.pagina-aguas { padding-bottom: 48px; --ab-excelente: #0b7a8a; --ab-boa: #4fb3bf; --ab-aceitavel: #b98a5e; --ab-ma: #f2593d; --ab-sem: #9db0c6; --ab-outra: #6b7684; }
+.pagina-aguas [data-classe="excelente"] { --ab: var(--ab-excelente); }
+.pagina-aguas [data-classe="boa"] { --ab: var(--ab-boa); }
+.pagina-aguas [data-classe="aceitavel"] { --ab: var(--ab-aceitavel); }
+.pagina-aguas [data-classe="ma"] { --ab: var(--ab-ma); }
+.pagina-aguas [data-classe="sem"] { --ab: var(--ab-sem); }
+.pagina-aguas [data-classe="outra"] { --ab: var(--ab-outra); }
+.ab-nota { font-size: 0.86rem; color: var(--tinta-3); }
+.ab-abertura { display: grid; gap: 14px; padding: 8px 0 12px; }
+.ab-grande { font-size: clamp(1.3rem, 2.6vw, 1.8rem); line-height: 1.35; max-width: 34ch; color: var(--tinta-2); }
+.ab-grande strong { font-size: 1.696em; font-weight: 620; letter-spacing: -0.02em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ab-grande .ab-excelente { color: var(--ab-excelente); }
+.ab-barra { display: flex; gap: 2px; height: 30px; border-radius: 14px; overflow: hidden; }
+.ab-barra span { min-width: 3px; background: var(--ab); }
+.ab-legenda { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; }
+.ab-legenda li { display: inline-flex; align-items: center; gap: 7px; font-size: 0.92rem; color: var(--tinta-2); }
+.ab-legenda i { width: 12px; height: 12px; border-radius: 3px; background: var(--ab); }
+.ab-legenda strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ab-seccao { padding-top: 40px; display: grid; gap: 14px; }
+.ab-seccao .titulo-seccao { margin-bottom: 0; display: flex; align-items: center; gap: 8px; }
+.ab-lista { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.ab-lista li { display: grid; grid-template-columns: 1.6em minmax(8em, 13em) minmax(0, 1fr) 3.5em; gap: 10px; align-items: center; font-size: 0.93rem; }
+.ab-lista-n { color: var(--tinta-3); font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ab-lista-nome { font-weight: 560; color: var(--tinta); }
+.ab-lista-barra { display: flex; gap: 1px; height: 14px; border-radius: 4px; overflow: hidden; min-width: 4px; }
+.ab-lista-barra span { background: var(--ab); min-width: 2px; }
+.ab-lista-valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ab-piores { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.ab-pior { padding: 16px 18px; border-radius: var(--raio); border: 1px solid var(--borda); background: var(--superficie); display: grid; gap: 10px; align-content: start; }
+.ab-pior h3 { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 600; }
+.ab-pior h3 i { width: 12px; height: 12px; border-radius: 3px; background: var(--ab); }
+.ab-pior ul { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0; padding: 0; font-size: 0.92rem; }
+.ab-pior a { color: var(--tinta); }
+.ab-pior span { color: var(--tinta-3); }
+.ab-mais { margin-top: 28px; }
+.ab-mais a { color: var(--azulejo); font-weight: 560; }
+.ab-fonte { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.86rem; color: var(--tinta-3); line-height: 1.55; max-width: 110ch; }
+@media (max-width: 560px) { .ab-lista li { grid-template-columns: 1.4em minmax(0, 1fr) 3em; } .ab-lista-barra { grid-column: 2 / -1; grid-row: 2; } }

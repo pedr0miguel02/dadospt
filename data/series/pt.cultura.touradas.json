@@ -1,0 +1,106 @@
+{
+  "id": "pt.cultura.touradas",
+  "slug": "espetadores-de-touradas",
+  "nome": "Espetadores de touradas",
+  "pergunta": "Quantas pessoas assistem a touradas?",
+  "tema": "cultura-e-desporto",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de espetadores das sessões de espetáculos tauromáquicos (touradas) realizadas no ano, em milhares, segundo o inquérito do INE aos espetáculos ao vivo.",
+  "como_ler": "Conta entradas, não pessoas diferentes: quem vai a várias touradas conta várias vezes.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "mil espetadores",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0013457/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Espectadores de espetáculos de tauromaquia (N.º) e Tipo de sessão, total, INE, Inquérito aos espetáculos ao vivo (indicadores 0009959 e 0013457), juntos numa só série; valores convertidos em milhares",
+    "codigo": {
+      "metodo": "encadear",
+      "series": [
+        "pt.cultura.touradas.v0009959",
+        "pt.cultura.touradas.v0013457"
+      ]
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0013457&lang=PT&Dim2=PT&Dim3=T",
+    "escala": 0.001
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-09-25",
+    "recolhido_em": "2026-12-01T09:21:56Z",
+    "ultima_verificacao": "2026-12-01T09:21:56Z",
+    "ultima_tentativa": "2026-12-01T09:21:56Z",
+    "proxima_publicacao_esperada": "2027-10-07"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2018",
+      "valor": 310.368,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 300.663,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 62.446,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T09:21:56Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 133.356,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 293.436,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 258.381,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 244.053,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 299.198,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "d6f40f0dc3f185cb"
+}

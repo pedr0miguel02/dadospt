@@ -1,0 +1,514 @@
+{
+  "id": "pt.populacao.divorcio",
+  "slug": "divorcios",
+  "nome": "Taxa de divórcio",
+  "pergunta": "Há mais ou menos divórcios?",
+  "tema": "populacao",
+  "comparacoes": [
+    "europa.populacao.divorcio.be",
+    "europa.populacao.divorcio.bg",
+    "europa.populacao.divorcio.cz",
+    "europa.populacao.divorcio.dk",
+    "europa.populacao.divorcio.de",
+    "europa.populacao.divorcio.ee",
+    "europa.populacao.divorcio.ie",
+    "europa.populacao.divorcio.el",
+    "europa.populacao.divorcio.es",
+    "europa.populacao.divorcio.fr",
+    "europa.populacao.divorcio.hr",
+    "europa.populacao.divorcio.it",
+    "europa.populacao.divorcio.cy",
+    "europa.populacao.divorcio.lv",
+    "europa.populacao.divorcio.lt",
+    "europa.populacao.divorcio.lu",
+    "europa.populacao.divorcio.hu",
+    "europa.populacao.divorcio.mt",
+    "europa.populacao.divorcio.nl",
+    "europa.populacao.divorcio.at",
+    "europa.populacao.divorcio.pl",
+    "europa.populacao.divorcio.ro",
+    "europa.populacao.divorcio.si",
+    "europa.populacao.divorcio.sk",
+    "europa.populacao.divorcio.fi",
+    "europa.populacao.divorcio.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "europa.populacao.divorcio.be",
+        "europa.populacao.divorcio.bg",
+        "europa.populacao.divorcio.cz",
+        "europa.populacao.divorcio.dk",
+        "europa.populacao.divorcio.de",
+        "europa.populacao.divorcio.ee",
+        "europa.populacao.divorcio.ie",
+        "europa.populacao.divorcio.el",
+        "europa.populacao.divorcio.es",
+        "europa.populacao.divorcio.fr",
+        "europa.populacao.divorcio.hr",
+        "europa.populacao.divorcio.it",
+        "europa.populacao.divorcio.cy",
+        "europa.populacao.divorcio.lv",
+        "europa.populacao.divorcio.lt",
+        "europa.populacao.divorcio.lu",
+        "europa.populacao.divorcio.hu",
+        "europa.populacao.divorcio.mt",
+        "europa.populacao.divorcio.nl",
+        "europa.populacao.divorcio.at",
+        "europa.populacao.divorcio.pl",
+        "europa.populacao.divorcio.ro",
+        "europa.populacao.divorcio.si",
+        "europa.populacao.divorcio.sk",
+        "europa.populacao.divorcio.fi",
+        "europa.populacao.divorcio.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Número de divórcios decretados em cada ano por mil habitantes (taxa bruta de divórcio), tal como o Eurostat a publica para todos os países da UE. A vista «Por cada 100 casamentos» mostra quantos divórcios houve por cada 100 casamentos celebrados no mesmo ano, segundo o Eurostat.",
+  "como_ler": "Depende também do número de casamentos e da idade da população: com menos casamentos, há menos divórcios possíveis. As mudanças da lei (como o divórcio sem consentimento do outro cônjuge, em 2008) fazem subir a taxa nos anos seguintes.",
+  "como_ler_agregado": null,
+  "vistas": [
+    {
+      "serie": "pt.populacao.divorcio-casamentos",
+      "rotulo": "Por cada 100 casamentos"
+    }
+  ],
+  "unidade": "por mil habitantes",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Por mil habitantes",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_ndivind/default/table?lang=pt",
+    "citacao": "Eurostat, Divorce indicators (demo_ndivind), crude divorce rate, Portugal",
+    "codigo": {
+      "dataset": "demo_ndivind",
+      "filtros": {
+        "geo": "PT",
+        "indic_de": "GDIVRT"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_ndivind?lang=EN&geo=PT&indic_de=GDIVRT&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-26T11:00:00+0100",
+    "recolhido_em": "2026-11-30T13:41:12Z",
+    "ultima_verificacao": "2026-12-21T14:17:59Z",
+    "ultima_tentativa": "2026-12-21T14:17:59Z",
+    "proxima_publicacao_esperada": "2027-04-05"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1960",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1961",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1962",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1963",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1964",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1965",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1966",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1967",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1968",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1969",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1970",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1971",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1972",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1973",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1974",
+      "valor": 0.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1975",
+      "valor": 0.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1976",
+      "valor": 0.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1977",
+      "valor": 0.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1978",
+      "valor": 0.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1979",
+      "valor": 0.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 0.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1981",
+      "valor": 0.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1982",
+      "valor": 0.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1983",
+      "valor": 0.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1984",
+      "valor": 0.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1985",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1986",
+      "valor": 0.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1987",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1988",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1989",
+      "valor": 1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1990",
+      "valor": 0.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 1.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 1.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 1.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 1.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 1.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 1.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 1.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 1.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 1.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 1.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 2.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 2.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 2.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 2.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 2.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 2.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 2.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 1.7,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2022",
+      "valor": 1.8,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z",
+      "quebra": true
+    },
+    {
+      "periodo": "2023",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 1.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-30T13:41:12Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "e3116e471d6ea9a0"
+}

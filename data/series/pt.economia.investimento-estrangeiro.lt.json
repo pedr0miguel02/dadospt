@@ -1,0 +1,271 @@
+{
+  "id": "pt.economia.investimento-estrangeiro.lt",
+  "slug": null,
+  "nome": "Investimento direto estrangeiro (Lituânia)",
+  "pergunta": null,
+  "tema": "comercio-externo",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Lituânia",
+  "rotulo_categoria": null,
+  "explicacao": "Entradas líquidas de investimento direto do estrangeiro em Portugal em cada ano, em percentagem do PIB: o que investidores não residentes aplicam em empresas portuguesas em que têm, ou passam a ter, uma participação duradoura (10 % ou mais do capital).",
+  "como_ler": "O investimento direto inclui a compra de empresas que já existem, os empréstimos entre empresas do mesmo grupo e os lucros que ficam reinvestidos, e não só a abertura de fábricas ou de empresas novas. Por isso, uma subida pode ter origens muito diferentes, e uma só operação grande mexe muito com o valor de um ano.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tipsbp90/default/table?lang=pt",
+    "citacao": "Eurostat, Direct investment liabilities (flows) - annual data, % of GDP (tipsbp90) (Lituânia)",
+    "codigo": {
+      "dataset": "tipsbp90",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "partner": "WRL_REST"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsbp90?lang=EN&geo=LT&partner=WRL_REST&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-10-28T23:00:00+0100",
+    "recolhido_em": "2026-11-21T20:07:07Z",
+    "ultima_verificacao": "2026-12-22T06:17:56Z",
+    "ultima_tentativa": "2026-12-22T06:17:56Z",
+    "proxima_publicacao_esperada": "2027-10-07"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 2.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 5.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 11.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 6.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 4.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 4.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 5.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 1.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 3.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 5.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 7.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 6.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 3.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": -1.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 3.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 4.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 1.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 1.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 0.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 2.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 2.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 2.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 2.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 6.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 7.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 3.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 3.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 4.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 5.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 4.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T20:07:07Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "f5e19d7d6cbe8e3b"
+}

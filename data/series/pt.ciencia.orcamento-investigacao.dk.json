@@ -1,0 +1,165 @@
+{
+  "id": "pt.ciencia.orcamento-investigacao.dk",
+  "slug": null,
+  "nome": "Orçamento público para investigação (Dinamarca)",
+  "pergunta": null,
+  "tema": "ciencia-e-digital",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Dinamarca",
+  "rotulo_categoria": null,
+  "explicacao": "Verbas para investigação e desenvolvimento inscritas nos orçamentos públicos, por habitante. É o financiamento planeado pelo Estado, diferente da despesa total em I&D, que inclui as empresas.",
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "euros por habitante",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gba_nabsfin07/default/table?lang=pt",
+    "citacao": "Eurostat, Government budget allocations for R&D (gba_nabsfin07), total, euro per inhabitant (Dinamarca)",
+    "codigo": {
+      "dataset": "gba_nabsfin07",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "EUR_HAB",
+        "nabs07": "TOTAL"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gba_nabsfin07?lang=EN&geo=DK&unit=EUR_HAB&nabs07=TOTAL&sinceTimePeriod=2016"
+  },
+  "datas": {
+    "ultimo_periodo": "2016",
+    "publicado_pela_fonte": "2026-09-25T23:00:00+0200",
+    "recolhido_em": "2026-11-21T16:12:45Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2018-07-19"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2018-07-19; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2004",
+      "valor": 268.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 282.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 300.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 339.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 378.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 413.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 432.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 447.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 457.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 470.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 473.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 483.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 448.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T16:12:45Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "9754d5e88833d905"
+}

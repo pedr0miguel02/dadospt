@@ -1,0 +1,44 @@
+/* Óbitos por semana, ano a ano (prefixo so-) */
+.so {
+  --so-0: #eef1f6; --so-1: #d3dbec; --so-2: #aebde2; --so-3: #8197d1; --so-4: #5670bb; --so-5: #34489c; --so-6: #1b2967;
+  display: grid; gap: 28px 40px;
+}
+:root[data-theme="dark"] .so { --so-0: #dfe5f0; --so-1: #c3cee6; --so-2: #9fb2dd; --so-3: #7690cf; --so-4: #5270bf; --so-5: #3a54a6; --so-6: #263a85; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .so { --so-0: #dfe5f0; --so-1: #c3cee6; --so-2: #9fb2dd; --so-3: #7690cf; --so-4: #5270bf; --so-5: #3a54a6; --so-6: #263a85; } }
+@media (min-width: 1100px) { .so { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.so h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+.so-quadro-caixa { min-width: 0; overflow-x: auto; border-radius: 6px; }
+.so-quadro-caixa:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+.so-quadro { display: grid; gap: 2px; min-width: 560px; }
+.so-cab, .so-ano { display: grid; grid-template-columns: 3rem repeat(53, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.so-cab span { font-size: 0.72rem; color: var(--tinta-2); }
+.so-ano-n { font-size: 0.75rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.so-ano i { display: block; height: 14px; border-radius: 2px; background: var(--so-0); }
+.so-ano i[data-vazia] { background: none; }
+.so-ano i[data-aqui] { outline: 2px solid var(--tinta); outline-offset: 0; }
+[data-c="0"] { background: var(--so-0) !important; }
+[data-c="1"] { background: var(--so-1) !important; }
+[data-c="2"] { background: var(--so-2) !important; }
+[data-c="3"] { background: var(--so-3) !important; }
+[data-c="4"] { background: var(--so-4) !important; }
+[data-c="5"] { background: var(--so-5) !important; }
+[data-c="6"] { background: var(--so-6) !important; }
+.so-legenda { display: flex; align-items: center; gap: 3px; margin-top: 10px; font-size: 0.78rem; color: var(--tinta-2); }
+.so-legenda i { width: 22px; height: 10px; border-radius: 2px; }
+.so-legenda span:first-child { margin-right: 6px; }
+.so-legenda span:last-child { margin-left: 6px; }
+.so-leitura { margin: 8px 0 0; font-size: 0.9rem; color: var(--tinta-2); min-height: 1.4em; }
+.so-leitura b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.so-lado { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.so-top { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.so-top li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 12px; background: var(--superficie); font-size: 0.92rem; }
+.so-top b { font-variant-numeric: tabular-nums; }
+.so-banda { display: block; width: 100%; height: auto; }
+.so-grelha line { stroke: var(--linha); }
+.so-grelha text, .so-mes { font-size: 11px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.so-area { fill: var(--so-2); opacity: 0.7; }
+.so-linha { fill: none; stroke: var(--tinta); stroke-width: 3.5; stroke-linejoin: round; }
+.so-banda-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 0; font-size: 0.82rem; color: var(--tinta-2); }
+.so-banda-legenda i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; }
+.so-l-area { background: var(--so-2); }
+.so-l-linha { height: 3px !important; background: var(--tinta); margin-left: 10px; }

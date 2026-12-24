@@ -1,0 +1,93 @@
+/* Presidente da República */
+.pr-topo { display: grid; gap: 24px 40px; align-items: center; margin-top: 8px; }
+@media (min-width: 960px) { .pr-topo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.pr-atual { display: grid; gap: 4px; min-width: 0; }
+.pr-atual-caixa { align-items: center; }
+.pr-foto { --c: var(--tinta-3); }
+.pr-atual b { font-size: clamp(1.908rem, 3.604vw, 2.756rem); font-weight: 620; line-height: 1.08; }
+.pr-atual .governo-nome { line-height: 1.5; }
+.pr-numeros { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.pr-cor-favor { color: var(--voto-favor); }
+.pr-cor-contra { color: var(--voto-contra); }
+
+.pr-presidentes { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.pr-presidentes li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 10px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--linha); }
+.pr-presidente-nome { display: grid; gap: 2px; }
+.pr-presidente-nome b { font-size: 1.02rem; font-weight: 600; }
+.pr-presidente-nome small { font-size: 0.8rem; color: var(--tinta-2); }
+.pr-quadrados { display: flex; flex-wrap: wrap; gap: 3px; }
+.pr-quadrados i { width: 11px; height: 11px; border-radius: 2px; background: var(--v); }
+.pr-quadrados i[data-sentido="contra"] { box-shadow: 0 0 0 1.5px var(--superficie), 0 0 0 3px var(--v); margin: 0 3px; }
+.pr-presidente-contas { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.86rem; color: var(--tinta-2); }
+.pr-presidente-contas b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.pr-presidente-contas .voto-icone + b { margin-left: -2px; }
+.pr-presidente-contas .voto-icone:not(:first-child) { margin-left: 14px; }
+
+.pr-pendentes { display: grid; gap: 0; list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linha); }
+.pr-pendentes li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 10px 28px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.pr-pendente-texto, .pr-veto-texto, .pr-ultima-texto { display: grid; gap: 3px; min-width: 0; }
+.pr-decreto { font-size: 0.8rem; font-weight: 570; color: var(--tinta-3); }
+.pr-pendente-texto a, .pr-veto-texto a, .pr-ultima-texto > a { color: var(--tinta); font-weight: 560; line-height: 1.35; text-decoration: none; }
+.pr-pendente-texto a:hover, .pr-veto-texto a:hover, .pr-ultima-texto > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pr-relogio { display: grid; gap: 6px; }
+.pr-relogio small { font-size: 0.8rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.pr-barra { display: block; height: 8px; border-radius: 4px; background: var(--superficie-2); overflow: hidden; }
+.pr-barra span { display: block; height: 100%; border-radius: 4px; background: var(--azulejo); }
+.pr-barra span[data-passou] { background: var(--voto-contra); }
+
+.pr-tempo { margin: 0; }
+.pr-tempo-rolar { overflow-x: auto; }
+.pr-tempo svg { min-width: 620px; display: block; width: 100%; height: auto; overflow: visible; }
+.pr-tempo circle { fill: var(--tinta-3); }
+.pr-tempo circle[data-atual] { fill: var(--azulejo); }
+.pr-tempo circle[data-veto] { fill: var(--superficie); stroke: var(--voto-contra); stroke-width: 2.2; }
+.pr-prazo { stroke: var(--tinta-2); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.pr-prazo-texto { font-size: 11.5px; fill: var(--tinta-2); }
+.pr-linha-nome { font-size: 13px; font-weight: 600; fill: var(--tinta); }
+.pr-eixo { stroke: var(--linha); stroke-width: 1; }
+.pr-escala { font-size: 11px; fill: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.pr-tempo-legenda { margin-top: 10px; font-size: 0.85rem; color: var(--tinta-2); line-height: 1.55; }
+.pr-ponto-veto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--voto-contra); vertical-align: -1px; }
+
+.pr-vetos { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.pr-vetos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--linha); }
+.pr-vetos .voto-icone { margin-top: 2px; }
+.pr-veto-texto small { font-size: 0.84rem; color: var(--tinta-2); line-height: 1.5; }
+
+.pr-ultimas { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.pr-ultimas li { display: grid; grid-template-columns: 92px auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.pr-ultimas time { font-size: 0.82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.pr-ultima-texto small { font-size: 0.8rem; color: var(--tinta-3); }
+.pr-ultima-texto small a { color: inherit; }
+
+.pr-eleitos { display: grid; gap: 0; list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linha); }
+.pr-eleitos li { display: grid; grid-template-columns: 52px minmax(0, 260px) minmax(0, 1fr) 64px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.pr-eleito-ano { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.pr-eleito-nome { font-weight: 570; }
+.pr-eleito-nome small { font-weight: 500; font-size: 0.78rem; color: var(--tinta-3); }
+.pr-eleito-barra { display: block; height: 10px; border-radius: 5px; background: var(--superficie-2); overflow: hidden; }
+.pr-eleito-barra span { display: block; height: 100%; border-radius: 5px; background: var(--tinta-3); }
+.pr-eleitos li[data-atual] .pr-eleito-barra span { background: var(--azulejo); }
+.pr-eleito-pct { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .pr-presidentes li { grid-template-columns: minmax(0, 1fr); }
+  .pr-presidente-contas { grid-column: 1; }
+  .pr-pendentes li { grid-template-columns: minmax(0, 1fr); }
+  .pr-ultimas li { grid-template-columns: auto minmax(0, 1fr); }
+  .pr-ultimas time { grid-column: 1 / -1; }
+  .pr-eleitos li { grid-template-columns: 44px minmax(0, 1fr) 60px; }
+  .pr-eleito-barra { grid-column: 2 / 4; grid-row: 2; }
+  .pr-eleito-pct { grid-row: 1; grid-column: 3; }
+}
+
+.pr-gov { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.pr-gov > li { display: grid; grid-template-columns: 92px auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.pr-gov > li > time { font-size: 0.82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.pr-gov-texto { display: grid; gap: 4px; min-width: 0; }
+.pr-gov-texto a { color: inherit; }
+.pr-gov-texto ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.9rem; line-height: 1.45; }
+@media (max-width: 640px) {
+  .pr-gov > li { grid-template-columns: auto minmax(0, 1fr); }
+  .pr-gov > li > time { grid-column: 1 / -1; }
+}

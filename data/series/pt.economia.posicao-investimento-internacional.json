@@ -1,0 +1,329 @@
+{
+  "id": "pt.economia.posicao-investimento-internacional",
+  "slug": "divida-ao-exterior",
+  "nome": "Posição face ao exterior",
+  "pergunta": "Quanto deve Portugal ao resto do mundo?",
+  "tema": "comercio-externo",
+  "comparacoes": [
+    "pt.economia.posicao-investimento-internacional.be",
+    "pt.economia.posicao-investimento-internacional.bg",
+    "pt.economia.posicao-investimento-internacional.cz",
+    "pt.economia.posicao-investimento-internacional.dk",
+    "pt.economia.posicao-investimento-internacional.de",
+    "pt.economia.posicao-investimento-internacional.ee",
+    "pt.economia.posicao-investimento-internacional.ie",
+    "pt.economia.posicao-investimento-internacional.el",
+    "pt.economia.posicao-investimento-internacional.es",
+    "pt.economia.posicao-investimento-internacional.fr",
+    "pt.economia.posicao-investimento-internacional.hr",
+    "pt.economia.posicao-investimento-internacional.it",
+    "pt.economia.posicao-investimento-internacional.cy",
+    "pt.economia.posicao-investimento-internacional.lv",
+    "pt.economia.posicao-investimento-internacional.lt",
+    "pt.economia.posicao-investimento-internacional.lu",
+    "pt.economia.posicao-investimento-internacional.hu",
+    "pt.economia.posicao-investimento-internacional.mt",
+    "pt.economia.posicao-investimento-internacional.nl",
+    "pt.economia.posicao-investimento-internacional.at",
+    "pt.economia.posicao-investimento-internacional.pl",
+    "pt.economia.posicao-investimento-internacional.ro",
+    "pt.economia.posicao-investimento-internacional.si",
+    "pt.economia.posicao-investimento-internacional.sk",
+    "pt.economia.posicao-investimento-internacional.fi",
+    "pt.economia.posicao-investimento-internacional.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.economia.posicao-investimento-internacional.be",
+        "pt.economia.posicao-investimento-internacional.bg",
+        "pt.economia.posicao-investimento-internacional.cz",
+        "pt.economia.posicao-investimento-internacional.dk",
+        "pt.economia.posicao-investimento-internacional.de",
+        "pt.economia.posicao-investimento-internacional.ee",
+        "pt.economia.posicao-investimento-internacional.ie",
+        "pt.economia.posicao-investimento-internacional.el",
+        "pt.economia.posicao-investimento-internacional.es",
+        "pt.economia.posicao-investimento-internacional.fr",
+        "pt.economia.posicao-investimento-internacional.hr",
+        "pt.economia.posicao-investimento-internacional.it",
+        "pt.economia.posicao-investimento-internacional.cy",
+        "pt.economia.posicao-investimento-internacional.lv",
+        "pt.economia.posicao-investimento-internacional.lt",
+        "pt.economia.posicao-investimento-internacional.lu",
+        "pt.economia.posicao-investimento-internacional.hu",
+        "pt.economia.posicao-investimento-internacional.mt",
+        "pt.economia.posicao-investimento-internacional.nl",
+        "pt.economia.posicao-investimento-internacional.at",
+        "pt.economia.posicao-investimento-internacional.pl",
+        "pt.economia.posicao-investimento-internacional.ro",
+        "pt.economia.posicao-investimento-internacional.si",
+        "pt.economia.posicao-investimento-internacional.sk",
+        "pt.economia.posicao-investimento-internacional.fi",
+        "pt.economia.posicao-investimento-internacional.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Diferença entre o que os residentes em Portugal (Estado, empresas, bancos e famílias) têm no estrangeiro e o que devem ao estrangeiro, em percentagem do PIB, no fim de cada ano. Chama-se posição de investimento internacional. Um valor negativo quer dizer que Portugal deve mais ao exterior do que lá tem.",
+  "como_ler": "Inclui dívida, mas também ações de empresas portuguesas detidas por estrangeiros e investimento direto. No painel que usa para detetar desequilíbrios económicos, a Comissão Europeia assinala os países com um valor abaixo de -35 % do PIB.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": 1,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": {
+    "valor": -35.0,
+    "rotulo": "Limiar de alerta da Comissão Europeia (-35 %)"
+  },
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tipsii10/default/table?lang=pt",
+    "citacao": "Eurostat, Net international investment position (tipsii10), percentage of gross domestic product",
+    "codigo": {
+      "dataset": "tipsii10",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_GDP",
+        "partner": "WRL_REST"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsii10?lang=EN&geo=PT&unit=PC_GDP&partner=WRL_REST&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-10-28T23:00:00+0100",
+    "recolhido_em": "2026-11-21T01:39:34Z",
+    "ultima_verificacao": "2026-12-21T14:17:59Z",
+    "ultima_tentativa": "2026-12-21T14:17:59Z",
+    "proxima_publicacao_esperada": "2027-10-27"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1996",
+      "valor": -11.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": -16.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": -25.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": -35.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": -43.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": -50.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": -56.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": -60.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": -65.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": -70.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": -81.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": -90.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": -97.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": -110.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": -107.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": -104.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": -119.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": -121.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": -124.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": -119.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": -111.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": -110.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": -106.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": -99.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": -103.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": -93.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": -82.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": -72.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": -58.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": -49.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T01:39:34Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "6250bd839e1699d1"
+}

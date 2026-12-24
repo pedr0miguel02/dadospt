@@ -1,0 +1,3 @@
+-r requirements.txt
+# Só para os mapas do tempo (python -m pipeline mapas-tempo): lê os ficheiros GRIB2 do ECMWF
+eccodes>=2.38,<3

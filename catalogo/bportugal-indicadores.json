@@ -1,0 +1,1203 @@
+{
+ "nota": "Indicadores do Banco de Portugal (BPstat) sem página própria no site: cada um é uma série do BPstat, com nome, tema e assunto. \"grupo\": séries que aparecem nas listas como uma só (a primeira de \"membros\"), com uma escolha na página. As cópias estão em data/bportugal/<série>.json (python -m pipeline bportugal). Reutilização autorizada com indicação da fonte e sem alterar a informação (termos do Banco de Portugal). Ficam de fora as séries que o BPstat publica com dados de outras entidades sujeitas a licença própria (ex.: cotações e rendibilidades de mercado da LSEG ou da Euronext).",
+ "grupos": {
+  "novos-creditos-consumo-tipo": {
+   "nome": "Novos créditos ao consumo por tipo",
+   "escolha": "Tipo",
+   "membros": [
+    "13168953",
+    "13168952",
+    "13168949",
+    "13168948",
+    "13168933"
+   ]
+  },
+  "taeg-consumo": {
+   "nome": "TAEG dos novos créditos ao consumo",
+   "escolha": "Tipo",
+   "membros": [
+    "13168963",
+    "13168944",
+    "13168964"
+   ]
+  },
+  "novos-habitacao-tipo-taxa": {
+   "nome": "Novos créditos à habitação por tipo de taxa",
+   "escolha": "Taxa",
+   "membros": [
+    "12710767",
+    "12710765",
+    "12710766"
+   ]
+  },
+  "stock-habitacao-tipo-taxa": {
+   "nome": "Crédito à habitação em curso por tipo de taxa",
+   "escolha": "Taxa",
+   "membros": [
+    "12710774",
+    "12710772",
+    "12710773"
+   ]
+  },
+  "juro-habitacao-tipo-taxa": {
+   "nome": "Juro dos novos créditos à habitação por tipo de taxa",
+   "escolha": "Taxa",
+   "membros": [
+    "12710779",
+    "12710780",
+    "12904069"
+   ]
+  },
+  "renegociacoes-habitacao": {
+   "nome": "Renegociações e transferências de crédito à habitação",
+   "escolha": "Operação",
+   "membros": [
+    "13201811",
+    "13201812"
+   ]
+  },
+  "indexante-habitacao": {
+   "nome": "Indexante dos novos créditos à habitação a taxa variável",
+   "escolha": "Indexante",
+   "membros": [
+    "12710770",
+    "12710769",
+    "12710768",
+    "12710771"
+   ]
+  },
+  "execucao-orcamental": {
+   "nome": "Execução orçamental das administrações públicas",
+   "escolha": "Rubrica",
+   "membros": [
+    "12560943",
+    "12560947",
+    "12560959",
+    "12560971",
+    "12560975",
+    "12560979",
+    "12560987",
+    "12560989"
+   ]
+  },
+  "receitas-fiscais-estado": {
+   "nome": "Receitas fiscais do Estado",
+   "escolha": "Imposto",
+   "membros": [
+    "88899",
+    "88900",
+    "88877",
+    "88878"
+   ]
+  },
+  "capacidade-financiamento": {
+   "nome": "Capacidade ou necessidade de financiamento por setor",
+   "escolha": "Setor",
+   "membros": [
+    "12518238",
+    "12518242",
+    "12518239",
+    "12518240",
+    "12518241"
+   ]
+  },
+  "patrimonio-familias": {
+   "nome": "Património das famílias",
+   "escolha": "Componente",
+   "membros": [
+    "12561033",
+    "12561030",
+    "12561031",
+    "12561024",
+    "12561029"
+   ]
+  },
+  "prazos-empresas": {
+   "nome": "Prazos médios de pagamentos e recebimentos das empresas",
+   "escolha": "Prazo",
+   "membros": [
+    "12587259",
+    "12587254"
+   ]
+  },
+  "prestacao-stock-habitacao": {
+   "nome": "Prestação mensal do crédito à casa própria permanente",
+   "escolha": "Medida",
+   "membros": [
+    "12710797",
+    "12710746",
+    "12710743",
+    "12710744",
+    "12710745",
+    "12710747"
+   ]
+  },
+  "amortizacoes-antecipadas-habitacao": {
+   "nome": "Amortizações antecipadas do crédito à habitação",
+   "escolha": "Amortização",
+   "membros": [
+    "12710760",
+    "12710761"
+   ]
+  },
+  "novos-habitacao-finalidade": {
+   "nome": "Novos créditos à habitação por finalidade",
+   "escolha": "Finalidade",
+   "membros": [
+    "12710762",
+    "12710764",
+    "12710763"
+   ]
+  },
+  "indexante-stock-habitacao": {
+   "nome": "Indexante do crédito à habitação em curso a taxa variável",
+   "escolha": "Indexante",
+   "membros": [
+    "12710777",
+    "12710776",
+    "12710775",
+    "12710778"
+   ]
+  },
+  "juro-habitacao-operacao": {
+   "nome": "Juro do crédito à habitação por tipo de operação",
+   "escolha": "Operação",
+   "membros": [
+    "13201814",
+    "13201816",
+    "13201817"
+   ]
+  },
+  "vencido-habitacao-regiao": {
+   "nome": "Crédito à habitação vencido por região",
+   "escolha": "Região",
+   "membros": [
+    "12760448",
+    "12760467",
+    "12760428",
+    "12760432",
+    "12760391",
+    "12760056",
+    "12760440",
+    "12760365",
+    "12760357"
+   ]
+  },
+  "vencido-consumo-regiao": {
+   "nome": "Crédito ao consumo vencido por região",
+   "escolha": "Região",
+   "membros": [
+    "12760449",
+    "12760466",
+    "12760427",
+    "12760433",
+    "12760392",
+    "12760057",
+    "12760441",
+    "12760364",
+    "12760356"
+   ]
+  },
+  "vencido-empresas-regiao": {
+   "nome": "Crédito às empresas vencido por região",
+   "escolha": "Região",
+   "membros": [
+    "12760447",
+    "12760468",
+    "12760426",
+    "12760431",
+    "12760393",
+    "12760055",
+    "12760439",
+    "12760367",
+    "12760359"
+   ]
+  },
+  "valor-medio-venda": {
+   "nome": "Valor médio de venda das casas",
+   "escolha": "Casas",
+   "membros": [
+    "13201806",
+    "13201805",
+    "13201807"
+   ]
+  }
+ },
+ "indicadores": {
+  "13168953": {
+   "nome": "Novos créditos pessoais",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "novos-creditos-consumo-tipo",
+   "rotulo_grupo": "Crédito pessoal",
+   "explicacao": "Valor dos novos contratos de crédito ao consumo celebrados em cada mês, por tipo: crédito pessoal, crédito automóvel (carros novos ou usados) e crédito renovável (cartões de crédito e linhas de crédito)."
+  },
+  "13168952": {
+   "nome": "Novos créditos automóvel",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "novos-creditos-consumo-tipo",
+   "rotulo_grupo": "Crédito automóvel",
+   "explicacao": "Valor dos novos contratos de crédito ao consumo celebrados em cada mês, por tipo: crédito pessoal, crédito automóvel (carros novos ou usados) e crédito renovável (cartões de crédito e linhas de crédito)."
+  },
+  "13168949": {
+   "nome": "Novos créditos para automóveis novos",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "novos-creditos-consumo-tipo",
+   "rotulo_grupo": "Automóveis novos",
+   "explicacao": "Valor dos novos contratos de crédito ao consumo celebrados em cada mês, por tipo: crédito pessoal, crédito automóvel (carros novos ou usados) e crédito renovável (cartões de crédito e linhas de crédito)."
+  },
+  "13168948": {
+   "nome": "Novos créditos para automóveis usados",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "novos-creditos-consumo-tipo",
+   "rotulo_grupo": "Automóveis usados",
+   "explicacao": "Valor dos novos contratos de crédito ao consumo celebrados em cada mês, por tipo: crédito pessoal, crédito automóvel (carros novos ou usados) e crédito renovável (cartões de crédito e linhas de crédito)."
+  },
+  "13168933": {
+   "nome": "Novos créditos renováveis",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "novos-creditos-consumo-tipo",
+   "rotulo_grupo": "Crédito renovável (cartões e linhas de crédito)",
+   "explicacao": "Valor dos novos contratos de crédito ao consumo celebrados em cada mês, por tipo: crédito pessoal, crédito automóvel (carros novos ou usados) e crédito renovável (cartões de crédito e linhas de crédito)."
+  },
+  "13168963": {
+   "nome": "TAEG dos novos créditos pessoais",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "polaridade": "menos_melhor",
+   "grupo": "taeg-consumo",
+   "rotulo_grupo": "Crédito pessoal",
+   "explicacao": "Taxa anual de encargos efetiva global (TAEG) média dos novos contratos de crédito ao consumo: o custo total do crédito, com juros, comissões e impostos, em percentagem por ano."
+  },
+  "13168944": {
+   "nome": "TAEG dos novos créditos automóvel",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "polaridade": "menos_melhor",
+   "grupo": "taeg-consumo",
+   "rotulo_grupo": "Crédito automóvel",
+   "explicacao": "Taxa anual de encargos efetiva global (TAEG) média dos novos contratos de crédito ao consumo: o custo total do crédito, com juros, comissões e impostos, em percentagem por ano."
+  },
+  "13168964": {
+   "nome": "TAEG dos novos créditos renováveis",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "polaridade": "menos_melhor",
+   "grupo": "taeg-consumo",
+   "rotulo_grupo": "Crédito renovável (cartões e linhas de crédito)",
+   "explicacao": "Taxa anual de encargos efetiva global (TAEG) média dos novos contratos de crédito ao consumo: o custo total do crédito, com juros, comissões e impostos, em percentagem por ano."
+  },
+  "13168909": {
+   "nome": "Número de novos contratos de crédito ao consumo",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "explicacao": "Número de novos contratos de crédito ao consumo celebrados em cada mês."
+  },
+  "13168971": {
+   "nome": "Crédito ao consumo em dívida",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "explicacao": "Valor total do crédito ao consumo por pagar no fim de cada mês: crédito pessoal, automóvel e cartões."
+  },
+  "12519763": {
+   "nome": "Juro dos descobertos bancários e dos cartões de crédito",
+   "tema": "banca-e-credito",
+   "assunto": "Taxas de juro",
+   "polaridade": "menos_melhor",
+   "explicacao": "Taxa de juro média dos descobertos bancários e dos cartões de crédito das famílias ainda por pagar."
+  },
+  "12519767": {
+   "nome": "Juro médio dos empréstimos às famílias",
+   "tema": "banca-e-credito",
+   "assunto": "Taxas de juro",
+   "explicacao": "Taxa de juro média de todos os empréstimos às famílias ainda por pagar (habitação, consumo e outros)."
+  },
+  "12519785": {
+   "nome": "Juro médio dos empréstimos às empresas",
+   "tema": "banca-e-credito",
+   "assunto": "Taxas de juro",
+   "explicacao": "Taxa de juro média de todos os empréstimos às empresas não financeiras ainda por pagar."
+  },
+  "12504578": {
+   "nome": "Liquidez dos bancos",
+   "tema": "banca-e-credito",
+   "assunto": "Sistema bancário",
+   "polaridade": "mais_melhor",
+   "explicacao": "Ativos que os bancos podem converter rapidamente em dinheiro, em percentagem das responsabilidades de curto prazo. Quanto mais alto, mais preparados estão para levantamentos."
+  },
+  "12504581": {
+   "nome": "Indicador de stress financeiro",
+   "tema": "banca-e-credito",
+   "assunto": "Sistema bancário",
+   "polaridade": "menos_melhor",
+   "unidade": "índice",
+   "casas": 3,
+   "explicacao": "Indicador do Banco de Portugal que junta sinais de tensão nos mercados de ações, monetário, cambial e de obrigações e nos bancos. Valores mais altos indicam mais tensão financeira."
+  },
+  "12500728": {
+   "nome": "Compras com cartão",
+   "tema": "banca-e-credito",
+   "assunto": "Pagamentos",
+   "explicacao": "Valor das compras feitas com cartões de pagamento em cada mês, nas operações processadas pelo sistema de compensação interbancária (SICOI)."
+  },
+  "12500720": {
+   "nome": "Levantamentos com cartão",
+   "tema": "banca-e-credito",
+   "assunto": "Pagamentos",
+   "explicacao": "Valor levantado com cartões de pagamento em caixas automáticas em cada mês, nas operações processadas pelo SICOI."
+  },
+  "12699120": {
+   "nome": "Transferências imediatas",
+   "tema": "banca-e-credito",
+   "assunto": "Pagamentos",
+   "explicacao": "Número de transferências imediatas (o dinheiro chega à outra conta em segundos) processadas em cada mês, em milhares."
+  },
+  "13201813": {
+   "nome": "Prestação média dos novos créditos à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "explicacao": "Prestação mensal média dos créditos à habitação própria permanente celebrados nos últimos 12 meses."
+  },
+  "12710767": {
+   "nome": "Novos créditos à habitação a taxa variável",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "novos-habitacao-tipo-taxa",
+   "rotulo_grupo": "Variável",
+   "explicacao": "Parte do valor dos novos créditos à habitação própria permanente com cada tipo de taxa de juro: variável, fixa ou mista (fixa nos primeiros anos e variável depois)."
+  },
+  "12710765": {
+   "nome": "Novos créditos à habitação a taxa fixa",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "novos-habitacao-tipo-taxa",
+   "rotulo_grupo": "Fixa",
+   "explicacao": "Parte do valor dos novos créditos à habitação própria permanente com cada tipo de taxa de juro: variável, fixa ou mista (fixa nos primeiros anos e variável depois)."
+  },
+  "12710766": {
+   "nome": "Novos créditos à habitação a taxa mista",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "novos-habitacao-tipo-taxa",
+   "rotulo_grupo": "Mista",
+   "explicacao": "Parte do valor dos novos créditos à habitação própria permanente com cada tipo de taxa de juro: variável, fixa ou mista (fixa nos primeiros anos e variável depois)."
+  },
+  "12710774": {
+   "nome": "Crédito à habitação em curso a taxa variável",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "stock-habitacao-tipo-taxa",
+   "rotulo_grupo": "Variável",
+   "explicacao": "Parte do valor de todos os créditos à habitação própria permanente em curso com cada tipo de taxa de juro: variável, fixa ou mista."
+  },
+  "12710772": {
+   "nome": "Crédito à habitação em curso a taxa fixa",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "stock-habitacao-tipo-taxa",
+   "rotulo_grupo": "Fixa",
+   "explicacao": "Parte do valor de todos os créditos à habitação própria permanente em curso com cada tipo de taxa de juro: variável, fixa ou mista."
+  },
+  "12710773": {
+   "nome": "Crédito à habitação em curso a taxa mista",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "stock-habitacao-tipo-taxa",
+   "rotulo_grupo": "Mista",
+   "explicacao": "Parte do valor de todos os créditos à habitação própria permanente em curso com cada tipo de taxa de juro: variável, fixa ou mista."
+  },
+  "12710779": {
+   "nome": "Juro dos novos créditos à habitação a taxa variável",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "juro-habitacao-tipo-taxa",
+   "rotulo_grupo": "Variável",
+   "explicacao": "Taxa de juro média dos novos créditos à habitação própria permanente, por tipo de taxa: variável, fixa ou mista.",
+   "unidade": "% ao ano"
+  },
+  "12710780": {
+   "nome": "Juro dos novos créditos à habitação a taxa fixa",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "juro-habitacao-tipo-taxa",
+   "rotulo_grupo": "Fixa",
+   "explicacao": "Taxa de juro média dos novos créditos à habitação própria permanente, por tipo de taxa: variável, fixa ou mista.",
+   "unidade": "% ao ano"
+  },
+  "12904069": {
+   "nome": "Juro dos novos créditos à habitação a taxa mista",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "polaridade": "menos_melhor",
+   "grupo": "juro-habitacao-tipo-taxa",
+   "rotulo_grupo": "Mista",
+   "explicacao": "Taxa de juro média dos novos créditos à habitação própria permanente, por tipo de taxa: variável, fixa ou mista.",
+   "unidade": "% ao ano"
+  },
+  "13201811": {
+   "nome": "Renegociações de crédito à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "renegociacoes-habitacao",
+   "rotulo_grupo": "Renegociações",
+   "explicacao": "Valor dos créditos à habitação própria permanente renegociados com o mesmo banco ou transferidos para outro banco em cada mês."
+  },
+  "13201812": {
+   "nome": "Transferências de crédito à habitação entre bancos",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "renegociacoes-habitacao",
+   "rotulo_grupo": "Transferências entre bancos",
+   "explicacao": "Valor dos créditos à habitação própria permanente renegociados com o mesmo banco ou transferidos para outro banco em cada mês."
+  },
+  "12710770": {
+   "nome": "Novos créditos à habitação indexados à Euribor a 12 meses",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-habitacao",
+   "rotulo_grupo": "Euribor a 12 meses",
+   "explicacao": "Parte dos novos créditos à habitação a taxa variável indexada a cada taxa de referência (Euribor a 3, 6 ou 12 meses, ou outras)."
+  },
+  "12710769": {
+   "nome": "Novos créditos à habitação indexados à Euribor a 6 meses",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-habitacao",
+   "rotulo_grupo": "Euribor a 6 meses",
+   "explicacao": "Parte dos novos créditos à habitação a taxa variável indexada a cada taxa de referência (Euribor a 3, 6 ou 12 meses, ou outras)."
+  },
+  "12710768": {
+   "nome": "Novos créditos à habitação indexados à Euribor a 3 meses",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-habitacao",
+   "rotulo_grupo": "Euribor a 3 meses",
+   "explicacao": "Parte dos novos créditos à habitação a taxa variável indexada a cada taxa de referência (Euribor a 3, 6 ou 12 meses, ou outras)."
+  },
+  "12710771": {
+   "nome": "Novos créditos à habitação com outros indexantes",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-habitacao",
+   "rotulo_grupo": "Outros indexantes",
+   "explicacao": "Parte dos novos créditos à habitação a taxa variável indexada a cada taxa de referência (Euribor a 3, 6 ou 12 meses, ou outras)."
+  },
+  "12560943": {
+   "nome": "Saldo da execução orçamental",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Saldo",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560947": {
+   "nome": "Receita da execução orçamental",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Receita total",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560959": {
+   "nome": "Despesa da execução orçamental",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Despesa total",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560971": {
+   "nome": "Receita de impostos diretos",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Impostos diretos",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560975": {
+   "nome": "Receita de impostos indiretos",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Impostos indiretos",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560979": {
+   "nome": "Receita de contribuições sociais",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Contribuições sociais",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560987": {
+   "nome": "Despesas com pessoal das administrações públicas",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Despesas com pessoal",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "12560989": {
+   "nome": "Despesa com juros das administrações públicas",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "execucao-orcamental",
+   "rotulo_grupo": "Juros",
+   "explicacao": "Receitas, despesas e saldo das administrações públicas em contabilidade pública, acumulados desde o início do ano até ao mês indicado. Comparam-se com o mesmo mês do ano anterior."
+  },
+  "88899": {
+   "nome": "Receita do IRS",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "receitas-fiscais-estado",
+   "rotulo_grupo": "IRS",
+   "explicacao": "Receita de cada imposto cobrada pelo Estado, acumulada desde o início do ano até ao mês indicado. Compara-se com o mesmo mês do ano anterior."
+  },
+  "88900": {
+   "nome": "Receita do IRC",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "receitas-fiscais-estado",
+   "rotulo_grupo": "IRC",
+   "explicacao": "Receita de cada imposto cobrada pelo Estado, acumulada desde o início do ano até ao mês indicado. Compara-se com o mesmo mês do ano anterior."
+  },
+  "88877": {
+   "nome": "Receita do IVA",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "receitas-fiscais-estado",
+   "rotulo_grupo": "IVA",
+   "explicacao": "Receita de cada imposto cobrada pelo Estado, acumulada desde o início do ano até ao mês indicado. Compara-se com o mesmo mês do ano anterior."
+  },
+  "88878": {
+   "nome": "Receita do imposto sobre os combustíveis (ISP)",
+   "tema": "financas-publicas",
+   "assunto": "Execução orçamental",
+   "grupo": "receitas-fiscais-estado",
+   "rotulo_grupo": "ISP (combustíveis)",
+   "explicacao": "Receita de cada imposto cobrada pelo Estado, acumulada desde o início do ano até ao mês indicado. Compara-se com o mesmo mês do ano anterior."
+  },
+  "12518238": {
+   "nome": "Capacidade ou necessidade de financiamento da economia",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "grupo": "capacidade-financiamento",
+   "rotulo_grupo": "Economia (total)",
+   "explicacao": "Diferença entre a poupança e o investimento de cada setor da economia, em cada trimestre. Valores positivos: o setor empresta ao resto da economia ou ao estrangeiro; negativos: precisa de financiamento."
+  },
+  "12518242": {
+   "nome": "Capacidade ou necessidade de financiamento das famílias",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "grupo": "capacidade-financiamento",
+   "rotulo_grupo": "Famílias",
+   "explicacao": "Diferença entre a poupança e o investimento de cada setor da economia, em cada trimestre. Valores positivos: o setor empresta ao resto da economia ou ao estrangeiro; negativos: precisa de financiamento."
+  },
+  "12518239": {
+   "nome": "Capacidade ou necessidade de financiamento das empresas",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "grupo": "capacidade-financiamento",
+   "rotulo_grupo": "Empresas não financeiras",
+   "explicacao": "Diferença entre a poupança e o investimento de cada setor da economia, em cada trimestre. Valores positivos: o setor empresta ao resto da economia ou ao estrangeiro; negativos: precisa de financiamento."
+  },
+  "12518240": {
+   "nome": "Capacidade ou necessidade de financiamento das sociedades financeiras",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "grupo": "capacidade-financiamento",
+   "rotulo_grupo": "Sociedades financeiras",
+   "explicacao": "Diferença entre a poupança e o investimento de cada setor da economia, em cada trimestre. Valores positivos: o setor empresta ao resto da economia ou ao estrangeiro; negativos: precisa de financiamento."
+  },
+  "12518241": {
+   "nome": "Capacidade ou necessidade de financiamento das administrações públicas",
+   "tema": "economia",
+   "assunto": "Contas nacionais trimestrais",
+   "polaridade": "mais_melhor",
+   "grupo": "capacidade-financiamento",
+   "rotulo_grupo": "Administrações públicas",
+   "explicacao": "Diferença entre a poupança e o investimento de cada setor da economia, em cada trimestre. Valores positivos: o setor empresta ao resto da economia ou ao estrangeiro; negativos: precisa de financiamento."
+  },
+  "12561033": {
+   "nome": "Património líquido das famílias",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Rendimentos e condições de vida",
+   "grupo": "patrimonio-familias",
+   "rotulo_grupo": "Património líquido total",
+   "explicacao": "Riqueza das famílias no fim de cada ano: casas, depósitos, ações, fundos e seguros, menos as dívidas."
+  },
+  "12561030": {
+   "nome": "Património financeiro líquido das famílias",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Rendimentos e condições de vida",
+   "grupo": "patrimonio-familias",
+   "rotulo_grupo": "Património financeiro líquido",
+   "explicacao": "Riqueza das famílias no fim de cada ano: casas, depósitos, ações, fundos e seguros, menos as dívidas."
+  },
+  "12561031": {
+   "nome": "Valor das casas das famílias",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Rendimentos e condições de vida",
+   "grupo": "patrimonio-familias",
+   "rotulo_grupo": "Habitação",
+   "explicacao": "Riqueza das famílias no fim de cada ano: casas, depósitos, ações, fundos e seguros, menos as dívidas."
+  },
+  "12561024": {
+   "nome": "Numerário e depósitos das famílias",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Rendimentos e condições de vida",
+   "grupo": "patrimonio-familias",
+   "rotulo_grupo": "Numerário e depósitos",
+   "explicacao": "Riqueza das famílias no fim de cada ano: casas, depósitos, ações, fundos e seguros, menos as dívidas."
+  },
+  "12561029": {
+   "nome": "Empréstimos das famílias",
+   "tema": "emprego-e-rendimentos",
+   "assunto": "Rendimentos e condições de vida",
+   "grupo": "patrimonio-familias",
+   "rotulo_grupo": "Empréstimos (dívidas)",
+   "explicacao": "Riqueza das famílias no fim de cada ano: casas, depósitos, ações, fundos e seguros, menos as dívidas."
+  },
+  "12587243": {
+   "nome": "Autonomia financeira das empresas",
+   "tema": "empresas",
+   "assunto": "Situação financeira das empresas",
+   "polaridade": "mais_melhor",
+   "explicacao": "Capital próprio das empresas privadas em percentagem do ativo. Quanto mais alto, menos as empresas dependem de dívida."
+  },
+  "12587259": {
+   "nome": "Prazo médio de pagamentos das empresas",
+   "tema": "empresas",
+   "assunto": "Situação financeira das empresas",
+   "polaridade": "menos_melhor",
+   "grupo": "prazos-empresas",
+   "rotulo_grupo": "Pagamentos a fornecedores",
+   "explicacao": "Número médio de dias que as empresas privadas demoram a pagar aos fornecedores e a receber dos clientes."
+  },
+  "12587254": {
+   "nome": "Prazo médio de recebimentos das empresas",
+   "tema": "empresas",
+   "assunto": "Situação financeira das empresas",
+   "polaridade": "menos_melhor",
+   "grupo": "prazos-empresas",
+   "rotulo_grupo": "Recebimentos de clientes",
+   "explicacao": "Número médio de dias que as empresas privadas demoram a pagar aos fornecedores e a receber dos clientes."
+  },
+  "12587292": {
+   "nome": "Custo dos financiamentos das empresas",
+   "tema": "empresas",
+   "assunto": "Situação financeira das empresas",
+   "polaridade": "menos_melhor",
+   "explicacao": "Juros e outros encargos pagos pelas empresas privadas em percentagem da dívida que têm."
+  },
+  "12587269": {
+   "nome": "Cobertura dos gastos de financiamento das empresas",
+   "tema": "empresas",
+   "assunto": "Situação financeira das empresas",
+   "polaridade": "mais_melhor",
+   "unidade": "vezes",
+   "explicacao": "Quantas vezes os resultados das empresas privadas (antes de juros, impostos e amortizações) cobrem os juros que pagam."
+  },
+  "12710797": {
+   "nome": "Prestação mensal média do crédito à casa própria permanente",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "prestacao-stock-habitacao",
+   "rotulo_grupo": "Média",
+   "polaridade": "menos_melhor",
+   "explicacao": "Prestação mensal dos créditos à habitação própria permanente em curso (para a casa onde a família vive, sem casas secundárias nem obras): a média e a prestação abaixo da qual fica cada parte dos contratos (por exemplo, o percentil 90 é a prestação que só 10 % dos contratos ultrapassam). Banco de Portugal."
+  },
+  "12710746": {
+   "nome": "Prestação mensal do crédito à casa própria permanente, percentil 10",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "prestacao-stock-habitacao",
+   "rotulo_grupo": "Percentil 10",
+   "polaridade": "menos_melhor",
+   "explicacao": "Prestação mensal dos créditos à habitação própria permanente em curso (para a casa onde a família vive, sem casas secundárias nem obras): a média e a prestação abaixo da qual fica cada parte dos contratos (por exemplo, o percentil 90 é a prestação que só 10 % dos contratos ultrapassam). Banco de Portugal."
+  },
+  "12710743": {
+   "nome": "Prestação mensal do crédito à casa própria permanente, percentil 25",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "prestacao-stock-habitacao",
+   "rotulo_grupo": "Percentil 25",
+   "polaridade": "menos_melhor",
+   "explicacao": "Prestação mensal dos créditos à habitação própria permanente em curso (para a casa onde a família vive, sem casas secundárias nem obras): a média e a prestação abaixo da qual fica cada parte dos contratos (por exemplo, o percentil 90 é a prestação que só 10 % dos contratos ultrapassam). Banco de Portugal."
+  },
+  "12710744": {
+   "nome": "Prestação mensal do crédito à casa própria permanente, mediana (percentil 50)",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "prestacao-stock-habitacao",
+   "rotulo_grupo": "Mediana (percentil 50)",
+   "polaridade": "menos_melhor",
+   "explicacao": "Prestação mensal dos créditos à habitação própria permanente em curso (para a casa onde a família vive, sem casas secundárias nem obras): a média e a prestação abaixo da qual fica cada parte dos contratos (por exemplo, o percentil 90 é a prestação que só 10 % dos contratos ultrapassam). Banco de Portugal."
+  },
+  "12710745": {
+   "nome": "Prestação mensal do crédito à casa própria permanente, percentil 75",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "prestacao-stock-habitacao",
+   "rotulo_grupo": "Percentil 75",
+   "polaridade": "menos_melhor",
+   "explicacao": "Prestação mensal dos créditos à habitação própria permanente em curso (para a casa onde a família vive, sem casas secundárias nem obras): a média e a prestação abaixo da qual fica cada parte dos contratos (por exemplo, o percentil 90 é a prestação que só 10 % dos contratos ultrapassam). Banco de Portugal."
+  },
+  "12710747": {
+   "nome": "Prestação mensal do crédito à casa própria permanente, percentil 90",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "prestacao-stock-habitacao",
+   "rotulo_grupo": "Percentil 90",
+   "polaridade": "menos_melhor",
+   "explicacao": "Prestação mensal dos créditos à habitação própria permanente em curso (para a casa onde a família vive, sem casas secundárias nem obras): a média e a prestação abaixo da qual fica cada parte dos contratos (por exemplo, o percentil 90 é a prestação que só 10 % dos contratos ultrapassam). Banco de Portugal."
+  },
+  "12710760": {
+   "nome": "Amortizações antecipadas totais do crédito à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "amortizacoes-antecipadas-habitacao",
+   "rotulo_grupo": "Totais",
+   "explicacao": "Valor dos créditos à habitação própria permanente pagos antes do prazo em cada mês, em percentagem do crédito em curso: amortização total (o crédito fica saldado) ou parcial (paga-se uma parte do que falta)."
+  },
+  "12710761": {
+   "nome": "Amortizações antecipadas parciais do crédito à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "amortizacoes-antecipadas-habitacao",
+   "rotulo_grupo": "Parciais",
+   "explicacao": "Valor dos créditos à habitação própria permanente pagos antes do prazo em cada mês, em percentagem do crédito em curso: amortização total (o crédito fica saldado) ou parcial (paga-se uma parte do que falta)."
+  },
+  "12710762": {
+   "nome": "Novos créditos à habitação própria permanente",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "novos-habitacao-finalidade",
+   "rotulo_grupo": "Habitação própria permanente",
+   "explicacao": "Parte do valor dos novos créditos à habitação concedidos em cada mês, por finalidade: casa própria permanente, casa secundária ou obras na habitação."
+  },
+  "12710764": {
+   "nome": "Novos créditos à habitação secundária",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "novos-habitacao-finalidade",
+   "rotulo_grupo": "Habitação secundária",
+   "explicacao": "Parte do valor dos novos créditos à habitação concedidos em cada mês, por finalidade: casa própria permanente, casa secundária ou obras na habitação."
+  },
+  "12710763": {
+   "nome": "Novos créditos para obras na habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "novos-habitacao-finalidade",
+   "rotulo_grupo": "Obras",
+   "explicacao": "Parte do valor dos novos créditos à habitação concedidos em cada mês, por finalidade: casa própria permanente, casa secundária ou obras na habitação."
+  },
+  "12710777": {
+   "nome": "Crédito à habitação em curso indexado à Euribor a 12 meses",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-stock-habitacao",
+   "rotulo_grupo": "Euribor a 12 meses",
+   "explicacao": "Parte do valor dos créditos à habitação própria permanente em curso a taxa variável indexada a cada referência: Euribor a 3, 6 ou 12 meses ou outra."
+  },
+  "12710776": {
+   "nome": "Crédito à habitação em curso indexado à Euribor a 6 meses",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-stock-habitacao",
+   "rotulo_grupo": "Euribor a 6 meses",
+   "explicacao": "Parte do valor dos créditos à habitação própria permanente em curso a taxa variável indexada a cada referência: Euribor a 3, 6 ou 12 meses ou outra."
+  },
+  "12710775": {
+   "nome": "Crédito à habitação em curso indexado à Euribor a 3 meses",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-stock-habitacao",
+   "rotulo_grupo": "Euribor a 3 meses",
+   "explicacao": "Parte do valor dos créditos à habitação própria permanente em curso a taxa variável indexada a cada referência: Euribor a 3, 6 ou 12 meses ou outra."
+  },
+  "12710778": {
+   "nome": "Crédito à habitação em curso com outros indexantes",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "indexante-stock-habitacao",
+   "rotulo_grupo": "Outros indexantes",
+   "explicacao": "Parte do valor dos créditos à habitação própria permanente em curso a taxa variável indexada a cada referência: Euribor a 3, 6 ou 12 meses ou outra."
+  },
+  "13201814": {
+   "nome": "Juro dos novos contratos de crédito à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "juro-habitacao-operacao",
+   "rotulo_grupo": "Contratos novos",
+   "polaridade": "menos_melhor",
+   "explicacao": "Taxa de juro anual média dos créditos à habitação própria permanente feitos em cada mês, por tipo de operação: contratos novos (sem renegociações nem transferências), renegociações com o mesmo banco e transferências para outro banco.",
+   "unidade": "% ao ano"
+  },
+  "13201816": {
+   "nome": "Juro das renegociações de crédito à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "juro-habitacao-operacao",
+   "rotulo_grupo": "Renegociações",
+   "polaridade": "menos_melhor",
+   "explicacao": "Taxa de juro anual média dos créditos à habitação própria permanente feitos em cada mês, por tipo de operação: contratos novos (sem renegociações nem transferências), renegociações com o mesmo banco e transferências para outro banco.",
+   "unidade": "% ao ano"
+  },
+  "13201817": {
+   "nome": "Juro das transferências de crédito à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "juro-habitacao-operacao",
+   "rotulo_grupo": "Transferências",
+   "polaridade": "menos_melhor",
+   "explicacao": "Taxa de juro anual média dos créditos à habitação própria permanente feitos em cada mês, por tipo de operação: contratos novos (sem renegociações nem transferências), renegociações com o mesmo banco e transferências para outro banco.",
+   "unidade": "% ao ano"
+  },
+  "12760448": {
+   "nome": "Crédito à habitação vencido: Alentejo",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Alentejo",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760449": {
+   "nome": "Crédito ao consumo vencido: Alentejo",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Alentejo",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760467": {
+   "nome": "Crédito à habitação vencido: Algarve",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Algarve",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760466": {
+   "nome": "Crédito ao consumo vencido: Algarve",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Algarve",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760428": {
+   "nome": "Crédito à habitação vencido: Centro",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Centro",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760427": {
+   "nome": "Crédito ao consumo vencido: Centro",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Centro",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760432": {
+   "nome": "Crédito à habitação vencido: Grande Lisboa",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Grande Lisboa",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760433": {
+   "nome": "Crédito ao consumo vencido: Grande Lisboa",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Grande Lisboa",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760391": {
+   "nome": "Crédito à habitação vencido: Norte",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Norte",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760392": {
+   "nome": "Crédito ao consumo vencido: Norte",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Norte",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760056": {
+   "nome": "Crédito à habitação vencido: Oeste e Vale do Tejo",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Oeste e Vale do Tejo",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760057": {
+   "nome": "Crédito ao consumo vencido: Oeste e Vale do Tejo",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Oeste e Vale do Tejo",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760440": {
+   "nome": "Crédito à habitação vencido: Península de Setúbal",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Península de Setúbal",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760441": {
+   "nome": "Crédito ao consumo vencido: Península de Setúbal",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Península de Setúbal",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760365": {
+   "nome": "Crédito à habitação vencido: Região Autónoma da Madeira",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Região Autónoma da Madeira",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760364": {
+   "nome": "Crédito ao consumo vencido: Região Autónoma da Madeira",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Região Autónoma da Madeira",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760357": {
+   "nome": "Crédito à habitação vencido: Região Autónoma dos Açores",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "grupo": "vencido-habitacao-regiao",
+   "rotulo_grupo": "Região Autónoma dos Açores",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito à habitação das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem do crédito à habitação dessa região. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760356": {
+   "nome": "Crédito ao consumo vencido: Região Autónoma dos Açores",
+   "tema": "banca-e-credito",
+   "assunto": "Crédito ao consumo",
+   "grupo": "vencido-consumo-regiao",
+   "rotulo_grupo": "Região Autónoma dos Açores",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte do crédito ao consumo e para outros fins das famílias de cada região que está vencido (prestações em atraso) no fim de cada mês, em percentagem desse crédito. Regiões NUTS II, pela residência do devedor. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12557378": {
+   "nome": "Crédito à habitação em curso",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "explicacao": "Valor de todos os empréstimos à habitação que os bancos têm por receber das famílias no fim de cada mês: o que falta pagar dos créditos feitos ao longo dos anos."
+  },
+  "12533714": {
+   "nome": "TAEG dos novos créditos à habitação",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "polaridade": "menos_melhor",
+   "unidade": "% ao ano",
+   "explicacao": "Taxa anual de encargos efetiva global (TAEG) dos novos contratos de crédito à habitação de cada mês, sem renegociações: além do juro, inclui as comissões, os seguros obrigatórios e os outros encargos do crédito. Por isso é mais alta do que a taxa de juro."
+  },
+  "12519762": {
+   "nome": "Juro médio do crédito à habitação em curso",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "polaridade": "menos_melhor",
+   "unidade": "% ao ano",
+   "explicacao": "Taxa de juro anual média de todos os empréstimos à habitação que os bancos têm em curso no fim de cada mês (o stock), não só dos contratos novos. Mostra o juro que as famílias pagam, em média, pelos créditos que já têm."
+  },
+  "12760447": {
+   "nome": "Crédito às empresas vencido: Alentejo",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Alentejo",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760468": {
+   "nome": "Crédito às empresas vencido: Algarve",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Algarve",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760426": {
+   "nome": "Crédito às empresas vencido: Centro",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Centro",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760431": {
+   "nome": "Crédito às empresas vencido: Grande Lisboa",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Grande Lisboa",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760393": {
+   "nome": "Crédito às empresas vencido: Norte",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Norte",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760055": {
+   "nome": "Crédito às empresas vencido: Oeste e Vale do Tejo",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Oeste e Vale do Tejo",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760439": {
+   "nome": "Crédito às empresas vencido: Península de Setúbal",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Península de Setúbal",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760367": {
+   "nome": "Crédito às empresas vencido: Região Autónoma da Madeira",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Região Autónoma da Madeira",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "12760359": {
+   "nome": "Crédito às empresas vencido: Região Autónoma dos Açores",
+   "tema": "empresas",
+   "assunto": "Crédito às empresas",
+   "grupo": "vencido-empresas-regiao",
+   "rotulo_grupo": "Região Autónoma dos Açores",
+   "polaridade": "menos_melhor",
+   "unidade": "%",
+   "explicacao": "Parte dos empréstimos às empresas não financeiras de cada região que está vencida (prestações em atraso) no fim de cada mês, em percentagem desses empréstimos. Regiões NUTS II, pela localização da empresa que deve. O Banco de Portugal publica este rácio por região, sem o total do país."
+  },
+  "13201808": {
+   "nome": "Peso do crédito bancário no valor das casas vendidas",
+   "tema": "habitacao",
+   "assunto": "Crédito à habitação",
+   "explicacao": "Parte do valor total das casas vendidas em cada trimestre, novas e usadas, que foi financiada com crédito dos bancos, em percentagem. Publicado pelo Banco de Portugal (BPstat), com dados do INE."
+  },
+  "13201806": {
+   "nome": "Valor médio de venda das casas",
+   "tema": "habitacao",
+   "assunto": "Preços da habitação",
+   "grupo": "valor-medio-venda",
+   "polaridade": "menos_melhor",
+   "explicacao": "Valor médio por que foram vendidas as casas em cada trimestre (todas, só as novas ou só as usadas), em euros: o valor total das vendas a dividir pelo número de casas vendidas. Publicado pelo Banco de Portugal (BPstat), com dados do INE.",
+   "rotulo_grupo": "Todas"
+  },
+  "13201805": {
+   "nome": "Valor médio de venda das casas novas",
+   "tema": "habitacao",
+   "assunto": "Preços da habitação",
+   "grupo": "valor-medio-venda",
+   "polaridade": "menos_melhor",
+   "explicacao": "Valor médio por que foram vendidas as casas em cada trimestre (todas, só as novas ou só as usadas), em euros: o valor total das vendas a dividir pelo número de casas vendidas. Publicado pelo Banco de Portugal (BPstat), com dados do INE.",
+   "rotulo_grupo": "Novas"
+  },
+  "13201807": {
+   "nome": "Valor médio de venda das casas usadas",
+   "tema": "habitacao",
+   "assunto": "Preços da habitação",
+   "grupo": "valor-medio-venda",
+   "polaridade": "menos_melhor",
+   "explicacao": "Valor médio por que foram vendidas as casas em cada trimestre (todas, só as novas ou só as usadas), em euros: o valor total das vendas a dividir pelo número de casas vendidas. Publicado pelo Banco de Portugal (BPstat), com dados do INE.",
+   "rotulo_grupo": "Usadas"
+  }
+ },
+ "unidades": {
+  "Percentagem": "%",
+  "Milhões de euros": "milhões de euros",
+  "Euro": "euros",
+  "Número de dias": "dias",
+  "Milhares de operações": "milhares de operações",
+  "Número de contratos": "contratos",
+  "Número": ""
+ }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "pt.empresas.emprego-por-dimensao.medias",
+  "slug": null,
+  "nome": "Emprego por dimensão das empresas (Médias (50 a 249 pessoas))",
+  "pergunta": null,
+  "tema": "empresas",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Médias (50 a 249 pessoas)",
+  "rotulo_categoria": null,
+  "explicacao": "Pessoas ao serviço das empresas da indústria, construção e serviços, no total e por dimensão da empresa (número de pessoas ao serviço). A vista «Valor acrescentado» mostra a riqueza criada por cada grupo de empresas.",
+  "como_ler": "Compare a linha de cada dimensão nas duas vistas: as micro e pequenas empresas empregam uma grande parte das pessoas, mas criam uma parte menor do valor. A série começa em 2021, com a nova metodologia europeia.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "pessoas",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": "Pessoas ao serviço",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=pt",
+    "citacao": "Eurostat, Enterprise statistics by size class (sbs_sc_ovw), persons employed, industry, construction and services (Médias (50 a 249 pessoas))",
+    "codigo": {
+      "dataset": "sbs_sc_ovw",
+      "filtros": {
+        "geo": "PT",
+        "indic_sbs": "EMP_NR",
+        "nace_r2": "B-S_X_O_S94"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?lang=EN&geo=PT&indic_sbs=EMP_NR&nace_r2=B-S_X_O_S94&size_emp=50-249&sinceTimePeriod=2023"
+  },
+  "datas": {
+    "ultimo_periodo": "2023",
+    "publicado_pela_fonte": "2026-09-30T11:00:00+0200",
+    "recolhido_em": "2026-11-21T15:34:50Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2026-06-04"
+  },
+  "estado": "atrasado",
+  "mensagem_estado": "Próxima publicação esperada a partir de 2026-06-04; ainda não disponível na fonte.",
+  "observacoes": [
+    {
+      "periodo": "2023",
+      "valor": 726779.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:34:50Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "c827782a889a5e75"
+}

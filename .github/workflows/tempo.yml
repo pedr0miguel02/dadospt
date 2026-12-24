@@ -1,0 +1,108 @@
+# Os campos do mapa do tempo (página Meteorologia): a previsão aberta do ECMWF.
+#
+# O ECMWF publica quatro corridas por dia. Este trabalho corre a seguir a cada recolha dos dados e, por segurança, de seis em
+# seis horas; quando a corrida mais recente já está no site, acaba logo.
+#
+# Os ficheiros mudam por completo a cada corrida e não têm interesse histórico: ficam no ramo "tempo", que tem sempre um só
+# commit (é substituído), para o repositório não crescer. O site lê-os por /fonte/tempo (web/api/tempo.mjs).
+#
+# Como na recolha dos dados, são dois trabalhos: "ler" instala dependências e não pode escrever no repositório; "gravar" não
+# instala nada, confirma os ficheiros e envia-os.
+
+name: Tempo
+
+on:
+  schedule:
+    - cron: "25 2,8,14,20 * * *"
+  workflow_run:
+    workflows: [Dados]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tempo
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      mudou: ${{ steps.ler.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements-tempo.lock
+
+      - name: Instalar dependências (versões fixas, verificadas por hash)
+        run: pip install --require-hashes --no-deps -r pipeline/requirements-tempo.lock
+
+      - name: Ler a corrida mais recente
+        id: ler
+        working-directory: pipeline
+        env:
+          REPOSITORIO: ${{ github.repository }}
+        run: |
+          mkdir -p ../tempo
+          curl -fsS --max-time 30 -o ../tempo/indice.json "https://raw.githubusercontent.com/$REPOSITORIO/tempo/indice.json" || echo '{}' > ../tempo/indice.json
+          antes=$(cat ../tempo/indice.json 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["corrida"])' 2>/dev/null || echo nada)
+          # Os ficheiros da corrida anterior ficam mais uma vez, para quem ainda tem o índice antigo
+          if [ "$antes" != nada ]; then
+            c=$(echo "$antes" | tr -cd 0-9 | cut -c1-10)
+            for v in ar solo vento_u vento_v rajada nuvens chuva pressao ondas ondas_dir; do
+              curl -fsS --max-time 30 -o "../tempo/$v-$c.bin" "https://raw.githubusercontent.com/$REPOSITORIO/tempo/$v-$c.bin" || echo "Sem $v da corrida anterior"
+            done
+          fi
+          python -m pipeline mapas-tempo
+          depois=$(python3 -c 'import json; print(json.load(open("../tempo/indice.json"))["corrida"])')
+          if [ "$antes" = "$depois" ]; then echo "mudou=false" >> "$GITHUB_OUTPUT"; else echo "mudou=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: steps.ler.outputs.mudou == 'true'
+        with:
+          name: tempo-${{ github.run_id }}
+          path: tempo/
+          if-no-files-found: error
+          retention-days: 1
+
+  gravar:
+    needs: ler
+    if: needs.ler.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: tempo-${{ github.run_id }}
+          path: ${{ runner.temp }}/tempo
+
+      - name: Confirmar os ficheiros e substituir o ramo
+        env:
+          NOVOS: ${{ runner.temp }}/tempo
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORIO: ${{ github.repository }}
+        run: |
+          cd "$NOVOS"
+          estranhos=$(find . -mindepth 1 -regextype posix-extended ! -regex '\./(indice\.json|(mar|ar|solo|vento_u|vento_v|rajada|nuvens|chuva|pressao|ondas|ondas_dir)-[0-9]{10}\.bin)')
+          if [ -n "$estranhos" ]; then echo "::error::Ficheiros inesperados: $estranhos"; exit 1; fi
+          python3 -c 'import json, pathlib, sys; json.loads(pathlib.Path("indice.json").read_text()); sys.exit("ficheiro demasiado grande" if max(p.stat().st_size for p in pathlib.Path(".").iterdir()) > 1_000_000 else 0)'
+          # A Vercel não publica este ramo
+          mkdir -p web && echo '{"git":{"deploymentEnabled":false}}' > web/vercel.json && cp web/vercel.json vercel.json
+          git init -q -b tempo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "tempo: $(python3 -c 'import json; print(json.load(open("indice.json"))["corrida"])')"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$REPOSITORIO.git" tempo

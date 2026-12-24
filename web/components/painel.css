@@ -1,0 +1,64 @@
+/* Painéis temáticos (/habitacao, /trabalho, /conjuntura; components/PainelTematico.tsx): os cartões são os dos indicadores principais da página inicial
+   (.momento-grelha), um pouco mais pequenos, porque são muitos. */
+
+.pn-indice ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.pn-indice a {
+  display: inline-block; padding: 6px 12px; border: 1px solid var(--borda); border-radius: 999px;
+  font-size: 0.88rem; color: var(--tinta); text-decoration: none; background: var(--superficie);
+  transition: border-color 0.2s var(--curva), background-color 0.2s var(--curva);
+}
+.pn-indice a:hover { border-color: var(--tinta-3); }
+.pn-indice a:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }
+
+.pn-seccao { margin-top: 56px; scroll-margin-top: 90px; }
+.pn-intro { max-width: 70ch; margin: 4px 0 18px; color: var(--tinta-2); line-height: 1.5; }
+
+/* Sem o fundo cinzento da grelha (que se via nas células vazias da última linha): uma linha à volta de cada
+   cartão, sem repetir a do fim da linha */
+.pn-grelha { background: none; gap: 0; border-bottom: 0; }
+.pn-grelha > li { border-bottom: 1px solid var(--linha); }
+@media (min-width: 560px) and (max-width: 899px) { .pn-grelha > li:nth-child(2n + 1) { border-right: 1px solid var(--linha); } }
+/* Três por linha; na última, os que sobram repartem a largura toda */
+@media (min-width: 900px) {
+  .momento-grelha.pn-grelha { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pn-grelha > li { grid-column: span 2; }
+  .pn-grelha > li:nth-last-child(2):nth-child(3n + 1), .pn-grelha > li:last-child:nth-child(3n + 2) { grid-column: span 3; }
+  .pn-grelha > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .pn-grelha > li:not(:nth-child(3n), :last-child) { border-right: 1px solid var(--linha); }
+}
+.pn-grelha .momento-numero { font-size: clamp(2.4rem, 3.6vw, 3.2rem); }
+.pn-grelha .momento-nome { font-size: 1.04rem; }
+.pn-grelha .momento-frase { font-size: 0.9rem; }
+
+/* O crédito vencido por região: uma linha por região, com o valor do mês e o do ano anterior */
+.pn-regioes { margin: 0 0 24px; padding: 18px 20px 16px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 14px; }
+.pn-grelha + .pn-regioes { margin: 24px 0 0; }
+.pn-regioes-titulo { display: flex; align-items: center; gap: 6px; font-size: 1.102rem; font-weight: 600; }
+.pn-regioes-titulo a { color: var(--tinta); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pn-regioes-periodo { margin: 4px 0 12px; font-size: 0.8rem; color: var(--tinta-3); }
+.pn-regioes-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.pn-regioes-lista li { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.pn-regiao-nome { font-size: 0.9rem; }
+.pn-regiao-barras { display: grid; gap: 3px; }
+.pn-barra { display: block; height: 8px; min-width: 2px; border-radius: 0 3px 3px 0; background: var(--azulejo); }
+.pn-barra-antes { height: 4px; background: var(--tinta-3); opacity: 0.45; }
+.pn-regiao-valor { display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
+.pn-regiao-valor strong { font-size: 0.95rem; font-weight: 600; }
+.pn-regiao-valor small { font-size: 0.74rem; color: var(--tinta-3); }
+/* Em ecrãs largos, as regiões em duas colunas (a lista lê-se de cima para baixo, coluna a coluna) */
+@media (min-width: 900px) {
+  .pn-regioes { max-width: none; }
+  .pn-regioes-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--linhas, 5), auto); grid-auto-flow: column; column-gap: 48px; row-gap: 10px; }
+}
+@media (max-width: 559px) {
+  .pn-regioes { padding: 14px 14px 12px; }
+  .pn-regioes-lista li { grid-template-columns: minmax(0, 1fr) auto; }
+  .pn-regiao-barras { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.pn-fontes { margin: 12px 0 0; font-size: 0.8rem; color: var(--tinta-3); }
+.pn-ligacoes { margin: 16px 0 0; padding: 0 0 0 1.1em; display: grid; gap: 6px; color: var(--tinta-2); line-height: 1.45; }
+.pn-ligacoes a { color: var(--tinta); text-underline-offset: 3px; }
+
+.pn-mais { margin-top: 48px; max-width: 70ch; color: var(--tinta-2); line-height: 1.55; }
+.pn-distribuicao { margin: 34px 0 56px; } .pn-distribuicao .dco { margin-top: 4px; } .pn-distribuicao-nome { margin: 0; font-size: 1.02rem; color: var(--tinta-2); } .pn-distribuicao-nome a { color: var(--tinta); font-weight: 570; text-underline-offset: 3px; }

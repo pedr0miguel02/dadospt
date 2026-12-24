@@ -1,0 +1,330 @@
+{
+  "id": "pt.transportes.rede-ferroviaria",
+  "slug": "rede-ferroviaria",
+  "nome": "Rede ferroviária",
+  "pergunta": "Quantos quilómetros de linha de comboio há?",
+  "tema": "transportes",
+  "comparacoes": [
+    "pt.transportes.rede-ferroviaria.eletrificadas",
+    "europa.rede-ferroviaria.be",
+    "europa.rede-ferroviaria.bg",
+    "europa.rede-ferroviaria.cz",
+    "europa.rede-ferroviaria.dk",
+    "europa.rede-ferroviaria.de",
+    "europa.rede-ferroviaria.ee",
+    "europa.rede-ferroviaria.ie",
+    "europa.rede-ferroviaria.el",
+    "europa.rede-ferroviaria.es",
+    "europa.rede-ferroviaria.fr",
+    "europa.rede-ferroviaria.hr",
+    "europa.rede-ferroviaria.it",
+    "europa.rede-ferroviaria.lv",
+    "europa.rede-ferroviaria.lt",
+    "europa.rede-ferroviaria.lu",
+    "europa.rede-ferroviaria.hu",
+    "europa.rede-ferroviaria.nl",
+    "europa.rede-ferroviaria.at",
+    "europa.rede-ferroviaria.pl",
+    "europa.rede-ferroviaria.ro",
+    "europa.rede-ferroviaria.si",
+    "europa.rede-ferroviaria.sk",
+    "europa.rede-ferroviaria.fi",
+    "europa.rede-ferroviaria.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Comparar",
+      "ids": [
+        "pt.transportes.rede-ferroviaria.eletrificadas"
+      ],
+      "parte_do_total": false
+    },
+    {
+      "titulo": "Europa",
+      "ids": [
+        "europa.rede-ferroviaria.be",
+        "europa.rede-ferroviaria.bg",
+        "europa.rede-ferroviaria.cz",
+        "europa.rede-ferroviaria.dk",
+        "europa.rede-ferroviaria.de",
+        "europa.rede-ferroviaria.ee",
+        "europa.rede-ferroviaria.ie",
+        "europa.rede-ferroviaria.el",
+        "europa.rede-ferroviaria.es",
+        "europa.rede-ferroviaria.fr",
+        "europa.rede-ferroviaria.hr",
+        "europa.rede-ferroviaria.it",
+        "europa.rede-ferroviaria.lv",
+        "europa.rede-ferroviaria.lt",
+        "europa.rede-ferroviaria.lu",
+        "europa.rede-ferroviaria.hu",
+        "europa.rede-ferroviaria.nl",
+        "europa.rede-ferroviaria.at",
+        "europa.rede-ferroviaria.pl",
+        "europa.rede-ferroviaria.ro",
+        "europa.rede-ferroviaria.si",
+        "europa.rede-ferroviaria.sk",
+        "europa.rede-ferroviaria.fi",
+        "europa.rede-ferroviaria.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Linhas em exploração",
+  "rotulo_categoria": null,
+  "explicacao": "Extensão das linhas ferroviárias em exploração em Portugal, em quilómetros, e a parte que está eletrificada.",
+  "como_ler": "Conta cada linha uma vez, mesmo que tenha várias vias.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "km",
+  "casas": 3,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "mais_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/rail_if_line_tr/default/table?lang=pt",
+    "citacao": "Eurostat, Length of railway lines by electrification (rail_if_line_tr), total number of tracks",
+    "codigo": {
+      "dataset": "rail_if_line_tr",
+      "filtros": {
+        "geo": "PT",
+        "unit": "KM",
+        "n_tracks": "TOTAL",
+        "tra_infr": [
+          "TOTAL",
+          "RL_ELC"
+        ]
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_if_line_tr?lang=EN&geo=PT&unit=KM&n_tracks=TOTAL&tra_infr=TOTAL&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-12-13T23:00:00+0100",
+    "recolhido_em": "2026-12-14T02:41:30Z",
+    "ultima_verificacao": "2026-12-21T06:17:58Z",
+    "ultima_tentativa": "2026-12-21T06:17:58Z",
+    "proxima_publicacao_esperada": "2028-05-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1970",
+      "valor": 3591.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1980",
+      "valor": 3588.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1990",
+      "valor": 3126.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1991",
+      "valor": 3117.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1992",
+      "valor": 3054.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1993",
+      "valor": 3062.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1994",
+      "valor": 3070.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1995",
+      "valor": 3065.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 3071.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 3038.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 2794.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 2814.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 2814.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 2813.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 2801.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 2838.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 2841.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 2841.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 2843.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 2793.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 2541.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 2544.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 2546.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 2546.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 2546.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 2545.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 2545.96,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 2526.15,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 2526.15,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 2527.053,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 2527.053,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 2527.053,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 2526.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-11-21T15:57:24Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 2525.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-14T02:41:30Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "bebdb75004c2e1df"
+}

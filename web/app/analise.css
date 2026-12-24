@@ -1,0 +1,10 @@
+/* O que os números dizem (frases escritas por regras) */
+.an { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; list-style: none; margin: 0; padding: 0; }
+.an li { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: baseline; gap: 4px 20px; padding: 15px 0; border-top: 1px solid var(--linha); }
+.an b { font-size: 1.261rem; font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; color: var(--azulejo); font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
+.an .rolo { --lh: 1.05; letter-spacing: 0; } .an li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.an p { margin: 0; font-size: 0.96rem; line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; } .an strong { font-weight: 570; color: var(--tinta); }
+@media (max-width: 900px) { .an { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .an li { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; } .an b { font-size: 1.3rem; } }
+/* Uma palavra em destaque (em vez de um número) que não cabe na coluna: a linha passa a uma só coluna */
+.an li[data-palavra] { grid-template-columns: minmax(0, 1fr); gap: 2px; }

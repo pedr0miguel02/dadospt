@@ -1,0 +1,278 @@
+{
+  "id": "pt.saude.divida-sns.viseu-dao-lafoes",
+  "slug": null,
+  "nome": "Dívida vencida do SNS (Viseu Dão-Lafões)",
+  "pergunta": null,
+  "tema": "saude",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Viseu Dão-Lafões",
+  "rotulo_categoria": null,
+  "explicacao": "Dívida das entidades do SNS a fornecedores externos que já passou do prazo de pagamento, no fim de cada mês. As outras vistas mostram os pagamentos em atraso, isto é, a dívida vencida há mais de 90 dias, e a dívida total a fornecedores, vencida ou não.",
+  "como_ler": "O Portal da Transparência do SNS publica estes valores por entidade, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todas as entidades em cada mês. Descidas bruscas costumam coincidir com reforços de verbas para pagar dívidas antigas. Nalguns meses e nalguns hospitais o portal publica valores negativos; mostram-se tal como estão na fonte.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "milhões de euros",
+  "casas": 1,
+  "agregacao": "fim",
+  "frequencias": {},
+  "rotulo_vista": "Dívida vencida",
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "mensal",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "SNS",
+    "url": "https://transparencia.sns.gov.pt/explore/dataset/divida-total-vencida-e-pagamentos/",
+    "citacao": "Portal da Transparência do SNS, Dívida Total, Vencida e Pagamentos em Atraso, dívida vencida a fornecedores externos (convertido de euros para milhões de euros); total somado por nós a partir dos valores publicados por entidade (Viseu Dão-Lafões)",
+    "codigo": {
+      "conjuntos": [
+        {
+          "id": "divida-total-vencida-e-pagamentos",
+          "unidade": "entidade",
+          "campos": [
+            "divida_vencida_fornecedores_externos",
+            "pagamentos_em_atraso",
+            "divida_total_fornecedores_externos"
+          ]
+        }
+      ],
+      "nomes": {
+        "Póvoa de Varzim/Vila do Conde": "Póvoa Varzim / Vila Conde",
+        "Almada-Seixal": "Almada / Seixal",
+        "Amadora/Sintra": "Amadora / Sintra",
+        "Barcelos/Esposende": "Barcelos / Esposende",
+        "Loures-Odivelas": "Loures / Odivelas",
+        "Trás-os-Montes e Alto Douro": "Trás-os-Montes Alto Douro",
+        "Gaia/Espinho": "Gaia / Espinho",
+        "ALTO MINHO": "Alto Minho",
+        "GUARDA": "Guarda",
+        "MATOSINHOS": "Matosinhos",
+        "UNIDADE LOCAL DE SAUDE DE CASTELO BRANCO": "Castelo Branco",
+        "UNIDADE LOCAL DO BAIXO ALENTEJO": "Baixo Alentejo",
+        "UNIDADE LOCAL DE SAUDE DO NORDESTE": "Nordeste",
+        "UNIDADE LOCAL DE SAUDE DO LITORAL ALENTEJANO": "Litoral Alentejano",
+        "INSTITUTO PORTUGUES DE ONCOLOGIA DE COIMBRA": "IPO Coimbra",
+        "INSTITUTO PORTUGUES DE ONCOLOGIA DE LISBOA": "IPO Lisboa",
+        "INSTITUTO PORTUGUES DE ONCOLOGIA DO PORTO": "IPO Porto",
+        "Instituto Português de Oncologia de Coimbra": "IPO Coimbra",
+        "Instituto Português de Oncologia de Lisboa": "IPO Lisboa",
+        "Instituto Português de Oncologia do Porto": "IPO Porto"
+      }
+    },
+    "escala": 1e-06
+  },
+  "datas": {
+    "ultimo_periodo": "2026-09",
+    "publicado_pela_fonte": null,
+    "recolhido_em": "2026-12-22T16:50:27Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-01-04",
+    "entrou_no_site": "2026-12-22T16:50:27Z"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2024-01",
+      "valor": 17.54702117,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-02",
+      "valor": 17.85123186,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-03",
+      "valor": 15.64618547,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-04",
+      "valor": 12.89883924,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-05",
+      "valor": 9.61205085,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-06",
+      "valor": 15.21987065,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-07",
+      "valor": 16.10996749,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-08",
+      "valor": 18.41884132,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-09",
+      "valor": 19.26164747,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-10",
+      "valor": 20.41219259,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-11",
+      "valor": 25.26242579,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2024-12",
+      "valor": 7.41324835,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-01",
+      "valor": 11.91853901,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-02",
+      "valor": 15.40627831,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-03",
+      "valor": 18.12871621,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-04",
+      "valor": 21.94792563,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-05",
+      "valor": 28.32058813,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-06",
+      "valor": 36.68788351,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-07",
+      "valor": 36.37545341,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-08",
+      "valor": 41.03307967,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-09",
+      "valor": 46.69200505,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-10",
+      "valor": 53.38910511,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-11",
+      "valor": 28.31047609,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2025-12",
+      "valor": 0.88451685,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-01",
+      "valor": 7.76932152,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 7.7384544,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor": -0.18820619,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 0.90518642,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor": 7.48363784,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 16.47627705,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 21.95481569,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 4.52831765,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-22T16:50:27Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "3043e102433454eb"
+}

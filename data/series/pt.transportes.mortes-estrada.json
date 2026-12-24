@@ -1,0 +1,304 @@
+{
+  "id": "pt.transportes.mortes-estrada",
+  "slug": "mortes-na-estrada",
+  "nome": "Mortes na estrada",
+  "pergunta": "Quantas pessoas morrem em acidentes rodoviários?",
+  "tema": "transportes",
+  "comparacoes": [
+    "pt.transportes.mortes-estrada.be",
+    "pt.transportes.mortes-estrada.bg",
+    "pt.transportes.mortes-estrada.cz",
+    "pt.transportes.mortes-estrada.dk",
+    "pt.transportes.mortes-estrada.de",
+    "pt.transportes.mortes-estrada.ee",
+    "pt.transportes.mortes-estrada.ie",
+    "pt.transportes.mortes-estrada.el",
+    "pt.transportes.mortes-estrada.es",
+    "pt.transportes.mortes-estrada.fr",
+    "pt.transportes.mortes-estrada.hr",
+    "pt.transportes.mortes-estrada.it",
+    "pt.transportes.mortes-estrada.cy",
+    "pt.transportes.mortes-estrada.lv",
+    "pt.transportes.mortes-estrada.lt",
+    "pt.transportes.mortes-estrada.lu",
+    "pt.transportes.mortes-estrada.hu",
+    "pt.transportes.mortes-estrada.mt",
+    "pt.transportes.mortes-estrada.nl",
+    "pt.transportes.mortes-estrada.at",
+    "pt.transportes.mortes-estrada.pl",
+    "pt.transportes.mortes-estrada.ro",
+    "pt.transportes.mortes-estrada.si",
+    "pt.transportes.mortes-estrada.sk",
+    "pt.transportes.mortes-estrada.fi",
+    "pt.transportes.mortes-estrada.se"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.transportes.mortes-estrada.be",
+        "pt.transportes.mortes-estrada.bg",
+        "pt.transportes.mortes-estrada.cz",
+        "pt.transportes.mortes-estrada.dk",
+        "pt.transportes.mortes-estrada.de",
+        "pt.transportes.mortes-estrada.ee",
+        "pt.transportes.mortes-estrada.ie",
+        "pt.transportes.mortes-estrada.el",
+        "pt.transportes.mortes-estrada.es",
+        "pt.transportes.mortes-estrada.fr",
+        "pt.transportes.mortes-estrada.hr",
+        "pt.transportes.mortes-estrada.it",
+        "pt.transportes.mortes-estrada.cy",
+        "pt.transportes.mortes-estrada.lv",
+        "pt.transportes.mortes-estrada.lt",
+        "pt.transportes.mortes-estrada.lu",
+        "pt.transportes.mortes-estrada.hu",
+        "pt.transportes.mortes-estrada.mt",
+        "pt.transportes.mortes-estrada.nl",
+        "pt.transportes.mortes-estrada.at",
+        "pt.transportes.mortes-estrada.pl",
+        "pt.transportes.mortes-estrada.ro",
+        "pt.transportes.mortes-estrada.si",
+        "pt.transportes.mortes-estrada.sk",
+        "pt.transportes.mortes-estrada.fi",
+        "pt.transportes.mortes-estrada.se"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Pessoas que morreram em acidentes de viação, no local ou nos 30 dias seguintes, por milhão de habitantes.",
+  "como_ler": "Uma taxa de 58 mortes por milhão de habitantes corresponde a pouco mais de 600 mortes num ano. Contar as vítimas até 30 dias após o acidente é a regra comum na União Europeia, o que permite comparar países.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "por milhão de habitantes",
+  "casas": 0,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table?lang=pt",
+    "citacao": "Eurostat, Persons killed in road accidents by age, sex and category of persons involved (tran_sf_roadus), total, per million inhabitants",
+    "codigo": {
+      "dataset": "tran_sf_roadus",
+      "filtros": {
+        "geo": [
+          "PT",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "sex": "T",
+        "age": "TOTAL",
+        "pers_cat": "TOTAL",
+        "unit": "P_MHAB"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?lang=EN&geo=PT&sex=T&age=TOTAL&pers_cat=TOTAL&unit=P_MHAB&sinceTimePeriod=2024"
+  },
+  "datas": {
+    "ultimo_periodo": "2024",
+    "publicado_pela_fonte": "2026-11-05T23:00:00+0100",
+    "recolhido_em": "2026-10-07T22:22:41Z",
+    "ultima_verificacao": "2026-12-19T06:17:46Z",
+    "ultima_tentativa": "2026-12-19T06:17:46Z",
+    "proxima_publicacao_esperada": "2027-08-23"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1999",
+      "valor": 196.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 181.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 162.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 161.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 148.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 124.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 119.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 92.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 92.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 84.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 80.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 89.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 84.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 68.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 61.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 61.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 57.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 54.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 58.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 68.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 67.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 52.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 54.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 59.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 61.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 58.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-07T22:22:41Z"
+    }
+  ],
+  "revisoes": [],
+  "assinatura_fonte": "9b568cf2d5fd6d8b"
+}

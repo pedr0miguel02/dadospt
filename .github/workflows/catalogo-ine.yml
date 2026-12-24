@@ -1,0 +1,129 @@
+# Catálogo completo dos indicadores do INE (cerca de 13 300), para as listas do site (temas,
+# Todos os indicadores, procura): nome, tema, periodicidade, nível geográfico, último período e
+# data da última atualização (ver pipeline/pipeline/catalogo_ine.py).
+#
+# Todos os dias de madrugada, e quando se pedir à mão: a data da última atualização de cada
+# indicador diz ao workflow "Cópias do INE" quais renovar. Como em dados.yml, dois
+# trabalhos: "recolher" corre o pipeline sem permissão para escrever no repositório; "gravar" só
+# recebe o JSON, confirma que é válido e faz o commit (que publica o site, por ser catálogo).
+
+name: Catálogo do INE
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 5 * * *"
+    # Nos dias úteis, outra vez depois das publicações das 11h do INE: as datas de atualização do
+    # próprio dia entram logo na página Hoje (as cópias renovam-se na madrugada seguinte).
+    - cron: "41 11 * * 1-5"
+    # E mais duas vezes, para os dias em que o INE não responde a essas horas.
+    - cron: "11 15 * * 1-5"
+    - cron: "11 21 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogo-ine
+  cancel-in-progress: false
+
+jobs:
+  recolher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      mudou: ${{ steps.catalogo.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.lock
+
+      - name: Instalar dependências (versões fixas, verificadas por hash)
+        run: pip install --require-hashes --no-deps -r pipeline/requirements.lock
+
+      - name: Pedir o catálogo ao INE
+        id: catalogo
+        working-directory: pipeline
+        env:
+          CONTACTO_PROJETO: ${{ vars.CONTACTO_PROJETO }}
+        run: |
+          python -m pipeline catalogo-ine
+          if [ -n "$(git status --porcelain -- ../catalogo/ine-indicadores.json)" ]; then
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Entregar o catálogo ao passo seguinte
+        if: steps.catalogo.outputs.mudou == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: catalogo-ine-${{ github.run_id }}
+          path: catalogo/ine-indicadores.json
+          if-no-files-found: error
+          retention-days: 1
+
+  gravar:
+    needs: recolher
+    if: needs.recolher.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: catalogo-ine-${{ github.run_id }}
+          path: ${{ runner.temp }}/novo
+
+      # Só entra um JSON válido, com a forma esperada e sem nada a mais.
+      - name: Verificar o ficheiro recebido
+        env:
+          NOVO: ${{ runner.temp }}/novo
+        run: |
+          cd "$NOVO"
+          if [ "$(find . -type f | wc -l)" != "1" ] || [ ! -f ine-indicadores.json ]; then
+            echo "::error::Ficheiros inesperados no catálogo recebido"; find . ; exit 1
+          fi
+          python3 - <<'FIM'
+          import json, re, sys
+          c = json.load(open("ine-indicadores.json", encoding="utf-8"))
+          ind = c.get("indicadores") or []
+          if len(ind) < 10000 or not all(isinstance(x, list) and len(x) == 9 and re.fullmatch(r"\d{7}", str(x[0])) for x in ind):
+              sys.exit("catálogo com uma forma inesperada")
+          print(f"{len(ind)} indicadores")
+          FIM
+
+      - name: Gravar o catálogo
+        env:
+          NOVO: ${{ runner.temp }}/novo
+          GIT_AUTHOR_NAME: ${{ vars.AUTOR_NOME || 'github-actions[bot]' }}
+          GIT_AUTHOR_EMAIL: ${{ vars.AUTOR_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          cp "$NOVO/ine-indicadores.json" catalogo/ine-indicadores.json
+          git add catalogo/ine-indicadores.json
+          if git diff --cached --quiet; then
+            echo "Sem alterações no catálogo."
+          else
+            git commit -m "catálogo do INE: atualização diária $(date -u +%Y-%m-%d)"
+            # Enviar com várias tentativas: outra recolha pode ter enviado entretanto (o pull junta as duas)
+            enviado=false
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --quiet && git push --quiet; then enviado=true; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            if [ "$enviado" != true ]; then echo "::error::Não foi possível enviar o catálogo do INE ao fim de 5 tentativas."; exit 1; fi
+          fi

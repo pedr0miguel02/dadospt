@@ -1,0 +1,220 @@
+{
+  "id": "pt.populacao.obitos.mensal",
+  "slug": null,
+  "nome": "Óbitos por mês (mensais)",
+  "pergunta": null,
+  "tema": "populacao",
+  "comparacoes": [],
+  "grupos_comparacao": [],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": null,
+  "como_ler": null,
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "óbitos",
+  "casas": 0,
+  "agregacao": "soma",
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "nivel",
+  "frequencia": "mensal",
+  "ajustada_sazonalidade": false,
+  "comparacao": "ano_anterior",
+  "polaridade": "neutra",
+  "alvo": null,
+  "fonte": {
+    "entidade": "INE",
+    "url": "https://www.ine.pt/xurl/indx/0012099/PT",
+    "citacao": "Instituto Nacional de Estatística, IP - Portugal, Óbitos por local de residência (NUTS 2024) e sexo, mensal (indicador 0012099)",
+    "codigo": {
+      "varcd": "0012099",
+      "dimensoes": {
+        "Dim2": "PT",
+        "Dim3": "T"
+      }
+    },
+    "url_valor": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012099&lang=PT&Dim2=PT&Dim3=T"
+  },
+  "datas": {
+    "ultimo_periodo": "2026-10",
+    "publicado_pela_fonte": "2026-12-18",
+    "recolhido_em": "2026-12-18T16:57:37Z",
+    "ultima_verificacao": "2026-12-23T19:17:48Z",
+    "ultima_tentativa": "2026-12-23T19:17:48Z",
+    "proxima_publicacao_esperada": "2027-01-14"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "2026-01",
+      "valor": 13604.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 10178.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor": 10540.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 9392.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor": 9442.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor": 8793.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 9489.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-07T13:40:02Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 9034.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-10-16T19:58:58Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 8966.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-10",
+      "valor": 9453.0,
+      "provisorio": true,
+      "visto_pela_1a_vez": "2026-12-18T16:57:37Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2026-02",
+      "valor_anterior": 10176.0,
+      "valor_novo": 10177.0,
+      "detetada_em": "2026-10-16T19:58:58Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 9437.0,
+      "valor_novo": 9439.0,
+      "detetada_em": "2026-10-16T19:58:58Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor_anterior": 8790.0,
+      "valor_novo": 8791.0,
+      "detetada_em": "2026-10-16T19:58:58Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 9475.0,
+      "valor_novo": 9484.0,
+      "detetada_em": "2026-10-16T19:58:58Z"
+    },
+    {
+      "periodo": "2026-01",
+      "valor_anterior": 13603.0,
+      "valor_novo": 13604.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor_anterior": 10537.0,
+      "valor_novo": 10539.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-04",
+      "valor_anterior": 9391.0,
+      "valor_novo": 9392.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 9439.0,
+      "valor_novo": 9440.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-06",
+      "valor_anterior": 8791.0,
+      "valor_novo": 8793.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 9484.0,
+      "valor_novo": 9488.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 9023.0,
+      "valor_novo": 9032.0,
+      "detetada_em": "2026-11-13T14:41:45Z"
+    },
+    {
+      "periodo": "2026-02",
+      "valor_anterior": 10177.0,
+      "valor_novo": 10178.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-03",
+      "valor_anterior": 10539.0,
+      "valor_novo": 10540.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-05",
+      "valor_anterior": 9440.0,
+      "valor_novo": 9442.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-07",
+      "valor_anterior": 9488.0,
+      "valor_novo": 9489.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-08",
+      "valor_anterior": 9032.0,
+      "valor_novo": 9034.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    },
+    {
+      "periodo": "2026-09",
+      "valor_anterior": 8946.0,
+      "valor_novo": 8966.0,
+      "detetada_em": "2026-12-18T16:57:37Z"
+    }
+  ],
+  "assinatura_fonte": "e09f6be5fb6c4e0b"
+}

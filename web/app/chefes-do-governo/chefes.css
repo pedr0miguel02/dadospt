@@ -1,0 +1,50 @@
+/* Os chefes do Governo desde 1820 (components/chefes/Chefes.tsx) */
+.chf-topo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 44px; align-items: start; margin: 0 0 22px; }
+.chf-ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; padding-left: 18px; border-left: 5px solid var(--cor); transition: border-color 0.3s var(--curva); min-height: 132px; }
+.chf-iniciais { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: color-mix(in oklab, var(--cor) 16%, var(--superficie)); color: color-mix(in oklab, var(--cor) 72%, var(--tinta)); font-size: 1.5rem; font-weight: 620; letter-spacing: 0.02em; }
+.chf-ficha h3 { margin: 0; font-size: 1.399rem; font-weight: 620; line-height: 1.2; }
+.chf-tempo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 4px 0 8px; }
+.chf-tempo > b { color: color-mix(in oklab, var(--cor) 78%, var(--tinta)); font-size: 1.5rem; font-weight: 620; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+.chf-tempo > span { color: var(--tinta-2); font-size: 0.92rem; }
+.chf-ficha ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; line-height: 1.4; }
+.chf-ficha li { position: relative; padding-left: 16px; } .chf-ficha li > i { position: absolute; left: 0; top: 0.42em; width: 8px; height: 8px; border-radius: 50%; }
+.chf-ficha li small { display: block; color: var(--tinta-2); font-size: 0.82rem; }
+.chf-dia label { display: grid; gap: 8px; font-size: 0.95rem; font-weight: 570; }
+.chf-dia input { width: 100%; max-width: 230px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: 18px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 1rem; }
+.chf-dia input:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; }
+.chf-dia > div { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chf-dia > div button, .chf-todos { padding: 6px 13px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.84rem; font-weight: 560; cursor: pointer; transition: background-color 0.18s var(--curva); }
+.chf-dia > div button:hover, .chf-todos:hover { background: var(--superficie-2); } .chf-dia > div button[aria-pressed="true"] { background: var(--tinta); color: var(--pedra); border-color: var(--tinta); }
+.chf-dia > p { margin: 12px 0 0; font-size: 0.94rem; line-height: 1.5; }
+.chf-decadas svg, .chf-duracoes svg { display: block; overflow: visible; }
+.chf-ano line { stroke: var(--linha); stroke-width: 1; } .chf-ano text { fill: var(--tinta-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.chf-decada { fill: var(--tinta); font-size: 13px; font-weight: 600; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+.chf-peca { cursor: pointer; } .chf-peca rect { transition: opacity 0.2s var(--curva), filter 0.2s var(--curva); }
+.chf-peca > text { fill: #fff; font-size: 12px; font-weight: 600; dominant-baseline: central; pointer-events: none; }
+.chf-peca:hover rect { filter: brightness(1.16) saturate(1.1); }
+.chf-peca.eleita rect { stroke: var(--tinta); stroke-width: 2.4; paint-order: stroke; }
+.chf-marca { pointer-events: none; } .chf-marca line { stroke: var(--tinta); stroke-width: 2; } .chf-marca path { fill: var(--tinta); }
+.chf-legenda { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.88rem; }
+.chf-legenda li { display: flex; align-items: center; gap: 8px; } .chf-legenda i { width: 13px; height: 13px; border-radius: 4px; } .chf-legenda small { color: var(--tinta-2); font-size: 0.8rem; }
+.chf-sep { stroke: var(--linha); } .chf-regime { font-size: 15px; font-weight: 600; } .chf-regime-nota { fill: var(--tinta-2); font-size: 12.5px; }
+.chf-mediana { stroke-width: 2.5; stroke-linecap: round; opacity: 0.5; }
+.chf-ponto { cursor: pointer; stroke: var(--superficie); stroke-width: 1; transition: r 0.18s var(--saida); } .chf-ponto:hover { r: 9px; } .chf-ponto.eleito { stroke: var(--tinta); stroke-width: 2.4; }
+.chf-mais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 44px; margin: 8px 0 0; padding: 0; list-style: none; }
+.chf-mais button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 6px; align-items: baseline; width: 100%; padding: 9px 6px; border: 0; border-radius: 14px; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.chf-mais button:hover { background: var(--superficie-2); } .chf-mais button[aria-pressed="true"] { background: color-mix(in srgb, var(--azulejo) 11%, transparent); } .chf-mais button:focus-visible { outline: 2px solid var(--azulejo); }
+.chf-mais small { color: var(--tinta-3); font-size: 0.82rem; font-variant-numeric: tabular-nums; } .chf-mais span { font-weight: 570; } .chf-mais b { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.chf-mais i { grid-column: 2 / -1; display: flex; gap: 2px; height: 10px; } .chf-mais em { min-width: 2px; border-radius: 3px; }
+.chf-todos { margin-top: 14px; padding: 9px 16px; }
+@keyframes chf-abrir { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -4px 0 0); } }
+@keyframes chf-surgir { from { opacity: 0; transform: scale(0); } }
+@keyframes chf-crescer { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .chf-decadas svg:not([data-viva]) .chf-linha { clip-path: inset(0 100% 0 0); }
+  .chf-decadas svg[data-viva] .chf-linha { animation: chf-abrir 0.75s var(--saida) backwards; }
+  .chf-ponto { transform-box: fill-box; transform-origin: center; animation: chf-surgir 0.4s var(--saida) backwards; }
+  .chf-mais em { transform-origin: left; animation: chf-crescer 0.6s var(--saida) backwards; }
+}
+@media (max-width: 860px) { .chf-topo, .chf-mais { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .chf-ficha { gap: 14px; padding-left: 14px; } .chf-iniciais, .chf-ficha .rosto { width: 58px; height: 58px; font-size: 1.15rem; } .chf-tempo > b { font-size: 1.35rem; } .chf-peca > text { font-size: 11px; } .chf-decada { font-size: 12px; } }
+/* antes de o navegador medir a largura, o gráfico não alarga a página */
+.chf-decadas > svg, .chf-duracoes > svg { max-width: 100%; }

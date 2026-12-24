@@ -1,0 +1,430 @@
+{
+  "id": "pt.financas.despesas",
+  "slug": "despesa-publica",
+  "nome": "Despesa pública",
+  "pergunta": "Quanto gasta o Estado?",
+  "tema": "financas-publicas",
+  "comparacoes": [
+    "pt.financas.despesas.eu27_2020",
+    "pt.financas.despesas.ea21",
+    "pt.financas.despesas.be",
+    "pt.financas.despesas.bg",
+    "pt.financas.despesas.cz",
+    "pt.financas.despesas.dk",
+    "pt.financas.despesas.de",
+    "pt.financas.despesas.ee",
+    "pt.financas.despesas.ie",
+    "pt.financas.despesas.el",
+    "pt.financas.despesas.es",
+    "pt.financas.despesas.fr",
+    "pt.financas.despesas.hr",
+    "pt.financas.despesas.it",
+    "pt.financas.despesas.cy",
+    "pt.financas.despesas.lv",
+    "pt.financas.despesas.lt",
+    "pt.financas.despesas.lu",
+    "pt.financas.despesas.hu",
+    "pt.financas.despesas.mt",
+    "pt.financas.despesas.nl",
+    "pt.financas.despesas.at",
+    "pt.financas.despesas.pl",
+    "pt.financas.despesas.ro",
+    "pt.financas.despesas.si",
+    "pt.financas.despesas.sk",
+    "pt.financas.despesas.fi",
+    "pt.financas.despesas.se",
+    "pt.financas.despesa-funcoes.protecao-social",
+    "pt.financas.despesa-funcoes.saude",
+    "pt.financas.despesa-funcoes.servicos-gerais",
+    "pt.financas.despesa-funcoes.educacao",
+    "pt.financas.despesa-funcoes.assuntos-economicos",
+    "pt.financas.despesa-funcoes.seguranca-justica",
+    "pt.financas.despesa-funcoes.defesa",
+    "pt.financas.despesa-funcoes.cultura-desporto",
+    "pt.financas.despesa-funcoes.ambiente",
+    "pt.financas.despesa-funcoes.habitacao-servicos-coletivos",
+    "pt.financas.despesa-funcoes-ue.protecao-social",
+    "pt.financas.despesa-funcoes-ue.saude",
+    "pt.financas.despesa-funcoes-ue.servicos-gerais",
+    "pt.financas.despesa-funcoes-ue.educacao",
+    "pt.financas.despesa-funcoes-ue.assuntos-economicos",
+    "pt.financas.despesa-funcoes-ue.seguranca-justica",
+    "pt.financas.despesa-funcoes-ue.defesa",
+    "pt.financas.despesa-funcoes-ue.cultura-desporto",
+    "pt.financas.despesa-funcoes-ue.ambiente",
+    "pt.financas.despesa-funcoes-ue.habitacao-servicos-coletivos",
+    "pt.financas.despesa-funcoes-es.protecao-social",
+    "pt.financas.despesa-funcoes-es.saude",
+    "pt.financas.despesa-funcoes-es.servicos-gerais",
+    "pt.financas.despesa-funcoes-es.educacao",
+    "pt.financas.despesa-funcoes-es.assuntos-economicos",
+    "pt.financas.despesa-funcoes-es.seguranca-justica",
+    "pt.financas.despesa-funcoes-es.defesa",
+    "pt.financas.despesa-funcoes-es.cultura-desporto",
+    "pt.financas.despesa-funcoes-es.ambiente",
+    "pt.financas.despesa-funcoes-es.habitacao-servicos-coletivos"
+  ],
+  "grupos_comparacao": [
+    {
+      "titulo": "Europa",
+      "ids": [
+        "pt.financas.despesas.eu27_2020",
+        "pt.financas.despesas.ea21",
+        "pt.financas.despesas.be",
+        "pt.financas.despesas.bg",
+        "pt.financas.despesas.cz",
+        "pt.financas.despesas.dk",
+        "pt.financas.despesas.de",
+        "pt.financas.despesas.ee",
+        "pt.financas.despesas.ie",
+        "pt.financas.despesas.el",
+        "pt.financas.despesas.es",
+        "pt.financas.despesas.fr",
+        "pt.financas.despesas.hr",
+        "pt.financas.despesas.it",
+        "pt.financas.despesas.cy",
+        "pt.financas.despesas.lv",
+        "pt.financas.despesas.lt",
+        "pt.financas.despesas.lu",
+        "pt.financas.despesas.hu",
+        "pt.financas.despesas.mt",
+        "pt.financas.despesas.nl",
+        "pt.financas.despesas.at",
+        "pt.financas.despesas.pl",
+        "pt.financas.despesas.ro",
+        "pt.financas.despesas.si",
+        "pt.financas.despesas.sk",
+        "pt.financas.despesas.fi",
+        "pt.financas.despesas.se"
+      ],
+      "parte_do_total": false
+    },
+    {
+      "titulo": "Por cada 100 € de despesa pública",
+      "ids": [
+        "pt.financas.despesa-funcoes.protecao-social",
+        "pt.financas.despesa-funcoes.saude",
+        "pt.financas.despesa-funcoes.servicos-gerais",
+        "pt.financas.despesa-funcoes.educacao",
+        "pt.financas.despesa-funcoes.assuntos-economicos",
+        "pt.financas.despesa-funcoes.seguranca-justica",
+        "pt.financas.despesa-funcoes.defesa",
+        "pt.financas.despesa-funcoes.cultura-desporto",
+        "pt.financas.despesa-funcoes.ambiente",
+        "pt.financas.despesa-funcoes.habitacao-servicos-coletivos"
+      ],
+      "parte_do_total": false
+    },
+    {
+      "titulo": "Por cada 100 € de despesa pública (União Europeia)",
+      "ids": [
+        "pt.financas.despesa-funcoes-ue.protecao-social",
+        "pt.financas.despesa-funcoes-ue.saude",
+        "pt.financas.despesa-funcoes-ue.servicos-gerais",
+        "pt.financas.despesa-funcoes-ue.educacao",
+        "pt.financas.despesa-funcoes-ue.assuntos-economicos",
+        "pt.financas.despesa-funcoes-ue.seguranca-justica",
+        "pt.financas.despesa-funcoes-ue.defesa",
+        "pt.financas.despesa-funcoes-ue.cultura-desporto",
+        "pt.financas.despesa-funcoes-ue.ambiente",
+        "pt.financas.despesa-funcoes-ue.habitacao-servicos-coletivos"
+      ],
+      "parte_do_total": false
+    },
+    {
+      "titulo": "Por cada 100 € de despesa pública (Espanha)",
+      "ids": [
+        "pt.financas.despesa-funcoes-es.protecao-social",
+        "pt.financas.despesa-funcoes-es.saude",
+        "pt.financas.despesa-funcoes-es.servicos-gerais",
+        "pt.financas.despesa-funcoes-es.educacao",
+        "pt.financas.despesa-funcoes-es.assuntos-economicos",
+        "pt.financas.despesa-funcoes-es.seguranca-justica",
+        "pt.financas.despesa-funcoes-es.defesa",
+        "pt.financas.despesa-funcoes-es.cultura-desporto",
+        "pt.financas.despesa-funcoes-es.ambiente",
+        "pt.financas.despesa-funcoes-es.habitacao-servicos-coletivos"
+      ],
+      "parte_do_total": false
+    }
+  ],
+  "rotulo": "Portugal",
+  "rotulo_categoria": null,
+  "explicacao": "Conjunto das despesas das administrações públicas num ano, que abrange salários, pensões e outras prestações sociais, saúde, educação, investimento e juros, medido em relação ao PIB.",
+  "como_ler": "A diferença entre a receita pública e esta despesa, ambas em % do PIB, é o saldo orçamental do ano. Por ser um rácio, pode variar tanto por alteração da despesa como do próprio PIB.",
+  "como_ler_agregado": null,
+  "vistas": [],
+  "unidade": "% do PIB",
+  "casas": null,
+  "agregacao": null,
+  "frequencias": {},
+  "rotulo_vista": null,
+  "taxa_de_variacao": false,
+  "quebras": [],
+  "avaliar_apesar_da_quebra": false,
+  "referencia": null,
+  "tipo_valor": "taxa",
+  "frequencia": "anual",
+  "ajustada_sazonalidade": false,
+  "comparacao": "periodo_anterior",
+  "polaridade": "menos_melhor",
+  "alvo": null,
+  "fonte": {
+    "entidade": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=pt",
+    "citacao": "Eurostat, Government revenue, expenditure and main aggregates, total general government expenditure, % of GDP (gov_10a_main)",
+    "codigo": {
+      "dataset": "gov_10a_main",
+      "filtros": {
+        "geo": [
+          "PT",
+          "EU27_2020",
+          "EA21",
+          "BE",
+          "BG",
+          "CZ",
+          "DK",
+          "DE",
+          "EE",
+          "IE",
+          "EL",
+          "ES",
+          "FR",
+          "HR",
+          "IT",
+          "CY",
+          "LV",
+          "LT",
+          "LU",
+          "HU",
+          "MT",
+          "NL",
+          "AT",
+          "PL",
+          "RO",
+          "SI",
+          "SK",
+          "FI",
+          "SE"
+        ],
+        "unit": "PC_GDP",
+        "sector": "S13",
+        "na_item": "TE"
+      }
+    },
+    "url_valor": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=PT&unit=PC_GDP&sector=S13&na_item=TE&sinceTimePeriod=2025"
+  },
+  "datas": {
+    "ultimo_periodo": "2025",
+    "publicado_pela_fonte": "2026-10-21T11:00:00+0200",
+    "recolhido_em": "2026-10-22T12:02:54Z",
+    "ultima_verificacao": "2026-12-22T06:17:56Z",
+    "ultima_tentativa": "2026-12-22T06:17:56Z",
+    "proxima_publicacao_esperada": "2027-04-25"
+  },
+  "estado": "ok",
+  "mensagem_estado": null,
+  "observacoes": [
+    {
+      "periodo": "1995",
+      "valor": 42.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "1996",
+      "valor": 43.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "1997",
+      "valor": 42.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "1998",
+      "valor": 42.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "1999",
+      "valor": 42.6,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2000",
+      "valor": 42.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2001",
+      "valor": 44.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2002",
+      "valor": 43.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2003",
+      "valor": 45.4,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2004",
+      "valor": 46.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2005",
+      "valor": 46.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2006",
+      "valor": 45.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2007",
+      "valor": 44.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2008",
+      "valor": 45.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2009",
+      "valor": 50.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2010",
+      "valor": 51.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2011",
+      "valor": 50.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2012",
+      "valor": 48.8,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2013",
+      "valor": 50.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2014",
+      "valor": 51.7,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2015",
+      "valor": 48.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2016",
+      "valor": 44.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2017",
+      "valor": 45.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2018",
+      "valor": 43.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2019",
+      "valor": 42.5,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2020",
+      "valor": 49.1,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2021",
+      "valor": 47.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2022",
+      "valor": 43.9,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2023",
+      "valor": 42.0,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2024",
+      "valor": 42.2,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2025",
+      "valor": 42.3,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "periodo": "2024",
+      "valor_anterior": 42.4,
+      "valor_novo": 42.2,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    },
+    {
+      "periodo": "2025",
+      "valor_anterior": 42.7,
+      "valor_novo": 42.3,
+      "detetada_em": "2026-10-22T12:02:54Z"
+    }
+  ],
+  "assinatura_fonte": "d0d50d49dc0b3abf"
+}
