@@ -18,13 +18,11 @@ def pdfs(url, nome):
         if re.search(r"nome|onom|estat", m[1] + m[2], re.I): print("   ", m[1][:180], "|", m[2].strip()[:80])
 for i, u in enumerate(("https://irn.justica.gov.pt/", "https://irn.justica.gov.pt/Sobre-o-IRN/Estatisticas", "https://irn.justica.gov.pt/Servicos/Cidadao/Nascimento", "https://irn.justica.gov.pt/Servicos/Cidadao/Nascimento/Composicao-do-nome", "https://justica.gov.pt/Registos/Civil/Nascimento", "https://estatisticas.justica.gov.pt/sites/siej/pt-pt/Paginas/nomes.aspx")):
     pdfs(u, f"irn-{i}")
-# SNS: tempos de espera
-t = ler("http://tempos.min-saude.pt/", "tempos.html", 60)
-for m in re.findall(r'src="([^"]+\.js[^"]*)"', t): ler(urllib.parse.urljoin("http://tempos.min-saude.pt/", m), "tempos-" + re.sub(r"\W", "_", m)[-60:], 60)
-for i, u in enumerate(("http://tempos.min-saude.pt/api.php/institution", "http://tempos.min-saude.pt/api.php/standbyTime/209", "http://tempos.min-saude.pt/api.php/institution/standbyTimesStdClosed", "https://www.sns.gov.pt/", "https://www.sns24.gov.pt/pt/tempos-de-espera")): ler(u, f"tempos-api{i}", 60)
-# INE
-C = "0012765 0012766 0012767 0012768 0012769 0012770 0012771 0013541 0009183 0009182 0012088 0010415 0002944 0013082 0013080 0012835 0013162 0013529 0013527 0013533 0000164 0000167 0000170 0000173 0000179 0000182 0000183 0000187 0000193 0000196 0000199 0000203 0000212 0000215 0000218 0000178 0000918 0000916".split() + "0012775 0012774 0008640 0009878 0009880 0009881 0009875 0009927 0009813 0009877 0000163 0000166 0000169 0000172 0000181 0000186 0000192 0000195 0000198 0000202 0000211 0000214 0000217 0009116 0009122 0009128 0009124 0002871 0002862".split()
-def ine(c):
-    ler(f"https://www.ine.pt/ine/json_indicador/pindicaMeta.jsp?varcd={c}&lang=PT", f"ine-{c}-meta.json")
-    ler(f"https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd={c}&Dim1=T&lang=PT", f"ine-{c}.json")
-with cf.ThreadPoolExecutor(3) as p: list(p.map(ine, C))
+
+import json as J
+try:
+    d=J.load(open("saida/irn-pacotes.json"))
+    for p in d["result"]["results"]:
+        print(p["name"], p["title"], p.get("metadata_modified"))
+        for r in p["resources"]: print("    ", r["name"], r["format"], r["url"])
+except Exception as e: print("erro", e)
