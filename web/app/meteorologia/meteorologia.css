@@ -228,7 +228,6 @@
 @container (min-width: 560px) { .pt-mapa .pt-ilhas { display: none; } }
 .pt-terra { fill: rgba(255, 255, 255, 0.13); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; stroke-linejoin: round; }
 .pt-caixa { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.2); stroke-width: 1; }
-.pt-caixa-nome { font-size: 12px; font-weight: 570; fill: rgba(255, 255, 255, 0.75); }
 .pt-cidade { cursor: pointer; }
 .pt-alvo { fill: transparent; transition: fill 0.2s ease; }
 .pt-cidade:hover .pt-alvo { fill: rgba(255, 255, 255, 0.1); }
@@ -532,8 +531,6 @@
 .ob-mapa { display: block; width: 100%; height: auto; overflow: visible; }
 .ob-terra { fill: var(--ob-terra); stroke: var(--linha); stroke-width: 0.8; stroke-linejoin: round; }
 .ob-caixa { fill: none; stroke: var(--linha); stroke-width: 1; }
-.ob-caixa-nome { font-size: 12.5px; font-weight: 570; fill: var(--tinta-2); }
-@media (max-width: 640px) { .ob-caixa-nome { font-size: 18px; } }
 .ob-ponto { stroke: var(--superficie); stroke-width: 1; cursor: pointer; }
 .ob-ponto[data-zero] { fill: var(--linha); stroke: none; }
 .ob-ponto[data-escolhida] { stroke: var(--tinta); stroke-width: 2.4; }

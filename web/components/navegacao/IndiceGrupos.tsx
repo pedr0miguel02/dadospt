@@ -21,7 +21,7 @@ export function IndiceGrupos({ grupos, exemplos = {} }: {
               return (
                 <li key={i.href}>
                   <Link href={i.href}>
-                    <IconeTema tema={i.icone} tamanho={28} />
+                    <IconeTema tema={i.icone} tamanho={52} />
                     <span className="igr-nome">{i.nome}</span>
                     <span className="igr-resumo">{i.resumo}</span>
                     {e && <span className="igr-exemplo"><b>{e.valor}</b> {e.texto}</span>}

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -31,6 +32,7 @@ export default function PaginaPrecosNaEuropa() {
           <PartilharPagina cartao={cartaoPrecosEuropa(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="precos-na-europa" tamanho={72} classe="tema-icone" />
           <h1>Quanto custam as coisas na Europa</h1>
           <p className="tema-resumo">
             O mesmo cabaz em Portugal e em mais 30 países, produto a produto, com a média da União igual a 100.

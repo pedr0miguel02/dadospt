@@ -7,7 +7,7 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { TabelaMunicipios, type LinhaMunicipio } from "@/components/contratos/TabelaMunicipios";
-import { EvolucaoGrupos } from "@/components/contratos/EvolucaoGrupos";
+import { AnoEmGrande, PortasContratos } from "@/components/contratos/Portada";
 import { QuemPagaAQuem } from "@/components/contratos/lupa/QuemPagaAQuem";
 import { ArvoreAnos } from "@/components/graficos/ArvoreAnos";
 import { Mosaico, type CorMosaico } from "@/components/graficos/Mosaico";
@@ -70,17 +70,10 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         {cartao && <PartilharPagina cartao={cartao} />}
       </div>
       <header className="tema-cabeca parlamento-cabeca">
-        <h1>Contratos públicos em {a.ano}</h1>
+        <IconeTema tema="contratos" tamanho={72} classe="tema-icone" />
+        <h1>Contratos públicos<span className="sr-only"> em {a.ano}</span></h1>
         <p className="tema-resumo">
-          Os contratos que o Estado, as autarquias e as outras entidades públicas registaram no Portal BASE: quanto contrataram, por
-          que procedimento e com quem.
-        </p>
-        <p className="oe-anos">
-          {[...dados.anos].reverse().map((x) => (
-            x.ano === a.ano
-              ? <span key={x.ano} aria-current="page">{x.ano}</span>
-              : <Link key={x.ano} href={x.ano === ultimo ? "/contratos" : `/contratos/${x.ano}`}>{x.ano}</Link>
-          ))}
+          O que o Estado, as câmaras e as outras entidades públicas contrataram, por que procedimento e com quem, desde {dados.anos[0].ano}.
         </p>
         <p className="parlamento-nota">
           {emCurso && atualizadoFonte ? <>Ano em curso, com os contratos publicados até {dataCurta(atualizadoFonte)}. </> : null}
@@ -88,46 +81,8 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         </p>
       </header>
 
-      <div className="ct-portas" data-sem-imagem="">
-      <Link href="/contratos/recentes" className="ct-lupa">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h16l9 9v27H12z" /><path d="M27 7v10h9M18 26h13M18 33h9" /></svg>
-        <span><b>Acabados de publicar</b>Os contratos dos últimos dias, no país e em cada concelho: o que foi comprado, a quem e por quanto.</span>
-      </Link>
-      <Link href="/contratos/concursos" className="ct-lupa">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v30H8zM8 19h32M16 6v9M32 6v9" /><path d="M17 30l5 5 9-10" /></svg>
-        <span><b>Concursos abertos</b>O que está agora a concurso: prazos, preço base, critérios, lotes e a ligação às peças.</span>
-      </Link>
-      <Link href="/contratos/alteracoes" className="ct-lupa">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h10V28h10V18h10V8h6" /><path d="M36 14l6-6-6-6" transform="translate(0 0)" /></svg>
-        <span><b>Alterações a contratos</b>Os contratos que mudaram de preço ou de prazo depois de assinados, quanto e porquê.</span>
-      </Link>
-      <Link href="/contratos/lupa" className="ct-lupa">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M30 30l12 12" /></svg>
-        <span><b>Contratos à lupa</b>Preços encostados ao limite da lei, as mesmas empresas nas mesmas entidades, concursos com um só concorrente. Procure uma câmara, um hospital ou uma empresa.</span>
-      </Link>
-      <Link href="/contratos/natal" className="ct-lupa ct-natal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l9 12h-5l8 10h-6l9 11H9l9-11h-6l8-10h-5zM24 38v6" /></svg>
-        <span><b>Quanto custa o Natal</b>As luzes, as festas, os cabazes e os almoços que cada concelho contratou, desde 2012, com um enfeite por contrato.</span>
-      </Link>
-      </div>
-
-      <dl className="governo-numeros oe-numeros">
-        <div><dt>Contratos</dt><dd>{n(a.n)}</dd><dd className="numero-nota">registados no Portal BASE</dd></div>
-        <div><dt>Valor</dt><dd>{eurosCurto(a.valor)}</dd><dd className="numero-nota">{euros(a.valor)}, sem IVA</dd></div>
-        <div><dt>Ajuste direto</dt><dd>{pctTxt(a.ajuste_n, a.n)}</dd><dd className="numero-nota">dos contratos, e {pctTxt(a.ajuste_valor, a.valor)} do valor</dd></div>
-        <div><dt>Câmaras municipais</dt><dd>{eurosCurto(totalCamaras)}</dd><dd className="numero-nota">{pctTxt(totalCamaras, a.valor)} do valor de todos os contratos</dd></div>
-      </dl>
-
-      <section className="parlamento-seccao" aria-labelledby="ct-evolucao">
-        <TituloSeccao id="ct-evolucao">
-          Desde {dados.anos[0].ano}
-          <Info sobre="a evolução">
-            Cada ano conta os contratos do ficheiro desse ano no dados.gov.pt. O último ano ainda está em curso.
-          </Info>
-        </TituloSeccao>
-        {lupa && <EvolucaoGrupos anos={lupa.anos.map((x) => ({ ano: x.ano, grupos: x.grupos }))} atual={a.ano} />}
-        <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
-      </section>
+      <AnoEmGrande dados={dados} a={a} camaras={totalCamaras} />
+      <PortasContratos />
 
       <section className="parlamento-seccao" aria-labelledby="ct-procedimentos">
         <TituloSeccao id="ct-procedimentos">

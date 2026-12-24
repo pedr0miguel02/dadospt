@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -42,6 +43,7 @@ export default async function ContratosRecentes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="recentes" tamanho={72} classe="tema-icone" />
           <h1>Contratos acabados de publicar</h1>
           <p className="tema-resumo">
             O que o Estado, as câmaras, os hospitais e as escolas acabaram de contratar: o que foi comprado, a quem, por quanto e em que

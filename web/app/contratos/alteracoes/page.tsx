@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -50,6 +51,7 @@ export default async function PaginaAlteracoes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="alteracoes" tamanho={72} classe="tema-icone" />
           <h1>Alterações a contratos públicos</h1>
           <p className="tema-resumo">
             O que mudou depois de o contrato estar assinado: quanto custava e quanto passou a custar, mais ou menos prazo, e a razão que a

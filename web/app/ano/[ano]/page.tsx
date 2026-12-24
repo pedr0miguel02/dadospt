@@ -311,6 +311,7 @@ export default async function AnoEmNumeros({ params }: Params) {
         {(d.eleicoes.length > 0 || d.parlamento) && (
           <section className="an-seccao" aria-labelledby="an-politica">
             <TituloSeccao id="an-politica">O ano político</TituloSeccao>
+            <div className={d.eleicoes.length === 1 && d.parlamento ? "an-politica-dois" : undefined}>
             {d.eleicoes.length > 0 && <ul className="an-eleicoes">{d.eleicoes.map((e) => <CartaoEleicao key={`${e.tipo}-${e.data}`} e={e} />)}</ul>}
             {d.parlamento && (
               <div className="an-parlamento">
@@ -325,6 +326,7 @@ export default async function AnoEmNumeros({ params }: Params) {
                 <p className="an-mais"><Link href="/parlamento">Votações e iniciativas</Link></p>
               </div>
             )}
+            </div>
           </section>
         )}
 

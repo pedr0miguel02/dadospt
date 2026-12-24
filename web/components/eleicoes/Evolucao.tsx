@@ -17,7 +17,7 @@ export interface SerieEvolucao {
   valores: (number | null)[];
 }
 
-const M = { e: 34, d: 12, c: 14, b: 30 };
+const MARGENS = { e: 34, d: 12, c: 14, b: 30 };
 
 export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", titulo, casas = 1, compacto = false, realce }: {
   rotulos: string[];
@@ -46,6 +46,8 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  // No pequeno, o último valor escreve-se à direita da linha, onde ela já não passa
+  const M = { ...MARGENS, d: compacto ? 54 : MARGENS.d };
   const A = compacto ? 196 : L < 520 ? 220 : 280;
   const n = rotulos.length;
   const max = Math.max(compacto ? 1 : 10, ...series.flatMap((s) => s.valores.filter((v): v is number => v !== null)));
@@ -130,7 +132,7 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
           const aoLado = s.valores[x(i) > L - 60 ? i - 1 : i + 1];
           const abaixo = perto ? ordem === 1 : v !== null && v !== undefined && aoLado !== null && aoLado !== undefined && aoLado > v && y(v) + 16 < A - M.b;
           return v !== null && v !== undefined && (
-            <text key={`v-${s.id}`} className="ele-eixo forte" x={x(i) > L - 60 ? x(i) - 8 : x(i) + 7} y={abaixo ? y(v) + 16 : y(v) - 8} textAnchor={x(i) > L - 60 ? "end" : "start"}>
+            <text key={`v-${s.id}`} className="ele-eixo forte halo" x={i === n - 1 ? x(i) + 10 : x(i) > L - 90 ? x(i) - 8 : x(i) + 7} y={i === n - 1 ? y(v) + (perto && Math.abs(y(todas[0].valores[i]!) - y(todas[1].valores[i]!)) < 15 ? (ordem ? 12 : -4) : 4) : abaixo ? y(v) + 16 : y(v) - 8} textAnchor={i !== n - 1 && x(i) > L - 90 ? "end" : "start"}>
               {numero(v, casas)}{unidade === "%" ? " %" : ""}
             </text>
           );

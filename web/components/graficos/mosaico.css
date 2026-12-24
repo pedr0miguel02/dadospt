@@ -10,6 +10,7 @@
 .azj-desenho { display: block; width: 100%; height: auto; shape-rendering: geometricPrecision; }
 .azj-estreito { display: none; }
 @media (max-width: 699px) { .azj-largo { display: none; } .azj-estreito { display: block; } }
+.azj-vazio rect { fill: var(--superficie); } .azj-vazio path { fill: color-mix(in srgb, var(--superficie-2) 62%, var(--superficie)); }
 .azj-peca { transform-box: fill-box; transform-origin: center; }
 .azj-bocado { transition: opacity 0.22s linear; } .azj-bocado[data-apagado] { opacity: 0.22; }
 .azj[data-visto="espera"] .azj-peca { opacity: 0; }

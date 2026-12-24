@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function PaginaCinema() {
           <PartilharPagina cartao={cartaoCinema(dados)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="cinema" tamanho={72} classe="tema-icone" />
           <h1>O cinema em Portugal</h1>
           <p className="tema-resumo">
             Quantos bilhetes se venderam em cada ano desde 1950, quantas salas restam e de onde são os filmes que lá passam.

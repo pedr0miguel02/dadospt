@@ -52,6 +52,7 @@ export default async function PaginaCustoCarro() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="custo-carro" tamanho={72} classe="tema-icone" />
           <h1>Quanto custa ter carro</h1>
           <p className="tema-resumo">
             O combustível ao preço de hoje, o IUC, a prestação do crédito e as outras despesas, somados: quanto custa um carro por ano, por

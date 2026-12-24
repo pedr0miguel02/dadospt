@@ -6,14 +6,19 @@
 .pagina-eletricidade > * { min-width: 0; }
 .elt { display: grid; gap: 64px; } .elt > * { min-width: 0; }
 .elt-cima { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px 52px; align-items: start; }
-.elt-mes { display: grid; gap: 14px; min-width: 0; } .elt-mes p { margin: 0; }
-.elt-mes-topo { display: flex; align-items: center; gap: 14px; } .elt-mes-topo p { font-size: 1.378rem; font-weight: 600; line-height: 1.15; }
+.elt-mes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; } .elt-mes p { margin: 0; }
+.elt-mes-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; } .elt-mes-topo p { font-size: 1.378rem; font-weight: 600; line-height: 1.15; }
+.elt-mes-topo > :last-child { margin-left: auto; } .elt-mes-topo p { min-width: 0; }
+/* Os anos: a parte das renováveis em cada um, e carrega-se para escolher */
+.elt-linha-anos { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; } .elt-linha-anos li { flex: 1 1 0; min-width: 0; } .elt-linha-anos button { display: grid; justify-items: center; gap: 5px; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: var(--tinta-3); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.elt-linha-anos i { position: relative; width: 100%; height: 44px; border-radius: 8px; background: var(--superficie-2); overflow: hidden; } .elt-linha-anos i::after { content: ""; position: absolute; inset: calc(100% - var(--r) * 100%) 0 0; background: color-mix(in srgb, var(--elt-ren) 38%, var(--superficie-2)); transition: background-color 0.4s linear; }
+.elt-linha-anos button[aria-pressed="true"] { color: var(--tinta); font-weight: 650; } .elt-linha-anos button[aria-pressed="true"] i::after { background: var(--elt-ren); } .elt-linha-anos button:hover { color: var(--tinta); }
 .elt-tocar { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--tinta); color: var(--superficie); cursor: pointer; transition: transform 0.16s var(--saida); }
 .elt-tocar:hover { transform: scale(1.06); } .elt-tocar:active { transform: scale(0.95); } .elt-tocar path { fill: currentColor; }
 .elt-ren { display: grid; gap: 4px; } .elt-ren b { font-size: clamp(3.248rem, 2.346rem + 3.248vw, 4.872rem); font-weight: 620; line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; white-space: nowrap; }
 .elt-ren span { max-width: 34ch; line-height: 1.4; color: var(--tinta-2); }
 .elt-fontes { list-style: none; margin: 6px 0 0; padding: 0; }
-.elt-fontes button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 76px; align-items: center; gap: 0 10px; width: 100%; padding: 7px 0 8px; border: 0; border-top: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.elt-fontes button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 88px; align-items: center; gap: 0 10px; width: 100%; padding: 7px 0 8px; border: 0; border-top: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
 .elt-fontes svg { color: var(--c); } .elt-fontes span { font-weight: 560; } .elt-fontes b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .elt-fontes small { text-align: right; font-size: 0.86rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .elt-fontes i { grid-column: 2 / -1; height: 5px; margin-top: 5px; border-radius: 3px; background: var(--grelha); overflow: hidden; } .elt-fontes em { display: block; height: 100%; border-radius: 3px; background: var(--c); transition: width 0.4s var(--saida); }

@@ -56,6 +56,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
         {cartao && <PartilharPagina cartao={cartao} />}
       </div>
       <header className="tema-cabeca parlamento-cabeca">
+        <IconeTema tema="orcamento" tamanho={72} classe="tema-icone" />
         <h1>Orçamento do Estado para {o.ano}</h1>
         <p className="tema-resumo">Como cada partido votou o Orçamento e as {n(o.propostas)} propostas de alteração apresentadas na Assembleia da República.</p>
         {outros.length > 0 && (

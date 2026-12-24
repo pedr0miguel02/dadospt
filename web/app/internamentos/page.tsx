@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function PaginaInternamentos() {
           <PartilharPagina cartao={cartaoInternamentos(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="internamentos" tamanho={72} classe="tema-icone" />
           <h1>Porque se vai parar ao hospital</h1>
           <p className="tema-resumo">
             {t[0].toLocaleString("pt-PT", { useGrouping: "always" })} internamentos em {ano}, nos {d.hospitais.length} hospitais e unidades locais de saúde do SNS no Continente, por motivo, idade e mês.

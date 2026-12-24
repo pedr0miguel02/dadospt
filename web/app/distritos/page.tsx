@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -28,6 +29,7 @@ export default function Distritos() {
         </div>
         <div className="territorio-abertura">
           <header className="tema-cabeca">
+            <IconeTema tema="capital" tamanho={72} classe="tema-icone" />
             <h1>Distritos</h1>
             <p className="tema-resumo">
               {lista.length} indicadores com o valor de cada um dos 18 distritos e das regiões autónomas. Escolha um indicador

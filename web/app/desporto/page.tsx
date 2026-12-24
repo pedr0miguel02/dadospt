@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default function PaginaDesporto() {
           <PartilharPagina cartao={cartaoDesporto(d)} />
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="desporto" tamanho={72} classe="tema-icone" />
           <h1>O país em campo</h1>
           <p className="tema-resumo">Quantas pessoas estão inscritas em cada modalidade desportiva, quantas são mulheres, com que clubes, treinadores e árbitros, e onde o desporto mais cresceu.</p>
         </header>

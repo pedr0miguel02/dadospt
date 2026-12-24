@@ -208,18 +208,18 @@ function Hospitais({ d, ano }: { d: DadosInternamentos; ano: string }) {
       <div ref={caixa} className="int-hosp">
         <svg data-denso width={W} height={topo + ord.length * alto + 6} viewBox={`0 0 ${W} ${topo + ord.length * alto + 6}`} role="group" aria-label={`O peso de cada motivo nos internamentos de cada hospital, com ${nome} em destaque`}>
           {MARCAS.map((m) => <g key={m} className="marca"><line x1={x(m)} x2={x(m)} y1={topo - 6} y2={topo + ord.length * alto} /><text x={x(m)} y={12} textAnchor="middle">{m} %</text></g>)}
+          <path className="fio" d={linha.map((a, k) => `${k ? "L" : "M"}${a.toFixed(1)} ${y(k)}`).join("")} />
           {ord.map((i, k) => {
             const m = MOTIVO[d.capitulos[i][0]];
             return (
               <g key={i} style={{ "--c": m.cor } as React.CSSProperties}>
-                <text className="nome" x={estreito ? 8 : lado - 12} y={estreito ? y(k) - 13 : y(k) + 4} textAnchor={estreito ? "start" : "end"}>{m.nome}</text>
+                <text className="nome halo" x={estreito ? 8 : lado - 12} y={estreito ? y(k) - 13 : y(k) + 4} textAnchor={estreito ? "start" : "end"}>{m.nome}</text>
                 {p.map((_, j) => (j === h ? null : <circle key={j} cx={x(parte(j, i))} cy={y(k)} r={estreito ? 3.4 : 4.4} data-dica={`${lista[j].nome}\n${m.nome}: ${pct(parte(j, i))}\n${n0(p[j][i][0])} internamentos`} onClick={() => setH(j)} />))}
                 <line className="pais" x1={x(noPais(i))} x2={x(noPais(i))} y1={y(k) - 9} y2={y(k) + 9} data-dica={`Conjunto do Continente\n${m.nome}: ${pct(noPais(i))}`} />
                 {!estreito && <text className="valor" x={W} y={y(k) + 4} textAnchor="end">{pct(parte(h, i))}</text>}
               </g>
             );
           })}
-          <path className="fio" d={linha.map((a, k) => `${k ? "L" : "M"}${a.toFixed(1)} ${y(k)}`).join("")} />
           {ord.map((i, k) => <circle key={i} className="eleito" cx={linha[k]} cy={y(k)} r={estreito ? 5.5 : 7} style={{ fill: MOTIVO[d.capitulos[i][0]].cor }} data-dica={`${nome}\n${MOTIVO[d.capitulos[i][0]].nome}: ${pct(parte(h, i))}\n${n0(p[h][i][0])} internamentos`} />)}
         </svg>
       </div>

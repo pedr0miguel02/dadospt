@@ -21,7 +21,7 @@ export function Sumario({ itens, classe = "" }: { itens: EntradaSumario[]; class
       {itens.map((i) => (
         <li key={i.href}>
           <Link href={i.href} className="sumario-entrada">
-            <IconeTema tema={i.icone} tamanho={24} />
+            <IconeTema tema={i.icone} tamanho={44} />
             <span className="sumario-linha">
               <span className="sumario-nome">{i.nome}</span>
               {i.dado && <><span className="sumario-pontos" aria-hidden="true" /><span className="sumario-dado">{i.dado}</span></>}

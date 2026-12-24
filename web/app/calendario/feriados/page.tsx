@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -28,6 +29,7 @@ export default async function PaginaFeriados() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="calendario" tamanho={72} classe="tema-icone" />
           <h1>Feriados</h1>
           <p className="tema-resumo">
             Os feriados de cada ano, com os do continente, dos Açores ou da Madeira e o feriado municipal do concelho que escolher.

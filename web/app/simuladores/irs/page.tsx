@@ -36,6 +36,7 @@ export default function Irs() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="irs" tamanho={72} classe="tema-icone" />
           <h1>IRS</h1>
           <p className="tema-resumo">
             O IRS dos rendimentos de 2025, a entregar entre abril e junho de 2026, e já o de 2026: o imposto do ano, as deduções e

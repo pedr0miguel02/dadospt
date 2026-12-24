@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -41,6 +42,7 @@ export default function Faq() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="faq" tamanho={72} classe="tema-icone" />
           <h1>FAQs</h1>
           <p className="tema-resumo">
             {total} respostas às perguntas mais comuns sobre os números, os gráficos, as comparações europeias e o próprio site.

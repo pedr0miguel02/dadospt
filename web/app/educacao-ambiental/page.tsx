@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -37,6 +38,7 @@ export default async function PaginaEducacaoAmbiental() {
           <PartilharPagina cartao={cartao} />
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="educacao-ambiental" tamanho={72} classe="tema-icone" />
           <h1>Onde a natureza se aprende</h1>
           <p className="tema-resumo">Centros de interpretação, museus, centros de ciência viva, parques e quintas pedagógicas para visitar, e as associações que trabalham pelo ambiente.</p>
           <p className="parlamento-nota">Registo da Agência Portuguesa do Ambiente, lido a {dataHora(d.atualizado)}.</p>

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,6 +36,7 @@ export default function PaginaMedia() {
           <PartilharPagina cartao={cartaoMedia(gruposMedia(d).slice(0, 8).map((g) => ({ nome: E[g.topo].n, titulos: g.titulos })), d.meios.length, `${diaLx.split("-").reverse().join("/")}, às ${horaLx.replace(":", "h")}`)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="media" tamanho={72} classe="tema-icone" />
           <h1>Quem são os donos dos media</h1>
           <p className="tema-resumo">
             De quem é cada jornal, rádio, canal e sítio de notícias, e quem são os donos desse dono.

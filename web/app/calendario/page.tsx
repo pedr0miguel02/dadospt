@@ -68,7 +68,7 @@ export default function Calendario() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="calendario" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="ferias" tamanho={72} classe="tema-icone" />
           <h1>Calendário</h1>
           <p className="tema-resumo">Feriados, férias, mudança da hora e as datas das próximas publicações.</p>
         </header>

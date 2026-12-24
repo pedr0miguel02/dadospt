@@ -232,7 +232,6 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
                   {geometria.caixas.map((r) => (
                     <g key={`caixa-${r.codigo}`} aria-hidden="true">
                       <rect className="mapa-caixa" x={r.caixa[0]} y={r.caixa[1]} width={r.caixa[2]} height={r.caixa[3]} rx={6} />
-                      <text className="mapa-caixa-nome" x={r.rotulo[0]} y={r.rotulo[1]}>{r.nomeCurto}</text>
                     </g>
                   ))}
                   <g className="mapa-contorno" aria-hidden="true">

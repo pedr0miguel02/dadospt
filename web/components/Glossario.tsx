@@ -7,6 +7,7 @@ import { AREAS_GLOSSARIO, type AreaGlossario, type Diagrama } from "@/lib/glossa
 import { semQuebraNoHifen as t } from "@/lib/texto";
 
 import { DiagramaTermo } from "./DiagramaTermo";
+import { Letra } from "./Letra";
 
 export interface TermoPronto {
   id: string;
@@ -68,7 +69,7 @@ export function Glossario({ termos }: { termos: TermoPronto[] }) {
     return [...m.entries()];
   }, [visiveis]);
 
-  const letrasComTermos = new Set(grupos.map(([l]) => l));
+  const letrasComTermos = new Set(grupos.map(([l]) => l)), quantos = new Map(grupos.map(([l, x]) => [l, x.length]));
   const contaArea = useMemo(() => {
     const c: Record<string, number> = {};
     for (const x of termos) c[x.area] = (c[x.area] ?? 0) + 1;
@@ -139,8 +140,16 @@ export function Glossario({ termos }: { termos: TermoPronto[] }) {
         </p>
       </div>
 
+      <ul className="friso" aria-label="Letras do glossário">
+        {LETRAS.map((l, n) => (
+          <li key={l} style={{ "--n": n } as React.CSSProperties}>
+            {letrasComTermos.has(l) ? <a href={`#letra-${l.toLowerCase()}`} aria-label={l} data-dica={`${l}\n${quantos.get(l)} ${quantos.get(l) === 1 ? "termo" : "termos"}`}><Letra l={l} /></a> : <div className="vazia"><Letra l={l} /></div>}
+          </li>
+        ))}
+      </ul>
+
       <div className="glossario-grelha">
-        <nav className="glossario-letras" aria-label="Letras do glossário">
+        <nav className="glossario-letras" aria-label="Ir para uma letra">
           <ol>
             {LETRAS.map((l) => (
               <li key={l}>
@@ -165,7 +174,7 @@ export function Glossario({ termos }: { termos: TermoPronto[] }) {
           )}
           {grupos.map(([letra, lista]) => (
             <section key={letra} id={`letra-${letra.toLowerCase()}`} className="glossario-grupo" aria-labelledby={`titulo-letra-${letra.toLowerCase()}`}>
-              <h2 id={`titulo-letra-${letra.toLowerCase()}`} className="glossario-letra">{letra}</h2>
+              <h2 id={`titulo-letra-${letra.toLowerCase()}`} className="glossario-letra"><Letra l={letra} viva /><span className="sr-only">{letra}</span></h2>
               <div className="glossario-termos">
                 {lista.map((x) => (
                   <article key={x.id} id={x.id} className={`termo${x.diagrama ? " termo-com-diagrama" : ""}`}>
@@ -184,6 +193,10 @@ export function Glossario({ termos }: { termos: TermoPronto[] }) {
                           ))}
                         </p>
                       )}
+                    </div>
+                    {(x.diagrama || x.indicadores.length > 0) && (
+                    <div className="termo-lado">
+                      {x.diagrama && <DiagramaTermo tipo={x.diagrama} />}
                       {x.indicadores.length > 0 && (
                         <ul className="termo-indicadores" aria-label={`Indicadores relacionados com ${x.termo}`}>
                           {x.indicadores.map((i) => (
@@ -192,7 +205,7 @@ export function Glossario({ termos }: { termos: TermoPronto[] }) {
                         </ul>
                       )}
                     </div>
-                    {x.diagrama && <DiagramaTermo tipo={x.diagrama} />}
+                    )}
                   </article>
                 ))}
               </div>

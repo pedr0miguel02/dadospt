@@ -80,6 +80,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
         {cartao && <PartilharPagina cartao={cartao} />}
       </div>
       <header className="tema-cabeca parlamento-cabeca">
+        <IconeTema tema="fundos-europeus" tamanho={72} classe="tema-icone" />
         <h1>Fundos europeus</h1>
         <p className="tema-resumo">
           O que o Plano de Recuperação e Resiliência e o Portugal 2030 já aprovaram e pagaram, em que áreas e em que concelhos.

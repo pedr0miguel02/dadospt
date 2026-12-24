@@ -21,8 +21,8 @@ function Quadrado({ area, valor, max }: { area: string; valor: number; max: numb
   const lado = useAnimado(Math.sqrt(valor / max) * 100);
   return (
     <li className={`gc-${COR[area] ?? 4}`}>
-      <span className="aq-caixa" aria-hidden="true">
-        <span className="aq-quadrado" style={{ width: `${Math.max(lado, valor ? 2 : 0)}%` }}>
+      <span className="arq-caixa" aria-hidden="true">
+        <span className="arq-quadrado" style={{ width: `${Math.max(lado, valor ? 2 : 0)}%` }}>
           <svg viewBox="0 0 24 24"><path d={DESENHOS[area] ?? ""} fill="none" stroke="#fff" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
       </span>
@@ -37,9 +37,9 @@ export function QuadradosFfd({ anos }: { anos: { ano: string; areas: { area: str
   const max = Math.max(...anos.flatMap((a) => a.areas.map((x) => x.valor)), 1);
   const todas = [...new Set(anos.flatMap((a) => a.areas.map((x) => x.area)))];
   return (
-    <div className="aq">
+    <div className="arq">
       {anos.length > 1 && <SeletorPeriodo legenda="Ano" opcoes={anos.map((a) => ({ valor: a.ano, rotulo: a.ano }))} valor={atual.ano} onMudar={setAno} />}
-      <ul className="aq-lista" aria-live="polite">
+      <ul className="arq-lista" aria-live="polite">
         {todas.map((a) => <Quadrado key={a} area={a} valor={atual.areas.find((x) => x.area === a)?.valor ?? 0} max={max} />)}
       </ul>
     </div>

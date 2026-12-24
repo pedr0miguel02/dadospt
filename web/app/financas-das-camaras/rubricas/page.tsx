@@ -43,6 +43,7 @@ export default async function Rubricas() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="financas-das-camaras" tamanho={72} classe="tema-icone" />
           <h1>Uma rubrica em todas as câmaras</h1>
           <p className="tema-resumo">
             Quanto gasta, recebe ou tem cada câmara em cada uma das {i.r.length + i.d.length + i.b.length} rubricas das contas municipais, no mapa, por

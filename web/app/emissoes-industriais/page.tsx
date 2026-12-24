@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -31,6 +32,7 @@ export default function EmissoesIndustriais() {
             <PartilharPagina cartao={cartaoEmissoes(d)} />
           </div>
           <header className="tema-cabeca">
+            <IconeTema tema="emissoes-industriais" tamanho={72} classe="tema-icone" />
             <h1>Emissões industriais</h1>
             <p className="tema-resumo">
               O CO₂ de cada central, fábrica, refinaria e companhia aérea, ano a ano desde {d.anos[0]}.

@@ -16,6 +16,7 @@
 .ge-grelha { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grelha); }
 .ge-grelha small { position: absolute; left: 0; bottom: 2px; z-index: 1; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--superficie) 72%, transparent); font-size: 10.5px; line-height: 1.4; color: var(--tinta-3); font-variant-numeric: tabular-nums; pointer-events: none; }
 .ge-nome { position: absolute; z-index: 1; translate: -50% -50%; white-space: nowrap; font-size: 0.82rem; font-weight: 570; line-height: 1.15; text-align: center; color: #fff; text-shadow: 0 0 4px rgba(10, 16, 28, 0.55), 0 0 1px rgba(10, 16, 28, 0.6); pointer-events: none; }
+.ge-faixa { position: absolute; z-index: 2; top: -4px; bottom: 0; border: 2px solid var(--tinta); border-radius: 8px 8px 0 0; background: rgb(255 255 255 / 0.16); pointer-events: none; transition: left 0.9s var(--saida), width 0.9s var(--saida); }
 .ge-cursor { position: absolute; z-index: 2; top: -4px; bottom: 0; width: 0; border-left: 1.5px dashed var(--tinta); pointer-events: none; }
 .ge-eixo { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; font-size: 11px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .ge-eixo span { position: absolute; white-space: nowrap; }
@@ -93,7 +94,7 @@
 .bm svg:hover .bm-bolha:not(.ativa) { opacity: 0.62; }
 .bm-bolha.ativa { stroke: var(--tinta); stroke-width: 2.5; } .bm-bolha:focus-visible { outline: none; stroke: var(--tinta); stroke-width: 3; }
 .bm-nome { pointer-events: none; } .bm-nome div { display: grid; place-items: center; height: 100%; color: #fff; font-weight: 570; line-height: 1.12; text-align: center; }
-.bm-nome span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.bm-nome span { display: block; }
 
 /* Nuvem de câmaras */
 .nc { display: grid; gap: 8px; min-width: 0; }
@@ -139,12 +140,12 @@
 @media (max-width: 760px) { .dl { grid-template-columns: minmax(0, 1fr); } }
 
 /* Quadrados do FFD */
-.aq { display: grid; gap: 14px; }
-.aq-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 170px)); gap: 20px 28px; list-style: none; margin: 0; padding: 0; }
-.aq-lista li { display: grid; gap: 3px; align-content: end; font-size: 0.86rem; color: var(--tinta-2); } .aq-lista b { font-size: 1.05rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.aq-caixa { display: flex; align-items: flex-end; aspect-ratio: 1; border-bottom: 1px solid var(--linha); margin-bottom: 6px; }
-.aq-quadrado { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px 6px 0 0; background: var(--gc); overflow: hidden; } .aq-quadrado svg { width: 46%; min-width: 0; }
-@media (max-width: 760px) { .aq-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.arq { display: grid; gap: 14px; }
+.arq-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 170px)); gap: 20px 28px; list-style: none; margin: 0; padding: 0; }
+.arq-lista li { display: grid; gap: 3px; align-content: end; font-size: 0.86rem; color: var(--tinta-2); } .arq-lista b { font-size: 1.05rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.arq-caixa { display: flex; align-items: flex-end; aspect-ratio: 1; border-bottom: 1px solid var(--linha); margin-bottom: 6px; }
+.arq-quadrado { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px 6px 0 0; background: var(--gc); overflow: hidden; } .arq-quadrado svg { width: 46%; min-width: 0; }
+@media (max-width: 760px) { .arq-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* A escala da água: a chuva e as albufeiras */
 .mc-chuva { --mc-1: #d6e6f7; --mc-2: #a3c6ec; --mc-3: #5f9bdc; --mc-4: #2a68b8; --mc-5: #123a78; }

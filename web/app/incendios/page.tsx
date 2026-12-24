@@ -95,7 +95,7 @@ export default function Incendios() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="incendio" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="incendio" tamanho={72} classe="tema-icone" />
           <h1>Incêndios rurais</h1>
           <p className="tema-resumo">
             Quanto ardeu em cada ano desde {anos[0].ano} e onde: a área ardida e o número de incêndios rurais em Portugal continental,

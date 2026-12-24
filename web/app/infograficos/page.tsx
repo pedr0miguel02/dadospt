@@ -329,6 +329,7 @@ export default function Infograficos() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca ig-cabeca">
+          <IconeTema tema="infograficos" tamanho={72} classe="tema-icone" />
           <h1>Portugal em infográficos</h1>
           <p className="tema-resumo">
             Os números principais do país, desenhados a partir dos dados oficiais. Quando a fonte publica um valor novo, o desenho e as

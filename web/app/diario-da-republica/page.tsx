@@ -40,7 +40,7 @@ export default function PaginaDR() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="parlamento" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="diario" tamanho={72} classe="tema-icone" />
           <h1>As leis da semana</h1>
           <p className="tema-resumo">
             O que saiu na 1.ª série do Diário da República: leis, decretos-leis, portarias, resoluções e decretos do Presidente da

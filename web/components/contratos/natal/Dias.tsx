@@ -1,7 +1,9 @@
 "use client";
 
-/** Em que dia se assina o Natal: uma vela por dia, de 1 de outubro a 31 de janeiro, com o dia 25 aceso. */
+/** Em que dia se assina o Natal: uma barra por dia, de 1 de outubro a 31 de janeiro, com o dia 25 marcado. */
 import { useMemo } from "react";
+
+import "@/components/graficos/mosaico.css";
 
 import { Info } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -22,10 +24,10 @@ export function Dias({ dias, comDia }: { dias: Record<string, [number, number]>;
       </TituloSeccao>
       <p className="parlamento-nota">Quantos contratos de Natal se assinaram em cada dia, de outubro a janeiro, somando todos os anos desde 2012. O dia com mais: {TODOS[pico].d} de {TODOS[pico].mes}, com {n0(v[pico][0])}.</p>
       <div ref={caixa}>
-        <svg data-denso className="nat-velas" width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label="Contratos de Natal por dia de assinatura">
+        <svg data-denso className="nat-barras" width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label="Contratos de Natal por dia de assinatura">
           <rect className="passado" x={xn} y={0} width={W - xn} height={A} />
-          {TODOS.map((x, i) => { const h = y(v[i][0]); return <g key={x.id} data-dica={`${x.d} de ${x.mes}\n${n0(v[i][0])} ${v[i][0] === 1 ? "contrato" : "contratos"}\n${euros(v[i][1])}`}><rect className="alvo" x={passo * i} y={0} width={passo} height={A} /><rect className={i >= NATAL ? "vela depois" : "vela"} x={passo * i + passo * 0.14} y={A - h} width={passo * 0.72} height={h} rx={Math.min(1.5, passo * 0.3)} style={{ animationDelay: `${i * 6}ms` }} /></g>; })}
-          <line className="linha" x1={xn} x2={xn} y1={14} y2={A} /><path className="chama" d={`M${xn} 0c4 5 5.5 8 5.5 10.6a5.5 5.5 0 0 1-11 0C${xn - 5.5} 8 ${xn - 4} 5 ${xn} 0Z`} />
+          {TODOS.map((x, i) => { const h = y(v[i][0]); return <g key={x.id} data-dica={`${x.d} de ${x.mes}\n${n0(v[i][0])} ${v[i][0] === 1 ? "contrato" : "contratos"}\n${euros(v[i][1])}`}><rect className="alvo" x={passo * i} y={0} width={passo} height={A} /><rect className={i >= NATAL ? "barra depois" : "barra"} x={passo * i + passo * 0.14} y={A - h} width={passo * 0.72} height={h} rx={Math.min(1.5, passo * 0.3)} style={{ animationDelay: `${i * 6}ms` }} /></g>; })}
+          <line className="linha" x1={xn} x2={xn} y1={14} y2={A} /><circle className="marca" cx={xn} cy={8} r={5} />
           <text className="dia" x={xn - 9} y={12} textAnchor="end">25 de dezembro</text>
           <line className="base" x1={0} x2={W} y1={A} y2={A} />
           {MESES.reduce<{ i: number; l: React.ReactNode[] }>((s, [m, nome, n]) => { s.l.push(<text key={m} x={passo * (s.i + n / 2)} y={A + 19} textAnchor="middle">{nome}</text>); if (s.i) s.l.push(<line key={`${m}l`} className="mes" x1={passo * s.i} x2={passo * s.i} y1={A} y2={A + 7} />); return { i: s.i + n, l: s.l }; }, { i: 0, l: [] }).l}

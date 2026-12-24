@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -46,6 +47,7 @@ export default function PaginaConcursos() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="concursos" tamanho={72} classe="tema-icone" />
           <h1>Concursos públicos abertos</h1>
           <p className="tema-resumo">
             O que o Estado, as câmaras, os hospitais e as empresas públicas querem comprar agora: quem compra, o quê, o preço base, o

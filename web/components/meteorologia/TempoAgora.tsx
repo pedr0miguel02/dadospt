@@ -189,7 +189,6 @@ function Estacoes({ d }: { d: DadosObservacoes }) {
               return (
                 <g key={p}>
                   <rect className="ob-caixa" x={x - 6} y={y - 22} width={w + 12} height={ht + 32} rx={14} />
-                  <text className="ob-caixa-nome" x={x + 4} y={y - 6}>{p === "acores" ? "Açores" : "Madeira"}</text>
                 </g>
               );
             })}

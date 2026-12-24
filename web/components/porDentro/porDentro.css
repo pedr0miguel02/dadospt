@@ -28,7 +28,7 @@
 
 /* O último valor por dentro */
 .pdt { columns: 2 440px; column-gap: 52px; }
-.pdt[data-n="1"] { columns: 1; max-width: 760px; }
+.pdt[data-n="1"] { columns: 1; } @media (min-width: 900px) { .pdt[data-n="1"] .pdt-linhas { columns: 2; column-gap: 52px; } .pdt-linhas li { break-inside: avoid; } }
 .pdt-bloco { min-width: 0; display: flex; flex-direction: column; break-inside: avoid; margin-bottom: 34px; }
 .pdt-bloco > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--linha); }
 .pdt-bloco h3 { margin: 0; font-size: 1.145rem; font-weight: 600; }

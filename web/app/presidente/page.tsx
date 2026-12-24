@@ -141,6 +141,7 @@ export default function PaginaPresidente() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="presidenciais" tamanho={72} classe="tema-icone" />
           <h1>Presidente da República</h1>
           <p className="tema-resumo">
             O que o Presidente decidiu sobre cada lei aprovada pela Assembleia da República na {leg} Legislatura, e sobre os diplomas do

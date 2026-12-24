@@ -48,7 +48,7 @@ function Linha({ serie, rotulo, sufixo, zero }: { serie: [string, number][]; rot
         {serie.map(([a, v], k) => (
           <g key={a}>
             <circle cx={x(k)} cy={y(v)} r={3.4} />
-            <text x={x(k)} y={y(v) - 9} textAnchor="middle" className="oe-linha-valor">{numero(v, 1)}</text>
+            <text x={x(k)} y={y(v) - 9} textAnchor="middle" className="oe-linha-valor halo">{numero(v, 1)}</text>
             <text x={x(k)} y={h - 6} textAnchor="middle" className="oe-linha-ano">{a}</text>
           </g>
         ))}

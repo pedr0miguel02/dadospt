@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -34,6 +35,7 @@ export default async function PaginaAutarquicas() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="autarquicas" tamanho={72} classe="tema-icone" />
           <h1>Eleições autárquicas</h1>
           <p className="tema-resumo">
             Quem ganhou cada Câmara, cada Assembleia Municipal e cada Assembleia de Freguesia, em todas as eleições desde{" "}

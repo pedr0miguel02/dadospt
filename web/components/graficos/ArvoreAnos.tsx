@@ -4,6 +4,7 @@
  * Um todo e as suas partes num mapa de árvore, ano a ano: a área de cada retângulo é o peso da parte. Mudar de ano faz os
  * retângulos crescerem ou encolherem. A cor de cada parte é sempre a mesma.
  */
+import { Cabe } from "@/components/Cabe";
 import { useState } from "react";
 
 import { Seletor } from "@/components/Seletor";
@@ -50,7 +51,7 @@ export function ArvoreAnos({ partes, anos, unidade = "contratos", rotulo, medida
       <div className="aa-mapa" style={{ aspectRatio: proporcao }} role="group" aria-label={`${rotulo}, ${a.ano}`} onPointerLeave={() => setAtiva(null)}>
         {rs.map((r) => (
           <div key={r.item.chave} role="img" tabIndex={0} aria-label={`${r.item.nome}: ${euros(r.item.v[1])}, ${n(r.item.v[0])} ${unidade}`} className={`aa-ret gc-${r.item.cor}${r.item.chave === ativa ? " ativo" : ""}`} style={{ left: `${r.x / proporcao}%`, top: `${r.y}%`, width: `${r.l / proporcao}%`, height: `${r.a}%` }} onPointerEnter={() => setAtiva(r.item.chave)} onPointerDown={() => setAtiva(r.item.chave)} onFocus={() => setAtiva(r.item.chave)}>
-            <span><i>{r.item.nome}</i><b>{percentagem((r.item.valor / total) * 100)}</b></span>
+            <Cabe fim><i>{r.item.nome}</i><b>{percentagem((r.item.valor / total) * 100)}</b></Cabe>
           </div>
         ))}
       </div>

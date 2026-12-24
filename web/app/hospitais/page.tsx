@@ -36,13 +36,9 @@ export default function PaginaHospitais() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="saude" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="hospitais" tamanho={72} classe="tema-icone" />
           <h1>Hospitais do SNS perto de si</h1>
-          <p className="tema-resumo">
-            Os {d.instituicoes.length} hospitais e unidades locais de saúde do Serviço Nacional de Saúde no continente, e como está cada
-            um: se as consultas e as cirurgias chegam a tempo, quanto se espera internado antes de ser operado e quão cheio está o
-            internamento.
-          </p>
+          <p className="tema-resumo">O que faz e como está cada um dos {d.instituicoes.length} hospitais e unidades locais de saúde do Serviço Nacional de Saúde no Continente.</p>
           <p className="hs-nota">
             {periodos.length === 1 ? `Dados de ${periodoLongo(periodos[0], "mensal")}` : "Dados do mês mais recente de cada indicador"}, verificados a {dataHora(d.atualizado)}.
             <Info sobre="os dados">

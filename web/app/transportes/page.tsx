@@ -55,7 +55,7 @@ export default function PaginaTransportes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="transportes" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="transportes" tamanho={72} classe="tema-icone" />
           <h1>Transportes públicos</h1>
           <p className="tema-resumo">
             O metro e os autocarros de Lisboa e do Porto num mapa, e que linha apanhar para ir de um sítio a outro.

@@ -90,7 +90,7 @@ function Grupos({ g, ultimo }: { g: DadosMedicamentos["grupos"]; ultimo: string 
           <p><i style={{ background: e.cor }} /><b>{e.nome}</b><span>{M(serie[0].v)} em {serie[0].a}, {M(serie[serie.length - 1].v)} em {serie[serie.length - 1].a}</span></p>
           <svg data-denso width={LW} height={122} viewBox={`0 0 ${LW} 122`} role="group" aria-label={`${e.nome}: despesa em cada ano`}>
             <line x1={0} x2={LW} y1={96} y2={96} /><path className="m" d={`M${xa(serie[0].a)} 96L${serie.map((x) => `${xa(x.a).toFixed(1)} ${ya(x.v).toFixed(1)}`).join("L")}L${xa(serie[serie.length - 1].a)} 96Z`} style={{ fill: e.cor }} /><path className="t" d={`M${serie.map((x) => `${xa(x.a).toFixed(1)} ${ya(x.v).toFixed(1)}`).join("L")}`} style={{ stroke: `color-mix(in srgb, ${e.cor} 76%, var(--tinta))` }} />
-            {serie.map((x, i) => <g key={x.a} data-dica={`${x.a}\n${M(x.v)}`} onClick={() => setK(i)}><rect x={xa(x.a) - 20} y={0} width={40} height={100} /><circle cx={xa(x.a)} cy={ya(x.v)} r={x.a === ano ? 6.5 : 4} style={{ fill: e.cor }} />{(W > 640 || (i % 4 === 0 && i < serie.length - 2) || i === serie.length - 1) && <text x={Math.min(LW - 14, Math.max(14, xa(x.a)))} y={115} textAnchor="middle">{x.a}</text>}</g>)}
+            {serie.map((x, i) => <g key={x.a} data-dica={`${x.a}\n${M(x.v)}`} onClick={() => setK(i)}><rect x={xa(x.a) - 20} y={0} width={40} height={100} /><circle cx={xa(x.a)} cy={ya(x.v)} r={x.a === ano ? 6.5 : 4} style={{ fill: e.cor }} />{(W > 640 || (i % 4 === 0 && i < serie.length - 2) || i === serie.length - 1) && <text x={Math.min(LW - 19, Math.max(19, xa(x.a)))} y={115} textAnchor="middle">{x.a}</text>}</g>)}
           </svg>
         </div>
       </div>

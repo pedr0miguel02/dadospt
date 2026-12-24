@@ -1,4 +1,5 @@
 /** O esqueleto comum das páginas dos simuladores do trabalho e da poupança: caminho, título, simulador, secções, método e os outros simuladores. */
+import { MENU_SIMULADORES } from "@/lib/areas";
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Pagina } from "@/components/Pagina";
@@ -20,7 +21,7 @@ export function PaginaSimulador({ caminho, titulo, resumo, simulador, metodo, ch
           </nav>
           <PartilharPagina simulador={cartao} />
         </div>
-        <header className="tema-cabeca"><h1>{titulo}</h1><p className="tema-resumo">{resumo}</p></header>
+        <header className="tema-cabeca"><IconeTema tema={MENU_SIMULADORES.find((x) => x.href.endsWith(`/${caminho}`))?.icone ?? "simuladores"} tamanho={72} classe="tema-icone" /><h1>{titulo}</h1><p className="tema-resumo">{resumo}</p></header>
         <ComPartilha simulador={cartao}>{simulador}</ComPartilha>
         {children}
         <details className="sim-secao sim-metodo">

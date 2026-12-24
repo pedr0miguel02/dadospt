@@ -49,7 +49,7 @@ export default async function AguasBalneares() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="energia-e-ambiente" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="aguas-balneares" tamanho={72} classe="tema-icone" />
           <h1>Águas balneares</h1>
           <p className="tema-resumo">
             As praias e as zonas de banhos fluviais e de albufeira que o Estado vigia, em cada concelho, com a classe de qualidade da água

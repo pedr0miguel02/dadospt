@@ -29,6 +29,7 @@ export default function SalarioLiquido() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="salario" tamanho={72} classe="tema-icone" />
           <h1>Salário líquido</h1>
           <p className="tema-resumo">
             O simulador do salário líquido de 2026, com as tabelas de retenção de IRS em vigor: o líquido a receber por mês, nos

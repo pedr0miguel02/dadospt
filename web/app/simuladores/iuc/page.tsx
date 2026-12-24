@@ -30,6 +30,7 @@ export default function Iuc() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="iuc" tamanho={72} classe="tema-icone" />
           <h1>IUC</h1>
           <p className="tema-resumo">
             Quanto paga por ano de Imposto Único de Circulação um carro ou uma mota, com as taxas de {ANO_TAXAS}, a conta parcela

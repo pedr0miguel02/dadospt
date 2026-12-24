@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * O Natal contratado pelo Estado: um mapa às escuras onde cada concelho acende uma lâmpada do tamanho do que contratou, e a árvore do
- * concelho escolhido, com um enfeite por contrato. Os fios de luzes, os dias e as listas seguem a mesma época. O país vem época a época num
+ * O Natal contratado pelo Estado: um mapa às escuras onde cada concelho acende uma luz do tamanho do que contratou, e uma instalação
+ * de luz do lugar escolhido, com um foco por contrato. A fachada, os dias e as listas seguem a mesma época. O país vem época a época num
  * ficheiro à parte e cada concelho no seu, pedidos só quando fazem falta.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -18,10 +18,9 @@ import { geometria, type Geometria } from "@/lib/mapaTerritorio";
 import { CATEGORIAS_NATAL, type ContratoNatal, type EpocaNatal, type LinhaNatal, type PaisNatal } from "@/lib/natalTipos";
 import { ROTULOS_CONCELHOS } from "@/lib/rotulosConcelhos";
 
-import { Arvore } from "./Arvore";
+import { Cone } from "./Cone";
 import { Dias } from "./Dias";
-import { Icone } from "./Enfeite";
-import { Fios } from "./Fios";
+import { Fachada } from "./Fachada";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v)), qs = (n: number) => `${n0(n)} ${n === 1 ? "contrato" : "contratos"}`;
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }), dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
@@ -50,10 +49,9 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
       <section className="parlamento-seccao nat-aceso" aria-labelledby="nat-mapa">
         <TituloSeccao id="nat-mapa">
           O Natal de {ano}, concelho a concelho
-          <Info sobre="o mapa e a árvore">No mapa, a área de cada lâmpada é proporcional ao valor dos contratos de Natal executados no concelho, com a mesma escala em todas as épocas. Na árvore, cada enfeite é um contrato: a forma e a cor dizem para que serve e a área, quanto custou, à escala do maior da árvore. No país mostram-se os 70 maiores de cada época. O concelho é o do local de execução que a entidade registou ou, quando uma câmara não o registou, o dessa câmara. Os outros contratos sem concelho, ou com vários, só contam no país. Valores sem IVA.</Info>
+          <Info sobre="o mapa e as luzes">No mapa, a área de cada luz é proporcional ao valor dos contratos de Natal executados no concelho, com a mesma escala em todas as épocas. No cone, cada foco é um contrato: a cor diz para que serve e a área, quanto custou, à escala do maior. No país mostram-se os 70 maiores de cada época. O concelho é o do local de execução que a entidade registou ou, quando uma câmara não o registou, o dessa câmara. Os outros contratos sem concelho, ou com vários, só contam no país. Valores sem IVA.</Info>
         </TituloSeccao>
         <div className="nat-noite">
-          <Estrelas />
           <div className="nat-numeros" aria-live="polite">
             <label data-sem-imagem><span>Onde</span><select value={lugar} onChange={(x) => { setLugar(x.target.value); setEleito(null); setQuantos(6); }}><option value="PT">Todo o país</option>{nomes.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
             <h3>{sitio}</h3>
@@ -63,48 +61,45 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
           <div className="nat-mapa">
             {geo ? (
               <MapaZoom vista={geo.vista} max={9} role="group" aria-label={`O valor dos contratos do Natal de ${ano} em cada concelho`}>
-                <defs><radialGradient id="nat-luz"><stop offset="0" stopColor="#ffe9a8" stopOpacity={0.95} /><stop offset="0.34" stopColor="#ffc72e" stopOpacity={0.62} /><stop offset="1" stopColor="#f7a030" stopOpacity={0} /></radialGradient></defs>
+                <defs><radialGradient id="nat-luz"><stop offset="0" stopColor="#fff0c8" stopOpacity={0.9} /><stop offset="0.3" stopColor="#ffd98a" stopOpacity={0.5} /><stop offset="0.6" stopColor="#ffc46b" stopOpacity={0.13} /><stop offset="1" stopColor="#ffb14f" stopOpacity={0} /></radialGradient></defs>
                 {geo.caixas.map((c) => <rect key={c.codigo} className="mapa-caixa" x={c.caixa[0]} y={c.caixa[1]} width={c.caixa[2]} height={c.caixa[3]} rx={6} aria-hidden="true" />)}
                 {geo.formas.map((f) => { const x = e?.mapa[f.codigo]; return <path key={f.codigo} d={f.d} fillRule="evenodd" className={`nat-terra${f.codigo === lugar ? " eleita" : ""}`} data-dica={`${f.nome}\n${x ? `${certo(x[1])}\n${qs(x[0])}` : "Sem contratos de Natal nesta época"}`} onClick={() => escolher(f.codigo)} />; })}
                 <g className="nat-lampadas">
-                  {geo.formas.map((f, i) => { const p = LUGARES.get(f.codigo), v = e?.mapa[f.codigo]?.[1] ?? 0; return p && <g key={f.codigo} style={{ transform: `translate(${p[0]}px, ${p[1]}px) scale(${v ? Math.max(raio(v), 0.7) : 0})` }}><circle r={2.2} fill="url(#nat-luz)" className="nat-halo" style={{ animationDelay: `${(i % 11) * 0.37}s` }} /><circle r={0.62} className="nat-lampada" /></g>; })}
+                  {geo.formas.map((f, i) => { const p = LUGARES.get(f.codigo), v = e?.mapa[f.codigo]?.[1] ?? 0; return p && <g key={f.codigo} style={{ transform: `translate(${p[0]}px, ${p[1]}px) scale(${v ? Math.max(raio(v), 0.7) : 0})` }}><circle r={2.2} fill="url(#nat-luz)" className="nat-halo" style={{ animationDelay: `${(i % 11) * 0.37}s` }} /><circle r={0.5} className="nat-lampada" /></g>; })}
                 </g>
               </MapaZoom>
             ) : <div className="nat-espera" />}
             {semSitio[0] > 0 && <p className="nat-semsitio">Fora do mapa, sem concelho no registo: {certo(semSitio[1])}, em {qs(semSitio[0])}.</p>}
           </div>
           <div className="nat-centro">
-            <Arvore key={lugar} espera={espera || !e} contratos={naArvore} cat={cat} eleito={eleito} aoEscolher={(id) => setEleito((x) => (x === id ? null : id))} dica={dica} rotulo={`Árvore de Natal com os contratos: ${sitio}, ${ano}`} />
+            <Cone espera={espera || !e} contratos={naArvore} cat={cat} eleito={eleito} aoEscolher={(id) => setEleito((x) => (x === id ? null : id))} dica={dica} rotulo={`Os contratos de Natal em luzes: ${sitio}, ${ano}`} />
             <p className="nat-ficha" data-vazia={ficha ? undefined : ""}>
-              {ficha ? <><Icone c={ficha[3]} t={26} /><span><a href={urlBase(ficha[0])} rel="noopener">{ficha[7] || "Contrato com uma pessoa singular"}</a><small>{ficha[5]} contratou {quem(ficha[6])}, {dia(ficha[1])}</small></span><b>{certo(ficha[4])}</b></>
-                : <span>{contratos.length ? <>Cada enfeite é um contrato{lugar === "PT" ? " dos 70 maiores" : contratos.length > 70 ? " dos 70 maiores do concelho" : ""}. O maior: {certo(contratos[0][4])}.</> : espera ? "" : "Escolha outra época ou outro concelho."}</span>}
+              {ficha ? <><Luz c={ficha[3]} /><span><a href={urlBase(ficha[0])} rel="noopener">{ficha[7] || "Contrato com uma pessoa singular"}</a><small>{ficha[5]} contratou {quem(ficha[6])}, {dia(ficha[1])}</small></span><b>{certo(ficha[4])}</b></>
+                : <span>{contratos.length ? <>Cada luz é um contrato{lugar === "PT" ? " dos 70 maiores" : contratos.length > 70 ? " dos 70 maiores do concelho" : ""}. O maior: {certo(contratos[0][4])}.</> : espera ? "" : "Escolha outra época ou outro concelho."}</span>}
             </p>
           </div>
           <ul className="nat-tipos">
-            {CATEGORIAS_NATAL.map((c, i) => <li key={c.id}><button type="button" aria-pressed={cat === i} className={cat !== null && cat !== i ? "fora" : undefined} onClick={() => { setCat(cat === i ? null : i); setEleito(null); setQuantos(6); }} data-dica={`${c.nome}\n${certo(porCat[i][1])}, em ${qs(porCat[i][0])}\n${vt ? ((porCat[i][1] / vt) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : 0} % do valor`}><Icone c={i} t={24} /><span>{c.nome}</span><b>{certo(porCat[i][1])}</b><i style={{ "--p": vt ? porCat[i][1] / vt : 0, background: c.cor } as React.CSSProperties} /></button></li>)}
+            {CATEGORIAS_NATAL.map((c, i) => <li key={c.id}><button type="button" aria-pressed={cat === i} className={cat !== null && cat !== i ? "fora" : undefined} onClick={() => { setCat(cat === i ? null : i); setEleito(null); setQuantos(6); }} data-dica={`${c.nome}\n${certo(porCat[i][1])}, em ${qs(porCat[i][0])}\n${vt ? ((porCat[i][1] / vt) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : 0} % do valor`}><Luz c={i} /><span>{c.nome}</span><b>{certo(porCat[i][1])}</b><i style={{ "--p": vt ? porCat[i][1] / vt : 0, background: c.cor } as React.CSSProperties} /></button></li>)}
           </ul>
         </div>
         {lista.length > 0 && (
           <div className="nat-lista" data-sem-imagem>
             <h3>{cat === null ? "Os maiores contratos" : CATEGORIAS_NATAL[cat].nome}<span>{sitio}, Natal de {ano}</span></h3>
-            <ol>{lista.slice(0, quantos).map((c) => <li key={c[0]} className={c[0] === eleito ? "eleito" : undefined}><Icone c={c[3]} t={24} /><div><a href={urlBase(c[0])} rel="noopener">{c[7] || `${CATEGORIAS_NATAL[c[3]].nome}: contrato com uma pessoa singular`}</a><p>{c[5]}<svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>{quem(c[6])}</p></div><b>{certo(c[4])}</b></li>)}</ol>
+            <ol>{lista.slice(0, quantos).map((c) => <li key={c[0]} className={c[0] === eleito ? "eleito" : undefined}><Luz c={c[3]} /><div><a href={urlBase(c[0])} rel="noopener">{c[7] || `${CATEGORIAS_NATAL[c[3]].nome}: contrato com uma pessoa singular`}</a><p>{c[5]}<svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>{quem(c[6])}</p></div><b>{certo(c[4])}</b></li>)}</ol>
             {lista.length > quantos && <button type="button" onClick={() => setQuantos(quantos + 16)}>Mostrar mais {n0(Math.min(16, lista.length - quantos))}</button>}
           </div>
         )}
       </section>
 
-      <Fios epocas={epocas} totais={totais} k={k} setK={epoca} cat={cat} setCat={setCat} />
+      <Fachada epocas={epocas} totais={totais} k={k} setK={epoca} cat={cat} setCat={setCat} />
       <Dias dias={dias} comDia={comDia} />
       <Listas ano={ano} e={e ?? inicial} desde={desde} />
     </>
   );
 }
 
-/** O céu por trás: sempre o mesmo. */
-function Estrelas() {
-  const l = useMemo(() => Array.from({ length: 90 }, (_, i) => [((0.5 + i * 0.7548776662) % 1) * 100, ((0.5 + i * 0.5698402911) % 1) * 100, 0.5 + ((i * 37) % 10) / 9] as const), []);
-  return <svg className="nat-ceu" aria-hidden="true" width="100%" height="100%">{l.map(([x, y, r], i) => <circle key={i} cx={`${x.toFixed(2)}%`} cy={`${y.toFixed(2)}%`} r={r} style={{ animationDelay: `${(i % 9) * 0.6}s` }} className={i % 6 === 0 ? "pisca" : undefined} />)}</svg>;
-}
+/** O ponto de luz de cada tipo de despesa. */
+const Luz = ({ c }: { c: number }) => <i className="nat-luz" style={{ "--c": CATEGORIAS_NATAL[c].cor } as React.CSSProperties} aria-hidden="true" />;
 
 function Listas({ ano, e, desde }: { ano: number; e: EpocaNatal; desde: PaisNatal["desde"] }) {
   const [tudo, setTudo] = useState(false), d = tudo ? desde : e;

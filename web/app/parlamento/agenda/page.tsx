@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -42,6 +43,7 @@ export default function AgendaParlamento() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="agenda" tamanho={72} classe="tema-icone" />
           <h1>Agenda do Parlamento</h1>
           <p className="tema-resumo">
             O que está marcado na Assembleia da República, semana a semana: as sessões do Plenário com a ordem do dia, as reuniões das

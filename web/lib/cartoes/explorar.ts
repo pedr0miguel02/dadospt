@@ -11,7 +11,7 @@ import { numerosCompletos } from "../contagem";
 import { lerSerie, type Resumo } from "../dados";
 import { FAQ } from "../faq";
 import { numero, partesDoValor, valorComUnidade } from "../formato";
-import type { Historia } from "../historias";
+import type { Historia, PassoH } from "../historias";
 import type { IndicadorMaquina } from "../maquinaTipos";
 import { periodoLongo } from "../periodos";
 import { NOME_TEMA, TEMAS } from "../temas";
@@ -36,30 +36,24 @@ function periodoDe(x: number, f: Frequencia): string {
 }
 const CORES_HISTORIA = ["#1764f2", "#d6337f", "#0e9384", "#f0912b", "#8d9893"];
 
-/** Uma história: o gráfico do primeiro passo, com o texto da história. */
-export function cartaoHistoria(h: Historia): CartaoPartilha | null {
-  const passo = h.passos.find((p) => p.tipo === "linha" && p.series.some((s) => s.pontos.length > 3));
-  if (!passo) return null;
+/** Uma cena de uma história: a série em linhas ou barras, com o que a cena conta. */
+export function cartaoCena(h: Historia, passo: PassoH, k: number): CartaoPartilha {
   const series: SerieLinha[] = passo.series.filter((s) => s.pontos.length > 1).slice(0, 4).map((s, i) => {
-    const freq = frequenciaDe(s.pontos.map((p) => p.x));
-    return {
-    rotulo: s.rotulo,
-    pontos: s.pontos.map((p) => [periodoDe(p.x, freq), p.v, 0] as [string, number, 0]),
-    freq,
-    cor: CORES_HISTORIA[s.cor] ?? CORES_HISTORIA[i % CORES_HISTORIA.length],
-    principal: i === 0,
-    };
+    const pontos = s.pontos.filter((p) => passo.desde === undefined || p.x >= passo.desde), freq = frequenciaDe(pontos.map((p) => p.x));
+    return { rotulo: s.rotulo, pontos: pontos.map((p) => [periodoDe(p.x, freq), p.v, 0] as [string, number, 0]), freq, cor: CORES_HISTORIA[i % CORES_HISTORIA.length], principal: i === 0 };
   });
   return {
-    titulo: h.titulo,
-    subtitulo: h.subtitulo,
-    destaque: passo.titulo,
+    titulo: passo.titulo,
+    subtitulo: passo.texto.replace(/\*\*/g, ""),
+    destaque: h.titulo,
     fonte: `${h.fontes.length > 1 ? "Fontes" : "Fonte"}: ${lista(h.fontes.map((f) => f.nome))}`,
     endereco: `lusometro.pt/historias/${h.slug}`,
-    ficheiro: `historia-${h.slug}`,
-    visual: { tipo: "linha", series, unidade: passo.series[0]?.sufixo?.trim() ?? "", tituloEixo: passo.eixo, zero: passo.zero },
+    ficheiro: `historia-${h.slug}-${k + 1}`,
+    visual: { tipo: "linha", series, unidade: passo.series[0]?.sufixo?.trim() ?? "", tituloEixo: passo.eixo, zero: passo.zero ?? passo.tipo !== "linha", grafico: passo.tipo === "barras" || passo.tipo === "meses" ? "barras" : "linhas" },
   };
 }
+/** Uma história: o gráfico da primeira cena, com o texto da história. */
+export const cartaoHistoria = (h: Historia): CartaoPartilha => ({ ...cartaoCena(h, h.passos[0], 0), titulo: h.titulo, subtitulo: h.subtitulo, destaque: h.passos[0].titulo, ficheiro: `historia-${h.slug}` });
 
 export function cartaoHistorias(lista_: Historia[]): CartaoPartilha | null {
   if (!lista_.length) return null;
@@ -69,7 +63,7 @@ export function cartaoHistorias(lista_: Historia[]): CartaoPartilha | null {
     fonte: "Fontes: as de cada história, indicadas no fim de cada uma",
     endereco: "lusometro.pt/historias",
     ficheiro: "historias",
-    visual: { tipo: "lista", colunas: 2, itens: lista_.slice(0, 10).map((h): ItemLista => ({ titulo: h.titulo, texto: h.subtitulo })) },
+    visual: { tipo: "lista", colunas: 2, itens: lista_.slice(0, 12).map((h): ItemLista => ({ titulo: h.titulo, texto: h.subtitulo })) },
   };
 }
 
@@ -108,7 +102,7 @@ export function cartaoAcha(ps: { pergunta: string; quando?: string }[]): CartaoP
   if (ps.length < 3) return null;
   return {
     titulo: "Acha que sabe? Os números de Portugal",
-    subtitulo: `${ps.length} perguntas sobre o país, com a resposta oficial depois de cada palpite. Quantas acerta?`,
+    subtitulo: "Dez perguntas tiradas à sorte, com a resposta oficial depois de cada palpite. Quantos pontos faz?",
     fonte: "Fontes: as de cada pergunta, indicadas na resposta",
     endereco: "lusometro.pt/acha-que-sabe",
     ficheiro: "acha-que-sabe",

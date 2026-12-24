@@ -284,8 +284,8 @@
 [data-pronto]:not([data-visto]) .migra-valor { opacity: 0; }
 
 /* A régua da vida: mulheres e homens */
-.regua { position: relative; display: grid; gap: 18px; padding-top: 22px; }
-.regua-topo { position: relative; height: 22px; margin-left: 88px; }
+.regua { position: relative; display: grid; gap: 40px; padding-top: 24px; }
+.regua-topo { position: relative; height: 16px; margin: 0 0 -6px 88px; }
 .regua-linha { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; gap: 12px; }
 .regua-rotulo { font-size: 0.88rem; font-weight: 570; padding-bottom: 2px; }
 .regua-linha[data-sexo="mulheres"] { --s: var(--mulheres); }
@@ -298,13 +298,15 @@
 .regua-antes svg { opacity: 0.28; }
 .regua-antes small { position: absolute; top: calc(100% + 4px); font-size: 0.7rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .regua-agora b { position: absolute; bottom: calc(100% + 2px); font-size: 1.1rem; font-weight: 620; font-variant-numeric: tabular-nums; color: var(--tinta); }
-.regua-eixo { position: relative; height: 18px; margin: 0 0 0 88px; font-size: 0.72rem; color: var(--tinta-3); }
+.regua-eixo { position: relative; height: 18px; margin: -12px 0 0 88px; font-size: 0.72rem; color: var(--tinta-3); }
 .regua-eixo span { position: absolute; transform: translateX(-50%); }
 .regua-dif {
-  position: absolute; top: 4px; bottom: -6px; border: 1.5px solid var(--tinta-2); border-bottom: 0; border-radius: 4px 4px 0 0;
+  position: absolute; top: 4px; bottom: 0; border: 1.5px solid var(--tinta-2); border-bottom: 0; border-radius: 4px 4px 0 0;
   display: grid; justify-items: center;
 }
-.regua-dif b { position: absolute; bottom: calc(100% + 2px); font-size: 0.8rem; font-weight: 600; white-space: nowrap; color: var(--tinta-2); }
+/* O traço que desce até ao valor da linha de baixo, sem tocar nos números */
+.regua-dif::after { content: ""; position: absolute; left: -1.5px; top: 100%; height: 106px; border-left: 1.5px dashed var(--tinta-3); }
+.regua-dif b { position: absolute; bottom: calc(100% + 2px); font-size: 0.92rem; font-weight: 600; white-space: nowrap; color: var(--tinta-2); }
 [data-pronto] .regua-agora, [data-pronto] .regua-caminho { transition: left 1.1s var(--saida), width 1.1s var(--saida), opacity 0.4s; transition-delay: 0.25s; }
 [data-pronto]:not([data-visto]) .regua-agora { left: var(--x0, 0%); opacity: 0; }
 [data-pronto]:not([data-visto]) .regua-caminho { width: 0 !important; }

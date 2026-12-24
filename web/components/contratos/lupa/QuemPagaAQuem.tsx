@@ -21,15 +21,16 @@ export function QuemPagaAQuem({ fluxos, ano }: { fluxos: AnoLupa["fluxos"]; ano:
   }
   const total = ents.reduce((t, e) => t + e.soma, 0);
   const minimo = 13; // altura mínima de cada empresa, para o nome caber
-  const H = Math.max(620, empresas.length * (minimo + 5) + 20);
+  const base = Math.max(620, empresas.length * (minimo + 5) + 20);
   const [folgaE, folgaD] = [16, 5];
-  const esc = Math.min((H - 20 - folgaE * (ents.length - 1)) / total, (H - 20 - folgaD * (empresas.length - 1) - empresas.length * minimo * 0.55) / total);
-  let y = 10;
+  const esc = Math.min((base - 20 - folgaE * (ents.length - 1)) / total, (base - 20 - folgaD * (empresas.length - 1) - empresas.length * minimo * 0.55) / total);
   const alturaE = ents.reduce((t, e) => t + Math.max(e.soma * esc + folgaE, 38), 0) - folgaE;
-  y = (H - alturaE) / 2;
+  const alt = empresas.map((e) => Math.max(e.valor * esc, minimo)), alturaD = alt.reduce((a, b) => a + b, 0) + folgaD * (empresas.length - 1);
+  // As alturas mínimas podem somar mais do que a base: o desenho cresce, em vez de cortar as pontas
+  const H = Math.max(base, alturaE + 28, alturaD + 28);
+  let y = (H - alturaE) / 2;
   const esq = new Map(ents.map((e) => { const h = e.soma * esc; const b = { y, h, livre: y }; y += Math.max(h + folgaE, 38); return [e.nome, b]; }));
-  const alt = empresas.map((e) => Math.max(e.valor * esc, minimo));
-  y = (H - alt.reduce((a, b) => a + b, 0) - folgaD * (empresas.length - 1)) / 2;
+  y = (H - alturaD) / 2;
   const dir = empresas.map((e, i) => { const b = { e, y, h: alt[i], livre: y + (alt[i] - e.valor * esc) / 2 }; y += alt[i] + folgaD; return b; });
   const fitas = dir.flatMap((d) => d.e.de.map((x) => {
     const a = esq.get(x.ent)!;

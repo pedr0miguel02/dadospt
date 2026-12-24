@@ -17,6 +17,22 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Vinte alterações pedidas depois do novo desenho (24 de dezembro de 2026)
+
+- **Ícones**: um só conjunto, a cores (`components/IconeTema.tsx`, 140), nos menus, nas áreas, nos títulos e na página inicial. As bandeiras são agora imagens grandes (`scripts/gerar-bandeiras.py`).
+- **Cenas a cores**: `[data-fundo="marinho|azul|ceu|amarelo|coral|verde"]`, em `app/historias/historias.css`, dá as cores a um bloco e a tudo o que leva dentro (`--f`, `--t`, `--t2`, `--c1` a `--c3`, `--n`). Usam-nas as Histórias, o Acha que sabe, o Comparar, os Hospitais, a Segurança Social e os Transportes.
+- **Histórias com dados**: treze (eram quatro), cada uma com a sua capa desenhada; em cada cena os anos correm e há uma barra para os percorrer (`lib/historias.ts`, `components/historias/`).
+- **Acha que sabe?**: 228 perguntas feitas a partir dos dados no momento da construção (`lib/acha.ts`), em nove formas de responder (régua, desenhar a linha, tamanho do círculo, mapa, ordenar, duelos…). Saem dez à sorte de cada vez que a página abre.
+- **Glossário**: letras construídas com peças geométricas (`components/Letra.tsx`).
+- **Comparar**: abre num par à sorte, com o contorno dos dois lados à mesma escala (`public/contornos/`, da CAOP, pela API aberta da DGT: `scripts/contornos-concelhos.py`) e as medidas em que mais se afastam.
+- **Hospitais do SNS**: um edifício com cem janelas, acesas tantas quantas as camas ocupadas em cada cem; o que cada hospital fez em cada ano (`/dados/hospitais.json`); o lugar dele entre os 43 em cada indicador.
+- **Segurança Social**: as prestações em bolhas, de 1990 até hoje; três medidas em cada cem; as fichas do concelho com a evolução (`/dados/seguranca.json`); os 308 concelhos em duas medidas à escolha.
+- **Transportes**: «Até onde chega em 30 minutos» (`Alcance.tsx`, com `chegadas()` em `planeador.ts`): a pé, metade do intervalo médio entre viagens, a viagem e até duas mudanças. Corre no navegador, com os planos já publicados, sem serviços de fora. O mapa da Apple (MapKit JS) não é gratuito: exige a inscrição paga no Apple Developer Program.
+- **Contratos**: entrada nova, com os anos num só gráfico; a página de Natal perdeu a árvore e os enfeites (um cone de luzes, em que cada luz é um contrato); a lupa junta o texto à pesquisa.
+- **Outros**: Parlamento desde 1975 num rio de lugares; hemiciclo da página inicial com os números de todos os partidos; caixa dos azulejos sempre do mesmo tamanho; eletricidade ano a ano e mais devagar; mapas sem o nome das ilhas nas caixas; valores inteiros nos fundos europeus.
+- **Títulos**: quando o caminho só tem «Portugal», o botão de partilhar fica ao lado do título, em vez de ocupar uma linha vazia.
+- **Verificação**: um detetor procura em todas as páginas textos sobrepostos, textos cortados pela caixa e linhas ou formas que atravessam os textos dos gráficos, no telemóvel e no computador.
+
 ## Revisão geral depois do novo desenho (23 de dezembro de 2026)
 
 - **Vírgulas**: o tipo de letra novo encosta a vírgula ao «1», e «37,1» lia-se quase «371». A vírgula e o ponto passaram a ter uma declaração `@font-face` própria (`globals.css`), com o mesmo ficheiro: o browser deixa de os juntar aos algarismos. Vale para as páginas e para as imagens de partilha feitas em canvas.

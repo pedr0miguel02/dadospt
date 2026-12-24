@@ -47,8 +47,14 @@ export function BolhasMudanca({ itens, formatar, rotulo }: { itens: Mudou[]; for
   const xDe = (p: number) => margem + ((posicao(p) - ESQ) / (DIR - ESQ)) * (largura - 2 * margem);
   const a = bolhas.find((b) => b.m.chave === ativa);
   const variacao = (b: (typeof bolhas)[number]) => (b.nova ? "não existia no ano anterior" : `${b.pct >= 0 ? "mais" : "menos"} ${Math.abs(b.pct).toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(b.pct) < 10 ? 1 : 0 })} %`);
-  // As maiores levam o nome dentro, se couber
-  const comNome = [...bolhas].sort((p, q) => q.r - p.r).filter((b) => b.r > 26).slice(0, 10);
+  // As maiores levam o nome dentro, mas só quando cabe inteiro: a palavra mais comprida na largura e as linhas na altura
+  const letra = (r: number) => Math.max(9.5, Math.min(13, r / 4.1));
+  const cabe = (b: (typeof bolhas)[number]) => {
+    const t = letra(b.r) * 0.57, l = b.r * 1.72; let linhas = 1, x = 0;
+    for (const p of b.m.nome.split(" ")) { const w = p.length * t; if (w > l) return false; if (x && x + t + w > l) { linhas++; x = w; } else x += (x ? t : 0) + w; }
+    return linhas <= Math.floor((b.r * 1.2) / (letra(b.r) * 1.12));
+  };
+  const comNome = [...bolhas].sort((p, q) => q.r - p.r).filter((b) => b.r > 26 && cabe(b)).slice(0, 10);
   return (
     <div className="bm" ref={caixa}>
       <p className="mc-quadro" aria-live="polite">
@@ -77,7 +83,7 @@ export function BolhasMudanca({ itens, formatar, rotulo }: { itens: Mudou[]; for
         ))}
         {comNome.map((b) => (
           <foreignObject key={b.m.chave} x={b.x - b.r * 0.86} y={b.y - b.r * 0.6} width={b.r * 1.72} height={b.r * 1.2} className="bm-nome" aria-hidden="true">
-            <div style={{ fontSize: Math.max(9.5, Math.min(13, b.r / 4.1)) }}><span>{b.m.nome}</span></div>
+            <div style={{ fontSize: letra(b.r) }}><span>{b.m.nome}</span></div>
           </foreignObject>
         ))}
       </svg>

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default async function PaginaEscolas() {
           <PartilharPagina cartao={cartaoEscolas(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="escolas" tamanho={72} classe="tema-icone" />
           <h1>As escolas, uma a uma</h1>
           <p className="tema-resumo">
             {d.escolas.length.toLocaleString("pt-PT", { useGrouping: "always" })} escolas do Continente: quantos alunos acabam cada ciclo no tempo previsto, e se são mais ou menos do que seria de esperar.

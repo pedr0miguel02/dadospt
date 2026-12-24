@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -38,6 +39,7 @@ export default function Comparar() {
           <Link href="/">Portugal</Link>
         </nav>
         <header className="tema-cabeca">
+          <IconeTema tema="comparar" tamanho={72} classe="tema-icone" />
           <h1>Comparar indicadores</h1>
           <p className="tema-resumo">
             Dois indicadores com o mesmo eixo do tempo, num só gráfico ou cada um no seu.

@@ -4,7 +4,7 @@
  * De onde vem a eletricidade, mês a mês: o mês escolhido (fonte a fonte) ao lado das camadas de todos os meses, que servem de régua; a
  * matriz de meses e anos de cada fonte; as estações do ano; os 27 no mesmo mês; e o que se compra e vende a Espanha. Tudo preso ao mesmo mês.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
 import { AreasEmpilhadas, type Camada } from "@/components/graficos/AreasEmpilhadas";
@@ -44,44 +44,57 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
   const n = dados.meses.length;
   const [k, setK] = useState(n - 1);
   const [toca, setToca] = useState(false);
+  const [vista, setVista] = useState<"ano" | "mes">("ano");
   const [unidade, setUnidade] = useState<"pc" | "gwh">("gwh");
   const [so, setSo] = useState<string | null>(null);
-  const agora = useRef(k);
-  agora.current = k;
   const mudar = useCallback((q: number) => { setToca(false); setK(q); }, []);
+  // Os meses de cada ano: a vista anual junta os meses já publicados
+  const anos = useMemo(() => [...new Set(dados.meses.map((m) => m.slice(0, 4)))].map((a) => { const de = dados.meses.findIndex((m) => m.startsWith(a)); return { ano: a, de, ate: dados.meses.findLastIndex((m) => m.startsWith(a)) }; }), [dados.meses]);
+  const j = anos.findIndex((a) => k >= a.de && k <= a.ate), noAno = vista === "ano", periodo = noAno ? anos[j] : { ano: "", de: k, ate: k };
+  // Toca sempre ano a ano, devagar, para se ver cada fatia a crescer ou a encolher
   useEffect(() => {
     if (!toca) return;
-    const t = window.setInterval(() => { if (agora.current >= n - 1) { setToca(false); return; } setK(agora.current + 1); }, 220);
-    return () => window.clearInterval(t);
-  }, [toca, n]);
+    if (j >= anos.length - 1) { setToca(false); return; }
+    const t = window.setTimeout(() => setK(anos[j + 1].ate), 2300);
+    return () => window.clearTimeout(t);
+  }, [toca, j, anos]);
+  const junto = useCallback((id: string) => { let t = 0; for (let q = periodo.de; q <= periodo.ate; q++) t += dados.gwh[id]?.[q] ?? 0; return t; }, [dados, periodo.de, periodo.ate]);
   const fontes = useMemo(() => FONTES_ELETRICAS.filter((f) => dados.gwh[f.id]), [dados]);
   const camadas: Camada[] = useMemo(() => fontes.map((f, i) => ({ chave: f.id, nome: f.nome, cor: (i % 6) + 1, fundo: f.cor, valores: dados.gwh[f.id] })), [fontes, dados]);
   const rotulos = useMemo(() => dados.meses.map(curto), [dados.meses]);
   const [cima, L] = useLargura<HTMLDivElement>(1160);
   const largo = L > 960;
   const eixo = useMemo(() => dados.meses.map((m) => (m.endsWith("-01") && (largo || Number(m.slice(0, 4)) % 2) ? m.slice(0, 4) : null)), [dados.meses, largo]);
-  const ren = useAnimado(dados.pc.RA000[k] ?? 0, 420);
+  const totalProduzido = junto("TOTAL") || 1;
+  const parte = (id: string) => (noAno ? (junto(id) / totalProduzido) * 100 : dados.pc[id]?.[k] ?? 0);
+  const ren = useAnimado(parte("RA000"), noAno ? 1500 : 420);
+  const cheio = !noAno || periodo.ate - periodo.de === 11;
+  const quando = noAno ? (cheio ? periodo.ano : `${periodo.ano}, até ${MESES[Number(dados.meses[periodo.ate].slice(5)) - 1]}`) : longo(dados.meses[k]);
 
   return (
     <div className="elt">
       <div className="elt-cima" ref={cima}>
         <div className="elt-mes">
           <div className="elt-mes-topo">
-            <button type="button" className="elt-tocar" aria-label={toca ? "Parar" : "Ver passar os meses"} onClick={() => { if (!toca && k >= n - 1) setK(0); setToca(!toca); }}>
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">{toca ? <path d="M4 3h3.600v12H4zM10.4 3H14v12h-3.600z" /> : <path d="M4.5 2.600v12.800L15.2 9z" />}</svg>
+            <button type="button" className="elt-tocar" aria-label={toca ? "Parar" : "Ver passar os anos"} onClick={() => { setVista("ano"); if (!toca && j >= anos.length - 1) setK(anos[0].ate); setToca(!toca); }}>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">{toca ? <path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z" /> : <path d="M4.5 2.6v12.8L15.2 9z" />}</svg>
             </button>
-            <p>{longo(dados.meses[k])}</p>
+            <p>{quando}</p>
+            <Seletor legenda="" valor={vista} onMudar={(v) => { setToca(false); setVista(v as "ano" | "mes"); }} opcoes={[{ valor: "ano", rotulo: "Ano" }, { valor: "mes", rotulo: "Mês" }]} />
           </div>
-          <p className="elt-ren"><b>{p1(ren)} %</b><span>da eletricidade produzida em Portugal veio de fontes renováveis</span></p>
-          <Circular altura={330} minimo={0.05} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${p1(v * 100)}\u00a0%`} rotulo={`A eletricidade produzida em ${longo(dados.meses[k])}, por fonte: ${fontes.filter((f) => dados.gwh[f.id]?.[k]).map((f) => `${f.nome}, ${p1(dados.pc[f.id]?.[k] ?? 0)} %`).join("; ")}`}
-            fatias={fontes.map((f) => ({ id: f.id, nome: f.nome, valor: dados.gwh[f.id]?.[k] ?? 0, cor: f.cor, grupo: f.renovavel ? "renováveis" : "outras", dica: `${f.nome}: ${n0(dados.gwh[f.id]?.[k] ?? 0)}\u00a0GWh\n${p1(dados.pc[f.id]?.[k] ?? 0)} % da produção` }))} />
+          <p className="elt-ren"><b>{p1(ren)} %</b><span>da eletricidade produzida em Portugal veio de fontes renováveis</span></p>
+          <Circular altura={330} minimo={0.05} folga={98} duracao={noAno ? 1500 : 700} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${p1(v * 100)}\u00a0%`} rotulo={`A eletricidade produzida em ${quando}, por fonte: ${fontes.filter((f) => junto(f.id)).map((f) => `${f.nome}, ${p1(parte(f.id))} %`).join("; ")}`}
+            fatias={fontes.map((f) => ({ id: f.id, nome: f.nome, valor: junto(f.id), cor: f.cor, grupo: f.renovavel ? "renováveis" : "outras", dica: `${f.nome}: ${n0(junto(f.id))}\u00a0GWh\n${p1(parte(f.id))} % da produção` }))} />
+          <ol className="elt-linha-anos" aria-label="Escolher o ano">
+            {anos.map((a, q) => { let t = 0, r = 0; for (let z = a.de; z <= a.ate; z++) { t += dados.gwh.TOTAL?.[z] ?? 0; r += dados.gwh.RA000?.[z] ?? 0; } return <li key={a.ano}><button type="button" aria-pressed={q === j} style={{ "--r": r / (t || 1) } as React.CSSProperties} onClick={() => { setToca(false); setVista("ano"); setK(a.ate); }} data-dica={`${a.ano}: ${p1((r / (t || 1)) * 100)} % de renováveis`}><i aria-hidden="true" /><span>{a.ano.slice(2)}</span></button></li>; })}
+          </ol>
           <ul className="elt-fontes">
             {fontes.map((f) => {
-              const pc = dados.pc[f.id]?.[k] ?? 0, g = dados.gwh[f.id]?.[k] ?? 0;
+              const g = junto(f.id), pc = parte(f.id);
               return (
                 <li key={f.id} style={{ "--c": f.cor } as React.CSSProperties} data-zero={!g || undefined}>
-                  <button type="button" aria-pressed={so === f.id} onClick={() => setSo(so === f.id ? null : f.id)} data-dica={`${f.nome}, ${longo(dados.meses[k])}: ${n0(g)}\u00a0GWh\n${p1(pc)} % da produção`}>
-                    <IconeFonte id={f.id} /><span>{f.nome}</span><b>{g ? `${p1(pc)} %` : "0"}</b><small>{n0(g)}&nbsp;GWh</small>
+                  <button type="button" aria-pressed={so === f.id} onClick={() => setSo(so === f.id ? null : f.id)} data-dica={`${f.nome}, ${quando}: ${n0(g)}\u00a0GWh\n${p1(pc)} % da produção`}>
+                    <IconeFonte id={f.id} /><span>{f.nome}</span><b>{g ? `${p1(pc)} %` : "0"}</b><small>{n0(g)}&nbsp;GWh</small>
                   </button>
                 </li>
               );
@@ -93,7 +106,7 @@ export function Eletricidade({ dados, nomes, frases }: { dados: DadosEletricidad
             <Seletor legenda="Mostrar" valor={unidade} onMudar={(v) => setUnidade(v as "pc" | "gwh")} opcoes={[{ valor: "gwh", rotulo: "Quantidade" }, { valor: "pc", rotulo: "Em 100 %" }]} />
             {so && <button type="button" className="elt-todas" onClick={() => setSo(null)}>Ver todas as fontes</button>}
           </div>
-          <AreasEmpilhadas anos={rotulos} camadas={camadas} atual={k} aoMudar={mudar} escolhida={so} aoEscolher={setSo} peso={unidade === "pc"} formatar={(v) => `${n0(v)}\u00a0GWh`} rotulo="Eletricidade produzida em cada mês, por fonte" altura={largo ? 560 : 340} eixo={eixo} />
+          <AreasEmpilhadas anos={rotulos} camadas={camadas} atual={k} faixa={noAno ? [periodo.de, periodo.ate] : undefined} aoMudar={mudar} escolhida={so} aoEscolher={setSo} peso={unidade === "pc"} formatar={(v) => `${n0(v)}\u00a0GWh`} rotulo="Eletricidade produzida em cada mês, por fonte" altura={largo ? 560 : 340} eixo={eixo} />
         </div>
       </div>
 

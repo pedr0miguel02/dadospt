@@ -35,6 +35,7 @@ export default function Inflacao() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="inflacao" tamanho={72} classe="tema-icone" />
           <h1>Poder de compra</h1>
           <p className="tema-resumo">
             Quanto vale hoje um montante de outro ano? Escolha o montante e dois anos, de {primeiro} a {ultimo}, para ver quanto

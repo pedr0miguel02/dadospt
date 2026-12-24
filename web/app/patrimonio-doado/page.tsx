@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function PatrimonioDoado() {
           <PartilharPagina cartao={cartaoDoacoes(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="patrimonio-doado" tamanho={72} classe="tema-icone" />
           <h1>O património que o Estado deu</h1>
           <p className="tema-resumo">
             As {d.doacoes.length} doações de terrenos, edifícios, viaturas e equipamento que as entidades públicas declararam de {Math.min(...a)} a {Math.max(...a)}.

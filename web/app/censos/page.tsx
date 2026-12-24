@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -33,6 +34,7 @@ export default async function PaginaCensos() {
           <PartilharPagina cartao={cartaoCensos(d.anos, PT.p)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="censos" tamanho={72} classe="tema-icone" />
           <h1>Os censos, de {d.anos[0]} a {d.anos[u]}</h1>
           <p className="tema-resumo">
             Quem vivia em cada concelho nos {d.anos.length} recenseamentos da população: quantos eram, que idades tinham, até onde estudaram e com quem viviam.

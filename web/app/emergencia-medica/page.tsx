@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -33,6 +34,7 @@ export default function PaginaEmergencia() {
           <PartilharPagina cartao={cartaoEmergencia(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="emergencia-medica" tamanho={72} classe="tema-icone" />
           <h1>Quando se liga para o 112</h1>
           <p className="tema-resumo">{/^s[áa]b|^dom/.test(diaSemana(d.fim)) ? "No" : "Na"} {diaSemana(d.fim)}, {extenso(d.fim)}, passaram pelo INEM {t[t.length - 1]!.toLocaleString("pt-PT", { useGrouping: "always" })} chamadas. Os motivos, a gravidade e quem saiu para a rua, desde 2016.</p>
         </header>

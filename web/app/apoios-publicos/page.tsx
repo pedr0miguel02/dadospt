@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -53,6 +54,7 @@ export default async function ApoiosPublicos() {
             <PartilharPagina cartao={cartaoApoios(ultimo)} />
           </div>
           <header className="tema-cabeca">
+            <IconeTema tema="apoios-publicos" tamanho={72} classe="tema-icone" />
             <h1>Apoios públicos</h1>
             <p className="tema-resumo">
               Os subsídios e outros apoios das entidades públicas a empresas, associações e pessoas: quem os dá, quem os recebe e para quê.

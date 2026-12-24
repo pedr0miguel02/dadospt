@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -33,6 +34,7 @@ export default async function PaginaCrime() {
           <PartilharPagina cartao={cartaoCrime(pais, anos)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="crime" tamanho={72} classe="tema-icone" />
           <h1>O crime, das queixas às prisões</h1>
           <p className="tema-resumo">
             {pais.n.total[u]!.toLocaleString("pt-PT", { useGrouping: "always" })} crimes registados em {anos[u]}: onde, quais, quem os sofreu, quem foi condenado e quem está preso.

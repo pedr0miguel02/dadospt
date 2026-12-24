@@ -353,9 +353,6 @@ export async function desenharMapaTerritorio(o: OpcoesMapaTerritorio): Promise<B
       ctx.lineWidth = 1 / k;
       retanguloRedondo(ctx, r.caixa[0], r.caixa[1], r.caixa[2], r.caixa[3], 6);
       ctx.stroke();
-      letra(ctx, 600, 11);
-      ctx.fillStyle = c("--tinta-2");
-      ctx.fillText(r.nomeCurto, r.rotulo[0], r.rotulo[1]);
     }
     // Contorno exterior (por baixo), depois o preenchimento com as fronteiras na cor do painel
     for (const f of formas) {

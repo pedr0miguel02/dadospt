@@ -18,7 +18,7 @@ const total = (n: number) => String(n);
 function Entrada({ item, atual, aoIr, curto }: { item: ItemMenu; atual: boolean; aoIr: () => void; curto?: boolean }) {
   return (
     <Link href={item.href} aria-current={atual ? "page" : undefined} onClick={aoIr} className="mnv-item">
-      <IconeTema tema={item.icone} tamanho={20} />
+      <IconeTema tema={item.icone} tamanho={34} />
       <span className="mnv-item-nome">{item.nome}{item.total ? <small>{total(item.total)}</small> : null}</span>
       {!curto && <span className="mnv-item-resumo">{item.resumo}</span>}
     </Link>
@@ -120,14 +120,14 @@ export function MenuMovel({ areas }: { areas: Area[] }) {
       <div className="mnv-folha" id={id} ref={painel} data-aberta={aberto || undefined} inert={!aberto}>
         <nav aria-label="Menu do site">
           <Link href="/hoje" className="mnv-hoje" onClick={fechar} aria-current={caminho === "/hoje" ? "page" : undefined}>
-            <IconeTema tema="hoje" tamanho={26} />
+            <IconeTema tema="hoje" tamanho={40} />
             <span>Hoje<small>O dia em Portugal: o tempo, as leis e os números do dia</small></span>
           </Link>
           {areas.map((a) => (
             <section key={a.id} data-aberta={area === a.id || undefined}>
               <h2>
                 <button type="button" aria-expanded={area === a.id} aria-controls={`${id}-${a.id}`} onClick={() => setArea((x) => (x === a.id ? null : a.id))}>
-                  <IconeTema tema={a.icone} tamanho={26} />
+                  <IconeTema tema={a.icone} tamanho={40} />
                   <span>{a.nome}</span>
                   <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
@@ -137,7 +137,7 @@ export function MenuMovel({ areas }: { areas: Area[] }) {
                   {a.grupos.map((g) => (
                     <div key={g.titulo} className="mnv-grupo">
                       <h3>{g.titulo}</h3>
-                      <ul>{g.itens.map((t) => <li key={t.href}><Link href={t.href} onClick={fechar} aria-current={caminho === t.href ? "page" : undefined}>{t.nome}</Link></li>)}</ul>
+                      <ul>{g.itens.map((t) => <li key={t.href}><Link href={t.href} onClick={fechar} aria-current={caminho === t.href ? "page" : undefined}><IconeTema tema={t.icone} tamanho={28} />{t.nome}</Link></li>)}</ul>
                     </div>
                   ))}
                 </div>
@@ -168,7 +168,7 @@ export function BarraArea({ areas }: { areas: Area[] }) {
       <div>
         <p>{area.href && area.href !== caminho ? <Link href={area.href}>{area.nome}</Link> : area.nome}</p>
         <ul ref={lista}>
-          {itens.map((t) => <li key={t.href}><Link href={t.href} aria-current={t.href === item.href ? (caminho === t.href ? "page" : "true") : undefined}>{t.nome}</Link></li>)}
+          {itens.map((t) => <li key={t.href}><Link href={t.href} aria-current={t.href === item.href ? (caminho === t.href ? "page" : "true") : undefined}><IconeTema tema={t.icone} tamanho={22} />{t.nome}</Link></li>)}
         </ul>
       </div>
     </nav>

@@ -7,7 +7,7 @@
  * /dados/valores/<tipo>/<código>, gerados na compilação.
  */
 import Link from "@/components/Ligacao";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { partesDoValor } from "@/lib/formato";
 import { periodoLongo } from "@/lib/periodos";
@@ -15,7 +15,12 @@ import type { Frequencia } from "@/lib/tipos";
 
 import { EscolherPais, type OpcaoPais } from "./EscolherPais";
 import { IconeTema } from "./IconeTema";
+import { BrasaoLado, Contorno, Distancias, Frente } from "./comparar/Frente";
+import { Rolo } from "./Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
+
+import "@/app/historias/historias.css";
+import "./comparar/comparar.css";
 
 export interface TerritorioOpcao { slug: string; nome: string; codigo: string; grupo: string }
 export type TipoComparar = "concelho" | "distrito" | "regiao";
@@ -23,11 +28,19 @@ export interface IndicadorComparar {
   id: string; nome: string; href: string; tema: string; temaNome: string;
   unidade: string; casas: number; frequencia: Frequencia; continente: boolean;
 }
-type Valores = Record<string, [number, string, number, number, number | null, 0 | 1]>;
+export type Valores = Record<string, [number, string, number, number, number | null, 0 | 1]>;
 
 /** Até quantos se comparam, e as letras com que ficam na morada. */
 const MAXIMO = 4;
 const LETRAS = ["a", "b", "c", "d"] as const;
+/** A cor de cada lado, a mesma em todas as barras. */
+const FUNDOS = ["azul", "coral", "amarelo", "verde"] as const;
+/** Com que pares abre a página, à sorte; nas regiões, quaisquer duas. */
+const PARES: Record<TipoComparar, [string, string][] | null> = {
+  concelho: [["lisboa", "porto"], ["braga", "guimaraes"], ["coimbra", "aveiro"], ["sintra", "cascais"], ["evora", "beja"], ["funchal", "ponta-delgada"], ["almada", "setubal"], ["leiria", "santarem"], ["viseu", "vila-real"], ["faro", "portimao"], ["matosinhos", "vila-nova-de-gaia"], ["braganca", "guarda"], ["castelo-branco", "covilha"], ["oeiras", "amadora"], ["figueira-da-foz", "nazare"]],
+  distrito: [["lisboa", "porto"], ["braga", "aveiro"], ["evora", "beja"], ["faro", "setubal"], ["coimbra", "leiria"], ["braganca", "vila-real"], ["guarda", "viseu"], ["santarem", "castelo-branco"]],
+  regiao: null,
+};
 
 const TEXTOS: Record<TipoComparar, {
   rotulos: string[]; placeholder: string; abrir: string; fechar: string; vazio: string;
@@ -72,15 +85,19 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
   const [lugares, setLugares] = useState<string[]>(["", ""]);
   const [dados, setDados] = useState<Record<string, Valores | "erro">>({});
 
-  // Os territórios da morada, ao abrir a página
+  const pares = PARES[tipo];
+  const baralhar = useCallback(() => { const l = pares ?? Array.from({ length: 12 }, () => { const x = lista[Math.floor(Math.random() * lista.length)], y = lista.filter((z) => z !== x)[Math.floor(Math.random() * (lista.length - 1))]; return [x.slug, y.slug] as [string, string]; }), atual = lugares.join(); let p = l[Math.floor(Math.random() * l.length)]; for (let i = 0; i < 9 && p.join() === atual; i++) p = l[Math.floor(Math.random() * l.length)]; setLugares(Math.random() < 0.5 ? p : [p[1], p[0]]); }, [pares, lista, lugares]);
+  // Os territórios da morada, ao abrir a página; sem nenhum, um par à sorte
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const validos = LETRAS.map((l) => q.get(l)).filter((s): s is string => !!s && lista.some((c) => c.slug === s));
-    setLugares(validos.length >= 2 ? validos : [...validos, "", ""].slice(0, 2));
+    if (validos.length) setLugares(validos.length >= 2 ? validos : [...validos, "", ""].slice(0, 2)); else baralhar();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lista]);
 
   // A morada acompanha a escolha
   useEffect(() => {
+    if (!lugares.some(Boolean)) return;
     const q = new URLSearchParams();
     lugares.filter(Boolean).forEach((s, k) => q.set(LETRAS[k], s));
     const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
@@ -90,7 +107,6 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
   const escolher = (k: number, slug: string) => setLugares((l) => l.map((s, j) => (j === k ? slug : s)));
   const tirar = (k: number) => setLugares((l) => { const n = l.filter((_, j) => j !== k); return n.length >= 2 ? n : [...n, ""]; });
   const juntar = () => setLugares((l) => (l.length < MAXIMO ? [...l, ""] : l));
-  const trocar = () => setLugares((l) => [l[1], l[0]]);
 
   // Os escolhidos, pela ordem dos lugares, cada um com a sua cor (a do lugar)
   const escolhidos = useMemo(() => lugares
@@ -133,55 +149,48 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
 
   const comTodos = prontos ? indicadores.filter((i) => vs.every((v) => v[i.id])).length : 0;
   const nomes = escolhidos.map((x) => x.c.nome);
+  // Em quantos indicadores, dos que têm valor para todos, é cada um o mais alto (os empates não contam)
+  const altos = useMemo(() => { const n = vs.map(() => 0); if (prontos) for (const i of indicadores) { const l = vs.map((v) => v[i.id]?.[0]); if (l.some((x) => x === undefined)) continue; const m = Math.max(...(l as number[])); if (l.filter((x) => x === m).length === 1) n[l.indexOf(m)]++; } return n; }, [prontos, vs, indicadores]);
+
+  const [tema, setTema] = useState<string | null>(null), grupo = grupos.find((g) => g.tema === tema) ?? grupos.find((g) => g.tema === "populacao") ?? grupos[0];
 
   return (
     <div className="comparar-concelhos">
-      <div className="comparar-escolha" data-n={lugares.length}>
-        {lugares.map((s, k) => (
-          <div key={k} className="comparar-lado" data-k={k}>
-            <EscolherPais opcoes={opcoes} valor={s} onEscolher={(v) => escolher(k, v)} rotulo={t.rotulos[k]} textos={caixa} classe="escolher-coluna" />
-            {lugares.length > 2 && (
-              <button type="button" className="comparar-tirar" onClick={() => tirar(k)} aria-label={`${t.tirar}: ${t.rotulos[k].toLowerCase()}`} title={t.tirar}>
-                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
-            )}
+      <div className="ff-palco" data-n={lugares.length}>
+        {lugares.map((s, k) => { const c = lista.find((x) => x.slug === s); return (
+          <div key={k} className="ff-lado" data-fundo={FUNDOS[k]}>
+            <div className="ff-escolha">
+              <EscolherPais opcoes={opcoes} valor={s} onEscolher={(v) => escolher(k, v)} rotulo={t.rotulos[k]} textos={caixa} classe="escolher-coluna" />
+              {lugares.length > 2 && <button type="button" className="comparar-tirar" onClick={() => tirar(k)} aria-label={`${t.tirar}: ${t.rotulos[k].toLowerCase()}`} title={t.tirar}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>}
+            </div>
+            <Contorno tipo={tipo} codigo={c?.codigo ?? null} />
+            <div className="ff-nome">
+              <h2>{tipo === "concelho" && c && <BrasaoLado codigo={c.codigo} />}<span>{c ? c.nome : "Escolha"}</span></h2>
+              <p>{c ? c.grupo.includes(c.nome) ? " " : c.grupo : " "}</p>
+              {prontos && <p className="ff-placar"><b><Rolo texto={String(altos[escolhidos.findIndex((x) => x.k === k)] ?? 0)} sempre /></b><span>vezes com o valor mais alto</span></p>}
+            </div>
           </div>
-        ))}
-        <div className="comparar-acoes">
-          {lugares.length === 2 && (
-            <button type="button" className="comparar-trocar" onClick={trocar} disabled={!lugares[0] && !lugares[1]} aria-label="Trocar a ordem dos dois" title="Trocar a ordem dos dois">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 8h15" /><path d="M15 4l4 4-4 4" /><path d="M20 16H5" /><path d="M9 12l-4 4 4 4" />
-              </svg>
-            </button>
-          )}
-          {lugares.length < MAXIMO && (
-            <button type="button" className="comparar-juntar" onClick={juntar}>
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-              {t.juntar}
-            </button>
-          )}
-        </div>
+        ); })}
+      </div>
+      <div className="ff-acoes" data-sem-imagem>
+        <button type="button" onClick={baralhar}><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h3.5c5 0 6 12 11 12H21M3 18h3.5c1.8 0 3-1.5 4-3.4M13.5 9.2C14.5 7.3 15.7 6 17.5 6H21M18 3l3 3-3 3M18 15l3 3-3 3" /></svg>Baralhar</button>
+        {lugares.length < MAXIMO && <button type="button" onClick={juntar}><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>{t.juntar}</button>}
+        {prontos && <p>{comTodos} indicadores {t.todos}, cada um com o valor mais recente do INE.</p>}
       </div>
 
-      {escolhidos.length < 2 && <p className="comparar-aviso">{t.escolha}</p>}
       {repetido && <p className="comparar-aviso">{t.mesmo}</p>}
       {erro && <p className="comparar-aviso">Não foi possível carregar os valores. Tente outra vez daqui a pouco.</p>}
-      {escolhidos.length >= 2 && !repetido && !prontos && !erro && <p className="comparar-aviso">A carregar os valores…</p>}
 
-      {prontos && (
+      {prontos && grupo && (
         <>
-          <p className="comparar-resumo">
-            {comTodos} indicadores do INE {t.todos}, cada um com o valor mais recente publicado.
-            As barras comparam os valores, com a mesma escala em cada linha.
-          </p>
-          <ul className="comparar-legenda" aria-label="Os escolhidos">
-            {escolhidos.map(({ k, c }) => <li key={c.slug} data-k={k}><i aria-hidden="true" />{c.nome}{!c.grupo.includes(c.nome) && <span>{c.grupo}</span>}</li>)}
-          </ul>
-          <div className="perfil">
-            {grupos.map((g) => (
-              <section key={g.tema} className="perfil-tema" aria-labelledby={`comparar-${tipo}-${g.tema}`}>
-                <TituloSeccao base="" id={`comparar-${tipo}-${g.tema}`}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</TituloSeccao>
+          <Frente indicadores={indicadores} vs={vs} lados={escolhidos.map(({ k, c }) => ({ k, nome: c.nome }))} />
+          <Distancias indicadores={indicadores} vs={vs} lados={escolhidos.map(({ k, c }) => ({ k, nome: c.nome }))} />
+          <section className="perfil ff-todos" aria-labelledby={`comparar-${tipo}-todos`}>
+            <TituloSeccao id={`comparar-${tipo}-todos`}>Todos os indicadores</TituloSeccao>
+            <div className="ff-temas" role="group" aria-label="Tema" data-sem-imagem>
+              {grupos.map((g) => <button key={g.tema} type="button" aria-pressed={g.tema === grupo.tema} onClick={() => setTema(g.tema)}><IconeTema tema={g.tema} tamanho={26} />{g.temaNome}<span>{g.itens.length}</span></button>)}
+            </div>
+            <div key={grupo.tema} className="perfil-tema">
                 <table className="perfil-tabela comparar-tabela" data-n={escolhidos.length}>
                   <thead>
                     <tr>
@@ -191,7 +200,7 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
                     </tr>
                   </thead>
                   <tbody>
-                    {g.itens.map((i) => {
+                    {grupo.itens.map((i) => {
                       const linha = vs.map((v) => v[i.id]);
                       const comValor = linha.map((x, j) => ({ x, nome: nomes[j] })).filter((y) => y.x);
                       const periodos = [...new Set(comValor.map((y) => y.x![1]))];
@@ -228,9 +237,8 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
                     })}
                   </tbody>
                 </table>
-              </section>
-            ))}
-          </div>
+            </div>
+          </section>
         </>
       )}
     </div>

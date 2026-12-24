@@ -18,7 +18,6 @@ export function Localizador({ distrito, concelho, nome }: {
         {REGIOES_MAPA.map((r) => (
           <g key={`c-${r.codigo}`}>
             <rect className="localizador-caixa" x={r.caixa[0]} y={r.caixa[1]} width={r.caixa[2]} height={r.caixa[3]} rx={6} />
-            <text className="localizador-caixa-nome" x={r.rotulo[0]} y={r.rotulo[1]}>{r.nomeCurto}</text>
           </g>
         ))}
         {[...FORMAS_DISTRITOS, ...REGIOES_MAPA].map((f) => (

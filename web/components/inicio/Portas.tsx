@@ -73,9 +73,14 @@ export async function Portas() {
         <section className="prt-politica" aria-labelledby="prt-politica">
           <TituloSeccao id="prt-politica" base="prt-titulo">{total} deputados, {grupos.filter((g) => PARTIDO_DO_GRUPO[g.sigla] !== "ninsc" && !/ninsc|n\.? ?insc/i.test(g.sigla)).length} partidos</TituloSeccao>
           <svg className="prt-hemiciclo" viewBox="0 0 1000 520" role="img" aria-label={`Os ${total} deputados: ${grupos.map((g) => `${g.sigla} ${g.lugares}`).join(", ")}`}>
-            {lugares.map((l, k) => <circle key={k} cx={l.x} cy={l.y} r={l.r} style={{ fill: corVar(PARTIDO_DO_GRUPO[cores[k].sigla] ?? cores[k].sigla.toLowerCase()), "--i": Math.round(l.angulo * 100) / 100 } as React.CSSProperties} data-dica={`${cores[k].nome}: ${cores[k].lugares} deputados`} />)}
+            {lugares.map((l, k) => <circle key={k} cx={l.x} cy={l.y} r={l.r} style={{ fill: corVar(PARTIDO_DO_GRUPO[cores[k].sigla] ?? cores[k].sigla.toLowerCase()), "--i": Math.round(l.angulo * 100) / 100 } as React.CSSProperties} data-dica={`${cores[k].nome}: ${cores[k].lugares} ${cores[k].lugares === 1 ? "deputado" : "deputados"}`} />)}
           </svg>
-          <ul className="prt-grupos">{[...grupos].sort((a, b) => b.lugares - a.lugares).slice(0, 4).map((g) => <li key={g.sigla}><i style={{ background: corVar(PARTIDO_DO_GRUPO[g.sigla] ?? g.sigla.toLowerCase()) }} />{g.sigla} <b>{g.lugares}</b></li>)}</ul>
+          <ul className="prt-grupos">
+            {[...grupos].sort((a, b) => b.lugares - a.lugares).map((g) => {
+              const cor = corVar(PARTIDO_DO_GRUPO[g.sigla] ?? g.sigla.toLowerCase());
+              return <li key={g.sigla} style={{ "--cor": cor, "--v": g.lugares / Math.max(...grupos.map((x) => x.lugares)) } as React.CSSProperties} data-dica={`${g.nome}: ${g.lugares} ${g.lugares === 1 ? "deputado" : "deputados"}`}><span>{/ninsc/i.test(g.sigla) ? (g.lugares === 1 ? "Não inscrito" : "Não inscritos") : g.sigla}</span><b>{g.lugares}</b></li>;
+            })}
+          </ul>
           <Link href="/parlamento" className="prt-mais">Ver o Parlamento</Link>
         </section>
       )}

@@ -30,6 +30,7 @@ export default function Escudos() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="escudos" tamanho={72} classe="tema-icone" />
           <h1>Escudos e euros</h1>
           <p className="tema-resumo">
             Quanto são, em euros, mil escudos? E dez euros, em escudos? A conversão usa a taxa fixa da passagem para o euro:

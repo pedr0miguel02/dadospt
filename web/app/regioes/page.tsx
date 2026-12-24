@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -30,6 +31,7 @@ export default async function Regioes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="superficie" tamanho={72} classe="tema-icone" />
           <h1>Regiões</h1>
           <p className="tema-resumo">
             {lista.length} indicadores que o INE publica por região NUTS II ou por sub-região NUTS III, as divisões usadas nas

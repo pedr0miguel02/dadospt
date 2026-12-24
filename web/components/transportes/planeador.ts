@@ -286,3 +286,57 @@ export function planear(g: Grafo, o: Ponto, d: Ponto): Opcao[] {
   else if (soAPe && soAPe.minutos <= SO_A_PE) opcoes.push(soAPe);
   return opcoes.slice(0, 4);
 }
+
+/* ---- Até onde se chega (Alcance.tsx) ------------------------------------------------------------ */
+
+const METROS_A_PE = METROS_POR_MINUTO / FOLGA_RUAS; // em linha reta, por minuto
+const SERVICO = 16 * 60; // minutos de serviço por dia, para o intervalo médio entre viagens
+const METROS_NO_FIM = 900; // a pé depois da última paragem, no máximo
+
+export interface Chegadas {
+  /** Os minutos até cada paragem (Infinity: não se chega) */
+  t: Float32Array;
+  /** O caminho para lá chegar, aos bocados: x0, y0, minutos à saída, x1, y1, minutos à chegada */
+  trocos: Float32Array;
+  /** O percurso de cada troço (-1: a pé) */
+  via: Int32Array;
+  /** Os minutos até um ponto qualquer, a pé desde a origem ou desde a paragem mais em conta */
+  ate: (x: number, y: number) => number;
+}
+
+/** O raio que ainda se anda a pé com os minutos que sobram, nas unidades do mapa. */
+export const raioAPe = (minutos: number, daOrigem = false) => Math.max(0, daOrigem ? minutos * METROS_A_PE : Math.min(minutos * METROS_A_PE, METROS_NO_FIM)) / METROS_POR_UNIDADE;
+
+/** O tempo mais curto a todas as paragens, com até duas mudanças: a pé, a espera média (metade do intervalo entre viagens) e a viagem. */
+export function chegadas(g: Grafo, o: Ponto, max: number): Chegadas {
+  const n = g.n, t = new Float32Array(n).fill(Infinity), de = new Int32Array(n).fill(-1), sai = new Float32Array(n), via = new Int32Array(n).fill(-1);
+  let novas: number[] = [];
+  for (const { i, metros } of perto(g, o.x, o.y, RAIO_INICIO_LARGO)) { t[i] = metros / METROS_A_PE; novas.push(i); }
+  for (let volta = 0; volta < 3 && novas.length; volta++) {
+    const antes = t.slice(), linhas = new Set<number>(), melhoradas = new Set<number>();
+    for (const s of novas) for (let k = g.inicio[s]; k < g.inicio[s + 1]; k++) linhas.add(g.pp[k]);
+    for (const p of linhas) {
+      const seq = g.pSeq[p], min = g.pMin[p], espera = SERVICO / Math.max(1, g.pViagens[p]) / 2;
+      let base = Infinity;
+      for (let j = 0; j < seq.length; j++) {
+        const s = seq[j], v = base + min[j];
+        if (v < t[s] - 0.01 && v <= max) { t[s] = v; de[s] = seq[j - 1]; sai[s] = base + min[j - 1]; via[s] = p; melhoradas.add(s); }
+        const aqui = antes[s] + espera - min[j];
+        if (aqui < base) base = aqui;
+      }
+    }
+    novas = [...melhoradas];
+    for (const s of [...melhoradas]) for (const { i, metros } of perto(g, g.X[s], g.Y[s], RAIO_MUDANCA)) {
+      const v = t[s] + metros / METROS_A_PE;
+      if (v < t[i] - 0.01 && v <= max) { t[i] = v; de[i] = s; sai[i] = t[s]; via[i] = -1; novas.push(i); }
+    }
+  }
+  const trocos: number[] = [], vias: number[] = [];
+  for (let i = 0; i < n; i++) if (t[i] <= max) { vias.push(via[i]); if (de[i] < 0) trocos.push(o.x, o.y, 0, g.X[i], g.Y[i], t[i]); else trocos.push(g.X[de[i]], g.Y[de[i]], sai[i], g.X[i], g.Y[i], t[i]); }
+  const ate = (x: number, y: number) => {
+    let m = metrosEntre(o.x, o.y, x, y) / METROS_A_PE;
+    for (const { i, metros } of perto(g, x, y, METROS_NO_FIM)) m = Math.min(m, t[i] + metros / METROS_A_PE);
+    return m;
+  };
+  return { t, trocos: Float32Array.from(trocos), via: Int32Array.from(vias), ate };
+}

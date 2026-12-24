@@ -79,7 +79,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
         <figure className="emi-mapa">
           <MapaZoom vista={[0, 6, 640, 628]} max={12} lugares={LUGARES_PONTOS} role="img" aria-label={`Emissões das instalações em ${anos[k]}`}>
             {(["continente", "acores", "madeira"] as const).map((p) => <path key={p} className="emi-terra" d={MAPA_TEMPO[p].d} />)}
-            {(["acores", "madeira"] as const).map((p) => { const [x, y, w, h] = MAPA_TEMPO[p].caixa; return <g key={p} className="emi-caixa"><rect x={x} y={y} width={w} height={h} rx="8" /><text x={x + 12} y={y + 20}>{p === "acores" ? "Açores" : "Madeira"}</text></g>; })}
+            {(["acores", "madeira"] as const).map((p) => { const [x, y, w, h] = MAPA_TEMPO[p].caixa; return <g key={p} className="emi-caixa"><rect x={x} y={y} width={w} height={h} rx="8" /></g>; })}
             {noMapa.map((i) => {
               const v = i.v[k] ?? 0;
               const [x, y] = ponto(parte(i), i.lat!, i.lon!);

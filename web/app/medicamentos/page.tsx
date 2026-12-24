@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function PaginaMedicamentos() {
           <PartilharPagina cartao={cartaoMedicamentos(anos)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="medicamentos" tamanho={72} classe="tema-icone" />
           <h1>Os medicamentos</h1>
           <p className="tema-resumo">
             Quanto custam ao SNS e a quem os toma, para que doenças são, quantos são genéricos e quem avisa quando fazem mal.

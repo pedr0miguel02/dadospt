@@ -114,6 +114,7 @@ export default function Semana() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca semana-cabeca">
+          <IconeTema tema="semana" tamanho={72} classe="tema-icone" />
           <h1>Esta semana em números</h1>
           <p className="tema-resumo">
             {novos.length === 0

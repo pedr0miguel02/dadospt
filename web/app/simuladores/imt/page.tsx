@@ -36,6 +36,7 @@ export default function PaginaImt() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="imt" tamanho={72} classe="tema-icone" />
           <h1>IMT e imposto do selo</h1>
           <p className="tema-resumo">
             Quanto se paga de impostos ao comprar uma casa: o IMT, que vai para o município, e o imposto do selo, com o IMT Jovem, as

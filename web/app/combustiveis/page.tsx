@@ -52,7 +52,7 @@ export default async function PaginaCombustiveis() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="energia-e-ambiente" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="combustiveis" tamanho={72} classe="tema-icone" />
           <h1>Combustíveis, posto a posto</h1>
           <p className="tema-resumo">
             O preço do gasóleo, da gasolina e do GPL em {numero(d.postos.length, 0)} postos de abastecimento de Portugal continental, tal

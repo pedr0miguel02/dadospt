@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function PaginaMinas() {
           <PartilharPagina cartao={cartaoMinas(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="minas" tamanho={72} classe="tema-icone" />
           <h1>O que se tira do chão</h1>
           <p className="tema-resumo">
             As minas e onde se procuram outras, as pedreiras, as minas antigas que ficaram por recuperar e as águas minerais.

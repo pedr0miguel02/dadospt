@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -62,6 +63,7 @@ export default function PaginaGlossario() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="glossario" tamanho={72} classe="tema-icone" />
           <h1>Glossário</h1>
           <p className="tema-resumo">
             {TERMOS.length} termos que aparecem nos indicadores, explicados em linguagem simples: da forma de ler os números à

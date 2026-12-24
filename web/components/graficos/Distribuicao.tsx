@@ -56,8 +56,8 @@ export function Distribuicao({ grupos, vista, formatar, comUnidade, itens, umIte
             <g key={g.id} className="dst-linha" data-aberta={aberta === g.id || undefined} style={{ transform: `translateY(${y}px)`, "--i": j } as React.CSSProperties} role="button" tabIndex={0} aria-label={dica(l).replace(/\n/g, ". ")}
               data-dica={dica(l)} onClick={() => setAberta(aberta === g.id ? null : g.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setAberta(aberta === g.id ? null : g.id); } }}>
               <rect className="alvo" x={0} y={1} width={W} height={A - 2} rx={12} />
-              <text className="nome" x={pe ? 6 : 10} y={pe ? 17 : meio + 5}>{g.nome}</text>
-              <text className="meio" x={W - (pe ? 6 : 10)} y={pe ? 17 : meio + 5} textAnchor="end">{poucos ? `${c.n} ${c.n === 1 ? umItem : itens}` : comUnidade(c.med)}</text>
+              <text className="nome halo" x={pe ? 6 : 10} y={pe ? 17 : meio + 5}>{g.nome}</text>
+              <text className="meio halo" x={W - (pe ? 6 : 10)} y={pe ? 17 : meio + 5} textAnchor="end">{poucos ? `${c.n} ${c.n === 1 ? umItem : itens}` : comUnidade(c.med)}</text>
               {poucos ? g.itens.map((i) => <circle key={i.id} className="solto" cx={x(i.v)} cy={meio} r={3.4} />) : vista === "caixas" ? (
                 <g className="caixa">
                   <path className="bigode" d={`M${x(c.de)} ${meio}H${x(c.q1)}M${x(c.q3)} ${meio}H${x(c.ate)}M${x(c.de)} ${meio - 5}v10M${x(c.ate)} ${meio - 5}v10`} />

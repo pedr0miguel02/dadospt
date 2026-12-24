@@ -1,8 +1,11 @@
 "use client";
 
+import { enderecoBandeira } from "@/lib/bandeirasImagem";
+
 /**
  * A bandeira de um país ou território (código ISO de duas letras; aceita também os do Eurostat, EL e UK), das
- * imagens em public/bandeiras/mundo (convertidas do pacote flag-icons, licença MIT), todas no mesmo formato. O
+ * imagens em public/bandeiras/mundo (do pacote flag-icons, licença MIT): em SVG, para ficarem nítidas em qualquer
+ * tamanho, com um desenho quadrado próprio para as redondas. O
  * mundo ("1W") tem um pequeno globo e a União Europeia ("EU") a sua bandeira. É decorativa: o nome vai sempre
  * ao lado. Um código que não é de um país (um bloco, um grupo) não mostra nada.
  */
@@ -38,7 +41,7 @@ export function BandeiraPais({ pais, largura = 20, redonda = false, classe = "" 
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={`bandeira${redonda ? " bandeira-redonda" : ""} ${classe}`}
-      src={`/bandeiras/mundo/${iso}.webp`}
+      src={enderecoBandeira(iso, redonda)}
       alt=""
       width={largura}
       height={altura}

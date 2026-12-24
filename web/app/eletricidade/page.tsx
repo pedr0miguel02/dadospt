@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,12 +35,13 @@ export default function PaginaEletricidade() {
           <PartilharPagina cartao={cartaoEletricidade(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="eletricidade" tamanho={72} classe="tema-icone" />
           <h1>De onde vem a eletricidade</h1>
           <p className="tema-resumo">
-            A água, o vento, o sol e o gás de cada mês desde {d.meses[0].slice(0, 4)}, e o que se compra e vende lá fora.
+            A água, o vento, o sol e o gás de cada ano e de cada mês desde {d.meses[0].slice(0, 4)}, e o que se compra e vende lá fora.
             <Info sobre="estes valores">
               É a produção líquida: o que as centrais entregam depois de descontado o que elas próprias gastam. A água inclui a que foi bombeada para voltar a passar nas turbinas.
-              A percentagem é sobre a eletricidade produzida em Portugal, sem a importada. Os últimos meses podem ser revistos. Começa em 2017 porque antes a tabela do Eurostat não tem todas as fontes por mês.
+              A percentagem é sobre a eletricidade produzida em Portugal, sem a importada. Os valores de um ano juntam os meses já publicados. Os últimos meses podem ser revistos. Começa em 2017 porque antes a tabela do Eurostat não tem todas as fontes por mês.
             </Info>
           </p>
         </header>

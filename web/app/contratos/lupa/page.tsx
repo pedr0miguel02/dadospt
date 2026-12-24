@@ -66,7 +66,9 @@ export default function Lupa() {
           </nav>
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
+        <div className="lp-topo">
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="lupa" tamanho={72} classe="tema-icone" />
           <h1>Contratos à lupa</h1>
           <p className="tema-resumo">
             Os padrões que merecem uma segunda leitura nos contratos públicos: preços encostados ao limite da lei, as mesmas empresas nas
@@ -80,6 +82,7 @@ export default function Lupa() {
           desde={j.de}
           referencia={{ perto: razaoPais((x) => x.l), um: razaoPais((x) => x.c), mais: razaoPais((x) => x.f), dias: u.atraso_mediano ?? 0 }}
         />
+        </div>
 
         <section className="parlamento-seccao" aria-labelledby="lp-analise">
           <TituloSeccao id="lp-analise">O que os contratos dizem<Info sobre="esta análise">Frases escritas automaticamente a partir dos registos do BASE, com regras fixas. Mudam quando o IMPIC publica um ficheiro novo.</Info></TituloSeccao>

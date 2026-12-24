@@ -31,6 +31,7 @@ export default function CreditoHabitacao() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="credito" tamanho={72} classe="tema-icone" />
           <h1>Crédito à habitação</h1>
           <p className="tema-resumo">
             Quanto se paga por mês por um crédito à habitação, novo ou já em curso, e quanto muda a prestação se a taxa de juro

@@ -141,7 +141,7 @@ function Longa({ dados, paises, com, aoEscolher }: { dados: DadosPrecos; paises:
   const [k, setK] = useState(n - 1);
   const A = L < 640 ? 320 : 400, D = L < 640 ? 8 : 130, vs = Object.values(valores).flat().filter((v): v is number => v !== null);
   const lo = Math.floor(Math.min(...vs) / 20) * 20, hi = Math.ceil(Math.max(...vs) / 20) * 20;
-  const x = (i: number) => (i / (n - 1)) * (L - D), y = (v: number) => A - ((v - lo) / (hi - lo)) * A;
+  const E = 38, x = (i: number) => E + (i / (n - 1)) * (L - D - E), y = (v: number) => A - ((v - lo) / (hi - lo)) * A;
   const linha = (g: string) => { let d = ""; valores[g]?.forEach((v, i) => { if (v !== null) d += `${d && valores[g][i - 1] !== null ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; }); return d; };
   const outro = paises.find((p) => p.codigo === com)!;
   const [a, b] = [valores.PT[k], valores[com]?.[k] ?? null];
@@ -155,8 +155,8 @@ function Longa({ dados, paises, com, aoEscolher }: { dados: DadosPrecos; paises:
       <p className="prc-frase" aria-live="polite">Em {anos[k]}, {a !== null && <>Portugal estava em <b>{n1(a)}</b></>}{b !== null && <> e {outro.nome} em <b>{n1(b)}</b></>}, com a média da União em 100.</p>
       <div ref={caixa} className="prc-longa">
         <svg data-denso data-sem-dica width={L} height={A + 26} viewBox={`0 0 ${L} ${A + 26}`} role="img" aria-label={`Nível de preços de ${anos[0]} a ${anos[n - 1]}`}
-          onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setK(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / (L - D)) * (n - 1))))); }}>
-          {Array.from({ length: (hi - lo) / 20 + 1 }, (_, i) => lo + i * 20).map((t) => <g key={t} className={t === 100 ? "ue" : "tick"}><line x1={0} x2={L - D} y1={y(t)} y2={y(t)} /><text x={0} y={y(t) - 4}>{t}</text></g>)}
+          onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setK(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - E) / (L - D - E)) * (n - 1))))); }}>
+          {Array.from({ length: (hi - lo) / 20 + 1 }, (_, i) => lo + i * 20).map((t) => <g key={t} className={t === 100 ? "ue" : "tick"}><line x1={E} x2={L - D} y1={y(t)} y2={y(t)} /><text x={E - 9} y={Math.max(y(t) + 4, 10)} textAnchor="end">{t}</text></g>)}
           {paises.filter((p) => p.codigo !== "PT" && p.codigo !== com).map((p) => <path key={p.codigo} d={linha(p.codigo)} className="outro" onClick={() => aoEscolher(p.codigo)} />)}
           <path d={linha(com)} className="com" /><path d={linha("PT")} className="pt" />
           <line x1={x(k)} x2={x(k)} y1={0} y2={A} className="cursor" />

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 
 import { Atlas } from "@/components/Atlas";
@@ -35,6 +36,7 @@ export default async function PaginaAtlas() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="atlas" tamanho={72} classe="tema-icone" />
           <h1>Atlas dos concelhos</h1>
           <p className="tema-resumo">
             Os 308 concelhos num só gráfico: escolha um indicador para cada eixo, junte um terceiro em 3D e veja quais andam juntos. {indicadores.length} indicadores

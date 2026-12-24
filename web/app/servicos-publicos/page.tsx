@@ -61,7 +61,7 @@ export default async function ServicosPublicos() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="camara" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="servicos" tamanho={72} classe="tema-icone" />
           <h1>Lojas do Cidadão e Espaços Cidadão</h1>
           <p className="tema-resumo">
             Onde tratar de assuntos com o Estado sem ir a cada serviço: os balcões que juntam as Finanças, os Registos, a Segurança Social e

@@ -46,7 +46,7 @@ export default function RegioesNaEuropa() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="europa" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="regioes-ue" tamanho={72} classe="tema-icone" />
           <h1>As regiões de Portugal na Europa</h1>
           <p className="tema-resumo">
             O Norte, o Centro, a Grande Lisboa, o Algarve, as ilhas e as outras regiões de Portugal entre as cerca de {maximo} regiões da

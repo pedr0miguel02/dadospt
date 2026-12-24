@@ -32,7 +32,7 @@ export default function Simuladores() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="simuladores" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="simuladores" tamanho={72} classe="tema-icone" />
           <h1>Simuladores</h1>
           <p className="tema-resumo">Contas feitas com as regras e os dados oficiais em vigor. Os valores ficam só no seu navegador.</p>
         </header>

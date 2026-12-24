@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -31,6 +32,7 @@ export default async function Concelhos() {
         </div>
         <div className="territorio-abertura">
           <header className="tema-cabeca">
+            <IconeTema tema="concelhos" tamanho={72} classe="tema-icone" />
             <h1>Concelhos</h1>
             <p className="tema-resumo">
               {lista.length} indicadores com o valor de cada um dos 308 concelhos, tal como o INE os publica. Escolha um

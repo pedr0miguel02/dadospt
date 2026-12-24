@@ -37,6 +37,7 @@ export default function AMinhaInflacao() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="cabaz" tamanho={72} classe="tema-icone" />
           <h1>A minha inflação</h1>
           <p className="tema-resumo">
             A inflação oficial é a subida dos preços do cabaz médio das famílias. A de cada pessoa depende do que compra: quem

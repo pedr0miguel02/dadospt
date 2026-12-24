@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,6 +36,7 @@ export default function PaginaGovernos() {
           <PartilharPagina cartao={cartaoGovernos(d)} />
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="governos" tamanho={72} classe="tema-icone" />
           <h1>Quem passou pelo Governo</h1>
           <p className="tema-resumo">Os primeiros-ministros, ministros e secretários de Estado dos {d.governos.length} Governos desde novembro de 2015: quem entrou, quem saiu, para que pasta e por quanto tempo.</p>
         </header>

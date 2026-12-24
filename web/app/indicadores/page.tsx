@@ -72,6 +72,7 @@ export default function Indicadores() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="indicadores" tamanho={72} classe="tema-icone" />
           <h1>Todos os indicadores</h1>
           <p className="tema-resumo">
             {(todos.length + extras).toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores em {TEMAS.length} temas, com os

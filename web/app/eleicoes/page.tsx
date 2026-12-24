@@ -26,7 +26,7 @@ export default function Politica() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="eleicoes" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="eleicoes" tamanho={72} classe="tema-icone" />
           <h1>Política</h1>
           <p className="tema-resumo">Os resultados de todas as eleições, o Parlamento e o Presidente da República, e o destino do dinheiro público.</p>
         </header>

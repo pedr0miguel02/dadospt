@@ -67,7 +67,7 @@ export default async function AlojamentoLocal() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="alojamento" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="alojamento" tamanho={72} classe="tema-icone" />
           <h1>Alojamento local</h1>
           <p className="tema-resumo">
             As casas, os apartamentos e os quartos registados para alugar a turistas no continente: onde estão, de que tipo, para

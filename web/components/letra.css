@@ -1,0 +1,24 @@
+/* O alfabeto de peças do glossário */
+.letra { display: block; width: 100%; height: auto; overflow: visible; } .letra path { transition: transform 0.45s var(--mola), opacity 0.2s linear; }
+.letra .p-a { fill: #1764f2; } .letra .p-m { fill: #0b2257; } .letra .p-y { fill: #ffc72e; } .letra .p-c { fill: #f2593d; } .letra .p-e { fill: #8db6fa; }
+:root[data-tema="escuro"] .letra .p-m { fill: #dce8fe; } @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .letra .p-m { fill: #dce8fe; } }
+
+/* O friso com o alfabeto inteiro */
+.friso { margin: 0 0 56px !important; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px 14px; margin: 0; padding: 0; list-style: none; } .friso li { min-width: 0; } .friso a { display: block; padding: 2px; border-radius: 10px; } .friso .vazia { opacity: 0.16; filter: grayscale(1); padding: 2px; }
+.friso a:hover path { transform: translate(calc(var(--x) * 0.34), calc(var(--y) * 0.34)); } .friso a:active { transform: scale(0.95); }
+@media (min-width: 640px) { .friso { grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 22px clamp(12px, 1.9vw, 26px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .friso path { animation: peca 0.7s calc(var(--n) * 22ms + var(--i) * 60ms) var(--mola) backwards; }
+  @supports (animation-timeline: view()) { .letra.viva path { animation: peca linear both; animation-timeline: view(); animation-range: entry 10% cover 26%; } }
+}
+@keyframes peca { from { transform: translate(var(--x), var(--y)) rotate(-8deg); opacity: 0; } }
+
+/* A lista */
+.glossario-letra { width: 72px; margin: 0; } @media (min-width: 720px) { .glossario-letra { position: sticky; top: calc(var(--cabecalho) + 16px); align-self: start; width: 100%; max-width: 132px; } }
+.glossario-grupo { display: grid; gap: 20px; scroll-margin-top: calc(var(--cabecalho) + 16px); }
+@media (min-width: 720px) { .glossario-grupo { grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 4px clamp(28px, 4vw, 60px); } }
+.glossario-grupo + .glossario-grupo { margin-top: 64px; }  .termo:first-child { padding-top: 0; border-top: 0; }
+@media (max-width: 999px) { .glossario-letras { display: none; } }
+.termo-lado { display: grid; gap: 14px; align-content: start; min-width: 0; }
+@media (min-width: 1100px) { .glossario-termos > .termo { grid-template-columns: minmax(0, 1fr) 280px; gap: 44px; align-items: start; } .termo-lado .termo-indicadores { flex-direction: column; align-items: flex-start; margin: 0; } }

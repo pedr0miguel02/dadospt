@@ -5,6 +5,7 @@
  * passivo), em dois blocos do mesmo tamanho divididos pelas linhas do balanço, e o quadro com todos os anos. E a
  * demonstração dos resultados, em cascata: dos rendimentos, tirando os gastos, até ao resultado do ano.
  */
+import { Cabe } from "@/components/Cabe";
 import { useEffect, useRef, useState } from "react";
 
 import { Cascata, type Degrau } from "@/components/graficos/Cascata";
@@ -105,7 +106,7 @@ function BlocoBalanco({ titulo, total, itens, grupos }: { titulo: string; total:
           const cabe = l * a > 300 && l > 17 && a > 11;
           return (
             <div key={item.chave} className={`bl-ret ${item.classe}${l * a < 1100 ? " pequeno" : ""}`} style={{ left: `${(x / 115) * 100}%`, top: `${y}%`, width: `${(l / 115) * 100}%`, height: `${a}%` }} title={`${item.nome}: ${euros(item.valor)}`}>
-              <span>{cabe && <>{item.nome}<b>{euros(item.valor)}</b><small>{percentagem((item.valor / total) * 100)}</small></>}</span>
+              {cabe ? <Cabe><i>{item.nome}</i><b>{euros(item.valor)}</b><small>{percentagem((item.valor / total) * 100)}</small></Cabe> : <span />}
             </div>
           );
         })}

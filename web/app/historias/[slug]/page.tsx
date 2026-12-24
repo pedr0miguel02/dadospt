@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
-import { IconeTema } from "@/components/IconeTema";
 import { Pagina } from "@/components/Pagina";
-import { HistoriaPassos } from "@/components/historias/Historia";
+import { Capa } from "@/components/historias/Capas";
+import { HistoriaCenas } from "@/components/historias/Historia";
 import { historia, historias } from "@/lib/historias";
 
 import "../../parlamento/parlamento.css";
 import "../historias.css";
 
-import { cartaoHistoria } from "@/lib/cartoes/explorar";
+import { cartaoCena, cartaoHistoria } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 type Params = { params: Promise<{ slug: string }> };
@@ -29,51 +29,42 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function PaginaHistoria({ params }: Params) {
-  const { slug } = await params;
-  const h = historia(slug);
+  const { slug } = await params, h = historia(slug);
   if (!h) notFound();
-  const outras = historias().filter((x) => x.slug !== h.slug);
-  const cartao = cartaoHistoria(h);
+  const todas = historias(), i = todas.findIndex((x) => x.slug === h.slug), roda = [...todas.slice(i + 1), ...todas.slice(0, i)], seguinte = roda[0], outras = roda.slice(1, 5);
   return (
     <Pagina>
-      <article className="pagina-parlamento pagina-historia">
+      <article className="pagina-historia">
         <div className="caminho-linha">
-          <nav aria-label="Localização" className="caminho">
-            <Link href="/">Portugal</Link>
-            <Link href="/historias">Histórias com dados</Link>
-          </nav>
-          {cartao && <PartilharPagina cartao={cartao} />}
+          <nav aria-label="Localização" className="caminho"><Link href="/">Portugal</Link><Link href="/historias">Histórias com dados</Link></nav>
+          <PartilharPagina cartao={cartaoHistoria(h)} />
         </div>
-        <header className="hi-cabeca">
-          <p className="hi-tipo">História com dados</p>
-          <h1>{h.titulo}</h1>
-          <p className="hi-subtitulo">{h.subtitulo}</p>
-          <p className="hi-instrucao" aria-hidden="true">Desça para ler; o gráfico muda a cada passo.</p>
+        <header className="hcn-capa" data-fundo={h.fundo}>
+          <div>
+            <h1>{h.titulo}</h1>
+            <p>{h.subtitulo}</p>
+          </div>
+          <Capa capa={h.capa} pontos={h.miniatura} />
         </header>
 
-        <HistoriaPassos passos={h.passos} />
+        <HistoriaCenas passos={h.passos} fundo={h.fundo} cartoes={h.passos.map((p, k) => cartaoCena(h, p, k))} />
 
-        <footer className="hi-rodape">
-          <TituloSeccao>Os dados desta história</TituloSeccao>
-          <p>Todos os números vêm das séries oficiais do site e atualizam-se sozinhos quando sai um valor novo.</p>
-          <ul className="hi-fontes">
-            {h.fontes.map((f) => <li key={f.href + f.nome}><Link href={f.href}>{f.nome}</Link></li>)}
-          </ul>
-          {outras.length > 0 && (
-            <>
-              <TituloSeccao>Outras histórias</TituloSeccao>
-              <ul className="hi-outras">
-                {outras.map((o) => (
-                  <li key={o.slug}>
-                    <Link href={`/historias/${o.slug}`}>
-                      <IconeTema tema="historias" tamanho={22} />
-                      <span><strong>{o.titulo}</strong><small>{o.resumo}</small></span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+        <Link href={`/historias/${seguinte.slug}`} className="hcn-seguinte" data-fundo={seguinte.fundo}>
+          <span>A história seguinte</span>
+          <strong>{seguinte.titulo}</strong>
+          <Capa capa={seguinte.capa} pontos={seguinte.miniatura} />
+        </Link>
+        <footer className="hcn-fim">
+          <section>
+            <TituloSeccao>Outras histórias</TituloSeccao>
+            <ul className="hcn-outras">
+              {outras.map((o) => <li key={o.slug}><Link href={`/historias/${o.slug}`}><span className="hcn-mini" data-fundo={o.fundo}><Capa capa={o.capa} pontos={o.miniatura} /></span><strong>{o.titulo}</strong></Link></li>)}
+            </ul>
+          </section>
+          <section>
+            <TituloSeccao>Os dados desta história</TituloSeccao>
+            <ul className="hcn-fontes">{h.fontes.map((f) => <li key={f.href + f.nome}><Link href={f.href}>{f.nome}</Link></li>)}</ul>
+          </section>
         </footer>
       </article>
     </Pagina>

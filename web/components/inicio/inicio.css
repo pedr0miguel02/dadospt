@@ -83,12 +83,15 @@
 }
 @keyframes agua-sobe { from { transform: translateY(100%); } } @keyframes agua-onda { to { transform: translateX(-33.334%); } }
 :root[data-theme="dark"] .prt-agua { --azulejo-agua: #2f6fe4; } @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .prt-agua { --azulejo-agua: #2f6fe4; } }
-.prt-tempo { grid-column: span 7; } .prt-politica { grid-column: span 5; } .prt-contas { grid-column: span 7; } .prt-explorar { grid-column: span 5; }
+.prt > .prt-tempo { grid-column: span 7; grid-template-rows: auto 1fr auto auto; align-content: stretch; } .prt-tempo ul { display: grid; align-content: space-between; } .prt-politica { grid-column: span 5; } .prt-contas { grid-column: span 7; } .prt-explorar { grid-column: span 5; }
 .prt-tempo li { display: grid; grid-template-columns: 7.4em 30px minmax(0, 1fr) 2.6em 2.6em; align-items: center; gap: 0 14px; min-height: 44px; font-size: 1.02rem; }
 .prt-tempo i { position: relative; height: 12px; border-radius: 12px; background: var(--pedra); } .prt-tempo i b { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(90deg, #5c98f8, #8fd0d8 34%, #ffd057 68%, #f2793d) var(--x) 0 / var(--w) 100%; }
 .prt-tempo small { font-size: 1rem; color: var(--tinta-3); text-align: right; } .prt-tempo strong { font-size: 1.12rem; letter-spacing: -0.02em; text-align: right; } .prt-tempo .prt-frase { font-size: 0.98rem; line-height: 1.5; color: var(--tinta-2); }
 .prt-hemiciclo { display: block; width: 100%; margin: 10px auto 0; } .prt-hemiciclo circle { transition: opacity 0.16s; } .prt-hemiciclo:hover circle:not(:hover) { opacity: 0.5; }
-.prt-grupos { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 1rem; } .prt-grupos li { display: inline-flex; align-items: center; gap: 8px; } .prt-grupos i { width: 12px; height: 12px; border-radius: 50%; } .prt-politica .prt-mais { align-self: end; }
+.prt-grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; font-size: 1rem; }
+.prt-grupos li { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 0 9px; } .prt-grupos li b { font-variation-settings: "ROND" 100; }
+.prt-grupos li::before, .prt-grupos li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; border-radius: 4px; width: 100%; background: var(--pedra); } .prt-grupos li::after { width: max(4px, calc(var(--v) * 100%)); background: var(--cor); }
+.prt-politica .prt-mais { align-self: end; }
 .prt > .prt-mundo { grid-column: 1 / -1; padding: clamp(54px, 6vw, 88px) 0 clamp(40px, 5vw, 72px); background: none; } .prt-mundo .prt-titulo { font-size: clamp(1.9rem, 4.6vw, 3.75rem); }
 .prt-mundo li a { display: grid; grid-template-columns: 15.5em minmax(0, 1fr) 6.4em; align-items: center; gap: 0 28px; min-height: 58px; border-top: 1px solid var(--linha); color: var(--tinta); text-decoration: none; } .prt-mundo li a:hover .prt-faixa-nome { color: var(--azulejo); }
 .prt-faixa-nome { font-size: 1.08rem; font-weight: 520; letter-spacing: -0.015em; transition: color 0.16s; } .prt-faixa { position: relative; height: 30px; margin: 0 14px; }

@@ -10,7 +10,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { numero } from "@/lib/formato";
 import { corInsignia, tintaInsignia, type LinhaCarris, type Regiao, type ResumoRegiao } from "@/lib/transportesTipos";
 
-import { carregarNomes, carregarPercursos, carregarRegiao, deGraus, lugares, nomeDoPonto, procurarLugares, type DadosRegiao, type Lugar } from "./dadosRegiao";
+import { Alcance } from "./Alcance";
+import { Campo } from "./Campo";
+import { carregarNomes, carregarPercursos, carregarRegiao, deGraus, lugares, nomeDoPonto, procurarLugares, type DadosRegiao } from "./dadosRegiao";
 import { MapaTransportes, type ControloMapa, type Escolha, type QualPonto } from "./MapaTransportes";
 import { criarGrafo, planear, type Grafo, type Opcao, type Ponto } from "./planeador";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -26,69 +28,6 @@ const dataCurta = (iso: string | null) => {
 
 function Insignia({ id, cor }: { id: string; cor: string }) {
   return <b className="tr-insignia" style={{ background: corInsignia(cor), color: tintaInsignia(cor) }}>{id}</b>;
-}
-
-/** Um campo de partida ou de chegada, com sugestões (lugares, paragens, estações) e a escolha no mapa. */
-function Campo({ qual, valor, aoMudar, aoEscolher, sugerir, escolhendo, aoEscolherNoMapa, aoFoco, extra }: {
-  qual: QualPonto;
-  valor: string;
-  aoMudar: (t: string) => void;
-  aoEscolher: (l: Lugar) => void;
-  sugerir: (t: string) => Lugar[];
-  escolhendo: boolean;
-  aoEscolherNoMapa: () => void;
-  aoFoco: () => void;
-  extra?: React.ReactNode;
-}) {
-  const [aberta, setAberta] = useState(false);
-  const [ativa, setAtiva] = useState(0);
-  const lista = useMemo(() => (aberta ? sugerir(valor) : []), [aberta, valor, sugerir]);
-  const id = `tr-sug-${qual}`;
-  const escolher = (l: Lugar) => { aoEscolher(l); setAberta(false); };
-  return (
-    <div className="tr-campo">
-      <span className={`tr-campo-marca tr-marca-${qual}`} aria-hidden="true" />
-      <div className="tr-campo-entrada">
-        <input
-          type="text"
-          role="combobox"
-          aria-label={qual === "origem" ? "Partida" : "Chegada"}
-          aria-expanded={lista.length > 0}
-          aria-controls={id}
-          aria-autocomplete="list"
-          aria-activedescendant={lista.length ? `${id}-${ativa}` : undefined}
-          placeholder={qual === "origem" ? "Partida: lugar, paragem ou estação" : "Chegada: lugar, paragem ou estação"}
-          value={valor}
-          autoComplete="off"
-          spellCheck={false}
-          onFocus={() => { aoFoco(); setAberta(true); }}
-          onBlur={() => setTimeout(() => setAberta(false), 150)}
-          onChange={(e) => { aoMudar(e.target.value); setAberta(true); setAtiva(0); }}
-          onKeyDown={(e) => {
-            if (!lista.length) return;
-            if (e.key === "ArrowDown") { setAtiva((a) => (a + 1) % lista.length); e.preventDefault(); }
-            else if (e.key === "ArrowUp") { setAtiva((a) => (a - 1 + lista.length) % lista.length); e.preventDefault(); }
-            else if (e.key === "Enter") { escolher(lista[Math.min(ativa, lista.length - 1)]); e.preventDefault(); }
-            else if (e.key === "Escape") setAberta(false);
-          }}
-        />
-        {lista.length > 0 && (
-          <ul id={id} role="listbox" className="tr-sugestoes" aria-label="Sugestões">
-            {lista.map((l, k) => (
-              <li key={l.chave} id={`${id}-${k}`} role="option" aria-selected={k === ativa} onMouseDown={(e) => { e.preventDefault(); escolher(l); }}>
-                <b>{l.nome}</b><small>{l.detalhe}</small>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {extra}
-      <button type="button" className="tr-no-mapa" aria-pressed={escolhendo} onClick={aoEscolherNoMapa} title="Escolher no mapa">
-        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="8" cy="6.5" r="1.8" fill="currentColor" /></svg>
-        <span>No mapa</span>
-      </button>
-    </div>
-  );
 }
 
 export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao> }) {
@@ -393,6 +332,8 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         ))}
       </div>
 
+      <Alcance dados={dados} erro={erro} preparar={prepararGrafo} sugerir={sugerir} pedirNomes={pedirNomes} aoIr={(de, para) => { definir("origem", de); definir("destino", para); verMapa(); }} />
+
       <section className="tr-agora" aria-label={`As redes de ${resumo.nome} em números`}>
         <dl className="tr-contas">
           {autocarros && <div><dt>Linhas de autocarro<small>{autocarros.nome}</small></dt><dd>{numero(autocarros.linhas, 0)}</dd></div>}
@@ -518,7 +459,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
       <div className="tr-grelha">
         {resumo.metro.length > 0 && metro && (
-          <section aria-labelledby="tr-metro-t">
+          <section aria-labelledby="tr-metro-t" className="tr-metro-seccao">
             <TituloSeccao id="tr-metro-t">As linhas do {metro.nome}</TituloSeccao>
             <p className="tr-sub">Os terminais, a extensão e as estações de cada linha.</p>
             <ol className="tr-linhas tr-metro">
@@ -527,7 +468,8 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                   <button type="button" onClick={() => escolherLinha(1, l[0], true)} aria-pressed={escolha?.tipo === "linha" && escolha.rede === 1 && escolha.id === l[0]}>
                     <Insignia id={l[0]} cor={l[2]} />
                     <span className="tr-linha-nome">{l[1].replace(/^Linha [^:]+: /, "")}<small>{numero(l[3], 1)} km</small></span>
-                    <span className="tr-linha-n">{numero(l[5], 0)}</span>
+                    <span className="tr-estacoes" aria-hidden="true" style={{ "--c": corInsignia(l[2]) } as React.CSSProperties}>{Array.from({ length: l[5] }, (_, k) => <i key={k} style={{ "--i": k } as React.CSSProperties} />)}</span>
+                    <span className="tr-linha-n">{numero(l[5], 0)}<small> estações</small></span>
                   </button>
                 </li>
               ))}
@@ -589,9 +531,9 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         )}
 
         {resumo.porMunicipio.length > 0 && (
-          <section aria-labelledby="tr-mun-t">
+          <section aria-labelledby="tr-mun-t" className="tr-mun-seccao">
             <TituloSeccao id="tr-mun-t">Por município</TituloSeccao>
-            <p className="tr-sub">{autocarros?.nome}: paragens e linhas que lá param. Toque num município para o ver no mapa.</p>
+            <p className="tr-sub">{autocarros?.nome}: paragens (nas barras) e linhas que lá param (à direita). Toque num município para o ver no mapa.</p>
             <ol className="tr-municipios">
               <li className="tr-mun-cabeca" aria-hidden="true"><span /><span>Paragens</span><span>Linhas</span></li>
               {resumo.porMunicipio.map((m) => (

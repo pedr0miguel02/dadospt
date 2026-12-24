@@ -33,6 +33,7 @@ export default function DiasParaOEstado() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="dia-fiscal" tamanho={72} classe="tema-icone" />
           <h1>Até que dia trabalho para o Estado?</h1>
           <p className="tema-resumo">
             Se tudo o que ganho num ano fosse primeiro para os impostos e as contribuições, até que dia trabalharia só para os pagar?

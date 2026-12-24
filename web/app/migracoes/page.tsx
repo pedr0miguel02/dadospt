@@ -142,7 +142,7 @@ export default async function Migracoes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="populacao" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="migracoes" tamanho={72} classe="tema-icone" />
           <h1>Migrações</h1>
           <p className="tema-resumo">
             Quantos estrangeiros vivem em Portugal e de onde vêm, porque têm autorização de residência, quem chegou, quem passou a ser

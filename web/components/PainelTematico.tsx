@@ -91,7 +91,7 @@ export function PainelTematico({ id }: { id: string }) {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema={p.tema} tamanho={56} classe="tema-icone" />
+          <IconeTema tema={id === "habitacao" ? "habitacao" : id} tamanho={72} classe="tema-icone" />
           <h1>{p.titulo}</h1>
           <p className="tema-resumo">{p.resumo} Cada cartão abre a página do indicador, com todos os valores e a explicação.</p>
         </header>

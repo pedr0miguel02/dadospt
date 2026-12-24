@@ -62,7 +62,7 @@ export default function Mundo() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="mundo" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="mundo" tamanho={72} classe="tema-icone" />
           <h1>Portugal no mundo</h1>
           <p className="tema-resumo">
             Onde fica Portugal entre os {nPaises} países do mundo em {leves.length} indicadores: o nível de vida, o trabalho, as pessoas, a

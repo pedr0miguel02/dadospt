@@ -1,196 +1,160 @@
 "use client";
 
 /**
- * Os hospitais do SNS perto de si: um mapa com as instituições (hospitais e unidades locais de
- * saúde), pintadas pelo indicador escolhido; a ficha de uma instituição, com o lugar que ocupa em
- * cada indicador entre todas (a "impressão digital" dos cinco indicadores); as mais perto de quem
- * está a ver (a localização só se usa no navegador); e a lista de todas pelo indicador escolhido.
+ * Os hospitais do SNS, um a um: o escolhido aparece como um edifício com cem janelas, acesas tantas quantas as camas ocupadas em cada
+ * cem, com o que fez em cada ano; por baixo, o lugar dele entre todos em cada indicador de acesso, o mapa e a lista. A página abre num
+ * hospital à sorte, e o mais perto de quem vê encontra-se com a localização, que só se usa no navegador.
  */
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
+import { Info } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
-import type { IndicadorHospital, Instituicao } from "@/lib/hospitais";
+import { Rolo } from "@/components/Rolo";
+import { TituloSeccao } from "@/components/TituloSeccao";
 import { numero } from "@/lib/formato";
+import type { IndicadorHospital, Instituicao } from "@/lib/hospitais";
+import type { FichaHospital, MedidaHospital } from "@/lib/hospitaisTipos";
 import { caixaDe, LUGARES_PONTOS } from "@/lib/lugaresMapa";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
-import { CampoEscolha, PainelFiltros } from "@/components/filtros/Filtros";
-import { TituloSeccao } from "@/components/TituloSeccao";
+import { periodoCurto } from "@/lib/periodos";
+import { useLargura } from "@/lib/useLargura";
 
-const REGIOES: Record<string, string> = { LVT: "Lisboa e Vale do Tejo" };
-const regiao = (r: string) => REGIOES[r] ?? r;
-const curto = (n: string) => n.replace(/^Unidade Local de Saúde/, "ULS").replace(/^Instituto Português Oncologia/, "IPO");
-const valorTxt = (v: number, i: IndicadorHospital) => `${numero(v, i.casas)}${i.unidade === "%" ? " %" : ` ${i.unidade}`}`;
+import "@/app/historias/historias.css";
+
+const REGIOES: Record<string, string> = { LVT: "Lisboa e Vale do Tejo" }, regiao = (r: string) => REGIOES[r] ?? r;
+const curto = (n: string) => n.replace(/^Unidade Local de Saúde/, "ULS").replace(/^Instituto Português Oncologia F\. Gentil - /, "IPO ").replace("IPO Centro", "IPO Coimbra").replace(/^IPO (\w+)$/, "IPO de $1").replace("IPO de Porto", "IPO do Porto");
+const valorTxt = (v: number, i: IndicadorHospital) => `${numero(v, i.casas)}${i.unidade === "%" ? " %" : ` ${i.unidade}`}`;
 const CAIXA = { placeholder: "Escreva ou escolha um hospital", abrir: "Abrir a lista de hospitais", fechar: "Fechar a lista de hospitais", vazio: "Nenhum hospital com esse nome." };
-function km(a: [number, number], b: [number, number]) {
-  const r = Math.PI / 180;
-  const dlat = (b[0] - a[0]) * r, dlon = (b[1] - a[1]) * r;
-  const h = Math.sin(dlat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dlon / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(h));
+function km(a: [number, number], b: [number, number]) { const r = Math.PI / 180, dlat = (b[0] - a[0]) * r, dlon = (b[1] - a[1]) * r, h = Math.sin(dlat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dlon / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); }
+
+/** Do melhor para o pior (ou do mais alto para o mais baixo), com o lugar (os empates partilham-no) e o grupo de cor. */
+function ordenar(l: Instituicao[], i: IndicadorHospital) {
+  const menos = i.polaridade === "menos_melhor", xs = l.filter((x) => x.v[i.id] !== undefined).sort((a, b) => (menos ? a.v[i.id] - b.v[i.id] : b.v[i.id] - a.v[i.id]));
+  return xs.map((x, k) => ({ x, lugar: 1 + xs.filter((y) => (menos ? y.v[i.id] < x.v[i.id] : y.v[i.id] > x.v[i.id])).length, grupo: Math.min(4, Math.floor((k * 5) / xs.length)) }));
 }
 
-/** As instituições de um indicador, da melhor para a pior (ou da mais alta para a mais baixa), com o lugar e o grupo de cor. */
-function ordenar(instituicoes: Instituicao[], i: IndicadorHospital) {
-  const xs = instituicoes.filter((x) => x.v[i.id] !== undefined)
-    .sort((a, b) => (i.polaridade === "menos_melhor" ? a.v[i.id] - b.v[i.id] : b.v[i.id] - a.v[i.id]));
-  const melhor = (a: number, b: number) => (i.polaridade === "menos_melhor" ? a < b : a > b);
-  return xs.map((x, k) => ({
-    x,
-    // Empates partilham o lugar
-    lugar: 1 + xs.filter((y) => melhor(y.v[i.id], x.v[i.id])).length,
-    grupo: Math.min(4, Math.floor((k * 5) / xs.length)),
-  }));
-}
-
-function Ficha({ inst, d, indicadores, ordens, ativo, onIndicador }: {
-  inst: Instituicao; d?: number; indicadores: IndicadorHospital[]; ordens: Record<string, ReturnType<typeof ordenar>>; ativo: string; onIndicador: (id: string) => void;
-}) {
+/* As cem janelas, por uma ordem que parece ao acaso mas é sempre a mesma */
+const JANELAS = Array.from({ length: 100 }, (_, i) => i).sort((a, b) => ((a * 61 + 17) % 101) - ((b * 61 + 17) % 101));
+/** O edifício: dez andares de dez janelas; as acesas são as camas ocupadas em cada cem, e as vermelhas as que passam da lotação. */
+function Edificio({ ocupacao }: { ocupacao: number | undefined }) {
+  const v = ocupacao ?? 0, acesas = new Set(JANELAS.slice(0, Math.round(Math.min(100, v)))), extra = new Set(JANELAS.slice(0, Math.max(0, Math.round(v - 100))));
   return (
-    <article className="hs-ficha" aria-label={`Ficha de ${inst.n}`}>
-      <header className="hs-ficha-cabeca">
-        <h2>{inst.n}</h2>
-        <p>{regiao(inst.r)}{d !== undefined ? `, a ${numero(d, d < 10 ? 1 : 0)} km de si` : ""}</p>
-      </header>
-      <ul className="hs-digital">
-        {indicadores.map((ind) => {
-          const ord = ordens[ind.id];
-          const eu = ord.find((o) => o.x.n === inst.n);
-          return (
-            <li key={ind.id}>
-              <button type="button" className="hs-digital-linha" aria-pressed={ind.id === ativo} onClick={() => onIndicador(ind.id)}>
-                <span className="hs-digital-nome">{ind.nome}</span>
-                <span className="hs-digital-valor">{eu ? valorTxt(eu.x.v[ind.id], ind) : "Sem dados"}</span>
-                <span className="hs-tiras" data-pol={ind.polaridade} aria-hidden="true">
-                  {ord.map((o) => <i key={o.x.n} data-g={o.grupo} data-eu={o.x.n === inst.n || undefined} />)}
-                </span>
-                <span className="hs-digital-lugar">
-                  {eu ? (ind.polaridade === "neutra" ? `${eu.lugar}.º mais alto de ${ord.length}` : `${eu.lugar}.º de ${ord.length}`) : ""}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="hs-ficha-nota">Cada tira tem uma marca por instituição, da melhor à esquerda para a pior à direita; na ocupação, da mais alta para a mais baixa.</p>
-    </article>
+    <svg className="ho-edificio" viewBox="0 0 440 470" role="img" aria-label={ocupacao === undefined ? "Sem dados da ocupação das camas" : `${numero(v, 1)} % das camas do internamento ocupadas`}>
+      <circle className="ho-lua" cx={410} cy={46} r={24} /><path className="ho-chao" d="M0 456H440" />
+      <rect className="ho-ala" x={14} y={302} width={56} height={154} rx={10} /><rect className="ho-ala" x={370} y={262} width={56} height={194} rx={10} />
+      {[0, 1, 2, 3].map((k) => <rect key={k} className="ho-alaj" x={30} y={322 + k * 30} width={24} height={14} rx={4} />)}{[0, 1, 2, 3, 4].map((k) => <rect key={k} className="ho-alaj" x={386} y={284 + k * 32} width={24} height={14} rx={4} />)}
+      <rect className="ho-torre" x={62} y={74} width={316} height={382} rx={20} />
+      <g className="ho-cruz"><rect x={190} y={12} width={60} height={62} rx={14} /><path d="M220 25v36M202 43h36" /></g>
+      {Array.from({ length: 100 }, (_, i) => <rect key={i} className="ho-janela" x={77 + (i % 10) * 29.2} y={92 + Math.floor(i / 10) * 30.5} width={21} height={21} rx={5.5} data-luz={extra.has(i) ? "extra" : acesas.has(i) ? "sim" : undefined} style={{ transitionDelay: `${JANELAS.indexOf(i) * 9}ms` }} />)}
+      <path className="ho-porta" d="M190 456v-34a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v34z" />
+      <g className="ho-ambulancia"><path className="ho-carro" d="M0 26V8a8 8 0 0 1 8-8h40v26zM48 6h12a8 8 0 0 1 7 4l7 10a6 6 0 0 1 1 3v3H48z" /><path className="ho-sinal" d="M24 6v13M17.5 12.5h13" /><circle cx={16} cy={27} r={6.5} /><circle cx={58} cy={27} r={6.5} /></g>
+    </svg>
+  );
+}
+
+const ANUAIS: [MedidaHospital, string, number][] = [["urgencias", "atendimentos na urgência", 0], ["consultas", "consultas", 0], ["cirurgias", "cirurgias", 0], ["partos", "partos", 0]], MENSAIS: [MedidaHospital, string][] = [["trabalhadores", "trabalhadores"], ["espera", "pessoas à espera de cirurgia"], ["divida", "de dívida vencida a fornecedores"]];
+function Barras({ l, nome }: { l: [string, number][]; nome: string }) {
+  const [sobre, setSobre] = useState<number | null>(null), max = Math.max(...l.map((x) => x[1])), k = sobre ?? l.length - 1;
+  return (
+    <li>
+      <p><b><Rolo key={sobre === null ? "u" : "s"} texto={numero(l[k][1], 0)} sempre={sobre === null} /></b><span>{nome}<time>{l[k][0]}</time></span></p>
+      <div className="ho-barras" onPointerLeave={() => setSobre(null)} aria-hidden="true">{l.map(([a, v], i) => <i key={a} data-k={i === k ? "" : undefined} onPointerEnter={() => setSobre(i)} onPointerDown={() => setSobre(i)}><em style={{ height: `${Math.max(3, (v / max) * 100)}%` }} /></i>)}</div>
+    </li>
+  );
+}
+function Linha({ l, nome, euros }: { l: [string, number][]; nome: string; euros?: boolean }) {
+  const max = Math.max(...l.map((x) => x[1]), 1), min = euros ? 0 : Math.min(...l.map((x) => x[1])) * 0.92, [sobre, setSobre] = useState<number | null>(null), k = sobre ?? l.length - 1, X = (i: number) => (i / (l.length - 1)) * 200, Y = (v: number) => 58 - ((v - min) / (max - min || 1)) * 52, d = l.map(([, v], i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+  return (
+    <li>
+      <p><b>{euros ? (l[k][1] ? `${numero(l[k][1], l[k][1] < 10 ? 2 : 1)} M€` : "0 €") : numero(l[k][1], 0)}</b><span>{nome}<time>{periodoCurto(l[k][0], "mensal")}</time></span></p>
+      {l.length > 2 && <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" onPointerMove={(e) => { const b = e.currentTarget.getBoundingClientRect(); setSobre(Math.max(0, Math.min(l.length - 1, Math.round(((e.clientX - b.left) / b.width) * (l.length - 1))))); }} onPointerLeave={() => setSobre(null)}><path className="ho-area" d={`${d}L200 60L0 60Z`} /><path className="ho-traco" d={d} vectorEffect="non-scaling-stroke" />{sobre !== null && <path className="ho-guia" d={`M${X(k)} 0V60`} vectorEffect="non-scaling-stroke" />}</svg>}
+    </li>
+  );
+}
+
+/** Todos os hospitais numa linha, cada um no seu valor; o escolhido em grande. */
+function Enxame({ ind, ordem, escolhida, aoEscolher }: { ind: IndicadorHospital; ordem: ReturnType<typeof ordenar>; escolhida: string; aoEscolher: (n: string) => void }) {
+  const [caixa, W] = useLargura<HTMLDivElement>(700), R = W < 480 ? 6 : 8, v = ordem.map((o) => o.x.v[ind.id]), a = Math.min(...v), b = Math.max(...v), inv = ind.polaridade === "menos_melhor", x = (n: number) => { const t = (n - a) / (b - a || 1); return R + 6 + (inv ? 1 - t : t) * (W - 2 * R - 12); }, postos: { x: number; y: number }[] = [];
+  const eu = ordem.find((o) => o.x.n === escolhida), px = eu ? x(eu.x.v[ind.id]) : 0;
+  const pontos = [...ordem].sort((p, q) => x(p.x.v[ind.id]) - x(q.x.v[ind.id])).map((o) => { const X = x(o.x.v[ind.id]); let y = 0; for (let k = 0; ; k++) { y = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (R * 0.75); if (k > 40 || postos.every((p) => (p.x - X) ** 2 + (p.y - y) ** 2 >= (2 * R + 1) ** 2)) break; } postos.push({ x: X, y }); return { o, X, y }; }), A = Math.max(84, 2 * Math.max(...postos.map((p) => Math.abs(p.y))) + 2 * R + 12);
+  return (
+    <li data-pol={ind.polaridade}>
+      <div className="ho-enx-cabeca"><h3>{ind.nome}<Info sobre={ind.nome.toLowerCase()}>{ind.descricao}</Info></h3><p>{eu ? <><b>{valorTxt(eu.x.v[ind.id], ind)}</b> {ind.polaridade === "neutra" ? `${eu.lugar}.º mais alto de ${ordem.length}` : `${eu.lugar}.º melhor de ${ordem.length}`}</> : "Sem dados"}</p></div>
+      <div ref={caixa}>
+        <svg data-denso width={W} height={A + 22} viewBox={`0 0 ${W} ${A + 22}`} role="group" aria-label={`${ind.nome}: os ${ordem.length} hospitais`}>
+          <path className="eixo" d={`M0 ${A / 2}H${W}`} />
+          {pontos.map(({ o, X, y }) => { const sel = o.x.n === escolhida; return !sel && <circle key={o.x.n} cx={X} cy={A / 2 + y} r={R} data-g={o.grupo} data-dica={`${curto(o.x.n)}\n${valorTxt(o.x.v[ind.id], ind)}`} onClick={() => aoEscolher(o.x.n)} />; })}
+          {eu && <g className="eu" style={{ transform: `translateX(${px}px)` }}><path d={`M0 8V${A - 8}`} /><circle cx={0} cy={A / 2} r={R * 1.75} /></g>}
+          <text x={0} y={A + 14}>{valorTxt(inv ? b : a, ind)}</text><text x={W} y={A + 14} textAnchor="end">{valorTxt(inv ? a : b, ind)}</text>
+          {ind.polaridade !== "neutra" && W > 420 && <text className="melhor" x={W / 2} y={A + 14} textAnchor="middle">melhor para a direita</text>}
+        </svg>
+      </div>
+    </li>
   );
 }
 
 export function Hospitais({ indicadores, instituicoes }: { indicadores: IndicadorHospital[]; instituicoes: Instituicao[] }) {
-  const [id, setId] = useState(indicadores[0].id);
-  const [escolhida, setEscolhida] = useState<string>("");
-  const [onde, setOnde] = useState<[number, number] | null>(null);
-  const [aLocalizar, setALocalizar] = useState(false);
-  const [aviso, setAviso] = useState("");
-  const [sobre, setSobre] = useState<string | null>(null);
-  const [reg, setReg] = useState("");
-  const i = indicadores.find((x) => x.id === id) ?? indicadores[0];
-
-  const ordens = useMemo(() => Object.fromEntries(indicadores.map((ind) => [ind.id, ordenar(instituicoes, ind)])), [indicadores, instituicoes]);
-  const ordem = ordens[i.id];
-  const grupo = useMemo(() => new Map(ordem.map((o) => [o.x.n, o.grupo])), [ordem]);
-  const perto = useMemo(() => onde ? instituicoes.map((x) => ({ x, d: km(onde, [x.lat, x.lon]) })).sort((a, b) => a.d - b.d).slice(0, 4) : [], [onde, instituicoes]);
-  const max = Math.max(...ordem.map((o) => o.x.v[i.id]), 1);
+  const [id, setId] = useState(indicadores[0].id), [escolhida, setEscolhida] = useState(instituicoes[0].n), [onde, setOnde] = useState<[number, number] | null>(null), [aLocalizar, setALocalizar] = useState(false), [aviso, setAviso] = useState(""), [fichas, setFichas] = useState<Map<string, FichaHospital["m"]> | null>(null);
+  const i = indicadores.find((x) => x.id === id) ?? indicadores[0], sorte = useCallback(() => setEscolhida((e) => { const l = instituicoes.filter((x) => x.n !== e); return l[Math.floor(Math.random() * l.length)].n; }), [instituicoes]);
+  useEffect(() => { sorte(); let vivo = true; fetch("/dados/hospitais.json").then((r) => r.json()).then((d: FichaHospital[]) => { if (vivo) setFichas(new Map(d.map((x) => [x.n, x.m]))); }).catch(() => {}); return () => { vivo = false; }; }, [sorte]);
+  const ordens = useMemo(() => Object.fromEntries(indicadores.map((ind) => [ind.id, ordenar(instituicoes, ind)])), [indicadores, instituicoes]), ordem = ordens[i.id], grupo = useMemo(() => new Map(ordem.map((o) => [o.x.n, o.grupo])), [ordem]);
+  const perto = useMemo(() => (onde ? instituicoes.map((x) => ({ x, d: km(onde, [x.lat, x.lon]) })).sort((a, b) => a.d - b.d).slice(0, 4) : []), [onde, instituicoes]), max = Math.max(...ordem.map((o) => o.x.v[i.id]), 1);
   const opcoes: OpcaoPais[] = useMemo(() => [...instituicoes].sort((a, b) => a.n.localeCompare(b.n, "pt")).map((x) => ({ valor: x.n, rotulo: curto(x.n), grupo: regiao(x.r) })), [instituicoes]);
-
   const localizar = () => {
     if (!navigator.geolocation) { setAviso("Este navegador não dá a localização."); return; }
     setALocalizar(true); setAviso("");
-    navigator.geolocation.getCurrentPosition(
-      (p) => {
-        const o: [number, number] = [p.coords.latitude, p.coords.longitude];
-        setOnde(o);
-        const mais = [...instituicoes].sort((a, b) => km(o, [a.lat, a.lon]) - km(o, [b.lat, b.lon]))[0];
-        if (mais) setEscolhida(mais.n);
-        setALocalizar(false);
-      },
-      () => { setAviso("Não foi possível saber a localização. Escolha um hospital na lista."); setALocalizar(false); },
-      { timeout: 10000, maximumAge: 300000 },
-    );
+    navigator.geolocation.getCurrentPosition((p) => { const o: [number, number] = [p.coords.latitude, p.coords.longitude]; setOnde(o); const mais = [...instituicoes].sort((a, b) => km(o, [a.lat, a.lon]) - km(o, [b.lat, b.lon]))[0]; if (mais) setEscolhida(mais.n); setALocalizar(false); }, () => { setAviso("Não foi possível saber a localização. Escolha um hospital na lista."); setALocalizar(false); }, { timeout: 10000, maximumAge: 300000 });
   };
-  const inst = instituicoes.find((x) => x.n === escolhida) ?? null;
-  const dEscolhida = inst && onde ? km(onde, [inst.lat, inst.lon]) : undefined;
-  const ativo = sobre ? instituicoes.find((x) => x.n === sobre) : null;
-  const ondeXY = onde ? ponto("11", onde[0], onde[1]) : null;
-  const pertoSet = new Set(perto.map((p) => p.x.n));
-  // Com a localização, o mapa aproxima-se de quem vê e das instituições mais perto
-  const foco = useMemo(
-    () => (onde ? caixaDe([ponto("11", onde[0], onde[1]), ...perto.slice(0, 2).map((p) => ponto("11", p.x.lat, p.x.lon))]) : null),
-    [onde, perto],
-  );
+  const inst = instituicoes.find((x) => x.n === escolhida) ?? instituicoes[0], m = fichas?.get(inst.n), ondeXY = onde ? ponto("11", onde[0], onde[1]) : null, eu = ponto("11", inst.lat, inst.lon);
+  const foco = useMemo(() => (onde ? caixaDe([ponto("11", onde[0], onde[1]), ...perto.slice(0, 2).map((p) => ponto("11", p.x.lat, p.x.lon))]) : null), [onde, perto]);
+  // No mapa, a área de cada ponto é a dos atendimentos na urgência no último ano (os IPO não têm urgência)
+  const tamanho = useMemo(() => { const v = new Map(instituicoes.map((x) => [x.n, fichas?.get(x.n)?.urgencias?.at(-1)?.[1] ?? 0])), t = Math.max(...v.values(), 1); return (n: string) => 4 + 9 * Math.sqrt((v.get(n) ?? 0) / t); }, [fichas, instituicoes]);
 
   return (
-    <div className="hs" data-pol={i.polaridade}>
-      <div className="hs-chips" role="group" aria-label="Indicador">
-        {indicadores.map((x) => <button key={x.id} type="button" className="chip" aria-pressed={x.id === i.id} onClick={() => setId(x.id)}>{x.nome}</button>)}
-      </div>
-      <p className="hs-descricao">{i.descricao}</p>
-
-      <div className="hs-corpo">
-        <figure className="hs-mapa">
-          <MapaZoom vista={[292, 12, 340, 616]} max={10} foco={foco} lugares={LUGARES_PONTOS} role="img" aria-label={`${i.nome} em ${ordem.length} hospitais e unidades locais de saúde do SNS`}>
-            <path className="hs-terra" d={MAPA_TEMPO.continente.d} />
-            {inst && ondeXY && (() => { const [x, y] = ponto("11", inst.lat, inst.lon); return <line x1={ondeXY[0]} y1={ondeXY[1]} x2={x} y2={y} className="hs-linha" />; })()}
-            {ordem.map(({ x }) => {
-              const [cx, cy] = ponto("11", x.lat, x.lon);
-              const sel = x.n === escolhida;
-              return (
-                <g key={x.n} className="hs-ponto" data-sel={sel || undefined} onPointerEnter={() => setSobre(x.n)} onPointerLeave={() => setSobre(null)} onClick={() => setEscolhida(x.n)}>
-                  {sel && <circle cx={cx} cy={cy} r={13} className="hs-aura" />}
-                  <circle cx={cx} cy={cy} r={sel || sobre === x.n ? 8 : pertoSet.has(x.n) ? 7 : 6} data-g={grupo.get(x.n)} data-perto={pertoSet.has(x.n) || undefined} />
-                </g>
-              );
-            })}
-            {ondeXY && <circle cx={ondeXY[0]} cy={ondeXY[1]} r={5} className="hs-eu" />}
-          </MapaZoom>
-          <figcaption>
-            <span className="hs-dica" aria-live="polite">
-              {ativo && ativo.v[i.id] !== undefined ? <><strong>{ativo.n}</strong> {valorTxt(ativo.v[i.id], i)}</> : "Carregue numa instituição para ver a sua ficha."}
-            </span>
-            <span className="hs-legenda"><i data-g="0" />{i.polaridade === "neutra" ? "Mais alto" : "Melhor"}<i data-g="1" /><i data-g="2" /><i data-g="3" /><i data-g="4" />{i.polaridade === "neutra" ? "Mais baixo" : "Pior"}</span>
-          </figcaption>
+    <div className="ho" data-pol={i.polaridade}>
+      <div className="ho-palco" data-fundo="marinho">
+        <div className="ho-escolha" data-sem-imagem>
+          <EscolherPais opcoes={opcoes} valor={escolhida} onEscolher={(v) => { if (v) setEscolhida(v); }} rotulo="Hospital ou unidade local de saúde" textos={CAIXA} classe="escolher-coluna" />
+          <button type="button" onClick={localizar} disabled={aLocalizar}><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3.2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7.5" /></svg>{aLocalizar ? "A localizar…" : "O mais perto de mim"}</button>
+          <button type="button" onClick={sorte}><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h3.5c5 0 6 12 11 12H21M3 18h3.5c1.8 0 3-1.5 4-3.4M13.5 9.2C14.5 7.3 15.7 6 17.5 6H21M18 3l3 3-3 3M18 15l3 3-3 3" /></svg>Outro</button>
+          {aviso && <p>{aviso}</p>}
+          {perto.length > 0 && <div className="ho-perto" role="group" aria-label="Os mais perto de si">{perto.map((p) => <button key={p.x.n} type="button" aria-pressed={p.x.n === escolhida} onClick={() => setEscolhida(p.x.n)}>{curto(p.x.n)}<small>{numero(p.d, p.d < 10 ? 1 : 0)} km</small></button>)}</div>}
+        </div>
+        <div className="ho-nome" key={inst.n}><h2>{curto(inst.n)}</h2><p>{regiao(inst.r)}{onde ? `, a ${numero(km(onde, [inst.lat, inst.lon]), 0)} km de si` : ""}</p></div>
+        <figure className="ho-camas">
+          <Edificio ocupacao={inst.v.ocupacao} />
+          <figcaption>{inst.v.ocupacao !== undefined ? <><b><Rolo texto={numero(inst.v.ocupacao, 0)} sempre /> em cada 100</b> camas do internamento ocupadas, em média. Cada janela acesa é uma.{inst.v.ocupacao > 100 && " As vermelhas passam da lotação."}</> : "Sem dados da ocupação."}</figcaption>
         </figure>
+        <ul className="ho-numeros" key={`n${inst.n}${m ? 1 : 0}`}>
+          {m ? <>{ANUAIS.map(([k, nome]) => m[k] && <Barras key={k} l={m[k]!} nome={nome} />)}{MENSAIS.map(([k, nome]) => m[k] && <Linha key={k} l={m[k]!} nome={nome} euros={k === "divida"} />)}</> : Array.from({ length: 6 }, (_, k) => <li key={k} className="ho-espera" />)}
+        </ul>
+      </div>
 
-        <div className="hs-painel">
-          <div className="hs-onde">
-            <button type="button" className="hs-localizar" onClick={localizar} disabled={aLocalizar}>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="3.2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7.5" /></svg>
-              {aLocalizar ? "A localizar…" : onde ? "Atualizar a localização" : "O hospital mais perto de mim"}
-            </button>
-            <span className="hs-ou">ou</span>
-            <EscolherPais opcoes={opcoes} valor={escolhida} onEscolher={setEscolhida} rotulo="Hospital ou unidade local de saúde" textos={CAIXA} classe="escolher-coluna" />
-            {aviso && <p className="hs-aviso">{aviso}</p>}
-            {perto.length > 0 && (
-              <div className="hs-perto" role="group" aria-label="Os mais perto de si">
-                {perto.map((p) => (
-                  <button key={p.x.n} type="button" aria-pressed={p.x.n === escolhida} onClick={() => setEscolhida(p.x.n)}>
-                    {curto(p.x.n)}<small>{numero(p.d, p.d < 10 ? 1 : 0)} km</small>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+      <section className="ho-lugares" aria-labelledby="ho-lugares">
+        <TituloSeccao id="ho-lugares">{curto(inst.n)} entre os {instituicoes.length}<Info sobre="os pontos">Cada ponto é um hospital ou unidade local de saúde, no lugar do seu valor. As cores dividem-nos em cinco grupos do mesmo tamanho, do melhor para o pior; na ocupação, que não tem melhor nem pior, do mais alto para o mais baixo.</Info></TituloSeccao>
+        <ul>{indicadores.map((ind) => <Enxame key={ind.id} ind={ind} ordem={ordens[ind.id]} escolhida={inst.n} aoEscolher={setEscolhida} />)}</ul>
+      </section>
 
-          {inst && <Ficha inst={inst} d={dEscolhida} indicadores={indicadores} ordens={ordens} ativo={i.id} onIndicador={setId} />}
-
-          <TituloSeccao base="hs-titulo">{i.nome}: {i.polaridade === "neutra" ? "do mais alto para o mais baixo" : "do melhor para o pior"}</TituloSeccao>
-          <PainelFiltros rotulo="Filtrar a lista" escolhidos={reg ? [{ chave: "reg", texto: regiao(reg), tirar: () => setReg("") }] : []}>
-            <CampoEscolha rotulo="Região de saúde" valor={reg} opcoes={[{ valor: "", rotulo: "Todas" }, ...[...new Set(instituicoes.map((x) => x.r))].sort((a, b) => regiao(a).localeCompare(regiao(b), "pt")).map((r) => ({ valor: r, rotulo: regiao(r), quantos: ordem.filter((o) => o.x.r === r).length }))]} aoMudar={setReg} />
-          </PainelFiltros>
-          <ol className="hs-lista">
-            {ordem.filter((o) => !reg || o.x.r === reg).map(({ x, lugar, grupo: g }) => (
-              <li key={x.n} data-sel={x.n === escolhida || undefined} data-perto={pertoSet.has(x.n) || undefined}>
-                <button type="button" onClick={() => setEscolhida(x.n)} onPointerEnter={() => setSobre(x.n)} onPointerLeave={() => setSobre(null)}>
-                  <span className="hs-n">{lugar}</span>
-                  <span className="hs-nome" title={x.n}>{curto(x.n)}<small>{regiao(x.r)}</small></span>
-                  <span className="hs-pista" aria-hidden="true"><span data-g={g} style={{ width: `${(x.v[i.id] / max) * 100}%` }} /></span>
-                  <span className="hs-valor">{numero(x.v[i.id], i.casas)}</span>
-                </button>
-              </li>
-            ))}
+      <section className="ho-pais" aria-labelledby="ho-pais">
+        <TituloSeccao id="ho-pais">Todos no mapa</TituloSeccao>
+        <div className="hs-chips" role="group" aria-label="Indicador" data-sem-imagem>{indicadores.map((x) => <button key={x.id} type="button" className="chip" aria-pressed={x.id === i.id} onClick={() => setId(x.id)}>{x.nome}</button>)}</div>
+        <div className="ho-dois">
+          <figure className="hs-mapa">
+            <MapaZoom vista={[292, 12, 340, 616]} max={10} foco={foco} lugares={LUGARES_PONTOS} role="img" aria-label={`${i.nome} em ${ordem.length} hospitais e unidades locais de saúde do SNS`}>
+              <path className="hs-terra" d={MAPA_TEMPO.continente.d} />
+              {ondeXY && <line x1={ondeXY[0]} y1={ondeXY[1]} x2={eu[0]} y2={eu[1]} className="hs-linha" />}
+              {[...ordem].sort((a, b) => tamanho(b.x.n) - tamanho(a.x.n)).map(({ x }) => { const [cx, cy] = ponto("11", x.lat, x.lon); return <circle key={x.n} cx={cx} cy={cy} r={tamanho(x.n)} data-g={grupo.get(x.n)} data-sel={x.n === inst.n ? "" : undefined} data-dica={`${curto(x.n)}\n${i.nome}: ${valorTxt(x.v[i.id], i)}`} onClick={() => setEscolhida(x.n)} />; })}
+              <circle cx={eu[0]} cy={eu[1]} r={tamanho(inst.n) + 4} className="hs-aura" />
+              {ondeXY && <circle cx={ondeXY[0]} cy={ondeXY[1]} r={5} className="hs-eu" />}
+            </MapaZoom>
+            <figcaption><span className="hs-legenda"><i data-g="0" />{i.polaridade === "neutra" ? "Mais alto" : "Melhor"}<i data-g="1" /><i data-g="2" /><i data-g="3" /><i data-g="4" />{i.polaridade === "neutra" ? "Mais baixo" : "Pior"}</span><span>A área do ponto é a dos atendimentos na urgência.</span></figcaption>
+          </figure>
+          <ol className="ho-lista">
+            {ordem.map(({ x, lugar, grupo: g }) => <li key={x.n}><button type="button" aria-pressed={x.n === inst.n} onClick={() => setEscolhida(x.n)}><i data-g={g} style={{ width: `${(x.v[i.id] / max) * 100}%` }} /><small>{lugar}</small><span>{curto(x.n)}</span><b>{valorTxt(x.v[i.id], i)}</b></button></li>)}
           </ol>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

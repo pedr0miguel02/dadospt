@@ -104,7 +104,8 @@
 
 /* Portugal na UE */
 .an-europa { display: grid; gap: 24px; }
-@media (min-width: 860px) { .an-europa { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.an-europa { gap: 36px; }
+@media (min-width: 860px) { .an-podio { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; } .an-politica-dois { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px 52px; align-items: center; } .an-politica-dois .an-parlamento { margin: 0; } }
 .an-podio { display: grid; gap: 4px; margin-top: 8px; }
 .an-podio li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--grelha); }
 .an-podio-lugar {

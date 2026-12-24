@@ -7,6 +7,9 @@
  *
  * Enche-se por colunas, da esquerda para a direita; um azulejo que cai entre duas partes reparte-se na proporção certa. Os
  * quartos de círculo juntam-se quatro a quatro. Quando os valores mudam, só viram os azulejos que mudaram de parte.
+ *
+ * Com `lugares` (o total mais alto da série), o quadro tem sempre o mesmo tamanho: os azulejos por encher ficam à vista,
+ * apagados, e o que muda de ano para ano é só quantos estão cheios.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -23,7 +26,7 @@ const apagada = (d: Destaque, id: string) => (d instanceof Set ? d.size > 0 && !
 
 interface Peca { x: number; y: number; bocados: { p: ParteMosaico; y0: number; h: number }[]; chave: string }
 
-function repartir(partes: ParteMosaico[], peca: number, linhas: number): { pecas: Peca[]; colunas: number } {
+function repartir(partes: ParteMosaico[], peca: number, linhas: number, lugares = 0): { pecas: Peca[]; vazios: [number, number][]; colunas: number } {
   const com = partes.filter((p) => p.valor > 0);
   const total = com.reduce((s, p) => s + p.valor, 0);
   const n = Math.max(1, Math.ceil(total / peca - 1e-6));
@@ -38,7 +41,9 @@ function repartir(partes: ParteMosaico[], peca: number, linhas: number): { pecas
     });
     return { x: Math.floor(i / linhas), y: i % linhas, bocados, chave: `${i}-${bocados.map((b) => b.p.id + b.h.toFixed(2)).join("-")}` };
   });
-  return { pecas, colunas: Math.ceil(n / linhas) };
+  const colunas = Math.ceil(Math.max(n, Math.ceil(lugares / peca - 1e-6)) / linhas);
+  const vazios = lugares ? Array.from({ length: colunas * linhas - n + 1 }, (_, i): [number, number] => [Math.floor((n - 1 + i) / linhas), (n - 1 + i) % linhas]) : [];
+  return { pecas, vazios, colunas };
 }
 
 /** Um quarto de círculo com o centro no canto que o junta aos três vizinhos. */
@@ -47,10 +52,11 @@ function quarto(x: number, y: number): string {
   return `M${cx} ${cy}h${sx}A1 1 0 0 ${sx * sy > 0 ? 1 : 0} ${cx} ${cy + sy}z`;
 }
 
-function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes: ParteMosaico[]; peca: number; linhas: number; classe: string; destaque: Destaque; aoPassar?: (id: string | null) => void }) {
-  const { pecas, colunas } = useMemo(() => repartir(partes, peca, linhas), [partes, peca, linhas]);
+function Desenho({ partes, peca, linhas, lugares, classe, destaque, aoPassar }: { partes: ParteMosaico[]; peca: number; linhas: number; lugares?: number; classe: string; destaque: Destaque; aoPassar?: (id: string | null) => void }) {
+  const { pecas, vazios, colunas } = useMemo(() => repartir(partes, peca, linhas, lugares), [partes, peca, linhas, lugares]);
   return (
     <svg className={`azj-desenho ${classe}`} viewBox={`0 0 ${colunas} ${linhas}`} aria-hidden="true" onPointerLeave={() => aoPassar?.(null)}>
+      {vazios.map(([x, y]) => <g key={`v${x}-${y}`} className="azj-vazio" transform={`translate(${x} ${y})`}><rect width={1.006} height={1.006} /><path d={quarto(x, y)} /></g>)}
       {pecas.map((q) => (
         <g key={q.chave} className="azj-peca" style={{ "--i": q.x + q.y * 0.35 } as React.CSSProperties}>
           {q.bocados.map((b) => {
@@ -71,13 +77,15 @@ function Desenho({ partes, peca, linhas, classe, destaque, aoPassar }: { partes:
   );
 }
 
-export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaque = null, aoPassar }: {
+export function Mosaico({ partes, peca, linhas, linhasTelemovel, lugares, rotulo, destaque = null, aoPassar }: {
   partes: ParteMosaico[];
   /** Quanto vale cada azulejo, na unidade dos valores. */
   peca: number;
   /** Azulejos de alto, no computador e no telemóvel. */
   linhas: number;
   linhasTelemovel: number;
+  /** O total que enche o quadro todo (por omissão, o destas partes). */
+  lugares?: number;
   rotulo: string;
   destaque?: Destaque;
   aoPassar?: (id: string | null) => void;
@@ -95,8 +103,8 @@ export function Mosaico({ partes, peca, linhas, linhasTelemovel, rotulo, destaqu
   }, []);
   return (
     <div className="azj" ref={ref} role="img" aria-label={rotulo} data-visto={visto || undefined}>
-      <Desenho partes={partes} peca={peca} linhas={linhas} classe="azj-largo" destaque={destaque} aoPassar={aoPassar} />
-      <Desenho partes={partes} peca={peca} linhas={linhasTelemovel} classe="azj-estreito" destaque={destaque} aoPassar={aoPassar} />
+      <Desenho partes={partes} peca={peca} linhas={linhas} lugares={lugares} classe="azj-largo" destaque={destaque} aoPassar={aoPassar} />
+      <Desenho partes={partes} peca={peca} linhas={linhasTelemovel} lugares={lugares} classe="azj-estreito" destaque={destaque} aoPassar={aoPassar} />
     </div>
   );
 }

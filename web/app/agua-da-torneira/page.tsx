@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,6 +36,7 @@ export default async function PaginaAgua() {
           <PartilharPagina cartao={cartaoAgua(d.total, d.anos[u])} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="agua-da-torneira" tamanho={72} classe="tema-icone" />
           <h1>A água da torneira</h1>
           <p className="tema-resumo">
             Quanto custa em cada concelho, quanta se perde pelo caminho e se é segura. Com o saneamento e o lixo, que vêm na mesma fatura.

@@ -31,6 +31,7 @@ export default function Investimento() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="investimento" tamanho={72} classe="tema-icone" />
           <h1>Investimento</h1>
           <p className="tema-resumo">
             Quanto vale no fim um montante inicial e uma entrega todos os meses, com juros compostos, comissões, imposto sobre os

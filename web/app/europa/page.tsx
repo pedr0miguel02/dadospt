@@ -46,7 +46,7 @@ export default function Europa() {
         </div>
         <div className="europa-abertura">
           <header className="tema-cabeca">
-            <IconeTema tema="europa" tamanho={56} classe="tema-icone" />
+            <IconeTema tema="europa" tamanho={72} classe="tema-icone" />
             <h1>Portugal na Europa</h1>
             <p className="tema-resumo">
               {lista.length} indicadores medidos com o mesmo método em todos os Estados-{"\u2060"}membros, sobretudo pelo Eurostat. Para cada

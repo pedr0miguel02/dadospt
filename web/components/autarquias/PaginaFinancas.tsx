@@ -150,6 +150,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         {cartao && <PartilharPagina cartao={cartao} />}
       </div>
       <header className="tema-cabeca parlamento-cabeca">
+        <IconeTema tema="financas-das-camaras" tamanho={72} classe="tema-icone" />
         <h1>Finanças das câmaras</h1>
         <p className="tema-resumo">
           De onde vem e para onde vai o dinheiro de cada câmara municipal, quanto deve, quanto tempo demora a pagar, quantas pessoas

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -36,6 +37,7 @@ export default function PaginaPoluentes() {
           <PartilharPagina cartao={cartaoPoluentes(d)} />
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="poluentes" tamanho={72} classe="tema-icone" />
           <h1>O que vai para o ar</h1>
           <p className="tema-resumo">As lareiras, os carros, as fábricas, os animais: quanto lança cada fonte para o ar que se respira, desde {d.anos[0]}, e o que Portugal se comprometeu a reduzir.</p>
         </header>

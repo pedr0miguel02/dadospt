@@ -38,6 +38,7 @@ export default function PaginaCreditoAutomovel() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="credito-auto" tamanho={72} classe="tema-icone" />
           <h1>Crédito automóvel</h1>
           <p className="tema-resumo">
             Quanto se paga por mês por um crédito para comprar carro, quanto custa ao todo e qual é a TAEG, com o imposto do selo, as

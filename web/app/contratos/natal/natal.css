@@ -2,11 +2,9 @@
 .nat-noite {
   --pedra: #0f1a33; --tinta: #eef2fb; --tinta-2: #b5c0d8; --tinta-3: #8c99b6; --linha: rgba(190, 206, 240, 0.2); --superficie: #18253f; --superficie-2: #24344f; --azulejo: #ffc72e; --grelha: rgba(190, 206, 240, 0.14);
   position: relative; isolation: isolate; display: grid; gap: 18px 34px; overflow: hidden; padding: 26px 28px 24px; border-radius: 34px; color: var(--tinta); color-scheme: dark;
-  background: radial-gradient(120% 90% at 78% 108%, #24375f 0%, rgba(36, 55, 95, 0) 60%), linear-gradient(180deg, #080f22 0%, #0f1a33 62%, #16244a 100%);
+  background: radial-gradient(90% 70% at 60% 104%, #1c2f58 0%, rgba(28, 47, 88, 0) 70%), #0a1428;
   grid-template-columns: minmax(300px, 5fr) minmax(330px, 6fr); grid-template-areas: "num epo" "mapa centro" "mapa tipos"; grid-template-rows: auto auto 1fr;
 }
-.nat-ceu { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.nat-ceu circle { fill: #dfe8ff; opacity: 0.34; }
 .nat-numeros { grid-area: num; min-width: 0; }
 .nat-numeros label { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--tinta-2); font-size: 0.86rem; font-weight: 560; }
 .nat-numeros select { flex: 0 1 240px; min-width: 0; padding: 8px 12px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
@@ -16,7 +14,7 @@
 .nat-valor > b { color: #ffe08a; font-size: clamp(2.198rem, 4.778vw, 3.344rem); font-weight: 620; line-height: 1.02; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 .nat-valor > span { max-width: 44ch; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.4; }
 .nat-epocas { grid-area: epo; align-self: end; min-width: 0; }
-.nat-epocas .crr { margin: 0; } .nat-epocas .crr b { min-width: 0; } .nat-epocas .crr button { background: var(--azulejo); }
+.nat-epocas .crr { margin: 0; } .nat-epocas .crr b { min-width: 0; } .nat-epocas .crr button { background: #fff; color: #0a1428; }
 .nat-mapa { grid-area: mapa; min-width: 0; align-self: start; }
 .nat-mapa .mapa-zoom-svg { display: block; width: 100%; height: auto; }
 .nat-semsitio { margin: 8px 0 0; color: var(--tinta-2); font-size: 0.84rem; line-height: 1.4; }
@@ -28,42 +26,26 @@
 .nat-lampadas > g { transition: transform 0.75s var(--saida); }
 .nat-lampada { fill: #fff3cf; }
 .nat-centro { grid-area: centro; min-width: 0; }
-.nat-arvore svg { display: block; overflow: visible; }
-.nat-andar { fill: #17513f; stroke: #0d3529; stroke-width: 1.4; }
-.nat-andar-1 { fill: #1a5b46; } .nat-andar-2 { fill: #1d664e; } .nat-andar-3 { fill: #217257; }
-.nat-tronco { fill: #6d4a31; }
-.nat-neve { fill: rgba(226, 235, 255, 0.2); }
-.nat-luzinha { fill: #ffe9a8; opacity: 0.5; }
-.nat-estrela { fill: #ffc72e; stroke: #ffc72e; stroke-width: 0.14; stroke-linejoin: round; filter: drop-shadow(0 0 9px rgba(247, 197, 72, 0.75)); transition: fill 0.4s var(--curva); }
-.nat-estrela.apagada { fill: #46546f; stroke: #46546f; filter: none; }
-.nat-enfeite { cursor: pointer; transition: opacity 0.25s var(--curva); }
-.nat-enfeite > g { transition: transform 0.2s var(--saida); }
-.nat-enfeite:hover > g { transform: scale(1.18); }
-.nat-enfeite.fora { opacity: 0.13; }
-.nat-aro { fill: none; stroke: #fff; stroke-width: 0.16; vector-effect: none; }
-.nat-vazia { fill: #dfe8ff; font-size: 14px; font-weight: 570; }
 .nat-ficha { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 10px 0 0; padding: 10px 14px; border-radius: 24px; background: rgba(190, 206, 240, 0.1); }
 .nat-ficha[data-vazia] { justify-content: center; background: none; color: var(--tinta-2); font-size: 0.88rem; text-align: center; }
 .nat-ficha > span { flex: 1; min-width: 0; line-height: 1.35; }
 .nat-ficha a { display: -webkit-box; overflow: hidden; color: var(--tinta); font-size: 0.92rem; font-weight: 570; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; text-underline-offset: 2px; }
 .nat-ficha small { display: block; margin-top: 2px; color: var(--tinta-2); font-size: 0.8rem; }
 .nat-ficha > b { color: #ffe08a; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.nat-icone { flex: none; display: block; overflow: visible; }
 .nat-tipos { grid-area: tipos; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; align-content: start; margin: 0; padding: 0; list-style: none; }
 .nat-tipos button { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 8px 4px 11px; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 0.88rem; text-align: left; cursor: pointer; transition: opacity 0.2s var(--curva); }
 .nat-tipos button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nat-tipos button > b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.nat-tipos button > i { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 3px; border-radius: 2px; transform: scaleX(var(--p)); transform-origin: left; transition: transform 0.6s var(--saida); }
+.nat-tipos button > i:not(.nat-luz) { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 3px; border-radius: 2px; transform: scaleX(var(--p)); transform-origin: left; transition: transform 0.6s var(--saida); }
 .nat-tipos button:hover { background: rgba(190, 206, 240, 0.08); border-radius: 12px; }
 .nat-tipos button.fora { opacity: 0.45; }
-.nat-tipos button:focus-visible, .nat-fio > button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; border-radius: 12px; }
+.nat-tipos button:focus-visible, .nat-chave button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 1px; border-radius: 12px; }
 
 .nat-lista { margin-top: 26px; }
 .nat-lista h3, .nat-listas h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; }
 .nat-lista h3 > span { color: var(--tinta-2); font-size: 0.86rem; font-weight: 500; }
 .nat-lista ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; margin: 0; padding: 0; list-style: none; }
 .nat-lista li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--linha); animation: nat-subir 0.4s var(--saida) both; }
-.nat-lista li .nat-icone { padding: 3px; margin-top: 1px; width: 32px; height: 32px; border-radius: 13px; background: #13203c; }
 .nat-lista li.eleito { background: color-mix(in srgb, var(--azulejo) 10%, transparent); }
 .nat-lista li div { min-width: 0; }
 .nat-lista li a { color: var(--tinta); font-size: 0.93rem; font-weight: 570; line-height: 1.35; overflow-wrap: anywhere; text-decoration-color: var(--linha); text-underline-offset: 3px; }
@@ -73,34 +55,7 @@
 .nat-lista > button { margin-top: 14px; padding: 9px 16px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.88rem; font-weight: 570; cursor: pointer; }
 .nat-lista > button:hover { background: var(--superficie-2); }
 
-.nat-fios-corpo { position: relative; }
-.nat-fios-corpo svg, .nat-velas { display: block; overflow: visible; }
-.nat-fios-corpo .alvo, .nat-velas .alvo { fill: transparent; cursor: pointer; }
-.nat-fios-corpo .eleita .alvo { fill: color-mix(in srgb, var(--azulejo) 11%, transparent); }
-.nat-fios-corpo g:hover > .alvo { fill: color-mix(in srgb, var(--tinta) 6%, transparent); }
-.nat-soma .barra { fill: color-mix(in srgb, var(--azulejo) 46%, var(--superficie)); transition: fill 0.2s var(--curva); pointer-events: none; }
-.nat-soma .eleita .barra { fill: var(--azulejo); }
-.nat-soma text { fill: var(--tinta-2); font-size: 12px; pointer-events: none; }
-.nat-soma .eleita text { fill: var(--tinta); font-weight: 600; }
-.nat-fio { transition: opacity 0.25s var(--curva); }
-.nat-fio.fora { opacity: 0.28; }
-.nat-fio > button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 0 2px; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 0.92rem; font-weight: 570; text-align: left; cursor: pointer; }
-.nat-fio > button > b { margin-left: auto; font-variant-numeric: tabular-nums; }
-.nat-fio > button small { color: var(--tinta-2); font-size: 0.82rem; font-weight: 500; }
-.nat-fio > button .nat-icone { box-sizing: content-box; padding: 3px; border-radius: 12px; background: #13203c; }
-.nat-fio .fio { fill: none; stroke: var(--tinta-3); stroke-width: 1.6; pointer-events: none; }
-.nat-fio .casquilho { fill: var(--tinta-2); pointer-events: none; }
-.nat-fio circle { pointer-events: none; stroke: color-mix(in srgb, var(--tinta) 26%, transparent); stroke-width: 0.8; transition: r 0.4s var(--saida); }
 
-.nat-velas .vela { fill: #c23a50; pointer-events: none; transform-box: fill-box; transform-origin: bottom; animation: nat-crescer 0.6s var(--saida) both; }
-.nat-velas .vela.depois { fill: #6f4fd0; }
-.nat-velas g:hover > .alvo { fill: color-mix(in srgb, var(--tinta) 9%, transparent); }
-.nat-velas .passado { fill: color-mix(in srgb, #6f4fd0 8%, transparent); }
-.nat-velas .linha { stroke: #e59a1c; stroke-width: 1.4; stroke-dasharray: 3 3; }
-.nat-velas .chama { fill: #f2a51f; transform-box: fill-box; transform-origin: 50% 100%; }
-.nat-velas .base, .nat-velas .mes { stroke: var(--linha); stroke-width: 1; }
-.nat-velas text { fill: var(--tinta-2); font-size: 12px; }
-.nat-velas .dia { fill: var(--tinta); font-weight: 600; paint-order: stroke; stroke: var(--superficie); stroke-width: 3px; }
 
 .nat-escolha { display: inline-flex; gap: 4px; margin: 2px 0 18px; padding: 4px; border-radius: 999px; background: var(--superficie-2); }
 .nat-escolha button { padding: 7px 15px; border: 0; border-radius: 999px; background: none; color: var(--tinta-2); font: inherit; font-size: 0.88rem; font-weight: 570; cursor: pointer; transition: background-color 0.2s var(--curva), color 0.2s var(--curva); }
@@ -115,35 +70,47 @@
 .nat-listas .empresas em { background: #b93349; }
 .nat-listas li > small { color: var(--tinta-2); font-size: 0.78rem; text-align: right; }
 
-@keyframes nat-pendurar { from { opacity: 0; transform: translateY(-1.6px) scale(0.2); } }
 @keyframes nat-piscar { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes nat-brilhar { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
 @keyframes nat-subir { from { opacity: 0; transform: translateY(6px); } }
 @keyframes nat-crescer { from { transform: scaleY(0); } }
-@keyframes nat-chama { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(0.9, 1.1); } 70% { transform: scale(1.06, 0.95); } }
 @media (prefers-reduced-motion: no-preference) {
-  .nat-enfeite > g { animation: nat-pendurar 0.5s var(--saida) backwards; }
-  .nat-luzinha { animation: nat-piscar 2.75s ease-in-out infinite; }
-  .nat-ceu .pisca { animation: nat-piscar 5.4s ease-in-out infinite; }
   .nat-halo { animation: nat-brilhar 4.1s ease-in-out infinite; }
-  .nat-velas .chama { animation: nat-chama 1.7s ease-in-out infinite; }
 }
-@media (prefers-reduced-motion: reduce) { .nat-lampadas > g, .nat-velas .vela, .nat-lista li { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nat-lampadas > g, .nat-barras .barra, .nat-lista li { transition: none; animation: none; } }
 
 @media (min-width: 1180px) {
-  .nat-noite { grid-template-columns: minmax(0, 4.6fr) minmax(0, 5fr) minmax(230px, 2.7fr); grid-template-areas: "num epo epo" "mapa centro tipos"; grid-template-rows: auto auto; }
-  .nat-tipos { grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: center; }
+  .nat-noite:not(.nat-noite-fachada) { grid-template-columns: minmax(0, 4.6fr) minmax(0, 5fr) minmax(230px, 2.7fr); grid-template-areas: "num centro tipos" "mapa centro tipos" "mapa epo epo"; grid-template-rows: auto 1fr auto; }
+  .nat-noite:not(.nat-noite-fachada) .nat-tipos { grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: center; }
 }
 @media (max-width: 860px) {
-  .nat-noite { grid-template-columns: minmax(0, 1fr); grid-template-areas: "num" "epo" "centro" "tipos" "mapa"; grid-template-rows: none; padding: 20px 16px; gap: 14px; border-radius: 28px; }
+  .nat-noite:not(.nat-noite-fachada) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "num" "epo" "centro" "tipos" "mapa"; grid-template-rows: none; padding: 20px 16px; gap: 14px; border-radius: 28px; }
   .nat-mapa { max-width: 420px; width: 100%; margin: 0 auto; }
   .nat-lista ol, .nat-listas { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
   .nat-tipos { gap: 0 14px; } .nat-tipos button > span { white-space: normal; line-height: 1.2; }
   .nat-tipos button { grid-template-columns: auto 1fr; gap: 2px 9px; font-size: 0.82rem; padding-bottom: 10px; }
-  .nat-tipos button .nat-icone { grid-row: span 2; }
   .nat-tipos button > b { grid-column: 2; }
 }
-/* antes de o navegador medir a largura, o gráfico não alarga a página */
-.nat-arvore > svg, .nat-soma, .nat-fio > svg, .nat-velas { max-width: 100%; }
+
+/* A instalação de luz (Cone.tsx) */
+.nat-cone { position: relative; height: clamp(430px, 46vw, 620px); } .nat-cone canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .nat-cone p { position: absolute; inset: auto 0 46%; margin: 0; text-align: center; color: var(--tinta-2); }
+.nat-luz { flex: none; display: block; width: 13px; height: 13px; margin: 4px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #fff 0 22%, var(--c) 46%); box-shadow: 0 0 9px 1px var(--c); }
+.nat-lista li .nat-luz { width: 26px; height: 26px; margin: 2px 0 0; border: 8px solid #0a1428; background-origin: padding-box; background-color: #0a1428; box-shadow: none; }
+.nat-tipos button > i:not(.nat-luz) { opacity: 0.85; } 
+
+/* As épocas em luzes (Fachada.tsx) */
+.nat-noite-fachada { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; padding-block: 30px 24px; } .nat-noite-fachada > div { min-width: 0; } .nat-fachada svg { display: block; max-width: 100%; overflow: visible; }
+.nat-fachada .alvo { fill: transparent; cursor: pointer; transition: fill 0.2s linear; } .nat-fachada g:hover > .alvo { fill: rgb(190 206 240 / 0.07); } .nat-fachada g.eleita > .alvo { fill: rgb(190 206 240 / 0.12); }
+.nat-fachada circle { pointer-events: none; transition: opacity 0.25s linear; } .nat-fachada circle.fora { opacity: 0.12; } @media (prefers-reduced-motion: no-preference) { .nat-fachada circle { animation: nat-acende 0.5s backwards; } } @keyframes nat-acende { from { opacity: 0; } }
+.nat-fachada text { fill: var(--tinta-2); font-size: 13px; pointer-events: none; font-variant-numeric: tabular-nums; } .nat-fachada .soma { fill: #ffe9bd; font-weight: 600; opacity: 0; } .nat-fachada :is(g:hover, .eleita) > .soma { opacity: 1; } .nat-fachada .eleita text { fill: #fff; font-weight: 650; }
+.nat-chave { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--linha); list-style: none; } .nat-chave button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 99px; background: none; color: var(--tinta-2); font: inherit; font-size: 0.9rem; cursor: pointer; transition: opacity 0.2s linear, background-color 0.2s linear; } .nat-chave button:hover, .nat-chave button[aria-pressed="true"] { background: rgb(190 206 240 / 0.12); color: #fff; } .nat-chave .fora { opacity: 0.45; } .nat-chave i { width: 11px; height: 11px; border-radius: 50%; } .nat-chave b { color: #fff; font-variant-numeric: tabular-nums; }
+
+/* Os dias de assinatura (Dias.tsx) */
+.nat-barras { display: block; max-width: 100%; overflow: visible; } .nat-barras .alvo { fill: transparent; } .nat-barras g:hover > .alvo { fill: color-mix(in srgb, var(--tinta) 9%, transparent); }
+.nat-barras .barra { fill: var(--azulejo); pointer-events: none; transform-box: fill-box; transform-origin: bottom; animation: nat-crescer 0.6s var(--saida) both; } .nat-barras .barra.depois { fill: var(--mz-coral); }
+.nat-barras .passado { fill: color-mix(in srgb, var(--mz-coral) 7%, transparent); } .nat-barras .linha { stroke: var(--tinta); stroke-width: 1.6; } .nat-barras .marca { fill: var(--tinta); }
+.nat-barras .base, .nat-barras .mes { stroke: var(--linha); stroke-width: 1; } .nat-barras text { fill: var(--tinta-2); font-size: 13px; } .nat-barras .dia { fill: var(--tinta); font-weight: 600; }
+.nat-fachada > .parlamento-nota { margin-bottom: 14px; } .nat-fachada > .nat-noite + .parlamento-nota { margin-top: 14px; }
+@media (max-width: 480px) { .nat-chave { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; } .nat-chave button { display: grid; grid-template-columns: 11px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 6px 4px; text-align: left; font-size: 0.86rem; } .nat-chave b { grid-column: 2; } }

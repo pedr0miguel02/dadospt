@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -84,6 +85,7 @@ export default function Calendario() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="calendario" tamanho={72} classe="tema-icone" />
           <h1>Calendário de publicações</h1>
           <p className="tema-resumo">
             Quando se espera o próximo valor de cada um dos {total} indicadores com publicação regular.

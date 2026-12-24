@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -33,6 +34,7 @@ export default async function TribunalDeContas() {
           <PartilharPagina cartao={cartaoTribunal(d.linhas)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="tribunal-de-contas" tamanho={72} classe="tema-icone" />
           <h1>O que o Tribunal de Contas foi ver</h1>
           <p className="tema-resumo">
             {d.linhas.length.toLocaleString("pt-PT", { useGrouping: "always" })} relatórios desde {a0}: câmaras, hospitais, obras, fundos europeus e o resto do dinheiro público.

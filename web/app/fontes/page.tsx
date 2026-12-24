@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -101,6 +102,7 @@ export default function Fontes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="fontes" tamanho={72} classe="tema-icone" />
           <h1>Fontes e metodologia</h1>
           <p className="tema-resumo">
             Origem dos dados, critérios de inclusão, procedimentos de recolha e validação, tratamento dos dados e condições de
@@ -332,7 +334,7 @@ export default function Fontes() {
                 <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>
                 <li><strong>Mapa da Europa</strong>: fronteiras da Natural Earth (domínio público), simplificadas.</li>
                 <li><strong>Mapa dos sismos</strong>: terra, fronteiras e profundidade do mar da Natural Earth (domínio público), simplificadas.</li>
-                <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato e convertidas em imagens pequenas. As bandeiras nacionais são do domínio público.</li>
+                <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato. As bandeiras nacionais são do domínio público.</li>
                 <li>
                   <strong>Fotografias dos deputados e dos membros do Governo</strong>: as fotografias oficiais publicadas pela
                   Assembleia da República, pelo Parlamento Europeu (© União Europeia, fonte: Parlamento Europeu, para quem foi

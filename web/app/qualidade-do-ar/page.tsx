@@ -60,7 +60,7 @@ export default function QualidadeDoAr() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="ar" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="ar" tamanho={72} classe="tema-icone" />
           <h1>Qualidade do ar</h1>
           <p className="tema-resumo">
             O ar das estações de medição de Portugal continental, hora a hora, nas últimas 24 horas: o dióxido de azoto do trânsito,

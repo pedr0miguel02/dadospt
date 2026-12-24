@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 
 import { ListaPendente } from "@/components/ListaPendente";
 
-import { SIMBOLO_GP } from "./SimboloGrupo";
+import { SIMBOLO_GP, SimboloGrupo } from "./SimboloGrupo";
 
 type Trio = [number, number, number];
 const L = 720, A = 610;
@@ -43,6 +43,7 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
         {autores.length > 1 && <ListaPendente rotulo="Propostas de" valor={autor} opcoes={autores} onMudar={(v) => { setAutor(v); setAtivo(null); }} />}
         <p className="mc-quadro" aria-live="polite">{e ? <><b>{e.nome}</b><span>a favor {pc(e.f)}, abstenção {pc(e.a)}, contra {pc(e.c)}, em {e.n.toLocaleString("pt-PT")} votações</span></> : <span>Cada partido está mais perto do que mais fez. Passe por um para ver os números.</span>}</p>
       </div>
+      <div className="tv-corpo">
       <svg viewBox={`0 0 ${L} ${A}`} role="group" aria-label={`Como votou cada partido: ${pontos.map((p) => `${p.sigla}, a favor ${pc(p.f)}, abstenção ${pc(p.a)}, contra ${pc(p.c)}`).join("; ")}`} onPointerLeave={() => setAtivo(null)}>
         <defs><linearGradient id="tv-f" x1="0" x2="1"><stop offset="0" stopColor="#c8363a" stopOpacity="0.2" /><stop offset="0.5" stopColor="#8d98a6" stopOpacity="0.12" /><stop offset="1" stopColor="#1a7f4b" stopOpacity="0.22" /></linearGradient></defs>
         <path d={`M${FAV.join(" ")}L${CON.join(" ")}L${ABS.join(" ")}z`} className="tv-area" fill="url(#tv-f)" />
@@ -57,6 +58,16 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
             {s && <image href={`/partidos/${s}.webp`} x={-14} y={-14} width={28} height={28} preserveAspectRatio="xMidYMid meet" />}
           </g>); })}
       </svg>
+      <ul className="tv-lista" onPointerLeave={() => setAtivo(null)}>
+        {[...pontos].sort((p, q) => q.f - p.f).map((p) => (
+          <li key={p.sigla} data-ativo={ativo === p.sigla ? "" : undefined} onPointerEnter={() => setAtivo(p.sigla)}>
+            <span><SimboloGrupo sigla={p.sigla} altura={20} /><b>{p.sigla}</b><em>{pc(p.f)}</em></span>
+            <i aria-hidden="true"><u style={{ width: `${p.f * 100}%` }} /><u style={{ width: `${p.a * 100}%` }} /><u style={{ width: `${p.c * 100}%` }} /></i>
+          </li>
+        ))}
+      </ul>
+      </div>
+      <p className="tv-chave"><span><i />A favor</span><span><i />Abstenção</span><span><i />Contra</span></p>
     </div>
   );
 }

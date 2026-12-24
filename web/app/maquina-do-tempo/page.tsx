@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function Maquina() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="maquina" tamanho={72} classe="tema-icone" />
           <h1>Máquina do tempo</h1>
           <p className="tema-resumo">
             Arraste a fita dos anos e veja o país mudar: quem cá vivia, quem governava, quanto valia o dinheiro e mais de cem números de cada ano.

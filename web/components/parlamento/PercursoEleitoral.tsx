@@ -22,9 +22,13 @@ export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[];
   const passo = max > 30 ? 10 : max > 12 ? 5 : max > 5 ? 2 : 1;
   const melhor = com.reduce((a, b) => (b.pct! > a.pct! ? b : a));
   let ultimoX = -99;
-  // O número de deputados só se escreve onde não fica por cima de outro
-  const escritos: [number, number][] = [];
-  const cabe = (cx: number, cy: number) => { if (escritos.some(([a, b]) => Math.abs(a - cx) < 25 && Math.abs(b - cy) < 17)) return false; escritos.push([cx, cy]); return true; };
+  // O número de deputados só se escreve onde nenhuma outra bola o tapa
+  const bolas = com.map((p) => ({ p, cx: x(p.data), cy: y(p.pct!), r: r(p.mandatos) }));
+  /** Uma caixa de texto que não toca em nenhuma bola (tirando a sua); `soDepois`, só as que se desenham por cima. */
+  const livre = (cx: number, cy: number, l: number, a: number, menos: PontoEleitoral, soDepois = false) => bolas.every((b, i) => b.p === menos || (soDepois && i < com.indexOf(menos)) || Math.hypot(Math.max(0, Math.abs(b.cx - cx) - l / 2), Math.max(0, Math.abs(b.cy - cy) - a / 2)) > b.r + 1.5);
+  const cabe = (p: PontoEleitoral) => { const m = String(p.mandatos).length * 7.6; return r(p.mandatos) * 2 > m + 3 && livre(x(p.data), y(p.pct!), m, 11, p, true); };
+  // O valor do último ano fica por baixo da bola ou, se lá houver outra, por cima
+  const ondeValor = (p: PontoEleitoral) => { const cima = y(p.pct!) - r(p.mandatos) - 8, baixo = y(p.pct!) + r(p.mandatos) + 18; return p === melhor || (!livre(x(p.data), baixo - 5, 48, 14, p) && livre(x(p.data), cima - 5, 48, 14, p)) ? cima : baixo; };
   return (
     <div ref={caixa}>
     <svg className="pe" width={L} height={A} viewBox={`0 0 ${L} ${A}`} data-gp={sigla} role="img" aria-label={`Resultados nas legislativas: ${com.map((p) => `${p.ano}, ${p1(p.pct!)} %, ${p.mandatos} deputados`).join("; ")}`}>
@@ -38,12 +42,14 @@ export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[];
             {rotulo && <text x={cx} y={A - 12} textAnchor="middle" className="pe-ano">{p.ano}</text>}
             {p.pct === null ? null : <>
               <circle cx={cx} cy={y(p.pct)} r={r(p.mandatos)} className="pe-bola" data-dica={`${p.ano}: ${p1(p.pct)} %\n${p.mandatos} ${p.mandatos === 1 ? "deputado" : "deputados"}`} />
-              {p.mandatos > 0 && r(p.mandatos) * 2 > String(p.mandatos).length * 8 + 3 && cabe(cx, y(p.pct)) && <text x={cx} y={y(p.pct) + 4.5} textAnchor="middle" className="pe-dep">{p.mandatos}</text>}
-              {(p === melhor || p === com[com.length - 1]) && <text x={cx} y={p === melhor ? y(p.pct) - r(p.mandatos) - 8 : y(p.pct) + r(p.mandatos) + 18} textAnchor="middle" className="pe-valor">{p1(p.pct)} %</text>}
             </>}
           </g>
         );
       })}
+      {com.map((p) => <g key={`t${p.data}`}>
+        {p.mandatos > 0 && cabe(p) && <text x={x(p.data)} y={y(p.pct!) + 4.5} textAnchor="middle" className="pe-dep">{p.mandatos}</text>}
+        {(p === melhor || p === com[com.length - 1]) && <text x={x(p.data)} y={ondeValor(p)} textAnchor="middle" className="pe-valor halo">{p1(p.pct!)}{" %"}</text>}
+      </g>)}
     </svg>
     </div>
   );

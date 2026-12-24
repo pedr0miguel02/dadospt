@@ -80,12 +80,13 @@ export function Barragem({ percentagem, haUmAno }: { percentagem: number; haUmAn
       {[0, 25, 50, 75, 100].map((p) => (
         <g key={p} className="ab-escala">
           <line x1={PAREDE} x2={PAREDE + 9} y1={y(p)} y2={y(p)} />
-          <text x={PAREDE + 13} y={y(p) + 4}>{p}{" "}%</text>
+          <text className="halo" x={PAREDE + 13} y={y(p) + 4}>{p}{" "}%</text>
         </g>
       ))}
       {haUmAno && (
         <g className="ab-ano" data-na-agua={haUmAno.percentagem < percentagem - 4 ? "" : undefined}>
-          <line x1="0" x2={PAREDE} y1={y(haUmAno.percentagem)} y2={y(haUmAno.percentagem)} clipPath="url(#ab-vale)" />
+          {/* Só à volta do seu nome, para não atravessar o número grande */}
+          <line x1={PAREDE - 176} x2={PAREDE} y1={y(haUmAno.percentagem)} y2={y(haUmAno.percentagem)} clipPath="url(#ab-vale)" />
           <text x={PAREDE - 8} y={y(haUmAno.percentagem) - 7} textAnchor="end">
             Há um ano: {numero(haUmAno.percentagem, 0)}{" "}%
           </text>

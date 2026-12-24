@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -28,6 +29,7 @@ export default async function PaginaFerias() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="ferias" tamanho={72} classe="tema-icone" />
           <h1>Planeador de férias</h1>
           <p className="tema-resumo">
             Escolha um período e quantos dias de férias quer gastar. O planeador junta-os aos fins de semana e aos feriados de onde

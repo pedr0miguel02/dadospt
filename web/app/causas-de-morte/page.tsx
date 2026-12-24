@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -29,6 +30,7 @@ export default function CausasDeMorte() {
           <PartilharPagina cartao={cartaoCausas(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="causas-de-morte" tamanho={72} classe="tema-icone" />
           <h1>De que se morre</h1>
           <p className="tema-resumo">
             Os {d.total.anos.at(-1)!.toLocaleString("pt-PT", { useGrouping: "always" })} óbitos de residentes em {d.anos.at(-1)}, por causa e por idade.

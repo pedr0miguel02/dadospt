@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -30,6 +31,7 @@ export default async function PaginaRegionais() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="regionais" tamanho={72} classe="tema-icone" />
           <h1>Eleições regionais</h1>
           <p className="tema-resumo">
             As eleições para as assembleias legislativas das regiões autónomas: a Madeira desde 2007 e os Açores em 2024, com os votos,

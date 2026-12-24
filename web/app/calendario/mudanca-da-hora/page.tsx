@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
@@ -26,6 +27,7 @@ export default function PaginaMudancaHora() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="maquina" tamanho={72} classe="tema-icone" />
           <h1>Mudança da hora</h1>
           <p className="tema-resumo">
             A hora de verão começa no último domingo de março e acaba no último domingo de outubro, à mesma hora em toda a União

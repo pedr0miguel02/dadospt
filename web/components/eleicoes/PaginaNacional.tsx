@@ -1,4 +1,5 @@
 /** Página de um tipo de eleição nacional (legislativas, presidenciais ou europeias). */
+import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
 
 import { idsComFreguesias, leve, nacionais, rotuloEleicao, type TipoNacional } from "@/lib/eleicoes";
@@ -25,6 +26,7 @@ export async function PaginaNacional({ tipo, titulo, resumo }: { tipo: TipoNacio
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema={tipo} tamanho={72} classe="tema-icone" />
           <h1>{titulo}</h1>
           <p className="tema-resumo">{resumo(eleicoes.length, rotuloEleicao(eleicoes[0]?.id ?? "").slice(0, 4))}</p>
           {tipo === "legislativas" && (

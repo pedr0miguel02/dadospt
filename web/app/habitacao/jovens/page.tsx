@@ -43,7 +43,7 @@ export default function JovensECasa() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="habitacao" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="jovens-casa" tamanho={72} classe="tema-icone" />
           <h1>Os jovens e a casa</h1>
           <p className="tema-resumo">Quantos ainda vivem com os pais, o que fazem, com que idade saem e, quando saem, se compram ou arrendam.</p>
           <p className="jc-fonte">Eurostat, Banco de Portugal, INE e Banco Central Europeu. Verificado a {dataCurta(d.verificado.slice(0, 10))}.</p>

@@ -68,7 +68,7 @@ export default async function Praias() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="mar" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="praias" tamanho={72} classe="tema-icone" />
           <h1>Praias</h1>
           <p className="tema-resumo">
             As praias com Bandeira Azul, o mar previsto para hoje e para os próximos dias ao longo da costa, o índice ultravioleta e a

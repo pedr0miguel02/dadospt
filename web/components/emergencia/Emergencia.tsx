@@ -111,7 +111,7 @@ function Motivos({ d }: { d: DadosEmergencia }) {
 
 /** Um ano sobre os outros: os doze meses do motivo escolhido, com o ano em curso e o anterior em destaque. */
 function Calendario({ nome, valores, meses }: { nome: string; valores: number[]; meses: string[] }) {
-  const [caixa, W] = useLargura<HTMLDivElement>(1100), A = 270, E = 46, D = 46, max = Math.max(1, ...valores) * 1.04;
+  const [caixa, W] = useLargura<HTMLDivElement>(1100), A = 270, E = 54, D = 48, max = Math.max(1, ...valores) * 1.04;
   const x = (m: number) => E + (m / 11) * (W - E - D), y = (v: number) => 12 + (1 - v / max) * (A - 12), anos = [...new Set(meses.map((m) => m.slice(0, 4)))], u = anos[anos.length - 1], p = anos[anos.length - 2];
   const passo = (() => { const b = 10 ** Math.floor(Math.log10(max / 3)); return [1, 2, 5, 10].map((q) => q * b).find((q) => max / q <= 4) ?? b * 10; })(), marcas = Array.from({ length: Math.floor(max / passo) + 1 }, (_, i) => i * passo);
   const linha = (a: string) => meses.map((m, i) => [m, i] as const).filter(([m]) => m.startsWith(a)).map(([m, i]) => ({ m: Number(m.slice(5)) - 1, v: valores[i] }));
@@ -122,7 +122,7 @@ function Calendario({ nome, valores, meses }: { nome: string; valores: number[];
         <svg data-denso width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label={`${nome}: chamadas em cada mês, ano a ano`}>
           {marcas.map((m) => <g key={m}><line x1={E} x2={W - D} y1={y(m)} y2={y(m)} className="gr" /><text x={E - 8} y={y(m) + 4} textAnchor="end">{n0(m)}</text></g>)}
           {MESES_EIXO.map((m, i) => <text key={m} x={x(i)} y={A + 18} textAnchor="middle">{W < 560 ? m[0].toUpperCase() : m}</text>)}
-          {anos.map((a) => { const l = linha(a), c = a === u ? "agora" : a === p ? "antes" : "outro"; return <g key={a} className={c}><path d={l.map((q, i) => `${i ? "L" : "M"}${x(q.m).toFixed(1)} ${y(q.v).toFixed(1)}`).join("")} />{l.map((q) => <circle key={q.m} cx={x(q.m)} cy={y(q.v)} r={c === "agora" ? 4 : 5} data-dica={`${nome}\n${LONGOS[q.m]} de ${a}: ${n0(q.v)} chamadas`} />)}{c !== "outro" && <text className="ano" x={x(l[l.length - 1].m) + 8} y={y(l[l.length - 1].v) + 4}>{a}</text>}</g>; })}
+          {anos.map((a) => { const l = linha(a), c = a === u ? "agora" : a === p ? "antes" : "outro"; return <g key={a} className={c}><path d={l.map((q, i) => `${i ? "L" : "M"}${x(q.m).toFixed(1)} ${y(q.v).toFixed(1)}`).join("")} />{l.map((q) => <circle key={q.m} cx={x(q.m)} cy={y(q.v)} r={c === "agora" ? 4 : 5} data-dica={`${nome}\n${LONGOS[q.m]} de ${a}: ${n0(q.v)} chamadas`} />)}{c !== "outro" && <text className="ano halo" x={x(l[l.length - 1].m) + 8} y={y(l[l.length - 1].v) + 4}>{a}</text>}</g>; })}
         </svg>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default function PaginaUrgencias() {
           <PartilharPagina cartao={cartaoUrgencias(d, s)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="urgencias" tamanho={72} classe="tema-icone" />
           <h1>As urgências, dia a dia</h1>
           <p className="tema-resumo">
             A {extenso(u.iso)}, esperou-se em média {minutos(pt.espera[u.k]!)} entre a triagem e o médico nas urgências do SNS no Continente.

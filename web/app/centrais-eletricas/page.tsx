@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,6 +36,7 @@ export default async function PaginaCentrais() {
           <PartilharPagina cartao={cartaoCentrais(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="centrais-eletricas" tamanho={72} classe="tema-icone" />
           <h1>As centrais elétricas</h1>
           <p className="tema-resumo">
             Cada aerogerador, cada central solar e cada barragem com licença, no sítio onde está e no ano em que apareceu.

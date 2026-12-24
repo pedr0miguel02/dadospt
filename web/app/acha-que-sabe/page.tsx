@@ -6,19 +6,19 @@ import { Pagina } from "@/components/Pagina";
 import { Jogo } from "@/components/acha/Jogo";
 import { perguntas } from "@/lib/acha";
 
+import "../historias/historias.css";
 import "./acha.css";
 
 import { cartaoAcha } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Acha que sabe? Adivinhe os números de Portugal",
-  description: "Dez perguntas sobre Portugal com os valores oficiais mais recentes: desenhe a linha dos estrangeiros residentes, adivinhe o desemprego, a inflação, o salário médio, a dívida pública e mais.",
+  description: "Um questionário diferente de cada vez que abre a página: dez perguntas sobre Portugal tiradas à sorte, com os valores oficiais mais recentes. Desenhe linhas, ordene países, encontre concelhos no mapa.",
   alternates: { canonical: "/acha-que-sabe" },
 };
 
-export default function AchaQueSabe() {
-  const ps = perguntas();
-  const cartao = cartaoAcha(ps);
+export default async function AchaQueSabe() {
+  const ps = await perguntas(), cartao = cartaoAcha(ps.filter((_, i) => i % Math.floor(ps.length / 8) === 3));
   return (
     <Pagina>
       <div className="pagina-acha">
@@ -29,18 +29,12 @@ export default function AchaQueSabe() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca aq-cabeca">
-          <IconeTema tema="acha" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="acha" tamanho={72} classe="tema-icone" />
           <h1>Acha que sabe?</h1>
-          <p className="tema-resumo">
-            {ps.length} perguntas sobre Portugal. Dê o seu palpite antes de ver o número: as respostas são os valores oficiais mais
-            recentes, os mesmos das páginas dos indicadores, e mudam quando sai um valor novo.
-          </p>
+          <p className="tema-resumo">Dez perguntas sobre Portugal, tiradas à sorte entre {ps.length} de cada vez que a página abre. As respostas são os valores oficiais mais recentes.</p>
         </header>
-        <Jogo perguntas={ps} />
-        <p className="aq-nota">
-          As respostas ficam só no seu navegador e desaparecem ao fechar a página. Em cheio: a menos de 5 % da largura da
-          régua; perto: a menos de 15 %. Na linha, conta a distância média ano a ano.
-        </p>
+        <Jogo total={ps.length} />
+        <p className="aq-rodape">Cada resposta vale até 100 pontos, conforme a distância ao valor certo. Nada fica guardado: as respostas desaparecem ao fechar a página.</p>
       </div>
     </Pagina>
   );

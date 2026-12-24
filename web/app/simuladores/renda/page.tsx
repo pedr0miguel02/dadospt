@@ -36,6 +36,7 @@ export default function Renda() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="renda" tamanho={72} classe="tema-icone" />
           <h1>Quanto sobe a minha renda</h1>
           <p className="tema-resumo">
             Em {ultimo.ano}, as rendas podem subir até {numero((ultimo.coeficiente - 1) * 100, 2)}{" "}%, o coeficiente de

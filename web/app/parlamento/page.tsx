@@ -258,6 +258,7 @@ export default function Parlamento() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="parlamento" tamanho={72} classe="tema-icone" />
           <h1>Parlamento</h1>
           <p className="tema-resumo">
             A Assembleia da República na {d.legislatura.sigla} Legislatura, desde {dataExtensa(d.legislatura.inicio)}: quem lá está, o que

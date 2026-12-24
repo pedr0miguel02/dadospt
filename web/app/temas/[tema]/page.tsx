@@ -112,7 +112,7 @@ export default async function PaginaTema({ params }: Params) {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema={g.tema.id} tamanho={56} classe="tema-icone" />
+          <IconeTema tema={g.tema.id} tamanho={72} classe="tema-icone" />
           <h1>{g.tema.nome}</h1>
           <p className="tema-resumo">{g.tema.resumo}</p>
           <p className="tema-contagem">

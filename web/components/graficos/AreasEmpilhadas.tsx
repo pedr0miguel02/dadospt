@@ -27,10 +27,12 @@ export interface Camada {
 const L = 1000;
 const A = 320;
 
-export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEscolher, peso = false, formatar, rotulo, altura = 300, passo, eixo }: {
+export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEscolher, peso = false, formatar, rotulo, altura = 300, passo, eixo, faixa }: {
   anos: string[];
   camadas: Camada[];
   atual: number;
+  /** Um troço em destaque (um ano nos dados mensais), em vez do traço de um só período. */
+  faixa?: [number, number];
   aoMudar: (k: number) => void;
   escolhida: string | null;
   aoEscolher: (chave: string | null) => void;
@@ -138,15 +140,15 @@ export function AreasEmpilhadas({ anos, camadas, atual, aoMudar, escolhida, aoEs
           ))}
         </svg>
         {nomes.map((q) => <span key={q.chave} className="ge-nome" style={{ left: `${q.x}%`, top: `${q.y}%` }}>{q.nome}</span>)}
-        <span className="ge-cursor" style={{ left: `${(atual / (n - 1)) * 100}%` }} />
+        {faixa ? <span className="ge-faixa" style={{ left: `${(faixa[0] / (n - 1)) * 100}%`, width: `${((faixa[1] - faixa[0]) / (n - 1)) * 100}%` }} /> : <span className="ge-cursor" style={{ left: `${(atual / (n - 1)) * 100}%` }} />}
       </div>
       <div className="ge-eixo" aria-hidden="true">
         {anos.map((a, i) => {
-          const texto = i === atual ? a : eixo ? eixo[i] : (n - 1 - i) % passoEixo === 0 ? a : null, f = n > 1 ? i / (n - 1) : 0.5;
+          const texto = i === atual && !faixa ? a : eixo ? eixo[i] : (n - 1 - i) % passoEixo === 0 ? a : null, f = n > 1 ? i / (n - 1) : 0.5;
           if (!texto) return null;
           // Um rótulo que tocaria no do ano escolhido dá-lhe o lugar; nas pontas, encosta-se à margem em vez de sair dela
-          const perto = i !== atual && (Math.abs(i - atual) / Math.max(1, n - 1)) * largura < (texto.length + anos[atual].length) * 3.6 + 12 + (atual === n - 1 || atual === 0 ? anos[atual].length * 3 : 0);
-          return <span key={a} className={i === atual ? "ativo" : undefined} hidden={perto} style={{ left: `${f * 100}%`, translate: f < 0.03 ? "0 0" : f > 0.97 ? "-100% 0" : "-50% 0" }}>{texto}</span>;
+          const perto = !faixa && i !== atual && (Math.abs(i - atual) / Math.max(1, n - 1)) * largura < (texto.length + anos[atual].length) * 3.6 + 12 + (atual === n - 1 || atual === 0 ? anos[atual].length * 3 : 0);
+          return <span key={a} className={i === atual && !faixa ? "ativo" : undefined} hidden={perto} style={{ left: `${f * 100}%`, translate: f < 0.03 ? "0 0" : f > 0.97 ? "-100% 0" : "-50% 0" }}>{texto}</span>;
         })}
       </div>
     </div>

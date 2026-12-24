@@ -38,7 +38,7 @@ export default function OrcamentoDaUE() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="europa" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="orcamento-ue" tamanho={72} classe="tema-icone" />
           <h1>Quem paga e quem recebe da União Europeia</h1>
           <p className="tema-resumo">
             Todos os países entregam dinheiro ao orçamento da União e todos recebem dele. Uns pagam mais do que recebem, outros recebem

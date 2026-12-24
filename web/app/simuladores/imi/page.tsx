@@ -52,6 +52,7 @@ export default async function Imi() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="imi" tamanho={72} classe="tema-icone" />
           <h1>IMI</h1>
           <p className="tema-resumo">
             Quanto se paga de Imposto Municipal sobre Imóveis: o simulador do IMI de {ultimo}, pago em {Number(ultimo) + 1}, a

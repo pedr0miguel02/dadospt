@@ -470,8 +470,8 @@
 .cal-desenho-fila .cal-celula { transition: transform 0.35s var(--mola); }
 
 /* --- Fontes ------------------------------------------------------------------------------ */
-.cal-fontes { display: grid; gap: 8px; max-width: 80ch; font-size: 0.92rem; color: var(--tinta-2); }
-.cal-fontes ul { display: grid; gap: 8px; list-style: disc; padding-left: 20px; }
+.cal-fontes { display: grid; gap: 12px; font-size: 0.92rem; color: var(--tinta-2); }
+.cal-fontes ul { columns: 2 380px; column-gap: 52px; list-style: disc; padding-left: 20px; } .cal-fontes li { break-inside: avoid; margin-bottom: 9px; }
 
 @media (prefers-reduced-motion: reduce) {
   .cal-plano,

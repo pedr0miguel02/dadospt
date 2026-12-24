@@ -78,7 +78,7 @@ export default function Albufeiras() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="albufeira" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="albufeira" tamanho={72} classe="tema-icone" />
           <h1>Albufeiras</h1>
           <p className="tema-resumo">
             A água guardada nas barragens de Portugal continental, semana a semana: o total, as 15 bacias hidrográficas comparadas

@@ -30,7 +30,7 @@ export default async function Encontrar() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="encontrar" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="encontrar" tamanho={72} classe="tema-icone" />
           <h1>Encontrar concelhos</h1>
           <p className="tema-resumo">
             Escolha o que conta para si e veja os concelhos que ficam entre os melhores em tudo. Não há notas nem pesos: só o lugar de

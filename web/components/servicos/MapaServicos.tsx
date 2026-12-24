@@ -102,6 +102,13 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [escolhido]);
 
+  // Abre já num concelho com Loja, escolhido à sorte, para se ver o que cada ponto traz; o mapa fica com o país todo
+  const [aSorte, setASorte] = useState(false);
+  useEffect(() => {
+    const comLoja = [...new Set(pontos.filter((p) => p[2] === 0).map((p) => p[3]))];
+    if (comLoja.length) { setASorte(true); setEscolhido(comLoja[Math.floor(Math.random() * comLoja.length)]); }
+  }, [pontos]);
+
   const indiceDe = useMemo(() => new Map(concelhos.map((c, k) => [c.c, k])), [concelhos]);
   const sugestoes = useMemo(() => {
     const q = procura.trim().toLocaleLowerCase("pt").normalize("NFD").replace(/\p{M}/gu, "");
@@ -138,9 +145,9 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
   // O mapa aproxima-se do concelho escolhido ou dos balcões mais perto
   const foco = useMemo(() => {
     if (perto) return caixaDe(perto.filter(({ p }) => p.lat !== undefined && p.lon !== undefined).map(({ p }) => ponto("11", p.lat!, p.lon!)));
-    if (escolhido !== null) return caixaDe(pontos.filter((q) => q[3] === escolhido).map((q) => [q[0], q[1]]));
+    if (escolhido !== null && !aSorte) return caixaDe(pontos.filter((q) => q[3] === escolhido).map((q) => [q[0], q[1]]));
     return null;
-  }, [perto, escolhido, pontos]);
+  }, [perto, escolhido, pontos, aSorte]);
 
   return (
     <div className="sv">
@@ -156,7 +163,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
             {pontos.map(([x, y, t, ci, sab], k) => {
               if (!passa(filtro, t === 0 ? "loja" : "espaco", sab === 1)) return null;
               const marcado = escolhido !== null ? ci === escolhido : perto ? ativos.has(ci) : false;
-              const apagado = (escolhido !== null || perto) && !marcado;
+              const apagado = ((escolhido !== null && !aSorte) || perto) && !marcado;
               return (
                 <circle
                   key={k}
@@ -166,7 +173,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
                   className={`sv-ponto ${t === 0 ? "sv-loja" : "sv-espaco"}${marcado ? " marcado" : ""}${apagado ? " apagado" : ""}`}
                   onPointerEnter={() => setSobre(k)}
                   onPointerLeave={() => setSobre(null)}
-                  onClick={() => { setEscolhido(ci); setPerto(null); }}
+                  onClick={() => { setASorte(false); setEscolhido(ci); setPerto(null); }}
                 />
               );
             })}
@@ -196,7 +203,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
             {sugestoes.length > 0 && (
               <ul className="sv-sugestoes">
                 {sugestoes.map(({ c, k }) => (
-                  <li key={c.c}><button type="button" onClick={() => { setEscolhido(k); setPerto(null); setProcura(""); }}>{c.n}</button></li>
+                  <li key={c.c}><button type="button" onClick={() => { setASorte(false); setEscolhido(k); setPerto(null); setProcura(""); }}>{c.n}</button></li>
                 ))}
               </ul>
             )}

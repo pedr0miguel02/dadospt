@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default function PaginaTribunais() {
           <PartilharPagina cartao={cartaoTribunais(d, total(d, "pendentes"))} />
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="tribunais" tamanho={72} classe="tema-icone" />
           <h1>O tempo da justiça</h1>
           <p className="tema-resumo">Quantos processos entram e acabam nos tribunais judiciais, quantos ficam à espera, quanto demoram em cada comarca e quem lá trabalha.</p>
         </header>

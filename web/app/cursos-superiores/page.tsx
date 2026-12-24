@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default function PaginaCursos() {
           <PartilharPagina cartao={cartaoCursos(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="cursos-superiores" tamanho={72} classe="tema-icone" />
           <h1>Cursos superiores</h1>
           <p className="tema-resumo">
             {cursos} licenciaturas, mestrados e cursos técnicos: com que nota se entra, quem fica, quem acaba a tempo e quem encontra trabalho.

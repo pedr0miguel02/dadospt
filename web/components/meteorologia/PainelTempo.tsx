@@ -124,7 +124,6 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
             return (
               <g key={p} className="pt-so-largo">
                 <rect className="pt-caixa" x={x - 6} y={y - 22} width={w + 12} height={h + 32 + (p === "acores" ? 104 : 0)} rx={14} />
-                <text className="pt-caixa-nome" x={x + 4} y={y - 6}>{p === "acores" ? "Açores" : "Madeira"}</text>
               </g>
             );
           })}

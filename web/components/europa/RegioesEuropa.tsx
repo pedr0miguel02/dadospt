@@ -348,7 +348,6 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
               {geo.caixas.map((c) => (
                 <g key={c.codigo} aria-hidden="true">
                   <rect className="mapa-caixa" x={c.caixa[0]} y={c.caixa[1]} width={c.caixa[2]} height={c.caixa[3]} rx={6} />
-                  <text className="mapa-caixa-nome" x={c.rotulo[0]} y={c.rotulo[1]}>{c.nomeCurto}</text>
                 </g>
               ))}
               {geo.formas.map((f) => {

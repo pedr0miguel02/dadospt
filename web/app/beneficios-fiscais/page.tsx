@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,6 +36,7 @@ export default function BeneficiosFiscais() {
             <PartilharPagina cartao={cartaoBeneficios(d)} />
           </div>
           <header className="tema-cabeca">
+            <IconeTema tema="beneficios-fiscais" tamanho={72} classe="tema-icone" />
             <h1>Benefícios fiscais</h1>
             <p className="tema-resumo">
               Em {d.ano}, {d.n.toLocaleString("pt-PT", { useGrouping: "always" })} empresas, associações e outras entidades deixaram de pagar {euros(d.total)} de imposto.

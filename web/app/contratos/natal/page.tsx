@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -42,8 +43,9 @@ export default async function ContratosNatal() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="natal" tamanho={72} classe="tema-icone" />
           <h1>Quanto custa o Natal</h1>
-          <p className="tema-resumo">As luzes nas ruas, as pistas de gelo, os cabazes e os almoços: o que o Estado e as autarquias contratam para o Natal, desde 2012.</p>
+          <p className="tema-resumo">As luzes nas ruas, as pistas de gelo, os cabazes e os almoços que o Estado e as autarquias contratam para o Natal, desde 2012.</p>
           <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}. Valores sem IVA.</p>
         </header>
 

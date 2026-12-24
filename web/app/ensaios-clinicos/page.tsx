@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +33,7 @@ export default function PaginaEnsaios() {
           <PartilharPagina cartao={cartaoEnsaios(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="ensaios-clinicos" tamanho={72} classe="tema-icone" />
           <h1>Os ensaios clínicos</h1>
           <p className="tema-resumo">
             Antes de um medicamento chegar à farmácia, experimenta-se em pessoas. Quantos ensaios se pedem em Portugal, em que fase estão, que doenças estudam e quanto se espera pela autorização.

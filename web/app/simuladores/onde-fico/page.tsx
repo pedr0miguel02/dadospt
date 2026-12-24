@@ -37,6 +37,7 @@ export default function OndeFico() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="decis" tamanho={72} classe="tema-icone" />
           <h1>Onde fico eu?</h1>
           <p className="tema-resumo">
             Em que parte da distribuição do rendimento está o seu agregado familiar? Escreva o que entra em casa e quem lá vive: o

@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,6 +36,7 @@ export default function ChefesDoGoverno() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
+          <IconeTema tema="chefes" tamanho={72} classe="tema-icone" />
           <h1>Dois séculos de governos</h1>
           <p className="tema-resumo">Todos os chefes do Governo de Portugal desde a revolução de 1820, dia a dia: da monarquia à República, da ditadura à democracia.</p>
         </header>

@@ -74,10 +74,8 @@
 .bl-mapa { position: relative; aspect-ratio: 1.15; border-radius: 14px; overflow: hidden; }
 .bl-ret { container-type: size; position: absolute; padding: 1px; transition: left 0.45s var(--curva), top 0.45s var(--curva), width 0.45s var(--curva), height 0.45s var(--curva); }
 .bl-ret > span { display: grid; align-content: start; gap: 1px; height: 100%; padding: 9px 11px; border-radius: 4px; overflow: hidden; color: #fff; font-size: 0.82rem; line-height: 1.22; }
-.bl-ret b { font-size: 1.02rem; font-weight: 600; font-variant-numeric: tabular-nums; } .bl-ret small { opacity: 1; font-size: 0.76rem; }
+.bl-ret i { font-style: normal; } .bl-ret b { font-size: 1.02rem; font-weight: 600; font-variant-numeric: tabular-nums; } .bl-ret small { opacity: 1; font-size: 0.76rem; }
 .bl-ret.pequeno > span { padding: 5px 6px; font-size: 0.7rem; } .bl-ret.pequeno b { font-size: 0.8rem; }
-@container (max-width: 66px) { .bl-ret > span > * { display: none; } .bl-ret > span { font-size: 0; } }
-@container (max-height: 46px) { .bl-ret > span > * { display: none; } .bl-ret > span { font-size: 0; } }
 @container (max-width: 92px) { .bl-ret b { font-size: 0.8rem; } .bl-ret > span { padding: 6px; font-size: 0.68rem; } }
 .bl-nc > span { background: var(--mapa-5); } .bl-c > span { background: var(--mapa-4); } .bl-pl > span { background: #0d6b4e; } .bl-pn > span { background: #8a3414; } .bl-pc > span { background: #b8491f; }
 .bl-legenda { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 0.84rem; color: var(--tinta-2); }

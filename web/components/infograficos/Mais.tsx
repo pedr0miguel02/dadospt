@@ -16,7 +16,7 @@ import { dadosDemocracia } from "@/lib/democracia";
 import { nacionais } from "@/lib/eleicoes";
 import { candidaturas, participacao } from "@/lib/eleicoesCalc";
 import { numero } from "@/lib/formato";
-import { lugaresHemiciclo } from "@/lib/hemiciclo";
+import { RioParlamentos } from "@/components/graficos/RioParlamentos";
 import { cem, populacaoPorConcelho } from "@/lib/infograficos";
 import { idadeDeSaida } from "@/lib/jovensCasa";
 import { CAIXAS_CONCELHOS, FORMAS_CONCELHOS } from "@/lib/mapaConcelhos";
@@ -226,10 +226,12 @@ export function PainelArdida() {
   const pior = [...s].sort((a, b) => b[1] - a[1])[0], ult = s[s.length - 1];
   const max = pior[1];
   return (
-    <Painel id="ardida" classe="ig-cheio" tema="incendio" nomeTema="Fogo" titulo={`Em ${pior[0]} arderam ${n0(pior[1])} mil hectares, o pior ano desde ${s[0][0]}`} frase={<>A área de cada círculo é a área ardida nesse ano. Em {ult[0]}, arderam {n0(ult[1])} mil hectares.</>} fonte={`INE, com dados do ICNF, ${ult[0]}`} href="/incendios" ligacao="Ver os incêndios">
+    <Painel id="ardida" classe="ig-cheio" tema="incendio" nomeTema="Fogo" titulo={`Em ${pior[0]} arderam ${n0(pior[1])} mil hectares, o pior ano desde ${s[0][0]}`} frase={<>A altura de cada chama é a área ardida nesse ano, em milhares de hectares. Em {ult[0]}, arderam {n0(ult[1])} mil hectares.</>} fonte={`INE, com dados do ICNF, ${ult[0]}`} href="/incendios" ligacao="Ver os incêndios">
       <ol className="ig-fogo">
         {s.map(([a, v], i) => (
-          <li key={a} style={css({ "--d": Math.sqrt(v / max) * 100, "--i": i, zIndex: 200 - Math.round(Math.sqrt(v / max) * 100) })} data-forte={v > max * 0.4 || undefined} data-dica={`${a}: ${numero(v, 1)} mil hectares`}><span><b>{v >= max * 0.16 ? n0(v) : ""}</b></span><small>{a}</small></li>
+          <li key={a} style={css({ "--h": v / max, "--i": i })} data-forte={v > max * 0.4 || undefined} data-passo={(ult[0] - a) % 4 === 0 || undefined} data-dica={`${a}: ${numero(v, 1)} mil hectares`}>
+            <b>{n0(v)}</b><svg viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M21 0C25 24 40 36 40 66 40 88 31 100 20 100S0 88 0 66C0 50 8 45 11 29 14 35 15 40 16 46 21 34 23 18 21 0z" /><path className="ig-fogo-dentro" d="M21 46C23 58 31 64 31 79 31 92 26 100 20 100S9 92 9 79C9 70 13 67 14 59 16 62 17 65 17.5 68 20 62 21.500 55 21 46z" /></svg><small>{a}</small>
+          </li>
         ))}
       </ol>
     </Painel>
@@ -238,32 +240,35 @@ export function PainelArdida() {
 
 /* --- Política ----------------------------------------------------------------------------------- */
 
+/** O partido que dá nome a cada corrente do rio: as coligações correm com o seu maior partido. */
+const canalDe = (partidos: { id: string }[], sigla: string): string => {
+  if (/^PPD\/PSD$|^AD$|PPD\/PSD/.test(sigla)) return "psd";
+  if (/^FRS$/.test(sigla)) return "ps";
+  return partidos[0]?.id ?? sigla.toLowerCase();
+};
+
 export function PainelParlamentos() {
   const es = nacionais("legislativas").eleicoes;
   if (es.length < 10) return null;
   const l = es.map((e) => {
     const cs = candidaturas(e.total).filter((c) => c.mandatos > 0).sort((a, b) => ordemEspetro(a.id) - ordemEspetro(b.id));
-    const total = cs.reduce((s, c) => s + c.mandatos, 0);
-    return { ano: e.data.slice(0, 4), id: e.id, total, cs, maior: [...cs].sort((a, b) => b.mandatos - a.mandatos)[0] };
+    // As listas da mesma coligação (a AD com e sem o PPM, por exemplo) juntam-se numa corrente
+    const partes = new Map<string, { canal: string; sigla: string; n: number; cor: string; ordem: number }>();
+    for (const c of [...cs].sort((a, b) => b.mandatos - a.mandatos)) {
+      const canal = canalDe(c.partidos, c.sigla), ja = partes.get(canal);
+      if (ja) ja.n += c.mandatos;
+      else partes.set(canal, { canal, sigla: c.sigla.replace("PPD/PSD", "PSD").replace(/PSD\./, "PSD/").replace("B.E.", "BE"), n: c.mandatos, cor: c.cores[0], ordem: canal === "psd" ? ordemEspetro("psd") : ordemEspetro(c.id) });
+    }
+    return { ano: e.data.slice(0, 4), total: cs.reduce((s, c) => s + c.mandatos, 0), partes: [...partes.values()].sort((a, b) => a.ordem - b.ordem) };
   });
-  const maiorias = l.filter((x) => x.maior.partidos.length === 1 && x.maior.mandatos * 2 > x.total).map((x) => x.ano);
+  // Uma corrente por partido, da esquerda para a direita, com a cor mais recente
+  const canais = new Map<string, { cor: string; ordem: number }>();
+  for (const e of l) for (const p of e.partes) canais.set(p.canal, { cor: p.cor, ordem: Math.min(canais.get(p.canal)?.ordem ?? 99, p.ordem) });
+  const maiorias = l.filter((e) => e.partes.some((p) => p.n * 2 > e.total)).length;
   const ult = l[l.length - 1];
   return (
-    <Painel id="parlamentos" classe="ig-cheio" tema="parlamento" nomeTema="Parlamento" titulo={`De ${l[0].ano} a ${ult.ano}, ${l.length} Parlamentos: como mudou quem lá se senta`} frase={<>Cada meia-lua é um Parlamento, com os deputados eleitos e a cor de cada partido, da esquerda para a direita. Um partido sozinho teve mais de metade dos lugares em {maiorias.slice(0, -1).join(", ")} e {maiorias.at(-1)}. Até 2005, os dados não trazem os quatro deputados da emigração.</>} fonte="Ministério da Administração Interna" href="/eleicoes/legislativas" ligacao="Ver as legislativas">
-      <ol className="ig-parlamentos">
-        {l.map((x, i) => {
-          const lug = lugaresHemiciclo(x.total, 7);
-          let q = 0;
-          return (
-            <li key={x.id} style={css({ "--i": i })}>
-              <svg viewBox="0 0 1000 520" role="img" aria-label={`${x.ano}: ${x.cs.map((c) => `${c.sigla} ${c.mandatos}`).join(", ")}`}>
-                {x.cs.map((c) => { const de = q; q += c.mandatos; return <g key={`${c.sigla}-${de}`} fill={c.cores[0]} data-dica={`${x.ano}, ${c.sigla}: ${c.mandatos} deputados`}>{lug.slice(de, q).map((p, j) => <circle key={j} cx={p.x.toFixed(0)} cy={p.y.toFixed(0)} r={17} />)}</g>; })}
-              </svg>
-              <b>{x.ano}</b><small>{x.maior.sigla} {x.maior.mandatos}</small>
-            </li>
-          );
-        })}
-      </ol>
+    <Painel id="parlamentos" classe="ig-cheio" tema="parlamento" nomeTema="Parlamento" titulo={`De ${l[0].ano} a ${ult.ano}, ${l.length} Parlamentos: como mudou quem lá se senta`} frase={<>Cada corrente é um partido, com a largura dos deputados que elegeu, dos mais à esquerda, em baixo, aos mais à direita, em cima. Só em {maiorias} das {l.length} eleições um partido ou uma coligação teve mais de metade dos lugares. Até 2005, os dados não trazem os quatro deputados da emigração.</>} fonte="Ministério da Administração Interna" href="/eleicoes/legislativas" ligacao="Ver as legislativas">
+      <RioParlamentos eleicoes={l.map(({ ano, total, partes }) => ({ ano, total, partes: partes.map(({ canal, sigla, n, cor }) => ({ canal, sigla, n, cor })) }))} canais={[...canais].sort((a, b) => a[1].ordem - b[1].ordem).map(([id, c]) => ({ id, cor: c.cor }))} />
     </Painel>
   );
 }

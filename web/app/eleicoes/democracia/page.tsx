@@ -32,7 +32,7 @@ export default function Pagina25Abril() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="cravo" tamanho={56} classe="tema-icone" />
+          <IconeTema tema="cravo" tamanho={72} classe="tema-icone" />
           <h1>Desde o 25 de Abril</h1>
           <p className="tema-resumo">
             Quem foi Presidente da República, quem chefiou o Governo e como estava a Assembleia em cada dia desde 1974. Puxe a

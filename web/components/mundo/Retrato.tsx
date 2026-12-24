@@ -8,6 +8,7 @@
  * num país mostra-o em todas as faixas, com a bandeira; as faixas podem ordenar-se pelo lugar de
  * Portugal. Carregar numa faixa escolhe o indicador (e o país) para o resto da página.
  */
+import { enderecoBandeira } from "@/lib/bandeirasImagem";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 import type { IndicadorLeve } from "@/lib/mundoComum";
@@ -162,7 +163,7 @@ function Faixa({ i, largura, ativa, onEscolher, realce, onRealce }: {
           {eco && (
             <g className="mn-r-eco">
               <circle cx={eco.x} cy={eco.y} r={r + 3.5} />
-              <image href={`/bandeiras/mundo/${eco.pais.toLowerCase()}.webp`} x={eco.x - 8} y={eco.y < ALTURA / 2 ? eco.y + 6 : eco.y - 18} width={16} height={12} preserveAspectRatio="xMidYMid slice" />
+              <image href={enderecoBandeira(eco.pais)} x={eco.x - 8} y={eco.y < ALTURA / 2 ? eco.y + 6 : eco.y - 18} width={16} height={12} preserveAspectRatio="xMidYMid slice" />
             </g>
           )}
           {sobre && <circle cx={sobre.x} cy={sobre.y} r={sobre.pais === "PT" ? 9 : r + 3.5} className="mn-r-sobre" />}

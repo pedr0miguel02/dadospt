@@ -1,3 +1,4 @@
+import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -31,6 +32,7 @@ export default function ContasDoEstado() {
           <PartilharPagina cartao={cartaoContasEstado(d)} />
         </div>
         <header className="tema-cabeca">
+          <IconeTema tema="contas-do-estado" tamanho={72} classe="tema-icone" />
           <h1>Contas do Estado</h1>
           <p className="tema-resumo">
             De onde vem e para onde vai cada euro das administrações públicas, ano a ano desde {d.anos[0]}.

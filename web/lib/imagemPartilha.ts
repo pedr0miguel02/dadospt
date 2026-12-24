@@ -7,6 +7,7 @@
  * As regras são as do resto do site: os números vêm escritos de origem (nenhum se calcula aqui),
  * as barras começam no zero, um só eixo, e o texto em cima de uma cor clara (o amarelo) é preto.
  */
+import { enderecoBandeira } from "./bandeirasImagem";
 import { scaleLinear } from "d3-scale";
 
 import { PROPORCAO } from "./bandeiras";
@@ -66,7 +67,7 @@ function bandeira(codigo: string): { src: string; proporcao: number } | null {
   const iso = codigo === "EU27_2020" || codigo === "EU" ? "eu" : outro[codigo] ?? codigo.toLowerCase();
   if (!/^[a-z]{2}$/.test(iso) || iso === "xi") return null;
   if (PROPORCAO[iso]) return { src: `/bandeiras/${iso}.svg`, proporcao: PROPORCAO[iso] };
-  return { src: `/bandeiras/mundo/${iso}.webp`, proporcao: 4 / 3 };
+  return { src: enderecoBandeira(iso), proporcao: 4 / 3 };
 }
 
 async function carregarTodas(srcs: string[]): Promise<Map<string, HTMLImageElement | null>> {
@@ -476,9 +477,6 @@ async function pecaPontos(v: Extract<Visual, { tipo: "pontos" }>): Promise<Peca>
           ctx.lineWidth = 1.2 / k;
           retanguloRedondo(ctx, bx - 6, by - 8, bw + 12, bh + 16, 8);
           ctx.stroke();
-          letra(ctx, 600, 12 / k);
-          ctx.fillStyle = c("--tinta-3");
-          ctx.fillText(nome === "acores" ? "Açores" : "Madeira", bx, by - 14);
         }
         const forma = new Path2D(parte.d);
         ctx.fillStyle = "#e3e8e5";
