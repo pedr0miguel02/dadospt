@@ -1,14 +1,11 @@
-import subprocess,os,json,time,urllib.parse,hashlib
-os.makedirs('saida/g',exist_ok=True)
+import subprocess,os,re,time
+os.makedirs('saida',exist_ok=True)
 UA="LusometroBot/1.0 (https://www.lusometro.pt; lusometropt@outlook.pt)"
 def p(u,o):
-    r=subprocess.run(["curl","-sSL","-m","90","-A",UA,"-o",o,"-w","%{http_code} %{size_download}",u],capture_output=True,text=True).stdout; print(o,r,flush=True); return r[:3]=='200'
-b='https://upload.wikimedia.org/wikipedia/commons/'
-for k,f in json.load(open('esc.json')).items():
-    n=f.replace(' ','_'); h=hashlib.md5(n.encode()).hexdigest(); q=urllib.parse.quote(n); e='.png' if n.lower().endswith('.png') else '.jpg'; o=f'saida/g/{k}{e}'
-    for w in (1280,960,0):
-        time.sleep(2.6)
-        if p(f"{b}thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}" if w else f"{b}{h[0]}/{h[:2]}/{q}",o): break
-
-os.makedirs('saida/e',exist_ok=True)
-for u in ('https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/Portugal.jpg',): p(u,'saida/e/comm_2022_Portugal.jpg')
+    r=subprocess.run(["curl","-sSL","-m","90","-A",UA,"-o",'saida/'+o,"-w","%{http_code} %{size_download} %{url_effective}",u],capture_output=True,text=True); print(o,r.stdout,r.stderr[:120],flush=True); time.sleep(1)
+E='https://www.ecb.europa.eu/euro/banknotes/'
+for i,u in enumerate(['future_banknotes/selected-design/html/index.en.html','future_banknotes/selected-design/html/index.pt.html','images/html/index.en.html','images/html/index.pt.html','denominations/html/index.en.html','denominations/html/index.pt.html','es2/html/index.en.html','security/html/index.en.html','future_banknotes/design-proposals/html/index.en.html','current/html/index.en.html']): p(E+u,f'ecb{i}.html')
+p('https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.pt.html','pr.html')
+B='https://www.bportugal.pt/'
+for i,u in enumerate(['page/notas-em-escudos','page/escudo','notas-e-moedas/escudo','page/notas-e-moedas-de-escudo','page/termos-de-utilizacao','page/aviso-legal','sitemap.xml','page/notas-de-escudo-retiradas-de-circulacao','page/evolucao-do-papel-moeda-em-portugal','robots.txt','page/evolucao-das-notas-em-portugal']): p(B+u,f'bp{i}.html')
+for i,u in enumerate(['https://www.museudodinheiro.pt/','https://www.museudodinheiro.pt/robots.txt']): p(u,f'md{i}.html')
