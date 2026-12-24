@@ -9,10 +9,14 @@ As fontes ficam numa pasta à parte (argumento --pasta), porque são grandes; s�
 """
 from __future__ import annotations
 
+import gzip
+import http.client
 import json
 import re
+import shutil
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -34,17 +38,25 @@ CAOP = "https://ogcapi.dgterritorio.gov.pt/collections/municipios/items?f=json&l
 
 
 def baixar(url: str, destino: Path) -> Path | None:
+    """Guarda `url` em `destino`, se ainda lá não estiver. Há servidores (o do ICNF) que param a meio de um ficheiro grande: ao fim de dois
+    minutos sem chegar nada, desiste-se desse pedido e faz-se outro."""
     if destino.exists() and destino.stat().st_size:
         return destino
-    for espera in (0, 10, 30):
+    parcial = destino.with_name(destino.name + ".parte")
+    for espera in (0, 10, 30, 90, 180, 300):
         time.sleep(espera)
         try:
-            with urllib.request.urlopen(url, timeout=600) as r:
-                destino.write_bytes(r.read())
+            pedido = urllib.request.Request(url, headers={"Accept-Encoding": "gzip"})  # um GeoJSON comprimido vem cinco vezes mais pequeno
+            with urllib.request.urlopen(pedido, timeout=120) as r, parcial.open("wb") as f:
+                shutil.copyfileobj(gzip.GzipFile(fileobj=r) if r.headers.get("Content-Encoding") == "gzip" else r, f, 1 << 20)
+            parcial.replace(destino)
             return destino
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):  # não há mosaico: é só mar
                 return None
+            print(f"{destino.name}: HTTP {e.code}", flush=True)
+        except (OSError, EOFError, http.client.HTTPException) as e:
+            print(f"{destino.name}: {type(e).__name__} ao fim de {parcial.stat().st_size // 1024 if parcial.exists() else 0} kB", flush=True)
     raise OSError(url)
 
 

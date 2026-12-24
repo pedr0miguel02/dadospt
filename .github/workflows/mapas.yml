@@ -60,7 +60,8 @@ jobs:
 
       - name: Preparar as áreas protegidas
         if: steps.areas.outputs.mudou == 'true'
-        run: python web/scripts/preparar-areas-protegidas.py --pasta "$RUNNER_TEMP/fontes"
+        # O servidor do ICNF às vezes não aguenta: fica o que estava, e como o registo guardado também fica, tenta-se de novo no domingo seguinte
+        run: python web/scripts/preparar-areas-protegidas.py --pasta "$RUNNER_TEMP/fontes" || { git checkout -- data; echo "::warning::Não se conseguiu ler tudo do ICNF; ficam as áreas protegidas que estavam."; }
 
       - name: Preparar os imóveis classificados
         if: steps.mes.outputs.sim == 'true'
