@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Globo, bandeiras e o ano dos nomes (24 de dezembro de 2026)
+
+- **Globo da história** (`components/historia/Mundo.tsx`): ao rodar para a Ásia, o disco escurecia e ficava cortado por linhas retas. As terras eram recortadas à mão na borda: a parte de trás ligava-se por retas e, quando o ponto oposto ao olhar caía dentro das Américas, o enchimento invertia-se. O recorte passou para a projeção do `d3-geo`, a mesma do globo de `/mundo`; os contornos são postos no sentido que a esfera pede (`emEsfera`).
+- **Bandeiras** (`scripts/desenhar-bandeiras.py`): a coroa assenta no escudo (antes ficava no ar) e foi redesenhada, com arcos, pérolas e florões; a orla vermelha tem a mesma largura em toda a volta e os castelos cabem nela, os de baixo deitados com a curva; as pontas da cruz de Avis nascem na borda de dentro da orla e já não pisam o branco; a esfera armilar foi refeita.
+- **Nomes** (`/nomes`): cada número diz de que ano é. «Os mais escolhidos» abre no ano mais recente e tem régua de anos (dez nomes de 2024 em diante, vinte de 2018 a 2023, a lista completa em 2017). A pulseira mostra o ano mais recente em que se conhece a contagem do nome e, ao lado, a de 2017. O portal de dados da Justiça (`dados.justica.gov.pt`) respondia a 24 de dezembro com um certificado que não é de confiança (autoassinado) e, por isso, não se lê: não se desliga a verificação. Os números de 2024 em diante vêm do que o IRN divulgou à imprensa.
+- **Notas e moedas que se viram**: num motor em que o `backface-visibility` não funciona via-se o verso em espelho. A face escondida passou a ter opacidade zero.
+- **Página inicial**: no telemóvel e no tablet, o cartão «O tempo de hoje» ficava a pouco mais de metade da largura, com os números de fora. A regra das sete colunas do computador tinha mais força do que a do telemóvel.
+- **Imagens em círculos**: em `/contas-do-estado` e nos infográficos, as bandeiras redondas estavam em linha, descaídas ou maiores do que o círculo; no atlas, o ícone de trocar os eixos estava descentrado. Uma imagem dentro de um círculo tem de estar em bloco e encher a caixa. As 118 páginas-tipo foram medidas com o motor do Safari (Playwright WebKit) e com o do Chrome.
+
 ## O retrato ao meio do aro (24 de dezembro de 2026)
 
 - Na moeda do fio da história, o retrato ficava 4 píxeis abaixo do centro e 7 mais alto do que largo. O SVG do aro estava em linha, e o navegador deixa por baixo dele uma folga para o texto; o retrato, posicionado em percentagem, media-se por essa caixa mais alta. O aro passou a bloco e a moeda a quadrada (`aspect-ratio: 1`). Qualquer desenho com uma camada por cima tem de estar em bloco. O resto do site foi medido (uma ou duas páginas de cada tipo, em telemóvel e computador) e não tinha mais nenhum caso.

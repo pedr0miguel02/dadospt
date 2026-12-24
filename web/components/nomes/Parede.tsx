@@ -3,10 +3,11 @@
 /** A parede: os nomes mais dados, cada um com a área à medida dos bebés que o receberam. */
 import { useMemo, useState } from "react";
 
+import { Correr } from "@/components/graficos/Correr";
 import { Info } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
-import { type Contagem, escolher, num, pct, type Sexo } from "@/lib/nomes";
+import { type Contagem, type DadosNomes, escolher, num, pct, type Sexo } from "@/lib/nomes";
 import { useLargura } from "@/lib/useLargura";
 
 interface Caixa { x: number; y: number; w: number; h: number }
@@ -23,15 +24,19 @@ function dividir(valores: number[], W: number, H: number): Caixa[] {
   return out;
 }
 const TONS = { f: ["#f2593d", "#f4745b", "#f79079", "#f9ab99", "#fcc9bd", "#fde1da"], m: ["#1764f2", "#3f7ff5", "#6a9cf7", "#93b7fa", "#bcd3fb", "#dce8fe"] };
-export function Parede({ ano, listas, totais }: { ano: number; listas: Record<Sexo, Contagem[]>; totais: Record<Sexo, number> }) {
-  const [s, setS] = useState<Sexo>("f"), [ref, L] = useLargura<HTMLDivElement>(1160), n = L < 600 ? 26 : 60, H = L < 600 ? 620 : 640, l = listas[s].slice(0, n), caixas = useMemo(() => dividir(listas[s].slice(0, n).map((x) => x[1]), L, H), [listas, s, n, L, H]), soma = l.reduce((t, x) => t + x[1], 0), T = TONS[s];
+/** Quanto de cada ano se conhece: a lista toda (2017), os vinte primeiros (até 2023) ou os dez que o IRN já divulgou. */
+export function Parede({ ano: completo, listas, totais, topo, recente }: { ano: number; listas: Record<Sexo, Contagem[]>; totais: Record<Sexo, number> } & Pick<DadosNomes, "topo" | "recente">) {
+  const anos = useMemo(() => [...Object.keys(topo.f), ...Object.keys(recente)], [topo, recente]), [k, setK] = useState(anos.length - 1), ano = anos[k], r = recente[ano], todo = Number(ano) === completo;
+  const [s, setS] = useState<Sexo>("f"), [ref, L] = useLargura<HTMLDivElement>(1160), curto = L < 600, l = useMemo(() => (todo ? listas[s].slice(0, curto ? 26 : 60) : (r?.[s] ?? topo[s][ano])), [todo, listas, s, curto, r, topo, ano]), n = l.length, H = n <= 10 ? (curto ? 480 : 460) : n <= 20 ? (curto ? 580 : 560) : curto ? 620 : 640;
+  const caixas = useMemo(() => dividir(l.map((x) => x[1]), L, H), [l, L, H]), soma = l.reduce((t, x) => t + x[1], 0), T = TONS[s];
   return (
     <section className="nom-parede" aria-labelledby="nom-mais">
-      <TituloSeccao id="nom-mais">Os mais escolhidos<Info sobre="esta parede">A área de cada nome é proporcional ao número de bebés registados em {ano} com esse primeiro nome. Estão os {n} mais dados. Carregue num para o ver na pulseira.</Info></TituloSeccao>
-      <div className="nom-linha"><Seletor legenda="Nomes de" valor={s} onMudar={(v) => setS(v as Sexo)} opcoes={[{ valor: "f", rotulo: "Rapariga" }, { valor: "m", rotulo: "Rapaz" }]} /><p>Estes {n} nomes chegam para {pct((soma / totais[s]) * 100)} {s === "f" ? "das raparigas" : "dos rapazes"}.</p></div>
+      <TituloSeccao id="nom-mais" fonte="Instituto dos Registos e do Notariado">Os mais escolhidos em {ano}<Info sobre="esta parede">A área de cada nome é proporcional ao número de bebés registados nesse ano com esse primeiro nome. O Instituto dos Registos e do Notariado só publicou a lista completa de {completo}. De 2018 a 2023 conhecem-se os vinte primeiros e, de 2024 em diante, os dez que divulgou à comunicação social no fim de cada ano, ainda provisórios. Carregue num nome para ver mais sobre ele.</Info></TituloSeccao>
+      <div className="nom-linha"><Seletor legenda="Nomes de" valor={s} onMudar={(v) => setS(v as Sexo)} opcoes={[{ valor: "f", rotulo: "Rapariga" }, { valor: "m", rotulo: "Rapaz" }]} /><p aria-live="polite">{r ? <>Os dez primeiros, com os registos <b>de janeiro a {r.ate} de {ano}</b>.</> : todo ? <>Estes {n} nomes chegam para <b>{pct((soma / totais[s]) * 100)}</b> {s === "f" ? "das raparigas" : "dos rapazes"} de {ano}.</> : <>Os vinte primeiros de <b>{ano}</b>, com o ano completo.</>}</p></div>
+      <Correr anos={anos} k={k} setK={setK} ms={1900} />
       <div ref={ref} className="nom-mosaico" style={{ height: H }}>
-        {l.map(([nome, v], i) => { const c = caixas[i], corpo = Math.min(c.h * 0.42, ((c.w - 14) / nome.length) * 1.56, 120), k = Math.min(5, Math.floor((Math.log(l[0][1]) - Math.log(v)) / (Math.log(l[0][1]) - Math.log(l[l.length - 1][1])) * 5.99)); return (
-          <button key={`${s}${nome}`} type="button" onClick={() => escolher(nome)} data-escuro={k < 1 || undefined} data-dica={`${nome}: ${num(v)} bebés`} style={{ left: c.x, top: c.y, width: c.w, height: c.h, animationDelay: `${i * 14}ms`, "--cor": T[k] } as React.CSSProperties}>
+        {l.map(([nome, v], i) => { const c = caixas[i], corpo = Math.min(c.h * 0.42, ((c.w - 14) / nome.length) * 1.56, 120), q = Math.min(5, Math.floor((Math.log(l[0][1]) - Math.log(v)) / (Math.log(l[0][1]) - Math.log(l[n - 1][1])) * 5.99)); return (
+          <button key={`${s}${nome}`} type="button" onClick={() => escolher(nome)} data-escuro={q < 1 || undefined} data-dica={`${nome}: ${num(v)} bebés em ${ano}${r ? `, até ${r.ate}` : ""}`} style={{ left: c.x, top: c.y, width: c.w, height: c.h, animationDelay: `${Math.min(i, 20) * 14}ms`, "--cor": T[q] } as React.CSSProperties}>
             <span style={{ fontSize: Math.max(8, corpo) }}>{nome}{c.h > corpo * 1.2 + 26 && c.w > 54 && <small>{num(v)}</small>}</span>
           </button>); })}
       </div>

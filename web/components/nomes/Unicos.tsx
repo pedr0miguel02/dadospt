@@ -11,7 +11,7 @@ export function Unicos({ ano, fitas, unicos, nomes }: { ano: number; fitas: { n:
   const [para, setPara] = useState(false);
   return (
     <section className="nom-unicos" data-fundo="marinho" aria-labelledby="nom-um">
-      <TituloSeccao id="nom-um">Só um bebé se chama assim<Info sobre="estes nomes">Nomes que em {ano} só foram dados a uma criança. Muitos são de outras línguas, porque os filhos de estrangeiros podem ter nomes que não são portugueses; outros são variantes raras de nomes conhecidos.</Info></TituloSeccao>
+      <TituloSeccao id="nom-um" fonte="Instituto dos Registos e do Notariado">Só um bebé se chama assim<Info sobre="estes nomes">Nomes que em {ano} só foram dados a uma criança. Muitos são de outras línguas, porque os filhos de estrangeiros podem ter nomes que não são portugueses; outros são variantes raras de nomes conhecidos.</Info></TituloSeccao>
       <p className="nom-grande"><b>{num(unicos)}</b><span>dos {num(nomes)} nomes dados em {ano} foram para uma só criança: {pct((unicos / nomes) * 100)}</span></p>
       <div className="nom-fitas" data-para={para || undefined} aria-hidden="true">{fitas.map((f, i) => <div key={i} data-volta={i % 2 || undefined} style={{ "--s": `${60 + (i % 3) * 14}s` } as React.CSSProperties}>{[0, 1].map((k) => <p key={k}>{f.map((x) => <button key={x.n} type="button" tabIndex={-1} data-s={x.s} onClick={() => escolher(x.n)}>{x.n}</button>)}</p>)}</div>)}</div>
       <button type="button" className="nom-parar" data-sem-imagem onClick={() => setPara(!para)}>{para ? "Continuar" : "Parar"}</button>

@@ -12,7 +12,7 @@ export function Alfabeto({ letras, ano }: { letras: Letra[]; ano: number }) {
   const [sel, setSel] = useState("M"), total = letras.reduce((s, l) => s + l.f + l.m, 0), maior = useMemo(() => Math.max(...letras.map((l) => l.f + l.m)), [letras]), e = letras.find((l) => l.l === sel)!, t = e.f + e.m;
   return (
     <section className="nom-alfabeto" aria-labelledby="nom-letras">
-      <TituloSeccao id="nom-letras">De A a Z<Info sobre="as letras">Todos os bebés registados em {ano}, pela primeira letra do nome. Cada letra enche-se em proporção: a mais cheia é a mais usada.</Info></TituloSeccao>
+      <TituloSeccao id="nom-letras" fonte="Instituto dos Registos e do Notariado">De A a Z, em {ano}<Info sobre="as letras">Todos os bebés registados em {ano}, pela primeira letra do nome. Cada letra enche-se em proporção: a mais cheia é a mais usada.</Info></TituloSeccao>
       <div className="nom-letras-corpo">
         <div className="nom-letras">{letras.map((l) => { const v = l.f + l.m; return <button key={l.l} type="button" aria-pressed={l.l === sel} onClick={() => setSel(l.l)} onPointerEnter={(ev) => { if (ev.pointerType === "mouse") setSel(l.l); }} aria-label={`${l.l}: ${num(v)} bebés`} style={{ "--v": `${((v / maior) * 100).toFixed(1)}%` } as React.CSSProperties}><span>{l.l}</span><span aria-hidden="true">{l.l}</span></button>; })}</div>
         <div className="nom-letra" aria-live="polite">

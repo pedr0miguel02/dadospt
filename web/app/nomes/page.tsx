@@ -44,13 +44,13 @@ export default function PaginaNomes() {
           <IconeTema tema="nomes" tamanho={72} classe="tema-icone" />
           <h1>Os nomes dos bebés</h1>
           <p className="tema-resumo">
-            Quantos bebés receberam cada nome, os que estão na moda e os que ninguém mais tem.
+            Quantos bebés receberam cada nome, segundo o Instituto dos Registos e do Notariado, onde são todos registados.
             <Info sobre="estes dados">Os nomes são os do Instituto dos Registos e do Notariado, que publicou a lista completa de {d.ano}, os vinte primeiros de cada ano até 2023 e, para 2024, 2025 e 2026, apenas os dez primeiros, ainda provisórios. A lista dos nomes já registados em Portugal é de junho de 2021 e a dos não admitidos é do fim de 2016. Os documentos que já não estão no sítio do Instituto foram lidos no Arquivo.pt, o arquivo da Internet portuguesa da Fundação para a Ciência e a Tecnologia.</Info>
           </p>
         </header>
         <Estendal topo={d.topo} recente={d.recente} />
         <Pulseira ano={d.ano} topo={d.topo} recente={d.recente} inicial={{ f: d.f.slice(0, 60), m: d.m.slice(0, 60), totais }} />
-        <Parede ano={d.ano} listas={{ f: d.f.slice(0, 60), m: d.m.slice(0, 60) }} totais={totais} />
+        <Parede ano={d.ano} listas={{ f: d.f.slice(0, 60), m: d.m.slice(0, 60) }} totais={totais} topo={d.topo} recente={d.recente} />
         <Corrida topo={d.topo} recente={d.recente} />
         <Alfabeto letras={letrasDe(d)} ano={d.ano} />
         <Unicos ano={d.ano} fitas={[0, 1, 2, 3].map((i) => raros.slice(i * porFita, (i + 1) * porFita))} unicos={d.f.filter((x) => x[1] === 1).length + d.m.filter((x) => x[1] === 1).length} nomes={d.f.length + d.m.length} />

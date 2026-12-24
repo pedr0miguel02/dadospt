@@ -1,12 +1,18 @@
 "use client";
 
 /** As terras fora da Europa num globo que roda até cada uma, ano a ano. */
+import { geoArea, geoGraticule, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Info } from "@/components/Info";
 import { TERRAS } from "@/lib/historia";
 
 const ORDEM = [...TERRAS].sort((a, b) => a[3] - b[3]), G = Math.PI / 180;
+/** As terras em geometria esférica: o recorte na borda do globo fica a cargo do d3, que sabe o que está do outro lado. O sentido do contorno diz qual é o lado de dentro. */
+function emEsfera(d: number[][]): GeoPermissibleObjects {
+  const aneis = d.map((t) => { const p: [number, number][] = []; for (let i = 0; i < t.length; i += 2) p.push([t[i], t[i + 1]]); p.push(p[0]); return geoArea({ type: "Polygon", coordinates: [p] }) > 2 * Math.PI ? [...p].reverse() : p; });
+  return { type: "MultiPolygon", coordinates: aneis.map((p) => [p]) };
+}
 export function Mundo() {
   const [k, setK] = useState(() => ORDEM.findIndex((t) => t[0] === "Brasil")), [anda, setAnda] = useState(false), tela = useRef<HTMLCanvasElement>(null), t = ORDEM[k], ano = t[3];
   const alvo = useRef<[number, number]>([t[1], t[2]]), vista = useRef<[number, number]>([-20, 20]), sel = useRef(k), arrasta = useRef<{ x: number; y: number; v: [number, number] } | null>(null), pinta = useRef<() => void>(() => {});
@@ -16,8 +22,8 @@ export function Mundo() {
   useEffect(() => { if (!anda) return; if (k >= ORDEM.length - 1) { setAnda(false); return; } const h = setTimeout(() => setK(k + 1), 1900); return () => clearTimeout(h); }, [anda, k]);
   useEffect(() => {
     const cv = tela.current, c = cv?.getContext("2d"); if (!cv || !c) return;
-    let terras: number[][] = [], id = 0, ve = false, vivo = true, antes = 0; const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    fetch("/dados/historia/mundo.json").then((r) => r.json()).then((d) => { if (vivo) { terras = d as number[][]; acorda(); } }).catch(() => {});
+    const proj = geoOrthographic().clipAngle(90).precision(0.4), risca = geoPath(proj, c), linhas = geoGraticule().step([20, 20])(); let terras: GeoPermissibleObjects | null = null, id = 0, ve = false, vivo = true, antes = 0; const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    fetch("/dados/historia/mundo.json").then((r) => r.json()).then((d) => { if (vivo) { terras = emEsfera(d as number[][]); acorda(); } }).catch(() => {});
     const desenha = (a: number) => {
       const dt = Math.min(50, a - antes || 16); antes = a; const w = cv.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1); if (!w) return;
       if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr); }
@@ -26,10 +32,9 @@ export function Mundo() {
       const [L0, F0] = vista.current, sf = Math.sin(F0 * G), cf = Math.cos(F0 * G);
       const pr = (lo: number, la: number): [number, number, number] => { const l = (lo - L0) * G, f = la * G, cl = Math.cos(f); return [m + R * cl * Math.sin(l), m - R * (cf * Math.sin(f) - sf * cl * Math.cos(l)), sf * Math.sin(f) + cf * cl * Math.cos(l)]; };
       const g = c.createRadialGradient(m - R * 0.35, m - R * 0.4, R * 0.1, m, m, R * 1.05); g.addColorStop(0, "#4b8df7"); g.addColorStop(0.6, "#1d55c9"); g.addColorStop(1, "#12337f"); c.fillStyle = g; c.beginPath(); c.arc(m, m, R, 0, 7); c.fill();
-      c.save(); c.beginPath(); c.arc(m, m, R, 0, 7); c.clip(); c.strokeStyle = "rgb(255 255 255 / 0.09)"; c.lineWidth = 1;
-      for (let lo = -180; lo < 180; lo += 20) { c.beginPath(); let on = false; for (let la = -80; la <= 80; la += 5) { const p = pr(lo, la); if (p[2] > 0) { if (on) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); on = true; } else on = false; } c.stroke(); }
-      c.fillStyle = "#0b2257"; c.globalAlpha = 0.78;
-      for (const t of terras) { let frente = false; const pts: [number, number][] = []; for (let i = 0; i < t.length; i += 2) { const p = pr(t[i], t[i + 1]); if (p[2] > 0) { frente = true; pts.push([p[0], p[1]]); } else { const dx = p[0] - m, dy = p[1] - m, h = Math.hypot(dx, dy) || 1; pts.push([m + (dx / h) * R, m + (dy / h) * R]); } } if (!frente) continue; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fill(); }
+      proj.scale(R).translate([m, m]).rotate([-L0, -F0]);
+      c.save(); c.beginPath(); c.arc(m, m, R, 0, 7); c.clip(); c.strokeStyle = "rgb(255 255 255 / 0.09)"; c.lineWidth = 1; c.beginPath(); risca(linhas); c.stroke();
+      if (terras) { c.fillStyle = "#0b2257"; c.globalAlpha = 0.78; c.beginPath(); risca(terras); c.fill(); }
       c.globalAlpha = 1; const S = ORDEM[sel.current], Y = S[3], lx = pr(-9.1, 38.7);
       // O caminho de Lisboa até à terra escolhida, pelo círculo máximo
       const n = 40, u = (lo: number, la: number) => [Math.cos(la * G) * Math.cos(lo * G), Math.cos(la * G) * Math.sin(lo * G), Math.sin(la * G)], A = u(-9.1, 38.7), B = u(S[1], S[2]), om = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]))) || 0.001;

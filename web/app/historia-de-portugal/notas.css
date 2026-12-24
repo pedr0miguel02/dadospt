@@ -75,3 +75,6 @@
 .hn-atuais { display: grid; gap: 18px; } .hn-atuais figcaption { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 9px; font-size: 0.98rem; } .hn-atuais b { font-weight: 680; }
 .hn-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 30px; margin-top: 18px; } .hn-pe p { flex: 1 1 280px; margin: 0; line-height: 1.4; } .hn-pe button { background: #0b2257; color: #fff; }
 @media (prefers-reduced-motion: no-preference) { .hn-geracoes > * { animation: hn-chega 0.6s var(--mola) backwards; } .hn-geracoes > * + * { animation-delay: 90ms; } @keyframes hn-chega { from { opacity: 0; transform: translateX(70px) rotate(2.5deg); } } }
+/* A face escondida das notas e das moedas fica mesmo invisível: nem todos os navegadores respeitam o `backface-visibility`, e via-se o verso em espelho. A que aparece liga-se logo; a que sai só se apaga a meio da volta. */
+.hn-mesa img, .hn-nota img, .he-moeda img, .hcd-moeda img { transition: opacity 0s linear; }
+:is(.hn-mesa, .hn-nota, .he-moeda, .hcd-moeda) img[data-sem-imagem] { opacity: 0; transition-delay: 0.42s; }

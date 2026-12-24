@@ -44,7 +44,7 @@
 .cst-27-pista { position: relative; margin: 0 14px; border-bottom: 0; }
 .cst-27-pista::after { content: ""; position: absolute; left: -10px; right: -10px; bottom: 18px; border-top: 1px solid var(--linha); }
 .cst-27-pais { position: absolute; translate: -50% 0; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.5px var(--superficie); transition: scale 0.18s var(--mola), left 0.5s var(--saida), bottom 0.5s var(--saida); }
-.cst-27-pais:hover { scale: 1.35; z-index: 3; }
+.cst-27-pais > img { display: block; width: 100%; height: 100%; } .cst-27-pais:hover { scale: 1.35; z-index: 3; }
 .cst-27-pais.pt { z-index: 2; box-shadow: 0 0 0 3px var(--tinta); }
 .cst-27-ue { position: absolute; top: 0; bottom: 18px; width: 12px; translate: -50% 0; background: linear-gradient(var(--tinta), var(--tinta)) center / 2px 100% no-repeat; opacity: 0.55; }
 .cst-27-pista small { position: absolute; bottom: -2px; font-size: 11px; color: var(--tinta-3); } .cst-27-pista small:first-of-type { left: -10px; } .cst-27-pista small:last-of-type { right: -10px; }

@@ -103,6 +103,16 @@ def test_historia_o_retrato_fica_ao_meio_da_moeda():
     assert re.search(r"\.hh-moeda \{[^}]*aspect-ratio: 1;", css) and re.search(r"\.hh-moeda > svg \{[^}]*display: block;", css)
 
 
+def test_historia_as_bandeiras_sao_as_do_desenho():
+    # os ficheiros publicados são os que o script desenha, e as flores da cruz de Avis cabem na orla, de 34
+    import runpy
+    d = runpy.run_path(str(RAIZ / "web" / "scripts" / "desenhar-bandeiras.py"))
+    pasta = RAIZ / "web" / "public" / "historia" / "bandeiras"
+    assert {k: (pasta / f"{k}.svg").read_text(encoding="utf-8") for k in d["DESENHOS"]} == d["DESENHOS"]
+    ys = [float(y) for y in re.findall(r"-?\d+(?:\.\d+)?(?=z)", d["flor"](0, 0, 0))]
+    assert min(ys) >= -34
+
+
 def test_historia_cada_nota_tem_imagem():
     from PIL import Image
     pasta = RAIZ / "web" / "public" / "historia" / "notas"
