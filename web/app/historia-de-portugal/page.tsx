@@ -5,11 +5,12 @@ import { Analise } from "@/components/Analise";
 import { Bandeiras } from "@/components/historia/Bandeiras";
 import { Constituicoes } from "@/components/historia/Constituicoes";
 import { Dinheiro } from "@/components/historia/Dinheiro";
+import { Euros } from "@/components/historia/Euros";
 import { Fio } from "@/components/historia/Fio";
-import { Moedas } from "@/components/historia/Moedas";
 import { Monumentos } from "@/components/historia/Monumentos";
 import { Mundo } from "@/components/historia/Mundo";
 import { Riqueza } from "@/components/historia/Riqueza";
+import { SalaDosReis } from "@/components/historia/SalaDosReis";
 import { Territorio } from "@/components/historia/Territorio";
 import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
@@ -68,12 +69,13 @@ export default async function PaginaHistoria() {
           <p className="tema-resumo">Nove séculos num fio. Puxe-o e veja mudar o país.</p>
         </header>
         <Fio governantes={governantes} censos={censosPais()} />
-        <Moedas governantes={governantes} />
+        <SalaDosReis governantes={governantes} />
         <Bandeiras />
         <Constituicoes />
         <Territorio etapas={d.etapas} cidades={cidades} />
         <Monumentos contorno={d.contorno} contagem={contagem} concelhos={nomes} />
         <Dinheiro />
+        <Euros />
         <Riqueza series={{ PRT: d.riqueza.PRT, GBR: d.riqueza.GBR, ESP: d.riqueza.ESP, FRA: d.riqueza.FRA, NLD: d.riqueza.NLD }} />
         <Mundo />
         <section aria-labelledby="hh-frases"><TituloSeccao id="hh-frases" fonte="Museu da Presidência da República, Projeto Maddison e Património Cultural, I. P.">O que os números mostram</TituloSeccao><Analise itens={analiseHistoria(d, m)} /></section>

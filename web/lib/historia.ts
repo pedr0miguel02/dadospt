@@ -208,9 +208,29 @@ export const BANDEIRAS: Bandeira[] = [
 /** A bandeira que valia num ano: entre 1826 e 1834 volta a branca, sem a esfera. */
 export const bandeiraDe = (a: number): Bandeira => (a >= 1826 && a < 1834 ? BANDEIRAS[8] : ([...BANDEIRAS].reverse().find((b) => a >= b.a) ?? BANDEIRAS[0]));
 
-/** Quem tem retrato em public/historia/retratos (gravura ou pintura em domínio público); os outros levam as iniciais. */
-const COM_RETRATO = new Set(["Teófilo Braga", "Manuel de Arriaga", "Bernardino Machado", "António José de Almeida", "Manuel Teixeira Gomes"]);
-export const retrato = (g: { n: string; d: number }): string | null => (g.d <= 4 || COM_RETRATO.has(g.n) ? g.n.replace(/^D\. /, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") : null);
+/** D. António, prior do Crato: há quem o conte entre os reis (e então são 35) e quem não o conte. Fica à parte, para não entrar nas contas dos reinados. */
+export const ANTONIO: Governante = { n: "D. António", c: "o Prior do Crato", de: 1580, ate: 1580, d: 2, t: "Dois meses no continente", q: "Aclamado em Santarém, em junho de 1580, foi vencido em Alcântara pelo exército de Filipe II de Espanha. Os Açores ficaram do seu lado até 1583." };
+/** Os retratos: quem os fez, quando e a página do Wikimedia Commons de onde vêm. Todos são pinturas em domínio público; `lic` é a licença da fotografia, quando a tem. */
+export interface Credito { a: string; q?: string; f: string; lic?: string }
+const AMARAL = (n: string): Credito => ({ a: "Miguel António do Amaral", q: "cerca de 1780", f: `D. ${n} (c. 1780) - Série Régia de Miguel António do Amaral (Paços do Concelho, Moita).png` }), SUFRAGIO = (n: string): Credito => ({ a: "Veloso Salgado, em «O Sufrágio»", q: "1913", f: `O Sufrágio, de Veloso Salgado (pormenor) - ${n}.png` });
+export const RETRATOS: Record<string, Credito> = {
+  "afonso-henriques": { a: "autor desconhecido", f: "D. Afonso Henriques O Conquistador.jpg" }, "sancho-i": { a: "autor desconhecido", f: "Sancho I o Povoador.jpg" }, "afonso-ii": { a: "autor desconhecido", f: "AfonsoII.jpg" },
+  "sancho-ii": { a: "Henrique Ferreira", q: "1718", f: "D. Sancho II (1718) - Henrique Ferreira.png", lic: "fotografia de RickMorais, CC BY-SA 4.0" }, "afonso-iii": AMARAL("Afonso III"), dinis: AMARAL("Dinis"), "afonso-iv": AMARAL("Afonso IV"),
+  "pedro-i": { a: "autor desconhecido", f: "D. Pedro I de Portugal.png" }, fernando: { a: "Henrique Ferreira", q: "1720", f: "Portrait of King Fernando I, Belem Collection.JPG" },
+  "joao-i": { a: "autor desconhecido", q: "século XV", f: "Anoniem - Koning Johan I van Portugal (1450-1500) - Lissabon Museu Nacional de Arte Antiga 19-10-2010 16-12-61.jpg" }, duarte: { a: "escola portuguesa", q: "século XVIII", f: "Duarte I.jpg" }, "afonso-v": AMARAL("Afonso V"),
+  "joao-ii": { a: "autor desconhecido", q: "século XVIII, a partir de uma pintura do século XVI", f: "Joao II de Portugal (cropped).png" }, "manuel-i": { a: "escola portuguesa", f: "D. Manuel I half-length – Museu de Marinha.jpg", lic: "fotografia com licença CC BY-SA 4.0" },
+  "joao-iii": { a: "atribuído a Cristóvão Lopes", q: "século XVI", f: "D. João III - Cristóvão Lopes (attrib).png" }, sebastiao: { a: "Cristóvão de Morais", q: "1571", f: "Sebastião de Portugal, c. 1571-1574 - Cristóvão de Morais (Google Art Project).jpg" },
+  henrique: { a: "Domenico Tintoretto", q: "1579", f: "Retrato do Cardeal D. Henrique, Domenico Robusti, MNAA 01.jpg", lic: "fotografia com licença CC BY-SA 4.0" }, antonio: { a: "gravura de Christiaan Hagen", q: "século XVII", f: "Anthony I of Portugal.jpg" },
+  "filipe-i": { a: "Sofonisba Anguissola", q: "1565", f: "Portrait of Philip II of Spain by Sofonisba Anguissola - 002b.jpg" }, "filipe-ii": { a: "Andrés López Polanco", q: "depois de 1617", f: "Felipe III de España.jpg" }, "filipe-iii": { a: "Diego Velázquez", q: "1644", f: "Philip IV of Spain - Velázquez 1644.jpg" },
+  "joao-iv": { a: "escola portuguesa", q: "século XVIII", f: "João IV.jpg" }, "afonso-vi": { a: "Domenico Duprà", q: "século XVIII", f: "Afonso VI de Portugal.JPG" }, "pedro-ii": { a: "Domenico Duprà", q: "cerca de 1729", f: "D. Pedro II, Rei de Portugal.JPG" }, "joao-v": { a: "Jean Ranc", q: "1729", f: "D. João V (1689-1750) Hd.jpg" },
+  "jose-i": { a: "autor desconhecido", q: "século XVIII", f: "Rei D. José I.jpg" }, "maria-i": { a: "atribuído a Giuseppe Troni", q: "1783", f: "Maria I, Queen of Portugal - Giuseppe Troni, atribuído (Turim, 1739-Lisboa, 1810) - Google Cultural Institute.jpg" }, "joao-vi": { a: "José Leandro de Carvalho", q: "cerca de 1818", f: "DomJoãoVI-pintordesconhecido.jpg" },
+  "pedro-iv": { a: "a partir de John Simpson", q: "cerca de 1835", f: "Portrait of Dom Pedro, Duke of Bragança - Google Art Project.jpg" }, "maria-ii": { a: "John Simpson", q: "cerca de 1837", f: "Queen Maria II by John Simpson.jpg" }, miguel: { a: "Johann Ender", q: "século XIX", f: "Portrait of Miguel I of Braganza.jpg" },
+  "pedro-v": { a: "José Rodrigues", q: "século XIX", f: "D Pedro V.jpg" }, "luis-i": { a: "autor desconhecido", q: "século XIX", f: "Ludwig I von Portugal.jpg" }, "carlos-i": { a: "José Malhoa", q: "1890", f: "Carlos I of Portugal by José Malhoa.jpg" }, "manuel-ii": { a: "José Malhoa", q: "1908", f: "Rei D. Manuel II.jpg" },
+  "teofilo-braga": { a: "Columbano Bordalo Pinheiro", q: "1917", f: "Retrato de Teófilo Braga (1917) - Columbano Bordalo Pinheiro.png" }, "manuel-de-arriaga": { a: "Columbano Bordalo Pinheiro", f: "De Arriaga.jpg" }, "manuel-teixeira-gomes": { a: "Columbano Bordalo Pinheiro", q: "1925", f: "Retrato de Manuel Teixeira Gomes (1925) - Columbano Bordalo Pinheiro.png" },
+  "bernardino-machado": SUFRAGIO("Bernardino Machado"), "antonio-jose-de-almeida": SUFRAGIO("António José de Almeida"),
+};
+/** O nome do ficheiro em public/historia/retratos, ou nada para quem não tem retrato livre de direitos. */
+export const retrato = (g: { n: string }): string | null => { const s = g.n.replace(/^D\. /, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-"); return RETRATOS[s] ? s : null; };
 
 /** A corte e a moeda de cada época: [desde, nome]. */
 export const CAPITAIS: [number, string][] = [[1128, "Guimarães"], [1131, "Coimbra"], [1255, "Lisboa"], [1808, "Rio de Janeiro"], [1821, "Lisboa"]];

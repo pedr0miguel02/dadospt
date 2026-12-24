@@ -198,6 +198,8 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
   // --- 1. Cópia síncrona, com o tema claro (o ecrã não muda durante uma tarefa síncrona) ---------------------------
   doc.head.appendChild(semTransicoes);
   if (temaAntes !== "light") raiz.setAttribute("data-theme", "light");
+  // Para o CSS de uma secção se arrumar de outra maneira na imagem: [data-captura] .classe { … }
+  raiz.setAttribute("data-captura", "");
   try {
     const caixa = alvo.getBoundingClientRect();
     let extra = 0;
@@ -348,6 +350,7 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
     }
   } finally {
     // Volta o tema, com um cálculo de estilo antes de as transições voltarem (para nada se animar)
+    raiz.removeAttribute("data-captura");
     if (temaAntes === null) raiz.removeAttribute("data-theme");
     else raiz.setAttribute("data-theme", temaAntes);
     void raiz.offsetHeight;

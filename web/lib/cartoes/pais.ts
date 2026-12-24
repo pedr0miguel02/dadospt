@@ -32,10 +32,10 @@ export function cartaoEstradas(d: DadosEstradas): CartaoPartilha {
 }
 
 export function cartaoNomes(d: DadosNomes): CartaoPartilha {
-  const l = (["f", "m"] as const).flatMap((s) => d[s].slice(0, 12)).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const [ano, r] = Object.entries(d.recente).at(-1)!, l = [...r.f, ...r.m].sort((a, b) => b[1] - a[1]).slice(0, 12);
   return {
     titulo: "Os nomes mais dados aos bebés",
-    subtitulo: `Bebés registados em Portugal em ${d.ano}, pelo primeiro nome próprio.`,
+    subtitulo: `Bebés registados em Portugal de janeiro a ${r.ate} de ${ano}, pelo primeiro nome próprio.`,
     fonte: "Fonte: Instituto dos Registos e do Notariado",
     endereco: "lusometro.pt/nomes",
     ficheiro: "nomes-dos-bebes",

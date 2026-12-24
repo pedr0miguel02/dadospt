@@ -3,6 +3,7 @@
 /** O lixo de cada pessoa nos países da União Europeia, partido pelo destino. */
 import { useMemo, useState } from "react";
 
+import { BandeiraPais } from "@/components/BandeiraPais";
 import { Info } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -19,7 +20,7 @@ export function Europa({ paises }: { paises: { c: string; n: string; a: number; 
       <ul className="lix-chave">{DESTINOS.map((d) => <li key={d.n}><i style={{ background: d.cor }} />{d.curto}</li>)}</ul>
       <ol className="lix-barras" style={{ "--n": paises.length } as React.CSSProperties}>{paises.map((p) => (
         <li key={p.c} data-pt={p.c === "PT" || undefined} data-ue={p.c === "EU27_2020" || undefined} style={{ "--i": ordem.indexOf(p.c) } as React.CSSProperties} data-dica={`${p.n}, ${p.a}: ${num(p.kg)} kg por pessoa\n${DESTINOS.map((d, i) => `${d.curto}: ${pct(parte(p, i) * 100)}`).join("\n")}`}>
-          <span>{p.n}</span><i>{p.d.map((x, j) => <em key={j} style={{ width: `${((x / maior) * 100).toFixed(2)}%`, background: DESTINOS[j].cor }} />)}</i><b>{num(p.kg)}</b></li>))}</ol>
+          <span><BandeiraPais pais={p.c === "EU27_2020" ? "EU" : p.c} largura={20} />{p.n}</span><i>{p.d.map((x, j) => <em key={j} style={{ width: `${((x / maior) * 100).toFixed(2)}%`, background: DESTINOS[j].cor }} />)}</i><b>{num(p.kg)}</b></li>))}</ol>
       <p className="lix-nota">À direita, os quilos de lixo por pessoa.</p>
     </section>
   );

@@ -2,7 +2,7 @@
  * As moedas e as notas da página da história. As imagens são fotografias de exemplares verdadeiros, em domínio público ou com licença livre, recortadas
  * do fundo: `lic` e `aut` dizem de quem são e `f` é a página de origem no Wikimedia Commons. Sem módulos do servidor.
  */
-export interface Dinheiro { id: string; a: number; ano: string; n: string; m: string; x: string; nota?: boolean; /** Só há fotografia de uma face. */ so?: boolean; aut: string; lic: string; f: string }
+export interface Dinheiro { id: string; a: number; ano: string; n: string; m: string; x: string; nota?: boolean; /** Só há fotografia de uma face. */ so?: boolean; aut: string; lic: string; f: string; /** A página de origem, quando não é o Commons. */ url?: string }
 const BNF = { aut: "Biblioteca Nacional de França", lic: "domínio público" }, HIS = { aut: "Hispalois", lic: "CC BY-SA 4.0", so: true }, CGB = { aut: "cgb", lic: "CC BY-SA 3.0" }, WIN = { aut: "Windrain" }, PD = { aut: "Banco de Portugal", lic: "domínio público", nota: true };
 const g = (s: string) => `Monnaie_-_Portugal,_${s}_(1_of_2).jpg`;
 export const DINHEIRO: Dinheiro[] = [
@@ -33,5 +33,5 @@ export const DINHEIRO: Dinheiro[] = [
   { id: "pinto-ribeiro", a: 1935, ano: "1935", n: "Cem escudos", m: "Papel, Banco de Portugal", x: "João Pinto Ribeiro, um dos conjurados de 1640. O círculo branco guarda a marca de água, que só se vê contra a luz.", ...PD, f: "Portugal_currency_100_Escudos_banknote_of_1935,_João_Pinto_Ribeiro.jpg" },
   { id: "infante", a: 1960, ano: "1960", n: "Vinte escudos", m: "Prata, República", x: "Quinhentos anos da morte do infante D. Henrique, com o chapéu largo com que costuma ser representado.", ...WIN, lic: "CC BY-SA 4.0", f: "20_Escudos_Prince_Henry_the_Navigator_1960.png" },
   { id: "cem-escudos", a: 1989, ano: "1992", n: "Cem escudos", m: "Dois metais, República", x: "O matemático Pedro Nunes, com o globo nas mãos, rodeado de estrelas e da palavra Europa. Saiu de circulação com a chegada do euro.", aut: "Numizmat 675", lic: "CC BY-SA 3.0", f: "Portugal_100_escudo_2.JPG" },
-  { id: "euro", a: 2002, ano: "2002", n: "Dois euros", m: "Dois metais", x: "A face portuguesa copia o selo real de 1144, do tempo de D. Afonso Henriques, com sete castelos e cinco escudos à volta.", so: true, aut: "Banco Central Europeu", lic: "CC BY 4.0", f: "2_Euro,_Portugal.jpg" },
+  { id: "euro", a: 2002, ano: "2002", n: "Dois euros", m: "Dois metais", x: "A face portuguesa copia o selo real de 1144, do tempo de D. Afonso Henriques, com sete castelos e cinco escudos à volta. A outra face é igual em todos os países do euro. As restantes moedas estão na secção seguinte.", aut: "Banco Central Europeu", lic: "reprodução livre com citação da fonte", f: "", url: "https://www.ecb.europa.eu/euro/coins/html/pt.en.html" },
 ];

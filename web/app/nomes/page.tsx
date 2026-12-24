@@ -7,6 +7,7 @@ import { Info } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { Alfabeto } from "@/components/nomes/Alfabeto";
 import { Corrida } from "@/components/nomes/Corrida";
+import { Estendal } from "@/components/nomes/Estendal";
 import { Parede } from "@/components/nomes/Parede";
 import { Pulseira } from "@/components/nomes/Pulseira";
 import { Recusados, Unicos } from "@/components/nomes/Unicos";
@@ -44,12 +45,13 @@ export default function PaginaNomes() {
           <h1>Os nomes dos bebés</h1>
           <p className="tema-resumo">
             Quantos bebés receberam cada nome, os que estão na moda e os que ninguém mais tem.
-            <Info sobre="estes dados">Os nomes são os do Instituto dos Registos e do Notariado, que publicou a lista completa de {d.ano} e, desde então, os vinte primeiros de cada ano. A lista dos nomes já registados em Portugal é de junho de 2021 e a dos não admitidos é do fim de 2016. Os documentos que já não estão no sítio do Instituto foram lidos no Arquivo.pt, o arquivo da Internet portuguesa da Fundação para a Ciência e a Tecnologia.</Info>
+            <Info sobre="estes dados">Os nomes são os do Instituto dos Registos e do Notariado, que publicou a lista completa de {d.ano}, os vinte primeiros de cada ano até 2023 e, para 2024, 2025 e 2026, apenas os dez primeiros, ainda provisórios. A lista dos nomes já registados em Portugal é de junho de 2021 e a dos não admitidos é do fim de 2016. Os documentos que já não estão no sítio do Instituto foram lidos no Arquivo.pt, o arquivo da Internet portuguesa da Fundação para a Ciência e a Tecnologia.</Info>
           </p>
         </header>
-        <Pulseira ano={d.ano} topo={d.topo} inicial={{ f: d.f.slice(0, 60), m: d.m.slice(0, 60), totais }} />
+        <Estendal topo={d.topo} recente={d.recente} />
+        <Pulseira ano={d.ano} topo={d.topo} recente={d.recente} inicial={{ f: d.f.slice(0, 60), m: d.m.slice(0, 60), totais }} />
         <Parede ano={d.ano} listas={{ f: d.f.slice(0, 60), m: d.m.slice(0, 60) }} totais={totais} />
-        <Corrida topo={d.topo} />
+        <Corrida topo={d.topo} recente={d.recente} />
         <Alfabeto letras={letrasDe(d)} ano={d.ano} />
         <Unicos ano={d.ano} fitas={[0, 1, 2, 3].map((i) => raros.slice(i * porFita, (i + 1) * porFita))} unicos={d.f.filter((x) => x[1] === 1).length + d.m.filter((x) => x[1] === 1).length} nomes={d.f.length + d.m.length} />
         <Recusados nomes={nomes} total={d.recusados.n.length} voltaram={d.recusados.n.filter((n) => hoje.has(chave(n))).length} />

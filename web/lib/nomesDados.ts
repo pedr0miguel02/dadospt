@@ -17,11 +17,11 @@ export function baralhar<T>(l: T[], semente = 7): T[] { const a = [...l]; let s 
 
 export function analiseNomes(d: DadosNomes): Achado[] {
   const tf = soma(d.f), tm = soma(d.m), anos = Object.keys(d.topo.f), a0 = anos[0], a1 = anos[anos.length - 1], [mf, vf] = d.f[0], dez = (s: Sexo) => (soma(d[s].slice(0, 10)) / soma(d[s])) * 100;
-  const em = (s: Sexo, n: string, a: string) => d.topo[s][a].find((x) => x[0] === n)?.[1], sobe = (s: Sexo) => d.topo[s][a1].flatMap(([n, v]) => { const x = em(s, n, a0); return x ? [{ n, x, v, r: v / x }] : []; }).sort((p, q) => q.r - p.r), sf = sobe("f"), sm = sobe("m"), dm = sm[sm.length - 1];
+  const em = (s: Sexo, n: string, a: string) => d.topo[s][a].find((x) => x[0] === n)?.[1], sobe = (s: Sexo) => d.topo[s][a1].flatMap(([n, v]) => { const x = em(s, n, a0); return x ? [{ n, x, v, r: v / x }] : []; }).sort((p, q) => q.r - p.r), sf = sobe("f"), sm = sobe("m"), dm = sm[sm.length - 1], novos = Object.entries(d.recente), [ar, rr] = novos[novos.length - 1], sempre = [...Object.values(d.topo.f), ...novos.map(([, x]) => x.f)].every((l) => l[0][0] === mf);
   const dois = new Set(d.f.map((x) => x[0])), ambos = d.m.filter(([n]) => dois.has(n)).length;
   return [
-    { destaque: mf, texto: `É de longe o nome mais dado: ${num(vf)} meninas em ${d.ano}, uma em cada ${num(tf / vf)}. Continuou em primeiro lugar em todos os anos até ${a1}.` },
-    { destaque: d.topo.m[a1][0][0], texto: `Foi o nome de rapaz mais registado em ${a1}, com ${num(d.topo.m[a1][0][1])} bebés. Em ${a0} o primeiro era ${d.topo.m[a0][0][0]}, com ${num(d.topo.m[a0][0][1])}.` },
+    { destaque: mf, texto: `É de longe o nome mais dado: ${num(vf)} meninas em ${d.ano}, uma em cada ${num(tf / vf)}. ${sempre ? `Continuou em primeiro lugar em todos os anos até ${ar}.` : ""}` },
+    { destaque: rr.m[0][0], texto: `É o nome de rapaz mais registado em ${ar}, com ${num(rr.m[0][1])} bebés até ${rr.ate}. Em ${a0} o primeiro era ${d.topo.m[a0][0][0]}, com ${num(d.topo.m[a0][0][1])}.` },
     { destaque: sf[0].n, texto: `É o nome de rapariga que mais cresceu entre os vinte primeiros: de ${num(sf[0].x)} bebés em ${a0} para ${num(sf[0].v)} em ${a1}.` },
     { destaque: dm.n, texto: `É o nome de rapaz que mais perdeu entre os que se mantêm nos vinte primeiros: de ${num(dm.x)} em ${a0} para ${num(dm.v)} em ${a1}.` },
     { destaque: pct(dez("m")), texto: `Dos rapazes de ${d.ano} receberam um dos dez nomes mais dados. Nas raparigas foram ${pct(dez("f"))}.` },

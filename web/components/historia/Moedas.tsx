@@ -1,15 +1,9 @@
 "use client";
 
-/** Quem governou, como moedas numa mesa: o tamanho de cada uma é o tempo que durou no poder e o metal é o da época. */
-import { useState } from "react";
-
-import { Info } from "@/components/Info";
-import { Seletor } from "@/components/Seletor";
-import { TituloSeccao } from "@/components/TituloSeccao";
+/** O retrato de quem governava, numa moeda da época, para o fio da história. */
 import { FOTOS } from "@/lib/fotos";
-import { anosDe, type Governante, HOJE, retrato } from "@/lib/historia";
+import { type Governante, retrato } from "@/lib/historia";
 
-const GRUPOS: [number, string][] = [[1, "Primeira dinastia"], [2, "Dinastia de Avis"], [3, "Dinastia filipina"], [4, "Dinastia de Bragança"], [5, "Primeira República"], [6, "Ditadura"], [7, "Democracia"]];
 const ROMANOS = /\s(I|II|III|IV|V|VI)$/;
 /** Quem é conhecido por dois apelidos leva as iniciais deles. */
 const CONHECIDOS: Record<string, string> = { "Manuel Teixeira Gomes": "TG", "Francisco da Costa Gomes": "CG", "António Ramalho Eanes": "RE", "Aníbal Cavaco Silva": "CS" };
@@ -26,23 +20,3 @@ export function Moeda({ g, a, b, grande = false }: { g: Governante; a: string; b
   );
 }
 export const iniciais = marca;
-
-export function Moedas({ governantes }: { governantes: Governante[] }) {
-  const [q, setQ] = useState<"reis" | "presidentes">("reis"), l = governantes.filter((g) => (q === "reis") === g.d <= 4), [sel, setSel] = useState("D. Dinis"), g = l.find((x) => `${x.n}${x.de}`.startsWith(sel)) ?? l[0], max = Math.max(...l.map(anosDe));
-  const dur = anosDe(g), ordem = [...l].sort((a, b) => anosDe(b) - anosDe(a)), lugar = ordem.indexOf(g) + 1;
-  return (
-    <section className="hh-seccao" aria-labelledby="hh-moedas">
-      <TituloSeccao id="hh-moedas">Quem mandou, em moedas<Info sobre="estas moedas">O tamanho de cada moeda cresce com os anos no trono ou na Presidência; os mandatos muito curtos têm todos o tamanho mais pequeno. Contam-se 34 reis e rainhas: D. Maria II e D. Miguel disputaram a coroa entre 1828 e 1834, por isso os anos sobrepõem-se. As moedas são inventadas. Os retratos dos reis até D. Luís I são de uma coleção de gravuras coloridas do século XIX, de autor desconhecido; o de D. Carlos é de José Malhoa e o de D. Manuel II é de Veloso Salgado. Os dos primeiros presidentes vêm de «O Sufrágio», que Veloso Salgado pintou em 1913, e o de Teixeira Gomes é de Marques de Oliveira. Dos reis da Idade Média não há retratos feitos em vida: são imaginados. Os dos presidentes desde 1974 são as fotografias que o site já usa, com os autores na página das fontes. Quem não tem um retrato livre de direitos leva as iniciais.</Info></TituloSeccao>
-      <Seletor legenda="Ver" valor={q} onMudar={(v) => { setQ(v as "reis" | "presidentes"); setSel(v === "reis" ? "D. Dinis" : "Óscar Carmona"); }} opcoes={[{ valor: "reis", rotulo: "Reis e rainhas" }, { valor: "presidentes", rotulo: "Presidentes" }]} />
-      <div className="hh-moedas-grelha">
-        <div className="hh-moedas">{GRUPOS.filter(([d]) => l.some((x) => x.d === d)).map(([d, nome]) => <div key={d} data-d={d}><h3>{nome}</h3><div>{l.filter((x) => x.d === d).map((x) => { const [a, b] = marca(x.n), k = `${x.n}${x.de}`; return (
-          <button key={k} type="button" aria-pressed={x === g} onClick={() => setSel(k)} style={{ "--s": Math.sqrt(anosDe(x) / max).toFixed(3) } as React.CSSProperties} data-dica={`${x.n}\n${x.c}\n${x.de === x.ate ? x.de : `${x.de} a ${x.ate > HOJE ? "hoje" : x.ate}`}`} aria-label={`${x.n}, ${x.c}`}>
-            <Moeda g={x} a={a} b={b} /></button>); })}</div></div>)}</div>
-        <div className="hh-quem" key={`${g.n}${g.de}`} aria-live="polite" data-d={g.d}>
-          <Moeda g={g} a={marca(g.n)[0]} b={marca(g.n)[1]} grande /><p className="hh-quem-anos">{g.de === g.ate ? g.de : `${g.de} a ${g.ate > HOJE ? "hoje" : g.ate}`}</p><h3>{g.n}</h3><p className="hh-quem-cognome">{g.c}</p><p>{g.q}</p>
-          <p className="hh-quem-tempo"><b>{g.t ? g.t : `${dur} ${dur === 1 ? "ano" : "anos"}`}</b>{lugar === 1 ? ", o mais longo de todos" : lugar <= 5 && !g.t ? `, o ${lugar}.º mais longo` : ""}.</p>
-        </div>
-      </div>
-    </section>
-  );
-}

@@ -30,14 +30,14 @@ export function Fila({ meses, total, dentro }: { meses: string[]; total: number[
       return [x0 + (dir ? -1 : 1) * (q - volta), y + h];
     };
     const pinta = (a: number) => {
-      const dt = Math.min(60, a - antes || 16); antes = a; const p = quieto ? 1 : 1 - Math.exp(-dt / 260), g = agora.current; g.n += (alvo.current.n - g.n) * p; g.f += (alvo.current.f - g.f) * p;
+      const dt = Math.min(60, a - antes || 16); antes = a; const p = quieto ? 1 : 1 - Math.exp(-dt / 480), g = agora.current; g.n += (alvo.current.n - g.n) * p; g.f += (alvo.current.f - g.f) * p;
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, L, H);
-      const anda = quieto ? 0 : (a * 0.006) % passo, N = Math.ceil(g.n) + 1;
+      const anda = quieto ? 0 : (a * 0.0036) % passo, N = Math.ceil(g.n) + 1;
       for (let i = 0; i < N; i++) {
         const s = i * passo - anda + passo * 0.5; if (s < 0) continue;
-        const [x, y] = onde(s), z = Math.sin((i + (quieto ? 0 : Math.floor((a * 0.006) / passo))) * 91.7) * 43758.5453, v = z - Math.floor(z), alt = F * (0.88 + v * 0.22), pos = s / passo;
+        const [x, y] = onde(s), z = Math.sin((i + (quieto ? 0 : Math.floor((a * 0.0036) / passo))) * 91.7) * 43758.5453, v = z - Math.floor(z), alt = F * (0.88 + v * 0.22), pos = s / passo;
         c.globalAlpha = Math.max(0, Math.min(1, g.n - pos + 0.5)) * Math.min(1, s / 14);
-        const b = quieto ? 0 : Math.sin(a / 210 + i * 1.7) * 0.7 * F;
+        const b = quieto ? 0 : Math.sin(a / 340 + i * 1.7) * 0.7 * F;
         c.fillStyle = pos < g.f ? "#ff7a5c" : "#8db6fa";
         c.beginPath(); c.arc(x, y - 19 * alt + b, 4.7 * alt, 0, 6.29); c.fill();
         c.beginPath(); c.roundRect(x - 5.6 * alt, y - 13 * alt + b, 11.2 * alt, 17 * alt - b, [5.6 * alt, 5.6 * alt, 2.4 * alt, 2.4 * alt]); c.fill();
@@ -58,7 +58,7 @@ export function Fila({ meses, total, dentro }: { meses: string[]; total: number[
           <div data-fora><dt>Já passaram do prazo</dt><dd><Rolo texto={num(fora)} sempre /></dd></div>
         </dl>
       </div>
-      <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={150} rotulo="Mês" />
+      <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={520} rotulo="Mês" />
       <div className="esp-fila" ref={ref} style={{ height: H }} data-dica="Cada boneco são 1 000 pessoas" role="img" aria-label={`${num(total[k])} pessoas inscritas para cirurgia em ${mesLongo(meses[k])}; ${num(fora)} já passaram do prazo.`}>
         <canvas ref={tela} style={{ width: L, height: H }} />
         <svg className="esp-porta" viewBox="0 0 120 96" width={curta ? 58 : 118} height={curta ? 46.4 : 94.4} style={{ top: topo + 5 * F - (curta ? 46.4 : 94.4) }} aria-hidden="true"><path d="M6 96V30a8 8 0 0 1 8-8h22V10a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v12h22a8 8 0 0 1 8 8v66z" fill="#fff" /><path d="M55 10h10v8h8v10h-8v8H55v-8h-8V18h8z" fill="#f2593d" /><path d="M16 42h14v13H16zM90 42h14v13H90zM16 64h14v13H16zM90 64h14v13H90z" fill="#8db6fa" /><path d="M44 96V58a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v38z" fill="#0b2257" /><path d="M59 53h2v43h-2z" fill="#fff" /></svg>

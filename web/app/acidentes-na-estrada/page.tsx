@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Analise } from "@/components/Analise";
+import { Autocarros } from "@/components/estradas/Autocarros";
 import { Concelhos } from "@/components/estradas/Concelhos";
 import { Dias } from "@/components/estradas/Dias";
-import { Luzes } from "@/components/estradas/Luzes";
 import { Negros } from "@/components/estradas/Negros";
 import { Relogio } from "@/components/estradas/Relogio";
 import { Travagem } from "@/components/estradas/Travagem";
@@ -48,7 +48,7 @@ export default async function PaginaEstradas() {
             <Info sobre="estes dados">Os acidentes com vítimas são os que a Autoridade Nacional de Segurança Rodoviária conta a partir dos registos da GNR, da PSP e das polícias das regiões autónomas. As contas por ano incluem quem morreu nos 30 dias seguintes. O registo de cada dia é provisório e só conta quem morreu no local ou a caminho do hospital.</Info>
           </p>
         </header>
-        <Luzes anos={d.anos} dims={d.dims} />
+        <Autocarros anos={d.anos} dims={d.dims} />
         <Relogio anos={d.anos} dims={d.dims} />
         <Concelhos anos={d.anos} concelhos={d.concelhos} lugares={lugares} media={media} />
         <Negros pontos={d.pontos} anos={d.anosPontos} />

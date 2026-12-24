@@ -76,11 +76,30 @@ def test_historia_acontecimentos_por_ordem_e_com_imagens():
         assert "lic:" in x or re.search(r"\.\.\.(BNF|HIS|CGB|PD)", x), i
 
 
-def test_historia_cada_rei_tem_retrato():
-    t = (RAIZ / "web" / "lib" / "historia.ts").read_text(encoding="utf-8")
+def test_historia_cada_rei_tem_retrato_com_autor():
     import unicodedata
+    t = (RAIZ / "web" / "lib" / "historia.ts").read_text(encoding="utf-8")
     slug = lambda n: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", re.sub(r"^D\. ", "", n)).encode("ascii", "ignore").decode().lower())
-    for bloco in (t[t.index("export const REIS"):t.index("export const PRESIDENTES")],):
-        for n in re.findall(r'\{ n: "([^"]+)"', bloco):
-            for v in ("", "-g"):
-                assert (RAIZ / "web" / "public" / "historia" / "retratos" / f"{slug(n)}{v}.webp").exists(), n
+    reis = re.findall(r'\{ n: "([^"]+)"', t[t.index("export const REIS"):t.index("export const PRESIDENTES")])
+    assert len(reis) == 34 and "export const ANTONIO" in t  # com D. António são 35
+    autores = t[t.index("export const RETRATOS"):t.index("export const retrato =")]
+    com = set(re.findall(r'(?:^\s*|[{,]\s)"?([a-z][a-z-]+)"?: (?:\{ a: |AMARAL|SUFRAGIO)', autores, re.M))
+    pasta = RAIZ / "web" / "public" / "historia" / "retratos"
+    assert {slug(n) for n in reis} | {"antonio"} <= com
+    assert com == {f.stem for f in pasta.glob("*.webp") if not f.stem.endswith("-g")} == {f.stem[:-2] for f in pasta.glob("*-g.webp")}
+
+
+def test_historia_cada_euro_tem_imagem():
+    t = (RAIZ / "web" / "lib" / "historiaEuros.ts").read_text(encoding="utf-8")
+    c, m = (re.findall(r'\{ id: "(\w+)"', b) for b in t.split("export const COMEMORATIVAS"))
+    assert len(c) == 8 and len(m) > 35 and m == sorted(m)
+    assert {f.stem for f in (RAIZ / "web" / "public" / "historia" / "euros").glob("*.webp")} == set(m) | set(c) | {f"{x}-v" for x in c}
+
+
+def test_nomes_os_dez_dos_anos_por_fechar():
+    d = ler("nomes")
+    assert list(d["recente"]) == ["2024", "2025", "2026"] and not set(d["recente"]) & set(d["topo"]["f"])
+    for r in d["recente"].values():
+        for s in "fm":
+            v = [n for _, n in r[s]]
+            assert len(v) == 10 and v == sorted(v, reverse=True) and r["ate"] in ("outubro", "novembro")

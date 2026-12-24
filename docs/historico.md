@@ -17,6 +17,15 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Sala dos reis, euros, estendal dos nomes, autocarros e mercearia (24 de dezembro de 2026)
+
+- **A sala dos reis** (`components/historia/SalaDosReis.tsx`, prefixo `hg-`) substitui a mesa de moedas: um quadro por rei, com o nome e os anos, pendurados por dinastia, e o escolhido em grande. São os 34 que governaram e D. António, prior do Crato (`ANTONIO`, fora de `REIS` para não entrar nas contas dos reinados). As gravuras do século XIX deram lugar às pinturas mais conhecidas de cada um, todas em domínio público; o autor, a data e a página de origem estão em `RETRATOS` (`lib/historia.ts`) e aparecem ao lado do quadro. Imagens em 3 por 4, em `public/historia/retratos`. Três dos primeiros presidentes passaram às pinturas de Columbano. A moeda com o retrato só fica no fio da história (`Moedas.tsx`).
+- **Os euros portugueses** (`Euros.tsx`, `lib/historiaEuros.ts`, prefixo `he-`): as oito moedas em circulação, à escala e com as duas faces, e as 36 comemorativas de 2 euros de 2007 a 2026, com imagens, temas e tiragens do Banco Central Europeu (reprodução livre com citação da fonte). Falta juntar as comemorativas novas à mão, quando saírem.
+- **Nomes**: 2024, 2025 e 2026 entram com os dez primeiros que o IRN divulgou à comunicação social no fim de cada ano (`recente` em `nomes.json`, em `RECENTE` no `preparar-nomes.py`), marcados como provisórios. O portal de dados da Justiça continua sem responder; quando voltar, ver se já tem os anos completos. O estendal (`Estendal.tsx`) mostra os dez de cada ano em babygros, com um bebé desenhado (`Bebe.tsx`) que também dá o ícone da página.
+- **Acidentes na estrada**: as luzes saíram; agora são autocarros vistos de cima, um por mês, com um lugar por pessoa que morreu (`Autocarros.tsx`). Nos outros agrupamentos, autocarros de 52 lugares.
+- **Do campo à mesa**: a mesa passou a mercearia (`Mesa.tsx`, desenhos em `Mercearia.tsx`): cada artigo é tudo o que se consome num ano, a cores a parte produzida cá e em sombra a que vem de fora. «Gastar» passou a «consumir». O «100 %» do gráfico saiu para fora da linha, onde já não tapa o último ponto.
+- **Lixo**: bandeiras na lista dos países. **Lista de espera**: a fila anda mais devagar (520 ms por mês, em vez de 150).
+
 ## Listas de espera, estradas, nomes, lixo, turismo, campo e a História refeita (24 de dezembro de 2026)
 
 - **Listas de espera** (`/listas-de-espera`, `components/espera/`, `pipeline/espera.py`): a fila das cirurgias com um boneco por mil pessoas, hospital a hospital, ampulhetas por doença, um calendário com o prazo legal de quem pede hoje e as cirurgias feitas contra as que ficam à espera. Os prazos são os da Portaria n.º 153/2017, na redação da Portaria n.º 137/2026/1, e estão em `lib/espera.ts`: mudam à mão quando a lei mudar. Os números da ERS (semestrais) também.
