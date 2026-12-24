@@ -6,7 +6,7 @@
 /* Cabeça: "Hoje" e o dia por extenso */
 .hj-cabeca { padding: 20px 0 28px; display: grid; gap: 14px; max-width: 78ch; }
 .hj-cabeca h1 { display: grid; gap: 6px; }
-.hj-h1 { font-size: clamp(2.756rem, 6.36vw, 4.664rem); font-weight: 620; letter-spacing: -0.034em; line-height: 0.95; }
+.hj-h1 { font-size: clamp(2.756rem, 6.36vw, 4.664rem); font-weight: 620; letter-spacing: -0.034em; line-height: 1; }
 .hj-h1-data { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 520; letter-spacing: -0.01em; color: var(--tinta-2); line-height: 1.2; }
 .hj-h1-data::first-letter { text-transform: uppercase; }
 .hj-aviso-dados { font-size: 0.92rem; color: var(--tinta-2); }

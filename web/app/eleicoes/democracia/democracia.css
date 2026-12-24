@@ -28,7 +28,7 @@
 /* Espaço para dois acontecimentos, para a régua não saltar durante a reprodução */
 @media (min-width: 561px) { .dm-cronica { min-height: 5.4rem; } }
 @media (max-width: 560px) { .dm-cronica { min-height: 6rem; } }
-.dm-cronica li { display: grid; grid-template-columns: 5.6rem 48px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 14px; border-radius: 24px;
+.dm-cronica li { display: grid; grid-template-columns: 5.6rem minmax(48px, max-content) minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 14px; border-radius: 24px;
   background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
 .dm-cronica li b { font-size: 0.78rem; font-weight: 600; color: var(--azulejo); }
 .dm-cronica-cara { display: grid; place-items: center; min-height: 44px; }
@@ -38,7 +38,7 @@
   .dm-cronica li { animation: dm-entra 0.4s var(--saida) both; }
 }
 @media (max-width: 560px) {
-  .dm-cronica li { grid-template-columns: 40px minmax(0, 1fr); gap: 1px 12px; padding: 8px 12px; }
+  .dm-cronica li { grid-template-columns: minmax(40px, max-content) minmax(0, 1fr); gap: 1px 12px; padding: 8px 12px; }
   .dm-cronica li b { grid-column: 2; grid-row: 1; }
   .dm-cronica-cara { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
   .dm-cronica-texto { grid-column: 2; grid-row: 2; font-size: 0.96rem; }

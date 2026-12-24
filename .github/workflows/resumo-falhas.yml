@@ -93,7 +93,6 @@ jobs:
               ("transportes/metro-lisboa.json", "verificado", 7, "Transportes: Metro de Lisboa"),
               ("parlamento/governos.json", "atualizado", 21, "Membros dos Governos (Portal do Governo)"),
               # Lidas a prazo certo
-              ("temas/media.json", "lido", 5, "Donos dos media (ERC)"),
               ("temas/crime.json", "atualizado", 21, "Crime (INE)"),
               ("temas/agua.json", "atualizado", 21, "Água da torneira (ERSAR e INE)"),
               ("temas/cinema.json", "atualizado", 21, "Cinema (INE)"),
@@ -103,7 +102,6 @@ jobs:
               ("temas/desporto.json", "atualizado", 35, "Desporto (INE)"),
               ("temas/poluentes-ar.json", "atualizado", 35, "Poluição do ar (Eurostat)"),
               ("temas/estrangeiros.json", "atualizado", 75, "Estrangeiros por concelho (INE)"),
-              ("temas/educacao-ambiental.json", "atualizado", 75, "Educação ambiental (APA)"),
               ("temas/chefes-governo.json", "atualizado", 75, "Chefes do Governo (Portal do Governo)"),
               # Só mudam de data quando a fonte publica: o prazo é o intervalo habitual, com folga
               ("temas/urgencias.json", "atualizado", 45, "Urgências (SNS)"),
@@ -113,6 +111,7 @@ jobs:
               ("temas/tribunal-contas.json", "atualizado", 120, "Relatórios do Tribunal de Contas"),
               ("temas/cursos.json", "atualizado", 430, "Cursos superiores (DGEEC)"),
               ("temas/escolas.json", "atualizado", 430, "Escolas (DGEEC)"),
+              ("temas/areas-protegidas-registo.json", "verificado", 21, "Áreas protegidas (ICNF): se o aviso da recolha disser que o registo mudou, correr web/scripts/preparar-areas-protegidas.py"),
               ("temas/doacoes.json", "atualizado", 430, "Património doado (IGF)"),
           ]
           paradas = []

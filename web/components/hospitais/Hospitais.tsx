@@ -36,6 +36,25 @@ function ordenar(l: Instituicao[], i: IndicadorHospital) {
 
 /* As cem janelas, por uma ordem que parece ao acaso mas é sempre a mesma */
 const JANELAS = Array.from({ length: 100 }, (_, i) => i).sort((a, b) => ((a * 61 + 17) % 101) - ((b * 61 + 17) % 101));
+/** Uma ambulância de lado, virada para a direita: caixa alta, cabina, faixa aos quadrados, a estrela, o 112 e as luzes a piscar. O chão é y = 0. */
+function Ambulancia() {
+  return (
+    <g className="ho-ambulancia">
+      <ellipse className="sombra" cx={63} cy={1} rx={62} ry={3.5} />
+      <path className="luz" d="M58-65h17a3 3 0 0 1 3 3v4H55v-4a3 3 0 0 1 3-3z" />
+      <path className="caixa" d="M3-9v-42a8 8 0 0 1 8-8h70a9 9 0 0 1 7.2 3.6L103-35l14 4.6a9 9 0 0 1 6.2 8.5V-9z" />
+      <path className="vidro" d="M84-51.5h1.6a4 4 0 0 1 3.2 1.6L98.6-36.5H84a2.5 2.5 0 0 1-2.5-2.5v-10a2.5 2.5 0 0 1 2.5-2.5z" />
+      <rect className="amarela" x={3} y={-31} width={120} height={11} />{Array.from({ length: 8 }, (_, i) => <rect key={i} className="azul" x={3 + i * 15} y={i % 2 ? -25.5 : -31} width={7.5} height={5.5} />)}{Array.from({ length: 8 }, (_, i) => <rect key={`b${i}`} className="azul" x={10.5 + i * 15} y={i % 2 ? -31 : -25.5} width={7.5} height={5.5} />)}
+      <path className="porta" d="M77-58V-10M47-58V-10M52-15h5" />
+      <text x={25} y={-39} textAnchor="middle">112</text>
+      <g className="estrela" transform="translate(62 -44)">{[0, 60, 120].map((g) => <rect key={g} x={-2.6} y={-8.5} width={5.2} height={17} rx={0.8} transform={`rotate(${g})`} />)}</g>
+      <path className="farol" d="M118.5-20.5h4.5v6h-4.5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" /><rect className="tras" x={3} y={-20} width={4} height={7} rx={1.5} />
+      <path className="para" d="M1-9.5h124a2 2 0 0 1 0 4H1a2 2 0 0 1 0-4z" />
+      {[27, 98].map((x) => <g key={x} transform={`translate(${x} -8.5)`}><path className="arco" d="M-13 1.5a13 13 0 0 1 26 0z" /><circle className="pneu" r={9.5} /><circle className="jante" r={4.6} />{[0, 60, 120].map((g) => <path key={g} className="raio" d="M0-4.2V4.2" transform={`rotate(${g})`} />)}</g>)}
+    </g>
+  );
+}
+
 /** O edifício: dez andares de dez janelas; as acesas são as camas ocupadas em cada cem, e as vermelhas as que passam da lotação. */
 function Edificio({ ocupacao }: { ocupacao: number | undefined }) {
   const v = ocupacao ?? 0, acesas = new Set(JANELAS.slice(0, Math.round(Math.min(100, v)))), extra = new Set(JANELAS.slice(0, Math.max(0, Math.round(v - 100))));
@@ -45,10 +64,10 @@ function Edificio({ ocupacao }: { ocupacao: number | undefined }) {
       <rect className="ho-ala" x={14} y={302} width={56} height={154} rx={10} /><rect className="ho-ala" x={370} y={262} width={56} height={194} rx={10} />
       {[0, 1, 2, 3].map((k) => <rect key={k} className="ho-alaj" x={30} y={322 + k * 30} width={24} height={14} rx={4} />)}{[0, 1, 2, 3, 4].map((k) => <rect key={k} className="ho-alaj" x={386} y={284 + k * 32} width={24} height={14} rx={4} />)}
       <rect className="ho-torre" x={62} y={74} width={316} height={382} rx={20} />
-      <g className="ho-cruz"><rect x={190} y={12} width={60} height={62} rx={14} /><path d="M220 25v36M202 43h36" /></g>
+      <g className="ho-letreiro"><rect x={190} y={12} width={60} height={62} rx={14} /><path d="M207 27v32M233 27v32M207 43h26" /></g>
       {Array.from({ length: 100 }, (_, i) => <rect key={i} className="ho-janela" x={77 + (i % 10) * 29.2} y={92 + Math.floor(i / 10) * 30.5} width={21} height={21} rx={5.5} data-luz={extra.has(i) ? "extra" : acesas.has(i) ? "sim" : undefined} style={{ transitionDelay: `${JANELAS.indexOf(i) * 9}ms` }} />)}
       <path className="ho-porta" d="M190 456v-34a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v34z" />
-      <g className="ho-ambulancia"><path className="ho-carro" d="M0 26V8a8 8 0 0 1 8-8h40v26zM48 6h12a8 8 0 0 1 7 4l7 10a6 6 0 0 1 1 3v3H48z" /><path className="ho-sinal" d="M24 6v13M17.5 12.5h13" /><circle cx={16} cy={27} r={6.5} /><circle cx={58} cy={27} r={6.5} /></g>
+      <Ambulancia />
     </svg>
   );
 }

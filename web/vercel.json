@@ -12,6 +12,16 @@
   "ignoreCommand": "node scripts/ignorar-publicacao.mjs",
   "redirects": [
     {
+      "source": "/educacao-ambiental",
+      "destination": "/areas-protegidas",
+      "permanent": true
+    },
+    {
+      "source": "/donos-dos-media",
+      "destination": "/temas/cultura-e-desporto",
+      "permanent": true
+    },
+    {
       "source": "/temas/europa",
       "destination": "/europa",
       "permanent": true

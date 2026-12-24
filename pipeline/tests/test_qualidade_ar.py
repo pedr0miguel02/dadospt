@@ -43,3 +43,25 @@ def test_medicoes_em_utc_e_so_validas():
     m = q.medicoes(buf.getvalue(), datetime(2026, 12, 13, 0, tzinfo=timezone.utc))
     # 15h na Europa Central são 14h UTC; o valor vazio e o inválido ficam de fora
     assert m == [("2026-12-13T14", 10.0)]
+
+
+def horas_de(dias):
+    return {f"2026-03-{d:02d}T{h:02d}": v for d, vs in dias.items() for h, v in enumerate(vs)}
+
+
+def test_conta_os_dias_acima_do_limite():
+    h = horas_de({1: [60.0] * 24, 2: [48.0] * 24, 3: [10.0] * 24, 4: [90.0] * 10})  # o dia 4 tem poucas horas: não conta
+    c = q.conta_do_ano("PM10", h, 90)
+    assert (c["d50"], c["d45"]) == (1, 2)
+    assert q.conta_do_ano("PM10", h, 200) is None  # menos de 75 % das horas
+
+
+def test_ozono_pela_media_de_oito_horas():
+    # Sete horas a 200 no meio de um dia a 60: a média de oito horas chega a 182,5; uma só hora alta não chega a 120
+    dia = [60.0] * 10 + [200.0] * 7 + [60.0] * 7
+    c = q.conta_do_ano("O3", horas_de({1: dia, 2: [60.0] * 12 + [200.0] + [60.0] * 11}), 48)
+    assert c == {"d120": 1, "h180": 8, "h240": 0}
+
+
+def test_horas_de_azoto_acima_de_200():
+    assert q.conta_do_ano("NO2", horas_de({1: [201.0] + [30.0] * 23}), 24)["h200"] == 1

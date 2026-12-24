@@ -17,6 +17,17 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Relevo, áreas protegidas, limites do ar e correções (24 de dezembro de 2026)
+
+- **Relevo** (`/relevo`, `components/relevo/`): o continente em fatias de cinco em cinco quilómetros, um corte entre dois pontos quaisquer, quanto do país fica acima de cada altitude, todas as serras numa cordilheira à mesma escala e o terreno de cada concelho em três dimensões. Os dados preparam-se à mão, com `web/scripts/preparar-relevo.py` (modelo de altitudes Copernicus de 30 m; altimetria 1:50 000 da DGT para os nomes e as cotas dos cumes; Turismo de Portugal para a Nevosa e Montesinho, que faltam na altimetria). O terreno não muda: só se volta a correr se mudarem os limites dos concelhos.
+- **Áreas protegidas** (`/areas-protegidas`, `components/areasProtegidas/`): 56 áreas do continente (ICNF), 25 da Madeira (IFCN) e os nove Parques Naturais de Ilha dos Açores. Mapa e ficha com o terreno em três dimensões, as silhuetas à mesma escala, os anos em que se criaram como anéis de uma árvore, o que ardeu em cada uma desde 1975, doze espécies da Diretiva Habitats e o registo completo. Prepara-se com `web/scripts/preparar-areas-protegidas.py`; todas as semanas, `pipeline/pipeline/areas_protegidas.py` confirma se o registo do ICNF ou as áreas ardidas mudaram e, se mudaram, avisa (e o Resumo das falhas abre a issue) para se correr o guião. Os limites das áreas dos Açores não estão num serviço aberto que responda a pedidos automáticos: por isso, só há os parques, sem hectares por ilha.
+- **Datas**: o registo da Madeira dá o ano do diploma em vigor; nas Selvagens (1971) e nas Desertas (1990) conta o diploma que as protegeu primeiro.
+- **Limites da qualidade do ar** (`components/ar/Limites.tsx`; `REGRAS` em `lib/qualidadeArTipos.ts`): cada estação contra os limites do Decreto-Lei n.º 102/2010 e contra os de 2030 (Diretiva (UE) 2024/2881). A recolha conta o ano por estação (`conta_do_ano` em `qualidade_ar.py`) e guarda a última conta se os ficheiros deixarem de trazer o ano. No ozono é um valor-alvo, e a lei compara a média de três anos: o texto di-lo.
+- **Retiradas**: `/educacao-ambiental` (passa para `/areas-protegidas`) e `/donos-dos-media` (passa para `/temas/cultura-e-desporto`), com os dados, as recolhas e os testes.
+- **Estilos de uma página noutra**: o Next deixa carregado o CSS das páginas por onde se passou. Uma classe curta e solta (`.pais`, da página inicial) punha as bandeiras no fundo de `/poluentes`. As folhas de cada página usam agora prefixo ou `:where(.pagina-…)`, e `pipeline/tests/test_css.py` recusa nomes curtos soltos que sirvam em mais do que uma folha.
+- **Quadrado preto nos gráficos**: era o contorno de foco do navegador depois de um clique; só aparece agora a quem anda com o teclado (`:focus:not(:focus-visible)`).
+- **Desenhos**: capas das Histórias sem formas por cima do título, logótipos com largura própria na cronologia da democracia, ambulância e letreiro do hospital refeitos, gorro de Natal assente na letra «o».
+
 ## Vinte alterações pedidas depois do novo desenho (24 de dezembro de 2026)
 
 - **Ícones**: um só conjunto, a cores (`components/IconeTema.tsx`, 140), nos menus, nas áreas, nos títulos e na página inicial. As bandeiras são agora imagens grandes (`scripts/gerar-bandeiras.py`).

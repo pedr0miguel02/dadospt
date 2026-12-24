@@ -71,15 +71,15 @@
 div.hemiciclo { display: grid; gap: 20px; justify-items: center; }
 .hemiciclo-desenho { position: relative; max-width: 820px; margin: 0 auto; width: 100%; container-type: inline-size; }
 .hemiciclo-desenho svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: pointer; }
-.lugar { fill: var(--c, var(--tinta-3)); transition: fill 0.45s var(--curva), r 0.2s var(--curva); transition-delay: calc(var(--i) * 1.5ms); }
-.lugar[data-sentido] { fill: var(--v); }
-.lugar[data-ativo] { stroke: var(--tinta); stroke-width: 3px; }
+:where(.hemiciclo) .lugar { fill: var(--c, var(--tinta-3)); transition: fill 0.45s var(--curva), r 0.2s var(--curva); transition-delay: calc(var(--i) * 1.5ms); }
+:where(.hemiciclo) .lugar[data-sentido] { fill: var(--v); }
+:where(.hemiciclo) .lugar[data-ativo] { stroke: var(--tinta); stroke-width: 3px; }
 .hemiciclo-maioria line { stroke: var(--tinta-3); stroke-width: 1.5px; stroke-dasharray: 4 6; }
 @media (prefers-reduced-motion: no-preference) {
   .hemiciclo:not([data-compacto]) .lugar { animation: lugar-entra 0.5s var(--mola) both; animation-delay: calc(var(--i) * 3ms); }
 }
 @keyframes lugar-entra { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
-.lugar { transform-box: fill-box; transform-origin: center; }
+:where(.hemiciclo) .lugar { transform-box: fill-box; transform-origin: center; }
 .hemiciclo-centro {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px;
   text-align: center; pointer-events: none; width: 34%;

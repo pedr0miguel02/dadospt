@@ -97,10 +97,9 @@ export function areas(): Area[] {
           { href: "/crime", nome: "Crime", icone: "crime", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
           { href: "/tribunais", nome: "Tribunais", icone: "tribunais", resumo: "Os processos à espera, quanto demoram em cada comarca e quem lá trabalha." },
         ] },
-        { titulo: "Cultura e media", itens: [
+        { titulo: "Cultura e desporto", itens: [
           { href: "/cinema", nome: "Cinema", icone: "cinema", resumo: "Bilhetes, salas e filmes desde 1950, e cada região mês a mês." },
           { href: "/desporto", nome: "Desporto", icone: "desporto", resumo: "Os praticantes de cada modalidade, as mulheres, os clubes e os treinadores." },
-          { href: "/donos-dos-media", nome: "Donos dos media", icone: "media", resumo: "De quem é cada jornal, rádio, canal e sítio de notícias, e os donos dos donos." },
         ] },
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "De que se morre", icone: "causas-de-morte", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
@@ -148,7 +147,8 @@ export function areas(): Area[] {
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
         ] },
         { titulo: "Natureza", itens: [
-          { href: "/educacao-ambiental", nome: "Aprender a natureza", icone: "educacao-ambiental", resumo: "Centros de interpretação, museus e quintas para visitar, e as associações de ambiente." },
+          { href: "/areas-protegidas", nome: "Áreas protegidas", icone: "areas-protegidas", resumo: "Os parques, as reservas e os monumentos naturais: o mapa, o terreno, o fogo e os animais." },
+          { href: "/relevo", nome: "Relevo", icone: "relevo", resumo: "As serras, as altitudes e o terreno de cada concelho em três dimensões." },
         ] },
       ],
     },

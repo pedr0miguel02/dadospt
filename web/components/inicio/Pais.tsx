@@ -70,7 +70,7 @@ export function Pais({ medidas, codigos, slugs }: { medidas: MedidaMapa[]; codig
   const [antes, valor, depois] = frase(m, nomeDe(alto.codigo), dizer(alto.valor));
 
   return (
-    <div className="pais" ref={raiz} onPointerDown={() => setParado(true)}>
+    <div className="inicio-duas" ref={raiz} onPointerDown={() => setParado(true)}>
       <div className="pais-texto">
         <div className="pais-frase" key={m.slug}>
           <h2 id="pais">{antes} <b>{valor}</b>{depois && ` ${depois}`}</h2>

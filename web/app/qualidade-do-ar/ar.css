@@ -191,3 +191,18 @@
   .ar-poluente-ponto { transition: cx 0.4s var(--saida), cy 0.4s var(--saida); }
 }
 .ar-poluente-eixo { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: 0.72rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+/* --- Os limites da lei (components/ar/Limites.tsx, prefixo lim-) ---------------------- */
+.lim { --lim-mal: #d9412a; } :root[data-theme="dark"] .lim { --lim-mal: #ff7a61; } @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .lim { --lim-mal: #ff7a61; } }
+.lim-topo { display: grid; gap: 20px; margin-top: 6px; } @media (min-width: 900px) { .lim-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px; } }
+.lim-junto { white-space: nowrap; }
+.lim-resposta { margin: 0; max-width: 40ch; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 520; line-height: 1.22; letter-spacing: -0.02em; text-wrap: pretty; } .lim-resposta b { font-weight: 680; }
+.lim-chave { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 22px 0 0; color: var(--tinta-2); font-size: 0.9rem; } .lim-chave span { display: inline-flex; align-items: center; gap: 7px; } .lim-chave i { width: 11px; height: 11px; border-radius: 50%; background: var(--azulejo); } .lim-chave i[data-fora] { background: var(--lim-mal); } .lim-chave i[data-minha] { background: var(--azulejo); box-shadow: 0 0 0 2px var(--pedra), 0 0 0 4px var(--tinta); }
+.lim-regras { display: grid; gap: 30px; margin: 22px 0 0; padding: 0; list-style: none; } .lim-regras li { display: grid; gap: 10px; min-width: 0; } .lim-regras h3 { margin: 0; font-size: 1.05rem; font-weight: 640; line-height: 1.25; } .lim-texto p { margin: 4px 0 0; color: var(--tinta-2); font-size: 0.93rem; line-height: 1.4; } .lim-texto .lim-veredicto { color: var(--tinta); font-size: 1rem; } .lim-veredicto b { font-weight: 680; } li[data-acima] .lim-veredicto b { color: var(--lim-mal); }
+@media (min-width: 760px) { .lim-regras li { grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: center; } }
+.lim-fita { min-width: 0; } .lim-fita svg { display: block; overflow: visible; } .lim-fora { fill: var(--lim-mal); opacity: 0.1; } .lim-fita svg { clip-path: inset(-6px 0 -4px 0); } .lim-chao { stroke: var(--linha); stroke-width: 2; }
+.lim-bola { fill: var(--azulejo); cursor: pointer; stroke: var(--pedra); stroke-width: 1; } .lim-bola[data-fora] { fill: var(--lim-mal); } .lim-bola[data-minha] { stroke: var(--tinta); stroke-width: 2.4; } li:not([data-vigora]) .lim-bola { opacity: 0.45; } li:not([data-vigora]) :is(.lim-fora, .lim-parede) { opacity: 0.05; } li:not([data-vigora]) .lim-parede { opacity: 0.4; }
+.lim-zeros rect { fill: var(--azulejo); } .lim-fita .lim-zeros text { fill: var(--pedra); font-weight: 680; font-size: 13px; } .lim-zeros[data-minha] rect { stroke: var(--tinta); stroke-width: 2.4; } li:not([data-vigora]) .lim-zeros { opacity: 0.45; }
+.lim-parede line { stroke: var(--lim-mal); stroke-width: 2.5; stroke-linecap: round; } .lim-fita text { font-size: 13px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; } .lim-fita .lim-limite { fill: var(--lim-mal); font-weight: 660; } li:not([data-vigora]) .lim-limite { opacity: 0.6; }
+.lim-minha { margin: 6px 0 0; color: var(--tinta-2); font-size: 0.9rem; } .lim-minha b { color: var(--tinta); font-weight: 640; font-variant-numeric: tabular-nums; } .lim-aviso { margin: 34px 0 0; max-width: 72ch; font-size: 1.05rem; line-height: 1.55; } .lim-aviso b { font-weight: 660; }
+@media (prefers-reduced-motion: no-preference) { .lim-bola { transition: transform 0.7s var(--mola), fill 0.4s linear; } .lim-parede, .lim-fora, .lim-limite { transition: transform 0.7s var(--saida); } }

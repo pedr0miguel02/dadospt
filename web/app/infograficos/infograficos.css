@@ -48,7 +48,7 @@
 .ig-numero > span:last-child { font-size: 0.4em; color: var(--tinta-2); font-weight: 570; }
 
 /* 1. As 100 pessoas */
-.cem { display: grid; gap: 18px; justify-items: start; }
+:where(.pagina-infograficos) .cem { display: grid; gap: 18px; justify-items: start; }
 .cem-grelha { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px 4px; width: 100%; }
 .cem-pessoa { display: block; color: var(--g); transition: color 0.5s var(--curva); transition-delay: calc(var(--i) * 6ms); }
 .cem-pessoa svg { display: block; width: 100%; height: auto; fill: currentColor; }
@@ -68,31 +68,31 @@
 
 /* 2. Quadrados: em cada 100 */
 .ig-waffles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
-.waffle { margin: 0; display: grid; gap: 14px; }
+:where(.pagina-infograficos) .waffle { margin: 0; display: grid; gap: 14px; }
 .waffle-grelha { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 320px; }
 .waffle-q { position: relative; aspect-ratio: 1; border-radius: 3px; background: var(--superficie-2); overflow: hidden; }
 .waffle-q::after { content: ""; position: absolute; inset: 0; width: calc(var(--cheio) * 100%); background: var(--azulejo); transform-origin: left; }
 [data-pronto] .waffle-q::after { transition: transform 0.45s var(--saida); transition-delay: calc(var(--i) * 14ms + 150ms); }
 [data-pronto]:not([data-visto]) .waffle-q::after { transform: scaleX(0); }
-.waffle figcaption { font-size: 0.95rem; color: var(--tinta-2); }
-.waffle figcaption b { font-size: 1.93rem; font-weight: 620; color: var(--tinta); margin-right: 6px; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
+:where(.pagina-infograficos) .waffle figcaption { font-size: 0.95rem; color: var(--tinta-2); }
+:where(.pagina-infograficos) .waffle figcaption b { font-size: 1.93rem; font-weight: 620; color: var(--tinta); margin-right: 6px; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
 .waffle-rotulo { display: block; font-size: 0.82rem; color: var(--tinta-3); }
 
 /* 3. A etiqueta do preço e a escada da inflação */
 .etiqueta-preco { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
-.etiqueta {
+:where(.pagina-infograficos) .etiqueta {
   position: relative; display: inline-grid; padding: 10px 18px 10px 28px; border-radius: 6px 14px 14px 6px;
   background: var(--superficie); border: 1.5px solid var(--linha); font-size: 1.52rem; font-weight: 620;
   font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; line-height: 1; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
 }
-.etiqueta::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--linha); }
-.etiqueta small { font-size: 0.8rem; font-weight: 560; color: var(--tinta-3); margin-bottom: 4px; }
+:where(.pagina-infograficos) .etiqueta::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--linha); }
+:where(.pagina-infograficos) .etiqueta small { font-size: 0.8rem; font-weight: 560; color: var(--tinta-3); margin-bottom: 4px; }
 .etiqueta-final { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); font-size: 2.6rem; }
 .etiqueta-final small { color: color-mix(in srgb, var(--superficie) 80%, transparent); }
 .etiqueta-final::before { background: color-mix(in srgb, var(--superficie) 55%, transparent); }
 .etiqueta-seta { width: 44px; height: 18px; fill: none; stroke: var(--tinta-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.escada { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
-.escada li { display: grid; grid-template-rows: auto 200px auto; gap: 6px; text-align: center; }
+:where(.pagina-infograficos) .escada { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .escada li { display: grid; grid-template-rows: auto 200px auto; gap: 6px; text-align: center; }
 .escada-taxa { font-size: 0.75rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .escada-coluna { position: relative; border-bottom: 1.5px solid var(--tinta); background: linear-gradient(to top, transparent, transparent); }
 .escada-degrau { position: absolute; left: 8%; right: 8%; border-radius: 3px; background: var(--azulejo); transform-origin: bottom; }
@@ -140,38 +140,38 @@
 .lg-x span { position: absolute; transform: translateX(-50%); }
 
 /* 6. As baterias das renováveis */
-.baterias { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
-.baterias li { display: grid; grid-template-rows: 190px 18px; gap: 6px; position: relative; }
-.bateria { position: relative; display: block; border-radius: 4px; background: var(--superficie-2); overflow: hidden; }
-.bateria span { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v) * 100%); background: color-mix(in srgb, var(--azulejo) 40%, var(--superficie-2)); transform-origin: bottom; }
-.baterias li[data-ultimo] .bateria span { background: var(--azulejo); }
+:where(.pagina-infograficos) .baterias { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .baterias li { display: grid; grid-template-rows: 190px 18px; gap: 6px; position: relative; }
+:where(.pagina-infograficos) .bateria { position: relative; display: block; border-radius: 4px; background: var(--superficie-2); overflow: hidden; }
+:where(.pagina-infograficos) .bateria span { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v) * 100%); background: color-mix(in srgb, var(--azulejo) 40%, var(--superficie-2)); transform-origin: bottom; }
+:where(.pagina-infograficos) .baterias li[data-ultimo] .bateria span { background: var(--azulejo); }
 .bateria-mes { position: absolute; bottom: 0; left: 0; font-size: 0.7rem; color: var(--tinta-3); white-space: nowrap; }
-.baterias li[data-ultimo] .bateria-mes { left: auto; right: 0; }
+:where(.pagina-infograficos) .baterias li[data-ultimo] .bateria-mes { left: auto; right: 0; }
 [data-pronto] .bateria span { transition: transform 0.7s var(--saida); transition-delay: calc(var(--i) * 40ms + 200ms); }
 [data-pronto]:not([data-visto]) .bateria span { transform: scaleY(0); }
 
 /* 7. A esperança de vida */
-.vidas { display: grid; gap: 14px; list-style: none; margin: 0 0 0; padding: 0; }
-.vidas li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 12px; }
+:where(.pagina-infograficos) .vidas { display: grid; gap: 14px; list-style: none; margin: 0 0 0; padding: 0; }
+:where(.pagina-infograficos) .vidas li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 12px; }
 .vida-ano { font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .vida-pista { position: relative; height: 2px; background: var(--grelha); }
 .vida-ponto { position: absolute; left: var(--x); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: color-mix(in srgb, var(--azulejo) 45%, var(--superficie-2)); }
-.vidas li[data-ultimo] .vida-ponto { background: var(--azulejo); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+:where(.pagina-infograficos) .vidas li[data-ultimo] .vida-ponto { background: var(--azulejo); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
 .vida-ponto b { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font-size: 0.78rem; font-weight: 600; color: var(--tinta); white-space: nowrap; font-variant-numeric: tabular-nums; }
 [data-pronto] .vida-ponto { transition: left 1s var(--saida), opacity 0.4s; transition-delay: calc(var(--i) * 110ms + 200ms); }
 [data-pronto]:not([data-visto]) .vida-ponto { left: 0; opacity: 0; }
-.vidas li { padding-top: 14px; }
+:where(.pagina-infograficos) .vidas li { padding-top: 14px; }
 .vidas-eixo { position: relative; height: 18px; margin: 10px 0 0 60px; border-top: 1px solid var(--linha); font-size: 0.72rem; color: var(--tinta-3); }
 .vidas-eixo span { position: absolute; top: 4px; transform: translateX(-50%); }
 
 /* 8. Portugal entre os 27 */
-.faixas { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.faixas li { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--grelha); }
+:where(.pagina-infograficos) .faixas { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .faixas li { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--grelha); }
 .faixa-nome { display: grid; font-size: 0.9rem; font-weight: 570; color: var(--tinta); text-decoration: none; }
 .faixa-nome:hover { color: var(--azulejo); }
 .faixa-nome span { font-size: 0.75rem; font-weight: 400; color: var(--tinta-3); }
-.faixa { position: relative; height: 40px; margin: 0 10px; }
-.faixa::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--linha); }
+:where(.pagina-infograficos) .faixa { position: relative; height: 40px; margin: 0 10px; }
+:where(.pagina-infograficos) .faixa::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--linha); }
 .faixa-pais { position: absolute; left: var(--x); top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--tinta-3); opacity: 0.45; }
 .faixa-media { position: absolute; top: calc(50% - 11px); width: 2px; height: 22px; margin-left: -1px; background: var(--tinta); }
 .faixa-pt { position: absolute; left: var(--x); top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--azulejo); box-shadow: 0 0 0 3px var(--pedra); z-index: 1; }
@@ -182,10 +182,10 @@
 [data-pronto] .faixa-pais, [data-pronto] .faixa-pt { transition: left 0.9s var(--saida), opacity 0.5s; transition-delay: calc(var(--j) * 120ms + var(--k, 0) * 12ms + 200ms); }
 [data-pronto]:not([data-visto]) .faixa-pais, [data-pronto]:not([data-visto]) .faixa-pt { left: 50%; opacity: 0; }
 @media (max-width: 640px) {
-  .faixas li { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  :where(.pagina-infograficos) .faixas li { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .ig { padding: 48px 0; }
-  .baterias li { grid-template-rows: 140px 18px; }
-  .escada li { grid-template-rows: auto 160px auto; }
+  :where(.pagina-infograficos) .baterias li { grid-template-rows: 140px 18px; }
+  :where(.pagina-infograficos) .escada li { grid-template-rows: auto 160px auto; }
   .escada-taxa { font-size: 0.62rem; }
   .linha-grande { height: 220px; }
   .bateria-mes { font-size: 0.62rem; }
@@ -211,23 +211,23 @@
 [data-pronto]:not([data-visto]) .pic-cheio { clip-path: inset(0 100% 0 0); }
 
 /* As filas de pictogramas (escola, salário mínimo) */
-.filas { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
-.filas li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
+:where(.pagina-infograficos) .filas { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .filas li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
 .filas-ano { font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .filas-icones { display: grid; gap: 3px; align-items: end; }
 .filas-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); max-width: 420px; }
 .filas-notas { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; max-width: 520px; }
 .filas-valor { font-size: 0.976rem; font-weight: 620; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.filas li[data-ultimo] .filas-valor { color: var(--azulejo); }
-.filas li:not([data-ultimo]) .pic-cheio { --pic-cor: color-mix(in srgb, var(--azulejo) 55%, var(--superficie-2)); }
+:where(.pagina-infograficos) .filas li[data-ultimo] .filas-valor { color: var(--azulejo); }
+:where(.pagina-infograficos) .filas li:not([data-ultimo]) .pic-cheio { --pic-cor: color-mix(in srgb, var(--azulejo) 55%, var(--superficie-2)); }
 .fila-nota .pic-cheio { --pic-cor: #1f8a5b; }
-.filas li:not([data-ultimo]) .fila-nota .pic-cheio { --pic-cor: color-mix(in srgb, #1f8a5b 55%, var(--superficie-2)); }
+:where(.pagina-infograficos) .filas li:not([data-ultimo]) .fila-nota .pic-cheio { --pic-cor: color-mix(in srgb, #1f8a5b 55%, var(--superficie-2)); }
 :root[data-theme="dark"] .fila-nota .pic-cheio { --pic-cor: #45c08a; }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .fila-nota .pic-cheio { --pic-cor: #45c08a; } }
 
 /* Filhos por mulher */
-.filhos { --w: 38px; --g: 8px; display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.filhos li { display: grid; grid-template-columns: 44px 30px auto 56px; align-items: end; gap: 10px; justify-content: start; }
+:where(.pagina-infograficos) .filhos { --w: 38px; --g: 8px; display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .filhos li { display: grid; grid-template-columns: 44px 30px auto 56px; align-items: end; gap: 10px; justify-content: start; }
 .filhos-ano { align-self: center; font-size: 0.85rem; font-weight: 570; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .filhos-mae { width: 30px; height: 60px; }
 .filhos-criancas { position: relative; display: grid; grid-template-columns: repeat(var(--max), var(--w)); gap: var(--g); padding: 0 4px; }
@@ -240,13 +240,13 @@
   content: "2,1"; position: absolute; top: -26px; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600; color: var(--tinta-2);
   left: calc(4px + 2 * (var(--w) + var(--g)) + 0.1 * var(--w));
 }
-.filhos li:first-child { margin-top: 22px; }
+:where(.pagina-infograficos) .filhos li:first-child { margin-top: 22px; }
 .filhos-valor { align-self: center; font-size: 1.098rem; font-weight: 620; font-variant-numeric: tabular-nums; }
-.filhos li[data-ultimo] .filhos-valor { color: var(--azulejo); }
-.filhos li:not([data-ultimo]) .pic-cheio { --pic-cor: color-mix(in srgb, var(--azulejo) 55%, var(--superficie-2)); }
+:where(.pagina-infograficos) .filhos li[data-ultimo] .filhos-valor { color: var(--azulejo); }
+:where(.pagina-infograficos) .filhos li:not([data-ultimo]) .pic-cheio { --pic-cor: color-mix(in srgb, var(--azulejo) 55%, var(--superficie-2)); }
 
 /* Nascer e morrer: a rosa dos meses */
-.rosa { margin: 0; }
+:where(.pagina-infograficos) .rosa { margin: 0; }
 .rosa-desenho { position: relative; max-width: 470px; margin: 0 auto; }
 .rosa-desenho svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rosa-grelha { fill: none; stroke: var(--grelha); stroke-width: 1px; }
@@ -268,8 +268,8 @@
 .ler-q { height: 3px; width: 16px; border-radius: 2px; }
 
 /* Migrações: setas para cima (chegaram) e para baixo (partiram) */
-.migra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
-.migra li { display: grid; grid-template-rows: 170px 30px 170px; }
+:where(.pagina-infograficos) .migra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+:where(.pagina-infograficos) .migra li { display: grid; grid-template-rows: 170px 30px 170px; }
 .migra-cima, .migra-baixo { position: relative; }
 .migra-seta { position: absolute; left: 18%; right: 18%; transform-origin: bottom; }
 .migra-cima .migra-seta { bottom: 0; clip-path: polygon(0 14px, 50% 0, 100% 14px, 100% 100%, 0 100%); }
@@ -284,7 +284,7 @@
 [data-pronto]:not([data-visto]) .migra-valor { opacity: 0; }
 
 /* A régua da vida: mulheres e homens */
-.regua { position: relative; display: grid; gap: 40px; padding-top: 24px; }
+:where(.pagina-infograficos) .regua { position: relative; display: grid; gap: 40px; padding-top: 24px; }
 .regua-topo { position: relative; height: 16px; margin: 0 0 -6px 88px; }
 .regua-linha { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; gap: 12px; }
 .regua-rotulo { font-size: 0.88rem; font-weight: 570; padding-bottom: 2px; }
@@ -341,7 +341,7 @@
 @media (max-width: 640px) { .cem-sexo { gap: 4px 2px; } }
 
 /* O ganho: moedas de 10 € */
-.ganho { display: grid; gap: 18px; }
+:where(.pagina-infograficos) .ganho { display: grid; gap: 18px; }
 .ganho-linha { display: grid; grid-template-columns: 96px minmax(0, 1fr) 92px; align-items: center; gap: 14px; }
 .ganho-quem { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 570; }
 .ganho-quem svg { width: 18px; height: 36px; }
@@ -352,8 +352,8 @@
 .ganho-valor { font-size: 1.061rem; font-weight: 620; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* Ler e escrever */
-.ler { position: relative; height: 280px; margin: 0 64px 0 34px; }
-.ler > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+:where(.pagina-infograficos) .ler { position: relative; height: 280px; margin: 0 64px 0 34px; }
+:where(.pagina-infograficos) .ler > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ler-area { fill: var(--mulheres); opacity: 0.1; }
 .ler-linha { fill: none; stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .ler-m { stroke: var(--mulheres); background: var(--mulheres); }
@@ -377,7 +377,7 @@
 @media (max-width: 640px) { .cem-pessoas { gap: 4px 2px; } }
 
 /* Turismo: um quadrado por mês */
-.calor { display: grid; grid-template-columns: 40px repeat(12, minmax(0, 1fr)); gap: 3px; max-width: 640px; }
+:where(.pagina-infograficos) .calor { display: grid; grid-template-columns: 40px repeat(12, minmax(0, 1fr)); gap: 3px; max-width: 640px; }
 .calor-linha { display: contents; }
 .calor-mes { font-size: 0.68rem; color: var(--tinta-3); text-align: center; }
 .calor-ano { font-size: 0.72rem; font-weight: 570; color: var(--tinta-2); align-self: center; font-variant-numeric: tabular-nums; }
@@ -389,13 +389,13 @@
 .calor-escala { width: 120px; height: 10px; border-radius: 3px; background: linear-gradient(to right, var(--superficie-2), var(--azulejo)); }
 
 @media (max-width: 640px) {
-  .filas li { grid-template-columns: 38px minmax(0, 1fr) 60px; gap: 8px; }
+  :where(.pagina-infograficos) .filas li { grid-template-columns: 38px minmax(0, 1fr) 60px; gap: 8px; }
   .filas-valor { font-size: 0.95rem; }
-  .filhos { --w: 22px; --g: 4px; }
-  .filhos li { grid-template-columns: 38px 20px auto 44px; gap: 6px; }
+  :where(.pagina-infograficos) .filhos { --w: 22px; --g: 4px; }
+  :where(.pagina-infograficos) .filhos li { grid-template-columns: 38px 20px auto 44px; gap: 6px; }
   .filhos-mae { width: 20px; height: 40px; }
-  .migra li { grid-template-rows: 130px 26px 130px; }
-  .migra { gap: 6px; }
+  :where(.pagina-infograficos) .migra li { grid-template-rows: 130px 26px 130px; }
+  :where(.pagina-infograficos) .migra { gap: 6px; }
   .migra-valor { font-size: 0.64rem; }
   .regua-linha { grid-template-columns: 64px minmax(0, 1fr); }
   .regua-eixo, .regua-topo { margin-left: 76px; }
@@ -405,7 +405,7 @@
   .ganho-linha { grid-template-columns: 1fr 76px; }
   .ganho-quem { grid-column: 1 / -1; }
   .ganho-valor { font-size: 1.05rem; }
-  .ler { margin-right: 52px; height: 220px; }
+  :where(.pagina-infograficos) .ler { margin-right: 52px; height: 220px; }
   .ler-x { margin-right: 52px; }
   .ig-capitulo { margin-top: 56px; }
 }

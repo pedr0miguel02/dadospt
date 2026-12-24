@@ -185,6 +185,8 @@ a:hover { text-decoration-thickness: 2px; }
 button, input, select { font: inherit; color: inherit; }
 ::selection { background: var(--azulejo-fundo); color: var(--tinta); }
 :focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 4px; }
+/* Nos desenhos em SVG o navegador põe um contorno preto ao clicar: só fica o de quem usa o teclado */
+:focus:not(:focus-visible) { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: var(--pedra); padding: 8px 12px; z-index: 50; border-radius: 6px; }
 .saltar:focus { left: 16px; }
@@ -277,22 +279,21 @@ button, input, select { font: inherit; color: inherit; }
    Ao passar o rato pelo logótipo, a ponta do gorro abana. */
 .logo-o-natal { position: relative; display: inline-block; }
 .gorro-natal {
-  position: absolute; left: 50%; bottom: 0.68em; width: 1.04em; height: auto; overflow: visible; pointer-events: none;
-  transform: translateX(-46%) rotate(-12deg); transform-origin: 40% 90%;
+  position: absolute; left: 50%; bottom: 0.61em; width: 0.84em; height: auto; overflow: visible; pointer-events: none;
+  transform: translateX(-41%) rotate(13deg); transform-origin: 47% 90%;
 }
 .gorro-pano { fill: #d3312f; }
 .gorro-dobra { fill: none; stroke: #a5201f; stroke-width: 1.1; stroke-linecap: round; opacity: 0.55; }
-.gorro-pompom, .gorro-pelo { fill: #ffffff; stroke: #c9ced3; stroke-width: 0.9; }
-:root[data-theme="dark"] .gorro-pompom, :root[data-theme="dark"] .gorro-pelo { stroke: none; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .gorro-pompom, :root:where(:not([data-theme="light"])) .gorro-pelo { stroke: none; } }
+.gorro-pompom { fill: #ffffff; stroke: #c3cad3; stroke-width: 1; } .gorro-pelo, .gorro-pelo-fora { fill: none; stroke: #ffffff; stroke-width: 5.6; stroke-linecap: round; } .gorro-pelo-fora { stroke: #c3cad3; stroke-width: 7.4; }
+:root[data-theme="dark"] :is(.gorro-pompom, .gorro-pelo-fora) { stroke: var(--pedra); }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) :is(.gorro-pompom, .gorro-pelo-fora) { stroke: var(--pedra); } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a:hover .gorro-natal { animation: gorro-abana 0.9s var(--mola) both; }
 }
 @keyframes gorro-abana {
-  0% { transform: translateX(-46%) rotate(-12deg); }
-  30% { transform: translateX(-46%) rotate(-20deg); }
-  60% { transform: translateX(-46%) rotate(-6deg); }
-  100% { transform: translateX(-46%) rotate(-12deg); }
+  0%, 100% { transform: translateX(-41%) rotate(13deg); }
+  30% { transform: translateX(-41%) rotate(4deg); }
+  60% { transform: translateX(-41%) rotate(18deg); }
 }
 .cabecalho-acoes { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
@@ -452,7 +453,7 @@ button, input, select { font: inherit; color: inherit; }
   font-size: clamp(2.968rem, 6.042vw, 5.194rem);
   font-weight: 620;
   letter-spacing: -0.038em;
-  line-height: 0.94;
+  line-height: 1;
   text-wrap: balance;
 }
 .abertura-intro { color: var(--tinta-2); font-size: 1.15rem; line-height: 1.55; max-width: 48ch; }
@@ -1788,7 +1789,7 @@ details > summary { transition: color 0.2s var(--curva); }
 .sobre-abertura-texto { display: grid; gap: 22px; max-width: 40rem; }
 .sobre-abertura h1 {
   font-size: clamp(2.968rem, 6.784vw, 5.724rem); font-weight: 620;
-  letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance;
+  letter-spacing: -0.035em; line-height: 1; text-wrap: balance;
 }
 .sobre-lead { font-size: clamp(1.12rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--tinta-2); text-wrap: pretty; }
 .sobre-simbolo { justify-self: center; display: grid; place-items: center; width: min(100%, 400px); aspect-ratio: 1; }
@@ -3075,6 +3076,7 @@ body:has(.mnv-barra) .caminho-linha:has(> .caminho > a[href="/"]:only-child) + .
 .valor-periodo-linha > .partilhar { margin-left: auto; flex-shrink: 0; margin-top: -4px; }
 
 /* Mapas com zoom (components/MapaZoom.tsx): botões, aviso da roda, pontos e nomes que crescem menos do que o mapa */
+.mapa-zoom-svg { display: block; }
 .mapa-zoom { position: relative; }
 .mapa-zoom > svg.mapa-zoom-svg { overflow: hidden; touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .mapa-zoom[data-zoom] > svg.mapa-zoom-svg { touch-action: none; cursor: grab; }

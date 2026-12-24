@@ -10,6 +10,7 @@
 import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Limites } from "@/components/ar/Limites";
 import { Info } from "@/components/Info";
 import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
@@ -272,10 +273,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
               )}
               <Info sobre="a escala de cores">
                 A cor vai do zero a {numero(max, 0)}{UNIDADE}, um número redondo perto dos valores mais altos destas 24 horas; os
-                poucos valores acima ficam com a cor mais escura. Não são escalões de qualidade do ar. Os valores legais são os do Decreto-Lei n.º 102/2010: para o NO₂, uma média horária de
-                200{UNIDADE} (que não se pode passar mais de 18 vezes por ano); para o ozono, o limiar de informação ao público de
-                180{UNIDADE} numa hora; para as PM10, uma média diária de 50{UNIDADE} (até 35 dias por ano); para as PM2,5, uma média
-                anual de 25{UNIDADE}.
+                poucos valores acima ficam com a cor mais escura. Não são escalões de qualidade do ar. Os limites da lei, contados no ano, estão mais abaixo.
               </Info>
             </p>
           </div>
@@ -330,6 +328,8 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
           </p>
         </div>
       </section>
+
+      <Limites d={d} est={est} onEscolher={setEst} />
 
       <Grelha d={d} ordem={ordem} pol={pol} h={h} max={max} est={est} onEscolher={(c, i) => { setEst(c); if (i !== null) irPara(i); }} />
 

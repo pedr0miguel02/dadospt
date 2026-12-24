@@ -20,7 +20,7 @@ export interface Projecao {
 }
 export interface Cena { desenhar: (c: CanvasRenderingContext2D, q: Projecao) => void; /** O que está debaixo do ponteiro (para a etiqueta). */ apontar?: (x: number, y: number, q: Projecao, dedo: boolean) => void; tocar?: (x: number, y: number, q: Projecao) => void }
 
-export function useCena3D(cena: Cena, { roda = -0.6, inclina = 0.5, alto = 0.62, escala = 1, margem = 8, limite = Infinity, entrada = 1.8, extremos }: { /** Ângulo inicial. */ roda?: number; /** Seno da inclinação: 1 é visto de cima. */ inclina?: number; /** Altura máxima, em parte da escala. */ alto?: number; escala?: number; /** Folga dos lados, para as letras. */ margem?: number; /** Quanto se pode afastar do ângulo inicial. */ limite?: number; entrada?: number; /** Os pontos do desenho, para o pôr a meio da tela em vez de reservar a altura toda. */ extremos?: () => [number, number, number][] } = {}) {
+export function useCena3D(cena: Cena, { roda = -0.6, inclina = 0.5, alto = 0.62, escala = 1, margem = 8, limite = Infinity, entrada = 1.8, extremos, justo = false }: { /** Ângulo inicial. */ roda?: number; /** Seno da inclinação: 1 é visto de cima. */ inclina?: number; /** Altura máxima, em parte da escala. */ alto?: number; escala?: number; /** Folga dos lados, para as letras. */ margem?: number; /** Quanto se pode afastar do ângulo inicial. */ limite?: number; entrada?: number; /** Os pontos do desenho, para o pôr a meio da tela em vez de reservar a altura toda. */ extremos?: () => [number, number, number][]; /** Com os pontos dados: enche a tela com eles, sem guardar os cantos do quadrado para as letras. */ justo?: boolean } = {}) {
   const caixa = useRef<HTMLDivElement>(null), tela = useRef<HTMLCanvasElement>(null), atual = useRef(cena), pontos = useRef(extremos), sujo = useRef(true), acordar = useRef<() => void>(() => {});
   atual.current = cena; pontos.current = extremos;
   useEffect(() => { sujo.current = true; acordar.current(); });
@@ -35,10 +35,11 @@ export function useCena3D(cena: Cena, { roda = -0.6, inclina = 0.5, alto = 0.62,
       const pe = L < 600, inc = pe ? Math.min(0.66, inclina * 1.22) : inclina, al = pe ? alto * 1.5 : alto, cos = Math.sqrt(1 - inc * inc);
       const s = Math.sin(r), k = Math.cos(r), sobe = al * cos;
       // O tamanho: a largura do chão a rodar e a altura; com os pontos dados, a maior altura que eles ocupam em qualquer ângulo
-      const dentro = pontos.current?.(), todos = dentro?.length ? [...dentro, [1.12, 1.12, 0], [-1.12, 1.12, 0], [1.12, -1.12, 0], [-1.12, -1.12, 0]] as [number, number, number][] : null;
+      const dentro = pontos.current?.(), todos = dentro?.length ? justo ? dentro : [...dentro, [1.12, 1.12, 0], [-1.12, 1.12, 0], [1.12, -1.12, 0], [-1.12, -1.12, 0]] as [number, number, number][] : null;
       const alcance = (a: number): [number, number] => { const sa = Math.sin(a), ka = Math.cos(a); let m = Infinity, M = -Infinity; for (const [x, y, z] of todos!) { const v = (x * sa + y * ka) * inc - z * sobe; if (v < m) m = v; if (v > M) M = v; } return [m, M]; };
       const precisa = todos ? Math.max(...Array.from({ length: 24 }, (_, i) => { const [m, M] = alcance((i / 24) * Math.PI * 2); return M - m; })) : 2.56 * inc + sobe * 0.86;
-      const E = Math.min((L / 2 - (pe ? margem * 0.4 : margem)) / (pe ? 1.32 : 1.4), (A - 34) / precisa) * escala, meio_ = todos ? alcance(r) : null, cy = meio_ ? A / 2 - ((meio_[0] + meio_[1]) / 2) * E : A / 2 + (sobe * E * 0.86) / 2;
+      const raio = justo && dentro?.length ? Math.max(0.4, ...dentro.map(([x, y]) => Math.hypot(x, y))) : pe ? 1.32 : 1.4;
+      const E = Math.min((L / 2 - (pe ? margem * 0.4 : margem)) / raio, (A - 34) / precisa) * escala, meio_ = todos ? alcance(r) : null, cy = meio_ ? A / 2 - ((meio_[0] + meio_[1]) / 2) * E : A / 2 + (sobe * E * 0.86) / 2;
       return { L, A, roda: r, t: quieto ? 99 : t0 < 0 ? 0 : (agora - t0) / 1000, css: (n) => estilo.getPropertyValue(n).trim(), p: (x, y, z) => [L / 2 + (x * k - y * s) * E, cy + ((x * s + y * k) * inc - z * sobe) * E], fundo: (x, y) => x * s + y * k };
     };
     const passo = (agora: number) => {
@@ -80,7 +81,7 @@ export function useCena3D(cena: Cena, { roda = -0.6, inclina = 0.5, alto = 0.62,
     const sair = (e: PointerEvent) => { if (!arrasto && e.pointerType === "mouse" && ultimo) atual.current.apontar?.(-1e4, -1e4, ultimo, false); };
     cx.addEventListener("pointerdown", baixo); cx.addEventListener("pointermove", mover); cx.addEventListener("pointerup", cima); cx.addEventListener("pointercancel", larga); cx.addEventListener("pointerleave", sair);
     return () => { cancelAnimationFrame(quadro); ro.disconnect(); io.disconnect(); tema.disconnect(); window.removeEventListener("scroll", rolar); cx.removeEventListener("pointerdown", baixo); cx.removeEventListener("pointermove", mover); cx.removeEventListener("pointerup", cima); cx.removeEventListener("pointercancel", larga); cx.removeEventListener("pointerleave", sair); };
-  }, [roda, inclina, alto, escala, margem, limite, entrada]);
+  }, [roda, inclina, alto, escala, margem, limite, entrada, justo]);
   return { caixa, tela, redesenhar: () => { sujo.current = true; acordar.current(); } };
 }
 

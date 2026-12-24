@@ -53,7 +53,6 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "AD&C", nome: "Agência para o Desenvolvimento e Coesão", url: "https://www.adcoesao.pt", grupo: "estado", texto: "Os projetos e os pagamentos do Portugal 2030." },
   { id: "AT", nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt", grupo: "estado", texto: "Os benefícios fiscais das empresas e de outras entidades, as taxas do IMI de cada município e as regras do IMT e do imposto do selo usadas nos simuladores." },
   { id: "TdC", nome: "Tribunal de Contas", url: "https://www.tcontas.pt", grupo: "estado", texto: "Os relatórios de auditoria, de verificação de contas e de apuramento de responsabilidades, desde 1999." },
-  { id: "ERC", nome: "Entidade Reguladora para a Comunicação Social (ERC)", url: "https://portaltransparencia.erc.pt", grupo: "estado", texto: "Os jornais, rádios, canais e sítios de notícias registados, quem são os donos e as contas das empresas." },
   { id: "IGF", nome: "Inspeção-Geral de Finanças", url: "https://www.igf.gov.pt", grupo: "estado", texto: "As subvenções e os benefícios que cada entidade pública dá, todos os anos (Lei n.º 64/2013)." },
   { id: "Assembleias municipais", nome: "Assembleias municipais", grupo: "estado", texto: "O feriado de cada concelho." },
 
@@ -62,13 +61,15 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "ECMWF", nome: "Centro Europeu de Previsão do Tempo a Médio Prazo (ECMWF)", url: "https://www.ecmwf.int/en/forecasts/datasets/open-data", grupo: "ambiente", texto: "A previsão aberta que alimenta o mapa do tempo: temperatura, vento, chuva, nuvens, pressão e ondas, da Madeira e dos Açores ao Continente." },
   { id: "EUMETSAT", nome: "Organização Europeia para a Exploração de Satélites Meteorológicos (EUMETSAT)", url: "https://view.eumetsat.int/", grupo: "ambiente", texto: "As imagens do satélite Meteosat no mapa do tempo, de meia em meia hora." },
   { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), a localização das instalações do comércio de emissões, as estações de qualidade do ar e, com o INE, a qualidade das águas balneares." },
+  { id: "ICNF", nome: "Instituto da Conservação da Natureza e das Florestas (ICNF)", url: "https://geocatalogo.icnf.pt", grupo: "ambiente", texto: "Os limites das áreas protegidas do continente, o que ardeu em cada uma desde 1975 e a distribuição das espécies protegidas." },
+  { id: "IFCN", nome: "Instituto das Florestas e Conservação da Natureza (Madeira)", url: "https://ifcn.madeira.gov.pt", grupo: "ambiente", texto: "As áreas protegidas e os monumentos naturais da Madeira." },
   { id: "AEA", nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu", grupo: "ambiente", texto: "As medições horárias das estações de qualidade do ar, ainda por validar." },
   { id: "USNO", nome: "Observatório Naval dos Estados Unidos (USNO)", url: "https://aa.usno.navy.mil", grupo: "ambiente", texto: "O Sol e a Lua em Lisboa: horas a que nascem e se põem, fases e parte iluminada da Lua." },
 
   // Serviços e dia a dia
   { id: "ERSAR", nome: "Entidade Reguladora dos Serviços de Águas e Resíduos (ERSAR)", url: "https://www.ersar.pt", grupo: "ambiente", texto: "O preço da água, do saneamento e do lixo em cada concelho, as perdas nas redes e a avaliação de quem presta o serviço." },
   { id: "DGEG", nome: "Direção-Geral de Energia e Geologia", url: "https://precoscombustiveis.dgeg.gov.pt", grupo: "servicos", texto: "O preço dos combustíveis em cada posto do continente, as minas, as pedreiras, as águas minerais e as centrais elétricas." },
-  { id: "Turismo de Portugal", nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt", grupo: "servicos", texto: "O Registo Nacional de Alojamento Local e as praias com Bandeira Azul." },
+  { id: "Turismo de Portugal", nome: "Turismo de Portugal", url: "https://dadosabertos.turismodeportugal.pt", grupo: "servicos", texto: "O Registo Nacional de Alojamento Local, as praias com Bandeira Azul e a altitude máxima de dois parques." },
   { id: "ARTE", nome: "Agência para a Reforma Tecnológica do Estado", url: "https://dados.gov.pt/pt/datasets/pontos-de-atendimento-de-servicos-publicos/", grupo: "servicos", texto: "As Lojas e os Espaços Cidadão, com morada e horário." },
   { id: "TML", nome: "Transportes Metropolitanos de Lisboa (Carris Metropolitana)", url: "https://www.carrismetropolitana.pt", grupo: "servicos", texto: "Linhas, paragens e horários dos autocarros da Área Metropolitana de Lisboa." },
   { id: "Metro de Lisboa", nome: "Metropolitano de Lisboa", url: "https://www.metrolisboa.pt", grupo: "servicos", texto: "Linhas, estações e horários do metro de Lisboa." },
@@ -76,7 +77,10 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "STCP", nome: "Sociedade de Transportes Colectivos do Porto", url: "https://www.stcp.pt", grupo: "servicos", texto: "Linhas, paragens e horários dos autocarros do Porto." },
 
   // Mapas e países
-  { id: "DGT", nome: "Direção-Geral do Território", url: "https://www.dgterritorio.gov.pt", grupo: "territorio", texto: "Os limites dos concelhos, distritos e regiões nos mapas (Carta Administrativa Oficial de Portugal)." },
+  { id: "DGT", nome: "Direção-Geral do Território", url: "https://www.dgterritorio.gov.pt", grupo: "territorio", texto: "Os limites dos concelhos, distritos e regiões nos mapas (Carta Administrativa Oficial de Portugal) e as altitudes dos vértices geodésicos e dos pontos cotados." },
+  { id: "Copernicus", nome: "Copernicus, programa de observação da Terra da União Europeia", url: "https://dataspace.copernicus.eu", grupo: "territorio", texto: "O modelo de altitudes com que se desenha o relevo do país e o terreno de cada concelho e de cada área protegida." },
+  { id: "SREA", nome: "Serviço Regional de Estatística dos Açores", url: "https://srea.azores.gov.pt", grupo: "territorio", texto: "A altitude máxima de cada ilha dos Açores." },
+  { id: "DREM", nome: "Direção Regional de Estatística da Madeira", url: "https://estatistica.madeira.gov.pt", grupo: "territorio", texto: "A altitude máxima da ilha da Madeira." },
   { id: "UE", nome: "União Europeia (european-union.europa.eu)", url: "https://european-union.europa.eu", grupo: "territorio", texto: "A ficha de cada país da União Europeia." },
 ];
 

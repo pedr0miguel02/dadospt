@@ -9,7 +9,6 @@ import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
 import { type DadosDesporto, soma } from "@/lib/desportoTipos";
 import { extenso } from "@/lib/dias";
-import { type Equipamento, TIPOS_EQUIPAMENTO } from "@/lib/educacaoAmbientalTipos";
 import { type CrimeNoConcelho, CRIMES } from "@/lib/crimeTipos";
 import type { DadosDoacoes } from "@/lib/doacoesTipos";
 import { type DadosEmergencia, TIPOLOGIAS } from "@/lib/emergenciaTipos";
@@ -117,17 +116,6 @@ export function cartaoCrime(p: CrimeNoConcelho, anos: number[]): CartaoPartilha 
   };
 }
 
-export function cartaoMedia(g: { nome: string; titulos: number }[], total: number, quando: string): CartaoPartilha {
-  return {
-    titulo: "Os grupos com mais títulos",
-    subtitulo: `Jornais, rádios, canais e sítios de notícias no mesmo grupo, entre os ${total.toLocaleString("pt-PT", { useGrouping: "always" })} registados.`,
-    fonte: `Fonte: ERC, Portal da Transparência, recolhido a ${quando}`,
-    endereco: "lusometro.pt/donos-dos-media",
-    ficheiro: "donos-dos-media",
-    visual: { tipo: "barras", itens: g.map((x) => ({ nome: x.nome, valor: x.titulos, texto: String(x.titulos) })) },
-  };
-}
-
 export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
   const nomes = ["Chegam ao contador e são pagos", "Perdem-se em fugas e ruturas", "Falham no contador", "Usam-se sem ser cobrados", "São tirados sem autorização"];
   return {
@@ -208,17 +196,6 @@ export function cartaoCentrais(d: DadosCentrais): CartaoPartilha {
     endereco: "lusometro.pt/centrais-eletricas",
     ficheiro: "centrais-eletricas",
     visual: { tipo: "barras", itens: (Object.keys(TIPOS_CENTRAL) as TipoCentral[]).map((t) => ({ nome: TIPOS_CENTRAL[t].nome, valor: conta(t), texto: conta(t).toLocaleString("pt-PT", { useGrouping: "always" }) })) },
-  };
-}
-
-export function cartaoEducacaoAmbiental(eq: Equipamento[]): CartaoPartilha {
-  return {
-    titulo: "Onde a natureza se aprende",
-    subtitulo: `Os ${eq.length} equipamentos de educação ambiental do registo da Agência Portuguesa do Ambiente, por tipo.`,
-    fonte: "Fonte: APA, SNIAmb",
-    endereco: "lusometro.pt/educacao-ambiental",
-    ficheiro: "educacao-ambiental",
-    visual: { tipo: "barras", itens: TIPOS_EQUIPAMENTO.map((t) => ({ nome: t.nome, valor: eq.filter((e) => e.tipo === t.id).length, texto: String(eq.filter((e) => e.tipo === t.id).length) })) },
   };
 }
 

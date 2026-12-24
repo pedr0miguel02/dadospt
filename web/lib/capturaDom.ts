@@ -262,7 +262,14 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
       const css = estiloCopiado(el, cs, paiEstilo, meu, novo);
       // Caixas com barra de deslocamento: na imagem, mostram tudo
       const he = el as HTMLElement;
-      if (he.scrollWidth > he.clientWidth + 1 && /auto|scroll/.test(cs.overflowX)) {
+      // (com data-imagem-vista, só a parte que está à vista: uma fila muito comprida ficava ilegível)
+      let recuo = 0;
+      if (el.hasAttribute("data-imagem-vista") && he.scrollWidth > he.clientWidth + 1) {
+        const a = alvo.getBoundingClientRect();
+        const dentro = he.firstElementChild ? parseFloat(getComputedStyle(he.firstElementChild).paddingLeft) || 0 : 0;
+        recuo = he.scrollLeft + Math.max(0, Math.min(dentro, a.left - he.getBoundingClientRect().left));
+        css.push("overflow:hidden", `width:${Math.min(a.width, he.clientWidth)}px`, "max-width:none", "margin-left:0", "margin-right:0", "-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent)", "mask-image:linear-gradient(90deg,#000 93%,transparent)");
+      } else if (he.scrollWidth > he.clientWidth + 1 && /auto|scroll/.test(cs.overflowX)) {
         css.push("overflow:visible", `width:${he.scrollWidth}px`, "max-width:none");
         extra = Math.max(extra, he.scrollWidth - he.clientWidth);
       } else if (he.scrollHeight > he.clientHeight + 1 && /auto|scroll/.test(cs.overflowY) && el !== alvo) {
@@ -315,6 +322,7 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
         const c = copiar(filho, meu);
         if (c) novo.appendChild(c);
       }
+      if (recuo && novo.firstElementChild) novo.firstElementChild.setAttribute("style", `${novo.firstElementChild.getAttribute("style") ?? ""};margin-left:${-recuo}px`);
       return novo;
     };
 

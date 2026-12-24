@@ -55,13 +55,11 @@ RECOLHAS = {
     "censos": "Censos de 1864 a 2021 por concelho (INE, séries longas)",
     "estrangeiros": "Estrangeiros por concelho e nacionalidade (INE, com os registos da AIMA)",
     "cinema": "Cinema: espectadores, salas, origem dos filmes e regiões (INE)",
-    "media": "Donos dos órgãos de comunicação social (ERC)",
     "tribunal_contas": "Relatórios do Tribunal de Contas",
     "governos": "Membros dos Governos desde 2015 (Portal do Governo)",
     "poluentes_ar": "Poluição do ar: emissões por fonte e compromissos europeus (Eurostat)",
     "desporto": "Desporto federado: praticantes, clubes, treinadores e árbitros (INE, com dados do IPDJ)",
     "tribunais": "Tribunais judiciais: processos, duração e pessoal (INE, com dados da DGPJ)",
-    "educacao_ambiental": "Educação ambiental: equipamentos e associações de ambiente (APA, SNIAmb)",
     "chefes_governo": "Chefes do Governo desde 1820 (Portal do Governo)",
     "doacoes": "Património público doado (Inspeção-Geral de Finanças)",
     "urgencias": "Urgências: valores diários por região, triagem de Manchester e tipos (Portal da Transparência do SNS)",
@@ -70,6 +68,7 @@ RECOLHAS = {
     "escolas": "Escolas do Continente: conclusão no tempo esperado (DGEEC, InfoEscolas)",
     "cursos": "Cursos superiores: notas de entrada, conclusão e desemprego (DGEEC, InfoCursos)",
     "precos_europa": "Nível de preços em cada país da Europa, por produto (Eurostat)",
+    "areas_protegidas": "O registo das áreas protegidas: confirmar se mudou (ICNF)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }
 

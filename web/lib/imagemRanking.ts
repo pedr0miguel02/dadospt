@@ -330,7 +330,9 @@ export async function desenharMapaTerritorio(o: OpcoesMapaTerritorio): Promise<B
   const LINHA = 24;
   // Com muitas áreas: as dez mais altas e as dez mais baixas, cada grupo com o seu título
   const N = 10;
-  const grupos: { titulo: string | null; itens: typeof ordem }[] = o.extremos
+  // (se as mais baixas forem todas iguais, uma lista de zeros não diz nada: ficam as vinte mais altas)
+  const baixasIguais = new Set(ordem.slice(-N).map((l) => num(l.valor))).size === 1;
+  const grupos: { titulo: string | null; itens: typeof ordem }[] = o.extremos && baixasIguais ? [{ titulo: "Valores mais altos", itens: ordem.slice(0, 2 * N) }] : o.extremos
     ? [{ titulo: "Valores mais altos", itens: ordem.slice(0, N) }, { titulo: "Valores mais baixos", itens: ordem.slice(-N) }]
     : [{ titulo: null, itens: ordem }];
   const linhasLista = grupos.reduce((n, g) => n + g.itens.length + (g.titulo ? 2 : 0), 0);

@@ -1,0 +1,7 @@
+/* Um pedaço de terreno em três dimensões (components/relevo/BlocoTerreno.tsx, prefixo bt-) */
+.bt { --bt-parede: #bcad92; --bt-parede-2: #b0a083; --tinta-cena: var(--tinta); min-width: 0; } :root[data-theme="dark"] .bt { --bt-parede: #675c47; --bt-parede-2: #5c523f; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .bt { --bt-parede: #675c47; --bt-parede-2: #5c523f; } }
+[data-fundo="marinho"] .bt, [data-fundo="verde"] .bt { --bt-parede: #cdbd9a; --bt-parede-2: #c0af8b; --tinta-cena: #fff; }
+.bt-cena { height: clamp(300px, 34vw, 480px); } .bt-cena canvas { transition: opacity 0.25s linear; } .bt-cena[data-carrega] canvas { opacity: 0.35; }
+.bt-falhou { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; text-align: center; font-size: 0.95rem; }
+@media (max-width: 760px) { .bt-cena { height: min(330px, 86vw); } }

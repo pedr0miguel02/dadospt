@@ -28,10 +28,11 @@ function epocaNatal(): boolean {
 function GorroNatal() {
   return (
     <svg className="gorro-natal" viewBox="0 0 36 30" aria-hidden="true" focusable="false">
-      <path className="gorro-pano" d="M5.5 21.5C6.5 12.5 11.5 4.5 19.5 3.6C25 3 29.5 6.5 32 12.6L28.6 14C27.6 11.6 26.2 10.6 24.8 11C26.8 14.5 28 18 28.6 21.5Z" />
-      <path className="gorro-dobra" d="M20.5 6.2C23.5 6.6 26 9.4 27 12.4" />
-      <circle className="gorro-pompom" cx="31.2" cy="13.6" r="3.4" />
-      <rect className="gorro-pelo" x="4" y="19" width="26" height="6.5" rx="3.25" />
+      <path className="gorro-pano" d="M5 23C5.5 13 10.5 4.8 18.5 3.6C25 2.8 30 7 32.4 14L29 15.2C27.9 12.6 26.5 11.5 25 11.9C27.2 15.5 28.6 19 29 23Q17 15.5 5 23Z" />
+      <path className="gorro-dobra" d="M20 6.2C23.4 6.8 26 9.8 27.2 13" />
+      <circle className="gorro-pompom" cx="31.6" cy="15.6" r="3.3" />
+      <path className="gorro-pelo-fora" d="M4.6 24.3Q17 15.8 29.4 24.3" />
+      <path className="gorro-pelo" d="M4.6 24.3Q17 15.8 29.4 24.3" />
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 /* O mapa do tempo (components/meteorologia/mapa): telas com os comandos por cima, em vidro azul-escuro nos dois temas */
-.mm { --vidro: rgb(11 27 56 / 0.86); --letra: #f3f8ff; --letra-2: #bcd0ec; position: relative; isolation: isolate; overflow: hidden; background: #b9d3ea; color: var(--letra); }
+div.mm { --vidro: rgb(11 27 56 / 0.86); --letra: #f3f8ff; --letra-2: #bcd0ec; position: relative; isolation: isolate; overflow: hidden; background: #b9d3ea; color: var(--letra); }
 .mm-tela { position: relative; height: clamp(520px, calc(100svh - 128px), 860px); overflow: hidden; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -3px; }
 .mm[data-baixo] .mm-tela { height: clamp(440px, 64svh, 620px); }
 /* Sem os campos da previsão não há mapa: fica só a frase, sem um vazio do tamanho do ecrã */
