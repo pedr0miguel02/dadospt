@@ -9,3 +9,6 @@ for k,f in json.load(open('esc.json')).items():
     for w in (1280,960,0):
         time.sleep(2.6)
         if p(f"{b}thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}" if w else f"{b}{h[0]}/{h[:2]}/{q}",o): break
+
+os.makedirs('saida/e',exist_ok=True)
+for u in ('https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/Portugal.jpg',): p(u,'saida/e/comm_2022_Portugal.jpg')
