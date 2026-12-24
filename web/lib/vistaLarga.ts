@@ -7,6 +7,8 @@
  * Se alguma coisa falhar ou demorar, a imagem tira-se da página à vista, como antes.
  */
 
+import { assentar } from "./revelar";
+
 /** O nome do iframe: a página aberta lá dentro não conta visitas nem se recarrega (Estatisticas, AtualizarVersao). */
 export const NOME_VISTA_LARGA = "lusometro-partilha";
 export const LARGURA_VISTA_LARGA = 1280;
@@ -140,6 +142,7 @@ export async function abrirVistaLarga(titulo: HTMLHeadingElement, contentor: (h:
       Promise.all(Array.from(secLarga.querySelectorAll("img")).map((img) => (img.complete ? null : new Promise((ok) => { img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true }); })))),
       esperar(4000),
     ]);
+    assentar(secLarga);
     await quadros(w, 2);
     return { titulo: h, fechar };
   } catch (e) {

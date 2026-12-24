@@ -206,7 +206,7 @@ export default function Sobre() {
           <div className="sobre-seccao-cabeca">
             <h2 id="fontes-titulo">De onde vêm os números</h2>
             <p>
-              {t(`Os dados vêm de ${FONTES_OFICIAIS.length} entidades oficiais. Primeiro, as fontes dos indicadores e quantos tem cada uma: os ${numero(n.indicadores, 0)} com página própria`)}
+              {t(`Os dados vêm de ${FONTES_OFICIAIS.length} entidades oficiais e instituições científicas. Primeiro, as fontes dos indicadores e quantos tem cada uma: os ${numero(n.indicadores, 0)} com página própria`)}
               {comparacao.length > 0 && <>{t(" e, nas páginas de comparação, ")}{comparacao.map((c, i) => (
                 <span key={c.href}>{i > 0 ? (i === comparacao.length - 1 ? " e " : ", ") : ""}{t(`os ${c.n} ${c.fonte === "Banco Mundial" ? "do Banco Mundial" : `regionais do ${c.fonte}`} em `)}<Link href={c.href}>{c.pagina}</Link></span>
               ))}</>}

@@ -68,6 +68,9 @@ RECOLHAS = {
     "escolas": "Escolas do Continente: conclusão no tempo esperado (DGEEC, InfoEscolas)",
     "cursos": "Cursos superiores: notas de entrada, conclusão e desemprego (DGEEC, InfoCursos)",
     "precos_europa": "Nível de preços em cada país da Europa, por produto (Eurostat)",
+    "pesca": "Pesca: portos, espécies, zonas, barcos e aquicultura (INE e Eurostat)",
+    "orcas": "Orcas na costa: avisos à navegação (Instituto Hidrográfico)",
+    "vulcoes": "Vulcões: erupções nos Açores e na Madeira (Smithsonian Institution)",
     "areas_protegidas": "O registo das áreas protegidas: confirmar se mudou (ICNF)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }

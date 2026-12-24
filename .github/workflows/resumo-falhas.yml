@@ -99,6 +99,9 @@ jobs:
               ("temas/tribunais.json", "atualizado", 21, "Tribunais (INE)"),
               ("temas/ensaios-clinicos.json", "atualizado", 21, "Ensaios clínicos (Infarmed)"),
               ("temas/minas.json", "atualizado", 21, "Minas e centrais elétricas (DGEG)"),
+              ("temas/pesca.json", "atualizado", 35, "Pesca (INE e Eurostat)"),
+              ("temas/orcas.json", "lido", 14, "Orcas (Instituto Hidrográfico)"),
+              ("temas/vulcoes.json", "lido", 21, "Vulcões (Smithsonian Institution)"),
               ("temas/desporto.json", "atualizado", 35, "Desporto (INE)"),
               ("temas/poluentes-ar.json", "atualizado", 35, "Poluição do ar (Eurostat)"),
               ("temas/estrangeiros.json", "atualizado", 75, "Estrangeiros por concelho (INE)"),
@@ -111,7 +114,7 @@ jobs:
               ("temas/tribunal-contas.json", "atualizado", 120, "Relatórios do Tribunal de Contas"),
               ("temas/cursos.json", "atualizado", 430, "Cursos superiores (DGEEC)"),
               ("temas/escolas.json", "atualizado", 430, "Escolas (DGEEC)"),
-              ("temas/areas-protegidas-registo.json", "verificado", 21, "Áreas protegidas (ICNF): se o aviso da recolha disser que o registo mudou, correr web/scripts/preparar-areas-protegidas.py"),
+              ("temas/areas-protegidas-registo.json", "verificado", 21, "Áreas protegidas (ICNF): o registo mudou e o trabalho Mapas não o conseguiu atualizar"),
               ("temas/doacoes.json", "atualizado", 430, "Património doado (IGF)"),
           ]
           paradas = []

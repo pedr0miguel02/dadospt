@@ -132,8 +132,8 @@ export default function Fontes() {
             <section id="fontes">
               <h2><span className="metodo-num" aria-hidden="true">2</span>Fontes</h2>
               <p>
-                Todos os valores provêm de {FONTES_OFICIAIS.length} entidades públicas ou organismos oficiais de estatística, por
-                área. Os dados que o INE difunde em nome de outras entidades (por exemplo, a Direção-Geral da Política de
+                Todos os valores provêm de {FONTES_OFICIAIS.length} entidades públicas, organismos oficiais de
+                estatística e, na geologia e na história, instituições científicas, por área. Os dados que o INE difunde em nome de outras entidades (por exemplo, a Direção-Geral da Política de
                 Justiça ou o ICNF) contam como INE.
               </p>
               {(Object.keys(NOME_GRUPO) as GrupoFonte[]).map((g) => (

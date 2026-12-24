@@ -1,5 +1,5 @@
-"""As áreas protegidas de Portugal (página /areas-protegidas). Corre-se à mão quando o ICNF acrescenta ou muda uma área
-(pipeline/pipeline/areas_protegidas.py avisa) e, uma vez por ano, quando saem as áreas ardidas do ano anterior.
+"""As áreas protegidas de Portugal (página /areas-protegidas). Corre sozinho no GitHub (.github/workflows/mapas.yml) quando o ICNF acrescenta
+ou muda uma área e quando saem as áreas ardidas do ano anterior; quem dá por isso é pipeline/pipeline/areas_protegidas.py.
 
     python3 web/scripts/preparar-areas-protegidas.py --pasta /tmp/terreno      (precisa de rasterio, shapely, pyproj e numpy)
 
@@ -20,6 +20,7 @@ import json
 import re
 import sqlite3
 import urllib.parse
+import urllib.request
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -36,7 +37,17 @@ from terreno import CONTINENTE, DADOS, MADEIRA, Cotas, Terreno, baixar, caminho,
 
 ICNF = "https://si.icnf.pt/wfs/{}?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDG:{}&outputFormat=application/json&srsName=EPSG:{}"
 ZIP_MADEIRA = "https://irig-storage.madeira.gov.pt/irig-catalogo/TEM_Areas_Classificadas.zip"
-FOGOS = ["1975_1989", "1990_1999", "2000_2008", *map(str, range(2009, 2026))]
+CAPACIDADES = "https://si.icnf.pt/wfs/areas_ardidas?service=WFS&request=GetCapabilities"
+
+
+def camadas_de_fogos() -> list[str]:
+    """Os três períodos antigos e uma camada por ano, até ao último que o ICNF já publicou."""
+    with urllib.request.urlopen(CAPACIDADES, timeout=120) as r:
+        anos = [int(a) for a in re.findall(r"ardida_(20\d\d)\b", r.read().decode("utf-8", "replace"))]
+    return ["1975_1989", "1990_1999", "2000_2008", *map(str, range(2009, max(anos) + 1))]
+
+
+FOGOS: list[str] = []
 NOMES = {
     "Serra Malcata": "Serra da Malcata", "Arriba Fossil da Costa da Caparica": "Arriba Fóssil da Costa da Caparica",
     "Litoral de Vila do Conde e Reserva Ornitologica do Mindelo": "Litoral de Vila do Conde e Reserva Ornitológica do Mindelo", "Serras do Socorro e  Archeira": "Serras do Socorro e Archeira",
@@ -82,6 +93,7 @@ def forma(g, area_minima=0.0) -> dict:
 
 
 def main(pasta: Path) -> None:
+    FOGOS[:] = camadas_de_fogos()
     t = Terreno(pasta)
     conc, cotas = t.concelhos(), Cotas(t.cotas())
     terra = unary_union([g.buffer(5) for _, _, g in conc])

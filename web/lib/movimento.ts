@@ -11,6 +11,7 @@
  * animação própria também.
  */
 import { instalarRevelar } from "./revelar";
+import { naVistaLarga } from "./vistaLarga";
 
 const SAIDA = "cubic-bezier(0.16, 1, 0.3, 1)";
 const MOLA = "cubic-bezier(0.34, 1.4, 0.5, 1)";
@@ -204,6 +205,9 @@ function deslizar(listas: Set<Element>): void {
 let instalado = false;
 export function iniciarMovimento(): void {
   if (instalado || typeof window === "undefined" || !("animate" in Element.prototype) || !window.IntersectionObserver) return;
+  // Na página que se abre escondida para tirar a imagem de partilha (lib/vistaLarga.ts) nada se mexe, mas o que só se desenha à vista
+  // tem de se poder revelar
+  if (naVistaLarga()) { instalado = true; instalarRevelar(); return; }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   instalado = true;
   instalarRevelar();

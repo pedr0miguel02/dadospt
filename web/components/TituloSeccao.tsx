@@ -75,7 +75,14 @@ function partes(h: HTMLHeadingElement): { contentor: HTMLElement; fora: Set<Elem
   return { contentor, fora };
 }
 
-function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadingElement | null>; matriz?: DadosMatriz }) {
+/** Numa lista com barra de deslocamento, a linha que a caixa corta a meio e as de baixo: na imagem não há como rolar. */
+function sobraDaLista(el: Element): boolean {
+  if (el.localName !== "li" || !el.parentElement) return false;
+  const ul = el.parentElement, estilo = (el.ownerDocument.defaultView ?? window).getComputedStyle(ul);
+  return /auto|scroll/.test(estilo.overflowY) && ul.scrollHeight > ul.clientHeight + 2 && el.getBoundingClientRect().bottom > ul.getBoundingClientRect().bottom + 2;
+}
+
+function PartilharSeccao({ titulo, matriz, fonte: fonteDada }: { titulo: React.RefObject<HTMLHeadingElement | null>; matriz?: DadosMatriz; fonte?: string }) {
 
   const nomeTitulo = () => textoLimpo(titulo.current);
   const nomePagina = () => { const h1 = document.querySelector<HTMLElement>("main h1"); return h1?.dataset.nome || textoLimpo(h1) || "Lusómetro"; };
@@ -102,7 +109,7 @@ function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadi
     const h = titulo.current!;
     const { contentor: s, fora } = partes(h);
     const notaFonte = fonteDaSeccao(s);
-    let fonte = notaFonte ? textoLimpo(notaFonte) : fontePagina() ?? "";
+    let fonte = fonteDada ?? (notaFonte ? textoLimpo(notaFonte) : fontePagina() ?? "");
     if (fonte && !COMECA_FONTE.test(fonte)) fonte = `Fonte: ${fonte}`;
     if (matriz) {
       // Uma matriz (ex.: quem aprova as propostas de quem): desenhada de raiz, grande, com os símbolos dos partidos
@@ -120,7 +127,7 @@ function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadi
       endereco: enderecoDe(window.location.pathname),
     };
     const excluirEm = (hh: Element, nota: Element | null, foraDe: Set<Element>) => (el: Element) =>
-      el === hh || el === nota || foraDe.has(el) || el.matches(".partilhar, .partilhar-seccao, .info, .sr-only, .mapa-zoom-botoes, .mapa-zoom-aviso, [data-sem-imagem]");
+      el === hh || el === nota || foraDe.has(el) || el.matches(".partilhar, .partilhar-seccao, .info, .sr-only, .mapa-zoom-botoes, .mapa-zoom-aviso, [data-sem-imagem]") || sobraDaLista(el);
     // No telemóvel, a secção fotografa-se na mesma página aberta à largura de computador (lib/vistaLarga.ts): a
     // imagem sai como no computador e não como uma tira alta e estreita. Se falhar, fica a página à vista.
     const { ECRA_ESTREITO, abrirVistaLarga } = await import("@/lib/vistaLarga");
@@ -138,8 +145,9 @@ function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadi
       }
     }
     // O que ainda não passou pelo ecrã (contadores, gráficos que crescem) fica desenhado até ao fim
-    const { revelarDentro } = await import("@/lib/revelar");
+    const { assentar, revelarDentro } = await import("@/lib/revelar");
     const repor = await revelarDentro(s);
+    assentar(s);
     try {
       return await desenharSeccao({ ...base, alvo: s, excluir: excluirEm(h, notaFonte, fora) });
     } finally {
@@ -166,14 +174,15 @@ function PartilharSeccao({ titulo, matriz }: { titulo: React.RefObject<HTMLHeadi
 
 /**
  * `base`: a classe do título (por omissão, a dos títulos de secção do site; "" para nenhuma).
+ * `fonte`: a fonte desta secção, para a imagem, quando não é a da página.
  * `matriz`: os dados de uma matriz, para a imagem ser desenhada de raiz em vez de fotografada da página.
  */
-export function TituloSeccao({ base = "titulo-seccao", className, children, matriz, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & { base?: string; matriz?: DadosMatriz }) {
+export function TituloSeccao({ base = "titulo-seccao", className, children, matriz, fonte, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & { base?: string; matriz?: DadosMatriz; fonte?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   return (
     <h2 ref={ref} {...resto} className={[base, "titulo-partilhavel", className].filter(Boolean).join(" ")}>
       {children}
-      <PartilharSeccao titulo={ref} matriz={matriz} />
+      <PartilharSeccao titulo={ref} matriz={matriz} fonte={fonte} />
     </h2>
   );
 }

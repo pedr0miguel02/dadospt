@@ -49,11 +49,12 @@ def baixar(url: str, destino: Path) -> Path | None:
 
 
 class Terreno:
-    def __init__(self, pasta: Path):
+    def __init__(self, pasta: Path, altitudes: bool = True):
+        """`altitudes=False`: só para os concelhos, sem descarregar mais de um gigabyte de mosaicos."""
         self.pasta = pasta
         pasta.mkdir(parents=True, exist_ok=True)
         self.mosaicos: dict[int, dict[str, Path]] = {30: {}, 90: {}}
-        for n in MOSAICOS:
+        for n in MOSAICOS if altitudes else []:
             la, lo = n[1:3], n[4:7]
             for res, arc in ((90, 30), (30, 10)):
                 if res == 30 and n[4:6] == "02" or res == 30 and n[4:6] == "03":

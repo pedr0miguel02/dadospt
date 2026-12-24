@@ -1,0 +1,134 @@
+# Os mapas que precisam de ferramentas pesadas (rasterio, shapely) e por isso não cabem na recolha de todos os dias.
+#
+#   - Áreas protegidas: todos os domingos pergunta ao ICNF se a lista de áreas ou o último ano de áreas ardidas mudaram. Só se mudaram é que
+#     se preparam de novo os limites, o terreno em três dimensões, o que ardeu e as espécies de cada uma.
+#   - Imóveis classificados (página da História de Portugal): no primeiro domingo de cada mês.
+#
+# Como na recolha dos dados, quem descarrega e calcula não pode escrever no repositório; quem escreve só aceita os ficheiros esperados.
+name: Mapas
+
+on:
+  schedule:
+    - cron: "23 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      tudo:
+        description: "Preparar tudo de novo, mesmo sem mudanças nas fontes"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mapas
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      mudou: ${{ steps.fim.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: O registo das áreas protegidas mudou?
+        id: areas
+        working-directory: pipeline
+        env:
+          TUDO: ${{ inputs.tudo }}
+        run: |
+          python -m venv "$RUNNER_TEMP/v1" && "$RUNNER_TEMP/v1/bin/pip" install -q --require-hashes --no-deps -r requirements.lock
+          if [ "$TUDO" = "true" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; else "$RUNNER_TEMP/v1/bin/python" -m pipeline.areas_protegidas >> "$GITHUB_OUTPUT"; fi
+
+      - name: É o primeiro domingo do mês?
+        id: mes
+        env:
+          TUDO: ${{ inputs.tudo }}
+        run: if [ "$TUDO" = "true" ] || [ "$(date +%d)" -le 7 ]; then echo "sim=true" >> "$GITHUB_OUTPUT"; else echo "sim=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Instalar as ferramentas de mapas (versões fixas, verificadas por hash)
+        if: steps.areas.outputs.mudou == 'true' || steps.mes.outputs.sim == 'true'
+        run: pip install --require-hashes --no-deps -r web/scripts/requirements-mapas.lock
+
+      - name: Preparar as áreas protegidas
+        if: steps.areas.outputs.mudou == 'true'
+        run: python web/scripts/preparar-areas-protegidas.py --pasta "$RUNNER_TEMP/fontes"
+
+      - name: Preparar os imóveis classificados
+        if: steps.mes.outputs.sim == 'true'
+        run: python web/scripts/preparar-historia.py --pasta "$RUNNER_TEMP/historia" --terreno "$RUNNER_TEMP/fontes" || echo "::warning::Os imóveis classificados não se conseguiram ler; ficam os do mês passado."
+
+      - name: Conferir com o que já estava
+        id: fim
+        run: |
+          python - <<'FIM'
+          import json, subprocess, sys
+          # Uma resposta cortada não pode apagar metade do site: cada lista tem de trazer quase tantas entradas como a anterior
+          for f, conta in (("data/temas/areas-protegidas.json", lambda d: len(d["areas"])), ("data/historia/monumentos.json", len)):
+              antes = conta(json.loads(subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, check=True).stdout))
+              agora = conta(json.load(open(f, encoding="utf-8")))
+              print(f, antes, "->", agora)
+              if agora < antes * 0.9:
+                  sys.exit(f"{f}: só {agora} entradas, havia {antes}")
+          FIM
+          if [ -n "$(git status --porcelain -- data/temas data/relevo data/historia)" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; else echo "mudou=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Entregar ao passo seguinte
+        if: steps.fim.outputs.mudou == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: mapas-${{ github.run_id }}
+          path: |
+            data/temas/areas-protegidas.json
+            data/temas/areas-protegidas-registo.json
+            data/relevo/blocos-areas.json
+            data/historia/monumentos.json
+          if-no-files-found: error
+          retention-days: 5
+
+  gravar:
+    needs: preparar
+    if: needs.preparar.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: mapas-${{ github.run_id }}
+          path: ${{ runner.temp }}/novos
+
+      - name: Verificar e gravar
+        env:
+          NOVOS: ${{ runner.temp }}/novos
+          GIT_AUTHOR_NAME: ${{ vars.AUTOR_NOME || 'github-actions[bot]' }}
+          GIT_AUTHOR_EMAIL: ${{ vars.AUTOR_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          for f in temas/areas-protegidas.json temas/areas-protegidas-registo.json relevo/blocos-areas.json historia/monumentos.json; do
+            if [ ! -f "$NOVOS/$f" ] || [ -L "$NOVOS/$f" ]; then echo "::error::Falta $f"; exit 1; fi
+            python3 -c "import json,os,sys; p=sys.argv[1]; assert os.path.getsize(p) < 8_000_000, p; json.load(open(p, encoding='utf-8'))" "$NOVOS/$f"
+            cp "$NOVOS/$f" "data/$f"
+          done
+          git add data/temas/areas-protegidas.json data/temas/areas-protegidas-registo.json data/relevo/blocos-areas.json data/historia/monumentos.json
+          if git diff --cached --quiet; then echo "Sem alterações."; exit 0; fi
+          git commit -m "dados: atualização automática dos mapas $(date -u +%Y-%m-%d)"
+          enviado=false
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --quiet && git push --quiet; then enviado=true; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 15))
+          done
+          if [ "$enviado" != true ]; then echo "::error::Não foi possível enviar os mapas ao fim de 5 tentativas."; exit 1; fi

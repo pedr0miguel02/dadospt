@@ -22,7 +22,7 @@ export const NOME_GRUPO: Record<GrupoFonte, string> = {
   estado: "Política, Estado e autarquias",
   ambiente: "Tempo, ambiente e céu",
   servicos: "Serviços e dia a dia",
-  territorio: "Mapas e países",
+  territorio: "Mapas, países e história",
 };
 
 export const FONTES_OFICIAIS: FonteOficial[] = [
@@ -60,8 +60,12 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "IPMA", nome: "Instituto Português do Mar e da Atmosfera (IPMA)", url: "https://www.ipma.pt", grupo: "ambiente", texto: "As estações meteorológicas hora a hora, a previsão, os avisos, o perigo de incêndio rural, a precipitação e a temperatura por concelho, o índice ultravioleta, o estado do mar e os sismos." },
   { id: "ECMWF", nome: "Centro Europeu de Previsão do Tempo a Médio Prazo (ECMWF)", url: "https://www.ecmwf.int/en/forecasts/datasets/open-data", grupo: "ambiente", texto: "A previsão aberta que alimenta o mapa do tempo: temperatura, vento, chuva, nuvens, pressão e ondas, da Madeira e dos Açores ao Continente." },
   { id: "EUMETSAT", nome: "Organização Europeia para a Exploração de Satélites Meteorológicos (EUMETSAT)", url: "https://view.eumetsat.int/", grupo: "ambiente", texto: "As imagens do satélite Meteosat no mapa do tempo, de meia em meia hora." },
-  { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), a localização das instalações do comércio de emissões, as estações de qualidade do ar e, com o INE, a qualidade das águas balneares." },
-  { id: "ICNF", nome: "Instituto da Conservação da Natureza e das Florestas (ICNF)", url: "https://geocatalogo.icnf.pt", grupo: "ambiente", texto: "Os limites das áreas protegidas do continente, o que ardeu em cada uma desde 1975 e a distribuição das espécies protegidas." },
+  { id: "APA", nome: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt", grupo: "ambiente", texto: "A água nas albufeiras (boletim semanal do SNIRH), a localização das instalações do comércio de emissões, as estações de qualidade do ar a rede de rios, as bacias, as lagoas e o estado das águas e, com o INE, a qualidade das águas balneares." },
+  { id: "ICNF", nome: "Instituto da Conservação da Natureza e das Florestas (ICNF)", url: "https://geocatalogo.icnf.pt", grupo: "ambiente", texto: "Os limites das áreas protegidas do continente, o que ardeu em cada uma desde 1975, a distribuição das espécies protegidas e o inventário de geossítios." },
+  { id: "IH", nome: "Instituto Hidrográfico", url: "https://www.hidrografico.pt", grupo: "ambiente", texto: "A profundidade do mar na zona económica exclusiva, os nomes do relevo submarino e os avisos à navegação sobre orcas." },
+  { id: "DGRM", nome: "Direção-Geral de Recursos Naturais, Segurança e Serviços Marítimos", url: "https://www.dgrm.pt", grupo: "ambiente", texto: "Os limites da zona económica exclusiva e da plataforma continental proposta às Nações Unidas." },
+  { id: "LNEG", nome: "Laboratório Nacional de Energia e Geologia, com o Instituto Geológico y Minero de España", url: "https://www.lneg.pt", grupo: "ambiente", texto: "O mapa geológico à escala de um para um milhão: as rochas, as idades e as falhas." },
+  { id: "GVP", nome: "Smithsonian Institution, Global Volcanism Program", url: "https://volcano.si.edu", grupo: "ambiente", texto: "As erupções confirmadas dos vulcões dos Açores e da Madeira." },
   { id: "IFCN", nome: "Instituto das Florestas e Conservação da Natureza (Madeira)", url: "https://ifcn.madeira.gov.pt", grupo: "ambiente", texto: "As áreas protegidas e os monumentos naturais da Madeira." },
   { id: "AEA", nome: "Agência Europeia do Ambiente", url: "https://www.eea.europa.eu", grupo: "ambiente", texto: "As medições horárias das estações de qualidade do ar, ainda por validar." },
   { id: "USNO", nome: "Observatório Naval dos Estados Unidos (USNO)", url: "https://aa.usno.navy.mil", grupo: "ambiente", texto: "O Sol e a Lua em Lisboa: horas a que nascem e se põem, fases e parte iluminada da Lua." },
@@ -77,6 +81,9 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "STCP", nome: "Sociedade de Transportes Colectivos do Porto", url: "https://www.stcp.pt", grupo: "servicos", texto: "Linhas, paragens e horários dos autocarros do Porto." },
 
   // Mapas e países
+  { id: "PC", nome: "Património Cultural, I.P.", url: "https://www.patrimoniocultural.gov.pt", grupo: "territorio", texto: "Os imóveis classificados do continente, através do Sistema Nacional de Informação Territorial." },
+  { id: "Maddison", nome: "Universidade de Groningen, Maddison Project Database", url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison", grupo: "territorio", texto: "O rendimento por habitante desde 1530 e a população antes dos recenseamentos, reconstruídos por historiadores." },
+  { id: "Voyages", nome: "Voyages: The Trans-Atlantic Slave Trade Database", url: "https://www.slavevoyages.org", grupo: "territorio", texto: "As estimativas de pessoas escravizadas transportadas através do Atlântico, feitas por um consórcio de universidades." },
   { id: "DGT", nome: "Direção-Geral do Território", url: "https://www.dgterritorio.gov.pt", grupo: "territorio", texto: "Os limites dos concelhos, distritos e regiões nos mapas (Carta Administrativa Oficial de Portugal) e as altitudes dos vértices geodésicos e dos pontos cotados." },
   { id: "Copernicus", nome: "Copernicus, programa de observação da Terra da União Europeia", url: "https://dataspace.copernicus.eu", grupo: "territorio", texto: "O modelo de altitudes com que se desenha o relevo do país e o terreno de cada concelho e de cada área protegida." },
   { id: "SREA", nome: "Serviço Regional de Estatística dos Açores", url: "https://srea.azores.gov.pt", grupo: "territorio", texto: "A altitude máxima de cada ilha dos Açores." },

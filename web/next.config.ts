@@ -15,7 +15,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   // A versão publicada (o commit que a Vercel compila), para as páginas abertas há muito tempo saberem que o
   // site mudou e recarregarem (components/AtualizarVersao.tsx e app/versao.json)
-  env: { NEXT_PUBLIC_VERSAO: process.env.VERCEL_GIT_COMMIT_SHA ?? "local" },
+  // NEXT_PUBLIC_DIA: o dia da compilação, para as contas até "hoje" darem o mesmo no servidor e no browser
+  env: { NEXT_PUBLIC_VERSAO: process.env.VERCEL_GIT_COMMIT_SHA ?? "local", NEXT_PUBLIC_DIA: new Date().toISOString().slice(0, 10) },
 };
 
 export default config;

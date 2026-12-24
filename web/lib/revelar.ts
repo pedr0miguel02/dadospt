@@ -52,6 +52,16 @@ export function instalarRevelar(): void {
   (window as unknown as { lusometroRevelar?: typeof revelarDentro }).lusometroRevelar = revelarDentro;
 }
 
+/** Leva ao fim as animações de entrada dentro de `raiz` (as que se repetem para sempre ficam): na fotografia, nada pode estar a meio. */
+export function assentar(raiz: Element): void {
+  const doc = raiz.ownerDocument;
+  for (const a of doc.getAnimations()) {
+    const alvo = (a.effect as KeyframeEffect | null)?.target;
+    if (!alvo || !raiz.contains(alvo) || a.timeline !== doc.timeline || a.effect!.getComputedTiming().endTime === Infinity) continue;
+    try { a.finish(); } catch { /* fica como está */ }
+  }
+}
+
 /**
  * Dá como «à vista» os elementos vigiados dentro de `raiz` (ligações de fora: são as do Next, para descarregar
  * páginas) e espera pelas animações. Devolve a função que repõe o estado verdadeiro.

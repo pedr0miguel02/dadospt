@@ -133,6 +133,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Água", itens: [
           { href: "/agua-da-torneira", nome: "Água da torneira", icone: "agua-da-torneira", resumo: "Quanto custa em cada concelho, quanta se perde e se é segura." },
+          { href: "/rios", nome: "Rios e bacias", icone: "rios", resumo: "O caminho da água de qualquer sítio até ao mar, as bacias, as lagoas e o estado dos rios." },
           { href: "/albufeiras", nome: "Albufeiras", icone: "albufeira", resumo: "A água guardada nas barragens, bacia a bacia, semana a semana." },
           { href: "/praias", nome: "Praias", icone: "praias", resumo: "As praias com Bandeira Azul, o mar de hoje e a qualidade da água." },
           { href: "/aguas-balneares", nome: "Águas balneares", icone: "aguas-balneares", resumo: "A qualidade da água de cada praia e rio na última época balnear." },
@@ -149,6 +150,8 @@ export function areas(): Area[] {
         { titulo: "Natureza", itens: [
           { href: "/areas-protegidas", nome: "Áreas protegidas", icone: "areas-protegidas", resumo: "Os parques, as reservas e os monumentos naturais: o mapa, o terreno, o fogo e os animais." },
           { href: "/relevo", nome: "Relevo", icone: "relevo", resumo: "As serras, as altitudes e o terreno de cada concelho em três dimensões." },
+          { href: "/geologia", nome: "Geologia", icone: "geologia", resumo: "A idade do chão, as rochas de cada concelho, os vulcões dos Açores e os geossítios." },
+          { href: "/mar", nome: "O mar português", icone: "oceano", resumo: "O fundo do mar, a zona económica exclusiva, a pesca, os portos e as orcas." },
         ] },
       ],
     },
@@ -230,6 +233,7 @@ export function areas(): Area[] {
       id: "explorar", nome: "Explorar", icone: "historias", resumo: "O país contado, desenhado e posto à prova.",
       grupos: [
         { titulo: "Ver o país", itens: [
+          { href: "/historia-de-portugal", nome: "História de Portugal", icone: "historia-de-portugal", resumo: "Nove séculos num fio: os reis, o território, o mundo, as constituições e os monumentos." },
           { href: "/maquina-do-tempo", nome: "Máquina do tempo", icone: "maquina", resumo: "Portugal num ano à escolha, desde 1960, ao lado de hoje." },
           { href: "/infograficos", nome: "Portugal em infográficos", icone: "infograficos", resumo: "Os números principais do país, desenhados a partir dos dados." },
           { href: "/historias", nome: "Histórias com dados", icone: "historias", resumo: "Temas do país contados passo a passo, com gráficos que mudam ao descer." },
