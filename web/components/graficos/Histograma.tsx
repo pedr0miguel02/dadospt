@@ -67,7 +67,7 @@ export function Histograma({ itens, formatar, comUnidade, nomeItens, umItem, rot
             </g>
           );
         })}
-        {[...ints.map((q) => q.de), ints[n - 1].ate].map((v, i) => ((i % cada === 0 && n - i >= noFim) || i === n ? <text key={v} className="dst-limite" x={Math.min(Math.max(i * larg, 1), W - 1)} y={A + 19} textAnchor={i === 0 ? "start" : i === n ? "end" : "middle"}>{eixo(v)}</text> : null))}
+        {[...ints.map((q) => q.de), ints[n - 1].ate].map((v, i) => ((i % cada === 0 && n - i >= noFim && (i === 0 || i >= noFim)) || i === n ? <text key={v} className="dst-limite" x={Math.min(Math.max(i * larg, 1), W - 1)} y={A + 19} textAnchor={i === 0 ? "start" : i === n ? "end" : "middle"}>{eixo(v)}</text> : null))}
         {etiqueta(xm, emCima && passa ? 1 : 0, "O do meio", med, "meio", esqM)}
         {referencia && xr !== null && etiqueta(xr, emCima && !passa ? 1 : 0, referencia.nome, referencia.v, "pais", esqR)}
       </svg>
