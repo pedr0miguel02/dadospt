@@ -1,0 +1,14 @@
+name: Sonda
+on: { push: { branches: [sonda] } }
+permissions: { contents: read }
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: { persist-credentials: false }
+      - run: python3 sonda.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: saida, path: saida, retention-days: 1 }
