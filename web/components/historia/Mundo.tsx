@@ -1,13 +1,13 @@
 "use client";
 
-/** As terras fora da Europa num globo que roda até cada uma, ano a ano, e o preço que outros pagaram: as pessoas escravizadas. */
+/** As terras fora da Europa num globo que roda até cada uma, ano a ano. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Info } from "@/components/Info";
-import { num, type Terra, TERRAS } from "@/lib/historia";
+import { TERRAS } from "@/lib/historia";
 
 const ORDEM = [...TERRAS].sort((a, b) => a[3] - b[3]), G = Math.PI / 180;
-export function Mundo({ trafico }: { trafico: [number, number, number][] }) {
+export function Mundo() {
   const [k, setK] = useState(() => ORDEM.findIndex((t) => t[0] === "Brasil")), [anda, setAnda] = useState(false), tela = useRef<HTMLCanvasElement>(null), t = ORDEM[k], ano = t[3];
   const alvo = useRef<[number, number]>([t[1], t[2]]), vista = useRef<[number, number]>([-20, 20]), sel = useRef(k), arrasta = useRef<{ x: number; y: number; v: [number, number] } | null>(null), pinta = useRef<() => void>(() => {});
   sel.current = k;
@@ -44,7 +44,7 @@ export function Mundo({ trafico }: { trafico: [number, number, number][] }) {
     const o = new IntersectionObserver(([e]) => { ve = e.isIntersecting; if (ve) acorda(); else cancelAnimationFrame(id); }, { rootMargin: "60px" }); o.observe(cv);
     return () => { vivo = false; o.disconnect(); cancelAnimationFrame(id); };
   }, []);
-  const tot = trafico.reduce((s, x) => s + x[1], 0), todos = trafico.reduce((s, x) => s + x[2], 0), mt = Math.max(...trafico.map((x) => x[1])), De = 1400, Ate = 2030, X = (a: number) => ((a - De) / (Ate - De)) * 100;
+  const De = 1400, Ate = 2030, X = (a: number) => ((a - De) / (Ate - De)) * 100;
   return (
     <section className="hh-mundo" data-fundo="marinho" aria-labelledby="hh-mundo">
       <div className="hh-mundo-topo">
@@ -56,10 +56,6 @@ export function Mundo({ trafico }: { trafico: [number, number, number][] }) {
         </div>
       </div>
       <ol className="hh-faixas">{ORDEM.map((x, i) => <li key={x[0]}><button type="button" aria-pressed={i === k} onClick={() => { setAnda(false); setK(i); }}><span>{x[0]}</span><i><u style={{ left: `${X(x[3])}%`, width: `${X(x[4] ?? 2026) - X(x[3])}%` }} data-hoje={x[4] === null ? "" : undefined} /></i><b>{x[3]} a {x[4] ?? "hoje"}</b></button></li>)}</ol>
-      <div className="hh-trafico">
-        <div><p><b>{num(tot / 1e6, 1)} milhões</b> de pessoas escravizadas foram metidas à força em navios de bandeira portuguesa ou brasileira para atravessar o Atlântico, entre 1501 e 1866. São {num((tot / todos) * 100)} em cada 100 das que fizeram essa viagem.<Info sobre="o tráfico de escravizados">Estimativas da base de dados Voyages, feita por universidades de vários países a partir de 36 mil viagens documentadas. Contam as pessoas embarcadas em África. A base junta as bandeiras de Portugal e do Brasil, independente desde 1822. Muitas morreram no mar. Não entram as que foram levadas para a Europa, para as ilhas ou pelo Índico.</Info></p></div>
-        <div className="hh-trafico-barras" role="img" aria-label="Pessoas embarcadas por cada 25 anos">{trafico.map(([a, v]) => <i key={a} style={{ height: `${Math.max(1, (v / mt) * 100)}%` }} data-dica={`${a} a ${a + 24}\n${num(v)} pessoas`} />)}<span>1501</span><span>1866</span></div>
-      </div>
     </section>
   );
 }

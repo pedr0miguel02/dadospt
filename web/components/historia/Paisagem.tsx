@@ -6,6 +6,8 @@
  */
 import { memo, useId } from "react";
 
+import { bandeiraDe } from "@/lib/historia";
+
 const A = "#1764f2", M = "#0b2257", CE = "#8db6fa", AM = "#ffc72e", C = "#f2593d", V = "#0e9384", VE = "#0a6257", B = "#fff", PE = "#d9d2c3", PS = "#b9b09c", TJ = "#e2c9a0", CZ = "#55617a";
 
 /** Uma peça que existe de `de` a `ate`. */
@@ -22,7 +24,7 @@ const Turbina = ({ x, y, k, d }: { x: number; y: number; k: number; d: number })
 const Caravela = ({ x, y, k = 1 }: { x: number; y: number; k?: number }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-46 0h92q-6 24-26 26h-46q-16-4-20-26z" fill="#7a4a24" /><path d="M-46 0h92l-1.6 6h-89z" fill="#a0622d" /><rect x="-16" y="-74" width="4" height="74" fill="#5c4326" /><rect x="20" y="-52" width="3.4" height="52" fill="#5c4326" /><path d="M-10-74Q26-42 2-8l-16-2z" fill={B} /><path d="M24-52q24 20 6 44l-8-1z" fill={B} /><path d="M-4-50h9M.5-55v10" stroke={C} strokeWidth="4.4" /><path d="M-12-74l14 4-14 5z" fill={C} /></g>;
 
 export const Paisagem = memo(function Paisagem({ ano }: { ano: number }) {
-  const id = useId().replace(/[^a-z0-9]/gi, ""), noite = ano === 1755, bandeira = ano < 1143 ? [B, A] : ano < 1385 ? [B, A] : ano < 1830 ? [B, C] : ano < 1911 ? [A, B] : ["#0a7a3c", "#d8232a"];
+  const id = useId().replace(/[^a-z0-9]/gi, ""), noite = ano === 1755, b = bandeiraDe(ano);
   return (
     <svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" className="hp" data-tremor={noite ? "" : undefined} data-cravos={ano >= 1974 && ano < 1977 ? "" : undefined} role="img" aria-label={`A paisagem em ${ano}`}>
       <defs><linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--hp-ceu-1)" /><stop offset="1" stopColor="var(--hp-ceu-2)" /></linearGradient><clipPath id={`${id}m`}><rect width="1600" height="560" /></clipPath></defs>
@@ -34,7 +36,7 @@ export const Paisagem = memo(function Paisagem({ ano }: { ano: number }) {
       <P ano={ano} de={1748}><path fillRule="evenodd" d={`M1180 296H1600V470H1180z${Array.from({ length: 8 }, (_, i) => `M${1192 + i * 52} 470V350a20 20 0 0 1 40 0V470z`).join("")}`} fill={PE} /><path d="M1176 288h424v10h-424z" fill={PS} /></P>
       <path d="M430 530Q700 380 1010 262 1180 330 1600 392V560H430z" fill="var(--hp-monte)" />
       {/* O castelo, com as ameias, e a bandeira de cada tempo */}
-      <P ano={ano} de={1000}><path d="M916 306v-62h12v-10h10v10h12v-10h10v10h10v-42h10v-10h10v10h12v-10h10v10h10v-10h10v10h8v42h12v-10h10v10h12v-10h10v10h10v66q-90-34-178 16z" fill={PE} /><path d="M970 202h70v14h-70z" fill={PS} /><path d="M996 288v-24a10 10 0 0 1 20 0v20zM934 268h5v14h-5zM1066 260h5v14h-5zM1002 226h7v14h-7z" fill={M} /><path d="M1005 192v-54" stroke={M} strokeWidth="3" /><g className="hp-bandeira"><path d="M1006 138h44v28h-44z" fill={bandeira[0]} /><path d={ano < 1385 ? "M1006 148h44v8h-44zM1024 138h8v28h-8z" : ano < 1830 ? "M1020 144h14v12a7 7 0 0 1-14 0z" : ano < 1911 ? "M1006 138h22v28h-22z" : "M1006 138h18v28h-18z"} fill={ano >= 1830 && ano < 1911 ? A : ano >= 1911 ? bandeira[0] : bandeira[1]} />{ano >= 1830 && <path d={ano < 1911 ? "M1028 138h22v28h-22z" : "M1024 138h26v28h-26z"} fill={bandeira[1]} />}{ano >= 1830 && <circle cx={ano < 1911 ? 1028 : 1024} cy="152" r="6" fill={ano < 1911 ? C : AM} />}</g></P>
+      <P ano={ano} de={1000}><path d="M916 306v-62h12v-10h10v10h12v-10h10v10h10v-42h10v-10h10v10h12v-10h10v10h10v-10h10v10h8v42h12v-10h10v10h12v-10h10v10h10v66q-90-34-178 16z" fill={PE} /><path d="M970 202h70v14h-70z" fill={PS} /><path d="M996 288v-24a10 10 0 0 1 20 0v20zM934 268h5v14h-5zM1066 260h5v14h-5zM1002 226h7v14h-7z" fill={M} /><path d="M1005 194v-92" stroke="#8a6a3c" strokeWidth="3.4" strokeLinecap="round" /><g className="hp-bandeira"><image href={`/historia/bandeiras/${b.a}.svg`} x="1007" y="102" width={b.quadrada ? 58 : 87} height="58" /></g></P>
       <P ano={ano} de={1150}><path d="M812 396v-86h16v-16l9-10 9 10v16h22v-16l9-10 9 10v16h14v72z" fill={PE} /><path d="M843 396v-22a11 11 0 0 1 22 0v14z" fill={M} /><circle cx="854" cy="338" r="9" fill={C} /><circle cx="854" cy="338" r="4" fill={AM} /><path d="M833 308h7v13h-7zM873 308h7v13h-7z" fill={M} /></P>
       <P ano={ano} de={1128} ate={1520}><Palhota x={690} y={456} /><Palhota x={738} y={444} /><Palhota x={952} y={412} /><Palhota x={1130} y={404} /></P>
       <P ano={ano} de={1290} ate={1520}><Casa x={634} y={470} f={B} /></P>

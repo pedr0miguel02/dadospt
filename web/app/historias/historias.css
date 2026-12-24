@@ -1,6 +1,7 @@
 /* Histórias com dados (prefixo hc-). As cenas têm cor própria, igual nos dois temas. */
 [data-fundo] { --c1: #ffc72e; --c2: #f2593d; --c3: #8db6fa; --n: color-mix(in srgb, var(--t) 17%, transparent); background: var(--f); color: var(--t); }
 [data-fundo] .info-botao { color: var(--t2); }
+:is([data-fundo="marinho"], [data-fundo="azul"], [data-fundo="verde"]) .partilhar-botao { background: rgb(255 255 255 / 0.13); color: #fff; } :is([data-fundo="marinho"], [data-fundo="azul"], [data-fundo="verde"]) .partilhar-botao:is(:hover, [aria-expanded="true"]) { background: rgb(255 255 255 / 0.24); }
 [data-fundo="marinho"] { --f: #0b2257; --t: #fff; --t2: #c3d3f5; }
 [data-fundo="azul"] { --f: #1557dd; --t: #fff; --t2: #dfe9ff; --c2: #ff8a70; --c3: #a9c9ff; }
 [data-fundo="ceu"] { --f: #dce8fe; --t: #0b2257; --t2: #33477c; --c1: #1764f2; --c3: #0b2257; }

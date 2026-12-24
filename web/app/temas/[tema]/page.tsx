@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /** Páginas próprias de cada tema, ligadas por baixo do título. */
 const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }],
-  populacao: [{ href: "/censos", nome: "Os censos, de 1864 a 2021" }, { href: "/migracoes", nome: "Migrações" }],
+  populacao: [{ href: "/censos", nome: "Os censos, de 1864 a 2021" }, { href: "/nomes", nome: "Os nomes dos bebés" }, { href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
     { href: "/poluentes", nome: "O que vai para o ar" },
     { href: "/emissoes-industriais", nome: "Emissões industriais" },
@@ -51,21 +51,22 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/rios", nome: "Os rios de Portugal" },
     { href: "/mar", nome: "O mar português" },
     { href: "/incendios", nome: "Incêndios rurais" },
+    { href: "/lixo", nome: "O lixo que fazemos" },
     { href: "/combustiveis", nome: "Combustíveis" },
     { href: "/aguas-balneares", nome: "Águas balneares" },
     { href: "/praias", nome: "Praias" },
   ],
-  "agricultura-e-pescas": [{ href: "/mar", nome: "O mar português e a pesca" }],
+  "agricultura-e-pescas": [{ href: "/do-campo-a-mesa", nome: "Do campo à mesa" }, { href: "/mar", nome: "O mar português e a pesca" }],
   economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }],
   "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
   "cultura-e-desporto": [{ href: "/historia-de-portugal", nome: "História de Portugal" }, { href: "/cinema", nome: "O cinema em Portugal" }, { href: "/desporto", nome: "O país em campo" }],
   "justica-e-seguranca": [{ href: "/crime", nome: "O crime, das queixas às prisões" }, { href: "/tribunais", nome: "O tempo da justiça" }],
-  saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/urgencias", nome: "As urgências, dia a dia" }, { href: "/emergencia-medica", nome: "Quando se liga para o 112" }, { href: "/internamentos", nome: "Porque se vai parar ao hospital" }, { href: "/medicamentos", nome: "Os medicamentos" }, { href: "/ensaios-clinicos", nome: "Os ensaios clínicos" }, { href: "/causas-de-morte", nome: "De que se morre" }],
+  saude: [{ href: "/hospitais", nome: "Hospitais do SNS perto de si" }, { href: "/listas-de-espera", nome: "As listas de espera" }, { href: "/urgencias", nome: "As urgências, dia a dia" }, { href: "/emergencia-medica", nome: "Quando se liga para o 112" }, { href: "/internamentos", nome: "Porque se vai parar ao hospital" }, { href: "/medicamentos", nome: "Os medicamentos" }, { href: "/ensaios-clinicos", nome: "Os ensaios clínicos" }, { href: "/causas-de-morte", nome: "De que se morre" }],
   "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/patrimonio-doado", nome: "O património que o Estado deu" }, { href: "/tribunal-de-contas", nome: "O que o Tribunal de Contas foi ver" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
   educacao: [{ href: "/escolas", nome: "As escolas, uma a uma" }, { href: "/cursos-superiores", nome: "Cursos superiores" }],
-  turismo: [{ href: "/alojamento-local", nome: "Alojamento local" }],
-  transportes: [{ href: "/transportes", nome: "Transportes públicos" }],
+  turismo: [{ href: "/turismo", nome: "Quem nos visita, quando e onde" }, { href: "/alojamento-local", nome: "Alojamento local" }],
+  transportes: [{ href: "/acidentes-na-estrada", nome: "Os acidentes na estrada" }, { href: "/transportes", nome: "Transportes públicos" }],
 };
 
 export default async function PaginaTema({ params }: Params) {

@@ -10,6 +10,8 @@ import { MapaZoom } from "@/components/MapaZoom";
 import { classesMapa } from "@/lib/escalaMapa";
 import { geometria, type Geometria } from "@/lib/mapaTerritorio";
 
+import "./graficos.css";
+
 export function MapaValores({ valores, dica, rotulo, cor, classe, continente = false, nivel = "concelho", escolhido, aoEscolher, legenda }: {
   valores: Record<string, number | null | undefined>;
   /** O texto do balão, por baixo do nome do concelho. */
@@ -39,7 +41,7 @@ export function MapaValores({ valores, dica, rotulo, cor, classe, continente = f
           {geo.caixas.map((c) => <rect key={c.codigo} className="mapa-caixa" x={c.caixa[0]} y={c.caixa[1]} width={c.caixa[2]} height={c.caixa[3]} rx={6} aria-hidden="true" />)}
           {geo.formas.map((f) => {
             const v = valores[f.codigo] ?? null, k = classe ? classe(f.codigo) : classes?.get(f.codigo);
-            return <path key={f.codigo} d={f.d} fillRule="evenodd" className={`mpv-area${v === null ? " vazia" : k === undefined ? "" : ` mapa-${k + 1}`}`} style={v !== null && cor ? { fill: cor(v) } : undefined} data-dica={`${f.nome}\n${dica(f.codigo, v)}`} onClick={() => aoEscolher?.(f.codigo)} />;
+            return <path key={f.codigo} d={f.d} fillRule="evenodd" className={`mpv-area${v === null || (k === undefined && !cor) ? " vazia" : k === undefined ? "" : ` mapa-${k + 1}`}`} style={v !== null && cor ? { fill: cor(v) } : undefined} data-dica={`${f.nome}\n${dica(f.codigo, v)}`} onClick={() => aoEscolher?.(f.codigo)} />;
           })}
           {eleito && <path d={eleito.d} fillRule="evenodd" className="mpv-eleito" />}
         </MapaZoom>

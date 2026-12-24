@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Analise } from "@/components/Analise";
+import { Bandeiras } from "@/components/historia/Bandeiras";
 import { Constituicoes } from "@/components/historia/Constituicoes";
+import { Dinheiro } from "@/components/historia/Dinheiro";
 import { Fio } from "@/components/historia/Fio";
 import { Moedas } from "@/components/historia/Moedas";
 import { Monumentos } from "@/components/historia/Monumentos";
@@ -26,7 +28,7 @@ import "./historia-de-portugal.css";
 
 export const metadata: Metadata = {
   title: "História de Portugal: nove séculos num fio",
-  description: "Puxe o fio de 1128 a hoje e veja mudar quem governava, a capital, a moeda e a paisagem. O território a crescer para sul, os reis e os presidentes, as terras fora da Europa, as constituições e 3500 monumentos no mapa.",
+  description: "Puxe o fio de 1128 a hoje e passe por mais de cem acontecimentos. Os retratos dos reis, todas as bandeiras, moedas e notas verdadeiras, o território a crescer para sul, as constituições e 3500 monumentos no mapa.",
   alternates: { canonical: "/historia-de-portugal" },
 };
 /** O que ficou de cada Presidência em democracia: só factos com data. */
@@ -67,14 +69,16 @@ export default async function PaginaHistoria() {
         </header>
         <Fio governantes={governantes} censos={censosPais()} />
         <Moedas governantes={governantes} />
-        <Territorio etapas={d.etapas} cidades={cidades} />
-        <Riqueza series={{ PRT: d.riqueza.PRT, GBR: d.riqueza.GBR, ESP: d.riqueza.ESP, FRA: d.riqueza.FRA, NLD: d.riqueza.NLD }} />
-        <Mundo trafico={d.trafico} />
+        <Bandeiras />
         <Constituicoes />
+        <Territorio etapas={d.etapas} cidades={cidades} />
         <Monumentos contorno={d.contorno} contagem={contagem} concelhos={nomes} />
+        <Dinheiro />
+        <Riqueza series={{ PRT: d.riqueza.PRT, GBR: d.riqueza.GBR, ESP: d.riqueza.ESP, FRA: d.riqueza.FRA, NLD: d.riqueza.NLD }} />
+        <Mundo />
         <section aria-labelledby="hh-frases"><TituloSeccao id="hh-frases" fonte="Museu da Presidência da República, Projeto Maddison e Património Cultural, I. P.">O que os números mostram</TituloSeccao><Analise itens={analiseHistoria(d, m)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fontes: <a href="https://www.parlamento.pt">Assembleia da República</a>, constituições; <a href="https://www.museu.presidencia.pt">Museu da Presidência da República</a>, presidentes; <a href="https://antt.dglab.gov.pt">Arquivo Nacional da Torre do Tombo</a>, tratados e bulas; <a href="https://www.patrimoniocultural.gov.pt">Património Cultural, I.P.</a>, e Direção-Geral do Território, imóveis classificados; <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison">Maddison Project Database 2023</a>, Universidade de Groningen, rendimento e população antes de 1864; <a href="https://www.slavevoyages.org">Voyages: The Trans-Atlantic Slave Trade Database</a>; <a href="https://www.ine.pt">INE</a>, recenseamentos; Direção-Geral do Território, Carta Administrativa Oficial de Portugal. Os <Link href="/chefes-do-governo">chefes do governo desde 1820</Link>, os <Link href="/censos">censos desde 1864</Link> e as <Link href="/historias">histórias em imagens</Link> têm páginas próprias.
+          Fontes: <a href="https://www.parlamento.pt">Assembleia da República</a>, constituições; <a href="https://www.museu.presidencia.pt">Museu da Presidência da República</a>, presidentes; <a href="https://www.presidencia.pt">Presidência da República</a>, símbolos nacionais; <a href="https://antt.dglab.gov.pt">Arquivo Nacional da Torre do Tombo</a>, tratados e bulas; <a href="https://www.patrimoniocultural.gov.pt">Património Cultural, I.P.</a>, e Direção-Geral do Território, imóveis classificados; <a href="https://www.museucasadamoeda.pt">Museu Casa da Moeda</a> e <a href="https://www.bportugal.pt">Banco de Portugal</a>, história do dinheiro; <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison">Maddison Project Database 2023</a>, Universidade de Groningen, rendimento e população antes de 1864; <a href="https://www.ine.pt">INE</a>, recenseamentos; Direção-Geral do Território, Carta Administrativa Oficial de Portugal. As fotografias das moedas, os retratos e as gravuras vêm do Wikimedia Commons, em domínio público ou com licença livre. Os <Link href="/chefes-do-governo">chefes do governo desde 1820</Link>, os <Link href="/censos">censos desde 1864</Link> e as <Link href="/historias">histórias em imagens</Link> têm páginas próprias.
         </p>
       </div>
     </Pagina>

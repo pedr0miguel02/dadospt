@@ -59,7 +59,7 @@ export const REIS: Governante[] = [
   { n: "D. Maria II", c: "a Educadora", de: 1826, ate: 1853, d: 4, q: "Rainha aos sete anos, perdeu o trono para o tio entre 1828 e 1834. Criou o ensino liceal." },
   { n: "D. Miguel", c: "o Absolutista", de: 1828, ate: 1834, d: 4, q: "Acabou com a Carta e governou como rei absoluto, até perder a guerra civil." },
   { n: "D. Pedro V", c: "o Esperançoso", de: 1853, ate: 1861, d: 4, q: "Inaugurou o caminho de ferro e o telégrafo elétrico. Morreu aos 24 anos." },
-  { n: "D. Luís I", c: "o Popular", de: 1861, ate: 1889, d: 4, q: "No seu reinado acabou a pena de morte para crimes civis e a escravatura." },
+  { n: "D. Luís I", c: "o Popular", de: 1861, ate: 1889, d: 4, q: "No seu reinado acabou a pena de morte para crimes civis e abriu a ponte Maria Pia, no Porto." },
   { n: "D. Carlos I", c: "o Diplomata", de: 1889, ate: 1908, d: 4, q: "Cedeu ao ultimato inglês de 1890 e foi morto a tiro, com o filho mais velho, no Terreiro do Paço." },
   { n: "D. Manuel II", c: "o Patriota", de: 1908, ate: 1910, d: 4, q: "O último rei. Subiu ao trono aos 18 anos e saiu do país dois anos depois." },
 ];
@@ -79,51 +79,142 @@ export const PRESIDENTES: Governante[] = [
   { n: "Américo Tomás", c: "Presidente da República", de: 1958, ate: 1974, d: 6, q: "Declarado vencedor contra Humberto Delgado, foi o último presidente da ditadura." },
 ];
 
-/** Os acontecimentos por que o fio passa. */
-export interface Acontecimento { a: number; t: string; x: string }
+/** Os acontecimentos por que o fio passa. `k`: o tema. */
+export type Tema = "r" | "g" | "m" | "c" | "v";
+export const TEMAS: Record<Tema, { n: string; cor: string }> = { r: { n: "Poder", cor: "#1764f2" }, g: { n: "Guerra e fronteira", cor: "#d8432a" }, m: { n: "Mar e mundo", cor: "#0e9384" }, c: { n: "Cultura e ciência", cor: "#7a4fc9" }, v: { n: "Vida no país", cor: "#e08a00" } };
+export interface Acontecimento { a: number; k: Tema; t: string; x: string }
 export const ACONTECIMENTOS: Acontecimento[] = [
-  { a: 1128, t: "Batalha de São Mamede", x: "Perto de Guimarães, Afonso Henriques vence a mãe, D. Teresa, e fica com o governo do Condado Portucalense." },
-  { a: 1143, t: "Nasce um reino", x: "Em Zamora, o rei de Leão e Castela trata Afonso Henriques como rei. É a data que se usa para o nascimento de Portugal." },
-  { a: 1147, t: "Lisboa é tomada", x: "Com a ajuda de cruzados do norte da Europa, a cidade rende-se depois de quase quatro meses de cerco." },
-  { a: 1179, t: "O papa confirma", x: "A bula Manifestis Probatum reconhece Portugal como reino." },
-  { a: 1249, t: "O Algarve", x: "Faro rende-se a D. Afonso III. Acaba a conquista do território aos muçulmanos." },
-  { a: 1290, t: "A universidade", x: "D. Dinis funda em Lisboa os Estudos Gerais, a universidade que acabaria em Coimbra." },
-  { a: 1297, t: "A fronteira", x: "O Tratado de Alcanizes acerta os limites com Castela. São, quase sem mudanças, os de hoje." },
-  { a: 1348, t: "A Peste Negra", x: "Chega no outono e mata uma parte enorme da população, talvez um terço." },
-  { a: 1385, t: "Aljubarrota", x: "D. João I, eleito pelas cortes, derrota um exército castelhano muito maior e garante a independência." },
-  { a: 1415, t: "Ceuta", x: "A conquista desta cidade do norte de África começa a expansão para fora da Europa." },
-  { a: 1444, t: "O mercado de Lagos", x: "Vendem-se no Algarve 235 pessoas capturadas em África. O tráfico de escravizados duraria mais de quatro séculos." },
-  { a: 1498, t: "O caminho para a Índia", x: "Vasco da Gama chega a Calecute por mar, depois de dar a volta a África." },
-  { a: 1500, t: "O Brasil", x: "A armada de Pedro Álvares Cabral chega à costa da Bahia. No território já viviam milhões de indígenas." },
-  { a: 1536, t: "A Inquisição", x: "O tribunal começa a funcionar em Portugal. Perseguiu sobretudo os descendentes de judeus e só acabou em 1821." },
-  { a: 1572, t: "Os Lusíadas", x: "Luís de Camões publica em Lisboa o poema da viagem de Vasco da Gama." },
-  { a: 1580, t: "Um rei para dois países", x: "Sem herdeiros diretos, a coroa passa para o rei de Espanha. Portugal mantém leis, moeda e língua próprias." },
-  { a: 1640, t: "A Restauração", x: "A 1 de dezembro, um grupo de nobres toma o paço em Lisboa e faz rei o duque de Bragança." },
-  { a: 1697, t: "O ouro do Brasil", x: "Chegam a Lisboa as primeiras remessas de ouro de Minas Gerais, arrancado sobretudo por escravizados." },
-  { a: 1755, t: "O terramoto", x: "Na manhã de 1 de novembro, um sismo, um maremoto e vários dias de fogo destroem grande parte de Lisboa." },
-  { a: 1807, t: "A corte foge", x: "As tropas de Napoleão entram em Lisboa. A família real já ia a caminho do Rio de Janeiro." },
-  { a: 1820, t: "A Revolução Liberal", x: "Começa no Porto, a 24 de agosto. Dois anos depois, o país tem a primeira Constituição." },
-  { a: 1822, t: "O Brasil separa-se", x: "D. Pedro, filho do rei, declara a independência a 7 de setembro." },
-  { a: 1834, t: "Fim da guerra civil", x: "Os liberais vencem D. Miguel. São extintas as ordens religiosas masculinas e vendidos os seus bens." },
-  { a: 1856, t: "O primeiro comboio", x: "Vai de Lisboa ao Carregado, a 28 de outubro." },
-  { a: 1867, t: "Sem pena de morte", x: "Portugal é dos primeiros países da Europa a aboli-la para os crimes civis." },
-  { a: 1869, t: "Fim da escravatura", x: "É abolida em todos os territórios portugueses, embora o trabalho forçado continue em África durante quase um século." },
-  { a: 1910, t: "A República", x: "A 5 de outubro, a República é proclamada da varanda da Câmara de Lisboa. O rei embarca na Ericeira." },
-  { a: 1916, t: "A Grande Guerra", x: "A Alemanha declara guerra a Portugal, que envia soldados para França e para África." },
-  { a: 1926, t: "O golpe militar", x: "A 28 de maio, os militares acabam com a Primeira República. Seguem-se 48 anos de ditadura." },
-  { a: 1933, t: "O Estado Novo", x: "Uma nova Constituição dá forma ao regime de Salazar, com censura, partido único e polícia política." },
-  { a: 1961, t: "A guerra em África", x: "Começa em Angola e alarga-se à Guiné e a Moçambique. No mesmo ano, a Índia ocupa Goa, Damão e Diu." },
-  { a: 1974, t: "O 25 de Abril", x: "O Movimento das Forças Armadas derruba a ditadura numa madrugada. O povo sai à rua e enche as espingardas de cravos." },
-  { a: 1975, t: "Eleições livres", x: "Nas primeiras com voto de todos os adultos, participam mais de nove em cada dez eleitores. As colónias tornam-se independentes." },
-  { a: 1986, t: "A Europa", x: "Portugal entra nas Comunidades Europeias a 1 de janeiro, no mesmo dia que Espanha." },
-  { a: 1999, t: "Macau", x: "A 20 de dezembro, o último território administrado por Portugal passa para a China." },
-  { a: 2002, t: "O euro no bolso", x: "As notas e moedas de euro substituem o escudo, que vinha de 1911." },
-  { a: HOJE, t: "Hoje", x: "Portugal vive há mais anos em democracia do que viveu em ditadura." },
+  { a: 1128, k: "g", t: "Batalha de São Mamede", x: "Perto de Guimarães, Afonso Henriques vence a mãe, D. Teresa, e fica com o governo do Condado Portucalense." },
+  { a: 1139, k: "g", t: "Ourique", x: "D. Afonso Henriques ganha no sul uma batalha contra os muçulmanos e passa a intitular-se rei." },
+  { a: 1143, k: "r", t: "Nasce um reino", x: "Em Zamora, o rei de Leão e Castela trata Afonso Henriques como rei. É a data que se usa para o nascimento de Portugal." },
+  { a: 1147, k: "g", t: "Lisboa é tomada", x: "Com a ajuda de cruzados do norte da Europa, a cidade rende-se depois de quase quatro meses de cerco." },
+  { a: 1153, k: "c", t: "Alcobaça", x: "O rei dá aos monges de Cister as terras onde nasce um dos maiores mosteiros do país." },
+  { a: 1179, k: "r", t: "O papa confirma", x: "A bula Manifestis Probatum reconhece Portugal como reino." },
+  { a: 1211, k: "r", t: "As primeiras leis", x: "D. Afonso II reúne em Coimbra os grandes do reino e saem de lá as primeiras leis iguais para todo o território." },
+  { a: 1214, k: "c", t: "O português no papel", x: "O testamento de D. Afonso II, de 27 de junho, é um dos documentos mais antigos escritos em português." },
+  { a: 1249, k: "g", t: "O Algarve", x: "Faro rende-se a D. Afonso III. Acaba a conquista do território aos muçulmanos." },
+  { a: 1254, k: "r", t: "O povo nas cortes", x: "Em Leiria, os representantes dos concelhos sentam-se pela primeira vez nas cortes, ao lado do clero e da nobreza." },
+  { a: 1290, k: "c", t: "A universidade", x: "D. Dinis funda em Lisboa os Estudos Gerais, a universidade que acabaria em Coimbra." },
+  { a: 1297, k: "g", t: "A fronteira", x: "O Tratado de Alcanizes acerta os limites com Castela. São, quase sem mudanças, os de hoje." },
+  { a: 1319, k: "r", t: "A Ordem de Cristo", x: "O papa aprova a ordem que D. Dinis cria com os bens dos Templários. Seria a cruz dela a ir nas velas dos navios." },
+  { a: 1340, k: "g", t: "A batalha do Salado", x: "D. Afonso IV junta-se ao rei de Castela e vencem, no sul de Espanha, um grande exército vindo de Marrocos." },
+  { a: 1348, k: "v", t: "A Peste Negra", x: "Chega no outono e mata uma parte enorme da população, talvez um terço." },
+  { a: 1355, k: "r", t: "Inês de Castro", x: "É morta em Coimbra por ordem de D. Afonso IV. O príncipe D. Pedro, que vivia com ela, revolta-se contra o pai." },
+  { a: 1373, k: "r", t: "A aliança com Inglaterra", x: "Assina-se em Londres um tratado que o de Windsor confirma em 1386. É a aliança mais antiga ainda em vigor." },
+  { a: 1383, k: "r", t: "O reino sem rei", x: "D. Fernando morre sem filho varão. Lisboa não quer um rei castelhano e escolhe para a defender o mestre de Avis." },
+  { a: 1385, k: "g", t: "Aljubarrota", x: "D. João I, eleito pelas cortes, derrota um exército castelhano muito maior e garante a independência." },
+  { a: 1415, k: "m", t: "Ceuta", x: "A conquista desta cidade do norte de África começa a expansão para fora da Europa." },
+  { a: 1419, k: "m", t: "A Madeira", x: "João Gonçalves Zarco e Tristão Vaz Teixeira chegam à ilha, que não tinha habitantes." },
+  { a: 1427, k: "m", t: "Os Açores", x: "É a data mais aceite para a chegada às primeiras ilhas do arquipélago, também desabitado." },
+  { a: 1434, k: "m", t: "O cabo Bojador", x: "Gil Eanes passa o cabo da costa africana para lá do qual os marinheiros receavam navegar." },
+  { a: 1487, k: "c", t: "O primeiro livro impresso", x: "Sai em Faro, da oficina de Samuel Gacon. É um Pentateuco em hebraico." },
+  { a: 1488, k: "m", t: "O cabo da Boa Esperança", x: "Bartolomeu Dias dobra o sul de África e mostra que se pode chegar ao Índico por mar." },
+  { a: 1494, k: "m", t: "Tordesilhas", x: "Portugal e Castela dividem entre si as terras por descobrir, com uma linha imaginária no meio do Atlântico." },
+  { a: 1496, k: "r", t: "Judeus e muçulmanos expulsos", x: "D. Manuel I manda-os sair do reino. No ano seguinte, a maioria dos judeus é batizada à força." },
+  { a: 1498, k: "m", t: "O caminho para a Índia", x: "Vasco da Gama chega a Calecute por mar, depois de dar a volta a África." },
+  { a: 1500, k: "m", t: "O Brasil", x: "A armada de Pedro Álvares Cabral chega à costa da Bahia. No território já viviam milhões de indígenas." },
+  { a: 1501, k: "c", t: "Os Jerónimos", x: "Começa por esta altura a obra do mosteiro, em Belém, paga com uma parte dos ganhos das especiarias." },
+  { a: 1510, k: "m", t: "Goa", x: "Afonso de Albuquerque toma a cidade, que viria a ser a capital do Estado Português da Índia." },
+  { a: 1519, k: "m", t: "A primeira volta ao mundo", x: "Fernão de Magalhães, português ao serviço de Espanha, parte com cinco navios. Morre a meio; um deles regressa em 1522." },
+  { a: 1536, k: "r", t: "A Inquisição", x: "O tribunal começa a funcionar em Portugal. Perseguiu sobretudo os descendentes de judeus e só acabou em 1821." },
+  { a: 1543, k: "m", t: "O Japão", x: "Mercadores portugueses chegam à ilha de Tanegashima. São os primeiros europeus de que há notícia no país." },
+  { a: 1557, k: "m", t: "Macau", x: "É a data que se costuma dar para o começo da povoação portuguesa na costa da China." },
+  { a: 1572, k: "c", t: "Os Lusíadas", x: "Luís de Camões publica em Lisboa o poema da viagem de Vasco da Gama." },
+  { a: 1578, k: "g", t: "Alcácer Quibir", x: "A 4 de agosto, D. Sebastião morre numa batalha em Marrocos, sem deixar filhos." },
+  { a: 1580, k: "r", t: "Um rei para dois países", x: "Sem herdeiros diretos, a coroa passa para o rei de Espanha. Portugal mantém leis, moeda e língua próprias." },
+  { a: 1640, k: "r", t: "A Restauração", x: "A 1 de dezembro, um grupo de nobres toma o paço em Lisboa e faz rei o duque de Bragança." },
+  { a: 1654, k: "m", t: "Os holandeses deixam o Brasil", x: "Rendem-se no Recife, depois de 24 anos no nordeste do território." },
+  { a: 1668, k: "g", t: "A paz com Espanha", x: "Ao fim de 28 anos de guerra, Espanha reconhece a independência de Portugal." },
+  { a: 1697, k: "v", t: "O ouro do Brasil", x: "Chegam a Lisboa as primeiras remessas de ouro de Minas Gerais." },
+  { a: 1703, k: "v", t: "O tratado de Methuen", x: "Portugal abre-se aos tecidos ingleses e o vinho português paga menos taxas em Inglaterra." },
+  { a: 1717, k: "c", t: "Mafra", x: "D. João V lança a primeira pedra do palácio e convento, onde chegaram a trabalhar dezenas de milhares de homens." },
+  { a: 1748, k: "v", t: "A água chega a Lisboa", x: "O aqueduto das Águas Livres começa a abastecer a cidade." },
+  { a: 1755, k: "v", t: "O terramoto", x: "Na manhã de 1 de novembro, um sismo, um maremoto e vários dias de fogo destroem grande parte de Lisboa." },
+  { a: 1756, k: "v", t: "O Douro com fronteiras", x: "Uma companhia do Estado demarca a região do vinho do Porto, uma das mais antigas do mundo." },
+  { a: 1759, k: "r", t: "Os jesuítas expulsos", x: "Sebastião José de Carvalho e Melo, futuro marquês de Pombal, manda-os sair do reino." },
+  { a: 1772, k: "c", t: "A nova universidade", x: "Coimbra ganha laboratórios, museu, observatório e jardim botânico, e as ciências entram no ensino." },
+  { a: 1797, k: "v", t: "O papel-moeda", x: "Para pagar as despesas da guerra, o Estado faz circular como dinheiro títulos do Tesouro. As notas de banco só chegam em 1822." },
+  { a: 1807, k: "g", t: "A corte foge", x: "As tropas de Napoleão entram em Lisboa. A família real já ia a caminho do Rio de Janeiro." },
+  { a: 1810, k: "g", t: "As Linhas de Torres", x: "Uma cadeia de fortes a norte de Lisboa trava a terceira invasão francesa." },
+  { a: 1815, k: "r", t: "O Brasil passa a reino", x: "Deixa de ser colónia e forma com Portugal e os Algarves um reino unido, governado do Rio de Janeiro." },
+  { a: 1820, k: "r", t: "A Revolução Liberal", x: "Começa no Porto, a 24 de agosto. Dois anos depois, o país tem a primeira Constituição." },
+  { a: 1822, k: "r", t: "O Brasil separa-se", x: "D. Pedro, filho do rei, declara a independência a 7 de setembro." },
+  { a: 1832, k: "g", t: "O cerco do Porto", x: "D. Pedro desembarca a norte da cidade com o exército liberal. Os absolutistas cercam-na durante mais de um ano." },
+  { a: 1834, k: "g", t: "Fim da guerra civil", x: "Os liberais vencem D. Miguel. São extintas as ordens religiosas masculinas e vendidos os seus bens." },
+  { a: 1836, k: "c", t: "Os liceus", x: "Passos Manuel manda criar um em cada capital de distrito." },
+  { a: 1846, k: "v", t: "A Maria da Fonte", x: "Mulheres do Minho revoltam-se contra os impostos e a proibição dos enterros nas igrejas. O governo cai." },
+  { a: 1852, k: "v", t: "O metro e o quilo", x: "Um decreto adota o sistema métrico. Até aí, as medidas mudavam de terra para terra." },
+  { a: 1853, k: "v", t: "O primeiro selo", x: "Vende-se a partir de 1 de julho, com o perfil de D. Maria II." },
+  { a: 1856, k: "v", t: "O primeiro comboio", x: "Vai de Lisboa ao Carregado, a 28 de outubro." },
+  { a: 1864, k: "v", t: "Contar toda a gente", x: "Faz-se o primeiro recenseamento geral moderno, no dia 1 de janeiro." },
+  { a: 1867, k: "r", t: "Sem pena de morte", x: "Portugal é dos primeiros países da Europa a aboli-la para os crimes civis." },
+  { a: 1869, k: "r", t: "Fim da escravatura", x: "É abolida em todos os territórios portugueses, a 25 de fevereiro." },
+  { a: 1877, k: "v", t: "A ponte Maria Pia", x: "A empresa de Gustave Eiffel lança sobre o Douro, no Porto, o maior arco de ferro do mundo até então." },
+  { a: 1890, k: "m", t: "O ultimato inglês", x: "Londres exige que Portugal saia das terras entre Angola e Moçambique. O governo cede. Do protesto nasce «A Portuguesa»." },
+  { a: 1891, k: "r", t: "A revolta do Porto", x: "A 31 de janeiro falha a primeira tentativa de fazer a República. A bandeira dos revoltosos era verde e vermelha." },
+  { a: 1896, k: "c", t: "O cinema", x: "Aurélio Paz dos Reis mostra no Porto os primeiros filmes feitos por um português." },
+  { a: 1908, k: "r", t: "O regicídio", x: "A 1 de fevereiro, D. Carlos e o príncipe herdeiro são mortos a tiro no Terreiro do Paço." },
+  { a: 1910, k: "r", t: "A República", x: "A 5 de outubro, a República é proclamada da varanda da Câmara de Lisboa. O rei embarca na Ericeira." },
+  { a: 1911, k: "v", t: "Uma mulher vota", x: "Carolina Beatriz Ângelo, médica e viúva, é a primeira a votar em Portugal. A lei muda depois para o impedir." },
+  { a: 1916, k: "g", t: "A Grande Guerra", x: "A Alemanha declara guerra a Portugal, que envia soldados para França e para África." },
+  { a: 1917, k: "c", t: "Fátima", x: "Três crianças contam ter visto Nossa Senhora na Cova da Iria. O lugar torna-se um dos grandes santuários católicos." },
+  { a: 1918, k: "g", t: "La Lys e a gripe", x: "Em abril, as tropas portuguesas são desfeitas na Flandres. No outono, a pneumónica mata dezenas de milhares de pessoas." },
+  { a: 1922, k: "c", t: "O Atlântico Sul pelo ar", x: "Gago Coutinho e Sacadura Cabral voam de Lisboa ao Rio de Janeiro. É a primeira travessia aérea do Atlântico Sul." },
+  { a: 1926, k: "r", t: "O golpe militar", x: "A 28 de maio, os militares acabam com a Primeira República. Seguem-se 48 anos de ditadura." },
+  { a: 1933, k: "r", t: "O Estado Novo", x: "Uma nova Constituição dá forma ao regime de Salazar, com censura, partido único e polícia política." },
+  { a: 1940, k: "v", t: "Os vistos de Bordéus", x: "O cônsul Aristides de Sousa Mendes passa milhares de vistos a refugiados da guerra, contra as ordens de Salazar." },
+  { a: 1949, k: "m", t: "A NATO e um Nobel", x: "Portugal é um dos doze fundadores da aliança. No mesmo ano, Egas Moniz recebe o Nobel da Medicina." },
+  { a: 1955, k: "m", t: "As Nações Unidas", x: "Portugal é admitido na organização a 14 de dezembro." },
+  { a: 1957, k: "c", t: "A televisão", x: "A RTP começa as emissões regulares a 7 de março." },
+  { a: 1958, k: "r", t: "Humberto Delgado", x: "O general sem medo junta multidões na campanha para presidente. O resultado oficial dá a vitória ao candidato do regime." },
+  { a: 1961, k: "g", t: "A guerra em África", x: "Começa em Angola e alarga-se à Guiné e a Moçambique. No mesmo ano, a Índia ocupa Goa, Damão e Diu." },
+  { a: 1966, k: "v", t: "A ponte sobre o Tejo", x: "Abre em Lisboa, a 6 de agosto, com o maior vão suspenso da Europa à época." },
+  { a: 1968, k: "r", t: "Salazar sai", x: "Doente depois de uma queda, é substituído por Marcello Caetano. O regime continua." },
+  { a: 1974, k: "r", t: "O 25 de Abril", x: "O Movimento das Forças Armadas derruba a ditadura numa madrugada. O povo sai à rua e enche as espingardas de cravos." },
+  { a: 1975, k: "r", t: "Eleições livres", x: "Nas primeiras com voto de todos os adultos, participam mais de nove em cada dez eleitores. As colónias tornam-se independentes." },
+  { a: 1976, k: "r", t: "A Constituição", x: "Entra em vigor a 25 de abril. No mesmo ano vota-se para o Parlamento, o Presidente, as regiões autónomas e as câmaras." },
+  { a: 1979, k: "v", t: "O Serviço Nacional de Saúde", x: "É criado por uma lei de 15 de setembro." },
+  { a: 1984, k: "c", t: "O primeiro ouro olímpico", x: "Carlos Lopes ganha a maratona de Los Angeles, a 12 de agosto." },
+  { a: 1986, k: "m", t: "A Europa", x: "Portugal entra nas Comunidades Europeias a 1 de janeiro, no mesmo dia que Espanha." },
+  { a: 1988, k: "v", t: "O incêndio do Chiado", x: "A 25 de agosto, o fogo destrói parte do coração comercial de Lisboa. Álvaro Siza dirige a reconstrução." },
+  { a: 1998, k: "c", t: "A Expo e o Nobel", x: "Lisboa recebe a Exposição Mundial dedicada aos oceanos. Em outubro, José Saramago ganha o Nobel da Literatura." },
+  { a: 1999, k: "m", t: "Macau volta à China", x: "A 20 de dezembro acaba a administração portuguesa do último território fora da Europa e das ilhas." },
+  { a: 2002, k: "v", t: "O euro no bolso", x: "As notas e moedas de euro substituem o escudo, que vinha de 1911." },
+  { a: 2007, k: "m", t: "O Tratado de Lisboa", x: "A 13 de dezembro, os países da União Europeia assinam nos Jerónimos as regras por que ela ainda se rege." },
+  { a: 2011, k: "v", t: "O resgate", x: "O Estado pede ajuda à União Europeia e ao FMI: 78 mil milhões de euros, com cortes e impostos em troca." },
+  { a: 2016, k: "c", t: "Campeões da Europa", x: "Portugal vence a França na final de futebol, a 10 de julho. Em outubro, António Guterres é escolhido para dirigir a ONU." },
+  { a: 2017, k: "v", t: "Os incêndios", x: "Os fogos de junho e de outubro matam mais de cem pessoas no centro do país." },
+  { a: 2020, k: "v", t: "A pandemia", x: "Os primeiros casos de covid-19 são confirmados a 2 de março. Duas semanas depois, o país fecha-se em casa." },
+  { a: 2025, k: "v", t: "O apagão", x: "A 28 de abril, o continente e Espanha ficam sem eletricidade durante horas." },
+  { a: HOJE, k: "r", t: "Hoje", x: "Portugal vive há mais anos em democracia do que viveu em ditadura." },
 ];
+
+/** As bandeiras: [desde, título, o que mudou, quadrada]. O ficheiro é public/historia/bandeiras/<ano>.svg (scripts/desenhar-bandeiras.py). */
+export interface Bandeira { a: number; t: string; q: string; x: string; quadrada?: boolean }
+export const BANDEIRAS: Bandeira[] = [
+  { a: 1143, t: "A cruz azul", q: "D. Afonso Henriques", x: "Segundo a tradição, o primeiro rei usava um escudo branco com uma cruz azul, como o do pai. Não chegou até nós nenhum original.", quadrada: true },
+  { a: 1185, t: "As cinco quinas", q: "De D. Sancho I a D. Sancho II", x: "A cruz dá lugar a cinco escudetes azuis semeados de pontos de prata, os besantes. Os dos lados apontam para o centro.", quadrada: true },
+  { a: 1248, t: "Os castelos", q: "De D. Afonso III a D. Fernando", x: "D. Afonso III não era o filho mais velho e tinha de distinguir as suas armas das do pai. Junta-lhes uma orla vermelha com castelos de ouro, da família da mãe, que era de Castela.", quadrada: true },
+  { a: 1385, t: "A cruz de Avis", q: "De D. João I a D. Afonso V", x: "D. João I era mestre da Ordem de Avis e mete na orla as pontas floridas da cruz verde. Os besantes de cada escudete ficam em cinco.", quadrada: true },
+  { a: 1485, t: "As quinas de pé", q: "D. João II", x: "Saem as pontas da cruz de Avis e os escudetes dos lados passam a estar direitos, como os outros. É assim que estão hoje.", quadrada: true },
+  { a: 1495, t: "O pano branco", q: "D. Manuel I e D. João III", x: "As armas deixam de encher o pano. Passam a um escudo no meio de uma bandeira branca, com uma coroa real aberta por cima.", },
+  { a: 1578, t: "A coroa fecha-se", q: "De D. Sebastião a Filipe III", x: "No fim do reinado de D. Sebastião, a coroa ganha arcos. Os três reis de Espanha que se seguem não mudam a bandeira de Portugal." },
+  { a: 1640, t: "A Restauração", q: "De D. João IV a D. Pedro II", x: "O escudo em pano branco, com a coroa já de cinco arcos à vista, torna-se o símbolo da independência recuperada." },
+  { a: 1707, t: "O forro vermelho", q: "De D. João V a D. Maria I", x: "O escudo passa a acabar em bico, à moda do século, e a coroa leva um forro vermelho." },
+  { a: 1816, t: "A esfera armilar", q: "D. João VI", x: "O Brasil tinha passado a reino, e o rei põe o escudo sobre uma esfera armilar de ouro em fundo azul. A esfera sai em 1826, quando ele morre." },
+  { a: 1830, t: "Azul e branco", q: "De D. Maria II a D. Manuel II", x: "No meio da guerra entre liberais e absolutistas, a regência que governava em nome de D. Maria II divide o pano ao meio. Em 1834, com a vitória liberal, passa a valer em todo o país." },
+  { a: 1911, t: "Verde e vermelho", q: "A República", x: "É aprovada pela Assembleia Constituinte a 19 de junho. A esfera armilar lembra as viagens por mar, e o escudo guarda as quinas e os castelos de sempre." },
+];
+/** A bandeira que valia num ano: entre 1826 e 1834 volta a branca, sem a esfera. */
+export const bandeiraDe = (a: number): Bandeira => (a >= 1826 && a < 1834 ? BANDEIRAS[8] : ([...BANDEIRAS].reverse().find((b) => a >= b.a) ?? BANDEIRAS[0]));
+
+/** Quem tem retrato em public/historia/retratos (gravura ou pintura em domínio público); os outros levam as iniciais. */
+const COM_RETRATO = new Set(["Teófilo Braga", "Manuel de Arriaga", "Bernardino Machado", "António José de Almeida", "Manuel Teixeira Gomes"]);
+export const retrato = (g: { n: string; d: number }): string | null => (g.d <= 4 || COM_RETRATO.has(g.n) ? g.n.replace(/^D\. /, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") : null);
 
 /** A corte e a moeda de cada época: [desde, nome]. */
 export const CAPITAIS: [number, string][] = [[1128, "Guimarães"], [1131, "Coimbra"], [1255, "Lisboa"], [1808, "Rio de Janeiro"], [1821, "Lisboa"]];
-export const MOEDAS: [number, string][] = [[1128, "Dinheiro"], [1433, "Real"], [1911, "Escudo"], [2002, "Euro"]];
+export const MOEDAS: [number, string][] = [[1128, "Dinheiro"], [1435, "Real"], [1911, "Escudo"], [2002, "Euro"]];
 export const desde = (l: [number, string][], a: number) => [...l].reverse().find(([d]) => a >= d)?.[1] ?? l[0][1];
 /** Milhões de habitantes: até 1821, estimativas da base de Maddison; de 1864 em diante, recenseamentos do INE. */
 export const HABITANTES: [number, number][] = [[1500, 1], [1600, 1.1], [1700, 2], [1820, 3.3]];
@@ -166,7 +257,7 @@ export const TIPOS: Record<string, { nome: string; um: string; cor: string }> = 
 };
 /** [nome, x, y, concelho, tipo, n (nacional) i (interesse público) m (municipal), ano da classificação] */
 export type Monumento = [string, number, number, string, string, "n" | "i" | "m", number | null];
-export interface DadosHistoria { riqueza: Record<string, [number, number][]>; trafico: [number, number, number][]; etapas: string[]; contorno: string }
+export interface DadosHistoria { riqueza: Record<string, [number, number][]>; etapas: string[]; contorno: string }
 
 /**
  * O rendimento por habitante de Portugal em percentagem do de outro país. Antes de 1950, a média de onze anos à volta de cada um (os valores

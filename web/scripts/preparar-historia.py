@@ -6,7 +6,6 @@ Corre sozinho no GitHub no primeiro domingo de cada mês (.github/workflows/mapa
 Fontes:
 - Imóveis classificados (Património Cultural, I.P., no Sistema Nacional de Informação Territorial da Direção-Geral do Território)
 - Maddison Project Database 2023 (Universidade de Groningen, CC BY 4.0): PIB por habitante em dólares internacionais de 2011
-- Voyages: The Trans-Atlantic Slave Trade Database, estimativas (slavevoyages.org)
 - Rios: data/rios (Agência Portuguesa do Ambiente); concelhos: CAOP 2025, ver terreno.py; terras: Natural Earth 1:110 milhões (domínio público)
 
 Sai: data/historia/{monumentos,historia,mundo}.json.
@@ -33,7 +32,6 @@ WFS = "https://servicos.dgterritorio.pt/SDISNITWFSSRUP_IC_PT1/WFService.aspx?ser
 CAMADAS = {"loc.xml": "gmgml:Imóveis_Classificados_Localizados", "zp.xml": "gmgml:Imóveis_Classificados_com_Zona_de_Proteção"}
 MADDISON = "https://dataverse.nl/api/access/datafile/421302"
 ATLAS = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json"
-VIAGENS = "https://legacy.slavevoyages.org/assessment/estimates"
 # Pela ordem em que se experimentam: o tipo e as palavras que o denunciam no nome
 TIPOS = [("pre", r"\bANTAS?\b|DÓLMEN|DOLMEN|DÓLMENES|MAMOA|MENIR|MENHIR|CROMELEQUE|\bORCAS?\b|GRAVURA|ABRIGO|PINTURAS? RUPESTRE|MEGAL|RUPESTRE|TUMULUS|THOLOS|CALCOL|NEOL|PALEOL"), ("castro", r"\bCASTROS?\b|CIT[ÂA]NIA|POVOADO|CIVIDADE|CRASTO|PROTO-?HIST|IDADE DO (?:BRONZE|FERRO)"),
          ("romano", r"\bROMAN[OA]S?\b(?! PONT)|\bVILLA\b|MILIÁRI|TERMAS|LUSITANO-ROM"), ("pelourinho", r"PELOURINHO|PICOTA"), ("mosteiro", r"MOSTEIRO|CONVENTO|CARTUXA|COLÉGIO D"), ("igreja", r"IGREJA|CAPELA|ERMIDA|\bSÉ\b|SANTUÁRIO|MATRIZ|BASÍLICA|MISERICÓRDIA|CRUZEIRO|SINAGOGA|PASSOS|ALMINHAS|CALVÁRIO|VIA[- ]SACRA|ORATÓRIO"),
@@ -83,14 +81,6 @@ def riqueza(pasta: Path) -> dict:
     return {p: [[a, v[a]] for a in sorted(v)] for p, v in d.items()}
 
 
-def trafico(pasta: Path) -> list:
-    t = re.sub(r"[\s|]+", "|", re.sub(r"<[^>]+>", "|", baixar(VIAGENS, pasta / "sv.html").read_text(encoding="utf-8", errors="replace")))
-    n = lambda s: int(s.replace(",", ""))  # noqa: E731
-    l = [[int(m[1]), n(m[3]), n(m[4])] for m in re.finditer(r"\|(\d{4})-(\d{4})\|[\d,]+\|([\d,]+)(?:\|[\d,]+){5}\|([\d,]+)", t)]
-    assert len(l) == 15 and sum(x[1] for x in l) > 5_700_000, l
-    return l
-
-
 def etapas(conc: list, pais) -> list:
     """O continente partido pelos rios que foram fronteira: cada pedaço é uma região que entrou de uma vez no reino, com a forma dos concelhos de hoje."""
     por = {c[0]: c[2] for c in conc}
@@ -138,7 +128,7 @@ def main(pasta: Path, terreno: Path) -> None:
     gravar(DADOS / "historia" / "monumentos.json", m)
     r = riqueza(pasta)
     print({k: (len(v), v[0], v[-1]) for k, v in r.items()})
-    gravar(DADOS / "historia" / "historia.json", {"riqueza": r, "trafico": trafico(pasta), "etapas": etapas(conc, pais), "contorno": caminho(pais, 420, 1, 4e5)})
+    gravar(DADOS / "historia" / "historia.json", {"riqueza": r, "etapas": etapas(conc, pais), "contorno": caminho(pais, 420, 1, 4e5)})
     gravar(DADOS / "historia" / "mundo.json", mundo(pasta))
 
 

@@ -86,16 +86,20 @@ export function areas(): Area[] {
         ...FAMILIAS.map(([titulo, ids]) => ({ titulo, itens: ids.map(tema) })),
         { titulo: "População", itens: [
           { href: "/censos", nome: "Os censos desde 1864", icone: "censos", resumo: "Quanta gente teve cada concelho, com que idades, estudos e famílias." },
+          { href: "/nomes", nome: "Os nomes dos bebés", icone: "nomes", resumo: "Quantos bebés recebem cada nome, os que sobem, os que descem e os que não foram admitidos." },
         ] },
         { titulo: "Economia e casa", itens: [
           { href: "/conjuntura", nome: "Conjuntura económica", icone: "conjuntura", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
           { href: "/trabalho", nome: "Mercado de trabalho", icone: "trabalho", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "jovens-casa", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
+          { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
+          { href: "/turismo", nome: "Turismo", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
         ] },
-        { titulo: "Justiça", itens: [
+        { titulo: "Justiça e segurança", itens: [
           { href: "/crime", nome: "Crime", icone: "crime", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
           { href: "/tribunais", nome: "Tribunais", icone: "tribunais", resumo: "Os processos à espera, quanto demoram em cada comarca e quem lá trabalha." },
+          { href: "/acidentes-na-estrada", nome: "Acidentes na estrada", icone: "acidentes-na-estrada", resumo: "A que horas, em que dias e em que concelhos se morre na estrada." },
         ] },
         { titulo: "Cultura e desporto", itens: [
           { href: "/cinema", nome: "Cinema", icone: "cinema", resumo: "Bilhetes, salas e filmes desde 1950, e cada região mês a mês." },
@@ -104,6 +108,7 @@ export function areas(): Area[] {
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "De que se morre", icone: "causas-de-morte", resumo: "As causas de morte em cada idade, em homens e em mulheres, e como mudaram." },
           { href: "/urgencias", nome: "Urgências", icone: "urgencias", resumo: "Quanto se espera em cada dia, por região, e as cores da triagem em cada hospital." },
+          { href: "/listas-de-espera", nome: "Listas de espera", icone: "listas-de-espera", resumo: "Quantos esperam por uma cirurgia ou uma consulta, há quanto tempo e em que hospital." },
           { href: "/emergencia-medica", nome: "Chamadas para o 112", icone: "emergencia-medica", resumo: "As chamadas de cada dia, os motivos e os meios que saem para a rua." },
           { href: "/internamentos", nome: "Internamentos", icone: "internamentos", resumo: "Porque se vai parar ao hospital: motivos, idades, meses e hospitais." },
           { href: "/medicamentos", nome: "Medicamentos", icone: "medicamentos", resumo: "Quanto custam, para que servem, os genéricos e as reações adversas." },
@@ -138,7 +143,7 @@ export function areas(): Area[] {
           { href: "/praias", nome: "Praias", icone: "praias", resumo: "As praias com Bandeira Azul, o mar de hoje e a qualidade da água." },
           { href: "/aguas-balneares", nome: "Águas balneares", icone: "aguas-balneares", resumo: "A qualidade da água de cada praia e rio na última época balnear." },
         ] },
-        { titulo: "Energia, ar e fogo", itens: [
+        { titulo: "Energia, ar, fogo e lixo", itens: [
           { href: "/eletricidade", nome: "Eletricidade", icone: "eletricidade", resumo: "De onde vem a eletricidade de cada mês: água, vento, sol, gás e o que se importa." },
           { href: "/centrais-eletricas", nome: "Centrais elétricas", icone: "centrais-eletricas", resumo: "Cada aerogerador, central solar e barragem no mapa, desde 1991." },
           { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Cada estação de medição, hora a hora, nas últimas 24 horas." },
@@ -146,6 +151,7 @@ export function areas(): Area[] {
           { href: "/emissoes-industriais", nome: "Emissões industriais", icone: "emissoes-industriais", resumo: "O CO₂ de cada central, fábrica e companhia aérea, no mapa e desde 2008." },
           { href: "/minas", nome: "Minas e pedreiras", icone: "minas", resumo: "Onde há minas e se procura lítio, as pedreiras, as minas antigas e as águas minerais." },
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
+          { href: "/lixo", nome: "O lixo que fazemos", icone: "lixo", resumo: "Quanto lixo faz cada concelho, o que vai no saco e o que acaba no aterro." },
         ] },
         { titulo: "Natureza", itens: [
           { href: "/areas-protegidas", nome: "Áreas protegidas", icone: "areas-protegidas", resumo: "Os parques, as reservas e os monumentos naturais: o mapa, o terreno, o fogo e os animais." },

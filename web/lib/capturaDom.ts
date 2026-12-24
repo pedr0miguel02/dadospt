@@ -283,6 +283,11 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
         const comTraco = lados.filter((l) => parseFloat(cs.getPropertyValue(`border-${l}-width`)) > 0);
         if (comTraco.length && comTraco.length < 4) comTraco.forEach((l) => css.push(`border-${l}-color:transparent`));
       }
+      // Uma fila que no ecrã cabe numa linha não pode partir-se na imagem por uma fração de píxel
+      if (/flex$/.test(cs.display) && cs.flexWrap === "wrap" && !cs.flexDirection.startsWith("column") && el.childElementCount > 1) {
+        const f = Array.from(el.children).map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
+        if (f.length > 1 && Math.max(...f.map((r) => r.top)) < Math.min(...f.map((r) => r.bottom))) css.push("flex-wrap:nowrap");
+      }
       novo.setAttribute("style", css.join(";"));
 
       // ::before e ::after
