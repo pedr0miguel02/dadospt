@@ -45,6 +45,8 @@
 @media (min-width: 880px) {
   /* O resultado acompanha a página enquanto se preenchem os campos */
   .sim-resultado { border-top: 0; padding: 28px 30px; align-self: start; position: sticky; top: calc(var(--cabecalho) + 56px); }
+  /* Com um gráfico ou mais campos por baixo, a toda a largura, o resultado não fica preso: ao descer, passava por cima deles */
+  .sim-resultado:has(~ *) { position: static; }
   .sim-painel:has(> .sim-campos) > .sim-campos { border-right: 1px solid var(--linha); }
 }
 /* O botão «Partilhar» no canto do resultado, ao lado da primeira linha, que encolhe para lhe dar lugar;
