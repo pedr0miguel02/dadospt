@@ -17,6 +17,11 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## O retrato ao meio do aro (24 de dezembro de 2026)
+
+- Na moeda do fio da história, o retrato ficava 4 píxeis abaixo do centro e 7 mais alto do que largo. O SVG do aro estava em linha, e o navegador deixa por baixo dele uma folga para o texto; o retrato, posicionado em percentagem, media-se por essa caixa mais alta. O aro passou a bloco e a moeda a quadrada (`aspect-ratio: 1`). Qualquer desenho com uma camada por cima tem de estar em bloco. O resto do site foi medido (uma ou duas páginas de cada tipo, em telemóvel e computador) e não tinha mais nenhum caso.
+- O mapa do site tinha um endereço sem página (`undefined`), de uma área do menu que não tem página própria. Já não entra.
+
 ## As notas, das apólices às aves, e os rostos ao centro (24 de dezembro de 2026)
 
 - **Retratos centrados**: a moeda do fio cortava a cabeça porque usava o meio do quadro. Cada retrato passou a ter três ficheiros em `public/historia/retratos`: o quadro (`<nome>.webp`), o grande (`-g`) e um recorte redondo (`-r`) à volta da cabeça, com a coroa ou o chapéu. Nos quadros, a cabeça ficou ao meio e com um tamanho parecido em todos. Nas fotografias da democracia em que o rosto não está ao centro, a posição está em `ROSTO` (`Moedas.tsx`).

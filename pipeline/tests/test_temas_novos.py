@@ -97,6 +97,12 @@ def test_historia_cada_euro_tem_imagem():
     assert {f.stem for f in (RAIZ / "web" / "public" / "historia" / "euros").glob("*.webp")} == set(m) | set(c) | {f"{x}-v" for x in c}
 
 
+def test_historia_o_retrato_fica_ao_meio_da_moeda():
+    # o aro em linha deixa uma folga por baixo e desce o retrato: tem de ser um bloco, dentro de uma caixa quadrada
+    css = (RAIZ / "web" / "app" / "historia-de-portugal" / "historia-de-portugal.css").read_text(encoding="utf-8")
+    assert re.search(r"\.hh-moeda \{[^}]*aspect-ratio: 1;", css) and re.search(r"\.hh-moeda > svg \{[^}]*display: block;", css)
+
+
 def test_historia_cada_nota_tem_imagem():
     from PIL import Image
     pasta = RAIZ / "web" / "public" / "historia" / "notas"
