@@ -24,7 +24,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Nomes**: 2024, 2025 e 2026 entram com os dez primeiros que o IRN divulgou à comunicação social no fim de cada ano (`recente` em `nomes.json`, em `RECENTE` no `preparar-nomes.py`), marcados como provisórios. O portal de dados da Justiça continua sem responder; quando voltar, ver se já tem os anos completos. O estendal (`Estendal.tsx`) mostra os dez de cada ano em babygros, com um bebé desenhado (`Bebe.tsx`) que também dá o ícone da página.
 - **Acidentes na estrada**: as luzes saíram; agora são autocarros vistos de cima, um por mês, com um lugar por pessoa que morreu (`Autocarros.tsx`). Nos outros agrupamentos, autocarros de 52 lugares.
 - **Do campo à mesa**: a mesa passou a mercearia (`Mesa.tsx`, desenhos em `Mercearia.tsx`): cada artigo é tudo o que se consome num ano, a cores a parte produzida cá e em sombra a que vem de fora. «Gastar» passou a «consumir». O «100 %» do gráfico saiu para fora da linha, onde já não tapa o último ponto.
-- **Lixo**: bandeiras na lista dos países. **Lista de espera**: a fila anda mais devagar (520 ms por mês, em vez de 150).
+- **Lixo**: bandeiras na lista dos países. **Lista de espera**: a fila anda mais devagar (800 ms por mês, em vez de 150).
 
 ## Listas de espera, estradas, nomes, lixo, turismo, campo e a História refeita (24 de dezembro de 2026)
 

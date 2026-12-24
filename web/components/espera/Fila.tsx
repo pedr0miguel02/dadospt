@@ -58,7 +58,7 @@ export function Fila({ meses, total, dentro }: { meses: string[]; total: number[
           <div data-fora><dt>Já passaram do prazo</dt><dd><Rolo texto={num(fora)} sempre /></dd></div>
         </dl>
       </div>
-      <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={520} rotulo="Mês" />
+      <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={800} rotulo="Mês" />
       <div className="esp-fila" ref={ref} style={{ height: H }} data-dica="Cada boneco são 1 000 pessoas" role="img" aria-label={`${num(total[k])} pessoas inscritas para cirurgia em ${mesLongo(meses[k])}; ${num(fora)} já passaram do prazo.`}>
         <canvas ref={tela} style={{ width: L, height: H }} />
         <svg className="esp-porta" viewBox="0 0 120 96" width={curta ? 58 : 118} height={curta ? 46.4 : 94.4} style={{ top: topo + 5 * F - (curta ? 46.4 : 94.4) }} aria-hidden="true"><path d="M6 96V30a8 8 0 0 1 8-8h22V10a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v12h22a8 8 0 0 1 8 8v66z" fill="#fff" /><path d="M55 10h10v8h8v10h-8v8H55v-8h-8V18h8z" fill="#f2593d" /><path d="M16 42h14v13H16zM90 42h14v13H90zM16 64h14v13H16zM90 64h14v13H90z" fill="#8db6fa" /><path d="M44 96V58a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v38z" fill="#0b2257" /><path d="M59 53h2v43h-2z" fill="#fff" /></svg>
