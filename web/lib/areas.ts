@@ -94,7 +94,7 @@ export function areas(): Area[] {
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "jovens-casa", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
           { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
-          { href: "/turismo", nome: "Turismo", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
+          { href: "/turismo", nome: "Quem nos visita", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
         ] },
         { titulo: "Justiça e segurança", itens: [
           { href: "/crime", nome: "Crime", icone: "crime", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },
@@ -136,14 +136,15 @@ export function areas(): Area[] {
           { href: "/meteorologia/lua", nome: "Lua", icone: "lua", resumo: "A fase de cada dia e as horas a que nasce e se põe." },
           { href: "/meteorologia/sismos", nome: "Sismos", icone: "sismo", resumo: "Os sismos dos últimos dias, com a magnitude e a intensidade." },
         ] },
-        { titulo: "Água", itens: [
+        { titulo: "Água e lixo", itens: [
           { href: "/agua-da-torneira", nome: "Água da torneira", icone: "agua-da-torneira", resumo: "Quanto custa em cada concelho, quanta se perde e se é segura." },
+          { href: "/lixo", nome: "O lixo que fazemos", icone: "lixo", resumo: "Quanto lixo faz cada concelho, o que vai no saco e o que acaba no aterro." },
           { href: "/rios", nome: "Rios e bacias", icone: "rios", resumo: "O caminho da água de qualquer sítio até ao mar, as bacias, as lagoas e o estado dos rios." },
           { href: "/albufeiras", nome: "Albufeiras", icone: "albufeira", resumo: "A água guardada nas barragens, bacia a bacia, semana a semana." },
           { href: "/praias", nome: "Praias", icone: "praias", resumo: "As praias com Bandeira Azul, o mar de hoje e a qualidade da água." },
           { href: "/aguas-balneares", nome: "Águas balneares", icone: "aguas-balneares", resumo: "A qualidade da água de cada praia e rio na última época balnear." },
         ] },
-        { titulo: "Energia, ar, fogo e lixo", itens: [
+        { titulo: "Energia, ar e fogo", itens: [
           { href: "/eletricidade", nome: "Eletricidade", icone: "eletricidade", resumo: "De onde vem a eletricidade de cada mês: água, vento, sol, gás e o que se importa." },
           { href: "/centrais-eletricas", nome: "Centrais elétricas", icone: "centrais-eletricas", resumo: "Cada aerogerador, central solar e barragem no mapa, desde 1991." },
           { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Cada estação de medição, hora a hora, nas últimas 24 horas." },
@@ -151,7 +152,6 @@ export function areas(): Area[] {
           { href: "/emissoes-industriais", nome: "Emissões industriais", icone: "emissoes-industriais", resumo: "O CO₂ de cada central, fábrica e companhia aérea, no mapa e desde 2008." },
           { href: "/minas", nome: "Minas e pedreiras", icone: "minas", resumo: "Onde há minas e se procura lítio, as pedreiras, as minas antigas e as águas minerais." },
           { href: "/incendios", nome: "Incêndios rurais", icone: "incendio", resumo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." },
-          { href: "/lixo", nome: "O lixo que fazemos", icone: "lixo", resumo: "Quanto lixo faz cada concelho, o que vai no saco e o que acaba no aterro." },
         ] },
         { titulo: "Natureza", itens: [
           { href: "/areas-protegidas", nome: "Áreas protegidas", icone: "areas-protegidas", resumo: "Os parques, as reservas e os monumentos naturais: o mapa, o terreno, o fogo e os animais." },
