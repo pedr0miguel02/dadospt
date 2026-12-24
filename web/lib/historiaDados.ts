@@ -6,6 +6,7 @@ import path from "node:path";
 
 import type { Achado } from "@/components/Analise";
 
+import { lerSerie } from "./dados";
 import { COMECO, type DadosHistoria, HOJE, type Monumento, num, REIS, relativo, TERRAS } from "./historia";
 
 const guarda = new Map<string, unknown>();
@@ -17,6 +18,12 @@ export const dadosHistoria = () => ler<DadosHistoria>("historia/historia.json");
 export const monumentos = () => ler<Monumento[]>("historia/monumentos.json") ?? [];
 export const mundoLinhas = () => ler<number[][]>("historia/mundo.json");
 /** Portugal inteiro em cada recenseamento, de 1864 a 2021: [ano, habitantes]. */
+/** Quanto se multiplicaram os preços desde cada ano até ao último completo: a inflação média anual do INE, ano a ano (a série começa em 1949). */
+export function precosDesde(): { ultimo: number; vezes: Record<number, number> } | null {
+  const o = (lerSerie("pt.precos.ipc.media12")?.observacoes ?? []).filter((x) => x.periodo.endsWith("-12") && x.valor !== null).map((x) => [Number(x.periodo.slice(0, 4)), x.valor as number] as const); if (!o.length) return null;
+  const vezes: Record<number, number> = {}; let v = 1; for (let i = o.length - 1; i >= 0; i--) { if (i < o.length - 1 && o[i + 1][0] !== o[i][0] + 1) break; vezes[o[i][0]] = Math.round(v * 1e4) / 1e4; v *= 1 + o[i][1] / 100; }
+  return { ultimo: o[o.length - 1][0], vezes };
+}
 export function censosPais(): [number, number][] {
   const d = ler<{ anos: number[]; lugares: Record<string, { p?: number[]; t?: number[] }> }>("temas/censos.json"); if (!d) return [];
   const l = (d.lugares as unknown as Record<string, Record<string, unknown>>).PT ?? Object.values(d.lugares)[0], s = Object.values(l).find((v) => Array.isArray(v) && v.length === d.anos.length && typeof v[0] === "number" && (v[0] as number) > 1e6) as number[] | undefined;

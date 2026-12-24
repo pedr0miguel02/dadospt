@@ -86,7 +86,8 @@ def test_historia_cada_rei_tem_retrato_com_autor():
     com = set(re.findall(r'(?:^\s*|[{,]\s)"?([a-z][a-z-]+)"?: (?:\{ a: |AMARAL|SUFRAGIO)', autores, re.M))
     pasta = RAIZ / "web" / "public" / "historia" / "retratos"
     assert {slug(n) for n in reis} | {"antonio"} <= com
-    assert com == {f.stem for f in pasta.glob("*.webp") if not f.stem.endswith("-g")} == {f.stem[:-2] for f in pasta.glob("*-g.webp")}
+    # cada um tem o quadro pequeno, o grande (-g) e o recorte redondo da moeda (-r), com o rosto ao centro
+    assert com == {f.stem for f in pasta.glob("*.webp") if f.stem[-2:] not in ("-g", "-r")} == {f.stem[:-2] for f in pasta.glob("*-g.webp")} == {f.stem[:-2] for f in pasta.glob("*-r.webp")}
 
 
 def test_historia_cada_euro_tem_imagem():
@@ -94,6 +95,25 @@ def test_historia_cada_euro_tem_imagem():
     c, m = (re.findall(r'\{ id: "(\w+)"', b) for b in t.split("export const COMEMORATIVAS"))
     assert len(c) == 8 and len(m) > 35 and m == sorted(m)
     assert {f.stem for f in (RAIZ / "web" / "public" / "historia" / "euros").glob("*.webp")} == set(m) | set(c) | {f"{x}-v" for x in c}
+
+
+def test_historia_cada_nota_tem_imagem():
+    from PIL import Image
+    pasta = RAIZ / "web" / "public" / "historia" / "notas"
+    antigas, euros = (RAIZ / "web" / "lib" / "historiaNotas.ts").read_text(encoding="utf-8").split("export const EUROS")
+    notas = re.findall(r'\{ id: "([\w-]+)", r: ([\d.]+), (?:rasgada: true, )?a: (\d{4}).*?(verso: true)?, \.{0,3}(?:NNC|PD|ULT|aut)', antigas)
+    assert len(notas) == 22 and [int(n[2]) for n in notas] == sorted(int(n[2]) for n in notas)
+    quer = {"%s%s" % (n[0], s) for n in notas for s in ("", "-p", *(("-v",) if n[3] else ()))}
+    valores = [int(v) for v in re.findall(r"\{ v: (\d+)", euros)]
+    assert valores == [5, 10, 20, 50, 100, 200, 500]
+    # a de 500 só existe na primeira série (a); a segunda (b) e a proposta da próxima (c) vão até aos 200
+    quer |= {f"e{v}{s}{lado}" for v in valores for s in ("a" if v == 500 else "abc") for lado in ("", "-v")}
+    assert {f.stem for f in pasta.glob("*.webp")} == quer
+    for id_, r, _, _ in notas:
+        w, h = Image.open(pasta / f"{id_}.webp").size
+        assert abs(w / h - float(r)) < 0.01, id_
+    # as notas em circulação não passam dos 72 pontos por polegada do BCE (a de 500 tem 160 mm, 454 píxeis)
+    assert all(Image.open(f).width <= 454 for f in pasta.glob("e*[0-9][ab]*.webp"))
 
 
 def test_nomes_os_dez_dos_anos_por_fechar():

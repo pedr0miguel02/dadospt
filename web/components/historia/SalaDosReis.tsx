@@ -9,7 +9,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { FOTOS } from "@/lib/fotos";
 import { anosDe, ANTONIO, type Governante, HOJE, retrato, RETRATOS } from "@/lib/historia";
 
-import { iniciais } from "./Moedas";
+import { iniciais, rosto } from "./Moedas";
 
 const GRUPOS: [number, string][] = [[1, "Primeira dinastia"], [2, "Dinastia de Avis"], [3, "Dinastia filipina"], [4, "Dinastia de Bragança"], [5, "Primeira República"], [6, "Ditadura"], [7, "Democracia"]];
 const chaveDe = (g: Governante) => `${g.n}${g.de}`, anos = (g: Governante) => (g.de === g.ate ? `${g.de}` : `${g.de}\u2011${g.ate > HOJE ? "hoje" : g.ate}`);
@@ -18,7 +18,7 @@ const commons = (f: string) => `https://commons.wikimedia.org/wiki/File:${encode
 function Quadro({ g, grande = false }: { g: Governante; grande?: boolean }) {
   const r = retrato(g), f = FOTOS[g.n], src = f ? `/fotos/pessoas/${f.ficheiro}.webp` : r ? `/historia/retratos/${r}${grande ? "-g" : ""}.webp` : null, [a, b] = iniciais(g.n);
   // eslint-disable-next-line @next/next/no-img-element
-  return <span className="hg-quadro">{src ? <img src={src} alt={grande ? `Retrato: ${g.n}` : ""} loading="lazy" width={grande ? 720 : 270} height={grande ? 960 : 360} /> : <span className="hg-sem"><b>{a}{b && ` ${b}`}</b></span>}</span>;
+  return <span className="hg-quadro">{src ? <img src={src} alt={grande ? `Retrato: ${g.n}` : ""} loading="lazy" width={grande ? 720 : 270} height={grande ? 960 : 360} style={f ? { objectPosition: `${Math.round((rosto(g.n) - 0.375) * 400)}% 0` } : undefined} /> : <span className="hg-sem"><b>{a}{b && ` ${b}`}</b></span>}</span>;
 }
 export function SalaDosReis({ governantes }: { governantes: Governante[] }) {
   const [q, setQ] = useState<"reis" | "presidentes">("reis"), reis = q === "reis", base = governantes.filter((g) => reis === g.d <= 4), corte = base.findIndex((g) => g.d === 3), l = reis ? [...base.slice(0, corte), ANTONIO, ...base.slice(corte)] : base;

@@ -9,6 +9,8 @@ import { Euros } from "@/components/historia/Euros";
 import { Fio } from "@/components/historia/Fio";
 import { Monumentos } from "@/components/historia/Monumentos";
 import { Mundo } from "@/components/historia/Mundo";
+import { NotasAntigas } from "@/components/historia/NotasAntigas";
+import { NotasEuro } from "@/components/historia/NotasEuro";
 import { Riqueza } from "@/components/historia/Riqueza";
 import { SalaDosReis } from "@/components/historia/SalaDosReis";
 import { Territorio } from "@/components/historia/Territorio";
@@ -20,16 +22,17 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoHistoria } from "@/lib/cartoes/terra";
 import { dadosDemocracia } from "@/lib/democracia";
 import { CIDADES, DIA, type Governante, HOJE, PRESIDENTES, REIS } from "@/lib/historia";
-import { analiseHistoria, censosPais, dadosHistoria, monumentos } from "@/lib/historiaDados";
+import { analiseHistoria, censosPais, dadosHistoria, monumentos, precosDesde } from "@/lib/historiaDados";
 import { concelhos } from "@/lib/territorio";
 
 import "@/app/historias/historias.css";
 import "../parlamento/parlamento.css";
 import "./historia-de-portugal.css";
+import "./notas.css";
 
 export const metadata: Metadata = {
   title: "História de Portugal: nove séculos num fio",
-  description: "Puxe o fio de 1128 a hoje e passe por mais de cem acontecimentos. Os retratos dos reis, todas as bandeiras, moedas e notas verdadeiras, o território a crescer para sul, as constituições e 3500 monumentos no mapa.",
+  description: "Puxe o fio de 1128 a hoje e passe por mais de cem acontecimentos. Os retratos dos reis, todas as bandeiras, moedas verdadeiras, as notas de réis, escudos e euros, o território a crescer para sul, as constituições e 3500 monumentos no mapa.",
   alternates: { canonical: "/historia-de-portugal" },
 };
 /** O que ficou de cada Presidência em democracia: só factos com data. */
@@ -75,7 +78,9 @@ export default async function PaginaHistoria() {
         <Territorio etapas={d.etapas} cidades={cidades} />
         <Monumentos contorno={d.contorno} contagem={contagem} concelhos={nomes} />
         <Dinheiro />
+        <NotasAntigas precos={precosDesde()} />
         <Euros />
+        <NotasEuro />
         <Riqueza series={{ PRT: d.riqueza.PRT, GBR: d.riqueza.GBR, ESP: d.riqueza.ESP, FRA: d.riqueza.FRA, NLD: d.riqueza.NLD }} />
         <Mundo />
         <section aria-labelledby="hh-frases"><TituloSeccao id="hh-frases" fonte="Museu da Presidência da República, Projeto Maddison e Património Cultural, I. P.">O que os números mostram</TituloSeccao><Analise itens={analiseHistoria(d, m)} /></section>
