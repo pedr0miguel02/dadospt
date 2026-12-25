@@ -17,15 +17,13 @@ Fontes: NATO (nato.int); Nações Unidas (psdata.un.org e un.org/en/ga/contribut
 
 from __future__ import annotations
 
-import io
 import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import openpyxl
-
+from .folhas import Livro
 from .rede import Cliente, FonteIndisponivel, PedidoInvalido
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -52,9 +50,9 @@ def _codigo(celula) -> str | None:
     return PAISES_NATO.get(re.sub(r"[*†]|\s*\(.*$", "", str(celula or "")).strip())
 
 
-def tabela(folha, bloco: int = 0) -> tuple[list[int], dict[str, list]]:
+def tabela(linhas: list[list], bloco: int = 0) -> tuple[list[int], dict[str, list]]:
     """Os anos e, por país, os valores de um dos blocos de uma folha (cada folha tem um ou dois, um por baixo do outro)."""
-    linhas, cabecas = list(folha.iter_rows(values_only=True)), []
+    cabecas = []
     for i, r in enumerate(linhas):
         anos = [(j, int(str(x)[:4])) for j, x in enumerate(r) if re.fullmatch(r"(19|20)\d\d(\.0)?e?", str(x or ""))]
         if len(anos) > 5:
@@ -65,13 +63,13 @@ def tabela(folha, bloco: int = 0) -> tuple[list[int], dict[str, list]]:
     for r in linhas[inicio + 1:fim]:
         c = next((c for x in r[:2] if (c := _codigo(x))), None)
         if c and c not in saida:
-            saida[c] = [round(float(r[j]), 3) if isinstance(r[j], (int, float)) else None for j, _ in anos]
+            saida[c] = [round(float(r[j]), 3) if j < len(r) and isinstance(r[j], (int, float)) else None for j, _ in anos]
     return [a for _, a in anos], saida
 
 
 def ler_nato(conteudo: bytes, ano: int) -> dict:
-    livro = openpyxl.load_workbook(io.BytesIO(conteudo), read_only=False, data_only=True)
-    folha = lambda n: next(f for f in livro if f.title.strip().lower() == f"table {n}")  # noqa: E731
+    livro = Livro(conteudo)
+    folha = lambda n: list(livro.linhas(next(f for f in livro.folhas if f.strip().lower() == f"table {n}")))  # noqa: E731
     anos, pib = tabela(folha("3"))
     _, euros = tabela(folha("1"))
     _, habitante = tabela(folha("6"), 1)
@@ -156,10 +154,8 @@ def missoes(antes: list[dict], depois: list[dict]) -> dict:
     return {"meses": ordem, "series": {m: [meses[k][m] for k in ordem] for m in nomes}}
 
 
-def quota(conteudo: bytes) -> list[list]:
+def quota(linhas: list[list]) -> list[list]:
     """A percentagem do orçamento regular que coube a Portugal em cada ano."""
-    folha = openpyxl.load_workbook(io.BytesIO(conteudo), data_only=True).worksheets[0]
-    linhas = list(folha.iter_rows(values_only=True))
     pt = next(r for r in linhas if any(isinstance(x, str) and x.strip() == "Portugal" for x in r))
     saida = {}
     for r in linhas[:4]:        # os anos estão repartidos pelas primeiras linhas: as escalas de três anos ocupam uma coluna
@@ -194,7 +190,8 @@ def onu(cliente: Cliente, hoje: datetime) -> dict:
     paz = missoes(_linhas(cliente, "DPPADPO-UCPre2010", "Contributor:Portugal"), _linhas(cliente, "DPO-UCHISTORICAL", "contributing_country:Portugal"))
     pagina = cliente.obter(QUOTAS + "scale.shtml").texto
     ficheiro = re.search(r'href="([^"]*Scale of Assessments[^"]*\.xlsx)"', pagina)
-    escala = quota(cliente.obter(QUOTAS + ficheiro[1].replace(" ", "%20")).conteudo)
+    livro = Livro(cliente.obter(QUOTAS + ficheiro[1].replace(" ", "%20")).conteudo)
+    escala = quota(list(livro.linhas(next(iter(livro.folhas)))))
     if len(escala) < 60 or not all(0.05 < v < 2 for _, v in escala):
         raise ValueError("ONU: a quota de Portugal não se leu bem.")
     dia = hoje.date().isoformat()

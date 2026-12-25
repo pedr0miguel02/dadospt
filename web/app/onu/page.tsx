@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+
+import "@/app/historias/historias.css";
+import "@/app/edificios-da-uniao/edificios.css";
+import "@/components/organizacoes/organizacoes.css";
+import "./onu.css";
+
+import { IconeTema } from "@/components/IconeTema";
+import { Info } from "@/components/Info";
+import Link from "@/components/Ligacao";
+import { Conselho } from "@/components/onu/Conselho";
+import { Paz } from "@/components/onu/Paz";
+import { Quota } from "@/components/onu/Quota";
+import { Votos } from "@/components/onu/Votos";
+import { Casa } from "@/components/organizacoes/Casa";
+import { Dirigentes } from "@/components/organizacoes/Dirigentes";
+import { Ficha } from "@/components/organizacoes/Ficha";
+import { Pagina } from "@/components/Pagina";
+import { PartilharPagina } from "@/components/PartilharPagina";
+import { hojeLisboa } from "@/lib/calendario";
+import { cartaoOnu } from "@/lib/cartoes/mundo";
+import { MUDANCA, secretariosOnu, SEDE_ONU } from "@/lib/onu";
+import { dadosOnu, mesaDoConselho, pazPorPais, votacoesDaOnu } from "@/lib/onuDados";
+
+export const metadata: Metadata = {
+  title: "Portugal na ONU",
+  description: "Portugal nas Nações Unidas: quem dirige a organização, o lugar no Conselho de Segurança, como votou, os capacetes azuis portugueses desde 1992 e quanto paga.",
+  alternates: { canonical: "/onu" },
+};
+
+const ISO_VETO: Record<string, string> = { Rússia: "RU", "Estados Unidos": "US", "Reino Unido": "UK", China: "CN", França: "FR" };
+
+export default function Onu() {
+  const d = dadosOnu(), hoje = hojeLisboa(), mesa = mesaDoConselho(d, hoje), mandatos = votacoesDaOnu(d), interina = hoje >= MUDANCA, atual = mandatos.find((m) => mesa && m.nome.startsWith(String(mesa.ano))) ?? mandatos.find((m) => mesa && +m.nome.slice(0, 4) === mesa.ano - 1);
+  const dados = <a href="https://psdata.un.org/">Nações Unidas, Peace and Security Data Hub</a>;
+  return (
+    <Pagina>
+      <div className="pagina-org pagina-onu">
+        <div className="caminho-linha">
+          <nav aria-label="Localização" className="caminho"><Link href="/">Portugal</Link></nav>
+          <PartilharPagina cartao={cartaoOnu()} />
+        </div>
+        <header className="tema-cabeca">
+          <IconeTema tema="onu" tamanho={72} classe="tema-icone" />
+          <h1>Portugal na ONU</h1>
+          <p className="tema-resumo">Portugal entrou nas Nações Unidas a 14 de dezembro de 1955.</p>
+        </header>
+        <Ficha iso="un" daBandeira="das Nações Unidas" factos={[
+          ["Nasceu", "A 24 de outubro de 1945, com 51 países"], ["Hoje", "193 países, um voto para cada um na Assembleia Geral"],
+          ["Bandeira", <>O mapa do mundo visto do Polo Norte, entre dois ramos de oliveira, símbolo da paz<Info sobre="a bandeira">O emblema foi aprovado a 7 de dezembro de 1946 e a bandeira a 20 de outubro de 1947. O azul foi escolhido por oposição ao vermelho da guerra. O uso do emblema é reservado à ONU: aqui serve só para a identificar.</Info></>],
+          ["Hino", <>Não tem hino oficial<Info sobre="o hino">Em 1971 estreou‑se um Hino às Nações Unidas, com música de Pau Casals e poema de W. H. Auden, que nunca foi adotado como oficial.</Info></>],
+          ["Línguas", "Árabe, chinês, espanhol, francês, inglês e russo"],
+        ]}>Organização das Nações Unidas. Junta quase todos os países do mundo para manter a paz e resolver em conjunto o que nenhum resolve sozinho.</Ficha>
+        <Dirigentes id="secretario-geral" titulo="Quem dirige a ONU" lista={secretariosOnu(hoje)} fim={+hoje.slice(0, 4) + (+hoje.slice(5, 7) - 1) / 12 + 0.08}
+          abre={interina
+            ? <>Desde 1 de janeiro de 2027, Catherine Pollard, da Guiana, dirige a organização a título provisório{hoje < "2027-03-01" && ", até 28 de fevereiro"}. É a primeira mulher no cargo. Sucede ao português António Guterres, que lá esteve dez anos.</>
+            : <>O português António Guterres dirige a organização desde 2017 e sai a 31 de dezembro de 2026. No dia seguinte entra Catherine Pollard, da Guiana, a título provisório, até 28 de fevereiro. É a primeira mulher no cargo.</>}
+          info={<>O secretário‑geral é nomeado pela Assembleia Geral, por proposta do Conselho de Segurança, em regra por cinco anos. No fim de 2026, o Conselho não chegou a acordo sobre o sucessor de António Guterres e a Assembleia nomeou uma secretária‑geral interina.</>}
+          sobre={[
+            { nome: "Assembleia Geral", texto: <>É onde estão os 193 países. A sessão de 2026 e 2027 é presidida por Khalilur Rahman, do Bangladesh. A de 1995 e 1996 foi por um português, Diogo Freitas do Amaral.</> },
+            { nome: "Conselho de Segurança", texto: <>Quinze países, que decidem sobre a paz e a segurança. As suas decisões obrigam todos os outros.</> },
+            { nome: "Quem fala por Portugal", texto: <>O embaixador Rui Vinhas, desde junho de 2024.</> },
+          ]}
+          fonte={<>Fonte: Nações Unidas (<a href="https://www.un.org/sg/en/node/401498">secretários‑gerais</a>, <a href="https://press.un.org/en/2026/ga12821.doc.htm">nomeação de Catherine Pollard</a> e <a href="https://www.un.org/en/ga/president/81/">presidente da Assembleia</a>) e <a href="https://onu.missaoportugal.mne.gov.pt/">Missão de Portugal junto da ONU</a></>} />
+        {mesa && <Conselho mesa={mesa} hoje={hoje} mandato={(atual?.nome ?? String(mesa.ano)).replace("–", " e 20")} fonte={<>Fonte: {dados}</>} />}
+        <Votos mandatos={mandatos} vetos={Object.entries(d.vetos.por).sort((a, b) => b[1] - a[1]).map(([nome, n]) => [ISO_VETO[nome], nome === "Rússia" ? "Rússia e União Soviética" : nome, n])} total={d.vetos.total} fonte={<>Fonte: {dados}</>} />
+        <Paz dados={pazPorPais(d)} mortes={d.paz.mortes} fonte={<>Fonte: {dados}</>} />
+        <Quota quota={d.quota} hoje={+d.atualizado.slice(0, 4)} pago={d.pago ? { valor: (d.pago.dolares / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 }), dia: new Date(`${d.pago.dia}T12:00:00Z`).toLocaleDateString("pt-PT", { day: "numeric", month: "long" }) } : null} fonte={<>Fonte: Nações Unidas, <a href="https://www.un.org/en/ga/contributions/scale.shtml">escala de quotas</a> e <a href="https://www.un.org/en/ga/contributions/honourroll.shtml">quadro de honra</a></>} />
+        <Casa id="sede" titulo="A sede, em Nova Iorque" sede={SEDE_ONU} texto="Fica em Manhattan, à beira do rio, mas é território internacional: o terreno é da própria ONU e não dos Estados Unidos."
+          factos={[["Torre do Secretariado", "39 andares, de 1950"], ["Sala da Assembleia Geral", "1952"], ["Terreno", "Comprado com 8,5 milhões de dólares oferecidos por John D. Rockefeller Jr."], ["Projeto", "Uma equipa de arquitetos de vários países, dirigida por Wallace Harrison"]]}
+          fonte={<>Fontes: <a href="https://www.un.org/sites/un2.un.org/files/23-00051d_vs_factsheet_headquarters.pdf">Nações Unidas</a>; modelo em três dimensões da <a href="https://opendata.cityofnewyork.us/">cidade de Nova Iorque</a> e fotografia aérea do <a href="https://gis.ny.gov/">estado de Nova Iorque</a>, de que o Lusómetro fez a maquete</>} />
+      </div>
+    </Pagina>
+  );
+}

@@ -10,6 +10,7 @@ import { CIDADES, EDIFICIOS } from "../edificios";
 import { numero } from "../formato";
 import { NOMES_NATO } from "../nato";
 import { dadosNato } from "../natoDados";
+import { dadosOnu, pazPorPais } from "../onuDados";
 import { dadosMigracoes, isoDe } from "../migracoes";
 import { CPLP, dadosMundo } from "../mundo";
 import { fichaPais, indicadoresParaPaises, lugarBom, numerosPais } from "../paises";
@@ -98,6 +99,16 @@ export function cartaoNato(): CartaoPartilha {
     ficheiro: "portugal-na-nato",
     visual: { tipo: "barras", coluna: "% do PIB", itens },
   };
+}
+
+/** Portugal na ONU: os mandatos no Conselho de Segurança, os votos, os capacetes azuis e a quota (sem o emblema da ONU, de uso reservado). */
+export function cartaoOnu(): CartaoPartilha {
+  const d = dadosOnu(), paz = pazPorPais(d), fim = paz.meses.length - 1, agora = paz.grupos.reduce((s, g) => s + g.valores[fim], 0), hoje = +d.atualizado.slice(0, 4), q = d.quota.find(([a]) => a === hoje)?.[1] ?? d.quota.at(-1)![1], mandatos = d.conselho.anos.filter((a) => !d.conselho.anos.includes(a - 1)).map((a) => `${a}–${String(a + 1).slice(2)}`);
+  const itens: ItemNumero[] = [
+    { rotulo: "Membro desde", valor: "1955", detalhe: "Entrou a 14 de dezembro" }, { rotulo: "Mandatos no Conselho de Segurança", valor: String(mandatos.length), detalhe: mandatos.join(", ") },
+    { rotulo: "Capacetes azuis portugueses", valor: numero(agora, 0), detalhe: `Em ${periodoLongo(paz.meses[fim], "mensal")}` }, { rotulo: "Parte do orçamento da ONU", valor: numero(q, 3), sufixo: "%", detalhe: `Quota de Portugal em ${hoje}` },
+  ];
+  return { titulo: "Portugal na ONU", subtitulo: "Portugal nas Nações Unidas, em quatro números.", fonte: "Fonte: Nações Unidas, dados abertos e Secretariado", endereco: "lusometro.pt/onu", ficheiro: "portugal-na-onu", visual: { tipo: "numeros", colunas: 2, itens } };
 }
 
 /** Os jovens e a casa: quantos vivem com os pais, a idade a que saem e o regime de ocupação das famílias jovens. */

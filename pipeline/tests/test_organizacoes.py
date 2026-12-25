@@ -1,10 +1,8 @@
 """Portugal na NATO e na ONU: a leitura das tabelas em Excel e dos dados abertos, e os ficheiros que o site usa."""
-import io
 import json
 import re
 from pathlib import Path
 
-import openpyxl
 import pytest
 
 from pipeline import organizacoes as o
@@ -14,9 +12,9 @@ DADOS = Path(__file__).resolve().parents[2] / "data" / "organizacoes"
 
 
 def test_tabela_le_os_dois_blocos_e_ignora_as_notas():
-    f = openpyxl.Workbook().active
-    f.append(["Table 6"]); f.append([None, *range(2014, 2025), "2025e"]); f.append(["Portugal*", *[1.0] * 12]); f.append(["NATO Europe and Canada†", *[2.0] * 11, None])
-    f.append([None, *range(2014, 2025), "2025e"]); f.append(["Portugal", *[300.4567] * 12]); f.append(["Notas: Portugal", "x"])
+    # Como as dá pipeline.folhas: os números com casas decimais e as linhas só até à última célula preenchida
+    cabeca = [None, *map(float, range(2014, 2025)), "2025e"]
+    f = [["Table 6"], cabeca, ["Portugal*", *[1.0] * 12], ["NATO Europe and Canada†", *[2.0] * 11], cabeca, ["Portugal", *[300.4567] * 12], ["Notas: Portugal", "x"]]
     anos, a = o.tabela(f)
     assert anos == list(range(2014, 2026)) and a["PT"] == [1.0] * 12 and a["aliados"][-1] is None
     assert o.tabela(f, 1)[1] == {"PT": [300.457] * 12}
@@ -46,10 +44,7 @@ def test_missoes_somam_homens_e_mulheres_por_mes():
 
 
 def test_quota_reparte_as_escalas_pelos_anos():
-    livro = openpyxl.Workbook(); f = livro.active
-    f.append(["Member State", 1956, 2025]); f.append([None, 1957, 2026]); f.append([None, None, 2027]); f.append([None, None, None]); f.append(["Portugal", 0.25, 0.328])
-    b = io.BytesIO(); livro.save(b)
-    assert o.quota(b.getvalue()) == [[1956, 0.25], [1957, 0.25], [2025, 0.328], [2026, 0.328], [2027, 0.328]]
+    assert o.quota([["Member State", 1956.0, 2025.0], [None, 1957.0, 2026.0], [None, None, 2027.0], ["Portugal", 0.25, 0.328]]) == [[1956, 0.25], [1957, 0.25], [2025, 0.328], [2026, 0.328], [2027, 0.328]]
 
 
 def test_quadro_de_honra():

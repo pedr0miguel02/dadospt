@@ -18,6 +18,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: Portugal na ONU
+
+- **`/onu`** (`app/onu/`, `components/onu/`, prefixo `ou-`, e o que é comum em `components/organizacoes/`): a bandeira e o essencial, os
+  secretários-gerais, a mesa do Conselho de Segurança em 2027 (roda um lugar por mês, com quem preside ao centro), as 294 votações de
+  Portugal uma a uma, os vetos desde 1946, os capacetes azuis portugueses mês a mês desde 1992, a quota e a maquete da sede.
+- **Tudo o que são números vem sozinho** de `data/organizacoes/onu.json`: as votações do mandato de 2027 e 2028 aparecem à medida que a ONU as
+  publica. Os assuntos vêm em inglês e traduzem-se em `ASSUNTOS` (`lib/onu.ts`); um assunto novo aparece em inglês até lá se juntar.
+- **Muda por data**: até 31 de dezembro de 2026 dirige António Guterres; a 1 de janeiro de 2027 passa a Catherine Pollard, interina até 28 de
+  fevereiro. Quando for nomeado o sucessor, é preciso juntá-lo em `secretariosOnu` (a issue das falhas avisa a 22 de fevereiro).
+- **Limites dos dados**: das propostas que caíram, a ONU só publica em aberto as posteriores a 1992. As votações da Assembleia Geral ficam de
+  fora: a Biblioteca Digital da ONU não permite a leitura automática.
+- O emblema da ONU é de uso reservado: a bandeira só identifica a organização na página e não entra nas imagens do Lusómetro com quatro números.
+- O pipeline lê os Excel com `folhas.Livro`, e não com `openpyxl`, que não faz parte das dependências do projeto.
+
 ## 25 de dezembro de 2026: Portugal na NATO
 
 - **`/nato`** (`app/nato/`, `components/nato/`, prefixo `nt-`; o que é comum à página da ONU está em `components/organizacoes/`, prefixo
