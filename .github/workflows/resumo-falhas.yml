@@ -73,6 +73,8 @@ jobs:
               ("parlamento/orcamento.json", "atualizado", 3, "Parlamento (alterações ao Orçamento)"),
               ("parlamento/europeu.json", "atualizado", 5, "Parlamento Europeu (eurodeputados portugueses e votações)"),
               ("parlamento/diario-republica.json", "atualizado", 7, "Diário da República"),
+              ("organizacoes/nato.json", "lido", 7, "NATO (despesa em defesa)"),
+              ("organizacoes/onu.json", "lido", 7, "ONU (Conselho de Segurança, missões de paz e quota)"),
               ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
               ("contratos/lupa.json", "atualizado", 21, "Contratos à lupa (Portal BASE)"),
               ("contratos/concursos.json", "atualizado", 21, "Concursos abertos (Portal BASE)"),
@@ -134,8 +136,17 @@ jobs:
                   continue
               if agora - quando > timedelta(days=dias):
                   paradas.append(f"| {nome} | `{ficheiro}` | {quando:%Y-%m-%d} | {dias} dias |")
+          # Cargos com fim à vista, escritos à mão no site: a partir desta data, confirmar e mudar a data (ou tirar a linha)
+          REVER = [
+              ("2027-01-19", "Presidente do Parlamento Europeu (eleição a meio da legislatura): web/lib/edificios.ts"),
+              ("2027-02-22", "Secretário-geral da ONU (Catherine Pollard é interina até 28 de fevereiro de 2027): web/lib/onu.ts"),
+              ("2027-05-24", "Presidente do Conselho Europeu (fim do mandato): web/lib/edificios.ts"),
+              ("2028-09-24", "Secretário-geral da NATO (fim do mandato): web/lib/nato.ts"),
+              ("2030-12-01", "Ordem das presidências do Conselho da União depois de 2030: web/lib/presidenciaUE.ts"),
+          ]
+          rever = [f"- {quem} (desde {dia})" for dia, quem in REVER if f"{agora:%Y-%m-%d}" >= dia]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"total={len(linhas) + len(paradas)}\n")
+              f.write(f"total={len(linhas) + len(paradas) + len(rever)}\n")
           corpo = (
               f"Séries que falham há 3 dias ou mais ({agora:%Y-%m-%d}): **{len(linhas)}**.\n\n"
               "As páginas continuam a mostrar o último valor bom destas séries. As séries principais "
@@ -144,6 +155,7 @@ jobs:
               + "\n".join(linhas) + "\n\n"
               + f"Outras recolhas paradas: **{len(paradas)}**.\n\n"
               + "| Recolha | Ficheiro | Última leitura | Prazo |\n|---|---|---|---|\n" + "\n".join(paradas) + "\n"
+              + (f"\nCargos por confirmar: **{len(rever)}**.\n\n" + "\n".join(rever) + "\n" if rever else "")
           )
           open("resumo.md", "w", encoding="utf-8").write(corpo)
           FIM
@@ -164,7 +176,7 @@ jobs:
               gh issue comment "$numero" --body-file resumo.md
             fi
           elif [ -n "$numero" ]; then
-            gh issue close "$numero" --comment "Já não há séries nem recolhas paradas."
+            gh issue close "$numero" --comment "Já não há séries nem recolhas paradas, nem cargos por confirmar."
           else
             echo "Sem falhas a assinalar."
           fi

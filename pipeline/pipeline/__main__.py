@@ -101,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
     pa.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
     pe = sub.add_parser("parlamento-europeu", help="eurodeputados portugueses e votações nominais (dados abertos do Parlamento Europeu)")
     pe.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
+    og = sub.add_parser("organizacoes", help="Portugal na NATO (despesa em defesa) e na ONU (Conselho de Segurança, missões de paz e quota)")
+    og.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
     ct = sub.add_parser("contratos", help="contratos públicos do Portal BASE (dados.gov.pt), em totais por ano")
     ct.add_argument("--forcar", action="store_true", help="lê de novo todos os anos, mesmo os que não mudaram")
     fu = sub.add_parser("fundos", help="fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais")
@@ -160,6 +162,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "parlamento-europeu":
         from .parlamento_europeu import recolher as recolher_europeu
         recolher_europeu(forcar=args.forcar)
+        return 0
+
+    if args.comando == "organizacoes":
+        from .organizacoes import recolher as recolher_organizacoes
+        recolher_organizacoes(forcar=args.forcar)
         return 0
 
     if args.comando == "contratos":

@@ -124,6 +124,8 @@ jobs:
           # Parlamento Europeu (dados abertos do PE): os eurodeputados portugueses e as votações nominais, no máximo
           # uma leitura por dia; das sessões, só as novas e as dos últimos dias.
           python -m pipeline parlamento-europeu || echo "::warning::A recolha dos dados do Parlamento Europeu falhou; fica a versão anterior."
+          # NATO (despesa em defesa) e ONU (Conselho de Segurança, missões de paz e quota): no máximo uma leitura por dia.
+          python -m pipeline organizacoes || echo "::warning::A recolha dos dados da NATO e da ONU falhou; fica a versão anterior."
           # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
           # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
           python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."

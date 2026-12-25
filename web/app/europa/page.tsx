@@ -6,12 +6,16 @@ import { Analise } from "@/components/Analise";
 import { Retrato } from "@/components/europa/Retrato";
 import { Info } from "@/components/Info";
 import { MapaEuropa } from "@/components/MapaEuropa";
+import { Uniao } from "@/components/uniao/Uniao";
 import { Pagina } from "@/components/Pagina";
 import { RankingEuropa } from "@/components/RankingEuropa";
 import { RiquezaDesigualdade } from "@/components/RiquezaDesigualdade";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import { dispersaoRiquezaDesigualdade, indicadoresEuropeus } from "@/lib/dados";
+import { edificio } from "@/lib/edificios";
+import { hojeLisboa } from "@/lib/calendario";
 import { PAISES_UE } from "@/lib/paisesUE";
+import { fichaPais } from "@/lib/paises";
 import { analiseRetrato, retratoEuropa } from "@/lib/retratoEuropa";
 import { TEMAS } from "@/lib/temas";
 
@@ -19,7 +23,9 @@ import { cartaoEuropa } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
+import "../historias/historias.css";
 import "./europa.css";
+import "./uniao.css";
 
 export const metadata: Metadata = {
   title: "Portugal na Europa",
@@ -35,6 +41,8 @@ export default function Europa() {
   const lista = [...indicadoresEuropeus()].sort((a, b) => (ordemTema.get(a.tema) ?? 99) - (ordemTema.get(b.tema) ?? 99));
   const dispersao = dispersaoRiquezaDesigualdade();
   const retrato = retratoEuropa();
+  // Os nomes vêm da página dos edifícios: mudam num sítio só
+  const presidentes = ([["berlaymont", "DE", "Comissão Europeia"], ["europa", "PT", "Conselho Europeu"], ["weiss", "MT", "Parlamento Europeu"]] as const).map(([id, pais, cargo]) => ({ cargo, pais, nome: edificio(id).preside.nome, url: edificio(id).preside.url }));
   return (
     <Pagina>
       <div className="pagina-europa">
@@ -56,6 +64,7 @@ export default function Europa() {
           </header>
           <MapaEuropa />
         </div>
+        <Uniao presidentes={presidentes} doEuro={PAISES_UE.filter((p) => fichaPais(p.codigo)?.euro).length} hoje={hojeLisboa()} />
         <section className="europa-paises" aria-labelledby="europa-paises-titulo">
           <TituloSeccao id="europa-paises-titulo">Os 27 Estados-{"\u2060"}membros</TituloSeccao>
           <ul>

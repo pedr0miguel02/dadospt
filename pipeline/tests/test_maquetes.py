@@ -7,12 +7,14 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parents[2] / "web"
 PASTA = WEB / "public" / "maquetes"
 MAQUETES = json.loads((WEB / "lib" / "maquetes.json").read_text(encoding="utf-8"))
+# As sedes da NATO, em Bruxelas, e da ONU, em Nova Iorque: têm página própria, fora da dos edifícios da União
+SEDES = {"nato", "novaiorque"}
 EDIFICIOS = (WEB / "lib" / "edificios.ts").read_text(encoding="utf-8")
 
 
 def test_cada_edificio_tem_maquete_e_recorte():
     ids = re.findall(r'\{ id: "(\w+)", nome', EDIFICIOS)
-    assert len(ids) == 7 and set(ids) == set(MAQUETES)
+    assert len(ids) == 7 and set(ids) == set(MAQUETES) - SEDES
     for i, (larg, alt) in zip(ids, re.findall(r"recorte: \[(\d+), (\d+)\]", EDIFICIOS)):
         d = (PASTA / f"{i}-recorte.webp").read_bytes()
         assert d[12:16] == b"VP8X"

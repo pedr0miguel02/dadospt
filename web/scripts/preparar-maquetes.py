@@ -137,8 +137,10 @@ ESTILOS = {
 }
 
 
-def desenhado(nome, partes):
-    """`partes`: (estilo ou regra, polígonos). As faces deitadas levam a fotografia aérea, as de pé um ladrilho."""
+def desenhado(nome, partes, telhado=None, rumo=0.0):
+    """`partes`: (estilo ou regra, polígonos). As faces deitadas levam a fotografia aérea, ou o ladrilho `telhado` alinhado pelo `rumo`
+    (graus); as de pé, um ladrilho."""
+    eixo = np.array([[np.cos(np.radians(rumo)), np.sin(np.radians(rumo))], [-np.sin(np.radians(rumo)), np.cos(np.radians(rumo))]])
     todos = np.vstack([r[0] for _, ps in partes for r in ps])
     a, b, grupos = todos.min(0), todos.max(0), {}
     origem, caixa = np.array([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a[2]]), [a[0] - 4, a[1] - 4, b[0] + 4, b[1] + 4]
@@ -153,7 +155,7 @@ def desenhado(nome, partes):
             n /= np.linalg.norm(n)
             if abs(n[2]) > 0.35:
                 if n[2] > 0 or c[:, 2].mean() >= a[2] + 3:
-                    juntar("telhado", t, np.stack([(t[..., 0] - caixa[0]) / (caixa[2] - caixa[0]), (t[..., 1] - caixa[1]) / (caixa[3] - caixa[1])], -1))
+                    juntar(telhado, t, t[..., :2] @ eixo.T) if telhado else juntar("telhado", t, np.stack([(t[..., 0] - caixa[0]) / (caixa[2] - caixa[0]), (t[..., 1] - caixa[1]) / (caixa[3] - caixa[1])], -1))
                 continue
             d = np.array([-n[1], n[0]]) / np.hypot(n[0], n[1])
             u = c[:, :2] @ d

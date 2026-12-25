@@ -18,6 +18,22 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: a União Europeia num relance, e os dados da NATO e da ONU
+
+- **`/europa`, bloco «A União Europeia»** (`components/uniao/Uniao.tsx`, `app/europa/uniao.css`, prefixo `uni-`): o fundo é a própria
+  bandeira (azul #039, doze estrelas #fc0). O botão ao centro toca o Hino à Alegria com Web Audio (`lib/hinoUE.ts`: 62 notas do tema de
+  Beethoven, no domínio público; não é a gravação oficial) e cada nota acende uma estrela. Só há som quando se carrega; para quando a
+  página fica escondida. Ao lado: bandeira, hino, lema, Dia da Europa, moeda (o número de países do euro vem de `paises.json`) e quem preside.
+  Os três presidentes vêm de `lib/edificios.ts`; a presidência rotativa muda sozinha por data (`lib/presidenciaUE.ts`, Decisão (UE)
+  2016/1316, até ao fim de 2030). O título vem antes da bandeira no código (com `order` no CSS): a imagem de partilha deixa de fora o que
+  está antes do título.
+- **`python -m pipeline organizacoes`** (todos os dias, em `dados.yml`): `data/organizacoes/nato.json` (Excel anual da NATO) e
+  `data/organizacoes/onu.json` (dados abertos de `api.psdata.un.org`, escala das quotas e quadro de honra). Servem as páginas da NATO e da ONU.
+- **Maquetes das sedes** da NATO (Bruxelas) e da ONU (Nova Iorque): `web/scripts/preparar-maquetes-mundo.py`. O telhado da NATO é desenhado,
+  porque a fotografia aérea oficial está desfocada por segurança.
+- **Cargos por confirmar**: `resumo-falhas.yml` abre a issue quando se aproxima o fim de um mandato escrito à mão (Parlamento Europeu em
+  janeiro de 2027, ONU em fevereiro de 2027, Conselho Europeu em maio de 2027, NATO em setembro de 2028).
+
 ## 25 de dezembro de 2026: todas as votações do Parlamento Europeu e a procura no texto das propostas
 
 - A lista de `/parlamento-europeu` só tinha as votações de textos inteiros: faltavam as propostas de rejeição, as aberturas de
