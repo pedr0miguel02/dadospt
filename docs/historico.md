@@ -33,6 +33,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **ONU numa só página**: `/onu/votacoes` passou a secção de `/onu` (`#votacoes`, com `?q=` e `?voto=`), e o endereço antigo redireciona (`web/vercel.json`).
   A lista só se descarrega quando a secção se aproxima. O círculo de raios abre a lista no ano escolhido (evento `onu:ano`).
 - **`/emprego-publico`**: «Quem entra e quem sai» com a legenda por cima das figuras e a explicação no «i».
+- **Ligações a secções** (`components/AncoraFirme.tsx`): no telemóvel, quem abria uma ligação partilhada (`/onu#votacoes`, `/pisa#ps-pauta`) parava umas
+  secções acima, porque os gráficos de cima ainda estavam a ganhar altura. Agora a secção fica no lugar até a pessoa mexer na página.
 - **Um ícone por página**: Método de Hondt, Presidente da República, Presidenciais, Autárquicas e as comparações de territórios repetiam ou imitavam o desenho
   de outra página.
 

@@ -3,6 +3,7 @@ import "./globals.css";
 import "@/components/baseDados/baseDados.css";
 
 import { Estatisticas } from "@/components/Estatisticas";
+import { AncoraFirme } from "@/components/AncoraFirme";
 import { AtualizarVersao } from "@/components/AtualizarVersao";
 import type { Metadata, Viewport } from "next";
 
@@ -57,6 +58,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <AtualizarVersao />
         <Dica />
         <Movimento />
+        <AncoraFirme />
       </body>
     </html>
   );
