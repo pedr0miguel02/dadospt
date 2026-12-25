@@ -49,7 +49,7 @@ export default function PaginaEuropeu() {
           </p>
         </header>
         <Sala meps={d.meps} lugares={r.lugares} total={r.total} medias={r.medias} />
-        <Textos iniciais={textos.slice(0, 8)} total={textos.length} meps={d.meps} grupos={d.grupos} />
+        <Textos iniciais={textos.slice(0, 8)} total={textos.length} nominais={r.nominais} meps={d.meps} grupos={d.grupos} />
         <Cidades pares={paresCidades(d)} desde={dataLonga(r.desde)} />
         <Assuntos resumo={r} nomes={d.comissoesNomes} partidos={partidos} />
         <Decidiram votos={decididas()} nominais={r.nominais} />

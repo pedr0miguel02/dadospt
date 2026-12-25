@@ -7,11 +7,11 @@ import path from "node:path";
 import type { Achado } from "@/components/Analise";
 
 import { lerDados } from "./estradasDados";
-import { dec, type DadosEuropeu, type Eurodeputado, maioria, num, par, parComissao, partidoPE, PARTIDOS_PE, pct, pct0, slugMep, type SiglaPT, type TextoVotado, type TipoTexto } from "./europeu";
+import { chaveTexto, dec, type DadosEuropeu, type Eurodeputado, maioria, num, par, parComissao, partidoPE, PARTIDOS_PE, type Passo, pct, pct0, slugMep, type PontoVotado, type SiglaPT, type TextoVotado, type TipoTexto } from "./europeu";
 import { dadosParlamento } from "./parlamento";
 import { votosDesenho } from "./votosParlamento";
 
-type LinhaVoto = [sessao: number, texto: number, ref: string, autor: string, f: number, c: number, a: number, ok: 0 | 1, absoluta: 0 | 1, pos: string, leal: string, grupos: [number, number, number][] | null];
+type LinhaVoto = [sessao: number, texto: number, ref: string, autor: string, f: number, c: number, a: number, ok: 0 | 1, absoluta: 0 | 1, pos: string, leal: string, grupos: [number, number, number][] | null, passo: Passo | ""];
 type Pergunta = [id: string, data: string, titulo: string, quem: number[], respondida: 0 | 1];
 type Relatorio = [doc: string, data: string, titulo: string, quem: number[], comissao: string];
 interface Votos { tipos: Record<string, string>; relatorios: { comissao: Record<string, string>; minhas: Relatorio[] }; perguntas: { minhas: Pergunta[] }; sessoes: [data: string, local: "E" | "B", n: number, pos: string][]; textos: [titulo: string, doc: string | null, proc: string | null][]; votos: LinhaVoto[] }
@@ -28,22 +28,36 @@ export function dadosEuropeu(): DadosEuropeu | null {
 }
 
 let textos: TextoVotado[] | null = null;
-/** Os textos votados por inteiro, do mais recente para o mais antigo. */
+/** As votações que se veem uma a uma, da mais recente para a mais antiga: as de um texto inteiro e os passos à parte (abrir negociações, rejeitar, urgência…).
+ *  Uma rejeição ou um adiamento que não passaram, num dia em que o texto inteiro também foi a votos, ficam só na lista das votações desse texto. */
 export function textosVotados(): TextoVotado[] {
   if (textos) return textos;
   const v = votos(); if (!v) return [];
+  const k = (l: LinhaVoto) => chaveTexto(v.textos[l[1]][0], v.textos[l[1]][1]), inteiros = new Set(v.votos.flatMap((l) => (l[12] === "T" ? [`${l[0]}|${k(l)}`] : []))), quantas = new Map<string, number>();
+  for (const l of v.votos) quantas.set(k(l), (quantas.get(k(l)) ?? 0) + 1);
+  // Dois passos iguais no mesmo dia (rejeitar o texto no princípio e no fim): a 1.ª e a 2.ª votação
+  const passos = new Map<string, number>(), mesmos = new Map<string, number>(), kp = (l: LinhaVoto) => `${l[0]}|${k(l)}|${l[12]}`;
+  for (const l of v.votos) if (l[12]) mesmos.set(kp(l), (mesmos.get(kp(l)) ?? 0) + 1);
   return (textos = v.votos.flatMap((l): TextoVotado[] => {
-    if (!l[11]) return [];
-    const [titulo, doc, proc] = v.textos[l[1]], censura = /moção de censura/i.test(titulo);
-    return [[v.sessoes[l[0]][0], titulo, doc, censura ? "censura" : TIPO[v.tipos[proc ?? ""]] ?? "outro", l[4], l[5], l[6], l[7], l[9], l[11]]];
+    if (!l[11] || !l[12] || ((l[12] === "R" || l[12] === "D") && !l[7] && inteiros.has(`${l[0]}|${k(l)}`))) return [];
+    const n = (passos.get(kp(l)) ?? 0) + 1; passos.set(kp(l), n);
+    const [titulo, doc, proc] = v.textos[l[1]], censura = l[12] === "T" && /moção de censura/i.test(titulo);
+    // Os documentos C são os que chegam da Comissão ou do Conselho; nas urgências ainda não trazem o processo
+    return [[v.sessoes[l[0]][0], titulo, doc, censura ? "censura" : TIPO[v.tipos[proc ?? ""]] ?? (doc?.startsWith("C10") ? "lei" : "outro"), l[4], l[5], l[6], l[7], l[9], l[11], l[12], l[12] === "P" ? l[2] : l[12] !== "T" && mesmos.get(kp(l))! > 1 ? `${n}.ª` : "", l[8], quantas.get(k(l))!]];
   }).reverse());
+}
+/** Todas as votações de cada texto que teve mais do que uma, pela ordem em que se fizeram. */
+export function pontosVotados(): Record<string, PontoVotado[]> {
+  const v = votos(), r: Record<string, PontoVotado[]> = {}; if (!v) return r;
+  for (const l of v.votos) (r[chaveTexto(v.textos[l[1]][0], v.textos[l[1]][1])] ??= []).push([v.sessoes[l[0]][0], l[2], l[3], l[4], l[5], l[6], l[7], l[9]]);
+  return Object.fromEntries(Object.entries(r).filter(([, x]) => x.length > 1));
 }
 
 /** Os dias com votações nominais, do mais antigo para o mais recente: `b` quando foi em Bruxelas. */
 export const sessoesEuropeias = () => (votos()?.sessoes ?? []).map(([data, l, n]) => ({ data, b: l === "B", n }));
 /** As vezes em que uma lei (processo legislativo ordinário) foi a votos por inteiro, quantas foram em Estrasburgo e quantas passaram. */
 export function votacoesDeLeis() {
-  const v = votos(), l = (v?.votos ?? []).filter((x) => x[11] && v!.tipos[v!.textos[x[1]][2] ?? ""] === "COD");
+  const v = votos(), l = (v?.votos ?? []).filter((x) => x[12] === "T" && v!.tipos[v!.textos[x[1]][2] ?? ""] === "COD");
   return { total: l.length, estrasburgo: l.filter((x) => v!.sessoes[x[0]][1] === "E").length, aprovadas: l.filter((x) => x[7]).length };
 }
 
@@ -69,7 +83,7 @@ export function relatoriosPT(d: DadosEuropeu): RelatorioPT[] {
 /** O que só interessa à página de um eurodeputado. */
 export function detalheMep(d: DadosEuropeu, m: Eurodeputado) {
   const v = votos()!, i = d.meps.indexOf(m);
-  const diferente = v.votos.flatMap((l) => (l[11] && l[10][i] === "0" ? [{ data: v.sessoes[l[0]][0], titulo: v.textos[l[1]][0], doc: v.textos[l[1]][1], voto: l[9][i] as "F" | "C" | "A", ok: l[7], grupo: grupoVotou(l[11]![d.grupos.indexOf(m.grupo)]) }] : [])).reverse();
+  const diferente = v.votos.flatMap((l) => (l[12] === "T" && l[11] && l[10][i] === "0" ? [{ data: v.sessoes[l[0]][0], titulo: v.textos[l[1]][0], doc: v.textos[l[1]][1], voto: l[9][i] as "F" | "C" | "A", ok: l[7], grupo: grupoVotou(l[11]![d.grupos.indexOf(m.grupo)]) }] : [])).reverse();
   return {
     sessoes: v.sessoes.filter((s) => s[3][i] !== "-").map((s) => ({ data: s[0], local: s[1], v: s[3][i] })),
     diferente,

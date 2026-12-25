@@ -18,6 +18,27 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: todas as votações do Parlamento Europeu e a procura no texto das propostas
+
+- A lista de `/parlamento-europeu` só tinha as votações de textos inteiros: faltavam as propostas de rejeição, as aberturas de
+  negociações e as urgências (o «chat control» e o euro digital, por exemplo), sem o dizer. Agora estão lá as 7092: cada entrada é um
+  texto no dia em que foi a votos, ou um passo dele, e abre-se para ver todas as votações que teve, com os votos de cada partido.
+- Na recolha, cada votação guarda o passo (`passo`): T texto inteiro, M negociações, R rejeição, U urgência, D adiamento e P o último
+  ponto votado nos dias em que nenhum dos outros teve registo. As contas da página não mudaram: continuam a usar só as de texto inteiro
+  onde já as usavam. As sessões voltam a ler-se durante trinta dias, porque as traduções chegam tarde.
+- **Procura** no título e no texto oficial de cada proposta, em português. A recolha diária guarda o texto de cada proposta que vai a
+  votos (`pipeline/pipeline/propostas_europeias.py`, `data/parlamento/propostas/`): o relatório ou a proposta de resolução e, nos textos
+  de urgência sem relatório, o texto aprovado. Ficam de fora a capa, os pareceres das outras comissões, as listas de quem foi ouvido e a
+  votação na comissão. Um texto que ainda não tenha versão portuguesa volta a pedir-se durante noventa dias.
+- O índice monta-se em cada compilação (`web/scripts/indice-propostas.mjs`), repartido por cerca de 1200 ficheiros pequenos: quem procura
+  só descarrega os das palavras que escreveu. Em desenvolvimento, correr `node scripts/indice-propostas.mjs public`.
+- **Sem assuntos escolhidos**: não há sugestões nem notas sobre temas. A ordem é a mesma para tudo: primeiro as palavras no título, do mais
+  recente para o mais antigo; depois os textos que mais vezes as escrevem. `web/lib/nomesCorrentes.ts` só traduz siglas e nomes correntes
+  para o nome que está nos textos (por exemplo «chat control», Regulamento (UE) 2021/1232); a página diz quando o fez.
+- A pesquisa geral do site acaba sempre com a mesma procura feita nas votações (`/parlamento-europeu?votacoes=…`).
+- **Conferência**: as 7092 votações foram comparadas uma a uma com as atas oficiais em XML de todas as sessões com votações (votos a
+  favor, contra e abstenções e o voto de cada português) e o resultado de cada uma com as atas dos resultados. Estão todas iguais.
+
 ## 25 de dezembro de 2026: os edifícios da União Europeia
 
 - Página nova, `/edificios-da-uniao`, em Europa e mundo: os sete edifícios em maquetes que rodam com o dedo, com o que se faz em cada um,

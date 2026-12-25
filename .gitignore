@@ -21,3 +21,6 @@ web/next-env.d.ts
 *.pem
 *.key
 tempo/
+
+# O índice da procura nas propostas, gerado na compilação (web/scripts/indice-propostas.mjs)
+web/public/dados/parlamento/propostas/

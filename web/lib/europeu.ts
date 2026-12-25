@@ -29,8 +29,20 @@ export interface DadosEuropeu {
   };
 }
 export type LetraVoto = "F" | "C" | "A" | "-";
-/** Um texto votado: data, título, documento, tipo, a favor, contra, abstenções, aprovado, votos dos portugueses e de cada grupo. */
-export type TextoVotado = [data: string, titulo: string, doc: string | null, tipo: TipoTexto, f: number, c: number, a: number, ok: 0 | 1, pos: string, grupos: [number, number, number][]];
+/** O que foi a votos: o texto inteiro (T), abrir negociações (M), rejeitar o texto (R), tratá-lo com urgência (U), adiá-lo (D) ou só um ponto (P). */
+export type Passo = "T" | "M" | "R" | "U" | "D" | "P";
+/** Um texto votado: data, título, documento, tipo, a favor, contra, abstenções, aprovado, votos dos portugueses e de cada grupo, o passo, o ponto votado, se exigia a maioria absoluta e quantas votações nominais teve o texto. */
+export type TextoVotado = [data: string, titulo: string, doc: string | null, tipo: TipoTexto, f: number, c: number, a: number, ok: 0 | 1, pos: string, grupos: [number, number, number][], passo: Passo, ref: string, absoluta: 0 | 1, votacoes: number];
+/** Todas as votações nominais de cada texto (chave: `chaveTexto`): data, ponto, quem propôs, a favor, contra, abstenções, aprovado e votos dos portugueses. */
+export type PontoVotado = [data: string, ref: string, autor: string, f: number, c: number, a: number, ok: 0 | 1, pos: string];
+export const chaveTexto = (titulo: string, doc: string | null) => doc ?? titulo;
+export const PASSOS: Record<Exclude<Passo, "T">, { nome: string; sim: string; nao: string; explica: string }> = {
+  M: { nome: "Abrir negociações", sim: "Negociações abertas", nao: "Negociações recusadas", explica: "O Parlamento decide se pode negociar esta lei com os governos. Não é ainda o texto final." },
+  R: { nome: "Proposta de rejeição", sim: "Texto rejeitado", nao: "A rejeição não passou", explica: "Quem votou a favor queria rejeitar o texto; quem votou contra queria que ele seguisse." },
+  U: { nome: "Pedido de urgência", sim: "Urgência aceite", nao: "Urgência recusada", explica: "O Parlamento decide se trata este texto mais depressa do que é normal." },
+  D: { nome: "Adiar a votação", sim: "Adiado", nao: "Não foi adiado", explica: "Pedido para adiar a votação ou devolver o texto à comissão." },
+  P: { nome: "Votação de um ponto", sim: "Aprovado", nao: "Rejeitado", explica: "Nesse dia, o texto inteiro não teve uma votação com o registo de quem votou. Esta foi a última das que o tiveram." },
+};
 export type TipoTexto = "lei" | "conselho" | "orcamento" | "contas" | "resolucao" | "delegado" | "censura" | "outro";
 export const NOME_TIPO: Record<TipoTexto, string> = {
   lei: "Lei europeia", conselho: "Decisão ou acordo do Conselho", orcamento: "Orçamento da União", contas: "Contas das instituições", resolucao: "Resolução",

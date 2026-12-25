@@ -23,12 +23,14 @@ Fonte: Parlamento Europeu, portal de dados abertos (data.europarl.europa.eu), li
 
 from __future__ import annotations
 
+import html
 import json
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from . import propostas_europeias
 from .rede import Cliente, PedidoInvalido
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -37,7 +39,7 @@ SAIDA_VOTOS = RAIZ / "data" / "parlamento" / "europeu-votos.json"
 BASE = "https://data.europarl.europa.eu/api/v2/"
 LEGISLATURA, INICIO = 10, "2024-07-16"
 INTERVALO = timedelta(hours=20)
-RELER = timedelta(days=12)          # as sessões destes dias voltam a ler-se: a ata ainda pode ser corrigida
+RELER = timedelta(days=30)          # as sessões destes dias voltam a ler-se: a ata ainda pode ser corrigida e a tradução ainda pode chegar
 LOTE_PESSOAS, LOTE_DOCUMENTOS = 80, 50
 
 GRUPOS = ["PPE", "S&D", "PfE", "ECR", "Renew", "Verts/ALE", "The Left", "ESN", "NI"]
@@ -69,6 +71,10 @@ _FINAL = re.compile(r"as a whole|^motion for a resolution$|provisional agreement
 _CENSURA = re.compile(r"moção de censura|motion of censure", re.I)
 _ABSOLUTA, MAIORIA_ABSOLUTA = re.compile(r"que compõem o Parlamento|component members", re.I), 361    # metade dos 720 lugares mais um
 _NAO_FINAL = re.compile(r"reject|referral|urgent", re.I)
+# Os passos de um texto que também se mostram um a um, além da votação do texto inteiro (T): abrir as negociações com o
+# Conselho (M), rejeitar o texto (R), tratá-lo com urgência (U) e adiá-lo ou devolvê-lo à comissão (D)
+_PASSOS = [("M", re.compile(r"negocia[çc][õo]es interinstitucionais|encetar negocia|interinstitutional negotiations", re.I)), ("U", re.compile(r"urgente|urg[êe]ncia|urgent", re.I)),
+           ("D", re.compile(r"adiamento|devolu[çc][ãa]o|postpone|referral", re.I)), ("R", re.compile(r"^(proposta de )?rejei|^reje(c|i)t|motion to reject|proposal to reject", re.I))]
 _DOC = re.compile(r"\b(RC-)?([ABC])10-(\d{4})/(\d{4})")
 
 
@@ -182,11 +188,11 @@ def _pais(x: dict) -> list[str]:
     return [i["id"] if isinstance(i, dict) else i for i in _lista(x.get("inverse_consists_of"))]
 
 
-def _titulo(item: dict | None, itens: dict[str, dict]) -> tuple[str, str | None, str | None, bool]:
+def _titulo(item: dict | None, itens: dict[str, dict]) -> tuple[str, str | None, str | None, bool, bool]:
     """O título do texto a que a votação pertence, o seu documento, o seu processo (sobe do ponto ao texto)
-    e se exigia a maioria dos deputados que compõem o Parlamento, e não só a dos votos expressos."""
+    e se exigia a maioria dos deputados que compõem o Parlamento, e não só a dos votos expressos. No fim, se o título veio em português."""
     titulo = doc = proc = None
-    absoluta = False
+    absoluta, portugues = False, True
     for _ in range(4):
         if not item:
             break
@@ -194,11 +200,32 @@ def _titulo(item: dict | None, itens: dict[str, dict]) -> tuple[str, str | None,
         rot = item.get("structuredLabel")
         if rot and not titulo:
             titulo = re.sub(r"\s*(\*+I*|\*+)\s*$", "", _pt(item.get("activity_label")))
+            nomes = item.get("activity_label") or {}
+            portugues = bool(nomes.get("pt")) and nomes["pt"] not in (nomes.get("fr"), nomes.get("en"))    # às vezes o campo português traz o francês
         m = _DOC.search(_pt(rot)) if rot else None
         doc = doc or (m.group(0) if m else None)
         absoluta = absoluta or bool(rot and _ABSOLUTA.search(_pt(rot)))
         item = next((itens[i] for i in _pais(item) if i in itens), None)
-    return titulo or "", doc, proc, absoluta
+    return titulo or "", doc, proc, absoluta, portugues
+
+
+# Quando o Parlamento não dá um rótulo em português: a tradução é a que ele próprio usa nas outras sessões
+_ROTULOS = {
+    "motion for a resolution (as a whole)": "Proposta de resolução (conjunto do texto)", "motion for a resolution": "Proposta de resolução", "alternative motions for resolution": "Propostas de resolução alternativas",
+    "proposal for a decision": "Proposta de decisão", "proposal for rejection": "Proposta de rejeição", "commission proposal": "Proposta da Comissão", "proposal to vote on amendments": "Pedido no sentido de proceder à votação das alterações",
+}
+
+
+def _referencia(d: dict) -> str:
+    """O ponto que foi a votos, em português."""
+    r = d.get("referenceText") or {}
+    t = r.get("pt") or _ROTULOS.get((r.get("en") or "").strip().lower()) or _pt(r)
+    return re.sub(r"\s*\*+I*\s*$", "", re.sub(r"<[^>]+>|\xad", "", html.unescape(t)))[:90].strip()
+
+
+def passo(v: dict) -> str:
+    """Que passo do processo foi a votos: o texto inteiro (T), um dos passos à parte ou nenhum («»), quando é uma alteração ou um ponto."""
+    return "T" if v["final"] else next((k for k, r in _PASSOS if r.search(v["ref"])), "")
 
 
 def votacoes(decisoes: list[dict], resultados: list[dict], ids: list[str], grupo_de: dict[str, str]) -> list[dict]:
@@ -211,14 +238,14 @@ def votacoes(decisoes: list[dict], resultados: list[dict], ids: list[str], grupo
         for p, v in pos.items():
             if p in grupo_de:
                 grupos[grupo_de[p]][v] += 1
-        titulo, doc, proc, absoluta = _titulo(next((itens[i] for i in _pais(d) if i in itens), None), itens)
+        titulo, doc, proc, absoluta, portugues = _titulo(next((itens[i] for i in _pais(d) if i in itens), None), itens)
         rotulo = _pt(d.get("activity_label"))
         m = _DOC.search(rotulo)
         ref_en = ((d.get("referenceText") or {}).get("en") or "").strip()
         maiorias = {g: maioria(c) for g, c in grupos.items()}
         saida.append({
-            "titulo": titulo or re.sub(r"^\S+10-\d{4}/\d{4}\s*–\s*", "", rotulo), "doc": doc or (m.group(0) if m else None), "proc": proc,
-            "ref": re.sub(r"\s*\*+I*\s*$", "", _pt(d.get("referenceText")))[:90], "autor": re.sub(r"\s*,?\s*\n\s*", ", ", _pt_linhas(d.get("responsible_organization_label")))[:60],
+            "portugues": portugues, "titulo": titulo or re.sub(r"^\S+10-\d{4}/\d{4}\s*–\s*", "", rotulo), "doc": doc or (m.group(0) if m else None), "proc": proc,
+            "ref": _referencia(d), "autor": re.sub(r"\s*,?\s*\n\s*", ", ", _pt_linhas(d.get("responsible_organization_label")))[:60],
             "f": len(_lista(d.get("had_voter_favor"))), "c": len(_lista(d.get("had_voter_against"))), "a": len(_lista(d.get("had_voter_abstention"))),
             "ok": int(_cod(d.get("decision_outcome")) == "ADOPTED"), "abs": int(absoluta),
             "pos": "".join(pos.get(i, "-") for i in ids),
@@ -228,12 +255,19 @@ def votacoes(decisoes: list[dict], resultados: list[dict], ids: list[str], grupo
         })
     # De cada texto só a última votação do conjunto é a final (as anteriores são de versões ou partes)
     vistos = set()
+    chave = lambda v: (v["titulo"], v["doc"], v["proc"])  # noqa: E731
     for v in reversed(saida):
         if v["final"]:
-            chave = (v["titulo"], v["doc"], v["proc"])
-            v["final"] = chave not in vistos
-            vistos.add(chave)
-        if not v["final"]:
+            v["final"] = chave(v) not in vistos
+            vistos.add(chave(v))
+        v["passo"] = passo(v)
+    # Quando nesse dia nem o texto inteiro nem nenhum passo teve votação nominal, fica o último ponto (P), para se poder encontrar
+    com = {chave(v) for v in saida if v["passo"]}
+    for v in reversed(saida):
+        if chave(v) not in com:
+            v["passo"] = "P"
+            com.add(chave(v))
+        if not v["passo"]:
             v["grupos"] = None
     return saida
 
@@ -339,10 +373,10 @@ def _abrir(caminho: Path) -> dict:
 def _desdobrar(e: dict) -> list[dict]:
     """As linhas compactas do ficheiro de votos, outra vez com nomes."""
     saida = []
-    for s, t, ref, autor, f, c, a, ok, absoluta, pos, leal, grupos in e.get("votos", []):
+    for s, t, ref, autor, f, c, a, ok, absoluta, pos, leal, grupos, passo_ in e.get("votos", []):
         titulo, doc, proc = e["textos"][t]
         saida.append({"data": e["sessoes"][s][0], "titulo": titulo, "doc": doc, "proc": proc, "ref": ref, "autor": autor, "f": f, "c": c, "a": a, "ok": ok, "abs": absoluta,
-                      "pos": pos, "leal": leal, "final": grupos is not None, "grupos": grupos})
+                      "pos": pos, "leal": leal, "final": passo_ == "T", "passo": passo_, "grupos": grupos})
     return saida
 
 
@@ -480,11 +514,16 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     if len(votos) < 0.98 * len(antigas):
         raise ValueError(f"Parlamento Europeu: {len(votos)} votações, contra {len(antigas)} da última leitura.")
     votos.sort(key=lambda v: v["data"])
+    # Um título que ainda não foi traduzido fica com o português que o mesmo processo teve noutra sessão
+    em_portugues = {v["proc"]: v["titulo"] for v in votos if v["proc"] and v.get("portugues", True)}
+    for v in votos:
+        if not v.get("portugues", True):
+            v["titulo"] = em_portugues.get(v["proc"], v["titulo"])
 
     perguntas = _perguntas(fonte, e.get("perguntas", {}), ids, hoje)
     relatorios = _relatorios(fonte, e.get("relatorios", {}), ids, hoje)
     tipos = dict(e.get("tipos", {}))
-    procs = sorted({v["proc"] for v in votos if v["final"] and v["proc"]} - set(tipos))
+    procs = sorted({v["proc"] for v in votos if v["passo"] and v["proc"]} - set(tipos))
     tipos.update({x["process_id"]: _cod(x.get("process_type")) for x in fonte.varios("procedures", procs, LOTE_DOCUMENTOS)})
     corpos = {o.get("label"): _pt(o.get("altLabel")) or _pt(o.get("prefLabel")) for o in fonte.varios("corporate-bodies", sorted(set(relatorios["comissao"].values()) - {""}), 40) if o.get("label")}
 
@@ -514,7 +553,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     textos: dict[tuple, int] = {}
     indice = {s["data"]: i for i, s in enumerate(sessoes)}
     linhas = [[indice[v["data"]], textos.setdefault((v["titulo"], v["doc"], v["proc"]), len(textos)), v["ref"], v["autor"], v["f"], v["c"], v["a"], v["ok"], v["abs"],
-               v["pos"], v["leal"], v["grupos"]] for v in votos]
+               v["pos"], v["leal"], v["grupos"], v["passo"]] for v in votos]
     _gravar_votos({
         "fonte": "Parlamento Europeu, dados abertos (CC BY 4.0)", "lido": agora.isoformat(timespec="seconds"), "legislatura": LEGISLATURA, "pessoas": ids, "grupos": GRUPOS,
         "tipos": dict(sorted(tipos.items())), "relatorios": relatorios, "perguntas": perguntas,
@@ -524,6 +563,15 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
         "fonte": "Parlamento Europeu, dados abertos (CC BY 4.0)", "url": "https://data.europarl.europa.eu", "atualizado": dia, "desde": INICIO, "ultima": max(v["data"] for v in votos),
         "grupos": GRUPOS, "comissoesNomes": dict(sorted(corpos.items())), "resumo": resumo, "meps": meps,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # O texto de cada proposta votada, para a procura; se falhar, as votações ficam na mesma e tenta-se no dia seguinte
+    try:
+        dias = defaultdict(set)
+        for v in votos:
+            if v["doc"]:
+                dias[v["doc"]].add(v["data"])
+        propostas_europeias.recolher(dias, hoje, c)
+    except Exception as erro:  # noqa: BLE001
+        print(f"::warning::Os textos das propostas do Parlamento Europeu não se leram: {erro}")
     print(f"Parlamento Europeu: {len(meps)} eurodeputados, {len(sessoes)} sessões, {len(votos)} votações nominais ({resumo['finais']} de textos inteiros), {len(perguntas['minhas'])} perguntas.")
     return True
 

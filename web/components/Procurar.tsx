@@ -154,7 +154,9 @@ export function Procurar() {
 
   // As páginas do site primeiro (+4); os outros indicadores completam a lista.
   const preparado = useMemo(() => preparar(indice ?? [], 4), [indice]);
-  const resultados = useMemo(() => procurar(outros.length ? [...preparado, ...outros] : preparado, q), [q, preparado, outros]);
+  const encontrados = useMemo(() => procurar(outros.length ? [...preparado, ...outros] : preparado, q), [q, preparado, outros]);
+  // No fim, a mesma procura nas votações do Parlamento Europeu, que têm a sua (nos títulos e no texto das propostas)
+  const resultados = useMemo<ItemProcura[]>(() => (q.trim().length < 3 ? encontrados : [...encontrados, { href: `/parlamento-europeu?votacoes=${encodeURIComponent(q.trim())}#eur-procurar`, nome: `Procurar «${q.trim()}» nas votações do Parlamento Europeu`, detalhe: "Votações", icone: "parlamento-europeu", tipo: "tema" }]), [encontrados, q]);
   const sugestoes = useMemo(() => SUGESTOES.filter((s) => procurar(preparado, s).length > 0).slice(0, 6), [preparado]);
 
   const ir = (href: string) => { setAberto(false); if (abreInteira(href)) window.location.assign(href); else router.push(href); };
@@ -209,6 +211,7 @@ export function Procurar() {
             </div>
           ) : (
             <ul id="procura-lista" role="listbox" className="procura-lista">
+              {!encontrados.length && <li className="procura-vazio">Sem resultados para &ldquo;{q}&rdquo;. Experimente um termo mais geral, como &ldquo;preços&rdquo; ou &ldquo;emprego&rdquo;.</li>}
               {resultados.map((r, i) => (
                 <li key={r.href} id={`procura-${i}`} role="option" aria-selected={i === sel} onPointerMove={() => setSel(i)}>
                   <Link href={r.href} onClick={() => setAberto(false)}>
@@ -218,7 +221,6 @@ export function Procurar() {
                   </Link>
                 </li>
               ))}
-              {!resultados.length && <li className="procura-vazio">Sem resultados para &ldquo;{q}&rdquo;. Experimente um termo mais geral, como &ldquo;preços&rdquo; ou &ldquo;emprego&rdquo;.</li>}
             </ul>
           )}
         </form>

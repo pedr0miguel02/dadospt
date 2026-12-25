@@ -121,7 +121,7 @@ const D: Record<string, React.ReactNode> = {
   alojamento: <><R f={M} /><Q d="M74 12a15 15 0 1 0 14 21 12 12 0 0 1-14-21z" f={AM} /><R x={10} y={34} w={8} h={50} r={4} f={CE} /><R x={10} y={62} w={80} h={14} f={CE} /><R x={82} y={56} w={8} h={28} r={4} f={CE} /><R x={22} y={48} w={22} h={14} r={5} f={B} /><Q d="M48 62V50a6 6 0 0 1 6-6h20a8 8 0 0 1 8 8v10z" f={C} /></>,
 
   /* ---- Política e dinheiro público ---- */
-  "parlamento-europeu": <><R f={A} />{estrelas(33, 4.6, 48)}<H y={70} r={21} f={B} /><H y={70.4} r={9} f={A} /><R x={24} y={74} w={52} h={7} r={3.5} f={B} /></>,
+  "parlamento-europeu": <><R f={A} />{estrelas(36, 4.6, 50)}<H y={55.2} r={21} f={B} /><H y={55.6} r={9} f={A} /><R x={27} y={59.2} w={46} h={6.6} r={3.3} f={B} /></>,
   parlamento: <><R f={N} /><H y={78} r={42} f={A} /><H y={78.5} r={28} f={N} /><H y={78.5} r={16} f={C} /></>,
   agenda: <><R f={A} /><R x={14} y={18} w={72} h={68} r={10} f={B} /><Q d="M14 36v-8a10 10 0 0 1 10-10h52a10 10 0 0 1 10 10v8z" f={AM} /><H y={76} r={25} f={M} /><H y={76.3} r={15} f={B} /><H y={76.3} r={8} f={C} /></>,
   presidenciais: <><R f={VC} /><K y={32} r={16} f={M} /><H y={100} r={42} f={M} /><Q d="M22 68 40 60l28 40H50z" f={C} /><Q d="m33 62.5 7-2.5 28 40h-9z" f={AM} /></>,

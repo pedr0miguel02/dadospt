@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/depois-da-compilacao.mjs",
+    "build": "next build && node scripts/indice-propostas.mjs && node scripts/depois-da-compilacao.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test testes/api.test.mjs"
+    "test": "node --test testes/api.test.mjs testes/procura.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",

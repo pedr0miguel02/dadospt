@@ -21,7 +21,7 @@ def test_titulo_sobe_do_ponto_ao_texto():
     itens = [_item("texto", "Pescas ***I", "<title>Pescas ***I</title><label>Relatório: Fulano (A10-0001/2025)</label>", ("eli/dl/proc/2025-0001",)), _item("ponto", "§ 3", pais=("texto",))]
     v = pe.votacoes([_voto("a", "§ 3", "ponto", "12", "3", autor="The Left")], itens, ["1", "9"], {"1": "PPE", "2": "PPE", "3": "PPE"})[0]
     assert (v["titulo"], v["doc"], v["proc"], v["ref"], v["autor"]) == ("Pescas", "A10-0001/2025", "2025-0001", "§ 3", "The Left")
-    assert (v["f"], v["c"], v["a"], v["ok"], v["pos"], v["leal"], v["final"], v["grupos"]) == (2, 1, 0, 1, "F-", "1-", False, None)
+    assert (v["f"], v["c"], v["a"], v["ok"], v["pos"], v["leal"], v["final"], v["passo"], v["grupos"][0]) == (2, 1, 0, 1, "F-", "1-", False, "P", [2, 1, 0])
 
 
 def test_so_a_ultima_votacao_do_conjunto_e_final():
@@ -30,6 +30,26 @@ def test_so_a_ultima_votacao_do_conjunto_e_final():
                      itens, ["1"], {"1": "PPE", "2": "S&D", "3": "NI"})
     assert [v["final"] for v in vs] == [False, True, False]
     assert vs[1]["grupos"][:2] == [[1, 0, 0], [1, 0, 0]] and vs[1]["grupos"][-1] == [0, 1, 0] and vs[0]["grupos"] is None
+
+
+def test_passos_de_um_texto():
+    itens = [_item("t", "Derrogação", "<label>C10-0003/2026</label>")]
+    refs = ["Pedido de decisão urgente", "Proposta de rejeição", "Artigo 1", "Decisão de encetar negociações interinstitucionais", "Pedido de adiamento da votação"]
+    vs = pe.votacoes([_voto(str(i), r, "t", "1", "2", n=i) for i, r in enumerate(refs)], itens, ["1"], {"1": "PPE", "2": "S&D"})
+    assert [v["passo"] for v in vs] == ["U", "R", "", "M", "D"]
+    assert not any(v["final"] for v in vs) and vs[2]["grupos"] is None and vs[1]["grupos"][0] == [1, 0, 0]
+
+
+def test_sem_passo_nenhum_fica_o_ultimo_ponto():
+    itens = [_item("t", "Texto", "<label>B10-0004/2026</label>")]
+    vs = pe.votacoes([_voto(str(i), r, "t", "1", "2", n=i) for i, r in enumerate(["§ 1", "§ 2"])], itens, ["1"], {"1": "PPE"})
+    assert [v["passo"] for v in vs] == ["", "P"] and vs[0]["grupos"] is None
+
+
+def test_rotulo_por_traduzir():
+    ponto = lambda r: pe._referencia({"referenceText": r})  # noqa: E731
+    assert ponto({"en": "Proposal for rejection"}) == "Proposta de rejeição" and ponto({"en": "Paragraph 2", "pt": "§ 2 ***I"}) == "§ 2"
+    assert ponto({"pt": "Pedido do Grupo S&amp;D <i>Freedom</i>"}) == "Pedido do Grupo S&D Freedom" and ponto({"fr": "Autre"}) == "Autre"
 
 
 def test_censura_e_maioria_absoluta():
