@@ -46,3 +46,16 @@ def test_cada_infografico_diz_como_se_le():
         t = f.read_text(encoding="utf-8")
         usados |= set(re.findall(r'<Cabeca\b[^>]*?\bid="(i-[^"]+)"', t)) | {f"i-{x}" for x in re.findall(r'<Painel\b[^>]*?\bid="([^"]+)"', t)}
     assert len(usados) >= 30 and usados <= ler, f"Infográficos sem explicação: {sorted(usados - ler)}"
+
+
+def test_um_so_icone_de_informacao_por_titulo():
+    """Dois «i» seguidos não dizem qual abrir: com notas, a explicação vai num <Ler> dentro do mesmo <Info>."""
+    dois = []
+    for f in [*WEB.glob("components/**/*.tsx"), *WEB.glob("app/**/*.tsx")]:
+        if f.name == "TituloSeccao.tsx":
+            continue
+        for t in titulos(f.read_text(encoding="utf-8")):
+            if len(re.findall(r"<(?:Info|ComoLer)\b|\bler=", t)) > 1:
+                m = re.search(r'\bid="([^"]+)"', t)
+                dois.append(f"{f.relative_to(WEB)}: {m.group(1) if m else '?'}")
+    assert not dois, "Títulos com dois «i»:\n" + "\n".join(sorted(dois))

@@ -100,7 +100,7 @@ export function areas(): Area[] {
           { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
           { href: "/voos", nome: "Para onde se voa de Portugal", icone: "voos", resumo: "As rotas de cada aeroporto num painel de partidas, e os passageiros de cada país e de cada mês." },
           { href: "/turismo", nome: "Quem nos visita", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
-          { href: "/jogo-online", nome: "Jogo online", icone: "jogo-online", resumo: "Quanto se aposta, quanto volta em prémios e quanto fica, trimestre a trimestre." },
+          { href: "/jogo-online", nome: "Jogo online", icone: "jogo-online", resumo: "Quanto se aposta, quem perde e quem ganha, trimestre a trimestre." },
         ] },
         { titulo: "Justiça e segurança", itens: [
           { href: "/crime", nome: "Crime", icone: "crime", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },

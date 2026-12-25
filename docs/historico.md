@@ -30,6 +30,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   dobro da certa): `taxas_erradas()` tira as taxas que não batem certo e anota‑as em `sem_taxa`. Só o continente.
 - **`/jogo-online`**: `data/temas/jogo-online.json` é **escrito à mão**, dos relatórios trimestrais do SRIJ: o site do regulador não responde a pedidos automáticos. Para juntar um
   trimestre: acrescentar um valor a cada série e o endereço do relatório; `pipeline/tests/test_jogo_online.py` confere os valores com as variações escritas nos relatórios.
+  No cimo, a mesa de jogo (`components/jogo/Mesa.tsx`, num canvas; as contas das fichas em `lib/fichas.ts`): cem fichas de um euro mostram quem perde e quem ganha. Só no
+  total se separa o que fica nas casas de jogo do imposto do Estado; por tipo de jogo, os dois aparecem juntos.
   Vai até ao 2.º trimestre de 2026; o do 3.º já saiu e falta juntá‑lo. Sem ligações a casas de jogo; com a Linha 1414 do ICAD e a autoexclusão.
 - **`/europa`**: «Quem está à frente» passa a ter Kaja Kallas, alta representante para os Negócios Estrangeiros e a Política de Segurança e uma das vice‑presidentes da Comissão.
 
@@ -39,7 +41,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   notas, ou `<Ler>…</Ler>` no começo do `<Info>` quando há (`components/Info.tsx`); um
   gráfico sem título próprio leva um `<ComoLer>` ao lado da legenda. Escreve‑se para quem nunca viu um gráfico daqueles: o que é cada
   desenho, o que quer dizer ser maior, mais alto, mais escuro ou estar mais à direita e, se fizer falta, um engano fácil de cometer. Nos infográficos os textos
-  estão em `components/infograficos/ler.ts`, pelo id. `pipeline/tests/test_como_se_le.py` falha se um título de secção com gráfico não tiver a explicação.
+  estão em `components/infograficos/ler.ts`, pelo id. `pipeline/tests/test_como_se_le.py` falha se um título de secção com gráfico não tiver a explicação. **Um só «i» por título**: com notas, a
+  explicação vai no `<Ler>` dentro do mesmo `<Info>` (o mesmo teste confirma).
 - **`/lingua-portuguesa`**: secção «O mapa de…» (`components/lusofonia/Mapa.tsx`) com o relevo, os rios, as cidades e a escala de cada país, um globo com a
   distância a Lisboa e a hora local, e o país à mesma escala de Portugal, que se arrasta para comparar. `arrumar()` escolhe o lado de cada nome para nenhum tapar
   outro. Os mapas fazem‑se uma vez com

@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -15,15 +15,15 @@ import { useVisto } from "@/lib/useVisto";
 const FONTE = "SRIJ, Turismo de Portugal, atividade do jogo online";
 const VEZES = 60;
 
-/** Cem euros apostados outra vez e outra vez: em média, cada volta deixa ficar a mesma parte. */
+/** Cem euros apostados outra vez e outra vez: em média, perde‑se em cada volta a mesma parte. */
 function Voltas({ partes, ano }: { partes: AnoJogo[]; ano: number }) {
   const [q, setQ] = useState<"casino" | "desporto">("casino"), [n, setN] = useState(20), p = partes.find((x) => x.id === q)!, [ref, visto] = useVisto<HTMLDivElement>(0.25);
   const resto = (k: number) => 100 * (1 - p.fica / 100) ** k, aqui = resto(n), cor = q === "casino" ? "casino" : "desporto";
   return (
     <section className="jog-seccao" aria-labelledby="jog-voltas">
-      <TituloSeccao id="jog-voltas" fonte={`${FONTE}; contas do Lusómetro`} ler={<>Cada barra é o que resta, em média, de 100 euros depois de os apostar mais uma vez. As barras a cor vão até à volta escolhida. Quanto mais depressa descem, mais fica em cada aposta.</>}>
+      <TituloSeccao id="jog-voltas" fonte={`${FONTE}; contas do Lusómetro`}>
         E se apostar outra vez o que sobrou?
-        <Info sobre="esta conta">É uma conta simples: em cada volta fica a parte que ficou, em média, de tudo o que se apostou em {ano}. Numa aposta sozinha pode perder‑se tudo ou ganhar‑se muito mais; a média só se nota ao fim de muitas. A parte que fica muda também de jogo para jogo.</Info>
+        <Info sobre="esta conta"><Ler>Cada barra é o que resta, em média, de 100 euros depois de os apostar mais uma vez. As barras a cor vão até à volta escolhida. Quanto mais depressa descem, mais se perde em cada aposta.</Ler>É uma conta simples: em cada aposta perde‑se a parte que se perdeu, em média, de tudo o que se apostou em {ano}: {eur(partes.find((x) => x.id === "casino")!.fica, 2)} em cada 100 no casino e {eur(partes.find((x) => x.id === "desporto")!.fica, 2)} nas apostas desportivas. Numa aposta sozinha pode perder‑se tudo ou ganhar‑se muito mais; a média só se nota ao fim de muitas. A parte que se perde muda também de jogo para jogo.</Info>
       </TituloSeccao>
       <div className="jog-escolha"><Seletor legenda="Jogo" valor={q} onMudar={(v) => setQ(v as "casino" | "desporto")} opcoes={[{ valor: "casino", rotulo: "Casino" }, { valor: "desporto", rotulo: "Apostas desportivas", curto: "Desporto" }]} /></div>
       <p className="jog-frase" aria-live="polite">Quem apostar 100 euros e voltar a apostar tudo o que sobra, ao fim de <b>{n} {n === 1 ? "vez" : "vezes"}</b> fica, em média, com <b>{eur(aqui, aqui < 10 ? 2 : 0)}</b>.</p>
@@ -33,20 +33,20 @@ function Voltas({ partes, ano }: { partes: AnoJogo[]; ano: number }) {
   );
 }
 
-/** A receita bruta de cada trimestre, partida pelo casino e pelo desporto, ou o imposto cobrado. */
+/** O que os jogadores perderam em cada trimestre (a receita bruta das casas de jogo), no casino e no desporto, ou o imposto cobrado. */
 function Trimestres({ d }: { d: DadosJogo }) {
   const [q, setQ] = useState("receita"), u = d.trimestres.length - 1, [sel, setSel] = useState(u), [caixa, L] = useLargura<HTMLDivElement>(1100), [ref, visto] = useVisto<HTMLDivElement>(0.2);
   const A = L < 560 ? 280 : 340, m = { c: 26, b: 46 }, n = d.trimestres.length, passo = L / n, larg = Math.min(58, passo * 0.72), imp = q === "imposto", topo = Math.max(...(imp ? d.imposto : d.receita.total)) * 1.04, H = A - m.c - m.b, y = (v: number) => (v / topo) * H;
   const total = imp ? d.imposto[sel] : d.receita.total[sel], homo = sel >= 4 ? (total / (imp ? d.imposto[sel - 4] : d.receita.total[sel - 4]) - 1) * 100 : null, anos = [...new Set(d.trimestres.map((t) => t.slice(0, 4)))];
   return (
     <section className="jog-seccao" aria-labelledby="jog-trimestres">
-      <TituloSeccao id="jog-trimestres" fonte={FONTE} ler={<>Cada coluna é um trimestre. A altura é o dinheiro que ficou nas casas de jogo, ou o imposto que o Estado cobrou. Na receita, a cor separa o casino das apostas desportivas.</>}>
-        O que fica, trimestre a trimestre
-        <Info sobre="estes valores">A receita bruta é o que se apostou menos o que se pagou em prémios, antes de impostos e de custos: não é o lucro das empresas. Casino junta todos os jogos de fortuna ou azar: máquinas, roleta, banca francesa, blackjack, crash, póquer e bingo. Só conta o jogo autorizado; o ilegal, por definição, não aparece aqui.</Info>
+      <TituloSeccao id="jog-trimestres" fonte={FONTE}>
+        Quanto se perde em cada trimestre
+        <Info sobre="estes valores"><Ler>Cada coluna é um trimestre. A altura é o dinheiro que os jogadores perderam, já descontados os prémios, ou a parte que o Estado cobrou em imposto. A cor separa o que se perdeu no casino e nas apostas desportivas.</Ler>O que os jogadores perdem é o que se apostou menos o que se pagou em prémios. É a receita bruta das casas de jogo, antes de impostos e de custos: não é o lucro delas. Casino junta todos os jogos de fortuna ou azar: máquinas, roleta, banca francesa, blackjack, crash, póquer e bingo. Só conta o jogo autorizado; o ilegal, por definição, não aparece aqui.</Info>
       </TituloSeccao>
-      <div className="jog-escolha"><Seletor legenda="Ver" valor={q} onMudar={setQ} opcoes={[{ valor: "receita", rotulo: "Receita das casas de jogo", curto: "Receita" }, { valor: "imposto", rotulo: "Imposto cobrado", curto: "Imposto" }]} /></div>
-      <p className="jog-frase" aria-live="polite">No {nomeT(d.trimestres[sel])}: <b>{num(total, 1)} milhões de euros</b>{imp ? " de imposto" : ""}{homo !== null && <>, {homo >= 0 ? "mais" : "menos"} {pct(Math.abs(homo), 1)} do que um ano antes</>}.{!imp && <> Casino, {num(d.receita.casino[sel], 1)}; desporto, {num(d.receita.desporto[sel], 1)}.</>}</p>
-      <div ref={ref}><div ref={caixa}><svg viewBox={`0 0 ${L} ${A}`} width={L} height={A} className="jog-colunas" data-visto={visto ? "" : undefined} role="img" aria-label={`${imp ? "Imposto" : "Receita bruta"} por trimestre, em milhões de euros`}>
+      <div className="jog-escolha"><Seletor legenda="Ver" valor={q} onMudar={setQ} opcoes={[{ valor: "receita", rotulo: "Perdas dos jogadores", curto: "Perdas" }, { valor: "imposto", rotulo: "Imposto cobrado", curto: "Imposto" }]} /></div>
+      <p className="jog-frase" aria-live="polite">No {nomeT(d.trimestres[sel])} {imp ? "o Estado cobrou" : "os jogadores perderam"} <b>{num(total, 1)} milhões de euros</b>{imp ? " de imposto" : ""}{homo !== null && <>, {homo >= 0 ? "mais" : "menos"} {pct(Math.abs(homo), 1)} do que um ano antes</>}.{!imp && <> Foram {num(d.receita.casino[sel], 1)} no casino e {num(d.receita.desporto[sel], 1)} em apostas desportivas.</>}</p>
+      <div ref={ref}><div ref={caixa}><svg viewBox={`0 0 ${L} ${A}`} width={L} height={A} className="jog-colunas" data-visto={visto ? "" : undefined} role="img" aria-label={`${imp ? "Imposto" : "Perdas dos jogadores"} por trimestre, em milhões de euros`}>
         {d.trimestres.map((t, k) => { const x = passo * k + (passo - larg) / 2, c = imp ? 0 : y(d.receita.casino[k]), s = imp ? y(d.imposto[k]) : y(d.receita.desporto[k]), chao = A - m.b, v = imp ? d.imposto[k] : d.receita.total[k]; return (
           <g key={t} data-sel={k === sel ? "" : undefined} style={{ "--k": k } as React.CSSProperties}>
             {!imp && <rect x={x} y={chao - c} width={larg} height={Math.max(0, c)} className="jog-col" data-c="casino" />}
@@ -74,9 +74,9 @@ function Portas({ d }: { d: DadosJogo }) {
   }, [visto, u]);
   return (
     <section className="jog-portas" aria-labelledby="jog-fora">
-      <TituloSeccao id="jog-fora" fonte={FONTE} ler={<>Cada porta fechada são dez mil contas de pessoas que pediram para ficar impedidas de jogar. Arraste o trimestre, ou deixe‑o andar, para ver as portas a fechar.</>}>
+      <TituloSeccao id="jog-fora" fonte={FONTE}>
         Quem pediu para não o deixarem jogar
-        <Info sobre="a autoexclusão">Qualquer pessoa pode pedir ao regulador, ou a cada sítio, para ficar impedida de jogar, por um prazo ou sem prazo. Contam‑se contas e não pessoas: quem tem conta em três sítios e pede para sair de todos conta três vezes.</Info>
+        <Info sobre="a autoexclusão"><Ler>Cada porta fechada são dez mil contas de pessoas que pediram para ficar impedidas de jogar. Arraste o trimestre, ou deixe‑o andar, para ver as portas a fechar.</Ler>Qualquer pessoa pode pedir ao regulador, ou a cada sítio, para ficar impedida de jogar, por um prazo ou sem prazo. Contam‑se contas e não pessoas: quem tem conta em três sítios e pede para sair de todos conta três vezes.</Info>
       </TituloSeccao>
       <Correr anos={d.trimestres.map((t) => `${t.slice(6)}.º T ${t.slice(0, 4)}`)} k={k} setK={setK} ms={520} rotulo="Trimestre" />
       <div className="jog-portas-corpo" ref={ref}>
@@ -105,9 +105,9 @@ function Idades({ d }: { d: DadosJogo }) {
   const i = d.idades, max = Math.max(...i.novas, ...i.todas);
   return (
     <section className="jog-seccao" aria-labelledby="jog-idades">
-      <TituloSeccao id="jog-idades" fonte={FONTE} ler={<>Cada linha é um grupo de idades. Para a esquerda, a parte que tem de todas as contas; para a direita, a parte das que se abriram nesse trimestre. Se a barra da direita é maior, esse grupo está a crescer.</>}>
+      <TituloSeccao id="jog-idades" fonte={FONTE}>
         De que idades são as contas
-        <Info sobre="as idades">Valores do {nomeT(i.trimestre)}. A parte dos 45 aos 54 anos é o que falta aos outros grupos para 100. A mesma pessoa pode ter conta em vários sítios e conta em cada um. Só se pode jogar a partir dos 18 anos.</Info>
+        <Info sobre="as idades"><Ler>Cada linha é um grupo de idades. Para a esquerda, a parte que tem de todas as contas; para a direita, a parte das que se abriram nesse trimestre. Se a barra da direita é maior, esse grupo está a crescer.</Ler>Valores do {nomeT(i.trimestre)}. A parte dos 45 aos 54 anos é o que falta aos outros grupos para 100. A mesma pessoa pode ter conta em vários sítios e conta em cada um. Só se pode jogar a partir dos 18 anos.</Info>
       </TituloSeccao>
       <div className="jog-idades"><p><span>Todas as contas</span><span /><span>Contas novas</span></p>{i.grupos.map((g, k) => <div key={g} data-dica={`${g} anos\nTodas as contas: ${pct(i.todas[k], 1)}\nContas novas: ${pct(i.novas[k], 1)}`}><span className="jog-lado" data-l=""><b>{pct(i.todas[k], 1)}</b><i style={{ "--v": (i.todas[k] / max).toFixed(3) } as React.CSSProperties} /></span><em>{g}</em><span className="jog-lado"><i style={{ "--v": (i.novas[k] / max).toFixed(3) } as React.CSSProperties} /><b>{pct(i.novas[k], 1)}</b></span></div>)}</div>
     </section>

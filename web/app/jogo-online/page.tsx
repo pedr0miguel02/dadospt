@@ -5,7 +5,7 @@ import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
 import { Info } from "@/components/Info";
 import { Jogo } from "@/components/jogo/Jogo";
-import { Roda } from "@/components/jogo/Roda";
+import { Mesa } from "@/components/jogo/Mesa";
 import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -18,8 +18,8 @@ import "../parlamento/parlamento.css";
 import "./jogo.css";
 
 export const metadata: Metadata = {
-  title: "Jogo online: quanto se aposta, quanto volta e quanto fica",
-  description: "O jogo e as apostas online autorizados em Portugal: de cada 100 euros apostados, quantos ficam, a receita e o imposto por trimestre, as contas abertas e as autoexcluídas.",
+  title: "Jogo online: quanto se aposta, quem perde e quem ganha",
+  description: "O jogo e as apostas online autorizados em Portugal: quanto perdem os jogadores, quanto fica nas casas de jogo e no Estado, as contas abertas e as autoexcluídas.",
   alternates: { canonical: "/jogo-online" },
 };
 
@@ -38,11 +38,11 @@ export default function PaginaJogo() {
           <IconeTema tema="jogo-online" tamanho={72} classe="tema-icone" />
           <h1>Jogo online</h1>
           <p className="tema-resumo">
-            Quanto se aposta nos sítios autorizados em Portugal, quanto volta em prémios e quanto fica, até ao {nomeT(d.trimestres[u])}.
+            Quanto se aposta nos sítios autorizados em Portugal, quem perde e quem ganha, até ao {nomeT(d.trimestres[u])}.
             <Info sobre="estes números">São os relatórios trimestrais do regulador, o Serviço de Regulação e Inspeção de Jogos. Só entra o jogo online autorizado: ficam de fora os casinos e os bingos com porta para a rua, os jogos da Santa Casa e os sítios ilegais, de que não há contas.</Info>
           </p>
         </header>
-        <Roda ano={a.ano} partes={a.partes} imposto={a.imposto} />
+        <Mesa ano={a.ano} partes={a.partes} imposto={a.imposto} />
         <Jogo d={d} partes={a.partes} />
         <section className="jog-seccao" aria-labelledby="jog-frases"><TituloSeccao id="jog-frases" fonte="SRIJ, Turismo de Portugal">O que os números mostram</TituloSeccao><Analise itens={analiseJogo(d)} /></section>
         <p className="parlamento-nota nota-fim">

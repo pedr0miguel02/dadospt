@@ -72,11 +72,11 @@ export function cartaoCreches(d: DadosCreches, nomes: Record<string, string>): C
 export function cartaoJogo(d: DadosJogo): CartaoPartilha {
   const u = d.trimestres.length - 1, l = d.trimestres.map((t, k) => ({ t, v: d.receita.total[k] })).slice(-10);
   return {
-    titulo: "O que fica nas casas de jogo online",
-    subtitulo: `Receita bruta por trimestre: o que se apostou menos os prémios, em milhões de euros. No ${nomeT(d.trimestres[u])} foram ${num(d.receita.total[u], 1)}.`,
+    titulo: "Quanto perdem os jogadores no jogo online",
+    subtitulo: `O que se apostou menos os prémios, por trimestre, em milhões de euros. No ${nomeT(d.trimestres[u])} foram ${num(d.receita.total[u], 1)}.`,
     fonte: "Fonte: SRIJ, Turismo de Portugal",
     endereco: "lusometro.pt/jogo-online",
-    ficheiro: "jogo-online-receita",
+    ficheiro: "jogo-online-perdas",
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: nomeT(x.t), valor: x.v, texto: `${num(x.v, 1)} M€` })) },
   };
 }

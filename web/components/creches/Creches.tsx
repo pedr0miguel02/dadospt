@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
@@ -73,9 +73,9 @@ export function Creches({ anos, nomes, continente, redes, semTaxa }: { anos: num
       <div className="cre-duas"><Cem tipo="creche" lugar={lugar} linha={linha("creche", u) ?? vazia} ano={ano} /><Cem tipo="lar" lugar={lugar} linha={linha("lar", u) ?? vazia} ano={ano} /></div>
 
       <section className="cre-seccao" aria-labelledby="cre-mapa">
-        <TituloSeccao id="cre-mapa" fonte={FONTE} ler={<>Quanto mais escuro o concelho, maior o valor. As cores querem dizer o mesmo em todos os anos. Carregue num concelho para o ver em toda a página.</>}>
+        <TituloSeccao id="cre-mapa" fonte={FONTE}>
           Concelho a concelho
-          <Info sobre="o mapa">A Carta Social só cobre o continente: nos Açores e na Madeira, estas respostas dependem dos governos regionais. Um valor acima de 100 quer dizer que há mais lugares do que pessoas dessa idade a viver no concelho; acontece onde vivem poucas crianças ou onde se recebe gente de fora.</Info>
+          <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, maior o valor. As cores querem dizer o mesmo em todos os anos. Carregue num concelho para o ver em toda a página.</Ler>A Carta Social só cobre o continente: nos Açores e na Madeira, estas respostas dependem dos governos regionais. Um valor acima de 100 quer dizer que há mais lugares do que pessoas dessa idade a viver no concelho; acontece onde vivem poucas crianças ou onde se recebe gente de fora.</Info>
         </TituloSeccao>
         <div className="cre-escolha" data-sem-imagem="">
           <Seletor legenda="Ver" valor={q} onMudar={(x) => setQ(x as Principal)} opcoes={PRINCIPAIS.map((x) => ({ valor: x, rotulo: RESPOSTAS[x].plural, curto: x === "casa" ? "Em casa" : x === "dia" ? "De dia" : undefined }))} />
@@ -97,9 +97,9 @@ export function Creches({ anos, nomes, continente, redes, semTaxa }: { anos: num
       </section>
 
       <section className="cre-seccao" aria-labelledby="cre-tempo">
-        <TituloSeccao id="cre-tempo" fonte={FONTE} ler={<>A linha de cima são os lugares; a de baixo, as pessoas inscritas. A faixa entre as duas são os lugares por ocupar: quanto mais estreita, mais cheia está a rede.</>}>
+        <TituloSeccao id="cre-tempo" fonte={FONTE}>
           Lugares e pessoas, de {anos[0]} a {ano}
-          <Info sobre="estes anos">O painel da Carta Social tem os valores de 2010, 2015 e de 2020 em diante. A forma de contar mudou em 2017, 2021 e 2022, por isso comparam‑se melhor os anos próximos.</Info>
+          <Info sobre="estes anos"><Ler>A linha de cima são os lugares; a de baixo, as pessoas inscritas. A faixa entre as duas são os lugares por ocupar: quanto mais estreita, mais cheia está a rede.</Ler>O painel da Carta Social tem os valores de 2010, 2015 e de 2020 em diante. A forma de contar mudou em 2017, 2021 e 2022, por isso comparam‑se melhor os anos próximos.</Info>
         </TituloSeccao>
         <div className="cre-escolha" data-sem-imagem=""><Seletor legenda="Ver" valor={anosDe} onMudar={(x) => setAnosDe(x as Principal)} opcoes={PRINCIPAIS.map((x) => ({ valor: x, rotulo: RESPOSTAS[x].plural, curto: x === "casa" ? "Em casa" : x === "dia" ? "De dia" : undefined }))} /></div>
         <p className="cre-legenda-lugar">{RESPOSTAS[anosDe].plural}, <b>{nome}</b></p>
@@ -115,9 +115,9 @@ function Quem({ redes, u, ano, de }: { redes: DadosCreches["redes"]; u: number; 
   const l = (Object.keys(RESPOSTAS) as Resposta[]).map((k) => ({ k, r: redes[k][u] as Rede, antes: redes[k][0] })).filter((x) => x.r).sort((a, b) => b.r.total[1] - a.r.total[1]);
   return (
     <section className="cre-seccao" aria-labelledby="cre-quem">
-      <TituloSeccao id="cre-quem" fonte={FONTE} ler={<>Cada barra são os lugares de uma resposta. A parte azul é de instituições de solidariedade ou públicas; a laranja é de empresas. O traço preto marca a parte das empresas em {de}: se a cor laranja já o passou, as empresas ganharam peso.</>}>
+      <TituloSeccao id="cre-quem" fonte={FONTE}>
         De quem são os lugares
-        <Info sobre="as duas redes">A rede solidária e pública junta as instituições de solidariedade social, a Santa Casa da Misericórdia de Lisboa, outras entidades sem fins lucrativos, os serviços públicos e os serviços sociais das empresas. A rede privada lucrativa são as empresas.</Info>
+        <Info sobre="as duas redes"><Ler>Cada barra são os lugares de uma resposta. A parte azul é de instituições de solidariedade ou públicas; a laranja é de empresas. O traço preto marca a parte das empresas em {de}: se a cor laranja já o passou, as empresas ganharam peso.</Ler>A rede solidária e pública junta as instituições de solidariedade social, a Santa Casa da Misericórdia de Lisboa, outras entidades sem fins lucrativos, os serviços públicos e os serviços sociais das empresas. A rede privada lucrativa são as empresas.</Info>
       </TituloSeccao>
       <ul className="cre-chave2"><li><i data-r="solidaria" />Solidária e pública</li><li><i data-r="lucrativa" />Empresas</li></ul>
       <ul className="cre-redes">{l.map(({ k, r, antes }) => { const p = (r.lucrativa[1] / r.total[1]) * 100, p0 = antes?.total[1] ? (antes.lucrativa[1] / antes.total[1]) * 100 : null; return (

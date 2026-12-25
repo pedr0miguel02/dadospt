@@ -168,9 +168,9 @@ export function ContaLuz({ potencias, quadro, seguinte, inicial, lojas, atualiza
       </section>
 
       <section className="luz-seccao" aria-labelledby="luz-ofertas">
-        <TituloSeccao id="luz-ofertas" base="luz-titulo" fonte={`ERSE, simulador de preços de energia, ofertas de ${dataLonga(atualizado)}`} ler={<>Cada barra é a diferença para o mercado regulado, que é a linha ao meio. Para a esquerda, a oferta sai mais barata; para a direita, mais cara. Quanto mais comprida, maior a diferença. À direita está a conta de cada mês, em média, com tudo incluído.</>}>
+        <TituloSeccao id="luz-ofertas" base="luz-titulo" fonte={`ERSE, simulador de preços de energia, ofertas de ${dataLonga(atualizado)}`}>
           Todas as ofertas, com o seu consumo
-          <Info sobre="as ofertas">São as que cada comercializador comunica à ERSE para Portugal continental, sem as que se destinam só a empresas. A ordem é só a do preço. Uma oferta indexada muda todos os meses com o mercado; a conta usa o preço que a ERSE espera para os próximos três meses.</Info>
+          <Info sobre="as ofertas"><Ler>Cada barra é a diferença para o mercado regulado, que é a linha ao meio. Para a esquerda, a oferta sai mais barata; para a direita, mais cara. Quanto mais comprida, maior a diferença. À direita está a conta de cada mês, em média, com tudo incluído.</Ler>São as que cada comercializador comunica à ERSE para Portugal continental, sem as que se destinam só a empresas. A ordem é só a do preço. Uma oferta indexada muda todos os meses com o mercado; a conta usa o preço que a ERSE espera para os próximos três meses.</Info>
         </TituloSeccao>
         <p className="luz-frase luz-manchete">{melhor && melhor.o.c !== REGULADA && ganho > 0.5
           ? <>Com este consumo, a oferta mais barata que {f.condicoes ? "há" : "qualquer pessoa pode contratar"} custa <b><Rolo texto={numero(melhor.valor / 12, 2)} />{"\u00a0"}€ por mês</b>{f.novos && melhor.conta.depois - melhor.conta.total > 0.5 ? " no primeiro ano" : ""}, menos {eur(ganho)} por ano do que o mercado regulado.{f.novos && melhor.conta.depois - melhor.conta.total > 0.5 && <> Sem o desconto de novo cliente, passa depois para {eur(melhor.conta.depois / 12)}.</>}</>
@@ -220,18 +220,18 @@ export function ContaLuz({ potencias, quadro, seguinte, inicial, lojas, atualiza
 
       <div className="luz-dupla">
         <section className="luz-seccao" aria-labelledby="luz-bi">
-          <TituloSeccao id="luz-bi" base="luz-titulo" fonte="ERSE, tarifas do mercado regulado" ler={<>Para a direita, uma parte cada vez maior do consumo passa para a noite. A linha da simples não mexe; a da bi‑horária desce. Onde se cruzam, custam o mesmo. Na zona pintada, a bi‑horária é a mais barata. O ponto é o seu caso.</>}>
+          <TituloSeccao id="luz-bi" base="luz-titulo" fonte="ERSE, tarifas do mercado regulado">
             Quando compensa a bi‑horária
-            <Info sobre="esta conta">Usa os preços do mercado regulado com a potência e o consumo que escolheu. Nos outros comercializadores, o ponto em que passa a compensar muda com os preços de cada um.</Info>
+            <Info sobre="esta conta"><Ler>Para a direita, uma parte cada vez maior do consumo passa para a noite. A linha da simples não mexe; a da bi‑horária desce. Onde se cruzam, custam o mesmo. Na zona pintada, a bi‑horária é a mais barata. O ponto é o seu caso.</Ler>Usa os preços do mercado regulado com a potência e o consumo que escolheu. Nos outros comercializadores, o ponto em que passa a compensar muda com os preços de cada um.</Info>
           </TituloSeccao>
           <Compensa p={p} q={quadro} vazio={vazio} preco={{ fixo: quadro.regulada.fixo[pot], simples: energiaRegulada(quadro, pot, 1), bi: energiaRegulada(quadro, pot, 2) }} />
           {contagem === 1 && <Deslizador id="luz-vazio2" rotulo="Parte gasta no vazio" texto={`${vazio}\u00a0%`} valor={vazio} min={0} max={100} onMudar={setVazio} />}
         </section>
         {nova && seguinte && (
           <section className="luz-seccao" aria-labelledby="luz-ano">
-            <TituloSeccao id="luz-ano" base="luz-titulo" fonte="ERSE, quadros de tarifas" ler={<>Cada barra é a conta de um ano com o seu consumo, no mercado regulado. As cores separam o que vai para as redes, para a energia e para os impostos. A barra mais comprida é a conta mais cara.</>}>
+            <TituloSeccao id="luz-ano" base="luz-titulo" fonte="ERSE, quadros de tarifas">
               O que muda em {seguinte.desde.slice(0, 4)}
-              <Info sobre="as novas tarifas">A ERSE fixa todos os anos, até 15 de dezembro, as tarifas do mercado regulado e as das redes. As das redes entram na conta de todos, também na de quem está no mercado livre.</Info>
+              <Info sobre="as novas tarifas"><Ler>Cada barra é a conta de um ano com o seu consumo, no mercado regulado. As cores separam o que vai para as redes, para a energia e para os impostos. A barra mais comprida é a conta mais cara.</Ler>A ERSE fixa todos os anos, até 15 de dezembro, as tarifas do mercado regulado e as das redes. As das redes entram na conta de todos, também na de quem está no mercado livre.</Info>
             </TituloSeccao>
             <div className="luz-anos">
               {([["Agora", reg.conta], [`A partir de ${dataLonga(seguinte.desde)}`, nova]] as [string, Conta][]).map(([n, x]) => <div key={n}><p><span>{n}</span><b>{eur(x.total / 12)}<small> por mês</small></b></p><Partes c={x} maximo={maxAno} altura={34} /></div>)}
@@ -243,9 +243,9 @@ export function ContaLuz({ potencias, quadro, seguinte, inicial, lojas, atualiza
       </div>
 
       <section className="luz-seccao luz-seccao-horas" aria-labelledby="luz-horas">
-        <TituloSeccao id="luz-horas" base="luz-titulo" fonte="ERSE, Diretivas n.º 1/2026 e n.º 3/2026" ler={<>Cada linha é um dia, da meia‑noite à meia‑noite. Quanto mais escura a cor, mais cara a energia. O traço vertical é a hora de agora.</>}>
+        <TituloSeccao id="luz-horas" base="luz-titulo" fonte="ERSE, Diretivas n.º 1/2026 e n.º 3/2026">
           A que horas a luz é mais barata
-          <Info sobre="os preços por hora">São os do mercado regulado, sem IVA, para mais de 2,3 kVA. Só contam para quem tem bi‑horária ou tri‑horária. Valem em Portugal continental; os Açores e a Madeira têm horas próprias.</Info>
+          <Info sobre="os preços por hora"><Ler>Cada linha é um dia, da meia‑noite à meia‑noite. Quanto mais escura a cor, mais cara a energia. O traço vertical é a hora de agora.</Ler>São os do mercado regulado, sem IVA, para mais de 2,3 kVA. Só contam para quem tem bi‑horária ou tri‑horária. Valem em Portugal continental; os Açores e a Madeira têm horas próprias.</Info>
         </TituloSeccao>
         <Horas bi={energiaRegulada(quadro, 5, 2)} tri={energiaRegulada(quadro, 5, 3)} />
         <p className="luz-fonte">Fonte: ERSE, <a href="https://files.diariodarepublica.pt/2s/2026/01/004000000/0018600288.pdf">Diretiva n.º 1/2026</a> (horas em vigor) e <a href="https://www.erse.pt/atividade/regulacao/tarifas-e-precos-eletricidade/#periodos-horarios">Diretiva n.º 3/2026</a> (horas novas). Ver também <Link href="/eletricidade">de onde vem a eletricidade</Link>.</p>
