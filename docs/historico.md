@@ -30,6 +30,13 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Imagens de partilha em todo o site** (`lib/imagemSeccao.ts`): o lugar do título e dos botões, que ficam de fora, deixou de
   aparecer em branco. O que tem `data-inteiro` não se parte por duas colunas (a lista dos partidos, ao lado do hemiciclo).
 
+## Cores do BE, do PCP, do JPP e do PAN (25 de dezembro de 2026)
+
+- O BE passou de cor de vinho a vermelho-vivo (o do seu logótipo, um pouco mais quente, para não se confundir com o rosa do
+  PS) e o PCP ao vermelho-escuro do logótipo, para os dois se distinguirem. O JPP ficou com o verde do logótipo; era quase o
+  do PAN, que passou ao azul-petróleo do tronco da sua árvore. Estavam em três sítios com valores diferentes
+  (`lib/partidos.ts`, `eleicoes.css`, `parlamento.css`); `test_simbolos.py` confirma que são iguais.
+
 ## Globo, bandeiras e o ano dos nomes (24 de dezembro de 2026)
 
 - **Globo da história** (`components/historia/Mundo.tsx`): ao rodar para a Ásia, o disco escurecia e ficava cortado por linhas retas. As terras eram recortadas à mão na borda: a parte de trás ligava-se por retas e, quando o ponto oposto ao olhar caía dentro das Américas, o enchimento invertia-se. O recorte passou para a projeção do `d3-geo`, a mesma do globo de `/mundo`; os contornos são postos no sentido que a esfera pede (`emEsfera`).

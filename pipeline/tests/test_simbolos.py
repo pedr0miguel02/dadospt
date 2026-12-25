@@ -31,3 +31,17 @@ def test_os_partidos_do_parlamento_tem_simbolo_nitido():
             continue
         s = mapa[g["sigla"]]
         assert (RAIZ / f"web/public/partidos/{s}.webp").exists() and tamanhos[s][1] >= 90, g["sigla"]
+
+
+def test_a_cor_de_cada_partido_e_a_mesma_em_todo_o_site():
+    """O BE, o PCP, o JPP e o PAN têm a mesma cor nas eleições, no Parlamento e nas imagens de partilha, nos dois temas."""
+    ts = (RAIZ / "web/lib/partidos.ts").read_text(encoding="utf-8")
+    eleicoes = (RAIZ / "web/components/eleicoes/eleicoes.css").read_text(encoding="utf-8")
+    parlamento = (RAIZ / "web/app/parlamento/parlamento.css").read_text(encoding="utf-8")
+    vistas = []
+    for pid, sigla in (("be", "BE"), ("cdu", "PCP"), ("jpp", "JPP"), ("pan", "PAN")):
+        claro, escuro = re.search(rf'P\("{pid}", .*?"(#[0-9a-f]{{6}})", "(#[0-9a-f]{{6}})"\)', ts).groups()
+        assert re.findall(rf"--p-{pid}: (#[0-9a-f]{{6}})", eleicoes) == [claro, escuro, escuro], pid
+        assert re.findall(rf"--gp-{sigla}: (#[0-9a-f]{{6}})", parlamento) == [claro, escuro, escuro], sigla
+        vistas += [claro, escuro]
+    assert len(set(vistas)) == len(vistas)

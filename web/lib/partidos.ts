@@ -2,8 +2,9 @@
  * Partidos, coligações e candidatos: a cor e o nome de cada um nos resultados eleitorais.
  *
  * Cada partido tem a sua cor, a mais parecida com a que o próprio partido usa (rosa do PS, laranja
- * do PSD, vermelho da CDU, azul do CDS, azul-escuro do Chega...), sem amarelo; no tema escuro ficam
- * mais claras para se verem no fundo. Uma coligação mostra as cores de todos os partidos que a
+ * do PSD, vermelho-escuro da CDU, vermelho-vivo do BE, azul do CDS, verde do JPP...), sem amarelo; no tema
+ * escuro ficam mais claras para se verem no fundo. As mesmas cores estão em eleicoes.css (--p-*) e em
+ * parlamento.css (--gp-*). Uma coligação mostra as cores de todos os partidos que a
  * formam; nas contas por partido (mapas, evolução, câmaras ganhas) conta no partido que a lidera, o
  * de maior peso eleitoral entre os que a formam (a coligação "L.PS" de Felgueiras conta no PS, não
  * no Livre). Os grupos de cidadãos eleitores têm uma cor só para todos.
@@ -25,14 +26,14 @@ const P = (id: string, sigla: string, nome: string, claro: string, escuro: strin
 const LISTA: Partido[] = [
   P("ps", "PS", "Partido Socialista", "#d6337f", "#ec6aa6"),
   P("psd", "PSD", "Partido Social Democrata", "#e8731a", "#f2944a"),
-  P("cdu", "CDU", "Coligação Democrática Unitária (PCP e PEV)", "#c41f2e", "#ec5b63"),
+  P("cdu", "CDU", "Coligação Democrática Unitária (PCP e PEV)", "#b20000", "#d3262b"),
   P("cds", "CDS-PP", "CDS, Partido Popular", "#1c6fb8", "#5aa5e6"),
-  P("be", "BE", "Bloco de Esquerda", "#8a1846", "#d0608f"),
+  P("be", "BE", "Bloco de Esquerda", "#f2453d", "#ff6b60"),
   P("ch", "CH", "Chega", "#1e2b66", "#8494e4"),
   P("il", "IL", "Iniciativa Liberal", "#19a6cf", "#46c5e3"),
   P("livre", "L", "Livre", "#6aa135", "#96c964"),
-  P("pan", "PAN", "Pessoas, Animais, Natureza", "#0e8478", "#2fb2a4"),
-  P("jpp", "JPP", "Juntos pelo Povo", "#3a9b6e", "#6cc596"),
+  P("pan", "PAN", "Pessoas, Animais, Natureza", "#00667e", "#2f8ea8"),
+  P("jpp", "JPP", "Juntos pelo Povo", "#009487", "#17b3a3"),
   P("pev", "PEV", "Partido Ecologista Os Verdes", "#2e8b3a", "#5cc06a"),
   P("prd", "PRD", "Partido Renovador Democrático", "#2c6a37", "#63a56e"),
   P("ppm", "PPM", "Partido Popular Monárquico", "#2b4c9b", "#7d97dc"),
@@ -44,7 +45,7 @@ const LISTA: Partido[] = [
   P("adn", "ADN", "Alternativa Democrática Nacional", "#3f3d8f", "#8f8ce0"),
   P("volt", "Volt", "Volt Portugal", "#5b2a86", "#a77bd0"),
   P("ptp", "PTP", "Partido Trabalhista Português", "#b5523b", "#dc8470"),
-  P("pctp", "PCTP/MRPP", "Partido Comunista dos Trabalhadores Portugueses", "#9a1b1b", "#d65a5a"),
+  P("pctp", "PCTP/MRPP", "Partido Comunista dos Trabalhadores Portugueses", "#6b1414", "#b0686c"),
   P("mas", "MAS", "Movimento Alternativa Socialista", "#8e3b46", "#c9727d"),
   P("pnr", "Ergue-te", "Ergue-te (antigo PNR)", "#4a2c2a", "#a8807c"),
   P("nd", "ND", "Nova Direita", "#3a4a6b", "#8b9bbd"),

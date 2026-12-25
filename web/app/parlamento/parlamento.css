@@ -4,19 +4,19 @@
    (abstenção), sempre com o visto, a cruz ou o traço. */
 :root {
   --gp-PSD: #f0912b; --gp-CH: #1e2b66; --gp-PS: #d6337f; --gp-IL: #1aa9cc; --gp-L: #5e9d2f;
-  --gp-PCP: #c41f2e; --gp-CDS-PP: #1c7fc4; --gp-BE: #85194a; --gp-JPP: #6a4ea3; --gp-PAN: #0e8478;
+  --gp-PCP: #b20000; --gp-CDS-PP: #1c7fc4; --gp-BE: #f2453d; --gp-JPP: #009487; --gp-PAN: #00667e;
   --voto-favor: #14804a; --voto-contra: #d23a3a; --voto-abstencao: #687380; --voto-nenhum: #dfe4e2;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     --gp-PSD: #f2944a; --gp-CH: #8494e4; --gp-PS: #ec6aa6; --gp-IL: #46c5e3; --gp-L: #8cc55e;
-    --gp-PCP: #ec5b63; --gp-CDS-PP: #4ea6e4; --gp-BE: #c5507f; --gp-JPP: #9b83d6; --gp-PAN: #2fb2a4;
+    --gp-PCP: #d3262b; --gp-CDS-PP: #4ea6e4; --gp-BE: #ff6b60; --gp-JPP: #17b3a3; --gp-PAN: #2f8ea8;
     --voto-favor: #3fbf74; --voto-contra: #f0605f; --voto-abstencao: #7d8794; --voto-nenhum: #262f3a;
   }
 }
 :root[data-theme="dark"] {
   --gp-PSD: #f2944a; --gp-CH: #8494e4; --gp-PS: #ec6aa6; --gp-IL: #46c5e3; --gp-L: #8cc55e;
-  --gp-PCP: #ec5b63; --gp-CDS-PP: #4ea6e4; --gp-BE: #c5507f; --gp-JPP: #9b83d6; --gp-PAN: #2fb2a4;
+  --gp-PCP: #d3262b; --gp-CDS-PP: #4ea6e4; --gp-BE: #ff6b60; --gp-JPP: #17b3a3; --gp-PAN: #2f8ea8;
   --voto-favor: #3fbf74; --voto-contra: #f0605f; --voto-abstencao: #7d8794; --voto-nenhum: #262f3a;
 }
 [data-gp="PSD"] { --c: var(--gp-PSD); } [data-gp="CH"] { --c: var(--gp-CH); } [data-gp="PS"] { --c: var(--gp-PS); }
