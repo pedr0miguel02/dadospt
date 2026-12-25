@@ -1,6 +1,7 @@
 """De onde se voa para Portugal (página /voos): as rotas de cada aeroporto e os passageiros por país, mês a mês.
 
-Eurostat: avia_par_pt (passageiros e voos de cada rota, por ano) e avia_paocc (passageiros por país, por mês e por ano). Contam os
+Eurostat: avia_par_pt (passageiros e voos de cada rota, por ano), a tabela irmã de cada país europeu, para as rotas que faltam na portuguesa (só vêm as de
+maior movimento, vistas de cada lado), e avia_paocc (passageiros por país, por mês e por ano). Contam os
 passageiros transportados nos dois sentidos. Os códigos ICAO dos aeroportos leem‑se com data/aeroportos.json: cidade em português, país e
 coordenadas (OurAirports, domínio público).
 Saída: data/temas/voos.json.
@@ -23,9 +24,12 @@ AEROPORTOS = RAIZ / "data" / "aeroportos.json"
 EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{}"
 NOSSOS = {"LPPT", "LPPR", "LPFR", "LPMA", "LPPD", "LPLA", "LPHR", "LPPI", "LPPS", "LPAZ", "LPSJ", "LPFL", "LPGR", "LPCR"}
 # Alguns anos vêm com o código do centro de controlo aéreo em vez do do aeroporto da mesma cidade
-MESMO = {"SBRE": "SBRF", "SBWR": "SBBR", "SBWZ": "SBFZ", "SBXS": "SBSV", "SBWJ": "SBGL", "SBXP": "SBGR", "GVPR": "GVNP", "GVSC": "GVAC", "KZMA": "KMIA", "GOOO": "GOBD", "FNAN": "FNLU", "LTBB": "LTBA", "LKAA": "LKPR", "LPPO": "LPAZ", "LPFU": "LPMA", "EDDT": "EDDB", "ETBS": "EDDB"}
+MESMO = {"SBRE": "SBRF", "SBWR": "SBBR", "SBWZ": "SBFZ", "SBXS": "SBSV", "SBWJ": "SBGL", "SBXP": "SBGR", "GVPR": "GVNP", "GVSC": "GVAC", "KZMA": "KMIA", "GOOO": "GOBD", "FNAN": "FNLU", "LTBB": "LTBA", "LKAA": "LKPR", "LPPO": "LPAZ", "LPFU": "LPMA", "EDDT": "EDDB", "ETBS": "EDDB",
+         # Aeroportos que nesses anos já não recebiam estes voos: Mirabel fechou aos passageiros em 2004, o antigo de Doha em 2014, e o de Benguela é um aeródromo
+         "CYMX": "CYUL", "OTBD": "OTHH", "FNBG": "FNLU"}
 # «New York (FAA Eastern Regional Office)»: não se sabe se é Newark ou JFK, e são poucos passageiros
 IGNORADOS = {"KRNY"}
+EUROPA = "es fr de it nl be lu ch ie at dk se no fi pl hu ro bg hr el mt lt lv ee cy si sk is".split()
 ISO = {"EL": "GR", "UK": "GB"}
 
 
@@ -49,6 +53,18 @@ def rotas(d: dict) -> dict[tuple[str, str], dict[int, float]]:
     return saida
 
 
+def do_outro_lado(http: Cliente, unidade: str, medida: str, **q) -> dict[tuple[str, str], dict[int, float]]:
+    """As mesmas rotas vistas de cada país europeu: (aeroporto português, outro aeroporto) → ano → valor."""
+    saida: dict[tuple[str, str], dict[int, float]] = {}
+    for pais in EUROPA:
+        for x, v in linhas(pedir(http, f"avia_par_{pais}", freq="A", unit=unidade, tra_meas=medida, **q)):
+            _, para, c, de = x["airp_pr"].split("_")
+            if c == "PT" and MESMO.get(de, de) in NOSSOS:
+                r = saida.setdefault((MESMO.get(de, de), MESMO.get(para, para)), {})
+                r[int(x["time"])] = r.get(int(x["time"]), 0) + v
+    return saida
+
+
 def recolher(forcar: bool = False, http: Cliente | None = None) -> bool:
     agora = datetime.now(timezone.utc)
     antes = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
@@ -59,6 +75,20 @@ def recolher(forcar: bool = False, http: Cliente | None = None) -> bool:
     anos = list(range(INICIO, max(a for r in pas.values() for a in r) + 1))
     u = anos[-1]
     voos = rotas(pedir(http, "avia_par_pt", freq="A", unit="FLIGHT", tra_meas="CAF_PAS", time=str(u)))
+    # Onde a tabela portuguesa não tem a rota num ano, vale o que o outro país publica
+    for (a, b), r in do_outro_lado(http, "PAS", "PAS_CRD", sinceTimePeriod=str(INICIO)).items():
+        for ano, v in r.items():
+            if ano <= u and not pas.setdefault((a, b), {}).get(ano):
+                pas[a, b][ano] = v
+    for (a, b), r in do_outro_lado(http, "FLIGHT", "CAF_PAS", time=str(u)).items():
+        if not voos.get((a, b), {}).get(u):
+            voos.setdefault((a, b), {})[u] = r.get(u, 0)
+    # Entre dois aeroportos portugueses, a rota vem de um lado, do outro ou dos dois
+    for a, b in [k for k in pas if k[1] in NOSSOS]:
+        for t in (pas, voos):
+            for ano, v in t.get((b, a), {}).items():
+                if a in {x for x, _ in pas} and not t.setdefault((a, b), {}).get(ano):
+                    t[a, b][ano] = v
     conhecidos = {c: x for c, x in json.loads(AEROPORTOS.read_text(encoding="utf-8")).items() if c != "_"}
     faltam = {p for (de, p), r in pas.items() if p not in conhecidos and any(r.get(a, 0) >= 1000 for a in anos)} | {de for de, _ in pas if de not in conhecidos}
     lista = [[de, para, [round(r.get(a, 0)) for a in anos], round(voos.get((de, para), {}).get(u, 0))] for (de, para), r in sorted(pas.items()) if para in conhecidos and de in conhecidos and any(r.get(a) for a in anos)]

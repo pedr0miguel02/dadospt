@@ -10,6 +10,9 @@ import { CIDADES, EDIFICIOS } from "../edificios";
 import type { DadosComercioMundo } from "../comercioMundo";
 import { milhoes as milhoesDeEuros } from "../comercioMundoTipos";
 import { numero } from "../formato";
+import type { DadosVoos } from "../voos";
+import type { DadosLusofonia } from "../lusofonia";
+import { LUSOS, ORDEM } from "../lusofoniaTipos";
 import { NOMES_NATO } from "../nato";
 import { dadosNato } from "../natoDados";
 import { portugalPorAno, votacoesOnu } from "@/lib/onuVotos";
@@ -296,5 +299,31 @@ export function cartaoComercioMundo(d: DadosComercioMundo): CartaoPartilha {
     endereco: "lusometro.pt/comercio-com-o-mundo",
     ficheiro: `comercio-com-o-mundo-${d.anos[u]}`,
     visual: { tipo: "barras", coluna: "Milhões de euros", itens: l.map((f) => ({ nome: f.nome, valor: f.exp[u], texto: milhoesDeEuros(f.exp[u]) })) },
+  };
+}
+
+/** A população dos nove países de língua portuguesa. */
+export function cartaoLusofonia(d: DadosLusofonia): CartaoPartilha {
+  const m = d.medidas.find((x) => x.id === "SP.POP.TOTL")!, u = m.anos.length - 1;
+  return {
+    titulo: "Os países de língua portuguesa",
+    subtitulo: `A população dos nove países em ${m.anos[u]}, em milhões de pessoas. Juntos, são ${Math.round(d.total)} milhões.`,
+    fonte: "Fonte: Banco Mundial",
+    endereco: "lusometro.pt/lingua-portuguesa",
+    ficheiro: `lingua-portuguesa-${m.anos[u]}`,
+    visual: { tipo: "barras", coluna: "Milhões", itens: [...ORDEM].sort((a, b) => (m.v[b][u] ?? 0) - (m.v[a][u] ?? 0)).map((c) => ({ nome: LUSOS[c].nome, valor: m.v[c][u] ?? 0, texto: (m.v[c][u] ?? 0).toLocaleString("pt-PT", { maximumFractionDigits: 1 }), pais: c, realce: c === "PT" })) },
+  };
+}
+
+/** De que países chegam e para que países partem mais passageiros. */
+export function cartaoVoos(d: DadosVoos): CartaoPartilha {
+  const u = d.anosPaises.length - 1, l = d.paises.filter((p) => p.iso !== "PT").slice(0, 12);
+  return {
+    titulo: "De onde se voa para Portugal",
+    subtitulo: `Passageiros entre Portugal e cada país em ${d.anosPaises[u]}, a chegar e a partir, em milhares.`,
+    fonte: "Fonte: Eurostat, com dados da ANAC",
+    endereco: "lusometro.pt/voos",
+    ficheiro: `voos-${d.anosPaises[u]}`,
+    visual: { tipo: "barras", coluna: "Milhares de passageiros", itens: l.map((p) => ({ nome: p.nome, valor: p.v[u], texto: Math.round(p.v[u] / 1000).toLocaleString("pt-PT"), pais: p.iso })) },
   };
 }

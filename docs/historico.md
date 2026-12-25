@@ -18,7 +18,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
-## 25 de dezembro de 2026: quem trabalha para o Estado e o comércio com o mundo
+## 25 de dezembro de 2026: cinco páginas novas
 
 - **`/emprego-publico`** (prefixo `ep-`, `components/empregopublico`): uma praça com uma figura por cada mil postos de trabalho (canvas, `Praca.tsx`), que se
   rearruma por profissão, sexo ou empregador e anda no tempo desde 2011; as profissões numa régua (salário, suplementos, mulheres, mudança) com um crachá;
@@ -29,6 +29,18 @@ Contacto do projeto: lusometropt@outlook.pt (em
   globo com os países, uma balança desde 1988 e o que cada concelho mais exporta. Dados em `comercio_mundo.py`: Eurostat Comext (ds‑045409) e, por concelho, INE
   0012347 e 0012346 (na sede da empresa). Os capítulos da nomenclatura combinada estão em 64 famílias (`FAMILIAS`); a soma dá sempre o total e o que falta vai
   para «Outros bens». Difere de `/do-campo-a-mesa`, que só trata da comida; uma liga à outra.
+- **`/lingua-portuguesa`** (prefixo `lu-`, `components/lusofonia`): calçada «mar largo» em canvas, pedra a pedra, com os nove países a boiar; o escolhido muda a
+  bandeira, o hino, o que o liga a Portugal (residentes, comércio, voos, votos na ONU) e as filas de pedras do Banco Mundial desde 1990. Recolha própria só
+  para os residentes (`lusofonia.py`, Eurostat migr_pop1ctz); o resto vem do que já se recolhia. Hinos da Banda da Marinha dos Estados Unidos, em `/hinos`. O
+  ano da ONU que ainda não acabou fica de fora. A capital da Guiné Equatorial é Ciudad de la Paz desde janeiro de 2026.
+- **`/pisa`** (prefixo `ps-`, `components/pisa`): um caderno quadriculado (no modo escuro, um quadro de ardósia) com traços à mão. Os dados são os do PISA 2025,
+  lidos uma vez com `python -m pipeline.pisa` dos três Excel da OCDE em stat.link; a próxima edição é a de 2029.
+- **`/voos`** (prefixo `vo-`, `components/voos`): painel de palhetas com as rotas de cada aeroporto, o globo, um cartão de embarque para cada país, as luzes da pista
+  (um ponto por mês desde 2004) e as ligações que mais ganharam e perderam desde 2019. Dados em `voos.py`: avia_par_pt, completado com a tabela irmã de cada
+  país europeu, porque cada lado só publica as rotas de maior movimento (em 2024 faltavam 44); por isso não se diz que uma rota abriu ou fechou. Os aeroportos
+  estão em `data/aeroportos.json` (OurAirports); se aparecer um código novo, a recolha falha e diz qual é.
+- Nos gráficos de linhas (`LinhaAnos`), os números do eixo deixam de ficar por cima das linhas: vão para baixo da grelha ou saem. As imagens de partilha das
+  secções com fundo de cor já não levam o vazio dos botões e do título (`lib/imagemSeccao.ts`).
 - **Globo** (`components/globo`): canvas com arcos que crescem e encomendas a andar, com inércia; serve a outras páginas pela pele e pelos arcos.
 - `lib/useVisto.ts` diz quando um gráfico entra no ecrã.
 

@@ -13,7 +13,7 @@ function Fila({ a, i, W, largo, cada }: { a: Area; i: number; W: number; largo: 
   // A última figura pode ser só uma parte: corta‑se à largura certa
   const corte = (ini: number, fim: number, nome: string) => <clipPath id={`${id}${nome}`}>{Array.from({ length: linhas }, (_, l) => { const de = Math.max(ini, l * porFila) - l * porFila, ate = Math.min(fim, (l + 1) * porFila) - l * porFila; return ate > de ? <rect key={l} x={de * passo} y={l * (alto + 4)} width={(ate - de) * passo} height={alto + 4} /> : null; })}</clipPath>;
   const figuras = Array.from({ length: q }, (_, j) => <use key={j} href={(j * 7 + i) % 10 < 6 ? "#ep-mulher" : "#ep-homem"} x={(j % porFila) * passo + 1} y={Math.floor(j / porFila) * (alto + 4) + 2} width={fig} height={alto} style={{ "--d": `${Math.min(900, j * 16)}ms` } as React.CSSProperties} />);
-  return <svg className="ep-fila" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><defs>{corte(0, comum, "a")}{corte(comum, maior, "b")}</defs><g clipPath={`url(#${id}a)`}>{figuras}</g><g clipPath={`url(#${id}b)`} data-parte={cresceu ? "veio" : "foi"}>{figuras}</g></svg>;
+  return <svg data-denso className="ep-fila" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><defs>{corte(0, comum, "a")}{corte(comum, maior, "b")}</defs><g clipPath={`url(#${id}a)`}>{figuras}</g><g clipPath={`url(#${id}b)`} data-parte={cresceu ? "veio" : "foi"}>{figuras}</g></svg>;
 }
 
 export function Filas({ areas, fonte }: { areas: Area[]; fonte: React.ReactNode }) {

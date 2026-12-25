@@ -61,9 +61,24 @@ export function LinhaAnos({ anos, linhas, formatar, rotulo, altura = 220, ano, a
     const r = svg.current!.getBoundingClientRect();
     setEm(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - M.e) / (L - M.e - M.d)) * (n - 1)))));
   };
-  const passo = L < 420 ? 6 : L < 700 ? 5 : n > 40 ? 5 : 3;
+  const passo = Math.max(L < 420 ? 6 : L < 700 ? 5 : n > 40 ? 5 : 3, Math.ceil((n * 44) / L)); // nas séries compridas, só os anos que cabem
   const visiveis = linhas.map((l, i) => ({ l, i, v: l.valores[ponto] })).filter((q) => q.v !== null && q.v !== undefined);
   const primeira = caminho(0);
+  // Os números do eixo ficam por cima da grelha, à esquerda; se uma linha lhes passar por trás, vão para baixo dela ou saem
+  const yFinal = (v: number) => M.t + (1 - (v - min) / Math.max(max - min, 1e-9)) * (altura - M.t - M.b);
+  const lugarDe = (m: number): number | null => {
+    const larg = M.e + formatar(m).length * 6.4 + 3, tapa = (cima: number, baixo: number) => linhas.some((l) => {
+      for (let k = 0; k < n - 1 && x(k) < larg; k++) {
+        const a = l.valores[k], b = l.valores[k + 1];
+        if (a === null || b === null) continue;
+        const ya = yFinal(a), t = Math.min(1, (larg - x(k)) / Math.max(x(k + 1) - x(k), 1)), yb = ya + (yFinal(b) - ya) * t;
+        if (Math.min(ya, yb) - 3 < baixo && Math.max(ya, yb) + 3 > cima) return true;
+      }
+      return false;
+    });
+    const g = yFinal(m);
+    return !tapa(g - 13, g - 3) ? -4 : m !== min && !tapa(g + 4, g + 14) ? 13 : null;
+  };
   const ultimoBom = nLinhas ? linhas[0].valores.findLastIndex((v) => v !== null) : -1;
   const primeiroBom = nLinhas ? linhas[0].valores.findIndex((v) => v !== null) : -1;
   return (
@@ -91,7 +106,7 @@ export function LinhaAnos({ anos, linhas, formatar, rotulo, altura = 220, ano, a
         {anos.map((a, k) => ((n - 1 - k) % passo === 0 && k !== ponto && Math.abs(x(k) - x(ponto)) > 34 ? <text key={a} className="lan-ano" x={x(k)} y={altura - 6} textAnchor={k === n - 1 ? "end" : k === 0 ? "start" : "middle"}>{a}</text> : null))}
         {area && primeira && ultimoBom > primeiroBom && <path d={`${primeira}L${x(ultimoBom)} ${y(Math.max(0, lo))}L${x(primeiroBom)} ${y(Math.max(0, lo))}Z`} fill={`url(#${id})`} />}
         {linhas.map((l, i) => <path key={l.nome} d={caminho(i)} className={`lan-linha${l.fina ? " fina" : ""}`} style={{ stroke: l.cor }} />)}
-        {marcas.map((m) => <g key={m} className="lan-grelha"><text x={M.e} y={y(m) - 4}>{formatar(m)}</text></g>)}
+        {marcas.map((m) => { const d = lugarDe(m); return d === null ? null : <g key={m} className="lan-grelha"><text x={M.e} y={y(m) + d}>{formatar(m)}</text></g>; })}
         <g className="lan-cursor">
           <line x1={x(ponto)} x2={x(ponto)} y1={M.t} y2={altura - M.b} />
           {visiveis.map((q) => <circle key={q.l.nome} cx={x(ponto)} cy={y(vivos[q.i * n + ponto])} r={q.l.fina ? 3.4 : 5} style={{ fill: q.l.cor }} />)}

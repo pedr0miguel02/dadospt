@@ -35,6 +35,7 @@ export interface ImagemSeccao {
 /**
  * A parte do canvas com desenho (sem as margens à volta), em píxeis do canvas. Vazio é o transparente e, num quadro com
  * o fundo da cor da moldura, esse fundo: senão o lugar do título e dos botões, que ficam de fora, ficava em branco.
+ * Numa secção com outra cor de fundo, de lado a lado, esse lugar encolhe para uma margem.
  */
 function comDesenho(canvas: HTMLCanvasElement): { x: number; y: number; w: number; h: number } {
   const ctx = canvas.getContext("2d");
@@ -61,7 +62,16 @@ function comDesenho(canvas: HTMLCanvasElement): { x: number; y: number; w: numbe
   const r = caixa((q) => d[q + 3] > 8);
   if (r.w <= 0) return { x: 0, y: 0, w: W, h: H };
   const meioDoTopo = ((r.y + Math.min(3, r.h - 1)) * W + r.x + Math.floor(r.w / 2)) * 4;
-  if (d[meioDoTopo + 3] < 250 || !daMoldura(meioDoTopo)) return r;
+  if (d[meioDoTopo + 3] < 250) return r;
+  if (!daMoldura(meioDoTopo)) {
+    const canto = ((r.y + 1) * W + r.x + 1) * 4, margem = Math.round(W * 0.026);
+    if (d[canto + 3] < 250) return r; // cantos redondos: cortar deixava-os direitos
+    const doFundo = (q: number) => d[q + 3] > 249 && Math.abs(d[q] - d[canto]) + Math.abs(d[q + 1] - d[canto + 1]) + Math.abs(d[q + 2] - d[canto + 2]) <= 6;
+    const c = caixa((q) => d[q + 3] > 8 && !doFundo(q));
+    if (c.w <= 0) return r;
+    const y = Math.max(r.y, c.y - margem), fim = Math.min(r.y + r.h, c.y + c.h + margem);
+    return { x: r.x, y, w: r.w, h: fim - y };
+  }
   const dentro = caixa((q) => d[q + 3] > 8 && !daMoldura(q));
   return dentro.w > 0 ? dentro : r;
 }

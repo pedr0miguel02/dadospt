@@ -2,6 +2,7 @@
 import type { DadosCinema } from "@/lib/cinemaTipos";
 import type { DadosEmpregoPublico } from "@/lib/empregoPublico";
 import { NOME_TRIMESTRE } from "@/lib/empregoPublicoTipos";
+import type { DadosPisa } from "@/lib/pisaTipos";
 import { FONTES as FONTES_AR, type DadosPoluentes } from "../poluentesTipos";
 import { type DadosCentrais, type DadosMinas, type TipoCentral, TIPOS_CENTRAL } from "@/lib/geologiaTipos";
 import type { DadosEnsaios } from "@/lib/medicamentosTipos";
@@ -139,6 +140,19 @@ export function cartaoEmpregoPublico(d: DadosEmpregoPublico): CartaoPartilha {
     endereco: "lusometro.pt/emprego-publico",
     ficheiro: `emprego-publico-${d.trimestres.at(-1)}`,
     visual: { tipo: "barras", coluna: "Pessoas", itens: l.map((c) => ({ nome: c.nome, valor: c.v.at(-1)!, texto: c.v.at(-1)!.toLocaleString("pt-PT") })) },
+  };
+}
+
+/** A nota de Portugal a leitura em todas as edições do PISA. */
+export function cartaoPisa(d: DadosPisa): CartaoPartilha {
+  const v = d.notas.leitura.media.PT;
+  return {
+    titulo: "O que sabem os alunos de 15 anos a leitura",
+    subtitulo: `A nota média de Portugal em cada edição do PISA, de ${d.ciclos[0]} a ${d.ciclos.at(-1)}. Em ${d.ciclos.at(-1)}, a média da OCDE é ${Math.round(d.notas.leitura.media.OCDE.at(-1)!)}.`,
+    fonte: "Fonte: OCDE, PISA 2025",
+    endereco: "lusometro.pt/pisa",
+    ficheiro: "pisa-leitura",
+    visual: { tipo: "barras", coluna: "Pontos", itens: d.ciclos.flatMap((a, i) => (v[i] === null ? [] : [{ nome: String(a), valor: v[i]!, texto: String(Math.round(v[i]!)), realce: i === d.ciclos.length - 1 }])) },
   };
 }
 

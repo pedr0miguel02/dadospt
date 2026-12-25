@@ -96,6 +96,7 @@ export function areas(): Area[] {
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "jovens-casa", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
           { href: "/comercio-com-o-mundo", nome: "O que vendemos e compramos ao mundo", icone: "comercio-com-o-mundo", resumo: "Todos os bens, produto a produto e país a país, desde 1988, e o que exporta cada concelho." },
           { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
+          { href: "/voos", nome: "De onde se voa para Portugal", icone: "voos", resumo: "As rotas de cada aeroporto num painel de partidas, e os passageiros de cada país e de cada mês." },
           { href: "/turismo", nome: "Quem nos visita", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
         ] },
         { titulo: "Justiça e segurança", itens: [
@@ -115,6 +116,7 @@ export function areas(): Area[] {
           { href: "/internamentos", nome: "Internamentos", icone: "internamentos", resumo: "Porque se vai parar ao hospital: motivos, idades, meses e hospitais." },
           { href: "/medicamentos", nome: "Medicamentos", icone: "medicamentos", resumo: "Quanto custam, para que servem, os genéricos e as reações adversas." },
           { href: "/ensaios-clinicos", nome: "Ensaios clínicos", icone: "ensaios-clinicos", resumo: "Os que se pedem em cada ano, as fases, as doenças e o tempo de espera." },
+          { href: "/pisa", nome: "O que sabem os alunos", icone: "pisa", resumo: "As notas dos alunos de 15 anos no PISA, desde 2000, ao lado dos outros países." },
           { href: "/escolas", nome: "Escolas", icone: "escolas", resumo: "Quantos alunos acabam a tempo em cada escola, e o que seria de esperar." },
           { href: "/cursos-superiores", nome: "Cursos superiores", icone: "cursos-superiores", resumo: "Notas de entrada, quem fica, quem acaba a tempo e o desemprego, curso a curso." },
         ] },
@@ -236,6 +238,7 @@ export function areas(): Area[] {
           { href: "/onu", nome: "Portugal na ONU", icone: "onu", resumo: "Quem vota como Portugal, o Conselho de Segurança, os capacetes azuis e quem paga." },
           { href: "/onu/votacoes", nome: "Votações da ONU", icone: "onu", resumo: "Todas as votações desde 1946, com o voto de cada país, para procurar por assunto, país ou ano." },
           { href: "/nato", nome: "Portugal na NATO", icone: "nato", resumo: "Os 32 países, quem a dirige, quanto gasta cada um em defesa desde 1971 e o que há em Portugal." },
+          { href: "/lingua-portuguesa", nome: "Os países de língua portuguesa", icone: "lingua-portuguesa", resumo: "Os hinos, quem vive cá, o comércio, os voos e os votos na ONU de cada um dos nove." },
           { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },
           { href: "/migracoes", nome: "Migrações", icone: "migracoes", resumo: "Quem vive cá vindo de fora, de que países, e quem entra e sai." },
         ] },

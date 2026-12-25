@@ -18,12 +18,13 @@ export function Portas({ fluxos, fonte }: { fluxos: Fluxo[]; fonte: React.ReactN
   const largo = W >= 700, cw = W / fluxos.length, fig = largo ? 15 : Math.min(10.5, cw / 2 - 1.4), alto = fig * 2, passoX = fig + (largo ? 1.5 : 0.8), passoY = alto + 3, cima = Math.ceil(Math.max(...fluxos.map((x) => Math.round(x.recrutados / CADA))) / 2) * passoY + 8, baixo = Math.ceil(Math.max(...fluxos.map((x) => Math.round(x.definitivas / CADA))) / 2) * passoY + 6, faixa = 34, H = cima + faixa + baixo;
   const menos = fluxos.filter((x) => x.recrutados < x.definitivas).map((x) => x.ano);
   return (
-    <section className="ep-portas" data-fundo="ceu" aria-labelledby="ep-portas" ref={ref}>
+    <section className="ep-portas" data-fundo="ceu" aria-labelledby="ep-portas">
       <div className="ep-portas-texto"><TituloSeccao id="ep-portas">Quem entra e quem sai</TituloSeccao>
         <p className="ep-abre">Em {menos.slice(0, -1).join(", ")} e {menos.at(-1)} houve mais saídas definitivas do que recrutamentos. Nos outros {fluxos.length - menos.length} anos foi ao contrário.<Info sobre="as entradas e saídas">Contam os novos recrutamentos, incluindo os contratos a prazo e os trabalhadores de entidades que passaram a contar como Estado, e as saídas definitivas: reformas, fim de contrato, rescisões e mortes. Quem só mudou de serviço não entra nestas contas. Um contrato a prazo que acaba e recomeça conta como uma saída e uma entrada.</Info></p></div>
       <dl className="ep-saldo" aria-live="polite"><div><dt>Entraram em {f.ano}</dt><dd><Conta v={f.recrutados} /></dd></div><div><dt>Saíram de vez</dt><dd><Conta v={f.definitivas} /></dd></div><div><dt>Destes, reformados</dt><dd><Conta v={f.reformas} /></dd></div><div data-saldo={saldo > 0 ? "mais" : "menos"}><dt>Diferença</dt><dd><Conta v={saldo} sinal /></dd></div></dl>
+      <div ref={ref} />
       <div className="ep-fluxo" ref={caixa} data-visto={visto ? "" : undefined} style={{ height: H }}>
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <svg data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           {fluxos.map((x, i) => {
             const e = Math.round(x.recrutados / CADA), s = Math.round(x.definitivas / CADA), r = Math.round(x.reformas / CADA), x0 = i * cw + cw / 2 - passoX;
             const figura = (j: number, y: number, tipo: string, chave: string) => <use key={chave} href={tipo} x={x0 + (j % 2) * passoX} y={y} width={fig} height={alto} style={{ "--d": `${i * 45 + j * 28}ms` } as React.CSSProperties} />;
