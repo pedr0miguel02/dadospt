@@ -17,6 +17,19 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+## Os partidos com o seu símbolo na página inicial (25 de dezembro de 2026)
+
+- **Cartão do Parlamento** (`components/inicio/Hemiciclo.tsx`): as barras deram lugar ao símbolo de cada partido, com a sigla
+  e o número de deputados. Ao tocar num partido, ou num lugar, acendem-se os lugares dele e o centro diz quantos são. O
+  deputado não inscrito fica com a bola da sua cor.
+- **Símbolos do PCP, do BE e do JPP** (`pipeline/simbolos.py`): no registo do Tribunal Constitucional têm 40 píxeis de altura
+  e viam-se desfocados; passaram a vir dos sítios oficiais dos partidos, só com a marca, em 96 píxeis.
+- **Imagens de partilha dos cartões da página inicial**: levavam por baixo do título a frase da abertura («Os preços
+  subiram…») e, como fonte, a da página (Eurostat e INE). Cada cartão diz agora a sua fonte (IPMA, Agência Portuguesa do
+  Ambiente, Assembleia da República, as dos indicadores) e não leva os botões.
+- **Imagens de partilha em todo o site** (`lib/imagemSeccao.ts`): o lugar do título e dos botões, que ficam de fora, deixou de
+  aparecer em branco. O que tem `data-inteiro` não se parte por duas colunas (a lista dos partidos, ao lado do hemiciclo).
+
 ## Globo, bandeiras e o ano dos nomes (24 de dezembro de 2026)
 
 - **Globo da história** (`components/historia/Mundo.tsx`): ao rodar para a Ásia, o disco escurecia e ficava cortado por linhas retas. As terras eram recortadas à mão na borda: a parte de trás ligava-se por retas e, quando o ponto oposto ao olhar caía dentro das Américas, o enchimento invertia-se. O recorte passou para a projeção do `d3-geo`, a mesma do globo de `/mundo`; os contornos são postos no sentido que a esfera pede (`emEsfera`).

@@ -130,7 +130,7 @@ export function Abertura({ itens }: { itens: ItemAbertura[] }) {
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setParado(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setParado(false); }} onFocus={() => setParado(true)}>
       {visivel && itens.map((it, i) => <Vivo key={it.slug} serie={it.serie} aoMudar={mudarSerie[i]} />)}
       <div className="abre-frase" key={itens[k].slug}>
-        <h1 id="titulo-inicio">{m.antes} <b>{m.valor}</b> {m.depois}</h1>
+        <h1 id="titulo-inicio" data-nome="Portugal em dados oficiais">{m.antes} <b>{m.valor}</b> {m.depois}</h1>
         <p>{m.apoio}</p>
       </div>
       <div className="abre-linha" onPointerMove={medir} onPointerDown={medir} onPointerLeave={() => setMedida(null)} role="img" aria-label={`${itens[k].nome}: a evolução nos últimos dez anos, até ${periodoLongo(ultimoDe(s)?.[0] ?? "", s.freq)}`}>

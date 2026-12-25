@@ -32,26 +32,38 @@ export interface ImagemSeccao {
   excluir: (el: Element) => boolean;
 }
 
-/** A parte do canvas com desenho (sem as margens transparentes à volta), em píxeis do canvas. */
+/**
+ * A parte do canvas com desenho (sem as margens à volta), em píxeis do canvas. Vazio é o transparente e, num quadro com
+ * o fundo da cor da moldura, esse fundo: senão o lugar do título e dos botões, que ficam de fora, ficava em branco.
+ */
 function comDesenho(canvas: HTMLCanvasElement): { x: number; y: number; w: number; h: number } {
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
   if (!ctx || !W || !H) return { x: 0, y: 0, w: W, h: H };
   const d = ctx.getImageData(0, 0, W, H).data;
-  let x0 = W, y0 = H, x1 = -1, y1 = -1;
-  for (let y = 0; y < H; y++) {
-    const linha = y * W * 4;
-    for (let x = 0; x < W; x++) {
-      if (d[linha + x * 4 + 3] > 8) {
-        if (x < x0) x0 = x;
-        if (x > x1) x1 = x;
-        if (y < y0) y0 = y;
-        y1 = y;
+  const caixa = (cheio: (q: number) => boolean) => {
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) {
+      const linha = y * W * 4;
+      for (let x = 0; x < W; x++) {
+        if (cheio(linha + x * 4)) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          y1 = y;
+        }
       }
     }
-  }
-  if (x1 < 0) return { x: 0, y: 0, w: W, h: H };
-  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+    return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  };
+  // (nos cantos redondos, quase transparentes, a cor vem arredondada: a folga cresce com a transparência)
+  const daMoldura = (q: number) => Math.abs(d[q] - 0xf2) + Math.abs(d[q + 1] - 0xf5) + Math.abs(d[q + 2] - 0xf9) <= 6 + (255 - d[q + 3]) * 0.4;
+  const r = caixa((q) => d[q + 3] > 8);
+  if (r.w <= 0) return { x: 0, y: 0, w: W, h: H };
+  const meioDoTopo = ((r.y + Math.min(3, r.h - 1)) * W + r.x + Math.floor(r.w / 2)) * 4;
+  if (d[meioDoTopo + 3] < 250 || !daMoldura(meioDoTopo)) return r;
+  const dentro = caixa((q) => d[q + 3] > 8 && !daMoldura(q));
+  return dentro.w > 0 ? dentro : r;
 }
 
 /** Espaço entre colunas, quando uma secção muito alta se arruma em colunas (em px do ecrã). */
@@ -102,6 +114,12 @@ function fimDosSubtitulos(o: ImagemSeccao, margem: number): number[] {
   return [...o.alvo.querySelectorAll("h3, h4, h5")].map((h) => h.getBoundingClientRect().bottom - topo);
 }
 
+/** O que não se parte por duas colunas (uma lista ao lado do seu desenho: `data-inteiro`), em px do ecrã a partir do topo do desenho. */
+function inteiros(o: ImagemSeccao, margem: number): [number, number][] {
+  const topo = o.alvo.getBoundingClientRect().top + margem;
+  return [...o.alvo.querySelectorAll("[data-inteiro]")].map((e) => { const r = e.getBoundingClientRect(); return [r.top - topo, r.bottom - topo]; });
+}
+
 /** A imagem final (sem contar os píxeis), para um desenho de w × h já à escala da imagem. */
 const larguraDaImagem = (w: number) => Math.round(Math.min(LARGURA_IMAGEM, Math.max(LARGURA_MINIMA, w + 2 * DENTRO + 80)));
 const alturaDaImagem = (h: number) => h + 2 * DENTRO + MOLDURA;
@@ -112,9 +130,9 @@ const alturaDaImagem = (h: number) => h + 2 * DENTRO + MOLDURA;
  * o número de colunas com a imagem mais perto do quadrado, sem encolher o desenho demais; sem cortes bons (um mapa
  * alto, uma tabela sem espaços), fica numa coluna. Medidas em px do ecrã × ampliação; devolve os pedaços [y0, y1].
  */
-function emColunas(w: number, h: number, cortes: number[]): [number, number][] {
+function emColunas(w: number, h: number, cortes: number[], folga = 0.3): [number, number][] {
   const umaSo: [number, number][] = [[0, h]];
-  if (h / w < 1.6 || !cortes.length) return umaSo;
+  if (!cortes.length) return umaSo;
   const erro = (pedacos: [number, number][]) => {
     const k = pedacos.length;
     const total = k * w + (k - 1) * ESPACO_COLUNAS;
@@ -130,7 +148,7 @@ function emColunas(w: number, h: number, cortes: number[]): [number, number][] {
       const ideal = anterior + (h - anterior) / (k - i + 1);
       const c = cortes.filter((y) => y > anterior + (h / k) * 0.4 && y < h - (h / k) * 0.4)
         .reduce((m, y) => (Number.isNaN(m) || Math.abs(y - ideal) < Math.abs(m - ideal) ? y : m), NaN);
-      if (Number.isNaN(c) || Math.abs(c - ideal) > (h / k) * 0.3) ok = false;
+      if (Number.isNaN(c) || Math.abs(c - ideal) > (h / k) * folga) ok = false;
       else { pedacos.push([anterior, c]); anterior = c; }
     }
     if (!ok) continue;
@@ -154,8 +172,10 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
   const f = Math.min(LARGURA_UTIL / largura, AMPLIACAO_MAXIMA);
   // Muito alta: em colunas (os pedaços, em px do ecrã × f)
   const fins = altura / largura >= 1.6 ? fimDosSubtitulos(o, r.y / escalaCaptura) : [];
+  const blocos = inteiros(o, r.y / escalaCaptura);
+  const alta = altura / largura >= (blocos.length ? 1.2 : 1.6);
   const pedacos = emColunas(largura * f, altura * f,
-    altura / largura >= 1.6 ? cortesPossiveis(captura.canvas, r, escalaCaptura).filter((y) => !fins.some((s) => y > s - 8 && y < s + 24)).map((y) => y * f) : []);
+    alta ? cortesPossiveis(captura.canvas, r, escalaCaptura).filter((y) => !fins.some((s) => y > s - 8 && y < s + 24) && !blocos.some(([a, b]) => y > a && y < b)).map((y) => y * f) : [], blocos.length ? 0.45 : 0.3);
   const k = pedacos.length;
   const wColuna = largura * f;
   const total = k * wColuna + (k - 1) * ESPACO_COLUNAS;
@@ -192,8 +212,10 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
         // De px do ecrã × f para píxeis da fotografia
         const sy = r.y + (a / f) * escalaFinal, sh = Math.min(((b - a) / f) * escalaFinal, r.y + r.h - sy);
         const x = x0 + i * (wColuna + ESPACO_COLUNAS) * red;
-        ctx.drawImage(canvas, r.x, sy, r.w, sh, x, p.y + DENTRO, wColuna * red, (sh / escalaFinal) * f * red);
-        if (i > 0) {
+        // Um desenho ao lado da sua lista fica a meio da altura; colunas de uma lista começam todas em cima
+        const y = p.y + DENTRO + (blocos.length ? (h - (b - a) * red) / 2 : 0);
+        ctx.drawImage(canvas, r.x, sy, r.w, sh, x, y, wColuna * red, (sh / escalaFinal) * f * red);
+        if (i > 0 && !blocos.length) {
           // Um traço fino entre colunas, para se ler uma de cada vez
           ctx.fillStyle = "rgba(16, 21, 27, 0.12)";
           ctx.fillRect(x - (ESPACO_COLUNAS * red) / 2 - 0.5, p.y + DENTRO, 1, h);

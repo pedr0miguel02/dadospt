@@ -69,26 +69,26 @@ export default async function Inicio() {
 
       {contas && (
         <section className="inicio-contas">
-          <MosaicoContas dados={contas} k={0}><Link href="/contas-do-estado" className="prt-mais">Ver as contas do Estado desde 1995</Link></MosaicoContas>
+          <MosaicoContas dados={contas} k={0}><Link href="/contas-do-estado" className="prt-mais" data-sem-imagem="">Ver as contas do Estado desde 1995</Link></MosaicoContas>
         </section>
       )}
 
       <Portas />
 
       <section className="inicio-temas" aria-labelledby="temas">
-        <TituloSeccao id="temas">Por onde quer começar</TituloSeccao>
+        <TituloSeccao id="temas" fonte="Lusómetro">Por onde quer começar</TituloSeccao>
         <Temas />
         <p className="inicio-todos"><Link href="/indicadores">Todos os indicadores</Link><Link href="/conjuntura">Conjuntura económica</Link><Link href="/habitacao">Mercado da habitação</Link><Link href="/trabalho">Mercado de trabalho</Link></p>
       </section>
 
       <section className="painel-seccao" aria-labelledby="painel">
-        <TituloSeccao id="painel">O que melhorou e o que piorou</TituloSeccao>
+        <TituloSeccao id="painel" fonte="Lusómetro, a partir da fonte oficial de cada indicador">O que melhorou e o que piorou</TituloSeccao>
         <Barometro temas={temas} totais={totalDoTema} />
       </section>
 
       <div className="inicio-fim">
         <section className="recentes" aria-labelledby="recentes">
-          <TituloSeccao id="recentes">Atualizações recentes</TituloSeccao>
+          <TituloSeccao id="recentes" fonte="Fontes: as indicadas em cada linha">Atualizações recentes</TituloSeccao>
           <ol className="recentes-lista">
             {recentes.map((p) => (
               <li key={p.slug}>
@@ -98,11 +98,11 @@ export default async function Inicio() {
               </li>
             ))}
           </ol>
-          <p className="recentes-nota">Data em que os valores de Portugal mudaram no site: um valor novo ou valores revistos pela fonte. <a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem conta nem email.{recolha && ` Última verificação das fontes a ${dataHora(recolha)}.`}</p>
+          <p className="recentes-nota">Data em que os valores de Portugal mudaram no site: um valor novo ou valores revistos pela fonte. <span data-sem-imagem=""><a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem conta nem email.</span>{recolha && ` Última verificação das fontes a ${dataHora(recolha)}.`}</p>
         </section>
 
         <nav className="inicio-outras" aria-labelledby="outras-formas">
-          <TituloSeccao id="outras-formas">Acompanhar os dados</TituloSeccao>
+          <TituloSeccao id="outras-formas" fonte="Lusómetro">Acompanhar os dados</TituloSeccao>
           <Sumario
             classe="sumario-uma"
             itens={[

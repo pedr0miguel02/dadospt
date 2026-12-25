@@ -65,7 +65,7 @@ export async function areasInicio() {
     const pt = paises.find((p) => p.codigo === "PT");
     if (!pt) return [];
     const lugar = paises.filter((p) => (menos ? p.valor < pt.valor : p.valor > pt.valor)).length + 1;
-    return [{ slug, nome: i.nome, lugar, de: paises.length, unidade: i.unidade, casas: i.casas, pontos: paises.map((p) => ({ c: p.codigo, n: p.nome, v: p.valor, x: Math.round((menos ? (max - p.valor) / (max - min) : (p.valor - min) / (max - min)) * 1000) / 10 })) }];
+    return [{ slug, nome: i.nome, fonte: i.fonte, lugar, de: paises.length, unidade: i.unidade, casas: i.casas, pontos: paises.map((p) => ({ c: p.codigo, n: p.nome, v: p.valor, x: Math.round((menos ? (max - p.valor) / (max - min) : (p.valor - min) / (max - min)) * 1000) / 10 })) }];
   });
   // Uma conta feita com as regras em vigor: o líquido do salário médio publicado pelo INE
   const sal = paginaPorSlug("salario-medio");

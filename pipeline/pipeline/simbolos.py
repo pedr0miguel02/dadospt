@@ -48,27 +48,48 @@ IDS = {
 
 # Símbolo atual, do sítio oficial do partido: (endereço, opções). "bloco": fica só a primeira marca a contar da
 # esquerda, separada do resto por um espaço vazio, procurada na fração de cima da imagem indicada; "cor": a
-# cor do partido, para os logótipos que o sítio só tem em branco (o do PSD é o laranja do próprio sítio).
+# cor do partido, para os logótipos que o sítio só tem em branco (a cor é sempre a do próprio sítio); "caminhos":
+# os <path> do SVG que são a marca, sem o nome por extenso; "na_pagina": o SVG está escrito na página, depois
+# deste texto. Os do PCP, do BE e do JPP no registo têm 40 píxeis de altura e viam-se desfocados.
 ATUAIS: dict[str, tuple[str, dict]] = {
     "ps": ("https://ps.pt/wp-content/uploads/2021/07/ps-logo-cor-letrasCOR.svg", {"bloco": 1.0}),
     "psd": ("https://www.psd.pt/themes/psd/logo.svg", {"bloco": 1.0, "cor": "#FF6500"}),
     "il": ("https://iniciativaliberal.pt/wp-content/uploads/Android-Devices-Icon.png", {}),
     "livre": ("https://partidolivre.pt/wp-content/uploads/2025/05/cropped-Simbolosemfundo-192x192.png", {}),
     "pan": ("https://www.pan.com.pt/files/themes/pan_theme/apple-touch-icon.png", {}),
+    "pcp": ("https://www.pcp.pt/", {"na_pagina": '<a id="brand"', "caminhos": [1, 2], "cor": "#B20000"}),
+    "be": ("https://bloco.org/themes/custom/b5subtema/logo.svg", {"caminhos": [1], "cor": "#EE4655"}),
+    "jpp": ("https://juntospelopovo.pt/wp-content/uploads/2024/09/cropped-iconjpp-270x270.png", {}),
     "mpt": ("https://mpt.pt/uploads/imgsite/logo.png", {"bloco": 1.0}),
     "volt": ("https://voltportugal.org/img/containers/assets/illustrations-volt/volt_logo_stars.png/fc274ceeef0cf833b490d9bfe17ab45c/volt_logo_stars.png", {}),
 }
 
 
-def _rasterizar(conteudo: bytes, url: str, cor: str | None) -> bytes:
+def svg_da_marca(texto: str, opcoes: dict) -> str:
+    """O SVG só com a marca: tirado da página, se for o caso, com os caminhos pedidos e na cor do partido."""
+    if marca := opcoes.get("na_pagina"):
+        m = re.search(r"<svg.*?</svg>", texto[texto.index(marca):], flags=re.S)
+        if not m:
+            raise ValueError("sem SVG na página")
+        texto = m[0]
+    if caminhos := opcoes.get("caminhos"):
+        todos = re.findall(r"<path\b.*?/>", texto, flags=re.S)
+        abre = re.search(r"<svg\b[^>]*>", texto, flags=re.S)
+        if not abre or max(caminhos) >= len(todos):
+            raise ValueError("o SVG mudou de desenho")
+        texto = abre[0] + "".join(todos[k] for k in caminhos) + "</svg>"
+    if cor := opcoes.get("cor"):
+        texto = re.sub(r"#fff(?:fff)?\b|(?<=fill=\")white(?=\")", cor, texto, flags=re.I)
+    return texto
+
+
+def _rasterizar(conteudo: bytes, url: str, opcoes: dict) -> bytes:
     """PNG do SVG (com o rsvg-convert); os outros formatos ficam como estão."""
-    if not url.lower().split("?")[0].endswith(".svg"):
+    if not url.lower().split("?")[0].endswith(".svg") and "na_pagina" not in opcoes:
         return conteudo
     import subprocess
 
-    texto = conteudo.decode("utf-8", errors="replace")
-    if cor:
-        texto = re.sub(r"#fff(?:fff)?\b", cor, texto, flags=re.I)
+    texto = svg_da_marca(conteudo.decode("utf-8", errors="replace"), opcoes)
     r = subprocess.run(["rsvg-convert", "-h", "400"], input=texto.encode("utf-8"), capture_output=True, check=True)
     return r.stdout
 
@@ -168,7 +189,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None) -> bool:
             resultado[pid] = antes[pid]
             continue
         try:
-            bruto = _rasterizar(cliente.obter(url, tamanho_maximo=TAMANHO).conteudo, url, opcoes.get("cor"))
+            bruto = _rasterizar(cliente.obter(url, tamanho_maximo=TAMANHO).conteudo, url, opcoes)
             ficheiro.write_bytes(reduzir(bruto, opcoes.get("bloco")))
         except (FonteIndisponivel, PedidoInvalido, OSError, ValueError, __import__("subprocess").SubprocessError) as e:
             print(f"  símbolos: {pid} (sítio do partido): {e}")
