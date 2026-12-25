@@ -305,11 +305,11 @@ export function cartaoLusofonia(d: DadosLusofonia): CartaoPartilha {
   };
 }
 
-/** De que países chegam e para que países partem mais passageiros. */
+/** Os países com mais passageiros, a chegar e a partir. */
 export function cartaoVoos(d: DadosVoos): CartaoPartilha {
   const u = d.anosPaises.length - 1, l = d.paises.filter((p) => p.iso !== "PT").slice(0, 12);
   return {
-    titulo: "De onde se voa para Portugal",
+    titulo: "Para onde se voa de Portugal",
     subtitulo: `Passageiros entre Portugal e cada país em ${d.anosPaises[u]}, a chegar e a partir, em milhares.`,
     fonte: "Fonte: Eurostat, com dados da ANAC",
     endereco: "lusometro.pt/voos",

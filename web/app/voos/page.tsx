@@ -18,8 +18,8 @@ import { dadosVoos } from "@/lib/voos";
 import { MESES } from "@/lib/voosTipos";
 
 export const metadata: Metadata = {
-  title: "De onde se voa para Portugal",
-  description: "Todas as rotas de Lisboa, Porto, Faro, Funchal, Ponta Delgada e dos outros aeroportos, com os passageiros de cada uma, os países de onde vem mais gente e as ligações que abriram e fecharam.",
+  title: "Para onde se voa de Portugal",
+  description: "Todas as rotas de Lisboa, Porto, Faro, Funchal, Ponta Delgada e dos outros aeroportos, com os passageiros de cada uma, os países com mais passageiros e as ligações que mais ganharam e perderam desde 2019.",
   alternates: { canonical: "/voos" },
 };
 
@@ -33,8 +33,8 @@ export default function Voos() {
           <nav aria-label="Localização" className="caminho"><Link href="/">Portugal</Link><span aria-hidden="true">/</span><Link href="/temas/transportes">Transportes</Link></nav>
           <PartilharPagina cartao={cartaoVoos(d)} />
         </div>
-        <div className="vo-noite"><header className="vo-cabeca"><h1>De onde se voa para Portugal</h1>
-          <p>Escolha um aeroporto e veja para onde partem e de onde chegam os aviões.<Info sobre="as rotas">Contam os passageiros transportados em cada ligação direta, nos dois sentidos. O Eurostat só publica as rotas com mais movimento; quando uma falta na tabela portuguesa, usa‑se a do outro país. Quem faz escala conta na rota de cada voo. Nalguns anos, os registos trazem o código de um aeroporto que já não recebia estes voos (Mirabel, em Montreal, o antigo de Doha e o de Benguela): aqui contam no aeroporto principal.</Info></p></header>
+        <div className="vo-noite"><header className="vo-cabeca"><h1>Para onde se voa de Portugal</h1>
+          <p>Escolha um aeroporto e veja a que cidades está ligado e os passageiros de cada rota, à ida e à volta.<Info sobre="as rotas">Contam os passageiros transportados em cada ligação direta, nos dois sentidos. O Eurostat só publica as rotas com mais movimento; quando uma falta na tabela portuguesa, usa‑se a do outro país. Quem faz escala conta na rota de cada voo. Nalguns anos, os registos trazem o código de um aeroporto que já não recebia estes voos (Mirabel, em Montreal, o antigo de Doha e o de Benguela): aqui contam no aeroporto principal.</Info></p></header>
           <Painel anos={d.anos} aeroportos={d.aeroportos} rotas={d.rotas} origens={d.origens} nomes={Object.fromEntries([...new Set(Object.values(d.aeroportos).map((a) => a.pais))].map((c) => [c, nomePais(c)]))} fonte={rotas} /></div>
         <Embarque anos={d.anosPaises} paises={d.paises} primeiroMes={+ult.slice(5) % 12} ate={ate} fonte={<>Fonte: Eurostat, <a href={paisesTab}>avia_paocc</a>, com os dados da ANAC: passageiros a chegar e a partir</>} />
         <div className="vo-noite"><Pista meses={d.meses} porMes={d.porMes} fonte={<>Fonte: Eurostat, <a href={paisesTab}>avia_paocc</a>, até {ate}. Soma dos voos internos e de cada país</>} /></div>

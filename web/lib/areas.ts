@@ -96,7 +96,7 @@ export function areas(): Area[] {
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "jovens-casa", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
           { href: "/comercio-com-o-mundo", nome: "O que vendemos e compramos ao mundo", icone: "comercio-com-o-mundo", resumo: "Todos os bens, produto a produto e país a país, desde 1988, e o que exporta cada concelho." },
           { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
-          { href: "/voos", nome: "De onde se voa para Portugal", icone: "voos", resumo: "As rotas de cada aeroporto num painel de partidas, e os passageiros de cada país e de cada mês." },
+          { href: "/voos", nome: "Para onde se voa de Portugal", icone: "voos", resumo: "As rotas de cada aeroporto num painel de partidas, e os passageiros de cada país e de cada mês." },
           { href: "/turismo", nome: "Quem nos visita", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
         ] },
         { titulo: "Justiça e segurança", itens: [

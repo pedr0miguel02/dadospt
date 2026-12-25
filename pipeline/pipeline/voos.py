@@ -1,4 +1,4 @@
-"""De onde se voa para Portugal (página /voos): as rotas de cada aeroporto e os passageiros por país, mês a mês.
+"""Para onde se voa de Portugal (página /voos): as rotas de cada aeroporto e os passageiros por país, mês a mês.
 
 Eurostat: avia_par_pt (passageiros e voos de cada rota, por ano), a tabela irmã de cada país europeu, para as rotas que faltam na portuguesa (só vêm as de
 maior movimento, vistas de cada lado), e avia_paocc (passageiros por país, por mês e por ano). Contam os

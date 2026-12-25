@@ -67,7 +67,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/patrimonio-doado", nome: "O património que o Estado deu" }, { href: "/tribunal-de-contas", nome: "O que o Tribunal de Contas foi ver" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
   educacao: [{ href: "/pisa", nome: "O que sabem os alunos (PISA)" }, { href: "/escolas", nome: "As escolas, uma a uma" }, { href: "/cursos-superiores", nome: "Cursos superiores" }],
   turismo: [{ href: "/turismo", nome: "Quem nos visita, quando e onde" }, { href: "/alojamento-local", nome: "Alojamento local" }],
-  transportes: [{ href: "/voos", nome: "De onde se voa para Portugal" }, { href: "/acidentes-na-estrada", nome: "Os acidentes na estrada" }, { href: "/transportes", nome: "Transportes públicos" }],
+  transportes: [{ href: "/voos", nome: "Para onde se voa de Portugal" }, { href: "/acidentes-na-estrada", nome: "Os acidentes na estrada" }, { href: "/transportes", nome: "Transportes públicos" }],
 };
 
 export default async function PaginaTema({ params }: Params) {
