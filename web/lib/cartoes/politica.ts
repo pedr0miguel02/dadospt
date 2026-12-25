@@ -29,6 +29,8 @@ import { candidaturas, dataPorExtenso, participacao, sobreValidos, type Candidat
 import { numero } from "../formato";
 import { dadosFundos } from "../fundos";
 import { dadosOrcamento } from "../orcamento";
+import { type DadosEuropeu, type Eurodeputado, NOME_GRUPO, partidoPE, PARTIDOS_PE, slugMep } from "../europeu";
+import { paresCidades } from "../europeuDados";
 import { contasPorGrupo, daEsquerdaParaADireita, dadosGoverno, dadosParlamento, ePrimeiroMinistro, resumoLegislatura } from "../parlamento";
 import { ordemEspetro, partido } from "../partidos";
 import { dadosPresidencia, PRESIDENTES } from "../presidente";
@@ -249,6 +251,43 @@ export function cartaoPartido(sigla: string): CartaoPartilha | null {
         { rotulo: "Aprovadas", valor: n0(suas.filter((i) => ["publicada", "aprovada"].includes(destinoDe(i))).length), detalhe: "Na última votação em plenário" },
       ] },
       { tipo: "barras", coluna: `Em quantas votações, em cada 100, votou como o ${sigla} (sem as unânimes)`, itens: barras, minimo: 0, maximo: 100 },
+    ] },
+  };
+}
+
+/** O Parlamento Europeu: os portugueses por grupo e a coincidência entre partidos nas duas cidades. */
+export function cartaoEuropeu(d: DadosEuropeu): CartaoPartilha {
+  const pares = paresCidades(d).filter((c) => c.pe[1] >= 200 && c.ar[1] >= 100).map((c) => ({ c, pe: (100 * c.pe[0]) / c.pe[1], ar: (100 * c.ar[0]) / c.ar[1] })).sort((x, y) => Math.abs(y.pe - y.ar) - Math.abs(x.pe - x.ar)).slice(0, 5);
+  const ps = PARTIDOS_PE.map((p) => ({ p, n: d.meps.filter((m) => m.partido === p.sigla && !m.ate).length })).filter((x) => x.n);
+  return {
+    titulo: "Os portugueses no Parlamento Europeu",
+    subtitulo: `Os ${ps.reduce((s, x) => s + x.n, 0)} eurodeputados por partido e os pares de partidos que mais mudam entre Bruxelas e Lisboa.`,
+    fonte: "Fontes: Parlamento Europeu e Assembleia da República (dados abertos)",
+    endereco: "lusometro.pt/parlamento-europeu",
+    ficheiro: "parlamento-europeu",
+    visual: { tipo: "compor", partes: [
+      { tipo: "hemiciclo", total: ps.reduce((s, x) => s + x.n, 0), legenda: "eurodeputados", partidos: ps.map(({ p, n }) => ({ sigla: p.gp, nome: p.nome, lugares: n, cor: corDoGrupo(p.gp), simbolos: simboloDoGrupo(p.gp) })) },
+      { tipo: "barras", coluna: "Votam da mesma forma no Parlamento Europeu, em cada 100 votações", minimo: 0, maximo: 100, itens: pares.map(({ c, pe, ar }) => ({ nome: `${partidoPE(c.a).gp} e ${partidoPE(c.b).gp}`, valor: pe, texto: `${Math.round(pe)} %`, detalhe: `na Assembleia da República, ${Math.round(ar)} %` })) },
+    ] },
+  };
+}
+
+/** Um eurodeputado português: presenças, votos e trabalho. */
+export function cartaoEurodeputado(d: DadosEuropeu, m: Eurodeputado): CartaoPartilha {
+  const p = partidoPE(m.partido), t = (a: number, b: number) => `${Math.round((100 * a) / Math.max(b, 1))} %`, md = d.resumo.medias;
+  return {
+    titulo: m.nome,
+    subtitulo: `${p.nome}, ${NOME_GRUPO[m.grupo].no}. Números do Parlamento Europeu desde julho de 2024.`,
+    fonte: "Fonte: Parlamento Europeu (dados abertos)",
+    endereco: `lusometro.pt/parlamento-europeu/${slugMep(m.nome)}`,
+    ficheiro: `eurodeputado-${slugMep(m.nome)}`,
+    visual: { tipo: "numeros", colunas: 2, itens: [
+      { rotulo: "Presença nas sessões", valor: t(m.sessoes[0], m.sessoes[1]), detalhe: `Média do Parlamento: ${Math.round(md.sessoes)} %` },
+      { rotulo: "Votações em que votou", valor: t(...m.votos), detalhe: `Média do Parlamento: ${Math.round(md.votos)} %` },
+      { rotulo: "Votou como o seu grupo", valor: t(...m.leal), detalhe: `${n0(m.leal[0])} de ${n0(m.leal[1])} votações` },
+      { rotulo: "Intervenções em debates", valor: n0(m.falas[0]), detalhe: "Em plenário" },
+      { rotulo: "Perguntas escritas", valor: n0(m.perguntas[0]), detalhe: `${n0(m.perguntas[1])} com resposta` },
+      { rotulo: "Relatórios", valor: n0(m.relatorios), detalhe: `Como relator${m.sexo === "F" ? "a" : ""}` },
     ] },
   };
 }

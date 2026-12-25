@@ -2,6 +2,7 @@
  * O que há no site, com os dados do dia: o céu das cidades e a água das albufeiras, os lugares do Parlamento, Portugal entre os
  * 27, a conta de um salário e um contraste entre 1974 e hoje. Cada quadro abre a sua área.
  */
+import { EuropeuInicio } from "./Europeu";
 import { HemicicloInicio } from "./Hemiciclo";
 import { MedidoAgora } from "./MedidoAgora";
 import { BandeiraPais } from "@/components/BandeiraPais";
@@ -81,6 +82,8 @@ export async function Portas() {
           <Link href="/parlamento" className="prt-mais" data-sem-imagem="">Ver o Parlamento</Link>
         </section>
       )}
+
+      <EuropeuInicio />
 
       <section className="prt-mundo" aria-labelledby="prt-mundo">
         <TituloSeccao id="prt-mundo" base="prt-titulo" fonte={fontesDe(d.europa.map((f) => f.fonte))}>Portugal entre os 27</TituloSeccao>

@@ -121,6 +121,9 @@ jobs:
           # Parlamento (dados abertos da Assembleia da República): composição e votações da legislatura
           # atual, no máximo uma leitura por dia; se falhar, fica a versão anterior.
           python -m pipeline parlamento || echo "::warning::A recolha dos dados do Parlamento falhou; fica a versão anterior."
+          # Parlamento Europeu (dados abertos do PE): os eurodeputados portugueses e as votações nominais, no máximo
+          # uma leitura por dia; das sessões, só as novas e as dos últimos dias.
+          python -m pipeline parlamento-europeu || echo "::warning::A recolha dos dados do Parlamento Europeu falhou; fica a versão anterior."
           # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
           # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
           python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."

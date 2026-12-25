@@ -192,6 +192,7 @@ export function areas(): Area[] {
         { titulo: "Quem decide", itens: [
           { href: "/parlamento", nome: "Parlamento", icone: "parlamento", resumo: "Os deputados, as iniciativas e as votações da legislatura atual." },
           { href: "/parlamento/agenda", nome: "Agenda do Parlamento", icone: "agenda", resumo: "O Plenário e as comissões, semana a semana, e quem está em cada comissão." },
+          { href: "/parlamento-europeu", nome: "Parlamento Europeu", icone: "parlamento-europeu", resumo: "Os eurodeputados portugueses, como votou cada um e quando decidiram." },
           { href: "/presidente", nome: "Presidente da República", icone: "presidenciais", resumo: "Promulgações, vetos e decretos à espera de decisão." },
           { href: "/diario-da-republica", nome: "As leis da semana", icone: "diario", resumo: "O que saiu na 1.ª série do Diário da República, com o sumário oficial." },
           { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },

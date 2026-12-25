@@ -10,6 +10,7 @@
     python -m pipeline eleicoes [--rede] [--freguesias [TIPO[/ID]]]  # resultados eleitorais (sítios do MAI)
     python -m pipeline imi [--forcar]           # taxas do IMI por município (Portal das Finanças)
     python -m pipeline parlamento [--forcar]    # composição do Parlamento e votações (dados abertos da AR)
+    python -m pipeline parlamento-europeu [--forcar]  # eurodeputados portugueses e votações nominais (dados abertos do PE)
     python -m pipeline contratos [--forcar]     # contratos públicos do Portal BASE (dados.gov.pt), em totais por ano
     python -m pipeline fundos [--forcar]        # fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais
     python -m pipeline meteorologia             # IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)
@@ -98,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
     im.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
     pa = sub.add_parser("parlamento", help="composição do Parlamento e votações das iniciativas (dados abertos da AR)")
     pa.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
+    pe = sub.add_parser("parlamento-europeu", help="eurodeputados portugueses e votações nominais (dados abertos do Parlamento Europeu)")
+    pe.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
     ct = sub.add_parser("contratos", help="contratos públicos do Portal BASE (dados.gov.pt), em totais por ano")
     ct.add_argument("--forcar", action="store_true", help="lê de novo todos os anos, mesmo os que não mudaram")
     fu = sub.add_parser("fundos", help="fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais")
@@ -152,6 +155,11 @@ def main(argv: list[str] | None = None) -> int:
             recolher_agenda()
         except Exception as e:  # noqa: BLE001
             print(f"::warning::A agenda da AR falhou ({e}); fica a anterior.")
+        return 0
+
+    if args.comando == "parlamento-europeu":
+        from .parlamento_europeu import recolher as recolher_europeu
+        recolher_europeu(forcar=args.forcar)
         return 0
 
     if args.comando == "contratos":

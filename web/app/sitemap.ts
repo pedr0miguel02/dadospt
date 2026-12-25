@@ -6,6 +6,7 @@ import { dadosAguas } from "@/lib/aguasBalneares";
 import { anosComPagina } from "@/lib/anos";
 import { paginas } from "@/lib/dados";
 import { dadosContratos } from "@/lib/contratos";
+import { mepsComPagina } from "@/lib/europeuDados";
 import { dadosParlamento } from "@/lib/parlamento";
 import { partidosAR } from "@/lib/votosParlamento";
 import { dadosOrcamento } from "@/lib/orcamento";
@@ -31,5 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const contratos = (dadosContratos()?.anos.slice(0, -1) ?? []).map((a) => ({ url: `${URL_SITE}/contratos/${a.ano}` }));
   const parlamento = dadosParlamento();
   const partidos = (parlamento ? partidosAR(parlamento) : []).map((p) => ({ url: `${URL_SITE}/parlamento/${p.slug}` }));
-  return [...fixas, ...partidos, ...indicadores, ...territorio, ...orcamentos, ...contratos];
+  const europeus = mepsComPagina().map((m) => ({ url: `${URL_SITE}/parlamento-europeu/${m.slug}` }));
+  return [...fixas, ...partidos, ...europeus, ...indicadores, ...territorio, ...orcamentos, ...contratos];
 }

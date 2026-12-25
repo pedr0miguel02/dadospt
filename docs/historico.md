@@ -17,6 +17,23 @@ página falha há 3 dias ou mais; as outras falhas vão para uma issue semanal (
 Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
+
+## 25 de dezembro de 2026: o Parlamento Europeu
+
+- Página nova, `/parlamento-europeu`, em Política: a sala com os 21 lugares portugueses acesos, todas as votações de textos inteiros
+  com o voto de cada um, a coincidência entre partidos no Parlamento Europeu e na Assembleia da República, os assuntos em que dois
+  partidos mais se separam, as votações que teriam outro resultado sem os portugueses, as propostas de cada grupo e quem as apoia e os
+  relatórios com relator português. Cada eurodeputado tem a sua página (`/parlamento-europeu/<nome>`). Cartão novo na página inicial.
+- `pipeline/pipeline/parlamento_europeu.py` (`python -m pipeline parlamento-europeu`): lê os dados abertos do Parlamento Europeu, sem
+  chave. Só pede as sessões novas e as dos últimos doze dias; as perguntas e os relatórios já lidos não se voltam a pedir. O ficheiro
+  `europeu-votos.json` é a memória da recolha: apagá-lo obriga a ler tudo de novo (cerca de vinte minutos).
+- Regras das contas: a posição de um partido é a da maioria dos seus que votaram; as votações em que todos os partidos portugueses
+  votaram igual ficam fora da comparação entre partidos, como na página da Assembleia; a comparação entre os dois parlamentos usa o
+  mesmo período. Nas votações decisivas, a maioria absoluta (361) só se aplica quando explica o resultado publicado.
+- Conferência: 273 votações de seis dias sorteados, comparadas com as atas oficiais em XML (contagens e voto de cada português), todas
+  iguais.
+- Sem fotografias dos eurodeputados: aparecem as iniciais com o símbolo do partido.
+
 ## Os partidos com o seu símbolo na página inicial (25 de dezembro de 2026)
 
 - **Cartão do Parlamento** (`components/inicio/Hemiciclo.tsx`): as barras deram lugar ao símbolo de cada partido, com a sigla

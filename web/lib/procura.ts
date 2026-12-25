@@ -5,6 +5,8 @@ import { regioesComPagina } from "./grupos";
 import { dadosAguas } from "./aguasBalneares";
 import { anosComPagina } from "./anos";
 import { lerDistritos, paginas } from "./dados";
+import { partidoPE } from "./europeu";
+import { mepsComPagina } from "./europeuDados";
 import { concelhos, DISTRITOS } from "./territorio";
 import { NOME_TEMA, TEMAS } from "./temas";
 
@@ -84,6 +86,8 @@ export async function indiceProcura(): Promise<ItemProcura[]> {
     { href: "/diario-da-republica", nome: "As leis da semana", detalhe: "Diário da República", icone: "parlamento", tipo: "tema" as const, termos: "diário da república leis decreto-lei decretos portarias resoluções conselho de ministros legislação nova lei publicada sumário" },
     { href: "/mundo", nome: "Portugal no mundo", detalhe: "Comparações internacionais", icone: "mundo", tipo: "tema" as const, termos: "mundo países Brasil Angola Estados Unidos China Japão comparação internacional Banco Mundial PIB per capita esperança de vida ranking" },
     { href: "/simuladores/hondt", nome: "Método de Hondt", detalhe: "Simulador", icone: "simuladores", tipo: "tema" as const, termos: "hondt método deputados mandatos círculos eleitorais legislativas simulação coligação maioria círculo nacional votos" },
+    { href: "/parlamento-europeu", nome: "Parlamento Europeu: os eurodeputados portugueses", detalhe: "Parlamento", icone: "parlamento-europeu", tipo: "tema" as const, termos: "parlamento europeu eurodeputados eurodeputado deputados europeus bruxelas estrasburgo votações como votaram presenças união europeia ue grupo ppe socialistas s&d renew patriotas esquerda perguntas relatórios moção de censura comissão europeia von der leyen" },
+    ...mepsComPagina().map(({ slug, m }) => ({ href: `/parlamento-europeu/${slug}`, nome: m.nome, detalhe: `Eurodeputad${m.sexo === "F" ? "a" : "o"} ${partidoPE(m.partido).do}`, icone: "parlamento-europeu", tipo: "tema" as const, termos: `${m.nome} eurodeputad${m.sexo === "F" ? "a" : "o"} parlamento europeu ${partidoPE(m.partido).nome}` })),
     { href: "/parlamento/agenda", nome: "Agenda do Parlamento", detalhe: "Parlamento", icone: "parlamento", tipo: "tema" as const, termos: "agenda plenário ordem do dia comissões parlamentares comissão de inquérito conferência de líderes assembleia da república sessão debate" },
     { href: "/concelhos/encontrar", nome: "Encontrar concelhos", detalhe: "Concelhos", icone: "encontrar", tipo: "tema" as const, termos: "onde viver melhores concelhos escolher filtrar procurar município casa salário escola saúde segurança" },
     { href: "/financas-das-camaras", nome: "Finanças das câmaras", detalhe: "Política", icone: "autarquicas", tipo: "tema" as const, termos: "câmaras municipais contas municipais dívida receitas despesas orçamento municipal prazo de pagamentos trabalhadores IMI IMT derrama descentralização autarquias" },
