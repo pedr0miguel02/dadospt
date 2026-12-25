@@ -31,8 +31,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
   Europeu em maio de 2027, BCE no fim de outubro de 2027). As alturas sem valor oficial são as do modelo, e a página diz quais.
 - `filter` do CSS numa peça que também anda (transform animado) deita abaixo o motor do Safari usado nos testes: usar opacidade ou
   desenhar a sombra no próprio SVG.
-- Eurodeputados: cada página liga para a lista oficial dos assistentes. O lugar das fotografias está pronto
-  (`data/parlamento/fotos/pe-<número>.webp`): aparecem quando as houver para todos os que estão em funções.
+- Eurodeputados: cada página liga para a lista oficial dos assistentes. As fotografias oficiais, enviadas
+  pelo autor, estão em `data/parlamento/fotos/pe-<número>.webp` (264 px, em quadrado); quem entrar de novo aparece com as iniciais até
+  haver a sua.
 
 ## 25 de dezembro de 2026: o Parlamento Europeu
 
@@ -48,7 +49,6 @@ Contacto do projeto: lusometropt@outlook.pt (em
   mesmo período. Nas votações decisivas, a maioria absoluta (361) só se aplica quando explica o resultado publicado.
 - Conferência: 273 votações de seis dias sorteados, comparadas com as atas oficiais em XML (contagens e voto de cada português), todas
   iguais.
-- Sem fotografias dos eurodeputados: aparecem as iniciais com o símbolo do partido.
 
 ## Os partidos com o seu símbolo na página inicial (25 de dezembro de 2026)
 

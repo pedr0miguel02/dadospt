@@ -57,7 +57,7 @@ export default function PaginaEuropeu() {
         {rel.length > 0 && <Relatorios lista={rel} />}
         <section aria-labelledby="eur-frases"><TituloSeccao id="eur-frases">O que os votos mostram</TituloSeccao><Analise itens={analiseEuropeu(d)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fontes: Parlamento Europeu, <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a> (eurodeputados, sessões plenárias, votações nominais, perguntas e relatórios), licença CC BY 4.0; Assembleia da República, <a href="https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx">dados abertos</a>. Contas do Lusómetro.
+          Fontes: Parlamento Europeu, <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a> (eurodeputados, sessões plenárias, votações nominais, perguntas e relatórios), licença CC BY 4.0; fotografias dos eurodeputados © União Europeia, fonte: Parlamento Europeu; Assembleia da República, <a href="https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx">dados abertos</a>. Contas do Lusómetro.
         </p>
       </div>
     </Pagina>

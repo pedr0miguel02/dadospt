@@ -20,12 +20,11 @@ const TIPO: Record<string, TipoTexto> = { COD: "lei", CNS: "lei", APP: "lei", NL
 const votos = () => lerDados<Votos>("parlamento/europeu-votos.json");
 const PASTA_FOTOS = path.join(process.cwd(), "..", "data", "parlamento", "fotos");
 let dados: DadosEuropeu | null = null;
-/** Os dados da página. As fotografias (data/parlamento/fotos/pe-<número>.webp) só aparecem quando as há para todos os que estão em funções. */
+/** Os dados da página, com a fotografia (data/parlamento/fotos/pe-<número>.webp) de quem a tem; os outros ficam com as iniciais. */
 export function dadosEuropeu(): DadosEuropeu | null {
   if (dados) return dados;
   const d = votos() ? lerDados<DadosEuropeu>("parlamento/europeu.json") : null; if (!d) return null;
-  const tem = (m: Eurodeputado) => existsSync(path.join(PASTA_FOTOS, `pe-${m.id}.webp`)), todos = d.meps.filter((m) => !m.ate).every(tem);
-  return (dados = { ...d, meps: d.meps.map((m) => (todos && tem(m) ? { ...m, foto: `/parlamento/fotos/pe-${m.id}.webp` } : m)) });
+  return (dados = { ...d, meps: d.meps.map((m) => (existsSync(path.join(PASTA_FOTOS, `pe-${m.id}.webp`)) ? { ...m, foto: `/parlamento/fotos/pe-${m.id}.webp` } : m)) });
 }
 
 let textos: TextoVotado[] | null = null;

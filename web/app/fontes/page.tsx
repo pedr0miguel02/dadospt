@@ -338,10 +338,9 @@ export default function Fontes() {
                 <li><strong>Mapa dos sismos</strong>: terra, fronteiras e profundidade do mar da Natural Earth (domínio público), simplificadas.</li>
                 <li><strong>Bandeiras dos países</strong>: nas páginas da Europa, desenhos do projeto <a href="https://github.com/hampusborgos/country-flags">country-flags</a>, tirados da Wikimedia Commons e acertados pela lei de cada país, nas proporções oficiais; em Portugal no mundo, as do projeto <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licença MIT), todas no mesmo formato. As bandeiras nacionais são do domínio público.</li>
                 <li>
-                  <strong>Fotografias dos deputados e dos membros do Governo</strong>: as fotografias oficiais publicadas pela
-                  Assembleia da República, pelo Parlamento Europeu (© União Europeia, fonte: Parlamento Europeu, para quem foi
-                  deputado europeu e não tem fotografia na Assembleia) e pelo Portal do Governo, reduzidas e servidas pelo próprio
-                  site, sem outras alterações. Quem não tem fotografia aparece com as iniciais.
+                  <strong>Fotografias dos deputados, dos eurodeputados e dos membros do Governo</strong>: as fotografias oficiais publicadas pela
+                  Assembleia da República, pelo Parlamento Europeu (© União Europeia, fonte: Parlamento Europeu, para os eurodeputados)
+                  e pelo Portal do Governo, recortadas, reduzidas e servidas pelo próprio site, sem outras alterações. Quem não tem fotografia aparece com as iniciais.
                 </li>
                 <li id="fotografias">
                   <strong>Fotografias dos Presidentes da República e dos primeiros-ministros</strong>: da{" "}
