@@ -6,6 +6,7 @@ import "server-only";
 
 import type { CartaoPartilha, ItemBarra, ItemNumero } from "../cartaoPartilha";
 import { indicadoresEuropeus } from "../dados";
+import { CIDADES, EDIFICIOS } from "../edificios";
 import { numero } from "../formato";
 import { dadosMigracoes, isoDe } from "../migracoes";
 import { CPLP, dadosMundo } from "../mundo";
@@ -66,6 +67,19 @@ export function cartaoOrcamentoUE(): CartaoPartilha | null {
     endereco: "lusometro.pt/europa/orcamento",
     ficheiro: `orcamento-ue-${ano}`,
     visual: { tipo: "barras", coluna: "Saldo", itens, legenda: [{ cor: "#0e9384", rotulo: "Recebe mais do que paga" }, { cor: "#f2593d", rotulo: "Paga mais do que recebe" }] },
+  };
+}
+
+/** Os sete edifícios da União Europeia pela altura. */
+export function cartaoEdificios(): CartaoPartilha {
+  const itens: ItemBarra[] = [...EDIFICIOS].sort((a, b) => b.altura.m - a.altura.m).map((e) => ({ nome: e.nome, valor: e.altura.m, texto: `${e.altura.m} m`, detalhe: e.casa === e.nome ? CIDADES[e.cidade].nome : `${e.casa}, ${CIDADES[e.cidade].nome}`, cor: "#1764f2" }));
+  return {
+    titulo: "Os edifícios onde se decide na União Europeia",
+    subtitulo: "Os sete edifícios principais das instituições europeias, em quatro cidades, pela altura do ponto mais alto.",
+    fonte: "Fontes: BCE, Tribunal de Justiça, Eurométropole de Strasbourg e modelos oficiais em 3D de Bruxelas e do Luxemburgo",
+    endereco: "lusometro.pt/edificios-da-uniao",
+    ficheiro: "edificios-da-uniao",
+    visual: { tipo: "barras", coluna: "Altura em metros", itens },
   };
 }
 

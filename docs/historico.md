@@ -18,6 +18,22 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: os edifícios da União Europeia
+
+- Página nova, `/edificios-da-uniao`, em Europa e mundo: os sete edifícios em maquetes que rodam com o dedo, com o que se faz em cada um,
+  quem preside, a altura, a abertura e o que muda em Portugal; os sete à mesma escala, que servem de escolha; o caminho de uma lei; o mapa
+  das quatro cidades com os dias de votações em Estrasburgo e em Bruxelas; e a taxa do BCE ao lado do custo do crédito à habitação.
+- **Maquetes**: `web/scripts/preparar-maquetes.py` (corre-se à mão) lê os modelos oficiais em 3D e as fotografias aéreas e escreve
+  `web/public/maquetes` e `web/lib/maquetes.json`. Louise Weiss, Tribunal e BEI têm fachadas fotografadas no próprio modelo; nas de
+  Berlaymont, Europa, Spaak e BCE só o telhado é fotografia. `web/lib/maquete.ts` desenha-as em WebGL 2, sem bibliotecas; sem WebGL 2
+  fica o recorte (`<edifício>-recorte.webp`).
+- **Quem preside** está escrito à mão em `web/lib/edificios.ts`: rever quando mudar (Parlamento Europeu em janeiro de 2027, Conselho
+  Europeu em maio de 2027, BCE no fim de outubro de 2027). As alturas sem valor oficial são as do modelo, e a página diz quais.
+- `filter` do CSS numa peça que também anda (transform animado) deita abaixo o motor do Safari usado nos testes: usar opacidade ou
+  desenhar a sombra no próprio SVG.
+- Eurodeputados: cada página liga para a lista oficial dos assistentes. O lugar das fotografias está pronto
+  (`data/parlamento/fotos/pe-<número>.webp`): aparecem quando as houver para todos os que estão em funções.
+
 ## 25 de dezembro de 2026: o Parlamento Europeu
 
 - Página nova, `/parlamento-europeu`, em Política: a sala com os 21 lugares portugueses acesos, todas as votações de textos inteiros

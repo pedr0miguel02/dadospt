@@ -228,6 +228,7 @@ export function areas(): Area[] {
           { href: "/europa/regioes", nome: "As regiões na Europa", icone: "regioes-ue", resumo: "As regiões portuguesas entre as regiões da União Europeia." },
           { href: "/precos-na-europa", nome: "Preços na Europa", icone: "precos-na-europa", resumo: "Quanto custam as mesmas coisas em cada país, dos alimentos aos restaurantes." },
           { href: "/europa/orcamento", nome: "Quem paga e quem recebe", icone: "orcamento-ue", resumo: "O que cada país entrega ao orçamento da União Europeia e o que recebe dele." },
+          { href: "/edificios-da-uniao", nome: "Os edifícios da União", icone: "edificios-da-uniao", resumo: "Os sete edifícios onde se decide, em maquetes que rodam, e o que muda em Portugal." },
         ] },
         { titulo: "No mundo", itens: [
           { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },

@@ -9,7 +9,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoEurodeputado } from "@/lib/cartoes/politica";
-import { type CargoPE, dec, type Eurodeputado, NOME_GRUPO, num, partidoPE, pct, pct0, SENTIDO, slugMep, urlAta, urlDoc, urlMep, urlPergunta } from "@/lib/europeu";
+import { type CargoPE, dec, type Eurodeputado, NOME_GRUPO, num, partidoPE, pct, pct0, SENTIDO, slugMep, URL_ASSISTENTES, urlAta, urlDoc, urlMep, urlPergunta } from "@/lib/europeu";
 import { dadosEuropeu, detalheMep, mepsComPagina } from "@/lib/europeuDados";
 import { dataCurta, dataLonga } from "@/lib/periodos";
 import { SLUG_GP } from "@/lib/votosParlamento";
@@ -50,7 +50,7 @@ export default async function PaginaEurodeputado({ params }: { params: Promise<{
           <PartilharPagina cartao={cartaoEurodeputado(d, m)} />
         </div>
         <header className="eur-cabeca" data-fundo="marinho">
-          <Retrato nome={m.nome} partido={m.partido} tamanho={132} simbolo={false} />
+          <Retrato nome={m.nome} partido={m.partido} foto={m.foto} tamanho={132} simbolo={false} />
           <div>
             <h1>{m.nome}</h1>
             <p><Simbolo partido={m.partido} altura={24} /><span>{SLUG_GP[p.gp] ? <Link href={`/parlamento/${SLUG_GP[p.gp]}`}>{p.nome}</Link> : p.nome}, {g.no}.{idade ? ` ${idade} anos.` : ""} {m.mandatos > 1 ? `Está no ${m.mandatos}.º mandato europeu.` : "É o primeiro mandato europeu."}{m.ate ? ` Saiu a ${dataLonga(m.ate)}.` : ""}</span></p>
@@ -92,8 +92,8 @@ export default async function PaginaEurodeputado({ params }: { params: Promise<{
           <p className="eur-frase"><b>{m.perguntas[1]}</b> das {num(m.perguntas[0])} perguntas que assinou já têm resposta.{x.perguntas.length > MOSTRA ? ` Estas são as ${MOSTRA} mais recentes.` : ""}</p>
           <ul className="eur-desvios">{x.perguntas.slice(0, MOSTRA).map((q) => <li key={q.id}><time dateTime={q.data}>{dataCurta(q.data)}</time><a href={urlPergunta(q.id)}>{q.titulo}</a><span><b data-r={q.respondida || undefined}>{q.respondida ? "Respondida" : "Por responder"}</b>{q.outros > 0 && <small>{q.outros === 1 ? "Com outro eurodeputado" : `Com outros ${q.outros} eurodeputados`}</small>}</span></li>)}</ul></section>}
 
-        <nav className="eur-vizinhos" aria-label="Outros eurodeputados">{[antes, depois].map((y, k) => <Link key={y.slug} href={`/parlamento-europeu/${y.slug}`} data-lado={k ? "dir" : "esq"}><Retrato nome={y.m.nome} partido={y.m.partido} tamanho={48} /><span>{y.m.nome}</span></Link>)}</nav>
-        <p className="parlamento-nota nota-fim">Fonte: Parlamento Europeu, <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a>, licença CC BY 4.0. {nome1} tem também uma <a href={urlMep(m.id)}>página no sítio do Parlamento Europeu</a>, com os contactos e as declarações de interesses.</p>
+        <nav className="eur-vizinhos" aria-label="Outros eurodeputados">{[antes, depois].map((y, k) => <Link key={y.slug} href={`/parlamento-europeu/${y.slug}`} data-lado={k ? "dir" : "esq"}><Retrato nome={y.m.nome} partido={y.m.partido} foto={y.m.foto} tamanho={48} /><span>{y.m.nome}</span></Link>)}</nav>
+        <p className="parlamento-nota nota-fim">Fonte: Parlamento Europeu, <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a>, licença CC BY 4.0. {nome1} tem também uma <a href={urlMep(m.id)}>página no sítio do Parlamento Europeu</a>, com os contactos e as declarações de interesses. Os nomes de quem trabalha com cada eurodeputado estão na <a href={URL_ASSISTENTES}>lista oficial de assistentes</a>.</p>
       </div>
     </Pagina>
   );

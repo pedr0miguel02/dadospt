@@ -16,6 +16,8 @@ export interface Eurodeputado {
   /** Perguntas escritas que assinou e quantas têm resposta. */
   perguntas: [number, number];
   relatorios: number;
+  /** Endereço da fotografia; só quando todos os que estão em funções a têm (lib/europeuDados.ts). */
+  foto?: string;
 }
 export type Par = [iguais: number, total: number, iguaisFinais: number, finais: number, iguaisDesde: number, desde: number];
 export interface DadosEuropeu {
@@ -73,3 +75,4 @@ export const urlDoc = (doc: string) => { const m = doc.match(/^(RC-)?([ABCE])10-
 export const urlAta = (data: string) => `https://data.europarl.europa.eu/distribution/doc/PV-10-${data}-RCV_pt.pdf`;
 export const urlPergunta = (id: string) => `https://www.europarl.europa.eu/doceo/document/${id}_PT.html`;
 export const urlMep = (id: string) => `https://www.europarl.europa.eu/meps/pt/${id}`;
+export const URL_ASSISTENTES = "https://www.europarl.europa.eu/meps/pt/assistants";

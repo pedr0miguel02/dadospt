@@ -19,7 +19,7 @@ export function Relatorios({ lista }: { lista: RelatorioPT[] }) {
       <TituloSeccao id="eur-autores" fonte="Parlamento Europeu (dados abertos)">Textos com assinatura portuguesa<Info sobre="os relatores">Quando o Parlamento Europeu trabalha um texto, a comissão escolhe um relator: é ele que o negoceia com os outros grupos e o defende em plenário. Estão aqui os relatórios já entregues ao plenário nesta legislatura com um relator português.</Info></TituloSeccao>
       <ul>{(todos ? lista : lista.slice(0, N)).map((r) => (
         <li key={r.doc}>
-          <div className="eur-rel-quem">{r.quem.map((m) => <Link key={m.id} href={`/parlamento-europeu/${slugMep(m.nome)}`}><Retrato nome={m.nome} partido={m.partido} tamanho={40} /><span>{m.nome}</span></Link>)}</div>
+          <div className="eur-rel-quem">{r.quem.map((m) => <Link key={m.id} href={`/parlamento-europeu/${slugMep(m.nome)}`}><Retrato nome={m.nome} partido={m.partido} foto={m.foto} tamanho={40} /><span>{m.nome}</span></Link>)}</div>
           <a href={urlDoc(r.doc) ?? undefined} className="eur-rel-titulo">{r.titulo}</a>
           <small>{r.comissao}, {dataLonga(r.data)}</small>
         </li>))}

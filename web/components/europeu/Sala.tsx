@@ -40,7 +40,7 @@ export function Sala({ meps, lugares, total, medias }: { meps: Eurodeputado[]; l
         </div>
         <div className="eur-quem" aria-live="polite" key={quem ?? grupo ?? "todos"}>
           {eu ? <>
-            <div className="eur-quem-nome"><Retrato nome={eu.nome} partido={eu.partido} tamanho={64} /><div><h3>{eu.nome}</h3><p>{partidoPE(eu.partido).nome}, {NOME_GRUPO[eu.grupo].no}{cargo ? <><br />{cargo.papel === "membro" ? `${cargo.curto}` : `${cargo.papel.replace(/^./, (c) => c.toUpperCase())}: ${cargo.curto}`}</> : null}</p></div></div>
+            <div className="eur-quem-nome"><Retrato nome={eu.nome} partido={eu.partido} foto={eu.foto} tamanho={64} /><div><h3>{eu.nome}</h3><p>{partidoPE(eu.partido).nome}, {NOME_GRUPO[eu.grupo].no}{cargo ? <><br />{cargo.papel === "membro" ? `${cargo.curto}` : `${cargo.papel.replace(/^./, (c) => c.toUpperCase())}: ${cargo.curto}`}</> : null}</p></div></div>
             <Regua nome="Esteve nas sessões plenárias" valor={pct(eu.sessoes[0], eu.sessoes[1])} texto={pct0(eu.sessoes[0], eu.sessoes[1])} media={medias.sessoes} dica={`${eu.sessoes[0]} de ${eu.sessoes[1]} sessões\nMédia do Parlamento: ${dec(medias.sessoes)} %`} />
             <Regua nome="Votou nas votações nominais" valor={pct(...eu.votos)} texto={pct0(...eu.votos)} media={medias.votos} dica={`${num(eu.votos[0])} de ${num(eu.votos[1])} votações\nMédia do Parlamento: ${dec(medias.votos)} %`} />
             <Regua nome="Votou como o seu grupo" valor={pct(...eu.leal)} texto={pct0(...eu.leal)} dica={`${num(eu.leal[0])} de ${num(eu.leal[1])} votações`} />
@@ -58,7 +58,7 @@ export function Sala({ meps, lugares, total, medias }: { meps: Eurodeputado[]; l
       <div className="eur-bancadas">{ativos.map((x) => (
         <div key={x} style={{ "--n": ordem(x).length } as React.CSSProperties}>
           <button type="button" className="eur-bancada" aria-pressed={grupo === x} onClick={() => abrir(x)}><b>{NOME_GRUPO[x].curto}</b><span>{lugares[x]} lugares</span></button>
-          <ul>{ordem(x).map(({ m, i }) => <li key={m.id}><button type="button" aria-pressed={quem === i} onClick={() => tocar(i)}><Retrato nome={m.nome} partido={m.partido} tamanho={38} /><span>{m.nome}</span></button></li>)}</ul>
+          <ul>{ordem(x).map(({ m, i }) => <li key={m.id}><button type="button" aria-pressed={quem === i} onClick={() => tocar(i)}><Retrato nome={m.nome} partido={m.partido} foto={m.foto} tamanho={38} /><span>{m.nome}</span></button></li>)}</ul>
         </div>))}
       </div>
     </section>

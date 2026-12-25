@@ -2,11 +2,13 @@
 import { SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 import { iniciaisMep, partidoPE, type SiglaPT } from "@/lib/europeu";
 
-export function Retrato({ nome, partido, tamanho = 44, simbolo = true }: { nome: string; partido: SiglaPT; tamanho?: number; simbolo?: boolean }) {
+export function Retrato({ nome, partido, foto, tamanho = 44, simbolo = true }: { nome: string; partido: SiglaPT; foto?: string; tamanho?: number; simbolo?: boolean }) {
   const p = partidoPE(partido);
   return (
     <span className="eur-retrato" style={{ "--tam": `${tamanho}px`, "--cor": p.escuro } as React.CSSProperties} aria-hidden="true">
       {iniciaisMep(nome)}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {foto && <img className="eur-foto" src={foto} alt="" width={tamanho} height={tamanho} loading="lazy" decoding="async" />}
       {simbolo && <i><SimboloGrupo sigla={p.gp} altura={Math.round(tamanho * 0.27)} /></i>}
     </span>
   );

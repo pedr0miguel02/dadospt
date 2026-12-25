@@ -1,6 +1,9 @@
 /** Lê data/parlamento/europeu.json e europeu-votos.json (pipeline/pipeline/parlamento_europeu.py). Só no servidor. */
 import "server-only";
 
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import type { Achado } from "@/components/Analise";
 
 import { lerDados } from "./estradasDados";
@@ -15,7 +18,15 @@ interface Votos { tipos: Record<string, string>; relatorios: { comissao: Record<
 
 const TIPO: Record<string, TipoTexto> = { COD: "lei", CNS: "lei", APP: "lei", NLE: "conselho", BUD: "orcamento", BUI: "orcamento", DEC: "contas", INI: "resolucao", INL: "resolucao", RSP: "resolucao", DEA: "delegado", RPS: "delegado" };
 const votos = () => lerDados<Votos>("parlamento/europeu-votos.json");
-export const dadosEuropeu = () => (votos() ? lerDados<DadosEuropeu>("parlamento/europeu.json") : null);
+const PASTA_FOTOS = path.join(process.cwd(), "..", "data", "parlamento", "fotos");
+let dados: DadosEuropeu | null = null;
+/** Os dados da página. As fotografias (data/parlamento/fotos/pe-<número>.webp) só aparecem quando as há para todos os que estão em funções. */
+export function dadosEuropeu(): DadosEuropeu | null {
+  if (dados) return dados;
+  const d = votos() ? lerDados<DadosEuropeu>("parlamento/europeu.json") : null; if (!d) return null;
+  const tem = (m: Eurodeputado) => existsSync(path.join(PASTA_FOTOS, `pe-${m.id}.webp`)), todos = d.meps.filter((m) => !m.ate).every(tem);
+  return (dados = { ...d, meps: d.meps.map((m) => (todos && tem(m) ? { ...m, foto: `/parlamento/fotos/pe-${m.id}.webp` } : m)) });
+}
 
 let textos: TextoVotado[] | null = null;
 /** Os textos votados por inteiro, do mais recente para o mais antigo. */
@@ -27,6 +38,14 @@ export function textosVotados(): TextoVotado[] {
     const [titulo, doc, proc] = v.textos[l[1]], censura = /moção de censura/i.test(titulo);
     return [[v.sessoes[l[0]][0], titulo, doc, censura ? "censura" : TIPO[v.tipos[proc ?? ""]] ?? "outro", l[4], l[5], l[6], l[7], l[9], l[11]]];
   }).reverse());
+}
+
+/** Os dias com votações nominais, do mais antigo para o mais recente: `b` quando foi em Bruxelas. */
+export const sessoesEuropeias = () => (votos()?.sessoes ?? []).map(([data, l, n]) => ({ data, b: l === "B", n }));
+/** As vezes em que uma lei (processo legislativo ordinário) foi a votos por inteiro, quantas foram em Estrasburgo e quantas passaram. */
+export function votacoesDeLeis() {
+  const v = votos(), l = (v?.votos ?? []).filter((x) => x[11] && v!.tipos[v!.textos[x[1]][2] ?? ""] === "COD");
+  return { total: l.length, estrasburgo: l.filter((x) => v!.sessoes[x[0]][1] === "E").length, aprovadas: l.filter((x) => x[7]).length };
 }
 
 export interface Decidida { data: string; titulo: string; ref: string; autor: string; f: number; c: number; pf: number; pc: number; /** Precisava de 361 votos a favor. */ absoluta: boolean }
