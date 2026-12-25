@@ -91,8 +91,10 @@ export function areas(): Area[] {
         { titulo: "Economia e casa", itens: [
           { href: "/conjuntura", nome: "Conjuntura económica", icone: "conjuntura", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
           { href: "/trabalho", nome: "Mercado de trabalho", icone: "trabalho", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },
+          { href: "/emprego-publico", nome: "Quem trabalha para o Estado", icone: "emprego-publico", resumo: "Quantos são, em que profissões, quanto ganham e quem entra e sai em cada ano." },
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Os jovens e a casa", icone: "jovens-casa", resumo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam." },
+          { href: "/comercio-com-o-mundo", nome: "O que vendemos e compramos ao mundo", icone: "comercio-com-o-mundo", resumo: "Todos os bens, produto a produto e país a país, desde 1988, e o que exporta cada concelho." },
           { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
           { href: "/turismo", nome: "Quem nos visita", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
         ] },

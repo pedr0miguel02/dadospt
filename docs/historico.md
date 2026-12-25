@@ -18,6 +18,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: quem trabalha para o Estado e o comércio com o mundo
+
+- **`/emprego-publico`** (prefixo `ep-`, `components/empregopublico`): uma praça com uma figura por cada mil postos de trabalho (canvas, `Praca.tsx`), que se
+  rearruma por profissão, sexo ou empregador e anda no tempo desde 2011; as profissões numa régua (salário, suplementos, mulheres, mudança) com um crachá;
+  entradas e saídas por ano; e uma fila para cada área. Dados em `pipeline/pipeline/emprego_publico.py`: lê o Excel trimestral da DGAEP, cujo endereço muda a
+  cada edição e está na página da síntese. As áreas do Governo leem‑se com o nome que tiverem; as carreiras procuram‑se pelo começo do nome e, se uma faltar, a
+  recolha falha em vez de calar.
+- **`/comercio-com-o-mundo`** (prefixo `vc-`, `components/comerciomundo`): uma caixa de cartão com um código de barras em que cada barra é um produto, um talão, um
+  globo com os países, uma balança desde 1988 e o que cada concelho mais exporta. Dados em `comercio_mundo.py`: Eurostat Comext (ds‑045409) e, por concelho, INE
+  0012347 e 0012346 (na sede da empresa). Os capítulos da nomenclatura combinada estão em 64 famílias (`FAMILIAS`); a soma dá sempre o total e o que falta vai
+  para «Outros bens». Difere de `/do-campo-a-mesa`, que só trata da comida; uma liga à outra.
+- **Globo** (`components/globo`): canvas com arcos que crescem e encomendas a andar, com inércia; serve a outras páginas pela pele e pelos arcos.
+- `lib/useVisto.ts` diz quando um gráfico entra no ecrã.
+
 ## 25 de dezembro de 2026: ONU e NATO refeitas, todas as votações da ONU e os hinos dos 27
 
 - **`/onu`** (prefixo `ou-`): tudo em círculos, azul e branco. Abre com o mundo visto do Polo Norte (`MundoPolar.tsx`, folha `polar.css`), pintado com a

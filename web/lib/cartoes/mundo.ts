@@ -7,6 +7,8 @@ import "server-only";
 import type { CartaoPartilha, ItemBarra, ItemNumero } from "../cartaoPartilha";
 import { indicadoresEuropeus } from "../dados";
 import { CIDADES, EDIFICIOS } from "../edificios";
+import type { DadosComercioMundo } from "../comercioMundo";
+import { milhoes as milhoesDeEuros } from "../comercioMundoTipos";
 import { numero } from "../formato";
 import { NOMES_NATO } from "../nato";
 import { dadosNato } from "../natoDados";
@@ -281,5 +283,18 @@ export function cartaoMigracoes(): CartaoPartilha | null {
     endereco: "lusometro.pt/migracoes",
     ficheiro: `migracoes-${p.ano}`,
     visual: { tipo: "compor", partes: [{ tipo: "numeros", colunas: 3, itens: numeros }, { tipo: "barras", coluna: "Residentes estrangeiros, pela nacionalidade", itens: top }] },
+  };
+}
+
+/** O que mais se exporta, no último ano completo. */
+export function cartaoComercioMundo(d: DadosComercioMundo): CartaoPartilha {
+  const u = d.anos.length - 1, l = [...d.familias].sort((a, b) => b.exp[u] - a.exp[u]).slice(0, 10);
+  return {
+    titulo: "O que Portugal mais vende ao mundo",
+    subtitulo: `Os dez produtos com mais exportações em ${d.anos[u]}, em milhões de euros. Ao todo, foram ${Math.round(d.total.exp[u]).toLocaleString("pt-PT")} milhões.`,
+    fonte: "Fonte: Eurostat, Comext, com dados do INE",
+    endereco: "lusometro.pt/comercio-com-o-mundo",
+    ficheiro: `comercio-com-o-mundo-${d.anos[u]}`,
+    visual: { tipo: "barras", coluna: "Milhões de euros", itens: l.map((f) => ({ nome: f.nome, valor: f.exp[u], texto: milhoesDeEuros(f.exp[u]) })) },
   };
 }

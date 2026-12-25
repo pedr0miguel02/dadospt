@@ -8,7 +8,10 @@
 type Props = { className?: string };
 
 /** O corpo da mulher (braços e saia), sem a cabeça: serve à mulher e à estudante. */
-const CORPO_MULHER = "M8.6 12.4h6.8c1.4 0 2.6.9 3 2.2l3.3 11.1a1.5 1.5 0 0 1-2.9.9l-2.7-8.4 3.7 14.3h-4.1v12.2a1.8 1.8 0 0 1-3.6 0V32.5h-.2v12.2a1.8 1.8 0 0 1-3.6 0V32.5H4.2l3.7-14.3-2.7 8.4a1.5 1.5 0 0 1-2.9-.9l3.3-11.1c.4-1.3 1.6-2.2 3-2.2z";
+export const CORPO_MULHER = "M8.6 12.4h6.8c1.4 0 2.6.9 3 2.2l3.3 11.1a1.5 1.5 0 0 1-2.9.9l-2.7-8.4 3.7 14.3h-4.1v12.2a1.8 1.8 0 0 1-3.6 0V32.5h-.2v12.2a1.8 1.8 0 0 1-3.6 0V32.5H4.2l3.7-14.3-2.7 8.4a1.5 1.5 0 0 1-2.9-.9l3.3-11.1c.4-1.3 1.6-2.2 3-2.2z";
+
+/** O corpo do homem, sem a cabeça (que é igual nos dois: um círculo em 12, 5,6 com raio 4,9). */
+export const CORPO_HOMEM = "M7.9 12.4h8.2a3.6 3.6 0 0 1 3.6 3.6v11.2a1.5 1.5 0 0 1-3 0V17.6h-.4v27.1a1.9 1.9 0 0 1-3.8 0V30.6h-1v14.1a1.9 1.9 0 0 1-3.8 0V17.6h-.4v9.6a1.5 1.5 0 0 1-3 0V16a3.6 3.6 0 0 1 3.6-3.6z";
 
 export function Mulher({ className }: Props) {
   return (
@@ -23,7 +26,7 @@ export function Homem({ className }: Props) {
   return (
     <svg className={className} viewBox="0 0 24 48" aria-hidden="true" focusable="false">
       <circle cx="12" cy="5.6" r="4.9" />
-      <path d="M7.9 12.4h8.2a3.6 3.6 0 0 1 3.6 3.6v11.2a1.5 1.5 0 0 1-3 0V17.6h-.4v27.1a1.9 1.9 0 0 1-3.8 0V30.6h-1v14.1a1.9 1.9 0 0 1-3.8 0V17.6h-.4v9.6a1.5 1.5 0 0 1-3 0V16a3.6 3.6 0 0 1 3.6-3.6z" />
+      <path d={CORPO_HOMEM} />
     </svg>
   );
 }

@@ -1,5 +1,7 @@
 /** Os cartões para partilhar das páginas de educação, saúde e justiça. */
 import type { DadosCinema } from "@/lib/cinemaTipos";
+import type { DadosEmpregoPublico } from "@/lib/empregoPublico";
+import { NOME_TRIMESTRE } from "@/lib/empregoPublicoTipos";
 import { FONTES as FONTES_AR, type DadosPoluentes } from "../poluentesTipos";
 import { type DadosCentrais, type DadosMinas, type TipoCentral, TIPOS_CENTRAL } from "@/lib/geologiaTipos";
 import type { DadosEnsaios } from "@/lib/medicamentosTipos";
@@ -125,6 +127,18 @@ export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
     endereco: "lusometro.pt/agua-da-torneira",
     ficheiro: `agua-da-torneira-${ano}`,
     visual: { tipo: "barras", itens: total.map((v, i) => ({ nome: nomes[i], valor: v, texto: `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} litros` })) },
+  };
+}
+
+export function cartaoEmpregoPublico(d: DadosEmpregoPublico): CartaoPartilha {
+  const l = [...d.carreiras].sort((a, b) => b.v.at(-1)! - a.v.at(-1)!).slice(0, 10);
+  return {
+    titulo: "Quem trabalha para o Estado",
+    subtitulo: `São ${d.total.at(-1)!.toLocaleString("pt-PT")} postos de trabalho no fim de ${NOME_TRIMESTRE(d.trimestres.at(-1)!)}. As dez profissões com mais gente.`,
+    fonte: "Fonte: DGAEP, Síntese Estatística do Emprego Público",
+    endereco: "lusometro.pt/emprego-publico",
+    ficheiro: `emprego-publico-${d.trimestres.at(-1)}`,
+    visual: { tipo: "barras", coluna: "Pessoas", itens: l.map((c) => ({ nome: c.nome, valor: c.v.at(-1)!, texto: c.v.at(-1)!.toLocaleString("pt-PT") })) },
   };
 }
 
