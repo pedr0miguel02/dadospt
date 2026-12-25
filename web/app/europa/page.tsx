@@ -43,8 +43,14 @@ export default function Europa() {
   const lista = [...indicadoresEuropeus()].sort((a, b) => (ordemTema.get(a.tema) ?? 99) - (ordemTema.get(b.tema) ?? 99));
   const dispersao = dispersaoRiquezaDesigualdade();
   const retrato = retratoEuropa();
-  // Os nomes vêm da página dos edifícios: mudam num sítio só
-  const presidentes = ([["berlaymont", "DE", "Comissão Europeia"], ["europa", "PT", "Conselho Europeu"], ["weiss", "MT", "Parlamento Europeu"]] as const).map(([id, pais, cargo]) => ({ cargo, pais, nome: edificio(id).preside.nome, url: edificio(id).preside.url }));
+  // Os nomes vêm da página dos edifícios: mudam num sítio só. A alta representante, que não tem edifício, fica escrita aqui.
+  const preside = (id: Parameters<typeof edificio>[0], pais: string, cargo: string) => ({ cargo, pais, nome: edificio(id).preside.nome, url: edificio(id).preside.url });
+  const presidentes = [
+    preside("berlaymont", "DE", "Comissão Europeia"),
+    { cargo: "Política externa e vice‑presidência da Comissão", pais: "EE", nome: "Kaja Kallas", url: "https://commission.europa.eu/about/organisation/college-commissioners/kaja-kallas_en" },
+    preside("europa", "PT", "Conselho Europeu"),
+    preside("weiss", "MT", "Parlamento Europeu"),
+  ];
   return (
     <Pagina>
       <div className="pagina-europa">

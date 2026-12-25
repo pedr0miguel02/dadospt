@@ -942,6 +942,8 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .resumo-numero { font-size: 1.205rem; font-weight: 600; font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
 .resumo-sufixo { font-size: 0.8rem; color: var(--tinta-2); max-width: 16ch; white-space: normal; line-height: 1.15; }
 @media (min-width: 960px) { .resumo-sufixo { max-width: 26ch; } }
+/* Nos telemóveis mais estreitos a unidade desce para baixo do número, para não tapar o nome */
+@media (max-width: 359px) { .resumo { grid-template-columns: minmax(108px, 1fr) minmax(0, auto); column-gap: 10px; } .resumo-variacao .variacao { justify-content: flex-end; } .resumo-valor { flex-direction: column; align-items: flex-end; gap: 1px; } .resumo-sufixo { max-width: 13ch; text-align: right; } }
 .resumo-variacao { grid-area: var; font-size: 0.85rem; justify-self: end; }
 .resumo-variacao .variacao { font-size: 0.85rem; }
 .resumo-linha { grid-area: linha; display: block; width: 100%; height: auto; max-width: 340px; justify-self: end; }

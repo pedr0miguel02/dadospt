@@ -76,6 +76,39 @@ function comDesenho(canvas: HTMLCanvasElement): { x: number; y: number; w: numbe
   return dentro.w > 0 ? dentro : r;
 }
 
+/**
+ * Num painel de cor com os cantos redondos, o lugar do título e dos botões ficava como um vazio de cor no cimo. Tira-se
+ * essa faixa lisa e o painel fica com o mesmo espaço em cima e dos lados. Devolve o canvas e os píxeis que saíram.
+ */
+function semVaoNoCimo(canvas: HTMLCanvasElement, escala: number): { canvas: HTMLCanvasElement; vao: number } {
+  const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height, nada = { canvas, vao: 0 };
+  if (!ctx || !W || !H) return nada;
+  const d = ctx.getImageData(0, 0, W, H).data, meio = Math.floor(W / 2);
+  let topo = 0;
+  while (topo < H && d[(topo * W + meio) * 4 + 3] < 250) topo++;
+  let esq = 0;
+  const linha = Math.min(H - 1, topo + Math.round(60 * escala));
+  while (esq < meio && d[(linha * W + esq) * 4 + 3] < 250) esq++;
+  const cor = ((topo + 3) * W + meio) * 4, canto = ((topo + 1) * W + esq + 1) * 4;
+  // Só painéis inteiros de uma cor, com os cantos cortados
+  if (topo >= H - 4 || d[canto + 3] >= 250) return nada;
+  const lisa = (y: number) => {
+    for (let x = esq + Math.round(3 * escala); x < W - esq - 3 * escala; x++) { const q = (y * W + x) * 4; if (d[q + 3] > 249 && Math.abs(d[q] - d[cor]) + Math.abs(d[q + 1] - d[cor + 1]) + Math.abs(d[q + 2] - d[cor + 2]) > 9) return false; }
+    return true;
+  };
+  let y = topo + 3;
+  while (y < H && lisa(y)) y++;
+  const fica = Math.round(44 * escala), vao = y - topo - fica;
+  if (y >= H || vao < 16 * escala) return nada;
+  const novo = document.createElement("canvas"); novo.width = W; novo.height = H - vao;
+  const n = novo.getContext("2d");
+  if (!n) return nada;
+  const corte = topo + fica;
+  n.drawImage(canvas, 0, 0, W, corte, 0, 0, W, corte);
+  n.drawImage(canvas, 0, corte + vao, W, H - corte - vao, 0, corte, W, H - corte - vao);
+  return { canvas: novo, vao };
+}
+
 /** Espaço entre colunas, quando uma secção muito alta se arruma em colunas (em px do ecrã). */
 const ESPACO_COLUNAS = 56;
 /** Numa arrumação em colunas, o desenho não encolhe abaixo disto (as letras ficariam ilegíveis). */
@@ -173,7 +206,9 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
   const larguraEcra = o.alvo.getBoundingClientRect().width || LARGURA_UTIL;
   const f0 = Math.min(LARGURA_UTIL / larguraEcra, AMPLIACAO_MAXIMA);
   const e0 = f0 * ESCALA;
-  let captura = await capturar(o.alvo, { escala: e0, excluir: o.excluir });
+  // A fotografia da secção, sem o vão do título num painel de cor
+  const fotografia = async (escala: number) => { const c = await capturar(o.alvo, { escala, excluir: o.excluir }); return { ...c, ...semVaoNoCimo(c.canvas, c.canvas.width / c.largura) }; };
+  let captura = await fotografia(e0);
   // Sem as margens vazias (uma tabela estreita numa secção larga fica ao centro, sem um vazio à direita)
   let r = comDesenho(captura.canvas);
   const escalaCaptura = captura.canvas.width / captura.largura;
@@ -181,8 +216,8 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
   // O desenho ocupa a largura da imagem (até ao triplo do tamanho no ecrã)
   const f = Math.min(LARGURA_UTIL / largura, AMPLIACAO_MAXIMA);
   // Muito alta: em colunas (os pedaços, em px do ecrã × f)
-  const fins = altura / largura >= 1.6 ? fimDosSubtitulos(o, r.y / escalaCaptura) : [];
-  const blocos = inteiros(o, r.y / escalaCaptura);
+  const fins = altura / largura >= 1.6 ? fimDosSubtitulos(o, (r.y + captura.vao) / escalaCaptura) : [];
+  const blocos = inteiros(o, (r.y + captura.vao) / escalaCaptura);
   const alta = altura / largura >= (blocos.length ? 1.2 : 1.6);
   const pedacos = emColunas(largura * f, altura * f,
     alta ? cortesPossiveis(captura.canvas, r, escalaCaptura).filter((y) => !fins.some((s) => y > s - 8 && y < s + 24) && !blocos.some(([a, b]) => y > a && y < b)).map((y) => y * f) : [], blocos.length ? 0.45 : 0.3);
@@ -206,7 +241,7 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
   // (se a primeira já ficou no limite de píxeis da fotografia, outra não teria mais)
   const limiteCaptura = Math.sqrt(16e6 / (captura.largura * captura.altura));
   if (densidade > escalaCaptura * 1.05 && escalaCaptura < limiteCaptura * 0.95) {
-    captura = await capturar(o.alvo, { escala: densidade, excluir: o.excluir });
+    captura = await fotografia(densidade);
     r = comDesenho(captura.canvas);
     escalaFinal = captura.canvas.width / captura.largura;
   }

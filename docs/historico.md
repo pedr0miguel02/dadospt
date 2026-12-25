@@ -18,6 +18,21 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: conta da luz, creches e lares, jogo online e a alta representante da União
+
+- **`/simuladores/conta-da-luz`**: a fatura linha a linha e todas as ofertas de eletricidade para casa, com o consumo de cada um. `pipeline/pipeline/luz.py` lê todos os dias
+  o ficheiro de ofertas do simulador da ERSE (o endereço vem de `config/Settings.json`) e os quadros de tarifas; o quadro em vigor é aquele cujos preços regulados são os do
+  simulador, e o de dezembro com outros preços é o do ano seguinte (`seguinte`). A conta está em `web/lib/luzCalc.ts` e segue o manual do simulador; `web/testes/luz.test.mjs`
+  compara‑a com 378 resultados do próprio simulador (`luz-erse.json`), com 3,5 cêntimos de tolerância. As horas de vazio, cheias e ponta estão em `web/lib/luzHoras.ts`
+  (Diretivas da ERSE 1/2026 e 3/2026). Só o continente: os Açores e a Madeira só têm a tarifa regulada e o simulador não os traz.
+- **`/creches-e-lares`**: lugares, utentes e taxas por concelho desde 2010 (`pipeline/pipeline/carta_social.py`, do painel público da Carta Social, de 15 em 15 dias). A recolha
+  confirma que os concelhos somam o total do continente. **A taxa de cobertura dos lares por concelho de 2023 está errada na fonte** (a população que lhe serve de base é quase o
+  dobro da certa): `taxas_erradas()` tira as taxas que não batem certo e anota‑as em `sem_taxa`. Só o continente.
+- **`/jogo-online`**: `data/temas/jogo-online.json` é **escrito à mão**, dos relatórios trimestrais do SRIJ: o site do regulador não responde a pedidos automáticos. Para juntar um
+  trimestre: acrescentar um valor a cada série e o endereço do relatório; `pipeline/tests/test_jogo_online.py` confere os valores com as variações escritas nos relatórios.
+  Vai até ao 2.º trimestre de 2026; o do 3.º já saiu e falta juntá‑lo. Sem ligações a casas de jogo; com a Linha 1414 do ICAD e a autoexclusão.
+- **`/europa`**: «Quem está à frente» passa a ter Kaja Kallas, alta representante para os Negócios Estrangeiros e a Política de Segurança e uma das vice‑presidentes da Comissão.
+
 ## 25 de dezembro de 2026: mapas dos países de língua portuguesa, votações dentro da ONU e «Como se lê» em todos os gráficos
 
 - **Regra nova: cada gráfico diz como se lê.** O texto vai no «i» ao lado do título, antes das notas sobre os dados: `<TituloSeccao ler={…}>` quando não há

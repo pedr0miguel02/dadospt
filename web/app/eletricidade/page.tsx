@@ -56,7 +56,7 @@ export default function PaginaEletricidade() {
         />
         <p className="parlamento-nota nota-fim">
           Fonte: Eurostat, <a href={d.urls.nrg_cb_pem}>produção por fonte</a> e <a href={d.urls.nrg_cb_em}>importações, exportações e consumo</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. As barragens estão em{" "}
-          <Link href="/albufeiras">Albufeiras</Link> e o preço da luz em <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>.
+          <Link href="/albufeiras">Albufeiras</Link>, o preço médio da luz em <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link> e a conta de cada casa em <Link href="/simuladores/conta-da-luz">Conta da luz</Link>.
         </p>
       </div>
     </Pagina>

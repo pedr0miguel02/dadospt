@@ -36,6 +36,7 @@ export const SIMULADORES: { titulo: string; itens: ItemMenu[] }[] = [
     { href: "/simuladores/credito-habitacao", nome: "Crédito à habitação", icone: "credito", resumo: "A prestação da casa com a Euribor, o spread e o prazo." },
     { href: "/simuladores/imt", nome: "IMT e imposto do selo", icone: "imt", resumo: "Os impostos a pagar na compra de uma casa, com o IMT Jovem." },
     { href: "/simuladores/imi", nome: "IMI", icone: "imi", resumo: "O imposto da casa com a taxa de cada município." },
+    { href: "/simuladores/conta-da-luz", nome: "Conta da luz", icone: "conta-da-luz", resumo: "A fatura linha a linha e todas as ofertas, com o seu consumo." },
     { href: "/simuladores/renda", nome: "Quanto sobe a minha renda", icone: "renda", resumo: "A nova renda com o coeficiente de atualização do ano." },
   ] },
   { titulo: "Carro", itens: [
@@ -87,6 +88,7 @@ export function areas(): Area[] {
         { titulo: "População", itens: [
           { href: "/censos", nome: "Os censos desde 1864", icone: "censos", resumo: "Quanta gente teve cada concelho, com que idades, estudos e famílias." },
           { href: "/nomes", nome: "Os nomes dos bebés", icone: "nomes", resumo: "Quantos bebés recebem cada nome, os que sobem, os que descem e os que não foram admitidos." },
+          { href: "/creches-e-lares", nome: "Creches e lares", icone: "creches-e-lares", resumo: "Para quantas crianças e para quantas pessoas mais velhas há lugar, em cada concelho." },
         ] },
         { titulo: "Economia e casa", itens: [
           { href: "/conjuntura", nome: "Conjuntura económica", icone: "conjuntura", resumo: "Atividade, preços, consumo, juros, exterior e contas públicas, lado a lado." },
@@ -98,6 +100,7 @@ export function areas(): Area[] {
           { href: "/do-campo-a-mesa", nome: "Do campo à mesa", icone: "do-campo-a-mesa", resumo: "O que se produz cá do que se come, o que cada região dá e o que se vende lá fora." },
           { href: "/voos", nome: "Para onde se voa de Portugal", icone: "voos", resumo: "As rotas de cada aeroporto num painel de partidas, e os passageiros de cada país e de cada mês." },
           { href: "/turismo", nome: "Quem nos visita", icone: "chegadas", resumo: "De onde vêm os turistas, onde dormem, em que meses e o que muda em cada concelho." },
+          { href: "/jogo-online", nome: "Jogo online", icone: "jogo-online", resumo: "Quanto se aposta, quanto volta em prémios e quanto fica, trimestre a trimestre." },
         ] },
         { titulo: "Justiça e segurança", itens: [
           { href: "/crime", nome: "Crime", icone: "crime", resumo: "Os crimes de cada concelho, as vítimas, os condenados e as prisões." },

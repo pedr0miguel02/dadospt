@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 /** Páginas próprias de cada tema, ligadas por baixo do título. */
 const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
-  "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }],
+  "protecao-social": [{ href: "/seguranca-social", nome: "A Segurança Social em cada concelho" }, { href: "/creches-e-lares", nome: "Creches e lares" }],
   populacao: [{ href: "/censos", nome: "Os censos, de 1864 a 2021" }, { href: "/nomes", nome: "Os nomes dos bebés" }, { href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
     { href: "/poluentes", nome: "O que vai para o ar" },
@@ -43,6 +43,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/agua-da-torneira", nome: "A água da torneira" },
     { href: "/albufeiras", nome: "Albufeiras" },
     { href: "/eletricidade", nome: "De onde vem a eletricidade" },
+    { href: "/simuladores/conta-da-luz", nome: "A sua conta da luz" },
     { href: "/centrais-eletricas", nome: "As centrais elétricas no mapa" },
     { href: "/minas", nome: "Minas, pedreiras e águas minerais" },
     { href: "/areas-protegidas", nome: "As áreas protegidas" },
@@ -57,7 +58,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/praias", nome: "Praias" },
   ],
   "agricultura-e-pescas": [{ href: "/do-campo-a-mesa", nome: "Do campo à mesa" }, { href: "/mar", nome: "O mar português e a pesca" }],
-  economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }],
+  economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }, { href: "/jogo-online", nome: "Jogo online" }],
   "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }, { href: "/emprego-publico", nome: "Quem trabalha para o Estado" }],
   "comercio-externo": [{ href: "/comercio-com-o-mundo", nome: "O que vendemos e compramos ao mundo" }, { href: "/do-campo-a-mesa", nome: "Do campo à mesa" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],

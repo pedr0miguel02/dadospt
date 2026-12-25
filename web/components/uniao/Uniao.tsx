@@ -51,13 +51,13 @@ export function Uniao({ presidentes, doEuro, hoje }: { presidentes: Preside[]; d
         <button type="button" className="uni-tocar" onClick={() => (toca ? parar() : tocar("/hinos/eu.m4a", 0))} data-sem-imagem=""><svg viewBox="0 0 24 24" aria-hidden="true">{toca ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.7-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z" />}</svg><span>{toca ? "Parar" : falhou ? "Tentar de novo" : "Ouvir o hino"}</span></button>
       </div>
       <div className="uni-quem">
-        <div className="uni-quem-topo"><h3>Quem preside</h3><Link href="/edificios-da-uniao" className="uni-ligacao" data-sem-imagem="">Visitar os edifícios<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></Link></div>
+        <div className="uni-quem-topo"><h3>Quem está à frente</h3><Link href="/edificios-da-uniao" className="uni-ligacao" data-sem-imagem="">Visitar os edifícios<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></Link></div>
         <ul>
-          {presidentes.map((p) => <li key={p.nome}><BandeiraPais pais={p.pais} largura={44} redonda /><p><a href={p.url}>{p.nome}</a><span>{p.cargo}</span></p></li>)}
-          {roda && <li key="roda"><BandeiraPais pais={roda.codigo} largura={44} redonda /><p><b>{roda.nome}</b><span>Conselho da União, até {roda.ate}</span></p><Info sobre="a presidência do Conselho">Os ministros dos 27 países reúnem‑se no Conselho da União, que muda de presidência de seis em seis meses.{roda.seguinte && ` A seguir vem ${roda.seguinte}.`} Portugal presidiu pela última vez no primeiro semestre de 2021.</Info></li>}
+          {presidentes.map((p) => <li key={p.nome}><BandeiraPais pais={p.pais} largura={44} redonda /><p><a href={p.url}>{p.nome}</a><span>{p.cargo}{p.pais === "EE" && <Info sobre="o cargo de Kaja Kallas">É a alta representante da União para os Negócios Estrangeiros e a Política de Segurança. Dirige as reuniões dos ministros dos Negócios Estrangeiros dos 27 e, pelo artigo 18.º do Tratado da União Europeia, é também vice‑presidente da Comissão. Não é a única: há mais cinco, com o título de vice‑presidentes executivos.</Info>}</span></p></li>)}
+          {roda && <li key="roda"><BandeiraPais pais={roda.codigo} largura={44} redonda /><p><b>{roda.nome}</b><span>Conselho da União, até {roda.ate}<Info sobre="a presidência do Conselho">Os ministros dos 27 países reúnem‑se no Conselho da União, que muda de presidência de seis em seis meses.{roda.seguinte && ` A seguir vem ${roda.seguinte}.`} Portugal presidiu pela última vez no primeiro semestre de 2021.</Info></span></p></li>}
         </ul>
       </div>
-      <p className="uni-fonte">Fonte: União Europeia (<a href="https://european-union.europa.eu/principles-countries-history/symbols_pt">símbolos</a> e <a href="https://european-union.europa.eu/institutions-law-budget/leadership/presidents_pt">presidentes</a>) e Decisão (UE) 2016/1316 do Conselho</p>
+      <p className="uni-fonte">Fonte: União Europeia (<a href="https://european-union.europa.eu/principles-countries-history/symbols_pt">símbolos</a> e <a href="https://european-union.europa.eu/institutions-law-budget/leadership/presidents_pt">presidentes</a>), <a href="https://commission.europa.eu/about/organisation/college-commissioners_en">Comissão Europeia</a> e Decisão (UE) 2016/1316 do Conselho</p>
     </section>
   );
 }

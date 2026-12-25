@@ -1,4 +1,6 @@
 /** Os cartões para partilhar das listas de espera, das estradas, dos nomes, da comida, do turismo e do lixo. */
+import { type DadosJogo, nomeT } from "@/lib/jogo";
+import type { DadosCreches } from "@/lib/creches";
 import type { MedidaLixo } from "@/components/lixo/Mapa";
 import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { type DadosEspera, mesLongo, nomeULS, num } from "@/lib/espera";
@@ -52,6 +54,30 @@ export function cartaoLixo(m: MedidaLixo, nomes: Record<string, string>): Cartao
     endereco: "lusometro.pt/lixo",
     ficheiro: "lixo-por-concelho",
     visual: { tipo: "mapa", nivel: "concelho", linhas: Object.entries(m.v).flatMap(([codigo, l]) => (l[u] === null || !nomes[codigo] ? [] : [{ codigo, nome: nomes[codigo], valor: l[u]! }])), unidade: "kg", casas: 0, coluna: "Quilos por habitante" },
+  };
+}
+
+export function cartaoCreches(d: DadosCreches, nomes: Record<string, string>): CartaoPartilha {
+  const u = d.anos.length - 1;
+  return {
+    titulo: "Há lugar na creche para quantas crianças?",
+    subtitulo: `Lugares em creche por cada 100 crianças com menos de 3 anos, em ${d.anos[u]}. No continente são ${num(d.continente.creche[u]![0], 1)}.`,
+    fonte: "Fonte: Carta Social (MTSSS)",
+    endereco: "lusometro.pt/creches-e-lares",
+    ficheiro: "creches-por-concelho",
+    visual: { tipo: "mapa", nivel: "concelho", linhas: Object.entries(d.concelhos).flatMap(([codigo, x]) => { const l = x.creche[u]; return l && nomes[codigo] ? [{ codigo, nome: nomes[codigo], valor: l[1] ? l[3] ?? 0 : 0 }] : []; }), unidade: "", casas: 1, coluna: "Lugares por 100 crianças" },
+  };
+}
+
+export function cartaoJogo(d: DadosJogo): CartaoPartilha {
+  const u = d.trimestres.length - 1, l = d.trimestres.map((t, k) => ({ t, v: d.receita.total[k] })).slice(-10);
+  return {
+    titulo: "O que fica nas casas de jogo online",
+    subtitulo: `Receita bruta por trimestre: o que se apostou menos os prémios, em milhões de euros. No ${nomeT(d.trimestres[u])} foram ${num(d.receita.total[u], 1)}.`,
+    fonte: "Fonte: SRIJ, Turismo de Portugal",
+    endereco: "lusometro.pt/jogo-online",
+    ficheiro: "jogo-online-receita",
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: nomeT(x.t), valor: x.v, texto: `${num(x.v, 1)} M€` })) },
   };
 }
 

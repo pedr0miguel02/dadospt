@@ -77,6 +77,8 @@ RECOLHAS = {
     "comercio_mundo": "O que Portugal vende e compra ao mundo: produtos, países e concelhos (Eurostat, Comext, e INE)",
     "voos": "Voos: rotas de cada aeroporto e passageiros por país (Eurostat)",
     "lusofonia": "Residentes em Portugal com nacionalidade dos países de língua portuguesa (Eurostat)",
+    "luz": "Conta da luz: ofertas e tarifas de eletricidade (ERSE)",
+    "carta_social": "Creches e lares por concelho (Carta Social)",
     "campo": "Do campo à mesa: autoaprovisionamento, calorias, culturas, vinho, azeite e comércio (INE e Eurostat)",
     "orcas": "Orcas na costa: avisos à navegação (Instituto Hidrográfico)",
     "vulcoes": "Vulcões: erupções nos Açores e na Madeira (Smithsonian Institution)",
