@@ -14,7 +14,7 @@ import { numero } from "@/lib/formato";
 import type { AnoDecis } from "@/lib/simuladores";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
@@ -226,11 +226,9 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
       <section className="sim-secao" aria-labelledby="decis-mapa">
         <h2 id="decis-mapa">
           A população em dez partes iguais
-          <Info sobre="o gráfico">
-            Em cima, a população dividida em dez partes com o mesmo número de pessoas, da que tem menos rendimento para a que tem mais.
+          <Info sobre="o gráfico"><Ler>Em cima, a população dividida em dez partes com o mesmo número de pessoas, da que tem menos rendimento para a que tem mais.
             Em baixo, o rendimento por adulto equivalente de cada parte: as primeiras ocupam pouco espaço, porque têm rendimentos
-            parecidos; a última ocupa muito mais.
-          </Info>
+            parecidos; a última ocupa muito mais.</Ler></Info>
         </h2>
         <GraficoDecis dados={dados} equivalente={equivalente} decil={decil} />
       </section>

@@ -3,7 +3,7 @@
 /** As bacias como folhas de árvore, todas à mesma escala: o contorno é o da bacia e as nervuras são os rios. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Bacia, kmTexto, type Rede, type RioMaior, traco } from "@/lib/rios";
@@ -23,7 +23,7 @@ export function Bacias({ bacias, rios, rede, guardada, data }: { bacias: Bacia[]
   const grandes = rios.filter((r) => r.b === n).slice(0, 6), max = grandes[0]?.km ?? 1;
   return (
     <section className="rio-bacias" aria-labelledby="rio-bacias">
-      <TituloSeccao id="rio-bacias">As bacias, folha a folha<Info sobre="as bacias">Uma bacia hidrográfica é todo o terreno que escoa para o mesmo rio. As pequenas ribeiras que vão direitas ao mar juntam-se em grupos: do Oeste, do Alentejo e do Algarve. As folhas estão todas à mesma escala e mostram só a parte portuguesa. Os rios são os da rede hidrográfica da Agência Portuguesa do Ambiente a partir da terceira ordem; nas bacias maiores, a partir da quarta.</Info></TituloSeccao>
+      <TituloSeccao id="rio-bacias">As bacias, folha a folha<Info sobre="as bacias"><Ler>Cada folha é uma bacia: todo o terreno em que a chuva acaba no mesmo rio. As nervuras são os rios. Estão todas à mesma escala, por isso a folha maior é mesmo a bacia maior.</Ler>Uma bacia hidrográfica é todo o terreno que escoa para o mesmo rio. As pequenas ribeiras que vão direitas ao mar juntam-se em grupos: do Oeste, do Alentejo e do Algarve. As folhas estão todas à mesma escala e mostram só a parte portuguesa. Os rios são os da rede hidrográfica da Agência Portuguesa do Ambiente a partir da terceira ordem; nas bacias maiores, a partir da quarta.</Info></TituloSeccao>
       <div className="rio-folhas">
         {bacias.filter((x) => x.km2 > 250).map((x) => { const [x0, y0, x1, y1] = x.caixa, w = x1 - x0, h = y1 - y0; return (
           <button key={x.n} type="button" aria-pressed={x.n === n} onClick={() => setN(x.n)} data-dica={`${x.n}\n${n0(x.km2)} km²`} style={{ "--w": w.toFixed(1), "--h": h.toFixed(1) } as React.CSSProperties}>

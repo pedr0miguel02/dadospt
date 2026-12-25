@@ -7,6 +7,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Seletor } from "@/components/Seletor";
@@ -73,7 +74,7 @@ export function Pais({ medidas, codigos, slugs }: { medidas: MedidaMapa[]; codig
     <div className="inicio-duas" ref={raiz} onPointerDown={() => setParado(true)}>
       <div className="pais-texto">
         <div className="pais-frase" key={m.slug}>
-          <h2 id="pais">{antes} <b>{valor}</b>{depois && ` ${depois}`}</h2>
+          <h2 id="pais">{antes} <b>{valor}</b>{depois && ` ${depois}`}<Info rotulo="Como se lê este gráfico"><Ler>Cada agulha é um concelho: quanto mais alta e mais escura, maior é o valor. Escolha outro assunto nos botões, ou veja o mesmo num mapa pintado, e toque num concelho para saber o número dele.</Ler></Info></h2>
           <p><Link href={`/indicadores/${m.slug}`}>{m.nome}</Link>, {m.periodo}. Do outro lado está {nomeDe(baixo.codigo)}, com {dizer(baixo.valor)}. Fonte: {m.fonte}.</p>
         </div>
         <div className="pais-escolha" role="group" aria-label="O que o mapa mostra">

@@ -18,7 +18,7 @@ import {
 } from "@/lib/salarioCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
@@ -776,7 +776,7 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
   const pctEstado = (v.estado / total) * 100;
   return (
     <section className="sim-secao" aria-labelledby="sim-destino">
-      <h2 id="sim-destino">Para onde vai o dinheiro</h2>
+      <h2 id="sim-destino">Para onde vai o dinheiro<Info rotulo="Como se lê este gráfico"><Ler>O quadro é tudo o que a empresa gasta com o trabalhador e cada azulejo são 250 euros. As cores dizem quem fica com o dinheiro: o trabalhador, as Finanças ou a Segurança Social.</Ler></Info></h2>
       <p className="sim-sub">
         O gasto total da empresa com este trabalhador e como se reparte entre o trabalhador e o Estado, que recebe o IRS e as duas
         partes da Segurança Social.

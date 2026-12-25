@@ -3,7 +3,7 @@
 /** O caminho de uma lei europeia de edifício em edifício: a folha anda de paragem em paragem uma vez, quando a secção chega, e depois vai para onde se tocar. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { edificio, type IdEdificio } from "@/lib/edificios";
 
@@ -33,7 +33,7 @@ export function Caminho({ votadas, aprovadas, portugal }: { votadas: number; apr
   }, [colocar]);
   return (
     <section className="edf-caminho" data-fundo="marinho" aria-labelledby="edf-lei">
-      <TituloSeccao id="edf-lei" fonte="Tratado sobre o Funcionamento da União Europeia e Parlamento Europeu, dados abertos">O caminho de uma lei europeia<Info sobre="este caminho">É o processo legislativo ordinário, o mais usado (artigos 289.º e 294.º do Tratado sobre o Funcionamento da União Europeia). Há matérias com outras regras: nos impostos e em boa parte da política externa, os 27 têm de estar todos de acordo e o Parlamento tem um papel menor. O Parlamento pode votar uma lei em Estrasburgo ou em Bruxelas; o edifício desenhado é o da sua sede.</Info></TituloSeccao>
+      <TituloSeccao id="edf-lei" fonte="Tratado sobre o Funcionamento da União Europeia e Parlamento Europeu, dados abertos">O caminho de uma lei europeia<Info sobre="este caminho"><Ler>Lê‑se da esquerda para a direita, como um caminho: cada edifício é a instituição que trata desse passo. O papel anda de um para o outro.</Ler>É o processo legislativo ordinário, o mais usado (artigos 289.º e 294.º do Tratado sobre o Funcionamento da União Europeia). Há matérias com outras regras: nos impostos e em boa parte da política externa, os 27 têm de estar todos de acordo e o Parlamento tem um papel menor. O Parlamento pode votar uma lei em Estrasburgo ou em Bruxelas; o edifício desenhado é o da sua sede.</Info></TituloSeccao>
       <ol ref={lista}>
         {paragens.map((p, i) => { const e = p.id && edificio(p.id); return (
           <li key={p.verbo} data-aqui={i === k || undefined} data-feito={i <= k || undefined}>

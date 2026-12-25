@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { hojeLisboa } from "@/lib/calendario";
 import type { MesaDoAno } from "@/lib/onuDados";
@@ -22,7 +22,7 @@ export function Conselho({ mesa, hoje, mandato, vetos, total, fonte }: { mesa: M
   return (
     <section className="ou-conselho" aria-labelledby="conselho">
       <div className="ou-conselho-texto">
-        <TituloSeccao id="conselho">{pt >= 0 ? "Portugal à mesa do Conselho de Segurança" : "O Conselho de Segurança"}<Info sobre="o Conselho de Segurança">É o órgão que trata da paz e da segurança e o único cujas decisões todos os países têm de cumprir. Uma resolução precisa de nove votos a favor e de nenhum contra dos cinco membros permanentes: é o veto. Os outros dez são eleitos pela Assembleia Geral por dois anos. A presidência roda todos os meses, pela ordem alfabética dos nomes em inglês.</Info></TituloSeccao>
+        <TituloSeccao id="conselho">{pt >= 0 ? "Portugal à mesa do Conselho de Segurança" : "O Conselho de Segurança"}<Info sobre="o Conselho de Segurança"><Ler>A mesa em ferradura tem os 15 países do Conselho. Escolha um mês para ver quem preside. Em baixo, o tamanho de cada bandeira é o número de vezes que o país usou o veto.</Ler>É o órgão que trata da paz e da segurança e o único cujas decisões todos os países têm de cumprir. Uma resolução precisa de nove votos a favor e de nenhum contra dos cinco membros permanentes: é o veto. Os outros dez são eleitos pela Assembleia Geral por dois anos. A presidência roda todos os meses, pela ordem alfabética dos nomes em inglês.</Info></TituloSeccao>
         <p className="org-abre">{pt >= 0 ? <>Dos 15 lugares, cinco são permanentes e dez são eleitos por dois anos. Portugal ocupa um deles em {mandato}, pela quarta vez{meses.length > 0 && <>, e preside em {new Intl.ListFormat("pt-PT").format(meses)} de {mesa.ano}</>}.</> : <>Dos 15 lugares, cinco são permanentes e dez são eleitos por dois anos. Portugal já ocupou um quatro vezes.</>}</p>
         <div className="ou-meses" role="radiogroup" aria-label="Mês da presidência" data-sem-imagem="">{MESES.map((x, i) => <button key={x} type="button" role="radio" aria-checked={i === m} aria-label={`${x}: ${mesa.lugares[mesa.meses[i]].nome}`} onClick={() => { setM(i); setQuem(null); }}><span>{x.slice(0, 3)}</span><BandeiraPais pais={mesa.lugares[mesa.meses[i]].iso} largura={26} redonda /></button>)}</div>
         <h3 className="ou-vetos-titulo">Quem usou o veto</h3>

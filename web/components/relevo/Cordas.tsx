@@ -4,6 +4,7 @@
  * O continente em fatias: um corte de oeste para leste a cada cinco quilómetros, uns à frente dos outros, com as alturas aumentadas. Ao
  * aparecer, as linhas crescem de norte para sul; depois um corte vai descendo o país sozinho, até alguém lhe pegar com o rato ou com o dedo.
  */
+import { Info, Ler } from "@/components/Info";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { corAltitude, metros, rgb } from "@/lib/relevo";
@@ -67,7 +68,7 @@ export function Cordas({ cordas }: { cordas: Corda[] }) {
   return (
     <section className="rl-heroi" data-fundo="marinho" aria-labelledby="rl-cordas">
       <div className="rl-heroi-texto">
-        <h2 id="rl-cordas">Portugal em fatias</h2>
+        <h2 id="rl-cordas">Portugal em fatias<Info rotulo="Como se lê este gráfico"><Ler>Cada linha é um corte do país de oeste a leste, como uma fatia, e sobe onde há montes. Mova a barra, ou passe por cima do mapa, para escolher uma fatia e a ver de lado.</Ler></Info></h2>
         <p>Cada linha é um corte do continente, do mar até Espanha, de cinco em cinco quilómetros. Passe por cima do mapa para escolher um corte.</p>
         <div className="rl-heroi-corte" aria-live="off">
           <p><b>{c[3] ? metros(c[3][1]) : metros(Math.max(...c[2]) * 10)}</b><span>{c[3] ? `${c[3][0]} é o ponto com nome mais alto deste corte` : "O ponto mais alto deste corte"}</span></p>

@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { numero } from "@/lib/formato";
 import { METROS_POR_UNIDADE } from "@/lib/transportesTipos";
@@ -146,7 +146,7 @@ export function Alcance({ dados, erro, preparar, sugerir, pedirNomes, aoIr }: {
   return (
     <section className="tr-alcance" data-fundo="marinho" aria-labelledby="tr-alcance-t">
       <div className="tr-alcance-texto">
-        <h2 id="tr-alcance-t">Até onde chega em<Info sobre="o cálculo">Contam-se o caminho a pé até à paragem, a espera média (metade do intervalo entre viagens de cada percurso, em 16 horas de serviço), a viagem, até duas mudanças e o caminho a pé no fim. Os tempos de viagem e o número de viagens vêm dos planos publicados pelos operadores, num dia útil; a pé, conta-se a distância em linha reta mais um quarto, a 4,7 km/h. É uma aproximação: os horários e o trânsito mudam o resultado.{dados?.regiao === "lisboa" ? " Não entram a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios nem os barcos, por isso, em Lisboa, chega-se mais longe do que o mapa mostra." : " Não entram os comboios nem outras empresas de autocarros."}</Info> <strong>{tempo} minutos</strong></h2>
+        <h2 id="tr-alcance-t">Até onde chega em<Info sobre="o cálculo"><Ler>O alfinete é o sítio de partida. A amarelo está até onde se chega em 10 minutos, e a azul cada vez mais escuro até onde se chega em mais tempo. Arraste o alfinete ou mude os minutos.</Ler>Contam-se o caminho a pé até à paragem, a espera média (metade do intervalo entre viagens de cada percurso, em 16 horas de serviço), a viagem, até duas mudanças e o caminho a pé no fim. Os tempos de viagem e o número de viagens vêm dos planos publicados pelos operadores, num dia útil; a pé, conta-se a distância em linha reta mais um quarto, a 4,7 km/h. É uma aproximação: os horários e o trânsito mudam o resultado.{dados?.regiao === "lisboa" ? " Não entram a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios nem os barcos, por isso, em Lisboa, chega-se mais longe do que o mapa mostra." : " Não entram os comboios nem outras empresas de autocarros."}</Info> <strong>{tempo} minutos</strong></h2>
         <label className="tr-alcance-tempo" data-sem-imagem><span>10 min</span><input type="range" min={10} max={MAX} step={5} value={tempo} aria-label="Minutos" aria-valuetext={`${tempo} minutos`} onChange={(e) => setTempo(Number(e.target.value))} /><span>60 min</span></label>
         <div className="tr-alcance-de">
           <Campo qual="origem" dica="A partir de onde?" valor={texto} aoMudar={setTexto} aoEscolher={(l) => partir({ x: l.x, y: l.y, nome: l.nome })} sugerir={sugerir} aoFoco={pedirNomes} />

@@ -2,12 +2,13 @@
 
 /**
  * Todas as votações da ONU: procura-se nos títulos, escolhe-se uma e o mundo pinta-se com o voto de cada país. As mais recentes vêm com a página;
- * a lista completa (/dados/onu/lista.json) e os votos país a país da Assembleia Geral (letras.txt) pedem-se logo a seguir.
+ * a lista completa (/dados/onu/lista.json) e os votos país a país da Assembleia Geral (letras.txt) pedem-se quando a secção se aproxima do ecrã.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { ANTIGOS, type Letra, type ListaVotos, type MapaMundoONU, nomeNoAno, quemVotava } from "@/lib/onuVotosTipos";
@@ -16,7 +17,7 @@ import { dataCurta, dataLonga } from "@/lib/periodos";
 
 import { MundoPolar } from "./MundoPolar";
 
-const DIA = process.env.NEXT_PUBLIC_DIA ?? "", PAGINA = 14, num = (v: number) => v.toLocaleString("pt-PT");
+const DIA = process.env.NEXT_PUBLIC_DIA ?? "", PAGINA = 8, num = (v: number) => v.toLocaleString("pt-PT");
 const COR: Record<string, string | undefined> = { Y: "#1764f2", A: "#9dc1fb", N: "#f2593d", X: "#8793a8" };
 const NOME: Record<string, string> = { Y: "A favor", N: "Contra", A: "Abstenção", X: "Não votou", S: "Sem votação" }, VOTOU: Record<string, string> = { Y: "votou a favor", N: "votou contra", A: "absteve‑se", X: "não votou" };
 const SEM_BANDEIRA = new Set(["SU", "YU", "CS", "DD", "YD"]);
@@ -44,7 +45,7 @@ function Detalhe({ v, mapa, votos }: { v: Votacao; mapa: MapaMundoONU; votos: [s
   return (
     <section className="ov-detalhe" aria-labelledby="votacao">
       <p className="ov-quando">{v.orgao === "AG" ? "Assembleia Geral" : "Conselho de Segurança"}, {dataLonga(v.dia)}</p>
-      <TituloSeccao id="votacao">{v.pt}</TituloSeccao>
+      <TituloSeccao id="votacao" ler={v.r === "S" ? undefined : "É o mundo visto do Polo Norte e cada país tem a cor do seu voto: azul a favor, azul‑claro abstenção, vermelho contra. Os cinzentos não votaram ou não estavam lá. Toque num dos números para ver que países são."}>{v.pt}</TituloSeccao>
       <p className="ov-desfecho">{desfecho(v, ano)} {v.pt_ === "-" ? (v.orgao === "AG" ? "Portugal ainda não era membro." : v.mesa ? "Portugal não estava no Conselho." : "") : v.pt_ === "S" ? "" : <strong>Portugal {VOTOU[v.pt_]}.</strong>}</p>
       {v.r !== "S" && <>
         <div className="ov-mapa"><MundoPolar mapa={mapa} pintar={pintar} escolhido={v.pt_ === "-" ? null : "PT"} inicio={-28} rotulo="O mundo visto do Polo Norte, com o voto de cada país" /></div>
@@ -58,20 +59,28 @@ function Detalhe({ v, mapa, votos }: { v: Votacao; mapa: MapaMundoONU; votos: [s
   );
 }
 
-export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos }: { iniciais: Votacao[]; letrasIniciais: Record<number, string>; paises: string[]; mapa: MapaMundoONU; total: number; anos: [number, number] }) {
-  const [todas, setTodas] = useState<Votacao[] | null>(null), [letras, setLetras] = useState<string[] | null>(null), [falhou, setFalhou] = useState(false), [q, setQ] = useState(""), [orgao, setOrgao] = useState<Orgao>("todos"), [voto, setVoto] = useState<Voto>("todos"), [ano, setAno] = useState("todos"), [mostrar, setMostrar] = useState(PAGINA), [sel, setSel] = useState<Votacao | null>(iniciais[0]), [largo, setLargo] = useState(true), pedido = useRef(false);
+/** O que a página traz no endereço (?q= e ?voto=): da procura do site, ou de uma ligação partilhada. */
+function Endereco({ aoMudar }: { aoMudar: (q: string, voto: string) => void }) { const p = useSearchParams(), q = p.get("q") ?? "", v = p.get("voto") ?? ""; useEffect(() => { if (q || v) aoMudar(q, v); }, [q, v, aoMudar]); return null; }
+
+export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos, fonte }: { iniciais: Votacao[]; letrasIniciais: Record<number, string>; paises: string[]; mapa: MapaMundoONU; total: number; anos: [number, number]; fonte: React.ReactNode }) {
+  const [todas, setTodas] = useState<Votacao[] | null>(null), [letras, setLetras] = useState<string[] | null>(null), [falhou, setFalhou] = useState(false), [q, setQ] = useState(""), [orgao, setOrgao] = useState<Orgao>("todos"), [voto, setVoto] = useState<Voto>("todos"), [ano, setAno] = useState("todos"), [mostrar, setMostrar] = useState(PAGINA), [sel, setSel] = useState<Votacao | null>(iniciais[0]), [largo, setLargo] = useState(true), pedido = useRef(false), seccao = useRef<HTMLElement>(null), escrito = useRef(""), pedida = useRef("");
   const pedir = useCallback(() => {
     if (pedido.current) return; pedido.current = true; setFalhou(false); const certo = (r: Response) => (r.ok ? r : Promise.reject(new Error(String(r.status))));
     Promise.all([fetch(`/dados/onu/lista.json?v=${DIA}`).then(certo).then((r) => r.json() as Promise<ListaVotos>), fetch(`/dados/onu/letras.txt?v=${DIA}`).then(certo).then((r) => r.text())]).then(([l, t]) => { setTodas(votacoes(l)); setLetras(t.split("\n").slice(1)); }).catch(() => { pedido.current = false; setFalhou(true); });
   }, []);
-  useEffect(() => { pedir(); }, [pedir]);
+  // São dois megabytes: só quando a secção está perto
+  useEffect(() => { const s = seccao.current; if (!s) return; const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { io.disconnect(); pedir(); } }, { rootMargin: "700px 0px" }); io.observe(s); return () => io.disconnect(); }, [pedir]);
   // No telemóvel a votação abre dentro da lista, por baixo do seu título
   useEffect(() => { const m = window.matchMedia("(min-width: 1000px)"), f = () => { setLargo(m.matches); if (!m.matches) setSel((s) => (s === iniciais[0] ? null : s)); }; f(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, [iniciais]);
-  // ?q= e ?voto= no endereço
-  useEffect(() => { const p = new URLSearchParams(window.location.search), t = p.get("q"); if (t) setQ(t.slice(0, 80)); }, []);
-  const abriu = useRef(false);
-  useEffect(() => { if (!todas || abriu.current) return; abriu.current = true; const c = new URLSearchParams(window.location.search).get("voto"), v = c && todas.find((x) => chaveVoto(x) === c); if (v) setSel(v); }, [todas]);
-  const guardar = (nq: string, v: Votacao | null) => { const p = new URLSearchParams(); if (nq.trim()) p.set("q", nq.trim()); if (v) p.set("voto", chaveVoto(v)); const t = p.toString(); window.history.replaceState(window.history.state, "", `${window.location.pathname}${t ? `?${t}` : ""}`); };
+  // Do endereço: a procura e a votação. O que foi esta secção a escrever lá não conta
+  const doEndereco = useCallback((nq: string, voto: string) => { if (`${nq}|${voto}` === escrito.current) return; pedir(); setQ(nq.slice(0, 80)); pedida.current = voto; setSel((x) => (voto && x && chaveVoto(x) !== voto ? null : x)); }, [pedir]);
+  useEffect(() => { if (!todas || !pedida.current) return; const v = todas.find((x) => chaveVoto(x) === pedida.current); pedida.current = ""; if (!v) return; setSel(v);
+    // No telemóvel a votação abre na lista: mostra‑se a do ano dela, até lá chegar
+    if (!window.matchMedia("(min-width: 1000px)").matches) { const a = v.dia.slice(0, 4); setQ(""); setAno(a); setOrgao(v.orgao); setVoto("todos"); setMostrar(Math.max(PAGINA, todas.filter((x) => x.orgao === v.orgao && x.dia.startsWith(a)).indexOf(v) + 2)); }
+  }, [todas, q]);
+  // Do gráfico dos raios: as votações da Assembleia Geral do ano escolhido
+  useEffect(() => { const f = (e: Event) => { pedir(); setQ(""); setVoto("todos"); setOrgao("AG"); setAno(String((e as CustomEvent<number>).detail)); setMostrar(PAGINA); }; window.addEventListener("onu:ano", f); return () => window.removeEventListener("onu:ano", f); }, [pedir]);
+  const guardar = (nq: string, v: Votacao | null) => { const p = new URLSearchParams(), t = nq.trim(), c = v ? chaveVoto(v) : ""; if (t) p.set("q", t); if (c) p.set("voto", c); escrito.current = `${t}|${c}`; const s = p.toString(); window.history.replaceState(window.history.state, "", `${window.location.pathname}${s ? `?${s}#votacoes` : ""}`); };
   const base = todas ?? iniciais, comFiltro = orgao !== "todos" || voto !== "todos" || ano !== "todos", procura = q.trim();
   const achadas = useMemo(() => (procura ? procurarVotacoes(procura, base) : base), [procura, base]);
   const lista = useMemo(() => achadas.filter((v) => (orgao === "todos" || v.orgao === orgao) && (voto === "todos" || v.pt_ === voto) && (ano === "todos" || v.dia.startsWith(ano))), [achadas, orgao, voto, ano]);
@@ -82,6 +91,9 @@ export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos }
   useEffect(() => { if (!largo || !todas || !(procura || comFiltro) || !lista.length) return; setSel((s) => (s && lista.includes(s) ? s : lista[0])); }, [largo, todas, procura, comFiltro, lista]);
   const detalhe = sel && <Detalhe key={chaveVoto(sel)} v={sel} mapa={mapa} votos={votosDe(sel, paises, sel.orgao === "AG" ? letras?.[sel.i] ?? letrasIniciais[sel.i] : undefined)} />;
   return (
+    <section className="ov-seccao" id="votacoes" aria-labelledby="ov-titulo" ref={seccao}>
+      <Suspense fallback={null}><Endereco aoMudar={doEndereco} /></Suspense>
+      <h2 className="titulo-seccao" id="ov-titulo">Todas as votações<Info sobre="esta lista"><Ler>Escolha uma votação na lista. O mapa é o mundo visto do Polo Norte: azul para quem votou a favor, azul‑claro para quem se absteve, coral para quem votou contra e cinzento para quem não votou ou não estava na votação. Por baixo, cada número abre a lista dos países que votaram assim.</Ler>Na Assembleia Geral, estão todas as resoluções adotadas por votação registada desde 1946. As que passam por consenso, que são a maioria, não têm votos. No Conselho de Segurança, todas as resoluções e os projetos que não passaram: todos os vetos desde 1946 e, desde 1992, também os que não tiveram votos que chegassem. Os títulos em português são do Lusómetro e resumem o título oficial, em inglês, que está em cada votação.</Info></h2>
     <div className="ov-corpo">
       <div className="ov-procura" role="search" data-sem-imagem="">
         <label><span className="sr-only">Procurar nas votações da ONU</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" /><path d="M13 13l4.4 4.4" /></svg><input type="search" value={q} placeholder="Um assunto, um país ou um número" autoComplete="off" spellCheck={false} enterKeyHint="search" onChange={(e) => { setQ(e.target.value.slice(0, 80)); setMostrar(PAGINA); guardar(e.target.value, largo ? null : sel); }} /></label>
@@ -104,12 +116,14 @@ export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos }
             </button>
             {!largo && aqui && detalhe}
           </li>); })}</ol>
-        {!lista.length && todas && <p className="ov-aviso">Nenhuma votação com estas palavras. Experimente uma palavra só, ou o nome em inglês.</p>}
+        {!lista.length && todas && comFiltro && achadas.length > 0 && <p className="ov-aviso">{achadas.length === 1 ? "Há uma votação com estas palavras" : `Há ${num(achadas.length)} votações com estas palavras`}, mas nenhuma com os filtros escolhidos. <button type="button" onClick={() => { setOrgao("todos"); setVoto("todos"); setAno("todos"); setMostrar(PAGINA); }}>Procurar em todas</button></p>}
+        {!lista.length && todas && !(comFiltro && achadas.length > 0) && <p className="ov-aviso">Nenhuma votação com estas palavras. Experimente uma palavra só, ou o nome em inglês.</p>}
         {falhou && <p className="ov-aviso">Não foi possível carregar a lista completa. <button type="button" onClick={pedir}>Tentar de novo</button></p>}
         {(lista.length > mostrar || !todas) && lista.length > 0 && !falhou && <button type="button" className="botao-secundario ov-mais" onClick={() => setMostrar(mostrar + 30)}>Ver mais</button>}
       </div>
       <div className="ov-lado" aria-live="polite">{largo && detalhe}</div>
-      <p className="ov-explica">Os títulos em português são do Lusómetro e resumem o título oficial, em inglês, que está em cada votação.<Info sobre="o que está aqui">Na Assembleia Geral, todas as resoluções adotadas por votação registada desde 1946. As que passam por consenso, que são a maioria, não têm votos. No Conselho de Segurança, todas as resoluções e os projetos que não passaram: todos os vetos desde 1946 e, desde 1992, também os que não tiveram votos que chegassem.</Info></p>
     </div>
+      <p className="org-fonte">{fonte}</p>
+    </section>
   );
 }

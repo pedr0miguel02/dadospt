@@ -17,6 +17,7 @@ import { MAPA_TEMPO, ponto, TEMPO_ALTURA, TEMPO_LARGURA } from "@/lib/mapaTempo"
 import { MapaZoom, type Caixa } from "../MapaZoom";
 import { useLargura } from "@/lib/useLargura";
 import { IconeTempo } from "./IconeTempo";
+import { ComoLer } from "@/components/Info";
 
 /** Num ecrã estreito o mapa mostra só o continente (as ilhas passam para a lista por baixo). */
 const TODO: Caixa = [0, 0, TEMPO_LARGURA, TEMPO_ALTURA], SO_CONTINENTE: Caixa = [286, 8, 348, 624];
@@ -198,6 +199,7 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
           {detalhe && valores[detalhe.id]?.[k]
             ? <><b>{detalhe.nome}</b>: {(tipos[String(valores[detalhe.id]![k]![3])] ?? "").toLowerCase()}, {grau(valores[detalhe.id]![k]![0])} a {grau(valores[detalhe.id]![k]![1])}</>
             : <>{nomeDia(datas[k], k)}, {DIA_MES.format(dt(datas[k]))}. Toque numa localidade para ver a sua previsão.</>}
+          <ComoLer>No mapa, o número grande é a temperatura máxima e o pequeno a mínima. Na lista dos dias, a risca vai da mínima à máxima, na mesma escala para todos: mais à direita, mais quente.</ComoLer>
         </p>
       </div>
 

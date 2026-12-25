@@ -14,7 +14,7 @@ export function Fatias({ anos, fatias, euros, seguinte, fonte }: { anos: number[
   const pes = fatias.pessoal, eq = fatias.equipamento;
   return (
     <section className="nt-fatias" data-fundo="marinho" aria-labelledby="fatias">
-      <TituloSeccao id="fatias">Para onde vai o dinheiro</TituloSeccao>
+      <TituloSeccao id="fatias" ler={<>Cada coluna é um ano e as cores dividem cem euros gastos em defesa: quanto mais alta a faixa, mais dinheiro vai para aí.</>}>Para onde vai o dinheiro</TituloSeccao>
       <p className="org-abre">Em {anos[0]}, o pessoal levava {n0(pes[0])} de cada 100 euros da defesa portuguesa. Em {anos.at(-1)}, leva {n0(pes.at(-1)!)}. O equipamento passou de {n0(eq[0])} para {n0(eq.at(-1)!)} euros{seguinte && `, e para ${seguinte.ano} a NATO estima ${seguinte.valor}`}.</p>
       <div className="nt-fatias-corpo">
         <div className="nt-colunas" ref={caixa} role="radiogroup" aria-label="Ano" data-visto={visto ? "" : undefined}>

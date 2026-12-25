@@ -30,7 +30,7 @@ export function Comercio({ anos, total, familias, paises, fonte, children }: { a
       <div className="vc-caixa">
         <header className="vc-cabeca">{children}<svg className="vc-carimbos" viewBox="0 0 330 100" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round"><rect x="4" y="4" width="92" height="92" rx="4" /><path d="M32 74V32m-13 14 13-15 13 15M68 74V32M55 46l13-15 13 15M18 84h64" /><rect x="118" y="4" width="92" height="92" rx="4" /><path d="M144 22h40l-4 26a16 16 0 0 1-32 0zM164 64v18m-14 0h28M170 22l-7 12 9 6-7 12" /><rect x="232" y="4" width="92" height="92" rx="4" /><path d="M246 56a32 30 0 0 1 64 0zM278 26v-6M278 56v20a7 7 0 0 0 14 0M256 74l-3 7M264 82l-3 7M300 74l-3 7" /></g></svg></header>
         <section data-fundo="amarelo" aria-labelledby="vc-leitor">
-        <TituloSeccao id="vc-leitor">{`Tudo o que ${vende ? "vendemos" : "compramos"} ao mundo em ${anos[k]}`}</TituloSeccao>
+        <TituloSeccao id="vc-leitor" ler={<>Cada barra do código é um produto e a largura é o dinheiro que rendeu: quanto mais larga, mais se vendeu. As barras juntam‑se por famílias, com o nome por baixo. Passe o leitor ou toque numa barra para ver o talão desse produto.</>}>{`Tudo o que ${vende ? "vendemos" : "compramos"} ao mundo em ${anos[k]}`}</TituloSeccao>
         <div className="vc-mesa">
           <div className="vc-etiqueta">
             <div className="vc-de"><p><span>De</span><b key={`d${s}`}>{vende ? "Portugal" : "o mundo"}</b></p><p><span>Para</span><b key={`p${s}`}>{vende ? "o mundo" : "Portugal"}</b></p>
@@ -66,7 +66,7 @@ function Paises({ anos, familias, paises, k, s, setS, f, limpar, escolher, pais,
   const p = pais ? paises[pais] : null, pv = pais ? (valor.get(pais) ?? 0) : 0, nomes = new Map(familias.map((x) => [x.id, x.nome]));
   return (
     <section className="vc-paises" aria-labelledby="vc-globo">
-      <TituloSeccao id="vc-globo">{f ? `${f.nome}: ${vende ? "para onde vão" : "de onde vêm"}` : vende ? "Para onde vai" : "De onde vem"}</TituloSeccao>
+      <TituloSeccao id="vc-globo" ler={<>Cada linha vai de Portugal a um dos países que mais compram; quanto mais grossa, maior o valor. No mapa, os países mais escuros são os que mais compram. Arraste o globo para o rodar e troque para ver de quem compramos.</>}>{f ? `${f.nome}: ${vende ? "para onde vão" : "de onde vêm"}` : vende ? "Para onde vai" : "De onde vem"}</TituloSeccao>
       <div className="vc-filtros" data-sem-imagem=""><div className="vc-sentido" role="radiogroup" aria-label="Sentido"><button type="button" role="radio" aria-checked={vende} onClick={() => setS("exp")}>Vendemos</button><button type="button" role="radio" aria-checked={!vende} onClick={() => setS("imp")}>Compramos</button></div>
         <select value={f?.id ?? ""} aria-label="Produto" onChange={(e) => (e.target.value ? escolher(e.target.value) : limpar())}><option value="">Todos os produtos</option>{[...familias].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}</select></div>
       <div className="vc-mundo">

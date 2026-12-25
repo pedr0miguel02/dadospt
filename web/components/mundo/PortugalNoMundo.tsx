@@ -12,7 +12,7 @@ import { numero } from "@/lib/formato";
 import type { IndicadorLeve } from "@/lib/mundoComum";
 import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
 
-import { Info } from "@/components/Info";
+import { ComoLer, Info } from "@/components/Info";
 import { Bandeira } from "./Bandeira";
 import { nome, ordenar, valorCurto, valorTxt } from "./comum";
 import { MapaMundo } from "./MapaMundo";
@@ -206,7 +206,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     <div className="mn">
       <section className="mn-seccao" aria-labelledby="mn-retrato-titulo">
         <div className="mn-seccao-cabeca">
-          <TituloSeccao id="mn-retrato-titulo">O retrato de Portugal</TituloSeccao>
+          <TituloSeccao id="mn-retrato-titulo" ler={<>Cada faixa é um indicador e cada ponto um país. Para a direita estão os melhores, e o ponto azul é Portugal. As marcas são a média da União Europeia e a do mundo. Toque numa faixa para a abrir.</>}>O retrato de Portugal</TituloSeccao>
           <p>Cada faixa é um indicador e cada ponto um país. Carregue numa faixa para a ver em pormenor.</p>
         </div>
         <RetratoFixo indicadores={indicadores} ativo={i.id} onEscolher={escolher} />
@@ -232,7 +232,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
 
         <div className="mn-palco">
           <div className="mn-ficha">
-            <TituloSeccao base="" id="mn-detalhe-titulo">{i.nome}</TituloSeccao>
+            <TituloSeccao base="" id="mn-detalhe-titulo" ler={<>No globo, quanto mais escuro o país, maior o valor. A régua mostra o lugar de Portugal entre todos, e as linhas como mudou desde 1990. Arraste o globo para o rodar.</>}>{i.nome}</TituloSeccao>
             <p className="mn-descricao">{i.descricao}</p>
             {pt && (
               <p className="mn-pt">
@@ -326,7 +326,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
           </section>
 
           <section aria-labelledby="mn-tempo-titulo">
-            <h3 id="mn-tempo-titulo" className="mn-sub">Ao longo dos anos</h3>
+            <h3 id="mn-tempo-titulo" className="mn-sub">Ao longo dos anos<ComoLer>A altura de cada linha é o valor de um país em cada ano. A azul está Portugal; pode juntar até três países.</ComoLer></h3>
             <label className="mn-escolher mn-escolher-pequeno">
               <span>Juntar ao gráfico</span>
               <select value="" onChange={(e) => { const p = e.target.value; if (p) setComparar((c) => (c.includes(p) ? c : c.length < 3 ? [...c, p] : [...c.slice(1), p])); }}>

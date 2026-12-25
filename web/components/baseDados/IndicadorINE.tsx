@@ -576,7 +576,7 @@ export function IndicadorINE() {
 
         {m && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
             {m.dims.slice(1).some((d) => d.categorias.length > 1) && (
               <div className="bd-escolhas" role="group" aria-label="Escolher o que mostrar">
                 {m.dims.slice(1).map((d) =>
@@ -638,7 +638,7 @@ export function IndicadorINE() {
 
       {m && dimTerritorio && valores.tipo === "ok" && ultimo && (
         <section id="territorio" ref={seccaoTerritorio} className="seccao-indicador" aria-labelledby="t-territorio">
-          <TituloSeccao id="t-territorio">{niveisMapa.length ? tituloMapa : tituloTerritorio}</TituloSeccao>
+          <TituloSeccao id="t-territorio" ler={niveisMapa.length ? "Quanto mais escuro o território, maior o valor. Ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos há em cada intervalo." : "O comprimento da barra é o valor de cada linha, comparado com o maior da lista. Toque num nome para o ver ao longo do tempo."}>{niveisMapa.length ? tituloMapa : tituloTerritorio}</TituloSeccao>
           {niveisMapa.length > 0 ? (
             <>
               {niveisMapa.length > 1 && (

@@ -7,7 +7,7 @@ import { Analise } from "@/components/Analise";
 import { Concursos, type DiaTipo } from "@/components/contratos/concursos/Concursos";
 import { DoAnuncioAoContrato, QuantosConcorrem } from "@/components/contratos/concursos/DoAnuncioAoContrato";
 import { PorAno } from "@/components/contratos/concursos/PorAno";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -74,7 +74,7 @@ export default function PaginaConcursos() {
             <section className="parlamento-seccao" aria-labelledby="co-desfecho">
               <TituloSeccao id="co-desfecho">
                 Do anúncio ao contrato
-                <Info sobre="o tempo até ao contrato">Os contratos do Portal BASE trazem o número do anúncio de onde vieram. Conta-se, dos concursos anunciados desde janeiro de {Number(d.ate.slice(0, 4)) - 2}, em quantos havia já um contrato assinado ao fim de cada número de dias. Em cada ponto só entram os concursos anunciados há esse tempo ou mais. Um concurso sem contrato pode ter ficado sem propostas, ter sido anulado, continuar em análise ou ter o contrato por publicar.</Info>
+                <Info sobre="o tempo até ao contrato"><Ler>Cada linha é um tipo de concurso. Lê‑se assim: de cem concursos anunciados, quantos já tinham contrato assinado ao fim de cada mês. Quanto mais depressa sobe, menos demoram. Mova a barra para escolher o mês.</Ler>Os contratos do Portal BASE trazem o número do anúncio de onde vieram. Conta-se, dos concursos anunciados desde janeiro de {Number(d.ate.slice(0, 4)) - 2}, em quantos havia já um contrato assinado ao fim de cada número de dias. Em cada ponto só entram os concursos anunciados há esse tempo ou mais. Um concurso sem contrato pode ter ficado sem propostas, ter sido anulado, continuar em análise ou ter o contrato por publicar.</Info>
               </TituloSeccao>
               <div className="co-tempo"><DoAnuncioAoContrato d={d.desfecho} /><Analise itens={analiseDesfecho(d.desfecho).tempo} /></div>
               <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. {["o", "b", "s"].reduce((t, k) => t + (d.desfecho!.curvas[k]?.n ?? 0), 0).toLocaleString("pt-PT")} concursos anunciados desde {Number(d.ate.slice(0, 4)) - 2}.</p>
@@ -83,7 +83,7 @@ export default function PaginaConcursos() {
             <section className="parlamento-seccao" aria-labelledby="co-preco">
               <TituloSeccao id="co-preco">
                 Quantos mais concorrem, menos custa
-                <Info sobre="o preço e os concorrentes">O preço do contrato dividido pelo preço base do concurso, conforme o número de concorrentes registados. Entram os concursos públicos dos três últimos anos que deram um só contrato, com preço base e lista de concorrentes. A linha passa no contrato do meio; a faixa tem metade dos contratos. Ficam de fora os contratos acima do preço base ou abaixo de 5 % dele, que costumam ser enganos de registo.</Info>
+                <Info sobre="o preço e os concorrentes"><Ler>Para a direita há mais empresas a concorrer; a altura é o preço final, em percentagem do preço que a entidade estava disposta a pagar. A linha é o concurso do meio e a mancha tem a metade dos concursos que fica ao centro.</Ler>O preço do contrato dividido pelo preço base do concurso, conforme o número de concorrentes registados. Entram os concursos públicos dos três últimos anos que deram um só contrato, com preço base e lista de concorrentes. A linha passa no contrato do meio; a faixa tem metade dos contratos. Ficam de fora os contratos acima do preço base ou abaixo de 5 % dele, que costumam ser enganos de registo.</Info>
               </TituloSeccao>
               <div className="co-precos">
                 <figure><figcaption>Preço do contrato, em % do preço base, pelo número de concorrentes</figcaption><QuantosConcorrem linhas={d.desfecho.concorrentes} /></figure>
@@ -95,7 +95,7 @@ export default function PaginaConcursos() {
         )}
 
         <section className="parlamento-seccao" aria-labelledby="co-anos">
-          <TituloSeccao id="co-anos">Ano a ano<Info sobre="os concursos de cada ano">Os anúncios que abrem um concurso, sem contar os que só alteram um anterior. O último ano vai até {dataLonga(d.ate)}. O «prazo do meio» é a mediana dos dias dados para responder: metade dos concursos deu menos, a outra metade deu mais.</Info></TituloSeccao>
+          <TituloSeccao id="co-anos">Ano a ano<Info sobre="os concursos de cada ano"><Ler>A altura de cada cor é o número de concursos abertos em cada ano para esse tipo de compra. A altura toda é o total.</Ler>Os anúncios que abrem um concurso, sem contar os que só alteram um anterior. O último ano vai até {dataLonga(d.ate)}. O «prazo do meio» é a mediana dos dias dados para responder: metade dos concursos deu menos, a outra metade deu mais.</Info></TituloSeccao>
           <PorAno anos={d.anos} />
           <p className="parlamento-nota">Fonte: IMPIC, anúncios publicados no Diário da República.</p>
         </section>

@@ -3,7 +3,7 @@
 /** O lugar de cada nome entre os vinte mais dados, ano a ano (dez, nos anos ainda provisórios): uma linha por nome. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Contagem, type DadosNomes, num, type Sexo } from "@/lib/nomes";
@@ -18,7 +18,7 @@ export function Corrida({ topo, recente }: Pick<DadosNomes, "topo" | "recente">)
   const conta = anos.map((a) => t[a].find(([n]) => n === eu)?.[1] ?? null), u = anos.length - 1, saiu = linhas.filter(([, v]) => v[0] !== null && v[cheios] === null).map(([n]) => n), entrou = linhas.filter(([, v]) => v[0] === null && v[cheios] !== null).map(([n]) => n);
   return (
     <section className="nom-corrida" data-fundo="ceu" aria-labelledby="nom-anos">
-      <TituloSeccao id="nom-anos">Quem sobe e quem desce<Info sobre="esta tabela">Os vinte nomes mais registados em cada ano, segundo o Instituto dos Registos e do Notariado. Uma linha que se interrompe é um nome que saiu dos vinte primeiros nesse ano; não se sabe em que lugar ficou. De 2024 em diante o Instituto só divulgou os dez primeiros, com os registos até outubro em 2024 e até novembro em 2025 e 2026.</Info></TituloSeccao>
+      <TituloSeccao id="nom-anos">Quem sobe e quem desce<Info sobre="esta tabela"><Ler>Cada coluna é um ano e cada linha é um nome, com o mais dado em cima. Uma linha que sobe é um nome a ganhar lugares. Toque num nome para o seguir.</Ler>Os vinte nomes mais registados em cada ano, segundo o Instituto dos Registos e do Notariado. Uma linha que se interrompe é um nome que saiu dos vinte primeiros nesse ano; não se sabe em que lugar ficou. De 2024 em diante o Instituto só divulgou os dez primeiros, com os registos até outubro em 2024 e até novembro em 2025 e 2026.</Info></TituloSeccao>
       <div className="nom-linha"><Seletor legenda="Nomes de" valor={s} onMudar={(v) => setS(v as Sexo)} opcoes={[{ valor: "f", rotulo: "Rapariga" }, { valor: "m", rotulo: "Rapaz" }]} />
         <p aria-live="polite"><b>{eu}</b>: {conta.map((v, j) => (v === null ? null : [anos[j], v] as const)).filter((x) => x !== null).filter((_, i, l) => i === 0 || i === l.length - 1).map(([a, v]) => `${num(v)} bebés em ${a}${recente[a] ? `, até ${recente[a].ate}` : ""}`).join(" e ")}.</p></div>
       <div ref={ref} className="nom-pista">

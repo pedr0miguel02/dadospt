@@ -51,7 +51,7 @@ export const SIMULADORES: { titulo: string; itens: ItemMenu[] }[] = [
     { href: "/simuladores/escudos", nome: "Escudos e euros", icone: "escudos", resumo: "A conversão nos dois sentidos, à taxa fixa." },
   ] },
   { titulo: "Eleições", itens: [
-    { href: "/simuladores/hondt", nome: "Método de Hondt", icone: "legislativas", resumo: "Quantos deputados com outros votos ou um círculo nacional." },
+    { href: "/simuladores/hondt", nome: "Método de Hondt", icone: "hondt", resumo: "Quantos deputados com outros votos ou um círculo nacional." },
   ] },
 ];
 export const MENU_SIMULADORES: ItemMenu[] = SIMULADORES.flatMap((g) => g.itens);
@@ -175,7 +175,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Comparar lugares", itens: [
           { href: "/concelhos/atlas", nome: "Atlas dos concelhos", icone: "atlas", resumo: "Cruzar dois ou três indicadores nos 308 concelhos, também em 3D." },
-          { href: "/concelhos/comparar", nome: "Comparar concelhos", icone: "comparar", resumo: "Até quatro concelhos lado a lado, com o valor do país." },
+          { href: "/concelhos/comparar", nome: "Comparar concelhos", icone: "comparar-territorios", resumo: "Até quatro concelhos lado a lado, com o valor do país." },
           { href: "/concelhos/encontrar", nome: "Encontrar concelhos", icone: "encontrar", resumo: "Os concelhos entre os melhores em tudo o que escolher." },
         ] },
         { titulo: "Perto de si", itens: [
@@ -197,7 +197,7 @@ export function areas(): Area[] {
           { href: "/parlamento", nome: "Parlamento", icone: "parlamento", resumo: "Os deputados, as iniciativas e as votações da legislatura atual." },
           { href: "/parlamento/agenda", nome: "Agenda do Parlamento", icone: "agenda", resumo: "O Plenário e as comissões, semana a semana, e quem está em cada comissão." },
           { href: "/parlamento-europeu", nome: "Parlamento Europeu", icone: "parlamento-europeu", resumo: "Os eurodeputados portugueses, como votou cada um e quando decidiram." },
-          { href: "/presidente", nome: "Presidente da República", icone: "presidenciais", resumo: "Promulgações, vetos e decretos à espera de decisão." },
+          { href: "/presidente", nome: "Presidente da República", icone: "presidente", resumo: "Promulgações, vetos e decretos à espera de decisão." },
           { href: "/diario-da-republica", nome: "As leis da semana", icone: "diario", resumo: "O que saiu na 1.ª série do Diário da República, com o sumário oficial." },
           { href: "/eleicoes/democracia", nome: "Desde o 25 de Abril", icone: "cravo", resumo: "Presidentes, governos e a Assembleia, dia a dia, desde 1974." },
           { href: "/governos", nome: "Quem passou pelo Governo", icone: "governos", resumo: "O Conselho de Ministros em cada data, quem ocupou cada pasta e por quanto tempo, desde 2015." },
@@ -235,8 +235,7 @@ export function areas(): Area[] {
           { href: "/edificios-da-uniao", nome: "Os edifícios da União", icone: "edificios-da-uniao", resumo: "Os sete edifícios onde se decide, em maquetes que rodam, e o que muda em Portugal." },
         ] },
         { titulo: "No mundo", itens: [
-          { href: "/onu", nome: "Portugal na ONU", icone: "onu", resumo: "Quem vota como Portugal, o Conselho de Segurança, os capacetes azuis e quem paga." },
-          { href: "/onu/votacoes", nome: "Votações da ONU", icone: "onu", resumo: "Todas as votações desde 1946, com o voto de cada país, para procurar por assunto, país ou ano." },
+          { href: "/onu", nome: "Portugal na ONU", icone: "onu", resumo: "Quem vota como Portugal, todas as votações desde 1946, o Conselho de Segurança, os capacetes azuis e quem paga." },
           { href: "/nato", nome: "Portugal na NATO", icone: "nato", resumo: "Os 32 países, quem a dirige, quanto gasta cada um em defesa desde 1971 e o que há em Portugal." },
           { href: "/lingua-portuguesa", nome: "Os países de língua portuguesa", icone: "lingua-portuguesa", resumo: "Os hinos, quem vive cá, o comércio, os voos e os votos na ONU de cada um dos nove." },
           { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },

@@ -15,7 +15,7 @@ import { calcularCompra, escaloesRegioes, type Jovem, type TipoImovel } from "@/
 import type { TaxasIMT, TaxasSelo } from "@/lib/taxasLegaisTipos";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { SetaMetodo } from "./SetaMetodo";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
@@ -207,7 +207,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
 
       {r && valor && r.partes.length > 0 && (
         <section className="sim-secao" aria-labelledby="sim-escada-titulo">
-          <h2 id="sim-escada-titulo">A escada do IMT</h2>
+          <h2 id="sim-escada-titulo">A escada do IMT<Info rotulo="Como se lê este gráfico"><Ler>Cada degrau é uma parte do preço da casa. A altura é a taxa que essa parte paga e a área é o imposto. Só o dinheiro que cai no degrau de cima paga a taxa mais alta.</Ler></Info></h2>
           <p className="sim-sub">
             {r.tabela === "fixa"
               ? `Uma só taxa, ${pct(r.taxaFixa ?? 0)}, sobre o valor todo.`

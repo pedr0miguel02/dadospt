@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { mesCurto, mesLongo, num } from "@/lib/espera";
@@ -52,7 +52,7 @@ export function Fila({ meses, total, dentro }: { meses: string[]; total: number[
   return (
     <section className="esp-heroi" data-fundo="marinho" aria-labelledby="esp-fila">
       <div className="esp-topo">
-        <TituloSeccao id="esp-fila">À espera de uma cirurgia<Info sobre="a fila">Os inscritos na lista de cirurgia dos hospitais do SNS, no fim de cada mês. O prazo é o tempo máximo de resposta garantido por lei, que muda com a urgência: 180 dias numa cirurgia com prioridade normal, menos nas outras. Conta-se assim desde janeiro de 2018. Os meses mais recentes são provisórios.</Info></TituloSeccao>
+        <TituloSeccao id="esp-fila">À espera de uma cirurgia<Info sobre="a fila"><Ler>Cada figura são mil pessoas inscritas, na fila para o hospital. As de cor de coral já esperam há mais tempo do que a lei permite. Mova a barra para ver a fila crescer ou encolher.</Ler>Os inscritos na lista de cirurgia dos hospitais do SNS, no fim de cada mês. O prazo é o tempo máximo de resposta garantido por lei, que muda com a urgência: 180 dias numa cirurgia com prioridade normal, menos nas outras. Conta-se assim desde janeiro de 2018. Os meses mais recentes são provisórios.</Info></TituloSeccao>
         <dl className="esp-conta" aria-live="polite">
           <div><dt>Inscritos em {mesLongo(meses[k])}</dt><dd><Rolo texto={num(total[k])} sempre /></dd></div>
           <div data-fora><dt>Já passaram do prazo</dt><dd><Rolo texto={num(fora)} sempre /></dd></div>

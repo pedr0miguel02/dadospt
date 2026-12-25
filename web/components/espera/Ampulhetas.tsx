@@ -3,7 +3,7 @@
 /** As contas da ERS em seis ampulhetas: a areia que já caiu é a parte das pessoas que passou do prazo. */
 import { useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { DOENCAS, ERS, num, pct } from "@/lib/espera";
 
@@ -39,7 +39,7 @@ export function Ampulhetas() {
   useEffect(() => { const el = ref.current; if (!el) return; const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisto(true); o.disconnect(); } }, { threshold: 0.25 }); o.observe(el); return () => o.disconnect(); }, []);
   return (
     <section className="esp-areias" aria-labelledby="esp-doencas">
-      <TituloSeccao id="esp-doencas" fonte="Entidade Reguladora da Saúde">Cancro, coração e o resto<Info sobre="estas contas">São as contas da Entidade Reguladora da Saúde a {ERS.quando}, publicadas em novembro de 2026. Juntam os hospitais públicos e os privados e sociais com acordo com o SNS. A parte fora do prazo é medida só entre quem tem uma das prioridades da lei em vigor desde 2 de abril: na consulta de cancro eram 3 080 pessoas e na de cardiologia 4 685, porque as outras ainda estavam inscritas com a prioridade antiga. Nas cirurgias, a ERS deixa de fora da percentagem quem recebeu um vale para ser operado noutro hospital e não o usou.</Info></TituloSeccao>
+      <TituloSeccao id="esp-doencas" fonte="Entidade Reguladora da Saúde">Cancro, coração e o resto<Info sobre="estas contas"><Ler>Em cada ampulheta, a areia que já caiu é a parte das pessoas que passou do prazo. Quanto mais cheia a parte de baixo, pior.</Ler>São as contas da Entidade Reguladora da Saúde a {ERS.quando}, publicadas em novembro de 2026. Juntam os hospitais públicos e os privados e sociais com acordo com o SNS. A parte fora do prazo é medida só entre quem tem uma das prioridades da lei em vigor desde 2 de abril: na consulta de cancro eram 3 080 pessoas e na de cardiologia 4 685, porque as outras ainda estavam inscritas com a prioridade antiga. Nas cirurgias, a ERS deixa de fora da percentagem quem recebeu um vale para ser operado noutro hospital e não o usou.</Info></TituloSeccao>
       <p className="esp-entrada">A areia que já caiu são as pessoas que passaram do prazo. A {ERS.quando}, <b>{num(ERS.consultas)}</b> esperavam pela primeira consulta num hospital.</p>
       <div className="esp-seis" ref={ref}>
         {(["consulta", "cirurgia"] as const).map((c) => (

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { ComoLer, Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { PorTerritorio } from "@/components/PorTerritorio";
 import { classesOrdenadas, dadosAguas } from "@/lib/aguasBalneares";
@@ -59,7 +59,7 @@ export default async function AguasBalneares() {
         </header>
 
         <section className="ab-abertura" aria-label={`As águas balneares em ${d.ano}`}>
-          <p className="ab-grande"><strong>{n0(total)}</strong> águas balneares em {d.ano}{excelente && d.pais[excelente.c] !== undefined && <>, <strong className="ab-excelente">{n0(d.pais[excelente.c])}</strong> com água de qualidade excelente</>}.</p>
+          <p className="ab-grande"><strong>{n0(total)}</strong> águas balneares em {d.ano}{excelente && d.pais[excelente.c] !== undefined && <>, <strong className="ab-excelente">{n0(d.pais[excelente.c])}</strong> com água de qualidade excelente</>}.<ComoLer>A barra são todas as águas balneares do país e cada cor é uma classificação: quanto mais comprida a cor, mais águas a tiveram.</ComoLer></p>
           <div className="ab-barra" role="img" aria-label={classes.map((c) => `${c.n}: ${n0(d.pais[c.c] ?? 0)}`).join(", ")}>
             {classes.map((c) => (d.pais[c.c] ?? 0) > 0 && <span key={c.c} data-classe={c.tipo} style={{ flexGrow: d.pais[c.c] }} title={`${c.n}: ${n0(d.pais[c.c])}`} />)}
           </div>
@@ -71,8 +71,7 @@ export default async function AguasBalneares() {
         <section className="ab-seccao" aria-labelledby="ab-mapa">
           <TituloSeccao id="ab-mapa">
             Em cada concelho
-            <Info sobre="o mapa">
-              O número de águas balneares de cada concelho, de todas as classes. Os concelhos sem águas balneares identificadas ficam a
+            <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, mais águas balneares tem. Ao lado, os concelhos estão espalhados numa régua, do que tem menos ao que tem mais. A cinzento ficam os que não têm nenhuma.</Ler>O número de águas balneares de cada concelho, de todas as classes. Os concelhos sem águas balneares identificadas ficam a
               cinzento.
             </Info>
           </TituloSeccao>
@@ -87,7 +86,7 @@ export default async function AguasBalneares() {
         </section>
 
         <section className="ab-seccao" aria-labelledby="ab-mais">
-          <TituloSeccao id="ab-mais">Os concelhos com mais águas balneares</TituloSeccao>
+          <TituloSeccao id="ab-mais" ler={<>Cada barra é um concelho e o comprimento é o número de águas balneares. As cores são as classes de qualidade: quanto mais verde, melhor a água.</>}>Os concelhos com mais águas balneares</TituloSeccao>
           <ol className="ab-lista">
             {top.map(([c, v], k) => {
               const x = nomes.get(c);

@@ -3,7 +3,7 @@
 /** Quando é que há mais acidentes: um mostrador de carro com as horas, os dias ou os meses. O comprimento é o número de vítimas; a cor, quantas em mil morreram. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -27,7 +27,7 @@ export function Relogio({ anos, dims }: Pick<DadosEstradas, "anos" | "dims">) {
   const meio = ((i + 0.5) / N) * 360;
   return (
     <section className="est-relogio" aria-labelledby="est-quando">
-      <TituloSeccao id="est-quando">A que horas, em que dia, em que mês<Info sobre="este mostrador">As vítimas são todas as pessoas mortas ou feridas em acidentes de viação entre {a0} e {a1}, somadas. A gravidade é o número de mortos em cada mil vítimas: há menos acidentes de madrugada, mas morre-se mais em cada um.</Info></TituloSeccao>
+      <TituloSeccao id="est-quando">A que horas, em que dia, em que mês<Info sobre="este mostrador"><Ler>É um relógio de 24 horas. O comprimento de cada fatia é o número de mortos e feridos nessas horas. A cor é a gravidade: quanto mais escura, mais mortos em cada mil vítimas. Nos botões, veja os dias da semana ou os meses.</Ler>As vítimas são todas as pessoas mortas ou feridas em acidentes de viação entre {a0} e {a1}, somadas. A gravidade é o número de mortos em cada mil vítimas: há menos acidentes de madrugada, mas morre-se mais em cada um.</Info></TituloSeccao>
       <Seletor legenda="Ver por" valor={String(q)} onMudar={(v) => { setQ(Number(v)); setS(Number(v) === 0 ? 5 : Number(v) === 1 ? 6 : 7); }} opcoes={OPCOES.map((x, k) => ({ valor: String(k), rotulo: x.n }))} />
       <div className="est-relogio-corpo">
         <svg viewBox="-215 -215 430 430" role="group" aria-label={`Vítimas por ${o.n.toLowerCase()}`}>

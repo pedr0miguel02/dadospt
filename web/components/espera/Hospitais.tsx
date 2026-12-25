@@ -7,7 +7,7 @@ import { ListaPendente } from "@/components/ListaPendente";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Cuidado, type HospitalEspera, mesLongo, mesNome, nomeULS, num, ONDE, pct } from "@/lib/espera";
 import { MAPA_TEMPO, ponto } from "@/lib/mapaTempo";
@@ -33,7 +33,7 @@ export function Hospitais({ hospitais, meses }: { hospitais: HospitalEspera[]; m
   const linha = (v: (number | null)[]) => v.flatMap((o, i) => (o === null ? [] : [`${X(i).toFixed(1)} ${Y(o).toFixed(1)}`])).join("L");
   return (
     <section className="esp-hospitais" aria-labelledby="esp-onde">
-      <TituloSeccao id="esp-onde">Hospital a hospital<Info sobre="os hospitais">Cada círculo é uma unidade local de saúde ou um instituto de oncologia, desenhado no hospital principal; várias juntam dois ou três hospitais. Nas cirurgias, contam-se os inscritos no fim do mês e os que já passaram do prazo. Nas consultas, o SNS só publica as que se fizeram: mostra-se a parte das primeiras consultas de especialidade que aconteceu depois do prazo. Ficam de fora os Açores e a Madeira, que têm serviços de saúde próprios.</Info></TituloSeccao>
+      <TituloSeccao id="esp-onde">Hospital a hospital<Info sobre="os hospitais"><Ler>Cada círculo é um hospital: maior quando tem mais gente à espera, mais escuro quando mais gente passou do prazo. Escolha um: das cem cadeiras, as vermelhas são os que já esperam há mais tempo do que a lei permite.</Ler>Cada círculo é uma unidade local de saúde ou um instituto de oncologia, desenhado no hospital principal; várias juntam dois ou três hospitais. Nas cirurgias, contam-se os inscritos no fim do mês e os que já passaram do prazo. Nas consultas, o SNS só publica as que se fizeram: mostra-se a parte das primeiras consultas de especialidade que aconteceu depois do prazo. Ficam de fora os Açores e a Madeira, que têm serviços de saúde próprios.</Info></TituloSeccao>
       <div className="esp-escolha">
         <Seletor legenda="Ver" valor={q} onMudar={(v) => setQ(v as Cuidado)} opcoes={[{ valor: "cirurgia", rotulo: "Cirurgias" }, { valor: "consulta", rotulo: "Primeiras consultas" }]} />
         <ListaPendente rotulo="Hospital" valor={s.h.n} onMudar={setNome} procurar opcoes={[...l].sort((a, b) => nomeULS(a.h).localeCompare(nomeULS(b.h), "pt")).map((o) => ({ valor: o.h.n, rotulo: nomeULS(o.h), detalhe: ONDE[o.h.n] }))} />

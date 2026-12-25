@@ -3,7 +3,7 @@
 /** Que região dá o quê: um selo por cultura, com o mapa pintado pela parte da colheita de cada região. */
 import { useEffect, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Cultura, num, pct } from "@/lib/campo";
 import { geometria, type Geometria } from "@/lib/mapaTerritorio";
@@ -18,7 +18,7 @@ export function Selos({ ano, regioes, lista }: { ano: number; regioes: string[];
   const ordem = reg === null ? lista : [...lista].sort((a, b) => b.r[reg] / b.t - a.r[reg] / a.t), [vx, vy, vw, vh] = geo?.vista ?? [0, 0, 100, 122];
   return (
     <section className="cmp-selos" aria-labelledby="cmp-regioes">
-      <TituloSeccao id="cmp-regioes" fonte="INE, estatísticas da produção vegetal">Que terra dá o quê<Info sobre="estes selos">A colheita de {ano} em cada uma das nove regiões, segundo o INE. Quanto mais escura a região, maior a parte da colheita do país que vem de lá. Escolha uma região para pôr à frente o que ela mais dá.</Info></TituloSeccao>
+      <TituloSeccao id="cmp-regioes" fonte="INE, estatísticas da produção vegetal">Que terra dá o quê<Info sobre="estes selos"><Ler>Cada quadro é um produto. No mapa, quanto mais escura a região, maior a parte da colheita do país que vem de lá. A percentagem é a da região que mais colhe.</Ler>A colheita de {ano} em cada uma das nove regiões, segundo o INE. Quanto mais escura a região, maior a parte da colheita do país que vem de lá. Escolha uma região para pôr à frente o que ela mais dá.</Info></TituloSeccao>
       <div className="cmp-regioes"><button type="button" aria-pressed={reg === null} onClick={() => setReg(null)}>Todas</button>{regioes.map((r, i) => <button key={r} type="button" aria-pressed={reg === i} onClick={() => setReg(reg === i ? null : i)}>{r}</button>)}</div>
       <svg width={0} height={0} aria-hidden="true" className="cmp-moldes"><defs>{geo?.formas.map((f) => <path key={f.codigo} id={`cmp-r${f.codigo}`} d={f.d} fillRule="evenodd" />)}</defs></svg>
       <ol className="cmp-folha">{ordem.map((c) => { const i = c.r.indexOf(Math.max(...c.r)), q = reg ?? i, p = (c.r[q] / c.t) * 100; return (

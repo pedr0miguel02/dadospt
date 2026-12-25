@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import type { IndicadorComparar, TipoComparar, Valores } from "@/components/CompararTerritorios";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { numero, partesDoValor } from "@/lib/formato";
 import { geometria, vistaDe, type FormaArea } from "@/lib/mapaTerritorio";
@@ -46,7 +46,7 @@ export function Frente({ indicadores, vs, lados }: { indicadores: IndicadorCompa
   if (!linhas.length) return null;
   return (
     <section className="ff-frente" data-n={lados.length} aria-labelledby="ff-frente">
-      <TituloSeccao id="ff-frente">Frente a frente<Info sobre="as barras">Em cada linha, as barras têm a mesma escala e começam no zero. O valor é o mais recente de cada indicador, publicado pelo INE. Ter o valor mais alto não quer dizer ser melhor: depende do que se mede.</Info></TituloSeccao>
+      <TituloSeccao id="ff-frente">Frente a frente<Info sobre="as barras"><Ler>Cada linha é um indicador. A barra azul puxa para a esquerda e a vermelha para a direita: a mais comprida é a de quem tem o valor mais alto.</Ler>Em cada linha, as barras têm a mesma escala e começam no zero. O valor é o mais recente de cada indicador, publicado pelo INE. Ter o valor mais alto não quer dizer ser melhor: depende do que se mede.</Info></TituloSeccao>
       <ul>
         {linhas.map(({ i, nome }) => { const v = vs.map((x) => x[i.id][0]), max = Math.max(...v); return (
           <li key={i.id}>
@@ -66,7 +66,7 @@ export function Distancias({ indicadores, vs, lados }: { indicadores: IndicadorC
   if (l.length < 3) return null;
   return (
     <section className="ff-longe" aria-labelledby="ff-longe">
-      <TituloSeccao id="ff-longe">Onde mais se afastam<Info sobre="as distâncias">Os indicadores por habitante, em percentagem ou em euros em que o valor mais alto mais vezes contém o mais baixo, dois por tema no máximo. A área de cada círculo é proporcional ao valor.</Info></TituloSeccao>
+      <TituloSeccao id="ff-longe">Onde mais se afastam<Info sobre="as distâncias"><Ler>Os dois círculos são os dois territórios e a área é o valor de cada um. O número diz quantas vezes o maior contém o menor.</Ler>Os indicadores por habitante, em percentagem ou em euros em que o valor mais alto mais vezes contém o mais baixo, dois por tema no máximo. A área de cada círculo é proporcional ao valor.</Info></TituloSeccao>
       <ul>
         {l.map(({ i, v, max, min, r }) => { const a = v.indexOf(max), b = v.indexOf(min); return (
           <li key={i.id}>

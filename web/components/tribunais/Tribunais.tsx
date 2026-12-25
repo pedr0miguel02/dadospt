@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -33,7 +33,7 @@ export function Tribunais({ d }: { d: DadosTribunais }) {
       <section className="parlamento-seccao" aria-labelledby="trb-pilhas">
         <TituloSeccao id="trb-pilhas">
           {n0(s.pendentes[k])} processos à espera, no fim de {d.anos[k]}
-          <Info sobre="os processos">Processos nos tribunais judiciais de 1.ª instância. Não entram os tribunais administrativos e fiscais nem os inquéritos do Ministério Público. «Todos» é a soma dos cíveis, penais, laborais, tutelares e militares. Em 2014, com a reforma do mapa judiciário, os processos passaram para tribunais novos: contam como entrados nuns e saídos de outros, e por isso esse ano não se compara.</Info>
+          <Info sobre="os processos"><Ler>Cada folha são 10 mil processos. À esquerda os que entraram no ano, à direita os que acabaram, e no meio a pilha dos que ficaram à espera. Se entram mais do que acabam, a pilha do meio cresce.</Ler>Processos nos tribunais judiciais de 1.ª instância. Não entram os tribunais administrativos e fiscais nem os inquéritos do Ministério Público. «Todos» é a soma dos cíveis, penais, laborais, tutelares e militares. Em 2014, com a reforma do mapa judiciário, os processos passaram para tribunais novos: contam como entrados nuns e saídos de outros, e por isso esse ano não se compara.</Info>
         </TituloSeccao>
         <div className="trb-comandos" data-sem-imagem><Seletor legenda="Processos" valor={tipo} onMudar={setTipo} opcoes={TIPOS.map((x) => ({ valor: x.valor, rotulo: x.rotulo }))} />{t.nota && <p>{t.nota}</p>}</div>
         <div className="trb-duas">
@@ -104,7 +104,7 @@ function Duracao({ d }: { d: DadosTribunais }) {
   const fim = ACOES.map(([a, nome]) => ({ a, nome, v: d.duracao[a][k] ?? 0, y: y(d.duracao[a][u] ?? 0) })).sort((p, q) => p.y - q.y); fim.forEach((f, i) => { if (i && f.y - fim[i - 1].y < 36) f.y = fim[i - 1].y + 36; });
   return (
     <section className="parlamento-seccao" aria-labelledby="trb-duracao">
-      <TituloSeccao id="trb-duracao">Quanto demora um processo a acabar<Info sobre="a duração">Duração média, em meses, dos processos que acabaram em cada ano na 1.ª instância, da entrada ao fim. Uma ação declarativa serve para decidir quem tem razão; uma execução, para fazer cumprir o que já está decidido ou assente, quase sempre o pagamento de uma dívida. Quando se acabam muitos processos antigos, a média sobe.</Info></TituloSeccao>
+      <TituloSeccao id="trb-duracao">Quanto demora um processo a acabar<Info sobre="a duração"><Ler>Cada linha é um tipo de processo e a altura é o tempo médio, em anos, que demorou a acabar. Conta os processos que terminaram nesse ano, e não os que ainda estão à espera.</Ler>Duração média, em meses, dos processos que acabaram em cada ano na 1.ª instância, da entrada ao fim. Uma ação declarativa serve para decidir quem tem razão; uma execução, para fazer cumprir o que já está decidido ou assente, quase sempre o pagamento de uma dívida. Quando se acabam muitos processos antigos, a média sobe.</Info></TituloSeccao>
       <div ref={caixa} className="trb-duracao">
         <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label="Duração média dos processos findos, em meses">
           {[12, 24, 36, 48, 60, 72, 84].filter((m) => m < max).map((m) => <g key={m} className="trb-grelha"><line x1={0} x2={L} y1={y(m)} y2={y(m)} /><text x={2} y={y(m) - 4}>{m / 12} {m === 12 ? "ano" : "anos"}</text></g>)}
@@ -132,7 +132,7 @@ function Comarcas({ d }: { d: DadosTribunais }) {
     <section className="parlamento-seccao" aria-labelledby="trb-comarcas">
       <TituloSeccao id="trb-comarcas">
         {medida === "duracao" ? `Quanto demoraram os processos ${MATERIAS[m][1]}, em ${anos[k]}` : `Quanto falta para acabar os processos ${MATERIAS[m][1]}, em ${anos[k]}`}
-        <Info sobre="as comarcas">O país está dividido em 23 comarcas desde 2014: os distritos e as regiões autónomas, com Lisboa separada em três e o Porto em dois; Almada, Barreiro, Seixal, Moita, Montijo e Alcochete pertencem à de Lisboa. A duração é a média, em meses, dos processos que acabaram no ano. O tempo de resolução é o número de dias que seriam precisos para acabar os processos à espera, ao ritmo desse ano: é o INE que o publica.</Info>
+        <Info sobre="as comarcas"><Ler>Quanto mais escura a comarca, mais demoram os processos. Nas barras, o tracinho de pé é a média do país e a bolinha é o valor de 2015: se a barra ficou aquém da bolinha, demora menos do que nessa altura.</Ler>O país está dividido em 23 comarcas desde 2014: os distritos e as regiões autónomas, com Lisboa separada em três e o Porto em dois; Almada, Barreiro, Seixal, Moita, Montijo e Alcochete pertencem à de Lisboa. A duração é a média, em meses, dos processos que acabaram no ano. O tempo de resolução é o número de dias que seriam precisos para acabar os processos à espera, ao ritmo desse ano: é o INE que o publica.</Info>
       </TituloSeccao>
       <div className="trb-comandos" data-sem-imagem>
         <Seletor legenda="Processos" valor={String(m)} onMudar={(v) => setM(Number(v))} opcoes={MATERIAS.map(([n], i) => ({ valor: String(i), rotulo: n }))} />
@@ -170,7 +170,7 @@ function Pessoas({ d }: { d: DadosTribunais }) {
   const anos = Object.keys(d.pessoal).map(Number), [k, setK] = useState(anos.length - 1), P = d.pessoal[anos[k]];
   return (
     <section className="parlamento-seccao" aria-labelledby="trb-pessoas">
-      <TituloSeccao id="trb-pessoas">Em cada cem, quantas são mulheres: {anos[k]}<Info sobre="quem trabalha nos tribunais">Pessoal ao serviço a 31 de dezembro nos tribunais judiciais. Cada quadro tem cem figuras: a percentagem de mulheres, arredondada. Os oficiais de justiça chamavam-se funcionários de justiça até há poucos anos; é a mesma série. Os tribunais superiores são as Relações e o Supremo Tribunal de Justiça; nos outros três quadros conta-se só a 1.ª instância.</Info></TituloSeccao>
+      <TituloSeccao id="trb-pessoas">Em cada cem, quantas são mulheres: {anos[k]}<Info sobre="quem trabalha nos tribunais"><Ler>Cada quadro tem cem figuras: as coloridas são mulheres e as claras são homens. A percentagem em cima é a mesma conta. Mova a barra para ver como mudou.</Ler>Pessoal ao serviço a 31 de dezembro nos tribunais judiciais. Cada quadro tem cem figuras: a percentagem de mulheres, arredondada. Os oficiais de justiça chamavam-se funcionários de justiça até há poucos anos; é a mesma série. Os tribunais superiores são as Relações e o Supremo Tribunal de Justiça; nos outros três quadros conta-se só a 1.ª instância.</Info></TituloSeccao>
       <div className="trb-pessoas">{GRUPOS.map(([g, nome]) => {
         const [h, f] = P[g] ?? [0, 0], p = h + f ? Math.round((f / (h + f)) * 100) : 0;
         return (

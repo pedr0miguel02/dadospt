@@ -4,7 +4,7 @@ import Link from "@/components/Ligacao";
 import { notFound } from "next/navigation";
 
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { Rosto } from "@/components/Rosto";
 import { VotoIcone } from "@/components/parlamento/comum";
@@ -141,7 +141,7 @@ export default function PaginaPresidente() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca parlamento-cabeca">
-          <IconeTema tema="presidenciais" tamanho={72} classe="tema-icone" />
+          <IconeTema tema="presidente" tamanho={72} classe="tema-icone" />
           <h1>Presidente da República</h1>
           <p className="tema-resumo">
             O que o Presidente decidiu sobre cada lei aprovada pela Assembleia da República na {leg} Legislatura, e sobre os diplomas do
@@ -195,8 +195,7 @@ export default function PaginaPresidente() {
         <section className="parlamento-seccao" aria-labelledby="pr-quem">
           <TituloSeccao id="pr-quem">
             As decisões de cada Presidente
-            <Info sobre="as decisões">
-              São os decretos da Assembleia da República enviados para promulgação nesta legislatura, com a decisão e a data que a
+            <Info sobre="as decisões"><Ler>Cada quadradinho é um decreto que chegou ao Presidente: verde se o promulgou, vermelho se o vetou.</Ler>São os decretos da Assembleia da República enviados para promulgação nesta legislatura, com a decisão e a data que a
               Assembleia regista. Os decretos do Governo (decretos-lei), que o Presidente também promulga ou veta, não estão nos dados
               abertos da Assembleia.
               {semData > 0 && <> {n(semData)} {semData === 1 ? "decreto foi publicado como lei sem que a Assembleia tenha registado" : "decretos foram publicados como lei sem que a Assembleia tenha registado"} a data da promulgação: contam como promulgados, mas não aqui.</>}
@@ -225,7 +224,7 @@ export default function PaginaPresidente() {
 
         {pendentes.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-espera">
-            <TituloSeccao id="pr-espera">À espera de decisão</TituloSeccao>
+            <TituloSeccao id="pr-espera" ler={<>Cada linha é um decreto que o Parlamento enviou ao Presidente. A barra enche‑se à medida que passam os dias do prazo que a Constituição dá para decidir.</>}>À espera de decisão</TituloSeccao>
             <ul className="pr-pendentes">
               {pendentes.map((x) => {
                 const passados = dias(x.envio!, hoje);
@@ -256,7 +255,7 @@ export default function PaginaPresidente() {
 
         {pontos.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-tempo">
-            <TituloSeccao id="pr-tempo">Quanto tempo demorou cada decisão</TituloSeccao>
+            <TituloSeccao id="pr-tempo" ler={<>Cada ponto é uma decisão e está no número de dias que demorou: quanto mais à direita, mais tempo. Os que só têm contorno, a vermelho, são vetos. O tracejado é o prazo da Constituição.</>}>Quanto tempo demorou cada decisão</TituloSeccao>
             <TempoDeDecisao pontos={pontos} />
           </section>
         )}
@@ -341,7 +340,7 @@ export default function PaginaPresidente() {
 
         {eleicoes.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-eleitos">
-            <TituloSeccao id="pr-eleitos">Os Presidentes eleitos desde {eleicoes[0].ano}</TituloSeccao>
+            <TituloSeccao id="pr-eleitos" ler={<>Cada barra é uma eleição e o comprimento é a percentagem de votos de quem ganhou, na volta que decidiu. A azul está quem é Presidente agora.</>}>Os Presidentes eleitos desde {eleicoes[0].ano}</TituloSeccao>
             <ol className="pr-eleitos">
               {eleicoes.map((e) => (
                 <li key={e.ano} data-atual={e.nome === atual.nome ? "" : undefined}>

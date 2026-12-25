@@ -3,7 +3,7 @@
 /** Escreve-se um nome e ele aparece na pulseira da maternidade: quantos bebés o receberam, em que lugar ficou e um em cada quantos. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { chave, type Contagem, type DadosNomes, ESCOLHER, num, type Sexo } from "@/lib/nomes";
@@ -37,7 +37,7 @@ export function Pulseira({ ano, inicial, topo, recente }: { ano: number; recente
   const cheia = (p: number) => (bebes % p ? (bebes % p) / p : 1), porLinha = bebes <= 8 ? bebes : bebes > 60 ? cabe : [cabe, cabe - 1, cabe - 2].filter((p) => p > 3).reduce((m, p) => (cheia(p) > cheia(m) ? p : m)), lado = Math.min(tamanho, L / porLinha);
   return (
     <section className="nom-heroi" id="nom-pulseira" data-fundo="amarelo" aria-labelledby="nom-escreva">
-      <TituloSeccao id="nom-escreva" fonte="Instituto dos Registos e do Notariado">Escreva um nome<Info sobre="estas contas">São todos os nomes próprios dados a bebés registados em Portugal em {ano}, o único ano de que o Instituto dos Registos e do Notariado publicou a lista completa com a contagem. Conta o primeiro nome próprio. Nos outros anos só se conhecem os vinte primeiros (os dez, desde 2024), numa lista tirada mais tarde: por isso, as contas de {ano} diferem ligeiramente entre as duas.</Info></TituloSeccao>
+      <TituloSeccao id="nom-escreva" fonte="Instituto dos Registos e do Notariado">Escreva um nome<Info sobre="estas contas"><Ler>Escreva um nome e veja quantos bebés o receberam. As caras mostram um em cada quantos, e as barras o lugar do nome em cada ano: quanto mais alta, mais perto do primeiro.</Ler>São todos os nomes próprios dados a bebés registados em Portugal em {ano}, o único ano de que o Instituto dos Registos e do Notariado publicou a lista completa com a contagem. Conta o primeiro nome próprio. Nos outros anos só se conhecem os vinte primeiros (os dez, desde 2024), numa lista tirada mais tarde: por isso, as contas de {ano} diferem ligeiramente entre as duas.</Info></TituloSeccao>
       <p className="nom-quando">Os nomes mais dados têm números até {recente[novo].ate} de {novo}. Para os outros, a última lista completa é a de {ano}.</p>
       <div className="nom-procura" onBlur={(ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) setAberta(false); }}>
         <input ref={caixa} value={texto} onFocus={(ev) => { pedir(); ev.currentTarget.select(); setAberta(true); }} onChange={(ev) => { setTexto(ev.target.value.slice(0, 24)); setAberta(true); setAtivo(-1); pedir(); }} role="combobox" aria-expanded={aberta && propostas.length > 1} aria-controls="nom-propostas" aria-label="Nome próprio" autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="search"

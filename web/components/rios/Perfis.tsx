@@ -3,7 +3,7 @@
 /** Os maiores rios esticados em linha reta, da nascente à foz, com as descidas à mesma escala: nas barragens, a água desce em degraus. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { metros } from "@/lib/relevo";
 import { kmTexto, type RioMaior } from "@/lib/rios";
@@ -17,7 +17,7 @@ export function Perfis({ rios, onSeguir }: { rios: RioMaior[]; onSeguir: (troco:
   const linhas = useMemo(() => l.map((r, i) => { const b = (i + 1) * faixa - 4, n = r.perfil.length - 1, y = (z: number) => b - (Math.min(TOPO, z) / TOPO) * ALTO; return { r, b, d: r.perfil.map((z, k) => `${k ? "L" : "M"}${X(max - r.km + (r.km * k) / n).toFixed(1)} ${y(z).toFixed(1)}`).join(""), y0: y(r.perfil[0]), alto: Math.min(...r.perfil.map(y).filter((_, k) => (r.km * (n - k)) / n / max * L < 24 + r.n.length * 8 + 56)) }; }), [l, L]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className="rio-perfis" aria-labelledby="rio-perfis">
-      <TituloSeccao id="rio-perfis" fonte="Agência Portuguesa do Ambiente e Copernicus">Da nascente à foz<Info sobre="os comprimentos">Os comprimentos medem-se na rede hidrográfica da Agência Portuguesa do Ambiente e contam só o que corre em Portugal ou na fronteira. Podem ser um pouco diferentes dos que se leem noutros sítios, porque cada medição segue as curvas do rio com mais ou menos pormenor. As altitudes são as do modelo Copernicus. A altura está aumentada para se ver.</Info></TituloSeccao>
+      <TituloSeccao id="rio-perfis" fonte="Agência Portuguesa do Ambiente e Copernicus">Da nascente à foz<Info sobre="os comprimentos"><Ler>Cada linha é um rio posto a direito, da nascente, à esquerda, até à foz, à direita. A altura é a altitude: onde desce depressa, o rio corre com força; onde fica raso, corre devagar. O comprimento é o do rio.</Ler>Os comprimentos medem-se na rede hidrográfica da Agência Portuguesa do Ambiente e contam só o que corre em Portugal ou na fronteira. Podem ser um pouco diferentes dos que se leem noutros sítios, porque cada medição segue as curvas do rio com mais ou menos pormenor. As altitudes são as do modelo Copernicus. A altura está aumentada para se ver.</Info></TituloSeccao>
       <p className="rio-entrada">Os maiores rios esticados em linha reta, com a foz à direita. Carregue num para lhe soltar uma gota na nascente.</p>
       <div ref={caixa} className="rio-perfis-caixa">
         <svg width={L} height={A} viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Perfis dos ${l.length} maiores rios, da nascente à foz`}>

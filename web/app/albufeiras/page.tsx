@@ -6,7 +6,7 @@ import { Analise } from "@/components/Analise";
 import { BaciasSemanas } from "@/components/albufeiras/BaciasSemanas";
 import { analiseAlbufeiras } from "@/lib/analiseDia";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { AnoHidrologico, type PontoAno } from "@/components/albufeiras/AnoHidrologico";
 import { Bacias } from "@/components/albufeiras/Bacias";
@@ -90,7 +90,7 @@ export default function Albufeiras() {
         </header>
 
         <section className="ab-heroi" aria-labelledby="ab-total">
-          <h2 id="ab-total" className="sr-only">O total das albufeiras</h2>
+          <h2 id="ab-total" className="sr-only">O total das albufeiras<Info rotulo="Como se lê este gráfico"><Ler>É uma barragem cortada a meio. A altura da água é a parte que está cheia de todas as albufeiras juntas. O tracejado é o nível de há um ano.</Ler></Info></h2>
           <figure className="ab-heroi-figura">
             <Barragem percentagem={ultimo.percentagem} haUmAno={haUmAno} />
             {/* O número flutua à tona da água: o fundo do texto fica na linha da superfície */}
@@ -138,11 +138,9 @@ export default function Albufeiras() {
         <section className="parlamento-seccao" aria-labelledby="ab-bacias">
           <TituloSeccao id="ab-bacias">
             As bacias, de norte a sul
-            <Info sobre="as bacias">
-              Cada tubo é uma bacia hidrográfica, com a percentagem do volume total das suas albufeiras e um traço na média de
+            <Info sobre="as bacias"><Ler>Cada tubo é uma bacia hidrográfica, com a percentagem do volume total das suas albufeiras e um traço na média de
               armazenamento de {mes} desde 1990/91 (nas albufeiras enchidas pela primeira vez depois de outubro de 1990, só a partir
-              daí). O Cávado inclui as ribeiras costeiras. Uma bacia sem dados numa semana fica vazia.
-            </Info>
+              daí). O Cávado inclui as ribeiras costeiras. Uma bacia sem dados numa semana fica vazia.</Ler></Info>
           </TituloSeccao>
           <Bacias bacias={d.bacias} valores={ultimo.bacias} mes={mes} />
           <ul className="ab-bacias-legenda" aria-hidden="true">
@@ -155,8 +153,7 @@ export default function Albufeiras() {
         <section className="parlamento-seccao" aria-labelledby="ab-ano">
           <TituloSeccao id="ab-ano">
             O ano hidrológico
-            <Info sobre="o ano hidrológico">
-              O ano hidrológico vai de 1 de outubro a 30 de setembro: começa com as primeiras chuvas do outono e acaba no fim do verão,
+            <Info sobre="o ano hidrológico"><Ler>A linha azul é este ano e a cinzenta o ano passado, com as mesmas semanas umas por cima das outras. Se a azul vai por cima, há mais água guardada do que havia nessa altura.</Ler>O ano hidrológico vai de 1 de outubro a 30 de setembro: começa com as primeiras chuvas do outono e acaba no fim do verão,
               quando as albufeiras estão mais vazias. Um ponto por boletim semanal; as semanas sem boletim ficam por ligar.
             </Info>
           </TituloSeccao>
@@ -166,7 +163,7 @@ export default function Albufeiras() {
         <section className="parlamento-seccao" aria-labelledby="ab-semanas">
           <TituloSeccao id="ab-semanas">
             Cada bacia, semana a semana
-            <Info sobre="os quadrados">Uma linha por bacia, de norte a sul, e um quadrado por boletim, desde {dataLonga(d.boletins[0].data)}: quanto mais escuro, mais cheias estavam as suas albufeiras, em percentagem da capacidade.</Info>
+            <Info sobre="os quadrados"><Ler>Uma linha por bacia, de norte a sul, e um quadrado por boletim, desde {dataLonga(d.boletins[0].data)}: quanto mais escuro, mais cheias estavam as suas albufeiras, em percentagem da capacidade.</Ler></Info>
           </TituloSeccao>
           <BaciasSemanas datas={d.boletins.map((b) => b.data)} linhas={d.bacias.map((b) => ({ chave: b.id, nome: b.nome, valores: d.boletins.map((x) => x.bacias[b.id]?.atual ?? null), medias: d.boletins.map((x) => x.bacias[b.id]?.media ?? null) }))} />
         </section>
@@ -175,10 +172,8 @@ export default function Albufeiras() {
           <section className="parlamento-seccao" aria-labelledby="ab-classes">
             <TituloSeccao id="ab-classes">
               As albufeiras uma a uma
-              <Info sobre="os escalões">
-                Um quadrado por albufeira monitorizada, pelo escalão da percentagem do seu volume total. O boletim só publica quantas
-                estão em cada escalão.
-              </Info>
+              <Info sobre="os escalões"><Ler>Um quadrado por albufeira monitorizada, pelo escalão da percentagem do seu volume total. O boletim só publica quantas
+                estão em cada escalão.</Ler></Info>
             </TituloSeccao>
             <Classes classes={ultimo.classes} monitorizadas={ultimo.albufeiras_monitorizadas} />
           </section>

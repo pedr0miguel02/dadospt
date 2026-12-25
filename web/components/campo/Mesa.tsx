@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosCampo, num, pct, PRATOS } from "@/lib/campo";
@@ -29,7 +29,7 @@ export function Mesa({ mesa }: Pick<DadosCampo, "mesa">) {
   const mudou = PRATOS.map((p) => { const o = mesa[p.k], i = o.g.findIndex((v) => v !== null), z = em(p.k, fim); return { k: p.k, n: p.n, ano: o.de + i, de: o.g[i]!, ate: z.v }; }).sort((p, q) => q.ate - q.de - (p.ate - p.de));
   return (
     <section className="cmp-heroi" data-fundo="coral" aria-labelledby="cmp-mesa">
-      <TituloSeccao id="cmp-mesa" fonte="INE, balanços de aprovisionamento">Uma mercearia só com o que é nosso<Info sobre="a mercearia">Cada artigo na prateleira é tudo o que Portugal consome desse alimento num ano; está a cores a parte que o país produz, e a sombra é a que vem de fora. É o grau de autoaprovisionamento do INE: a produção a dividir por tudo o que se consome cá, incluindo o que vai para a indústria e para os animais. Não quer dizer que se coma o que se produz, porque se vende e se compra ao mesmo tempo. A carne conta os animais criados cá, mesmo com ração importada.</Info></TituloSeccao>
+      <TituloSeccao id="cmp-mesa" fonte="INE, balanços de aprovisionamento">Uma mercearia só com o que é nosso<Info sobre="a mercearia"><Ler>Cada artigo é tudo o que Portugal consome desse alimento num ano. A parte a cores é a que cá se produz e a sombra é a que vem de fora. Acima de 100 % produz‑se mais do que se gasta.</Ler>Cada artigo na prateleira é tudo o que Portugal consome desse alimento num ano; está a cores a parte que o país produz, e a sombra é a que vem de fora. É o grau de autoaprovisionamento do INE: a produção a dividir por tudo o que se consome cá, incluindo o que vai para a indústria e para os animais. Não quer dizer que se coma o que se produz, porque se vende e se compra ao mesmo tempo. A carne conta os animais criados cá, mesmo com ração importada.</Info></TituloSeccao>
       <p className="cmp-entrada">Se as fronteiras fechassem, o pão quase desaparecia e o azeite sobrava.</p>
       <div className="cmp-comandos"><Seletor legenda="Na loja" valor={tudo ? "t" : "n"} onMudar={(v) => setTudo(v === "t")} opcoes={[{ valor: "n", rotulo: "Só o que é nosso" }, { valor: "t", rotulo: "Tudo o que consumimos", curto: "Tudo o que há" }]} /><Correr anos={anos} k={j} setK={setJ} ms={420} /></div>
       <div className="cmp-mesa">

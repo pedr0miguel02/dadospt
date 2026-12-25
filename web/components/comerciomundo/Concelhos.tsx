@@ -21,7 +21,7 @@ export function Concelhos({ ano, concelhos, produtos, nomes, situado, fonte }: {
   const lugar = Object.values(concelhos).filter((y) => y.exp > x.exp).length + 1;
   return (
     <section className="vc-concelhos" aria-labelledby="vc-concelhos">
-      <TituloSeccao id="vc-concelhos">O que cada concelho mais vende ao mundo</TituloSeccao>
+      <TituloSeccao id="vc-concelhos" ler={<>A cor de cada concelho é a família do produto que ele mais vende ao estrangeiro. Escolha um concelho para ver o código de barras das vendas dele: cada barra é um produto e a largura é o valor.</>}>O que cada concelho mais vende ao mundo</TituloSeccao>
       <p className="ep-abre vc-abre">A cor é a do produto que mais se exporta em cada um. Em {conta[0][1]} concelhos é {({ comida: "comida, bebida ou tabaco", moda: "roupa, calçado ou têxteis", metais: "metal, pedra, vidro ou cerâmica", floresta: "papel, cortiça, madeira ou móveis" } as Record<string, string>)[conta[0][0]] ?? SETORES[conta[0][0]].nome.toLowerCase()}.<Info sobre="os concelhos">O INE conta as exportações no concelho da sede da empresa, e não no da fábrica: por isso Lisboa aparece com os combustíveis refinados em Sines. {Math.round(situado * 100)} de cada 100 euros exportados têm concelho; o resto é de empresas sem sede em Portugal. Quando um produto é de tão poucas empresas que as identificava, o INE não o publica.</Info></p>
       <div className="vc-terra">
         <MapaValores valores={valores} cor={(v) => SETORES[CHAVES[v]].cor} escolhido={c} aoEscolher={(k) => { setC(k); setPid(null); }} rotulo="Mapa do produto mais exportado em cada concelho" dica={(k) => { const y = concelhos[k]; return y?.fam[0] ? `${produtos[y.fam[0][0]].nome}, ${curtos(y.fam[0][1])}` : "Sem exportações publicadas"; }}

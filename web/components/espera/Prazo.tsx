@@ -3,7 +3,7 @@
 /** Quanto é que a lei deixa esperar: escolhe-se o cuidado, a doença e a prioridade, e o prazo aparece num calendário a partir de hoje, ao lado do que a ERS mediu. */
 import { useEffect, useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -20,7 +20,7 @@ export function Prazo() {
   const meses = useMemo(() => { const a = new Date(base); return Array.from({ length: 7 }, (_, m) => { const x = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + m, 1)); return { x, n: new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(), s: (x.getUTCDay() + 6) % 7 }; }); }, [base]);
   return (
     <section className="esp-prazo" data-fundo="ceu" aria-labelledby="esp-lei">
-      <TituloSeccao id="esp-lei" fonte="Portaria n.º 153/2017, na redação em vigor, e Entidade Reguladora da Saúde">Quanto se pode esperar<Info sobre="os prazos">São os tempos máximos de resposta garantidos no SNS, em dias seguidos, fixados na Portaria n.º 153/2017, de 4 de maio, com as mudanças que a Portaria n.º 137/2026/1 fez em abril de 2026. Na consulta, contam a partir do pedido do médico. A prioridade é decidida pelo hospital. Os dias que metade das pessoas esperou são a mediana das consultas e cirurgias feitas no primeiro semestre de 2026, calculada pela Entidade Reguladora da Saúde.</Info></TituloSeccao>
+      <TituloSeccao id="esp-lei" fonte="Portaria n.º 153/2017, na redação em vigor, e Entidade Reguladora da Saúde">Quanto se pode esperar<Info sobre="os prazos"><Ler>Escolha o cuidado, a doença e a prioridade. No calendário, os dias a azul são o prazo que a lei dá a contar de hoje, e o vermelho é o último. O dia com contorno é quando metade das pessoas já foi atendida.</Ler>São os tempos máximos de resposta garantidos no SNS, em dias seguidos, fixados na Portaria n.º 153/2017, de 4 de maio, com as mudanças que a Portaria n.º 137/2026/1 fez em abril de 2026. Na consulta, contam a partir do pedido do médico. A prioridade é decidida pelo hospital. Os dias que metade das pessoas esperou são a mediana das consultas e cirurgias feitas no primeiro semestre de 2026, calculada pela Entidade Reguladora da Saúde.</Info></TituloSeccao>
       <div className="esp-lei">
         <div className="esp-lei-lado">
           <Seletor legenda="Cuidado" valor={c} onMudar={(v) => setC(v as Cuidado)} opcoes={[{ valor: "consulta", rotulo: "Primeira consulta" }, { valor: "cirurgia", rotulo: "Cirurgia" }]} />

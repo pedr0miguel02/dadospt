@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Rolo } from "@/components/Rolo";
@@ -21,7 +21,7 @@ export function Respira({ meses, lugares, base, caixas, vista }: { meses: string
   const calor = Math.max(0, Math.cos(((m - 7) / 12) * 2 * Math.PI));
   return (
     <section className="tur-respira" data-fundo="azul" aria-labelledby="tur-meses">
-      <TituloSeccao id="tur-meses">Enche no verão, esvazia no inverno<Info sobre="este mapa">Cada círculo é um concelho e a área é o número de noites dormidas nesse mês nos estabelecimentos de alojamento turístico, por portugueses e estrangeiros. Os concelhos com poucos estabelecimentos têm os números protegidos por segredo estatístico em alguns meses e desaparecem do mapa. O último mês ainda é provisório.</Info></TituloSeccao>
+      <TituloSeccao id="tur-meses">Enche no verão, esvazia no inverno<Info sobre="este mapa"><Ler>Quanto maior o círculo, mais noites se dormiram nesse concelho nesse mês. Mova a barra ou carregue em tocar para ver os meses passarem. As colunas são os doze meses do concelho escolhido, com o mês do mapa a amarelo.</Ler>Cada círculo é um concelho e a área é o número de noites dormidas nesse mês nos estabelecimentos de alojamento turístico, por portugueses e estrangeiros. Os concelhos com poucos estabelecimentos têm os números protegidos por segredo estatístico em alguns meses e desaparecem do mapa. O último mês ainda é provisório.</Info></TituloSeccao>
       <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={330} rotulo="Mês" />
       <div className="tur-respira-corpo">
         <MapaZoom vista={vista} max={9} role="group" aria-label={`Noites dormidas em cada concelho em ${mesLongo(meses[k])}`}>

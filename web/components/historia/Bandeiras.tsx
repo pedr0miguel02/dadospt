@@ -3,7 +3,7 @@
 /** As bandeiras do país, uma a uma, ao vento: o pano é desenhado às tiras num canvas e a nova entra pelo lado do mastro. */
 import { useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { BANDEIRAS, HOJE } from "@/lib/historia";
 
@@ -38,7 +38,7 @@ export function Bandeiras() {
   }, []);
   return (
     <section className="hb" data-fundo="ceu" aria-labelledby="hb-titulo">
-      <TituloSeccao id="hb-titulo" fonte="Presidência da República, símbolos nacionais">As bandeiras<Info sobre="estes desenhos">Foram desenhados para esta página a partir das descrições das armas do reino. Até ao fim do século XV eram as armas do rei, num pano quadrado, e não uma bandeira do país como hoje se entende. Os escudos antigos mudavam de desenho para desenho: o número de castelos só se fixou em sete no fim do século XVI, e os anos de mudança são os que se costumam dar. A atual foi aprovada pelo decreto de 19 de junho de 1911, publicado no Diário do Governo n.º 141.</Info></TituloSeccao>
+      <TituloSeccao id="hb-titulo" fonte="Presidência da República, símbolos nacionais">As bandeiras<Info sobre="estes desenhos"><Ler>As bandeiras estão por ordem, da mais antiga à de hoje. Toque numa para a ver hasteada e ler o que mudou.</Ler>Foram desenhados para esta página a partir das descrições das armas do reino. Até ao fim do século XV eram as armas do rei, num pano quadrado, e não uma bandeira do país como hoje se entende. Os escudos antigos mudavam de desenho para desenho: o número de castelos só se fixou em sete no fim do século XVI, e os anos de mudança são os que se costumam dar. A atual foi aprovada pelo decreto de 19 de junho de 1911, publicado no Diário do Governo n.º 141.</Info></TituloSeccao>
       <div className="hb-corpo">
         <canvas ref={tela} className="hb-pano" role="img" aria-label={`A bandeira de ${b.a}: ${b.t}`} />
         <div className="hb-texto" key={b.a} aria-live="polite"><p>{b.a} a {fim ?? "hoje"}</p><h3>{b.t}</h3><p className="hb-quem">{b.q}</p><p>{b.x}</p><p className="hb-tempo"><b>{(fim ?? HOJE) - b.a} anos</b></p></div>

@@ -82,7 +82,7 @@ export function RioParlamentos({ eleicoes, canais }: { eleicoes: EleicaoRio[]; c
           onPointerDown={(ev) => { escolher(ev); if (ev.pointerType !== "mouse") (ev.target as Element).setPointerCapture?.(ev.pointerId); }} onPointerMove={(ev) => { if (ev.pointerType === "mouse" || ev.buttons) escolher(ev); }}>
           {canais.map((c, j) => <path key={c.id} d={correntes[j]} style={{ fill: c.cor }} />)}
           <rect className="rpl-luz" x={0} y={topo} width={plano * 2} height={base - topo} style={{ transform: `translateX(${f1(x(k) - plano)}px)` }} />
-          {eleicoes.map((z, i) => ((n - 1 - i) % saltos === 0 || i === k) && !(i !== k && Math.abs(i - k) < saltos && saltos > 1) && <text key={z.ano + i} x={x(i)} y={A - 10} textAnchor="middle" data-atual={i === k || undefined}>{estreito || passo < 40 ? `’${z.ano.slice(2)}` : z.ano}</text>)}
+          {eleicoes.map((z, i) => ((n - 1 - i) % saltos === 0 || i === k) && !(i !== k && Math.abs(i - k) < saltos && saltos > 1) && <text key={z.ano + i} x={Math.min(x(i), L - 13)} y={A - 10} textAnchor="middle" data-atual={i === k || undefined}>{estreito || passo < 40 ? `’${z.ano.slice(2)}` : z.ano}</text>)}
         </svg>
         <Correr anos={eleicoes.map((z) => z.ano)} k={k} setK={mudar} ms={1500} rotulo="Eleição" />
       </div>

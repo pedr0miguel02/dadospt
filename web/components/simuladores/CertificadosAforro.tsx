@@ -9,6 +9,7 @@ import { numero } from "@/lib/formato";
 import { certificadosAforro } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
+import { ComoLer } from "@/components/Info";
 
 const euros = (v: number, c = 0) => `${numero(v, c)} €`;
 
@@ -62,7 +63,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
       </div>
       {valido && (
           <figure className="smt-aforro smt-largo" ref={caixa}>
-            <figcaption><span><i data-v="capital" />O que pôs</span><span><i data-v="valor" />Juros sem o IRS, mais escuros com mais prémio</span><span><i data-v="precos" />O que era preciso para acompanhar os preços</span></figcaption>
+            <figcaption><span><i data-v="capital" />O que pôs</span><span><i data-v="valor" />Juros sem o IRS, mais escuros com mais prémio</span><span><i data-v="precos" />O que era preciso para acompanhar os preços</span><ComoLer>Cada coluna é um ano. Em baixo está o dinheiro que pôs e por cima os juros já ganhos. Se a coluna passa a linha tracejada, o dinheiro cresceu mais do que os preços; se fica abaixo, compra menos do que no início.</ComoLer></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="img" aria-label={anos.map((x) => `Ano ${x.ano}: ${euros(x.valor)}`).join("; ")} onPointerDown={escolher} onPointerMove={(e) => e.buttons && escolher(e)}>
               {anos.map((x) => (
                 <g key={x.ano} data-ativo={x.ano === ano || undefined} data-dica={`Ano ${x.ano}: ${euros(x.valor)}\nTaxa de ${numero(x.taxa, 2)} % (${x.premio ? `${numero(base, 2)} + ${numero(x.premio, 2)} de prémio` : "sem prémio"}), ${euros(x.juros)} de juros no ano`}>

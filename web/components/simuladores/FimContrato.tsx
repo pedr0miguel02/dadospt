@@ -10,6 +10,7 @@ import { numero } from "@/lib/formato";
 import { compensacao, type FimContrato as Tipo } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
+import { ComoLer } from "@/components/Info";
 
 const euros = (v: number, c = 2) => `${numero(v, c)} €`;
 const data = (iso: string) => { const [a, m, d] = iso.split("-").map(Number); return `${d} ${["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."][m - 1]} ${a}`; };
@@ -64,7 +65,7 @@ export function SimuladorFimContrato({ hoje }: { hoje: string }) {
       </div>
       {r && (
           <figure className="smt-degraus smt-largo" ref={caixa}>
-            <figcaption>Dias de salário por cada ano de contrato. A área de cada bloco é o que esse período vale.</figcaption>
+            <figcaption>Dias de salário por cada ano de contrato. A área de cada bloco é o que esse período vale.<ComoLer>A lei mudou ao longo dos anos e cada bloco é um período com a sua regra. A largura é o tempo de contrato nesse período e a altura os dias de salário por cada ano. Um bloco baixo e largo pode valer mais do que um alto e estreito.</ComoLer></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="img" aria-label={degraus.map((d) => `${d.nome}: ${d.dias} dias por ano, ${euros(d.valor)}`).join("; ")}>
               {degraus.map((d, i) => {
                 const h = (d.dias / max) * (B - 26);

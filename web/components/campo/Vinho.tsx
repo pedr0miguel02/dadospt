@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -20,7 +20,7 @@ export function Vinho({ d, nomes }: { d: DadosCampo["vinho"]; nomes: Record<stri
   const partes = [["Tinto e rosado", "#8c1c3f", d.tipos.tinto], ["Branco", "#e6cf72", d.tipos.branco], ["Licoroso, como o Porto", "#4a1410", d.tipos.licoroso]] as const; let y = 208;
   return (
     <section className="cmp-vinho" aria-labelledby="cmp-adega">
-      <TituloSeccao id="cmp-adega" fonte="INE, com dados do Instituto da Vinha e do Vinho">O vinho de cada concelho<Info sobre="o vinho">O vinho declarado pelos produtores ao Instituto da Vinha e do Vinho, publicado pelo INE, no concelho onde foi feito e não onde estava a vinha. Por isso, os concelhos com grandes adegas cooperativas aparecem em cima. Uma garrafa são 0,75 litros.</Info></TituloSeccao>
+      <TituloSeccao id="cmp-adega" fonte="INE, com dados do Instituto da Vinha e do Vinho">O vinho de cada concelho<Info sobre="o vinho"><Ler>No mapa, quanto mais escuro o concelho, mais vinho se fez lá. As barras são os sete que mais fazem. A garrafa enche‑se com a parte de tinto, branco e licoroso de todo o país.</Ler>O vinho declarado pelos produtores ao Instituto da Vinha e do Vinho, publicado pelo INE, no concelho onde foi feito e não onde estava a vinha. Por isso, os concelhos com grandes adegas cooperativas aparecem em cima. Uma garrafa são 0,75 litros.</Info></TituloSeccao>
       <div className="cmp-escolha"><ListaPendente rotulo="Concelho" valor={c} onMudar={setC} procurar opcoes={Object.entries(nomes).sort((a, b) => a[1].localeCompare(b[1], "pt")).map(([x, n]) => ({ valor: x, rotulo: n }))} /><Correr anos={d.anos} k={k} setK={setK} ms={700} /></div>
       <div className="cmp-vinho-corpo">
         <MapaValores valores={valores} cor={(x) => TONS[LIMITES.filter((l) => x >= l).length]} escolhido={c} aoEscolher={setC} rotulo={`Vinho feito em cada concelho em ${d.anos[k]}`} dica={(_, x) => (x === null ? "Sem vinho declarado" : `${quantas(x)} garrafas em ${d.anos[k]}`)}

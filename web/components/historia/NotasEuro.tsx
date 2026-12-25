@@ -3,7 +3,7 @@
 /** As notas de euro: um rio da nascente ao mar, com um valor em cada curva. Escolhe-se um e veem-se as três gerações dessa nota, a próxima incluída. */
 import { useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { EUROS } from "@/lib/historiaNotas";
 
@@ -26,7 +26,7 @@ export function NotasEuro() {
   const [i, setI] = useState(3), [de, setDe] = useState(0), [viradas, setViradas] = useState([false, false, false]), n = EUROS[i], todas = viradas.every(Boolean), virar = (j: number) => setViradas(viradas.map((x, z) => (z === j ? !x : x)));
   return (
     <section className="hn-euro" data-fundo="ceu" aria-labelledby="hn-euro-titulo" style={{ "--cor": COR[n.v] } as React.CSSProperties}>
-      <TituloSeccao id="hn-euro-titulo" fonte="Banco Central Europeu">As notas de euro, das janelas às aves<Info sobre="as notas de euro">As imagens são do Banco Central Europeu. As das duas séries em circulação trazem a palavra «specimen» porque é assim que o BCE permite mostrá-las. Têm na frente janelas e pórticos e no verso pontes, de um estilo da arquitetura europeia para cada valor, mas nenhum desses edifícios existe. A série Europa chama-se assim pelo retrato da princesa da mitologia grega na marca de água e no holograma. O desenho da próxima série, «Rios e aves», é do Atelier Goppel‑Toperngpong e foi escolhido entre dez propostas, depois de um inquérito com quase dez milhões de respostas. Ainda vai ser afinado antes de se imprimir. Todas as notas de euro continuam a valer.</Info></TituloSeccao>
+      <TituloSeccao id="hn-euro-titulo" fonte="Banco Central Europeu">As notas de euro, das janelas às aves<Info sobre="as notas de euro"><Ler>Cada nota está no sítio do rio que lhe calhou, da nascente ao mar. Toque numa para ver a nova e as duas que ainda circulam.</Ler>As imagens são do Banco Central Europeu. As das duas séries em circulação trazem a palavra «specimen» porque é assim que o BCE permite mostrá-las. Têm na frente janelas e pórticos e no verso pontes, de um estilo da arquitetura europeia para cada valor, mas nenhum desses edifícios existe. A série Europa chama-se assim pelo retrato da princesa da mitologia grega na marca de água e no holograma. O desenho da próxima série, «Rios e aves», é do Atelier Goppel‑Toperngpong e foi escolhido entre dez propostas, depois de um inquérito com quase dez milhões de respostas. Ainda vai ser afinado antes de se imprimir. Todas as notas de euro continuam a valer.</Info></TituloSeccao>
       <p className="hn-frase">As notas com aves foram escolhidas a <b>14 de dezembro de 2026</b> e só chegam às carteiras no início da década de 2030. Contam a viagem de um rio, da nascente ao mar.</p>
       <div className="hn-rio">
         <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">

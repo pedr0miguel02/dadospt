@@ -12,7 +12,7 @@ const Placa = ({ l, nome, sobe }: { l: Mudanca[]; nome: string; sobe: boolean })
 export function Rotas({ subiram, desceram, ano, fonte }: { subiram: Mudanca[]; desceram: Mudanca[]; ano: number; fonte: React.ReactNode }) {
   return (
     <section className="vo-rotas" aria-labelledby="vo-rotas">
-      <TituloSeccao id="vo-rotas">Quem ganhou e quem perdeu desde 2019</TituloSeccao>
+      <TituloSeccao id="vo-rotas" ler={<>Cada linha é uma rota. À esquerda, as que hoje levam mais gente do que em 2019; à direita, as que levam menos. Por baixo do nome estão os passageiros nos dois anos.</>}>Quem ganhou e quem perdeu desde 2019</TituloSeccao>
       <p className="vo-abre">A diferença de passageiros entre 2019, o último ano antes da pandemia, e {ano}.<Info sobre="as ligações">Uma ligação junta todos os aeroportos da mesma cidade. Só entram as que têm passageiros publicados nos dois anos: quando uma falta, pode ter acabado ou ser pequena de mais para a tabela do Eurostat.</Info></p>
       <div className="vo-duas"><Placa l={subiram} nome="Mais passageiros" sobe /><Placa l={desceram} nome="Menos passageiros" sobe={false} /></div>
       <p className="org-fonte">{fonte}</p>

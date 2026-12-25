@@ -12,7 +12,7 @@ import { numero, numeroComSinal } from "@/lib/formato";
 import { planoCredito, prestacaoCredito } from "@/lib/simuladoresCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { GraficoBarras } from "./GraficoBarras";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
@@ -277,7 +277,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
 
       {plano && tan !== null && (
         <section className="sim-secao" aria-labelledby="sim-plano">
-          <h2 id="sim-plano">Como se paga o empréstimo</h2>
+          <h2 id="sim-plano">Como se paga o empréstimo<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano do empréstimo e a altura é o que se paga nesse ano. A azul está o que abate à dívida e a vermelho os juros. No princípio pagam‑se mais juros e com o tempo passa a pagar‑se mais dívida.</Ler></Info></h2>
           <p className="sim-sub">
             Com a mesma taxa até ao fim: no início, a maior parte da prestação são juros; com o tempo, passa a ser capital.
           </p>

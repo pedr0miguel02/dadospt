@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosCentrais, type TipoCentral, TIPOS_CENTRAL } from "@/lib/geologiaTipos";
@@ -38,7 +38,7 @@ function Mapa({ d }: { d: DadosCentrais }) {
   const [caixa, W] = useLargura<HTMLDivElement>(560), A = 150, w = W / anos.length, mv = Math.max(...porAno.map((x) => x[0])), ms = Math.max(...porAno.map((x) => x[1]));
   return (
     <section aria-labelledby="cee-mapa">
-      <TituloSeccao id="cee-mapa">{`As centrais licenciadas até ${ano}`}<Info sobre="este mapa">Cada ponto pequeno é um aerogerador; os outros são centrais, ou blocos de painéis das centrais grandes. O ano é o da licença de exploração ou, se não estiver registada, o da licença de produção; as centrais sem nenhuma das datas só entram no último ano. O cadastro não traz as centrais a gás natural nem os painéis dos telhados, e pode conservar aerogeradores antigos que já foram trocados. Só o Continente.</Info></TituloSeccao>
+      <TituloSeccao id="cee-mapa">{`As centrais licenciadas até ${ano}`}<Info sobre="este mapa"><Ler>Cada ponto é uma central, e nos parques eólicos é uma torre. A cor é a fonte de energia. Mova a barra para as ver aparecer ano a ano. As colunas são quantas se licenciaram em cada ano.</Ler>Cada ponto pequeno é um aerogerador; os outros são centrais, ou blocos de painéis das centrais grandes. O ano é o da licença de exploração ou, se não estiver registada, o da licença de produção; as centrais sem nenhuma das datas só entram no último ano. O cadastro não traz as centrais a gás natural nem os painéis dos telhados, e pode conservar aerogeradores antigos que já foram trocados. Só o Continente.</Info></TituloSeccao>
       <div className="cee-duas">
         <PontosMapa pontos={pontos} camadas={camadas} rotulo={`Centrais elétricas licenciadas até ${ano}`} dica={(i) => { const p = d.pontos[i], x = d.centrais[p[2]]; return `${x.n}\n${TIPOS_CENTRAL[x.t].um}${x.l ? `, ${x.l}` : ""}${x.mw ? `\n${mw(x.mw)} instalados` : ""}${p[3] ? `\nLicença de ${p[3]}` : ""}${!x.funciona && x.t === "solar" ? "\nSem licença de exploração registada" : ""}`; }} />
         <div>
@@ -65,7 +65,7 @@ function Rotores({ d }: { d: DadosCentrais }) {
   const esc = useMemo(() => { let a = 0.05, b = 6; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (grupos.every((g) => ocupa(g, m) <= W)) a = m; else b = m; } return a; }, [W, l]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section aria-labelledby="cee-rotores">
-      <TituloSeccao id="cee-rotores">Os aerogeradores cresceram<Info sobre="os rotores">Os rotores estão à escala uns dos outros. Cada um é o do meio entre os licenciados nesses anos: metade tem pás maiores e metade tem pás mais pequenas. O diâmetro é o dobro do raio das pás que está no cadastro.</Info></TituloSeccao>
+      <TituloSeccao id="cee-rotores">Os aerogeradores cresceram<Info sobre="os rotores"><Ler>Os rotores estão à escala uns dos outros. Cada um é o do meio entre os licenciados nesses anos: metade tem pás maiores e metade tem pás mais pequenas. O diâmetro é o dobro do raio das pás que está no cadastro.</Ler></Info></TituloSeccao>
       <div ref={caixa} className="cee-rotores">
         {grupos.map((g, gi) => { let x = (W - ocupa(g, esc)) / 2; const rmax = Math.max(...g.map((q) => q.r)) * esc, H = rmax * 2 + 58; return (
           <svg key={gi} data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Diâmetro dos rotores em cada período">
@@ -87,7 +87,7 @@ function PorConcelho({ d, concelhos }: { d: DadosCentrais; concelhos: { nome: st
   const barras = (t: string, g: { nome: string; v: number }[], f: (v: number) => string, cor: string) => <figure><figcaption>{t}</figcaption><ol>{g.map((q) => <li key={q.nome}><button type="button" aria-pressed={q.nome === con} onClick={() => setCon(q.nome)}><span>{q.nome}</span><i><em style={{ width: `${(q.v / g[0].v) * 100}%`, background: cor }} /></i><b>{f(q.v)}</b></button></li>)}</ol></figure>;
   return (
     <section aria-labelledby="cee-concelho">
-      <TituloSeccao id="cee-concelho">{`As centrais ${emLugar(con)}`}<Info sobre="as centrais de cada concelho">Uma central que ocupa mais de um concelho conta em todos. A área solar é a dos blocos de painéis, em hectares, e inclui as centrais que ainda não têm licença de exploração. A potência é a instalada, em MVA, quando está no cadastro.</Info></TituloSeccao>
+      <TituloSeccao id="cee-concelho">{`As centrais ${emLugar(con)}`}<Info sobre="as centrais de cada concelho"><Ler>Cada barra é um concelho: à esquerda, os que têm mais aerogeradores; à direita, os que têm mais painéis. Por baixo está a lista das centrais do concelho escolhido.</Ler>Uma central que ocupa mais de um concelho conta em todos. A área solar é a dos blocos de painéis, em hectares, e inclui as centrais que ainda não têm licença de exploração. A potência é a instalada, em MVA, quando está no cadastro.</Info></TituloSeccao>
       <div className="cee-topos">{barras("Mais aerogeradores", topo, n0, TIPOS_CENTRAL.eolica.cor)}{barras("Mais área de painéis solares licenciada", sol, (v) => `${n0(v)} ha`, TIPOS_CENTRAL.solar.cor)}</div>
       <label className="cee-lugar" data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => setCon(e.target.value)}>{porNome.map((c) => <option key={c.nome} value={c.nome}>{c.nome}</option>)}</select></label>
       <ul className="cee-lista" aria-live="polite">{l.slice(0, 24).map(({ i, c }) => <li key={i}><i style={{ background: TIPOS_CENTRAL[c.t].cor }} /><div><b>{c.n}</b><span>{TIPOS_CENTRAL[c.t].um}{c.sub === "Mini-hidrica" ? ", mini-hídrica" : c.sub === "GasNatural" ? ", a gás natural" : ""}{aero.get(i) ? `, ${n0(aero.get(i)!)} aerogerador${aero.get(i) === 1 ? "" : "es"}` : ""}{c.mw ? `, ${mw(c.mw)}` : ""}{c.exp ?? c.lic ? `, ${c.exp ?? c.lic}` : ""}</span>{c.q && <small>{c.q}</small>}</div></li>)}</ul>

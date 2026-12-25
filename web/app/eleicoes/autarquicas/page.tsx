@@ -55,7 +55,7 @@ export default async function PaginaAutarquicas() {
         )}
         {ultima && penultima && (
           <section className="ele-seccao mud-seccao" aria-labelledby="ele-mudancas">
-            <TituloSeccao base="" id="ele-mudancas">As câmaras que mudaram de mãos em {ultima.data.slice(0, 4)}</TituloSeccao>
+            <TituloSeccao base="" id="ele-mudancas" ler={<>Cada linha é uma passagem: o partido que tinha a câmara, a seta e o que a ganhou. O número são as câmaras em que isso aconteceu, com os nomes ao lado.</>}>As câmaras que mudaram de mãos em {ultima.data.slice(0, 4)}</TituloSeccao>
             <MudancasCamaras antes={penultima} agora={ultima} concelhos={lista} />
           </section>
         )}

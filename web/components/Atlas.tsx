@@ -10,7 +10,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import Link from "@/components/Ligacao";
 import { Nuvem3D } from "@/components/graficos/Nuvem3D";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -162,7 +162,7 @@ export function Atlas({ indicadores, concelhos, x0, y0, z0 }: { indicadores: Ind
     <section className="atlas" aria-labelledby="atlas-cruzar">
       {ideias.length > 0 && <p className="atlas-ideias" data-sem-imagem><span>Para começar</span>{ideias.map(([n, a, b, c]) => <button key={n} type="button" aria-pressed={ix === a && iy === b} onClick={() => { setIx(a); setIy(b); setIz(c); }}>{n}</button>)}</p>}
       <TituloSeccao id="atlas-cruzar">{IX.nome} e {minuscula(IY.nome)}{juntos === null ? "" : juntos >= 0.6 ? ": costumam subir juntos" : juntos >= 0.3 ? ": sobem juntos, mas com muitas exceções" : juntos <= -0.6 ? ": quando um sobe, o outro costuma descer" : juntos <= -0.3 ? ": quando um sobe, o outro tende a descer" : ": um diz pouco sobre o outro"}
-        <Info sobre="este gráfico">Cada ponto é um concelho. A frase compara a ordem dos concelhos nos dois indicadores (correlação de Spearman): «costumam» quando é quase sempre assim, «tendem» ou «com muitas exceções» quando é só uma tendência. Andarem juntos não quer dizer que um seja a causa do outro. As linhas a tracejado marcam o concelho do meio em cada eixo.</Info></TituloSeccao>
+        <Info sobre="este gráfico"><Ler>Cada ponto é um concelho. Para a direita, os que têm mais de uma coisa; para cima, os que têm mais da outra. Se os pontos sobem todos da esquerda para a direita, as duas andam juntas; se estão espalhados, não há ligação. As linhas a tracejado são o valor do meio de cada uma.</Ler>Cada ponto é um concelho. A frase compara a ordem dos concelhos nos dois indicadores (correlação de Spearman): «costumam» quando é quase sempre assim, «tendem» ou «com muitas exceções» quando é só uma tendência. Andarem juntos não quer dizer que um seja a causa do outro. As linhas a tracejado marcam o concelho do meio em cada eixo.</Info></TituloSeccao>
       <div className="atlas-modo" data-sem-imagem><Seletor legenda="Desenho" valor={tres ? "3" : "2"} onMudar={(v) => { setTres(v === "3"); setSobre(null); }} opcoes={[{ valor: "2", rotulo: "Dois indicadores" }, { valor: "3", rotulo: "Três, em 3D" }]} /></div>
       <div className={`atlas-escolhas${tres ? " tres" : ""}`} data-sem-imagem>
         <ListaPendente rotulo="Na horizontal" opcoes={opcoes} valor={ix} onMudar={setIx} procurar />

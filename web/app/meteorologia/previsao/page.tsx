@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { IndiceUv } from "@/components/meteorologia/IndiceUv";
 import { PainelTempo } from "@/components/meteorologia/PainelTempo";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -52,8 +52,7 @@ export default async function Previsao() {
             <TituloSeccao id="mt-uv">
               <IconeTema tema="sol" tamanho={28} classe="titulo-icone" />
               Índice ultravioleta
-              <Info sobre="o índice ultravioleta">
-                O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha; no mapa,
+              <Info sobre="o índice ultravioleta"><Ler>Quanto mais comprida e mais escura a barra, mais forte está o sol. A partir de 3 já convém proteger a pele, e a partir de 8 a proteção tem de ser reforçada.</Ler>O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha; no mapa,
                 o valor mais alto de cada distrito ou região. As classes são as da Organização Mundial da Saúde: a partir de 3 recomenda-se
                 proteção e, a partir de 8, proteção reforçada.
               </Info>

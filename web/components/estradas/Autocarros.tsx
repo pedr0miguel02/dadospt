@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -42,7 +42,7 @@ export function Autocarros({ anos, dims }: Pick<DadosEstradas, "anos" | "dims">)
   const pior = montes.reduce((p, o) => (o.n > p.n ? o : p));
   return (
     <section className="est-heroi" data-fundo="marinho" aria-labelledby="est-autocarros">
-      <TituloSeccao id="est-autocarros">Um autocarro por mês<Info sobre="estas contas">Cada lugar é uma pessoa que morreu num acidente de viação, no local ou nos 30 dias seguintes, em todo o país. É a conta que a União Europeia usa para comparar países. Os autocarros são só uma maneira de mostrar a quantidade: não quer dizer que as pessoas seguissem num autocarro. Por segredo estatístico, a ANSR não divulga alguns números pequenos: esses grupos aparecem juntos.</Info></TituloSeccao>
+      <TituloSeccao id="est-autocarros">Um autocarro por mês<Info sobre="estas contas"><Ler>Cada autocarro é um mês, ou outro grupo escolhido nos botões, e cada lugar ocupado é uma pessoa que morreu na estrada. Quanto mais comprido o autocarro, mais mortes.</Ler>Cada lugar é uma pessoa que morreu num acidente de viação, no local ou nos 30 dias seguintes, em todo o país. É a conta que a União Europeia usa para comparar países. Os autocarros são só uma maneira de mostrar a quantidade: não quer dizer que as pessoas seguissem num autocarro. Por segredo estatístico, a ANSR não divulga alguns números pequenos: esses grupos aparecem juntos.</Info></TituloSeccao>
       <p className="est-total" aria-live="polite"><b><Rolo texto={num(total)} sempre /></b><span>pessoas morreram nas estradas portuguesas em {anos[k]}. São {num(total / 12)} por mês, tantas quantas cabem num autocarro.</span></p>
       <div className="est-comandos"><Seletor legenda="Juntar por" valor={String(g)} onMudar={(v) => setG(Number(v))} opcoes={[{ valor: "-1", rotulo: "Mês" }, ...GRUPOS.map((o, i) => ({ valor: String(i), rotulo: o.n, curto: o.curto }))]} /><Correr anos={anos} k={k} setK={setK} ms={1900} /></div>
       <div className="est-estrada" ref={ref} style={{ height: H, "--s": `${f1(s)}px` } as React.CSSProperties}><div key={g}>

@@ -71,12 +71,12 @@ export function ApoiosAno({ anos, inicial }: { anos: ResumoAno[]; inicial: AnoAp
         </div>
       </section>
       <section aria-labelledby="apo-quem" className={d ? undefined : "apo-espera"}>
-        <TituloSeccao id="apo-quem">Quem dá, em {visto.ano}</TituloSeccao>
+        <TituloSeccao id="apo-quem" ler={<>Cada retângulo grande é uma entidade que dá apoios e a área é o dinheiro. Os de dentro são os apoios maiores dela.</>}>Quem dá, em {visto.ano}</TituloSeccao>
         <Blocos key={visto.ano} blocos={blocos} formatar={euros} rotulo="Entidades públicas, pelo valor dos apoios que deram" aberto={aberto} aoAbrir={setAberto} />
       </section>
       <section aria-labelledby="apo-recebe" className={d ? undefined : "apo-espera"}>
         <div className="apo-cabeca">
-          <TituloSeccao id="apo-recebe">{lista === "recebe" ? "Quem mais recebe" : "Os maiores apoios"}, em {visto.ano}</TituloSeccao>
+          <TituloSeccao id="apo-recebe" ler={<>Cada barra é uma entidade e o comprimento é o que recebeu nesse ano.</>}>{lista === "recebe" ? "Quem mais recebe" : "Os maiores apoios"}, em {visto.ano}</TituloSeccao>
           <Seletor legenda="Mostrar" valor={lista} onMudar={(v) => { setLista(v as "recebe" | "maiores"); setMais(false); }} opcoes={[{ valor: "recebe", rotulo: "Por entidade" }, { valor: "maiores", rotulo: "Apoio a apoio" }]} />
         </div>
         <ol className="din-lista larga">

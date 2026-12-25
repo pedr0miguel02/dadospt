@@ -166,7 +166,7 @@ export default function Semana() {
 
         {destaques.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-destaques">
-            <TituloSeccao id="semana-destaques">Em destaque</TituloSeccao>
+            <TituloSeccao id="semana-destaques" ler={<>O cartão mostra o valor mais recente e quanto mudou, e a linha mostra os últimos anos. «Melhorou» e «piorou» dizem se a mudança é boa ou má, e não se o número subiu ou desceu.</>}>Em destaque</TituloSeccao>
             <ol className="momento-grelha semana-destaques">
               {destaques.map((n, j) => (
                 <li key={n.r.slug}>

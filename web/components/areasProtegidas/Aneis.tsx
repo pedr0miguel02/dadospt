@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Area, areaTexto, GRUPOS, grupoDe, nomeInteiro } from "@/lib/areasProtegidasTipos";
 
@@ -37,7 +37,7 @@ export function Aneis({ areas, onEscolher }: { areas: Area[]; onEscolher: (id: s
   const mudar = (v: number) => { setK(v); setUltimo(v); };
   return (
     <section className="ap-aneis" aria-labelledby="ap-aneis">
-      <TituloSeccao id="ap-aneis">Os anéis da rede<Info sobre="estes anéis">Cada anel é um ano em que se criaram áreas protegidas no continente, e a superfície do anel é a área criada. Vale o ano do primeiro diploma que protegeu cada sítio, mesmo que a classificação ou os limites tenham mudado depois. Os anéis com muito poucos hectares são um pouco mais grossos do que deviam, para se verem. Áreas de hoje: as que entretanto deixaram de o ser não estão no registo.</Info></TituloSeccao>
+      <TituloSeccao id="ap-aneis">Os anéis da rede<Info sobre="estes anéis"><Ler>Cada anel é um ano em que se criaram áreas protegidas no continente, e a superfície do anel é a área criada. Vale o ano do primeiro diploma que protegeu cada sítio, mesmo que a classificação ou os limites tenham mudado depois. Os anéis com muito poucos hectares são um pouco mais grossos do que deviam, para se verem. Áreas de hoje: as que entretanto deixaram de o ser não estão no registo.</Ler></Info></TituloSeccao>
       <div className="ap-aneis-grelha">
         <svg viewBox={`${-Rm} ${-Rm} ${Rm * 2} ${Rm * 2}`} role="img" aria-label={`Os ${anos.length} anos em que se criaram áreas protegidas, como anéis de uma árvore, de ${anos[0]} a ${anos[anos.length - 1]}`}>
           {aneis.map((a, j) => <g key={a.ano} className="ap-anel" data-visto={j <= i ? "" : undefined} data-novo={j === ultimo ? "" : undefined}>{a.trocos.map((t) => <path key={t.a.id} d={t.d} data-grupo={grupoDe(t.a.tipo)} data-dica={`${t.a.ano}: ${nomeInteiro(t.a)}\n${areaTexto(t.a.ha!)}`} onClick={() => onEscolher(t.a.id)} />)}</g>)}

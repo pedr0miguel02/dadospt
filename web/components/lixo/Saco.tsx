@@ -3,7 +3,7 @@
 /** O que vai dentro do saco: um saco transparente com cada fração às camadas, à medida do seu peso. */
 import { useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { COMPOSICAO, num, pct } from "@/lib/lixo";
@@ -15,7 +15,7 @@ export function Saco() {
   const onda = (yy: number, k: number) => { let d = ""; for (let i = 0; i <= 12; i++) d += `${i ? "L" : ""}${(20 + i * 28.4).toFixed(1)} ${(yy + Math.sin(i * 1.7 + k * 2.1) * 3).toFixed(1)}`; return d; };
   return (
     <section className="lix-saco" data-fundo="ceu" aria-labelledby="lix-dentro">
-      <TituloSeccao id="lix-dentro" fonte="Agência Portuguesa do Ambiente">O que vai lá dentro<Info sobre="a composição">Percentagens do peso, medidas em amostras do lixo dos sistemas de tratamento do Continente em 2024, segundo a Agência Portuguesa do Ambiente. «Saco comum» é só a recolha indiferenciada; «Tudo» junta também o que foi separado.</Info></TituloSeccao>
+      <TituloSeccao id="lix-dentro" fonte="Agência Portuguesa do Ambiente">O que vai lá dentro<Info sobre="a composição"><Ler>O saco está cheio às camadas e a altura de cada uma é a parte que esse material tem no peso do lixo. Escolha uma camada para ver o número. O botão junta o que foi separado para reciclar.</Ler>Percentagens do peso, medidas em amostras do lixo dos sistemas de tratamento do Continente em 2024, segundo a Agência Portuguesa do Ambiente. «Saco comum» é só a recolha indiferenciada; «Tudo» junta também o que foi separado.</Info></TituloSeccao>
       <Seletor legenda="Ver" valor={String(q)} onMudar={(v) => setQ(Number(v))} opcoes={[{ valor: "1", rotulo: "Saco comum" }, { valor: "0", rotulo: "Tudo" }]} />
       <div className="lix-saco-corpo">
         <svg viewBox="0 0 380 500" role="img" aria-label={l.map((x) => `${x.n}: ${pct(x.v, 1)}`).join("; ")}>

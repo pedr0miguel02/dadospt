@@ -434,7 +434,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
       </div>
 
       <section className="rg-retrato" aria-labelledby="rg-retrato">
-        <TituloSeccao id="rg-retrato">O retrato das nove regiões</TituloSeccao>
+        <TituloSeccao id="rg-retrato" ler={<>Cada linha é um indicador e cada coluna uma região. O número é o lugar entre todas as regiões da União Europeia e a cor diz o mesmo: quanto mais escuro, mais perto dos melhores.</>}>O retrato das nove regiões</TituloSeccao>
         <p className="rg-retrato-texto">O lugar de cada região de Portugal entre as regiões da UE, em cada indicador. Escolha um lugar para o ver no gráfico.</p>
         <div className="rg-tabela-caixa">
           <table className="rg-tabela">

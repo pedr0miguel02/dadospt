@@ -5,7 +5,7 @@ import { useMemo } from "react";
 
 import "@/components/graficos/mosaico.css";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { euros } from "@/lib/euros";
 import { useLargura } from "@/lib/useLargura";
@@ -20,7 +20,7 @@ export function Dias({ dias, comDia }: { dias: Record<string, [number, number]>;
     <section className="parlamento-seccao nat-dias" aria-labelledby="nat-dias">
       <TituloSeccao id="nat-dias">
         {n0(depois)} contratos assinados com o Natal já passado
-        <Info sobre="os dias de assinatura">Contratos de Natal desde 2012, pelo dia em que foram assinados, somando todas as épocas. Dos {n0(comDia)} com data, mostram-se os assinados entre 1 de outubro e 31 de janeiro. Alguns dos que vêm depois do dia 25 servem também a passagem de ano ou os Reis. O dia é o que a entidade registou.</Info>
+        <Info sobre="os dias de assinatura"><Ler>Cada coluna é um dia e a altura é o número de contratos assinados. O que está à direita do risco, na zona vermelha, foi assinado depois do dia de Natal.</Ler>Contratos de Natal desde 2012, pelo dia em que foram assinados, somando todas as épocas. Dos {n0(comDia)} com data, mostram-se os assinados entre 1 de outubro e 31 de janeiro. Alguns dos que vêm depois do dia 25 servem também a passagem de ano ou os Reis. O dia é o que a entidade registou.</Info>
       </TituloSeccao>
       <p className="parlamento-nota">Quantos contratos de Natal se assinaram em cada dia, de outubro a janeiro, somando todos os anos desde 2012. O dia com mais: {TODOS[pico].d} de {TODOS[pico].mes}, com {n0(v[pico][0])}.</p>
       <div ref={caixa}>

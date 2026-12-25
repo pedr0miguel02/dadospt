@@ -3,7 +3,7 @@
 /** As lagoas e as albufeiras à mesma escala, vistas de cima. */
 import { useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import type { Agua } from "@/lib/rios";
@@ -16,7 +16,7 @@ export function Espelhos({ aguas }: { aguas: Agua[] }) {
   const [t, setT] = useState("albufeira"), l = aguas.filter((a) => a.t === t), k = t === "albufeira" ? 1 : 7;
   return (
     <section className="rio-espelhos" aria-labelledby="rio-espelhos">
-      <TituloSeccao id="rio-espelhos" fonte="Agência Portuguesa do Ambiente, massas de água">Lagoas e albufeiras<Info sobre="as lagoas e as albufeiras">As lagoas são as de águas públicas registadas pela Agência Portuguesa do Ambiente no continente. As albufeiras são as massas de água criadas por barragens, com mais de três quilómetros quadrados. As lagoas dos Açores não estão aqui: os seus limites não estão num serviço aberto que se possa ler.</Info></TituloSeccao>
+      <TituloSeccao id="rio-espelhos" fonte="Agência Portuguesa do Ambiente, massas de água">Lagoas e albufeiras<Info sobre="as lagoas e as albufeiras"><Ler>São os lagos vistos de cima, todos à mesma escala e por ordem de tamanho. O número é a área.</Ler>As lagoas são as de águas públicas registadas pela Agência Portuguesa do Ambiente no continente. As albufeiras são as massas de água criadas por barragens, com mais de três quilómetros quadrados. As lagoas dos Açores não estão aqui: os seus limites não estão num serviço aberto que se possa ler.</Info></TituloSeccao>
       <div className="rio-espelhos-topo"><Seletor legenda="Mostrar" valor={t} onMudar={setT} opcoes={[{ valor: "albufeira", rotulo: "Albufeiras" }, { valor: "lagoa", rotulo: "Lagoas naturais" }]} /><p>{t === "albufeira" ? "Feitas por barragens, com braços que sobem pelos vales." : "Desenhadas sete vezes maiores do que as albufeiras, para se verem."}</p></div>
       <div className="rio-aguas" data-t={t} key={t}>
         <span className="rio-escala" aria-hidden="true"><i style={{ "--e": k === 1 ? 5 : 1 } as React.CSSProperties} /><small>{k === 1 ? "5 km" : "1 km"}</small></span>

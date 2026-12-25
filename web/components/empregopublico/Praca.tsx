@@ -115,7 +115,7 @@ export function Praca({ trimestres, vistas, total, fonte, children }: { trimestr
       <header className="ep-cabeca">{children}
         <p className="ep-total" aria-live="off"><b>{n0(total[t])}</b><span>postos de trabalho no fim de {NOME_TRIMESTRE(trimestres[t])}</span></p></header>
       <section data-fundo="amarelo" aria-labelledby="ep-praca">
-      <TituloSeccao id="ep-praca">{`${vista.nome}, em ${NOME_TRIMESTRE(trimestres[t])}`}</TituloSeccao>
+      <TituloSeccao id="ep-praca" ler={<>Cada figura são mil postos de trabalho e cada multidão é uma área do Estado. Quanto maior a multidão, mais gente trabalha ali. Os botões mostram as mulheres e os homens, ou para quem trabalham. A barra anda no tempo.</>}>{`${vista.nome}, em ${NOME_TRIMESTRE(trimestres[t])}`}</TituloSeccao>
       <div className="ep-vistas" role="radiogroup" aria-label="Como se arruma a praça" data-sem-imagem="">{vistas.map((x, i) => <button key={x.id} type="button" role="radio" aria-checked={i === v} onClick={() => { setPerto(null); setV(i); }}>{x.nome}</button>)}</div>
       <div className="ep-chao" ref={caixa} style={{ height: chao.H }} onPointerMove={mexe} onPointerDown={mexe} onPointerLeave={sai}>
         <canvas ref={tela} role="img" aria-label={`${vista.nome}: ${vista.grupos.map((g) => `${g.nome}, ${n0(g.h[t] + g.m[t])}`).join("; ")}. Cada figura vale mil postos de trabalho.`} style={{ width: W, height: chao.H }} />

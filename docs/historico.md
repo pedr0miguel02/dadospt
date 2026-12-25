@@ -18,6 +18,24 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: mapas dos países de língua portuguesa, votações dentro da ONU e «Como se lê» em todos os gráficos
+
+- **Regra nova: cada gráfico diz como se lê.** O texto vai no «i» ao lado do título, antes das notas sobre os dados: `<TituloSeccao ler={…}>` quando não há
+  notas, ou `<Ler>…</Ler>` no começo do `<Info>` quando há (`components/Info.tsx`); um
+  gráfico sem título próprio leva um `<ComoLer>` ao lado da legenda. Escreve‑se para quem nunca viu um gráfico daqueles: o que é cada
+  desenho, o que quer dizer ser maior, mais alto, mais escuro ou estar mais à direita e, se fizer falta, um engano fácil de cometer. Nos infográficos os textos
+  estão em `components/infograficos/ler.ts`, pelo id. `pipeline/tests/test_como_se_le.py` falha se um título de secção com gráfico não tiver a explicação.
+- **`/lingua-portuguesa`**: secção «O mapa de…» (`components/lusofonia/Mapa.tsx`) com o relevo, os rios, as cidades e a escala de cada país, um globo com a
+  distância a Lisboa e a hora local, e o país à mesma escala de Portugal, que se arrasta para comparar. `arrumar()` escolhe o lado de cada nome para nenhum tapar
+  outro. Os mapas fazem‑se uma vez com
+  `web/scripts/preparar-mapas-lusofonos.py` (limites administrativos da GISCO à escala 1:1 milhão, relevo Copernicus GLO‑90, rios, lagos e cidades da Natural
+  Earth, projeção de áreas iguais) e ficam em `web/public/mapas/lusofonia` e `data/temas/lusofonia_mapas.json`.
+- **ONU numa só página**: `/onu/votacoes` passou a secção de `/onu` (`#votacoes`, com `?q=` e `?voto=`), e o endereço antigo redireciona (`web/vercel.json`).
+  A lista só se descarrega quando a secção se aproxima. O círculo de raios abre a lista no ano escolhido (evento `onu:ano`).
+- **`/emprego-publico`**: «Quem entra e quem sai» com a legenda por cima das figuras e a explicação no «i».
+- **Um ícone por página**: Método de Hondt, Presidente da República, Presidenciais, Autárquicas e as comparações de territórios repetiam ou imitavam o desenho
+  de outra página.
+
 ## 25 de dezembro de 2026: cinco páginas novas
 
 - **`/emprego-publico`** (prefixo `ep-`, `components/empregopublico`): uma praça com uma figura por cada mil postos de trabalho (canvas, `Praca.tsx`), que se

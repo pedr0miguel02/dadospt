@@ -4,6 +4,7 @@
  * As emissões de cada fábrica, central e companhia aérea portuguesa, ano a ano: o mapa (a área de cada círculo é o que a instalação
  * emitiu), as camadas por setor, que servem de régua dos anos, e a lista das que mais emitem, que troca de ordem à medida que os anos passam.
  */
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -99,7 +100,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
         </figure>
       </div>
       <section aria-labelledby="emi-quem">
-        <TituloSeccao id="emi-quem">Quem mais emite{setor ? `: ${dados.setores[setor].toLowerCase()}` : ""}, em {anos[k]}</TituloSeccao>
+        <TituloSeccao id="emi-quem" ler={<>Cada barra é uma instalação e o comprimento são as toneladas de gases com efeito de estufa que lançou nesse ano. A cor é o setor. Toque numa para ver os anos anteriores.</>}>Quem mais emite{setor ? `: ${dados.setores[setor].toLowerCase()}` : ""}, em {anos[k]}</TituloSeccao>
         <div className="emi-corrida" style={{ height: Math.min(12, topo.length) * 42 }}>
           {corrida.map((i) => {
             const p = lugar.get(i) ?? 99, v = i.v[k] ?? 0, dentro = p < 12;
@@ -115,7 +116,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
       </section>
       {escolhida && (
         <section className="emi-ficha" aria-live="polite" style={{ "--emi-cor": COR[escolhida.s]?.fundo } as React.CSSProperties}>
-          <header><h2>{escolhida.n}</h2><p>{dados.setores[escolhida.s]}{escolhida.l ? `, ${escolhida.l}` : ""}{escolhida.t !== escolhida.n ? `. Titular: ${escolhida.t}` : ""}</p></header>
+          <header><h2>{escolhida.n}<Info rotulo="Como se lê este gráfico"><Ler>A altura da linha são as toneladas emitidas em cada ano. O rato ou o dedo mostram o valor.</Ler></Info></h2><p>{dados.setores[escolhida.s]}{escolhida.l ? `, ${escolhida.l}` : ""}{escolhida.t !== escolhida.n ? `. Titular: ${escolhida.t}` : ""}</p></header>
           <LinhaAnos anos={anos} linhas={[{ nome: escolhida.n, valores: escolhida.v, cor: COR[escolhida.s]?.fundo ?? "var(--cat-1)" }]} formatar={mt} rotulo={`Emissões de ${escolhida.n}`} ano={k} aoEscolher={mudar} altura={230} />
         </section>
       )}

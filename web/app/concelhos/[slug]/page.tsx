@@ -122,7 +122,7 @@ export default async function PaginaConcelho({ params }: Params) {
         )}
         {rosa.length > 5 && (
           <section className="tg-seccao tg-antes" aria-labelledby="perfil">
-            <TituloSeccao base="" id="perfil">O perfil do concelho</TituloSeccao>
+            <TituloSeccao base="" id="perfil" ler={<>Cada pétala é um indicador e a cor é o assunto. Quanto mais comprida, mais alto é o valor deste concelho entre os 308. Mais alto não quer dizer melhor. Toque numa pétala para ver o número.</>}>O perfil do concelho</TituloSeccao>
             <RosaPosicoes petalas={rosa} entre="os concelhos" />
             <p className="ranking-nota">Fonte: INE.</p>
           </section>

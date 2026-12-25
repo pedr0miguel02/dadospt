@@ -6,7 +6,7 @@ import Link from "@/components/Ligacao";
 
 import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { BalancoCamara } from "@/components/autarquias/BalancoCamara";
 import { ExploradorContas } from "@/components/autarquias/ExploradorContas";
 import { HistoricoContas } from "@/components/autarquias/HistoricoContas";
@@ -200,8 +200,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-dinheiro">
           <TituloSeccao id="cm-dinheiro">
             De onde vem e para onde vai o dinheiro
-            <Info sobre="as contas">
-              A receita cobrada e a despesa paga de cada câmara em {anoContas}, pelos capítulos da classificação económica, como a DGAL
+            <Info sobre="as contas"><Ler>Lê‑se da esquerda para a direita: o que entra na câmara, a barra do meio, que é o total, e para onde sai. Quanto mais grossa a faixa, mais dinheiro. Escolha uma câmara para ver as contas dela.</Ler>A receita cobrada e a despesa paga de cada câmara em {anoContas}, pelos capítulos da classificação económica, como a DGAL
               os publica a partir da prestação de contas. As rubricas com menos de 3 % juntam-se em «outras». A receita não inclui o saldo
               do ano anterior, e os empréstimos contam como receita e a sua amortização como despesa. «Todas as câmaras» é a soma das contas
               das câmaras, rubrica a rubrica. Na árvore, cada rubrica abre-se nas suas partes (grupo, artigo, subartigo e alínea), com o
@@ -223,8 +222,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-historico">
           <TituloSeccao id="cm-historico">
             As contas de todas as câmaras desde {historico.anos[0]}
-            <Info sobre="as contas de cada ano">
-              <NotaHistorico todas />
+            <Info sobre="as contas de cada ano"><Ler>No gráfico grande, a altura de cada cor é o dinheiro dessa rubrica em cada ano, e a altura toda é o total. Na lista, cada linha tem a sua escala: serve para ver se sobe ou desce.</Ler><NotaHistorico todas />
               {faltas.length > 0 && <> A DGAL não publicou as contas de {faltas.join(" nem as de ")}, que faltam na soma desses anos.</>}
               {faltasTipos.length > 0 && <> No investimento por tipo faltam também {faltasTipos.join(" e ")}, porque as rubricas publicadas não somam o total.</>}
             </Info>
@@ -251,8 +249,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-impostos">
           <TituloSeccao id="cm-impostos">
             Os impostos municipais
-            <Info sobre="os impostos municipais">
-              O que cada câmara cobrou de IMI, IMT, IUC e derrama em cada ano (receita cobrada líquida). As taxas do IMI de cada concelho
+            <Info sobre="os impostos municipais"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>O que cada câmara cobrou de IMI, IMT, IUC e derrama em cada ano (receita cobrada líquida). As taxas do IMI de cada concelho
               estão na página de cada concelho.
             </Info>
           </TituloSeccao>
@@ -263,8 +260,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
       <section className="parlamento-seccao" aria-labelledby="cm-pmp">
         <TituloSeccao id="cm-pmp">
           Quanto tempo demoram a pagar
-          <Info sobre="o prazo médio de pagamentos">
-            O prazo médio de pagamentos (PMP) é o número médio de dias que a câmara demora a pagar aos fornecedores, calculado pela DGAL no
+          <Info sobre="o prazo médio de pagamentos"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>O prazo médio de pagamentos (PMP) é o número médio de dias que a câmara demora a pagar aos fornecedores, calculado pela DGAL no
             fim de cada trimestre com a fórmula do Despacho n.º 9870/2009. A DGAL publica todos os municípios uma vez por ano (os cinco
             fins de trimestre até dezembro) e, em cada trimestre, só os que ficam acima de 60 ou de 90 dias.
           </Info>
@@ -286,8 +282,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-recente">
           <TituloSeccao id="cm-recente">
             Acima de {recente.limiar} dias no {recente.trimestre.slice(-1)}.º trimestre de {recente.trimestre.slice(0, 4)}
-            <Info sobre="esta lista">
-              A lista mais recente da DGAL, com os municípios que tinham um prazo médio de pagamentos acima de {recente.limiar} dias no fim
+            <Info sobre="esta lista"><Ler>Cada linha é uma câmara e cada barrinha um trimestre, do mais antigo ao mais recente. Quanto mais alta, mais dias demorou a pagar. As mais escuras passam dos 90 dias.</Ler>A lista mais recente da DGAL, com os municípios que tinham um prazo médio de pagamentos acima de {recente.limiar} dias no fim
               do trimestre e o valor de cada um nos quatro trimestres anteriores.{recente.universo ? ` A DGAL analisou ${n(recente.universo)} municípios com informação validada.` : ""}
             </Info>
           </TituloSeccao>
@@ -316,8 +311,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
       <section className="parlamento-seccao" aria-labelledby="cm-divida">
         <TituloSeccao id="cm-divida">
           Quanto devem
-          <Info sobre="a dívida total">
-            A dívida total de cada município no fim do ano, como a DGAL a apura a partir da prestação de contas: empréstimos, dívidas a
+          <Info sobre="a dívida total"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>A dívida total de cada município no fim do ano, como a DGAL a apura a partir da prestação de contas: empréstimos, dívidas a
             fornecedores e as dívidas dos serviços municipalizados, das associações de municípios e das empresas locais que lhe cabem. Os
             valores não são por habitante: os concelhos maiores devem mais.
           </Info>
@@ -338,8 +332,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
       <section className="parlamento-seccao" aria-labelledby="cm-limite">
         <TituloSeccao id="cm-limite">
           Que parte do limite da dívida usa cada câmara
-          <Info sobre="o limite da dívida">
-            A dívida que conta para o limite, a dividir pelo limite da Lei n.º 73/2013 (1,5 vezes a média da receita corrente dos três anos
+          <Info sobre="o limite da dívida"><Ler>Cada ponto é uma câmara. Quanto mais à direita, maior a parte do limite que já usou. Quem passa os 100 % deve mais do que a lei deixa.</Ler>A dívida que conta para o limite, a dividir pelo limite da Lei n.º 73/2013 (1,5 vezes a média da receita corrente dos três anos
             anteriores), no fim de {ano}. Quem passa os 100 % está acima do limite. Os dois valores são os que a DGAL publica.
           </Info>
         </TituloSeccao>
@@ -350,8 +343,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-acima">
           <TituloSeccao id="cm-acima">
             Acima do limite da dívida em {ano}
-            <Info sobre="o limite">
-              A Lei n.º 73/2013 (artigo 52.º) proíbe que a dívida total de um município passe 1,5 vezes a média da receita corrente dos três
+            <Info sobre="o limite"><Ler>A barra é a dívida que conta e o traço é o limite que a lei dá a essa câmara. O que passa para a direita do traço está a mais.</Ler>A Lei n.º 73/2013 (artigo 52.º) proíbe que a dívida total de um município passe 1,5 vezes a média da receita corrente dos três
               anos anteriores. Para o limite não contam as dívidas não orçamentais, as exceções previstas na lei e no Orçamento do Estado e a
               contribuição para o Fundo de Apoio Municipal, por isso a dívida comparada com o limite é menor do que a dívida total.
             </Info>
@@ -376,8 +368,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-pessoas">
           <TituloSeccao id="cm-pessoas">
             Quem trabalha nas câmaras
-            <Info sobre="os trabalhadores">
-              Os trabalhadores dos serviços municipais de cada câmara no fim de cada ano, por sexo, como a DGAL os publica (sem os serviços
+            <Info sobre="os trabalhadores"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>Os trabalhadores dos serviços municipais de cada câmara no fim de cada ano, por sexo, como a DGAL os publica (sem os serviços
               municipalizados). Os números incluem os trabalhadores que passaram para as câmaras com a transferência de competências do
               Estado, como o pessoal não docente das escolas.
             </Info>
@@ -400,8 +391,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-oe">
           <TituloSeccao id="cm-oe">
             O que o Orçamento do Estado de {anoOE} transfere para os municípios
-            <Info sobre="as transferências do Orçamento do Estado">
-              O que a Lei do Orçamento do Estado fixa para os 308 municípios no ano (Mapa 12), pelas regras da Lei n.º 73/2013. O valor de cada
+            <Info sobre="as transferências do Orçamento do Estado"><Ler>São cem euros em moedas. A cor é o fundo a que pertencem: se há 55 moedas azuis, 55 em cada cem euros vêm desse fundo.</Ler>O que a Lei do Orçamento do Estado fixa para os 308 municípios no ano (Mapa 12), pelas regras da Lei n.º 73/2013. O valor de cada
               câmara está na página das contas de cada uma. O Fundo de Financiamento da Descentralização é pago à parte.
             </Info>
           </TituloSeccao>
@@ -413,8 +403,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-balanco">
           <TituloSeccao id="cm-balanco">
             O balanço das câmaras
-            <Info sobre="o balanço">
-              A soma dos balanços das 308 câmaras no fim do ano, linha a linha: o que têm (edifícios, estradas, terrenos, dinheiro, o que lhes
+            <Info sobre="o balanço"><Ler>Cada retângulo é uma linha do balanço e a área é o dinheiro. À esquerda, o que as câmaras têm; à direita, de onde isso veio, com o que devem a castanho. Os dois lados somam sempre o mesmo.</Ler>A soma dos balanços das 308 câmaras no fim do ano, linha a linha: o que têm (edifícios, estradas, terrenos, dinheiro, o que lhes
               devem) e de onde isso vem (o que devem a outros e o que sobra). É uma soma simples: o que umas câmaras devem a outras conta dos
               dois lados. O passivo do balanço não é a dívida total que conta para o limite da lei, que tem regras próprias.
             </Info>
@@ -427,8 +416,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         <section className="parlamento-seccao" aria-labelledby="cm-ffd">
           <TituloSeccao id="cm-ffd">
             O que o Estado paga pelas competências transferidas
-            <Info sobre="o Fundo de Financiamento da Descentralização">
-              Desde 2019, o Estado transferiu para as câmaras do continente competências na educação, na saúde, na cultura e na ação social.
+            <Info sobre="o Fundo de Financiamento da Descentralização"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>Desde 2019, o Estado transferiu para as câmaras do continente competências na educação, na saúde, na cultura e na ação social.
               O Fundo de Financiamento da Descentralização, gerido pela DGAL, paga-as. O valor de cada câmara é a soma das rubricas anuais
               que a DGAL publica para cada área; os montantes globais são os fixados na Lei do Orçamento do Estado.
             </Info>
@@ -453,7 +441,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
       )}
 
       <section className="parlamento-seccao" aria-labelledby="cm-todas">
-        <TituloSeccao id="cm-todas">Todas as câmaras</TituloSeccao>
+        <TituloSeccao id="cm-todas" ler={<>Cada barra é uma câmara e o comprimento é o valor da medida escolhida em cima. Pode ordenar por outra medida ou procurar um concelho.</>}>Todas as câmaras</TituloSeccao>
         <TabelaCamaras linhas={linhas} ano={ano} trimestre={trimCurto(ultimaPmp)} />
       </section>
 

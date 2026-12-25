@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { FonteTempo } from "@/components/meteorologia/FonteTempo";
 import { Janelas } from "@/components/meteorologia/Janelas";
@@ -38,8 +38,7 @@ export default async function Meteorologia() {
             <TituloSeccao id="mt-agora">
               <IconeTema tema="meteorologia" tamanho={28} classe="titulo-icone" />
               O tempo nas estações
-              <Info sobre="as medições das estações">
-                O que as estações meteorológicas automáticas do IPMA mediram em cada hora das últimas 24 horas, no continente, nos Açores
+              <Info sobre="as medições das estações"><Ler>Cada ponto é uma estação do IPMA e a cor é a temperatura, do azul, mais frio, ao vermelho, mais quente. As barras por baixo do mapa vão da estação mais fria à mais quente em cada hora. Escolha uma estação para ver as últimas 24 horas dela.</Ler>O que as estações meteorológicas automáticas do IPMA mediram em cada hora das últimas 24 horas, no continente, nos Açores
                 e na Madeira, tal como o IPMA publica. O IPMA publica cada hora cerca de uma hora depois, e a página vai
                 buscá-la quando abre. Toque ou passe por cima de uma estação para ver o valor.
               </Info>

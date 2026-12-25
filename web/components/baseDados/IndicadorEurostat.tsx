@@ -31,7 +31,7 @@ import { Destaque, ProvedorDestaque } from "../Destaque";
 import { EstadoDados } from "../EstadoDados";
 import { EuropaFaixa } from "../EuropaFaixa";
 import { Explorador } from "../Explorador";
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { IconeTema } from "../IconeTema";
 import { ListaPendente } from "../ListaPendente";
 import { NavLocal } from "../NavLocal";
@@ -322,7 +322,7 @@ export function IndicadorEurostat() {
 
         {tabela && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
             {dimsComEscolha.length > 0 && !filtros && (
               <div className="efi-barra" role="group" aria-label="Escolher o que mostrar">
                 <p className="efi-titulo">
@@ -372,7 +372,7 @@ export function IndicadorEurostat() {
         <section id="por-dentro" className="seccao-indicador" aria-labelledby="t-por-dentro">
           <TituloSeccao id="t-por-dentro">
             O último valor por dentro
-            <Info sobre="estas divisões">O valor mais recente de cada categoria que o Eurostat publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.</Info>
+            <Info sobre="estas divisões"><Ler>Cada barra é uma categoria e o comprimento é o valor dela. O traço preto é o valor de tudo junto: as barras que o passam estão acima da média.</Ler>O valor mais recente de cada categoria que o Eurostat publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.</Info>
           </TituloSeccao>
           <PorDentro key={JSON.stringify(escolhas)} dados={divisoes} unidade={unidadeCurta(pt.unidade)} casas={pt.casas} taxa={pt.tipo !== "nivel" || /^%|‰/.test(pt.unidade)} />
         </section>
@@ -380,14 +380,14 @@ export function IndicadorEurostat() {
 
       {mapaINE && (
         <section id="territorio" className="seccao-indicador" aria-labelledby="t-territorio">
-          <TituloSeccao id="t-territorio">{mapaINE.nivel === "concelho" ? "Por concelho" : "Por região"}</TituloSeccao>
+          <TituloSeccao id="t-territorio" ler="Quanto mais escuro o território, maior o valor. Ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos há em cada intervalo.">{mapaINE.nivel === "concelho" ? "Por concelho" : "Por região"}</TituloSeccao>
           <PorTerritorio dados={mapaINE} nome={mapaINE.nome ?? ""} />
         </section>
       )}
 
       {europa && (
         <section id="europa" className="seccao-indicador" aria-labelledby="t-europa">
-          <TituloSeccao id="t-europa">Na União Europeia</TituloSeccao>
+          <TituloSeccao id="t-europa" ler={<>Cada barra é um país, por ordem. A de cor mais forte é a de Portugal e a tracejada a média da União Europeia.</>}>Na União Europeia</TituloSeccao>
           <EuropaFaixa key={`${JSON.stringify(escolhas)}-${europa.periodo}`} todos={[europa]} soNestaPagina />
         </section>
       )}

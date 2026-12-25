@@ -16,7 +16,7 @@ export function ContratosCamara({ concelho, ficha }: { concelho: { nome: string;
     const ultimo = anos[anos.length - 1];
   return (
     <section className="ct-camara" aria-labelledby="ct-camara-titulo">
-      <TituloSeccao base="" id="ct-camara-titulo">Contratos públicos da Câmara Municipal</TituloSeccao>
+      <TituloSeccao base="" id="ct-camara-titulo" ler={<>Cada coluna é um ano e a altura é o valor dos contratos. A parte mais escura é a dos ajustes diretos, em que a câmara escolhe a empresa sem concurso.</>}>Contratos públicos da Câmara Municipal</TituloSeccao>
       <p className="ele-nota">
         Em {ultimo.ano}, {n(ultimo.n)} contratos, {eur(ultimo.valor)} sem IVA, {Math.round((ultimo.ajuste_valor / Math.max(ultimo.valor, 1)) * 100)}&nbsp;% do valor em ajuste direto.
         A parte mais escura de cada barra é o ajuste direto.

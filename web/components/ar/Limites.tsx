@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { useLargura } from "@/lib/useLargura";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { numero } from "@/lib/formato";
@@ -87,8 +87,7 @@ export function Limites({ d, est, onEscolher }: { d: DadosAr; est: string; onEsc
     <section className="parlamento-seccao lim" aria-labelledby="ar-limites">
       <TituloSeccao id="ar-limites">
         O ar passou os limites da lei em {a.ano}?
-        <Info sobre="os limites">
-          Os limites de hoje são os do Decreto-Lei n.º 102/2010; os de 2030, os da Diretiva (UE) 2024/2881. Contam-se de 1 de janeiro a {ate}, só nas estações com medições em 75 % das horas ou mais. Um dia conta com 18 horas
+        <Info sobre="os limites"><Ler>Cada linha é um limite da lei e cada ponto uma estação. O traço vermelho é o limite: os pontos que o passam, na zona rosada, são as estações onde o ar esteve pior do que a lei deixa.</Ler>Os limites de hoje são os do Decreto-Lei n.º 102/2010; os de 2030, os da Diretiva (UE) 2024/2881. Contam-se de 1 de janeiro a {ate}, só nas estações com medições em 75 % das horas ou mais. Um dia conta com 18 horas
           medidas; no ozono, o que conta é o máximo diário das médias de oito horas, e o valor-alvo da lei compara-se com a média de três anos. As medições estão por validar, e a lei deixa descontar os dias com poeiras do Norte de África. Por isso, estas
           contas não substituem a avaliação oficial, que a Agência Portuguesa do Ambiente publica no ano seguinte.
         </Info>

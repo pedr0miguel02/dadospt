@@ -103,7 +103,7 @@ export function CuriosidadesPais({ pais, capital }: { pais: PaisUE; capital: str
   const expressoes = EXPRESSOES[pais.codigo] ?? [];
   return (
     <section className="cur" aria-labelledby="cur-titulo">
-      <TituloSeccao id="cur-titulo">{pais.nome} de perto</TituloSeccao>
+      <TituloSeccao id="cur-titulo" ler={<>No gráfico da luz, a altura são as horas de sol em cada mês: a linha cheia é a capital do país e a tracejada é Lisboa. Quanto mais a norte, mais a linha sobe no verão e desce no inverno.</>}>{pais.nome} de perto</TituloSeccao>
       <div className="cur-grelha-cartoes" data-portugal={ePortugal || undefined}>
         <article className="cur-cartao cur-hora">
           <h3>Hora local</h3>

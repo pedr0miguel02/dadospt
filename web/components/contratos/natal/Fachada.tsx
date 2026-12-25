@@ -1,7 +1,7 @@
 "use client";
 
 /** As épocas lado a lado, em luzes: cada luz é um milhão de euros, com a cor do tipo de despesa. */
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { euros } from "@/lib/euros";
 import { CATEGORIAS_NATAL } from "@/lib/natalTipos";
@@ -16,7 +16,7 @@ export function Fachada({ epocas, totais, k, setK, cat, setCat }: { epocas: numb
     <section className="parlamento-seccao nat-fachada" aria-labelledby="nat-fios">
       <TituloSeccao id="nat-fios">
         De {euros(soma(0))} em {epocas[0]} para {euros(soma(N - 1))} em {epocas[N - 1]}
-        <Info sobre="os tipos de despesa">O tipo sai das palavras do objeto do contrato, por esta ordem: luzes e decoração, cabazes e alimentos, prendas, almoços e jantares, festas e animação, publicidade. Um contrato que junta luzes e animação conta nas luzes. Só entram os contratos com a palavra Natal no objeto, por isso há despesa que fica de fora, como a que vem em contratos anuais de eventos. Os que juntam o Natal a outras festas, como o Carnaval ou o fim do ano, contam por inteiro.</Info>
+        <Info sobre="os tipos de despesa"><Ler>Cada bola é um milhão de euros e cada coluna é um Natal. A cor diz em que se gastou.</Ler>O tipo sai das palavras do objeto do contrato, por esta ordem: luzes e decoração, cabazes e alimentos, prendas, almoços e jantares, festas e animação, publicidade. Um contrato que junta luzes e animação conta nas luzes. Só entram os contratos com a palavra Natal no objeto, por isso há despesa que fica de fora, como a que vem em contratos anuais de eventos. Os que juntam o Natal a outras festas, como o Carnaval ou o fim do ano, contam por inteiro.</Info>
       </TituloSeccao>
       <p className="parlamento-nota">Cada luz é um milhão de euros. A última de cada tipo pode não estar completa.</p>
       <div className="nat-noite nat-noite-fachada">

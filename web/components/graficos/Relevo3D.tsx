@@ -7,7 +7,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { letraDentro, rampa, suave, useCena3D, type Projecao } from "@/lib/cena3d";
 import type { Piramides } from "@/lib/maquinaTipos";
@@ -67,7 +67,7 @@ export function Relevo3D({ p }: { p: Piramides }) {
   const mostra = em ?? { i: auge.i, j: auge.j }, idade = p.grupos[mostra.j].replace("–", " a "), noCaminho = !em;
   return (
     <section className="c3d-seccao" aria-labelledby="mq-relevo">
-      <TituloSeccao id="mq-relevo">O relevo da população, de {a0} a {aN}<Info sobre="este relevo">A altura é o número de pessoas de cada grupo de cinco anos de idade, em cada ano, a 1 de janeiro. As crianças estão de um lado e os mais velhos do outro. Os 85 ou mais ficam de fora, por juntarem várias idades. Arraste para rodar; passe ou toque no relevo para ver o valor.</Info></TituloSeccao>
+      <TituloSeccao id="mq-relevo">O relevo da população, de {a0} a {aN}<Info sobre="este relevo"><Ler>É um terreno em que a altura é o número de pessoas: para um lado andam os anos e para o outro as idades. A linha amarela segue as pessoas que nasceram no mesmo ano, à medida que envelhecem. Arraste para o rodar.</Ler>A altura é o número de pessoas de cada grupo de cinco anos de idade, em cada ano, a 1 de janeiro. As crianças estão de um lado e os mais velhos do outro. Os 85 ou mais ficam de fora, por juntarem várias idades. Arraste para rodar; passe ou toque no relevo para ver o valor.</Info></TituloSeccao>
       <div className="c3d-topo">
         <p className="c3d-frase" aria-live="polite">Quem nasceu <b>de {ger} a {ger + 4}</b>: eram <b>{mil(primeiro.v)}</b> com {p.grupos[primeiro.j].replace("–", " a ")} anos, em {p.anos[primeiro.i]}, e <b>{mil(ultimo.v)}</b> com {p.grupos[ultimo.j].replace("–", " a ")}, em {p.anos[ultimo.i]}.</p>
         <label className="c3d-regua" data-sem-imagem>Seguir uma geração<input type="range" min={0} max={geracoes.length - 1} value={geracoes.indexOf(ger)} onChange={(e) => { setEm(null); setGer(geracoes[Number(e.target.value)]); }} aria-valuetext={`Nascidos de ${ger} a ${ger + 4}`} style={{ "--p": geracoes.indexOf(ger) / (geracoes.length - 1) } as React.CSSProperties} /><span><i>{geracoes[0]}</i><i>{geracoes[geracoes.length - 1] + 4}</i></span></label>

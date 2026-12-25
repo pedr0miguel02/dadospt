@@ -11,7 +11,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FitaAnos } from "@/components/eleicoes/FitaAnos";
 import { Hemiciclo } from "@/components/eleicoes/Hemiciclo";
 import { Simbolos } from "@/components/eleicoes/Pecas";
-import { Info } from "@/components/Info";
+import { ComoLer, Info, Ler } from "@/components/Info";
 import { Rosto } from "@/components/Rosto";
 import { nomeGoverno, type DadosDemocracia, type EventoD, type GovernoD } from "@/lib/democraciaTipos";
 import { numero } from "@/lib/formato";
@@ -284,7 +284,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
         aoMudar={setDia} aoPegar={parar} />
 
       <section className="dm-regua-seccao" aria-labelledby="dm-regua">
-        <h2 id="dm-regua" className="sr-only">A régua do tempo desde 1974</h2>
+        <h2 id="dm-regua" className="sr-only">A régua do tempo desde 1974<Info rotulo="Como se lê este gráfico"><Ler>O tempo corre da esquerda para a direita. Em cima estão os Presidentes, a seguir os governos, com a cor do partido, e em baixo a Assembleia: quanto mais larga a faixa de uma cor, mais deputados tinha esse partido.</Ler></Info></h2>
         <div className="dm-controlos">
           <button type="button" className="dm-tocar" aria-pressed={aTocar} onClick={tocar}>
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
@@ -378,7 +378,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
             </dd>
           </div>
           <div className="dm-cargo-ar">
-            <dt>Assembleia</dt>
+            <dt>Assembleia{eleicao && <ComoLer>Cada ponto é um deputado eleito, com a cor do partido, da esquerda para a direita.</ComoLer>}</dt>
             <dd>
               {eleicao ? (
                 <>
@@ -397,8 +397,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
       <section className="parlamento-seccao" aria-labelledby="dm-pms">
         <TituloSeccao id="dm-pms">
           Quem chefiou o Governo
-          <Info sobre="os primeiros-ministros">
-            Uma linha por primeiro-ministro, pela ordem em que chegou ao cargo, com os seus governos na mesma régua do tempo. À
+          <Info sobre="os primeiros-ministros"><Ler>Cada linha é uma pessoa e o tempo corre da esquerda para a direita. A barra são os anos em que chefiou o Governo, com a cor do partido; o número à direita são os dias que lá esteve.</Ler>Uma linha por primeiro-ministro, pela ordem em que chegou ao cargo, com os seus governos na mesma régua do tempo. À
             direita, os dias como primeiro-ministro até ao dia escolhido (a soma dos dias dos seus governos).
           </Info>
         </TituloSeccao>

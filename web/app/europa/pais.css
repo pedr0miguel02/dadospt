@@ -1,5 +1,5 @@
 /* Página de cada Estado-membro da UE */
-.pagina-pais { overflow-x: clip; --pp-terra-1: color-mix(in srgb, var(--azulejo) 82%, #fff); --pp-terra-2: var(--azulejo); display: grid; gap: 44px; padding-bottom: 32px; }
+.pagina-pais { overflow-x: clip; --pp-terra-1: color-mix(in srgb, var(--azulejo) 82%, #fff); --pp-terra-2: var(--azulejo); display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-bottom: 32px; }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .pagina-pais { overflow-x: clip; --pp-terra-1: var(--azulejo); --pp-terra-2: color-mix(in srgb, var(--azulejo) 70%, #000); } }
 :root[data-theme="dark"] .pagina-pais { overflow-x: clip; --pp-terra-1: var(--azulejo); --pp-terra-2: color-mix(in srgb, var(--azulejo) 70%, #000); }
 .pagina-pais .caminho { margin-bottom: -28px; }

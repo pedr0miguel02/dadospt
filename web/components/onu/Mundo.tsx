@@ -33,7 +33,7 @@ export function Mundo({ mapa, anos, atual, inicial, fonte }: { mapa: MapaMundoON
       <div className="ou-mundo-texto">
         <h1 data-sem-imagem="">Portugal na ONU</h1>
         <p className="ou-lema" data-sem-imagem="">Portugal entrou nas Nações Unidas a 14 de dezembro de 1955.</p>
-        <TituloSeccao id="quem-vota">Quem vota como Portugal</TituloSeccao>
+        <TituloSeccao id="quem-vota" ler={<>O mapa é o mundo visto do Polo Norte. Quanto mais escuro o país, mais vezes votou como Portugal nesse ano. Arraste para o rodar e mova a barra para ver outros anos.</>}>Quem vota como Portugal</TituloSeccao>
         <p className="ou-como">Na Assembleia Geral, cada país tem um voto. Quanto mais escuro no mapa, mais vezes votou como Portugal.<Info sobre="este mapa">Conta as resoluções da Assembleia Geral adotadas por votação registada em que os dois países votaram: a favor, contra ou abstenção. As que passam por consenso, que são a maioria, não têm votos e não entram. O mapa vai do Polo Norte até aos 60 graus sul e tem as fronteiras de hoje.</Info></p>
         <div className="ou-ano" aria-live={anda ? "off" : "polite"}><b>{ano}</b>
           {x && quem ? <p><strong>{nomeNoAno(quem, ano)}</strong> votou como Portugal em {x[0]} das {x[1]} votações em que participaram os dois.</p> : quem && !x ? <p><strong>{nomeNoAno(quem, ano)}</strong> {eraMembro(quem, ano) ? "não votou ao lado de Portugal neste ano." : "ainda não era membro da ONU."}</p> : mais.length > 0 && <p>Portugal votou como {doPais(mais[0][0], ano)} em {Math.round(mais[0][1])} % das votações e como {doPais(menos[0][0], ano)} em {Math.round(menos[0][1])} %.</p>}

@@ -24,7 +24,7 @@ export function Pedras({ medidas, escolhido, aoEscolher, fonte }: { medidas: Med
   const semente = (i: number, j: number) => (((i * 73 + j * 151) % 17) - 8) * 0.55;
   return (
     <section className="lu-pedras" aria-labelledby="lu-pedras" ref={ref}>
-      <TituloSeccao id="lu-pedras">Os nove, pedra a pedra</TituloSeccao>
+      <TituloSeccao id="lu-pedras" ler={<>Cada linha é um país e as pedras contam o valor: quanto mais comprida a fila, mais alto. O que vale cada pedra está escrito por cima e muda com a medida. A preto está o país escolhido.</>}>Os nove, pedra a pedra</TituloSeccao>
       <div className="lu-medidas" role="radiogroup" aria-label="Medida" data-sem-imagem="">{medidas.map((x, i) => <button key={x.id} type="button" role="radio" aria-checked={i === q} onClick={() => { setQ(i); setAnda(false); if (!x.anos.includes(ano)) setAno(x.anos.at(-1)!); }}>{x.nome}</button>)}</div>
       <p className="lu-que"><b>{m.nome}</b> em {m.anos[k]}, em {m.unidade}. Cada pedra vale {cada.toLocaleString("pt-PT")} {m.pedra}.<Info sobre={m.nome.toLowerCase()}>{m.sobre}</Info></p>
       <div className="lu-filas" data-estreito={largo ? undefined : ""} ref={caixa} data-visto={visto ? "" : undefined} style={{ height: alta * 9 }}>

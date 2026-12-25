@@ -3,6 +3,7 @@
 /** A ficha de um curso: a nota ao longo dos anos, de cada cem alunos o que fazem um ano depois, por onde entram, quem são, com que nota acabam. */
 import { type Curso, DEPOIS, type Escola, IDADES, NOME_GRAU, nomeEscola, type PontoCurso, VIAS } from "@/lib/cursosTipos";
 import { useLargura } from "@/lib/useLargura";
+import { ComoLer } from "@/components/Info";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -21,13 +22,13 @@ export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, a
         {c.depois && <Cem v={c.depois} grau={c.grau} />}
         {c.via && c.via.slice(1).some((x) => x) && (
           <section className="fic-bloco">
-            <h3>Como entraram</h3>
+            <h3>Como entraram<ComoLer>O comprimento da barra é a parte dos alunos que entrou por essa via.</ComoLer></h3>
             <ul className="fic-vias">{VIAS.map((nome, i) => ({ nome, v: c.via![i + 1] ?? 0 })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).map((x) => <li key={x.nome}><span>{x.nome}</span><i style={{ width: `${x.v}%` }} /><b>{n1(x.v)} %</b></li>)}</ul>
           </section>
         )}
         {total !== null && total > 0 && (
           <section className="fic-bloco">
-            <h3>Quem lá anda, em {letivo}</h3>
+            <h3>Quem lá anda, em {letivo}<ComoLer>Na barra, a cor de vinho são as mulheres e a azul os homens. Nas colunas, cada uma é uma idade: quanto mais alta, mais alunos.</ComoLer></h3>
             <p className="fic-numero"><b>{n0(total)}</b> {total === 1 ? "aluno" : "alunos"}{c.origem?.[1] ? <>, dos quais {n0(c.origem[1])} {c.origem[1] === 1 ? "estrangeiro" : "estrangeiros"}</> : null}</p>
             {c.sexo && <div className="fic-sexo" data-dica={`Mulheres: ${n0(c.sexo[2] ?? 0)}\nHomens: ${n0(c.sexo[1] ?? 0)}`}><i style={{ width: `${((c.sexo[2] ?? 0) / total) * 100}%` }} /><span>{n0(c.sexo[2] ?? 0)} mulheres</span><span>{n0(c.sexo[1] ?? 0)} homens</span></div>}
             {c.idades && <Colunas v={c.idades} nomes={IDADES} dica={(i, v) => `${IDADES[i]} anos\n${n0(v)} ${v === 1 ? "aluno" : "alunos"}`} curtos={["≤18", "19", "20", "21", "22", "23", "24", "25+", "28+", "31+", "40+"]} />}
@@ -35,7 +36,7 @@ export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, a
         )}
         {c.fim && c.fim[1] !== null && (
           <section className="fic-bloco">
-            <h3>Quem acaba o curso</h3>
+            <h3>Quem acaba o curso<ComoLer>A barra enche‑se até à parte dos alunos que já tinha acabado o curso ao fim desse tempo.</ComoLer></h3>
             <ul className="fic-fim">
               {([[1, `Em ${n0(c.fim[4] ?? 0)} ${c.fim[4] === 1 ? "ano" : "anos"}, o tempo esperado`], [2, "Com mais um ano"], [3, "Com mais três anos"]] as const).map(([i, t]) => c.fim![i] !== null && <li key={i}><span>{t}</span><i><em style={{ width: `${c.fim![i]}%` }} /></i><b>{n1(c.fim![i]!)} %</b></li>)}
             </ul>
@@ -43,14 +44,14 @@ export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, a
         )}
         {c.finais && c.finais[1] !== null && (
           <section className="fic-bloco">
-            <h3>Com que nota acabam</h3>
+            <h3>Com que nota acabam<ComoLer>Cada coluna é uma nota final, de 10 a 20. Quanto mais alta, mais diplomados acabaram com ela.</ComoLer></h3>
             <p className="fic-numero"><b>{n1(c.finais[1]!)}</b> de média final</p>
             <Colunas v={c.finais.slice(2)} nomes={Array.from({ length: 11 }, (_, i) => String(10 + i))} dica={(i, v) => `Nota final ${10 + i}\n${n1(v)} % dos diplomados`} />
           </section>
         )}
         {c.desemprego && (
           <section className="fic-bloco dois">
-            <h3>Desemprego registado</h3>
+            <h3>Desemprego registado<ComoLer>Cada ponto é um curso da mesma área: mais à direita, mais desemprego. O laranja é este curso.</ComoLer></h3>
             <p className="fic-numero"><b>{n1(c.desemprego[1])} %</b></p>
             <p className="fic-texto">dos {n0(c.desemprego[0])} diplomados dos últimos quatro anos letivos com dados estavam inscritos nos centros de emprego como desempregados.</p>
             <Regua pares={pares} id={c.id} valor={c.desemprego[1]} aoEscolher={aoEscolher} />
@@ -70,7 +71,7 @@ function Notas({ curso, anos, pares, aoEscolher }: { curso: Curso; anos: number[
   const eu = curso.notas!.map((n) => (n ? n[0] : null)), com = eu.map((v, i) => [v, i] as const).filter((q): q is readonly [number, number] => q[0] !== null), ult = com[com.length - 1], pri = com[0];
   return (
     <section className="fic-bloco largo">
-      <h3>A nota média de entrada</h3>
+      <h3>A nota média de entrada<ComoLer>A altura da linha laranja é a nota média de quem entrou neste curso em cada ano. As linhas finas são os outros cursos da mesma área: se quase todas ficam por baixo, este é dos mais difíceis de entrar.</ComoLer></h3>
       <p className="fic-numero"><b>{n1(ult[0])}</b> em {anos[ult[1]]}{pri[1] !== ult[1] && <>; era {n1(pri[0])} em {anos[pri[1]]}</>}</p>
       <div ref={caixa}>
         <svg data-denso width={W} height={A + 20} viewBox={`0 0 ${W} ${A + 20}`} role="img" aria-label={`Nota média de entrada de ${anos[pri[1]]} a ${anos[ult[1]]}`}>
@@ -118,7 +119,7 @@ function Cem({ v, grau }: { v: (number | null)[]; grau: Curso["grau"] }) {
   const q = p.flatMap((d, i) => Array.from({ length: inteiros[i] }, () => d));
   return (
     <section className="fic-bloco largo">
-      <h3>De cada cem {grau === "M" ? "que começaram o mestrado" : "novos alunos"}, um ano depois</h3>
+      <h3>De cada cem {grau === "M" ? "que começaram o mestrado" : "novos alunos"}, um ano depois<ComoLer>São cem alunos e a cor diz onde estavam um ano depois de começarem.</ComoLer></h3>
       <div className="fic-cem">
         <div aria-hidden="true">{q.slice(0, 100).map((d, i) => <i key={i} style={{ background: d.cor, animationDelay: `${i * 6}ms` }} data-dica={`${d.nome}\n${n1(d.v)} %`} />)}</div>
         <ul>{p.map((d) => <li key={d.nome}><i style={{ background: d.cor }} /><b>{n1(d.v)} %</b><span>{d.nome}</span></li>)}</ul>

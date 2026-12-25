@@ -5,7 +5,7 @@ import Link from "@/components/Ligacao";
 import { Analise } from "@/components/Analise";
 import { PagaRecebe } from "@/components/europa/PagaRecebe";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -50,7 +50,7 @@ export default function OrcamentoDaUE() {
         <section className="oue-seccao" aria-labelledby="oue-saldo">
           <TituloSeccao id="oue-saldo">
             A corda da União
-            <Info sobre="estas contas">O saldo é a despesa que a União fez em cada país menos os recursos próprios que o país entregou: a parte do IVA, a contribuição conforme o rendimento nacional, a do plástico por reciclar e os direitos aduaneiros cobrados nas fronteiras. Os direitos aduaneiros contam para o país por onde a mercadoria entra, mesmo que siga para outro. A Bélgica e o Luxemburgo recebem as despesas das instituições europeias que lá têm sede. O NextGenerationEU, que financia os planos de recuperação, é pago com dívida comum e não com estas contribuições: por isso fica à parte e só entra se o juntar. Em euros, as distâncias na corda seguem a raiz quadrada, para se verem também os países pequenos. O saldo não mede tudo o que um país ganha ou perde com o mercado único.</Info>
+            <Info sobre="estas contas"><Ler>É como puxar uma corda: para a esquerda estão os países que pagam mais do que recebem e para a direita os que recebem mais do que pagam. Quanto mais longe do meio, maior a diferença. Ao lado, as contas do país escolhido, ano a ano.</Ler>O saldo é a despesa que a União fez em cada país menos os recursos próprios que o país entregou: a parte do IVA, a contribuição conforme o rendimento nacional, a do plástico por reciclar e os direitos aduaneiros cobrados nas fronteiras. Os direitos aduaneiros contam para o país por onde a mercadoria entra, mesmo que siga para outro. A Bélgica e o Luxemburgo recebem as despesas das instituições europeias que lá têm sede. O NextGenerationEU, que financia os planos de recuperação, é pago com dívida comum e não com estas contribuições: por isso fica à parte e só entra se o juntar. Em euros, as distâncias na corda seguem a raiz quadrada, para se verem também os países pequenos. O saldo não mede tudo o que um país ganha ou perde com o mercado único.</Info>
           </TituloSeccao>
           <PagaRecebe d={d.anos} />
         </section>

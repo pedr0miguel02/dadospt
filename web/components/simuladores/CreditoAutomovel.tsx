@@ -7,6 +7,7 @@
  */
 import { useMemo, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ListaPendente } from "@/components/ListaPendente";
 import { calcularAuto } from "@/lib/creditoAutoCalc";
@@ -130,7 +131,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
 
       {r && (
         <section className="sim-secao" aria-labelledby="sim-destino-auto">
-          <h2 id="sim-destino-auto">Para onde vai o dinheiro</h2>
+          <h2 id="sim-destino-auto">Para onde vai o dinheiro<Info rotulo="Como se lê este gráfico"><Ler>A barra é tudo o que se paga até ao fim. A azul está o dinheiro que se pediu; o resto, a vermelho, é o que custa o crédito.</Ler></Info></h2>
           <p className="sim-sub">Os {euros(r.mtic)} que se pagam ao todo pelo crédito: quanto é o empréstimo e quanto é o custo dele.</p>
           <Fatias
             partes={[
@@ -152,7 +153,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
 
       {r && (
         <section className="sim-secao" aria-labelledby="sim-plano-auto">
-          <h2 id="sim-plano-auto">Como se paga o empréstimo</h2>
+          <h2 id="sim-plano-auto">Como se paga o empréstimo<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano do crédito e a altura é o que se paga nesse ano. A azul está o que abate à dívida e a vermelho os juros e o imposto do selo.</Ler></Info></h2>
           <p className="sim-sub">Em cada ano do contrato, o capital que se amortiza e o que se paga de juros e de imposto do selo.</p>
           <GraficoBarras
             rotulos={r.anos.map((a) => `${a.ano}.º`)}

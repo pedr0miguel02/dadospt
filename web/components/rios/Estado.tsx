@@ -3,7 +3,7 @@
 /** O estado ecológico de cada troço de rio, no mapa e bacia a bacia. */
 import { useEffect, useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosEstado, lerLinha } from "@/lib/rios";
@@ -21,7 +21,7 @@ export function Estado({ contorno, resumo, anos }: { contorno: string; resumo: R
   const v = f ? [1, 2, 3, 4, 5].map((c) => f.c[c]) : tot, s = f ? v.reduce((a, b) => a + b, 0) : soma, bom = Math.round(((v[0] + v[1]) / s) * 100);
   return (
     <section className="rio-estado" aria-labelledby="rio-estado">
-      <TituloSeccao id="rio-estado" fonte="Agência Portuguesa do Ambiente, planos de gestão de região hidrográfica">Como estão os rios<Info sobre="o estado ecológico">A Diretiva-Quadro da Água manda avaliar cada troço de rio pelos peixes, insetos e plantas que lá vivem, pela química da água e pelas alterações das margens. Estas avaliações são as do terceiro ciclo dos planos de gestão das regiões hidrográficas, com dados de {anos}. Nos troços muito alterados e nos artificiais, avalia-se o potencial ecológico, com as mesmas classes.</Info></TituloSeccao>
+      <TituloSeccao id="rio-estado" fonte="Agência Portuguesa do Ambiente, planos de gestão de região hidrográfica">Como estão os rios<Info sobre="o estado ecológico"><Ler>Cada risco no mapa é um troço de rio e a cor é o estado dele, do azul, excelente, ao vermelho, mau. Em cada barra, quanto mais verde e azul, melhor está a bacia.</Ler>A Diretiva-Quadro da Água manda avaliar cada troço de rio pelos peixes, insetos e plantas que lá vivem, pela química da água e pelas alterações das margens. Estas avaliações são as do terceiro ciclo dos planos de gestão das regiões hidrográficas, com dados de {anos}. Nos troços muito alterados e nos artificiais, avalia-se o potencial ecológico, com as mesmas classes.</Info></TituloSeccao>
       <div className="rio-estado-grelha">
         <MapaZoom vista={VISTA} max={12} role="img" aria-label="Mapa do estado ecológico dos rios do continente" className="rio-estado-mapa">
           <path d={contorno} className="rio-terra" />

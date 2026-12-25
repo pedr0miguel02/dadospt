@@ -13,6 +13,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { Seletor } from "../Seletor";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
+import { ComoLer } from "@/components/Info";
 
 const euros = (v: number) => `${numero(v, 0)}\u202f€`;
 const HORIZONTE = 40;
@@ -91,7 +92,7 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
             </p>
           </div>
           <div className="cra-mes">
-            <h3>O primeiro mês de cada um</h3>
+            <h3>O primeiro mês de cada um<ComoLer>O comprimento da barra é o que se paga. A parte azul é a única que não se gasta: abate à dívida e fica para si.</ComoLer></h3>
             <p><span>Quem compra</span><b>{euros(r.prestacao + custosMes)}</b></p>
             <div className="cra-barra">{barra.map((b) => <i key={b.c} data-c={b.c} style={{ width: `${(b.v / maxMes) * 100}%` }} data-dica={`${b.nome}: ${euros(b.v)}`} />)}</div>
             <p><span>Quem arrenda</span><b>{euros(renda ?? 0)}</b></p>
@@ -111,7 +112,7 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
       </fieldset>
       {valido && (
         <figure className="cra-grafico smt-largo">
-          <figcaption>O dinheiro de cada um ao longo dos anos. A quem compra conta-se o valor da casa menos a dívida. Carregue num ano para o escolher.</figcaption>
+          <figcaption>O dinheiro de cada um ao longo dos anos. A quem compra conta-se o valor da casa menos a dívida. Carregue num ano para o escolher.<ComoLer>A linha mais alta é a de quem fica com mais dinheiro nesse ano. Onde as duas se cruzam, comprar e arrendar dão o mesmo.</ComoLer></figcaption>
           <LinhaAnos anos={r.anos.map((x) => String(x.ano))} linhas={linhas} formatar={(v) => (Math.abs(v) >= 1000 ? `${numero(v / 1000, 0)} mil €` : euros(v))} altura={290} ano={ano} aoEscolher={setAno} area={false}
             rotulo={`Quem compra tem ${euros(a.comprar)} e quem arrenda ${euros(a.arrendar)} ao fim de ${ano} anos`} />
           <dl className="cra-contas">

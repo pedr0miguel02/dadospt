@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -151,12 +151,12 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
       </div>
 
       <section className="ho-lugares" aria-labelledby="ho-lugares">
-        <TituloSeccao id="ho-lugares">{curto(inst.n)} entre os {instituicoes.length}<Info sobre="os pontos">Cada ponto é um hospital ou unidade local de saúde, no lugar do seu valor. As cores dividem-nos em cinco grupos do mesmo tamanho, do melhor para o pior; na ocupação, que não tem melhor nem pior, do mais alto para o mais baixo.</Info></TituloSeccao>
+        <TituloSeccao id="ho-lugares">{curto(inst.n)} entre os {instituicoes.length}<Info sobre="os pontos"><Ler>Cada ponto é um hospital e o preto é o escolhido. Quanto mais à direita, melhor o resultado, e as cores vão do vermelho, os piores, ao verde, os melhores. Na ocupação não há melhor nem pior.</Ler>Cada ponto é um hospital ou unidade local de saúde, no lugar do seu valor. As cores dividem-nos em cinco grupos do mesmo tamanho, do melhor para o pior; na ocupação, que não tem melhor nem pior, do mais alto para o mais baixo.</Info></TituloSeccao>
         <ul>{indicadores.map((ind) => <Enxame key={ind.id} ind={ind} ordem={ordens[ind.id]} escolhida={inst.n} aoEscolher={setEscolhida} />)}</ul>
       </section>
 
       <section className="ho-pais" aria-labelledby="ho-pais">
-        <TituloSeccao id="ho-pais">Todos no mapa</TituloSeccao>
+        <TituloSeccao id="ho-pais" ler={<>No mapa, a cor do ponto diz se o hospital está entre os melhores, a verde, ou os piores, a vermelho. A lista tem todos por ordem, e o comprimento da barra é o valor. Escolha a medida nos botões.</>}>Todos no mapa</TituloSeccao>
         <div className="hs-chips" role="group" aria-label="Indicador" data-sem-imagem>{indicadores.map((x) => <button key={x.id} type="button" className="chip" aria-pressed={x.id === i.id} onClick={() => setId(x.id)}>{x.nome}</button>)}</div>
         <div className="ho-dois">
           <figure className="hs-mapa">

@@ -47,15 +47,15 @@ export default function BeneficiosFiscais() {
           </header>
         </div>
         <section aria-labelledby="bnf-blocos">
-          <TituloSeccao id="bnf-blocos">Em que impostos e porquê</TituloSeccao>
+          <TituloSeccao id="bnf-blocos" ler={<>Cada cor é um imposto e cada retângulo uma razão para pagar menos. A área é o dinheiro que deixou de ser cobrado.</>}>Em que impostos e porquê</TituloSeccao>
           <BlocosBeneficios dados={d} />
         </section>
         <section aria-labelledby="bnf-conc">
-          <TituloSeccao id="bnf-conc">Como se repartem</TituloSeccao>
+          <TituloSeccao id="bnf-conc" ler={<>São cem quadradinhos, que valem todo o dinheiro. As cores separam as que recebem mais das outras: se poucas entidades ocupam muitos quadradinhos, o dinheiro está concentrado nelas.</>}>Como se repartem</TituloSeccao>
           <Concentracao partes={d.concentracao} total={d.n} frase="As 100 maiores beneficiárias ficam com {p} do valor." />
         </section>
         <section aria-labelledby="bnf-procura">
-          <TituloSeccao id="bnf-procura">Quem mais beneficia</TituloSeccao>
+          <TituloSeccao id="bnf-procura" ler={<>Cada barra é uma entidade e o comprimento é o imposto que deixou de pagar nesse ano.</>}>Quem mais beneficia</TituloSeccao>
           <ProcurarNome ficheiro="beneficios-lista.json" exemplo="Nome da empresa ou associação" unidade={["imposto", "impostos"]} nomes={d.nomes} principal="O maior" />
         </section>
         <p className="parlamento-nota nota-fim">Fonte: Autoridade Tributária e Aduaneira, <a href={d.pagina}>benefícios fiscais das pessoas coletivas</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. O dinheiro entregue pelo Estado está nos <Link href="/apoios-publicos">apoios públicos</Link>.</p>

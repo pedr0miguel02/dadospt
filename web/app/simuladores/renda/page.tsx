@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Pagina } from "@/components/Pagina";
@@ -47,7 +48,7 @@ export default function Renda() {
         <ComPartilha simulador={cartao}><SimuladorRenda coeficientes={cs.map(({ ano, coeficiente, diploma }) => ({ ano, coeficiente, diploma }))} /></ComPartilha>
 
         <section className="sim-secao" aria-labelledby="rd-hist">
-          <h2 id="rd-hist">O coeficiente de cada ano</h2>
+          <h2 id="rd-hist">O coeficiente de cada ano<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano e o número diz por quanto se multiplica a renda: 1,0224 quer dizer mais 2,24 %. A que tem contorno é a que vale para o ano escolhido.</Ler></Info></h2>
           <ol className="rd-historico">
             {cs.map((c) => (
               <li key={c.ano} data-atual={c.ano === ultimo.ano ? "" : undefined} style={{ "--h": Math.max(0, c.coeficiente - 1) / maxAumento } as React.CSSProperties}>

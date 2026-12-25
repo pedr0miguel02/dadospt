@@ -28,7 +28,7 @@ export function Doacoes({ doacoes, frases }: { doacoes: Doacao[]; frases: React.
   return (
     <div className="doa">
       <section aria-labelledby="doa-pontos">
-        <TituloSeccao id="doa-pontos">Cada ponto, uma doação{ano ? ` de ${ano}` : ""}</TituloSeccao>
+        <TituloSeccao id="doa-pontos" ler={<>Cada ponto é uma doação. Está mais à direita quanto maior foi o valor, numa régua que cresce a multiplicar: um euro, cem, mil, dez mil. A cor é o que foi dado. Toque num ponto para ver a doação.</>}>Cada ponto, uma doação{ano ? ` de ${ano}` : ""}</TituloSeccao>
         <div className="doa-comandos" data-sem-imagem><Seletor legenda="Ano" valor={ano} onMudar={setAno} opcoes={[{ valor: "", rotulo: "Todos" }, ...anos.map((a) => ({ valor: String(a), rotulo: String(a) }))]} /></div>
         <ul className="doa-tipos">
           {somas.map((s) => <li key={s.id}><button type="button" aria-pressed={tipo === s.id} className={tipo && tipo !== s.id ? "fora" : undefined} onClick={() => { setTipo(tipo === s.id ? "" : s.id); setN(15); }}><i style={{ background: s.cor }} /><span>{s.nome}</span><b>{eur(s.v)}</b><small>{s.n} {s.n === 1 ? "doação" : "doações"}</small><em><i style={{ width: `${(s.v / maxV) * 100}%`, background: s.cor }} /></em></button></li>)}

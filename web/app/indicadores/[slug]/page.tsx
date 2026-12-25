@@ -17,7 +17,7 @@ import { NavLocal } from "@/components/NavLocal";
 import { Pagina } from "@/components/Pagina";
 import { Piramide } from "@/components/Piramide";
 import { PorDistrito } from "@/components/PorDistrito";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { MapaFiltros } from "@/components/porDentro/MapaFiltros";
 import { territorioDaPagina } from "@/lib/catalogoIne";
 import { PorPais } from "@/components/PorPais";
@@ -224,7 +224,7 @@ export default async function PaginaIndicador({ params }: Params) {
           <NavLocal seccoes={seccoes} titulo={f.nome} />
 
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
             {filtros ? (
               <EvolucaoFiltros
                 dados={filtros}
@@ -251,8 +251,7 @@ export default async function PaginaIndicador({ params }: Params) {
           <section id="por-dentro" className="seccao-indicador" aria-labelledby="t-por-dentro">
             <TituloSeccao id="t-por-dentro">
               O último valor por dentro
-              <Info sobre="estas divisões">
-                O valor mais recente de cada categoria que a fonte publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.
+              <Info sobre="estas divisões"><Ler>Cada barra é uma categoria e o comprimento é o valor dela. O traço preto é o valor de tudo junto: as barras que o passam estão acima da média.</Ler>O valor mais recente de cada categoria que a fonte publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.
               </Info>
             </TituloSeccao>
             <PorDentro dados={filtros} unidade={unidadeCurta(p.unidade)} casas={p.casas} taxa={!["", "nivel"].includes(p.tipo) || /^%|‰/.test(p.unidade)} />
@@ -264,6 +263,7 @@ export default async function PaginaIndicador({ params }: Params) {
             <TituloSeccao id={`t-comp-${i}`}>
               {c.titulo}
               <Info sobre="esta repartição">
+                <Ler>Cada linha é uma parte e as três barras comparam Portugal com outros: a mais comprida tem o valor mais alto. Todas juntas somam 100. No gráfico de baixo, a linha mostra como mudou a parte escolhida.</Ler>
                 Valores publicados pela fonte, em percentagem do total
                 {c.outras.length ? `, para Portugal, ${c.outras.map((o) => (o.rotulo === "União Europeia" ? "a União Europeia" : o.rotulo)).join(" e ")}` : ""}.
               </Info>
@@ -279,6 +279,7 @@ export default async function PaginaIndicador({ params }: Params) {
                 <TituloSeccao id="t-uls">
                   Por hospital
                   <Info sobre="os valores por hospital">
+                    <Ler>Escolha um hospital: cada barra, ou cada ponto da linha, é uma data e a altura é o valor. A régua por baixo mostra se o último valor está alto ou baixo em relação aos outros.</Ler>
                     Os valores de cada hospital, como o Portal da Transparência do SNS os publica. Na maior parte dos casos, há
                     valores desde {p.freq === "anual" ? "2024" : "janeiro de 2024"}, quando os hospitais passaram a fazer parte das
                     ULS: cada ULS aparece pelo nome da região que serve. O Hospital de Cascais e os IPO aparecem à parte.
@@ -289,7 +290,7 @@ export default async function PaginaIndicador({ params }: Params) {
               <>
                 <TituloSeccao id="t-uls">
                   Por Unidade Local de Saúde
-                  <Info sobre="uma Unidade Local de Saúde">Os valores de cada ULS, como o Portal da Transparência do SNS os publica. Por ULS, há valores desde janeiro de 2024, quando as ULS passaram a cobrir todo o continente.</Info>
+                  <Info sobre="uma Unidade Local de Saúde"><Ler>Escolha uma ULS: cada barra, ou cada ponto da linha, é uma data e a altura é o valor. A régua por baixo mostra se o último valor está alto ou baixo em relação aos outros.</Ler>Os valores de cada ULS, como o Portal da Transparência do SNS os publica. Por ULS, há valores desde janeiro de 2024, quando as ULS passaram a cobrir todo o continente.</Info>
                 </TituloSeccao>
               </>
             )}
@@ -302,6 +303,7 @@ export default async function PaginaIndicador({ params }: Params) {
             <TituloSeccao id="t-paises">
               Por país {/^Importações/.test(f.nome) ? "de origem" : "de destino"}
               <Info sobre="os valores por país">
+                <Ler>Cada linha é um país e a altura é o valor em cada data. A régua por baixo mostra se o último valor está alto ou baixo em relação aos outros anos.</Ler>
                 {/serviços/.test(f.nome) ? "Os serviços" : "Os bens"} que Portugal {/^Importações/.test(f.nome) ? "compra a" : "vende a"} cada país.
                 Escolha um país e junte-lhe outros para comparar. Os principais países têm valores por mês; os restantes, só por ano.
               </Info>
@@ -318,42 +320,42 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {distritos && (
           <section id="distritos" className="seccao-indicador" aria-labelledby="t-distritos">
-            <TituloSeccao id="t-distritos">Por distrito</TituloSeccao>
+            <TituloSeccao id="t-distritos" ler={<>Quanto mais escuro o distrito, maior o valor. Ao lado, cada ponto é um distrito, do valor mais baixo, à esquerda, ao mais alto, à direita.</>}>Por distrito</TituloSeccao>
             <PorDistrito dados={distritos} nome={f.nome} />
           </section>
         )}
 
         {mapa && (
           <section id={idMapa} className="seccao-indicador" aria-labelledby={`t-${idMapa}`}>
-            <TituloSeccao id={`t-${idMapa}`}>{tituloMapa}</TituloSeccao>
+            <TituloSeccao id={`t-${idMapa}`} ler={<>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</>}>{tituloMapa}</TituloSeccao>
             <MapaFiltros dados={mapa} nome={f.nome} />
           </section>
         )}
 
         {semanas && (
           <section id="ano-a-ano" className="seccao-indicador" aria-labelledby="t-ano-a-ano">
-            <TituloSeccao id="t-ano-a-ano">Ano a ano</TituloSeccao>
+            <TituloSeccao id="t-ano-a-ano" ler={<>Cada linha é um ano e cada quadradinho é uma semana, de janeiro a dezembro. Quanto mais escuro, mais pessoas morreram nessa semana. No gráfico pequeno, a linha é este ano e a mancha vai do ano com menos ao ano com mais mortes.</>}>Ano a ano</TituloSeccao>
             <SemanasObitos pontos={semanas} />
           </section>
         )}
 
         {desemprego && (
           <section id="quem" className="seccao-indicador" aria-labelledby="t-quem">
-            <TituloSeccao id="t-quem">Quem está inscrito</TituloSeccao>
+            <TituloSeccao id="t-quem" ler={<>São cem figuras, que valem todos os inscritos, e a cor separa os grupos escolhidos nos botões. As barras são as razões de quem se inscreveu no último mês. A linha é o número de inscritos desde 2013.</>}>Quem está inscrito</TituloSeccao>
             <QuemInscrito d={desemprego} />
           </section>
         )}
 
         {curva && (
           <section id="curva" className="seccao-indicador" aria-labelledby="t-curva">
-            <TituloSeccao id="t-curva">A curva</TituloSeccao>
+            <TituloSeccao id="t-curva" ler={<>Cada ponto é um prazo, dos três meses aos trinta anos, e a altura é o juro que os Estados pagam para pedir dinheiro por esse tempo. A linha cheia é hoje e as tracejadas há um mês e há um ano: se a cheia vai por cima, pedir dinheiro ficou mais caro.</>}>A curva</TituloSeccao>
             <CurvaRendimentos dias={curva.dias} prazos={curva.prazos} />
           </section>
         )}
 
         {pir && (
           <section id="idades" className="seccao-indicador" aria-labelledby="t-idades">
-            <TituloSeccao id="t-idades">Estrutura etária</TituloSeccao>
+            <TituloSeccao id="t-idades" ler={<>Cada barra é um grupo de idades, com os mais novos em baixo e os mais velhos em cima: homens à esquerda, mulheres à direita. Quanto mais comprida, mais gente. O contorno é a população de 1991, para comparar.</>}>Estrutura etária</TituloSeccao>
             <Piramide dados={pir} />
           </section>
         )}
@@ -361,7 +363,7 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {eur && (
           <section id="europa" className="seccao-indicador" aria-labelledby="t-europa">
-            <TituloSeccao id="t-europa">{eur.ambito === "UE" ? "Na União Europeia" : "Na Zona Euro"}</TituloSeccao>
+            <TituloSeccao id="t-europa" ler={<>Cada barra é um país, por ordem. A de cor mais forte é a de Portugal e a tracejada a média da União Europeia.</>}>{eur.ambito === "UE" ? "Na União Europeia" : "Na Zona Euro"}</TituloSeccao>
             <EuropaFaixa todos={europeus} />
             {dispersaoDesde && (
               <p className="ligacao-dispersao">

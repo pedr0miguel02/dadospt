@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -20,7 +20,7 @@ export function Concelhos({ anos, concelhos, lugares, media }: Pick<DadosEstrada
   const s = concelhos[sel], nome = lugares.find((l) => l.c === sel)!.n, vit = s[1], topo = Math.max(...vit.map((v) => v ?? 0), 1), lista = Object.entries(valores).filter(([, v]) => v !== null).sort((a, b) => b[1]! - a[1]!), pos = lista.findIndex(([c]) => c === sel) + 1;
   return (
     <section className="est-concelhos" aria-labelledby="est-mapa">
-      <TituloSeccao id="est-mapa">Concelho a concelho<Info sobre="este mapa">As vítimas são os mortos e os feridos em acidentes que aconteceram no concelho, vivam lá ou não: por isso, os concelhos pequenos atravessados por estradas com muito trânsito ficam com valores altos. A ANSR não divulga os números muito pequenos, que ficam sem cor. A população é a média de cada ano, do INE.</Info></TituloSeccao>
+      <TituloSeccao id="est-mapa">Concelho a concelho<Info sobre="este mapa"><Ler>Quanto mais escuro o concelho, mais mortos e feridos por mil habitantes. Escolha um para ver, em baixo, quantas pessoas morreram ou ficaram feridas em cada ano.</Ler>As vítimas são os mortos e os feridos em acidentes que aconteceram no concelho, vivam lá ou não: por isso, os concelhos pequenos atravessados por estradas com muito trânsito ficam com valores altos. A ANSR não divulga os números muito pequenos, que ficam sem cor. A população é a média de cada ano, do INE.</Info></TituloSeccao>
       <div className="est-escolha"><ListaPendente rotulo="Concelho" valor={sel} onMudar={setSel} procurar opcoes={lugares.map((l) => ({ valor: l.c, rotulo: l.n }))} /><Correr anos={usados} k={j} setK={setJ} ms={1100} /></div>
       <div className="est-concelhos-corpo">
         <MapaValores valores={valores} classe={classe} escolhido={sel} aoEscolher={setSel} rotulo="Vítimas por mil habitantes em cada concelho" dica={(c, v) => (v === null ? "Sem dados divulgados" : `${num(v, 1)} vítimas por mil habitantes em ${anos[k]}`)}

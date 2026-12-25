@@ -3,7 +3,7 @@
 /** Uma carote do concelho: as rochas que lá afloram, empilhadas da mais recente para a mais antiga, com a espessura da área que ocupam. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ListaPendente } from "@/components/ListaPendente";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -31,7 +31,7 @@ export function Carote({ d, lugares }: { d: DadosGeologia; lugares: Lugares }) {
   const sorte = () => setCon(d.concelhos[Math.floor(Math.random() * d.concelhos.length)][0]);
   return (
     <section className="gg-seccao" aria-labelledby="gg-carote">
-      <TituloSeccao id="gg-carote">Uma carote do seu concelho<Info sobre="este desenho">Uma carote é o cilindro de rocha que sai de um furo. Esta é imaginária: empilha as rochas que se veem à superfície do concelho, da mais recente para a mais antiga, e a altura de cada camada é a parte do concelho que ela ocupa. As que ocupam muito pouco ficam um pouco maiores do que deviam, para se verem. As ilhas não fazem parte do mapa geológico usado.</Info></TituloSeccao>
+      <TituloSeccao id="gg-carote">Uma carote do seu concelho<Info sobre="este desenho"><Ler>É como um furo que tirasse um cilindro de rocha: em cima a mais recente, em baixo a mais antiga. A altura de cada camada é a parte do concelho que ela ocupa, e não a grossura que tem debaixo do chão.</Ler>Uma carote é o cilindro de rocha que sai de um furo. Esta é imaginária: empilha as rochas que se veem à superfície do concelho, da mais recente para a mais antiga, e a altura de cada camada é a parte do concelho que ela ocupa. As que ocupam muito pouco ficam um pouco maiores do que deviam, para se verem. As ilhas não fazem parte do mapa geológico usado.</Info></TituloSeccao>
       <div className="gg-comandos"><ListaPendente rotulo="Concelho" opcoes={opcoes} valor={con} onMudar={setCon} procurar mostrarRotulo={false} /><button type="button" onClick={sorte} data-sem-imagem>Outro concelho</button></div>
       <div className="gg-carote-grelha">
         <div className="gg-carote-lado" aria-live="polite" key={`t${con}`}>

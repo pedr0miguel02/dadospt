@@ -7,7 +7,7 @@ import { Analise } from "@/components/Analise";
 import { Entidades, Grelha, MesAMes, Motivos } from "@/components/contratos/alteracoes/Desenhos";
 import { Percursos } from "@/components/contratos/alteracoes/Percursos";
 import { Procurar } from "@/components/contratos/alteracoes/Procurar";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -68,27 +68,27 @@ export default async function PaginaAlteracoes() {
         <section className="parlamento-seccao" aria-labelledby="al-percursos">
           <TituloSeccao id="al-percursos">
             Os contratos que mais mudaram
-            <Info sobre="os contratos que mais mudaram">Os contratos com alterações publicadas de {periodo}. O círculo de dentro é o preço com que o contrato foi assinado e o de fora o que tem agora, contando todas as alterações, também as mais antigas. Na lista por percentagem só entram contratos de 20 mil euros ou mais. O gráfico mostra o caminho do contrato escolhido, desde a assinatura.</Info>
+            <Info sobre="os contratos que mais mudaram"><Ler>O círculo azul é o preço com que o contrato foi assinado e o vermelho, à volta, o preço de agora. Quanto mais vermelho se vê, mais subiu. Toque num para ver, ao lado, quando o preço mudou.</Ler>Os contratos com alterações publicadas de {periodo}. O círculo de dentro é o preço com que o contrato foi assinado e o de fora o que tem agora, contando todas as alterações, também as mais antigas. Na lista por percentagem só entram contratos de 20 mil euros ou mais. O gráfico mostra o caminho do contrato escolhido, desde a assinatura.</Info>
           </TituloSeccao>
           <Percursos listas={{ maiores: d.maiores.slice(0, 12), vezes: d.vezes.slice(0, 12), seguidas: d.seguidas.slice(0, 12) }} nomes={d.nomes} ate={d.ate} />
         </section>
 
         <div className="al-duas">
           <section className="parlamento-seccao" aria-labelledby="al-grelha">
-            <TituloSeccao id="al-grelha">Quanto mudam<Info sobre="a grelha">Cada quadrado junta os contratos com o mesmo preço inicial (para a direita, mais caros) e a mesma mudança (para cima, mais aumento). Quanto mais forte a cor, mais contratos. Só entram os que mudaram de preço. A linha tracejada marca mais 50 %.</Info></TituloSeccao>
+            <TituloSeccao id="al-grelha">Quanto mudam<Info sobre="a grelha"><Ler>Cada quadrado junta contratos parecidos: para a direita, os mais caros; para cima, os que mais subiram de preço. A cor mais forte é onde há mais. Abaixo do zero, a verde, estão os que ficaram mais baratos.</Ler>Cada quadrado junta os contratos com o mesmo preço inicial (para a direita, mais caros) e a mesma mudança (para cima, mais aumento). Quanto mais forte a cor, mais contratos. Só entram os que mudaram de preço. A linha tracejada marca mais 50 %.</Info></TituloSeccao>
             <Grelha grelha={d.grelha} />
             <p className="cos-nota">Preço inicial, da esquerda para a direita; mudança até agora, de baixo para cima.</p>
           </section>
           <section className="parlamento-seccao" aria-labelledby="al-motivos">
-            <TituloSeccao id="al-motivos">Porque mudam<Info sobre="os motivos"><>O motivo é o fundamento legal que a entidade escolheu ao registar a alteração, junto por assunto. {Object.values(MOTIVOS).filter((m) => m.nome !== "Outros motivos").map((m) => `${m.nome}: ${m.texto}`).join(". ")}. A soma dos euros a mais conta só as alterações que subiram o preço.</></Info></TituloSeccao>
+            <TituloSeccao id="al-motivos">Porque mudam<Info sobre="os motivos"><Ler>Cada linha é um motivo e liga duas contas: à esquerda, a parte das alterações em que foi usado; à direita, a parte do dinheiro a mais. Uma linha que sobe é um motivo que aparece pouco mas custa muito.</Ler><>O motivo é o fundamento legal que a entidade escolheu ao registar a alteração, junto por assunto. {Object.values(MOTIVOS).filter((m) => m.nome !== "Outros motivos").map((m) => `${m.nome}: ${m.texto}`).join(". ")}. A soma dos euros a mais conta só as alterações que subiram o preço.</></Info></TituloSeccao>
             <Motivos grupos={d.grupos} />
           </section>
           <section className="parlamento-seccao" aria-labelledby="al-meses">
-            <TituloSeccao id="al-meses">Mês a mês<Info sobre="os meses">A soma, em cada mês de publicação, dos euros que as alterações acrescentaram (para cima) e dos que retiraram (para baixo). O último mês vai até {dataLonga(d.ate)}.</Info></TituloSeccao>
+            <TituloSeccao id="al-meses">Mês a mês<Info sobre="os meses"><Ler>Para cima, a vermelho, o dinheiro que as alterações somaram aos contratos em cada mês; para baixo, a verde, o que lhes tiraram.</Ler>A soma, em cada mês de publicação, dos euros que as alterações acrescentaram (para cima) e dos que retiraram (para baixo). O último mês vai até {dataLonga(d.ate)}.</Info></TituloSeccao>
             <MesAMes meses={d.meses} />
           </section>
           <section className="parlamento-seccao" aria-labelledby="al-entidades">
-            <TituloSeccao id="al-entidades">Quem mais acrescentou<Info sobre="esta lista">As entidades pela soma dos aumentos publicados de {periodo}. As que têm mais obras e contratos maiores aparecem naturalmente em cima.</Info></TituloSeccao>
+            <TituloSeccao id="al-entidades">Quem mais acrescentou<Info sobre="esta lista"><Ler>Quanto maior o círculo, mais dinheiro foi acrescentado aos contratos da entidade. O valor está à direita.</Ler>As entidades pela soma dos aumentos publicados de {periodo}. As que têm mais obras e contratos maiores aparecem naturalmente em cima.</Info></TituloSeccao>
             <Entidades d={d} />
           </section>
         </div>

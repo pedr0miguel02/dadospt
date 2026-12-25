@@ -4,7 +4,7 @@ import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
 import { Analise } from "@/components/Analise";
 import { Retrato } from "@/components/europa/Retrato";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { MapaEuropa } from "@/components/MapaEuropa";
 import { Hinos } from "@/components/uniao/Hinos";
 import { Uniao } from "@/components/uniao/Uniao";
@@ -85,7 +85,7 @@ export default function Europa() {
           <section className="europa-retrato" aria-labelledby="europa-retrato-titulo">
             <TituloSeccao id="europa-retrato-titulo">
               O retrato de Portugal
-              <Info sobre="o retrato">Cada ponto é um dos {retrato.length} indicadores que têm um lado melhor (menos desemprego, mais emprego) e valor em pelo menos 18 países. O lugar conta do melhor para o pior, com os valores arredondados como se mostram no site. Ficam de fora os indicadores sem um lado melhor, como a idade média da população. «Há dez anos» compara o mesmo período de há dez anos; os indicadores sem valor nessa altura aparecem a tracejado. Escolha um ponto para abrir o indicador.</Info>
+              <Info sobre="o retrato"><Ler>Cada ponto é um indicador e cada linha um assunto. À direita, a verde, os indicadores em que Portugal está entre os melhores; à esquerda, a vermelho, aqueles em que está entre os piores. Toque num ponto para ver qual é.</Ler>Cada ponto é um dos {retrato.length} indicadores que têm um lado melhor (menos desemprego, mais emprego) e valor em pelo menos 18 países. O lugar conta do melhor para o pior, com os valores arredondados como se mostram no site. Ficam de fora os indicadores sem um lado melhor, como a idade média da população. «Há dez anos» compara o mesmo período de há dez anos; os indicadores sem valor nessa altura aparecem a tracejado. Escolha um ponto para abrir o indicador.</Info>
             </TituloSeccao>
             <Retrato pontos={retrato} />
             <Analise itens={analiseRetrato(retrato)} />

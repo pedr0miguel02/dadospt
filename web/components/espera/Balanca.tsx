@@ -3,7 +3,7 @@
 /** O que se faz e o que fica por fazer: em cada ano, as cirurgias programadas para cima e, na mesma escala, quem ficou à espera para baixo. */
 import { useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { mesLongo, mesNome, num } from "@/lib/espera";
@@ -15,7 +15,7 @@ export function Balanca({ anos }: { anos: AnoBalanca[] }) {
   const cima = curto ? 190 : 270, maiorF = Math.max(...anos.map((a) => a.feitas)), esc = cima / maiorF, baixo = Math.max(...anos.map((a) => a.lista)) * esc, faixa = curto ? 26 : 34, H = cima + faixa + baixo + 8, p = L / anos.length, w = Math.min(64, p - (curto ? 4 : 12));
   return (
     <section className="esp-balanca" aria-labelledby="esp-anos">
-      <TituloSeccao id="esp-anos">Opera-se mais, e a lista cresce mais ainda<Info sobre="as contas de cada ano">Para cima, as cirurgias programadas feitas em cada ano nos hospitais do SNS; não entram as urgentes. Para baixo, as pessoas inscritas para cirurgia no fim do ano, na mesma escala. O último ano ainda não acabou e vai a tracejado.</Info></TituloSeccao>
+      <TituloSeccao id="esp-anos">Opera-se mais, e a lista cresce mais ainda<Info sobre="as contas de cada ano"><Ler>Para cima, as cirurgias programadas feitas em cada ano nos hospitais do SNS; não entram as urgentes. Para baixo, as pessoas inscritas para cirurgia no fim do ano, na mesma escala. O último ano ainda não acabou e vai a tracejado.</Ler></Info></TituloSeccao>
       <div className="esp-balanca-topo" aria-live="polite">
         <p><b><Rolo texto={num(s.feitas)} sempre /></b><span><i />cirurgias programadas {s.m < 12 ? `de janeiro a ${mesNome(s.m)} de ${s.a}` : `em ${s.a}`}</span></p>
         <p><b><Rolo texto={num(s.lista)} sempre /></b><span><i data-fora />pessoas à espera em {mesLongo(s.quando)}</span></p>

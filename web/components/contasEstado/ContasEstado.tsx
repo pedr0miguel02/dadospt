@@ -3,6 +3,7 @@
 /** As contas do Estado, ano a ano: o desenho do dinheiro, a régua dos saldos (para escolher o ano) e, por baixo, o que se escolheu por dentro. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import { BandeiraPais } from "@/components/BandeiraPais";
 import { useLargura } from "@/lib/useLargura";
 import { LinhaAnos } from "@/components/graficos/LinhaAnos";
@@ -112,7 +113,7 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
       <MosaicoContas dados={dados} k={k} titulo="h2" aoEscolher={setId} />
       <section className="cst-dentro" aria-live="polite" style={{ "--cst-cor": cor } as React.CSSProperties}>
         <header>
-          <h2>{item.nome}</h2>
+          <h2>{item.nome}<Info rotulo="Como se lê este gráfico"><Ler>A linha é o que o Estado gastou nesta área em cada ano. Ao lado, as barras dividem o último ano. Em baixo, cada bandeira está na parte da riqueza do país que esse Estado gasta nisto: mais à direita, gasta mais.</Ler></Info></h2>
           <p><b>{milhoes(item.e[k])}</b> em {dados.anos[k]}, {dec((item.e[k] / total) * 100, 1)} % {f ? "do que o Estado gastou" : "do que o Estado recebeu"} e {dec(item.p[k], 1)} % do PIB. {item.explica}</p>
         </header>
         <div className="cst-dentro-corpo">

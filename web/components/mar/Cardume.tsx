@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Especie, milhoes, num, toneladas } from "@/lib/mar";
@@ -65,7 +65,7 @@ export function Cardume({ anos, especies }: { anos: number[]; especies: Especie[
   return (
     <section className="oce-cardume" data-fundo="ceu" aria-labelledby="oce-cardume">
       <div className="oce-cardume-topo">
-        <h2 id="oce-cardume">O cardume que chegou aos portos</h2>
+        <h2 id="oce-cardume">O cardume que chegou aos portos<Info rotulo="Como se lê este gráfico"><Ler>Cada peixe desenhado vale 500 toneladas e o desenho é a espécie. Quanto maior o cardume de uma espécie, mais se pescou dela. Mova a barra para ver outros anos.</Ler></Info></h2>
         <p className="oce-grande"><b><Rolo texto={num(totais[k])} sempre /></b> <span>toneladas em {anos[k]}<Info sobre="o pescado descarregado">Pescado fresco ou refrigerado descarregado nos portos portugueses, em peso, segundo o INE e as direções da pesca. Não entra o que os barcos portugueses pescam longe e descarregam congelado ou salgado. Cada desenho vale {VALE} toneladas; as espécies com menos de {VALE / 2} não aparecem no cardume, mas estão na lista. Os desenhos são nossos.</Info></span></p>
       </div>
       <div className="oce-agua" ref={ref}>

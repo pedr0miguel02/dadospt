@@ -8,7 +8,7 @@ import Link from "@/components/Ligacao";
 
 import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -142,7 +142,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
 
       {fluxo.length > 0 && (
         <section className="parlamento-seccao" aria-labelledby="ctc-fluxo">
-          <TituloSeccao id="ctc-fluxo">De onde vem e para onde vai o dinheiro</TituloSeccao>
+          <TituloSeccao id="ctc-fluxo" ler={<>Lê‑se da esquerda para a direita: o que entra na câmara, a barra do meio, que é o total, e para onde sai. Quanto mais grossa a faixa, mais dinheiro.</>}>De onde vem e para onde vai o dinheiro</TituloSeccao>
           <FluxoDinheiro anos={fluxo} nome={`Câmara Municipal ${deLugar(c.nome)}`} />
         </section>
       )}
@@ -151,7 +151,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         <section className="parlamento-seccao" aria-labelledby="ctc-historico">
           <TituloSeccao id="ctc-historico">
             As contas desde {h.anos[0]}
-            <Info sobre="as contas de cada ano"><NotaHistorico /></Info>
+            <Info sobre="as contas de cada ano"><Ler>No gráfico grande, a altura de cada cor é o dinheiro dessa rubrica em cada ano, e a altura toda é o total. Na lista, cada linha tem a sua escala: serve para ver se sobe ou desce.</Ler><NotaHistorico /></Info>
           </TituloSeccao>
           <HistoricoContas dados={h} />
           {(faltaContas.length > 0 || faltaTipos.length > 0) && (
@@ -167,8 +167,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         <section className="parlamento-seccao" aria-labelledby="ctc-mudou">
           <TituloSeccao id="ctc-mudou">
             O que mais mudou
-            <Info sobre="o que mais mudou">
-              As rubricas com a maior diferença, em euros, entre dois anos seguidos. Comparam-se os artigos da classificação económica (o
+            <Info sobre="o que mais mudou"><Ler>Cada bola é uma rubrica. À direita, a azul, as que subiram; à esquerda, a vermelho, as que desceram: quanto mais longe do meio, maior a mudança em percentagem. O tamanho da bola é o dinheiro que mudou.</Ler>As rubricas com a maior diferença, em euros, entre dois anos seguidos. Comparam-se os artigos da classificação económica (o
               terceiro nível), ou o último nível das rubricas que têm menos. Por baixo do nome está a rubrica de onde vem.
             </Info>
           </TituloSeccao>
@@ -180,8 +179,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         <section className="parlamento-seccao" aria-labelledby="ctc-rubricas">
           <TituloSeccao id="ctc-rubricas">
             Rubrica a rubrica
-            <Info sobre="a árvore das contas">
-              Cada rubrica da receita e da despesa abre-se nas suas partes, como a DGAL as classifica: capítulo, grupo, artigo,
+            <Info sobre="a árvore das contas"><Ler>É uma árvore: escolha um ramo e ele abre‑se nas partes de que é feito, da esquerda para a direita. A barrinha é o peso de cada parte no ramo de onde veio.</Ler>Cada rubrica da receita e da despesa abre-se nas suas partes, como a DGAL as classifica: capítulo, grupo, artigo,
               subartigo e alínea. A percentagem é o peso no ramo de cima.
             </Info>
           </TituloSeccao>
@@ -194,8 +192,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         <section className="parlamento-seccao" aria-labelledby="ctc-oe">
           <TituloSeccao id="ctc-oe">
             O que o Orçamento do Estado de {oe.ano} transfere
-            <Info sobre="as transferências do Orçamento do Estado">
-              O que a Lei do Orçamento do Estado fixa para o município no ano (Mapa 12), pelas regras da Lei n.º 73/2013: o Fundo de
+            <Info sobre="as transferências do Orçamento do Estado"><Ler>São cem euros em moedas. A cor é o fundo a que pertencem: quanto mais moedas de uma cor, maior a parte que vem desse fundo.</Ler>O que a Lei do Orçamento do Estado fixa para o município no ano (Mapa 12), pelas regras da Lei n.º 73/2013: o Fundo de
               Equilíbrio Financeiro, o Fundo Social Municipal, a participação de até 5 % no IRS dos residentes, a participação de 7,5 % no IVA
               de alguns setores e o excedente do artigo 35.º. A parte do IRS de que a câmara prescinde é uma dedução para os residentes. O
               Fundo de Financiamento da Descentralização é pago à parte, pelas competências transferidas.
@@ -215,8 +212,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         <section className="parlamento-seccao" aria-labelledby="ctc-balanco">
           <TituloSeccao id="ctc-balanco">
             O balanço
-            <Info sobre="o balanço">
-              O balanço diz o que a câmara tem no fim do ano (o ativo: edifícios, estradas, terrenos, dinheiro em caixa, o que lhe devem) e
+            <Info sobre="o balanço"><Ler>Cada retângulo é uma linha do balanço e a área é o dinheiro. À esquerda, o que a câmara tem; à direita, de onde isso veio, com o que deve a castanho. Os dois lados somam sempre o mesmo.</Ler>O balanço diz o que a câmara tem no fim do ano (o ativo: edifícios, estradas, terrenos, dinheiro em caixa, o que lhe devem) e
               de onde isso vem: o que deve a outros (o passivo) e o que sobra depois de pagar tudo (o património líquido). As duas barras têm
               sempre o mesmo valor. O passivo do balanço não é a dívida total que conta para o limite da lei, que tem regras próprias.
             </Info>
@@ -229,8 +225,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
         <section className="parlamento-seccao" aria-labelledby="ctc-resultados">
           <TituloSeccao id="ctc-resultados">
             Os resultados de cada ano
-            <Info sobre="os resultados">
-              A demonstração dos resultados junta os rendimentos (impostos, transferências, vendas) e os gastos do ano, pagos ou não, e a
+            <Info sobre="os resultados"><Ler>Lê‑se de cima para baixo, como uma escada: a verde o que a câmara ganhou, que empurra para a direita, e a vermelho o que gastou, que puxa para a esquerda. A última barra é o que sobrou no fim do ano.</Ler>A demonstração dos resultados junta os rendimentos (impostos, transferências, vendas) e os gastos do ano, pagos ou não, e a
               depreciação das estradas, edifícios e equipamentos. Os gastos vêm com sinal negativo. É diferente da receita cobrada e da
               despesa paga, que contam o dinheiro que entrou e saiu.
             </Info>
@@ -241,19 +236,19 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
 
       {divida && (
         <section className="parlamento-seccao" aria-labelledby="ctc-divida">
-          <TituloSeccao id="ctc-divida">Dívida total</TituloSeccao>
+          <TituloSeccao id="ctc-divida" ler={<>O ponteiro mostra que parte do limite da lei já está usada: no vermelho, passou‑o. No gráfico, a mancha é a dívida e a linha a tracejado o limite: se a mancha lhe toca, a câmara chegou ao máximo.</>}>Dívida total</TituloSeccao>
           {divida}
         </section>
       )}
       {pagamentos && (
         <section className="parlamento-seccao" aria-labelledby="ctc-pmp">
-          <TituloSeccao id="ctc-pmp">Prazo médio de pagamentos</TituloSeccao>
+          <TituloSeccao id="ctc-pmp" ler={<>Cada bolinha é um dia que a câmara demora a pagar, em média. Na linha, quanto mais alto, mais tempo demorou.</>}>Prazo médio de pagamentos</TituloSeccao>
           {pagamentos}
         </section>
       )}
       {trabalhadores && (
         <section className="parlamento-seccao" aria-labelledby="ctc-trabalhadores">
-          <TituloSeccao id="ctc-trabalhadores">Trabalhadores</TituloSeccao>
+          <TituloSeccao id="ctc-trabalhadores" ler={<>As dez figuras são todos os trabalhadores da câmara: a cor de vinho as mulheres e a azul os homens. No gráfico, cada linha é um dos dois, ano a ano.</>}>Trabalhadores</TituloSeccao>
           {trabalhadores}
         </section>
       )}

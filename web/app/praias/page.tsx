@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { EstadoMar } from "@/components/meteorologia/EstadoMar";
 import { IndiceUv } from "@/components/meteorologia/IndiceUv";
 import { Pagina } from "@/components/Pagina";
@@ -98,8 +98,7 @@ export default async function Praias() {
         <section className="parlamento-seccao" aria-labelledby="pr-bandeira">
           <TituloSeccao id="pr-bandeira">
             Praias com Bandeira Azul
-            <Info sobre="a Bandeira Azul">
-              A Bandeira Azul é um galardão que a Associação Bandeira Azul da Europa atribui em cada época balnear às praias que cumprem
+            <Info sobre="a Bandeira Azul"><Ler>Cada ponto no mapa é uma praia com Bandeira Azul, e as cores separam as da costa das do interior. Na lista, cada bolinha é uma praia: o concelho com mais bolinhas é o que tem mais.</Ler>A Bandeira Azul é um galardão que a Associação Bandeira Azul da Europa atribui em cada época balnear às praias que cumprem
               critérios de qualidade da água, de segurança, de serviços e de informação ambiental. A lista e a localização de cada praia
               são as dos dados abertos do Turismo de Portugal (licença CC BY 4.0), que só têm o continente.
             </Info>
@@ -111,8 +110,7 @@ export default async function Praias() {
           <section className="parlamento-seccao" aria-labelledby="pr-mar">
             <TituloSeccao id="pr-mar">
               O mar
-              <Info sobre="o estado do mar">
-                A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
+              <Info sobre="o estado do mar"><Ler>Cada cartão é um ponto da costa. O número é a altura das ondas, da menor à maior do dia, e a seta diz de onde vêm.</Ler>A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
                 período, a direção de onde vem a ondulação e a temperatura da água à superfície.
               </Info>
             </TituloSeccao>
@@ -124,8 +122,7 @@ export default async function Praias() {
           <section className="parlamento-seccao" aria-labelledby="pr-uv">
             <TituloSeccao id="pr-uv">
               O sol: índice ultravioleta
-              <Info sobre="o índice ultravioleta">
-                O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha. As
+              <Info sobre="o índice ultravioleta"><Ler>Quanto mais comprida e mais escura a barra, mais forte está o sol. A partir de 3 já convém proteger a pele, e a partir de 8 a proteção tem de ser reforçada.</Ler>O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha. As
                 classes são as da Organização Mundial da Saúde: a partir de 3 recomenda-se proteção e, a partir de 8, proteção reforçada.
               </Info>
             </TituloSeccao>
@@ -135,7 +132,7 @@ export default async function Praias() {
 
         {aguas && totalAguas > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pr-agua">
-            <TituloSeccao id="pr-agua">A qualidade da água</TituloSeccao>
+            <TituloSeccao id="pr-agua" ler={<>A barra são todas as águas balneares do país e cada cor é uma classe de qualidade. Quanto mais comprida a cor, mais praias tiveram essa nota.</>}>A qualidade da água</TituloSeccao>
             <p className="pr-agua-txt">
               Na época balnear de {aguas.ano}, o país tinha <strong>{n0(totalAguas)}</strong> águas balneares (praias de mar, de rio e de
               albufeira vigiadas pelo Estado){excelente && aguas.pais[excelente.c] !== undefined && <>, <strong>{n0(aguas.pais[excelente.c])}</strong> delas com água de qualidade excelente</>}.

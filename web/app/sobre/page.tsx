@@ -18,6 +18,7 @@ import { semQuebraNoHifen as t } from "@/lib/texto";
 
 import { cartaoSobre } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ComoLer } from "@/components/Info";
 export const metadata: Metadata = {
   title: "Sobre o Lusómetro",
   description:
@@ -204,7 +205,7 @@ export default function Sobre() {
 
         <section id="fontes" className="sobre-seccao" aria-labelledby="fontes-titulo">
           <div className="sobre-seccao-cabeca">
-            <h2 id="fontes-titulo">De onde vêm os números</h2>
+            <h2 id="fontes-titulo">De onde vêm os números<ComoLer>O comprimento da barra é o número de indicadores que vêm dessa fonte.</ComoLer></h2>
             <p>
               {t(`Os dados vêm de ${FONTES_OFICIAIS.length} entidades oficiais e instituições científicas. Primeiro, as fontes dos indicadores e quantos tem cada uma: os ${numero(n.indicadores, 0)} com página própria`)}
               {comparacao.length > 0 && <>{t(" e, nas páginas de comparação, ")}{comparacao.map((c, i) => (

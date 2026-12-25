@@ -82,7 +82,7 @@ export default async function Inicio() {
       </section>
 
       <section className="painel-seccao" aria-labelledby="painel">
-        <TituloSeccao id="painel" fonte="Lusómetro, a partir da fonte oficial de cada indicador">O que melhorou e o que piorou</TituloSeccao>
+        <TituloSeccao id="painel" fonte="Lusómetro, a partir da fonte oficial de cada indicador" ler={<>Cada traço é um indicador. Para a direita, a verde, os que melhoraram; para a esquerda, a vermelho, os que pioraram; a cinzento, os que ficaram iguais ou que não têm um lado melhor.</>}>O que melhorou e o que piorou</TituloSeccao>
         <Barometro temas={temas} totais={totalDoTema} />
       </section>
 

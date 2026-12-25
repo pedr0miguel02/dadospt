@@ -11,7 +11,7 @@ import { MapaZoom } from "@/components/MapaZoom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Limites } from "@/components/ar/Limites";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { numero } from "@/lib/formato";
@@ -144,7 +144,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
   return (
     <div className="ar" style={{ "--ar-max": max } as React.CSSProperties}>
       <section className="ar-heroi" aria-labelledby="ar-agora">
-        <h2 id="ar-agora" className="sr-only">O mapa das estações, hora a hora</h2>
+        <h2 id="ar-agora" className="sr-only">O mapa das estações, hora a hora<Info rotulo="Como se lê este gráfico"><Ler>Cada ponto é uma estação que mede o ar e a cor é o valor dessa hora: quanto mais escura, mais poluente havia. Os círculos aumentam o Porto e Lisboa, onde há muitas estações juntas. Escolha o poluente em cima.</Ler></Info></h2>
         <div className="ar-mapa-caixa">
           <MapaZoom className="ar-mapa" vista={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} max={8} role="img"
             aria-label={`Mapa de Portugal continental com as ${medem.length} estações que medem ${info.nome.toLowerCase()}, coloridas pelo valor das ${nomeHora}`}
@@ -373,10 +373,8 @@ function Grelha({ d, ordem, pol, h, max, est, onEscolher }: {
     <section className="parlamento-seccao ar-grelha-seccao" aria-labelledby="ar-grelha">
       <TituloSeccao id="ar-grelha">
         Hora a hora, estação a estação
-        <Info sobre="a grelha">
-          Cada linha é uma estação e cada quadrado uma hora, com a mesma cor do mapa. As estações estão por rede, de norte a sul, e
-          por ordem alfabética. Um quadrado vazio é uma hora sem medição válida. A coluna marcada é a hora escolhida no mapa.
-        </Info>
+        <Info sobre="a grelha"><Ler>Cada linha é uma estação e cada quadrado uma hora, com a mesma cor do mapa. As estações estão por rede, de norte a sul, e
+          por ordem alfabética. Um quadrado vazio é uma hora sem medição válida. A coluna marcada é a hora escolhida no mapa.</Ler></Info>
       </TituloSeccao>
       <p className="ar-grelha-lead">{info.nome} ({info.formula}), em µg/m³, das {hora(d.horas[0])} de {dia(d.horas[0])} às {horaFim(d.horas[n - 1])} de {dia(d.horas[n - 1])}.</p>
       <div className="ar-grelha-caixa" ref={caixa} onPointerLeave={() => setDica(null)}>
@@ -441,8 +439,7 @@ function Estacao({ d, est, h, tetos, opcoes, onMudar }: {
     <section className="parlamento-seccao ar-estacao-seccao" aria-labelledby="ar-estacao">
       <TituloSeccao id="ar-estacao">
         Uma estação
-        <Info sobre="a estação">
-          Os poluentes que a estação mede nas últimas 24 horas, cada um com a escala de cores do mapa. Uma linha interrompida é uma
+        <Info sobre="a estação"><Ler>Cada quadro é um poluente medido nesta estação nas últimas 24 horas. Quanto mais alta e mais escura a linha, mais poluente havia.</Ler>Os poluentes que a estação mede nas últimas 24 horas, cada um com a escala de cores do mapa. Uma linha interrompida é uma
           hora sem medição. Escolha a estação na lista, no mapa, na lista dos valores mais altos ou na grelha.
         </Info>
       </TituloSeccao>

@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosTurismo, ESCOLHER_PAIS, grande, num, pct } from "@/lib/turismo";
@@ -30,7 +30,7 @@ export function Quadro({ anos, paises, nacional, total }: Pick<DadosTurismo, "an
   const vai = (c: string) => { window.dispatchEvent(new CustomEvent(ESCOLHER_PAIS, { detail: c })); document.getElementById("tur-dormem")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
   return (
     <section className="tur-heroi" data-fundo="marinho" aria-labelledby="tur-chegadas">
-      <TituloSeccao id="tur-chegadas">Chegadas<Info sobre="este quadro">As dormidas de estrangeiros nos hotéis, no alojamento local com dez ou mais camas e no turismo rural, pelo país onde vivem. Uma dormida é uma pessoa durante uma noite: um casal que fique três noites conta seis. A última coluna compara com o ano anterior. Carregue numa linha para ver onde dorme quem vem desse país.</Info></TituloSeccao>
+      <TituloSeccao id="tur-chegadas">Chegadas<Info sobre="este quadro"><Ler>É um painel de chegadas: cada linha é um país, com as noites que os turistas de lá dormiram em Portugal, a parte que isso é do total e quanto mudou num ano.</Ler>As dormidas de estrangeiros nos hotéis, no alojamento local com dez ou mais camas e no turismo rural, pelo país onde vivem. Uma dormida é uma pessoa durante uma noite: um casal que fique três noites conta seis. A última coluna compara com o ano anterior. Carregue numa linha para ver onde dorme quem vem desse país.</Info></TituloSeccao>
       <p className="tur-total" aria-live="polite"><b><Rolo texto={num(estrangeiros / 1e6, 1)} sempre /></b><span>milhões de noites dormidas por estrangeiros em {anos[k]}, {pct((estrangeiros / total[k]) * 100)} do total de {grande(total[k])}</span></p>
       <Correr anos={anos} k={k} setK={setK} ms={1700} />
       <div className="tur-quadro" ref={ref}>

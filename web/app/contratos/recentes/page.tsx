@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/Ligacao";
 import { Analise } from "@/components/Analise";
 import { Recentes } from "@/components/contratos/recentes/Recentes";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -55,7 +55,7 @@ export default async function ContratosRecentes() {
         <section className="parlamento-seccao" aria-labelledby="crc-lista">
           <TituloSeccao id="crc-lista">
             Dia a dia, concelho a concelho
-            <Info sobre="a lista">Todos os contratos publicados nos últimos {d.dias.length} dias do ficheiro do IMPIC. Ao escolher um concelho, vêem-se também os anteriores, até aos últimos 25 publicados. O concelho é o do local de execução que a entidade registou, e não o da sede de quem contrata; os contratos registados só com «Portugal» não têm concelho. A data é a de publicação no BASE. Quando o contrato é com uma pessoa singular, o nome não aparece e, em vez do texto do contrato, está a descrição do tipo de compra.</Info>
+            <Info sobre="a lista"><Ler>Cada círculo de cima é um dia e o tamanho é o valor dos contratos publicados. No mapa, cada círculo é um concelho. Escolha um dia ou um concelho para ver os contratos na lista.</Ler>Todos os contratos publicados nos últimos {d.dias.length} dias do ficheiro do IMPIC. Ao escolher um concelho, vêem-se também os anteriores, até aos últimos 25 publicados. O concelho é o do local de execução que a entidade registou, e não o da sede de quem contrata; os contratos registados só com «Portugal» não têm concelho. A data é a de publicação no BASE. Quando o contrato é com uma pessoa singular, o nome não aparece e, em vez do texto do contrato, está a descrição do tipo de compra.</Info>
           </TituloSeccao>
           <Recentes inicial={recorte(d, dosUltimosDias(d).slice(0, 12))} dias={d.dias} concelhos={lista.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, grupo: nomeGrupo(c) }))} />
         </section>

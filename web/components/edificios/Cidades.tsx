@@ -1,5 +1,5 @@
 /** As quatro cidades no mapa, a distância a Lisboa e os dias de votações do Parlamento Europeu, que anda entre duas delas. */
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { CIDADES, LISBOA_MAPA, type IdCidade } from "@/lib/edificios";
 import { PAISES_MAPA } from "@/lib/mapaEuropa";
@@ -17,7 +17,7 @@ export function Cidades({ sessoes }: { sessoes: { data: string; b: boolean; n: n
   const anos = [...new Set(meses.map((m) => m.mes.slice(0, 4)))];
   return (
     <section className="edf-cidades" aria-labelledby="edf-quatro">
-      <TituloSeccao id="edf-quatro" fonte="Natural Earth (mapa) e Parlamento Europeu, dados abertos (sessões)">Quatro cidades, longe de Lisboa<Info sobre="as distâncias">Em linha reta, entre o centro de Lisboa e os edifícios de cada cidade. As sedes foram fixadas pelos governos e estão num protocolo dos tratados: só se mudam com o acordo dos 27.</Info></TituloSeccao>
+      <TituloSeccao id="edf-quatro" fonte="Natural Earth (mapa) e Parlamento Europeu, dados abertos (sessões)">Quatro cidades, longe de Lisboa<Info sobre="as distâncias"><Ler>No mapa, cada arco liga Lisboa a uma das cidades. À direita, cada ponto é um dia com votações do Parlamento Europeu, no mês em que foi: azul em Estrasburgo, vermelho em Bruxelas.</Ler>Em linha reta, entre o centro de Lisboa e os edifícios de cada cidade. As sedes foram fixadas pelos governos e estão num protocolo dos tratados: só se mudam com o acordo dos 27.</Info></TituloSeccao>
       <div className="edf-cidades-corpo">
         <svg className="edf-mapa" viewBox={`${X} ${Y} ${W} ${H}`} role="img" aria-label={ids.map((c) => `${CIDADES[c].nome}, a ${CIDADES[c].km} quilómetros de Lisboa`).join("; ")} data-sem-movimento="">
           <g>{PAISES_MAPA.map((p) => <path key={p.id} d={p.d} data-ue={p.nome ? "" : undefined} data-pt={p.id === "620" ? "" : undefined} />)}</g>

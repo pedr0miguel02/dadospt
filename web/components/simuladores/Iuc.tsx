@@ -16,7 +16,7 @@ import {
 } from "@/lib/iucCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import type { Visual } from "@/lib/cartaoPartilha";
@@ -293,12 +293,10 @@ function Escaloes({ d, categoria }: { d: DadosIUC; categoria: "A" | "B" | "E" })
     <section className="sim-secao" aria-labelledby="iuc-escaloes">
       <h2 id="iuc-escaloes">
         O mesmo {categoria === "E" ? "veículo" : "carro"} noutros escalões
-        <Info sobre="esta tabela">
-          A tabela do imposto à volta do veículo escolhido: cada célula é o IUC por ano com o mesmo
+        <Info sobre="esta tabela"><Ler>A tabela do imposto à volta do veículo escolhido: cada célula é o IUC por ano com o mesmo
           {categoria === "B" ? " ano da matrícula e combustível" : " combustível"}, noutra cilindrada
           {categoria === "B" ? " e noutras emissões" : " e noutro período da matrícula"}. A célula marcada é a do seu veículo; a cor é
-          mais forte onde o imposto é mais alto.
-        </Info>
+          mais forte onde o imposto é mais alto.</Ler></Info>
       </h2>
       <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
         <table className="sim-tabela iuc-grelha">

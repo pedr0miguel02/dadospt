@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { EstadoMar } from "@/components/meteorologia/EstadoMar";
 import { MapaMeteo } from "@/components/meteorologia/mapa/MapaMeteo";
@@ -34,8 +34,7 @@ export default async function Mar() {
             <TituloSeccao id="mt-mar">
               <IconeTema tema="mar" tamanho={28} classe="titulo-icone" />
               Estado do mar
-              <Info sobre="o estado do mar">
-                A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
+              <Info sobre="o estado do mar"><Ler>Cada cartão é um ponto da costa. O número é a altura das ondas, da menor à maior do dia, e a seta diz de onde vêm.</Ler>A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
                 período, a direção de onde vem a ondulação e a temperatura da água à superfície.
               </Info>
             </TituloSeccao>

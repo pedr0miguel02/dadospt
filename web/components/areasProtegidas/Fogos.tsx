@@ -3,7 +3,7 @@
 /** O que ardeu em cada área, ano a ano: uma linha por área, um quadrado por ano, mais escuro quanto maior a parte que ardeu. */
 import { useMemo } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Area, areaTexto, nomeInteiro } from "@/lib/areasProtegidasTipos";
 import { useLargura } from "@/lib/useLargura";
@@ -17,7 +17,7 @@ export function Fogos({ areas, anos: [a0, a1], id, onEscolher }: { areas: Area[]
   const piores = anos.map((y, i) => ({ y, v: total[i] })).sort((x, y) => y.v - x.v).slice(0, 3), primeira = l[0];
   return (
     <section className="ap-fogos" aria-labelledby="ap-fogos">
-      <TituloSeccao id="ap-fogos">O fogo nas áreas protegidas<Info sobre="esta conta">As áreas ardidas do Instituto da Conservação da Natureza e das Florestas, de {a0} a {a1}, cruzadas aqui com os limites de hoje de cada área protegida. Nos anos em que a área ainda não era protegida, conta-se o que ardeu dentro dos limites atuais. O mesmo terreno pode ter ardido várias vezes. Aparecem as áreas do continente com mais de 20 km² em que ardeu pelo menos um décimo.</Info></TituloSeccao>
+      <TituloSeccao id="ap-fogos">O fogo nas áreas protegidas<Info sobre="esta conta"><Ler>Cada linha é uma área protegida e cada coluna um ano. Quanto mais escuro o quadrado, maior a parte da área que ardeu nesse ano. O número da direita são as vezes que ardeu toda, somando os anos: 2 quer dizer o dobro do tamanho dela. As barras de cima são todas as áreas juntas.</Ler>As áreas ardidas do Instituto da Conservação da Natureza e das Florestas, de {a0} a {a1}, cruzadas aqui com os limites de hoje de cada área protegida. Nos anos em que a área ainda não era protegida, conta-se o que ardeu dentro dos limites atuais. O mesmo terreno pode ter ardido várias vezes. Aparecem as áreas do continente com mais de 20 km² em que ardeu pelo menos um décimo.</Info></TituloSeccao>
       <p className="ap-fogos-frase">Nas <b>{primeira.a.nome}</b>, ardeu desde {a0} o equivalente a <b>{n1(primeira.v)} vezes</b> a área. No conjunto do país, os piores anos dentro das áreas protegidas foram {piores[0].y}, {piores[1].y} e {piores[2].y}.</p>
       <div ref={caixa} className="ap-fogos-caixa">
         <svg width={Math.max(280, larg)} height={A} viewBox={`0 0 ${Math.max(280, larg)} ${A}`} role="img" aria-label={l.map((x) => `${x.a.nome}: ardeu ${n1(x.v)} vezes a área`).join("; ")}>

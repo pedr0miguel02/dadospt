@@ -4,7 +4,7 @@
 import { geoArea, geoGraticule, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TERRAS } from "@/lib/historia";
 
 const ORDEM = [...TERRAS].sort((a, b) => a[3] - b[3]), G = Math.PI / 180;
@@ -55,7 +55,7 @@ export function Mundo() {
       <div className="hh-mundo-topo">
         <div className="hh-globo"><canvas ref={tela} role="img" aria-label={`Globo com ${t[0]}`} onPointerDown={(e) => { arrasta.current = { x: e.clientX, y: e.clientY, v: vista.current }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { const q = arrasta.current; if (!q) return; const f = 170 / e.currentTarget.clientWidth; vista.current = [q.v[0] - (e.clientX - q.x) * f, Math.max(-70, Math.min(70, q.v[1] + (e.clientY - q.y) * f))]; pinta.current(); }} onPointerUp={() => { if (arrasta.current) { alvo.current = vista.current; arrasta.current = null; } }} onPointerCancel={() => { arrasta.current = null; }} /></div>
         <div className="hh-mundo-texto">
-          <h2 id="hh-mundo">De Ceuta a Macau, 584 anos</h2>
+          <h2 id="hh-mundo">De Ceuta a Macau, 584 anos<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é uma terra e vai do ano em que Portugal lá chegou ao ano em que saiu: quanto mais comprida, mais tempo durou. O globo mostra onde fica a escolhida.</Ler></Info></h2>
           <div className="hh-terra" key={t[0]} aria-live="polite"><p><b>{ano}</b></p><h3>{t[0]}<small>{t[5]}</small></h3><p>{t[4] ? `Ficou sob administração portuguesa ${t[4] - t[3]} anos, até ${t[4]}.` : "Continua a ser Portugal."} Nesse ano, Portugal administrava {ativas === 1 ? "só esta" : `${ativas}`} das terras desta lista.</p></div>
           <div className="hh-mundo-passos" data-sem-imagem><button type="button" onClick={() => { if (anda) setAnda(false); else { if (k >= ORDEM.length - 1) setK(0); setAnda(true); } }}>{anda ? "Parar" : "Dar a volta"}</button><button type="button" aria-label="Terra anterior" disabled={k === 0} onClick={() => { setAnda(false); setK(k - 1); }}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg></button><button type="button" aria-label="Terra seguinte" disabled={k === ORDEM.length - 1} onClick={() => { setAnda(false); setK(k + 1); }}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg></button><Info sobre="esta lista">São as principais praças, feitorias e territórios com administração portuguesa, com o ano em que começou e acabou. As datas são as mais usadas nas obras de história; em vários sítios, o domínio real foi mais curto ou ficou pela costa. Ceuta ficou com Espanha depois da Restauração. A independência da Guiné foi reconhecida em 1974 e a de Timor em 2002.</Info></div>
         </div>

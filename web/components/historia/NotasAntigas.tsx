@@ -3,7 +3,7 @@
 /** O maço das notas que já não valem: vinte e duas, em réis e em escudos, espalhadas numa mesa. Puxam-se com o dedo, viram-se e veem-se à lupa. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { ANTIGAS, ESCUDO } from "@/lib/historiaNotas";
 
@@ -53,7 +53,7 @@ export function NotasAntigas({ precos }: { precos: { ultimo: number; vezes: Reco
   /* eslint-disable @next/next/no-img-element */
   return (
     <section className="hn" aria-labelledby="hn-titulo">
-      <TituloSeccao id="hn-titulo" fonte="Banco de Portugal, Wikimedia Commons e INE">As notas que já não valem<Info sobre="as notas antigas">São digitalizações de notas verdadeiras, em domínio público ou com licença livre, e não estão à mesma escala. As datas são as que estão impressas em cada uma. Um escudo valia mil réis e um euro vale 200,482 escudos. O poder de compra usa a inflação média anual do INE, que começa em 1949. As últimas notas em escudos puderam trocar-se no Banco de Portugal até 28 de fevereiro de 2022.</Info></TituloSeccao>
+      <TituloSeccao id="hn-titulo" fonte="Banco de Portugal, Wikimedia Commons e INE">As notas que já não valem<Info sobre="as notas antigas"><Ler>As notas estão por ordem, da mais antiga à mais recente. Mova a barra para as folhear e vire‑as para ver o outro lado. O valor a amarelo é o que é preciso hoje para comprar o mesmo.</Ler>São digitalizações de notas verdadeiras, em domínio público ou com licença livre, e não estão à mesma escala. As datas são as que estão impressas em cada uma. Um escudo valia mil réis e um euro vale 200,482 escudos. O poder de compra usa a inflação média anual do INE, que começa em 1949. As últimas notas em escudos puderam trocar-se no Banco de Portugal até 28 de fevereiro de 2022.</Info></TituloSeccao>
       <div className="hn-mesa" ref={mesa} data-lupa={comLupa || undefined} onPointerDown={(ev) => { if (ev.button) return; puxa.current = { x: ev.clientX, p: pos.current, h: [], mexeu: false }; if (comLupa) espreita(ev); }} onPointerMove={mexe} onPointerUp={larga} onPointerCancel={larga} onPointerLeave={(ev) => { if (ev.pointerType === "mouse") setLupa(null); }}>
         {ANTIGAS.map((x, i) => (
           <button key={x.id} type="button" data-i={i} data-centro={i === k || undefined} data-rasgada={x.rasgada || undefined} style={{ "--r": x.r } as React.CSSProperties} tabIndex={i === k ? 0 : -1} data-sem-imagem={Math.abs(i - k) > 2 || undefined} aria-label={i === k ? (x.verso ? `Virar: ${x.n}, ${x.q}` : `${x.n}, ${x.q}, ${x.data}`) : `${x.n}, ${x.a}`} onClick={() => { if (i !== k) { setAnda(false); ir(i); } else if (x.verso && !comLupa) { setAnda(false); setVerso(!verso); setLupa(null); } }}>

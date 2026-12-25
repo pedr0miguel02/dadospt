@@ -2,7 +2,7 @@
  * A página de cada Estado-membro da UE: a bandeira, o desenho do território e o lugar no mapa da Europa,
  * a ficha do país (sítio oficial da UE) e a posição em cada indicador europeu do site.
  */
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import { valorComUnidade } from "@/lib/formato";
@@ -100,6 +100,7 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
           <TituloSeccao id="pp-destaques-titulo">
             Onde {pais.sujeito} se {pais.plural ? "destacam" : "destaca"}
             <Info sobre="os destaques">
+              <Ler>O número da medalha é o lugar entre os 27, contado de quem está melhor para quem está pior.</Ler>
               Os indicadores em que {pais.sujeito} {pais.plural ? "estão" : "está"} entre os três melhores ou os três piores lugares da UE, contando só aqueles em
               que mais (ou menos) é claramente melhor. O lugar compara os Estados-{"⁠"}membros com valor publicado no mesmo período.
             </Info>
@@ -132,8 +133,8 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
           <TituloSeccao id="pp-indicadores-titulo">
             {maiuscula(pais.sujeito)} em cada indicador
             <Info sobre="a posição em cada indicador">
-              Cada ponto é um Estado-{"⁠"}membro, ao longo da escala dos valores do período mais recente com valores de quase todos os
-              países. O lugar ordena os países do valor mais alto (1.º) para o mais baixo; a cor do lugar diz se o país está entre os três
+              <Ler>Cada linha é um indicador e cada ponto um país da União, do valor mais baixo, à esquerda, ao mais alto, à direita. O ponto maior é o deste país.</Ler>
+              Os valores são os do período mais recente com dados de quase todos os países. O lugar ordena os países do valor mais alto (1.º) para o mais baixo; a cor do lugar diz se o país está entre os três
               melhores ou os três piores, quando mais (ou menos) é claramente melhor. Os valores são os da página Europa (sobretudo do Eurostat).
             </Info>
           </TituloSeccao>

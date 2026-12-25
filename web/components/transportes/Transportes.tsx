@@ -345,7 +345,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
       <section ref={seccaoMapa} className={`tr-mapa-seccao${ecraInteiro ? " tr-ecra-inteiro" : ""}`} aria-labelledby="tr-mapa-t">
         <div className="tr-planear">
-          <TituloSeccao id="tr-mapa-t">Como ir de um sítio a outro</TituloSeccao>
+          <TituloSeccao id="tr-mapa-t" ler="Cada traço é o caminho de uma linha de autocarro ou de metro. Quando aproxima, aparecem as paragens: toque numa para ver as linhas que lá passam. Escolhidos dois sítios, o mapa mostra só o percurso.">Como ir de um sítio a outro</TituloSeccao>
           <div className="tr-campos">
             <Campo
               qual="origem" valor={textoO}
@@ -460,7 +460,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
       <div className="tr-grelha">
         {resumo.metro.length > 0 && metro && (
           <section aria-labelledby="tr-metro-t" className="tr-metro-seccao">
-            <TituloSeccao id="tr-metro-t">As linhas do {metro.nome}</TituloSeccao>
+            <TituloSeccao id="tr-metro-t" ler={<>Cada linha do desenho é uma linha do metro, com a sua cor, e cada bolinha é uma estação.</>}>As linhas do {metro.nome}</TituloSeccao>
             <p className="tr-sub">Os terminais, a extensão e as estações de cada linha.</p>
             <ol className="tr-linhas tr-metro">
               {resumo.metro.map((l) => (
@@ -532,7 +532,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {resumo.porMunicipio.length > 0 && (
           <section aria-labelledby="tr-mun-t" className="tr-mun-seccao">
-            <TituloSeccao id="tr-mun-t">Por município</TituloSeccao>
+            <TituloSeccao id="tr-mun-t" ler={<>Cada barra é um município e o comprimento é o número de paragens. O número da direita são as linhas que lá passam. Toque num para o ver no mapa.</>}>Por município</TituloSeccao>
             <p className="tr-sub">{autocarros?.nome}: paragens (nas barras) e linhas que lá param (à direita). Toque num município para o ver no mapa.</p>
             <ol className="tr-municipios">
               <li className="tr-mun-cabeca" aria-hidden="true"><span /><span>Paragens</span><span>Linhas</span></li>

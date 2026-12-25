@@ -45,6 +45,11 @@
       "source": "/indicadores/corrupcao",
       "destination": "/indicadores/controlo-da-corrupcao",
       "permanent": true
+    },
+    {
+      "source": "/onu/votacoes",
+      "destination": "/onu#votacoes",
+      "permanent": true
     }
   ],
   "rewrites": [

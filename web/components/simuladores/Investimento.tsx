@@ -17,7 +17,7 @@ import {
 import type { ReferenciaTaxa } from "@/lib/simuladores";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import type { Visual } from "@/lib/cartaoPartilha";
@@ -282,12 +282,12 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
       {valido && (objetivo === "valor" || precisa !== null) && r.anos.length > 1 && (
         <>
           <section className="sim-secao" aria-labelledby="inv-grafico">
-            <h2 id="inv-grafico">Como cresce</h2>
+            <h2 id="inv-grafico">Como cresce<Info rotulo="Como se lê este gráfico"><Ler>A parte cinzenta é o dinheiro que vai pondo de lado e a azul o que ele rende. A linha a tracejado é o que isso valerá em dinheiro de hoje, já sem a subida dos preços.</Ler></Info></h2>
             <p className="sim-sub">O que investi e o que ganhei em cada ano, já sem as comissões; a linha é o valor em euros de hoje.</p>
             <GraficoCrescimento anos={r.anos} />
           </section>
           <section className="sim-secao" aria-labelledby="inv-comparar">
-            <h2 id="inv-comparar">O mesmo dinheiro noutros sítios</h2>
+            <h2 id="inv-comparar">O mesmo dinheiro noutros sítios<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um sítio onde pôr o mesmo dinheiro e o comprimento é o que lá teria no fim, em euros de hoje. O traço é o que pôs: se a barra não lhe chega, a inflação tirou mais do que os juros deram.</Ler></Info></h2>
             <p className="sim-sub">
               Com as mesmas entregas e o mesmo prazo, o valor no fim em euros de hoje. Nos depósitos e nas obrigações, com o juro mais
               recente do Banco de Portugal durante todo o prazo e 28 % de imposto todos os anos. O traço é o que se investiu, também em

@@ -13,7 +13,7 @@ export function EuropeuInicio() {
   const apagados = sala.filter((s) => s.m === undefined).map((s) => `M${Math.round(s.x)} ${Math.round(s.y)}h0`).join("");
   return (
     <section className="prt-europeu" aria-labelledby="prt-europeu">
-      <TituloSeccao id="prt-europeu" base="prt-titulo" fonte="Parlamento Europeu">{meus.length} portugueses entre {d.resumo.total} eurodeputados</TituloSeccao>
+      <TituloSeccao id="prt-europeu" base="prt-titulo" fonte="Parlamento Europeu" ler={<>Cada ponto é um lugar no Parlamento Europeu. Os acesos são os dos portugueses, com a cor do partido, no sítio do grupo político em que se sentam.</>}>{meus.length} portugueses entre {d.resumo.total} eurodeputados</TituloSeccao>
       <p>Em Bruxelas e Estrasburgo sentam‑se por ideias, não por país. PS e PSD votam da mesma forma em {Math.round(pct(x[0], x[1]))}&nbsp;% das votações em que os partidos portugueses se dividem.</p>
       <svg viewBox="0 0 1000 520" role="img" aria-label={`A sala do Parlamento Europeu, com os ${meus.length} lugares portugueses acesos`}>
         <path d={apagados} style={{ strokeWidth: r * 1.7 }} />

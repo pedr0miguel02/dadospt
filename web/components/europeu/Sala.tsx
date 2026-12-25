@@ -6,7 +6,7 @@
  */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosEuropeu, dec, type Eurodeputado, type GrupoPE, NOME_GRUPO, num, ORDEM_GRUPOS, partidoPE, PARTIDOS_PE, pct, pct0, slugMep } from "@/lib/europeu";
@@ -28,7 +28,7 @@ export function Sala({ meps, lugares, total, medias }: { meps: Eurodeputado[]; l
   const cor = (m: number) => partidoPE(meps[m].partido).escuro, g = grupo ?? eu?.grupo ?? null, cargo = eu && cargoPrincipal(eu), deles = grupo ? ordem(grupo) : [];
   return (
     <section className="eur-sala" data-fundo="marinho" aria-labelledby="eur-quem">
-      <TituloSeccao id="eur-quem" fonte="Parlamento Europeu (dados abertos)">{meps.filter((m) => !m.ate).length} lugares em {total}<Info sobre="a sala">Cada ponto é um eurodeputado, sentado na fatia do seu grupo político, da esquerda para a direita. Os pontos acesos são os eleitos em Portugal. O lugar exato dentro de cada grupo é ilustrativo: os dados abertos do Parlamento Europeu dizem o grupo de cada um, não a cadeira.</Info></TituloSeccao>
+      <TituloSeccao id="eur-quem" fonte="Parlamento Europeu (dados abertos)">{meps.filter((m) => !m.ate).length} lugares em {total}<Info sobre="a sala"><Ler>Cada ponto é um eurodeputado, sentado na fatia do seu grupo político, da esquerda para a direita. Os pontos acesos são os eleitos em Portugal. O lugar exato dentro de cada grupo é ilustrativo: os dados abertos do Parlamento Europeu dizem o grupo de cada um, não a cadeira.</Ler></Info></TituloSeccao>
       <div className="eur-sala-corpo" ref={ref}>
         <div className="eur-hemi" data-escolha={g ? "" : undefined}>
           <svg viewBox="0 0 1000 520" role="img" aria-label={`Os ${total} lugares do Parlamento Europeu: ${ORDEM_GRUPOS.map((x) => `${NOME_GRUPO[x].nome} ${lugares[x]}`).join(", ")}`}>

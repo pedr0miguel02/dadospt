@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Regua, Retrato, Simbolo } from "@/components/europeu/pecas";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -58,7 +58,7 @@ export default async function PaginaEurodeputado({ params }: { params: Promise<{
         </header>
 
         <section className="eur-pessoa" aria-labelledby="eur-presenca">
-          <TituloSeccao id="eur-presenca">Presença e votos<Info sobre="estes números">As presenças são as das atas das sessões plenárias; não dizem porque alguém faltou, e quem está em missão, doente ou de licença pode não aparecer. As votações são as nominais, em que fica registado o voto de cada um. O traço em cada régua é a média de todos os eurodeputados.</Info></TituloSeccao>
+          <TituloSeccao id="eur-presenca">Presença e votos<Info sobre="estes números"><Ler>Cada barra enche‑se até à percentagem deste eurodeputado e o traço é o valor do meio entre todos. Cada quadradinho é uma sessão: azul esteve presente, amarelo faltou com justificação, vazio não consta entre os presentes.</Ler>As presenças são as das atas das sessões plenárias; não dizem porque alguém faltou, e quem está em missão, doente ou de licença pode não aparecer. As votações são as nominais, em que fica registado o voto de cada um. O traço em cada régua é a média de todos os eurodeputados.</Info></TituloSeccao>
           <div className="eur-reguas">
             <Regua nome="Esteve nas sessões plenárias" valor={pct(m.sessoes[0], m.sessoes[1])} texto={pct0(m.sessoes[0], m.sessoes[1])} media={md.sessoes} dica={`${m.sessoes[0]} de ${m.sessoes[1]} sessões\nMédia do Parlamento: ${dec(md.sessoes)} %`} />
             <Regua nome="Votou nas votações nominais" valor={pct(...m.votos)} texto={pct0(...m.votos)} media={md.votos} dica={`${num(m.votos[0])} de ${num(m.votos[1])} votações\nMédia do Parlamento: ${dec(md.votos)} %`} />

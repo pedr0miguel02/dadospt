@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Rosto } from "@/components/Rosto";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -29,7 +29,7 @@ export function Chefes({ hoje, mandatos, regimes, pessoas }: { hoje: string; man
       <section className="parlamento-seccao" aria-labelledby="chf-decadas">
         <TituloSeccao id="chf-decadas">
           Década a década, quem chefiou o Governo
-          <Info sobre="a lista e as datas">A lista e as datas são as do Portal do Governo. Antes de 1834, quando não havia Presidente do Conselho, a lista indica o ministro do Reino ou outro equivalente; até 1826, algumas datas só têm o mês e contam-se a partir do dia 1. Entre 1828 e 1834 houve dois governos ao mesmo tempo: em cima, o absolutista; em baixo, o liberal. Os governos seguidos da mesma pessoa contam como uma só passagem. As fotografias vêm da Wikimedia Commons, com licenças livres.</Info>
+          <Info sobre="a lista e as datas"><Ler>Cada linha são dez anos e cada bloco é uma pessoa a chefiar o Governo: quanto mais comprido, mais tempo lá esteve. A cor é a época. Toque num bloco, ou escolha uma data, para ver quem governava.</Ler>A lista e as datas são as do Portal do Governo. Antes de 1834, quando não havia Presidente do Conselho, a lista indica o ministro do Reino ou outro equivalente; até 1826, algumas datas só têm o mês e contam-se a partir do dia 1. Entre 1828 e 1834 houve dois governos ao mesmo tempo: em cima, o absolutista; em baixo, o liberal. Os governos seguidos da mesma pessoa contam como uma só passagem. As fotografias vêm da Wikimedia Commons, com licenças livres.</Info>
         </TituloSeccao>
         <div className="chf-topo">
           <div className="chf-ficha" style={{ "--cor": COR[meus[0]?.regime ?? "democracia"] } as React.CSSProperties} aria-live="polite">
@@ -105,7 +105,7 @@ function Duracoes({ mandatos, hoje, regimes, nome, escolher }: { mandatos: Manda
     <section className="parlamento-seccao" aria-labelledby="chf-duracao">
       <TituloSeccao id="chf-duracao">
         Na Primeira República, metade não passou dos {porAlto(rep.mediana)}
-        <Info sobre="quanto durou cada um">Cada ponto é uma passagem pela chefia do Governo, sem interrupção. A distância está em escala logarítmica, para se verem ao mesmo tempo os dias e os anos. O traço marca a mediana: metade durou menos, metade durou mais. A Junta Revolucionária de 1915 e a de 1917 e a Junta de Salvação Nacional não entram.</Info>
+        <Info sobre="quanto durou cada um"><Ler>Cada ponto é uma passagem pela chefia do Governo e quanto mais à direita, mais tempo durou. A régua não é igual: passa de dias a meses e a anos. O traço é o do meio: metade durou menos do que isso.</Ler>Cada ponto é uma passagem pela chefia do Governo, sem interrupção. A distância está em escala logarítmica, para se verem ao mesmo tempo os dias e os anos. O traço marca a mediana: metade durou menos, metade durou mais. A Junta Revolucionária de 1915 e a de 1917 e a Junta de Salvação Nacional não entram.</Info>
       </TituloSeccao>
       <p className="parlamento-nota">Quanto tempo seguido esteve cada chefe do Governo no cargo, em cada regime.</p>
       <div ref={caixa} className="chf-duracoes">
@@ -134,7 +134,7 @@ function Mais({ pessoas, nome, escolher }: { pessoas: PessoaChefe[]; nome: strin
   const [todos, setTodos] = useState(false), max = pessoas[0].dias / 365.25, l = pessoas.slice(0, todos ? pessoas.length : 14);
   return (
     <section className="parlamento-seccao" aria-labelledby="chf-mais">
-      <TituloSeccao id="chf-mais">Quem somou mais tempo a chefiar o Governo<Info sobre="esta lista">Soma dos dias de todas as passagens de cada pessoa pela chefia do Governo. Cada pedaço da barra é uma passagem, com a cor do regime. O dia da saída não se conta.</Info></TituloSeccao>
+      <TituloSeccao id="chf-mais">Quem somou mais tempo a chefiar o Governo<Info sobre="esta lista"><Ler>Cada barra é uma pessoa e o comprimento é o tempo todo que chefiou o Governo. Se a barra tem vários pedaços, saiu e voltou. A cor é a época.</Ler>Soma dos dias de todas as passagens de cada pessoa pela chefia do Governo. Cada pedaço da barra é uma passagem, com a cor do regime. O dia da saída não se conta.</Info></TituloSeccao>
       <ol className="chf-mais">
         {l.map((p, i) => (
           <li key={p.nome}>

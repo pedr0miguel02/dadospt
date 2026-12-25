@@ -68,11 +68,11 @@ export default async function ApoiosPublicos() {
         </div>
         <ApoiosAno anos={r.anos} inicial={ultimo} />
         <section aria-labelledby="apo-conc">
-          <TituloSeccao id="apo-conc">Como se reparte entre as entidades</TituloSeccao>
+          <TituloSeccao id="apo-conc" ler={<>São cem quadradinhos, que valem todo o dinheiro. As cores separam as que recebem mais das outras: se poucas entidades ocupam muitos quadradinhos, o dinheiro está concentrado nelas.</>}>Como se reparte entre as entidades</TituloSeccao>
           <Concentracao partes={ultimo.concentracao} total={ultimo.coletivas} frase={`As 100 entidades que mais recebem ficam com {p} do valor dado a empresas e associações em ${ultimo.ano}.`} />
         </section>
         <section aria-labelledby="apo-mapa">
-          <TituloSeccao id="apo-mapa">O que dá cada câmara</TituloSeccao>
+          <TituloSeccao id="apo-mapa" ler={<>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</>}>O que dá cada câmara</TituloSeccao>
           <MapaFundos medidas={[{ id: "camaras", rotulo: "Apoios da câmara", nome: "Apoios dados pela câmara municipal", data: cam.ano, frequencia: "anual", valores, fonte: "Inspeção-Geral de Finanças", url: r.pagina }]} />
         </section>
         <section aria-labelledby="apo-procura">

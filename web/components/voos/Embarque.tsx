@@ -17,7 +17,7 @@ export function Embarque({ anos, paises, primeiroMes, ate, fonte }: { anos: stri
   const barras = useMemo(() => Array.from({ length: 46 }, (_, j) => 1 + ((iso.charCodeAt(0) * (j + 3) + iso.charCodeAt(1) * (j * j + 1)) % 4)), [iso]);
   return (
     <section className="vo-embarque" aria-labelledby="vo-embarque">
-      <TituloSeccao id="vo-embarque">Um cartão de embarque para cada país</TituloSeccao>
+      <TituloSeccao id="vo-embarque" ler={<>O número grande são os passageiros entre Portugal e esse país num ano, somando os que chegam e os que partem. A linha mostra todos os anos, e as barras os últimos doze meses: a mais alta é o mês com mais gente.</>}>Um cartão de embarque para cada país</TituloSeccao>
       <p className="vo-abre">Em {anos[u]}, {n0(total)} passageiros voaram entre Portugal e {fora.length} países.</p>
       <div className="vo-cartao-linha">
         <div className="vo-esquerda"><div className="vo-cartao" key={iso}>

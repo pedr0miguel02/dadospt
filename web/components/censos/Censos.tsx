@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -74,7 +74,7 @@ function Gente({ anos, pop, con, nome, escolher, lugar }: { anos: number[]; pop:
   const titulo = q ? `${q.titulo}, em ${anos[i]}` : modo === "max" ? "Quando é que cada concelho teve mais gente" : `Quem ganhou e quem perdeu gente, de ${anos[i - 1]} a ${anos[i]}`;
   return (
     <section aria-labelledby="cen-gente">
-      <TituloSeccao id="cen-gente">{titulo}<Info sobre="os concelhos de outros tempos">Cada censo conta os concelhos com os limites desse ano. Alguns só existem há pouco, como a Amadora, Odivelas, a Trofa ou Vizela, e a criação deles tirou gente aos vizinhos. O Montijo chamava-se Aldeia Galega do Ribatejo e Matosinhos chamava-se Bouças. As percentagens são sobre toda a gente que o censo contou no concelho.</Info></TituloSeccao>
+      <TituloSeccao id="cen-gente">{titulo}<Info sobre="os concelhos de outros tempos"><Ler>A cor de cada concelho é o ano do censo em que lá viveu mais gente: vermelho para os que encheram há mais tempo, azul para os que nunca tiveram tanta gente como agora. Ao lado, a linha mostra a população do concelho escolhido em cada censo. Os botões trocam o que pinta o mapa.</Ler>Cada censo conta os concelhos com os limites desse ano. Alguns só existem há pouco, como a Amadora, Odivelas, a Trofa ou Vizela, e a criação deles tirou gente aos vizinhos. O Montijo chamava-se Aldeia Galega do Ribatejo e Matosinhos chamava-se Bouças. As percentagens são sobre toda a gente que o censo contou no concelho.</Info></TituloSeccao>
       <div className="cen-comandos">{lugar}<div data-sem-imagem><Seletor legenda="Mapa" valor={modo} onMudar={(z) => setModo(z as Modo)} opcoes={[{ valor: "max", rotulo: "Ano com mais gente" }, { valor: "muda", rotulo: "De censo em censo" }, ...(Object.keys(QUOTAS) as Quota[]).map((z) => ({ valor: z, rotulo: QUOTAS[z].opcao }))]} /></div></div>
       <div className="cen-duas">
         <div>
@@ -107,7 +107,7 @@ function Idades({ anos, grupos, x, pais, n, lugar }: { anos: number[]; grupos: s
   const contorno = (sentido: 1 | -1) => { const c = W / 2 + (sentido * eixo) / 2; let s = `M${c} ${H}`; for (let g = 0; g < G; g++) { const z = c + sentido * w(vp[(sentido === 1 ? G : 0) + g]); s += `L${z.toFixed(1)} ${H - g * h}L${z.toFixed(1)} ${H - (g + 1) * h}`; } return `${s}L${c} 0`; };
   return (
     <section aria-labelledby="cen-idades">
-      <TituloSeccao id="cen-idades">{`As idades ${emLugar(n)}, em ${a}`}<Info sobre="a pirâmide">Cada barra é a parte da população com essa idade: os homens à esquerda, as mulheres à direita. A linha escura é a forma do país no mesmo censo. O último degrau junta toda a gente com 75 anos ou mais. Os censos de 1864 e de 1878 usaram outros grupos de idades e não entram. Em 1950 faltam oito concelhos, porque as idades que o INE publica não somam o total.</Info></TituloSeccao>
+      <TituloSeccao id="cen-idades">{`As idades ${emLugar(n)}, em ${a}`}<Info sobre="a pirâmide"><Ler>Cada barra é um grupo de idades, com os mais novos em baixo e os mais velhos em cima. Quanto mais comprida, maior a parte da população com essa idade: homens à esquerda, mulheres à direita. A linha escura é a forma do país; onde a barra passa a linha, o concelho tem mais gente dessa idade do que a média.</Ler>Cada barra é a parte da população com essa idade: os homens à esquerda, as mulheres à direita. A linha escura é a forma do país no mesmo censo. O último degrau junta toda a gente com 75 anos ou mais. Os censos de 1864 e de 1878 usaram outros grupos de idades e não entram. Em 1950 faltam oito concelhos, porque as idades que o INE publica não somam o total.</Info></TituloSeccao>
       <div className="cen-comandos">{lugar}</div>
       <div className="cen-idades">
         <div ref={caixa} className="cen-piramide">
@@ -138,7 +138,7 @@ function Escola({ anos, x, pais, n, lugar }: { anos: number[]; x: LugarCensos; p
     </figure>); };
   return (
     <section aria-labelledby="cen-escola">
-      <TituloSeccao id="cen-escola">{`Em cada cem pessoas, quem estudou até onde, em ${a}`}<Info sobre="estas cem pessoas">Conta o nível mais alto que cada pessoa completou. «Básico» junta tudo até ao 9.º ano, incluindo a antiga instrução primária. Quem não completou nenhum nível é a diferença para a população do censo e inclui as crianças. Em 1970 só há o total do país.</Info></TituloSeccao>
+      <TituloSeccao id="cen-escola">{`Em cada cem pessoas, quem estudou até onde, em ${a}`}<Info sobre="estas cem pessoas"><Ler>São cem pessoas, como se o concelho fosse uma sala com cem. A cor é o nível de ensino mais alto que cada uma completou. À direita, a mesma conta para o país.</Ler>Conta o nível mais alto que cada pessoa completou. «Básico» junta tudo até ao 9.º ano, incluindo a antiga instrução primária. Quem não completou nenhum nível é a diferença para a população do censo e inclui as crianças. Em 1970 só há o total do país.</Info></TituloSeccao>
       <div className="cen-comandos">{lugar}</div>
       <div className="cen-escola">{grupo(x, n)}{grupo(pais, "Portugal")}</div>
       <Correr rotulo="Censo" anos={com} k={k} setK={setK} ms={1100} />
@@ -151,7 +151,7 @@ function Civil({ anos, x, pais, n, lugar }: { anos: number[]; x: LugarCensos; pa
   const pil = com.map(({ a, c }) => { const t = c.reduce((s, v) => s + v, 0); let s = 0; return { a, t, c, y: [0, ...c.map((v) => (s += v / t))].map((z) => z * A) }; }), ult = pil[pil.length - 1];
   return (
     <section aria-labelledby="cen-civil">
-      <TituloSeccao id="cen-civil">{`Solteiros, casados, viúvos e divorciados${quem === "aqui" ? ` ${emLugar(n)}` : " em Portugal"}`}<Info sobre="o estado civil">É o estado civil legal de toda a população, incluindo as crianças, que contam como solteiras. Quem vive em união de facto conta com o estado civil que tem. O divórcio só existe em Portugal desde 1910.</Info></TituloSeccao>
+      <TituloSeccao id="cen-civil">{`Solteiros, casados, viúvos e divorciados${quem === "aqui" ? ` ${emLugar(n)}` : " em Portugal"}`}<Info sobre="o estado civil"><Ler>Em cada ano, a altura de cada cor é a parte da população nesse estado civil. As quatro somam sempre 100 %: quando uma faixa engrossa, as outras têm de encolher.</Ler>É o estado civil legal de toda a população, incluindo as crianças, que contam como solteiras. Quem vive em união de facto conta com o estado civil que tem. O divórcio só existe em Portugal desde 1910.</Info></TituloSeccao>
       <div className="cen-comandos">{lugar}<div data-sem-imagem><Seletor legenda="Ver" valor={quem} onMudar={(z) => setQuem(z as "aqui" | "pais")} opcoes={[{ valor: "aqui", rotulo: n }, { valor: "pais", rotulo: "Portugal" }]} /></div></div>
       <div ref={caixa} className="cen-civil">
         <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label="Estado civil em cada censo">
@@ -169,7 +169,7 @@ function Familias({ anos, tamanho, pais }: { anos: number[]; tamanho: (number | 
   const l = anos.flatMap((a, i) => (tamanho[i] === null ? [] : [{ a, v: tamanho[i]! }])), e = anos.flatMap((a, i) => (pais.x[i] ? [{ a, v: pais.x[i]!, p: (pais.x[i]! / pais.p[i]!) * 1000 }] : [])), maxE = Math.max(...e.map((z) => z.v));
   return (
     <section aria-labelledby="cen-familias">
-      <TituloSeccao id="cen-familias">As famílias encolheram e chegou gente de fora<Info sobre="as famílias e os estrangeiros">O tamanho da família é a média de pessoas que vivem na mesma casa. Os estrangeiros são os residentes que declararam outra nacionalidade no censo; quem tem também a portuguesa conta como português. O INE conta os residentes com autorização por outra via, e esse número sobe mais depressa.</Info></TituloSeccao>
+      <TituloSeccao id="cen-familias">As famílias encolheram e chegou gente de fora<Info sobre="as famílias e os estrangeiros"><Ler>À esquerda, cada coluna é um censo e as figuras são as pessoas de uma família média, com a última incompleta quando a média não é um número certo. À direita, a altura da barra são os residentes de nacionalidade estrangeira, em milhares.</Ler>O tamanho da família é a média de pessoas que vivem na mesma casa. Os estrangeiros são os residentes que declararam outra nacionalidade no censo; quem tem também a portuguesa conta como português. O INE conta os residentes com autorização por outra via, e esse número sobe mais depressa.</Info></TituloSeccao>
       <div className="cen-fam">
         <figure><figcaption>Pessoas em cada família, em média</figcaption>
           <ol>{l.map((z) => <li key={z.a} data-dica={`${z.a}\n${z.v.toLocaleString("pt-PT", { minimumFractionDigits: 2 })} pessoas por família`}><b>{n1(z.v)}</b><svg data-denso viewBox="0 0 20 185" role="img" aria-label={`${z.a}: ${n1(z.v)} pessoas`}><defs><clipPath id={`cen-c${z.a}`}><rect x={0} y={185 - z.v * 37} width={20} height={z.v * 37} /></clipPath></defs><g clipPath={`url(#cen-c${z.a})`}>{[0, 1, 2, 3, 4].map((q) => <path key={q} d={PESSOA} transform={`translate(0 ${185 - (q + 1) * 37 + 0.5})`} />)}</g><path className="vazia" d={PESSOA} transform={`translate(0 ${185 - Math.ceil(z.v) * 37 + 0.5})`} /></svg><span>{z.a}</span></li>)}</ol></figure>

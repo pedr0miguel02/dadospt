@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { Bairro } from "@/components/alojamento/Bairro";
 import { MapaAlojamento } from "@/components/alojamento/MapaAlojamento";
@@ -92,8 +92,7 @@ export default async function AlojamentoLocal() {
         <section className="parlamento-seccao" aria-labelledby="al-mapa">
           <TituloSeccao id="al-mapa">
             Onde estão
-            <Info sobre="o mapa">
-              O número de estabelecimentos registados em cada concelho, ou a capacidade, que é o número de hóspedes que podem
+            <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, mais alojamentos tem. Ao lado, cada ponto é um concelho, do que tem menos, à esquerda, ao que tem mais, à direita. A régua cresce a multiplicar, porque Lisboa tem mil vezes mais do que os últimos.</Ler>O número de estabelecimentos registados em cada concelho, ou a capacidade, que é o número de hóspedes que podem
               receber ao mesmo tempo. Escolha um concelho para ver o valor e a posição.
             </Info>
           </TituloSeccao>
@@ -117,10 +116,8 @@ export default async function AlojamentoLocal() {
         <section className="parlamento-seccao" aria-labelledby="al-tipo">
           <TituloSeccao id="al-tipo">
             Que tipo de casa
-            <Info sobre="as modalidades">
-              Cada casa do desenho são mil estabelecimentos (arredondados). Os quartos são alojamento na casa onde o dono vive; os
-              estabelecimentos de hospedagem e os hostels são edifícios ou frações só para alojar.
-            </Info>
+            <Info sobre="as modalidades"><Ler>Cada casa do desenho são mil estabelecimentos (arredondados). Os quartos são alojamento na casa onde o dono vive; os
+              estabelecimentos de hospedagem e os hostels são edifícios ou frações só para alojar.</Ler></Info>
           </TituloSeccao>
           <Bairro modalidades={d.modalidades} />
         </section>
@@ -128,8 +125,7 @@ export default async function AlojamentoLocal() {
         <section className="parlamento-seccao" aria-labelledby="al-quando">
           <TituloSeccao id="al-quando">
             Quando se registaram
-            <Info sobre="os anos de registo">
-              O registo só guarda os estabelecimentos que continuam abertos: quem fechou sai da lista. Por isso, cada barra é o
+            <Info sobre="os anos de registo"><Ler>Cada coluna é um ano, com os alojamentos registados nesse ano que ainda estão abertos. Em baixo, a mesma conta mês a mês. A coluna às riscas é o mês que ainda não acabou.</Ler>O registo só guarda os estabelecimentos que continuam abertos: quem fechou sai da lista. Por isso, cada barra é o
               número de estabelecimentos registados nesse ano que ainda estão ativos, e não todos os que abriram. O registo
               obrigatório começou em 2008; os mais antigos foram inscritos com a data em que abriram.
             </Info>

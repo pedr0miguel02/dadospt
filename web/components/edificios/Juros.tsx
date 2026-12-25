@@ -3,7 +3,7 @@
 /** O que se decide em Frankfurt e o que se paga em Portugal: a taxa do BCE e o custo dos novos créditos à habitação, mês a mês. Arrasta-se para ler. */
 import { useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import type { PontoTaxa } from "@/lib/edificiosDados";
 import { emPeriodo, periodoLongo } from "@/lib/periodos";
@@ -21,7 +21,7 @@ export function Juros({ pontos }: { pontos: PontoTaxa[] }) {
   const anos = pontos.flatMap((q, i) => (q.mes.endsWith("-01") && Number(q.mes.slice(0, 4)) % (pe ? 5 : 2) === (pe ? 0 : 1) ? [i] : []));
   return (
     <section className="edf-juros-seccao" data-fundo="amarelo" aria-labelledby="edf-juros">
-      <TituloSeccao id="edf-juros" fonte="Banco Central Europeu (taxa da facilidade permanente de depósito e estatísticas das taxas de juro)">Decide‑se em Frankfurt, paga‑se em Portugal<Info sobre="estas duas taxas">A do BCE é a taxa da facilidade permanente de depósito, no último dia de cada mês. A do crédito é o custo dos novos empréstimos à habitação em Portugal, que o BCE publica todos os meses: a média das taxas contratadas, fixas e variáveis. A prestação é uma conta do Lusómetro, com prestações iguais, só com capital e juros, sem seguros nem comissões.</Info></TituloSeccao>
+      <TituloSeccao id="edf-juros" fonte="Banco Central Europeu (taxa da facilidade permanente de depósito e estatísticas das taxas de juro)">Decide‑se em Frankfurt, paga‑se em Portugal<Info sobre="estas duas taxas"><Ler>A linha azul é a taxa do Banco Central Europeu e a preta o que se paga em Portugal por um crédito novo à casa. Quando a azul mexe, a preta vai atrás, um pouco mais tarde. Passe por cima para ver cada mês.</Ler>A do BCE é a taxa da facilidade permanente de depósito, no último dia de cada mês. A do crédito é o custo dos novos empréstimos à habitação em Portugal, que o BCE publica todos os meses: a média das taxas contratadas, fixas e variáveis. A prestação é uma conta do Lusómetro, com prestações iguais, só com capital e juros, sem seguros nem comissões.</Info></TituloSeccao>
       <p className="edf-frase" aria-live="polite">{emPeriodo(p.mes, "mensal").replace(/^./, (c) => c.toUpperCase())}, a taxa do BCE estava nos <b className="edf-t-bce">{dec(p.bce)}&nbsp;%</b> e um novo crédito à habitação custava <b className="edf-t-casa">{dec(p.casa)}&nbsp;%</b>. Com essa taxa, quem pedisse 150&nbsp;000&nbsp;€ a 30 anos pagava <b>{Math.round(prestacao(p.casa)).toLocaleString("pt-PT")}&nbsp;€ por mês</b>.</p>
       <div className="edf-grafico" ref={ref} role="slider" tabIndex={0} aria-label="Mês" aria-valuemin={0} aria-valuemax={pontos.length - 1} aria-valuenow={k} aria-valuetext={`${periodoLongo(p.mes, "mensal")}: taxa do BCE ${dec(p.bce)} %, crédito à habitação ${dec(p.casa)} %`} onKeyDown={tecla}
         onPointerDown={(e) => { pega.current = true; e.currentTarget.setPointerCapture(e.pointerId); ler(e); }} onPointerMove={(e) => { if (pega.current || e.pointerType === "mouse") ler(e); }} onPointerUp={() => { pega.current = false; }} onPointerCancel={() => { pega.current = false; }}>

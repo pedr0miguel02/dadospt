@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -50,7 +50,7 @@ function Conta({ anos, precos, x, con, n, nome, escolher, comTaxas, lugar, ilhas
   const limites = ver === "tudo" ? [200, 250, 300, 380] : ver === "AA" ? [100, 130, 160, 200] : ver === "AR" ? [50, 80, 110, 150] : [40, 60, 90, 130], servico = ver === "tudo" ? "água, saneamento e lixo" : RAMOS.find((r) => r.id === ver)!.nome.toLowerCase();
   return (
     <section aria-labelledby="agt-conta">
-      <TituloSeccao id="agt-conta">{`A conta de uma família num ano: ${servico}`}<Info sobre="esta conta">É o que paga num ano uma família com a tarifa normal que gaste 120 m³ de água, ou seja, 10 m³ por mês, segundo a ERSAR. Inclui a parte fixa, a variável, as taxas e o IVA. Os valores são de {ano}, os últimos publicados, e só existem para o continente.</Info></TituloSeccao>
+      <TituloSeccao id="agt-conta">{`A conta de uma família num ano: ${servico}`}<Info sobre="esta conta"><Ler>Quanto mais escuro o concelho, mais cara é a conta de um ano. A fatura ao lado é a do concelho escolhido, com o que se paga por cada serviço e como mudou.</Ler>É o que paga num ano uma família com a tarifa normal que gaste 120 m³ de água, ou seja, 10 m³ por mês, segundo a ERSAR. Inclui a parte fixa, a variável, as taxas e o IVA. Os valores são de {ano}, os últimos publicados, e só existem para o continente.</Info></TituloSeccao>
       <div className="agt-comandos" data-sem-imagem>{lugar}<Seletor legenda="Mostrar" valor={ver} onMudar={setVer} opcoes={[{ valor: "tudo", rotulo: "Tudo" }, ...RAMOS.map((r) => ({ valor: r.id, rotulo: r.curto }))]} /></div>
       <div className="agt-cima">
         <MapaValores continente valores={valores} classe={(c) => { const v = valores[c]; return v == null ? undefined : limites.filter((l) => v >= l).length; }} rotulo={`Encargo anual com ${servico}, em ${ano}`} escolhido={con} aoEscolher={escolher} dica={(_, v) => (v === null ? "Sem valor publicado" : `${eur(v)} por ano`)}
@@ -106,7 +106,7 @@ function Cano({ x, n, total, ano, lugar }: { x: ConcelhoAgua | null; n: string; 
   const [onde, setOnde] = useState<"aqui" | "pais">("aqui"), tem = !!x?.b, pais = onde === "pais" || !tem, alvo = pais ? total : x!.b!, v = useAnimadoLista(alvo, 700), [caixa, W] = useLargura<HTMLDivElement>(1180);
   return (
     <section aria-labelledby="agt-cano">
-      <TituloSeccao id="agt-cano">{`Em cada cem litros que entram na rede${pais ? ", no continente" : `, ${emLugar(n)}`}`}<Info sobre="este desenho">São as contas da água que cada entidade gestora entrega à ERSAR, relativas a {ano}, passadas a litros por cada cem. {!pais && x!.partilha > 1 && <>Quem distribui a água {emLugar(n)} serve {x!.partilha} concelhos: os números são do conjunto. </>}Quando a entidade não mede tudo, parte destes valores é estimada por ela.</Info></TituloSeccao>
+      <TituloSeccao id="agt-cano">{`Em cada cem litros que entram na rede${pais ? ", no continente" : `, ${emLugar(n)}`}`}<Info sobre="este desenho"><Ler>O cano leva cem litros. O que sai pela torneira do fim é a água que chega às casas e é paga; o que cai pelos canos de baixo perde‑se ou não é cobrado. Quanto mais grosso o cano, mais água passa por ele.</Ler>São as contas da água que cada entidade gestora entrega à ERSAR, relativas a {ano}, passadas a litros por cada cem. {!pais && x!.partilha > 1 && <>Quem distribui a água {emLugar(n)} serve {x!.partilha} concelhos: os números são do conjunto. </>}Quando a entidade não mede tudo, parte destes valores é estimada por ela.</Info></TituloSeccao>
       <div className="agt-comandos" data-sem-imagem>{lugar}<Seletor legenda="Ver" valor={pais ? "pais" : "aqui"} onMudar={(z) => setOnde(z as "aqui" | "pais")} opcoes={[{ valor: "aqui", rotulo: n, desligado: !tem, ajuda: tem ? undefined : "Esta entidade não entregou as contas completas" }, { valor: "pais", rotulo: "Continente" }]} /></div>
       {!tem && onde === "aqui" && <p className="agt-aviso">Não há contas completas {emLugar(n)}. Mostra-se o conjunto do continente.</p>}
       <div ref={caixa} className="agt-cano">{W < 720 ? <CanoAlto v={v} W={W} /> : <CanoLargo v={v} W={W} />}</div>
@@ -183,7 +183,7 @@ function Segura({ anos, pais, inicial, d, con, n, nome, escolher }: { anos: numb
   const abaixo = Object.values(valores).filter((v) => v != null && v < 98.5).length;
   return (
     <section aria-labelledby="agt-segura">
-      <TituloSeccao id="agt-segura">{`É segura? Água controlada e de boa qualidade, em ${anos[k]}`}<Info sobre="a água segura">É a percentagem de água que foi analisada como manda a lei e cumpriu os limites. Junta duas coisas: as análises que se deviam fazer e se fizeram, e as que deram bom resultado. Para o regulador, a qualidade é boa a partir de 98,5 % e insatisfatória abaixo de 94,5 %. Os valores das ilhas vêm das entidades reguladoras das regiões autónomas.</Info></TituloSeccao>
+      <TituloSeccao id="agt-segura">{`É segura? Água controlada e de boa qualidade, em ${anos[k]}`}<Info sobre="a água segura"><Ler>No mapa, quanto mais escuro o concelho, mais segura a água. No gráfico, cada linha é um concelho: a vermelha é a do escolhido, a tracejada a do país, e as mais baixas são as que tiveram mais problemas.</Ler>É a percentagem de água que foi analisada como manda a lei e cumpriu os limites. Junta duas coisas: as análises que se deviam fazer e se fizeram, e as que deram bom resultado. Para o regulador, a qualidade é boa a partir de 98,5 % e insatisfatória abaixo de 94,5 %. Os valores das ilhas vêm das entidades reguladoras das regiões autónomas.</Info></TituloSeccao>
       <div className="agt-duas">
         <div>
           <MapaValores valores={valores} classe={(c) => { const v = valores[c]; return v == null ? undefined : classe(v); }} rotulo={`Água segura em cada concelho, em ${anos[k]}`} escolhido={con} aoEscolher={escolher} dica={(_, v) => (v === null ? "Sem valor publicado" : `${n2(v)} % de água segura em ${anos[k]}`)}
@@ -217,7 +217,7 @@ function Regulador({ x, n, indicadores, ano, lugar }: { x: ConcelhoAgua | null; 
   const conta = (r: Ramo, k: number) => indicadores.filter((i) => i.ramo === r && x?.v[i.codigo]?.[1] === k).length;
   return (
     <section aria-labelledby="agt-regulador">
-      <TituloSeccao id="agt-regulador">{`A nota do regulador ${emLugar(n)}, em ${ano}`}<Info sobre="as notas">A ERSAR compara cada indicador com valores de referência e classifica o serviço como bom, mediano ou insatisfatório. A nota é da entidade gestora, que pode servir vários concelhos. A barra ao lado mostra como se repartem todos os concelhos do continente. Passe por cima de um indicador para ler a definição.</Info></TituloSeccao>
+      <TituloSeccao id="agt-regulador">{`A nota do regulador ${emLugar(n)}, em ${ano}`}<Info sobre="as notas"><Ler>Cada linha é uma coisa que o regulador avalia. A bola é a nota no concelho: verde é boa, amarela mediana e vermelha insatisfatória. A barrinha mostra como se dividem as notas de todos os outros.</Ler>A ERSAR compara cada indicador com valores de referência e classifica o serviço como bom, mediano ou insatisfatório. A nota é da entidade gestora, que pode servir vários concelhos. A barra ao lado mostra como se repartem todos os concelhos do continente. Passe por cima de um indicador para ler a definição.</Info></TituloSeccao>
       <div className="agt-comandos" data-sem-imagem>{lugar}</div>
       {!x ? <p className="agt-aviso">A ERSAR só avalia os serviços do continente.</p> : (
         <div className="agt-notas">{RAMOS.map((r) => (
@@ -253,7 +253,7 @@ function Gestao({ d, con, nome, ano, u, escolher }: { d: DadosAgua | null; con: 
   const H = filas.reduce((s, f) => s + cab + f.alto * (R * 2 + 1) + 34, 0) + 24;
   return (
     <section aria-labelledby="agt-gestao">
-      <TituloSeccao id="agt-gestao">{`Quem gere a água e quanto custa, em ${ano}`}<Info sobre="esta comparação">Cada ponto é um concelho, na posição do que uma família paga num ano só pela água (120 m³, com taxas e IVA), em colunas de {largo} em {largo} euros. Os modelos de gestão são os que a ERSAR regista. O preço depende também do relevo, da distância às origens, do tamanho da rede e do que a câmara decide pagar do orçamento municipal: a diferença entre modelos não mostra, só por si, que um é melhor do que outro.</Info></TituloSeccao>
+      <TituloSeccao id="agt-gestao">{`Quem gere a água e quanto custa, em ${ano}`}<Info sobre="esta comparação"><Ler>Cada ponto é um concelho e cada linha é uma forma de gerir a água. Quanto mais à direita, mais cara é a conta. Onde os pontos se empilham, há muitos concelhos com um preço parecido.</Ler>Cada ponto é um concelho, na posição do que uma família paga num ano só pela água (120 m³, com taxas e IVA), em colunas de {largo} em {largo} euros. Os modelos de gestão são os que a ERSAR regista. O preço depende também do relevo, da distância às origens, do tamanho da rede e do que a câmara decide pagar do orçamento municipal: a diferença entre modelos não mostra, só por si, que um é melhor do que outro.</Info></TituloSeccao>
       <div ref={caixa} className="agt-gestao" style={{ minHeight: d ? undefined : 380 }}>
         {d && <svg data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Concelhos por modelo de gestão e por preço">
           {[0, 50, 100, 150, 200, 250].map((v) => { const px = esq + 8 + (v / max) * (W - esq - 20); return <g key={v} className="eixo"><line x1={px} x2={px} y1={0} y2={H - 22} /><text x={px} y={H - 5} textAnchor="middle">{v} €</text></g>; })}

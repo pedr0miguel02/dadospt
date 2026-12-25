@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { Analise } from "@/components/Analise";
 import { MapaFogo, type DistritoFogo } from "@/components/incendios/MapaFogo";
@@ -110,8 +110,7 @@ export default function Incendios() {
         <section className="ic-anos" aria-labelledby="ic-anos">
           <TituloSeccao id="ic-anos">
             Os anos do fogo
-            <Info sobre="a área ardida">
-              A superfície atingida por incêndios rurais em cada ano (povoamentos florestais, matos e terrenos agrícolas), em milhares de
+            <Info sobre="a área ardida"><Ler>Para cima, a área que ardeu em cada ano; para baixo, quantos incêndios houve. Não andam sempre juntos: um ano com poucos fogos pode ser o que mais arde. As colunas mais fortes são os quatro piores anos.</Ler>A superfície atingida por incêndios rurais em cada ano (povoamentos florestais, matos e terrenos agrícolas), em milhares de
               hectares. Mil hectares são 10 quilómetros quadrados.
             </Info>
           </TituloSeccao>
@@ -155,15 +154,14 @@ export default function Incendios() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-ultimo">
-          <TituloSeccao id="ic-ultimo">Onde ardeu em cada ano</TituloSeccao>
+          <TituloSeccao id="ic-ultimo" ler={<>Cada círculo é um distrito e a área é o que lá ardeu nesse ano. A escala é a mesma em todos os anos, por isso pode comparar um ano com outro. Escolha o ano nos círculos de cima ou carregue em tocar.</>}>Onde ardeu em cada ano</TituloSeccao>
           <MapaFogo anos={anos.filter((a) => distritos.some((d) => d.valores[a.ano] !== undefined))} distritos={fogo} vista={VISTA_CONTINENTE} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-mapa">
           <TituloSeccao id="ic-mapa">
             Distrito a distrito, ano a ano
-            <Info sobre="a grelha dos distritos">
-              Cada quadrado é a área ardida num distrito num ano, de norte (em cima) a sul. O valor de cada distrito é a soma dos seus
+            <Info sobre="a grelha dos distritos"><Ler>Cada linha é um distrito, de norte a sul, e cada coluna um ano. Quanto mais escuro o quadrado, mais ardeu. Uma coluna toda escura é um ano mau em todo o país.</Ler>Cada quadrado é a área ardida num distrito num ano, de norte (em cima) a sul. O valor de cada distrito é a soma dos seus
               concelhos publicada pelo INE, apresentada nos anos em que confere com o total do continente. Passe ou toque num quadrado
               para ver o valor.
             </Info>

@@ -30,7 +30,7 @@ export function Painel({ anos, aeroportos, rotas, origens, nomes, fonte }: { ano
   const muda = (r: Rota) => { if (!k) return ""; const a = r.v[k - 1]; if (a < 1000) return ""; const x = Math.round((r.v[k] / a - 1) * 100); return x > 999 ? "+999%" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x)}%`; };
   return (
     <section className="vo-painel" data-fundo="marinho" aria-labelledby="vo-painel">
-      <TituloSeccao id="vo-painel">{`De ${casa.nome}, em ${anos[k]}: ${lista.length} destinos`}</TituloSeccao>
+      <TituloSeccao id="vo-painel" ler={<>O painel é como o do aeroporto: cada linha é um destino, com os passageiros do ano, os voos por dia e quanto mudou num ano. No globo, cada arco é uma dessas rotas, mais grosso quando leva mais gente. Escolha o aeroporto em cima e o ano em baixo.</>}>{`De ${casa.nome}, em ${anos[k]}: ${lista.length} destinos`}</TituloSeccao>
       <div className="vo-placas" role="radiogroup" aria-label="Aeroporto" data-sem-imagem="">{origens.map((a) => <button key={a} type="button" role="radio" aria-checked={a === de} onClick={() => escolhe(a)}><b>{aeroportos[a].iata}</b>{aeroportos[a].nome}</button>)}</div>
       <div className="vo-dois">
         <div className="vo-quadro" ref={ref}>

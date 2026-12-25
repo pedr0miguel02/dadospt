@@ -3,7 +3,7 @@
 /** O mapa do fundo do mar português: a profundidade de toda a zona económica exclusiva, os seus limites e a plataforma continental para lá dela. */
 import { useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { type Caixa, type Lugar, MapaZoom } from "@/components/MapaZoom";
 import { Rolo } from "@/components/Rolo";
 import { type DadosMar, ESCALA_AGUA, type Fundo as F, num, type Parte, PARTES, pedirFundo, profundidade } from "@/lib/mar";
@@ -29,7 +29,7 @@ export function Fundo({ d }: { d: DadosMar }) {
     <section className="oce-heroi" data-fundo="marinho" aria-labelledby="oce-fundo">
       <div className="oce-topo">
         <div>
-          <h2 id="oce-fundo">{k === "plataforma" ? "O chão do mar vai ainda mais longe" : `${num(mar / terra, mar / terra < 10 ? 1 : 0)} vezes mais mar do que terra`}</h2>
+          <h2 id="oce-fundo">{k === "plataforma" ? "O chão do mar vai ainda mais longe" : `${num(mar / terra, mar / terra < 10 ? 1 : 0)} vezes mais mar do que terra`}<Info rotulo="Como se lê este gráfico"><Ler>A cor é a profundidade: quanto mais escuro, mais fundo. As três manchas são o mar do continente, dos Açores e da Madeira, e a terra está a amarelo, à mesma escala. Os botões separam cada uma.</Ler></Info></h2>
           <p>{k === "plataforma" ? "A linha tracejada é o limite da plataforma continental que Portugal propôs às Nações Unidas: aí, o fundo e o subsolo seriam portugueses, mas não a água nem os peixes."
             : `A zona económica exclusiva${parte ? ` ${parte.k === "acores" ? "dos Açores" : parte.k === "madeira" ? "da Madeira" : "do continente"}` : ""} vai até 200 milhas da costa. Lá dentro, os recursos da água e do fundo são de Portugal, e a pesca segue as regras comuns da União Europeia.`}
             <Info sobre="a zona económica exclusiva">A zona económica exclusiva é o mar até 200 milhas náuticas (370 quilómetros) da costa, ou até meio caminho quando há outro país mais perto. As áreas e as profundidades foram medidas no modelo do Instituto Hidrográfico, que inclui o mar territorial. O modelo tem um valor a cada 460 metros, por isso o cimo de um monte estreito pode estar mais perto da superfície do que o mapa mostra.</Info></p>

@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { NOMES_NATO } from "@/lib/nato";
 
@@ -41,7 +41,7 @@ export function Defesa({ anos, pib, estimados }: { anos: number[]; pib: Record<s
   const todos = paises.flatMap((c) => { const v = pib[c][k]; return v === null ? [] : [{ c, v }]; }).sort((a, b) => b.v - a.v);
   return (
     <section className="nt-defesa" data-fundo="marinho" aria-labelledby="defesa">
-      <TituloSeccao id="defesa">Portugal já foi quem mais gastava em defesa<Info sobre="estes números">É a despesa em defesa em percentagem do PIB, nos números publicados pela NATO, que podem diferir dos do Governo. De 1971 a 2013 vêm dos comunicados anuais da época. A definição mudou em 2004 (aplicada desde 2002) e deixou de contar forças como a GNR; o PIB também foi revisto várias vezes. Por isso, comparam‑se bem os países num mesmo ano, e com cuidado anos muito distantes. A linha tracejada é a média dos aliados da Europa e, desde 2014, da Europa e do Canadá.</Info></TituloSeccao>
+      <TituloSeccao id="defesa">Portugal já foi quem mais gastava em defesa<Info sobre="estes números"><Ler>Cada linha é um país e a altura é a parte da riqueza que gasta em defesa. A amarela é Portugal e a tracejada a Europa e o Canadá juntos. Escolha até quatro países para os acender.</Ler>É a despesa em defesa em percentagem do PIB, nos números publicados pela NATO, que podem diferir dos do Governo. De 1971 a 2013 vêm dos comunicados anuais da época. A definição mudou em 2004 (aplicada desde 2002) e deixou de contar forças como a GNR; o PIB também foi revisto várias vezes. Por isso, comparam‑se bem os países num mesmo ano, e com cuidado anos muito distantes. A linha tracejada é a média dos aliados da Europa e, desde 2014, da Europa e do Canadá.</Info></TituloSeccao>
       <p className="org-abre">Entre 1970 e 1974, nos últimos anos da guerra colonial, a defesa levou em média 6,9 % do PIB, mais do que em qualquer outro aliado. Em {anos[fim]} são {pct(pib.PT[fim]!, anos[fim])} %.</p>
       <div className="nt-grafico" ref={caixa} role="slider" tabIndex={0} aria-label="Percorrer os anos" aria-valuemin={anos[0]} aria-valuemax={anos[fim]} aria-valuenow={ano} aria-valuetext={`${ano}: ${etiquetas.map((e) => `${nomeDe(e.c)} ${pct(e.v, ano)}\u00a0%`).join(", ")}`}
         onPointerDown={(e) => { const c = pelo(e.clientX, e.clientY, e.pointerType === "mouse"); if (c && e.pointerType === "mouse") troca(c); }} onPointerMove={(e) => { if (e.pointerType === "mouse" || e.buttons) pelo(e.clientX, e.clientY, e.pointerType === "mouse"); }} onPointerLeave={() => setPerto(null)}

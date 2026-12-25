@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { AgendaSemana } from "@/components/parlamento/AgendaSemana";
 import { Comissoes } from "@/components/parlamento/Comissoes";
@@ -72,8 +72,7 @@ export default function AgendaParlamento() {
           <section className="parlamento-seccao" aria-labelledby="ag-comissoes">
             <TituloSeccao id="ag-comissoes">
               As comissões
-              <Info sobre="as comissões">
-                Nas comissões discutem-se e votam-se na especialidade as leis, fazem-se audições e acompanha-se o Governo, cada uma na sua
+              <Info sobre="as comissões"><Ler>Cada cartão é uma comissão e a barra são os lugares dela, divididos pelos partidos: quanto mais comprida a cor, mais deputados desse partido.</Ler>Nas comissões discutem-se e votam-se na especialidade as leis, fazem-se audições e acompanha-se o Governo, cada uma na sua
                 área. Os lugares de cada grupo seguem o peso que tem no Plenário. Contam-se os membros efetivos (cada grupo tem também
                 suplentes) e as reuniões feitas desde o início da {c.legislatura} Legislatura.
               </Info>

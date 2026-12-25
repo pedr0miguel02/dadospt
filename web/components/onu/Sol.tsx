@@ -3,14 +3,13 @@
 /** Os votos de Portugal na Assembleia Geral: um raio por ano, à volta do círculo, com o comprimento das votações desse ano. O dedo ou o rato escolhem o ano, que se lê ao centro. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
-import Link from "@/components/Ligacao";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 export interface AnoDeVotos { ano: number; Y: number; A: number; N: number; X: number }
 const PARTES = [["Y", "A favor"], ["A", "Abstenção"], ["N", "Contra"]] as const, G = Math.PI / 180, DENTRO = 120, FORA = 330, ABRE = 324, INICIO = -162;
 
-export function Sol({ anos, ligacao, fonte }: { anos: AnoDeVotos[]; ligacao: string; fonte: React.ReactNode }) {
+export function Sol({ anos, fonte }: { anos: AnoDeVotos[]; fonte: React.ReactNode }) {
   const [k, setK] = useState(anos.length - 2), [visto, setVisto] = useState(false), caixa = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null), a0 = anos[0].ano, a1 = anos.at(-1)!.ano, vao = a1 - a0 + 1, max = Math.max(...anos.map((x) => x.Y + x.A + x.N)), d = anos[k], total = d.Y + d.A + d.N;
   useEffect(() => { const c = caixa.current; if (!c) return; const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { setVisto(true); io.disconnect(); } }, { threshold: 0.3 }); io.observe(c); return () => io.disconnect(); }, []);
   const ang = (ano: number) => INICIO + ((ano - a0 + 0.5) / vao) * ABRE;
@@ -22,10 +21,10 @@ export function Sol({ anos, ligacao, fonte }: { anos: AnoDeVotos[]; ligacao: str
   return (
     <section className="ou-sol" aria-labelledby="votos">
       <div className="ou-sol-texto">
-        <TituloSeccao id="votos">Como vota Portugal<Info sobre="estes votos">Cada raio é um ano e o comprimento cresce com o número de votações (segue a raiz quadrada, porque 2025 teve muitas mais do que é costume). Entram as resoluções da Assembleia Geral adotadas por votação registada. Em 1964 não houve votações, por causa de uma disputa sobre as quotas em atraso.</Info></TituloSeccao>
+        <TituloSeccao id="votos">Como vota Portugal<Info sobre="estes votos"><Ler>Cada raio é um ano, a começar em 1955 e a andar no sentido do relógio. Quanto mais comprido, mais votações houve. De dentro para fora: azul a favor, azul‑claro abstenção, vermelho contra. Passe por cima para mudar de ano.</Ler>Cada raio é um ano e o comprimento cresce com o número de votações (segue a raiz quadrada, porque 2025 teve muitas mais do que é costume). Entram as resoluções da Assembleia Geral adotadas por votação registada. Em 1964 não houve votações, por causa de uma disputa sobre as quotas em atraso.</Info></TituloSeccao>
         <p className="org-abre">Portugal já votou {n(tudo)} vezes na Assembleia Geral. Entre 1961 e 1973, com a guerra colonial, votou contra em {soma((x) => x.ano >= 1961 && x.ano <= 1973)} % das vezes. Desde 1974, em {soma((x) => x.ano >= 1974)} %.</p>
         <dl className="ou-sol-leitura" aria-live="polite">{PARTES.map(([p, nome]) => <div key={p} data-voto={p}><dt>{nome}</dt><dd>{n(d[p])}</dd></div>)}</dl>
-        <Link href={ligacao} className="ou-ligacao" data-sem-imagem="">Procurar em todas as votações<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></Link>
+        <a href="#votacoes" className="ou-ligacao" data-sem-imagem="" onClick={() => window.dispatchEvent(new CustomEvent("onu:ano", { detail: d.ano }))}>Ver as votações de {d.ano}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5 10.500l5 5 5-5" /></svg></a>
         <p className="org-fonte">{fonte}</p>
       </div>
       <div className="ou-sol-desenho" ref={caixa} data-visto={visto ? "" : undefined}>

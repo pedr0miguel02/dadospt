@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
@@ -21,7 +21,7 @@ export function Mapa({ medidas, nomes }: { medidas: MedidaLixo[]; nomes: Record<
   const W = 520, H = 170, topo = Math.max(...serie.map((x) => x ?? 0), ...m.pais.map((x) => x ?? 0), 1) * 1.08, X = (i: number) => (u ? (i / u) * W : 0), Y = (x: number) => H - (x / topo) * H, linha = (l: (number | null)[]) => l.flatMap((x, i) => (x === null || x === undefined ? [] : [`${X(i).toFixed(1)} ${Y(x).toFixed(1)}`])).join("L");
   return (
     <section className="lix-mapa" aria-labelledby="lix-concelhos">
-      <TituloSeccao id="lix-concelhos" fonte="INE, estatísticas dos resíduos urbanos">Concelho a concelho<Info sobre="este mapa">São os dados que cada município e cada sistema de tratamento entregam à Agência Portuguesa do Ambiente, publicados pelo INE. A recolha seletiva é a parte do lixo que chega separada: ecopontos, porta a porta, ecocentros e volumosos. O aterro inclui o que sobra das unidades de tratamento.</Info></TituloSeccao>
+      <TituloSeccao id="lix-concelhos" fonte="INE, estatísticas dos resíduos urbanos">Concelho a concelho<Info sobre="este mapa"><Ler>Quanto mais escuro o concelho, maior o valor. A linha segue o concelho escolhido e a tracejada o país. Os botões trocam o lixo por pessoa pela recolha seletiva ou pelo que vai para aterro.</Ler>São os dados que cada município e cada sistema de tratamento entregam à Agência Portuguesa do Ambiente, publicados pelo INE. A recolha seletiva é a parte do lixo que chega separada: ecopontos, porta a porta, ecocentros e volumosos. O aterro inclui o que sobra das unidades de tratamento.</Info></TituloSeccao>
       <div className="lix-escolha"><Seletor legenda="Ver" valor={String(q)} onMudar={(x) => setQ(Number(x))} opcoes={medidas.map((x, i) => ({ valor: String(i), rotulo: x.n, curto: x.curto }))} /><ListaPendente rotulo="Concelho" valor={sel} onMudar={setSel} procurar opcoes={Object.entries(nomes).sort((a, b) => a[1].localeCompare(b[1], "pt")).map(([c, n]) => ({ valor: c, rotulo: n }))} /></div>
       <Correr anos={m.anos} k={k} setK={setK} ms={700} />
       <div className="lix-mapa-corpo">

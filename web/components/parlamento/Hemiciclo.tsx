@@ -8,7 +8,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { Avatar, ChipGrupo, lugaresHemiciclo, Resultado, sentidoDoDeputado, SENTIDOS, VotoIcone, type Deputado, type Grupo, type Votacao } from "./comum";
 
 const MAIORIA = 116;
@@ -134,7 +134,8 @@ export function Hemiciclo({ grupos, deputados, voto = null, compacto = false }: 
           ))}
           <li className="hemiciclo-info">
             <Info sobre="o hemiciclo">
-              Cada ponto é um lugar ocupado por um deputado em funções. Os grupos estão da esquerda para a direita, pela mesma ordem
+              <Ler>Cada ponto é um deputado e a cor é a do partido. O tracejado divide a sala em duas metades iguais.</Ler>
+              São os deputados em funções. Os grupos estão da esquerda para a direita, pela mesma ordem
               dos hemiciclos das eleições. Passe ou toque num ponto para ver o deputado.
             </Info>
           </li>

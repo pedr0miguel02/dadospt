@@ -3,7 +3,7 @@
 /** Todos os meses desde 2013 numa espiral: cada volta é um ano e a largura da fita é o número de noites dormidas. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { MESES, mesLongo, num, pct } from "@/lib/turismo";
@@ -17,7 +17,7 @@ export function Espiral({ meses, residentes, estrangeiros }: { meses: string[]; 
   const S = R0 + (meses.length / 12) * VOLTA + 42, [mx, my] = lugar(k + 0.5, LARGO + 3);
   return (
     <section className="tur-espiral" aria-labelledby="tur-anos">
-      <TituloSeccao id="tur-anos">Cada volta, um ano<Info sobre="a espiral">As noites dormidas em cada mês nos estabelecimentos de alojamento turístico de todo o país, desde {mesLongo(meses[0])}. Janeiro está em cima e os meses seguem o sentido do relógio; as voltas de fora são as mais recentes. O sítio onde a fita quase desaparece é a pandemia.</Info></TituloSeccao>
+      <TituloSeccao id="tur-anos">Cada volta, um ano<Info sobre="a espiral"><Ler>É um relógio com doze meses e cada volta é um ano, do mais antigo, no centro, ao mais recente, por fora. Quanto mais grosso o traço, mais noites se dormiram nesse mês.</Ler>As noites dormidas em cada mês nos estabelecimentos de alojamento turístico de todo o país, desde {mesLongo(meses[0])}. Janeiro está em cima e os meses seguem o sentido do relógio; as voltas de fora são as mais recentes. O sítio onde a fita quase desaparece é a pandemia.</Info></TituloSeccao>
       <div className="tur-espiral-corpo">
         <svg viewBox={`${-S} ${-S} ${S * 2} ${S * 2}`} role="img" aria-label={`Noites dormidas por mês, de ${mesLongo(meses[0])} a ${mesLongo(meses[u])}`}>
           {MESES.map((m, i) => { const a = ((i + 0.5) / 12) * 2 * Math.PI - Math.PI / 2; return <g key={m}><path d={`M${f1(Math.cos((i / 12) * 2 * Math.PI - Math.PI / 2) * R0 * 0.8)} ${f1(Math.sin((i / 12) * 2 * Math.PI - Math.PI / 2) * R0 * 0.8)}L${f1(Math.cos((i / 12) * 2 * Math.PI - Math.PI / 2) * (S - 28))} ${f1(Math.sin((i / 12) * 2 * Math.PI - Math.PI / 2) * (S - 28))}`} className="tur-raio" /><text x={f1(Math.cos(a) * (S - 11))} y={f1(Math.sin(a) * (S - 11))} textAnchor="middle" dominantBaseline="central" data-sel={i === Number(meses[k].slice(5)) - 1 || undefined}>{m.slice(0, 3)}</text></g>; })}

@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { corDiferenca, type Conclusao, type DadosEscolas, type Escola, NIVEIS_ESCOLA, type NivelEscola, type PontoEscola } from "@/lib/escolasTipos";
@@ -56,12 +56,12 @@ export function Escolas({ inicial, anos, anosAlunos, pais, concelhos, nomes, pri
       {comandos}
       <div className="esc-cima">
         <section aria-labelledby="esc-nuvem">
-          <TituloSeccao id="esc-nuvem">{info.curto}: o esperado e o que aconteceu, em {anos[nivel][k]}<Info sobre="o esperado">É a percentagem de alunos do país que acabaram {info.frase} em {info.anos}, contando só os que tinham, à entrada, um perfil semelhante ao dos alunos da escola: idade, ação social escolar, escolaridade da mãe e escola pública ou privada. Quem calcula é a Direção-Geral de Estatísticas da Educação e Ciência. Nas escolas com poucos alunos, a fonte esconde os valores.</Info></TituloSeccao>
+          <TituloSeccao id="esc-nuvem">{info.curto}: o esperado e o que aconteceu, em {anos[nivel][k]}<Info sobre="o esperado"><Ler>Cada ponto é uma escola. Para a direita, as que tinham alunos com mais hipóteses de acabar a tempo; para cima, as em que mais alunos acabaram mesmo. As que estão por cima da linha, a azul, fizeram melhor do que se esperava; as de baixo, a castanho, pior.</Ler>É a percentagem de alunos do país que acabaram {info.frase} em {info.anos}, contando só os que tinham, à entrada, um perfil semelhante ao dos alunos da escola: idade, ação social escolar, escolaridade da mãe e escola pública ou privada. Quem calcula é a Direção-Geral de Estatísticas da Educação e Ciência. Nas escolas com poucos alunos, a fonte esconde os valores.</Info></TituloSeccao>
           <p className="esc-frase" aria-live="polite">Cada ponto é uma escola{nivel === "sc" ? " com cursos científico-humanísticos" : nivel === "sp" ? " com cursos profissionais" : ""}. Por cima da linha, mais alunos acabaram {info.frase} em {info.anos} do que seria de esperar. {pontos.length > 0 && <><b>{n0(acima)}</b> das <b>{n0(pontos.length)}</b> escolas ficaram na linha ou acima dela.</>}</p>
           <Nuvem pontos={pontos} k={k} concelho={concelho} nomeC={nomeC} aoEscolher={escolher} media={pais[nivel].cte[k]?.[1]} />
         </section>
         <section aria-labelledby="esc-mapa">
-          <TituloSeccao id="esc-mapa">{info.curto}, concelho a concelho</TituloSeccao>
+          <TituloSeccao id="esc-mapa" ler={<>A cor é a diferença entre os alunos que acabaram a tempo e os que se esperava que acabassem: azul, mais do que o esperado; castanho, menos. Quanto mais escura a cor, maior a diferença. Escolha um concelho para ver o valor.</>}>{info.curto}, concelho a concelho</TituloSeccao>
           <p className="esc-frase">{(() => { const c = concelhos[concelho]?.[nivel]?.[k], d = dif(c); return c && c[1] !== null ? <>Em <b>{nomeC.get(concelho)}</b>, {n1(c[1])} % acabaram em {info.anos}{d !== null && <>, {palavras(d)}</>}.</> : <>A fonte não publica o valor {deLugar(nomeC.get(concelho) ?? "")} neste nível de ensino.</>; })()}</p>
           <MapaValores continente rotulo={`${info.nome}: diferença para o esperado em cada concelho`} escolhido={concelho} aoEscolher={escolher} cor={corDiferenca}
             valores={Object.fromEntries(Object.entries(concelhos).map(([c, v]) => [c, dif(v[nivel]?.[k])]))}
@@ -112,7 +112,7 @@ function Lista({ lista, nivel, aoNivel, anos, anosAlunos, k, nomes, concelho, ao
   const vistas = tudo ? ord : ord.slice(0, 20), x = (v: number) => `${Math.max(0, ((v - 40) / 60) * 100)}%`;
   return (
     <section aria-labelledby="esc-lista">
-      <TituloSeccao id="esc-lista">As escolas {deLugar(nome)}: {info.curto.toLowerCase()}</TituloSeccao>
+      <TituloSeccao id="esc-lista" ler={<>Cada linha é uma escola. A bola é a parte dos alunos que acabaram a tempo e o traço é o que se esperava: com a bola à direita do traço, a escola fez melhor do que o esperado. Os quadrados repetem a conta em cada ano, a azul acima e a castanho abaixo.</>}>As escolas {deLugar(nome)}: {info.curto.toLowerCase()}</TituloSeccao>
       <div className="esc-comandos" data-sem-imagem>
         <label>Concelho <select value={concelho} onChange={(e) => { aoEscolher(e.target.value); setTudo(false); }}>{nomes.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
         <Seletor legenda="Ensino" valor={nivel} onMudar={(v) => aoNivel(v as NivelEscola)} opcoes={NIVEIS_ESCOLA.map((n) => ({ valor: n.id, rotulo: n.curto }))} />
@@ -156,7 +156,7 @@ function Partida({ pais }: { pais: DadosEscolas["pais"] }) {
   const x = (v: number) => ((v - 50) / 50) * 100;
   return (
     <section aria-labelledby="esc-partida">
-      <TituloSeccao id="esc-partida">{par === "ase" ? "Quem tem ação social escolar acaba menos vezes a tempo" : "Os alunos estrangeiros e os portugueses"}</TituloSeccao>
+      <TituloSeccao id="esc-partida" ler={<>Em cada linha há duas bolas: a castanha é o grupo com mais dificuldades e a azul o outro. Quanto mais afastadas, maior a diferença, que está escrita à direita em pontos percentuais.</>}>{par === "ase" ? "Quem tem ação social escolar acaba menos vezes a tempo" : "Os alunos estrangeiros e os portugueses"}</TituloSeccao>
       <div className="esc-comandos" data-sem-imagem><Seletor legenda="Comparar" valor={par} onMudar={(v) => setPar(v as "ase" | "nac")} opcoes={[{ valor: "ase", rotulo: "Ação social escolar" }, { valor: "nac", rotulo: "Nacionalidade" }]} /></div>
       <p className="esc-legenda"><span><i className="obs" style={{ background: "#b4581f" }} />{na}</span><span><i className="obs" style={{ background: "#2442b8" }} />{nb}</span></p>
       <div className="esc-partida">

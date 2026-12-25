@@ -156,7 +156,7 @@ export function Procurar() {
   const preparado = useMemo(() => preparar(indice ?? [], 4), [indice]);
   const encontrados = useMemo(() => procurar(outros.length ? [...preparado, ...outros] : preparado, q), [q, preparado, outros]);
   // No fim, a mesma procura nas votações do Parlamento Europeu e nas da ONU, que têm a sua
-  const resultados = useMemo<ItemProcura[]>(() => (q.trim().length < 3 ? encontrados : [...encontrados, { href: `/parlamento-europeu?votacoes=${encodeURIComponent(q.trim())}#eur-procurar`, nome: `Procurar «${q.trim()}» nas votações do Parlamento Europeu`, detalhe: "Votações", icone: "parlamento-europeu", tipo: "tema" }, { href: `/onu/votacoes?q=${encodeURIComponent(q.trim())}`, nome: `Procurar «${q.trim()}» nas votações da ONU`, detalhe: "Votações", icone: "onu", tipo: "tema" }]), [encontrados, q]);
+  const resultados = useMemo<ItemProcura[]>(() => (q.trim().length < 3 ? encontrados : [...encontrados, { href: `/parlamento-europeu?votacoes=${encodeURIComponent(q.trim())}#eur-procurar`, nome: `Procurar «${q.trim()}» nas votações do Parlamento Europeu`, detalhe: "Votações", icone: "parlamento-europeu", tipo: "tema" }, { href: `/onu?q=${encodeURIComponent(q.trim())}#votacoes`, nome: `Procurar «${q.trim()}» nas votações da ONU`, detalhe: "Votações", icone: "onu", tipo: "tema" }]), [encontrados, q]);
   const sugestoes = useMemo(() => SUGESTOES.filter((s) => procurar(preparado, s).length > 0).slice(0, 6), [preparado]);
 
   const ir = (href: string) => { setAberto(false); if (abreInteira(href)) window.location.assign(href); else router.push(href); };

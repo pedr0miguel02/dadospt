@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -48,7 +48,7 @@ export function PrecosEuropa({ dados, paises, frases }: { dados: DadosPrecos; pa
       </div>
       <div className="prc-cima">
         <section aria-labelledby="prc-produtos" className="prc-lista">
-          <TituloSeccao id="prc-produtos">Produto a produto, em {ano}<Info sobre="a régua">A linha do meio é a média da União. À direita, custa mais do que na média; à esquerda, custa menos. Carregue num produto para o ver no mapa.</Info></TituloSeccao>
+          <TituloSeccao id="prc-produtos">Produto a produto, em {ano}<Info sobre="a régua"><Ler>Cada linha é um produto. A linha do meio é a média da União Europeia: à direita, custa mais; à esquerda, custa menos. As bandeiras são Portugal e o país com que se compara.</Ler>A linha do meio é a média da União. À direita, custa mais do que na média; à esquerda, custa menos. Carregue num produto para o ver no mapa.</Info></TituloSeccao>
           <p className="prc-cabeca" aria-hidden="true"><span>até 50</span><span>mais barato</span><span>UE 100</span><span>mais caro</span><span>150+</span></p>
           {grupos.map((g) => (
             <div key={g.nome} className="prc-grupo">
@@ -77,7 +77,7 @@ export function PrecosEuropa({ dados, paises, frases }: { dados: DadosPrecos; pa
 
         <div className="prc-lado">
         <section aria-labelledby="prc-mapa">
-          <TituloSeccao id="prc-mapa">{produto.nome} em cada país</TituloSeccao>
+          <TituloSeccao id="prc-mapa" ler={<>A média da União vale 100. A azul estão os países mais baratos e a vermelho os mais caros: quanto mais forte a cor, maior a diferença. Escolha outro produto em cima.</>}>{produto.nome} em cada país</TituloSeccao>
           <p className="prc-frase" aria-live="polite">
             O que custa 100 € na média da União custa <b>{n1(pt)} €</b> em Portugal{ou !== null && <> e <b>{n1(ou)} €</b> {outro.em}</>}. Portugal é o {lugar}.º mais caro dos {daUE.length}.
           </p>
@@ -115,7 +115,7 @@ function Fila({ dados, produto, paises, com, aoEscolher, k }: { dados: DadosPrec
   const [barato, caro] = [l[0], l[l.length - 1]];
   return (
     <section aria-labelledby="prc-fila">
-      <TituloSeccao id="prc-fila">{produto.nome}: do mais barato ao mais caro</TituloSeccao>
+      <TituloSeccao id="prc-fila" ler={<>Cada bandeira está no preço desse país: à esquerda os mais baratos, à direita os mais caros. A linha preta são os 100, a média da União. As bandeiras empilhadas têm preços parecidos.</>}>{produto.nome}: do mais barato ao mais caro</TituloSeccao>
       <p className="prc-frase">{produto.plural ? "Custam" : "Custa"} menos {barato.em} ({n1(barato.v)}) e mais {caro.em} ({n1(caro.v)}), com a média da União em 100.<span data-sem-imagem> Carregue numa bandeira para comparar esse país com Portugal.</span></p>
       <div ref={caixa} className="prc-fila" style={{ height: andares * (tam + 4) + 34 }}>
         {ticks.map((t) => <span key={t} className={`prc-tick${t === 100 ? " ue" : ""}`} style={{ left: x(t) }}><small>{t === 100 ? "UE 100" : t}</small></span>)}
@@ -151,7 +151,7 @@ function Longa({ dados, paises, com, aoEscolher }: { dados: DadosPrecos; paises:
   for (let i = 1; i < nomes.length; i++) nomes[i].y = Math.max(nomes[i].y, nomes[i - 1].y + 20);
   return (
     <section aria-labelledby="prc-longa">
-      <TituloSeccao id="prc-longa">Tudo o que as famílias compram, desde {anos[0]}</TituloSeccao>
+      <TituloSeccao id="prc-longa" ler={<>Cada linha é um país e a média da União é a linha dos 100. Quem vai por cima é mais caro, quem vai por baixo é mais barato.</>}>Tudo o que as famílias compram, desde {anos[0]}</TituloSeccao>
       <p className="prc-frase" aria-live="polite">Em {anos[k]}, {a !== null && <>Portugal estava em <b>{n1(a)}</b></>}{b !== null && <> e {outro.nome} em <b>{n1(b)}</b></>}, com a média da União em 100.</p>
       <div ref={caixa} className="prc-longa">
         <svg data-denso data-sem-dica width={L} height={A + 26} viewBox={`0 0 ${L} ${A + 26}`} role="img" aria-label={`Nível de preços de ${anos[0]} a ${anos[n - 1]}`}

@@ -9,9 +9,10 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { useHino } from "@/components/uniao/tocar";
 import { SOM } from "@/lib/hinosDados";
 import { SOM_LUSOFONO } from "@/lib/hinosLusofonos";
-import { LUSOS, type Luso, type MedidaLuso, type Relacao, type Serie } from "@/lib/lusofoniaTipos";
+import { LUSOS, type Luso, type MapaLuso, type MedidaLuso, type Relacao, type Serie } from "@/lib/lusofoniaTipos";
 
 import { Calcada } from "./Calcada";
+import { Mapa } from "./Mapa";
 import { Pedras } from "./Pedras";
 
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 });
@@ -20,7 +21,7 @@ const ultimo = (s: Serie) => { for (let i = s.v.length - 1; i >= 0; i--) if (s.v
 /** Uma série a partir do primeiro valor conhecido. */
 const desde = (s: Serie): Serie => { const i = s.v.findIndex((x) => x !== null); return i < 0 ? s : { anos: s.anos.slice(i), v: s.v.slice(i) }; };
 
-export function Lusofonia({ relacoes, medidas, fontes }: { relacoes: Record<Luso, Relacao>; medidas: MedidaLuso[]; fontes: Record<"pais" | "relacoes" | "medidas", React.ReactNode> }) {
+export function Lusofonia({ mapas, relacoes, medidas, fontes }: { mapas: Record<Luso, MapaLuso>; relacoes: Record<Luso, Relacao>; medidas: MedidaLuso[]; fontes: Record<"pais" | "mapa" | "relacoes" | "medidas", React.ReactNode> }) {
   const [c, setC] = useState<Luso>("BR"), f = LUSOS[c], r = relacoes[c], sopro = useRef(0), som = useMemo(() => (c === "PT" ? SOM.PT : SOM_LUSOFONO[c]), [c]);
   const { toca, falhou, tocar, parar, mudar } = useHino(`/hinos/${c.toLowerCase()}.m4a`, (s) => { sopro.current = +(som[Math.floor(s * 10)] ?? 0) / 9; });
   useEffect(() => { if (!toca) sopro.current = 0; }, [toca]);
@@ -39,8 +40,9 @@ export function Lusofonia({ relacoes, medidas, fontes }: { relacoes: Record<Luso
         </div>
         <p className="org-fonte">{fontes.pais}</p>
       </section>
+      <Mapa c={c} mapas={mapas} aoEscolher={escolher} fonte={fontes.mapa} />
       <section className="lu-lacos" aria-labelledby="lu-lacos">
-        <TituloSeccao id="lu-lacos">{casa ? "Portugal e os outros oito" : `Portugal e ${f.o}`}</TituloSeccao>
+        <TituloSeccao id="lu-lacos" ler={<>Cada gráfico tem a sua escala e mostra uma ligação entre os dois países, ano a ano. Passe por cima, ou toque, para ver o valor de cada ano.</>}>{casa ? "Portugal e os outros oito" : `Portugal e ${f.o}`}</TituloSeccao>
         <div className="lu-quatro">
           <div><h3>Quem vive cá</h3><p><b>{re ? n0(re.v) : "–"}</b> {casa ? "pessoas com a nacionalidade de um dos oito" : `pessoas com nacionalidade ${f.gentio}`} viviam em Portugal no começo de {re?.ano}.</p>
             <LinhaAnos anos={rs.anos} linhas={[{ nome: "Residentes", valores: rs.v, cor: "var(--lu-tinta)" }]} formatar={n0} rotulo={casa ? "Residentes em Portugal com a nacionalidade de um dos oito países" : `Residentes em Portugal com nacionalidade ${f.gentio}`} altura={180} /></div>

@@ -19,7 +19,7 @@ import { geometria as carregar, type Geometria } from "@/lib/mapaTerritorio";
 import { estimarImi, type TaxaImi } from "@/lib/simuladoresCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import type { Visual } from "@/lib/cartaoPartilha";
@@ -339,7 +339,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
       </section>
 
       <section className="sim-secao" aria-labelledby="sim-mapa">
-        <h2 id="sim-mapa">Taxas de IMI por concelho</h2>
+        <h2 id="sim-mapa">Taxas de IMI por concelho<Info rotulo="Como se lê este gráfico"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler></Info></h2>
         <p className="sim-sub">
           A taxa geral dos prédios urbanos que cada município fixou para cada ano. Escolha um concelho no mapa para o usar no
           simulador.

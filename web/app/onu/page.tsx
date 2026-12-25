@@ -4,6 +4,7 @@ import "@/app/historias/historias.css";
 import "@/app/edificios-da-uniao/edificios.css";
 import "@/components/organizacoes/organizacoes.css";
 import "@/components/onu/polar.css";
+import "@/components/onu/votacoes.css";
 import "./onu.css";
 
 import { Info } from "@/components/Info";
@@ -14,6 +15,7 @@ import { Paz } from "@/components/onu/Paz";
 import { Quota } from "@/components/onu/Quota";
 import { Roda } from "@/components/onu/Roda";
 import { Sol } from "@/components/onu/Sol";
+import { Votacoes } from "@/components/onu/Votacoes";
 import { Casa } from "@/components/organizacoes/Casa";
 import { Ficha } from "@/components/organizacoes/Ficha";
 import { Pagina } from "@/components/Pagina";
@@ -22,19 +24,20 @@ import { hojeLisboa } from "@/lib/calendario";
 import { cartaoOnu } from "@/lib/cartoes/mundo";
 import { MUDANCA, secretariosOnu, SEDE_ONU } from "@/lib/onu";
 import { dadosOnu, mandatoDePortugal, mesaDoConselho, pazPorPais, quemPaga } from "@/lib/onuDados";
-import { acordoPorAno, mapaPolar, portugalPorAno, votacoesOnu } from "@/lib/onuVotos";
+import { acordoPorAno, assembleia, listaDeVotos, mapaPolar, portugalPorAno, votacoesOnu } from "@/lib/onuVotos";
 import { dataLonga } from "@/lib/periodos";
+import { votacoes } from "@/lib/procuraOnu";
 
 export const metadata: Metadata = {
   title: "Portugal na ONU",
-  description: "Portugal nas Nações Unidas: quem vota como Portugal na Assembleia Geral, todas as votações desde 1955, o Conselho de Segurança, os capacetes azuis portugueses e quem paga a organização.",
+  description: "Portugal nas Nações Unidas: quem vota como Portugal na Assembleia Geral, todas as votações desde 1946, com o voto de cada país, o Conselho de Segurança, os capacetes azuis portugueses e quem paga a organização.",
   alternates: { canonical: "/onu" },
 };
 
 const ISO_VETO: Record<string, string> = { Rússia: "RU", "Estados Unidos": "US", "Reino Unido": "GB", China: "CN", França: "FR" };
 
 export default function Onu() {
-  const d = dadosOnu(), hoje = hojeLisboa(), mesa = mesaDoConselho(d, hoje), interina = hoje >= MUDANCA, mandato = mesa && mandatoDePortugal(d, mesa.ano), anos = portugalPorAno().filter((x) => x.Y + x.A + x.N > 0), acordo = acordoPorAno(), v = votacoesOnu();
+  const d = dadosOnu(), hoje = hojeLisboa(), mesa = mesaDoConselho(d, hoje), interina = hoje >= MUDANCA, mandato = mesa && mandatoDePortugal(d, mesa.ano), anos = portugalPorAno().filter((x) => x.Y + x.A + x.N > 0), acordo = acordoPorAno(), v = votacoesOnu(), ag = assembleia(), iniciais = votacoes(listaDeVotos()).slice(0, 8);
   // O último ano com as votações todas: a biblioteca publica os votos com meses de atraso
   const ultimo = anos.at(-1)!.ano, completo = +v.ultima.slice(5, 7) === 12 ? ultimo : ultimo - 1, quem = quemPaga(d);
   const dados = <a href="https://psdata.un.org/">Nações Unidas, Peace and Security Data Hub</a>, biblioteca = <><a href="https://digitallibrary.un.org/record/4060887">Biblioteca Dag Hammarskjöld, das Nações Unidas</a>, General Assembly Voting Data, edição de {dataLonga(v.edicao)}</>;
@@ -62,7 +65,9 @@ export default function Onu() {
             { nome: "Quem fala por Portugal", texto: <>O embaixador Rui Vinhas, desde junho de 2024.</> },
           ]}
           fonte={<>Fonte: Nações Unidas (<a href="https://www.un.org/sg/en/node/401498">secretários‑gerais</a>, <a href="https://press.un.org/en/2026/ga12821.doc.htm">nomeação de Catherine Pollard</a> e <a href="https://www.un.org/en/ga/president/81/">presidente da Assembleia</a>) e <a href="https://onu.missaoportugal.mne.gov.pt/">Missão de Portugal junto da ONU</a>. Fotografia de António Guterres: Ministério dos Negócios Estrangeiros da Áustria (CC BY 2.0)</>} />
-        <Sol anos={anos} ligacao="/onu/votacoes" fonte={<>Fonte: {biblioteca}</>} />
+        <Sol anos={anos} fonte={<>Fonte: {biblioteca}</>} />
+        <Votacoes iniciais={iniciais} letrasIniciais={Object.fromEntries(iniciais.filter((x) => x.orgao === "AG").map((x) => [x.i, ag.votos[x.i][7]]))} paises={ag.paises} mapa={mapaPolar()} total={v.assembleia + v.conselho + v.chumbados} anos={[1946, +iniciais[0].dia.slice(0, 4)]}
+          fonte={<>Fontes: {biblioteca}; <a href="https://psdata.un.org/">Peace and Security Data Hub</a>, para o Conselho de Segurança</>} />
         {mesa && <Conselho mesa={mesa} hoje={hoje} mandato={mandato ?? String(mesa.ano)} vetos={Object.entries(d.vetos.por).sort((a, b) => b[1] - a[1]).map(([nome, n]) => [ISO_VETO[nome], nome === "Rússia" ? "Rússia e URSS" : nome, n])} total={d.vetos.total} fonte={<>Fonte: {dados}</>} />}
         <Paz dados={pazPorPais(d)} mortes={d.paz.mortes} fonte={<>Fonte: {dados}</>} />
         <Quota quota={d.quota} paises={quem.paises} raio={quem.raio} hoje={d.quotas.ano} pago={d.pago ? { valor: (d.pago.dolares / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 }), dia: new Date(`${d.pago.dia}T12:00:00Z`).toLocaleDateString("pt-PT", { day: "numeric", month: "long" }) } : null} fonte={<>Fonte: Nações Unidas, <a href="https://www.un.org/en/ga/contributions/scale.shtml">escala de quotas</a> e <a href="https://www.un.org/en/ga/contributions/honourroll.shtml">quadro de honra</a></>} />

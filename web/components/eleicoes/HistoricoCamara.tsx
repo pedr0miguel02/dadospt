@@ -19,7 +19,7 @@ export function HistoricoCamara({ codigo, nome }: { codigo: string; nome: string
   return (
     <section className="ele-historico" id="eleicoes" aria-labelledby="ele-historico-titulo">
       <style>{cssCores()}</style>
-      <TituloSeccao base="" id="ele-historico-titulo">Eleições para a Câmara Municipal</TituloSeccao>
+      <TituloSeccao base="" id="ele-historico-titulo" ler={<>Cada linha é uma eleição. Cada quadradinho é um vereador eleito, com a cor do partido.</>}>Eleições para a Câmara Municipal</TituloSeccao>
       <p className="ele-nota">
         A lista mais votada elege o presidente da Câmara. Percentagens sobre o total de votantes, como nos resultados do MAI; cada quadrado é um vereador.
       </p>

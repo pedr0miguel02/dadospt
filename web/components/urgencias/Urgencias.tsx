@@ -10,7 +10,7 @@ import { AreasEmpilhadas } from "@/components/graficos/AreasEmpilhadas";
 import { CodigoDias } from "@/components/graficos/CodigoDias";
 import { Distribuicao, type Vista } from "@/components/graficos/Distribuicao";
 import { MiniAreas } from "@/components/graficos/MiniAreas";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -49,7 +49,7 @@ function Dia({ inicio, pais, ultimos, ate }: { inicio: string; pais: Dias; ultim
   const onde = regiao === "pt" ? "no Continente" : regiao === "norte" || regiao === "centro" ? `no ${nomeR}` : regiao === "lisboa" ? `em ${nomeR}` : `no ${nomeR}`;
   return (<>
     <section aria-labelledby="urg-dia">
-      <TituloSeccao id="urg-dia">{m.titulo}, {onde}<Info sobre={m.nome.toLowerCase()}>{m.info} O portal publica estes valores desde novembro de 2016, com um ou dois dias de atraso, e corrige-os nas semanas seguintes.</Info></TituloSeccao>
+      <TituloSeccao id="urg-dia">{m.titulo}, {onde}<Info sobre={m.nome.toLowerCase()}><Ler>Cada linha é um ano e cada risco é um dia, de janeiro a dezembro. Quanto mais escuro, mais se esperou; a vermelho, os dias piores. Toque num dia para ver os números dele em baixo.</Ler>{m.info} O portal publica estes valores desde novembro de 2016, com um ou dois dias de atraso, e corrige-os nas semanas seguintes.</Info></TituloSeccao>
       <div className="urg-comandos" data-sem-imagem>
         <Seletor legenda="Mostrar" valor={medida} onMudar={(v) => setMedida(v as Medida)} opcoes={MEDIDAS_URG.map((x) => ({ valor: x.id, rotulo: x.botao }))} />
         <Seletor legenda="Onde" valor={regiao} onMudar={setRegiao} opcoes={REGIOES_URG.map(([v, r]) => ({ valor: v, rotulo: v === "lisboa" ? "Lisboa" : r }))} />
@@ -87,7 +87,7 @@ function Meses({ inicio, valores, m, onde, dia, aoEscolher }: { inicio: string; 
   if (!alto || !baixo) return null;
   return (
     <section aria-labelledby="urg-meses">
-      <TituloSeccao id="urg-meses">{alto.n[0].toUpperCase() + alto.n.slice(1)} é o mês com {m.id === "espera" ? "mais espera" : m.id === "episodios" ? "mais gente nas urgências" : m.id === "leves" ? "mais casos pouco urgentes" : "mais internados"}, {baixo.n} o que tem menos<Info sobre="estas caixas">Todos os dias desde {extenso(inicio)}, juntos por mês. A caixa tem a metade dos dias que fica ao centro e a agulha é o dia do meio; os riscos vão até aos últimos dias normais; os pontos são dias fora do comum. Compara-se {dos(m.id)}, {onde}. O ponto amarelo é o dia escolhido em cima.</Info></TituloSeccao>
+      <TituloSeccao id="urg-meses">{alto.n[0].toUpperCase() + alto.n.slice(1)} é o mês com {m.id === "espera" ? "mais espera" : m.id === "episodios" ? "mais gente nas urgências" : m.id === "leves" ? "mais casos pouco urgentes" : "mais internados"}, {baixo.n} o que tem menos<Info sobre="estas caixas"><Ler>Cada linha junta todos os dias desse mês, em todos os anos. A caixa tem a metade dos dias que fica ao centro e o traço preto é o dia do meio. Quanto mais para a direita, mais se esperou. Os pontos soltos são dias fora do comum.</Ler>Todos os dias desde {extenso(inicio)}, juntos por mês. A caixa tem a metade dos dias que fica ao centro e a agulha é o dia do meio; os riscos vão até aos últimos dias normais; os pontos são dias fora do comum. Compara-se {dos(m.id)}, {onde}. O ponto amarelo é o dia escolhido em cima.</Info></TituloSeccao>
       <div className="urg-comandos" data-sem-imagem><Seletor legenda="Ver em" valor={vista} onMudar={(v) => setVista(v as Vista)} opcoes={[{ valor: "caixas", rotulo: "Caixas" }, { valor: "violinos", rotulo: "Violinos" }]} /></div>
       <Distribuicao key={vista} grupos={grupos} vista={vista} formatar={m.formatar} comUnidade={m.formatar} itens="dias" umItem="dia" rotulo={`${m.nome} ${onde}, em cada mês do ano`} destaque={String(dia)} aoEscolher={(id) => aoEscolher(Number(id))} />
     </section>
@@ -122,7 +122,7 @@ function Cores({ d }: { d: DadosUrgencias }) {
   const camadas = useMemo(() => CORES_URG.map((x, i) => ({ chave: String(i), nome: x.nome, cor: 0, fundo: x.cor, valores: anos.map((a) => d.cores.anos[a][i]) })).reverse(), [d]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section aria-labelledby="urg-cores">
-      <TituloSeccao id="urg-cores">As cores da triagem, de {anos[0]} a {anos[anos.length - 1]}<Info sobre="as cores">À chegada, um enfermeiro dá a cada pessoa uma cor pelo sistema de triagem de Manchester. Cada cor tem um tempo-alvo até ao médico: imediato, 10, 60, 120 e 240 minutos. A branca é para quem não é classificável, como um regresso marcado. Alguns serviços, como os pediátricos e os obstétricos, nem sempre usam este sistema.</Info></TituloSeccao>
+      <TituloSeccao id="urg-cores">As cores da triagem, de {anos[0]} a {anos[anos.length - 1]}<Info sobre="as cores"><Ler>Em cada ano, a altura de cada cor é a parte dos atendimentos com essa pulseira. Todas somam 100 %. À direita, a percentagem e o número de casos do ano escolhido.</Ler>À chegada, um enfermeiro dá a cada pessoa uma cor pelo sistema de triagem de Manchester. Cada cor tem um tempo-alvo até ao médico: imediato, 10, 60, 120 e 240 minutos. A branca é para quem não é classificável, como um regresso marcado. Alguns serviços, como os pediátricos e os obstétricos, nem sempre usam este sistema.</Info></TituloSeccao>
       <div className="urg-cores">
         <AreasEmpilhadas anos={anos} camadas={camadas} atual={k} aoMudar={setK} escolhida={so} aoEscolher={setSo} peso formatar={n0} rotulo="Atendimentos em urgência por cor da triagem de Manchester" altura={400} />
         <ul>
@@ -145,7 +145,7 @@ function Hospitais({ d }: { d: DadosUrgencias }) {
   const l = [...d.hospitais].filter((h) => soma(h.cores) > 0).sort((a, b) => ORDENS[ordem](b.cores) - ORDENS[ordem](a.cores)), max = Math.max(...l.map((h) => soma(h.cores)));
   return (
     <section aria-labelledby="urg-hosp">
-      <TituloSeccao id="urg-hosp">As cores em cada hospital, em {d.anoHospitais}<Info sobre="a comparação entre hospitais">Os hospitais não recebem os mesmos doentes: uma urgência central recebe os casos graves de uma região inteira, e onde há mais centros de saúde abertos chegam menos casos ligeiros. Uma parte sem triagem de Manchester costuma ser a urgência pediátrica ou obstétrica.</Info></TituloSeccao>
+      <TituloSeccao id="urg-hosp">As cores em cada hospital, em {d.anoHospitais}<Info sobre="a comparação entre hospitais"><Ler>Cada barra é um hospital e as cores são as pulseiras da triagem: quanto mais comprida uma cor, mais doentes a tiveram. A barra escura da direita é o número total de atendimentos.</Ler>Os hospitais não recebem os mesmos doentes: uma urgência central recebe os casos graves de uma região inteira, e onde há mais centros de saúde abertos chegam menos casos ligeiros. Uma parte sem triagem de Manchester costuma ser a urgência pediátrica ou obstétrica.</Info></TituloSeccao>
       <div className="urg-comandos" data-sem-imagem><Seletor legenda="Ordenar por" valor={ordem} onMudar={(v) => setOrdem(v as keyof typeof ORDENS)} opcoes={[{ valor: "total", rotulo: "Atendimentos" }, { valor: "graves", rotulo: "Vermelhas e laranja" }, { valor: "leves", rotulo: "Verdes, azuis e brancas" }]} /></div>
       <p className="urg-chave">{CORES_URG.map((x) => <span key={x.nome}><i style={{ background: x.cor }} />{x.nome}</span>)}</p>
       <ol className="urg-hosp">
@@ -169,7 +169,7 @@ function Tipos({ d }: { d: DadosUrgencias }) {
   const anos = Object.keys(d.tipos.anos), cores = ["var(--cat-1)", "var(--cat-4)", "var(--cat-6)", "var(--cat-5)"];
   return (
     <section aria-labelledby="urg-tipos">
-      <TituloSeccao id="urg-tipos">Geral, pediátrica, obstétrica e psiquiátrica<Info sobre="os tipos de urgência">Cada desenho tem a sua própria escala, a começar em zero. A urgência psiquiátrica só conta à parte nos poucos hospitais que a têm separada da geral.</Info></TituloSeccao>
+      <TituloSeccao id="urg-tipos">Geral, pediátrica, obstétrica e psiquiátrica<Info sobre="os tipos de urgência"><Ler>Cada gráfico é um tipo de urgência e mostra os atendimentos por ano. Cada um tem a sua escala: servem para ver se sobe ou desce, e não para os comparar entre si.</Ler>Cada desenho tem a sua própria escala, a começar em zero. A urgência psiquiátrica só conta à parte nos poucos hospitais que a têm separada da geral.</Info></TituloSeccao>
       <MiniAreas anos={anos} unidade="atendimentos" itens={TIPOS_URG.map((nome, i) => ({ nome, cor: cores[i], valores: anos.map((a) => d.tipos.anos[a][i]) }))} />
     </section>
   );

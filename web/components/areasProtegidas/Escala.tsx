@@ -1,7 +1,7 @@
 "use client";
 
 /** Todas as áreas à mesma escala, da maior para a mais pequena: as que quase não se veem ficam juntas, no fim. */
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Area, areaTexto, grupoDe, nomeInteiro } from "@/lib/areasProtegidasTipos";
 
@@ -18,7 +18,7 @@ export function Escala({ areas, id, onEscolher }: { areas: Area[]; id: string; o
   const l = areas.filter((a) => a.ha !== null && !/edificio-vulcanico/.test(a.id)).sort((a, b) => b.ha! - a.ha!), grandes = l.filter((a) => a.ha! >= 4500), resto = l.filter((a) => !grandes.includes(a));
   return (
     <section className="ap-escala" aria-labelledby="ap-escala">
-      <TituloSeccao id="ap-escala">Todas à mesma escala<Info sobre="estas silhuetas">Os contornos de cada área, desenhados com o mesmo tamanho por quilómetro. Inclui o mar que cada uma protege: as Ilhas Selvagens e as Berlengas são quase só mar. Os parques de ilha dos Açores ficam de fora, porque os seus limites não estão num serviço de dados aberto que se possa ler.</Info></TituloSeccao>
+      <TituloSeccao id="ap-escala">Todas à mesma escala<Info sobre="estas silhuetas"><Ler>Cada mancha é uma área protegida vista de cima, todas com o mesmo tamanho por quilómetro: a que parece maior é mesmo maior. A cor é o tipo de proteção.</Ler>Os contornos de cada área, desenhados com o mesmo tamanho por quilómetro. Inclui o mar que cada uma protege: as Ilhas Selvagens e as Berlengas são quase só mar. Os parques de ilha dos Açores ficam de fora, porque os seus limites não estão num serviço de dados aberto que se possa ler.</Info></TituloSeccao>
       <div className="ap-silhuetas">
         <span className="ap-regua" aria-hidden="true"><i /><small>10 km</small></span>
         {grandes.map((a) => <Forma key={a.id} id={id} onEscolher={onEscolher} a={a} nome />)}

@@ -4,7 +4,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { ORDEM, OITO, type Luso, type MedidaLuso, type Relacao, type Serie } from "./lusofoniaTipos";
+import { ORDEM, OITO, type Luso, type MapaLuso, type MedidaLuso, type Relacao, type Serie } from "./lusofoniaTipos";
 import { acordoPorAno } from "./onuVotos";
 
 const ler = <T,>(...f: string[]): T => JSON.parse(readFileSync(path.join(process.cwd(), "..", "data", ...f), "utf-8"));
@@ -39,6 +39,6 @@ export function dadosLusofonia() {
   // Portugal com os outros oito: tudo somado e, na ONU, a média dos que votaram
   cada.PT = { residentes: soma((r) => r.residentes), exp: soma((r) => r.exp), imp: soma((r) => r.imp), voos: soma((r) => r.voos), onu: { anos: anosO, v: anosO.map((_, i) => { const l = OITO.map((c) => cada[c].onu.v[i]).filter((x): x is number => x !== null); return l.length ? Math.round((l.reduce((a, x) => a + x, 0) / l.length) * 10) / 10 : null; }) } };
   const pop = medidas.find((m) => m.id === "SP.POP.TOTL")!, u = pop.anos.length - 1;
-  return { medidas, relacoes: cada, total: ORDEM.reduce((a, c) => a + (pop.v[c][u] ?? 0), 0), anoPop: pop.anos[u] };
+  return { medidas, mapas: ler<Record<Luso, MapaLuso>>("temas", "lusofonia_mapas.json"), relacoes: cada, total: ORDEM.reduce((a, c) => a + (pop.v[c][u] ?? 0), 0), anoPop: pop.anos[u] };
 }
 export type DadosLusofonia = ReturnType<typeof dadosLusofonia>;

@@ -165,7 +165,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
     <section className="rd" id="pib-e-desigualdade" aria-labelledby="rd-titulo">
       <div className="ranking-cabeca">
         <div className="ranking-titulo">
-          <TituloSeccao base="" id="rd-titulo">PIB per capita e desigualdade</TituloSeccao>
+          <TituloSeccao base="" id="rd-titulo" ler={<>Cada bandeira é um país: para cima, os mais ricos por pessoa; para a direita, os mais desiguais. As linhas a tracejado são a média da União e dividem o quadro em quatro grupos. Mova a barra para ver as bandeiras andar no tempo.</>}>PIB per capita e desigualdade</TituloSeccao>
           <Partilhar
             ligacao={() => `${window.location.origin}/europa?ano=${ano.ano}#pib-e-desigualdade`}
             imagem={imagem}

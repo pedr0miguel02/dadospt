@@ -3,7 +3,7 @@
 /** Os aliados com forças armadas, de 1971 até hoje, cada um num mastro com a altura do que gasta em defesa (% do PIB). Ao mudar de ano, as bandeiras sobem, descem e trocam de lugar. No telemóvel, os mastros deitam-se. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { enderecoBandeira } from "@/lib/bandeirasImagem";
 import { NOMES_NATO } from "@/lib/nato";
@@ -17,7 +17,7 @@ export function Aliados({ anos, estimados, pib, fonte }: { anos: number[]; estim
   const ordem = useMemo(() => paises.filter((c) => pib[c][k] !== null).sort((a, b) => pib[b][k]! - pib[a][k]! || (a === "PT" ? -1 : b === "PT" ? 1 : 0)), [paises, pib, k]), acima = ordem.filter((c) => pib[c][k]! >= 2).length, v = pib[quem][k], agora = k === anos.length - 1;
   return (
     <section className="nt-aliados" data-fundo="marinho" aria-labelledby="aliados">
-      <TituloSeccao id="aliados">Quanto gasta cada aliado<Info sobre="as metas">Em 2014, os aliados combinaram chegar aos 2 % do PIB em dez anos. Em 2025, na Haia, passaram a meta para 5 % até 2035: 3,5 % em defesa propriamente dita, que é o que se vê aqui, e até 1,5 % em áreas ligadas, como infraestruturas críticas, redes e proteção civil. A Islândia não tem forças armadas e não entra na conta. Até 2013, só aparecem os países que já eram membros; desde 2014, a NATO publica também os que aderiram depois. Entre 2003 e 2004 mudou a definição de despesa em defesa.</Info></TituloSeccao>
+      <TituloSeccao id="aliados">Quanto gasta cada aliado<Info sobre="as metas"><Ler>Cada barra é um país e a altura é a parte da riqueza que gasta em defesa, do que gasta mais ao que gasta menos. As linhas são as metas que os aliados combinaram. Mova a barra para ver outros anos.</Ler>Em 2014, os aliados combinaram chegar aos 2 % do PIB em dez anos. Em 2025, na Haia, passaram a meta para 5 % até 2035: 3,5 % em defesa propriamente dita, que é o que se vê aqui, e até 1,5 % em áreas ligadas, como infraestruturas críticas, redes e proteção civil. A Islândia não tem forças armadas e não entra na conta. Até 2013, só aparecem os países que já eram membros; desde 2014, a NATO publica também os que aderiram depois. Entre 2003 e 2004 mudou a definição de despesa em defesa.</Info></TituloSeccao>
       <p className="org-abre" aria-live="polite">Em {anos[k]}{estimados.includes(anos[k]) ? ", pelas estimativas da NATO," : ","} {acima === 1 ? "só um país" : acima === ordem.length ? "todos os países" : `${acima} dos ${ordem.length} países`} {acima === 1 ? "gastou" : agora ? "gastam" : "gastaram"} 2 % do PIB ou mais. {v !== null && <><b>{NOMES_NATO[quem]}</b>: {pct(v, anos[k])} %, em {ordem.indexOf(quem) + 1}.º lugar.</>}</p>
       <div className="nt-mastros-caixa">
       <div className="nt-tempo" data-sem-imagem="">

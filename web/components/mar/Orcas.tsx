@@ -3,7 +3,7 @@
 /** As orcas que se cruzaram com barcos, nos avisos do Instituto Hidrográfico: o sítio de cada uma e os meses em que aparecem. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { type Caixa, MapaZoom } from "@/components/MapaZoom";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -18,7 +18,7 @@ export function Orcas({ lista, portugal, outros }: { lista: Orca[]; portugal: st
   const ultima = lista.reduce((a, b) => (b.d > a.d ? b : a)), toques = vis.filter((o) => o.i).length;
   return (
     <section className="oce-seccao" aria-labelledby="oce-orcas">
-      <TituloSeccao id="oce-orcas" fonte="Instituto Hidrográfico, avisos à navegação">As orcas e os barcos<Info sobre="as orcas">Desde 2020, um pequeno grupo de orcas ibéricas aproxima-se dos veleiros e empurra-lhes o leme. O Instituto Hidrográfico avisa os navegantes sempre que alguém comunica um encontro. Uma interação é quando a orca toca no barco; um avistamento é quando só passa perto. A lista é a dos avisos à navegação e atualiza-se todos os dias. Ficam de fora os poucos avisos com coordenadas em terra.</Info></TituloSeccao>
+      <TituloSeccao id="oce-orcas" fonte="Instituto Hidrográfico, avisos à navegação">As orcas e os barcos<Info sobre="as orcas"><Ler>Cada ponto é um encontro com orcas: a vermelho, os em que tocaram no barco; a azul, os em que só foram vistas. As colunas mostram em que meses acontecem mais.</Ler>Desde 2020, um pequeno grupo de orcas ibéricas aproxima-se dos veleiros e empurra-lhes o leme. O Instituto Hidrográfico avisa os navegantes sempre que alguém comunica um encontro. Uma interação é quando a orca toca no barco; um avistamento é quando só passa perto. A lista é a dos avisos à navegação e atualiza-se todos os dias. Ficam de fora os poucos avisos com coordenadas em terra.</Info></TituloSeccao>
       <div className="oce-orcas">
         <MapaZoom vista={VISTA} max={10} role="img" aria-label="Mapa dos encontros com orcas ao largo do continente" className="oce-orcas-mapa">
           <g transform="rotate(7.8 1110 -350)"><path d={outros} className="oce-outra-terra" /><path d={portugal} className="oce-terra" />

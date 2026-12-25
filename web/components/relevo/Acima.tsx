@@ -3,7 +3,7 @@
 /** Quanto do continente fica acima de cada altitude: a curva é o próprio comando, e o mapa apaga o que fica por baixo. */
 import { useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { CAIXA, MapaTerreno, usePais } from "@/components/relevo/MapaTerreno";
@@ -20,7 +20,7 @@ export function Acima({ hipso, altos, area }: { hipso: number[]; /** O ponto mai
   const km2 = (v / 100) * area;
   return (
     <section className="rl-acima" aria-labelledby="rl-acima" ref={seccao}>
-      <TituloSeccao id="rl-acima">Quanto do país fica acima de cada altitude<Info sobre="esta conta">Percentagem da área do continente acima de cada altitude, contada no modelo europeu Copernicus em quadrados de 100 metros, dentro dos limites da Carta Administrativa Oficial de Portugal. O modelo inclui a copa das árvores e os edifícios.</Info></TituloSeccao>
+      <TituloSeccao id="rl-acima">Quanto do país fica acima de cada altitude<Info sobre="esta conta"><Ler>Mova a bolinha para escolher uma altitude. O número é a parte do continente que fica acima dela, e no mapa essa parte está pintada.</Ler>Percentagem da área do continente acima de cada altitude, contada no modelo europeu Copernicus em quadrados de 100 metros, dentro dos limites da Carta Administrativa Oficial de Portugal. O modelo inclui a copa das árvores e os edifícios.</Info></TituloSeccao>
       <div className="rl-acima-grelha">
         <div className="rl-acima-texto">
           <p className="rl-acima-numero"><Rolo texto={`${pct(v)} %`} /></p>

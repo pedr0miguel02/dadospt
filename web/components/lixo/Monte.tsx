@@ -3,7 +3,7 @@
 /** O lixo que uma pessoa faz num ano, saco a saco: os sacos caem e amontoam-se à frente de quem os fez. Cada saco são dez quilos. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -53,7 +53,7 @@ export function Monte({ lugares, ano }: { lugares: { c: string; n: string; l: Li
   const abana = () => { for (const s of sacos.current) { s.py = s.y + 9 + Math.random() * 9; s.px = s.x + (Math.random() - 0.5) * 12; } acorda.current(); };
   return (
     <section className="lix-heroi" data-fundo="verde" aria-labelledby="lix-monte">
-      <TituloSeccao id="lix-monte">O monte de cada um<Info sobre="este monte">Os resíduos urbanos recolhidos em {ano}, divididos pelos habitantes, segundo o INE. São os das casas, mas também os do comércio, dos restaurantes e das ruas: por isso, os concelhos com muitos turistas parecem fazer mais lixo do que os outros. Cada saco são dez quilos e a cor é a do que foi recolhido em separado.</Info></TituloSeccao>
+      <TituloSeccao id="lix-monte">O monte de cada um<Info sobre="este monte"><Ler>O monte é o lixo que cada pessoa faz num ano, ao pé de uma pessoa do mesmo tamanho. A cor do saco é o tipo de lixo: escuro para o comum e as cores dos ecopontos para o que foi separado.</Ler>Os resíduos urbanos recolhidos em {ano}, divididos pelos habitantes, segundo o INE. São os das casas, mas também os do comércio, dos restaurantes e das ruas: por isso, os concelhos com muitos turistas parecem fazer mais lixo do que os outros. Cada saco são dez quilos e a cor é a do que foi recolhido em separado.</Info></TituloSeccao>
       <div className="lix-topo">
         <ListaPendente rotulo="Lugar" valor={e.c} onMudar={setC} procurar opcoes={lugares.map((x) => ({ valor: x.c, rotulo: x.n }))} />
         <p className="lix-grande" aria-live="polite"><b><Rolo texto={num(e.l.kg)} sempre /></b><span>quilos por pessoa em {ano}, {num(e.l.kg / 365, 1)} por dia{e.c === "PT" ? "" : e.l.kg === pt.kg ? ", tanto como no país" : `. No país são ${num(pt.kg)}`}</span></p>

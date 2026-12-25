@@ -240,7 +240,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
             {concelho && c ? (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${concelho}|${fregValida}|${orgaoValido}`}>
-                  <TituloSeccao base="" id="ele-quadro">{fregValida ? `Freguesia de ${fregValida}` : `Concelho ${deLugar(c.nome)}`}</TituloSeccao>
+                  <TituloSeccao base="" id="ele-quadro" ler={<>A barra por baixo de cada lista é a parte dos votos que teve{rc && totalMandatos(rc) ? ", e «Mand.» são os lugares que ganhou" : ""}. A diferença é face às eleições anteriores.</>}>{fregValida ? `Freguesia de ${fregValida}` : `Concelho ${deLugar(c.nome)}`}</TituloSeccao>
                   <p className="ele-cabeca-data">
                     {orgaoValido === "AF" && !fregValida ? "Assembleias de Freguesia (votos somados de todas as freguesias)" : NOME_ORGAO[orgaoValido]}, {dataPorExtenso(dados.data)}.{" "}
                     {fregValida ? `Concelho ${deLugar(c.nome)}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito ${deLugar(NOMES_CIRCULOS[c.distrito])}.`) : ""}
@@ -275,7 +275,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
             ) : (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${distrito}|${orgaoMapa}`}>
-                  <TituloSeccao base="" id="ele-quadro">{lugarDistrito}: {distrito === "PT" ? `os ${resumo.n} concelhos` : `os ${resumo.n} concelhos`}</TituloSeccao>
+                  <TituloSeccao base="" id="ele-quadro" ler={<>A barra de cima são os {resumo.n} concelhos, divididos pelos partidos que os ganharam. Na tabela, o comprimento da barra é a parte dos votos de cada partido{resumo.comMandatos ? ", e «Mand.» são os lugares que ganhou" : ""}.</>}>{lugarDistrito}: {distrito === "PT" ? `os ${resumo.n} concelhos` : `os ${resumo.n} concelhos`}</TituloSeccao>
                   <p className="ele-cabeca-data">{NOME_ORGAO_PL[orgaoMapa]}, {dataPorExtenso(dados.data)}. Resultados de todos os concelhos{distrito === "PT" ? " do país" : " do distrito"}, somados.</p>
                 </header>
                 <div className="ele-resultados">
@@ -309,14 +309,14 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
           )}
 
           <section className="ele-seccao" aria-labelledby="ele-evolucao">
-            <TituloSeccao base="" id="ele-evolucao">Câmaras ganhas por partido, {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
+            <TituloSeccao base="" id="ele-evolucao" ler={<>Cada linha é um partido e cada coluna uma eleição. O número é quantas câmaras ganhou; entre parênteses, em quantas teve maioria absoluta.</>}>Câmaras ganhas por partido, {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
             <TabelaEvolucao resumos={resumos} anos={anos} marcado={ano} />
             <p className="ele-nota">Em todo o país, sozinho ou à frente de uma coligação. Entre parênteses, as câmaras com maioria absoluta (em 2005 não se sabe: o sítio de resultados não tem os mandatos).</p>
           </section>
 
           <section className="ele-seccao" aria-labelledby="ele-mapa">
             <div className="ele-titulo-linha">
-              <TituloSeccao base="" id="ele-mapa">{realce ? `Onde ganhou: ${nomeRealce}` : `Mais votado em cada concelho`}, {NOME_ORGAO_PL[orgaoMapa]}, {ano}</TituloSeccao>
+              <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a do partido mais votado em cada concelho, mesmo que por poucos votos. Com pintinhas, ganhou sem maioria absoluta; às riscas, é uma coligação. Uma mancha grande não quer dizer mais votos: há muitos concelhos extensos com pouca gente.</>}>{realce ? `Onde ganhou: ${nomeRealce}` : `Mais votado em cada concelho`}, {NOME_ORGAO_PL[orgaoMapa]}, {ano}</TituloSeccao>
               {realce && <button type="button" className="ele-botao" onClick={() => setRealce(null)}>Mostrar todos</button>}
             </div>
             <div className="ele-mapas so-portugal">

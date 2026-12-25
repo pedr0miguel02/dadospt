@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { CodigoDias } from "@/components/graficos/CodigoDias";
 import { Histograma } from "@/components/graficos/Histograma";
 import { MiniAreas } from "@/components/graficos/MiniAreas";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { caixa, type Item } from "@/lib/distribuicao";
@@ -28,7 +28,7 @@ export function Emergencia({ d, anos, porAno, frases }: { d: DadosEmergencia; an
       <Dias d={d} />
       <Motivos d={d} />
       <section aria-labelledby="eme-meios">
-        <TituloSeccao id="eme-meios">Quem sai para a rua, de {anos[0]} a {anos[anos.length - 1]}<Info sobre="os meios">São as saídas de cada tipo de meio em cada ano, somadas dia a dia. A mesma chamada pode fazer sair mais do que um meio: uma paragem cardíaca leva uma ambulância e uma viatura médica. Cada desenho tem a sua própria escala, a começar em zero. Até 2024 havia ainda as ambulâncias de postos sem ligação ao INEM, que deixaram de ser contadas à parte.</Info></TituloSeccao>
+        <TituloSeccao id="eme-meios">Quem sai para a rua, de {anos[0]} a {anos[anos.length - 1]}<Info sobre="os meios"><Ler>Cada gráfico é um tipo de meio e mostra as saídas por ano. Cada um tem a sua escala: servem para ver se sobem ou descem, e não para os comparar entre si.</Ler>São as saídas de cada tipo de meio em cada ano, somadas dia a dia. A mesma chamada pode fazer sair mais do que um meio: uma paragem cardíaca leva uma ambulância e uma viatura médica. Cada desenho tem a sua própria escala, a começar em zero. Até 2024 havia ainda as ambulâncias de postos sem ligação ao INEM, que deixaram de ser contadas à parte.</Info></TituloSeccao>
         <MiniAreas anos={anos} unidade="saídas" colunas={3} itens={MEIOS.map((m) => ({ nome: m.nome, nota: m.nota, cor: m.cor, valores: porAno[m.id] }))} />
       </section>
       {frases}
@@ -44,7 +44,7 @@ function Dias({ d }: { d: DadosEmergencia }) {
   const itens = useMemo((): Item[] => total.map((v, k) => ({ id: String(k), nome: extenso(isoDe(d.inicio, k)), v: v ?? 0 })).filter((x) => x.v > 0), [total, d.inicio]), cx = useMemo(() => caixa(itens)!, [itens]);
   return (<>
     <section aria-labelledby="eme-dias">
-      <TituloSeccao id="eme-dias">As chamadas de cada dia<Info sobre="estas chamadas">São as chamadas para o 112 que passaram para os centros de orientação de doentes urgentes do INEM. As que são da polícia ou dos bombeiros não entram. Em janeiro de 2026 a triagem telefónica passou de três para cinco níveis de prioridade, e por isso os níveis de antes e de depois não se comparam; o total, sim.</Info></TituloSeccao>
+      <TituloSeccao id="eme-dias">As chamadas de cada dia<Info sobre="estas chamadas"><Ler>Cada linha é um ano e cada risco é um dia, de janeiro a dezembro. Quanto mais escuro, mais chamadas; a vermelho, os dias com mais. Toque num dia para ver, em baixo, a gravidade das chamadas e os meios que saíram.</Ler>São as chamadas para o 112 que passaram para os centros de orientação de doentes urgentes do INEM. As que são da polícia ou dos bombeiros não entram. Em janeiro de 2026 a triagem telefónica passou de três para cinco níveis de prioridade, e por isso os níveis de antes e de depois não se comparam; o total, sim.</Info></TituloSeccao>
       <CodigoDias inicio={d.inicio} valores={total} dia={dia} aoEscolher={escolher} formatar={(v) => `${n0(v)} chamadas`} rotulo={`Chamadas por dia desde ${extenso(d.inicio)}`} legenda="Chamadas por dia" />
       <div className="eme-dia">
         <div className="eme-cabeca">
@@ -70,7 +70,7 @@ function Dias({ d }: { d: DadosEmergencia }) {
       </div>
     </section>
     <section aria-labelledby="eme-normal">
-      <TituloSeccao id="eme-normal">Num dia normal, entre {n0(Math.round(cx.q1))} e {n0(Math.round(cx.q3))} chamadas<Info sobre="este histograma">Cada coluna junta os dias com um número parecido de chamadas, e a altura é quantos dias foram, desde {extenso(d.inicio)}. Metade dos dias está entre os dois números do título. A coluna amarela é a do dia escolhido em cima.</Info></TituloSeccao>
+      <TituloSeccao id="eme-normal">Num dia normal, entre {n0(Math.round(cx.q1))} e {n0(Math.round(cx.q3))} chamadas<Info sobre="este histograma"><Ler>Cada coluna junta os dias com um número parecido de chamadas, e a altura é quantos dias foram, desde {extenso(d.inicio)}. Metade dos dias está entre os dois números do título. A coluna amarela é a do dia escolhido em cima.</Ler></Info></TituloSeccao>
       <Histograma itens={itens} formatar={n0} comUnidade={(v) => `${n0(Math.round(v))} chamadas`} nomeItens="dias" umItem="dia" rotulo={`Quantos dias tiveram cada número de chamadas, desde ${extenso(d.inicio)}`} destaque={String(dia)} referencia={{ nome: extenso(iso), v: t }} nomear={false} />
     </section>
   </>);
@@ -84,7 +84,7 @@ function Motivos({ d }: { d: DadosEmergencia }) {
   const mesN = (m: string) => `${LONGOS[Number(m.slice(5)) - 1]} de ${m.slice(0, 4)}`, e = l.find((x) => x.k === eleito)!;
   return (
     <section aria-labelledby="eme-motivos">
-      <TituloSeccao id="eme-motivos">Porque se liga para o 112<Info sobre="os motivos">É o problema registado por quem atende a chamada, não um diagnóstico. Cada risco é um mês, de {mesN(d.meses[0])} a {mesN(d.meses[n - 1])}, comparado com os outros meses do mesmo motivo: mais escuro, mais chamadas; a vermelho, os meses mais extremos. Os problemas psiquiátricos incluem o comportamento suicida. Ficam de fora categorias administrativas ou quase sem casos.</Info></TituloSeccao>
+      <TituloSeccao id="eme-motivos">Porque se liga para o 112<Info sobre="os motivos"><Ler>Cada linha é um motivo e cada risco é um mês. A cor compara cada mês só com os outros do mesmo motivo: mais escuro, mais chamadas do que é costume para ele. Escolha um motivo para ver os anos uns sobre os outros.</Ler>É o problema registado por quem atende a chamada, não um diagnóstico. Cada risco é um mês, de {mesN(d.meses[0])} a {mesN(d.meses[n - 1])}, comparado com os outros meses do mesmo motivo: mais escuro, mais chamadas; a vermelho, os meses mais extremos. Os problemas psiquiátricos incluem o comportamento suicida. Ficam de fora categorias administrativas ou quase sem casos.</Info></TituloSeccao>
       <div className="eme-motivos cdd">
         <div className="cab"><button type="button" aria-pressed={ordem === "total"} onClick={() => setOrdem("total")}>Motivo</button><span className="anos">{d.meses.map((m, i) => (m.endsWith("-01") && Number(m.slice(0, 4)) % 2 === 1 ? <small key={m} style={{ left: `${(i / n) * 100}%` }}>{m.slice(0, 4)}</small> : null))}</span><span className="dir">12 meses</span><button type="button" className="dir" aria-pressed={ordem !== "total"} onClick={() => setOrdem(ordem === "sobe" ? "desce" : "sobe")} title="Ordenar pela variação">Variação {ordem === "sobe" ? "↓" : ordem === "desce" ? "↑" : ""}</button></div>
         <ol>

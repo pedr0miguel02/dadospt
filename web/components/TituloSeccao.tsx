@@ -10,6 +10,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 
+import { Info, Ler } from "./Info";
 import { Partilhar } from "./Partilhar";
 import { paraFicheiro, enderecoDe } from "@/lib/cartaoPartilha";
 import { fontePagina } from "@/lib/fontePagina";
@@ -177,11 +178,16 @@ function PartilharSeccao({ titulo, matriz, fonte: fonteDada }: { titulo: React.R
  * `fonte`: a fonte desta secção, para a imagem, quando não é a da página.
  * `matriz`: os dados de uma matriz, para a imagem ser desenhada de raiz em vez de fotografada da página.
  */
-export function TituloSeccao({ base = "titulo-seccao", className, children, matriz, fonte, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & { base?: string; matriz?: DadosMatriz; fonte?: string }) {
+export function TituloSeccao({ base = "titulo-seccao", className, children, matriz, fonte, ler, ...resto }: React.HTMLAttributes<HTMLHeadingElement> & {
+  base?: string; matriz?: DadosMatriz; fonte?: string;
+  /** Como se lê o gráfico da secção: abre no «i» ao lado do título. Se o título já tem um «i», põe‑se um <Ler> dentro dele. */
+  ler?: React.ReactNode;
+}) {
   const ref = useRef<HTMLHeadingElement>(null);
   return (
     <h2 ref={ref} {...resto} className={[base, "titulo-partilhavel", className].filter(Boolean).join(" ")}>
       {children}
+      {ler && <Info rotulo="Como se lê este gráfico"><Ler>{ler}</Ler></Info>}
       <PartilharSeccao titulo={ref} matriz={matriz} fonte={fonte} />
     </h2>
   );

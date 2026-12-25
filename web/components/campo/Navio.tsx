@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -18,7 +18,7 @@ export function Navio({ d, paises }: { d: DadosCampo["comercio"]; paises: Record
   const cw = curto ? 17 : 27, ch = curto ? 10.5 : 14, proa = curto ? 40 : 120, casa = curto ? 38 : 92, cols = Math.floor((L - proa - casa - 14) / cw), linhas = Math.ceil(maior / cols), convés = 26 + linhas * ch, H = convés + (curto ? 74 : 104), casco = curto ? 40 : 58, e = d.produtos.find((p) => p.c === sel) ?? ordem[0], ev = e[q][k];
   return (
     <section className="cmp-navio" data-fundo="azul" aria-labelledby="cmp-barco">
-      <TituloSeccao id="cmp-barco" fonte="Eurostat">O que vai no navio<Info sobre="este navio">Vendas e compras ao estrangeiro de onze famílias de produtos do campo, da floresta e do mar, pelo comércio internacional do Eurostat, em euros de cada ano. Cada contentor são 25 milhões de euros. Parte do que se vende foi antes comprado lá fora e transformado cá, como no peixe.</Info></TituloSeccao>
+      <TituloSeccao id="cmp-barco" fonte="Eurostat">O que vai no navio<Info sobre="este navio"><Ler>Cada contentor são 25 milhões de euros e a cor é o produto. Quanto mais contentores de uma cor, mais se vendeu. O botão troca o que vendemos pelo que compramos.</Ler>Vendas e compras ao estrangeiro de onze famílias de produtos do campo, da floresta e do mar, pelo comércio internacional do Eurostat, em euros de cada ano. Cada contentor são 25 milhões de euros. Parte do que se vende foi antes comprado lá fora e transformado cá, como no peixe.</Info></TituloSeccao>
       <div className="cmp-escolha"><Seletor legenda="Ver" valor={q} onMudar={(v) => setQ(v as "v" | "i")} opcoes={[{ valor: "v", rotulo: "O que vendemos" }, { valor: "i", rotulo: "O que compramos" }]} /><Correr anos={d.anos} k={k} setK={setK} ms={800} /></div>
       <p className="cmp-grande cmp-carga" aria-live="polite"><b><Rolo texto={num(total / 1e9, 1)} sempre /></b><span>mil milhões de euros {q === "v" ? "vendidos" : "comprados"} em {d.anos[k]}, {total >= outro ? "mais" : "menos"} {num(Math.abs(total - outro) / 1e9, 1)} mil milhões do que se {q === "v" ? "comprou" : "vendeu"} dos mesmos produtos</span></p>
       <div className="cmp-barco" ref={ref} onPointerLeave={(x) => { if (x.pointerType === "mouse") setSel(""); }}>

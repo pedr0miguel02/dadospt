@@ -10,6 +10,7 @@ import { numero } from "@/lib/formato";
 import { FATOR_SUSTENTABILIDADE, percursoReforma, type PontoRF } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
+import { ComoLer } from "@/components/Info";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const idade = (m: number) => `${Math.floor(m / 12)} anos${m % 12 ? ` e ${m % 12} ${m % 12 === 1 ? "mês" : "meses"}` : ""}`;
@@ -83,7 +84,7 @@ export function SimuladorReforma({ hoje }: { hoje: { ano: number; mes: number } 
       </div>
       {valido && atual && (
           <figure className="smt-reforma smt-largo" ref={caixa}>
-            <figcaption>Que parte da pensão recebe, conforme a idade a que se reforma. Arraste para escolher.</figcaption>
+            <figcaption>Que parte da pensão recebe, conforme a idade a que se reforma. Arraste para escolher.<ComoLer>Da esquerda para a direita está a idade a que se reforma e a altura é a parte da pensão que recebe: 100 % é a pensão inteira. A vermelho perde uma parte para sempre; a azul ganha um aumento.</ComoLer></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="slider" tabIndex={0} aria-label="Idade da reforma" aria-valuemin={60} aria-valuemax={70} aria-valuenow={Math.floor(atual.idade / 12)} aria-valuetext={`${idade(atual.idade)}: ${atual.fracao === null ? "sem direito" : pct(atual.fracao)}`} data-denso=""
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); mover(e); }} onPointerMove={(e) => e.buttons && mover(e)}
               onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 12, PageDown: -12 }[e.key]; if (d) { e.preventDefault(); setEscolha(Math.max(pontos[0].idade, Math.min(840, atual.idade + d))); } }}>

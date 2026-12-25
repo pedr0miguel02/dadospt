@@ -37,7 +37,7 @@ export function FinancasCamara({ codigo, nome, slug }: { codigo: string; nome: s
 
   return (
     <section className="ct-camara cm-camara" aria-labelledby="cm-camara-titulo">
-      <TituloSeccao base="" id="cm-camara-titulo">Finanças da Câmara Municipal</TituloSeccao>
+      <TituloSeccao base="" id="cm-camara-titulo" ler={<>Lê‑se da esquerda para a direita: o que entra na câmara, a barra do meio, que é o total, e para onde sai. Quanto mais grossa a faixa, mais dinheiro.</>}>Finanças da Câmara Municipal</TituloSeccao>
       {contas.length > 0 && (
         <>
           <h3 className="mt-concelho-sub">De onde vem e para onde vai o dinheiro</h3>

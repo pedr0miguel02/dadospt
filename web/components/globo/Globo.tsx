@@ -46,7 +46,7 @@ export function Globo({ arcos, pele, cor, centro, olhar, lado = 600, carga = "ca
       g.lineJoin = "round"; g.lineWidth = 0.7; g.strokeStyle = p.fronteira;
       for (const f of geo.formas) { const id = String(f.id); g.beginPath(); cam(f); g.fillStyle = id === casa ? p.casa : (pinta?.(id) ?? p.terra); g.fill(); g.stroke(); }
       if (eleito) { const f = geo.formas.find((x) => x.id === eleito); if (f) { g.beginPath(); cam(f); g.lineWidth = 2; g.strokeStyle = p.carga; g.stroke(); } }
-      for (const f of geo.pequenos) { const k = pinta?.(f.id); if (!k && f.id !== eleito) continue; const [x, y, z] = ponto(vetor(f.ll)); if (z > 0) { g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fillStyle = k ?? p.terra; g.fill(); } }
+      for (const f of geo.pequenos) { const k = pinta?.(f.id); if (!k && f.id !== eleito) continue; const [x, y, z] = ponto(vetor(f.ll)); if (z > 0) { g.beginPath(); g.arc(x, y, f.id === eleito ? 5 : 2.6, 0, 7); g.fillStyle = k ?? p.terra; g.fill(); } }
       if (p.aro) { g.beginPath(); g.arc(C, C, R, 0, 7); g.lineWidth = 1.5; g.strokeStyle = p.aro; g.stroke(); }
       // Um ponto do arco vê‑se se estiver do lado de cá, ou por fora do disco
       const visto = (r: V3) => r[2] > 0 || Math.hypot(r[0] - C, r[1] - C) > R, parado = quieto();

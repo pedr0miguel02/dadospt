@@ -327,7 +327,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       <section className="ele-seccao" aria-labelledby="ele-resultados">
         <header className="ele-cabeca ele-entra" key={`${e.id}|${lugar}`}>
-          <TituloSeccao base="" id="ele-resultados">{lugar}</TituloSeccao>
+          <TituloSeccao base="" id="ele-resultados" ler={<>Na tabela, a barra por baixo de cada {pr ? "candidato" : "partido"} é a parte dos votos que teve.{nMandatos > 1 ? " No meio círculo, cada ponto é um deputado eleito, com a cor do partido." : ""}{simulador ? " Toque nos partidos por baixo para ver se juntos chegam à maioria." : ""}</>}>{lugar}</TituloSeccao>
           <p className="ele-cabeca-data">{subLugar ? `${subLugar[0].toUpperCase()}${subLugar.slice(1)}. ` : ""}{tituloTipo(tipo)}, {dataPorExtenso(e.data)}</p>
         </header>
         {carregando ? (
@@ -445,7 +445,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
       )}
 
       {(seriesPartidos.length > 0 || temPart) && <section className="ele-seccao" aria-labelledby="ele-evolucao">
-        <TituloSeccao base="" id="ele-evolucao">Evolução {concelho ? `no concelho ${deLugar(conc?.nome ?? "")}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
+        <TituloSeccao base="" id="ele-evolucao" ler={<>{seriesPartidos.length > 0 ? "Cada linha é um partido e a altura é a percentagem de votos em cada eleição. Quando duas linhas se cruzam, um passou à frente do outro. " : ""}{temPart ? "Os gráficos pequenos mostram quem votou e quem deixou o voto em branco ou nulo." : ""}</>}>Evolução {concelho ? `no concelho ${deLugar(conc?.nome ?? "")}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
         {concelho && Object.keys(porConcelho).length < eleicoes.length && <p className="ele-nota">A carregar as eleições anteriores…</p>}
         {seriesPartidos.length > 0 && (
           <>
@@ -460,7 +460,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       <section className="ele-seccao" aria-labelledby="ele-mapa">
         <div className="ele-titulo-linha">
-          <TituloSeccao base="" id="ele-mapa">Quem ficou à frente{realce ? `: onde ganhou ${nomeRealce}` : ""}</TituloSeccao>
+          <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a {pr ? "do candidato" : "do partido"} mais votado em cada sítio, mesmo que por poucos votos. Com pintinhas, ganhou sem maioria absoluta{pr ? "" : "; às riscas, é uma coligação"}. Uma mancha grande não quer dizer mais votos: há muitas terras extensas com pouca gente.</>}>Quem ficou à frente{realce ? `: onde ganhou ${nomeRealce}` : ""}</TituloSeccao>
           {realce && <button type="button" className="ele-botao" onClick={() => setRealce(null)}>Mostrar todos</button>}
         </div>
         {realce && <p className="ele-lead" aria-live="polite"><strong>{nomeRealce}</strong> ficou à frente em {ganhosRealce || "nenhuma área deste âmbito"}.</p>}

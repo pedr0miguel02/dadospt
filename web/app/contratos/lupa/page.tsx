@@ -14,7 +14,7 @@ import { RedeContratos } from "@/components/contratos/lupa/RedeContratos";
 import { Seguidos } from "@/components/contratos/lupa/Seguidos";
 import { ArvoreAnos } from "@/components/graficos/ArvoreAnos";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -94,7 +94,7 @@ export default function Lupa() {
           <section className="parlamento-seccao" aria-labelledby="lp-rede">
             <TituloSeccao id="lp-rede">
               A rede dos contratos
-              <Info sobre="a rede">Os contratos celebrados desde {rede.de}, no Portal BASE. Entram as {rede.todos.e.length} entidades públicas com mais valor contratado e, de cada uma, as oito empresas que mais receberam dela. O tamanho de cada ponto é o valor de todos os seus contratos e a grossura da linha é o valor entre os dois. A posição vem de uma simulação: quem partilha ligações fica perto, e por isso os hospitais e os laboratórios, ou as câmaras e as construtoras, juntam-se sozinhos. A cor é o que a empresa mais vendeu, pelo código CPV dos contratos. Só contam os contratos com uma única empresa vencedora, porque nos outros não se sabe quanto coube a cada uma. As pessoas singulares não entram.</Info>
+              <Info sobre="a rede"><Ler>Cada ponto é uma entidade pública ou uma empresa: quanto maior, mais dinheiro em contratos. Uma linha entre dois pontos quer dizer que contrataram um com o outro. Toque num ponto para ver só as ligações dele.</Ler>Os contratos celebrados desde {rede.de}, no Portal BASE. Entram as {rede.todos.e.length} entidades públicas com mais valor contratado e, de cada uma, as oito empresas que mais receberam dela. O tamanho de cada ponto é o valor de todos os seus contratos e a grossura da linha é o valor entre os dois. A posição vem de uma simulação: quem partilha ligações fica perto, e por isso os hospitais e os laboratórios, ou as câmaras e as construtoras, juntam-se sozinhos. A cor é o que a empresa mais vendeu, pelo código CPV dos contratos. Só contam os contratos com uma única empresa vencedora, porque nos outros não se sabe quanto coube a cada uma. As pessoas singulares não entram.</Info>
             </TituloSeccao>
             <p className="lp-intro">Os pontos sem cor são entidades públicas e os de cor são empresas; a linha é o valor dos contratos entre as duas. Aproxime, arraste e carregue num ponto para seguir as ligações.</p>
             <RedeContratos entidades={rede.todos.e.length} cada={8} />
@@ -106,7 +106,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-limites">
           <TituloSeccao id="lp-limites">
             A muralha antes do limite
-            <Info sobre="os limites">Os ajustes diretos escolhidos em função do valor (artigos 19.º e 20.º do Código dos Contratos Públicos). O limite nos bens e serviços foi de 75 000 € até 2017 e de 20 000 € de 2018 a setembro de 2026; nas obras, de 150 000 € e de 30 000 €. A 1 de outubro de 2026, com o Decreto-Lei n.º 177/2026, voltou aos 75 000 € e aos 150 000 €. Nos primeiros meses de cada mudança há contratos começados com a regra anterior. Ficam de fora os Açores e a Madeira, com limites próprios.</Info>
+            <Info sobre="os limites"><Ler>Cada linha é um ano. O terreno sobe onde há muitos contratos com aquele preço: mais à direita, preços mais altos. A linha vermelha é o valor máximo que a lei deixa. O pico encostado a ela são os contratos feitos por pouco menos do que esse máximo.</Ler>Os ajustes diretos escolhidos em função do valor (artigos 19.º e 20.º do Código dos Contratos Públicos). O limite nos bens e serviços foi de 75 000 € até 2017 e de 20 000 € de 2018 a setembro de 2026; nas obras, de 150 000 € e de 30 000 €. A 1 de outubro de 2026, com o Decreto-Lei n.º 177/2026, voltou aos 75 000 € e aos 150 000 €. Nos primeiros meses de cada mudança há contratos começados com a regra anterior. Ficam de fora os Açores e a Madeira, com limites próprios.</Info>
           </TituloSeccao>
           <p className="lp-intro">Se o preço nascesse só do que se compra, a montanha descia suavemente. Em vez disso, há um pico mesmo antes do limite, e o pico muda de sítio quando a lei muda.</p>
           <Cordilheira serras={serras} />
@@ -116,7 +116,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-pares">
           <TituloSeccao id="lp-pares">
             As mesmas empresas, na mesma entidade
-            <Info sobre="estes pares">Os {j.pares.length} pares com mais ajustes diretos escolhidos pelo valor desde {j.de}, com quatro ou mais. Muitos têm explicação simples: o transporte escolar de uma escola, a manutenção de um aparelho, material médico de uma marca. A lei olha para a soma, não para o número: ver a secção a seguir.</Info>
+            <Info sobre="estes pares"><Ler>Cada ponto é uma empresa e a entidade que a contratou várias vezes sem concurso. Para a direita, mais contratos; para cima, mais dinheiro. Toque num para ver quem são. Aparecer aqui não quer dizer que haja algo errado.</Ler>Os {j.pares.length} pares com mais ajustes diretos escolhidos pelo valor desde {j.de}, com quatro ou mais. Muitos têm explicação simples: o transporte escolar de uma escola, a manutenção de um aparelho, material médico de uma marca. A lei olha para a soma, não para o número: ver a secção a seguir.</Info>
           </TituloSeccao>
           <p className="lp-intro">Cada círculo é uma entidade e uma empresa com quatro ou mais ajustes diretos desde {j.de}: para a direita, mais contratos; para cima, mais dinheiro. A linha tracejada marca 20 000 €, o limite de um só ajuste direto de bens e serviços até setembro de 2026.</p>
           <Pares pares={j.pares} limite={20000} />
@@ -126,7 +126,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-repetidos">
           <TituloSeccao id="lp-repetidos">
             Mais um contrato, com o limite já somado
-            <Info sobre="a regra dos três anos">O artigo 113.º, n.º 2, do CCP não deixa convidar uma empresa que, no ano em curso e nos dois anteriores, já tenha recebido da mesma entidade contratos pelo mesmo tipo de procedimento (ajuste direto ou consulta prévia, em função do valor) que somem o limite. Contam-se os contratos de {j.ano} celebrados depois de a soma lá chegar, com o limite em vigor nesse dia. Vários contratos do mesmo procedimento contam uma vez. Há explicações possíveis: registos com o artigo errado, regimes especiais ou lotes.</Info>
+            <Info sobre="a regra dos três anos"><Ler>Cada quadradinho é um contrato feito quando a empresa já tinha passado o limite naquela entidade. Quanto mais comprida a fila, mais vezes aconteceu.</Ler>O artigo 113.º, n.º 2, do CCP não deixa convidar uma empresa que, no ano em curso e nos dois anteriores, já tenha recebido da mesma entidade contratos pelo mesmo tipo de procedimento (ajuste direto ou consulta prévia, em função do valor) que somem o limite. Contam-se os contratos de {j.ano} celebrados depois de a soma lá chegar, com o limite em vigor nesse dia. Vários contratos do mesmo procedimento contam uma vez. Há explicações possíveis: registos com o artigo errado, regimes especiais ou lotes.</Info>
           </TituloSeccao>
           <p className="lp-intro"><b>{n(j.repetidos.n)}</b> dos {n(j.repetidos.de)} contratos de {j.ano} escolhidos pelo valor, no total de {euros(j.repetidos.valor)}. Cada ponto é um contrato.</p>
           <ul className="lp-pontos">
@@ -149,7 +149,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-seguidos">
           <TituloSeccao id="lp-seguidos">
             Compras seguidas em 30 dias
-            <Info sobre="as compras seguidas">Dois ou mais procedimentos por ajuste direto em função do valor, da mesma entidade à mesma empresa, com o mesmo código de tipo de compra (CPV), em 30 dias, que juntos somam o limite. A lei manda somar as partes quando se divide uma compra em lotes (artigo 22.º do CCP). Podem ser compras de facto independentes: serviços diferentes da mesma universidade, por exemplo.</Info>
+            <Info sobre="as compras seguidas"><Ler>Cada linha é uma entidade e uma empresa, ao longo de 30 dias. Cada círculo é uma compra, no dia em que foi feita, e o tamanho é o preço.</Ler>Dois ou mais procedimentos por ajuste direto em função do valor, da mesma entidade à mesma empresa, com o mesmo código de tipo de compra (CPV), em 30 dias, que juntos somam o limite. A lei manda somar as partes quando se divide uma compra em lotes (artigo 22.º do CCP). Podem ser compras de facto independentes: serviços diferentes da mesma universidade, por exemplo.</Info>
           </TituloSeccao>
           <p className="lp-intro"><b>{n(j.seguidos.n)}</b> casos desde {j.de}. Aqui estão os que têm mais contratos: cada círculo é um contrato, no dia em que foi assinado, e o tamanho é o preço.</p>
           <Seguidos casos={j.seguidos.lista.slice(0, 12)} />
@@ -159,7 +159,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-concorrentes">
           <TituloSeccao id="lp-concorrentes">
             Quantos concorreram
-            <Info sobre="os concorrentes">Contam-se os concursos públicos (e não os contratos: um concurso com dez lotes conta uma vez) que têm a lista de concorrentes registada. Nos primeiros anos, poucas entidades a registavam. Um concurso com um só concorrente é legal; a Comissão Europeia usa esta percentagem para medir a concorrência na contratação pública.</Info>
+            <Info sobre="os concorrentes"><Ler>À esquerda, cem concursos deste ano, com a cor a dizer quantas empresas concorreram. À direita, a mesma conta em todos os anos: quanto mais alta a faixa vermelha, mais concursos tiveram uma só empresa.</Ler>Contam-se os concursos públicos (e não os contratos: um concurso com dez lotes conta uma vez) que têm a lista de concorrentes registada. Nos primeiros anos, poucas entidades a registavam. Um concurso com um só concorrente é legal; a Comissão Europeia usa esta percentagem para medir a concorrência na contratação pública.</Info>
           </TituloSeccao>
           <Concorrentes anos={d.anos.map((a) => ({ ano: a.ano, valores: a.concorrentes, concursos: a.concursos }))} />
           {j.so_um.length > 0 && (
@@ -173,7 +173,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-razoes">
           <TituloSeccao id="lp-razoes">
             Porque não houve concurso
-            <Info sobre="as razões">O artigo do Código dos Contratos Públicos que a entidade invocou em cada ajuste direto. Em 2020 e 2021 há muitos sem artigo registado e com os regimes especiais da pandemia (em «Outras razões»).</Info>
+            <Info sobre="as razões"><Ler>Cada retângulo é uma razão prevista na lei para não abrir concurso e o tamanho é o dinheiro dos contratos em que foi usada. Mude para «Número» para contar os contratos.</Ler>O artigo do Código dos Contratos Públicos que a entidade invocou em cada ajuste direto. Em 2020 e 2021 há muitos sem artigo registado e com os regimes especiais da pandemia (em «Outras razões»).</Info>
           </TituloSeccao>
           <ArvoreAnos partes={Object.entries(RAZOES).map(([chave, r]) => ({ chave, nome: r.nome, cor: r.cor, texto: r.texto }))} anos={d.anos.map((a) => ({ ano: a.ano, valores: a.razoes }))} rotulo="Ajustes diretos pela razão invocada" />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
@@ -182,14 +182,14 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-mais">
           <TituloSeccao id="lp-mais">
             Custou mais do que o contratado
-            <Info sobre="os preços">Nos contratos fechados, o BASE regista o preço que se acabou por pagar. Aqui estão as maiores diferenças em euros, desde {j.de}, com a razão que a entidade registou. As que passam do triplo ficam de fora ({n(d.anos.reduce((t, a) => t + a.fecho.fora, 0))} desde {d.anos[0].ano}), porque são quase sempre erros de registo, com os cêntimos lidos como euros. Numa obra, o preço também muda por revisão de preços, que a lei prevê.</Info>
+            <Info sobre="os preços"><Ler>A bola vazia é o preço combinado e a cheia o que se pagou no fim. Quanto mais longe uma da outra, maior a diferença, que está escrita à direita.</Ler>Nos contratos fechados, o BASE regista o preço que se acabou por pagar. Aqui estão as maiores diferenças em euros, desde {j.de}, com a razão que a entidade registou. As que passam do triplo ficam de fora ({n(d.anos.reduce((t, a) => t + a.fecho.fora, 0))} desde {d.anos[0].ano}), porque são quase sempre erros de registo, com os cêntimos lidos como euros. Numa obra, o preço também muda por revisão de preços, que a lei prevê.</Info>
           </TituloSeccao>
           <Halteres contratos={j.acima.slice(0, 12)} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. O círculo aberto é o preço contratado; o cheio, o preço efetivo.</p>
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="lp-calendario">
-          <TituloSeccao id="lp-calendario">Quando se assinam os contratos</TituloSeccao>
+          <TituloSeccao id="lp-calendario" ler={<>Cada quadradinho é um dia: as colunas são semanas e as linhas vão de segunda, em cima, a domingo. Quanto mais escuro, mais contratos se assinaram.</>}>Quando se assinam os contratos</TituloSeccao>
           <Calendario anos={d.anos.map((a) => ({ ano: a.ano, dias: a.dias }))} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE, pela data de celebração. As semanas vão da segunda-feira, em cima, ao domingo.</p>
         </section>
@@ -197,7 +197,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-demoras">
           <TituloSeccao id="lp-demoras">
             Quanto tempo até se saber
-            <Info sobre="a demora">Os dias entre a assinatura do contrato e a publicação no BASE. Nos contratos do ano em curso, os que ainda não foram publicados não aparecem: a parte dos mais demorados vai subir.</Info>
+            <Info sobre="a demora"><Ler>Em cada ano, a altura de cada cor é a parte dos contratos publicados nesse prazo. Quanto mais alta a faixa verde, mais depressa se ficou a saber.</Ler>Os dias entre a assinatura do contrato e a publicação no BASE. Nos contratos do ano em curso, os que ainda não foram publicados não aparecem: a parte dos mais demorados vai subir.</Info>
           </TituloSeccao>
           <Demoras anos={d.anos.map((a) => ({ ano: a.ano, atrasos: a.atrasos, mediana: a.atraso_mediano }))} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>

@@ -6,7 +6,7 @@ import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { VotoIcone } from "@/components/parlamento/comum";
 import { ListaAprovadas } from "@/components/orcamento/ListaAprovadas";
 import { OrcamentoNumeros } from "@/components/orcamento/OrcamentoNumeros";
@@ -106,8 +106,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       <section className="parlamento-seccao" aria-labelledby="oe-partidos">
         <TituloSeccao id="oe-partidos">
           Como vota cada partido
-          <Info sobre="estas contas">
-            À esquerda, as propostas que cada partido apresentou e quantas foram aprovadas (uma proposta conjunta conta para cada partido).
+          <Info sobre="estas contas"><Ler>À esquerda, a barra clara são as propostas do partido e a parte verde as que foram aprovadas. À direita, a barra são todas as votações: verde a favor, cinzento abstenção, vermelho contra.</Ler>À esquerda, as propostas que cada partido apresentou e quantas foram aprovadas (uma proposta conjunta conta para cada partido).
             À direita, o sentido de voto do partido em todas as votações de propostas de alteração, na comissão e no plenário; as
             ausências não contam.
           </Info>
@@ -157,7 +156,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
             }}
           >
             Quem aprova as propostas de quem
-            <Info sobre="esta conta">
+            <Info sobre="esta conta"><Ler>Cada linha é o partido que vota e cada coluna é quem fez a proposta. O número é a percentagem de vezes que votou a favor: quanto mais escuro o quadrado, mais apoio.</Ler>
               Para cada partido (nas linhas) e cada autor de propostas (nas colunas), a parte das votações das propostas desse autor em
               que o partido votou a favor. Com menos de {MIN_VOTACOES} votações, não se mostra a percentagem.
               {notasPoucas.map((t) => ` ${t}`).join("")}
@@ -198,7 +197,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       )}
 
       <section className="parlamento-seccao" aria-labelledby="oe-temas">
-        <TituloSeccao id="oe-temas">Por tema</TituloSeccao>
+        <TituloSeccao id="oe-temas" ler={<>Cada barra é um assunto e o comprimento é o número de propostas de alteração. A parte verde são as aprovadas.</>}>Por tema</TituloSeccao>
         <ul className="oe-temas">
           {o.temas.map((t) => (
             <li key={t.tema}>

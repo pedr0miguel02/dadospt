@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { MapaServicos, type ConcelhoServicos, type PontoMapa } from "@/components/servicos/MapaServicos";
 import { numero } from "@/lib/formato";
@@ -85,8 +85,7 @@ export default async function ServicosPublicos() {
         <section className="sv-seccao" aria-labelledby="sv-entidades">
           <TituloSeccao id="sv-entidades">
             Quem atende nas Lojas do Cidadão
-            <Info sobre="as entidades">
-              Cada Loja do Cidadão junta balcões de várias entidades. Conta-se em quantas das {lojas.length} Lojas abertas atende cada uma, tal
+            <Info sobre="as entidades"><Ler>Cada barra é uma entidade e o comprimento é o número de Lojas do Cidadão em que atende.</Ler>Cada Loja do Cidadão junta balcões de várias entidades. Conta-se em quantas das {lojas.length} Lojas abertas atende cada uma, tal
               como a ARTE as lista. Nos Espaços Cidadão, um só balcão trata de serviços de muitas entidades.
             </Info>
           </TituloSeccao>

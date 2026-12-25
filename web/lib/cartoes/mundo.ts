@@ -117,16 +117,6 @@ export function cartaoOnu(): CartaoPartilha {
   return { titulo: "Portugal na ONU", subtitulo: "Portugal nas Nações Unidas, em quatro números.", fonte: "Fonte: Nações Unidas, dados abertos e Secretariado", endereco: "lusometro.pt/onu", ficheiro: "portugal-na-onu", visual: { tipo: "numeros", colunas: 2, itens } };
 }
 
-/** Todas as votações da ONU: quantas há e como votou Portugal na Assembleia Geral. */
-export function cartaoVotacoesOnu(): CartaoPartilha {
-  const t = votacoesOnu(), s = portugalPorAno().reduce((x, a) => ({ Y: x.Y + a.Y, A: x.A + a.A, N: x.N + a.N }), { Y: 0, A: 0, N: 0 });
-  const itens: ItemNumero[] = [
-    { rotulo: "Votações da Assembleia Geral", valor: numero(t.assembleia, 0), detalhe: "Desde 1946" }, { rotulo: "Portugal votou a favor", valor: numero(s.Y, 0), detalhe: "Na Assembleia Geral, desde 1955" },
-    { rotulo: "Absteve‑se", valor: numero(s.A, 0), detalhe: "Na Assembleia Geral, desde 1955" }, { rotulo: "Votou contra", valor: numero(s.N, 0), detalhe: "Na Assembleia Geral, desde 1955" },
-  ];
-  return { titulo: "As votações da ONU", subtitulo: "Como votou Portugal nas Nações Unidas.", fonte: "Fonte: Biblioteca Dag Hammarskjöld, das Nações Unidas", endereco: "lusometro.pt/onu/votacoes", ficheiro: "votacoes-da-onu", visual: { tipo: "numeros", colunas: 2, itens } };
-}
-
 /** Os jovens e a casa: quantos vivem com os pais, a idade a que saem e o regime de ocupação das famílias jovens. */
 export function cartaoJovensCasa(): CartaoPartilha | null {
   const d = dadosJovensCasa(), c = emCasaDosPais(), i = idadeDeSaida();

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { Analise } from "@/components/Analise";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { AvisoParagem } from "@/components/parlamento/AvisoParagem";
 import { Avatar, Resultado, VotoIcone } from "@/components/parlamento/comum";
@@ -85,13 +85,13 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pt-orbita">
-          <TituloSeccao id="pt-orbita">Com quem vota<Info sobre="a distância">Para cada partido, a parte das votações em que os dois votaram e o fizeram da mesma forma (a favor, contra ou abstenção). As votações por unanimidade ficam de fora. O ângulo não tem significado.</Info></TituloSeccao>
+          <TituloSeccao id="pt-orbita">Com quem vota<Info sobre="a distância"><Ler>O partido desta página está no centro. Quanto mais perto dele está outro, mais vezes votaram da mesma forma. A percentagem é essa parte das votações.</Ler>Para cada partido, a parte das votações em que os dois votaram e o fizeram da mesma forma (a favor, contra ou abstenção). As votações por unanimidade ficam de fora. O ângulo não tem significado.</Info></TituloSeccao>
           <Orbita partidos={partidos} iguais={v.iguais} inicial={p.sigla} fixo />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pt-destino">
-          <TituloSeccao id="pt-destino">O destino das propostas<Info sobre="os quadrados">Um quadrado por iniciativa {do_}, sozinho ou com outros autores: projetos de lei e de resolução, apreciações e outras. Um projeto aprovado na generalidade ainda vai à comissão e à votação final. Cada quadrado abre a iniciativa na página da Assembleia.</Info></TituloSeccao>
+          <TituloSeccao id="pt-destino">O destino das propostas<Info sobre="os quadrados"><Ler>Cada quadradinho é uma proposta do partido: verde se foi aprovada, vermelho se foi rejeitada e cinzento se ainda não foi votada. Toque num para a abrir.</Ler>Um quadrado por iniciativa {do_}, sozinho ou com outros autores: projetos de lei e de resolução, apreciações e outras. Um projeto aprovado na generalidade ainda vai à comissão e à votação final. Cada quadrado abre a iniciativa na página da Assembleia.</Info></TituloSeccao>
           <div className="pt-destinos">
             {destinos.map((k) => (
               <div key={k.chave} data-d={k.chave}>
@@ -104,7 +104,7 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pt-triangulo">
-          <TituloSeccao id="pt-triangulo">Como os outros votam as suas propostas<Info sobre="o triângulo">Cada partido está mais perto do canto do que mais fez nas votações das propostas {do_}. Só entram os partidos com dez votações ou mais.</Info></TituloSeccao>
+          <TituloSeccao id="pt-triangulo">Como os outros votam as suas propostas<Info sobre="o triângulo"><Ler>Cada canto é uma forma de votar: a favor, contra ou abstenção. Quanto mais perto está um partido de um canto, mais vezes votou assim as propostas deste. As barras dão a percentagem.</Ler>Cada partido está mais perto do canto do que mais fez nas votações das propostas {do_}. Só entram os partidos com dez votações ou mais.</Info></TituloSeccao>
           <Triangulo partidos={partidos} por={{ [p.sigla]: v.por[p.sigla] }} autores={[]} inicial={p.sigla} />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
         </section>
@@ -121,7 +121,7 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
 
         {percurso.length > 1 && (
           <section className="parlamento-seccao" aria-labelledby="pt-percurso">
-            <TituloSeccao id="pt-percurso">Nas legislativas<Info sobre="os resultados">Percentagem sobre o total de votantes, como nas páginas das eleições. Uma coligação conta no partido que a lidera{p.sigla === "PSD" ? " (a AD conta no PSD)" : p.sigla === "PCP" ? " (os resultados do PCP são os da CDU e, antes, os das coligações que liderou)" : ""}. O número dentro do círculo são os deputados eleitos.</Info></TituloSeccao>
+            <TituloSeccao id="pt-percurso">Nas legislativas<Info sobre="os resultados"><Ler>Cada círculo é uma eleição: quanto mais alto, maior a percentagem de votos. O número lá dentro são os deputados eleitos.</Ler>Percentagem sobre o total de votantes, como nas páginas das eleições. Uma coligação conta no partido que a lidera{p.sigla === "PSD" ? " (a AD conta no PSD)" : p.sigla === "PCP" ? " (os resultados do PCP são os da CDU e, antes, os das coligações que liderou)" : ""}. O número dentro do círculo são os deputados eleitos.</Info></TituloSeccao>
             <PercursoEleitoral pontos={percurso} sigla={p.sigla} />
             <p className="parlamento-nota">Fonte: Ministério da Administração Interna.{semPropria.length > 0 && ` Sem resultado próprio em ${semPropria.join(", ")}, por não ter concorrido ou por ter ido em coligação liderada por outro partido.`} <Link href="/eleicoes/legislativas" data-sem-imagem="">Todas as legislativas</Link></p>
           </section>

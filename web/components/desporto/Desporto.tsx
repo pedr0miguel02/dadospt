@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -51,7 +51,7 @@ export function Desporto({ d }: { d: DadosDesporto }) {
       <section className="parlamento-seccao" aria-labelledby="dsp-pavilhao">
         <TituloSeccao id="dsp-pavilhao">
           Um pavilhão para {n0(soma(T[k]))} praticantes, em {d.anos[k]}
-          <Info sobre="o pavilhão">A área de cada campo é proporcional ao número de praticantes inscritos na federação dessa modalidade, e a do pavilhão, ao total. Quem está inscrito em duas federações conta duas vezes; quem faz desporto por conta própria, ou no ginásio, não conta. A natação cresce muito a partir de 2014, com o programa Portugal a Nadar, em que a federação passou a filiar também quem anda nas escolas de natação. Em 2020 e 2021, os anos da pandemia, as inscrições caíram.</Info>
+          <Info sobre="o pavilhão"><Ler>A área de cada campo é proporcional ao número de praticantes inscritos na federação dessa modalidade, e a do pavilhão, ao total. Quem está inscrito em duas federações conta duas vezes; quem faz desporto por conta própria, ou no ginásio, não conta. A natação cresce muito a partir de 2014, com o programa Portugal a Nadar, em que a federação passou a filiar também quem anda nas escolas de natação. Em 2020 e 2021, os anos da pandemia, as inscrições caíram.</Ler></Info>
         </TituloSeccao>
         <Pavilhao d={d} mods={mods} k={k} sel={sel} setSel={setSel} />
         <Correr anos={d.anos} k={k} setK={setK} ms={750} />
@@ -92,7 +92,7 @@ function Modalidade({ d, mods, m, setM, k, setK }: { d: DadosDesporto; mods: str
   const quem: [string, string, string | null][] = [["Clubes", ult(d.clubes[m]) != null ? n0(ult(d.clubes[m])!) : "", `em ${ult(d.anosClubes)}`], ["Treinadores", soma(ult(d.treinadores[m]) ?? null) ? n0(soma(ult(d.treinadores[m])!)) : "", soma(ult(d.treinadores[m]) ?? null) ? `${pc(quota(ult(d.treinadores[m])!))} mulheres` : null], ["Árbitros e juízes", soma(ult(d.arbitros[m]) ?? null) ? n0(soma(ult(d.arbitros[m])!)) : "", soma(ult(d.arbitros[m]) ?? null) ? `${pc(quota(ult(d.arbitros[m])!))} mulheres` : null]];
   return (
     <section className="parlamento-seccao" aria-labelledby="dsp-mod">
-      <TituloSeccao id="dsp-mod">{m}: {n0(soma(l[k]))} praticantes em {d.anos[k]}<Info sobre="a modalidade">Praticantes inscritos na federação em cada ano, homens e mulheres. Os clubes, os treinadores e os árbitros são os do último ano publicado; algumas federações não indicam treinadores.</Info></TituloSeccao>
+      <TituloSeccao id="dsp-mod">{m}: {n0(soma(l[k]))} praticantes em {d.anos[k]}<Info sobre="a modalidade"><Ler>Cada coluna é um ano e a altura é o número de praticantes. A parte de baixo, mais escura, são as mulheres e a de cima os homens.</Ler>Praticantes inscritos na federação em cada ano, homens e mulheres. Os clubes, os treinadores e os árbitros são os do último ano publicado; algumas federações não indicam treinadores.</Info></TituloSeccao>
       <div className="dsp-escolha" data-sem-imagem><label><span>Modalidade</span><select value={m} onChange={(e) => setM(e.target.value)}>{mods.map((x) => <option key={x}>{x}</option>)}</select></label></div>
       <div className="dsp-duas">
         <div ref={caixa} className="dsp-anos" style={{ "--c": c.cor } as React.CSSProperties}>
@@ -115,7 +115,7 @@ function Mulheres({ d, mods, sel, setSel }: { d: DadosDesporto; mods: string[]; 
   const u = d.anos.length - 1, l = mods.filter((m) => m !== "Outras").sort((a, b) => quota(d.praticantes[b][u]) - quota(d.praticantes[a][u])), T = d.praticantes.Total;
   return (
     <section className="parlamento-seccao" aria-labelledby="dsp-mulheres">
-      <TituloSeccao id="dsp-mulheres">Onde jogam as mulheres<Info sobre="esta lista">A percentagem de mulheres entre os praticantes de cada modalidade, no primeiro e no último ano. O traço vertical é o conjunto de todas as modalidades no último ano.</Info></TituloSeccao>
+      <TituloSeccao id="dsp-mulheres">Onde jogam as mulheres<Info sobre="esta lista"><Ler>A bola cheia é a parte de mulheres hoje e a vazia a de 2004. Quanto mais à direita, mais mulheres há. O traço de pé é a média de todas as modalidades.</Ler>A percentagem de mulheres entre os praticantes de cada modalidade, no primeiro e no último ano. O traço vertical é o conjunto de todas as modalidades no último ano.</Info></TituloSeccao>
       <p className="parlamento-nota">Mulheres em cada cem praticantes: {d.anos[0]} e {d.anos[u]}. No total, passaram de {pc(quota(T[0]))} para {pc(quota(T[u]))}.</p>
       <ol className="dsp-mulheres">{l.map((m) => { const a = quota(d.praticantes[m][0]), b = quota(d.praticantes[m][u]); return <li key={m}><button type="button" aria-pressed={m === sel} onClick={() => setSel(m)} data-dica={`${m}\n${d.anos[0]}: ${pc(a)}, ${n0(d.praticantes[m][0]![1])} mulheres\n${d.anos[u]}: ${pc(b)}, ${n0(d.praticantes[m][u]![1])} mulheres`}><span>{m}</span><i><u style={{ left: `${quota(T[u])}%` }} /><em className={b < a ? "desce" : undefined} style={{ left: `${Math.min(a, b)}%`, width: `${Math.abs(b - a)}%` }} /><s style={{ left: `${a}%` }} /><b style={{ left: `${b}%` }} /></i><strong>{pc(b)}</strong></button></li>; })}</ol>
       <ul className="dsp-chave"><li><s />{d.anos[0]}</li><li><b />{d.anos[u]}</li><li><u />Todas as modalidades, {d.anos[u]}</li></ul>
@@ -132,7 +132,7 @@ function Distritos({ d }: { d: DadosDesporto }) {
   const l = Object.keys(DIST).sort((a, b) => val(b) - val(a)), max = modo === "vezes" ? Math.max(...Object.keys(DIST).map((c) => Math.max(...d.distritos[c].map((p) => soma(p) / soma(d.distritos[c][0]))))) : 45;
   return (
     <section className="parlamento-seccao" aria-labelledby="dsp-distritos">
-      <TituloSeccao id="dsp-distritos">{modo === "vezes" ? `Quantas vezes mais praticantes do que em ${anos[0]}: ${anos[k]}` : `Mulheres em cada cem praticantes: ${anos[k]}`}<Info sobre="os distritos">Praticantes pelo distrito que as federações indicam ao Instituto Português do Desporto e Juventude. Não entram os que vivem no estrangeiro.</Info></TituloSeccao>
+      <TituloSeccao id="dsp-distritos">{modo === "vezes" ? `Quantas vezes mais praticantes do que em ${anos[0]}: ${anos[k]}` : `Mulheres em cada cem praticantes: ${anos[k]}`}<Info sobre="os distritos"><Ler>No mapa, quanto mais escuro o distrito, mais cresceu o número de praticantes desde 2004. Um valor de 2 quer dizer que há o dobro. A coluna da direita é o número de praticantes.</Ler>Praticantes pelo distrito que as federações indicam ao Instituto Português do Desporto e Juventude. Não entram os que vivem no estrangeiro.</Info></TituloSeccao>
       <div className="dsp-escolha" data-sem-imagem><Seletor legenda="Mapa" valor={modo} onMudar={(v) => setModo(v as "mulheres" | "vezes")} opcoes={[{ valor: "vezes", rotulo: "Quanto cresceu" }, { valor: "mulheres", rotulo: "Mulheres" }]} /></div>
       <div className="dsp-mapa">
         <div>

@@ -3,7 +3,7 @@
 /** O chão do continente a aparecer: o mapa geológico pinta-se pela ordem em que as rochas se formaram, da mais antiga para a de hoje. */
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { type Caixa, MapaZoom } from "@/components/MapaZoom";
 import { CAIXA, usePais } from "@/components/relevo/MapaTerreno";
 import { anosTexto, type DadosGeologia, horas, IDADES, idadeTexto, type MapaGeologia, num, pedirMapa, ROCHAS } from "@/lib/chao";
@@ -40,7 +40,7 @@ export function Nascimento({ d }: { d: DadosGeologia }) {
   return (
     <section className="gg-heroi" data-fundo="ceu" aria-labelledby="gg-nasce" ref={ref}>
       <div className="gg-texto">
-        <h2 id="gg-nasce">{passo === 12 ? "O chão que hoje pisamos" : passo === 0 ? "Aqui começa Portugal" : `O chão que já existia no ${s[0]}`}</h2>
+        <h2 id="gg-nasce">{passo === 12 ? "O chão que hoje pisamos" : passo === 0 ? "Aqui começa Portugal" : `O chão que já existia no ${s[0]}`}<Info rotulo="Como se lê este gráfico"><Ler>Mova a barra do tempo. A cores está o chão que já existia nessa altura; o resto do país ainda não se tinha formado. A cor diz a idade da rocha.</Ler></Info></h2>
         <p className="gg-quando" aria-live="polite"><span>{passo === 12 ? "Hoje, no" : passo === 0 ? "No fim do" : "No fim do"} {s[0]}{passo < 12 ? <>, há</> : ""}</span>{passo < 12 ? <><b>{num(s[2], s[2] < 10 ? 1 : 0)}</b> milhões de anos</> : <><b>100{"\u00a0"}%</b> do chão está feito</>}</p>
         <div className="gg-fita" role="group" aria-label="Tempo geológico">
           <button type="button" className="gg-toca" onClick={() => { if (anda) setAnda(false); else { if (passo >= 12) setPasso(0); setAnda(true); } }} aria-label={anda ? "Parar" : "Ver o país a formar-se"}>{anda ? <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1.4" /><rect x="11.4" y="4" width="3.6" height="12" rx="1.4" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4a1 1 0 0 0 1.5.9l9.4-6.2a1 1 0 0 0 0-1.7L7.5 2.9A1 1 0 0 0 6 3.8z" /></svg>}</button>

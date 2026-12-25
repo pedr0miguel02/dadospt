@@ -46,7 +46,7 @@ function Evolucao({ dados, d, setD, fonte }: Pagina) {
   const nome = (c: string) => (c === "OCDE23" ? "23 países da OCDE" : nomes[c]), escolher = Object.entries(nomes).filter(([c]) => !c.startsWith("OCDE") && c !== "PT" && m[c] && !mais.includes(c)).sort((a, b) => a[1].localeCompare(b[1], "pt"));
   return (
     <section className="ps-evolucao" aria-labelledby="ps-evolucao" ref={ref}>
-      <TituloSeccao id="ps-evolucao">{`A nota de Portugal ${DISCIPLINAS[d].a}`}</TituloSeccao>
+      <TituloSeccao id="ps-evolucao" ler={<>O número a vermelho é a nota média de Portugal na última edição. No gráfico, a linha azul é Portugal e a cinzenta a média de 23 países da OCDE: mais alto, melhor nota. Pode juntar até três países.</>}>{`A nota de Portugal ${DISCIPLINAS[d].a}`}</TituloSeccao>
       <Separadores d={d} setD={setD} />
       <div className="ps-topo"><p className="ps-nota"><svg viewBox="-110 -70 220 140" aria-hidden="true"><path key={d} d={circulo(98, 58)} pathLength={1} /></svg><b>{n0(nota)}</b><span className="sr-only">pontos em {ciclos[u]}</span></p>
         <p className="ps-frase">Em {ciclos[u]}. A nota mais alta foi a de {ciclos[melhor]}, com {n0(pt[melhor]!)} pontos{melhor !== u && <>: são menos {n0(pt[melhor]! - pt[u]!)}</>}. A média de todos os países da OCDE é {n0(m.OCDE.at(-1)!)}.<Info sobre="as notas">A escala do PISA fez‑se com média de 500 e desvio de 100 nos países da OCDE, na primeira edição de cada disciplina. São médias de uma amostra: em Portugal, em {ciclos[u]}, a margem de erro {DISCIPLINAS[d].a} é de cerca de {n0((notas[d].erro.PT ?? 0) * 1.96)} pontos para cada lado. A linha cinzenta é a média dos 23 países da OCDE com notas comparáveis em todas as edições; em {ciclos[u]} é {n0(m.OCDE23.at(-1)!)}.</Info></p></div>
@@ -84,7 +84,7 @@ function Turmas({ dados, d, setD, fonte }: Pagina) {
   const lista = Object.entries(nomes).filter(([c]) => c !== "PT" && c !== "OCDE" && c !== "OCDE23" && e[c]).sort((a, b) => a[1].localeCompare(b[1], "pt"));
   return (
     <section className="ps-turmas" aria-labelledby="ps-turmas">
-      <TituloSeccao id="ps-turmas">{`Uma turma de cem alunos ${DISCIPLINAS[d].a}, em ${ciclos[q]}`}</TituloSeccao>
+      <TituloSeccao id="ps-turmas" ler={<>São cem alunos de cada lado. Os mais escuros, com estrela, chegam aos dois níveis mais altos; os que só têm contorno ficam abaixo do nível 2, que a OCDE toma como o mínimo. Escolha o país da direita e a edição.</>}>{`Uma turma de cem alunos ${DISCIPLINAS[d].a}, em ${ciclos[q]}`}</TituloSeccao>
       <Separadores d={d} setD={setD} />
       <p className="ps-abre">Se os alunos de 15 anos fossem uma turma de cem, era assim que se dividiam.<Info sobre="os níveis">O PISA divide as notas em seis níveis. A OCDE toma o nível 2 como o mínimo para participar na vida em sociedade: achar a ideia principal de um texto de tamanho médio ou perceber, sem instruções, como se põe em números uma situação simples, como comparar a distância de dois caminhos. Os níveis 5 e 6 são os de quem resolve problemas difíceis e novos.</Info></p>
       <div className="ps-duas" ref={caixa}><Turma key={`pt${d}${q}`} nome="Portugal" iso="PT" v={e.PT[q]} visto={visto} /><div><Turma key={`o${outro}${d}${q}`} nome={outro === "OCDE23" ? "Média de 23 países da OCDE" : nomes[outro]} iso={outro === "OCDE23" ? null : outro} v={e[outro]?.[q] ?? null} visto={visto} />
@@ -107,7 +107,7 @@ function Dentro({ dados, d, setD, fonte }: Pagina) {
   const quartos = ["Os que têm menos", "Segundo quarto", "Terceiro quarto", "Os que têm mais"], cores = ["var(--ps-lapis2)", "var(--ps-lapis3)", "var(--ps-lapis1)", "var(--ps-caneta)"];
   return (
     <section className="ps-dentro" aria-labelledby="ps-dentro">
-      <TituloSeccao id="ps-dentro">{`O que separa os alunos ${DISCIPLINAS[d].a}`}</TituloSeccao>
+      <TituloSeccao id="ps-dentro" ler={<>Cada linha é um grupo de alunos e a altura é a nota média. Quanto mais afastadas as linhas, maior a diferença entre os grupos. «O que há em casa» junta os estudos e a profissão dos pais e os bens e livros que há em casa.</>}>{`O que separa os alunos ${DISCIPLINAS[d].a}`}</TituloSeccao>
       <Separadores d={d} setD={setD} />
       <div className="ps-dois" ref={caixa} data-visto={visto ? "" : undefined}>
         <div ref={ref}><h3>Raparigas e rapazes</h3><p>{Math.abs(dif) < 2 ? `Em ${cs[u].a}, a nota é quase igual.` : `Em ${cs[u].a}, ${dif > 0 ? "as raparigas" : "os rapazes"} têm mais ${Math.abs(dif)} pontos.`}</p>
@@ -127,7 +127,7 @@ function Pauta({ dados, d, setD, fonte }: Pagina) {
   const pauta = useMemo(() => Object.entries(m).filter(([c, v]) => v[u] !== null && !c.startsWith("OCDE") && (!so || ocde.includes(c))).map(([c, v]) => ({ c, v: v[u]!, antes: v[u - 1] })).sort((a, b) => b.v - a.v), [m, so, ocde, u]), lugar = pauta.findIndex((x) => x.c === "PT") + 1;
   return (
     <section className="ps-pauta" aria-labelledby="ps-pauta">
-      <TituloSeccao id="ps-pauta">{`A pauta de ${ciclos[u]}: Portugal é o ${lugar}.º de ${pauta.length}`}</TituloSeccao>
+      <TituloSeccao id="ps-pauta" ler={<>A pauta vai da nota mais alta à mais baixa, em três colunas. Ao lado da nota está quanto mudou desde a edição anterior: a verde os que subiram e a vermelho os que desceram.</>}>{`A pauta de ${ciclos[u]}: Portugal é o ${lugar}.º de ${pauta.length}`}</TituloSeccao>
       <Separadores d={d} setD={setD} />
       <p className="ps-abre">{DISCIPLINAS[d].nome}: a nota média de cada país e, ao lado, quanto mudou desde {ciclos[u - 1]}.<Info sobre="a pauta">Diferenças de poucos pontos podem ser do acaso da amostra: dois países seguidos na pauta estão muitas vezes empatados. A OCDE pede cautela com os resultados de {reserva.map((c) => nomes[c]).sort((a, b) => a.localeCompare(b, "pt")).join(", ").replace(/, ([^,]*)$/, " e $1")}, por não terem cumprido todas as regras da amostra.</Info></p>
       <div className="ps-quem" role="radiogroup" aria-label="Países" data-sem-imagem=""><button type="button" role="radio" aria-checked={so} onClick={() => setSo(true)}>Só os da OCDE</button><button type="button" role="radio" aria-checked={!so} onClick={() => setSo(false)}>Todos</button></div>

@@ -50,7 +50,7 @@ export function Profissoes({ carreiras, anos, anosSalario, mediaBase, mediaGanho
 
   return (
     <section className="ep-profissoes" aria-labelledby="ep-profissoes" ref={ref}>
-      <TituloSeccao id="ep-profissoes">{carreiras.length} profissões na mesma régua</TituloSeccao>
+      <TituloSeccao id="ep-profissoes" ler={<>Cada círculo é uma profissão. Está mais à direita quanto mais ganha por mês e é maior quanto mais gente a tem; a cor é a área. Para cima ou para baixo não quer dizer nada: é só para os círculos não se taparem. Toque num para abrir o cartão dessa profissão.</>}>{carreiras.length} profissões na mesma régua</TituloSeccao>
       <p className="ep-abre">Cada bola é uma profissão, com o tamanho de quem lá trabalha. Toque numa para ver o crachá.<Info sobre="os salários">São médias por mês, antes de impostos, em {mes}. O salário base não conta os subsídios de férias e de Natal. «Com suplementos» é o ganho médio: junta o subsídio de refeição, as horas extra e os outros suplementos regulares. O dos diplomatas é alto porque inclui os abonos de quem está colocado no estrangeiro.</Info></p>
       <div className="ep-vistas ep-vistas-claras" role="radiogroup" aria-label="Medida" data-sem-imagem="">{(Object.keys(MEDIDAS) as Medida[]).map((k) => <button key={k} type="button" role="radio" aria-checked={k === medida} onClick={() => setMedida(k)}>{MEDIDAS[k].nome}</button>)}</div>
       <div className="ep-regua" ref={caixa} data-visto={visto ? "" : undefined} style={{ height: H }}>

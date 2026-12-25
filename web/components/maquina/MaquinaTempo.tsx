@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import { CampoEscolha } from "@/components/filtros/Filtros";
 import Link from "@/components/Ligacao";
 import { Relevo3D } from "@/components/graficos/Relevo3D";
@@ -152,7 +153,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
       <section className="mq-palco" aria-labelledby="mq-ano" ref={palco}>
         <div className="mq-cena">
           <div className="mq-esq">
-            <h2 id="mq-ano"><span className="sr-only">{ano}</span><Digitos ano={ano} /></h2>
+            <h2 id="mq-ano"><span className="sr-only">{ano}</span><Digitos ano={ano} /><Info rotulo="Como se lê este gráfico"><Ler>No meio está a população por idades: homens à esquerda, mulheres à direita, os mais novos em baixo. A linha escura é a forma do ano com que se compara. Mova a régua de baixo para mudar de ano.</Ler></Info></h2>
             <p className="mq-ha">{MARCOS.find((m) => m.ano === ano)?.rotulo ?? (ha === 1 ? "o ano passado" : `há ${ha} anos`)}</p>
             <div className="mq-quem">
               {pol && pms.length ? pms.slice(0, 4).map(([pm, g]) => (

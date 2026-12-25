@@ -6,7 +6,7 @@
  */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -39,7 +39,7 @@ function Capsulas({ d, parcial, ate }: P) {
   const limites = useMemo(() => d.anos.map((ano) => { let s = 0; return d.porAno[ano][vista].map((v) => (s += v)); }), [d, vista]);
   return (
     <section aria-labelledby="ens-pedidos">
-      <TituloSeccao id="ens-pedidos">{`${n0(x.submetidos)} ensaios pedidos em ${a}${a === parcial ? `, ${ate}` : ""}`}<Info sobre="os pedidos">Cada cápsula é um pedido ao Infarmed para fazer um ensaio clínico com medicamentos em Portugal. Nem todos avançam: uns são recusados e outros são cancelados pelo promotor. Os autorizados num ano podem ter sido pedidos no ano anterior. Desde 2022 aplica-se o regulamento europeu, em que um só pedido serve para vários países; o ano de 2022 junta os pedidos do regime antigo com os do novo.</Info></TituloSeccao>
+      <TituloSeccao id="ens-pedidos">{`${n0(x.submetidos)} ensaios pedidos em ${a}${a === parcial ? `, ${ate}` : ""}`}<Info sobre="os pedidos"><Ler>Cada cápsula é um ensaio pedido e cada coluna é um ano. A cor é a fase do ensaio, da primeira vez que se dá a pessoas até aos estudos feitos depois de já estar à venda. Os botões mudam o que a cor quer dizer.</Ler>Cada cápsula é um pedido ao Infarmed para fazer um ensaio clínico com medicamentos em Portugal. Nem todos avançam: uns são recusados e outros são cancelados pelo promotor. Os autorizados num ano podem ter sido pedidos no ano anterior. Desde 2022 aplica-se o regulamento europeu, em que um só pedido serve para vários países; o ano de 2022 junta os pedidos do regime antigo com os do novo.</Info></TituloSeccao>
       <div className="ens-comandos" data-sem-imagem><Seletor legenda="Pintar por" valor={vista} onMudar={(v) => setVista(v as Vista)} opcoes={[{ valor: "fases", rotulo: "Fase" }, { valor: "promotor", rotulo: "Quem pede" }, { valor: "tipo", rotulo: "Tipo de medicamento" }]} /></div>
       <div className="ens-topo" aria-live="polite">
         <ul>{cat.map((c, i) => <li key={c.nome}><i style={{ background: c.cor }} /><b><Rolo texto={n0(x[vista][i])} sempre /></b><span>{c.nome}{c.explica && <small>{c.explica}</small>}</span></li>)}</ul>
@@ -61,7 +61,7 @@ function Doencas({ d, parcial, ate }: P) {
   const [caixa, W] = useLargura<HTMLDivElement>(560), g = useMemo(() => Object.entries(d.atc).filter(([k]) => ATC[k]).map(([k, v]) => ({ nome: ATC[k], v, t: Object.values(v).reduce((s, z) => s + z, 0) })).sort((a, b) => b.t - a.t).slice(0, 11), [d]), as = Object.keys(d.atc[Object.keys(d.atc)[0]]), rot = Math.min(170, W * 0.36), cw = (W - rot - 6) / as.length, lin = 30, mx = Math.max(...g.flatMap((x) => Object.values(x.v)));
   return (
     <section aria-labelledby="ens-doencas">
-      <TituloSeccao id="ens-doencas">Que doenças se estudam<Info sobre="as doenças">Até 2022 o Infarmed classificava os ensaios pelo tipo de medicamento e desde 2025 classifica-os pela doença; não publicou nenhuma das duas repartições para 2023 e 2024. Um ensaio que cabe em mais de uma doença conta em todas. «Sem doença definida» são os que medem como o corpo absorve o medicamento, quase sempre em pessoas saudáveis.</Info></TituloSeccao>
+      <TituloSeccao id="ens-doencas">Que doenças se estudam<Info sobre="as doenças"><Ler>À esquerda, cada barra é uma área de doença e os traços dela são ensaios. À direita, cada coluna é um ano e cada linha um tipo de medicamento: quanto maior o círculo, mais ensaios.</Ler>Até 2022 o Infarmed classificava os ensaios pelo tipo de medicamento e desde 2025 classifica-os pela doença; não publicou nenhuma das duas repartições para 2023 e 2024. Um ensaio que cabe em mais de uma doença conta em todas. «Sem doença definida» são os que medem como o corpo absorve o medicamento, quase sempre em pessoas saudáveis.</Info></TituloSeccao>
       <div className="ens-duas">
         <div>
           <div className="ens-comandos" data-sem-imagem><Seletor legenda="Ano" valor={ano} onMudar={setAno} opcoes={anos.map((a) => ({ valor: String(a), rotulo: a === parcial ? `${a}, ${ate}` : String(a) }))} /></div>
@@ -84,7 +84,7 @@ function Dias({ d, parcial, ate }: P) {
   const l = d.anos.filter((a) => d.porAno[a].dias), [caixa, W] = useLargura<HTMLDivElement>(1180), H = 27, esq = 54, max = 125, x = (v: number) => esq + (v / max) * (W - esq - 12);
   return (
     <section aria-labelledby="ens-dias">
-      <TituloSeccao id="ens-dias">Quantos dias demora a autorização<Info sobre="estes tempos">São dias de calendário, em média. Até 2022, é o tempo de decisão do Infarmed. Desde 2023, com o regulamento europeu, vai do pedido até à autorização e inclui a avaliação conjunta com os outros países e o tempo que o promotor leva a responder; por isso, os dois períodos não se comparam diretamente. O prazo do regulamento é de 106 dias. Nos ensaios só para Portugal não contam, desde 2024, as respostas do promotor nem alguns medicamentos mais complexos.</Info></TituloSeccao>
+      <TituloSeccao id="ens-dias">Quantos dias demora a autorização<Info sobre="estes tempos"><Ler>Cada linha é um ano e a bolinha está no número de dias que demorou, em média: quanto mais à direita, mais tempo. A linha a tracejado é o prazo que a lei dá.</Ler>São dias de calendário, em média. Até 2022, é o tempo de decisão do Infarmed. Desde 2023, com o regulamento europeu, vai do pedido até à autorização e inclui a avaliação conjunta com os outros países e o tempo que o promotor leva a responder; por isso, os dois períodos não se comparam diretamente. O prazo do regulamento é de 106 dias. Nos ensaios só para Portugal não contam, desde 2024, as respostas do promotor nem alguns medicamentos mais complexos.</Info></TituloSeccao>
       <div ref={caixa}>
         <svg data-denso className="ens-pista" width={W} height={l.length * H + 40} viewBox={`0 0 ${W} ${l.length * H + 40}`} role="group" aria-label="Dias até à decisão em cada ano">
           {[0, 30, 60, 90, 120].map((v) => <g key={v}><line x1={x(v)} x2={x(v)} y1={0} y2={l.length * H} /><text x={x(v)} y={l.length * H + 18} textAnchor="middle">{v}{v === 120 && W > 640 ? " dias" : ""}</text></g>)}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { Bolhas } from "@/components/seguranca/Bolhas";
 import { EmCem } from "@/components/seguranca/EmCem";
@@ -66,7 +66,7 @@ export default async function SegurancaSocial() {
         <section aria-labelledby="ss-mapas" className="ss-seccao">
           <TituloSeccao id="ss-mapas">
             Os mapas
-            <Info sobre="os mapas">Só as taxas e os valores médios, que se comparam entre concelhos de tamanhos diferentes. Os números de beneficiários estão nas páginas de cada indicador.</Info>
+            <Info sobre="os mapas"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>Só as taxas e os valores médios, que se comparam entre concelhos de tamanhos diferentes. Os números de beneficiários estão nas páginas de cada indicador.</Info>
           </TituloSeccao>
           <MapasSeguranca opcoes={taxas.map((i) => ({ id: i.id, curto: i.curto, nome: i.nome }))} />
         </section>

@@ -18,7 +18,7 @@ import { numero } from "@/lib/formato";
 import { calcularIUC, type Combustivel as CombIUC, type Norma } from "@/lib/iucCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { Fatias } from "./Fatias";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
@@ -244,7 +244,7 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
 
       {total > 0 && (
         <section className="sim-secao" aria-labelledby="sim-destino-carro">
-          <h2 id="sim-destino-carro">Para onde vai o dinheiro do carro</h2>
+          <h2 id="sim-destino-carro">Para onde vai o dinheiro do carro<Info rotulo="Como se lê este gráfico"><Ler>A barra é tudo o que se gasta com o carro num ano e cada cor é uma despesa. Quanto mais comprida, mais pesa.</Ler></Info></h2>
           <p className="sim-sub">Os {euros(total)} de um ano, por despesa.</p>
           <Fatias partes={partes} total={total} />
           {energiaAno > 0 && km ? (

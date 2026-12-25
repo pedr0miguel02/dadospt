@@ -3,7 +3,7 @@
 /** Os geossítios do inventário oficial: no mapa e numa lista que se procura pelo nome ou pelo concelho. */
 import { useEffect, useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { type Caixa, MapaZoom } from "@/components/MapaZoom";
 import { CAIXA } from "@/components/relevo/MapaTerreno";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -18,7 +18,7 @@ export function Sitios({ sitios, unidades, nomes, ilhas }: { sitios: Sitio[]; un
   const pequeno = (x: number, y: number, w: number, h: number, c: string) => <svg viewBox={`${x} ${y} ${w} ${h}`} className={c} aria-hidden="true"><path d={ilhas.d} />{ilhas.pontos.map(([i, a, b]) => <circle key={i} cx={a} cy={b} r={w / 62} data-fora={dentro.has(i) ? undefined : ""} aria-current={i === sel ? "true" : undefined} onClick={() => setSel(i)} data-dica={`${sitios[i][0]}\n${onde(sitios[i], i)}`} />)}</svg>;
   return (
     <section className="gg-seccao" aria-labelledby="gg-sitios">
-      <TituloSeccao id="gg-sitios" fonte="ICNF, inventário de geossítios; LNEG e IGME">Onde a Terra se deixa ver<Info sobre="os geossítios">Os geossítios são lugares onde a história da Terra se vê bem: uma falha, uma dobra, pegadas, uma gruta. A lista é a do inventário nacional, publicada pelo Instituto da Conservação da Natureza e das Florestas, que dá o nome e o sítio de cada um. Alguns ficam em propriedade privada.</Info></TituloSeccao>
+      <TituloSeccao id="gg-sitios" fonte="ICNF, inventário de geossítios; LNEG e IGME">Onde a Terra se deixa ver<Info sobre="os geossítios"><Ler>Cada ponto é um geossítio, um lugar onde a história da Terra se vê bem. A cor do fundo é a idade das rochas. Procure por nome ou concelho, ou toque num ponto.</Ler>Os geossítios são lugares onde a história da Terra se vê bem: uma falha, uma dobra, pegadas, uma gruta. A lista é a do inventário nacional, publicada pelo Instituto da Conservação da Natureza e das Florestas, que dá o nome e o sítio de cada um. Alguns ficam em propriedade privada.</Info></TituloSeccao>
       <div className="gg-sitios">
         <div className="gg-sitios-mapa">
           <div className="gg-sitios-ilhas">{pequeno(-918, -362, 600, 370, "gg-acores")}{pequeno(336, 408, 122, 98, "gg-madeira")}</div>

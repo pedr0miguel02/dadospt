@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AreasEmpilhadas } from "@/components/graficos/AreasEmpilhadas";
 import { MapaValores } from "@/components/graficos/MapaValores";
 import { MiniAreas } from "@/components/graficos/MiniAreas";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -56,7 +56,7 @@ function NoMapa({ anos, inicial, pais, nomes, primeiro }: { anos: number[]; inic
   const ordem = usaTaxa && fonte ? Object.values(fonte).filter((l) => (l[k] ?? -1) > (linha[k] ?? 0)).length + 1 : null;
   return (
     <section aria-labelledby="cri-mapa">
-      <TituloSeccao id="cri-mapa">{nomeCrime(cat)}, concelho a concelho, em {anos[k]}<Info sobre="estes crimes">São os crimes de que as polícias tiveram conhecimento, por queixa ou por ação própria, contados no concelho onde aconteceram. Um crime que ninguém comunicou não aparece. A taxa divide pelos residentes: nos concelhos com muitos turistas ou muita gente a trabalhar de fora, parece mais alta. {semConcelho >= 1 && <> Em {anos[k]}, {n0(semConcelho)} % dos crimes não têm concelho atribuído.</>}</Info></TituloSeccao>
+      <TituloSeccao id="cri-mapa">{nomeCrime(cat)}, concelho a concelho, em {anos[k]}<Info sobre="estes crimes"><Ler>Quanto mais escuro o concelho, mais crimes por mil habitantes. A linha segue o concelho escolhido e a tracejada o país. Na lista, a última coluna diz quanto mudou desde 2011. Troque para «Número» para ver o total em vez da taxa.</Ler>São os crimes de que as polícias tiveram conhecimento, por queixa ou por ação própria, contados no concelho onde aconteceram. Um crime que ninguém comunicou não aparece. A taxa divide pelos residentes: nos concelhos com muitos turistas ou muita gente a trabalhar de fora, parece mais alta. {semConcelho >= 1 && <> Em {anos[k]}, {n0(semConcelho)} % dos crimes não têm concelho atribuído.</>}</Info></TituloSeccao>
       <div className="cri-comandos" data-sem-imagem>
         <label><span>Crime</span><select value={cat} onChange={(e) => setCat(e.target.value)}><option value="total">Todos os crimes</option><optgroup label="Grandes grupos">{CRIMES.filter((c) => c.grupo === "grandes").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</optgroup><optgroup label="Crimes concretos">{CRIMES.filter((c) => c.grupo === "concretos").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</optgroup></select></label>
         <Seletor legenda="Medida" valor={usaTaxa ? "t" : "n"} onMudar={(v) => setMedida(v as "t" | "n")} opcoes={[{ valor: "t", rotulo: "Por mil habitantes", desligado: !comTaxa, ajuda: comTaxa ? undefined : "O INE não publica a taxa deste crime" }, { valor: "n", rotulo: "Número" }]} />
@@ -96,7 +96,7 @@ function NoPais({ anos, pais }: { anos: number[]; pais: CrimeNoConcelho }) {
   const [k, setK] = useState(anos.length - 1), [so, setSo] = useState<string | null>(null), l = CRIMES.filter((c) => c.grupo === "grandes"), an = anos.map(String), t = pais.n.total[k]!;
   return (
     <section aria-labelledby="cri-pais">
-      <TituloSeccao id="cri-pais">O país, de {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
+      <TituloSeccao id="cri-pais" ler={<>No gráfico grande, a altura de cada cor são os crimes desse grupo num ano, e a altura toda é o total. Os oito pequenos têm cada um a sua escala: servem para ver se um crime sobe ou desce, e não para comparar uns com os outros.</>}>O país, de {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
       <div className="cri-pais">
         <AreasEmpilhadas anos={an} camadas={l.map((c) => ({ chave: c.id, nome: c.nome.split(",")[0], cor: 0, fundo: c.cor, valores: pais.n[c.id] }))} atual={k} aoMudar={setK} escolhida={so} aoEscolher={setSo} formatar={n0} rotulo="Crimes registados por grande grupo" altura={360} />
         <ul><li className="cab"><span>{anos[k]}</span><b>{n0(t)}</b></li>{l.map((c) => <li key={c.id}><button type="button" aria-pressed={so === c.id} className={so && so !== c.id ? "fora" : undefined} onClick={() => setSo(so === c.id ? null : c.id)}><i style={{ background: c.cor }} /><span>{c.nome}</span><b>{n0(pais.n[c.id][k] ?? 0)}</b><small>{n1(((pais.n[c.id][k] ?? 0) / t) * 100)} %</small></button></li>)}</ul>
@@ -114,7 +114,7 @@ function Quem({ n }: { n: Nacionais }) {
   const barra = (h: number, m: number, tipo: string, nome: string) => { const t = h + m || 1; return <p className="cri-dupla" data-dica={`${nome}: ${tipo}\nMulheres: ${n0(m)} (${n1((m / t) * 100)} %)\nHomens: ${n0(h)} (${n1((h / t) * 100)} %)`}><i className="m" style={{ width: `${(m / t) * 100}%` }}><b>{n0((m / t) * 100)} %</b></i><i className="h" style={{ width: `${(h / t) * 100}%` }}><b>{n0((h / t) * 100)} %</b></i></p>; };
   return (
     <section aria-labelledby="cri-quem">
-      <TituloSeccao id="cri-quem">Quem sofre e quem é suspeito, em {anos[k]}<Info sobre="vítimas e suspeitos">São as pessoas identificadas pela PSP e pela GNR: as vítimas (lesadas ou ofendidas) e os suspeitos de as terem lesado. Um suspeito não é um culpado: só o tribunal condena.</Info></TituloSeccao>
+      <TituloSeccao id="cri-quem">Quem sofre e quem é suspeito, em {anos[k]}<Info sobre="vítimas e suspeitos"><Ler>Cada barra são todas as vítimas, ou todos os suspeitos, desse crime. A parte roxa são as mulheres e a amarela os homens.</Ler>São as pessoas identificadas pela PSP e pela GNR: as vítimas (lesadas ou ofendidas) e os suspeitos de as terem lesado. Um suspeito não é um culpado: só o tribunal condena.</Info></TituloSeccao>
       <div className="cri-comandos" data-sem-imagem><label className="cri-ano"><span>Ano</span><input type="range" min={0} max={anos.length - 1} value={k} onChange={(e) => setK(Number(e.target.value))} aria-valuetext={String(anos[k])} style={{ "--p": `${(k / (anos.length - 1)) * 100}%` } as React.CSSProperties} /><b>{anos[k]}</b></label></div>
       <p className="cri-chave"><span><i className="m" />Mulheres</span><span><i className="h" />Homens</span></p>
       <div className="cri-quem"><div className="cab"><span /><span>Vítimas</span><span>Suspeitos</span></div>{linhas.map((l) => <div key={l.nome} className="linha"><b>{l.nome}</b><div><small>{n0(l.vh + l.vm)} vítimas</small>{barra(l.vh, l.vm, "vítimas", l.nome)}</div><div><small>{n0(l.sh + l.sm)} suspeitos</small>{barra(l.sh, l.sm, "suspeitos", l.nome)}</div></div>)}</div>
@@ -130,7 +130,7 @@ function Caminho({ n, pais, anos }: { n: Nacionais; pais: CrimeNoConcelho; anos:
   ], max = l[0].v;
   return (
     <section aria-labelledby="cri-caminho">
-      <TituloSeccao id="cri-caminho">Do crime à prisão, em {a}<Info sobre="estes números">Cada quadrado tem a área do seu número. Não são as mesmas pessoas nem os mesmos casos: um crime pode ter vários suspeitos ou nenhum, um julgamento acaba muitas vezes anos depois do crime, e a maioria das condenações é a multa ou a pena suspensa. Os quadrados mostram o tamanho de cada etapa no mesmo ano.</Info></TituloSeccao>
+      <TituloSeccao id="cri-caminho">Do crime à prisão, em {a}<Info sobre="estes números"><Ler>Cada quadrado é um passo, da esquerda para a direita, e a área é o número de pessoas ou de casos. Encolhem porque nem todos os crimes têm suspeito, nem todos os suspeitos vão a julgamento, nem todos os condenados vão presos.</Ler>Cada quadrado tem a área do seu número. Não são as mesmas pessoas nem os mesmos casos: um crime pode ter vários suspeitos ou nenhum, um julgamento acaba muitas vezes anos depois do crime, e a maioria das condenações é a multa ou a pena suspensa. Os quadrados mostram o tamanho de cada etapa no mesmo ano.</Info></TituloSeccao>
       <div className="cri-caminho">{l.map((x) => <figure key={x.nome} data-dica={`${x.nome}: ${n0(x.v)}\n${x.nota}`}><div style={{ "--l": Math.sqrt(x.v / max).toFixed(3) } as React.CSSProperties}><i style={{ background: x.cor }} /></div><figcaption><b>{n0(x.v)}</b><span>{x.nome}</span><small>{x.nota}</small></figcaption></figure>)}</div>
     </section>
   );
@@ -149,7 +149,7 @@ function Prisoes({ n }: { n: Nacionais }) {
   const s = n.reclusosSituacao, W = 1160, A = 150, max = Math.max(...s.v.Total.map((v) => v ?? 0)) * 1.05, x = (i: number) => 4 + (i / (s.anos.length - 1)) * (W - 8), y = (v: number) => 8 + (1 - v / max) * (A - 8), cam = (l: (number | null)[]) => l.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v ?? 0).toFixed(1)}`).join("");
   return (
     <section aria-labelledby="cri-prisao">
-      <TituloSeccao id="cri-prisao">De cada cem reclusos, no fim de {a}<Info sobre="as prisões">Cada quadrado de cem é a população das prisões a 31 de dezembro, repartida de seis maneiras. As percentagens arredondam-se para somarem cem. O crime é só o dos condenados.</Info></TituloSeccao>
+      <TituloSeccao id="cri-prisao">De cada cem reclusos, no fim de {a}<Info sobre="as prisões"><Ler>Cada quadro é a mesma população, como se fossem cem reclusos, dividida de uma maneira diferente. Cada quadradinho é uma pessoa em cada cem. No gráfico de baixo, a mancha clara são todos os reclusos e a escura os que esperam julgamento.</Ler>Cada quadrado de cem é a população das prisões a 31 de dezembro, repartida de seis maneiras. As percentagens arredondam-se para somarem cem. O crime é só o dos condenados.</Info></TituloSeccao>
       <div className="cri-cem">{quadros.map((q) => <Cem key={q.nome} nome={q.nome} partes={q.partes} cores={C} />)}</div>
       <h3 className="cri-sub">Reclusos a 31 de dezembro, de {s.anos[0]} a {a}</h3>
       <div className="cri-linha"><svg data-denso viewBox={`0 0 ${W} ${A + 22}`} preserveAspectRatio="none" role="group" aria-label="Reclusos por ano"><path d={`${cam(s.v.Total)}L${x(s.anos.length - 1)} ${A}L${x(0)} ${A}Z`} className="t" /><path d={`${cam(s.v["Reclusas/os preventivas/os"])}L${x(s.anos.length - 1)} ${A}L${x(0)} ${A}Z`} className="p" />

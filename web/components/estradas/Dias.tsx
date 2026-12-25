@@ -3,7 +3,7 @@
 /** O ano corrente, dia a dia: cada dia é uma marca, mais escura quanto mais pessoas morreram nele. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosEstradas, dataLonga, num } from "@/lib/estradas";
 
@@ -13,7 +13,7 @@ export function Dias({ diario }: Pick<DadosEstradas, "diario">) {
   const [q, setQ] = useState(diario.ate), s = dias.get(q)!, sem = l.filter((d) => d[2] === 0).length, vm = diario.acumulado.VM, anos = vm.map((_, i) => Number(ano) - vm.length + 1 + i), maior = Math.max(...vm);
   return (
     <section className="est-dias" aria-labelledby="est-ano">
-      <TituloSeccao id="est-ano">{ano}, dia a dia<Info sobre="este calendário">São os registos diários da GNR e da PSP, em todo o país, que a ANSR publica quase todos os dias ainda sem os validar. Contam só as pessoas que morreram no local ou a caminho do hospital, por isso os números são mais baixos do que os da conta a 30 dias.</Info></TituloSeccao>
+      <TituloSeccao id="est-ano">{ano}, dia a dia<Info sobre="este calendário"><Ler>Cada quadradinho é um dia e a cor é o número de mortos na estrada: verde para nenhum e vermelho cada vez mais escuro para mais. Toque num dia para ver os acidentes dele. As barras comparam o ano até hoje com os anteriores até ao mesmo dia.</Ler>São os registos diários da GNR e da PSP, em todo o país, que a ANSR publica quase todos os dias ainda sem os validar. Contam só as pessoas que morreram no local ou a caminho do hospital, por isso os números são mais baixos do que os da conta a 30 dias.</Info></TituloSeccao>
       <div className="est-dias-corpo">
         <div className="est-dias-lado">
           <p className="est-grande"><b>{sem}</b><span>dias sem nenhuma morte na estrada, em {l.length} contados até {dataLonga(diario.ate)}</span></p>

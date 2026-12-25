@@ -288,7 +288,7 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
       </div>
       {postos && (
         <section className="cb-postos" aria-labelledby="cb-postos">
-          <TituloSeccao id="cb-postos" base="cb-titulo">Todos os postos, do mais barato ao mais caro</TituloSeccao>
+          <TituloSeccao id="cb-postos" base="cb-titulo" ler={<>Cada ponto é um posto e cada linha um distrito. Mais à esquerda, mais barato. O traço preto está no posto do meio: metade dos postos do distrito vende mais barato e metade mais caro.</>}>Todos os postos, do mais barato ao mais caro</TituloSeccao>
           <FitasPostos postos={todosComEste} comb={comb} nomeComb={nomes[comb]} classe={classe} />
           <p className="cb-nota-fitas" data-sem-imagem="">O combustível é o escolhido no totem, em cima. Os preços dos 0,5 % de postos em cada extremo ficam encostados à margem.</p>
         </section>

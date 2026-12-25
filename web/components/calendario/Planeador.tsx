@@ -18,7 +18,7 @@ import { Partilhar } from "../Partilhar";
 import { Faixa, Legenda, Semanas, type TipoDia } from "./Dias";
 import { EscolherData } from "./EscolherData";
 import { EscolhaLocal, Segmentos, useLocal, type ConcelhoOpcao } from "./Local";
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 
 const MAX_DIAS = 30;
 const MAX_PERIODOS = 6;
@@ -354,7 +354,7 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
         <section aria-labelledby="cal-pontes-p" className="cal-seccao">
           <h2 id="cal-pontes-p">
             Pontes neste período
-            <Info sobre="uma ponte">Cada ponte gasta um dia de férias e junta-o a um feriado e ao fim de semana. Para repartir as férias, escolha mais do que um período lá em cima.</Info>
+            <Info sobre="uma ponte"><Ler>Cada quadradinho é um dia seguido sem trabalho. Os aos quadradinhos são feriados, os azuis são os dias de férias que gasta e os outros são o fim de semana.</Ler>Cada ponte gasta um dia de férias e junta-o a um feriado e ao fim de semana. Para repartir as férias, escolha mais do que um período lá em cima.</Info>
           </h2>
           <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-pontes-p">
             {asPontes.map((f) => <CartaoPonte key={f.ferias[0]} f={f} descanso={descanso} passado={hoje !== null && f.ferias[0] < hoje} />)}

@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { num, partidoPE, PARTIDOS_PE, pct, type SiglaPT } from "@/lib/europeu";
 import type { ParCidades } from "@/lib/europeuDados";
@@ -22,7 +22,7 @@ export function Cidades({ pares, desde }: { pares: ParCidades[]; desde: string }
   const linhas = pares.filter((q) => q.a === p || q.b === p).map((q) => ({ o: partidoPE(q.a === p ? q.b : q.a), pe: pct(...q.pe), ar: pct(...q.ar), q })).sort((x, y) => y.pe - x.pe), maior = [...linhas].sort((x, y) => Math.abs(y.pe - y.ar) - Math.abs(x.pe - x.ar))[0];
   return (
     <section className="eur-cidades" data-fundo="ceu" aria-labelledby="eur-duas">
-      <TituloSeccao id="eur-duas" fonte="Parlamento Europeu e Assembleia da República, dados abertos">Bruxelas contra Lisboa<Info sobre="esta comparação">Para cada par de partidos, a parte das votações em que os dois votaram da mesma forma, desde {desde}, o início da legislatura na Assembleia da República. No Parlamento Europeu, a posição de um partido é a da maioria dos seus eurodeputados que votaram. Nos dois lados ficam de fora as votações em que todos votaram igual. As votações não são do mesmo género: em Bruxelas e Estrasburgo são sobretudo alterações e pontos soltos de textos negociados entre grupos de 27 países; em Lisboa são sobretudo projetos de lei e de resolução inteiros, com o Governo de um lado e a oposição do outro.</Info></TituloSeccao>
+      <TituloSeccao id="eur-duas" fonte="Parlamento Europeu e Assembleia da República, dados abertos">Bruxelas contra Lisboa<Info sobre="esta comparação"><Ler>Cada linha compara o partido escolhido com outro. A bola azul é a parte das vezes em que votaram igual em Bruxelas e a vermelha em Lisboa. Quanto mais afastadas, mais mudam de um lado para o outro.</Ler>Para cada par de partidos, a parte das votações em que os dois votaram da mesma forma, desde {desde}, o início da legislatura na Assembleia da República. No Parlamento Europeu, a posição de um partido é a da maioria dos seus eurodeputados que votaram. Nos dois lados ficam de fora as votações em que todos votaram igual. As votações não são do mesmo género: em Bruxelas e Estrasburgo são sobretudo alterações e pontos soltos de textos negociados entre grupos de 27 países; em Lisboa são sobretudo projetos de lei e de resolução inteiros, com o Governo de um lado e a oposição do outro.</Info></TituloSeccao>
       <div className="eur-escolha" role="radiogroup" aria-label="Partido" data-sem-imagem="">{ss.map((x) => <button key={x.sigla} type="button" role="radio" aria-checked={x.sigla === p} aria-label={x.nome} onClick={() => setP(x.sigla)}><Simbolo partido={x.sigla} altura={26} /></button>)}</div>
       <p className="eur-frase" aria-live="polite">A maior diferença {eu.do} é com {maior.o.o}: votam da mesma forma em <b>{Math.round(maior.pe)}&nbsp;%</b> das votações no Parlamento Europeu e em <b>{Math.round(maior.ar)}&nbsp;%</b> na Assembleia da República.</p>
       <div className="eur-eixo" aria-hidden="true" ref={ref}><span>Nunca</span><span>{L < 600 ? "Metade" : "Metade das vezes"}</span><span>Sempre</span></div>

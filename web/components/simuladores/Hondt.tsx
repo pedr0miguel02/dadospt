@@ -21,7 +21,7 @@ import type { EleicaoHondt } from "@/lib/hondt";
 import { hondt, votosEmFalta } from "@/lib/hondtCalc";
 import { identidade, ordemEspetro, partido } from "@/lib/partidos";
 
-import { Info } from "../Info";
+import { ComoLer, Info, Ler } from "../Info";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import TAMANHOS_SIMBOLOS from "@/lib/simbolosPartidos.json";
 const TEM_SIMBOLO = new Set(Object.keys(TAMANHOS_SIMBOLOS as Record<string, unknown>));
@@ -294,7 +294,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
         <div className="sim-resultado hd-resultado" aria-live="polite">
           <PartilharResultado />
           <Hemiciclo cands={candsSim} rotulo={`Assembleia da República simulada: ${candsSim.map((c) => `${c.sigla} ${c.mandatos}`).join(", ")}`} classe="hd-hemiciclo" />
-          <p className="hd-maioria">{MAIORIA} deputados para a maioria absoluta</p>
+          <p className="hd-maioria">{MAIORIA} deputados para a maioria absoluta<ComoLer>Cada ponto é um deputado, com a cor da lista que o elegeu, da esquerda para a direita. Se mudar os votos ou os círculos, os pontos mudam de cor.</ComoLer></p>
           <table className="hd-tabela">
             <thead>
               <tr><th scope="col">Lista</th><th scope="col" className="hd-num">Votos</th><th scope="col" className="hd-num">Deputados</th><th scope="col" className="hd-num">{mudou ? "Oficial" : ""}</th></tr>
@@ -315,7 +315,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
       </section>
 
       <section className="sim-secao" aria-labelledby="hd-maiorias">
-        <h2 id="hd-maiorias">As maiorias possíveis</h2>
+        <h2 id="hd-maiorias">As maiorias possíveis<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um conjunto de partidos e o comprimento são os deputados que têm juntos. O traço é a maioria, 116: só aparecem os conjuntos que lhe chegam.</Ler></Info></h2>
         <p className="sim-sub">As combinações de até três listas que somam {MAIORIA} ou mais deputados, sem listas a mais.</p>
         {maiorias.length ? (
           <ul className="hd-maiorias">

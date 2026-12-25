@@ -244,7 +244,7 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
       </div>
 
       <section className="parlamento-seccao cr-resultado" aria-labelledby="cr-titulo">
-        <TituloSeccao id="cr-titulo">{nome}</TituloSeccao>
+        <TituloSeccao id="cr-titulo" ler={<>A mancha de cima é o que todas as câmaras gastaram, ou receberam, nesta rubrica em cada ano. No mapa, quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do mais baixo ao mais alto.</>}>{nome}</TituloSeccao>
         {erro ? <p className="arv-espera">Não foi possível carregar esta rubrica.</p> : !pronto ? <p className="arv-espera">A carregar a rubrica…</p> : (
           <>
             <div className={`hc-foco ${escolha.lado === "r" ? "hc-r" : escolha.lado === "d" ? "hc-d" : "hc-i"} cr-foco`}>

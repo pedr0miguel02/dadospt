@@ -3,7 +3,7 @@
 /** Quem paga a ONU: um círculo por país, do tamanho da sua parte do orçamento, com a bandeira dentro; e a parte de Portugal ano a ano. */
 import { useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { enderecoBandeira } from "@/lib/bandeirasImagem";
 
@@ -17,7 +17,7 @@ export function Quota({ quota, paises, raio, hoje, pago, fonte }: { quota: [numb
   return (
     <section className="ou-quota" aria-labelledby="quota">
       <div className="ou-quota-texto">
-        <TituloSeccao id="quota">Quem paga a ONU<Info sobre="a quota">Cada país paga uma parte do orçamento regular da ONU conforme o tamanho da sua economia, com um máximo de 22 %. A tabela é revista de três em três anos. As missões de paz e as agências, como a UNICEF, têm contas à parte.</Info></TituloSeccao>
+        <TituloSeccao id="quota">Quem paga a ONU<Info sobre="a quota"><Ler>Cada bola é um país e a área é a parte do orçamento que paga. Toque numa para ver o valor. As barras mostram como mudou a parte de Portugal desde 1955.</Ler>Cada país paga uma parte do orçamento regular da ONU conforme o tamanho da sua economia, com um máximo de 22 %. A tabela é revista de três em três anos. As missões de paz e as agências, como a UNICEF, têm contas à parte.</Info></TituloSeccao>
         <p className="org-abre">Em {hoje} coube a Portugal {p(quota[atual][1])} % do orçamento regular{pago && <>: {pago.valor} milhões de dólares, pagos a {pago.dia}</>}. É a {paises.findIndex((x) => x.c === "PT") + 1}.ª maior parte dos {paises.length} países. {paises[0].nome} e {paises[1].nome} pagam, juntos, {Math.round(dois)} %.</p>
         <p className="ou-quota-quem" aria-live="polite"><b>{p(e.v)} %</b><span>{e.nome}, {lugar}.º lugar</span></p>
         <h3>A parte de Portugal desde {quota[0][0]}</h3>

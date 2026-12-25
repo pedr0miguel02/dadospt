@@ -22,7 +22,7 @@ export function Parada({ mapa, vista }: { mapa: { paises: { codigo: string; d: s
   return (
     <section className="nt-abertura" data-fundo="marinho" aria-labelledby="membros" ref={caixa}>
       <div className="nt-cabeca"><h1 data-sem-imagem="">Portugal na NATO</h1><p data-sem-imagem="">Um ataque a um dos países é tratado como um ataque a todos. É o artigo 5.º do tratado que Portugal assinou em Washington, a 4 de abril de 1949.</p></div>
-      <div className="nt-membros"><TituloSeccao id="membros">Doze países em 1949, trinta e dois hoje</TituloSeccao>
+      <div className="nt-membros"><TituloSeccao id="membros" ler={<>Cada bandeira sobe ao mastro no ano em que o país entrou. No mapa, acendem‑se os que já eram membros. Mova a barra para ver a aliança crescer.</>}>Doze países em 1949, trinta e dois hoje</TituloSeccao>
         <div className="nt-adesao" key={a.ano} aria-live={anda ? "off" : "polite"}><b>{quantos}</b><p><span>{a.dia}</span>{k === 0 ? "Doze países fundam a aliança." : `${a.paises.length === 1 ? "Entra" : "Entram"} ${lista(a.paises.map(artigo))}.`}</p></div>
       </div>
       <div className="nt-mapa">

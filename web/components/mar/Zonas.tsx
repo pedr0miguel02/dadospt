@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { noGlobo, num, toneladas, type Zona } from "@/lib/mar";
 
@@ -15,7 +15,7 @@ export function Zonas({ zonas, anos, globo }: { zonas: Zona[]; anos: number[]; g
   return (
     <section className="oce-zonas" data-fundo="marinho" aria-labelledby="oce-zonas">
       <div className="oce-zonas-texto">
-        <h2 id="oce-zonas">Da Terra Nova ao Índico</h2>
+        <h2 id="oce-zonas">Da Terra Nova ao Índico<Info rotulo="Como se lê este gráfico"><Ler>Cada círculo no globo é uma zona de pesca e o tamanho são as toneladas que os barcos portugueses lá apanharam. Arraste o globo para o rodar.</Ler></Info></h2>
         <p>Em {anos[k]}, os barcos portugueses apanharam {toneladas(tot)} no Atlântico e no Índico. <b>{num((casa / tot) * 100)} %</b> veio da costa do continente e dos Açores.<Info sobre="as zonas de pesca">Capturas dos barcos com bandeira portuguesa por zona de pesca, segundo o Eurostat, onde quer que descarreguem. Desde {anos[anos.length - 1] + 1}, parte das zonas é confidencial, porque lá pescam poucos barcos, e por isso o mapa acaba em {anos[anos.length - 1]}. A zona da Madeira faz parte da África ocidental nas estatísticas internacionais. O sítio de cada círculo é aproximado: cada zona é muito maior.</Info></p>
         <ol className="oce-zonas-lista">{l.map((z) => <li key={z.k}><button type="button" aria-pressed={sel === z.k} onClick={() => setSel(sel === z.k ? null : z.k)}><span>{z.nome}</span><i><u style={{ width: `${(z.t[k] / max) * 100}%` }} /></i><b>{z.t[k] ? toneladas(z.t[k]) : "0 t"}</b></button></li>)}</ol>
         <Correr anos={anos} k={k} setK={setK} />

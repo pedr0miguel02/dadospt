@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { PontosMapa } from "@/components/geologia/PontosMapa";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { num, type PontoNegro, sinal } from "@/lib/estradas";
 
@@ -15,7 +15,7 @@ export function Negros({ pontos, anos }: { pontos: PontoNegro[]; anos: number[] 
   const lista = useMemo(() => [...eleitos].sort((a, b) => pontos[b].m - pontos[a].m || pontos[b].ac - pontos[a].ac), [eleitos, pontos]), soma = (f: (p: PontoNegro) => number) => eleitos.reduce((s, i) => s + f(pontos[i]), 0), mostra = todas ? vias : vias.slice(0, 16);
   return (
     <section className="est-negros" aria-labelledby="est-pontos">
-      <TituloSeccao id="est-pontos">Os sítios onde se repete<Info sobre="os pontos negros">Um ponto negro é um troço de estrada com 200 metros, no máximo, onde num ano houve pelo menos cinco acidentes com vítimas e em que a soma dos indicadores de gravidade passa de 20. A ANSR publica-os para o Continente; a lista mais recente vai de {anos[0]} a {anos[anos.length - 1]}. O mesmo sítio pode aparecer em vários anos.</Info></TituloSeccao>
+      <TituloSeccao id="est-pontos">Os sítios onde se repete<Info sobre="os pontos negros"><Ler>Cada marca no mapa é um troço curto onde os acidentes se repetem. As placas são as estradas, com o número de pontos negros de cada uma. Escolha uma placa para os ver no mapa e na lista.</Ler>Um ponto negro é um troço de estrada com 200 metros, no máximo, onde num ano houve pelo menos cinco acidentes com vítimas e em que a soma dos indicadores de gravidade passa de 20. A ANSR publica-os para o Continente; a lista mais recente vai de {anos[0]} a {anos[anos.length - 1]}. O mesmo sítio pode aparecer em vários anos.</Info></TituloSeccao>
       <div className="est-negros-corpo">
         <PontosMapa pontos={coords} camadas={[{ id: "todos", cor: "var(--tinta-3)", r: 6, ix: pontos.map((_, i) => i), opaco: 0.45 }, { id: "eleitos", cor: "#f2593d", r: 11, ix: eleitos }]} dica={(i) => `${pontos[i].v}, km ${pontos[i].t} (${pontos[i].a})\n${pontos[i].ac} acidentes, ${pontos[i].m === 0 ? "sem mortos" : pontos[i].m === 1 ? "1 morto" : `${pontos[i].m} mortos`}`} rotulo="Mapa dos pontos negros" aoEscolher={(i) => setVia(pontos[i].v)} />
         <div>

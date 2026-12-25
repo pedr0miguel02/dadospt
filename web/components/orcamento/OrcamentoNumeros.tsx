@@ -4,7 +4,7 @@
  * A Entidade Orçamental só publica cada ano depois de o Orçamento ser promulgado: enquanto o do ano
  * da página não sai, mostra-se o último publicado, com aviso.
  */
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { numero } from "@/lib/formato";
 import { NOMES_FUNCOES, type DadosOrcamentoEstado } from "@/lib/orcamento";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -74,8 +74,7 @@ export function OrcamentoNumeros({ d, ano }: { d: DadosOrcamentoEstado; ano: num
     <section className="parlamento-seccao oe-contas" aria-labelledby="oe-contas">
       <TituloSeccao id="oe-contas">
         O Orçamento em números
-        <Info sobre="estes números">
-          O Orçamento do Estado tal como foi aprovado, publicado pela Entidade Orçamental (Direção-Geral do Orçamento). A despesa e a
+        <Info sobre="estes números"><Ler>A barra são todos os gastos do Orçamento e cada bloco é uma área. Na lista, a barra por baixo do nome é o valor e a linha à direita mostra os últimos Orçamentos. Nas colunas do fim, abaixo de zero há défice e acima há excedente.</Ler>O Orçamento do Estado tal como foi aprovado, publicado pela Entidade Orçamental (Direção-Geral do Orçamento). A despesa e a
           receita são as da Administração Central (o Estado e os serviços e fundos autónomos), consolidadas e em contabilidade pública,
           sem as operações financeiras. O saldo e a dívida das Administrações Públicas (com as regiões, as autarquias e a Segurança
           Social) estão em contabilidade nacional, a que conta para as regras europeias. São os valores previstos no Orçamento, não os

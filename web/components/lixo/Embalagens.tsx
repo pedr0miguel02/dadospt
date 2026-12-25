@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosLixo, EMBALAGENS, num, pct } from "@/lib/lixo";
 
@@ -17,7 +17,7 @@ export function Embalagens({ d }: { d: DadosLixo["embalagens"] }) {
   const [k, setK] = useState(d.anos.length - 1), t = d.pt.W1501[k], ue = d.ue.W1501[k], a = d.anos[k];
   return (
     <section className="lix-embalagens" aria-labelledby="lix-reciclar">
-      <TituloSeccao id="lix-reciclar" fonte="Eurostat">Quanto se recicla de cada embalagem<Info sobre="estas embalagens">A parte das embalagens deitadas fora em cada ano que foi reciclada, segundo o Eurostat. A linha é a meta que a União Europeia fixou para o fim de 2025. A partir de 2020 conta só o que entra mesmo na reciclagem, depois de tirar o que se perde na triagem; por isso, os valores desceram.</Info></TituloSeccao>
+      <TituloSeccao id="lix-reciclar" fonte="Eurostat">Quanto se recicla de cada embalagem<Info sobre="estas embalagens"><Ler>Cada embalagem enche‑se até à parte que foi reciclada. O tracejado é a meta: se a cor não lhe chega, a meta não está cumprida.</Ler>A parte das embalagens deitadas fora em cada ano que foi reciclada, segundo o Eurostat. A linha é a meta que a União Europeia fixou para o fim de 2025. A partir de 2020 conta só o que entra mesmo na reciclagem, depois de tirar o que se perde na triagem; por isso, os valores desceram.</Info></TituloSeccao>
       <p className="lix-entrada" aria-live="polite">Em {a}, Portugal reciclou <b>{t === null ? "–" : pct(t, 1)}</b> das embalagens{ue == null ? "" : <>; na União Europeia foram <b>{pct(ue, 1)}</b></>}. A meta para 2025 era 65&nbsp;%.</p>
       <Correr anos={d.anos} k={k} setK={setK} ms={600} />
       <ul className="lix-garrafas">{EMBALAGENS.map((e) => { const v = d.pt[e.k][k], u = d.ue[e.k][k], y = (p: number) => 146 - (Math.min(100, p) / 100) * 138; return (

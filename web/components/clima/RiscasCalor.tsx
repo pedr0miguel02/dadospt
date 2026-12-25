@@ -52,7 +52,7 @@ export function RiscasCalor({ anos, regioes, inicial }: { anos: string[]; regioe
       <div className="rc-riscas" role="img" aria-label={`Graus-dia de ${medida} por ano, de ${anos[0]} a ${anos[anos.length - 1]}, ${r.nome}`} onPointerLeave={() => setFoco({ i: anos.length - 1, m: null })}>
         {ano.map((x, i) => <span key={anos[i]} className={`rc-r${classeAno(x)}${i === foco.i ? " ativa" : ""}`} onPointerEnter={() => setFoco({ i, m: null })} onPointerDown={() => setFoco({ i, m: null })} />)}
       </div>
-      <div className="rc-anos" aria-hidden="true">{anos.map((a, i) => (Number(a) % 10 === 0 || i === anos.length - 1 ? <span key={a} style={{ left: `${((i + 0.5) / anos.length) * 100}%` }}>{a}</span> : null))}</div>
+      <div className="rc-anos" aria-hidden="true">{anos.map((a, i) => (Number(a) % 10 === 0 || i === anos.length - 1 ? <span key={a} data-perto={i > anos.length - 7 && i < anos.length - 1 ? "" : undefined} style={{ left: `${((i + 0.5) / anos.length) * 100}%` }}>{a}</span> : null))}</div>
       <p className="mc-legenda"><span>Os anos com menos {medida}</span>{(medida === "calor" ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4, 3, 2, 1, 0]).map((c) => <i key={c} className={`rc-r${c}`} />)}<span>os anos com mais {medida}</span></p>
       <div className="rc-meses" role="img" aria-label={`Graus-dia de ${medida} em cada mês`}>
         {MESES.map((nome, m) => (

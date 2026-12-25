@@ -729,7 +729,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
       <section className="hj-bloco hj-bloco-tempo" aria-labelledby="hj-tempo">
         <div className="hj-tempo-principal">
-          <TituloSeccao id="hj-tempo" base="hj-titulo">O tempo nas capitais de distrito</TituloSeccao>
+          <TituloSeccao id="hj-tempo" base="hj-titulo" ler={<>Cada barra vai da temperatura mínima à máxima do dia nessa cidade: quanto mais comprida, maior a diferença entre a noite e o dia; quanto mais à direita, mais quente.</>}>O tempo nas capitais de distrito</TituloSeccao>
           <TempoCapitais cidades={dia.tempo} />
           {pacote.agora && !desatualizado && <Agora agora={pacote.agora} />}
           <p className="hj-mais"><Link href="/meteorologia">Previsão para cinco dias e mapas</Link> <Link href="/meteorologia#mt-agora">O tempo nas estações, hora a hora</Link></p>
@@ -801,7 +801,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
       <section className="hj-quadro" aria-labelledby="hj-numeros">
         <div className="hj-quadro-cabeca">
-          <TituloSeccao id="hj-numeros" base="hj-quadro-titulo">Os números do dia</TituloSeccao>
+          <TituloSeccao id="hj-numeros" base="hj-quadro-titulo" ler={<>Cada linha é um indicador, com o valor mais recente e quanto mudou. O desenho mostra o que aconteceu nos últimos tempos.</>}>Os números do dia</TituloSeccao>
           <p>Os indicadores que as fontes atualizam todos os dias úteis ou todas as semanas, com o valor mais recente e a variação face ao anterior.</p>
         </div>
         <ul className="hj-numeros">
@@ -813,7 +813,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
         <div className="hj-recursos">
           {pacote.combustiveis && (
             <section id="hj-combustiveis" aria-labelledby="hj-combustiveis-t">
-              <TituloSeccao id="hj-combustiveis-t" base="hj-titulo-coluna">Combustíveis nos postos</TituloSeccao>
+              <TituloSeccao id="hj-combustiveis-t" base="hj-titulo-coluna" ler={<>Cada coluna é um preço, do mais barato, à esquerda, ao mais caro, e a altura é o número de postos que o praticam. A verde estão os mais baratos.</>}>Combustíveis nos postos</TituloSeccao>
               <Combustiveis c={pacote.combustiveis} />
               <p className="hj-nota">Os preços que cada posto comunicou à DGEG nos últimos 30 dias. As barras contam os postos em cada cêntimo; a primeira é a dos mais baratos.</p>
               <p className="hj-mais"><Link href="/combustiveis">Os postos perto de si</Link></p>
@@ -821,7 +821,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           )}
           {pacote.albufeiras && (
             <section id="hj-agua" aria-labelledby="hj-agua-t">
-              <TituloSeccao id="hj-agua-t" base="hj-titulo-coluna">Água nas albufeiras</TituloSeccao>
+              <TituloSeccao id="hj-agua-t" base="hj-titulo-coluna" ler={<>A altura da água é a parte cheia de todas as albufeiras juntas. O tracejado é o nível de há um ano.</>}>Água nas albufeiras</TituloSeccao>
               <Albufeiras a={pacote.albufeiras} />
               <p className="hj-mais"><Link href="/albufeiras">Bacia a bacia</Link></p>
             </section>
@@ -883,7 +883,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
 
           {pacote.diario && (
             <section aria-labelledby="hj-diario">
-              <TituloSeccao id="hj-diario" base="hj-titulo-coluna">No Diário da República</TituloSeccao>
+              <TituloSeccao id="hj-diario" base="hj-titulo-coluna" ler={<>A barra são os diplomas publicados nesse dia e cada cor é um tipo.</>}>No Diário da República</TituloSeccao>
               <p>
                 {pacote.diario.data === diaId ? "Hoje" : maiuscula(dataExtensa(pacote.diario.data).replace(/-feira/, ""))}, na 1.ª série:{" "}
                 {pacote.diario.grupos.map((g, k) => (

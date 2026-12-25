@@ -3,7 +3,7 @@
 /** O rendimento por habitante de Portugal desde 1530, em percentagem do de outro país: quando esteve perto e quando ficou para trás. */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { num, relativo } from "@/lib/historia";
@@ -19,7 +19,7 @@ export function Riqueza({ series }: { series: Record<string, [number, number][]>
   const mexe = (e: React.PointerEvent) => { const r = e.currentTarget.getBoundingClientRect(), a = 1530 + ((e.clientX - r.left) / r.width) * 492; let k = 0; lisos.forEach((x, j) => { if (Math.abs(x.a - a) < Math.abs(lisos[k].a - a)) k = j; }); setI(k); };
   return (
     <section className="hh-seccao" aria-labelledby="hh-riqueza">
-      <TituloSeccao id="hh-riqueza" fonte="Projeto Maddison, Universidade de Groningen">Cinco séculos de carteira<Info sobre="estes valores">PIB por habitante, em dólares internacionais de 2011, da base de dados do projeto Maddison, da Universidade de Groningen. Até ao século XIX são reconstruções feitas por historiadores a partir de salários, preços e colheitas, e valem como ordem de grandeza. Até 1950, a linha é a média dos onze anos à volta de cada ano; daí em diante, o valor do próprio ano.</Info></TituloSeccao>
+      <TituloSeccao id="hh-riqueza" fonte="Projeto Maddison, Universidade de Groningen">Cinco séculos de carteira<Info sobre="estes valores"><Ler>A altura é a riqueza de cada português comparada com a de quem vivia no outro país. A linha de cima são os 100 %, onde seriam iguais: quanto mais longe dela, mais pobre era Portugal em comparação.</Ler>PIB por habitante, em dólares internacionais de 2011, da base de dados do projeto Maddison, da Universidade de Groningen. Até ao século XIX são reconstruções feitas por historiadores a partir de salários, preços e colheitas, e valem como ordem de grandeza. Até 1950, a linha é a média dos onze anos à volta de cada ano; daí em diante, o valor do próprio ano.</Info></TituloSeccao>
       <Seletor legenda="Portugal comparado com" valor={p} onMudar={(v) => { setP(v); setI(null); }} opcoes={Object.entries(PAISES).map(([valor, [rotulo]]) => ({ valor, rotulo, curto: valor === "GBR" ? "R. Unido" : valor === "NLD" ? "P. Baixos" : undefined }))} />
       <p className="hh-frase" aria-live="polite">Em <b>{q.a}</b>, o rendimento por habitante em Portugal era <b>{num(q.m)} %</b> do que havia {PAISES[p][1]}.</p>
       <div className="hh-riqueza" ref={ref} onPointerMove={mexe} onPointerDown={mexe} onPointerLeave={() => setI(null)}>

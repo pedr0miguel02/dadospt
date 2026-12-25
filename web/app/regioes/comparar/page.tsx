@@ -29,7 +29,7 @@ export default async function PaginaCompararRegioes() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="comparar" tamanho={72} classe="tema-icone" />
+          <IconeTema tema="comparar-territorios" tamanho={72} classe="tema-icone" />
           <h1>Comparar regiões</h1>
           <p className="tema-resumo">
             Duas, três ou quatro sub-{"\u2060"}regiões (NUTS III, a divisão de 2024) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada uma e o valor do país.

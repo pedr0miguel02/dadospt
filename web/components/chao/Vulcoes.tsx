@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { type Erupcao, num } from "@/lib/chao";
 import { useLargura } from "@/lib/useLargura";
 
@@ -20,7 +20,7 @@ export function Vulcoes({ vulcoes, erupcoes }: { vulcoes: Record<string, [number
   const q = fila.findIndex((v) => v.n === e[0]), qx = (q + 0.5) * passo, qy = e[4] ? mar + (fila[q].h > 0 ? 4 : 16) : mar - alt(fila[q].h), forca = 0.62 + (e[3] ?? 1) * 0.16, sx = e[4] && fila[q].h > 0 ? qx + passo * 0.44 : qx, contagem = l.filter((x) => x[0] === e[0]).length;
   return (
     <section className="gg-vulcoes" data-fundo="marinho" aria-labelledby="gg-vulcoes">
-      <div className="gg-vulcoes-topo"><h2 id="gg-vulcoes">Os vulcões que ainda falam</h2>
+      <div className="gg-vulcoes-topo"><h2 id="gg-vulcoes">Os vulcões que ainda falam<Info rotulo="Como se lê este gráfico"><Ler>Cada monte é um vulcão dos Açores, de oeste para leste. Na régua, cada ponto é uma erupção: mova a barra ou toque num ponto para ver qual foi. O vulcão em erupção acende‑se.</Ler></Info></h2>
         <div className="gg-vulcoes-frase" aria-live="polite"><p><b>{e[1]}</b></p><p>{e[0].startsWith("Banco") ? e[0] : ONDE[e[0]] ? `${e[0]}, em ${ONDE[e[0]]}` : e[0]}{e[4] ? ": erupção no fundo do mar" : ""}{e[5] ? `${e[4] ? ", " : ": "}${e[5]}` : ""}. {e[2] && e[2] !== e[1] ? `Durou até ${e[2]}. ` : ""}{e[3] !== null ? `Explosividade ${ordinal[e[3]]}. ` : ""}{contagem > 1 ? `É uma das ${contagem} deste vulcão desde o povoamento.` : ""}<Info sobre="as erupções">Erupções confirmadas nos Açores desde 1439, quando o rei autorizou o povoamento, segundo o Programa Global de Vulcanismo da Smithsonian Institution, que reúne os registos históricos e as datações. As mais antigas têm datas aproximadas. A explosividade é o índice internacional, de 0 a 8. Os vulcões estão em fila de oeste para leste, com a altura proporcional à altitude do cimo. Os que não entram em erupção há mais tempo, como os das Flores, da Graciosa e da Madeira, não aparecem.</Info></p></div></div>
       <div className="gg-ilhas" ref={ref}>
         <svg width={L} height={H} role="img" aria-label={`Vulcões dos Açores: ${fila.map((v) => v.n).join(", ")}`}>

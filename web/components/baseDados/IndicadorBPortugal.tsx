@@ -179,7 +179,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
 
         {copia && vistas && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao">Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
             <Explorador key={serie} vistas={vistas} eventos={EVENTOS} endereco={false} tituloGrupo={grupo?.nome ?? ind.nome} />
           </section>
         )}

@@ -5,7 +5,7 @@ import Link from "@/components/Ligacao";
 import { Analise } from "@/components/Analise";
 import { Retrato } from "@/components/europa/Retrato";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { Bandeira } from "@/components/mundo/Bandeira";
 import { nome, ordenar } from "@/components/mundo/comum";
@@ -84,7 +84,7 @@ export default function Mundo() {
         <section className="europa-retrato" aria-labelledby="mundo-retrato">
           <TituloSeccao id="mundo-retrato">
             Onde Portugal se destaca
-            <Info sobre="o retrato">Cada ponto é um indicador do Banco Mundial com um lado melhor e o lugar de Portugal entre todos os países com valor, do pior para o melhor. Escolha um ponto para abrir o indicador. Os indicadores sem um lado melhor, como a população ou a floresta, ficam de fora.</Info>
+            <Info sobre="o retrato"><Ler>Cada ponto é um indicador, no lugar que Portugal tem entre todos os países: à direita, a verde, entre os melhores; à esquerda, a vermelho, entre os piores. Toque num para ver qual é.</Ler>Cada ponto é um indicador do Banco Mundial com um lado melhor e o lugar de Portugal entre todos os países com valor, do pior para o melhor. Escolha um ponto para abrir o indicador. Os indicadores sem um lado melhor, como a população ou a floresta, ficam de fora.</Info>
           </TituloSeccao>
           <Retrato pontos={retratoMundo(leves)} temas={TEMAS_MUNDO.map((t) => ({ ...t, icone: { economia: "economia", pessoas: "populacao", estado: "saude", ambiente: "energia-e-ambiente" }[t.id] }))} mundo />
           <Analise itens={analiseMundo(leves)} />

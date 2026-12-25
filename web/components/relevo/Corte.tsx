@@ -3,7 +3,7 @@
 /** Um corte à escolha: puxam-se as duas pontas de uma linha no mapa e vê-se o terreno que ela atravessa, com o nome dos cumes por onde passa. */
 import { useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { CAIXA, MapaTerreno, usePais } from "@/components/relevo/MapaTerreno";
 import { corAltitude, metros, rgb } from "@/lib/relevo";
@@ -54,7 +54,7 @@ export function Corte() {
   const ponto = (v: number) => rgb(corAltitude(Math.max(1, v)));
   return (
     <section className="rl-corte" aria-labelledby="rl-corte" ref={seccao}>
-      <TituloSeccao id="rl-corte">Corte o país por onde quiser<Info sobre="este corte">As altitudes são as do modelo europeu Copernicus, em quadrados de 750 metros, e por isso os cumes saem um pouco mais baixos no desenho do que na realidade. Os nomes e as altitudes escritas são os dos vértices geodésicos e dos pontos cotados da Direção-Geral do Território a menos de 2,5 quilómetros da linha. As alturas estão muito aumentadas em relação às distâncias.</Info></TituloSeccao>
+      <TituloSeccao id="rl-corte">Corte o país por onde quiser<Info sobre="este corte"><Ler>Puxe os pontos A e B no mapa. O desenho ao lado é o terreno entre os dois, visto de lado: os altos são as serras. A altura está exagerada em relação ao comprimento, para se ver.</Ler>As altitudes são as do modelo europeu Copernicus, em quadrados de 750 metros, e por isso os cumes saem um pouco mais baixos no desenho do que na realidade. Os nomes e as altitudes escritas são os dos vértices geodésicos e dos pontos cotados da Direção-Geral do Território a menos de 2,5 quilómetros da linha. As alturas estão muito aumentadas em relação às distâncias.</Info></TituloSeccao>
       <div className="rl-corte-grelha">
         <div className="rl-corte-mapa">
           <MapaTerreno pais={pais} />

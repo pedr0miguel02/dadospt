@@ -1,4 +1,4 @@
-"""Todas as votações da ONU: a Assembleia Geral e o Conselho de Segurança, desde 1946 (página /onu/votacoes).
+"""Todas as votações da ONU: a Assembleia Geral e o Conselho de Segurança, desde 1946 (página /onu).
 
 Assembleia Geral: o ficheiro que a Biblioteca Dag Hammarskjöld, da ONU, publica e atualiza cerca de três vezes por
 ano, com o voto de cada país em cada resolução adotada por votação registada (as adotadas por consenso não têm

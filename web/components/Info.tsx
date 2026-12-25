@@ -10,13 +10,25 @@
  * para nenhuma caixa o cortar): abre por baixo do ícone, encosta-se à margem quando não cabe e, sem
  * espaço por baixo, abre por cima.
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Children, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-export function Info({ children, sobre, classe = "" }: {
+/** A parte do balão que diz como se lê o gráfico, antes das notas sobre os dados. */
+export function Ler({ children }: { children: React.ReactNode }) {
+  return <span className="info-ler"><b>Como se lê</b>{children}</span>;
+}
+
+/** O «i» de um gráfico que não tem título próprio: só a explicação de como se lê. */
+export function ComoLer({ children }: { children: React.ReactNode }) {
+  return <Info rotulo="Como se lê este gráfico"><Ler>{children}</Ler></Info>;
+}
+
+export function Info({ children, sobre, rotulo, classe = "" }: {
   children: React.ReactNode;
   /** O que o ícone explica (para o nome do botão: "O que é …?"). */
   sobre?: string;
+  /** O nome do botão, quando «O que é …?» não serve. */
+  rotulo?: string;
   classe?: string;
 }) {
   const id = useId();
@@ -76,7 +88,7 @@ export function Info({ children, sobre, classe = "" }: {
         ref={botao}
         type="button"
         className="info-botao"
-        aria-label={sobre ? `O que é ${sobre}?` : "Mais informação"}
+        aria-label={rotulo ? rotulo : sobre ? `O que é ${sobre}?` : "Mais informação"}
         aria-describedby={id}
         aria-expanded={aberto}
         onFocus={() => setAberto(true)}
@@ -97,6 +109,7 @@ export function Info({ children, sobre, classe = "" }: {
       {montado && createPortal(
         <span
           ref={balao}
+          data-notas={Children.count(children) > 1 ? "" : undefined}
           id={id}
           role="tooltip"
           className="info-balao"

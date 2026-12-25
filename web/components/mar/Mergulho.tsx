@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosMar, num, type Parte, PARTES } from "@/lib/mar";
@@ -39,7 +39,7 @@ export function Mergulho({ d, marcos }: { d: DadosMar; /** [nome, profundidade] 
   const sx = Math.min(L - 52 * ts, Math.max(L * (estreito ? 0.84 : 0.78), X(abaixo) + 74 * ts)), visiveis = marcos.filter(([, m]) => m <= max && (!estreito || m < 4000));
   return (
     <section className="oce-seccao" aria-labelledby="oce-mergulho">
-      <TituloSeccao id="oce-mergulho" fonte="Instituto Hidrográfico e DGRM">Um mergulho até ao fundo<Info sobre="este desenho">O chão mostra todo o fundo do mar português, arrumado do mais raso, à esquerda, para o mais fundo, à direita. Se metade do desenho tem o chão abaixo de uma certa profundidade, metade do mar é mais fundo do que isso. As profundidades são as do modelo do Instituto Hidrográfico. A pressão aumenta perto de uma atmosfera a cada dez metros.</Info></TituloSeccao>
+      <TituloSeccao id="oce-mergulho" fonte="Instituto Hidrográfico e DGRM">Um mergulho até ao fundo<Info sobre="este desenho"><Ler>O chão mostra todo o fundo do mar português, arrumado do mais raso, à esquerda, para o mais fundo, à direita. Se metade do desenho tem o chão abaixo de uma certa profundidade, metade do mar é mais fundo do que isso. As profundidades são as do modelo do Instituto Hidrográfico. A pressão aumenta perto de uma atmosfera a cada dez metros.</Ler></Info></TituloSeccao>
       <div className="oce-mergulho-topo"><p>Arraste o submarino para baixo e para cima.</p><Seletor legenda="Mar" valor={parte} onMudar={(x) => { setParte(x as Parte | "tudo"); }} opcoes={[{ valor: "tudo", rotulo: "Todo" }, ...PARTES.map((x) => ({ valor: x.k, rotulo: x.nome }))]} /></div>
       <div className="oce-coluna" ref={ref} style={{ height: H }} data-sem-gesto
         onPointerDown={(e) => { arrasta.current = true; e.currentTarget.setPointerCapture(e.pointerId); noEcra(e); }} onPointerMove={(e) => { if (arrasta.current) noEcra(e); }} onPointerUp={() => { arrasta.current = false; }} onPointerCancel={() => { arrasta.current = false; }}>

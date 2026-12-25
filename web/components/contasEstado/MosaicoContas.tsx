@@ -3,6 +3,7 @@
 /** Um ano das contas do Estado em azulejos de mil milhões de euros: o que gastou ou o que recebeu, com a legenda por baixo. */
 import { useMemo, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import { LegendaMosaico, Mosaico, type ParteMosaico } from "@/components/graficos/Mosaico";
 import { Seletor } from "@/components/Seletor";
 import type { DadosContas } from "@/lib/contasEstadoTipos";
@@ -29,7 +30,7 @@ export function MosaicoContas({ dados, k, titulo: Titulo = "h2", aoEscolher, chi
   return (
     <div className="mzc">
       <header className="mzc-topo">
-        <Titulo className="mzc-titulo">Cada azulejo são mil milhões de euros</Titulo>
+        <Titulo className="mzc-titulo">Cada azulejo são mil milhões de euros<Info rotulo="Como se lê este gráfico"><Ler>Cada azulejo são mil milhões de euros e cada cor é uma área em que o Estado gastou. Quanto mais azulejos de uma cor, mais dinheiro foi para aí. No botão, troque o que se gastou pelo que se recebeu.</Ler></Info></Titulo>
         <div>
           <p>Os {numero(total, 1)} mil milhões que o Estado {lado} em {ano}.{lugares !== undefined && <> O quadro tem sempre os azulejos do ano mais alto; os apagados estão por encher.</>}</p>
           <Seletor legenda="" valor={lado} onMudar={(v) => { setLado(v as "gastou" | "recebeu"); setEm(null); }} opcoes={[{ valor: "gastou", rotulo: "Gastou" }, { valor: "recebeu", rotulo: "Recebeu" }]} />

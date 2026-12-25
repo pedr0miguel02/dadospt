@@ -10,7 +10,7 @@ import { BandeiraPais } from "@/components/BandeiraPais";
 import { AreasEmpilhadas, type Camada } from "@/components/graficos/AreasEmpilhadas";
 import { Circular } from "@/components/graficos/Circular";
 import { Colunas3D } from "@/components/graficos/Colunas3D";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosEletricidade, FONTES_ELETRICAS, type FonteEletrica, type Mensal } from "@/lib/eletricidadeTipos";
@@ -135,7 +135,7 @@ function Matriz({ dados, fontes, k, aoMudar }: { dados: DadosEletricidade; fonte
   const tom = (x: number) => { const u = (x - lo) / (hi - lo || 1); return u < 0.6 ? 6 + u * 88 : 67 + (u - 0.6) * 82; };
   return (
     <section aria-labelledby="elt-meses">
-      <TituloSeccao id="elt-meses">O peso {PESO[id]}, mês a mês desde {anos[0]}<Info sobre="os quadrados">Cada quadrado é um mês: o peso da fonte na eletricidade produzida em Portugal. Quanto mais escuro, maior o peso. Carregue num quadrado para ver esse mês em cima.</Info></TituloSeccao>
+      <TituloSeccao id="elt-meses">O peso {PESO[id]}, mês a mês desde {anos[0]}<Info sobre="os quadrados"><Ler>Cada quadrado é um mês: o peso da fonte na eletricidade produzida em Portugal. Quanto mais escuro, maior o peso. Carregue num quadrado para ver esse mês em cima.</Ler></Info></TituloSeccao>
       <div className="elt-escolha" role="radiogroup" aria-label="Fonte">
         {opcoes.map((x) => <button key={x.id} type="button" role="radio" aria-checked={x.id === id} style={{ "--c": x.cor } as React.CSSProperties} onClick={() => setId(x.id)}><i />{x.nome}</button>)}
       </div>
@@ -169,7 +169,7 @@ function Relevo({ dados, k, aoMudar }: { dados: DadosEletricidade; k: number; ao
   const topo = v.reduce<number>((m, x, i) => ((x ?? -1) > (v[m] ?? -1) ? i : m), 0), mes = dados.meses[topo], antigo = dados.meses.findIndex((m) => m.slice(5) === mes.slice(5)), escolhidoMes = dados.meses[k], sel: [number, number] = [anos.indexOf(escolhidoMes.slice(0, 4)), Number(escolhidoMes.slice(5)) - 1];
   return (
     <section className="c3d-seccao" aria-labelledby="elt-relevo">
-      <TituloSeccao id="elt-relevo">{COMECO[id]}, mês a mês e ano a ano<Info sobre="estas colunas">Cada coluna é um mês, e a altura é a eletricidade produzida em Portugal com esta fonte, em gigawatts-hora. Num lado estão os meses e no outro os anos: de lado vê-se a estação do ano, de frente vê-se o que mudou de um ano para o outro. Arraste para rodar; carregue numa coluna para escolher o mês em toda a página.</Info></TituloSeccao>
+      <TituloSeccao id="elt-relevo">{COMECO[id]}, mês a mês e ano a ano<Info sobre="estas colunas"><Ler>Cada coluna é um mês, e a altura é a eletricidade produzida em Portugal com esta fonte, em gigawatts-hora. Num lado estão os meses e no outro os anos: de lado vê-se a estação do ano, de frente vê-se o que mudou de um ano para o outro. Arraste para rodar; carregue numa coluna para escolher o mês em toda a página.</Ler></Info></TituloSeccao>
       <div className="elt-escolha" role="radiogroup" aria-label="Fonte">{FONTES_ELETRICAS.filter((f) => TONS[f.id] && dados.gwh[f.id]).map((f) => <button key={f.id} type="button" role="radio" aria-checked={f.id === id} style={{ "--c": f.cor } as React.CSSProperties} onClick={() => setId(f.id)}><i />{f.nome}</button>)}</div>
       <p className="c3d-frase">O mês mais alto foi <b>{longo(mes)}</b>, com <b>{n0(v[topo] ?? 0)}&nbsp;GWh</b>.{antigo !== topo && v[antigo] !== null && <> Em {longo(dados.meses[antigo])} foram <b>{n0(v[antigo] ?? 0)}</b>.</>}</p>
       <Colunas3D linhas={anos} colunas={CURTOS} valores={valores} cores={TONS[id]} realce={id === "RA400" ? "#1764f2" : "#ffc72e"} escolhida={sel} aoEscolher={(l, c) => { const i = onde.get(chave(l, c)); if (i !== undefined) aoMudar(i); }} formatar={(x) => `${n0(x)}\u00a0GWh`} nome={(l, c) => `${MESES[c]} de ${anos[l]}`} rotulo={`${COMECO[id]}: eletricidade produzida em cada mês desde ${anos[0]}. O mês mais alto foi ${longo(mes)}, com ${n0(v[topo] ?? 0)} GWh.`} />
@@ -193,7 +193,7 @@ function Estacoes({ dados, fontes, k }: { dados: DadosEletricidade; fontes: Font
   };
   return (
     <section aria-labelledby="elt-estacoes">
-      <TituloSeccao id="elt-estacoes">O ano de {ano}, fonte a fonte<Info sobre="as linhas">Uma linha por ano, de janeiro a dezembro, em gigawatts-hora e na mesma escala nos quatro quadros. A linha forte é o ano escolhido.</Info></TituloSeccao>
+      <TituloSeccao id="elt-estacoes">O ano de {ano}, fonte a fonte<Info sobre="as linhas"><Ler>Cada quadro é uma fonte de eletricidade, de janeiro a dezembro. A linha forte é o ano escolhido e as claras são os outros anos: se a forte vai por cima, produziu‑se mais do que era costume.</Ler>Uma linha por ano, de janeiro a dezembro, em gigawatts-hora e na mesma escala nos quatro quadros. A linha forte é o ano escolhido.</Info></TituloSeccao>
       <ul className="elt-anos" onPointerLeave={() => setSobre(null)}>
         {anos.map((a) => <li key={a}><button type="button" aria-pressed={a === ano} onPointerEnter={(e) => { if (e.pointerType === "mouse") setSobre(a); }} onClick={() => setSobre(a)}>{a}</button></li>)}
       </ul>
@@ -235,7 +235,7 @@ function Paises({ dados, nomes }: { dados: DadosEletricidade; nomes: Record<stri
   const legenda = FONTES_ELETRICAS.filter((f) => f.id !== "RA500_5160" && f.id !== "X9900" && l.some((p) => (p.v[f.id]?.[j] ?? 0) > 0.5));
   return (
     <section aria-labelledby="elt-paises">
-      <TituloSeccao id="elt-paises">O peso {PESO[por]} nos 27, em {longo(meses[j])}</TituloSeccao>
+      <TituloSeccao id="elt-paises" ler={<>Cada barra é toda a eletricidade produzida num país nesse mês, dividida pelas fontes. As renováveis vêm primeiro, a cores mais vivas; as claras são o nuclear, o gás e o carvão. O número é a parte das renováveis.</>}>O peso {PESO[por]} nos 27, em {longo(meses[j])}</TituloSeccao>
       <div className="elt-comandos">
         <Seletor legenda="Ordenar por" valor={por} onMudar={setPor} opcoes={ORDENS.map(([valor, rotulo]) => ({ valor, rotulo }))} />
         <label className="elt-escolhe-mes">Mês <select value={j} onChange={(e) => setJ(Number(e.target.value))}>{meses.map((m, i) => (comDados[i] >= 15 ? <option key={m} value={i}>{longo(m)}{comDados[i] < 28 ? ` (${comDados[i] - (typeof valores.EU?.RA000?.[i] === "number" ? 1 : 0)} países)` : ""}</option> : null)).reverse()}</select></label>
@@ -270,7 +270,7 @@ function Trocas({ dados, k, aoMudar }: { dados: DadosEletricidade; k: number; ao
   const ir = (ev: React.PointerEvent<SVGSVGElement>) => { const r = ev.currentTarget.getBoundingClientRect(); aoMudar(Math.max(0, Math.min(n - 1, Math.floor(((ev.clientX - r.left) / r.width) * n)))); };
   return (
     <section aria-labelledby="elt-trocas">
-      <TituloSeccao id="elt-trocas">O que se compra e vende a Espanha<Info sobre="as trocas">A rede portuguesa só tem ligações a Espanha: é por aí que a eletricidade entra e sai. O consumo é a eletricidade que ficou disponível no mercado interno.</Info></TituloSeccao>
+      <TituloSeccao id="elt-trocas">O que se compra e vende a Espanha<Info sobre="as trocas"><Ler>Cada coluna é um mês. Para cima está o que se comprou a Espanha e para baixo o que se vendeu. Se a parte de cima é maior, Portugal comprou mais do que vendeu nesse mês.</Ler>A rede portuguesa só tem ligações a Espanha: é por aí que a eletricidade entra e sai. O consumo é a eletricidade que ficou disponível no mercado interno.</Info></TituloSeccao>
       <p className="elt-trocas-frase" aria-live="polite">
         Em {longo(dados.meses[k])}, entraram <b className="im">{n0(i)}&nbsp;GWh</b> e saíram <b className="ex">{n0(e)}&nbsp;GWh</b>: Portugal {saldo >= 0 ? "comprou" : "vendeu"} mais {n0(Math.abs(saldo))}&nbsp;GWh do que {saldo >= 0 ? "vendeu" : "comprou"}. Consumiram-se {n0(c)}&nbsp;GWh.
       </p>

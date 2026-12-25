@@ -18,7 +18,7 @@ import { numero } from "@/lib/formato";
 import type { DadosDiaFiscal } from "@/lib/simuladores";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { ComoLer, Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 
@@ -295,7 +295,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
 
       {temValor && (
         <section className="sim-secao" aria-labelledby="dia-ano">
-          <h2 id="dia-ano">O meu ano, dia a dia</h2>
+          <h2 id="dia-ano">O meu ano, dia a dia<Info rotulo="Como se lê este gráfico"><Ler>Cada quadradinho é um dia do ano. Os coloridos são os dias em que se trabalha só para pagar cada imposto, por ordem; os cinzentos são os que ficam para si. O que tem contorno é o dia médio do país.</Ler></Info></h2>
           <p className="sim-sub">
             Cada quadrado é um dia. Os dias coloridos pagam os impostos e as contribuições, pela ordem da lista; os outros são meus.
             {diaPais !== null && dados.cargaFiscal && (
@@ -334,6 +334,7 @@ function DiaDeTrabalho({ r, fracao, ativa }: { r: ParteDia[]; fracao: number; at
     <div className="dia-horas">
       <p className="sim-grande-nota">
         Num dia de trabalho de 8 horas, as primeiras <strong>{horasMinutos(horas)}</strong> são para o Estado.
+        <ComoLer>A barra é um dia de oito horas e cada risca branca é uma hora. As cores são os impostos, com a chave na lista de baixo; o cinzento é o que ganha para si.</ComoLer>
       </p>
       <div className="dia-horas-barra" aria-hidden="true" data-ativa={ativa ?? undefined}>
         {r.map((p) => (

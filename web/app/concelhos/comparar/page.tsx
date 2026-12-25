@@ -29,7 +29,7 @@ export default async function PaginaCompararConcelhos() {
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="comparar" tamanho={72} classe="tema-icone" />
+          <IconeTema tema="comparar-territorios" tamanho={72} classe="tema-icone" />
           <h1>Comparar concelhos</h1>
           <p className="tema-resumo">
             Dois, três ou quatro concelhos lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.

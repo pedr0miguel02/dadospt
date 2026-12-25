@@ -19,7 +19,7 @@ export function Pista({ meses, porMes, fonte }: { meses: string[]; porMes: numbe
   const nome = (i: number) => `${MESES[+meses[i].slice(5) - 1]} de ${meses[i].slice(0, 4)}`, antes = k >= 12 ? porMes[k - 12] : null;
   return (
     <section className="vo-pista" data-fundo="marinho" aria-labelledby="vo-pista">
-      <TituloSeccao id="vo-pista">As luzes da pista</TituloSeccao>
+      <TituloSeccao id="vo-pista" ler={<>Cada luz é um mês: as colunas são os anos e as linhas os meses. Quanto maior e mais forte a luz, mais passageiros passaram pelos aeroportos. As luzes apagadas de 2020 e 2021 são as da pandemia.</>}>As luzes da pista</TituloSeccao>
       <p className="vo-abre">Cada luz é um mês, do tamanho de quantos passageiros passaram pelos aeroportos portugueses.</p>
       <p className="vo-mes" aria-live="polite"><b>{n0(porMes[k])}</b> passageiros em {nome(k)}{antes ? <>, {porMes[k] >= antes ? "mais" : "menos"} {Math.abs(Math.round((porMes[k] / antes - 1) * 100)).toLocaleString("pt-PT")}&nbsp;% do que um ano antes</> : null}</p>
       <div ref={caixa} data-visto={visto ? "" : undefined}><div ref={ref}>

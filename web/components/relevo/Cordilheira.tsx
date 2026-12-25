@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { corAltitude, metros, rgb } from "@/lib/relevo";
 
@@ -23,7 +23,7 @@ export function Cordilheira({ montes }: { montes: Monte[] }) {
   const ordem = montes.map((m, i) => ({ m, i })).sort((a, b) => b.m.h - a.m.h);
   return (
     <section className="rl-montes" aria-labelledby="rl-montes">
-      <TituloSeccao id="rl-montes">Todas as serras numa cordilheira<Info sobre="esta cordilheira">A silhueta de cada serra vista de sul, com 26 quilómetros de largura, tirada do modelo de altitudes europeu Copernicus. Estão lado a lado de norte para sul, à mesma escala, com as alturas aumentadas em relação às larguras. As altitudes escritas são as dos vértices geodésicos da Direção-Geral do Território; as do Gerês e de Montesinho, do Turismo de Portugal; as dos Açores, do Serviço Regional de Estatística; e a da Madeira, da Direção Regional de Estatística. A do Porto Santo vem do modelo.</Info></TituloSeccao>
+      <TituloSeccao id="rl-montes">Todas as serras numa cordilheira<Info sobre="esta cordilheira"><Ler>São as serras vistas de sul, umas ao lado das outras, de norte para sul e à mesma escala. Quanto mais alto o cume, maior a altitude. Ande para o lado para as ver todas.</Ler>A silhueta de cada serra vista de sul, com 26 quilómetros de largura, tirada do modelo de altitudes europeu Copernicus. Estão lado a lado de norte para sul, à mesma escala, com as alturas aumentadas em relação às larguras. As altitudes escritas são as dos vértices geodésicos da Direção-Geral do Território; as do Gerês e de Montesinho, do Turismo de Portugal; as dos Açores, do Serviço Regional de Estatística; e a da Madeira, da Direção Regional de Estatística. A do Porto Santo vem do modelo.</Info></TituloSeccao>
       <div className="rl-montes-topo"><p>De Montesinho ao Caldeirão e, depois do mar, as ilhas. Tudo à mesma escala.</p><div data-sem-imagem=""><button type="button" aria-label="Andar para trás" disabled={fim === "inicio"} onClick={() => andar(-1)}><svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" aria-label="Andar para a frente" disabled={fim === "fim"} onClick={() => andar(1)}><svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div></div>
       <div className="rl-pista" data-imagem-vista="" ref={pista} onScroll={andou} tabIndex={0} role="group" aria-label="As serras de norte para sul e as ilhas. Percorre-se para o lado."
         onPointerDown={(e) => { if (e.pointerType === "mouse") { rato.current = { x: e.clientX, s: e.currentTarget.scrollLeft }; e.currentTarget.setPointerCapture(e.pointerId); } }}

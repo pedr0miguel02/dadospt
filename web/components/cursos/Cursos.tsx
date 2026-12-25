@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Distribuicao, type Vista } from "@/components/graficos/Distribuicao";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { chaveNome, type Curso, type Escola, idEscola, type LinhaProcura, NOME_GRAU, nomeEscola, type PontoCurso } from "@/lib/cursosTipos";
@@ -77,7 +77,7 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
   return (
     <div className="csu">
       <section aria-labelledby="csu-mapa">
-        <TituloSeccao id="csu-mapa">Todos os cursos, pela nota de entrada, em {anos[k]}<Info sobre="as notas">É a média das notas de candidatura (0 a 20) de quem entrou no curso pelo regime geral do concurso nacional de acesso. Os cursos sem colocados nesse concurso, como muitos do privado, não têm nota. As outras medidas são as da última edição da base de dados, seja qual for o ano escolhido.</Info></TituloSeccao>
+        <TituloSeccao id="csu-mapa">Todos os cursos, pela nota de entrada, em {anos[k]}<Info sobre="as notas"><Ler>Cada ponto é um curso e cada linha uma área de estudo. Quanto mais à direita, mais alta a nota de entrada. Onde os pontos se amontoam, há muitos cursos com a mesma nota. Toque num ponto para ver o curso.</Ler>É a média das notas de candidatura (0 a 20) de quem entrou no curso pelo regime geral do concurso nacional de acesso. Os cursos sem colocados nesse concurso, como muitos do privado, não têm nota. As outras medidas são as da última edição da base de dados, seja qual for o ano escolhido.</Info></TituloSeccao>
         <div className="csu-comandos" data-sem-imagem>
           <Seletor legenda="Ver" valor={leitura} onMudar={(v) => setLeitura(v as Leitura)} opcoes={LEITURAS.map(({ valor, rotulo }) => ({ valor, rotulo }))} />
           {leitura === "area" && <Seletor legenda="Desenho" valor={vista} onMudar={(v) => setVista(v as typeof vista)} opcoes={[{ valor: "pontos", rotulo: "Pontos" }, { valor: "caixas", rotulo: "Caixas" }, { valor: "violinos", rotulo: "Violinos" }]} />}
@@ -202,7 +202,7 @@ function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, e
   const barra = (p: PontoCurso, c: Coluna, max: number, min = 0) => { const v = val(p, c); return <span className="csu-cel" data-c={c}><i style={{ width: v === null ? 0 : `${Math.max(1.5, ((v - min) / (max - min)) * 100)}%` }} /><b>{v === null ? "s/d" : c === "nota" ? n1(v) : `${n1(v)} %`}</b></span>; };
   return (
     <section aria-labelledby="csu-mesmo">
-      <TituloSeccao id="csu-mesmo">{mostra}, escola a escola</TituloSeccao>
+      <TituloSeccao id="csu-mesmo" ler={<>Cada linha é uma escola que tem este curso. As barras comparam as escolas em cada coluna: mais comprida, valor mais alto. Pode ordenar por qualquer uma.</>}>{mostra}, escola a escola</TituloSeccao>
       <div className="csu-comandos" data-sem-imagem>
         <label>Curso <select value={nomes.includes(mostra) ? mostra : ""} onChange={(e) => aoNome(e.target.value)}>{!nomes.includes(mostra) && <option value="">{mostra}</option>}{nomes.map((n) => <option key={n}>{n}</option>)}</select></label>
         <Seletor legenda="Ordenar por" valor={por} onMudar={(v) => setPor(v as Coluna)} opcoes={[{ valor: "nota", rotulo: "Nota" }, { valor: "ficou", rotulo: "Continuam" }, { valor: "tempo", rotulo: "Acabam a tempo" }, { valor: "desemprego", rotulo: "Desemprego" }]} />

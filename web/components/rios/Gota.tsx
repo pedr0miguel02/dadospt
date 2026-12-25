@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { MapaZoom } from "@/components/MapaZoom";
@@ -72,7 +73,7 @@ export function Gota({ rede, contorno, inicial, lugares, pedido }: { rede: Rede 
   return (
     <section className="rio-heroi" data-fundo="azul" aria-labelledby="rio-gota" ref={caixa}>
       <div className="rio-texto">
-        <h2 id="rio-gota">Siga uma gota de chuva</h2>
+        <h2 id="rio-gota">Siga uma gota de chuva<Info rotulo="Como se lê este gráfico"><Ler>Toque em qualquer sítio do mapa: a linha amarela é o caminho que a água da chuva faz até ao mar. O perfil ao lado mostra a descida, com a altitude na vertical, e por baixo estão os rios por onde passa.</Ler></Info></h2>
         <p>Toque num sítio qualquer do mapa e veja por que rios a água vai até ao mar.</p>
         <div className="rio-comandos"><ListaPendente rotulo="Concelho" opcoes={opcoes} valor={con} onMudar={doConcelho} procurar mostrarRotulo={false} vazio="Escolher um concelho" /><button type="button" onClick={sorte} disabled={!rede}>Outra gota</button></div>
         <div className="rio-viagem" aria-live="polite" key={`${v.i}-${v.xs[0]}`}>

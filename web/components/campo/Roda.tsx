@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosCampo, GRUPOS, num, pct } from "@/lib/campo";
@@ -15,7 +15,7 @@ export function Roda({ d }: { d: DadosCampo["calorias"] }) {
   let a = -Math.PI / 2; const fatias = v.map((x, i) => { const de = a, ate = (a += (x / t) * 2 * Math.PI), R = i === sel ? 196 : 186, r = 92, g = de + 0.012, h = ate - 0.012, L = h - g > Math.PI ? 1 : 0, p = (q: number, z: number) => `${f1(q * Math.cos(z))} ${f1(q * Math.sin(z))}`; return { i, x, m: (de + ate) / 2, largo: ate - de, d: `M${p(r, g)}L${p(R, g)}A${R} ${R} 0 ${L} 1 ${p(R, h)}L${p(r, h)}A${r} ${r} 0 ${L} 0 ${p(r, g)}Z` }; });
   return (
     <section className="cmp-roda" aria-labelledby="cmp-calorias">
-      <TituloSeccao id="cmp-calorias" fonte="INE, balança alimentar portuguesa">As calorias de um dia<Info sobre="esta roda">Quilocalorias disponíveis por pessoa e por dia, na balança alimentar do INE. É tudo o que chega às casas, aos restaurantes e às cantinas, incluindo o que se estraga e o que fica no prato: por isso é mais do que uma pessoa come. Não conta as bebidas alcoólicas.</Info></TituloSeccao>
+      <TituloSeccao id="cmp-calorias" fonte="INE, balança alimentar portuguesa">As calorias de um dia<Info sobre="esta roda"><Ler>A roda é tudo o que há para comer num dia, por pessoa. Cada fatia é um grupo de alimentos e o tamanho são as calorias. Toque numa fatia para ver o que mudou desde 1990.</Ler>Quilocalorias disponíveis por pessoa e por dia, na balança alimentar do INE. É tudo o que chega às casas, aos restaurantes e às cantinas, incluindo o que se estraga e o que fica no prato: por isso é mais do que uma pessoa come. Não conta as bebidas alcoólicas.</Info></TituloSeccao>
       <Correr anos={d.anos} k={k} setK={setK} ms={380} />
       <div className="cmp-roda-corpo">
         <svg viewBox="-205 -205 410 410" role="group" aria-label={`Calorias por dia em ${d.anos[k]}`}>{fatias.map((f) => <g key={f.i} className="cmp-fatia" data-sel={f.i === sel || undefined} onPointerEnter={() => setSel(f.i)} onClick={() => setSel(f.i)}><path d={f.d} fill={GRUPOS[f.i][1]} />{f.largo > 0.2 && <text x={f1(Math.cos(f.m) * 140)} y={f1(Math.sin(f.m) * 140)} textAnchor="middle" dominantBaseline="central">{num(f.x)}</text>}</g>)}<text y={-10} textAnchor="middle" className="cmp-kcal">{num(t)}</text><text y={20} textAnchor="middle" className="cmp-kcal-n">quilocalorias</text></svg>

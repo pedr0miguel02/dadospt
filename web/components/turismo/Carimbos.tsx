@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { num } from "@/lib/turismo";
@@ -25,7 +25,7 @@ export function Carimbos({ anos, dentro, fora, destinos }: { anos: number[]; den
   const pagina = (x: number) => <g transform={`translate(${x} 0)`}><rect width={418} height={310} rx={14} fill="#fbf6ea" />{Array.from({ length: 13 }, (_, i) => <path key={i} d={`M0 ${20 + i * 23}C70 ${-6 + i * 23} 140 ${48 + i * 23} 209 ${20 + i * 23}S348 ${-6 + i * 23} 418 ${20 + i * 23}`} stroke="#d9c99f" strokeWidth={0.9} fill="none" opacity={0.7} />)}</g>;
   return (
     <section className="tur-carimbos" aria-labelledby="tur-destinos">
-      <TituloSeccao id="tur-destinos" fonte="Eurostat">Para onde vamos nós<Info sobre="estas viagens">As viagens ao estrangeiro com pelo menos uma noite fora, feitas por quem vive em Portugal, por qualquer motivo, segundo o inquérito do INE publicado no Eurostat. É um inquérito a uma amostra: nos países com poucas viagens o valor é menos seguro. A área de cada carimbo é proporcional às viagens.</Info></TituloSeccao>
+      <TituloSeccao id="tur-destinos" fonte="Eurostat">Para onde vamos nós<Info sobre="estas viagens"><Ler>É um passaporte com um carimbo por país de destino. Quanto maior o carimbo, mais viagens se fizeram para lá nesse ano.</Ler>As viagens ao estrangeiro com pelo menos uma noite fora, feitas por quem vive em Portugal, por qualquer motivo, segundo o inquérito do INE publicado no Eurostat. É um inquérito a uma amostra: nos países com poucas viagens o valor é menos seguro. A área de cada carimbo é proporcional às viagens.</Info></TituloSeccao>
       <p className="tur-total" aria-live="polite"><b><Rolo texto={num(fora[k] / 1e6, 1)} sempre /></b><span>milhões de viagens ao estrangeiro em {anos[k]}. Dentro do país foram {num(dentro[k] / 1e6, 1)} milhões, {num((dentro[k] / total) * 100)}&nbsp;% de todas</span></p>
       <Correr anos={anos} k={k} setK={setK} ms={1300} />
       <div className="tur-passaporte"><svg viewBox="-12 -12 866 334" role="img" aria-label={l.map((d) => `${d.n}: ${num(d.v[k]!)} viagens`).join("; ")}>

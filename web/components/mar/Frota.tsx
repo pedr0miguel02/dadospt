@@ -3,7 +3,7 @@
 /** Meio século de pesca: o peso descarregado por ano e, década a década, os barcos e os pescadores. */
 import { useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { num, type Parte, PARTES, toneladas } from "@/lib/mar";
 import { useLargura } from "@/lib/useLargura";
@@ -20,7 +20,7 @@ export function Frota({ anos, total, barcos, anosBarcos, pescadores, aqua }: { a
   const escolhe = (e: React.PointerEvent) => { const r = e.currentTarget.getBoundingClientRect(); setI(Math.max(0, Math.min(ult, Math.round(((e.clientX - r.left) / r.width) * ult)))); };
   return (
     <section className="oce-seccao" aria-labelledby="oce-frota">
-      <TituloSeccao id="oce-frota" fonte="INE e Eurostat, estatísticas da pesca">Meio século de maré a vazar<Info sobre="estes números">Pescado fresco e refrigerado descarregado nos portos portugueses, barcos de pesca registados e pescadores matriculados, segundo o INE. Em cada década mostra-se um ano; quando não há valor dos pescadores nesse ano, usa-se o anterior mais próximo. O valor da aquicultura é o da produção em viveiros e tanques.</Info></TituloSeccao>
+      <TituloSeccao id="oce-frota" fonte="INE e Eurostat, estatísticas da pesca">Meio século de maré a vazar<Info sobre="estes números"><Ler>A altura da mancha é o peixe descarregado em cada ano. Por baixo, cada barquinho vale 200 barcos registados: compare o tamanho da fila de uma década para a outra.</Ler>Pescado fresco e refrigerado descarregado nos portos portugueses, barcos de pesca registados e pescadores matriculados, segundo o INE. Em cada década mostra-se um ano; quando não há valor dos pescadores nesse ano, usa-se o anterior mais próximo. O valor da aquicultura é o da produção em viveiros e tanques.</Info></TituloSeccao>
       <p className="oce-entrada" aria-live="polite">Em <b>{anos[m]}</b> descarregaram-se <b>{toneladas(t[m])}</b>{m === topo ? `, o máximo desde ${anos[0]}` : ` , menos ${num((1 - t[m] / max) * 100)} % do que em ${anos[topo]}`.replace(" ,", ",")}.</p>
       <div className="oce-ondas" ref={ref} onPointerMove={escolhe} onPointerDown={escolhe} onPointerLeave={() => setI(null)}>
         <svg width={L} height={H} role="img" aria-label={`Pescado descarregado de ${anos[0]} a ${anos[ult]}: ${toneladas(t[0])} no início, ${toneladas(max)} em ${anos[topo]} e ${toneladas(t[ult])} no fim`}>

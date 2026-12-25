@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Simbolos } from "@/components/eleicoes/Pecas";
 import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Pagina } from "@/components/Pagina";
 import { anosComPagina, dadosDoAno, type EleicaoDoAno, type LadoALado, type Podio, type Recorde } from "@/lib/ano";
 import { MESES } from "@/lib/calendario";
@@ -232,7 +232,7 @@ export default async function AnoEmNumeros({ params }: Params) {
 
         <section className="an-seccao" aria-labelledby="an-lado">
           <div className="an-seccao-cabeca">
-            <TituloSeccao id="an-lado">{ano} ao lado de {ano - 1}</TituloSeccao>
+            <TituloSeccao id="an-lado" ler={<>Cada quadro é um indicador: a linha cheia é este ano e a tracejada o ano passado, com os mesmos meses umas por cima das outras. Se a cheia vai por cima, o valor está mais alto do que há um ano.</>}>{ano} ao lado de {ano - 1}</TituloSeccao>
             <p className="an-legenda">
               <span><i className="an-chave-ano" aria-hidden="true" />{ano}</span>
               <span><i className="an-chave-antes" aria-hidden="true" />{ano - 1}</span>
@@ -249,8 +249,7 @@ export default async function AnoEmNumeros({ params }: Params) {
             <div className="an-seccao-cabeca">
               <TituloSeccao id="an-recordes">
                 Máximos e mínimos de sempre
-                <Info sobre="os máximos e mínimos de sempre">
-                  Um valor de {ano} conta quando fica acima do mais alto, ou abaixo do mais baixo, de todos os valores anteriores da série, com as
+                <Info sobre="os máximos e mínimos de sempre"><Ler>Cada cartão é um indicador que este ano bateu um recorde. A seta para cima é o valor mais alto de sempre e para baixo o mais baixo; verde se é bom sinal, vermelho se é mau.</Ler>Um valor de {ano} conta quando fica acima do mais alto, ou abaixo do mais baixo, de todos os valores anteriores da série, com as
                   casas decimais que o site mostra. Só entram séries com pelo menos dez anos de valores antes de {ano}. Quando a fonte mudou o
                   método (quebra de série), compara-se só com os valores depois da mudança. Nas séries em euros correntes, os máximos refletem
                   também a subida dos preços.
@@ -282,8 +281,7 @@ export default async function AnoEmNumeros({ params }: Params) {
             <div className="an-seccao-cabeca">
               <TituloSeccao id="an-europa">
                 Portugal na União Europeia
-                <Info sobre="o lugar de Portugal na UE">
-                  Para cada indicador com comparação entre os 27 países da UE, conta-se quantos países estão melhor do que Portugal, no período mais
+                <Info sobre="o lugar de Portugal na UE"><Ler>O número no círculo é o lugar de Portugal entre os países da União. A verde os indicadores em que está entre os três melhores e a vermelho entre os três piores.</Ler>Para cada indicador com comparação entre os 27 países da UE, conta-se quantos países estão melhor do que Portugal, no período mais
                   recente com valores ({ano - 1} ou {ano}). Só entram os indicadores em que é claro o que é melhor e onde Portugal fica entre os três
                   primeiros ou os três últimos. Países com valores iguais partilham o lugar.
                 </Info>
@@ -310,7 +308,7 @@ export default async function AnoEmNumeros({ params }: Params) {
 
         {(d.eleicoes.length > 0 || d.parlamento) && (
           <section className="an-seccao" aria-labelledby="an-politica">
-            <TituloSeccao id="an-politica">O ano político</TituloSeccao>
+            <TituloSeccao id="an-politica" ler={<>Em cada volta, a barra é a parte dos votos de cada candidato.</>}>O ano político</TituloSeccao>
             <div className={d.eleicoes.length === 1 && d.parlamento ? "an-politica-dois" : undefined}>
             {d.eleicoes.length > 0 && <ul className="an-eleicoes">{d.eleicoes.map((e) => <CartaoEleicao key={`${e.tipo}-${e.data}`} e={e} />)}</ul>}
             {d.parlamento && (

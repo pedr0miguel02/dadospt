@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosTurismo, ESCOLHER_PAIS, GENTE, num, pct } from "@/lib/turismo";
@@ -18,7 +18,7 @@ export function Dormem({ ano, paises, concelhos, nomes }: { ano: number; paises:
   const la = concelhos[c] ?? [], totalLa = la.reduce<number>((s, v) => s + (v ?? 0), 0), quem = paises.map((x, j) => ({ c: x[0], n: x[1], v: la[j] ?? 0 })).filter((x) => x.v > 0 && x.c !== "ZZ").sort((a, b) => b.v - a.v).slice(0, 7), classe = (k: string) => { const v = valores[k]; return v ? LIMITES.filter((x) => v >= x).length : undefined; };
   return (
     <section className="tur-dormem" id="tur-dormem" aria-labelledby="tur-onde">
-      <TituloSeccao id="tur-onde">Onde dormem os {GENTE[p] ?? "estrangeiros"}<Info sobre="este mapa">As dormidas de {ano} em cada concelho, pelo país onde vive quem lá dormiu. Conta os hotéis, o alojamento local com dez ou mais camas e o turismo rural; as casas mais pequenas ficam de fora, por isso o número verdadeiro é maior.</Info></TituloSeccao>
+      <TituloSeccao id="tur-onde">Onde dormem os {GENTE[p] ?? "estrangeiros"}<Info sobre="este mapa"><Ler>Escolha um país. No mapa, quanto mais escuro o concelho, mais noites lá dormiu quem vive nesse país. As barras ao lado são os concelhos preferidos. A caixa faz a conta ao contrário: escolhe‑se um concelho e vê‑se de onde vêm os hóspedes.</Ler>As dormidas de {ano} em cada concelho, pelo país onde vive quem lá dormiu. Conta os hotéis, o alojamento local com dez ou mais camas e o turismo rural; as casas mais pequenas ficam de fora, por isso o número verdadeiro é maior.</Info></TituloSeccao>
       <div className="tur-paises">{paises.filter((x) => x[0] !== "ZZ").slice(0, 9).map(([k, n]) => <button key={k} type="button" aria-pressed={k === p} onClick={() => setP(k)} aria-label={n} data-dica={n}><BandeiraPais pais={k} largura={30} redonda /></button>)}<ListaPendente rotulo="País" valor={p} onMudar={setP} procurar opcoes={paises.filter((x) => x[0] !== "ZZ").map(([k, n]) => ({ valor: k, rotulo: n }))} /></div>
       <div className="tur-dormem-corpo">
         <MapaValores valores={valores} classe={classe} escolhido={c} aoEscolher={setC} rotulo={`Dormidas de residentes em ${paises[i][1]}`} dica={(_, v) => (v === null ? "Dado confidencial" : v === 0 ? "Nenhuma dormida" : `${num(v)} noites em ${ano}`)}

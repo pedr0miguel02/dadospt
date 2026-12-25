@@ -43,7 +43,7 @@ export async function Portas() {
     <div className="prt">
       {d.bacias.length > 0 && d.albufeiras && (
         <section className="prt-agua" aria-labelledby="agua">
-          <TituloSeccao id="agua" base="prt-titulo" fonte="Agência Portuguesa do Ambiente (SNIRH)">As albufeiras estão a {numero(d.albufeiras.percentagem, 0)}&nbsp;% da capacidade</TituloSeccao>
+          <TituloSeccao id="agua" base="prt-titulo" fonte="Agência Portuguesa do Ambiente (SNIRH)" ler={<>Cada tubo é uma bacia, de norte para sul, e a altura da água é a parte cheia das albufeiras dela. O traço é a média deste mês desde 1990: se a água não lhe chega, há menos do que é costume.</>}>As albufeiras estão a {numero(d.albufeiras.percentagem, 0)}&nbsp;% da capacidade</TituloSeccao>
           <p>A água em cada bacia, de norte para sul. O traço marca a média do mês desde 1990. <Link href="/albufeiras" data-sem-imagem="">Ver as albufeiras</Link></p>
           <ul>
             {d.bacias.map((b, k) => (
@@ -57,7 +57,7 @@ export async function Portas() {
 
       {cidades.length > 0 && (
         <section className="prt-tempo" aria-labelledby="prt-tempo">
-          <TituloSeccao id="prt-tempo" base="prt-titulo" fonte="IPMA">O tempo de hoje, de norte a sul</TituloSeccao>
+          <TituloSeccao id="prt-tempo" base="prt-titulo" fonte="IPMA" ler={<>Cada barra vai da temperatura mínima à máxima do dia nessa cidade: quanto mais comprida, maior a diferença; quanto mais à direita, mais quente.</>}>O tempo de hoje, de norte a sul</TituloSeccao>
           <ul>
             {cidades.map((c, k) => (
               <li key={c.nome} style={{ "--i": k } as React.CSSProperties} data-dica={`${c.nome}: ${c.descricao.toLowerCase()}, de ${numero(c.min, 0)} a ${numero(c.max, 0)} °C`}>
@@ -74,7 +74,7 @@ export async function Portas() {
 
       {total > 0 && (
         <section className="prt-politica" aria-labelledby="prt-politica">
-          <TituloSeccao id="prt-politica" base="prt-titulo" fonte="Assembleia da República">{total} deputados, {grupos.filter((g) => PARTIDO_DO_GRUPO[g.sigla] !== "ninsc" && !/ninsc|n\.? ?insc/i.test(g.sigla)).length} partidos</TituloSeccao>
+          <TituloSeccao id="prt-politica" base="prt-titulo" fonte="Assembleia da República" ler={<>Cada ponto é um deputado e a cor é a do partido. Estão sentados como no hemiciclo, da esquerda para a direita de quem olha para a mesa.</>}>{total} deputados, {grupos.filter((g) => PARTIDO_DO_GRUPO[g.sigla] !== "ninsc" && !/ninsc|n\.? ?insc/i.test(g.sigla)).length} partidos</TituloSeccao>
           <HemicicloInicio grupos={grupos.map((g) => ({
             sigla: g.sigla, nome: g.nome, lugares: g.lugares, cor: corVar(PARTIDO_DO_GRUPO[g.sigla] ?? g.sigla.toLowerCase()),
             rotulo: /ninsc/i.test(g.sigla) ? (g.lugares === 1 ? "Não inscrito" : "Não inscritos") : g.sigla,
@@ -86,7 +86,7 @@ export async function Portas() {
       <EuropeuInicio />
 
       <section className="prt-mundo" aria-labelledby="prt-mundo">
-        <TituloSeccao id="prt-mundo" base="prt-titulo" fonte={fontesDe(d.europa.map((f) => f.fonte))}>Portugal entre os 27</TituloSeccao>
+        <TituloSeccao id="prt-mundo" base="prt-titulo" fonte={fontesDe(d.europa.map((f) => f.fonte))} ler={<>Cada linha é um indicador e cada traço é um país da União Europeia, do pior valor, à esquerda, para o melhor, à direita. A bandeira mostra onde está Portugal e o número é o lugar entre os países com dados.</>}>Portugal entre os 27</TituloSeccao>
         <p>Cada traço é um país da União Europeia, do pior valor, à esquerda, ao melhor. <Link href="/europa" data-sem-imagem="">Portugal na Europa</Link></p>
         <ol>
           {d.europa.map((f) => (
@@ -106,7 +106,7 @@ export async function Portas() {
       </section>
 
       <section className="prt-contas" aria-labelledby="prt-contas">
-        <TituloSeccao id="prt-contas" base="prt-titulo" fonte="Fontes: INE (salário médio) e Autoridade Tributária (tabelas de retenção)">De {numero(d.conta.bruto, 0)}&nbsp;€ brutos ficam {numero(mes.naConta, 0)}&nbsp;€</TituloSeccao>
+        <TituloSeccao id="prt-contas" base="prt-titulo" fonte="Fontes: INE (salário médio) e Autoridade Tributária (tabelas de retenção)" ler={<>O quadro é o salário antes dos descontos. Cada bloco é uma parte e o tamanho é o dinheiro: a azul o que se recebe, a vermelho o IRS e a azul‑escuro a Segurança Social.</>}>De {numero(d.conta.bruto, 0)}&nbsp;€ brutos ficam {numero(mes.naConta, 0)}&nbsp;€</TituloSeccao>
         <p>O salário médio em Portugal, numa pessoa solteira e sem filhos, depois do IRS e da Segurança Social.</p>
         <div className="prt-salario">
           {[["Líquido", mes.naConta, "azul"], ["IRS", mes.irs, "coral"], ["Segurança Social", mes.ss, "marinho"]].map(([nome, v, cor]) => (

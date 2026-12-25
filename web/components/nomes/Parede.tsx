@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Contagem, type DadosNomes, escolher, num, pct, type Sexo } from "@/lib/nomes";
@@ -31,7 +31,7 @@ export function Parede({ ano: completo, listas, totais, topo, recente }: { ano: 
   const caixas = useMemo(() => dividir(l.map((x) => x[1]), L, H), [l, L, H]), soma = l.reduce((t, x) => t + x[1], 0), T = TONS[s];
   return (
     <section className="nom-parede" aria-labelledby="nom-mais">
-      <TituloSeccao id="nom-mais" fonte="Instituto dos Registos e do Notariado">Os mais escolhidos em {ano}<Info sobre="esta parede">A área de cada nome é proporcional ao número de bebés registados nesse ano com esse primeiro nome. O Instituto dos Registos e do Notariado só publicou a lista completa de {completo}. De 2018 a 2023 conhecem-se os vinte primeiros e, de 2024 em diante, os dez que divulgou à comunicação social no fim de cada ano, ainda provisórios. Carregue num nome para ver mais sobre ele.</Info></TituloSeccao>
+      <TituloSeccao id="nom-mais" fonte="Instituto dos Registos e do Notariado">Os mais escolhidos em {ano}<Info sobre="esta parede"><Ler>A área de cada nome é proporcional ao número de bebés registados nesse ano com esse primeiro nome. O Instituto dos Registos e do Notariado só publicou a lista completa de {completo}. De 2018 a 2023 conhecem-se os vinte primeiros e, de 2024 em diante, os dez que divulgou à comunicação social no fim de cada ano, ainda provisórios. Carregue num nome para ver mais sobre ele.</Ler></Info></TituloSeccao>
       <div className="nom-linha"><Seletor legenda="Nomes de" valor={s} onMudar={(v) => setS(v as Sexo)} opcoes={[{ valor: "f", rotulo: "Rapariga" }, { valor: "m", rotulo: "Rapaz" }]} /><p aria-live="polite">{r ? <>Os dez primeiros, com os registos <b>de janeiro a {r.ate} de {ano}</b>.</> : todo ? <>Estes {n} nomes chegam para <b>{pct((soma / totais[s]) * 100)}</b> {s === "f" ? "das raparigas" : "dos rapazes"} de {ano}.</> : <>Os vinte primeiros de <b>{ano}</b>, com o ano completo.</>}</p></div>
       <Correr anos={anos} k={k} setK={setK} ms={1900} />
       <div ref={ref} className="nom-mosaico" style={{ height: H }}>

@@ -9,7 +9,7 @@ import Link from "@/components/Ligacao";
 import { Analise } from "@/components/Analise";
 import { Meteograma } from "@/components/clima/Meteograma";
 import { RiscasCalor } from "@/components/clima/RiscasCalor";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { analiseTempoConcelho } from "@/lib/analiseTempo";
 import { dadosTemperatura, nuts3De, regioesClima } from "@/lib/clima";
 import { CEUS, corTemp } from "@/lib/ceus";
@@ -54,7 +54,7 @@ export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { 
   return (
     <>
     <section className="ct-camara mt-concelho" aria-labelledby="mt-concelho-titulo">
-      <TituloSeccao base="" id="mt-concelho-titulo">Meteorologia</TituloSeccao>
+      <TituloSeccao base="" id="mt-concelho-titulo" ler={<>No quadro azul está a previsão para os próximos dias: cada barra vai da mínima à máxima. Em baixo, cada coluna é um dos últimos dias, da temperatura mais baixa à mais alta, e a bolinha por baixo é a chuva: quanto maior, mais choveu.</>}>Meteorologia</TituloSeccao>
       {previsao && previsao.dias[0].d && (() => {
         const hoje = previsao.dias[0].d!;
         const [c1, c2, brilho] = CEUS[ceuDoTipo(hoje[3])];
@@ -133,8 +133,7 @@ export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { 
       <section className="ct-camara mt-concelho" aria-labelledby="mt-clima-titulo">
         <TituloSeccao base="" id="mt-clima-titulo">
           O calor e o frio desde {clima.anos[0]}
-          <Info sobre="os graus-dia">
-            Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar: juntam a força e a duração do calor ou do frio.
+          <Info sobre="os graus-dia"><Ler>Cada risca é um ano desde 1980: vermelha se teve mais calor do que é costume, azul se teve menos. Na grelha de baixo, cada coluna é um ano e cada linha é um mês: quanto mais escuro, mais calor. O botão troca o calor pelo frio.</Ler>Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar: juntam a força e a duração do calor ou do frio.
             O Eurostat publica-os por sub-região. Cada risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma região;
             por baixo está cada mês.
           </Info>

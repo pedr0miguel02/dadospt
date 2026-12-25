@@ -6,6 +6,7 @@
  */
 import { useMemo, useState } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import { LinhaAnos } from "@/components/graficos/LinhaAnos";
 import { Seletor } from "@/components/Seletor";
 import { COR_CAUSA, type DadosCausas } from "@/lib/causasMorteTipos";
@@ -76,7 +77,7 @@ export function Causas({ dados, resumo = false }: { dados: DadosCausas; resumo?:
       {!resumo && (
         <section className="cau-ficha" style={{ "--cau-cor": COR_CAUSA[g.id] } as React.CSSProperties} aria-live="polite">
           <header>
-            <h2>{g.n}</h2>
+            <h2>{g.n}<Info rotulo="Como se lê este gráfico"><Ler>A linha a cores são as mortes por este grupo de doenças em cada ano; as outras são as doenças que mais pesam dentro dele. As barras repartem o último ano. O rato ou o dedo mostram o valor de cada ano.</Ler></Info></h2>
             <p><b>{n0(doSexo(g))}</b> óbitos {sexo === "M" ? "de homens " : sexo === "F" ? "de mulheres " : ""}em {ult}, {pct((doSexo(g) / totalSexo) * 100)} do total. {totais[idadePico] > 100 && <>É {pct((de(g, idadePico) / totais[idadePico]) * 100)} dos óbitos {idadePico === 0 ? "antes do primeiro ano" : idadePico === nI - 1 ? "aos 95 ou mais anos" : `dos ${dados.idades[idadePico].replace("–", " aos ")} anos`}, a idade em que mais pesa.</>}</p>
           </header>
           <div className="cau-ficha-corpo">

@@ -3,7 +3,7 @@
 /** Os imóveis classificados do continente no mapa: escolhe-se um tipo ou um concelho e vê-se onde estão. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { ListaPendente } from "@/components/ListaPendente";
 import { type Caixa, MapaZoom } from "@/components/MapaZoom";
 import { CAIXA } from "@/components/relevo/MapaTerreno";
@@ -22,7 +22,7 @@ export function Monumentos({ contorno, contagem, concelhos }: { contorno: string
   const total = Object.values(contagem).reduce((a, b) => a + b, 0), nac = vis.filter((m) => m[5] === "n").length, antigo = vis.reduce((a: Monumento | null, m) => (m[6] && (!a || m[6] < a[6]!) ? m : a), null);
   return (
     <section className="hh-seccao" aria-labelledby="hh-monumentos" ref={ref}>
-      <TituloSeccao id="hh-monumentos" fonte="Património Cultural, I. P., no Sistema Nacional de Informação Territorial">O que ficou de pé<Info sobre="os imóveis classificados">Imóveis classificados do continente como monumento nacional, de interesse público ou municipal, com o lugar registado no Sistema Nacional de Informação Territorial. O tipo é dado por nós, pela palavra que o nome oficial usa: um castelo que o registo trata por ruínas fica em «Outros». Os Açores e a Madeira têm registos próprios.</Info></TituloSeccao>
+      <TituloSeccao id="hh-monumentos" fonte="Património Cultural, I. P., no Sistema Nacional de Informação Territorial">O que ficou de pé<Info sobre="os imóveis classificados"><Ler>Cada ponto é um monumento classificado do tipo escolhido em cima. Toque noutro tipo para mudar o mapa e a lista.</Ler>Imóveis classificados do continente como monumento nacional, de interesse público ou municipal, com o lugar registado no Sistema Nacional de Informação Territorial. O tipo é dado por nós, pela palavra que o nome oficial usa: um castelo que o registo trata por ruínas fica em «Outros». Os Açores e a Madeira têm registos próprios.</Info></TituloSeccao>
       <div className="hh-tipos">{Object.entries(TIPOS).map(([k, t]) => <button key={k} type="button" aria-pressed={!con && tipo === k} onClick={() => { setTipo(k); setCon(""); setSel(null); }} style={{ "--c": t.cor } as React.CSSProperties}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONES[k]} /></svg><span>{t.nome}</span><b>{num(contagem[k] ?? 0)}</b></button>)}</div>
       <div className="hh-monumentos">
         <MapaZoom vista={VISTA} max={16} foco={foco} role="img" aria-label="Mapa dos imóveis classificados" className="hh-monumentos-mapa">

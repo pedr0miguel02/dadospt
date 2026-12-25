@@ -7,7 +7,7 @@
  */
 import { useMemo, useState } from "react";
 
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -33,7 +33,7 @@ export function Internamentos({ d, frases }: { d: DadosInternamentos; frases: Re
   return (
     <div className="int" style={{ "--int-cor": info.cor } as React.CSSProperties}>
       <section aria-labelledby="int-fluxo">
-        <TituloSeccao id="int-fluxo">Quem entra, quem fica mais tempo e quem morre, em {ano}<Info sobre="estas três colunas">Cada coluna reparte 100 % pelos motivos do internamento, que são os capítulos do diagnóstico principal. A mesma cor é o mesmo motivo: se a faixa alarga da primeira para a segunda coluna, são internamentos mais longos do que a média; se alarga para a terceira, morre-se mais do que a média. O motivo do internamento não é a causa de morte do certificado de óbito.</Info></TituloSeccao>
+        <TituloSeccao id="int-fluxo">Quem entra, quem fica mais tempo e quem morre, em {ano}<Info sobre="estas três colunas"><Ler>Cada coluna reparte 100 % pelos motivos do internamento, que são os capítulos do diagnóstico principal. A mesma cor é o mesmo motivo: se a faixa alarga da primeira para a segunda coluna, são internamentos mais longos do que a média; se alarga para a terceira, morre-se mais do que a média. O motivo do internamento não é a causa de morte do certificado de óbito.</Ler></Info></TituloSeccao>
         <div className="int-comandos" data-sem-imagem>
           <Seletor legenda="Ano" valor={ano} onMudar={setAno} opcoes={d.anos.map((a) => ({ valor: a, rotulo: a }))} />
           <Seletor legenda="Quem" valor={quem} onMudar={(v) => setQuem(v as Quem)} opcoes={[{ valor: "T", rotulo: "Todos" }, { valor: "F", rotulo: "Mulheres" }, { valor: "M", rotulo: "Homens" }]} />
@@ -120,7 +120,7 @@ function Motivo({ d, ano, motivo, linhas, de }: { d: DadosInternamentos; ano: st
   const amb = d.anos.map((a) => { const t = somar(d, a, "T", null)[motivo]; return { ano: a, i: t[0], a: t[3] }; }), maxA = Math.max(1, ...amb.map((x) => x.i + x.a));
   return (
     <section className="int-motivo" aria-labelledby="int-motivo" aria-live="polite">
-      <TituloSeccao id="int-motivo">{m.nome}, em {ano}<Info sobre="este motivo">Na classificação internacional de doenças, este capítulo chama-se «{oficial}».{cod === 21 ? " Entram aqui os recém-nascidos saudáveis e quem vai fazer tratamentos marcados, como a quimioterapia e a diálise." : cod === 22 ? " É onde se regista a covid-19." : cod === 18 ? " São os internamentos em que não se chegou a um diagnóstico de outro capítulo." : ""}</Info></TituloSeccao>
+      <TituloSeccao id="int-motivo">{m.nome}, em {ano}<Info sobre="este motivo"><Ler>Na flor, cada pétala é um mês: mais comprida, mais internamentos por dia. Ao meio, as barras são as idades, com homens à esquerda e mulheres à direita. A parte às riscas são os casos tratados no próprio dia, sem ficar internado.</Ler>Na classificação internacional de doenças, este capítulo chama-se «{oficial}».{cod === 21 ? " Entram aqui os recém-nascidos saudáveis e quem vai fazer tratamentos marcados, como a quimioterapia e a diálise." : cod === 22 ? " É onde se regista a covid-19." : cod === 18 ? " São os internamentos em que não se chegou a um diagnóstico de outro capítulo." : ""}</Info></TituloSeccao>
       <p className="int-frase"><b>{n0(l[0])}</b> internamentos{de}, com <b>{n0(l[1])}</b> dias de cama e <b>{n0(l[2])}</b> óbitos. Mais <b>{n0(l[3])}</b> episódios de ambulatório, tratados sem ficar internado.</p>
       <div className="int-corpo">
         <div className="int-bloco"><h3>Em que meses</h3><Rosa valores={porDia(d, motivo, ano)} grande ano={ano} totais={d.meses[motivo].slice(d.anos.indexOf(ano) * 12, d.anos.indexOf(ano) * 12 + 12)} /></div>
@@ -173,7 +173,7 @@ function Calendario({ d, ano, motivo, aoEscolher }: { d: DadosInternamentos; ano
   const l = d.capitulos.map((_, i) => ({ i, v: porDia(d, i, ano) })).map((x) => ({ ...x, s: 1 - Math.min(...x.v) / Math.max(0.001, ...x.v) })).sort((a, b) => b.s - a.s);
   return (
     <section aria-labelledby="int-meses">
-      <TituloSeccao id="int-meses">O calendário de cada motivo, em {ano}<Info sobre="as pétalas">Cada pétala é um mês, de janeiro, no topo, a dezembro, no sentido dos ponteiros do relógio. O comprimento é o número de internamentos por dia (o total do mês a dividir pelos dias do mês), à escala do mês mais cheio desse motivo. Os motivos vêm do que mais muda ao longo do ano para o mais regular.</Info></TituloSeccao>
+      <TituloSeccao id="int-meses">O calendário de cada motivo, em {ano}<Info sobre="as pétalas"><Ler>Cada pétala é um mês, de janeiro, no topo, a dezembro, no sentido dos ponteiros do relógio. O comprimento é o número de internamentos por dia (o total do mês a dividir pelos dias do mês), à escala do mês mais cheio desse motivo. Os motivos vêm do que mais muda ao longo do ano para o mais regular.</Ler></Info></TituloSeccao>
       <ul className="int-rosas">
         {l.map(({ i, v }) => {
           const m = MOTIVO[d.capitulos[i][0]], alto = v.indexOf(Math.max(...v)), baixo = v.indexOf(Math.min(...v));
@@ -200,7 +200,7 @@ function Hospitais({ d, ano }: { d: DadosInternamentos; ano: string }) {
   const nome = lista[h].nome;
   return (
     <section aria-labelledby="int-hosp">
-      <TituloSeccao id="int-hosp">O que pesa mais em cada hospital, em {ano}<Info sobre="este gráfico">Em cada linha, cada ponto é um hospital ou uma unidade local de saúde, na posição da parte que aquele motivo tem nos seus internamentos. O traço é o conjunto do Continente. A escala abre as percentagens pequenas, onde estão quase todos os pontos. Os institutos de oncologia ficam isolados à direita, nos tumores.</Info></TituloSeccao>
+      <TituloSeccao id="int-hosp">O que pesa mais em cada hospital, em {ano}<Info sobre="este gráfico"><Ler>Em cada linha, cada ponto é um hospital ou uma unidade local de saúde, na posição da parte que aquele motivo tem nos seus internamentos. O traço é o conjunto do Continente. A escala abre as percentagens pequenas, onde estão quase todos os pontos. Os institutos de oncologia ficam isolados à direita, nos tumores.</Ler></Info></TituloSeccao>
       <div className="int-comandos">
         <label data-sem-imagem><span>Hospital</span><select value={h} onChange={(e) => setH(Number(e.target.value))}>{regioes.map((r) => <optgroup key={r} label={r}>{lista.filter((l) => l.regiao === r).map((l) => <option key={l.i} value={l.i}>{l.nome}</option>)}</optgroup>)}</select></label>
       </div>

@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 
 import { Distribuicao } from "@/components/graficos/Distribuicao";
 import { Histograma } from "@/components/graficos/Histograma";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { caixa, type Grupo, type Item } from "@/lib/distribuicao";
@@ -51,8 +51,7 @@ export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando
       <div className="dco-topo">
         <TituloSeccao id="distribuicao">
           {vista === "histograma" ? <>Metade dos concelhos fica entre {formatar(c.q1)} e {com(c.q3)}</> : vista === "caixas" ? <>Onde os concelhos mais diferem entre si: {maior?.nome}</> : <>A forma de cada região</>}
-          <Info sobre="este gráfico">
-            {vista === "histograma" ? `Cada coluna é um intervalo de valores e a altura é o número de concelhos lá dentro, ${quando}. As cores são as do mapa. ${pais ? "As agulhas marcam o concelho do meio (metade tem mais, metade tem menos) e o valor nacional, que conta com o tamanho de cada concelho e por isso não é o mesmo." : "A agulha marca o concelho do meio: metade tem mais, metade tem menos."}`
+          <Info sobre="este gráfico"><Ler>Cada coluna é um intervalo de valores, do mais baixo, à esquerda, ao mais alto, à direita. A altura é o número de concelhos dentro desse intervalo. As linhas de pé marcam o concelho do meio e o valor do país. Nas outras vistas, cada distrito ou região tem a sua caixa ou o seu violino: mais largo onde há mais concelhos.</Ler>{vista === "histograma" ? `Cada coluna é um intervalo de valores e a altura é o número de concelhos lá dentro, ${quando}. As cores são as do mapa. ${pais ? "As agulhas marcam o concelho do meio (metade tem mais, metade tem menos) e o valor nacional, que conta com o tamanho de cada concelho e por isso não é o mesmo." : "A agulha marca o concelho do meio: metade tem mais, metade tem menos."}`
               : vista === "caixas" ? `Uma linha por distrito e região autónoma. A caixa tem a metade dos concelhos que fica ao centro; os riscos vão até aos últimos valores normais; os pontos são concelhos muito acima ou muito abaixo dos outros do mesmo distrito. Uma caixa larga quer dizer que os concelhos são muito diferentes entre si.`
                 : `Uma linha por região (NUTS II). A forma é mais larga onde há mais concelhos com esse valor: duas barrigas são dois grupos de concelhos, uma cauda comprida são poucos concelhos muito afastados.`}
           </Info>

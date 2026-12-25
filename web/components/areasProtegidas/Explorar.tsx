@@ -3,6 +3,7 @@
 /** O mapa das áreas protegidas e a ficha da que se escolhe, com o terreno dela recortado em três dimensões. */
 import { useMemo } from "react";
 
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { MapaZoom } from "@/components/MapaZoom";
@@ -55,7 +56,7 @@ export function Explorar({ d, ilhas, id, onEscolher, lugares }: { d: DadosAreas;
       </div>
       <div className="ap-ficha">
         <div className="ap-comandos"><ListaPendente rotulo="Área protegida" opcoes={opcoes} valor={id} onMudar={onEscolher} procurar mostrarRotulo={false} /><button type="button" className="ap-outra" onClick={outra}>Outra</button></div>
-        <h2>{nomeInteiro(a)}</h2>
+        <h2>{nomeInteiro(a)}<Info rotulo="Como se lê este mapa"><Ler>Escolha uma área no mapa: as cores dizem se é parque, reserva, paisagem protegida ou monumento natural. Ao lado aparece o terreno dela em três dimensões e, por baixo, o que lá ardeu em cada ano.</Ler></Info></h2>
         <BlocoTerreno id={acores ? `c-${a.id.slice(7)}` : `a-${a.id}`} rotulo={`O terreno da área ${nomeInteiro(a)} em três dimensões`} cume={a.cume?.[1]} altura={a.cume ? alturaDoCume(a.cume) : null} />
         <dl className="ap-factos">
           {a.ha !== null && <div><dt>Área</dt><dd>{areaTexto(a.ha)}</dd></div>}

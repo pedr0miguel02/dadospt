@@ -23,7 +23,7 @@ export function Balanca({ anos, total, fonte }: { anos: number[]; total: Record<
   const cobre = Math.round((e / i) * 100), melhor = anos.reduce((a, _, j) => (total.exp[j] / total.imp[j] > total.exp[a] / total.imp[a] ? j : a), 0), pior = anos.reduce((a, _, j) => (total.exp[j] / total.imp[j] < total.exp[a] / total.imp[a] ? j : a), 0), c = (j: number) => Math.round((total.exp[j] / total.imp[j]) * 100);
   return (
     <section className="vc-balanca" aria-labelledby="vc-balanca">
-      <TituloSeccao id="vc-balanca">A balança</TituloSeccao>
+      <TituloSeccao id="vc-balanca" ler={<>Em cada prato estão as caixas do que se vendeu e do que se comprou, com 5 mil milhões de euros cada uma. O prato mais pesado desce: quando desce o das compras, saiu mais dinheiro do que entrou. No gráfico, a distância entre as duas linhas é essa diferença em cada ano.</>}>A balança</TituloSeccao>
       <p className="ep-abre vc-abre">Em nenhum ano desde {anos[0]} vendemos tantos bens como comprámos. O mais perto foi em {anos[melhor]}, com {c(melhor)} euros vendidos por cada 100 comprados. O mais longe foi em {anos[pior]}, com {c(pior)}.<Info sobre="a balança">Só entram bens. Os serviços, como o turismo, ficam de fora: nesses, Portugal vende muito mais do que compra. O que se compra conta com o transporte e o seguro até à fronteira, e o que se vende não.</Info></p>
       <div className="vc-pesagem">
         <div><svg viewBox="0 0 720 372" role="img" aria-label={`${anos[k]}: vendemos ${mm(e)} mil milhões de euros e comprámos ${mm(i)}`}>

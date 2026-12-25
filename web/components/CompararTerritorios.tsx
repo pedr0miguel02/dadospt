@@ -186,7 +186,7 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
           <Frente indicadores={indicadores} vs={vs} lados={escolhidos.map(({ k, c }) => ({ k, nome: c.nome }))} />
           <Distancias indicadores={indicadores} vs={vs} lados={escolhidos.map(({ k, c }) => ({ k, nome: c.nome }))} />
           <section className="perfil ff-todos" aria-labelledby={`comparar-${tipo}-todos`}>
-            <TituloSeccao id={`comparar-${tipo}-todos`}>Todos os indicadores</TituloSeccao>
+            <TituloSeccao id={`comparar-${tipo}-todos`} ler={<>As duas barras de cada linha têm a mesma escala: a mais comprida é a do valor mais alto. A última coluna é o país.</>}>Todos os indicadores</TituloSeccao>
             <div className="ff-temas" role="group" aria-label="Tema" data-sem-imagem>
               {grupos.map((g) => <button key={g.tema} type="button" aria-pressed={g.tema === grupo.tema} onClick={() => setTema(g.tema)}><IconeTema tema={g.tema} tamanho={26} />{g.temaNome}<span>{g.itens.length}</span></button>)}
             </div>

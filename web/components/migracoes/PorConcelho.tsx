@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BandeiraPais } from "@/components/BandeiraPais";
 import { Correr } from "@/components/graficos/Correr";
 import { MapaValores } from "@/components/graficos/MapaValores";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -38,7 +38,7 @@ export function PorConcelho({ anos, nacionalidades, nomesPais, cores, nomes, pai
     <section ref={raiz} className="mg-seccao mgc" aria-labelledby="mg-concelhos">
       <TituloSeccao id="mg-concelhos">
         {modo === "vezes" ? `Quantas vezes mais do que em ${anos[0]}` : nac === "OUTROS" ? `Onde pesam mais os outros países, em ${anos[k]}` : `Onde pesa mais cada nacionalidade: ${quem}, em ${anos[k]}`}
-        <Info sobre="os números por concelho">Estrangeiros com autorização de residência válida a 31 de dezembro, no concelho em que declararam viver. O INE só separa dez nacionalidades por concelho; a Índia, o Nepal, o Bangladeche, a Itália, a França e as restantes estão em «Outros países». Em 2025, a AIMA reviu o total de 2023 de 1 044 606 para 1 304 833, sem o repartir por concelho: estes são os números de antes dessa revisão, e por isso estão abaixo dos do resto da página.</Info>
+        <Info sobre="os números por concelho"><Ler>Quanto mais escuro o concelho, maior a parte dessa nacionalidade entre os estrangeiros que lá vivem. Ao lado, a altura de cada cor é o número de pessoas de cada país no concelho escolhido, ano a ano.</Ler>Estrangeiros com autorização de residência válida a 31 de dezembro, no concelho em que declararam viver. O INE só separa dez nacionalidades por concelho; a Índia, o Nepal, o Bangladeche, a Itália, a França e as restantes estão em «Outros países». Em 2025, a AIMA reviu o total de 2023 de 1 044 606 para 1 304 833, sem o repartir por concelho: estes são os números de antes dessa revisão, e por isso estão abaixo dos do resto da página.</Info>
       </TituloSeccao>
       <div className="mgc-comandos" data-sem-imagem>
         <label><span>Concelho</span><select value={con} onChange={(e) => setCon(e.target.value)}>{nomes.map(([c, m]) => <option key={c} value={c}>{m}</option>)}</select></label>

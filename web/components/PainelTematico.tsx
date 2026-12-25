@@ -107,7 +107,7 @@ export function PainelTematico({ id }: { id: string }) {
         <PorConcelho id={id} />
         {seccoes.map((s) => (
           <section key={s.id} className="pn-seccao" aria-labelledby={s.id}>
-            <TituloSeccao id={s.id}>{s.titulo}</TituloSeccao>
+            <TituloSeccao id={s.id} ler={<>Cada cartão é um indicador. O número grande é o valor mais recente, a seta diz quanto mudou desde a data indicada e a linha mostra os últimos anos. «Melhorou» e «piorou» dizem se a mudança é boa ou má, e não se o número subiu ou desceu. Toque num cartão para abrir o gráfico completo.</>}>{s.titulo}</TituloSeccao>
             <p className="pn-intro">{s.texto}</p>
             {s.regioes && !s.regioesNoFim && <Regioes r={s.regioes} />}
             <ol className="momento-grelha pn-grelha">

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Analise } from "@/components/Analise";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { RiscasCalor } from "@/components/clima/RiscasCalor";
 import { TempoConcelhos } from "@/components/clima/TempoConcelhos";
@@ -49,8 +49,7 @@ export default async function Clima() {
             <TituloSeccao id="mt-chuva">
               <IconeTema tema="chuva" tamanho={28} classe="titulo-icone" />
               Cada concelho, dia a dia
-              <Info sobre="a temperatura e a chuva dos concelhos">
-                A temperatura mínima e a máxima e a precipitação das 0 às 24 horas em cada concelho do continente: valores médios da área do
+              <Info sobre="a temperatura e a chuva dos concelhos"><Ler>Na fita, cada coluna é um dia do último mês e vai do concelho mais frio ao mais quente. Escolha um dia para o ver no mapa: azul mais frio, vermelho mais quente. Os botões trocam a máxima pela mínima ou pela chuva.</Ler>A temperatura mínima e a máxima e a precipitação das 0 às 24 horas em cada concelho do continente: valores médios da área do
                 concelho, que o IPMA obtém por interpolação dos dados das estações meteorológicas automáticas. Na fita da temperatura, cada
                 dia vai do concelho com o valor mais baixo ao que tem o mais alto; na da chuva, o tamanho do círculo é a parte dos concelhos
                 com 1 mm ou mais. O IPMA publica os últimos 20 dias e o Lusómetro guarda os últimos 60. Os Açores e a Madeira não estão
@@ -87,8 +86,7 @@ export default async function Clima() {
             <TituloSeccao id="mt-clima">
               <IconeTema tema="sol" tamanho={28} classe="titulo-icone" />
               O calor e o frio desde {clima.anos[0]}
-              <Info sobre="os graus-dia">
-                Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar, e por isso juntam a força e a duração do calor
+              <Info sobre="os graus-dia"><Ler>Cada risca é um ano desde 1980: vermelha se teve mais calor do que é costume, azul se teve menos. Na grelha de baixo, cada coluna é um ano e cada linha é um mês: quanto mais escuro, mais calor. O botão troca o calor pelo frio.</Ler>Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar, e por isso juntam a força e a duração do calor
                 ou do frio. O Eurostat conta o calor quando a média do dia chega a 24 °C (os graus acima de 21 °C) e o frio quando fica em
                 15 °C ou menos (os graus abaixo de 18 °C). Servem para saber quanta energia é preciso para arrefecer ou aquecer as casas. Cada
                 risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma região: não dá para comparar a cor de duas

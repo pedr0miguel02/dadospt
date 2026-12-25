@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import { Info, Ler } from "@/components/Info";
 import { Lua } from "@/components/meteorologia/Lua";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { dadosLua } from "@/lib/meteorologia";
@@ -31,8 +31,7 @@ export default async function LuaPagina() {
             <TituloSeccao id="mt-lua">
               <IconeTema tema="lua" tamanho={28} classe="titulo-icone" />
               Dia a dia
-              <Info sobre="a Lua">
-                As fases e a parte do disco iluminada em cada dia são do Observatório Naval dos Estados Unidos (USNO), que publica estes
+              <Info sobre="a Lua"><Ler>A parte clara é a que se vê do nosso país nessa noite. Arraste a régua dos dias, ou carregue em tocar, para ver a Lua crescer e minguar.</Ler>As fases e a parte do disco iluminada em cada dia são do Observatório Naval dos Estados Unidos (USNO), que publica estes
                 dados para uso livre. As horas a que a Lua nasce e se põe são as de {lua.local}, na hora legal de Portugal continental;
                 noutros pontos do país diferem alguns minutos. Arraste a régua para ver os próximos 30 dias. A imagem da Lua é feita a
                 partir do mapa de cor da sonda Lunar Reconnaissance Orbiter, da NASA, e a parte escura de cada dia é desenhada no site.

@@ -14,7 +14,7 @@ import {
 } from "@/lib/simuladoresCalc";
 import { useAnimado } from "@/lib/useAnimado";
 
-import { Info } from "../Info";
+import { Info, Ler } from "../Info";
 import { CampoValor } from "./CampoValor";
 import { GraficoCaminho } from "./GraficoCaminho";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
@@ -255,7 +255,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
 
       {resultado !== null && emEuros !== null && de !== para && (
         <section className="sim-secao" aria-labelledby="sim-conta">
-          <h2 id="sim-conta">Como chegámos a este valor</h2>
+          <h2 id="sim-conta">Como chegámos a este valor<Info rotulo="Como se lê este gráfico"><Ler>A linha começa no valor que escreveu e sobe com os preços de cada ano. Onde sobe mais depressa, a inflação foi maior. O último ponto é o dinheiro que hoje compra o mesmo.</Ler></Info></h2>
           <p className="sim-sub">
             Em cada ano, o montante cresce (ou diminui) tanto quanto os preços: multiplica-se pela inflação média desse ano.
             {de > para && " Como o ano de comparação é anterior, a conta faz-se ao contrário: divide-se pela inflação de cada ano que fica para trás."}
@@ -304,7 +304,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
       )}
 
       <section className="sim-secao" aria-labelledby="sim-ipc">
-        <h2 id="sim-ipc">A inflação em Portugal desde {primeiro}</h2>
+        <h2 id="sim-ipc">A inflação em Portugal desde {primeiro}<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um ano e o comprimento é quanto subiram os preços, em média. As que vão para o outro lado são anos em que os preços desceram.</Ler></Info></h2>
         <p className="sim-sub">
           Taxas do Índice de Preços no Consumidor publicadas pelo INE. A inflação média anual compara o nível médio dos preços
           de um ano com o do ano anterior; a homóloga de dezembro compara dezembro com dezembro do ano anterior.

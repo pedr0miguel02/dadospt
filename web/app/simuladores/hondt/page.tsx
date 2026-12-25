@@ -38,7 +38,7 @@ export default function Hondt() {
           <PartilharPagina simulador={cartao} />
         </div>
         <header className="tema-cabeca">
-          <IconeTema tema="legislativas" tamanho={72} classe="tema-icone" />
+          <IconeTema tema="hondt" tamanho={72} classe="tema-icone" />
           <h1>Simulador do método de Hondt</h1>
           <p className="tema-resumo">
             E se os votos tivessem sido outros? Parta dos resultados oficiais das legislativas, passe votos de uma lista para outra, junte
