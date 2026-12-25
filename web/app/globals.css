@@ -380,7 +380,7 @@ button, input, select { font: inherit; color: inherit; }
 .botao-cafe svg { flex: none; overflow: visible; }
 .botao-cafe-texto { display: none; }
 .cabecalho .botao-cafe { padding: 6px 8px; }
-@media (min-width: 560px) and (max-width: 1269px), (min-width: 1500px) {
+@media (min-width: 640px) and (max-width: 1269px), (min-width: 1500px) {
   .cabecalho .botao-cafe { padding: 6px 13px 6px 10px; }
   .botao-cafe-texto { display: inline; }
 }
@@ -403,7 +403,7 @@ button, input, select { font: inherit; color: inherit; }
 .botao-procurar:active, .troca-tema:active { transform: scale(0.92); }
 .botao-procurar span, .botao-procurar kbd { display: none; }
 .botao-procurar { min-width: 40px; padding: 0 12px; }
-@media (min-width: 560px) { .botao-procurar span, .botao-procurar kbd { display: inline; } .botao-procurar { padding: 6px 8px 6px 12px; } }
+@media (min-width: 640px) { .botao-procurar span, .botao-procurar kbd { display: inline; } .botao-procurar { padding: 6px 8px 6px 12px; } }
 @media (min-width: 1270px) and (max-width: 1439px) { .botao-procurar span, .botao-procurar kbd { display: none; } .botao-procurar { padding: 0 12px; } }
 @media (min-width: 1440px) { .botao-procurar { min-width: 168px; } .botao-procurar kbd { margin-left: auto; } }
 

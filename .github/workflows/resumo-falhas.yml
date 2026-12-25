@@ -38,6 +38,7 @@ jobs:
             data/contratos
             data/imi
             data/meteorologia
+            data/organizacoes
             data/paises
             data/parlamento
             data/temas
@@ -75,6 +76,7 @@ jobs:
               ("parlamento/diario-republica.json", "atualizado", 7, "Diário da República"),
               ("organizacoes/nato.json", "lido", 7, "NATO (despesa em defesa)"),
               ("organizacoes/onu.json", "lido", 7, "ONU (Conselho de Segurança, missões de paz e quota)"),
+              ("organizacoes/votacoes-onu.json", "lido", 7, "ONU (votações da Assembleia Geral e do Conselho de Segurança)"),
               ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
               ("contratos/lupa.json", "atualizado", 21, "Contratos à lupa (Portal BASE)"),
               ("contratos/concursos.json", "atualizado", 21, "Concursos abertos (Portal BASE)"),

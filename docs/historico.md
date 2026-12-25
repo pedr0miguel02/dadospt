@@ -18,6 +18,29 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: ONU e NATO refeitas, todas as votações da ONU e os hinos dos 27
+
+- **`/onu`** (prefixo `ou-`): tudo em círculos, azul e branco. Abre com o mundo visto do Polo Norte (`MundoPolar.tsx`, folha `polar.css`), pintado com a
+  parte das votações em que cada país votou como Portugal na Assembleia Geral, ano a ano. Seguem‑se a bandeira, o anel dos secretários‑gerais, os votos de
+  Portugal num círculo de raios, a mesa do Conselho de Segurança com os vetos, os capacetes azuis (um por cada dez pessoas), quem paga a ONU (193 países, em
+  círculos arrumados por `lib/bolhas.ts`) e a maquete da sede.
+- **`/onu/votacoes`** (prefixo `ov-`): todas as votações da Assembleia Geral (5730) e do Conselho de Segurança (2829 resoluções e 309 projetos que não
+  passaram), com procura (`lib/procuraOnu.ts`), filtros e o voto de cada país no mapa. A lista e os votos país a país saem em `/dados/onu/*`.
+- **Dados** (`pipeline/pipeline/votos_onu.py`): os votos da Assembleia Geral vêm do ficheiro que a Biblioteca Dag Hammarskjöld publica cerca de três vezes por
+  ano (só se descarrega quando há edição nova: são centenas de megabytes); os do Conselho, do Peace and Security Data Hub, todos os dias. O que aqui estava
+  escrito, que a biblioteca não permitia a leitura automática, estava errado.
+- **Títulos em português** (`titulos_onu.py` e `data/organizacoes/titulos-onu.json`): são traduções curtas do Lusómetro. As novas fazem‑se por regras; quando
+  nenhuma serve, fica o título oficial em inglês, que aparece sempre em cada votação.
+- **`/nato`** (prefixo `nt-`): uma só noite azul‑escura, em linhas direitas. Abre com 32 mastros onde as bandeiras sobem no ano da adesão; os secretários‑gerais
+  estão numa linha do tempo; o gráfico da despesa em defesa tem uma linha por país desde 1971 (`data/organizacoes/nato-antes.json`, transcrito dos comunicados
+  anuais: em cada ano, o valor do comunicado mais recente) e escolhem‑se até quatro países para comparar com Portugal; os mastros da despesa também vão a 1971.
+- **Fotografias**: só de quem está no cargo, por decisão do autor. A de António Guterres já cá estava (CC BY 2.0); a de Mark Rutte é da NATO, com crédito
+  à vista. As da ONU não se usam: pedem autorização escrita. Os anteriores aparecem com a bandeira do país.
+- **Hinos** (`/europa`, `components/uniao/Hinos.tsx`, prefixo `hin-`): o português é a gravação da Presidência da República; os outros e o da União são da
+  Banda da Marinha dos Estados Unidos, em domínio público (Internet Archive). A onda e o vento na bandeira vêm do volume da própria gravação
+  (`lib/hinosDados.ts`). As gravações do Conselho da Europa têm direitos de autor e por isso só se dá a ligação.
+- O cabeçalho passava da largura do ecrã entre 560 e 640 px: os botões ficam só com o ícone até 640 px.
+
 ## 25 de dezembro de 2026: Portugal na ONU
 
 - **`/onu`** (`app/onu/`, `components/onu/`, prefixo `ou-`, e o que é comum em `components/organizacoes/`): a bandeira e o essencial, os
@@ -27,8 +50,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
   publica. Os assuntos vêm em inglês e traduzem-se em `ASSUNTOS` (`lib/onu.ts`); um assunto novo aparece em inglês até lá se juntar.
 - **Muda por data**: até 31 de dezembro de 2026 dirige António Guterres; a 1 de janeiro de 2027 passa a Catherine Pollard, interina até 28 de
   fevereiro. Quando for nomeado o sucessor, é preciso juntá-lo em `secretariosOnu` (a issue das falhas avisa a 22 de fevereiro).
-- **Limites dos dados**: das propostas que caíram, a ONU só publica em aberto as posteriores a 1992. As votações da Assembleia Geral ficam de
-  fora: a Biblioteca Digital da ONU não permite a leitura automática.
+- **Limites dos dados**: das propostas que caíram, a ONU só publica em aberto todos os votos das posteriores a 1992.
 - O emblema da ONU é de uso reservado: a bandeira só identifica a organização na página e não entra nas imagens do Lusómetro com quatro números.
 - O pipeline lê os Excel com `folhas.Livro`, e não com `openpyxl`, que não faz parte das dependências do projeto.
 

@@ -6,6 +6,7 @@ import { Analise } from "@/components/Analise";
 import { Retrato } from "@/components/europa/Retrato";
 import { Info } from "@/components/Info";
 import { MapaEuropa } from "@/components/MapaEuropa";
+import { Hinos } from "@/components/uniao/Hinos";
 import { Uniao } from "@/components/uniao/Uniao";
 import { Pagina } from "@/components/Pagina";
 import { RankingEuropa } from "@/components/RankingEuropa";
@@ -26,6 +27,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import "../historias/historias.css";
 import "./europa.css";
 import "./uniao.css";
+import "./hinos.css";
 
 export const metadata: Metadata = {
   title: "Portugal na Europa",
@@ -65,6 +67,7 @@ export default function Europa() {
           <MapaEuropa />
         </div>
         <Uniao presidentes={presidentes} doEuro={PAISES_UE.filter((p) => fichaPais(p.codigo)?.euro).length} hoje={hojeLisboa()} />
+        <Hinos nomes={Object.fromEntries(PAISES_UE.map((p) => [p.codigo === "EL" ? "GR" : p.codigo, { nome: p.nome, de: p.de }]))} />
         <section className="europa-paises" aria-labelledby="europa-paises-titulo">
           <TituloSeccao id="europa-paises-titulo">Os 27 Estados-{"\u2060"}membros</TituloSeccao>
           <ul>

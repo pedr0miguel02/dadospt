@@ -33,3 +33,10 @@ export function mapaNato(): { paises: { codigo: string; d: string }[]; resto: st
   const p = (lo: number, la: number) => (proj([lo, la]) ?? [0, 0]).map((v) => Math.round(v * 10) / 10) as [number, number];
   return { paises, resto, ilhas: [p(-28.6, 38.5), p(-27.2, 38.7), p(-25.5, 37.8), p(-31.2, 39.45), p(-17, 32.75)], lisboa: p(-9.1, 38.7) };
 }
+
+/** A despesa em defesa de cada país, em percentagem do PIB, de 1971 até hoje: os comunicados anuais até 2013 (nato-antes.json) e, daí em diante, o Excel da NATO. Até 2013, só quem já era membro. */
+export function defesaDesde1971(): { anos: number[]; pib: Record<string, (number | null)[]> } {
+  const a = JSON.parse(readFileSync(path.join(process.cwd(), "..", "data", "organizacoes", "nato-antes.json"), "utf-8")) as { anos: number[]; pib: Record<string, (number | null)[]> }, d = dadosNato();
+  const nada = (n: number) => Array<null>(n).fill(null), entrou = new Map(ADESOES.flatMap((x) => x.paises.map((p) => [p, x.ano] as const)));
+  return { anos: [...a.anos, ...d.anos], pib: Object.fromEntries([...new Set([...Object.keys(a.pib), ...Object.keys(d.pib)])].map((c) => [c, [...(a.pib[c] ?? nada(a.anos.length)).map((v, i) => (a.anos[i] >= (entrou.get(c) ?? 0) ? v : null)), ...(d.pib[c] ?? nada(d.anos.length))]])) };
+}

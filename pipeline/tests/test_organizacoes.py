@@ -20,22 +20,6 @@ def test_tabela_le_os_dois_blocos_e_ignora_as_notas():
     assert o.tabela(f, 1)[1] == {"PT": [300.457] * 12}
 
 
-def test_votos_juntam_as_adotadas_e_as_chumbadas():
-    adotadas = [
-        {"resolution": "S/RES/446 (1979)", "ms_vote": "Y", "date": 291081600000, "agenda": "Territories occupied by Israel", "description": "", "total_no": 0, "total_abstentions": 3},
-        {"resolution": "S/RES/1160 (1998)", "ms_vote": "Y", "date": 891302400000, "agenda": "Kosovo", "description": "", "total_no": 0, "total_abstentions": 1},
-        {"resolution": "S/RES/1200 (1998)", "ms_vote": "X", "date": 904521600000, "agenda": "sem votação", "description": "", "total_no": 0, "total_abstentions": 0},
-    ]
-    projetos = [
-        {"date": 891302400000, "yes": "Portugal, France", "no": "", "abstain": "China", "resolution": "1160 (1998)", "draft": "S/1998/284", "topic": "Kosovo", "agenda_item": "", "outcome": "Adopted by majority"},
-        {"date": 1328313600000, "yes": "Portugal", "no": "China, Russian Federation", "abstain": "", "resolution": None, "draft": "S/2012/77", "topic": "Syria", "agenda_item": "", "outcome": "Not adopted (veto)"},
-        {"date": 1328313600000, "yes": "France", "no": "", "abstain": "", "resolution": None, "draft": "S/2013/1", "topic": "", "agenda_item": "", "outcome": "Not adopted"},
-    ]
-    v = o.votos(adotadas, projetos)
-    assert [x[1] for x in v] == ["446", "1160", "S/2012/77"]
-    assert [x[3] for x in v] == ["M", "M", "V"] and v[1][6] == ["China"] and v[2][5] == ["China", "Russian Federation"]
-
-
 def test_missoes_somam_homens_e_mulheres_por_mes():
     antes = [{"Date": 957139200000, "Mission": "UNTAET", "Troops": 700, "Observers": None, "Civilian_Police": 41}]
     depois = [{"last_reporting_date": 1790726400000, "mission_acronym": "MINUSCA", "male_personnel": 100, "female_personnel": 20}, {"last_reporting_date": 1790726400000, "mission_acronym": "MINUSCA", "male_personnel": 5, "female_personnel": None}]
@@ -47,6 +31,12 @@ def test_quota_reparte_as_escalas_pelos_anos():
     assert o.quota([["Member State", 1956.0, 2025.0], [None, 1957.0, 2026.0], [None, None, 2027.0], ["Portugal", 0.25, 0.328]]) == [[1956, 0.25], [1957, 0.25], [2025, 0.328], [2026, 0.328], [2027, 0.328]]
 
 
+def test_quotas_reconhece_os_nomes_da_tabela():
+    linhas = [["Member State", None, 2025.0, 2026.0], [None, None, 1.0, 1.0], ["Germany a/", None, 5.0, 5.692], ["United Kingdom of Great Britain and Northern Ireland", None, 3.0, 3.991], ["Netherlands (Kingdom of the)", None, 1.0, 1.298], ["Total", None, 100.0, 100.0]]
+    assert o.quotas(linhas, 2026) == {"ano": 2026, "paises": [["DE", 5.692], ["GB", 3.991], ["NL", 1.298]]}
+    assert o.quotas(linhas, 2030)["ano"] == 2026
+
+
 def test_quadro_de_honra():
     html = "<tr><td>8</td><td>Portugal</td><td>10,500,804</td><td>9-Jan-26</td></tr>"
     assert o.pago(html) == {"dolares": 10500804, "dia": "2026-01-09"}
@@ -56,7 +46,8 @@ def test_quadro_de_honra():
 def test_uma_fonte_avariada_nao_estraga_a_outra(tmp_path, monkeypatch):
     monkeypatch.setattr(o, "PASTA", tmp_path)
     monkeypatch.setattr(o, "nato", lambda c, h: (_ for _ in ()).throw(ValueError("mudou")))
-    monkeypatch.setattr(o, "onu", lambda c, h: {"votos": []})
+    monkeypatch.setattr(o, "onu", lambda c, h: {"quota": []})
+    monkeypatch.setattr(o, "votacoes", lambda c, h: {"lido": "hoje"})
     with pytest.raises(ValueError, match="nato: mudou"):
         o.recolher(forcar=True, cliente=object())
     assert (tmp_path / "onu.json").exists() and not (tmp_path / "nato.json").exists()
@@ -72,7 +63,7 @@ def test_os_ficheiros_do_site():
     c = u["conselho"]
     assert all(len(m) == 15 and sum(p for _, p in m) == 5 for m in c["mesas"].values())
     assert {int(d[:4]) for d in c["presidencias"]} <= set(c["anos"])
-    assert all(v[4] in "YNA" and v[3] in "UMVF" and int(v[0][:4]) in c["anos"] for v in u["votos"])
+    assert len(u["quotas"]["paises"]) == 193 and abs(sum(v for _, v in u["quotas"]["paises"]) - 100) < 0.05 and dict(u["quotas"]["paises"])["PT"] == dict(map(tuple, u["quota"]))[u["quotas"]["ano"]]
     assert all(len(s) == len(u["paz"]["meses"]) for s in u["paz"]["series"].values()) and sum(u["vetos"]["por"].values()) >= u["vetos"]["total"]
 
 
@@ -84,9 +75,12 @@ def test_a_pagina_da_nato_bate_certo():
     n = json.loads((DADOS / "nato.json").read_text(encoding="utf-8"))
     assert set(todos) - {"IS"} == {k for k in n["pib"] if len(k) == 2}
     # De 1971 a 2013, um ano a seguir ao outro; os dados do Excel continuam em 2014
-    antes = [tuple(map(float, x)) for x in re.findall(r"\[(\d{4}), ([\d.]+), ([\d.]+), ([\d.]+)\]", t)]
-    assert [int(a[0]) for a in antes] == list(range(1971, 2014)) and n["anos"][0] == 2014
-    assert all(1 < v < 8 for a in antes for v in a[1:])
+    a = json.loads((DADOS / "nato-antes.json").read_text(encoding="utf-8"))
+    assert a["anos"] == list(range(1971, 2014)) and n["anos"][0] == 2014 and set(a["pib"]) <= set(n["pib"])
+    assert all(len(v) == len(a["anos"]) and all(x is None or 0.3 < x < 8 for x in v) for v in a["pib"].values())
+    # Só estes valores são de antes da adesão: a NATO publicou‑os, e o site não os mostra
+    entrou = {p: int(ano) for ano, ps in re.findall(r'ano: (\d{4}), paises: \[([^\]]+)\]', t) for p in re.findall(r'"([A-Z]{2})"', ps)}
+    assert {c for c, v in a["pib"].items() if len(c) == 2 for ano, x in zip(a["anos"], v) if x is not None and ano < entrou[c]} == {"ES", "ME", "MK"}
     # Quem dirige: cada um começa no ano em que o anterior acaba, ou no seguinte
     fita = [(int(a), None if b == "null" else int(b)) for a, b in re.findall(r"de: (\d{4}), ate: (\d{4}|null)", t)]
     assert len(fita) == 14 and fita[-1][1] is None and all(0 <= b[0] - a[1] <= 1 for a, b in zip(fita, fita[1:]))

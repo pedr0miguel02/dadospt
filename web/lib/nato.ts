@@ -1,6 +1,5 @@
 /**
- * A NATO: quem a dirige, quando entrou cada país e o que se gastou em defesa antes de 2014. Os números desde 2014 vêm
- * do Excel anual (data/organizacoes/nato.json, pipeline/pipeline/organizacoes.py).
+ * A NATO: quem a dirige, e quando entrou cada país. O que se gasta em defesa está em data/organizacoes (nato-antes.json e nato.json).
  */
 import type { Dirigente, Sede } from "./organizacoesTipos";
 
@@ -26,15 +25,3 @@ export const NOMES_NATO: Record<string, string> = {
   AL: "Albânia", BE: "Bélgica", BG: "Bulgária", CA: "Canadá", HR: "Croácia", CZ: "Chéquia", DK: "Dinamarca", EE: "Estónia", FI: "Finlândia", FR: "França", DE: "Alemanha", EL: "Grécia", HU: "Hungria", IS: "Islândia", IT: "Itália", LV: "Letónia",
   LT: "Lituânia", LU: "Luxemburgo", ME: "Montenegro", NL: "Países Baixos", MK: "Macedónia do Norte", NO: "Noruega", PL: "Polónia", PT: "Portugal", RO: "Roménia", SK: "Eslováquia", SI: "Eslovénia", ES: "Espanha", SE: "Suécia", TR: "Turquia", UK: "Reino Unido", US: "Estados Unidos",
 };
-
-/**
- * Despesa em defesa em percentagem do PIB, de 1971 a 2013: [ano, Portugal, aliados da Europa, Estados Unidos]. Transcrita dos comunicados
- * anuais da NATO («Financial and Economic Data Relating to NATO Defence»): em cada ano, o valor do comunicado mais recente que o traz.
- */
-export const DEFESA_ANTES: [number, number, number, number][] = [
-  [1971, 7.4, 3.7, 7.0], [1972, 7.0, 3.8, 6.6], [1973, 6.0, 3.6, 6.0], [1974, 7.4, 3.7, 6.1], [1975, 5.3, 3.8, 6.0], [1976, 4.0, 3.7, 5.3], [1977, 3.5, 3.6, 5.3], [1978, 3.5, 3.6, 5.1], [1979, 3.5, 3.6, 5.1], [1980, 3.5, 3.5, 5.1],
-  [1981, 3.5, 3.8, 5.8], [1982, 3.4, 3.9, 6.2], [1983, 3.4, 3.7, 6.4], [1984, 3.3, 3.6, 6.2], [1985, 3.2, 3.5, 6.5], [1986, 3.2, 3.4, 6.7], [1987, 3.1, 3.3, 6.5], [1988, 3.2, 3.2, 6.1], [1989, 3.2, 3.1, 5.8], [1990, 3.1, 3.0, 5.6],
-  [1991, 3.1, 2.9, 5.0], [1992, 2.7, 2.6, 5.1], [1993, 2.7, 2.6, 4.8], [1994, 2.6, 2.4, 4.3], [1995, 2.6, 2.3, 3.8], [1996, 2.4, 2.2, 3.5], [1997, 2.2, 2.2, 3.3], [1998, 2.1, 2.1, 3.1], [1999, 2.1, 2.1, 3.0], [2000, 2.1, 2.1, 3.1],
-  [2001, 2.1, 2.0, 3.1], [2002, 1.5, 2.0, 3.4], [2003, 1.5, 2.0, 3.8], [2004, 1.6, 1.9, 4.0], [2005, 1.7, 1.8, 4.0], [2006, 1.6, 1.8, 4.1], [2007, 1.4, 1.7, 4.2], [2008, 1.42, 1.69, 5.04], [2009, 1.53, 1.7, 5.32], [2010, 1.49, 1.63, 4.81],
-  [2011, 1.49, 1.55, 4.78], [2012, 1.41, 1.52, 4.42], [2013, 1.44, 1.49, 4.08],
-];

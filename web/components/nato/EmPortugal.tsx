@@ -17,7 +17,7 @@ const HOJE: [string, string, string, string][] = [
 
 export function EmPortugal() {
   return (
-    <section className="nt-portugal" aria-labelledby="em-portugal">
+    <section className="nt-portugal" data-fundo="marinho" aria-labelledby="em-portugal">
       <TituloSeccao id="em-portugal">A NATO em Portugal</TituloSeccao>
       <ol className="nt-datas">{DATAS.map(([ano, nome, texto]) => <li key={ano}><b>{ano}</b><div><h3>{nome}</h3><p>{texto}</p></div></li>)}</ol>
       <h3 className="nt-hoje-titulo">O que cá está hoje</h3>

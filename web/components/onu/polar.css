@@ -1,0 +1,5 @@
+/* --- O mundo visto do Polo Norte ------------------------------------------------------- */
+.mp { position: relative; width: 100%; aspect-ratio: 1; } .mp svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; } .mp svg:active { cursor: grabbing; } .mp .mapa-zoom-botoes svg { cursor: inherit; }
+.mp-mar { fill: #f5f9ff; } .mp-grelha { fill: none; stroke: #cbdcf8; stroke-width: 1.2; pointer-events: none; } .mp-pais { fill: #dfe7f3; stroke: #f5f9ff; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 0.35s linear; -webkit-tap-highlight-color: transparent; } .mp-ponto { r: calc(5.5px * var(--zoom-p, 1)); stroke-width: 1.2; }
+.mp-pais[data-estado="fora"] { fill: #e2e8f2; } .mp-pais[data-estado="pt"] { fill: #ffb800; } .mp-pais[data-aqui] { stroke: #ffb800; stroke-width: 3; paint-order: stroke; }
+@media (prefers-reduced-motion: reduce) { .mp-pais { transition: none; } }

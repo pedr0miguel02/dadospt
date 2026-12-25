@@ -6,7 +6,8 @@ import { linhasDasCopias, totalIndicadores } from "@/lib/contagem";
 import { FONTES_OFICIAIS, NOME_GRUPO, type GrupoFonte } from "@/lib/fontesOficiais";
 import { FOTOS } from "@/lib/fotos";
 import { paginas, ultimaRecolha } from "@/lib/dados";
-import { dataCurta, dataHora, fimDe, NOMES_FREQ, periodoCurto } from "@/lib/periodos";
+import { votacoesOnu } from "@/lib/onuVotos";
+import { dataCurta, dataHora, dataLonga, fimDe, NOMES_FREQ, periodoCurto } from "@/lib/periodos";
 import { NOME_TEMA, TEMAS } from "@/lib/temas";
 import { IndiceMetodo } from "@/components/IndiceMetodo";
 import { Pagina } from "@/components/Pagina";
@@ -45,6 +46,7 @@ export default function Fontes() {
   const cartao = cartaoFontes();
   const lista = paginas();
   const total = totalIndicadores();
+  const votos = votacoesOnu();
   const ano = new Date().getFullYear();
   const recolha = ultimaRecolha();
   const ordemTema = new Map(TEMAS.map((t, k) => [t.id, k]));
@@ -331,10 +333,12 @@ export default function Fontes() {
                 <li><strong>Observatório Naval dos Estados Unidos</strong> (o Sol e a Lua): o aviso do sítio indica que a informação é pública e pode ser copiada e distribuída, pedindo que se indique a fonte.</li>
                 <li><strong>União Europeia</strong> (ficha de cada país, em european-{"⁠"}union.europa.eu): licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0), nos termos do <a href="https://european-union.europa.eu/legal-notice_pt">aviso legal</a> do sítio.</li>
                 <li><strong>Parlamento Europeu</strong> (eurodeputados, sessões plenárias, votações nominais, perguntas e relatórios, no <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a>): licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a> (CC BY 4.0).</li>
-                <li><strong>NATO</strong> (despesa em defesa de cada aliado, militares, datas de adesão e secretários-{"\u2060"}gerais, em <a href="https://www.nato.int/">nato.int</a>): os números de 1971 a 2013 foram transcritos dos comunicados anuais.</li>
-                <li><strong>Nações Unidas</strong> (Conselho de Segurança, votações, vetos e missões de paz, nos <a href="https://psdata.un.org/">dados abertos do Peace and Security Data Hub</a>; quotas, na <a href="https://www.un.org/en/ga/contributions/">Comissão de Quotas</a>).</li>
+                <li><strong>NATO</strong> (despesa em defesa de cada aliado, militares, datas de adesão e secretários-{"\u2060"}gerais, em <a href="https://www.nato.int/">nato.int</a>): os números de 1971 a 2013 foram transcritos dos comunicados anuais. A fotografia de Mark Rutte é da NATO, que permite usar as suas imagens com essa indicação, para informar e sem fins comerciais.</li>
+                <li><strong>Nações Unidas</strong> (Conselho de Segurança, resoluções, vetos e missões de paz, nos <a href="https://psdata.un.org/">dados abertos do Peace and Security Data Hub</a>; quotas, na <a href="https://www.un.org/en/ga/contributions/">Comissão de Quotas</a>).</li>
+                <li><strong>Votos da Assembleia Geral</strong>: UN Dag Hammarskjöld Library, <a href="https://digitallibrary.un.org/record/4060887">General Assembly Voting Data</a>, Nova Iorque, Nações Unidas, {votos.edicao.slice(0, 4)}, edição de {dataLonga(votos.edicao)}. Os títulos em português são do Lusómetro; o oficial, em inglês, está em cada votação.</li>
                 <li><strong>Sedes da NATO e da ONU</strong>: maquetes feitas pelo Lusómetro a partir do modelo de Bruxelas (Paradigm, UrbIS, CC0) e do modelo em três dimensões e das fotografias aéreas da cidade e do estado de Nova Iorque. As bandeiras das duas organizações servem só para as identificar: o Lusómetro não tem ligação a nenhuma delas.</li>
                 <li><strong>Maquetes dos edifícios da União Europeia</strong>: feitas pelo Lusómetro a partir dos modelos oficiais em três dimensões e das fotografias aéreas da região de Bruxelas (Paradigm, UrbIS, CC0), da Ville et Eurométropole de Strasbourg (Maquette 3D 2022, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf">Licence Ouverte</a>), da Administration du cadastre et de la topographie do Luxemburgo (edifícios 3D 2023, CC0) e da Hessische Verwaltung für Bodenmanagement und Geoinformation (LoD2 e DOP20, <a href="https://www.govdata.de/dl-de/zero-2-0">Datenlizenz Deutschland Zero 2.0</a>). A página indica que fachadas são fotografadas e quais são desenhadas.</li>
+                <li><strong>Hinos nacionais e hino da União Europeia</strong>: o português é a gravação que a <a href="https://www.presidencia.pt/presidente-da-republica/a-presidencia/simbolos-nacionais/hino-nacional/">Presidência da República</a> disponibiliza. Os outros são gravações da Banda da Marinha dos Estados Unidos, em domínio público, guardadas no <a href="https://archive.org/details/us-navy-band-national-anthems-public-domain">Internet Archive</a>. O volume foi acertado para todos se ouvirem à mesma altura.</li>
                 <li><strong>Feriados municipais</strong>: fixados por deliberação de cada assembleia municipal; os feriados nacionais, pela lei. São factos públicos, sem direitos de autor.</li>
                 <li><strong>Símbolo do site, mapa da página inicial e mapas por distrito, por concelho e por região</strong>: desenhados a partir dos limites da CAOP 2025, da Direção-{"\u2060"}Geral do Território (licença CC BY 4.0).</li>
                 <li><strong>Mapa da Europa</strong>: fronteiras da Natural Earth (domínio público), simplificadas.</li>

@@ -124,7 +124,8 @@ jobs:
           # Parlamento Europeu (dados abertos do PE): os eurodeputados portugueses e as votações nominais, no máximo
           # uma leitura por dia; das sessões, só as novas e as dos últimos dias.
           python -m pipeline parlamento-europeu || echo "::warning::A recolha dos dados do Parlamento Europeu falhou; fica a versão anterior."
-          # NATO (despesa em defesa) e ONU (Conselho de Segurança, missões de paz e quota): no máximo uma leitura por dia.
+          # NATO (despesa em defesa) e ONU (Conselho de Segurança, votações, missões de paz e quota): no máximo uma leitura por dia. O ficheiro
+          # dos votos da Assembleia Geral (centenas de MB) só se descarrega quando a biblioteca da ONU publica uma edição nova.
           python -m pipeline organizacoes || echo "::warning::A recolha dos dados da NATO e da ONU falhou; fica a versão anterior."
           # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
           # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
@@ -153,7 +154,7 @@ jobs:
           fi
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
           # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
-          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/estado.json)" ]; then
+          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/organizacoes ../data/estado.json)" ]; then
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           else
             echo "mudou=false" >> "$GITHUB_OUTPUT"
@@ -192,6 +193,11 @@ jobs:
             data/fontes/*.json
             data/filtros/*.json
             data/temas/*.json
+            data/organizacoes/nato.json
+            data/organizacoes/onu.json
+            data/organizacoes/onu-assembleia.json
+            data/organizacoes/onu-conselho.json
+            data/organizacoes/votacoes-onu.json
             data/estado.json
           if-no-files-found: error
           retention-days: 1
@@ -217,7 +223,7 @@ jobs:
           NOVOS: ${{ runner.temp }}/novos
         run: |
           cd "$NOVOS"
-          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes|filtros|temas)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
+          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes|filtros|temas|organizacoes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
           if [ -n "$estranhos" ]; then
             echo "::error::Ficheiros inesperados nos dados recebidos:"
             echo "$estranhos"
@@ -273,7 +279,8 @@ jobs:
           if [ -d "$NOVOS/fontes" ]; then rm -rf data/fontes && mkdir -p data/fontes && cp "$NOVOS"/fontes/*.json data/fontes/; fi
           if [ -d "$NOVOS/filtros" ]; then mkdir -p data/filtros && cp "$NOVOS"/filtros/*.json data/filtros/; fi
           if [ -d "$NOVOS/temas" ]; then mkdir -p data/temas && cp "$NOVOS"/temas/*.json data/temas/; fi
-          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/filtros data/temas data/estado.json
+          if [ -d "$NOVOS/organizacoes" ]; then mkdir -p data/organizacoes && cp "$NOVOS"/organizacoes/*.json data/organizacoes/; fi
+          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/filtros data/temas data/organizacoes data/estado.json
           if git diff --cached --quiet; then
             echo "Sem alterações nos dados."
           else

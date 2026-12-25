@@ -231,8 +231,9 @@ export function areas(): Area[] {
           { href: "/edificios-da-uniao", nome: "Os edifícios da União", icone: "edificios-da-uniao", resumo: "Os sete edifícios onde se decide, em maquetes que rodam, e o que muda em Portugal." },
         ] },
         { titulo: "No mundo", itens: [
-          { href: "/onu", nome: "Portugal na ONU", icone: "onu", resumo: "Quem a dirige, Portugal no Conselho de Segurança, os votos, os capacetes azuis e a quota." },
-          { href: "/nato", nome: "Portugal na NATO", icone: "nato", resumo: "Quem a dirige, os 32 países, quanto gasta cada um em defesa e o que há em Portugal." },
+          { href: "/onu", nome: "Portugal na ONU", icone: "onu", resumo: "Quem vota como Portugal, o Conselho de Segurança, os capacetes azuis e quem paga." },
+          { href: "/onu/votacoes", nome: "Votações da ONU", icone: "onu", resumo: "Todas as votações desde 1946, com o voto de cada país, para procurar por assunto, país ou ano." },
+          { href: "/nato", nome: "Portugal na NATO", icone: "nato", resumo: "Os 32 países, quem a dirige, quanto gasta cada um em defesa desde 1971 e o que há em Portugal." },
           { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },
           { href: "/migracoes", nome: "Migrações", icone: "migracoes", resumo: "Quem vive cá vindo de fora, de que países, e quem entra e sai." },
         ] },

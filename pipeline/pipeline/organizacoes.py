@@ -3,14 +3,15 @@
 NATO: as tabelas em Excel do relatório «Defence Expenditure of NATO Countries», que a NATO publica uma ou
 duas vezes por ano: a despesa em defesa em percentagem do PIB, por habitante e em euros, os militares e em
 que se gasta. Os anos antes de 2014 vêm dos comunicados antigos, em papel digitalizado, e estão transcritos
-em web/lib/natoHistoria.ts.
+em data/organizacoes/nato-antes.json.
 
 ONU: os conjuntos de dados abertos do Peace and Security Data Hub (api.psdata.un.org): quem está no
-Conselho de Segurança e quem lhe preside, os votos de Portugal quando lá esteve, os vetos, e os militares e
-polícias portugueses em missões de paz, mês a mês; e, do Secretariado, a quota de Portugal no orçamento
-regular desde 1956 (Excel) e o que pagou este ano (quadro de honra).
+Conselho de Segurança e quem lhe preside, os vetos, e os militares e polícias portugueses em missões de paz,
+mês a mês; e, do Secretariado, a quota de Portugal no orçamento regular desde 1956 e a de todos os países este
+ano (Excel) e o que Portugal pagou este ano (quadro de honra). As votações estão em votos_onu.py.
 
-Saem dois ficheiros: data/organizacoes/nato.json e data/organizacoes/onu.json.
+Saem data/organizacoes/nato.json, onu.json e votacoes-onu.json (este só diz até onde vão as votações, que ficam em
+onu-assembleia.json e onu-conselho.json).
 
 Fontes: NATO (nato.int); Nações Unidas (psdata.un.org e un.org/en/ga/contributions).
 """
@@ -23,6 +24,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import votos_onu
 from .folhas import Livro
 from .rede import Cliente, FonteIndisponivel, PedidoInvalido
 
@@ -112,34 +114,6 @@ def _linhas(cliente: Cliente, conjunto: str, filtro: str | None = None, por_pagi
         n += 1
 
 
-def _nomes(x) -> list[str]:
-    return [p.strip() for p in (x or "").split(",") if p.strip()]
-
-
-def votos(adotadas: list[dict], projetos: list[dict]) -> list[list]:
-    """Cada votação em que Portugal esteve: [dia, resolução ou projeto, assunto, resultado, voto, contra, abstenções].
-
-    Resultado: U unanimidade, M maioria, V veto, F faltaram votos. As adotadas por aclamação não têm voto e
-    ficam de fora. Os projetos chumbados só estão nos dados desde 1992.
-    """
-    por_resolucao = {re.match(r"S/RES/(\d+)", x["resolution"])[1]: x for x in adotadas if x["ms_vote"] in ("Y", "N", "A")}
-    saida, vistas = [], set()
-    for x in projetos:
-        lados = {"Y": _nomes(x["yes"]), "N": _nomes(x["no"]), "A": _nomes(x["abstain"])}
-        meu = next((k for k, v in lados.items() if "Portugal" in v), None)
-        if not meu:
-            continue
-        r = (x["resolution"] or "").split(" ")[0]
-        vistas.add(r)
-        saida.append([_dia(x["date"]), r or x["draft"], x["topic"] or x["agenda_item"], "U" if "unanimously" in x["outcome"] else "M" if x["outcome"].startswith("Adopted") else "V" if "veto" in x["outcome"] else "F",
-                      meu, lados["N"], lados["A"]])
-    for r, x in por_resolucao.items():
-        if r not in vistas:
-            saida.append([_dia(x["date"]), r, x["agenda"] or re.sub(r"^.*?\[|\].*$", "", x["description"] or ""), "U" if x["total_no"] == 0 and x["total_abstentions"] == 0 and not x.get("total_non_voting") else "M",
-                          x["ms_vote"], [], []])
-    return sorted(saida, key=lambda v: (v[0], v[1]))
-
-
 def missoes(antes: list[dict], depois: list[dict]) -> dict:
     """Militares e polícias portugueses em cada missão, no último mês conhecido de cada mês do calendário."""
     meses: dict[str, Counter] = defaultdict(Counter)
@@ -166,6 +140,24 @@ def quota(linhas: list[list]) -> list[list]:
     return [[a, round(v, 3)] for de, ate, v in escala for a in range(de, ate + 1)]
 
 
+def quotas(linhas: list[list], ano: int) -> dict:
+    """A percentagem do orçamento regular que coube a cada país num ano (ou no último da tabela), da maior para a menor."""
+    colunas = {}
+    for r in linhas[:4]:
+        for j, x in enumerate(r):
+            if isinstance(x, (int, float)) and 1945 < x < 2100:
+                colunas[int(x)] = j
+    a = ano if ano in colunas else max(colunas)
+    j, saida = colunas[a], []
+    for r in linhas:
+        nome = next((x.strip() for x in r[:3] if isinstance(x, str) and x.strip()), "")
+        n = re.sub(r"\s+", " ", re.sub(r"[*†]|\b[a-z0-9]{1,2}/\s*$|\((formerly|kingdom).*?\)", "", nome, flags=re.I)).strip().lower().replace("’", "'")
+        c = votos_onu.NOMES.get(n) or votos_onu.NOMES.get(re.sub(r"\s*\(.*$", "", n))
+        if c and j < len(r) and isinstance(r[j], (int, float)) and r[j] > 0:
+            saida.append([c, round(float(r[j]), 3)])
+    return {"ano": a, "paises": sorted(saida, key=lambda x: -x[1])}
+
+
 def pago(html: str) -> dict | None:
     """O que Portugal pagou este ano ao orçamento regular, e quando, no quadro de honra."""
     celulas = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", html, re.S)]
@@ -183,15 +175,12 @@ def onu(cliente: Cliente, hoje: datetime) -> dict:
     anos = sorted(int(x["year"]) for x in membros if x["security_council_member"] == "Portugal")
     if not {1979, 1997, 2011, 2027} <= set(anos) or len(vetos) < 270:
         raise ValueError("ONU: os dados do Conselho de Segurança vieram incompletos.")
-    projetos = [x for a in anos if 1992 <= a <= hoje.year for x in _linhas(cliente, "DPPA-SCVOTES", f"year:{a}")]
-    meus = votos(_linhas(cliente, "DGC-SCRESAdopted", "ms_name:PORTUGAL"), projetos)
-    if len(meus) < 285:
-        raise ValueError(f"ONU: só vieram {len(meus)} votações de Portugal no Conselho de Segurança.")
     paz = missoes(_linhas(cliente, "DPPADPO-UCPre2010", "Contributor:Portugal"), _linhas(cliente, "DPO-UCHISTORICAL", "contributing_country:Portugal"))
     pagina = cliente.obter(QUOTAS + "scale.shtml").texto
     ficheiro = re.search(r'href="([^"]*Scale of Assessments[^"]*\.xlsx)"', pagina)
     livro = Livro(cliente.obter(QUOTAS + ficheiro[1].replace(" ", "%20")).conteudo)
-    escala = quota(list(livro.linhas(next(iter(livro.folhas)))))
+    folha = list(livro.linhas(next(iter(livro.folhas))))
+    escala = quota(folha)
     if len(escala) < 60 or not all(0.05 < v < 2 for _, v in escala):
         raise ValueError("ONU: a quota de Portugal não se leu bem.")
     dia = hoje.date().isoformat()
@@ -201,10 +190,28 @@ def onu(cliente: Cliente, hoje: datetime) -> dict:
         "conselho": {"anos": anos, "mesas": {str(a): mesa(a) for a in (ano - 1, ano, ano + 1) if len(mesa(a)) == 15},
                      "presidencias": sorted(_dia(x["presidency_begins"]) for x in presidentes if x["country"] == "Portugal"),
                      "proximas": sorted([_dia(x["presidency_begins"])[:7], x["country"]] for x in presidentes if _dia(x["presidency_begins"])[:7] >= dia[:7])},
-        "votos": meus, "vetos": {"total": len(vetos), "ultimo": max(_dia(x["date"]) for x in vetos), "por": {n: sum(int(x[k] or 0) for x in vetos) for k, n in PERMANENTES.items()}},
-        "quota": escala, "pago": pago(cliente.obter(QUOTAS + "honourroll.shtml").texto),
+        "vetos": {"total": len(vetos), "ultimo": max(_dia(x["date"]) for x in vetos), "por": {n: sum(int(x[k] or 0) for x in vetos) for k, n in PERMANENTES.items()}},
+        "quota": escala, "quotas": quotas(folha, hoje.year), "pago": pago(cliente.obter(QUOTAS + "honourroll.shtml").texto),
         "paz": {**paz, "mortes": len(_linhas(cliente, "DPPADPOSS-FATALITIES", "casualty_nationality:Portugal"))},
     }
+
+
+def votacoes(cliente: Cliente, agora: datetime) -> dict:
+    """Vê se há votações novas; os dois ficheiros grandes só se escrevem quando mudam."""
+    dia = agora.date().isoformat()
+    guardar = lambda f, fonte, d: f.write_text(json.dumps({"fonte": fonte, "atualizado": dia, **d}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")  # noqa: E731
+    ler = lambda f: json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}  # noqa: E731
+    ag, cs = PASTA / "onu-assembleia.json", PASTA / "onu-conselho.json"
+    antes = ler(cs)
+    c = votos_onu.conselho(cliente, _linhas, antes)
+    if any(c[k] != antes.get(k) for k in c):
+        guardar(cs, "Nações Unidas, Peace and Security Data Hub", c)
+    antes = ler(ag)
+    a = votos_onu.assembleia(cliente, antes)
+    if a:
+        guardar(ag, "UN Dag Hammarskjöld Library, General Assembly Voting Data", a)
+    a = a or antes
+    return {"assembleia": {"edicao": a["edicao"], "ultima": a["votos"][-1][0], "votacoes": len(a["votos"])}, "conselho": {"ultima": c["resolucoes"][-1][0], "resolucoes": len(c["resolucoes"]), "chumbados": len(c["chumbados"])}}
 
 
 # ---------- Tudo ----------
@@ -214,7 +221,8 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     c = cliente or Cliente(tempo_limite=120)
     PASTA.mkdir(parents=True, exist_ok=True)
     mudou, erros = False, []
-    for nome, ler, fonte in (("nato", nato, "NATO, Defence Expenditure of NATO Countries"), ("onu", onu, "Nações Unidas, Peace and Security Data Hub e Secretariado")):
+    for nome, ler, fonte in (("nato", nato, "NATO, Defence Expenditure of NATO Countries"), ("onu", onu, "Nações Unidas, Peace and Security Data Hub e Secretariado"),
+                             ("votacoes-onu", votacoes, "Nações Unidas, Biblioteca Dag Hammarskjöld e Peace and Security Data Hub")):
         f = PASTA / f"{nome}.json"
         antes = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         if not forcar and antes.get("lido") and agora - datetime.fromisoformat(antes["lido"]) < INTERVALO:

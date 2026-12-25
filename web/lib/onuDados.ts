@@ -4,16 +4,15 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { ASSUNTOS, GRUPOS_PAZ, OUTRAS_PAZ } from "./onu";
+import { arrumar } from "./bolhas";
+import { GRUPOS_PAZ, OUTRAS_PAZ } from "./onu";
 import { nomePais, PAISES } from "./paisesMundo";
 
 export interface DadosOnu {
   atualizado: string;
   conselho: { anos: number[]; mesas: Record<string, [string, boolean][]>; presidencias: string[]; proximas: [string, string][] };
-  /** Dia, resolução ou projeto, assunto, resultado (U, M, V ou F), voto de Portugal, contra, abstenções. */
-  votos: [string, string, string, "U" | "M" | "V" | "F", "Y" | "N" | "A", string[], string[]][];
   vetos: { total: number; ultimo: string; por: Record<string, number> };
-  quota: [number, number][]; pago: { dolares: number; dia: string } | null;
+  quota: [number, number][]; /** A parte de cada país num ano, da maior para a menor. */ quotas: { ano: number; paises: [string, number][] }; pago: { dolares: number; dia: string } | null;
   paz: { meses: string[]; series: Record<string, number[]>; mortes: number };
 }
 export const dadosOnu = (): DadosOnu => JSON.parse(readFileSync(path.join(process.cwd(), "..", "data", "organizacoes", "onu.json"), "utf-8"));
@@ -41,15 +40,16 @@ export function mesaDoConselho(d: DadosOnu, hoje: string): MesaDoAno | null {
   return { ano, lugares: ordem.map(([n, p]) => ({ iso: isoDaOnu(n), nome: emPortugues(n), permanente: p })), meses };
 }
 
-export interface Votacao { dia: string; /** «1160» ou «S/2012/77». */ codigo: string; url: string; assunto: string; ingles: boolean; resultado: "U" | "M" | "V" | "F"; voto: "Y" | "N" | "A"; contra: string[]; abstencoes: string[] }
-export function votacoesDaOnu(d: DadosOnu): { nome: string; votos: Votacao[] }[] {
-  const mandatos: number[][] = []; for (const a of d.conselho.anos) { const u = mandatos[mandatos.length - 1]; if (u && u[u.length - 1] === a - 1) u.push(a); else mandatos.push([a]); }
-  return mandatos.map((anos) => ({
-    nome: `${anos[0]}–${String(anos[0] + 1).slice(2)}`,
-    votos: d.votos.filter((v) => +v[0].slice(0, 4) >= anos[0] && +v[0].slice(0, 4) <= anos[0] + 1).map(([dia, codigo, assunto, resultado, voto, contra, abstencoes]) => ({
-      dia, codigo, url: `https://docs.un.org/${codigo.startsWith("S/") ? codigo : `S/RES/${codigo}(${dia.slice(0, 4)})`}`, assunto: ASSUNTOS[assunto] ?? assunto, ingles: !ASSUNTOS[assunto], resultado, voto, contra: contra.map(emPortugues), abstencoes: abstencoes.map(emPortugues),
-    })),
-  }));
+/** Os dois anos do mandato a que pertence `ano`, se Portugal lá estiver: «2027 e 2028». */
+export function mandatoDePortugal(d: DadosOnu, ano: number): string | null {
+  const a = d.conselho.anos; if (!a.includes(ano)) return null; let de = ano; while (a.includes(de - 1)) de--;
+  return `${de} e ${de + 1}`;
+}
+
+/** Quem paga a ONU: cada país com o seu círculo, já arrumado, numa caixa com o centro no zero. */
+export function quemPaga(d: DadosOnu): { paises: { c: string; nome: string; v: number; x: number; y: number; r: number }[]; raio: number } {
+  const b = arrumar(d.quotas.paises.map(([, v]) => Math.max(1.6, 28 * Math.sqrt(v)))), um = (v: number) => Math.round(v * 10) / 10;
+  return { paises: d.quotas.paises.map(([c, v], i) => ({ c, nome: CURTOS[c] ?? nomePais(c), v, x: um(b[i].x), y: um(b[i].y), r: um(b[i].r) })), raio: Math.ceil(Math.max(...b.map((x) => Math.hypot(x.x, x.y) + x.r))) + 3 };
 }
 
 export interface PazDados { meses: string[]; grupos: { nome: string; em: string; cor: string; valores: number[] }[] }
