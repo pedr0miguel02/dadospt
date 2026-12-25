@@ -8,6 +8,8 @@ import type { CartaoPartilha, ItemBarra, ItemNumero } from "../cartaoPartilha";
 import { indicadoresEuropeus } from "../dados";
 import { CIDADES, EDIFICIOS } from "../edificios";
 import { numero } from "../formato";
+import { NOMES_NATO } from "../nato";
+import { dadosNato } from "../natoDados";
 import { dadosMigracoes, isoDe } from "../migracoes";
 import { CPLP, dadosMundo } from "../mundo";
 import { fichaPais, indicadoresParaPaises, lugarBom, numerosPais } from "../paises";
@@ -80,6 +82,21 @@ export function cartaoEdificios(): CartaoPartilha {
     endereco: "lusometro.pt/edificios-da-uniao",
     ficheiro: "edificios-da-uniao",
     visual: { tipo: "barras", coluna: "Altura em metros", itens },
+  };
+}
+
+/** Portugal na NATO: quanto gasta cada aliado em defesa, no ano mais recente. */
+export function cartaoNato(): CartaoPartilha {
+  const d = dadosNato(), k = d.anos.length - 1, ordem = Object.keys(d.pib).filter((c) => c.length === 2 && d.pib[c][k] !== null).sort((a, b) => d.pib[b][k]! - d.pib[a][k]! || (a === "PT" ? -1 : b === "PT" ? 1 : 0)), lugar = ordem.indexOf("PT");
+  const mostra = [...new Set([...ordem.slice(0, 5), ...ordem.slice(Math.max(5, lugar - 2), lugar + 3), ordem[ordem.length - 1]])];
+  const itens: ItemBarra[] = mostra.map((c) => ({ nome: NOMES_NATO[c], valor: d.pib[c][k]!, texto: `${numero(d.pib[c][k]!, 2)} %`, detalhe: `${ordem.indexOf(c) + 1}.º lugar`, pais: c, realce: c === "PT" }));
+  return {
+    titulo: "Portugal na NATO",
+    subtitulo: `Despesa em defesa em percentagem do PIB, em ${d.anos[k]} (estimativa). Portugal é o ${lugar + 1}.º de ${ordem.length} aliados.`,
+    fonte: `Fonte: NATO, Defence Expenditure of NATO Countries, ${d.edicao}`,
+    endereco: "lusometro.pt/nato",
+    ficheiro: "portugal-na-nato",
+    visual: { tipo: "barras", coluna: "% do PIB", itens },
   };
 }
 

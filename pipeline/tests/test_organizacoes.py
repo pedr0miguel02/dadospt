@@ -1,6 +1,7 @@
 """Portugal na NATO e na ONU: a leitura das tabelas em Excel e dos dados abertos, e os ficheiros que o site usa."""
 import io
 import json
+import re
 from pathlib import Path
 
 import openpyxl
@@ -8,6 +9,7 @@ import pytest
 
 from pipeline import organizacoes as o
 
+WEB = Path(__file__).resolve().parents[2] / "web"
 DADOS = Path(__file__).resolve().parents[2] / "data" / "organizacoes"
 
 
@@ -77,3 +79,29 @@ def test_os_ficheiros_do_site():
     assert {int(d[:4]) for d in c["presidencias"]} <= set(c["anos"])
     assert all(v[4] in "YNA" and v[3] in "UMVF" and int(v[0][:4]) in c["anos"] for v in u["votos"])
     assert all(len(s) == len(u["paz"]["meses"]) for s in u["paz"]["series"].values()) and sum(u["vetos"]["por"].values()) >= u["vetos"]["total"]
+
+
+def test_a_pagina_da_nato_bate_certo():
+    t = (WEB / "lib" / "nato.ts").read_text(encoding="utf-8")
+    adesoes = [re.findall(r'"([A-Z]{2})"', p) for p in re.findall(r'ano: \d{4}, paises: \[([^\]]+)\]', t)]
+    todos = [p for a in adesoes for p in a]
+    assert len(adesoes[0]) == 12 and "PT" in adesoes[0] and len(todos) == len(set(todos)) == 32
+    n = json.loads((DADOS / "nato.json").read_text(encoding="utf-8"))
+    assert set(todos) - {"IS"} == {k for k in n["pib"] if len(k) == 2}
+    # De 1971 a 2013, um ano a seguir ao outro; os dados do Excel continuam em 2014
+    antes = [tuple(map(float, x)) for x in re.findall(r"\[(\d{4}), ([\d.]+), ([\d.]+), ([\d.]+)\]", t)]
+    assert [int(a[0]) for a in antes] == list(range(1971, 2014)) and n["anos"][0] == 2014
+    assert all(1 < v < 8 for a in antes for v in a[1:])
+    # Quem dirige: cada um começa no ano em que o anterior acaba, ou no seguinte
+    fita = [(int(a), None if b == "null" else int(b)) for a, b in re.findall(r"de: (\d{4}), ate: (\d{4}|null)", t)]
+    assert len(fita) == 14 and fita[-1][1] is None and all(0 <= b[0] - a[1] <= 1 for a, b in zip(fita, fita[1:]))
+
+
+def test_os_recortes_das_sedes():
+    for f in ("nato", "onu"):
+        p = WEB / "lib" / f"{f}.ts"
+        if not p.exists():
+            continue
+        i, larg, alt = re.search(r'id: "(\w+)", nome: "Sede.*?recorte: \[(\d+), (\d+)\]', p.read_text(encoding="utf-8")).groups()
+        d = (WEB / "public" / "maquetes" / f"{i}-recorte.webp").read_bytes()
+        assert (int(larg), int(alt)) == tuple(int.from_bytes(d[k:k + 3], "little") + 1 for k in (24, 27)), i

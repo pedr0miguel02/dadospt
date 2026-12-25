@@ -231,6 +231,7 @@ export function areas(): Area[] {
           { href: "/edificios-da-uniao", nome: "Os edifícios da União", icone: "edificios-da-uniao", resumo: "Os sete edifícios onde se decide, em maquetes que rodam, e o que muda em Portugal." },
         ] },
         { titulo: "No mundo", itens: [
+          { href: "/nato", nome: "Portugal na NATO", icone: "nato", resumo: "Quem a dirige, os 32 países, quanto gasta cada um em defesa e o que há em Portugal." },
           { href: "/mundo", nome: "Portugal no mundo", icone: "mundo", resumo: "Ao lado da UE, da OCDE e dos países de língua portuguesa." },
           { href: "/migracoes", nome: "Migrações", icone: "migracoes", resumo: "Quem vive cá vindo de fora, de que países, e quem entra e sai." },
         ] },

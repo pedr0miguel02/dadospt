@@ -18,6 +18,18 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 25 de dezembro de 2026: Portugal na NATO
+
+- **`/nato`** (`app/nato/`, `components/nato/`, prefixo `nt-`; o que é comum à página da ONU está em `components/organizacoes/`, prefixo
+  `org-`): a bandeira ao vento (`Pano.tsx`, WebGL), o essencial, os catorze secretários-gerais numa fita que se percorre, o mapa das adesões
+  (projeção centrada no Atlântico, desenhada na compilação em `lib/natoDados.ts`), a despesa em defesa de 1971 até hoje, os 31 aliados em
+  mastros, em que se gasta o dinheiro, a NATO em Portugal e a maquete da sede.
+- **Despesa de 1971 a 2013**: transcrita dos comunicados anuais (`DEFESA_ANTES`, em `lib/nato.ts`). Em cada ano fica o valor do comunicado
+  mais recente que o traz. A definição mudou em 2004 (aplicada desde 2002): diz-se no «i». A média de 1970 a 1974 (6,9 %) é da própria NATO.
+- **Desde 2014** vem do Excel anual (`data/organizacoes/nato.json`), sozinho: quando sair a edição seguinte, a página muda.
+- **Maquetes**: `MaqueteDe` aceita qualquer sede (`lib/organizacoesTipos.ts`); `Maquete` continua a servir a página dos edifícios da União.
+- Os rostos dos secretários-gerais não aparecem: mostra-se a bandeira do país de cada um.
+
 ## 25 de dezembro de 2026: a União Europeia num relance, e os dados da NATO e da ONU
 
 - **`/europa`, bloco «A União Europeia»** (`components/uniao/Uniao.tsx`, `app/europa/uniao.css`, prefixo `uni-`): o fundo é a própria
