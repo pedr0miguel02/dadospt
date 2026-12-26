@@ -125,6 +125,16 @@ export function rotuloEixo(valor: number, unidade: string, passo: number): strin
     return `${numero(valor / 1000, passo / 1000 >= 1 ? 0 : 1)} mil`;
   }
   if (unidade === "milhões de euros" && emMilhares) return `${numero(valor / 1000, passo / 1000 >= 1 ? 0 : 1)} mM€`;
+  // Milhares na fonte: o eixo na mesma escala do valor em destaque («5,0 mM€», «67 M€», «28 000 €», «4 580 mil»)
+  if (unidade === "milhares de euros") {
+    if (passo >= 1e5) return `${numero(valor / 1e6, passo >= 1e6 ? 0 : passo % 1e5 ? 2 : 1)} mM€`;
+    if (absMax >= 1e4 || passo >= 1000) return `${numero(valor / 1e3, passo >= 1e3 ? 0 : 1)} M€`;
+    return `${numero(valor * 1000, 0)} €`;
+  }
+  if (unidade === "milhares" || unidade.startsWith("milhares de ")) {
+    if (valor === 0) return "0";
+    return passo >= 1e5 ? `${numero(valor / 1e6, passo >= 1e6 ? 0 : passo % 1e5 ? 2 : 1)} mil M` : `${numero(valor, casas)} mil`;
+  }
   const n = numero(valor, casas);
   if (unidade === "%" || unidade.startsWith("% ")) return `${n}${ESPACO_FINO}%`;
   // Unidade monetária no eixo, como no "%": "35 000 € PPC", "1 000 €".
