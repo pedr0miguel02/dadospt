@@ -70,8 +70,8 @@
 .mn-r-refs { position: absolute; inset: -4px 0 auto 0; height: 0; pointer-events: none; }
 .mn-r-refs i { position: absolute; top: -6px; transform: translateX(-50%); font-style: normal; font-size: 0.64rem; font-weight: 570; color: var(--tinta-3); white-space: nowrap; }
 .mn-r-dica {
-  position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 10px 6px 7px; border-radius: 13px; background: var(--tinta); color: var(--pedra); font-size: 0.8rem; white-space: nowrap;
+  position: absolute; bottom: calc(100% + 2px); display: inline-flex; align-items: center; gap: 7px; width: max-content;
+  padding: 6px 10px 6px 7px; border-radius: 13px; background: var(--tinta); color: var(--pedra); font-size: 0.8rem; line-height: 1.25;
   pointer-events: none; z-index: 3; box-shadow: var(--sombra); font-variant-numeric: tabular-nums; animation: mn-r-eco 0.15s var(--saida);
 }
 .mn-r-dica .bandeira { border-radius: 2px; }

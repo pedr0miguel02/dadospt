@@ -179,7 +179,7 @@ function Faixa({ i, largura, ativa, onEscolher, realce, onRealce }: {
           )}
         </span>
         {sobre && (
-          <span className="mn-r-dica" style={{ left: Math.min(Math.max(sobre.x, 110), largura - 110) }} role="status">
+          <span className="mn-r-dica" style={{ left: sobre.x, translate: `${(-100 * sobre.x) / largura}% 0`, maxWidth: largura }} role="status">
             <Bandeira pais={sobre.pais} largura={18} />
             <strong>{nome(sobre.pais)}</strong>
             <span>{valorTxt(sobre.valor, i)}{sobre.ano !== i.ano ? ` (${sobre.ano})` : ""}</span>

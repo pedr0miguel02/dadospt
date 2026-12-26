@@ -51,6 +51,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **`/sondagens`**: tocar num ponto abre um balão com o valor, a empresa e a data. Na tabela do telemóvel, a empresa está por baixo da data.
 - **RTP Notícias**: é o nome da RTP3 desde 12 de outubro de 2025. Os relatórios da ERC até esse ano escrevem RTP3; `comNomesDeHoje()` (`web/lib/partidosTv.ts`) e o catálogo da publicidade
   trocam o nome, e a informação ao lado do título explica‑o.
+- **Corrigido noutras páginas**: a coluna «Oficial» do simulador de mandatos saía do cartão no Safari (a tabela refaz‑se com `key` quando a coluna aparece) e a etiqueta dos países em `/mundo` alargava a
+  página no telemóvel.
 - **17 logótipos novos** de canais e rádios da RTP, da SIC e da TVI. O da RTP Mundo foi tirado do PNG branco sobre azul que a RTP publica.
 
 ## 26 de dezembro de 2026: medalhas olímpicas na página do desporto
