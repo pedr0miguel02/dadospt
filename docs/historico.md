@@ -49,6 +49,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   mais) e em faixas. Na página de anúncios, o valor só aparece onde cabe e os outros meios escrevem‑se inteiros, com a conta dos que ficam de fora.
 - **`/partidos-na-televisao`**: no telemóvel há um só televisor e os logótipos por baixo mudam de canal.
 - **`/sondagens`**: tocar num ponto abre um balão com o valor, a empresa e a data. Na tabela do telemóvel, a empresa está por baixo da data.
+- **RTP Notícias**: é o nome da RTP3 desde 12 de outubro de 2025. Os relatórios da ERC até esse ano escrevem RTP3; `comNomesDeHoje()` (`web/lib/partidosTv.ts`) e o catálogo da publicidade
+  trocam o nome, e a informação ao lado do título explica‑o.
 - **17 logótipos novos** de canais e rádios da RTP, da SIC e da TVI. O da RTP Mundo foi tirado do PNG branco sobre azul que a RTP publica.
 
 ## 26 de dezembro de 2026: medalhas olímpicas na página do desporto

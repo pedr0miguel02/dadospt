@@ -24,7 +24,7 @@
 .hd-nota { font-size: 0.86rem; color: var(--tinta-3); line-height: 1.5; }
 
 /* O resultado */
-.hd-resultado { justify-items: center; }
+.hd-resultado { justify-items: center; grid-template-columns: minmax(0, 1fr); }
 .hd-resultado svg.hemiciclo { max-width: 460px; }
 .hd-maioria { margin-top: -6px; font-size: 0.85rem; color: var(--tinta-3); }
 .hd-tabela { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
@@ -34,11 +34,15 @@
 .hd-lista { display: inline-flex; align-items: center; gap: 8px; }
 .hd-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hd-lugares { font-weight: 620; font-size: 1.05rem; }
-.hd-dif { color: var(--tinta-3); }
+.hd-dif { color: var(--tinta-3); } .hd-tabela[data-mudou] .hd-dif { min-width: 4.2rem; }
 .hd-dif b { margin-left: 6px; font-weight: 600; }
 .hd-dif b[data-sinal="+"] { color: #1a8a5a; }
 .hd-dif b[data-sinal="-"] { color: #c8363a; }
 .hd-mudou .hd-lugares { color: var(--azulejo); }
+
+/* No telemóvel, com listas juntas o nome ocupa várias linhas e a tabela não passa da largura do ecrã */
+@media (max-width: 520px) { .hd-maioria { text-align: center; } .hd-tabela { font-size: 0.88rem; } .hd-tabela tbody th, .hd-tabela td { padding: 8px 3px; } .hd-tabela thead th { padding: 0 3px 8px; } .hd-lista { display: flex; flex-wrap: wrap; gap: 4px 7px; } .hd-dif b { margin-left: 4px; } }
+@media (max-width: 350px) { .hd-tabela { font-size: 0.8rem; } .hd-tabela thead th { font-size: 0.68rem; } .hd-tabela tbody th, .hd-tabela td { padding: 8px 2px; } .hd-lugares { font-size: 0.95rem; } .hd-tabela[data-mudou] .hd-dif { min-width: 3.5rem; } }
 
 /* As maiorias */
 .hd-maiorias { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; max-width: 760px; }

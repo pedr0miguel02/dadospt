@@ -6,6 +6,13 @@ export type Linha = [nome: string, grupo: string, presencas: number, segundos: n
 export interface Campanha { id: string; nome: string; periodo: string; linhas: string[]; canais: Record<string, [number, number[]]> }
 export interface DadosTv { fonte: string; pagina: string; ordem: string[]; anos: Record<string, Record<string, Linha[]>>; campanhas: Campanha[]; entrevistas: { ano: number; canais: string[]; linhas: [string, number, number][]; aprox: string[] }; relatorios: Record<string, string> }
 
+/** Os canais com o nome que têm hoje: a RTP3, como os relatórios até 2025 a escrevem, é a RTP Notícias desde 12 de outubro de 2025. */
+const HOJE: Record<string, string> = { RTP3: "RTP Notícias", "RTP3/RTP Notícias": "RTP Notícias" };
+const chaves = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [HOJE[k] ?? k, v])) as Record<string, T>;
+export const comNomesDeHoje = (d: DadosTv): DadosTv => ({
+  ...d, anos: Object.fromEntries(Object.entries(d.anos).map(([a, l]) => [a, chaves(l)])), campanhas: d.campanhas.map((c) => ({ ...c, canais: chaves(c.canais) })), entrevistas: { ...d.entrevistas, canais: d.entrevistas.canais.map((c) => HOJE[c] ?? c) },
+});
+
 export interface Formacao { id: string; nome: string; curto: string; cor: string }
 export const FORMACOES: Record<string, Formacao> = {
   PSD: { id: "PSD", nome: "PSD", curto: "PSD", cor: "var(--p-psd)" }, AD: { id: "AD", nome: "AD (coligação do PSD e do CDS‑PP)", curto: "AD", cor: "var(--p-psd)" }, CH: { id: "CH", nome: "Chega", curto: "CH", cor: "var(--p-ch)" }, PS: { id: "PS", nome: "PS", curto: "PS", cor: "var(--p-ps)" },

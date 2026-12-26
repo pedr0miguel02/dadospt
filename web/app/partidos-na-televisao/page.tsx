@@ -14,7 +14,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoPartidosTv } from "@/lib/cartoes/media";
 import { lerDados } from "@/lib/estradasDados";
 import { candidato, corVar, cssCores } from "@/lib/partidos";
-import { analiseTv, type DadosTv, FORMACOES, horas, num } from "@/lib/partidosTv";
+import { analiseTv, comNomesDeHoje, type DadosTv, FORMACOES, horas, num } from "@/lib/partidosTv";
 
 import "../parlamento/parlamento.css";
 import "./partidos-tv.css";
@@ -28,8 +28,9 @@ export const metadata: Metadata = {
 const LISTAS: Record<string, string> = { AD: "psd", CH: "ch", PS: "ps", IL: "il", L: "livre", CDU: "cdu", BE: "be", PAN: "pan", JPP: "jpp", ADN: "adn", "Ergue-te!": "pnr", MPT: "mpt", "Nós, Cidadãos!": "nc", "Nova Direita": "nd", "PCTP/MRPP": "pctp", PLS: "pls", PPM: "ppm", PTP: "ptp", RIR: "rir", Volt: "volt" };
 
 export default function PaginaPartidosTv() {
-  const d = lerDados<DadosTv>("temas/partidos-tv.json");
-  if (!d) notFound();
+  const lidos = lerDados<DadosTv>("temas/partidos-tv.json");
+  if (!lidos) notFound();
+  const d = comNomesDeHoje(lidos);
   const cores = { ...Object.fromEntries(Object.entries(LISTAS).map(([k, v]) => [k, corVar(v)])), ...Object.fromEntries(d.campanhas.filter((c) => c.id.startsWith("pre")).flatMap((c) => c.linhas.map((n) => [n, corVar(candidato(n === "André Pestana" ? "André Pestana da Silva" : n, "2026").cor)]))) };
   const e = d.entrevistas, anos = Object.keys(d.relatorios).sort();
   return (

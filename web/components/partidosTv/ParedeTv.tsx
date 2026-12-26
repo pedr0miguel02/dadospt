@@ -27,7 +27,7 @@ function Ecra({ canal, soma, linhas, medida, max, sel, aoEscolher, grande, k, li
     <article className="ptv-tv" data-grande={grande || undefined} data-escolhido={ligado || undefined} ref={ref} data-ligada={visto || undefined} style={{ "--k": k } as React.CSSProperties}>
       <svg className="ptv-antena" viewBox="0 0 80 30" aria-hidden="true"><path d="M40 30 16 4M40 30 60 7" /><circle cx="16" cy="4" r="3.4" /><circle cx="60" cy="7" r="3.4" /></svg>
       <div className="ptv-ecra">
-        <header><h3 data-logo={temLogo(canal) || undefined}><LogoCanal canal={canal} area={1500} largura={90} altura={30} /></h3><span>{medida === "n" ? num(total) : horas(total)}</span></header>
+        <header><h3 data-logo={temLogo(canal) || undefined}><LogoCanal canal={canal} area={1500} largura={118} altura={30} /></h3><span>{medida === "n" ? num(total) : horas(total)}</span></header>
         <ul>
           {linhas.map((p, i) => { const x = soma.g[p] ?? zero, f = FORMACOES[p]; return (
             <li key={p} data-orgao={ORGAOS.includes(p) || undefined} data-fora={sel && sel !== p ? "" : undefined} style={{ "--c": f.cor } as React.CSSProperties}>
@@ -52,7 +52,7 @@ function afastar(l: number[], d: number, de: number, ate: number): number[] {
 
 /** Uma formação, canal a canal, ao longo dos anos: a percentagem de todas as presenças do canal. */
 function Evolucao({ d, p, anos }: { d: DadosTv; p: string; anos: string[] }) {
-  const [caixa, L] = useLargura<HTMLDivElement>(760, 260), curto = L < 560, canais = [...new Set(anos.flatMap((a) => Object.keys(d.anos[a])))], A = curto ? 300 : 340, m = { e: 40, d: curto ? 96 : 130, c: 14, b: 32 };
+  const [caixa, L] = useLargura<HTMLDivElement>(760, 260), curto = L < 560, canais = [...new Set(anos.flatMap((a) => Object.keys(d.anos[a])))], A = curto ? 300 : 340, m = { e: 40, d: curto ? 108 : 130, c: 14, b: 32 };
   const val = (a: string, c: string) => { const l = d.anos[a][c]; if (!l) return null; const s = somar([l]); return ((s.g[p]?.n ?? 0) / s.n) * 100; }, brutos = canais.flatMap((c) => anos.map((a) => val(a, c) ?? 0)), v = useAnimadoLista(brutos, 620), topo = Math.max(...brutos, 1) * 1.08;
   const X = (i: number) => m.e + ((L - m.e - m.d) * i) / (anos.length - 1), Y = (x: number) => m.c + (A - m.c - m.b) * (1 - x / topo), passo = [0.5, 1, 2, 5, 10, 20].find((q) => topo / q <= 6) ?? 20, f = FORMACOES[p], [foco, setFoco] = useState<string | null>(null);
   // Os nomes à direita, encostados ao fim da linha e sem se sobreporem; um canal que deixou de ser analisado tem o nome no último ano
@@ -90,7 +90,7 @@ export function ParedeTv({ d }: { d: DadosTv }) {
           <Info sobre="as presenças">
             <Ler>Cada televisor é um canal. As barras são o número de vezes em que cada partido, o Governo ou o Presidente da República apareceram ou foram referidos numa notícia do noticiário de horário nobre. Em cada ano, as barras dos canais têm todas a mesma escala. Escolha um partido para o destacar em todos os canais. No telemóvel, os logótipos por baixo do televisor mudam de canal.</Ler>
             {" "}A mesma notícia conta para todos os que nela aparecem. A duração é a das notícias em que cada um aparece, não é tempo de palavra. A contagem não diz se a notícia é favorável ou desfavorável, nem se a presença é por iniciativa do partido ou do canal.
-            {" "}Os partidos estão pela ordem do número de deputados eleitos em 2025. As estruturas dos Açores e da Madeira contam com o partido; o PCP inclui a CDU. «Outros» reúne os outros partidos, as coligações autárquicas, os candidatos presidenciais e os governos regionais. A ERC deixou de analisar o Porto Canal em 2025, quando passou a canal de desporto.
+            {" "}Os partidos estão pela ordem do número de deputados eleitos em 2025. As estruturas dos Açores e da Madeira contam com o partido; o PCP inclui a CDU. «Outros» reúne os outros partidos, as coligações autárquicas, os candidatos presidenciais e os governos regionais. A ERC deixou de analisar o Porto Canal em 2025, quando passou a canal de desporto. A RTP Notícias chamou‑se RTP3 até 12 de outubro de 2025.
           </Info>
         </TituloSeccao>
         <div className="ptv-comandos" data-sem-imagem=""><Seletor legenda="Medida" valor={medida} onMudar={(v) => setMedida(v as Medida)} opcoes={[{ valor: "n", rotulo: "Número de presenças", curto: "Presenças" }, { valor: "s", rotulo: "Duração das notícias, em horas", curto: "Horas" }]} /><Correr anos={anos} k={k} setK={setK} ms={1500} /></div>
@@ -100,7 +100,7 @@ export function ParedeTv({ d }: { d: DadosTv }) {
         </div>
         <div className="ptv-canais ptv-comando" role="group" aria-label="Canal" data-sem-imagem="">
           <button type="button" aria-pressed={noAr === null} onClick={() => setLigado(null)}><strong>Todos</strong></button>
-          {canais.map((c) => <button key={c} type="button" aria-pressed={noAr === c} onClick={() => setLigado(c)}><LogoCanal canal={c} area={1500} largura={70} altura={30} /></button>)}
+          {canais.map((c) => <button key={c} type="button" aria-pressed={noAr === c} onClick={() => setLigado(c)}><LogoCanal canal={c} area={1600} largura={102} altura={31} /></button>)}
         </div>
       </section>
       <section className="ptv-seccao" aria-labelledby="ptv-anos">

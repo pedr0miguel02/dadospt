@@ -296,7 +296,8 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
           <PartilharResultado />
           <Hemiciclo cands={candsSim} rotulo={`Assembleia da República simulada: ${candsSim.map((c) => `${c.sigla} ${c.mandatos}`).join(", ")}`} classe="hd-hemiciclo" />
           <p className="hd-maioria">{MAIORIA} deputados para a maioria absoluta<ComoLer>Cada ponto é um deputado, com a cor da lista que o elegeu, da esquerda para a direita. Se mudar os votos ou os círculos, os pontos mudam de cor.</ComoLer></p>
-          <table className="hd-tabela">
+          {/* O Safari não volta a medir as colunas quando uma célula vazia ganha texto: a tabela refaz‑se quando a coluna «Oficial» aparece */}
+          <table className="hd-tabela" key={mudou ? "simulada" : "oficial"} data-mudou={mudou || undefined}>
             <thead>
               <tr><th scope="col">Lista</th><th scope="col" className="hd-num">Votos</th><th scope="col" className="hd-num">Deputados</th><th scope="col" className="hd-num">{mudou ? "Oficial" : ""}</th></tr>
             </thead>
