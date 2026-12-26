@@ -111,7 +111,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Cultura e desporto", itens: [
           { href: "/cinema", nome: "Cinema", icone: "cinema", resumo: "Bilhetes vendidos, salas e filmes desde 1950, e espectadores em cada região." },
-          { href: "/desporto", nome: "Desporto federado", icone: "desporto", resumo: "Praticantes de cada modalidade, por sexo e idade, clubes e treinadores." },
+          { href: "/desporto", nome: "Desporto", icone: "desporto", resumo: "Medalhas olímpicas de Portugal e praticantes federados de cada modalidade, por sexo e distrito." },
         ] },
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "Mortalidade", icone: "causas-de-morte", resumo: "Óbitos registados em cada dia, efeito previsto do frio e do calor e causas de morte por idade." },

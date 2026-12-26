@@ -18,6 +18,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 26 de dezembro de 2026: medalhas olímpicas na página do desporto
+
+- **`/desporto`** passou a chamar-se «Desporto» e abre com as 32 medalhas olímpicas de Portugal numa vitrina (`web/components/desporto/Medalhas.tsx`): arrumadas por ano, por metal ou por
+  modalidade, penduradas como pêndulos (`usePendulos.ts`), com a escolhida em grande, frente e verso. A arrumação é calculada em `web/lib/medalhasArrumacao.ts`, com um teste que verifica, em
+  todas as larguras, que nenhum disco tapa outro. As gravuras são desenhos do site: não se reproduzem as medalhas originais nem os símbolos olímpicos.
+- Dados copiados à mão para `data/temas/medalhas-olimpicas.json`: atletas, provas e marcas até 2016 do documento «Os medalhados olímpicos» do Comité Olímpico de Portugal; 2020 e 2024 das
+  notícias do mesmo Comité e dos resultados oficiais do Comité Olímpico Internacional. `pipeline/tests/test_medalhas_olimpicas.py` confirma os totais publicados pelo Comité. Atualiza-se depois
+  de cada edição dos Jogos (`catalogo/atualizacoes-manuais.json`).
+
 ## 26 de dezembro de 2026: mercado da eletricidade, alertas alimentares, mortalidade, empresas e meios de pagamento
 
 - **`/eletricidade`**: preço do mercado grossista em cada quarto de hora, produção e consumo do último dia completo, mapa das horas desde 2024 e média mensal desde 2010

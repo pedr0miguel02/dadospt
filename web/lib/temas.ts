@@ -17,7 +17,7 @@ export const TEMAS: Tema[] = [
   { id: "populacao", nome: "População", resumo: "Residentes, natalidade, mortalidade, casamentos, envelhecimento, migrações, nacionalidade e satisfação com a vida." },
   { id: "saude", nome: "Saúde", resumo: "Anos de vida saudável, mortalidade infantil, mortes evitáveis, acesso a cuidados, atividade do SNS e despesa em saúde." },
   { id: "educacao", nome: "Educação", resumo: "Escolaridade, abandono precoce, ensino superior e despesa pública." },
-  { id: "cultura-e-desporto", nome: "Cultura e desporto", resumo: "Cinema, teatro, museus, livros, emprego na cultura e praticantes desportivos." },
+  { id: "cultura-e-desporto", nome: "Cultura e desporto", resumo: "Cinema, teatro, museus, livros, emprego na cultura, praticantes desportivos e medalhas olímpicas." },
   { id: "empresas", nome: "Empresas", resumo: "Criação e encerramento de empresas, insolvências, atividade e endividamento." },
   { id: "banca-e-credito", nome: "Banca e crédito", resumo: "Depósitos, empréstimos, taxas de juro e solidez do sistema bancário." },
   { id: "mercados-financeiros", nome: "Mercados financeiros", resumo: "Juros da dívida pública, curva de rendimentos, juro do euro a um dia, câmbios do euro e tensão nos mercados." },
