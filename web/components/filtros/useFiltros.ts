@@ -5,6 +5,7 @@
  * está. Um filtro com o valor inicial não aparece no endereço.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 
 export function useFiltros<T extends Record<string, string>>(inicio: T): {
   f: T; mudar: (novo: Partial<T>) => void; limpar: () => void; ativos: (keyof T)[];
@@ -20,9 +21,9 @@ export function useFiltros<T extends Record<string, string>>(inicio: T): {
   }, [chaves]);
   useEffect(() => {
     if (!lido) return;
-    const u = new URL(window.location.href);
+    const u = enderecoAtual();
     for (const k of chaves) if (f[k] && f[k] !== inicio[k]) u.searchParams.set(k, f[k]); else u.searchParams.delete(k);
-    if (u.href !== window.location.href) window.history.replaceState(null, "", u);
+    guardarEndereco(u);
   }, [f, lido, chaves, inicio]);
   const mudar = useCallback((novo: Partial<T>) => setF((x) => ({ ...x, ...novo })), []);
   const limpar = useCallback(() => setF(inicio), [inicio]);

@@ -37,6 +37,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
   outra leva uma sombra ou uma luz à volta das letras. Um canal sem ficheiro fica com o
   nome escrito. Os símbolos dos partidos passaram também a PNG (`web/public/partidos/`) e usam‑se com `web/components/SimboloPartido.tsx`.
 
+### Revisão das quatro páginas (26 de dezembro, à noite)
+
+- **Endereço da página** (`web/lib/endereco.ts`): o Safari recusa mais de 100 alterações do endereço em 10 segundos e lança um erro que deita a página abaixo («This page couldn't load»). Arrastar o
+  dedo por um gráfico chegava para isso. `guardarEndereco()` muda o endereço no máximo uma vez em cada 0,7 segundos. **Nenhum componente deve chamar `history.replaceState` diretamente** (a única
+  exceção é `components/onu/Votacoes.tsx`, que guarda o estado da navegação).
+- **`/comunicacao-social`** chama‑se agora «Jornais, rádios e televisões». Os órgãos de cada empresa são uma lista por tipo (`components/media/Orgaos.tsx`), com o logótipo do canal, a frequência da
+  rádio ou o desenho de um jornal. A cadeia de propriedade guarda o caminho: tocar na faixa de baixo ou em «Voltar» recua um passo. No telemóvel mostram‑se três níveis de cada vez.
+- **`SEM_NOME`** (`pipeline/pipeline/donos_media.py`): registos que contam nos totais sem que o site mostre o nome. A informação ao lado do título do quiosque diz que nem todos aparecem pelo nome.
+- **`/publicidade-do-estado`**: «Campanhas e a regra dos 25 %» (`components/publicidade/Regional.tsx`) substitui o gráfico de pontos. Uma folha por campanha, em dois lados (menos de 25 % e 25 % ou
+  mais) e em faixas. Na página de anúncios, o valor só aparece onde cabe e os outros meios escrevem‑se inteiros, com a conta dos que ficam de fora.
+- **`/partidos-na-televisao`**: no telemóvel há um só televisor e os logótipos por baixo mudam de canal.
+- **`/sondagens`**: tocar num ponto abre um balão com o valor, a empresa e a data. Na tabela do telemóvel, a empresa está por baixo da data.
+- **17 logótipos novos** de canais e rádios da RTP, da SIC e da TVI. O da RTP Mundo foi tirado do PNG branco sobre azul que a RTP publica.
+
 ## 26 de dezembro de 2026: medalhas olímpicas na página do desporto
 
 - **`/desporto`** passou a chamar-se «Desporto» e abre com as 32 medalhas olímpicas de Portugal numa vitrina (`web/components/desporto/Medalhas.tsx`): arrumadas por ano, por metal ou por

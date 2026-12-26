@@ -134,6 +134,23 @@ def test_donos_dos_media():
         assert not any(q[0] == -1 and len(q) > 3 for q in x.get("d", []))
 
 
+def test_registos_reservados_contam_sem_nome(monkeypatch):
+    import hashlib
+    monkeypatch.setattr(D, "SEM_NOME", {hashlib.sha256(D.chave("Jornal de Exemplo").encode()).hexdigest()})
+    orgao = {"t": 0, "n": "Jornal de Exemplo", "o": "Jornal de Exemplo, Lda.", "c": "1106"}
+    b = {**D.vazio(), "nomes": {"x1": "Jornal de Exemplo, Lda.", "x2": "Outra Editora, S.A."}, "entidades": {"x1": ["", "Sociedade por quotas", "Comunicação Social"]}, "orgaos": [orgao, {**orgao, "n": "Outro", "o": "Outra Editora, S.A."}],
+         "capital": {"x1": ["2026-01-01", [["-", "", 100, 100]]], "x2": ["2026-01-01", [["x1", "", 60, 60]]]}, "contas": {"x1": {"2025": [10, 1, 2, 3]}}}
+    d = D.compor(D.reservar(b))
+    assert "Exemplo" not in json.dumps([b, d]) and "x1" not in json.dumps([b, d])
+    assert [o["n"] for o in d["orgaos"]] == ["", "Outro"]
+    um, outra = (d["empresas"][o["o"]] for o in d["orgaos"])
+    assert um == {"n": "", "j": "Sociedade por quotas", "m": 1, "d": [[-1, 100]], "c": {"2025": [10, 1, 2, 3]}}
+    assert d["empresas"][outra["d"][0][0]] is um or outra["d"][0][1] == 60
+    # Lido outra vez, junta as contas novas às que já estavam
+    b["nomes"]["x1"], b["contas"]["x1"] = "Jornal de Exemplo, Lda.", {"2026": [11, 1, 2, 3]}
+    assert set(D.reservar(b)["contas"]["reservado-1"]) == {"2025", "2026"}
+
+
 # ---------------------------------------------------------------- publicidade do Estado
 
 def test_publicidade_do_estado():

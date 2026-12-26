@@ -10,6 +10,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Mosaico, type CorMosaico } from "@/components/graficos/Mosaico";
 import { Seletor } from "@/components/Seletor";
+import { guardarEndereco } from "@/lib/endereco";
 import { numero, numeroComSinal } from "@/lib/formato";
 import {
   brutoPara, calcularAno, calcularMes, EXTRAS, IRS_JOVEM, IRS_JOVEM_VEZES_IAS, MES_FERIAS, MES_NATAL, MES_SEM_TRABALHO,
@@ -96,7 +97,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
   }, [anos]);
   useEffect(() => {
     if (bruto === null) return;
-    window.history.replaceState(null, "", `${window.location.pathname}?bruto=${bruto}&ano=${ano}`);
+    guardarEndereco(`${window.location.pathname}?bruto=${bruto}&ano=${ano}`);
   }, [bruto, ano]);
 
   const regras = REGRAS[ano];

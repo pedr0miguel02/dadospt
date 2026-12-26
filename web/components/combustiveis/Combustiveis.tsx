@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
 import { MapaZoom } from "@/components/MapaZoom";
 import "@/components/graficos/graficos.css";
+import { guardarEndereco } from "@/lib/endereco";
 import type { Posto } from "@/lib/combustiveis";
 import { numero } from "@/lib/formato";
 import { caixaDe, caixaEm, LUGARES_PONTOS } from "@/lib/lugaresMapa";
@@ -153,7 +154,7 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
     if (comb !== ordem[0]) q.set("combustivel", comb);
     if (slug) q.set("concelho", slug);
     const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
-    if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
+    guardarEndereco(nova);
   }, [comb, slug, ordem]);
 
   const todosComEste = useMemo(() => (postos ?? []).filter((p) => p.p[comb]), [postos, comb]);

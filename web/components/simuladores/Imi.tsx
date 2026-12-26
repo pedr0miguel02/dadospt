@@ -5,6 +5,7 @@
  * Autoridade Tributária (Portal das Finanças); o imposto estimado é VPT × taxa, menos a dedução
  * do IMI familiar quando o município a aplica.
  */
+import { guardarEndereco } from "@/lib/endereco";
 import { deLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -93,7 +94,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
   useEffect(() => {
     const q = new URLSearchParams({ concelho: codigo, ano });
     if (vpt !== null) q.set("vpt", String(vpt));
-    window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
+    guardarEndereco(`${window.location.pathname}?${q}`);
   }, [codigo, ano, vpt]);
 
   const [geo, setGeo] = useState<Geometria | null>(null);

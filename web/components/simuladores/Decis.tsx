@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
+import { guardarEndereco } from "@/lib/endereco";
 import { numero } from "@/lib/formato";
 import type { AnoDecis } from "@/lib/simuladores";
 import { useAnimado } from "@/lib/useAnimado";
@@ -66,7 +67,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
     if (valor === null) return;
     const q = new URLSearchParams({ valor: String(valor), periodo, pessoas: String(pessoas ?? 1), criancas: String(criancas ?? 0) });
     if (ano !== ultimo.ano) q.set("ano", String(ano));
-    window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
+    guardarEndereco(`${window.location.pathname}?${q}`);
   }, [valor, periodo, pessoas, criancas, ano, ultimo.ano]);
 
   const dados = anos.find((x) => x.ano === ano) ?? ultimo;

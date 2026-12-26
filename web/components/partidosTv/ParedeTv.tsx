@@ -17,11 +17,14 @@ import { useVisto } from "@/lib/useVisto";
 const FONTE = "ERC, relatórios do pluralismo político‑partidário", ORGAOS = ["gov", "pr"];
 type Medida = "n" | "s";
 
-function Ecra({ canal, soma, linhas, medida, max, sel, aoEscolher, grande, k }: { canal: string; soma: ReturnType<typeof somar>; linhas: string[]; medida: Medida; max: number; sel: string | null; aoEscolher: (p: string) => void; grande?: boolean; k: number }) {
+/** O nome que cabe num televisor grande. */
+const nome = (p: string) => (p === "pr" ? "Presidente" : ["IL", "BE", "PCP"].includes(p) ? p : FORMACOES[p].nome.replace(/ \(.*/, ""));
+
+function Ecra({ canal, soma, linhas, medida, max, sel, aoEscolher, grande, k, ligado }: { canal: string; soma: ReturnType<typeof somar>; linhas: string[]; medida: Medida; max: number; sel: string | null; aoEscolher: (p: string) => void; grande?: boolean; k: number; ligado: boolean }) {
   const zero: Soma = { n: 0, s: 0 }, v = useAnimadoLista(linhas.map((p) => (soma.g[p] ?? zero)[medida]), 560), [ref, visto] = useVisto<HTMLDivElement>(0.2), total = medida === "n" ? soma.n : soma.s;
   const outras = Object.entries(soma.g).filter(([g]) => !linhas.includes(g)).reduce((s, [, x]) => s + x[medida], 0);
   return (
-    <article className="ptv-tv" data-grande={grande || undefined} ref={ref} data-ligada={visto || undefined} style={{ "--k": k } as React.CSSProperties}>
+    <article className="ptv-tv" data-grande={grande || undefined} data-escolhido={ligado || undefined} ref={ref} data-ligada={visto || undefined} style={{ "--k": k } as React.CSSProperties}>
       <svg className="ptv-antena" viewBox="0 0 80 30" aria-hidden="true"><path d="M40 30 16 4M40 30 60 7" /><circle cx="16" cy="4" r="3.4" /><circle cx="60" cy="7" r="3.4" /></svg>
       <div className="ptv-ecra">
         <header><h3 data-logo={temLogo(canal) || undefined}><LogoCanal canal={canal} area={1500} largura={90} altura={30} /></h3><span>{medida === "n" ? num(total) : horas(total)}</span></header>
@@ -29,7 +32,7 @@ function Ecra({ canal, soma, linhas, medida, max, sel, aoEscolher, grande, k }: 
           {linhas.map((p, i) => { const x = soma.g[p] ?? zero, f = FORMACOES[p]; return (
             <li key={p} data-orgao={ORGAOS.includes(p) || undefined} data-fora={sel && sel !== p ? "" : undefined} style={{ "--c": f.cor } as React.CSSProperties}>
               <button type="button" aria-pressed={sel === p} onClick={() => aoEscolher(p)} data-dica={`${f.nome}, ${canal}\n${num(x.n)} presenças (${pct((x.n / soma.n) * 100)})\n${horas(x.s)} de notícias`}>
-                <SimboloPartido sigla={p} largura={grande ? 38 : 27} altura={grande ? 21 : 15} /><b>{grande ? (p === "pr" ? "Presidente" : ["IL", "BE", "PCP"].includes(p) ? p : f.nome.replace(/ \(.*/, "")) : ORGAOS.includes(p) ? <><span className="ptv-longo">{f.curto}</span><span className="ptv-breve" aria-hidden="true">{p === "gov" ? "Gov." : "Pres."}</span></> : f.curto}</b><i><u style={{ width: `${(v[i] / max) * 100}%` }} /></i><span>{medida === "n" ? num(Math.round(v[i])) : num(v[i] / 3600, v[i] < 36000 ? 1 : 0)}</span>
+                <SimboloPartido sigla={p} largura={grande ? 38 : 27} altura={grande ? 21 : 15} /><b>{grande ? nome(p) : <><span className="ptv-breve">{f.curto}</span><span className="ptv-longo">{nome(p)}</span></>}</b><i><u style={{ width: `${(v[i] / max) * 100}%` }} /></i><span>{medida === "n" ? num(Math.round(v[i])) : num(v[i] / 3600, v[i] < 36000 ? 1 : 0)}</span>
               </button>
             </li>); })}
         </ul>
@@ -72,10 +75,12 @@ function Evolucao({ d, p, anos }: { d: DadosTv; p: string; anos: string[] }) {
 }
 
 export function ParedeTv({ d }: { d: DadosTv }) {
-  const anos = Object.keys(d.anos).sort(), [k, setK] = useState(anos.length - 1), [medida, setMedida] = useState<Medida>("n"), [sel, setSel] = useState<string | null>(null), ano = anos[k], canais = Object.keys(d.anos[ano]);
+  const anos = Object.keys(d.anos).sort(), [k, setK] = useState(anos.length - 1), [medida, setMedida] = useState<Medida>("n"), [sel, setSel] = useState<string | null>(null), [ligado, setLigado] = useState<string | null>(null), ano = anos[k], canais = Object.keys(d.anos[ano]);
   const linhas = [...ordemPartidos(d, Object.values(d.anos[ano]).some((l) => l.some((x) => x[1] === "AD"))), ...ORGAOS], soma = canais.map((c) => somar([d.anos[ano][c]])), total = somar(canais.map((c) => d.anos[ano][c]));
   // A mesma escala em todos os canais do ano; no conjunto, a sua
   const maior = (l: ReturnType<typeof somar>[]) => Math.max(...l.flatMap((x) => linhas.map((p) => x.g[p]?.[medida] ?? 0))), max = maior(soma), maxT = maior([total]);
+  // No telemóvel há um só televisor e os logótipos são o comando que muda de canal
+  const noAr = ligado && canais.includes(ligado) ? ligado : null;
   const escolher = (p: string) => setSel(sel === p ? null : p), foco = sel ?? "gov", f = FORMACOES[foco];
   return (
     <>
@@ -83,15 +88,19 @@ export function ParedeTv({ d }: { d: DadosTv }) {
         <TituloSeccao id="ptv-canais" fonte={FONTE}>
           Presenças em cada canal, {ano}
           <Info sobre="as presenças">
-            <Ler>Cada televisor é um canal. As barras são o número de vezes em que cada partido, o Governo ou o Presidente da República apareceram ou foram referidos numa notícia do noticiário de horário nobre. Em cada ano, as barras dos canais têm todas a mesma escala. Escolha um partido para o destacar em todos os canais.</Ler>
+            <Ler>Cada televisor é um canal. As barras são o número de vezes em que cada partido, o Governo ou o Presidente da República apareceram ou foram referidos numa notícia do noticiário de horário nobre. Em cada ano, as barras dos canais têm todas a mesma escala. Escolha um partido para o destacar em todos os canais. No telemóvel, os logótipos por baixo do televisor mudam de canal.</Ler>
             {" "}A mesma notícia conta para todos os que nela aparecem. A duração é a das notícias em que cada um aparece, não é tempo de palavra. A contagem não diz se a notícia é favorável ou desfavorável, nem se a presença é por iniciativa do partido ou do canal.
             {" "}Os partidos estão pela ordem do número de deputados eleitos em 2025. As estruturas dos Açores e da Madeira contam com o partido; o PCP inclui a CDU. «Outros» reúne os outros partidos, as coligações autárquicas, os candidatos presidenciais e os governos regionais. A ERC deixou de analisar o Porto Canal em 2025, quando passou a canal de desporto.
           </Info>
         </TituloSeccao>
         <div className="ptv-comandos" data-sem-imagem=""><Seletor legenda="Medida" valor={medida} onMudar={(v) => setMedida(v as Medida)} opcoes={[{ valor: "n", rotulo: "Número de presenças", curto: "Presenças" }, { valor: "s", rotulo: "Duração das notícias, em horas", curto: "Horas" }]} /><Correr anos={anos} k={k} setK={setK} ms={1500} /></div>
         <div className="ptv-parede" data-sete={canais.length > 6 || undefined}>
-          <Ecra canal="Todos os canais" soma={total} linhas={linhas} medida={medida} max={maxT} sel={sel} aoEscolher={escolher} grande k={0} />
-          {canais.map((c, i) => <Ecra key={c} canal={c} soma={soma[i]} linhas={linhas} medida={medida} max={max} sel={sel} aoEscolher={escolher} k={i + 1} />)}
+          <Ecra canal="Todos os canais" soma={total} linhas={linhas} medida={medida} max={maxT} sel={sel} aoEscolher={escolher} grande k={0} ligado={noAr === null} />
+          {canais.map((c, i) => <Ecra key={c} canal={c} soma={soma[i]} linhas={linhas} medida={medida} max={max} sel={sel} aoEscolher={escolher} k={i + 1} ligado={noAr === c} />)}
+        </div>
+        <div className="ptv-canais ptv-comando" role="group" aria-label="Canal" data-sem-imagem="">
+          <button type="button" aria-pressed={noAr === null} onClick={() => setLigado(null)}><strong>Todos</strong></button>
+          {canais.map((c) => <button key={c} type="button" aria-pressed={noAr === c} onClick={() => setLigado(c)}><LogoCanal canal={c} area={1500} largura={70} altura={30} /></button>)}
         </div>
       </section>
       <section className="ptv-seccao" aria-labelledby="ptv-anos">

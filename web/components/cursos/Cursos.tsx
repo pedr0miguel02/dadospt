@@ -11,6 +11,7 @@ import { Distribuicao, type Vista } from "@/components/graficos/Distribuicao";
 import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { chaveNome, type Curso, type Escola, idEscola, type LinhaProcura, NOME_GRAU, nomeEscola, type PontoCurso } from "@/lib/cursosTipos";
 import { caixa, type Grupo } from "@/lib/distribuicao";
 import { useLargura } from "@/lib/useLargura";
@@ -55,7 +56,7 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
     const c = l.find((x) => x.id === id);
     if (!c) return;
     setCurso(c); setNome(c.nome);
-    const u = new URL(location.href); u.searchParams.set("curso", id); history.replaceState(null, "", u);
+    const u = enderecoAtual(); u.searchParams.set("curso", id); guardarEndereco(u);
     if (descer) requestAnimationFrame(() => ficha.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, []);
   useEffect(() => { const c = new URLSearchParams(location.search).get("curso"); if (c && c !== inicial.id) void abrir(c); }, [abrir, inicial.id]);

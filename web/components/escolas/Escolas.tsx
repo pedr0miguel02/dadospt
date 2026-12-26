@@ -11,6 +11,7 @@ import { MapaValores } from "@/components/graficos/MapaValores";
 import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { corDiferenca, type Conclusao, type DadosEscolas, type Escola, NIVEIS_ESCOLA, type NivelEscola, type PontoEscola } from "@/lib/escolasTipos";
 import { deLugar } from "@/lib/lugares";
 import { useLargura } from "@/lib/useLargura";
@@ -42,7 +43,7 @@ export function Escolas({ inicial, anos, anosAlunos, pais, concelhos, nomes, pri
     fetch(`/dados/escolas/${concelho}.json`).then((r) => r.json()).then((l: Escola[]) => { if (vivo) setLista(l); }).catch(() => {});
     return () => { vivo = false; };
   }, [concelho, primeiras]);
-  const escolher = (c: string) => { if (!nomeC.has(c)) return; setConcelho(c); const u = new URL(location.href); u.searchParams.set("concelho", c); history.replaceState(null, "", u); };
+  const escolher = (c: string) => { if (!nomeC.has(c)) return; setConcelho(c); const u = enderecoAtual(); u.searchParams.set("concelho", c); guardarEndereco(u); };
 
   const pontos = (todos[nivel] ?? []).filter((p) => dif(p[3][k]) !== null), acima = pontos.filter((p) => dif(p[3][k])! >= 0).length;
   const comandos = (

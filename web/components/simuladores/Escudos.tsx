@@ -8,6 +8,7 @@ import Link from "@/components/Ligacao";
 import { useEffect, useState } from "react";
 
 import { Seletor } from "@/components/Seletor";
+import { guardarEndereco } from "@/lib/endereco";
 import { numero } from "@/lib/formato";
 import { escudo, escudosParaEuros, eurosParaEscudos, ESCUDOS_POR_EURO } from "@/lib/simuladoresCalc";
 import { useAnimado } from "@/lib/useAnimado";
@@ -58,7 +59,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
     if (valor === null) return;
     const q = new URLSearchParams({ valor: String(valor) });
     if (sentido === "euros") q.set("de", "euros");
-    window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
+    guardarEndereco(`${window.location.pathname}?${q}`);
   }, [valor, sentido]);
 
   const conta = valor === null ? null : sentido === "escudos" ? escudosParaEuros(valor) : eurosParaEscudos(valor);

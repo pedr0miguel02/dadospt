@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { cemPartes } from "@/lib/desenho";
 import { euros, percentagem } from "@/lib/euros";
 import { FATIAS, fatiaDe, GRUPOS, type FichaEmpresa, type FichaEntidade } from "@/lib/lupaTipos";
@@ -77,10 +78,10 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
       setFicha({ t, k, f: d[k] } as Aberta);
       setTexto("");
       setAberto(false);
-      const u = new URL(window.location.href);
+      const u = enderecoAtual();
       u.searchParams.set("nif", k);
       if (t === "m") u.searchParams.set("empresa", "1"); else u.searchParams.delete("empresa");
-      window.history.replaceState(null, "", u);
+      guardarEndereco(u);
       if (rolar) raiz.current?.scrollIntoView({ block: "start" });
     }).catch(() => setErro(true));
   }, []);

@@ -9,12 +9,13 @@ import { Especies } from "@/components/areasProtegidas/Especies";
 import { Explorar, type IlhaForma, type Lugares } from "@/components/areasProtegidas/Explorar";
 import { Fogos } from "@/components/areasProtegidas/Fogos";
 import { Registo } from "@/components/areasProtegidas/Registo";
+import { guardarEndereco } from "@/lib/endereco";
 import type { DadosAreas } from "@/lib/areasProtegidasTipos";
 
 export function AreasProtegidas({ d, ilhas, lugares, frases }: { d: DadosAreas; ilhas: IlhaForma[]; lugares: Lugares; frases: React.ReactNode }) {
   const [id, setId] = useState("peneda-geres"), topo = useRef<HTMLDivElement>(null);
   useEffect(() => { const h = decodeURIComponent(location.hash.slice(1)); if (d.areas.some((a) => a.id === h)) setId(h); }, [d]);
-  const escolher = useCallback((x: string) => { setId(x); history.replaceState(null, "", `#${x}`); }, []);
+  const escolher = useCallback((x: string) => { setId(x); guardarEndereco(`#${x}`); }, []);
   const ver = useCallback((x: string) => { escolher(x); topo.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, [escolher]);
   return (
     <>

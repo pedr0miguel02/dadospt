@@ -9,6 +9,7 @@
 import Link from "@/components/Ligacao";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { partesDoValor } from "@/lib/formato";
 import { periodoLongo } from "@/lib/periodos";
 import type { Frequencia } from "@/lib/tipos";
@@ -101,7 +102,7 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
     const q = new URLSearchParams();
     lugares.filter(Boolean).forEach((s, k) => q.set(LETRAS[k], s));
     const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
-    if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
+    guardarEndereco(nova);
   }, [lugares]);
 
   const escolher = (k: number, slug: string) => setLugares((l) => l.map((s, j) => (j === k ? slug : s)));

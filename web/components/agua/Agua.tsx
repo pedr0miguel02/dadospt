@@ -11,6 +11,7 @@ import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { type ConcelhoAgua, type DadosAgua, DESTINOS, GESTAO, gestaoDe, type IndicadorAgua, type Ramo, RAMOS, somaRamos } from "@/lib/aguaTipos";
 import { deLugar, emLugar } from "@/lib/lugares";
 import { useAnimadoLista } from "@/lib/useAnimado";
@@ -27,7 +28,7 @@ export function Agua({ anos, anosSegura, precos, primeiro, nomes, total, segPais
   const [d, setD] = useState<DadosAgua | null>(null), [con, setCon] = useState(primeiro.codigo), nome = useMemo(() => new Map(nomes), [nomes]);
   useEffect(() => { fetch("/dados/agua.json").then((r) => r.json()).then(setD).catch(() => {}); }, []);
   useEffect(() => { const c = new URLSearchParams(location.search).get("concelho"); if (c && nome.has(c)) setCon(c); }, [nome]);
-  const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = new URL(location.href); u.searchParams.set("concelho", c); history.replaceState(null, "", u); };
+  const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = enderecoAtual(); u.searchParams.set("concelho", c); guardarEndereco(u); };
   const x = d?.concelhos[con] ?? (con === primeiro.codigo ? primeiro.dados : null), n = nome.get(con) ?? "";
   const lugar = <label className="agt-lugar" data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => escolher(e.target.value)}>{nomes.map(([c, m]) => <option key={c} value={c}>{m}</option>)}</select></label>;
   return (

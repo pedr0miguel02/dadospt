@@ -13,6 +13,7 @@ import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { type CrimeNoConcelho, type CrimeNoMapa, CRIMES, type Nacionais, nomeCrime } from "@/lib/crimeTipos";
 import { classesMapa } from "@/lib/escalaMapa";
 import { emLugar } from "@/lib/lugares";
@@ -46,7 +47,7 @@ function NoMapa({ anos, inicial, pais, nomes, primeiro }: { anos: number[]; inic
   }, [con, primeiro]);
   // O tempo corre de um ano para o seguinte e para no último
   useEffect(() => { if (!anda) return; if (k >= anos.length - 1) { setAnda(false); return; } const t = setTimeout(() => setK(k + 1), 750); return () => clearTimeout(t); }, [anda, k, anos.length]);
-  const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = new URL(location.href); u.searchParams.set("concelho", c); history.replaceState(null, "", u); };
+  const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = enderecoAtual(); u.searchParams.set("concelho", c); guardarEndereco(u); };
   const m = mapas[cat], comTaxa = !!pais.t[cat], usaTaxa = medida === "t" && comTaxa, fonte = m ? (usaTaxa ? m.t! : m.n) : null, f = (v: number) => (usaTaxa ? n1(v) : n0(v)), unidade = usaTaxa ? "por mil habitantes" : "crimes";
   // Os limites das cores saem de todos os anos juntos, para a cor querer dizer o mesmo quando o tempo anda
   const esc = useMemo(() => (fonte ? classesMapa(Object.entries(fonte).flatMap(([c, l]) => l.flatMap((v, i) => (v === null ? [] : [{ codigo: `${c}|${i}`, valor: v }])))) : null), [fonte]);

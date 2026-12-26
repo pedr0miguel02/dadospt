@@ -8,6 +8,7 @@
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { numero } from "@/lib/formato";
 import type { IndicadorLeve } from "@/lib/mundoComum";
 import { CPLP, TEMAS_MUNDO } from "@/lib/mundoComum";
@@ -93,7 +94,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     const q = new URLSearchParams(window.location.search);
     if (id === indicadores[0]?.id) q.delete("indicador"); else q.set("indicador", id);
     const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
-    if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
+    guardarEndereco(nova);
   }, [id, indicadores]);
 
   const i = indicadores.find((x) => x.id === id) ?? indicadores[0];

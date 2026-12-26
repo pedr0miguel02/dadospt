@@ -5,6 +5,7 @@
  * escolher um concelho, a lista passa a ter também os contratos mais antigos dele (os últimos 25 publicados). O endereço guarda
  * o concelho (?concelho=braga), para se poder partilhar.
  */
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { emLugar } from "@/lib/lugares";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -61,10 +62,10 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
   }, [codigo]);
   const escolher = useCallback((c: string) => {
     setCodigo(c); setQuantos(12); setDia(null);
-    const u = new URL(window.location.href);
+    const u = enderecoAtual();
     const slug = concelhos.find((x) => x.codigo === c)?.slug;
     if (slug) u.searchParams.set("concelho", slug); else u.searchParams.delete("concelho");
-    window.history.replaceState(null, "", u);
+    guardarEndereco(u);
   }, [concelhos]);
 
   const base: Pacote = codigo && doLocal?.codigo === codigo ? doLocal.p : codigo && tudo ? { nomes: tudo.nomes, contratos: tudo.contratos.filter((c) => c[8].includes(codigo)) } : tudo ?? inicial;

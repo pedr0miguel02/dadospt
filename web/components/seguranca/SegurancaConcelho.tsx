@@ -11,6 +11,7 @@ import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { guardarEndereco } from "@/lib/endereco";
 import { numero } from "@/lib/formato";
 import type { EvolucaoSS, IndicadorSS } from "@/lib/segurancaSocial";
 import { useAnimadoLista } from "@/lib/useAnimado";
@@ -76,7 +77,7 @@ export function SegurancaConcelho({ indicadores, concelhos }: { indicadores: Ind
   useEffect(() => {
     if (!pronto) return;
     const q = new URLSearchParams(window.location.search); if (slug) q.set("c", slug); else q.delete("c");
-    const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`; if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
+    const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`; guardarEndereco(nova);
   }, [slug, pronto]);
   const opcoes: OpcaoPais[] = useMemo(() => concelhos.map((c) => ({ valor: c.slug, rotulo: c.nome, grupo: c.distrito })), [concelhos]), c = concelhos.find((x) => x.slug === slug), codigo = c?.codigo ?? "", taxas = indicadores.filter((i) => i.taxa);
   const lugares = useMemo(() => indicadores.map((i) => { const v = Object.values(i.valores); return (x: number) => ({ p: 1 + v.filter((y) => y > x).length, de: v.length }); }), [indicadores]);

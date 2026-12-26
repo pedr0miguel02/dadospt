@@ -9,6 +9,7 @@
 import Link from "@/components/Ligacao";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { partesDoValor } from "@/lib/formato";
 import { geometria as carregarGeometria, type Geometria } from "@/lib/mapaTerritorio";
 import { periodoLongo } from "@/lib/periodos";
@@ -90,7 +91,7 @@ export function EncontrarConcelhos() {
   useEffect(() => {
     if (!lido.current) return;
     const h = escolhas.length ? `#i=${escolhas.map((e) => `${e.id}~${e.sentido > 0 ? "+" : "-"}`).join(",")}&f=${fracao}` : "";
-    if (h !== window.location.hash) history.replaceState(null, "", `${window.location.pathname}${window.location.search}${h}`);
+    guardarEndereco(`${window.location.pathname}${window.location.search}${h}`);
   }, [escolhas, fracao]);
 
   const porId = useMemo(() => new Map((dados?.indicadores ?? []).map((i) => [i.id, i])), [dados]);

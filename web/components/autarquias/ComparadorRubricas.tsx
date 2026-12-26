@@ -13,6 +13,7 @@ import { NuvemCamaras } from "@/components/graficos/NuvemCamaras";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { guardarEndereco } from "@/lib/endereco";
 import type { IndiceRubricas, RubricaIndice, RubricaTodas } from "@/lib/contasLongasTipos";
 import { euros, percentagem } from "@/lib/euros";
 
@@ -105,7 +106,7 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
     const p = new URLSearchParams();
     if (!inicial) p.set("rubrica", `${e.lado}${e.codigo}`);
     if (emPeso) p.set("medida", "peso");
-    window.history.replaceState(null, "", `${window.location.pathname}${p.size ? `?${p}` : ""}${window.location.hash}`);
+    guardarEndereco(`${window.location.pathname}${p.size ? `?${p}` : ""}${window.location.hash}`);
   };
   const mudarPeso = (v: boolean) => { setPeso(v); escolher(escolha, v); };
 

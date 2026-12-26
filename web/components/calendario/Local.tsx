@@ -7,6 +7,7 @@
  */
 import { useEffect, useId, useMemo, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { dataCurtaPt, dataDaRegra, hojeLisboa, type Escolha, type FeriadoMunicipal, type Regiao } from "@/lib/calendario";
 
 import { EscolherPais } from "../EscolherPais";
@@ -61,7 +62,7 @@ export function useLocal(municipais: FeriadoMunicipal[], extras: Record<string, 
 
   useEffect(() => {
     if (!lido) return;
-    const t = window.setTimeout(() => window.history.replaceState(null, "", `${window.location.pathname}${consulta ? `?${consulta}` : ""}`), 300);
+    const t = window.setTimeout(() => guardarEndereco(`${window.location.pathname}${consulta ? `?${consulta}` : ""}`), 300);
     return () => window.clearTimeout(t);
   }, [consulta, lido]);
 

@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { numero } from "@/lib/formato";
 import { corInsignia, tintaInsignia, type LinhaCarris, type Regiao, type ResumoRegiao } from "@/lib/transportesTipos";
 
@@ -75,7 +76,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
   const mudarRegiao = (r: Regiao) => {
     if (r === regiao) return;
     setRegiao(r);
-    history.replaceState(null, "", r === "porto" ? "#porto" : location.pathname + location.search);
+    guardarEndereco(r === "porto" ? "#porto" : location.pathname + location.search);
     setEscolha(null); setOrigem(null); setDestino(null); setTextoO(""); setTextoD(""); setOpcoes(null); setAEscolher(null); setAviso("");
   };
 

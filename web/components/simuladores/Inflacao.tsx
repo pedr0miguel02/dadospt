@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
+import { guardarEndereco } from "@/lib/endereco";
 import { numero, numeroComSinal } from "@/lib/formato";
 import {
   aoCentimo, ESCUDOS_POR_EURO, escudo, fatorInflacao, passosInflacao, type AnoIpc,
@@ -62,7 +63,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
     if (montante === null) return;
     const q = new URLSearchParams({ valor: String(montante), de: String(de), para: String(para) });
     if (moeda === "escudos") q.set("moeda", "escudos");
-    window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
+    guardarEndereco(`${window.location.pathname}?${q}`);
   }, [montante, de, para, moeda]);
 
   // Os escudos só fazem sentido para montantes de 2001 ou antes

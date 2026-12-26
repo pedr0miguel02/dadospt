@@ -15,6 +15,7 @@ import { Simbolos } from "@/components/eleicoes/Pecas";
 import { Hemiciclo } from "@/components/eleicoes/Hemiciclo";
 import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
+import { guardarEndereco } from "@/lib/endereco";
 import { candidaturaDe, type Candidatura } from "@/lib/eleicoesCalc";
 import { numero } from "@/lib/formato";
 import type { EleicaoHondt } from "@/lib/hondt";
@@ -101,7 +102,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
     if (juntar.length >= 2) q.set("juntar", juntar.join(","));
     if (circ !== "11") q.set("circulo", circ);
     const nova = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
-    if (nova !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", nova);
+    guardarEndereco(nova);
   }, [eid, sistema, transf, juntar, circ, eleicoes]);
 
   // As contas: votos de cada força em cada círculo, depois das mudanças, e os mandatos

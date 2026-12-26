@@ -12,6 +12,7 @@ import { Info, Ler } from "@/components/Info";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { baseCenso, cemPor, CIVIL, indiceMaximo, type LugarCensos, NIVEIS } from "@/lib/censosTipos";
 import { deLugar, emLugar } from "@/lib/lugares";
 import { useAnimadoLista } from "@/lib/useAnimado";
@@ -33,7 +34,7 @@ export function Censos({ anos, grupos, pop, tamanho, nomes, pais, primeiro, fras
     fetch(`/dados/censos/${con}.json`).then((r) => r.json()).then((x: LugarCensos) => { if (vivo) setD({ c: con, x }); }).catch(() => {});
     return () => { vivo = false; };
   }, [con, primeiro]);
-  const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = new URL(location.href); u.searchParams.set("concelho", c); history.replaceState(null, "", u); };
+  const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = enderecoAtual(); u.searchParams.set("concelho", c); guardarEndereco(u); };
   const lugar = <label className="cen-lugar" data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => escolher(e.target.value)}>{nomes.map(([c, m]) => <option key={c} value={c}>{m}</option>)}</select></label>;
   const n = nome.get(d.c) ?? "";
   return (

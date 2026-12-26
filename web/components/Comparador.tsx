@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { scaleLinear, scaleUtc } from "d3-scale";
 import { curveMonotoneX, line } from "d3-shape";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { lerChave, serieDaChave, urlDaChave } from "@/lib/chaves";
 import { numero, unidadeExtensa, valorComUnidade } from "@/lib/formato";
 import { minuscula } from "@/lib/texto";
@@ -87,7 +88,7 @@ export function Comparador({ opcoes, inicialA, inicialB }: { opcoes: Opcao[]; in
   useEffect(() => {
     if (!pronto.current) return;
     const q = `a=${encodeURIComponent(a)}${va ? `&va=${va}` : ""}&b=${encodeURIComponent(b)}${vb ? `&vb=${vb}` : ""}${junto ? "" : "&vista=separados"}`;
-    window.history.replaceState(null, "", `/comparar?${q}`);
+    guardarEndereco(`/comparar?${q}`);
   }, [a, b, va, vb, junto]);
 
   useEffect(() => {

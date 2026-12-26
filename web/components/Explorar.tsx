@@ -8,6 +8,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { agruparCatalogo, anoDoCodigo, carregarCatalogo, paginaDoGrupo, rotuloCodigoPeriodo, temaSiteDe, type CatalogoINE } from "@/lib/ine";
 import { compararNomes } from "@/lib/ordem";
 import { TEMAS } from "@/lib/temas";
@@ -122,7 +123,7 @@ export function Explorar({ itens, cartoes, totalInicial }: {
     if (soEuropa) p.set("europa", "");
     if (ordem !== "nome") p.set("ordem", ordem);
     const s = p.toString().replace(/=(&|$)/g, "$1");
-    history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
+    guardarEndereco(s ? `?${s}` : window.location.pathname);
   }, [q, tema, estado, soEuropa, ordem]);
 
   const preparados = useMemo(() => itens.map((i) => ({ i, texto: normalizar(`${i.nome} ${i.termos}`) })), [itens]);

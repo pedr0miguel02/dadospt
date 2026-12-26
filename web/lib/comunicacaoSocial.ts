@@ -3,7 +3,9 @@
 /** 0 publicação periódica, 1 rádio, 2 televisão, 3 rádio ou televisão só na internet, 4 agência ou empresa noticiosa. */
 export type TipoOrgao = 0 | 1 | 2 | 3 | 4;
 export interface Orgao {
-  t: TipoOrgao; n: string;
+  t: TipoOrgao;
+  /** O nome do órgão. Vazio nos registos que só contam para os totais. */
+  n: string;
   /** A empresa proprietária (posição em `empresas`), ou -1 se for uma pessoa singular. */
   o: number;
   /** Concelho da sede de redação (publicações), da licença (rádios) ou da sede (internet). */
@@ -32,7 +34,9 @@ export const TIPOS: { um: string; varios: string; curto: string }[] = [
 export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 /** Uma participação como a fonte a escreve: 99,79 % ou 100 %. */
-export const parte = (v: number) => pct(v, Number.isInteger(v) ? 0 : Number.isInteger(Math.round(v * 1000) / 100) ? 1 : 2);
+export const parte = (v: number) => { const c = Math.round(v * 100); return pct(c / 100, c % 100 === 0 ? 0 : c % 10 === 0 ? 1 : 2); };
+/** O nome por que se conhece uma empresa: «SIC», «Impresa». */
+export const nomeCurto = (n: string) => n.replace(/ \(.*/, "").split(/ [-–] |,| - /)[0].trim();
 /** Euros por extenso nas frases: «155,6 milhões de euros». */
 export function euros(v: number): string {
   const a = Math.abs(v), s = v < 0 ? "−" : "";

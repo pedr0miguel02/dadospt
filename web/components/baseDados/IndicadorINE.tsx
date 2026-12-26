@@ -10,6 +10,7 @@
 import Link from "@/components/Ligacao";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { chaveDe } from "@/lib/chaves";
 import { csv, descarregar } from "@/lib/csv";
 import { EVENTOS } from "@/lib/eventos";
@@ -219,7 +220,7 @@ export function IndicadorINE() {
     const p = new URLSearchParams({ c: codigo });
     for (const d of m.dims.slice(1)) if (escolhas[d.num] && escolhas[d.num] !== categoriaPorOmissao(d)) p.set(`d${d.num}`, escolhas[d.num]);
     if (comparar) p.set("comparar", String(comparar));
-    history.replaceState(null, "", `?${p.toString()}`);
+    guardarEndereco(`?${p.toString()}`);
   }, [m, codigo, escolhas, comparar]);
 
   const escolher = useCallback((num: number, cod: string) => setEscolhas((e) => ({ ...e, [num]: cod })), []);

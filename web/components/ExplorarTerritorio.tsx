@@ -8,6 +8,7 @@
 import Link from "@/components/Ligacao";
 import { useEffect, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import type { MapaDados, PorDistritoDados } from "@/lib/dados";
 import type { IndicadorTerritorio, TipoTerritorio } from "@/lib/territorio";
 import { TEMAS } from "@/lib/temas";
@@ -31,7 +32,7 @@ export function ExplorarTerritorio({ tipo, indicadores }: { tipo: TipoTerritorio
   }, [indicadores]);
   const mudar = (k: number) => {
     setI(k);
-    history.replaceState(null, "", `#${indicadores[k].slug}`);
+    guardarEndereco(`#${indicadores[k].slug}`);
   };
 
   const ind = indicadores[i];

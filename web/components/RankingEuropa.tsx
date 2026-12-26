@@ -4,6 +4,7 @@
  * Portugal e a Europa: para o indicador escolhido, os países pelo valor mais recente em que
  * todos têm dados, numa régua, no mapa ou ano a ano (VistasEuropa), e a lista por ordem.
  */
+import { guardarEndereco } from "@/lib/endereco";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import Link from "@/components/Ligacao";
 import { useEffect, useState } from "react";
@@ -58,13 +59,13 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
     // Uma âncora que existe na página (ex.: #pib-e-desigualdade) fica onde o navegador a pôs.
     if (window.location.hash && !document.getElementById(window.location.hash.slice(1))) window.scrollTo({ top: 0 });
     // Um ponto do retrato de Portugal escolhe o indicador
-    const ouvir = (e: Event) => { const q = indicadores.findIndex((x) => x.slug === (e as CustomEvent<string>).detail); if (q >= 0) { setI(q); history.replaceState(null, "", `#${indicadores[q].slug}`); document.querySelector(".europa-resultado")?.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+    const ouvir = (e: Event) => { const q = indicadores.findIndex((x) => x.slug === (e as CustomEvent<string>).detail); if (q >= 0) { setI(q); guardarEndereco(`#${indicadores[q].slug}`); document.querySelector(".europa-resultado")?.scrollIntoView({ behavior: "smooth", block: "start" }); } };
     window.addEventListener("europa-indicador", ouvir);
     return () => window.removeEventListener("europa-indicador", ouvir);
   }, [indicadores]);
   const mudar = (k: number) => {
     setI(k);
-    history.replaceState(null, "", `#${indicadores[k].slug}`);
+    guardarEndereco(`#${indicadores[k].slug}`);
   };
   const ind = indicadores[i];
   const ordem = [...ind.paises].sort((a, b) => b.valor - a.valor);

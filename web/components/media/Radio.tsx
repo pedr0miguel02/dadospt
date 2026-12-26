@@ -17,7 +17,7 @@ export function Radio({ l, dono, aoEscolher, onde }: { l: Orgao[]; dono: (o: Org
           {Array.from({ length: 41 }, (_, k) => 88 + k * 0.5).map((f) => <line key={f} x1={X(f)} x2={X(f)} y1={34} y2={Number.isInteger(f) ? (f % 4 === 0 ? 50 : 45) : 40} />)}
           {[88, 92, 96, 100, 104, 108].map((f) => <text key={f} x={X(f)} y={68} textAnchor="middle">{f}</text>)}<text x={L - 4} y={86} textAnchor="end" className="cso-mhz">MHz</text>
           {com.map(({ o, f }, k) => f && <circle key={k} cx={X(f)} cy={22} r={k === sel ? 7 : 5} data-sel={k === sel ? "" : undefined} data-dica={`${o.n}\n${num(f, 1)} MHz`} onClick={() => setSel(k)} />)}
-          <g className="cso-ponteiro" style={{ transform: `translateX(${X(alvo)}px)` }}><line x1={0} x2={0} y1={8} y2={76} /></g>
+          <g className="cso-ponteiro" style={{ transform: `translateX(${X(alvo)}px)` }}><line x1={0} x2={0} y1={8} y2={53} /></g>
         </svg>
       </div>
       {s ? (

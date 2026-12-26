@@ -14,6 +14,7 @@ import { scaleLinear, scaleUtc } from "d3-scale";
 import { area, curveMonotoneX, line } from "d3-shape";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import { codigoEntidade, estiloDe, FIXOS_EUROPA, LIGADAS_POR_OMISSAO, MAX_ESCOLHA, MEDIAS_ZONA_EURO, type Estilo } from "@/lib/cores";
 
 import { usarPublicarDestaque } from "./Destaque";
@@ -327,7 +328,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
   }, [iVista, freqEfetiva, p.freq, presetAtivo, alcance, ligadas, tipoEscolhido]);
   useEffect(() => {
     if (!lido.current || !mexeu.current || !endereco) return;
-    const id = window.setTimeout(() => window.history.replaceState(null, "", `${window.location.pathname}?${consulta}`), 400);
+    const id = window.setTimeout(() => guardarEndereco(`${window.location.pathname}?${consulta}`), 400);
     return () => window.clearTimeout(id);
   }, [consulta, endereco]);
 

@@ -54,8 +54,8 @@ export default function PaginaPublicidade() {
         </section>
         <section className="pub-seccao" aria-labelledby="pub-regional">
           <TituloSeccao id="pub-regional" fonte="ERC, relatórios mensais da publicidade institucional do Estado">
-            Parte dos órgãos regionais e locais
-            <Info sobre="a regra dos 25&nbsp;%"><Ler>Cada círculo é uma campanha de 5000 euros ou mais. A posição, da esquerda para a direita, é a percentagem do valor que foi para órgãos regionais e locais. O tamanho é o valor da campanha.</Ler>A Lei n.º 95/2015 manda afetar a órgãos regionais e locais, pelo menos, 25&nbsp;% do valor de cada campanha de 5000 euros ou mais. A lei admite exceções fundamentadas e a regra não se adapta às campanhas feitas no estrangeiro, que também estão no gráfico. Este cálculo não avalia o cumprimento da lei, que cabe à ERC.</Info>
+            Campanhas e a regra dos 25&nbsp;%
+            <Info sobre="a regra dos 25&nbsp;%"><Ler>Cada folha de jornal é uma campanha de 5000 euros ou mais. As folhas vermelhas são as campanhas em que menos de 25&nbsp;% do valor foi para órgãos regionais e locais; as azuis, as que chegaram aos 25&nbsp;%. As linhas separam as campanhas pela percentagem entregue. As colunas de cima mostram, em cada ano, a percentagem de campanhas que chegaram aos 25&nbsp;%.</Ler>A Lei n.º 95/2015 manda afetar a órgãos regionais e locais, pelo menos, 25&nbsp;% do valor de cada campanha de 5000 euros ou mais. A lei admite exceções fundamentadas e a regra não se adapta às campanhas feitas no estrangeiro, que também estão na conta. Este cálculo não avalia o cumprimento da lei, que cabe à ERC.</Info>
           </TituloSeccao>
           <Regional l={pontos} anos={anos} />
         </section>

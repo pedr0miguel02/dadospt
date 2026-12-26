@@ -10,6 +10,7 @@ import { ListaPendente } from "@/components/ListaPendente";
 import { Rolo } from "@/components/Rolo";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { deLugar } from "@/lib/lugares";
 import { num, pct, PRINCIPAIS, RESPOSTAS, type DadosCreches, type LinhaResposta, type Principal, type Rede, type Resposta } from "@/lib/creches";
 import { useAnimadoLista } from "@/lib/useAnimado";
@@ -51,7 +52,7 @@ export function Creches({ anos, nomes, continente, redes, semTaxa }: { anos: num
     fetch("/dados/creches.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setDados).catch(() => setDados({}));
     const c = new URLSearchParams(location.search).get("concelho"); if (c && nomes.some(([x]) => x === c)) setOnde(c);
   }, [nomes]);
-  const mudar = (c: string) => { setOnde(c); const url = new URL(location.href); if (c === "PT") url.searchParams.delete("concelho"); else url.searchParams.set("concelho", c); history.replaceState(null, "", url); };
+  const mudar = (c: string) => { setOnde(c); const url = enderecoAtual(); if (c === "PT") url.searchParams.delete("concelho"); else url.searchParams.set("concelho", c); guardarEndereco(url); };
   const mapaNomes = useMemo(() => Object.fromEntries(nomes), [nomes]);
   // A linha de uma resposta num ano: a do concelho ou a do continente inteiro
   const linha = (t: Principal, i: number, c = onde): LinhaResposta | null => {

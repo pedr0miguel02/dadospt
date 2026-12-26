@@ -10,6 +10,7 @@
 import Link from "@/components/Ligacao";
 import { useEffect, useMemo, useState } from "react";
 
+import { guardarEndereco } from "@/lib/endereco";
 import type { IndicadorEuropeu, MapaDados } from "@/lib/dados";
 import {
   atualizarEU, carregarCatalogoEU, categoriasVisiveis, doGrupo, eAgregado, escolhasPorOmissao, indicadoresNasListas, lerCopiaEU,
@@ -117,7 +118,7 @@ export function IndicadorEurostat() {
     const omissao = escolhasPorOmissao(tabela, ind);
     const p = new URLSearchParams({ c: codigo });
     for (const d of tabela.dims) if (escolhas[d.id] && escolhas[d.id] !== omissao[d.id]) p.set(d.id, escolhas[d.id]);
-    history.replaceState(null, "", `?${p.toString()}`);
+    guardarEndereco(`?${p.toString()}`);
   }, [tabela, ind, codigo, escolhas]);
 
   const titulo = ind?.nome ?? "Indicador";

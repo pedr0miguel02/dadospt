@@ -11,6 +11,7 @@ import { CampoEscolha } from "@/components/filtros/Filtros";
 import Link from "@/components/Ligacao";
 import { Relevo3D } from "@/components/graficos/Relevo3D";
 import { Rosto } from "@/components/Rosto";
+import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { numero } from "@/lib/formato";
 import type { DadosMaquina } from "@/lib/maquinaTipos";
 
@@ -88,10 +89,10 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
   useEffect(() => {
     if (!lido.current) return;
     const t = window.setTimeout(() => {
-      const u = new URL(window.location.href);
+      const u = enderecoAtual();
       if (ano !== 1986) u.searchParams.set("ano", String(ano)); else u.searchParams.delete("ano");
       if (com !== ultimo) u.searchParams.set("com", String(com)); else u.searchParams.delete("com");
-      if (u.href !== window.location.href) window.history.replaceState(null, "", u);
+      guardarEndereco(u);
     }, 300);
     return () => window.clearTimeout(t);
   }, [ano, com, ultimo]);
