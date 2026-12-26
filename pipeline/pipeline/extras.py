@@ -1,6 +1,6 @@
 """Recolhas que não são séries do catálogo, todas num só comando (python -m pipeline extras).
 
-Cada uma corre à parte: se uma falhar, fica a versão anterior dos seus dados e as outras continuam.
+Cada uma corre à parte: se uma falhar ou passar do seu limite de tempo, fica a versão anterior dos seus dados e as outras continuam.
 """
 
 from __future__ import annotations
@@ -8,12 +8,16 @@ from __future__ import annotations
 import inspect
 import json
 import re
+import signal
+import time
+from contextlib import contextmanager
 from datetime import datetime
 from importlib import import_module
 from pathlib import Path
 from types import ModuleType
 from zoneinfo import ZoneInfo
 
+LIMITE_POR_RECOLHA = 12 * 60  # segundos
 CATALOGO_INE = Path(__file__).resolve().parents[2] / "catalogo" / "ine-indicadores.json"
 
 # módulo: o que recolhe
@@ -119,17 +123,44 @@ def ine_atualizou(modulo: ModuleType, datas: dict[str, str]) -> bool:
     return bool(saiu) and max(saiu) > lido
 
 
-def recolher(forcar: bool = False) -> dict[str, bool | None]:
+class TempoEsgotado(BaseException):
+    """Uma recolha passou o limite de tempo. Não deriva de Exception para não ser apanhada pelos «except» de cada módulo."""
+
+
+@contextmanager
+def limite_de_tempo(segundos: int):
+    """Interrompe o que estiver a correr ao fim deste tempo: uma fonte parada não leva o tempo das outras."""
+    def parar(*_: object) -> None:
+        raise TempoEsgotado
+
+    anterior = signal.signal(signal.SIGALRM, parar)
+    signal.alarm(segundos)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, anterior)
+
+
+def recolher(forcar: bool = False, limite: int = LIMITE_POR_RECOLHA) -> dict[str, bool | None]:
     res: dict[str, bool | None] = {}
     datas = {} if forcar else datas_do_ine()
     for modulo, descricao in RECOLHAS.items():
+        inicio = time.monotonic()
         try:
-            m = import_module(f".{modulo}", __package__)
-            novo = not forcar and ine_atualizou(m, datas)
-            if novo:
-                print(f"{descricao}: o INE atualizou desde a última leitura.")
-            res[modulo] = m.recolher(forcar=forcar or novo)
+            with limite_de_tempo(limite):
+                m = import_module(f".{modulo}", __package__)
+                novo = not forcar and ine_atualizou(m, datas)
+                if novo:
+                    print(f"{descricao}: o INE atualizou desde a última leitura.")
+                res[modulo] = m.recolher(forcar=forcar or novo)
+        except TempoEsgotado:
+            print(f"::warning::{descricao}: a recolha passou de {limite // 60} minutos e foi interrompida; fica a versão anterior.")
+            res[modulo] = None
         except Exception as e:  # noqa: BLE001 — uma fonte em baixo não para as outras
             print(f"::warning::{descricao}: a recolha falhou ({str(e)[:200]}); fica a versão anterior.")
             res[modulo] = None
+        demora = time.monotonic() - inicio
+        if demora > 60:
+            print(f"  ({descricao}: {demora / 60:.1f} minutos)")
     return res

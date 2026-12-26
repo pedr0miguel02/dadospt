@@ -28,6 +28,25 @@ def test_le_se_logo_o_que_o_ine_atualizou(tmp_path, monkeypatch):
     assert not extras.ine_atualizou(desporto, {})  # sem catálogo, fica o ritmo normal
 
 
+def test_uma_fonte_parada_nao_leva_o_tempo_das_outras(monkeypatch, capsys):
+    import time
+
+    def parada(forcar=False):
+        try:
+            time.sleep(30)
+        except Exception:  # noqa: BLE001 — os módulos apanham quase tudo; o limite tem de passar na mesma
+            return True
+
+    modulos = {"parada": SimpleNamespace(recolher=parada), "boa": SimpleNamespace(recolher=lambda forcar=False: True)}
+    monkeypatch.setattr(extras, "RECOLHAS", {"parada": "Fonte parada", "boa": "Fonte boa"})
+    monkeypatch.setattr(extras, "import_module", lambda nome, _pacote: modulos[nome.strip(".")])
+    monkeypatch.setattr(extras, "ine_atualizou", lambda *_: False)
+    inicio = time.monotonic()
+    assert extras.recolher(limite=1) == {"parada": None, "boa": True}
+    assert time.monotonic() - inicio < 5
+    assert "Fonte parada: a recolha passou de" in capsys.readouterr().out
+
+
 # --- Migrações (Eurostat, JSON-stat) --------------------------------------------------------------
 
 def _doc(valores, status=None):
