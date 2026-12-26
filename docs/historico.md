@@ -44,7 +44,6 @@ Contacto do projeto: lusometropt@outlook.pt (em
   exceção é `components/onu/Votacoes.tsx`, que guarda o estado da navegação).
 - **`/comunicacao-social`** chama‑se agora «Jornais, rádios e televisões». Os órgãos de cada empresa são uma lista por tipo (`components/media/Orgaos.tsx`), com o logótipo do canal, a frequência da
   rádio ou o desenho de um jornal. A cadeia de propriedade guarda o caminho: tocar na faixa de baixo ou em «Voltar» recua um passo. No telemóvel mostram‑se três níveis de cada vez.
-- **`SEM_NOME`** (`pipeline/pipeline/donos_media.py`): registos que contam nos totais sem que o site mostre o nome. A informação ao lado do título do quiosque diz que nem todos aparecem pelo nome.
 - **`/publicidade-do-estado`**: «Campanhas e a regra dos 25 %» (`components/publicidade/Regional.tsx`) substitui o gráfico de pontos. Uma folha por campanha, em dois lados (menos de 25 % e 25 % ou
   mais) e em faixas. Na página de anúncios, o valor só aparece onde cabe e os outros meios escrevem‑se inteiros, com a conta dos que ficam de fora.
 - **`/partidos-na-televisao`**: no telemóvel há um só televisor e os logótipos por baixo mudam de canal.

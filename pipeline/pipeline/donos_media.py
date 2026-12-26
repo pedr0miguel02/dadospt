@@ -7,13 +7,11 @@ Duas fontes da ERC:
     https://portaltransparencia.erc.pt
 O portal tem mais de mil entidades. Cada execução volta a ver só algumas (as que foram vistas há mais tempo), de modo que todas se atualizam uma vez por mês; o
 que se leu fica em data/donos-media-registos.json. As pessoas singulares nunca se guardam pelo nome: ficam como «pessoa singular».
-Os registos de SEM_NOME contam nos totais, mas ficam sem nome.
 Saída: data/temas/donos-media.json.
 """
 
 from __future__ import annotations
 
-import hashlib
 import html
 import json
 import re
@@ -60,9 +58,6 @@ OUTRAS = re.compile(
     r"fund|bank|partners|invest\w*|capital|ventures|international|global|technology|systems|s\.?[aà]\.? ?r\.?l)\b", re.I)
 HERANCA = re.compile(r"heran[cç]a|cabe[cç]a de casal|sem determina[cç][aã]o de parte|^herdeiros|herdeiros$", re.I)
 SAO_PESSOAS = {"antoniojoaomadeiraesperancagata", "antonioruisantaritamadeirateixeira", "joseestevaocruz", "paulomanuelcoimbranunesabreu"}
-# Registos que o site conta nos totais sem mostrar o nome, a pedido de quem o gere: identificam-se pelo resumo SHA-256 da chave do nome
-SEM_NOME = {"cf67dfaea0d4c0b1733254c2930f10eff0c0bc1bde83fb89fa939c5f55873239"}
-RESERVADO = "reservado-"  # começo do identificador que ocupa o lugar do original
 # Escritas de maneira diferente nas listas e no portal: confirmadas uma a uma
 MESMO = {
     "Tempo Novo - Multimédia - Edição e Venda de Publicações, Lda": "Tempo Novo Edição e Venda de Publicações, Lda.",
@@ -237,29 +232,6 @@ def contas(dados: list[dict]) -> list | None:
     return ["c"] if str(x.get("Erc_solicitopedidoconfidencialidade")) == "True" else None
 
 
-def reservado(nome: str) -> bool:
-    return hashlib.sha256(chave(nome).encode()).hexdigest() in SEM_NOME
-
-
-def reservar(b: dict) -> dict:
-    """Tira o nome e o identificador aos registos de SEM_NOME. Continuam a contar: o tipo, o concelho e as contas ficam."""
-    ids = {i: f"{RESERVADO}{k}" for k, i in enumerate(sorted(i for i, n in b["nomes"].items() if n and reservado(n)), 1)}
-    for i, novo in ids.items():
-        for parte in ("entidades", "nomes", "capital", "contas"):
-            if i in b[parte]:
-                x = b[parte].pop(i)
-                b[parte][novo] = "" if parte == "nomes" else {**b[parte].get(novo, {}), **x} if parte == "contas" else x
-    for v in b["capital"].values():
-        for x in v[1]:
-            x[0] = ids.get(x[0], x[0])
-    for o in b["orgaos"]:
-        if reservado(o["n"]):
-            o["n"] = ""
-        if reservado(o["o"]):
-            o["o"] = f"#{RESERVADO}1"
-    return b
-
-
 # ---------------------------------------------------------------- juntar
 
 def compor(b: dict) -> dict:
@@ -269,7 +241,7 @@ def compor(b: dict) -> dict:
         return (len(b["contas"].get(i, {})), len(b["capital"].get(i, [None, []])[1]), i in ent, i)
     grupos: dict[str, list[str]] = defaultdict(list)
     for i, n in b["nomes"].items():
-        grupos[chave(n) or n or i].append(i)
+        grupos[chave(n) or n].append(i)
     for ids in grupos.values():
         melhor = max(ids, key=peso)
         for i in ids:
@@ -281,13 +253,11 @@ def compor(b: dict) -> dict:
         return [[PESSOA if d[0] == PESSOA else certo("#" + d[0]), d[2], d[3]] for d in b["capital"].get(i[1:], [None, []])[1]] if i.startswith("#") else []
 
     por_chave = {k: unica[ids[0]] for k, ids in grupos.items()}
-    por_curta = {chave(sem_sigla(b["nomes"][i])) or i: i for i in unica.values()}
+    por_curta = {chave(sem_sigla(b["nomes"][i])): i for i in unica.values()}
     achados: dict[str, str] = {}
 
     def no_portal(nome: str) -> str:
         """O identificador da organização no portal: pelo nome ou, se só mudar uma letra ou outra, pelo mais parecido."""
-        if nome.startswith("#"):
-            return nome
         if nome not in achados:
             nome_certo = MESMO.get(nome, nome)
             k, c = chave(nome_certo), chave(sem_sigla(nome_certo))
@@ -324,8 +294,7 @@ def compor(b: dict) -> dict:
         e: dict = {"n": b["nomes"].get(i[1:], i[1:]) if i.startswith("#") else i}
         if i.startswith("#"):
             j = i[1:]
-            if not j.startswith(RESERVADO):
-                e["p"] = j
+            e["p"] = j
             if j in ent:
                 e["j"] = ent[j][1]
                 e["m"] = int(ent[j][2] == "Comunicação Social")
@@ -353,7 +322,7 @@ def conferir(d: dict) -> None:
     ligados = sum(o["o"] >= 0 and "p" in d["empresas"][o["o"]] for o in d["orgaos"])
     if ligados < 1300:
         raise ValueError(f"Donos dos media: só {ligados} órgãos ligados ao portal")
-    if any(pessoal(e["n"]) or "acionista de" in e["n"] or (e["n"] and "p" not in e and singular(e["n"])) for e in d["empresas"]):
+    if any(pessoal(e["n"]) or "acionista de" in e["n"] or ("p" not in e and singular(e["n"])) for e in d["empresas"]):
         raise ValueError("Donos dos media: nome de uma pessoa singular na lista de empresas")
 
 
@@ -415,7 +384,7 @@ def por_ver(b: dict) -> list[str]:
     """As entidades por ver, das que nunca se viram para as que se viram há mais tempo: as do portal e as que detêm outras."""
     todas = {**dict.fromkeys(b["entidades"]), **dict.fromkeys(x[0] for v in b["capital"].values() for x in v[1] if x[0] != PESSOA)}
     limite = (date.today() - timedelta(days=DIAS_ENTIDADE)).isoformat()
-    return sorted((i for i in todas if not i.startswith(RESERVADO) and b["capital"].get(i, [""])[0] < limite), key=lambda i: (b["capital"].get(i, [""])[0], i))
+    return sorted((i for i in todas if b["capital"].get(i, [""])[0] < limite), key=lambda i: (b["capital"].get(i, [""])[0], i))
 
 
 def vazio() -> dict:
@@ -445,7 +414,7 @@ def recolher(forcar: bool = False, http: Cliente | None = None) -> bool:
 
 
 def escrever(b: dict) -> None:
-    d = compor(reservar(b))
+    d = compor(b)
     conferir(d)
     BRUTO.write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace('},"', '},\n"') + "\n", encoding="utf-8")
     SAIDA.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

@@ -3,9 +3,7 @@
 /** 0 publicação periódica, 1 rádio, 2 televisão, 3 rádio ou televisão só na internet, 4 agência ou empresa noticiosa. */
 export type TipoOrgao = 0 | 1 | 2 | 3 | 4;
 export interface Orgao {
-  t: TipoOrgao;
-  /** O nome do órgão. Vazio nos registos que só contam para os totais. */
-  n: string;
+  t: TipoOrgao; n: string;
   /** A empresa proprietária (posição em `empresas`), ou -1 se for uma pessoa singular. */
   o: number;
   /** Concelho da sede de redação (publicações), da licença (rádios) ou da sede (internet). */

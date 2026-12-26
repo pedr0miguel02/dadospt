@@ -12,7 +12,7 @@ export interface Inicial { orgaos: Orgao[]; empresas: Record<number, EmpresaMin>
 
 export function ComunicacaoSocial({ nomes, contagem, grupos, inicial }: { nomes: [string, string][]; contagem: Contagem; grupos: GrupoMin[]; inicial: Inicial }) {
   const [d, setD] = useState<{ orgaos: Orgao[]; empresas: EmpresaMin[] } | null>(null), [vistas, setVistas] = useState<Vista[]>([{ i: inicial.sel, sobe: false }]), sel = vistas[vistas.length - 1].i;
-  useEffect(() => { void fetch("/dados/donos-media.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((x: { orgaos: Orgao[]; empresas: EmpresaMin[] }) => setD({ ...x, orgaos: x.orgaos.filter((o) => o.n) })).catch(() => undefined); }, []);
+  useEffect(() => { void fetch("/dados/donos-media.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => undefined); }, []);
   // Até os registos chegarem, só há as empresas da cadeia que a página mostra ao abrir
   const E = useMemo(() => { if (d) return d.empresas; const l: EmpresaMin[] = []; for (const [k, e] of Object.entries(inicial.empresas)) l[Number(k)] = e; return l; }, [d, inicial]);
   // Cada empresa aberta fica guardada: tocar na faixa de baixo volta à anterior. Subir na cadeia junta um passo ao caminho
