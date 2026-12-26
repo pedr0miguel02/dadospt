@@ -1,7 +1,7 @@
 import subprocess, sys, json, os
 os.makedirs('saida', exist_ok=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--require-hashes", "--no-deps", "-r", "pipeline/requirements.lock"], check=True)
-sys.path.insert(0, "pipeline")
+import site; site.addsitedir(site.getusersitepackages()); sys.path.insert(0, "pipeline")
 from pipeline.rede import Cliente
 from pipeline import parlamento_extra as x
 d = x._descarregar(Cliente(tempo_limite=180), "diplomas", "XVII")
