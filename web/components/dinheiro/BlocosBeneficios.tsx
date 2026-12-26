@@ -14,7 +14,7 @@ export function BlocosBeneficios({ dados }: { dados: DadosBeneficios }) {
       formatar={euros} rotulo="Benefícios fiscais por imposto"
       blocos={dados.beneficios.map((b) => ({
         id: b.sigla, nome: NOME[b.sigla] ?? b.sigla, valor: b.total, cor: COR[b.sigla] ?? "var(--cat-0)", clara: false, detalhe: `${b.itens.length} benefícios`,
-        filhos: b.itens.map(([nome, valor, grupo]) => ({ nome, valor, detalhe: grupo })), nomeResto: "Os outros benefícios",
+        filhos: b.itens.map(([nome, valor, grupo]) => ({ nome, valor, detalhe: grupo })), nomeResto: "Outros benefícios",
       }))}
     />
   );

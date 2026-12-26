@@ -77,7 +77,7 @@ export function ExplorarTerritorio({ tipo, indicadores }: { tipo: TipoTerritorio
       </nav>
       <div className="europa-resultado">
         <div className="territorio-cabeca">
-          <TituloSeccao base="" ler={<>Quanto mais escuro no mapa, maior o valor. Ao lado, cada ponto é um lugar, do valor mais baixo, à esquerda, ao mais alto, à direita. Escolha outro indicador na lista.</>}>{ind.nome}</TituloSeccao>
+          <TituloSeccao base="" ler={<>Quanto mais escuro no mapa, maior o valor. No gráfico ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. Escolha outro indicador na lista.</>}>{ind.nome}</TituloSeccao>
           <Link href={ind.href}>Página do indicador</Link>
         </div>
         {!atual ? (

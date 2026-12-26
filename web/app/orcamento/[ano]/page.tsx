@@ -20,7 +20,7 @@ export function generateStaticParams(): { ano: string }[] {
 export async function generateMetadata({ params }: { params: Promise<{ ano: string }> }): Promise<Metadata> {
   const { ano } = await params;
   return {
-    title: `Orçamento do Estado para ${ano}: como vota cada partido`,
+    title: `Orçamento do Estado para ${ano}: votos de cada partido`,
     description: `A votação do Orçamento do Estado para ${ano} e das propostas de alteração de cada partido na Assembleia da República.`,
     alternates: { canonical: `/orcamento/${ano}` },
   };

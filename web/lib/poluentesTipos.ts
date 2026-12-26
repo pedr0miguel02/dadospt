@@ -18,12 +18,12 @@ export const POLUENTES: { id: Poluente; nome: string; frase: string; sigla: stri
 export const ORDEM_META: ComMeta[] = ["SOX", "NOX", "NMVOC", "PM2_5", "NH3"];
 /** Nome curto (no desenho) e o que cada grupo junta. */
 export const FONTES: Record<string, [string, string]> = {
-  casas: ["Casas", "Lareiras, salamandras, fogões e caldeiras das casas, e máquinas de jardim"], carros: ["Carros e motas", "Escape dos automóveis e das motas"],
-  camioes: ["Carrinhas e camiões", "Escape das carrinhas, dos camiões e dos autocarros"], desgaste: ["Pneus e travões", "Desgaste dos pneus, dos travões e do piso, e gasolina que se evapora dos veículos"],
+  casas: ["Casas", "Lareiras, salamandras, fogões e caldeiras das casas, e máquinas de jardim"], carros: ["Automóveis e motociclos", "Escape dos automóveis e dos motociclos"],
+  camioes: ["Carrinhas e camiões", "Escape das carrinhas, dos camiões e dos autocarros"], desgaste: ["Pneus e travões", "Desgaste dos pneus, dos travões e do piso, e evaporação de gasolina dos veículos"],
   transportes: ["Barcos, aviões, comboios", "Barcos entre portos portugueses, aterragens e descolagens nos aeroportos, e comboios"], centrais: ["Centrais elétricas", "Produção de eletricidade e calor"],
   refinacao: ["Combustíveis", "Refinação, armazenagem e distribuição de combustíveis"], fabricas: ["Fábricas e obras", "Cimento, papel, vidro, química, metal, alimentação, pedreiras e construção"],
   tintas: ["Tintas e solventes", "Tintas, colas, desengordurantes, asfalto e produtos de limpeza e higiene"], animais: ["Animais", "Estrume e urina dos animais, nos estábulos, nas pastagens e espalhados nos campos"],
-  campos: ["Campos", "Adubos químicos, tratores, barcos de pesca e queimas agrícolas"], residuos: ["Lixo e esgotos", "Aterros, incineração, esgotos e queimas a céu aberto"], outros: ["Lojas e serviços", "Caldeiras de lojas, escritórios e outros serviços, e o que não cabe nos outros grupos"],
+  campos: ["Campos", "Adubos químicos, tratores, barcos de pesca e queimas agrícolas"], residuos: ["Resíduos e esgotos", "Aterros, incineração, esgotos e queimas a céu aberto"], outros: ["Lojas e serviços", "Caldeiras de lojas, escritórios e outros serviços, e outras fontes não incluídas nos restantes grupos"],
   navios: ["Navios de longo curso", "Combustível carregado em Portugal por navios em viagens internacionais"], avioes: ["Aviões em viagem", "Voos internacionais, fora da aterragem e da descolagem"], incendios: ["Incêndios florestais", "Área ardida em cada ano"],
 };
 export const FORA = ["navios", "avioes", "incendios"];

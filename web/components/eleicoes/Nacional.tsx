@@ -327,15 +327,15 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
 
       <section className="ele-seccao" aria-labelledby="ele-resultados">
         <header className="ele-cabeca ele-entra" key={`${e.id}|${lugar}`}>
-          <TituloSeccao base="" id="ele-resultados" ler={<>Na tabela, a barra por baixo de cada {pr ? "candidato" : "partido"} é a parte dos votos que teve.{nMandatos > 1 ? " No meio círculo, cada ponto é um deputado eleito, com a cor do partido." : ""}{simulador ? " Toque nos partidos por baixo para ver se juntos chegam à maioria." : ""}</>}>{lugar}</TituloSeccao>
+          <TituloSeccao base="" id="ele-resultados" ler={<>Na tabela, a barra por baixo de cada {pr ? "candidato" : "partido"} é a percentagem de votos.{nMandatos > 1 ? " No meio círculo, cada ponto é um deputado eleito, com a cor do partido." : ""}{simulador ? " Escolha partidos na lista para ver se a soma dos seus deputados atinge a maioria." : ""}</>}>{lugar}</TituloSeccao>
           <p className="ele-cabeca-data">{subLugar ? `${subLugar[0].toUpperCase()}${subLugar.slice(1)}. ` : ""}{tituloTipo(tipo)}, {dataPorExtenso(e.data)}</p>
         </header>
         {carregando ? (
           <p className="ele-lead" aria-live="polite">A carregar os resultados do concelho…</p>
         ) : erro && concelho && !concDoAno ? (
-          <p className="ele-lead">Não foi possível carregar os resultados por concelho. Tente outra vez.</p>
+          <p className="ele-lead">Não foi possível carregar os resultados por concelho. Tente novamente.</p>
         ) : !r || r.sem_votacao || cands.length === 0 ? (
-          <p className="ele-lead">{r?.sem_votacao ? `Não houve votação aqui nesta eleição.` : `Sem resultados para este território nesta eleição.`}</p>
+          <p className="ele-lead">{r?.sem_votacao ? `Não houve votação neste território nesta eleição.` : `Sem resultados para este território nesta eleição.`}</p>
         ) : (
           <>
             <p className="ele-lead">
@@ -363,7 +363,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                   rotuloCand={pr ? "Candidato" : "Candidatura"}
                 />
                 <p className="ele-nota">
-                  Carregue numa candidatura para ver nos mapas onde ficou à frente.
+                  Escolha uma candidatura para ver no mapa onde foi a mais votada.
                   {anteriores && !pr && " A diferença compara o total de cada partido, com as coligações que lidera, com a eleição anterior."}
                 </p>
               </div>
@@ -404,7 +404,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                 )}
                 {ambito.cols.length > 0 && ambito.ids.length > 0 && (
                   <div className="ele-ganhou">
-                    <p className="ele-sub">Onde ficou à frente</p>
+                    <p className="ele-sub">Territórios onde foi o mais votado</p>
                     <table className="ele-ganhou-tabela">
                       <thead>
                         <tr>
@@ -445,7 +445,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
       )}
 
       {(seriesPartidos.length > 0 || temPart) && <section className="ele-seccao" aria-labelledby="ele-evolucao">
-        <TituloSeccao base="" id="ele-evolucao" ler={<>{seriesPartidos.length > 0 ? "Cada linha é um partido e a altura é a percentagem de votos em cada eleição. Quando duas linhas se cruzam, um passou à frente do outro. " : ""}{temPart ? "Os gráficos pequenos mostram quem votou e quem deixou o voto em branco ou nulo." : ""}</>}>Evolução {concelho ? `no concelho ${deLugar(conc?.nome ?? "")}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
+        <TituloSeccao base="" id="ele-evolucao" ler={<>{seriesPartidos.length > 0 ? "Cada linha é um partido e a altura é a percentagem de votos em cada eleição. Quando duas linhas se cruzam, um partido ultrapassou o outro. " : ""}{temPart ? "Os gráficos pequenos mostram a participação e os votos em branco e nulos." : ""}</>}>Evolução {concelho ? `no concelho ${deLugar(conc?.nome ?? "")}` : terrValido === "PT" ? "no país" : `em: ${nomeTerritorio(terrValido, tipo, comEstr)}`}</TituloSeccao>
         {concelho && Object.keys(porConcelho).length < eleicoes.length && <p className="ele-nota">A carregar as eleições anteriores…</p>}
         {seriesPartidos.length > 0 && (
           <>
@@ -455,15 +455,15 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
           </>
         )}
         {temPart && multiplos}
-        <p className="ele-nota">Carregue num ano, em qualquer gráfico, para ver essa eleição.</p>
+        <p className="ele-nota">Escolha um ano, em qualquer gráfico, para ver essa eleição.</p>
       </section>}
 
       <section className="ele-seccao" aria-labelledby="ele-mapa">
         <div className="ele-titulo-linha">
-          <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a {pr ? "do candidato" : "do partido"} mais votado em cada sítio, mesmo que por poucos votos. Com pintinhas, ganhou sem maioria absoluta{pr ? "" : "; às riscas, é uma coligação"}. Uma mancha grande não quer dizer mais votos: há muitas terras extensas com pouca gente.</>}>Quem ficou à frente{realce ? `: onde ganhou ${nomeRealce}` : ""}</TituloSeccao>
+          <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a {pr ? "do candidato" : "do partido"} mais votado em cada território, qualquer que seja a diferença de votos. O padrão de pontos indica vitória sem maioria absoluta{pr ? "" : "; as riscas indicam uma coligação"}. A área no mapa não corresponde ao número de votos: muitos concelhos extensos têm pouca população.</>}>Mais votado em cada território{realce ? `: onde ganhou ${nomeRealce}` : ""}</TituloSeccao>
           {realce && <button type="button" className="ele-botao" onClick={() => setRealce(null)}>Mostrar todos</button>}
         </div>
-        {realce && <p className="ele-lead" aria-live="polite"><strong>{nomeRealce}</strong> ficou à frente em {ganhosRealce || "nenhuma área deste âmbito"}.</p>}
+        {realce && <p className="ele-lead" aria-live="polite"><strong>{nomeRealce}</strong> foi o mais votado em {ganhosRealce || "nenhuma área deste âmbito"}.</p>}
         <div className={`ele-mapas${temPaises ? "" : " so-portugal"}`}>
           <div className="ele-mapa-pt">
             <Seletor legenda="Mapa" opcoes={[{ valor: "distrito", rotulo: tipo === "legislativas" ? "Círculos" : "Distritos" }, { valor: "concelho", rotulo: "Concelhos" }]} valor={nivel} onMudar={(v) => setNivel(v as "distrito" | "concelho")} />
@@ -514,7 +514,7 @@ function Pastilhas({ ids, aspeto, realce, onRealce }: {
   if (!ids.length) return null;
   return (
     <div className="ele-pastilhas-bloco">
-      <p className="ele-sub">Carregue para ver onde ficou à frente</p>
+      <p className="ele-sub">Escolher para ver no mapa</p>
       <ul className="ele-pastilhas">
         {ids.map((id) => {
           const a = aspeto(id);
@@ -570,42 +570,42 @@ export function Freguesias({ fregs, pr, realce, chave, onEscolher }: {
 /** As eleições sem sítio de resultados: os números vêm dos ficheiros da página da Secretaria-Geral do MAI. */
 const doFicheiro = (e: EleicaoLeve) => e.pagina.includes("sg.mai.gov.pt");
 
-const NOTA_FICHEIRO = "Esta eleição não tem sítio de resultados: os números vêm do ficheiro que a Secretaria-Geral do MAI publica na sua página de resultados eleitorais, só com o território nacional.";
-const NOTA_CONCELHOS = "Os concelhos criados depois de uma eleição (a Amadora em 1979; Odivelas, Trofa e Vizela em 1998) não têm resultados nas anteriores: os seus votos contam no concelho de onde saíram.";
+const NOTA_FICHEIRO = "Esta eleição não tem página oficial de resultados: os números são os do ficheiro que a Secretaria-Geral do MAI publica na sua página de resultados eleitorais, só com o território nacional.";
+const NOTA_CONCELHOS = "Os concelhos criados depois de uma eleição (a Amadora em 1979; Odivelas, Trofa e Vizela em 1998) não têm resultados nas anteriores: os seus votos contam no concelho a que pertenciam.";
 
 const NOTAS: Record<TipoNacional, (e: EleicaoLeve) => string[]> = {
   legislativas: (e) => [
     ...(e.id === "1975" ? ["Em 1975 elegeu-se a Assembleia Constituinte, que redigiu a Constituição; a primeira Assembleia da República foi eleita em 1976."] : []),
     ...(doFicheiro(e) ? [`${NOTA_FICHEIRO} Os ${totalMandatos(e.total)} deputados são os eleitos nos distritos e nas regiões autónomas; faltam os dos círculos da emigração.`] : []),
-    ...(e.id === "1975" ? ["No ficheiro de 1975 os votos nulos vêm a zero em todo o país."] : []),
+    ...(e.id === "1975" ? ["No ficheiro oficial de 1975, os votos nulos aparecem a zero em todo o país. Por isso, não são apresentados nem no quadro nem no gráfico desse ano."] : []),
     "As percentagens são sobre o total de votantes, como nos resultados do MAI: os votos em branco e os nulos também contam (as listas, os brancos e os nulos somam 100 %).",
-    "Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; nos mapas fica com a cor do partido que a lidera e riscas com as cores dos parceiros, e nas contas por partido conta nesse partido (a AD conta no PSD; a CDU, PCP e PEV, é uma coligação permanente e tem cor própria, que também é a da APU e da FEPU).",
-    ...(["1999", "2002", "2005"].includes(e.id) ? ["Nesta eleição o sítio de resultados só tem o território nacional: faltam os dois círculos da emigração e os seus quatro deputados (226 de 230)."] : []),
-    ...(e.id === "2011" ? ["Em 2011 o sítio de resultados tem o estrangeiro só no total e por país, sem os mandatos dos círculos da Europa e de Fora da Europa."] : []),
+    "Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; nos mapas fica com a cor do partido que a lidera e faixas com as cores dos parceiros, e nas contas por partido conta nesse partido (a AD conta no PSD; a CDU, PCP e PEV, é uma coligação permanente e tem cor própria, que também é a da APU e da FEPU).",
+    ...(["1999", "2002", "2005"].includes(e.id) ? ["Nesta eleição a página oficial de resultados só tem o território nacional: faltam os dois círculos da emigração e os seus quatro deputados (226 de 230)."] : []),
+    ...(e.id === "2011" ? ["Em 2011 a página oficial de resultados só tem o total dos votos no estrangeiro e por país, sem os mandatos dos círculos da Europa e de Fora da Europa."] : []),
     "Os deputados elegem-se por círculo (distrito, região autónoma ou emigração): não há deputados por concelho nem por freguesia.",
-    "Há resultados por freguesia em todas as eleições, com as freguesias de cada uma (antes e depois da reorganização de 2013); até 2005 vêm das folhas de cálculo da Secretaria-Geral do MAI.",
+    "Há resultados por freguesia em todas as eleições, com as freguesias de cada uma (antes e depois da reorganização de 2013); até 2005 são das folhas de cálculo da Secretaria-Geral do MAI.",
     NOTA_CONCELHOS,
     "No gráfico da evolução entram os partidos que tiveram pelo menos 1 % dos votos numa das eleições.",
   ],
   presidenciais: (e) => [
     ...(doFicheiro(e) ? [NOTA_FICHEIRO] : []),
     ...(e.id === "1976" ? ["O ficheiro de 1976 junta os votos de Macau aos do distrito de Lisboa (e, por isso, aos do país)."] : []),
-    "As percentagens são as dos resultados do MAI: até 2021, sobre o total de votantes (os votos em branco e os nulos também contam); em 2026, sobre os votos válidos (sem brancos nem nulos), que é o que o sítio de 2026 mostra. Os brancos e os nulos estão sempre em percentagem dos votantes.",
+    "As percentagens são as dos resultados do MAI: até 2021, sobre o total de votantes (os votos em branco e os nulos também contam); em 2026, sobre os votos válidos (sem brancos nem nulos), como na página oficial de 2026. Os brancos e os nulos estão sempre em percentagem dos votantes.",
     "Cada candidato tem a cor do partido que o propôs ou apoiou (a do partido que lidera, quando foram vários); os candidatos sem partido têm cores próprias, diferentes das dos partidos.",
-    ...(["2001", "2006"].includes(e.id) ? ["Nesta eleição o sítio de resultados só tem o território nacional, sem os votos no estrangeiro."] : []),
+    ...(["2001", "2006"].includes(e.id) ? ["Nesta eleição a página oficial de resultados só tem o território nacional, sem os votos no estrangeiro."] : []),
     "É eleito o candidato com mais de metade dos votos válidos; se nenhum a tiver, há segunda volta entre os dois mais votados (só aconteceu em 1986 e em 2026).",
-    "Há resultados por freguesia em todas as eleições; até 2006 vêm das folhas de cálculo da Secretaria-Geral do MAI.",
+    "Há resultados por freguesia em todas as eleições; até 2006 são das folhas de cálculo da Secretaria-Geral do MAI.",
     NOTA_CONCELHOS,
   ],
   europeias: (e) => [
     ...(doFicheiro(e) ? [NOTA_FICHEIRO] : []),
     ...(e.id === "1999" ? ["O ficheiro de 1999 é anterior à atribuição dos 25 mandatos: tem os votos, mas os mandatos estão por atribuir."] : []),
     "As percentagens são sobre o total de votantes, como nos resultados do MAI: os votos em branco e os nulos também contam.",
-    "Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; nos mapas fica com a cor do partido que a lidera e riscas com as cores dos parceiros.",
-    ...(e.id === "2004" ? ["Nesta eleição o sítio de resultados só tem o território nacional, sem os votos no estrangeiro."] : []),
+    "Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; nos mapas fica com a cor do partido que a lidera e faixas com as cores dos parceiros.",
+    ...(e.id === "2004" ? ["Nesta eleição a página oficial de resultados só tem o território nacional, sem os votos no estrangeiro."] : []),
     ...(e.id === "2014" ? ["Em 2014 não houve votação em Murça."] : []),
     "Nas europeias há um só círculo, o país inteiro: os mandatos só existem no total.",
-    "Há resultados por freguesia em todas as eleições; até 2004 vêm dos ficheiros da Secretaria-Geral do MAI.",
+    "Há resultados por freguesia em todas as eleições; até 2004 são dos ficheiros da Secretaria-Geral do MAI.",
     NOTA_CONCELHOS,
     "No gráfico da evolução entram os partidos que tiveram pelo menos 1 % dos votos numa das eleições.",
   ],

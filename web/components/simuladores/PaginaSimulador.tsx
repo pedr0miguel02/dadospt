@@ -25,7 +25,7 @@ export function PaginaSimulador({ caminho, titulo, resumo, simulador, metodo, ch
         <ComPartilha simulador={cartao}>{simulador}</ComPartilha>
         {children}
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">{metodo}</div>
         </details>
         <OutrosSimuladores atual={`/simuladores/${caminho}`} />

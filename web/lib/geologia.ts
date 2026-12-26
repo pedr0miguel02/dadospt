@@ -25,7 +25,7 @@ export function analiseMinas(d: DadosMinas): Achado[] {
   const out: Achado[] = [], conc = d.titulos.filter((t) => t.t === "concessao" && !t.pedido), conta = new Map<string, number>();
   for (const t of conc) for (const s of t.s) conta.set(s, (conta.get(s) ?? 0) + 1);
   const topo = [...conta].sort((a, b) => b[1] - a[1]);
-  out.push({ destaque: n0(conc.length), texto: `Concessões de **minas** em vigor. ${topo[0][0]}, ${topo[1][0].toLowerCase()} e ${topo[2][0].toLowerCase()}, que servem para fazer cerâmica e vidro, são os minerais que mais aparecem.` });
+  out.push({ destaque: n0(conc.length), texto: `Concessões de **minas** em vigor. ${topo[0][0]}, ${topo[1][0].toLowerCase()} e ${topo[2][0].toLowerCase()}, usados em cerâmica e vidro, são os minerais mais frequentes.` });
   const li = d.titulos.filter((t) => t.s.includes("Lítio")), lic = li.filter((t) => t.t === "concessao" && !t.pedido).length;
   out.push({ destaque: n0(li.length), texto: `Títulos e pedidos que incluem o **lítio**. Destes, ${n0(lic)} são concessões em vigor.` });
   const r = new Map<number, number>();
@@ -35,11 +35,11 @@ export function analiseMinas(d: DadosMinas): Achado[] {
   const por = d.antigas.filter((a) => a[3] === "Por Intervencionar");
   out.push({ destaque: n0(por.length), texto: `**Minas antigas por recuperar**, de ${n0(d.antigas.length)} identificadas. ${n0(d.antigas.filter((a) => a[4] === "Radioativos").length)} foram minas de minérios radioativos.` });
   const q = [...d.aguas].filter((a) => a[3] !== null).sort((a, b) => b[3]! - a[3]!);
-  out.push({ destaque: `${q[0][3]} °C`, texto: `A água mineral **mais quente**, em ${q[0][2]}. Seguem-se ${q[1][2]}, com ${q[1][3]} °C, e ${q[2][2]}, com ${q[2][3]} °C.` });
+  out.push({ destaque: `${q[0][3]} °C`, texto: `Água mineral **mais quente**, em ${q[0][2]}. Seguem-se ${q[1][2]}, com ${q[1][3]} °C, e ${q[2][2]}, com ${q[2][3]} °C.` });
   const co = new Map<string, number>();
   for (const p of d.pedreiras) if (p[7]) co.set(p[7], (co.get(p[7]) ?? 0) + 1);
   const c1 = [...co].sort((a, b) => b[1] - a[1]);
-  out.push({ destaque: n0(c1[0][1]), texto: `Pedreiras em **${c1[0][0]}**, o concelho com mais. A seguir vêm ${c1[1][0]} (${n0(c1[1][1])}) e ${c1[2][0]} (${n0(c1[2][1])}).` });
+  out.push({ destaque: n0(c1[0][1]), texto: `Pedreiras em **${c1[0][0]}**, o concelho com mais. Seguem-se ${c1[1][0]} (${n0(c1[1][1])}) e ${c1[2][0]} (${n0(c1[2][1])}).` });
   return out;
 }
 
@@ -47,13 +47,13 @@ export function analiseCentrais(d: DadosCentrais): Achado[] {
   const out: Achado[] = [], v = d.pontos.filter((p) => d.centrais[p[2]].t === "eolica"), sol = d.centrais.filter((x) => x.t === "solar"), conta = new Map<string, number>();
   out.push({ destaque: n0(v.length), texto: `**Aerogeradores** licenciados, em ${n0(d.centrais.filter((x) => x.t === "eolica").length)} parques eólicos.` });
   const dec = v.filter((p) => p[3] && p[3] >= 2004 && p[3] <= 2011).length;
-  out.push({ destaque: n0(dec), texto: `Dos aerogeradores têm licença **de 2004 a 2011**, os anos em que se licenciaram mais.` });
+  out.push({ destaque: n0(dec), texto: `Dos aerogeradores têm licença **de 2004 a 2011**, o período com mais licenças.` });
   out.push({ destaque: n0(sol.length), texto: `**Centrais solares** licenciadas. Em ${n0(sol.filter((x) => !x.funciona).length)} ainda não há licença de exploração registada.` });
   const area = [...sol].filter((x) => x.ha).sort((a, b) => b.ha! - a.ha!);
-  out.push({ destaque: `${n0(area[0].ha!)} ha`, texto: `A área de painéis de **${area[0].n}**, em ${lista(concelhosDe(area[0].l))}, a maior das licenciadas. Seguem-se ${area[1].n} (${n0(area[1].ha!)} ha) e ${area[2].n} (${n0(area[2].ha!)} ha).` });
+  out.push({ destaque: `${n0(area[0].ha!)} ha`, texto: `Área de painéis de **${area[0].n}**, em ${lista(concelhosDe(area[0].l))}, a maior das licenciadas. Seguem-se ${area[1].n} (${n0(area[1].ha!)} ha) e ${area[2].n} (${n0(area[2].ha!)} ha).` });
   for (const p of v) { const l = concelhosDe(d.centrais[p[2]].l); if (l.length === 1) conta.set(l[0], (conta.get(l[0]) ?? 0) + 1); }
   const r = v.map((p) => p[4]).filter((x): x is number => !!x), g = Math.max(...r);
-  out.push({ destaque: `${n0(g * 2)} m`, texto: `De ponta a ponta, o **maior rotor** licenciado. Os primeiros, de 1991, tinham ${n0(Math.min(...v.filter((p) => p[3] === 1991).map((p) => p[4] ?? 99)) * 2)} metros.` });
+  out.push({ destaque: `${n0(g * 2)} m`, texto: `Diâmetro do **maior rotor** licenciado. Os primeiros, de 1991, tinham ${n0(Math.min(...v.filter((p) => p[3] === 1991).map((p) => p[4] ?? 99)) * 2)} metros.` });
   const hid = d.centrais.filter((x) => x.t === "hidrica");
   out.push({ destaque: n0(hid.length), texto: `Centrais em **rios e barragens**, ${n0(hid.filter((x) => x.sub === "Mini-hidrica").length)} das quais são mini-hídricas.` });
   return out;

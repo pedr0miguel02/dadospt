@@ -113,7 +113,7 @@ export function SimuladorIrs() {
     const estado = saldo < 0 ? "A receber de reembolso" : saldo > 0 ? "A pagar às Finanças" : "Nem reembolso nem pagamento";
     const comparar = casal && sim.conjunta && sim.separada
       ? Math.abs(sim.conjunta.imposto - sim.separada.imposto) < 0.5
-        ? " A tributação conjunta e a separada dão o mesmo imposto."
+        ? " A tributação conjunta e a separada resultam no mesmo imposto."
         : ` A tributação ${melhorConjunta ? "conjunta" : "separada"} poupa **${euros(Math.abs(sim.conjunta.imposto - sim.separada.imposto))}**.`
       : "";
     const partes: Visual[] = [{
@@ -130,7 +130,7 @@ export function SimuladorIrs() {
     if (r) {
       partes.push({
         tipo: "barras",
-        coluna: r.saldo < 0 ? "Do rendimento ao reembolso" : "Do rendimento ao imposto",
+        coluna: r.saldo < 0 ? "Cálculo do reembolso" : "Cálculo do imposto",
         itens: [
           { nome: "Rendimento bruto", valor: r.rendimentoBruto, texto: euros(r.rendimentoBruto), cor: "#8fa6ea" },
           { nome: "Rendimento coletável", valor: r.rendimentoColetavel, texto: euros(r.rendimentoColetavel), cor: "#1764f2" },
@@ -155,7 +155,7 @@ export function SimuladorIrs() {
           onMudar={(v) => set({ ...c, trabalho: v })}
           unidade="€"
           casas={0}
-          info="O rendimento bruto de trabalho dependente do ano inteiro, com os subsídios de férias e de Natal e os prémios, antes dos descontos. Está na declaração anual de rendimentos que a entidade patronal entrega (e no Portal das Finanças). A contribuição de 11 % para a Segurança Social calcula-se sozinha."
+          info="O rendimento bruto de trabalho dependente do ano inteiro, com os subsídios de férias e de Natal e os prémios, antes dos descontos. Está na declaração anual de rendimentos que a entidade patronal entrega (e no Portal das Finanças). A contribuição de 11 % para a Segurança Social é calculada automaticamente."
         />
         <CampoValor
           rotulo="Pensões no ano"
@@ -173,7 +173,7 @@ export function SimuladorIrs() {
           onMudar={(v) => set({ ...c, retido: v })}
           unidade="€"
           casas={0}
-          info="O IRS que foi descontado nos recibos durante o ano (retenção na fonte). É com ele que se faz a conta do reembolso."
+          info="O IRS descontado nos recibos durante o ano (retenção na fonte), usado para calcular o reembolso."
         />
         <CampoValor
           rotulo="Idade"
@@ -193,7 +193,7 @@ export function SimuladorIrs() {
               Até aos 35 anos, quem não é dependente pode isentar parte dos rendimentos do trabalho durante dez anos de rendimentos:
               100 % no 1.º ano, 75 % do 2.º ao 4.º, 50 % do 5.º ao 7.º e 25 % do 8.º ao 10.º, até {numero(55 * p.ias, 2)} € isentos por
               ano (55 vezes o IAS). Os anos contam-se desde o primeiro ano com rendimentos de trabalho, sem contar os anos como
-              dependente. A parte isenta conta para a taxa do resto.
+              dependente. A parte isenta é considerada para determinar a taxa aplicável ao restante rendimento.
             </Info>
           </span>
           <ListaPendente rotulo="Ano do IRS Jovem" mostrarRotulo={false} opcoes={opcoesJovem} valor={c.jovem} onMudar={(v) => set({ ...c, jovem: v })} />
@@ -205,7 +205,7 @@ export function SimuladorIrs() {
         onMudar={(v) => set({ ...c, ppr: v })}
         unidade="€"
         casas={0}
-        info="O que pôs num plano de poupança-reforma no ano. Deduz 20 %, até 400 € (menos de 35 anos), 350 € (35 a 50) ou 300 € (mais de 50)."
+        info="Montante aplicado em planos de poupança-reforma no ano. Deduz 20 %, até 400 € (menos de 35 anos), 350 € (35 a 50) ou 300 € (mais de 50)."
       />
     </fieldset>
   );
@@ -229,14 +229,14 @@ export function SimuladorIrs() {
             opcoes={ANOS_IRS.map((a) => ({ valor: String(a), rotulo: `${a} (entrega em ${a + 1})` }))}
             valor={String(ano)}
             onMudar={(v) => setAno(Number(v) as AnoIRS)}
-            info="O IRS declara-se no ano seguinte ao dos rendimentos: os de 2025 entre 1 de abril e 30 de junho de 2026. O de 2026 usa as taxas e os valores já aprovados para 2026."
+            info="O IRS é declarado no ano seguinte ao dos rendimentos: os de 2025 entre 1 de abril e 30 de junho de 2026. O de 2026 usa as taxas e os valores já aprovados para 2026."
           />
           <Seletor
             legenda="Agregado"
             opcoes={[{ valor: "um", rotulo: "Uma pessoa" }, { valor: "casal", rotulo: "Casados ou unidos de facto" }]}
             valor={casal ? "casal" : "um"}
             onMudar={(v) => setCasal(v === "casal")}
-            info="Casados ou unidos de facto podem escolher entre a tributação conjunta (uma declaração para os dois) e a separada (uma para cada um). O simulador faz as duas contas e diz qual compensa."
+            info="Casados ou unidos de facto podem escolher entre a tributação conjunta (uma declaração para os dois) e a separada (uma para cada um). O simulador calcula as duas opções e indica a mais favorável."
           />
           {camposTitular(t1, setT1, 1)}
           {casal && camposTitular(t2, setT2, 2)}
@@ -249,8 +249,8 @@ export function SimuladorIrs() {
               <CampoValor rotulo="4 a 6 anos" valor={de4a6} onMudar={setDe4a6} unidade="" casas={0} maximo={20} />
               <CampoValor rotulo="Mais de 6" valor={mais6} onMudar={setMais6} unidade="" casas={0} maximo={20} />
             </div>
-            <CampoValor rotulo="Ascendentes a viver consigo" valor={ascendentes} onMudar={setAscendentes} unidade="" casas={0} maximo={10}
-              info="Pais ou avós que vivam na mesma casa e não recebam mais do que a pensão mínima do regime geral." />
+            <CampoValor rotulo="Ascendentes a cargo" valor={ascendentes} onMudar={setAscendentes} unidade="" casas={0} maximo={10}
+              info="Pais ou avós que residam na mesma casa e tenham rendimentos até à pensão mínima do regime geral." />
             {!casal && nDeps > 0 && (
               <Seletor
                 legenda="Família monoparental"
@@ -266,20 +266,20 @@ export function SimuladorIrs() {
             <legend>
               Despesas do agregado no ano
               <Info sobre="as despesas">
-                O que todo o agregado pagou no ano, com o número de contribuinte nas faturas. Os valores estão no e-fatura do Portal das
+                Despesas de todo o agregado no ano, com o número de contribuinte nas faturas. Os valores estão no e-fatura do Portal das
                 Finanças, por setor.
               </Info>
             </legend>
             <div className="sim-linha">
               <CampoValor rotulo="Despesas gerais" valor={gerais} onMudar={setGerais} unidade="€" casas={0}
-                info="Supermercado, roupa, eletricidade, água, telecomunicações e as outras faturas que não são de saúde, educação ou casa. Deduzem 35 %, até 250 € por titular." />
+                info="Supermercado, roupa, eletricidade, água, telecomunicações e outras faturas que não sejam de saúde, educação ou habitação. Deduzem 35 %, até 250 € por titular." />
               <CampoValor rotulo="Saúde" valor={saude} onMudar={setSaude} unidade="€" casas={0}
                 info="Consultas, farmácia, exames, óculos e seguros de saúde, sem a parte comparticipada. Deduzem 15 %, até 1 000 €." />
             </div>
             <div className="sim-linha">
               <CampoValor rotulo="Educação" valor={educacao} onMudar={setEducacao} unidade="€" casas={0}
                 info="Creche, escola, propinas, explicações em estabelecimentos reconhecidos, manuais e refeições escolares. Deduzem 30 %, até 800 €." />
-              <CampoValor rotulo="Renda da casa" valor={rendas} onMudar={setRendas} unidade="€" casas={0}
+              <CampoValor rotulo="Renda da habitação" valor={rendas} onMudar={setRendas} unidade="€" casas={0}
                 info={`Rendas da habitação permanente, com contrato registado. Deduzem 15 %, até ${p.rendaLimite} € (até ${p.rendaLimiteBaixo} € para rendimentos mais baixos, a descer até aos 30 000 € de rendimento coletável).`} />
             </div>
             <div className="sim-linha">
@@ -294,7 +294,7 @@ export function SimuladorIrs() {
         <div className="sim-resultado irs-resultado" aria-live="polite">
           <PartilharResultado />
           {!sim ? (
-            <p className="sim-frase">Escreva os salários ou as pensões do ano para ver o IRS.</p>
+            <p className="sim-frase">Escreva os salários ou as pensões do ano para calcular o IRS.</p>
           ) : (
             <>
               <p className="sim-frase">
@@ -314,7 +314,7 @@ export function SimuladorIrs() {
                   <p><span>Tributação separada</span><strong>{sim.separada.saldo < 0 ? `reembolso de ${euros(-sim.separada.saldo)}` : `paga ${euros(sim.separada.saldo)}`}</strong></p>
                   <p className="irs-comparar-nota">
                     {Math.abs(sim.conjunta.imposto - sim.separada.imposto) < 0.5
-                      ? "As duas dão o mesmo imposto."
+                      ? "As duas opções resultam no mesmo imposto."
                       : `A ${melhorConjunta ? "conjunta" : "separada"} poupa ${euros(Math.abs(sim.conjunta.imposto - sim.separada.imposto))}.`}
                   </p>
                 </div>
@@ -372,8 +372,7 @@ function Escaloes({ ano, escalao }: { ano: AnoIRS; escalao: number }) {
       <h2 id="irs-escaloes">
         Os escalões de {ano}
         <Info sobre="os escalões">
-          A taxa de cada escalão aplica-se só à parte do rendimento coletável que cai nesse escalão: a taxa média é a do rendimento todo
-          até ao fim do escalão. Na tributação conjunta, a tabela aplica-se a metade do rendimento coletável do casal.
+          A taxa de cada escalão aplica-se apenas à parte do rendimento coletável incluída nesse escalão. A taxa média é a que resulta para todo o rendimento até ao fim do escalão. Na tributação conjunta, a tabela aplica-se a metade do rendimento coletável do casal.
         </Info>
       </h2>
       <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">

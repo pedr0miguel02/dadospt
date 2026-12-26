@@ -269,8 +269,8 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
           <EscolherData rotulo="Até" valor={ate} onMudar={setAte} min={de || "2026-01-01"} max={de ? somar(de, 731) : undefined} inicioPeriodo={de} feriado={feriadoEm} hoje={hoje} />
         </div>
         <div className="cal-como">
-          <Contador id={`${id}-n`} rotulo="Dias de férias a gastar" valor={dias} min={1} max={MAX_DIAS} onMudar={setDias} />
-          <Contador id={`${id}-k`} rotulo="Períodos de férias" info="Em quantas partes quer repartir os dias de férias." ajuda={periodos === maxPeriodos && maxPeriodos < MAX_PERIODOS ? "o máximo com estes dias e este mínimo" : undefined} valor={periodos} min={1} max={maxPeriodos} onMudar={setPeriodosE} />
+          <Contador id={`${id}-n`} rotulo="Dias de férias a usar" valor={dias} min={1} max={MAX_DIAS} onMudar={setDias} />
+          <Contador id={`${id}-k`} rotulo="Períodos de férias" info="Número de períodos em que quer dividir as férias." ajuda={periodos === maxPeriodos && maxPeriodos < MAX_PERIODOS ? "o máximo com estes dias e este mínimo" : undefined} valor={periodos} min={1} max={maxPeriodos} onMudar={setPeriodosE} />
           <Contador id={`${id}-m`} rotulo="Mínimo por período" info="Dias de férias seguidos que cada período tem de ter, no mínimo." valor={minimo} min={1} max={maxMinimo} onMudar={setMinimoE} />
           <div className="cal-regra">
             <Segmentos
@@ -278,7 +278,7 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
               opcoes={[{ valor: "sim", rotulo: "Sim" }, { valor: "nao", rotulo: "Não" }]}
               valor={regra ? "sim" : "nao"}
               onMudar={(v) => setRegra(v === "sim")}
-              info={`Quando as férias se repartem, a lei pede um período de ${DIAS_LEI} dias úteis seguidos (Código do Trabalho, artigo 241.º, n.º 8). Só conta com ${DIAS_LEI} ou mais dias de férias.`}
+              info={`Quando as férias se repartem, a lei exige um período de ${DIAS_LEI} dias úteis seguidos (Código do Trabalho, artigo 241.º, n.º 8). Só conta com ${DIAS_LEI} ou mais dias de férias.`}
             />
             {dias < DIAS_LEI && <p className="cal-dica">Só conta com {DIAS_LEI} ou mais dias de férias.</p>}
           </div>
@@ -286,12 +286,12 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
         <EscolhaLocal estado={local} concelhos={concelhos} ano={de ? Number(de.slice(0, 4)) : undefined} />
       </div>
 
-      {!valido && de && ate && <p className="cal-aviso">Escolha um período em que a data de início venha antes da data de fim (até dois anos).</p>}
+      {!valido && de && ate && <p className="cal-aviso">A data de início tem de ser anterior à data de fim, com um máximo de dois anos.</p>}
       {resumo && (
         <ul className="cal-numeros" aria-label="Neste período">
           <li><strong>{resumo.uteis}</strong> dias úteis no período</li>
           <li><strong>{resumo.fer}</strong> {resumo.fer === 1 ? "feriado calha" : "feriados calham"} em dia útil</li>
-          <li><strong>{dias}</strong> {dias === 1 ? "dia" : "dias"} de férias a gastar</li>
+          <li><strong>{dias}</strong> {dias === 1 ? "dia" : "dias"} de férias a usar</li>
         </ul>
       )}
 
@@ -322,8 +322,8 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
                   </span>
                 </p>
                 <p className="cal-plano-nota">
-                  Nenhuma outra escolha dos dias, nestas condições, dá mais dias de descanso.
-                  {plano.ferias < dias ? ` Sobram ${dias - plano.ferias} ${dias - plano.ferias === 1 ? "dia" : "dias"} de férias, que neste período não juntam mais descanso.` : ""}
+                  Com estas condições, nenhuma outra combinação permite mais dias de descanso.
+                  {plano.ferias < dias ? ` Sobram ${dias - plano.ferias} ${dias - plano.ferias === 1 ? "dia" : "dias"} de férias, que neste período não permitem mais dias seguidos de descanso.` : ""}
                 </p>
                 {plano.periodos.length > 1 && <LinhaDoTempo de={de} ate={ate} periodos={plano.periodos} descanso={descanso} />}
               </div>
@@ -343,7 +343,7 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
 
       {outras.length > 0 && (
         <section aria-labelledby="cal-outras" className="cal-seccao">
-          <h2 id="cal-outras">Outras boas opções</h2>
+          <h2 id="cal-outras">Outras opções</h2>
           <ol className="cal-opcoes">
             {outras.map((p) => <Opcao key={p.inicio} p={p} descanso={descanso} />)}
           </ol>
@@ -354,7 +354,7 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
         <section aria-labelledby="cal-pontes-p" className="cal-seccao">
           <h2 id="cal-pontes-p">
             Pontes neste período
-            <Info sobre="uma ponte"><Ler>Cada quadradinho é um dia seguido sem trabalho. Os aos quadradinhos são feriados, os azuis são os dias de férias que gasta e os outros são o fim de semana.</Ler>Cada ponte gasta um dia de férias e junta-o a um feriado e ao fim de semana. Para repartir as férias, escolha mais do que um período lá em cima.</Info>
+            <Info sobre="uma ponte"><Ler>Cada quadrado é um dia de descanso. Os de fundo quadriculado são feriados, os azuis são dias de férias e os restantes são o fim de semana.</Ler>Cada ponte usa um dia de férias entre um feriado e o fim de semana. Para dividir as férias, escolha mais do que um período nas opções.</Info>
           </h2>
           <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-pontes-p">
             {asPontes.map((f) => <CartaoPonte key={f.ferias[0]} f={f} descanso={descanso} passado={hoje !== null && f.ferias[0] < hoje} />)}
@@ -362,7 +362,7 @@ export function Planeador({ municipais, concelhos }: { municipais: FeriadoMunici
         </section>
       )}
       <p className="cal-explica">
-        O Código do Trabalho dá pelo menos 22 dias úteis de férias por ano (artigo 238.º). As datas das férias marcam-se por
+        O Código do Trabalho garante pelo menos 22 dias úteis de férias por ano (artigo 238.º). As datas das férias marcam-se por
         acordo com o empregador; o planeador só mostra como os dias se juntam aos fins de semana e aos feriados.
       </p>
     </div>

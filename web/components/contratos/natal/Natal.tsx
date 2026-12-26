@@ -12,7 +12,7 @@ import { Info, Ler } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
-import { euros } from "@/lib/euros";
+import { euros, porExtenso } from "@/lib/euros";
 import { urlBase } from "@/lib/lupaTipos";
 import { geometria, type Geometria } from "@/lib/mapaTerritorio";
 import { CATEGORIAS_NATAL, type ContratoNatal, type EpocaNatal, type LinhaNatal, type PaisNatal } from "@/lib/natalTipos";
@@ -48,8 +48,8 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
     <>
       <section className="parlamento-seccao nat-aceso" aria-labelledby="nat-mapa">
         <TituloSeccao id="nat-mapa">
-          O Natal de {ano}, concelho a concelho
-          <Info sobre="o mapa e as luzes"><Ler>No mapa, cada luz é um concelho: quanto maior, mais gastou. Na árvore, cada luz é um contrato, com a cor do que se comprou. Mova a barra para ver outros anos.</Ler>No mapa, a área de cada luz é proporcional ao valor dos contratos de Natal executados no concelho, com a mesma escala em todas as épocas. No cone, cada foco é um contrato: a cor diz para que serve e a área, quanto custou, à escala do maior. No país mostram-se os 70 maiores de cada época. O concelho é o do local de execução que a entidade registou ou, quando uma câmara não o registou, o dessa câmara. Os outros contratos sem concelho, ou com vários, só contam no país. Valores sem IVA.</Info>
+          Contratos de Natal de {ano}, por concelho
+          <Info sobre="o mapa e as luzes"><Ler>No mapa, cada luz é um concelho: quanto maior, maior o valor. Na árvore, cada luz é um contrato e a cor indica o tipo de despesa. Mova a barra para ver outros anos.</Ler>No mapa, a área de cada luz é proporcional ao valor dos contratos de Natal executados no concelho, com a mesma escala em todas as épocas. No cone, cada foco é um contrato: a cor indica o tipo de despesa e a área é proporcional ao valor. Na vista do país mostram‑se os 70 maiores de cada época. O concelho é o do local de execução que a entidade registou ou, quando uma câmara não o registou, o dessa câmara. Os outros contratos sem concelho, ou com vários, só contam no país. Valores sem IVA.</Info>
         </TituloSeccao>
         <div className="nat-noite">
           <div className="nat-numeros" aria-live="polite">
@@ -69,13 +69,13 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
                 </g>
               </MapaZoom>
             ) : <div className="nat-espera" />}
-            {semSitio[0] > 0 && <p className="nat-semsitio">Fora do mapa, sem concelho no registo: {certo(semSitio[1])}, em {qs(semSitio[0])}.</p>}
+            {semSitio[0] > 0 && <p className="nat-semsitio">Fora do mapa, sem concelho no registo: {porExtenso(certo(semSitio[1]))}, em {qs(semSitio[0])}.</p>}
           </div>
           <div className="nat-centro">
             <Cone espera={espera || !e} contratos={naArvore} cat={cat} eleito={eleito} aoEscolher={(id) => setEleito((x) => (x === id ? null : id))} dica={dica} rotulo={`Os contratos de Natal em luzes: ${sitio}, ${ano}`} />
             <p className="nat-ficha" data-vazia={ficha ? undefined : ""}>
               {ficha ? <><Luz c={ficha[3]} /><span><a href={urlBase(ficha[0])} rel="noopener">{ficha[7] || "Contrato com uma pessoa singular"}</a><small>{ficha[5]} contratou {quem(ficha[6])}, {dia(ficha[1])}</small></span><b>{certo(ficha[4])}</b></>
-                : <span>{contratos.length ? <>Cada luz é um contrato{lugar === "PT" ? " dos 70 maiores" : contratos.length > 70 ? " dos 70 maiores do concelho" : ""}. O maior: {certo(contratos[0][4])}.</> : espera ? "" : "Escolha outra época ou outro concelho."}</span>}
+                : <span>{contratos.length ? <>Cada luz é um contrato{lugar === "PT" ? " dos 70 maiores" : contratos.length > 70 ? " dos 70 maiores do concelho" : ""}. O maior: {porExtenso(certo(contratos[0][4]))}.</> : espera ? "" : "Escolha outra época ou outro concelho."}</span>}
             </p>
           </div>
           <ul className="nat-tipos">
@@ -84,7 +84,7 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
         </div>
         {lista.length > 0 && (
           <div className="nat-lista" data-sem-imagem>
-            <h3>{cat === null ? "Os maiores contratos" : CATEGORIAS_NATAL[cat].nome}<span>{sitio}, Natal de {ano}</span></h3>
+            <h3>{cat === null ? "Maiores contratos" : CATEGORIAS_NATAL[cat].nome}<span>{sitio}, Natal de {ano}</span></h3>
             <ol>{lista.slice(0, quantos).map((c) => <li key={c[0]} className={c[0] === eleito ? "eleito" : undefined}><Luz c={c[3]} /><div><a href={urlBase(c[0])} rel="noopener">{c[7] || `${CATEGORIAS_NATAL[c[3]].nome}: contrato com uma pessoa singular`}</a><p>{c[5]}<svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>{quem(c[6])}</p></div><b>{certo(c[4])}</b></li>)}</ol>
             {lista.length > quantos && <button type="button" onClick={() => setQuantos(quantos + 16)}>Mostrar mais {n0(Math.min(16, lista.length - quantos))}</button>}
           </div>
@@ -115,11 +115,11 @@ function Listas({ ano, e, desde }: { ano: number; e: EpocaNatal; desde: PaisNata
   return (
     <section className="parlamento-seccao" aria-labelledby="nat-quem">
       <TituloSeccao id="nat-quem">
-        Quem compra e quem vende o Natal, {tudo ? "desde 2012" : `em ${ano}`}
-        <Info sobre="as listas"><Ler>À esquerda estão as entidades que mais gastaram e à direita as empresas que mais receberam. O comprimento da barra é o dinheiro.</Ler>Soma do valor contratual de cada entidade e de cada empresa, sem IVA. Um contrato para vários anos conta inteiro no primeiro. Os contratos com pessoas singulares, com fornecedores de outros países e com várias empresas ao mesmo tempo não entram na lista das empresas.</Info>
+        Principais entidades e empresas, {tudo ? "desde 2012" : `em ${ano}`}
+        <Info sobre="as listas"><Ler>À esquerda estão as entidades com mais despesa e à direita as empresas com mais valor contratado. O comprimento da barra é proporcional ao valor.</Ler>Soma do valor contratual de cada entidade e de cada empresa, sem IVA. Um contrato para vários anos conta inteiro no primeiro. Os contratos com pessoas singulares, com fornecedores de outros países e com várias empresas ao mesmo tempo não entram na lista das empresas.</Info>
       </TituloSeccao>
       <div className="nat-escolha" role="group" aria-label="Período" data-sem-imagem><button type="button" aria-pressed={!tudo} onClick={() => setTudo(false)}>Natal de {ano}</button><button type="button" aria-pressed={tudo} onClick={() => setTudo(true)}>Desde 2012</button></div>
-      <div className="nat-listas">{coluna("Quem contratou mais", d.entidades, false)}{coluna("Quem vendeu mais", d.empresas, true)}</div>
+      <div className="nat-listas">{coluna("Entidades com mais despesa", d.entidades, false)}{coluna("Empresas com mais valor contratado", d.empresas, true)}</div>
       <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
     </section>
   );

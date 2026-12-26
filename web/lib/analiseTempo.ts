@@ -65,7 +65,7 @@ export function analiseTempoPais(nomes: Record<string, string>): Achado[] {
     const linhas = Object.entries(p.concelhos).map(([c, vs]) => ({ c, vs, total: vs.reduce<number>((s, v, i) => s + (fora.has(i) ? 0 : v ?? 0), 0) }));
     const mais = linhas.reduce((a, b) => (b.total > a.total ? b : a));
     const menos = linhas.reduce((a, b) => (b.total < a.total ? b : a));
-    r.push({ destaque: mm(mais.total), texto: `${fora.size ? `Em ${p.datas.length - fora.size} dos últimos ${p.datas.length} dias` : `Nos últimos ${p.datas.length} dias`}, choveu mais em **${nomes[mais.c]}** (${mm(mais.total)}) e menos em **${nomes[menos.c]}** (${mm(menos.total)}).` });
+    r.push({ destaque: mm(mais.total), texto: `${fora.size ? `Em ${p.datas.length - fora.size} dos últimos ${p.datas.length} dias` : `Nos últimos ${p.datas.length} dias`}, a precipitação foi maior em **${nomes[mais.c]}** (${mm(mais.total)}) e menor em **${nomes[menos.c]}** (${mm(menos.total)}).` });
     let pico = { c: "", d: "", v: 0 };
     for (const l of linhas) for (const [i, v] of l.vs.entries()) if (!fora.has(i) && (v ?? 0) > pico.v) pico = { c: l.c, d: p.datas[i], v: v! };
     if (pico.v >= 10) r.push({ destaque: mm(pico.v), texto: `O dia com mais chuva num só concelho foi ${dia(pico.d)}, em **${nomes[pico.c]}**.` });
@@ -74,7 +74,7 @@ export function analiseTempoPais(nomes: Record<string, string>): Achado[] {
     const sem = linhas.map((l) => seco(l.vs)).sort((a, b) => a - b);
     const semana = sem.filter((x) => x >= 7).length;
     const choveu = linhas.filter((l) => (l.vs[k] ?? 0) >= 1).length;
-    if (semana >= 5) r.push({ destaque: n(semana), texto: `**${n(semana)} concelhos** estão há sete dias ou mais sem chegar a 1 mm de chuva num dia.` });
+    if (semana >= 5) r.push({ destaque: n(semana), texto: `**${n(semana)} concelhos** estão há sete dias ou mais sem atingir 1 mm de precipitação num dia.` });
     else r.push({ destaque: n(choveu), texto: `A ${dia(p.datas[k])}, choveu pelo menos 1 mm em **${n(choveu)} dos ${n(linhas.length)} concelhos** do continente.` });
   }
   return r;
@@ -91,7 +91,7 @@ export function analiseClima(anos: string[], r: RegiaoClima): Achado[] {
   const of = [...frio].sort((a, b) => a.v - b.v);
   const [u, uf] = [calor[calor.length - 1], frio[frio.length - 1]];
   const lugar = oc.findIndex((x) => x.ano === u.ano) + 1;
-  fora.push({ destaque: oc[0].ano, texto: `**${oc[0].ano}** foi o ano com mais calor ${onde} desde ${calor[0].ano}: ${n(oc[0].v)} graus-dia de arrefecimento. ${lugar === 1 ? `A seguir vêm ${oc[1].ano} e ${oc[2].ano}.` : `${u.ano} foi o ${lugar}.º.`}` });
+  fora.push({ destaque: oc[0].ano, texto: `**${oc[0].ano}** foi o ano com mais calor ${onde} desde ${calor[0].ano}: ${n(oc[0].v)} graus-dia de arrefecimento. ${lugar === 1 ? `Seguem-se ${oc[1].ano} e ${oc[2].ano}.` : `${u.ano} foi o ${lugar}.º.`}` });
   const dez = oc.slice(0, 10).filter((x) => Number(x.ano) > Number(u.ano) - 10).length;
   fora.push({ destaque: `${dez} em 10`, texto: `Dos dez anos com mais calor, **${dez === 1 ? "um foi" : `${dez} foram`} na última década** (de ${Number(u.ano) - 9} a ${u.ano}) e ${oc.slice(0, 10).filter((x) => Number(x.ano) < 1990).length} nos anos 80.` });
   const dezf = of.slice(0, 10).filter((x) => Number(x.ano) > Number(uf.ano) - 10).length;

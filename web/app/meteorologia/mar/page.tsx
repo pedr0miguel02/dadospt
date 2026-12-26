@@ -13,7 +13,7 @@ import { Pagina } from "@/components/Pagina";
 
 export const metadata: Metadata = {
   title: "Estado do mar: ondas, temperatura da água e vento na costa",
-  description: "A altura das ondas, o período, a direção e a temperatura da água na costa do continente, da Madeira e dos Açores, com o mapa das ondas para os próximos dias.",
+  description: "Altura, período e direção das ondas e temperatura da água na costa do continente, da Madeira e dos Açores, com mapa para os próximos dias.",
   alternates: { canonical: "/meteorologia/mar" },
 };
 
@@ -25,7 +25,7 @@ export default async function Mar() {
       <div className="pagina-parlamento pagina-meteorologia">
         <header className="ceu-titulo">
           <h1>Mar</h1>
-          <p>As ondas, a temperatura da água e o vento no Atlântico à volta de Portugal, e a previsão do IPMA para cada ponto da costa.</p>
+          <p>Ondas, temperatura da água e vento no Atlântico junto a Portugal, e a previsão do IPMA para cada ponto da costa.</p>
         </header>
         <div className="ceu-mapa-largo"><MapaMeteo inicial="ondas" baixo /></div>
 
@@ -34,7 +34,7 @@ export default async function Mar() {
             <TituloSeccao id="mt-mar">
               <IconeTema tema="mar" tamanho={28} classe="titulo-icone" />
               Estado do mar
-              <Info sobre="o estado do mar"><Ler>Cada cartão é um ponto da costa. O número é a altura das ondas, da menor à maior do dia, e a seta diz de onde vêm.</Ler>A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
+              <Info sobre="o estado do mar"><Ler>Cada cartão é um ponto da costa. O número é a altura das ondas, da menor à maior do dia, e a seta indica a direção de onde vêm.</Ler>A previsão do IPMA para cada ponto da costa: a altura significativa das ondas (a média do terço mais alto das ondas), o
                 período, a direção de onde vem a ondulação e a temperatura da água à superfície.
               </Info>
             </TituloSeccao>

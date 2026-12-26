@@ -151,7 +151,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
 
   return (
     <div className="sv">
-      <div className="sv-filtros" role="group" aria-label="Que balcões mostrar">
+      <div className="sv-filtros" role="group" aria-label="Tipo de balcão">
         {FILTROS.map((f) => (
           <button key={f.id} type="button" className="chip" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)}>{f.nome}</button>
         ))}
@@ -191,11 +191,11 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
         <div className="sv-painel">
           <button type="button" className="sv-perto" onClick={pertoDeMim} disabled={estadoGeo === "a-pedir"}>
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" /><circle cx="12" cy="12" r="7.5" fill="none" /></svg>
-            {estadoGeo === "a-pedir" ? "A procurar…" : "Os mais perto de mim"}
+            {estadoGeo === "a-pedir" ? "A procurar…" : "Mais próximos"}
           </button>
-          {estadoGeo === "negado" && <p className="sv-aviso">Sem acesso à localização. Escolha o concelho por baixo.</p>}
-          {estadoGeo === "sem" && <p className="sv-aviso">Este navegador não dá a localização. Escolha o concelho por baixo.</p>}
-          <p className="sv-nota-priv">A localização só é usada neste navegador, para calcular as distâncias: não é enviada para lado nenhum.</p>
+          {estadoGeo === "negado" && <p className="sv-aviso">Sem acesso à localização. Escolha o concelho na lista.</p>}
+          {estadoGeo === "sem" && <p className="sv-aviso">Este navegador não disponibiliza a localização. Escolha o concelho na lista.</p>}
+          <p className="sv-nota-priv">A localização só é usada neste navegador, para calcular as distâncias: não é enviada para nenhum servidor.</p>
 
           <div className="sv-procura">
             <label htmlFor="sv-concelho">Ou escolha um concelho</label>
@@ -210,8 +210,8 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
           </div>
 
           {perto && (
-            <section aria-label="Os balcões mais perto">
-              <h3 className="sv-titulo">Os mais perto de si</h3>
+            <section aria-label="Balcões mais próximos">
+              <h3 className="sv-titulo">Mais próximos</h3>
               <ol className="sv-lista">
                 {perto.map(({ p, d }) => {
                   const ci = indiceDe.get(p.c);
@@ -231,7 +231,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
               {!detalhe ? <p className="sv-suave">A carregar…</p> : doConcelho.length ? (
                 <ol className="sv-lista">{doConcelho.map((p) => <Cartao key={p.n} p={p} entidades={detalhe.entidades} />)}</ol>
               ) : (
-                <p className="sv-suave">Sem balcões deste tipo no concelho. Experimente «Os mais perto de mim».</p>
+                <p className="sv-suave">Sem balcões deste tipo no concelho. Experimente «Mais próximos».</p>
               )}
             </section>
           )}

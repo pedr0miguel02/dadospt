@@ -11,6 +11,8 @@
 .sv-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
 .sv-corpo { display: grid; gap: 22px; align-items: start; }
 @media (min-width: 980px) { .sv-corpo { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+/* A lista de um concelho grande é comprida: o mapa acompanha‑a */
+@media (min-width: 980px) { .sv-corpo > .sv-mapa { position: sticky; top: calc(var(--cabecalho) + 16px); } }
 
 .sv-mapa { margin: 0; padding: 14px; border-radius: var(--raio); background: var(--basalto); display: grid; gap: 10px; }
 .sv-mapa svg { width: 100%; height: auto; display: block; max-height: 78vh; }

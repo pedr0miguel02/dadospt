@@ -64,21 +64,21 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
   ];
 
   useImagemSimulador(() => (valido ? { visual: { tipo: "compor", partes: [
-    { tipo: "manchete", rotulo: `Casa de ${euros(p)} ou renda de ${euros(renda ?? 0)}: ao fim de ${ano} anos`, valor: numero(Math.abs(dif), 0), sufixo: "€", frase: `**${dif >= 0 ? "Quem compra" : "Quem arrenda"}** fica com mais dinheiro, com as casas a subir ${numero(casaSobe, 1)} % por ano, as rendas ${numero(rendaSobe, 1)} % e a poupança a render ${numero(poupanca, 1)} %.` },
+    { tipo: "manchete", rotulo: `Casa de ${euros(p)} ou renda de ${euros(renda ?? 0)}: ao fim de ${ano} anos`, valor: numero(Math.abs(dif), 0), sufixo: "€", frase: `**${dif >= 0 ? "Quem compra" : "Quem arrenda"}** tem um património maior, com os preços das casas a subir ${numero(casaSobe, 1)} % por ano, as rendas ${numero(rendaSobe, 1)} % e a poupança a render ${numero(poupanca, 1)} %.` },
     { tipo: "linha", unidade: "€", grafico: "linhas", zero: true, series: [
       { nome: "Compra", cor: "#1764f2", pontos: r.anos.map((x) => [x.ano, x.comprar] as [number, number]) }, { nome: "Arrenda", cor: "#d95f3b", pontos: r.anos.map((x) => [x.ano, x.arrendar] as [number, number]) }] },
   ] } as never } : null));
 
   return (
     <div className="sim-painel">
-      <div className="sim-painel-cabeca"><h2>A casa e a renda</h2><p>Os dois começam com o mesmo dinheiro. Em cada ano, quem gasta menos com a casa põe a diferença a render.</p></div>
+      <div className="sim-painel-cabeca"><h2>A casa e a renda</h2><p>Os dois cenários começam com o mesmo montante. Em cada ano, a diferença de custos é aplicada em poupança por quem gasta menos com a habitação.</p></div>
       <div className="sim-campos">
         <CampoValor rotulo="Preço da casa" valor={preco} onMudar={setPreco} unidade="€" casas={0} maximo={10_000_000} />
-        <CampoValor rotulo="Renda de uma casa igual" valor={renda} onMudar={setRenda} unidade="€ por mês" casas={0} maximo={50_000} />
+        <CampoValor rotulo="Renda de uma casa equivalente" valor={renda} onMudar={setRenda} unidade="€ por mês" casas={0} maximo={50_000} />
         <Deslizador id="cra-entrada" rotulo="Entrada" valor={entrada} onMudar={setEntrada} min={0} max={100} passo={5} texto={`${entrada} %, ${euros((p * entrada) / 100)}`} />
         <Deslizador id="cra-prazo" rotulo="Prazo do crédito" valor={prazo} onMudar={setPrazo} min={5} max={40} texto={`${prazo} anos`} />
         <CampoValor rotulo="Taxa de juro do crédito" valor={taxa} onMudar={setTaxa} unidade="%" casas={2} maximo={20} info={`A taxa média dos novos créditos à habitação foi de ${numero(taxaMedia, 2)} % em ${mesTaxa} (Banco de Portugal).`} />
-        <CampoValor rotulo="IMI, condomínio, seguros e obras" valor={custos} onMudar={setCustos} unidade="€ por ano" casas={0} maximo={100_000} info="O que só o dono paga. Sobe todos os anos ao ritmo da renda." />
+        <CampoValor rotulo="IMI, condomínio, seguros e obras" valor={custos} onMudar={setCustos} unidade="€ por ano" casas={0} maximo={100_000} info="Custos pagos apenas pelo proprietário. Aumentam todos os anos ao ritmo da renda." />
         <div className="sim-campo"><Seletor legenda="IMT Jovem" opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "metade", rotulo: "Um dos dois" }, { valor: "todos", rotulo: "Sim" }]} valor={jovem} onMudar={(v) => setJovem(v as Jovem)} /></div>
       </div>
       <div className="sim-resultado" aria-live="polite">
@@ -88,31 +88,31 @@ export function SimuladorCompraRenda({ taxaMedia, mesTaxa, imt, selo, precos, co
             <p className="sim-rotulo">Ao fim de {ano} {ano === 1 ? "ano" : "anos"}, {dif >= 0 ? "quem compra" : "quem arrenda"} tem a mais</p>
             <p className="sim-grande"><span className="numero">{numero(animado, 0)}</span><span className="unidade">€</span></p>
             <p className="sim-grande-nota">
-              {r.cruza === null ? `Com estas hipóteses, arrendar deixa mais dinheiro durante os ${HORIZONTE} anos.` : r.cruza <= 1 ? "Com estas hipóteses, comprar compensa logo desde o primeiro ano." : `Comprar passa a compensar a partir do ${r.cruza}.º ano.`}
+              {r.cruza === null ? `Com estas hipóteses, arrendar resulta num património maior durante os ${HORIZONTE} anos.` : r.cruza <= 1 ? "Com estas hipóteses, comprar é mais vantajoso desde o primeiro ano." : `Comprar passa a ser mais vantajoso a partir do ${r.cruza}.º ano.`}
             </p>
           </div>
           <div className="cra-mes">
-            <h3>O primeiro mês de cada um<ComoLer>O comprimento da barra é o que se paga. A parte azul é a única que não se gasta: abate à dívida e fica para si.</ComoLer></h3>
+            <h3>Custos do primeiro mês<ComoLer>O comprimento da barra é o valor pago. A parte azul é a amortização da dívida, que aumenta o património.</ComoLer></h3>
             <p><span>Quem compra</span><b>{euros(r.prestacao + custosMes)}</b></p>
             <div className="cra-barra">{barra.map((b) => <i key={b.c} data-c={b.c} style={{ width: `${(b.v / maxMes) * 100}%` }} data-dica={`${b.nome}: ${euros(b.v)}`} />)}</div>
             <p><span>Quem arrenda</span><b>{euros(renda ?? 0)}</b></p>
             <div className="cra-barra"><i data-c="renda" style={{ width: `${((renda ?? 0) / maxMes) * 100}%` }} data-dica={`Renda: ${euros(renda ?? 0)}`} /></div>
             <ul>{barra.map((b) => <li key={b.c}><i data-c={b.c} />{b.nome} <b>{euros(b.v)}</b></li>)}</ul>
           </div>
-          <p className="sim-frase">Para comprar são precisos <strong>{euros(r.inicial)}</strong> à cabeça: {euros(r.inicial - r.impostos)} de entrada e {euros(r.impostos)} de impostos.</p>
+          <p className="sim-frase">A compra exige <strong>{euros(r.inicial)}</strong> no início: {euros(r.inicial - r.impostos)} de entrada e {euros(r.impostos)} de impostos.</p>
         </>) : <p className="sim-frase">Escreva o preço da casa e a renda.</p>}
       </div>
       <fieldset className="cra-hipoteses smt-largo">
-        <legend>As suas hipóteses, por ano</legend>
-        <Deslizador id="cra-casa" rotulo="As casas sobem" valor={casaSobe} onMudar={setCasaSobe} min={-3} max={10} passo={0.5} texto={`${numero(casaSobe, 1)} %`}
+        <legend>Hipóteses anuais</legend>
+        <Deslizador id="cra-casa" rotulo="Subida do preço das casas" valor={casaSobe} onMudar={setCasaSobe} min={-3} max={10} passo={0.5} texto={`${numero(casaSobe, 1)} %`}
           ajuda={precos ? `O preço mediano das casas vendidas passou de ${euros(precos.valorDe)} por m² no ${precos.de} para ${euros(precos.valorAte)} no ${precos.ate} (INE).` : undefined} />
         <Deslizador id="cra-renda" rotulo="A renda e os custos sobem" valor={rendaSobe} onMudar={setRendaSobe} min={0} max={8} passo={0.5} texto={`${numero(rendaSobe, 1)} %`}
           ajuda={coeficiente ? `Em ${coeficiente.ano}, as rendas em vigor podem subir ${numero(coeficiente.subida, 2)} %.` : undefined} />
-        <Deslizador id="cra-poup" rotulo="A poupança rende, já sem imposto" valor={poupanca} onMudar={setPoupanca} min={0} max={8} passo={0.5} texto={`${numero(poupanca, 1)} %`} />
+        <Deslizador id="cra-poup" rotulo="Rendimento da poupança, depois de impostos" valor={poupanca} onMudar={setPoupanca} min={0} max={8} passo={0.5} texto={`${numero(poupanca, 1)} %`} />
       </fieldset>
       {valido && (
         <figure className="cra-grafico smt-largo">
-          <figcaption>O dinheiro de cada um ao longo dos anos. A quem compra conta-se o valor da casa menos a dívida. Carregue num ano para o escolher.<ComoLer>A linha mais alta é a de quem fica com mais dinheiro nesse ano. Onde as duas se cruzam, comprar e arrendar dão o mesmo.</ComoLer></figcaption>
+          <figcaption>Património em cada cenário ao longo dos anos. Na compra, é o valor da casa menos a dívida. Escolha um ano para ver os valores.<ComoLer>A linha mais alta corresponde ao cenário com maior património nesse ano. No ponto em que se cruzam, os dois cenários são equivalentes.</ComoLer></figcaption>
           <LinhaAnos anos={r.anos.map((x) => String(x.ano))} linhas={linhas} formatar={(v) => (Math.abs(v) >= 1000 ? `${numero(v / 1000, 0)} mil €` : euros(v))} altura={290} ano={ano} aoEscolher={setAno} area={false}
             rotulo={`Quem compra tem ${euros(a.comprar)} e quem arrenda ${euros(a.arrendar)} ao fim de ${ano} anos`} />
           <dl className="cra-contas">

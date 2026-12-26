@@ -28,7 +28,7 @@ export function Emergencia({ d, anos, porAno, frases }: { d: DadosEmergencia; an
       <Dias d={d} />
       <Motivos d={d} />
       <section aria-labelledby="eme-meios">
-        <TituloSeccao id="eme-meios">Quem sai para a rua, de {anos[0]} a {anos[anos.length - 1]}<Info sobre="os meios"><Ler>Cada gráfico é um tipo de meio e mostra as saídas por ano. Cada um tem a sua escala: servem para ver se sobem ou descem, e não para os comparar entre si.</Ler>São as saídas de cada tipo de meio em cada ano, somadas dia a dia. A mesma chamada pode fazer sair mais do que um meio: uma paragem cardíaca leva uma ambulância e uma viatura médica. Cada desenho tem a sua própria escala, a começar em zero. Até 2024 havia ainda as ambulâncias de postos sem ligação ao INEM, que deixaram de ser contadas à parte.</Info></TituloSeccao>
+        <TituloSeccao id="eme-meios">Meios de socorro enviados, de {anos[0]} a {anos[anos.length - 1]}<Info sobre="os meios"><Ler>Cada gráfico é um tipo de meio e mostra as saídas por ano. Cada gráfico tem a sua escala e mostra a evolução de um meio. Os gráficos não são comparáveis entre si.</Ler>São as saídas de cada tipo de meio em cada ano, somadas a partir dos valores diários. A mesma chamada pode mobilizar mais do que um meio: numa paragem cardíaca são enviadas uma ambulância e uma viatura médica. Até 2024 havia ainda as ambulâncias de postos sem ligação ao INEM, que deixaram de ser contadas em separado.</Info></TituloSeccao>
         <MiniAreas anos={anos} unidade="saídas" colunas={3} itens={MEIOS.map((m) => ({ nome: m.nome, nota: m.nota, cor: m.cor, valores: porAno[m.id] }))} />
       </section>
       {frases}
@@ -44,7 +44,7 @@ function Dias({ d }: { d: DadosEmergencia }) {
   const itens = useMemo((): Item[] => total.map((v, k) => ({ id: String(k), nome: extenso(isoDe(d.inicio, k)), v: v ?? 0 })).filter((x) => x.v > 0), [total, d.inicio]), cx = useMemo(() => caixa(itens)!, [itens]);
   return (<>
     <section aria-labelledby="eme-dias">
-      <TituloSeccao id="eme-dias">As chamadas de cada dia<Info sobre="estas chamadas"><Ler>Cada linha é um ano e cada risco é um dia, de janeiro a dezembro. Quanto mais escuro, mais chamadas; a vermelho, os dias com mais. Toque num dia para ver, em baixo, a gravidade das chamadas e os meios que saíram.</Ler>São as chamadas para o 112 que passaram para os centros de orientação de doentes urgentes do INEM. As que são da polícia ou dos bombeiros não entram. Em janeiro de 2026 a triagem telefónica passou de três para cinco níveis de prioridade, e por isso os níveis de antes e de depois não se comparam; o total, sim.</Info></TituloSeccao>
+      <TituloSeccao id="eme-dias">Chamadas de cada dia<Info sobre="estas chamadas"><Ler>Cada linha é um ano e cada risco é um dia, de janeiro a dezembro. Quanto mais escuro, mais chamadas; os dias com mais chamadas estão a vermelho. Toque num dia para ver a prioridade das chamadas e os meios enviados.</Ler>São as chamadas para o 112 que passaram para os centros de orientação de doentes urgentes do INEM. As chamadas dirigidas à polícia ou aos bombeiros não estão incluídas. Em janeiro de 2026 a triagem telefónica passou de três para cinco níveis de prioridade, e por isso os níveis anteriores e posteriores não são comparáveis. O total continua a ser.</Info></TituloSeccao>
       <CodigoDias inicio={d.inicio} valores={total} dia={dia} aoEscolher={escolher} formatar={(v) => `${n0(v)} chamadas`} rotulo={`Chamadas por dia desde ${extenso(d.inicio)}`} legenda="Chamadas por dia" />
       <div className="eme-dia">
         <div className="eme-cabeca">
@@ -62,16 +62,16 @@ function Dias({ d }: { d: DadosEmergencia }) {
             <ul className="eme-prio">{p.map((x) => <li key={x.id}><i style={{ background: x.cor }} /><span>{x.nome}<small>{x.nota}</small></span><b>{n0(x.v!)}</b></li>)}</ul>
           </div>
           <div>
-            <h4>Meios que saíram nesse dia</h4>
+            <h4>Meios enviados nesse dia</h4>
             <ul className="eme-saidas">{saidas.map((x) => <li key={x.id} data-dica={`${x.nome}\n${x.nota}\n${n0(x.v)} saídas`}><span>{x.nome}</span><p><i style={{ width: `${Math.sqrt(x.v / maxS) * 100}%`, background: x.cor }} /></p><b>{n0(x.v)}</b></li>)}</ul>
-            <p className="eme-nota">O comprimento cresce com a raiz do valor, para os meios raros também se verem.</p>
+            <p className="eme-nota">O comprimento é proporcional à raiz quadrada do valor, para que os meios menos frequentes sejam visíveis.</p>
           </div>
         </div>
       </div>
     </section>
     <section aria-labelledby="eme-normal">
-      <TituloSeccao id="eme-normal">Num dia normal, entre {n0(Math.round(cx.q1))} e {n0(Math.round(cx.q3))} chamadas<Info sobre="este histograma"><Ler>Cada coluna junta os dias com um número parecido de chamadas, e a altura é quantos dias foram, desde {extenso(d.inicio)}. Metade dos dias está entre os dois números do título. A coluna amarela é a do dia escolhido em cima.</Ler></Info></TituloSeccao>
-      <Histograma itens={itens} formatar={n0} comUnidade={(v) => `${n0(Math.round(v))} chamadas`} nomeItens="dias" umItem="dia" rotulo={`Quantos dias tiveram cada número de chamadas, desde ${extenso(d.inicio)}`} destaque={String(dia)} referencia={{ nome: extenso(iso), v: t }} nomear={false} />
+      <TituloSeccao id="eme-normal">Número habitual de chamadas por dia: entre {n0(Math.round(cx.q1))} e {n0(Math.round(cx.q3))} chamadas<Info sobre="este histograma"><Ler>Cada coluna reúne os dias com um número próximo de chamadas e a altura é o número de dias, desde {extenso(d.inicio)}. Metade dos dias está entre os dois números do título. A coluna amarela corresponde ao dia escolhido.</Ler></Info></TituloSeccao>
+      <Histograma itens={itens} formatar={n0} comUnidade={(v) => `${n0(Math.round(v))} chamadas`} nomeItens="dias" umItem="dia" rotulo={`Número de dias por número de chamadas, desde ${extenso(d.inicio)}`} destaque={String(dia)} referencia={{ nome: extenso(iso), v: t }} nomear={false} />
     </section>
   </>);
 }
@@ -84,7 +84,7 @@ function Motivos({ d }: { d: DadosEmergencia }) {
   const mesN = (m: string) => `${LONGOS[Number(m.slice(5)) - 1]} de ${m.slice(0, 4)}`, e = l.find((x) => x.k === eleito)!;
   return (
     <section aria-labelledby="eme-motivos">
-      <TituloSeccao id="eme-motivos">Porque se liga para o 112<Info sobre="os motivos"><Ler>Cada linha é um motivo e cada risco é um mês. A cor compara cada mês só com os outros do mesmo motivo: mais escuro, mais chamadas do que é costume para ele. Escolha um motivo para ver os anos uns sobre os outros.</Ler>É o problema registado por quem atende a chamada, não um diagnóstico. Cada risco é um mês, de {mesN(d.meses[0])} a {mesN(d.meses[n - 1])}, comparado com os outros meses do mesmo motivo: mais escuro, mais chamadas; a vermelho, os meses mais extremos. Os problemas psiquiátricos incluem o comportamento suicida. Ficam de fora categorias administrativas ou quase sem casos.</Info></TituloSeccao>
+      <TituloSeccao id="eme-motivos">Motivos das chamadas<Info sobre="os motivos"><Ler>Cada linha é um motivo e cada risco é um mês. A cor compara cada mês com os restantes meses do mesmo motivo: quanto mais escura, mais chamadas do que o habitual. Escolha um motivo para comparar os anos.</Ler>É o problema registado por quem atende a chamada, não um diagnóstico. Cada risco é um mês, de {mesN(d.meses[0])} a {mesN(d.meses[n - 1])}, comparado com os outros meses do mesmo motivo: mais escuro, mais chamadas; a vermelho, os meses mais extremos. Os problemas psiquiátricos incluem o comportamento suicida. Não estão incluídas categorias administrativas nem categorias com muito poucos casos.</Info></TituloSeccao>
       <div className="eme-motivos cdd">
         <div className="cab"><button type="button" aria-pressed={ordem === "total"} onClick={() => setOrdem("total")}>Motivo</button><span className="anos">{d.meses.map((m, i) => (m.endsWith("-01") && Number(m.slice(0, 4)) % 2 === 1 ? <small key={m} style={{ left: `${(i / n) * 100}%` }}>{m.slice(0, 4)}</small> : null))}</span><span className="dir">12 meses</span><button type="button" className="dir" aria-pressed={ordem !== "total"} onClick={() => setOrdem(ordem === "sobe" ? "desce" : "sobe")} title="Ordenar pela variação">Variação {ordem === "sobe" ? "↓" : ordem === "desce" ? "↑" : ""}</button></div>
         <ol>
@@ -94,7 +94,7 @@ function Motivos({ d }: { d: DadosEmergencia }) {
             return (
               <li key={x.k} className={x.k === eleito ? "eleito" : undefined}>
                 <button type="button" onClick={() => setEleito(x.k)} aria-pressed={x.k === eleito}>{x.nome}</button>
-                <svg data-denso viewBox={`0 0 ${n} 10`} preserveAspectRatio="none" role="img" aria-label={`${x.nome}, mês a mês`} onClick={() => setEleito(x.k)}
+                <svg data-denso viewBox={`0 0 ${n} 10`} preserveAspectRatio="none" role="img" aria-label={`${x.nome} em cada mês`} onClick={() => setEleito(x.k)}
                   onPointerMove={(ev) => { const r = ev.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor(((ev.clientX - r.left) / r.width) * n))); ev.currentTarget.setAttribute("data-dica", `${x.nome}\n${mesN(d.meses[i])}: ${n0(x.v[i])} chamadas`); }} data-dica={`${x.nome}\n${n0(x.a)} chamadas em doze meses`}>
                   {cam.map((c, i) => (c ? <path key={i} d={c} fill={CORES[i]} shapeRendering="crispEdges" /> : null))}
                 </svg>
@@ -117,9 +117,9 @@ function Calendario({ nome, valores, meses }: { nome: string; valores: number[];
   const linha = (a: string) => meses.map((m, i) => [m, i] as const).filter(([m]) => m.startsWith(a)).map(([m, i]) => ({ m: Number(m.slice(5)) - 1, v: valores[i] }));
   return (
     <div className="eme-cal">
-      <h3>{nome}: cada ano sobre os outros</h3>
+      <h3>{nome}: comparação entre anos</h3>
       <div ref={caixa}>
-        <svg data-denso width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label={`${nome}: chamadas em cada mês, ano a ano`}>
+        <svg data-denso width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label={`${nome}: chamadas em cada mês, por ano`}>
           {marcas.map((m) => <g key={m}><line x1={E} x2={W - D} y1={y(m)} y2={y(m)} className="gr" /><text x={E - 8} y={y(m) + 4} textAnchor="end">{n0(m)}</text></g>)}
           {MESES_EIXO.map((m, i) => <text key={m} x={x(i)} y={A + 18} textAnchor="middle">{W < 560 ? m[0].toUpperCase() : m}</text>)}
           {anos.map((a) => { const l = linha(a), c = a === u ? "agora" : a === p ? "antes" : "outro"; return <g key={a} className={c}><path d={l.map((q, i) => `${i ? "L" : "M"}${x(q.m).toFixed(1)} ${y(q.v).toFixed(1)}`).join("")} />{l.map((q) => <circle key={q.m} cx={x(q.m)} cy={y(q.v)} r={c === "agora" ? 4 : 5} data-dica={`${nome}\n${LONGOS[q.m]} de ${a}: ${n0(q.v)} chamadas`} />)}{c !== "outro" && <text className="ano halo" x={x(l[l.length - 1].m) + 8} y={y(l[l.length - 1].v) + 4}>{a}</text>}</g>; })}

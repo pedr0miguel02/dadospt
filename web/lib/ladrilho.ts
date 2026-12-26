@@ -75,6 +75,6 @@ export function dadosLadrilho(r: ResumoMinimo): Ladrilho {
     seta: v ? SETA[v.direcao] : null,
     variacao: v ? variacaoCurta(r) : null,
     quebra: v?.quebra ? (v.juizo === null ? "so-quebra" : "com-quebra") : null,
-    titulo: `${r.nome}, ${periodoLongo(r.ultimo[0], r.freq)}${r.ultimo[2] ? " (provisório)" : ""}${v?.quebra ? ". A fonte mudou o método entre os dois últimos valores: não se comparam diretamente" : ""}`,
+    titulo: `${r.nome}, ${periodoLongo(r.ultimo[0], r.freq)}${r.ultimo[2] ? " (provisório)" : ""}${v?.quebra ? ". A fonte mudou o método entre os dois últimos valores: não são diretamente comparáveis" : ""}`,
   };
 }

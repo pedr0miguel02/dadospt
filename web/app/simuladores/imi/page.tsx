@@ -16,7 +16,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "IMI: simulador e taxas por concelho",
-  description: "Simulador do IMI a partir do valor patrimonial tributário da caderneta predial, com as taxas de cada município desde 2003 num mapa. Dados da Autoridade Tributária.",
+  description: "Simulador do IMI a partir do valor patrimonial tributário, com as taxas de cada município desde 2003. Dados da Autoridade Tributária.",
   alternates: { canonical: "/simuladores/imi" },
 };
 
@@ -54,20 +54,16 @@ export default async function Imi() {
         <header className="tema-cabeca">
           <IconeTema tema="imi" tamanho={72} classe="tema-icone" />
           <h1>IMI</h1>
-          <p className="tema-resumo">
-            Quanto se paga de Imposto Municipal sobre Imóveis: o simulador do IMI de {ultimo}, pago em {Number(ultimo) + 1}, a
-            partir do valor patrimonial tributário (VPT) da caderneta predial, e as taxas que cada município fixou desde {anos[0]}.
-          </p>
+          <p className="tema-resumo">Simulador do Imposto Municipal sobre Imóveis de {ultimo}, pago em {Number(ultimo) + 1}, a partir do valor patrimonial tributário (VPT) indicado na caderneta predial, e taxas de cada município desde {anos[0]}.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorImi anos={anos} taxas={taxas} concelhos={concelhos} incompleto={incompleto} fonte="Autoridade Tributária e Aduaneira" url={dados.url} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <p>
-              O IMI de um ano é o valor patrimonial tributário do prédio multiplicado pela taxa do município onde fica. Paga-o quem
-              for dono do prédio a 31 de dezembro desse ano, e paga-se no ano seguinte: o IMI de {ultimo} paga-se em {Number(ultimo) + 1}.
+              O IMI de um ano é o valor patrimonial tributário do prédio multiplicado pela taxa do respetivo município. É pago pelo proprietário a 31 de dezembro desse ano, no ano seguinte: o IMI de {ultimo} é pago em {Number(ultimo) + 1}.
             </p>
             <ul>
               <li>
@@ -85,20 +81,20 @@ export default async function Imi() {
                 indica para cada município, nos três anos mais recentes.
               </li>
               <li>
-                Paga-se de uma vez, em maio, até 100 €; em maio e novembro, entre 100 € e 500 €; em maio, agosto e novembro,
+                O pagamento é feito de uma vez, em maio, até 100 €; em maio e novembro, entre 100 € e 500 €; em maio, agosto e novembro,
                 acima de 500 € (Código do IMI, artigo 120.º).
               </li>
             </ul>
-            <h3>O que fica de fora</h3>
+            <h3>Situações não incluídas</h3>
             <p>
               A estimativa não inclui isenções (como as de habitação própria e permanente), agravamentos (os prédios devolutos há
               mais de um ano ou em ruínas pagam o triplo), majorações ou reduções que o município aplique a certas zonas ou
-              prédios, nem o adicional ao IMI. O valor certo está na nota de cobrança, que a Autoridade Tributária envia até ao fim
+              prédios, nem o adicional ao IMI. O valor a pagar está na nota de cobrança, que a Autoridade Tributária envia até ao fim
               de abril.
             </p>
             <p className="sim-fonte">
               Fonte: <a href={dados.url}>Autoridade Tributária e Aduaneira, Portal das Finanças</a> (taxas de IMI por município e
-              ano), consultado em {dataCurta(dados.ultima_verificacao)}. As taxas reproduzem-se tal como publicadas, para fins não
+              ano), consultado em {dataCurta(dados.ultima_verificacao)}. As taxas são reproduzidas tal como publicadas, para fins não
               comerciais (ver <Link href="/fontes#licencas">licenças e reutilização</Link>).
             </p>
           </div>

@@ -71,8 +71,8 @@ function Escada({ partes, valor, unica, taxaMax }: { partes: { de: number; ate: 
         {ativo
           ? <>De {eurosRedondo(ativo.de)} a {eurosRedondo(ativo.ate)}: {pct(ativo.taxa)}, <strong>{euros(ativo.imposto)}</strong> de IMT.</>
           : unica
-            ? "Neste valor, a taxa aplica-se ao preço todo, não por escalões."
-            : "Cada degrau é a parte do preço que cai num escalão: a altura é a taxa e a área é o imposto. Passe ou toque num degrau."}
+            ? "Neste valor, a taxa aplica-se a todo o preço e não por escalões."
+            : "Cada degrau é a parte do preço incluída num escalão: a altura é a taxa e a área é o imposto. Passe o rato ou toque num degrau."}
       </figcaption>
     </figure>
   );
@@ -131,7 +131,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
     if (outras.length) {
       partes.push({
         tipo: "barras",
-        coluna: "A mesma casa noutras situações (IMT e imposto do selo da compra)",
+        coluna: "Comparação com outras situações (IMT e imposto do selo da compra)",
         itens: outras.map((o) => ({ nome: o.nome, valor: o.r.imt + o.r.seloCompra, texto: euros(o.r.imt + o.r.seloCompra), cor: "#1764f2" })),
       });
     }
@@ -145,8 +145,8 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
           <CampoValor rotulo="Valor da casa" valor={valor} onMudar={setValor} unidade="€" casas={0} maximo={1e9}
             info="O imposto incide sobre o maior de dois valores: o preço da escritura ou o valor patrimonial tributário (VPT), que está na caderneta predial." />
           <div className="sim-campo">
-            <span className="sim-rotulo">Para quê</span>
-            <ListaPendente rotulo="Para quê" mostrarRotulo={false} opcoes={TIPOS} valor={tipo} onMudar={(v) => setTipo(v as TipoImovel)} />
+            <span className="sim-rotulo">Finalidade</span>
+            <ListaPendente rotulo="Finalidade" mostrarRotulo={false} opcoes={TIPOS} valor={tipo} onMudar={(v) => setTipo(v as TipoImovel)} />
           </div>
           <Seletor legenda="Onde" opcoes={[{ valor: "continente", rotulo: "Continente" }, { valor: "regioes", rotulo: "Açores ou Madeira" }]} valor={regiao} onMudar={(v) => setRegiao(v as "continente" | "regioes")}
             info="Nas regiões autónomas, os escalões da habitação são 25 % mais altos." />
@@ -156,7 +156,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
               opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "todos", rotulo: "Sim" }, { valor: "metade", rotulo: "Só um de dois" }]}
               valor={jovem}
               onMudar={(v) => setJovem(v as Jovem)}
-              info={<>Para quem tem 35 anos ou menos, compra a primeira casa para morar, não é dependente no IRS desse ano e não teve casa (nem parte de uma) nos três anos anteriores. «Só um de dois» é um casal em que só um cumpre as condições: cada um paga metade, com a sua tabela.</>}
+              info={<>Para quem tem 35 anos ou menos, compra a primeira habitação própria e permanente, não é dependente no IRS desse ano e não teve casa (nem parte de uma) nos três anos anteriores. «Só um de dois» é um casal em que apenas um cumpre as condições: cada um paga metade, com a sua tabela.</>}
             />
           )}
           {habitacao && imt.nao_residentes && (
@@ -165,8 +165,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
               <span>
                 O comprador não é residente fiscal em Portugal
                 <Info sobre="os não residentes">
-                  Desde 2026, quem não é residente paga {pct(imt.nao_residentes)} sobre o valor todo, sem isenções, salvo se já foi residente, se
-                  passar a sê-lo nos dois anos seguintes ou se arrendar a casa para habitação dentro dos limites da lei. Nos dois últimos casos,
+                  Desde 2026, quem não é residente paga {pct(imt.nao_residentes)} sobre todo o valor, sem isenções, exceto se já foi residente, se passar a sê-lo nos dois anos seguintes ou se arrendar a casa para habitação dentro dos limites da lei. Nos dois últimos casos,
                   a diferença é devolvida a pedido.
                 </Info>
               </span>
@@ -199,7 +198,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
               {r.imtSemJovem - r.imt + r.seloCompraSemJovem - r.seloCompra > 0.5 && (
                 <p className="sim-poupanca">Com o IMT Jovem, poupa <strong>{euros(r.imtSemJovem - r.imt + r.seloCompraSemJovem - r.seloCompra)}</strong>.</p>
               )}
-              <p className="sim-grande-nota">O IMT e o imposto do selo pagam-se antes da escritura. Os registos e a escritura têm custos à parte.</p>
+              <p className="sim-grande-nota">O IMT e o imposto do selo pagam-se antes da escritura. Os registos e a escritura têm custos adicionais.</p>
             </>
           )}
         </div>
@@ -207,15 +206,15 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
 
       {r && valor && r.partes.length > 0 && (
         <section className="sim-secao" aria-labelledby="sim-escada-titulo">
-          <h2 id="sim-escada-titulo">A escada do IMT<Info rotulo="Como se lê este gráfico"><Ler>Cada degrau é uma parte do preço da casa. A altura é a taxa que essa parte paga e a área é o imposto. Só o dinheiro que cai no degrau de cima paga a taxa mais alta.</Ler></Info></h2>
+          <h2 id="sim-escada-titulo">Escalões do IMT<Info rotulo="Como se lê este gráfico"><Ler>Cada degrau é uma parte do preço da casa. A altura é a taxa aplicada a essa parte e a área é o imposto. A taxa mais alta aplica-se apenas à parte do preço no último degrau.</Ler></Info></h2>
           <p className="sim-sub">
             {r.tabela === "fixa"
-              ? `Uma só taxa, ${pct(r.taxaFixa ?? 0)}, sobre o valor todo.`
+              ? `Uma só taxa, ${pct(r.taxaFixa ?? 0)}, sobre todo o valor.`
               : r.unica
-                ? "Acima do penúltimo escalão, deixa de haver escada: uma taxa única sobre o preço todo."
+                ? "Acima do penúltimo escalão aplica-se uma taxa única a todo o preço."
                 : r.tabela === "metade"
-                  ? "A escada de quem não tem o IMT Jovem; quem o tem paga a sua metade com a tabela dos jovens."
-                  : "O IMT não se paga à mesma taxa sobre o preço todo: cada parte paga a taxa do seu escalão."}
+                  ? "Escalões do comprador sem IMT Jovem. O outro comprador paga a sua metade com a tabela dos jovens."
+                  : "O IMT é calculado por escalões: a cada parte do preço aplica-se a taxa do respetivo escalão."}
           </p>
           <Escada partes={r.partes} valor={valor} unica={r.unica} taxaMax={taxaMax} />
         </section>
@@ -223,7 +222,7 @@ export function SimuladorImt({ imt, selo, ano }: { imt: TaxasIMT; selo: TaxasSel
 
       {outras.length > 0 && r && (
         <section className="sim-secao" aria-labelledby="sim-outras">
-          <h2 id="sim-outras">A mesma casa noutras situações</h2>
+          <h2 id="sim-outras">Comparação com outras situações</h2>
           <ul className="sim-cenarios">
             {outras.map((o) => {
               const total = o.r.imt + o.r.seloCompra;

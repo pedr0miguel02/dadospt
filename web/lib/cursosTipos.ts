@@ -23,7 +23,7 @@ export type LinhaProcura = [string, string, string, Curso["grau"]];
 export const NOME_GRAU: Record<Curso["grau"], string> = { T: "Curso técnico superior profissional", L: "Licenciatura", I: "Mestrado integrado", M: "Mestrado" };
 export const VIAS = ["Primeira opção no concurso nacional", "Segunda opção", "Concurso da própria escola", "Outras opções do concurso nacional", "Mudança de curso ou de escola", "Provas para maiores de 23 anos", "Outros concursos e regimes"];
 export const DEPOIS: { nome: string; cor: string }[] = [
-  { nome: "Já tinham acabado o curso", cor: "#0b7a5b" }, { nome: "Continuavam no mesmo curso", cor: "#2442b8" }, { nome: "Tinham mudado de curso, na mesma escola", cor: "#7d9be8" },
+  { nome: "Tinham concluído o curso", cor: "#0b7a5b" }, { nome: "Continuavam no mesmo curso", cor: "#2442b8" }, { nome: "Tinham mudado de curso, na mesma escola", cor: "#7d9be8" },
   { nome: "Tinham mudado de escola", cor: "#d99a1c" }, { nome: "Não estavam no ensino superior em Portugal", cor: "#b43a2a" },
 ];
 export const IDADES = ["18 ou menos", "19", "20", "21", "22", "23", "24", "25 a 27", "28 a 30", "31 a 39", "40 ou mais"];

@@ -673,7 +673,7 @@ export const MapaTransportes = forwardRef<ControloMapa, Props>(function MapaTran
     >
       <canvas ref={canvas} className="tr-canvas" />
       {aCarregar && !erro && <div className="tr-a-carregar" aria-hidden="true" />}
-      {erro && <p className="tr-erro">Não foi possível abrir o mapa. Recarregue a página para tentar de novo.</p>}
+      {erro && <p className="tr-erro">Não foi possível abrir o mapa. Atualize a página para tentar novamente.</p>}
       <div className="tr-zoom">
         <button type="button" onClick={() => { const { w, h } = tamanho.current; zoomAnimado(1.7, w / 2, h / 2); }} aria-label="Aproximar">+</button>
         <button type="button" onClick={() => { const { w, h } = tamanho.current; zoomAnimado(1 / 1.7, w / 2, h / 2); }} aria-label="Afastar">−</button>

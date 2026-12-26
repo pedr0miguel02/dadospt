@@ -88,7 +88,7 @@
 :where(.pagina-infograficos) .etiqueta::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--linha); }
 :where(.pagina-infograficos) .etiqueta small { font-size: 0.8rem; font-weight: 560; color: var(--tinta-3); margin-bottom: 4px; }
 .etiqueta-final { background: var(--azulejo); border-color: var(--azulejo); color: var(--superficie); font-size: 2.6rem; }
-.etiqueta-final small { color: color-mix(in srgb, var(--superficie) 80%, transparent); }
+.etiqueta-final small { color: color-mix(in srgb, var(--superficie) 94%, transparent); }
 .etiqueta-final::before { background: color-mix(in srgb, var(--superficie) 55%, transparent); }
 .etiqueta-seta { width: 44px; height: 18px; fill: none; stroke: var(--tinta-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 :where(.pagina-infograficos) .escada { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }

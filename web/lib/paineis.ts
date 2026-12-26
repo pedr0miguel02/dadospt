@@ -60,7 +60,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-incumprimento",
     titulo: "Incumprimento e dívidas",
-    texto: "O crédito à habitação com prestações em atraso, os créditos que os bancos dão como difíceis de recuperar e o peso das dívidas no rendimento das famílias.",
+    texto: "Crédito à habitação com prestações em atraso, empréstimos não produtivos dos bancos e peso das dívidas no rendimento das famílias.",
     regioes: "vencido-habitacao-regiao",
     fontes: [
       { pagina: "credito-malparado" },
@@ -74,7 +74,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-credito",
     titulo: "Crédito à habitação",
-    texto: "Quanto os bancos emprestam todos os meses para comprar casa, quanto as famílias ainda devem, as renegociações e transferências de créditos e as amortizações antecipadas.",
+    texto: "Novos créditos à habitação em cada mês, valor em dívida, renegociações, transferências e amortizações antecipadas.",
     fontes: [
       { pagina: "credito-a-habitacao" },
       { bportugal: "12557378" },
@@ -90,7 +90,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-juros",
     titulo: "Taxas de juro",
-    texto: "O juro dos créditos novos (e o das renegociações e transferências), o juro médio de todos os créditos em curso e as taxas de referência.",
+    texto: "Juro dos novos créditos (e das renegociações e transferências), juro médio de todos os créditos em curso e taxas de referência.",
     fontes: [
       { pagina: "taxa-credito-habitacao" },
       { bportugal: "12533714" },
@@ -112,7 +112,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-taxa",
     titulo: "Taxa fixa, mista ou variável",
-    texto: "Que parte do crédito à habitação tem cada tipo de taxa: nos contratos novos de cada mês e em todos os créditos em curso.",
+    texto: "Distribuição do crédito à habitação por tipo de taxa, nos novos contratos de cada mês e em todos os créditos em curso.",
     fontes: [
       { bportugal: "12710766", nome: "Novos créditos a taxa mista" },
       { bportugal: "12710767", nome: "Novos créditos a taxa variável" },
@@ -129,7 +129,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-prestacoes",
     titulo: "Prestações",
-    texto: "Quanto as famílias pagam por mês ao banco pela casa. O Banco de Portugal publica a prestação dos créditos para a casa onde a família vive e o INE a de todos os contratos de crédito à habitação, por isso os valores não são iguais.",
+    texto: "Valor pago por mês pelo crédito à habitação. O Banco de Portugal publica a prestação dos créditos para habitação própria permanente e o INE a de todos os contratos de crédito à habitação; por isso, os valores são diferentes.",
     fontes: [
       { bportugal: "12710797", nome: "Prestação média do crédito à casa própria permanente" },
       { pagina: "prestacao-da-casa" },
@@ -142,14 +142,14 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-vendas",
     titulo: "Casas vendidas",
-    texto: "Quantas casas se vendem, a quem (pelo domicílio fiscal do comprador), por quanto em média e que parte do valor é paga com crédito dos bancos.",
+    texto: "Número de casas vendidas, domicílio fiscal dos compradores, valor médio de venda e percentagem do valor paga com crédito bancário.",
     fontes: [
       { pagina: "transacoes" },
       { pagina: "transacoes", linha: /transacoes\.portugal$/, nome: "Casas vendidas a compradores com domicílio em Portugal" },
       { pagina: "transacoes", linha: /transacoes\.ue$/, nome: "Casas vendidas a compradores de outros países da UE" },
       { pagina: "transacoes", linha: /transacoes\.fora-ue$/, nome: "Casas vendidas a compradores de fora da UE" },
       { bportugal: "13201806", nome: "Valor médio de venda das casas" },
-      { bportugal: "13201808", nome: "Parte do valor das casas vendidas paga com crédito" },
+      { bportugal: "13201808", nome: "Percentagem do valor das casas vendidas paga com crédito" },
     ],
     ligacoes: [
       { href: "/indicadores/ver?c=0014769", nome: "Casas compradas por famílias, pelo país de naturalidade do comprador" },
@@ -158,7 +158,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-precos",
     titulo: "Preços e rendas",
-    texto: "Quanto sobem os preços das casas, novas e usadas, o preço por metro quadrado, quanto os bancos as avaliam e as rendas dos novos contratos.",
+    texto: "Variação dos preços das casas novas e usadas, preço por metro quadrado, avaliação bancária e rendas dos novos contratos.",
     fontes: [
       { pagina: "preco-das-casas" },
       { pagina: "preco-das-casas", linha: /precos\.homologa\.novas$/, nome: "Preço das casas novas" },
@@ -171,7 +171,7 @@ const HABITACAO: ConfigSeccao[] = [
   {
     id: "h-construcao",
     titulo: "Construção",
-    texto: "As casas que começam a ser feitas (licenças), as que ficam prontas, quanto custa construí-las e a atividade da construção.",
+    texto: "Licenças de construção, casas concluídas, custo de construção e atividade do setor.",
     fontes: [
       { pagina: "licencas-de-construcao" },
       { pagina: "construcao" },
@@ -183,8 +183,8 @@ const HABITACAO: ConfigSeccao[] = [
   },
   {
     id: "h-orcamento",
-    titulo: "O peso da casa na vida das famílias",
-    texto: "O preço das casas face ao rendimento, quanto do rendimento vai para a casa, quanto sobem as rendas, quantas famílias vivem apertadas ou com frio e quando os jovens conseguem sair de casa dos pais.",
+    titulo: "Peso da habitação no rendimento",
+    texto: "Preço das casas em relação ao rendimento, despesas com a habitação, variação das rendas, sobrelotação, dificuldade em aquecer a casa e idade de saída de casa dos pais.",
     fontes: [
       { pagina: "precos-das-casas-face-ao-rendimento" },
       { pagina: "peso-da-habitacao-no-rendimento" },
@@ -203,7 +203,7 @@ const TRABALHO: ConfigSeccao[] = [
   {
     id: "t-emprego",
     titulo: "Emprego, ofertas e vagas",
-    texto: "Quantas pessoas trabalham, que parte da população em idade de trabalhar tem emprego e os postos de trabalho que as empresas procuram preencher.",
+    texto: "População empregada, taxa de emprego e postos de trabalho por preencher nas empresas.",
     fontes: [
       { pagina: "emprego" },
       { pagina: "taxa-de-emprego" },
@@ -216,7 +216,7 @@ const TRABALHO: ConfigSeccao[] = [
   {
     id: "t-desemprego",
     titulo: "Desemprego",
-    texto: "A taxa de desemprego, a dos jovens e a de longa duração, a subutilização do trabalho e os desempregados inscritos nos centros de emprego.",
+    texto: "Taxa de desemprego total, jovem e de longa duração, subutilização do trabalho e desempregados inscritos nos centros de emprego.",
     fontes: [
       { pagina: "desemprego" },
       { pagina: "desemprego-jovem" },
@@ -232,7 +232,7 @@ const TRABALHO: ConfigSeccao[] = [
   {
     id: "t-salarios",
     titulo: "Salários",
-    texto: "Quanto se ganha, antes e depois de impostos, o salário mínimo e o peso dos salários na economia.",
+    texto: "Salários antes e depois de impostos, salário mínimo e peso dos salários na economia.",
     fontes: [
       { pagina: "salario-medio" },
       { pagina: "salario-liquido-medio" },
@@ -245,7 +245,7 @@ const TRABALHO: ConfigSeccao[] = [
   {
     id: "t-condicoes",
     titulo: "Condições de trabalho",
-    texto: "Contratos, horários, trabalho a partir de casa, acidentes e quem trabalha e continua pobre.",
+    texto: "Contratos, horários, teletrabalho, acidentes de trabalho e risco de pobreza dos trabalhadores.",
     fontes: [
       { pagina: "contratos-temporarios" },
       { pagina: "trabalho-a-tempo-parcial" },
@@ -261,7 +261,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-atividade",
     titulo: "Atividade económica",
-    texto: "O crescimento do PIB e os indicadores mensais que mostram, antes dele, para onde vai a economia.",
+    texto: "Crescimento do PIB e indicadores mensais que antecipam a evolução da economia.",
     fontes: [
       { pagina: "crescimento-do-pib" },
       { pagina: "indicador-coincidente-da-atividade" },
@@ -274,7 +274,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-precos",
     titulo: "Preços",
-    texto: "A inflação, a que fica sem os preços que mais mexem, e os preços dos alimentos, da energia, das fábricas e das rendas.",
+    texto: "Inflação total e subjacente, e preços dos alimentos, da energia, da produção industrial e das rendas.",
     fontes: [
       { pagina: "inflacao" },
       { pagina: "inflacao-subjacente" },
@@ -287,7 +287,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-consumo",
     titulo: "Consumo e confiança",
-    texto: "O que as famílias gastam, quanto pedem emprestado para consumir, que parte desse crédito está em atraso em cada região, como veem a economia e o turismo.",
+    texto: "Consumo das famílias, crédito ao consumo, crédito em atraso em cada região, confiança dos consumidores e turismo.",
     regioes: "vencido-consumo-regiao",
     regioesNoFim: true,
     fontes: [
@@ -302,7 +302,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-juros",
     titulo: "Juros e crédito",
-    texto: "As taxas do BCE e do mercado e o que custa pedir dinheiro aos bancos.",
+    texto: "Taxas do BCE e do mercado e custo do crédito bancário.",
     fontes: [
       { pagina: "taxa-de-juro-do-bce" },
       { pagina: "euribor", linha: /euribor1yd_$/i, nome: "Euribor a 12 meses" },
@@ -315,7 +315,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-externo",
     titulo: "Contas com o exterior",
-    texto: "O que Portugal vende e compra ao resto do mundo, as remessas dos emigrantes e o saldo da balança corrente.",
+    texto: "Exportações, importações, remessas dos emigrantes e saldo da balança corrente.",
     fontes: [
       { pagina: "exportacoes-de-bens" },
       { pagina: "importacoes-de-bens" },
@@ -328,7 +328,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-empresas",
     titulo: "Empresas",
-    texto: "O que as empresas faturam e produzem, quantas nascem e quantas fecham, como veem os próximos meses e que parte do crédito às empresas está em atraso em cada região.",
+    texto: "Volume de negócios e produção das empresas, constituições e dissoluções, expectativas para os meses seguintes e crédito em atraso em cada região.",
     regioes: "vencido-empresas-regiao",
     regioesNoFim: true,
     fontes: [
@@ -343,7 +343,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-energia",
     titulo: "Energia e combustíveis",
-    texto: "O preço dos combustíveis nas bombas, o da eletricidade e do gás das famílias e a eletricidade que o país consome e produz com fontes renováveis.",
+    texto: "Preços dos combustíveis, da eletricidade e do gás para as famílias, consumo de eletricidade e produção com fontes renováveis.",
     fontes: [
       { pagina: "preco-da-gasolina" },
       { pagina: "preco-do-gasoleo" },
@@ -356,7 +356,7 @@ const CONJUNTURA: ConfigSeccao[] = [
   {
     id: "c-financas",
     titulo: "Finanças públicas",
-    texto: "A dívida pública, os juros que custa, o saldo das contas públicas e quanto o Estado recebe e gasta.",
+    texto: "Dívida pública, juros, saldo das contas públicas, receita e despesa do Estado.",
     fontes: [
       { pagina: "divida-publica" },
       { pagina: "divida-publica-em-euros" },
@@ -386,8 +386,8 @@ export const PAINEIS: Painel[] = [
     id: "conjuntura",
     titulo: "Conjuntura económica",
     tema: "economia",
-    resumo: "Atividade, preços, consumo, juros, contas com o exterior, empresas, energia e finanças públicas: os últimos valores oficiais da economia portuguesa, lado a lado, com a evolução dos últimos dez anos.",
-    descricao: "A economia portuguesa agora: crescimento do PIB, indicadores de atividade, inflação, consumo, confiança, juros, exportações, importações, balança corrente, empresas, combustíveis, eletricidade e dívida pública, com os últimos valores do INE, do Banco de Portugal, do Eurostat, do BCE e da Comissão Europeia.",
+    resumo: "Atividade, preços, consumo, juros, contas com o exterior, empresas, energia e finanças públicas: os últimos valores oficiais da economia portuguesa, com a evolução dos últimos dez anos.",
+    descricao: "Indicadores da economia portuguesa: crescimento do PIB, indicadores de atividade, inflação, consumo, confiança, juros, exportações, importações, balança corrente, empresas, combustíveis, eletricidade e dívida pública, com os últimos valores do INE, do Banco de Portugal, do Eurostat, do BCE e da Comissão Europeia.",
     seccoes: CONJUNTURA,
     imagem: ["crescimento-do-pib", "indicador-coincidente-da-atividade", "inflacao", "inflacao-subjacente", "confianca-dos-consumidores", "taxa-de-juro-do-bce", "juro-obrigacoes-10-anos", "contas-com-o-exterior", "divida-publica"],
   },
@@ -395,8 +395,8 @@ export const PAINEIS: Painel[] = [
     id: "habitacao",
     titulo: "Mercado da habitação",
     tema: "habitacao",
-    resumo: "Crédito, juros, prestações, vendas, preços, construção e o peso da casa no orçamento das famílias: os últimos valores oficiais do mercado da habitação, lado a lado, com a evolução dos últimos dez anos.",
-    descricao: "O mercado da habitação em Portugal num só sítio: crédito vencido, novos créditos, taxas de juro e Euribor, taxa fixa, mista ou variável, prestações, casas vendidas, preços das casas novas e usadas, avaliação bancária, construção e o peso da habitação no rendimento, com os últimos valores do Banco de Portugal, do INE, do Eurostat e do BCE.",
+    resumo: "Crédito, juros, prestações, vendas, preços, construção e peso da habitação no orçamento das famílias: os últimos valores oficiais do mercado da habitação, com a evolução dos últimos dez anos.",
+    descricao: "Indicadores do mercado da habitação em Portugal: crédito vencido, novos créditos, taxas de juro e Euribor, taxa fixa, mista ou variável, prestações, casas vendidas, preços das casas novas e usadas, avaliação bancária, construção e o peso da habitação no rendimento, com os últimos valores do Banco de Portugal, do INE, do Eurostat e do BCE.",
     seccoes: HABITACAO,
     imagem: ["credito-a-habitacao", "taxa-credito-habitacao", "bp-12710766", "bp-12710797", "transacoes", "preco-das-casas", "avaliacao-bancaria", "licencas-de-construcao", "construcao"],
   },
@@ -404,8 +404,8 @@ export const PAINEIS: Painel[] = [
     id: "trabalho",
     titulo: "Mercado de trabalho",
     tema: "emprego-e-rendimentos",
-    resumo: "Emprego, desemprego, ofertas de emprego, salários e condições de trabalho: os últimos valores oficiais, lado a lado, com a evolução dos últimos dez anos.",
-    descricao: "O mercado de trabalho em Portugal num só sítio: emprego, taxa de desemprego, desemprego jovem e registado, ofertas de emprego, vagas, salário médio, líquido e mínimo e condições de trabalho, com os últimos valores do INE, do IEFP e do Eurostat.",
+    resumo: "Emprego, desemprego, ofertas de emprego, salários e condições de trabalho: os últimos valores oficiais, com a evolução dos últimos dez anos.",
+    descricao: "Indicadores do mercado de trabalho em Portugal: emprego, taxa de desemprego, desemprego jovem e registado, ofertas de emprego, vagas, salário médio, líquido e mínimo e condições de trabalho, com os últimos valores do INE, do IEFP e do Eurostat.",
     seccoes: TRABALHO,
     imagem: ["desemprego", "emprego", "desemprego-jovem", "desemprego-registado", "ofertas-de-emprego-no-iefp", "salario-medio", "salario-minimo", "salario-real", "contratos-temporarios"],
   },
@@ -515,7 +515,7 @@ export function cartaoPainel(id: string): CartaoPartilha | null {
   const fontes = [...new Set(escolhidos.flatMap((c) => c.fonte.split(/\s*\/\s*/)))].sort((a, b) => a.localeCompare(b, "pt"));
   return {
     titulo: `${p.titulo} em Portugal`,
-    subtitulo: "Os últimos valores oficiais, lado a lado, com a variação e a linha dos últimos anos.",
+    subtitulo: "Últimos valores oficiais, com a variação e a evolução dos últimos anos.",
     fonte: `${fontes.length > 1 ? "Fontes" : "Fonte"}: ${lista(fontes)}`,
     endereco: `lusometro.pt/${p.id}`,
     ficheiro: p.id,

@@ -31,10 +31,10 @@ export const GRUPOS: Record<string, { nome: string; ex?: string; cor: string }> 
   "Correctivos da volémia e das alterações electrolíticas": { nome: "Soros e eletrólitos", cor: "#4a7c8c" },
 };
 export const FASES = [
-  { nome: "Fase I", explica: "Dá-se pela primeira vez a pessoas, quase sempre poucas, para ver se é seguro e que dose se tolera.", cor: "#e0a100" },
-  { nome: "Fase II", explica: "Dá-se a um grupo pequeno de doentes, para ver se funciona e em que dose.", cor: "#e2653a" },
-  { nome: "Fase III", explica: "Compara-se com o tratamento habitual em muitos doentes, antes de poder ser vendido.", cor: "#2b50c8" },
-  { nome: "Fase IV", explica: "Continua-se a estudar depois de já estar à venda.", cor: "#0f8a6a" },
+  { nome: "Fase I", explica: "Primeira administração a pessoas, em número reduzido, para avaliar a segurança e a dose tolerada.", cor: "#e0a100" },
+  { nome: "Fase II", explica: "Administração a um grupo pequeno de doentes, para avaliar a eficácia e a dose.", cor: "#e2653a" },
+  { nome: "Fase III", explica: "Comparação com o tratamento habitual em muitos doentes, antes da autorização de venda.", cor: "#2b50c8" },
+  { nome: "Fase IV", explica: "Estudo do medicamento depois de autorizada a venda.", cor: "#0f8a6a" },
 ];
 export const PROMOTOR = [{ nome: "Empresas farmacêuticas", cor: "#2b50c8" }, { nome: "Universidades, hospitais e outros sem fins comerciais", cor: "#e0a100" }];
 export const TIPO = [{ nome: "Químicos", cor: "#2b50c8" }, { nome: "Biológicos", cor: "#0f8a6a" }, { nome: "Terapias avançadas, como as génicas e celulares", cor: "#c23a2b" }, { nome: "Químicos com biológicos", cor: "#7d8a94" }];

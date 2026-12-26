@@ -28,7 +28,7 @@ async function ate<T>(fn: () => T | null | undefined, limite: number, passo = 10
   for (;;) {
     const v = fn();
     if (v) return v;
-    if (Date.now() > fim) throw new Error("A página larga não ficou pronta a tempo.");
+    if (Date.now() > fim) throw new Error("A vista ampliada não ficou disponível a tempo.");
     await esperar(passo);
   }
 }
@@ -115,7 +115,7 @@ export async function abrirVistaLarga(titulo: HTMLHeadingElement, contentor: (h:
     const carregou = new Promise<void>((ok) => quadro.addEventListener("load", () => ok(), { once: true }));
     quadro.src = `${location.pathname}${location.search}`;
     document.body.appendChild(quadro);
-    await Promise.race([carregou, esperar(15000).then(() => { throw new Error("A página larga não carregou."); })]);
+    await Promise.race([carregou, esperar(15000).then(() => { throw new Error("Não foi possível abrir a vista ampliada."); })]);
     const w = quadro.contentWindow!;
     const doc = quadro.contentDocument!;
     // A página arrancou quando o título tem a marca «data-partilha» (posta por components/TituloSeccao.tsx depois

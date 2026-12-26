@@ -299,7 +299,7 @@ export function MapaMeteo({ estacoes, ponto, onPonto, inicial = "ar", baixo = fa
         <canvas ref={fundo} aria-hidden="true" /><canvas ref={tracos} aria-hidden="true" /><canvas ref={linhas} aria-hidden="true" />
         <div ref={balao} className="mm-balao" role="status"><b /><span /></div>
       </div>
-      {!pronto && <p className="mm-espera" role="status">{falhou ? "O mapa do tempo não abriu. As estações, a previsão e os avisos estão mais abaixo." : "A abrir o mapa do tempo"}</p>}
+      {!pronto && <p className="mm-espera" role="status">{falhou ? "Não foi possível carregar o mapa do tempo. As estações, a previsão e os avisos estão mais abaixo." : "A abrir o mapa do tempo"}</p>}
 
       <div className="mm-camadas" role="radiogroup" aria-label="O que o mapa mostra">
         {CAMADAS.map((c) => (
@@ -331,7 +331,7 @@ export function MapaMeteo({ estacoes, ponto, onPonto, inicial = "ar", baixo = fa
       <div className="mm-painel">
         <p className="mm-quando">{mostrado ? <><b>{fHora.format(mostrado)}</b> {fDia.format(mostrado)}</> : " "}</p>
         <div className="mm-tempo">
-          <button type="button" className="mm-andar" aria-label={andar ? "Parar" : "Pôr o mapa a andar"} onClick={() => setAndar((a) => !a)}>
+          <button type="button" className="mm-andar" aria-label={andar ? "Parar" : "Animar o mapa"} onClick={() => setAndar((a) => !a)}>
             <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">{andar ? <path d="M6 4h3v12H6zM11 4h3v12h-3z" /> : <path d="M6 3.5v13l11-6.500z" />}</svg>
           </button>
           {id === "satelite" && satelite ? (

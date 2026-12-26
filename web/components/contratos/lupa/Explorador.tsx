@@ -128,7 +128,7 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
                 <span>{a.l[1]}</span><small>{a.t === "e" ? "contrata" : "é contratada"}, {n(a.l[2])} contratos</small>
               </li>
             ))}
-            {achados.length === 0 && <li className="ex-nada">{indice ? "Nada com esse nome. Só estão as entidades e as empresas com 15 ou mais contratos nos últimos três anos." : erro ? "Não foi possível carregar a lista." : "A carregar…"}</li>}
+            {achados.length === 0 && <li className="ex-nada">{indice ? "Nenhum resultado. A lista inclui apenas as entidades e as empresas com 15 ou mais contratos nos últimos três anos." : erro ? "Não foi possível carregar a lista." : "A carregar…"}</li>}
           </ul>
         )}
       </div>
@@ -145,17 +145,17 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
           <div className="ex-corpo">
             <Quadrados g={f.g} />
             {ficha.t === "e" && (
-              <ul className="ex-sinais" aria-label="Sinais, ao lado do valor do país">
-                {ficha.f.l[1] >= 10 && <Regua nome="Preço encostado ao limite" valor={(ficha.f.l[0] / ficha.f.l[1]) * 100} pais={referencia.perto} texto={percentagem((ficha.f.l[0] / ficha.f.l[1]) * 100)} nota={`dos ${n(ficha.f.l[1])} ajustes diretos pelo valor ficaram nos últimos 5 % antes do limite; no país, ${percentagem(referencia.perto)}`} />}
+              <ul className="ex-sinais" aria-label="Indicadores, comparados com os do país">
+                {ficha.f.l[1] >= 10 && <Regua nome="Valor próximo do limite legal" valor={(ficha.f.l[0] / ficha.f.l[1]) * 100} pais={referencia.perto} texto={percentagem((ficha.f.l[0] / ficha.f.l[1]) * 100)} nota={`dos ${n(ficha.f.l[1])} ajustes diretos pelo valor ficaram nos últimos 5 % antes do limite; no país, ${percentagem(referencia.perto)}`} />}
                 {ficha.f.c[1] >= 5 && <Regua nome="Concursos com um só concorrente" valor={(ficha.f.c[0] / ficha.f.c[1]) * 100} pais={referencia.um} texto={percentagem((ficha.f.c[0] / ficha.f.c[1]) * 100)} nota={`${n(ficha.f.c[0])} de ${n(ficha.f.c[1])} concursos; no país, ${percentagem(referencia.um)}`} />}
                 {ficha.f.l[1] >= 10 && <Regua nome="Limite da empresa já atingido" valor={ficha.f.r} pais={null} texto={n(ficha.f.r)} nota="contratos deste ano, escolhidos pelo valor, com empresas que já tinham somado o limite" />}
                 <Regua nome="Compras seguidas em 30 dias" valor={ficha.f.s} pais={null} texto={n(ficha.f.s)} nota="casos em que os ajustes diretos do mesmo tipo à mesma empresa somam o limite" />
-                {ficha.f.f[1] >= 10 && <Regua nome="Custou mais do que o contratado" valor={(ficha.f.f[0] / ficha.f.f[1]) * 100} pais={referencia.mais} texto={percentagem((ficha.f.f[0] / ficha.f.f[1]) * 100)} nota={`${n(ficha.f.f[0])} dos ${n(ficha.f.f[1])} contratos fechados; no país, ${percentagem(referencia.mais)}`} />}
-                {ficha.f.d !== null && <Regua nome="Dias até publicar no BASE" valor={ficha.f.d} pais={referencia.dias} texto={`${n(Math.round(ficha.f.d))}`} nota={`metade dos contratos demorou até isto; no país, ${n(Math.round(referencia.dias))}`} />}
+                {ficha.f.f[1] >= 10 && <Regua nome="Custo final superior ao contratado" valor={(ficha.f.f[0] / ficha.f.f[1]) * 100} pais={referencia.mais} texto={percentagem((ficha.f.f[0] / ficha.f.f[1]) * 100)} nota={`${n(ficha.f.f[0])} dos ${n(ficha.f.f[1])} contratos fechados; no país, ${percentagem(referencia.mais)}`} />}
+                {ficha.f.d !== null && <Regua nome="Dias até publicar no BASE" valor={ficha.f.d} pais={referencia.dias} texto={`${n(Math.round(ficha.f.d))}`} nota={`valor mediano; no país, ${n(Math.round(referencia.dias))}`} />}
               </ul>
             )}
             <div className="ex-topo">
-              <p>{ficha.t === "e" ? "Quem mais recebeu por ajuste direto e consulta prévia" : "Quem mais a contratou"}</p>
+              <p>{ficha.t === "e" ? "Empresas com mais valor por ajuste direto e consulta prévia" : "Entidades que mais a contrataram"}</p>
               <ol>
                 {f.e.map(([nome, k, q, v]) => (
                   <li key={nome}>

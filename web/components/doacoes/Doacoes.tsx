@@ -28,7 +28,7 @@ export function Doacoes({ doacoes, frases }: { doacoes: Doacao[]; frases: React.
   return (
     <div className="doa">
       <section aria-labelledby="doa-pontos">
-        <TituloSeccao id="doa-pontos" ler={<>Cada ponto é uma doação. Está mais à direita quanto maior foi o valor, numa régua que cresce a multiplicar: um euro, cem, mil, dez mil. A cor é o que foi dado. Toque num ponto para ver a doação.</>}>Cada ponto, uma doação{ano ? ` de ${ano}` : ""}</TituloSeccao>
+        <TituloSeccao id="doa-pontos" ler={<>Cada ponto é uma doação: quanto mais à direita, maior o valor. A escala é logarítmica: um euro, cem, mil, dez mil. A cor indica o tipo de bem. Toque num ponto para ver a doação.</>}>Doações por valor{ano ? ` de ${ano}` : ""}</TituloSeccao>
         <div className="doa-comandos" data-sem-imagem><Seletor legenda="Ano" valor={ano} onMudar={setAno} opcoes={[{ valor: "", rotulo: "Todos" }, ...anos.map((a) => ({ valor: String(a), rotulo: String(a) }))]} /></div>
         <ul className="doa-tipos">
           {somas.map((s) => <li key={s.id}><button type="button" aria-pressed={tipo === s.id} className={tipo && tipo !== s.id ? "fora" : undefined} onClick={() => { setTipo(tipo === s.id ? "" : s.id); setN(15); }}><i style={{ background: s.cor }} /><span>{s.nome}</span><b>{eur(s.v)}</b><small>{s.n} {s.n === 1 ? "doação" : "doações"}</small><em><i style={{ width: `${(s.v / maxV) * 100}%`, background: s.cor }} /></em></button></li>)}
@@ -40,7 +40,7 @@ export function Doacoes({ doacoes, frases }: { doacoes: Doacao[]; frases: React.
         </article>
       </section>
       <section aria-labelledby="doa-lista">
-        <TituloSeccao id="doa-lista">A lista{tipo ? `: ${nomeTipo(tipo).nome.toLowerCase()}` : " completa"}{ano ? `, ${ano}` : ""}</TituloSeccao>
+        <TituloSeccao id="doa-lista">Lista de doações{tipo ? `: ${nomeTipo(tipo).nome.toLowerCase()}` : " completa"}{ano ? `, ${ano}` : ""}</TituloSeccao>
         <div className="doa-comandos" data-sem-imagem><label className="doa-procura"><span className="sr-only">Procurar</span><input type="search" placeholder="Procurar câmara, associação ou bem" value={texto} onChange={(x) => { setTexto(x.target.value); setN(15); }} /></label><span className="doa-conta">{lista.length} {lista.length === 1 ? "doação" : "doações"}, {eur(q ? lista.reduce((s, x) => s + x.d.valor, 0) : total)}</span></div>
         <ol className="doa-lista">
           {lista.slice(0, n).map(({ d, i }) => <li key={i}><i style={{ background: nomeTipo(d.tipo).cor }} data-dica={nomeTipo(d.tipo).nome} /><div><b>{d.de}</b> para {quem(d)}<p>{d.fim ?? nomeTipo(d.tipo).nome}</p></div><small>{d.ano}</small><strong>{eur(d.valor)}</strong></li>)}

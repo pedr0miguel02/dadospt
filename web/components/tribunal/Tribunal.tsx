@@ -33,7 +33,7 @@ export function Tribunal({ primeiras, anos, nomes, frases }: { primeiras: LinhaT
   return (
     <div className="tct">
       <section aria-labelledby="tct-parede">
-        <TituloSeccao id="tct-parede">Um tijolo por relatório<Info sobre="os temas"><Ler>Cada tijolo é um relatório, cada coluna é um ano e a cor é o assunto. Quanto mais alta a coluna, mais relatórios nesse ano. Toque num tijolo para o abrir.</Ler>O tema não vem do Tribunal: tira-se das palavras do título, por regras fixas. Um relatório que fale de um hospital e de obras fica no primeiro tema que acertar. Os que não encaixam ficam em «outros».</Info></TituloSeccao>
+        <TituloSeccao id="tct-parede">Relatórios por ano e assunto<Info sobre="os temas"><Ler>Cada tijolo é um relatório, cada coluna é um ano e a cor é o assunto. Quanto mais alta a coluna, mais relatórios nesse ano. Toque num tijolo para o abrir.</Ler>O tema é atribuído pelo Lusómetro a partir das palavras do título, com regras fixas, e não pelo Tribunal. Um relatório com mais de um tema é incluído no primeiro que for identificado. Os restantes ficam em «outros».</Info></TituloSeccao>
         <div className="tct-comandos" data-sem-imagem><Seletor legenda="Mostrar" valor={grupo} onMudar={(v) => { setGrupo(v); setConcelho(""); setN(12); }} opcoes={GRUPOS_TC.map((x) => ({ valor: x.id, rotulo: x.nome }))} /></div>
         <Parede linhas={doGrupo} anos={anos} pronto={pronto} tema={tema} ano={ano} aoAno={(a) => { setAno(a === ano ? null : a); setConcelho(""); setN(12); }} />
         <ul className="tct-temas">
@@ -54,8 +54,8 @@ export function Tribunal({ primeiras, anos, nomes, frases }: { primeiras: LinhaT
           {lista.length > n && <button type="button" className="tct-mais" onClick={() => setN(n + 24)} data-sem-imagem>Mostrar mais</button>}
         </section>
         <section aria-labelledby="tct-mapa" className="tct-lado">
-          <TituloSeccao id="tct-mapa" ler={<>Quanto mais escuro o concelho, mais relatórios têm o nome da câmara no título. Toque num para os ler.</>}>Os concelhos nos títulos</TituloSeccao>
-          <p className="tct-frase">{concelho ? <><b>{nomeC.get(concelho)}</b>: {porConcelho[concelho]} {porConcelho[concelho] === 1 ? "relatório" : "relatórios"} desde {anos[0]}.</> : <>Quantos relatórios, de todas as espécies, têm cada câmara no título. Carregue num concelho para os ler.</>}</p>
+          <TituloSeccao id="tct-mapa" ler={<>Quanto mais escuro o concelho, mais relatórios têm o nome da câmara no título. Toque num concelho para ver a lista.</>}>Relatórios por concelho</TituloSeccao>
+          <p className="tct-frase">{concelho ? <><b>{nomeC.get(concelho)}</b>: {porConcelho[concelho]} {porConcelho[concelho] === 1 ? "relatório" : "relatórios"} desde {anos[0]}.</> : <>Número de relatórios, de todos os tipos, com o nome da câmara no título. Escolha um concelho para ver a lista.</>}</p>
           <MapaValores valores={Object.fromEntries(Object.entries(porConcelho).map(([k, v]) => [k, v || null]))} rotulo="Relatórios do Tribunal de Contas com cada município no título" escolhido={concelho || null} aoEscolher={(k) => { if (porConcelho[k]) { setConcelho(k === concelho ? "" : k); setTexto(""); setN(12); } }} dica={(_, v) => (v ? `${v} ${v === 1 ? "relatório" : "relatórios"}` : "Nenhum relatório no título")}
             legenda={pronto && <p className="mpv-escala"><span>1</span><i style={{ background: "linear-gradient(90deg, var(--mapa-1), var(--mapa-3), var(--mapa-5))" }} /><span>{Math.max(...Object.values(porConcelho))} relatórios</span></p>} />
         </section>

@@ -85,7 +85,7 @@
 }
 
 /* Nos ecrãs largos, os tubos põem-se de pé, lado a lado, de norte (esquerda) a sul */
-@media (min-width: 860px) {
+@media (min-width: 1180px) {
   .ab-bacias { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 10px; }
   .ab-bacia { grid-template-columns: 1fr; grid-template-rows: auto 220px auto; justify-items: center; align-self: start; gap: 8px; }
   .ab-nome-longo { display: none; }

@@ -10,7 +10,7 @@ import { cartaoCompararDistritos } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Comparar distritos",
-  description: "Até quatro distritos ou regiões autónomas lado a lado, com os mesmos indicadores oficiais do INE e o valor do país.",
+  description: "Comparação de até quatro distritos ou regiões autónomas, com os mesmos indicadores oficiais do INE e o valor do país.",
   alternates: { canonical: "/distritos/comparar" },
 };
 
@@ -31,7 +31,7 @@ export default async function PaginaCompararDistritos() {
           <IconeTema tema="comparar-territorios" tamanho={72} classe="tema-icone" />
           <h1>Comparar distritos</h1>
           <p className="tema-resumo">
-            Dois, três ou quatro distritos (ou regiões autónomas) lado a lado, com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
+            Comparação de dois a quatro distritos (ou regiões autónomas), com os mesmos indicadores do INE, o valor mais recente de cada um e o valor do país.
           </p>
         </header>
         <CompararTerritorios tipo="distrito" opcoes={await territoriosParaComparar("distrito")} indicadores={indicadoresParaComparar("distrito")} />

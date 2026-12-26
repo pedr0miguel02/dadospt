@@ -14,8 +14,8 @@ import "./maquina.css";
 import { cartaoMaquina } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "Máquina do tempo: Portugal num ano à escolha, ao lado de hoje",
-  description: "Escolha um ano desde 1960 e veja como era Portugal nesse ano, ao lado do valor mais recente: população, esperança de vida, filhos, inflação, desemprego, salários, dívida e energia, com dados oficiais.",
+  title: "Portugal desde 1960: dados de cada ano",
+  description: "População, esperança de vida, fecundidade, inflação, desemprego, salários, dívida e energia em cada ano desde 1960, comparados com o valor mais recente.",
   alternates: { canonical: "/maquina-do-tempo" },
 };
 
@@ -34,18 +34,16 @@ export default function Maquina() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="maquina" tamanho={72} classe="tema-icone" />
-          <h1>Máquina do tempo</h1>
-          <p className="tema-resumo">
-            Arraste a fita dos anos e veja o país mudar: quem cá vivia, quem governava, quanto valia o dinheiro e mais de cem números de cada ano.
-            <Info sobre="os valores de cada ano">
-              Nas séries anuais aparece o valor do ano; nas mensais, o de dezembro, ou a soma dos doze meses nas que contam acontecimentos (nascimentos, exportações, passageiros); nas trimestrais, o do 4.º trimestre; no salário mínimo, o do 1.º semestre. Os níveis de instrução são os dos
-              censos. O valor do dinheiro usa a inflação média anual do INE e a taxa fixa de 200,482 escudos por euro. Quando o ano de comparação ainda não tem valor, mostra-se o último publicado, com o ano ao lado. População a 1 de janeiro.
+          <h1>Portugal desde 1960</h1>
+          <p className="tema-resumo">Escolha um ano para ver mais de cem dados sobre a população, os governos, os preços e as condições de vida, comparados com os atuais. <Info sobre="os valores de cada ano">
+              Nas séries anuais é apresentado o valor do ano; nas mensais, o de dezembro ou, nas contagens, a soma dos doze meses (nascimentos, exportações, passageiros); nas trimestrais, o do 4.º trimestre; no salário mínimo, o do 1.º semestre. Os níveis de instrução são os dos
+              censos. O valor do dinheiro usa a inflação média anual do INE e a taxa fixa de 200,482 escudos por euro. Quando o ano de comparação ainda não tem valor, é apresentado o último publicado, com o ano indicado. População a 1 de janeiro.
             </Info>
           </p>
         </header>
         <MaquinaTempo dados={dados} />
         <p className="parlamento-nota nota-fim">
-          Fontes: {dados.fontes.join(", ")}; Ministério da Administração Interna (eleições). Para converter escudos, use o <Link href="/simuladores/escudos">simulador dos escudos</Link>; para o poder de compra mês a mês, o da <Link href="/simuladores/inflacao">inflação</Link>.
+          Fontes: {dados.fontes.join(", ")}; Ministério da Administração Interna (eleições). Para converter escudos, use o <Link href="/simuladores/escudos">simulador dos escudos</Link>; para o poder de compra por mês, o da <Link href="/simuladores/inflacao">inflação</Link>.
         </p>
       </div>
     </Pagina>

@@ -51,17 +51,17 @@ export function Fio({ governantes, censos }: { governantes: Governante[]; censos
       </div>
       <div className="hf-temas" data-sem-imagem role="group" aria-label="Tema"><button type="button" aria-pressed={!tema} onClick={() => escolher(null)}>Tudo<small>{ACONTECIMENTOS.length}</small></button>{(Object.keys(TEMAS) as Tema[]).map((x) => <button key={x} type="button" aria-pressed={tema === x} onClick={() => escolher(tema === x ? null : x)}><i style={{ background: TEMAS[x].cor }} />{TEMAS[x].n}<small>{ACONTECIMENTOS.filter((y) => y.k === x).length}</small></button>)}</div>
       <div className="hf-texto">
-        <div className="hf-facto" key={e.a}><p><i style={{ background: TEMAS[e.k].cor }} />{e.a}</p><h2>{e.t}</h2><p>{e.x}{e.a === 1147 && <Info sobre="esta linha do tempo">As datas dos presidentes são as do Museu da Presidência da República, as das constituições são as da Assembleia da República e as da fundação do reino são as do Arquivo Nacional da Torre do Tombo. As restantes são as que os livros de história costumam dar. Os habitantes são os dos recenseamentos do INE desde 1864; antes, são estimativas da base de dados de Maddison. A paisagem é inventada: serve para mostrar o que ia aparecendo.</Info>}</p>
+        <div className="hf-facto" key={e.a}><p><i style={{ background: TEMAS[e.k].cor }} />{e.a}</p><h2>{e.t}</h2><p>{e.x}{e.a === 1147 && <Info sobre="esta linha do tempo">As datas dos presidentes são as do Museu da Presidência da República, as das constituições são as da Assembleia da República e as da fundação do reino são as do Arquivo Nacional da Torre do Tombo. As restantes são as habitualmente aceites nas obras de história. O número de habitantes é o dos recenseamentos do INE desde 1864 e, antes dessa data, uma estimativa da base de dados de Maddison. A paisagem é uma ilustração.</Info>}</p>
           {seguir.length > 0 && <ol className="hf-seguir" data-sem-imagem>{seguir.map((x) => <li key={x.a}><button type="button" onClick={() => { setAnda(false); ir(x.a, 600); }}><b>{x.a}</b>{x.t}</button></li>)}</ol>}</div>
         <dl className="hf-ficha">
-          <div className="hf-quem">{rei && <Moeda key={`${rei.n}${rei.de}`} g={rei} a={iniciais(rei.n)[0]} b={iniciais(rei.n)[1]} />}<div><dt>{p.regime === "Condado de Leão" ? "Governa" : ano >= 1910 ? "Presidente" : "Reina"}</dt><dd>{ano < 1143 ? "Afonso Henriques" : g?.n ?? "Ninguém: trono vago"}{g && ano >= 1143 && ano < 1910 && <small>{g.c}</small>}{ano >= 1932 && ano < 1968 && <small>Chefe do governo: Salazar</small>}{ano >= 1968 && ano < 1974 && <small>Chefe do governo: Marcello Caetano</small>}</dd></div></div>
+          <div className="hf-quem">{rei && <Moeda key={`${rei.n}${rei.de}`} g={rei} a={iniciais(rei.n)[0]} b={iniciais(rei.n)[1]} />}<div><dt>{p.regime === "Condado de Leão" ? "Governa" : ano >= 1910 ? "Presidente" : "Reina"}</dt><dd>{ano < 1143 ? "Afonso Henriques" : g?.n ?? "Trono vago"}{g && ano >= 1143 && ano < 1910 && <small>{g.c}</small>}{ano >= 1932 && ano < 1968 && <small>Chefe do governo: Salazar</small>}{ano >= 1968 && ano < 1974 && <small>Chefe do governo: Marcello Caetano</small>}</dd></div></div>
           {/* eslint-disable @next/next/no-img-element */}
           <div className="hf-imagem"><img key={b.a} src={`/historia/bandeiras/${b.a}.svg`} alt="" width={b.quadrada ? 60 : 90} height={60} data-bandeira="" /><div><dt>Bandeira</dt><dd>{b.t}</dd></div></div>
           <div className="hf-imagem">{moeda && <img key={moeda.id} src={`/historia/dinheiro/${moeda.id}-p.webp`} alt="" width={moeda.nota ? 100 : 60} height={60} />}<div><dt>Moeda</dt><dd>{desde(MOEDAS, ano)}{moeda && <small>{moeda.n}, {moeda.ano}</small>}</dd></div></div>
           {/* eslint-enable @next/next/no-img-element */}
           <div><dt>Regime</dt><dd>{p.regime}</dd></div>
           <div><dt>{ano >= 1808 && ano < 1821 ? "Corte" : "Capital"}</dt><dd>{desde(CAPITAIS, ano)}</dd></div>
-          <div><dt>Habitantes</dt><dd>{pop ?? "Não se sabe"}</dd></div>
+          <div><dt>Habitantes</dt><dd>{pop ?? "Sem informação"}</dd></div>
         </dl>
       </div>
     </section>

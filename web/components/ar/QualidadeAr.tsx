@@ -39,8 +39,8 @@ const cor = (v: number | null | undefined, max: number) =>
 const VB = { x: 70, y: 10, w: 562, h: 620 };
 interface Lupa { id: string; titulo: string; lat: number; lon: number; zoom: number; lx: number; ly: number; r: number }
 const LUPAS: Lupa[] = [
-  { id: "porto", titulo: "À volta do Porto", lat: 41.28, lon: -8.53, zoom: 3, lx: 190, ly: 152, r: 112 },
-  { id: "lisboa", titulo: "À volta de Lisboa", lat: 38.7, lon: -9.08, zoom: 3, lx: 188, ly: 458, r: 112 },
+  { id: "porto", titulo: "Região do Porto", lat: 41.28, lon: -8.53, zoom: 3, lx: 190, ly: 152, r: 112 },
+  { id: "lisboa", titulo: "Região de Lisboa", lat: 38.7, lon: -9.08, zoom: 3, lx: 188, ly: 458, r: 112 },
 ];
 
 interface PontoMapa { codigo: string; x: number; y: number; lupa: string | null }
@@ -144,7 +144,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
   return (
     <div className="ar" style={{ "--ar-max": max } as React.CSSProperties}>
       <section className="ar-heroi" aria-labelledby="ar-agora">
-        <h2 id="ar-agora" className="sr-only">O mapa das estações, hora a hora<Info rotulo="Como se lê este gráfico"><Ler>Cada ponto é uma estação que mede o ar e a cor é o valor dessa hora: quanto mais escura, mais poluente havia. Os círculos aumentam o Porto e Lisboa, onde há muitas estações juntas. Escolha o poluente em cima.</Ler></Info></h2>
+        <h2 id="ar-agora" className="sr-only">Medições de cada estação, por hora<Info rotulo="Como se lê este gráfico"><Ler>Cada ponto é uma estação de medição e a cor é o valor dessa hora: quanto mais escura, maior a concentração do poluente. Os círculos ampliam o Porto e Lisboa, onde há muitas estações próximas. Escolha o poluente nos botões.</Ler></Info></h2>
         <div className="ar-mapa-caixa">
           <MapaZoom className="ar-mapa" vista={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} max={8} role="img"
             aria-label={`Mapa de Portugal continental com as ${medem.length} estações que medem ${info.nome.toLowerCase()}, coloridas pelo valor das ${nomeHora}`}
@@ -221,8 +221,8 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
           <Seletor legenda="Poluente" valor={pol} onMudar={(v) => mudarPoluente(v as Poluente)}
             opcoes={POLUENTES.map((p) => ({ valor: p.id, rotulo: p.formula, ajuda: p.nome }))}
             info={<>
-              O dióxido de azoto (NO₂) vem sobretudo do trânsito e sobe às horas de ponta. As partículas PM10 e PM2,5 (com menos de
-              10 e de 2,5 milésimos de milímetro) vêm do trânsito, do aquecimento, da indústria, das poeiras e dos incêndios. O ozono
+              O dióxido de azoto (NO₂) provém sobretudo do trânsito e sobe às horas de ponta. As partículas PM10 e PM2,5 (com menos de
+              10 e de 2,5 milésimos de milímetro) provêm do trânsito, do aquecimento, da indústria, das poeiras e dos incêndios. O ozono
               (O₃) forma-se com o sol e sobe à tarde, longe das ruas com mais trânsito.
             </>} />
           <p className="ar-relogio" aria-live="polite">
@@ -236,7 +236,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
             Os valores mais altos às {nomeHora}
             <Info sobre="os valores mais altos">
               As estações com a média horária de {info.nome.toLowerCase()} mais alta, em microgramas por metro cúbico de ar. As
-              medições de cada estação chegam com algumas horas de atraso e as das últimas horas chegam aos poucos.
+              medições de cada estação são publicadas com algumas horas de atraso, e as das últimas horas podem estar incompletas.
             </Info>
           </h3>
           <ol className="ar-ranking" style={{ height: `${Math.min(6, ranking.length) * 2.6}rem` }}>
@@ -323,7 +323,7 @@ export function QualidadeAr({ d }: { d: DadosAr }) {
             Cada barra é o valor mais alto dessa hora
             <Info sobre="as barras das horas">
               A altura e a cor de cada barra são as da estação com o valor mais alto nessa hora. Arraste o cursor, use as setas do
-              teclado ou carregue em «Ver as 24 horas» para ver o dia a passar no mapa.
+              teclado ou o botão «Ver as 24 horas» para ver a evolução no mapa.
             </Info>
           </p>
         </div>
@@ -372,7 +372,7 @@ function Grelha({ d, ordem, pol, h, max, est, onEscolher }: {
   return (
     <section className="parlamento-seccao ar-grelha-seccao" aria-labelledby="ar-grelha">
       <TituloSeccao id="ar-grelha">
-        Hora a hora, estação a estação
+        Medições por hora e por estação
         <Info sobre="a grelha"><Ler>Cada linha é uma estação e cada quadrado uma hora, com a mesma cor do mapa. As estações estão por rede, de norte a sul, e
           por ordem alfabética. Um quadrado vazio é uma hora sem medição válida. A coluna marcada é a hora escolhida no mapa.</Ler></Info>
       </TituloSeccao>
@@ -438,8 +438,8 @@ function Estacao({ d, est, h, tetos, opcoes, onMudar }: {
   return (
     <section className="parlamento-seccao ar-estacao-seccao" aria-labelledby="ar-estacao">
       <TituloSeccao id="ar-estacao">
-        Uma estação
-        <Info sobre="a estação"><Ler>Cada quadro é um poluente medido nesta estação nas últimas 24 horas. Quanto mais alta e mais escura a linha, mais poluente havia.</Ler>Os poluentes que a estação mede nas últimas 24 horas, cada um com a escala de cores do mapa. Uma linha interrompida é uma
+        Poluentes medidos em cada estação
+        <Info sobre="a estação"><Ler>Cada quadro é um poluente medido nesta estação nas últimas 24 horas. Quanto mais alta e mais escura a linha, maior a concentração.</Ler>Os poluentes que a estação mede nas últimas 24 horas, cada um com a escala de cores do mapa. Uma linha interrompida é uma
           hora sem medição. Escolha a estação na lista, no mapa, na lista dos valores mais altos ou na grelha.
         </Info>
       </TituloSeccao>

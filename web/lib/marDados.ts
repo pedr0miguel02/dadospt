@@ -59,14 +59,14 @@ export function orcas(): Orcas | null {
 
 export function analiseMar(m: DadosMar, p: Pesca): Achado[] {
   const r: Achado[] = [], mar = PARTES.reduce((s, x) => s + m.partes[x.k].km2, 0), terra = PARTES.reduce((s, x) => s + x.terra, 0), u = p.anosEsp.length - 1, ano = p.anosEsp[u];
-  r.push({ destaque: `${num((mar / (mar + terra)) * 100)} %`, texto: `De tudo o que Portugal administra, em terra e na zona económica exclusiva, **é mar**. Metade desse fundo está a mais de ${num(m.abaixo.findIndex((v) => v < 50) * 100)} metros de profundidade.` });
+  r.push({ destaque: `${num((mar / (mar + terra)) * 100)} %`, texto: `Do território administrado por Portugal, em terra e na zona económica exclusiva, **é mar**. Metade do fundo marinho está a mais de ${num(m.abaixo.findIndex((v) => v < 50) * 100)} metros de profundidade.` });
   const esp = [...p.especies].sort((a, b) => b.t[u] - a.t[u]), tot = esp.reduce((s, e) => s + e.t[u], 0), v = [...p.especies].sort((a, b) => b.e[u] - a.e[u]);
-  r.push({ destaque: `${num((esp[0].t[u] / tot) * 100)} %`, texto: `Quase um em cada ${num(tot / esp[0].t[u])} quilos descarregados em ${ano} foi de **${esp[0].n.toLowerCase()}**. Em dinheiro, ${v[0].c === esp[0].c ? "também foi a primeira" : `a primeira foi ${v[0].n.toLowerCase()}`}, com ${milhoes(v[0].e[u])}; a seguir veio ${v[1].n.toLowerCase()}, com ${milhoes(v[1].e[u])}.` });
+  r.push({ destaque: `${num((esp[0].t[u] / tot) * 100)} %`, texto: `Quase um em cada ${num(tot / esp[0].t[u])} quilos descarregados em ${ano} foi de **${esp[0].n.toLowerCase()}**. Em valor, ${v[0].c === esp[0].c ? "também foi a primeira" : `a primeira foi ${v[0].n.toLowerCase()}`}, com ${milhoes(v[0].e[u])}; seguiu-se ${v[1].n.toLowerCase()}, com ${milhoes(v[1].e[u])}.` });
   const cara = p.especies.filter((e) => e.t[u] >= 5 && !e.n.startsWith("Diversos")).sort((a, b) => b.e[u] / b.t[u] - a.e[u] / a.t[u])[0];
-  r.push({ destaque: precoKg(cara.e[u] / cara.t[u]), texto: `A **${cara.n.toLowerCase()}** foi a espécie mais cara na primeira venda em ${ano}, por quilo: ${num(cara.e[u] / cara.t[u] / (esp[0].e[u] / esp[0].t[u]))} vezes o preço da ${esp[0].n.toLowerCase()}. Mas só se descarregaram ${toneladas(cara.t[u])}.` });
+  r.push({ destaque: precoKg(cara.e[u] / cara.t[u]), texto: `A **${cara.n.toLowerCase()}** foi a espécie mais cara na primeira venda em ${ano}, por quilo: ${num(cara.e[u] / cara.t[u] / (esp[0].e[u] / esp[0].t[u]))} vezes o preço da ${esp[0].n.toLowerCase()}. Foram descarregados ${toneladas(cara.t[u])}.` });
   const i86 = p.anos.map((_, i) => PARTES.reduce((s, x) => s + (p.total[x.k][i] ?? 0), 0)), topo = i86.indexOf(Math.max(...i86)), z = i86.length - 1;
-  r.push({ destaque: `−${num((1 - i86[z] / i86[topo]) * 100)} %`, texto: `Em ${p.anos[topo]} descarregaram-se ${toneladas(i86[topo])} de peixe fresco nos portos portugueses, **o máximo desde ${p.anos[0]}**. Em ${p.anos[z]} foram ${toneladas(i86[z])}.` });
+  r.push({ destaque: `−${num((1 - i86[z] / i86[topo]) * 100)} %`, texto: `Em ${p.anos[topo]} foram descarregados ${toneladas(i86[topo])} de peixe fresco nos portos portugueses, **o máximo desde ${p.anos[0]}**. Em ${p.anos[z]} foram ${toneladas(i86[z])}.` });
   const a = p.aqua, k = a.anos.length - 1, j = p.anos.indexOf(a.anos[k]);
-  if (j >= 0) r.push({ destaque: `${num((a.t[k] / (a.t[k] + i86[j])) * 100)} %`, texto: `Do pescado produzido em Portugal em ${a.anos[k]} já veio de **viveiros e tanques**, e não do mar aberto. Em ${a.anos[0]} eram ${num((a.t[0] / (a.t[0] + i86[p.anos.indexOf(a.anos[0])])) * 100)} %.` });
+  if (j >= 0) r.push({ destaque: `${num((a.t[k] / (a.t[k] + i86[j])) * 100)} %`, texto: `Do pescado produzido em Portugal em ${a.anos[k]} teve origem em **aquacultura**, em viveiros e tanques. Em ${a.anos[0]} eram ${num((a.t[0] / (a.t[0] + i86[p.anos.indexOf(a.anos[0])])) * 100)} %.` });
   return r;
 }

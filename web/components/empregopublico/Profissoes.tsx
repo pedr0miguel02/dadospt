@@ -13,10 +13,10 @@ import { useVisto } from "@/lib/useVisto";
 type Medida = "base" | "ganho" | "mulheres" | "mudou";
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
 const MEDIDAS: Record<Medida, { nome: string; valor: (c: Carreira) => number; texto: (v: number) => string; eixo: number[]; ordem: [string, string] }> = {
-  base: { nome: "Salário base", valor: (c) => c.base.at(-1) ?? 0, texto: (v) => `${n0(v)} €`, eixo: [1000, 2000, 3000, 4000, 5000, 6000], ordem: ["ganham menos", "ganham mais"] },
-  ganho: { nome: "Com suplementos", valor: (c) => c.ganho.at(-1) ?? 0, texto: (v) => `${n0(v)} €`, eixo: [2000, 4000, 6000, 8000, 10000], ordem: ["ganham menos", "ganham mais"] },
+  base: { nome: "Salário base", valor: (c) => c.base.at(-1) ?? 0, texto: (v) => `${n0(v)} €`, eixo: [1000, 2000, 3000, 4000, 5000, 6000], ordem: ["salário mais baixo", "salário mais alto"] },
+  ganho: { nome: "Com suplementos", valor: (c) => c.ganho.at(-1) ?? 0, texto: (v) => `${n0(v)} €`, eixo: [2000, 4000, 6000, 8000, 10000], ordem: ["salário mais baixo", "salário mais alto"] },
   mulheres: { nome: "Mulheres", valor: (c) => (c.m / (c.h + c.m)) * 100, texto: (v) => `${n0(v)}\u00a0%`, eixo: [0, 25, 50, 75, 100], ordem: ["mais homens", "mais mulheres"] },
-  mudou: { nome: "Mudança desde 2011", valor: (c) => (c.v.at(-1)! / c.v[0] - 1) * 100, texto: pct, eixo: [-50, 0, 50, 100], ordem: ["encolheram", "cresceram"] },
+  mudou: { nome: "Variação desde 2011", valor: (c) => (c.v.at(-1)! / c.v[0] - 1) * 100, texto: pct, eixo: [-50, 0, 50, 100], ordem: ["diminuição", "aumento"] },
 };
 
 /** Encosta as bolas umas às outras, cada uma no seu valor ao comprido e o mais perto possível do meio. */
@@ -50,8 +50,8 @@ export function Profissoes({ carreiras, anos, anosSalario, mediaBase, mediaGanho
 
   return (
     <section className="ep-profissoes" aria-labelledby="ep-profissoes" ref={ref}>
-      <TituloSeccao id="ep-profissoes" ler={<>Cada círculo é uma profissão. Está mais à direita quanto mais ganha por mês e é maior quanto mais gente a tem; a cor é a área. Para cima ou para baixo não quer dizer nada: é só para os círculos não se taparem. Toque num para abrir o cartão dessa profissão.</>}>{carreiras.length} profissões na mesma régua</TituloSeccao>
-      <p className="ep-abre">Cada bola é uma profissão, com o tamanho de quem lá trabalha. Toque numa para ver o crachá.<Info sobre="os salários">São médias por mês, antes de impostos, em {mes}. O salário base não conta os subsídios de férias e de Natal. «Com suplementos» é o ganho médio: junta o subsídio de refeição, as horas extra e os outros suplementos regulares. O dos diplomatas é alto porque inclui os abonos de quem está colocado no estrangeiro.</Info></p>
+      <TituloSeccao id="ep-profissoes" ler={<>Cada círculo é uma profissão. Quanto mais à direita, maior o salário médio mensal; quanto maior o círculo, mais trabalhadores tem. A cor indica a área. A posição vertical não tem significado. Toque num círculo para ver os dados da profissão.</>}>{carreiras.length} profissões por salário médio</TituloSeccao>
+      <p className="ep-abre">Toque num círculo para ver os dados da profissão.<Info sobre="os salários">São médias por mês, antes de impostos, em {mes}. O salário base não inclui os subsídios de férias e de Natal. «Com suplementos» é o ganho médio, que inclui o subsídio de refeição, as horas extra e os outros suplementos regulares. O valor dos diplomatas inclui os abonos dos que estão colocados no estrangeiro.</Info></p>
       <div className="ep-vistas ep-vistas-claras" role="radiogroup" aria-label="Medida" data-sem-imagem="">{(Object.keys(MEDIDAS) as Medida[]).map((k) => <button key={k} type="button" role="radio" aria-checked={k === medida} onClick={() => setMedida(k)}>{MEDIDAS[k].nome}</button>)}</div>
       <div className="ep-regua" ref={caixa} data-visto={visto ? "" : undefined} style={{ height: H }}>
         {eixo.map((v) => <i key={v} className="ep-risco" data-zero={v === 0 && medida === "mudou" ? "" : undefined} style={{ left: x(v) }}><small>{m.texto(v)}</small></i>)}

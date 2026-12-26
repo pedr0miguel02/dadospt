@@ -46,13 +46,13 @@ export function Linha({ c, hoje, esconder }: { c: Concurso; hoje: string; escond
             <div><dt>Anunciado a</dt><dd>{LONGO.format(data(c.p)).replace(/^[^,]+, /, "")}, com {diasAte(c.p, c.l).toLocaleString("pt-PT")} dias para responder</dd></div>
             <div><dt>Preço base</dt><dd>{c.v === null ? "O anúncio não o indica" : `${inteiro(c.v)}, sem IVA`}</dd></div>
             <div><dt>Procedimento</dt><dd>{c.m}{c.u ? " urgente" : ""}{c.q ? ", para um acordo-quadro" : ""}</dd></div>
-            {c.c.length > 0 && <div><dt>O que é (CPV)</dt><dd>{c.c.map(([k, d]) => <span key={k} className="co-cpv">{d} <small>{k}</small></span>)}</dd></div>}
+            {c.c.length > 0 && <div><dt>Objeto (CPV)</dt><dd>{c.c.map(([k, d]) => <span key={k} className="co-cpv">{d} <small>{k}</small></span>)}</dd></div>}
             {c.a && <div><dt>Alteração</dt><dd>Este anúncio altera o {c.a[0]}{c.a[1] && <>, de {LONGO.format(data(c.a[1])).replace(/^[^,]+, /, "")}</>}</dd></div>}
             <div><dt>Anúncio</dt><dd>{c.n}</dd></div>
           </dl>
           {c.k.length > 0 && (
             <div className="co-criterio">
-              <p>{c.k.length === 1 ? (c.k[0][0] === "Preço" ? "Ganha a proposta com o preço mais baixo: é o único critério." : `Critério para escolher a proposta: ${c.k[0][0].toLowerCase()}.`) : pesos ? "Quanto conta cada critério na escolha da proposta" : `Critérios para escolher a proposta: ${c.k.map((k) => k[0].toLowerCase()).join(", ").replace(/, ([^,]*)$/, " e $1")}. O peso muda de lote para lote.`}</p>
+              <p>{c.k.length === 1 ? (c.k[0][0] === "Preço" ? "É escolhida a proposta com o preço mais baixo, que é o único critério." : `Critério para escolher a proposta: ${c.k[0][0].toLowerCase()}.`) : pesos ? "Peso de cada critério na escolha da proposta" : `Critérios para escolher a proposta: ${c.k.map((k) => k[0].toLowerCase()).join(", ").replace(/, ([^,]*)$/, " e $1")}. O peso muda de lote para lote.`}</p>
               {pesos && <div className="co-pesos">{c.k.map(([f, p], i) => <span key={f} className={`gc-${CORES_FATOR[i] ?? 0}`} style={{ flexGrow: p! }}><i /><b>{p!.toLocaleString("pt-PT")} %</b><small>{f}</small></span>)}</div>}
             </div>
           )}
@@ -68,7 +68,7 @@ export function Linha({ c, hoje, esconder }: { c: Concurso; hoje: string; escond
           <p className="co-ligacoes">
             {c.d && <a href={c.d} rel="noopener">Anúncio no Diário da República</a>}
             {c.s && <a href={c.s} rel="noopener nofollow">Peças do procedimento</a>}
-            {c.e[2] === 1 && <a href={`/contratos/lupa?nif=${c.e[0]}`}>Os contratos desta entidade</a>}
+            {c.e[2] === 1 && <a href={`/contratos/lupa?nif=${c.e[0]}`}>Contratos desta entidade</a>}
           </p>
         </div>
       </details>

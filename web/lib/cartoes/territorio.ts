@@ -69,7 +69,7 @@ export function cartaoConcelho(c: Concelho, distrito: string, valores: ValorTerr
   const onde = distrito.startsWith("Região Autónoma") ? distrito : `distrito ${deLugar(distrito)}`;
   return {
     titulo: `${c.nome} em números`,
-    subtitulo: `Os indicadores oficiais mais recentes do concelho (${onde}) e o lugar entre os concelhos com valor publicado.`,
+    subtitulo: `Indicadores oficiais mais recentes do concelho (${onde}) e posição entre os concelhos com valor publicado.`,
     fonte: t.fonte,
     endereco: `lusometro.pt/concelhos/${c.slug}`,
     ficheiro: `concelho-${c.slug}`,
@@ -82,7 +82,7 @@ export function cartaoDistrito(d: { codigo: string; nome: string; slug: string }
   const t = itensTerritorio(valores, "distritos e regiões", "distrito");
   return {
     titulo: `${regiao ? `A ${d.nome}` : `O distrito ${deLugar(d.nome)}`} em números`,
-    subtitulo: `Os indicadores oficiais mais recentes ${regiao ? "da região autónoma" : "do distrito"} e o lugar entre os 18 distritos e as duas regiões autónomas.`,
+    subtitulo: `Indicadores oficiais mais recentes ${regiao ? "da região autónoma" : "do distrito"} e posição entre os 18 distritos e as duas regiões autónomas.`,
     fonte: t.fonte,
     endereco: `lusometro.pt/distritos/${d.slug}`,
     ficheiro: `distrito-${d.slug}`,
@@ -97,8 +97,8 @@ export function cartaoRegiao(r: { codigo: string; nome: string; slug: string; ni
     : ["pt.rendimentos.salario-liquido", "ine.0012136", "ine.0014080", "ine.0014107", "ine.0014472", "ine.0013277"];
   const escolhidos = ids.flatMap((id) => { const v = por.get(id); return v ? [v] : []; });
   return {
-    titulo: `${r.nome}: a região em números`,
-    subtitulo: `Os indicadores oficiais mais recentes ${de} e o lugar entre as ${r.nivel === "nuts3" || r.ambas ? "26 sub-regiões NUTS III" : "9 regiões NUTS II"}.`,
+    titulo: `${r.nome}: indicadores da região`,
+    subtitulo: `Indicadores oficiais mais recentes ${de} e posição entre as ${r.nivel === "nuts3" || r.ambas ? "26 sub-regiões NUTS III" : "9 regiões NUTS II"}.`,
     fonte: "Fonte: Instituto Nacional de Estatística",
     endereco: `lusometro.pt/regioes/${r.slug}`,
     ficheiro: `regiao-${r.slug}`,
@@ -128,16 +128,16 @@ function mapaConcelhos(id: string, nomes: Map<string, string>, titulo: string, e
 }
 
 export function cartaoConcelhos(todos: Concelho[]): CartaoPartilha | null {
-  return mapaConcelhos("pt.rendimentos.ganho-medio", new Map(todos.map((c) => [c.codigo, c.nome])), "O ganho médio mensal em cada concelho de Portugal", "lusometro.pt/concelhos", "concelhos-ganho-medio");
+  return mapaConcelhos("pt.rendimentos.ganho-medio", new Map(todos.map((c) => [c.codigo, c.nome])), "Ganho médio mensal em cada concelho de Portugal", "lusometro.pt/concelhos", "concelhos-ganho-medio");
 }
 export function cartaoAtlas(todos: Concelho[]): CartaoPartilha | null {
-  return mapaConcelhos("pt.habitacao.vendas-m2", new Map(todos.map((c) => [c.codigo, c.nome])), "O preço das casas por m² em cada concelho de Portugal", "lusometro.pt/concelhos/atlas", "concelhos-preco-casas-m2");
+  return mapaConcelhos("pt.habitacao.vendas-m2", new Map(todos.map((c) => [c.codigo, c.nome])), "Preço das casas por m² em cada concelho de Portugal", "lusometro.pt/concelhos/atlas", "concelhos-preco-casas-m2");
 }
 export function cartaoEncontrar(todos: Concelho[]): CartaoPartilha | null {
   return mapaConcelhos("pt.populacao.envelhecimento", new Map(todos.map((c) => [c.codigo, c.nome])), "O envelhecimento em cada concelho de Portugal", "lusometro.pt/concelhos/encontrar", "concelhos-envelhecimento");
 }
 export function cartaoCompararConcelhos(todos: Concelho[]): CartaoPartilha | null {
-  return mapaConcelhos("pt.habitacao.rendas.novos-contratos", new Map(todos.map((c) => [c.codigo, c.nome])), "A renda das casas por m² em cada concelho de Portugal", "lusometro.pt/concelhos/comparar", "concelhos-rendas-m2");
+  return mapaConcelhos("pt.habitacao.rendas.novos-contratos", new Map(todos.map((c) => [c.codigo, c.nome])), "Renda das casas por m² em cada concelho de Portugal", "lusometro.pt/concelhos/comparar", "concelhos-rendas-m2");
 }
 
 /** Um mapa por distrito e região autónoma (o período mais recente). */
@@ -156,7 +156,7 @@ function mapaDistritos(id: string, titulo: string, endereco: string, ficheiro: s
     visual: { tipo: "mapa", nivel: "distrito", linhas, unidade: d.unidade || s?.unidade || "", casas: d.casas, coluna: maiuscula(d.unidade || s?.unidade || "Valor") },
   };
 }
-export const cartaoDistritos = () => mapaDistritos("pt.populacao.residente", "A população de cada distrito de Portugal", "lusometro.pt/distritos", "distritos-populacao");
+export const cartaoDistritos = () => mapaDistritos("pt.populacao.residente", "População de cada distrito de Portugal", "lusometro.pt/distritos", "distritos-populacao");
 export const cartaoCompararDistritos = () => mapaDistritos("pt.populacao.saldo-natural", "Nascimentos menos óbitos em cada distrito de Portugal", "lusometro.pt/distritos/comparar", "distritos-saldo-natural");
 
 export function cartaoRegioes(nomes: Map<string, string>, endereco = "lusometro.pt/regioes"): CartaoPartilha | null {
@@ -166,7 +166,7 @@ export function cartaoRegioes(nomes: Map<string, string>, endereco = "lusometro.
   const periodo = m.periodos.at(-1)!;
   const linhas = Object.entries(m.valores[periodo] ?? {}).map(([codigo, valor]) => ({ codigo, nome: nomes.get(codigo) ?? codigo, valor }));
   return {
-    titulo: "A riqueza de cada região de Portugal, ao lado da média da UE",
+    titulo: "PIB por habitante de cada região de Portugal, em comparação com a média da UE",
     subtitulo: `PIB por habitante em paridades de poder de compra nas sub-regiões NUTS III, em ${periodo}, em percentagem da média da União Europeia (UE = 100).`,
     fonte: fonteDe(m.fonte, s?.fonte.entidade),
     endereco,
@@ -205,7 +205,7 @@ export function cartaoTransportes(): CartaoPartilha | null {
   });
   return {
     titulo: "O metro de Lisboa e do Porto",
-    subtitulo: "As linhas e as estações das duas redes de metro do país, com as cores de cada linha.",
+    subtitulo: "Linhas e estações das duas redes de metro do país, com as cores de cada linha.",
     fonte: "Fontes: Metropolitano de Lisboa (CC BY 4.0) e Metro do Porto, GTFS",
     endereco: "lusometro.pt/transportes",
     ficheiro: "transportes-metro-lisboa-porto",
@@ -221,7 +221,7 @@ export function cartaoHospitais(): CartaoPartilha | null {
   const { porCodigo, classes } = classesMapa(com.map((i) => ({ codigo: i.n, valor: i.v[ind.id] })));
   const ord = [...com].sort((a, b) => b.v[ind.id] - a.v[ind.id]);
   return {
-    titulo: "As primeiras consultas a tempo nos hospitais do SNS",
+    titulo: "Primeiras consultas dentro do prazo nos hospitais do SNS",
     subtitulo: `${ind.descricao} ${maiuscula(periodoLongo(ind.periodo, "mensal"))}.`,
     fonte: "Fonte: Portal da Transparência do SNS",
     endereco: "lusometro.pt/hospitais",
@@ -248,8 +248,8 @@ export function cartaoServicos(): CartaoPartilha | null {
   const concelhos = new Set(d.pontos.map((p) => p.c)).size;
   const insular = d.pontos.some((p) => regiaoDoConcelho(p.c) !== "continente");
   return {
-    titulo: "Onde tratar de assuntos com o Estado",
-    subtitulo: `As Lojas do Cidadão e os Espaços Cidadão ${insular ? "do país" : "do continente"}, na rede publicada pela Agência para a Reforma Tecnológica do Estado.`,
+    titulo: "Lojas do Cidadão e Espaços Cidadão",
+    subtitulo: `Balcões ${insular ? "do país" : "do continente"}, na rede publicada pela Agência para a Reforma Tecnológica do Estado.`,
     fonte: `Fonte: ${d.fonte}`,
     endereco: "lusometro.pt/servicos-publicos",
     ficheiro: "lojas-e-espacos-cidadao",
@@ -259,7 +259,7 @@ export function cartaoServicos(): CartaoPartilha | null {
       legenda: [{ cor: "#1764f2", rotulo: "Loja do Cidadão" }, { cor: "#0e9384", rotulo: "Espaço Cidadão" }],
       lado: [
         { rotulo: "Lojas do Cidadão", valor: n0(lojas), detalhe: "Vários serviços públicos no mesmo espaço" },
-        { rotulo: "Espaços Cidadão", valor: n0(espacos), detalhe: "Balcões de atendimento assistido, muitas vezes nas juntas e câmaras" },
+        { rotulo: "Espaços Cidadão", valor: n0(espacos), detalhe: "Balcões de atendimento assistido, muitos em juntas de freguesia e câmaras" },
         { rotulo: "Concelhos", valor: n0(concelhos), detalhe: "Com pelo menos uma Loja ou um Espaço Cidadão" },
       ],
     },
@@ -288,7 +288,7 @@ export function cartaoAlojamento(): CartaoPartilha | null {
   const top: ItemBarra[] = Object.values(d.concelhos).sort((a, b) => b.n - a.n || compararNomes(a.nome, b.nome)).slice(0, 12).map((c) => ({ nome: c.nome, valor: c.n, texto: n0(c.n) }));
   return {
     titulo: "O alojamento local em Portugal",
-    subtitulo: `As casas registadas para turistas no Registo Nacional de Alojamento Local, a ${d.ultimo_registo.split("-").reverse().join("/")}.`,
+    subtitulo: `Alojamentos registados no Registo Nacional de Alojamento Local, a ${d.ultimo_registo.split("-").reverse().join("/")}.`,
     fonte: "Fonte: Turismo de Portugal, Registo Nacional de Alojamento Local",
     endereco: "lusometro.pt/alojamento-local",
     ficheiro: `alojamento-local-${d.ultimo_registo}`,
@@ -297,10 +297,10 @@ export function cartaoAlojamento(): CartaoPartilha | null {
       partes: [
         { tipo: "numeros", colunas: 3, itens: [
           { rotulo: "Registos", valor: n0(d.total), detalhe: "Alojamentos locais registados" },
-          { rotulo: "Capacidade", valor: n0(d.utentes), sufixo: "utentes", detalhe: "Quantas pessoas podem acolher" },
+          { rotulo: "Capacidade", valor: n0(d.utentes), sufixo: "utentes", detalhe: "Capacidade, em número de hóspedes" },
           { rotulo: "Freguesias", valor: n0(d.freguesias_com_al), detalhe: "Com pelo menos um alojamento local" },
         ] },
-        { tipo: "barras", coluna: "Os concelhos com mais registos", itens: top },
+        { tipo: "barras", coluna: "Concelhos com mais registos", itens: top },
       ],
     },
   };

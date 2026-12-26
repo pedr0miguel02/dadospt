@@ -114,7 +114,7 @@ export function AnoHidrologico({ pontos, bacias }: { pontos: PontoAno[]; bacias:
         viewBox={`0 0 ${L} ${A}`}
         className="ab-ano-svg"
         role="img"
-        aria-label={`Percentagem armazenada em ${nomeEscolha}, semana a semana, nos anos hidrológicos ${anos.map(rotulo).join(" e ")}.${ultimo ? ` No boletim de ${dataCurta(ultimo.data)}: ${numero(ultimo.v ?? 0, 0)} %.` : ""}`}
+        aria-label={`Percentagem armazenada em ${nomeEscolha}, por semana, nos anos hidrológicos ${anos.map(rotulo).join(" e ")}.${ultimo ? ` No boletim de ${dataCurta(ultimo.data)}: ${numero(ultimo.v ?? 0, 0)} %.` : ""}`}
         onPointerMove={mover}
         onPointerLeave={() => setFoco(null)}
       >
@@ -156,7 +156,7 @@ export function AnoHidrologico({ pontos, bacias }: { pontos: PontoAno[]; bacias:
             {doOutro && doOutro.v !== null && <>; {dataCurta(doOutro.data)}: {numero(doOutro.v, 0)}{" "}%</>}
           </>
         ) : ultimo && ultimo.v !== null ? (
-          <><b>{dataCurta(ultimo.data)}</b>: {numero(ultimo.v, 0)}{" "}% em {nomeEscolha}. Passe ou toque no gráfico para ver cada semana.</>
+          <><b>{dataCurta(ultimo.data)}</b>: {numero(ultimo.v, 0)}{" "}% em {nomeEscolha}. Passe o rato ou toque no gráfico para ver cada semana.</>
         ) : (
           <>Sem dados de {nomeEscolha} no ano atual.</>
         )}

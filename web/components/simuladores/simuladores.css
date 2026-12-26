@@ -162,6 +162,7 @@
 }
 .sim-grande .unidade { font-size: 1.6rem; font-weight: 600; }
 .sim-grande-nota { font-size: 0.92rem; color: var(--tinta-2); line-height: 1.5; }
+.sim-rotulo:has(+ .sim-grande) { margin-bottom: 5px; }
 .sim-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; }
 .sim-numeros > div { display: grid; gap: 4px; align-content: start; padding-top: 10px; border-top: 1px solid var(--linha); }
 .sim-numeros dt { font-size: 0.8rem; color: var(--tinta-3); }
@@ -287,7 +288,7 @@
 .sim-bloco-destaque strong { font-size: clamp(1.802rem, 3.392vw, 2.332rem); font-weight: 620; line-height: 1.15; color: var(--marca); }
 .sim-bloco-destaque .sim-ir-simulador { justify-self: start; margin-top: 4px; }
 .sim-bloco-tabela { grid-column: 1 / -1; min-width: 0; overflow-x: auto; }
-@media (max-width: 560px) { .sim-bloco { padding: 16px; } .sim-bloco-tabela .sim-folha { font-size: 0.86rem; } }
+@media (max-width: 560px) { .sim-bloco { padding: 16px; } .sim-bloco-tabela .sim-folha { font-size: 0.8rem; } .sim-bloco-tabela .sim-folha td, .sim-bloco-tabela .sim-folha thead th + th { padding-left: 8px; } }
 
 /* Para onde vai o dinheiro: azuis para quem trabalha, laranjas para o Estado */
 .pagina-sim { --din-conta: #1764f2; --din-cartao: #8fa6ea; --din-outros: #6f7a96; --din-irs: #b23a26; --din-ss: #f2593d; --din-ss-empresa: #f2a48e; }
@@ -415,7 +416,28 @@
 @media (max-width: 560px) {
   .sim-campos, .sim-resultado { padding: 18px; }
   .sim-numeros { grid-template-columns: minmax(0, 1fr); }
-  .sim-tabela th, .sim-tabela td { padding: 8px 10px; }
+  /* No telemóvel, os cabeçalhos partem em linhas e as margens encolhem, para a tabela caber sem deslizar */
+  .sim-tabela { font-size: 0.86rem; }
+  .sim-tabela th, .sim-tabela td { padding: 8px 6px; }
+  .sim-tabela th:first-child, .sim-tabela td:first-child { padding-left: 12px; }
+  .sim-tabela th:last-child, .sim-tabela td:last-child { padding-right: 12px; }
+  .sim-tabela thead th { font-size: 0.76rem; line-height: 1.25; white-space: normal; vertical-align: bottom; }
+  .sim-tabela .sim-so-largo { display: none; }
+  .sim-tabela.sim-justa { font-size: 0.8rem; }
+  .sim-tabela.sim-justa th, .sim-tabela.sim-justa td { padding-inline: 4px; }
+  .sim-tabela.sim-justa :is(th, td):first-child { padding-left: 12px; }
+  .sim-tabela.sim-justa :is(th, td):last-child { padding-right: 12px; }
+  .sim-tabela .sim-etiqueta { display: block; width: fit-content; margin: 0; padding: 0; background: none; font-size: 0.7rem; line-height: 1.2; white-space: normal; }
+  /* Três valores por linha com nomes compridos: o nome fica por cima e os valores por baixo, a toda a largura */
+  .sim-empilhada, .sim-empilhada :is(thead, tbody) { display: block; }
+  .sim-empilhada tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 8px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .sim-tabela.sim-empilhada tr { padding-inline: 14px; }
+  .sim-empilhada tbody tr:last-child { border-bottom: 0; }
+  .sim-tabela.sim-empilhada tr > :is(th, td), .sim-bloco-tabela .sim-folha.sim-empilhada tr > :is(th, td) { padding: 0; border: 0; text-align: left; }
+  .sim-empilhada tr > :first-child { grid-column: 1 / -1; white-space: normal; }
+  .sim-empilhada thead tr > :first-child { display: none; }
+  .sim-tabela.iuc-grelha th[scope="row"] { min-width: 5.4em; white-space: normal; }
+  .sim-tabela.iuc-grelha td { padding-inline: 5px; }
   .sim-tabela td.sim-barra-celula { display: none; }
   .sim-tabela th.sim-barra-celula { display: none; }
 }

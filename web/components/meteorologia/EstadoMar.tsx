@@ -5,6 +5,7 @@
  * desenhada com a altura prevista (a mesma escala em todos), o período, a direção da ondulação e a temperatura
  * da água. Escolhe-se o dia (hoje e os dois seguintes).
  */
+import { aPartirDe, useDesdeHoje } from "@/lib/useDesdeHoje";
 import { useEffect, useRef, useState } from "react";
 
 import { Seletor } from "@/components/Seletor";
@@ -41,8 +42,10 @@ function Onda({ altura, periodo }: { altura: number; periodo: number | null }) {
   );
 }
 
-export function EstadoMar({ datas, locais, valores }: { datas: string[]; locais: LocalTempo[]; valores: Record<string, DiaMar[]> }) {
-  const [k, setK] = useState(0);
+export function EstadoMar({ datas: datasLidas, locais, valores: valoresLidos }: { datas: string[]; locais: LocalTempo[]; valores: Record<string, DiaMar[]> }) {
+  const { datas, valores } = aPartirDe(datasLidas, valoresLidos, useDesdeHoje(datasLidas));
+  const [escolhido, setK] = useState(0);
+  const k = Math.min(escolhido, datas.length - 1);
   // As ondas só se mexem enquanto a secção está à vista
   const raiz = useRef<HTMLDivElement>(null);
   const [visivel, setVisivel] = useState(false);

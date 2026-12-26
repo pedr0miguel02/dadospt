@@ -59,7 +59,7 @@ export function BolhasMudanca({ itens, formatar, rotulo }: { itens: Mudou[]; for
     <div className="bm" ref={caixa}>
       <p className="mc-quadro" aria-live="polite">
         {a ? <><b>{a.m.nome}</b><span>{a.m.onde && <>{a.m.onde}. </>}De {formatar(a.m.antes)} para {formatar(a.m.agora)}, {variacao(a)}.</span></>
-          : <span>Cada bolha é uma rubrica: à direita as que subiram, à esquerda as que desceram. Quanto maior, mais dinheiro mudou.</span>}
+          : <span>Cada círculo é uma rubrica: à direita as que aumentaram e à esquerda as que diminuíram. Quanto maior o círculo, maior a variação em euros.</span>}
       </p>
       <svg width={largura} height={altura + 26} viewBox={`0 0 ${largura} ${altura + 26}`} role="group" aria-label={rotulo} onPointerLeave={() => setAtiva(null)}>
         {MARCAS.filter((p) => largura > 560 || [-100, 0, 50, 200].includes(p)).map((p) => (

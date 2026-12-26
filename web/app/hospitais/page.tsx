@@ -14,8 +14,8 @@ import "./hospitais.css";
 import { cartaoHospitais } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "Hospitais do SNS perto de si",
-  description: "Os hospitais e as unidades locais de saúde do SNS no mapa, os mais perto de si e como está cada um: consultas e cirurgias dentro do prazo, dias antes da cirurgia, cirurgias em ambulatório e ocupação do internamento.",
+  title: "Hospitais do SNS: consultas, cirurgias e internamento",
+  description: "Mapa dos hospitais e unidades locais de saúde do SNS, com as consultas e cirurgias dentro do prazo, o tempo de espera antes da cirurgia, as cirurgias em ambulatório e a ocupação do internamento.",
   alternates: { canonical: "/hospitais" },
 };
 
@@ -37,14 +37,14 @@ export default function PaginaHospitais() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="hospitais" tamanho={72} classe="tema-icone" />
-          <h1>Hospitais do SNS perto de si</h1>
-          <p className="tema-resumo">O que faz e como está cada um dos {d.instituicoes.length} hospitais e unidades locais de saúde do Serviço Nacional de Saúde no Continente.</p>
+          <h1>Hospitais do SNS</h1>
+          <p className="tema-resumo">Atividade e indicadores de cada um dos {d.instituicoes.length} hospitais e unidades locais de saúde do Serviço Nacional de Saúde no continente.</p>
           <p className="hs-nota">
             {periodos.length === 1 ? `Dados de ${periodoLongo(periodos[0], "mensal")}` : "Dados do mês mais recente de cada indicador"}, verificados a {dataHora(d.atualizado)}.
             <Info sobre="os dados">
-              Os tempos máximos de resposta garantidos são os prazos que a lei fixa para cada tipo de consulta e de cirurgia, conforme a
+              Os tempos máximos de resposta garantidos são os prazos legais para cada tipo de consulta e de cirurgia, conforme a
               prioridade. As unidades locais de saúde juntam os hospitais e os centros de saúde de uma região; os indicadores são os
-              dos seus hospitais. Os Açores e a Madeira têm serviços regionais de saúde e não entram.
+              dos seus hospitais. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos.
             </Info>
           </p>
         </header>

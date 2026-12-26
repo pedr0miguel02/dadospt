@@ -106,7 +106,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
             onMudar={setValor}
             unidade={sentido === "escudos" ? "$" : "€"}
             maximo={sentido === "escudos" ? 2e14 : 1e12}
-            info={sentido === "escudos" ? "Pode escrever à maneira antiga, com o cifrão no lugar da vírgula: 1.000$50." : undefined}
+            info={sentido === "escudos" ? "Pode usar a notação antiga, com o cifrão no lugar da vírgula: 1.000$50." : undefined}
           />
           <div className="sim-campo">
             <span className="sim-rotulo" id="sim-atalhos-rotulo">Atalhos</span>
@@ -159,7 +159,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
               </div>
               {voltaDiferente && volta && (
                 <p className="sim-aviso">
-                  Por causa dos arredondamentos, converter de volta não dá exatamente o valor de partida:{" "}
+                  Por causa dos arredondamentos, a conversão inversa pode não resultar exatamente no valor inicial:{" "}
                   {para(conta.arredondado)} {sentido === "escudos" ? "equivalem a" : "são"} {sentido === "escudos" ? escudo(volta.arredondado) : `${numero(volta.arredondado, 2)}\u00a0€`}.
                 </p>
               )}
@@ -169,7 +169,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
       </section>
 
       <section className="sim-secao" aria-labelledby="sim-regras">
-        <h2 id="sim-regras">Como se chega a este valor</h2>
+        <h2 id="sim-regras">Método de cálculo</h2>
         <div className="sim-notas-texto">
           <p>
             Desde 1 de janeiro de 1999, um euro vale exatamente 200,482 escudos. A taxa foi fixada de forma irrevogável pelo{" "}
@@ -179,7 +179,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
           <ul>
             <li>De escudos para euros, divide-se por 200,482; de euros para escudos, multiplica-se por 200,482.</li>
             <li>
-              A taxa usa-se com os seis algarismos, sem arredondar nem cortar casas, e não se usa a taxa inversa (1 escudo
+              A taxa é aplicada com os seis algarismos, sem arredondamentos, e não se usa a taxa inversa (1 escudo
               = 0,00498798 €), que daria resultados diferentes. O resultado arredonda-se ao cêntimo (ou ao centavo) mais próximo;
               exatamente a meio, arredonda-se para cima. São as regras do{" "}
               <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:31997R1103">Regulamento (CE) n.º 1103/97 do Conselho</a>{" "}
@@ -191,12 +191,11 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
           <p>
             As notas e moedas de euro começaram a circular a 1 de janeiro de 2002. As moedas de escudo puderam ser trocadas no
             Banco de Portugal até 31 de dezembro de 2002 e as últimas notas, da série «Descobrimentos», até 28 de fevereiro de
-            2022. Hoje já não se podem trocar.
+            2022. Atualmente já não podem ser trocadas.
           </p>
-          <h3>E quanto valem hoje?</h3>
+          <h3>Valor atual, com a inflação</h3>
           <p>
-            A conversão não tem em conta a inflação: os preços subiram desde 2001, por isso {escudo(1000)} compravam nessa altura
-            bem mais do que {numero(1000 / ESCUDOS_POR_EURO, 2)} € compram hoje.{" "}
+            A conversão não tem em conta a inflação: os preços subiram desde 2001, por isso {escudo(1000)} permitiam comprar, nessa altura, mais do que {numero(1000 / ESCUDOS_POR_EURO, 2)} € permitem comprar hoje.{" "}
             {ligacaoInflacao ? (
               <>Para atualizar um montante de 2000 ou 2001, use o <Link href={ligacaoInflacao}>simulador do poder de compra</Link>, que aceita valores em escudos.</>
             ) : null}

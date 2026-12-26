@@ -12,7 +12,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoBeneficios } from "@/lib/cartoes/dinheiro";
 import { dadosBeneficios } from "@/lib/dinheiroPublico";
-import { euros } from "@/lib/euros";
+import { euros, porExtenso } from "@/lib/euros";
 import { dataLonga } from "@/lib/periodos";
 
 import "@/components/graficos/graficos.css";
@@ -20,7 +20,7 @@ import "@/components/dinheiro/dinheiro.css";
 
 export const metadata: Metadata = {
   title: "Benefícios fiscais das empresas e de outras entidades",
-  description: "Quanto deixam de pagar as empresas, associações e entidades públicas em cada imposto, com que benefícios e quais as maiores beneficiárias, segundo a Autoridade Tributária.",
+  description: "Imposto que empresas, associações e entidades públicas deixam de pagar em cada ano, por tipo de benefício, e entidades com os valores mais altos, segundo a Autoridade Tributária.",
   alternates: { canonical: "/beneficios-fiscais" },
 };
 
@@ -39,26 +39,26 @@ export default function BeneficiosFiscais() {
             <IconeTema tema="beneficios-fiscais" tamanho={72} classe="tema-icone" />
             <h1>Benefícios fiscais</h1>
             <p className="tema-resumo">
-              Em {d.ano}, {d.n.toLocaleString("pt-PT", { useGrouping: "always" })} empresas, associações e outras entidades deixaram de pagar {euros(d.total)} de imposto.
+              Em {d.ano}, {d.n.toLocaleString("pt-PT", { useGrouping: "always" })} empresas, associações e outras entidades deixaram de pagar {porExtenso(euros(d.total))} de imposto.
               <Info sobre="estes valores">
-                A Autoridade Tributária publica todos os anos o benefício de cada pessoa coletiva em cada imposto. As pessoas singulares não entram nesta lista. Os benefícios por tipo vêm de um segundo quadro da mesma publicação; no IRC, os totais dos dois quadros diferem ligeiramente.
+                A Autoridade Tributária publica todos os anos o benefício de cada pessoa coletiva em cada imposto. A lista não inclui pessoas singulares. Os benefícios por tipo constam de um segundo quadro da mesma publicação; no IRC, os totais dos dois quadros diferem ligeiramente.
               </Info>
             </p>
           </header>
         </div>
         <section aria-labelledby="bnf-blocos">
-          <TituloSeccao id="bnf-blocos" ler={<>Cada cor é um imposto e cada retângulo uma razão para pagar menos. A área é o dinheiro que deixou de ser cobrado.</>}>Em que impostos e porquê</TituloSeccao>
+          <TituloSeccao id="bnf-blocos" ler={<>Cada cor é um imposto e cada retângulo é um tipo de benefício. A área é o valor de imposto não cobrado.</>}>Benefícios por imposto e tipo</TituloSeccao>
           <BlocosBeneficios dados={d} />
         </section>
         <section aria-labelledby="bnf-conc">
-          <TituloSeccao id="bnf-conc" ler={<>São cem quadradinhos, que valem todo o dinheiro. As cores separam as que recebem mais das outras: se poucas entidades ocupam muitos quadradinhos, o dinheiro está concentrado nelas.</>}>Como se repartem</TituloSeccao>
-          <Concentracao partes={d.concentracao} total={d.n} frase="As 100 maiores beneficiárias ficam com {p} do valor." />
+          <TituloSeccao id="bnf-conc" ler={<>Os cem quadrados representam o valor total. As cores distinguem as entidades com os valores mais altos das restantes: quanto mais quadrados ocupam poucas entidades, maior a concentração.</>}>Concentração dos benefícios</TituloSeccao>
+          <Concentracao partes={d.concentracao} total={d.n} frase="As 100 maiores beneficiárias representam {p} do valor." />
         </section>
         <section aria-labelledby="bnf-procura">
-          <TituloSeccao id="bnf-procura" ler={<>Cada barra é uma entidade e o comprimento é o imposto que deixou de pagar nesse ano.</>}>Quem mais beneficia</TituloSeccao>
+          <TituloSeccao id="bnf-procura" ler={<>Cada barra é uma entidade e o comprimento é o imposto que deixou de pagar nesse ano.</>}>Entidades com os maiores benefícios</TituloSeccao>
           <ProcurarNome ficheiro="beneficios-lista.json" exemplo="Nome da empresa ou associação" unidade={["imposto", "impostos"]} nomes={d.nomes} principal="O maior" />
         </section>
-        <p className="parlamento-nota nota-fim">Fonte: Autoridade Tributária e Aduaneira, <a href={d.pagina}>benefícios fiscais das pessoas coletivas</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. O dinheiro entregue pelo Estado está nos <Link href="/apoios-publicos">apoios públicos</Link>.</p>
+        <p className="parlamento-nota nota-fim">Fonte: Autoridade Tributária e Aduaneira, <a href={d.pagina}>benefícios fiscais das pessoas coletivas</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Os valores entregues pelo Estado estão nos <Link href="/apoios-publicos">apoios públicos</Link>.</p>
       </div>
     </Pagina>
   );

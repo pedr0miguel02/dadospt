@@ -83,7 +83,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
     const ganhos = r.final - r.investido;
     const partes: Visual[] = [{
       tipo: "manchete",
-      rotulo: objetivo === "mensal" ? `Para chegar a ${euros(meta ?? 0)}${metaHoje ? " de hoje" : ""} em ${anos} anos, tenho de pôr por mês` : `Ao fim de ${anos} ${anos === 1 ? "ano" : "anos"}, terei`,
+      rotulo: objetivo === "mensal" ? `Para chegar a ${euros(meta ?? 0)}${metaHoje ? " de hoje" : ""} em ${anos} anos, é necessário investir por mês` : `Ao fim de ${anos} ${anos === 1 ? "ano" : "anos"}, o valor é`,
       valor: numero(Math.round(objetivo === "mensal" ? precisa ?? 0 : r.final), 0),
       sufixo: "€",
       frase: objetivo === "mensal" ? `No fim, ${euros(r.final)}, ou **${euros(r.real)}** em euros de hoje.` : `Em euros de hoje, com ${taxaTxt(inflacaoEsc ?? 0, 1)} de inflação por ano: **${euros(r.real)}**.`,
@@ -98,7 +98,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
         titulo: "O que o dinheiro rendeu, antes de custos e impostos",
         partes: [
           { rotulo: "O que investi", valor: r.investido, cor: "#1764f2" },
-          { rotulo: "Ganhos que ficam", valor: ganhos, cor: "#0e9384" },
+          { rotulo: "Ganhos líquidos", valor: ganhos, cor: "#0e9384" },
           { rotulo: "Comissões", valor: r.comissoes, cor: "#f2a48e" },
           { rotulo: "Impostos", valor: r.impostos, cor: "#b23a26" },
         ].filter((f) => f.valor > 0.5).map((f, _i, todas) => {
@@ -111,7 +111,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
     if (comparacao.length > 1) {
       partes.push({
         tipo: "barras",
-        coluna: "O mesmo dinheiro noutros sítios: o valor no fim, em euros de hoje",
+        coluna: "Comparação com outras aplicações: valor final, em euros de hoje",
         itens: comparacao.map((l) => ({ nome: l.nome, valor: l.r.real, texto: euros(l.r.real), cor: l.minha ? "#1764f2" : "#8fa6ea", realce: !!l.minha })),
       });
     }
@@ -124,7 +124,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
       { nome: "Na conta à ordem, sem juros", e: { ...entrada, taxa: 0, comissao: 0 } },
       ...(depositos ? [{ nome: `Depósito a prazo (${taxaTxt(depositos.valor)})`, e: { ...entrada, taxa: depositos.valor, comissao: 0, imposto: 28, quando: "anual" as const } }] : []),
       ...(ot ? [{ nome: `Obrigações do Tesouro (${taxaTxt(ot.valor)})`, e: { ...entrada, taxa: ot.valor, comissao: 0, imposto: 28, quando: "anual" as const } }] : []),
-      { nome: "A minha simulação", e: entrada, minha: true },
+      { nome: "Esta simulação", e: entrada, minha: true },
     ];
     return linhas.map((l) => ({ ...l, r: simularInvestimento(l.e) }));
   }, [JSON.stringify(entrada)]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -138,13 +138,13 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
         </header>
         <div className="sim-campos">
           <Seletor
-            legenda="Quero saber"
-            opcoes={[{ valor: "valor", rotulo: "Quanto vou ter" }, { valor: "mensal", rotulo: "Quanto pôr por mês" }]}
+            legenda="Calcular"
+            opcoes={[{ valor: "valor", rotulo: "Valor final" }, { valor: "mensal", rotulo: "Entrega mensal" }]}
             valor={objetivo}
             onMudar={(v) => setObjetivo(v as Objetivo)}
           />
           <div className="sim-campo">
-            <span className="sim-rotulo" id="inv-exemplos">Começar por</span>
+            <span className="sim-rotulo" id="inv-exemplos">Exemplos</span>
             <div className="sim-atalhos" role="group" aria-labelledby="inv-exemplos">
               {exemplos.map((x) => (
                 <button key={x.nome} type="button" aria-pressed={notaExemplo !== undefined && exemplo === x.nome} onClick={() => usar(x)}>{x.nome}</button>
@@ -157,16 +157,16 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
             {objetivo === "valor" ? (
               <CampoValor rotulo="Entrega por mês" valor={mensal} onMudar={setMensal} unidade="€" casas={0} maximo={1e7} />
             ) : (
-              <CampoValor rotulo="Quero chegar a" valor={meta} onMudar={setMeta} unidade="€" casas={0} maximo={1e10} />
+              <CampoValor rotulo="Objetivo" valor={meta} onMudar={setMeta} unidade="€" casas={0} maximo={1e10} />
             )}
           </div>
           {objetivo === "mensal" && (
             <Seletor
-              legenda="Esse valor é"
+              legenda="O valor está em"
               opcoes={[{ valor: "hoje", rotulo: "Em euros de hoje" }, { valor: "fim", rotulo: "Em euros do fim" }]}
               valor={metaHoje ? "hoje" : "fim"}
               onMudar={(v) => setMetaHoje(v === "hoje")}
-              info="«Em euros de hoje»: o valor com o poder de compra de hoje (a conta junta a inflação dos anos que faltam). «Em euros do fim»: o número que estará na conta no fim, sem contar a inflação."
+              info="«Em euros de hoje»: o valor com o poder de compra atual (o cálculo inclui a inflação até ao fim do prazo). «Em euros do fim»: o montante nominal no fim do prazo, sem ajuste à inflação."
             />
           )}
           <div className="sim-linha">
@@ -185,7 +185,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
               unidade="% ao ano"
               casas={1}
               maximo={50}
-              info="Quanto sobem as entregas mensais em cada ano (por exemplo, ao ritmo dos salários ou da inflação). Com 0, ficam iguais."
+              info="Aumento das entregas mensais em cada ano (por exemplo, ao ritmo dos salários ou da inflação). Com 0, ficam iguais."
             />
           </div>
           <fieldset className="dia-grupo">
@@ -227,7 +227,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
                 unidade="% ao ano"
                 casas={1}
                 maximo={50}
-                info={inflacao ? `Começa na inflação média dos últimos 12 meses publicada pelo INE (${inflacao.periodo}: ${numero(inflacao.valor, 1)} %). O objetivo do Banco Central Europeu é 2 % a médio prazo.` : "O objetivo do Banco Central Europeu é 2 % a médio prazo."}
+                info={inflacao ? `O valor inicial é a inflação média dos últimos 12 meses publicada pelo INE (${inflacao.periodo}: ${numero(inflacao.valor, 1)} %). O objetivo do Banco Central Europeu é 2 % a médio prazo.` : "O objetivo do Banco Central Europeu é 2 % a médio prazo."}
               />
             </div>
             <Seletor
@@ -235,7 +235,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
               opcoes={[{ valor: "anual", rotulo: "Todos os anos" }, { valor: "fim", rotulo: "Só no fim" }]}
               valor={quando}
               onMudar={(v) => setQuando(v as QuandoImposto)}
-              info="Os juros dos depósitos e os cupões das obrigações pagam imposto todos os anos, quando se recebem: o imposto sai antes de render mais. Nos fundos de acumulação e nas ações, só se paga ao vender, no fim: o dinheiro do imposto continua a render até lá."
+              info="Os juros dos depósitos e os cupões das obrigações pagam imposto todos os anos, quando se recebem: o valor do imposto deixa de render. Nos fundos de acumulação e nas ações, o imposto só é pago na venda, no fim: até lá, esse valor continua a render."
             />
           </fieldset>
         </div>
@@ -245,11 +245,11 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
           {!valido ? (
             <p className="sim-frase">Escreva os montantes e o prazo para ver o resultado.</p>
           ) : objetivo === "mensal" && precisa === null ? (
-            <p className="sim-frase">Com estes valores, não se chega a esse objetivo.</p>
+            <p className="sim-frase">Com estes valores, o objetivo não é atingido.</p>
           ) : (
             <>
               <p className="sim-frase">
-                {objetivo === "mensal" ? <>Para chegar a <strong>{euros(meta ?? 0)}</strong>{metaHoje ? " de hoje" : ""} em {anos} anos, tenho de pôr por mês</> : <>Ao fim de {anos} {anos === 1 ? "ano" : "anos"}, terei</>}
+                {objetivo === "mensal" ? <>Para chegar a <strong>{euros(meta ?? 0)}</strong>{metaHoje ? " de hoje" : ""} em {anos} anos, é necessário investir por mês</> : <>Ao fim de {anos} {anos === 1 ? "ano" : "anos"}, o valor é</>}
               </p>
               <p className="sim-grande">
                 <span className="numero">{numero(Math.round(grande), 0)}</span>
@@ -270,7 +270,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
                 {inflacaoEsc ? <>, ou {taxaTxt(((1 + r.taxaLiquida / 100) / (1 + (inflacaoEsc ?? 0) / 100) - 1) * 100)} acima da inflação</> : null}.
                 {duplica && duplica < 200 ? <> A este ritmo, o dinheiro duplica em {numero(duplica, 1)} anos.</> : null}
                 <Info sobre="a rentabilidade líquida">
-                  A taxa anual constante que, com as mesmas entregas, daria o mesmo valor final: já conta as comissões e os impostos.
+                  A taxa anual constante que, com as mesmas entregas, daria o mesmo valor final: inclui as comissões e os impostos.
                   O tempo para duplicar é o de um montante aplicado de uma vez a essa taxa.
                 </Info>
               </p>
@@ -282,21 +282,21 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
       {valido && (objetivo === "valor" || precisa !== null) && r.anos.length > 1 && (
         <>
           <section className="sim-secao" aria-labelledby="inv-grafico">
-            <h2 id="inv-grafico">Como cresce<Info rotulo="Como se lê este gráfico"><Ler>A parte cinzenta é o dinheiro que vai pondo de lado e a azul o que ele rende. A linha a tracejado é o que isso valerá em dinheiro de hoje, já sem a subida dos preços.</Ler></Info></h2>
-            <p className="sim-sub">O que investi e o que ganhei em cada ano, já sem as comissões; a linha é o valor em euros de hoje.</p>
+            <h2 id="inv-grafico">Evolução do investimento<Info rotulo="Como se lê este gráfico"><Ler>A parte cinzenta é o montante investido e a azul são os ganhos. A linha a tracejado é o valor em euros de hoje, descontada a inflação.</Ler></Info></h2>
+            <p className="sim-sub">Montante investido e ganhos em cada ano, depois das comissões. A linha é o valor em euros de hoje.</p>
             <GraficoCrescimento anos={r.anos} />
           </section>
           <section className="sim-secao" aria-labelledby="inv-comparar">
-            <h2 id="inv-comparar">O mesmo dinheiro noutros sítios<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um sítio onde pôr o mesmo dinheiro e o comprimento é o que lá teria no fim, em euros de hoje. O traço é o que pôs: se a barra não lhe chega, a inflação tirou mais do que os juros deram.</Ler></Info></h2>
+            <h2 id="inv-comparar">Comparação com outras aplicações<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é uma aplicação e o comprimento é o valor final, em euros de hoje. O traço é o montante investido: se a barra não o atinge, a inflação foi superior ao rendimento.</Ler></Info></h2>
             <p className="sim-sub">
               Com as mesmas entregas e o mesmo prazo, o valor no fim em euros de hoje. Nos depósitos e nas obrigações, com o juro mais
               recente do Banco de Portugal durante todo o prazo e 28 % de imposto todos os anos. O traço é o que se investiu, também em
-              euros de hoje (cada entrega com o poder de compra do mês em que se fez).
+              euros de hoje (cada entrega com o poder de compra do mês em que foi feita).
             </p>
             <BarrasComparacao linhas={comparacao.map((l) => ({ nome: l.nome, valor: l.r.real, investido: l.r.investidoReal, minha: !!l.minha }))} />
           </section>
           <section className="sim-secao" aria-labelledby="inv-tabela">
-            <h2 id="inv-tabela">Ano a ano</h2>
+            <h2 id="inv-tabela">Evolução anual</h2>
             <div className="sim-tabela-caixa inv-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
               <table className="sim-tabela">
                 <thead>
@@ -304,8 +304,8 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
                     <th scope="col">Ano</th>
                     <th scope="col">Investido</th>
                     <th scope="col">Juros</th>
-                    <th scope="col">Comissões</th>
-                    <th scope="col">Impostos</th>
+                    <th scope="col" className="sim-so-largo">Comissões</th>
+                    <th scope="col" className="sim-so-largo">Impostos</th>
                     <th scope="col">Valor</th>
                     <th scope="col">Em euros de hoje</th>
                   </tr>
@@ -316,8 +316,8 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
                       <th scope="row">{a.ano}</th>
                       <td>{euros(a.investido)}</td>
                       <td>{euros(a.juros)}</td>
-                      <td>{a.comissoes ? euros(a.comissoes) : "—"}</td>
-                      <td>{a.impostos ? euros(a.impostos) : "—"}</td>
+                      <td className="sim-so-largo">{a.comissoes ? euros(a.comissoes) : "—"}</td>
+                      <td className="sim-so-largo">{a.impostos ? euros(a.impostos) : "—"}</td>
                       <td>{euros(a.saldo)}</td>
                       <td>{euros(a.real)}</td>
                     </tr>
@@ -372,7 +372,7 @@ function GraficoCrescimento({ anos }: { anos: AnoInvestimento[] }) {
   const passoAnos = n <= 12 ? 1 : n <= 30 ? 5 : 10;
   return (
     <figure className="inv-grafico" ref={figura}>
-      <svg ref={caixa} viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Valor ano a ano: de ${euros(anos[0].saldo)} a ${euros(anos[n].saldo)} ao fim de ${anos[n].ano} anos, dos quais ${euros(anos[n].investido)} investidos.`} onPointerMove={mover} onPointerLeave={() => setAqui(null)}>
+      <svg ref={caixa} viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Valor em cada ano: de ${euros(anos[0].saldo)} a ${euros(anos[n].saldo)} ao fim de ${anos[n].ano} anos, dos quais ${euros(anos[n].investido)} investidos.`} onPointerMove={mover} onPointerLeave={() => setAqui(null)}>
         {marcas.map((v) => (
           <g key={v}>
             <line className="inv-grelha" x1={m.e} x2={L - m.d} y1={y(v)} y2={y(v)} />
@@ -425,11 +425,11 @@ function BarrasComparacao({ linhas }: { linhas: { nome: string; valor: number; i
           </span>
           <span className="inv-barra-valor">
             {euros(l.valor)}
-            <small>{l.valor >= l.investido ? "ganha à inflação" : "perde para a inflação"}</small>
+            <small>{l.valor >= l.investido ? "acima da inflação" : "abaixo da inflação"}</small>
           </span>
         </div>
       ))}
-      <p className="sim-ajuda"><span className="inv-traco" aria-hidden="true" /> o que se investiu, em euros de hoje. Abaixo dele, a inflação tira mais do que os juros dão.</p>
+      <p className="sim-ajuda"><span className="inv-traco" aria-hidden="true" /> o que se investiu, em euros de hoje. Abaixo dele, a inflação é superior ao rendimento.</p>
     </div>
   );
 }

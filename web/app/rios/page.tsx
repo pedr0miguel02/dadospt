@@ -20,8 +20,8 @@ import "../parlamento/parlamento.css";
 import "./rios.css";
 
 export const metadata: Metadata = {
-  title: "Os rios de Portugal: bacias, ribeiras, lagoas e o caminho da água até ao mar",
-  description: "Siga uma gota de chuva de qualquer sítio do continente até ao mar. As bacias hidrográficas, os maiores rios da nascente à foz, as lagoas e albufeiras à mesma escala, a água guardada esta semana e o estado ecológico de cada rio.",
+  title: "Rios de Portugal: bacias hidrográficas, lagoas e percurso da água",
+  description: "Percurso da água de qualquer ponto do continente até ao mar, bacias hidrográficas, maiores rios, lagoas e albufeiras, água armazenada e estado ecológico de cada rio.",
   alternates: { canonical: "/rios" },
 };
 
@@ -40,18 +40,16 @@ export default async function PaginaRios() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="rios" tamanho={72} classe="tema-icone" />
-          <h1>Os rios de Portugal</h1>
-          <p className="tema-resumo">
-            Rios, ribeiras, lagoas e albufeiras do continente, e o caminho da água até ao mar.
-            <Info sobre="estes dados">A rede de rios, os nomes, as bacias, as lagoas e o estado das águas são os da Agência Portuguesa do Ambiente. A rede só muda quando a Agência a corrige. A água guardada nas albufeiras atualiza-se todas as semanas, com o boletim oficial. Nas ilhas, as ribeiras são curtas e não fazem parte desta rede.</Info>
+          <h1>Rios e bacias hidrográficas</h1>
+          <p className="tema-resumo">Rios, ribeiras, lagoas e albufeiras do continente, e percurso da água até ao mar. <Info sobre="estes dados">A rede de rios, os nomes, as bacias, as lagoas e o estado das águas são os da Agência Portuguesa do Ambiente. A rede só é alterada quando a Agência a corrige. A água armazenada nas albufeiras é atualizada todas as semanas, com o boletim oficial. As ribeiras dos Açores e da Madeira não fazem parte desta rede.</Info>
           </p>
         </header>
         <Rios contorno={d.contorno} bacias={d.bacias} rios={d.rios} inicial={inicial} lugares={lugares} guardada={g?.por ?? {}} data={g ? dataPt(g.data) : null} />
         {e && <Estado contorno={d.contorno} resumo={resumoEstado()} anos={e.anos} />}
         <Espelhos aguas={a} />
-        <section aria-labelledby="rio-frases"><TituloSeccao id="rio-frases" fonte="Agência Portuguesa do Ambiente">O que os números mostram</TituloSeccao><Analise itens={analiseRios(d, e, a)} /></section>
+        <section aria-labelledby="rio-frases"><TituloSeccao id="rio-frases" fonte="Agência Portuguesa do Ambiente">Principais resultados</TituloSeccao><Analise itens={analiseRios(d, e, a)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fontes: Agência Portuguesa do Ambiente, <a href="https://sniamb.apambiente.pt">Sistema Nacional de Informação de Ambiente</a>: rede hidrográfica codificada, classificação decimal dos rios, massas de água dos planos de gestão das regiões hidrográficas e boletim semanal de albufeiras; Direção-Geral do Território, Carta Administrativa Oficial de Portugal; <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">modelo de altitudes Copernicus</a>, © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, disponibilizado no âmbito do COPERNICUS pela União Europeia e pela ESA. As albufeiras, semana a semana, estão <Link href="/albufeiras">noutra página</Link>, tal como a <Link href="/aguas-balneares">água das praias fluviais</Link> e o <Link href="/relevo">relevo</Link>.
+          Fontes: Agência Portuguesa do Ambiente, <a href="https://sniamb.apambiente.pt">Sistema Nacional de Informação de Ambiente</a>: rede hidrográfica codificada, classificação decimal dos rios, massas de água dos planos de gestão das regiões hidrográficas e boletim semanal de albufeiras; Direção-Geral do Território, Carta Administrativa Oficial de Portugal; <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">modelo de altitudes Copernicus</a>, © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, disponibilizado no âmbito do COPERNICUS pela União Europeia e pela ESA. Os dados semanais das albufeiras estão <Link href="/albufeiras">na respetiva página</Link>, tal como a <Link href="/aguas-balneares">água das praias fluviais</Link> e o <Link href="/relevo">relevo</Link>.
         </p>
       </div>
     </Pagina>

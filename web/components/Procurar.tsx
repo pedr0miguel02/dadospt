@@ -32,8 +32,12 @@ function normalizar(s: string) {
 /** Sugestões quando a caixa está vazia; só aparecem as que dão resultados no índice do site. */
 const SUGESTOES = ["inflação", "rendas", "desemprego", "salário", "médico de família", "dívida", "exportações"];
 
+const LIGACAO = new Set(["a", "o", "as", "os", "de", "do", "da", "dos", "das", "e", "em", "no", "na", "nos", "nas", "por", "para", "com", "que", "um", "uma", "portugal", "portugues", "portuguesa"]);
+
 function procurar(preparado: Preparado[], q: string): ItemProcura[] {
-  const termos = normalizar(q).split(/\s+/).filter(Boolean);
+  const todos = normalizar(q).split(/\s+/).filter(Boolean);
+  // «taxa de desemprego em Portugal»: as palavras de ligação não contam, se houver outras
+  const uteis = todos.filter((t) => !LIGACAO.has(t)), termos = uteis.length ? uteis : todos;
   if (!termos.length) return [];
   return preparado
     .filter((x) => termos.every((t) => x.nome.includes(t) || x.resto.includes(t)))
@@ -198,7 +202,7 @@ export function Procurar() {
             <kbd className="procura-esc" aria-hidden="true">Esc</kbd>
           </div>
           {!indice ? (
-            <p className="procura-vazio" role="status">{falhou ? "Não foi possível carregar a procura. Verifique a ligação e tente de novo." : "A carregar…"}</p>
+            <p className="procura-vazio" role="status">{falhou ? "Não foi possível carregar a procura. Verifique a ligação à Internet e tente novamente." : "A carregar…"}</p>
           ) : q.trim() === "" ? (
             <div className="procura-inicio">
               <p>Sugestões</p>

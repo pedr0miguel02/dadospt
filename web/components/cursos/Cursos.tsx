@@ -22,10 +22,10 @@ const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, 
 type Leitura = "area" | "ficou" | "tempo" | "desemprego" | "mulheres";
 const LEITURAS: { valor: Leitura; rotulo: string; eixo: string; frase: string }[] = [
   { valor: "area", rotulo: "Por área", eixo: "", frase: "Cada ponto é um curso, na sua nota média de entrada." },
-  { valor: "ficou", rotulo: "Quem continua", eixo: "Continuam no mesmo curso um ano depois", frase: "Mais acima, mais alunos continuam no mesmo curso um ano depois de entrarem." },
-  { valor: "tempo", rotulo: "Quem acaba a tempo", eixo: "Acabam no tempo esperado", frase: "Mais acima, mais alunos acabam o curso no número de anos previsto." },
-  { valor: "desemprego", rotulo: "Desemprego registado", eixo: "Diplomados recentes inscritos no centro de emprego", frase: "Mais acima, mais diplomados recentes inscritos nos centros de emprego." },
-  { valor: "mulheres", rotulo: "Mulheres", eixo: "Mulheres entre os alunos", frase: "Mais acima, mais mulheres entre os alunos do curso." },
+  { valor: "ficou", rotulo: "Continuam no curso", eixo: "Continuam no mesmo curso um ano depois", frase: "Quanto mais acima, maior a percentagem de alunos que continuam no curso um ano depois de entrarem." },
+  { valor: "tempo", rotulo: "Concluem no tempo previsto", eixo: "Concluem no tempo previsto", frase: "Quanto mais acima, maior a percentagem de alunos que concluem o curso no número de anos previsto." },
+  { valor: "desemprego", rotulo: "Desemprego registado", eixo: "Diplomados recentes inscritos no centro de emprego", frase: "Quanto mais acima, maior a percentagem de diplomados recentes inscritos nos centros de emprego." },
+  { valor: "mulheres", rotulo: "Mulheres", eixo: "Mulheres entre os alunos", frase: "Quanto mais acima, maior a percentagem de mulheres entre os alunos." },
 ];
 const DE = 9.4, ATE = 20;
 const degrau = (nota: number) => (nota >= 18 ? 5 : nota >= 16 ? 4 : nota >= 14 ? 3 : nota >= 12 ? 2 : 1);
@@ -77,7 +77,7 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
   return (
     <div className="csu">
       <section aria-labelledby="csu-mapa">
-        <TituloSeccao id="csu-mapa">Todos os cursos, pela nota de entrada, em {anos[k]}<Info sobre="as notas"><Ler>Cada ponto é um curso e cada linha uma área de estudo. Quanto mais à direita, mais alta a nota de entrada. Onde os pontos se amontoam, há muitos cursos com a mesma nota. Toque num ponto para ver o curso.</Ler>É a média das notas de candidatura (0 a 20) de quem entrou no curso pelo regime geral do concurso nacional de acesso. Os cursos sem colocados nesse concurso, como muitos do privado, não têm nota. As outras medidas são as da última edição da base de dados, seja qual for o ano escolhido.</Info></TituloSeccao>
+        <TituloSeccao id="csu-mapa">Todos os cursos, pela nota de entrada, em {anos[k]}<Info sobre="as notas"><Ler>Cada ponto é um curso e cada linha uma área de estudo. Quanto mais à direita, mais alta a nota de entrada. Os pontos sobrepostos são cursos com notas próximas. Toque num ponto para ver o curso.</Ler>É a média das notas de candidatura (0 a 20) dos alunos colocados no curso pelo regime geral do concurso nacional de acesso. Os cursos sem colocados nesse concurso, como muitos do ensino privado, não têm nota. As outras medidas são as da última edição da base de dados, qualquer que seja o ano escolhido.</Info></TituloSeccao>
         <div className="csu-comandos" data-sem-imagem>
           <Seletor legenda="Ver" valor={leitura} onMudar={(v) => setLeitura(v as Leitura)} opcoes={LEITURAS.map(({ valor, rotulo }) => ({ valor, rotulo }))} />
           {leitura === "area" && <Seletor legenda="Desenho" valor={vista} onMudar={(v) => setVista(v as typeof vista)} opcoes={[{ valor: "pontos", rotulo: "Pontos" }, { valor: "caixas", rotulo: "Caixas" }, { valor: "violinos", rotulo: "Violinos" }]} />}
@@ -85,12 +85,12 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
           <label>Área <select value={area} onChange={(e) => setArea(Number(e.target.value))}><option value={-1}>Todas</option>{areas.map((a, i) => <option key={a} value={i}>{a}</option>)}</select></label>
           <label>Distrito <select value={distrito} onChange={(e) => setDistrito(Number(e.target.value))}><option value={-1}>Todos</option>{distritos.map((a, i) => <option key={a} value={i}>{a}</option>)}</select></label>
         </div>
-        <p className="csu-frase" aria-live="polite">{leitura === "area" && vista !== "pontos" ? "Cada linha é uma área, com as notas médias de entrada de todos os cursos dela. O ponto amarelo é o curso da ficha." : L.frase} {comNota.length ? <><b>{n0(altas)}</b> dos <b>{n0(comNota.length)}</b> cursos à vista têm média de 16 ou mais.</> : "Nenhum curso com estes filtros tem nota de entrada neste ano."}</p>
+        <p className="csu-frase" aria-live="polite">{leitura === "area" && vista !== "pontos" ? "Cada linha é uma área, com as notas médias de entrada de todos os seus cursos. O ponto amarelo é o curso da ficha." : L.frase} {comNota.length ? <><b>{n0(altas)}</b> dos <b>{n0(comNota.length)}</b> cursos apresentados têm média de 16 ou mais.</> : "Nenhum curso com estes filtros tem nota de entrada neste ano."}</p>
         {leitura === "area" && vista !== "pontos" ? (
-          <Distribuicao key={vista} grupos={porArea} vista={vista} formatar={n1} comUnidade={(v) => `${n1(v)} valores`} itens="cursos" umItem="curso" rotulo={`As notas de entrada dos cursos de cada área, em ${anos[k]}`} destaque={curso.id} aoEscolher={abrir} limites={[9.5, 20]} />
+          <Distribuicao key={vista} grupos={porArea} vista={vista} formatar={n1} comUnidade={(v) => `${n1(v)} valores`} itens="cursos" umItem="curso" rotulo={`Notas de entrada dos cursos de cada área, em ${anos[k]}`} destaque={curso.id} aoEscolher={abrir} limites={[9.5, 20]} />
         ) : <Desenho pontos={pontos} k={k} leitura={leitura} eixo={L.eixo} conta={conta} areas={areas} escolas={escolas} escolhido={curso.id} aoEscolher={abrir} area={area} aoArea={(a) => setArea(a === area ? -1 : a)} />}
         <div className="csu-anos" data-sem-imagem>
-          <button type="button" className="csu-tocar" aria-label={anda ? "Parar" : "Ver os anos a passar"} onClick={() => { if (!anda && k === anos.length - 1) setK(0); setAnda(!anda); }}>
+          <button type="button" className="csu-tocar" aria-label={anda ? "Parar" : "Ver a evolução"} onClick={() => { if (!anda && k === anos.length - 1) setK(0); setAnda(!anda); }}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5.5v13l11-6.5z" />}</svg>
           </button>
           <div role="radiogroup" aria-label="Ano de entrada">{anos.map((a, i) => <button key={a} type="button" role="radio" aria-checked={i === k} onClick={() => { setAnda(false); setK(i); }}><span>{a}</span></button>)}</div>
@@ -141,7 +141,7 @@ function Desenho({ pontos, k, leitura, eixo, conta, areas, escolas, escolhido, a
   const base = alto + 26, marcas = [10, 12, 14, 16, 18, 20], sobe = leitura === "desemprego" ? [0, 5, 10, 15, 20] : [0, 20, 40, 60, 80, 100];
   return (
     <div ref={caixa} className="csu-desenho" data-leitura={leitura}>
-      <svg data-denso width={W} height={base} viewBox={`0 0 ${W} ${base}`} role="group" aria-label="Os cursos pela nota de entrada">
+      <svg data-denso width={W} height={base} viewBox={`0 0 ${W} ${base}`} role="group" aria-label="Cursos por nota de entrada">
         {linhas.map((l, j) => (
           <g key={l.i} className="csu-linha" data-escolhida={area === l.i || undefined} style={{ transform: `translateY(${l.y}px)` }} onClick={() => aoArea(l.i)} role="button" aria-label={`Só ${areas[l.i]}`}>
             <rect width={W} height={l.h} className={j % 2 ? "par" : undefined} />
@@ -177,7 +177,7 @@ function Procura({ aoEscolher }: { aoEscolher: (id: string) => void }) {
   const vistos = [...achados].sort((a, b) => comeca(a) - comeca(b) || "LIMT".indexOf(a.l[3]) - "LIMT".indexOf(b.l[3])).slice(0, 40);
   return (
     <div className="csu-procura" data-sem-imagem onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setAberta(false); }}>
-      <label htmlFor="csu-q">Abrir a ficha de um curso</label>
+      <label htmlFor="csu-q">Procurar um curso</label>
       <input id="csu-q" type="search" autoComplete="off" placeholder="Curso ou escola: enfermagem coimbra" value={t} onFocus={() => { pedir(); setAberta(true); }} onChange={(e) => { setT(e.target.value); setAberta(true); }} />
       {aberta && t.trim().length > 1 && (
         <ul>
@@ -202,13 +202,13 @@ function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, e
   const barra = (p: PontoCurso, c: Coluna, max: number, min = 0) => { const v = val(p, c); return <span className="csu-cel" data-c={c}><i style={{ width: v === null ? 0 : `${Math.max(1.5, ((v - min) / (max - min)) * 100)}%` }} /><b>{v === null ? "s/d" : c === "nota" ? n1(v) : `${n1(v)} %`}</b></span>; };
   return (
     <section aria-labelledby="csu-mesmo">
-      <TituloSeccao id="csu-mesmo" ler={<>Cada linha é uma escola que tem este curso. As barras comparam as escolas em cada coluna: mais comprida, valor mais alto. Pode ordenar por qualquer uma.</>}>{mostra}, escola a escola</TituloSeccao>
+      <TituloSeccao id="csu-mesmo" ler={<>Cada linha é uma escola que tem este curso. Em cada coluna, a barra mais comprida corresponde ao valor mais alto. Pode ordenar por qualquer coluna.</>}>{mostra}, por escola</TituloSeccao>
       <div className="csu-comandos" data-sem-imagem>
         <label>Curso <select value={nomes.includes(mostra) ? mostra : ""} onChange={(e) => aoNome(e.target.value)}>{!nomes.includes(mostra) && <option value="">{mostra}</option>}{nomes.map((n) => <option key={n}>{n}</option>)}</select></label>
-        <Seletor legenda="Ordenar por" valor={por} onMudar={(v) => setPor(v as Coluna)} opcoes={[{ valor: "nota", rotulo: "Nota" }, { valor: "ficou", rotulo: "Continuam" }, { valor: "tempo", rotulo: "Acabam a tempo" }, { valor: "desemprego", rotulo: "Desemprego" }]} />
+        <Seletor legenda="Ordenar por" valor={por} onMudar={(v) => setPor(v as Coluna)} opcoes={[{ valor: "nota", rotulo: "Nota" }, { valor: "ficou", rotulo: "Continuam" }, { valor: "tempo", rotulo: "Conclusão no tempo previsto" }, { valor: "desemprego", rotulo: "Desemprego" }]} />
       </div>
       <div className="csu-tabela" role="table" aria-label={`${mostra} em cada escola`}>
-        <div role="row" className="cab"><span role="columnheader">Escola</span><span role="columnheader">Nota de entrada, {ano}</span><span role="columnheader">Continuam no curso um ano depois</span><span role="columnheader">Acabam no tempo esperado</span><span role="columnheader">Desemprego registado</span></div>
+        <div role="row" className="cab"><span role="columnheader">Escola</span><span role="columnheader">Nota de entrada, {ano}</span><span role="columnheader">Continuam no curso um ano depois</span><span role="columnheader">Concluem no tempo previsto</span><span role="columnheader">Desemprego registado</span></div>
         {ord.map((p) => (
           <button type="button" role="row" key={p.id} data-escolhida={p.id === escolhido || undefined} onClick={() => aoEscolher(p.id)}>
             <span role="cell" className="csu-escola"><b>{nomeEscola(escolas[p.escola])}</b><small>{distritos[p.distrito]}{escolas[p.escola][2] ? "" : ", privada"}</small></span>

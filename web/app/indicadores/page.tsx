@@ -20,7 +20,7 @@ import { cartaoIndicadores } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Todos os indicadores",
-  description: "Todos os indicadores oficiais sobre Portugal reunidos no site, com procura, filtros por tema e evolução, e ordenação.",
+  description: "Todos os indicadores oficiais sobre Portugal reunidos no site, com pesquisa e filtros por tema e evolução.",
   alternates: { canonical: "/indicadores" },
 };
 
@@ -74,11 +74,7 @@ export default function Indicadores() {
         <header className="tema-cabeca">
           <IconeTema tema="indicadores" tamanho={72} classe="tema-icone" />
           <h1>Todos os indicadores</h1>
-          <p className="tema-resumo">
-            {(todos.length + extras).toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores em {TEMAS.length} temas, com os
-            valores mais recentes de cada um. Procure por nome, filtre por tema, pela evolução na última publicação ou pelas
-            dimensões disponíveis, e ordene por nome, por tema ou pela data de atualização.
-          </p>
+          <p className="tema-resumo">{(todos.length + extras).toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores em {TEMAS.length} temas, com o valor mais recente de cada um. Pesquise por nome, filtre por tema ou pela evolução na última publicação e ordene por nome, tema ou data de atualização.</p>
         </header>
         <Explorar itens={itens} cartoes={cartoes} totalInicial={todos.length + extras} />
       </div>

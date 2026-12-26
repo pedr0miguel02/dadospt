@@ -23,8 +23,8 @@ import "../parlamento/parlamento.css";
 import "./estradas.css";
 
 export const metadata: Metadata = {
-  title: "Acidentes na estrada: quando, onde e quem morre",
-  description: "As vítimas de acidentes de viação em Portugal por hora, dia, mês, idade e veículo, em cada concelho, os pontos negros no mapa, o registo de cada dia e os países da União Europeia.",
+  title: "Acidentes rodoviários em Portugal: vítimas por concelho, hora e dia",
+  description: "Vítimas de acidentes de viação em Portugal por hora, dia, mês, idade e veículo, em cada concelho, pontos negros, registo diário e comparação com a União Europeia.",
   alternates: { canonical: "/acidentes-na-estrada" },
 };
 
@@ -42,10 +42,8 @@ export default async function PaginaEstradas() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="acidentes-na-estrada" tamanho={72} classe="tema-icone" />
-          <h1>Acidentes na estrada</h1>
-          <p className="tema-resumo">
-            Quem morre nas estradas portuguesas, a que horas, em que sítios e como estamos ao lado dos outros países.
-            <Info sobre="estes dados">Os acidentes com vítimas são os que a Autoridade Nacional de Segurança Rodoviária conta a partir dos registos da GNR, da PSP e das polícias das regiões autónomas. As contas por ano incluem quem morreu nos 30 dias seguintes. O registo de cada dia é provisório e só conta quem morreu no local ou a caminho do hospital.</Info>
+          <h1>Acidentes rodoviários</h1>
+          <p className="tema-resumo">Vítimas de acidentes de viação por concelho, hora, dia da semana, idade e tipo de veículo, e comparação com os outros países da União Europeia. <Info sobre="estes dados">Os acidentes com vítimas são os que a Autoridade Nacional de Segurança Rodoviária conta a partir dos registos da GNR, da PSP e das polícias das regiões autónomas. Os totais anuais incluem as mortes nos 30 dias seguintes ao acidente. O registo diário é provisório e inclui apenas as mortes no local ou a caminho do hospital.</Info>
           </p>
         </header>
         <Autocarros anos={d.anos} dims={d.dims} />
@@ -54,7 +52,7 @@ export default async function PaginaEstradas() {
         <Negros pontos={d.pontos} anos={d.anosPontos} />
         <Dias diario={d.diario} />
         <Travagem anos={d.europa.anos} paises={paisesEstradas(d)} />
-        <section aria-labelledby="est-frases"><TituloSeccao id="est-frases" fonte="ANSR e Eurostat">O que os números mostram</TituloSeccao><Analise itens={analiseEstradas(d)} /></section>
+        <section aria-labelledby="est-frases"><TituloSeccao id="est-frases" fonte="ANSR e Eurostat">Principais resultados</TituloSeccao><Analise itens={analiseEstradas(d)} /></section>
         <p className="parlamento-nota nota-fim">
           Fontes: <a href="https://observatorioansr.pt/sinistralidade/">Autoridade Nacional de Segurança Rodoviária</a>, relatório das vítimas a 30 dias, pontos negros e registo diário da GNR e da PSP; <a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_40/default/table">Eurostat</a>, mortos na estrada por país; <a href="https://www.ine.pt">INE</a>, população média anual.
         </p>

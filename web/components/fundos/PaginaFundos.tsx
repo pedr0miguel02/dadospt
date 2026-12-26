@@ -83,7 +83,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
         <IconeTema tema="fundos-europeus" tamanho={72} classe="tema-icone" />
         <h1>Fundos europeus</h1>
         <p className="tema-resumo">
-          O que o Plano de Recuperação e Resiliência e o Portugal 2030 já aprovaram e pagaram, em que áreas e em que concelhos.
+          Montantes aprovados e pagos pelo Plano de Recuperação e Resiliência e pelo Portugal 2030, por área e por concelho.
         </p>
         <p className="parlamento-nota">
           PRR com dados a {dataLonga(prr.data)}; Portugal 2030 com dados a {dataLonga(pt.data)}. Lidos a {dataHora(dados.atualizado)}.
@@ -94,7 +94,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
         <section className="fu-programa" aria-labelledby="fu-prr">
           <TituloSeccao base="" id="fu-prr">
             Plano de Recuperação e Resiliência
-            <Info sobre="o PRR"><Ler>A barra toda é o dinheiro já aprovado para projetos. A parte escura é a que já foi paga.</Ler>O programa português do Mecanismo de Recuperação e Resiliência da União Europeia, com subvenções e empréstimos. O montante
+            <Info sobre="o PRR"><Ler>A barra completa é o montante aprovado para projetos. A parte escura é o montante já pago.</Ler>O programa português do Mecanismo de Recuperação e Resiliência da União Europeia, com subvenções e empréstimos. O montante
               aprovado é a soma dos {n(prr.projetos)} projetos aprovados aos beneficiários finais; o pago é o que estes já receberam. Antes
               disso, a Recuperar Portugal contratualizou {euros(prr.contratualizado.montante)} com {n(prr.contratualizado.contratos)}{" "}
               beneficiários intermediários ({euros(prr.contratualizado.subvencoes)} em subvenções e {euros(prr.contratualizado.emprestimos)} em
@@ -111,7 +111,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
         <section className="fu-programa" aria-labelledby="fu-pt">
           <TituloSeccao base="" id="fu-pt">
             Portugal 2030
-            <Info sobre="o Portugal 2030"><Ler>A barra toda é o dinheiro já aprovado para projetos. A parte escura é a que já foi paga.</Ler>O acordo de parceria entre Portugal e a Comissão Europeia para os fundos da política de coesão de 2021 a 2027: FEDER, Fundo
+            <Info sobre="o Portugal 2030"><Ler>A barra completa é o montante aprovado para projetos. A parte escura é o montante já pago.</Ler>O acordo de parceria entre Portugal e a Comissão Europeia para os fundos da política de coesão de 2021 a 2027: FEDER, Fundo
               Social Europeu Mais, Fundo de Coesão, Fundo para uma Transição Justa e o fundo do mar e das pescas. Os valores são a parte
               paga pelos fundos europeus (fundo aprovado), sem a parte nacional. O fundo executado é a despesa já validada,{" "}
               {euros(pt.executado)}; o pago inclui adiantamentos aos beneficiários.
@@ -129,9 +129,8 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
 
       <section className="parlamento-seccao" aria-labelledby="fu-areas">
         <TituloSeccao id="fu-areas">
-          O PRR por área
-          <Info sobre="as áreas do PRR"><Ler>Cada retângulo é uma área do plano e o tamanho é o dinheiro aprovado. A cor é a parte já paga: quanto mais escuro, mais dinheiro já chegou a quem o vai receber.</Ler>As 21 componentes do plano. A área de cada bloco é o montante aprovado nos projetos dessa componente; a cor diz que parte
-            desse montante já foi paga aos beneficiários finais.
+          PRR por área
+          <Info sobre="as áreas do PRR"><Ler>Cada retângulo é uma área do plano e o tamanho é proporcional ao montante aprovado. A cor indica a percentagem já paga aos beneficiários: quanto mais escura, maior.</Ler>As 21 componentes do plano. A área de cada bloco é o montante aprovado nos projetos dessa componente; a cor indica a percentagem desse montante já paga aos beneficiários finais.
           </Info>
         </TituloSeccao>
         <BlocosAreas blocos={prr.componentes} />
@@ -150,7 +149,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="fu-investimentos">
-        <TituloSeccao id="fu-investimentos" ler={<>Cada barra é o dinheiro aprovado e a parte escura é o que já foi pago a quem o vai receber. O que falta pagar está a azul‑claro.</>}>Os maiores investimentos do PRR</TituloSeccao>
+        <TituloSeccao id="fu-investimentos" ler={<>Cada barra é o montante aprovado. A parte escura é o que já foi pago aos beneficiários e a parte azul‑clara é o que falta pagar.</>}>Maiores investimentos do PRR</TituloSeccao>
         <ol className="ct-ranking fu-ranking">
           {prr.investimentos.slice(0, 10).map((c) => (
             <li key={c.codigo}>
@@ -167,8 +166,8 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
 
       <section className="parlamento-seccao" aria-labelledby="fu-programas-pt">
         <TituloSeccao id="fu-programas-pt">
-          O Portugal 2030 por programa
-          <Info sobre="os programas"><Ler>Cada barra é o dinheiro aprovado e a parte escura é o que já foi pago a quem o vai receber. O que falta pagar está a azul‑claro.</Ler>Os programas temáticos são nacionais; os regionais aplicam os fundos em cada região. A barra mais escura é a parte já paga.
+          Portugal 2030 por programa
+          <Info sobre="os programas"><Ler>Cada barra é o montante aprovado. A parte escura é o que já foi pago aos beneficiários e a parte azul‑clara é o que falta pagar.</Ler>Os programas temáticos são nacionais; os regionais aplicam os fundos em cada região. A parte mais escura da barra é o montante já pago.
           </Info>
         </TituloSeccao>
         <ul className="ct-barras fu-barras">
@@ -192,7 +191,7 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="fu-areas-pt">
-        <TituloSeccao id="fu-areas-pt" ler={<>Cada barra é o dinheiro aprovado e a parte escura é o que já foi pago a quem o vai receber. O que falta pagar está a azul‑claro.</>}>O Portugal 2030 por área</TituloSeccao>
+        <TituloSeccao id="fu-areas-pt" ler={<>Cada barra é o montante aprovado. A parte escura é o que já foi pago aos beneficiários e a parte azul‑clara é o que falta pagar.</>}>Portugal 2030 por área</TituloSeccao>
         <ul className="ct-barras fu-barras">
           {pt.areas.filter((c) => c.operacoes >= 10).map((c) => (
             <li key={c.nome}>
@@ -209,9 +208,8 @@ export function PaginaFundos({ dados, concelhos }: { dados: DadosFundos; concelh
 
       <section className="parlamento-seccao" aria-labelledby="fu-concelhos">
         <TituloSeccao id="fu-concelhos">
-          Por concelho
-          <Info sobre="os valores por concelho"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler>No PRR, cada projeto reparte-se pelos concelhos segundo as percentagens que a Recuperar Portugal publica; os projetos de âmbito
-            nacional ou regional, sem concelho, ficam de fora: {n(prr.sem_concelho.projetos)} projetos, {euros(prr.sem_concelho.aprovado)}{" "}
+          Fundos europeus por concelho
+          <Info sobre="os valores por concelho"><Ler>Quanto mais escuro o concelho, maior o valor. No gráfico ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo mostra o número de concelhos em cada intervalo de valores.</Ler>No PRR, cada projeto reparte-se pelos concelhos segundo as percentagens que a Recuperar Portugal publica; os projetos de âmbito nacional ou regional, sem concelho atribuído, não estão incluídos: {n(prr.sem_concelho.projetos)} projetos, {euros(prr.sem_concelho.aprovado)}{" "}
             aprovados. No Portugal 2030, os valores de cada concelho são os que a Agência para o Desenvolvimento e Coesão publica nas
             operações regionalizadas. Os valores não são por habitante: os concelhos maiores e as sedes de entidades nacionais recebem mais.
           </Info>

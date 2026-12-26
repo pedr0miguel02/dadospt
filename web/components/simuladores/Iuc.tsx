@@ -30,8 +30,8 @@ const EXEMPLOS: { nome: string; d: Partial<DadosIUC> }[] = [
   { nome: "Utilitário a gasolina, 2021", d: { veiculo: "ligeiro", ano: 2021, mes: 4, combustivel: "gasolina", cilindrada: 999, co2: 118, norma: "WLTP" } },
   { nome: "Familiar a gasóleo, 2016", d: { veiculo: "ligeiro", ano: 2016, mes: 9, combustivel: "gasoleo", cilindrada: 1598, co2: 109, norma: "NEDC" } },
   { nome: "SUV a gasóleo, 2019", d: { veiculo: "ligeiro", ano: 2019, mes: 11, combustivel: "gasoleo", cilindrada: 1995, co2: 165, norma: "WLTP" } },
-  { nome: "Carro de 2003", d: { veiculo: "ligeiro", ano: 2003, mes: 6, combustivel: "gasolina", cilindrada: 1390, co2: null } },
-  { nome: "Mota de 125 cm³", d: { veiculo: "motociclo", ano: 2022, mes: 3, combustivel: "gasolina", cilindrada: 125, co2: null } },
+  { nome: "Automóvel de 2003", d: { veiculo: "ligeiro", ano: 2003, mes: 6, combustivel: "gasolina", cilindrada: 1390, co2: null } },
+  { nome: "Motociclo de 125 cm³", d: { veiculo: "motociclo", ano: 2022, mes: 3, combustivel: "gasolina", cilindrada: 125, co2: null } },
 ];
 
 export function SimuladorIuc() {
@@ -78,7 +78,7 @@ export function SimuladorIuc() {
       // Dentro da barra, a percentagem do total; o valor em euros fica na legenda
       partes.push({
         tipo: "fatias",
-        titulo: "Como se chega ao imposto",
+        titulo: "Cálculo do imposto",
         partes: r.parcelas.map((q, i) => ({
           rotulo: q.nome, valor: q.valor, texto: euros(q.valor), cor: CORES_PARTES[i % CORES_PARTES.length],
           dentro: `${numero((q.valor / r.total) * 100, 0)} %`, detalhe: `${numero((q.valor / r.total) * 100, 1)} %`,
@@ -86,7 +86,7 @@ export function SimuladorIuc() {
       });
     }
     if (!r.motivo) {
-      partes.push({ tipo: "escala", titulo: "O mês de pagamento, todos os anos", degraus: MESES.map((m) => ({ rotulo: `${m.slice(0, 3)}.` })), ativo: r.mesPagamento - 1, nota: "Pagar até ao fim do mês" });
+      partes.push({ tipo: "escala", titulo: "Mês de pagamento", degraus: MESES.map((m) => ({ rotulo: `${m.slice(0, 3)}.` })), ativo: r.mesPagamento - 1, nota: "Pagar até ao fim do mês" });
     }
     return { visual: { tipo: "compor", partes } };
   });
@@ -112,7 +112,7 @@ export function SimuladorIuc() {
           </div>
           <Seletor
             legenda="Veículo"
-            opcoes={[{ valor: "ligeiro", rotulo: "Automóvel ligeiro" }, { valor: "motociclo", rotulo: "Mota" }]}
+            opcoes={[{ valor: "ligeiro", rotulo: "Automóvel ligeiro" }, { valor: "motociclo", rotulo: "Motociclo" }]}
             valor={veiculo}
             onMudar={(v) => setVeiculo(v as Veiculo)}
             info="Automóvel ligeiro de passageiros ou de uso misto (até 2 500 kg). «Mota» inclui os motociclos, ciclomotores, triciclos e quadriciclos."
@@ -122,9 +122,8 @@ export function SimuladorIuc() {
               <span className="sim-rotulo">
                 Primeira matrícula
                 <Info sobre="a data da primeira matrícula">
-                  A data da primeira matrícula em Portugal ou noutro país da União Europeia (ou do Espaço Económico Europeu). Está no
-                  certificado de matrícula. Decide a categoria do imposto: os carros matriculados até junho de 2007 estão na categoria
-                  A; desde julho de 2007, na categoria B, que conta também as emissões de CO₂.
+                  A data da primeira matrícula em Portugal ou noutro país da União Europeia (ou do Espaço Económico Europeu). Está no certificado de matrícula. Determina a categoria do imposto: os carros matriculados até junho de 2007 estão na categoria
+                  A; desde julho de 2007, na categoria B, que considera também as emissões de CO₂.
                 </Info>
               </span>
               <ListaPendente rotulo="Mês da primeira matrícula" mostrarRotulo={false} opcoes={opcoesMeses} valor={mes} onMudar={setMes} />
@@ -144,7 +143,7 @@ export function SimuladorIuc() {
             ]}
             valor={combustivel}
             onMudar={(v) => setCombustivel(v as Combustivel)}
-            info="Os híbridos contam pelo combustível do motor (gasolina ou gasóleo). Os carros a gasóleo pagam ainda o adicional do IUC. Só os exclusivamente elétricos estão isentos."
+            info="Nos híbridos é considerado o combustível do motor (gasolina ou gasóleo). Os carros a gasóleo pagam ainda o adicional do IUC. Só os exclusivamente elétricos estão isentos."
           />
           {combustivel !== "eletrico" && (
             <div className="sim-linha">
@@ -176,7 +175,7 @@ export function SimuladorIuc() {
               opcoes={[{ valor: "WLTP", rotulo: "WLTP" }, { valor: "NEDC", rotulo: "NEDC" }]}
               valor={norma}
               onMudar={(v) => setNorma(v as Norma)}
-              info="O método com que as emissões foram medidas na homologação. O WLTP é o mais recente (em geral, carros a partir de 2018 a 2019) e dá valores mais altos; por isso tem escalões próprios. O certificado de conformidade do carro diz qual é."
+              info="O método com que as emissões foram medidas na homologação. O WLTP é o mais recente (em geral, carros a partir de 2018 a 2019) e resulta em valores mais altos; por isso tem escalões próprios. O método está indicado no certificado de conformidade."
             />
           )}
           <Seletor
@@ -239,7 +238,7 @@ function MesPagamento({ mes }: { mes: number }) {
         Paga-se todos os anos até ao fim de <strong>{MESES[mes - 1]}</strong>, o mês da matrícula.
         <Info sobre="o prazo de pagamento">
           O imposto é devido por cada ano a contar da data da matrícula e paga-se no Portal das Finanças (ou numa repartição), até ao
-          último dia do mês da matrícula. Não chega nenhuma carta a lembrar.
+          último dia do mês da matrícula. A Autoridade Tributária não envia aviso de pagamento por carta.
         </Info>
       </p>
       <ol className="iuc-meses" aria-hidden="true">
@@ -293,9 +292,9 @@ function Escaloes({ d, categoria }: { d: DadosIUC; categoria: "A" | "B" | "E" })
     <section className="sim-secao" aria-labelledby="iuc-escaloes">
       <h2 id="iuc-escaloes">
         O mesmo {categoria === "E" ? "veículo" : "carro"} noutros escalões
-        <Info sobre="esta tabela"><Ler>A tabela do imposto à volta do veículo escolhido: cada célula é o IUC por ano com o mesmo
+        <Info sobre="esta tabela"><Ler>Tabela do imposto para veículos próximos do escolhido: cada célula é o IUC por ano com o mesmo
           {categoria === "B" ? " ano da matrícula e combustível" : " combustível"}, noutra cilindrada
-          {categoria === "B" ? " e noutras emissões" : " e noutro período da matrícula"}. A célula marcada é a do seu veículo; a cor é
+          {categoria === "B" ? " e noutras emissões" : " e noutro período da matrícula"}. A célula assinalada é a do veículo indicado; a cor é
           mais forte onde o imposto é mais alto.</Ler></Info>
       </h2>
       <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">

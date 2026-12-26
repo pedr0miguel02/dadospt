@@ -9,13 +9,13 @@ import { acordoPorAno } from "./onuVotos";
 
 const ler = <T,>(...f: string[]): T => JSON.parse(readFileSync(path.join(process.cwd(), "..", "data", ...f), "utf-8"));
 const MEDIDAS: [string, string, string, string, string, number, number, number, string][] = [
-  ["SP.DYN.LE00.IN", "Esperança de vida", "Vida", "anos", "anos de vida", 1, 1, 1, "Quantos anos viveria, em média, quem nasce num ano se a mortalidade desse ano se mantivesse."],
-  ["SP.POP.TOTL", "População", "População", "milhões de pessoas", "milhões de pessoas", 1e-6, 1, 1, "A população de cada país, e não quantos falam português: em vários, muita gente tem outra língua materna."],
-  ["SP.DYN.TFRT.IN", "Filhos por mulher", "Filhos", "filhos", "filhos por mulher", 1, 0.1, 1, "Quantos filhos teria cada mulher, em média, com a fecundidade de cada idade nesse ano."],
-  ["SP.POP.0014.TO.ZS", "Menores de 15 anos", "Crianças", "em cada 100 pessoas", "em cada 100 pessoas", 1, 1, 0, "Quantas em cada cem pessoas têm menos de 15 anos."],
-  ["NY.GDP.PCAP.PP.CD", "Riqueza por pessoa", "Riqueza", "dólares internacionais", "dólares internacionais", 1, 500, 0, "O PIB por habitante em paridades de poder de compra: o que se produz, com os preços de cada país."],
-  ["SP.DYN.IMRT.IN", "Mortalidade infantil", "Mortalidade infantil", "por mil nascimentos", "mortes por mil nascimentos", 1, 1, 1, "Quantas crianças morrem antes de fazer um ano, por cada mil que nascem."],
-  ["IT.NET.USER.ZS", "Quem usa a internet", "Internet", "em cada 100 pessoas", "em cada 100 pessoas", 1, 1, 0, "Quantas em cada cem pessoas usaram a internet nos últimos três meses."],
+  ["SP.DYN.LE00.IN", "Esperança de vida", "Vida", "anos", "anos de vida", 1, 1, 1, "Número médio de anos que viveria uma pessoa nascida nesse ano se a mortalidade se mantivesse constante."],
+  ["SP.POP.TOTL", "População", "População", "milhões de pessoas", "milhões de pessoas", 1e-6, 1, 1, "População de cada país, e não número de falantes de português: em vários países, muitas pessoas têm outra língua materna."],
+  ["SP.DYN.TFRT.IN", "Filhos por mulher", "Filhos", "filhos", "filhos por mulher", 1, 0.1, 1, "Número médio de filhos por mulher, com as taxas de fecundidade de cada idade nesse ano."],
+  ["SP.POP.0014.TO.ZS", "Menores de 15 anos", "Crianças", "em cada 100 pessoas", "em cada 100 pessoas", 1, 1, 0, "Pessoas com menos de 15 anos em cada 100 habitantes."],
+  ["NY.GDP.PCAP.PP.CD", "PIB por habitante", "PIB por habitante", "dólares internacionais", "dólares internacionais", 1, 500, 0, "Valor produzido por habitante, em paridades de poder de compra, que têm em conta os preços de cada país."],
+  ["SP.DYN.IMRT.IN", "Mortalidade infantil", "Mortalidade infantil", "por mil nascimentos", "mortes por mil nascimentos", 1, 1, 1, "Mortes antes de um ano de idade por cada mil nascimentos."],
+  ["IT.NET.USER.ZS", "Utilizadores da internet", "Internet", "em cada 100 pessoas", "em cada 100 pessoas", 1, 1, 0, "Pessoas que usaram a internet nos últimos três meses em cada 100 habitantes."],
 ];
 
 export function dadosLusofonia() {

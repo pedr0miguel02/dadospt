@@ -39,12 +39,12 @@ export function Ampulhetas() {
   useEffect(() => { const el = ref.current; if (!el) return; const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisto(true); o.disconnect(); } }, { threshold: 0.25 }); o.observe(el); return () => o.disconnect(); }, []);
   return (
     <section className="esp-areias" aria-labelledby="esp-doencas">
-      <TituloSeccao id="esp-doencas" fonte="Entidade Reguladora da Saúde">Cancro, coração e o resto<Info sobre="estas contas"><Ler>Em cada ampulheta, a areia que já caiu é a parte das pessoas que passou do prazo. Quanto mais cheia a parte de baixo, pior.</Ler>São as contas da Entidade Reguladora da Saúde a {ERS.quando}, publicadas em novembro de 2026. Juntam os hospitais públicos e os privados e sociais com acordo com o SNS. A parte fora do prazo é medida só entre quem tem uma das prioridades da lei em vigor desde 2 de abril: na consulta de cancro eram 3 080 pessoas e na de cardiologia 4 685, porque as outras ainda estavam inscritas com a prioridade antiga. Nas cirurgias, a ERS deixa de fora da percentagem quem recebeu um vale para ser operado noutro hospital e não o usou.</Info></TituloSeccao>
-      <p className="esp-entrada">A areia que já caiu são as pessoas que passaram do prazo. A {ERS.quando}, <b>{num(ERS.consultas)}</b> esperavam pela primeira consulta num hospital.</p>
+      <TituloSeccao id="esp-doencas" fonte="Entidade Reguladora da Saúde">Espera por tipo de cuidado<Info sobre="estas contas"><Ler>Em cada ampulheta, a areia na parte de baixo é a percentagem de pessoas com o prazo ultrapassado.</Ler>São os dados da Entidade Reguladora da Saúde a {ERS.quando}, publicadas em novembro de 2026. Incluem os hospitais públicos e os privados e sociais com acordo com o SNS. A parte fora do prazo é calculada apenas entre as pessoas com uma das prioridades da lei em vigor desde 2 de abril: na consulta de cancro eram 3 080 pessoas e na de cardiologia 4 685, porque as outras ainda estavam inscritas com a prioridade antiga. Nas cirurgias, a ERS não inclui na percentagem as pessoas que receberam um vale para cirurgia noutro hospital e não o utilizaram.</Info></TituloSeccao>
+      <p className="esp-entrada">A areia na parte de baixo representa as pessoas com o prazo ultrapassado. A {ERS.quando}, <b>{num(ERS.consultas)}</b> esperavam pela primeira consulta num hospital.</p>
       <div className="esp-seis" ref={ref}>
         {(["consulta", "cirurgia"] as const).map((c) => (
-          <div key={c}><h3>{c === "consulta" ? "À espera da primeira consulta" : "À espera da cirurgia"}</h3><ul>
-            {DOENCAS.map((d) => { const v = ERS.valores.find((o) => o.c === c && o.d === d.k)!; return <li key={d.k}><Ampulheta fora={v.fora} visto={visto} /><strong>{pct(v.fora, v.fora % 1 ? 1 : 0)}</strong><b>{d.n}</b><span>{num(v.n)} à espera</span></li>; })}
+          <div key={c}><h3>{c === "consulta" ? "Em espera pela primeira consulta" : "Em espera por cirurgia"}</h3><ul>
+            {DOENCAS.map((d) => { const v = ERS.valores.find((o) => o.c === c && o.d === d.k)!; return <li key={d.k}><Ampulheta fora={v.fora} visto={visto} /><strong>{pct(v.fora, v.fora % 1 ? 1 : 0)}</strong><b>{d.n}</b><span>{num(v.n)} em espera</span></li>; })}
           </ul></div>
         ))}
       </div>

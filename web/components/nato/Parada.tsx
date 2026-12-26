@@ -22,7 +22,7 @@ export function Parada({ mapa, vista }: { mapa: { paises: { codigo: string; d: s
   return (
     <section className="nt-abertura" data-fundo="marinho" aria-labelledby="membros" ref={caixa}>
       <div className="nt-cabeca"><h1 data-sem-imagem="">Portugal na NATO</h1><p data-sem-imagem="">Um ataque a um dos países é tratado como um ataque a todos. É o artigo 5.º do tratado que Portugal assinou em Washington, a 4 de abril de 1949.</p></div>
-      <div className="nt-membros"><TituloSeccao id="membros" ler={<>Cada bandeira sobe ao mastro no ano em que o país entrou. No mapa, acendem‑se os que já eram membros. Mova a barra para ver a aliança crescer.</>}>Doze países em 1949, trinta e dois hoje</TituloSeccao>
+      <div className="nt-membros"><TituloSeccao id="membros" ler={<>Cada bandeira surge no ano de adesão do país. No mapa estão destacados os países membros. Mova a barra para mudar o ano.</>}>Países membros, de 1949 a hoje</TituloSeccao>
         <div className="nt-adesao" key={a.ano} aria-live={anda ? "off" : "polite"}><b>{quantos}</b><p><span>{a.dia}</span>{k === 0 ? "Doze países fundam a aliança." : `${a.paises.length === 1 ? "Entra" : "Entram"} ${lista(a.paises.map(artigo))}.`}</p></div>
       </div>
       <div className="nt-mapa">
@@ -36,7 +36,7 @@ export function Parada({ mapa, vista }: { mapa: { paises: { codigo: string; d: s
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <span className="sr-only">{NOMES_NATO[m.p]}, desde {m.dia}</span><i /><img src={enderecoBandeira(iso(m.p))} width={40} height={30} alt="" /></li>)}</ul>
       <div className="nt-anos" data-sem-imagem="">
-        <button type="button" className="nt-andar" onClick={() => { viu.current = true; if (anda) { setAnda(false); return; } if (k >= ultimo) setK(0); setAnda(true); }} aria-label={anda ? "Parar" : "Ver as adesões uma a uma"}><svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.7-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z" />}</svg></button>
+        <button type="button" className="nt-andar" onClick={() => { viu.current = true; if (anda) { setAnda(false); return; } if (k >= ultimo) setK(0); setAnda(true); }} aria-label={anda ? "Parar" : "Ver cada adesão"}><svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.7-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z" />}</svg></button>
         <div role="radiogroup" aria-label="Ano da adesão" ref={fita}>{ADESOES.map((x, i) => <button key={x.ano} type="button" role="radio" aria-checked={i === k} data-feito={i <= k ? "" : undefined} onClick={() => { viu.current = true; setAnda(false); setK(i); }}>{x.ano}</button>)}</div>
       </div>
       <p className="org-fonte">Fonte: <a href="https://www.nato.int/en/about-us/organization/nato-member-countries">NATO</a> (datas de adesão); contornos de Natural Earth</p>

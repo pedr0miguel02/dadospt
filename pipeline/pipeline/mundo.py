@@ -149,7 +149,7 @@ INDICADORES = [
     # Estado e saúde, energia e ambiente
     ("SH.XPD.CHEX.GD.ZS", "Despesa em saúde", "estado", "% do PIB", 1, "neutra", "lin",
      "A despesa corrente em saúde, pública e privada, em percentagem do PIB."),
-    ("SH.XPD.OOPC.CH.ZS", "Saúde paga do bolso das famílias", "estado", "% da despesa em saúde", 1, "menos_melhor", "lin",
+    ("SH.XPD.OOPC.CH.ZS", "Despesa em saúde paga pelas famílias", "estado", "% da despesa em saúde", 1, "menos_melhor", "lin",
      "O que as famílias pagam diretamente quando usam serviços de saúde e compram medicamentos, em percentagem da despesa corrente em saúde."),
     ("SH.MED.PHYS.ZS", "Médicos", "estado", "por 1000 habitantes", 2, "mais_melhor", "lin",
      "Os médicos, de clínica geral e especialistas, por cada 1000 habitantes."),

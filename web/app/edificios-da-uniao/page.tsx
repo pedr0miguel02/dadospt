@@ -17,8 +17,8 @@ import "@/app/historias/historias.css";
 import "./edificios.css";
 
 export const metadata: Metadata = {
-  title: "Os edifícios da União Europeia, em três dimensões",
-  description: "Os sete edifícios onde se decide na União Europeia, em maquetes que rodam: o que se faz em cada um, quem preside, a altura e o que muda em Portugal.",
+  title: "Sedes das instituições europeias em três dimensões",
+  description: "Maquetes em 3D dos sete edifícios das principais instituições da União Europeia, com as funções de cada uma, quem as dirige e os efeitos das suas decisões em Portugal.",
   alternates: { canonical: "/edificios-da-uniao" },
 };
 
@@ -33,15 +33,15 @@ export default function EdificiosDaUniao() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="edificios-da-uniao" tamanho={72} classe="tema-icone" />
-          <h1>Os edifícios da União Europeia</h1>
-          <p className="tema-resumo">Sete edifícios, em quatro cidades, onde se decidem leis, juros e empréstimos que chegam a Portugal.</p>
+          <h1>Sedes das instituições europeias</h1>
+          <p className="tema-resumo">Sete edifícios, em quatro cidades, onde funcionam as instituições que decidem leis, taxas de juro e financiamentos com efeitos em Portugal.</p>
         </header>
         <Praca portugal={emPortugal()} />
         <Caminho votadas={leis.total} aprovadas={leis.aprovadas} portugal={continente} />
         <Cidades sessoes={sessoesEuropeias()} />
         {pontos.length > 24 && <Juros pontos={pontos} />}
         <p className="parlamento-nota nota-fim">
-          Maquetes feitas pelo Lusómetro a partir dos modelos oficiais em três dimensões e das fotografias aéreas de: Bruxelas, <a href="https://datastore.brussels/">Paradigm, UrbIS</a> (CC0); Estrasburgo, <a href="https://data.strasbourg.eu/explore/dataset/odata3d_maquette_2022/">Ville et Eurométropole de Strasbourg</a>, Maquette 3D 2022 (Licence Ouverte 2.0); Luxemburgo, <a href="https://data.public.lu/">Administration du cadastre et de la topographie</a> (CC0); Frankfurt, <a href="https://gds.hessen.de/">Hessische Verwaltung für Bodenmanagement und Geoinformation</a> (Datenlizenz Deutschland Zero 2.0). As fachadas do Louise Weiss, do Tribunal de Justiça e do Banco Europeu de Investimento são fotografias dos próprios modelos; as do Berlaymont, do Europa, do Paul‑Henri Spaak e do Banco Central Europeu são desenhadas. As informações sobre cada edifício vêm das páginas das instituições. Os números das votações são do <a href="https://data.europarl.europa.eu/pt/home">Parlamento Europeu</a> (CC BY 4.0) e os das taxas do <a href="https://data.ecb.europa.eu/">Banco Central Europeu</a>.
+          Maquetes feitas pelo Lusómetro a partir dos modelos oficiais em três dimensões e das fotografias aéreas de: Bruxelas, <a href="https://datastore.brussels/">Paradigm, UrbIS</a> (CC0); Estrasburgo, <a href="https://data.strasbourg.eu/explore/dataset/odata3d_maquette_2022/">Ville et Eurométropole de Strasbourg</a>, Maquette 3D 2022 (Licence Ouverte 2.0); Luxemburgo, <a href="https://data.public.lu/">Administration du cadastre et de la topographie</a> (CC0); Frankfurt, <a href="https://gds.hessen.de/">Hessische Verwaltung für Bodenmanagement und Geoinformation</a> (Datenlizenz Deutschland Zero 2.0). As fachadas do Louise Weiss, do Tribunal de Justiça e do Banco Europeu de Investimento são fotografias dos próprios modelos; as do Berlaymont, do Europa, do Paul‑Henri Spaak e do Banco Central Europeu são desenhadas. As informações sobre cada edifício são das páginas das instituições. Os dados das votações são do <a href="https://data.europarl.europa.eu/pt/home">Parlamento Europeu</a> (CC BY 4.0) e os das taxas do <a href="https://data.ecb.europa.eu/">Banco Central Europeu</a>.
         </p>
       </div>
     </Pagina>

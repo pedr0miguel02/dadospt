@@ -31,7 +31,7 @@ import "./hinos.css";
 
 export const metadata: Metadata = {
   title: "Portugal na Europa",
-  description: "Portugal comparado com os outros Estados-membros da União Europeia, a média da UE e a Zona Euro, em indicadores harmonizados pelo Eurostat.",
+  description: "Portugal comparado com os outros países da União Europeia, a média da União e a área do euro, em indicadores harmonizados pelo Eurostat.",
   alternates: { canonical: "/europa" },
 };
 
@@ -64,11 +64,7 @@ export default function Europa() {
           <header className="tema-cabeca">
             <IconeTema tema="europa" tamanho={72} classe="tema-icone" />
             <h1>Portugal na Europa</h1>
-            <p className="tema-resumo">
-              {lista.length} indicadores medidos com o mesmo método em todos os Estados-{"\u2060"}membros, sobretudo pelo Eurostat. Para cada
-              indicador mostra-se o período mais recente com valores de quase todos os países; os que ainda não publicaram são
-              indicados por baixo da ordenação.
-            </p>
+            <p className="tema-resumo">{lista.length} indicadores calculados com o mesmo método em todos os países da União Europeia, sobretudo pelo Eurostat. Cada um mostra o período mais recente com valores de quase todos os países; os países sem valor nesse período estão indicados abaixo da lista.</p>
           </header>
           <MapaEuropa />
         </div>
@@ -90,8 +86,8 @@ export default function Europa() {
         {retrato.length > 10 && (
           <section className="europa-retrato" aria-labelledby="europa-retrato-titulo">
             <TituloSeccao id="europa-retrato-titulo">
-              O retrato de Portugal
-              <Info sobre="o retrato"><Ler>Cada ponto é um indicador e cada linha um assunto. À direita, a verde, os indicadores em que Portugal está entre os melhores; à esquerda, a vermelho, aqueles em que está entre os piores. Toque num ponto para ver qual é.</Ler>Cada ponto é um dos {retrato.length} indicadores que têm um lado melhor (menos desemprego, mais emprego) e valor em pelo menos 18 países. O lugar conta do melhor para o pior, com os valores arredondados como se mostram no site. Ficam de fora os indicadores sem um lado melhor, como a idade média da população. «Há dez anos» compara o mesmo período de há dez anos; os indicadores sem valor nessa altura aparecem a tracejado. Escolha um ponto para abrir o indicador.</Info>
+              Posição de Portugal em todos os indicadores
+              <Info sobre="o retrato"><Ler>Cada ponto é um indicador e cada linha um assunto. À direita, a verde, os indicadores em que Portugal está entre os melhores; à esquerda, a vermelho, aqueles em que está entre os piores. Toque num ponto para ver qual é.</Ler>Cada ponto é um dos {retrato.length} indicadores em que é possível definir o que é melhor (menos desemprego, mais emprego) e com valor em pelo menos 18 países. A posição é contada do melhor para o pior, com os valores arredondados apresentados no site. Não estão incluídos os indicadores sem essa classificação, como a idade média da população. «Há dez anos» usa o mesmo período de há dez anos; os indicadores sem valor nessa altura aparecem a tracejado. Escolha um ponto para abrir o indicador.</Info>
             </TituloSeccao>
             <Retrato pontos={retrato} />
             <Analise itens={analiseRetrato(retrato)} />

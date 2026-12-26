@@ -47,7 +47,7 @@ export function Histograma({ itens, formatar, comUnidade, nomeItens, umItem, rot
   const maior = Math.abs(ints[n - 1].ate), eixo = (v: number) => noEixo(v, maior, formatar), letras = Math.max(...ints.map((i) => eixo(i.de).length), eixo(ints[n - 1].ate).length), cada = Math.max(1, Math.ceil((letras * 7.2 + 16) / larg)), noFim = Math.ceil((letras * 7.2 * 1.5 + 12) / larg), passoY = Math.max(1, passoRedondo(max, 3));
   const onde = destaque ? ints.findIndex((q) => q.itens.some((i) => i.id === destaque)) : -1, sel = aberta !== null ? ints[aberta] : null, xm = x(med), xr = referencia ? x(referencia.v) : null, 
     // Cada etiqueta vira-se para o lado de fora; se mesmo assim se tocam, a do país desce uma linha
-    letra = (t: string) => t.length * 7.1 + 14, lm = letra(`O do meio ${comUnidade(med)}`), lr = referencia ? letra(`${referencia.nome} ${comUnidade(referencia.v)}`) : 0, esqM = xr !== null ? (xr >= xm ? xm > lm : W - xm < lm) : xm > W * 0.62, esqR = xr !== null && (xr >= xm ? W - xr < lr : xr > lr),
+    letra = (t: string) => t.length * 7.1 + 14, lm = letra(`Mediana ${comUnidade(med)}`), lr = referencia ? letra(`${referencia.nome} ${comUnidade(referencia.v)}`) : 0, esqM = xr !== null ? (xr >= xm ? xm > lm : W - xm < lm) : xm > W * 0.62, esqR = xr !== null && (xr >= xm ? W - xr < lr : xr > lr),
     [am, bm] = esqM ? [xm - lm, xm] : [xm, xm + lm], [ar, br] = xr === null ? [0, 0] : esqR ? [xr - lr, xr] : [xr, xr + lr], emCima = xr !== null && am < br && ar < bm, /* A que passa por cima da outra agulha fica na linha de cima, e essa agulha começa por baixo dela */ passa = xr !== null && ar < xm + 4 && br > xm - 4,
     // Os números da altura ficam do lado em que as colunas são mais baixas
     perto = Math.max(1, Math.ceil(96 / larg)), alta = (l: Intervalo[]) => Math.max(0, ...l.map((q) => q.itens.length)), dir = alta(ints.slice(0, perto)) > alta(ints.slice(-perto));
@@ -68,7 +68,7 @@ export function Histograma({ itens, formatar, comUnidade, nomeItens, umItem, rot
           );
         })}
         {[...ints.map((q) => q.de), ints[n - 1].ate].map((v, i) => ((i % cada === 0 && n - i >= noFim && (i === 0 || i >= noFim)) || i === n ? <text key={v} className="dst-limite" x={Math.min(Math.max(i * larg, 1), W - 1)} y={A + 19} textAnchor={i === 0 ? "start" : i === n ? "end" : "middle"}>{eixo(v)}</text> : null))}
-        {etiqueta(xm, emCima && passa ? 1 : 0, "O do meio", med, "meio", esqM)}
+        {etiqueta(xm, emCima && passa ? 1 : 0, "Mediana", med, "meio", esqM)}
         {referencia && xr !== null && etiqueta(xr, emCima && !passa ? 1 : 0, referencia.nome, referencia.v, "pais", esqR)}
       </svg>
       {sel && (

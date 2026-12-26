@@ -1,6 +1,6 @@
 "use client";
 
-/** Hospital a hospital: o mapa com o tamanho da lista de cada um, a cor pela parte fora do prazo, e uma sala de espera de cem lugares para o escolhido. */
+/** Situação de cada hospital: o mapa com o tamanho da lista de cada um, a cor pela parte fora do prazo, e uma sala de espera de cem lugares para o escolhido. */
 import { useMemo, useState } from "react";
 
 import { ListaPendente } from "@/components/ListaPendente";
@@ -33,7 +33,7 @@ export function Hospitais({ hospitais, meses }: { hospitais: HospitalEspera[]; m
   const linha = (v: (number | null)[]) => v.flatMap((o, i) => (o === null ? [] : [`${X(i).toFixed(1)} ${Y(o).toFixed(1)}`])).join("L");
   return (
     <section className="esp-hospitais" aria-labelledby="esp-onde">
-      <TituloSeccao id="esp-onde">Hospital a hospital<Info sobre="os hospitais"><Ler>Cada círculo é um hospital: maior quando tem mais gente à espera, mais escuro quando mais gente passou do prazo. Escolha um: das cem cadeiras, as vermelhas são os que já esperam há mais tempo do que a lei permite.</Ler>Cada círculo é uma unidade local de saúde ou um instituto de oncologia, desenhado no hospital principal; várias juntam dois ou três hospitais. Nas cirurgias, contam-se os inscritos no fim do mês e os que já passaram do prazo. Nas consultas, o SNS só publica as que se fizeram: mostra-se a parte das primeiras consultas de especialidade que aconteceu depois do prazo. Ficam de fora os Açores e a Madeira, que têm serviços de saúde próprios.</Info></TituloSeccao>
+      <TituloSeccao id="esp-onde">Situação de cada hospital<Info sobre="os hospitais"><Ler>Cada círculo é um hospital. O tamanho corresponde ao número de inscritos e a cor à percentagem com o prazo ultrapassado: quanto mais escura, maior. Escolha um hospital: das cem cadeiras, as vermelhas são os inscritos que esperam há mais tempo do que o prazo legal.</Ler>Cada círculo é uma unidade local de saúde ou um instituto de oncologia, desenhado no hospital principal; várias juntam dois ou três hospitais. Nas cirurgias, são considerados os inscritos no fim do mês e os que têm o prazo ultrapassado. Nas consultas, o SNS só publica as realizadas: a página mostra a percentagem das primeiras consultas de especialidade feitas depois do prazo. Os Açores e a Madeira não estão incluídos, porque têm serviços de saúde próprios.</Info></TituloSeccao>
       <div className="esp-escolha">
         <Seletor legenda="Ver" valor={q} onMudar={(v) => setQ(v as Cuidado)} opcoes={[{ valor: "cirurgia", rotulo: "Cirurgias" }, { valor: "consulta", rotulo: "Primeiras consultas" }]} />
         <ListaPendente rotulo="Hospital" valor={s.h.n} onMudar={setNome} procurar opcoes={[...l].sort((a, b) => nomeULS(a.h).localeCompare(nomeULS(b.h), "pt")).map((o) => ({ valor: o.h.n, rotulo: nomeULS(o.h), detalhe: ONDE[o.h.n] }))} />
@@ -53,7 +53,7 @@ export function Hospitais({ hospitais, meses }: { hospitais: HospitalEspera[]; m
         </div>
         <div className="esp-sala" aria-live="polite">
           <h3>{nomeULS(s.h)}{ONDE[s.h.n] && <small>{ONDE[s.h.n]}</small>}</h3>
-          <p className="esp-dez"><b><Rolo texto={pct(s.fora)} sempre /></b><span>{q === "cirurgia" ? "dos inscritos para cirurgia já passaram do prazo" : "das primeiras consultas fizeram-se depois do prazo"}</span></p>
+          <p className="esp-dez"><b><Rolo texto={pct(s.fora)} sempre /></b><span>{q === "cirurgia" ? "dos inscritos para cirurgia têm o prazo ultrapassado" : "das primeiras consultas fizeram-se depois do prazo"}</span></p>
           <svg className="esp-cadeiras" viewBox="0 0 400 176" role="img" aria-label={`Em cada 100 ${q === "cirurgia" ? "inscritos" : "consultas"}, ${cadeiras} fora do prazo`}>
             {Array.from({ length: 100 }, (_, i) => { const x = (i % 20) * 20 + 2, y = Math.floor(i / 20) * 35 + 2; return <path key={i} data-fora={i < cadeiras || undefined} style={{ transitionDelay: `${(i % 20) * 9 + Math.floor(i / 20) * 24}ms` }} d={`M${x + 2} ${y}h12a3 3 0 0 1 3 3v12h-18v-12a3 3 0 0 1 3-3zM${x - 1} ${y + 17}h18v6h-3v6h-3v-6h-6v6h-3v-6h-3z`} />; })}
           </svg>

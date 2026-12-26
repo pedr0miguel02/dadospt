@@ -12,7 +12,7 @@ import { concelhos as todosOsConcelhos } from "@/lib/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Encontrar concelhos",
-  description: "Escolha o que conta para si (rendas, salários, médicos, escolas, segurança…) e veja os concelhos que ficam entre os melhores em tudo, com os dados do INE.",
+  description: "Escolha critérios como rendas, salários, médicos, escolas ou segurança e veja os concelhos com melhores valores em todos eles, com dados do INE.",
   alternates: { canonical: "/concelhos/encontrar" },
 };
 
@@ -32,10 +32,7 @@ export default async function Encontrar() {
         <header className="tema-cabeca">
           <IconeTema tema="encontrar" tamanho={72} classe="tema-icone" />
           <h1>Encontrar concelhos</h1>
-          <p className="tema-resumo">
-            Escolha o que conta para si e veja os concelhos que ficam entre os melhores em tudo. Não há notas nem pesos: só o lugar de
-            cada concelho nos valores que o INE publica.
-          </p>
+          <p className="tema-resumo">Escolha os critérios que considera importantes e veja os concelhos com melhores valores em todos eles. A lista usa apenas a posição de cada concelho nos valores publicados pelo INE, sem pontuações.</p>
         </header>
         <EncontrarConcelhos />
       </div>

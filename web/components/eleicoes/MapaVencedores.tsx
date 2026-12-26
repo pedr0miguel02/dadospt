@@ -76,7 +76,7 @@ export function LegendaPadroes({ coligacoes = true }: { coligacoes?: boolean }) 
             <defs><pattern id="leg-riscas" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" className="ele-amostra-svg" /><rect x="2.6" width="1.5" height="5" className="ele-amostra-svg-2" /></pattern></defs>
             <rect width="16" height="16" rx="4" fill="url(#leg-riscas)" />
           </svg>
-          Coligação (riscas com as cores dos parceiros)
+          Coligação (faixas com as cores dos parceiros)
         </li>
       )}
     </ul>

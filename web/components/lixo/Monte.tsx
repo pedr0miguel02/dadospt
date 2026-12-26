@@ -53,14 +53,14 @@ export function Monte({ lugares, ano }: { lugares: { c: string; n: string; l: Li
   const abana = () => { for (const s of sacos.current) { s.py = s.y + 9 + Math.random() * 9; s.px = s.x + (Math.random() - 0.5) * 12; } acorda.current(); };
   return (
     <section className="lix-heroi" data-fundo="verde" aria-labelledby="lix-monte">
-      <TituloSeccao id="lix-monte">O monte de cada um<Info sobre="este monte"><Ler>O monte é o lixo que cada pessoa faz num ano, ao pé de uma pessoa do mesmo tamanho. A cor do saco é o tipo de lixo: escuro para o comum e as cores dos ecopontos para o que foi separado.</Ler>Os resíduos urbanos recolhidos em {ano}, divididos pelos habitantes, segundo o INE. São os das casas, mas também os do comércio, dos restaurantes e das ruas: por isso, os concelhos com muitos turistas parecem fazer mais lixo do que os outros. Cada saco são dez quilos e a cor é a do que foi recolhido em separado.</Info></TituloSeccao>
+      <TituloSeccao id="lix-monte">Resíduos produzidos por habitante<Info sobre="este monte"><Ler>Os sacos representam os resíduos produzidos por habitante num ano. A cor indica o tipo de recolha: escuro para a indiferenciada e as cores dos ecopontos para a seletiva.</Ler>Os resíduos urbanos recolhidos em {ano}, divididos pelos habitantes, segundo o INE. Incluem os resíduos das habitações, do comércio, da restauração e da limpeza das ruas, pelo que os concelhos com muito turismo têm valores mais altos. Cada saco representa dez quilos.</Info></TituloSeccao>
       <div className="lix-topo">
         <ListaPendente rotulo="Lugar" valor={e.c} onMudar={setC} procurar opcoes={lugares.map((x) => ({ valor: x.c, rotulo: x.n }))} />
-        <p className="lix-grande" aria-live="polite"><b><Rolo texto={num(e.l.kg)} sempre /></b><span>quilos por pessoa em {ano}, {num(e.l.kg / 365, 1)} por dia{e.c === "PT" ? "" : e.l.kg === pt.kg ? ", tanto como no país" : `. No país são ${num(pt.kg)}`}</span></p>
+        <p className="lix-grande" aria-live="polite"><b><Rolo texto={num(e.l.kg)} sempre /></b><span>quilos por habitante em {ano}, {num(e.l.kg / 365, 1)} por dia{e.c === "PT" ? "" : e.l.kg === pt.kg ? ", o mesmo valor do país" : `. No país são ${num(pt.kg)}`}</span></p>
       </div>
       <div className="lix-monte" ref={ref} style={{ height: H }}>
         <svg viewBox="0 0 90 210" className="lix-pessoa" style={{ height: curto ? 176 : 300 }} aria-hidden="true"><circle cx={45} cy={23} r={20} fill="#ffc72e" /><path d="M45 48c18 0 30 11 30 29v45a7 7 0 0 1-14 0V84h-2v117a9 9 0 0 1-18 0" fill="#fff" /><path d="M45 48c-18 0-30 11-30 29v45a7 7 0 0 0 14 0V84h2v117a7 9 0 0 0 14 0v-65h2V48z" fill="#fff" /><path d="M45 136v72" stroke="#0a6257" strokeWidth={2.6} /></svg>
-        <canvas ref={tela} style={{ width: L, height: H }} onClick={abana} data-dica="Cada saco são 10 kg" role="img" aria-label={`${num(e.l.kg)} quilos de lixo por pessoa em ${ano}, ${e.n}`} />
+        <canvas ref={tela} style={{ width: L, height: H }} onClick={abana} data-dica="Cada saco representa 10 kg" role="img" aria-label={`${num(e.l.kg)} quilos de resíduos por habitante em ${ano}, ${e.n}`} />
       </div>
       <ul className="lix-partes">{partes.map((p) => <li key={p.n}><i style={{ background: p.cor }} /><b>{num(p.kg)} kg</b>{p.n}</li>)}</ul>
     </section>

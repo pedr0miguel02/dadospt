@@ -28,8 +28,8 @@ export function Chefes({ hoje, mandatos, regimes, pessoas }: { hoje: string; man
     <>
       <section className="parlamento-seccao" aria-labelledby="chf-decadas">
         <TituloSeccao id="chf-decadas">
-          Década a década, quem chefiou o Governo
-          <Info sobre="a lista e as datas"><Ler>Cada linha são dez anos e cada bloco é uma pessoa a chefiar o Governo: quanto mais comprido, mais tempo lá esteve. A cor é a época. Toque num bloco, ou escolha uma data, para ver quem governava.</Ler>A lista e as datas são as do Portal do Governo. Antes de 1834, quando não havia Presidente do Conselho, a lista indica o ministro do Reino ou outro equivalente; até 1826, algumas datas só têm o mês e contam-se a partir do dia 1. Entre 1828 e 1834 houve dois governos ao mesmo tempo: em cima, o absolutista; em baixo, o liberal. Os governos seguidos da mesma pessoa contam como uma só passagem. As fotografias vêm da Wikimedia Commons, com licenças livres.</Info>
+          Chefes do Governo em cada década
+          <Info sobre="a lista e as datas"><Ler>Cada linha corresponde a dez anos e cada bloco a um chefe do Governo: quanto mais comprido, mais tempo no cargo. A cor indica o regime. Toque num bloco, ou escolha uma data, para ver quem governava.</Ler>A lista e as datas são as do Portal do Governo. Antes de 1834, quando não havia Presidente do Conselho, a lista indica o ministro do Reino ou outro equivalente; até 1826, algumas datas só têm o mês e contam-se a partir do dia 1. Entre 1828 e 1834 houve dois governos ao mesmo tempo: em cima, o absolutista; em baixo, o liberal. Os governos seguidos da mesma pessoa contam como uma só passagem. As fotografias vêm da Wikimedia Commons, com licenças livres.</Info>
         </TituloSeccao>
         <div className="chf-topo">
           <div className="chf-ficha" style={{ "--cor": COR[meus[0]?.regime ?? "democracia"] } as React.CSSProperties} aria-live="polite">
@@ -41,9 +41,9 @@ export function Chefes({ hoje, mandatos, regimes, pessoas }: { hoje: string; man
             </div>
           </div>
           <div className="chf-dia" data-sem-imagem>
-            <label><span>Quem chefiava o Governo num dia à sua escolha?</span><input type="date" min={mandatos[0].inicio} max={hoje} value={dia} onChange={(e) => { if (e.target.value && e.target.value >= mandatos[0].inicio && e.target.value <= hoje) irPara(e.target.value); else setDia(""); }} /></label>
+            <label><span>Chefe do Governo numa data à escolha</span><input type="date" min={mandatos[0].inicio} max={hoje} value={dia} onChange={(e) => { if (e.target.value && e.target.value >= mandatos[0].inicio && e.target.value <= hoje) irPara(e.target.value); else setDia(""); }} /></label>
             <div>{DIAS_BONS.map(([d, t]) => <button type="button" key={d} aria-pressed={dia === d} onClick={() => irPara(d)}>{t}</button>)}</div>
-            {dia && <p>{nesse.length ? <>A {data(dia)}: <b>{nesse.map((m) => m.nome).join(" e ")}</b>{nesse.length > 1 ? ", um de cada lado" : ""}. {depois > 1 ? <>Daí até hoje, {n0(depois)} pessoas chefiaram o Governo.</> : null}</> : <>A {data(dia)} não há chefe do Governo na lista.</>}</p>}
+            {dia && <p>{nesse.length ? <>A {data(dia)}: <b>{nesse.map((m) => m.nome).join(" e ")}</b>{nesse.length > 1 ? ", um de cada lado" : ""}. {depois > 1 ? <>Desde essa data até hoje, {n0(depois)} pessoas chefiaram o Governo.</> : null}</> : <>A {data(dia)} não há chefe do Governo na lista.</>}</p>}
           </div>
         </div>
         <Decadas mandatos={mandatos} hoje={hoje} nome={nome} escolher={escolher} dia={dia} />
@@ -104,13 +104,13 @@ function Duracoes({ mandatos, hoje, regimes, nome, escolher }: { mandatos: Manda
   return (
     <section className="parlamento-seccao" aria-labelledby="chf-duracao">
       <TituloSeccao id="chf-duracao">
-        Na Primeira República, metade não passou dos {porAlto(rep.mediana)}
-        <Info sobre="quanto durou cada um"><Ler>Cada ponto é uma passagem pela chefia do Governo e quanto mais à direita, mais tempo durou. A régua não é igual: passa de dias a meses e a anos. O traço é o do meio: metade durou menos do que isso.</Ler>Cada ponto é uma passagem pela chefia do Governo, sem interrupção. A distância está em escala logarítmica, para se verem ao mesmo tempo os dias e os anos. O traço marca a mediana: metade durou menos, metade durou mais. A Junta Revolucionária de 1915 e a de 1917 e a Junta de Salvação Nacional não entram.</Info>
+        Na Primeira República, metade dos mandatos não ultrapassou {porAlto(rep.mediana)}
+        <Info sobre="quanto durou cada um"><Ler>Cada ponto é uma passagem pela chefia do Governo: quanto mais à direita, mais tempo durou. A escala não é linear e vai de dias a meses e anos. O traço é a mediana: metade das passagens durou menos.</Ler>Cada ponto é uma passagem pela chefia do Governo, sem interrupção. A escala é logarítmica, para mostrar no mesmo gráfico durações de dias e de anos. O traço marca a mediana: metade durou menos, metade durou mais. A Junta Revolucionária de 1915 e a de 1917 e a Junta de Salvação Nacional não entram.</Info>
       </TituloSeccao>
       <p className="parlamento-nota">Quanto tempo seguido esteve cada chefe do Governo no cargo, em cada regime.</p>
       <div ref={caixa} className="chf-duracoes">
         <svg data-denso width={W} height={A} viewBox={`0 0 ${W} ${A}`} role="group" aria-label="Duração de cada passagem pela chefia do Governo, por regime">
-          {ESCALA.filter((_, i) => !fino || [0, 2, 4, 5, 7].includes(i)).map(([d, t]) => <g key={d} className="chf-ano"><line x1={M + x(d)} x2={M + x(d)} y1={0} y2={A - 20} /><text x={M + x(d)} y={A - 5} textAnchor={d === 1 ? "start" : d > 9000 ? "end" : "middle"}>{d > 9000 ? "36 anos" : t}</text></g>)}
+          {ESCALA.filter((_, i) => W >= 940 || [0, 2, 4, 5, 7].includes(i)).map(([d, t]) => <g key={d} className="chf-ano"><line x1={M + x(d)} x2={M + x(d)} y1={0} y2={A - 20} /><text x={M + x(d)} y={A - 5} textAnchor={d === 1 ? "start" : d > 9000 ? "end" : "middle"}>{d > 9000 ? "36 anos" : t}</text></g>)}
           {filas.map((f, k) => {
             const q = regimes.find((z) => z.id === f.r.id)!, y0 = topo, h = alturas[k], cy = y0 + (fino ? 40 : 0) + (h - (fino ? 40 : 0)) / 2; topo += h;
             return (
@@ -134,7 +134,7 @@ function Mais({ pessoas, nome, escolher }: { pessoas: PessoaChefe[]; nome: strin
   const [todos, setTodos] = useState(false), max = pessoas[0].dias / 365.25, l = pessoas.slice(0, todos ? pessoas.length : 14);
   return (
     <section className="parlamento-seccao" aria-labelledby="chf-mais">
-      <TituloSeccao id="chf-mais">Quem somou mais tempo a chefiar o Governo<Info sobre="esta lista"><Ler>Cada barra é uma pessoa e o comprimento é o tempo todo que chefiou o Governo. Se a barra tem vários pedaços, saiu e voltou. A cor é a época.</Ler>Soma dos dias de todas as passagens de cada pessoa pela chefia do Governo. Cada pedaço da barra é uma passagem, com a cor do regime. O dia da saída não se conta.</Info></TituloSeccao>
+      <TituloSeccao id="chf-mais">Tempo total na chefia do Governo<Info sobre="esta lista"><Ler>Cada barra é uma pessoa e o comprimento é o tempo total na chefia do Governo. Uma barra com vários segmentos corresponde a vários mandatos separados. A cor indica o regime.</Ler>Soma dos dias de todas as passagens de cada pessoa pela chefia do Governo. Cada segmento da barra é uma passagem, com a cor do regime. O dia da saída não se conta.</Info></TituloSeccao>
       <ol className="chf-mais">
         {l.map((p, i) => (
           <li key={p.nome}>

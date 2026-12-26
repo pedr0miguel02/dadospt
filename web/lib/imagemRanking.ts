@@ -304,7 +304,7 @@ export async function desenharPiramide(o: OpcoesPiramide): Promise<Blob> {
 // --- Mapa dos distritos -------------------------------------------------------------------
 
 export interface OpcoesMapaTerritorio extends Moldura {
-  /** O que quer dizer uma área sem valor (por omissão, «Sem valor publicado»). */
+  /** O que significa uma área sem valor (por omissão, «Sem valor publicado»). */
   semValor?: string;
   linhas: { codigo: string; nome: string; valor: number }[];
   unidade: string;
@@ -337,7 +337,7 @@ export async function desenharMapaTerritorio(o: OpcoesMapaTerritorio): Promise<B
     : [{ titulo: null, itens: ordem }];
   const linhasLista = grupos.reduce((n, g) => n + g.itens.length + (g.titulo ? 2 : 0), 0);
   const { formas, caixas, vista } = o.geometria;
-  // As áreas sem valor ficam a cinzento: a legenda diz o que isso quer dizer
+  // As áreas sem valor ficam a cinzento: a legenda diz o que isso significa
   const semValor = formas.some((f) => porCodigo.get(f.codigo) === undefined);
   const alturaPainel = Math.max(640, 40 + 30 + (classes.length + (semValor ? 1 : 0)) * 26 + 34 + 30 + linhasLista * LINHA + 20);
 

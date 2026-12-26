@@ -86,8 +86,8 @@ function Histograma({ precos, realce, classe, ambito }: { precos: number[]; real
   return (
     <figure className="cb-hist">
       <figcaption className="cb-hist-cabeca">
-        <strong>Quantos postos a cada preço</strong>
-        <span aria-live="polite">{sobre !== null ? legenda(sobre) : realce.length ? `As barras escuras são os ${numero(realce.length, 0)} postos ${ambito.grupo}; as de cor, todos os do continente.` : "Cada barra é um cêntimo. Passe ou toque numa barra."}</span>
+        <strong>Número de postos por preço</strong>
+        <span aria-live="polite">{sobre !== null ? legenda(sobre) : realce.length ? `As barras escuras são os ${numero(realce.length, 0)} postos ${ambito.grupo}; as de cor, todos os do continente.` : "Cada barra corresponde a um cêntimo. Passe o rato ou toque numa barra."}</span>
       </figcaption>
       <div className="cb-hist-barras" data-realce={realce.length > 0 || undefined} onPointerLeave={() => setSobre(null)}>
         {conta.map((k, i) => (
@@ -201,12 +201,12 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
   const precosRealce = useMemo(() => (onde || concelho ? (onde ? comEste.filter((p) => km(onde, [p.lat, p.lon]) <= RAIO_KM) : comEste.filter((p) => p.c === concelho!.codigo)).map((p) => p.p[comb][0]) : marca ? comEste.map((p) => p.p[comb][0]) : []), [onde, concelho, comEste, comb, marca]);
 
   const localizar = () => {
-    if (!navigator.geolocation) { setSemLocal("Este navegador não dá a localização."); return; }
+    if (!navigator.geolocation) { setSemLocal("Este navegador não permite obter a localização."); return; }
     setALocalizar(true);
     setSemLocal("");
     navigator.geolocation.getCurrentPosition(
       (pos) => { setOnde([pos.coords.latitude, pos.coords.longitude]); setSlug(""); setALocalizar(false); },
-      () => { setSemLocal("Não foi possível saber a localização. Escolha um concelho."); setALocalizar(false); },
+      () => { setSemLocal("Não foi possível obter a localização. Escolha um concelho."); setALocalizar(false); },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
   };
@@ -278,8 +278,8 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
           <PainelFiltros rotulo="Filtrar os postos" escolhidos={marca ? [{ chave: "marca", texto: marca, tirar: () => setMarca("") }] : []}>
             <CampoEscolha rotulo="Marca" valor={marca} opcoes={[{ valor: "", rotulo: "Todas" }, ...marcas.map(([m, q]) => ({ valor: m, rotulo: m, quantos: q }))]} aoMudar={(m) => { setMarca(m); setQuantos(10); }} />
           </PainelFiltros>
-          <TituloSeccao base="cb-titulo">
-            {onde ? `Até ${RAIO_KM} km de si, do mais barato ao mais caro` : concelho ? `${concelho.nome}, do mais barato ao mais caro` : `Os ${quantos} mais baratos ${marca ? `da marca ${marca}` : "do país"}`}
+          <TituloSeccao base="titulo-seccao cb-titulo">
+            {onde ? `Até ${RAIO_KM} km de si, do mais barato ao mais caro` : concelho ? `${concelho.nome}, do mais barato ao mais caro` : `Os ${quantos} postos mais baratos ${marca ? `da marca ${marca}` : "do país"}`}
             {(onde || concelho) && <button type="button" className="cb-limpar" onClick={() => { setOnde(null); setSlug(""); }}>Ver o país</button>}
           </TituloSeccao>
           {postos ? <Lista postos={lista} comb={comb} distancia={!!onde} nomeComb={nomes[comb]} /> : <p className="cb-vazio">{erro ? "Não foi possível carregar os preços." : "A carregar os preços…"}</p>}
@@ -288,9 +288,9 @@ export function Combustiveis({ nomes, ordem, concelhos, resumo }: { nomes: Recor
       </div>
       {postos && (
         <section className="cb-postos" aria-labelledby="cb-postos">
-          <TituloSeccao id="cb-postos" base="cb-titulo" ler={<>Cada ponto é um posto e cada linha um distrito. Mais à esquerda, mais barato. O traço preto está no posto do meio: metade dos postos do distrito vende mais barato e metade mais caro.</>}>Todos os postos, do mais barato ao mais caro</TituloSeccao>
+          <TituloSeccao id="cb-postos" base="titulo-seccao cb-titulo" ler={<>Cada ponto é um posto e cada linha um distrito. Quanto mais à esquerda, mais baixo o preço. O traço preto é a mediana: metade dos postos do distrito tem um preço mais baixo e metade um preço mais alto.</>}>Todos os postos, do mais barato ao mais caro</TituloSeccao>
           <FitasPostos postos={todosComEste} comb={comb} nomeComb={nomes[comb]} classe={classe} />
-          <p className="cb-nota-fitas" data-sem-imagem="">O combustível é o escolhido no totem, em cima. Os preços dos 0,5 % de postos em cada extremo ficam encostados à margem.</p>
+          <p className="cb-nota-fitas" data-sem-imagem="">O combustível é o escolhido no topo da página. Os preços dos 0,5 % de postos em cada extremo aparecem junto à margem.</p>
         </section>
       )}
     </div>

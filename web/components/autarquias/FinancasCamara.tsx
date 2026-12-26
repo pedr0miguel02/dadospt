@@ -37,22 +37,21 @@ export function FinancasCamara({ codigo, nome, slug }: { codigo: string; nome: s
 
   return (
     <section className="ct-camara cm-camara" aria-labelledby="cm-camara-titulo">
-      <TituloSeccao base="" id="cm-camara-titulo" ler={<>Lê‑se da esquerda para a direita: o que entra na câmara, a barra do meio, que é o total, e para onde sai. Quanto mais grossa a faixa, mais dinheiro.</>}>Finanças da Câmara Municipal</TituloSeccao>
+      <TituloSeccao base="" id="cm-camara-titulo" ler={<>O gráfico lê‑se da esquerda para a direita: as receitas da câmara, o total na barra do meio e as despesas. A largura de cada faixa é proporcional ao valor.</>}>Finanças da Câmara Municipal</TituloSeccao>
       {contas.length > 0 && (
         <>
-          <h3 className="mt-concelho-sub">De onde vem e para onde vai o dinheiro</h3>
+          <h3 className="mt-concelho-sub">Receitas e despesas</h3>
           <FluxoDinheiro anos={contas} nome={`Câmara Municipal ${deLugar(nome)}`} />
           <p className="cm-aprofundar" data-sem-imagem="">
             <Link href={pagina}>
               <b>Ver as contas em detalhe</b>
               <span>
-                Cada rubrica desde {anosLongos()[0]}, o investimento por tipo de obra, o balanço, os resultados e o que o Orçamento do
-                Estado transfere.
+                Cada rubrica desde {anosLongos()[0]}, o investimento por tipo de obra, o balanço, os resultados e as transferências do Orçamento do Estado.
               </span>
             </Link>
           </p>
           <h3 className="mt-concelho-sub">
-            Rubrica a rubrica
+            Todas as rubricas
             <Info sobre="a árvore das contas">
               Cada rubrica da receita e da despesa abre-se nas suas partes, como a DGAL as classifica: capítulo, grupo, artigo,
               subartigo e alínea. A percentagem é o peso no ramo de cima. A receita não inclui o saldo do ano anterior.
@@ -69,7 +68,7 @@ export function FinancasCamara({ codigo, nome, slug }: { codigo: string; nome: s
       {ffd && (
         <>
           <h3 className="mt-concelho-sub">Fundo de Financiamento da Descentralização</h3>
-          <p className="ele-nota">O que o Estado paga à câmara pelas competências que lhe transferiu.</p>
+          <p className="ele-nota">Valor pago pelo Estado à câmara pelas competências transferidas.</p>
           {ffd}
         </>
       )}

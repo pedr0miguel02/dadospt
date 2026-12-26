@@ -19,10 +19,10 @@ export function Territorio({ etapas, cidades }: { etapas: string[]; cidades: { a
   return (
     <section className="hh-territorio" data-fundo="amarelo" aria-labelledby="hh-territorio" ref={ref}>
       <div className="hh-territorio-texto">
-        <h2 id="hh-territorio">Um país que cresceu para sul<Info rotulo="Como se lê este gráfico"><Ler>A azul está o que já era Portugal no ano escolhido e o resto ainda não. Mova a barra para ver a fronteira descer para sul.</Ler></Info></h2>
+        <h2 id="hh-territorio">Expansão do território até 1249<Info rotulo="Como se lê este gráfico"><Ler>A azul está o território português no ano escolhido. Mova a barra para mudar o ano.</Ler></Info></h2>
         <div className="hh-etapa" key={k} aria-live="polite"><p><b>{e.a}</b></p><h3>{e.t}</h3><p>{e.x}</p></div>
         <Correr anos={ETAPAS.map((x) => x.a)} k={k} setK={setK} ms={1700} rotulo="Etapa" />
-        <p className="hh-nota">Metade do continente mudou de mãos em pouco mais de um século.<Info sobre="este mapa">Cada mancha mostra, com os concelhos de hoje, a parte do continente que ficou portuguesa de vez por volta desse ano. A fronteira verdadeira era incerta e andou para trás e para a frente. As cidades têm o ano da conquista definitiva; Silves é discutida. As datas são as das obras de história medieval.</Info></p>
+        <p className="hh-nota">A expansão para sul decorreu em pouco mais de um século.<Info sobre="este mapa">Cada área mostra, com os concelhos atuais, a parte do continente que passou definitivamente para Portugal por volta desse ano. A fronteira real era incerta e avançou e recuou várias vezes. As cidades têm o ano da conquista definitiva; a data de Silves é discutida. As datas são as das obras de história medieval.</Info></p>
       </div>
       <svg viewBox={`${CAIXA.x - 6} ${CAIXA.y - 8} ${CAIXA.w + 14} ${CAIXA.h + 14}`} className="hh-etapas" role="img" aria-label={`Portugal em ${e.a}: ${e.t}`}>
         {etapas.map((d, i) => <path key={i} d={d} data-on={i <= k ? "" : undefined} data-nova={i === k ? "" : undefined} />)}

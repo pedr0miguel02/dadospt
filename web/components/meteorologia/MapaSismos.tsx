@@ -203,7 +203,7 @@ function Painel({ zona, w, h, vista, mod, sismos, ativo, onSobre, onEscolher, vo
           maxFoco={6}
           lugares={geo.lugares}
           role="img"
-          aria-label={`Mapa dos epicentros dos ${n} sismos na zona ${NOME_ZONA[zona]}${sentidos ? `, ${sentidos} sentidos pela população` : ""}. A lista dos sentidos está por baixo.`}
+          aria-label={`Mapa dos epicentros dos ${n} sismos na zona ${NOME_ZONA[zona]}${sentidos ? `, ${sentidos} sentidos pela população` : ""}. Segue-se a lista dos sismos sentidos.`}
           className="sm-mapa"
           style={{ height: h }}
           onPointerMove={(e) => { if (e.pointerType === "mouse") onSobre(maisPerto(e.clientX, e.clientY, 14)); }}

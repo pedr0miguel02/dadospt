@@ -31,8 +31,8 @@ function votosDe(v: Votacao, paises: string[], letras: string | undefined): [str
 }
 /** O que aconteceu, numa frase. */
 function desfecho(v: Votacao, ano: number): string {
-  if (v.r === "S") return "Aprovada sem votação."; if (v.r === "V") return `Não passou: ${v.contra.split(" ").map((c) => nomeNoAno(c, ano)).join(" e ")} ${v.contra.includes(" ") ? "vetaram" : "vetou"}${v.contra.includes(" ") || v.mesa ? "" : "."}`.replace(/([^.])$/, "$1.");
-  if (v.r === "F") return "Não passou: faltaram votos a favor."; if (v.r === "U") return "Aprovada por unanimidade."; return v.orgao === "AG" ? `Aprovada com ${v.s} votos a favor.` : `Aprovada com ${v.s} dos ${v.mesa.split(" ").length} votos.`;
+  if (v.r === "S") return "Aprovada sem votação."; if (v.r === "V") return `Rejeitada: ${v.contra.split(" ").map((c) => nomeNoAno(c, ano)).join(" e ")} ${v.contra.includes(" ") ? "vetaram" : "vetou"}${v.contra.includes(" ") || v.mesa ? "" : "."}`.replace(/([^.])$/, "$1.");
+  if (v.r === "F") return "Rejeitada: sem os votos a favor necessários."; if (v.r === "U") return "Aprovada por unanimidade."; return v.orgao === "AG" ? `Aprovada com ${v.s} votos a favor.` : `Aprovada com ${v.s} dos ${v.mesa.split(" ").length} votos.`;
 }
 
 function Detalhe({ v, mapa, votos }: { v: Votacao; mapa: MapaMundoONU; votos: [string, Letra][] | null }) {
@@ -45,13 +45,13 @@ function Detalhe({ v, mapa, votos }: { v: Votacao; mapa: MapaMundoONU; votos: [s
   return (
     <section className="ov-detalhe" aria-labelledby="votacao">
       <p className="ov-quando">{v.orgao === "AG" ? "Assembleia Geral" : "Conselho de Segurança"}, {dataLonga(v.dia)}</p>
-      <TituloSeccao id="votacao" ler={v.r === "S" ? undefined : "É o mundo visto do Polo Norte e cada país tem a cor do seu voto: azul a favor, azul‑claro abstenção, vermelho contra. Os cinzentos não votaram ou não estavam lá. Toque num dos números para ver que países são."}>{v.pt}</TituloSeccao>
+      <TituloSeccao id="votacao" ler={v.r === "S" ? undefined : "O mapa mostra o mundo visto do Polo Norte, com a cor do voto de cada país: azul a favor, azul‑claro abstenção, vermelho contra. Os países a cinzento não votaram ou não participavam na votação. Toque num dos números para ver a lista de países."}>{v.pt}</TituloSeccao>
       <p className="ov-desfecho">{desfecho(v, ano)} {v.pt_ === "-" ? (v.orgao === "AG" ? "Portugal ainda não era membro." : v.mesa ? "Portugal não estava no Conselho." : "") : v.pt_ === "S" ? "" : <strong>Portugal {VOTOU[v.pt_]}.</strong>}</p>
       {v.r !== "S" && <>
         <div className="ov-mapa"><MundoPolar mapa={mapa} pintar={pintar} escolhido={v.pt_ === "-" ? null : "PT"} inicio={-28} rotulo="O mundo visto do Polo Norte, com o voto de cada país" /></div>
         <div className="ov-contas">{grupos.map(({ x, quem }) => { const n = conta[x]; return n ? <button key={x} type="button" aria-pressed={curta === x} onClick={() => setAberta(x)} disabled={!quem.length}><b>{n}</b><span data-voto={x}>{x === "A" && n > 1 ? "Abstenções" : x === "X" && n > 1 ? "Não votaram" : NOME[x]}</span></button> : null; })}</div>
         {lista.length > 0 && <ul className="ov-quem">{lista.map((c) => <li key={c} data-pt={c === "PT" ? "" : undefined}>{!SEM_BANDEIRA.has(c) && <BandeiraPais pais={c} largura={20} redonda />}{nomeNoAno(c, ano)}</li>)}</ul>}
-        {v.orgao === "CS" && !v.mesa && <p className="ov-nota">A fonte só diz quem vetou e quem se absteve.</p>}
+        {v.orgao === "CS" && !v.mesa && <p className="ov-nota">A fonte indica apenas os países que vetaram e os que se abstiveram.</p>}
       </>}
       <p className="ov-oficial" data-sem-imagem=""><span lang="en">{v.en}</span><br />{v.codigo}{l.texto && <>, <a href={l.texto}>documento</a></>}{l.registo && <>, <a href={l.registo}>registo da votação</a></>}</p>
       <p className="org-fonte sr-only">Fonte: Nações Unidas, {v.orgao === "AG" ? "Biblioteca Dag Hammarskjöld" : "Peace and Security Data Hub"}</p>
@@ -93,10 +93,10 @@ export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos, 
   return (
     <section className="ov-seccao" id="votacoes" aria-labelledby="ov-titulo" ref={seccao}>
       <Suspense fallback={null}><Endereco aoMudar={doEndereco} /></Suspense>
-      <h2 className="titulo-seccao" id="ov-titulo">Todas as votações<Info sobre="esta lista"><Ler>Escolha uma votação na lista. O mapa é o mundo visto do Polo Norte: azul para quem votou a favor, azul‑claro para quem se absteve, coral para quem votou contra e cinzento para quem não votou ou não estava na votação. Por baixo, cada número abre a lista dos países que votaram assim.</Ler>Na Assembleia Geral, estão todas as resoluções adotadas por votação registada desde 1946. As que passam por consenso, que são a maioria, não têm votos. No Conselho de Segurança, todas as resoluções e os projetos que não passaram: todos os vetos desde 1946 e, desde 1992, também os que não tiveram votos que chegassem. Os títulos em português são do Lusómetro e resumem o título oficial, em inglês, que está em cada votação.</Info></h2>
+      <h2 className="titulo-seccao" id="ov-titulo">Todas as votações<Info sobre="esta lista"><Ler>Escolha uma votação na lista. O mapa é o mundo visto do Polo Norte: azul para quem votou a favor, azul‑claro para quem se absteve, coral para quem votou contra e cinzento para quem não votou ou não participava na votação. Cada número abre a lista dos países com esse sentido de voto.</Ler>A lista da Assembleia Geral inclui todas as resoluções adotadas por votação registada desde 1946. As adotadas por consenso, que são a maioria, não têm votos registados. A do Conselho de Segurança inclui todas as resoluções e os projetos rejeitados: todos os vetos desde 1946 e, desde 1992, também os que não obtiveram os votos necessários. Os títulos em português são do Lusómetro e resumem o título oficial, em inglês, que está em cada votação.</Info></h2>
     <div className="ov-corpo">
       <div className="ov-procura" role="search" data-sem-imagem="">
-        <label><span className="sr-only">Procurar nas votações da ONU</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" /><path d="M13 13l4.4 4.4" /></svg><input type="search" value={q} placeholder="Um assunto, um país ou um número" autoComplete="off" spellCheck={false} enterKeyHint="search" onChange={(e) => { setQ(e.target.value.slice(0, 80)); setMostrar(PAGINA); guardar(e.target.value, largo ? null : sel); }} /></label>
+        <label><span className="sr-only">Procurar nas votações da ONU</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" /><path d="M13 13l4.4 4.4" /></svg><input type="search" value={q} placeholder="Assunto, país ou número" autoComplete="off" spellCheck={false} enterKeyHint="search" onChange={(e) => { setQ(e.target.value.slice(0, 80)); setMostrar(PAGINA); guardar(e.target.value, largo ? null : sel); }} /></label>
         <div className="ov-filtros">
           <Seletor legenda="Onde" valor={orgao} onMudar={muda((v: string) => setOrgao(v as Orgao))} opcoes={[{ valor: "todos", rotulo: "Tudo" }, { valor: "AG", rotulo: "Assembleia Geral", curto: "Assembleia" }, { valor: "CS", rotulo: "Conselho de Segurança", curto: "Conselho" }]} />
           <Seletor legenda="Voto de Portugal" valor={voto} onMudar={muda((v: string) => setVoto(v as Voto))} opcoes={[{ valor: "todos", rotulo: "Todos" }, { valor: "Y", rotulo: "A favor" }, { valor: "A", rotulo: "Abstenção" }, { valor: "N", rotulo: "Contra" }]} />
@@ -105,20 +105,20 @@ export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos, 
       </div>
       <div className="ov-lista">
         <div className="ov-quantas" role="status">
-          {procura || comFiltro ? (!todas && !falhou ? <p>A procurar…</p> : <p><b>{num(lista.length)}</b> {lista.length === 1 ? "votação" : "votações"}</p>) : <p><b>{num(total)}</b> votações, da mais recente para a mais antiga</p>}
+          {procura || comFiltro ? (!todas && !falhou ? <p>A pesquisar…</p> : <p><b>{num(lista.length)}</b> {lista.length === 1 ? "votação" : "votações"}</p>) : <p><b>{num(total)}</b> votações, da mais recente para a mais antiga</p>}
           {(procura || comFiltro) && todas && votou > 1 && voto === "todos" && <div className="ov-soma"><i aria-hidden="true">{(["Y", "A", "N"] as const).map((x) => (soma[x] ? <u key={x} data-voto={x} style={{ flexGrow: soma[x] }} /> : null))}</i><p>Portugal: {num(soma.Y)} a favor, {num(soma.A)} {soma.A === 1 ? "abstenção" : "abstenções"} e {num(soma.N)} contra</p></div>}
         </div>
         <ol>{lista.slice(0, mostrar).map((v) => { const k = chaveVoto(v), aqui = !!sel && chaveVoto(sel) === k; return (
           <li key={k} data-aqui={aqui ? "" : undefined}>
             <button type="button" aria-pressed={largo ? aqui : undefined} aria-expanded={largo ? undefined : aqui} onClick={() => escolher(v)}>
               <time dateTime={v.dia}>{dataCurta(v.dia)}, {v.orgao === "AG" ? "Assembleia Geral" : "Conselho de Segurança"}</time><strong>{v.pt}</strong>
-              <span className="ov-pt" data-voto={v.pt_ === "-" ? undefined : v.pt_}>{v.pt_ === "-" ? (v.r === "V" ? "Vetada" : v.r === "F" ? "Não passou" : v.r === "S" ? "Sem votação" : v.r === "U" ? "Unanimidade" : v.s !== null ? `${v.s}–${v.n}` : "") : <><BandeiraPais pais="PT" largura={18} redonda />{NOME[v.pt_]}</>}</span>
+              <span className="ov-pt" data-voto={v.pt_ === "-" ? undefined : v.pt_}>{v.pt_ === "-" ? (v.r === "V" ? "Vetada" : v.r === "F" ? "Rejeitada" : v.r === "S" ? "Sem votação" : v.r === "U" ? "Unanimidade" : v.s !== null ? `${v.s}–${v.n}` : "") : <><BandeiraPais pais="PT" largura={18} redonda />{NOME[v.pt_]}</>}</span>
             </button>
             {!largo && aqui && detalhe}
           </li>); })}</ol>
-        {!lista.length && todas && comFiltro && achadas.length > 0 && <p className="ov-aviso">{achadas.length === 1 ? "Há uma votação com estas palavras" : `Há ${num(achadas.length)} votações com estas palavras`}, mas nenhuma com os filtros escolhidos. <button type="button" onClick={() => { setOrgao("todos"); setVoto("todos"); setAno("todos"); setMostrar(PAGINA); }}>Procurar em todas</button></p>}
-        {!lista.length && todas && !(comFiltro && achadas.length > 0) && <p className="ov-aviso">Nenhuma votação com estas palavras. Experimente uma palavra só, ou o nome em inglês.</p>}
-        {falhou && <p className="ov-aviso">Não foi possível carregar a lista completa. <button type="button" onClick={pedir}>Tentar de novo</button></p>}
+        {!lista.length && todas && comFiltro && achadas.length > 0 && <p className="ov-aviso">{achadas.length === 1 ? "Há uma votação com estas palavras" : `Há ${num(achadas.length)} votações com estas palavras`}, mas nenhuma com os filtros escolhidos. <button type="button" onClick={() => { setOrgao("todos"); setVoto("todos"); setAno("todos"); setMostrar(PAGINA); }}>Pesquisar em todas</button></p>}
+        {!lista.length && todas && !(comFiltro && achadas.length > 0) && <p className="ov-aviso">Nenhuma votação com estas palavras. Experimente pesquisar só uma palavra ou o nome em inglês.</p>}
+        {falhou && <p className="ov-aviso">Não foi possível carregar a lista completa. <button type="button" onClick={pedir}>Tentar novamente</button></p>}
         {(lista.length > mostrar || !todas) && lista.length > 0 && !falhou && <button type="button" className="botao-secundario ov-mais" onClick={() => setMostrar(mostrar + 30)}>Ver mais</button>}
       </div>
       <div className="ov-lado" aria-live="polite">{largo && detalhe}</div>

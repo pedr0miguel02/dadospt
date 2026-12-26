@@ -135,7 +135,7 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
       <div className="europa-resultado">
       <div className="ranking-cabeca">
         <div className="ranking-titulo">
-          <TituloSeccao base="" ler={<>Cada bandeira é um país, no lugar do seu valor: à esquerda os mais baixos e à direita os mais altos. O traço é a média da União Europeia. As bandeiras empilhadas têm valores parecidos. Os botões mostram o mesmo num mapa ou ano a ano.</>}>{ind.nome}</TituloSeccao>
+          <TituloSeccao base="" ler={<>Cada bandeira é um país, colocada segundo o seu valor: os mais baixos à esquerda e os mais altos à direita. O traço é a média da União Europeia. As bandeiras empilhadas têm valores próximos. Os botões permitem ver os mesmos dados num mapa ou em cada ano.</>}>{ind.nome}</TituloSeccao>
           <Partilhar
             ligacao={() => `${window.location.origin}/europa#${ind.slug}`}
             imagem={imagem}

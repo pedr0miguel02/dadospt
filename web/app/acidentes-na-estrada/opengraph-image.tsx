@@ -1,10 +1,10 @@
 import { cartao, TAMANHO } from "@/lib/og/cartao";
 
-export const alt = "Acidentes na estrada, no Lusómetro";
+export const alt = "Acidentes rodoviários, no Lusómetro";
 export const size = TAMANHO;
 export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Transportes", titulo: "Acidentes na estrada", subtitulo: "Quem morre nas estradas portuguesas, a que horas, em que sítios e como estamos na Europa." });
+  return cartao({ rotulo: "Transportes", titulo: "Acidentes rodoviários", subtitulo: "Vítimas por hora, dia da semana e concelho, e comparação com a União Europeia." });
 }

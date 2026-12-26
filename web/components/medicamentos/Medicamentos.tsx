@@ -40,7 +40,7 @@ function Frascos({ d, anos }: { d: DadosMedicamentos; anos: { ano: string; v: [n
   const mt = Math.max(...d.meses.map((_, i) => (d.hospitais[i] ?? 0) + d.farmaciasSns[i] + d.farmaciasUtentes[i])), pm = W / 12, AM = 96;
   return (
     <section aria-labelledby="med-despesa">
-      <TituloSeccao id="med-despesa">{`Quanto se gastou em medicamentos em ${eu.ano}`}<Info sobre="esta despesa"><Ler>Cada frasco é um ano e a altura é o dinheiro gasto em medicamentos. As cores separam quem pagou: o SNS nos hospitais, o SNS nas farmácias e os utentes. Escolha um ano para ver, em baixo, a despesa de cada mês.</Ler>Junta o que os hospitais do SNS gastam em medicamentos com o que se gasta nas farmácias em medicamentos comparticipados, separando o que paga o SNS do que paga o utente. Só o Continente. Não entram os medicamentos sem comparticipação, os hospitais privados nem as Regiões Autónomas. Não se descontou a inflação.</Info></TituloSeccao>
+      <TituloSeccao id="med-despesa">{`Despesa com medicamentos em ${eu.ano}`}<Info sobre="esta despesa"><Ler>Cada frasco é um ano e a altura é a despesa com medicamentos. As cores distinguem a despesa do SNS nos hospitais, do SNS nas farmácias e dos utentes. Escolha um ano para ver a despesa de cada mês.</Ler>Inclui a despesa dos hospitais do SNS com medicamentos e a despesa nas farmácias com medicamentos comparticipados, separando a parte do SNS e a do utente. Os dados são apenas do continente. Não inclui os medicamentos sem comparticipação, os hospitais privados nem as Regiões Autónomas. Os valores não estão ajustados à inflação.</Info></TituloSeccao>
       <div className="med-topo" aria-live="polite">
         <p className="med-total"><b><Rolo texto={M(tot[k])} sempre /></b>{ant && <span>{tot[k] >= tot[k - 1] ? "mais" : "menos"} {n1(Math.abs(tot[k] / tot[k - 1] - 1) * 100)} % do que em {ant.ano}</span>}</p>
         <ul>{PARTES.map((p, i) => <li key={p.nome}><i style={{ background: p.cor }} /><b>{M(eu.v[i])}</b><span>{p.nome}</span></li>)}</ul>
@@ -60,7 +60,7 @@ function Frascos({ d, anos }: { d: DadosMedicamentos; anos: { ano: string; v: [n
             );
           })}
         </svg>
-        <h3 className="med-sub">Mês a mês, em {eu.ano}</h3>
+        <h3 className="med-sub">Por mês, em {eu.ano}</h3>
         <svg data-denso className="med-meses" width={W} height={AM + 24} viewBox={`0 0 ${W} ${AM + 24}`} role="group" aria-label={`Despesa em cada mês de ${eu.ano}`}>
           {m.map((x, i) => { let y = AM; const s = x[0] + x[1] + x[2]; return <g key={i} data-dica={`${MES[i]} de ${eu.ano}: ${M(s)}\n${PARTES.map((p, j) => `${p.nome}: ${M(x[j])}`).join("\n")}`}><rect className="alvo" x={i * pm} y={0} width={pm} height={AM} />{x.map((_, j) => { const q = (vm[i * 3 + j] / mt) * (AM - 4); y -= q; return <rect key={j} x={i * pm + 2} y={y} width={pm - 4} height={Math.max(0, q)} style={{ fill: PARTES[j].cor }} />; })}<text x={i * pm + pm / 2} y={AM + 17} textAnchor="middle">{estreito ? MES[i][0].toUpperCase() : MES[i].slice(0, 3)}</text></g>; })}
         </svg>
@@ -77,7 +77,7 @@ function Grupos({ g, ultimo }: { g: DadosMedicamentos["grupos"]; ultimo: string 
   const e = lista.find((x) => x.id === eleito) ?? lista[0], serie = cheios.map(([a, i]) => ({ a, v: e.v[i] })), mx = Math.max(...serie.map((x) => x.v)), LW = Math.min(W, 1180), xa = (a: string) => ((Number(a) - Number(serie[0].a)) / (Number(serie[serie.length - 1].a) - Number(serie[0].a))) * (LW - 16) + 8, ya = (v: number) => 96 - (v / mx) * 78;
   return (
     <section aria-labelledby="med-grupos">
-      <TituloSeccao id="med-grupos">{`Para que servem os medicamentos que o SNS paga nas farmácias, em ${ano}`}<Info sobre="os grupos"><Ler>Cada retângulo é um grupo de medicamentos e a área é o dinheiro que o SNS lá gastou: quanto maior, mais caro sai. Escolha um para ver, em baixo, como mudou a despesa ano a ano.</Ler>Os grupos são os da classificação farmacoterapêutica do Infarmed, com nomes mais simples. A área de cada bloco é a despesa do SNS nas farmácias do Continente, e o desenho inteiro cresce com a despesa do ano. Os medicamentos dados nos hospitais, como quase todos os do cancro, não estão aqui.{g.fora.length > 0 && ` ${g.fora.join(" e ")} fica de fora porque o quadro por grupos que o portal publica não soma a despesa desse ano.`}</Info></TituloSeccao>
+      <TituloSeccao id="med-grupos">{`Despesa do SNS nas farmácias por tipo de medicamento, em ${ano}`}<Info sobre="os grupos"><Ler>Cada retângulo é um grupo de medicamentos e a área é proporcional à despesa do SNS. Escolha um grupo para ver a evolução anual.</Ler>Os grupos são os da classificação farmacoterapêutica do Infarmed, com nomes simplificados. A área de cada bloco é a despesa do SNS nas farmácias do Continente e o tamanho total varia com a despesa do ano. Os medicamentos dispensados nos hospitais, como a maioria dos usados no cancro, não estão incluídos.{g.fora.length > 0 && ` ${g.fora.join(" e ")} não está incluído porque o quadro por grupos publicado no portal não corresponde à despesa total desse ano.`}</Info></TituloSeccao>
       <div ref={caixa}>
         <div className="med-blocos" style={{ height: H }}>
           {lista.map((x, i) => { const q = r[i], g2 = q.w > 92 && q.h > 58, gg = q.w > 190 && q.h > 100; return (
@@ -94,7 +94,7 @@ function Grupos({ g, ultimo }: { g: DadosMedicamentos["grupos"]; ultimo: string 
           </svg>
         </div>
       </div>
-      <p className="med-fim">Os dados vão até {MES[Number(ultimo.slice(5)) - 1]} de {ultimo.slice(0, 4)}; aqui só entram os anos completos.</p>
+      <p className="med-fim">Os dados vão até {MES[Number(ultimo.slice(5)) - 1]} de {ultimo.slice(0, 4)}; o gráfico inclui apenas os anos completos.</p>
     </section>
   );
 }
@@ -105,7 +105,7 @@ function Cartela({ d }: { d: DadosMedicamentos }) {
   const linha = (l: number[]) => `M${l.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("L")}`;
   return (
     <section aria-labelledby="med-genericos">
-      <TituloSeccao id="med-genericos">{`Em cada cem comprimidos, ${cheias} são genéricos, em ${g.anos[k]}`}<Info sobre="os genéricos e os preços"><Ler>São cem comprimidos: os verdes são genéricos e os cinzentos os outros. As linhas comparam o preço médio de uma embalagem com o preço médio só dos genéricos. As barras são a mesma conta em cada região.</Ler>Conta as unidades de medicamentos comparticipados que as farmácias do Continente entregam: comprimidos, cápsulas, ampolas e outras. O preço médio é o valor de venda ao público de todas as embalagens, dividido pelo número delas, e junta a parte do SNS com a do utente. Os genéricos são mais baratos também porque se vendem para doenças com medicamentos mais antigos.</Info></TituloSeccao>
+      <TituloSeccao id="med-genericos">{`Em cada cem unidades vendidas, ${cheias} são genéricos, em ${g.anos[k]}`}<Info sobre="os genéricos e os preços"><Ler>Os cem comprimidos representam as unidades vendidas: os verdes são genéricos e os cinzentos são os restantes. As linhas comparam o preço médio de todas as embalagens com o dos genéricos. As barras mostram a percentagem de genéricos em cada região.</Ler>São consideradas as unidades de medicamentos comparticipados dispensados nas farmácias do continente: comprimidos, cápsulas, ampolas e outras. O preço médio é o valor de venda ao público de todas as embalagens, dividido pelo número delas, e inclui a parte do SNS e a do utente. A diferença de preço resulta também de os genéricos corresponderem a medicamentos mais antigos.</Info></TituloSeccao>
       <div className="med-gen">
         <div>
           <svg data-denso className="med-cartela" viewBox="0 0 560 300" role="img" aria-label={`${cheias} em cada cem unidades são genéricos`}>
@@ -118,7 +118,7 @@ function Cartela({ d }: { d: DadosMedicamentos }) {
         </div>
         <div ref={caixa}>
           <h3 className="med-sub">Preço médio de uma embalagem em {p.anos[j]}</h3>
-          <div className="med-precos" aria-live="polite"><p><b><Rolo texto={eur(p.medio[j])} sempre /></b><span>todos os medicamentos</span></p><p className="g"><b><Rolo texto={eur(p.generico[j])} sempre /></b><span>só os genéricos</span></p></div>
+          <div className="med-precos" aria-live="polite"><p><b><Rolo texto={eur(p.medio[j])} sempre /></b><span>todos os medicamentos</span></p><p className="g"><b><Rolo texto={eur(p.generico[j])} sempre /></b><span>apenas genéricos</span></p></div>
           <svg data-denso className="med-linhas" width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label="Preço médio por embalagem em cada ano">
             <line x1={0} x2={W} y1={A} y2={A} /><path className="t" d={linha(p.medio)} /><path className="g" d={linha(p.generico)} />
             <text className="fim" x={x(u) + 10} y={y(p.medio[u]) + 5}>{eur(p.medio[u])}</text><text className="fim g" x={x(u) + 10} y={y(p.generico[u]) + 5}>{eur(p.generico[u])}</text>
@@ -135,7 +135,7 @@ function Reacoes({ r }: { r: DadosMedicamentos["reacoes"] }) {
   const l = Object.entries(r).map(([a, [t, ...v]]) => ({ a, t, v })), [caixa, W] = useLargura<HTMLDivElement>(1180), max = Math.max(...l.map((x) => x.t)), H = W < 640 ? 40 : 34, esq = 54, dir = 76, larg = (v: number) => (v / max) * (W - esq - dir);
   return (
     <section aria-labelledby="med-reacoes">
-      <TituloSeccao id="med-reacoes">{`Quem avisa quando um medicamento faz mal`}<Info sobre="estas notificações"><Ler>Cada barra é um ano e o comprimento é o número de avisos recebidos. As cores dizem quem avisou: profissionais de saúde, utentes ou indústria farmacêutica.</Ler>São suspeitas de reações adversas enviadas ao Sistema Nacional de Farmacovigilância. Uma notificação não prova que o medicamento tenha causado o problema, e a mesma pessoa pode dar origem a mais de uma. Qualquer pessoa pode notificar no Portal RAM do Infarmed. As da indústria incluem casos descritos na literatura científica. Desde novembro de 2017, a indústria comunica também as reações não graves, o que fez subir os números.</Info></TituloSeccao>
+      <TituloSeccao id="med-reacoes">{`Notificações de reações adversas`}<Info sobre="estas notificações"><Ler>Cada barra é um ano e o comprimento é o número de notificações recebidas. As cores indicam a origem: profissionais de saúde, utentes ou indústria farmacêutica.</Ler>São suspeitas de reações adversas enviadas ao Sistema Nacional de Farmacovigilância. Uma notificação não prova que o medicamento tenha causado o problema, e a mesma pessoa pode dar origem a mais de uma. Qualquer pessoa pode notificar no Portal RAM do Infarmed. As da indústria incluem casos descritos na literatura científica. Desde novembro de 2017, a indústria comunica também as reações não graves, o que fez subir os números.</Info></TituloSeccao>
       <div ref={caixa}>
         <svg data-denso className="med-reac" width={W} height={l.length * H + 4} viewBox={`0 0 ${W} ${l.length * H + 4}`} role="group" aria-label="Notificações de suspeitas de reações adversas em cada ano">
           {l.map((x, i) => { let e = esq; return <g key={x.a} data-dica={`${x.a}: ${n0(x.t)} notificações\n${QUEM.map((q, j) => `${q.nome}: ${n0(x.v[j])}`).join("\n")}`}><rect className="alvo" x={0} y={i * H} width={W} height={H} /><text x={0} y={i * H + H / 2 + 5}>{x.a}</text>{x.v.map((v, j) => { const w = larg(v), z = e; e += w; return <rect key={j} className="b" x={z} y={i * H + 5} width={Math.max(0, w - 1.5)} height={H - 10} rx={3} style={{ fill: QUEM[j].cor, animationDelay: `${i * 50}ms` }} />; })}<text className="n" x={e + 8} y={i * H + H / 2 + 5}>{n0(x.t)}</text></g>; })}

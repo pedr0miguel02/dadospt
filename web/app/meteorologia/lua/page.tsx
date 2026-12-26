@@ -9,8 +9,8 @@ import { dadosLua } from "@/lib/meteorologia";
 import { Pagina } from "@/components/Pagina";
 
 export const metadata: Metadata = {
-  title: "Fases da Lua, hora a que nasce e se põe",
-  description: "A fase da Lua de cada dia, a parte iluminada e as horas a que nasce e se põe, nos próximos 30 dias, com a imagem da Lua.",
+  title: "Fases da Lua e horas a que nasce e se põe",
+  description: "Fase da Lua em cada dia, parte iluminada e horas a que nasce e se põe, nos próximos 30 dias.",
   alternates: { canonical: "/meteorologia/lua" },
 };
 
@@ -23,17 +23,17 @@ export default async function LuaPagina() {
       <div className="pagina-parlamento pagina-meteorologia">
         <header className="ceu-titulo">
           <h1>Lua</h1>
-          <p>A fase de cada dia, a parte iluminada e as horas a que a Lua nasce e se põe.</p>
+          <p>Fase da Lua em cada dia, parte iluminada e horas a que nasce e se põe.</p>
         </header>
 
         {lua && lua.dias.some((x) => x.data === hoje) && (
           <section className="parlamento-seccao parlamento-primeira" aria-labelledby="mt-lua">
             <TituloSeccao id="mt-lua">
               <IconeTema tema="lua" tamanho={28} classe="titulo-icone" />
-              Dia a dia
-              <Info sobre="a Lua"><Ler>A parte clara é a que se vê do nosso país nessa noite. Arraste a régua dos dias, ou carregue em tocar, para ver a Lua crescer e minguar.</Ler>As fases e a parte do disco iluminada em cada dia são do Observatório Naval dos Estados Unidos (USNO), que publica estes
+              Fase da Lua em cada dia
+              <Info sobre="a Lua"><Ler>A parte clara é a parte visível a partir de Portugal nessa noite. Arraste a barra dos dias ou use o botão para ver a evolução.</Ler>As fases e a parte do disco iluminada em cada dia são do Observatório Naval dos Estados Unidos (USNO), que publica estes
                 dados para uso livre. As horas a que a Lua nasce e se põe são as de {lua.local}, na hora legal de Portugal continental;
-                noutros pontos do país diferem alguns minutos. Arraste a régua para ver os próximos 30 dias. A imagem da Lua é feita a
+                noutros pontos do país diferem alguns minutos. A imagem da Lua é feita a
                 partir do mapa de cor da sonda Lunar Reconnaissance Orbiter, da NASA, e a parte escura de cada dia é desenhada no site.
               </Info>
             </TituloSeccao>

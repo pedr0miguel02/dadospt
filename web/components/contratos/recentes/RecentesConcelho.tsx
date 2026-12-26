@@ -18,11 +18,11 @@ export async function RecentesConcelho({ codigo, nome, slug }: { codigo: string;
   return (
     <section className="ct-camara" aria-labelledby="crc-concelho">
       <TituloSeccao base="" id="crc-concelho">
-        Contratos acabados de publicar
-        <Info sobre="estes contratos">Os últimos contratos publicados no Portal BASE com {nome} como local de execução, sejam da câmara, de uma escola, de um hospital ou de outra entidade pública. Quando o contrato é com uma pessoa singular, o nome não aparece.</Info>
+        Contratos recentes
+        <Info sobre="estes contratos">Os últimos contratos publicados no Portal BASE com {nome} como local de execução, de qualquer entidade pública, como a câmara, uma escola ou um hospital. Quando o contrato é com uma pessoa singular, o nome não aparece.</Info>
       </TituloSeccao>
       <Linhas contratos={seus.slice(0, 6)} nomes={d.nomes} concelhos={mapa} esconder={codigo} />
-      <p className="ele-mais" data-sem-imagem=""><Link href={`/contratos/recentes?concelho=${slug}`}>Ver mais contratos neste concelho, com procura e filtros</Link></p>
+      <p className="ele-mais" data-sem-imagem=""><Link href={`/contratos/recentes?concelho=${slug}`}>Ver mais contratos neste concelho, com pesquisa e filtros</Link></p>
       <p className="ranking-nota">Fonte: IMPIC, Portal BASE. Contratos publicados até {dataLonga(d.ate)}. Valores sem IVA.</p>
     </section>
   );

@@ -87,7 +87,7 @@ export function PainelNascerMorrer() {
       <div className="ig-texto">
         <Cabeca
           tema="populacao"
-          nomeTema="Nascer e morrer"
+          nomeTema="Nascimentos e óbitos"
           id="i-rosa"
           titulo={diff > 0 ? `Nos últimos 12 meses, morreram mais ${n(diff)} pessoas do que as que nasceram` : `Nos últimos 12 meses, nasceram mais ${n(-diff)} pessoas do que as que morreram`}
         />
@@ -122,7 +122,7 @@ export function PainelNascerMorrer() {
           <figcaption className="ig-legenda">
             <span><i className="rosa-q rosa-nasc" />Nascimentos</span>
             <span><i className="rosa-q rosa-obitos" />Óbitos</span>
-            <span>Cada pétala é um mês. Os círculos marcam {grelha.slice(0, -1).map((g) => n(g / 1000)).join(", ")}{grelha.length > 1 ? " e " : ""}{n(grelha[grelha.length - 1] / 1000)} mil</span>
+            <span>Cada pétala é um mês. Os círculos indicam {grelha.slice(0, -1).map((g) => n(g / 1000)).join(", ")}{grelha.length > 1 ? " e " : ""}{n(grelha[grelha.length - 1] / 1000)} mil</span>
           </figcaption>
         </figure>
       </div>
@@ -139,9 +139,9 @@ export function PainelMigracoes() {
   return (
     <Revelar como="section" className="ig ig-migra" aria-labelledby="i-migra">
       <div className="ig-texto">
-        <Cabeca tema="populacao" nomeTema="Migrações" id="i-migra" titulo={`Em ${ult.p}, ${n(ult.entradas)} pessoas vieram viver para Portugal e ${n(ult.saidas)} saíram`} />
+        <Cabeca tema="populacao" nomeTema="Migrações" id="i-migra" titulo={`Em ${ult.p}, ${n(ult.entradas)} pessoas vieram residir para Portugal e ${n(ult.saidas)} saíram`} />
         <p className="ig-frase">
-          Imigrantes e emigrantes permanentes: quem muda de país por um ano ou mais. Os imigrantes incluem os portugueses que regressam.
+          Imigrantes e emigrantes permanentes: pessoas que mudam de país por um ano ou mais. Os imigrantes incluem os portugueses que regressam.
           <Info sobre="o início do gráfico">O INE mudou a forma de estimar as migrações em {d.quebra}. Os valores anteriores não são comparáveis, por isso o gráfico começa nesse ano.</Info>
         </p>
         <Fonte fonte={d.fonte} periodo={`estimativas anuais, ${ult.p}`} slug="imigrantes" rotulo="Ver os imigrantes" />
@@ -163,8 +163,8 @@ export function PainelMigracoes() {
           ))}
         </ol>
         <p className="ig-legenda">
-          <span><i className="migra-q migra-entra" />Chegaram (imigrantes)</span>
-          <span><i className="migra-q migra-sai" />Partiram (emigrantes)</span>
+          <span><i className="migra-q migra-entra" />Imigrantes</span>
+          <span><i className="migra-q migra-sai" />Emigrantes</span>
         </p>
       </div>
     </Revelar>
@@ -266,7 +266,7 @@ export function PainelSexoPorIdade() {
           </ol>
           <p className="si-quem"><Homem className="picto-homem" />Homens</p>
         </div>
-        <p className="ig-legenda">Em cada grupo de cinco anos de idade, a parte de mulheres (em cima) e de homens (em baixo). A linha marca metade.</p>
+        <p className="ig-legenda">Percentagem de mulheres (em cima) e de homens (em baixo) em cada grupo de cinco anos de idade. A linha marca metade.</p>
       </div>
     </Revelar>
   );
@@ -359,7 +359,7 @@ export function PainelLer() {
       <div className="ig-texto">
         <Cabeca
           tema="educacao"
-          nomeTema="Ler e escrever"
+          nomeTema="Analfabetismo"
           id="i-ler"
           titulo={`Em ${pri.p}, ${n(pri.mulheres)} em cada 100 mulheres não sabiam ler nem escrever; em ${ult.p}, ${n(ult.mulheres)}`}
         />
@@ -441,7 +441,7 @@ export function PainelSalarioMinimo() {
       <div className="ig-texto">
         <Cabeca tema="emprego-e-rendimentos" nomeTema="Trabalho" id="i-notas" titulo={`O salário mínimo é de ${euros(ult.v)} por mês em ${ano(ult.p)}; em ${ano(pri.p)}, era de ${euros(pri.v)}`} />
         <p className="ig-frase">
-          Em euros de cada ano, sem descontar a subida dos preços. Para comparar o poder de compra, use o simulador da{" "}
+          Em euros de cada ano, sem ajuste à inflação. Para comparar o poder de compra, use o simulador da{" "}
           <Link href="/simuladores/inflacao">inflação</Link>.
         </p>
         <Fonte fonte={d.fonte} periodo={periodoLongo(ult.p, d.freq)} slug="salario-minimo" />
@@ -476,7 +476,7 @@ export function PainelPobreza() {
         <Cabeca tema="emprego-e-rendimentos" nomeTema="Rendimentos" id="i-pobreza" titulo={`Em cada 100 pessoas, ${numero(v, 1)} vivem em risco de pobreza`} />
         <p className="ig-frase">
           {d.limiar
-            ? `São as que têm um rendimento abaixo de ${euros(d.limiar.v / 12)} por mês (${euros(d.limiar.v)} por ano), no caso de quem vive sozinho. `
+            ? `São as que têm um rendimento abaixo de ${euros(d.limiar.v / 12)} por mês (${euros(d.limiar.v)} por ano), no caso de uma pessoa que vive sozinha. `
             : ""}
           Inquérito de {d.taxa.p}, com os rendimentos do ano anterior e depois das pensões e de outros apoios sociais.
         </p>
@@ -510,7 +510,7 @@ export function PainelTurismo() {
           id="i-turismo"
           titulo={`${maiuscula(mesLongo(d.topo12.p))} teve ${fmt(d.topo12.v)} milhões de hóspedes; ${MESES[Number(d.fundo12.p.slice(5, 7)) - 1]}, ${fmt(d.fundo12.v)} milhões`}
         />
-        <p className="ig-frase">Hóspedes nos alojamentos turísticos, mês a mês, desde {d.grelha[0].ano}. Quanto mais escuro, mais hóspedes: vê-se o verão de cada ano e a quebra de 2020.</p>
+        <p className="ig-frase">Hóspedes nos alojamentos turísticos, por mês, desde {d.grelha[0].ano}. Quanto mais escuro, mais hóspedes. São visíveis os máximos de verão e a quebra de 2020.</p>
         <Fonte fonte={d.fonte} periodo={mesLongo(d.ultimo.p)} slug="turismo" />
       </div>
       <div className="ig-grafico">

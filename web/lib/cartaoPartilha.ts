@@ -80,7 +80,7 @@ export type Visual =
   | { tipo: "numeros"; itens: ItemNumero[]; colunas?: number }
   | {
       tipo: "barras"; itens: ItemBarra[]; coluna?: string; referencia?: string; minimo?: number; maximo?: number;
-      /** As cores das barras e o que querem dizer, por cima das barras. */
+      /** As cores das barras e o que significam, por cima das barras. */
       legenda?: { cor: string; rotulo: string }[];
       /** Com o eixo cortado (mínimo acima de zero), pontos em vez de barras: uma barra tem de começar no zero. */
       estilo?: "barras" | "pontos";

@@ -219,7 +219,7 @@ section.hj-coluna > * + * { margin-top: 8px; }
 /* O tempo nas capitais */
 .hj-tempo-resumo { color: var(--tinta-2); line-height: 1.5; }
 .hj-tempo { display: grid; gap: 0 32px; }
-@container (min-width: 700px) { .hj-tempo { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(10, auto); } }
+@container (min-width: 860px) { .hj-tempo { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(10, auto); } }
 .hj-tempo-linha {
   display: grid;
   grid-template-columns: 8.6em 26px 2.1em minmax(60px, 1fr) 2.1em 3.4em;

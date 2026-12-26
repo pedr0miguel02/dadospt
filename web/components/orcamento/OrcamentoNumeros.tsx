@@ -73,18 +73,17 @@ export function OrcamentoNumeros({ d, ano }: { d: DadosOrcamentoEstado; ano: num
   return (
     <section className="parlamento-seccao oe-contas" aria-labelledby="oe-contas">
       <TituloSeccao id="oe-contas">
-        O Orçamento em números
-        <Info sobre="estes números"><Ler>A barra são todos os gastos do Orçamento e cada bloco é uma área. Na lista, a barra por baixo do nome é o valor e a linha à direita mostra os últimos Orçamentos. Nas colunas do fim, abaixo de zero há défice e acima há excedente.</Ler>O Orçamento do Estado tal como foi aprovado, publicado pela Entidade Orçamental (Direção-Geral do Orçamento). A despesa e a
+        Principais valores do Orçamento
+        <Info sobre="estes números"><Ler>A barra completa é a despesa total do Orçamento e cada bloco é uma área. Na lista, a barra por baixo do nome é o valor e a linha à direita mostra os últimos Orçamentos. Nas colunas do saldo, os valores abaixo de zero são défice e os valores acima são excedente.</Ler>O Orçamento do Estado tal como foi aprovado, publicado pela Entidade Orçamental (Direção-Geral do Orçamento). A despesa e a
           receita são as da Administração Central (o Estado e os serviços e fundos autónomos), consolidadas e em contabilidade pública,
           sem as operações financeiras. O saldo e a dívida das Administrações Públicas (com as regiões, as autarquias e a Segurança
-          Social) estão em contabilidade nacional, a que conta para as regras europeias. São os valores previstos no Orçamento, não os
-          que se vieram a verificar.
+          Social) estão em contabilidade nacional, usada nas regras europeias. São os valores previstos no Orçamento e não os executados.
         </Info>
       </TituloSeccao>
       <p className="oe-contas-intro">
         {mostrado === String(ano)
           ? <>O Orçamento para {ano}, tal como foi aprovado.</>
-          : <>A Entidade Orçamental publica os números de cada Orçamento depois de ser promulgado; o de {ano} ainda não saiu. Até lá, ficam os do Orçamento para {mostrado}, o último publicado.</>}
+          : <>A Entidade Orçamental publica os números de cada Orçamento depois de ser promulgado; o de {ano} ainda não foi publicado. Até lá, são apresentados os valores do Orçamento para {mostrado}, o último publicado.</>}
       </p>
 
       <dl className="oe-contas-numeros">
@@ -95,7 +94,7 @@ export function OrcamentoNumeros({ d, ano }: { d: DadosOrcamentoEstado; ano: num
         {divida !== undefined && <div><dt>Dívida pública</dt><dd>{numero(divida, 1)}<small>{" "}% do PIB, prevista</small></dd></div>}
       </dl>
 
-      <h3 className="oe-contas-sub">Para onde vai a despesa</h3>
+      <h3 className="oe-contas-sub">Despesa por área</h3>
       <div className="oe-mosaico" role="img" aria-label={funcoes.map((f) => `${NOMES_FUNCOES[f.c]}: ${mil(f.v)} mil milhões de euros`).join("; ")}>
         {funcoes.map((f, k) => (
           <span key={f.c} style={{ flexGrow: f.v }} data-k={Math.min(k, 6)} title={`${NOMES_FUNCOES[f.c]}: ${mil(f.v)} mil milhões de euros`}>
@@ -128,7 +127,7 @@ export function OrcamentoNumeros({ d, ano }: { d: DadosOrcamentoEstado; ano: num
         <p className="oe-contas-nota">Os serviços gerais incluem os juros da dívida pública.</p>
       )}
 
-      <h3 className="oe-contas-sub">O saldo e a dívida que cada Orçamento previu</h3>
+      <h3 className="oe-contas-sub">Saldo e dívida previstos em cada Orçamento</h3>
       <div className="oe-linhas">
         <Linha serie={serieAP("SALDO GLOBAL (CN) (%PIB)")} rotulo="Saldo das Administrações Públicas, em % do PIB" sufixo={" %"} zero />
         <Linha serie={serieAP("DÍVIDA DE MAASTRICHT (% PIB)")} rotulo="Dívida pública, em % do PIB" sufixo={" %"} />

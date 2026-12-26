@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * De onde vem e para onde vai o dinheiro de uma câmara: à esquerda, as receitas cobradas por capítulo;
+ * Receitas e despesas de uma câmara: à esquerda, as receitas cobradas por capítulo;
  * ao centro, a câmara; à direita, as despesas pagas. A espessura de cada fita é o valor. No telemóvel, as
  * duas colunas viram duas barras empilhadas com a lista por baixo.
  *

@@ -23,7 +23,7 @@ export function BaciasSemanas({ datas, linhas }: { datas: string[]; linhas: { ch
       rotulo="Água armazenada em cada bacia, por boletim"
       fim={(l, i) => (l.valores[i] === null ? "s/ dados" : `${numero(l.valores[i]!, 0)} %`)}
       tituloFim=" "
-      dica={<span>Passe por um quadrado para ver a bacia nessa semana. À direita está a semana escolhida.</span>}
+      dica={<span>Passe o rato ou toque num quadrado para ver o valor da bacia nessa semana. À direita estão os valores da semana escolhida.</span>}
       passo={9}
       curto={(d) => `${Number(d.slice(8))}/${Number(d.slice(5, 7))}`}
     />

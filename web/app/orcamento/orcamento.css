@@ -65,8 +65,8 @@
 .oe-contas { display: grid; gap: 16px; }
 .oe-contas .titulo-seccao { display: flex; align-items: center; gap: 8px; }
 .oe-contas-intro { color: var(--tinta-2); max-width: 75ch; }
-.oe-contas-numeros { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); background: var(--linha); margin: 4px 0 8px; }
-.oe-contas-numeros > div { padding: 16px 18px; background: var(--superficie); display: grid; gap: 4px; align-content: start; }
+.oe-contas-numeros { display: flex; flex-wrap: wrap; gap: 1px; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); background: var(--linha); margin: 4px 0 8px; }
+.oe-contas-numeros > div { flex: 1 1 170px; min-width: 0; padding: 16px 18px; background: var(--superficie); display: grid; gap: 4px; align-content: start; }
 .oe-contas-numeros dt { font-size: 0.85rem; color: var(--tinta-2); }
 .oe-contas-numeros dd { font-size: 2.014rem; font-weight: 620; letter-spacing: -0.035em; line-height: 1.05; font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 .oe-contas-numeros dd small { display: block; margin-top: 4px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--tinta-3); }

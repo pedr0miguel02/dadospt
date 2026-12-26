@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "História", titulo: "História de Portugal", subtitulo: "Nove séculos num fio: os reis, o território, o mundo, as constituições e os monumentos." });
+  return cartao({ rotulo: "História", titulo: "História de Portugal", subtitulo: "Reis, território, expansão marítima, constituições e monumentos, do século XII à atualidade." });
 }

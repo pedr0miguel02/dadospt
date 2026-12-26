@@ -13,7 +13,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Eleições autárquicas",
-  description: "Resultados de todas as eleições autárquicas, desde 1976, em cada concelho e freguesia: Câmara, Assembleia Municipal e Assembleia de Freguesia, votos, percentagens, mandatos e participação, com mapa e câmaras ganhas por força política.",
+  description: "Resultados de todas as eleições autárquicas desde 1976, em cada concelho e freguesia: votos, percentagens, mandatos e participação, com mapa e número de câmaras de cada força política.",
   alternates: { canonical: "/eleicoes/autarquicas" },
 };
 
@@ -37,10 +37,7 @@ export default async function PaginaAutarquicas() {
         <header className="tema-cabeca">
           <IconeTema tema="autarquicas" tamanho={72} classe="tema-icone" />
           <h1>Eleições autárquicas</h1>
-          <p className="tema-resumo">
-            Quem ganhou cada Câmara, cada Assembleia Municipal e cada Assembleia de Freguesia, em todas as eleições desde{" "}
-            {eleicoes[0]?.data.slice(0, 4)}: votos, percentagens, mandatos e participação.
-          </p>
+          <p className="tema-resumo">Resultados das câmaras, das assembleias municipais e das assembleias de freguesia em todas as eleições desde{" "} {eleicoes[0]?.data.slice(0, 4)}: votos, percentagens, mandatos e participação.</p>
         </header>
         {ultima && (
           <VistaAutarquicas
@@ -55,7 +52,7 @@ export default async function PaginaAutarquicas() {
         )}
         {ultima && penultima && (
           <section className="ele-seccao mud-seccao" aria-labelledby="ele-mudancas">
-            <TituloSeccao base="" id="ele-mudancas" ler={<>Cada linha é uma passagem: o partido que tinha a câmara, a seta e o que a ganhou. O número são as câmaras em que isso aconteceu, com os nomes ao lado.</>}>As câmaras que mudaram de mãos em {ultima.data.slice(0, 4)}</TituloSeccao>
+            <TituloSeccao base="" id="ele-mudancas" ler={<>Cada linha indica o partido que tinha a câmara e o que a ganhou. O número é o de câmaras nessa situação, com os nomes ao lado.</>}>Câmaras que mudaram de partido em {ultima.data.slice(0, 4)}</TituloSeccao>
             <MudancasCamaras antes={penultima} agora={ultima} concelhos={lista} />
           </section>
         )}

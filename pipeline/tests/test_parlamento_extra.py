@@ -29,8 +29,8 @@ INICIATIVAS = [
 ]
 
 
-def _dip(tp, id_, numero, titulo, inis, pub, tipo=None, ano=None, url=None):
-    return {"Tp": tp, "Id": id_, "Numero": numero, "Titulo": titulo, "Tipo": tipo, "AnoCivil": ano,
+def _dip(tp, id_, numero, titulo, inis, pub, tipo=None, ano=None, url=None, letra=None):
+    return {"Tp": tp, "Id": id_, "Numero": numero, "Numero2": letra, "Titulo": titulo, "Tipo": tipo, "AnoCivil": ano,
             "Iniciativas": [{"IniId": i, "IniNr": "x"} for i in inis],
             "Publicacao": [{"pubdt": pub, "URLDiario": url}] if pub else []}
 
@@ -41,7 +41,7 @@ DIPLOMAS = [
     _dip("D", "902", "12", "Cria o dia das abelhas", ["2"], "2026-03-30"),
     _dip("D", "903", "15", "Regula os faróis", ["3"], "2026-05-01"),
     _dip("L", "950", "7", "Altera o regime das bicicletas", ["1"], "2026-03-20", "Lei", "2026", "http://data.dre.pt/eli/diario/1/1/2026/0/pt/html"),
-    _dip("L", "951", "8", "Cria o dia das abelhas", ["2"], "2026-04-10", "Lei", "2026"),
+    _dip("L", "951", "8", "Cria o dia das abelhas", ["2"], "2026-04-10", "Lei", "2026", letra="A"),
 ]
 
 
@@ -52,7 +52,7 @@ def test_decretos():
     assert ds[5]["nova_versao"] == 9 and "lei" not in ds[5]
     assert (ds[9]["decisao"], ds[9]["envio"], ds[9]["data"]) == ("promulgacao", "2026-03-02", "2026-03-10")
     assert ds[9]["lei"] == {"nome": "Lei n.º 7/2026", "publicada": "2026-03-20", "url": "https://data.dre.pt/eli/diario/1/1/2026/0/pt/html"}
-    assert ds[12]["lei"]["nome"] == "Lei n.º 8/2026" and ds[12]["data"] == "2026-04-05"
+    assert ds[12]["lei"]["nome"] == "Lei n.º 8-A/2026" and ds[12]["data"] == "2026-04-05"
     assert ds[15]["decisao"] is None and ds[15]["envio"] == "2026-05-02"
     assert ds[9]["url"].endswith("BID=901")
 

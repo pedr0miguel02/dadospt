@@ -13,7 +13,7 @@ export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 /** As maneiras de arrumar as pessoas que morreram, com nomes curtos e pela ordem em que aparecem. */
 export const GRUPOS: { k: "cat" | "idade" | "via" | "nat"; n: string; curto: string; nomes: string[] }[] = [
-  { k: "cat", n: "Como seguiam", curto: "Veículo", nomes: ["A pé", "Automóvel ligeiro", "Veículo pesado", "Ciclomotor", "Motociclo", "Bicicleta ou trotinete", "Outros"] },
+  { k: "cat", n: "Tipo de utente", curto: "Veículo", nomes: ["A pé", "Automóvel ligeiro", "Veículo pesado", "Ciclomotor", "Motociclo", "Bicicleta ou trotinete", "Outros"] },
   { k: "idade", n: "Idade", curto: "Idade", nomes: ["Até 14 anos", "15 a 19", "20 a 24", "25 a 34", "35 a 44", "45 a 54", "55 a 64", "65 a 74", "75 ou mais", "Sem informação"] },
   { k: "via", n: "Tipo de estrada", curto: "Estrada", nomes: ["Autoestrada", "Rua", "Estrada municipal", "Estrada nacional", "Outras vias"] },
   { k: "nat", n: "O que aconteceu", curto: "Acidente", nomes: ["Atropelamento", "Colisão", "Despiste"] },

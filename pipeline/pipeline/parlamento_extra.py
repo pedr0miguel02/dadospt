@@ -139,7 +139,8 @@ def decretos(diplomas: list[dict], iniciativas: list[dict]) -> list[dict]:
             usadas.add(lei.get("Id"))
             url = next((p.get("URLDiario") for p in lei.get("Publicacao") or [] if p.get("URLDiario")), None)
             r["lei"] = {
-                "nome": f"{lei.get('Tipo')} n.º {lei.get('Numero')}/{lei.get('AnoCivil')}",
+                # A letra vem à parte («19» e «B»): as leis publicadas em suplemento no mesmo dia repetem o número
+                "nome": f"{lei.get('Tipo')} n.º {lei.get('Numero')}{'-' + lei['Numero2'] if lei.get('Numero2') else ''}/{lei.get('AnoCivil')}",
                 "publicada": pub,
                 "url": re.sub(r"^http://", "https://", url) if url else None,
             }

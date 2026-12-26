@@ -102,9 +102,9 @@ function Aviso({ estado, aoTentar }: { estado: Extract<Estado<unknown>, { tipo: 
       <p>
         {estado.recusado
           ? `O INE recusou o pedido: ${estado.mensagem}.`
-          : "O INE não respondeu a tempo. A base de dados do INE pode estar em manutenção ou com muito movimento."}
+          : "O INE não respondeu a tempo. A base de dados do INE pode estar em manutenção ou com muitos pedidos."}
       </p>
-      {!estado.recusado && <button type="button" className="botao-secundario" onClick={aoTentar}>Tentar de novo</button>}
+      {!estado.recusado && <button type="button" className="botao-secundario" onClick={aoTentar}>Tentar novamente</button>}
     </div>
   );
 }
@@ -439,7 +439,7 @@ export function IndicadorINE() {
 
   // --- Página ---
 
-  if (codigo === undefined) return <p className="bd-estado">A abrir o indicador…</p>;
+  if (codigo === undefined) return <p className="bd-estado">A carregar o indicador…</p>;
   if (codigo === null) {
     return (
       <div className="bd-aviso" role="alert">
@@ -576,7 +576,7 @@ export function IndicadorINE() {
 
         {m && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe o rato ou toque para ler os valores e use a régua de baixo para escolher um período. As zonas claras assinalam acontecimentos que ajudam a explicar as variações. Na régua dos valores, o ponto maior é o valor mais recente, em comparação com os anteriores.</>}>Evolução</TituloSeccao>
             {m.dims.slice(1).some((d) => d.categorias.length > 1) && (
               <div className="bd-escolhas" role="group" aria-label="Escolher o que mostrar">
                 {m.dims.slice(1).map((d) =>
@@ -638,7 +638,7 @@ export function IndicadorINE() {
 
       {m && dimTerritorio && valores.tipo === "ok" && ultimo && (
         <section id="territorio" ref={seccaoTerritorio} className="seccao-indicador" aria-labelledby="t-territorio">
-          <TituloSeccao id="t-territorio" ler={niveisMapa.length ? "Quanto mais escuro o território, maior o valor. Ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos há em cada intervalo." : "O comprimento da barra é o valor de cada linha, comparado com o maior da lista. Toque num nome para o ver ao longo do tempo."}>{niveisMapa.length ? tituloMapa : tituloTerritorio}</TituloSeccao>
+          <TituloSeccao id="t-territorio" ler={niveisMapa.length ? "Quanto mais escuro o território, maior o valor. No gráfico ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo mostra o número de territórios em cada intervalo de valores." : "O comprimento da barra é o valor de cada linha, comparado com o maior da lista. Toque num nome para o ver ao longo do tempo."}>{niveisMapa.length ? tituloMapa : tituloTerritorio}</TituloSeccao>
           {niveisMapa.length > 0 ? (
             <>
               {niveisMapa.length > 1 && (

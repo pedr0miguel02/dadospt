@@ -100,9 +100,8 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
           <TituloSeccao id="pp-destaques-titulo">
             Onde {pais.sujeito} se {pais.plural ? "destacam" : "destaca"}
             <Info sobre="os destaques">
-              <Ler>O número da medalha é o lugar entre os 27, contado de quem está melhor para quem está pior.</Ler>
-              Os indicadores em que {pais.sujeito} {pais.plural ? "estão" : "está"} entre os três melhores ou os três piores lugares da UE, contando só aqueles em
-              que mais (ou menos) é claramente melhor. O lugar compara os Estados-{"⁠"}membros com valor publicado no mesmo período.
+              <Ler>O número da medalha é a posição entre os 27 países, a partir do melhor valor.</Ler>
+              Os indicadores em que {pais.sujeito} {pais.plural ? "estão" : "está"} entre os três melhores ou os três piores lugares da UE, considerando apenas os indicadores em que um valor mais alto (ou mais baixo) é claramente melhor. O lugar compara os Estados-{"⁠"}membros com valor publicado no mesmo período.
             </Info>
           </TituloSeccao>
           <div className="pp-destaques-colunas">
@@ -134,8 +133,7 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
             {maiuscula(pais.sujeito)} em cada indicador
             <Info sobre="a posição em cada indicador">
               <Ler>Cada linha é um indicador e cada ponto um país da União, do valor mais baixo, à esquerda, ao mais alto, à direita. O ponto maior é o deste país.</Ler>
-              Os valores são os do período mais recente com dados de quase todos os países. O lugar ordena os países do valor mais alto (1.º) para o mais baixo; a cor do lugar diz se o país está entre os três
-              melhores ou os três piores, quando mais (ou menos) é claramente melhor. Os valores são os da página Europa (sobretudo do Eurostat).
+              Os valores são os do período mais recente com dados de quase todos os países. O lugar ordena os países do valor mais alto (1.º) para o mais baixo; a cor indica se o país está entre os três melhores ou os três piores, nos indicadores em que um valor mais alto (ou mais baixo) é claramente melhor. Os valores são os da página Europa (sobretudo do Eurostat).
             </Info>
           </TituloSeccao>
           <PosicoesPais grupos={grupos} k={k} kPT={kPT} nomes={PAISES_UE.map((p) => p.nome)} codigos={PAISES_UE.map((p) => p.codigo)} nome={pais.nome} />
@@ -157,7 +155,7 @@ export function PaginaPais({ pais }: { pais: PaisUE }) {
       </section>
 
       <p className="ranking-nota">
-        Fontes: União Europeia, <a href={ficha?.url ?? "https://european-union.europa.eu/principles-countries-history/eu-countries_pt"} rel="noopener">página {pais.de} no sítio oficial da UE</a>{" "}
+        Fontes: União Europeia, <a href={ficha?.url ?? "https://european-union.europa.eu/principles-countries-history/eu-countries_pt"} rel="noopener">página {pais.de} na página oficial da UE</a>{" "}
         (licença CC BY 4.0; população e superfície do Eurostat); indicadores do Eurostat e das outras fontes de cada página. Fronteiras: Natural
         Earth (domínio público). Bandeira: domínio público.
       </p>

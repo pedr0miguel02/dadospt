@@ -17,8 +17,8 @@ import "../parlamento/parlamento.css";
 import "./governos.css";
 
 export const metadata: Metadata = {
-  title: "Quem passou pelo Governo: ministros e secretários de Estado desde 2015",
-  description: "O Conselho de Ministros em cada data em que mudou, quem ocupou cada pasta, o percurso de cada governante e quanto tempo ficou, do XXI Governo Constitucional até hoje.",
+  title: "Composição dos governos desde 2015: ministros e secretários de Estado",
+  description: "Composição do Conselho de Ministros em cada data desde o XXI Governo Constitucional, com a pasta e o tempo no cargo de cada governante.",
   alternates: { canonical: "/governos" },
 };
 
@@ -37,12 +37,12 @@ export default function PaginaGovernos() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="governos" tamanho={72} classe="tema-icone" />
-          <h1>Quem passou pelo Governo</h1>
-          <p className="tema-resumo">Os primeiros-ministros, ministros e secretários de Estado dos {d.governos.length} Governos desde novembro de 2015: quem entrou, quem saiu, para que pasta e por quanto tempo.</p>
+          <h1>Composição dos governos</h1>
+          <p className="tema-resumo">Primeiros-ministros, ministros e secretários de Estado dos {d.governos.length} governos desde novembro de 2015, com as datas de entrada e de saída e a pasta de cada um.</p>
         </header>
         <Governos d={d} />
         <section className="parlamento-seccao" aria-labelledby="gvn-analise">
-          <TituloSeccao id="gvn-analise">Em resumo<Info sobre="esta análise">Frases escritas automaticamente a partir dos dados, com regras fixas. Só contam os Governos desde 26 de novembro de 2015.</Info></TituloSeccao>
+          <TituloSeccao id="gvn-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos dados, com regras fixas. São considerados apenas os Governos desde 26 de novembro de 2015.</Info></TituloSeccao>
           <Analise itens={analiseGovernos(d)} />
           <p className="parlamento-nota">Fonte: Portal do Governo.</p>
         </section>

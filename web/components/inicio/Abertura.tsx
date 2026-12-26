@@ -132,7 +132,7 @@ export function Abertura({ itens }: { itens: ItemAbertura[] }) {
       {visivel && itens.map((it, i) => <Vivo key={it.slug} serie={it.serie} aoMudar={mudarSerie[i]} />)}
       <div className="abre-frase" key={itens[k].slug}>
         <h1 id="titulo-inicio" data-nome="Portugal em dados oficiais">{m.antes} <b>{m.valor}</b> {m.depois}</h1>
-        <p>{m.apoio}<ComoLer>A altura da linha é o valor em cada data dos últimos dez anos e a risca amarela marca o mais recente. Passe por cima, ou toque, para ler os outros. Em baixo, a seta diz se o número subiu ou desceu; «melhorou» e «piorou» dizem se isso é bom ou mau.</ComoLer></p>
+        <p>{m.apoio}<ComoLer>A altura da linha é o valor em cada data dos últimos dez anos e o traço amarelo marca o mais recente. Passe o rato ou toque para ver os outros valores. A seta indica se o valor subiu ou desceu; «melhorou» e «piorou» indicam se a variação é favorável.</ComoLer></p>
       </div>
       <div className="abre-linha" onPointerMove={medir} onPointerDown={medir} onPointerLeave={() => setMedida(null)} role="img" aria-label={`${itens[k].nome}: a evolução nos últimos dez anos, até ${periodoLongo(ultimoDe(s)?.[0] ?? "", s.freq)}`}>
         <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">

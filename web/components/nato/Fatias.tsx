@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { TituloSeccao } from "@/components/TituloSeccao";
 
-const PARTES = [["pessoal", "Pessoal", "militares e civis, com as pensões"], ["outros", "Funcionamento", "operações, manutenção e o que não cabe nas outras"], ["infraestruturas", "Infraestruturas", "obras militares e a parte de Portugal nas da NATO"], ["equipamento", "Equipamento", "os grandes equipamentos e a investigação para os fazer"]] as const;
+const PARTES = [["pessoal", "Pessoal", "militares e civis, com as pensões"], ["outros", "Funcionamento", "operações, manutenção e outras despesas"], ["infraestruturas", "Infraestruturas", "obras militares e a parte de Portugal nas da NATO"], ["equipamento", "Equipamento", "grandes equipamentos e respetiva investigação"]] as const;
 const n0 = (v: number) => (v < 1 ? v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : Math.round(v).toLocaleString("pt-PT"));
 
 export function Fatias({ anos, fatias, euros, seguinte, fonte }: { anos: number[]; fatias: Record<string, number[]>; euros: number[]; seguinte: { ano: number; valor: string } | null; fonte: React.ReactNode }) {
@@ -14,8 +14,8 @@ export function Fatias({ anos, fatias, euros, seguinte, fonte }: { anos: number[
   const pes = fatias.pessoal, eq = fatias.equipamento;
   return (
     <section className="nt-fatias" data-fundo="marinho" aria-labelledby="fatias">
-      <TituloSeccao id="fatias" ler={<>Cada coluna é um ano e as cores dividem cem euros gastos em defesa: quanto mais alta a faixa, mais dinheiro vai para aí.</>}>Para onde vai o dinheiro</TituloSeccao>
-      <p className="org-abre">Em {anos[0]}, o pessoal levava {n0(pes[0])} de cada 100 euros da defesa portuguesa. Em {anos.at(-1)}, leva {n0(pes.at(-1)!)}. O equipamento passou de {n0(eq[0])} para {n0(eq.at(-1)!)} euros{seguinte && `, e para ${seguinte.ano} a NATO estima ${seguinte.valor}`}.</p>
+      <TituloSeccao id="fatias" ler={<>Cada coluna é um ano e as cores dividem cada cem euros gastos em defesa por tipo de despesa.</>}>Distribuição da despesa</TituloSeccao>
+      <p className="org-abre">Em {anos[0]}, o pessoal representava {n0(pes[0])} de cada 100 euros da defesa portuguesa. Em {anos.at(-1)}, representa {n0(pes.at(-1)!)}. O equipamento passou de {n0(eq[0])} para {n0(eq.at(-1)!)} euros{seguinte && `, e para ${seguinte.ano} a NATO estima ${seguinte.valor}`}.</p>
       <div className="nt-fatias-corpo">
         <div className="nt-colunas" ref={caixa} role="radiogroup" aria-label="Ano" data-visto={visto ? "" : undefined}>
           {anos.map((a, i) => <button key={a} type="button" role="radio" aria-checked={i === k} onClick={() => setK(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setK(i); }} style={{ "--i": i } as React.CSSProperties}><span>{[...PARTES].reverse().map(([p]) => <i key={p} data-parte={p} style={{ flexGrow: fatias[p][i] }} />)}</span><small>{a}</small></button>)}

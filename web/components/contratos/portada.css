@@ -30,3 +30,4 @@
 .ctq-luzes { display: block; width: 100%; overflow: visible; } .ctq-luzes path { fill: none; stroke: #3b4f7d; stroke-width: 1.6; } .ctq-luzes circle { fill: #ffd057; filter: drop-shadow(0 0 5px rgb(255 208 87 / 0.85)); } @media (prefers-reduced-motion: no-preference) { .ctq-luzes circle { animation: ctq-pisca 2.6s calc(var(--i) * -0.31s) ease-in-out infinite alternate; } } @keyframes ctq-pisca { from { opacity: 0.45; } }
 @media (max-width: 899px) { .ctp { grid-template-columns: minmax(0, 1fr); } .ctq > a, .ctq > .ctq-largo { grid-column: span 3; } }
 @media (max-width: 639px) { .ctq > a, .ctq > .ctq-largo { grid-column: 1 / -1; } .ctp-anos small { font-size: 0.8rem; } .ctp-anos small span, .ctp-coluna b { display: none; } .ctp-anos { height: 210px; } }
+@media (min-width: 640px) and (max-width: 1240px) { .ctp-anos small span { display: none; } }

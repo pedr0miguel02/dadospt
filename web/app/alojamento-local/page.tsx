@@ -20,8 +20,8 @@ import { cartaoAlojamento } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Alojamento local: os estabelecimentos registados em cada concelho e freguesia",
-  description: "Quantos alojamentos locais há em cada concelho e freguesia do continente, de que tipo, com que capacidade e quando se registaram, a partir do Registo Nacional de Alojamento Local do Turismo de Portugal.",
+  title: "Alojamento local: estabelecimentos registados em cada concelho e freguesia",
+  description: "Número, tipo, capacidade e data de registo dos alojamentos locais de cada concelho e freguesia do continente, segundo o Registo Nacional de Alojamento Local.",
   alternates: { canonical: "/alojamento-local" },
 };
 
@@ -69,17 +69,14 @@ export default async function AlojamentoLocal() {
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="alojamento" tamanho={72} classe="tema-icone" />
           <h1>Alojamento local</h1>
-          <p className="tema-resumo">
-            As casas, os apartamentos e os quartos registados para alugar a turistas no continente: onde estão, de que tipo, para
-            quantos hóspedes e quando se registaram, com o Registo Nacional de Alojamento Local do Turismo de Portugal.
-          </p>
+          <p className="tema-resumo">Casas, apartamentos e quartos registados para alojar turistas no continente, por concelho e freguesia, tipo, capacidade e data de registo. Dados do Registo Nacional de Alojamento Local, do Turismo de Portugal.</p>
           <p className="parlamento-nota">
             Registo lido a {dataHora(d.lido)}; o registo mais recente é de {dataLonga(d.ultimo_registo)}. Os Açores e a Madeira têm
             registos próprios e não estão incluídos.
           </p>
         </header>
 
-        <section className="al-heroi" aria-label="Os números do registo">
+        <section className="al-heroi" aria-label="Dados do registo">
           <p className="al-heroi-total"><span>{numero(d.total, 0)}</span> estabelecimentos registados</p>
           <dl className="al-heroi-dados">
             <div><dt>Capacidade</dt><dd>{numero(d.utentes, 0)}</dd><dd className="al-nota">hóspedes ao mesmo tempo</dd></div>
@@ -91,8 +88,8 @@ export default async function AlojamentoLocal() {
 
         <section className="parlamento-seccao" aria-labelledby="al-mapa">
           <TituloSeccao id="al-mapa">
-            Onde estão
-            <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, mais alojamentos tem. Ao lado, cada ponto é um concelho, do que tem menos, à esquerda, ao que tem mais, à direita. A régua cresce a multiplicar, porque Lisboa tem mil vezes mais do que os últimos.</Ler>O número de estabelecimentos registados em cada concelho, ou a capacidade, que é o número de hóspedes que podem
+            Alojamento local por concelho
+            <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, mais alojamentos tem. Ao lado, cada ponto é um concelho, do que tem menos, à esquerda, ao que tem mais, à direita. A escala é logarítmica, porque Lisboa tem cerca de mil vezes mais alojamentos do que os concelhos com menos.</Ler>O número de estabelecimentos registados em cada concelho, ou a capacidade, que é o número de hóspedes que podem
               receber ao mesmo tempo. Escolha um concelho para ver o valor e a posição.
             </Info>
           </TituloSeccao>
@@ -102,7 +99,7 @@ export default async function AlojamentoLocal() {
             data={d.ultimo_registo}
             url={d.pagina}
           />
-          <ol className="al-ranking" aria-label="Os 15 concelhos com mais estabelecimentos">
+          <ol className="al-ranking" aria-label="15 concelhos com mais estabelecimentos">
             {lista.slice(0, 15).map((c) => (
               <li key={c.codigo} style={{ "--f": c.n / maxC } as React.CSSProperties}>
                 <span className="al-ranking-nome">{slugs.get(c.codigo) ? <Link href={`/concelhos/${slugs.get(c.codigo)}`}>{c.nome}</Link> : c.nome}</span>
@@ -115,8 +112,8 @@ export default async function AlojamentoLocal() {
 
         <section className="parlamento-seccao" aria-labelledby="al-tipo">
           <TituloSeccao id="al-tipo">
-            Que tipo de casa
-            <Info sobre="as modalidades"><Ler>Cada casa do desenho são mil estabelecimentos (arredondados). Os quartos são alojamento na casa onde o dono vive; os
+            Alojamento local por tipo
+            <Info sobre="as modalidades"><Ler>Cada casa representa mil estabelecimentos (valor arredondado). Os quartos são alojamento na residência do titular; os
               estabelecimentos de hospedagem e os hostels são edifícios ou frações só para alojar.</Ler></Info>
           </TituloSeccao>
           <Bairro modalidades={d.modalidades} />
@@ -124,9 +121,8 @@ export default async function AlojamentoLocal() {
 
         <section className="parlamento-seccao" aria-labelledby="al-quando">
           <TituloSeccao id="al-quando">
-            Quando se registaram
-            <Info sobre="os anos de registo"><Ler>Cada coluna é um ano, com os alojamentos registados nesse ano que ainda estão abertos. Em baixo, a mesma conta mês a mês. A coluna às riscas é o mês que ainda não acabou.</Ler>O registo só guarda os estabelecimentos que continuam abertos: quem fechou sai da lista. Por isso, cada barra é o
-              número de estabelecimentos registados nesse ano que ainda estão ativos, e não todos os que abriram. O registo
+            Alojamento local por ano de registo
+            <Info sobre="os anos de registo"><Ler>Cada coluna é um ano, com os alojamentos registados nesse ano que ainda estão ativos. O gráfico seguinte mostra os valores por mês. A coluna às riscas é o mês em curso.</Ler>O registo inclui apenas os estabelecimentos ativos. Por isso, cada barra é o número de estabelecimentos registados nesse ano que continuam ativos e não o total dos que abriram. O registo
               obrigatório começou em 2008; os mais antigos foram inscritos com a data em que abriram.
             </Info>
           </TituloSeccao>
@@ -142,19 +138,19 @@ export default async function AlojamentoLocal() {
             ))}
           </div>
           <h3 className="al-sub">Nos últimos meses</h3>
-          <div className="al-meses" role="img" aria-label={`Registos por mês, ainda ativos: ${meses.map((m) => `${m.mes}, ${m.n}`).join("; ")}. O último mês ainda vai a meio.`}>
+          <div className="al-meses" role="img" aria-label={`Registos por mês, ainda ativos: ${meses.map((m) => `${m.mes}, ${m.n}`).join("; ")}. O último mês ainda não está completo.`}>
             {meses.map((m, k) => (
-              <div key={m.mes} className="al-mes" style={{ "--h": m.n / maxMes } as React.CSSProperties} data-atual={k === meses.length - 1 ? "" : undefined} title={`${MESES[Number(m.mes.slice(5)) - 1]} de ${m.mes.slice(0, 4)}: ${numero(m.n, 0)} registos ainda ativos${k === meses.length - 1 ? " (mês a meio)" : ""}`}>
+              <div key={m.mes} className="al-mes" style={{ "--h": m.n / maxMes } as React.CSSProperties} data-atual={k === meses.length - 1 ? "" : undefined} title={`${MESES[Number(m.mes.slice(5)) - 1]} de ${m.mes.slice(0, 4)}: ${numero(m.n, 0)} registos ainda ativos${k === meses.length - 1 ? " (mês incompleto)" : ""}`}>
                 <span className="al-mes-barra" />
                 <span className="al-mes-rotulo">{m.mes.endsWith("-01") || k === 0 ? `${MESES[Number(m.mes.slice(5)) - 1]} ’${m.mes.slice(2, 4)}` : ""}</span>
               </div>
             ))}
           </div>
-          <p className="al-nota-grafico">O último mês ainda vai a meio.</p>
+          <p className="al-nota-grafico">O último mês ainda não está completo.</p>
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="al-freguesias">
-          <TituloSeccao id="al-freguesias">As freguesias com mais</TituloSeccao>
+          <TituloSeccao id="al-freguesias">Freguesias com mais alojamento local</TituloSeccao>
           <ol className="al-freguesias">
             {freg.map((f, k) => (
               <li key={f.codigo}>
@@ -170,8 +166,7 @@ export default async function AlojamentoLocal() {
           <IconeTema tema="fontes" tamanho={18} />
           <span>
             Fonte: <a href={d.pagina} rel="noopener">Turismo de Portugal, Registo Nacional de Alojamento Local</a>, dados abertos com
-            licença CC BY 4.0. O Lusómetro mostra só contagens e somas: nenhum nome, morada ou localização de um estabelecimento.
-            Os números do turismo (hóspedes, dormidas, receitas) estão no tema <Link href="/temas/turismo">Turismo</Link>.
+            licença CC BY 4.0. O Lusómetro apresenta apenas contagens e somas, sem nomes, moradas ou localizações. Os dados do turismo (hóspedes, dormidas, receitas) estão no tema <Link href="/temas/turismo">Turismo</Link>.
           </span>
         </p>
       </div>

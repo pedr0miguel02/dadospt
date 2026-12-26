@@ -10,9 +10,9 @@ import { CONTACTO } from "@/lib/site";
 import { cartaoFaq } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "FAQs",
+  title: "Perguntas frequentes",
   description:
-    "Respostas às perguntas mais comuns sobre os indicadores do Lusómetro: diferenças face às notícias, revisões, leitura dos gráficos, comparações europeias, atualização e reutilização dos dados.",
+    "Respostas às perguntas mais frequentes sobre os indicadores do Lusómetro: diferenças em relação às notícias, revisões, leitura dos gráficos, comparações europeias, atualização e reutilização dos dados.",
   alternates: { canonical: "/faq" },
 };
 
@@ -43,17 +43,15 @@ export default function Faq() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="faq" tamanho={72} classe="tema-icone" />
-          <h1>FAQs</h1>
-          <p className="tema-resumo">
-            {total} respostas às perguntas mais comuns sobre os números, os gráficos, as comparações europeias e o próprio site.
-          </p>
+          <h1>Perguntas frequentes</h1>
+          <p className="tema-resumo">{total} respostas sobre os dados, os gráficos, as comparações europeias e o funcionamento do site.</p>
         </header>
 
         <Perguntas categorias={FAQ} />
 
         <section className="fecho-escuro faq-fecho" aria-labelledby="faq-fecho-titulo">
           <div>
-            <h2 id="faq-fecho-titulo">Não encontrou a resposta?</h2>
+            <h2 id="faq-fecho-titulo">Outras questões</h2>
             <p>
               Os termos técnicos estão explicados no <Link href="/glossario">glossário</Link>, e a forma como os dados são
               recolhidos e tratados está em <Link href="/fontes">Fontes e metodologia</Link>. Para qualquer outra questão, use o

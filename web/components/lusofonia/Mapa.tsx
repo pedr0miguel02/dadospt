@@ -104,17 +104,17 @@ export function Mapa({ c, mapas, aoEscolher, fonte }: { c: Luso; mapas: Record<L
   const arcos = useMemo<Arco[]>(() => (casa ? OITO.filter((x) => x !== "TL") : [c]).map((x) => ({ id: x, de: mapas.PT.capital, para: mapas[x].capital, peso: 2.6, cor: "#ffffff" })), [c, casa, mapas]), olhar = useMemo<Ponto>(() => (casa ? [-8, 14] : [m.centro[0] * 0.86 - 1.1, m.centro[1] * 0.8 + 5]), [casa, m]);
   return (
     <section className="lu-mapa" aria-labelledby="lu-mapa">
-      <TituloSeccao id="lu-mapa" ler={<>As cores são a altitude: verde junto ao mar, castanho nos montes mais altos, sempre com a mesma escala nos nove países. A cinzento estão os vizinhos. O ponto maior é a capital. As ilhas dentro de uma caixa ficam mais longe do que ali parecem, mas estão à mesma escala do resto. No desenho dos tamanhos, os dois países têm os mesmos quilómetros por centímetro.</>}>{`O mapa ${f.de}`}</TituloSeccao>
+      <TituloSeccao id="lu-mapa" ler={<>As cores indicam a altitude, do verde, junto ao mar, ao castanho, nas zonas mais altas, com a mesma escala nos nove países. Os países vizinhos estão a cinzento. O ponto maior é a capital. As ilhas dentro de uma caixa estão à mesma escala, mas ficam mais longe do que aparentam. Na comparação de áreas, os dois países estão à mesma escala.</>}>{`O mapa ${f.de}`}</TituloSeccao>
       <div className="lu-atlas" ref={caixa} data-visto={visto ? "" : undefined}>
         <Terreno c={c} m={m} />
         <div className="lu-onde">
-          <h3>Onde fica</h3>
-          <p>{casa ? <>Das oito outras capitais, a mais perto de Lisboa é a Praia, a {n0(mapas.CV.lisboa)} km. A mais longe é Díli, a {n0(mapas.TL.lisboa)} km.</> : <>{capital(c)} fica a <b>{n0(m.lisboa)} km</b> de Lisboa, em linha reta.{hora && <span data-sem-imagem=""> Lá {hora.hora.startsWith("1h") ? "é" : "são"} agora <b>{hora.hora}</b>, {hora.texto}.</span>}</>}</p>
+          <h3>Localização</h3>
+          <p>{casa ? <>Das oito outras capitais, a mais próxima de Lisboa é a Praia, a {n0(mapas.CV.lisboa)} km. A mais distante é Díli, a {n0(mapas.TL.lisboa)} km.</> : <>{capital(c)} fica a <b>{n0(m.lisboa)} km</b> de Lisboa, em linha reta.{hora && <span data-sem-imagem=""> Lá {hora.hora.startsWith("1h") ? "é" : "são"} agora <b>{hora.hora}</b>, {hora.texto}.</span>}</>}</p>
           <Globo arcos={arcos} pele={PELE} cor={(x) => (x === c ? "#ffc72e" : ORDEM.includes(x as Luso) ? "#ffffff" : undefined)} olhar={olhar} lado={290} carga="aviao" chave={c} escolhido={casa ? null : c} rotulo={casa ? "Globo com Lisboa ligada às capitais dos outros países" : `Globo virado para ${f.o}`} dizer={(x) => (ORDEM.includes(x as Luso) ? LUSOS[x as Luso].nome : null)} aoEscolher={(x) => { if (x && ORDEM.includes(x as Luso)) aoEscolher(x as Luso); }} />
         </div>
         <div className="lu-quanto">
-          <h3>{casa ? "Os nove à mesma escala" : "Ao pé de Portugal"}</h3>
-          <p>{casa ? <>Os outros oito têm, juntos, {n0(OITO.reduce((s, x) => s + AREAS[x], 0))} km²: <b>{n0(OITO.reduce((s, x) => s + AREAS[x], 0) / AREAS.PT)} vezes</b> a área de Portugal.</> : razao > 1 ? <>Tem {n0(AREAS[c])} km²: <b>{vezes(razao)} vezes</b> a área de Portugal.<span data-sem-imagem=""> Arraste Portugal por cima.</span></> : <>Tem {n0(AREAS[c])} km²: Portugal é <b>{vezes(1 / razao)} vezes</b> maior.<span data-sem-imagem=""> Arraste o país por cima.</span></>}</p>
+          <h3>{casa ? "Os nove países à mesma escala" : "Comparação com Portugal"}</h3>
+          <p>{casa ? <>Os outros oito têm, juntos, {n0(OITO.reduce((s, x) => s + AREAS[x], 0))} km²: <b>{n0(OITO.reduce((s, x) => s + AREAS[x], 0) / AREAS.PT)} vezes</b> a área de Portugal.</> : razao > 1 ? <>Tem {n0(AREAS[c])} km²: <b>{vezes(razao)} vezes</b> a área de Portugal.<span data-sem-imagem=""> Arraste Portugal para comparar.</span></> : <>Tem {n0(AREAS[c])} km²: Portugal é <b>{vezes(1 / razao)} vezes</b> maior.<span data-sem-imagem=""> Arraste o país para comparar.</span></>}</p>
           {casa ? <Todos mapas={mapas} /> : <Tamanho key={c} c={c} mapas={mapas} />}
         </div>
       </div>

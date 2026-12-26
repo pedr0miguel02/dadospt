@@ -61,6 +61,16 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
   // Largura de cada rótulo do eixo (os que não cabem saltam-se)
   const larg = Math.max(44, Math.max(...rotulos.map((r) => r.length)) * 6.4 + 12);
 
+  // Do marcado para fora e do último para o primeiro: fica cada rótulo que não toque nos que já ficaram
+  const comRotulo = new Set<number>([marcado]);
+  const espaco = (k: number): [number, number] => { const w = rotulos[k].length * 6.4 + 8; return k === n - 1 ? [x(k) - w, x(k)] : k === 0 ? [x(k), x(k) + w] : [x(k) - w / 2, x(k) + w / 2]; };
+  const passo = Math.max(1, Math.ceil((n * larg) / (L - M.e)));
+  for (let k = n - 1; k >= 0; k--) {
+    if ((n - 1 - k) % passo) continue;
+    const [a, b] = espaco(k);
+    if ([...comRotulo].every((q) => { const [c, d] = espaco(q); return b + 6 <= c || d + 6 <= a; })) comRotulo.add(k);
+  }
+
   const porPonteiro = (e: React.PointerEvent) => {
     const r = svg.current?.getBoundingClientRect();
     if (!r) return;
@@ -106,7 +116,7 @@ export function Evolucao({ rotulos, series, marcado, onMarcar, unidade = "%", ti
           </g>
         ))}
         {rotulos.map((r, k) => (
-          (k === marcado || ((n * larg <= L - M.e || k % Math.ceil((n * larg) / (L - M.e)) === (n - 1) % Math.ceil((n * larg) / (L - M.e))) && Math.abs(x(k) - x(marcado)) >= larg)) && (
+          comRotulo.has(k) && (
             <text key={r + k} className={`ele-eixo${k === marcado ? " forte" : ""}`} x={x(k)} y={A - 8} textAnchor={k === n - 1 ? "end" : k === 0 ? "start" : "middle"}>{r}</text>
           )
         ))}

@@ -26,12 +26,12 @@ const VENTO: [number, string][] = [
 ];
 
 export const CAMADAS: Camada[] = [
-  { id: "ar", nome: "Ar", campo: "ar", fator: 1, unidade: "°C", casas: 0, escala: TEMPERATURA, marcas: [-10, 0, 10, 20, 30, 40], explica: "Temperatura do ar a dois metros do chão." },
-  { id: "terra", nome: "Solo", campo: "solo", fator: 1, unidade: "°C", casas: 0, escala: TEMPERATURA, marcas: [-10, 0, 10, 20, 30, 40], tapa: "mar", explica: "Temperatura da superfície do solo: ao sol aquece mais do que o ar, e de noite arrefece mais." },
+  { id: "ar", nome: "Ar", campo: "ar", fator: 1, unidade: "°C", casas: 0, escala: TEMPERATURA, marcas: [-10, 0, 10, 20, 30, 40], explica: "Temperatura do ar a dois metros do solo." },
+  { id: "terra", nome: "Solo", campo: "solo", fator: 1, unidade: "°C", casas: 0, escala: TEMPERATURA, marcas: [-10, 0, 10, 20, 30, 40], tapa: "mar", explica: "Temperatura da superfície do solo: durante o dia aquece mais do que o ar e durante a noite arrefece mais." },
   { id: "mar", nome: "Mar", campo: "solo", fator: 1, unidade: "°C", casas: 1, tapa: "terra", marcas: [10, 13, 16, 19, 22, 25],
     escala: [[9, "#152a63"], [12, "#2f62ab"], [14.5, "#74a7d8"], [16.5, "#b9d5ea"], [18, "#e6ecea"], [19.5, "#f5dcc3"], [21.5, "#efb083"], [24, "#d6704d"], [27, "#a53236"], [30, "#650f2a"]],
     explica: "Temperatura da água à superfície do mar." },
-  { id: "vento", nome: "Vento", campo: "vento", fator: 3.6, unidade: "km/h", casas: 0, escala: VENTO, marcas: [0, 20, 40, 60, 80, 100], explica: "Velocidade do vento a dez metros do chão. Os traços andam para onde o vento sopra." },
+  { id: "vento", nome: "Vento", campo: "vento", fator: 3.6, unidade: "km/h", casas: 0, escala: VENTO, marcas: [0, 20, 40, 60, 80, 100], explica: "Velocidade do vento a dez metros do solo. Os traços seguem a direção do vento." },
   { id: "rajada", nome: "Rajadas", campo: "rajada", fator: 3.6, unidade: "km/h", casas: 0, escala: VENTO, marcas: [0, 20, 40, 60, 80, 100], explica: "A rajada mais forte das três horas anteriores." },
   { id: "chuva", nome: "Chuva", campo: "chuva", fator: 1, unidade: "mm", casas: 1, marcas: [0.1, 1, 5, 10, 20, 40],
     escala: [[0, "#d5e6f300"], [0.08, "#d5e6f300"], [0.2, "#cfe2f3e0"], [0.6, "#a5caeb"], [1.5, "#78abdf"], [3, "#4c88cd"], [6, "#2e60b1"], [12, "#263f90"], [22, "#3d2a7e"], [42, "#4d1564"], [80, "#270935"]],
@@ -43,8 +43,8 @@ export const CAMADAS: Camada[] = [
     explica: "Pressão ao nível do mar. As linhas unem pontos com a mesma pressão; A é um anticiclone e B uma depressão." },
   { id: "ondas", nome: "Ondas", campo: "ondas", fator: 1, unidade: "m", casas: 1, marcas: [0, 2, 4, 6, 8, 10], tapa: "terra",
     escala: [[0, "#e8f3f4"], [1, "#bedde5"], [2, "#85bdd2"], [3, "#4d95bf"], [4.5, "#3068a7"], [6, "#2b408a"], [8, "#3a2371"], [11, "#3f0f4f"], [16, "#1d0522"]],
-    explica: "Altura significativa das ondas (a média do terço mais alto). Os traços andam para onde a ondulação vai." },
-  { id: "satelite", nome: "Satélite", campo: null, fator: 1, unidade: "", casas: 0, escala: [], marcas: [], explica: "As nuvens vistas do espaço pelo satélite europeu Meteosat, de meia em meia hora: a cores durante o dia e em infravermelho durante a noite, com as luzes das cidades." },
+    explica: "Altura significativa das ondas (a média do terço mais alto). Os traços seguem a direção da ondulação." },
+  { id: "satelite", nome: "Satélite", campo: null, fator: 1, unidade: "", casas: 0, escala: [], marcas: [], explica: "Nuvens observadas pelo satélite europeu Meteosat, de meia em meia hora: a cores durante o dia e em infravermelho durante a noite, com as luzes das cidades." },
 ];
 
 const hex = (c: string): [number, number, number, number] => [1, 3, 5, 7].map((i) => (i === 7 && c.length < 9 ? 255 : parseInt(c.slice(i, i + 2), 16))) as [number, number, number, number];

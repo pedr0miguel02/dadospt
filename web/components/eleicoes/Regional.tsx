@@ -114,7 +114,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
       </div>
 
       <section className="ele-seccao" aria-labelledby="ele-resultados">
-        <TituloSeccao base="" id="ele-resultados" ler={<>Na tabela, a barra por baixo de cada partido é a parte dos votos que teve.{nMandatos > 1 ? " No meio círculo, cada ponto é um deputado eleito, com a cor do partido." : ""}</>}>{lugar}, {dataPorExtenso(e.data)}</TituloSeccao>
+        <TituloSeccao base="" id="ele-resultados" ler={<>Na tabela, a barra por baixo de cada partido é a percentagem de votos.{nMandatos > 1 ? " No meio círculo, cada ponto é um deputado eleito, com a cor do partido." : ""}</>}>{lugar}, {dataPorExtenso(e.data)}</TituloSeccao>
         {!r || cands.length === 0 ? (
           <p className="ele-lead">Sem resultados para {lugar} nesta eleição.</p>
         ) : (
@@ -150,7 +150,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
 
       {daRegiao.length > 1 && (
         <section className="ele-seccao" aria-labelledby="ele-evolucao">
-          <TituloSeccao base="" id="ele-evolucao" ler={<>Cada linha é um partido e a altura é a percentagem de votos em cada eleição. Quando duas linhas se cruzam, um passou à frente do outro. Os gráficos pequenos mostram quem votou e quem deixou o voto em branco ou nulo.</>}>Evolução desde {daRegiao[0].id.split("-")[1]}: {REGIOES[regiao]}</TituloSeccao>
+          <TituloSeccao base="" id="ele-evolucao" ler={<>Cada linha é um partido e a altura é a percentagem de votos em cada eleição. Quando duas linhas se cruzam, um partido ultrapassou o outro. Os gráficos pequenos mostram a participação e os votos em branco e nulos.</>}>Evolução desde {daRegiao[0].id.split("-")[1]}: {REGIOES[regiao]}</TituloSeccao>
           <p className="ele-sub">Votos por partido (%), em toda a região</p>
           <Evolucao rotulos={anos} series={evolucao.series} marcado={i} onMarcar={(k) => setId(daRegiao[k].id)} realce={realce} titulo={`Percentagem dos votos por partido, ${REGIOES[regiao]}`} />
           <div className="ele-multiplos">
@@ -173,11 +173,11 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
       )}
 
       <section className="ele-seccao" aria-labelledby="ele-mapa">
-        <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a do partido mais votado em cada concelho, mesmo que por poucos votos. Com pintinhas, ganhou sem maioria absoluta; às riscas, é uma coligação. Uma mancha grande não quer dizer mais votos.</>}>Lista mais votada em cada concelho, {REGIOES[regiao]} {ano}</TituloSeccao>
+        <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a do partido mais votado em cada concelho, qualquer que seja a diferença de votos. O padrão de pontos indica vitória sem maioria absoluta e as riscas indicam uma coligação. A área no mapa não corresponde ao número de votos.</>}>Lista mais votada em cada concelho, {REGIOES[regiao]} {ano}</TituloSeccao>
         <div className="ele-mapas so-portugal">
           <MapaVencedores nivel="concelho" areas={areas} escolhido={concelho} onEscolher={setConcelho} zoom={cods.map((c) => c.codigo)} titulo={`Mapa: lista mais votada em cada concelho, ${REGIOES[regiao]}, ${ano}`} realce={realce} />
           <div className="ele-mapa-lado">
-            <p className="ele-sub">Carregue num partido</p>
+            <p className="ele-sub">Escolha um partido</p>
             <ul className="ele-pastilhas">
               {legenda.map((id) => (
                 <li key={id}>
@@ -187,7 +187,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
                 </li>
               ))}
             </ul>
-            <p className="ele-nota">Maioria absoluta: mais de metade dos votos no concelho. Carregue num concelho para ver os resultados.</p>
+            <p className="ele-nota">Maioria absoluta: mais de metade dos votos no concelho. Escolha um concelho para ver os resultados.</p>
           </div>
         </div>
       </section>
@@ -202,10 +202,10 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
           <li>As percentagens são sobre o total de votantes, como nos resultados do MAI: os votos em branco e os nulos também contam.</li>
           <li>
             A página de resultados eleitorais da Secretaria-Geral do MAI só tem as regionais da Madeira desde 2007 e as dos Açores de 2024:
-            as anteriores não são publicadas pelo MAI e, para não misturar fontes, não estão aqui.
+            as anteriores não são publicadas pelo MAI e por isso não estão incluídas.
           </li>
           <li>Na Madeira há um só círculo, a região inteira. Nos Açores cada ilha é um círculo e há ainda um círculo de compensação.</li>
-          <li>Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; no mapa fica com a cor do partido que a lidera e riscas com as cores dos parceiros, e nos gráficos conta nesse partido.</li>
+          <li>Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; no mapa fica com a cor do partido que a lidera e faixas com as cores dos parceiros, e nos gráficos conta nesse partido.</li>
         </ul>
         <p className="ranking-nota">
           Fonte: <a href={e.pagina}>{fonte.entidade}, resultados de {REGIOES[regiao]} {ano}</a>, a partir da <a href={fonte.pagina}>página de resultados eleitorais da Secretaria-Geral do MAI</a>.

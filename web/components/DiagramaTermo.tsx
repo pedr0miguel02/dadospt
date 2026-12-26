@@ -16,7 +16,7 @@ const ROTULOS: Record<Diagrama, string> = {
   pp: "Esquema: duas barras, de 6 % e de 6,5 %; a diferença é de 0,5 pontos percentuais, ou cerca de 8 % em termos relativos.",
   quebra: "Esquema: uma linha muda de nível depois de uma linha vertical pontilhada, que marca a mudança de método.",
   provisorio: "Esquema: uma linha contínua termina num troço a tracejado, que corresponde aos valores provisórios.",
-  mediana: "Esquema: nove valores ordenados, com o do meio destacado como mediana; um valor muito alto puxa a média para cima da mediana.",
+  mediana: "Esquema: nove valores ordenados, com o do meio destacado como mediana; um valor muito alto faz com que a média seja superior à mediana.",
   indice: "Esquema: uma linha parte de 100 no período de referência e sobe acima dessa linha.",
   sazonalidade: "Esquema: uma série original sobe e desce todos os anos na mesma época; a série ajustada mostra só a tendência.",
 };

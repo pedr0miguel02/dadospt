@@ -22,7 +22,7 @@ export function Tapetes({ anos, destino }: { anos: number[]; destino: number[][]
   let y = curto ? 34 : 30; const linhas = v.map((x, i) => { const h = Math.max(minimo, (x / Math.max(...destino.map((d) => d.reduce((s, z) => s + z, 0)))) * alto), y0 = y; y += h + folga; return { i, x, h, y: y0 }; }), H = y - folga + 14;
   return (
     <section className="lix-destino" aria-labelledby="lix-onde">
-      <TituloSeccao id="lix-onde" fonte="Eurostat">Para onde vai o saco<Info sobre="os destinos"><Ler>Cada tapete leva o lixo a um destino. Quanto mais grosso o tapete, mais lixo segue por ele. Mova a barra para ver como mudou.</Ler>O lixo urbano tratado em Portugal em cada ano, segundo o Eurostat. O que passa por unidades de triagem ou de tratamento conta no destino final: a parte que não se aproveita vai para aterro. A espessura de cada tapete é proporcional às toneladas, na mesma escala em todos os anos.</Info></TituloSeccao>
+      <TituloSeccao id="lix-onde" fonte="Eurostat">Destino dos resíduos urbanos<Info sobre="os destinos"><Ler>Cada tapete corresponde a um destino e a espessura é proporcional à quantidade de resíduos. Mova a barra para mudar o ano.</Ler>São os resíduos urbanos tratados em Portugal em cada ano, segundo o Eurostat. O que passa por unidades de triagem ou de tratamento é contado no destino final: a parte não aproveitada é depositada em aterro. A espessura de cada tapete é proporcional às toneladas, na mesma escala em todos os anos.</Info></TituloSeccao>
       <p className="lix-grande lix-tratado" aria-live="polite"><b><Rolo texto={num(t / 1000, 1)} sempre /></b><span>milhões de toneladas tratadas em {anos[k]}</span></p>
       <Correr anos={anos} k={k} setK={setK} ms={420} />
       <div className="lix-tapetes" ref={ref}>

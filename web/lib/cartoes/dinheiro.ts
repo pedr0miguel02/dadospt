@@ -9,7 +9,7 @@ import type { DadosContas } from "../contasEstadoTipos";
 import type { AnoApoios, DadosBeneficios } from "../dinheiroTipos";
 import type { DadosCausas } from "../causasMorteTipos";
 import type { DadosEmissoes } from "../emissoesTipos";
-import { euros } from "../euros";
+import { euros, porExtenso } from "../euros";
 
 const CORES = ["#0e9384", "#f2593d", "#8d9893", "#1764f2", "#d09a2a", "#0b8fbd", "#5b6b2a", "#c14e95", "#4f8f3a", "#8c5a2b"];
 
@@ -18,7 +18,7 @@ export function cartaoContasEstado(d: DadosContas): CartaoPartilha {
   const f = [...d.funcoes].sort((a, b) => b.e[k] - a.e[k]);
   const pct = (v: number) => `${((v / d.despesa.e[k]) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
   return {
-    titulo: `Para onde vai o dinheiro do Estado, em ${d.anos[k]}`,
+    titulo: `Despesa do Estado por função, em ${d.anos[k]}`,
     subtitulo: `Despesa das administrações públicas por função: ${euros(d.despesa.e[k] * 1e6)} no total.`,
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/contas-do-estado",
@@ -29,7 +29,7 @@ export function cartaoContasEstado(d: DadosContas): CartaoPartilha {
 
 export function cartaoApoios(d: AnoApoios): CartaoPartilha {
   return {
-    titulo: `Quem mais recebeu apoios públicos em ${d.ano}`,
+    titulo: `Principais beneficiários de apoios públicos em ${d.ano}`,
     subtitulo: `${euros(d.total)} em subsídios e outros apoios das entidades públicas a empresas, associações e pessoas.`,
     fonte: "Fonte: Inspeção-Geral de Finanças",
     endereco: "lusometro.pt/apoios-publicos",
@@ -40,8 +40,8 @@ export function cartaoApoios(d: AnoApoios): CartaoPartilha {
 
 export function cartaoBeneficios(d: DadosBeneficios): CartaoPartilha {
   return {
-    titulo: `Os benefícios fiscais das empresas e associações, em ${d.ano}`,
-    subtitulo: `${euros(d.total)} de imposto que ${d.n.toLocaleString("pt-PT", { useGrouping: "always" })} entidades deixaram de pagar, por imposto.`,
+    titulo: `Benefícios fiscais das empresas e associações, em ${d.ano}`,
+    subtitulo: `${porExtenso(euros(d.total))} de imposto que ${d.n.toLocaleString("pt-PT", { useGrouping: "always" })} entidades deixaram de pagar, por imposto.`,
     fonte: "Fonte: Autoridade Tributária e Aduaneira",
     endereco: "lusometro.pt/beneficios-fiscais",
     ficheiro: `beneficios-fiscais-${d.ano}`,
@@ -55,7 +55,7 @@ export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
   const total = d.instalacoes.reduce((s, i) => s + (i.v[k] ?? 0), 0);
   const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
   return {
-    titulo: `Quem mais emite CO₂ em Portugal, em ${d.anos[k]}`,
+    titulo: `Instalações com mais emissões de CO₂ em Portugal, em ${d.anos[k]}`,
     subtitulo: `As instalações do comércio europeu de licenças emitiram ${(total / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} milhões de toneladas.`,
     fonte: "Fonte: Comissão Europeia, Registo da União",
     endereco: "lusometro.pt/emissoes-industriais",
@@ -68,8 +68,8 @@ export function cartaoEletricidade(d: DadosEletricidade): CartaoPartilha {
   const k = d.meses.length - 1, mes = periodoLongo(d.meses[k], "mensal").toLowerCase();
   const p = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
   return {
-    titulo: `De onde veio a eletricidade em ${mes}`,
-    subtitulo: `${p(d.pc.RA000[k]!)} da eletricidade produzida em Portugal veio de fontes renováveis.`,
+    titulo: `Produção de eletricidade por fonte em ${mes}`,
+    subtitulo: `${p(d.pc.RA000[k]!)} da eletricidade produzida em Portugal foi de origem renovável.`,
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/eletricidade",
     ficheiro: `eletricidade-${d.meses[k]}`,
@@ -81,7 +81,7 @@ export function cartaoPrecosEuropa(d: DadosPrecos): CartaoPartilha {
   const k = d.anos.length - 1, n = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const l = PRODUTOS.filter((p) => d.produtos[p.id]?.PT?.[k]).map((p) => ({ nome: p.nome, v: d.produtos[p.id].PT[k]! })).sort((a, b) => b.v - a.v);
   return {
-    titulo: `Quanto custam as coisas em Portugal, em ${d.anos[k]}`,
+    titulo: `Nível de preços em Portugal, em ${d.anos[k]}`,
     subtitulo: "Os cinco grupos de produtos mais caros e os cinco mais baratos face à média da União Europeia (100).",
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/precos-na-europa",
@@ -95,7 +95,7 @@ export function cartaoCausas(d: DadosCausas): CartaoPartilha {
   const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
   const l = d.grupos.filter((g) => g.id !== "outras").sort((a, b) => b.anos[k] - a.anos[k]).slice(0, 10);
   return {
-    titulo: `De que se morre em Portugal, em ${d.anos[k]}`,
+    titulo: `Causas de morte em Portugal, em ${d.anos[k]}`,
     subtitulo: `${n(total)} óbitos de residentes, por causa.`,
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/causas-de-morte",

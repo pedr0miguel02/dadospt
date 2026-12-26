@@ -16,7 +16,7 @@ import {
 import { chaveDe } from "@/lib/chaves";
 import { csv, descarregar } from "@/lib/csv";
 import { EVENTOS } from "@/lib/eventos";
-import { dataCurta, NOMES_FREQ, periodoLongo } from "@/lib/periodos";
+import { dataCurta, dePeriodoA, NOMES_FREQ, periodoLongo } from "@/lib/periodos";
 import { NOME_TEMA } from "@/lib/temas";
 import { maiorPalavra } from "@/lib/texto";
 import type { GrupoCliente, VistaCliente } from "@/lib/tipos";
@@ -77,11 +77,11 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
       .map(([s, i]) => ({ c: s, t: nomeNaListaBP(cat, i) }));
   }, [cat, ind, serie]);
 
-  if (serie === undefined || (!cat && !falhou)) return <p className="bd-estado">A abrir o indicador…</p>;
+  if (serie === undefined || (!cat && !falhou)) return <p className="bd-estado">A carregar o indicador…</p>;
   if (falhou) {
     return (
       <div className="bd-aviso" role="alert">
-        <p>Não foi possível abrir a lista de indicadores. Verifique a ligação à internet e volte a carregar a página.</p>
+        <p>Não foi possível abrir a lista de indicadores. Verifique a ligação à Internet e atualize a página.</p>
       </div>
     );
   }
@@ -160,7 +160,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
           <div className="indicador-pe">
             {copia && primeiro && ultimo ? (
               <p className="indicador-serie">
-                Série {NOMES_FREQ[copia.freq].toLowerCase()} de {periodoLongo(primeiro[0], copia.freq)} a {periodoLongo(ultimo[0], copia.freq)}
+                Série {NOMES_FREQ[copia.freq].toLowerCase()}, {dePeriodoA(primeiro[0], ultimo[0], copia.freq)}
                 {acumulado ? ", com os valores acumulados desde o início de cada ano" : ""}.
               </p>
             ) : copias === null ? (
@@ -179,7 +179,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
 
         {copia && vistas && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe o rato ou toque para ler os valores e use a régua de baixo para escolher um período. As zonas claras assinalam acontecimentos que ajudam a explicar as variações. Na régua dos valores, o ponto maior é o valor mais recente, em comparação com os anteriores.</>}>Evolução</TituloSeccao>
             <Explorador key={serie} vistas={vistas} eventos={EVENTOS} endereco={false} tituloGrupo={grupo?.nome ?? ind.nome} />
           </section>
         )}

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const h = historia(slug);
   if (!h) return {};
-  return { title: `${h.titulo}: uma história com dados`, description: `${h.subtitulo} Com os dados oficiais do Lusómetro.`, alternates: { canonical: `/historias/${h.slug}` } };
+  return { title: `${h.titulo}`, description: `${h.subtitulo} Com os dados oficiais do Lusómetro.`, alternates: { canonical: `/historias/${h.slug}` } };
 }
 
 export default async function PaginaHistoria({ params }: Params) {
@@ -50,7 +50,7 @@ export default async function PaginaHistoria({ params }: Params) {
         <HistoriaCenas passos={h.passos} fundo={h.fundo} cartoes={h.passos.map((p, k) => cartaoCena(h, p, k))} />
 
         <Link href={`/historias/${seguinte.slug}`} className="hcn-seguinte" data-fundo={seguinte.fundo}>
-          <span>A história seguinte</span>
+          <span>História seguinte</span>
           <strong>{seguinte.titulo}</strong>
           <Capa capa={seguinte.capa} pontos={seguinte.miniatura} />
         </Link>
@@ -62,7 +62,7 @@ export default async function PaginaHistoria({ params }: Params) {
             </ul>
           </section>
           <section>
-            <TituloSeccao>Os dados desta história</TituloSeccao>
+            <TituloSeccao>Dados desta história</TituloSeccao>
             <ul className="hcn-fontes">{h.fontes.map((f) => <li key={f.href + f.nome}><Link href={f.href}>{f.nome}</Link></li>)}</ul>
           </section>
         </footer>

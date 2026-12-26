@@ -21,8 +21,8 @@ import { cartaoMigracoes } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Migrações",
-  description: "Quantos estrangeiros vivem em Portugal e de que países, porque têm autorização de residência, quem chegou no último ano, quem passou a ser português, os pedidos de asilo e quem entra e sai do país, com os dados oficiais publicados pelo Eurostat.",
+  title: "Migrações: estrangeiros residentes, entradas e saídas",
+  description: "Estrangeiros residentes em Portugal por nacionalidade, motivos das autorizações de residência, entradas e saídas em cada ano, aquisição de nacionalidade e pedidos de asilo. Dados oficiais publicados pelo Eurostat.",
   alternates: { canonical: "/migracoes" },
 };
 
@@ -98,7 +98,7 @@ function Motivos({ a }: { a: Autorizacoes }) {
           <li key={m}><i style={{ background: MOTIVOS[m].cor }} aria-hidden="true" /><span>{MOTIVOS[m].nome}</span><strong>{n0(a.motivos[m])}</strong></li>
         ))}
       </ul>
-      {soma !== a.total && <p className="mg-nota">A soma dos motivos pode diferir do total, que o Eurostat publica à parte.</p>}
+      {soma !== a.total && <p className="mg-nota">A soma dos motivos pode diferir do total, publicado pelo Eurostat em separado.</p>}
     </div>
   );
 }
@@ -144,32 +144,29 @@ export default async function Migracoes() {
         <header className="tema-cabeca">
           <IconeTema tema="migracoes" tamanho={72} classe="tema-icone" />
           <h1>Migrações</h1>
-          <p className="tema-resumo">
-            Quantos estrangeiros vivem em Portugal e de onde vêm, porque têm autorização de residência, quem chegou, quem passou a ser
-            português e quem pediu asilo. Com os dados oficiais que o INE e a AIMA enviam ao Eurostat.
-          </p>
+          <p className="tema-resumo">Estrangeiros residentes em Portugal por nacionalidade, motivos das autorizações de residência, entradas e saídas do país, aquisição de nacionalidade e pedidos de asilo. São os dados oficiais que o INE e a AIMA enviam ao Eurostat.</p>
           <p className="mg-nota">Eurostat, verificado a {dataHora(d.verificado)}.</p>
         </header>
 
         <section className="mg-abertura" aria-labelledby="mg-quantos">
           <div className="mg-abertura-texto">
-            <h2 id="mg-quantos" className="mg-sr">Quantos estrangeiros vivem em Portugal<Info rotulo="Como se lê este gráfico"><Ler>A altura da linha é o número de estrangeiros a viver em Portugal no primeiro dia de cada ano. Passe por cima, ou toque, para ver cada um.</Ler></Info></h2>
+            <h2 id="mg-quantos" className="mg-sr">Estrangeiros residentes em Portugal<Info rotulo="Como se lê este gráfico"><Ler>A altura da linha é o número de estrangeiros residentes em Portugal no primeiro dia de cada ano. Passe o rato ou toque para ver o valor de cada ano.</Ler></Info></h2>
             <p className="mg-grande"><strong>{n0(p.estrangeiros)}</strong></p>
-            <p className="mg-grande-legenda">estrangeiros a viver em Portugal a 1 de janeiro de {p.ano}, entre {p.total ? n0(p.total) : "—"} residentes.</p>
+            <p className="mg-grande-legenda">estrangeiros residentes em Portugal a 1 de janeiro de {p.ano}, entre {p.total ? n0(p.total) : "—"} residentes.</p>
             <dl className="mg-contas">
-              {p.fora_ue !== null && <div><dt>De fora da União Europeia</dt><dd>{n0(p.fora_ue)}</dd></div>}
+              {p.fora_ue !== null && <div><dt>De países fora da União Europeia</dt><dd>{n0(p.fora_ue)}</dd></div>}
               {p.ue !== null && <div><dt>De outros países da UE</dt><dd>{n0(p.ue)}</dd></div>}
-              {primeiro && <div><dt>A maior comunidade: <BandeiraPais pais={isoDe(primeiro[0])} largura={18} /> {pais(primeiro[0])}</dt><dd>{n0(primeiro[1])}</dd></div>}
+              {primeiro && <div><dt>Nacionalidade mais representada: <BandeiraPais pais={isoDe(primeiro[0])} largura={18} /> {pais(primeiro[0])}</dt><dd>{n0(primeiro[1])}</dd></div>}
             </dl>
           </div>
           <figure className="mg-abertura-grafico">
-            <Linhas series={[{ valores: p.serie, classe: "mg-s-estrangeiros", nome: "Estrangeiros a viver em Portugal" }]} altura={260} rotulos />
-            <figcaption className="mg-nota">Estrangeiros a viver em Portugal a 1 de janeiro de cada ano.</figcaption>
+            <Linhas series={[{ valores: p.serie, classe: "mg-s-estrangeiros", nome: "Estrangeiros residentes em Portugal" }]} altura={260} rotulos />
+            <figcaption className="mg-nota">Estrangeiros residentes em Portugal a 1 de janeiro de cada ano.</figcaption>
           </figure>
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-origem">
-          <TituloSeccao id="mg-origem" ler={<>Quanto mais escuro o país, mais pessoas de lá vivem em Portugal. Os arcos ligam os dez com mais gente. As barras são a mesma conta, por ordem.</>}>De onde vêm</TituloSeccao>
+          <TituloSeccao id="mg-origem" ler={<>Quanto mais escuro o país, mais residentes em Portugal com essa nacionalidade. Os arcos ligam os dez países com mais residentes. As barras mostram os mesmos valores, por ordem.</>}>Residentes por nacionalidade</TituloSeccao>
           <p className="mg-intro">Os residentes estrangeiros pela nacionalidade, a 1 de janeiro de {p.ano}. Os arcos ligam a Portugal as dez nacionalidades com mais residentes.</p>
           <div className="mg-origem">
             <MapaOrigens paises={p.paises} ano={p.ano} />
@@ -183,25 +180,23 @@ export default async function Migracoes() {
 
         <section className="mg-seccao" aria-labelledby="mg-porque">
           <TituloSeccao id="mg-porque">
-            Porque estão cá
-            <Info sobre="as autorizações de residência"><Ler>A barra de cima são todas as autorizações, divididas pelo motivo. Por baixo, cada barra é uma nacionalidade: o comprimento é o número de pessoas e as cores são os mesmos motivos.</Ler>Autorizações de residência válidas a 31 de dezembro, para cidadãos de fora da União Europeia, pelo motivo com que foram
-              dadas (as primeiras, as renovadas e as que mudaram de motivo). «Outros motivos» são as que não cabem nos anteriores: por
-              exemplo, só residência (como a de um reformado), razões humanitárias, vítimas de tráfico de pessoas ou menores não
-              acompanhados; o Eurostat não publica quantas são de cada tipo. São registos administrativos da AIMA, contados um a um, e
-              não uma estimativa. Os cidadãos da UE não precisam de autorização de residência.
+            Motivos das autorizações de residência
+            <Info sobre="as autorizações de residência"><Ler>A primeira barra é o total de autorizações, dividido por motivo. Nas seguintes, cada barra é uma nacionalidade: o comprimento é o número de pessoas e as cores são os mesmos motivos.</Ler>Autorizações de residência válidas a 31 de dezembro, para cidadãos de fora da União Europeia, pelo motivo com que foram
+              dadas (as primeiras, as renovadas e as que mudaram de motivo). «Outros motivos» inclui, por exemplo, só residência (como a de um reformado), razões humanitárias, vítimas de tráfico de pessoas ou menores não
+              acompanhados; o Eurostat não publica quantas são de cada tipo. São registos administrativos da AIMA e não uma estimativa. Os cidadãos da UE não precisam de autorização de residência.
             </Info>
           </TituloSeccao>
           <p className="mg-intro">{n0(d.autorizacoes.total)} autorizações de residência válidas no fim de {d.autorizacoes.ano}, pelo motivo.</p>
           <Motivos a={d.autorizacoes} />
-          <h3 className="mg-subtitulo">Cada nacionalidade, os seus motivos</h3>
+          <h3 className="mg-subtitulo">Motivos por nacionalidade</h3>
           <MotivosPorPais a={d.autorizacoes} />
           <p className="mg-nota">Fonte: Eurostat, com os registos de autorizações de residência da AIMA.</p>
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-chegaram">
           <TituloSeccao id="mg-chegaram">
-            Quem chegou em {d.primeiras.ano}
-            <Info sobre="as primeiras autorizações"><Ler>A barra de cima são todas as pessoas que tiveram a primeira autorização nesse ano, divididas pelo motivo. As barras por baixo dividem‑nas pelo país e a linha mostra os outros anos.</Ler>Primeiras autorizações de residência dadas durante o ano a cidadãos de fora da UE (de pelo menos três meses), pelo motivo.
+            Primeiras autorizações de residência em {d.primeiras.ano}
+            <Info sobre="as primeiras autorizações"><Ler>A primeira barra é o total de primeiras autorizações nesse ano, dividido por motivo. As barras seguintes mostram os valores por país e a linha mostra os outros anos.</Ler>Primeiras autorizações de residência dadas durante o ano a cidadãos de fora da UE (de pelo menos três meses), pelo motivo.
             </Info>
           </TituloSeccao>
           <p className="mg-intro">{n0(d.primeiras.total)} primeiras autorizações de residência em {d.primeiras.ano}.</p>
@@ -212,7 +207,7 @@ export default async function Migracoes() {
               <ListaPaises paises={Object.fromEntries(Object.entries(d.primeiras.paises).map(([c, m]) => [c, m.TOTAL]))} n={10} />
             </div>
             <div>
-              <h3 className="mg-subtitulo">Ao longo dos anos</h3>
+              <h3 className="mg-subtitulo">Evolução anual</h3>
               <Linhas series={[{ valores: d.primeiras.serie, classe: "mg-s-primeiras", nome: "Primeiras autorizações de residência" }]} altura={280} rotulos />
             </div>
           </div>
@@ -220,8 +215,8 @@ export default async function Migracoes() {
         </section>
 
         <section className="mg-seccao" aria-labelledby="mg-portugueses">
-          <TituloSeccao id="mg-portugueses" ler={<>Cada barra é a nacionalidade que as pessoas tinham antes e o comprimento é quantas passaram a ser portuguesas. A linha mostra o total de cada ano.</>}>Novos portugueses</TituloSeccao>
-          <p className="mg-intro">{n0(d.nacionalidade.total)} estrangeiros passaram a ter a nacionalidade portuguesa em {d.nacionalidade.ano}, pela nacionalidade que tinham antes.</p>
+          <TituloSeccao id="mg-portugueses" ler={<>Cada barra é a nacionalidade anterior e o comprimento é o número de pessoas que adquiriram a nacionalidade portuguesa. A linha mostra o total de cada ano.</>}>Aquisição da nacionalidade portuguesa</TituloSeccao>
+          <p className="mg-intro">{n0(d.nacionalidade.total)} estrangeiros adquiriram a nacionalidade portuguesa em {d.nacionalidade.ano}, por nacionalidade anterior.</p>
           <div className="mg-duas">
             <ListaPaises paises={d.nacionalidade.paises} n={10} />
             <Linhas series={[{ valores: d.nacionalidade.serie, classe: "mg-s-nacionalidade", nome: "Aquisições da nacionalidade portuguesa" }]} altura={280} rotulos />
@@ -242,9 +237,8 @@ export default async function Migracoes() {
 
         <section className="mg-seccao" aria-labelledby="mg-fluxos">
           <TituloSeccao id="mg-fluxos">
-            Quem entra e quem sai
-            <Info sobre="os imigrantes e os emigrantes"><Ler>A linha azul são as pessoas que vieram viver para Portugal em cada ano e a cor‑de‑rosa as que foram viver para fora. Quando a azul está por cima, entrou mais gente do que saiu.</Ler>Imigrantes e emigrantes de cada ano, portugueses e estrangeiros, como o INE os estima e envia ao Eurostat: quem passou a viver
-              em Portugal, ou deixou de viver, por um ano ou mais.
+            Imigração e emigração
+            <Info sobre="os imigrantes e os emigrantes"><Ler>A linha azul é o número de imigrantes em cada ano e a cor‑de‑rosa é o de emigrantes. Quando a azul está acima, o saldo migratório é positivo.</Ler>Imigrantes e emigrantes de cada ano, portugueses e estrangeiros, estimados pelo INE e enviados ao Eurostat: pessoas que passaram a residir em Portugal, ou deixaram de residir, por um ano ou mais.
             </Info>
           </TituloSeccao>
           <p className="mg-legenda-linhas">
@@ -277,7 +271,7 @@ export default async function Migracoes() {
         <p className="mg-fonte">
           Fontes: INE, com os registos da AIMA, nos números por concelho; no resto, Eurostat, com os dados do Instituto Nacional de Estatística e da Agência para a Integração, Migrações e Asilo
           (conjuntos migr_pop1ctz, migr_resvalid, migr_resfirst, migr_acq, migr_asyappctza, migr_imm1ctz e migr_emi1ctz).
-          Os valores que o Eurostat marca como estimativa não entram. <a href={d.url} rel="noopener">Base de dados das migrações no Eurostat</a>.
+          Os valores assinalados pelo Eurostat como estimativa não são incluídos. <a href={d.url} rel="noopener">Base de dados das migrações no Eurostat</a>.
         </p>
       </div>
     </Pagina>

@@ -51,7 +51,7 @@
 
 /* Preço contratado e efetivo */
 .ha { display: grid; list-style: none; margin: 0; padding: 0; } .ha li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 190px; align-items: center; gap: 6px 28px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
-.ha-texto { display: grid; gap: 3px; min-width: 0; font-size: 0.92rem; line-height: 1.32; } .ha-texto small { font-size: 0.8rem; color: var(--tinta-2); overflow-wrap: anywhere; }
+.ha-texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; min-width: 0; font-size: 0.92rem; line-height: 1.32; } .ha-texto a { overflow-wrap: anywhere; } .ha-texto small { font-size: 0.8rem; color: var(--tinta-2); overflow-wrap: anywhere; }
 .ha-pista { position: relative; height: 18px; margin: 0 10px; } .ha-pista::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--grelha); } .ha-pista i { position: absolute; top: 50%; }
 .ha-fio { height: 4px; margin-top: -2px; background: var(--cat-3); } .ha-antes, .ha-depois { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2.5px solid var(--cat-3); background: var(--pedra); } .ha-depois { background: var(--cat-3); }
 .ha-valor { display: grid; gap: 2px; } .ha-valor b { font-size: 1.12rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ha-valor small { font-size: 0.8rem; color: var(--tinta-2); }

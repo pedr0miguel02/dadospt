@@ -13,7 +13,7 @@ export default function PaginaLegislativas() {
     <PaginaNacional
       tipo="legislativas"
       titulo="Eleições legislativas"
-      resumo={(n, p) => `As ${n} eleições para a Assembleia da República desde ${p}, a da Assembleia Constituinte: votos, percentagens e mandatos de cada candidatura, no país, em cada círculo eleitoral, em cada concelho e em cada freguesia.`}
+      resumo={(n, p) => `As ${n} eleições para a Assembleia da República desde ${p}, incluindo a da Assembleia Constituinte: votos, percentagens e mandatos de cada candidatura, no país, em cada círculo eleitoral, em cada concelho e em cada freguesia.`}
     />
   );
 }

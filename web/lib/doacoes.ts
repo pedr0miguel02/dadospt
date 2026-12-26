@@ -28,9 +28,9 @@ export function analiseDoacoes(d: DadosDoacoes): Achado[] {
   out.push({ destaque: `${Math.round((im.reduce((s, x) => s + x.valor, 0) / total) * 100)} %`, texto: `Do valor está em **terrenos e edifícios**, que são ${im.length} das ${l.length} doações.` });
   out.push({ destaque: `${sv.length}`, texto: `Doações foram avaliadas em **um euro ou menos**: bens já sem valor contabilístico, como computadores e mobiliário usados.` });
   const b = l.filter((x) => /bombeiros/i.test(x.para ?? ""));
-  out.push({ destaque: `${b.length}`, texto: `Foram para **corporações de bombeiros**, no valor de ${eur(b.reduce((s, x) => s + x.valor, 0))}.` });
+  out.push({ destaque: `${b.length}`, texto: `Doações a **corporações de bombeiros**, no valor de ${eur(b.reduce((s, x) => s + x.valor, 0))}.` });
   const por = new Map<string, number>(); for (const x of l) por.set(x.de, (por.get(x.de) ?? 0) + 1);
   const t = [...por].sort((a, c2) => c2[1] - a[1])[0];
-  out.push({ destaque: `${t[1]}`, texto: `Doações vieram do **${t[0]}**, a entidade com mais registos.` });
+  out.push({ destaque: `${t[1]}`, texto: `Doações do **${t[0]}**, a entidade com mais registos.` });
   return out;
 }

@@ -16,7 +16,7 @@ export function ContratosCamara({ concelho, ficha }: { concelho: { nome: string;
     const ultimo = anos[anos.length - 1];
   return (
     <section className="ct-camara" aria-labelledby="ct-camara-titulo">
-      <TituloSeccao base="" id="ct-camara-titulo" ler={<>Cada coluna é um ano e a altura é o valor dos contratos. A parte mais escura é a dos ajustes diretos, em que a câmara escolhe a empresa sem concurso.</>}>Contratos públicos da Câmara Municipal</TituloSeccao>
+      <TituloSeccao base="" id="ct-camara-titulo" ler={<>Cada coluna é um ano e a altura é o valor dos contratos. A parte mais escura é a dos ajustes diretos, em que a câmara escolhe a empresa sem concurso público.</>}>Contratos públicos da Câmara Municipal</TituloSeccao>
       <p className="ele-nota">
         Em {ultimo.ano}, {n(ultimo.n)} contratos, {eur(ultimo.valor)} sem IVA, {Math.round((ultimo.ajuste_valor / Math.max(ultimo.valor, 1)) * 100)}&nbsp;% do valor em ajuste direto.
         A parte mais escura de cada barra é o ajuste direto.
@@ -36,10 +36,9 @@ export function ContratosCamara({ concelho, ficha }: { concelho: { nome: string;
         rotulo="Contratos públicos da câmara em cada ano, com o ajuste direto"
         altura={150}
       />
-      {ficha && <p className="ele-mais" data-sem-imagem=""><Link href={`/contratos/lupa?nif=${ficha}`}>Ver esta câmara à lupa: ajustes diretos, limites, concorrentes e as empresas que mais receberam</Link></p>}
+      {ficha && <p className="ele-mais" data-sem-imagem=""><Link href={`/contratos/lupa?nif=${ficha}`}>Análise dos contratos desta câmara: ajustes diretos, limites, concorrentes e empresas com mais contratos</Link></p>}
       <p className="ranking-nota">
-        Fonte: IMPIC, Portal BASE (dados.gov.pt). Valores sem IVA, como a câmara os registou; ficam de fora as empresas municipais e as
-        freguesias. Todos os concelhos nos <Link href="/contratos">contratos públicos</Link>.
+        Fonte: IMPIC, Portal BASE (dados.gov.pt). Valores sem IVA, tal como a câmara os registou. Não incluem as empresas municipais nem as freguesias. Todos os concelhos nos <Link href="/contratos">contratos públicos</Link>.
       </p>
     </section>
   );

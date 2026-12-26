@@ -71,23 +71,34 @@ export function MapaAgulhas({ geo, valores, dizer, destaque, aoAbrir }: {
       dpr = Math.min(2, window.devicePixelRatio || 1); L = r.width; A = r.height;
       c.width = Math.round(L * dpr); c.height = Math.round(A * dpr); e.sujo = true;
     };
-    const escala = () => Math.min((L * 0.96) / vw, (A * 0.79) / (vh * INCLINA));
+    /** A largura ocupada pelas agulhas em cada rotação e o meio dela: com o mapa rodado, as Flores e o Corvo saíam do quadro. */
+    const extremos = (r: number) => {
+      const co = Math.cos(r), si = Math.sin(r); let de = Infinity, ate = -Infinity;
+      for (const a of agulhas) { const x = (a.x - (vx + vw / 2)) * co - (a.y - (vy + vh / 2)) * si; if (x < de) de = x; if (x > ate) ate = x; }
+      return [de, ate] as const;
+    };
+    const maisLargo = Math.max(...[-0.37, -0.2, -0.03].map((r) => { const [de, ate] = extremos(r); return ate - de; }));
+    const escala = () => { const [de, ate] = extremos(e.roda); return Math.min((L * 0.91) / Math.max(maisLargo, ate - de), (A * 0.79) / (vh * INCLINA)); };
+    const centro = () => { const [de, ate] = extremos(e.roda); return L / 2 - (escala() * (de + ate)) / 2; };
     const altura = () => Math.min(A * 0.168, L * 0.24);
+    // A escala e o meio de cada quadro: calculados uma vez, e não por agulha
+    let s = 1, meio = 0;
     /** Do mapa para o ecrã. */
     const ponto = (x: number, y: number) => {
-      const s = escala(), dx = x - (vx + vw / 2), dy = y - (vy + vh / 2), co = Math.cos(e.roda), si = Math.sin(e.roda);
-      return [L / 2 + s * (dx * co - dy * si), A * 0.585 + s * (dx * si + dy * co) * INCLINA] as const;
+      const dx = x - (vx + vw / 2), dy = y - (vy + vh / 2), co = Math.cos(e.roda), si = Math.sin(e.roda);
+      return [meio + s * (dx * co - dy * si), A * 0.585 + s * (dx * si + dy * co) * INCLINA] as const;
     };
     const desenhar = (agora: number) => {
-      const s = escala() * dpr, co = Math.cos(e.roda), si = Math.sin(e.roda), H = altura();
+      s = escala(); meio = centro();
+      const k = s * dpr, co = Math.cos(e.roda), si = Math.sin(e.roda), H = altura();
       const [ox, oy] = ponto(vx + vw / 2, vy + vh / 2);
-      const plano = (desce: number) => g.setTransform(s * co, s * si * INCLINA, -s * si, s * co * INCLINA, (ox - (((vx + vw / 2) * co - (vy + vh / 2) * si) * s) / dpr) * dpr, (oy + desce - (((vx + vw / 2) * si + (vy + vh / 2) * co) * INCLINA * s) / dpr) * dpr);
+      const plano = (desce: number) => g.setTransform(k * co, k * si * INCLINA, -k * si, k * co * INCLINA, (ox - (((vx + vw / 2) * co - (vy + vh / 2) * si) * k) / dpr) * dpr, (oy + desce - (((vx + vw / 2) * si + (vy + vh / 2) * co) * INCLINA * k) / dpr) * dpr);
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, c.width, c.height);
       // A espessura do país: a mesma forma, uns píxeis abaixo
       g.fillStyle = cor.lado;
       for (let d = 11; d > 0; d -= 2.2) { plano(d); g.fill(chao); }
-      plano(0); g.fillStyle = cor.chao; g.fill(chao); g.strokeStyle = cor.junta; g.lineWidth = (1 / s) * dpr; g.stroke(chao);
+      plano(0); g.fillStyle = cor.chao; g.fill(chao); g.strokeStyle = cor.junta; g.lineWidth = (1 / k) * dpr; g.stroke(chao);
       const aceso = e.em ?? destaque, forma = formas.get(aceso);
       if (forma) { g.fillStyle = cor.aceso; g.fill(forma); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);

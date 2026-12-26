@@ -38,10 +38,10 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
   useImagemSimulador(() => {
     if (minha === null) return null;
     const frase = Math.abs(minha - total) < 0.05
-      ? "O meu cabaz subiu como a média."
+      ? "O custo do cabaz subiu ao ritmo da média."
       : minha > total
-        ? `O meu cabaz subiu mais do que a média, sobretudo por causa de **${pesos[0]?.nome.toLowerCase()}**.`
-        : `O meu cabaz subiu menos do que a média${pesos[0] && pesos[0].contributo > 0 ? `; o que mais pesou foi **${pesos[0].nome.toLowerCase()}**` : ""}.`;
+        ? `O custo do cabaz subiu mais do que a média, sobretudo por causa de **${pesos[0]?.nome.toLowerCase()}**.`
+        : `O custo do cabaz subiu menos do que a média${pesos[0] && pesos[0].contributo > 0 ? `; a classe com maior contributo foi **${pesos[0].nome.toLowerCase()}**` : ""}.`;
     return {
       semDados: true,
       visual: {
@@ -49,18 +49,18 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
         partes: [
           {
             tipo: "manchete",
-            rotulo: `A minha inflação: preços de ${mes} face a um ano antes`,
+            rotulo: `Inflação pessoal: preços de ${mes} face a um ano antes`,
             valor: numeroComSinal(minha, 1),
             sufixo: "%",
             frase,
             lado: [
               { rotulo: "Inflação média (IHPC)", valor: pct(total) },
-              { rotulo: "O meu cabaz, por mês", valor: euros(soma) },
+              { rotulo: "Cabaz mensal", valor: euros(soma) },
             ],
           },
           {
             tipo: "barras",
-            coluna: "Preços num ano; ao lado, o que gasto por mês",
+            coluna: "Variação anual dos preços e despesa mensal",
             itens: pesos.map((c) => ({ nome: c.nome, valor: c.taxa, texto: pct(c.taxa), cor: c.taxa >= 0 ? "#f2593d" : "#2463c7", detalhe: euros(gastos[c.codigo] ?? 0) })),
           },
         ],
@@ -71,8 +71,8 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
   return (
     <div className="sim-painel mi-painel">
       <div className="sim-painel-cabeca">
-        <h2>Quanto gasta por mês em cada coisa</h2>
-        <p>Comece pelo cabaz médio ou escreva os seus valores; o que deixar em branco conta como zero.</p>
+        <h2>Despesa mensal por classe</h2>
+        <p>Comece pelo cabaz médio ou escreva os seus valores; os campos em branco contam como zero.</p>
       </div>
       <div className="sim-campos mi-campos">
         <div className="mi-botoes">
@@ -100,7 +100,7 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
       <div className="sim-resultado mi-resultado" aria-live="polite">
         <PartilharResultado />
         <div className="mi-talao">
-          <p className="mi-talao-titulo">O seu cabaz</p>
+          <p className="mi-talao-titulo">Cabaz indicado</p>
           <p className="mi-talao-sub">Preços de {mes} face a um ano antes</p>
           <ul className="mi-talao-linhas">
             {pesos.length === 0 && <li className="mi-talao-vazio">Escreva pelo menos um valor.</li>}
@@ -114,18 +114,18 @@ export function MinhaInflacao({ classes, total, mes }: { classes: ClasseIhpc[]; 
           </ul>
           <dl className="mi-talao-total">
             <div><dt>Total por mês</dt><dd>{euros(soma)}</dd></div>
-            <div className="mi-talao-forte"><dt>A sua inflação</dt><dd>{minha === null ? "—" : pct(animada)}</dd></div>
+            <div className="mi-talao-forte"><dt>Inflação pessoal</dt><dd>{minha === null ? "—" : pct(animada)}</dd></div>
             <div><dt>Inflação média (IHPC)</dt><dd>{pct(total)}</dd></div>
-            {minha !== null && <div><dt>As mesmas compras há um ano</dt><dd>{amais >= 0 ? "menos " : "mais "}{euros(Math.abs(amais), 2)}</dd></div>}
+            {minha !== null && <div><dt>Custo do mesmo cabaz há um ano</dt><dd>{amais >= 0 ? "menos " : "mais "}{euros(Math.abs(amais), 2)}</dd></div>}
           </dl>
         </div>
         {minha !== null && (
           <p className="mi-frase">
             {Math.abs(minha - total) < 0.05
-              ? <>O seu cabaz subiu como a média.</>
+              ? <>O custo do cabaz subiu ao ritmo da média.</>
               : minha > total
-                ? <>O seu cabaz subiu mais do que a média, sobretudo por causa de <strong>{pesos[0]?.nome.toLowerCase()}</strong>.</>
-                : <>O seu cabaz subiu menos do que a média{pesos[0] && pesos[0].contributo > 0 ? <>; o que mais pesou foi <strong>{pesos[0].nome.toLowerCase()}</strong></> : null}.</>}
+                ? <>O custo do cabaz subiu mais do que a média, sobretudo por causa de <strong>{pesos[0]?.nome.toLowerCase()}</strong>.</>
+                : <>O custo do cabaz subiu menos do que a média{pesos[0] && pesos[0].contributo > 0 ? <>; a classe com maior contributo foi <strong>{pesos[0].nome.toLowerCase()}</strong></> : null}.</>}
           </p>
         )}
       </div>

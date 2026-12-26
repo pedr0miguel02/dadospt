@@ -12,7 +12,7 @@ import { concelhos as todosOsConcelhos } from "@/lib/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Atlas dos concelhos",
-  description: "Os 308 concelhos de Portugal num gráfico, com dois ou três indicadores oficiais à escolha: rendimentos, população, habitação, educação, saúde e mais.",
+  description: "Relação entre dois ou três indicadores oficiais nos 308 concelhos de Portugal: rendimentos, população, habitação, educação e saúde.",
   alternates: { canonical: "/concelhos/atlas" },
 };
 
@@ -38,10 +38,7 @@ export default async function PaginaAtlas() {
         <header className="tema-cabeca">
           <IconeTema tema="atlas" tamanho={72} classe="tema-icone" />
           <h1>Atlas dos concelhos</h1>
-          <p className="tema-resumo">
-            Os 308 concelhos num só gráfico: escolha um indicador para cada eixo, junte um terceiro em 3D e veja quais andam juntos. {indicadores.length} indicadores
-            oficiais à escolha.
-          </p>
+          <p className="tema-resumo">Os 308 concelhos num só gráfico. Escolha um indicador para cada eixo e, opcionalmente, um terceiro para a vista em 3D, para ver a relação entre eles. Estão disponíveis {indicadores.length} indicadores oficiais.</p>
         </header>
         <Atlas indicadores={indicadores} concelhos={lista} x0={x0} y0={y0} z0={z0} />
       </div>

@@ -20,7 +20,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Lojas do Cidadão e Espaços Cidadão",
-  description: "Onde tratar de assuntos com o Estado: as Lojas do Cidadão e os Espaços Cidadão abertos em cada concelho, no mapa, com a morada, o horário e as entidades que atendem em cada um.",
+  description: "Morada, horário e entidades de cada Loja do Cidadão e Espaço Cidadão, em cada concelho, no mapa.",
   alternates: { canonical: "/servicos-publicos" },
 };
 
@@ -63,13 +63,10 @@ export default async function ServicosPublicos() {
         <header className="tema-cabeca">
           <IconeTema tema="servicos" tamanho={72} classe="tema-icone" />
           <h1>Lojas do Cidadão e Espaços Cidadão</h1>
-          <p className="tema-resumo">
-            Onde tratar de assuntos com o Estado sem ir a cada serviço: os balcões que juntam as Finanças, os Registos, a Segurança Social e
-            outros serviços públicos, em cada concelho, com a morada e o horário.
-          </p>
+          <p className="tema-resumo">Balcões que reúnem num só local as Finanças, os Registos, a Segurança Social e outros serviços públicos, com a morada, o horário e as entidades presentes em cada concelho.</p>
           <p className="sv-fonte-topo sv-suave">
-            Os balcões da lista que a Agência para a Reforma Tecnológica do Estado (ARTE) publica em dados.gov.pt, verificada a{" "}
-            {dataHora(d.atualizado)}. A lista não tem as redes de atendimento próprias dos Açores e da Madeira.
+            São os balcões da lista publicada pela Agência para a Reforma Tecnológica do Estado (ARTE) em dados.gov.pt, verificada a{" "}
+            {dataHora(d.atualizado)}. A lista não inclui as redes de atendimento próprias dos Açores e da Madeira.
           </p>
         </header>
 
@@ -84,9 +81,8 @@ export default async function ServicosPublicos() {
 
         <section className="sv-seccao" aria-labelledby="sv-entidades">
           <TituloSeccao id="sv-entidades">
-            Quem atende nas Lojas do Cidadão
-            <Info sobre="as entidades"><Ler>Cada barra é uma entidade e o comprimento é o número de Lojas do Cidadão em que atende.</Ler>Cada Loja do Cidadão junta balcões de várias entidades. Conta-se em quantas das {lojas.length} Lojas abertas atende cada uma, tal
-              como a ARTE as lista. Nos Espaços Cidadão, um só balcão trata de serviços de muitas entidades.
+            Entidades presentes nas Lojas do Cidadão
+            <Info sobre="as entidades"><Ler>Cada barra é uma entidade e o comprimento é o número de Lojas do Cidadão em que atende.</Ler>Cada Loja do Cidadão reúne balcões de várias entidades. O valor é o número de lojas, das {lojas.length} abertas, em que cada entidade está presente, segundo a lista da ARTE. Nos Espaços Cidadão, um só balcão trata de serviços de muitas entidades.
             </Info>
           </TituloSeccao>
           <ul className="sv-barras">
@@ -102,7 +98,7 @@ export default async function ServicosPublicos() {
 
         <p className="sv-fonte">
           Fonte: Agência para a Reforma Tecnológica do Estado, <a href={d.url} rel="noopener">Pontos de Atendimento de Serviços Públicos</a> (dados.gov.pt,
-          licença {d.licenca}). Contam-se só os balcões marcados como abertos. Os que a lista não tem não aparecem aqui.
+          licença {d.licenca}). São considerados apenas os balcões indicados como abertos nessa lista.
         </p>
       </div>
     </Pagina>

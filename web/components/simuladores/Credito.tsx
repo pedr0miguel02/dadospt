@@ -86,7 +86,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
           },
           {
             tipo: "fatias",
-            titulo: `O que se paga até ao fim (${euros(totalPagar)})`,
+            titulo: `Total a pagar até ao fim (${euros(totalPagar)})`,
             partes: fatiasDe([{ id: "capital", nome: "O empréstimo", valor: capital }, { id: "juros", nome: "Juros", valor: plano.juros }, { id: "selo", nome: "Imposto do selo", valor: plano.selo }], totalPagar),
           },
         ],
@@ -117,13 +117,13 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
           />
           <div className="sim-linha">
             <div className="sim-campo">
-              <span className="sim-rotulo">{modo === "novo" ? "Prazo" : "Prazo que falta"}</span>
-              <ListaPendente rotulo={modo === "novo" ? "Prazo" : "Anos que faltam"} mostrarRotulo={false} opcoes={opcoesAnos} valor={anos} onMudar={setAnos} />
+              <span className="sim-rotulo">{modo === "novo" ? "Prazo" : "Prazo restante"}</span>
+              <ListaPendente rotulo={modo === "novo" ? "Prazo" : "Anos restantes"} mostrarRotulo={false} opcoes={opcoesAnos} valor={anos} onMudar={setAnos} />
             </div>
             {modo === "curso" && (
               <div className="sim-campo">
                 <span className="sim-rotulo">e</span>
-                <ListaPendente rotulo="Meses que faltam" mostrarRotulo={false} opcoes={opcoesMeses} valor={mesesExtra} onMudar={setMesesExtra} />
+                <ListaPendente rotulo="Meses restantes" mostrarRotulo={false} opcoes={opcoesMeses} valor={mesesExtra} onMudar={setMesesExtra} />
               </div>
             )}
           </div>
@@ -141,7 +141,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
                   {euriborEscolhida && (
                     <Info sobre="a Euribor">
                       {euriborEscolhida.nome}: <strong>{numero(euriborEscolhida.valor, 3)} %</strong>, média de {mesEuribor} (Banco Central
-                      Europeu). É o indexante do contrato, revisto de tantos em tantos meses quantos os do prazo escolhido.
+                      Europeu). É o indexante do contrato, revisto com a periodicidade do prazo escolhido.
                     </Info>
                   )}
                 </span>
@@ -213,7 +213,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
 
       {plano && tan !== null && (
         <section className="sim-secao" aria-labelledby="sim-se-mudar">
-          <h2 id="sim-se-mudar">E se a taxa mudar?</h2>
+          <h2 id="sim-se-mudar">Efeito de uma alteração da taxa</h2>
           <p className="sim-sub">
             Arraste para ver a prestação com a taxa mais alta ou mais baixa, mantendo o capital e o prazo
             {modo === "curso" ? " que faltam" : ""}.
@@ -252,7 +252,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
                   <th scope="col">Taxa</th>
                   <th scope="col">Prestação</th>
                   <th scope="col">Diferença por mês</th>
-                  <th scope="col">Por ano</th>
+                  <th scope="col" className="sim-so-largo">Por ano</th>
                 </tr>
               </thead>
               <tbody>
@@ -265,7 +265,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
                       <td>{numero(Math.max(0, tan + d), 3)} %</td>
                       <td>{euros(p)}</td>
                       <td className={dif > 0 ? "sim-mais" : "sim-menos"}>{numeroComSinal(dif, 2)}{" "}€</td>
-                      <td>{numeroComSinal(dif * 12, 2)}{" "}€</td>
+                      <td className="sim-so-largo">{numeroComSinal(dif * 12, 2)}{" "}€</td>
                     </tr>
                   );
                 })}
@@ -277,7 +277,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
 
       {plano && tan !== null && (
         <section className="sim-secao" aria-labelledby="sim-plano">
-          <h2 id="sim-plano">Como se paga o empréstimo<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano do empréstimo e a altura é o que se paga nesse ano. A azul está o que abate à dívida e a vermelho os juros. No princípio pagam‑se mais juros e com o tempo passa a pagar‑se mais dívida.</Ler></Info></h2>
+          <h2 id="sim-plano">Pagamentos ao longo do empréstimo<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano do empréstimo e a altura é o valor pago nesse ano. A azul está a amortização do capital e a vermelho os juros. No início, os juros têm maior peso; com o tempo, o peso do capital aumenta.</Ler></Info></h2>
           <p className="sim-sub">
             Com a mesma taxa até ao fim: no início, a maior parte da prestação são juros; com o tempo, passa a ser capital.
           </p>
@@ -289,7 +289,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
             extra={(i) => `Em dívida no fim do ano: ${euros(plano.anos[i].divida)}`}
           />
           <details className="por-distrito-valores">
-            <summary>O plano ano a ano</summary>
+            <summary>Plano de pagamentos anual</summary>
             <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
               <table className="sim-tabela">
                 <thead>

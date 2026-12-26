@@ -2,9 +2,9 @@
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --elt-agua: #4a86dc; --elt-vento: #2aa58f; --elt-sol: #cc9222; --elt-biomassa: #4a7a2c; --elt-geotermia: #cf5c97; --elt-nuclear: #7a66dc; --elt-gas: #7f8a97; --elt-carvao: #566070; --elt-petroleo: #a0734f; --elt-outros: #6f6a5e; --elt-ren: #22a07a; } }
 :root[data-theme="dark"] { --elt-agua: #4a86dc; --elt-vento: #2aa58f; --elt-sol: #cc9222; --elt-biomassa: #4a7a2c; --elt-geotermia: #cf5c97; --elt-nuclear: #7a66dc; --elt-gas: #7f8a97; --elt-carvao: #566070; --elt-petroleo: #a0734f; --elt-outros: #6f6a5e; --elt-ren: #22a07a; }
 
-.pagina-eletricidade { display: grid; gap: 26px; }
+.pagina-eletricidade { --elm-zero: #ffc72e; --elm-alto: #f2593d; display: grid; gap: 26px; }
 .pagina-eletricidade > * { min-width: 0; }
-.elt { display: grid; gap: 64px; } .elt > * { min-width: 0; }
+.elt { display: grid; gap: 64px; margin-top: 64px; } .elt > * { min-width: 0; }
 .elt-cima { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px 52px; align-items: start; }
 .elt-mes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; } .elt-mes p { margin: 0; }
 .elt-mes-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; } .elt-mes-topo p { font-size: 1.378rem; font-weight: 600; line-height: 1.15; }
@@ -17,7 +17,8 @@
 .elt-tocar:hover { transform: scale(1.06); } .elt-tocar:active { transform: scale(0.95); } .elt-tocar path { fill: currentColor; }
 .elt-ren { display: grid; gap: 4px; } .elt-ren b { font-size: clamp(3.248rem, 2.346rem + 3.248vw, 4.872rem); font-weight: 620; line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; white-space: nowrap; }
 .elt-ren span { max-width: 34ch; line-height: 1.4; color: var(--tinta-2); }
-.elt-fontes { list-style: none; margin: 6px 0 0; padding: 0; }
+.elt-fontes { list-style: none; margin: 22px 0 0; padding: 0; }
+@media (min-width: 640px) { .elt-fontes { columns: 2; column-gap: 40px; } .elt-fontes li { break-inside: avoid; } }
 .elt-fontes button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 88px; align-items: center; gap: 0 10px; width: 100%; padding: 7px 0 8px; border: 0; border-top: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
 .elt-fontes svg { color: var(--c); } .elt-fontes span { font-weight: 560; } .elt-fontes b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .elt-fontes small { text-align: right; font-size: 0.86rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }

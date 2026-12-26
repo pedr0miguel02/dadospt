@@ -67,7 +67,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
           <p className="emi-total"><b>{(vivo / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b> <span>milhões de toneladas de CO₂ em <strong>{anos[k]}</strong>{setor ? `, ${dados.setores[setor].toLowerCase()}` : ""}</span></p>
           <AreasEmpilhadas anos={anos} camadas={camadas} atual={k} aoMudar={mudar} escolhida={setor} aoEscolher={setSetor} formatar={mt} rotulo="Emissões por setor" altura={270} passo={3} />
           <div className="emi-comandos">
-            <button type="button" className="emi-tocar" aria-label={toca ? "Parar" : "Ver passar os anos"} onClick={() => { if (!toca && k >= n - 1) setK(0); setToca(!toca); }}>
+            <button type="button" className="emi-tocar" aria-label={toca ? "Parar" : "Ver a evolução"} onClick={() => { if (!toca && k >= n - 1) setK(0); setToca(!toca); }}>
               <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">{toca ? <path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z" /> : <path d="M4.5 2.6v12.8L15.2 9z" />}</svg>
             </button>
             <ul className="emi-setores" aria-label="Setores">
@@ -95,17 +95,17 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
           </MapaZoom>
           <figcaption>
             <span className="emi-escala" aria-hidden="true">{[2e6, 5e5, 5e4].map((v) => <span key={v}><i style={{ width: raio(v) * 1.8, height: raio(v) * 1.8 }} />{mt(v)}</span>)}</span>
-            A aviação e os navios não têm lugar no mapa.{porSituar.length > 0 && ` Falta situar ${porSituar.length === 1 ? `uma instalação, a ${porSituar[0].n.replace(/\.$/, "")}` : `${porSituar.length} instalações`}.`}
+            A aviação e os navios não estão representados no mapa.{porSituar.length > 0 && ` Sem localização: ${porSituar.length === 1 ? `uma instalação, a ${porSituar[0].n.replace(/\.$/, "")}` : `${porSituar.length} instalações`}.`}
           </figcaption>
         </figure>
       </div>
       <section aria-labelledby="emi-quem">
-        <TituloSeccao id="emi-quem" ler={<>Cada barra é uma instalação e o comprimento são as toneladas de gases com efeito de estufa que lançou nesse ano. A cor é o setor. Toque numa para ver os anos anteriores.</>}>Quem mais emite{setor ? `: ${dados.setores[setor].toLowerCase()}` : ""}, em {anos[k]}</TituloSeccao>
-        <div className="emi-corrida" style={{ height: Math.min(12, topo.length) * 42 }}>
+        <TituloSeccao id="emi-quem" ler={<>Cada barra é uma instalação e o comprimento corresponde às toneladas de gases com efeito de estufa emitidas nesse ano. A cor é o setor. Toque numa para ver os anos anteriores.</>}>Instalações com mais emissões{setor ? `: ${dados.setores[setor].toLowerCase()}` : ""}, em {anos[k]}</TituloSeccao>
+        <div className="emi-corrida" style={{ "--linhas": Math.min(12, topo.length) } as React.CSSProperties}>
           {corrida.map((i) => {
             const p = lugar.get(i) ?? 99, v = i.v[k] ?? 0, dentro = p < 12;
             return (
-              <button key={i.id} type="button" className={`emi-linha${i.id === id ? " ativa" : ""}`} data-fora={!dentro || undefined} tabIndex={dentro ? 0 : -1} aria-hidden={!dentro} style={{ transform: `translateY(${Math.min(p, 12) * 42}px)` }} onClick={() => setId(i.id)} data-dica={`${i.n}: ${n0(v)} toneladas\n${dados.setores[i.s]}${i.l ? `, ${i.l}` : ""}`}>
+              <button key={i.id} type="button" className={`emi-linha${i.id === id ? " ativa" : ""}`} data-fora={!dentro || undefined} tabIndex={dentro ? 0 : -1} aria-hidden={!dentro} style={{ "--lugar": Math.min(p, 12) } as React.CSSProperties} onClick={() => setId(i.id)} data-dica={`${i.n}: ${n0(v)} toneladas\n${dados.setores[i.s]}${i.l ? `, ${i.l}` : ""}`}>
                 <span className="emi-nome">{i.n}<small>{i.l ?? dados.setores[i.s]}</small></span>
                 <span className="emi-barra"><i style={{ width: `${(v / maxT) * 100}%`, background: COR[i.s]?.fundo }} /></span>
                 <b>{mt(v)}</b>
@@ -116,7 +116,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
       </section>
       {escolhida && (
         <section className="emi-ficha" aria-live="polite" style={{ "--emi-cor": COR[escolhida.s]?.fundo } as React.CSSProperties}>
-          <header><h2>{escolhida.n}<Info rotulo="Como se lê este gráfico"><Ler>A altura da linha são as toneladas emitidas em cada ano. O rato ou o dedo mostram o valor.</Ler></Info></h2><p>{dados.setores[escolhida.s]}{escolhida.l ? `, ${escolhida.l}` : ""}{escolhida.t !== escolhida.n ? `. Titular: ${escolhida.t}` : ""}</p></header>
+          <header><h2>{escolhida.n}<Info rotulo="Como se lê este gráfico"><Ler>A altura da linha são as toneladas emitidas em cada ano. Passe o rato ou toque para ver o valor.</Ler></Info></h2><p>{dados.setores[escolhida.s]}{escolhida.l ? `, ${escolhida.l}` : ""}{escolhida.t !== escolhida.n ? `. Titular: ${escolhida.t}` : ""}</p></header>
           <LinhaAnos anos={anos} linhas={[{ nome: escolhida.n, valores: escolhida.v, cor: COR[escolhida.s]?.fundo ?? "var(--cat-1)" }]} formatar={mt} rotulo={`Emissões de ${escolhida.n}`} ano={k} aoEscolher={mudar} altura={230} />
         </section>
       )}

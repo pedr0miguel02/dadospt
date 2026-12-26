@@ -14,8 +14,8 @@ import "./diario.css";
 import { cartaoDiario } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "As leis da semana",
-  description: "As leis, os decretos-leis, as portarias e as resoluções publicados na 1.ª série do Diário da República nos últimos dias, com o sumário oficial de cada um.",
+  title: "Diário da República: diplomas publicados na 1.ª série",
+  description: "Leis, decretos-leis, portarias e resoluções publicados na 1.ª série do Diário da República nos últimos dias, com o sumário oficial de cada um.",
   alternates: { canonical: "/diario-da-republica" },
 };
 
@@ -41,16 +41,12 @@ export default function PaginaDR() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="diario" tamanho={72} classe="tema-icone" />
-          <h1>As leis da semana</h1>
-          <p className="tema-resumo">
-            O que saiu na 1.ª série do Diário da República: leis, decretos-leis, portarias, resoluções e decretos do Presidente da
-            República, com o sumário oficial de cada um e a ligação para o texto completo.
-          </p>
+          <h1>Diário da República</h1>
+          <p className="tema-resumo">Leis, decretos-leis, portarias, resoluções e decretos do Presidente da República publicados na 1.ª série nos últimos dias, com o sumário oficial e a ligação para o texto completo.</p>
           <p className="dr-nota">
             {atos.length} atos de {dias} {dias === 1 ? "dia" : "dias"} de publicação, verificados a {dataHora(d.atualizado)}.
             <Info sobre="os atos">
-              A 1.ª série do Diário da República publica os atos com força de lei e os de interesse geral. O sumário é o do próprio
-              Diário da República; o texto que conta é o do ato, na ligação de cada um. Ficam os atos dos últimos 60 dias.
+              A 1.ª série do Diário da República publica os atos com força de lei e os de interesse geral. O sumário é o oficial do Diário da República; o texto com valor legal é o do ato, na respetiva ligação. São apresentados os atos dos últimos 60 dias.
             </Info>
           </p>
         </header>

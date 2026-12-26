@@ -73,7 +73,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
             })}
             {e && <circle className="pr-anel" cx={pos[escolhida!][0]} cy={pos[escolhida!][1]} r={12} key={`anel-${escolhida}`} aria-hidden="true" />}
           </MapaZoom>
-          <p className="pr-mapa-nota">Só o continente: os Açores e a Madeira não estão na lista do Turismo de Portugal.</p>
+          <p className="pr-mapa-nota">Apenas o continente: os Açores e a Madeira não constam da lista do Turismo de Portugal.</p>
         </div>
 
         <div className="pr-lado">
@@ -122,7 +122,7 @@ export function MapaPraias({ praias, concelhos }: { praias: Praia[]; concelhos: 
             </div>
           ) : (
             <div className="pr-ranking">
-              <h3>Os concelhos com mais praias</h3>
+              <h3>Concelhos com mais praias</h3>
               <ol>
                 {ranking.map(([c, tipos]) => (
                   <li key={c}>

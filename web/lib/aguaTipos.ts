@@ -3,11 +3,11 @@ export type Ramo = "AA" | "AR" | "RU";
 export const RAMOS: { id: Ramo; nome: string; curto: string; cor: string }[] = [
   { id: "AA", nome: "Abastecimento de água", curto: "Água", cor: "var(--cat-1)" },
   { id: "AR", nome: "Saneamento", curto: "Saneamento", cor: "var(--cat-5)" },
-  { id: "RU", nome: "Recolha do lixo", curto: "Lixo", cor: "var(--cat-2)" },
+  { id: "RU", nome: "Recolha de resíduos", curto: "Lixo", cor: "var(--cat-2)" },
 ];
 /** Para onde vai a água que entra na rede, em litros por cada cem. */
 export const DESTINOS = [
-  { id: "paga", nome: "chegam ao contador e são pagos", cor: "var(--cat-1)" },
+  { id: "paga", nome: "são medidos e faturados", cor: "var(--cat-1)" },
   { id: "fugas", nome: "perdem-se em fugas e ruturas", cor: "var(--cat-3)" },
   { id: "erros", nome: "não ficam registados por erro dos contadores", cor: "var(--cat-0)" },
   { id: "gratis", nome: "são usados com autorização, sem ser cobrados", cor: "var(--cat-2)" },
@@ -33,7 +33,7 @@ export interface ConcelhoAgua {
 export interface IndicadorAgua { codigo: string; ramo: Ramo; nome: string; oficial: string; unidade: string; nota: string; classes: [number, number, number] }
 export interface DadosAgua { concelhos: Record<string, ConcelhoAgua>; segura: Record<string, (number | null)[]> }
 export const GESTAO: { id: string; nome: string; re: RegExp }[] = [
-  { id: "camara", nome: "A própria câmara", re: /servi[çc]o municipal\)/i },
+  { id: "camara", nome: "Câmara municipal", re: /servi[çc]o municipal\)/i },
   { id: "smas", nome: "Serviços municipalizados", re: /municipalizado/i },
   { id: "empresa", nome: "Empresa municipal ou intermunicipal", re: /empresa municipal/i },
   { id: "parceria", nome: "Parceria com o Estado ou empresa do Estado", re: /parceria|estatal/i },

@@ -40,7 +40,7 @@ export function PainelFiltros({ rotulo, procura, children, escolhidos = [], aoLi
           {conta && <p className="fl-conta" aria-live="polite">{conta}</p>}
           {escolhidos.length > 0 && (
             <ul className="fl-escolhidos" data-sem-imagem="">
-              {escolhidos.map((e) => <li key={e.chave}><button type="button" onClick={e.tirar} aria-label={`${e.texto}: tirar este filtro`}>{e.texto}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></li>)}
+              {escolhidos.map((e) => <li key={e.chave}><button type="button" onClick={e.tirar} aria-label={`${e.texto}: remover este filtro`}>{e.texto}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></li>)}
               {aoLimpar && escolhidos.length > 1 && <li><button type="button" className="fl-limpar" onClick={aoLimpar}>Limpar tudo</button></li>}
             </ul>
           )}

@@ -16,8 +16,8 @@ import { concelhos as listaConcelhos, DISTRITOS } from "@/lib/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
-  title: "Quanto custa ter carro: simulador do custo por ano e por quilómetro",
-  description: "Some o combustível, o IUC, a prestação do crédito, o seguro e a manutenção e veja quanto custa ter carro por ano, por mês e por quilómetro, com os preços dos combustíveis de hoje.",
+  title: "Custo anual do automóvel: simulador",
+  description: "Custo de um automóvel por ano, por mês e por quilómetro, com o combustível, o IUC, a prestação do crédito, o seguro e a manutenção.",
   alternates: { canonical: "/simuladores/custo-do-carro" },
 };
 
@@ -30,7 +30,7 @@ function medio(id: string): PrecoMedio | undefined {
 }
 
 export default async function PaginaCustoCarro() {
-  const cartao = { titulo: "Quanto custa ter carro em Portugal", endereco: "lusometro.pt/simuladores/custo-do-carro", ficheiro: "simulador-custo-do-carro" };
+  const cartao = { titulo: "Custo anual do automóvel", endereco: "lusometro.pt/simuladores/custo-do-carro", ficheiro: "simulador-custo-do-carro" };
   const medios: Partial<Record<Energia, PrecoMedio>> = {};
   const g = medio("pt.energia.gasolina"), d = medio("pt.energia.gasoleo");
   if (g) medios.gasolina95 = g;
@@ -53,17 +53,14 @@ export default async function PaginaCustoCarro() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="custo-carro" tamanho={72} classe="tema-icone" />
-          <h1>Quanto custa ter carro</h1>
-          <p className="tema-resumo">
-            O combustível ao preço de hoje, o IUC, a prestação do crédito e as outras despesas, somados: quanto custa um carro por ano, por
-            mês e por quilómetro.
-          </p>
+          <h1>Custo anual do automóvel</h1>
+          <p className="tema-resumo">Custo de um automóvel por ano, por mês e por quilómetro, com o preço atual do combustível, o IUC, a prestação do crédito e as outras despesas.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorCustoCarro medios={medios} concelhos={concelhos} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <ul>
               <li>Combustível por ano = quilómetros × consumo ÷ 100 × preço por litro (ou por kWh, num elétrico).</li>
@@ -73,7 +70,7 @@ export default async function PaginaCustoCarro() {
                 postos</Link>).
               </li>
               <li>O IUC usa as taxas de {ANO_TAXAS} do <Link href="/simuladores/iuc">simulador do IUC</Link>, para um automóvel ligeiro de passageiros.</li>
-              <li>O custo por quilómetro é o total do ano a dividir pelos quilómetros.</li>
+              <li>O custo por quilómetro é o total anual dividido pelo número de quilómetros.</li>
             </ul>
             <p className="sim-fonte">
               Fontes: {g ? <a href={g.url}>{g.fonte}</a> : "Comissão Europeia"} (preço médio), Direção-Geral de Energia e Geologia (preço em cada

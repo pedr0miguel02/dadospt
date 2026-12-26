@@ -63,7 +63,7 @@ export function MapaCategorias({ nivel, continente, categorias, valores, titulo,
               {detalhe?.(forma.codigo)}
             </>
           ) : (
-            resumo ?? <p className="por-distrito-quadro-pos">Escolha uma área no mapa para ver o pormenor.</p>
+            resumo ?? <p className="por-distrito-quadro-pos">Escolha uma área no mapa para ver os detalhes.</p>
           )}
         </div>
         <figure className={`mapa-distritos${fino ? " mapa-fino" : ""}`}>

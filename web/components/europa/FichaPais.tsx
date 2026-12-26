@@ -179,7 +179,7 @@ export function FichaPais({ pais, ficha, fichaPT, numeros = [] }: { pais: PaisUE
 
       {ficha.sistema_texto && (
         <div className="pp-governo">
-          <h3><IconeTema tema="sistema" tamanho={22} classe="sub-icone" />Como se governa</h3>
+          <h3><IconeTema tema="sistema" tamanho={22} classe="sub-icone" />Sistema político e representação</h3>
           <p>{ficha.sistema_texto}</p>
           {(ficha.comissario || ficha.cese) && (
             <ul className="pp-governo-ue">

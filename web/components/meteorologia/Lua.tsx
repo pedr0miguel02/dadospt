@@ -354,7 +354,7 @@ export function Lua({ dados, hojeConstrucao }: { dados: DadosLua; hojeConstrucao
     molaPara(Math.min(Math.max(alvo, 0), n - 1));
   };
 
-  /** Ver o mês a passar: a régua desliza de hoje até ao último dia. */
+  /** Ver a evolução ao longo do mês: a régua desliza de hoje até ao último dia. */
   const tocar = () => {
     if (tocando) {
       parar();
@@ -411,7 +411,7 @@ export function Lua({ dados, hojeConstrucao }: { dados: DadosLua; hojeConstrucao
         </div>
 
         <div className="lua-regua-cabeca">
-          <button type="button" className="lua-botao" onClick={tocar} aria-label={tocando ? "Parar" : "Ver o mês a passar"}>
+          <button type="button" className="lua-botao" onClick={tocar} aria-label={tocando ? "Parar" : "Ver a evolução ao longo do mês"}>
             {tocando
               ? <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" rx="1" /><rect x="7.5" y="1" width="3" height="10" rx="1" /></svg>
               : <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6l8.3-4.8z" /></svg>}

@@ -150,8 +150,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
               <span className="sim-rotulo">
                 Ano do montante
                 <Info sobre="o período coberto">
-                  Dados do INE de {primeiro} a {ultimo}, o último ano completo publicado. Os anos seguintes entram quando o INE publicar a
-                  inflação média de cada ano, em janeiro do ano a seguir.
+                  Dados do INE de {primeiro} a {ultimo}, o último ano completo publicado. Cada ano é acrescentado quando o INE publica a inflação média, em janeiro do ano seguinte.
                 </Info>
               </span>
               <ListaPendente rotulo="Ano do montante" mostrarRotulo={false} opcoes={opcoesAnos} valor={String(de)} onMudar={(v) => setDe(Number(v))} />
@@ -208,7 +207,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
                 {para > de ? (
                   <>
                     Com a inflação oficial, medida pelo INE, {montanteTexto} de {de} valem, em {para}, apenas{" "}
-                    <strong>{euros(emEuros / F)}</strong> de poder de compra: o dinheiro parado encolheu {numero(perda, 2)} % em{" "}
+                    <strong>{euros(emEuros / F)}</strong> de poder de compra: um montante sem juros perdeu {numero(perda, 2)} % em{" "}
                     {b - a} {b - a === 1 ? "ano" : "anos"}, com uma inflação acumulada de {numero(acumulada, 2)} % (média de{" "}
                     {numero(media, 2)} % ao ano).
                   </>
@@ -230,13 +229,13 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
                     </>
                   ) : (
                     <>
-                      <dt>{montanteTexto} em {a}<Info sobre="este valor">Era quanto valiam, a preços de {b}.</Info></dt>
+                      <dt>{montanteTexto} em {a}<Info sobre="este valor">Valor equivalente, a preços de {b}.</Info></dt>
                       <dd>{euros(emEuros * F)}</dd>
                     </>
                   )}
                 </div>
                 <div>
-                  <dt>Perda de poder de compra<Info sobre="a perda de poder de compra">Do dinheiro parado, sem juros, de {a} a {b}.</Info></dt>
+                  <dt>Perda de poder de compra<Info sobre="a perda de poder de compra">De um montante sem juros, de {a} a {b}.</Info></dt>
                   <dd>{numeroComSinal(-perda, 2)} %</dd>
                 </div>
                 <div>
@@ -255,15 +254,15 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
 
       {resultado !== null && emEuros !== null && de !== para && (
         <section className="sim-secao" aria-labelledby="sim-conta">
-          <h2 id="sim-conta">Como chegámos a este valor<Info rotulo="Como se lê este gráfico"><Ler>A linha começa no valor que escreveu e sobe com os preços de cada ano. Onde sobe mais depressa, a inflação foi maior. O último ponto é o dinheiro que hoje compra o mesmo.</Ler></Info></h2>
+          <h2 id="sim-conta">Evolução do valor equivalente<Info rotulo="Como se lê este gráfico"><Ler>A linha começa no valor indicado e aumenta com os preços de cada ano. Uma subida mais rápida corresponde a uma inflação maior. O último ponto é o montante necessário hoje para comprar o mesmo.</Ler></Info></h2>
           <p className="sim-sub">
-            Em cada ano, o montante cresce (ou diminui) tanto quanto os preços: multiplica-se pela inflação média desse ano.
-            {de > para && " Como o ano de comparação é anterior, a conta faz-se ao contrário: divide-se pela inflação de cada ano que fica para trás."}
+            Em cada ano, o montante varia na mesma proporção dos preços: é multiplicado pela inflação média desse ano.
+            {de > para && " Como o ano de comparação é anterior, o cálculo é inverso: o montante é dividido pela inflação de cada ano intermédio."}
           </p>
           <GraficoCaminho
             passos={passos}
             partida={emEuros}
-            rotulo={`Valor equivalente a ${montanteTexto} de ${de}, ano a ano, até ${para}. Em ${para}: ${euros(resultado)}.`}
+            rotulo={`Valor equivalente a ${montanteTexto} de ${de}, em cada ano até ${para}. Em ${para}: ${euros(resultado)}.`}
           />
           <div className="sim-formula">
             {moeda === "escudos" ? euros(emEuros) : montanteEuros(emEuros)} {de < para ? "×" : "÷"} {numero(de < para ? fator : 1 / fator, 6)} = <strong>{euros(resultado)}</strong>
@@ -273,7 +272,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
             </Info>
           </div>
           <details className="por-distrito-valores">
-            <summary>A conta ano a ano</summary>
+            <summary>Cálculo por ano</summary>
             <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
               <table className="sim-tabela">
                 <thead>
@@ -281,7 +280,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
                     <th scope="col">Ano</th>
                     <th scope="col">
                       Inflação média anual
-                      {de > para && <Info sobre="a inflação usada ao recuar">Ao recuar, cada linha usa a inflação do ano seguinte (o que fica para trás).</Info>}
+                      {de > para && <Info sobre="a inflação usada ao recuar">Ao recuar, cada linha usa a inflação do ano seguinte (o que é descontado).</Info>}
                     </th>
                     <th scope="col">Fator acumulado</th>
                     <th scope="col">Valor equivalente</th>
@@ -304,7 +303,7 @@ export function SimuladorInflacao({ anos }: { anos: AnoIpc[] }) {
       )}
 
       <section className="sim-secao" aria-labelledby="sim-ipc">
-        <h2 id="sim-ipc">A inflação em Portugal desde {primeiro}<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um ano e o comprimento é quanto subiram os preços, em média. As que vão para o outro lado são anos em que os preços desceram.</Ler></Info></h2>
+        <h2 id="sim-ipc">Inflação em Portugal desde {primeiro}<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um ano e o comprimento é a subida média dos preços. As barras para o lado oposto são anos em que os preços desceram.</Ler></Info></h2>
         <p className="sim-sub">
           Taxas do Índice de Preços no Consumidor publicadas pelo INE. A inflação média anual compara o nível médio dos preços
           de um ano com o do ano anterior; a homóloga de dezembro compara dezembro com dezembro do ano anterior.
@@ -323,7 +322,7 @@ function TabelaIpc({ anos, de, para }: { anos: AnoIpc[]; de: number; para: numbe
   return (
     <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
       <table className="sim-tabela">
-        <caption>As linhas destacadas são os anos que entram na conta do simulador ({de + 1} a {para}).</caption>
+        <caption>As linhas destacadas são os anos usados no cálculo ({de + 1} a {para}).</caption>
         <thead>
           <tr>
             <th scope="col">Ano</th>

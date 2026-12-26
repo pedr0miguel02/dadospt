@@ -29,6 +29,7 @@ import { periodoLongo } from "../periodos";
 import { dadosRegioes } from "../regioesUE";
 import type { Frequencia } from "../tipos";
 import { n0 } from "./comum";
+import { porExtenso } from "@/lib/euros";
 
 const CINZA_REFERENCIA = "#8d9893";
 
@@ -70,12 +71,12 @@ export function cartaoOrcamentoUE(): CartaoPartilha | null {
   const itens: ItemBarra[] = PAISES_UE.filter((p) => x[p.codigo]).map((p) => ({ p, v: saldo(x[p.codigo], false) })).sort((a, b) => b.v - a.v)
     .map(({ p, v }) => ({ nome: p.nome, valor: v, texto: `${v > 0 ? "+" : "−"}${milhoes(v)}`, pais: p.codigo, realce: p.codigo === "PT", cor: v > 0 ? "#0e9384" : "#f2593d" }));
   return {
-    titulo: `Quem recebe e quem paga na União Europeia, em ${ano}`,
-    subtitulo: `O que cada país recebeu do orçamento da União menos o que lhe entregou. Portugal recebeu ${milhoes(x.PT.r)} e entregou ${milhoes(x.PT.p)}.`,
+    titulo: `Saldo de cada país com o orçamento da União Europeia, em ${ano}`,
+    subtitulo: `Fundos recebidos do orçamento da União menos a contribuição de cada país. Portugal recebeu ${porExtenso(milhoes(x.PT.r))} e entregou ${porExtenso(milhoes(x.PT.p))}.`,
     fonte: "Fonte: Comissão Europeia. Sem o NextGenerationEU",
     endereco: "lusometro.pt/europa/orcamento",
     ficheiro: `orcamento-ue-${ano}`,
-    visual: { tipo: "barras", coluna: "Saldo", itens, legenda: [{ cor: "#0e9384", rotulo: "Recebe mais do que paga" }, { cor: "#f2593d", rotulo: "Paga mais do que recebe" }] },
+    visual: { tipo: "barras", coluna: "Saldo", itens, legenda: [{ cor: "#0e9384", rotulo: "Recebe mais do que contribui" }, { cor: "#f2593d", rotulo: "Contribui mais do que recebe" }] },
   };
 }
 
@@ -83,8 +84,8 @@ export function cartaoOrcamentoUE(): CartaoPartilha | null {
 export function cartaoEdificios(): CartaoPartilha {
   const itens: ItemBarra[] = [...EDIFICIOS].sort((a, b) => b.altura.m - a.altura.m).map((e) => ({ nome: e.nome, valor: e.altura.m, texto: `${e.altura.m} m`, detalhe: e.casa === e.nome ? CIDADES[e.cidade].nome : `${e.casa}, ${CIDADES[e.cidade].nome}`, cor: "#1764f2" }));
   return {
-    titulo: "Os edifícios onde se decide na União Europeia",
-    subtitulo: "Os sete edifícios principais das instituições europeias, em quatro cidades, pela altura do ponto mais alto.",
+    titulo: "Sedes das instituições europeias",
+    subtitulo: "Sete edifícios principais das instituições europeias, em quatro cidades, pela altura do ponto mais alto.",
     fonte: "Fontes: BCE, Tribunal de Justiça, Eurométropole de Strasbourg e modelos oficiais em 3D de Bruxelas e do Luxemburgo",
     endereco: "lusometro.pt/edificios-da-uniao",
     ficheiro: "edificios-da-uniao",
@@ -114,7 +115,7 @@ export function cartaoOnu(): CartaoPartilha {
     { rotulo: "Membro desde", valor: "1955", detalhe: "Entrou a 14 de dezembro" }, { rotulo: "Mandatos no Conselho de Segurança", valor: String(mandatos.length), detalhe: mandatos.join(", ") },
     { rotulo: "Capacetes azuis portugueses", valor: numero(agora, 0), detalhe: `Em ${periodoLongo(paz.meses[fim], "mensal")}` }, { rotulo: "Parte do orçamento da ONU", valor: numero(q, 3), sufixo: "%", detalhe: `Quota de Portugal em ${hoje}` },
   ];
-  return { titulo: "Portugal na ONU", subtitulo: "Portugal nas Nações Unidas, em quatro números.", fonte: "Fonte: Nações Unidas, dados abertos e Secretariado", endereco: "lusometro.pt/onu", ficheiro: "portugal-na-onu", visual: { tipo: "numeros", colunas: 2, itens } };
+  return { titulo: "Portugal na ONU", subtitulo: "Quatro dados sobre Portugal nas Nações Unidas.", fonte: "Fonte: Nações Unidas, dados abertos e Secretariado", endereco: "lusometro.pt/onu", ficheiro: "portugal-na-onu", visual: { tipo: "numeros", colunas: 2, itens } };
 }
 
 /** Os jovens e a casa: quantos vivem com os pais, a idade a que saem e o regime de ocupação das famílias jovens. */
@@ -126,8 +127,8 @@ export function cartaoJovensCasa(): CartaoPartilha | null {
   const cores = ["#1764f2", "#0b8fbd", "#f2593d", "#d09a2a"], nomes = ["Dono, com empréstimo", "Dono, sem empréstimo", "Inquilino", "Casa cedida, sem renda"];
   const faixa = (x: typeof r0) => ({ tipo: "fatias" as const, titulo: `Famílias com pessoa de referência até 34 anos, em ${x.ano}`, partes: x.partes.map((v, k) => ({ rotulo: nomes[k], valor: v, texto: `${v} %`, cor: cores[k] })), colunas: 4 });
   return {
-    titulo: "Os jovens e a casa em Portugal",
-    subtitulo: "Quantos vivem com os pais, com que idade saem e se compram ou arrendam.",
+    titulo: "Jovens e habitação em Portugal",
+    subtitulo: "Jovens que vivem com os pais, idade média de saída de casa e regime de ocupação da habitação.",
     fonte: "Fontes: Eurostat; Banco de Portugal (Boletim Económico, dez. 2026) e INE",
     endereco: "lusometro.pt/habitacao/jovens",
     ficheiro: `jovens-e-a-casa-${ano}`,
@@ -169,8 +170,8 @@ export function cartaoPaisUE(pais: PaisUE): CartaoPartilha | null {
     titulo: ePT ? "Portugal na União Europeia" : `${pais.nome} e Portugal`,
     bandeira: pais.codigo,
     subtitulo: ePT
-      ? "Os números de Portugal entre os 27 Estados-membros, e em quantos indicadores está melhor do que a média da UE."
-      : `Os números ${pais.de} ao lado dos de Portugal, e em quantos indicadores ${pais.sujeito} ${pais.plural ? "estão" : "está"} melhor do que a média da UE.`,
+      ? "Indicadores de Portugal entre os 27 Estados-membros, e número de indicadores com um valor melhor do que a média da UE."
+      : `Indicadores ${pais.de} comparados com os de Portugal, e número de indicadores em que ${pais.sujeito} ${pais.plural ? "têm" : "tem"} um valor melhor do que a média da UE.`,
     fonte: "Fontes: Eurostat e União Europeia (fichas dos Estados-membros)",
     endereco: `lusometro.pt/europa/${pais.slug}`,
     ficheiro: `europa-${pais.slug}`,
@@ -178,7 +179,7 @@ export function cartaoPaisUE(pais: PaisUE): CartaoPartilha | null {
   };
 }
 
-/** As regiões de Portugal entre as regiões da UE, com a mais rica e a mais pobre da UE e a média. */
+/** Regiões de Portugal entre as regiões da UE, com a mais rica e a mais pobre da UE e a média. */
 export function cartaoRegioesUE(chave = "pib"): CartaoPartilha | null {
   const ind = dadosRegioes()?.indicadores.find((i) => i.chave === chave);
   if (!ind) return null;
@@ -205,8 +206,8 @@ export function cartaoRegioesUE(chave = "pib"): CartaoPartilha | null {
     itens.splice(k < 0 ? itens.length - 1 : k, 0, { nome: "Média da UE", valor: ind.ue, texto: numero(ind.ue, casas), pais: "EU", cor: CINZA_REFERENCIA });
   }
   return {
-    titulo: "As regiões de Portugal entre as regiões da UE",
-    subtitulo: `${ind.explicacao} Em ${ind.ano}, com o lugar entre as ${ind.regioes.length} regiões, a primeira e a última da UE.`,
+    titulo: "Regiões de Portugal entre as regiões da UE",
+    subtitulo: `${ind.explicacao} Em ${ind.ano}, com a posição entre as ${ind.regioes.length} regiões, a primeira e a última da UE.`,
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/europa/regioes",
     ficheiro: `regioes-europa-${chave}-${ind.ano}`,
@@ -214,7 +215,7 @@ export function cartaoRegioesUE(chave = "pib"): CartaoPartilha | null {
   };
 }
 
-/** Os países de língua portuguesa em dois indicadores do Banco Mundial. */
+/** Países de língua portuguesa em dois indicadores do Banco Mundial. */
 export function cartaoMundo(): CartaoPartilha | null {
   const d = dadosMundo();
   if (!d) return null;
@@ -241,7 +242,7 @@ export function cartaoMundo(): CartaoPartilha | null {
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   return {
     titulo: "Portugal e os países de língua portuguesa",
-    subtitulo: `${pib.ind.nome} (${pib.anoPT}) e esperança de vida à nascença (${vida.anoPT}) nos países da CPLP. Ao lado do nome, o ano quando é outro.`,
+    subtitulo: `${pib.ind.nome} (${pib.anoPT}) e esperança de vida à nascença (${vida.anoPT}) nos países da CPLP. O ano é indicado quando é diferente.`,
     fonte: `Fonte: ${d.fonte} (${d.licenca})`,
     endereco: "lusometro.pt/mundo",
     ficheiro: "mundo-cplp",
@@ -265,13 +266,13 @@ export function cartaoMigracoes(): CartaoPartilha | null {
     .slice(0, 12)
     .map(([c, v]) => ({ nome: nomePais(isoDe(c)), valor: v, texto: n0(v), pais: isoDe(c) }));
   const numeros: ItemNumero[] = [
-    { rotulo: "Estrangeiros a viver em Portugal", valor: n0(p.estrangeiros), detalhe: `A 1 de janeiro de ${p.ano}${p.total ? `, entre ${n0(p.total)} residentes` : ""}` },
+    { rotulo: "Estrangeiros residentes em Portugal", valor: n0(p.estrangeiros), detalhe: `A 1 de janeiro de ${p.ano}${p.total ? `, entre ${n0(p.total)} residentes` : ""}` },
     { rotulo: "Primeiras autorizações de residência", valor: n0(d.primeiras.total), detalhe: `Em ${d.primeiras.ano}` },
-    { rotulo: "Passaram a ser portugueses", valor: n0(d.nacionalidade.total), detalhe: `Aquisições da nacionalidade em ${d.nacionalidade.ano}` },
+    { rotulo: "Aquisições da nacionalidade", valor: n0(d.nacionalidade.total), detalhe: `Nacionalidade portuguesa, em ${d.nacionalidade.ano}` },
   ];
   return {
-    titulo: "Os estrangeiros que vivem em Portugal",
-    subtitulo: `Quantos são e as doze nacionalidades com mais residentes em Portugal a 1 de janeiro de ${p.ano}.`,
+    titulo: "Estrangeiros residentes em Portugal",
+    subtitulo: `Total e doze nacionalidades com mais residentes em Portugal a 1 de janeiro de ${p.ano}.`,
     fonte: `Fonte: ${d.fonte}`,
     endereco: "lusometro.pt/migracoes",
     ficheiro: `migracoes-${p.ano}`,
@@ -284,7 +285,7 @@ export function cartaoComercioMundo(d: DadosComercioMundo): CartaoPartilha {
   const u = d.anos.length - 1, l = [...d.familias].sort((a, b) => b.exp[u] - a.exp[u]).slice(0, 10);
   return {
     titulo: "O que Portugal mais vende ao mundo",
-    subtitulo: `Os dez produtos com mais exportações em ${d.anos[u]}, em milhões de euros. Ao todo, foram ${Math.round(d.total.exp[u]).toLocaleString("pt-PT")} milhões.`,
+    subtitulo: `Dez produtos com mais exportações em ${d.anos[u]}, em milhões de euros. O total foi de ${Math.round(d.total.exp[u]).toLocaleString("pt-PT")} milhões.`,
     fonte: "Fonte: Eurostat, Comext, com dados do INE",
     endereco: "lusometro.pt/comercio-com-o-mundo",
     ficheiro: `comercio-com-o-mundo-${d.anos[u]}`,
@@ -292,12 +293,12 @@ export function cartaoComercioMundo(d: DadosComercioMundo): CartaoPartilha {
   };
 }
 
-/** A população dos nove países de língua portuguesa. */
+/** População dos nove países de língua portuguesa. */
 export function cartaoLusofonia(d: DadosLusofonia): CartaoPartilha {
   const m = d.medidas.find((x) => x.id === "SP.POP.TOTL")!, u = m.anos.length - 1;
   return {
-    titulo: "Os países de língua portuguesa",
-    subtitulo: `A população dos nove países em ${m.anos[u]}, em milhões de pessoas. Juntos, são ${Math.round(d.total)} milhões.`,
+    titulo: "Países de língua portuguesa",
+    subtitulo: `População dos nove países em ${m.anos[u]}, em milhões de pessoas. Total: ${Math.round(d.total)} milhões.`,
     fonte: "Fonte: Banco Mundial",
     endereco: "lusometro.pt/lingua-portuguesa",
     ficheiro: `lingua-portuguesa-${m.anos[u]}`,
@@ -309,8 +310,8 @@ export function cartaoLusofonia(d: DadosLusofonia): CartaoPartilha {
 export function cartaoVoos(d: DadosVoos): CartaoPartilha {
   const u = d.anosPaises.length - 1, l = d.paises.filter((p) => p.iso !== "PT").slice(0, 12);
   return {
-    titulo: "Para onde se voa de Portugal",
-    subtitulo: `Passageiros entre Portugal e cada país em ${d.anosPaises[u]}, a chegar e a partir, em milhares.`,
+    titulo: "Passageiros por país de destino",
+    subtitulo: `Passageiros entre Portugal e cada país em ${d.anosPaises[u]}, nos dois sentidos, em milhares.`,
     fonte: "Fonte: Eurostat, com dados da ANAC",
     endereco: "lusometro.pt/voos",
     ficheiro: `voos-${d.anosPaises[u]}`,

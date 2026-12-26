@@ -19,7 +19,7 @@ export function QuemPagaAQuem({ fluxos, ano }: { fluxos: AnoLupa["fluxos"]; ano:
     const ja = empresas.find((x) => x.nome === e.nome);
     if (ja) { ja.valor += e.valor; ja.de.push({ ent: f.nome, valor: e.valor }); } else empresas.push({ nome: e.nome, valor: e.valor, de: [{ ent: f.nome, valor: e.valor }] });
   }
-  const total = ents.reduce((t, e) => t + e.soma, 0);
+  const total = ents.reduce((t, e) => t + e.soma, 0), maior = Math.max(...ents.flatMap((e) => e.empresas.map((x) => x.valor)), 1);
   const minimo = 13; // altura mínima de cada empresa, para o nome caber
   const base = Math.max(620, empresas.length * (minimo + 5) + 20);
   const [folgaE, folgaD] = [16, 5];
@@ -45,7 +45,7 @@ export function QuemPagaAQuem({ fluxos, ano }: { fluxos: AnoLupa["fluxos"]; ano:
   const corta = (t: string, m: number) => (t.length > m ? `${t.slice(0, m - 1).trimEnd()}…` : t);
   return (
     <div className="qp">
-      <svg className="qp-largo" viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Quem mais contratou em ${ano} e a quem. ${ents.map((e) => `${e.nome}: ${e.empresas.map((x) => `${x.nome} ${euros(x.valor)}`).join(", ")}`).join(". ")}`} onPointerLeave={() => setFoco(null)}>
+      <svg className="qp-largo" viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Principais entidades em ${ano} e empresas contratadas. ${ents.map((e) => `${e.nome}: ${e.empresas.map((x) => `${x.nome} ${euros(x.valor)}`).join(", ")}`).join(". ")}`} onPointerLeave={() => setFoco(null)}>
         {fitas.map((f) => <path key={`${f.ent}${f.emp}`} d={f.d} className={`qp-fita gc-${f.cor}${viva(f) ? "" : " fora"}`} onPointerEnter={() => setFoco(`m:${f.emp}`)}><title>{`${f.ent} → ${f.emp}: ${euros(f.valor)}`}</title></path>)}
         {ents.map((e, i) => { const b = esq.get(e.nome)!; return (
           <g key={e.nome} className={`qp-no gc-${(i % 6) + 1}`} onPointerEnter={() => setFoco(`e:${e.nome}`)}>
@@ -65,7 +65,7 @@ export function QuemPagaAQuem({ fluxos, ano }: { fluxos: AnoLupa["fluxos"]; ano:
         {ents.map((e, i) => (
           <li key={e.nome} className={`gc-${(i % 6) + 1}`}>
             <p><b>{curto(e.nome)}</b><span>{euros(e.valor)}</span></p>
-            <ul>{e.empresas.map((x) => <li key={x.nome}><i style={{ width: `${Math.max(Math.sqrt(x.valor / ents[0].empresas[0].valor) * 26, 5)}px` }} /><span>{x.nome}</span><b>{euros(x.valor)}</b></li>)}</ul>
+            <ul>{e.empresas.map((x) => <li key={x.nome}><i style={{ width: `${Math.max(Math.sqrt(x.valor / maior) * 26, 5)}px` }} /><span>{x.nome}</span><b>{euros(x.valor)}</b></li>)}</ul>
           </li>
         ))}
       </ol>

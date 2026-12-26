@@ -13,7 +13,7 @@ export interface DadosPrecos {
 export interface Produto { id: string; nome: string; /** «a carne», «os restaurantes e hotéis» */ frase: string; plural?: boolean }
 
 export const GRUPOS_PRODUTOS: { nome: string; produtos: Produto[] }[] = [
-  { nome: "Comer", produtos: [
+  { nome: "Alimentação", produtos: [
     { id: "A0101", nome: "Todos os alimentos", frase: "os alimentos", plural: true },
     { id: "A01010101", nome: "Pão, arroz e massa", frase: "o pão, o arroz e a massa", plural: true },
     { id: "A01010102", nome: "Carne", frase: "a carne" },
@@ -23,29 +23,29 @@ export const GRUPOS_PRODUTOS: { nome: string; produtos: Produto[] }[] = [
     { id: "A01010106", nome: "Fruta", frase: "a fruta" },
     { id: "A01010107", nome: "Legumes e batatas", frase: "os legumes e as batatas", plural: true },
     { id: "A01010108", nome: "Açúcar e doces", frase: "o açúcar e os doces", plural: true },
-    { id: "A01010109", nome: "Comida pronta", frase: "a comida pronta" },
+    { id: "A01010109", nome: "Refeições preparadas", frase: "as refeições preparadas", plural: true },
   ] },
-  { nome: "Beber e fumar", produtos: [
+  { nome: "Bebidas e tabaco", produtos: [
     { id: "A010102", nome: "Bebidas sem álcool", frase: "as bebidas sem álcool", plural: true },
     { id: "A010201", nome: "Bebidas alcoólicas", frase: "as bebidas alcoólicas", plural: true },
     { id: "A010203", nome: "Tabaco", frase: "o tabaco" },
   ] },
-  { nome: "Casa", produtos: [
-    { id: "A0104", nome: "Casa, água e energia", frase: "a casa, a água e a energia", plural: true },
+  { nome: "Habitação", produtos: [
+    { id: "A0104", nome: "Habitação, água e energia", frase: "a habitação, a água e a energia", plural: true },
     { id: "A010405", nome: "Eletricidade e gás", frase: "a eletricidade e o gás", plural: true },
     { id: "A010501", nome: "Móveis e tapetes", frase: "os móveis e os tapetes", plural: true },
     { id: "A010503", nome: "Eletrodomésticos", frase: "os eletrodomésticos", plural: true },
   ] },
-  { nome: "Vestir", produtos: [
+  { nome: "Vestuário e calçado", produtos: [
     { id: "A010301", nome: "Roupa", frase: "a roupa" },
     { id: "A010302", nome: "Calçado", frase: "o calçado" },
   ] },
-  { nome: "Andar", produtos: [
+  { nome: "Transportes", produtos: [
     { id: "A010701", nome: "Carros", frase: "os carros", plural: true },
     { id: "A010702", nome: "Combustíveis", frase: "os combustíveis", plural: true },
     { id: "A010703", nome: "Transportes de passageiros", frase: "os transportes de passageiros", plural: true },
   ] },
-  { nome: "Sair e comunicar", produtos: [
+  { nome: "Restaurantes, lazer e comunicações", produtos: [
     { id: "A0111", nome: "Restaurantes e hotéis", frase: "os restaurantes e hotéis", plural: true },
     { id: "A0109", nome: "Desporto, lazer e cultura", frase: "o desporto, o lazer e a cultura", plural: true },
     { id: "A0108", nome: "Comunicações", frase: "as comunicações", plural: true },

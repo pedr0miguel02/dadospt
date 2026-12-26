@@ -1,6 +1,6 @@
 "use client";
 
-/** O mapa das áreas protegidas e a ficha da que se escolhe, com o terreno dela recortado em três dimensões. */
+/** Mapa das áreas protegidas e a ficha da que se escolhe, com o terreno dela recortado em três dimensões. */
 import { useMemo } from "react";
 
 import { Info, Ler } from "@/components/Info";
@@ -40,7 +40,7 @@ export function Explorar({ d, ilhas, id, onEscolher, lugares }: { d: DadosAreas;
   const fogos = Object.entries(a.ardeu), ardido = fogos.reduce((t, [, v]) => t + v, 0), pior = fogos.sort((x, y) => y[1] - x[1])[0], anos = Array.from({ length: d.fogos[1] - d.fogos[0] + 1 }, (_, i) => d.fogos[0] + i), maxF = Math.max(1, ...Object.values(a.ardeu));
   const vive = a.vive.map((v) => d.especies.find((e) => e.id === v)!).filter(Boolean);
   return (
-    <section className="ap-heroi" data-fundo="verde" aria-label="O mapa das áreas protegidas">
+    <section className="ap-heroi" data-fundo="verde" aria-label="Mapa das áreas protegidas">
       <div className="ap-mapas">
         <MapaZoom className="ap-mapa" vista={`${cx0 - 6} ${cy0 - 6} ${cx1 - cx0 + 12} ${cy1 - cy0 + 12}`} max={10} role="img" aria-label={`Mapa do continente com ${ordem("continente").length} áreas protegidas`}>
           <use href="#ap-continente" className="ap-terra" />
@@ -56,7 +56,7 @@ export function Explorar({ d, ilhas, id, onEscolher, lugares }: { d: DadosAreas;
       </div>
       <div className="ap-ficha">
         <div className="ap-comandos"><ListaPendente rotulo="Área protegida" opcoes={opcoes} valor={id} onMudar={onEscolher} procurar mostrarRotulo={false} /><button type="button" className="ap-outra" onClick={outra}>Outra</button></div>
-        <h2>{nomeInteiro(a)}<Info rotulo="Como se lê este mapa"><Ler>Escolha uma área no mapa: as cores dizem se é parque, reserva, paisagem protegida ou monumento natural. Ao lado aparece o terreno dela em três dimensões e, por baixo, o que lá ardeu em cada ano.</Ler></Info></h2>
+        <h2>{nomeInteiro(a)}<Info rotulo="Como se lê este mapa"><Ler>Escolha uma área no mapa: as cores indicam se é parque, reserva, paisagem protegida ou monumento natural. Ao lado aparece o terreno em três dimensões e, por baixo, a área ardida em cada ano.</Ler></Info></h2>
         <BlocoTerreno id={acores ? `c-${a.id.slice(7)}` : `a-${a.id}`} rotulo={`O terreno da área ${nomeInteiro(a)} em três dimensões`} cume={a.cume?.[1]} altura={a.cume ? alturaDoCume(a.cume) : null} />
         <dl className="ap-factos">
           {a.ha !== null && <div><dt>Área</dt><dd>{areaTexto(a.ha)}</dd></div>}

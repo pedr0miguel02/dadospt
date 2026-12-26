@@ -32,20 +32,20 @@ export function mesDosPaises(d: DadosEletricidade): number {
 export function analiseEletricidade(d: DadosEletricidade, nomes: Record<string, string>): Achado[] {
   const n = d.meses.length - 1, out: Achado[] = [];
   const ren = d.pc.RA000, maior = FONTES_ELETRICAS.filter((f) => d.pc[f.id]?.[n]).sort((a, b) => d.pc[b.id][n]! - d.pc[a.id][n]!);
-  out.push({ destaque: pc(ren[n]!), texto: `Em ${mes(d.meses[n])}, **${pc(ren[n]!)}** da eletricidade produzida em Portugal veio de fontes renováveis. As maiores foram ${lista(maior.slice(0, 3).map((f) => `${f.de} (${pc(d.pc[f.id][n]!)})`))}.` });
+  out.push({ destaque: pc(ren[n]!), texto: `Em ${mes(d.meses[n])}, **${pc(ren[n]!)}** da eletricidade produzida em Portugal foi de origem renovável. As maiores foram ${lista(maior.slice(0, 3).map((f) => `${f.de} (${pc(d.pc[f.id][n]!)})`))}.` });
   const alto = extremo(ren, 1), baixo = extremo(ren, -1);
   out.push({ destaque: pc(ren[alto]!), texto: `O mês com mais renováveis desde ${d.meses[0].slice(0, 4)} foi **${mes(d.meses[alto])}**; o que teve menos foi ${mes(d.meses[baixo])}, com ${pc(ren[baixo]!)}.` });
   const homologo = d.meses.indexOf(`${d.meses[0].slice(0, 4)}${d.meses[n].slice(4)}`), sol = d.pc.RA400;
-  if (homologo >= 0 && sol?.[homologo] && sol[n]) out.push({ destaque: pc(sol[n]!), texto: `O sol deu **${pc(sol[n]!)}** da eletricidade em ${mes(d.meses[n])}. No mesmo mês de ${d.meses[homologo].slice(0, 4)}, deu ${pc(sol[homologo]!)}.` });
+  if (homologo >= 0 && sol?.[homologo] && sol[n]) out.push({ destaque: pc(sol[n]!), texto: `A energia solar representou **${pc(sol[n]!)}** da eletricidade em ${mes(d.meses[n])}. No mesmo mês de ${d.meses[homologo].slice(0, 4)}, representou ${pc(sol[homologo]!)}.` });
   const carvao = d.gwh.C0000;
   if (carvao) {
     const ult = carvao.reduce<number>((a, v, i) => (v ? i : a), -1);
-    if (ult >= 0 && ult < n - 6) out.push({ destaque: d.meses[ult].slice(0, 4), texto: `**${mes(d.meses[ult]).replace(/^./, (c) => c.toUpperCase())}** foi o último mês com eletricidade feita a carvão. Em ${mes(d.meses[0])}, o carvão dava ${pc(d.pc.C0000[0]!)}.` });
+    if (ult >= 0 && ult < n - 6) out.push({ destaque: d.meses[ult].slice(0, 4), texto: `**${mes(d.meses[ult]).replace(/^./, (c) => c.toUpperCase())}** foi o último mês com eletricidade produzida a carvão. Em ${mes(d.meses[0])}, o carvão representava ${pc(d.pc.C0000[0]!)}.` });
   }
   const vento = extremo(d.gwh.RA300, 1), agua = extremo(d.gwh.RA100, 1), luz = extremo(d.gwh.RA400, 1);
-  out.push({ destaque: gwh(d.gwh.RA300[vento]!), texto: `O mês com mais eletricidade do vento foi **${mes(d.meses[vento])}**. O recorde da água é de ${mes(d.meses[agua])} (${gwh(d.gwh.RA100[agua]!)}) e o do sol de ${mes(d.meses[luz])} (${gwh(d.gwh.RA400[luz]!)}).` });
+  out.push({ destaque: gwh(d.gwh.RA300[vento]!), texto: `O mês com mais eletricidade eólica foi **${mes(d.meses[vento])}**. O máximo da hídrica é de ${mes(d.meses[agua])} (${gwh(d.gwh.RA100[agua]!)}) e o da solar de ${mes(d.meses[luz])} (${gwh(d.gwh.RA400[luz]!)}).` });
   const imp = extremo(d.trocas.importada, 1), vende = d.meses.filter((_, i) => (d.trocas.exportada[i] ?? 0) > (d.trocas.importada[i] ?? 0));
-  out.push({ destaque: gwh(d.trocas.importada[imp]!), texto: `Foi quanto Portugal importou em **${mes(d.meses[imp])}**, o mês com mais importações. ${vende.length ? `O último mês em que vendeu mais do que comprou foi ${mes(vende[vende.length - 1])}.` : ""}` });
+  out.push({ destaque: gwh(d.trocas.importada[imp]!), texto: `Importação de eletricidade em **${mes(d.meses[imp])}**, o mês com mais importações. ${vende.length ? `O último mês com mais exportações do que importações foi ${mes(vende[vende.length - 1])}.` : ""}` });
   const j = mesDosPaises(d), l = Object.entries(d.paises.valores).filter(([g, x]) => g !== "EU" && typeof x.RA000?.[j] === "number").sort((a, b) => b[1].RA000[j]! - a[1].RA000[j]!), pos = l.findIndex(([g]) => g === "PT");
   if (pos >= 0) out.push({ destaque: `${pos + 1}.º`, texto: `Em ${mes(d.paises.meses[j])}, Portugal foi o **${pos + 1}.º dos ${l.length} países da União** com maior peso das renováveis.${pos ? ` ${pos > 3 ? "Os primeiros são" : "À frente:"} ${lista(l.slice(0, Math.min(pos, 3)).map(([g]) => nomes[g] ?? g))}.` : ""}` });
   return out;

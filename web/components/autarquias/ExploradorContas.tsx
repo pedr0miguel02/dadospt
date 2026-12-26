@@ -75,7 +75,7 @@ export function ExploradorContas({ ano, chavesR, chavesD, camaras, valores, inic
         </p>
       </div>
       {v && <FluxoDinheiro key={codigo} anos={[{ ano, receitas: agruparReceitas(chavesR, v[0]), despesas: agruparDespesas(chavesD, v[1]) }]} nome={nome} />}
-      <h3 className="fx-arvore-titulo">Rubrica a rubrica</h3>
+      <h3 className="fx-arvore-titulo">Valores por rubrica</h3>
       <ArvoreContas codigo={codigo} nome={todas ? "Todas as câmaras" : atual.nome} todas={todas} />
     </div>
   );

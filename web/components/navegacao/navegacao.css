@@ -1,5 +1,6 @@
 /* A navegação: a barra de cima, os painéis das áreas, a folha do telemóvel e a barra de cada área */
 .cabecalho-linha { max-width: 1520px; margin: 0 auto; padding: 0 16px; min-height: var(--cabecalho); display: flex; align-items: center; gap: 14px; }
+@media (min-width: 1640px) { .cabecalho-linha { max-width: 1608px; } }
 @media (min-width: 760px) { .cabecalho-linha { padding: 0 32px; } }
 @media (min-width: 1270px) { .cabecalho-linha { padding: 0 28px; gap: 16px; } }
 @media (min-width: 1360px) { .cabecalho-linha { padding: 0 40px; gap: 26px; } }

@@ -18,6 +18,57 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 26 de dezembro de 2026: mercado da eletricidade, alertas alimentares, mortalidade, empresas e meios de pagamento
+
+- **`/eletricidade`**: preço do mercado grossista em cada quarto de hora, produção e consumo do último dia completo, mapa das horas desde 2024 e média mensal desde 2010
+  (`pipeline/pipeline/precos_eletricidade.py`, API pública do Data Hub da REN, em cada execução do trabalho Dados). Antes de 1 de outubro de 2025 o dia de mercado começava à
+  meia‑noite de Espanha e a API devolve cada hora repetida: `instantes()` converte tudo para a hora de Portugal. Um teste confirma que a média das horas de um mês dá a média
+  mensal que a REN publica.
+- **`/alertas-alimentares`**: notificações do RASFF distribuídas em Portugal, de origem portuguesa ou comunicadas por Portugal, desde 2020
+  (`pipeline/pipeline/alertas_alimentares.py`). O perigo não vem na lista: obtém‑se com um pedido por categoria. Relêem‑se sempre os últimos 120 dias, porque uma notificação pode
+  ganhar países de distribuição mais tarde. Os contactos das autoridades não se leem. As categorias em português estão em `web/lib/alertasTipos.ts`, e um teste avisa quando a fonte
+  cria uma nova.
+- **`/causas-de-morte`** passa a chamar‑se Mortalidade e junta os óbitos de cada dia desde 2014 e os índices FRIESA e ÍCARO (`pipeline/pipeline/obitos.py`, Portal da Transparência
+  do SNS). A data é a do certificado, por isso os desenhos usam a média de sete dias. Os limiares do efeito do frio são os do relatório do INSA da época de 2021/22.
+- **`/empresas`**: constituídas, dissolvidas e insolventes, por mês, concelho e atividade (INE), e sobrevivência ao fim de três anos (Eurostat, `bd_size`)
+  (`pipeline/pipeline/empresas.py`). O INE não responde ao quadro inteiro: lê‑se mês a mês, e em cada recolha só os meses em falta e os últimos quatro.
+- **`/meios-de-pagamento`**: compras, levantamentos, transferências e débitos diretos de cada mês desde 2000 (`pipeline/pipeline/pagamentos.py`, BPstat). A partir do fim de 2024 as
+  transferências em caixas automáticas e por MB WAY passaram a contar como imediatas (carta‑circular CC/2024/00000051 do Banco de Portugal).
+
+- **Leis com letra** (`/presidente`): o ficheiro da Assembleia traz a letra num campo à parte (`Numero` 19 e `Numero2` B). Sem ela, sete leis diferentes apareciam todas como
+  «Lei n.º 19/2026». `parlamento_extra.py` passa a escrever «Lei n.º 19‑B/2026».
+- **Idade da reforma**: 67 anos em 2028 e fator de sustentabilidade de 0,8196 nas pensões de 2027 (Portaria n.º 583/2026/1, de 23 de dezembro), em `web/lib/trabalhoCalc.ts`.
+- **O que se atualiza à mão** está em `catalogo/atualizacoes-manuais.json`, com a data em que é preciso rever cada coisa. O Resumo das falhas lê esta lista todos os dias e abre uma
+  issue a partir dessa data. Quem atualizar um ficheiro muda também a data da linha.
+
+### Todos os textos revistos
+
+Os textos do site foram lidos e reescritos, página a página. As regras, para o que se escrever a partir daqui:
+
+- Títulos em nome: «Mortalidade», «Empresas por atividade», «Origem dos filmes». Sem perguntas retóricas (exceto no Teste de conhecimentos), sem frases feitas e sem jogos de palavras.
+- Nada de linguagem falada: «escolha» ou «toque» em vez de «carregue»; «percentagem» em vez de «a parte de»; «em comparação com» em vez de «contra»; «não estão incluídos» em vez de
+  «ficam de fora»; «por ano» em vez de «ano a ano»; «ultrapassar» em vez de «passar».
+- Cada frase diz o quê, quanto, quando e de quem: o sujeito, a unidade, o período e a população. Uma ideia por frase.
+- Dentro das frases, os euros vão por extenso («4,34 mil milhões de euros»: `porExtenso` em `lib/euros.ts`); nos gráficos e nas tabelas ficam curtos («4,34 mil M€»).
+- Os períodos levam artigo e preposição («no 4.º trimestre de 2025», «do 1.º trimestre de 2000 ao 3.º trimestre de 2026»): `emPeriodo` e `dePeriodoA` em `lib/periodos.ts`.
+- Os endereços das páginas não mudaram, mesmo quando o título mudou.
+
+A procura passou a encontrar todas as páginas do menu (`TERMOS_MENU` em `lib/procura.ts` junta os sinónimos) e ignora as palavras de ligação.
+
+### Verificação de todas as páginas
+
+- Todas as páginas vistas a 320, 390, 768 e 1366 píxeis, e um detetor de texto cortado ou sobreposto em mais larguras. Os gráficos com larguras fixas de telemóvel e de computador
+  passam a ter também uma disposição para tablet (internamentos, blocos do PRR, incêndios, câmaras por partido).
+- **Previsões a partir de hoje** (`web/lib/useDesdeHoje.ts`): depois da meia‑noite e antes da primeira recolha, o primeiro dia da previsão era o de ontem com o nome «Hoje». O dia passa a
+  ser o de Lisboa no momento da visita.
+- **Linhas truncadas**: `pathLength="1"` com `stroke-dasharray: 1` e `vector-effect: non-scaling-stroke` corta a linha quando o SVG é ampliado, porque o tracejado se mede em píxeis do
+  ecrã. As miniaturas deixam de usar essa animação.
+- **Mapa das albufeiras**: retirado da Venda Nova um segundo contorno, que era de outra albufeira.
+- **Cabeçalho entre 1500 e 1600 píxeis**: o botão do café aparecia com o nome antes de haver lugar e empurrava o do tema para fora do ecrã. O nome só aparece a partir de 1640.
+- **Cenas 3D** (`web/lib/cena3d.ts`): as colunas e o relevo passam a dar os seus pontos (`extremos`), para as legendas caberem em qualquer ângulo.
+- **Imagens de partilha**: uma linha de uma lista ou de uma tabela nunca se parte por duas colunas (`linhasInteiras` em `web/lib/imagemSeccao.ts`).
+- **Titulares de cargos**: a mudança do presidente do Banco Central Europeu, a 8 de fevereiro de 2027, está em `web/lib/edificios.ts` com a data.
+
 ## 25 de dezembro de 2026: conta da luz, creches e lares, jogo online e a alta representante da União
 
 - **`/simuladores/conta-da-luz`**: a fatura linha a linha e todas as ofertas de eletricidade para casa, com o consumo de cada um. `pipeline/pipeline/luz.py` lê todos os dias

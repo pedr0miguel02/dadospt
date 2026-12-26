@@ -13,7 +13,7 @@ export const MEIOS: { id: string; nome: string; nota: string; cor: string }[] = 
   { id: "aem", nome: "Ambulâncias do INEM", nota: "com técnicos de emergência", cor: "var(--cat-4)" },
   { id: "vmer", nome: "Viaturas médicas (VMER)", nota: "com médico e enfermeiro", cor: "var(--cat-1)" },
   { id: "siv", nome: "Suporte imediato de vida (SIV)", nota: "ambulância com enfermeiro", cor: "var(--cat-2)" },
-  { id: "moto", nome: "Motas", nota: "com um técnico, em cidade", cor: "var(--cat-6)" },
+  { id: "moto", nome: "Motociclos", nota: "com um técnico, em cidade", cor: "var(--cat-6)" },
   { id: "tip", nome: "Transporte pediátrico", nota: "entre hospitais, bebés e crianças", cor: "var(--s-el)" },
   { id: "umipe", nome: "Apoio psicológico", nota: "unidades móveis com psicólogos", cor: "var(--s-castanho)" },
   { id: "heli", nome: "Helicópteros", nota: "de emergência médica", cor: "var(--s-oliva)" },

@@ -33,7 +33,7 @@ const pct = (v: number) => `${numero(v, tresCasas(v) ? 3 : 2)} %`;
 
 /** Quando se paga (CIMI, art. 120.º). */
 function pagamento(meses: string[], ano: number): string {
-  if (meses.length === 1) return `Paga-se de uma vez, em maio de ${ano}.`;
+  if (meses.length === 1) return `Pagamento único, em maio de ${ano}.`;
   const lista = meses.length === 2 ? meses.join(" e ") : `${meses.slice(0, -1).join(", ")} e ${meses[meses.length - 1]}`;
   return `Paga-se em ${meses.length === 2 ? "duas" : "três"} prestações, em ${lista} de ${ano}; também se pode pagar tudo em maio.`;
 }
@@ -242,7 +242,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
                 valor={hpp}
                 onMudar={(v) => setHpp(v as "sim" | "nao")}
                 info={<>
-                  «Sim» quando é a morada fiscal de quem lá vive: pode ter a dedução do IMI familiar, se tiver dependentes a cargo
+                  «Sim» quando é a morada fiscal de quem reside no prédio: pode beneficiar da dedução do IMI familiar, se tiver dependentes a cargo
                   {deducoesDoMunicipio ? "" : ` (o município não a aplica em ${ano}, segundo o Portal das Finanças)`}. «Não» numa casa de
                   férias, arrendada, devoluta ou com outro uso: não há dedução do IMI familiar.
                 </>}
@@ -280,7 +280,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
             <p className="sim-aviso">
               {freguesias.length
                 ? <>Escolha a freguesia do prédio: em {anoTaxa}, o município só tem taxas por freguesia.</>
-                : <>Em {anoTaxa}, o município fixou só taxas por freguesia. O simulador guarda-as nos três anos mais recentes; as de {anoTaxa} estão no <a href={url}>Portal das Finanças</a>.</>}
+                : <>Em {anoTaxa}, o município fixou só taxas por freguesia. O simulador inclui as dos três anos mais recentes; as de {anoTaxa} estão no <a href={url}>Portal das Finanças</a>.</>}
             </p>
           ) : estimativa === null ? (
             <p className="sim-frase">Escreva o valor patrimonial tributário para ver a estimativa.</p>
@@ -339,7 +339,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
       </section>
 
       <section className="sim-secao" aria-labelledby="sim-mapa">
-        <h2 id="sim-mapa">Taxas de IMI por concelho<Info rotulo="Como se lê este gráfico"><Ler>Quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos concelhos há em cada intervalo: a coluna mais alta é o valor mais comum.</Ler></Info></h2>
+        <h2 id="sim-mapa">Taxas de IMI por concelho<Info rotulo="Como se lê este gráfico"><Ler>Quanto mais escuro o concelho, maior o valor. No gráfico ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo mostra o número de concelhos em cada intervalo de valores.</Ler></Info></h2>
         <p className="sim-sub">
           A taxa geral dos prédios urbanos que cada município fixou para cada ano. Escolha um concelho no mapa para o usar no
           simulador.
@@ -370,7 +370,7 @@ export function SimuladorImi({ anos, taxas, concelhos, incompleto, fonte, url }:
             descricao: "Taxa geral dos prédios urbanos fixada por cada município.",
             rotuloTotal: () => "",
             nota: ano === incompleto
-              ? `As taxas de ${ano} ainda estão a chegar (${Object.keys(taxas[ano] ?? {}).length} de ${concelhos.length} publicadas): os municípios podem comunicá-las até 31 de dezembro. Alguns fixam taxas diferentes por freguesia.`
+              ? `As taxas de ${ano} ainda estão em publicação (${Object.keys(taxas[ano] ?? {}).length} de ${concelhos.length} publicadas): os municípios podem comunicá-las até 31 de dezembro. Alguns fixam taxas diferentes por freguesia.`
               : "Alguns municípios fixam taxas diferentes por freguesia; o mapa mostra a taxa geral.",
             fonteImagem: "Fonte: Autoridade Tributária e Aduaneira (Portal das Finanças).",
           }}

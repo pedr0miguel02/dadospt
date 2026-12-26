@@ -76,13 +76,13 @@ export default async function Inicio() {
       <Portas />
 
       <section className="inicio-temas" aria-labelledby="temas">
-        <TituloSeccao id="temas" fonte="Lusómetro">Por onde quer começar</TituloSeccao>
+        <TituloSeccao id="temas" fonte="Lusómetro">Páginas principais</TituloSeccao>
         <Temas />
         <p className="inicio-todos"><Link href="/indicadores">Todos os indicadores</Link><Link href="/conjuntura">Conjuntura económica</Link><Link href="/habitacao">Mercado da habitação</Link><Link href="/trabalho">Mercado de trabalho</Link></p>
       </section>
 
       <section className="painel-seccao" aria-labelledby="painel">
-        <TituloSeccao id="painel" fonte="Lusómetro, a partir da fonte oficial de cada indicador" ler={<>Cada traço é um indicador. Para a direita, a verde, os que melhoraram; para a esquerda, a vermelho, os que pioraram; a cinzento, os que ficaram iguais ou que não têm um lado melhor.</>}>O que melhorou e o que piorou</TituloSeccao>
+        <TituloSeccao id="painel" fonte="Lusómetro, a partir da fonte oficial de cada indicador" ler={<>Cada traço é um indicador. À direita, a verde, estão os que melhoraram; à esquerda, a vermelho, os que pioraram; a cinzento, os que não mudaram ou não têm classificação.</>}>Indicadores que melhoraram e pioraram</TituloSeccao>
         <Barometro temas={temas} totais={totalDoTema} />
       </section>
 
@@ -98,7 +98,7 @@ export default async function Inicio() {
               </li>
             ))}
           </ol>
-          <p className="recentes-nota">Data em que os valores de Portugal mudaram no site: um valor novo ou valores revistos pela fonte. <span data-sem-imagem=""><a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem conta nem email.</span>{recolha && ` Última verificação das fontes a ${dataHora(recolha)}.`}</p>
+          <p className="recentes-nota">Data em que os valores de Portugal mudaram no site: um valor novo ou valores revistos pela fonte. <span data-sem-imagem=""><a href="/rss.xml" type="application/rss+xml">Seguir por RSS</a>, num leitor de notícias, sem registo.</span>{recolha && ` Última verificação das fontes a ${dataHora(recolha)}.`}</p>
         </section>
 
         <nav className="inicio-outras" aria-labelledby="outras-formas">
@@ -106,11 +106,11 @@ export default async function Inicio() {
           <Sumario
             classe="sumario-uma"
             itens={[
-              { href: "/calendario/publicacoes", nome: "Calendário de publicações", resumo: "Quando se espera o próximo valor de cada indicador.", icone: "calendario" },
-              { href: "/comparar", nome: "Comparar indicadores", resumo: "Dois indicadores lado a lado, com o mesmo eixo do tempo.", icone: "comparar" },
-              { href: "/semana", nome: "Esta semana em números", resumo: "Os valores novos dos últimos sete dias, com a variação de cada um.", icone: "hoje" },
-              { href: "/fontes#estado", nome: "Estado de atualização", resumo: "Os indicadores em dia e os que esperam o valor seguinte da fonte.", icone: "infograficos" },
-              { href: "/fontes", nome: "Fontes e metodologia", resumo: "De onde vem cada número e como é verificado.", icone: "fontes" },
+              { href: "/calendario/publicacoes", nome: "Calendário de publicações", resumo: "Data prevista do próximo valor de cada indicador.", icone: "calendario" },
+              { href: "/comparar", nome: "Comparar indicadores", resumo: "Dois indicadores no mesmo eixo do tempo.", icone: "comparar" },
+              { href: "/semana", nome: "Valores publicados esta semana", resumo: "Valores novos dos últimos sete dias, com a respetiva variação.", icone: "hoje" },
+              { href: "/fontes#estado", nome: "Estado de atualização", resumo: "Indicadores atualizados e indicadores com valor por publicar.", icone: "infograficos" },
+              { href: "/fontes", nome: "Fontes e metodologia", resumo: "Origem e verificação dos dados.", icone: "fontes" },
             ]}
           />
         </nav>

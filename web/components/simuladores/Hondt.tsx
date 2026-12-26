@@ -240,13 +240,13 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
             opcoes={[{ valor: "circulos", rotulo: "Os 22 círculos" }, { valor: "nacional", rotulo: "Um círculo nacional" }]}
             valor={sistema}
             onMudar={(v) => setSistema(v as Sistema)}
-            info="Hoje, os 230 deputados elegem-se em 22 círculos: os 18 distritos, os Açores, a Madeira, a Europa e Fora da Europa. Com um círculo nacional, os 230 lugares dividem-se pelo método de Hondt com os votos de todo o país."
+            info="Os 230 deputados são eleitos em 22 círculos: os 18 distritos, os Açores, a Madeira, a Europa e Fora da Europa. Com um círculo nacional, os 230 lugares dividem-se pelo método de Hondt com os votos de todo o país."
           />
 
           <fieldset className="hd-grupo">
             <legend className="sim-rotulo">
               Passar votos
-              <Info sobre="passar votos">Em todos os círculos, uma parte dos votos de uma lista passa para outra. Onde a lista de destino não concorreu, os votos ficam onde estavam.</Info>
+              <Info sobre="passar votos">Em todos os círculos, uma parte dos votos de uma lista passa para outra. Onde a lista de destino não concorreu, os votos não são transferidos.</Info>
             </legend>
             {transf.map((t, k) => (
               <div key={k} className="hd-passar">
@@ -258,7 +258,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
                 <ListaPendente rotulo="De" mostrarRotulo={false} opcoes={opcoesForcas} valor={t.de} onMudar={(v) => mudarT(k, { de: v })} />
                 <span className="hd-de">para</span>
                 <ListaPendente rotulo="Para" mostrarRotulo={false} opcoes={opcoesForcas} valor={t.para} onMudar={(v) => mudarT(k, { para: v })} />
-                <button type="button" className="hd-tirar" onClick={() => setTransf((x) => x.filter((_, j) => j !== k))} aria-label="Tirar esta mudança">
+                <button type="button" className="hd-tirar" onClick={() => setTransf((x) => x.filter((_, j) => j !== k))} aria-label="Remover esta alteração">
                   <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
               </div>
@@ -274,7 +274,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
           <fieldset className="hd-grupo">
             <legend className="sim-rotulo">
               Juntar listas
-              <Info sobre="juntar listas">Somar os votos de duas ou mais listas em todos os círculos, como se concorressem juntas. Os eleitores nem sempre se somam assim numa coligação a sério: é só uma conta.</Info>
+              <Info sobre="juntar listas">Somar os votos de duas ou mais listas em todos os círculos, como se concorressem juntas. É apenas um cálculo: numa coligação real, a soma dos votos pode ser diferente.</Info>
             </legend>
             <div className="hd-chips" role="group" aria-label="Listas a juntar">
               {forcas.slice(0, 10).map((f) => (
@@ -315,8 +315,8 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
       </section>
 
       <section className="sim-secao" aria-labelledby="hd-maiorias">
-        <h2 id="hd-maiorias">As maiorias possíveis<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um conjunto de partidos e o comprimento são os deputados que têm juntos. O traço é a maioria, 116: só aparecem os conjuntos que lhe chegam.</Ler></Info></h2>
-        <p className="sim-sub">As combinações de até três listas que somam {MAIORIA} ou mais deputados, sem listas a mais.</p>
+        <h2 id="hd-maiorias">Maiorias possíveis<Info rotulo="Como se lê este gráfico"><Ler>Cada barra é um conjunto de partidos e o comprimento é a soma dos seus deputados. O traço marca a maioria absoluta, 116: a lista inclui apenas os conjuntos que a atingem.</Ler></Info></h2>
+        <p className="sim-sub">Combinações de até três listas que somam {MAIORIA} ou mais deputados, sem listas desnecessárias.</p>
         {maiorias.length ? (
           <ul className="hd-maiorias">
             {maiorias.map((m) => (
@@ -330,14 +330,14 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
               </li>
             ))}
           </ul>
-        ) : <p className="hd-nota">Nenhuma combinação de até três listas chega à maioria.</p>}
+        ) : <p className="hd-nota">Nenhuma combinação de até três listas atinge a maioria.</p>}
       </section>
 
       {sistema === "circulos" ? (
         <>
           <section className="sim-secao" aria-labelledby="hd-circulos">
-            <h2 id="hd-circulos">Círculo a círculo</h2>
-            <p className="sim-sub">Os deputados de cada círculo. Carregue num círculo para ver as contas do método de Hondt.</p>
+            <h2 id="hd-circulos">Resultados por círculo</h2>
+            <p className="sim-sub">Deputados eleitos em cada círculo. Escolha um círculo para ver o cálculo do método de Hondt.</p>
             <ul className="hd-circulos">
               {r.circulos.map((c) => {
                 const ordem = Object.entries(c.dist.mandatos).filter(([, n]) => n > 0).sort((a, b) => ordemEspetro(a[0]) - ordemEspetro(b[0]));
@@ -358,7 +358,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
           </section>
 
           <section className="sim-secao" aria-labelledby="hd-contas">
-            <h2 id="hd-contas">As contas em {circuloSel.nome}</h2>
+            <h2 id="hd-contas">Cálculo em {circuloSel.nome}</h2>
             <p className="sim-sub">
               Os votos de cada lista dividem-se por 1, 2, 3 e assim por diante. Os {circuloSel.lugares} maiores quocientes elegem os{" "}
               {circuloSel.lugares} deputados do círculo; o número pequeno é a ordem em que cada um foi eleito.
@@ -367,7 +367,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
           </section>
         </>
       ) : (
-        <p className="hd-nota">Com um círculo nacional não há contas por círculo: os 230 lugares dividem-se com os votos de todo o país.</p>
+        <p className="hd-nota">Com um círculo nacional não existe cálculo por círculo: os 230 lugares dividem-se com os votos de todo o país.</p>
       )}
     </>
   );
@@ -400,7 +400,7 @@ function Contas({ c, nome, cor, partidos }: { c: { lugares: number; porForca: Re
           </tbody>
         </table>
       </div>
-      <h3 className="hd-sub">Quantos votos faltaram para mais um deputado</h3>
+      <h3 className="hd-sub">Votos em falta para mais um deputado</h3>
       <ul className="hd-faltaram">
         {fora.map(([id, v]) => (
           <li key={id}>

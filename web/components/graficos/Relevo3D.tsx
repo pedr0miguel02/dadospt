@@ -63,16 +63,16 @@ export function Relevo3D({ p }: { p: Piramides }) {
     for (let i = 0; i < N; i++) for (let j = 0; j < G; j++) { const [a, b] = q.p(X(i), Y(j), V[i][j] / max), k = Math.hypot(a - x, b - y) - q.fundo(X(i), Y(j)) * 1.5; if (k < d) { d = k; m = { i, j }; } }
     setEm((v) => (v?.i === m?.i && v?.j === m?.j ? v : m));
   };
-  const { caixa, tela } = useCena3D({ desenhar, apontar }, { roda: -0.62, inclina: 0.52, alto: 0.72, entrada: 2.4 });
+  const { caixa, tela } = useCena3D({ desenhar, apontar }, { roda: -0.62, inclina: 0.52, alto: 0.72, entrada: 2.4, extremos: () => V.flatMap((r, i) => (i % 3 ? [] : r.map((v, j) => [X(i), Y(j), v / max] as [number, number, number]))) });
   const mostra = em ?? { i: auge.i, j: auge.j }, idade = p.grupos[mostra.j].replace("–", " a "), noCaminho = !em;
   return (
     <section className="c3d-seccao" aria-labelledby="mq-relevo">
-      <TituloSeccao id="mq-relevo">O relevo da população, de {a0} a {aN}<Info sobre="este relevo"><Ler>É um terreno em que a altura é o número de pessoas: para um lado andam os anos e para o outro as idades. A linha amarela segue as pessoas que nasceram no mesmo ano, à medida que envelhecem. Arraste para o rodar.</Ler>A altura é o número de pessoas de cada grupo de cinco anos de idade, em cada ano, a 1 de janeiro. As crianças estão de um lado e os mais velhos do outro. Os 85 ou mais ficam de fora, por juntarem várias idades. Arraste para rodar; passe ou toque no relevo para ver o valor.</Info></TituloSeccao>
+      <TituloSeccao id="mq-relevo">População por idade, de {a0} a {aN}<Info sobre="este relevo"><Ler>A altura é o número de pessoas. Num eixo estão os anos e no outro as idades. A linha amarela segue as pessoas nascidas no mesmo período ao longo dos anos. Arraste para rodar.</Ler>A altura é o número de pessoas de cada grupo de cinco anos de idade, em cada ano, a 1 de janeiro. O grupo de 85 ou mais anos não está incluído, por reunir várias idades. Passe o rato ou toque no gráfico para ver o valor.</Info></TituloSeccao>
       <div className="c3d-topo">
-        <p className="c3d-frase" aria-live="polite">Quem nasceu <b>de {ger} a {ger + 4}</b>: eram <b>{mil(primeiro.v)}</b> com {p.grupos[primeiro.j].replace("–", " a ")} anos, em {p.anos[primeiro.i]}, e <b>{mil(ultimo.v)}</b> com {p.grupos[ultimo.j].replace("–", " a ")}, em {p.anos[ultimo.i]}.</p>
+        <p className="c3d-frase" aria-live="polite">Pessoas nascidas <b>de {ger} a {ger + 4}</b>: eram <b>{mil(primeiro.v)}</b> com {p.grupos[primeiro.j].replace("–", " a ")} anos, em {p.anos[primeiro.i]}, e <b>{mil(ultimo.v)}</b> com {p.grupos[ultimo.j].replace("–", " a ")}, em {p.anos[ultimo.i]}.</p>
         <label className="c3d-regua" data-sem-imagem>Seguir uma geração<input type="range" min={0} max={geracoes.length - 1} value={geracoes.indexOf(ger)} onChange={(e) => { setEm(null); setGer(geracoes[Number(e.target.value)]); }} aria-valuetext={`Nascidos de ${ger} a ${ger + 4}`} style={{ "--p": geracoes.indexOf(ger) / (geracoes.length - 1) } as React.CSSProperties} /><span><i>{geracoes[0]}</i><i>{geracoes[geracoes.length - 1] + 4}</i></span></label>
       </div>
-      <div className="c3d c3d-relevo" ref={caixa} role="img" aria-label={`Relevo com a população por idade e por ano. ${`Quem nasceu de ${ger} a ${ger + 4}: ${caminho.map((k) => `${p.anos[k.i]}, ${mil(k.v)}`).join("; ")}`}`}>
+      <div className="c3d c3d-relevo" ref={caixa} role="img" aria-label={`Relevo com a população por idade e por ano. ${`Pessoas nascidas de ${ger} a ${ger + 4}: ${caminho.map((k) => `${p.anos[k.i]}, ${mil(k.v)}`).join("; ")}`}`}>
         <canvas ref={tela} aria-hidden="true" />
         <div className="c3d-etiqueta" ref={etiqueta} aria-hidden="true">{noCaminho ? `O máximo, em ${p.anos[mostra.i]}` : `${p.anos[mostra.i]}, ${idade} anos`}<b>{mil(V[mostra.i][mostra.j])}</b></div>
       </div>

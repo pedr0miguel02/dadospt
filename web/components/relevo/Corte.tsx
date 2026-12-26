@@ -54,16 +54,16 @@ export function Corte() {
   const ponto = (v: number) => rgb(corAltitude(Math.max(1, v)));
   return (
     <section className="rl-corte" aria-labelledby="rl-corte" ref={seccao}>
-      <TituloSeccao id="rl-corte">Corte o país por onde quiser<Info sobre="este corte"><Ler>Puxe os pontos A e B no mapa. O desenho ao lado é o terreno entre os dois, visto de lado: os altos são as serras. A altura está exagerada em relação ao comprimento, para se ver.</Ler>As altitudes são as do modelo europeu Copernicus, em quadrados de 750 metros, e por isso os cumes saem um pouco mais baixos no desenho do que na realidade. Os nomes e as altitudes escritas são os dos vértices geodésicos e dos pontos cotados da Direção-Geral do Território a menos de 2,5 quilómetros da linha. As alturas estão muito aumentadas em relação às distâncias.</Info></TituloSeccao>
+      <TituloSeccao id="rl-corte">Perfil do terreno entre dois pontos<Info sobre="este corte"><Ler>Arraste os pontos A e B no mapa. O gráfico ao lado é o perfil do terreno entre os dois. A altura está ampliada em relação ao comprimento.</Ler>As altitudes são as do modelo europeu Copernicus, em quadrados de 750 metros, e por isso os cumes aparecem um pouco mais baixos do que na realidade. Os nomes e as altitudes escritas são os dos vértices geodésicos e dos pontos cotados da Direção-Geral do Território a menos de 2,5 quilómetros da linha. </Info></TituloSeccao>
       <div className="rl-corte-grelha">
         <div className="rl-corte-mapa">
           <MapaTerreno pais={pais} />
-          <svg ref={mapa} viewBox={`${CAIXA.x} ${CAIXA.y} ${CAIXA.w} ${CAIXA.h}`} role="group" aria-label="Mapa com a linha do corte. Puxe as pontas para a mudar."
+          <svg ref={mapa} viewBox={`${CAIXA.x} ${CAIXA.y} ${CAIXA.w} ${CAIXA.h}`} role="group" aria-label="Mapa com a linha do corte. Arraste os extremos para a mudar."
             onPointerDown={(e) => { const p = doRato(e), k = Math.hypot(p[0] - a[0], p[1] - a[1]) <= Math.hypot(p[0] - b[0], p[1] - b[1]) ? 0 : 1; arrasta.current = k; e.currentTarget.setPointerCapture(e.pointerId); mover(k, p); }}
             onPointerMove={(e) => { if (arrasta.current !== null) mover(arrasta.current, doRato(e)); }} onPointerUp={() => { arrasta.current = null; }} onPointerCancel={() => { arrasta.current = null; }}>
             <line className="rl-fio-fora" x1={a[0]} y1={-a[1]} x2={b[0]} y2={-b[1]} /><line className="rl-fio" x1={a[0]} y1={-a[1]} x2={b[0]} y2={-b[1]} />
             {pEm && <circle className="rl-fio-ponto" cx={pEm[0]} cy={-pEm[1]} r={5} />}
-            {([a, b] as P[]).map((p, k) => <g key={k} className="rl-ponta" transform={`translate(${p[0]} ${-p[1]})`} tabIndex={0} role="button" aria-label={`Ponta ${k ? "B" : "A"} do corte. Use as setas para a mover.`} onKeyDown={tecla(k as 0 | 1)}><circle r={20} fill="transparent" /><circle r={11} /><text textAnchor="middle" y={5}>{k ? "B" : "A"}</text></g>)}
+            {([a, b] as P[]).map((p, k) => <g key={k} className="rl-ponta" transform={`translate(${p[0]} ${-p[1]})`} tabIndex={0} role="button" aria-label={`Extremo ${k ? "B" : "A"} do corte. Use as setas para a mover.`} onKeyDown={tecla(k as 0 | 1)}><circle r={20} fill="transparent" /><circle r={11} /><text textAnchor="middle" y={5}>{k ? "B" : "A"}</text></g>)}
           </svg>
         </div>
         <div className="rl-corte-perfil">

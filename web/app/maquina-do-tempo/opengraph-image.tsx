@@ -1,10 +1,10 @@
 import { cartao, TAMANHO } from "@/lib/og/cartao";
 
-export const alt = "Máquina do tempo, no Lusómetro";
+export const alt = "Portugal desde 1960, no Lusómetro";
 export const size = TAMANHO;
 export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Lusómetro", titulo: "Máquina do tempo", subtitulo: "Portugal num ano à escolha, desde 1960, ao lado dos valores de hoje." });
+  return cartao({ rotulo: "Lusómetro", titulo: "Portugal desde 1960", subtitulo: "Dados de um ano à escolha, desde 1960, comparados com os atuais." });
 }

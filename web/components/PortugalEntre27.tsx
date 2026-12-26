@@ -146,7 +146,7 @@ export function PortugalEntre27({ linhas, titulo = "Portugal entre os 27" }: { l
   return (
     <figure ref={raiz} className="ue27" aria-labelledby="ue27-titulo" data-fase={fase}>
       <div className="ue27-cabeca">
-        <TituloSeccao id="ue27-titulo" className="ue27-titulo" ler={<>Cada linha é um indicador e cada ponto um país, do pior valor, à esquerda, para o melhor, à direita. O ponto azul é Portugal e a marca é a média da União Europeia.</>}>{titulo}</TituloSeccao>
+        <TituloSeccao id="ue27-titulo" className="ue27-titulo" ler={<>Cada linha é um indicador e cada ponto é um país. Os valores vão do pior, à esquerda, para o melhor, à direita. O ponto azul é Portugal e a marca vertical é a média da União Europeia.</>}>{titulo}</TituloSeccao>
         <p className="ue27-legenda" aria-hidden="true">
           <span><i className="ue27-chave-pt" />Portugal</span>
           <span><i className="ue27-chave-ponto" />Outro Estado-{"\u2060"}membro</span>

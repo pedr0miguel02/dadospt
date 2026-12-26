@@ -83,7 +83,7 @@ export function MudancaHora({ anos }: { anos: number[] }) {
 
       <section aria-labelledby="cal-hora-lista" className="cal-seccao">
         <TituloSeccao base="" id="cal-hora-lista">
-          De {anos[0]} a {anos[anos.length - 1]}
+          Mudanças da hora de {anos[0]} a {anos[anos.length - 1]}
           <Info sobre="a hora da mudança">Sempre num domingo, à 01:00 no continente e na Madeira para começar a hora de verão (às 02:00 para acabar) e uma hora antes nos Açores.</Info>
         </TituloSeccao>
         <ol className="cal-anos">

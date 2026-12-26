@@ -21,8 +21,8 @@ import { cartaoSemana } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Esta semana em números",
-  description: "Os valores novos dos indicadores oficiais sobre Portugal nos últimos sete dias, com a variação e a evolução de cada um, e o que se espera na semana seguinte.",
+  title: "Valores publicados esta semana",
+  description: "Valores dos indicadores oficiais sobre Portugal publicados nos últimos sete dias, com a variação e a evolução de cada um, e publicações previstas para a semana seguinte.",
   alternates: { canonical: "/semana" },
 };
 
@@ -37,8 +37,8 @@ type Novo = { r: Resumo; visto: string; estado: ReturnType<typeof estadoDe> };
 type Seguinte = { slug: string; nome: string; tema: string; fonte: string; data: string; periodo: string };
 
 const ORDEM_ESTADO = { melhorou: 0, estavel: 1, neutro: 2, piorou: 3 } as const;
-const LEGENDA = { melhorou: "Melhorou", piorou: "Piorou", estavel: "Estável", neutro: "Sem juízo" } as const;
-const NOME_ESTADO = { melhorou: "melhorou", piorou: "piorou", estavel: "estável", neutro: "sem juízo de melhor ou pior" } as const;
+const LEGENDA = { melhorou: "Melhorou", piorou: "Piorou", estavel: "Estável", neutro: "Sem classificação" } as const;
+const NOME_ESTADO = { melhorou: "melhorou", piorou: "piorou", estavel: "estável", neutro: "sem classificação de favorável ou desfavorável" } as const;
 
 /** "5 a 11 de dezembro de 2026" (ou "28 de novembro a 4 de dezembro de 2026", ou com anos diferentes). */
 function intervalo(a: string, b: string): string {
@@ -90,7 +90,7 @@ export default function Semana() {
   const porTema = TEMAS.map((t) => ({ tema: t, itens: novos.filter((n) => n.r.tema === t.id && !emDestaque.has(n.r.slug)) })).filter((g) => g.itens.length);
   const fontes = new Set(novos.map((n) => n.r.fonte.split(" / ")[0]));
 
-  // A semana em azulejos: um quadrado por valor novo, no dia em que entrou no site
+  // A semana em azulejos: um quadrado por valor novo, no dia em que foi publicado no site
   const dias = Array.from({ length: 7 }, (_, k) => somar(inicio, k));
   const porDia = dias.map((d) => novos.filter((n) => n.visto === d).sort((a, b) => ORDEM_ESTADO[a.estado] - ORDEM_ESTADO[b.estado]));
   const contagem = { melhorou: 0, piorou: 0, estavel: 0, neutro: 0 };
@@ -115,12 +115,12 @@ export default function Semana() {
         </div>
         <header className="tema-cabeca semana-cabeca">
           <IconeTema tema="semana" tamanho={72} classe="tema-icone" />
-          <h1>Esta semana em números</h1>
+          <h1>Valores publicados esta semana</h1>
           <p className="tema-resumo">
             {novos.length === 0
-              ? <>Nos últimos sete dias, de {intervalo(inicio, hoje)}, não entraram valores novos no Lusómetro.</>
+              ? <>Nos últimos sete dias, de {intervalo(inicio, hoje)}, não foram publicados valores novos.</>
               : <>
-                  {novos.length === 1 ? "O valor novo que entrou" : `Os ${novos.length} valores novos que entraram`} no Lusómetro nos últimos
+                  {novos.length === 1 ? "O valor novo publicado" : `Os ${novos.length} valores novos publicados`} no Lusómetro nos últimos
                   sete dias, de {intervalo(inicio, hoje)}, {fontes.size === 1 ? `publicados pelo ${[...fontes][0]}` : `de ${fontes.size} fontes oficiais`}, com
                   a variação e a evolução de cada um.
                 </>}
@@ -154,7 +154,7 @@ export default function Semana() {
               ))}
             </ol>
             <figcaption id="semana-mosaico-legenda" className="semana-legenda">
-              <span>Cada quadrado é um valor novo, no dia em que entrou no site.</span>
+              <span>Cada quadrado é um valor novo, no dia em que foi publicado no site.</span>
               <span className="semana-legenda-itens">
                 {(["melhorou", "piorou", "estavel", "neutro"] as const).filter((e) => contagem[e]).map((e) => (
                   <span key={e}><i className="semana-azulejo" data-estado={e} aria-hidden="true" />{LEGENDA[e]}: {contagem[e]}</span>
@@ -166,7 +166,7 @@ export default function Semana() {
 
         {destaques.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-destaques">
-            <TituloSeccao id="semana-destaques" ler={<>O cartão mostra o valor mais recente e quanto mudou, e a linha mostra os últimos anos. «Melhorou» e «piorou» dizem se a mudança é boa ou má, e não se o número subiu ou desceu.</>}>Em destaque</TituloSeccao>
+            <TituloSeccao id="semana-destaques" ler={<>O cartão mostra o valor mais recente e a variação, e a linha mostra os últimos anos. «Melhorou» e «piorou» indicam se a variação é favorável ou desfavorável.</>}>Em destaque</TituloSeccao>
             <ol className="momento-grelha semana-destaques">
               {destaques.map((n, j) => (
                 <li key={n.r.slug}>
@@ -181,7 +181,7 @@ export default function Semana() {
                       variacao={n.r.variacao}
                       fonte={n.r.fonte}
                       ordem={j}
-                      linha={<Sparkline serie={n.r.serie} largura={360} altura={56} classe="momento-linha" desenhar />}
+                      linha={<Sparkline serie={n.r.serie} largura={360} altura={56} classe="momento-linha" />}
                     />
                   </Link>
                 </li>
@@ -193,8 +193,8 @@ export default function Semana() {
         {recordes.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-recordes">
             <TituloSeccao id="semana-recordes">
-              Há quanto tempo não se via
-              <Info sobre="estas frases">Os valores novos da semana que há dois anos ou mais não eram tão altos ou tão baixos, comparados com a própria série. Escrito automaticamente; as séries com quebras de método não entram.</Info>
+              Valores mais altos ou mais baixos em vários anos
+              <Info sobre="estas frases">Valores novos da semana que são os mais altos ou os mais baixos da própria série em, pelo menos, dois anos. Texto gerado automaticamente, sem as séries com alterações de método.</Info>
             </TituloSeccao>
             <Analise itens={recordes.map((x) => ({ destaque: x.destaque, texto: x.texto }))} />
           </section>
@@ -202,7 +202,7 @@ export default function Semana() {
 
         {porTema.length > 0 && (
           <section className="semana-seccao" aria-labelledby="semana-todos">
-            <TituloSeccao id="semana-todos">{destaques.length ? "Os outros valores novos" : "Os valores novos"}</TituloSeccao>
+            <TituloSeccao id="semana-todos">{destaques.length ? "Outros valores novos" : "Valores novos"}</TituloSeccao>
             {/* Uma grelha só, por ordem de tema, com o tema por cima de cada cartão: sem linhas a meio por preencher */}
             <ul className="cartoes semana-cartoes">
               {porTema.flatMap(({ tema, itens }) => itens.map((n, k) => (
@@ -258,7 +258,7 @@ export default function Semana() {
           )}
           <p className="semana-nota">
             <Link href="/calendario/publicacoes">Calendário de publicações completo</Link>. Os indicadores diários (o câmbio do euro e
-            as taxas do BCE) não entram nesta página: têm valores novos todos os dias úteis.{" "}
+            as taxas do BCE) não estão incluídos nesta página, porque têm valores novos todos os dias úteis.{" "}
             <a href="/rss.xml" type="application/rss+xml">Seguir as atualizações por RSS</a>.
           </p>
         </section>

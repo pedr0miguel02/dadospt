@@ -28,11 +28,11 @@ export function analiseTurismo(d: DadosTurismo, nomes: Record<string, string>): 
   const soma = (l: (number | null)[]) => l.reduce<number>((s, x) => s + (x ?? 0), 0), con = Object.entries(d.concelhos).filter(([c]) => nomes[c]).map(([c, l]) => ({ c, n: soma(l) })).sort((a, b) => b.n - a.n), cinco = con.slice(0, 5).reduce((s, x) => s + x.n, 0);
   const us = v("US"), us0 = v("US", 0), ano = Math.max(...d.meses.map((m) => Number(m.slice(0, 4))).filter((a) => d.meses.includes(`${a}-12`))), i0 = d.mesesPais.indexOf(`${ano}-01`), doze = Array.from({ length: 12 }, (_, i) => d.residentes[i0 + i] + d.estrangeiros[i0 + i]), mx = doze.indexOf(Math.max(...doze)), mn = doze.indexOf(Math.min(...doze)), w = d.viagens, z = w.anos.length - 1, es = w.destinos.ES?.[z] ?? 0;
   return [
-    { destaque: grande(t), texto: `De noites foram dormidas em ${d.anos[u]} nos estabelecimentos turísticos, o dobro de ${num(d.total[0] / 1e6)} milhões em ${d.anos[0]}.`.replace("o dobro de", t / d.total[0] >= 1.95 && t / d.total[0] <= 2.1 ? "o dobro das" : "contra") },
-    { destaque: pct((fora(u) / t) * 100), texto: `Destas noites foram de estrangeiros. Os que mais dormem cá vivem ${maior.p[0] === "GB" ? "no Reino Unido" : `em ${maior.p[1]}`}: ${grande(maior.n)} de noites.` },
-    { destaque: `${num(us / us0, 1)} vezes mais`, texto: `Noites de residentes nos Estados Unidos em ${d.anos[u]} do que em ${d.anos[0]}: passaram de ${grande(us0)} para ${grande(us)}.` },
-    { destaque: pct((cinco / t) * 100), texto: `Das noites concentram-se em cinco concelhos: ${con.slice(0, 5).map((x) => nomes[x.c]).join(", ").replace(/, ([^,]+)$/, " e $1")}.` },
-    { destaque: MESES[mx].charAt(0).toUpperCase() + MESES[mx].slice(1), texto: `É o mês mais cheio: em ${ano} teve ${num(doze[mx] / doze[mn], 1)} vezes as noites de ${MESES[mn]}. O último mês conhecido é ${mesLongo(d.meses[d.meses.length - 1])}.` },
-    { destaque: pct((es / w.fora[z]) * 100), texto: `Das viagens dos portugueses ao estrangeiro em ${w.anos[z]} foram a Espanha. Em cada dez viagens, ${num((w.dentro[z] / (w.dentro[z] + w.fora[z])) * 10, 1)} não saíram do país.` },
+    { destaque: grande(t), texto: `De dormidas em ${d.anos[u]} nos estabelecimentos turísticos, o dobro de ${num(d.total[0] / 1e6)} milhões em ${d.anos[0]}.`.replace("o dobro de", t / d.total[0] >= 1.95 && t / d.total[0] <= 2.1 ? "o dobro dos" : "em comparação com") },
+    { destaque: pct((fora(u) / t) * 100), texto: `Das dormidas foram de residentes no estrangeiro. O maior grupo reside ${maior.p[0] === "GB" ? "no Reino Unido" : `em ${maior.p[1]}`}: ${grande(maior.n)} de dormidas.` },
+    { destaque: `× ${num(us / us0, 1)}`, texto: `Aumento das dormidas de residentes nos **Estados Unidos** entre ${d.anos[0]} e ${d.anos[u]}: de ${grande(us0)} para ${grande(us)}.` },
+    { destaque: pct((cinco / t) * 100), texto: `Das dormidas foram em cinco concelhos: ${con.slice(0, 5).map((x) => nomes[x.c]).join(", ").replace(/, ([^,]+)$/, " e $1")}.` },
+    { destaque: MESES[mx].charAt(0).toUpperCase() + MESES[mx].slice(1), texto: `Mês com mais dormidas: em ${ano} teve ${num(doze[mx] / doze[mn], 1)} vezes o número de ${MESES[mn]}. O último mês publicado é ${mesLongo(d.meses[d.meses.length - 1])}.` },
+    { destaque: pct((es / w.fora[z]) * 100), texto: `Das viagens dos portugueses ao estrangeiro em ${w.anos[z]} foram a Espanha. Em cada dez viagens, ${num((w.dentro[z] / (w.dentro[z] + w.fora[z])) * 10, 1)} foram dentro do país.` },
   ];
 }

@@ -16,8 +16,8 @@ import "../parlamento/parlamento.css";
 import "./tribunais.css";
 
 export const metadata: Metadata = {
-  title: "Os tribunais: processos à espera, quanto demoram e quem lá trabalha",
-  description: "Os processos que entram, esperam e acabam nos tribunais judiciais desde 1990, quanto demoram em média em cada comarca e quantas mulheres são juízas, com dados oficiais do INE e da Justiça.",
+  title: "Tribunais: processos pendentes, duração e pessoal",
+  description: "Processos entrados, pendentes e findos nos tribunais judiciais desde 1990, duração média em cada comarca e percentagem de juízas. Dados do INE e do Ministério da Justiça.",
   alternates: { canonical: "/tribunais" },
 };
 
@@ -36,12 +36,12 @@ export default function PaginaTribunais() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="tribunais" tamanho={72} classe="tema-icone" />
-          <h1>O tempo da justiça</h1>
-          <p className="tema-resumo">Quantos processos entram e acabam nos tribunais judiciais, quantos ficam à espera, quanto demoram em cada comarca e quem lá trabalha.</p>
+          <h1>Tribunais</h1>
+          <p className="tema-resumo">Processos entrados, pendentes e findos nos tribunais judiciais, duração média em cada comarca e número de magistrados e funcionários.</p>
         </header>
         <Tribunais d={d} />
         <section className="parlamento-seccao" aria-labelledby="trb-analise">
-          <TituloSeccao id="trb-analise">Em resumo<Info sobre="esta análise">Frases escritas automaticamente a partir dos dados, com regras fixas.</Info></TituloSeccao>
+          <TituloSeccao id="trb-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos dados, com regras fixas.</Info></TituloSeccao>
           <Analise itens={analiseTribunais(d)} />
           <p className="parlamento-nota">Fonte: INE, com dados da Direção-Geral da Política de Justiça.</p>
         </section>

@@ -78,7 +78,7 @@ async function doINE(url: URL, freq: Frequencia, sinal?: AbortSignal): Promise<L
   const dados = o.Dados as Record<string, Record<string, unknown>[]> | undefined;
   const r: Lido[] = [];
   for (const [rotulo, registos] of Object.entries(dados ?? {})) {
-    // A ligação abre uma só série: mais de uma linha quer dizer que falta uma escolha; não se usa.
+    // A ligação abre uma só série: mais de uma linha significa que falta uma escolha; não se usa.
     if (!registos || registos.length !== 1) continue;
     const reg = registos[0];
     const p = periodoDaFonte(rotulo, freq);

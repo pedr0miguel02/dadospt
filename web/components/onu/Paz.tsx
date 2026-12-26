@@ -1,6 +1,6 @@
 "use client";
 
-/** Os capacetes azuis portugueses, mês a mês desde 1992: um capacete por cada dez pessoas, juntos por país da missão, e por baixo a linha do tempo que os muda. */
+/** Portugueses em missões de paz, mês a mês desde 1992: um capacete por cada dez pessoas, juntos por país da missão, e por baixo a linha do tempo que os muda. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Info, Ler } from "@/components/Info";
@@ -19,8 +19,8 @@ export function Paz({ dados, mortes, fonte }: { dados: PazDados; mortes: number;
   const ultimo = grupos.map((g) => ({ em: g.em, v: g.valores[fim] })).sort((a, b) => b.v - a.v)[0], forte = grupos.map((g) => ({ em: g.em, v: g.valores[pico] })).sort((a, b) => b.v - a.v)[0];
   return (
     <section className="ou-paz" aria-labelledby="paz">
-      <TituloSeccao id="paz">Os capacetes azuis portugueses<Info sobre="estes números"><Ler>A altura da mancha é o número de portugueses em missão em cada mês, e a cor é a missão. Cada capacete vale dez pessoas do mês escolhido.</Ler>São os militares e polícias portugueses em missões de paz da ONU, contados pela organização no fim de cada mês. Não entram as missões da NATO nem as da União Europeia, onde também há portugueses.</Info></TituloSeccao>
-      <p className="org-abre">Em {extenso(meses[fim])} eram {n(totais[fim])}, {ultimo.v / totais[fim] > 0.8 ? "quase todos" : "a maioria"} {ultimo.em}. Cada capacete são dez pessoas. O máximo foi em {extenso(meses[pico])}: {n(totais[pico])}, sobretudo {forte.em}. Morreram {mortes} portugueses ao serviço destas missões.</p>
+      <TituloSeccao id="paz">Portugueses em missões de paz<Info sobre="estes números"><Ler>A altura da área é o número de portugueses em missão em cada mês e a cor indica a missão. Cada capacete representa dez pessoas no mês escolhido.</Ler>São os militares e polícias portugueses em missões de paz da ONU, contados pela organização no fim de cada mês. Não inclui as missões da NATO nem as da União Europeia, em que também participam portugueses.</Info></TituloSeccao>
+      <p className="org-abre">Em {extenso(meses[fim])} eram {n(totais[fim])}, {ultimo.v / totais[fim] > 0.8 ? "quase todos" : "a maioria"} {ultimo.em}. Cada capacete representa dez pessoas. O máximo foi em {extenso(meses[pico])}: {n(totais[pico])}, sobretudo {forte.em}. Morreram {mortes} portugueses ao serviço destas missões.</p>
       <svg width="0" height="0" className="ou-molde" aria-hidden="true"><symbol id="capacete" viewBox="0 0 34 26"><path d="M17 1.5C8.2 1.5 3.4 7.6 3 15.2c0 .9.5 1.4 1.4 1.5 8.2.9 17 .9 25.2 0 .9-.1 1.4-.6 1.4-1.5C30.6 7.6 25.8 1.5 17 1.5z" fill="#4b92ea" /><path d="M8.2 12.6C9 7.700 12.200 4.600 16 4" fill="none" stroke="#cfe3ff" strokeWidth="2" strokeLinecap="round" /><path d="M1.600 18.300c0-1 .8-1.700 1.800-1.500 8.800 1.300 18.400 1.300 27.200 0 1-.2 1.800.5 1.800 1.500 0 .8-.5 1.400-1.300 1.600-9 1.800-19.200 1.800-28.200 0-.8-.2-1.300-.8-1.300-1.600z" fill="#1f63c4" /><path d="M7.800 21.300c2.500 3 5.600 4.300 9.200 4.300s6.700-1.300 9.200-4.300" fill="none" stroke="#0b2257" strokeWidth="1.500" strokeLinecap="round" /></symbol></svg>
       <div className="ou-paz-tempo">
       <div className="ou-area" ref={caixa} role="slider" tabIndex={0} aria-label="Percorrer os meses" aria-valuemin={0} aria-valuemax={fim} aria-valuenow={k} aria-valuetext={`${extenso(meses[k])}: ${n(totais[k])}`} data-visto={visto ? "" : undefined}

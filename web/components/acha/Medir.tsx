@@ -48,7 +48,7 @@ export function Ano({ p, r, dar }: Props<PAno>) {
     <>
       <p className="aq-valor"><b>{Math.round(r ? certo : v)}</b></p>
       <Fita ano min={p.min} max={p.max} passo={1} valor={v} mudar={(x) => { setV(x); setTocou(true); }} certo={r ? p.valor : null} casas={0} preso={!!r} rotulo={p.pergunta} />
-      {r ? <p className="aq-disse">{erro ? `Disse ${v}, a ${erro} ${erro === 1 ? "ano" : "anos"}` : `Disse ${v}`}</p> : <button type="button" className="aq-botao" disabled={!tocou} onClick={() => dar({ pontos: erro === 0 ? 100 : pontuar(erro / (p.max - p.min), 0, 0.4) - 5, disse: String(v), era: String(p.valor) })}>{tocou ? "Foi neste ano" : "Deslize a régua"}</button>}
+      {r ? <p className="aq-disse">{erro ? `Disse ${v}, a ${erro} ${erro === 1 ? "ano" : "anos"}` : `Disse ${v}`}</p> : <button type="button" className="aq-botao" disabled={!tocou} onClick={() => dar({ pontos: erro === 0 ? 100 : pontuar(erro / (p.max - p.min), 0, 0.4) - 5, disse: String(v), era: String(p.valor) })}>{tocou ? "Ano certo" : "Deslize a régua"}</button>}
     </>
   );
 }
@@ -70,7 +70,7 @@ export function Gente({ p, r, dar }: Props<PGente>) {
         </svg>
         <input type="range" min={0} max={100} value={v} disabled={!!r} aria-label={p.pergunta} onChange={(e) => setV(Number(e.target.value))} />
       </div>
-      {r ? <p className="aq-disse">Pintou {v}. A linha marca até onde foi.</p> : <button type="button" className="aq-botao" disabled={!v} onClick={() => dar({ pontos: pontuar(Math.abs(v - p.valor), 1.5, 34), disse: `${v} em cada 100`, era: numero(p.valor, p.casas) })}>{v ? "São estas" : "Passe o dedo para pintar"}</button>}
+      {r ? <p className="aq-disse">Pintou {v}. A linha marca até onde foi.</p> : <button type="button" className="aq-botao" disabled={!v} onClick={() => dar({ pontos: pontuar(Math.abs(v - p.valor), 1.5, 34), disse: `${v} em cada 100`, era: numero(p.valor, p.casas) })}>{v ? "Resposta certa" : "Passe o dedo para pintar"}</button>}
     </>
   );
 }

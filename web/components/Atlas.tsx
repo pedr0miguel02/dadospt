@@ -160,18 +160,18 @@ export function Atlas({ indicadores, concelhos, x0, y0, z0 }: { indicadores: Ind
   const ordenados = [...pontos].sort((a, b) => (a.c.codigo === ativo ? 1 : b.c.codigo === ativo ? -1 : 0));
   return (
     <section className="atlas" aria-labelledby="atlas-cruzar">
-      {ideias.length > 0 && <p className="atlas-ideias" data-sem-imagem><span>Para começar</span>{ideias.map(([n, a, b, c]) => <button key={n} type="button" aria-pressed={ix === a && iy === b} onClick={() => { setIx(a); setIy(b); setIz(c); }}>{n}</button>)}</p>}
-      <TituloSeccao id="atlas-cruzar">{IX.nome} e {minuscula(IY.nome)}{juntos === null ? "" : juntos >= 0.6 ? ": costumam subir juntos" : juntos >= 0.3 ? ": sobem juntos, mas com muitas exceções" : juntos <= -0.6 ? ": quando um sobe, o outro costuma descer" : juntos <= -0.3 ? ": quando um sobe, o outro tende a descer" : ": um diz pouco sobre o outro"}
-        <Info sobre="este gráfico"><Ler>Cada ponto é um concelho. Para a direita, os que têm mais de uma coisa; para cima, os que têm mais da outra. Se os pontos sobem todos da esquerda para a direita, as duas andam juntas; se estão espalhados, não há ligação. As linhas a tracejado são o valor do meio de cada uma.</Ler>Cada ponto é um concelho. A frase compara a ordem dos concelhos nos dois indicadores (correlação de Spearman): «costumam» quando é quase sempre assim, «tendem» ou «com muitas exceções» quando é só uma tendência. Andarem juntos não quer dizer que um seja a causa do outro. As linhas a tracejado marcam o concelho do meio em cada eixo.</Info></TituloSeccao>
+      {ideias.length > 0 && <p className="atlas-ideias" data-sem-imagem><span>Exemplos</span>{ideias.map(([n, a, b, c]) => <button key={n} type="button" aria-pressed={ix === a && iy === b} onClick={() => { setIx(a); setIy(b); setIz(c); }}>{n}</button>)}</p>}
+      <TituloSeccao id="atlas-cruzar">{IX.nome} e {minuscula(IY.nome)}{juntos === null ? "" : juntos >= 0.6 ? ": relação positiva forte" : juntos >= 0.3 ? ": relação positiva moderada" : juntos <= -0.6 ? ": relação negativa forte" : juntos <= -0.3 ? ": relação negativa moderada" : ": sem relação clara"}
+        <Info sobre="este gráfico"><Ler>Cada ponto é um concelho. Quanto mais à direita, maior o valor do primeiro indicador; quanto mais acima, maior o valor do segundo. Se os pontos sobem da esquerda para a direita, os dois indicadores aumentam em conjunto. Se descem, um diminui quando o outro aumenta. Se estão dispersos, não há relação. As linhas a tracejado marcam o valor mediano de cada indicador.</Ler>O título resume a relação entre a ordem dos concelhos nos dois indicadores (correlação de Spearman). Positiva: os concelhos com valores altos num indicador tendem a ter valores altos no outro. Negativa: tendem a ter valores baixos no outro. Forte significa poucas exceções; moderada, muitas. Uma relação entre dois indicadores não significa que um seja a causa do outro.</Info></TituloSeccao>
       <div className="atlas-modo" data-sem-imagem><Seletor legenda="Desenho" valor={tres ? "3" : "2"} onMudar={(v) => { setTres(v === "3"); setSobre(null); }} opcoes={[{ valor: "2", rotulo: "Dois indicadores" }, { valor: "3", rotulo: "Três, em 3D" }]} /></div>
       <div className={`atlas-escolhas${tres ? " tres" : ""}`} data-sem-imagem>
-        <ListaPendente rotulo="Na horizontal" opcoes={opcoes} valor={ix} onMudar={setIx} procurar />
+        <ListaPendente rotulo="Eixo horizontal" opcoes={opcoes} valor={ix} onMudar={setIx} procurar />
         <button type="button" className="atlas-trocar" onClick={() => { setIx(iy); setIy(ix); }} aria-label="Trocar os eixos"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 6h12M11 2.500 14.500 6 11 9.500M15.500 12h-12M7 8.500 3.500 12 7 15.500" fill="none" stroke="currentColor" strokeWidth="1.700" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-        <ListaPendente rotulo={tres ? "Em profundidade" : "Na vertical"} opcoes={opcoes} valor={iy} onMudar={setIy} procurar />
-        {tres && <ListaPendente rotulo="Na altura" opcoes={opcoes} valor={iz} onMudar={setIz} procurar />}
+        <ListaPendente rotulo={tres ? "Eixo da profundidade" : "Eixo vertical"} opcoes={opcoes} valor={iy} onMudar={setIy} procurar />
+        {tres && <ListaPendente rotulo="Eixo da altura" opcoes={opcoes} valor={iz} onMudar={setIz} procurar />}
       </div>
       {tres && (pontos3.length > 0 ? <Nuvem3D key={`${ix}${iy}${iz}`} pontos={pontos3} eixos={[{ nome: IX.nome, formatar: curto }, { nome: IY.nome, formatar: curto }, { nome: IZ.nome, formatar: fmtZ }]} ativo={ativo} aoAtivar={setSobre} aoTocar={setDestaque} rotulo={`Concelhos por ${IX.nome}, ${IY.nome} e ${IZ.nome} (na altura)`} /> : <div className="c3d" />)}
-      {tres && <p className="atlas-eixos3"><span>No chão, um lado: <b>{IX.nome}</b></span><span>O outro lado: <b>{IY.nome}</b></span><span>Altura: <b>{IZ.nome}</b></span></p>}
+      {tres && <p className="atlas-eixos3"><span>Primeiro eixo da base: <b>{IX.nome}</b></span><span>Segundo eixo da base: <b>{IY.nome}</b></span><span>Altura: <b>{IZ.nome}</b></span></p>}
       <div ref={caixa} className="atlas-grafico" hidden={tres}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -217,9 +217,9 @@ export function Atlas({ indicadores, concelhos, x0, y0, z0 }: { indicadores: Ind
             <b>{pa.c.nome}</b>{REGIOES[pa.c.distrito] ? ` (${REGIOES[pa.c.distrito]})` : ""}: {minuscula(IX.nome)} <b>{fmtX(pa.x)}</b>; {minuscula(IY.nome)} <b>{fmtY(pa.y)}</b>{tres && sz?.valores[pa.c.codigo] !== undefined ? <>; {minuscula(IZ.nome)} <b>{fmtZ(sz.valores[pa.c.codigo])}</b></> : null}.{" "}
             <Link href={`/concelhos/${pa.c.slug}`}>Abrir o concelho</Link>
           </p>
-        ) : <p className="atlas-ajuda">{sx && sy ? `${tres ? pontos3.length : pontos.length} concelhos com ${tres ? "os três" : "os dois"} valores. Passe ou toque num ponto${tres ? "; arraste para rodar" : ""}.` : "A carregar os valores…"}</p>}
+        ) : <p className="atlas-ajuda">{sx && sy ? `${tres ? pontos3.length : pontos.length} concelhos com ${tres ? "os três" : "os dois"} valores. Passe o rato ou toque num ponto${tres ? "; arraste para rodar" : ""}.` : "A carregar os valores…"}</p>}
       </div>
-      <p className="atlas-regioes" data-sem-imagem role="group" aria-label="Acender uma região">{NUTS2.map(([c, n]) => <button key={c} type="button" aria-pressed={regiao === c} onClick={() => setRegiao(regiao === c ? "" : c)}>{n}</button>)}</p>
+      <p className="atlas-regioes" data-sem-imagem role="group" aria-label="Destacar uma região">{NUTS2.map(([c, n]) => <button key={c} type="button" aria-pressed={regiao === c} onClick={() => setRegiao(regiao === c ? "" : c)}>{n}</button>)}</p>
       <div className="atlas-opcoes" data-sem-imagem>
         <ListaPendente rotulo="Destacar" opcoes={concelhos.map((c) => ({ valor: c.codigo, rotulo: c.nome }))} valor={destaque} onMudar={setDestaque} procurar vazio="um concelho" />
         {!tres && podeLog && <label className="atlas-log"><input type="checkbox" checked={usarLog} onChange={(e) => setLog(e.target.checked)} />Escala logarítmica</label>}

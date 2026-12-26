@@ -65,7 +65,7 @@
 [data-motivo="antecipada-fs"] { --smt: #a33a22; } [data-motivo="antecipada"] { --smt: #d0793f; } [data-motivo="longa"], [data-motivo="normal"] { --smt: #6d8ae0; } [data-motivo="bonificada"] { --smt: #1764f2; }
 .smt-reforma > svg path { fill: var(--smt); } .smt-grelha line { stroke: var(--grelha); }
 .smt-cursor line { stroke: var(--tinta); stroke-width: 2; } .smt-cursor circle { fill: var(--superficie); stroke: var(--tinta); stroke-width: 3; }
-.smt-tabela-idades { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.smt-tabela-idades { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 0 22px; margin: 0; padding: 0; list-style: none; }
 .smt-tabela-idades li { display: grid; gap: 1px; padding: 11px 0; border-top: 1px solid var(--linha); font-variant-numeric: tabular-nums; } .smt-tabela-idades span { font-size: 0.88rem; color: var(--tinta-3); } .smt-tabela-idades strong { font-weight: 600; }
 :root[data-theme="dark"] [data-parte="fica"] { --smt: #5a74dd; } :root[data-theme="dark"] [data-parte="ss"] { --smt: #b9692c; } :root[data-theme="dark"] [data-parte="irs"] { --smt: #a34569; }
 @media (prefers-reduced-motion: reduce) { .smt-tempo li::before { animation: none; } }

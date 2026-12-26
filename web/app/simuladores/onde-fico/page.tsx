@@ -13,15 +13,15 @@ import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
-  title: "Onde fico eu? O seu lugar na distribuição do rendimento",
-  description: "Em que decil do rendimento está o seu agregado familiar em Portugal, com os limites oficiais do Eurostat (inquérito às condições de vida e rendimento).",
+  title: "Rendimento do agregado comparado com o do país: simulador",
+  description: "Posição do seu agregado familiar na distribuição do rendimento em Portugal, com os limites oficiais dos decis publicados pelo Eurostat.",
   alternates: { canonical: "/simuladores/onde-fico" },
 };
 
 const URL_TABELA = "https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table?lang=en";
 
 export default function OndeFico() {
-  const cartao = { titulo: "Onde fico eu? O decil de rendimento em Portugal", endereco: "lusometro.pt/simuladores/onde-fico", ficheiro: "simulador-onde-fico" };
+  const cartao = { titulo: "Decil de rendimento em Portugal", endereco: "lusometro.pt/simuladores/onde-fico", ficheiro: "simulador-onde-fico" };
   const dados = dadosDecis();
   if (!dados) notFound();
   const ultimo = dados.anos[dados.anos.length - 1];
@@ -38,17 +38,14 @@ export default function OndeFico() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="decis" tamanho={72} classe="tema-icone" />
-          <h1>Onde fico eu?</h1>
-          <p className="tema-resumo">
-            Em que parte da distribuição do rendimento está o seu agregado familiar? Escreva o que entra em casa e quem lá vive: o
-            simulador compara esse rendimento com os limites oficiais dos decis do rendimento em Portugal, publicados pelo Eurostat.
-          </p>
+          <h1>Rendimento do agregado comparado com o do país</h1>
+          <p className="tema-resumo">Posição do seu agregado familiar na distribuição do rendimento em Portugal. Indique o rendimento e as pessoas do agregado: o simulador compara o resultado com os limites oficiais dos decis, publicados pelo Eurostat.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorDecis anos={dados.anos} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <p>
               Os decis dividem a população em dez partes com o mesmo número de pessoas, ordenadas pelo rendimento. O limite do 1.º decil
@@ -58,23 +55,22 @@ export default function OndeFico() {
             </p>
             <ul>
               <li>
-                O rendimento é o rendimento monetário líquido do agregado: tudo o que as pessoas da casa recebem num ano (salários,
+                O rendimento é o rendimento monetário líquido do agregado: o total recebido num ano por todas as pessoas do agregado (salários,
                 pensões, trabalho por conta própria, rendas, juros e prestações sociais), depois dos impostos e das contribuições para
                 a Segurança Social.
               </li>
               <li>
-                Para comparar casas de tamanhos diferentes, o rendimento é dividido pelos adultos equivalentes da escala da OCDE
+                Para comparar agregados de dimensões diferentes, o rendimento é dividido pelos adultos equivalentes da escala da OCDE
                 modificada: 1 para o primeiro adulto, 0,5 para cada outra pessoa com 14 ou mais anos e 0,3 para cada criança com menos
-                de 14. Um casal com dois filhos pequenos conta como 2,1 adultos equivalentes.
+                de 14. Um casal com dois filhos pequenos corresponde a 2,1 adultos equivalentes.
               </li>
               <li>
-                O inquérito de cada ano pergunta pelos rendimentos do ano anterior: os limites mais recentes, do inquérito de{" "}
-                {ultimo.ano}, são os rendimentos de {ultimo.ano - 1}. Como os rendimentos sobem quase todos os anos, quem escrever o
-                rendimento de hoje aparece, em geral, num decil um pouco acima do que teria nesse ano.
+                O inquérito de cada ano refere-se aos rendimentos do ano anterior: os limites mais recentes, do inquérito de{" "}
+                {ultimo.ano}, correspondem aos rendimentos de {ultimo.ano - 1}. Como os rendimentos sobem quase todos os anos, a utilização do rendimento atual pode resultar num decil superior ao correspondente a esse ano.
               </li>
               <li>
-                O simulador diz o decil e nada mais: com os limites publicados não é possível saber, com rigor, a posição exata dentro de
-                cada decil. Os resultados são indicativos e nada do que escrever sai do seu computador.
+                O simulador indica apenas o decil: com os limites publicados não é possível saber, com rigor, a posição exata dentro de
+                cada decil. Os resultados são indicativos e os valores escritos não são enviados para nenhum servidor.
               </li>
             </ul>
             <p className="sim-fonte">

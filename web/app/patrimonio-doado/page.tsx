@@ -16,8 +16,8 @@ import { dataLonga } from "@/lib/periodos";
 import "./doacoes.css";
 
 export const metadata: Metadata = {
-  title: "Património público doado: quem deu, a quem e quanto valia",
-  description: "Terrenos, edifícios, viaturas e equipamento que câmaras, hospitais e outras entidades públicas doaram a associações, bombeiros e pessoas desde 2020, uma a uma.",
+  title: "Património público doado: bens, beneficiários e valores",
+  description: "Terrenos, edifícios, viaturas e equipamento doados por câmaras, hospitais e outras entidades públicas a associações, bombeiros e pessoas desde 2020.",
   alternates: { canonical: "/patrimonio-doado" },
 };
 
@@ -34,17 +34,14 @@ export default function PatrimonioDoado() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="patrimonio-doado" tamanho={72} classe="tema-icone" />
-          <h1>O património que o Estado deu</h1>
-          <p className="tema-resumo">
-            As {d.doacoes.length} doações de terrenos, edifícios, viaturas e equipamento que as entidades públicas declararam de {Math.min(...a)} a {Math.max(...a)}.
-            <Info sobre="esta lista">
-              A lei obriga as entidades públicas a comunicar o património que doam, e a Inspeção-Geral de Finanças publica a lista como a recebe, sem corrigir erros nem faltas. O valor é o que a entidade estimou; muitos bens usados vêm avaliados
-              em um cêntimo ou um euro. Algumas doações são de anos anteriores e só foram comunicadas depois. O tipo de bem não vem na lista: tira-se das palavras da finalidade. As pessoas singulares não são identificadas.
+          <h1>Património público doado</h1>
+          <p className="tema-resumo">{d.doacoes.length} doações de terrenos, edifícios, viaturas e equipamento declaradas pelas entidades públicas entre {Math.min(...a)} e {Math.max(...a)}. <Info sobre="esta lista">
+              A lei obriga as entidades públicas a comunicar o património doado. A Inspeção-Geral de Finanças publica a lista tal como a recebe, sem corrigir erros ou omissões. O valor é o estimado pela entidade; muitos bens usados estão avaliados em um cêntimo ou um euro. Algumas doações são de anos anteriores e só foram comunicadas depois. O tipo de bem não consta da lista: é atribuído pelo Lusómetro a partir do texto da finalidade. As pessoas singulares não são identificadas.
             </Info>
           </p>
         </header>
-        <Doacoes doacoes={d.doacoes} frases={<section aria-labelledby="doa-frases"><TituloSeccao id="doa-frases">O que a lista mostra</TituloSeccao><Analise itens={analiseDoacoes(d)} /></section>} />
-        <p className="parlamento-nota nota-fim">Fonte: <a href={d.pagina}>Inspeção-Geral de Finanças</a>, em dados.gov.pt. Lido a {dataLonga(d.atualizado.slice(0, 10))}. O dinheiro dado está em <Link href="/apoios-publicos">Apoios públicos</Link>.</p>
+        <Doacoes doacoes={d.doacoes} frases={<section aria-labelledby="doa-frases"><TituloSeccao id="doa-frases">Principais resultados</TituloSeccao><Analise itens={analiseDoacoes(d)} /></section>} />
+        <p className="parlamento-nota nota-fim">Fonte: <a href={d.pagina}>Inspeção-Geral de Finanças</a>, em dados.gov.pt. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Os apoios em dinheiro estão em <Link href="/apoios-publicos">Apoios públicos</Link>.</p>
       </div>
     </Pagina>
   );

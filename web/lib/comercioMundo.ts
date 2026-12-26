@@ -13,7 +13,7 @@ let bruto: Bruto | null = null;
 const ler = () => (bruto ??= JSON.parse(readFileSync(path.join(process.cwd(), "..", "data", "temas", "comercio-mundo.json"), "utf-8")) as Bruto);
 
 /** Os nomes dos conjuntos que o INE só dá por capítulo, em cada concelho. */
-const DO_INE: Record<string, { nome: string; setor: Setor }> = { energia: { nome: "Combustíveis e energia", setor: "energia" }, automoveis: { nome: "Carros, peças e outros veículos", setor: "veiculos" } };
+const DO_INE: Record<string, { nome: string; setor: Setor }> = { energia: { nome: "Combustíveis e energia", setor: "energia" }, automoveis: { nome: "Automóveis, peças e outros veículos", setor: "veiculos" } };
 
 export function dadosComercioMundo() {
   const d = ler(), ordem = Object.keys(SETORES), u = d.anos.length - 1;

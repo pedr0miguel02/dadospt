@@ -41,7 +41,7 @@
 .rg-pt { fill: var(--azulejo); stroke: var(--superficie); stroke-width: 1.6; cursor: pointer; }
 .rg-pt:hover, .rg-pt:focus-visible { fill: var(--marca); outline: none; }
 .rg-escolhida { stroke: var(--tinta); stroke-width: 2.4; }
-.rg-rotulo { font-size: 12px; font-weight: 600; fill: var(--azulejo); }
+.rg-rotulo { font-size: 12px; font-weight: 600; fill: var(--azulejo); paint-order: stroke; stroke: var(--superficie); stroke-width: 5px; stroke-linejoin: round; }
 .rg-rotulo-escolhido { fill: var(--tinta); text-decoration: underline; }
 .rg-rotulo-outra { fill: var(--tinta); font-weight: 570; }
 @media (max-width: 639px) {

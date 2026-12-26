@@ -50,15 +50,15 @@ const n = (x: number) => x.toLocaleString("pt-PT");
 export function analiseAlteracoes(d: ResumoAlteracoes): Achado[] {
   const x = d.doze;
   const r: Achado[] = [];
-  r.push({ destaque: n(x.n), texto: `Em doze meses publicaram-se **${n(x.n)} alterações a ${n(x.contratos)} contratos**. ${n(x.sobe)} subiram o preço, ${n(x.desce)} desceram-no e ${n(x.igual)} deixaram-no igual.` });
-  r.push({ destaque: `+${euros(x.mais)}`, texto: `As subidas somam **${euros(x.mais)}** e as descidas ${euros(Math.abs(x.menos))}.` });
-  r.push({ destaque: n(x.acima50), texto: `**${n(x.acima50)} contratos** custam agora mais de metade acima do preço com que foram assinados: ${percentagem((x.acima50 / x.comprecos) * 100)} dos que foram alterados. A lei admite-o em alguns casos.` });
+  r.push({ destaque: n(x.n), texto: `Nos últimos doze meses foram publicadas **${n(x.n)} alterações a ${n(x.contratos)} contratos**. ${n(x.sobe)} aumentaram o preço, ${n(x.desce)} reduziram-no e ${n(x.igual)} não o alteraram.` });
+  r.push({ destaque: `+${euros(x.mais)}`, texto: `Os aumentos somam **${euros(x.mais)}** e as reduções ${euros(Math.abs(x.menos))}.` });
+  r.push({ destaque: n(x.acima50), texto: `**${n(x.acima50)} contratos** têm agora um preço mais de 50 % superior ao inicial: ${percentagem((x.acima50 / x.comprecos) * 100)} dos contratos alterados. A lei permite-o em alguns casos.` });
   const soma = Object.values(d.grupos).reduce((t, g) => t + g[2], 0);
   const [k, g] = Object.entries(d.grupos).sort((a, b) => b[1][2] - a[1][2])[0];
-  r.push({ destaque: percentagem((g[2] / soma) * 100), texto: `O motivo que mais dinheiro acrescenta é **${MOTIVOS[k].nome.charAt(0).toLowerCase()}${MOTIVOS[k].nome.slice(1)}**: ${percentagem((g[2] / soma) * 100)} dos euros a mais e ${percentagem((g[0] / x.n) * 100)} das alterações.` });
+  r.push({ destaque: percentagem((g[2] / soma) * 100), texto: `O motivo com maior aumento de valor é **${MOTIVOS[k].nome.charAt(0).toLowerCase()}${MOTIVOS[k].nome.slice(1)}**: ${percentagem((g[2] / soma) * 100)} do aumento total e ${percentagem((g[0] / x.n) * 100)} das alterações.` });
   const m = d.maiores[0];
-  if (m) r.push({ destaque: `+${euros(m[8] - m[6])}`, texto: `O contrato que mais subiu é de **${d.nomes[m[1]][1]}**: passou de ${euros(m[6])} para ${euros(m[8])}.` });
+  if (m) r.push({ destaque: `+${euros(m[8] - m[6])}`, texto: `O contrato com maior aumento é de **${d.nomes[m[1]][1]}**: passou de ${euros(m[6])} para ${euros(m[8])}.` });
   const s = d.seguidas[0];
-  if (s) r.push({ destaque: `${n(s[9])} vezes`, texto: `O contrato mais vezes alterado é de **${d.nomes[s[1]][1]}**: «${s[3].replace(/[.\s]+$/, "")}».` });
+  if (s) r.push({ destaque: `${n(s[9])} vezes`, texto: `O contrato com mais alterações é de **${d.nomes[s[1]][1]}**: «${s[3].replace(/[.\s]+$/, "")}».` });
   return r;
 }

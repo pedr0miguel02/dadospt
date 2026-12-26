@@ -244,7 +244,7 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
       </div>
 
       <section className="parlamento-seccao cr-resultado" aria-labelledby="cr-titulo">
-        <TituloSeccao id="cr-titulo" ler={<>A mancha de cima é o que todas as câmaras gastaram, ou receberam, nesta rubrica em cada ano. No mapa, quanto mais escuro o concelho, maior o valor. Ao lado, cada ponto é um concelho, do mais baixo ao mais alto.</>}>{nome}</TituloSeccao>
+        <TituloSeccao id="cr-titulo" ler={<>O gráfico de cima mostra o total gasto ou recebido por todas as câmaras nesta rubrica em cada ano. No mapa, quanto mais escuro o concelho, maior o valor. No gráfico ao lado, cada ponto é um concelho, do valor mais baixo ao mais alto.</>}>{nome}</TituloSeccao>
         {erro ? <p className="arv-espera">Não foi possível carregar esta rubrica.</p> : !pronto ? <p className="arv-espera">A carregar a rubrica…</p> : (
           <>
             <div className={`hc-foco ${escolha.lado === "r" ? "hc-r" : escolha.lado === "d" ? "hc-d" : "hc-i"} cr-foco`}>
@@ -294,7 +294,7 @@ export function ComparadorRubricas({ camaras, url }: { camaras: { codigo: string
             />
             {ordem.length > 5 && (
               <div className="cr-ordem">
-                <h3>Onde está cada câmara, em {anos[k]}</h3>
+                <h3>Posição de cada câmara, em {anos[k]}</h3>
                 <NuvemCamaras
                   pontos={ordem.map(([c, v]) => ({ codigo: c, nome: slug.get(c)!.nome, valor: v, href: `/financas-das-camaras/${slug.get(c)!.slug}` }))}
                   formatar={peso ? percentagem : euros}

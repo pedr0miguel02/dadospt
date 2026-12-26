@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Ambiente", titulo: "Incêndios rurais", subtitulo: "Quanto ardeu em cada ano desde 2001 e em cada distrito." });
+  return cartao({ rotulo: "Ambiente", titulo: "Incêndios rurais", subtitulo: "Área ardida em cada ano desde 2001 e em cada distrito." });
 }

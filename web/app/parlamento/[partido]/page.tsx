@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ partido: 
   if (!x) return {};
   return {
     title: `${x.p.nome} no Parlamento: votações, propostas e deputados`,
-    description: `Com quem vota ${oPartido(x.p.sigla)} na Assembleia da República, o que aconteceu às suas propostas, os seus deputados e os resultados nas legislativas, com os dados abertos da Assembleia.`,
+    description: `Votações ${doPartido(x.p.sigla)} na Assembleia da República, comparação com os outros partidos, resultado das suas propostas, deputados e resultados nas legislativas, com os dados abertos da Assembleia.`,
     alternates: { canonical: `/parlamento/${x.p.slug}` },
   };
 }
@@ -79,19 +79,19 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
         <AvisoParagem partes={["votacoes", "escrutinio", "perfil"]} />
 
         <section className="parlamento-seccao" aria-labelledby="pt-analise">
-          <TituloSeccao id="pt-analise">O que os números dizem<Info sobre="esta análise">Frases escritas automaticamente a partir dos registos da Assembleia e dos resultados eleitorais, com as mesmas regras para todos os partidos.</Info></TituloSeccao>
+          <TituloSeccao id="pt-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos da Assembleia e dos resultados eleitorais, com as mesmas regras para todos os partidos.</Info></TituloSeccao>
           <Analise itens={analisePartido(d, p.sigla)} />
           <p className="parlamento-nota">Fontes: Assembleia da República e Ministério da Administração Interna.</p>
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pt-orbita">
-          <TituloSeccao id="pt-orbita">Com quem vota<Info sobre="a distância"><Ler>O partido desta página está no centro. Quanto mais perto dele está outro, mais vezes votaram da mesma forma. A percentagem é essa parte das votações.</Ler>Para cada partido, a parte das votações em que os dois votaram e o fizeram da mesma forma (a favor, contra ou abstenção). As votações por unanimidade ficam de fora. O ângulo não tem significado.</Info></TituloSeccao>
+          <TituloSeccao id="pt-orbita">Votos iguais aos dos outros partidos<Info sobre="a distância"><Ler>O partido desta página está no centro. Quanto mais próximo está outro partido, maior a percentagem de votações em que os dois votaram da mesma forma.</Ler>São consideradas as votações em que os dois partidos votaram a favor, contra ou se abstiveram, sem as votações por unanimidade. O ângulo não tem significado.</Info></TituloSeccao>
           <Orbita partidos={partidos} iguais={v.iguais} inicial={p.sigla} fixo />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pt-destino">
-          <TituloSeccao id="pt-destino">O destino das propostas<Info sobre="os quadrados"><Ler>Cada quadradinho é uma proposta do partido: verde se foi aprovada, vermelho se foi rejeitada e cinzento se ainda não foi votada. Toque num para a abrir.</Ler>Um quadrado por iniciativa {do_}, sozinho ou com outros autores: projetos de lei e de resolução, apreciações e outras. Um projeto aprovado na generalidade ainda vai à comissão e à votação final. Cada quadrado abre a iniciativa na página da Assembleia.</Info></TituloSeccao>
+          <TituloSeccao id="pt-destino">Resultado das propostas<Info sobre="os quadrados"><Ler>Cada quadrado é uma proposta do partido: verde se foi aprovada, vermelho se foi rejeitada e cinzento se ainda não foi votada. Toque num quadrado para abrir a proposta.</Ler>Um quadrado por iniciativa {do_}, sozinho ou com outros autores: projetos de lei e de resolução, apreciações e outras. Um projeto aprovado na generalidade ainda vai à comissão e à votação final. Cada quadrado abre a iniciativa na página da Assembleia.</Info></TituloSeccao>
           <div className="pt-destinos">
             {destinos.map((k) => (
               <div key={k.chave} data-d={k.chave}>
@@ -104,14 +104,14 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="pt-triangulo">
-          <TituloSeccao id="pt-triangulo">Como os outros votam as suas propostas<Info sobre="o triângulo"><Ler>Cada canto é uma forma de votar: a favor, contra ou abstenção. Quanto mais perto está um partido de um canto, mais vezes votou assim as propostas deste. As barras dão a percentagem.</Ler>Cada partido está mais perto do canto do que mais fez nas votações das propostas {do_}. Só entram os partidos com dez votações ou mais.</Info></TituloSeccao>
+          <TituloSeccao id="pt-triangulo">Votos dos outros partidos nas suas propostas<Info sobre="o triângulo"><Ler>Cada canto é uma forma de votar: a favor, contra ou abstenção. Quanto mais próximo está um partido de um canto, mais frequente foi esse sentido de voto nas propostas do partido desta página. As barras indicam a percentagem.</Ler>São consideradas as votações das propostas {do_}. Inclui apenas os partidos com dez votações ou mais.</Info></TituloSeccao>
           <Triangulo partidos={partidos} por={{ [p.sigla]: v.por[p.sigla] }} autores={[]} inicial={p.sigla} />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
         </section>
 
         {recentes.length > 0 && (
           <section className="parlamento-seccao" aria-labelledby="pt-recentes">
-            <TituloSeccao id="pt-recentes">Os últimos votos</TituloSeccao>
+            <TituloSeccao id="pt-recentes">Últimas votações</TituloSeccao>
             <ol className="pt-votos">
               {recentes.map((q) => <li key={q.k}><VotoIcone sentido={sentidoDe(q, p.sigla)!} tamanho={26} /><span><a href={urlIniciativa(q.id)} rel="noopener">{q.titulo}</a><small>{q.tipo} n.º {q.nr}, {deAutores(q.autores)}. {dataLonga(q.data)}</small></span><Resultado resultado={q.resultado} /></li>)}
             </ol>
@@ -121,14 +121,14 @@ export default async function PaginaPartido({ params }: { params: Promise<{ part
 
         {percurso.length > 1 && (
           <section className="parlamento-seccao" aria-labelledby="pt-percurso">
-            <TituloSeccao id="pt-percurso">Nas legislativas<Info sobre="os resultados"><Ler>Cada círculo é uma eleição: quanto mais alto, maior a percentagem de votos. O número lá dentro são os deputados eleitos.</Ler>Percentagem sobre o total de votantes, como nas páginas das eleições. Uma coligação conta no partido que a lidera{p.sigla === "PSD" ? " (a AD conta no PSD)" : p.sigla === "PCP" ? " (os resultados do PCP são os da CDU e, antes, os das coligações que liderou)" : ""}. O número dentro do círculo são os deputados eleitos.</Info></TituloSeccao>
+            <TituloSeccao id="pt-percurso">Resultados nas legislativas<Info sobre="os resultados"><Ler>Cada círculo é uma eleição: quanto mais alto, maior a percentagem de votos. O número dentro do círculo é o de deputados eleitos.</Ler>Percentagem sobre o total de votantes, como nas páginas das eleições. Uma coligação é atribuída ao partido que a lidera{p.sigla === "PSD" ? " (a AD conta no PSD)" : p.sigla === "PCP" ? " (os resultados do PCP são os da CDU e, antes, os das coligações que liderou)" : ""}.</Info></TituloSeccao>
             <PercursoEleitoral pontos={percurso} sigla={p.sigla} />
-            <p className="parlamento-nota">Fonte: Ministério da Administração Interna.{semPropria.length > 0 && ` Sem resultado próprio em ${semPropria.join(", ")}, por não ter concorrido ou por ter ido em coligação liderada por outro partido.`} <Link href="/eleicoes/legislativas" data-sem-imagem="">Todas as legislativas</Link></p>
+            <p className="parlamento-nota">Fonte: Ministério da Administração Interna.{semPropria.length > 0 && ` Sem resultado próprio em ${semPropria.join(", ")}, por não ter concorrido ou por ter integrado uma coligação liderada por outro partido.`} <Link href="/eleicoes/legislativas" data-sem-imagem="">Todas as legislativas</Link></p>
           </section>
         )}
 
         <section className="parlamento-seccao" aria-labelledby="pt-deputados">
-          <TituloSeccao id="pt-deputados">{deputados.length === 1 ? "O deputado" : "Os deputados, por círculo"}</TituloSeccao>
+          <TituloSeccao id="pt-deputados">{deputados.length === 1 ? "O deputado" : "Deputados por círculo"}</TituloSeccao>
           <ul className="pt-circulos">
               {circulos.map((c) => <li key={c.nome}><h3>{c.nome} <span>{c.lista.length}</span></h3><ul>{c.lista.map((q) => <li key={q.id || q.nome}><Avatar nome={q.nome} grupo={q.grupo} tamanho={48} foto={q.foto ? q.id : null} /><span>{q.nome}</span></li>)}</ul></li>)}
           </ul>

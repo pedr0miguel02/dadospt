@@ -32,7 +32,7 @@ export function ServicosConcelho({ codigo, nome }: { codigo: string; nome: strin
         ))}
       </ul>
       </Recolher>
-      <p className="svc-mais"><Link href="/servicos-publicos">Todos os balcões no mapa e os mais perto de si</Link></p>
+      <p className="svc-mais"><Link href="/servicos-publicos">Mapa com todos os balcões</Link></p>
     </section>
   );
 }

@@ -39,7 +39,7 @@ const vezesTexto = (n: number) => `${num(n)} ${n === 1 ? "vez" : "vezes"}`;
 function OndeAparece({ doc, marcas }: { doc: string; marcas: string[][] }) {
   const [frases, setFrases] = useState<Excerto[] | null | "falhou">(null);
   useEffect(() => { let vivo = true; excertos(doc, marcas).then((x) => vivo && setFrases(x), () => vivo && setFrases("falhou")); return () => { vivo = false; }; }, [doc, marcas]);
-  return <div className="eur-excertos">{frases === null ? <p>A abrir o texto…</p> : frases === "falhou" ? <p>Não foi possível abrir o texto aqui.</p> : <ul>{frases.map((f, i) => <li key={i}>{f.antes}<mark>{f.marca}</mark>{f.depois}</li>)}</ul>}{urlDoc(doc) && <p><a href={urlDoc(doc)!}>Ler o texto completo no Parlamento Europeu</a></p>}</div>;
+  return <div className="eur-excertos">{frases === null ? <p>A carregar o texto…</p> : frases === "falhou" ? <p>Não foi possível abrir o texto aqui.</p> : <ul>{frases.map((f, i) => <li key={i}>{f.antes}<mark>{f.marca}</mark>{f.depois}</li>)}</ul>}{urlDoc(doc) && <p><a href={urlDoc(doc)!}>Ler o texto completo no Parlamento Europeu</a></p>}</div>;
 }
 
 export function Textos({ iniciais, total, nominais, meps, grupos }: { iniciais: TextoVotado[]; /** Quantas entradas tem a lista completa. */ total: number; nominais: number; meps: Eurodeputado[]; grupos: DadosEuropeu["grupos"] }) {
@@ -65,12 +65,12 @@ export function Textos({ iniciais, total, nominais, meps, grupos }: { iniciais: 
   const escolher = (t: TextoVotado) => { setSel(t); topo.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, doc = sel[2] ? urlDoc(sel[2]) : null, passo = nomePasso(sel), chave = chaveTexto(sel[1], sel[2]), partidos = PARTIDOS_PE.filter((p) => meps.some((m) => m.partido === p.sigla));
   const resultados = (
     <div className="eur-resultados" data-sem-imagem="">
-      {!aProcurar ? <p className="eur-quantas">Todas as {num(nominais)} votações nominais desde julho de 2024, em {num(total)} entradas. Abra uma para ver as votações que esse texto teve.</p> : <div className="eur-quantas" role="status">
+      {!aProcurar ? <p className="eur-quantas">Todas as {num(nominais)} votações nominais desde julho de 2024, em {num(total)} entradas. Escolha uma para ver as votações desse texto.</p> : <div className="eur-quantas" role="status">
         {todos && pronto && lista.length > 0 && <p><b>{num(lista.length)} {lista.length === 1 ? "resultado" : "resultados"}</b>{procura && `: ${[noTitulo && `${num(noTitulo)} com as palavras no título`, lista.length > noTitulo && `${num(lista.length - noTitulo)} só no texto da proposta`].filter(Boolean).join(" e ")}`}</p>}
-        {(!todos || !pronto) && !falhou && <p>A procurar nos títulos e nos textos…</p>}
-        {achados?.nome && <p>Nos textos oficiais, «{achados.nome.corrente}» pode estar escrito «{achados.nome.oficial}»: procuraram‑se os dois.</p>}
-        {achados?.soltas && lista.length > noTitulo && <p>Nenhuma proposta tem estas palavras seguidas. Estas têm‑nas todas, em sítios diferentes.</p>}
-        {pronto && procura.length >= 2 && !achados && <p>Só foi possível procurar nos títulos: o índice dos textos não abriu.</p>}
+        {(!todos || !pronto) && !falhou && <p>A pesquisar nos títulos e nos textos…</p>}
+        {achados?.nome && <p>Nos textos oficiais, «{achados.nome.corrente}» pode estar escrito «{achados.nome.oficial}»: a pesquisa inclui os dois termos.</p>}
+        {achados?.soltas && lista.length > noTitulo && <p>Nenhuma proposta tem esta expressão exata. As seguintes contêm todas as palavras, em partes diferentes do texto.</p>}
+        {pronto && procura.length >= 2 && !achados && <p>A pesquisa foi feita apenas nos títulos: não foi possível carregar o índice dos textos.</p>}
       </div>}
       <ol className="eur-lista">
         {lista.slice(0, mostrar).map((t, i) => { const id = `${t[0]}${t[1]}${t[4]}-${t[5]}`, n = t[2] ? achados?.docs.get(t[2]) : undefined; return <li key={id} data-inicio={(procura && i > 0 && i === noTitulo) || undefined}><button type="button" aria-pressed={mesmo(t, sel)} onClick={() => escolher(t)}>
@@ -78,15 +78,15 @@ export function Textos({ iniciais, total, nominais, meps, grupos }: { iniciais: 
           <span className="eur-mini" aria-label={`${t[4]} a favor, ${t[5]} contra, ${t[6]} abstenções`}><b data-ok={t[7] || undefined}>{t[4]}–{t[5]}</b><i>{VOTOS.map((v) => { const x = t[v === "F" ? 4 : v === "C" ? 5 : 6]; return x ? <u key={v} data-v={v} style={{ width: `${(100 * x) / (t[4] + t[5] + t[6])}%` }} /> : null; })}</i></span>
         </button>{n && achados ? <div className="eur-onde"><p>{achados.exata ? `Aparece ${vezesTexto(n)} no texto da proposta` : achados.soltas ? "Tem estas palavras no texto da proposta" : "Aparece no texto da proposta"}</p><button type="button" aria-expanded={frases === id} onClick={() => setFrases(frases === id ? null : id)}>{frases === id ? "Fechar" : "Ver onde"}</button>{frases === id && <OndeAparece doc={t[2]!} marcas={achados.marcas} />}</div> : null}</li>; })}
       </ol>
-      {falhou && !todos && <p className="eur-aviso">Não foi possível carregar a lista completa. <button type="button" onClick={pedir}>Tentar de novo</button></p>}
-      {!lista.length && !falhou && todos && pronto && <p className="eur-aviso">Nenhuma votação com estas palavras, nem no título nem no texto da proposta. Os textos oficiais usam às vezes outro nome: experimente uma palavra só.</p>}
+      {falhou && !todos && <p className="eur-aviso">Não foi possível carregar a lista completa. <button type="button" onClick={pedir}>Tentar novamente</button></p>}
+      {!lista.length && !falhou && todos && pronto && <p className="eur-aviso">Nenhuma votação com estas palavras, nem no título nem no texto da proposta. Os textos oficiais podem usar outro termo: experimente pesquisar só uma palavra.</p>}
       {(lista.length > mostrar || !todos) && lista.length > 0 && <button type="button" className="botao-secundario eur-mais" onClick={() => { pedir(); setMostrar((m) => m + 16); }}>Mostrar mais</button>}
     </div>
   );
   return (
     <section className="eur-textos" aria-labelledby="eur-votos">
       <Suspense fallback={null}><Endereco aoMudar={procurar} /></Suspense>
-      <TituloSeccao id="eur-votos" fonte="Parlamento Europeu (dados abertos)">Como votaram os portugueses<Info sobre="estas votações"><Ler>Cada ponto é um eurodeputado: verde votou a favor, vermelho contra e o apagado absteve‑se ou faltou. Os maiores são os portugueses. Na lista, a barrinha é o resultado de cada votação. Procure um texto e toque nele para o ver na sala.</Ler>Estão aqui todas as votações nominais, as que registam o voto de cada um; as que se fazem de braço no ar não deixam esse registo. Cada entrada da lista é um texto (uma lei, uma resolução, um acordo) no dia em que foi a votos, ou um passo dele: abrir negociações, rejeitá-lo, tratá-lo com urgência. As alterações e os pontos soltos veem-se dentro de cada texto. A procura lê o título e o texto oficial em português de cada proposta, tal como foi apresentada ao plenário, sem os pareceres das outras comissões; primeiro vêm os que têm as palavras no título, do mais recente para o mais antigo, e depois os que as escrevem mais vezes no texto. Cada ponto da sala é um eurodeputado que votou. Uma lei europeia precisa também do acordo do Conselho, onde estão os governos; uma resolução é uma posição política, sem força de lei.</Info></TituloSeccao>
+      <TituloSeccao id="eur-votos" fonte="Parlamento Europeu (dados abertos)">Votações dos eurodeputados portugueses<Info sobre="estas votações"><Ler>Cada ponto é um eurodeputado: verde se votou a favor, vermelho se votou contra e cinzento se se absteve ou não votou. Os pontos maiores são os portugueses. Na lista, a barra é o resultado de cada votação. Escolha um texto para o ver no hemiciclo.</Ler>A lista inclui todas as votações nominais, em que fica registado o voto de cada eurodeputado. As votações de braço no ar não têm esse registo. Cada entrada é um texto (uma lei, uma resolução, um acordo) no dia da votação, ou uma fase do processo, como a abertura de negociações, a rejeição ou a urgência. As alterações e os pontos isolados estão dentro de cada texto. A pesquisa abrange o título e o texto oficial em português de cada proposta, tal como foi apresentada ao plenário, sem os pareceres das outras comissões; os primeiros resultados têm as palavras no título, do mais recente para o mais antigo; seguem-se os textos em que as palavras aparecem mais vezes.  Uma lei europeia precisa também do acordo do Conselho, onde estão representados os governos; uma resolução é uma posição política, sem força de lei.</Info></TituloSeccao>
       <div className="eur-procura" data-sem-imagem="" id="eur-procurar">
         <input type="search" value={q} onFocus={pedir} onChange={(e) => procurar(e.target.value)} placeholder="Procurar no título e no texto" aria-label="Procurar uma votação" />
         <Seletor legenda="Mostrar" valor={filtro} onMudar={(v) => { setFiltro(v as Filtro); setMostrar(PAGINA); pedir(); }} opcoes={[{ valor: "todos", rotulo: "Todas" }, { valor: "lei", rotulo: "Leis" }, { valor: "divididos", rotulo: "Partidos divididos", curto: "Divididos" }, { valor: "renhidas", rotulo: "Renhidas" }, { valor: "censura", rotulo: "Censura à Comissão", curto: "Censura" }]} />
@@ -102,7 +102,7 @@ export function Textos({ iniciais, total, nominais, meps, grupos }: { iniciais: 
         <div className="eur-voto-texto" aria-live="polite">
           <p className="eur-voto-data">{passo ?? NOME_TIPO[sel[3]]}, {dataLonga(sel[0])}</p>
           <h3>{sel[1]}</h3>
-          {sel[10] !== "T" && !/^Ordem do dia/.test(sel[1]) && <p className="eur-passo">{PASSOS[sel[10]].explica}{sel[12] && !sel[7] && sel[4] > sel[5] ? " Não bastava ter mais votos a favor do que contra: era precisa a maioria de todos os deputados, cerca de 360." : ""}</p>}
+          {sel[10] !== "T" && !/^Ordem do dia/.test(sel[1]) && <p className="eur-passo">{PASSOS[sel[10]].explica}{sel[12] && !sel[7] && sel[4] > sel[5] ? " Esta votação exigia a maioria de todos os deputados que compõem o Parlamento, cerca de 360 votos a favor." : ""}</p>}
           <ul>{VOTOS.map((v) => { const d = deles(v); return d.length ? <li key={v} data-v={v}><span>{SENTIDO[v].nome}</span><div>{d.map((x) => <span key={x.p.sigla} className="eur-votou" data-dica={`${x.p.nome}: ${meps.filter((m, i) => m.partido === x.p.sigla && sel[8][i] === v).map((m) => m.nome).join(", ")}`}><Simbolo partido={x.p.sigla} altura={20} />{x.n > 1 && <b>{x.n}</b>}</span>)}</div></li> : null; })}</ul>
           <p className="eur-voto-notas">{faltaram ? `${faltaram === 1 ? "Um português não votou" : `${faltaram} portugueses não votaram`}. ` : ""}<span data-sem-imagem=""><a href={urlAta(sel[0])}>Ata das votações do dia (PDF)</a>{doc && <>, <a href={doc}>texto votado</a></>}</span></p>
           <div className="eur-grupos" role="img" aria-label="Como votou cada grupo">{ORDEM_GRUPOS.map((g) => { const c = sel[9][grupos.indexOf(g)], n = c[0] + c[1] + c[2]; return n ? <div key={g} data-dica={`${NOME_GRUPO[g].nome}\n${c[0]} a favor, ${c[1]} contra, ${c[2]} ${c[2] === 1 ? "abstenção" : "abstenções"}`}><span>{NOME_GRUPO[g].curto}</span><i>{(["F", "A", "C"] as const).map((v) => { const x = c["FCA".indexOf(v)]; return x ? <u key={v} data-v={v} style={{ width: `${(100 * x) / n}%` }} /> : null; })}</i></div> : null; })}</div>
@@ -112,12 +112,12 @@ export function Textos({ iniciais, total, nominais, meps, grupos }: { iniciais: 
       {aberto === chave && (
         <div className="eur-pontos" data-sem-imagem="">
           {!pontos ? <p className="eur-aviso">A carregar…</p> : <table>
-            <caption><span data-v="F"><i />A favor</span><span data-v="C"><i data-v="C" />Contra</span><span data-v="A"><i data-v="A" />Abstenção</span><span>Um círculo com duas cores é um partido que se dividiu.</span></caption>
-            <thead><tr><th scope="col">O que se votou</th><th scope="col">Resultado</th>{partidos.map((p) => <th key={p.sigla} scope="col" aria-label={p.nome}><Simbolo partido={p.sigla} altura={13} /></th>)}</tr></thead>
+            <caption><span data-v="F"><i />A favor</span><span data-v="C"><i data-v="C" />Contra</span><span data-v="A"><i data-v="A" />Abstenção</span><span>Um círculo com duas cores indica que os eurodeputados do partido votaram de forma diferente.</span></caption>
+            <thead><tr><th scope="col">Objeto da votação</th><th scope="col">Resultado</th>{partidos.map((p) => <th key={p.sigla} scope="col" aria-label={p.nome}><Simbolo partido={p.sigla} altura={13} /></th>)}</tr></thead>
             <tbody>{(pontos[chave] ?? []).map((x, i, todas) => (
               <tr key={i}>
                 <th scope="row">{x[1] || "Texto inteiro"}<small>{[todas[0][0] !== todas.at(-1)![0] && dataCurta(x[0]), x[2] && `Proposta: ${quemPropos(x[2])}`].filter(Boolean).join(". ")}</small></th>
-                <td data-ok={x[6] || undefined}>{x[3]}–{x[4]}<small>{x[6] ? "passou" : "não passou"}</small></td>
+                <td data-ok={x[6] || undefined}>{x[3]}–{x[4]}<small>{x[6] ? "passou" : "rejeitado"}</small></td>
                 {partidos.map((p) => { const n = contar(x[7], p.sigla, meps), vs = VOTOS.filter((v) => n[v]), soma = n.F + n.C + n.A; let g = 0; return <td key={p.sigla}>{soma ? <i data-v={vs.length === 1 ? vs[0] : "D"} style={vs.length > 1 ? { background: `conic-gradient(${vs.map((v) => { const de = g; g += (100 * n[v]) / soma; return `${COR_VOTO[v]} ${de}% ${g}%`; }).join(",")})` } : undefined} data-dica={`${p.nome}\n${vs.map((v) => `${n[v]} ${SENTIDO[v].nome.toLowerCase()}`).join(", ")}`}><span className="sr-only">{vs.map((v) => `${n[v]} ${SENTIDO[v].nome.toLowerCase()}`).join(", ")}</span></i> : <span aria-label="Não votou">–</span>}</td>; })}
               </tr>))}</tbody>
           </table>}

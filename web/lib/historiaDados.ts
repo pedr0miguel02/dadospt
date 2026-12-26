@@ -32,16 +32,16 @@ export function censosPais(): [number, number][] {
 
 export function analiseHistoria(d: DadosHistoria, m: Monumento[]): Achado[] {
   const r: Achado[] = [], idade = HOJE - 1143, mon = 1910 - 1143, dem = HOJE - 1974;
-  r.push({ destaque: `${num((mon / idade) * 100)} %`, texto: `Do tempo que Portugal leva de vida foi passado em **monarquia**: ${num(mon)} anos em ${num(idade)}. A democracia tem ${dem} anos.` });
+  r.push({ destaque: `${num((mon / idade) * 100)} %`, texto: `Do período desde a fundação de Portugal foi em **monarquia**: ${num(mon)} anos em ${num(idade)}. A democracia tem ${dem} anos.` });
   const med = REIS.reduce((s, x) => s + Math.max(0, x.ate - x.de), 0) / REIS.length;
-  r.push({ destaque: `${num(med)} anos`, texto: `Foi quanto reinou, em média, cada um dos **${REIS.length} reis e rainhas**. O mais longo foi o de D. João I, com 48 anos; o mais curto, o de D. Pedro IV, com menos de dois meses.` });
+  r.push({ destaque: `${num(med)} anos`, texto: `Duração média do reinado de cada um dos **${REIS.length} reis e rainhas**. O mais longo foi o de D. João I, com 48 anos; o mais curto, o de D. Pedro IV, com menos de dois meses.` });
   const v = relativo(d.riqueza.PRT, d.riqueza.GBR), baixo = v.reduce((a, b) => (b.m < a.m ? b : a)), u = v[v.length - 1];
-  r.push({ destaque: `${num(baixo.m)} %`, texto: `Em ${baixo.a}, o rendimento por habitante era só esta parte do **britânico**, o ponto mais baixo em cinco séculos. Em ${u.a} já era ${num(u.m)} %.` });
+  r.push({ destaque: `${num(baixo.m)} %`, texto: `Em ${baixo.a}, o rendimento por habitante correspondia a esta percentagem do **britânico**, o ponto mais baixo em cinco séculos. Em ${u.a} já era ${num(u.m)} %.` });
   const fim = TERRAS.filter((t) => t[4]).map((t) => ({ n: t[0], d: t[4]! - t[3] })).sort((a, b) => b.d - a.d)[0];
-  r.push({ destaque: `${fim.d} anos`, texto: `Durou a administração portuguesa em **${fim.n}**, a mais longa fora da Europa entre as terras que deixaram de ser portuguesas.` });
+  r.push({ destaque: `${fim.d} anos`, texto: `Duração da administração portuguesa em **${fim.n}**, a mais longa entre os territórios que deixaram de ser portugueses.` });
   const p = m.filter((x) => x[4] === "igreja").length;
   r.push({ destaque: `${num((p / m.length) * 100)} %`, texto: `Dos ${num(m.length)} imóveis classificados do continente são **igrejas, capelas ou cruzeiros**. Castelos, torres e fortes são ${num(m.filter((x) => x[4] === "castelo").length)}.` });
   const g = 1249 - COMECO;
-  r.push({ destaque: `${g} anos`, texto: `Bastaram para a fronteira descer **do Mondego ao mar do Algarve**, entre São Mamede e a tomada de Faro.` });
+  r.push({ destaque: `${g} anos`, texto: `Tempo que a fronteira demorou a avançar **do Mondego ao mar do Algarve**, entre São Mamede e a tomada de Faro.` });
   return r;
 }

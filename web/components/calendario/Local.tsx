@@ -133,7 +133,7 @@ export function EscolhaLocal({ estado, concelhos, ano }: { estado: EstadoLocal; 
   return (
     <div className="cal-local">
       <Segmentos
-        rotulo="Onde trabalha"
+        rotulo="Local de trabalho"
         opcoes={(Object.keys(NOMES_REGIAO) as Regiao[]).map((r) => ({ valor: r, rotulo: NOMES_REGIAO[r] }))}
         valor={estado.regiao}
         onMudar={estado.setRegiao}
@@ -146,12 +146,12 @@ export function EscolhaLocal({ estado, concelhos, ano }: { estado: EstadoLocal; 
           valor={estado.concelho ?? ""}
           onEscolher={(v) => estado.setConcelho(v || null)}
           textos={TEXTOS_CONCELHO}
-          info="Para juntar o feriado municipal do concelho onde trabalha."
+          info="Indique o concelho onde trabalha para incluir o feriado municipal."
         />
         {m && (
           <p className="cal-dica">
             Feriado municipal: <strong>{m.nome}</strong>{dataMunicipal ? `, ${dataCurtaPt(dataMunicipal)}` : ""}.{" "}
-            <button type="button" className="cal-limpar" onClick={() => estado.setConcelho(null)}>Tirar o concelho</button>
+            <button type="button" className="cal-limpar" onClick={() => estado.setConcelho(null)}>Retirar o concelho</button>
           </p>
         )}
       </div>

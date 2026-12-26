@@ -17,7 +17,7 @@ import "./cursos.css";
 
 export const metadata: Metadata = {
   title: "Cursos superiores: notas de entrada, abandono, conclusão e desemprego",
-  description: "Todos os cursos superiores em Portugal: a nota média de entrada desde 2012, quem continua um ano depois, quem acaba a tempo, as notas finais e o desemprego registado, curso a curso e escola a escola.",
+  description: "Cursos superiores em Portugal: nota média de entrada desde 2012, alunos que continuam ao fim de um ano, conclusão no tempo previsto, notas finais e desemprego registado, por curso e instituição.",
   alternates: { canonical: "/cursos-superiores" },
 };
 
@@ -37,17 +37,15 @@ export default function PaginaCursos() {
         <header className="tema-cabeca">
           <IconeTema tema="cursos-superiores" tamanho={72} classe="tema-icone" />
           <h1>Cursos superiores</h1>
-          <p className="tema-resumo">
-            {cursos} licenciaturas, mestrados e cursos técnicos: com que nota se entra, quem fica, quem acaba a tempo e quem encontra trabalho.
-            <Info sobre="estes dados">
-              São da base de dados do portal InfoCursos, da Direção-Geral de Estatísticas da Educação e Ciência, edição de {d.edicao.slice(0, 4)}. Os cursos militares e policiais não entram. As percentagens de cursos com poucos
-              alunos variam muito de um ano para o outro; nos gráficos só entram os que têm dez ou mais.
+          <p className="tema-resumo">{cursos} licenciaturas, mestrados e cursos técnicos, com a nota de entrada, a percentagem de alunos que continuam ao fim de um ano, a conclusão no tempo previsto e o desemprego registado. <Info sobre="estes dados">
+              Os dados são da base do portal InfoCursos, da Direção-Geral de Estatísticas da Educação e Ciência, edição de {d.edicao.slice(0, 4)}. Os cursos militares e policiais não estão incluídos. As percentagens de cursos com poucos
+              alunos variam muito de um ano para o outro; os gráficos incluem apenas os que têm dez ou mais.
             </Info>
           </p>
         </header>
         <Cursos
           pontos={p} anos={d.anos} areas={d.areas} distritos={d.distritos} escolas={d.escolas} nomes={nomesComuns(d)} letivo={d.letivo} inicial={d.cursos.find((c) => c.id === topo.id)!}
-          frases={<section aria-labelledby="csu-frases"><TituloSeccao id="csu-frases">O que os cursos mostram</TituloSeccao><Analise itens={analiseCursos(d)} /></section>}
+          frases={<section aria-labelledby="csu-frases"><TituloSeccao id="csu-frases">Principais resultados</TituloSeccao><Analise itens={analiseCursos(d)} /></section>}
         />
         <p className="parlamento-nota nota-fim">
           Fonte: DGEEC, <a href={d.url}>InfoCursos</a>, com dados dos estabelecimentos de ensino superior, do Instituto para o Ensino Superior e do IEFP. Edição de {d.edicao.slice(0, 4)}, lida a {dataLonga(d.atualizado.slice(0, 10))}.

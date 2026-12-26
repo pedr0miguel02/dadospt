@@ -26,8 +26,8 @@ const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, 
 export function cartaoCursos(d: DadosCursos): CartaoPartilha {
   const k = d.anos.length - 1, l = pontos(d).filter((p) => p.notas[k] !== null).sort((a, b) => b.notas[k]! - a.notas[k]!).slice(0, 10);
   return {
-    titulo: `Os cursos com a nota de entrada mais alta em ${d.anos[k]}`,
-    subtitulo: "Nota média de quem entrou pelo concurso nacional de acesso, de 0 a 20.",
+    titulo: `Cursos com a nota de entrada mais alta em ${d.anos[k]}`,
+    subtitulo: "Nota média dos alunos colocados pelo concurso nacional de acesso, de 0 a 20.",
     fonte: "Fonte: DGEEC, InfoCursos",
     endereco: "lusometro.pt/cursos-superiores",
     ficheiro: `cursos-superiores-${d.anos[k]}`,
@@ -38,7 +38,7 @@ export function cartaoCursos(d: DadosCursos): CartaoPartilha {
 export function cartaoEscolas(d: DadosEscolas): CartaoPartilha {
   const u = (n: NivelEscola) => d.pais[n].cte[d.pais[n].cte.length - 1][1];
   return {
-    titulo: "Quantos alunos acabam a tempo",
+    titulo: "Conclusão no tempo previsto",
     subtitulo: `Alunos que concluíram cada nível de ensino no número de anos previsto, em ${d.anos.sc[d.anos.sc.length - 1]}, em percentagem. Continente.`,
     fonte: "Fonte: DGEEC, InfoEscolas",
     endereco: "lusometro.pt/escolas",
@@ -50,7 +50,7 @@ export function cartaoEscolas(d: DadosEscolas): CartaoPartilha {
 export function cartaoInternamentos(d: DadosInternamentos): CartaoPartilha {
   const ano = d.anos[d.anos.length - 1], l = somar(d, ano, "T", null).map((v, i) => ({ nome: MOTIVO[d.capitulos[i][0]].nome, v: v[0] })).sort((a, b) => b.v - a.v).slice(0, 10);
   return {
-    titulo: `Porque se vai parar ao hospital, em ${ano}`,
+    titulo: `Motivos de internamento, em ${ano}`,
     subtitulo: "Internamentos nos hospitais do SNS do Continente, pelo motivo principal.",
     fonte: "Fonte: Portal da Transparência do SNS",
     endereco: "lusometro.pt/internamentos",
@@ -62,7 +62,7 @@ export function cartaoInternamentos(d: DadosInternamentos): CartaoPartilha {
 export function cartaoUrgencias(d: DadosUrgencias, s: DadosDiarios): CartaoPartilha {
   const u = ultimoDia(s), l = REGIOES_URG.map(([id, nome]) => ({ nome, v: s.valores[id].espera[u.k] })).filter((x): x is { nome: string; v: number } => x.v != null).sort((a, b) => b.v - a.v);
   return {
-    titulo: "Quanto se esperou nas urgências",
+    titulo: "Tempo de espera nas urgências",
     subtitulo: `Tempo médio entre a triagem e o médico, em minutos, a ${extenso(u.iso)}.`,
     fonte: "Fonte: Portal da Transparência do SNS",
     endereco: "lusometro.pt/urgencias",
@@ -74,7 +74,7 @@ export function cartaoUrgencias(d: DadosUrgencias, s: DadosDiarios): CartaoParti
 export function cartaoEmergencia(d: DadosEmergencia): CartaoPartilha {
   const n = d.meses.length, l = Object.keys(TIPOLOGIAS).filter((k) => d.tipos[k] && k !== "outros_problemas" && k !== "geral").map((k) => ({ nome: TIPOLOGIAS[k], v: d.tipos[k].slice(n - 12).reduce((a, b) => a + b, 0) })).sort((a, b) => b.v - a.v).slice(0, 10);
   return {
-    titulo: "Porque se liga para o 112",
+    titulo: "Motivos das chamadas para o INEM",
     subtitulo: "Chamadas encaminhadas para o INEM em doze meses, pelos motivos mais frequentes.",
     fonte: "Fonte: INEM, Portal da Transparência do SNS",
     endereco: "lusometro.pt/emergencia-medica",
@@ -86,8 +86,8 @@ export function cartaoEmergencia(d: DadosEmergencia): CartaoPartilha {
 export function cartaoDoacoes(d: DadosDoacoes): CartaoPartilha {
   const l = d.doacoes.filter((x) => x.para).sort((a, b) => b.valor - a.valor).slice(0, 8);
   return {
-    titulo: "O património público que foi doado",
-    subtitulo: `As doações mais valiosas declaradas de ${Math.min(...d.doacoes.map((x) => x.ano))} a ${Math.max(...d.doacoes.map((x) => x.ano))}, por quem as recebeu.`,
+    titulo: "Património público doado",
+    subtitulo: `Doações de maior valor declaradas de ${Math.min(...d.doacoes.map((x) => x.ano))} a ${Math.max(...d.doacoes.map((x) => x.ano))}, por beneficiário.`,
     fonte: "Fonte: Inspeção-Geral de Finanças",
     endereco: "lusometro.pt/patrimonio-doado",
     ficheiro: "patrimonio-doado",
@@ -110,8 +110,8 @@ export function cartaoTribunal(l: LinhaTC[]): CartaoPartilha {
 export function cartaoCrime(p: CrimeNoConcelho, anos: number[]): CartaoPartilha {
   const u = anos.length - 1, l = CRIMES.filter((c) => c.grupo === "concretos" && c.id !== "integridade").map((c) => ({ nome: c.nome, v: p.n[c.id][u] ?? 0 })).sort((a, b) => b.v - a.v);
   return {
-    titulo: `Os crimes registados em ${anos[u]}`,
-    subtitulo: `Crimes registados pelas polícias, em sete tipos concretos. Ao todo, foram ${(p.n.total[u] ?? 0).toLocaleString("pt-PT", { useGrouping: "always" })}.`,
+    titulo: `Crimes registados em ${anos[u]}`,
+    subtitulo: `Crimes registados pelas polícias, em sete tipos concretos. Total: ${(p.n.total[u] ?? 0).toLocaleString("pt-PT", { useGrouping: "always" })}.`,
     fonte: "Fonte: INE e DGPJ",
     endereco: "lusometro.pt/crime",
     ficheiro: `crime-${anos[u]}`,
@@ -120,9 +120,9 @@ export function cartaoCrime(p: CrimeNoConcelho, anos: number[]): CartaoPartilha 
 }
 
 export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
-  const nomes = ["Chegam ao contador e são pagos", "Perdem-se em fugas e ruturas", "Falham no contador", "Usam-se sem ser cobrados", "São tirados sem autorização"];
+  const nomes = ["São medidos e faturados", "Perdem-se em fugas e ruturas", "Não são registados pelo contador", "São usados sem cobrança", "São tirados sem autorização"];
   return {
-    titulo: "Para onde vão cem litros de água",
+    titulo: "Destino de cada cem litros de água da rede",
     subtitulo: `De cada cem litros que entraram nas redes do continente em ${ano}.`,
     fonte: "Fontes: © ERSAR, www.ersar.pt, e INE",
     endereco: "lusometro.pt/agua-da-torneira",
@@ -134,8 +134,8 @@ export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
 export function cartaoEmpregoPublico(d: DadosEmpregoPublico): CartaoPartilha {
   const l = [...d.carreiras].sort((a, b) => b.v.at(-1)! - a.v.at(-1)!).slice(0, 10);
   return {
-    titulo: "Quem trabalha para o Estado",
-    subtitulo: `São ${d.total.at(-1)!.toLocaleString("pt-PT")} postos de trabalho no fim de ${NOME_TRIMESTRE(d.trimestres.at(-1)!)}. As dez profissões com mais gente.`,
+    titulo: "Emprego público",
+    subtitulo: `Total de ${d.total.at(-1)!.toLocaleString("pt-PT")} postos de trabalho no fim de ${NOME_TRIMESTRE(d.trimestres.at(-1)!)}. As dez profissões com mais trabalhadores.`,
     fonte: "Fonte: DGAEP, Síntese Estatística do Emprego Público",
     endereco: "lusometro.pt/emprego-publico",
     ficheiro: `emprego-publico-${d.trimestres.at(-1)}`,
@@ -148,7 +148,7 @@ export function cartaoPisa(d: DadosPisa): CartaoPartilha {
   const v = d.notas.leitura.media.PT;
   return {
     titulo: "O que sabem os alunos de 15 anos a leitura",
-    subtitulo: `A nota média de Portugal em cada edição do PISA, de ${d.ciclos[0]} a ${d.ciclos.at(-1)}. Em ${d.ciclos.at(-1)}, a média da OCDE é ${Math.round(d.notas.leitura.media.OCDE.at(-1)!)}.`,
+    subtitulo: `Nota média de Portugal em cada edição do PISA, de ${d.ciclos[0]} a ${d.ciclos.at(-1)}. Em ${d.ciclos.at(-1)}, a média da OCDE é ${Math.round(d.notas.leitura.media.OCDE.at(-1)!)}.`,
     fonte: "Fonte: OCDE, PISA 2025",
     endereco: "lusometro.pt/pisa",
     ficheiro: "pisa-leitura",
@@ -170,7 +170,7 @@ export function cartaoCinema(d: DadosCinema): CartaoPartilha {
 
 export function cartaoCensos(anos: number[], pop: (number | null)[]): CartaoPartilha {
   return {
-    titulo: "Quantos éramos em cada censo",
+    titulo: "População em cada censo",
     subtitulo: `Habitantes de Portugal, de ${anos[0]} a ${anos[anos.length - 1]}, em milhões.`,
     fonte: "Fonte: INE, Recenseamentos da População",
     endereco: "lusometro.pt/censos",
@@ -181,7 +181,7 @@ export function cartaoCensos(anos: number[], pop: (number | null)[]): CartaoPart
 
 export function cartaoMedicamentos(anos: { ano: string; v: number[] }[]): CartaoPartilha {
   return {
-    titulo: "Quanto se gasta em medicamentos",
+    titulo: "Despesa com medicamentos",
     subtitulo: `SNS e utentes, nas farmácias e nos hospitais do SNS, em milhões de euros. Continente.`,
     fonte: "Fonte: Portal da Transparência do SNS",
     endereco: "lusometro.pt/medicamentos",
@@ -206,7 +206,7 @@ export function cartaoMinas(d: DadosMinas): CartaoPartilha {
   const m = new Map<string, number>();
   for (const t of d.titulos) for (const s of t.s) m.set(s, (m.get(s) ?? 0) + 1);
   return {
-    titulo: "O que se tira e o que se procura no chão",
+    titulo: "Minas e prospeção por mineral",
     subtitulo: "Títulos e pedidos de minas que incluem cada mineral. Continente.",
     fonte: "Fonte: DGEG",
     endereco: "lusometro.pt/minas",
@@ -218,7 +218,7 @@ export function cartaoMinas(d: DadosMinas): CartaoPartilha {
 export function cartaoCentrais(d: DadosCentrais): CartaoPartilha {
   const conta = (t: TipoCentral) => (t === "eolica" ? d.pontos.filter((p) => d.centrais[p[2]].t === t).length : d.centrais.filter((c) => c.t === t).length);
   return {
-    titulo: "As centrais elétricas no mapa",
+    titulo: "Mapa das centrais elétricas",
     subtitulo: "Aerogeradores e centrais licenciados no Continente.",
     fonte: "Fonte: DGEG",
     endereco: "lusometro.pt/centrais-eletricas",
@@ -230,8 +230,8 @@ export function cartaoCentrais(d: DadosCentrais): CartaoPartilha {
 export function cartaoTribunais(d: DadosTribunais, pendentes: number[]): CartaoPartilha {
   const u = d.anos.length - 1;
   return {
-    titulo: "Os processos à espera nos tribunais",
-    subtitulo: `Processos por acabar a 31 de dezembro de cada ano, nos tribunais judiciais de 1.ª instância, de ${d.anos[0]} a ${d.anos[u]}.`,
+    titulo: "Processos pendentes nos tribunais",
+    subtitulo: `Processos pendentes a 31 de dezembro de cada ano, nos tribunais judiciais de 1.ª instância, de ${d.anos[0]} a ${d.anos[u]}.`,
     fonte: "Fonte: INE, com dados da DGPJ",
     endereco: "lusometro.pt/tribunais",
     ficheiro: "tribunais",
@@ -242,7 +242,7 @@ export function cartaoTribunais(d: DadosTribunais, pendentes: number[]): CartaoP
 export function cartaoDesporto(d: DadosDesporto): CartaoPartilha {
   const u = d.anos.length - 1, l = Object.keys(d.praticantes).filter((m) => m !== "Total" && m !== "Outras").sort((a, b) => soma(d.praticantes[b][u]) - soma(d.praticantes[a][u])).slice(0, 9);
   return {
-    titulo: "As modalidades com mais praticantes",
+    titulo: "Modalidades com mais praticantes",
     subtitulo: `Praticantes inscritos nas federações desportivas em ${d.anos[u]}.`,
     fonte: "Fonte: INE, com dados do IPDJ",
     endereco: "lusometro.pt/desporto",
@@ -254,8 +254,8 @@ export function cartaoDesporto(d: DadosDesporto): CartaoPartilha {
 export function cartaoPoluentes(d: DadosPoluentes): CartaoPartilha {
   const u = d.anos.length - 1, l = Object.entries(d.poluentes.PM2_5.fontes).sort((a, b) => b[1][u] - a[1][u]).slice(0, 8), t = d.poluentes.PM2_5.total[u];
   return {
-    titulo: "De onde vêm as partículas finas",
-    subtitulo: `Percentagem do total lançado para o ar em Portugal em ${d.anos[u]}, por fonte.`,
+    titulo: "Fontes das partículas finas",
+    subtitulo: `Percentagem do total emitido em Portugal em ${d.anos[u]}, por fonte.`,
     fonte: "Fonte: Eurostat, com o inventário nacional de emissões",
     endereco: "lusometro.pt/poluentes",
     ficheiro: "poluentes-do-ar",

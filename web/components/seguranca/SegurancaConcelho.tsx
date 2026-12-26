@@ -84,10 +84,10 @@ export function SegurancaConcelho({ indicadores, concelhos }: { indicadores: Ind
   return (
     <>
       <section aria-labelledby="ss-o-seu" className="ss-seccao">
-        <TituloSeccao id="ss-o-seu">{c ? c.nome : "No país e no seu concelho"}<Info sobre="as fichas"><Ler>Cada quadro é uma prestação. A linha é o país, ano a ano. A régua por baixo tem um traço por concelho, do valor mais baixo ao mais alto, com o seu a vermelho.</Ler>A linha cheia é o {c ? "concelho" : "país"}{c ? " e a tracejada é o país" : ""}. Em baixo, cada traço é um dos 308 concelhos, do valor mais baixo ao mais alto; nos números de pessoas, que dependem sobretudo do tamanho de cada concelho, a escala é logarítmica.</Info></TituloSeccao>
+        <TituloSeccao id="ss-o-seu">{c ? c.nome : "Prestações no país e em cada concelho"}<Info sobre="as fichas"><Ler>Cada quadro é uma prestação. A linha mostra a evolução no país. A escala por baixo tem um traço por concelho, do valor mais baixo ao mais alto, com o concelho escolhido a vermelho.</Ler>A linha cheia é o {c ? "concelho" : "país"}{c ? " e a tracejada é o país" : ""}. Na escala, cada traço é um dos 308 concelhos, do valor mais baixo ao mais alto; nos números de pessoas, que dependem sobretudo do tamanho de cada concelho, a escala é logarítmica.</Info></TituloSeccao>
         <div className="ss-escolha" data-sem-imagem>
           <EscolherPais opcoes={opcoes} valor={slug} onEscolher={setSlug} rotulo="Concelho" textos={CAIXA} classe="escolher-coluna" />
-          <button type="button" className="chip" onClick={sorte}>Um à sorte</button>
+          <button type="button" className="chip" onClick={sorte}>Concelho aleatório</button>
           {c && <><button type="button" className="chip" onClick={() => setSlug("")}>Ver o país</button><Link href={`/concelhos/${c.slug}`}>Página do concelho</Link></>}
         </div>
         <ul className="ss-fichas">
@@ -106,7 +106,7 @@ export function SegurancaConcelho({ indicadores, concelhos }: { indicadores: Ind
         </ul>
       </section>
       <section aria-labelledby="ss-cruzar" className="ss-seccao">
-        <TituloSeccao id="ss-cruzar">Os 308 concelhos em duas medidas<Info sobre="o gráfico"><Ler>Cada ponto é um concelho: para a direita, valor mais alto numa medida; para cima, mais alto na outra. As linhas a tracejado são o valor do país. Quem está acima e à direita das duas tem mais das duas coisas. Troque as medidas nas caixas.</Ler>Cada ponto é um concelho, no lugar dos seus dois valores. Clique num ponto para o ver nas fichas. O rendimento social de inserção está em escala logarítmica, porque vai de 4 a mais de 140 pessoas por mil. Dois valores altos no mesmo concelho não querem dizer que um cause o outro.</Info></TituloSeccao>
+        <TituloSeccao id="ss-cruzar">Comparação dos 308 concelhos em dois indicadores<Info sobre="o gráfico"><Ler>Cada ponto é um concelho: quanto mais à direita, maior o valor do primeiro indicador; quanto mais acima, maior o do segundo. As linhas a tracejado são o valor do país. Escolha os indicadores nas caixas.</Ler>Escolha um ponto para ver o concelho nas fichas. O rendimento social de inserção está em escala logarítmica, porque vai de 4 a mais de 140 pessoas por mil. Dois valores altos no mesmo concelho não significam que um seja a causa do outro.</Info></TituloSeccao>
         <Dispersao taxas={taxas} concelhos={concelhos} codigo={codigo} aoEscolher={setSlug} />
       </section>
     </>

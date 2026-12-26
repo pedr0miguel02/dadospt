@@ -15,7 +15,7 @@ export function PorAno({ anos }: { anos: AnoAnuncios[] }) {
   return (
     <div className="cpa">
       <div className="cpa-texto">
-        <p className="cc-frase" aria-live="polite">Em <b>{a.ano}</b> anunciaram-se <b>{n(a.n)}</b> concursos{a.prazo ? <>, com <b>{a.prazo.toLocaleString("pt-PT")} dias</b> para responder no do meio</> : null}.</p>
+        <p className="cc-frase" aria-live="polite">Em <b>{a.ano}</b> anunciaram-se <b>{n(a.n)}</b> concursos{a.prazo ? <>, com <b>{a.prazo.toLocaleString("pt-PT")} dias</b> de prazo mediano para responder</> : null}.</p>
         <ul className="cc-legenda">{camadas.map((c) => <li key={c.chave} className={so && so !== c.chave ? "apagada" : undefined}><button type="button" aria-pressed={so === c.chave} onClick={() => setSo(so === c.chave ? null : c.chave)}><span className={`gc-ponto gc-${c.cor}`} /><span>{c.nome}</span><b>{n(c.valores[k] ?? 0)}</b></button></li>)}</ul>
       </div>
       <AreasEmpilhadas anos={anos.map((x) => String(x.ano))} camadas={camadas} atual={k} aoMudar={setK} escolhida={so} aoEscolher={setSo} formatar={n} rotulo="Concursos anunciados por ano" altura={320} passo={2} />

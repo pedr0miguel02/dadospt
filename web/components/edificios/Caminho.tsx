@@ -1,6 +1,6 @@
 "use client";
 
-/** O caminho de uma lei europeia de edifício em edifício: a folha anda de paragem em paragem uma vez, quando a secção chega, e depois vai para onde se tocar. */
+/** Processo legislativo europeu de edifício em edifício: a folha anda de paragem em paragem uma vez, quando a secção chega, e depois vai para onde se tocar. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Info, Ler } from "@/components/Info";
@@ -9,11 +9,11 @@ import { edificio, type IdEdificio } from "@/lib/edificios";
 
 export function Caminho({ votadas, aprovadas, portugal }: { votadas: number; aprovadas: number; /** O contorno do continente (lib/mapaEuropa.ts). */ portugal: string }) {
   const paragens: { id: IdEdificio | null; verbo: string; quem: string; texto: string }[] = [
-    { id: "berlaymont", verbo: "Propõe", quem: "Comissão Europeia", texto: "Quase todas as leis europeias começam aqui. A Comissão escreve a proposta e envia‑a ao Parlamento e aos ministros." },
-    { id: "weiss", verbo: "Vota", quem: "Parlamento Europeu", texto: `Os eurodeputados mudam o texto e votam‑no. Desde julho de 2024, uma lei foi a votos por inteiro ${votadas} vezes e passou em ${aprovadas}.` },
-    { id: "europa", verbo: "Aprova", quem: "Conselho da União Europeia", texto: "Os ministros dos 27 têm de aprovar exatamente o mesmo texto. Enquanto não concordam, os dois lados negoceiam." },
-    { id: null, verbo: "Aplica", quem: "Portugal", texto: "Um regulamento vale logo, tal como está. Uma diretiva dá um prazo para o país a passar a lei portuguesa." },
-    { id: "tribunal", verbo: "Fiscaliza", quem: "Tribunal de Justiça", texto: "Se um país não cumpre, a Comissão pode levá‑lo a tribunal. A sentença é obrigatória e pode acabar em multa." },
+    { id: "berlaymont", verbo: "Propõe", quem: "Comissão Europeia", texto: "A maior parte das leis europeias começa com uma proposta da Comissão, enviada ao Parlamento e ao Conselho." },
+    { id: "weiss", verbo: "Vota", quem: "Parlamento Europeu", texto: `Os eurodeputados alteram e votam o texto. Desde julho de 2024 houve ${votadas} votações finais de leis, das quais ${aprovadas} com aprovação.` },
+    { id: "europa", verbo: "Aprova", quem: "Conselho da União Europeia", texto: "Os ministros dos 27 países têm de aprovar o mesmo texto que o Parlamento. Até haver acordo, as duas instituições negoceiam." },
+    { id: null, verbo: "Aplica", quem: "Portugal", texto: "Um regulamento aplica‑se diretamente. Uma diretiva tem um prazo para ser transposta para a lei portuguesa." },
+    { id: "tribunal", verbo: "Fiscaliza", quem: "Tribunal de Justiça", texto: "Se um país não cumprir a lei, a Comissão pode recorrer ao Tribunal. A decisão é obrigatória e pode incluir uma multa." },
   ];
   const [k, setK] = useState(0), lista = useRef<HTMLOListElement>(null), folha = useRef<HTMLSpanElement>(null), parou = useRef(false), k0 = useRef(0);
   const colocar = useCallback((n: number, salto: boolean) => {
@@ -33,7 +33,7 @@ export function Caminho({ votadas, aprovadas, portugal }: { votadas: number; apr
   }, [colocar]);
   return (
     <section className="edf-caminho" data-fundo="marinho" aria-labelledby="edf-lei">
-      <TituloSeccao id="edf-lei" fonte="Tratado sobre o Funcionamento da União Europeia e Parlamento Europeu, dados abertos">O caminho de uma lei europeia<Info sobre="este caminho"><Ler>Lê‑se da esquerda para a direita, como um caminho: cada edifício é a instituição que trata desse passo. O papel anda de um para o outro.</Ler>É o processo legislativo ordinário, o mais usado (artigos 289.º e 294.º do Tratado sobre o Funcionamento da União Europeia). Há matérias com outras regras: nos impostos e em boa parte da política externa, os 27 têm de estar todos de acordo e o Parlamento tem um papel menor. O Parlamento pode votar uma lei em Estrasburgo ou em Bruxelas; o edifício desenhado é o da sua sede.</Info></TituloSeccao>
+      <TituloSeccao id="edf-lei" fonte="Tratado sobre o Funcionamento da União Europeia e Parlamento Europeu, dados abertos">Processo legislativo europeu<Info sobre="este caminho"><Ler>O esquema lê‑se da esquerda para a direita. Cada edifício é a instituição responsável por essa fase.</Ler>É o processo legislativo ordinário, o mais usado (artigos 289.º e 294.º do Tratado sobre o Funcionamento da União Europeia). Algumas matérias têm outras regras: nos impostos e em grande parte da política externa é necessária a unanimidade dos 27 países e o Parlamento tem um papel menor. O Parlamento pode votar uma lei em Estrasburgo ou em Bruxelas; o edifício desenhado é o da sua sede.</Info></TituloSeccao>
       <ol ref={lista}>
         {paragens.map((p, i) => { const e = p.id && edificio(p.id); return (
           <li key={p.verbo} data-aqui={i === k || undefined} data-feito={i <= k || undefined}>

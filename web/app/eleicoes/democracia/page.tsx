@@ -13,8 +13,8 @@ import "./democracia.css";
 import { cartaoDemocracia } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "Desde o 25 de Abril: Presidentes, governos e a Assembleia, dia a dia",
-  description: "Quem foi Presidente da República e quem chefiou o Governo em cada dia desde 1974, com os partidos de cada Governo e os deputados de cada partido na Assembleia, numa régua do tempo que se percorre ou se vê passar.",
+  title: "Democracia desde 1974: Presidentes, governos e Assembleia",
+  description: "Presidentes da República, chefes do Governo e composição da Assembleia em cada dia desde o 25 de Abril de 1974, numa linha do tempo.",
   alternates: { canonical: "/eleicoes/democracia" },
 };
 
@@ -33,22 +33,17 @@ export default function Pagina25Abril() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="cravo" tamanho={72} classe="tema-icone" />
-          <h1>Desde o 25 de Abril</h1>
-          <p className="tema-resumo">
-            Quem foi Presidente da República, quem chefiou o Governo e como estava a Assembleia em cada dia desde 1974. Puxe a
-            fita dos anos para a frente e para trás, ande de acontecimento em acontecimento ou veja-os passar, um de cada vez.
-          </p>
+          <h1>Democracia desde 1974</h1>
+          <p className="tema-resumo">Presidente da República, chefe do Governo e composição da Assembleia em cada dia desde 1974. Arraste a linha do tempo ou avance entre acontecimentos.</p>
           <p className="parlamento-nota">
             {d.governos.length} governos, {d.presidentes.filter((p) => !p.nome.startsWith("Junta")).length} Presidentes da República e{" "}
             {d.eleicoes.length} eleições para a Assembleia.
             <Info sobre="as fontes desta página">
               As datas de posse dos governos são as do Portal do Governo e as dos Presidentes, as da Presidência da República. Os
               partidos de cada Governo são os que tinham membros nesse Governo; os seis governos provisórios (1974 a 1976) e os
-              três de iniciativa presidencial (1978 e 1979) não se contam como de nenhum partido. Os deputados de cada partido são
+              três de iniciativa presidencial (1978 e 1979) não são atribuídos a nenhum partido. Os deputados de cada partido são
               os dos resultados oficiais do Ministério da Administração Interna, como nas páginas das legislativas: uma coligação
-              tem a cor do partido que a lidera. Os dias e as contas vão até ao dia escolhido. As fotografias vêm da Wikimedia
-              Commons, com licenças livres, e foram recortadas à volta do rosto; quem não tem uma fotografia de licença clara
-              aparece com as iniciais. O autor e a licença de cada uma aparecem ao passar o rato ou ao tocar na fotografia, e
+              tem a cor do partido que a lidera. Os totais são calculados até ao dia escolhido. As fotografias são da Wikimedia Commons, com licenças livres, e foram recortadas; as pessoas sem fotografia com licença livre são identificadas pelas iniciais. O autor e a licença de cada uma aparecem ao passar o rato ou ao tocar na fotografia, e
               estão todos nas <Link href="/fontes#fotografias">fontes</Link>.
             </Info>
           </p>

@@ -215,9 +215,12 @@ export const DESCRICAO_AGREGACAO: Record<Agregacao, string> = {
 
 /** "de janeiro de 2016 a março de 2026", mas "do 4.º trimestre de 2016 ao 3.º trimestre de 2026". */
 export function entrePeriodos(a: string, b: string): string {
-  const ordinal = (t: string) => /^\d+\.º/.test(t);
+  const ordinal = (t: string) => /^(\d+\.º|ano letivo)/.test(t);
   return `${ordinal(a) ? "do" : "de"} ${a} ${ordinal(b) ? "ao" : "a"} ${b}`;
 }
+
+/** O mesmo, a partir dos períodos em código: «de janeiro de 1997 a novembro de 2026». */
+export const dePeriodoA = (a: string, b: string, freq: Frequencia): string => entrePeriodos(periodoLongo(a, freq), periodoLongo(b, freq));
 
 export function periodoLongo(periodo: string, freq: Frequencia): string {
   const [ano, sub] = partes(periodo, freq);

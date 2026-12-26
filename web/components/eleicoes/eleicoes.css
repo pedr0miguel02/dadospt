@@ -157,6 +157,8 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-ganhos-detalhe { grid-column: 2 / 4; font-size: 0.8rem; color: var(--tinta-3); }
 
 .ele-evol-tabela td { min-width: 92px; }
+/* O partido fica sempre à vista: a tabela abre nas eleições mais recentes, à direita */
+.ele-evol-tabela th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; background: var(--pedra); box-shadow: 10px 0 10px -10px color-mix(in srgb, var(--tinta) 22%, transparent); }
 .ele-evol-tabela .marcado { background: var(--superficie); }
 .ele-mini { display: block; height: 4px; margin-bottom: 6px; border-radius: 2px; background: var(--grelha); overflow: hidden; }
 .ele-mini span { display: block; height: 100%; margin-left: auto; }

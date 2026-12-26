@@ -30,13 +30,13 @@ export function MosaicoContas({ dados, k, titulo: Titulo = "h2", aoEscolher, chi
   return (
     <div className="mzc">
       <header className="mzc-topo">
-        <Titulo className="mzc-titulo">Cada azulejo são mil milhões de euros<Info rotulo="Como se lê este gráfico"><Ler>Cada azulejo são mil milhões de euros e cada cor é uma área em que o Estado gastou. Quanto mais azulejos de uma cor, mais dinheiro foi para aí. No botão, troque o que se gastou pelo que se recebeu.</Ler></Info></Titulo>
+        <Titulo className="mzc-titulo">Receitas e despesas do Estado<Info rotulo="Como se lê este gráfico"><Ler>Cada azulejo representa mil milhões de euros e cada cor é uma área da despesa. Quanto mais azulejos de uma cor, maior a despesa nessa área. Os botões alternam entre despesas e receitas.</Ler></Info></Titulo>
         <div>
-          <p>Os {numero(total, 1)} mil milhões que o Estado {lado} em {ano}.{lugares !== undefined && <> O quadro tem sempre os azulejos do ano mais alto; os apagados estão por encher.</>}</p>
+          <p>Em {ano}, o Estado {lado} {numero(total, 1)} mil milhões de euros. Os valores de cada área estão também em mil milhões de euros.{lugares !== undefined && <> O número total de azulejos corresponde ao ano com o valor mais alto; os que faltam para esse valor aparecem apagados.</>}</p>
           <Seletor legenda="" valor={lado} onMudar={(v) => { setLado(v as "gastou" | "recebeu"); setEm(null); }} opcoes={[{ valor: "gastou", rotulo: "Gastou" }, { valor: "recebeu", rotulo: "Recebeu" }]} />
         </div>
       </header>
-      <Mosaico partes={partes} peca={1} linhas={7} linhasTelemovel={dados.anos.length > 1 ? 16 : 12} lugares={lugares} destaque={em} aoPassar={setEm} rotulo={`O que o Estado ${lado} em ${ano}, em mil milhões de euros: ${partes.filter((p) => p.valor > 0).map((p) => `${p.nome} ${numero(p.valor, 1)}`).join(", ")}`} />
+      <Mosaico partes={partes} peca={1} linhas={7} linhasTelemovel={dados.anos.length > 1 ? 16 : 12} lugares={lugares} destaque={em} aoPassar={setEm} rotulo={`Valores que o Estado ${lado} em ${ano}, em mil milhões de euros: ${partes.filter((p) => p.valor > 0).map((p) => `${p.nome} ${numero(p.valor, 1)}`).join(", ")}`} />
       <LegendaMosaico partes={partes} formatar={(v) => numero(v, 1)} destaque={em} aoPassar={setEm} aoEscolher={aoEscolher} />
       {children}
     </div>

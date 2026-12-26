@@ -77,13 +77,13 @@ export function Causas({ dados, resumo = false }: { dados: DadosCausas; resumo?:
       {!resumo && (
         <section className="cau-ficha" style={{ "--cau-cor": COR_CAUSA[g.id] } as React.CSSProperties} aria-live="polite">
           <header>
-            <h2>{g.n}<Info rotulo="Como se lê este gráfico"><Ler>A linha a cores são as mortes por este grupo de doenças em cada ano; as outras são as doenças que mais pesam dentro dele. As barras repartem o último ano. O rato ou o dedo mostram o valor de cada ano.</Ler></Info></h2>
-            <p><b>{n0(doSexo(g))}</b> óbitos {sexo === "M" ? "de homens " : sexo === "F" ? "de mulheres " : ""}em {ult}, {pct((doSexo(g) / totalSexo) * 100)} do total. {totais[idadePico] > 100 && <>É {pct((de(g, idadePico) / totais[idadePico]) * 100)} dos óbitos {idadePico === 0 ? "antes do primeiro ano" : idadePico === nI - 1 ? "aos 95 ou mais anos" : `dos ${dados.idades[idadePico].replace("–", " aos ")} anos`}, a idade em que mais pesa.</>}</p>
+            <h2>{g.n}<Info rotulo="Como se lê este gráfico"><Ler>A linha a cores é o número de óbitos por este grupo de doenças em cada ano; as outras linhas são as principais doenças do grupo. As barras mostram a distribuição no último ano. Passe o rato ou toque para ver o valor de cada ano.</Ler></Info></h2>
+            <p><b>{n0(doSexo(g))}</b> óbitos {sexo === "M" ? "de homens " : sexo === "F" ? "de mulheres " : ""}em {ult}, {pct((doSexo(g) / totalSexo) * 100)} do total. {totais[idadePico] > 100 && <>Representa {pct((de(g, idadePico) / totais[idadePico]) * 100)} dos óbitos {idadePico === 0 ? "antes do primeiro ano" : idadePico === nI - 1 ? "aos 95 ou mais anos" : `dos ${dados.idades[idadePico].replace("–", " aos ")} anos`}, o grupo de idades com a percentagem mais alta.</>}</p>
           </header>
           <div className="cau-ficha-corpo">
             <div><h3>Óbitos por ano, homens e mulheres</h3><LinhaAnos anos={dados.anos} linhas={[{ nome: g.n, valores: g.anos, cor: COR_CAUSA[g.id] }, ...g.partes.slice(0, 3).map((p, i) => ({ nome: p.n, valores: p.anos, cor: ["var(--tinta)", "var(--tinta-2)", "var(--tinta-3)"][i], fina: true }))]} formatar={n0} rotulo={g.n} altura={230} /></div>
             {partes.length > 0 && (
-              <div><h3>O que entra aqui, em {ult}</h3>
+              <div><h3>Doenças incluídas, em {ult}</h3>
                 <ol className="cau-partes">
                   {[...partes, ...(resto > 0 ? [{ n: "Outras", v: resto }] : [])].map((p) => <li key={p.n} data-dica={`${p.n}: ${n0(p.v)} óbitos`}><span>{p.n}</span><i><i style={{ width: `${(p.v / Math.max(...partes.map((x) => x.v), resto)) * 100}%` }} /></i><b>{n0(p.v)}</b></li>)}
                 </ol>

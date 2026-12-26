@@ -27,7 +27,7 @@ const LISTA: { id: string; slug: string; curto: string; taxa: boolean }[] = [
   { id: "pt.protecao-social.pensao-media", slug: "pensao-media", curto: "Pensão média", taxa: true },
   { id: "pt.protecao-social.valor-subsidio-desemprego", slug: "valor-medio-do-subsidio-de-desemprego", curto: "Subsídio de desemprego", taxa: true },
   { id: "pt.protecao-social.duracao-subsidio-doenca", slug: "duracao-do-subsidio-de-doenca", curto: "Baixa por doença", taxa: true },
-  { id: "pt.protecao-social.licenca-pai-mae", slug: "licenca-parental-dos-pais-face-a-das-maes", curto: "Licença dos pais", taxa: true },
+  { id: "pt.protecao-social.licenca-pai-mae", slug: "licenca-parental-dos-pais-face-a-das-maes", curto: "Licença parental", taxa: true },
   { id: "pt.protecao-social.abono-familia", slug: "abono-de-familia", curto: "Abono de família", taxa: false },
   { id: "pt.protecao-social.psi", slug: "prestacao-social-para-a-inclusao", curto: "Prestação social para a inclusão", taxa: false },
   { id: "pt.protecao-social.subsidio-doenca", slug: "beneficiarios-do-subsidio-de-doenca", curto: "Subsídio de doença", taxa: false },

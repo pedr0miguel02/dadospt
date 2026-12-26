@@ -227,8 +227,8 @@ export function Retrato({ indicadores, ativo, onEscolher }: { indicadores: Indic
     };
     const comSentido = indicadores.filter((i) => i.polaridade !== "neutra").map((i) => ({ i, f: lugar(i) })).sort((a, b) => a.f - b.f).map((x) => x.i);
     return [
-      { id: "com", nome: "Do melhor para o pior lugar de Portugal", itens: comSentido },
-      { id: "sem", nome: "Sem melhor nem pior", itens: indicadores.filter((i) => i.polaridade === "neutra") },
+      { id: "com", nome: "Da melhor para a pior posição de Portugal", itens: comSentido },
+      { id: "sem", nome: "Sem classificação", itens: indicadores.filter((i) => i.polaridade === "neutra") },
     ].filter((g) => g.itens.length);
   }, [indicadores, ordem]);
 
@@ -244,11 +244,11 @@ export function Retrato({ indicadores, ativo, onEscolher }: { indicadores: Indic
           <li><i className="mn-r-chave-pais" />Outros países</li>
           <li><i className="mn-r-chave-ue" />União Europeia</li>
           <li><i className="mn-r-chave-mundo" />Mundo</li>
-          <li className="mn-r-sentido">À direita, o melhor; nos indicadores sem melhor nem pior, o valor mais alto.</li>
+          <li className="mn-r-sentido">À direita, o melhor; nos indicadores sem classificação, o valor mais alto.</li>
         </ul>
         <div className="mn-modo mn-r-ordem" role="group" aria-label="Ordenar as faixas">
           <button type="button" aria-pressed={ordem === "tema"} onClick={() => setOrdem("tema")}>Por tema</button>
-          <button type="button" aria-pressed={ordem === "lugar"} onClick={() => setOrdem("lugar")}>Pelo lugar de Portugal</button>
+          <button type="button" aria-pressed={ordem === "lugar"} onClick={() => setOrdem("lugar")}>Por posição de Portugal</button>
         </div>
       </div>
       <div className="mn-r-lista" ref={lista}>

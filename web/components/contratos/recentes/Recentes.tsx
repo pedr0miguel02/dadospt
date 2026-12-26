@@ -116,19 +116,19 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
           </li>
         ))}
       </ol>
-      <p className="crc-legenda-dias">O número é o de contratos publicados nesse dia; o tamanho do círculo é o valor. Escolha um dia para ver só os dele.</p>
+      <p className="crc-legenda-dias">O número é o de contratos publicados nesse dia; o tamanho do círculo é o valor. Escolha um dia para ver apenas esses contratos.</p>
 
       <div className="crc-corpo">
         <div className="crc-mapa">
           <div data-sem-imagem=""><EscolherPais key={codigo} opcoes={opcoes} valor={codigo} onEscolher={escolher} rotulo="Concelho" textos={TEXTOS} classe="escolher-coluna" /></div>
           {geo ? (
-            <MapaZoom vista={geo.vista as [number, number, number, number]} max={10} role="group" aria-label="Contratos por concelho onde se executam">
+            <MapaZoom vista={geo.vista as [number, number, number, number]} max={10} role="group" aria-label="Contratos por concelho de execução">
               {geo.caixas.map((x) => <rect key={x.codigo} x={x.caixa[0]} y={x.caixa[1]} width={x.caixa[2]} height={x.caixa[3]} rx={8} className="crc-caixa" />)}
               {centros.map((f) => <path key={f.codigo} d={f.d} fillRule="evenodd" className={`crc-area${f.codigo === a ? " ativa" : ""}`} onPointerEnter={(ev) => { if (ev.pointerType === "mouse") setPassa(f.codigo); }} onPointerLeave={() => setPassa(null)} onClick={() => escolher(codigo === f.codigo ? "" : f.codigo)} />)}
               <g className="crc-pontos">{centros.filter((f) => porConcelho.get(f.codigo)).sort((x, y) => porConcelho.get(y.codigo)! - porConcelho.get(x.codigo)!).map((f) => <circle key={f.codigo} cx={f.c[0]} cy={f.c[1]} r={Math.max(Math.sqrt(porConcelho.get(f.codigo)! / maxC) * 26, 1.1)} className={f.codigo === a ? "ativo" : undefined} />)}</g>
             </MapaZoom>
           ) : <div className="crc-mapa-espera" />}
-          <p className="crc-mapa-nota" aria-live="polite">{a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : "Toque num concelho para ver os contratos que lá se executam."}</p>
+          <p className="crc-mapa-nota" aria-live="polite">{a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : "Toque num concelho para ver os contratos aí executados."}</p>
         </div>
 
         <div className="crc-lado">
@@ -142,7 +142,7 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
             <CampoEscolha rotulo="Valor" valor={minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...MINIMOS.map(([valor, rotulo]) => ({ valor, rotulo }))]} aoMudar={(v) => { setMinimo(v); recomecar(); }} />
           </PainelFiltros>
           <p className="crc-conta" aria-live="polite">
-            {tudo || codigo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>, {euros(soma)}{escolhido && <> {emLugar(escolhido.nome)}</>}{dia && <>, publicados {LONGO.format(data(dia))}</>}{codigo && !dia && base.contratos.length > 0 && <>, publicados desde {LONGO.format(data(base.contratos[base.contratos.length - 1][1])).replace(/^[^,]+, /, "")} de {base.contratos[base.contratos.length - 1][1].slice(0, 4)}</>}</> : erro ? "Não foi possível carregar todos os contratos; estão aqui os últimos." : "A carregar os contratos dos últimos dias…"}
+            {tudo || codigo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>, {euros(soma)}{escolhido && <> {emLugar(escolhido.nome)}</>}{dia && <>, publicados {LONGO.format(data(dia))}</>}{codigo && !dia && base.contratos.length > 0 && <>, publicados desde {LONGO.format(data(base.contratos[base.contratos.length - 1][1])).replace(/^[^,]+, /, "")} de {base.contratos[base.contratos.length - 1][1].slice(0, 4)}</>}</> : erro ? "Não foi possível carregar todos os contratos; são mostrados os mais recentes." : "A carregar os contratos dos últimos dias…"}
           </p>
           {lista.length > 0 ? <Linhas contratos={lista.slice(0, quantos)} nomes={base.nomes} concelhos={mapaDe} esconder={codigo || undefined} /> : <p className="crc-vazio">Nenhum contrato com estes filtros.</p>}
           {lista.length > quantos && <button type="button" className="crc-mais" onClick={() => setQuantos(quantos + PASSO)} data-sem-imagem="">Ver mais {n(Math.min(PASSO, lista.length - quantos))}</button>}

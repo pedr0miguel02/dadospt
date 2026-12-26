@@ -1,6 +1,7 @@
 "use client";
 
 /** O índice ultravioleta máximo previsto pelo IPMA para cada local, numa barra por local, para cada dia. */
+import { useDesdeHoje } from "@/lib/useDesdeHoje";
 import { useState } from "react";
 
 import { Seletor } from "@/components/Seletor";
@@ -17,8 +18,10 @@ const ESCALA_CSS = (() => {
 const uv = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 });
 
 export function IndiceUv({ dias, locais }: { dias: Record<string, Record<string, number>>; locais: Record<string, { nome: string; regiao: string }> }) {
-  const datas = Object.keys(dias).sort();
-  const [k, setK] = useState(0);
+  const lidas = Object.keys(dias).sort();
+  const datas = lidas.slice(useDesdeHoje(lidas));
+  const [escolhido, setK] = useState(0);
+  const k = Math.min(escolhido, datas.length - 1);
   const doDia = Object.entries(dias[datas[k]] ?? {}).filter(([id]) => locais[id]?.nome);
   const grupos = [
     { titulo: "Continente", itens: doDia.filter(([id]) => !["20", "30"].includes(locais[id].regiao)) },

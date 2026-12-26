@@ -54,17 +54,17 @@ export function analiseJovens(): Achado[] {
   if (d) {
     const a = Object.keys(d.situacoes.PT).at(-1)!;
     const s = d.situacoes.PT[a], ue = d.situacoes.EU27_2020[a];
-    r.push({ destaque: percentagem(s[0]), texto: `Viver com os pais não é o mesmo que estar sem trabalho: em ${a}, **${percentagem(s[0])} dos que lá viviam trabalhavam a tempo inteiro**${ue ? `. Na União Europeia eram ${percentagem(ue[0])}` : ""}.` });
+    r.push({ destaque: percentagem(s[0]), texto: `Em ${a}, **${percentagem(s[0])} dos jovens que viviam com os pais trabalhavam a tempo inteiro**${ue ? `. Na União Europeia a percentagem era de ${percentagem(ue[0])}` : ""}.` });
     const v = d.donos.vagas, [v0, v1] = [Object.keys(v)[0], Object.keys(v).at(-1)!];
-    r.push({ destaque: percentagem(v[v1].PT), texto: `Das famílias encabeçadas por alguém com menos de 35 anos, **${percentagem(v[v1].PT)} são donas da casa**. Em ${v0} eram ${percentagem(v[v0].PT)}.` });
+    r.push({ destaque: percentagem(v[v1].PT), texto: `Das famílias cujo responsável tem menos de 35 anos, **${percentagem(v[v1].PT)} são proprietárias da casa**. Em ${v0} eram ${percentagem(v[v0].PT)}.` });
   }
   if (i) {
     const ps = i.paises.filter((p) => !/^(EU|EA)/.test(p.codigo)), pt = ps.find((p) => p.codigo === "PT")!;
     const cedo = [...ps].sort((a, b) => a.valor - b.valor)[0];
     const n = (x: number) => x.toLocaleString("pt-PT", { minimumFractionDigits: 1 });
-    r.push({ destaque: `${n(pt.valor)} anos`, texto: `Metade dos jovens portugueses sai de casa dos pais até aos **${n(pt.valor)} anos** (${i.periodo}). ${ps.filter((p) => p.valor > pt.valor).length} dos ${ps.length} países comparados saem mais tarde. A idade mais baixa é ${n(cedo.valor)} anos (${cedo.nome}).` });
+    r.push({ destaque: `${n(pt.valor)} anos`, texto: `Idade média estimada de saída de casa dos pais em Portugal (${i.periodo}). Em ${ps.filter((p) => p.valor > pt.valor).length} dos ${ps.length} países comparados, a idade é mais alta. A mais baixa é ${n(cedo.valor)} anos (${cedo.nome}).` });
   }
   const c21 = REGIMES_JOVENS.find((x) => x.ano === 2021)!, c01 = REGIMES_JOVENS.find((x) => x.ano === 2001)!;
-  r.push({ destaque: `${c01.partes[0] + c01.partes[1]} → ${c21.partes[0] + c21.partes[1]}`, texto: `Em 2001, **${c01.partes[0] + c01.partes[1]} em cada 100 famílias jovens** eram donas da casa, com ou sem empréstimo. Em 2021 eram ${c21.partes[0] + c21.partes[1]}, e as que arrendavam passaram de ${c01.partes[2]} para ${c21.partes[2]}.` });
+  r.push({ destaque: `${c01.partes[0] + c01.partes[1]} → ${c21.partes[0] + c21.partes[1]}`, texto: `Em 2001, **${c01.partes[0] + c01.partes[1]} em cada 100 famílias jovens** eram proprietárias da casa, com ou sem empréstimo. Em 2021 eram ${c21.partes[0] + c21.partes[1]}, e as arrendatárias passaram de ${c01.partes[2]} para ${c21.partes[2]}.` });
   return r;
 }

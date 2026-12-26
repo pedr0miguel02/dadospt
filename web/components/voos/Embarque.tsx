@@ -1,6 +1,6 @@
 "use client";
 
-/** Um cartão de embarque para cada país: quantos passageiros voam entre ele e Portugal, em cada ano desde 1993 e em que meses. */
+/** Passageiros por país de destino: quantos passageiros voam entre ele e Portugal, em cada ano desde 1993 e em que meses. */
 import { useMemo, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
@@ -17,7 +17,7 @@ export function Embarque({ anos, paises, primeiroMes, ate, fonte }: { anos: stri
   const barras = useMemo(() => Array.from({ length: 46 }, (_, j) => 1 + ((iso.charCodeAt(0) * (j + 3) + iso.charCodeAt(1) * (j * j + 1)) % 4)), [iso]);
   return (
     <section className="vo-embarque" aria-labelledby="vo-embarque">
-      <TituloSeccao id="vo-embarque" ler={<>O número grande são os passageiros entre Portugal e esse país num ano, somando os que chegam e os que partem. A linha mostra todos os anos, e as barras os últimos doze meses: a mais alta é o mês com mais gente.</>}>Um cartão de embarque para cada país</TituloSeccao>
+      <TituloSeccao id="vo-embarque" ler={<>O número principal é o total de passageiros entre Portugal e esse país num ano, somando chegadas e partidas. A linha mostra todos os anos e as barras mostram os últimos doze meses.</>}>Passageiros por país de destino</TituloSeccao>
       <p className="vo-abre">Em {anos[u]}, {n0(total)} passageiros voaram entre Portugal e {fora.length} países.</p>
       <div className="vo-cartao-linha">
         <div className="vo-esquerda"><div className="vo-cartao" key={iso}>
@@ -27,7 +27,7 @@ export function Embarque({ anos, paises, primeiroMes, ate, fonte }: { anos: stri
           <div className="vo-talao" aria-hidden="true"><BandeiraPais pais={iso} largura={58} redonda /><span className="vo-codigo">{barras.map((b, j) => <i key={j} style={{ width: b }} />)}</span></div>
         </div>
       <div className="vo-graficos"><div><h3>{p.nome}: passageiros por ano</h3><LinhaAnos anos={anos} linhas={[{ nome: p.nome, valores: p.v.map((x) => x || null), cor: "var(--azulejo)" }]} formatar={n0} rotulo={`Passageiros entre Portugal e ${p.nome}, por ano`} altura={220} /></div>
-        {cheio && <div><h3>Nos doze meses até {ate}: o mais cheio foi {MESES[(cheio.k + primeiroMes) % 12]}</h3><Meses l={cheio.l} primeiro={primeiroMes} /></div>}</div></div>
+        {cheio && <div><h3>Nos doze meses até {ate}: o mês com mais passageiros foi {MESES[(cheio.k + primeiroMes) % 12]}</h3><Meses l={cheio.l} primeiro={primeiroMes} /></div>}</div></div>
         <div className="vo-escolha" data-sem-imagem=""><ol>{fora.slice(0, 12).map((x) => <li key={x.iso}><button type="button" aria-pressed={x.iso === iso} onClick={() => setIso(x.iso)}><BandeiraPais pais={x.iso} largura={24} redonda /><span>{x.nome}</span><b>{n0(x.v[u] / 1000)} mil</b></button></li>)}</ol>
           <label><span>Outro país</span><select value={fora.slice(12).some((x) => x.iso === iso) ? iso : ""} onChange={(e) => { if (e.target.value) setIso(e.target.value); }}><option value="">Escolher</option>{[...fora.slice(12)].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((x) => <option key={x.iso} value={x.iso}>{x.nome}</option>)}</select></label></div>
       </div>

@@ -19,7 +19,7 @@ import {
 import { chaveDe } from "@/lib/chaves";
 import { csv, descarregar } from "@/lib/csv";
 import { EVENTOS } from "@/lib/eventos";
-import { dataCurta, NOMES_FREQ, periodoLongo } from "@/lib/periodos";
+import { dataCurta, dePeriodoA, NOMES_FREQ, periodoLongo } from "@/lib/periodos";
 import { unidadeCurta } from "@/lib/formato";
 import { NOME_TEMA } from "@/lib/temas";
 import { maiorPalavra } from "@/lib/texto";
@@ -146,7 +146,7 @@ export function IndicadorEurostat() {
   }, [tabela, ind, codigo, escolhas, lado]);
   const pt = vistas?.[0].serie ?? null;
 
-  // O último valor de cada categoria da tabela, para a secção «O último valor por dentro» (com a unidade do indicador)
+  // O último valor de cada categoria da tabela, para a secção «Último valor por categoria» (com a unidade do indicador)
   const locais = useMemo<FiltrosIndicador | null>(() => {
     if (!tabela || !ind || !pt || filtros) return null;
     const periodo = [...pt.pontos].reverse().find((p) => p[1] !== null)?.[0];
@@ -207,11 +207,11 @@ export function IndicadorEurostat() {
 
   // --- Página ---
 
-  if (codigo === undefined || (!cat && !falhou)) return <p className="bd-estado">A abrir o indicador…</p>;
+  if (codigo === undefined || (!cat && !falhou)) return <p className="bd-estado">A carregar o indicador…</p>;
   if (falhou) {
     return (
       <div className="bd-aviso" role="alert">
-        <p>Não foi possível abrir a lista de indicadores. Verifique a ligação à internet e volte a carregar a página.</p>
+        <p>Não foi possível abrir a lista de indicadores. Verifique a ligação à Internet e atualize a página.</p>
       </div>
     );
   }
@@ -239,7 +239,7 @@ export function IndicadorEurostat() {
   const porDentro = !!pt && !!divisoes?.filtros.some((f) => (f.ultimo?.valores.filter((v) => v !== null).length ?? 0) > 1 && f.ultimo!.valores[0] !== null);
   const seccoes = [
     { id: "evolucao", rotulo: "Evolução" },
-    ...(porDentro ? [{ id: "por-dentro", rotulo: "Por dentro" }] : []),
+    ...(porDentro ? [{ id: "por-dentro", rotulo: "Por categoria" }] : []),
     ...(mapaINE ? [{ id: "territorio", rotulo: mapaINE.nivel === "concelho" ? "Por concelho" : "Por região" }] : []),
     ...(europa ? [{ id: "europa", rotulo: "Na União Europeia" }] : []),
     { id: "ficha", rotulo: "Ficha técnica" },
@@ -308,7 +308,7 @@ export function IndicadorEurostat() {
           <div className="indicador-pe">
             {tabela && pt && primeiro && ultimo ? (
               <p className="indicador-serie">
-                Série {NOMES_FREQ[tabela.freq].toLowerCase()} de {periodoLongo(primeiro[0], tabela.freq)} a {periodoLongo(ultimo[0], tabela.freq)}
+                Série {NOMES_FREQ[tabela.freq].toLowerCase()}, {dePeriodoA(primeiro[0], ultimo[0], tabela.freq)}
                 {dimsTexto ? `, por ${dimsTexto},` : ""} para Portugal e os outros países da União Europeia.
               </p>
             ) : tabela === undefined ? (
@@ -322,7 +322,7 @@ export function IndicadorEurostat() {
 
         {tabela && (
           <section id="evolucao" className="seccao-indicador" aria-labelledby="t-evolucao">
-            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe por cima, ou toque, para ler o número, e puxe a régua de baixo para aproximar um período. As zonas claras são acontecimentos que ajudam a perceber as subidas e descidas. Na régua dos valores, o ponto maior é o mais recente e vê‑se se está alto ou baixo em relação ao passado.</>}>Evolução</TituloSeccao>
+            <TituloSeccao id="t-evolucao" ler={<>A altura da linha é o valor em cada data. Passe o rato ou toque para ler os valores e use a régua de baixo para escolher um período. As zonas claras assinalam acontecimentos que ajudam a explicar as variações. Na régua dos valores, o ponto maior é o valor mais recente, em comparação com os anteriores.</>}>Evolução</TituloSeccao>
             {dimsComEscolha.length > 0 && !filtros && (
               <div className="efi-barra" role="group" aria-label="Escolher o que mostrar">
                 <p className="efi-titulo">
@@ -371,8 +371,8 @@ export function IndicadorEurostat() {
       {porDentro && pt && divisoes && (
         <section id="por-dentro" className="seccao-indicador" aria-labelledby="t-por-dentro">
           <TituloSeccao id="t-por-dentro">
-            O último valor por dentro
-            <Info sobre="estas divisões"><Ler>Cada barra é uma categoria e o comprimento é o valor dela. O traço preto é o valor de tudo junto: as barras que o passam estão acima da média.</Ler>O valor mais recente de cada categoria que o Eurostat publica. Carregue numa categoria para ver a evolução dela no gráfico de cima.</Info>
+            Último valor por categoria
+            <Info sobre="estas divisões"><Ler>Cada barra é uma categoria e o comprimento é o valor dela. O traço preto é o valor total ou médio: as barras que o ultrapassam estão acima desse valor.</Ler>O valor mais recente de cada categoria que o Eurostat publica. Escolha uma categoria para ver a sua evolução no gráfico principal.</Info>
           </TituloSeccao>
           <PorDentro key={JSON.stringify(escolhas)} dados={divisoes} unidade={unidadeCurta(pt.unidade)} casas={pt.casas} taxa={pt.tipo !== "nivel" || /^%|‰/.test(pt.unidade)} />
         </section>
@@ -380,14 +380,14 @@ export function IndicadorEurostat() {
 
       {mapaINE && (
         <section id="territorio" className="seccao-indicador" aria-labelledby="t-territorio">
-          <TituloSeccao id="t-territorio" ler="Quanto mais escuro o território, maior o valor. Ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo conta quantos há em cada intervalo.">{mapaINE.nivel === "concelho" ? "Por concelho" : "Por região"}</TituloSeccao>
+          <TituloSeccao id="t-territorio" ler="Quanto mais escuro o território, maior o valor. No gráfico ao lado, cada ponto é um território, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo mostra o número de territórios em cada intervalo de valores.">{mapaINE.nivel === "concelho" ? "Por concelho" : "Por região"}</TituloSeccao>
           <PorTerritorio dados={mapaINE} nome={mapaINE.nome ?? ""} />
         </section>
       )}
 
       {europa && (
         <section id="europa" className="seccao-indicador" aria-labelledby="t-europa">
-          <TituloSeccao id="t-europa" ler={<>Cada barra é um país, por ordem. A de cor mais forte é a de Portugal e a tracejada a média da União Europeia.</>}>Na União Europeia</TituloSeccao>
+          <TituloSeccao id="t-europa" ler={<>Cada barra é um país, por ordem do valor. A de cor mais forte é Portugal e a tracejada é a média da União Europeia.</>}>Na União Europeia</TituloSeccao>
           <EuropaFaixa key={`${JSON.stringify(escolhas)}-${europa.periodo}`} todos={[europa]} soNestaPagina />
         </section>
       )}

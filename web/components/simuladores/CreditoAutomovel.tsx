@@ -61,7 +61,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
           },
           {
             tipo: "fatias",
-            titulo: `Para onde vão os ${euros(r.mtic)} a pagar ao todo`,
+            titulo: `Distribuição do total a pagar: ${euros(r.mtic)}`,
             partes: fatiasDe([
               { id: "capital", nome: "O empréstimo", valor: r.capital },
               { id: "juros", nome: "Juros", valor: r.juros },
@@ -80,7 +80,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
       <section className="sim-painel" aria-label="Simulador do crédito automóvel">
         <div className="sim-campos">
           <CampoValor rotulo="Preço do carro" valor={preco} onMudar={setPreco} unidade="€" casas={0} maximo={1e7} />
-          <CampoValor rotulo="Entrada" valor={entrada} onMudar={setEntrada} unidade="€" casas={0} maximo={1e7} info="O que paga logo, sem crédito. O resto é o montante do empréstimo." />
+          <CampoValor rotulo="Entrada" valor={entrada} onMudar={setEntrada} unidade="€" casas={0} maximo={1e7} info="Valor pago no início, sem crédito. O restante é o montante do empréstimo." />
           <div className="sim-linha">
             <div className="sim-campo">
               <span className="sim-rotulo">Prazo</span>
@@ -93,7 +93,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
             <div className="sim-mais-campos-corpo">
               <CampoValor rotulo="Comissão de abertura" valor={abertura} onMudar={setAbertura} unidade="€" maximo={1e5} />
               <CampoValor rotulo="Comissão de processamento, por prestação" valor={mensal} onMudar={setMensal} unidade="€" maximo={1e3} />
-              <CampoValor rotulo="Seguro do crédito, pago de uma vez" valor={seguro} onMudar={setSeguro} unidade="€" maximo={1e5} info="Só se o crédito o obrigar. Os seguros pagos todos os meses não entram aqui." />
+              <CampoValor rotulo="Seguro do crédito, pago de uma vez" valor={seguro} onMudar={setSeguro} unidade="€" maximo={1e5} info="Apenas se for exigido pelo crédito. Os seguros pagos mensalmente não estão incluídos." />
               <CampoValor rotulo="Valor residual, no fim" valor={residual} onMudar={setResidual} unidade="€" casas={0} maximo={1e7} info="Alguns contratos deixam uma parte do capital para a última prestação, o que baixa as outras e aumenta os juros." />
             </div>
           </details>
@@ -121,8 +121,8 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
                 <p className="sim-conta-linha"><span>Montante total a pagar (MTIC)</span><span>{euros(r.mtic)}</span></p>
               </div>
               <p className="sim-grande-nota">
-                O pagamento mensal junta à prestação o imposto do selo dos juros{(mensal ?? 0) > 0 ? " e a comissão" : ""}; desce um pouco ao longo
-                do contrato, porque os juros descem. A TAEG junta à taxa de juro os impostos, as comissões e o seguro.
+                O pagamento mensal inclui a prestação e o imposto do selo dos juros{(mensal ?? 0) > 0 ? " e a comissão" : ""}; desce um pouco ao longo
+                do contrato, porque os juros descem. A TAEG inclui, além da taxa de juro, os impostos, as comissões e o seguro.
               </p>
             </>
           )}
@@ -131,8 +131,8 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
 
       {r && (
         <section className="sim-secao" aria-labelledby="sim-destino-auto">
-          <h2 id="sim-destino-auto">Para onde vai o dinheiro<Info rotulo="Como se lê este gráfico"><Ler>A barra é tudo o que se paga até ao fim. A azul está o dinheiro que se pediu; o resto, a vermelho, é o que custa o crédito.</Ler></Info></h2>
-          <p className="sim-sub">Os {euros(r.mtic)} que se pagam ao todo pelo crédito: quanto é o empréstimo e quanto é o custo dele.</p>
+          <h2 id="sim-destino-auto">Distribuição do valor pago<Info rotulo="Como se lê este gráfico"><Ler>A barra é o total pago até ao fim do contrato. A azul está o montante emprestado e a vermelho o custo do crédito.</Ler></Info></h2>
+          <p className="sim-sub">Os {euros(r.mtic)} de total a pagar, divididos entre o montante emprestado e o custo do crédito.</p>
           <Fatias
             partes={[
               { id: "capital", nome: "O empréstimo", valor: r.capital },
@@ -145,16 +145,16 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
           />
           <p className="sim-sub">
             O crédito custa <strong>{euros(r.mtic - r.capital)}</strong>, {numero(((r.mtic - r.capital) / r.capital) * 100, 1)}{" "}% do montante
-            emprestado. Somando a entrada, o carro fica por {euros(r.mtic + (entrada ?? 0))}.{" "}
-            <Link href={`/simuladores/custo-do-carro?credito=${Math.round(r.pagamento1 * 100) / 100}`}>Quanto custa ter este carro por ano</Link>
+            emprestado. Somando a entrada, o custo total do carro é {euros(r.mtic + (entrada ?? 0))}.{" "}
+            <Link href={`/simuladores/custo-do-carro?credito=${Math.round(r.pagamento1 * 100) / 100}`}>Calcular o custo anual do automóvel</Link>
           </p>
         </section>
       )}
 
       {r && (
         <section className="sim-secao" aria-labelledby="sim-plano-auto">
-          <h2 id="sim-plano-auto">Como se paga o empréstimo<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano do crédito e a altura é o que se paga nesse ano. A azul está o que abate à dívida e a vermelho os juros e o imposto do selo.</Ler></Info></h2>
-          <p className="sim-sub">Em cada ano do contrato, o capital que se amortiza e o que se paga de juros e de imposto do selo.</p>
+          <h2 id="sim-plano-auto">Pagamentos ao longo do empréstimo<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano do crédito e a altura é o valor pago nesse ano. A azul está a amortização do capital e a vermelho os juros e o imposto do selo.</Ler></Info></h2>
+          <p className="sim-sub">Capital amortizado e valor pago de juros e de imposto do selo em cada ano do contrato.</p>
           <GraficoBarras
             rotulos={r.anos.map((a) => `${a.ano}.º`)}
             series={[{ nome: "Capital", cor: "var(--s-pt)" }, { nome: "Juros e imposto do selo", cor: "var(--s-es)" }]}
@@ -163,7 +163,7 @@ export function SimuladorCreditoAutomovel({ selo }: { selo: TaxasSelo }) {
             extra={(i) => `Em dívida no fim do ano: ${euros(r.anos[i].divida)}`}
           />
           <details className="por-distrito-valores" onToggle={(e) => setMostrarMeses((e.target as HTMLDetailsElement).open)}>
-            <summary>O plano mês a mês</summary>
+            <summary>Plano de pagamentos mensal</summary>
             {mostrarMeses && (
               <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
                 <table className="sim-tabela">

@@ -48,13 +48,13 @@ function Digitos({ ano }: { ano: number }) {
 
 /** Frases sobre o ano, cada uma com o valor desse ano e o do ano de comparação. Só aparecem as que têm dados nos dois. */
 const FRASES: { id: string; ate?: boolean; f: (a: string, b: string, x: number, y: number) => [string, string, string] }[] = [
-  { id: "pt.saude.mortalidade-infantil", f: (a, b) => ["De cada mil bebés, morriam ", a, ` antes de fazer um ano. {B}, morrem ${b}.`] },
+  { id: "pt.saude.mortalidade-infantil", f: (a, b) => ["Em cada mil bebés, morriam ", a, ` antes de fazer um ano. {B}, morrem ${b}.`] },
   { id: "pt.populacao.esperanca-vida", f: (a, b) => ["Quem nascia podia esperar viver ", a, `. {B}, ${b}.`] },
   { id: "pt.educacao.analfabetismo", ate: true, f: (a, b) => ["No censo de {X}, ", a, ` das pessoas com 10 ou mais anos não sabiam ler nem escrever. No de {Y}, ${b}.`] },
   { id: "pt.populacao.natalidade-taxa", f: (a, b) => ["Por cada mil habitantes nasciam ", a, ` crianças. {B}, ${b}.`] },
   { id: "pt.populacao.idade-mae-primeiro-filho", f: (a, b) => ["As mulheres tinham o primeiro filho aos ", a, `. {B}, aos ${b}.`] },
   { id: "pt.populacao.divorcio-casamentos", f: (a, b) => ["Por cada cem casamentos havia ", a, ` divórcios. {B}, ${b}.`] },
-  { id: "pt.populacao.fora-casamento", f: (a, b) => ["Dos bebés, ", a, ` nasciam de pais que não eram casados. {B}, ${b}.`] },
+  { id: "pt.populacao.fora-casamento", f: (a, b) => ["Dos bebés, ", a, ` nasciam fora do casamento. {B}, ${b}.`] },
   { id: "pt.populacao.casamentos-catolicos", f: (a, b) => ["Dos casamentos, ", a, ` eram pela Igreja. {B}, ${b}.`] },
   { id: "pt.saude.medicos-inscritos", f: (a, b) => ["Havia ", a, ` médicos por cada cem mil pessoas. {B}, ${b}.`] },
   { id: "pt.transportes.autoestradas", f: (a, b) => ["O país tinha ", a, ` de autoestrada. {B}, ${b}.`] },
@@ -153,7 +153,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
       <section className="mq-palco" aria-labelledby="mq-ano" ref={palco}>
         <div className="mq-cena">
           <div className="mq-esq">
-            <h2 id="mq-ano"><span className="sr-only">{ano}</span><Digitos ano={ano} /><Info rotulo="Como se lê este gráfico"><Ler>No meio está a população por idades: homens à esquerda, mulheres à direita, os mais novos em baixo. A linha escura é a forma do ano com que se compara. Mova a régua de baixo para mudar de ano.</Ler></Info></h2>
+            <h2 id="mq-ano"><span className="sr-only">{ano}</span><Digitos ano={ano} /><Info rotulo="Como se lê este gráfico"><Ler>O gráfico central é a população por idade: homens à esquerda, mulheres à direita, idades mais baixas em baixo. A linha escura é o ano de comparação. Mova a barra para mudar o ano.</Ler></Info></h2>
             <p className="mq-ha">{MARCOS.find((m) => m.ano === ano)?.rotulo ?? (ha === 1 ? "o ano passado" : `há ${ha} anos`)}</p>
             <div className="mq-quem">
               {pol && pms.length ? pms.slice(0, 4).map(([pm, g]) => (
@@ -166,7 +166,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
           <div className="mq-dir">
             {vezes !== null && ano !== com && (
               <div className="mq-dinheiro">
-                <p><span>{ano < 2002 ? <>1{NB}000 escudos</> : <>10 euros</>} de {ano}</span> compravam o mesmo que</p>
+                <p><span>{ano < 2002 ? <>1{NB}000 escudos</> : <>10 euros</>} de {ano}</span> tinham o mesmo poder de compra que</p>
                 <p className="mq-grande">{euros((ano < 2002 ? 1000 / ESCUDO : 10) * vezes)}</p><p>{com === ultimo ? "hoje" : `em ${com}`}.</p>
               </div>
             )}
@@ -179,9 +179,9 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
             ))}
             {(pol?.eleicoes.length ?? 0) < 2 && (
               <ul className="mq-factos">
-                {pop > 0 && <li>Viviam no país <b>{(pop / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} milhões</b> de pessoas.</li>}
-                {dados.inflacao[ano] !== undefined && <li>Os preços {dados.inflacao[ano] < 0 ? "desceram" : "subiram"} <b>{numero(Math.abs(dados.inflacao[ano]), 1)}{NB}%</b>.</li>}
-                {facto("pt.emprego.desemprego.taxa", "O desemprego estava nos ")}
+                {pop > 0 && <li>Residiam no país <b>{(pop / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} milhões</b> de pessoas.</li>}
+                {dados.inflacao[ano] !== undefined && <li>Preços {dados.inflacao[ano] < 0 ? "desceram" : "subiram"} <b>{numero(Math.abs(dados.inflacao[ano]), 1)}{NB}%</b>.</li>}
+                {facto("pt.emprego.desemprego.taxa", "A taxa de desemprego era de ")}
                 {facto("NY.GDP.MKTP.KD.ZG", "A economia cresceu ", "A economia encolheu ")}
                 {facto("pt.populacao.esperanca-vida", "A esperança de vida era de ")}
               </ul>
@@ -189,7 +189,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
           </div>
         </div>
         <div className="mq-comandos">
-          <button type="button" className="mq-tocar" aria-label={toca ? "Parar" : "Ver passar os anos"} onClick={() => { if (!toca && ano >= ultimo) setAno(primeiro); setToca(!toca); }}>
+          <button type="button" className="mq-tocar" aria-label={toca ? "Parar" : "Ver a evolução"} onClick={() => { if (!toca && ano >= ultimo) setAno(primeiro); setToca(!toca); }}>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">{toca ? <path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z" /> : <path d="M4.5 2.6v12.8L15.2 9z" />}</svg>
           </button>
           <div className="fl"><CampoEscolha rotulo="Comparar com" valor={String(com)} aoMudar={(v) => setCom(Number(v))} opcoes={Array.from({ length: ultimo - primeiro + 1 }, (_, i) => ultimo - i).map((a) => ({ valor: String(a), rotulo: a === ultimo ? `${a}, o mais recente` : String(a) }))} /></div>
@@ -197,7 +197,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
         <Fita dados={dados} ano={ano} com={com} onAno={mudar} />
       </section>
       {frases.length > 0 && (
-        <section className="mq-frases" aria-label={`Como era em ${ano}`}>
+        <section className="mq-frases" aria-label={`Portugal em ${ano}`}>
           {frases.map((q) => <p key={q.id}>{q.t1}<b>{q.forte}</b>{q.t2}</p>)}
         </section>
       )}

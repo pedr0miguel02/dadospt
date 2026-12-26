@@ -82,7 +82,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
   }, []);
 
   const ano = dados.anos[k];
-  // Eixos fixos para todos os anos: o mesmo ponto do gráfico quer dizer o mesmo valor.
+  // Eixos fixos para todos os anos: o mesmo ponto do gráfico significa o mesmo valor.
   const todos = dados.anos.flatMap((a) => a.pontos.map((p) => [p.topo, p.pib]));
   const estreito = largura < 560;
   const m = { esq: estreito ? 50 : 66, dir: 14, cima: 22, baixo: 44 };
@@ -112,7 +112,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
     ? `Em ${ano.ano}, Portugal tinha um PIB per capita de ${pib(pt.pib)}, ${lado(pt.pib, ueP, 0)} da média da UE (${pib(ueP)}${sufP}), e os 10 % mais ricos ficavam com ${pct(pt.topo)} do rendimento, ${lado(pt.topo, ueT, 1)} da média da UE (${pct(ueT)}${sufT}).`
     : "";
   // Nos anos em que o Eurostat só publica a média estimada, a linha vai mais clara e diz-se porquê.
-  const estimadas = [estP ? "do PIB per capita" : null, estT ? "da parte do rendimento dos 10 % mais ricos" : null].filter(Boolean);
+  const estimadas = [estP ? "do PIB per capita" : null, estT ? "da percentagem do rendimento dos 10 % mais ricos" : null].filter(Boolean);
   const avisoMedia = estimadas.length
     ? `Em ${ano.ano}, o Eurostat só publica a média da UE ${estimadas.join(" e ")} como estimativa: a linha ${estimadas.length > 1 ? "dessas médias vão" : "dessa média vai"} mais clara.`
     : null;
@@ -165,7 +165,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
     <section className="rd" id="pib-e-desigualdade" aria-labelledby="rd-titulo">
       <div className="ranking-cabeca">
         <div className="ranking-titulo">
-          <TituloSeccao base="" id="rd-titulo" ler={<>Cada bandeira é um país: para cima, os mais ricos por pessoa; para a direita, os mais desiguais. As linhas a tracejado são a média da União e dividem o quadro em quatro grupos. Mova a barra para ver as bandeiras andar no tempo.</>}>PIB per capita e desigualdade</TituloSeccao>
+          <TituloSeccao base="" id="rd-titulo" ler={<>Cada bandeira é um país. Quanto mais acima, maior o PIB por pessoa; quanto mais à direita, maior a desigualdade. As linhas a tracejado são a média da União Europeia e dividem o gráfico em quatro grupos. Mova a barra para ver a evolução em cada ano.</>}>PIB per capita e desigualdade</TituloSeccao>
           <Partilhar
             ligacao={() => `${window.location.origin}/europa?ano=${ano.ano}#pib-e-desigualdade`}
             imagem={imagem}
@@ -175,7 +175,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
         </div>
         <p>
           Cada bandeira é um Estado-{"⁠"}membro. Na vertical, o PIB per capita em paridades de poder de compra (€ PPC), que
-          corrige as diferenças de preços entre países; na horizontal, a parte do rendimento disponível que fica com os 10 % da
+          corrige as diferenças de preços entre países; na horizontal, a percentagem do rendimento disponível que fica com os 10 % da
           população com rendimentos mais altos. As linhas tracejadas marcam a média da UE e dividem os países em quatro grupos.
         </p>
         {frase && <p className="rd-frase">{frase}</p>}
@@ -263,7 +263,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
         Toque ou passe o cursor numa bandeira para ver os valores.
         <Info sobre="como ler o gráfico">
           Acima da linha horizontal, os países com PIB per capita maior do que a média da UE; à direita da linha vertical, os
-          países onde os 10 % mais ricos ficam com uma parte do rendimento maior do que na média da UE.
+          países onde os 10 % mais ricos recebem uma percentagem do rendimento superior à média da UE.
         </Info>
       </p>
       <p className="ranking-nota">

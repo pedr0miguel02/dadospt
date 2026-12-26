@@ -14,7 +14,7 @@ export function Regua({ titulo, abre, lista, fim, sobre, fonte }: { titulo: stri
   const pelo = (cx: number) => { const r = linha.current!.getBoundingClientRect(), a = inicio + Math.max(0, Math.min(0.9999, (cx - r.left) / r.width)) * total, i = lista.findLastIndex((y) => y.de <= a); if (i >= 0) setK(i); };
   return (
     <section className="nt-quem" data-fundo="marinho" aria-labelledby="secretario-geral">
-      <TituloSeccao id="secretario-geral" ler={<>Cada bandeira na linha do tempo é um secretário‑geral, no ano em que começou. Toque numa para ver quem foi.</>}>{titulo}</TituloSeccao>
+      <TituloSeccao id="secretario-geral" ler={<>Cada bandeira na linha do tempo é um secretário‑geral, no ano em que começou. Toque numa para ver os detalhes.</>}>{titulo}</TituloSeccao>
       <p className="org-abre">{abre}</p>
       <div className="nt-regua-palco" style={{ "--x": meio } as React.CSSProperties} data-direita={meio > 50 ? "" : undefined}>
         <div className="nt-retrato"><Cara nome={d.nome} pais={d.pais} tamanho={190} atual={k === atual} /></div>

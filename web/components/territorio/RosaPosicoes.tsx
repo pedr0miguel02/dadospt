@@ -3,7 +3,7 @@
 /**
  * A impressão digital de um território: uma pétala por indicador, tanto mais comprida quanto mais alto é o seu lugar entre os
  * outros territórios (a ponta é o 1.º, o valor mais alto; junto ao centro, o mais baixo). As pétalas da mesma cor são do
- * mesmo tema. Mais comprida não quer dizer melhor: quer dizer que o valor é mais alto.
+ * mesmo tema. Mais comprida não significa melhor: significa que o valor é mais alto.
  */
 import { useState } from "react";
 
@@ -30,7 +30,7 @@ export function RosaPosicoes({ petalas, entre }: { petalas: Petala[]; entre: str
   const grupos = [...new Map(petalas.map((q) => [q.tema, q.cor])).entries()];
   return (
     <div className="rp">
-      <svg className="rp-rosa" viewBox="-34 24 568 452" role="group" aria-label={`Lugar em cada indicador, entre ${entre}`}>
+      <svg className="rp-rosa" viewBox="-34 24 568 452" role="group" aria-label={`Posição em cada indicador, entre ${entre}`}>
         {[0.25, 0.5, 0.75, 1].map((f) => <circle key={f} cx={C} cy={C} r={R0 + f * (R1 - R0)} className="rp-anel" />)}
         {petalas.map((q, i) => {
           const meio = i * passo; // a primeira pétala aponta para cima
@@ -55,7 +55,7 @@ export function RosaPosicoes({ petalas, entre }: { petalas: Petala[]; entre: str
           <p className="rp-pos">{a.posicao === 1 ? `O valor mais alto entre ${entre}` : a.posicao === a.de ? `O valor mais baixo entre ${entre}` : `${a.posicao}.º valor mais alto entre ${entre}`}</p>
         </div>
         <ul className="rp-temas">{grupos.map(([t, c]) => <li key={t}><span className={`gc-ponto gc-${c}`} />{t}</li>)}</ul>
-        <p className="rp-nota">Quanto mais comprida a pétala, mais alto o valor. Mais alto não quer dizer melhor.</p>
+        <p className="rp-nota">Quanto mais comprida a pétala, mais alto o valor. Um valor mais alto não significa um resultado melhor.</p>
       </div>
     </div>
   );

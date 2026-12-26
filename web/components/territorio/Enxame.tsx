@@ -71,7 +71,7 @@ export function Enxame({ linhas, classe, classes, formatar, ativo, onAtivo, onEs
         {g.ticks.map((v, i) => { const x = g.x(v); return <text key={v} x={x.toFixed(1)} y={g.alto + 37} textAnchor={x < 34 ? "start" : x > W - 34 ? "end" : "middle"}>{i === 0 || i === g.ticks.length - 1 || g.ticks.length < 7 ? formatar(v) : ""}</text>; })}
       </svg>
       <ul className="exm-legenda">{classes.map((c) => <li key={c.indice}><i className={`mapa-${c.indice + 1}`} />{c.rotulo}</li>)}</ul>
-      {g.log && <figcaption>Escala logarítmica: a mesma distância é a mesma multiplicação.</figcaption>}
+      {g.log && <figcaption>Escala logarítmica: distâncias iguais correspondem a multiplicações iguais.</figcaption>}
     </figure>
   );
 }

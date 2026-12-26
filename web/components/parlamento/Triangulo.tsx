@@ -41,7 +41,7 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
     <div className="tv">
       <div className="tv-topo">
         {autores.length > 1 && <ListaPendente rotulo="Propostas de" valor={autor} opcoes={autores} onMudar={(v) => { setAutor(v); setAtivo(null); }} />}
-        <p className="mc-quadro" aria-live="polite">{e ? <><b>{e.nome}</b><span>a favor {pc(e.f)}, abstenção {pc(e.a)}, contra {pc(e.c)}, em {e.n.toLocaleString("pt-PT")} votações</span></> : <span>Cada partido está mais perto do que mais fez. Passe por um para ver os números.</span>}</p>
+        <p className="mc-quadro" aria-live="polite">{e ? <><b>{e.nome}</b><span>a favor {pc(e.f)}, abstenção {pc(e.a)}, contra {pc(e.c)}, em {e.n.toLocaleString("pt-PT")} votações</span></> : <span>Cada partido está mais próximo do sentido de voto mais frequente. Passe o rato ou toque num para ver os valores.</span>}</p>
       </div>
       <div className="tv-corpo">
       <svg viewBox={`0 0 ${L} ${A}`} role="group" aria-label={`Como votou cada partido: ${pontos.map((p) => `${p.sigla}, a favor ${pc(p.f)}, abstenção ${pc(p.a)}, contra ${pc(p.c)}`).join("; ")}`} onPointerLeave={() => setAtivo(null)}>

@@ -36,13 +36,13 @@ export async function Janelas() {
               return <path key={o.nome} data-dica={`${o.nome}: ondas até ${numero(o.v, 1)} m`} fill={AZUIS[Math.min(5, Math.floor(o.v))]} d={`M${k * w} 150V${150 - h}q${w * 0.25} -9 ${w * 0.5} 0t${w * 0.5} 0V150z`} />;
             })}
           </svg></div>
-          <div><h3>Mar</h3><p>Hoje as maiores ondas são {prepEm(ondas[0].nome.split(",")[0])} <b>{ondas[0].nome}</b>, até <b>{numero(ondas[0].v, 1)} m</b>.{ondas[0].agua !== null && ondas[0].agua !== undefined ? ` Água a ${numero(ondas[0].agua, 0)} °C.` : ""}</p></div>
+          <div><h3>Mar</h3><p>As ondas mais altas previstas para hoje são {prepEm(ondas[0].nome.split(",")[0])} <b>{ondas[0].nome}</b>, até <b>{numero(ondas[0].v, 1)} m</b>.{ondas[0].agua !== null && ondas[0].agua !== undefined ? ` Água a ${numero(ondas[0].agua, 0)} °C.` : ""}</p></div>
         </Link></li>
       )}
       {calor.length > 0 && (
         <li><Link href="/meteorologia/clima">
           <div><svg viewBox={`0 0 ${calor.length} 10`} preserveAspectRatio="none" aria-hidden="true">{calor.map((v, k) => <rect key={anos[k]} x={k} width={1.03} height={10} fill={classe(v)} data-dica={v === null ? undefined : `${anos[k]}: ${numero(v, 0)} graus-dia de calor`} />)}</svg></div>
-          <div><h3>Clima</h3><p>Cada risca é um ano, de {anos[0]} a {anos[anos.length - 1]}. {anos[anos.length - 1]} foi o <b>{lugarUltimo}.º mais quente</b> dos {ord.length}.</p></div>
+          <div><h3>Clima</h3><p>Cada faixa é um ano, de {anos[0]} a {anos[anos.length - 1]}. {anos[anos.length - 1]} foi o <b>{lugarUltimo}.º mais quente</b> dos {ord.length}.</p></div>
         </Link></li>
       )}
       {dia && (

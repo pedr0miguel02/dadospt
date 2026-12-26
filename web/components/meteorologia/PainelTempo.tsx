@@ -6,6 +6,7 @@
  * (a barra de cada dia vai da mínima à máxima, na escala dos cinco dias). Escolher um dia na lista muda o mapa;
  * tocar numa localidade do mapa muda o local. O fundo do painel segue o céu do local e do dia escolhidos.
  */
+import { aPartirDe, useDesdeHoje } from "@/lib/useDesdeHoje";
 import { emLugar } from "@/lib/lugares";
 import { useMemo, useState } from "react";
 
@@ -25,7 +26,7 @@ const TODO: Caixa = [0, 0, TEMPO_LARGURA, TEMPO_ALTURA], SO_CONTINENTE: Caixa = 
 const SEMANA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long" });
 const DIA_MES = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 const dt = (d: string) => new Date(`${d}T12:00:00Z`);
-const grau = (v: number | null) => (v === null ? "—" : `${Math.round(v)}°`);
+const grau = (v: number | null) => (v === null ? "—" : `${Math.round(v)}°`.replace("-", "−"));
 const CURTOS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const nomeDia = (d: string, k: number, curto = false) =>
   k === 0 ? "Hoje" : k === 1 ? "Amanhã" : curto ? CURTOS[dt(d).getUTCDay()] : SEMANA.format(dt(d)).replace(/-feira$/, "").replace(/^./, (c) => c.toUpperCase());
@@ -53,7 +54,7 @@ const MAR_DE: Record<string, string> = { Lisboa: "Lisboa", Porto: "Porto", Faro:
 /** A ordem dos níveis de aviso. */
 const NIVEL: Record<string, number> = { amarelo: 1, laranja: 2, vermelho: 3 };
 
-export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: {
+export function PainelTempo({ datas: datasLidas, locais, valores: valoresLidos, tipos, uv, mar, avisos }: {
   datas: string[];
   locais: LocalTempo[];
   valores: Record<string, DiaPrevisao[]>;
@@ -62,7 +63,9 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
   mar?: { datas: string[]; locais: LocalTempo[]; valores: Record<string, DiaMar[]> };
   avisos: Aviso[];
 }) {
-  const [k, setK] = useState(0);
+  const { datas, valores } = aPartirDe(datasLidas, valoresLidos, useDesdeHoje(datasLidas));
+  const [escolhido, setK] = useState(0);
+  const k = Math.min(escolhido, datas.length - 1);
   const [id, setId] = useState(() => locais.find((l) => l.nome === "Lisboa")?.id ?? locais[0].id);
   const [sobre, setSobre] = useState<string | null>(null);
   const [caixaMapa, larguraMapa] = useLargura<HTMLDivElement>(640);
@@ -199,7 +202,7 @@ export function PainelTempo({ datas, locais, valores, tipos, uv, mar, avisos }: 
           {detalhe && valores[detalhe.id]?.[k]
             ? <><b>{detalhe.nome}</b>: {(tipos[String(valores[detalhe.id]![k]![3])] ?? "").toLowerCase()}, {grau(valores[detalhe.id]![k]![0])} a {grau(valores[detalhe.id]![k]![1])}</>
             : <>{nomeDia(datas[k], k)}, {DIA_MES.format(dt(datas[k]))}. Toque numa localidade para ver a sua previsão.</>}
-          <ComoLer>No mapa, o número grande é a temperatura máxima e o pequeno a mínima. Na lista dos dias, a risca vai da mínima à máxima, na mesma escala para todos: mais à direita, mais quente.</ComoLer>
+          <ComoLer>No mapa, o número grande é a temperatura máxima e o pequeno a mínima. Na lista dos dias, a barra vai da mínima à máxima, na mesma escala para todos os dias: quanto mais à direita, mais quente.</ComoLer>
         </p>
       </div>
 

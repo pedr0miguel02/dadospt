@@ -28,19 +28,19 @@ export function SimuladorRecibos() {
   const r = useMemo(() => recibosVerdes({ mensal: mensal ?? 0, meses, atividade, anoAtividade: Number(ano) as 1 | 2 | 3, ordenado: ordenado ?? 0, despesas: despesas ?? 0, iva: Number(iva) as 0.23 }), [mensal, meses, atividade, ano, ordenado, despesas, iva]);
   const animado = useAnimado(r.liquido / 12), quota = r.ano ? r.liquido / r.ano : 0;
   const partes = [
-    { id: "fica", nome: "Fica para si", valor: r.liquido },
+    { id: "fica", nome: "Rendimento líquido", valor: r.liquido },
     { id: "ss", nome: "Segurança Social", valor: r.seguranca },
     { id: "irs", nome: "IRS do ano", valor: r.irs },
   ].filter((p) => p.valor > 0.5);
 
   useImagemSimulador(() => (r.ano ? { visual: { tipo: "compor", partes: [
-    { tipo: "manchete", rotulo: "Fica para si, por mês, em média no ano", valor: numero(r.liquido / 12, 0), sufixo: "€", frase: `De **${euros(r.ano, 0)}** passados em recibos, ficam ${euros(r.liquido, 0)} (${pct(quota)}).`, lado: [{ rotulo: "Segurança Social", valor: euros(r.seguranca, 0) }, { rotulo: "IRS do ano", valor: euros(r.irs, 0) }] },
+    { tipo: "manchete", rotulo: "Rendimento líquido mensal, em média no ano", valor: numero(r.liquido / 12, 0), sufixo: "€", frase: `De **${euros(r.ano, 0)}** passados em recibos, ficam ${euros(r.liquido, 0)} (${pct(quota)}).`, lado: [{ rotulo: "Segurança Social", valor: euros(r.seguranca, 0) }, { rotulo: "IRS do ano", valor: euros(r.irs, 0) }] },
     { tipo: "barras", coluna: "O ano inteiro, sem IVA", itens: [{ nome: "Recibos passados", valor: r.ano, texto: euros(r.ano, 0), cor: "#8fa6ea" }, ...partes.map((p) => ({ nome: p.nome, valor: p.valor, texto: euros(p.valor, 0), cor: p.id === "fica" ? "#1764f2" : "#b9662b", realce: p.id === "fica" }))] },
   ] } } : null));
 
   return (
     <div className="sim-painel">
-      <div className="sim-painel-cabeca"><h2>A conta dos recibos verdes</h2><p>Regime simplificado do IRS, com as taxas e os limites de 2026.</p></div>
+      <div className="sim-painel-cabeca"><h2>Cálculo dos recibos verdes</h2><p>Regime simplificado do IRS, com as taxas e os limites de 2026.</p></div>
       <div className="sim-campos">
         <CampoValor rotulo="Valor passado em recibos por mês, sem IVA" valor={mensal} onMudar={setMensal} unidade="€" maximo={50_000} />
         <div className="sim-campo">
@@ -48,23 +48,23 @@ export function SimuladorRecibos() {
           <input id="smt-meses" type="range" className="sim-deslizar" min={1} max={12} value={meses} onChange={(e) => setMeses(Number(e.target.value))} style={{ "--p": `${((meses - 1) / 11) * 100}%` } as React.CSSProperties} />
         </div>
         <Seletor legenda="Atividade" valor={atividade} onMudar={(v) => setAtividade(v as AtividadeRV)} opcoes={[{ valor: "lista", rotulo: "Profissão da lista do IRS" }, { valor: "outros", rotulo: "Outro serviço" }]}
-          info={<>A lista do artigo 151.º do Código do IRS tem as profissões liberais: advogados, médicos, arquitetos, engenheiros, consultores, programadores, formadores, tradutores, designers e outras. Têm retenção de {pct(RETENCAO_RV.lista)} e pagam IRS sobre {pct(COEFICIENTE_RV.lista)} do que faturam. Os outros serviços têm retenção de {pct(RETENCAO_RV.outros)} e pagam sobre {pct(COEFICIENTE_RV.outros)}.</>} />
+          info={<>A lista do artigo 151.º do Código do IRS tem as profissões liberais: advogados, médicos, arquitetos, engenheiros, consultores, programadores, formadores, tradutores, designers e outras. Têm retenção de {pct(RETENCAO_RV.lista)} e pagam IRS sobre {pct(COEFICIENTE_RV.lista)} do valor faturado. Os outros serviços têm retenção de {pct(RETENCAO_RV.outros)} e pagam sobre {pct(COEFICIENTE_RV.outros)}.</>} />
         <Seletor legenda="Ano de atividade" valor={ano} onMudar={(v) => setAno(v as "1")} opcoes={[{ valor: "1", rotulo: "1.º" }, { valor: "2", rotulo: "2.º" }, { valor: "3", rotulo: "3.º ou mais" }]}
-          info="No primeiro ano não se paga Segurança Social e, sem ordenado nem pensão, o IRS conta só metade do rendimento tributável. No segundo ano conta três quartos." />
-        <CampoValor rotulo="Ordenado bruto mensal, se também o tiver" valor={ordenado} onMudar={setOrdenado} unidade="€" maximo={50_000} info="Quem já desconta como trabalhador por conta de outrem só paga Segurança Social pelos recibos na parte acima de quatro IAS de rendimento relevante por mês. O IRS dos recibos junta-se ao do ordenado e paga a taxa mais alta dos dois." />
-        <CampoValor rotulo="Despesas da atividade no e-fatura, por ano" valor={despesas} onMudar={setDespesas} unidade="€" maximo={500_000} info="No regime simplificado é preciso justificar despesas iguais a 15 % do que se fatura. Contam 4 587,09 € (ou as contribuições para a Segurança Social, se forem mais) sem papéis; o que faltar soma-se ao rendimento a tributar." />
-        <Seletor legenda="IVA" valor={iva} onMudar={setIva} opcoes={IVAS} info={`Até ${numero(LIMITE_IVA, 0)} € por ano não se cobra IVA (artigo 53.º do Código do IVA). Acima disso, o cliente paga o IVA e quem passa o recibo entrega-o ao Estado.`} />
+          info="No primeiro ano não se paga Segurança Social e, sem salário nem pensão, o IRS incide apenas sobre metade do rendimento tributável. No segundo ano incide sobre três quartos." />
+        <CampoValor rotulo="Salário bruto mensal, se existir" valor={ordenado} onMudar={setOrdenado} unidade="€" maximo={50_000} info="Os trabalhadores que também descontam por conta de outrem só pagam Segurança Social pelos recibos na parte acima de quatro IAS de rendimento relevante por mês. Para o IRS, o rendimento dos recibos soma-se ao salário e fica sujeito à taxa do escalão correspondente ao total." />
+        <CampoValor rotulo="Despesas da atividade no e-fatura, por ano" valor={despesas} onMudar={setDespesas} unidade="€" maximo={500_000} info="No regime simplificado é preciso justificar despesas iguais a 15 % do valor faturado. São considerados automaticamente 4 587,09 € (ou as contribuições para a Segurança Social, se forem superiores); a diferença é somada ao rendimento a tributar." />
+        <Seletor legenda="IVA" valor={iva} onMudar={setIva} opcoes={IVAS} info={`Até ${numero(LIMITE_IVA, 0)} € por ano não é cobrado IVA (artigo 53.º do Código do IVA). Acima disso, o cliente paga o IVA e o prestador entrega-o ao Estado.`} />
       </div>
       <div className="sim-resultado" aria-live="polite">
         <PartilharResultado />
         <div>
-          <p className="sim-rotulo">Fica para si, por mês, em média no ano</p>
+          <p className="sim-rotulo">Rendimento líquido mensal, em média no ano</p>
           <p className="sim-grande"><span className="numero">{numero(animado, 0)}</span><span className="unidade">€</span></p>
           <p className="sim-grande-nota">De {euros(r.ano, 0)} em recibos no ano, ficam {euros(r.liquido, 0)} depois da Segurança Social e do IRS: {pct(quota)}.</p>
         </div>
         <div className="smt-ano" role="img" aria-label={partes.map((p) => `${p.nome}: ${euros(p.valor, 0)}`).join("; ")}>
           {partes.map((p) => (
-            <span key={p.id} data-parte={p.id} style={{ flexGrow: p.valor }} data-dica={`${p.nome}: ${euros(p.valor, 0)}\n${pct(p.valor / r.ano)} do que passa em recibos`}>
+            <span key={p.id} data-parte={p.id} style={{ flexGrow: p.valor }} data-dica={`${p.nome}: ${euros(p.valor, 0)}\n${pct(p.valor / r.ano)} do valor faturado`}>
               {p.valor / r.ano > 0.16 && <b>{pct(p.valor / r.ano)}</b>}
             </span>
           ))}
@@ -76,15 +76,15 @@ export function SimuladorRecibos() {
             <div><dt>Valor do serviço</dt><dd>{euros(r.porRecibo.valor)}</dd></div>
             <div data-sinal="mais"><dt>IVA que o cliente paga</dt><dd>{r.comIva ? `+ ${euros(r.porRecibo.iva)}` : "isento"}</dd></div>
             <div data-sinal="menos"><dt>IRS que o cliente retém</dt><dd>{r.comRetencao ? `− ${euros(r.porRecibo.retencao)}` : "dispensado"}</dd></div>
-            <div className="smt-recebe"><dt>Entra na sua conta</dt><dd>{euros(r.porRecibo.recebe)}</dd></div>
-            <div data-sinal="menos"><dt>Entrega depois de IVA</dt><dd>{r.comIva ? `− ${euros(r.porRecibo.iva)}` : "nada"}</dd></div>
+            <div className="smt-recebe"><dt>Valor recebido</dt><dd>{euros(r.porRecibo.recebe)}</dd></div>
+            <div data-sinal="menos"><dt>IVA a entregar</dt><dd>{r.comIva ? `− ${euros(r.porRecibo.iva)}` : "nada"}</dd></div>
             <div data-sinal="menos"><dt>Paga à Segurança Social no mês seguinte</dt><dd>{r.segurancaMes ? `− ${euros(r.segurancaMes)}` : "nada"}</dd></div>
           </dl>
         </div>
         {r.comRetencao && Math.abs(r.acerto) > 1 && (
           <p className="sim-frase">
             No acerto do IRS, em vez dos {euros(r.retencao, 0)} retidos deve {euros(r.irs, 0)}: {r.acerto > 0 ? <strong>recebe {euros(r.acerto, 0)}</strong> : <strong>paga mais {euros(-r.acerto, 0)}</strong>}.
-            <Info sobre="o acerto do IRS">Para uma pessoa sozinha, sem outros rendimentos além dos que indicou e só com a dedução das despesas gerais familiares. Saúde, educação, casa e dependentes baixam o imposto: veja o simulador do IRS.</Info>
+            <Info sobre="o acerto do IRS">Cálculo para uma pessoa solteira, sem outros rendimentos além dos indicados e apenas com a dedução das despesas gerais familiares. As despesas de saúde, educação e habitação e os dependentes reduzem o imposto: ver o simulador do IRS.</Info>
           </p>
         )}
         {!r.comIva && r.ano > 0 && <p className="sim-frase">Com {euros(r.ano, 0)} por ano está abaixo dos {numero(LIMITE_IVA, 0)} €: não cobra IVA nem precisa de retenção na fonte.</p>}

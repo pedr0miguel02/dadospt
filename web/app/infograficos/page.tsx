@@ -26,8 +26,8 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { PainelArdida, PainelBarragens, PainelCarros, PainelCausas, PainelCemEuros, PainelGovernar, PainelLigados, PainelLitro, PainelLuz, PainelMetade, PainelMilBebes, PainelNacionalidades, PainelParlamentos, PainelSairDeCasa, PainelSetores, PainelVotar } from "@/components/infograficos/Mais";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Portugal em infográficos",
-  description: "Os números principais de Portugal desenhados a partir dos dados oficiais: população, nascimentos e óbitos, migrações, diferenças entre mulheres e homens, escola, trabalho, salário mínimo, pobreza, preços, casas, turismo, energia, dívida pública e o lugar de Portugal na União Europeia. Atualizam-se sozinhos.",
+  title: "Infográficos sobre Portugal",
+  description: "População, nascimentos e óbitos, migrações, diferenças entre mulheres e homens, educação, trabalho, salário mínimo, pobreza, preços, habitação, turismo, energia e dívida pública, em ilustrações feitas a partir dos dados oficiais.",
   alternates: { canonical: "/infograficos" },
 };
 
@@ -52,8 +52,7 @@ export default function Infograficos() {
               <div className="ig-texto">
                 <Cabeca tema="populacao" nomeTema="População" id="i-idades" titulo={`Em cada 100 residentes, ${ult.cem[2]} têm 65 ou mais anos e ${ult.cem[0]} têm menos de 15`} />
                 <p className="ig-frase">
-                  Em {pri.ano}, eram {pri.cem[2]} com 65 ou mais anos e {pri.cem[0]} com menos de 15. Escolha o ano para ver como a
-                  população envelheceu: cada figura é uma pessoa em cada cem residentes.
+                  Em {pri.ano}, eram {pri.cem[2]} com 65 ou mais anos e {pri.cem[0]} com menos de 15. Escolha o ano para ver a evolução: cada figura representa uma em cada cem pessoas.
                 </p>
                 <p className="ig-fonte">Fonte: {id.fonte}, estimativas da população residente a 31 de dezembro de {ult.ano}. <Link href="/indicadores/envelhecimento">Ver o envelhecimento</Link></p>
               </div>
@@ -98,7 +97,7 @@ export default function Infograficos() {
           return (
             <Revelar como="section" className="ig ig-precos" aria-labelledby="i-precos">
               <div className="ig-texto">
-                <Cabeca tema="economia" nomeTema="Preços" id="i-precos" titulo={`O que custava 100\u00a0€ em ${pr.base} custava ${numero(pr.final, 2)}\u00a0€ em ${pr.ultimo}`} />
+                <Cabeca tema="economia" nomeTema="Preços" id="i-precos" titulo={`Um valor de 100 € em ${pr.base} equivale a ${numero(pr.final, 2)}\u00a0€ em ${pr.ultimo}`} />
                 <p className="ig-frase">
                   É a inflação média de cada ano, acumulada, como no simulador do <Link href="/simuladores/inflacao">poder de compra</Link>. O
                   ano em que os preços mais subiram foi {max.ano}, com {pct(max.taxa, 2)}.
@@ -126,7 +125,7 @@ export default function Infograficos() {
                     );
                   })}
                 </ol>
-                <p className="escada-legenda">Inflação média de cada ano, em %. Cada degrau é o que os 100 € de {pr.base} encareceram nesse ano.</p>
+                <p className="escada-legenda">Inflação média de cada ano, em %. Cada degrau é o aumento anual de um valor de 100 € em {pr.base}.</p>
               </div>
             </Revelar>
           );
@@ -211,16 +210,15 @@ export default function Infograficos() {
           return (
             <Revelar como="section" className="ig ig-renovaveis" aria-labelledby="i-renovaveis">
               <div className="ig-texto">
-                <Cabeca tema="energia-e-ambiente" nomeTema="Energia" id="i-renovaveis" titulo={`${maiuscula(numero(ult.v, 0))} % da eletricidade produzida em ${periodoLongo(ult.p, "mensal")} veio de fontes renováveis`} />
+                <Cabeca tema="energia-e-ambiente" nomeTema="Energia" id="i-renovaveis" titulo={`${maiuscula(numero(ult.v, 0))} % da eletricidade produzida em ${periodoLongo(ult.p, "mensal")} foi de origem renovável`} />
                 <p className="ig-frase">
-                  Água, vento, sol e biomassa. Nos últimos doze meses, a parte das renováveis variou entre {pct(re.min12.v, 0)}, em{" "}
-                  {periodoLongo(re.min12.p, "mensal")}, e {pct(re.max12.v, 0)}, em {periodoLongo(re.max12.p, "mensal")}: depende da chuva,
-                  do vento e do sol de cada mês.
+                  Água, vento, sol e biomassa. Nos últimos doze meses, a percentagem de renováveis variou entre {pct(re.min12.v, 0)}, em{" "}
+                  {periodoLongo(re.min12.p, "mensal")}, e {pct(re.max12.v, 0)}, em {periodoLongo(re.max12.p, "mensal")}: varia com a chuva, o vento e o sol de cada mês.
                 </p>
                 <Fonte fonte={re.fonte} periodo={periodoLongo(ult.p, "mensal")} slug="eletricidade-renovavel" />
               </div>
               <div className="ig-grafico">
-                <ol className="baterias" aria-label={`Parte das renováveis na eletricidade produzida, mês a mês: ${re.pontos.map((x) => `${periodoCurto(x.p, "mensal")}, ${numero(x.v, 0)} %`).join("; ")}.`}>
+                <ol className="baterias" aria-label={`Parte das renováveis na eletricidade produzida, por mês: ${re.pontos.map((x) => `${periodoCurto(x.p, "mensal")}, ${numero(x.v, 0)} %`).join("; ")}.`}>
                   {re.pontos.map((x, k) => (
                     <li key={x.p} data-ultimo={k === re.pontos.length - 1 ? "" : undefined} style={{ "--i": k, "--v": x.v / 100 } as React.CSSProperties}>
                       <span className="bateria"><span /></span>
@@ -245,8 +243,7 @@ export default function Infograficos() {
               <div className="ig-texto">
                 <Cabeca tema="saude" nomeTema="Vida" id="i-vida" titulo={`A esperança de vida à nascença chegou aos ${numero(ult.v, 1)} anos`} />
                 <p className="ig-frase">
-                  Em {pri.p}, era de {numero(pri.v, 1)} anos: são mais {numero(ult.v - pri.v, 1)} anos de vida, em média, para quem nasce
-                  em Portugal. O valor mais recente é de {ult.p}.
+                  Em {pri.p}, era de {numero(pri.v, 1)} anos, uma diferença de mais {numero(ult.v - pri.v, 1)} anos. O valor mais recente é de {ult.p}.
                 </p>
                 <Fonte fonte={ev.fonte} periodo={ult.p} slug="esperanca-de-vida" />
               </div>
@@ -268,10 +265,10 @@ export default function Infograficos() {
   const painelEuropa = eu.length > 0 && (
           <Revelar como="section" className="ig ig-europa" aria-labelledby="i-europa">
             <div className="ig-texto">
-              <Cabeca tema="europa" nomeTema="Europa" id="i-europa" titulo="O lugar de Portugal na União Europeia" />
+              <Cabeca tema="europa" nomeTema="Europa" id="i-europa" titulo="Posição de Portugal na União Europeia" />
               <p className="ig-frase">
-                O lugar de Portugal em {eu.length} indicadores, entre os Estados-{"\u2060"}membros da União Europeia com valor publicado. Cada ponto é um país,
-                do valor mais baixo (à esquerda) para o mais alto; a risca é a média da União Europeia.
+                Posição de Portugal em {eu.length} indicadores, entre os Estados-{"\u2060"}membros da União Europeia com valor publicado. Cada ponto é um país,
+                do valor mais baixo (à esquerda) para o mais alto; o traço é a média da União Europeia.
               </p>
               <p className="ig-fonte">Fonte: Eurostat. <Link href="/europa">Ver Portugal na Europa</Link></p>
             </div>
@@ -311,11 +308,11 @@ export default function Infograficos() {
     { id: "pessoas", titulo: "Pessoas", tema: "populacao", paineis: [painelIdades, <PainelMetade key="metade" />, <PainelFilhos key="f" />, <PainelNascerMorrer key="n" />, <PainelMigracoes key="m" />, <PainelNacionalidades key="nac" />] },
     { id: "saude", titulo: "Saúde e vida", tema: "saude", paineis: [<PainelMilBebes key="mil" />, <PainelCausas key="causas" />, painelVida] },
     { id: "mulheres-e-homens", titulo: "Mulheres e homens", tema: "sexos", paineis: [<PainelVidaPorSexo key="v" />, <PainelSexoPorIdade key="s" />, <PainelDiplomados key="d" />, <PainelGanho key="g" />, <PainelLer key="l" />] },
-    { id: "escola-e-trabalho", titulo: "Escola e trabalho", tema: "educacao", paineis: [<PainelEscola key="e" />, <PainelSetores key="set" />, painelDesemprego, <PainelSalarioMinimo key="s" />] },
-    { id: "dinheiro-e-casas", titulo: "Dinheiro e casas", tema: "habitacao", paineis: [<PainelCemEuros key="cem" />, <PainelPobreza key="p" />, painelPrecos, <PainelLitro key="litro" />, painelCasas, <PainelSairDeCasa key="sair" />, painelDivida] },
-    { id: "energia-agua-e-fogo", titulo: "Energia, água e fogo", tema: "energia-e-ambiente", paineis: [<PainelLuz key="luz" />, painelRenovaveis, <PainelBarragens key="bar" />, <PainelArdida key="fogo" />] },
+    { id: "escola-e-trabalho", titulo: "Educação e trabalho", tema: "educacao", paineis: [<PainelEscola key="e" />, <PainelSetores key="set" />, painelDesemprego, <PainelSalarioMinimo key="s" />] },
+    { id: "dinheiro-e-casas", titulo: "Finanças e habitação", tema: "habitacao", paineis: [<PainelCemEuros key="cem" />, <PainelPobreza key="p" />, painelPrecos, <PainelLitro key="litro" />, painelCasas, <PainelSairDeCasa key="sair" />, painelDivida] },
+    { id: "energia-agua-e-fogo", titulo: "Energia, água e incêndios", tema: "energia-e-ambiente", paineis: [<PainelLuz key="luz" />, painelRenovaveis, <PainelBarragens key="bar" />, <PainelArdida key="fogo" />] },
     { id: "politica", titulo: "Política", tema: "parlamento", paineis: [<PainelParlamentos key="par" />, <PainelVotar key="votar" />, <PainelGovernar key="gov" />] },
-    { id: "dia-a-dia", titulo: "Dia a dia", tema: "ciencia-e-digital", paineis: [<PainelLigados key="lig" />, <PainelCarros key="car" />, <PainelTurismo key="t" />] },
+    { id: "dia-a-dia", titulo: "Vida quotidiana", tema: "ciencia-e-digital", paineis: [<PainelLigados key="lig" />, <PainelCarros key="car" />, <PainelTurismo key="t" />] },
     { id: "europa", titulo: "Portugal na Europa", tema: "europa", paineis: [painelEuropa] },
   ];
 
@@ -330,13 +327,9 @@ export default function Infograficos() {
         </div>
         <header className="tema-cabeca ig-cabeca">
           <IconeTema tema="infograficos" tamanho={72} classe="tema-icone" />
-          <h1>Portugal em infográficos</h1>
-          <p className="tema-resumo">
-            Os números principais do país, desenhados a partir dos dados oficiais. Quando a fonte publica um valor novo, o desenho e as
-            frases mudam sozinhos.
-            <Info sobre="os infográficos">
-              Os infográficos usam só valores publicados pelas fontes oficiais, sem estimativas próprias. As únicas contas são as que se
-              descrevem em cada um: somar grupos de idade ou meses, acumular a inflação de vários anos, subtrair dois valores, dividir por
+          <h1>Infográficos</h1>
+          <p className="tema-resumo">Principais indicadores do país representados com ilustrações. Os gráficos e os textos são atualizados quando a fonte publica um valor novo. <Info sobre="os infográficos">
+              Os infográficos usam só valores publicados pelas fontes oficiais, sem estimativas próprias. Os únicos cálculos são os descritos em cada um: somar grupos de idade ou meses, acumular a inflação de vários anos, subtrair dois valores, dividir por
               doze, passar para partes de 100 ou ordenar os países.
             </Info>
           </p>

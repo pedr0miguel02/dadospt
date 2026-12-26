@@ -28,12 +28,12 @@ export function analiseEstradas(d: DadosEstradas): Achado[] {
   for (const p of d.pontos) vias.set(p.v, (vias.get(p.v) ?? 0) + 1);
   const pior = [...vias].sort((x, y) => y[1] - x[1])[0], loc = d.dims.loc.v[a].M!;
   return [
-    { destaque: num(m), texto: `Pessoas morreram na estrada em ${a}, no local ou nos 30 dias seguintes. Em ${a0} foram ${num(d.pais[0][2])}, com menos ${num(d.pais[u][0] - d.pais[0][0])} acidentes.` },
-    { destaque: pct((moto / m) * 100), texto: `Dos mortos de ${a} seguiam de motociclo: ${num(moto)} pessoas. Em ${a0} eram ${pct((moto0 / d.pais[0][2]) * 100)}.` },
-    { destaque: `${num(peoes0)} para ${num(peoes)}`, texto: `Foi como mudou o número de peões mortos entre ${a0} e ${a}.` },
+    { destaque: num(m), texto: `Mortes na estrada em ${a}, no local ou nos 30 dias seguintes. Em ${a0} foram ${num(d.pais[0][2])}, com menos ${num(d.pais[u][0] - d.pais[0][0])} acidentes.` },
+    { destaque: pct((moto / m) * 100), texto: `Dos mortos de ${a} eram ocupantes de motociclos: ${num(moto)} pessoas. Em ${a0} eram ${pct((moto0 / d.pais[0][2]) * 100)}.` },
+    { destaque: `${num(peoes0)} para ${num(peoes)}`, texto: `Variação do número de peões mortos entre ${a0} e ${a}.` },
     { destaque: num(g("hora", 1), 1), texto: `Mortos em cada mil vítimas entre as 3 e as 6 horas da manhã. Entre o meio-dia e as 15 horas são ${num(g("hora", 4), 1)}.` },
-    { destaque: pct((loc[0]! / m) * 100), texto: `Das mortes de ${a} aconteceram dentro das localidades, e não em estrada aberta.` },
+    { destaque: pct((loc[0]! / m) * 100), texto: `Das mortes de ${a} ocorreram dentro das localidades.` },
     { destaque: num(pt[z]!, 1), texto: `Mortos por 100 mil habitantes em Portugal em ${e.anos[z]}. A média da União Europeia foi ${num(ue[z]!, 1)}; em ${e.anos[0]}, Portugal tinha ${num(pt[0]!, 1)}.` },
-    { destaque: pior[0], texto: `É a estrada com mais pontos negros: ${num(pior[1])} entre ${d.anosPontos[0]} e ${d.anosPontos[d.anosPontos.length - 1]}.` },
+    { destaque: pior[0], texto: `Estrada com mais pontos negros: ${num(pior[1])} entre ${d.anosPontos[0]} e ${d.anosPontos[d.anosPontos.length - 1]}.` },
   ];
 }

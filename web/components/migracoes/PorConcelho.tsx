@@ -37,12 +37,12 @@ export function PorConcelho({ anos, nacionalidades, nomesPais, cores, nomes, pai
   return (
     <section ref={raiz} className="mg-seccao mgc" aria-labelledby="mg-concelhos">
       <TituloSeccao id="mg-concelhos">
-        {modo === "vezes" ? `Quantas vezes mais do que em ${anos[0]}` : nac === "OUTROS" ? `Onde pesam mais os outros países, em ${anos[k]}` : `Onde pesa mais cada nacionalidade: ${quem}, em ${anos[k]}`}
-        <Info sobre="os números por concelho"><Ler>Quanto mais escuro o concelho, maior a parte dessa nacionalidade entre os estrangeiros que lá vivem. Ao lado, a altura de cada cor é o número de pessoas de cada país no concelho escolhido, ano a ano.</Ler>Estrangeiros com autorização de residência válida a 31 de dezembro, no concelho em que declararam viver. O INE só separa dez nacionalidades por concelho; a Índia, o Nepal, o Bangladeche, a Itália, a França e as restantes estão em «Outros países». Em 2025, a AIMA reviu o total de 2023 de 1 044 606 para 1 304 833, sem o repartir por concelho: estes são os números de antes dessa revisão, e por isso estão abaixo dos do resto da página.</Info>
+        {modo === "vezes" ? `Crescimento em relação a ${anos[0]}` : nac === "OUTROS" ? `Peso dos outros países em cada concelho, em ${anos[k]}` : `Peso de cada nacionalidade por concelho: ${quem}, em ${anos[k]}`}
+        <Info sobre="os números por concelho"><Ler>Quanto mais escuro o concelho, maior a percentagem dessa nacionalidade entre os estrangeiros residentes. Ao lado, a altura de cada cor é o número de pessoas de cada país no concelho escolhido em cada ano.</Ler>Estrangeiros com autorização de residência válida a 31 de dezembro, no concelho em que declararam residir. O INE publica apenas dez nacionalidades por concelho; a Índia, o Nepal, o Bangladeche, a Itália, a França e as restantes estão em «Outros países». Em 2025, a AIMA reviu o total de 2023 de 1 044 606 para 1 304 833, sem o repartir por concelho: os valores apresentados são anteriores a essa revisão e, por isso, inferiores aos do resto da página.</Info>
       </TituloSeccao>
       <div className="mgc-comandos" data-sem-imagem>
         <label><span>Concelho</span><select value={con} onChange={(e) => setCon(e.target.value)}>{nomes.map(([c, m]) => <option key={c} value={c}>{m}</option>)}</select></label>
-        <Seletor legenda="Mapa" valor={modo} onMudar={(z) => { setModo(z as "peso" | "vezes"); if (z === "vezes") setK(u); }} opcoes={[{ valor: "peso", rotulo: "Peso de uma nacionalidade" }, { valor: "vezes", rotulo: "Quanto cresceu" }]} />
+        <Seletor legenda="Mapa" valor={modo} onMudar={(z) => { setModo(z as "peso" | "vezes"); if (z === "vezes") setK(u); }} opcoes={[{ valor: "peso", rotulo: "Peso de uma nacionalidade" }, { valor: "vezes", rotulo: "Crescimento" }]} />
         {modo === "peso" && <label><span>Nacionalidade</span><select value={nac} onChange={(e) => setNac(e.target.value)}>{nacionalidades.map((c) => <option key={c} value={c}>{nomesPais[c]}</option>)}</select></label>}
       </div>
       <div className="mgc-duas">

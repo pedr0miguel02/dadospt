@@ -14,9 +14,9 @@ export const MEDIDA_EUROPA: Record<string, string> = {
   exportacoes: "Variação real (sem o efeito dos preços) face ao mesmo trimestre do ano anterior",
   importacoes: "Variação real (sem o efeito dos preços) face ao mesmo trimestre do ano anterior",
   "rendimento-disponivel-das-familias": "Variação do rendimento disponível das famílias por habitante face ao ano anterior, descontada a inflação",
-  "quota-nas-exportacoes-mundiais": "Variação, em cinco anos, da parte de cada país nas exportações mundiais de bens e serviços",
-  "quota-nas-exportacoes-mundiais#1": "Variação, em cinco anos, da parte de cada país nas exportações mundiais de bens",
-  "quota-nas-exportacoes-mundiais#2": "Variação, em cinco anos, da parte de cada país nas exportações mundiais de serviços",
+  "quota-nas-exportacoes-mundiais": "Variação, em cinco anos, da quota de cada país nas exportações mundiais de bens e serviços",
+  "quota-nas-exportacoes-mundiais#1": "Variação, em cinco anos, da quota de cada país nas exportações mundiais de bens",
+  "quota-nas-exportacoes-mundiais#2": "Variação, em cinco anos, da quota de cada país nas exportações mundiais de serviços",
   "pib-per-capita#1": "Variação real (sem o efeito dos preços) do PIB por habitante face ao ano anterior",
 
   // Indústria e preços
@@ -38,7 +38,7 @@ export const MEDIDA_EUROPA: Record<string, string> = {
 
   // Educação
   "abandono-escolar-precoce": "Percentagem dos jovens dos 18 aos 24 anos que não concluíram o ensino secundário e não estão a estudar nem em formação",
-  "emprego-dos-recem-diplomados": "Percentagem com emprego entre os jovens dos 20 aos 34 anos que acabaram o secundário ou o superior há 1 a 3 anos e já não estudam",
+  "emprego-dos-recem-diplomados": "Percentagem com emprego entre os jovens dos 20 aos 34 anos que concluíram o secundário ou o superior há 1 a 3 anos e já não estudam",
   "adultos-em-formacao": "Percentagem dos adultos dos 25 aos 64 anos que estudaram ou fizeram formação nas quatro semanas anteriores ao inquérito",
   "jovens-nem-nem": "Percentagem dos jovens dos 15 aos 29 anos sem emprego e que não estão a estudar nem em formação",
   "pre-escolar": "Percentagem das crianças entre os 3 anos e a idade de entrada no ensino básico que frequentam a educação pré-escolar",

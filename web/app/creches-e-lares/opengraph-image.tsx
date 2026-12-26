@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Proteção social", titulo: "Creches e lares", subtitulo: "Para quantas crianças e para quantas pessoas mais velhas há lugar, em cada concelho." });
+  return cartao({ rotulo: "Proteção social", titulo: "Creches e lares", subtitulo: "Lugares em creches, lares, centros de dia e apoio domiciliário, por concelho." });
 }

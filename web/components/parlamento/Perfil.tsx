@@ -80,10 +80,10 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
         </section>
         <section className="perfil-painel" aria-labelledby="perfil-habilitacoes">
           <h3 id="perfil-habilitacoes">Habilitação mais alta</h3>
-          <Piramide linhas={p.habilitacoes.map((h) => ({ r: h.nivel, F: h.F, M: h.M }))} rotulo="Deputados pela habilitação mais alta concluída, mulheres e homens" cabeca="Habilitação" />
+          <Piramide linhas={p.habilitacoes.map((h) => ({ r: h.nivel, F: h.F, M: h.M }))} rotulo="Deputados por habilitação mais alta concluída, mulheres e homens" cabeca="Habilitação" />
         </section>
         <section className="perfil-painel" aria-labelledby="perfil-profissoes">
-          <h3 id="perfil-profissoes">As profissões mais declaradas</h3>
+          <h3 id="perfil-profissoes">Profissões mais declaradas</h3>
           <ul className="perfil-profissoes">
             {p.profissoes.map((x) => (
               <li key={x.nome}>
@@ -95,8 +95,8 @@ export function PerfilDosDeputados({ p, grupos }: { p: PerfilDeputados; grupos: 
           </ul>
         </section>
         <section className="perfil-painel" aria-labelledby="perfil-legislaturas">
-          <h3 id="perfil-legislaturas">Em quantas legislaturas já foram deputados</h3>
-          <p className="perfil-destaque"><b>{n(estreantes)}</b> estreiam-se nesta legislatura.</p>
+          <h3 id="perfil-legislaturas">Número de legislaturas como deputado</h3>
+          <p className="perfil-destaque"><b>{n(estreantes)}</b> são deputados pela primeira vez.</p>
           <ul className="perfil-legislaturas">
             {p.legislaturas.map((l) => (
               <li key={l.n}>

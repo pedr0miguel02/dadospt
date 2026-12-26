@@ -1,6 +1,6 @@
 "use client";
 
-/** Os hinos dos 27: a bandeira ondula com a força da música, a onda por baixo é o volume da própria gravação e serve para ir para qualquer ponto. */
+/** Hinos dos 27 países: a bandeira ondula com a força da música, a onda por baixo é o volume da própria gravação e serve para ir para qualquer ponto. */
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
@@ -23,12 +23,12 @@ export function Hinos({ nomes }: { nomes: Record<string, { nome: string; de: str
   const escolher = (i: number) => { setK(i); setSeg(0); mudar(ficheiroHino(HINOS[i].pais)); }, onde = (x: number) => { const r = caixa.current!.getBoundingClientRect(); return Math.max(0, Math.min(0.995, (x - r.left) / r.width)) * dura; }, nome = nomes[h.pais];
   return (
     <section className="hin" aria-labelledby="hinos">
-      <TituloSeccao id="hinos">Os hinos dos 27<Info sobre="as gravações">O hino português é a gravação que a Presidência da República publica. As outras são da Banda da Marinha dos Estados Unidos, que gravou os hinos do mundo para as cerimónias oficiais e os deixou em domínio público.</Info></TituloSeccao>
+      <TituloSeccao id="hinos">Hinos dos 27 países<Info sobre="as gravações">O hino português é a gravação publicada pela Presidência da República. As outras são da Banda da Marinha dos Estados Unidos, que gravou os hinos do mundo para as cerimónias oficiais e os disponibilizou em domínio público.</Info></TituloSeccao>
       <div className="hin-palco">
         <Pano iso={h.pais} nome={nome.de} sopro={sopro} />
         <div className="hin-texto" aria-live="polite"><p className="hin-pais">{nome.nome}</p><p className="hin-titulo" lang={h.pais === "PT" ? undefined : ""}>{h.titulo}</p>{h.traducao && <p className="hin-traducao">{h.traducao}</p>}<p className="hin-autores">{h.autores}</p>
           <button type="button" className="hin-tocar" data-sem-imagem="" onClick={() => (toca ? parar() : tocar())} aria-label={toca ? "Parar" : `Ouvir o hino ${nome.de}`}><svg viewBox="0 0 24 24" aria-hidden="true">{toca ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.7-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z" />}</svg><span>{toca || seg > 0 ? `${tempo(seg)} de ${tempo(dura)}` : `Ouvir, ${tempo(dura)}`}</span></button>
-          {falhou && <p className="hin-aviso" role="status">Não foi possível tocar este hino aqui.</p>}
+          {falhou && <p className="hin-aviso" role="status">Não foi possível reproduzir este hino.</p>}
         </div>
       </div>
       <div className="hin-onda" ref={caixa} role="slider" tabIndex={0} aria-label="Ir para outro ponto do hino" aria-valuemin={0} aria-valuemax={Math.round(dura)} aria-valuenow={Math.round(seg)} aria-valuetext={`${tempo(seg)} de ${tempo(dura)}`} data-toca={toca ? "" : undefined}

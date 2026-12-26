@@ -58,7 +58,7 @@ export function Colunas3D({ linhas, colunas, valores, cores, escolhida, aoEscolh
     valores.forEach((l, i) => l.forEach((v, j) => { if (v === null) return; const [a, b0] = q.p(X(j), Y(i), 0), [, b1] = q.p(X(j), Y(i), v / max), meio = Math.abs(q.p(X(j) + w * 0.4, Y(i), 0)[0] - a) + Math.abs(q.p(X(j), Y(i) + h * 0.4, 0)[0] - a) + folga; if (Math.abs(x - a) < meio && y > b1 - folga - 8 && y < b0 + folga + 8) { const k = q.fundo(X(j), Y(i)); if (k > f) { f = k; r = [i, j]; } } }));
     return r;
   };
-  const { caixa, tela, redesenhar } = useCena3D({ desenhar, apontar: (x, y, q, dedo) => { const r = perto(x, y, q, dedo); setEm((v) => (v?.[0] === r?.[0] && v?.[1] === r?.[1] ? v : r)); }, tocar: (x, y, q) => { const r = perto(x, y, q, true); if (r) aoEscolher(...r); } }, { roda: 0.62, inclina: 0.5, alto: 0.7, margem: 26, entrada: 1.9 });
+  const { caixa, tela, redesenhar } = useCena3D({ desenhar, apontar: (x, y, q, dedo) => { const r = perto(x, y, q, dedo); setEm((v) => (v?.[0] === r?.[0] && v?.[1] === r?.[1] ? v : r)); }, tocar: (x, y, q) => { const r = perto(x, y, q, true); if (r) aoEscolher(...r); } }, { roda: 0.62, inclina: 0.5, alto: 0.7, margem: 26, entrada: 1.9, extremos: () => valores.flatMap((r, i) => r.flatMap((v, j) => (v === null ? [] : [[X(j), Y(i), v / max] as [number, number, number]]))) });
   const mexe = useRef(redesenhar); mexe.current = redesenhar;
   const v = alvo ? valores[alvo[0]]?.[alvo[1]] : null;
   return (

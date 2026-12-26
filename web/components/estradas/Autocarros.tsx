@@ -42,9 +42,9 @@ export function Autocarros({ anos, dims }: Pick<DadosEstradas, "anos" | "dims">)
   const pior = montes.reduce((p, o) => (o.n > p.n ? o : p));
   return (
     <section className="est-heroi" data-fundo="marinho" aria-labelledby="est-autocarros">
-      <TituloSeccao id="est-autocarros">Um autocarro por mês<Info sobre="estas contas"><Ler>Cada autocarro é um mês, ou outro grupo escolhido nos botões, e cada lugar ocupado é uma pessoa que morreu na estrada. Quanto mais comprido o autocarro, mais mortes.</Ler>Cada lugar é uma pessoa que morreu num acidente de viação, no local ou nos 30 dias seguintes, em todo o país. É a conta que a União Europeia usa para comparar países. Os autocarros são só uma maneira de mostrar a quantidade: não quer dizer que as pessoas seguissem num autocarro. Por segredo estatístico, a ANSR não divulga alguns números pequenos: esses grupos aparecem juntos.</Info></TituloSeccao>
-      <p className="est-total" aria-live="polite"><b><Rolo texto={num(total)} sempre /></b><span>pessoas morreram nas estradas portuguesas em {anos[k]}. São {num(total / 12)} por mês, tantas quantas cabem num autocarro.</span></p>
-      <div className="est-comandos"><Seletor legenda="Juntar por" valor={String(g)} onMudar={(v) => setG(Number(v))} opcoes={[{ valor: "-1", rotulo: "Mês" }, ...GRUPOS.map((o, i) => ({ valor: String(i), rotulo: o.n, curto: o.curto }))]} /><Correr anos={anos} k={k} setK={setK} ms={1900} /></div>
+      <TituloSeccao id="est-autocarros">Mortes na estrada em cada mês<Info sobre="estas contas"><Ler>Cada autocarro representa um mês, ou outro grupo escolhido nos botões, e cada lugar ocupado é uma pessoa que morreu na estrada. O comprimento é proporcional ao número de mortes.</Ler>Cada lugar é uma pessoa que morreu num acidente de viação, no local ou nos 30 dias seguintes, em todo o país. É a definição usada pela União Europeia para comparar países. Os autocarros servem apenas para representar a quantidade: não significa que as pessoas viajassem num autocarro. Por segredo estatístico, a ANSR não divulga alguns números pequenos: esses grupos aparecem juntos.</Info></TituloSeccao>
+      <p className="est-total" aria-live="polite"><b><Rolo texto={num(total)} sempre /></b><span>pessoas morreram nas estradas portuguesas em {anos[k]}. São {num(total / 12)} por mês, o equivalente à lotação de um autocarro.</span></p>
+      <div className="est-comandos"><Seletor legenda="Agrupar por" valor={String(g)} onMudar={(v) => setG(Number(v))} opcoes={[{ valor: "-1", rotulo: "Mês" }, ...GRUPOS.map((o, i) => ({ valor: String(i), rotulo: o.n, curto: o.curto }))]} /><Correr anos={anos} k={k} setK={setK} ms={1900} /></div>
       <div className="est-estrada" ref={ref} style={{ height: H, "--s": `${f1(s)}px` } as React.CSSProperties}><div key={g}>
         {faixas.map((f, i) => <i key={i} className="est-risca" style={{ left: f1(f.x), top: f.y, height: f.h }} />)}
         {montes.map((o, i) => { const p = postos[i], cap = porMes ? o.n : LUGARES, q = Math.ceil(o.n / Math.max(1, cap)); return (
@@ -57,7 +57,7 @@ export function Autocarros({ anos, dims }: Pick<DadosEstradas, "anos" | "dims">)
             <p><b>{num(o.n)}</b>{curto && o.curto ? o.curto : o.nome}{!porMes && <small>{pct((o.n / total) * 100)}</small>}</p>
           </div>); })}
       </div></div>
-      <p className="est-pior">{porMes ? <>{pior.nome} foi o mês com mais mortes, {num(pior.n)}. Quanto mais comprido o autocarro, mais pessoas morreram.</> : <>Cada autocarro cheio leva {LUGARES} pessoas.</>}</p>
+      <p className="est-pior">{porMes ? <>{pior.nome} foi o mês com mais mortes, {num(pior.n)}. O comprimento do autocarro é proporcional ao número de mortes.</> : <>Cada autocarro representa {LUGARES} pessoas.</>}</p>
     </section>
   );
 }

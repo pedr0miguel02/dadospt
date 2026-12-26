@@ -82,7 +82,8 @@
 .cb-localizar:disabled { opacity: 0.7; cursor: progress; }
 .cb-ou { text-align: center; font-size: 0.82rem; color: var(--tinta-3); }
 .cb-aviso { font-size: 0.86rem; color: #c8363a; }
-.cb-titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 1.1rem; font-weight: 600; }
+.cb-corpo .cb-titulo { margin: 26px 0 4px; }
+.cb-titulo .cb-limpar { margin-left: 14px; letter-spacing: 0; }
 .cb-limpar { border: 0; background: none; padding: 0; font: inherit; font-size: 0.88rem; font-weight: 500; color: var(--tinta-2); text-decoration: underline; cursor: pointer; }
 .cb-vazio { color: var(--tinta-2); }
 .cb-lista { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }

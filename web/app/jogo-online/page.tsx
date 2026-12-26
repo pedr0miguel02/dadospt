@@ -18,8 +18,8 @@ import "../parlamento/parlamento.css";
 import "./jogo.css";
 
 export const metadata: Metadata = {
-  title: "Jogo online: quanto se aposta, quem perde e quem ganha",
-  description: "O jogo e as apostas online autorizados em Portugal: quanto perdem os jogadores, quanto fica nas casas de jogo e no Estado, as contas abertas e as autoexcluídas.",
+  title: "Jogo online em Portugal: apostas, perdas e imposto",
+  description: "Jogo e apostas online autorizados em Portugal: valor apostado, perdas dos jogadores, receita das casas de jogo, imposto, contas abertas e contas autoexcluídas.",
   alternates: { canonical: "/jogo-online" },
 };
 
@@ -37,14 +37,12 @@ export default function PaginaJogo() {
         <header className="tema-cabeca">
           <IconeTema tema="jogo-online" tamanho={72} classe="tema-icone" />
           <h1>Jogo online</h1>
-          <p className="tema-resumo">
-            Quanto se aposta nos sítios autorizados em Portugal, quem perde e quem ganha, até ao {nomeT(d.trimestres[u])}.
-            <Info sobre="estes números">São os relatórios trimestrais do regulador, o Serviço de Regulação e Inspeção de Jogos. Só entra o jogo online autorizado: ficam de fora os casinos e os bingos com porta para a rua, os jogos da Santa Casa e os sítios ilegais, de que não há contas.</Info>
+          <p className="tema-resumo">Valor apostado nas plataformas autorizadas em Portugal, perdas dos jogadores, receita das casas de jogo e imposto, até ao {nomeT(d.trimestres[u])}. <Info sobre="estes números">São os relatórios trimestrais do regulador, o Serviço de Regulação e Inspeção de Jogos. Incluem apenas o jogo online autorizado. Não estão incluídos os casinos e bingos físicos, os jogos da Santa Casa e as plataformas ilegais, para as quais não existem dados.</Info>
           </p>
         </header>
         <Mesa ano={a.ano} partes={a.partes} imposto={a.imposto} />
         <Jogo d={d} partes={a.partes} />
-        <section className="jog-seccao" aria-labelledby="jog-frases"><TituloSeccao id="jog-frases" fonte="SRIJ, Turismo de Portugal">O que os números mostram</TituloSeccao><Analise itens={analiseJogo(d)} /></section>
+        <section className="jog-seccao" aria-labelledby="jog-frases"><TituloSeccao id="jog-frases" fonte="SRIJ, Turismo de Portugal">Principais resultados</TituloSeccao><Analise itens={analiseJogo(d)} /></section>
         <p className="parlamento-nota nota-fim">
           Fonte: relatórios da atividade do jogo online do <a href={d.url}>Serviço de Regulação e Inspeção de Jogos</a>, do Turismo de Portugal, do <a href={d.relatorios[0]}>{nomeT(d.trimestres[0])}</a> ao <a href={d.relatorios[u]}>{nomeT(d.trimestres[u])}</a>. Só se pode jogar a partir dos 18 anos.
         </p>

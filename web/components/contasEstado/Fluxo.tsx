@@ -103,7 +103,7 @@ export function Fluxo({ dados, k, modo, escolhido, aoEscolher, formatar }: {
   };
   return (
     <div ref={ref} className="cst-fluxo">
-      <svg data-denso width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="group" aria-label={`De onde vem e para onde vai o dinheiro do Estado em ${dados.anos[k]}`}>
+      <svg data-denso width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="group" aria-label={`Receitas e despesas do Estado em ${dados.anos[k]}`}>
         {nos.esq.map((n, i) => no(n, i, "e"))}
         {nos.dir.map((n, i) => no(n, i, "d"))}
         <rect x={xC} y={yC} width={centroW} height={hC} rx={estreito ? 4 : 6} className="cst-centro" />

@@ -53,7 +53,7 @@ function Cartao({ v, grupos, deputados, nomes }: { v: Votacao; grupos: Grupo[]; 
   const [aberto, setAberto] = useState(false);
   return (
     <li className="votacao" data-aberto={aberto ? "" : undefined}>
-      <button type="button" className="votacao-mini" onClick={() => setAberto((a) => !a)} aria-expanded={aberto} title="Ver deputado a deputado">
+      <button type="button" className="votacao-mini" onClick={() => setAberto((a) => !a)} aria-expanded={aberto} title="Ver o voto de cada deputado">
         <MiniHemiciclo v={v} grupos={grupos} />
         <span className="votacao-mini-texto">{aberto ? "Fechar" : "Deputados"}</span>
       </button>
@@ -140,7 +140,7 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
   const fases = useMemo(() => [...new Set(base.map((v) => v.fase))].filter(Boolean).sort((a, b) => (FASES[a] ?? a).localeCompare(FASES[b] ?? b, "pt")), [base]);
   const nomesF: Partial<Record<keyof typeof INICIO, string>> = {
     q: `«${f.q}»`, resultado: f.resultado, autor: opcoesAutor.find((o) => o.valor === f.autor)?.rotulo, tipo: f.tipo, fase: FASES[f.fase] ?? f.fase, grupo: `${f.grupo} ${VOTOS[f.voto]}`,
-    desde: f.desde && `Desde ${dataCurta(f.desde)}`, ate: f.ate && `Até ${dataCurta(f.ate)}`, divididas: "Só as que dividiram o Parlamento",
+    desde: f.desde && `Desde ${dataCurta(f.desde)}`, ate: f.ate && `Até ${dataCurta(f.ate)}`, divididas: "Só votações sem unanimidade",
   };
   const escolhidos: Escolhido[] = ativos.filter((k) => k !== "voto" && nomesF[k]).map((k) => ({ chave: k, texto: nomesF[k]!, tirar: () => mudar({ [k]: "" }) }));
   const carregando = precisa && !todas && !erro;
@@ -156,16 +156,16 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
         <CampoEscolha rotulo="Autor" valor={f.autor} opcoes={opcoesAutor} aoMudar={(autor) => mudar({ autor })} />
         <CampoEscolha rotulo="Tipo de iniciativa" valor={f.tipo} opcoes={[{ valor: "", rotulo: "Todos" }, ...tipos.map((t) => ({ valor: t, rotulo: t }))]} aoMudar={(tipo) => mudar({ tipo })} />
         <CampoEscolha rotulo="Fase" valor={f.fase} opcoes={[{ valor: "", rotulo: "Todas" }, ...fases.map((t) => ({ valor: t, rotulo: FASES[t] ?? t }))]} aoMudar={(fase) => mudar({ fase })} />
-        <CampoEscolha rotulo="Como votou" valor={f.grupo} opcoes={[{ valor: "", rotulo: "Qualquer partido" }, ...grupos.map((g) => ({ valor: g.sigla, rotulo: g.sigla }))]} aoMudar={(grupo) => mudar({ grupo })} />
+        <CampoEscolha rotulo="Sentido de voto" valor={f.grupo} opcoes={[{ valor: "", rotulo: "Qualquer partido" }, ...grupos.map((g) => ({ valor: g.sigla, rotulo: g.sigla }))]} aoMudar={(grupo) => mudar({ grupo })} />
         {f.grupo && <CampoEscolha rotulo={`Voto: ${f.grupo}`} valor={f.voto} opcoes={SENTIDOS.map((s) => ({ valor: s.chave, rotulo: s.rotulo }))} aoMudar={(voto) => mudar({ voto })} />}
         <CampoData rotulo="Votadas desde" valor={f.desde} max={f.ate || undefined} aoMudar={(desde) => mudar({ desde })} />
         <CampoData rotulo="Até" valor={f.ate} min={f.desde || undefined} aoMudar={(ate) => mudar({ ate })} />
-        <CampoCaixa rotulo="Só as que dividiram o Parlamento" valor={!!f.divididas} aoMudar={(v) => mudar({ divididas: v ? "1" : "" })} ajuda="Sem as aprovadas ou rejeitadas por unanimidade" />
+        <CampoCaixa rotulo="Só votações sem unanimidade" valor={!!f.divididas} aoMudar={(v) => mudar({ divididas: v ? "1" : "" })} ajuda="Sem as aprovadas ou rejeitadas por unanimidade" />
       </PainelFiltros>
 
       <div className="votacoes-conta" aria-live="polite">
         <span>
-          {erro ? "Não foi possível carregar a lista completa. Tente outra vez daqui a pouco."
+          {erro ? "Não foi possível carregar a lista completa. Tente novamente dentro de alguns minutos."
             : carregando ? "A carregar as votações…"
               : filtrado ? `${lista.length.toLocaleString("pt-PT")} de ${total.toLocaleString("pt-PT")} votações`
                 : `${total.toLocaleString("pt-PT")} votações, das mais recentes para as mais antigas`}
@@ -178,7 +178,7 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
       <ol className="votacoes-lista">
         {vistas.map((v) => <Cartao key={v.k} v={v} grupos={grupos} deputados={deputados} nomes={nomes} />)}
       </ol>
-      {!carregando && lista.length === 0 && <p className="votacoes-vazio">Nenhuma votação com estas escolhas.</p>}
+      {!carregando && lista.length === 0 && <p className="votacoes-vazio">Nenhuma votação com estes filtros.</p>}
       {(mostrar < lista.length || (!todas && !erro && mostrar >= iniciais.length && total > iniciais.length && !filtrado)) && (
         <button type="button" className="botao-secundario votacoes-mais" onClick={() => setMostrar((m) => m + POR_PAGINA * 2)}>
           Mostrar mais votações

@@ -30,7 +30,7 @@ export async function PaginaNacional({ tipo, titulo, resumo }: { tipo: TipoNacio
           <h1>{titulo}</h1>
           <p className="tema-resumo">{resumo(eleicoes.length, rotuloEleicao(eleicoes[0]?.id ?? "").slice(0, 4))}</p>
           {tipo === "legislativas" && (
-            <p className="perfil-comparar"><Link href="/parlamento">O Parlamento hoje: os deputados, as iniciativas e as votações da legislatura atual</Link></p>
+            <p className="perfil-comparar"><Link href="/parlamento">Parlamento: deputados, iniciativas e votações da legislatura atual</Link></p>
           )}
         </header>
         {eleicoes.length > 0 && (

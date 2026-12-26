@@ -169,7 +169,7 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
         {anos.length > 1 && <SeletorPeriodo legenda="Ano" opcoes={anos.map((a) => ({ valor: a, rotulo: a }))} valor={anos[i]} onMudar={setAno} />}
       </div>
       {!dados ? (
-        <p className="arv-espera">{erro ? "Não foi possível carregar as contas. Tente de novo mais tarde." : "A carregar as contas…"}</p>
+        <p className="arv-espera">{erro ? "Não foi possível carregar as contas. Tente novamente mais tarde." : "A carregar as contas…"}</p>
       ) : (
         <>
           <div className="arv-foco" aria-live="polite">

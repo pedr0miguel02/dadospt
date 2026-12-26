@@ -14,7 +14,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Glossário",
   description:
-    "O que querem dizer os termos usados nos indicadores: variação homóloga, pontos percentuais, valores provisórios, PIB, inflação, Euribor, risco de pobreza e outros.",
+    "Definição dos termos usados nos indicadores: variação homóloga, pontos percentuais, valores provisórios, PIB, inflação, Euribor, risco de pobreza e outros.",
   alternates: { canonical: "/glossario" },
 };
 
@@ -65,16 +65,13 @@ export default function PaginaGlossario() {
         <header className="tema-cabeca">
           <IconeTema tema="glossario" tamanho={72} classe="tema-icone" />
           <h1>Glossário</h1>
-          <p className="tema-resumo">
-            {TERMOS.length} termos que aparecem nos indicadores, explicados em linguagem simples: da forma de ler os números à
-            economia, ao emprego, às finanças públicas, à saúde e ao ambiente. Cada termo leva aos indicadores do site em que se aplica.
-          </p>
+          <p className="tema-resumo">{TERMOS.length} termos usados nos indicadores, explicados em linguagem simples, com ligação para os indicadores em que se aplicam.</p>
         </header>
 
         <Glossario termos={termos} />
 
         <p className="glossario-fim">
-          As perguntas mais comuns sobre os números e o site têm resposta nas <Link href="/faq">FAQs</Link>, e a forma como os
+          As perguntas mais comuns sobre os dados e o site têm resposta nas <Link href="/faq">FAQs</Link>, e a forma como os
           dados são recolhidos e tratados está em <Link href="/fontes">Fontes e metodologia</Link>.
         </p>
       </div>

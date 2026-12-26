@@ -171,7 +171,7 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
       fechar();
     } catch (e) {
       // Cancelar o envio não é um erro.
-      if ((e as DOMException)?.name !== "AbortError") setEstado("Não foi possível enviar. Guarde a imagem e envie-a à parte.");
+      if ((e as DOMException)?.name !== "AbortError") setEstado("Não foi possível enviar. Guarde a imagem e envie-a em separado.");
     } finally {
       setOcupado(false);
     }
@@ -214,13 +214,13 @@ export function Partilhar({ ligacao, imagem, nomeFicheiro, titulo, objeto = "gra
           {incorporar && (
             <button type="button" role="menuitem" className="partilhar-opcao" onClick={copiarCodigo}>
               <span className="partilhar-opcao-nome">Incorporar no seu site</span>
-              <span className="partilhar-opcao-ajuda">Copia o código do gráfico, que se atualiza sozinho</span>
+              <span className="partilhar-opcao-ajuda">Copia o código do gráfico, que se atualiza automaticamente</span>
             </button>
           )}
           {incorporar && (
             <a role="menuitem" className="partilhar-opcao" href={incorporar} target="_blank" rel="noopener">
               <span className="partilhar-opcao-nome">Ver o gráfico incorporado</span>
-              <span className="partilhar-opcao-ajuda">Abre-o numa página à parte, como fica noutro site</span>
+              <span className="partilhar-opcao-ajuda">Abre o gráfico numa página separada, tal como aparece noutro site</span>
             </a>
           )}
           {manual && <input className="partilhar-manual" readOnly value={manual} onFocus={(e) => e.currentTarget.select()} aria-label={t.campo} />}

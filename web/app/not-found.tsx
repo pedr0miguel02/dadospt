@@ -19,7 +19,7 @@ export default function NaoEncontrada() {
       <div className="nao-ha">
         <header>
           <h1>Esta página não existe</h1>
-          <p>O endereço pode ter mudado ou estar incorreto. Procure o que queria ver ou entre por uma das áreas.</p>
+          <p>O endereço pode ter mudado ou estar incorreto. Use a pesquisa ou escolha uma das áreas.</p>
           <CaixaProcura />
         </header>
         <ul>

@@ -34,7 +34,7 @@ const pct = (v: number, casas = 1) => `${numero(v * 100, casas)} %`;
 /** Exemplos para começar. */
 const EXEMPLOS: { nome: string; e: Partial<EntradaDia> }[] = [
   { nome: "Salário mínimo", e: { bruto: 920, situacao: "sozinho", dependentes: 0, carro: false, casa: false, habitacao: 0 } },
-  { nome: "1 500 €, com carro", e: { bruto: 1500, situacao: "sozinho", dependentes: 0, carro: true, casa: false } },
+  { nome: "1 500 €, com automóvel", e: { bruto: 1500, situacao: "sozinho", dependentes: 0, carro: true, casa: false } },
   { nome: "Casal com dois filhos", e: { bruto: 2000, situacao: "casado", dependentes: 2, carro: true, casa: true } },
   { nome: "4 000 €, casa própria", e: { bruto: 4000, situacao: "sozinho", dependentes: 0, carro: true, casa: true } },
 ];
@@ -87,13 +87,13 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
       partes: [
         {
           tipo: "manchete",
-          rotulo: "Trabalho para pagar impostos e contribuições até",
+          rotulo: "Os impostos e as contribuições equivalem ao trabalho até",
           valor: String(fim.dia),
           sufixo: `de ${fim.texto.split(" de ")[1]}`,
-          frase: `São **${numero(Math.round(r.dias), 0)} dias** de 365: ${pct(r.fracao)} do que ${vista === "pessoal" ? "ganho em bruto" : "custo à empresa"} vai para o Estado. A partir de **${livre.texto}**, o que ganho é para mim.`,
+          frase: `São **${numero(Math.round(r.dias), 0)} dias** de 365: ${pct(r.fracao)} do que ${vista === "pessoal" ? "ganho em bruto" : "custo à empresa"} corresponde a impostos e contribuições. A partir de **${livre.texto}**, o rendimento é líquido.`,
           lado: [
             { rotulo: "Impostos e contribuições por ano", valor: euros(r.total) },
-            { rotulo: "Num dia de 8 horas de trabalho, para o Estado", valor: horasMinutos(r.fracao * HORAS_DIA) },
+            { rotulo: "Tempo equivalente num dia de 8 horas de trabalho", valor: horasMinutos(r.fracao * HORAS_DIA) },
           ],
         },
         {
@@ -110,7 +110,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
     <>
       <section className="sim-painel" aria-labelledby="sim-dia-titulo">
         <header className="sim-painel-cabeca">
-          <h2 id="sim-dia-titulo">Os meus impostos num ano</h2>
+          <h2 id="sim-dia-titulo">Impostos e contribuições num ano</h2>
           <p>Com as regras do IRS e da Segurança Social de 2026 e os preços e impostos mais recentes.</p>
         </header>
         <div className="sim-campos">
@@ -127,7 +127,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
               onMudar={setBruto}
               unidade="€"
               maximo={100000}
-              info="O salário base antes dos descontos, como está no recibo. Não conta o subsídio de refeição."
+              info="O salário base antes dos descontos, como está no recibo. Não inclui o subsídio de refeição."
             />
           </div>
           <Seletor
@@ -142,25 +142,25 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
             opcoes={[{ valor: "sozinho", rotulo: "Sozinho" }, { valor: "casado", rotulo: "Casal" }, { valor: "monoparental", rotulo: "Monoparental" }]}
             valor={situacao}
             onMudar={(v) => setSituacao(v as SituacaoDia)}
-            info="Num casal (casados ou unidos de facto), a conta é a de um dos dois, com o outro a ganhar o mesmo: assim o IRS é igual na tributação conjunta e na separada, e cada um fica com metade da dedução dos filhos. «Monoparental»: um só adulto com filhos."
+            info="Num casal (casados ou unidos de facto), o cálculo é o de um dos dois, supondo que o outro tem o mesmo salário: assim o IRS é igual na tributação conjunta e na separada, e cada um fica com metade da dedução dos filhos. «Monoparental»: um só adulto com filhos."
           />
           <Seletor
             legenda="Filhos ou outros dependentes"
             opcoes={[0, 1, 2, 3, 4].map((n) => ({ valor: String(n), rotulo: n === 4 ? "4 ou mais" : String(n) }))}
             valor={String(dependentes)}
             onMudar={(v) => setDependentes(Number(v))}
-            info="Cada dependente desconta 600 € no IRS do agregado (mais nos primeiros anos de vida, que aqui não se contam)."
+            info="Cada dependente desconta 600 € no IRS do agregado (mais nos primeiros anos de vida, majoração não incluída no cálculo)."
           />
           <Seletor
-            legenda="Contas sobre"
-            opcoes={[{ valor: "pessoal", rotulo: "O meu salário" }, { valor: "economica", rotulo: "O custo para a empresa" }]}
+            legenda="Base do cálculo"
+            opcoes={[{ valor: "pessoal", rotulo: "Salário bruto" }, { valor: "economica", rotulo: "O custo para a empresa" }]}
             valor={vista}
             onMudar={(v) => setVista(v as VistaDia)}
-            info="«O meu salário»: a parte do salário bruto que vai para impostos e contribuições. «O custo para a empresa»: junta a Segurança Social que a empresa paga por cima do salário (23,75 %), que também é rendimento do trabalho e vai para o Estado."
+            info="«Salário bruto»: a percentagem do salário bruto que corresponde a impostos e contribuições. «O custo para a empresa»: inclui também a Segurança Social paga pela empresa além do salário (23,75 %)."
           />
 
           <fieldset className="dia-grupo">
-            <legend>Como gasto o que ganho</legend>
+            <legend>Poupança e despesas</legend>
             <div className="sim-linha">
               <CampoValor
                 rotulo="Poupo"
@@ -172,7 +172,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
                 info={
                   <>
                     A parte do rendimento líquido que não se gasta (não paga IVA).{" "}
-                    {dados.poupanca ? `Começa na taxa de poupança das famílias portuguesas em ${dados.poupanca.ano}, ${numero(dados.poupanca.valor, 1)} % (Eurostat).` : ""}
+                    {dados.poupanca ? `O valor inicial é a taxa de poupança das famílias portuguesas em ${dados.poupanca.ano}, ${numero(dados.poupanca.valor, 1)} % (Eurostat).` : ""}
                   </>
                 }
               />
@@ -183,7 +183,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
                 unidade="€/mês"
                 casas={0}
                 maximo={20000}
-                info="As rendas de habitação e as prestações do crédito não pagam IVA: saem do que se gasta com IVA."
+                info="As rendas de habitação e as prestações do crédito não pagam IVA: são descontadas da despesa sujeita a IVA."
               />
             </div>
             <CampoValor
@@ -196,7 +196,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
               info={
                 dados.iva ? (
                   <>
-                    Começa no IVA médio do país: em {dados.iva.ano}, o Estado cobrou {numero(dados.iva.receita / 1000, 1)} mil milhões de euros de IVA, {numero(dados.iva.valor, 1)} € por cada 100 € de consumo final ({numero(dados.iva.consumo / 1000, 1)} mil milhões, Eurostat). Muda com o que se compra: os alimentos base pagam 6 %, a restauração 13 % e a maior parte das coisas 23 %; a saúde, o ensino e as rendas não pagam IVA.
+                    O valor inicial é o IVA médio do país: em {dados.iva.ano}, o Estado cobrou {numero(dados.iva.receita / 1000, 1)} mil milhões de euros de IVA, {numero(dados.iva.valor, 1)} € por cada 100 € de consumo final ({numero(dados.iva.consumo / 1000, 1)} mil milhões, Eurostat). O valor depende do tipo de despesa: 6 % nos alimentos base, 13 % na restauração e 23 % na maioria dos bens e serviços; a saúde, o ensino e as rendas estão isentos.
                   </>
                 ) : "A taxa normal é 23 %, a intermédia 13 % e a reduzida 6 %."
               }
@@ -205,9 +205,9 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
           </fieldset>
 
           <fieldset className="dia-grupo">
-            <legend>Carro e casa</legend>
+            <legend>Automóvel e habitação</legend>
             <Seletor
-              legenda="Tenho carro"
+              legenda="Tem automóvel"
               opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "sim", rotulo: "Sim" }]}
               valor={carro ? "sim" : "nao"}
               onMudar={(v) => setCarro(v === "sim")}
@@ -222,7 +222,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
                     unidade="€"
                     casas={0}
                     maximo={5000}
-                    info={dados.combustiveis ? `Do que se paga ao abastecer, ${pct(impostoCombustivel[tipoCombustivel], 0)} são impostos (imposto sobre os produtos petrolíferos, taxa de carbono e IVA), pelos preços da semana de ${dados.combustiveis.semana.split("-").reverse().join("/")} (Comissão Europeia, Weekly Oil Bulletin).` : undefined}
+                    info={dados.combustiveis ? `Do preço do combustível, ${pct(impostoCombustivel[tipoCombustivel], 0)} são impostos (imposto sobre os produtos petrolíferos, taxa de carbono e IVA), pelos preços da semana de ${dados.combustiveis.semana.split("-").reverse().join("/")} (Comissão Europeia, Weekly Oil Bulletin).` : undefined}
                   />
                   <CampoValor
                     rotulo="IUC por ano"
@@ -231,7 +231,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
                     unidade="€"
                     casas={0}
                     maximo={10000}
-                    ajuda={<Link href="/simuladores/iuc">Calcular o IUC do meu carro</Link>}
+                    ajuda={<Link href="/simuladores/iuc">Calcular o IUC</Link>}
                   />
                 </div>
                 <Seletor
@@ -243,7 +243,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
               </>
             )}
             <Seletor
-              legenda="Tenho casa própria"
+              legenda="Tem casa própria"
               opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "sim", rotulo: "Sim" }]}
               valor={casa ? "sim" : "nao"}
               onMudar={(v) => setCasa(v === "sim")}
@@ -256,7 +256,7 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
                 unidade="€"
                 casas={0}
                 maximo={100000}
-                ajuda={<Link href="/simuladores/imi">Calcular o IMI com a taxa do meu concelho</Link>}
+                ajuda={<Link href="/simuladores/imi">Calcular o IMI com a taxa do concelho</Link>}
               />
             )}
           </fieldset>
@@ -265,18 +265,18 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
         <div className="sim-resultado dia-resultado" aria-live="polite">
           <PartilharResultado />
           {!temValor ? (
-            <p className="sim-frase">Escreva o salário para ver até que dia trabalha para o Estado.</p>
+            <p className="sim-frase">Escreva o salário para ver o número de dias correspondente a impostos e contribuições.</p>
           ) : (
             <>
-              <p className="sim-frase">Trabalho para pagar impostos e contribuições até</p>
+              <p className="sim-frase">Os impostos e as contribuições equivalem ao trabalho até</p>
               <p className="dia-data">
                 <span className="dia-data-dia">{fim.dia}</span>
                 <span className="dia-data-mes">de {fim.texto.split(" de ")[1]}</span>
               </p>
               <p className="sim-grande-nota">
                 São <strong>{numero(Math.round(diasAnimados), 0)} dias</strong> de 365: {pct(r.fracao)} do que{" "}
-                {vista === "pessoal" ? "ganho em bruto" : "custo à empresa"} vai para o Estado. A partir de{" "}
-                <strong>{livre.texto}</strong>, o que ganho é para mim.
+                {vista === "pessoal" ? "ganho em bruto" : "custo à empresa"} corresponde a impostos e contribuições. A partir de{" "}
+                <strong>{livre.texto}</strong>, o rendimento é líquido.
               </p>
               <DiaDeTrabalho r={r.partes} fracao={r.fracao} ativa={ativa} />
               <div className="sim-conta">
@@ -295,11 +295,11 @@ export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {
 
       {temValor && (
         <section className="sim-secao" aria-labelledby="dia-ano">
-          <h2 id="dia-ano">O meu ano, dia a dia<Info rotulo="Como se lê este gráfico"><Ler>Cada quadradinho é um dia do ano. Os coloridos são os dias em que se trabalha só para pagar cada imposto, por ordem; os cinzentos são os que ficam para si. O que tem contorno é o dia médio do país.</Ler></Info></h2>
+          <h2 id="dia-ano">Distribuição dos dias do ano<Info rotulo="Como se lê este gráfico"><Ler>Cada quadrado é um dia do ano. Os coloridos correspondem aos impostos e às contribuições, por ordem; os cinzentos correspondem ao rendimento líquido. O quadrado com contorno é o dia médio do país.</Ler></Info></h2>
           <p className="sim-sub">
-            Cada quadrado é um dia. Os dias coloridos pagam os impostos e as contribuições, pela ordem da lista; os outros são meus.
+            Os dias a cor correspondem aos impostos e às contribuições, pela ordem da lista; os restantes correspondem ao rendimento líquido.
             {diaPais !== null && dados.cargaFiscal && (
-              <> O contorno marca o dia do país: em {dados.cargaFiscal.ano}, os impostos e as contribuições foram {numero(dados.cargaFiscal.valor, 1)} % do PIB, o mesmo que trabalhar até {dataDoDia(diaPais).texto}.</>
+              <> O contorno marca o dia do país: em {dados.cargaFiscal.ano}, os impostos e as contribuições foram {numero(dados.cargaFiscal.valor, 1)} % do PIB, o equivalente ao trabalho até {dataDoDia(diaPais).texto}.</>
             )}
           </p>
           <div className="dia-legenda" role="group" aria-label="Destacar no calendário">
@@ -333,8 +333,8 @@ function DiaDeTrabalho({ r, fracao, ativa }: { r: ParteDia[]; fracao: number; at
   return (
     <div className="dia-horas">
       <p className="sim-grande-nota">
-        Num dia de trabalho de 8 horas, as primeiras <strong>{horasMinutos(horas)}</strong> são para o Estado.
-        <ComoLer>A barra é um dia de oito horas e cada risca branca é uma hora. As cores são os impostos, com a chave na lista de baixo; o cinzento é o que ganha para si.</ComoLer>
+        Num dia de trabalho de 8 horas, as primeiras <strong>{horasMinutos(horas)}</strong> correspondem a impostos e contribuições.
+        <ComoLer>A barra representa um dia de oito horas e cada traço branco é uma hora. As cores são os impostos, identificados na lista; o cinzento é o rendimento líquido.</ComoLer>
       </p>
       <div className="dia-horas-barra" aria-hidden="true" data-ativa={ativa ?? undefined}>
         {r.map((p) => (

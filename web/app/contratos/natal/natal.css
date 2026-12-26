@@ -63,7 +63,7 @@
 .nat-listas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 44px; }
 .nat-listas ol { margin: 0; padding: 0; list-style: none; }
 .nat-listas li { display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 3px 14px; padding: 8px 0; font-size: 0.92rem; }
-.nat-listas .nat-nome { overflow: hidden; font-weight: 560; text-overflow: ellipsis; white-space: nowrap; }
+.nat-listas .nat-nome { font-weight: 560; line-height: 1.25; }
 .nat-listas li > b { text-align: right; font-variant-numeric: tabular-nums; }
 .nat-listas li > i { align-self: center; display: block; height: 7px; border-radius: 4px; background: var(--grelha); }
 .nat-listas li em { display: block; height: 100%; border-radius: 4px; background: #d49a12; transition: width 0.6s var(--saida); }

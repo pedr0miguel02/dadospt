@@ -1,6 +1,6 @@
 "use client";
 
-/** As bandeiras do país, uma a uma, ao vento: o pano é desenhado às tiras num canvas e a nova entra pelo lado do mastro. */
+/** Bandeiras de Portugal do país, uma a uma, ao vento: o pano é desenhado às tiras num canvas e a nova entra pelo lado do mastro. */
 import { useEffect, useRef, useState } from "react";
 
 import { Info, Ler } from "@/components/Info";
@@ -38,13 +38,13 @@ export function Bandeiras() {
   }, []);
   return (
     <section className="hb" data-fundo="ceu" aria-labelledby="hb-titulo">
-      <TituloSeccao id="hb-titulo" fonte="Presidência da República, símbolos nacionais">As bandeiras<Info sobre="estes desenhos"><Ler>As bandeiras estão por ordem, da mais antiga à de hoje. Toque numa para a ver hasteada e ler o que mudou.</Ler>Foram desenhados para esta página a partir das descrições das armas do reino. Até ao fim do século XV eram as armas do rei, num pano quadrado, e não uma bandeira do país como hoje se entende. Os escudos antigos mudavam de desenho para desenho: o número de castelos só se fixou em sete no fim do século XVI, e os anos de mudança são os que se costumam dar. A atual foi aprovada pelo decreto de 19 de junho de 1911, publicado no Diário do Governo n.º 141.</Info></TituloSeccao>
+      <TituloSeccao id="hb-titulo" fonte="Presidência da República, símbolos nacionais">Bandeiras de Portugal<Info sobre="estes desenhos"><Ler>Bandeiras de Portugal estão por ordem cronológica. Toque numa para a ver hasteada e ler a sua história.</Ler>Foram desenhados para esta página a partir das descrições das armas do reino. Até ao fim do século XV eram as armas do rei, num pano quadrado, e não uma bandeira do país como hoje se entende. Os escudos antigos não tinham um desenho fixo: o número de castelos só se fixou em sete no fim do século XVI, e as datas das mudanças são as habitualmente aceites. A atual foi aprovada pelo decreto de 19 de junho de 1911, publicado no Diário do Governo n.º 141.</Info></TituloSeccao>
       <div className="hb-corpo">
         <canvas ref={tela} className="hb-pano" role="img" aria-label={`A bandeira de ${b.a}: ${b.t}`} />
         <div className="hb-texto" key={b.a} aria-live="polite"><p>{b.a} a {fim ?? "hoje"}</p><h3>{b.t}</h3><p className="hb-quem">{b.q}</p><p>{b.x}</p><p className="hb-tempo"><b>{(fim ?? HOJE) - b.a} anos</b></p></div>
       </div>
       <ol className="hb-fila">{BANDEIRAS.map((x, i) => <li key={x.a} style={{ "--n": (BANDEIRAS[i + 1]?.a ?? HOJE) - x.a } as React.CSSProperties}><button type="button" aria-pressed={i === k} onClick={() => { setAnda(false); setK(i); }} aria-label={`${x.a}, ${x.t}`}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={endereco(x.a)} alt="" loading="lazy" width={x.quadrada ? 60 : 90} height={60} /><span>{x.a}</span></button></li>)}</ol>
-      <button type="button" className="hb-toca" data-sem-imagem onClick={() => { if (anda) setAnda(false); else { if (k >= BANDEIRAS.length - 1) setK(0); setAnda(true); } }}>{anda ? "Parar" : "Ver todas a passar"}</button>
+      <button type="button" className="hb-toca" data-sem-imagem onClick={() => { if (anda) setAnda(false); else { if (k >= BANDEIRAS.length - 1) setK(0); setAnda(true); } }}>{anda ? "Parar" : "Ver em sequência"}</button>
     </section>
   );
 }

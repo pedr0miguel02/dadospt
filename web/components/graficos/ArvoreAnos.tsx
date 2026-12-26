@@ -46,7 +46,7 @@ export function ArvoreAnos({ partes, anos, unidade = "contratos", rotulo, medida
         <label className="aa-ano"><span>Ano</span><input type="range" min={0} max={anos.length - 1} value={k} onChange={(e) => setK(Number(e.target.value))} aria-valuetext={String(a.ano)} /><b>{a.ano}</b></label>
       </div>
       <p className="mc-quadro" aria-live="polite">
-        {m ? <><b>{m.nome}</b><span>{euros(m.v[1])} em {n(m.v[0])} {unidade}, {percentagem((m.valor / total) * 100)} do {medida === "v" ? "valor" : "número"}{m.texto ? `: ${m.texto}` : ""}</span></> : <span>{medida === "v" ? euros(total) : `${n(total)} ${unidade}`} em {a.ano}. Passe por um retângulo para ver o que é.</span>}
+        {m ? <><b>{m.nome}</b><span>{euros(m.v[1])} em {n(m.v[0])} {unidade}, {percentagem((m.valor / total) * 100)} do {medida === "v" ? "valor" : "número"}{m.texto ? `: ${m.texto}` : ""}</span></> : <span>{medida === "v" ? euros(total) : `${n(total)} ${unidade}`} em {a.ano}. Passe o rato ou toque num retângulo para ver os detalhes.</span>}
       </p>
       <div className="aa-mapa" style={{ aspectRatio: proporcao }} role="group" aria-label={`${rotulo}, ${a.ano}`} onPointerLeave={() => setAtiva(null)}>
         {rs.map((r) => (

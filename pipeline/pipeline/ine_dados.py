@@ -12,6 +12,7 @@ from pathlib import Path
 from .rede import Cliente
 
 VALORES = "https://www.ine.pt/ine/json_indicador/pindica.jsp"
+META = "https://www.ine.pt/ine/json_indicador/pindicaMeta.jsp"
 
 
 def numero(x: dict) -> float | None:
@@ -23,16 +24,26 @@ def numero(x: dict) -> float | None:
         return None
 
 
+def _periodos(meta: dict) -> dict[str, str]:
+    return {v[0]["cat_id"]: v[0]["categ_dsg"] for x in meta["Dimensoes"]["Categoria_Dim"] for v in x.values() if v[0]["dim_num"] == "1"}
+
+
 class INE:
     def __init__(self, http: Cliente | None = None):
         self._http = http or Cliente(tempo_limite=90)
 
-    def ler(self, codigo: str, ano: int | None = None) -> dict[str, list[dict]]:
-        """Período → linhas. Sem ano, todos os períodos (só para os indicadores pequenos)."""
+    def periodos(self, codigo: str) -> dict[str, str]:
+        """Os períodos de um indicador: código («S3A202610») → nome («Outubro de 2026»)."""
+        d = json.loads(self._http.obter(META, params={"varcd": codigo, "lang": "PT"}, tamanho_maximo=10_000_000).texto)[0]
+        return _periodos(d)
+
+    def ler(self, codigo: str, ano: int | None = None, dims: dict[str, str] | None = None) -> dict[str, list[dict]]:
+        """Período → linhas. Sem ano, todos os períodos (só para os indicadores pequenos). `dims` escolhe um período ou uma categoria:
+        {"Dim1": "S3A202610", "Dim3": "TOT"}."""
         ultimo = ""
         for espera in (0, 5, 20):
             time.sleep(espera)
-            r = self._http.obter(VALORES, params={"op": "2", "varcd": codigo, "Dim1": f"S7A{ano}" if ano else "T", "lang": "PT"}, tamanho_maximo=40_000_000).texto
+            r = self._http.obter(VALORES, params={"op": "2", "varcd": codigo, "Dim1": f"S7A{ano}" if ano else "T", "lang": "PT", **(dims or {})}, tamanho_maximo=40_000_000).texto
             if not r.strip():
                 ultimo = "resposta vazia"
                 continue
@@ -44,13 +55,16 @@ class INE:
 
 
 class Pasta:
-    """As respostas guardadas como ine-<código>.json ou ine-<código>-<ano>.json."""
+    """As respostas guardadas como ine-<código>.json, ine-<código>-<ano>.json ou, com `dims`, ine-<código>-Dim3TOT.json."""
 
     def __init__(self, pasta: str | Path):
         self._pasta = Path(pasta)
 
-    def ler(self, codigo: str, ano: int | None = None) -> dict[str, list[dict]]:
-        f = self._pasta / (f"ine-{codigo}-{ano}.json" if ano else f"ine-{codigo}.json")
+    def periodos(self, codigo: str) -> dict[str, str]:
+        return _periodos(json.loads((self._pasta / f"meta-{codigo}.json").read_text(encoding="utf-8"))[0])
+
+    def ler(self, codigo: str, ano: int | None = None, dims: dict[str, str] | None = None) -> dict[str, list[dict]]:
+        f = self._pasta / f"ine-{codigo}{f'-{ano}' if ano else ''}{''.join(f'-{k}{v}' for k, v in (dims or {}).items())}.json"
         return json.loads(f.read_text(encoding="utf-8"))[0]["Dados"]
 
 

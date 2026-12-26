@@ -13,8 +13,8 @@ export function Travagem({ anos, paises }: { anos: number[]; paises: { c: string
   const ordem = useMemo(() => [...paises].filter((p) => p.v[k] !== null).sort((a, b) => a.v[k]! - b.v[k]! || a.n.localeCompare(b.n, "pt")).map((p) => p.c), [paises, k]), lugar = ordem.filter((c) => c !== "EU27_2020").indexOf("PT") + 1, pt = paises.find((p) => p.c === "PT")!, ue = paises.find((p) => p.c === "EU27_2020");
   return (
     <section className="est-travagem" aria-labelledby="est-europa">
-      <TituloSeccao id="est-europa" fonte="Eurostat">Quem trava mais cedo<Info sobre="esta comparação"><Ler>Cada carro é um país e o rasto são as mortes na estrada por cada 100 mil habitantes: quanto mais cedo trava, melhor. O risco mais à frente é onde parava em 2000.</Ler>Cada rasto é o número de pessoas que morreram em acidentes de viação por cada 100 mil habitantes, no local ou nos 30 dias seguintes, segundo o Eurostat. Quanto mais curto, mais segura é a estrada. A escala é a mesma em todos os anos: o traço claro que passa para lá do carro mostra onde o rasto de cada país acabava em {anos[0]}.</Info></TituloSeccao>
-      <p className="est-entrada" aria-live="polite">Em {anos[k]} morreram em Portugal <b>{num(pt.v[k]!, 1)}</b> pessoas por cada 100 mil habitantes{ue?.v[k] != null ? <>, contra <b>{num(ue.v[k]!, 1)}</b> na União Europeia</> : null}. É o {lugar}.º valor mais baixo entre {ordem.filter((c) => c !== "EU27_2020").length} países.</p>
+      <TituloSeccao id="est-europa" fonte="Eurostat">Mortes na estrada nos países da União Europeia<Info sobre="esta comparação"><Ler>Cada carro é um país e o comprimento do rasto é o número de mortes na estrada por cada 100 mil habitantes: quanto mais curto, melhor. O traço claro mostra o valor de 2000.</Ler>Cada rasto é o número de pessoas que morreram em acidentes de viação por cada 100 mil habitantes, no local ou nos 30 dias seguintes, segundo o Eurostat. A escala é a mesma em todos os anos: o traço claro mostra o valor de cada país em {anos[0]}.</Info></TituloSeccao>
+      <p className="est-entrada" aria-live="polite">Em {anos[k]} morreram em Portugal <b>{num(pt.v[k]!, 1)}</b> pessoas por cada 100 mil habitantes{ue?.v[k] != null ? <>, em comparação com <b>{num(ue.v[k]!, 1)}</b> na União Europeia</> : null}. É o {lugar}.º valor mais baixo entre {ordem.filter((c) => c !== "EU27_2020").length} países.</p>
       <Correr anos={anos} k={k} setK={setK} ms={650} />
       <ol className="est-pistas" style={{ "--n": paises.length } as React.CSSProperties}>
         {paises.map((p) => { const v = p.v[k], i = ordem.indexOf(p.c); return (
@@ -22,7 +22,7 @@ export function Travagem({ anos, paises }: { anos: number[]; paises: { c: string
             <span>{p.n}</span><i><u /><em /><svg viewBox="0 0 46 22" aria-hidden="true"><path d="M3 5a4 4 0 0 1 4-4h31q6 2 6 10t-6 10H7a4 4 0 0 1-4-4z" fill="currentColor" /><path d="M30 4q6 1 6 7t-6 7zM13 4l-3 1v12l3 1z" fill="var(--vidro)" /></svg><b>{v === null ? "" : num(v, 1)}</b></i>
           </li>); })}
       </ol>
-      <p className="est-nota est-antes"><i />Onde o rasto acabava em {anos[0]}</p>
+      <p className="est-nota est-antes"><i />Valor em {anos[0]}</p>
     </section>
   );
 }

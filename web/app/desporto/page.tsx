@@ -16,8 +16,8 @@ import "../parlamento/parlamento.css";
 import "./desporto.css";
 
 export const metadata: Metadata = {
-  title: "O desporto federado: praticantes de cada modalidade desde 2004",
-  description: "Quantas pessoas praticam futebol, natação, voleibol, andebol e as outras modalidades federadas, ano a ano, quantas são mulheres, os clubes, treinadores e árbitros, e como cresceu cada distrito.",
+  title: "Desporto federado em Portugal: praticantes desde 2004",
+  description: "Praticantes de futebol, natação, voleibol, andebol e das restantes modalidades federadas, em cada ano desde 2004, por sexo e distrito, com o número de clubes, treinadores e árbitros.",
   alternates: { canonical: "/desporto" },
 };
 
@@ -36,12 +36,12 @@ export default function PaginaDesporto() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="desporto" tamanho={72} classe="tema-icone" />
-          <h1>O país em campo</h1>
-          <p className="tema-resumo">Quantas pessoas estão inscritas em cada modalidade desportiva, quantas são mulheres, com que clubes, treinadores e árbitros, e onde o desporto mais cresceu.</p>
+          <h1>Desporto federado</h1>
+          <p className="tema-resumo">Praticantes inscritos em cada modalidade, por sexo, idade e distrito, e número de clubes, treinadores e árbitros.</p>
         </header>
         <Desporto d={d} />
         <section className="parlamento-seccao" aria-labelledby="dsp-analise">
-          <TituloSeccao id="dsp-analise">Em resumo<Info sobre="esta análise">Frases escritas automaticamente a partir dos dados, com regras fixas.</Info></TituloSeccao>
+          <TituloSeccao id="dsp-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos dados, com regras fixas.</Info></TituloSeccao>
           <Analise itens={analiseDesporto(d)} />
           <p className="parlamento-nota">Fonte: INE, com dados do Instituto Português do Desporto e Juventude.</p>
         </section>

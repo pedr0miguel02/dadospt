@@ -243,7 +243,7 @@ function Estacoes({ d }: { d: DadosObservacoes }) {
             opcoes={(Object.keys(NOMES) as Grandeza[]).map((k) => ({ valor: k, rotulo: NOMES[k] }))}
             info={<>
               Temperatura do ar e humidade relativa no momento da observação; vento médio (as setas apontam para onde o vento sopra e
-              crescem com a velocidade); chuva caída nessa hora. Cada estação mede o que o seu equipamento permite.
+              crescem com a velocidade); chuva caída nessa hora. As variáveis disponíveis dependem do equipamento de cada estação.
             </>} />
           <p className="ob-relogio" aria-live="polite">
             <span className="ob-relogio-hora">{hora(d.horas[h])}</span>

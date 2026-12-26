@@ -47,19 +47,19 @@ function Metais({ t }: { t: Titulo[] }) {
   const alternar = (k: string) => { setMin(min === k ? null : k); setSel(null); };
   return (
     <section aria-labelledby="geo-minas">
-      <TituloSeccao id="geo-minas">{min ? `Onde há minas ou pedidos com ${min.toLowerCase()}` : "As minas, e onde se procuram outras"}<Info sobre="as minas"><Ler>No mapa, a vermelho estão as minas com direito a explorar, a laranja as pedidas e a azul as zonas onde só se procura. Ao lado, cada quadrado é um elemento da tabela periódica, com o número de minas onde existe: toque num para ver só essas.</Ler>Uma concessão dá o direito de explorar uma mina; a prospeção só dá o direito de procurar. Cada título diz que substâncias abrange, e quase todos abrangem várias: um título com lítio conta também no feldspato e no quartzo. Uma concessão em vigor pode não estar a produzir. As posições são as dos elementos na tabela periódica; «TR» são as terras raras.</Info></TituloSeccao>
+      <TituloSeccao id="geo-minas">{min ? `Minas e pedidos com ${min.toLowerCase()}` : "Minas e zonas de prospeção"}<Info sobre="as minas"><Ler>No mapa, as concessões de exploração em vigor estão a vermelho, os pedidos a laranja e as zonas de prospeção a azul. Ao lado, cada quadrado é um elemento da tabela periódica, com o número de títulos que o incluem: toque num para filtrar o mapa.</Ler>Uma concessão dá o direito de explorar uma mina; a prospeção apenas dá o direito de procurar. Cada título indica as substâncias abrangidas e a maioria abrange várias: um título com lítio pode ser contado também no feldspato e no quartzo. Uma concessão em vigor pode não estar a produzir. As posições são as dos elementos na tabela periódica; «TR» são as terras raras.</Info></TituloSeccao>
       <div className="geo-duas">
         <PontosMapa pontos={pontos} camadas={camadas} rotulo="Mapa das minas" escolhido={sel} aoEscolher={setSel} dica={dica}>
           {t.map((y, i) => tem(y) && <path key={i} className="geo-area" d={formas[i]} data-dica={dica(i)} onClick={() => setSel(i)} style={{ "--c": sitDe(y).cor } as React.CSSProperties} />)}
         </PontosMapa>
         <div>
-          <div className="geo-tabela" role="group" aria-label="Os elementos que se exploram ou procuram">
+          <div className="geo-tabela" role="group" aria-label="Elementos explorados ou em prospeção">
             {Object.entries(ELEMENTOS).map(([k, [s, c, l]]) => { const v = conta.get(k) ?? 0; return <button key={k} type="button" aria-pressed={min === k} disabled={!v} onClick={() => alternar(k)} style={{ gridColumn: c, gridRow: l, "--f": v ? 0.16 + 0.84 * Math.sqrt(v / max) : 0 } as React.CSSProperties} data-escuro={v / max > 0.3 || undefined} data-dica={`${k}\n${v ? `${n0(v)} títulos e pedidos` : "Nenhum título"}`} aria-label={`${k}, ${v}`}><b>{s}</b><small>{v}</small></button>; })}
           </div>
           <h3 className="geo-sub">Para cerâmica, vidro e outros usos</h3>
           <div className="geo-rochas">{outros.map(([k, v]) => <button key={k} type="button" aria-pressed={min === k} onClick={() => alternar(k)}><span>{k}</span><b>{v}</b></button>)}</div>
           <ul className="geo-chave">{SITUACAO.map((s) => <li key={s.id}><i style={{ background: s.cor }} />{s.nome}<b>{n0(t.filter((y) => tem(y) && s.e(y)).length)}</b></li>)}</ul>
-          <div className="geo-ficha" aria-live="polite">{x ? <><b>{x.n}</b><p>{sitDe(x).nome}{x.a ? `, contrato de ${x.a}` : ""}. {lista(x.s)}.{x.q ? ` ${x.q}.` : ""}</p></> : <p>{min ? <><b>{n0(n.length)}</b> títulos e pedidos incluem {min.toLowerCase()}. Carregue num ponto para ver qual é, ou outra vez no quadrado para ver todos.</> : <>São <b>{n0(t.length)}</b> títulos e pedidos. Carregue num elemento para ver só os que o incluem.</>}</p>}</div>
+          <div className="geo-ficha" aria-live="polite">{x ? <><b>{x.n}</b><p>{sitDe(x).nome}{x.a ? `, contrato de ${x.a}` : ""}. {lista(x.s)}.{x.q ? ` ${x.q}.` : ""}</p></> : <p>{min ? <><b>{n0(n.length)}</b> títulos e pedidos incluem {min.toLowerCase()}. Toque num ponto para ver os detalhes, ou novamente no quadrado para ver todos.</> : <>São <b>{n0(t.length)}</b> títulos e pedidos. Escolha um elemento para ver só os títulos que o incluem.</>}</p>}</div>
         </div>
       </div>
     </section>
@@ -81,7 +81,7 @@ function Pedreiras({ d }: { d: DadosMinas }) {
   const uso = d.pedreiras.filter((p, i) => !so || g[i] === so), orn = uso.filter((p) => p[3] === 0).length, ped = uso.filter((p) => p[4] === "Pedido").length;
   return (
     <section aria-labelledby="geo-pedreiras">
-      <TituloSeccao id="geo-pedreiras">{so ? `As pedreiras de ${so === "Outras" ? "outras rochas" : so.toLowerCase()}` : "As pedreiras e o que se tira delas"}<Info sobre="as pedreiras"><Ler>Cada camada é um tipo de rocha e a espessura segue o número de pedreiras que a tiram. No mapa, cada ponto é uma pedreira, com a cor da camada. Toque numa camada para ver só essas.</Ler>São as pedreiras do cadastro da Direção-Geral de Energia e Geologia. As mais pequenas podem ser licenciadas só pelas câmaras e não estar aqui. A espessura de cada camada do desenho acompanha o número de pedreiras; a ordem não é a do subsolo. Quando uma pedreira tem mais de uma rocha, conta a primeira.</Info></TituloSeccao>
+      <TituloSeccao id="geo-pedreiras">{so ? `As pedreiras de ${so === "Outras" ? "outras rochas" : so.toLowerCase()}` : "Pedreiras por tipo de rocha"}<Info sobre="as pedreiras"><Ler>Cada camada é um tipo de rocha e a espessura é proporcional ao número de pedreiras. No mapa, cada ponto é uma pedreira, com a cor da camada. Toque numa camada para ver só essas.</Ler>São as pedreiras do cadastro da Direção-Geral de Energia e Geologia. As mais pequenas, licenciadas apenas pelas câmaras, podem não estar incluídas. A ordem das camadas não corresponde à do subsolo. Quando uma pedreira tem mais de um tipo de rocha, é considerado o primeiro.</Info></TituloSeccao>
       <div className="geo-duas troca">
         <PontosMapa pontos={pontos} camadas={camadas} rotulo="Mapa das pedreiras" dica={(i) => { const p = d.pedreiras[i]; return `${p[5] || "Pedreira"}\n${d.rochas[p[2]]}, ${["rocha ornamental", "uso industrial", "uso ornamental e industrial"][p[3]]}\n${SIT[p[4]] ?? p[4]}${p[7] ? `\n${p[7]}` : ""}${p[6] ? `\n${p[6]}` : ""}`; }} />
         <div>
@@ -96,7 +96,7 @@ function Pedreiras({ d }: { d: DadosMinas }) {
                 </g>); })}</g>
             </svg>
           </div>
-          <p className="geo-ficha"><b>{n0(uso.length)}</b> pedreiras{so && so !== "Outras" ? ` de ${so.toLowerCase()}` : ""}: {n0(orn)} para rocha ornamental, em chapa ou em bloco, e {n0(uso.length - orn)} sobretudo para construção e indústria. {n0(ped)} ainda são só pedidos.</p>
+          <p className="geo-ficha"><b>{n0(uso.length)}</b> pedreiras{so && so !== "Outras" ? ` de ${so.toLowerCase()}` : ""}: {n0(orn)} para rocha ornamental, em chapa ou em bloco, e {n0(uso.length - orn)} sobretudo para construção e indústria. {n0(ped)} são pedidos ainda sem licença.</p>
         </div>
       </div>
     </section>
@@ -111,7 +111,7 @@ function Antigas({ d }: { d: DadosMinas }) {
   const dica = (i: number) => { const a = d.antigas[i]; return `${a[2]}\n${ESTADOS.find((e) => e.id === a[3])?.nome ?? a[3]}\n${MINERIO[a[4]] ?? a[4]}${a[7] ? `, ${a[7]}` : ""}${a[6] ? `\n${a[6].toLocaleString("pt-PT")} hectares` : ""}`; };
   return (
     <section aria-labelledby="geo-antigas">
-      <TituloSeccao id="geo-antigas">As minas antigas que é preciso recuperar<Info sobre="a recuperação"><Ler>Cada quadradinho é uma mina fechada e cada linha o que de lá se tirava. Verde quer dizer recuperada, amarelo com obras em curso e vermelho por recuperar. Os pontos do mapa têm as mesmas cores.</Ler>São áreas mineiras degradadas: minas fechadas que deixaram escombreiras, lamas ou água contaminada e que estão no programa público de recuperação ambiental. «Recuperadas» quer dizer que as obras acabaram e que a área continua a ser acompanhada.</Info></TituloSeccao>
+      <TituloSeccao id="geo-antigas">Recuperação ambiental de minas antigas<Info sobre="a recuperação"><Ler>Cada quadrado é uma mina encerrada e cada linha é o tipo de minério extraído. O verde indica as recuperadas, o amarelo as que têm obras em curso e o vermelho as que estão por recuperar. Os pontos do mapa têm as mesmas cores.</Ler>São áreas mineiras degradadas: minas encerradas que deixaram escombreiras, lamas ou água contaminada e que estão no programa público de recuperação ambiental. «Recuperadas» significa que as obras terminaram e que a área continua a ser acompanhada.</Info></TituloSeccao>
       <div className="geo-duas">
         <PontosMapa pontos={pontos} camadas={camadas} rotulo="Mapa das minas antigas" dica={dica} />
         <div>
@@ -131,7 +131,7 @@ function Aguas({ d }: { d: DadosMinas }) {
   const [caixa, W] = useLargura<HTMLDivElement>(560), A = 330, T = 80, y = (v: number) => A - (v / T) * (A - 16), p = (W - 34) / l.length, dica = (a: DadosMinas["aguas"][number]) => `${a[2]}\n${a[3] !== null ? `${a[3]} °C, ` : ""}${QUIMICA[a[4]]?.nome.toLowerCase() ?? a[4]}\n${a[5]}`, x = sel !== null ? d.aguas[sel] : null, topo = [...l].reverse().slice(0, 4).map((z) => z.i);
   return (
     <section aria-labelledby="geo-aguas">
-      <TituloSeccao id="geo-aguas">As águas minerais, da mais fria à mais quente<Info sobre="as águas minerais"><Ler>Cada haste é uma nascente e a altura é a temperatura da água ao sair do chão, da mais fria, à esquerda, à mais quente, à direita. A cor é o tipo de água. Os mesmos pontos estão no mapa.</Ler>São as concessões de água mineral natural: umas engarrafam-se, outras usam-se em termas e algumas aproveitam também o calor. A temperatura é a que a água tem quando sai do chão. As sulfúreas cheiram a enxofre e as gasocarbónicas saem com gás.</Info></TituloSeccao>
+      <TituloSeccao id="geo-aguas">Águas minerais por temperatura<Info sobre="as águas minerais"><Ler>Cada haste é uma nascente e a altura é a temperatura da água na nascente, da mais fria, à esquerda, à mais quente, à direita. A cor é o tipo de água. Os mesmos pontos estão no mapa.</Ler>São as concessões de água mineral natural: algumas destinam-se a engarrafamento, outras a termas, e algumas aproveitam também o calor. A temperatura é medida à saída da nascente. As águas sulfúreas têm cheiro a enxofre e as gasocarbónicas têm gás natural.</Info></TituloSeccao>
       <div className="geo-duas troca">
         <PontosMapa pontos={pontos} camadas={camadas} rotulo="Mapa das águas minerais" dica={(i) => dica(d.aguas[i])} escolhido={sel} aoEscolher={setSel} />
         <div>
@@ -142,7 +142,7 @@ function Aguas({ d }: { d: DadosMinas }) {
             </svg>
           </div>
           <div className="geo-rochas agua">{quais.map((q) => <button key={q} type="button" aria-pressed={so === q} onClick={() => setSo(so === q ? null : q)}><i style={{ background: QUIMICA[q].cor }} /><span>{QUIMICA[q].nome}</span><b>{d.aguas.filter((a) => a[4] === q).length}</b></button>)}</div>
-          <div className="geo-ficha" aria-live="polite">{x ? <><b>{x[2]}</b><p>{x[3] !== null ? `${x[3]} °C, ` : ""}{QUIMICA[x[4]]?.nome.toLowerCase()}. {x[5]}.{x[6] !== "Concedido" ? " Sem concessão atribuída." : ""}</p></> : <p>A linha dos 37 °C é a temperatura do corpo. <b>{n0(l.filter((z) => z.a[3]! >= 37).length)}</b> destas águas saem do chão a essa temperatura ou acima.</p>}</div>
+          <div className="geo-ficha" aria-live="polite">{x ? <><b>{x[2]}</b><p>{x[3] !== null ? `${x[3]} °C, ` : ""}{QUIMICA[x[4]]?.nome.toLowerCase()}. {x[5]}.{x[6] !== "Concedido" ? " Sem concessão atribuída." : ""}</p></> : <p>A linha dos 37 °C corresponde à temperatura do corpo humano. <b>{n0(l.filter((z) => z.a[3]! >= 37).length)}</b> destas águas têm essa temperatura ou superior.</p>}</div>
         </div>
       </div>
     </section>

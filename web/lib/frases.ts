@@ -26,8 +26,8 @@ const ESPECIFICAS: Record<string, Modelo> = {
     if (a < 0) return "Os preços estão, em média, mais baixos do que há um ano.";
     if (a === 0) return "Os preços estão, em média, iguais aos de há um ano.";
     if (Number((v.anterior[1] as number).toFixed(1)) <= 0) return "Os preços voltaram a estar, em média, mais altos do que há um ano.";
-    if (v.direcao === "desce") return `Os preços continuam a subir, mas mais devagar do que ${ant}.`;
-    if (v.direcao === "sobe") return `Os preços estão a subir mais depressa do que ${ant}.`;
+    if (v.direcao === "desce") return `Os preços continuam a subir, mas a um ritmo mais lento do que ${ant}.`;
+    if (v.direcao === "sobe") return `Os preços estão a subir a um ritmo mais rápido do que ${ant}.`;
     return `Os preços sobem ao mesmo ritmo que ${ant}.`;
   },
   "pt.emprego.desemprego.taxa": (s, v) => {
@@ -84,7 +84,7 @@ export function fraseDeContexto(s: SerieCliente, v: Variacao | null, agregada = 
   if (v.quebra && s.avaliarQuebra) return `${generica(s, v).replace(/\.$/, "")}, mas a fonte mudou o método entre estes dois valores.`;
   if (v.quebra) {
     const art = (p: string) => (s.freq === "trimestral" || s.freq === "semestral" || s.freq === "letivo" ? `o ${periodoLongo(p, s.freq)}` : periodoLongo(p, s.freq));
-    return `A fonte mudou o método entre ${art(v.anterior[0])} e ${art(v.atual[0])}: os dois valores não se comparam diretamente.`;
+    return `A fonte mudou o método entre ${art(v.anterior[0])} e ${art(v.atual[0])}: os dois valores não são diretamente comparáveis.`;
   }
   if (agregada) return generica(s, v);
   return ESPECIFICAS[s.id]?.(s, v) ?? generica(s, v);
@@ -174,7 +174,7 @@ export function notaEvolucao(c: Contexto): string[] {
   const quebra = quebrasNoPeriodo.length > 0;
   if (quebra) {
     const quando = quebrasNoPeriodo.map((q) => emPeriodo(q, freq)).join(", ").replace(/, ([^,]*)$/, " e $1");
-    frases.push(`A fonte mudou o método ${quando}: os valores de antes e de depois não se comparam diretamente.`);
+    frases.push(`A fonte mudou o método ${quando}: os valores anteriores e posteriores não são diretamente comparáveis.`);
   }
 
   // 1. Do início ao fim do período
@@ -338,7 +338,7 @@ export function figurasEvolucao(c: Contexto, variacao: (ini: Ponto, fim: Ponto) 
   }
 
   const quebra = quebras.length
-    ? `A fonte mudou o método ${quebras.map((q) => emPeriodo(q, freq)).join(", ").replace(/, ([^,]*)$/, " e $1")}: os valores de antes e de depois não se comparam diretamente.`
+    ? `A fonte mudou o método ${quebras.map((q) => emPeriodo(q, freq)).join(", ").replace(/, ([^,]*)$/, " e $1")}: os valores anteriores e posteriores não são diretamente comparáveis.`
     : null;
   return { figuras, quebra, de: periodoLongo(ini[0], freq), ate: periodoLongo(fim[0], freq) };
 }

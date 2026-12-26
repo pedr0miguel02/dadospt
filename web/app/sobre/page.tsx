@@ -22,7 +22,7 @@ import { ComoLer } from "@/components/Info";
 export const metadata: Metadata = {
   title: "Sobre o Lusómetro",
   description:
-    "O que é o Lusómetro, como chega cada número ao site, de que fontes vêm os dados e os princípios que o site segue.",
+    "Objetivo do Lusómetro, percurso dos dados desde a fonte até ao site e princípios seguidos.",
   alternates: { canonical: "/sobre" },
 };
 
@@ -40,7 +40,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
   },
   {
     titulo: "Recolha automática",
-    texto: "Quatro vezes por dia, todos os dias, o site pergunta a cada fonte se há valores novos, logo a seguir às horas a que ela costuma publicar; uma vez por semana volta a ler tudo, para apanhar revisões.",
+    texto: "Quatro vezes por dia, todos os dias, o site consulta cada fonte para verificar se há valores novos, pouco depois das horas habituais de publicação. Uma vez por semana lê de novo todas as séries, para incluir as revisões.",
     icone: (
       <>
         <path d="M19.5 12a7.5 7.5 0 0 1-13.1 5" />
@@ -51,7 +51,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
   },
   {
     titulo: "Verificações",
-    texto: "Cada série recebida tem de passar nas verificações: valores num intervalo plausível, a mesma ordem de grandeza, períodos certos e sem perder mais de 10 % dos já guardados. Se falhar, fica o último valor validado.",
+    texto: "Cada série recebida tem de passar nas verificações: valores num intervalo plausível, a mesma ordem de grandeza, períodos corretos e sem perda de mais de 10 % dos já guardados. Se uma verificação falhar, mantém-se o último valor validado.",
     icone: (
       <>
         <path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z" />
@@ -61,7 +61,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
   },
   {
     titulo: "Publicação",
-    texto: "O site volta a ser gerado com os valores aceites: o gráfico, a comparação europeia, as atualizações recentes e o calendário mudam sozinhos. Ao abrir uma página, o navegador ainda confirma na fonte se já há um valor mais recente.",
+    texto: "O site volta a ser gerado com os valores aceites: o gráfico, a comparação europeia, as atualizações recentes e o calendário são atualizados automaticamente. Ao abrir uma página, o navegador confirma na fonte se existe um valor mais recente.",
     icone: (
       <>
         <rect x="3.5" y="4.5" width="17" height="12" rx="1.5" />
@@ -72,7 +72,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
   },
   {
     titulo: "Revisões registadas",
-    texto: "Quando a fonte corrige um valor que já tinha publicado, o gráfico passa a mostrar o novo e o antigo fica na tabela de revisões do indicador.",
+    texto: "Quando a fonte corrige um valor que já tinha publicado, o gráfico passa a mostrar o novo valor e o anterior fica registado na tabela de revisões do indicador.",
     icone: (
       <>
         <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" />
@@ -84,29 +84,29 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
 ];
 
 const PRINCIPIOS: { titulo: string; texto: string }[] = [
-  { titulo: "Só dados oficiais", texto: "Todos os valores vêm de entidades públicas ou de organismos oficiais de estatística, com a citação completa na ficha técnica de cada indicador." },
-  { titulo: "Tal como a fonte os publica", texto: "Sem estimativas, previsões ou indicadores próprios. Quando o site soma ou conta valores publicados (por exemplo, os totais nacionais do SNS ou as paragens de autocarro de um município), isso está dito na página." },
-  { titulo: "Tudo à vista", texto: "Cada indicador mostra a fonte, a data de publicação, quando chega o valor seguinte, as revisões feitas pela fonte e as condições de reutilização." },
-  { titulo: "Avaliação só quando é clara", texto: "Uma evolução só é dada como favorável ou desfavorável quando o sentido desejável é claro para a generalidade das pessoas." },
-  { titulo: "Explicado sem jargão", texto: "Cada indicador diz o que mede e como se lê, e os termos técnicos estão no glossário." },
-  { titulo: "Sem nada em troca", texto: "Sem publicidade, sem registo de utilizadores e sem cookies." },
-  { titulo: "Para todas as pessoas", texto: "Navegável com o teclado, legível com leitores de ecrã, em modo claro e escuro e com menos movimento para quem o pede." },
+  { titulo: "Só dados oficiais", texto: "Todos os valores provêm de entidades públicas ou de organismos oficiais de estatística, com a citação completa na ficha técnica de cada indicador." },
+  { titulo: "Tal como a fonte os publica", texto: "Sem estimativas, previsões ou indicadores próprios. Quando o site soma ou conta valores publicados (por exemplo, os totais nacionais do SNS ou as paragens de autocarro de um município), essa informação consta da página." },
+  { titulo: "Transparência", texto: "Cada indicador mostra a fonte, a data de publicação, a data prevista do valor seguinte, as revisões feitas pela fonte e as condições de reutilização." },
+  { titulo: "Avaliação apenas quando é clara", texto: "Uma evolução só é classificada como favorável ou desfavorável quando o sentido desejável é claro para a generalidade das pessoas." },
+  { titulo: "Linguagem simples", texto: "Cada indicador explica o que mede e como se lê. Os termos técnicos estão no glossário." },
+  { titulo: "Gratuito", texto: "Sem publicidade, sem registo de utilizadores e sem cookies." },
+  { titulo: "Para todas as pessoas", texto: "Navegável com o teclado, legível com leitores de ecrã, em modo claro e escuro e com menos movimento quando o sistema está configurado para isso." },
 ];
 
 const NAO_FAZ: string[] = [
   "Não faz previsões nem preenche valores em falta.",
   "Não toma posições políticas nem comenta a atualidade.",
-  "Não substitui as publicações oficiais: cada número leva à fonte.",
-  "Não junta séries diferentes para criar indicadores novos.",
+  "Não substitui as publicações oficiais: cada valor tem uma ligação para a fonte.",
+  "Não combina séries diferentes para criar indicadores novos.",
 ];
 
 const USOS: { titulo: string; texto: string; href: string; ligacao: string }[] = [
-  { titulo: "Confirmar um número", texto: "Antes de o citar num trabalho, num artigo ou numa conversa, com a fonte e a data certas.", href: "/indicadores", ligacao: "Todos os indicadores" },
-  { titulo: "Pôr Portugal ao lado da Europa", texto: "Ver a posição do país entre os 27 e escolher os países com que comparar.", href: "/europa", ligacao: "Portugal na Europa" },
-  { titulo: "Ver dois números lado a lado", texto: "Juntar dois indicadores no mesmo período, por exemplo a inflação e a taxa de juro do BCE.", href: "/comparar", ligacao: "Comparar indicadores" },
-  { titulo: "Saber o que vem aí", texto: "Ver, mês a mês, a partir de quando se espera o valor seguinte de cada indicador.", href: "/calendario/publicacoes", ligacao: "Calendário de publicações" },
-  { titulo: "Conhecer o seu concelho", texto: "Os números do concelho onde vive, no mapa e ao lado dos outros 307.", href: "/concelhos", ligacao: "Concelhos" },
-  { titulo: "Fazer contas com as regras oficiais", texto: "O salário líquido, o IRS, o IMI, o custo de um crédito ou a sua inflação pessoal.", href: "/simuladores", ligacao: "Simuladores" },
+  { titulo: "Confirmar um número", texto: "Verificar um valor antes de o citar num trabalho ou num artigo, com a fonte e a data corretas.", href: "/indicadores", ligacao: "Todos os indicadores" },
+  { titulo: "Comparar Portugal com a Europa", texto: "Ver a posição do país entre os 27 e escolher os países com que comparar.", href: "/europa", ligacao: "Portugal na Europa" },
+  { titulo: "Comparar dois indicadores", texto: "Ver dois indicadores no mesmo período, por exemplo a inflação e a taxa de juro do BCE.", href: "/comparar", ligacao: "Comparar indicadores" },
+  { titulo: "Acompanhar as próximas publicações", texto: "Consultar a data prevista do valor seguinte de cada indicador.", href: "/calendario/publicacoes", ligacao: "Calendário de publicações" },
+  { titulo: "Consultar um concelho", texto: "Indicadores de cada concelho, no mapa e em comparação com os outros 307.", href: "/concelhos", ligacao: "Concelhos" },
+  { titulo: "Usar os simuladores", texto: "Calcular o salário líquido, o IRS, o IMI, o custo de um crédito ou a inflação pessoal com as regras oficiais.", href: "/simuladores", ligacao: "Simuladores" },
 ];
 
 const GRUPOS_OUTRAS: GrupoFonte[] = ["estado", "ambiente", "servicos", "territorio"];
@@ -156,19 +156,18 @@ export default function Sobre() {
           <div className="sobre-abertura-texto">
             <h1>Sobre o Lusómetro</h1>
             <p className="sobre-lead">
-              {t(`Um retrato de Portugal feito só com números oficiais. O Lusómetro junta num sítio os indicadores que o INE, o
-              Banco de Portugal, o Eurostat e outras entidades publicam, mostra cada um com a história toda e explica como se lê.`)}
+              {t(`O Lusómetro reúne num único site os indicadores oficiais sobre Portugal publicados pelo INE, pelo Banco de Portugal, pelo Eurostat e por outras entidades, com a série histórica completa e uma explicação de cada um.`)}
             </p>
             <div className="abertura-acoes">
               <Link href="/indicadores" className="botao-principal">Explorar os indicadores</Link>
-              <a href="#percurso" className="botao-secundario">Como funciona</a>
+              <a href="#percurso" className="botao-secundario">Funcionamento</a>
             </div>
           </div>
           <MarcaViva como="div" className="sobre-simbolo" tamanho={360} classe="sobre-marca" />
         </header>
 
         <section className="sobre-numeros" aria-labelledby="sobre-numeros-titulo">
-          <h2 id="sobre-numeros-titulo" className="sr-only">O site em números</h2>
+          <h2 id="sobre-numeros-titulo" className="sr-only">Dados do site</h2>
           <ul>
             {NUMEROS.map((x, i) => (
               <li key={x.rotulo}>
@@ -182,8 +181,8 @@ export default function Sobre() {
 
         <section id="percurso" className="sobre-seccao" aria-labelledby="percurso-titulo">
           <div className="sobre-seccao-cabeca">
-            <h2 id="percurso-titulo">Como chega cada número ao site</h2>
-            <p>{t("Ninguém escreve os valores à mão. Este é o caminho que cada um faz, da fonte até ao gráfico.")}</p>
+            <h2 id="percurso-titulo">Percurso dos dados</h2>
+            <p>{t("Os valores são recolhidos automaticamente. Estas são as etapas entre a fonte e o gráfico.")}</p>
           </div>
           <Revelar como="ol" className="sobre-percurso" limiar={0.3}>
             {PERCURSO.map((p, i) => (
@@ -198,16 +197,16 @@ export default function Sobre() {
             ))}
           </Revelar>
           <p className="sobre-mais">
-            Os critérios de inclusão, as verificações e o tratamento dos dados estão descritos em pormenor em{" "}
+            Os critérios de inclusão, as verificações e o tratamento dos dados estão descritos em detalhe em{" "}
             <Link href="/fontes">Fontes e metodologia</Link>.
           </p>
         </section>
 
         <section id="fontes" className="sobre-seccao" aria-labelledby="fontes-titulo">
           <div className="sobre-seccao-cabeca">
-            <h2 id="fontes-titulo">De onde vêm os números<ComoLer>O comprimento da barra é o número de indicadores que vêm dessa fonte.</ComoLer></h2>
+            <h2 id="fontes-titulo">Fontes dos dados<ComoLer>O comprimento da barra é o número de indicadores dessa fonte.</ComoLer></h2>
             <p>
-              {t(`Os dados vêm de ${FONTES_OFICIAIS.length} entidades oficiais e instituições científicas. Primeiro, as fontes dos indicadores e quantos tem cada uma: os ${numero(n.indicadores, 0)} com página própria`)}
+              {t(`Os dados provêm de ${FONTES_OFICIAIS.length} entidades oficiais e instituições científicas. A lista começa pelas fontes dos indicadores, com o número de cada uma: os ${numero(n.indicadores, 0)} com página própria`)}
               {comparacao.length > 0 && <>{t(" e, nas páginas de comparação, ")}{comparacao.map((c, i) => (
                 <span key={c.href}>{i > 0 ? (i === comparacao.length - 1 ? " e " : ", ") : ""}{t(`os ${c.n} ${c.fonte === "Banco Mundial" ? "do Banco Mundial" : `regionais do ${c.fonte}`} em `)}<Link href={c.href}>{c.pagina}</Link></span>
               ))}</>}
@@ -232,7 +231,7 @@ export default function Sobre() {
               );
             })}
           </Revelar>
-          <h3 className="sobre-outras-titulo">{t(`E as fontes das outras páginas (${outras.length})`)}</h3>
+          <h3 className="sobre-outras-titulo">{t(`Fontes das outras páginas (${outras.length})`)}</h3>
           <div className="sobre-outras">
             {GRUPOS_OUTRAS.map((g) => (
               <div key={g}>
@@ -249,14 +248,14 @@ export default function Sobre() {
             ))}
           </div>
           <p className="sobre-mais">
-            {t("Fora das fontes oficiais, só os mapas: os lugares conhecidos do mapa dos transportes vêm da Wikidata e os contornos dos países nos mapas da Europa e do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros), da Natural Earth.")}
+            {t("Apenas os elementos dos mapas têm outra origem: os locais de interesse do mapa dos transportes são da Wikidata e os contornos dos países nos mapas da Europa e do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros), da Natural Earth.")}
           </p>
         </section>
 
         <section id="temas" className="sobre-seccao" aria-labelledby="temas-titulo">
           <div className="sobre-seccao-cabeca">
             <h2 id="temas-titulo">{TEMAS.length} temas</h2>
-            <p>{t("Os indicadores estão arrumados por temas. Cada tema tem a sua página, com os indicadores e a evolução recente de cada um.")}</p>
+            <p>{t("Os indicadores estão organizados por temas. Cada tema tem a sua página, com os indicadores e a evolução recente de cada um.")}</p>
           </div>
           <ul className="sobre-temas">
             {TEMAS.map((x) => (
@@ -274,10 +273,9 @@ export default function Sobre() {
 
         <section id="usos" className="sobre-seccao" aria-labelledby="usos-titulo">
           <div className="sobre-seccao-cabeca">
-            <h2 id="usos-titulo">Para quem é</h2>
+            <h2 id="usos-titulo">Utilizações</h2>
             <p>
-              {t(`Para quem quer perceber como está o país sem ter de procurar em várias bases de dados: estudantes, professores,
-              jornalistas, analistas ou qualquer pessoa com curiosidade. Alguns usos habituais:`)}
+              {t(`O site destina-se a qualquer pessoa que queira consultar dados sobre o país sem procurar em várias bases de dados, como estudantes, professores, jornalistas ou analistas. Exemplos de utilização:`)}
             </p>
           </div>
           <ul className="sobre-usos">
@@ -308,7 +306,7 @@ export default function Sobre() {
               ))}
             </ul>
             <aside className="sobre-nao-faz" aria-labelledby="nao-faz-titulo">
-              <h3 id="nao-faz-titulo">O que o Lusómetro não faz</h3>
+              <h3 id="nao-faz-titulo">Limites do Lusómetro</h3>
               <ul>
                 {NAO_FAZ.map((x) => <li key={x}>{t(x)}</li>)}
               </ul>
@@ -322,7 +320,7 @@ export default function Sobre() {
             <p>
               {t(`O Lusómetro é um projeto pessoal, gratuito e sem fins comerciais. Não tem qualquer ligação às entidades cujos
               dados apresenta, nem representa a posição de nenhuma delas. Erros, barreiras de acessibilidade, sugestões de
-              indicadores e outras questões são bem-vindos no endereço de contacto do site.`)}
+              indicadores e outras questões podem ser enviados para o endereço de contacto do site.`)}
             </p>
           </div>
           <div className="fecho-escuro-acoes">

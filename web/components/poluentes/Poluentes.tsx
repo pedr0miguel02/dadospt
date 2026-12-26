@@ -29,7 +29,7 @@ export function Poluentes({ d, nomes }: { d: DadosPoluentes; nomes: Record<strin
       <section className="parlamento-seccao" aria-labelledby="fum-fontes">
         <TituloSeccao id="fum-fontes">
           {P[p].nome}: {n0(d.poluentes[p].total[k])} toneladas em {d.anos[k]}
-          <Info sobre="as nuvens"><Ler>Cada desenho é uma origem de poluição e a nuvem por cima é o que ela lança para o ar: quanto maior a nuvem, mais toneladas. Escolha o poluente em cima e toque num desenho para ver os anos.</Ler>A área de cada nuvem é proporcional às toneladas que essa fonte lançou para o ar nesse ano. Entre poluentes, a escala muda. As nuvens tracejadas são publicadas à parte e não entram no total do país: os navios e os aviões em viagem internacional, com o combustível carregado em Portugal, e os incêndios florestais. Não se desenham as fontes com menos de 1 % do total em todos os anos. Os valores são os do inventário que cada país calcula com regras internacionais e refaz todos os anos, desde 1990.</Info>
+          <Info sobre="as nuvens"><Ler>Cada desenho é uma fonte de emissões e a área da nuvem é proporcional às toneladas emitidas. Escolha o poluente e toque num desenho para ver a evolução.</Ler>A escala é diferente em cada poluente. As nuvens tracejadas são publicadas em separado e não estão incluídas no total do país: os navios e os aviões em viagem internacional, com o combustível carregado em Portugal, e os incêndios florestais. As fontes com menos de 1 % do total em todos os anos não estão representadas. Os valores são os do inventário nacional, calculado com regras internacionais e revisto todos os anos, desde 1990.</Info>
         </TituloSeccao>
         <div className="fum-escolha" role="group" aria-label="Poluente" data-sem-imagem>{POLUENTES.map((x) => <button key={x.id} type="button" aria-pressed={x.id === p} onClick={() => mudar(x.id)} style={{ "--c": x.cor } as React.CSSProperties}><i />{x.nome}</button>)}</div>
         <Nuvens d={d} p={p} k={k} sel={sel} setSel={setSel} />
@@ -67,7 +67,7 @@ function Nuvens({ d, p, k, sel, setSel }: { d: DadosPoluentes; p: Poluente; k: n
         {vis.map((f) => {
           const i = IDS.indexOf(f), [x, y, q] = r.slice(i * 3, i * 3 + 3).map((v) => Math.round(v * 100) / 100), v = serie(d, p, f)[k], fora = FORA.includes(f), [ox, oy] = ORIGEM[f], nome = partir(FONTES[f][0], 17);
           return (
-            <g key={f} transform={`translate(${x} ${y})`} className={`fum-fonte${f === sel ? " eleita" : ""}${fora ? " fora" : ""}`} onClick={() => setSel(f)} data-dica={`${FONTES[f][0]}, ${d.anos[k]}\n${n0(v)} toneladas de ${P[p].nome.toLowerCase()}\n${fora ? "Não entra no total do país" : `${pc((v / dados.total[k]) * 100)} do total do país`}`}>
+            <g key={f} transform={`translate(${x} ${y})`} className={`fum-fonte${f === sel ? " eleita" : ""}${fora ? " fora" : ""}`} onClick={() => setSel(f)} data-dica={`${FONTES[f][0]}, ${d.anos[k]}\n${n0(v)} toneladas de ${P[p].nome.toLowerCase()}\n${fora ? "Não incluído no total do país" : `${pc((v / dados.total[k]) * 100)} do total do país`}`}>
               <rect className="alvo" x={-56} y={-72 * pe - 8} width={112} height={72 * pe + LAB} rx="10" />
               {q > 0.6 && <g className="nuvem" transform={`translate(${(ox - 48) * pe} ${(oy - 72) * pe}) scale(${q})`}>{BOLAS.map(([a, b, c], j) => <circle key={j} cx={a} cy={b} r={c} style={{ animationDelay: `${-j * 1.3 - i * 0.7}s`, animationDuration: `${5 + (j % 4)}s` }} />)}</g>}
               <g transform={`translate(${-48 * pe} ${-72 * pe}) scale(${pe})`}><Desenho id={f} /></g>
@@ -85,7 +85,7 @@ function Fonte({ d, p, f, k, setK }: { d: DadosPoluentes; p: Poluente; f: string
   const [caixa, W] = useLargura<HTMLDivElement>(700), l = serie(d, p, f), t = d.poluentes[p].total, fora = FORA.includes(f), u = d.anos.length - 1, A = 210, passo = W / d.anos.length, max = Math.max(...(fora ? l : t)) * 1.05, y = (v: number) => (v / max) * A, cada = W < 480 ? 10 : 5, alto = l.indexOf(Math.max(...l)), dif = l[0] ? (l[k] / l[0] - 1) * 100 : null;
   return (
     <section className="parlamento-seccao" aria-labelledby="fum-anos">
-      <TituloSeccao id="fum-anos">{FONTES[f][0]}: {n0(l[k])} toneladas de {P[p].nome.toLowerCase()} em {d.anos[k]}<Info sobre="esta fonte"><Ler>Cada coluna é um ano e a altura é o total do país. A parte escura é a da fonte escolhida e a clara a de todas as outras.</Ler>{FONTES[f][1]}.{fora ? " Não entra no total do país." : ""} Escolha outra fonte ou outro poluente no desenho de cima.</Info></TituloSeccao>
+      <TituloSeccao id="fum-anos">{FONTES[f][0]}: {n0(l[k])} toneladas de {P[p].nome.toLowerCase()} em {d.anos[k]}<Info sobre="esta fonte"><Ler>Cada coluna é um ano e a altura é o total do país. A parte escura é a da fonte escolhida e a clara a de todas as outras.</Ler>{FONTES[f][1]}.{fora ? " Não incluído no total do país." : ""} Escolha outra fonte ou outro poluente no gráfico anterior.</Info></TituloSeccao>
       <div className="fum-duas">
         <div ref={caixa} className="fum-anos" style={{ "--c": P[p].cor } as React.CSSProperties}>
           <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label={`${FONTES[f][0]}: ${P[p].nome.toLowerCase()} de ${d.anos[0]} a ${d.anos[u]}`}>
@@ -110,8 +110,8 @@ function Barras({ d, p, mudar }: { d: DadosPoluentes; p: Poluente; mudar: (p: Po
   return (
     <section className="parlamento-seccao" aria-labelledby="fum-metas">
       <TituloSeccao id="fum-metas">
-        {falha.length === 0 ? "Portugal passa por baixo de todas as barras" : `Portugal passa por baixo da barra em ${ORDEM_META.length - falha.length} dos ${ORDEM_META.length} poluentes`}
-        <Info sobre="os compromissos"><Ler>É como a dança do limbo: a linha é o que Portugal emite, comparado com 2005, e as barras são os limites da União Europeia para 2020 e 2030. Se a linha passa por baixo da barra, o limite está cumprido.</Ler>Cada barra é a redução, em relação a 2005, que a Diretiva (UE) 2016/2284 exige a Portugal: a primeira vale de 2020 a 2029 e a segunda a partir de 2030. A linha é a variação do total que o Eurostat publica para verificar o cumprimento, sem os Açores nem a Madeira. A decisão sobre o cumprimento cabe à Comissão Europeia, que aceita ajustes ao inventário e não conta os óxidos de azoto nem os compostos orgânicos do estrume e dos solos agrícolas, que estão nesta linha.</Info>
+        {falha.length === 0 ? "Portugal cumpre os limites de todos os poluentes" : `Portugal cumpre os limites de ${ORDEM_META.length - falha.length} dos ${ORDEM_META.length} poluentes`}
+        <Info sobre="os compromissos"><Ler>A linha é a variação das emissões de Portugal em relação a 2005 e as barras são os limites da União Europeia para 2020 e 2030. Quando a linha está abaixo da barra, o limite está cumprido.</Ler>Cada barra é a redução, em relação a 2005, que a Diretiva (UE) 2016/2284 exige a Portugal: a primeira aplica-se de 2020 a 2029 e a segunda a partir de 2030. A linha é a variação do total que o Eurostat publica para verificar o cumprimento, sem os Açores nem a Madeira. A decisão sobre o cumprimento cabe à Comissão Europeia, que aceita ajustes ao inventário e exclui os óxidos de azoto e os compostos orgânicos do estrume e dos solos agrícolas, incluídos nesta linha.</Info>
       </TituloSeccao>
       <p className="parlamento-nota">Variação das emissões desde 2005 e a redução que a União Europeia exige a Portugal, até {c.anos[u]}.</p>
       <div ref={caixa} className="fum-metas">
@@ -142,8 +142,8 @@ function Paises({ d, nomes, p }: { d: DadosPoluentes; nomes: Record<string, stri
   return (
     <section className="parlamento-seccao" aria-labelledby="fum-paises">
       <TituloSeccao id="fum-paises">
-        {P[p].nome}: {mal.length === 0 ? "os 27 países passam por baixo da barra" : mal.length === 1 ? "um dos 27 países não passa por baixo da barra" : `${mal.length} dos 27 países não passam por baixo da barra`}
-        <Info sobre="os países"><Ler>Cada país tem a sua barra: a redução que a diretiva lhe exige de 2020 a 2029, em relação a 2005. A bola é a variação até {c.anos[u]}, sem os ajustes que a Comissão Europeia possa aceitar. Os países vão do que mais reduziu ao que menos reduziu.</Ler></Info>
+        {P[p].nome}: {mal.length === 0 ? "os 27 países cumprem o limite" : mal.length === 1 ? "um dos 27 países não cumpre o limite" : `${mal.length} dos 27 países não cumprem o limite`}
+        <Info sobre="os países"><Ler>Cada país tem a sua barra: a redução que a diretiva lhe exige de 2020 a 2029, em relação a 2005. O círculo é a variação até {c.anos[u]}, sem os ajustes que a Comissão Europeia possa aceitar. Os países estão ordenados da maior para a menor redução.</Ler></Info>
       </TituloSeccao>
       <p className="parlamento-nota">Variação de 2005 a {c.anos[u]}, em %, e o limite de cada país.</p>
       <div ref={caixa} className="fum-paises" style={{ "--c": P[p].cor } as React.CSSProperties}>

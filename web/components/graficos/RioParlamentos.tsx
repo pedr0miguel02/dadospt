@@ -75,7 +75,7 @@ export function RioParlamentos({ eleicoes, canais }: { eleicoes: EleicaoRio[]; c
         <ul className="rpl-lista">
           {lista.map((p) => <li key={p.sigla}><i style={{ background: p.cor }} />{p.sigla}<b>{p.n}</b></li>)}
         </ul>
-        <p className="rpl-frase">{absoluta ? <><b>{primeiro.sigla}</b> com maioria absoluta: {primeiro.n} lugares, e bastavam {maioria}.</> : <>Ninguém teve maioria sozinho: ao mais votado faltaram {maioria - primeiro.n} {maioria - primeiro.n === 1 ? "lugar" : "lugares"} para os {maioria}.</>}</p>
+        <p className="rpl-frase">{absoluta ? <><b>{primeiro.sigla}</b> com maioria absoluta: {primeiro.n} lugares, quando eram necessários {maioria}.</> : <>Nenhum partido teve maioria absoluta: ao mais votado faltaram {maioria - primeiro.n} {maioria - primeiro.n === 1 ? "lugar" : "lugares"} para os {maioria}.</>}</p>
       </div>
       <div className="rpl-rio" ref={caixa}>
         <svg ref={rio} width={L} height={A} viewBox={`0 0 ${L} ${A}`} aria-hidden="true" data-sem-dica=""

@@ -10,7 +10,7 @@ import { cartaoPolitica } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Política: eleições, Parlamento e contas públicas",
-  description: "Resultados de todas as eleições, o Parlamento, o Presidente da República, o Orçamento do Estado, os contratos públicos, os fundos europeus e as finanças das câmaras.",
+  description: "Resultados de todas as eleições, Parlamento, Presidente da República, Orçamento do Estado, contratos públicos, fundos europeus e finanças das câmaras.",
   alternates: { canonical: "/eleicoes" },
 };
 
@@ -28,7 +28,7 @@ export default function Politica() {
         <header className="tema-cabeca">
           <IconeTema tema="eleicoes" tamanho={72} classe="tema-icone" />
           <h1>Política</h1>
-          <p className="tema-resumo">Os resultados de todas as eleições, o Parlamento e o Presidente da República, e o destino do dinheiro público.</p>
+          <p className="tema-resumo">Resultados de todas as eleições, atividade do Parlamento e do Presidente da República e utilização do dinheiro público.</p>
         </header>
         <IndiceGrupos grupos={areas().find((a) => a.id === "politica")!.grupos} />
       </div>

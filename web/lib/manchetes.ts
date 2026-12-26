@@ -31,15 +31,15 @@ export function manchete(slug: string, s: SerieCliente): Manchete {
     case "inflacao":
       return zero ? { antes: "Os preços estão", valor: "iguais", depois: "aos de há um ano", apoio } : { antes: v > 0 ? "Os preços subiram" : "Os preços desceram", valor: `${n(Math.abs(v))}${NB}%`, depois: "num ano", apoio };
     case "crescimento-do-pib":
-      return zero ? { antes: "A economia produziu", valor: "o mesmo", depois: "que há um ano", apoio } : { antes: v > 0 ? "A economia cresceu" : "A economia encolheu", valor: `${n(Math.abs(v))}${NB}%`, depois: "num ano", apoio };
+      return zero ? { antes: "A economia produziu", valor: "o mesmo", depois: "que há um ano", apoio } : { antes: v > 0 ? "A economia cresceu" : "A economia contraiu-se", valor: `${n(Math.abs(v))}${NB}%`, depois: "num ano", apoio };
     case "desemprego":
-      return { antes: "O desemprego está em", valor: `${n(v)}${NB}%`, depois: "da população ativa", apoio };
+      return { antes: "A taxa de desemprego é de", valor: `${n(v)}${NB}%`, depois: "da população ativa", apoio };
     case "salario-medio":
       return { antes: "O salário médio é de", valor: `${p.numero.replace(/\s/g, NB)}${NB}€`, depois: "por mês", apoio };
     case "preco-das-casas":
       return zero ? { antes: "As casas custam", valor: "o mesmo", depois: "que há um ano", apoio } : { antes: "As casas estão", valor: `${n(Math.abs(v))}${NB}%`, depois: v > 0 ? "mais caras num ano" : "mais baratas num ano", apoio };
     case "divida-publica":
-      return { antes: "A dívida pública é", valor: `${n(v)}${NB}%`, depois: "do PIB", apoio };
+      return { antes: "A dívida pública é de", valor: `${n(v)}${NB}%`, depois: "do PIB", apoio };
     default:
       return { antes: s.nome, valor: `${p.numero}${p.sufixo ? NB + p.sufixo.split(" ")[0] : ""}`, depois: "", apoio };
   }

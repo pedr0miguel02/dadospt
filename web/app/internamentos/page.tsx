@@ -16,8 +16,8 @@ import { dataLonga } from "@/lib/periodos";
 import "./internamentos.css";
 
 export const metadata: Metadata = {
-  title: "Porque se vai parar ao hospital: os internamentos por motivo, idade e mês",
-  description: "Os internamentos nos hospitais do SNS por motivo: quem entra, quantos dias de cama ocupa, quem morre, em que idades e em que meses, e o que pesa mais em cada hospital.",
+  title: "Internamentos nos hospitais do SNS: motivos, idades e meses",
+  description: "Internamentos nos hospitais do SNS por motivo, idade e mês, com os dias de internamento, os óbitos e os motivos mais frequentes em cada hospital.",
   alternates: { canonical: "/internamentos" },
 };
 
@@ -34,18 +34,15 @@ export default function PaginaInternamentos() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="internamentos" tamanho={72} classe="tema-icone" />
-          <h1>Porque se vai parar ao hospital</h1>
-          <p className="tema-resumo">
-            {t[0].toLocaleString("pt-PT", { useGrouping: "always" })} internamentos em {ano}, nos {d.hospitais.length} hospitais e unidades locais de saúde do SNS no Continente, por motivo, idade e mês.
-            <Info sobre="estes dados">
-              São os episódios de internamento e de ambulatório codificados pelos hospitais, pelo capítulo do diagnóstico principal. Não entram os hospitais privados nem os da Madeira e dos Açores. A codificação chega com atraso:
-              o portal já tem meses de {d.ultimoMes.slice(0, 4)}, mas ainda incompletos, e por isso a página fica no último ano fechado há mais de ano e meio.
+          <h1>Internamentos nos hospitais do SNS</h1>
+          <p className="tema-resumo">Em {ano} houve {t[0].toLocaleString("pt-PT", { useGrouping: "always" })} internamentos nos {d.hospitais.length} hospitais e unidades locais de saúde do SNS no continente. Esta página mostra os motivos, as idades e os meses. <Info sobre="estes dados">
+              São os episódios de internamento e de ambulatório codificados pelos hospitais, pelo capítulo do diagnóstico principal. Não inclui os hospitais privados nem os da Madeira e dos Açores. A codificação é feita com atraso: o portal já tem dados de {d.ultimoMes.slice(0, 4)}, mas incompletos, e por isso a página usa o último ano terminado há mais de um ano e meio.
             </Info>
           </p>
         </header>
-        <Internamentos d={d} frases={<section aria-labelledby="int-frases"><TituloSeccao id="int-frases">O que os internamentos mostram</TituloSeccao><Analise itens={analiseInternamentos(d)} /></section>} />
+        <Internamentos d={d} frases={<section aria-labelledby="int-frases"><TituloSeccao id="int-frases">Principais resultados</TituloSeccao><Analise itens={analiseInternamentos(d)} /></section>} />
         <p className="parlamento-nota nota-fim">
-          Fonte: <a href={d.url}>{d.fonte}</a>, Morbilidade e Mortalidade Hospitalar, lida a {dataLonga(d.atualizado.slice(0, 10))}. As causas de morte de todo o país estão em <Link href="/causas-de-morte">De que se morre</Link>.
+          Fonte: <a href={d.url}>{d.fonte}</a>, Morbilidade e Mortalidade Hospitalar, lida a {dataLonga(d.atualizado.slice(0, 10))}. As causas de morte de todo o país estão em <Link href="/causas-de-morte">Mortalidade</Link>.
         </p>
       </div>
     </Pagina>

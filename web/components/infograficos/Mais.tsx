@@ -9,6 +9,7 @@ import { Revelar } from "@/components/Revelar";
 import { Rosto } from "@/components/Rosto";
 import { Causas } from "@/components/saude/Causas";
 import { dadosAlbufeiras } from "@/lib/albufeiras";
+import { nomeCurtoBacia } from "@/lib/albufeirasTipos";
 import { dadosCausas } from "@/lib/causasMorte";
 import { dadosContasEstado } from "@/lib/contasEstado";
 import { lerSerie } from "@/lib/dados";
@@ -57,7 +58,7 @@ export function PainelMilBebes() {
   if (s.length < 20) return null;
   const [a0, v0] = s[0], [a1, v1] = s[s.length - 1];
   return (
-    <Painel id="mil-bebes" tema="saude" nomeTema="Mortalidade infantil" titulo={`Em ${a0}, morriam ${n0(v0)} em cada mil bebés antes de fazerem um ano; em ${a1}, ${n0(v1)}`} frase="Cada ponto é um bebé em mil nascidos nesse ano. Arraste a régua para ver os pontos apagarem-se." fonte={`Eurostat, ${a1}`} href="/indicadores/mortalidade-infantil" ligacao="Ver o indicador">
+    <Painel id="mil-bebes" tema="saude" nomeTema="Mortalidade infantil" titulo={`Em ${a0}, morriam ${n0(v0)} em cada mil bebés antes de fazerem um ano; em ${a1}, ${n0(v1)}`} frase="Cada ponto representa um em cada mil bebés nascidos nesse ano. Mova a barra para mudar o ano." fonte={`Eurostat, ${a1}`} href="/indicadores/mortalidade-infantil" ligacao="Ver o indicador">
       <MilBebes serie={s} fim="em cada mil" />
     </Painel>
   );
@@ -75,7 +76,7 @@ export function PainelCausas() {
   const seguidos = t1 > t0 && primeira.slice(t0, t1 + 1).every((x) => x === "tumores");
   const parte = Math.round(((soma(ext.M) + soma(ext.F)) / (soma(d.total.M) + soma(d.total.F))) * 100);
   return (
-    <Painel id="causas" classe="ig-cheio" tema="saude" nomeTema="Causas de morte" titulo={`Dos 15 aos 34 anos, ${parte} em cada 100 óbitos são por acidentes e outras causas externas`} frase={`${seguidos ? `Dos ${d.idades[t0].split("–")[0]} aos ${d.idades[t1].split("–")[1]} anos, os tumores são a causa mais frequente${primeira.at(-1) === "circulacao" ? "; nas idades mais altas, o coração e a circulação" : ""}. ` : ""}Cada coluna é um grupo de idades.`} fonte={`Eurostat, ${d.anos.at(-1)}`} href="/causas-de-morte" ligacao="Ver causa a causa">
+    <Painel id="causas" classe="ig-cheio" tema="saude" nomeTema="Causas de morte" titulo={`Dos 15 aos 34 anos, ${parte} em cada 100 óbitos são por acidentes e outras causas externas`} frase={`${seguidos ? `Dos ${d.idades[t0].split("–")[0]} aos ${d.idades[t1].split("–")[1]} anos, os tumores são a causa mais frequente${primeira.at(-1) === "circulacao" ? "; nas idades mais altas, o coração e a circulação" : ""}. ` : ""}Cada coluna é um grupo de idades.`} fonte={`Eurostat, ${d.anos.at(-1)}`} href="/causas-de-morte" ligacao="Ver por causa">
       <Causas dados={d} resumo />
     </Painel>
   );
@@ -101,7 +102,7 @@ export async function PainelMetade() {
   const metade = new Set(l.slice(0, q).map((x) => x.c.codigo));
   const vista = vistaDe(FORMAS_CONCELHOS).join(" ");
   return (
-    <Painel id="metade" tema="populacao" nomeTema="Onde vivemos" titulo={`Metade do país vive em ${q} dos ${l.length} concelhos`} frase={<>Pintados, os {q} concelhos com mais gente, que juntos chegam a metade da população. O maior é {l[0].c.nome}, com {n0(l[0].v)} pessoas. A outra metade vive nos restantes {l.length - q}.</>} fonte={`INE, população média de ${p.ano}`} href="/concelhos" ligacao="Ver os concelhos">
+    <Painel id="metade" tema="populacao" nomeTema="População por concelho" titulo={`Metade da população vive em ${q} dos ${l.length} concelhos`} frase={<>A escuro, os {q} concelhos com mais população, que reúnem metade dos residentes. O maior é {l[0].c.nome}, com {n0(l[0].v)} pessoas. A outra metade vive nos restantes {l.length - q}.</>} fonte={`INE, população média de ${p.ano}`} href="/concelhos" ligacao="Ver os concelhos">
       <div className="ig-metade">
         <MapaZoom vista={vista} role="img" aria-label={`Os ${q} concelhos com metade da população`}>
           {CAIXAS_CONCELHOS.map((c) => <CaixaIlha key={c.codigo} c={c} />)}
@@ -121,7 +122,7 @@ export function PainelNacionalidades() {
   const topo = l.slice(0, 14), max = topo[0].v;
   const p = Math.round((topo[0].v / d.autorizacoes.total) * 100);
   return (
-    <Painel id="nacionalidades" tema="populacao" nomeTema="Quem chegou" titulo={`De cada 100 autorizações de residência, ${p} são de brasileiros`} frase={<>São {n0(d.autorizacoes.total)} autorizações válidas no fim de {d.autorizacoes.ano}, de cidadãos de fora da União Europeia. A área de cada bandeira é o número de pessoas.</>} fonte={`Eurostat, com dados da AIMA, ${d.autorizacoes.ano}`} href="/migracoes" ligacao="Ver as migrações">
+    <Painel id="nacionalidades" tema="populacao" nomeTema="Autorizações de residência" titulo={`De cada 100 autorizações de residência, ${p} são de brasileiros`} frase={<>São {n0(d.autorizacoes.total)} autorizações válidas no fim de {d.autorizacoes.ano}, de cidadãos de fora da União Europeia. A área de cada bandeira é o número de pessoas.</>} fonte={`Eurostat, com dados da AIMA, ${d.autorizacoes.ano}`} href="/migracoes" ligacao="Ver as migrações">
       <ul className="ig-bandeiras">
         {topo.map((x, i) => (
           <li key={x.c} style={css({ "--d": `${Math.max(Math.sqrt(x.v / max) * 100, 13)}`, "--i": i })} data-dica={`${nomes.of(x.c)}: ${n0(x.v)}`}>
@@ -145,7 +146,7 @@ export function PainelCemEuros() {
   const partes = cem(f.map((x) => x.e[k]));
   const moedas = partes.flatMap((q, i) => Array.from({ length: q }, () => i));
   return (
-    <Painel id="cem-euros" tema="financas-publicas" nomeTema="Contas do Estado" titulo={`De cada 100 € que o Estado gasta, ${partes[0]} são para pensões e outra proteção social`} frase={<>A saúde leva {partes[f.findIndex((x) => x.id === "GF07")]} € e a educação {partes[f.findIndex((x) => x.id === "GF09")]} €. Os juros da dívida estão nos serviços gerais. Cada moeda é um euro.</>} fonte={`Eurostat, ${d.anos[k]}`} href="/contas-do-estado" ligacao="Ver as contas do Estado">
+    <Painel id="cem-euros" tema="financas-publicas" nomeTema="Contas do Estado" titulo={`De cada 100 € que o Estado gasta, ${partes[0]} são para pensões e outra proteção social`} frase={<>A saúde representa {partes[f.findIndex((x) => x.id === "GF07")]} € e a educação {partes[f.findIndex((x) => x.id === "GF09")]} €. Os juros da dívida estão incluídos nos serviços gerais. Cada moeda representa um euro.</>} fonte={`Eurostat, ${d.anos[k]}`} href="/contas-do-estado" ligacao="Ver as contas do Estado">
       <div className="ig-cem-euros">
         <ol aria-hidden="true">{moedas.map((i, q) => <li key={q} style={css({ "--c": COR_FUNCAO[f[i].id], "--i": q })} data-dica={`${f[i].nome}: ${partes[i]} €`}><span>1</span></li>)}</ol>
         <ul>{f.map((x, i) => <li key={x.id}><i style={{ background: COR_FUNCAO[x.id] }} aria-hidden="true" />{x.nome}<b>{partes[i]} €</b></li>)}</ul>
@@ -163,7 +164,7 @@ export function PainelLitro() {
   const e = (v: number, c = 2) => `${numero(v, c)} €`;
   const max = Math.max(...g.map((x) => x.v));
   return (
-    <Painel id="litro" tema="custo-carro" nomeTema="Combustíveis" titulo={`Num litro de gasolina a ${e(g[0].v)}, ${e(g[0].v - g[0].s)} são impostos`} frase={<>É a diferença entre o preço médio na bomba e o preço sem impostos, publicados todas as semanas. No gasóleo, são {e(g[1].v - g[1].s)} em {e(g[1].v)}.</>} fonte={`Comissão Europeia, ${periodoLongo(g[0].p, "semanal")}`} href="/combustiveis" ligacao="Ver os preços em cada posto">
+    <Painel id="litro" tema="custo-carro" nomeTema="Combustíveis" titulo={`Num litro de gasolina a ${e(g[0].v)}, ${e(g[0].v - g[0].s)} são impostos`} frase={<>É a diferença entre o preço médio de venda e o preço sem impostos, publicados todas as semanas. No gasóleo, são {e(g[1].v - g[1].s)} em {e(g[1].v)}.</>} fonte={`Comissão Europeia, ${periodoLongo(g[0].p, "semanal")}`} href="/combustiveis" ligacao="Ver os preços em cada posto">
       <div className="ig-litros">
         {g.map((x, i) => (
           <figure key={x.nome} style={css({ "--h": (x.v / max) * 100, "--i": i })}>
@@ -193,7 +194,7 @@ export function PainelLuz() {
   const sol = s[0].m, sol0 = sol.get(`2017-${ult.slice(5)}`) ?? 0;
   const ML = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
   return (
-    <Painel id="luz" classe="ig-cheio" tema="energia-e-ambiente" nomeTema="Eletricidade" titulo={`O carvão chegou a dar ${n0(max[1])} % da eletricidade num mês; em ${periodoLongo(ult, "mensal")}, ${(carvao.get(ult) ?? 0) < 0.05 ? "não deu nenhuma" : `deu ${numero(carvao.get(ult)!, 1)} %`} e o sol deu ${n0(sol.get(ult) ?? 0)} %`} frase={<>Em {periodoLongo(`2017-${ult.slice(5)}`, "mensal")}, o sol dava {numero(sol0, 1)} %. A água depende da chuva: vê-se nos altos e baixos de cada inverno. Carregue numa fonte para a ver sozinha.</>} fonte={`Eurostat, ${periodoLongo(ult, "mensal")}`} href="/indicadores/eletricidade-renovavel" ligacao="Ver o indicador">
+    <Painel id="luz" classe="ig-cheio" tema="energia-e-ambiente" nomeTema="Eletricidade" titulo={`O carvão chegou a representar ${n0(max[1])} % da eletricidade num mês; em ${periodoLongo(ult, "mensal")}, ${(carvao.get(ult) ?? 0) < 0.05 ? "não teve produção" : `representou ${numero(carvao.get(ult)!, 1)} %`} e a energia solar representou ${n0(sol.get(ult) ?? 0)} %`} frase={<>Em {periodoLongo(`2017-${ult.slice(5)}`, "mensal")}, a energia solar representava {numero(sol0, 1)} %. A produção hídrica varia com a precipitação. Escolha uma fonte para a ver isolada.</>} fonte={`Eurostat, ${periodoLongo(ult, "mensal")}`} href="/indicadores/eletricidade-renovavel" ligacao="Ver o indicador">
       <Camadas periodos={meses.map((p) => `${ML[Number(p.slice(5)) - 1]} ${p.slice(0, 4)}`)} camadas={camadas} rotulo="Eletricidade por fonte" sufixo=" %" casas={1} eixo={meses.map((p) => (p.endsWith("-01") && Number(p.slice(0, 4)) % 2 ? p.slice(0, 4) : null))} altura={360} peso />
     </Painel>
   );
@@ -212,7 +213,7 @@ export function PainelBarragens() {
       <ol className="ig-barragens">
         {l.map((x, i) => (
           <li key={x.id} style={css({ "--n": x.atual!, "--m": x.media, "--i": i })} data-dica={`${x.nome}: ${numero(x.atual!, 1)} %\nMédia do mês: ${numero(x.media, 1)} %`}>
-            <span className="tanque"><i className="agua"><svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q15-6 30 0t30 0 30 0 30 0V10H0z" /></svg></i><i className="media" /><b>{n0(x.atual!)}</b></span><small>{x.nome}</small>
+            <span className="tanque"><i className="agua"><svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q15-6 30 0t30 0 30 0 30 0V10H0z" /></svg></i><i className="media" /><b>{n0(x.atual!)}</b></span><small>{nomeCurtoBacia(x)}</small>
           </li>
         ))}
       </ol>
@@ -267,7 +268,7 @@ export function PainelParlamentos() {
   const maiorias = l.filter((e) => e.partes.some((p) => p.n * 2 > e.total)).length;
   const ult = l[l.length - 1];
   return (
-    <Painel id="parlamentos" classe="ig-cheio" tema="parlamento" nomeTema="Parlamento" titulo={`De ${l[0].ano} a ${ult.ano}, ${l.length} Parlamentos: como mudou quem lá se senta`} frase={<>Cada corrente é um partido, com a largura dos deputados que elegeu, dos mais à esquerda, em baixo, aos mais à direita, em cima. Só em {maiorias} das {l.length} eleições um partido ou uma coligação teve mais de metade dos lugares. Até 2005, os dados não trazem os quatro deputados da emigração.</>} fonte="Ministério da Administração Interna" href="/eleicoes/legislativas" ligacao="Ver as legislativas">
+    <Painel id="parlamentos" classe="ig-cheio" tema="parlamento" nomeTema="Parlamento" titulo={`De ${l[0].ano} a ${ult.ano}, ${l.length} eleições: composição do Parlamento`} frase={<>Cada faixa é um partido e a largura corresponde ao número de deputados, dos mais à esquerda, em baixo, aos mais à direita, em cima. Só em {maiorias} das {l.length} eleições um partido ou uma coligação teve mais de metade dos lugares. Até 2005, os dados não incluem os quatro deputados da emigração.</>} fonte="Ministério da Administração Interna" href="/eleicoes/legislativas" ligacao="Ver as legislativas">
       <RioParlamentos eleicoes={l.map(({ ano, total, partes }) => ({ ano, total, partes: partes.map(({ canal, sigla, n, cor }) => ({ canal, sigla, n, cor })) }))} canais={[...canais].sort((a, b) => a[1].ordem - b[1].ordem).map(([id, c]) => ({ id, cor: c.cor }))} />
     </Painel>
   );
@@ -278,7 +279,7 @@ export function PainelVotar() {
   if (l.length < 10) return null;
   const pri = l[0], ult = l[l.length - 1], min = [...l].sort((a, b) => a.p - b.p)[0];
   return (
-    <Painel id="votar" tema="legislativas" nomeTema="Participação" titulo={`Em ${pri.ano} votaram ${n0(pri.p)} em cada 100 eleitores; em ${ult.ano}, ${n0(ult.p)}`} frase={<>A participação mais baixa numas legislativas foi a de {min.ano}: {numero(min.p, 1)} %. A parte escura é quem votou; a clara, quem ficou em casa.</>} fonte="Ministério da Administração Interna" href="/eleicoes/legislativas" ligacao="Ver as legislativas">
+    <Painel id="votar" tema="legislativas" nomeTema="Participação" titulo={`Em ${pri.ano} votaram ${n0(pri.p)} em cada 100 eleitores; em ${ult.ano}, ${n0(ult.p)}`} frase={<>A participação mais baixa numas legislativas foi a de {min.ano}: {numero(min.p, 1)} %. A parte escura corresponde aos votantes e a clara à abstenção.</>} fonte="Ministério da Administração Interna" href="/eleicoes/legislativas" ligacao="Ver as legislativas">
       <ol className="ig-votar">{l.map((x, i) => <li key={x.id} style={css({ "--v": x.p, "--i": i })} data-dica={`${x.ano}: votaram ${numero(x.p, 1)} %`}><span><i /></span><b>{n0(x.p)}</b><small>{x.ano.slice(2)}</small></li>)}</ol>
     </Painel>
   );
@@ -291,7 +292,7 @@ export function PainelGovernar() {
   const l = [...dias].sort((a, b) => b[1] - a[1]).slice(0, 10), max = l[0][1];
   const anos = (v: number) => { const t = Math.floor(v / 30.4375), a = Math.floor(t / 12), m = t % 12; return `${a ? `${a} ${a === 1 ? "ano" : "anos"}` : ""}${a && m ? " e " : ""}${m ? `${m} ${m === 1 ? "mês" : "meses"}` : ""}`; };
   return (
-    <Painel id="governar" tema="cravo" nomeTema="Governo" titulo={`${l[0][0]} foi quem mais tempo chefiou o Governo: ${anos(l[0][1])}`} frase="Os dias de cada primeiro-ministro nos governos constitucionais, desde 1976, contados da posse à posse seguinte." fonte="Portal do Governo" href="/eleicoes/democracia" ligacao="Ver desde o 25 de Abril">
+    <Painel id="governar" tema="cravo" nomeTema="Governo" titulo={`${l[0][0]} foi o primeiro-ministro com mais tempo no cargo: ${anos(l[0][1])}`} frase="Número de dias de cada primeiro-ministro nos governos constitucionais, desde 1976, entre a posse e a posse seguinte." fonte="Portal do Governo" href="/eleicoes/democracia" ligacao="Ver a democracia desde 1974">
       <ol className="ig-governar">{l.map(([pm, v], i) => <li key={pm} style={css({ "--w": (v / max) * 100, "--i": i })} data-dica={`${pm}: ${n0(v)} dias`}><Rosto nome={pm} tamanho={38} /><span><b>{pm}</b><i /></span><small>{anos(v)}</small></li>)}</ol>
     </Painel>
   );
@@ -303,13 +304,13 @@ export function PainelLigados() {
   const d = dadosMaquina();
   if (!d) return null;
   const s = (id: string) => d.series.find((x) => x.id === id);
-  const l = [["IT.CEL.SETS.P2", "Telemóveis", "var(--cat-1)"], ["IT.NET.USER.ZS", "Quem usa a internet", "var(--cat-3)"], ["IT.MLT.MAIN.P2", "Telefones fixos", "var(--cat-0)"]].map(([id, nome, cor]) => ({ s: s(id), nome, cor })).filter((x) => x.s);
+  const l = [["IT.CEL.SETS.P2", "Telemóveis", "var(--cat-1)"], ["IT.NET.USER.ZS", "Utilizadores da internet", "var(--cat-3)"], ["IT.MLT.MAIN.P2", "Telefones fixos", "var(--cat-0)"]].map(([id, nome, cor]) => ({ s: s(id), nome, cor })).filter((x) => x.s);
   if (l.length < 3) return null;
   const anos = Array.from({ length: d.ultimo - 1979 }, (_, i) => 1980 + i);
   const v = (x: (typeof l)[number], a: number) => x.s!.v[a - x.s!.de] ?? null;
   const cruz = anos.find((a) => (v(l[0], a) ?? 0) > (v(l[2], a) ?? 1e9));
   return (
-    <Painel id="ligados" tema="ciencia-e-digital" nomeTema="Telefones e internet" titulo={`Desde ${cruz}, há mais telemóveis do que telefones fixos`} frase="Por cada cem habitantes. Há mais telemóveis do que pessoas, porque muita gente tem mais do que um cartão." fonte="Banco Mundial" href="/temas/ciencia-e-digital" ligacao="Ver ciência e digital">
+    <Painel id="ligados" tema="ciencia-e-digital" nomeTema="Telefones e internet" titulo={`Desde ${cruz}, há mais telemóveis do que telefones fixos`} frase="Por cada cem habitantes. O número de telemóveis é superior ao de habitantes porque uma pessoa pode ter mais do que um cartão." fonte="Banco Mundial" href="/temas/ciencia-e-digital" ligacao="Ver ciência e digital">
       <Linhas anos={anos.map(String)} linhas={l.map((x) => ({ nome: x.nome, valores: anos.map((a) => v(x, a)), cor: x.cor }))} rotulo="Telefones e internet por cem habitantes" altura={340} />
     </Painel>
   );
@@ -339,7 +340,7 @@ export function PainelSairDeCasa() {
   const m = l.map((p) => { const x = ((p.valor - min) / (max - min)) * 100; let a = 0; while (postos.some((q) => q.a === a && Math.abs(q.x - x) < 7)) a++; postos.push({ x, a }); return { ...p, x, a }; });
   const h = Math.max(...postos.map((p) => p.a)) + 1;
   return (
-    <Painel id="sair-de-casa" tema="habitacao" nomeTema="Os jovens e a casa" titulo={`Os jovens portugueses saem de casa dos pais aos ${numero(pt.valor, 1)} anos, em média`} frase={<>Na {l[0].nome}, saem aos {numero(l[0].valor, 1)}; na {l[l.length - 1].nome}, aos {numero(l[l.length - 1].valor, 1)}.{d.referencia ? ` A média da União Europeia é ${numero(d.referencia.valor, 1)}.` : ""}</>} fonte={`Eurostat, ${d.periodo}`} href="/habitacao/jovens" ligacao="Ver os jovens e a casa">
+    <Painel id="sair-de-casa" tema="habitacao" nomeTema="Jovens e habitação" titulo={`Os jovens portugueses saem de casa dos pais aos ${numero(pt.valor, 1)} anos, em média`} frase={<>Na {l[0].nome}, saem aos {numero(l[0].valor, 1)}; na {l[l.length - 1].nome}, aos {numero(l[l.length - 1].valor, 1)}.{d.referencia ? ` A média da União Europeia é ${numero(d.referencia.valor, 1)}.` : ""}</>} fonte={`Eurostat, ${d.periodo}`} href="/habitacao/jovens" ligacao="Ver jovens e habitação">
       <div className="ig-saida" style={{ height: h * 38 + 34 }}>
         {m.map((p, i) => <span key={p.codigo} className={p.codigo === "PT" ? "pt" : undefined} style={css({ left: `${p.x}%`, bottom: `${p.a * 38 + 30}px`, "--i": i })} data-dica={`${p.nome}: ${numero(p.valor, 1)} anos`}><BandeiraPais pais={p.codigo} largura={32} redonda /></span>)}
         {Array.from({ length: Math.floor((max - min) / 2) + 1 }, (_, i) => min + i * 2).map((a) => <small key={a} style={{ left: `${((a - min) / (max - min)) * 100}%` }}>{a}</small>)}
@@ -349,7 +350,7 @@ export function PainelSairDeCasa() {
 }
 
 export function PainelCarros() {
-  const F = [["gasoleo", "Gasóleo", "var(--tinta-3)"], ["gasolina", "Gasolina", "var(--cat-3)"], ["hibridos", "Híbridos", "var(--cat-4)"], ["hibridos-plug-in", "Híbridos de ligar à corrente", "var(--cat-1)"], ["eletricos", "Elétricos", "var(--cat-2)"], ["gpl", "GPL", "var(--cat-5)"]] as const;
+  const F = [["gasoleo", "Gasóleo", "var(--tinta-3)"], ["gasolina", "Gasolina", "var(--cat-3)"], ["hibridos", "Híbridos", "var(--cat-4)"], ["hibridos-plug-in", "Híbridos plug-in", "var(--cat-1)"], ["eletricos", "Elétricos", "var(--cat-2)"], ["gpl", "GPL", "var(--cat-5)"]] as const;
   const s = F.map(([id, nome, cor]) => ({ nome, cor, m: new Map(anual(`pt.transportes.parque-combustivel.${id}`)) }));
   const anos = [...s[0].m.keys()].sort();
   const ult = anos.at(-1), pri = anos[0];

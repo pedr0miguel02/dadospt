@@ -56,7 +56,7 @@ export function cartaoHoje(p: PacoteHoje): CartaoPartilha {
   }
   itens.push({
     rotulo: "Avisos meteorológicos", valor: String(dia.avisos.length), sufixo: dia.avisos.length === 1 ? "aviso" : "avisos",
-    detalhe: dia.avisos.length ? dia.avisos.map((a) => `${a.tipo.toLowerCase()} (${a.nivel})`).join(", ") : "O IPMA não tem avisos para hoje",
+    detalhe: dia.avisos.length ? dia.avisos.map((a) => `${a.tipo.toLowerCase()} (${a.nivel})`).join(", ") : "Sem avisos do IPMA para hoje",
   });
   const gasoleo = p.combustiveis?.tipos.find((t) => t.id === "gasoleo");
   if (gasoleo) itens.push({ rotulo: "Gasóleo simples mais barato", valor: numero(gasoleo.min, 3), sufixo: "€/l", detalhe: `${gasoleo.baratos[0].concelho}; o mais caro, ${euros(gasoleo.max)}, entre ${n0(gasoleo.postos)} postos` });
@@ -70,8 +70,8 @@ export function cartaoHoje(p: PacoteHoje): CartaoPartilha {
   return {
     titulo: `Hoje em Portugal: ${dataExtensa(p.base, false)}`,
     subtitulo: dia.publicadas.length
-      ? `O dia nos dados oficiais e o que as fontes publicaram: ${dia.publicadas.length} ${dia.publicadas.length === 1 ? "indicador com valores novos" : "indicadores com valores novos"}.`
-      : "O dia nos dados oficiais: o Sol, o tempo, os avisos, os preços nos postos e a água nas albufeiras.",
+      ? `Dados oficiais do dia e valores publicados pelas fontes: ${dia.publicadas.length} ${dia.publicadas.length === 1 ? "indicador com valores novos" : "indicadores com valores novos"}.`
+      : "Dados oficiais do dia: Sol, tempo, avisos, preços nos postos e água nas albufeiras.",
     fonte: "Fontes: IPMA, USNO, DGEG, APA e a fonte de cada indicador",
     endereco: "lusometro.pt/hoje",
     ficheiro: `hoje-${p.base}`,
@@ -112,7 +112,7 @@ export function cartaoSemana(): CartaoPartilha {
     };
   });
   return {
-    titulo: "Esta semana em números",
+    titulo: "Valores publicados esta semana",
     subtitulo: `Os valores novos dos indicadores oficiais sobre Portugal nos últimos sete dias${novos.length > 10 ? "; os primeiros dez, por ordem alfabética" : ""}.`,
     fonte: `Fontes: ${lista(novos.map((x) => x.r.fonte.split(" / ")[0])) || "as fontes de cada indicador"}`,
     endereco: "lusometro.pt/semana",
@@ -134,8 +134,8 @@ export function cartaoPublicacoes(): CartaoPartilha {
   itens.sort((a, b) => (a.data !== b.data ? (a.data < b.data ? -1 : 1) : compararNomes(a.nome, b.nome)));
   const prox = itens.slice(0, 12);
   return {
-    titulo: "Os próximos indicadores a sair",
-    subtitulo: "Quando se espera o próximo valor de cada indicador oficial sobre Portugal (datas indicativas, a confirmar pela fonte).",
+    titulo: "Próximas publicações",
+    subtitulo: "Data prevista do próximo valor de cada indicador oficial sobre Portugal (datas indicativas, a confirmar pela fonte).",
     fonte: `Fontes: calendários de ${lista(prox.map((x) => x.fonte.split(" / ")[0]))}`,
     endereco: "lusometro.pt/calendario/publicacoes",
     ficheiro: `calendario-publicacoes-${hoje}`,
@@ -156,7 +156,7 @@ export function cartaoCalendario(): CartaoPartilha {
     ...(mud ? [{ etiqueta: curta(mud.data), titulo: mud.verao ? "Os relógios adiantam uma hora" : "Os relógios atrasam uma hora", texto: `No continente, às ${mud.continente.de} passam a ser ${mud.continente.para}`, cor: "#0a1626" }] : []),
   ];
   return {
-    titulo: "O calendário de Portugal",
+    titulo: "Calendário de Portugal",
     subtitulo: "Os próximos feriados nacionais, os fins de semana prolongados e a próxima mudança da hora.",
     fonte: "Fontes: Código do Trabalho (artigos 234.º e 235.º) e Diretiva 2000/84/CE (hora de verão)",
     endereco: "lusometro.pt/calendario",
@@ -183,8 +183,8 @@ export function cartaoMudancaHora(): CartaoPartilha {
   const hoje = hojeLisboa();
   const ms = proximasMudancas(new Date(`${hoje}T12:00:00Z`), 4);
   return {
-    titulo: "A mudança da hora em Portugal",
-    subtitulo: "As próximas datas em que os relógios mudam, no continente, na Madeira e nos Açores.",
+    titulo: "Mudança da hora em Portugal",
+    subtitulo: "Próximas datas da mudança da hora, no continente, na Madeira e nos Açores.",
     fonte: "Fonte: Diretiva 2000/84/CE e Decreto-Lei n.º 17/96",
     endereco: "lusometro.pt/calendario/mudanca-da-hora",
     ficheiro: `mudanca-da-hora-${hoje}`,
@@ -244,7 +244,7 @@ export function cartaoAlbufeiras(): CartaoPartilha | null {
     .sort((p, q) => q.valor - p.valor);
   const acima = barras.filter((x) => x.valor >= (x.referencia ?? 0)).length;
   return {
-    titulo: "A água nas albufeiras de Portugal continental",
+    titulo: "Água nas albufeiras de Portugal continental",
     subtitulo: `Boletim de ${dataSimples(b.data)}: ${acima} das ${barras.length} bacias hidrográficas estão acima da média de ${MESES[m - 1]} desde 1990/91.`,
     fonte: "Fonte: Agência Portuguesa do Ambiente, SNIRH, boletim semanal de albufeiras",
     endereco: "lusometro.pt/albufeiras",
@@ -276,7 +276,7 @@ export function cartaoAguasBalneares(nomes: Map<string, string>): CartaoPartilha
     .sort((a, b) => (b[1][d.total] ?? 0) - (a[1][d.total] ?? 0) || compararNomes(nomes.get(a[0]) ?? "", nomes.get(b[0]) ?? "")).slice(0, 12);
   const exc = classes.find((c) => c.tipo === "excelente");
   return {
-    titulo: `A qualidade das águas balneares em Portugal, ${d.ano}`,
+    titulo: `Qualidade das águas balneares em Portugal, ${d.ano}`,
     subtitulo: `${n0(d.pais[exc?.c ?? ""] ?? 0)} das ${n0(total)} praias e zonas balneares de rios e albufeiras tiveram qualidade excelente na época de ${d.ano}.`,
     fonte: "Fonte: INE, com dados da Agência Portuguesa do Ambiente",
     endereco: "lusometro.pt/aguas-balneares",
@@ -285,7 +285,7 @@ export function cartaoAguasBalneares(nomes: Map<string, string>): CartaoPartilha
       tipo: "compor",
       partes: [
         { tipo: "barras", coluna: "Águas balneares, por classe de qualidade", itens: classes.map((c) => ({ nome: c.n, valor: d.pais[c.c] ?? 0, texto: n0(d.pais[c.c] ?? 0), cor: CORES_AGUAS[c.tipo] })) },
-        { tipo: "barras", coluna: "Os concelhos com mais águas balneares", itens: top.map(([cod, v]) => ({ nome: nomes.get(cod) ?? cod, valor: v[d.total] ?? 0, texto: n0(v[d.total] ?? 0), detalhe: exc ? `${n0(v[exc.c] ?? 0)} excelentes` : undefined })) },
+        { tipo: "barras", coluna: "Concelhos com mais águas balneares", itens: top.map(([cod, v]) => ({ nome: nomes.get(cod) ?? cod, valor: v[d.total] ?? 0, texto: n0(v[d.total] ?? 0), detalhe: exc ? `${n0(v[exc.c] ?? 0)} excelentes` : undefined })) },
       ],
     },
   };
@@ -298,7 +298,7 @@ export function cartaoPraias(): CartaoPartilha | null {
   const nomes = { costeira: "Costeiras", interior: "Interiores (rios e albufeiras)", transicao: "De transição" } as const;
   const conta = (t: keyof typeof tipos) => d.praias.filter((p) => p.tipo === t).length;
   return {
-    titulo: "As praias com Bandeira Azul em Portugal",
+    titulo: "Praias com Bandeira Azul em Portugal",
     subtitulo: `As ${n0(d.praias.length)} praias costeiras, interiores e de transição galardoadas com a Bandeira Azul no continente.`,
     fonte: "Fonte: Turismo de Portugal, praias com Bandeira Azul (CC BY 4.0)",
     endereco: "lusometro.pt/praias",
@@ -327,8 +327,8 @@ export function cartaoQualidadeAr(): CartaoPartilha | null {
   const maior = linhas.reduce((a, b) => (b.valor > a.valor ? b : a));
   const acima = Object.values(no2).filter((v) => v.some((x) => x !== null && x > 200)).length;
   return {
-    titulo: "O dióxido de azoto no ar de Portugal",
-    subtitulo: `Média horária das ${horaCheia(d.horas[h])} de ${dataSimples(hojeLisboa(new Date(d.horas[h])), false)} em ${linhas.length} estações. ${acima ? `${acima} ${acima === 1 ? "estação passou" : "estações passaram"}` : "Nenhuma estação passou"} do valor-limite horário (200 µg/m³) nas últimas 24 horas.`,
+    titulo: "Dióxido de azoto no ar em Portugal",
+    subtitulo: `Média horária das ${horaCheia(d.horas[h])} de ${dataSimples(hojeLisboa(new Date(d.horas[h])), false)} em ${linhas.length} estações. ${acima ? `${acima} ${acima === 1 ? "estação ultrapassou" : "estações ultrapassaram"}` : "Nenhuma estação ultrapassou"} do valor-limite horário (200 µg/m³) nas últimas 24 horas.`,
     fonte: "Fonte: Agência Portuguesa do Ambiente, pela Agência Europeia do Ambiente (dados por validar)",
     endereco: "lusometro.pt/qualidade-do-ar",
     ficheiro: `qualidade-do-ar-${d.horas[h].slice(0, 13).replace("T", "-")}h`,
@@ -368,7 +368,7 @@ export function cartaoCombustiveis(): CartaoPartilha | null {
   const gasolina = recentes("gasolina95");
   const minimo = (lista: typeof gasoleo, id: string) => lista.reduce((a, b) => (b.p[id][0] < a.p[id][0] ? b : a));
   const maximo = (lista: typeof gasoleo, id: string) => lista.reduce((a, b) => (b.p[id][0] > a.p[id][0] ? b : a));
-  // O gasóleo simples mais barato em cada distrito (o posto com o preço mais baixo)
+  // Gasóleo simples mais barato em cada distrito (o posto com o preço mais baixo)
   const porDistrito = DISTRITOS.map((dist) => {
     const doDistrito = gasoleo.filter((p) => p.c.slice(0, 2) === dist.codigo);
     if (!doDistrito.length) return null;
@@ -382,8 +382,8 @@ export function cartaoCombustiveis(): CartaoPartilha | null {
   const lo = Math.floor(Math.min(...porDistrito.map((x) => x.valor)) * 20) / 20;
   const hi = Math.ceil(Math.max(...porDistrito.map((x) => x.valor)) * 20) / 20;
   return {
-    titulo: "O preço dos combustíveis nos postos de Portugal",
-    subtitulo: `Os preços que cada posto comunicou à Direção-Geral de Energia e Geologia, a ${dataSimples(hojeLisboa(new Date(d.atualizado)))}.`,
+    titulo: "Preço dos combustíveis nos postos de Portugal",
+    subtitulo: `Preços comunicados por cada posto à Direção-Geral de Energia e Geologia, a ${dataSimples(hojeLisboa(new Date(d.atualizado)))}.`,
     fonte: "Fonte: Direção-Geral de Energia e Geologia, Preços dos Combustíveis Online",
     endereco: "lusometro.pt/combustiveis",
     ficheiro: `combustiveis-${hojeLisboa(new Date(d.atualizado))}`,
@@ -391,7 +391,7 @@ export function cartaoCombustiveis(): CartaoPartilha | null {
       tipo: "compor",
       partes: [
         { tipo: "numeros", itens, colunas: 3 },
-        { tipo: "barras", estilo: "pontos", coluna: "O gasóleo simples mais barato em cada distrito, em € por litro", itens: porDistrito, minimo: lo, maximo: hi },
+        { tipo: "barras", estilo: "pontos", coluna: "Gasóleo simples mais barato em cada distrito, em € por litro", itens: porDistrito, minimo: lo, maximo: hi },
       ],
     },
   };
@@ -409,7 +409,7 @@ export function cartaoDiario(): CartaoPartilha | null {
   const leis = atos.filter((a) => a.grupo === "leis").length;
   const dl = atos.filter((a) => a.grupo === "decretos-lei").length;
   return {
-    titulo: "As leis da semana em Portugal",
+    titulo: "Diplomas da semana em Portugal",
     subtitulo: `Na 1.ª série do Diário da República, de ${dataSimples(desde, false)} a ${dataSimples(d.atos[0].data)}: ${atos.length} atos${[leis ? `${leis} ${leis === 1 ? "lei" : "leis"}` : "", dl ? `${dl} ${dl === 1 ? "decreto-lei" : "decretos-leis"}` : ""].filter(Boolean).length ? `, entre eles ${[leis ? `${leis} ${leis === 1 ? "lei" : "leis"}` : "", dl ? `${dl} ${dl === 1 ? "decreto-lei" : "decretos-leis"}` : ""].filter(Boolean).join(" e ")}` : ""}.`,
     fonte: "Fonte: Diário da República, 1.ª série (sumários oficiais)",
     endereco: "lusometro.pt/diario-da-republica",
@@ -452,8 +452,8 @@ export function cartaoTema(tema: { id: string; nome: string }, itensTema: Resumo
   const fontes: string[] = [];
   for (const r of escolhidos) for (const f of r.fonte.split(/\s*\/\s*/)) if (!fontes.includes(f)) fontes.push(f);
   return {
-    titulo: `${tema.nome}: os números de Portugal`,
-    subtitulo: `Os indicadores principais do tema, com o último valor publicado, a variação e a linha dos últimos anos.`,
+    titulo: `${tema.nome}: dados de Portugal`,
+    subtitulo: `Principais indicadores do tema, com o último valor publicado, a variação e a evolução dos últimos anos.`,
     fonte: `${fontes.length > 1 ? "Fontes" : "Fonte"}: ${lista(fontes)}`,
     endereco: `lusometro.pt/temas/${tema.id}`,
     ficheiro: `tema-${tema.id}`,
@@ -466,7 +466,7 @@ export function cartaoIndicadores(todos: Resumo[]): CartaoPartilha | null {
   const recentes = todos.filter((r) => r.atualizado && !r.soEntrou && typeof r.ultimo[1] === "number").sort((a, b) => (b.atualizado ?? "").localeCompare(a.atualizado ?? "") || a.nome.localeCompare(b.nome, "pt")).slice(0, 10);
   if (recentes.length < 4) return null;
   return {
-    titulo: "Os últimos números publicados no Lusómetro",
+    titulo: "Últimos valores publicados no Lusómetro",
     subtitulo: `Os ${recentes.length} indicadores cujos valores de Portugal mudaram mais recentemente, com o último valor e a data dessa mudança.`,
     fonte: `Fontes: ${lista([...new Set(recentes.flatMap((r) => r.fonte.split(/\s*\/\s*/)))])}`,
     endereco: "lusometro.pt/indicadores",

@@ -20,8 +20,8 @@ import "../camaras.css";
 import "../contas.css";
 
 export const metadata: Metadata = {
-  title: "Uma rubrica em todas as câmaras: comparar as contas municipais",
-  description: "Quanto gasta ou recebe cada câmara municipal em qualquer rubrica das contas: habitação, refeições, horas extraordinárias, taxa turística, publicidade e centenas de outras, no mapa, por ordem e ano a ano.",
+  title: "Comparar as contas das câmaras por rubrica",
+  description: "Valor de cada câmara municipal em qualquer rubrica das contas: habitação, refeições escolares, horas extraordinárias, taxa turística, publicidade e centenas de outras, em cada ano.",
   alternates: { canonical: "/financas-das-camaras/rubricas" },
 };
 
@@ -44,13 +44,10 @@ export default async function Rubricas() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="financas-das-camaras" tamanho={72} classe="tema-icone" />
-          <h1>Uma rubrica em todas as câmaras</h1>
-          <p className="tema-resumo">
-            Quanto gasta, recebe ou tem cada câmara em cada uma das {i.r.length + i.d.length + i.b.length} rubricas das contas municipais, no mapa, por
-            ordem e ano a ano.{" "}
-            <Info sobre="as rubricas">
+          <h1>Contas das câmaras por rubrica</h1>
+          <p className="tema-resumo">Valor de cada câmara em cada uma das {i.r.length + i.d.length + i.b.length} rubricas das contas municipais, em cada ano.{" "} <Info sobre="as rubricas">
               <NotaHistorico /> Cada rubrica começa no ano em que a DGAL a publica com o mesmo significado: as do investimento e as principais em
-              2003, a maioria em 2020. O mapa só pinta as câmaras com valor na rubrica. O peso é o valor da rubrica a dividir pela receita
+              2003, a maioria em 2020. O mapa só tem cor nas câmaras com valor na rubrica. O peso é o valor da rubrica dividido pela receita
               cobrada, pela despesa paga ou pelo ativo da mesma câmara no mesmo ano.
             </Info>
           </p>

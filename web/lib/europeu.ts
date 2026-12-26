@@ -37,11 +37,11 @@ export type TextoVotado = [data: string, titulo: string, doc: string | null, tip
 export type PontoVotado = [data: string, ref: string, autor: string, f: number, c: number, a: number, ok: 0 | 1, pos: string];
 export const chaveTexto = (titulo: string, doc: string | null) => doc ?? titulo;
 export const PASSOS: Record<Exclude<Passo, "T">, { nome: string; sim: string; nao: string; explica: string }> = {
-  M: { nome: "Abrir negociações", sim: "Negociações abertas", nao: "Negociações recusadas", explica: "O Parlamento decide se pode negociar esta lei com os governos. Não é ainda o texto final." },
-  R: { nome: "Proposta de rejeição", sim: "Texto rejeitado", nao: "A rejeição não passou", explica: "Quem votou a favor queria rejeitar o texto; quem votou contra queria que ele seguisse." },
-  U: { nome: "Pedido de urgência", sim: "Urgência aceite", nao: "Urgência recusada", explica: "O Parlamento decide se trata este texto mais depressa do que é normal." },
+  M: { nome: "Abrir negociações", sim: "Negociações abertas", nao: "Negociações recusadas", explica: "O Parlamento decide se inicia a negociação desta lei com os governos. Não é ainda o texto final." },
+  R: { nome: "Proposta de rejeição", sim: "Texto rejeitado", nao: "A rejeição não foi aprovada", explica: "Quem votou a favor queria rejeitar o texto; quem votou contra queria que o processo continuasse." },
+  U: { nome: "Pedido de urgência", sim: "Urgência aceite", nao: "Urgência recusada", explica: "O Parlamento decide se analisa este texto com um prazo mais curto do que o habitual." },
   D: { nome: "Adiar a votação", sim: "Adiado", nao: "Não foi adiado", explica: "Pedido para adiar a votação ou devolver o texto à comissão." },
-  P: { nome: "Votação de um ponto", sim: "Aprovado", nao: "Rejeitado", explica: "Nesse dia, o texto inteiro não teve uma votação com o registo de quem votou. Esta foi a última das que o tiveram." },
+  P: { nome: "Votação de um ponto", sim: "Aprovado", nao: "Rejeitado", explica: "Nesse dia, o texto completo não teve votação nominal. Esta foi a última votação nominal sobre um ponto do texto." },
 };
 export type TipoTexto = "lei" | "conselho" | "orcamento" | "contas" | "resolucao" | "delegado" | "censura" | "outro";
 export const NOME_TIPO: Record<TipoTexto, string> = {

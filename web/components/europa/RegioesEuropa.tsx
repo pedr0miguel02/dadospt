@@ -97,7 +97,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
 
   // --- O enxame -------------------------------------------------------------------------------------------
   const [caixa, largura] = useLargura<HTMLDivElement>();
-  const W = Math.max(300, largura);
+  const W = Math.max(260, largura);
   const estreito = W < 640;
   const r = estreito ? 3.1 : 4.2;
   const rPT = r + (estreito ? 2.6 : 3);
@@ -409,7 +409,7 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
             </div>
           ) : (
             <div className="rg-cartao">
-              <p className="rg-cartao-sub">As regiões de Portugal, do melhor lugar para o pior</p>
+              <p className="rg-cartao-sub">Regiões de Portugal, da melhor posição para a pior</p>
               <ol className="rg-lista-pt">
                 {[...doPT].sort((a, b) => a.lugar - b.lugar).map((x) => (
                   <li key={x.codigo}>
@@ -428,14 +428,14 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
             </div>
           )}
           <p className="rg-nota">
-            Fonte: <a href={ind.url}>Eurostat</a>, {ind.ano}. O lugar conta do melhor valor (1.º) para o pior, entre as regiões com valor publicado.
+            Fonte: <a href={ind.url}>Eurostat</a>, {ind.ano}. A posição é contada do melhor valor (1.º) para o pior, entre as regiões com valor publicado.
           </p>
         </div>
       </div>
 
       <section className="rg-retrato" aria-labelledby="rg-retrato">
-        <TituloSeccao id="rg-retrato" ler={<>Cada linha é um indicador e cada coluna uma região. O número é o lugar entre todas as regiões da União Europeia e a cor diz o mesmo: quanto mais escuro, mais perto dos melhores.</>}>O retrato das nove regiões</TituloSeccao>
-        <p className="rg-retrato-texto">O lugar de cada região de Portugal entre as regiões da UE, em cada indicador. Escolha um lugar para o ver no gráfico.</p>
+        <TituloSeccao id="rg-retrato" ler={<>Cada linha é um indicador e cada coluna uma região. O número é a posição entre todas as regiões da União Europeia. A cor representa a mesma informação: quanto mais escura, melhor a posição.</>}>Posição das nove regiões em cada indicador</TituloSeccao>
+        <p className="rg-retrato-texto">Posição de cada região de Portugal entre as regiões da UE, em cada indicador. Escolha um valor para o ver no gráfico.</p>
         <div className="rg-tabela-caixa">
           <table className="rg-tabela">
             <thead>

@@ -20,21 +20,21 @@ export function Prazo() {
   const meses = useMemo(() => { const a = new Date(base); return Array.from({ length: 7 }, (_, m) => { const x = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + m, 1)); return { x, n: new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(), s: (x.getUTCDay() + 6) % 7 }; }); }, [base]);
   return (
     <section className="esp-prazo" data-fundo="ceu" aria-labelledby="esp-lei">
-      <TituloSeccao id="esp-lei" fonte="Portaria n.º 153/2017, na redação em vigor, e Entidade Reguladora da Saúde">Quanto se pode esperar<Info sobre="os prazos"><Ler>Escolha o cuidado, a doença e a prioridade. No calendário, os dias a azul são o prazo que a lei dá a contar de hoje, e o vermelho é o último. O dia com contorno é quando metade das pessoas já foi atendida.</Ler>São os tempos máximos de resposta garantidos no SNS, em dias seguidos, fixados na Portaria n.º 153/2017, de 4 de maio, com as mudanças que a Portaria n.º 137/2026/1 fez em abril de 2026. Na consulta, contam a partir do pedido do médico. A prioridade é decidida pelo hospital. Os dias que metade das pessoas esperou são a mediana das consultas e cirurgias feitas no primeiro semestre de 2026, calculada pela Entidade Reguladora da Saúde.</Info></TituloSeccao>
+      <TituloSeccao id="esp-lei" fonte="Portaria n.º 153/2017, na redação em vigor, e Entidade Reguladora da Saúde">Tempos máximos de espera<Info sobre="os prazos"><Ler>Escolha o cuidado, a doença e a prioridade. No calendário, os dias a azul são o prazo legal a contar de hoje e o vermelho é o último dia. O dia com contorno corresponde ao tempo mediano de espera: metade das pessoas esperou menos.</Ler>São os tempos máximos de resposta garantidos no SNS, em dias seguidos, fixados na Portaria n.º 153/2017, de 4 de maio, com as alterações da Portaria n.º 137/2026/1, de abril de 2026. Na consulta, contam a partir do pedido do médico. A prioridade é decidida pelo hospital. O tempo mediano é o das consultas e cirurgias feitas no primeiro semestre de 2026, calculada pela Entidade Reguladora da Saúde.</Info></TituloSeccao>
       <div className="esp-lei">
         <div className="esp-lei-lado">
           <Seletor legenda="Cuidado" valor={c} onMudar={(v) => setC(v as Cuidado)} opcoes={[{ valor: "consulta", rotulo: "Primeira consulta" }, { valor: "cirurgia", rotulo: "Cirurgia" }]} />
           <Seletor legenda="Doença" valor={d} onMudar={(v) => setD(v as Doenca)} opcoes={DOENCAS.map((o) => ({ valor: o.k, rotulo: o.n, curto: o.k === "geral" ? "Outras" : undefined }))} />
           <Seletor legenda="Prioridade" valor={String(i)} onMudar={(v) => setP(Number(v))} opcoes={op.map(([n], k) => ({ valor: String(k), rotulo: n }))} />
-          <p className="esp-dias" aria-live="polite"><b><Rolo texto={String(dias)} sempre /></b><span>dias no máximo. Para um pedido feito hoje, o prazo acaba a <strong>{fim.getUTCDate()} de {MES(fim)} de {fim.getUTCFullYear()}</strong>.</span></p>
-          <p className="esp-medida" data-tarde={tarde || undefined}>No primeiro semestre de 2026, metade das pessoas nesta situação esperou <b>{num(med, med % 1 ? 1 : 0)} dias</b> ou mais{tarde ? ", para lá do prazo." : "."}</p>
+          <p className="esp-dias" aria-live="polite"><b><Rolo texto={String(dias)} sempre /></b><span>dias no máximo. Para um pedido feito hoje, o prazo termina a <strong>{fim.getUTCDate()} de {MES(fim)} de {fim.getUTCFullYear()}</strong>.</span></p>
+          <p className="esp-medida" data-tarde={tarde || undefined}>No primeiro semestre de 2026, metade das pessoas nesta situação esperou <b>{num(med, med % 1 ? 1 : 0)} dias</b> ou mais{tarde ? ", acima do prazo." : "."}</p>
         </div>
         <div className="esp-calendario" aria-hidden="true">
           {meses.map(({ x, n, s }, m) => (
             <div key={m} className="esp-mes"><h3>{MES(x)}</h3><div>{LETRAS.map((l, k) => <em key={k}>{l}</em>)}
               {Array.from({ length: n }, (_, k) => { const q = Math.round((x.getTime() + k * DIA_MS - base) / DIA_MS); return <i key={k} style={k === 0 ? { gridColumnStart: s + 1 } : undefined} data-e={q < 0 ? "antes" : q === 0 ? "hoje" : q < dias ? "dentro" : q === dias ? "fim" : undefined} data-meio={q === meio || undefined}>{k + 1}</i>; })}</div></div>
           ))}
-          <p><span><i data-e="hoje" />Hoje</span><span><i data-e="dentro" />Dentro do prazo</span><span><i data-e="fim" />Último dia</span><span><i data-meio />Dia em que metade já foi atendida</span></p>
+          <p><span><i data-e="hoje" />Hoje</span><span><i data-e="dentro" />Dentro do prazo</span><span><i data-e="fim" />Último dia</span><span><i data-meio />Tempo mediano de espera</span></p>
         </div>
       </div>
     </section>

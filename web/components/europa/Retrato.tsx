@@ -37,9 +37,9 @@ export function Retrato({ pontos, temas = DA_EUROPA, mundo = false }: {
     <div className="ret">
       <div className="ret-topo">
         {comAntes && <div data-sem-imagem=""><Seletor legenda="Ver" valor={antes ? "antes" : "agora"} opcoes={[{ valor: "agora", rotulo: "Hoje" }, { valor: "antes", rotulo: "Há dez anos" }]} onMudar={(v) => setAntes(v === "antes")} /></div>}
-        <p className="ret-leitura" aria-live="polite">{a ? <><b>{a.nome}</b>: {a.lugar}.º lugar em {a.de}{a.antes && a.antes.lugar !== a.lugar && <>, era o {a.antes.lugar}.º em {a.antes.de} há dez anos</>}{a.antes && a.antes.lugar === a.lugar && <>, o mesmo de há dez anos</>}</> : "Passe por um ponto ou toque nele para ver o indicador."}</p>
+        <p className="ret-leitura" aria-live="polite">{a ? <><b>{a.nome}</b>: {a.lugar}.º lugar em {a.de}{a.antes && a.antes.lugar !== a.lugar && <>, era o {a.antes.lugar}.º em {a.antes.de} há dez anos</>}{a.antes && a.antes.lugar === a.lugar && <>, a mesma posição de há dez anos</>}</> : "Passe o rato ou toque num ponto para ver o indicador."}</p>
       </div>
-      <div className="ret-eixo" aria-hidden="true"><span>Entre os piores</span><span>A meio</span><span>Entre os melhores</span></div>
+      <div className="ret-eixo" aria-hidden="true"><span>Entre os piores</span><span>Posição intermédia</span><span>Entre os melhores</span></div>
       <ul>
         {linhas.map((l) => (
           <li key={l.t.id}>

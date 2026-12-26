@@ -11,7 +11,7 @@ const pctTxt = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 10
 const PARTES = [
   { chave: "no_prazo", rotulo: "Respondidas no prazo" },
   { chave: "fora_do_prazo", rotulo: "Respondidas fora do prazo" },
-  { chave: "sem_resposta", rotulo: "Sem resposta, prazo passado" },
+  { chave: "sem_resposta", rotulo: "Sem resposta, com o prazo ultrapassado" },
   { chave: "a_correr", rotulo: "Ainda no prazo" },
 ] as const;
 
@@ -45,11 +45,11 @@ export function PerguntasAoGoverno({ e, grupos }: { e: Escrutinio["perguntas"]; 
         {e.areas.map((a) => <li key={a.area}><Anel a={a} /><span><b>{a.area}</b><small>{n(a.recebidas)} {a.recebidas === 1 ? "pergunta" : "perguntas"}, {n(a.sem_resposta)} sem resposta</small></span></li>)}
       </ul>
       <p className="parlamento-nota">
-        O número no centro é a parte das perguntas respondidas no prazo, entre as que já ultrapassaram o prazo de {e.prazo} dias
+        O número no centro é a percentagem de perguntas respondidas no prazo, entre as que já ultrapassaram o prazo de {e.prazo} dias
         (ou o prazo prorrogado). Os ministérios aparecem com os nomes atuais.
       </p>
       <div className="perguntas-grupos">
-        <h3>Quem pergunta</h3>
+        <h3>Perguntas por grupo parlamentar</h3>
         <ul className="pg-bolhas">
           {linhasGrupos.map((g) => (
             <li key={g.sigla} data-gp={g.sigla} title={g.nome}>
@@ -59,7 +59,7 @@ export function PerguntasAoGoverno({ e, grupos }: { e: Escrutinio["perguntas"]; 
             </li>
           ))}
         </ul>
-        <p className="parlamento-nota">Uma pergunta assinada por deputados de mais de um grupo conta para cada um deles.</p>
+        <p className="parlamento-nota">Uma pergunta assinada por deputados de mais de um grupo é contada em cada um deles.</p>
       </div>
     </div>
   );
@@ -86,7 +86,7 @@ export function Peticoes({ e }: { e: Escrutinio["peticoes"] }) {
           </div>
         ))}
       </div>
-      <h3 className="peticoes-titulo">As mais assinadas</h3>
+      <h3 className="peticoes-titulo">Petições com mais assinaturas</h3>
       <ol className="peticoes-lista">
         {e.mais_assinadas.slice(0, 10).map((p) => (
           <li key={p.nr}>

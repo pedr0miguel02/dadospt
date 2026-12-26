@@ -31,8 +31,8 @@ export function FundosConcelho({ codigo }: { codigo: string }) {
   const max = Math.max(f.prr?.aprovado ?? 0, f.pt2030?.aprovado ?? 0, 1);
   return (
     <section className="ct-camara fu-concelho" aria-labelledby="fu-concelho-titulo">
-      <TituloSeccao base="" id="fu-concelho-titulo" ler={<>A barra toda é o dinheiro aprovado para projetos no concelho. A parte escura é a que já foi paga.</>}>Fundos europeus no concelho</TituloSeccao>
-      <p className="ele-nota">O montante aprovado e, na parte mais escura da barra, o que já foi pago.</p>
+      <TituloSeccao base="" id="fu-concelho-titulo" ler={<>A barra completa é o montante aprovado para projetos no concelho. A parte escura é o montante já pago.</>}>Fundos europeus no concelho</TituloSeccao>
+      <p className="ele-nota">Montante aprovado e, na parte escura da barra, montante já pago.</p>
       <ul className="fu-cc-lista">
         {f.prr && <Linha nome="Plano de Recuperação e Resiliência" aprovado={f.prr.aprovado} pago={f.prr.pago} contagem={`${n(f.prr.projetos)} projetos, até ${dataLonga(d.prr.data)}`} max={max} />}
         {f.pt2030 && <Linha nome="Portugal 2030" aprovado={f.pt2030.aprovado} pago={f.pt2030.pago} contagem={`${n(f.pt2030.operacoes)} operações, fundo europeu até ${dataLonga(d.pt2030.data)}`} max={max} />}

@@ -58,8 +58,8 @@ export const cartaoHistoria = (h: Historia): CartaoPartilha => ({ ...cartaoCena(
 export function cartaoHistorias(lista_: Historia[]): CartaoPartilha | null {
   if (!lista_.length) return null;
   return {
-    titulo: "Histórias contadas com os números de Portugal",
-    subtitulo: `${lista_.length} histórias em gráficos, passo a passo, feitas só com dados oficiais.`,
+    titulo: "Histórias com dados sobre Portugal",
+    subtitulo: `${lista_.length} histórias em gráficos, com dados oficiais.`,
     fonte: "Fontes: as de cada história, indicadas no fim de cada uma",
     endereco: "lusometro.pt/historias",
     ficheiro: "historias",
@@ -88,7 +88,7 @@ export function cartaoMaquina(inds: IndicadorMaquina[]): CartaoPartilha | null {
   if (itens.length < 3) return null;
   const fontes = [...new Set(escolhidos.slice(0, 6).map((i) => lerSerie(i.id)?.fonte.entidade).filter((x): x is string => !!x))];
   return {
-    titulo: "Portugal ontem e hoje",
+    titulo: "Portugal desde 1960",
     subtitulo: "O valor mais recente de alguns indicadores e o do primeiro ano com dados, com a linha de todos os anos pelo meio.",
     fonte: `${fontes.length > 1 ? "Fontes" : "Fonte"}: ${lista(fontes)}`,
     endereco: "lusometro.pt/maquina-do-tempo",
@@ -101,8 +101,8 @@ export function cartaoMaquina(inds: IndicadorMaquina[]): CartaoPartilha | null {
 export function cartaoAcha(ps: { pergunta: string; quando?: string }[]): CartaoPartilha | null {
   if (ps.length < 3) return null;
   return {
-    titulo: "Acha que sabe? Os números de Portugal",
-    subtitulo: "Dez perguntas tiradas à sorte, com a resposta oficial depois de cada palpite. Quantos pontos faz?",
+    titulo: "Teste de conhecimentos sobre Portugal",
+    subtitulo: "Dez perguntas aleatórias, com a resposta oficial depois de cada uma.",
     fonte: "Fontes: as de cada pergunta, indicadas na resposta",
     endereco: "lusometro.pt/acha-que-sabe",
     ficheiro: "acha-que-sabe",
@@ -118,7 +118,7 @@ export function cartaoAno(a: Ano): CartaoPartilha {
   ];
   return {
     titulo: `${a.ano} em números`,
-    subtitulo: `O ano em Portugal nos dados oficiais${a.completo ? "" : `, até ${a.ate}`}: quantos valores foram publicados e os máximos e mínimos de sempre.`,
+    subtitulo: `O ano em Portugal nos dados oficiais${a.completo ? "" : `, até ${a.ate}`}: número de valores publicados e máximos e mínimos das séries.`,
     fonte: "Fontes: as de cada indicador (INE, Eurostat, Banco de Portugal e outras entidades oficiais)",
     endereco: `lusometro.pt/ano/${a.ano}`,
     ficheiro: `ano-${a.ano}`,
@@ -142,7 +142,7 @@ export function cartaoInfograficos(): CartaoPartilha | null {
   if (itens.length < 3) return null;
   return {
     titulo: "Portugal em infográficos",
-    subtitulo: "Os números principais do país, desenhados a partir dos dados oficiais mais recentes.",
+    subtitulo: "Principais indicadores do país representados com ilustrações.",
     fonte: `${fontes.length > 1 ? "Fontes" : "Fonte"}: ${lista(fontes)}`,
     endereco: "lusometro.pt/infograficos",
     ficheiro: "infograficos",
@@ -155,8 +155,8 @@ export function cartaoInicio(principais: Resumo[]): CartaoPartilha | null {
   if (principais.length < 3) return null;
   const fontes = [...new Set(principais.flatMap((r) => r.fonte.split(/\s*\/\s*/)))];
   return {
-    titulo: "Portugal em seis números",
-    subtitulo: "Os indicadores principais do país, com o último valor oficial, a variação e a linha dos últimos dez anos.",
+    titulo: "Portugal em seis indicadores",
+    subtitulo: "Principais indicadores do país, com o último valor oficial, a variação e a evolução dos últimos dez anos.",
     fonte: `Fontes: ${lista(fontes)}`,
     endereco: "lusometro.pt",
     ficheiro: "portugal-em-seis-numeros",
@@ -172,8 +172,8 @@ export function cartaoFontes(): CartaoPartilha | null {
   const top = porFonte.slice(0, 10);
   const resto = porFonte.slice(10).reduce((s, f) => s + f.n, 0);
   return {
-    titulo: "De onde vêm os números do Lusómetro",
-    subtitulo: `${n0(n.indicadores)} indicadores, todos de fontes oficiais. Quantos vêm de cada entidade.`,
+    titulo: "Fontes dos dados do Lusómetro",
+    subtitulo: `${n0(n.indicadores)} indicadores de fontes oficiais, por entidade.`,
     fonte: "Fonte: Lusómetro, contagem dos indicadores por fonte",
     endereco: "lusometro.pt/fontes",
     ficheiro: "fontes",
@@ -188,7 +188,7 @@ export function cartaoFontes(): CartaoPartilha | null {
   };
 }
 
-/** O glossário: alguns termos e o que querem dizer. */
+/** O glossário: alguns termos e o que significam. */
 export function cartaoGlossario(termos: { id: string; termo: string; texto: string }[]): CartaoPartilha | null {
   const PREFERIDOS = ["pib", "inflacao", "ppc", "mediana", "euribor", "taxa-de-desemprego", "ajustado-de-sazonalidade", "variacao-homologa"];
   const porId = new Map(termos.map((t) => [t.id, t]));
@@ -200,8 +200,8 @@ export function cartaoGlossario(termos: { id: string; termo: string; texto: stri
     return frase.length > 150 ? `${frase.slice(0, 147).trimEnd()}…` : frase;
   };
   return {
-    titulo: "O que querem dizer os números",
-    subtitulo: `${termos.length} termos explicados em português simples, do PIB à Euribor.`,
+    titulo: "Glossário do Lusómetro",
+    subtitulo: `${termos.length} termos explicados em linguagem simples, do PIB à Euribor.`,
     fonte: "Fonte: Lusómetro, glossário",
     endereco: "lusometro.pt/glossario",
     ficheiro: "glossario",
@@ -213,7 +213,7 @@ export function cartaoFaq(): CartaoPartilha {
   const todas = FAQ.flatMap((c) => c.perguntas);
   return {
     titulo: "Perguntas frequentes sobre o Lusómetro",
-    subtitulo: `As respostas a ${todas.length} perguntas sobre os dados, as fontes e o site.`,
+    subtitulo: `Respostas a ${todas.length} perguntas sobre os dados, as fontes e o site.`,
     fonte: "Fonte: Lusómetro",
     endereco: "lusometro.pt/faq",
     ficheiro: "perguntas-frequentes",
@@ -225,8 +225,8 @@ export function cartaoFaq(): CartaoPartilha {
 export function cartaoSobre(): CartaoPartilha {
   const n = numerosCompletos();
   return {
-    titulo: "O Lusómetro em números",
-    subtitulo: "Os dados oficiais sobre Portugal num só sítio, atualizados todos os dias, sem estimativas próprias.",
+    titulo: "Dados do Lusómetro",
+    subtitulo: "Dados oficiais sobre Portugal num só site, atualizados todos os dias, sem estimativas próprias.",
     fonte: "Fonte: Lusómetro",
     endereco: "lusometro.pt/sobre",
     ficheiro: "sobre-o-lusometro",
@@ -238,7 +238,7 @@ export function cartaoSobre(): CartaoPartilha {
         { rotulo: "Valores oficiais", valor: n0(n.valores), detalhe: "Guardados nas séries do site" },
         { rotulo: "Fontes", valor: n0(FONTES_OFICIAIS.length), detalhe: "INE, Eurostat, Banco de Portugal e outras entidades oficiais" },
         { rotulo: "Temas", valor: n0(TEMAS.length), detalhe: `Da ${TEMAS[0].nome.toLowerCase()} à ${TEMAS[TEMAS.length - 1].nome.toLowerCase()}` },
-        ...(n.desde ? [{ rotulo: "Desde", valor: n.desde, detalhe: n.desdeIndicador ? `O valor mais antigo: ${n.desdeIndicador.nome.toLowerCase()}` : undefined }] : []),
+        ...(n.desde ? [{ rotulo: "Desde", valor: n.desde, detalhe: n.desdeIndicador ? `Valor mais antigo: ${n.desdeIndicador.nome.toLowerCase()}` : undefined }] : []),
       ],
     },
   };
@@ -247,8 +247,8 @@ export function cartaoSobre(): CartaoPartilha {
 /** Os simuladores: a lista, com o que cada um faz. */
 export function cartaoSimuladores(menu: { nome: string; resumo?: string }[]): CartaoPartilha {
   return {
-    titulo: "Os simuladores do Lusómetro",
-    subtitulo: `${menu.length} simuladores para fazer contas à vida: salário, IRS, crédito, rendas, impostos e mais.`,
+    titulo: "Simuladores do Lusómetro",
+    subtitulo: `${menu.length} simuladores: salário, IRS, crédito, rendas, impostos e outros.`,
     fonte: "Fontes: as de cada simulador, indicadas na sua página",
     endereco: "lusometro.pt/simuladores",
     ficheiro: "simuladores",

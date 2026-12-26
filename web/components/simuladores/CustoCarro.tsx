@@ -116,13 +116,13 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
       partes: [
         {
           tipo: "manchete",
-          rotulo: "Ter este carro custa, por ano",
+          rotulo: "Custo anual do automóvel",
           valor: numero(total, 0),
           sufixo: "€",
           frase: `**${euros(total / 12)}** por mês.`,
-          lado: km ? [{ rotulo: "Cada quilómetro custa", valor: numero(porKm, 2), sufixo: "€/km" }, { rotulo: "Quilómetros por ano", valor: numero(km, 0), sufixo: "km" }] : undefined,
+          lado: km ? [{ rotulo: "Custo por quilómetro", valor: numero(porKm, 2), sufixo: "€/km" }, { rotulo: "Quilómetros por ano", valor: numero(km, 0), sufixo: "km" }] : undefined,
         },
-        { tipo: "fatias", titulo: "Para onde vai o dinheiro do carro num ano", partes: fatiasDe(partes, total) },
+        { tipo: "fatias", titulo: "Distribuição do custo anual do automóvel", partes: fatiasDe(partes, total) },
       ],
     },
   }));
@@ -133,12 +133,12 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
 
   return (
     <>
-      <section className="sim-painel" aria-label="Simulador do custo de ter carro">
+      <section className="sim-painel" aria-label="Simulador do custo anual do automóvel">
         <div className="sim-campos">
           <Seletor legenda="O carro anda a" opcoes={ENERGIAS} valor={energia} onMudar={(v) => setEnergia(v as Energia)} />
           <div className="sim-linha">
             <CampoValor rotulo="Consumo" valor={consumo} onMudar={setConsumo} unidade={unidadeConsumo} casas={1} maximo={100}
-              info="O consumo médio do carro. Está no computador de bordo ou na ficha técnica (o valor real costuma ser um pouco mais alto)." />
+              info="O consumo médio do carro. Está no computador de bordo ou na ficha técnica (o valor real é habitualmente um pouco mais alto)." />
             <CampoValor rotulo="Quilómetros por ano" valor={km} onMudar={setKm} unidade="km" casas={0} maximo={500000} />
           </div>
           {energia === "eletrico" ? (
@@ -148,7 +148,7 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
             <>
               <Seletor
                 legenda="Preço do combustível"
-                opcoes={[...(medios[energia] ? [{ valor: "medio", rotulo: "Média" }] : []), { valor: "concelho", rotulo: "Concelho" }, { valor: "escrito", rotulo: "Escrevo eu" }]}
+                opcoes={[...(medios[energia] ? [{ valor: "medio", rotulo: "Média" }] : []), { valor: "concelho", rotulo: "Concelho" }, { valor: "escrito", rotulo: "Indicar o preço" }]}
                 valor={fontePreco}
                 onMudar={(v) => setFontePreco(v as "medio" | "concelho" | "escrito")}
               />
@@ -217,18 +217,17 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
         <div className="sim-resultado" aria-live="polite">
           <PartilharResultado />
           <div className="sim-fixo">
-          <p className="sim-frase">Ter este carro custa, por ano</p>
+          <p className="sim-frase">Custo anual do automóvel</p>
           <p className="sim-grande"><span className="numero">{numero(animado, 0)}</span><span className="unidade">€</span></p>
           <p className="sim-grande-nota">
             {euros(total / 12)} por mês.{" "}
-            <Info sobre="o que não entra">
-              Não entram a desvalorização do carro, o que se paga no início (a entrada, o imposto sobre veículos) nem as multas. O seguro, a
-              manutenção e os outros custos são os que escrever: não há dados oficiais com o preço de cada um.
+            <Info sobre="os custos não incluídos">
+              O cálculo não inclui a desvalorização do carro, os valores pagos no início (a entrada e o imposto sobre veículos) nem as multas. O seguro, a manutenção e os outros custos são os valores que indicar, porque não existem dados oficiais com o preço de cada um.
             </Info>
           </p>
           {km ? (
             <div className="sim-por-km">
-              <span className="sim-rotulo">Cada quilómetro custa</span>
+              <span className="sim-rotulo">Custo por quilómetro</span>
               <span className="sim-por-km-valor">
                 <ContaQuilometros valor={porKm} />
                 <span className="sim-por-km-unidade">€/km</span>
@@ -244,8 +243,8 @@ export function SimuladorCustoCarro({ medios, concelhos }: { medios: Partial<Rec
 
       {total > 0 && (
         <section className="sim-secao" aria-labelledby="sim-destino-carro">
-          <h2 id="sim-destino-carro">Para onde vai o dinheiro do carro<Info rotulo="Como se lê este gráfico"><Ler>A barra é tudo o que se gasta com o carro num ano e cada cor é uma despesa. Quanto mais comprida, mais pesa.</Ler></Info></h2>
-          <p className="sim-sub">Os {euros(total)} de um ano, por despesa.</p>
+          <h2 id="sim-destino-carro">Distribuição do custo anual<Info rotulo="Como se lê este gráfico"><Ler>A barra é o custo anual do automóvel e cada cor é uma despesa, com um comprimento proporcional ao valor.</Ler></Info></h2>
+          <p className="sim-sub">Os {euros(total)} por ano, por tipo de despesa.</p>
           <Fatias partes={partes} total={total} />
           {energiaAno > 0 && km ? (
             <p className="sim-sub">

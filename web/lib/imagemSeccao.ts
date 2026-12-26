@@ -163,6 +163,12 @@ function inteiros(o: ImagemSeccao, margem: number): [number, number][] {
   return [...o.alvo.querySelectorAll("[data-inteiro]")].map((e) => { const r = e.getBoundingClientRect(); return [r.top - topo, r.bottom - topo]; });
 }
 
+/** As linhas de uma lista ou de uma tabela também não se partem (o nome numa coluna e a barra na outra). As muito altas podem partir‑se. */
+function linhasInteiras(o: ImagemSeccao, margem: number, altura: number): [number, number][] {
+  const topo = o.alvo.getBoundingClientRect().top + margem;
+  return [...o.alvo.querySelectorAll("li, tr, dl > div")].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0 && r.height < altura * 0.3).map((r) => [r.top - topo + 3, r.bottom - topo - 3]);
+}
+
 /** A imagem final (sem contar os píxeis), para um desenho de w × h já à escala da imagem. */
 const larguraDaImagem = (w: number) => Math.round(Math.min(LARGURA_IMAGEM, Math.max(LARGURA_MINIMA, w + 2 * DENTRO + 80)));
 const alturaDaImagem = (h: number) => h + 2 * DENTRO + MOLDURA;
@@ -218,9 +224,10 @@ export async function desenharSeccao(o: ImagemSeccao): Promise<Blob> {
   // Muito alta: em colunas (os pedaços, em px do ecrã × f)
   const fins = altura / largura >= 1.6 ? fimDosSubtitulos(o, (r.y + captura.vao) / escalaCaptura) : [];
   const blocos = inteiros(o, (r.y + captura.vao) / escalaCaptura);
+  const linhas = altura / largura >= 1.2 ? linhasInteiras(o, (r.y + captura.vao) / escalaCaptura, altura) : [];
   const alta = altura / largura >= (blocos.length ? 1.2 : 1.6);
   const pedacos = emColunas(largura * f, altura * f,
-    alta ? cortesPossiveis(captura.canvas, r, escalaCaptura).filter((y) => !fins.some((s) => y > s - 8 && y < s + 24) && !blocos.some(([a, b]) => y > a && y < b)).map((y) => y * f) : [], blocos.length ? 0.45 : 0.3);
+    alta ? cortesPossiveis(captura.canvas, r, escalaCaptura).filter((y) => !fins.some((s) => y > s - 8 && y < s + 24) && ![...blocos, ...linhas].some(([a, b]) => y > a && y < b)).map((y) => y * f) : [], blocos.length ? 0.45 : 0.3);
   const k = pedacos.length;
   const wColuna = largura * f;
   const total = k * wColuna + (k - 1) * ESPACO_COLUNAS;

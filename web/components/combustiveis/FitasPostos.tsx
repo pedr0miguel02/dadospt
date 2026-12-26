@@ -62,7 +62,7 @@ export function FitasPostos({ postos, comb, nomeComb, classe }: { postos: Posto[
     <div className="fp" ref={caixa}>
       <div className="fp-topo">
         <Seletor legenda="Por" valor={por} opcoes={[{ valor: "distrito", rotulo: "Distrito" }, { valor: "marca", rotulo: "Marca" }]} onMudar={(v) => { setPor(v as "distrito" | "marca"); setSobre(null); }} />
-        <p className="mc-quadro" aria-live="polite">{sobre ? <><b>{sobre.p.n}</b><span>{e3(sobre.p.p[comb][0])}, {sobre.p.mun}</span></> : <span>Cada ponto é um posto com {nomeComb.toLowerCase()}. O traço está no posto do meio: metade vende mais barato, metade mais caro.</span>}</p>
+        <p className="mc-quadro" aria-live="polite">{sobre ? <><b>{sobre.p.n}</b><span>{e3(sobre.p.p[comb][0])}, {sobre.p.mun}</span></> : <span>Cada ponto é um posto com {nomeComb.toLowerCase()}. O traço é a mediana: metade dos postos tem um preço mais baixo e metade um preço mais alto.</span>}</p>
       </div>
       <div className="fp-campo" style={{ height: H }}
         onPointerMove={(ev) => {

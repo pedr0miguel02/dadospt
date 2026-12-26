@@ -284,7 +284,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
         aoMudar={setDia} aoPegar={parar} />
 
       <section className="dm-regua-seccao" aria-labelledby="dm-regua">
-        <h2 id="dm-regua" className="sr-only">A régua do tempo desde 1974<Info rotulo="Como se lê este gráfico"><Ler>O tempo corre da esquerda para a direita. Em cima estão os Presidentes, a seguir os governos, com a cor do partido, e em baixo a Assembleia: quanto mais larga a faixa de uma cor, mais deputados tinha esse partido.</Ler></Info></h2>
+        <h2 id="dm-regua" className="sr-only">Linha do tempo desde 1974<Info rotulo="Como se lê este gráfico"><Ler>O tempo corre da esquerda para a direita. Em cima estão os Presidentes, a seguir os governos, com a cor do partido, e em baixo a Assembleia: quanto mais larga a faixa de uma cor, mais deputados tinha esse partido.</Ler></Info></h2>
         <div className="dm-controlos">
           <button type="button" className="dm-tocar" aria-pressed={aTocar} onClick={tocar}>
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
@@ -293,8 +293,8 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
             <span>{aTocar ? "Pausar" : dia >= total - 1 ? "Ver desde 1974" : "Continuar"}</span>
           </button>
           <button type="button" className="dm-depressa" aria-pressed={depressa} onClick={() => setDepressa((x) => !x)}
-            title="Passar os acontecimentos mais depressa">2×</button>
-          <div className="dm-passos" role="group" aria-label="Andar um acontecimento de cada vez">
+            title="Avançar mais depressa">2×</button>
+          <div className="dm-passos" role="group" aria-label="Avançar um acontecimento de cada vez">
             <button type="button" onClick={() => passo(-1)} disabled={!anterior} aria-label="Acontecimento anterior"
               title={anterior ? `Acontecimento anterior: ${dataLonga(anterior.data)}` : undefined}>
               <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>
@@ -329,7 +329,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
         </ul>
       </section>
 
-        <dl className="dm-contas" aria-label="As contas até ao dia escolhido">
+        <dl className="dm-contas" aria-label="Totais até ao dia escolhido">
           <div><dt>Governos</dt><dd>{contas.governos}</dd></div>
           <div><dt>Primeiros-ministros</dt><dd>{contas.pms}</dd></div>
           <div><dt>Presidentes da República</dt><dd>{contas.presidentes}</dd></div>
@@ -342,7 +342,7 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
           </div>
         </dl>
 
-      <section className="dm-retrato" aria-label="Quem estava em funções no dia escolhido">
+      <section className="dm-retrato" aria-label="Titulares dos cargos no dia escolhido">
           <dl className="dm-cargos">
           <div>
             <dt>Presidente da República</dt>
@@ -396,8 +396,8 @@ export function Democracia({ d }: { d: DadosDemocracia }) {
 
       <section className="parlamento-seccao" aria-labelledby="dm-pms">
         <TituloSeccao id="dm-pms">
-          Quem chefiou o Governo
-          <Info sobre="os primeiros-ministros"><Ler>Cada linha é uma pessoa e o tempo corre da esquerda para a direita. A barra são os anos em que chefiou o Governo, com a cor do partido; o número à direita são os dias que lá esteve.</Ler>Uma linha por primeiro-ministro, pela ordem em que chegou ao cargo, com os seus governos na mesma régua do tempo. À
+          Primeiros-ministros desde 1974
+          <Info sobre="os primeiros-ministros"><Ler>Cada linha é uma pessoa e o tempo corre da esquerda para a direita. A barra corresponde ao período no cargo, com a cor do partido, e o número à direita é o total de dias.</Ler>Uma linha por primeiro-ministro, pela ordem em que chegou ao cargo, com os seus governos na mesma linha do tempo. À
             direita, os dias como primeiro-ministro até ao dia escolhido (a soma dos dias dos seus governos).
           </Info>
         </TituloSeccao>

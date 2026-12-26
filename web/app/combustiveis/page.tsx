@@ -21,7 +21,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Preços dos combustíveis em cada posto",
-  description: "O preço do gasóleo, da gasolina e do GPL em cada posto de abastecimento de Portugal continental, os mais baratos perto de si e em cada concelho, com os dados da Direção-Geral de Energia e Geologia.",
+  description: "Preço do gasóleo, da gasolina e do GPL em cada posto de abastecimento de Portugal continental, com os mais baratos em cada concelho. Dados da Direção-Geral de Energia e Geologia.",
   alternates: { canonical: "/combustiveis" },
 };
 
@@ -53,17 +53,14 @@ export default async function PaginaCombustiveis() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="combustiveis" tamanho={72} classe="tema-icone" />
-          <h1>Combustíveis, posto a posto</h1>
-          <p className="tema-resumo">
-            O preço do gasóleo, da gasolina e do GPL em {numero(d.postos.length, 0)} postos de abastecimento de Portugal continental, tal
-            como cada posto o comunica à Direção-Geral de Energia e Geologia. Veja os mais baratos perto de si ou num concelho.
-          </p>
+          <h1>Preços dos combustíveis</h1>
+          <p className="tema-resumo">Preço do gasóleo, da gasolina e do GPL em {numero(d.postos.length, 0)} postos de abastecimento de Portugal continental, comunicado por cada posto à Direção-Geral de Energia e Geologia.</p>
           <p className="cb-nota">
             Preços lidos a {dataHora(d.atualizado)}; cada um tem a data e a hora da sua última atualização.
             <Info sobre="os preços">
               Os preços são os que os postos comunicam ao portal da DGEG, que é a fonte oficial; a responsabilidade pela sua atualização é
-              dos postos, e um preço muito abaixo dos outros pode ser um engano do próprio posto. Por isso cada preço mostra a data em que
-              foi comunicado. Os Açores e a Madeira têm preços próprios, fixados pelos governos regionais, e não entram nesta lista.
+              dos postos, e um preço muito inferior aos restantes pode ser um erro do próprio posto. Por isso cada preço mostra a data em que
+              foi comunicado. Os Açores e a Madeira têm preços próprios, fixados pelos governos regionais, e não estão incluídos nesta lista.
             </Info>
           </p>
         </header>
@@ -72,9 +69,9 @@ export default async function PaginaCombustiveis() {
 
         {achados.length > 1 && (
           <section className="cb-analise" aria-labelledby="cb-analise">
-            <TituloSeccao id="cb-analise" base="cb-titulo">
-              O que os preços dizem
-              <Info sobre="esta análise">Frases escritas automaticamente a partir dos preços comunicados pelos postos nos últimos 30 dias, sempre com as mesmas regras. O preço do meio é o do posto que fica a meio da lista, do mais barato ao mais caro.</Info>
+            <TituloSeccao id="cb-analise" base="titulo-seccao cb-titulo">
+              Principais resultados
+              <Info sobre="esta análise">Textos gerados automaticamente a partir dos preços comunicados pelos postos nos últimos 30 dias, sempre com as mesmas regras. O preço mediano é o do posto que está a meio da lista, ordenada do mais barato ao mais caro.</Info>
             </TituloSeccao>
             <Analise itens={achados} />
           </section>
@@ -82,8 +79,7 @@ export default async function PaginaCombustiveis() {
 
         <p className="cb-fonte">
           Fonte: <a href={d.url} rel="noopener">{d.fonte}</a>. Preços em euros por litro, com IVA, como os postos os comunicam, com a data e a
-          hora da última atualização de cada um. Ver também o <Link href="/indicadores/preco-da-gasolina">preço da gasolina</Link> ao
-          longo dos anos.
+          hora da última atualização de cada um. Ver também o <Link href="/indicadores/preco-da-gasolina">preço da gasolina</Link> em cada ano.
         </p>
       </div>
     </Pagina>

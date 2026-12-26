@@ -68,7 +68,7 @@ export function analiseContas(codigo: string): Achado[] {
   // Recorde da despesa ou da receita
   const ds = naoNulos(d.total);
   const maiorD = ds.reduce((m, x) => (x.v > m.v ? x : m));
-  if (maiorD.a === ano) fora.push({ destaque: "Recorde", texto: `A despesa de ${ano} foi a **mais alta desde ${ds[0].a}**, a preços de cada ano: ${euros(maiorD.v)}. Em ${ds[0].a} tinha sido ${euros(ds[0].v)}.` });
+  if (maiorD.a === ano) fora.push({ destaque: "Recorde", texto: `A despesa de ${ano} foi a **mais alta desde ${ds[0].a}**, a preços de cada ano: ${euros(maiorD.v)}. Em ${ds[0].a} foi de ${euros(ds[0].v)}.` });
   else fora.push({ destaque: maiorD.a, texto: `O ano com **mais despesa** desde ${ds[0].a} foi ${maiorD.a}, com ${euros(maiorD.v)}, a preços desse ano. Em ${ano} foram ${euros(d.total[k]!)}.` });
 
   // Investimento e o tipo principal
@@ -78,7 +78,7 @@ export function analiseContas(codigo: string): Achado[] {
     const p = pesoDe(d, cap.valores[k]);
     fora.push({
       destaque: euros(cap.valores[k]!),
-      texto: `O **investimento** foi ${percentagem(p)} da despesa de ${ano}${todas ? "" : ` (${percentagem((cap.todas?.[k] ?? 0) / 10)} no conjunto das câmaras)`}. A maior parte foi para **${minuscula(topo.nome)}**: ${euros(topo.valores[k]!)}, ${percentagem((topo.valores[k]! / inv.total[k]!) * 100)} do total.`,
+      texto: `O **investimento** foi ${percentagem(p)} da despesa de ${ano}${todas ? "" : ` (${percentagem((cap.todas?.[k] ?? 0) / 10)} no conjunto das câmaras)`}. A maior parcela foi em **${minuscula(topo.nome)}**: ${euros(topo.valores[k]!)}, ${percentagem((topo.valores[k]! / inv.total[k]!) * 100)} do total.`,
     });
   }
 
@@ -86,7 +86,7 @@ export function analiseContas(codigo: string): Achado[] {
   if (!todas) {
     const difs = d.linhas.filter((l) => !l.nivel && l.valores[k] !== null && l.todas?.[k] != null && l.chave !== "investimento").map((l) => ({ l, p: pesoDe(d, l.valores[k]), t: l.todas![k]! / 10 }));
     const m = difs.sort((a, b) => Math.abs(b.p - b.t) - Math.abs(a.p - a.t))[0];
-    if (m && Math.abs(m.p - m.t) >= 2) fora.push({ destaque: percentagem(m.p), texto: `**${m.l.nome}** pesa ${m.p > m.t ? "mais" : "menos"} aqui do que no conjunto das câmaras: ${percentagem(m.p)} da despesa, contra ${percentagem(m.t)}.` });
+    if (m && Math.abs(m.p - m.t) >= 2) fora.push({ destaque: percentagem(m.p), texto: `A rubrica **${minuscula(m.l.nome)}** tem um peso ${m.p > m.t ? "superior" : "inferior"} ao do conjunto das câmaras: ${percentagem(m.p)} da despesa, em comparação com ${percentagem(m.t)}.` });
   }
 
   // Dívida
@@ -98,7 +98,7 @@ export function analiseContas(codigo: string): Achado[] {
     const usado = u.limite > 0 ? (u.relevante / u.limite) * 100 : null;
     fora.push({
       destaque: euros(u.total),
-      texto: `A **dívida total** ${s ? `${s.sentido < 0 ? "desce" : "sobe"} há ${s.anos} anos seguidos` : `${u.total >= div[div.length - 2].total ? "subiu" : "desceu"} em ${u.ano}`} e era de ${euros(u.total)} no fim de ${u.ano}.${usado !== null ? ` ${u.relevante > u.limite ? "Está **acima** do limite da lei" : `Usa ${percentagem(usado)} do limite da lei`}.` : ""}`,
+      texto: `A **dívida total** ${s ? `${s.sentido < 0 ? "desce" : "sobe"} há ${s.anos} anos seguidos` : `${u.total >= div[div.length - 2].total ? "subiu" : "desceu"} em ${u.ano}`} e era de ${euros(u.total)} no fim de ${u.ano}.${usado !== null ? ` ${u.relevante > u.limite ? "Está **acima** do limite legal" : `Corresponde a ${percentagem(usado)} do limite legal`}.` : ""}`,
     });
   }
 
@@ -119,7 +119,7 @@ export function analiseContas(codigo: string): Achado[] {
     const i = g.pmp.datas.indexOf(pmp.data);
     const outros = Object.values(g.pmp.municipios).map((v) => v[i]).filter((v): v is number => v !== null && v !== undefined);
     const maisLentas = outros.filter((v) => v > pmp.dias).length;
-    if (outros.length > 200) fora.push({ destaque: `${pmp.dias} ${pmp.dias === 1 ? "dia" : "dias"}`, texto: `É o **prazo médio para pagar** aos fornecedores no fim de ${pmp.data.slice(0, 4)}. ${maisLentas === 0 ? "Nenhuma câmara demorava mais." : `${maisLentas} ${maisLentas === 1 ? "câmara demorava" : "câmaras demoravam"} mais, entre ${outros.length}.`}` });
+    if (outros.length > 200) fora.push({ destaque: `${pmp.dias} ${pmp.dias === 1 ? "dia" : "dias"}`, texto: `É o **prazo médio para pagar** aos fornecedores no fim de ${pmp.data.slice(0, 4)}. ${maisLentas === 0 ? "É o prazo mais longo de todas as câmaras." : `${maisLentas} ${maisLentas === 1 ? "câmara demorava" : "câmaras demoravam"} mais, entre ${outros.length}.`}` });
   }
   return fora;
 }

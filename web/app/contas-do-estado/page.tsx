@@ -16,8 +16,8 @@ import "@/components/graficos/graficos.css";
 import "./contas-estado.css";
 
 export const metadata: Metadata = {
-  title: "Contas do Estado: de onde vem e para onde vai o dinheiro",
-  description: "Os impostos, as contribuições e as outras receitas do Estado e a despesa em saúde, educação, pensões e tudo o resto, ano a ano desde 1995, com a comparação entre os 27.",
+  title: "Contas do Estado: receitas e despesas desde 1995",
+  description: "Impostos, contribuições e outras receitas do Estado, e despesa em saúde, educação, pensões e outras funções, em cada ano desde 1995, com comparação entre os 27 países da União Europeia.",
   alternates: { canonical: "/contas-do-estado" },
 };
 
@@ -34,12 +34,10 @@ export default function ContasDoEstado() {
         <header className="tema-cabeca">
           <IconeTema tema="contas-do-estado" tamanho={72} classe="tema-icone" />
           <h1>Contas do Estado</h1>
-          <p className="tema-resumo">
-            De onde vem e para onde vai cada euro das administrações públicas, ano a ano desde {d.anos[0]}.
-            <Info sobre="estes valores">
-              O Estado é aqui o conjunto das administrações públicas: a administração central, as regiões, as autarquias e a Segurança Social, em contas nacionais. A despesa por função
-              segue a classificação internacional COFOG. «Outros impostos» são a diferença entre o total publicado e os impostos mostrados à parte. O total por função e o total da despesa
-              vêm de tabelas diferentes e podem diferir em algumas décimas por mil.
+          <p className="tema-resumo">Receitas e despesas das administrações públicas em cada ano desde {d.anos[0]}, por tipo de imposto e por função. <Info sobre="estes valores">
+              Nesta página, «Estado» é o conjunto das administrações públicas: a administração central, as regiões, as autarquias e a Segurança Social, em contas nacionais. A despesa por função
+              segue a classificação internacional COFOG. «Outros impostos» são a diferença entre o total publicado e os impostos apresentados em separado. O total por função e o total da despesa
+              são publicados em tabelas diferentes e podem ter diferenças muito pequenas.
             </Info>
           </p>
         </header>

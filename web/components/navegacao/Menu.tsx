@@ -121,7 +121,7 @@ export function MenuMovel({ areas }: { areas: Area[] }) {
         <nav aria-label="Menu do site">
           <Link href="/hoje" className="mnv-hoje" onClick={fechar} aria-current={caminho === "/hoje" ? "page" : undefined}>
             <IconeTema tema="hoje" tamanho={40} />
-            <span>Hoje<small>O dia em Portugal: o tempo, as leis e os números do dia</small></span>
+            <span>Hoje<small>O dia em Portugal: meteorologia, legislação e indicadores</small></span>
           </Link>
           {areas.map((a) => (
             <section key={a.id} data-aberta={area === a.id || undefined}>

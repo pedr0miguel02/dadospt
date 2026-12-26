@@ -49,8 +49,8 @@ function Mesa({ d, M, k, setK, quem, setQuem }: { d: DadosGovernos; M: string[];
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-mesa">
       <TituloSeccao id="gvn-mesa">
-        O Conselho de Ministros {k === M.length - 1 ? "desde" : "a"} {dia(x)}
-        <Info sobre="a mesa"><Ler>Cada lugar é um ministro ou uma ministra, e as caras (ou bolas) pequenas ao lado são os seus secretários de Estado. O aro é azul nos homens e cor de vinho nas mulheres. Quem não tem uma fotografia oficial que o site possa usar aparece com as iniciais. A barra pára em cada data em que o elenco mudou. Quem acabou de entrar tem um aro. Escolha uma pessoa para ver o percurso. O lugar à mesa é uma arrumação do Lusómetro, não o protocolo.</Ler></Info>
+        Conselho de Ministros {k === M.length - 1 ? "desde" : "a"} {dia(x)}
+        <Info sobre="a mesa"><Ler>Cada lugar é um ministro ou uma ministra e os círculos pequenos ao lado são os respetivos secretários de Estado. O contorno é azul para os homens e cor de vinho para as mulheres. As pessoas sem fotografia oficial disponível são identificadas pelas iniciais. A barra percorre as datas em que a composição mudou e as novas entradas têm um contorno adicional. Escolha uma pessoa para ver o seu percurso. A disposição na mesa é do Lusómetro e não corresponde ao protocolo.</Ler></Info>
       </TituloSeccao>
       <p className="gvn-conta"><span><b><Rolo texto={String(min.length)} sempre /></b> ministros</span><span><b><Rolo texto={String(se.length)} sempre /></b> secretários de Estado</span><span className="f"><b><Rolo texto={String(new Set(la.filter((m) => m.sexo === "F").map((m) => m.nome)).size)} sempre /></b> mulheres em {pessoasLa}</span><span className="gov">{g.nome}</span></p>
       <div ref={caixa} className={`gvn-mesa${pe ? " alta" : ""}`} style={{ height: H }}>
@@ -70,7 +70,7 @@ function Mesa({ d, M, k, setK, quem, setQuem }: { d: DadosGovernos; M: string[];
       </div>
       <Correr anos={M.map((y) => y.slice(0, 4))} k={k} setK={setK} ms={1300} rotulo="Data" />
       <p className="gvn-muda" aria-live="polite">
-        <b>{dia(x)}.</b> {posse ? `Toma posse o ${g.nome}, com ${min.length} ministros.` : entram.length || saem.length ? ([[entram.filter((m) => tipoDe(m) === 0), "Entra", "Entram"], [entram.filter((m) => tipoDe(m) === 2), "Passa de secretário de Estado a ministro:", "Passam de secretários de Estado a ministros:"], [entram.filter((m) => tipoDe(m) === 1), "Muda ou acumula:", "Mudam ou acumulam:"], [saem, "Sai", "Saem"]] as const).filter(([l]) => l.length).map(([l, um, dois]) => `${l.length === 1 ? um : dois} ${l.map((m) => `${m.nome} (${m.cargo})`).join("; ")}.`).join(" ") : seE.length ? `Só mudam secretários de Estado. ${seE.length === 1 ? "Toma posse" : "Tomam posse"} ${seE.length > 4 ? `${seE.length} pessoas` : seE.map((m) => `${m.nome} (${m.cargo})`).join(", ").replace(/, ([^,]*)$/, seE.length > 1 ? " e $1" : ", $1")}.` : `Só saem secretários de Estado${seS.length > 0 && seS.length < 5 ? `: ${seS.map((m) => `${m.nome} (${m.cargo})`).join("; ")}` : ""}.`}
+        <b>{dia(x)}.</b> {posse ? `Toma posse o ${g.nome}, com ${min.length} ministros.` : entram.length || saem.length ? ([[entram.filter((m) => tipoDe(m) === 0), "Entra", "Entram"], [entram.filter((m) => tipoDe(m) === 2), "Passa de secretário de Estado a ministro:", "Passam de secretários de Estado a ministros:"], [entram.filter((m) => tipoDe(m) === 1), "Muda ou acumula:", "Mudam ou acumulam:"], [saem, "Sai", "Saem"]] as const).filter(([l]) => l.length).map(([l, um, dois]) => `${l.length === 1 ? um : dois} ${l.map((m) => `${m.nome} (${m.cargo})`).join("; ")}.`).join(" ") : seE.length ? `Mudam apenas secretários de Estado. ${seE.length === 1 ? "Toma posse" : "Tomam posse"} ${seE.length > 4 ? `${seE.length} pessoas` : seE.map((m) => `${m.nome} (${m.cargo})`).join(", ").replace(/, ([^,]*)$/, seE.length > 1 ? " e $1" : ", $1")}.` : `Saem apenas secretários de Estado${seS.length > 0 && seS.length < 5 ? `: ${seS.map((m) => `${m.nome} (${m.cargo})`).join("; ")}` : ""}.`}
       </p>
       <p className="parlamento-nota">{FONTE}</p>
     </section>
@@ -82,7 +82,7 @@ function Percurso({ d, P, p, setQuem }: { d: DadosGovernos; P: Pessoa[]; p: Pess
   const [txt, setTxt] = useState(""), hoje = d.atualizado.slice(0, 10), i0 = t(d.governos[0].inicio), fim = t(hoje), X = (y: string) => ((t(y) - i0) / (fim - i0)) * 100;
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-percurso">
-      <TituloSeccao id="gvn-percurso">{d.fotos[p.nome] && <span className={`gvn-cara ${sx(p.sexo)}`} key={p.nome}><Cara nome={p.nome} foto={d.fotos[p.nome]} lado={88} /></span>}{p.nome}: {duracao(p.dias)} no Governo<Info sobre="o percurso"><Ler>O tempo corre da esquerda para a direita e cada linha é um cargo. A parte escura são os meses em que a pessoa o teve. Escreva um nome para ver o percurso de outra.</Ler>Os cargos desta pessoa nos Governos desde 26 de novembro de 2015, e só nesses: quem esteve em Governos anteriores tem aí mais tempo, que não está contado. Dias com dois cargos contam uma vez.</Info></TituloSeccao>
+      <TituloSeccao id="gvn-percurso">{d.fotos[p.nome] && <span className={`gvn-cara ${sx(p.sexo)}`} key={p.nome}><Cara nome={p.nome} foto={d.fotos[p.nome]} lado={88} /></span>}{p.nome}: {duracao(p.dias)} no Governo<Info sobre="o percurso"><Ler>Cada linha é um cargo e a parte escura é o período em que a pessoa o ocupou, da esquerda para a direita. Escreva um nome para ver o percurso de outra pessoa.</Ler>Inclui apenas os cargos nos Governos desde 26 de novembro de 2015. O tempo em Governos anteriores não está contado. Os dias com dois cargos em simultâneo contam uma vez.</Info></TituloSeccao>
       <form className="gvn-procura" data-sem-imagem onSubmit={(e) => { e.preventDefault(); const q = txt.trim().toLowerCase(), a = P.find((z) => z.nome.toLowerCase() === q) ?? P.find((z) => z.nome.toLowerCase().includes(q)); if (q && a) { setQuem(a.nome); setTxt(""); } }}>
         <label htmlFor="gvn-quem">Outra pessoa</label><input id="gvn-quem" list="gvn-nomes" value={txt} placeholder="Escreva um nome" autoComplete="off" onChange={(e) => { const v = e.target.value; if (P.some((z) => z.nome === v)) { setQuem(v); setTxt(""); } else setTxt(v); }} /><datalist id="gvn-nomes">{P.map((z) => <option key={z.nome} value={z.nome} />)}</datalist>
       </form>
@@ -100,7 +100,7 @@ function Pastas({ d, quem, setQuem }: { d: DadosGovernos; quem: string; setQuem:
   const anos = Array.from({ length: Number(hoje.slice(0, 4)) - 2015 }, (_, i) => 2016 + i), unidos = (l: Cargo[]) => l.reduce<(Cargo & { fins: string | null })[]>((r, m) => { const u = r[r.length - 1]; if (u && u.nome === m.nome && u.fins && t(m.inicio) - t(u.fins) < 5) r[r.length - 1] = { ...u, fins: m.fim }; else r.push({ ...m, fins: m.fim }); return r; }, []);
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-pastas">
-      <TituloSeccao id="gvn-pastas">Quem ocupou cada pasta<Info sobre="as pastas"><Ler>Cada linha é uma pasta e o tempo corre da esquerda para a direita. Cada bloco é uma pessoa: quanto mais comprido, mais tempo lá esteve. A cor diz se é mulher ou homem, e o tracejado marca a tomada de posse de um Governo.</Ler>Os nomes dos ministérios mudam de Governo para Governo. Cada linha junta os que tratam da mesma matéria: a das Infraestruturas, por exemplo, tem também o Planeamento e as Infraestruturas de 2015 a 2019. O nome completo do cargo aparece ao passar ou tocar. As linhas verticais são as tomadas de posse.</Info></TituloSeccao>
+      <TituloSeccao id="gvn-pastas">Ministros de cada pasta<Info sobre="as pastas"><Ler>Cada linha é uma pasta e cada bloco é uma pessoa: quanto mais comprido, mais tempo ocupou o cargo. A cor distingue mulheres e homens e o tracejado marca a tomada de posse de cada Governo.</Ler>Os nomes dos ministérios mudam entre Governos. Cada linha reúne os que tratam da mesma matéria: a das Infraestruturas, por exemplo, inclui também o Planeamento e as Infraestruturas de 2015 a 2019. Passe o rato ou toque para ver o nome completo do cargo. As linhas verticais são as tomadas de posse.</Info></TituloSeccao>
       <div ref={caixa} className="gvn-pastas">
         <svg data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Ministros por pasta desde 2015">
           {anos.filter((_, i) => !pe || i % 2 === 0).map((a) => <text key={a} className="ano" x={X(`${a}-01-01`)} y={13} textAnchor="middle">{a}</text>)}
@@ -131,11 +131,11 @@ function Contagem({ d, quem, setQuem }: { d: DadosGovernos; quem: string; setQue
   }, [d]), max = l[0].gente.length, topo = l.filter((x) => x.gente.length === max);
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-contagem">
-      <TituloSeccao id="gvn-contagem">{topo.length === 1 ? `${NOME_PASTA[topo[0].id]}: ${max} ministros desde ${d.governos[0].inicio.slice(0, 4)}` : `Quantos ministros teve cada pasta desde ${d.governos[0].inicio.slice(0, 4)}`}<Info sobre="esta contagem"><Ler>Cada cara é uma pessoa diferente que teve a pasta desde 26 de novembro de 2015, da primeira à atual. Quem saiu e voltou conta uma vez. Os ministérios mudam de nome e de matérias: cada linha junta os que tratam do mesmo. Quem não tem uma fotografia oficial que o site possa usar aparece com as iniciais.</Ler></Info></TituloSeccao>
+      <TituloSeccao id="gvn-contagem">{topo.length === 1 ? `${NOME_PASTA[topo[0].id]}: ${max} ministros desde ${d.governos[0].inicio.slice(0, 4)}` : `Número de ministros de cada pasta desde ${d.governos[0].inicio.slice(0, 4)}`}<Info sobre="esta contagem"><Ler>Cada círculo é uma pessoa que ocupou a pasta desde 26 de novembro de 2015, da primeira à atual. Quem ocupou a mesma pasta duas vezes conta uma vez. Os ministérios mudam de nome e de competências: cada linha reúne os que tratam da mesma matéria. As pessoas sem fotografia oficial disponível são identificadas pelas iniciais.</Ler></Info></TituloSeccao>
       <ol className="gvn-contagem">
         {l.map(({ id, gente }) => <li key={id}><b>{NOME_PASTA[id]}</b><span>{gente.map((c, i) => { const n = c[0].nome, atual = c.some((x) => !x.fim); return <button key={n} type="button" className={`${sx(c[0].sexo)}${n === quem ? " eleito" : ""}${atual ? " atual" : ""}`} style={{ "--i": i } as React.CSSProperties} aria-pressed={n === quem} aria-label={n} onClick={() => setQuem(n)} data-dica={`${n}\n${c.map((x) => `${dia(x.inicio)} a ${x.fim ? dia(x.fim) : "hoje"}`).join("\n")}`}><Cara nome={n} foto={d.fotos[n]} lado={44} /></button>; })}</span><em>{gente.length}</em></li>)}
       </ol>
-      <ul className="gvn-chave"><li className="f"><i />Mulheres</li><li className="m"><i />Homens</li><li className="atual"><i />Tem a pasta hoje</li></ul>
+      <ul className="gvn-chave"><li className="f"><i />Mulheres</li><li className="m"><i />Homens</li><li className="atual"><i />Titular atual</li></ul>
       <p className="parlamento-nota">{FONTE}</p>
     </section>
   );
@@ -151,7 +151,7 @@ function Tempo({ P, d, quem, setQuem }: { P: Pessoa[]; d: DadosGovernos; quem: s
   const sel = pts.find((q) => q[0].nome === quem);
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-tempo">
-      <TituloSeccao id="gvn-tempo">{dois} dos {saiu.length} que já saíram ficaram menos de dois anos<Info sobre="o tempo no Governo"><Ler>Cada bola é uma pessoa e está no tempo que passou no Governo: mais à direita, mais anos. Onde as bolas se empilham, houve muita gente a ficar o mesmo tempo. As que só têm contorno ainda lá estão.</Ler>Cada bola é uma pessoa, na coluna do tempo que passou no Governo desde 26 de novembro de 2015, somando todos os cargos. Cada coluna vale seis meses. As datas são as das nomeações e exonerações oficiais, não as dos pedidos de demissão. Não conta o tempo em Governos anteriores. As bolas vazias são de quem está hoje no Governo, e o seu tempo ainda corre.</Info></TituloSeccao>
+      <TituloSeccao id="gvn-tempo">{dois} dos {saiu.length} antigos membros do Governo exerceram o cargo menos de dois anos<Info sobre="o tempo no Governo"><Ler>Cada círculo é uma pessoa, posicionada pelo tempo que passou no Governo: quanto mais à direita, mais anos. Os círculos só com contorno são de pessoas que ainda estão no Governo.</Ler>O tempo é a soma de todos os cargos no Governo desde 26 de novembro de 2015. Cada coluna corresponde a seis meses. As datas são as das nomeações e exonerações oficiais, não as dos pedidos de demissão. O tempo em Governos anteriores não está incluído.</Info></TituloSeccao>
       <div ref={caixa} className="gvn-tempo">
         <svg data-denso width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label="Tempo no Governo de cada pessoa">
           {Array.from({ length: max + 1 }, (_, i) => <g key={i}><path className="ano" d={`M${X(i * 365.25)} 0V${A}`} /><text x={X(i * 365.25)} y={A + 18} textAnchor={i === 0 ? "start" : i === max ? "end" : "middle"}>{i === 0 ? "0" : i === 1 ? "1 ano" : W < 620 && i % 2 ? "" : `${i} anos`}</text></g>)}
@@ -159,7 +159,7 @@ function Tempo({ P, d, quem, setQuem }: { P: Pessoa[]; d: DadosGovernos; quem: s
           {sel && <g className="fio"><path d={`M${sel[1]} 18V${A - sel[2] - R - 2}`} /><text className="nome" x={Math.min(Math.max(sel[1], 80), W - 90)} y={12} textAnchor="middle">{quem}</text></g>}
         </svg>
       </div>
-      <ul className="gvn-chave"><li className="f"><i />Mulheres</li><li className="m"><i />Homens</li><li className="vazia"><i />Está hoje no Governo</li></ul>
+      <ul className="gvn-chave"><li className="f"><i />Mulheres</li><li className="m"><i />Homens</li><li className="vazia"><i />Atualmente no Governo</li></ul>
       <p className="parlamento-nota">{FONTE}</p>
     </section>
   );
@@ -171,17 +171,17 @@ function Mulheres({ d, M, k, setK }: { d: DadosGovernos; M: string[]; k: number;
   const passos = (c: "tudo" | "min") => M.map((x, i) => `${i ? "H" : "M"}${X(x).toFixed(1)}${i ? "" : ` ${Y(v[0][c].p).toFixed(1)}`}${i ? `V${Y(v[i][c].p).toFixed(1)}` : ""}`).join("") + `H${W}`, z = v[k];
   return (
     <section className="parlamento-seccao" aria-labelledby="gvn-mulheres">
-      <TituloSeccao id="gvn-mulheres">{z.tudo.q} mulheres em {z.tudo.n} membros do Governo, a {dia(M[k])}<Info sobre="esta conta"><Ler>A altura das linhas é a parte de mulheres: a cor de vinho em todo o Governo e a preta só entre os ministros. O tracejado são os 50 %, onde haveria tantas mulheres como homens.</Ler>Mulheres em cada cem membros do Governo, em cada data em que o elenco mudou: no conjunto, e só entre o primeiro-ministro e os ministros.</Info></TituloSeccao>
+      <TituloSeccao id="gvn-mulheres">{z.tudo.q} mulheres em {z.tudo.n} membros do Governo, a {dia(M[k])}<Info sobre="esta conta"><Ler>A altura das linhas é a percentagem de mulheres: a cor de vinho em todo o Governo e a preta só entre os ministros. O tracejado marca os 50 %.</Ler>Mulheres em cada cem membros do Governo, em cada data em que a composição mudou: no conjunto, e só entre o primeiro-ministro e os ministros.</Info></TituloSeccao>
       <div ref={caixa} className="gvn-mulheres">
         <svg data-denso width={W} height={A + 26} viewBox={`0 0 ${W} ${A + 26}`} role="group" aria-label="Percentagem de mulheres no Governo desde 2015">
           {[0, 25, 50].map((q) => <g key={q}><path className={`nivel${q === 50 ? " meta" : ""}`} d={`M0 ${Y(q)}H${W}`} /><text x={2} y={Y(q) - 5}>{q}{"\u00a0"}%</text></g>)}
           <path className="area" d={`${passos("tudo")}V${A}H0Z`} /><path className="tudo" d={passos("tudo")} /><path className="min" d={passos("min")} />
-          {M.map((x, i) => { const a = X(x), b = i < M.length - 1 ? X(M[i + 1]) : W; return <rect key={x} className={`alvo${i === k ? " agora" : ""}`} x={a} width={Math.max(3, b - a)} y={0} height={A} onClick={() => setK(i)} data-dica={`A partir de ${dia(x)}\n${v[i].tudo.q} mulheres em ${v[i].tudo.n} membros (${Math.round(v[i].tudo.p)} %)\n${v[i].min.q} em ${v[i].min.n} à mesa do Conselho de Ministros (${Math.round(v[i].min.p)} %)`} />; })}
+          {M.map((x, i) => { const a = X(x), b = i < M.length - 1 ? X(M[i + 1]) : W; return <rect key={x} className={`alvo${i === k ? " agora" : ""}`} x={a} width={Math.max(3, b - a)} y={0} height={A} onClick={() => setK(i)} data-dica={`A partir de ${dia(x)}\n${v[i].tudo.q} mulheres em ${v[i].tudo.n} membros (${Math.round(v[i].tudo.p)} %)\n${v[i].min.q} em ${v[i].min.n} no Conselho de Ministros (${Math.round(v[i].min.p)} %)`} />; })}
           {Array.from({ length: Number(hoje.slice(0, 4)) - 2015 }, (_, i) => 2016 + i).filter((_, i) => W >= 620 || i % 2 === 0).map((a) => <text key={a} x={X(`${a}-01-01`)} y={A + 18} textAnchor={X(`${a}-01-01`) < 18 ? "start" : "middle"} dx={X(`${a}-01-01`) < 18 ? -X(`${a}-01-01`) : 0}>{a}</text>)}
         </svg>
       </div>
       <ul className="gvn-chave linhas"><li className="tudo"><i />Todos os membros do Governo</li><li className="min"><i />Primeiro-ministro e ministros</li></ul>
-      <p className="parlamento-nota" data-sem-imagem>Os chefes do Governo desde 1820 estão em <Link href="/chefes-do-governo">Dois séculos de governos</Link>.</p>
+      <p className="parlamento-nota" data-sem-imagem>Ver também os <Link href="/chefes-do-governo">chefes do Governo desde 1820</Link>.</p>
       <p className="parlamento-nota">{FONTE}</p>
     </section>
   );

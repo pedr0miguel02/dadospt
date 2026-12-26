@@ -11,7 +11,7 @@ import { cartaoHoje } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Hoje em Portugal",
-  description: "O dia de hoje em Portugal nos dados oficiais: o Sol e a Lua, o tempo previsto e medido, os avisos do IPMA, os feriados, o que as fontes publicaram, os preços nos postos, as albufeiras, a qualidade do ar e os números que mudam todos os dias.",
+  description: "Dados oficiais do dia em Portugal: nascer e pôr do Sol, tempo previsto e medido, avisos do IPMA, feriados, novas publicações, preços dos combustíveis, albufeiras e qualidade do ar.",
   alternates: { canonical: "/hoje" },
 };
 

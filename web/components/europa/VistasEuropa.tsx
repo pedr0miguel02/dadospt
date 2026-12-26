@@ -153,7 +153,7 @@ export function VistasEuropa({ i }: { i: IndicadorVista }) {
   for (const p of ordem) if (!media(p.codigo)) { conta++; const igual = ordem.find((q) => !media(q.codigo) && Number(q.valor.toFixed(i.casas)) === Number(p.valor.toFixed(i.casas))); lugares.set(p.codigo, igual && lugares.has(igual.codigo) ? lugares.get(igual.codigo)! : conta); }
   return (
     <div className="ve">
-      <div data-sem-imagem=""><Seletor legenda="Ver" valor={vista} opcoes={[{ valor: "regua", rotulo: "Régua" }, { valor: "mapa", rotulo: "Mapa" }, { valor: "tempo", rotulo: "Ano a ano" }]} onMudar={setVista} /></div>
+      <div data-sem-imagem=""><Seletor legenda="Ver" valor={vista} opcoes={[{ valor: "regua", rotulo: "Régua" }, { valor: "mapa", rotulo: "Mapa" }, { valor: "tempo", rotulo: "Evolução" }]} onMudar={setVista} /></div>
       {vista === "regua" ? <Regua i={i} /> : vista === "mapa" ? <Mapa i={i} /> : <Tempo i={i} />}
       <ol className="ve-lista" aria-label={`${i.nome}, por ordem, do valor mais alto ao mais baixo`}>
         {ordem.map((p) => (

@@ -55,11 +55,11 @@ export const GRUPOS: { chave: string; nome: string; cor: number }[] = [
   { chave: "o", nome: "Outros", cor: 0 },
 ];
 export const RAZOES: Record<string, { nome: string; texto: string; cor: number }> = {
-  valor: { nome: "Valor baixo", texto: "o preço fica abaixo do limite da lei (artigos 19.º, 20.º e 21.º do CCP)", cor: 1 },
-  urgencia: { nome: "Urgência imperiosa", texto: "acontecimentos que não se podiam prever (artigo 24.º, n.º 1, alínea c)", cor: 3 },
-  exclusivo: { nome: "Só um o pode fazer", texto: "obra de arte ou espetáculo, razões técnicas ou direitos exclusivos (artigo 24.º, n.º 1, alínea e)", cor: 2 },
-  continuidade: { nome: "Casos previstos na lei", texto: "repetição ou continuidade com o mesmo fornecedor e outros casos próprios das obras, dos bens e dos serviços (artigos 25.º a 27.º)", cor: 4 },
-  deserto: { nome: "Concurso sem propostas", texto: "houve um concurso e ninguém concorreu, ou todas as propostas foram excluídas (artigo 24.º, n.º 1, alíneas a e b)", cor: 5 },
+  valor: { nome: "Valor baixo", texto: "o preço é inferior ao limite legal (artigos 19.º, 20.º e 21.º do CCP)", cor: 1 },
+  urgencia: { nome: "Urgência imperiosa", texto: "acontecimentos imprevisíveis (artigo 24.º, n.º 1, alínea c)", cor: 3 },
+  exclusivo: { nome: "Fornecedor único", texto: "obra de arte ou espetáculo, razões técnicas ou direitos exclusivos (artigo 24.º, n.º 1, alínea e)", cor: 2 },
+  continuidade: { nome: "Casos previstos na lei", texto: "repetição ou continuidade com o mesmo fornecedor e outros casos específicos das obras, dos bens e dos serviços (artigos 25.º a 27.º)", cor: 4 },
+  deserto: { nome: "Concurso sem propostas", texto: "o concurso não teve concorrentes ou todas as propostas foram excluídas (artigo 24.º, n.º 1, alíneas a e b)", cor: 5 },
   outros: { nome: "Outras razões", texto: "outros artigos e regimes especiais", cor: 6 },
   sem: { nome: "Sem indicação", texto: "a entidade não registou o artigo", cor: 0 },
 };

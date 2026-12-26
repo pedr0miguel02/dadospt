@@ -32,7 +32,7 @@ export function PerfilTerritorio({ valores, nomeTerritorio }: {
     <div className="perfil">
       {porTema(valores).map((g) => (
         <section key={g.tema} className="perfil-tema" aria-labelledby={`perfil-${g.tema}`}>
-          <TituloSeccao base="" id={`perfil-${g.tema}`} ler={<>Cada linha é um indicador. À esquerda está o valor daqui e à direita o do país. A linha pequena mostra como mudou, e o ponto na régua o lugar entre os outros: o 1.º é o valor mais alto, o que nem sempre é o melhor.</>}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</TituloSeccao>
+          <TituloSeccao base="" id={`perfil-${g.tema}`} ler={<>Cada linha é um indicador. À esquerda está o valor do território e à direita o do país. A linha pequena mostra a evolução e o ponto na régua indica a posição entre os territórios do mesmo tipo. O 1.º lugar corresponde ao valor mais alto, que nem sempre é o melhor.</>}><IconeTema tema={g.tema} tamanho={22} classe="perfil-icone" />{g.temaNome}</TituloSeccao>
           <Recolher quantos={g.itens.length} nome={g.temaNome}>
           <table className="perfil-tabela">
             <thead>

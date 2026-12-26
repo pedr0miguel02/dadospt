@@ -13,9 +13,9 @@ import { useAnimado } from "@/lib/useAnimado";
 
 const euros = (v: number, c = 2) => `${numero(v, c)} €`;
 const REGRA: Record<LimiteSD, string> = {
-  "65": "65 % da remuneração de referência, sem chegar a nenhum limite.",
+  "65": "65 % da remuneração de referência, sem atingir nenhum limite.",
   maximo: "O valor fica no máximo, 2,5 vezes o IAS.",
-  liquido: "O valor fica em 75 % da remuneração de referência líquida, o limite para quem ganha menos.",
+  liquido: "O valor fica em 75 % da remuneração de referência líquida, o limite aplicável aos salários mais baixos.",
   minimo: "O valor sobe para o mínimo garantido.",
   nenhum: "",
 };
@@ -55,12 +55,12 @@ export function SimuladorDesemprego() {
 
   return (
     <div className="sim-painel">
-      <div className="sim-painel-cabeca"><h2>O subsídio de desemprego</h2><p>Para quem trabalhou por conta de outrem pelo menos 360 dias nos últimos 24 meses.</p></div>
+      <div className="sim-painel-cabeca"><h2>Subsídio de desemprego</h2><p>Destina-se a quem trabalhou por conta de outrem pelo menos 360 dias nos últimos 24 meses.</p></div>
       <div className="sim-campos">
         <CampoValor rotulo="Último salário bruto mensal" valor={bruto} onMudar={setBruto} unidade="€" maximo={50_000} info="A Segurança Social faz a média dos primeiros 12 dos últimos 14 meses, com os subsídios de férias e de Natal. O simulador usa este salário em todos esses meses." />
         <Seletor legenda="Situação, para a tabela do IRS" valor={situacao} onMudar={(v) => setSituacao(v as Situacao)} opcoes={[{ valor: "nao-casado", rotulo: "Não casado" }, { valor: "casado-dois", rotulo: "Casado, dois titulares" }, { valor: "casado-unico", rotulo: "Casado, único titular" }]} />
         <Seletor legenda="Dependentes" valor={String(dependentes)} onMudar={(v) => setDependentes(Number(v))} opcoes={["0", "1", "2", "3"].map((v) => ({ valor: v, rotulo: v === "3" ? "3 ou mais" : v }))} />
-        <Seletor legenda="Onde vive" valor={regiao} onMudar={(v) => setRegiao(v as Regiao)} opcoes={[{ valor: "continente", rotulo: "Continente" }, { valor: "madeira", rotulo: "Madeira" }, { valor: "acores", rotulo: "Açores" }]} />
+        <Seletor legenda="Residência" valor={regiao} onMudar={(v) => setRegiao(v as Regiao)} opcoes={[{ valor: "continente", rotulo: "Continente" }, { valor: "madeira", rotulo: "Madeira" }, { valor: "acores", rotulo: "Açores" }]} />
         <div className="sim-campo">
           <label className="sim-rotulo" htmlFor="smt-idade">Idade: <strong>{idade} anos</strong></label>
           <input id="smt-idade" type="range" className="sim-deslizar" min={18} max={66} value={idade} onChange={(e) => setIdade(Number(e.target.value))} style={{ "--p": `${((idade - 18) / 48) * 100}%` } as React.CSSProperties} />
@@ -73,7 +73,7 @@ export function SimuladorDesemprego() {
           <label className="sim-rotulo" htmlFor="smt-anos">Anos com descontos nos últimos 20: <strong>{anos20}</strong></label>
           <input id="smt-anos" type="range" className="sim-deslizar" min={0} max={20} value={anos20} onChange={(e) => setAnos20(Number(e.target.value))} style={{ "--p": `${(anos20 / 20) * 100}%` } as React.CSSProperties} />
         </div>
-        <Seletor legenda="Aumento de 10 %" valor={majoracao} onMudar={setMajoracao} opcoes={[{ valor: "nao", rotulo: "Não se aplica" }, { valor: "sim", rotulo: "Aplica-se" }]} info="Há mais 10 % quando os dois membros do casal estão desempregados e têm filhos a cargo, ou quando uma pessoa sozinha tem crianças ou jovens a cargo. É preciso pedi-lo." />
+        <Seletor legenda="Aumento de 10 %" valor={majoracao} onMudar={setMajoracao} opcoes={[{ valor: "nao", rotulo: "Não se aplica" }, { valor: "sim", rotulo: "Aplica-se" }]} info="O valor aumenta 10 % quando os dois membros do casal estão desempregados e têm filhos a cargo, ou quando uma família monoparental tem crianças ou jovens a cargo. O aumento tem de ser pedido." />
       </div>
       <div className="sim-resultado" aria-live="polite">
         <PartilharResultado />
@@ -86,12 +86,12 @@ export function SimuladorDesemprego() {
           <div className="smt-regua">
             <span className="smt-regua-cheia" style={{ width: `${(r.valor / max) * 100}%` }} aria-hidden="true" />
             {marcas.map((m) => (
-              <span key={m.id} className="smt-marca" data-decide={r.limite === m.id || undefined} style={{ left: `${(m.valor / max) * 100}%` }} data-dica={`${m.nome}: ${euros(m.valor)}${r.limite === m.id ? "\nÉ esta regra que decide o valor" : ""}`} />
+              <span key={m.id} className="smt-marca" data-decide={r.limite === m.id || undefined} style={{ left: `${(m.valor / max) * 100}%` }} data-dica={`${m.nome}: ${euros(m.valor)}${r.limite === m.id ? "\nRegra que determina o valor" : ""}`} />
             ))}
           </div>
           <ul className="smt-regras">{marcas.map((m) => <li key={m.id} data-decide={r.limite === m.id || undefined}><span>{m.nome}</span><strong>{euros(m.valor)}</strong></li>)}</ul>
           <div className="smt-tempo">
-            <p><strong>{r.dias} dias</strong>{fim && <>, até {MESES[fim.getMonth()]} de {fim.getFullYear()} se começasse hoje</>}. {r.diasExtra > 0 && <>São {r.diasBase} dias pela idade e pelos descontos, mais {r.diasExtra} pelos anos de carreira.</>}</p>
+            <p><strong>{r.dias} dias</strong>{fim && <>, até {MESES[fim.getMonth()]} de {fim.getFullYear()} se começar hoje</>}. {r.diasExtra > 0 && <>São {r.diasBase} dias pela idade e pelos descontos, mais {r.diasExtra} pelos anos de carreira.</>}</p>
             <ol aria-label={`${nMeses} meses de subsídio`}>
               {Array.from({ length: nMeses }, (_, k) => {
                 const m = hoje ? new Date(hoje.getFullYear(), hoje.getMonth() + k, 1) : null, parte = Math.min(1, r.dias / 30 - k);

@@ -7,6 +7,12 @@
 
 /* Cabeça: o ano em grande */
 .an-cabeca { padding: 12px 0 40px; display: grid; gap: 18px; }
+@media (min-width: 1000px) {
+  .an-cabeca { grid-template-columns: auto minmax(0, 1fr); column-gap: 72px; align-content: center; }
+  .an-cabeca > .an-h1 { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+  .an-cabeca > :not(.an-h1) { grid-column: 2; }
+  .an-cabeca > .tema-resumo { align-self: end; }
+}
 .an-h1 { display: grid; gap: 0; }
 .an-ano {
   display: block;
@@ -35,7 +41,7 @@
 /* Secções */
 .an-seccao { padding: 40px 0 8px; border-top: 1px solid var(--linha); margin-top: 24px; display: grid; gap: 18px; }
 .an-seccao-cabeca { display: grid; gap: 8px; }
-.an-seccao-cabeca .titulo-seccao { margin-bottom: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.an-seccao-cabeca .titulo-seccao { margin-bottom: 0; }
 .an-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 0.88rem; color: var(--tinta-2); }
 .an-legenda span { display: inline-flex; align-items: center; gap: 7px; }
 .an-legenda i { display: inline-block; }

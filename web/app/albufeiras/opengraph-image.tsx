@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Água", titulo: "Albufeiras", subtitulo: "A água guardada nas barragens, bacia a bacia, semana a semana." });
+  return cartao({ rotulo: "Água", titulo: "Albufeiras", subtitulo: "Volume de água armazenado nas albufeiras, por bacia hidrográfica, todas as semanas." });
 }

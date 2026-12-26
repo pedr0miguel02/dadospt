@@ -36,17 +36,19 @@ export function Motivos({ grupos }: { grupos: ResumoAlteracoes["grupos"] }) {
   // Os rótulos afastam-se uns dos outros quando as linhas chegam juntas
   const postos = (lado: "a" | "z") => { const o = [...itens].sort((p, q) => q[lado] - p[lado]); const m = new Map<string, number>(); let antes = -Infinity; for (const i of o) { const v = Math.max(y(i[lado]), antes + 21); m.set(i.k, v); antes = v; } const sobra = antes - (A - 12); if (sobra > 0) { let teto = Infinity; for (const i of o.reverse()) { const v = Math.min(m.get(i.k)!, teto - 21, A - 12); m.set(i.k, v); teto = v; } } return m; };
   const [ya, yz] = [postos("a"), postos("z")];
-  const nome = (t: string) => (t.length > 27 ? t.replace("Trabalhos, bens ou serviços a mais", "Trabalhos ou bens a mais").replace("Mudança de empresa ou subcontratação", "Mudança de empresa") : t);
+  // Os nomes compridos partem em duas linhas, para caberem na margem
+  const nome = (t: string): string[] => (/^Trabalhos, bens/.test(t) ? ["Trabalhos, bens ou", "serviços complementares"] : [t.replace("Mudança de empresa ou subcontratação", "Mudança de empresa")]);
+  const letreiro = (t: string, x: number, y0: number, fim: boolean) => { const l = nome(t); return <text textAnchor={fim ? "end" : "start"} className="mo-texto">{l.map((s, k) => <tspan key={s} x={x} y={y0 + 5 + (k - (l.length - 1) / 2) * 17}>{s}</tspan>)}</text>; };
   return (
     <>
-    <ul className="mo-lista">{[...itens].sort((p, q) => q.z - p.z).map((i) => <li key={i.k} className={`gc-${i.m.cor}`}><b>{i.m.nome}</b><span><i style={{ width: `${Math.max(Math.sqrt(i.a / max) * 34, 3)}px` }} />{percentagem(i.a)} <small>das alterações</small></span><span><i style={{ width: `${Math.max(Math.sqrt(i.z / max) * 34, 3)}px` }} />{percentagem(i.z)} <small>dos euros a mais</small></span></li>)}</ul>
-    <svg className="mo" viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`O peso de cada motivo no número de alterações e no dinheiro acrescentado. ${itens.map((i) => `${i.m.nome}: ${percentagem(i.a)} das alterações, ${percentagem(i.z)} dos euros a mais`).join("; ")}.`}>
-      <text x={e} y={16} textAnchor="end" className="mo-topo">Das alterações</text><text x={L - d} y={16} className="mo-topo">Dos euros a mais</text>
+    <ul className="mo-lista">{[...itens].sort((p, q) => q.z - p.z).map((i) => <li key={i.k} className={`gc-${i.m.cor}`}><b>{i.m.nome}</b><span><i style={{ width: `${Math.max(Math.sqrt(i.a / max) * 34, 3)}px` }} />{percentagem(i.a)} <small>das alterações</small></span><span><i style={{ width: `${Math.max(Math.sqrt(i.z / max) * 34, 3)}px` }} />{percentagem(i.z)} <small>do valor acrescentado</small></span></li>)}</ul>
+    <svg className="mo" viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Peso de cada motivo no número de alterações e no valor acrescentado. ${itens.map((i) => `${i.m.nome}: ${percentagem(i.a)} das alterações, ${percentagem(i.z)} do valor acrescentado`).join("; ")}.`}>
+      <text x={e} y={16} textAnchor="end" className="mo-topo">Das alterações</text><text x={L - d} y={16} className="mo-topo">Do valor acrescentado</text>
       {itens.map((i) => (
         <g key={i.k} className={`gc-${i.m.cor}`}>
           <line x1={e + 12} y1={y(i.a)} x2={L - d - 12} y2={y(i.z)} className="mo-linha" /><circle cx={e + 12} cy={y(i.a)} r={5.5} className="mo-ponto" /><circle cx={L - d - 12} cy={y(i.z)} r={5.5} className="mo-ponto" />
-          <text x={e - 2} y={ya.get(i.k)! + 5} textAnchor="end" className="mo-texto">{nome(i.m.nome)}<tspan className="mo-valor" dx={8}>{percentagem(i.a)}</tspan></text>
-          <text x={L - d + 2} y={yz.get(i.k)! + 5} className="mo-texto"><tspan className="mo-valor">{percentagem(i.z)}</tspan><tspan dx={8}>{nome(i.m.nome)}</tspan></text>
+          <text x={e - 2} y={ya.get(i.k)! + 5} textAnchor="end" className="mo-texto"><tspan className="mo-valor">{percentagem(i.a)}</tspan></text>{letreiro(i.m.nome, e - 52, ya.get(i.k)!, true)}
+          <text x={L - d + 2} y={yz.get(i.k)! + 5} className="mo-texto"><tspan className="mo-valor">{percentagem(i.z)}</tspan></text>{letreiro(i.m.nome, L - d + 60, yz.get(i.k)!, false)}
         </g>
       ))}
     </svg>

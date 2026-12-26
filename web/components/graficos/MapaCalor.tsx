@@ -42,7 +42,7 @@ export function MapaCalor({ colunas, linhas, limites, textoClasses, ler, atual, 
   return (
     <div className={`mc ${tom}`.trim()} onPointerLeave={() => setAtiva(null)}>
       <p className="mc-quadro" aria-live="polite" data-sem-imagem={!mostrada && dica ? "" : undefined}>
-        {mostrada ? <><b>{mostrada.nome}</b><span>{ler(mostrada, atual)}</span></> : dica ?? <span>Passe por um quadrado para ver o valor. Está marcado o ano de <b>{colunas[atual]}</b>.</span>}
+        {mostrada ? <><b>{mostrada.nome}</b><span>{ler(mostrada, atual)}</span></> : dica ?? <span>Passe o rato ou toque num quadrado para ver o valor. Está assinalado o ano de <b>{colunas[atual]}</b>.</span>}
       </p>
       <div className="mc-grelha" role="group" aria-label={rotulo}>
         <div className="mc-linha mc-topo" aria-hidden="true">

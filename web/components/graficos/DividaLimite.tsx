@@ -35,7 +35,7 @@ export function DividaLimite({ anos }: { anos: AnoDivida[] }) {
   return (
     <div className="dl">
       <div className="dl-medidor">
-        <svg viewBox="0 -12 220 146" role="img" aria-label={`Em ${d.ano}, a dívida usava ${percentagem(usado)} do limite da lei`}>
+        <svg viewBox="0 -12 220 146" role="img" aria-label={`Em ${d.ano}, a dívida correspondia a ${percentagem(usado)} do limite legal`}>
           <path d={arco(0, 0.5)} className="dl-arco" /><path d={arco(0.5, 1)} className="dl-arco dl-acima" />
           {fim > 0.004 && <path d={arco(0, Math.min(fim, 0.5))} className="dl-usado" />}
           {fim > 0.5 && <path d={arco(0.5, fim)} className="dl-passou" />}
@@ -43,10 +43,10 @@ export function DividaLimite({ anos }: { anos: AnoDivida[] }) {
           <line x1={cx} y1={cy} x2={ax} y2={ay} className="dl-ponteiro" /><circle cx={cx} cy={cy} r={6} className="dl-eixo" />
           <text x={cx} y={-1} textAnchor="middle">limite</text><text x={cx - r} y={128} textAnchor="middle">0</text><text x={cx + r} y={128} textAnchor="middle">2 ×</text>
         </svg>
-        <p aria-live="polite"><b>{percentagem(usado)}</b><span>do limite da lei usado no fim de {d.ano}</span></p>
+        <p aria-live="polite"><b>{percentagem(usado)}</b><span>do limite legal, no fim de {d.ano}</span></p>
       </div>
       <div className="dl-linhas">
-        <p className="mc-quadro"><b>Fim de {d.ano}</b><span>Dívida total {euros(d.total)}. Conta para o limite {euros(d.relevante)}. Limite {euros(d.limite)}.</span></p>
+        <p className="mc-quadro"><b>Fim de {d.ano}</b><span>Dívida total {euros(d.total)}. Dívida que conta para o limite {euros(d.relevante)}. Limite {euros(d.limite)}.</span></p>
         <div
           ref={area}
           className="dl-area"

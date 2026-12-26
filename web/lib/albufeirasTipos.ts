@@ -43,3 +43,7 @@ export function diaHidrologico(data: string): number {
   const ano = anoHidrologico(data);
   return Math.round((Date.parse(`${data}T12:00:00Z`) - Date.parse(`${ano}-10-01T12:00:00Z`)) / 86_400_000);
 }
+
+const CURTOS: Record<string, string> = { cavado: "Cávado", oeste: "Oeste", alentejo: "Alentejo", barlavento: "Barlavento", sotavento: "Sotavento" };
+/** O nome curto da bacia, como no mapa do boletim, para debaixo dos tubos. */
+export const nomeCurtoBacia = (b: { id: string; nome: string }) => CURTOS[b.id] ?? b.nome;

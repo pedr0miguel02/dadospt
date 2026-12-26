@@ -72,7 +72,7 @@ function Edificio({ ocupacao }: { ocupacao: number | undefined }) {
   );
 }
 
-const ANUAIS: [MedidaHospital, string, number][] = [["urgencias", "atendimentos na urgência", 0], ["consultas", "consultas", 0], ["cirurgias", "cirurgias", 0], ["partos", "partos", 0]], MENSAIS: [MedidaHospital, string][] = [["trabalhadores", "trabalhadores"], ["espera", "pessoas à espera de cirurgia"], ["divida", "de dívida vencida a fornecedores"]];
+const ANUAIS: [MedidaHospital, string, number][] = [["urgencias", "atendimentos na urgência", 0], ["consultas", "consultas", 0], ["cirurgias", "cirurgias", 0], ["partos", "partos", 0]], MENSAIS: [MedidaHospital, string][] = [["trabalhadores", "trabalhadores"], ["espera", "pessoas em espera por cirurgia"], ["divida", "de dívida vencida a fornecedores"]];
 function Barras({ l, nome }: { l: [string, number][]; nome: string }) {
   const [sobre, setSobre] = useState<number | null>(null), max = Math.max(...l.map((x) => x[1])), k = sobre ?? l.length - 1;
   return (
@@ -121,9 +121,9 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
   const perto = useMemo(() => (onde ? instituicoes.map((x) => ({ x, d: km(onde, [x.lat, x.lon]) })).sort((a, b) => a.d - b.d).slice(0, 4) : []), [onde, instituicoes]), max = Math.max(...ordem.map((o) => o.x.v[i.id]), 1);
   const opcoes: OpcaoPais[] = useMemo(() => [...instituicoes].sort((a, b) => a.n.localeCompare(b.n, "pt")).map((x) => ({ valor: x.n, rotulo: curto(x.n), grupo: regiao(x.r) })), [instituicoes]);
   const localizar = () => {
-    if (!navigator.geolocation) { setAviso("Este navegador não dá a localização."); return; }
+    if (!navigator.geolocation) { setAviso("Este navegador não disponibiliza a localização."); return; }
     setALocalizar(true); setAviso("");
-    navigator.geolocation.getCurrentPosition((p) => { const o: [number, number] = [p.coords.latitude, p.coords.longitude]; setOnde(o); const mais = [...instituicoes].sort((a, b) => km(o, [a.lat, a.lon]) - km(o, [b.lat, b.lon]))[0]; if (mais) setEscolhida(mais.n); setALocalizar(false); }, () => { setAviso("Não foi possível saber a localização. Escolha um hospital na lista."); setALocalizar(false); }, { timeout: 10000, maximumAge: 300000 });
+    navigator.geolocation.getCurrentPosition((p) => { const o: [number, number] = [p.coords.latitude, p.coords.longitude]; setOnde(o); const mais = [...instituicoes].sort((a, b) => km(o, [a.lat, a.lon]) - km(o, [b.lat, b.lon]))[0]; if (mais) setEscolhida(mais.n); setALocalizar(false); }, () => { setAviso("Não foi possível obter a localização. Escolha um hospital na lista."); setALocalizar(false); }, { timeout: 10000, maximumAge: 300000 });
   };
   const inst = instituicoes.find((x) => x.n === escolhida) ?? instituicoes[0], m = fichas?.get(inst.n), ondeXY = onde ? ponto("11", onde[0], onde[1]) : null, eu = ponto("11", inst.lat, inst.lon);
   const foco = useMemo(() => (onde ? caixaDe([ponto("11", onde[0], onde[1]), ...perto.slice(0, 2).map((p) => ponto("11", p.x.lat, p.x.lon))]) : null), [onde, perto]);
@@ -138,12 +138,12 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
           <button type="button" onClick={localizar} disabled={aLocalizar}><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3.2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7.5" /></svg>{aLocalizar ? "A localizar…" : "O mais perto de mim"}</button>
           <button type="button" onClick={sorte}><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h3.5c5 0 6 12 11 12H21M3 18h3.5c1.8 0 3-1.5 4-3.4M13.5 9.2C14.5 7.3 15.7 6 17.5 6H21M18 3l3 3-3 3M18 15l3 3-3 3" /></svg>Outro</button>
           {aviso && <p>{aviso}</p>}
-          {perto.length > 0 && <div className="ho-perto" role="group" aria-label="Os mais perto de si">{perto.map((p) => <button key={p.x.n} type="button" aria-pressed={p.x.n === escolhida} onClick={() => setEscolhida(p.x.n)}>{curto(p.x.n)}<small>{numero(p.d, p.d < 10 ? 1 : 0)} km</small></button>)}</div>}
+          {perto.length > 0 && <div className="ho-perto" role="group" aria-label="Mais próximos">{perto.map((p) => <button key={p.x.n} type="button" aria-pressed={p.x.n === escolhida} onClick={() => setEscolhida(p.x.n)}>{curto(p.x.n)}<small>{numero(p.d, p.d < 10 ? 1 : 0)} km</small></button>)}</div>}
         </div>
         <div className="ho-nome" key={inst.n}><h2>{curto(inst.n)}</h2><p>{regiao(inst.r)}{onde ? `, a ${numero(km(onde, [inst.lat, inst.lon]), 0)} km de si` : ""}</p></div>
         <figure className="ho-camas">
           <Edificio ocupacao={inst.v.ocupacao} />
-          <figcaption>{inst.v.ocupacao !== undefined ? <><b><Rolo texto={numero(inst.v.ocupacao, 0)} sempre /> em cada 100</b> camas do internamento ocupadas, em média. Cada janela acesa é uma.{inst.v.ocupacao > 100 && " As vermelhas passam da lotação."}</> : "Sem dados da ocupação."}</figcaption>
+          <figcaption>{inst.v.ocupacao !== undefined ? <><b><Rolo texto={numero(inst.v.ocupacao, 0)} sempre /> em cada 100</b> camas do internamento ocupadas, em média. Cada janela acesa representa uma cama.{inst.v.ocupacao > 100 && " As vermelhas estão acima da lotação."}</> : "Sem dados da ocupação."}</figcaption>
         </figure>
         <ul className="ho-numeros" key={`n${inst.n}${m ? 1 : 0}`}>
           {m ? <>{ANUAIS.map(([k, nome]) => m[k] && <Barras key={k} l={m[k]!} nome={nome} />)}{MENSAIS.map(([k, nome]) => m[k] && <Linha key={k} l={m[k]!} nome={nome} euros={k === "divida"} />)}</> : Array.from({ length: 6 }, (_, k) => <li key={k} className="ho-espera" />)}
@@ -151,12 +151,12 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
       </div>
 
       <section className="ho-lugares" aria-labelledby="ho-lugares">
-        <TituloSeccao id="ho-lugares">{curto(inst.n)} entre os {instituicoes.length}<Info sobre="os pontos"><Ler>Cada ponto é um hospital e o preto é o escolhido. Quanto mais à direita, melhor o resultado, e as cores vão do vermelho, os piores, ao verde, os melhores. Na ocupação não há melhor nem pior.</Ler>Cada ponto é um hospital ou unidade local de saúde, no lugar do seu valor. As cores dividem-nos em cinco grupos do mesmo tamanho, do melhor para o pior; na ocupação, que não tem melhor nem pior, do mais alto para o mais baixo.</Info></TituloSeccao>
+        <TituloSeccao id="ho-lugares">{curto(inst.n)} entre os {instituicoes.length}<Info sobre="os pontos"><Ler>Cada ponto é um hospital e o preto é o escolhido. Quanto mais à direita, melhor o resultado: o vermelho corresponde aos piores e o verde aos melhores. A ocupação não é classificada como boa ou má.</Ler>Cada ponto é um hospital ou unidade local de saúde, posicionado pelo seu valor. As cores dividem os hospitais em cinco grupos do mesmo tamanho, do melhor para o pior ou, na ocupação, do mais alto para o mais baixo.</Info></TituloSeccao>
         <ul>{indicadores.map((ind) => <Enxame key={ind.id} ind={ind} ordem={ordens[ind.id]} escolhida={inst.n} aoEscolher={setEscolhida} />)}</ul>
       </section>
 
       <section className="ho-pais" aria-labelledby="ho-pais">
-        <TituloSeccao id="ho-pais" ler={<>No mapa, a cor do ponto diz se o hospital está entre os melhores, a verde, ou os piores, a vermelho. A lista tem todos por ordem, e o comprimento da barra é o valor. Escolha a medida nos botões.</>}>Todos no mapa</TituloSeccao>
+        <TituloSeccao id="ho-pais" ler={<>No mapa, a cor indica se o hospital está entre os melhores, a verde, ou os piores, a vermelho. A lista apresenta todos por ordem e o comprimento da barra é o valor. Escolha o indicador nos botões.</>}>Comparação de todos os hospitais</TituloSeccao>
         <div className="hs-chips" role="group" aria-label="Indicador" data-sem-imagem>{indicadores.map((x) => <button key={x.id} type="button" className="chip" aria-pressed={x.id === i.id} onClick={() => setId(x.id)}>{x.nome}</button>)}</div>
         <div className="ho-dois">
           <figure className="hs-mapa">
@@ -167,7 +167,7 @@ export function Hospitais({ indicadores, instituicoes }: { indicadores: Indicado
               <circle cx={eu[0]} cy={eu[1]} r={tamanho(inst.n) + 4} className="hs-aura" />
               {ondeXY && <circle cx={ondeXY[0]} cy={ondeXY[1]} r={5} className="hs-eu" />}
             </MapaZoom>
-            <figcaption><span className="hs-legenda"><i data-g="0" />{i.polaridade === "neutra" ? "Mais alto" : "Melhor"}<i data-g="1" /><i data-g="2" /><i data-g="3" /><i data-g="4" />{i.polaridade === "neutra" ? "Mais baixo" : "Pior"}</span><span>A área do ponto é a dos atendimentos na urgência.</span></figcaption>
+            <figcaption><span className="hs-legenda"><i data-g="0" />{i.polaridade === "neutra" ? "Mais alto" : "Melhor"}<i data-g="1" /><i data-g="2" /><i data-g="3" /><i data-g="4" />{i.polaridade === "neutra" ? "Mais baixo" : "Pior"}</span><span>A área do ponto é proporcional aos atendimentos na urgência.</span></figcaption>
           </figure>
           <ol className="ho-lista">
             {ordem.map(({ x, lugar, grupo: g }) => <li key={x.n}><button type="button" aria-pressed={x.n === inst.n} onClick={() => setEscolhida(x.n)}><i data-g={g} style={{ width: `${(x.v[i.id] / max) * 100}%` }} /><small>{lugar}</small><span>{curto(x.n)}</span><b>{valorTxt(x.v[i.id], i)}</b></button></li>)}

@@ -15,8 +15,8 @@ export function Saco() {
   const onda = (yy: number, k: number) => { let d = ""; for (let i = 0; i <= 12; i++) d += `${i ? "L" : ""}${(20 + i * 28.4).toFixed(1)} ${(yy + Math.sin(i * 1.7 + k * 2.1) * 3).toFixed(1)}`; return d; };
   return (
     <section className="lix-saco" data-fundo="ceu" aria-labelledby="lix-dentro">
-      <TituloSeccao id="lix-dentro" fonte="Agência Portuguesa do Ambiente">O que vai lá dentro<Info sobre="a composição"><Ler>O saco está cheio às camadas e a altura de cada uma é a parte que esse material tem no peso do lixo. Escolha uma camada para ver o número. O botão junta o que foi separado para reciclar.</Ler>Percentagens do peso, medidas em amostras do lixo dos sistemas de tratamento do Continente em 2024, segundo a Agência Portuguesa do Ambiente. «Saco comum» é só a recolha indiferenciada; «Tudo» junta também o que foi separado.</Info></TituloSeccao>
-      <Seletor legenda="Ver" valor={String(q)} onMudar={(v) => setQ(Number(v))} opcoes={[{ valor: "1", rotulo: "Saco comum" }, { valor: "0", rotulo: "Tudo" }]} />
+      <TituloSeccao id="lix-dentro" fonte="Agência Portuguesa do Ambiente">Composição dos resíduos urbanos<Info sobre="a composição"><Ler>Cada camada é um material e a altura é a sua percentagem do peso total. Escolha uma camada para ver o valor. O botão permite incluir a recolha seletiva.</Ler>Percentagens do peso, medidas em amostras dos resíduos dos sistemas de tratamento do Continente em 2024, segundo a Agência Portuguesa do Ambiente. «Saco comum» é apenas a recolha indiferenciada; «Tudo» inclui também a recolha seletiva.</Info></TituloSeccao>
+      <Seletor legenda="Ver" valor={String(q)} onMudar={(v) => setQ(Number(v))} opcoes={[{ valor: "1", rotulo: "Lixo indiferenciado" }, { valor: "0", rotulo: "Total" }]} />
       <div className="lix-saco-corpo">
         <svg viewBox="0 0 380 500" role="img" aria-label={l.map((x) => `${x.n}: ${pct(x.v, 1)}`).join("; ")}>
           <clipPath id="lix-dentro-saco"><path d="M176 74q-14-26-44-40 24-12 58-4 34-8 58 4-30 14-44 40 62 14 112 84 42 60 34 176-8 104-60 128-44 14-100 14t-100-14q-52-24-60-128-8-116 34-176 50-70 112-84z" /></clipPath>
@@ -27,7 +27,7 @@ export function Saco() {
         <div>
           <p className="lix-grande" aria-live="polite"><b>{pct(s.v, 1)}</b><span>{s.n}</span></p>
           <ol className="lix-fracoes">{[...l].map((x, i) => ({ ...x, i })).sort((a, b) => b.v - a.v).map((x) => <li key={x.n}><button type="button" aria-pressed={x.i === sel} onClick={() => setSel(x.i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setSel(x.i); }}><i style={{ background: x.cor }} />{x.n}<b>{num(x.v, 1)}</b></button></li>)}</ol>
-          <p className="lix-nota">{q === 1 ? <>Quase metade do saco comum são restos de comida e de jardim. Papel, plástico, vidro e metais somam mais <b>{pct(reciclavel)}</b>, apesar de terem contentor próprio.</> : <>Papel, plástico, vidro e metais são <b>{pct(reciclavel)}</b> de tudo o que se deita fora.</>}</p>
+          <p className="lix-nota">{q === 1 ? <>Os restos de comida e de jardim são quase metade do lixo indiferenciado. O papel, o plástico, o vidro e os metais somam mais <b>{pct(reciclavel)}</b>, embora tenham contentores próprios.</> : <>O papel, o plástico, o vidro e os metais são <b>{pct(reciclavel)}</b> do total de resíduos urbanos.</>}</p>
         </div>
       </div>
     </section>

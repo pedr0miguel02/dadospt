@@ -68,6 +68,8 @@ export function pctBrancos(r: Resultado): number | null {
 }
 
 export function pctNulos(r: Resultado): number | null {
+  // Zero num território com milhares de votantes é falta de dado (o ficheiro oficial de 1975), e não ausência de nulos
+  if (r.nulos === 0 && (r.votantes ?? 0) > 20_000) return null;
   return r.votantes && r.nulos !== undefined ? (100 * r.nulos) / r.votantes : null;
 }
 

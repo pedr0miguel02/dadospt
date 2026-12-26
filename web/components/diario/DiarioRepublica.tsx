@@ -59,7 +59,7 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
     <div className="dr">
       {calendario && (
         <figure className="dr-calendario">
-          <figcaption>Quantos atos saíram em cada dia</figcaption>
+          <figcaption>Diplomas publicados em cada dia</figcaption>
           <div className="dr-calendario-colunas">
             {calendario.dias.map(([d, r], k) => {
               const total = r ? Object.values(r).reduce((t, v) => t + v, 0) : 0;
@@ -89,7 +89,7 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
           conta={<b>{visiveis.length.toLocaleString("pt-PT")} {visiveis.length === 1 ? "ato" : "atos"}</b>}
         >
           <CampoEscolha rotulo="Tipo de ato" valor={f.ato} opcoes={[{ valor: "", rotulo: "Todos" }, ...grupos.filter((g) => g.n > 0).map((g) => ({ valor: g.id, rotulo: g.nome, quantos: g.n }))]} aoMudar={setFiltro} />
-          <CampoEscolha rotulo="Quem o publicou" valor={f.emissor} opcoes={[{ valor: "", rotulo: "Todos" }, ...emissores.map(([e, n]) => ({ valor: e, rotulo: e, quantos: n }))]} aoMudar={(emissor) => mudar({ emissor })} />
+          <CampoEscolha rotulo="Entidade" valor={f.emissor} opcoes={[{ valor: "", rotulo: "Todos" }, ...emissores.map(([e, n]) => ({ valor: e, rotulo: e, quantos: n }))]} aoMudar={(emissor) => mudar({ emissor })} />
           <CampoEscolha rotulo="Dia" valor={f.dia} opcoes={[{ valor: "", rotulo: "Todos" }, ...datas.map((d) => ({ valor: d, rotulo: dia(d) }))]} aoMudar={(d) => mudar({ dia: d })} />
         </PainelFiltros>
       </div>

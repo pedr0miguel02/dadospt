@@ -66,7 +66,7 @@ export function analiseTerritorio(valores: ValorTerritorio[], medidas: Medida[],
     const dif = v.valor - v.total!;
     const destaque = v.unidade === "%" ? `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif), 1)} p.p.` : r >= 2 ? `${numero(r, 1)}×` : `${dif > 0 ? "+" : "−"}${numero(Math.abs(r - 1) * 100, 0)} %`;
     const como = v.unidade === "%" ? `está **${numero(Math.abs(dif), 1)} pontos percentuais ${dif > 0 ? "acima" : "abaixo"}** do valor ${pais(v)}` : r >= 2 ? `é **${numero(r, 1)} vezes** o valor ${pais(v)}` : `está **${numero(Math.abs(r - 1) * 100, 0)} % ${dif > 0 ? "acima" : "abaixo"}** do valor ${pais(v)}`;
-    usar(m.id, { destaque, texto: `${maiuscula(m.nome)} ${como}: ${doisValores(v, v.valor, v.total!, ", contra ")}.` });
+    usar(m.id, { destaque, texto: `${maiuscula(m.nome)} ${como}: ${doisValores(v, v.valor, v.total!, ", em comparação com ")}.` });
   }
 
   // O que mais mudou em cinco anos
@@ -133,7 +133,7 @@ export const CONTAGENS: { id: string; nome: string; na: string }[] = [
   { id: "ine.0009107", nome: "Estrangeiros residentes", na: "dos estrangeiros residentes" },
   { id: "ine.0008111", nome: "Camas dos hospitais públicos", na: "das camas dos hospitais públicos" },
   { id: "ine.0012773", nome: "Carros novos registados", na: "dos carros novos registados" },
-  { id: "pt.habitacao.fogos-licenciados", nome: "Casas novas licenciadas", na: "das casas novas licenciadas" },
+  { id: "pt.habitacao.fogos-licenciados", nome: "Habitações novas licenciadas", na: "das casas novas licenciadas" },
   { id: "pt.economia.turismo", nome: "Dormidas de turistas", na: "das dormidas de turistas" },
   { id: "ine.0012841", nome: "Enfermeiros", na: "dos enfermeiros" },
   { id: "ine.0012838", nome: "Médicos", na: "dos médicos" },
@@ -164,7 +164,7 @@ export function analisePesos(valores: ValorTerritorio[]): Achado[] {
   const f = (x: number) => `${numero(x, x < 10 ? 1 : 0)}\u00a0%`;
   const fora: Achado[] = [];
   if (mais && mais.peso > p.populacao * 1.25) fora.push({ destaque: f(mais.peso), texto: `Tem ${f(p.populacao)} da população do país e **${f(mais.peso)} ${mais.na}** (${mais.periodo.slice(0, 4)}).` });
-  if (menos && menos.peso < p.populacao * 0.6) fora.push({ destaque: f(menos.peso), texto: `É em ${menos.nome.replace(/^./, (c) => c.toLowerCase())} que menos pesa: tem **${f(menos.peso)} ${menos.na}**, menos do que os ${f(p.populacao)} da população.` });
+  if (menos && menos.peso < p.populacao * 0.6) fora.push({ destaque: f(menos.peso), texto: `A menor percentagem do total do país é em ${menos.nome.replace(/^./, (c) => c.toLowerCase())}: tem **${f(menos.peso)} ${menos.na}**, menos do que os ${f(p.populacao)} da população.` });
   return fora;
 }
 
@@ -189,7 +189,7 @@ export function analiseEleicoes(codigos: string[], distrito: string | null, onde
   const g = ganhos(rs);
   if (g.length && rs.length > 3) {
     const nomes = g.map((x) => `${x.id === "gce" ? "grupos de cidadãos" : partido(x.id).sigla} ${x.total}`);
-    fora.push({ destaque: `${g[0].total} de ${rs.length}`, texto: `Nas autárquicas de ${ult.id.slice(0, 4)}, as ${rs.length} câmaras ficaram assim: **${nomes.join(", ")}** (as coligações contam no partido que as lidera).` });
+    fora.push({ destaque: `${g[0].total} de ${rs.length}`, texto: `Nas autárquicas de ${ult.id.slice(0, 4)}, as ${rs.length} câmaras tiveram os seguintes resultados: **${nomes.join(", ")}** (as coligações são atribuídas ao partido que as lidera).` });
   }
   return fora;
 }

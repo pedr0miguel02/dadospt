@@ -14,8 +14,8 @@ import { taxasLegais } from "@/lib/taxasLegais";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
-  title: "IMT e imposto do selo: quanto se paga na compra de uma casa",
-  description: "Calcule o IMT e o imposto do selo na compra de uma casa, com o IMT Jovem, as regiões autónomas, a habitação secundária e o crédito à habitação, com as taxas em vigor lidas do Portal das Finanças.",
+  title: "IMT e imposto do selo na compra de casa: simulador",
+  description: "IMT e imposto do selo a pagar na compra de uma casa, com o IMT Jovem, as regiões autónomas, a habitação secundária e o crédito à habitação.",
   alternates: { canonical: "/simuladores/imt" },
 };
 
@@ -38,21 +38,17 @@ export default function PaginaImt() {
         <header className="tema-cabeca">
           <IconeTema tema="imt" tamanho={72} classe="tema-icone" />
           <h1>IMT e imposto do selo</h1>
-          <p className="tema-resumo">
-            Quanto se paga de impostos ao comprar uma casa: o IMT, que vai para o município, e o imposto do selo, com o IMT Jovem, as
-            regiões autónomas e o crédito à habitação. As taxas são as do Código do IMT em vigor, lidas do Portal das Finanças.
-          </p>
+          <p className="tema-resumo">Impostos a pagar na compra de uma casa: o IMT, que é receita do município, e o imposto do selo. Inclui o IMT Jovem, as regiões autónomas e o crédito à habitação. As taxas são as do Código do IMT em vigor, obtidas no Portal das Finanças.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorImt imt={t.imt} selo={t.selo} ano={ano} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <p>
-              Na habitação, o valor reparte-se pelos escalões e cada parte paga a taxa do seu escalão (é o mesmo que a taxa média do
-              escalão anterior mais a taxa marginal sobre o excedente, como diz o artigo 17.º do Código do IMT). Nos dois últimos
-              escalões há uma taxa única sobre o valor todo. Os outros prédios urbanos pagam {numero(t.imt.outros_urbanos, 1)}{" "}% e os
+              Na habitação, o valor é dividido pelos escalões e a cada parte aplica-se a taxa do respetivo escalão (equivale à taxa média do escalão anterior mais a taxa marginal sobre o excedente, como prevê o artigo 17.º do Código do IMT). Nos dois últimos
+              escalões há uma taxa única sobre todo o valor. Os outros prédios urbanos pagam {numero(t.imt.outros_urbanos, 1)}{" "}% e os
               rústicos {numero(t.imt.rusticos, 1)}{" "}%.
             </p>
             <ul>
@@ -67,14 +63,13 @@ export default function PaginaImt() {
                 um cumpre as condições, cada um paga a sua metade (artigo 9.º do Código do IMT e artigo 7.º-A do Código do Imposto do Selo).
               </li>
               <li>
-                As empresas com sede em países com regime fiscal mais favorável pagam sempre 10{" "}%; o simulador não trata esse caso
-                nem as heranças, as doações, as permutas e os outros benefícios fiscais.
+                As empresas com sede em países com regime fiscal mais favorável pagam sempre 10{" "}%; o simulador não inclui esse caso nem as heranças, as doações, as permutas e os outros benefícios fiscais.
               </li>
             </ul>
             <p className="sim-fonte">
               Fonte: <a href={t.fontes.imt}>Código do IMT, artigo 17.º</a> e <a href={t.fontes.selo}>Tabela Geral do Imposto do Selo</a>, no
-              Portal das Finanças, verificados a {dataHora(t.lido)}. A informação do Portal das Finanças reproduz-se para fins não comerciais,
-              com indicação da fonte. O valor que conta é o da liquidação feita pela Autoridade Tributária.
+              Portal das Finanças, verificados a {dataHora(t.lido)}. A informação do Portal das Finanças é reproduzida para fins não comerciais,
+              com indicação da fonte. O valor a pagar é o da liquidação feita pela Autoridade Tributária.
             </p>
           </div>
         </details>

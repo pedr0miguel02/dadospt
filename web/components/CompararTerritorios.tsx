@@ -49,20 +49,20 @@ const TEXTOS: Record<TipoComparar, {
   concelho: {
     rotulos: ["Primeiro concelho", "Segundo concelho", "Terceiro concelho", "Quarto concelho"], placeholder: "Escreva ou escolha um concelho",
     abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome.",
-    escolha: "Escolha pelo menos dois concelhos, até quatro, para ver os indicadores lado a lado.", mesmo: "Escolheu o mesmo concelho mais de uma vez.",
-    todos: "com valores para todos os concelhos escolhidos", juntar: "Juntar outro concelho", tirar: "Tirar este concelho",
+    escolha: "Escolha pelo menos dois concelhos, até quatro, para comparar os indicadores.", mesmo: "Escolheu o mesmo concelho mais de uma vez.",
+    todos: "com valores para todos os concelhos escolhidos", juntar: "Adicionar outro concelho", tirar: "Retirar este concelho",
   },
   distrito: {
     rotulos: ["Primeiro distrito", "Segundo distrito", "Terceiro distrito", "Quarto distrito"], placeholder: "Escreva ou escolha um distrito",
     abrir: "Abrir a lista de distritos", fechar: "Fechar a lista de distritos", vazio: "Nenhum distrito com esse nome.",
-    escolha: "Escolha pelo menos dois distritos (ou regiões autónomas), até quatro, para ver os indicadores lado a lado.", mesmo: "Escolheu o mesmo distrito mais de uma vez.",
-    todos: "com valores para todos os territórios escolhidos", juntar: "Juntar outro distrito", tirar: "Tirar este distrito",
+    escolha: "Escolha pelo menos dois distritos (ou regiões autónomas), até quatro, para comparar os indicadores.", mesmo: "Escolheu o mesmo distrito mais de uma vez.",
+    todos: "com valores para todos os territórios escolhidos", juntar: "Adicionar outro distrito", tirar: "Retirar este distrito",
   },
   regiao: {
     rotulos: ["Primeira região", "Segunda região", "Terceira região", "Quarta região"], placeholder: "Escreva ou escolha uma região",
     abrir: "Abrir a lista de regiões", fechar: "Fechar a lista de regiões", vazio: "Nenhuma região com esse nome.",
-    escolha: "Escolha pelo menos duas regiões, até quatro, para ver os indicadores lado a lado.", mesmo: "Escolheu a mesma região mais de uma vez.",
-    todos: "com valores para todas as regiões escolhidas", juntar: "Juntar outra região", tirar: "Tirar esta região",
+    escolha: "Escolha pelo menos duas regiões, até quatro, para comparar os indicadores.", mesmo: "Escolheu a mesma região mais de uma vez.",
+    todos: "com valores para todas as regiões escolhidas", juntar: "Adicionar outra região", tirar: "Retirar esta região",
   },
 };
 
@@ -179,14 +179,14 @@ export function CompararTerritorios({ tipo, opcoes: lista, indicadores }: { tipo
       </div>
 
       {repetido && <p className="comparar-aviso">{t.mesmo}</p>}
-      {erro && <p className="comparar-aviso">Não foi possível carregar os valores. Tente outra vez daqui a pouco.</p>}
+      {erro && <p className="comparar-aviso">Não foi possível carregar os valores. Tente novamente dentro de alguns minutos.</p>}
 
       {prontos && grupo && (
         <>
           <Frente indicadores={indicadores} vs={vs} lados={escolhidos.map(({ k, c }) => ({ k, nome: c.nome }))} />
           <Distancias indicadores={indicadores} vs={vs} lados={escolhidos.map(({ k, c }) => ({ k, nome: c.nome }))} />
           <section className="perfil ff-todos" aria-labelledby={`comparar-${tipo}-todos`}>
-            <TituloSeccao id={`comparar-${tipo}-todos`} ler={<>As duas barras de cada linha têm a mesma escala: a mais comprida é a do valor mais alto. A última coluna é o país.</>}>Todos os indicadores</TituloSeccao>
+            <TituloSeccao id={`comparar-${tipo}-todos`} ler={<>Em cada linha, as barras têm a mesma escala: a mais comprida corresponde ao valor mais alto. A última coluna é o valor do país.</>}>Todos os indicadores</TituloSeccao>
             <div className="ff-temas" role="group" aria-label="Tema" data-sem-imagem>
               {grupos.map((g) => <button key={g.tema} type="button" aria-pressed={g.tema === grupo.tema} onClick={() => setTema(g.tema)}><IconeTema tema={g.tema} tamanho={26} />{g.temaNome}<span>{g.itens.length}</span></button>)}
             </div>

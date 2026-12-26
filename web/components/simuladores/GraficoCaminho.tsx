@@ -55,7 +55,7 @@ export function GraficoCaminho({ passos, partida, unidade = "€", rotulo }: {
   const X = (ano: number) => (x1 === x0 ? m.esq + (largura - m.esq - m.dir) / 2 : m.esq + ((ano - x0) / (x1 - x0)) * (largura - m.esq - m.dir));
   const passoAnos = x1 - x0 <= (estreito ? 8 : 16) ? 1 : x1 - x0 <= (estreito ? 16 : 30) ? 2 : 5;
   // Os anos das pontas ficam sempre; os do meio, de tantos em tantos e sem encostar aos das pontas
-  const folga = estreito ? 34 : 40;
+  const folga = estreito ? 48 : 54;
   const marcasX = ordenados.filter((p) =>
     p.ano === x0 || p.ano === x1 || ((p.ano - x0) % passoAnos === 0 && X(p.ano) - X(x0) >= folga && X(x1) - X(p.ano) >= folga));
   const Y = (v: number) => m.cima + (1 - (v - y0) / (y1 - y0)) * (A - m.cima - m.baixo);

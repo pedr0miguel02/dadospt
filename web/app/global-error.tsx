@@ -14,12 +14,12 @@ export default function ErroGeral({ reset }: { error: Error & { digest?: string 
         <main style={{ maxWidth: "40rem", margin: "15vh auto", padding: "0 20px", lineHeight: 1.5 }}>
           <h1>Não foi possível mostrar esta página</h1>
           <p>
-            Ocorreu um erro ao preparar o site. Os dados não foram afetados. Tente carregar a página de novo ou volte à{" "}
+            Ocorreu um erro ao preparar o site. Os dados não foram afetados. Atualize a página ou volte à{" "}
             <a href="/">página inicial</a>.
           </p>
           <p>
             <button type="button" className="botao-principal" onClick={() => reset()}>
-              Tentar de novo
+              Tentar novamente
             </button>
           </p>
         </main>

@@ -19,7 +19,7 @@ import { Linha } from "./Linha";
 export type DiaTipo = [string, string, number];
 const INICIO = { q: "", ordem: "prazo", tipo: "", regiao: "", area: "", preco: "", prazo: "", dia: "", urgente: "", alterado: "", criterio: "", longos: "" };
 const PRECOS: [string, string, number, number][] = [["75", "Até 75 mil €", 0, 75e3], ["250", "75 a 250 mil €", 75e3, 250e3], ["1000", "250 mil € a 1 M€", 250e3, 1e6], ["5000", "1 a 5 M€", 1e6, 5e6], ["mais", "Mais de 5 M€", 5e6, Infinity], ["sem", "Sem preço base", -1, -1]];
-const ORDENS = [{ valor: "prazo", rotulo: "Prazo mais próximo" }, { valor: "recentes", rotulo: "Anunciados há menos tempo" }, { valor: "preco", rotulo: "Maior preço base" }, { valor: "barato", rotulo: "Menor preço base" }];
+const ORDENS = [{ valor: "prazo", rotulo: "Prazo mais próximo" }, { valor: "recentes", rotulo: "Anúncio mais recente" }, { valor: "preco", rotulo: "Maior preço base" }, { valor: "barato", rotulo: "Menor preço base" }];
 const n = (x: number) => x.toLocaleString("pt-PT");
 const mais = (d: string, k: number) => new Date(Date.parse(`${d}T12:00:00Z`) + k * 86_400_000).toISOString().slice(0, 10);
 const LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
@@ -95,7 +95,7 @@ export function Concursos({ hojeServidor, inicial, calendario, total }: { hojeSe
   const areas = useMemo(() => [...new Set(abertos.flatMap((c) => c.c.map((x) => x[0].slice(0, 2))))].filter((k) => DIVISOES[k]).sort((a, b) => DIVISOES[a].localeCompare(DIVISOES[b], "pt")), [abertos]);
   const nomes: Partial<Record<keyof typeof INICIO, string>> = {
     q: `«${f.q}»`, tipo: tipoDe(f.tipo).nome, regiao: f.regiao, area: DIVISOES[f.area], preco: PRECOS.find((x) => x[0] === f.preco)?.[1], prazo: `Prazo até ${f.prazo} dias`,
-    dia: f.dia && `Terminam a ${LONGO.format(new Date(`${f.dia}T12:00:00Z`))}`, urgente: "Urgentes", alterado: "Alterados", criterio: "Só o preço conta", longos: "Com sistemas de aquisição",
+    dia: f.dia && `Terminam a ${LONGO.format(new Date(`${f.dia}T12:00:00Z`))}`, urgente: "Urgentes", alterado: "Alterados", criterio: "Critério único: preço", longos: "Com sistemas de aquisição",
   };
   const escolhidos: Escolhido[] = ativos.filter((k) => k !== "ordem").map((k) => ({ chave: k, texto: nomes[k] ?? "", tirar: () => ver({ [k]: "" }) }));
   const soma = lista.reduce((t, c) => t + (c.v ?? 0), 0);
@@ -104,13 +104,13 @@ export function Concursos({ hojeServidor, inicial, calendario, total }: { hojeSe
     <div className="cos">
       <div className="cos-lado">
         <Calendario hoje={hoje} dias={porDia} escolhido={f.dia} aoEscolher={(d) => ver({ dia: d, prazo: "" })} />
-        <p className="cos-nota">O número é o de concursos que deixam de receber propostas nesse dia. Escolha um dia para ver só os dele.</p>
+        <p className="cos-nota">O número indica os concursos cujo prazo termina nesse dia. Escolha um dia para ver apenas esses concursos.</p>
       </div>
       <div className="cos-corpo">
         <PainelFiltros
           rotulo="Filtros dos concursos" escolhidos={escolhidos} aoLimpar={() => { limpar(); setQuantos(12); }}
-          procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="O que se compra, entidade, NIF, CPV ou n.º do anúncio" aoMudar={(q) => ver({ q })} />}
-          conta={pronto ? <><b>{n(lista.length)} {lista.length === 1 ? "concurso" : "concursos"}</b>{soma > 0 && <>, {euros(soma)} de preço base</>}</> : erro ? "Não foi possível carregar todos os concursos; estão aqui os primeiros." : <><b>{n(total)} concursos</b></>}
+          procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="Objeto do contrato, entidade, NIF, CPV ou n.º do anúncio" aoMudar={(q) => ver({ q })} />}
+          conta={pronto ? <><b>{n(lista.length)} {lista.length === 1 ? "concurso" : "concursos"}</b>{soma > 0 && <>, {euros(soma)} de preço base</>}</> : erro ? "Não foi possível carregar todos os concursos; são mostrados os primeiros." : <><b>{n(total)} concursos</b></>}
         >
           <CampoEscolha rotulo="Ordenar por" valor={f.ordem} opcoes={ORDENS} aoMudar={(ordem) => ver({ ordem })} largo />
           <CampoEscolha rotulo="Tipo" valor={f.tipo} opcoes={[{ valor: "", rotulo: "Todos" }, ...TIPOS.filter((t) => porTipo.get(t.chave) || f.tipo === t.chave).map((t) => ({ valor: t.chave, rotulo: t.nome, quantos: porTipo.get(t.chave) ?? 0 }))]} aoMudar={(tipo) => ver({ tipo })} />
@@ -120,7 +120,7 @@ export function Concursos({ hojeServidor, inicial, calendario, total }: { hojeSe
           <CampoEscolha rotulo="Prazo" valor={f.prazo} opcoes={[{ valor: "", rotulo: "Qualquer" }, { valor: "3", rotulo: "Até 3 dias" }, { valor: "7", rotulo: "Até 7 dias" }, { valor: "15", rotulo: "Até 15 dias" }, { valor: "30", rotulo: "Até 30 dias" }]} aoMudar={(prazo) => ver({ prazo, dia: "" })} />
           <CampoCaixa rotulo="Só urgentes" valor={!!f.urgente} aoMudar={(v) => ver({ urgente: v ? "1" : "" })} />
           <CampoCaixa rotulo="Só alterados" valor={!!f.alterado} aoMudar={(v) => ver({ alterado: v ? "1" : "" })} />
-          <CampoCaixa rotulo="Só o preço conta" valor={!!f.criterio} aoMudar={(v) => ver({ criterio: v ? "1" : "" })} />
+          <CampoCaixa rotulo="Critério único: preço" valor={!!f.criterio} aoMudar={(v) => ver({ criterio: v ? "1" : "" })} />
           <CampoCaixa rotulo="Incluir sistemas de aquisição e de qualificação" valor={!!f.longos} aoMudar={(v) => ver({ longos: v ? "1" : "" })} ajuda="Recebem candidaturas durante anos" />
         </PainelFiltros>
         {lista.length > 0 ? <ol className="co-lista">{lista.slice(0, quantos).map((c, i) => <Linha key={c.n} c={c} hoje={hoje} esconder={i > 6} />)}</ol> : <p className="co-vazio">Nenhum concurso aberto com estes filtros.</p>}

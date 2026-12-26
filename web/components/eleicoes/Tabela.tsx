@@ -73,7 +73,7 @@ export function TabelaResultados({ cands, legenda, mostrarMandatos = true, anter
               <th scope="row">
                 {onEscolher ? (
                   <button type="button" className="ele-cand ele-cand-botao" aria-pressed={ativo} onClick={() => onEscolher(ativo ? null : chave)}
-                    title={ativo ? "Deixar de realçar nos mapas" : "Ver nos mapas onde ganhou"}>
+                    title={ativo ? "Deixar de realçar nos mapas" : "Ver no mapa onde ganhou"}>
                     <Simbolos ids={c.partidos.map((q) => q.id)} cores={c.cores} />
                     <span className="ele-sigla">{c.sigla}</span>
                     {c.nome && c.nome !== c.sigla && <span className="ele-nome">{c.nome}</span>}

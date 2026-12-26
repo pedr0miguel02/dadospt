@@ -76,7 +76,7 @@ export function analiseRecentes(d: Recentes, nomes: Record<string, string>): Ach
   const r: Achado[] = [];
   r.push({ destaque: n(cs.length), texto: `De ${dia(d.dias[0][0])} a ${dia(d.ate)} foram publicados **${n(cs.length)} contratos**, no valor de ${euros(total)}.` });
   const maior = [...cs].sort((a, b) => b[5] - a[5])[0];
-  r.push({ destaque: euros(maior[5]), texto: `O maior é de **${d.nomes[maior[3]][1]}**${maior[4] >= 0 ? `, com ${d.nomes[maior[4]][1]}` : ""}: «${maior[7].replace(/[.\s]+$/, "")}».` });
+  r.push({ destaque: euros(maior[5]), texto: `O contrato de maior valor é de **${d.nomes[maior[3]][1]}**${maior[4] >= 0 ? `, com ${d.nomes[maior[4]][1]}` : ""}: «${maior[7].replace(/[.\s]+$/, "")}».` });
   const ad = cs.filter((c) => c[6] === "a");
   r.push({ destaque: percentagem((ad.length / cs.length) * 100), texto: `**${n(ad.length)} são ajustes diretos**: ${percentagem((ad.length / cs.length) * 100)} dos contratos e ${percentagem((ad.reduce((t, c) => t + c[5], 0) / total) * 100)} do valor.` });
   const mais = new Map<number, number>();
@@ -86,7 +86,7 @@ export function analiseRecentes(d: Recentes, nomes: Record<string, string>): Ach
   const onde = new Map<string, number>();
   for (const c of cs) for (const l of c[8]) onde.set(l, (onde.get(l) ?? 0) + 1);
   const topo = [...onde].sort((a, b) => b[1] - a[1]).slice(0, 3);
-  r.push({ destaque: n(onde.size), texto: `Há contratos para executar em **${n(onde.size)} dos 308 concelhos**. Os que têm mais são ${topo.map(([l, k]) => `${nomes[l]} (${n(k)})`).join(", ").replace(/, ([^,]*)$/, " e $1")}.` });
+  r.push({ destaque: n(onde.size), texto: `Os contratos são executados em **${n(onde.size)} dos 308 concelhos**. Os concelhos com mais contratos são ${topo.map(([l, k]) => `${nomes[l]} (${n(k)})`).join(", ").replace(/, ([^,]*)$/, " e $1")}.` });
   const atraso = cs.filter((c) => c[2]).map((c) => (Date.parse(c[1]) - Date.parse(c[2])) / 86_400_000).filter((x) => x >= 0).sort((a, b) => a - b);
   if (atraso.length > 100) { const tarde = atraso.filter((x) => x > 90).length; r.push({ destaque: `${n(Math.round(atraso[Math.floor(atraso.length / 2)]))} dias`, texto: `Metade destes contratos foi publicada até **${n(Math.round(atraso[Math.floor(atraso.length / 2)]))} dias** depois de assinada. ${n(tarde)} foram assinados há mais de três meses.` }); }
   return r;

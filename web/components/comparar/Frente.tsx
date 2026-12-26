@@ -32,9 +32,9 @@ export const BrasaoLado = ({ codigo }: { codigo: string }) => <img key={codigo} 
 
 /** Os indicadores que se veem primeiro, com um nome curto. */
 const PRIMEIROS: [string, string][] = [
-  ["ine.0012915", "Habitantes"], ["pt.populacao.residente", "Habitantes"], ["pt.habitacao.vendas-m2", "Comprar casa, por m²"], ["pt.habitacao.rendas.novos-contratos", "Arrendar casa, por m²"], ["pt.rendimentos.ganho-medio", "Salário de quem lá trabalha"], ["pt.rendimentos.rendimento-declarado", "Rendimento declarado por agregado"], ["pt.populacao.envelhecimento", "Idosos por 100 jovens"], ["pt.populacao.natalidade-taxa", "Nascimentos por mil habitantes"], ["pt.saude.medicos", "Médicos por mil habitantes"], ["pt.economia.turismo", "Dormidas de turistas por 100 habitantes"], ["pt.rendimentos.trabalhadores-ensino-superior", "Trabalhadores com curso superior"], ["pt.protecao-social.rsi", "Beneficiários do RSI por mil habitantes"], ["pt.protecao-social.pensao-media", "Pensão média por ano"], ["pt.financas.camaras-receitas-habitante", "Receitas da câmara por habitante"], ["pt.ambiente.residuos-urbanos", "Lixo por habitante"], ["pt.economia.exportacoes-bens", "Exportações no mês"],
+  ["ine.0012915", "Habitantes"], ["pt.populacao.residente", "Habitantes"], ["pt.habitacao.vendas-m2", "Comprar casa, por m²"], ["pt.habitacao.rendas.novos-contratos", "Arrendar casa, por m²"], ["pt.rendimentos.ganho-medio", "Salário médio de quem trabalha no concelho"], ["pt.rendimentos.rendimento-declarado", "Rendimento declarado por agregado"], ["pt.populacao.envelhecimento", "Idosos por 100 jovens"], ["pt.populacao.natalidade-taxa", "Nascimentos por mil habitantes"], ["pt.saude.medicos", "Médicos por mil habitantes"], ["pt.economia.turismo", "Dormidas de turistas por 100 habitantes"], ["pt.rendimentos.trabalhadores-ensino-superior", "Trabalhadores com curso superior"], ["pt.protecao-social.rsi", "Beneficiários do RSI por mil habitantes"], ["pt.protecao-social.pensao-media", "Pensão média por ano"], ["pt.financas.camaras-receitas-habitante", "Receitas da câmara por habitante"], ["pt.ambiente.residuos-urbanos", "Resíduos por habitante"], ["pt.economia.exportacoes-bens", "Exportações no mês"],
 ];
-const escrito = (v: number, i: IndicadorComparar, ref: number) => { const p = partesDoValor(v, i.unidade, ref >= 1000 ? 0 : ref < 10 ? Math.max(1, i.casas) : i.casas, ref), s = /^(€|%|M€|mil M€|milhões|milhões €|mil)/.exec(p.sufixo ?? "")?.[0] ?? (/^euros/.test(i.unidade) ? "€" : ""); return `${p.numero}${s ? ` ${s}` : ""}`; };
+const escrito = (v: number, i: IndicadorComparar, ref: number) => { const p = partesDoValor(v, i.unidade, ref >= 1000 ? 0 : ref < 10 ? Math.max(1, i.casas) : i.casas, ref), sufixo = (p.sufixo ?? "").replace(/^mil milhões de (€|euros)/, "mil M€").replace(/^milhões de (€|euros)/, "M€"), s = /^(€|%|M€|mil M€|mil milhões|milhões|mil)/.exec(sufixo)?.[0] ?? (/^euros/.test(i.unidade) ? "€" : ""); return `${p.numero}${s ? ` ${s}` : ""}`; };
 
 export function Frente({ indicadores, vs, lados }: { indicadores: IndicadorComparar[]; vs: Valores[]; lados: Lado[] }) {
   const linhas = useMemo(() => {
@@ -46,7 +46,7 @@ export function Frente({ indicadores, vs, lados }: { indicadores: IndicadorCompa
   if (!linhas.length) return null;
   return (
     <section className="ff-frente" data-n={lados.length} aria-labelledby="ff-frente">
-      <TituloSeccao id="ff-frente">Frente a frente<Info sobre="as barras"><Ler>Cada linha é um indicador. A barra azul puxa para a esquerda e a vermelha para a direita: a mais comprida é a de quem tem o valor mais alto.</Ler>Em cada linha, as barras têm a mesma escala e começam no zero. O valor é o mais recente de cada indicador, publicado pelo INE. Ter o valor mais alto não quer dizer ser melhor: depende do que se mede.</Info></TituloSeccao>
+      <TituloSeccao id="ff-frente">Comparação dos indicadores<Info sobre="as barras"><Ler>Cada linha é um indicador, com a barra azul para o primeiro território e a vermelha para o segundo. A barra mais comprida corresponde ao valor mais alto.</Ler>Em cada linha, as barras têm a mesma escala e começam no zero. O valor é o mais recente de cada indicador, publicado pelo INE. O valor mais alto nem sempre é o melhor: depende do indicador.</Info></TituloSeccao>
       <ul>
         {linhas.map(({ i, nome }) => { const v = vs.map((x) => x[i.id][0]), max = Math.max(...v); return (
           <li key={i.id}>
@@ -66,7 +66,7 @@ export function Distancias({ indicadores, vs, lados }: { indicadores: IndicadorC
   if (l.length < 3) return null;
   return (
     <section className="ff-longe" aria-labelledby="ff-longe">
-      <TituloSeccao id="ff-longe">Onde mais se afastam<Info sobre="as distâncias"><Ler>Os dois círculos são os dois territórios e a área é o valor de cada um. O número diz quantas vezes o maior contém o menor.</Ler>Os indicadores por habitante, em percentagem ou em euros em que o valor mais alto mais vezes contém o mais baixo, dois por tema no máximo. A área de cada círculo é proporcional ao valor.</Info></TituloSeccao>
+      <TituloSeccao id="ff-longe">Maiores diferenças<Info sobre="as distâncias"><Ler>Os dois círculos são os dois territórios e a área é o valor de cada um. O número indica quantas vezes o maior valor é superior ao menor.</Ler>São os indicadores por habitante, em percentagem ou em euros, com maior diferença relativa entre os dois territórios, com um máximo de dois por tema. A área de cada círculo é proporcional ao valor.</Info></TituloSeccao>
       <ul>
         {l.map(({ i, v, max, min, r }) => { const a = v.indexOf(max), b = v.indexOf(min); return (
           <li key={i.id}>

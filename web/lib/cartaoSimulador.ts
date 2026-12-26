@@ -160,7 +160,7 @@ export function cartaoDoSimulador(d: DadosSimulador): CartaoPartilha {
   if (dados.length && !meu?.semDados) partes.push({ tipo: "etiquetas", titulo: "Com estes dados", itens: dados });
   return {
     titulo: d.titulo,
-    subtitulo: "O resultado do simulador do Lusómetro com os dados escolhidos, que ficam por baixo.",
+    subtitulo: "Resultado do simulador do Lusómetro com os dados indicados.",
     destaque: meu ? (meu.destaque ?? null) : nota ? notaCurta(nota.charAt(0).toUpperCase() + nota.slice(1)) : null,
     fonte: fonte ? (/^Fontes?\b/.test(fonte) ? fonte : `Fonte: ${fonte}`) : "Cálculo do simulador do Lusómetro com os dados escolhidos",
     endereco: d.endereco,

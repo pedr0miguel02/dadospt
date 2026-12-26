@@ -10,7 +10,7 @@ import { cartaoMudancaHora } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Mudança da hora",
-  description: "Quando mudam os relógios em Portugal: data e hora da mudança no continente, na Madeira e nos Açores.",
+  description: "Data e hora da mudança da hora em Portugal continental, na Madeira e nos Açores.",
   alternates: { canonical: "/calendario/mudanca-da-hora" },
 };
 
@@ -29,14 +29,11 @@ export default function PaginaMudancaHora() {
         <header className="tema-cabeca">
           <IconeTema tema="maquina" tamanho={72} classe="tema-icone" />
           <h1>Mudança da hora</h1>
-          <p className="tema-resumo">
-            A hora de verão começa no último domingo de março e acaba no último domingo de outubro, à mesma hora em toda a União
-            Europeia (1h00 UTC). Nos Açores, que estão noutro fuso, a mudança é no mesmo instante, mas os relógios locais marcam menos uma hora.
-          </p>
+          <p className="tema-resumo">A hora de verão começa no último domingo de março e termina no último domingo de outubro, no mesmo instante em toda a União Europeia (1h00 UTC). Nos Açores, onde o fuso horário é diferente, os relógios marcam menos uma hora nesse momento.</p>
         </header>
         <MudancaHora anos={anosDoCalendario()} />
         <section className="cal-fontes" aria-labelledby="cal-fontes-h">
-          <h2 id="cal-fontes-h">De onde vêm as datas</h2>
+          <h2 id="cal-fontes-h">Origem das datas</h2>
           <ul>
             <li>
               Hora legal em Portugal: Decreto-Lei n.º 17/96, de 8 de março, e Diretiva 2000/84/CE do Parlamento Europeu e do
@@ -47,8 +44,7 @@ export default function PaginaMudancaHora() {
               inverno e os Açores em UTC-1, por isso a mudança é às 00:00 locais em março e às 01:00 locais em outubro.
             </li>
             <li>
-              A União Europeia tem discutido acabar com a mudança da hora. Enquanto a lei não mudar, as datas seguem esta regra; se
-              mudar, esta página muda também.
+              A União Europeia tem discutido acabar com a mudança da hora. Enquanto a lei não mudar, as datas seguem esta regra; se a lei mudar, esta página será atualizada.
             </li>
           </ul>
         </section>

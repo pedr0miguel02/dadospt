@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  * de 24 horas, confirmados em novembro de 2026); rever se o plano de alojamento mudar.
  */
 export default function Privacidade() {
-  const cartao = cartaoIndice("Privacidade no Lusómetro", "Sem cookies, estatísticas anónimas de visitas e a localização usada só no navegador. O que o site faz com os dados.", ["1. Responsável pelo tratamento", "2. Dados recolhidos", "3. Registos técnicos do alojamento", "4. Estatísticas de visitas", "5. Cookies e armazenamento local", "6. Localização", "7. Fontes oficiais e serviços de terceiros", "8. Dados pessoais publicados no site", "9. Inteligência artificial", "10. Direitos dos titulares", "11. Alterações"], "privacidade");
+  const cartao = cartaoIndice("Privacidade no Lusómetro", "Sem cookies, estatísticas anónimas de visitas e a localização usada só no navegador. Tratamento dos dados no site.", ["1. Responsável pelo tratamento", "2. Dados recolhidos", "3. Registos técnicos do alojamento", "4. Estatísticas de visitas", "5. Cookies e armazenamento local", "6. Localização", "7. Fontes oficiais e serviços de terceiros", "8. Dados pessoais publicados no site", "9. Inteligência artificial", "10. Direitos dos titulares", "11. Alterações"], "privacidade");
   return (
     <Pagina>
       <div className="pagina-texto">
@@ -137,8 +137,7 @@ export default function Privacidade() {
         <section>
           <h2>6. Localização</h2>
           <p>
-            Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra o que fica
-            mais perto pede a localização ao navegador, que só a dá depois de o utilizador autorizar; na página dos transportes
+            Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra os locais mais próximos pede a localização ao navegador, que só a disponibiliza depois da autorização do utilizador; na página dos transportes
             públicos, o mesmo acontece com o botão que usa a localização como ponto de partida. A localização é usada apenas no
             próprio navegador, para calcular as distâncias e o caminho: não é enviada ao servidor nem a terceiros, e não é
             guardada. Os pontos de partida e de chegada escritos ou escolhidos no mapa também ficam só no navegador.

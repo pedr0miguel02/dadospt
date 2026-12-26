@@ -47,7 +47,7 @@ export function Cordilheira({ serras }: { serras: Serra[] }) {
         <Seletor legenda="Contratos" valor={tipo} opcoes={[{ valor: "bens", rotulo: "Bens e serviços" }, { valor: "obras", rotulo: "Obras" }]} onMudar={(v) => { setTipo(v as Tipo); setFoco(null); }} />
         <p className="mc-quadro" aria-live="polite">
           {f ? <><b>{f.l.s.rotulo}</b><span>{n(f.l.v[f.k])} contratos entre {n(f.k * passo)} € e {n((f.k + 1) * passo)} €, {percentagem(f.l.p[f.k])} dos {n(f.l.t)}</span></>
-            : <span>Cada linha é um ano. Quanto mais alta a montanha, mais contratos com esse preço. A linha a vermelho é o limite da lei.</span>}
+            : <span>Cada linha é um ano. A altura indica o número de contratos com esse preço. A linha vermelha é o limite legal.</span>}
         </p>
       </div>
       <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Preços dos ajustes diretos por ano. ${linhas.map((l) => `${l.s.rotulo}: ${percentagem(l.p[Math.min(l.s.limite[tipo] / passo - 1, bins - 1)])} no degrau antes do limite de ${n(l.s.limite[tipo])} euros`).join("; ")}.`} onPointerMove={mover} onPointerDown={mover} onPointerLeave={() => setFoco(null)}>

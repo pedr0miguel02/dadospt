@@ -33,11 +33,11 @@ export function Barometro({ temas, totais }: { temas: { tema: { id: string; nome
             <Link href={`/temas/${l.tema.id}`} className="bmt-tema"><IconeTema tema={l.tema.id} tamanho={20} /><span>{l.tema.nome}<small>{totais[l.tema.id] ?? l.piorou.length + l.melhorou.length + l.resto.length} indicadores</small></span></Link>
             <ul className="bmt-lado bmt-esq" aria-label={`Pioraram: ${l.piorou.length}`}>{l.piorou.map((r) => agulha(r, "piorou"))}</ul>
             <ul className="bmt-lado" aria-label={`Melhoraram: ${l.melhorou.length}`}>{l.melhorou.map((r) => agulha(r, "melhorou"))}</ul>
-            <ul className="bmt-lado bmt-resto" aria-label={`Sem melhor nem pior: ${l.resto.length}`}>{l.resto.map((r) => agulha(r, "outro"))}</ul>
+            <ul className="bmt-lado bmt-resto" aria-label={`Sem classificação: ${l.resto.length}`}>{l.resto.map((r) => agulha(r, "outro"))}</ul>
           </li>
         ))}
       </ol>
-      <p className="bmt-nota">Cada traço é um indicador, comparado com o último valor comparável. À direita, a cinzento, os {n("resto")} sem alteração ou em que subir não é melhor nem pior.</p>
+      <p className="bmt-nota">Cada traço é um indicador, comparado com o último valor comparável. À direita, a cinzento, os {n("resto")} sem alteração ou em que uma subida não é classificada como favorável ou desfavorável.</p>
     </div>
   );
 }

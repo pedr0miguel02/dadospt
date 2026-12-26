@@ -14,13 +14,13 @@ import { numero } from "@/lib/formato";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
-  title: "Quanto sobe a minha renda: o coeficiente de atualização das rendas",
-  description: "Simulador da atualização da renda com o coeficiente legal fixado em Diário da República, incluindo os coeficientes de anos em que a renda não foi atualizada.",
+  title: "Atualização da renda: simulador com o coeficiente legal",
+  description: "Nova renda com o coeficiente de atualização fixado em Diário da República, incluindo os coeficientes de anos em que a renda não foi atualizada.",
   alternates: { canonical: "/simuladores/renda" },
 };
 
 export default function Renda() {
-  const cartao = { titulo: "Quanto sobe a minha renda", endereco: "lusometro.pt/simuladores/renda", ficheiro: "simulador-renda" };
+  const cartao = { titulo: "Atualização da renda", endereco: "lusometro.pt/simuladores/renda", ficheiro: "simulador-renda" };
   const cs = coeficientesRendas();
   if (!cs || !cs.length) notFound();
   const ultimo = cs[cs.length - 1];
@@ -38,17 +38,14 @@ export default function Renda() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="renda" tamanho={72} classe="tema-icone" />
-          <h1>Quanto sobe a minha renda</h1>
-          <p className="tema-resumo">
-            Em {ultimo.ano}, as rendas podem subir até {numero((ultimo.coeficiente - 1) * 100, 2)}{" "}%, o coeficiente de
-            atualização fixado no Diário da República. Escreva a renda e o ano da última atualização para ver a nova renda máxima.
-          </p>
+          <h1>Atualização da renda</h1>
+          <p className="tema-resumo">Em {ultimo.ano}, as rendas podem subir até {numero((ultimo.coeficiente - 1) * 100, 2)}{" "}%, segundo o coeficiente de atualização publicado no Diário da República. Indique a renda e o ano da última atualização para calcular a nova renda máxima.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorRenda coeficientes={cs.map(({ ano, coeficiente, diploma }) => ({ ano, coeficiente, diploma }))} /></ComPartilha>
 
         <section className="sim-secao" aria-labelledby="rd-hist">
-          <h2 id="rd-hist">O coeficiente de cada ano<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano e o número diz por quanto se multiplica a renda: 1,0224 quer dizer mais 2,24 %. A que tem contorno é a que vale para o ano escolhido.</Ler></Info></h2>
+          <h2 id="rd-hist">Coeficiente de cada ano<Info rotulo="Como se lê este gráfico"><Ler>Cada coluna é um ano e o número é o fator de multiplicação da renda: 1,0224 significa mais 2,24 %. A coluna com contorno é a do ano escolhido.</Ler></Info></h2>
           <ol className="rd-historico">
             {cs.map((c) => (
               <li key={c.ano} data-atual={c.ano === ultimo.ano ? "" : undefined} style={{ "--h": Math.max(0, c.coeficiente - 1) / maxAumento } as React.CSSProperties}>
@@ -61,7 +58,7 @@ export default function Renda() {
         </section>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <p>
               A nova renda é a renda atual multiplicada pelo coeficiente do ano. O coeficiente resulta da variação média dos
@@ -69,12 +66,11 @@ export default function Renda() {
               Diário da República até 30 de outubro, para vigorar no ano seguinte.
             </p>
             <ul>
-              <li>É um limite, não uma obrigação: o senhorio pode não atualizar, e o contrato pode prever outra forma de atualização.</li>
+              <li>O coeficiente é um limite e não uma obrigação: o senhorio pode não atualizar, e o contrato pode prever outra forma de atualização.</li>
               <li>A primeira atualização só pode ser feita um ano depois do início do contrato, e as seguintes um ano depois da anterior.</li>
               <li>O senhorio tem de comunicar a nova renda por escrito, com pelo menos 30 dias de antecedência.</li>
               <li>
-                Os coeficientes dos anos em que a renda não foi atualizada podem aplicar-se mais tarde, desde que não tenham passado
-                mais de três anos sobre a data em que se podiam ter aplicado. O simulador junta-os quando escolhe um ano anterior.
+                Os coeficientes dos anos em que a renda não foi atualizada podem ser aplicados mais tarde, até três anos depois da data em que podiam ter sido aplicados. O simulador acumula-os quando é escolhido um ano anterior.
               </li>
               <li>Em 2023, a Lei n.º 19/2022 limitou o coeficiente a 1,02 nas rendas habitacionais.</li>
             </ul>

@@ -75,8 +75,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {analise.length > 2 && (
         <section className="tg-seccao" aria-labelledby="analise">
           <TituloSeccao base="" id="analise">
-            O que os números dizem
-            <Info sobre="esta análise">Frases escritas automaticamente a partir dos dados publicados, com as mesmas regras em todos os territórios. Mudam quando sai um valor novo.</Info>
+            Principais resultados
+            <Info sobre="esta análise">Textos gerados automaticamente a partir dos dados publicados, com as mesmas regras em todos os territórios. São atualizados com cada novo valor.</Info>
           </TituloSeccao>
           <Analise itens={analise} />
           <p className="ranking-nota">Fontes: INE e Ministério da Administração Interna.</p>
@@ -85,7 +85,7 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
 
       {rosa.length > 5 && (
         <section className="tg-seccao" aria-labelledby="perfil">
-          <TituloSeccao base="" id="perfil" ler={<>Cada pétala é um indicador e a cor é o assunto. Quanto mais comprida, mais alto é o valor deste território entre {entre}. Mais alto não quer dizer melhor. Toque numa pétala para ver o número.</>}>O perfil {doGrupo}</TituloSeccao>
+          <TituloSeccao base="" id="perfil" ler={<>Cada pétala é um indicador e a cor é o assunto. Quanto mais comprida, mais alto é o valor deste território entre {entre}. Um valor mais alto não significa um resultado melhor. Toque numa pétala para ver o número.</>}>Perfil {doGrupo}</TituloSeccao>
           <RosaPosicoes petalas={rosa} entre={entre} />
           <p className="ranking-nota">Fonte: INE.</p>
         </section>
@@ -94,8 +94,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {pesos && pesos.itens.length > 5 && (
         <section className="tg-seccao" aria-labelledby="peso">
           <TituloSeccao base="" id="peso">
-            Quanto pesa no país
-            <Info sobre="os pesos"><Ler>A linha de pé é o peso da população. As bolas à direita, a azul, são as coisas em que este território pesa mais do que a gente que tem; à esquerda, a vermelho, aquelas em que pesa menos.</Ler>A parte do total do país que está {no}, em cada coisa que se conta. A linha marca o peso na população: o que fica à direita pesa mais do que a população, o que fica à esquerda pesa menos. A escala é logarítmica, para se verem ao mesmo tempo os pesos pequenos e os grandes. Cada valor é do ano mais recente publicado.</Info>
+            Peso no total do país
+            <Info sobre="os pesos"><Ler>A linha vertical é a percentagem da população do país. Os círculos à direita, a azul, são os indicadores em que este território tem um peso superior ao da sua população; à esquerda, a vermelho, aqueles em que tem um peso inferior.</Ler>Percentagem do total do país {no}, em cada indicador. A escala é logarítmica, para representar valores pequenos e grandes no mesmo gráfico. Cada valor é do ano mais recente publicado.</Info>
           </TituloSeccao>
           <PesoNoPais populacao={pesos.populacao} itens={pesos.itens} />
           <p className="ranking-nota">Fonte: INE. Pesos calculados sobre os totais do país que o INE publica.</p>
@@ -104,7 +104,7 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
 
       {concelhos.length > 1 && (
         <section className="tg-seccao" aria-labelledby="mapa">
-          <TituloSeccao base="" id="mapa" ler={<>Quanto mais escuro o concelho, maior o valor, e as cores comparam com o país todo. Ao lado, cada ponto é um concelho do país, do mais baixo, à esquerda, ao mais alto: os azuis são os deste distrito.</>}>Concelho a concelho</TituloSeccao>
+          <TituloSeccao base="" id="mapa" ler={<>Quanto mais escuro o concelho, maior o valor, e as cores comparam com o país todo. Ao lado, cada ponto é um concelho do país, do mais baixo, à esquerda, ao mais alto: os azuis são os deste distrito.</>}>Indicadores por concelho</TituloSeccao>
           <MapaNuvem indicadores={indicadores} inicial="pt.habitacao.vendas-m2" concelhos={lista} nomeGrupo={doGrupo} />
           <p className="ranking-nota">Fontes: INE e IEFP. As cores do mapa comparam com todos os concelhos do país.</p>
         </section>
@@ -113,8 +113,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {concelhos.length > 1 && (
         <section className="tg-seccao" aria-labelledby="matriz">
           <TituloSeccao base="" id="matriz">
-            Os concelhos lado a lado
-            <Info sobre="as cores"><Ler>Cada linha é um concelho e cada coluna um indicador. Quanto mais escuro o quadrado, mais alto é o valor entre todos os concelhos do país, o que nem sempre é melhor.</Ler>Em cada coluna, os concelhos do país com valor dividem-se em cinco grupos iguais. O quadrado mais escuro está entre os 20 % com valores mais altos; o mais claro, entre os 20 % com valores mais baixos. Mais alto não quer dizer melhor.</Info>
+            Comparação entre concelhos
+            <Info sobre="as cores"><Ler>Cada linha é um concelho e cada coluna um indicador. Quanto mais escuro o quadrado, mais alto é o valor entre todos os concelhos do país, o que nem sempre é melhor.</Ler>Em cada coluna, os concelhos do país com valor dividem-se em cinco grupos iguais. O quadrado mais escuro está entre os 20 % com valores mais altos; o mais claro, entre os 20 % com valores mais baixos. Um valor mais alto não significa um resultado melhor.</Info>
           </TituloSeccao>
           <Longa quantos={lista.length}><MatrizConcelhos concelhos={lista} rotulo={`Indicadores dos concelhos ${doGrupo}`} /></Longa>
           <p className="ranking-nota">Fonte: INE.</p>
@@ -124,8 +124,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {voto && (
         <section className="tg-seccao" aria-labelledby="voto">
           <TituloSeccao base="" id="voto">
-            Como vota nas legislativas
-            <Info sobre="os votos"><Ler>Em cada eleição, a altura de cada cor é a parte dos votos desse partido no distrito. Quando a faixa engrossa, o partido cresceu. À direita, os números do ano escolhido.</Ler>Percentagens sobre o total de votantes. Uma coligação conta no partido que a lidera (a AD, no PSD). Os partidos estão da esquerda para a direita do espetro, de baixo para cima; os que nunca chegaram a 4 % juntam-se em «Outros».{!distrito && " É a soma dos votos dos concelhos: as regiões não são círculos eleitorais e por isso não elegem deputados."}</Info>
+            Votos nas eleições legislativas
+            <Info sobre="os votos"><Ler>Em cada eleição, a altura de cada cor é a percentagem de votos desse partido. Os valores do ano escolhido estão à direita.</Ler>Percentagens sobre o total de votantes. Uma coligação conta no partido que a lidera (a AD, no PSD). Os partidos estão da esquerda para a direita do espetro, de baixo para cima; os que nunca atingiram 4 % estão agrupados em «Outros».{!distrito && " É a soma dos votos dos concelhos: as regiões não são círculos eleitorais e por isso não elegem deputados."}</Info>
           </TituloSeccao>
           <VotoGrupo dados={voto} nome={nome} />
           <p className="ranking-nota">Fonte: Ministério da Administração Interna. <Link href="/eleicoes/legislativas" data-sem-imagem="">Todos os resultados das legislativas</Link></p>
@@ -135,8 +135,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {concelhos.length > 1 && (
         <section className="tg-seccao" aria-labelledby="camaras">
           <TituloSeccao base="" id="camaras">
-            Quem ganhou cada câmara
-            <Info sobre="as cores"><Ler>Cada linha é um concelho e cada coluna uma eleição. A cor é a do partido que ficou à frente. Uma linha toda da mesma cor é uma câmara que nunca mudou de mãos.</Ler>A cor é a do partido com mais votos para a câmara municipal. Numa coligação, é a do partido que a lidera e o quadrado tem uma marca no canto.</Info>
+            Partido mais votado em cada câmara
+            <Info sobre="as cores"><Ler>Cada linha é um concelho e cada coluna uma eleição. A cor é a do partido mais votado.</Ler>A cor é a do partido com mais votos para a câmara municipal. Numa coligação, é a do partido que a lidera e o quadrado tem uma marca no canto.</Info>
           </TituloSeccao>
           <Longa quantos={lista.length}><CamarasGrupo concelhos={lista} /></Longa>
           <p className="ranking-nota">Fonte: Ministério da Administração Interna. <Link href="/eleicoes/autarquicas" data-sem-imagem="">Todos os resultados das autárquicas</Link></p>
@@ -146,8 +146,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {contas && concelhos.length > 1 && (
         <section className="tg-seccao" aria-labelledby="contas">
           <TituloSeccao base="" id="contas">
-            As contas das câmaras, somadas
-            <Info sobre="a soma"><Ler>No gráfico grande, a altura de cada cor é o dinheiro dessa rubrica em cada ano, e a altura toda é o total. Na lista, cada linha tem a sua escala: serve para ver se sobe ou desce.</Ler>A soma das contas de gerência das {concelhos.length} câmaras {doGrupo}, calculada pelo Lusómetro. Inclui o que umas câmaras transferem para as outras. Os valores são os de cada ano, sem descontar a inflação.</Info>
+            Contas das câmaras, em conjunto
+            <Info sobre="a soma"><Ler>No gráfico principal, a altura de cada cor é o valor dessa rubrica em cada ano e a altura total é a soma. Na lista, cada linha tem a sua escala e mostra apenas a evolução dessa rubrica.</Ler>A soma das contas de gerência das {concelhos.length} câmaras {doGrupo}, calculada pelo Lusómetro. Inclui as transferências entre câmaras. Os valores são os de cada ano, sem ajuste à inflação.</Info>
           </TituloSeccao>
           <HistoricoContas dados={contas} inicial="d" />
           <p className="ranking-nota">Fonte: DGAL. <span data-sem-imagem="">As contas de cada câmara: {concelhos.map((c, i) => <span key={c.codigo}>{i > 0 && ", "}<Link href={`/financas-das-camaras/${c.slug}`}>{c.nome}</Link></span>)}.</span></p>
@@ -156,7 +156,7 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
 
       {meteo && (
         <section className="tg-seccao" aria-labelledby="tempo">
-          <TituloSeccao base="" id="tempo" ler={<>Cada linha é um concelho e cada quadradinho é um dia. Quanto mais escuro, mais choveu. À direita, o total desses dias.</>}>{comChuva.length > 0 ? "Chuva e avisos" : "Avisos meteorológicos"}</TituloSeccao>
+          <TituloSeccao base="" id="tempo" ler={<>Cada linha é um concelho e cada quadrado é um dia. Quanto mais escuro, maior a precipitação. À direita, o total desses dias.</>}>{comChuva.length > 0 ? "Chuva e avisos" : "Avisos meteorológicos"}</TituloSeccao>
           <div className="tg-avisos"><AvisosConcelho avisos={avisos} lido={meteo.avisos_lidos ?? meteo.atualizado} onde={no} /></div>
           {chuva && comChuva.length > 0 && <Longa quantos={comChuva.length}><ChuvaGrupo datas={chuva.datas} linhas={comChuva.map((c) => ({ chave: c.codigo, nome: c.nome, valores: chuva.concelhos[c.codigo] }))} /></Longa>}
           <p className="ranking-nota">
@@ -169,8 +169,8 @@ export async function PaginaGrupo({ nome, curto, do: doGrupo, no, concelhos, val
       {regioesDoClima.length > 0 && (
         <section className="tg-seccao" aria-labelledby="clima">
           <TituloSeccao base="" id="clima">
-            O calor e o frio desde {clima!.anos[0]}
-            <Info sobre="os graus-dia"><Ler>Cada risca é um ano desde 1980: vermelha se teve mais calor do que é costume, azul se teve menos. Na grelha de baixo, cada coluna é um ano e cada linha é um mês: quanto mais escuro, mais calor. O botão troca o calor pelo frio.</Ler>Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar: juntam a força e a duração do calor ou do frio. O Eurostat publica-os por sub-região. Cada risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma sub-região; por baixo está cada mês.</Info>
+            Calor e frio desde {clima!.anos[0]}
+            <Info sobre="os graus-dia"><Ler>Cada faixa é um ano desde 1980: vermelha se teve mais calor do que o habitual e azul se teve menos. Na grelha, cada coluna é um ano e cada linha é um mês: quanto mais escuro, mais calor. Os botões permitem escolher calor ou frio.</Ler>Os graus-dia somam a diferença entre a temperatura média de cada dia e um limiar, o que reflete a intensidade e a duração do calor ou do frio. O Eurostat publica-os por sub-região. A cor de cada ano depende da sua posição entre todos os anos da mesma sub-região.</Info>
           </TituloSeccao>
           <RiscasCalor anos={clima!.anos} regioes={regioesDoClima} />
           {regioesDoClima.length === 2 && <Analise itens={analiseClima(clima!.anos, regioesDoClima[0])} />}

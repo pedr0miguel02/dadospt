@@ -7,7 +7,7 @@ import { Seletor } from "../Seletor";
 import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import { numero } from "@/lib/formato";
-import { FATOR_SUSTENTABILIDADE, percursoReforma, type PontoRF } from "@/lib/trabalhoCalc";
+import { fatorSustentabilidade, percursoReforma, type PontoRF } from "@/lib/trabalhoCalc";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 import { ComoLer } from "@/components/Info";
@@ -16,8 +16,8 @@ const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julh
 const idade = (m: number) => `${Math.floor(m / 12)} anos${m % 12 ? ` e ${m % 12} ${m % 12 === 1 ? "mês" : "meses"}` : ""}`;
 const pct = (v: number) => `${numero(v * 100, 1)} %`;
 const MOTIVO: Record<PontoRF["motivo"], string> = {
-  "sem direito": "Ainda não pode pedir a pensão", antecipada: "Reforma antecipada, com corte", "antecipada-fs": "Reforma antecipada, com dois cortes",
-  longa: "Carreira muito longa, sem corte", normal: "Idade da reforma, sem corte", bonificada: "Depois da idade, com aumento",
+  "sem direito": "Ainda não pode pedir a pensão", antecipada: "Reforma antecipada, com penalização", "antecipada-fs": "Reforma antecipada, com duas penalizações",
+  longa: "Carreira muito longa, sem penalização", normal: "Idade da reforma, sem penalização", bonificada: "Depois da idade da reforma, com aumento",
 };
 
 export function SimuladorReforma({ hoje }: { hoje: { ano: number; mes: number } }) {
@@ -43,12 +43,12 @@ export function SimuladorReforma({ hoje }: { hoje: { ano: number; mes: number } 
   const quando = (p: PontoRF) => `${MESES[p.mes - 1]} de ${p.ano}`;
 
   useImagemSimulador(() => (atual?.fracao ? { visual: { tipo: "compor", partes: [
-    { tipo: "manchete", rotulo: `Pensão a partir dos ${idade(atual.idade)}`, valor: numero((atual.fracao) * 100, 1), sufixo: "%", frase: `${MOTIVO[atual.motivo]}, em ${quando(atual)}, com ${Math.floor(atual.anos)} anos de descontos.`, lado: semCorte ? [{ rotulo: "Sem corte aos", valor: idade(semCorte.idade) }] : [] },
+    { tipo: "manchete", rotulo: `Pensão a partir dos ${idade(atual.idade)}`, valor: numero((atual.fracao) * 100, 1), sufixo: "%", frase: `${MOTIVO[atual.motivo]}, em ${quando(atual)}, com ${Math.floor(atual.anos)} anos de descontos.`, lado: semCorte ? [{ rotulo: "Sem penalização aos", valor: idade(semCorte.idade) }] : [] },
   ] } } : null));
 
   return (
     <div className="sim-painel sim-painel-reforma">
-      <div className="sim-painel-cabeca"><h2>A pensão em cada idade</h2><p>Regime geral da Segurança Social, a contar que continua a descontar até se reformar.</p></div>
+      <div className="sim-painel-cabeca"><h2>Pensão por idade de reforma</h2><p>Regime geral da Segurança Social, supondo descontos até à data da reforma.</p></div>
       <div className="sim-campos">
         <div className="smt-datas">
           <CampoValor rotulo="Ano de nascimento" valor={nasce} onMudar={(v) => { setNasce(v); setEscolha(null); }} unidade="" casas={0} maximo={2010} />
@@ -58,8 +58,8 @@ export function SimuladorReforma({ hoje }: { hoje: { ano: number; mes: number } 
           <label className="sim-rotulo" htmlFor="smt-carreira">Anos de descontos até hoje: <strong>{descontos}</strong></label>
           <input id="smt-carreira" type="range" className="sim-deslizar" min={0} max={52} value={descontos} onChange={(e) => { setDescontos(Number(e.target.value)); setEscolha(null); }} style={{ "--p": `${(descontos / 52) * 100}%` } as React.CSSProperties} />
         </div>
-        <Seletor legenda="Começou a descontar antes dos 17 anos" valor={cedo} onMudar={(v) => { setCedo(v); setEscolha(null); }} opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "sim", rotulo: "Sim" }]} info="Quem começou antes dos 17 anos pode reformar-se sem corte a partir dos 60 com 46 anos de descontos. Os outros precisam de 48." />
-        <CampoValor rotulo="Pensão calculada, sem cortes nem aumentos" valor={pensao} onMudar={setPensao} unidade="€" maximo={20_000} info="O valor que a Segurança Social calcula a partir dos salários de toda a carreira. O simulador de pensões da Segurança Social Direta dá o seu. Aqui serve só para ver os cortes em euros." />
+        <Seletor legenda="Começou a descontar antes dos 17 anos" valor={cedo} onMudar={(v) => { setCedo(v); setEscolha(null); }} opcoes={[{ valor: "nao", rotulo: "Não" }, { valor: "sim", rotulo: "Sim" }]} info="Quem começou a descontar antes dos 17 anos pode reformar-se sem penalização a partir dos 60 anos com 46 anos de descontos. Nos restantes casos são necessários 48." />
+        <CampoValor rotulo="Pensão calculada, sem penalizações nem aumentos" valor={pensao} onMudar={setPensao} unidade="€" maximo={20_000} info="O valor que a Segurança Social calcula a partir dos salários de toda a carreira. Pode consultá-lo no simulador de pensões da Segurança Social Direta. Neste simulador serve para calcular as penalizações em euros." />
       </div>
       <div className="sim-resultado" aria-live="polite">
         <PartilharResultado />
@@ -70,21 +70,21 @@ export function SimuladorReforma({ hoje }: { hoje: { ano: number; mes: number } 
               <p className="sim-grande"><span className="numero">{numero(animado, 0)}</span><span className="unidade">€ por mês</span></p>
               <p className="sim-grande-nota">
                 {MOTIVO[atual.motivo]}: <strong>{pct(atual.fracao)}</strong> da pensão.{" "}
-                {atual.motivo.startsWith("antecipada") && <>São {atual.meses} {atual.meses === 1 ? "mês" : "meses"} a 0,5 %{atual.motivo === "antecipada-fs" && <> e o fator de sustentabilidade, {pct(FATOR_SUSTENTABILIDADE)}</>}, para toda a vida.</>}
-                {atual.motivo === "bonificada" && <>São {atual.meses} meses de trabalho a mais.</>}
+                {atual.motivo.startsWith("antecipada") && <>São {atual.meses} {atual.meses === 1 ? "mês" : "meses"} a 0,5 %{atual.motivo === "antecipada-fs" && <> e o fator de sustentabilidade, {pct(fatorSustentabilidade(atual.ano))}</>}, de forma permanente.</>}
+                {atual.motivo === "bonificada" && <>São {atual.meses} meses de trabalho adicionais.</>}
               </p>
-            </>) : <p className="sim-frase">{atual.anos < 15 ? "São precisos pelo menos 15 anos de descontos." : `Antes da idade da reforma só com 40 anos de descontos. Nesta altura teria ${Math.floor(atual.anos)}.`}</p>}
+            </>) : <p className="sim-frase">{atual.anos < 15 ? "São precisos pelo menos 15 anos de descontos." : `Antes da idade da reforma são necessários 40 anos de descontos. Nesta data teria ${Math.floor(atual.anos)}.`}</p>}
           </div>
           <ul className="smt-regras">
-            {primeiro && primeiro !== semCorte && <li><span>O mais cedo possível<small>{MOTIVO[primeiro.motivo]}</small></span><strong><button type="button" onClick={() => setEscolha(primeiro.idade)}>{idade(primeiro.idade)}</button></strong></li>}
-            {semCorte && <li data-decide=""><span>Sem corte<small>{quando(semCorte)}, com {Math.floor(semCorte.anos)} anos de descontos</small></span><strong><button type="button" onClick={() => setEscolha(semCorte.idade)}>{idade(semCorte.idade)}</button></strong></li>}
-            <li><span>Aos 70 anos<small>O último mês que dá aumento</small></span><strong><button type="button" onClick={() => setEscolha(840)}>{pontos.at(-1)?.fracao ? pct(pontos.at(-1)!.fracao!) : "sem direito"}</button></strong></li>
+            {primeiro && primeiro !== semCorte && <li><span>Data mais próxima possível<small>{MOTIVO[primeiro.motivo]}</small></span><strong><button type="button" onClick={() => setEscolha(primeiro.idade)}>{idade(primeiro.idade)}</button></strong></li>}
+            {semCorte && <li data-decide=""><span>Sem penalização<small>{quando(semCorte)}, com {Math.floor(semCorte.anos)} anos de descontos</small></span><strong><button type="button" onClick={() => setEscolha(semCorte.idade)}>{idade(semCorte.idade)}</button></strong></li>}
+            <li><span>Aos 70 anos<small>Último mês com aumento</small></span><strong><button type="button" onClick={() => setEscolha(840)}>{pontos.at(-1)?.fracao ? pct(pontos.at(-1)!.fracao!) : "sem direito"}</button></strong></li>
           </ul>
         </>) : <p className="sim-frase">Escreva um ano de nascimento entre 1956 e {hoje.ano - 18}.</p>}
       </div>
       {valido && atual && (
           <figure className="smt-reforma smt-largo" ref={caixa}>
-            <figcaption>Que parte da pensão recebe, conforme a idade a que se reforma. Arraste para escolher.<ComoLer>Da esquerda para a direita está a idade a que se reforma e a altura é a parte da pensão que recebe: 100 % é a pensão inteira. A vermelho perde uma parte para sempre; a azul ganha um aumento.</ComoLer></figcaption>
+            <figcaption>Percentagem da pensão conforme a idade de reforma. Arraste para escolher.<ComoLer>O eixo horizontal é a idade de reforma e a altura é a percentagem da pensão: 100 % é a pensão completa. A vermelho estão as idades com penalização permanente e a azul as idades com aumento.</ComoLer></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="slider" tabIndex={0} aria-label="Idade da reforma" aria-valuemin={60} aria-valuemax={70} aria-valuenow={Math.floor(atual.idade / 12)} aria-valuetext={`${idade(atual.idade)}: ${atual.fracao === null ? "sem direito" : pct(atual.fracao)}`} data-denso=""
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); mover(e); }} onPointerMove={(e) => e.buttons && mover(e)}
               onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 12, PageDown: -12 }[e.key]; if (d) { e.preventDefault(); setEscolha(Math.max(pontos[0].idade, Math.min(840, atual.idade + d))); } }}>

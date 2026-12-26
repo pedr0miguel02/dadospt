@@ -90,7 +90,7 @@ export function MapaOrigens({ paises, ano, destaques = 10 }: { paises: Record<st
   return (
     <figure className="mg-mapa">
       {desenho ? (
-        <MapaZoom vista={desenho.vista} max={12} role="img" aria-label={`Estrangeiros a viver em Portugal em ${ano}, por nacionalidade: ${topo.slice(0, 5).map(([id, v]) => `${nomePais(id)} ${fmt.format(v)}`).join(", ")}`}>
+        <MapaZoom vista={desenho.vista} max={12} role="img" aria-label={`Estrangeiros residentes em Portugal em ${ano}, por nacionalidade: ${topo.slice(0, 5).map(([id, v]) => `${nomePais(id)} ${fmt.format(v)}`).join(", ")}`}>
           <g>{desenho.formas.map((f) => <path key={f.id} d={f.d} className="mg-pais" {...atributos(f.id)} />)}</g>
           <g>{desenho.pontos.map((p) => <circle key={p.id} cx={p.x} cy={p.y} r={2.6} className="mg-pais" {...atributos(p.id)} />)}</g>
           <g className="mg-arcos" aria-hidden="true">
@@ -110,7 +110,7 @@ export function MapaOrigens({ paises, ano, destaques = 10 }: { paises: Record<st
         <span className="mg-dica" aria-live="polite">
           {ativo && ativo !== "PT" ? (
             porIso[ativo] ? <><BandeiraPais pais={ativo} largura={20} /> <strong>{nomePais(ativo)}</strong> {fmt.format(porIso[ativo])} residentes</> : <><BandeiraPais pais={ativo} largura={20} /> <strong>{nomePais(ativo)}</strong> sem valor publicado</>
-          ) : "Passe ou toque num país."}
+          ) : "Passe o rato ou toque num país."}
         </span>
         <span className="mg-legenda">
           {CLASSES_ORIGEM.map((c, k) => <span key={c.rotulo}><i data-c={k} aria-hidden="true" />{c.rotulo}</span>)}

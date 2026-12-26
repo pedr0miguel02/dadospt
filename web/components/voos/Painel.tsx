@@ -1,6 +1,9 @@
 "use client";
 
+/** Os aeroportos com o nome da ilha, que têm artigo próprio. */
+const ILHA: Record<string, string> = { Terceira: "da Terceira", Pico: "do Pico" };
 /** O painel de partidas de um aeroporto e, ao lado, o globo com as rotas dele: o mesmo aeroporto e o mesmo ano nos dois. */
+import { deLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { BandeiraPais } from "@/components/BandeiraPais";
@@ -30,11 +33,11 @@ export function Painel({ anos, aeroportos, rotas, origens, nomes, fonte }: { ano
   const muda = (r: Rota) => { if (!k) return ""; const a = r.v[k - 1]; if (a < 1000) return ""; const x = Math.round((r.v[k] / a - 1) * 100); return x > 999 ? "+999%" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x)}%`; };
   return (
     <section className="vo-painel" data-fundo="marinho" aria-labelledby="vo-painel">
-      <TituloSeccao id="vo-painel" ler={<>O painel é como o do aeroporto: cada linha é um destino, com os passageiros do ano, os voos por dia e quanto mudou num ano. No globo, cada arco é uma dessas rotas, mais grosso quando leva mais gente. Escolha o aeroporto em cima e o ano em baixo.</>}>{`De ${casa.nome}, em ${anos[k]}: ${lista.length} destinos`}</TituloSeccao>
+      <TituloSeccao id="vo-painel" ler={<>Cada linha é um destino, com os passageiros do ano, os voos por dia e a variação anual. No globo, cada arco é uma dessas rotas, com uma espessura proporcional ao número de passageiros. Escolha o aeroporto e o ano.</>}>{`${lista.length} ${lista.length === 1 ? "destino" : "destinos"} a partir ${ILHA[casa.nome] ?? deLugar(casa.nome)}, em ${anos[k]}`}</TituloSeccao>
       <div className="vo-placas" role="radiogroup" aria-label="Aeroporto" data-sem-imagem="">{origens.map((a) => <button key={a} type="button" role="radio" aria-checked={a === de} onClick={() => escolhe(a)}><b>{aeroportos[a].iata}</b>{aeroportos[a].nome}</button>)}</div>
       <div className="vo-dois">
         <div className="vo-quadro" ref={ref}>
-          <div className="vo-topo" aria-hidden="true"><span>Destino</span><span>Passageiros</span>{!estreito && <span>{ult ? "Voos/dia" : ""}</span>}<span>Num ano</span></div>
+          <div className="vo-topo" aria-hidden="true"><span>Destino</span><span>Passageiros</span>{!estreito && <span>{ult ? "Voos/dia" : ""}</span>}<span>{W < 760 ? "Variação" : "Variação anual"}</span></div>
           <ol start={p * POR_PAGINA + 1}>{Array.from({ length: POR_PAGINA }, (_, i) => { const r = lista[p * POR_PAGINA + i], a = r && aeroportos[r.para]; return (
             <li key={i}><button type="button" disabled={!r} aria-pressed={!!r && r.para === eleito} onClick={() => r && setEleito(r.para === eleito ? null : r.para)}>
               <span className="sr-only">{r ? `${a!.nome}, ${nomes[a!.pais] ?? ""}: ${n0(r.v[k])} passageiros${ult && r.voos ? `, ${(r.voos / 365).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} voos por dia, nos dois sentidos` : ""}` : "Linha vazia"}</span>
@@ -44,7 +47,7 @@ export function Painel({ anos, aeroportos, rotas, origens, nomes, fonte }: { ano
         </div>
         <div className="vo-mundo"><Globo arcos={arcos} pele={PELE} olhar={olhar} lado={620} carga="aviao" chave={`${de}-${topo.length}`} escolhido={eleito} centro={undefined}
           cor={(iso) => (iso === "PT" ? "#8d7a3a" : paises.has(iso) ? "#6b7384" : undefined)} dizer={(iso) => (paises.has(iso) ? `${nomes[iso]}: ${n0(paises.get(iso)!)} passageiros` : null)} rotulo={`Globo com as ${lista.length} rotas de ${casa.nome} em ${anos[k]}`} />
-          <p className="vo-soma"><b>{n0(total)}</b> passageiros nestas rotas em {anos[k]}, a chegar e a partir</p></div>
+          <p className="vo-soma"><b>{n0(total)}</b> passageiros nestas rotas em {anos[k]}, entre chegadas e partidas</p></div>
       </div>
       <div className="vo-tempo" data-sem-imagem=""><button type="button" onClick={() => { if (anda) { setAnda(false); return; } if (k >= fim) setK(0); setAnda(true); }} aria-label={anda ? "Parar" : `Ver de ${anos[0]} até ${anos[fim]}`}><svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}</svg></button>
         <div ref={regua} role="radiogroup" aria-label="Ano">{anos.map((a, i) => <button key={a} type="button" role="radio" aria-checked={i === k} onClick={() => { setAnda(false); setK(i); }}>{a}</button>)}</div></div>

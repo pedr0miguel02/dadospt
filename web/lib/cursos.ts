@@ -43,13 +43,13 @@ export function analiseCursos(d: DadosCursos): Achado[] {
   out.push({ destaque: n0(alto), texto: `Dos ${n0(com.length)} cursos com alunos colocados pelo concurso nacional em ${ano}, **${n0(alto)} tiveram média de entrada de 18 ou mais**. Em ${n0(baixo)}, a média ficou abaixo de 12.` });
   const antes = d.anos.indexOf(2019) >= 0 ? d.anos.indexOf(2019) : 0;
   const sobe = p.filter((x) => x.notas[k] !== null && x.notas[antes] !== null && (d.cursos.find((y) => y.id === x.id)?.notas?.[k]?.[2] ?? 0) >= 15).sort((x, y) => (y.notas[k]! - y.notas[antes]!) - (x.notas[k]! - x.notas[antes]!))[0];
-  if (sobe) out.push({ destaque: `+${n1(sobe.notas[k]! - sobe.notas[antes]!)}`, texto: `**${sobe.nome}**, ${esc(sobe)}, foi dos cursos com 15 ou mais colocados o que mais subiu desde ${d.anos[antes]}: de ${n1(sobe.notas[antes]!)} para ${n1(sobe.notas[k]!)}.` });
+  if (sobe) out.push({ destaque: `+${n1(sobe.notas[k]! - sobe.notas[antes]!)}`, texto: `**${sobe.nome}**, ${esc(sobe)}, teve a maior subida desde ${d.anos[antes]}: de ${n1(sobe.notas[antes]!)} para ${n1(sobe.notas[k]!)}.` });
   const cheio = p.filter((x) => x.ficou !== null), todos = cheio.filter((x) => x.ficou === 100).length;
-  out.push({ destaque: n0(todos), texto: `Em **${n0(todos)} dos ${n0(cheio.length)} cursos** com dez ou mais novos alunos, todos continuavam no mesmo curso um ano depois.` });
+  out.push({ destaque: n0(todos), texto: `Em **${n0(todos)} dos ${n0(cheio.length)} cursos** com dez ou mais novos alunos, todos os alunos continuavam no mesmo curso um ano depois.` });
   const des = p.filter((x) => x.desemprego !== null), zero = des.filter((x) => x.desemprego === 0).length, pior = [...des].sort((x, y) => y.desemprego! - x.desemprego!)[0];
   if (pior) out.push({ destaque: n0(zero), texto: `**${n0(zero)} dos ${n0(des.length)} cursos** com valor publicado não tinham nenhum diplomado recente inscrito nos centros de emprego. O valor mais alto é o de ${pior.nome}, ${esc(pior)}: ${n1(pior.desemprego!)} %.` });
   const mul = p.filter((x) => x.mulheres !== null && x.inscritos >= 100).sort((x, y) => y.mulheres! - x.mulheres!), m = mul[0], h = mul[mul.length - 1];
-  if (m && h) out.push({ destaque: `${n1(m.mulheres!)} %`, texto: `Entre os cursos com 100 ou mais alunos, o que tem mais mulheres é **${m.nome}**, ${esc(m)}. O que tem menos é ${h.nome}, ${esc(h)}: ${n1(h.mulheres!)} %.` });
+  if (m && h) out.push({ destaque: `${n1(m.mulheres!)} %`, texto: `Entre os cursos com 100 ou mais alunos, o que tem maior percentagem de mulheres é **${m.nome}**, ${esc(m)}. O que tem menor percentagem é ${h.nome}, ${esc(h)}: ${n1(h.mulheres!)} %.` });
   return out;
 }
 

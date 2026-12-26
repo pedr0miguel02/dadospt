@@ -41,14 +41,14 @@ export function Cem({ tipo, lugar, linha, ano }: { tipo: "creche" | "lar"; /** �
       <div ref={ref} className="cre-parede" data-visto={visto ? "" : undefined} role="img" aria-label={`De cada 100 ${t.quem}: ${c.ocupados} ocupam um lugar, há mais ${c.livres} lugares livres e ${c.sem} ficam sem lugar`}>
         {Array.from({ length: 100 }, (_, k) => <span key={k} data-e={estado(k)} style={{ "--k": k } as React.CSSProperties}><Peca key={estado(k)} e={estado(k)} k={k} /></span>)}
       </div>
-      <ul className="cre-chave">{nomes.map(([e, n, v]) => <li key={e} data-e={e}><Peca e={e} k={0} />{n}<b>{v}</b></li>)}<li className="cre-ler"><ComoLer>{tipo === "creche" ? "São cem crianças com menos de 3 anos. As mochilas a cores têm lugar numa creche e já lá andam. Os cabides vazios são lugares livres. As mochilas cinzentas são as crianças para quem não havia lugar, se todas quisessem entrar." : "São cem pessoas com 75 ou mais anos. As que estão sentadas vivem num lar. As poltronas vazias são lugares livres. As figuras cinzentas são as pessoas para quem não havia lugar, se todas quisessem entrar."}</ComoLer></li></ul>
+      <ul className="cre-chave">{nomes.map(([e, n, v]) => <li key={e} data-e={e}><Peca e={e} k={0} />{n}<b>{v}</b></li>)}<li className="cre-ler"><ComoLer>{tipo === "creche" ? "Cada figura representa uma em cada cem crianças com menos de 3 anos. As mochilas a cores são as crianças inscritas numa creche. Os cabides vazios são lugares livres. As mochilas cinzentas são as crianças para as quais não existe lugar." : "Cada figura representa uma em cada cem pessoas com 75 ou mais anos. As figuras sentadas são pessoas que vivem num lar. As poltronas vazias são lugares livres. As figuras cinzentas são as pessoas para as quais não existe lugar."}</ComoLer></li></ul>
       <dl>
         <div><dt>{linha[0] === 1 ? t.nome : t.plural}</dt><dd>{num(linha[0])}</dd></div>
         <div><dt>Lugares</dt><dd>{num(linha[1])}</dd></div>
         <div><dt>{t.inscritos.charAt(0).toUpperCase() + t.inscritos.slice(1)}</dt><dd>{num(linha[2])}</dd></div>
         <div><dt>Ocupação</dt><dd>{linha[1] ? pct(uso, 1) : "–"}</dd></div>
       </dl>
-      <p className="cre-nota">{linha[1] ? livres > 0 ? <>No fim de {ano} havia <b>{num(livres)} {livres === 1 ? "lugar livre" : "lugares livres"}</b>{cob > 100 ? <>, e mais lugares do que {quem} dessa idade a viver no concelho</> : null}.</> : <>No fim de {ano} não havia um lugar livre.</> : <>É o único concelho do continente sem creche.</>}</p>
+      <p className="cre-nota">{linha[1] ? livres > 0 ? <>No fim de {ano} havia <b>{num(livres)} {livres === 1 ? "lugar livre" : "lugares livres"}</b>{cob > 100 ? <>, e mais lugares do que {quem} dessa idade a viver no concelho</> : null}.</> : <>No fim de {ano} não havia lugares livres.</> : <>É o único concelho do continente sem creche.</>}</p>
     </section>
   );
 }

@@ -21,7 +21,7 @@ export function Respira({ meses, lugares, base, caixas, vista }: { meses: string
   const calor = Math.max(0, Math.cos(((m - 7) / 12) * 2 * Math.PI));
   return (
     <section className="tur-respira" data-fundo="azul" aria-labelledby="tur-meses">
-      <TituloSeccao id="tur-meses">Enche no verão, esvazia no inverno<Info sobre="este mapa"><Ler>Quanto maior o círculo, mais noites se dormiram nesse concelho nesse mês. Mova a barra ou carregue em tocar para ver os meses passarem. As colunas são os doze meses do concelho escolhido, com o mês do mapa a amarelo.</Ler>Cada círculo é um concelho e a área é o número de noites dormidas nesse mês nos estabelecimentos de alojamento turístico, por portugueses e estrangeiros. Os concelhos com poucos estabelecimentos têm os números protegidos por segredo estatístico em alguns meses e desaparecem do mapa. O último mês ainda é provisório.</Info></TituloSeccao>
+      <TituloSeccao id="tur-meses">Dormidas por mês em cada concelho<Info sobre="este mapa"><Ler>Quanto maior o círculo, mais dormidas nesse concelho nesse mês. Mova a barra ou use o botão para ver a evolução. As colunas são os doze meses do concelho escolhido, com o mês do mapa a amarelo.</Ler>Cada círculo é um concelho e a área é o número de noites dormidas nesse mês nos estabelecimentos de alojamento turístico, por portugueses e estrangeiros. Os concelhos com poucos estabelecimentos têm valores protegidos por segredo estatístico em alguns meses e não aparecem no mapa. O último mês ainda é provisório.</Info></TituloSeccao>
       <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={330} rotulo="Mês" />
       <div className="tur-respira-corpo">
         <MapaZoom vista={vista} max={9} role="group" aria-label={`Noites dormidas em cada concelho em ${mesLongo(meses[k])}`}>
@@ -33,7 +33,7 @@ export function Respira({ meses, lugares, base, caixas, vista }: { meses: string
           <p className="tur-total" aria-live="polite"><b><Rolo texto={num(total / 1e6, 1)} sempre /></b><span>milhões de noites em {mesLongo(meses[k])}</span></p>
           <h3><ListaPendente rotulo="Concelho" mostrarRotulo={false} valor={c} onMudar={setC} procurar opcoes={lugares.map((l) => ({ valor: l.c, rotulo: l.n }))} /></h3>
           <ol className="tur-doze">{doze.map((v, i) => <li key={i} data-agora={i === m || undefined} data-dica={v === null ? `${MESES[i]}: dado confidencial` : `${MESES[i]} de ${ano.a}: ${num(v)} noites`} onClick={() => setK(ano.i + i)}><i style={{ height: `${((v ?? 0) / topo) * 150}px` }} /><span>{MESES[i][0].toUpperCase()}</span></li>)}</ol>
-          <p className="tur-frase">{sabe.length === 12 && vezes >= 1.3 ? <>Em {MESES[cheio]} de {ano.a} dormiram lá <b>{num(vezes, vezes < 10 ? 1 : 0)} vezes</b> mais pessoas do que em {MESES[vazio]}.</> : sabe.length < 12 ? "Alguns meses estão protegidos por segredo estatístico." : `Em ${ano.a}, teve quase tanta gente no inverno como no verão.`}</p>
+          <p className="tur-frase">{sabe.length === 12 && vezes >= 1.3 ? <>Em {MESES[cheio]} de {ano.a} dormiram neste concelho <b>{num(vezes, vezes < 10 ? 1 : 0)} vezes</b> mais pessoas do que em {MESES[vazio]}.</> : sabe.length < 12 ? "Alguns meses estão protegidos por segredo estatístico." : `Em ${ano.a}, teve valores semelhantes no inverno e no verão.`}</p>
         </div>
       </div>
     </section>

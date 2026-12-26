@@ -109,7 +109,7 @@ export function Alcance({ dados, erro, preparar, sugerir, pedirNomes, aoIr }: {
         for (let k = 0; k < a.length; k += 6) { if (a[k + 2] >= T) continue; const f = Math.min(1, (T - a[k + 2]) / Math.max(0.01, a[k + 5] - a[k + 2])); ctx.moveTo(a[k], a[k + 1]); ctx.lineTo(a[k] + (a[k + 3] - a[k]) * f, a[k + 1] + (a[k + 4] - a[k + 1]) * f); }
         ctx.globalAlpha = 0.75; ctx.stroke(); ctx.globalAlpha = 1;
       }
-      // Os nomes: os lugares conhecidos a que se chega, sem se taparem
+      // Os nomes: os locais de interesse a que se chega, sem se taparem
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const px = (x: number, y: number): [number, number] => [(x - e.x) * s + w / 2, (y - e.y) * s + h / 2], ocupado: [number, number, number, number][] = [];
       if (o) { const [a, b] = px(o.x, o.y); ocupado.push([a - 24, b - 52, a + 24, b + 10]); if (alfinete.current && !e.arrasta) alfinete.current.style.transform = `translate(${a}px, ${b}px)`; }
@@ -138,32 +138,32 @@ export function Alcance({ dados, erro, preparar, sugerir, pedirNomes, aoIr }: {
   const moverPor = (dx: number, dy: number) => { const o = origemRef.current; if (o) largar({ x: o.x + dx, y: o.y + dy }); };
   const localizar = () => {
     if (!dados || !navigator.geolocation) { setAviso("Este navegador não indica a localização."); return; }
-    setAviso("A procurar a sua localização…");
-    navigator.geolocation.getCurrentPosition((pos) => { const p = deGraus(dados, pos.coords.longitude, pos.coords.latitude); if (p) partir({ ...p, nome: "A minha localização" }); else setAviso("A sua localização fica fora deste mapa."); }, () => setAviso("Não foi possível saber a sua localização."), { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    setAviso("A obter a localização…");
+    navigator.geolocation.getCurrentPosition((pos) => { const p = deGraus(dados, pos.coords.longitude, pos.coords.latitude); if (p) partir({ ...p, nome: "A minha localização" }); else setAviso("A sua localização fica fora deste mapa."); }, () => setAviso("Não foi possível obter a localização."), { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   };
   const dentro = lugares.filter((l) => l.min <= tempo), pronto = !!conta && !!origem;
 
   return (
     <section className="tr-alcance" data-fundo="marinho" aria-labelledby="tr-alcance-t">
       <div className="tr-alcance-texto">
-        <h2 id="tr-alcance-t">Até onde chega em<Info sobre="o cálculo"><Ler>O alfinete é o sítio de partida. A amarelo está até onde se chega em 10 minutos, e a azul cada vez mais escuro até onde se chega em mais tempo. Arraste o alfinete ou mude os minutos.</Ler>Contam-se o caminho a pé até à paragem, a espera média (metade do intervalo entre viagens de cada percurso, em 16 horas de serviço), a viagem, até duas mudanças e o caminho a pé no fim. Os tempos de viagem e o número de viagens vêm dos planos publicados pelos operadores, num dia útil; a pé, conta-se a distância em linha reta mais um quarto, a 4,7 km/h. É uma aproximação: os horários e o trânsito mudam o resultado.{dados?.regiao === "lisboa" ? " Não entram a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios nem os barcos, por isso, em Lisboa, chega-se mais longe do que o mapa mostra." : " Não entram os comboios nem outras empresas de autocarros."}</Info> <strong>{tempo} minutos</strong></h2>
+        <h2 id="tr-alcance-t">Área acessível em<Info sobre="o cálculo"><Ler>O marcador é o ponto de partida. A amarelo está a área acessível em 10 minutos e, a azul cada vez mais escuro, a acessível em mais tempo. Arraste o marcador ou mude os minutos.</Ler>O cálculo inclui o percurso a pé até à paragem, a espera média (metade do intervalo entre viagens de cada percurso, em 16 horas de serviço), a viagem, até dois transbordos e o percurso a pé final. Os tempos de viagem e o número de viagens são os dos planos publicados pelos operadores, num dia útil; a pé, é considerada a distância em linha reta mais 25 %, a 4,7 km/h. O resultado é aproximado, porque depende dos horários e do trânsito.{dados?.regiao === "lisboa" ? " Não inclui a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios nem os barcos. Por isso, em Lisboa, a área acessível é maior do que a apresentada." : " Não inclui os comboios nem outras empresas de autocarros."}</Info> <strong>{tempo} minutos</strong></h2>
         <label className="tr-alcance-tempo" data-sem-imagem><span>10 min</span><input type="range" min={10} max={MAX} step={5} value={tempo} aria-label="Minutos" aria-valuetext={`${tempo} minutos`} onChange={(e) => setTempo(Number(e.target.value))} /><span>60 min</span></label>
         <div className="tr-alcance-de">
-          <Campo qual="origem" dica="A partir de onde?" valor={texto} aoMudar={setTexto} aoEscolher={(l) => partir({ x: l.x, y: l.y, nome: l.nome })} sugerir={sugerir} aoFoco={pedirNomes} />
-          <div data-sem-imagem><button type="button" onClick={localizar}>Onde estou</button><button type="button" onClick={sorte} disabled={!grafo}>Outro sítio</button></div>
+          <Campo qual="origem" dica="Ponto de partida" valor={texto} aoMudar={setTexto} aoEscolher={(l) => partir({ x: l.x, y: l.y, nome: l.nome })} sugerir={sugerir} aoFoco={pedirNomes} />
+          <div data-sem-imagem><button type="button" onClick={localizar}>Localização atual</button><button type="button" onClick={sorte} disabled={!grafo}>Outro local</button></div>
           {aviso && <p role="status">{aviso}</p>}
         </div>
         <dl data-pronto={pronto ? "" : undefined}>
           <div><dd>{conta ? <Rolo texto={numero(conta.paragens, 0)} sempre /> : " "}</dd><dt>paragens de autocarro</dt></div>
           <div><dd>{conta ? <Rolo texto={numero(conta.estacoes, 0)} sempre /> : " "}</dd><dt>estações de metro</dt></div>
-          <div><dd>{conta ? <Rolo texto={numero(dentro.length, 0)} sempre /> : " "}</dd><dt>lugares conhecidos</dt></div>
+          <div><dd>{conta ? <Rolo texto={numero(dentro.length, 0)} sempre /> : " "}</dd><dt>locais de interesse</dt></div>
           <div><dd>{conta?.longe ? <Rolo texto={`${numero(conta.longe.km, 1)} km`} sempre /> : " "}</dd><dt>{conta?.longe ? `até à paragem mais longe (${conta.longe.nome})` : "a paragem mais longe"}</dt></div>
         </dl>
-        {pronto && dentro.length > 0 && <ul aria-label="Lugares a que chega" data-sem-imagem>{dentro.slice(0, 9).map(({ c, min }) => <li key={`${c.nome}${c.x}`}><button type="button" onClick={() => aoIr(origem, { x: c.x, y: c.y, nome: c.nome })} title="Ver como ir">{c.nome}<small>{numero(Math.max(1, min), 0)} min</small></button></li>)}</ul>}
+        {pronto && dentro.length > 0 && <ul aria-label="Locais acessíveis" data-sem-imagem>{dentro.slice(0, 9).map(({ c, min }) => <li key={`${c.nome}${c.x}`}><button type="button" onClick={() => aoIr(origem, { x: c.x, y: c.y, nome: c.nome })} title="Ver o percurso">{c.nome}<small>{numero(Math.max(1, min), 0)} min</small></button></li>)}</ul>}
       </div>
       <div className="tr-alcance-mapa" ref={caixa} onClick={(e) => { if ((e.target as HTMLElement).tagName !== "CANVAS") return; const p = noMapa(e); if (p && grafo && dados) partir({ ...p, nome: nomeDoPonto(dados, p.x, p.y) }); }}>
         <canvas ref={tela} role="img" aria-label={conta && origem ? `A partir de ${origem.nome}, em ${tempo} minutos: ${numero(conta.paragens, 0)} paragens e ${numero(conta.estacoes, 0)} estações` : "Mapa"} />
-        {(erro || falhou) && <p className="tr-erro">Não foi possível carregar o mapa. Tente outra vez daqui a pouco.</p>}
+        {(erro || falhou) && <p className="tr-erro">Não foi possível carregar o mapa. Tente novamente dentro de alguns minutos.</p>}
         <button ref={alfinete} type="button" className="tr-alfinete" data-visivel={origem ? "" : undefined} aria-label={`Ponto de partida: ${origem?.nome ?? ""}. Use as setas para o mover.`}
           onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); estado.current.arrasta = true; }}
           onPointerMove={(e) => { if (!estado.current.arrasta) return; const p = noMapa(e), b = caixa.current!.getBoundingClientRect(); if (!p) return; e.currentTarget.style.transform = `translate(${e.clientX - b.left}px, ${e.clientY - b.top}px)`; origemRef.current = { ...p, nome: origemRef.current?.nome ?? "" }; largar(p); }}
@@ -173,7 +173,7 @@ export function Alcance({ dados, erro, preparar, sugerir, pedirNomes, aoIr }: {
         </button>
         <p className="tr-alcance-legenda"><span><i style={{ background: CORES.perto }} />até {Math.round(tempo / 3)} min</span><span><i style={{ background: CORES.meio }} />{Math.round((tempo * 2) / 3)} min</span><span><i style={{ background: CORES.longe }} />{tempo} min</span></p>
       </div>
-      <p className="tr-alcance-dica">Arraste o alfinete, ou toque no mapa, para partir de outro sítio.</p>
+      <p className="tr-alcance-dica">Arraste o marcador ou toque no mapa para mudar o ponto de partida.</p>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import type { DadosContas } from "@/lib/contasEstadoTipos";
 
 import { COR_FUNCAO, COR_GRUPO, Fluxo } from "./Fluxo";
 import { MosaicoContas } from "./MosaicoContas";
+import { porExtenso } from "@/lib/euros";
 
 const dec = (v: number, c: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\s/g, " ");
 /** Milhões de euros por extenso curto. */
@@ -33,7 +34,7 @@ function ReguaSaldos({ dados, k, aoMudar }: { dados: DadosContas; k: number; aoM
   const de = (e: React.PointerEvent) => { const r = ref.current!.getBoundingClientRect(); aoMudar(Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / r.width) * n)))); };
   return (
     <div className="cst-regua">
-      <button type="button" className="cst-tocar" aria-label={toca ? "Parar" : "Ver passar os anos"} onClick={() => { if (!toca && k >= n - 1) aoMudar(0); setToca(!toca); }}>
+      <button type="button" className="cst-tocar" aria-label={toca ? "Parar" : "Ver a evolução"} onClick={() => { if (!toca && k >= n - 1) aoMudar(0); setToca(!toca); }}>
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">{toca ? <path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z" /> : <path d="M4.5 2.6v12.8L15.2 9z" />}</svg>
       </button>
       <div
@@ -108,13 +109,13 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
         <ReguaSaldos dados={dados} k={k} aoMudar={setK} />
         <Seletor legenda="Valores em" valor={modo} onMudar={(v) => setModo(v as "e" | "p")} opcoes={[{ valor: "e", rotulo: "Euros" }, { valor: "p", rotulo: "% do PIB" }]} />
       </div>
-      <div className="cst-lados" aria-hidden="true"><b>De onde vem</b><span>{dados.anos[k]}</span><b>Para onde vai</b></div>
+      <div className="cst-lados" aria-hidden="true"><b>Receitas</b><span>{dados.anos[k]}</span><b>Despesas</b></div>
       <Fluxo dados={dados} k={k} modo={modo} escolhido={id} aoEscolher={setId} formatar={formatar} />
       <MosaicoContas dados={dados} k={k} titulo="h2" aoEscolher={setId} />
       <section className="cst-dentro" aria-live="polite" style={{ "--cst-cor": cor } as React.CSSProperties}>
         <header>
-          <h2>{item.nome}<Info rotulo="Como se lê este gráfico"><Ler>A linha é o que o Estado gastou nesta área em cada ano. Ao lado, as barras dividem o último ano. Em baixo, cada bandeira está na parte da riqueza do país que esse Estado gasta nisto: mais à direita, gasta mais.</Ler></Info></h2>
-          <p><b>{milhoes(item.e[k])}</b> em {dados.anos[k]}, {dec((item.e[k] / total) * 100, 1)} % {f ? "do que o Estado gastou" : "do que o Estado recebeu"} e {dec(item.p[k], 1)} % do PIB. {item.explica}</p>
+          <h2>{item.nome}<Info rotulo="Como se lê este gráfico"><Ler>A linha é a despesa do Estado nesta área em cada ano. As barras ao lado mostram a composição da despesa no último ano. Em baixo, cada bandeira mostra a despesa de um país nesta área em percentagem do PIB: quanto mais à direita, maior a percentagem.</Ler></Info></h2>
+          <p><b>{porExtenso(milhoes(item.e[k]))}</b> em {dados.anos[k]}, {dec((item.e[k] / total) * 100, 1)} % {f ? "do que o Estado gastou" : "do que o Estado recebeu"} e {dec(item.p[k], 1)} % do PIB. {item.explica}</p>
         </header>
         <div className="cst-dentro-corpo">
           <div>
@@ -123,7 +124,7 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
           </div>
           {f ? (
             <div>
-              <h3>Por dentro, em {dados.anos[k]}</h3>
+              <h3>Composição, em {dados.anos[k]}</h3>
               <ol className="cst-partes">
                 {partes.map((p) => (
                   <li key={p.nome} data-dica={`${p.nome}: ${formatar(p.v)}`}><span>{p.nome}</span><i><i style={{ width: `${(p.v / maxP) * 100}%` }} /></i><b>{formatar(p.v)}</b></li>
@@ -132,7 +133,7 @@ export function ContasEstado({ dados, nomes }: { dados: DadosContas; nomes: Reco
             </div>
           ) : (
             <div>
-              <h3>As receitas do Estado, em {dados.anos[k]}</h3>
+              <h3>Receitas do Estado, em {dados.anos[k]}</h3>
               <ol className="cst-partes">
                 {[...dados.origens].sort((a, b) => b[modo][k] - a[modo][k]).slice(0, 10).map((p) => (
                   <li key={p.id} className={p.id === id ? "ativo" : "outra"} data-dica={`${p.nome}: ${formatar(p[modo][k])}`}><span>{p.nome}</span><i><i style={{ width: `${(p[modo][k] / Math.max(...dados.origens.map((q) => q[modo][k]))) * 100}%` }} /></i><b>{formatar(p[modo][k])}</b></li>

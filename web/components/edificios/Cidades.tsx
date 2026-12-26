@@ -17,7 +17,7 @@ export function Cidades({ sessoes }: { sessoes: { data: string; b: boolean; n: n
   const anos = [...new Set(meses.map((m) => m.mes.slice(0, 4)))];
   return (
     <section className="edf-cidades" aria-labelledby="edf-quatro">
-      <TituloSeccao id="edf-quatro" fonte="Natural Earth (mapa) e Parlamento Europeu, dados abertos (sessões)">Quatro cidades, longe de Lisboa<Info sobre="as distâncias"><Ler>No mapa, cada arco liga Lisboa a uma das cidades. À direita, cada ponto é um dia com votações do Parlamento Europeu, no mês em que foi: azul em Estrasburgo, vermelho em Bruxelas.</Ler>Em linha reta, entre o centro de Lisboa e os edifícios de cada cidade. As sedes foram fixadas pelos governos e estão num protocolo dos tratados: só se mudam com o acordo dos 27.</Info></TituloSeccao>
+      <TituloSeccao id="edf-quatro" fonte="Natural Earth (mapa) e Parlamento Europeu, dados abertos (sessões)">Localização das instituições<Info sobre="as distâncias"><Ler>No mapa, cada arco liga Lisboa a uma das cidades. À direita, cada ponto é um dia com votações do Parlamento Europeu, colocado no mês respetivo: azul em Estrasburgo, vermelho em Bruxelas.</Ler>Em linha reta, entre o centro de Lisboa e os edifícios de cada cidade. As sedes foram fixadas pelos governos e estão num protocolo dos tratados: só podem ser alteradas com o acordo dos 27 países.</Info></TituloSeccao>
       <div className="edf-cidades-corpo">
         <svg className="edf-mapa" viewBox={`${X} ${Y} ${W} ${H}`} role="img" aria-label={ids.map((c) => `${CIDADES[c].nome}, a ${CIDADES[c].km} quilómetros de Lisboa`).join("; ")} data-sem-movimento="">
           <g>{PAISES_MAPA.map((p) => <path key={p.id} d={p.d} data-ue={p.nome ? "" : undefined} data-pt={p.id === "620" ? "" : undefined} />)}</g>
@@ -27,7 +27,7 @@ export function Cidades({ sessoes }: { sessoes: { data: string; b: boolean; n: n
           {ids.map((c) => { const q = CIDADES[c], [l, dx, dy] = LADO[c]; return <g key={c} data-dica={`${q.nome}\n${CASA[c]}\nA ${q.km.toLocaleString("pt-PT")} km de Lisboa`}><circle className="edf-cidade" cx={q.x} cy={q.y} r={2.9} /><text className="edf-nome" x={q.x + dx} y={q.y + dy} textAnchor={l}>{q.nome}</text><text className="edf-km" x={q.x + dx} y={q.y + dy} dy="1.28em" textAnchor={l}>{q.km.toLocaleString("pt-PT")} km</text></g>; })}
         </svg>
         <div className="edf-sessoes">
-          <h3>Um Parlamento com duas casas</h3>
+          <h3>Sessões do Parlamento em Estrasburgo e em Bruxelas</h3>
           <p>Entre Bruxelas e Estrasburgo são <b>349 km</b>. As comissões e os grupos políticos reúnem‑se quase sempre em Bruxelas, mas, dos {sessoes.length} dias de votações desde julho de 2024, <b>{sessoes.length - bru} foram em Estrasburgo</b> e {bru} em Bruxelas.</p>
           {anos.map((a) => <div key={a} className="edf-ano"><b>{a}</b><ol>{Array.from({ length: 12 }, (_, m) => { const q = meses.find((x) => x.mes === `${a}-${String(m + 1).padStart(2, "0")}`); return <li key={m}>{(q?.dias ?? []).map((s) => <i key={s.data} data-b={s.b || undefined} data-dica={`${dataLonga(s.data)}, ${s.b ? "Bruxelas" : "Estrasburgo"}\n${s.n.toLocaleString("pt-PT")} ${s.n === 1 ? "votação nominal" : "votações nominais"}`} />)}<small>{mesAbreviado(m).replace(".", "")}</small></li>; })}</ol></div>)}
           <p className="edf-chave"><span><i />Estrasburgo</span><span><i data-b="" />Bruxelas</span><small>Um ponto por cada dia com votações</small></p>

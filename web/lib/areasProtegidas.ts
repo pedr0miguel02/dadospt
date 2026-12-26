@@ -18,16 +18,16 @@ const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, 
 
 export function analiseAreas(d: DadosComFormas, nomes: Map<string, { nome: string }>): Achado[] {
   const r: Achado[] = [], c = d.areas.filter((a) => a.regiao === "continente"), soma = (a: Area) => Object.values(a.ardeu).reduce((t, v) => t + v, 0), grandes = c.filter((a) => a.ha! > 5000);
-  r.push({ destaque: `${n1((d.protegida / d.terra) * 100)} %`, texto: `É a parte do continente dentro de uma **área protegida**: ${n0(d.protegida)} km², em ${c.length} áreas.` });
+  r.push({ destaque: `${n1((d.protegida / d.terra) * 100)} %`, texto: `Percentagem do continente dentro de uma **área protegida**: ${n0(d.protegida)} km², em ${c.length} áreas.` });
   const maior = [...d.areas].filter((a) => a.ha !== null).sort((a, b) => b.ha! - a.ha!)[0], maiorC = [...c].sort((a, b) => b.ha! - a.ha!)[0];
   r.push({ destaque: `${n0(maior.ha! / 100)} km²`, texto: `A maior área protegida do país é quase toda **mar**: a ${nomeInteiro(maior)}, na Madeira. No continente, é o ${nomeInteiro(maiorC)}, com ${n0(maiorC.ha! / 100)} km².` });
   const voltas = grandes.map((a) => ({ a, v: soma(a) / a.ha! })).sort((x, y) => y.v - x.v)[0];
-  r.push({ destaque: `${n1(voltas.v)} vezes`, texto: `Desde ${d.fogos[0]}, ardeu nas **${voltas.a.nome}** o equivalente a ${n1(voltas.v)} vezes a sua área. Há terrenos que arderam muitas vezes.` });
+  r.push({ destaque: `${n1(voltas.v)} vezes`, texto: `Desde ${d.fogos[0]}, a área ardida nas **${voltas.a.nome}** equivale a ${n1(voltas.v)} vezes a sua área. Alguns terrenos arderam várias vezes.` });
   const pior = grandes.flatMap((a) => Object.entries(a.ardeu).map(([y, v]) => ({ a, y, p: (v / a.ha!) * 100 }))).sort((x, y) => y.p - x.p)[0];
-  r.push({ destaque: `${n0(pior.p)} %`, texto: `Foi o que ardeu da **${pior.a.nome}** num só ano, ${pior.y}. É o pior ano de todas as áreas com mais de 50 km².` });
+  r.push({ destaque: `${n0(pior.p)} %`, texto: `Percentagem ardida da **${pior.a.nome}** num só ano, ${pior.y}. É o pior ano de todas as áreas com mais de 50 km².` });
   const cheios = d.concelhos.filter((x) => x[1] >= 99.5).map((x) => nomes.get(x[0])?.nome ?? x[0]), sem = 278 - d.concelhos.length;
   if (cheios.length) r.push({ destaque: String(cheios.length), texto: `Concelhos ficam **inteiros** dentro de uma área protegida: ${cheios.length > 1 ? `${cheios.slice(0, -1).join(", ")} e ${cheios[cheios.length - 1]}` : cheios[0]}. Outros ${n0(sem)} do continente não têm nenhuma.` });
   const novas = c.filter((a) => a.ano >= 2010);
-  r.push({ destaque: String(novas.length), texto: `Áreas do continente foram criadas **desde 2010**. Quase todas são pequenas: a maior é o ${nomeInteiro([...novas].sort((a, b) => b.ha! - a.ha!)[0])}.` });
+  r.push({ destaque: String(novas.length), texto: `Áreas do continente foram criadas **desde 2010**. A maior é o ${nomeInteiro([...novas].sort((a, b) => b.ha! - a.ha!)[0])}.` });
   return r;
 }

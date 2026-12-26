@@ -22,14 +22,14 @@ export function Registo({ d, id, onEscolher, lugares }: { d: DadosAreas; id: str
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [d, q, g, r, ordem, eu, lugares]);
   const perto = () => {
-    if (!navigator.geolocation) { setAviso("Este navegador não dá a localização."); return; }
+    if (!navigator.geolocation) { setAviso("Este navegador não permite obter a localização."); return; }
     // Para o mapa do continente (PT-TM06), em quilómetros: basta a esfera, o erro é de poucas centenas de metros
-    navigator.geolocation.getCurrentPosition((p) => { const { latitude: la, longitude: lo } = p.coords; setEu([(lo + 8.133108) * Math.cos((la * Math.PI) / 180) * 111.32, -(la - 39.668258) * 111.03]); setOrdem("perto"); setR("continente"); setAviso(""); }, () => setAviso("Não foi possível saber a localização."));
+    navigator.geolocation.getCurrentPosition((p) => { const { latitude: la, longitude: lo } = p.coords; setEu([(lo + 8.133108) * Math.cos((la * Math.PI) / 180) * 111.32, -(la - 39.668258) * 111.03]); setOrdem("perto"); setR("continente"); setAviso(""); }, () => setAviso("Não foi possível obter a localização."));
   };
   const mostra = todas || q || g ? l : l.slice(0, 12);
   return (
     <section className="ap-registo" aria-labelledby="ap-registo">
-      <TituloSeccao id="ap-registo">O registo completo<Info sobre="o registo">No continente, as áreas da Rede Nacional de Áreas Protegidas, tal como estão no serviço do Instituto da Conservação da Natureza e das Florestas. Na Madeira, as áreas protegidas e os monumentos naturais do registo da região; o ano é o do diploma que o registo indica, e algumas já tinham proteção anterior. Nos Açores, os nove Parques Naturais de Ilha, que juntam {d.acores.areas} áreas e {d.acores.ha.toLocaleString("pt-PT", { useGrouping: "always" })} hectares em terra ({d.acores.diploma}).</Info></TituloSeccao>
+      <TituloSeccao id="ap-registo">Lista de áreas protegidas<Info sobre="o registo">No continente, as áreas da Rede Nacional de Áreas Protegidas, tal como estão no serviço do Instituto da Conservação da Natureza e das Florestas. Na Madeira, as áreas protegidas e os monumentos naturais do registo da região; o ano é o do diploma que o registo indica, e algumas já tinham proteção anterior. Nos Açores, os nove Parques Naturais de Ilha, que juntam {d.acores.areas} áreas e {d.acores.ha.toLocaleString("pt-PT", { useGrouping: "always" })} hectares em terra ({d.acores.diploma}).</Info></TituloSeccao>
       <div className="ap-filtros">
         <label className="ap-procura"><span className="sr-only">Procurar pelo nome ou pelo concelho</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nome ou concelho" /></label>
         <ListaPendente rotulo="Tipo" mostrarRotulo={false} valor={g} onMudar={(v) => setG(v as "" | Grupo)} opcoes={[{ valor: "", rotulo: "Todos os tipos" }, ...GRUPOS.map((x) => ({ valor: x.id, rotulo: x.plural }))]} />

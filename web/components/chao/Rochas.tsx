@@ -22,7 +22,7 @@ export function Rochas({ d, lugares }: { d: DadosGeologia; lugares: Record<strin
   const r = ROCHAS[sel], onde = useMemo(() => d.concelhos.map(([c, l]) => ({ c, p: l.filter(([i]) => d.unidades[i].r === sel).reduce((s, [, p]) => s + p, 0) })).sort((a, b) => b.p - a.p).slice(0, 3), [d, sel]);
   return (
     <section className="gg-seccao" aria-labelledby="gg-rochas">
-      <TituloSeccao id="gg-rochas">De que é feito o país<Info sobre="as rochas"><Ler>Cada pedra é uma família de rochas e o tamanho é a parte do país que ocupa. Toque numa para ver no mapa onde existe.</Ler>As unidades do mapa geológico juntaram-se em dez famílias, pela rocha que nelas domina. O tamanho de cada pedra é a área que a família ocupa no continente; as mais raras desenham-se um pouco maiores, para se verem. Os desenhos imitam o aspeto de cada rocha.</Info></TituloSeccao>
+      <TituloSeccao id="gg-rochas">Tipos de rocha do território<Info sobre="as rochas"><Ler>Cada desenho é uma família de rochas e o seu tamanho corresponde à área que ocupa. Toque numa para ver a sua localização no mapa.</Ler>As unidades do mapa geológico juntaram-se em dez famílias, pela rocha que nelas domina. O tamanho de cada pedra é a área que a família ocupa no continente; as mais raras têm um tamanho mínimo, para serem visíveis. Os desenhos imitam o aspeto de cada rocha.</Info></TituloSeccao>
       <div className="gg-rochas">
         <div className="gg-pedras">{ordem.map(({ a, i }) => { const w = Math.max(0.24, Math.sqrt(a / max)); return (
           <button key={i} type="button" aria-pressed={i === sel} onClick={() => setSel(i)} style={{ "--w": w.toFixed(3) } as React.CSSProperties}>

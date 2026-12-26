@@ -16,7 +16,7 @@ export function Praca({ portugal }: { portugal: Partial<Record<IdEdificio, EmPor
   const tecla = (x: React.KeyboardEvent) => { const k = x.key === "ArrowRight" ? 1 : x.key === "ArrowLeft" ? -1 : 0; if (!k) return; x.preventDefault(); escolher(EDIFICIOS[(EDIFICIOS.findIndex((o) => o.id === id) + k + EDIFICIOS.length) % EDIFICIOS.length].id, true); };
   return (
     <section className="edf-praca" data-fundo="ceu" aria-labelledby="edf-sete">
-      <TituloSeccao id="edf-sete" base="Os edifícios da União Europeia" fonte="Paradigm (Bruxelas), Ville et Eurométropole de Strasbourg, ACT Luxemburgo e HVBG Hessen, modelos oficiais em 3D">Onde se decide<Info sobre="as maquetes">As formas e as medidas são as dos modelos em três dimensões publicados pelas entidades oficiais de cartografia de cada cidade. {e.foto ? "As fachadas deste edifício são fotografias aéreas do próprio modelo oficial." : "O telhado deste edifício é fotografia aérea oficial; as fachadas são desenhadas, porque o modelo oficial não traz fotografias delas."} As árvores e as ruas à volta não aparecem.</Info></TituloSeccao>
+      <TituloSeccao id="edf-sete" base="Os edifícios da União Europeia" fonte="Paradigm (Bruxelas), Ville et Eurométropole de Strasbourg, ACT Luxemburgo e HVBG Hessen, modelos oficiais em 3D">Edifícios das instituições<Info sobre="as maquetes">As formas e as medidas são as dos modelos em três dimensões publicados pelas entidades oficiais de cartografia de cada cidade. {e.foto ? "As fachadas deste edifício são fotografias aéreas do próprio modelo oficial." : "O telhado deste edifício é fotografia aérea oficial; as fachadas são desenhadas, porque o modelo oficial não inclui fotografias."} As árvores e as ruas próximas não estão representadas.</Info></TituloSeccao>
       <div className="edf-palco">
         <Maquete id={id} />
         <div className="edf-ficha" key={id} aria-live="polite">
@@ -24,12 +24,12 @@ export function Praca({ portugal }: { portugal: Partial<Record<IdEdificio, EmPor
           <h3>{e.nome}</h3>
           <p className="edf-faz">{e.faz}</p>
           <dl>
-            <div><dt>{e.preside.cargo}</dt><dd><a href={e.preside.url}>{e.preside.nome}</a></dd></div>
+            <div><dt>{e.preside.cargo}</dt><dd><a href={e.preside.url} suppressHydrationWarning>{e.preside.nome}</a></dd></div>
             <div><dt>Altura</dt><dd>{e.altura.url ? <a href={e.altura.url}>{e.altura.m} metros</a> : <>{e.altura.m} metros</>}{e.altura.modelo && <Info sobre="esta altura">Medida no modelo oficial em três dimensões, do chão ao ponto mais alto. Não há um valor publicado pela instituição.</Info>}</dd></div>
             <div><dt>Abertura</dt><dd>{e.ano}</dd></div>
           </dl>
           <p className="edf-nota">{e.nota}</p>
-          {p && <div className="edf-pt"><h4>E em Portugal</h4><p>{p.texto}</p>{p.href && (p.href.startsWith("/") ? <Link href={p.href}>{p.ligacao}</Link> : <a href={p.href}>{p.ligacao}</a>)}</div>}
+          {p && <div className="edf-pt"><h4>Efeitos em Portugal</h4><p>{p.texto}</p>{p.href && (p.href.startsWith("/") ? <Link href={p.href}>{p.ligacao}</Link> : <a href={p.href}>{p.ligacao}</a>)}</div>}
         </div>
       </div>
       <div className="edf-fila" role="radiogroup" aria-label="Edifício" ref={fila} onKeyDown={tecla} data-rolar="">
@@ -41,7 +41,7 @@ export function Praca({ portugal }: { portugal: Partial<Record<IdEdificio, EmPor
           </button>
         ))}
       </div>
-      <p className="edf-escala">Os sete à mesma escala. Toque num para o ver de perto.</p>
+      <p className="edf-escala">Os sete edifícios à mesma escala. Toque num edifício para ver os detalhes.</p>
     </section>
   );
 }

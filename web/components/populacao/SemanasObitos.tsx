@@ -66,7 +66,7 @@ export function SemanasObitos({ pontos }: { pontos: [string, number][] }) {
 
   return (
     <div className="so">
-      <div className="so-quadro-caixa" tabIndex={0} role="region" aria-label="Quadro dos óbitos por semana, ano a ano">
+      <div className="so-quadro-caixa" tabIndex={0} role="region" aria-label="Óbitos por semana em cada ano">
         <div className="so-quadro" role="img" aria-label={`Óbitos por semana desde ${dados.anos[dados.anos.length - 1]}, uma linha por ano; a semana com mais óbitos foi a de ${dataLonga(dados.top[0][0])}, com ${numero(dados.top[0][1], 0)}.`}>
           <div className="so-cab" aria-hidden="true">
             <span />
@@ -93,13 +93,13 @@ export function SemanasObitos({ pontos }: { pontos: [string, number][] }) {
           <span>Mais óbitos</span>
         </div>
         <p className="so-leitura" aria-live="polite">
-          {aqui ? <>Semana de {dataLonga(aqui.p)}: <b>{numero(aqui.v, 0)}</b> óbitos</> : "Passe ou toque numa semana para ver o número."}
+          {aqui ? <>Semana de {dataLonga(aqui.p)}: <b>{numero(aqui.v, 0)}</b> óbitos</> : "Passe o rato ou toque numa semana para ver o valor."}
         </p>
       </div>
 
       <div className="so-lado">
         <section aria-labelledby="so-t-top">
-          <h3 id="so-t-top">As semanas com mais óbitos desde {dados.anos[dados.anos.length - 1]}</h3>
+          <h3 id="so-t-top">Semanas com mais óbitos desde {dados.anos[dados.anos.length - 1]}</h3>
           <ol className="so-top">
             {dados.top.map(([p, v]) => (
               <li key={p}><span>Semana de {dataLonga(p)}</span><b>{numero(v, 0)}</b></li>

@@ -11,8 +11,8 @@ import { cartaoPisa } from "@/lib/cartoes/pessoas";
 import { dadosPisa } from "@/lib/pisa";
 
 export const metadata: Metadata = {
-  title: "O que sabem os alunos de 15 anos: o PISA desde 2000",
-  description: "As notas de Portugal em leitura, matemática e ciências em todas as edições do PISA, de 2000 a 2025, ao lado dos outros países, e o que separa raparigas e rapazes e quem tem mais e menos em casa.",
+  title: "Resultados do PISA em Portugal desde 2000",
+  description: "Resultados de Portugal em leitura, matemática e ciências em todas as edições do PISA, de 2000 a 2025, comparação com os outros países e diferenças entre raparigas e rapazes e por nível socioeconómico.",
   alternates: { canonical: "/pisa" },
 };
 
@@ -26,8 +26,8 @@ export default function Pisa() {
           <PartilharPagina cartao={cartaoPisa(d)} />
         </div>
         <Caderno dados={d} fonte={<>Fonte: OCDE, <a href="https://stat.link/mrq53f">PISA 2025 Results (Volume I)</a> (CC BY 4.0). A próxima edição é a de 2029</>}>
-          <h1>O que sabem os alunos de 15 anos</h1>
-          <p>Em 2025, 6945 alunos de 225 escolas fizeram em Portugal o mesmo teste que os de outros 90 países e economias.<Info sobre="o PISA">O PISA é um estudo da OCDE, feito de três em três anos desde 2000 e agora de quatro em quatro. Não mede o que vem no programa de cada disciplina: mede se os alunos sabem usar o que aprenderam em situações novas. O número de alunos e de escolas é o do relatório nacional.</Info></p>
+          <h1>Resultados do PISA</h1>
+          <p>Em 2025, 6945 alunos de 225 escolas realizaram em Portugal o mesmo teste que os alunos de outros 90 países e economias.<Info sobre="o PISA">O PISA é um estudo da OCDE, realizado de três em três anos desde 2000 e, a partir de 2025, de quatro em quatro. Não avalia o programa de cada disciplina, mas a capacidade dos alunos para aplicar os conhecimentos em situações novas. O número de alunos e de escolas é o do relatório nacional.</Info></p>
         </Caderno>
       </div>
     </Pagina>

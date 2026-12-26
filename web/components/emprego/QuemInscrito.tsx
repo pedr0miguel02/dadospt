@@ -207,7 +207,7 @@ export function QuemInscrito({ d }: { d: DadosDesemprego }) {
 
       <div className="qi-grelha">
         <section className="qi-retrato" aria-labelledby="qi-t-retrato">
-          <h3 id="qi-t-retrato">Se fossem cem pessoas</h3>
+          <h3 id="qi-t-retrato">Distribuição por cada cem inscritos</h3>
           <div className="qi-abas" role="group" aria-label="Ver por">
             {DIMENSOES.map((x) => (
               <button key={x.parte} type="button" aria-pressed={x.parte === dim} onClick={() => setDim(x.parte)}>{x.rotulo}</button>
@@ -239,7 +239,7 @@ export function QuemInscrito({ d }: { d: DadosDesemprego }) {
         </section>
 
         <section className="qi-motivos" aria-labelledby="qi-t-motivos">
-          <h3 id="qi-t-motivos">Porque se inscreveram em {mesSo}</h3>
+          <h3 id="qi-t-motivos">Motivo da inscrição em {mesSo}</h3>
           <ol>
             {motivos.map((m) => (
               <li key={m.r} title={`${m.r}: ${numero(m.v, 0)} (${pct(m.v, det.novos)})`}>
@@ -260,7 +260,7 @@ export function QuemInscrito({ d }: { d: DadosDesemprego }) {
       <section className="qi-ano" aria-labelledby="qi-t-ano">
         <h3 id="qi-t-ano">Num ano, de {periodoCurto(`${Number(d.mes.slice(0, 4)) - 1}${d.mes.slice(4)}`, "mensal")} a {periodoCurto(d.mes, "mensal")}</h3>
         <div className="qi-ano-listas">
-          {[{ titulo: "Onde mais desceu", lista: desceu }, { titulo: "Onde mais subiu", lista: subiu }].map((g) => (
+          {[{ titulo: "Maiores descidas", lista: desceu }, { titulo: "Maiores subidas", lista: subiu }].map((g) => (
             <div key={g.titulo}>
               <h4>{g.titulo}</h4>
               {g.lista.length ? (

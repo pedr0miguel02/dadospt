@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Meteorologia", titulo: "O tempo em Portugal", subtitulo: "O tempo medido em cada estação, a previsão, os avisos e a chuva de cada concelho." });
+  return cartao({ rotulo: "Meteorologia", titulo: "Meteorologia", subtitulo: "Tempo medido em cada estação, previsão, avisos e precipitação de cada concelho." });
 }

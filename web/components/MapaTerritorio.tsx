@@ -52,7 +52,7 @@ export interface TextosTerritorio {
   nota?: string;
   /** Fonte na imagem partilhada. */
   fonteImagem: string;
-  /** O que quer dizer uma área sem valor (por omissão, «Sem valor publicado»). */
+  /** O que significa uma área sem valor (por omissão, «Sem valor publicado»). */
   semValor?: string;
 }
 

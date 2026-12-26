@@ -84,7 +84,7 @@ export function LugarTempo({ ponto, onPonto }: { ponto: PontoMapa; onPonto: (p: 
             </div>
           </div>
 
-          <div className="ltp-tira" ref={tira} tabIndex={0} role="group" aria-label="O tempo hora a hora nos próximos três dias">
+          <div className="ltp-tira" ref={tira} tabIndex={0} role="group" aria-label="Previsão por hora para os próximos três dias">
             <div style={{ width: g.W }} onPointerLeave={() => setSobre(null)}
               onPointerMove={(e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); setSobre(g.is[Math.min(g.is.length - 1, Math.max(0, Math.floor((e.clientX - r.left) / g.w)))]); }}
               onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setSobre(g.is[Math.min(g.is.length - 1, Math.max(0, Math.floor((e.clientX - r.left) / g.w)))]); }}>
@@ -158,7 +158,7 @@ function EscolherLugar({ atual, onPonto }: { atual: PontoMapa; onPonto: (p: Pont
       let perto: LugarMapa | null = null, dist = 1;
       for (const l of lista) { const q = Math.hypot(l[2] - lat, (l[3] - lon) * 0.78); if (q < dist) { dist = q; perto = l; } }
       if (perto) onPonto({ nome: perto[1], lat: perto[2], lon: perto[3] }); else setAviso("A localização está fora de Portugal.");
-    }, () => setAviso("O navegador não deu a localização."), { maximumAge: 600e3, timeout: 10e3 });
+    }, () => setAviso("O navegador não disponibilizou a localização."), { maximumAge: 600e3, timeout: 10e3 });
   };
   return (
     <div className="ltp-escolher">

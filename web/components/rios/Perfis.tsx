@@ -17,8 +17,8 @@ export function Perfis({ rios, onSeguir }: { rios: RioMaior[]; onSeguir: (troco:
   const linhas = useMemo(() => l.map((r, i) => { const b = (i + 1) * faixa - 4, n = r.perfil.length - 1, y = (z: number) => b - (Math.min(TOPO, z) / TOPO) * ALTO; return { r, b, d: r.perfil.map((z, k) => `${k ? "L" : "M"}${X(max - r.km + (r.km * k) / n).toFixed(1)} ${y(z).toFixed(1)}`).join(""), y0: y(r.perfil[0]), alto: Math.min(...r.perfil.map(y).filter((_, k) => (r.km * (n - k)) / n / max * L < 24 + r.n.length * 8 + 56)) }; }), [l, L]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className="rio-perfis" aria-labelledby="rio-perfis">
-      <TituloSeccao id="rio-perfis" fonte="Agência Portuguesa do Ambiente e Copernicus">Da nascente à foz<Info sobre="os comprimentos"><Ler>Cada linha é um rio posto a direito, da nascente, à esquerda, até à foz, à direita. A altura é a altitude: onde desce depressa, o rio corre com força; onde fica raso, corre devagar. O comprimento é o do rio.</Ler>Os comprimentos medem-se na rede hidrográfica da Agência Portuguesa do Ambiente e contam só o que corre em Portugal ou na fronteira. Podem ser um pouco diferentes dos que se leem noutros sítios, porque cada medição segue as curvas do rio com mais ou menos pormenor. As altitudes são as do modelo Copernicus. A altura está aumentada para se ver.</Info></TituloSeccao>
-      <p className="rio-entrada">Os maiores rios esticados em linha reta, com a foz à direita. Carregue num para lhe soltar uma gota na nascente.</p>
+      <TituloSeccao id="rio-perfis" fonte="Agência Portuguesa do Ambiente e Copernicus">Perfil dos maiores rios, da nascente à foz<Info sobre="os comprimentos"><Ler>Cada linha é um rio, da nascente, à esquerda, até à foz, à direita. A altura é a altitude e o comprimento é o do rio. As descidas mais acentuadas correspondem aos troços com maior declive.</Ler>Os comprimentos são medidos na rede hidrográfica da Agência Portuguesa do Ambiente e incluem apenas os troços em Portugal ou na fronteira. Podem diferir de outras publicações, porque dependem do detalhe com que se medem as curvas do rio. As altitudes são as do modelo Copernicus. A altura está ampliada.</Info></TituloSeccao>
+      <p className="rio-entrada">Escolha um rio para ver o percurso da água desde a nascente.</p>
       <div ref={caixa} className="rio-perfis-caixa">
         <svg width={L} height={A} viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Perfis dos ${l.length} maiores rios, da nascente à foz`}>
           <defs><linearGradient id="rio-agua" x1={0} x2={1} y1={0} y2={0} gradientUnits="userSpaceOnUse" gradientTransform={`scale(${L} 1)`}><stop offset="0.15" stopColor="var(--rio-1)" /><stop offset="0.9" stopColor="var(--rio-2)" /></linearGradient></defs>
@@ -32,7 +32,7 @@ export function Perfis({ rios, onSeguir }: { rios: RioMaior[]; onSeguir: (troco:
             </g>); })}
         </svg>
       </div>
-      <p className="rio-chave"><span><i />O rio entra em Portugal já com água de Espanha</span></p>
+      <p className="rio-chave"><span><i />O rio nasce em Espanha</span></p>
       {rios.length > N && <button type="button" className="rio-mais" onClick={() => setTodos(!todos)} data-sem-imagem="">{todos ? "Mostrar só os maiores" : `Mostrar ${Math.min(60, rios.length)} rios`}</button>}
     </section>
   );

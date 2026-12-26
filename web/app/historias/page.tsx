@@ -13,7 +13,7 @@ import "./historias.css";
 
 export const metadata: Metadata = {
   title: "Histórias com dados",
-  description: "Histórias sobre Portugal contadas com os dados oficiais: a casa, a escola, a idade, quem parte e quem chega, os ordenados, a saúde, a estrada, os incêndios e mais.",
+  description: "Temas de Portugal explicados com dados oficiais: habitação, educação, envelhecimento, migrações, salários, saúde, sinistralidade rodoviária e incêndios.",
   alternates: { canonical: "/historias" },
 };
 
@@ -29,7 +29,7 @@ export default function Historias() {
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="historias" tamanho={72} classe="tema-icone" />
           <h1>Histórias com dados</h1>
-          <p className="tema-resumo">{lista.length} histórias sobre Portugal, contadas com os dados oficiais do site. Lê-se a descer, e a cada cena os números correm do primeiro ano ao último.</p>
+          <p className="tema-resumo">{lista.length} temas sobre Portugal explicados com os dados oficiais do site. Os gráficos avançam à medida que desce a página.</p>
         </header>
         <ul className="hcn-estante">
           {lista.map((h) => (

@@ -92,7 +92,7 @@ export function TempoConcelhos({ temperatura, chuva, nomes, slugs }: {
           </MapaZoom>
         )}
         <div className="tc2-lados">
-          {([[medida === "mm" ? "Onde choveu mais" : "Os mais quentes", ordem.slice(0, 6)], [medida === "mm" ? "Onde choveu menos" : "Os mais frios", ordem.slice(-6).reverse()]] as const).map(([t, l]) => (
+          {([[medida === "mm" ? "Concelhos com mais precipitação" : "Os mais quentes", ordem.slice(0, 6)], [medida === "mm" ? "Concelhos com menos precipitação" : "Os mais frios", ordem.slice(-6).reverse()]] as const).map(([t, l]) => (
             <div key={t}>
               <h3>{t}</h3>
               <ol>{l.map(([c, v]) => <li key={c} onPointerEnter={() => setAtivo(c)}><i className={classe(v).trim()} style={{ background: cor(v) }} /><a href={`/concelhos/${slugs[c]}`}>{nomes[c]}</a><b>{ler(v)}</b></li>)}</ol>

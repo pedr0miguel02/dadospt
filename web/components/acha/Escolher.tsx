@@ -37,7 +37,7 @@ export function Ordem({ p, r, dar }: Props<POrdem>) {
         ); })}
       </ol>
       <small>{p.fundo}</small>
-      {!r && <button type="button" className="aq-botao" onClick={confirmar}>{mexeu ? "É esta a ordem" : "Está bem assim"}</button>}
+      {!r && <button type="button" className="aq-botao" onClick={confirmar}>{mexeu ? "Ordem certa" : "Confirmar"}</button>}
     </div>
   );
 }

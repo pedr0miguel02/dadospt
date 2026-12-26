@@ -158,7 +158,7 @@ export function FitaAnos({ inicio, hoje, total, dia, paragens, largura, estreito
 
   return (
     <>
-    <div ref={fita} className="dm-fita" role="slider" tabIndex={0} aria-label="Dia: puxe a fita dos anos para a frente ou para trás"
+    <div ref={fita} className="dm-fita" role="slider" tabIndex={0} aria-label="Dia: arraste a linha do tempo"
       aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.round(dia)} aria-valuetext={dataLonga(data)}
       aria-describedby="dm-fita-ajuda"
       onPointerDown={aoPressionar} onPointerMove={aoMover} onPointerUp={aoSoltar} onPointerCancel={aoSoltar} onWheel={aoRodar} onKeyDown={aoTeclar}>

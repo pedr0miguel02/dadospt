@@ -22,11 +22,11 @@ function Voltas({ partes, ano }: { partes: AnoJogo[]; ano: number }) {
   return (
     <section className="jog-seccao" aria-labelledby="jog-voltas">
       <TituloSeccao id="jog-voltas" fonte={`${FONTE}; contas do Lusómetro`}>
-        E se apostar outra vez o que sobrou?
-        <Info sobre="esta conta"><Ler>Cada barra é o que resta, em média, de 100 euros depois de os apostar mais uma vez. As barras a cor vão até à volta escolhida. Quanto mais depressa descem, mais se perde em cada aposta.</Ler>É uma conta simples: em cada aposta perde‑se a parte que se perdeu, em média, de tudo o que se apostou em {ano}: {eur(partes.find((x) => x.id === "casino")!.fica, 2)} em cada 100 no casino e {eur(partes.find((x) => x.id === "desporto")!.fica, 2)} nas apostas desportivas. Numa aposta sozinha pode perder‑se tudo ou ganhar‑se muito mais; a média só se nota ao fim de muitas. A parte que se perde muda também de jogo para jogo.</Info>
+        Efeito de apostas sucessivas
+        <Info sobre="esta conta"><Ler>Cada barra é o valor que resta, em média, de 100 euros depois de mais uma aposta. As barras a cor vão até ao número de apostas escolhido. Quanto mais rápida a descida, maior a perda em cada aposta.</Ler>O cálculo aplica a cada aposta a perda média registada em {ano}: {eur(partes.find((x) => x.id === "casino")!.fica, 2)} em cada 100 no casino e {eur(partes.find((x) => x.id === "desporto")!.fica, 2)} nas apostas desportivas. Numa aposta isolada, o resultado pode ser a perda total ou um ganho muito superior; a média só se verifica ao fim de muitas apostas. A perda média varia também entre jogos.</Info>
       </TituloSeccao>
       <div className="jog-escolha"><Seletor legenda="Jogo" valor={q} onMudar={(v) => setQ(v as "casino" | "desporto")} opcoes={[{ valor: "casino", rotulo: "Casino" }, { valor: "desporto", rotulo: "Apostas desportivas", curto: "Desporto" }]} /></div>
-      <p className="jog-frase" aria-live="polite">Quem apostar 100 euros e voltar a apostar tudo o que sobra, ao fim de <b>{n} {n === 1 ? "vez" : "vezes"}</b> fica, em média, com <b>{eur(aqui, aqui < 10 ? 2 : 0)}</b>.</p>
+      <p className="jog-frase" aria-live="polite">Uma pessoa que aposte 100 euros e volte a apostar tudo o que resta tem, ao fim de <b>{n} {n === 1 ? "aposta" : "apostas"}</b>, em média, <b>{eur(aqui, aqui < 10 ? 2 : 0)}</b>.</p>
       <div ref={ref} className="jog-voltas" data-cor={cor} data-visto={visto ? "" : undefined} aria-hidden="true">{Array.from({ length: VEZES + 1 }, (_, k) => <button key={k} type="button" tabIndex={-1} data-ate={k <= n ? "" : undefined} data-sel={k === n ? "" : undefined} onPointerEnter={(e) => { if (e.pointerType === "mouse") setN(Math.max(1, k)); }} onClick={() => setN(Math.max(1, k))} data-dica={k ? `Depois de ${k} ${k === 1 ? "aposta" : "apostas"}: ${eur(resto(k), 2)}` : "No início: 100 €"}><i style={{ height: `${resto(k).toFixed(2)}%`, transitionDelay: visto ? "0ms" : `${k * 12}ms` }} /></button>)}</div>
       <label className="jog-desliza" data-sem-imagem><span>Número de apostas</span><input type="range" className="jog-deslizar" min={1} max={VEZES} value={n} onChange={(e) => setN(Number(e.target.value))} aria-valuetext={`${n} apostas: sobram ${eur(aqui, 2)}`} style={{ "--p": `${(((n - 1) / (VEZES - 1)) * 100).toFixed(2)}%` } as React.CSSProperties} /></label>
     </section>
@@ -41,8 +41,8 @@ function Trimestres({ d }: { d: DadosJogo }) {
   return (
     <section className="jog-seccao" aria-labelledby="jog-trimestres">
       <TituloSeccao id="jog-trimestres" fonte={FONTE}>
-        Quanto se perde em cada trimestre
-        <Info sobre="estes valores"><Ler>Cada coluna é um trimestre. A altura é o dinheiro que os jogadores perderam, já descontados os prémios, ou a parte que o Estado cobrou em imposto. A cor separa o que se perdeu no casino e nas apostas desportivas.</Ler>O que os jogadores perdem é o que se apostou menos o que se pagou em prémios. É a receita bruta das casas de jogo, antes de impostos e de custos: não é o lucro delas. Casino junta todos os jogos de fortuna ou azar: máquinas, roleta, banca francesa, blackjack, crash, póquer e bingo. Só conta o jogo autorizado; o ilegal, por definição, não aparece aqui.</Info>
+        Perdas dos jogadores em cada trimestre
+        <Info sobre="estes valores"><Ler>Cada coluna é um trimestre. A altura é o valor perdido pelos jogadores, depois de descontados os prémios, ou o imposto cobrado pelo Estado. As cores distinguem o casino e as apostas desportivas.</Ler>A perda dos jogadores é o valor apostado menos os prémios pagos. Corresponde à receita bruta das casas de jogo, antes de impostos e custos, e não ao seu lucro. O casino inclui todos os jogos de fortuna ou azar: máquinas, roleta, banca francesa, blackjack, crash, póquer e bingo. Os dados referem‑se apenas ao jogo autorizado.</Info>
       </TituloSeccao>
       <div className="jog-escolha"><Seletor legenda="Ver" valor={q} onMudar={setQ} opcoes={[{ valor: "receita", rotulo: "Perdas dos jogadores", curto: "Perdas" }, { valor: "imposto", rotulo: "Imposto cobrado", curto: "Imposto" }]} /></div>
       <p className="jog-frase" aria-live="polite">No {nomeT(d.trimestres[sel])} {imp ? "o Estado cobrou" : "os jogadores perderam"} <b>{num(total, 1)} milhões de euros</b>{imp ? " de imposto" : ""}{homo !== null && <>, {homo >= 0 ? "mais" : "menos"} {pct(Math.abs(homo), 1)} do que um ano antes</>}.{!imp && <> Foram {num(d.receita.casino[sel], 1)} no casino e {num(d.receita.desporto[sel], 1)} em apostas desportivas.</>}</p>
@@ -75,25 +75,25 @@ function Portas({ d }: { d: DadosJogo }) {
   return (
     <section className="jog-portas" aria-labelledby="jog-fora">
       <TituloSeccao id="jog-fora" fonte={FONTE}>
-        Quem pediu para não o deixarem jogar
-        <Info sobre="a autoexclusão"><Ler>Cada porta fechada são dez mil contas de pessoas que pediram para ficar impedidas de jogar. Arraste o trimestre, ou deixe‑o andar, para ver as portas a fechar.</Ler>Qualquer pessoa pode pedir ao regulador, ou a cada sítio, para ficar impedida de jogar, por um prazo ou sem prazo. Contam‑se contas e não pessoas: quem tem conta em três sítios e pede para sair de todos conta três vezes.</Info>
+        Contas autoexcluídas
+        <Info sobre="a autoexclusão"><Ler>Cada porta fechada representa dez mil contas cujos titulares pediram para ficar impedidos de jogar. Mova a barra para mudar o trimestre.</Ler>Qualquer pessoa pode pedir ao regulador, ou a cada plataforma, para ficar impedida de jogar, por um prazo ou sem prazo. Os valores são de contas e não de pessoas: quem tem conta em três plataformas e pede a exclusão de todas é contado três vezes.</Info>
       </TituloSeccao>
       <Correr anos={d.trimestres.map((t) => `${t.slice(6)}.º T ${t.slice(0, 4)}`)} k={k} setK={setK} ms={520} rotulo="Trimestre" />
       <div className="jog-portas-corpo" ref={ref}>
         <p className="jog-grande" aria-live="polite"><b><Rolo texto={num(v, 1)} sempre /></b><span>mil contas autoexcluídas no fim do {nomeT(d.trimestres[k])}: {num((v / d.contas[k]) * 100, 1)} por cada 100 contas abertas.</span></p>
         <div className="jog-parede" role="img" aria-label={`${n} portas fechadas, cada uma com dez mil contas`}>{Array.from({ length: max }, (_, i) => <svg key={i} viewBox="0 0 30 46" data-fechada={i < n ? "" : undefined} style={{ "--i": i } as React.CSSProperties} aria-hidden="true"><path d="M2 45V4a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v41z" className="jog-vao" /><g className="jog-folha"><path d="M3.5 44.5V5a2.5 2.5 0 0 1 2.5-2.5h18a2.5 2.5 0 0 1 2.5 2.5v39.5z" /><path d="M8 8h14v12H8zM8 25h14v14H8z" className="jog-almofada" /><circle cx={23.2} cy={23.5} r={1.7} className="jog-macaneta" /></g></svg>)}</div>
       </div>
-      <p className="jog-ajuda">Para quem precisa de ajuda, ou quer ajudar alguém, a <a href="https://www.icad.pt/Page/Index/21">Linha 1414</a> é anónima, gratuita e confidencial: dias úteis, das 10 às 18 horas. A autoexclusão pede‑se no <a href="https://www.srij.turismodeportugal.pt/">site do regulador</a> e vale em todos os sítios autorizados.</p>
+      <p className="jog-ajuda">Para pedir ajuda, para si ou para outra pessoa, a <a href="https://www.icad.pt/Page/Index/21">Linha 1414</a> é anónima, gratuita e confidencial: dias úteis, das 10 às 18 horas. A autoexclusão pede‑se no <a href="https://www.srij.turismodeportugal.pt/">site do regulador</a> e aplica‑se a todas as plataformas autorizadas.</p>
     </section>
   );
 }
 
-/** Em que se aposta: duas barras de cem por cento. */
+/** Apostas por modalidade e jogo: duas barras de cem por cento. */
 function EmQue({ d }: { d: DadosJogo }) {
   const l = [["Nas apostas desportivas", d.modalidades.partes, "desporto"], ["No casino", d.jogos.partes, "casino"]] as const;
   return (
     <section className="jog-seccao" aria-labelledby="jog-que">
-      <TituloSeccao id="jog-que" fonte={FONTE} ler={<>Cada barra é todo o dinheiro apostado, no desporto ou no casino. Quanto mais larga a parte, mais dinheiro foi para esse jogo.</>}>Em que se aposta</TituloSeccao>
+      <TituloSeccao id="jog-que" fonte={FONTE} ler={<>Cada barra é o total apostado, no desporto ou no casino. Quanto mais larga a parte, maior o valor apostado nesse jogo.</>}>Apostas por modalidade e jogo</TituloSeccao>
       <div className="jog-que">{l.map(([n, p, c]) => <div key={n}><h3>{n}</h3><div className="jog-barra" data-c={c}>{p.map(([x, v], i) => <i key={x} style={{ width: `${v}%`, "--i": i } as React.CSSProperties} data-dica={`${x}: ${pct(v, 1)}`} />)}</div><ul>{p.map(([x, v], i) => <li key={x}><i data-c={c} style={{ "--i": i } as React.CSSProperties} />{x}<b>{pct(v, 1)}</b></li>)}</ul></div>)}</div>
       <p className="jog-nota">Partes do dinheiro apostado no {nomeT(d.modalidades.trimestre)}.</p>
     </section>
@@ -106,8 +106,8 @@ function Idades({ d }: { d: DadosJogo }) {
   return (
     <section className="jog-seccao" aria-labelledby="jog-idades">
       <TituloSeccao id="jog-idades" fonte={FONTE}>
-        De que idades são as contas
-        <Info sobre="as idades"><Ler>Cada linha é um grupo de idades. Para a esquerda, a parte que tem de todas as contas; para a direita, a parte das que se abriram nesse trimestre. Se a barra da direita é maior, esse grupo está a crescer.</Ler>Valores do {nomeT(i.trimestre)}. A parte dos 45 aos 54 anos é o que falta aos outros grupos para 100. A mesma pessoa pode ter conta em vários sítios e conta em cada um. Só se pode jogar a partir dos 18 anos.</Info>
+        Contas por grupo de idade
+        <Info sobre="as idades"><Ler>Cada linha é um grupo de idades. A barra da esquerda é a percentagem do total de contas e a da direita é a percentagem das contas abertas nesse trimestre. Uma barra maior à direita indica que o peso desse grupo está a aumentar.</Ler>Valores do {nomeT(i.trimestre)}. O valor dos 45 aos 54 anos é a diferença entre a soma dos outros grupos e 100. Uma pessoa com conta em várias plataformas é contada em cada uma. Só se pode jogar a partir dos 18 anos.</Info>
       </TituloSeccao>
       <div className="jog-idades"><p><span>Todas as contas</span><span /><span>Contas novas</span></p>{i.grupos.map((g, k) => <div key={g} data-dica={`${g} anos\nTodas as contas: ${pct(i.todas[k], 1)}\nContas novas: ${pct(i.novas[k], 1)}`}><span className="jog-lado" data-l=""><b>{pct(i.todas[k], 1)}</b><i style={{ "--v": (i.todas[k] / max).toFixed(3) } as React.CSSProperties} /></span><em>{g}</em><span className="jog-lado"><i style={{ "--v": (i.novas[k] / max).toFixed(3) } as React.CSSProperties} /><b>{pct(i.novas[k], 1)}</b></span></div>)}</div>
     </section>

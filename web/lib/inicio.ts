@@ -23,7 +23,7 @@ const MAPAS: [string, string, string][] = [
   ["turismo", "pt.economia.turismo", "Turismo"],
 ];
 
-export async function mapaVivo(): Promise<{ medidas: MedidaMapa[]; codigos: string[]; slugs: string[] }> {
+export async function mapaVivo(): Promise<{ medidas: MedidaMapa[]; codigos: string[]; slugs: string[]; nomes: string[] }> {
   const cs = await concelhos();
   const medidas = MAPAS.flatMap(([slug, id, curto]): MedidaMapa[] => {
     const m = lerMapa(id);
@@ -35,7 +35,7 @@ export async function mapaVivo(): Promise<{ medidas: MedidaMapa[]; codigos: stri
     if (!pagina) return [];
     return [{ slug: pagina.slug, nome: m.nome ?? pagina.ficheiro.nome, curto, unidade: m.unidade, casas: m.casas, periodo: periodoLongo(p, m.frequencia), fonte: pagina.ficheiro.fonte.entidade, valores: cs.map((c) => m.valores[p][c.codigo] ?? null) }];
   });
-  return { medidas, codigos: cs.map((c) => c.codigo), slugs: cs.map((c) => c.slug) };
+  return { medidas, codigos: cs.map((c) => c.codigo), slugs: cs.map((c) => c.slug), nomes: cs.map((c) => c.nome) };
 }
 function paginaDoMapa(id: string): string | null {
   return paginasTodas().find((p) => p.ficheiro.id === id)?.slug ?? null;

@@ -10,15 +10,15 @@ import { cartaoCalendario } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Calendário",
-  description: "Feriados nacionais, regionais e municipais, mudança da hora, planeador de férias e a data esperada do próximo valor de cada indicador.",
+  description: "Feriados nacionais, regionais e municipais, mudança da hora, planeador de férias e data prevista do próximo valor de cada indicador.",
   alternates: { canonical: "/calendario" },
 };
 
 const ENTRADAS = [
-  { href: "/calendario/feriados", titulo: "Feriados", texto: "Nacionais, regionais e o do seu concelho, ano a ano: o próximo, os fins de semana prolongados, as pontes e os dias úteis de cada mês.", desenho: "feriados" },
-  { href: "/calendario/ferias", titulo: "Planeador de férias", texto: "Diga quantos dias de férias quer gastar e em que período: o planeador mostra as opções com mais dias seguidos de descanso.", desenho: "ferias" },
-  { href: "/calendario/mudanca-da-hora", titulo: "Mudança da hora", texto: "Quando mudam os relógios, e a que horas, no continente, na Madeira e nos Açores.", desenho: "hora" },
-  { href: "/calendario/publicacoes", titulo: "Publicações", texto: "A partir de quando se espera o próximo valor de cada indicador oficial, semana a semana.", desenho: "publicacoes" },
+  { href: "/calendario/feriados", titulo: "Feriados", texto: "Feriados nacionais, regionais e municipais de cada ano, fins de semana prolongados, pontes e dias úteis de cada mês.", desenho: "feriados" },
+  { href: "/calendario/ferias", titulo: "Planeador de férias", texto: "Indique o número de dias de férias e o período: o planeador mostra as opções com mais dias seguidos de descanso.", desenho: "ferias" },
+  { href: "/calendario/mudanca-da-hora", titulo: "Mudança da hora", texto: "Data e hora da mudança da hora no continente, na Madeira e nos Açores.", desenho: "hora" },
+  { href: "/calendario/publicacoes", titulo: "Publicações", texto: "Data prevista do próximo valor de cada indicador oficial, por semana.", desenho: "publicacoes" },
 ] as const;
 
 /** Pequenos desenhos de cada entrada, com as mesmas peças das páginas (decorativos). */
@@ -70,7 +70,7 @@ export default function Calendario() {
         <header className="tema-cabeca">
           <IconeTema tema="ferias" tamanho={72} classe="tema-icone" />
           <h1>Calendário</h1>
-          <p className="tema-resumo">Feriados, férias, mudança da hora e as datas das próximas publicações.</p>
+          <p className="tema-resumo">Feriados, planeador de férias, mudança da hora e datas das próximas publicações.</p>
         </header>
         <ResumoCalendario />
         <nav className="cal-entradas" aria-label="Calendário">

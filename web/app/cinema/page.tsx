@@ -17,7 +17,7 @@ import "./cinema.css";
 
 export const metadata: Metadata = {
   title: "Cinema em Portugal: espectadores, salas e filmes desde 1950",
-  description: "Quantos bilhetes de cinema se venderam em cada ano desde 1950, quantas salas há, de onde vêm os filmes e como é em cada região, mês a mês.",
+  description: "Bilhetes de cinema vendidos em cada ano desde 1950, número de salas, país de origem dos filmes e espectadores de cada região, por mês.",
   alternates: { canonical: "/cinema" },
 };
 
@@ -34,13 +34,11 @@ export default function PaginaCinema() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="cinema" tamanho={72} classe="tema-icone" />
-          <h1>O cinema em Portugal</h1>
-          <p className="tema-resumo">
-            Quantos bilhetes se venderam em cada ano desde 1950, quantas salas restam e de onde são os filmes que lá passam.
-            <Info sobre="estes dados">São as Estatísticas da Cultura do INE, com os registos das salas que o Instituto do Cinema e do Audiovisual lhe entrega. Só contam as sessões comerciais em sala: não entram as plataformas, a televisão nem as sessões gratuitas.</Info>
+          <h1>Cinema</h1>
+          <p className="tema-resumo">Bilhetes vendidos em cada ano desde 1950, número de salas e país de origem dos filmes. <Info sobre="estes dados">São as Estatísticas da Cultura do INE, com os registos das salas recolhidos pelo Instituto do Cinema e do Audiovisual. Incluem apenas as sessões comerciais em sala, sem as plataformas, a televisão e as sessões gratuitas.</Info>
           </p>
         </header>
-        <Cinema d={dados} frases={<section aria-labelledby="cin-frases"><TituloSeccao id="cin-frases">O que os números mostram</TituloSeccao><Analise itens={analiseCinema(dados)} /></section>} />
+        <Cinema d={dados} frases={<section aria-labelledby="cin-frases"><TituloSeccao id="cin-frases">Principais resultados</TituloSeccao><Analise itens={analiseCinema(dados)} /></section>} />
         <p className="parlamento-nota nota-fim">Fonte: <a href={url}>{fonte}</a>. Lido a {dataLonga(atualizado.slice(0, 10))}. Mais indicadores em <Link href="/temas/cultura-e-desporto">Cultura e desporto</Link>.</p>
       </div>
     </Pagina>

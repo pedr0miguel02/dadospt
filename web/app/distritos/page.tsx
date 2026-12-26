@@ -11,7 +11,7 @@ import { cartaoDistritos } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Distritos",
-  description: "Os 18 distritos e as regiões autónomas dos Açores e da Madeira em números: indicadores oficiais do INE por distrito, num mapa, e a página de cada distrito.",
+  description: "Os 18 distritos e as regiões autónomas dos Açores e da Madeira em dados: indicadores oficiais do INE por distrito, num mapa, e a página de cada distrito.",
   alternates: { canonical: "/distritos" },
 };
 
@@ -35,7 +35,7 @@ export default function Distritos() {
               {lista.length} indicadores com o valor de cada um dos 18 distritos e das regiões autónomas. Escolha um indicador
               para ver o mapa, ou um distrito para ver todos os seus valores e os seus concelhos.
             </p>
-            <p className="perfil-comparar"><Link href="/distritos/comparar">Comparar dois distritos lado a lado</Link></p>
+            <p className="perfil-comparar"><Link href="/distritos/comparar">Comparar distritos</Link></p>
           </header>
           <IrParaTerritorio
             rotulo="Distrito"

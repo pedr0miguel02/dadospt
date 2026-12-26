@@ -860,8 +860,7 @@ series:
       não residentes. Série ajustada de sazonalidade e de efeitos de calendário.
     como_ler: >-
       Um valor positivo indica que o país vendeu mais ao estrangeiro, em quantidade, do que um
-      ano antes; a evolução dos preços praticados não conta. O valor em euros das vendas de
-      bens, mês a mês, está no indicador Exportações de bens.
+      ano antes; a evolução dos preços praticados não conta. O valor em euros das vendas mensais de bens está no indicador Exportações de bens.
     tema: comercio-externo
     unidade: "%"
     tipo_valor: taxa
@@ -1002,12 +1001,12 @@ series:
     nome: Peso da indústria na economia
     pergunta: De que setores vive a economia portuguesa?
     explicacao: >-
-      Parte do valor acrescentado bruto (a riqueza criada pela economia, antes de impostos sobre os
-      produtos) que vem da indústria e da energia: indústria transformadora, extração, eletricidade,
+      Percentagem do valor acrescentado bruto (a riqueza criada pela economia, antes de impostos sobre os
+      produtos) da indústria e da energia: indústria transformadora, extração, eletricidade,
       gás e água. Mais abaixo, a repartição por todos os setores.
     como_ler: >-
       As atividades imobiliárias incluem a renda que as contas nacionais atribuem a quem vive em
-      casa própria, por isso pesam mais do que parece. A construção conta à parte da indústria.
+      casa própria, o que aumenta o seu peso. A construção é apresentada em separado da indústria.
     tema: economia
     unidade: "% do valor acrescentado"
     casas: 1
@@ -1155,7 +1154,7 @@ series:
     explicacao: >-
       Número de noites passadas por hóspedes residentes e não residentes na hotelaria, no
       turismo no espaço rural e de habitação e no alojamento local com 10 ou mais camas,
-      publicado mês a mês pelo INE. Cada hóspede conta uma dormida por cada noite de estada.
+      publicado mensalmente pelo INE. Cada hóspede conta uma dormida por cada noite de estada.
     como_ler: >-
       A procura concentra-se no verão, com o máximo habitual em agosto; a série não está ajustada
       de sazonalidade.
@@ -1235,8 +1234,7 @@ series:
       2021). Série corrigida de sazonalidade e de efeitos de calendário.
     como_ler: >-
       Valores negativos indicam uma produção inferior à de um ano antes. Um valor mensal isolado
-      pode ser afetado por fatores pontuais; vários meses consecutivos dão uma leitura mais
-      robusta da tendência.
+      pode ser afetado por fatores pontuais; vários meses consecutivos permitem uma leitura mais segura da tendência.
     tema: economia
     unidade: "%"
     tipo_valor: taxa
@@ -1579,7 +1577,7 @@ series:
     nome: Despesa pública com a velhice
     pergunta: Quanto da despesa pública vai para a velhice?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada à velhice, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada à velhice, segundo a classificação
       internacional das funções do Estado (COFOG): sobretudo pensões de velhice, mas também serviços
       para pessoas idosas, como lares e apoio ao domicílio, e a respetiva administração. Em
       percentagem da despesa pública total.
@@ -1699,13 +1697,12 @@ series:
     nome: Carga fiscal sobre o salário
     pergunta: Que parte do custo de um trabalhador vai para impostos e contribuições?
     explicacao: >-
-      Parte do custo total do trabalho para a empresa que vai para o IRS e para as contribuições
-      sociais do trabalhador e da empresa, descontadas as prestações familiares, para um trabalhador
+      Percentagem do custo total do trabalho para a empresa correspondente ao IRS e às contribuições sociais do trabalhador e da empresa, descontadas as prestações familiares, para um trabalhador
       solteiro, sem filhos, que ganha o salário médio. A OCDE calcula-a em cada ano com as regras
       fiscais desse ano, da mesma forma em todos os países. Em «Europa» comparam-se os países da
       União Europeia que são membros da OCDE.
     como_ler: >-
-      Um valor de 40 % quer dizer que, por cada 100 euros que o trabalhador custa à empresa, 40
+      Um valor de 40 % significa que, por cada 100 euros que o trabalhador custa à empresa, 40
       euros vão para impostos e contribuições e 60 euros chegam ao trabalhador. A carga é diferente
       para outros salários e situações familiares (com filhos, por exemplo, costuma ser menor).
     tema: emprego-e-rendimentos
@@ -1741,7 +1738,7 @@ series:
       estatísticas de receitas fiscais da OCDE, que usam a mesma classificação de impostos em todos
       os países. Em «Europa» comparam-se os países da União Europeia que são membros da OCDE.
     como_ler: >-
-      Quanto mais alto, maior a parte da riqueza produzida no país que o Estado recebe em impostos
+      Quanto mais alto, maior a percentagem da riqueza produzida no país que o Estado recebe em impostos
       sobre o consumo. Pode subir por aumentos das taxas ou por mais consumo (o consumo cresce mais
       do que o PIB, por exemplo, com o turismo). O peso de todos os impostos no PIB está em «Carga
       fiscal».
@@ -1913,7 +1910,7 @@ series:
       outra parte, para se ver como a dívida se reparte.
     como_ler: >-
       Os residentes são os bancos portugueses, o Banco de Portugal, as famílias (certificados de aforro e
-      do Tesouro) e outros. As duas linhas somadas dão a dívida pública total em % do PIB.
+      do Tesouro) e outros. A soma das duas linhas é a dívida pública total em % do PIB.
     tema: financas-publicas
     unidade: "% do PIB"
     casas: 1
@@ -1963,8 +1960,7 @@ series:
     explicacao: >-
       Prazo médio que falta até ao vencimento da dívida das administrações públicas, em anos.
     como_ler: >-
-      Um prazo mais longo dá mais tempo antes de ser preciso pedir dinheiro emprestado outra vez, o que
-      protege contra subidas dos juros.
+      Um prazo mais longo adia a necessidade de novos empréstimos, o que reduz o efeito das subidas dos juros.
     tema: financas-publicas
     unidade: "anos"
     casas: 1
@@ -2229,7 +2225,7 @@ series:
       Que parte da população ativa está desempregada há mais de um ano?
     explicacao: >-
       Proporção da população ativa que está desempregada há 12 meses ou mais, segundo o Inquérito
-      ao Emprego (série 2021). Corresponde à parte do desemprego de resolução mais difícil.
+      ao Emprego (série 2021). É a componente do desemprego de resolução mais difícil.
     como_ler: >-
       A taxa tem como base toda a população ativa, e não apenas os desempregados: 2 % significa
       que 2 em cada 100 pessoas que trabalham ou procuram trabalho estão desempregadas há um ano
@@ -2439,8 +2435,7 @@ series:
       Social e à Caixa Geral de Aposentações.
     como_ler: >-
       Os trimestres em que se pagam os subsídios de férias e de Natal registam valores mais
-      elevados, por isso cada trimestre compara-se com o mesmo trimestre do ano anterior. Por
-      ser uma média, é puxada para cima pelas remunerações mais altas: a maioria dos
+      elevados, por isso cada trimestre compara-se com o mesmo trimestre do ano anterior. Por ser uma média, é influenciada pelas remunerações mais altas: a maioria dos
       trabalhadores recebe menos do que este valor. Os valores são nominais: um aumento inferior
       à inflação significa perda de poder de compra. A vista «Na Europa» compara com os outros
       países da UE usando o salário médio anual ajustado a tempo inteiro, das contas nacionais, que
@@ -2503,8 +2498,7 @@ series:
   - id: pt.europa.salario-tempo-inteiro
     nome: Salário médio anual na Europa
     explicacao: >-
-      Salário médio bruto anual por trabalhador, ajustado a tempo inteiro, em euros. Vem das contas
-      nacionais e é calculado da mesma forma em todos os países.
+      Salário médio bruto anual por trabalhador, ajustado a tempo inteiro, em euros. O valor é das contas nacionais e é calculado da mesma forma em todos os países.
     como_ler: >-
       Está em euros de cada ano, sem descontar a inflação nem as diferenças de preços entre países. Para
       a evolução descontada a inflação, veja o salário real.
@@ -2568,7 +2562,7 @@ series:
     nome: Rendimento disponível real das famílias (2010 = 100)
     explicacao: >-
       Rendimento disponível ajustado das famílias por habitante, descontada a inflação, em índice com
-      2010 = 100: um valor de 120 quer dizer 20 % mais poder de compra do que em 2010.
+      2010 = 100: um valor de 120 significa 20 % mais poder de compra do que em 2010.
     tema: emprego-e-rendimentos
     unidade: "índice (2010 = 100)"
     casas: 1
@@ -2597,9 +2591,8 @@ series:
       Remunerações dos trabalhadores por conta de outrem em percentagem do PIB: os salários brutos e as
       contribuições sociais pagas pelos empregadores. As outras vistas separam as duas partes.
     como_ler: >-
-      Responde a uma pergunta que o salário médio deixa em aberto: que parte do valor produzido na economia
-      vai para os trabalhadores por conta de outrem. Não conta o rendimento de quem trabalha por conta
-      própria nem dos empresários, que fica nos lucros e rendimentos mistos; por isso, o peso depende também
+      Responde a uma pergunta que o salário médio deixa em aberto: a percentagem do valor produzido na economia paga aos trabalhadores por conta de outrem. Não inclui o rendimento de quem trabalha por conta
+      própria nem dos empresários, incluído nos lucros e rendimentos mistos; por isso, o peso depende também
       de quantas pessoas trabalham por conta de outrem.
     tema: emprego-e-rendimentos
     unidade: "% do PIB"
@@ -3027,8 +3020,7 @@ series:
     nome: Nascimentos
     pergunta: Quantos bebés nascem?
     explicacao: >-
-      Bebés nascidos vivos (nados-vivos) de mães residentes em Portugal, publicados mês a mês
-      pelo INE. Os meses do ano corrente são provisórios e são revistos quando o INE apura os
+      Bebés nascidos vivos (nados-vivos) de mães residentes em Portugal, publicados mensalmente pelo INE. Os meses do ano corrente são provisórios e são revistos quando o INE apura os
       dados definitivos do ano.
     como_ler: >-
       O número de nascimentos varia ao longo do ano segundo um padrão sazonal estável.
@@ -3189,7 +3181,7 @@ series:
     como_ler: >-
       Os valores das semanas mais recentes são provisórios e chegam com cerca de dois meses de atraso.
       Morrem mais pessoas no inverno, com a gripe e o frio, e nas ondas de calor do verão; o quadro
-      «Ano a ano» mostra cada semana de cada ano desde 2000, para se verem esses picos.
+      «Ano a ano» mostra cada semana de cada ano desde 2000, o que permite ver esses picos.
     tema: populacao
     unidade: óbitos
     casas: 0
@@ -3412,8 +3404,7 @@ series:
       Número médio de pessoas em cada agregado familiar (as pessoas que vivem na mesma casa e
       partilham despesas).
     como_ler: >-
-      Quando desce, há mais casas para o mesmo número de pessoas: mais gente a viver sozinha ou em
-      casal, o que aumenta a procura de habitação.
+      Quando desce, há mais casas para o mesmo número de pessoas: mais pessoas a viver sozinhas ou em casal, o que aumenta a procura de habitação.
     tema: populacao
     unidade: "pessoas"
     casas: 1
@@ -3440,7 +3431,7 @@ series:
       Diferença entre o número de nascimentos e o número de óbitos em cada ano. Ao lado do saldo
       migratório, mostra porque é que a população cresce ou diminui.
     como_ler: >-
-      Um valor negativo quer dizer que morreram mais pessoas do que nasceram. A vista «Por mil
+      Um valor negativo significa que morreram mais pessoas do que nasceram. A vista «Por mil
       habitantes» permite comparar países de tamanhos diferentes.
     tema: populacao
     unidade: "pessoas"
@@ -3526,7 +3517,7 @@ series:
     nome: População com 65 ou mais anos
     pergunta: Que parte da população tem 65 ou mais anos?
     explicacao: >-
-      Parte dos residentes, a 1 de janeiro de cada ano, com 65 ou mais anos. Mais abaixo, a
+      Percentagem dos residentes, a 1 de janeiro de cada ano, com 65 ou mais anos. Mais abaixo, a
       repartição da população entre jovens (0 a 19 anos), idade ativa (20 a 64) e idosos (65 ou mais).
     tema: populacao
     unidade: "% da população"
@@ -3677,7 +3668,7 @@ series:
       habitante, com 2015 = 100. Sobe quando as casas encarecem mais depressa do que os
       rendimentos e desce quando os rendimentos crescem mais depressa do que os preços.
     como_ler: >-
-      É um índice e não um número de anos de salário: um valor de 150 quer dizer que a relação
+      É um índice e não um número de anos de salário: um valor de 150 significa que a relação
       entre o preço das casas e o rendimento por pessoa está 50 % acima da de 2015. Cada país é
       comparado com o seu próprio ponto de partida, por isso o índice mostra a evolução e não
       qual é o país com as casas mais caras.
@@ -3771,7 +3762,7 @@ series:
       O mesmo índice do INE, em nível: 100 corresponde ao nível médio dos preços das casas em
       2025.
     como_ler: >-
-      110 quer dizer que as casas estão 10 % mais caras do que a média de 2025; 50 quer dizer
+      110 significa que as casas estão 10 % mais caras do que a média de 2025; 50 significa
       que custavam metade.
     tema: habitacao
     unidade: índice (2025 = 100)
@@ -4061,7 +4052,7 @@ series:
       Quantas casas novas são licenciadas?
     explicacao: >-
       Fogos (habitações) para famílias em construções novas licenciados pelas câmaras
-      municipais, publicados mês a mês pelo INE. Antecipam a construção dos meses seguintes.
+      municipais, publicados mensalmente pelo INE. Antecipam a construção dos meses seguintes.
     como_ler: >-
       Um licenciamento não garante a obra: parte dos fogos licenciados é construída mais tarde ou
       não chega a sê-lo.
@@ -4396,7 +4387,7 @@ series:
       decretados pelos tribunais em cada trimestre.
     como_ler: >-
       Contabiliza apenas as insolvências decretadas em cada período; os pedidos apresentados em
-      tribunal e ainda por decidir não entram na contagem.
+      tribunal e ainda por decidir não são contabilizados.
     tema: empresas
     unidade: insolvências
     casas: 0
@@ -4423,8 +4414,7 @@ series:
       Número de empresas que tiveram atividade em cada ano (com volume de negócios ou pessoas ao
       serviço), na indústria, construção e serviços. Inclui os empresários em nome individual.
     como_ler: >-
-      Ajuda a ler as empresas criadas, encerradas e as insolvências: dá o tamanho do universo em que
-      esses movimentos acontecem. Não inclui a agricultura, a administração pública nem as
+      Ajuda a ler as empresas criadas, encerradas e as insolvências: indica o número total de empresas a que esses movimentos se referem. Não inclui a agricultura, a administração pública nem as
       associações sem fins lucrativos.
     tema: empresas
     unidade: empresas
@@ -4457,7 +4447,7 @@ series:
     como_ler: >-
       As estatísticas oficiais não definem "startup"; as empresas gazela (jovens e de elevado
       crescimento) são a medida oficial mais próxima e a única comparável entre países da UE. Um
-      valor de 1 % quer dizer que, em cada 100 empresas com 10 ou mais trabalhadores, uma é uma
+      valor de 1 % significa que, em cada 100 empresas com 10 ou mais trabalhadores, uma é uma
       gazela. A vista Número mostra quantas são.
     tema: empresas
     unidade: "% das empresas com 10 ou mais trabalhadores"
@@ -4789,8 +4779,7 @@ series:
   - id: pt.empresas.clima-economico.mensal
     nome: Clima económico (valores mensais)
     como_ler: >-
-      Estas médias usam a versão do indicador sem a média móvel de três meses com que o INE o
-      apresenta mês a mês, para que cada mês conte uma só vez.
+      Estas médias usam a versão do indicador sem a média móvel de três meses com que o INE o apresenta em cada mês, para que cada mês conte uma só vez.
     tema: empresas
     unidade: saldo (pontos)
     tipo_valor: taxa
@@ -4929,7 +4918,7 @@ series:
       Rácio de empréstimos não produtivos (NPL): proporção dos empréstimos dos bancos com
       pagamentos em atraso há mais de 90 dias ou cujo pagamento é improvável.
     como_ler: >-
-      Indica a parte do crédito em risco de não ser paga. O rácio desce quando os créditos
+      Indica a percentagem do crédito em risco de não ser paga. O rácio desce quando os créditos
       problemáticos diminuem, mas também quando o total emprestado aumenta.
     tema: banca-e-credito
     unidade: "% dos empréstimos"
@@ -5102,7 +5091,7 @@ series:
     pergunta: Portugal é caro ou barato face à Europa?
     explicacao: >-
       Nível dos preços do consumo das famílias em comparação com a média da União Europeia (= 100).
-      Um valor de 90 quer dizer que os preços são cerca de 10 % mais baixos do que a média.
+      Um valor de 90 significa que os preços são cerca de 10 % mais baixos do que a média.
     como_ler: >-
       Compara o preço de um mesmo cabaz de bens e serviços em cada país, convertido em euros.
     tema: economia
@@ -5324,7 +5313,7 @@ series:
     pergunta: Quanto vendemos ao estrangeiro em cada mês?
     explicacao: >-
       Valor, em milhões de euros, dos bens vendidos por Portugal ao resto do mundo, publicado
-      mês a mês pelo INE, excluindo serviços como o turismo. Os meses mais recentes são
+      mensalmente pelo INE, excluindo serviços como o turismo. Os meses mais recentes são
       preliminares e sujeitos a revisão.
     como_ler: >-
       Agosto é habitualmente o mês mais fraco e há meses com sistematicamente mais vendas, por
@@ -5372,11 +5361,11 @@ series:
     pergunta: Portugal vende ao estrangeiro mais bens do que compra?
     explicacao: >-
       Diferença entre o valor dos bens que Portugal exporta e o dos bens que importa, em cada ano.
-      Um valor negativo quer dizer que o país compra ao estrangeiro mais bens do que vende.
+      Um valor negativo significa que o país compra ao estrangeiro mais bens do que vende.
     como_ler: >-
-      Conta só bens (mercadorias). O turismo e os outros serviços, em que Portugal vende mais do
+      Inclui apenas bens (mercadorias). O turismo e os outros serviços, em que Portugal vende mais do
       que compra, estão no saldo das contas com o exterior. As linhas «Exportações» e
-      «Importações» mostram os dois valores que dão o saldo.
+      «Importações» mostram os dois valores usados no cálculo do saldo.
     tema: comercio-externo
     unidade: milhões de euros
     casas: 1
@@ -5430,8 +5419,7 @@ series:
     pergunta: Os jovens encontram trabalho?
     explicacao: >-
       Percentagem de desempregados entre os jovens ativos dos 15 aos 24 anos. Os jovens que
-      estudam e não procuram trabalho não pertencem à população ativa e, por isso, não entram no
-      cálculo.
+      estudam e não procuram trabalho não pertencem à população ativa e, por isso, não estão incluídos no cálculo.
     como_ler: >-
       Por ter como base apenas os jovens ativos, a taxa não equivale à parcela de todos os jovens
       que estão sem emprego. Dados mensais do Eurostat, ajustados de sazonalidade e harmonizados
@@ -5639,10 +5627,9 @@ series:
     por_confirmar: false
 
   - id: pt.rendimentos.quota-10-mais-ricos
-    nome: Parte do rendimento dos 10 % mais ricos
+    nome: Percentagem do rendimento dos 10 % mais ricos
     explicacao: >-
-      Parte do rendimento disponível total, por adulto equivalente, que fica com os 10 % da
-      população com rendimentos mais altos (o último decil), depois de impostos e de
+      Percentagem do rendimento disponível total, por adulto equivalente, dos 10 % da população com rendimentos mais altos (o último decil), depois de impostos e de
       transferências sociais.
     como_ler: >-
       Se o rendimento estivesse distribuído por igual, os 10 % mais ricos teriam 10 % do total;
@@ -5678,8 +5665,8 @@ series:
       dos homens, nas empresas e serviços (sem a administração pública).
     como_ler: >-
       É a diferença «em bruto»: compara todos os homens com todas as mulheres, sem separar
-      profissões, setores ou horários. Um valor de 10 % quer dizer que, em média, as mulheres
-      ganham por hora menos 10 % do que os homens. Um valor negativo quer dizer que ganham mais.
+      profissões, setores ou horários. Um valor de 10 % significa que, em média, as mulheres
+      ganham por hora menos 10 % do que os homens. Um valor negativo significa que ganham mais.
     tema: emprego-e-rendimentos
     unidade: "% do ganho por hora dos homens"
     casas: 1
@@ -5704,7 +5691,7 @@ series:
     nome: Trabalhadores em risco de pobreza
     pergunta: Trabalhar chega para não ser pobre?
     explicacao: >-
-      Parte das pessoas com 18 ou mais anos que trabalham e vivem numa família com rendimento
+      Percentagem das pessoas com 18 ou mais anos que trabalham e vivem numa família com rendimento
       abaixo do limiar de pobreza (60 % do rendimento mediano do país).
     como_ler: >-
       Depende do salário, mas também do número de pessoas na família e de quantas trabalham. O ano
@@ -5732,7 +5719,7 @@ series:
     nome: Poupança das famílias
     pergunta: Quanto conseguem as famílias poupar?
     explicacao: >-
-      Parte do rendimento disponível das famílias que não é gasta em consumo, em cada ano,
+      Percentagem do rendimento disponível das famílias que não é gasta em consumo, em cada ano,
       expressa em percentagem desse rendimento.
     como_ler: >-
       O rendimento disponível corresponde ao rendimento das famílias depois de impostos e
@@ -6054,8 +6041,7 @@ series:
       regressam.
     como_ler: >-
       Por incluir portugueses regressados, não corresponde ao número de estrangeiros que chegam ao
-      país. A diferença face ao número de emigrantes do mesmo ano dá uma aproximação ao saldo
-      migratório.
+      país. A diferença face ao número de emigrantes do mesmo ano é uma aproximação ao saldo migratório.
     tema: populacao
     unidade: pessoas
     casas: 0
@@ -6221,7 +6207,7 @@ series:
     como_ler: >-
       Reflete o custo do crédito bancário contratado em cada período; o custo médio da dívida que
       as empresas já tinham pode ser diferente. Lido em conjunto com o montante de novos
-      empréstimos, dá uma imagem das condições de financiamento.
+      empréstimos, ajuda a avaliar as condições de financiamento.
     tema: empresas
     unidade: "% ao ano"
     casas: 2
@@ -6396,8 +6382,8 @@ series:
     explicacao: >-
       Diferença entre o que os residentes em Portugal (Estado, empresas, bancos e famílias) têm
       no estrangeiro e o que devem ao estrangeiro, em percentagem do PIB, no fim de cada ano.
-      Chama-se posição de investimento internacional. Um valor negativo quer dizer que Portugal
-      deve mais ao exterior do que lá tem.
+      Chama-se posição de investimento internacional. Um valor negativo significa que Portugal
+      deve mais ao exterior do que os ativos que lá possui.
     como_ler: >-
       Inclui dívida, mas também ações de empresas portuguesas detidas por estrangeiros e
       investimento direto. No painel que usa para detetar desequilíbrios económicos, a Comissão
@@ -6432,8 +6418,7 @@ series:
     como_ler: >-
       O investimento direto inclui a compra de empresas que já existem, os empréstimos entre empresas do
       mesmo grupo e os lucros que ficam reinvestidos, e não só a abertura de fábricas ou de empresas novas.
-      Por isso, uma subida pode ter origens muito diferentes, e uma só operação grande mexe muito com o
-      valor de um ano.
+      Por isso, uma subida pode ter origens muito diferentes, e uma única operação de grande valor pode alterar muito o resultado de um ano.
     tema: comercio-externo
     unidade: "% do PIB"
     tipo_valor: taxa
@@ -6456,13 +6441,12 @@ series:
     nome: Quota nas exportações mundiais
     pergunta: Portugal está a ganhar peso nas exportações mundiais?
     explicacao: >-
-      Variação, em cinco anos, da parte de Portugal nas exportações mundiais de bens e serviços. Um valor
+      Variação, em cinco anos, da quota de Portugal nas exportações mundiais de bens e serviços. Um valor
       positivo significa que as exportações portuguesas cresceram mais depressa do que as do mundo.
     como_ler: >-
       As exportações podem aumentar e Portugal perder peso, se o comércio mundial crescer mais depressa.
       A Comissão Europeia considera um sinal de alerta uma perda de mais de 6 % em cinco anos (linha de
-      referência). As outras vistas separam os bens e os serviços e mostram a parte de Portugal nas
-      exportações mundiais, que o Eurostat publica com uma casa decimal.
+      referência). As outras vistas separam os bens e os serviços e mostram a quota de Portugal nas exportações mundiais, que o Eurostat publica com uma casa decimal.
     tema: comercio-externo
     unidade: "%"
     tipo_valor: taxa
@@ -6490,7 +6474,7 @@ series:
   - id: pt.economia.quota-exportacoes-bens
     nome: Quota nas exportações mundiais de bens
     explicacao: >-
-      Variação, em cinco anos, da parte de Portugal nas exportações mundiais de bens.
+      Variação, em cinco anos, da quota de Portugal nas exportações mundiais de bens.
     tema: comercio-externo
     unidade: "%"
     tipo_valor: taxa
@@ -6514,7 +6498,7 @@ series:
   - id: pt.economia.quota-exportacoes-servicos
     nome: Quota nas exportações mundiais de serviços
     explicacao: >-
-      Variação, em cinco anos, da parte de Portugal nas exportações mundiais de serviços.
+      Variação, em cinco anos, da quota de Portugal nas exportações mundiais de serviços.
     tema: comercio-externo
     unidade: "%"
     tipo_valor: taxa
@@ -6536,10 +6520,9 @@ series:
     por_confirmar: false
 
   - id: pt.economia.quota-exportacoes-nivel
-    nome: Parte de Portugal nas exportações mundiais
+    nome: Quota de Portugal nas exportações mundiais
     explicacao: >-
-      Parte das exportações mundiais de bens e serviços que sai de Portugal, em percentagem do total
-      mundial. O Eurostat publica este valor com uma casa decimal.
+      Percentagem das exportações mundiais de bens e serviços com origem em Portugal. O Eurostat publica este valor com uma casa decimal.
     tema: comercio-externo
     unidade: "% das exportações mundiais"
     casas: 1
@@ -6652,11 +6635,11 @@ series:
     nome: Trabalho a partir de casa
     pergunta: Quantos trabalham habitualmente a partir de casa?
     explicacao: >-
-      Parte das pessoas empregadas, dos 15 aos 64 anos, que trabalham habitualmente a partir de
+      Percentagem das pessoas empregadas, dos 15 aos 64 anos, que trabalham habitualmente a partir de
       casa (pelo menos metade dos dias de trabalho, num período de quatro semanas).
     como_ler: >-
-      Não conta quem trabalha a partir de casa só de vez em quando. O salto de 2020 corresponde à
-      pandemia. A Croácia fica de fora: a série publicada tem valores impossíveis (100 % em 2005).
+      Não inclui quem trabalha a partir de casa apenas ocasionalmente. O salto de 2020 corresponde à
+      pandemia. A Croácia não está incluída: a série publicada tem valores impossíveis (100 % em 2005).
     tema: emprego-e-rendimentos
     unidade: "% das pessoas empregadas dos 15 aos 64 anos"
     casas: 1
@@ -6684,8 +6667,8 @@ series:
       Abrange os trabalhadores por conta de outrem de empresas com 10 ou mais pessoas, sem a
       administração pública.
     como_ler: >-
-      Vem do inquérito europeu à estrutura dos ganhos, feito de quatro em quatro anos (2010, 2014,
-      2018, 2022...). Ao contrário da média, a mediana não é puxada para cima pelos salários muito altos.
+      Os dados são do inquérito europeu à estrutura dos ganhos, feito de quatro em quatro anos (2010, 2014,
+      2018, 2022...). Ao contrário da média, a mediana não é influenciada pelos salários muito altos.
     tema: emprego-e-rendimentos
     unidade: "euros por hora"
     casas: 2
@@ -6926,7 +6909,7 @@ series:
     nome: Taxa de sobrelotação da habitação
     pergunta: Quantas pessoas vivem em casas pequenas demais?
     explicacao: >-
-      Parte da população que vive em alojamentos com menos divisões do que as necessárias para o
+      Percentagem da população que vive em alojamentos com menos divisões do que as necessárias para o
       agregado, por exemplo quando adolescentes de sexos diferentes partilham o quarto.
     como_ler: >-
       O critério do Eurostat define o número mínimo de divisões em função da idade, do sexo e da
@@ -6953,11 +6936,11 @@ series:
     nome: Pessoas em casa própria
     pergunta: Quantas pessoas vivem em casa própria?
     explicacao: >-
-      Parte da população que vive numa casa que pertence a alguém do agregado familiar, com ou sem
+      Percentagem da população que vive numa casa que pertence a alguém do agregado familiar, com ou sem
       crédito à habitação por pagar. Mais abaixo, a repartição entre casa própria com e sem crédito
       e casa arrendada.
     como_ler: >-
-      Os valores vêm do inquérito às condições de vida e rendimento (EU-SILC) e referem-se a
+      Os valores são do inquérito às condições de vida e rendimento (EU-SILC) e referem-se a
       pessoas, não a casas.
     tema: habitacao
     unidade: "% da população"
@@ -7057,12 +7040,11 @@ series:
     nome: Jovens a viver em casa dos pais
     pergunta: Quantos jovens dos 25 aos 34 anos ainda vivem com os pais?
     explicacao: >-
-      Parte das pessoas dos 25 aos 34 anos que vivem em casa dos pais, no mesmo agregado familiar que
+      Percentagem das pessoas dos 25 aos 34 anos que vivem em casa dos pais, no mesmo agregado familiar que
       o pai, a mãe ou ambos.
     como_ler: >-
       Conta todos os jovens desta idade, estejam a trabalhar, a estudar ou noutra situação; estudos
-      que contam só os jovens que trabalham ou procuram trabalho chegam a valores diferentes. Os
-      valores vêm do inquérito às condições de vida e rendimento (EU-SILC).
+      que contam só os jovens que trabalham ou procuram trabalho chegam a valores diferentes. Os valores são do inquérito às condições de vida e rendimento (EU-SILC).
     tema: habitacao
     unidade: "% dos jovens"
     casas: 1
@@ -7114,12 +7096,12 @@ series:
     nome: Jovens em casa própria
     pergunta: Quantos jovens dos 25 aos 34 anos vivem em casa própria?
     explicacao: >-
-      Parte das pessoas dos 25 aos 34 anos que vivem numa casa que pertence a alguém do agregado
+      Percentagem das pessoas dos 25 aos 34 anos que vivem numa casa que pertence a alguém do agregado
       familiar, com ou sem crédito à habitação por pagar. Mais abaixo, a repartição entre casa
       própria com e sem crédito e casa arrendada.
     como_ler: >-
       Conta a casa onde o jovem vive, seja de quem for no agregado: um jovem que vive com os pais,
-      numa casa que é deles, conta como casa própria. Os valores vêm do inquérito às condições de
+      numa casa que é deles, conta como casa própria. Os valores são do inquérito às condições de
       vida e rendimento (EU-SILC).
     tema: habitacao
     unidade: "% dos jovens"
@@ -7252,7 +7234,7 @@ series:
     nome: Despesa pública com habitação e serviços coletivos
     pergunta: Quanto da despesa pública vai para a habitação e os serviços coletivos?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada à habitação e aos serviços coletivos, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada à habitação e aos serviços coletivos, segundo a classificação
       internacional das funções do Estado (COFOG): habitação pública, desenvolvimento urbano e das comunidades, abastecimento de água e iluminação pública. Em percentagem da despesa pública total.
     como_ler: >-
       Mostra quantos euros vão para a habitação e os serviços coletivos por cada 100 € que o Estado gasta. Pode subir por se
@@ -7340,9 +7322,9 @@ series:
     nome: Concentração bancária
     pergunta: Quanto pesam os cinco maiores bancos?
     explicacao: >-
-      Parte dos ativos de todas as instituições de crédito do país que pertence às cinco maiores.
+      Percentagem dos ativos de todas as instituições de crédito do país que pertence às cinco maiores.
     como_ler: >-
-      Um valor alto quer dizer que poucos bancos dominam o mercado. Em países pequenos, a
+      Um valor alto significa que poucos bancos dominam o mercado. Em países pequenos, a
       concentração tende a ser maior.
     tema: banca-e-credito
     unidade: "% dos ativos"
@@ -7371,7 +7353,7 @@ series:
     nome: Crédito à habitação a taxa variável
     pergunta: Quantos créditos novos à habitação têm taxa variável?
     explicacao: >-
-      Parte dos novos empréstimos à habitação de cada mês com taxa variável ou com taxa fixa por um
+      Percentagem dos novos empréstimos à habitação de cada mês com taxa variável ou com taxa fixa por um
       ano ou menos. Mede quanto do crédito novo fica exposto às mudanças dos juros.
     como_ler: >-
       O resto são créditos com taxa fixa por mais de um ano (taxa mista ou fixa). Portugal teve durante
@@ -7510,7 +7492,7 @@ series:
     nome: Banca pela internet
     pergunta: Quantos usam a banca online?
     explicacao: >-
-      Parte das pessoas dos 16 aos 74 anos que usaram a internet para consultar a conta ou fazer
+      Percentagem das pessoas dos 16 aos 74 anos que usaram a internet para consultar a conta ou fazer
       operações bancárias nos últimos três meses.
     tema: banca-e-credito
     unidade: "% das pessoas dos 16 aos 74 anos"
@@ -7607,8 +7589,7 @@ series:
     nome: Anos de vida saudável
     pergunta: Quantos anos vivemos com saúde?
     explicacao: >-
-      Anos que uma pessoa pode esperar viver, à nascença, sem limitações de saúde nas atividades
-      do dia a dia. Combina a esperança de vida com as respostas ao Inquérito às Condições de Vida
+      Anos que uma pessoa pode esperar viver, à nascença, sem limitações de saúde nas atividades quotidianas. Combina a esperança de vida com as respostas ao Inquérito às Condições de Vida
       e Rendimento (EU-SILC) sobre limitações de saúde.
     como_ler: >-
       A diferença face à esperança de vida, de cerca de 82 anos, corresponde aos anos vividos
@@ -7689,7 +7670,7 @@ series:
       médico nos últimos 12 meses e não o ter realizado por custo, distância ou lista de espera.
     como_ler: >-
       Baseia-se nas respostas dos próprios inquiridos, sem confirmação em registos
-      administrativos. Outros motivos, como a falta de tempo, não entram na contagem.
+      administrativos. Outros motivos, como a falta de tempo, não são contabilizados.
     tema: saude
     unidade: "% das pessoas com 16 ou mais anos"
     tipo_valor: taxa
@@ -7715,7 +7696,7 @@ series:
     explicacao: >-
       Pessoas inscritas nos centros de saúde do SNS em Portugal continental que não têm médico
       de família atribuído. Não conta quem não tem médico de família por opção própria. Os Açores
-      e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por Unidade Local de Saúde (ULS),
       sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todas
@@ -7760,7 +7741,7 @@ series:
     explicacao: >-
       Atendimentos nos serviços de urgência dos hospitais do SNS em Portugal continental, em cada ano:
       urgência geral, pediátrica, obstétrica e psiquiátrica. Cada ida às urgências conta como um
-      atendimento, por isso a mesma pessoa pode contar várias vezes. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      atendimento, por isso a mesma pessoa pode contar várias vezes. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais.
       O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro.
@@ -7832,8 +7813,7 @@ series:
     nome: Atendimentos na urgência pediátrica
     rotulo: Continente
     explicacao: >-
-      Atendimentos na urgência pediátrica dos hospitais do SNS em Portugal continental, em cada ano. Só conta nos
-      hospitais que registam este tipo de urgência à parte; nos outros, os atendimentos contam na urgência geral.
+      Atendimentos na urgência pediátrica dos hospitais do SNS em Portugal continental, em cada ano. Inclui apenas os hospitais que registam este tipo de urgência em separado; nos outros, os atendimentos contam na urgência geral.
     tema: saude
     unidade: "atendimentos"
     casas: 0
@@ -7860,8 +7840,7 @@ series:
     nome: Atendimentos na urgência obstétrica
     rotulo: Continente
     explicacao: >-
-      Atendimentos na urgência obstétrica dos hospitais do SNS em Portugal continental, em cada ano. Só conta nos
-      hospitais que registam este tipo de urgência à parte; nos outros, os atendimentos contam na urgência geral.
+      Atendimentos na urgência obstétrica dos hospitais do SNS em Portugal continental, em cada ano. Inclui apenas os hospitais que registam este tipo de urgência em separado; nos outros, os atendimentos contam na urgência geral.
     tema: saude
     unidade: "atendimentos"
     casas: 0
@@ -7888,8 +7867,7 @@ series:
     nome: Atendimentos na urgência psiquiátrica
     rotulo: Continente
     explicacao: >-
-      Atendimentos na urgência psiquiátrica dos hospitais do SNS em Portugal continental, em cada ano. Só conta nos
-      hospitais que registam este tipo de urgência à parte; nos outros, os atendimentos contam na urgência geral.
+      Atendimentos na urgência psiquiátrica dos hospitais do SNS em Portugal continental, em cada ano. Inclui apenas os hospitais que registam este tipo de urgência em separado; nos outros, os atendimentos contam na urgência geral.
     tema: saude
     unidade: "atendimentos"
     casas: 0
@@ -7922,10 +7900,10 @@ series:
       hospitais do SNS em Portugal continental, em cada dia. É a média de todos os doentes atendidos nesse
       dia, de todas as cores da triagem de Manchester.
     como_ler: >-
-      A triagem dá a cada doente uma cor, que diz a prioridade: os casos mais graves (vermelho e laranja)
+      A triagem atribui a cada doente uma cor, que indica a prioridade: os casos mais graves (vermelho e laranja)
       são vistos muito mais depressa do que os menos urgentes (verde e azul), por isso a média junta esperas
       muito diferentes. Só entram as urgências que registam os tempos da triagem de Manchester. Os Açores e
-      a Madeira têm serviços regionais de saúde e não entram nestes números. Os valores mudam com o dia da
+      a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores. Os valores mudam com o dia da
       semana e com a época do ano.
     tema: saude
     unidade: "minutos"
@@ -7954,12 +7932,12 @@ series:
 
   - id: pt.saude.espera-cirurgia
     slug: pessoas-a-espera-de-cirurgia
-    nome: Pessoas à espera de cirurgia
+    nome: Pessoas em lista de espera para cirurgia
     rotulo: Continente
     pergunta: Quantas pessoas estão à espera de uma cirurgia no SNS?
     explicacao: >-
       Pessoas inscritas na lista de espera para uma cirurgia programada nos hospitais do SNS em Portugal
-      continental, no fim de cada mês. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      continental, no fim de cada mês. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais.
       Uma lista maior pode vir de mais pedidos de cirurgia e não só de menos operações: convém ler este
@@ -8000,7 +7978,7 @@ series:
     explicacao: >-
       Consultas médicas presenciais feitas nos centros de saúde do SNS em Portugal continental, em cada mês.
       As outras vistas mostram as consultas não presenciais (por telefone, correio eletrónico ou outra via)
-      e as consultas ao domicílio. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      e as consultas ao domicílio. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por Unidade Local de Saúde (ULS), sem um total
       do país: o total mostrado aqui é a soma, feita por nós, dos valores de todas as unidades em cada mês.
@@ -8104,7 +8082,7 @@ series:
     pergunta: Quantas consultas médicas se fazem nos hospitais do SNS?
     explicacao: >-
       Consultas médicas feitas nos hospitais do SNS em Portugal continental, em cada ano. A outra vista mostra
-      só as primeiras consultas, isto é, a primeira vez que um doente é visto numa especialidade. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      só as primeiras consultas, isto é, a primeira vez que um doente é visto numa especialidade. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais.
       O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro.
@@ -8170,7 +8148,7 @@ series:
     pergunta: Quantas cirurgias se fazem nos hospitais do SNS?
     explicacao: >-
       Cirurgias programadas feitas nos hospitais do SNS em Portugal continental, em cada ano, com ou sem
-      internamento. A outra vista mostra as cirurgias urgentes. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      internamento. A outra vista mostra as cirurgias urgentes. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais.
       O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro.
@@ -8236,7 +8214,7 @@ series:
     pergunta: Quantos partos se fazem nos hospitais do SNS?
     explicacao: >-
       Partos feitos nos hospitais do SNS em Portugal continental, em cada ano. A outra vista mostra as
-      cesarianas, que fazem parte dos partos. Os Açores e a Madeira têm serviços regionais de saúde e não entram nestes números.
+      cesarianas, que fazem parte dos partos. Os Açores e a Madeira têm serviços regionais de saúde e não estão incluídos nestes valores.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por hospital, sem um total do país: o total mostrado aqui é a soma, feita por nós, dos valores de todos os hospitais.
       O portal publica os valores acumulados desde janeiro; aqui mostra-se o total de cada ano, que é o valor acumulado até dezembro. O ano em curso aparece quando sair o valor de dezembro.
@@ -8307,8 +8285,7 @@ series:
       (sem contar os internos), os médicos internos, que estão em formação de especialidade, e os enfermeiros.
     como_ler: >-
       O Portal da Transparência do SNS publica estes números por instituição, sem um total do país: o total
-      mostrado aqui é a soma, feita por nós, dos valores de todas as instituições em cada mês. Contam as
-      pessoas e não as horas de trabalho, e não entram os profissionais contratados através de empresas.
+      mostrado aqui é a soma, feita por nós, dos valores de todas as instituições em cada mês. O número é de pessoas e não de horas de trabalho, e não inclui os profissionais contratados através de empresas.
     tema: saude
     unidade: "pessoas"
     casas: 0
@@ -8429,8 +8406,7 @@ series:
     pergunta: Quantas chamadas atende a linha SNS 24?
     explicacao: >-
       Chamadas atendidas em cada mês pela linha SNS 24 (808 24 24 24), o serviço telefónico do SNS que
-      aconselha e encaminha as pessoas com um problema de saúde. As outras vistas mostram a parte das
-      chamadas recebidas que foi atendida e o tempo médio de espera.
+      aconselha e encaminha as pessoas com um problema de saúde. As outras vistas mostram a percentagem das chamadas recebidas que foi atendida e o tempo médio de espera.
     como_ler: >-
       Valores publicados pelo Portal da Transparência do SNS para todo o serviço. Nas épocas de gripe e nas
       ondas de calor as chamadas sobem muito, por isso a comparação é feita com o mesmo mês do ano anterior.
@@ -8463,7 +8439,7 @@ series:
     nome: Chamadas atendidas na linha SNS 24, em % das recebidas
     rotulo: SNS 24
     explicacao: >-
-      Parte das chamadas recebidas pela linha SNS 24 em cada mês que foi atendida.
+      Percentagem das chamadas recebidas pela linha SNS 24 em cada mês que foi atendida.
     tema: saude
     unidade: "% das chamadas recebidas"
     casas: 1
@@ -8619,7 +8595,7 @@ series:
     rotulo: Continente
     pergunta: Quanto paga o SNS pelos medicamentos comprados nas farmácias?
     explicacao: >-
-      Parte do preço dos medicamentos receitados e vendidos nas farmácias que é paga pelo SNS, em cada mês,
+      Percentagem do preço dos medicamentos receitados e vendidos nas farmácias que é paga pelo SNS, em cada mês,
       em Portugal continental. A outra vista mostra a parte paga pelos utentes.
     como_ler: >-
       O Portal da Transparência do SNS publica estes valores por região de saúde, sem um total do país: o
@@ -8661,7 +8637,7 @@ series:
     nome: Despesa dos utentes com medicamentos nas farmácias
     rotulo: Continente
     explicacao: >-
-      Parte do preço dos medicamentos receitados e vendidos nas farmácias que é paga pelos utentes, em cada
+      Percentagem do preço dos medicamentos receitados e vendidos nas farmácias que é paga pelos utentes, em cada
       mês, em Portugal continental.
     tema: saude
     unidade: "milhões de euros"
@@ -8696,7 +8672,7 @@ series:
     como_ler: >-
       Portugal só publica o número de médicos em exercício desde 2021. Antes, contava os médicos
       inscritos na Ordem dos Médicos, um número maior, que inclui reformados e médicos que não
-      exercem: por isso, a série começa em 2021. A Espanha só tem estimativas e fica de fora. Um valor de 430 corresponde a cerca de 46 mil médicos.
+      exercem: por isso, a série começa em 2021. A Espanha só tem estimativas e não está incluída. Um valor de 430 corresponde a cerca de 46 mil médicos.
     tema: saude
     unidade: por 100 mil habitantes
     casas: 2
@@ -8735,8 +8711,7 @@ series:
       habitantes, no SNS e no setor privado.
     como_ler: >-
       Portugal só publica o número de enfermeiros em exercício desde 2021. Um valor de 720
-      corresponde a cerca de 77 mil enfermeiros. Na comparação com outros países, convém saber que
-      alguns, como a Croácia e a Roménia, contam só parte dos profissionais de enfermagem.
+      corresponde a cerca de 77 mil enfermeiros. Na comparação com outros países, alguns, como a Croácia e a Roménia, contabilizam apenas parte dos profissionais de enfermagem.
     tema: saude
     unidade: por 100 mil habitantes
     casas: 2
@@ -8802,7 +8777,7 @@ series:
     nome: Pessoas com saúde boa ou muito boa
     pergunta: Como avaliam os portugueses a sua saúde?
     explicacao: >-
-      Parte das pessoas com 16 ou mais anos que dizem que a sua saúde, em geral, é boa ou muito boa.
+      Percentagem das pessoas com 16 ou mais anos que dizem que a sua saúde, em geral, é boa ou muito boa.
     como_ler: >-
       É a avaliação de cada pessoa, não um diagnóstico médico. Países com população mais velha tendem
       a ter valores mais baixos.
@@ -8829,7 +8804,7 @@ series:
     nome: Consumo diário de álcool
     pergunta: Quantas pessoas bebem álcool todos os dias?
     explicacao: >-
-      Parte das pessoas com 15 ou mais anos que dizem beber bebidas alcoólicas todos os dias,
+      Percentagem das pessoas com 15 ou mais anos que dizem beber bebidas alcoólicas todos os dias,
       segundo o Inquérito Europeu de Saúde por Entrevista (em Portugal, o Inquérito Nacional de
       Saúde do INE), feito com o mesmo questionário em todos os países da UE.
     como_ler: >-
@@ -8893,7 +8868,7 @@ series:
     nome: Pessoas com doença prolongada
     pergunta: Quantos vivem com uma doença crónica?
     explicacao: >-
-      Parte das pessoas com 16 ou mais anos que dizem ter uma doença ou problema de saúde prolongado
+      Percentagem das pessoas com 16 ou mais anos que dizem ter uma doença ou problema de saúde prolongado
       (que dura ou deve durar seis meses ou mais).
     como_ler: >-
       É a resposta de cada pessoa num inquérito, não um registo médico.
@@ -8920,7 +8895,7 @@ series:
     nome: Vacinação contra a gripe dos idosos
     pergunta: Quantos idosos se vacinam contra a gripe?
     explicacao: >-
-      Parte das pessoas com 65 ou mais anos vacinadas contra a gripe na época de vacinação.
+      Percentagem das pessoas com 65 ou mais anos vacinadas contra a gripe na época de vacinação.
     como_ler: >-
       A Organização Mundial da Saúde recomenda uma cobertura de pelo menos 75 % nesta idade.
     tema: saude
@@ -9004,11 +8979,11 @@ series:
     nome: Despesa pública com a saúde
     pergunta: Quanto da despesa pública vai para a saúde?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada à saúde, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada à saúde, segundo a classificação
       internacional das funções do Estado (COFOG): hospitais e centros de saúde públicos, medicamentos e outros produtos comparticipados, saúde pública e a respetiva administração. Em percentagem da despesa pública total.
     como_ler: >-
       Mostra quantos euros vão para a saúde por cada 100 € que o Estado gasta. Pode subir por se
-      gastar mais ou porque o resto da despesa desce. Conta só a despesa das administrações públicas; a das famílias e dos seguros entra no indicador Despesa em saúde. No gráfico, pode comparar com outras
+      gastar mais ou porque o resto da despesa desce. Inclui apenas a despesa das administrações públicas; a das famílias e dos seguros entra no indicador Despesa em saúde. No gráfico, pode comparar com outras
       despesas do Estado; em % do PIB, na vista seguinte.
     tema: saude
     unidade: "% da despesa pública"
@@ -9065,11 +9040,11 @@ series:
     nome: Pagamentos diretos das famílias
     pergunta: Quanto pagam as famílias pela saúde do seu bolso?
     explicacao: >-
-      Parte da despesa corrente em saúde paga diretamente pelas famílias, sem intervenção do
+      Percentagem da despesa corrente em saúde paga diretamente pelas famílias, sem intervenção do
       Estado ou de seguros: consultas e exames privados, medicamentos e taxas.
     como_ler: >-
       Um valor de 28 % significa que, de cada 100 € gastos em saúde no país, 28 € saem diretamente
-      do orçamento das famílias. Os prémios de seguros de saúde não entram neste valor.
+      do orçamento das famílias. Os prémios de seguros de saúde não estão incluídos neste valor.
     tema: saude
     unidade: "% da despesa em saúde"
     casas: 2
@@ -9277,11 +9252,11 @@ series:
     nome: Despesa pública em educação
     pergunta: Quanto gasta o Estado em educação?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada à educação, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada à educação, segundo a classificação
       internacional das funções do Estado (COFOG): escolas e universidades públicas, professores, apoios aos alunos e a respetiva administração. Em percentagem da despesa pública total.
     como_ler: >-
       Mostra quantos euros vão para a educação por cada 100 € que o Estado gasta. Pode subir por se
-      gastar mais ou porque o resto da despesa desce. Conta só a despesa das administrações públicas; a das famílias com educação fica de fora. No gráfico, pode comparar com outras
+      gastar mais ou porque o resto da despesa desce. Inclui apenas a despesa das administrações públicas; não inclui a das famílias com educação. No gráfico, pode comparar com outras
       despesas do Estado; em % do PIB, na vista seguinte.
     tema: educacao
     unidade: "% da despesa pública"
@@ -9681,7 +9656,7 @@ series:
     nome: Emprego dos recém-diplomados
     pergunta: Os jovens encontram trabalho depois de acabar os estudos?
     explicacao: >-
-      Parte dos jovens de 20 a 34 anos que acabaram o secundário ou o ensino superior há 1 a 3 anos,
+      Percentagem dos jovens de 20 a 34 anos que concluíram o secundário ou o ensino superior há 1 a 3 anos,
       e já não estudam, que têm emprego. As outras vistas separam o secundário e o superior.
     como_ler: >-
       É um dos indicadores que a União Europeia usa para acompanhar a passagem da escola para o
@@ -9759,7 +9734,7 @@ series:
       ciclo, o secundário e o ensino superior.
     como_ler: >-
       As paridades de poder de compra descontam as diferenças de preços entre países: um valor maior
-      quer dizer mais recursos por aluno, não só preços mais altos.
+      significa mais recursos por aluno, não só preços mais altos.
     tema: educacao
     unidade: "€ PPC por aluno"
     casas: 1
@@ -9848,10 +9823,10 @@ series:
     nome: Professores com 50 ou mais anos
     pergunta: Os professores estão a envelhecer?
     explicacao: >-
-      Parte dos professores do 1.º e 2.º ciclos com 50 ou mais anos. As outras vistas mostram o 3.º
+      Percentagem dos professores do 1.º e 2.º ciclos com 50 ou mais anos. As outras vistas mostram o 3.º
       ciclo e o secundário.
     como_ler: >-
-      Um valor alto quer dizer que muitos professores se vão reformar nos próximos anos.
+      Um valor alto significa que muitos professores se vão reformar nos próximos anos.
     tema: educacao
     unidade: "% dos professores"
     casas: 1
@@ -10163,7 +10138,7 @@ series:
       país. Quando sobe, a economia produz mais com a mesma energia.
     tema: energia-e-ambiente
     unidade: "€ por kg equivalente de petróleo"
-    casas: 3
+    casas: 2
     tipo_valor: nivel
     frequencia: anual
     polaridade: mais_melhor
@@ -10184,7 +10159,7 @@ series:
     nome: Águas balneares excelentes
     pergunta: As praias têm água de qualidade?
     explicacao: >-
-      Parte das zonas balneares costeiras com água de qualidade excelente. A vista «Interiores»
+      Percentagem das zonas balneares costeiras com água de qualidade excelente. A vista «Interiores»
       mostra as praias fluviais e de albufeiras.
     tema: energia-e-ambiente
     unidade: "% das zonas balneares"
@@ -11119,7 +11094,7 @@ series:
     pergunta: Quantos roubos regista a polícia?
     explicacao: >-
       Roubos registados pelas polícias por cada 100 mil habitantes. O roubo envolve violência ou
-      ameaça; o furto (sem violência) não entra.
+      ameaça; não inclui o furto (sem violência).
     como_ler: >-
       São crimes registados: dependem também de as vítimas apresentarem queixa e da forma como cada
       país regista os crimes.
@@ -11306,7 +11281,7 @@ series:
     nome: Crime ou vandalismo na zona de residência
     pergunta: Quantos sentem crime ou vandalismo onde vivem?
     explicacao: >-
-      Parte da população que diz haver crime, violência ou vandalismo na zona onde mora.
+      Percentagem da população que diz haver crime, violência ou vandalismo na zona onde mora.
     como_ler: >-
       É a perceção de quem vive na zona, recolhida num inquérito às famílias, e não um registo da polícia.
       Desde 2020, a pergunta só é feita de três em três anos.
@@ -11334,7 +11309,7 @@ series:
     nome: Despesa pública com a polícia
     pergunta: Quanto da despesa pública vai para a polícia?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada à polícia, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada à polícia, segundo a classificação
       internacional das funções do Estado (COFOG): forças de segurança e polícias de investigação, e a respetiva administração. Em percentagem da despesa pública total.
     como_ler: >-
       Mostra quantos euros vão para a polícia por cada 100 € que o Estado gasta. Pode subir por se
@@ -11395,7 +11370,7 @@ series:
     nome: Despesa pública com a defesa
     pergunta: Quanto da despesa pública vai para a defesa?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada à defesa, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada à defesa, segundo a classificação
       internacional das funções do Estado (COFOG): forças armadas, defesa civil e ajuda militar a outros países, e a respetiva administração. Em percentagem da despesa pública total.
     como_ler: >-
       Mostra quantos euros vão para a defesa por cada 100 € que o Estado gasta. Pode subir por se
@@ -11713,7 +11688,7 @@ series:
     nome: Especialistas em tecnologias de informação
     pergunta: Quantos trabalham em profissões de informática?
     explicacao: >-
-      Parte das pessoas empregadas que trabalham em profissões das tecnologias de informação e
+      Percentagem das pessoas empregadas que trabalham em profissões das tecnologias de informação e
       comunicação (programadores, técnicos de redes, analistas de sistemas...), em qualquer setor.
     como_ler: >-
       Inclui quem faz estas funções num banco, num hospital ou numa fábrica, e não só nas empresas de
@@ -11741,7 +11716,7 @@ series:
     nome: Uso de serviços públicos pela internet
     pergunta: Quantos tratam de assuntos com o Estado pela internet?
     explicacao: >-
-      Parte das pessoas dos 16 aos 74 anos que, nos últimos 12 meses, usaram um site ou uma aplicação
+      Percentagem das pessoas dos 16 aos 74 anos que, nos últimos 12 meses, usaram um site ou uma aplicação
       da administração pública (Finanças, Segurança Social, saúde, escolas, câmaras...).
     tema: ciencia-e-digital
     unidade: "% das pessoas dos 16 aos 74 anos"
@@ -11766,7 +11741,7 @@ series:
     nome: Empresas que usam a nuvem
     pergunta: Quantas empresas pagam serviços na nuvem?
     explicacao: >-
-      Parte das empresas com 10 ou mais pessoas ao serviço que pagam serviços de computação em nuvem
+      Percentagem das empresas com 10 ou mais pessoas ao serviço que pagam serviços de computação em nuvem
       (email, armazenamento de ficheiros, software de gestão, servidores...).
     tema: ciencia-e-digital
     unidade: "% das empresas com 10 ou mais pessoas"
@@ -11816,7 +11791,7 @@ series:
     nome: Casas com internet
     pergunta: Quantas famílias têm internet em casa?
     explicacao: >-
-      Parte dos agregados familiares com pelo menos um membro dos 16 aos 74 anos que têm acesso à
+      Percentagem dos agregados familiares com pelo menos um membro dos 16 aos 74 anos que têm acesso à
       internet em casa.
     como_ler: >-
       Mede a adesão das famílias, não a cobertura da rede: há casas com rede disponível que não têm
@@ -11844,7 +11819,7 @@ series:
     nome: Empresas com incidentes de segurança informática
     pergunta: Quantas empresas sofrem incidentes informáticos?
     explicacao: >-
-      Parte das empresas com 10 ou mais pessoas ao serviço que tiveram, num ano, um incidente de
+      Percentagem das empresas com 10 ou mais pessoas ao serviço que tiveram, num ano, um incidente de
       segurança informática com consequências: serviços indisponíveis, dados destruídos ou divulgados.
       Inclui ataques e também falhas acidentais.
     como_ler: >-
@@ -11928,7 +11903,7 @@ series:
     explicacao: >-
       Passageiros que embarcaram em voos comerciais nos aeroportos portugueses em cada mês, com
       destino ao território nacional ou ao estrangeiro. Cada passageiro conta uma vez, no
-      aeroporto de partida; os passageiros em trânsito direto não entram.
+      aeroporto de partida; não inclui os passageiros em trânsito direto.
     como_ler: >-
       O tráfego é mais intenso no verão, com o máximo habitual em julho e agosto. Os passageiros
       que chegam são contados à parte e são em número semelhante.
@@ -12204,7 +12179,7 @@ series:
     nome: Mercadorias transportadas por comboio
     pergunta: Quanto das mercadorias vai de comboio?
     explicacao: >-
-      Parte do transporte de mercadorias em terra feita por ferrovia, medida em toneladas-quilómetro
+      Percentagem do transporte de mercadorias em terra feita por ferrovia, medida em toneladas-quilómetro
       (o peso transportado vezes a distância percorrida). O resto vai por estrada e, nalguns países,
       por rios e canais.
     como_ler: >-
@@ -12316,7 +12291,7 @@ series:
       Conta cada linha uma vez, mesmo que tenha várias vias.
     tema: transportes
     unidade: km
-    casas: 3
+    casas: 0
     tipo_valor: nivel
     frequencia: anual
     polaridade: mais_melhor
@@ -12370,7 +12345,7 @@ series:
       Automóveis ligeiros de passageiros registados em Portugal, no total e por tipo de motorização.
       Mostra o parque que existe, e não só os carros novos vendidos em cada ano.
     como_ler: >-
-      Os híbridos estão à parte da gasolina e do gasóleo. Os valores são o número de carros no fim de
+      Os híbridos são apresentados em separado da gasolina e do gasóleo. Os valores são o número de carros no fim de
       cada ano.
     tema: transportes
     unidade: automóveis
@@ -12400,7 +12375,7 @@ series:
     nome: Despesa pública com transportes
     pergunta: Quanto da despesa pública vai para os transportes?
     explicacao: >-
-      Parte da despesa das administrações públicas destinada aos transportes, segundo a classificação
+      Percentagem da despesa das administrações públicas destinada aos transportes, segundo a classificação
       internacional das funções do Estado (COFOG): estradas, caminhos de ferro, transportes públicos, portos e aeroportos: construção, manutenção e apoios ao funcionamento. Em percentagem da despesa pública total.
     como_ler: >-
       Mostra quantos euros vão para os transportes por cada 100 € que o Estado gasta. Pode subir por se
@@ -12462,7 +12437,7 @@ series:
     pergunta: Quantos incêndios rurais há por ano?
     explicacao: Número de incêndios rurais registados em cada ano no continente pelo Instituto da Conservação da Natureza e das Florestas.
     como_ler: >-
-      O número de incêndios e a área ardida nem sempre andam juntos: poucos incêndios de grande
+      O número de incêndios e a área ardida nem sempre evoluem da mesma forma: poucos incêndios de grande
       dimensão podem queimar mais do que muitos pequenos. O último ano é provisório.
     tema: energia-e-ambiente
     rotulo: Continente
@@ -12561,7 +12536,7 @@ series:
     como_ler: >-
       Valores negativos indicam uma produção inferior à de um ano antes. É um setor muito
       concentrado em poucas fábricas, por isso paragens para mudança de modelo ou falta de
-      componentes dão variações grandes de um mês para o outro.
+      componentes provocam variações grandes entre meses.
     tema: economia
     unidade: "%"
     tipo_valor: taxa
@@ -12599,7 +12574,7 @@ series:
       efeitos de calendário.
     como_ler: >-
       É um setor pequeno e dependente de poucas explorações, por isso a série oscila muito de um mês
-      para o outro; vários meses seguidos no mesmo sentido dão uma leitura mais segura. Valores
+      para o outro; vários meses seguidos no mesmo sentido permitem uma leitura mais segura. Valores
       negativos indicam uma produção inferior à de um ano antes.
     tema: economia
     unidade: "%"
@@ -12675,7 +12650,7 @@ series:
       nacionais. É uma das parcelas do investimento no PIB. Série ajustada de sazonalidade e de
       efeitos de calendário.
     como_ler: >-
-      Um valor positivo quer dizer que as empresas acumularam stocks (produziram ou compraram mais do
+      Um valor positivo significa que as empresas acumularam stocks (produziram ou compraram mais do
       que venderam); negativo, que gastaram stocks. Muda muito de um trimestre para o outro e é muito
       revista, por isso conta sobretudo a tendência de vários trimestres.
     tema: economia
@@ -12726,7 +12701,7 @@ series:
     rotulo_vista: Hóspedes
     explicacao: >-
       Número de pessoas que ficaram alojadas na hotelaria, no turismo no espaço rural e de habitação
-      e no alojamento local com 10 ou mais camas, publicado mês a mês pelo INE. Cada pessoa conta uma
+      e no alojamento local com 10 ou mais camas, publicado mensalmente pelo INE. Cada pessoa conta uma
       vez por estada, qualquer que seja o número de noites.
     como_ler: >-
       Conta chegadas e não noites: comparado com as dormidas, mostra se os turistas ficam mais ou
@@ -12867,7 +12842,7 @@ series:
       Diferença entre o dinheiro que os emigrantes mandam para Portugal e o que os imigrantes a
       viver em Portugal mandam para fora, em milhões de euros por mês.
     como_ler: >-
-      Um valor positivo quer dizer que entra mais dinheiro do que sai por esta via.
+      Um valor positivo significa que as remessas recebidas são superiores às enviadas.
     tema: comercio-externo
     unidade: milhões de euros
     casas: 0
@@ -13011,7 +12986,7 @@ series:
     pergunta: Quanto compramos ao estrangeiro em cada mês?
     explicacao: >-
       Valor, em milhões de euros, dos bens comprados por Portugal ao resto do mundo, publicado
-      mês a mês pelo INE, excluindo serviços como o turismo. Os meses mais recentes são
+      mensalmente pelo INE, excluindo serviços como o turismo. Os meses mais recentes são
       preliminares e sujeitos a revisão.
     como_ler: >-
       Há meses com sistematicamente mais compras do que outros, por isso cada mês compara-se com o
@@ -13444,7 +13419,7 @@ series:
       segundo as estatísticas de vagas de emprego do Eurostat. Abrange a indústria, a construção e
       os serviços.
     como_ler: >-
-      Uma taxa mais alta quer dizer mais vagas por preencher: sinal de procura forte de
+      Uma taxa mais alta significa mais vagas por preencher: sinal de procura forte de
       trabalhadores ou de falta de pessoas para os lugares disponíveis. Os dados não estão
       ajustados de sazonalidade, por isso cada trimestre compara-se com o mesmo trimestre do ano
       anterior.
@@ -13481,8 +13456,7 @@ series:
       Número de pessoas de fora da UE que pediram proteção internacional (asilo) em Portugal pela
       primeira vez em cada ano, segundo o Eurostat, com dados do Ministério da Administração Interna.
     como_ler: >-
-      Conta só os primeiros pedidos, para não contar a mesma pessoa duas vezes. Um pedido não quer
-      dizer que a proteção seja concedida: a decisão vem depois.
+      Inclui apenas os primeiros pedidos, para não contar a mesma pessoa duas vezes. Um pedido não significa que a proteção seja concedida: a decisão é posterior.
     tema: populacao
     unidade: pedidos
     casas: 0
@@ -13512,7 +13486,7 @@ series:
       medida pelo índice de preços no consumidor do INE (base 2025). Inclui todos os contratos em
       vigor, novos e antigos.
     como_ler: >-
-      Mostra o que acontece às rendas que as famílias pagam em média, que mudam devagar porque a
+      Mostra o que acontece às rendas que as famílias pagam em média, que variam lentamente porque a
       maior parte dos contratos só é atualizada uma vez por ano. As rendas dos contratos novos, que
       reagem mais depressa ao mercado, estão no indicador Rendas de novos contratos.
     tema: habitacao
@@ -13631,7 +13605,7 @@ series:
       Taxa de câmbio de referência do euro face ao dólar dos Estados Unidos, publicada pelo Banco
       Central Europeu em cada dia útil (cotação das 14h15 de Frankfurt).
     como_ler: >-
-      Um valor mais alto quer dizer um euro mais forte: as importações pagas em dólares (como o
+      Um valor mais alto significa um euro mais forte: as importações pagas em dólares (como o
       petróleo) ficam mais baratas e as exportações para fora da Zona Euro ficam mais caras para os
       compradores. Não é, por si, bom ou mau.
     tema: mercados-financeiros
@@ -13924,7 +13898,7 @@ series:
       Europeu em cada dia útil. É um índice: o 1.º trimestre de 1999, quando o euro nasceu, vale 100.
     como_ler: >-
       Quando o índice sobe, o euro valoriza face ao conjunto das outras moedas: as importações ficam
-      mais baratas e as exportações da Zona Euro mais caras lá fora. Ao contrário da taxa
+      mais baratas e as exportações da Zona Euro mais caras no exterior. Ao contrário da taxa
       euro-dólar, não depende de uma só moeda.
     tema: mercados-financeiros
     unidade: "índice (1.º trimestre de 1999 = 100)"
@@ -13955,7 +13929,7 @@ series:
     como_ler: >-
       Quando o índice sobe, os preços portugueses sobem mais do que os dos parceiros (ou o euro
       valoriza), e Portugal perde competitividade pelos preços; quando desce, ganha. Mede só os
-      preços: a qualidade, a inovação e outros fatores de competitividade ficam de fora.
+      preços: a qualidade, a inovação e outros fatores de competitividade não são considerados.
     tema: mercados-financeiros
     unidade: "índice (1.º trimestre de 1999 = 100)"
     casas: 2
@@ -14200,8 +14174,7 @@ series:
       Número de divórcios decretados num ano por cada 100 casamentos celebrados nesse mesmo ano,
       segundo o Eurostat.
     como_ler: >-
-      Não é a percentagem de casamentos que acabam em divórcio: os divórcios de um ano vêm de
-      casamentos de muitos anos anteriores, por isso o valor sobe quando há poucos casamentos (em
+      Não é a percentagem de casamentos que terminam em divórcio: os divórcios de um ano referem-se a casamentos de muitos anos anteriores, por isso o valor sobe quando há poucos casamentos (em
       2020, com a pandemia, passou de 100). Em 2023, por exemplo, houve 47 divórcios por cada 100
       casamentos. Faltam alguns anos recentes em países que deixaram de enviar os dados.
     tema: populacao
@@ -14430,7 +14403,7 @@ series:
       Número de praticantes inscritos nas federações desportivas em cada ano, em milhares, com dados
       do Instituto Português do Desporto e Juventude publicados pelo INE.
     como_ler: >-
-      Só conta quem está inscrito numa federação: não inclui quem faz desporto por conta própria ou
+      Inclui apenas os inscritos numa federação: não inclui quem faz desporto por conta própria ou
       num ginásio. Quem pratica mais de uma modalidade federada conta uma vez em cada federação.
     tema: cultura-e-desporto
     unidade: "mil praticantes"
@@ -14460,7 +14433,7 @@ series:
       cultural (como artistas, arquitetos, escritores ou bibliotecários) ou que trabalham numa
       atividade cultural (como edição, cinema, museus ou artes do espetáculo).
     como_ler: >-
-      Vem do Inquérito ao Emprego, por isso tem margem de erro: diferenças de uma ou duas décimas de
+      Os dados são do Inquérito ao Emprego, por isso tem margem de erro: diferenças de uma ou duas décimas de
       um ano para o outro podem não ser reais.
     tema: cultura-e-desporto
     unidade: "% do emprego"
@@ -14691,8 +14664,7 @@ series:
       Número de pessoas empregadas na agricultura, produção animal, caça, floresta e pesca, em
       milhares, segundo as contas nacionais publicadas pelo Eurostat.
     como_ler: >-
-      Conta pessoas, a tempo inteiro ou parcial. Muitos agricultores trabalham na exploração da
-      família só parte do tempo.
+      Conta pessoas, a tempo inteiro ou parcial. Muitos agricultores trabalham na exploração familiar apenas a tempo parcial.
     tema: agricultura-e-pescas
     unidade: "mil pessoas"
     casas: 2
@@ -14854,9 +14826,7 @@ series:
       Social, em euros, com dados do Instituto de Informática da Segurança Social publicados pelo
       INE.
     como_ler: >-
-      É o valor por pensão num ano inteiro, incluindo os subsídios de férias e de Natal: dividido
-      por 14 dá o valor de cada mês. As pensões de sobrevivência, mais baixas, puxam a média para
-      baixo. Valores nominais, sem descontar a inflação.
+      É o valor por pensão num ano inteiro, incluindo os subsídios de férias e de Natal: dividido por 14, corresponde ao valor mensal. As pensões de sobrevivência, mais baixas, reduzem a média. Valores nominais, sem descontar a inflação.
     tema: protecao-social
     unidade: "euros por ano"
     casas: 0
@@ -14929,7 +14899,7 @@ series:
       prestação de desemprego da Segurança Social durante o ano, em milhares, com dados do Instituto
       de Informática publicados pelo INE.
     como_ler: >-
-      Conta quem recebeu pelo menos uma vez no ano, por isso é maior do que o número de
+      Inclui todas as pessoas que receberam pelo menos uma vez no ano, por isso é maior do que o número de
       desempregados a receber num dado mês. Nem todos os desempregados têm direito ao subsídio.
     tema: protecao-social
     unidade: "mil beneficiários"
@@ -14958,7 +14928,7 @@ series:
       é um apoio às famílias em pobreza extrema.
     como_ler: >-
       Conta todas as pessoas da família abrangidas pela prestação, incluindo crianças, e não só quem
-      a pede. Conta quem recebeu pelo menos uma vez no ano.
+      a pede. Inclui todas as pessoas que receberam pelo menos uma vez no ano.
     tema: protecao-social
     unidade: "mil beneficiários"
     casas: 0
@@ -15113,7 +15083,7 @@ series:
       segundo as estatísticas demográficas do INE.
     como_ler: >-
       Em 2020, com a pandemia, muitos casamentos foram adiados. A união de facto, cada vez mais
-      comum, não entra nesta taxa.
+      comum, não está incluída nesta taxa.
     tema: populacao
     unidade: "por mil habitantes"
     casas: 1
@@ -15318,7 +15288,7 @@ series:
     pergunta: Quanto pesam os impostos ambientais?
     explicacao: >-
       Receita dos impostos sobre a energia, os transportes, a poluição e os recursos naturais em
-      percentagem do PIB, segundo o Eurostat. Em Portugal, a maior parte vem do imposto sobre os
+      percentagem do PIB, segundo o Eurostat. Em Portugal, a maior parte provém do imposto sobre os
       combustíveis (ISP) e do imposto sobre veículos.
     como_ler: >-
       Desce quando o Estado baixa o imposto sobre os combustíveis, como em 2022, e não só quando se
@@ -15353,7 +15323,7 @@ series:
       Número de nados-vivos no ano por cada mil habitantes (taxa bruta de natalidade). Calcula-se
       dividindo os nascimentos com vida pela população média residente do ano e multiplicando por mil.
     como_ler: >-
-      Uma taxa de 8 ‰ quer dizer que nasceram 8 bebés por cada mil residentes. Depende muito da idade
+      Uma taxa de 8 ‰ significa que nasceram 8 bebés por cada mil residentes. Depende muito da idade
       da população: um concelho envelhecido tem uma taxa mais baixa mesmo que as mulheres tenham
       tantos filhos como noutros sítios. Para comparar a fecundidade, veja os filhos por mulher.
     tema: populacao
@@ -15490,7 +15460,7 @@ series:
     explicacao: >-
       Pessoas com 75 ou mais anos por cada 100 pessoas com 65 ou mais anos.
     como_ler: >-
-      Mostra o envelhecimento dentro da própria população idosa: um índice de 50 quer dizer que metade
+      Mostra o envelhecimento dentro da própria população idosa: um índice de 50 significa que metade
       dos idosos tem 75 ou mais anos.
     tema: populacao
     unidade: "pessoas com 75 ou mais anos por 100 idosos"
@@ -15559,7 +15529,7 @@ series:
       mesmo sexo.
     como_ler: >-
       A subida ao longo das décadas acompanha o adiamento da saída de casa dos pais e do primeiro
-      filho. Conta só quem se casa: as uniões de facto ficam de fora.
+      filho. Inclui apenas os casamentos: não inclui as uniões de facto.
     tema: populacao
     rotulo: "Mulheres"
     comparar_com: [pt.populacao.idade-primeiro-casamento.sexo]
@@ -15795,7 +15765,7 @@ series:
       Reconstruções licenciadas pelas câmaras municipais por cada 100 construções novas licenciadas no
       ano, em edifícios de todos os tipos.
     como_ler: >-
-      Um valor de 15 quer dizer 15 reconstruções licenciadas por cada 100 edifícios novos. Valores
+      Um valor de 15 significa 15 reconstruções licenciadas por cada 100 edifícios novos. Valores
       mais altos indicam mais aproveitamento de edifícios existentes. Os dados dos últimos anos são
       preliminares.
     tema: habitacao
@@ -15823,7 +15793,7 @@ series:
       Índice de preços das propriedades comerciais do INE, com base 100 em 2015: evolução dos preços
       dos imóveis usados por empresas, como escritórios, lojas e armazéns.
     como_ler: >-
-      Um índice de 150 quer dizer que os preços estão 50 % acima dos de 2015. Ao contrário do preço
+      Um índice de 150 significa que os preços estão 50 % acima dos de 2015. Ao contrário do preço
       das casas, só mede imóveis usados por atividades económicas.
     tema: habitacao
     unidade: "índice (2015 = 100)"
@@ -15990,12 +15960,12 @@ series:
     explicacao: >-
       Valor médio do ganho mensal bruto dos trabalhadores por conta de outrem a tempo completo com
       remuneração completa, em euros: remuneração base mais prémios, subsídios regulares e horas
-      extraordinárias, antes de impostos e contribuições. Vem dos Quadros de Pessoal, que as empresas
+      extraordinárias, antes de impostos e contribuições. Os dados são dos Quadros de Pessoal, que as empresas
       entregam todos os anos ao ministério do Trabalho.
     como_ler: >-
-      É uma medida diferente do salário médio do site, que vem das declarações à Segurança Social e
+      É uma medida diferente do salário médio do site, que é calculado com as declarações à Segurança Social e
       cobre todos os trabalhadores. Os Quadros de Pessoal não abrangem a administração pública. No
-      mapa, cada concelho conta os trabalhadores dos estabelecimentos que lá ficam.
+      mapa, cada concelho inclui os trabalhadores dos estabelecimentos aí localizados.
     tema: emprego-e-rendimentos
     unidade: "euros por mês"
     casas: 0
@@ -16070,8 +16040,8 @@ series:
       Emprego: o que os trabalhadores dizem receber por mês da sua atividade principal, já descontados
       os impostos e as contribuições. Exclui quem declarou não ter tido rendimento no mês.
     como_ler: >-
-      É o que chega à conta, não o salário bruto. Como vem de um inquérito, oscila de trimestre para
-      trimestre; o salário médio do site vem das declarações à Segurança Social e é bruto.
+      É o que chega à conta, não o salário bruto. Como os dados são de um inquérito, oscila de trimestre para
+      trimestre; o salário médio do site é calculado com as declarações à Segurança Social e é bruto.
     tema: emprego-e-rendimentos
     unidade: "euros por mês"
     casas: 0
@@ -16163,7 +16133,7 @@ series:
       homens, para os trabalhadores por conta de outrem a tempo completo com remuneração completa
       (Quadros de Pessoal).
     como_ler: >-
-      Um valor de 12 % quer dizer que as mulheres ganham, em média, 12 % menos do que os homens. Não
+      Um valor de 12 % significa que as mulheres ganham, em média, 12 % menos do que os homens. Não
       compara o mesmo trabalho: reflete também diferenças de profissão, setor e antiguidade. A
       «Diferença salarial entre homens e mulheres» do site é a medida harmonizada do Eurostat, por
       hora e com outra cobertura.
@@ -16259,7 +16229,7 @@ series:
       têm o ensino superior completo (Quadros de Pessoal).
     como_ler: >-
       Mostra o peso do trabalho qualificado nas empresas. Não abrange a administração pública. No
-      mapa, cada concelho conta os trabalhadores dos estabelecimentos que lá ficam.
+      mapa, cada concelho inclui os trabalhadores dos estabelecimentos aí localizados.
     tema: emprego-e-rendimentos
     unidade: "% dos trabalhadores"
     casas: 1
@@ -16293,7 +16263,7 @@ series:
     como_ler: >-
       Mede entradas, não o total de desempregados inscritos. Tem um padrão sazonal forte, por exemplo
       no fim dos contratos de verão, por isso compara-se com o mesmo mês do ano anterior. É diferente
-      da taxa de desemprego, que vem de um inquérito.
+      da taxa de desemprego, obtida por inquérito.
     tema: emprego-e-rendimentos
     unidade: "inscrições no mês"
     casas: 0
@@ -16322,9 +16292,8 @@ series:
       centros de emprego do Instituto do Emprego e Formação Profissional (IEFP), no continente, e os
       serviços de emprego dos Açores e da Madeira.
     como_ler: >-
-      Conta quem está inscrito, não todos os desempregados: há quem procure emprego sem se inscrever e
-      quem se inscreva para ter acesso a apoios. Por isso não se compara com a taxa de desemprego, que
-      vem de um inquérito do INE. Tem um padrão sazonal (sobe no inverno e desce no verão), por isso
+      Inclui apenas os inscritos, não todos os desempregados: há quem procure emprego sem se inscrever e
+      quem se inscreva para ter acesso a apoios. Por isso não se compara com a taxa de desemprego, obtida por inquérito do INE. Tem um padrão sazonal (sobe no inverno e desce no verão), por isso
       compara-se com o mesmo mês do ano anterior.
     tema: emprego-e-rendimentos
     unidade: "desempregados inscritos"
@@ -16353,7 +16322,7 @@ series:
       Número de ofertas de emprego recebidas pelos centros de emprego do Instituto do Emprego e
       Formação Profissional (IEFP) ao longo do mês.
     como_ler: >-
-      Só conta as ofertas comunicadas ao IEFP, uma parte das vagas da economia. Tem um padrão sazonal,
+      Inclui apenas as ofertas comunicadas ao IEFP, que são uma parte das vagas da economia. Tem um padrão sazonal,
       por isso compara-se com o mesmo mês do ano anterior.
     tema: emprego-e-rendimentos
     unidade: "ofertas no mês"
@@ -16492,9 +16461,7 @@ series:
       Valor mediano do rendimento bruto declarado no IRS, já descontado o imposto liquidado, por
       agregado fiscal (uma declaração de IRS: uma pessoa ou um casal, com os seus dependentes).
     como_ler: >-
-      Metade dos agregados fiscais declara menos do que este valor e metade mais. Só conta o que entra
-      na declaração de IRS: ficam de fora rendimentos isentos ou não declarados e quem não entrega
-      declaração.
+      Metade dos agregados fiscais declara menos do que este valor e metade mais. Inclui apenas o rendimento declarado no IRS: não inclui os rendimentos isentos ou não declarados nem quem não entrega declaração.
     tema: emprego-e-rendimentos
     unidade: "euros por ano"
     casas: 0
@@ -16660,7 +16627,7 @@ series:
       Número de beneficiários do abono de família para crianças e jovens pago pela Segurança Social ao
       longo do ano, em milhares. O valor depende do escalão de rendimento do agregado.
     como_ler: >-
-      Conta quem recebeu a prestação pelo menos uma vez no ano. Acompanha o número de crianças e as
+      Inclui todas as pessoas que receberam a prestação pelo menos uma vez no ano. Acompanha o número de crianças e as
       regras de acesso aos escalões.
     tema: protecao-social
     unidade: "mil beneficiários"
@@ -16697,7 +16664,7 @@ series:
       Número de beneficiários da prestação social para a inclusão, um apoio da Segurança Social a
       pessoas com deficiência com grau de incapacidade de 60 % ou mais, criado em 2017. Em milhares.
     como_ler: >-
-      Conta quem recebeu a prestação pelo menos uma vez no ano.
+      Inclui todas as pessoas que receberam a prestação pelo menos uma vez no ano.
     tema: protecao-social
     unidade: "mil beneficiários"
     casas: 1
@@ -16735,7 +16702,7 @@ series:
       para pessoas que já atingiram a idade da reforma e têm rendimentos abaixo de um valor de
       referência. Em milhares.
     como_ler: >-
-      Conta quem recebeu pelo menos uma vez no ano. As subidas e descidas acompanham sobretudo
+      Inclui todas as pessoas que receberam pelo menos uma vez no ano. As subidas e descidas acompanham sobretudo
       mudanças nas regras de acesso e no valor de referência.
     tema: protecao-social
     unidade: "mil beneficiários"
@@ -16930,7 +16897,7 @@ series:
       Duração das licenças parentais iniciais gozadas pelos pais em percentagem da duração das gozadas
       pelas mães, com dados da Segurança Social.
     como_ler: >-
-      Um valor de 36 % quer dizer que, por cada 100 dias de licença das mães, os pais gozaram 36.
+      Um valor de 36 % significa que, por cada 100 dias de licença das mães, os pais gozaram 36.
       Mostra como a licença é partilhada.
     tema: protecao-social
     unidade: "% da duração das licenças das mães"
@@ -17199,7 +17166,7 @@ series:
     pergunta: "As crianças têm as vacinas em dia no primeiro ano de vida?"
     explicacao: >-
       Percentagem das crianças que completaram 1 ano com as três doses da vacina contra a difteria,
-      que é dada em conjunto com as do tétano e da tosse convulsa, segundo a Direção-Geral da Saúde.
+      administrada em conjunto com as do tétano e da tosse convulsa, segundo a Direção-Geral da Saúde.
     como_ler: >-
       Valores perto de 100 % indicam que quase todas as crianças cumpriram o calendário de vacinação
       do primeiro ano.
@@ -17745,7 +17712,7 @@ series:
     explicacao: >-
       Percentagem de mulheres entre as pessoas que concluíram um curso superior no ano letivo.
     como_ler: >-
-      Um valor acima de 50 % quer dizer que se diplomam mais mulheres do que homens.
+      Um valor acima de 50 % significa que se diplomam mais mulheres do que homens.
     tema: educacao
     unidade: "% dos diplomados"
     casas: 1
@@ -17916,7 +17883,7 @@ series:
       Tempo médio, em meses, entre a entrada e a decisão final dos processos sobre contratos
       individuais de trabalho que terminaram no ano nos tribunais judiciais de 1.ª instância.
     como_ler: >-
-      Conta só os processos que terminaram no ano: quando os tribunais resolvem muitos processos
+      Inclui apenas os processos terminados no ano: quando os tribunais resolvem muitos processos
       antigos, a duração média sobe.
     tema: justica-e-seguranca
     unidade: "meses"
@@ -18006,7 +17973,7 @@ series:
       Número médio de noites que cada hóspede passa no alojamento turístico: dormidas a dividir pelo
       número de hóspedes.
     como_ler: >-
-      Uma estada de 2,5 quer dizer, em média, duas ou três noites por hóspede. Conta o alojamento
+      Uma estada de 2,5 significa, em média, duas ou três noites por hóspede. Conta o alojamento
       local com 10 ou mais camas.
     tema: turismo
     unidade: "noites por hóspede"
@@ -18039,7 +18006,7 @@ series:
       Percentagem das camas disponíveis no alojamento turístico que estiveram ocupadas, em média, ao
       longo do ano (taxa líquida de ocupação-cama).
     como_ler: >-
-      Uma taxa de 50 % quer dizer que, em média, metade das camas esteve ocupada em cada noite. É mais
+      Uma taxa de 50 % significa que, em média, metade das camas esteve ocupada em cada noite. É mais
       alta no verão; este valor é a média do ano.
     tema: turismo
     unidade: "% das camas"
@@ -18245,7 +18212,7 @@ series:
       Valor acrescentado bruto gerado pelo turismo em percentagem do valor acrescentado bruto total da
       economia, segundo a Conta Satélite do Turismo do INE.
     como_ler: >-
-      Mede a parte da produção do país que se deve ao consumo dos turistas, residentes e estrangeiros.
+      Mede a percentagem da produção do país associada ao consumo dos turistas, residentes e estrangeiros.
       Os anos mais recentes são estimativas.
     tema: turismo
     unidade: "% do valor acrescentado bruto"
@@ -18522,8 +18489,7 @@ series:
     nome: "Indicador de atividade económica"
     pergunta: "A atividade económica está a crescer, mês a mês?"
     explicacao: >-
-      Indicador do INE que resume vários indicadores mensais da produção e da procura e acompanha o
-      andamento do PIB. É a variação face ao mesmo mês do ano anterior.
+      Indicador do INE que resume vários indicadores mensais da produção e da procura e acompanha a evolução do PIB. É a variação face ao mesmo mês do ano anterior.
     como_ler: >-
       Valores positivos indicam mais atividade do que um ano antes. Sai antes do PIB e ajuda a
       antecipá-lo, mas não é o crescimento do PIB. O site tem também o indicador coincidente do Banco
@@ -18719,7 +18685,7 @@ series:
     nome: "Receitas próprias das câmaras"
     pergunta: "Que parte do dinheiro das câmaras é cobrado por elas próprias?"
     explicacao: >-
-      Percentagem das receitas das câmaras municipais que vem de fontes próprias, como impostos
+      Percentagem das receitas das câmaras municipais proveniente de fontes próprias, como impostos
       municipais (o IMI, por exemplo), taxas, multas, vendas de bens e serviços e rendimentos de
       propriedade, e não de transferências do Estado ou de fundos europeus.
     como_ler: >-
@@ -19250,7 +19216,7 @@ series:
       Número de mortos por cada 100 acidentes de viação com vítimas (índice de gravidade), segundo a
       Autoridade Nacional de Segurança Rodoviária.
     como_ler: >-
-      Um índice de 1,6 quer dizer 16 mortos por cada mil acidentes com vítimas. Valores mais altos
+      Um índice de 1,6 significa 16 mortos por cada mil acidentes com vítimas. Valores mais altos
       indicam acidentes mais graves, em média.
     tema: transportes
     unidade: "mortos por 100 acidentes com vítimas"
@@ -19493,7 +19459,7 @@ series:
       número de habitantes.
     como_ler: >-
       Um valor de 1,7 equivale a quase duas entradas por habitante no ano. No mapa, cada concelho
-      conta os espetáculos lá realizados, não onde vivem os espetadores.
+      inclui os espetáculos aí realizados, e não o local de residência dos espetadores.
     tema: cultura-e-desporto
     unidade: "espetadores por habitante"
     casas: 2
@@ -19744,7 +19710,7 @@ series:
       Número médio de anos que uma pessoa com 65 anos ainda viverá, se as taxas de mortalidade de cada
       idade desse ano se mantiverem. Calcula-se a partir dos óbitos e da população de cada idade.
     como_ler: >-
-      Uma esperança de vida aos 65 anos de 21 anos quer dizer que, com a mortalidade desse ano, quem
+      Uma esperança de vida aos 65 anos de 21 anos significa que, com a mortalidade desse ano, quem
       faz 65 anos vive em média até aos 86. Não é uma previsão: se a mortalidade continuar a descer, a
       maioria viverá mais.
     tema: populacao
@@ -20257,7 +20223,7 @@ series:
       Educadores de infância e professores em exercício no pré-escolar, no ensino básico e no
       secundário, em escolas públicas e privadas.
     como_ler: >-
-      Cada professor conta uma vez em cada concelho onde dá aulas. A evolução depende do número de
+      Cada professor conta uma vez em cada concelho onde leciona. A evolução depende do número de
       alunos, mas também do tamanho das turmas e da carga horária.
     tema: educacao
     unidade: "professores"

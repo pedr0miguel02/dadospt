@@ -14,15 +14,15 @@ export const AREAS_UE: { chave: string; nome: string; cor: number }[] = [
   { chave: "solidariedade", nome: "Fundos de solidariedade", cor: 3 },
   { chave: "migracao", nome: "Migração e fronteiras", cor: 5 },
   { chave: "defesa", nome: "Segurança e defesa", cor: 6 },
-  { chave: "mundo", nome: "Vizinhança e o mundo", cor: 0 },
+  { chave: "mundo", nome: "Vizinhança e ação externa", cor: 0 },
   { chave: "fora", nome: "Outros", cor: 0 },
 ];
 export const ORIGENS_UE: { chave: string; nome: string }[] = [
-  { chave: "rnb", nome: "Conforme o rendimento nacional" },
-  { chave: "iva", nome: "Parte do IVA" },
+  { chave: "rnb", nome: "Contribuição sobre o rendimento nacional" },
+  { chave: "iva", nome: "Contribuição do IVA" },
   { chave: "alfandega", nome: "Direitos aduaneiros" },
-  { chave: "plastico", nome: "Plástico por reciclar" },
-  { chave: "ajustes", nome: "Descontos dados a outros países" },
+  { chave: "plastico", nome: "Plástico não reciclado" },
+  { chave: "ajustes", nome: "Descontos concedidos a outros países" },
 ];
 /** Milhões de euros por extenso curto: «1,14 mil M€», «834 M€». */
 export const milhoes = (v: number) => { const a = Math.abs(v); return a >= 1000 ? `${(a / 1000).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€` : `${a.toLocaleString("pt-PT", { maximumFractionDigits: a < 10 ? 1 : 0 })} M€`; };

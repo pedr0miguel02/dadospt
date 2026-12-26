@@ -178,6 +178,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 /* O espaço entre letras herda-se já em píxeis: num gráfico com unidades pequenas (hemiciclos) sobrepunha os algarismos */
 :where(svg) { letter-spacing: 0; }
 :where(p, li, dd, figcaption) { text-wrap: pretty; }
+:where(h2, h3, h4) { text-wrap: balance; }
 :where(h1, h2) { letter-spacing: -0.03em; } :where(h3) { letter-spacing: -0.02em; }
 ul, ol { padding: 0; list-style: none; }
 a { color: var(--azulejo); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -380,7 +381,7 @@ button, input, select { font: inherit; color: inherit; }
 .botao-cafe svg { flex: none; overflow: visible; }
 .botao-cafe-texto { display: none; }
 .cabecalho .botao-cafe { padding: 6px 8px; }
-@media (min-width: 640px) and (max-width: 1269px), (min-width: 1500px) {
+@media (min-width: 660px) and (max-width: 1269px), (min-width: 1640px) {
   .cabecalho .botao-cafe { padding: 6px 13px 6px 10px; }
   .botao-cafe-texto { display: inline; }
 }
@@ -404,8 +405,8 @@ button, input, select { font: inherit; color: inherit; }
 .botao-procurar span, .botao-procurar kbd { display: none; }
 .botao-procurar { min-width: 40px; padding: 0 12px; }
 @media (min-width: 640px) { .botao-procurar span, .botao-procurar kbd { display: inline; } .botao-procurar { padding: 6px 8px 6px 12px; } }
-@media (min-width: 1270px) and (max-width: 1439px) { .botao-procurar span, .botao-procurar kbd { display: none; } .botao-procurar { padding: 0 12px; } }
-@media (min-width: 1440px) { .botao-procurar { min-width: 168px; } .botao-procurar kbd { margin-left: auto; } }
+@media (min-width: 1270px) and (max-width: 1479px) { .botao-procurar span, .botao-procurar kbd { display: none; } .botao-procurar { padding: 0 12px; } }
+@media (min-width: 1480px) { .botao-procurar { min-width: 168px; } .botao-procurar kbd { margin-left: auto; } }
 
 /* Procura */
 .procura { border: 0; padding: 0; background: transparent; width: min(660px, calc(100vw - 24px)); margin-top: 10vh; color: var(--tinta); }
@@ -646,9 +647,6 @@ button, input, select { font: inherit; color: inherit; }
   .momento-celula > :not(.momento-numero, .momento-linha) { grid-column: 1 / -1; }
   .momento-grelha .momento-numero { grid-column: 1; font-size: 2.7rem; } .momento-grelha .momento-linha { grid-column: 2; margin: 0; padding: 0; }
   .momento-grelha .momento-frase { display: none; }
-}
-@supports (animation-timeline: view()) {
-  .momento-linha .sparkline-linha { stroke-dasharray: 1; animation: desenhar linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
 }
 
 /* --- Painel de indicadores ------------------------------------------------------------------- */
@@ -1695,7 +1693,6 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: calc(0.35em - 8px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .desenho { stroke-dashoffset: 0; }
-  .momento-linha .sparkline-linha { stroke-dasharray: none; }
 }
 
 /* --- Troca de tema --------------------------------------------------------------------------- */
@@ -3125,7 +3122,7 @@ body:has(.mnv-barra) .caminho-linha:has(> .caminho > a[href="/"]:only-child) + .
 
 /* Partilhar uma parte da página (components/TituloSeccao.tsx): o botão à direita do título da secção. Só aparece
    depois de a página carregar e se a secção não tiver já o seu «Partilhar» (gráficos, mapas, tabelas). */
-.titulo-partilhavel { position: relative; }
+.titulo-partilhavel { position: relative; text-wrap: balance; }
 .titulo-partilhavel[data-partilha] { padding-right: 52px; }
 .partilhar-seccao {
   position: absolute; right: 0; top: 50%; z-index: 12; transform: translateY(-50%); display: none;

@@ -13,7 +13,7 @@ import { regioesComPagina } from "@/lib/grupos";
 import "@/components/territorio/territorio.css";
 export const metadata: Metadata = {
   title: "Regiões",
-  description: "As regiões NUTS II e as sub-regiões NUTS III de Portugal em números: indicadores oficiais do INE por região, num mapa.",
+  description: "As regiões NUTS II e as sub-regiões NUTS III de Portugal em dados: indicadores oficiais do INE por região, num mapa.",
   alternates: { canonical: "/regioes" },
 };
 
@@ -37,11 +37,11 @@ export default async function Regioes() {
             {lista.length} indicadores que o INE publica por região NUTS II ou por sub-região NUTS III, as divisões usadas nas
             estatísticas regionais da União Europeia. Escolha um indicador para ver o mapa.
           </p>
-          <p className="perfil-comparar"><Link href="/regioes/comparar">Comparar duas regiões lado a lado</Link></p>
+          <p className="perfil-comparar"><Link href="/regioes/comparar">Comparar regiões</Link></p>
         </header>
         <ExplorarTerritorio tipo="regioes" indicadores={lista} />
         <section className="tg-seccao" aria-labelledby="lista-regioes">
-          <h2 id="lista-regioes" className="tg-todos">A página de cada região</h2>
+          <h2 id="lista-regioes" className="tg-todos">Páginas das regiões</h2>
           <ul className="rg-lista">
             {regioes.filter((r) => r.nivel === "nuts2").map((r) => (
               <li key={r.slug}>

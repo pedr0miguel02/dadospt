@@ -47,7 +47,7 @@ export function PortugalEPais({ pais, ligacoes }: { pais: PaisUE; ligacoes: Liga
   if (!c && !r) return null;
   return (
     <section className="pep" aria-labelledby="pep-titulo">
-      <TituloSeccao id="pep-titulo" ler={<>As duas linhas são o que Portugal vende a esse país e o que lhe compra, ano a ano: a que vai por cima é a maior. Ao lado, quantos portugueses lá vivem e quantas pessoas de lá vivem cá.</>}>Portugal e {pais.nome}</TituloSeccao>
+      <TituloSeccao id="pep-titulo" ler={<>As duas linhas são as exportações de Portugal para esse país e as importações, em cada ano. Ao lado estão os portugueses residentes nesse país e os nacionais desse país residentes em Portugal.</>}>Portugal e {pais.nome}</TituloSeccao>
       <div className="pep-cartoes">
         {c && (
           <article className="pep-cartao">
@@ -73,7 +73,7 @@ export function PortugalEPais({ pais, ligacoes }: { pais: PaisUE; ligacoes: Liga
         )}
         {r && (
           <article className="pep-cartao pep-pessoas">
-            <h3>Pessoas de um lado e do outro</h3>
+            <h3>Residentes em cada país</h3>
             {r.portugueses && (
               <p className="pep-ponte">
                 <span className="pep-bandeiras" aria-hidden="true"><Bandeirinha codigo="PT" /><span className="pep-seta" /><Bandeirinha codigo={pais.codigo} /></span>

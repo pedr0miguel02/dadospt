@@ -37,8 +37,8 @@ const FRACOES = [10, 25, 33, 50];
 
 /** Exemplos para começar (só combinações de indicadores; o sentido é o de cada indicador). */
 const EXEMPLOS: { nome: string; icone: string; ids: string[] }[] = [
-  { nome: "Casa e salário", icone: "habitacao", ids: ["pt.habitacao.rendas.novos-contratos", "pt.rendimentos.ganho-medio", "pt.habitacao.vendas-m2"] },
-  { nome: "Saúde perto", icone: "saude", ids: ["pt.saude.medicos", "pt.saude.enfermeiros-inscritos", "pt.saude.farmacias"] },
+  { nome: "Habitação e salário", icone: "habitacao", ids: ["pt.habitacao.rendas.novos-contratos", "pt.rendimentos.ganho-medio", "pt.habitacao.vendas-m2"] },
+  { nome: "Acesso a cuidados de saúde", icone: "saude", ids: ["pt.saude.medicos", "pt.saude.enfermeiros-inscritos", "pt.saude.farmacias"] },
   { nome: "Escola", icone: "educacao", ids: ["pt.educacao.pre-escolar", "pt.educacao.retencao-basico", "pt.educacao.conclusao-secundario"] },
   { nome: "Segurança e ambiente", icone: "energia-e-ambiente", ids: ["ine.0012260", "pt.ambiente.recolha-seletiva", "pt.ambiente.agua-segura"] },
 ];
@@ -142,7 +142,7 @@ export function EncontrarConcelhos() {
     .filter((i) => (!tema || i.tema === tema) && (!termo || i.nome.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").includes(termo)))
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
 
-  if (erro) return <p className="ec-aviso">Não foi possível carregar os dados. Tente recarregar a página.</p>;
+  if (erro) return <p className="ec-aviso">Não foi possível carregar os dados. Atualize a página.</p>;
   if (!dados) return <div className="ec-a-carregar" aria-hidden="true" />;
 
   const m = escolhas.length;
@@ -177,8 +177,8 @@ export function EncontrarConcelhos() {
     <div className="ec">
       {/* 1. O que conta */}
       <section className="ec-passo" aria-labelledby="ec-1">
-        <h2 id="ec-1" className="ec-passo-titulo"><span className="ec-numero" aria-hidden="true">1</span> O que conta para si</h2>
-        <p className="ec-passo-texto">Escolha até {MAXIMO} indicadores e, em cada um, se procura os valores mais altos ou os mais baixos.</p>
+        <h2 id="ec-1" className="ec-passo-titulo"><span className="ec-numero" aria-hidden="true">1</span> Critérios</h2>
+        <p className="ec-passo-texto">Escolha até {MAXIMO} indicadores e indique, em cada um, se prefere os valores mais altos ou os mais baixos.</p>
 
         {m > 0 && (
           <ol className="ec-escolhas">
@@ -204,7 +204,7 @@ export function EncontrarConcelhos() {
           </ol>
         )}
           <div className="ec-exemplos">
-            <p>{m > 0 ? "Outros exemplos:" : "Para começar, experimente um exemplo:"}</p>
+            <p>{m > 0 ? "Outros exemplos:" : "Exemplos:"}</p>
             <ul>
               {EXEMPLOS.map((x) => (
                 <li key={x.nome}>
@@ -250,8 +250,8 @@ export function EncontrarConcelhos() {
 
       {/* 2. O resultado */}
       <section className="ec-passo" aria-labelledby="ec-2">
-        <h2 id="ec-2" className="ec-passo-titulo"><span className="ec-numero" aria-hidden="true">2</span> Os concelhos que ficam entre os melhores</h2>
-        <div className="ec-corte" role="group" aria-label="Quão exigente">
+        <h2 id="ec-2" className="ec-passo-titulo"><span className="ec-numero" aria-hidden="true">2</span> Concelhos com melhores valores</h2>
+        <div className="ec-corte" role="group" aria-label="Grau de exigência">
           <span>Entre os</span>
           {FRACOES.map((f) => (
             <button key={f} type="button" className="chip" aria-pressed={fracao === f} onClick={() => setFracao(f)}>{f}{" "}%</button>
@@ -287,9 +287,9 @@ export function EncontrarConcelhos() {
                 </p>
               ) : (
                 <ul className="ec-legenda">
-                  <li><span className="ec-amostra ec-sim" aria-hidden="true" />Cumpre tudo</li>
-                  {m > 1 && <li><span className="ec-amostra ec-quase" aria-hidden="true" />Falta um</li>}
-                  <li><span className="ec-amostra ec-nao" aria-hidden="true" />Os outros</li>
+                  <li><span className="ec-amostra ec-sim" aria-hidden="true" />Cumpre todos os critérios</li>
+                  {m > 1 && <li><span className="ec-amostra ec-quase" aria-hidden="true" />Falha um critério</li>}
+                  <li><span className="ec-amostra ec-nao" aria-hidden="true" />Restantes concelhos</li>
                 </ul>
               )}
             </figcaption>
@@ -327,7 +327,7 @@ export function EncontrarConcelhos() {
             {resultado.criterios.map((c, k) => (
               <span key={c.e.id}>{k ? "; " : ""}<Link href={c.ind.href}>{c.ind.nome}</Link> ({periodoLongo(c.ind.periodo, c.ind.freq)})</span>
             ))}
-            . O lugar conta do valor que escolheu como melhor (1.º) para o pior.
+            . A posição é contada a partir do valor que escolheu como melhor (1.º).
           </p>
         )}
       </section>

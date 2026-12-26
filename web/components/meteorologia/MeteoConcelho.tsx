@@ -12,13 +12,10 @@ import { RiscasCalor } from "@/components/clima/RiscasCalor";
 import { Info, Ler } from "@/components/Info";
 import { analiseTempoConcelho } from "@/lib/analiseTempo";
 import { dadosTemperatura, nuts3De, regioesClima } from "@/lib/clima";
-import { CEUS, corTemp } from "@/lib/ceus";
-import { ANGULO_RUMO, ceuDoTipo, RUMOS, VENTO } from "@/lib/meteoClasses";
 import { CLASSES_INCENDIO, dadosMeteorologia, dadosTempo, precipitacaoDoConcelho } from "@/lib/meteorologia";
 
-import { IconeTempo } from "./IconeTempo";
-
 import { AvisosConcelho } from "./AvisosConcelho";
+import { PrevisaoConcelho } from "./PrevisaoConcelho";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 /** Nas ilhas, a previsão do local do IPMA na mesma ilha (pelos dois primeiros algarismos do código do concelho). */
@@ -26,11 +23,8 @@ const ILHAS: Record<string, string> = {
   "31": "Funchal", "32": "Porto Santo", "41": "Vila do Porto", "42": "Ponta Delgada", "43": "Angra do Heroísmo", "44": "Santa Cruz da Graciosa",
   "45": "Velas", "46": "Madalena", "47": "Horta", "48": "Santa Cruz das Flores", "49": "Vila do Corvo",
 };
-const SEMANA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long" });
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
-const DIA_CURTO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 const nomeDia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
-const grau = (v: number | null) => (v === null ? "—" : `${Math.round(v)}°`);
 const mm = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm`;
 
 export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { codigo: string; nome: string; distrito: string; nomeDistrito: string }) {
@@ -54,54 +48,8 @@ export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { 
   return (
     <>
     <section className="ct-camara mt-concelho" aria-labelledby="mt-concelho-titulo">
-      <TituloSeccao base="" id="mt-concelho-titulo" ler={<>No quadro azul está a previsão para os próximos dias: cada barra vai da mínima à máxima. Em baixo, cada coluna é um dos últimos dias, da temperatura mais baixa à mais alta, e a bolinha por baixo é a chuva: quanto maior, mais choveu.</>}>Meteorologia</TituloSeccao>
-      {previsao && previsao.dias[0].d && (() => {
-        const hoje = previsao.dias[0].d!;
-        const [c1, c2, brilho] = CEUS[ceuDoTipo(hoje[3])];
-        const validos = previsao.dias.flatMap(({ d }) => (d ? [d] : []));
-        const tmin = Math.min(...validos.flatMap((d) => (d[0] !== null ? [d[0]] : [])));
-        const tmax = Math.max(...validos.flatMap((d) => (d[1] !== null ? [d[1]] : [])));
-        const pos = (v: number) => ((v - tmin) / Math.max(tmax - tmin, 1)) * 100;
-        return (
-          <div className="ptc" style={{ "--ceu-1": c1, "--ceu-2": c2, "--brilho": brilho } as React.CSSProperties}>
-            <div className="ptc-hoje">
-              <h3 className="ptc-local">{previsao.local.nome}</h3>
-              <p className="ptc-quando">Hoje, {DIA_CURTO.format(new Date(`${previsao.dias[0].data}T12:00:00Z`))}</p>
-              <div className="ptc-grande">
-                <IconeTempo ceu={ceuDoTipo(hoje[3])} titulo={tempo?.tipos[String(hoje[3])]} tamanho={68} />
-                <p className="ptc-max">{grau(hoje[1])}</p>
-                <p className="ptc-min">mín. {grau(hoje[0])}</p>
-              </div>
-              <p className="ptc-descricao">{tempo?.tipos[String(hoje[3])]}</p>
-              <p className="ptc-extra">
-                {hoje[2] !== null && <span>Chuva {Math.round(hoje[2])}&nbsp;%</span>}
-                {VENTO[hoje[4]] && (
-                  <span>
-                    Vento {VENTO[hoje[4]]}
-                    {RUMOS[hoje[5]] && <> de {RUMOS[hoje[5]]} <i className="ptc-seta" aria-hidden="true" style={{ rotate: `${(ANGULO_RUMO[hoje[5]] ?? 0) + 180}deg` }} /></>}
-                  </span>
-                )}
-              </p>
-            </div>
-            <ol className="ptc-dias" aria-label="Previsão para os próximos dias">
-              {previsao.dias.map(({ data, d }, k) => d && (
-                <li key={data}>
-                  <span className="ptc-dia">{k === 0 ? "Hoje" : k === 1 ? "Amanhã" : SEMANA.format(new Date(`${data}T12:00:00Z`)).replace(/-feira$/, "").replace(/^./, (l) => l.toUpperCase())}</span>
-                  <IconeTempo ceu={ceuDoTipo(d[3])} titulo={tempo?.tipos[String(d[3])]} tamanho={30} />
-                  <span className="ptc-prob">{d[2] !== null && d[2] >= 20 ? `${Math.round(d[2])}\u00a0%` : ""}</span>
-                  <span className="ptc-tmin">{grau(d[0])}</span>
-                  <span className="ptc-barra" aria-hidden="true">
-                    {d[0] !== null && d[1] !== null && (
-                      <i style={{ left: `${pos(d[0])}%`, width: `${Math.max(pos(d[1]) - pos(d[0]), 4)}%`, background: `linear-gradient(to right, ${corTemp(d[0])}, ${corTemp(d[1])})` }} />
-                    )}
-                  </span>
-                  <span className="ptc-tmax">{grau(d[1])}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        );
-      })()}
+      <TituloSeccao base="" id="mt-concelho-titulo" ler={<>O quadro azul mostra a previsão para os próximos dias, com a temperatura mínima e a máxima. No gráfico seguinte, cada coluna é um dos últimos dias, da temperatura mais baixa à mais alta, e o círculo por baixo é proporcional à precipitação.</>}>Meteorologia</TituloSeccao>
+      {previsao && previsao.dias.some((x) => x.d) && <PrevisaoConcelho nome={previsao.local.nome} dias={previsao.dias} tipos={tempo?.tipos ?? {}} />}
       <h3 className="mt-concelho-sub"><IconeTema tema="aviso" tamanho={22} classe="sub-icone" />Avisos {onde}</h3>
       <AvisosConcelho avisos={avisos} lido={d.avisos_lidos ?? d.atualizado} onde={onde} />
       {incendio.length > 0 && (
@@ -132,10 +80,9 @@ export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { 
     {clima && clima.regioes.length > 0 && (
       <section className="ct-camara mt-concelho" aria-labelledby="mt-clima-titulo">
         <TituloSeccao base="" id="mt-clima-titulo">
-          O calor e o frio desde {clima.anos[0]}
-          <Info sobre="os graus-dia"><Ler>Cada risca é um ano desde 1980: vermelha se teve mais calor do que é costume, azul se teve menos. Na grelha de baixo, cada coluna é um ano e cada linha é um mês: quanto mais escuro, mais calor. O botão troca o calor pelo frio.</Ler>Os graus-dia somam quanto a temperatura média de cada dia passou de um limiar: juntam a força e a duração do calor ou do frio.
-            O Eurostat publica-os por sub-região. Cada risca é um ano, com a cor do lugar que ocupa entre todos os anos da mesma região;
-            por baixo está cada mês.
+          Calor e frio desde {clima.anos[0]}
+          <Info sobre="os graus-dia"><Ler>Cada faixa é um ano desde 1980: vermelha se teve mais calor do que o habitual e azul se teve menos. Na grelha, cada coluna é um ano e cada linha é um mês: quanto mais escuro, mais calor. Os botões permitem escolher calor ou frio.</Ler>Os graus-dia somam a diferença entre a temperatura média de cada dia e um limiar, o que reflete a intensidade e a duração do calor ou do frio.
+            O Eurostat publica-os por sub-região. A cor de cada ano depende da sua posição entre todos os anos da mesma região.
           </Info>
         </TituloSeccao>
         <RiscasCalor anos={clima.anos} regioes={clima.regioes} />

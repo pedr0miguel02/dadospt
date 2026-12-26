@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Saúde", titulo: "Hospitais do SNS", subtitulo: "Consultas, cirurgias e internamento em cada hospital e ULS do continente." });
+  return cartao({ rotulo: "Saúde", titulo: "Hospitais do SNS", subtitulo: "Mapa dos hospitais, distância ao local onde está e indicadores de cada hospital." });
 }

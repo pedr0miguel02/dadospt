@@ -15,7 +15,7 @@ export interface DadosInternamentos {
 }
 export type Quem = "T" | "F" | "M";
 export const NOMES_IDADE = ["Menos de 1 ano", "1 a 4", "5 a 14", "15 a 24", "25 a 44", "45 a 64", "65 ou mais"];
-export const MEDIDAS = [{ i: 0, titulo: "Entram", curto: "Entram", unidade: "internamentos" }, { i: 1, titulo: "Ocupam as camas", curto: "Camas", unidade: "dias de internamento" }, { i: 2, titulo: "Morrem no hospital", curto: "Morrem", unidade: "óbitos" }] as const;
+export const MEDIDAS = [{ i: 0, titulo: "Internamentos", curto: "Internamentos", unidade: "internamentos" }, { i: 1, titulo: "Dias de internamento", curto: "Dias", unidade: "dias de internamento" }, { i: 2, titulo: "Óbitos no internamento", curto: "Óbitos", unidade: "óbitos" }] as const;
 
 /** O nome corrente e a cor de cada capítulo da classificação internacional de doenças. */
 export const MOTIVO: Record<number, { nome: string; cor: string }> = {
@@ -28,7 +28,7 @@ export const MOTIVO: Record<number, { nome: string; cor: string }> = {
   7: { nome: "Olhos", cor: "#5aa9d6" },
   8: { nome: "Ouvidos", cor: "#9a8fc9" },
   9: { nome: "Coração e circulação", cor: "var(--cat-3)" },
-  10: { nome: "Pulmões e respiração", cor: "var(--cat-4)" },
+  10: { nome: "Aparelho respiratório", cor: "var(--cat-4)" },
   11: { nome: "Aparelho digestivo", cor: "var(--cat-2)" },
   12: { nome: "Pele", cor: "#d99a7a" },
   13: { nome: "Ossos, músculos e articulações", cor: "#6f8794" },

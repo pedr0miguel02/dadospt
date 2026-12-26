@@ -20,11 +20,11 @@ export function analiseNomes(d: DadosNomes): Achado[] {
   const em = (s: Sexo, n: string, a: string) => d.topo[s][a].find((x) => x[0] === n)?.[1], sobe = (s: Sexo) => d.topo[s][a1].flatMap(([n, v]) => { const x = em(s, n, a0); return x ? [{ n, x, v, r: v / x }] : []; }).sort((p, q) => q.r - p.r), sf = sobe("f"), sm = sobe("m"), dm = sm[sm.length - 1], novos = Object.entries(d.recente), [ar, rr] = novos[novos.length - 1], sempre = [...Object.values(d.topo.f), ...novos.map(([, x]) => x.f)].every((l) => l[0][0] === mf);
   const dois = new Set(d.f.map((x) => x[0])), ambos = d.m.filter(([n]) => dois.has(n)).length;
   return [
-    { destaque: mf, texto: `É de longe o nome mais dado: ${num(vf)} meninas em ${d.ano}, uma em cada ${num(tf / vf)}. ${sempre ? `Continuou em primeiro lugar em todos os anos até ${ar}.` : ""}` },
-    { destaque: rr.m[0][0], texto: `É o nome de rapaz mais registado em ${ar}, com ${num(rr.m[0][1])} bebés até ${rr.ate}. Em ${a0} o primeiro era ${d.topo.m[a0][0][0]}, com ${num(d.topo.m[a0][0][1])}.` },
-    { destaque: sf[0].n, texto: `É o nome de rapariga que mais cresceu entre os vinte primeiros: de ${num(sf[0].x)} bebés em ${a0} para ${num(sf[0].v)} em ${a1}.` },
-    { destaque: dm.n, texto: `É o nome de rapaz que mais perdeu entre os que se mantêm nos vinte primeiros: de ${num(dm.x)} em ${a0} para ${num(dm.v)} em ${a1}.` },
-    { destaque: pct(dez("m")), texto: `Dos rapazes de ${d.ano} receberam um dos dez nomes mais dados. Nas raparigas foram ${pct(dez("f"))}.` },
-    { destaque: num(ambos), texto: `Nomes foram dados tanto a raparigas como a rapazes em ${d.ano}, num total de ${num(tf + tm)} bebés registados.` },
+    { destaque: mf, texto: `Nome mais registado em Portugal: ${num(vf)} meninas em ${d.ano}, uma em cada ${num(tf / vf)}. ${sempre ? `Manteve o primeiro lugar em todos os anos até ${ar}.` : ""}` },
+    { destaque: rr.m[0][0], texto: `Nome de rapaz mais registado em ${ar}, com ${num(rr.m[0][1])} bebés até ${rr.ate}. Em ${a0} o primeiro era ${d.topo.m[a0][0][0]}, com ${num(d.topo.m[a0][0][1])}.` },
+    { destaque: sf[0].n, texto: `Nome de rapariga com maior crescimento entre os vinte primeiros: de ${num(sf[0].x)} bebés em ${a0} para ${num(sf[0].v)} em ${a1}.` },
+    { destaque: dm.n, texto: `Nome de rapaz com maior diminuição entre os que se mantêm nos vinte primeiros: de ${num(dm.x)} em ${a0} para ${num(dm.v)} em ${a1}.` },
+    { destaque: pct(dez("m")), texto: `Dos rapazes de ${d.ano} receberam um dos dez nomes mais frequentes. Nas raparigas, a percentagem foi de ${pct(dez("f"))}.` },
+    { destaque: num(ambos), texto: `Nomes registados tanto em raparigas como em rapazes em ${d.ano}, num total de ${num(tf + tm)} bebés registados.` },
   ];
 }

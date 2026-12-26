@@ -17,7 +17,7 @@ export const metadata: Metadata = {
  * uma das limitações do ponto 4 for resolvida.
  */
 export default function Acessibilidade() {
-  const cartao = cartaoIndice("A acessibilidade do Lusómetro", "O que o site faz para poder ser usado por todas as pessoas e as limitações conhecidas.", ["1. Compromisso", "2. Estado de conformidade", "3. O que o site faz", "4. Limitações conhecidas", "5. Como foi feita esta declaração", "6. Contacto"], "acessibilidade");
+  const cartao = cartaoIndice("A acessibilidade do Lusómetro", "O que o site faz para poder ser usado por todas as pessoas e as limitações conhecidas.", ["1. Compromisso", "2. Estado de conformidade", "3. Medidas adotadas", "4. Limitações conhecidas", "5. Como foi feita esta declaração", "6. Contacto"], "acessibilidade");
   return (
     <Pagina>
       <div className="pagina-texto">
@@ -53,14 +53,14 @@ export default function Acessibilidade() {
         </section>
 
         <section>
-          <h2>3. O que o site faz</h2>
+          <h2>3. Medidas adotadas</h2>
           <ul>
             <li>Todas as páginas podem ser percorridas com o teclado, com o foco sempre visível, e têm uma ligação para saltar diretamente para o conteúdo.</li>
             <li>Os gráficos dos indicadores têm uma descrição do que mostram e a tabela com os valores; os mapas têm, em regra, a mesma informação em listas ao lado ou por baixo.</li>
             <li>As cores de texto e de fundo foram escolhidas com contraste suficiente, em modo claro e em modo escuro; nos indicadores, as subidas e as descidas não dependem só da cor: também têm setas e sinais.</li>
             <li>O texto acompanha o zoom do navegador e as páginas adaptam-{"⁠"}se a ecrãs pequenos.</li>
             <li>Os mapas que se aproximam e se arrastam têm botões para aproximar, afastar e ver o mapa todo: o gesto com dois dedos e o arrastar nunca são a única forma. Com o foco nesses botões, as teclas +, − e 0 e as setas também aproximam, afastam, repõem e deslocam o mapa.</li>
-            <li>Quem pede ao sistema para reduzir o movimento vê as páginas com as animações reduzidas ao mínimo.</li>
+            <li>As animações são reduzidas ao mínimo quando o sistema está configurado para reduzir o movimento.</li>
             <li>Os números usam o formato português (vírgula decimal e espaço fino entre milhares) e as datas são escritas por extenso.</li>
             <li>As páginas novas e as que mudam são verificadas com a ferramenta automática axe-core, em computador e em telemóvel, antes de serem publicadas.</li>
           </ul>
@@ -81,11 +81,11 @@ export default function Acessibilidade() {
             </li>
             <li>
               <strong>Imagens para partilhar</strong>: as imagens criadas pelos botões &ldquo;Partilhar&rdquo; seguem sem texto
-              alternativo, porque as aplicações para onde vão não o recebem. O título e a ligação para a página seguem com a
+              alternativo, porque as aplicações de destino não o recebem. O título e a ligação para a página seguem com a
               imagem quando a aplicação o permite, e a mesma informação está, em texto, na página do site.
             </li>
             <li>
-              <strong>Documentos de outras entidades</strong> (PDF e páginas das fontes oficiais), para onde o site leva: a sua
+              <strong>Documentos de outras entidades</strong> (PDF e páginas das fontes oficiais), para os quais o site tem ligações: a sua
               acessibilidade depende de quem os publica.
             </li>
           </ul>

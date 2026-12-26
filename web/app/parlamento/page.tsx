@@ -35,7 +35,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Parlamento: deputados, iniciativas e votações",
-  description: "A Assembleia da República na legislatura atual: o hemiciclo com os deputados de cada grupo parlamentar e de cada círculo, as iniciativas apresentadas e o voto de cada partido em cada votação em plenário.",
+  description: "Assembleia da República na legislatura atual: deputados de cada grupo parlamentar e círculo, iniciativas apresentadas e voto de cada partido em cada votação em plenário.",
   alternates: { canonical: "/parlamento" },
 };
 
@@ -74,7 +74,7 @@ function PictosSexo({ pessoas }: { pessoas: MembroPortal[] }) {
   );
 }
 
-/** O Governo em funções, como o Portal do Governo o apresenta. */
+/** Governo em funções, como o Portal do Governo o apresenta. */
 function Governo({ g }: { g: GovernoPortal }) {
   const pm = g.membros.find((m) => m.tipo === "pm");
   const ministros = g.membros.filter((m) => m.tipo === "ministro").sort((a, b) => pastaDe(a.cargo).localeCompare(pastaDe(b.cargo), "pt"));
@@ -172,7 +172,7 @@ const CARGOS_MESA = [
   { cargo: "Vice-Secretário", plural: "Vice-secretários" },
 ];
 
-/** A Mesa da Assembleia: o Presidente da Assembleia da República e quem o acompanha na direção dos trabalhos. */
+/** Mesa da Assembleia: o Presidente da Assembleia da República e quem o acompanha na direção dos trabalhos. */
 function Mesa({ deputados, nomes }: { deputados: DadosParlamento["lista_deputados"]; nomes: Record<string, string> }) {
   const par = deputados.find((x) => x.cargo === "Presidente");
   const grupos = CARGOS_MESA.map((c) => ({ ...c, lista: deputados.filter((x) => x.cargo === c.cargo) })).filter((c) => c.lista.length);
@@ -260,10 +260,7 @@ export default function Parlamento() {
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="parlamento" tamanho={72} classe="tema-icone" />
           <h1>Parlamento</h1>
-          <p className="tema-resumo">
-            A Assembleia da República na {d.legislatura.sigla} Legislatura, desde {dataExtensa(d.legislatura.inicio)}: quem lá está, o que
-            se propõe e como vota cada grupo.
-          </p>
+          <p className="tema-resumo">Assembleia da República na {d.legislatura.sigla} Legislatura, desde {dataExtensa(d.legislatura.inicio)}: deputados, iniciativas e votação de cada grupo parlamentar.</p>
           <p className="parlamento-nota">Dados abertos da Assembleia da República, atualizados a {dataHora(d.atualizado)}.</p>
         </header>
         <AvisoParagem partes={["votacoes", "agenda", "comissoes", "escrutinio", "perfil"]} />
@@ -273,7 +270,7 @@ export default function Parlamento() {
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="p-numeros">
-          <TituloSeccao id="p-numeros">A legislatura em números</TituloSeccao>
+          <TituloSeccao id="p-numeros">Resumo da legislatura</TituloSeccao>
           <dl className="parlamento-numeros">
             <div>
               <dt><Pictograma nome="iniciativas" />Iniciativas</dt>
@@ -309,13 +306,12 @@ export default function Parlamento() {
             <Info sobre="as votações">
               Cada iniciativa votada em plenário, com o resultado e o sentido de voto de cada grupo parlamentar, tal como a Assembleia o
               regista. Quando parte de um grupo vota de outra forma, aparece o número desses deputados (por exemplo, «6 do PSD»). O
-              hemiciclo pequeno de cada votação abre o hemiciclo inteiro, deputado a deputado.
+              hemiciclo pequeno de cada votação abre o hemiciclo completo, com o voto de cada deputado.
             </Info>
           </TituloSeccao>
           {todas.length > 0 && (
             <p className="parlamento-nota votacoes-ultima">
-              Última votação nos dados abertos da Assembleia: {dataExtensa(todas.reduce((a, b) => (b.data > a ? b.data : a), todas[0].data))}. A
-              Assembleia junta os resultados alguns dias depois de cada sessão.
+              Última votação nos dados abertos da Assembleia: {dataExtensa(todas.reduce((a, b) => (b.data > a ? b.data : a), todas[0].data))}. A Assembleia publica os resultados alguns dias depois de cada sessão.
             </p>
           )}
           <Votacoes iniciais={todas.slice(0, 40)} total={todas.length} grupos={grupos} deputados={deputados} />
@@ -323,16 +319,16 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-dias">
           <TituloSeccao id="p-dias">
-            O plenário, dia a dia
-            <Info sobre="os quadrados"><Ler>Cada coluna é um dia de votações e cada quadradinho é uma votação: para cima, a verde, as aprovadas; para baixo, a vermelho, as rejeitadas. Toque num dia para ver o que se votou.</Ler>Um quadrado por votação, no dia em que se votou: para cima as aprovadas, para baixo as rejeitadas. Os dias sem votações não aparecem.</Info>
+            Votações por dia
+            <Info sobre="os quadrados"><Ler>Cada coluna é um dia de votações e cada quadrado é uma votação: para cima, a verde, as aprovadas; para baixo, a vermelho, as rejeitadas. Toque num dia para ver as votações.</Ler>Os dias sem votações não estão representados.</Info>
           </TituloSeccao>
           <DiasPlenario dias={diasDeVotacao(d)} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="p-analise">
           <TituloSeccao id="p-analise">
-            O que as votações dizem
-            <Info sobre="esta análise">Frases escritas automaticamente a partir dos registos da Assembleia, com as mesmas regras para todos os partidos.</Info>
+            Principais resultados
+            <Info sobre="esta análise">Textos gerados automaticamente a partir dos registos da Assembleia, com as mesmas regras para todos os partidos.</Info>
           </TituloSeccao>
           <Analise itens={analiseParlamento(d)} />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
@@ -340,8 +336,8 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-triangulo">
           <TituloSeccao id="p-triangulo">
-            O triângulo do voto
-            <Info sobre="o triângulo"><Ler>Cada canto é uma forma de votar: a favor, contra ou abstenção. Quanto mais perto está um partido de um canto, mais vezes votou assim. As barras ao lado dão a percentagem de cada um.</Ler>Um partido que votasse sempre a favor estaria no canto direito; sempre contra, no esquerdo; sempre com abstenção, em cima. Contam as votações em plenário em que votou como grupo; as unanimidades contam como votos a favor. Quando dois partidos ficam quase no mesmo sítio, os símbolos afastam-se e um traço liga cada um ao seu lugar exato. Só entram os partidos com dez votações ou mais.</Info>
+            Sentido de voto de cada partido
+            <Info sobre="o triângulo"><Ler>Cada canto é uma forma de votar: a favor, contra ou abstenção. Quanto mais próximo está um partido de um canto, mais frequente foi esse sentido de voto. As barras indicam a percentagem.</Ler>Um partido que votasse sempre a favor estaria no canto direito; sempre contra, no esquerdo; sempre com abstenção, em cima. São consideradas as votações em plenário em que votou como grupo; as unanimidades contam como votos a favor. Quando dois partidos têm posições quase iguais, os símbolos são afastados e um traço indica a posição exata. Inclui apenas os partidos com dez votações ou mais.</Info>
           </TituloSeccao>
           <Triangulo partidos={partidosDaAR} por={desenho.por} autores={[{ valor: "todos", rotulo: "Todos os autores" }, { valor: "Governo", rotulo: "Governo" }, ...partidosDaAR.map((p) => ({ valor: p.sigla, rotulo: p.nome }))]} />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
@@ -349,8 +345,8 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-orbita">
           <TituloSeccao id="p-orbita">
-            Quem vota com quem
-            <Info sobre="a distância"><Ler>O partido escolhido está no centro. Quanto mais perto dele está outro partido, mais vezes votaram da mesma forma. A percentagem é essa parte das votações. Toque noutro partido para o pôr no centro.</Ler>Para cada par de partidos, a parte das votações em que os dois votaram e o fizeram da mesma forma (a favor, contra ou abstenção). As votações por unanimidade ficam de fora, porque nelas todos votam igual. Quanto mais perto do centro, mais vezes votaram como o partido do centro. O ângulo não tem significado.</Info>
+            Votos iguais entre partidos
+            <Info sobre="a distância"><Ler>O partido escolhido está no centro. Quanto mais próximo está outro partido, maior a percentagem de votações em que os dois votaram da mesma forma. Toque noutro partido para o colocar no centro.</Ler>São consideradas as votações em que os dois partidos votaram a favor, contra ou se abstiveram, sem as votações por unanimidade. O ângulo não tem significado.</Info>
           </TituloSeccao>
           <Orbita partidos={partidosDaAR} iguais={desenho.iguais} inicial={[...partidosDaAR].sort((a, b) => b.lugares - a.lugares)[0].sigla} />
           <p className="parlamento-nota">Fonte: Assembleia da República, dados abertos.</p>
@@ -358,11 +354,10 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-mesa">
           <TituloSeccao id="p-mesa">
-            A Mesa da Assembleia
+            Mesa da Assembleia
             <Info sobre="a Mesa">
               O Presidente da Assembleia da República, eleito pelos deputados, dirige os trabalhos com a Mesa: vice-presidentes,
-              secretários e vice-secretários, de vários grupos parlamentares. É também quem substitui o Presidente da República, se for
-              preciso.
+              secretários e vice-secretários, de vários grupos parlamentares. Substitui também o Presidente da República em caso de ausência ou impedimento.
             </Info>
           </TituloSeccao>
           <Mesa deputados={deputados} nomes={Object.fromEntries(d.grupos.map((g) => [g.sigla, g.nome]))} />
@@ -370,14 +365,14 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-grupos">
           <TituloSeccao id="p-grupos">
-            Os grupos parlamentares
-            <Info sobre="as contas por grupo"><Ler>Cada linha é um partido. As três percentagens dizem como votou: a favor, abstenção e contra.</Ler>Iniciativas: as de que o grupo é autor, sozinho ou com outros, e quantas foram aprovadas na última votação em plenário.
-              Como votou: a parte das {n(resumo.votacoes)} votações em que o grupo votou a favor, se absteve ou votou contra (as
+            Grupos parlamentares
+            <Info sobre="as contas por grupo"><Ler>Cada linha é um partido. As três percentagens são os sentidos de voto: a favor, abstenção e contra.</Ler>Iniciativas: aquelas de que o grupo é autor, sozinho ou com outros, e quantas foram aprovadas na última votação em plenário.
+              Sentido de voto: percentagem das {n(resumo.votacoes)} votações em que o grupo votou a favor, se absteve ou votou contra (as
               votações por unanimidade contam como votos a favor dos grupos presentes).
             </Info>
           </TituloSeccao>
           <p className="gt-legenda-movel" aria-hidden="true">
-            Como votou: <VotoIcone sentido="favor" tamanho={14} comTexto /> <VotoIcone sentido="abstencao" tamanho={14} comTexto /> <VotoIcone sentido="contra" tamanho={14} comTexto />
+            Sentido de voto: <VotoIcone sentido="favor" tamanho={14} comTexto /> <VotoIcone sentido="abstencao" tamanho={14} comTexto /> <VotoIcone sentido="contra" tamanho={14} comTexto />
           </p>
           <div className="gt-caixa">
             <table className="gt">
@@ -388,7 +383,7 @@ export default function Parlamento() {
                   <th scope="col" className="gt-col-num">Iniciativas</th>
                   <th scope="col" className="gt-col-voto">
                     <span className="gt-legenda">
-                      Como votou
+                      Sentido de voto
                       <span><VotoIcone sentido="favor" tamanho={14} /><VotoIcone sentido="abstencao" tamanho={14} /><VotoIcone sentido="contra" tamanho={14} /></span>
                     </span>
                   </th>
@@ -432,14 +427,14 @@ export default function Parlamento() {
               </tbody>
             </table>
           </div>
-          <p className="parlamento-nota">Cada partido tem a sua página, com quem vota, o destino das suas propostas, os deputados e a história eleitoral: {partidosDaAR.map((p, i) => <span key={p.sigla}>{i > 0 && ", "}<Link href={`/parlamento/${p.slug}`}>{p.nome}</Link></span>)}.</p>
+          <p className="parlamento-nota">Páginas de cada partido, com as votações, as propostas, os deputados e os resultados eleitorais: {partidosDaAR.map((p, i) => <span key={p.sigla}>{i > 0 && ", "}<Link href={`/parlamento/${p.slug}`}>{p.nome}</Link></span>)}.</p>
         </section>
 
         {perfil && (
           <section className="parlamento-seccao" aria-labelledby="p-perfil">
             <TituloSeccao id="p-perfil">
-              Quem são os deputados
-              <Info sobre="os deputados"><Ler>Cada figura é um deputado: as cor de vinho são mulheres e as azuis homens. As barras das idades e dos estudos têm as mulheres à esquerda e os homens à direita. Nas profissões, cada figura volta a ser um deputado.</Ler>Totais do registo biográfico que a Assembleia publica para cada deputado em funções: o sexo, a idade a{" "}
+              Perfil dos deputados
+              <Info sobre="os deputados"><Ler>Cada figura é um deputado: a cor de vinho para as mulheres e a azul para os homens. As barras das idades e das habilitações têm as mulheres à esquerda e os homens à direita.</Ler>Totais do registo biográfico que a Assembleia publica para cada deputado em funções: o sexo, a idade a{" "}
                 {dataExtensa(perfil.data_referencia)}, a habilitação mais alta concluída, a profissão declarada (as formas feminina e
                 masculina contam juntas) e as legislaturas em que já foi deputado. Sem informação: o deputado não declarou habilitações.
               </Info>
@@ -464,12 +459,11 @@ export default function Parlamento() {
               ],
             }}
           >
-            Quem vota a favor de quem
-            <Info sobre="esta conta"><Ler>Cada linha é o partido que vota e cada coluna é quem fez a proposta. O número é a percentagem de vezes que votou a favor: quanto mais escuro o quadrado, mais apoio. Lê‑se assim: a linha do PS com a coluna do PCP diz quantas propostas do PCP o PS aprovou.</Ler>
-              Para cada grupo (nas linhas) e cada autor de propostas (nas colunas), contam-se as votações em plenário das iniciativas
-              desse autor em que o grupo votou como grupo. A percentagem é a parte dessas votações em que votou a favor. As votações por
-              unanimidade contam como votos a favor; as iniciativas com vários autores contam para cada um deles. Com menos de 10 votações,
-              não se mostra a percentagem.
+            Votos a favor das propostas de cada partido
+            <Info sobre="esta conta"><Ler>Cada linha é o partido que vota e cada coluna é o autor da proposta. O número é a percentagem de votos a favor: quanto mais escuro o quadrado, maior a percentagem. Por exemplo, a linha do PS com a coluna do PCP mostra a percentagem de propostas do PCP em que o PS votou a favor.</Ler>
+              Para cada grupo (nas linhas) e cada autor de propostas (nas colunas), são consideradas as votações em plenário das iniciativas
+              desse autor em que o grupo votou como grupo.  As votações por
+              unanimidade contam como votos a favor; as iniciativas com vários autores são contadas em cada um deles. Com menos de 10 votações, a percentagem não é apresentada.
             </Info>
           </TituloSeccao>
           <p className="parlamento-nota mz-nota">
@@ -519,10 +513,10 @@ export default function Parlamento() {
         {gov && (
           <section className="parlamento-seccao" aria-labelledby="p-governo">
             <TituloSeccao id="p-governo">
-              O Governo
+              Governo
               <Info sobre="o Governo">
                 A composição do Governo, as datas e as fotografias são do <a href={gov.url} rel="noopener">Portal do Governo</a>; os
-                secretários de Estado aparecem com o ministério onde o portal os coloca.
+                secretários de Estado estão no ministério indicado no portal.
               </Info>
             </TituloSeccao>
             <Governo g={gov} />
@@ -532,10 +526,9 @@ export default function Parlamento() {
         {escrutinio && (
           <section className="parlamento-seccao" aria-labelledby="p-perguntas">
             <TituloSeccao id="p-perguntas">
-              O Governo responde?
-              <Info sobre="as perguntas ao Governo"><Ler>Cada anel é um ministério e a volta toda são as perguntas que recebeu. Verde escuro são as respondidas a tempo, verde claro as respondidas fora do prazo e vermelho as que passaram do prazo sem resposta. O número do meio é a parte respondida a tempo. Em baixo, o tamanho do círculo são as perguntas que cada partido fez.</Ler>Os deputados fazem perguntas escritas ao Governo; o Regimento da Assembleia diz que a resposta não deve exceder{" "}
-                {escrutinio.perguntas.prazo} dias, e o prazo pode ser prorrogado. Contam as perguntas desta legislatura e a primeira
-                resposta que a Assembleia registou; as retiradas ficam de fora.
+              Respostas do Governo às perguntas dos deputados
+              <Info sobre="as perguntas ao Governo"><Ler>Cada anel é um ministério e representa as perguntas recebidas: verde escuro para as respondidas no prazo, verde claro para as respondidas fora do prazo e vermelho para as que têm o prazo ultrapassado sem resposta. O número no centro é a percentagem respondida no prazo. Nos círculos seguintes, o tamanho é o número de perguntas de cada partido.</Ler>Lista de deputados fazem perguntas escritas ao Governo; o Regimento da Assembleia determina que a resposta não deve exceder{" "}
+                {escrutinio.perguntas.prazo} dias, e o prazo pode ser prorrogado. São consideradas as perguntas desta legislatura e a primeira resposta registada pela Assembleia, sem as perguntas retiradas.
               </Info>
             </TituloSeccao>
             <p className="perfil-total"><b>{n(escrutinio.perguntas.total)}</b> perguntas dos deputados ao Governo nesta legislatura.</p>
@@ -547,7 +540,7 @@ export default function Parlamento() {
           <section className="parlamento-seccao" aria-labelledby="p-peticoes">
             <TituloSeccao id="p-peticoes">
               Petições
-              <Info sobre="as petições"><Ler>A barra junta as petições pelo número de assinaturas, porque é isso que decide onde são discutidas. Na lista, quanto maior o círculo, mais assinaturas.</Ler>Qualquer pessoa pode apresentar uma petição à Assembleia. Pela lei do direito de petição, as que têm mais de 7500 assinaturas
+              <Info sobre="as petições"><Ler>A barra agrupa as petições pelo número de assinaturas, que determina onde são discutidas. Na lista, quanto maior o círculo, mais assinaturas.</Ler>Qualquer pessoa pode apresentar uma petição à Assembleia. Pela lei do direito de petição, as que têm mais de 7500 assinaturas
                 são debatidas no plenário e as que têm entre 2501 e 7500 são debatidas na comissão.
               </Info>
             </TituloSeccao>
@@ -557,7 +550,7 @@ export default function Parlamento() {
 
         <section className="parlamento-seccao" aria-labelledby="p-deputados">
           <TituloSeccao id="p-deputados">
-            Os deputados
+            Lista de deputados
           </TituloSeccao>
           <Deputados lista={deputados} circulos={circulos} grupos={grupos} />
         </section>

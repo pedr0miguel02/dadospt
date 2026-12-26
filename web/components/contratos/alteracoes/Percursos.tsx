@@ -13,7 +13,7 @@ import { euros, percentagem } from "@/lib/euros";
 import { urlBase } from "@/lib/lupaTipos";
 import type { NomeRecente } from "@/lib/recentesTipos";
 
-const LISTAS = [{ valor: "maiores", rotulo: "Mais euros" }, { valor: "vezes", rotulo: "Maior subida em %" }, { valor: "seguidas", rotulo: "Mais vezes alterados" }];
+const LISTAS = [{ valor: "maiores", rotulo: "Maior aumento em euros" }, { valor: "vezes", rotulo: "Maior subida em %" }, { valor: "seguidas", rotulo: "Mais vezes alterados" }];
 const DATA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 const dia = (d: string) => DATA.format(new Date(`${d}T12:00:00Z`)).replace(/ de /g, " ").replace(".", "");
 const n = (x: number) => x.toLocaleString("pt-PT");
@@ -21,7 +21,7 @@ export const nomeDaEmpresa = (m: number, nomes: NomeRecente[]) => (m >= 0 ? nome
 
 function Caminho({ c, nomes, ate }: { c: ContratoAlterado; nomes: NomeRecente[]; ate: string }) {
   const [passa, setPassa] = useState<number | null>(null);
-  const L = 640, A = 300, e = 96, b = 30, t = 22;
+  const L = 640, A = 300, e = 112, b = 30, t = 22;
   const p = c[10];
   const ms = p.map((x) => Date.parse(x[0]));
   const [de, a] = [Math.min(...ms), Math.max(Date.parse(ate), ...ms)];
@@ -41,7 +41,7 @@ function Caminho({ c, nomes, ate }: { c: ContratoAlterado; nomes: NomeRecente[];
     <div className="pc">
       <p className="pc-titulo"><a href={urlBase(c[0])} rel="noopener">{c[3] || "Sem descrição"}</a></p>
       <p className="pc-quem">{nomes[c[1]][1]}, com {nomeDaEmpresa(c[2], nomes)}</p>
-      <p className="pc-leitura" aria-live="polite"><b>{euros(q[1])}</b> {i === 0 ? <>quando foi assinado, a {dia(q[0])}</> : <>depois da {i}.ª alteração, a {dia(q[0])}: {q[1] === p[0][1] ? "o mesmo que no início" : <>{q[1] > p[0][1] ? "+" : "−"}{percentagem(Math.abs(q[1] / p[0][1] - 1) * 100)} do que no início</>}</>}{q[2] !== null && <>, prazo de {n(q[2])} dias</>}</p>
+      <p className="pc-leitura" aria-live="polite"><b>{euros(q[1])}</b> {i === 0 ? <>na assinatura, a {dia(q[0])}</> : <>depois da {i}.ª alteração, a {dia(q[0])}: {q[1] === p[0][1] ? "igual ao inicial" : <>{q[1] > p[0][1] ? "+" : "−"}{percentagem(Math.abs(q[1] / p[0][1] - 1) * 100)} do que o inicial</>}</>}{q[2] !== null && <>, prazo de {n(q[2])} dias</>}</p>
       <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`O preço do contrato ao longo do tempo: de ${euros(p[0][1])} para ${euros(p.at(-1)![1])}, em ${n(p.length - 1)} alterações.`} onPointerLeave={() => setPassa(null)} onPointerMove={(ev) => { const r = ev.currentTarget.getBoundingClientRect(); const v = ((ev.clientX - r.left) / r.width) * L; let m = 0; ms.forEach((k, j) => { if (x(k) <= v + 4) m = j; }); setPassa(m); }}>
         {[0, ...marcas].map((v) => <g key={v}><line x1={e} x2={L} y1={y(v)} y2={y(v)} className="dac-grelha" /><text x={e - 8} y={y(v) + 4} textAnchor="end" className="dac-eixo">{v === 0 ? "0" : euros(v)}</text></g>)}
         {anos.length > 1 && anos.filter((_, k) => k % salto === 0).map((v) => <text key={v} x={x(Date.UTC(v, 0, 1))} y={A - 8} textAnchor="middle" className="dac-eixo">{v}</text>)}
@@ -85,7 +85,7 @@ export function Percursos({ listas, nomes, ate }: { listas: Record<string, Contr
         </ul>
         <div className="pcs-lado">
           <Caminho key={c[0]} c={c} nomes={nomes} ate={ate} />
-          <ul className="pcs-legenda"><li><i className="dentro" />Preço quando foi assinado</li><li><i className="fora" />Preço de agora</li></ul>
+          <ul className="pcs-legenda"><li><i className="dentro" />Preço na assinatura</li><li><i className="fora" />Preço atual</li></ul>
         </div>
       </div>
     </div>

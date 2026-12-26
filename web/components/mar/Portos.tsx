@@ -25,7 +25,7 @@ export function Portos({ portos, anos, especies, portugal }: { portos: Porto[]; 
     </svg>); };
   return (
     <section className="oce-seccao" aria-labelledby="oce-portos">
-      <TituloSeccao id="oce-portos">Porto a porto<Info sobre="os portos"><Ler>Cada círculo é um porto e o tamanho é o peixe que lá se descarregou. Escolha um porto para ver as espécies que mais lá chegam e como mudou desde 1995.</Ler>O que se descarregou em cada porto em {anos[u]}. O INE soma no mesmo nome os portos mais pequenos à volta; nas ilhas, dá um valor por ilha. O peixe pode ter sido pescado longe do porto onde se vende.</Info></TituloSeccao>
+      <TituloSeccao id="oce-portos">Pescado em cada porto<Info sobre="os portos"><Ler>Cada círculo é um porto e o tamanho é proporcional ao pescado descarregado. Escolha um porto para ver as principais espécies e a evolução desde 1995.</Ler>Pescado descarregado em cada porto em {anos[u]}. O INE agrega os portos mais pequenos próximos; nas ilhas, publica um valor por ilha. O peixe pode ter sido pescado longe do porto onde é vendido.</Info></TituloSeccao>
       <Seletor legenda="Medir em" valor={m} onMudar={(v) => setM(v as "t" | "e")} opcoes={[{ valor: "t", rotulo: "Toneladas" }, { valor: "e", rotulo: "Euros" }]} />
       <div className="oce-portos">
         <div className="oce-portos-mapa"><div className="oce-ilhas">{mapa("acores", 300)}{mapa("madeira", 170)}</div>{mapa("continente", 330)}</div>

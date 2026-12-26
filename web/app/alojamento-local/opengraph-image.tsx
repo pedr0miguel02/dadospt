@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Turismo", titulo: "Alojamento local", subtitulo: "As casas registadas para turistas, concelho a concelho e freguesia a freguesia." });
+  return cartao({ rotulo: "Turismo", titulo: "Alojamento local", subtitulo: "Alojamentos registados, por concelho e freguesia." });
 }

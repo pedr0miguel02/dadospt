@@ -1,6 +1,6 @@
 "use client";
 
-/** A compensação no fim do contrato: cada período da lei é um degrau, e a área dos degraus são os dias de salário a receber. */
+/** Compensação no fim do contrato: cada período da lei é um degrau, e a área dos degraus são os dias de salário a receber. */
 import { useMemo, useState } from "react";
 
 import { Seletor } from "../Seletor";
@@ -38,15 +38,15 @@ export function SimuladorFimContrato({ hoje }: { hoje: string }) {
 
   return (
     <div className="sim-painel">
-      <div className="sim-painel-cabeca"><h2>A compensação</h2><p>Quando é a empresa a terminar o contrato por razões suas, ou quando um contrato a termo acaba.</p></div>
+      <div className="sim-painel-cabeca"><h2>Compensação</h2><p>Aplica-se quando a empresa termina o contrato por motivos próprios ou quando um contrato a termo não é renovado.</p></div>
       <div className="sim-campos">
-        <Seletor legenda="Como acaba o contrato" valor={tipo} onMudar={mudarTipo} opcoes={[{ valor: "coletivo", rotulo: "Despedimento pela empresa" }, { valor: "termo", rotulo: "Fim de um contrato a termo" }]}
-          info="«Despedimento pela empresa» abrange o despedimento coletivo, a extinção do posto de trabalho e a inadaptação. No contrato a termo só há compensação se for a empresa a não o renovar. Quem se despede, ou é despedido com justa causa, não a recebe." />
+        <Seletor legenda="Motivo do fim do contrato" valor={tipo} onMudar={mudarTipo} opcoes={[{ valor: "coletivo", rotulo: "Despedimento pela empresa" }, { valor: "termo", rotulo: "Fim de um contrato a termo" }]}
+          info="«Despedimento pela empresa» abrange o despedimento coletivo, a extinção do posto de trabalho e a inadaptação. No contrato a termo só há compensação se for a empresa a não o renovar. Em caso de demissão do trabalhador ou de despedimento com justa causa, não há compensação." />
         <div className="smt-datas">
           <label className="sim-campo"><span className="sim-rotulo">Início do contrato</span><span className="sim-valor"><input type="date" value={inicio} max={fim} min="1960-01-01" onChange={(e) => setInicio(e.target.value)} /></span></label>
           <label className="sim-campo"><span className="sim-rotulo">Último dia de trabalho</span><span className="sim-valor"><input type="date" value={fim} min={inicio} onChange={(e) => setFim(e.target.value)} /></span></label>
         </div>
-        <CampoValor rotulo="Retribuição base e diuturnidades, por mês" valor={salario} onMudar={setSalario} unidade="€" maximo={50_000} info="Só conta a retribuição base e as diuturnidades. O subsídio de alimentação, as comissões e os prémios ficam de fora." />
+        <CampoValor rotulo="Retribuição base e diuturnidades, por mês" valor={salario} onMudar={setSalario} unidade="€" maximo={50_000} info="São consideradas apenas a retribuição base e as diuturnidades. O subsídio de alimentação, as comissões e os prémios não estão incluídos." />
         <p className="sim-ajuda">Além da compensação, a empresa tem de pagar os dias trabalhados, as férias por gozar e as partes dos subsídios de férias e de Natal.</p>
       </div>
       <div className="sim-resultado" aria-live="polite">
@@ -55,7 +55,7 @@ export function SimuladorFimContrato({ hoje }: { hoje: string }) {
           <div>
             <p className="sim-rotulo">Compensação</p>
             <p className="sim-grande"><span className="numero">{numero(animado, 2)}</span><span className="unidade">€</span></p>
-            <p className="sim-grande-nota">{numero(r.valor / (salario || 1), 1)} meses de salário por {duracao(r.anos)} de contrato.{r.limite === "maximo" && " A soma dos períodos era maior, mas a lei fixa o máximo em 12 salários."}{r.limite === "minimo" && " Nos contratos anteriores a outubro de 2013, o mínimo são três salários."}</p>
+            <p className="sim-grande-nota">{numero(r.valor / (salario || 1), 1)} meses de salário por {duracao(r.anos)} de contrato.{r.limite === "maximo" && " A soma dos períodos era maior, mas a lei fixa o máximo em 12 salários."}{r.limite === "minimo" && " Nos contratos anteriores a outubro de 2013, o mínimo é de três salários."}</p>
           </div>
           <ul className="smt-regras">
             {r.trocos.map((t) => <li key={t.de}><span>{t.nome}<small>{t.dias} dias por ano, {duracao(t.anos)}</small></span><strong>{euros(t.valor)}</strong></li>)}
@@ -65,7 +65,7 @@ export function SimuladorFimContrato({ hoje }: { hoje: string }) {
       </div>
       {r && (
           <figure className="smt-degraus smt-largo" ref={caixa}>
-            <figcaption>Dias de salário por cada ano de contrato. A área de cada bloco é o que esse período vale.<ComoLer>A lei mudou ao longo dos anos e cada bloco é um período com a sua regra. A largura é o tempo de contrato nesse período e a altura os dias de salário por cada ano. Um bloco baixo e largo pode valer mais do que um alto e estreito.</ComoLer></figcaption>
+            <figcaption>Dias de salário por cada ano de contrato. A área de cada bloco é proporcional à compensação desse período.<ComoLer>A lei mudou ao longo dos anos e cada bloco é um período com a sua regra. A largura é o tempo de contrato nesse período e a altura os dias de salário por cada ano. A área é a compensação correspondente a esse período.</ComoLer></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="img" aria-label={degraus.map((d) => `${d.nome}: ${d.dias} dias por ano, ${euros(d.valor)}`).join("; ")}>
               {degraus.map((d, i) => {
                 const h = (d.dias / max) * (B - 26);

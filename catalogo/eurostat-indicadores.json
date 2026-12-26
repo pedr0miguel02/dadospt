@@ -80,14 +80,14 @@
    "assunto": "Emissões e clima",
    "polaridade": "menos_melhor",
    "casas": 0,
-   "explicacao": "Gases com efeito de estufa emitidos pelas empresas e outras atividades produtivas, por habitante, em quilos de CO₂ equivalente. Não inclui as emissões das famílias (aquecimento das casas e carros particulares)."
+   "explicacao": "Gases com efeito de estufa emitidos pelas empresas e outras atividades produtivas, por habitante, em quilos de CO₂ equivalente. Não inclui as emissões das famílias (aquecimento das casas e automóveis particulares)."
   },
   "cei_gsr030": {
    "tabela": "cei_gsr030",
    "nome": "Dependência das importações de materiais",
    "tema": "energia-e-ambiente",
    "assunto": "Economia circular",
-   "explicacao": "Parte dos materiais usados na economia (minerais, metais, combustíveis fósseis, biomassa) que vem de importações. Quanto mais alta, mais a economia depende de materiais de outros países."
+   "explicacao": "Percentagem dos materiais usados na economia (minerais, metais, combustíveis fósseis, biomassa) que é importada. Um valor mais alto indica maior dependência de materiais de outros países."
   },
   "cei_pc030": {
    "tabela": "cei_pc030",
@@ -147,7 +147,7 @@
    "tema": "energia-e-ambiente",
    "assunto": "Economia circular",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte dos materiais usados na economia que vem de materiais reciclados e reaproveitados. É a medida europeia da economia circular."
+   "explicacao": "Percentagem dos materiais usados na economia que é obtida por reciclagem ou reaproveitamento. É a medida europeia da economia circular."
   },
   "cei_wm020": {
    "tabela": "cei_wm020",
@@ -155,7 +155,7 @@
    "tema": "energia-e-ambiente",
    "assunto": "Resíduos",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte dos resíduos de embalagens que é reciclada, por tipo de embalagem (papel e cartão, plástico, vidro, metal, madeira)."
+   "explicacao": "Percentagem dos resíduos de embalagens que é reciclada, por tipo de embalagem (papel e cartão, plástico, vidro, metal, madeira)."
   },
   "ilc_di01": {
    "nome": "Limites do rendimento por decil",
@@ -198,7 +198,7 @@
    },
    "grupo": "risco-de-pobreza-por-grupo",
    "rotulo_grupo": "Idosos",
-   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+   "explicacao": "Percentagem das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
   },
   "ilc_pns6": {
    "tabela": "ilc_pns6",
@@ -211,7 +211,7 @@
    },
    "grupo": "risco-de-pobreza-por-grupo",
    "rotulo_grupo": "Pensionistas",
-   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+   "explicacao": "Percentagem das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
   },
   "namq_10_a10": {
    "nome": "Crescimento do valor acrescentado bruto por setor",
@@ -295,7 +295,7 @@
    "tema": "emprego-e-rendimentos",
    "assunto": "Pobreza e desigualdade económica",
    "polaridade": "menos_melhor",
-   "explicacao": "Parte da população em risco de pobreza (rendimento abaixo de 60 % do mediano), em privação material e social severa ou a viver em agregados com muito pouco trabalho. É o indicador de pobreza da estratégia europeia para 2030."
+   "explicacao": "Percentagem da população em risco de pobreza (rendimento abaixo de 60 % do mediano), em privação material e social severa ou a viver em agregados com muito pouco trabalho. É o indicador de pobreza da estratégia europeia para 2030."
   },
   "sdg_01_40": {
    "tabela": "sdg_01_40",
@@ -303,7 +303,7 @@
    "tema": "emprego-e-rendimentos",
    "assunto": "Pobreza e desigualdade económica",
    "polaridade": "menos_melhor",
-   "explicacao": "Parte das pessoas com menos de 65 anos que vive em agregados onde os adultos trabalharam menos de 20 % do tempo possível no ano anterior."
+   "explicacao": "Percentagem das pessoas com menos de 65 anos que vive em agregados onde os adultos trabalharam menos de 20 % do tempo possível no ano anterior."
   },
   "sdg_02_10": {
    "tabela": "sdg_02_10",
@@ -314,7 +314,7 @@
    "omissao": {
     "bmi": "BMI_GE30"
    },
-   "explicacao": "Parte da população adulta com obesidade (índice de massa corporal de 30 ou mais), pré-obesidade ou excesso de peso, segundo o inquérito europeu de saúde."
+   "explicacao": "Percentagem da população adulta com obesidade (índice de massa corporal de 30 ou mais), pré-obesidade ou excesso de peso, segundo o inquérito europeu de saúde."
   },
   "sdg_03_41": {
    "tabela": "sdg_03_41",
@@ -333,7 +333,7 @@
    "tema": "educacao",
    "assunto": "Resultados escolares",
    "polaridade": "menos_melhor",
-   "explicacao": "Parte dos alunos de 15 anos que não atinge o nível mínimo de competências em leitura, matemática ou ciências, no estudo PISA da OCDE."
+   "explicacao": "Percentagem dos alunos de 15 anos que não atinge o nível mínimo de competências em leitura, matemática ou ciências, no estudo PISA da OCDE."
   },
   "sdg_05_30": {
    "tabela": "sdg_05_30",
@@ -362,7 +362,7 @@
    "polaridade": "menos_melhor",
    "grupo": "problemas-da-habitacao",
    "rotulo_grupo": "Sem banho, duche nem sanita com autoclismo",
-   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+   "explicacao": "Percentagem da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
   },
   "sdg_07_10": {
    "tabela": "sdg_07_10",
@@ -397,7 +397,7 @@
    "tema": "transportes",
    "assunto": "Transportes terrestres",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte do transporte de mercadorias em terra que se faz por comboio ou por via navegável interior, e não por estrada."
+   "explicacao": "Percentagem do transporte de mercadorias em terra que se faz por comboio ou por via navegável interior, e não por estrada."
   },
   "sdg_10_30": {
    "tabela": "sdg_10_30",
@@ -409,12 +409,12 @@
   },
   "sdg_10_50": {
    "tabela": "sdg_10_50",
-   "nome": "Parte do rendimento dos 40% com menos rendimento",
+   "nome": "Percentagem do rendimento dos 40% com menos rendimento",
    "tema": "emprego-e-rendimentos",
    "assunto": "Pobreza e desigualdade económica",
    "polaridade": "mais_melhor",
    "unidade": "% do rendimento",
-   "explicacao": "Parte do rendimento total do país que fica com os 40 % da população com menos rendimento."
+   "explicacao": "Percentagem do rendimento total do país recebido pelos 40 % da população com menos rendimento."
   },
   "sdg_11_11": {
    "tabela": "sdg_11_11",
@@ -424,7 +424,7 @@
    "polaridade": "menos_melhor",
    "grupo": "problemas-da-habitacao",
    "rotulo_grupo": "Privação severa das condições da habitação",
-   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+   "explicacao": "Percentagem da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
   },
   "sdg_11_20": {
    "tabela": "sdg_11_20",
@@ -434,7 +434,7 @@
    "polaridade": "menos_melhor",
    "grupo": "problemas-da-habitacao",
    "rotulo_grupo": "Ruído dos vizinhos ou da rua",
-   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+   "explicacao": "Percentagem da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
   },
   "sdg_11_52": {
    "tabela": "sdg_11_52",
@@ -464,7 +464,7 @@
    "tema": "energia-e-ambiente",
    "assunto": "Natureza",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte das águas marinhas sob jurisdição do país classificada como área protegida."
+   "explicacao": "Percentagem das águas marinhas sob jurisdição do país classificada como área protegida."
   },
   "sdg_15_20": {
    "tabela": "sdg_15_20",
@@ -472,7 +472,7 @@
    "tema": "energia-e-ambiente",
    "assunto": "Natureza",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte do território terrestre classificada como área protegida (rede Natura 2000 e áreas nacionais)."
+   "explicacao": "Percentagem do território terrestre classificada como área protegida (rede Natura 2000 e áreas nacionais)."
   },
   "sdg_15_50": {
    "tabela": "sdg_15_50",
@@ -569,7 +569,7 @@
      "TOTAL"
     ]
    },
-   "explicacao": "Parte da despesa de consumo das famílias em cada finalidade (alimentação, habitação, transportes…)."
+   "explicacao": "Percentagem da despesa de consumo das famílias em cada finalidade (alimentação, habitação, transportes…)."
   },
   "teibs010": {
    "nome": "Indicador de sentimento económico",
@@ -637,7 +637,7 @@
    "desde": "2000-Q1",
    "unidade": "%",
    "casas": 1,
-   "explicacao": "Parte da capacidade de produção das fábricas que está a ser usada, segundo os inquéritos às empresas industriais."
+   "explicacao": "Percentagem da capacidade de produção das fábricas que está a ser usada, segundo os inquéritos às empresas industriais."
   },
   "teilm130": {
    "nome": "Variação do custo do trabalho",
@@ -726,7 +726,7 @@
     "unit": "PC"
    },
    "desde": "2000-Q1",
-   "explicacao": "Parte do valor acrescentado pelas empresas não financeiras que fica como excedente bruto de exploração, depois de pagos os salários."
+   "explicacao": "Percentagem do valor acrescentado pelas empresas não financeiras que fica como excedente bruto de exploração, depois de pagos os salários."
   },
   "ten00137": {
    "tabela": "ten00137",
@@ -742,7 +742,7 @@
    "tema": "emprego-e-rendimentos",
    "assunto": "Igualdade entre homens e mulheres",
    "polaridade": "menos_melhor",
-   "explicacao": "Diferença, em pontos percentuais, entre a parte das mulheres e a dos homens empregados que trabalham a tempo parcial."
+   "explicacao": "Diferença, em pontos percentuais, entre a percentagem de mulheres e a de homens empregados que trabalham a tempo parcial."
   },
   "tepsr_sp200": {
    "tabela": "tepsr_sp200",
@@ -758,7 +758,7 @@
    "tema": "educacao",
    "assunto": "Creche e pré-escolar",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte das crianças com menos de 3 anos que frequenta creche ou outra forma de acolhimento formal."
+   "explicacao": "Percentagem das crianças com menos de 3 anos que frequenta creche ou outra forma de acolhimento formal."
   },
   "tepsr_spi110": {
    "tabela": "tepsr_spi110",
@@ -768,7 +768,7 @@
    "polaridade": "menos_melhor",
    "grupo": "risco-de-pobreza-por-grupo",
    "rotulo_grupo": "Crianças",
-   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+   "explicacao": "Percentagem das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
   },
   "tepsr_spi120": {
    "tabela": "tepsr_spi120",
@@ -776,7 +776,7 @@
    "tema": "emprego-e-rendimentos",
    "assunto": "Pobreza e desigualdade económica",
    "polaridade": "menos_melhor",
-   "explicacao": "Parte das crianças com menos de 18 anos que vive em privação material e social severa: sem acesso a pelo menos 7 de 13 bens e atividades considerados básicos."
+   "explicacao": "Percentagem das crianças com menos de 18 anos que vive em privação material e social severa: sem acesso a pelo menos 7 de 13 bens e atividades considerados básicos."
   },
   "tepsr_wc230": {
    "tabela": "tepsr_wc230",
@@ -784,7 +784,7 @@
    "tema": "emprego-e-rendimentos",
    "assunto": "Emprego",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte dos trabalhadores com contrato a prazo num ano que passa a ter contrato sem termo no ano seguinte (média de três anos)."
+   "explicacao": "Percentagem dos trabalhadores com contrato a prazo num ano que passa a ter contrato sem termo no ano seguinte (média de três anos)."
   },
   "tesem040": {
    "tabela": "tesem040",
@@ -802,7 +802,7 @@
    "polaridade": "mais_melhor",
    "grupo": "emprego-por-grupo",
    "rotulo_grupo": "Dos 55 aos 64 anos",
-   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+   "explicacao": "Percentagem das pessoas de cada grupo que tem emprego."
   },
   "tesem070": {
    "tabela": "tesem070",
@@ -812,7 +812,7 @@
    "polaridade": "mais_melhor",
    "grupo": "emprego-por-grupo",
    "rotulo_grupo": "Jovens dos 20 aos 29 anos",
-   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+   "explicacao": "Percentagem das pessoas de cada grupo que tem emprego."
   },
   "tesem080": {
    "tabela": "tesem080",
@@ -822,7 +822,7 @@
    "polaridade": "mais_melhor",
    "grupo": "emprego-por-grupo",
    "rotulo_grupo": "Pessoas com baixa escolaridade",
-   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+   "explicacao": "Percentagem das pessoas de cada grupo que tem emprego."
   },
   "tesem090": {
    "tabela": "tesem090",
@@ -832,7 +832,7 @@
    "polaridade": "mais_melhor",
    "grupo": "emprego-por-grupo",
    "rotulo_grupo": "Estrangeiros de fora da UE",
-   "explicacao": "Parte das pessoas de cada grupo que tem emprego."
+   "explicacao": "Percentagem das pessoas de cada grupo que tem emprego."
   },
   "tesem170": {
    "tabela": "tesem170",
@@ -857,7 +857,7 @@
    "polaridade": "menos_melhor",
    "grupo": "risco-de-pobreza-por-grupo",
    "rotulo_grupo": "Desempregados",
-   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+   "explicacao": "Percentagem das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
   },
   "tesov092": {
    "tabela": "tesov092",
@@ -872,7 +872,7 @@
    "nome": "Risco de pobreza antes das transferências sociais",
    "tema": "emprego-e-rendimentos",
    "assunto": "Pobreza e desigualdade económica",
-   "explicacao": "Parte da população que estaria em risco de pobreza sem as prestações sociais (exceto pensões). Comparando com o risco de pobreza depois das transferências, vê-se o efeito dessas prestações."
+   "explicacao": "Percentagem da população que estaria em risco de pobreza sem as prestações sociais (exceto pensões). Comparando com o risco de pobreza depois das transferências, vê-se o efeito dessas prestações."
   },
   "tespm050": {
    "tabela": "tespm050",
@@ -890,7 +890,7 @@
    "polaridade": "mais_melhor",
    "unidade": "rácio",
    "casas": 2,
-   "explicacao": "Pensão mediana das pessoas dos 65 aos 74 anos dividida pelo rendimento do trabalho mediano das pessoas dos 50 aos 59 anos. Um valor de 0,6 quer dizer que a pensão típica é 60 % do salário típico antes da reforma."
+   "explicacao": "Pensão mediana das pessoas dos 65 aos 74 anos dividida pelo rendimento do trabalho mediano das pessoas dos 50 aos 59 anos. Um valor de 0,6 significa que a pensão mediana corresponde a 60 % do rendimento mediano do trabalho antes da reforma."
   },
   "tespn020": {
    "tabela": "tespn020",
@@ -914,7 +914,7 @@
    },
    "grupo": "problemas-da-habitacao",
    "rotulo_grupo": "Infiltrações ou humidade",
-   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+   "explicacao": "Percentagem da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
   },
   "tessi295": {
    "tabela": "tessi295",
@@ -924,7 +924,7 @@
    "polaridade": "menos_melhor",
    "grupo": "problemas-da-habitacao",
    "rotulo_grupo": "Casa demasiado escura",
-   "explicacao": "Parte da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
+   "explicacao": "Percentagem da população que vive numa casa com o problema escolhido, segundo o inquérito europeu às condições de vida."
   },
   "tet00003": {
    "tabela": "tet00003",
@@ -949,7 +949,7 @@
     "indic_et": "PC_EXP_EU"
    },
    "unidade": "%",
-   "explicacao": "Parte das exportações que vai para os outros países da União Europeia e parte das importações que vem deles."
+   "explicacao": "Percentagem das exportações com destino aos outros países da União Europeia e das importações com origem nesses países."
   },
   "tin00093": {
    "tabela": "tin00093",
@@ -957,7 +957,7 @@
    "tema": "ciencia-e-digital",
    "assunto": "Utilização da internet",
    "polaridade": "menos_melhor",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que nunca usou a internet."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que nunca usou a internet."
   },
   "tin00094": {
    "tabela": "tin00094",
@@ -966,7 +966,7 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Correio eletrónico",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00098": {
    "tabela": "tin00098",
@@ -975,7 +975,7 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Vender bens ou serviços",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00101": {
    "tabela": "tin00101",
@@ -984,7 +984,7 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Procurar informação sobre saúde",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00102": {
    "tabela": "tin00102",
@@ -993,7 +993,7 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Procurar emprego",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00103": {
    "tabela": "tin00103",
@@ -1002,7 +1002,7 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Fazer cursos",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00110": {
    "tabela": "tin00110",
@@ -1010,7 +1010,7 @@
    "tema": "ciencia-e-digital",
    "assunto": "Empresas e digital",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte do volume de negócios das empresas (com 10 ou mais pessoas) que vem de vendas feitas pela internet ou por trocas eletrónicas de dados."
+   "explicacao": "Percentagem do volume de negócios das empresas (com 10 ou mais pessoas) proveniente de vendas feitas pela internet ou por trocas eletrónicas de dados."
   },
   "tin00111": {
    "tabela": "tin00111",
@@ -1018,7 +1018,7 @@
    "tema": "ciencia-e-digital",
    "assunto": "Empresas e digital",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte das empresas com 10 ou mais pessoas que recebeu encomendas pela internet (pelo menos 1 % do volume de negócios)."
+   "explicacao": "Percentagem das empresas com 10 ou mais pessoas que recebeu encomendas pela internet (pelo menos 1 % do volume de negócios)."
   },
   "tin00127": {
    "tabela": "tin00127",
@@ -1027,7 +1027,7 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Redes sociais",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00129": {
    "tabela": "tin00129",
@@ -1036,14 +1036,14 @@
    "assunto": "Utilização da internet",
    "grupo": "internet-por-atividade",
    "rotulo_grupo": "Consultas públicas ou votações",
-   "explicacao": "Parte das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
+   "explicacao": "Percentagem das pessoas dos 16 aos 74 anos que usou a internet para cada atividade nos três meses anteriores ao inquérito."
   },
   "tin00186": {
    "tabela": "tin00186",
    "nome": "População que faz turismo",
    "tema": "turismo",
    "assunto": "Procura turística",
-   "explicacao": "Parte da população com 15 ou mais anos que fez pelo menos uma viagem turística por motivos pessoais no ano."
+   "explicacao": "Percentagem da população com 15 ou mais anos que fez pelo menos uma viagem turística por motivos pessoais no ano."
   },
   "tin00195": {
    "tabela": "tin00195",
@@ -1131,7 +1131,7 @@
    "omissao": {
     "spfunc": "OLD"
    },
-   "explicacao": "Parte das prestações sociais que vai para cada função: velhice, doença, invalidez, sobrevivência, família, desemprego, habitação e exclusão social."
+   "explicacao": "Percentagem das prestações sociais destinada a cada função: velhice, doença, invalidez, sobrevivência, família, desemprego, habitação e exclusão social."
   },
   "tps00119": {
    "tabela": "tps00119",
@@ -1231,7 +1231,7 @@
    "polaridade": "menos_melhor",
    "grupo": "risco-de-pobreza-por-grupo",
    "rotulo_grupo": "Por nível de escolaridade",
-   "explicacao": "Parte das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
+   "explicacao": "Percentagem das pessoas de cada grupo que vive com um rendimento abaixo do limiar de pobreza (60 % do rendimento mediano do país), depois das transferências sociais."
   },
   "tps00170": {
    "tabela": "tps00170",
@@ -1278,7 +1278,7 @@
    "tema": "educacao",
    "assunto": "Ensino superior",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte das mulheres entre os diplomados do ensino superior em ciências, tecnologia, engenharia e matemática."
+   "explicacao": "Percentagem de mulheres entre os diplomados do ensino superior em ciências, tecnologia, engenharia e matemática."
   },
   "tqoe1c2": {
    "tabela": "tqoe1c2",
@@ -1289,21 +1289,21 @@
    "omissao": {
     "age": "Y_GE15"
    },
-   "explicacao": "Parte das mulheres entre as pessoas em cargos de direção e chefia."
+   "explicacao": "Percentagem de mulheres entre as pessoas em cargos de direção e chefia."
   },
   "tqoe3a5": {
    "tabela": "tqoe3a5",
    "nome": "Pessoas com mais de um emprego",
    "tema": "emprego-e-rendimentos",
    "assunto": "Emprego",
-   "explicacao": "Parte das pessoas empregadas que tem mais de um emprego."
+   "explicacao": "Percentagem das pessoas empregadas que tem mais de um emprego."
   },
   "tqoe4a3": {
    "tabela": "tqoe4a3",
    "nome": "Trabalhadores por conta própria sem empregados",
    "tema": "emprego-e-rendimentos",
    "assunto": "Emprego",
-   "explicacao": "Parte das pessoas empregadas que trabalha por conta própria sem ter empregados."
+   "explicacao": "Percentagem das pessoas empregadas que trabalha por conta própria sem ter empregados."
   },
   "tsc00006": {
    "tabela": "tsc00006",
@@ -1311,7 +1311,7 @@
    "tema": "ciencia-e-digital",
    "assunto": "Ciência e tecnologia",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte das mulheres entre os investigadores, em equivalente a tempo completo."
+   "explicacao": "Percentagem de mulheres entre os investigadores, em equivalente a tempo completo."
   },
   "tsc00011": {
    "tabela": "tsc00011",
@@ -1319,7 +1319,7 @@
    "tema": "ciencia-e-digital",
    "assunto": "Ciência e tecnologia",
    "polaridade": "mais_melhor",
-   "explicacao": "Parte do emprego na indústria de alta e média-alta tecnologia e nos serviços intensivos em conhecimento."
+   "explicacao": "Percentagem do emprego na indústria de alta e média-alta tecnologia e nos serviços intensivos em conhecimento."
   },
   "ttr00005": {
    "tabela": "ttr00005",

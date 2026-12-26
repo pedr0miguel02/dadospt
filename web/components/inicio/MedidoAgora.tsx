@@ -11,7 +11,7 @@ export function MedidoAgora({ agora }: { agora: Medido }) {
   const a = useMedidoAgora(agora);
   return (
     <p className="prt-frase">
-      Às {HORA.format(new Date(a.hora))}h, o mais quente era {a.quente.nome}, com {numero(a.quente.valor, 1)}&nbsp;°C, e o mais frio {a.fria.nome}, com {numero(a.fria.valor, 1)}&nbsp;°C.
+      Às {HORA.format(new Date(a.hora))}h, a temperatura mais alta nas estações do IPMA era de {numero(a.quente.valor, 1)}&nbsp;°C ({a.quente.nome}) e a mais baixa, de {numero(a.fria.valor, 1)}&nbsp;°C ({a.fria.nome}).
     </p>
   );
 }

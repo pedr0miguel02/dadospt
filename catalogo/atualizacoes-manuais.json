@@ -1,0 +1,166 @@
+{
+ "nota": "O que nenhuma recolha automática consegue atualizar. A partir da data em «rever», o Resumo das falhas (.github/workflows/resumo-falhas.yml) abre uma issue com a linha. Depois de atualizar o ficheiro, muda-se a data para a próxima vez.",
+ "itens": [
+  {
+   "rever": "2026-12-26",
+   "que": "Jogo online: 3.º trimestre de 2026 (já publicado)",
+   "onde": "data/temas/jogo-online.json",
+   "fonte": "SRIJ, relatório trimestral (PDF)",
+   "periodicidade": "trimestral, dois a três meses depois do fim do trimestre"
+  },
+  {
+   "rever": "2027-01-04",
+   "que": "IAS e salário mínimo de 2027 (continente, Açores e Madeira)",
+   "onde": "web/lib/salarioCalc.ts, web/lib/trabalhoCalc.ts",
+   "fonte": "Diário da República",
+   "periodicidade": "anual, no fim de dezembro"
+  },
+  {
+   "rever": "2027-01-07",
+   "que": "Tabelas de retenção do IRS de 2027 (continente, Açores e Madeira)",
+   "onde": "web/lib/salarioCalc.ts",
+   "fonte": "Diário da República e Portal das Finanças",
+   "periodicidade": "anual, em janeiro, e quando houver tabelas novas"
+  },
+  {
+   "rever": "2027-01-07",
+   "que": "Regras do IRS dos rendimentos de 2027 e IUC de 2027",
+   "onde": "web/lib/irsCalc.ts, web/lib/iucCalc.ts, web/lib/diaFiscalCalc.ts",
+   "fonte": "Autoridade Tributária, folheto «Taxas aplicáveis»",
+   "periodicidade": "anual, com o Orçamento do Estado"
+  },
+  {
+   "rever": "2027-01-07",
+   "que": "Impostos da conta da luz (IVA, imposto especial, contribuição para o audiovisual)",
+   "onde": "web/lib/luzCalc.ts",
+   "fonte": "ERSE e Orçamento do Estado",
+   "periodicidade": "anual, em janeiro"
+  },
+  {
+   "rever": "2027-01-15",
+   "que": "Nomes dos bebés de 2026",
+   "onde": "data/temas/nomes.json",
+   "fonte": "Instituto dos Registos e do Notariado",
+   "periodicidade": "anual, em janeiro"
+  },
+  {
+   "rever": "2027-01-19",
+   "que": "Presidente do Parlamento Europeu (eleição a meio da legislatura)",
+   "onde": "web/lib/edificios.ts",
+   "fonte": "Parlamento Europeu",
+   "periodicidade": "de dois anos e meio em dois anos e meio"
+  },
+  {
+   "rever": "2027-02-22",
+   "que": "Secretário-geral da ONU (Catherine Pollard é interina até 28 de fevereiro de 2027)",
+   "onde": "web/lib/onu.ts",
+   "fonte": "Nações Unidas",
+   "periodicidade": "quando mudar"
+  },
+  {
+   "rever": "2027-04-15",
+   "que": "Tempos de espera medidos pelo regulador: 2.º semestre de 2026",
+   "onde": "web/lib/espera.ts",
+   "fonte": "Entidade Reguladora da Saúde (PDF)",
+   "periodicidade": "semestral"
+  },
+  {
+   "rever": "2027-04-30",
+   "que": "Reações adversas a medicamentos comunicadas em 2026",
+   "onde": "pipeline/pipeline/medicamentos.py",
+   "fonte": "Infarmed, relatório anual (PDF)",
+   "periodicidade": "anual"
+  },
+  {
+   "rever": "2027-05-24",
+   "que": "Presidente do Conselho Europeu (fim do mandato)",
+   "onde": "web/lib/edificios.ts",
+   "fonte": "Conselho Europeu",
+   "periodicidade": "de dois anos e meio em dois anos e meio"
+  },
+  {
+   "rever": "2027-06-30",
+   "que": "Embaixadores de Portugal na ONU e na NATO (o texto indica o nome de cada um)",
+   "onde": "web/app/onu/page.tsx, web/app/nato/page.tsx",
+   "fonte": "Ministério dos Negócios Estrangeiros",
+   "periodicidade": "quando mudarem; confirmar uma vez por ano"
+  },
+  {
+   "rever": "2027-07-01",
+   "que": "Horários bi-horário e tri-horário: os contadores mudam até 31 de dezembro de 2027",
+   "onde": "web/lib/luzHoras.ts",
+   "fonte": "ERSE, Diretiva n.º 3/2026",
+   "periodicidade": "uma vez"
+  },
+  {
+   "rever": "2027-09-07",
+   "que": "Presidente da Assembleia Geral da ONU (nova sessão)",
+   "onde": "web/app/onu/page.tsx",
+   "fonte": "Nações Unidas",
+   "periodicidade": "anual, em setembro"
+  },
+  {
+   "rever": "2027-10-01",
+   "que": "Composição do lixo em 2025 ou 2026",
+   "onde": "web/lib/lixo.ts",
+   "fonte": "APA, Relatório Anual de Resíduos Urbanos (PDF)",
+   "periodicidade": "anual, no segundo semestre"
+  },
+  {
+   "rever": "2027-10-08",
+   "que": "Presidente do Tribunal de Justiça da União Europeia (fim do mandato de três anos)",
+   "onde": "web/lib/edificios.ts",
+   "fonte": "Tribunal de Justiça da União Europeia",
+   "periodicidade": "de três em três anos"
+  },
+  {
+   "rever": "2027-12-15",
+   "que": "Idade normal da reforma em 2029",
+   "onde": "web/lib/trabalhoCalc.ts",
+   "fonte": "Diário da República",
+   "periodicidade": "anual, em dezembro"
+  },
+  {
+   "rever": "2028-09-24",
+   "que": "Secretário-geral da NATO (fim do mandato)",
+   "onde": "web/lib/nato.ts",
+   "fonte": "NATO",
+   "periodicidade": "de quatro em quatro anos"
+  },
+  {
+   "rever": "2028-10-20",
+   "que": "Resultados das eleições regionais dos Açores (e das restantes eleições, quando se realizarem)",
+   "onde": "data/eleicoes",
+   "fonte": "Ministério da Administração Interna",
+   "periodicidade": "a cada eleição"
+  },
+  {
+   "rever": "2029-06-01",
+   "que": "Regime de habitação dos jovens (inquérito de três em três anos)",
+   "onde": "web/lib/jovensCasa.ts",
+   "fonte": "Banco de Portugal e INE",
+   "periodicidade": "de três em três anos"
+  },
+  {
+   "rever": "2029-12-01",
+   "que": "Presidente da Comissão Europeia, alta representante para a política externa e presidente do BEI (fim dos mandatos)",
+   "onde": "web/lib/edificios.ts, web/app/europa/page.tsx",
+   "fonte": "Comissão Europeia e Banco Europeu de Investimento",
+   "periodicidade": "de cinco em cinco anos"
+  },
+  {
+   "rever": "2030-09-01",
+   "que": "PISA: resultados dos testes de 2029",
+   "onde": "pipeline/pipeline/pisa.py (python -m pipeline.pisa)",
+   "fonte": "OCDE",
+   "periodicidade": "de quatro em quatro anos"
+  },
+  {
+   "rever": "2030-12-01",
+   "que": "Ordem das presidências do Conselho da União depois de 2030",
+   "onde": "web/lib/presidenciaUE.ts",
+   "fonte": "Conselho da União Europeia",
+   "periodicidade": "uma vez"
+  }
+ ]
+}

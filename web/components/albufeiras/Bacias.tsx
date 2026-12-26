@@ -3,10 +3,7 @@
  * armazenada e um traço na média do mesmo mês desde 1990/91. No telemóvel, os tubos deitam-se.
  */
 import { numero } from "@/lib/formato";
-import type { BaciaBoletim } from "@/lib/albufeirasTipos";
-
-/** O nome curto, como no mapa do boletim, para debaixo dos tubos. */
-const CURTOS: Record<string, string> = { cavado: "Cávado", oeste: "Oeste", alentejo: "Alentejo", barlavento: "Barlavento", sotavento: "Sotavento" };
+import { nomeCurtoBacia, type BaciaBoletim } from "@/lib/albufeirasTipos";
 
 export function Bacias({ bacias, valores, mes }: { bacias: { id: string; nome: string }[]; valores: Record<string, BaciaBoletim>; mes: string }) {
   return (
@@ -28,7 +25,7 @@ export function Bacias({ bacias, valores, mes }: { bacias: { id: string; nome: s
               <span className="ab-tubo-agua" />
               <span className="ab-tubo-media" />
             </span>
-            <span className="ab-bacia-nome" aria-hidden="true"><span className="ab-nome-longo">{b.nome}</span><span className="ab-nome-curto">{CURTOS[b.id] ?? b.nome}</span></span>
+            <span className="ab-bacia-nome" aria-hidden="true"><span className="ab-nome-longo">{b.nome}</span><span className="ab-nome-curto">{nomeCurtoBacia(b)}</span></span>
           </li>
         );
       })}

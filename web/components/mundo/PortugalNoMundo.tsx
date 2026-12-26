@@ -72,7 +72,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     const q = new URLSearchParams(window.location.search).get("indicador");
     if (q && indicadores.some((i) => i.id === q)) setId(q);
   }, [indicadores]);
-  // A série de cada indicador só se pede quando o gráfico "Ao longo dos anos" está perto de entrar no ecrã
+  // A série de cada indicador só se pede quando o gráfico "Evolução" está perto de entrar no ecrã
   const [perto, setPerto] = useState(false);
   useEffect(() => {
     const el = caixaGrafico.current;
@@ -206,8 +206,8 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
     <div className="mn">
       <section className="mn-seccao" aria-labelledby="mn-retrato-titulo">
         <div className="mn-seccao-cabeca">
-          <TituloSeccao id="mn-retrato-titulo" ler={<>Cada faixa é um indicador e cada ponto um país. Para a direita estão os melhores, e o ponto azul é Portugal. As marcas são a média da União Europeia e a do mundo. Toque numa faixa para a abrir.</>}>O retrato de Portugal</TituloSeccao>
-          <p>Cada faixa é um indicador e cada ponto um país. Carregue numa faixa para a ver em pormenor.</p>
+          <TituloSeccao id="mn-retrato-titulo" ler={<>Cada faixa é um indicador e cada ponto é um país. Os melhores valores estão à direita e o ponto azul é Portugal. As marcas são a média da União Europeia e a do mundo. Toque numa faixa para ver o indicador.</>}>Portugal em cada indicador</TituloSeccao>
+          <p>Escolha uma faixa para ver o indicador em detalhe.</p>
         </div>
         <RetratoFixo indicadores={indicadores} ativo={i.id} onEscolher={escolher} />
       </section>
@@ -232,7 +232,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
 
         <div className="mn-palco">
           <div className="mn-ficha">
-            <TituloSeccao base="" id="mn-detalhe-titulo" ler={<>No globo, quanto mais escuro o país, maior o valor. A régua mostra o lugar de Portugal entre todos, e as linhas como mudou desde 1990. Arraste o globo para o rodar.</>}>{i.nome}</TituloSeccao>
+            <TituloSeccao base="" id="mn-detalhe-titulo" ler={<>No globo, quanto mais escuro o país, maior o valor. A escala mostra a posição de Portugal entre todos os países e as linhas mostram a evolução desde 1990. Arraste o globo para o rodar.</>}>{i.nome}</TituloSeccao>
             <p className="mn-descricao">{i.descricao}</p>
             {pt && (
               <p className="mn-pt">
@@ -284,7 +284,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
                 </div>
               </div>
             ) : (
-              <p className="mn-dica-mapa">{modo === "globo" ? "Arraste o globo para o rodar e carregue num país para ver o valor." : "Carregue num país para ver o valor."}</p>
+              <p className="mn-dica-mapa">{modo === "globo" ? "Arraste o globo para o rodar e escolha um país para ver o valor." : "Escolha um país para ver o valor."}</p>
             )}
           </div>
 
@@ -301,7 +301,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
 
         <div className="mn-duas">
           <section aria-labelledby="mn-escada-titulo" className="mn-escada-caixa">
-            <h3 id="mn-escada-titulo" className="mn-sub">Onde fica Portugal</h3>
+            <h3 id="mn-escada-titulo" className="mn-sub">Posição de Portugal</h3>
             <div className="mn-grupos" role="group" aria-label="Comparar com">
               {GRUPOS.map((g) => <button key={g.id} type="button" className="chip" aria-pressed={grupo === g.id} onClick={() => { setGrupo(g.id); setTudo(false); }}>{g.nome}</button>)}
             </div>
@@ -326,9 +326,9 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
           </section>
 
           <section aria-labelledby="mn-tempo-titulo">
-            <h3 id="mn-tempo-titulo" className="mn-sub">Ao longo dos anos<ComoLer>A altura de cada linha é o valor de um país em cada ano. A azul está Portugal; pode juntar até três países.</ComoLer></h3>
+            <h3 id="mn-tempo-titulo" className="mn-sub">Evolução<ComoLer>A altura de cada linha é o valor de um país em cada ano. Portugal está a azul. Pode acrescentar até três países.</ComoLer></h3>
             <label className="mn-escolher mn-escolher-pequeno">
-              <span>Juntar ao gráfico</span>
+              <span>Acrescentar ao gráfico</span>
               <select value="" onChange={(e) => { const p = e.target.value; if (p) setComparar((c) => (c.includes(p) ? c : c.length < 3 ? [...c, p] : [...c.slice(1), p])); }}>
                 <option value="">Escolha um país</option>
                 {opcoesComparar.filter((p) => !comparar.includes(p)).map((p) => <option key={p} value={p}>{nome(p)}</option>)}

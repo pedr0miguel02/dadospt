@@ -13,12 +13,11 @@ export default function Erro({ reset }: { error: Error & { digest?: string }; re
         <header className="tema-cabeca">
           <h1>Não foi possível mostrar esta página</h1>
           <p className="tema-resumo">
-            Ocorreu um erro ao preparar o conteúdo no navegador. Os dados não foram afetados. Tente carregar a página de novo
-            ou volte à <Link href="/">página inicial</Link>.
+            Ocorreu um erro ao preparar o conteúdo no navegador. Os dados não foram afetados. Atualize a página ou volte à <Link href="/">página inicial</Link>.
           </p>
           <p>
             <button type="button" className="botao-principal" onClick={() => reset()}>
-              Tentar de novo
+              Tentar novamente
             </button>
           </p>
         </header>

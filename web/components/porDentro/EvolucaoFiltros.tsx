@@ -175,7 +175,7 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 5h15M5.5 10h9M8.5 15h3" /></svg>
           Filtros
           <Info sobre="estes filtros">
-            As divisões que {ine ? "o INE" : dados.origem.tipo === "bportugal" ? "o Banco de Portugal" : "o Eurostat"} publica para este indicador. O botão «Comparar» põe todas as categorias de um filtro no mesmo gráfico.
+            Categorias que {ine ? "o INE" : dados.origem.tipo === "bportugal" ? "o Banco de Portugal" : "o Eurostat"} publica para este indicador. O botão «Comparar» mostra todas as categorias de um filtro no mesmo gráfico.
           </Info>
         </p>
         <div className="efi-lista">
@@ -200,10 +200,10 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
       </div>
       {estado === "erro" && (
         <p className="efi-aviso" role="alert">
-          {ine ? "O INE" : "O Eurostat"} não respondeu a tempo. <button type="button" onClick={() => setTentativa((t) => t + 1)}>Tentar de novo</button>
+          {ine ? "O INE" : "O Eurostat"} não respondeu a tempo. <button type="button" onClick={() => setTentativa((t) => t + 1)}>Tentar novamente</button>
         </p>
       )}
-      {estado === "sem valores" && <p className="efi-aviso" role="status">{ine ? "O INE" : "O Eurostat"} não publica valores para esta combinação. Experimente outra.</p>}
+      {estado === "sem valores" && <p className="efi-aviso" role="status">{ine ? "O INE" : "O Eurostat"} não publica valores para esta combinação. Escolha outra combinação.</p>}
       <div className="efi-grafico" data-ler={estado === "a ler" || undefined} aria-busy={estado === "a ler"}>
         {mudado && lido ? (
           <Explorador key={lido.chave} vistas={[lido.vista]} eventos={explorador.eventos} endereco={false} medida={explorador.medida} ligadasIniciais={lido.ligadas}

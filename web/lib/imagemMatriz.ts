@@ -19,7 +19,7 @@ export interface DadosMatriz {
   simbolos: Record<string, string>;
   /** O nome escrito de uma coluna ou linha, quando não é a sigla (ex.: Governo). */
   nomes?: Record<string, string>;
-  /** Notas do rodapé (o que quer dizer «–», como se fez a conta). */
+  /** Notas do rodapé (o que significa «–», como se fez a conta). */
   notas: string[];
 }
 

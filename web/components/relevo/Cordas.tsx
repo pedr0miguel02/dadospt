@@ -68,8 +68,8 @@ export function Cordas({ cordas }: { cordas: Corda[] }) {
   return (
     <section className="rl-heroi" data-fundo="marinho" aria-labelledby="rl-cordas">
       <div className="rl-heroi-texto">
-        <h2 id="rl-cordas">Portugal em fatias<Info rotulo="Como se lê este gráfico"><Ler>Cada linha é um corte do país de oeste a leste, como uma fatia, e sobe onde há montes. Mova a barra, ou passe por cima do mapa, para escolher uma fatia e a ver de lado.</Ler></Info></h2>
-        <p>Cada linha é um corte do continente, do mar até Espanha, de cinco em cinco quilómetros. Passe por cima do mapa para escolher um corte.</p>
+        <h2 id="rl-cordas">Perfis de altitude de oeste a leste<Info rotulo="Como se lê este gráfico"><Ler>Cada linha é um corte do país de oeste a leste e a sua altura corresponde à altitude. Mova a barra ou passe o rato no mapa para escolher um corte.</Ler></Info></h2>
+        <p>Cada linha é um corte do continente, do mar até Espanha, de cinco em cinco quilómetros. Passe o rato ou toque no mapa para escolher um corte.</p>
         <div className="rl-heroi-corte" aria-live="off">
           <p><b>{c[3] ? metros(c[3][1]) : metros(Math.max(...c[2]) * 10)}</b><span>{c[3] ? `${c[3][0]} é o ponto com nome mais alto deste corte` : "O ponto mais alto deste corte"}</span></p>
           <svg viewBox="0 0 285 212" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rl-grad" gradientUnits="userSpaceOnUse" x1={0} x2={0} y1={210} y2={10}>{[0, 120, 300, 500, 800, 1100, 1500, 2000].map((h) => <stop key={h} offset={h / 2000} stopColor={rgb(corAltitude(Math.max(1, h)))} />)}</linearGradient></defs><path d={perfil} fill="url(#rl-grad)" /></svg>

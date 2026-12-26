@@ -15,7 +15,7 @@ import { Info } from "@/components/Info";
 
 export const metadata: Metadata = {
   title: "Comparar indicadores",
-  description: "Dois indicadores oficiais sobre Portugal lado a lado, com o mesmo eixo do tempo: por exemplo, a inflação e a taxa de juro do BCE.",
+  description: "Dois indicadores oficiais sobre Portugal no mesmo eixo do tempo: por exemplo, a inflação e a taxa de juro do BCE.",
   alternates: { canonical: "/comparar" },
 };
 
@@ -41,12 +41,8 @@ export default function Comparar() {
         <header className="tema-cabeca">
           <IconeTema tema="comparar" tamanho={72} classe="tema-icone" />
           <h1>Comparar indicadores</h1>
-          <p className="tema-resumo">
-            Dois indicadores com o mesmo eixo do tempo, num só gráfico ou cada um no seu.
-            <Info sobre="a comparação">
-              Com unidades diferentes, o segundo lê-se no eixo da direita. Pode escolher o mesmo indicador duas vezes, visto de
-              maneiras diferentes (por exemplo, o preço da gasolina com e sem impostos). Coincidir no tempo não quer dizer que um
-              seja a causa do outro.
+          <p className="tema-resumo">Dois indicadores com o mesmo eixo do tempo, num só gráfico ou em dois. <Info sobre="a comparação">
+              Quando as unidades são diferentes, o segundo indicador usa o eixo da direita. Pode escolher o mesmo indicador duas vezes, com variantes diferentes (por exemplo, o preço da gasolina com e sem impostos). Uma evolução semelhante não significa que um indicador seja a causa do outro.
             </Info>
           </p>
         </header>

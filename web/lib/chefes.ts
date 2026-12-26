@@ -52,10 +52,10 @@ export function analiseChefes(d: DadosChefes): Achado[] {
   for (const x of d.mandatos) if (x.regime === "republica" && x.curto !== "Junta") { const y = Number(x.inicio.slice(0, 4)); anoRep.set(y, (anoRep.get(y) ?? 0) + 1); }
   const [anoMax, qMax] = [...anoRep].sort((x, y) => y[1] - x[1])[0];
   a.push({ destaque: n(d.pessoas.length), texto: `Desde a revolução de 1820, **${n(d.pessoas.length)} pessoas** chefiaram o Governo em Portugal. Só uma foi mulher: Maria de Lourdes Pintasilgo.` });
-  a.push({ destaque: `${Math.floor(p1.dias / 365.25)} anos`, texto: `**${p1.nome}** foi quem esteve mais tempo: ${duracao(p1.dias)}. Segue-se ${p2.nome}, com ${duracao(p2.dias)}, em ${n(p2.vezes)} vezes.` });
-  a.push({ destaque: porAlto(rep.mediana), texto: `Na Primeira República, **metade das passagens pela chefia do Governo não foi além de ${porAlto(rep.mediana)}**. Em democracia, metade passou de ${porAlto(dem.mediana)}.` });
+  a.push({ destaque: `${Math.floor(p1.dias / 365.25)} anos`, texto: `**${p1.nome}** é quem tem mais tempo no cargo: ${duracao(p1.dias)}. Segue-se ${p2.nome}, com ${duracao(p2.dias)}, em ${n(p2.vezes)} vezes.` });
+  a.push({ destaque: porAlto(rep.mediana), texto: `Na Primeira República, **metade dos períodos no cargo não ultrapassou ${porAlto(rep.mediana)}**. Em democracia, metade ultrapassou ${porAlto(dem.mediana)}.` });
   a.push({ destaque: n(qMax), texto: `Em **${anoMax}** o Governo mudou ${n(qMax)} vezes de chefe, mais do que em qualquer outro ano da Primeira República.` });
-  a.push({ destaque: `${n(max[0].vezes)} vezes`, texto: `${max.map((x) => `**${x.nome}**`).join(", ").replace(/, ([^,]*)$/, " e $1")} ${max.length > 1 ? "voltaram" : "voltou"} mais vezes do que ninguém: ${n(max[0].vezes)} passagens separadas pela chefia do Governo${max.length > 1 ? ", cada um" : ""}.` });
-  a.push({ destaque: duracao(diasEntre(breve.inicio, breve.fim!)), texto: `O mais breve foi **${breve.nome}**, em ${new Date(`${breve.inicio}T12:00Z`).toLocaleDateString("pt-PT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}: ${duracao(diasEntre(breve.inicio, breve.fim!))} no cargo.` });
+  a.push({ destaque: `${n(max[0].vezes)} vezes`, texto: `${max.map((x) => `**${x.nome}**`).join(", ").replace(/, ([^,]*)$/, " e $1")} ${max.length > 1 ? "exerceram" : "exerceu"} o cargo mais vezes do que qualquer outra pessoa: ${n(max[0].vezes)} períodos separados${max.length > 1 ? ", cada um" : ""}.` });
+  a.push({ destaque: duracao(diasEntre(breve.inicio, breve.fim!)), texto: `O período mais curto foi o de **${breve.nome}**, em ${new Date(`${breve.inicio}T12:00Z`).toLocaleDateString("pt-PT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}: ${duracao(diasEntre(breve.inicio, breve.fim!))} no cargo.` });
   return a;
 }

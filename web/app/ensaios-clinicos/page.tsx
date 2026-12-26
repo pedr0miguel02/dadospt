@@ -17,7 +17,7 @@ import "./ensaios.css";
 
 export const metadata: Metadata = {
   title: "Ensaios clínicos em Portugal desde 2006",
-  description: "Quantos ensaios clínicos com medicamentos se pedem em Portugal em cada ano, em que fase, quem os pede, que doenças estudam e quantos dias demora a autorização.",
+  description: "Ensaios clínicos com medicamentos pedidos e autorizados em Portugal em cada ano, por fase, promotor e doença, e número de dias até à decisão.",
   alternates: { canonical: "/ensaios-clinicos" },
 };
 
@@ -34,14 +34,12 @@ export default function PaginaEnsaios() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="ensaios-clinicos" tamanho={72} classe="tema-icone" />
-          <h1>Os ensaios clínicos</h1>
-          <p className="tema-resumo">
-            Antes de um medicamento chegar à farmácia, experimenta-se em pessoas. Quantos ensaios se pedem em Portugal, em que fase estão, que doenças estudam e quanto se espera pela autorização.
-            <Info sobre="estes dados">São as estatísticas que o Infarmed publica de três em três meses. Dizem respeito aos ensaios com medicamentos de uso humano; os estudos com dispositivos médicos não entram.</Info>
+          <h1>Ensaios clínicos</h1>
+          <p className="tema-resumo">Um ensaio clínico testa um medicamento em pessoas antes de este ser autorizado. Esta página mostra os pedidos feitos em Portugal, a fase, as doenças estudadas e o tempo até à decisão. <Info sobre="estes dados">São as estatísticas publicadas pelo Infarmed de três em três meses, relativas aos ensaios com medicamentos de uso humano; os estudos com dispositivos médicos não estão incluídos.</Info>
           </p>
         </header>
-        <Ensaios d={d} frases={<section aria-labelledby="ens-frases"><TituloSeccao id="ens-frases">O que os números mostram</TituloSeccao><Analise itens={analiseEnsaios(d)} /></section>} />
-        <p className="parlamento-nota nota-fim">Fonte: <a href={url}>{fonte}</a>. Lido a {dataLonga(atualizado.slice(0, 10))}. O que se gasta e se vende depois está em <Link href="/medicamentos">Medicamentos</Link>.</p>
+        <Ensaios d={d} frases={<section aria-labelledby="ens-frases"><TituloSeccao id="ens-frases">Principais resultados</TituloSeccao><Analise itens={analiseEnsaios(d)} /></section>} />
+        <p className="parlamento-nota nota-fim">Fonte: <a href={url}>{fonte}</a>. Lido a {dataLonga(atualizado.slice(0, 10))}. A despesa com medicamentos está em <Link href="/medicamentos">Medicamentos</Link>.</p>
       </div>
     </Pagina>
   );

@@ -40,7 +40,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
   const totalVotacoes = Math.max(0, ...partidos.map(votacoesDe));
   const notasPoucas = partidos
     .filter((p) => comVotos.includes(p.sigla) && votacoesDe(p) < totalVotacoes / 2)
-    .map((p) => `${p.sigla}: votou em ${n(votacoesDe(p))} das ${n(totalVotacoes)} votações registadas pela Assembleia da República, por isso a sua linha conta menos votações.`);
+    .map((p) => `${p.sigla}: votou em ${n(votacoesDe(p))} das ${n(totalVotacoes)} votações registadas pela Assembleia da República, por isso a sua linha tem menos votações.`);
   const ppl = propostaDoOrcamento(o.ano);
   const votos = (ppl?.votos ?? []).filter((v) => FASES[v.fase]);
   const maxTema = Math.max(...o.temas.map((t) => t.apresentadas), 1);
@@ -58,7 +58,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       <header className="tema-cabeca parlamento-cabeca">
         <IconeTema tema="orcamento" tamanho={72} classe="tema-icone" />
         <h1>Orçamento do Estado para {o.ano}</h1>
-        <p className="tema-resumo">Como cada partido votou o Orçamento e as {n(o.propostas)} propostas de alteração apresentadas na Assembleia da República.</p>
+        <p className="tema-resumo">Votos de cada partido no Orçamento e nas {n(o.propostas)} propostas de alteração apresentadas na Assembleia da República.</p>
         {outros.length > 0 && (
           <p className="oe-anos">
             {dados.orcamentos.map((x) => (
@@ -96,7 +96,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
 
       <dl className="governo-numeros oe-numeros">
         <div><dt>Propostas de alteração</dt><dd>{n(o.propostas)}</dd><dd className="numero-nota">apresentadas pelos deputados</dd></div>
-        <div><dt>Aprovadas</dt><dd className="pr-cor-favor">{n(o.aprovadas)}</dd><dd className="numero-nota">{pct(o.aprovadas, o.propostas)}&nbsp;% do total, algumas só em parte</dd></div>
+        <div><dt>Aprovadas</dt><dd className="pr-cor-favor">{n(o.aprovadas)}</dd><dd className="numero-nota">{pct(o.aprovadas, o.propostas)}&nbsp;% do total, algumas apenas parcialmente</dd></div>
         <div><dt>Rejeitadas</dt><dd className="pr-cor-contra">{n(o.rejeitadas)}</dd><dd className="numero-nota">{pct(o.rejeitadas, o.propostas)}&nbsp;% do total</dd></div>
         <div><dt>Outras</dt><dd>{n(o.outras)}</dd><dd className="numero-nota">retiradas, não admitidas ou prejudicadas</dd></div>
       </dl>
@@ -105,10 +105,9 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
 
       <section className="parlamento-seccao" aria-labelledby="oe-partidos">
         <TituloSeccao id="oe-partidos">
-          Como vota cada partido
+          Propostas e votos de cada partido
           <Info sobre="estas contas"><Ler>À esquerda, a barra clara são as propostas do partido e a parte verde as que foram aprovadas. À direita, a barra são todas as votações: verde a favor, cinzento abstenção, vermelho contra.</Ler>À esquerda, as propostas que cada partido apresentou e quantas foram aprovadas (uma proposta conjunta conta para cada partido).
-            À direita, o sentido de voto do partido em todas as votações de propostas de alteração, na comissão e no plenário; as
-            ausências não contam.
+            À direita, o sentido de voto do partido em todas as votações de propostas de alteração, na comissão e no plenário; as ausências não estão incluídas.
           </Info>
         </TituloSeccao>
         <ul className="oe-partidos">
@@ -155,10 +154,9 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
               ],
             }}
           >
-            Quem aprova as propostas de quem
-            <Info sobre="esta conta"><Ler>Cada linha é o partido que vota e cada coluna é quem fez a proposta. O número é a percentagem de vezes que votou a favor: quanto mais escuro o quadrado, mais apoio.</Ler>
-              Para cada partido (nas linhas) e cada autor de propostas (nas colunas), a parte das votações das propostas desse autor em
-              que o partido votou a favor. Com menos de {MIN_VOTACOES} votações, não se mostra a percentagem.
+            Votos a favor das propostas de cada partido
+            <Info sobre="esta conta"><Ler>Cada linha é o partido que vota e cada coluna é o autor da proposta. O número é a percentagem de vezes que votou a favor: quanto mais escuro o quadrado, maior a percentagem.</Ler>
+              Para cada partido (nas linhas) e cada autor de propostas (nas colunas), a percentagem das votações das propostas desse autor em que o partido votou a favor. Com menos de {MIN_VOTACOES} votações, a percentagem não é apresentada.
               {notasPoucas.map((t) => ` ${t}`).join("")}
             </Info>
           </TituloSeccao>
@@ -197,7 +195,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
       )}
 
       <section className="parlamento-seccao" aria-labelledby="oe-temas">
-        <TituloSeccao id="oe-temas" ler={<>Cada barra é um assunto e o comprimento é o número de propostas de alteração. A parte verde são as aprovadas.</>}>Por tema</TituloSeccao>
+        <TituloSeccao id="oe-temas" ler={<>Cada barra é um assunto e o comprimento é o número de propostas de alteração. A parte verde são as aprovadas.</>}>Propostas por tema</TituloSeccao>
         <ul className="oe-temas">
           {o.temas.map((t) => (
             <li key={t.tema}>
@@ -214,7 +212,7 @@ export function PaginaOrcamento({ dados, o }: { dados: DadosOrcamento; o: Orcame
 
       <section className="parlamento-seccao" aria-labelledby="oe-aprovadas">
         <TituloSeccao id="oe-aprovadas">
-          As propostas aprovadas
+          Propostas aprovadas
           <Info sobre="a lista">
             O título de cada proposta é o que a Assembleia regista: muitas vezes, o artigo da proposta de lei e o assunto. A ligação abre
             o texto da proposta no site da Assembleia.

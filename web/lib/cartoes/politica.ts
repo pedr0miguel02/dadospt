@@ -98,8 +98,8 @@ export function cartaoEleicaoNacional(tipo: TipoNacional): CartaoPartilha | null
   const ano = e.id.slice(0, 4);
   const base = sobreValidos(pr) ? "dos votos válidos (sem brancos nem nulos)" : "dos votantes, como nos resultados do MAI";
   const titulo = tipo === "presidenciais"
-    ? `Presidenciais de ${ano}${volta ? `, ${volta}.ª volta` : ""}: os resultados em Portugal`
-    : `${NOMES_TIPO[tipo]} de ${ano}: os resultados em Portugal`;
+    ? `Presidenciais de ${ano}${volta ? `, ${volta}.ª volta` : ""}: resultados em Portugal`
+    : `${NOMES_TIPO[tipo]} de ${ano}: resultados em Portugal`;
   const subtitulo = `${dataPorExtenso(e.data)}. Percentagens ${base}${part !== null ? `; participação de ${numero(part, 1)} %` : ""}.`;
   const total = cands.reduce((s, c) => s + c.mandatos, 0);
   // O hemiciclo só com muitos lugares (os 21 eurodeputados ficam melhor em barras, com os mandatos)
@@ -109,7 +109,7 @@ export function cartaoEleicaoNacional(tipo: TipoNacional): CartaoPartilha | null
     const c1 = primeira ? candidaturas(primeira.total, primeira.id) : null;
     const eleito = cands[0];
     return {
-      titulo: `Presidenciais de ${ano}: os resultados em Portugal`,
+      titulo: `Presidenciais de ${ano}: resultados em Portugal`,
       subtitulo: `${primeira ? `1.ª volta a ${dataPorExtenso(primeira.data)}, 2.ª volta a ${dataPorExtenso(e.data)}` : dataPorExtenso(e.data)}. Percentagens ${base}.`,
       fonte: `Fonte: ${fonte.entidade}`,
       endereco: "lusometro.pt/eleicoes/presidenciais",
@@ -166,8 +166,8 @@ export function cartaoAutarquicas(): CartaoPartilha | null {
   const resto = r.camaras.slice(10).reduce((s, g) => s + g.total, 0);
   if (resto) itens.push({ nome: "Outros", valor: resto, texto: n0(resto), cor: CINZA });
   return {
-    titulo: `Autárquicas de ${e.id.slice(0, 4)}: as câmaras ganhas por cada partido`,
-    subtitulo: `${dataPorExtenso(e.data)}. A lista mais votada em cada uma das ${total} câmaras municipais, pelo partido que a encabeça (sozinho ou à frente de uma coligação).`,
+    titulo: `Autárquicas de ${e.id.slice(0, 4)}: câmaras ganhas por cada partido`,
+    subtitulo: `${dataPorExtenso(e.data)}. Lista mais votada em cada uma das ${total} câmaras municipais, pelo partido que a lidera (sozinho ou em coligação).`,
     fonte: `Fonte: ${fonte.entidade}`,
     endereco: "lusometro.pt/eleicoes/autarquicas",
     ficheiro: `autarquicas-${e.id}`,
@@ -188,8 +188,8 @@ export function cartaoRegionais(): CartaoPartilha | null {
   if (!partes.length) return null;
   const nomeRegiao = (r: string) => (r === "acores" ? "Açores" : "Madeira");
   return {
-    titulo: "As últimas eleições regionais dos Açores e da Madeira",
-    subtitulo: `${partes.map((p) => `${nomeRegiao(p.regiao)}: ${dataPorExtenso(p.e.data)}`).join("; ")}. Os deputados eleitos por cada candidatura e a percentagem de votos.`,
+    titulo: "Últimas eleições regionais dos Açores e da Madeira",
+    subtitulo: `${partes.map((p) => `${nomeRegiao(p.regiao)}: ${dataPorExtenso(p.e.data)}`).join("; ")}. Deputados eleitos por cada candidatura e percentagem de votos.`,
     fonte: `Fonte: ${fonte.entidade}`,
     endereco: "lusometro.pt/eleicoes/regionais",
     ficheiro: "regionais-acores-madeira",
@@ -200,7 +200,7 @@ export function cartaoRegionais(): CartaoPartilha | null {
   };
 }
 
-/** A Assembleia da República hoje: os lugares de cada grupo e o que se votou na legislatura. */
+/** Composição da Assembleia da República: os lugares de cada grupo e o que se votou na legislatura. */
 export function cartaoParlamento(): CartaoPartilha | null {
   const d = dadosParlamento();
   if (!d) return null;
@@ -213,8 +213,8 @@ export function cartaoParlamento(): CartaoPartilha | null {
     { rotulo: "Propostas do Governo", valor: n0(governo.apresentadas), detalhe: `${n0(governo.aprovadas)} aprovadas` },
   ];
   return {
-    titulo: "A Assembleia da República hoje",
-    subtitulo: `Os ${d.deputados} lugares de cada grupo parlamentar na ${d.legislatura.sigla} Legislatura, da esquerda para a direita, e o trabalho feito desde ${dataPorExtenso(d.legislatura.inicio)}.`,
+    titulo: "Composição da Assembleia da República",
+    subtitulo: `Lugares de cada grupo parlamentar, num total de ${d.deputados}, na ${d.legislatura.sigla} Legislatura, da esquerda para a direita, e atividade desde ${dataPorExtenso(d.legislatura.inicio)}.`,
     fonte: "Fonte: Assembleia da República (dados abertos)",
     endereco: "lusometro.pt/parlamento",
     ficheiro: `parlamento-${d.legislatura.sigla}`,
@@ -240,7 +240,7 @@ export function cartaoPartido(sigla: string): CartaoPartilha | null {
     .map(({ x, pct }) => ({ nome: x.sigla, valor: pct, texto: `${Math.round(pct)} %`, cor: corDoGrupo(x.sigla), simbolos: simboloDoGrupo(x.sigla) }));
   return {
     titulo: `${p.nome} no Parlamento`,
-    subtitulo: `Na ${d.legislatura.sigla} Legislatura, desde ${dataPorExtenso(d.legislatura.inicio)}: as propostas e quem vota da mesma forma.`,
+    subtitulo: `Na ${d.legislatura.sigla} Legislatura, desde ${dataPorExtenso(d.legislatura.inicio)}: propostas e percentagem de votos iguais aos dos outros partidos.`,
     fonte: "Fonte: Assembleia da República (dados abertos)",
     endereco: `lusometro.pt/parlamento/${p.slug}`,
     ficheiro: `parlamento-${p.slug}`,
@@ -250,7 +250,7 @@ export function cartaoPartido(sigla: string): CartaoPartilha | null {
         { rotulo: "Iniciativas", valor: n0(suas.length), detalhe: "Sozinho ou com outros autores" },
         { rotulo: "Aprovadas", valor: n0(suas.filter((i) => ["publicada", "aprovada"].includes(destinoDe(i))).length), detalhe: "Na última votação em plenário" },
       ] },
-      { tipo: "barras", coluna: `Em quantas votações, em cada 100, votou como o ${sigla} (sem as unânimes)`, itens: barras, minimo: 0, maximo: 100 },
+      { tipo: "barras", coluna: `Percentagem de votações iguais às do ${sigla} (sem as unânimes)`, itens: barras, minimo: 0, maximo: 100 },
     ] },
   };
 }
@@ -260,8 +260,8 @@ export function cartaoEuropeu(d: DadosEuropeu): CartaoPartilha {
   const pares = paresCidades(d).filter((c) => c.pe[1] >= 200 && c.ar[1] >= 100).map((c) => ({ c, pe: (100 * c.pe[0]) / c.pe[1], ar: (100 * c.ar[0]) / c.ar[1] })).sort((x, y) => Math.abs(y.pe - y.ar) - Math.abs(x.pe - x.ar)).slice(0, 5);
   const ps = PARTIDOS_PE.map((p) => ({ p, n: d.meps.filter((m) => m.partido === p.sigla && !m.ate).length })).filter((x) => x.n);
   return {
-    titulo: "Os portugueses no Parlamento Europeu",
-    subtitulo: `Os ${ps.reduce((s, x) => s + x.n, 0)} eurodeputados por partido e os pares de partidos que mais mudam entre Bruxelas e Lisboa.`,
+    titulo: "Eurodeputados portugueses",
+    subtitulo: `Os ${ps.reduce((s, x) => s + x.n, 0)} eurodeputados por partido e pares de partidos com maior diferença entre as votações em Bruxelas e em Lisboa.`,
     fonte: "Fontes: Parlamento Europeu e Assembleia da República (dados abertos)",
     endereco: "lusometro.pt/parlamento-europeu",
     ficheiro: "parlamento-europeu",
@@ -277,7 +277,7 @@ export function cartaoEurodeputado(d: DadosEuropeu, m: Eurodeputado): CartaoPart
   const p = partidoPE(m.partido), t = (a: number, b: number) => `${Math.round((100 * a) / Math.max(b, 1))} %`, md = d.resumo.medias;
   return {
     titulo: m.nome,
-    subtitulo: `${p.nome}, ${NOME_GRUPO[m.grupo].no}. Números do Parlamento Europeu desde julho de 2024.`,
+    subtitulo: `${p.nome}, ${NOME_GRUPO[m.grupo].no}. Dados do Parlamento Europeu desde julho de 2024.`,
     fonte: "Fonte: Parlamento Europeu (dados abertos)",
     endereco: `lusometro.pt/parlamento-europeu/${slugMep(m.nome)}`,
     ficheiro: `eurodeputado-${slugMep(m.nome)}`,
@@ -300,8 +300,8 @@ export function cartaoAgendaParlamento(hoje: string): CartaoPartilha | null {
   if (proximos.length < 3) return null;
   const dia = (iso: string) => { const [, m, d] = iso.split("-").map(Number); return `${d}/${m}`; };
   return {
-    titulo: "A agenda da Assembleia da República",
-    subtitulo: "As próximas reuniões do plenário e das comissões parlamentares, com o dia e a hora marcados.",
+    titulo: "Agenda da Assembleia da República",
+    subtitulo: "Próximas reuniões do plenário e das comissões parlamentares, com data e hora.",
     fonte: `Fonte: ${a.fonte}`,
     endereco: "lusometro.pt/parlamento/agenda",
     ficheiro: `parlamento-agenda-${hoje}`,
@@ -332,8 +332,8 @@ export function cartaoPresidente(): CartaoPartilha | null {
   const ultimos = [...doMandato].sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
   const dia = (iso: string) => { const [y, m, dd] = iso.slice(0, 10).split("-").map(Number); return `${dd}/${m}/${y}`; };
   return {
-    titulo: `${atual.nome}: as decisões do Presidente da República`,
-    subtitulo: `Os diplomas promulgados e vetados nos anúncios da Presidência desde ${dataPorExtenso(desde)}${desde === atual.inicio ? ", o dia da posse" : ""}.`,
+    titulo: `${atual.nome}: decisões do Presidente da República`,
+    subtitulo: `Diplomas promulgados e vetados nos anúncios da Presidência desde ${dataPorExtenso(desde)}${desde === atual.inicio ? ", o dia da posse" : ""}.`,
     fonte: "Fonte: Presidência da República",
     endereco: "lusometro.pt/presidente",
     ficheiro: "presidente-decisoes",
@@ -365,8 +365,8 @@ export function cartaoDemocracia(): CartaoPartilha | null {
   }));
   const marcas = [1975, 1980, 1990, 2000, 2010, 2020].filter((x) => x < fim);
   return {
-    titulo: "Quem governou Portugal desde o 25 de Abril",
-    subtitulo: "Os Presidentes da República e os Governos, de 1974 até hoje. Cada Governo tem a cor do partido do primeiro-ministro; a cinzento, os provisórios e os de iniciativa presidencial.",
+    titulo: "Presidentes e Governos desde 1974",
+    subtitulo: "Presidentes da República e Governos, de 1974 à atualidade. A cor é a do partido do primeiro-ministro; os governos provisórios e de iniciativa presidencial estão a cinzento.",
     fonte: "Fontes: Portal do Governo, Presidência da República e Ministério da Administração Interna",
     endereco: "lusometro.pt/eleicoes/democracia",
     ficheiro: "democracia-desde-1974",
@@ -385,8 +385,8 @@ export function cartaoPolitica(): CartaoPartilha | null {
   if (atual) numeros.push({ rotulo: "Presidente da República", valor: atual.nome, detalhe: `Desde ${dataPorExtenso(atual.inicio)}` });
   if (pm && g) numeros.push({ rotulo: pm.sexo === "F" ? "Primeira-ministra" : "Primeiro-ministro", valor: pm.nome, detalhe: `${g.nome}${g.inicio ? `, desde ${dataPorExtenso(g.inicio)}` : ""}` });
   return {
-    titulo: "Quem decide em Portugal",
-    subtitulo: "O Presidente da República, o chefe do Governo e os lugares de cada grupo parlamentar na Assembleia da República.",
+    titulo: "Órgãos de soberania em Portugal",
+    subtitulo: "Presidente da República, chefe do Governo e lugares de cada grupo parlamentar na Assembleia da República.",
     fonte: "Fontes: Presidência da República, Portal do Governo e Assembleia da República",
     endereco: "lusometro.pt/eleicoes",
     ficheiro: "politica-quem-decide",
@@ -402,8 +402,8 @@ export function cartaoOrcamento(ano?: number): CartaoPartilha | null {
   const itens: ItemBarra[] = daEsquerdaParaADireita(o.partidos.filter((p) => p.apresentadas > 0))
     .map((p) => ({ nome: p.sigla, valor: p.aprovadas, texto: n0(p.aprovadas), cor: corDoGrupo(p.sigla), simbolos: simboloDoGrupo(p.sigla), detalhe: `de ${n0(p.apresentadas)} apresentadas` }));
   return {
-    titulo: `Orçamento do Estado para ${o.ano}: as propostas aprovadas de cada partido`,
-    subtitulo: `${n0(o.propostas)} propostas de alteração na especialidade: ${n0(o.aprovadas)} aprovadas e ${n0(o.rejeitadas)} rejeitadas. As aprovadas de cada grupo parlamentar, da esquerda para a direita.`,
+    titulo: `Orçamento do Estado para ${o.ano}: propostas aprovadas de cada partido`,
+    subtitulo: `${n0(o.propostas)} propostas de alteração na especialidade: ${n0(o.aprovadas)} aprovadas e ${n0(o.rejeitadas)} rejeitadas. Propostas aprovadas por grupo parlamentar, da esquerda para a direita.`,
     fonte: "Fonte: Assembleia da República (dados abertos)",
     endereco: ano ? `lusometro.pt/orcamento/${ano}` : "lusometro.pt/orcamento",
     ficheiro: `orcamento-${o.ano}-propostas`,
@@ -416,7 +416,7 @@ const euros = (v: number) => (v >= 1e9 ? `${numero(v / 1e9, 2)} mil milhões €
 const partesEuros = (v: number): { valor: string; sufixo: string } =>
   v >= 1e9 ? { valor: numero(v / 1e9, 2), sufixo: "mil milhões €" } : v >= 1e6 ? { valor: numero(v / 1e6, 1), sufixo: "milhões €" } : { valor: n0(v), sufixo: "€" };
 
-/** Os contratos públicos de um ano: quantos, quanto e as entidades que mais contrataram. */
+/** Contratos públicos de um ano: quantos, quanto e as entidades que mais contrataram. */
 export function cartaoContratos(ano?: number): CartaoPartilha | null {
   const d = dadosContratos();
   const a = ano ? d?.anos.find((x) => x.ano === ano) : d?.anos.at(-1);
@@ -424,8 +424,8 @@ export function cartaoContratos(ano?: number): CartaoPartilha | null {
   const emCurso = !ano;
   const top: ItemBarra[] = [...a.entidades].sort((x, y) => y.valor - x.valor).slice(0, 8).map((e) => ({ nome: e.nome, valor: e.valor, texto: euros(e.valor), detalhe: `${n0(e.n)} contratos` }));
   return {
-    titulo: `Os contratos públicos de ${a.ano}${emCurso ? ", até agora" : ""}`,
-    subtitulo: `Os contratos publicados no Portal BASE${emCurso ? " desde 1 de janeiro" : ""}, o que valem e as entidades públicas que mais contrataram.`,
+    titulo: `Contratos públicos de ${a.ano}${emCurso ? ", até agora" : ""}`,
+    subtitulo: `Contratos publicados no Portal BASE${emCurso ? " desde 1 de janeiro" : ""}, valor total e entidades públicas com maior valor contratado.`,
     fonte: `Fonte: ${d.fonte}`,
     endereco: ano ? `lusometro.pt/contratos/${ano}` : "lusometro.pt/contratos",
     ficheiro: `contratos-${a.ano}`,
@@ -437,7 +437,7 @@ export function cartaoContratos(ano?: number): CartaoPartilha | null {
           { rotulo: "Valor", ...partesEuros(a.valor), detalhe: "Soma do preço contratual" },
           { rotulo: "Por ajuste direto", valor: n0(a.ajuste_n), detalhe: `Contratos, no valor de ${euros(a.ajuste_valor)}` },
         ] },
-        { tipo: "barras", coluna: "As entidades com mais valor contratado", itens: top },
+        { tipo: "barras", coluna: "Entidades com maior valor contratado", itens: top },
       ],
     },
   };
@@ -453,18 +453,18 @@ export function cartaoLupa(): CartaoPartilha | null {
   const soma = (v: number[]) => v.reduce((t, x) => t + x, 0);
   const f = antes.fecho;
   return {
-    titulo: "Contratos públicos à lupa",
-    subtitulo: "Os padrões que merecem uma segunda leitura nos contratos registados no Portal BASE. Um sinal não é uma irregularidade.",
+    titulo: "Análise de contratos públicos",
+    subtitulo: "Situações identificadas nos contratos registados no Portal BASE. Não significam que exista uma irregularidade.",
     fonte: `Fonte: ${d.fonte}`,
     endereco: "lusometro.pt/contratos/lupa",
     ficheiro: "contratos-a-lupa",
     visual: { tipo: "numeros", colunas: 3, itens: [
-      { rotulo: "Encostados ao limite", valor: pc(antes.limites.bens[19], soma(antes.limites.bens)), sufixo: "%", detalhe: `Ajustes diretos de bens e serviços entre 19 e 20 mil euros, em ${antes.ano}` },
+      { rotulo: "Próximos do limite legal", valor: pc(antes.limites.bens[19], soma(antes.limites.bens)), sufixo: "%", detalhe: `Ajustes diretos de bens e serviços entre 19 e 20 mil euros, em ${antes.ano}` },
       { rotulo: "Um só concorrente", valor: pc(u.concorrentes[0], soma(u.concorrentes)), sufixo: "%", detalhe: `Dos concursos públicos de ${u.ano}` },
-      { rotulo: "Limite já somado", valor: n0(d.janela.repetidos.n), detalhe: `Contratos de ${d.janela.ano} com empresas que já o tinham atingido` },
+      { rotulo: "Depois de atingido o limite", valor: n0(d.janela.repetidos.n), detalhe: `Contratos de ${d.janela.ano} com empresas que já o tinham atingido` },
       { rotulo: "Compras seguidas", valor: n0(d.janela.seguidos.n), detalhe: `Casos em 30 dias, desde ${d.janela.de}` },
       { rotulo: "Por urgência", valor: n0(antes.razoes.urgencia?.[0] ?? 0), detalhe: `Ajustes diretos em ${antes.ano}` },
-      { rotulo: "Custaram mais", valor: pc(f.mais, f.igual + f.mais + f.menos), sufixo: "%", detalhe: `Dos contratos fechados de ${antes.ano}` },
+      { rotulo: "Preço final superior", valor: pc(f.mais, f.igual + f.mais + f.menos), sufixo: "%", detalhe: `Dos contratos concluídos de ${antes.ano}` },
     ] },
   };
 }
@@ -477,7 +477,7 @@ export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
   const ad = cs.filter((c) => c[6] === "a");
   const topo: ItemBarra[] = [...cs].sort((a, b) => b[5] - a[5]).slice(0, 7).map((c) => ({ nome: c[7].length > 52 ? `${c[7].slice(0, 50).trimEnd()}…` : c[7], valor: c[5], texto: euros(c[5]), detalhe: d.nomes[c[3]][1] }));
   return {
-    titulo: "Contratos públicos acabados de publicar",
+    titulo: "Contratos públicos recentes",
     subtitulo: `Publicados no Portal BASE de ${dataLonga(d.dias[0][0]).replace(/ de \d{4}$/, "")} a ${dataLonga(d.ate)}.`,
     fonte: "Fonte: IMPIC, Portal BASE",
     endereco: "lusometro.pt/contratos/recentes",
@@ -488,7 +488,7 @@ export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
         { rotulo: "Valor", ...partesEuros(cs.reduce((t, c) => t + c[5], 0)), detalhe: "Soma do preço contratual, sem IVA" },
         { rotulo: "Ajustes diretos", valor: n0(ad.length), detalhe: `No valor de ${euros(ad.reduce((t, c) => t + c[5], 0))}` },
       ] },
-      { tipo: "barras", coluna: "Os maiores contratos", itens: topo },
+      { tipo: "barras", coluna: "Maiores contratos", itens: topo },
     ] },
   };
 }
@@ -499,8 +499,8 @@ export function cartaoChefes(): CartaoPartilha | null {
   if (!d) return null;
   const rep = d.regimes.find((r) => r.id === "republica")!;
   return {
-    titulo: "Quem mais tempo chefiou o Governo",
-    subtitulo: "Os chefes do Governo de Portugal desde a revolução de 1820 e o tempo que somaram no cargo.",
+    titulo: "Chefes do Governo com mais tempo no cargo",
+    subtitulo: "Chefes do Governo de Portugal desde a revolução de 1820, por tempo total no cargo.",
     fonte: "Fonte: Portal do Governo",
     endereco: "lusometro.pt/chefes-do-governo",
     ficheiro: "chefes-do-governo",
@@ -522,8 +522,8 @@ export async function cartaoNatal(): Promise<CartaoPartilha | null> {
   const u = d.epocas.length - 1, [q, v] = somaEpoca(d.totais[u]), [qa, va] = somaEpoca(d.totais[u - 1]), nomes = new Map((await concelhos()).map((c) => [c.codigo, c.nome]));
   const onde = Object.entries(d.pais.epocas[d.epocas[u]].mapa).sort((a, b) => b[1][1] - a[1][1]);
   return {
-    titulo: `Quanto custa o Natal de ${d.epocas[u]}`,
-    subtitulo: `O que o Estado e as autarquias contrataram para o Natal, em contratos publicados no Portal BASE até ${dataLonga(d.ate)}.`,
+    titulo: `Contratos de Natal de ${d.epocas[u]}`,
+    subtitulo: `Contratos do Estado e das autarquias para o Natal publicados no Portal BASE até ${dataLonga(d.ate)}.`,
     fonte: "Fonte: IMPIC, Portal BASE",
     endereco: "lusometro.pt/contratos/natal",
     ficheiro: `contratos-de-natal-${d.epocas[u]}`,
@@ -533,7 +533,7 @@ export async function cartaoNatal(): Promise<CartaoPartilha | null> {
         { rotulo: "Contratos", valor: n0(q), detalhe: `${n0(qa)} no Natal de ${d.epocas[u - 1]}` },
         { rotulo: "Concelhos", valor: n0(onde.length), detalhe: "Com contratos de Natal" },
       ] },
-      { tipo: "barras", coluna: "Os concelhos com mais despesa contratada", itens: onde.slice(0, 8).map(([k, x]) => ({ nome: nomes.get(k) ?? k, valor: x[1], texto: euros(x[1]), detalhe: `${n0(x[0])} contratos` })) },
+      { tipo: "barras", coluna: "Concelhos com maior despesa contratada", itens: onde.slice(0, 8).map(([k, x]) => ({ nome: nomes.get(k) ?? k, valor: x[1], texto: euros(x[1]), detalhe: `${n0(x[0])} contratos` })) },
     ] },
   };
 }
@@ -559,7 +559,7 @@ export function cartaoConcursos(): CartaoPartilha | null {
         { rotulo: "Preço base", ...partesEuros(cs.reduce((t, c) => t + (c.v ?? 0), 0)), detalhe: "Soma dos que o indicam, sem IVA" },
         { rotulo: "Terminam em 7 dias", valor: n0(semana), detalhe: "Prazo para entregar propostas" },
       ] },
-      { tipo: "barras", coluna: "Os de maior preço base", itens: topo },
+      { tipo: "barras", coluna: "Maior preço base", itens: topo },
     ] },
   };
 }
@@ -570,7 +570,7 @@ export function cartaoAlteracoes(): CartaoPartilha | null {
   if (!d) return null;
   const topo: ItemBarra[] = d.maiores.slice(0, 7).map((c) => ({ nome: curto(c[3]), valor: c[8] - c[6], texto: `+${euros(c[8] - c[6])}`, detalhe: `${curto(d.nomes[c[1]][1], 40)}: de ${euros(c[6])} para ${euros(c[8])}` }));
   return {
-    titulo: "Contratos públicos alterados depois de assinados",
+    titulo: "Contratos públicos alterados depois da assinatura",
     subtitulo: `Alterações publicadas no Portal BASE de ${dataLonga(d.desde)} a ${dataLonga(d.ate)}.`,
     fonte: "Fonte: IMPIC, Portal BASE",
     endereco: "lusometro.pt/contratos/alteracoes",
@@ -578,10 +578,10 @@ export function cartaoAlteracoes(): CartaoPartilha | null {
     visual: { tipo: "compor", partes: [
       { tipo: "numeros", colunas: 3, itens: [
         { rotulo: "Contratos alterados", valor: n0(d.doze.contratos), detalhe: `${n0(d.doze.n)} alterações` },
-        { rotulo: "Euros a mais", ...partesEuros(d.doze.mais), detalhe: "Soma das subidas de preço, sem IVA" },
+        { rotulo: "Aumento total", ...partesEuros(d.doze.mais), detalhe: "Soma das subidas de preço, sem IVA" },
         { rotulo: "Mais de 50 % acima", valor: n0(d.doze.acima50), detalhe: "Contratos, face ao preço inicial" },
       ] },
-      { tipo: "barras", coluna: "Os que mais subiram, desde a assinatura", itens: topo },
+      { tipo: "barras", coluna: "Maiores aumentos desde a assinatura", itens: topo },
     ] },
   };
 }
@@ -596,8 +596,8 @@ export function cartaoFinancasCamaras(nomes: Map<string, string>): CartaoPartilh
   const linhas = Object.entries(d.divida_anos[ano] ?? {}).filter(([c]) => nomes.has(c)).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
   const itens: ItemBarra[] = linhas.map(([c, v]) => ({ nome: nomes.get(c)!, valor: v.total, texto: euros(v.total) }));
   return {
-    titulo: `As câmaras municipais com mais dívida, em ${ano}`,
-    subtitulo: "A dívida total de cada município no fim do ano, como a Direção-Geral das Autarquias Locais a publica.",
+    titulo: `Câmaras municipais com maior dívida, em ${ano}`,
+    subtitulo: "Dívida total de cada município no fim do ano, publicada pela Direção-Geral das Autarquias Locais.",
     fonte: "Fonte: Direção-Geral das Autarquias Locais",
     endereco: "lusometro.pt/financas-das-camaras",
     ficheiro: `camaras-divida-${ano}`,
@@ -627,8 +627,8 @@ export function cartaoContasCamara(c: { codigo: string; nome: string; slug: stri
   const capitulos: ItemBarra[] = d.linhas.filter((l) => !l.nivel && l.valores[k]).sort((a, b) => b.valores[k]! - a.valores[k]!).slice(0, 7)
     .map((l) => ({ nome: l.nome, valor: l.valores[k]!, texto: euros(l.valores[k]!) }));
   return {
-    titulo: `As contas da câmara: ${c.nome}`,
-    subtitulo: `O que a câmara municipal cobrou e gastou em ${ano}, com a evolução desde ${h.anos[0]}, e para onde foi a despesa.`,
+    titulo: `Contas da câmara: ${c.nome}`,
+    subtitulo: `Receita e despesa da câmara municipal em ${ano}, com a evolução desde ${h.anos[0]}, e distribuição da despesa.`,
     fonte: "Fonte: Direção-Geral das Autarquias Locais",
     endereco: `lusometro.pt/financas-das-camaras/${c.slug}`,
     ficheiro: `contas-camara-${c.slug}-${ano}`,
@@ -643,8 +643,8 @@ export function cartaoRubricas(nomes: Map<string, string>): CartaoPartilha | nul
   if (!d || !ano) return null;
   const linhas = Object.entries(d.v).flatMap(([c, vs]) => (vs.at(-1) && nomes.has(c) ? [{ codigo: c, nome: nomes.get(c)!, valor: vs.at(-1)! }] : []));
   return {
-    titulo: `Quanto investiu cada câmara municipal em habitação, em ${ano}`,
-    subtitulo: `A despesa paga na rubrica «Habitações», nas ${linhas.length} câmaras com valor. Na página comparam-se todas as rubricas das contas.`,
+    titulo: `Investimento das câmaras municipais em habitação, em ${ano}`,
+    subtitulo: `Despesa paga na rubrica «Habitações», nas ${linhas.length} câmaras com valor. A página compara todas as rubricas das contas.`,
     fonte: "Fonte: Direção-Geral das Autarquias Locais",
     endereco: "lusometro.pt/financas-das-camaras/rubricas",
     ficheiro: `camaras-habitacao-${ano}`,
@@ -660,7 +660,7 @@ export function cartaoFundos(): CartaoPartilha | null {
   const dia = (iso: string) => dataPorExtenso(iso.slice(0, 10));
   return {
     titulo: "Os fundos europeus em Portugal: PRR e Portugal 2030",
-    subtitulo: `O que já foi aprovado e pago no Plano de Recuperação e Resiliência (a ${dia(prr.data)}) e no Portugal 2030 (a ${dia(pt2030.data)}).`,
+    subtitulo: `Montantes aprovados e pagos no Plano de Recuperação e Resiliência (a ${dia(prr.data)}) e no Portugal 2030 (a ${dia(pt2030.data)}).`,
     fonte: `Fontes: ${lista([d.fontes.prr.nome, d.fontes.pt2030.nome])}`,
     endereco: "lusometro.pt/fundos-europeus",
     ficheiro: "fundos-europeus",
@@ -672,7 +672,7 @@ export function cartaoFundos(): CartaoPartilha | null {
           { rotulo: "PRR: pago", ...partesEuros(prr.pago), detalhe: "Pagamentos aos beneficiários" },
           { rotulo: "PRR: projetos concluídos", valor: n0(prr.concluidos) },
           { rotulo: "Portugal 2030: aprovado", ...partesEuros(pt2030.aprovado), detalhe: `${n0(pt2030.operacoes)} operações` },
-          { rotulo: "Portugal 2030: executado", ...partesEuros(pt2030.executado), detalhe: "Despesa dos projetos já feita" },
+          { rotulo: "Portugal 2030: executado", ...partesEuros(pt2030.executado), detalhe: "Despesa executada dos projetos" },
           { rotulo: "Portugal 2030: pago", ...partesEuros(pt2030.pago), detalhe: "Pagamentos aos beneficiários" },
         ] },
       ],
@@ -682,12 +682,12 @@ export function cartaoFundos(): CartaoPartilha | null {
 
 export { DISTRITOS };
 
-/** Quem esteve mais tempo no Governo desde 2015. */
+/** Membros do Governo com mais tempo no cargo desde 2015. */
 export function cartaoGovernos(d: DadosGovernos): CartaoPartilha {
   const l = pessoas(d).slice(0, 9);
   return {
-    titulo: "Quem esteve mais tempo no Governo",
-    subtitulo: "Tempo somado em todos os cargos, nos Governos desde novembro de 2015.",
+    titulo: "Membros do Governo com mais tempo no cargo",
+    subtitulo: "Tempo total em todos os cargos, nos Governos desde novembro de 2015.",
     fonte: "Fonte: Portal do Governo",
     endereco: "lusometro.pt/governos",
     ficheiro: "governos",

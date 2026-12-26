@@ -23,8 +23,8 @@ import "../parlamento/parlamento.css";
 import "./turismo.css";
 
 export const metadata: Metadata = {
-  title: "O turismo em Portugal: de onde vêm, onde dormem e em que meses",
-  description: "As noites dormidas em Portugal por país de origem, em cada concelho e em cada mês, desde 2011, e para onde viajam os portugueses.",
+  title: "Turistas e dormidas em Portugal: origem, concelhos e meses",
+  description: "Dormidas em Portugal por país de residência, concelho e mês, desde 2011, e destinos das viagens dos residentes em Portugal.",
   alternates: { canonical: "/turismo" },
 };
 
@@ -42,10 +42,8 @@ export default async function PaginaTurismo() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="chegadas" tamanho={72} classe="tema-icone" />
-          <h1>O turismo em Portugal</h1>
-          <p className="tema-resumo">
-            De onde vem quem cá dorme, em que concelhos fica, em que meses, e para onde vão os portugueses.
-            <Info sobre="estes dados">As dormidas vêm do inquérito mensal do INE aos hotéis, ao alojamento local com dez ou mais camas e ao turismo rural. Não entram as casas mais pequenas de alojamento local, as casas de família nem os parques de campismo. As viagens dos portugueses vêm do Eurostat.</Info>
+          <h1>Turistas e dormidas</h1>
+          <p className="tema-resumo">Dormidas em Portugal por país de residência, concelho e mês, e destinos das viagens dos residentes em Portugal. <Info sobre="estes dados">As dormidas são as do inquérito mensal do INE aos hotéis, ao alojamento local com dez ou mais camas e ao turismo rural. Não inclui as unidades mais pequenas de alojamento local, o alojamento em casas particulares nem os parques de campismo. As viagens dos residentes em Portugal são do Eurostat.</Info>
           </p>
         </header>
         <Quadro anos={d.anos} paises={d.paises} nacional={d.nacional} total={d.total} />
@@ -53,7 +51,7 @@ export default async function PaginaTurismo() {
         <Respira meses={d.meses} lugares={lugaresMes(d)} {...mapaBase()} />
         <Espiral meses={d.mesesPais} residentes={d.residentes} estrangeiros={d.estrangeiros} />
         <Carimbos anos={d.viagens.anos} dentro={d.viagens.dentro} fora={d.viagens.fora} destinos={destinos} />
-        <section aria-labelledby="tur-frases"><TituloSeccao id="tur-frases" fonte="INE e Eurostat">O que os números mostram</TituloSeccao><Analise itens={analiseTurismo(d, nomes)} /></section>
+        <section aria-labelledby="tur-frases"><TituloSeccao id="tur-frases" fonte="INE e Eurostat">Principais resultados</TituloSeccao><Analise itens={analiseTurismo(d, nomes)} /></section>
         <p className="parlamento-nota nota-fim">
           Fontes: <a href="https://www.ine.pt/xurl/ind/0009183">INE</a>, inquérito à permanência de hóspedes na hotelaria e outros alojamentos, dormidas por país de residência, por concelho e por mês; <a href="https://ec.europa.eu/eurostat/databrowser/view/tour_dem_ttw/default/table">Eurostat</a>, viagens dos residentes por país de destino.
         </p>

@@ -73,9 +73,9 @@ export function Gota({ rede, contorno, inicial, lugares, pedido }: { rede: Rede 
   return (
     <section className="rio-heroi" data-fundo="azul" aria-labelledby="rio-gota" ref={caixa}>
       <div className="rio-texto">
-        <h2 id="rio-gota">Siga uma gota de chuva<Info rotulo="Como se lê este gráfico"><Ler>Toque em qualquer sítio do mapa: a linha amarela é o caminho que a água da chuva faz até ao mar. O perfil ao lado mostra a descida, com a altitude na vertical, e por baixo estão os rios por onde passa.</Ler></Info></h2>
-        <p>Toque num sítio qualquer do mapa e veja por que rios a água vai até ao mar.</p>
-        <div className="rio-comandos"><ListaPendente rotulo="Concelho" opcoes={opcoes} valor={con} onMudar={doConcelho} procurar mostrarRotulo={false} vazio="Escolher um concelho" /><button type="button" onClick={sorte} disabled={!rede}>Outra gota</button></div>
+        <h2 id="rio-gota">Percurso da água da chuva até ao mar<Info rotulo="Como se lê este gráfico"><Ler>Toque em qualquer ponto do mapa: a linha amarela é o percurso da água da chuva até ao mar. O perfil mostra a altitude ao longo do percurso, com a lista dos rios por onde passa.</Ler></Info></h2>
+        <p>Toque em qualquer ponto do mapa para ver os rios por onde a água segue até ao mar.</p>
+        <div className="rio-comandos"><ListaPendente rotulo="Concelho" opcoes={opcoes} valor={con} onMudar={doConcelho} procurar mostrarRotulo={false} vazio="Escolher um concelho" /><button type="button" onClick={sorte} disabled={!rede}>Ponto aleatório</button></div>
         <div className="rio-viagem" aria-live="polite" key={`${v.i}-${v.xs[0]}`}>
           <p className="rio-grande"><b>{kmTexto(v.km)}</b><span>até ao mar, a partir de {metros(v.z)} de altitude</span></p>
           <Perfil v={v} />

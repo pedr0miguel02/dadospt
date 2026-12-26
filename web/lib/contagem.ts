@@ -64,14 +64,14 @@ function valoresDasCopias(): number {
   return n;
 }
 
-/** Indicadores que só aparecem em páginas de comparação: os do Banco Mundial (Portugal no mundo) e os regionais do Eurostat (As regiões na Europa). */
+/** Indicadores que só aparecem em páginas de comparação: os do Banco Mundial (Portugal no mundo) e os regionais do Eurostat (Regiões portuguesas na Europa). */
 function indicadoresDeComparacao(): { fonte: string; n: number; href: string; pagina: string }[] {
   const ler = (f: string): number => {
     try { return ((JSON.parse(readFileSync(path.resolve(raiz(), "data", "paises", f), "utf-8")) as { indicadores?: unknown[] }).indicadores ?? []).length; } catch { return 0; }
   };
   return [
     { fonte: "Banco Mundial", n: ler("mundo.json"), href: "/mundo", pagina: "Portugal no mundo" },
-    { fonte: "Eurostat", n: ler("regioes.json"), href: "/europa/regioes", pagina: "As regiões na Europa" },
+    { fonte: "Eurostat", n: ler("regioes.json"), href: "/europa/regioes", pagina: "Regiões portuguesas na Europa" },
   ].filter((x) => x.n > 0);
 }
 

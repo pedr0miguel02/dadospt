@@ -29,7 +29,7 @@ const euros = (v: number) => {
 };
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const INICIO = { concelho: "", ordem: "prr", distrito: "", minimo: "" };
-const ORDENS = [{ valor: "prr", rotulo: "PRR aprovado" }, { valor: "pago", rotulo: "Parte do PRR já paga" }, { valor: "pt", rotulo: "Portugal 2030 aprovado" }, { valor: "nome", rotulo: "Nome" }];
+const ORDENS = [{ valor: "prr", rotulo: "PRR aprovado" }, { valor: "pago", rotulo: "Percentagem do PRR já paga" }, { valor: "pt", rotulo: "Portugal 2030 aprovado" }, { valor: "nome", rotulo: "Nome" }];
 
 export function TabelaFundos({ linhas }: { linhas: LinhaFundos[] }) {
   const { f, mudar, limpar, ativos } = useFiltros(INICIO);

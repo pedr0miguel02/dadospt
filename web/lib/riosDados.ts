@@ -35,15 +35,15 @@ const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, 
 const artigo = (n: string) => (n.startsWith("Ribeir") || n.startsWith("Vala") ? "a" : "o");
 export function analiseRios(d: DadosRios, e: DadosEstado | null, a: Agua[]): Achado[] {
   const r: Achado[] = [], rios = d.rios, nac = rios.filter((x) => !["Douro", "Tejo", "Guadiana", "Minho", "Lima"].includes(x.b) || x.para), soNosso = nac.filter((x) => !x.fora && !x.para)[0];
-  r.push({ destaque: kmTexto(d.km), texto: `É o comprimento de todos os rios e ribeiras do continente **a partir da terceira ordem**, quando já juntaram a água de várias nascentes. É mais de metade da volta à Terra.` });
-  if (soNosso) r.push({ destaque: kmTexto(soNosso.km), texto: `O **${soNosso.n}** é o rio mais comprido que nasce em Portugal e chega ao mar sem sair do país. Nasce a ${n0(soNosso.z)} metros de altitude.` });
+  r.push({ destaque: kmTexto(d.km), texto: `Comprimento total dos rios e ribeiras do continente **a partir da terceira ordem**, ou seja, depois da junção de várias linhas de água.` });
+  if (soNosso) r.push({ destaque: kmTexto(soNosso.km), texto: `O **${soNosso.n}** é o rio mais longo com nascente e foz em Portugal. Nasce a ${n0(soNosso.z)} metros de altitude.` });
   const af = rios.filter((x) => x.para && !x.fora)[0];
   if (af) r.push({ destaque: kmTexto(af.km), texto: `O maior afluente que nasce em Portugal é ${artigo(af.n)} **${af.n}**: desce de ${n0(af.z)} metros até ao ${af.para} e passa por ${af.cc.length} concelhos.` });
   const inter = d.bacias.filter((b) => b.total), pt = inter.reduce((t, b) => t + b.km2, 0), tudo = d.bacias.reduce((t, b) => t + b.km2, 0);
-  r.push({ destaque: `${Math.round((pt / tudo) * 100)} %`, texto: `Do continente escoa para rios **partilhados com Espanha**: ${inter.sort((x, y) => y.km2 - x.km2).map((b) => b.n).join(", ").replace(/, ([^,]*)$/, " e $1")}.` });
-  if (e) { const t = e.massas.length, bom = e.massas.filter((m) => m[0] <= 2).length; r.push({ destaque: `${Math.round((bom / t) * 100)} %`, texto: `Dos ${n0(t)} troços de rio avaliados tinham um estado ecológico **bom ou excelente** entre ${e.anos.replace(" a ", " e ")}. Só ${e.massas.filter((m) => m[0] === 1).length} chegaram a excelente.` }); }
+  r.push({ destaque: `${Math.round((pt / tudo) * 100)} %`, texto: `Da área do continente pertence a bacias de rios **partilhados com Espanha**: ${inter.sort((x, y) => y.km2 - x.km2).map((b) => b.n).join(", ").replace(/, ([^,]*)$/, " e $1")}.` });
+  if (e) { const t = e.massas.length, bom = e.massas.filter((m) => m[0] <= 2).length; r.push({ destaque: `${Math.round((bom / t) * 100)} %`, texto: `Dos ${n0(t)} troços de rio avaliados tinham um estado ecológico **bom ou excelente** entre ${e.anos.replace(" a ", " e ")}. Apenas ${e.massas.filter((m) => m[0] === 1).length} foram classificados como excelentes.` }); }
   const maior = a.filter((x) => x.t === "albufeira")[0], lag = a.filter((x) => x.t === "lagoa")[0];
-  if (maior && lag) r.push({ destaque: `${n0(maior.km2)} km²`, texto: `**${maior.n.replace("Albufeira de ", "")}** é, de longe, o maior espelho de água do país. Tem o tamanho de ${n0(maior.km2 / lag.km2)} vezes a ${lag.n}, a maior lagoa natural do continente.` });
+  if (maior && lag) r.push({ destaque: `${n0(maior.km2)} km²`, texto: `**${maior.n.replace("Albufeira de ", "")}** é a maior albufeira do país. A área é ${n0(maior.km2 / lag.km2)} vezes superior à da ${lag.n}, a maior lagoa natural do continente.` });
   return r;
 }
 

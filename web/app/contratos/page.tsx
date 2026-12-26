@@ -17,7 +17,7 @@ export function generateMetadata(): Metadata {
   const ano = dadosContratos()?.anos.at(-1)?.ano;
   return {
     title: ano ? `Contratos públicos em ${ano}` : "Contratos públicos",
-    description: "Os contratos públicos registados no Portal BASE: o valor, o ajuste direto, as entidades que mais contratam, as empresas que mais recebem, os maiores contratos e cada câmara municipal, desde 2012.",
+    description: "Contratos públicos registados no Portal BASE desde 2012: valor, tipo de procedimento, entidades que mais contratam, empresas com mais contratos e contratos de cada câmara municipal.",
     alternates: { canonical: "/contratos" },
   };
 }

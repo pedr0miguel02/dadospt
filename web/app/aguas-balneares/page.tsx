@@ -18,7 +18,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Águas balneares",
-  description: "Quantas águas balneares tem cada concelho e a qualidade da água de cada uma, pela classificação oficial da última época balnear.",
+  description: "Número de águas balneares de cada concelho e qualidade da água de cada uma, segundo a classificação oficial da última época balnear.",
   alternates: { canonical: "/aguas-balneares" },
 };
 
@@ -51,15 +51,12 @@ export default async function AguasBalneares() {
         <header className="tema-cabeca">
           <IconeTema tema="aguas-balneares" tamanho={72} classe="tema-icone" />
           <h1>Águas balneares</h1>
-          <p className="tema-resumo">
-            As praias e as zonas de banhos fluviais e de albufeira que o Estado vigia, em cada concelho, com a classe de qualidade da água
-            de cada uma: a classificação oficial que junta as análises das últimas épocas balneares.
-          </p>
+          <p className="tema-resumo">Classe de qualidade da água de cada praia, no mar, nos rios e nas albufeiras. A classificação oficial baseia-se nas análises das últimas épocas balneares.</p>
           <p className="ab-nota">Época balnear de {d.ano}. Dados do INE com a Agência Portuguesa do Ambiente, verificados a {dataHora(d.lido)}.</p>
         </header>
 
-        <section className="ab-abertura" aria-label={`As águas balneares em ${d.ano}`}>
-          <p className="ab-grande"><strong>{n0(total)}</strong> águas balneares em {d.ano}{excelente && d.pais[excelente.c] !== undefined && <>, <strong className="ab-excelente">{n0(d.pais[excelente.c])}</strong> com água de qualidade excelente</>}.<ComoLer>A barra são todas as águas balneares do país e cada cor é uma classificação: quanto mais comprida a cor, mais águas a tiveram.</ComoLer></p>
+        <section className="ab-abertura" aria-label={`Águas balneares em ${d.ano}`}>
+          <p className="ab-grande"><strong>{n0(total)}</strong> águas balneares em {d.ano}{excelente && d.pais[excelente.c] !== undefined && <>, <strong className="ab-excelente">{n0(d.pais[excelente.c])}</strong> com água de qualidade excelente</>}.<ComoLer>A barra representa todas as águas balneares do país e cada cor é uma classe de qualidade.</ComoLer></p>
           <div className="ab-barra" role="img" aria-label={classes.map((c) => `${c.n}: ${n0(d.pais[c.c] ?? 0)}`).join(", ")}>
             {classes.map((c) => (d.pais[c.c] ?? 0) > 0 && <span key={c.c} data-classe={c.tipo} style={{ flexGrow: d.pais[c.c] }} title={`${c.n}: ${n0(d.pais[c.c])}`} />)}
           </div>
@@ -70,8 +67,8 @@ export default async function AguasBalneares() {
 
         <section className="ab-seccao" aria-labelledby="ab-mapa">
           <TituloSeccao id="ab-mapa">
-            Em cada concelho
-            <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, mais águas balneares tem. Ao lado, os concelhos estão espalhados numa régua, do que tem menos ao que tem mais. A cinzento ficam os que não têm nenhuma.</Ler>O número de águas balneares de cada concelho, de todas as classes. Os concelhos sem águas balneares identificadas ficam a
+            Águas balneares por concelho
+            <Info sobre="o mapa"><Ler>Quanto mais escuro o concelho, mais águas balneares tem. Ao lado, cada ponto é um concelho, do valor mais baixo ao mais alto. Os concelhos sem águas balneares estão a cinzento.</Ler>O número de águas balneares de cada concelho, de todas as classes. Os concelhos sem águas balneares identificadas ficam a
               cinzento.
             </Info>
           </TituloSeccao>
@@ -86,7 +83,7 @@ export default async function AguasBalneares() {
         </section>
 
         <section className="ab-seccao" aria-labelledby="ab-mais">
-          <TituloSeccao id="ab-mais" ler={<>Cada barra é um concelho e o comprimento é o número de águas balneares. As cores são as classes de qualidade: quanto mais verde, melhor a água.</>}>Os concelhos com mais águas balneares</TituloSeccao>
+          <TituloSeccao id="ab-mais" ler={<>Cada barra é um concelho e o comprimento é o número de águas balneares. As cores são as classes de qualidade: quanto mais verde, melhor a água.</>}>Concelhos com mais águas balneares</TituloSeccao>
           <ol className="ab-lista">
             {top.map(([c, v], k) => {
               const x = nomes.get(c);
@@ -107,7 +104,7 @@ export default async function AguasBalneares() {
 
         {piores.length > 0 && (
           <section className="ab-seccao" aria-labelledby="ab-atencao">
-            <TituloSeccao id="ab-atencao">Onde a água não chegou a boa</TituloSeccao>
+            <TituloSeccao id="ab-atencao">Águas balneares com classificação inferior a «Boa»</TituloSeccao>
             <div className="ab-piores">
               {piores.map((c) => {
                 const lista = comAguas.filter(([, v]) => (v[c.c] ?? 0) > 0).sort((a, b) => (nomes.get(a[0])?.nome ?? "").localeCompare(nomes.get(b[0])?.nome ?? "", "pt"));
@@ -130,7 +127,7 @@ export default async function AguasBalneares() {
         )}
 
         <p className="ab-mais">
-          <Link href="/indicadores/aguas-balneares-excelentes">Águas balneares excelentes, ao longo dos anos e na Europa</Link>
+          <Link href="/indicadores/aguas-balneares-excelentes">Águas balneares excelentes, evolução e comparação europeia</Link>
         </p>
         <p className="ab-fonte">
           Fonte: <a href={d.url} rel="noopener">{d.fonte}</a>. A classe de cada água balnear é a da classificação oficial no fim da época

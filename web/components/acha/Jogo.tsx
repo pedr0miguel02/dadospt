@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * «Acha que sabe?»: dez perguntas tiradas à sorte de um banco grande, diferentes de cada vez que a página abre, com nove maneiras de
+ * «Teste de conhecimentos»: dez perguntas tiradas à sorte de um banco grande, diferentes de cada vez que a página abre, com nove maneiras de
  * responder (deslizar uma régua, pintar cem pessoas, desenhar uma linha, pôr por ordem, duelos, círculos, o mapa...). Cada resposta
  * vale até 100 pontos. Nada se guarda nem se envia: fica tudo no navegador, enquanto a página está aberta.
  */
@@ -19,7 +19,7 @@ import { Linha, Mapa, Tamanho } from "./Desenhar";
 
 export interface Resultado { pontos: number; disse: string; era: string }
 const N = 10, TIPOS: TipoPergunta[] = ["regua", "gente", "linha", "ano", "linhas", "ordem", "duelo", "tamanho", "mapa"];
-const nota = (p: number) => (p >= 90 ? "Em cheio" : p >= 65 ? "Perto" : p >= 35 ? "Mais ou menos" : "Longe");
+const nota = (p: number) => (p >= 90 ? "Resposta exata" : p >= 65 ? "Perto" : p >= 35 ? "Aproximado" : "Longe");
 
 /** Uma de cada feitio e mais uma, por uma ordem qualquer; nunca duas sobre o mesmo indicador. */
 function tirar(banco: Pergunta[], usadas: Set<string>): Pergunta[] {
@@ -47,7 +47,7 @@ export function Jogo({ total }: { total: number }) {
         <ol className="hcn-cenas" aria-label="Progresso">{Array.from({ length: N }, (_, k) => <li key={k} data-feita={k < i || rs[k] ? "" : undefined}><i style={{ "--p": (rs[k]?.pontos ?? 0) / 100 } as React.CSSProperties} /><span className="sr-only">Pergunta {k + 1}{rs[k] ? `: ${rs[k]!.pontos} pontos` : ""}</span></li>)}</ol>
         <p aria-live="polite"><b>{Math.round(visto)}</b> pontos</p>
       </div>
-      {!p && !fim && <div className="aq-espera">{falhou ? <p>Não foi possível ir buscar as perguntas. Volte a abrir a página.</p> : <p>A tirar dez perguntas de {total}…</p>}</div>}
+      {!p && !fim && <div className="aq-espera">{falhou ? <p>Não foi possível carregar as perguntas. Atualize a página.</p> : <p>A escolher dez perguntas entre {total}…</p>}</div>}
       {p && (
         <section className="aq-pergunta" key={p.id} aria-labelledby="aq-p">
           <header>
@@ -72,10 +72,10 @@ export function Jogo({ total }: { total: number }) {
         <section className="aq-final" aria-labelledby="aq-f">
           <header>
             <h2 id="aq-f">{Math.round(visto)}<small> em 1000</small></h2>
-            <p>{soma >= 800 ? "Conhece o país como poucos." : soma >= 600 ? "Muito bem. Há coisas que já sabia de cor." : soma >= 400 ? "Metade certa, metade surpresa." : "O país não é bem como o imaginava."}</p>
+            <p>{soma >= 800 ? "Resultado excelente." : soma >= 600 ? "Resultado muito bom." : soma >= 400 ? "Resultado médio." : "Resultado abaixo da média. Pode ver a resposta de cada pergunta na lista."}</p>
             <div>
               <button type="button" className="aq-botao" onClick={outra}>Outras dez perguntas</button>
-              <Partilhar ligacao={() => window.location.href.split("#")[0]} titulo="Acha que sabe?" objeto="resultado" nomeFicheiro={() => "lusometro-acha-que-sabe.png"} imagem={async () => (await import("@/lib/imagemPartilha")).desenharCartao({ titulo: "Acha que sabe os números de Portugal?", subtitulo: "Dez perguntas tiradas à sorte, com a resposta oficial depois de cada palpite.", fonte: "Fontes: as de cada pergunta, indicadas na resposta", endereco: "lusometro.pt/acha-que-sabe", ficheiro: "acha-que-sabe", visual: { tipo: "resultado", destaque: { rotulo: "O meu resultado", valor: String(soma), sufixo: "em 1000" }, linhas: ps.slice(0, 6).map((q, k) => ({ rotulo: q.pergunta, valor: `${rs[k]?.pontos ?? 0}` })) } })} />
+              <Partilhar ligacao={() => window.location.href.split("#")[0]} titulo="Teste de conhecimentos" objeto="resultado" nomeFicheiro={() => "lusometro-acha-que-sabe.png"} imagem={async () => (await import("@/lib/imagemPartilha")).desenharCartao({ titulo: "Teste de conhecimentos sobre Portugal", subtitulo: "Dez perguntas escolhidas ao acaso. A resposta oficial aparece depois de cada escolha.", fonte: "Fontes: as de cada pergunta, indicadas na resposta", endereco: "lusometro.pt/acha-que-sabe", ficheiro: "acha-que-sabe", visual: { tipo: "resultado", destaque: { rotulo: "O meu resultado", valor: String(soma), sufixo: "em 1000" }, linhas: ps.slice(0, 6).map((q, k) => ({ rotulo: q.pergunta, valor: `${rs[k]?.pontos ?? 0}` })) } })} />
             </div>
           </header>
           <ol>{ps.map((q, k) => { const x = rs[k]; return <li key={q.id} data-fundo={FUNDO[q.tipo]} style={{ "--i": k } as React.CSSProperties}><b>{x?.pontos ?? 0}</b><Link href={q.href}>{q.pergunta}</Link>{x && <span>{x.era ? `Disse ${x.disse}. Era ${x.era}.` : x.disse}</span>}</li>; })}</ol>

@@ -32,12 +32,12 @@ export default async function PaginaFeriados() {
           <IconeTema tema="calendario" tamanho={72} classe="tema-icone" />
           <h1>Feriados</h1>
           <p className="tema-resumo">
-            Os feriados de cada ano, com os do continente, dos Açores ou da Madeira e o feriado municipal do concelho que escolher.
+            Feriados de cada ano, com os do continente, dos Açores ou da Madeira e o feriado municipal do concelho que escolher.
           </p>
         </header>
         <Feriados municipais={FERIADOS_MUNICIPAIS} concelhos={concelhos} anos={anosDoCalendario()} />
         <section className="cal-fontes" aria-labelledby="cal-fontes">
-          <h2 id="cal-fontes">De onde vêm as datas</h2>
+          <h2 id="cal-fontes">Origem das datas</h2>
           <ul>
             <li>
               Feriados nacionais: Código do Trabalho (Lei n.º 7/2009), artigo 234.º
@@ -54,9 +54,9 @@ export default async function PaginaFeriados() {
               Primeira Oitava, 26 de dezembro (Decreto Legislativo Regional n.º 18/2002/M).
             </li>
             <li>
-              Feriados municipais: fixados por cada assembleia municipal, que os pode mudar.
+              Feriados municipais: fixados por cada assembleia municipal, que os pode alterar.
             </li>
-            <li>As datas que dependem da Páscoa (Carnaval, Sexta-feira Santa, Corpo de Deus e outras) calculam-se pela regra da Páscoa.</li>
+            <li>As datas que dependem da Páscoa (Carnaval, Sexta-feira Santa, Corpo de Deus e outras) são calculadas a partir da data da Páscoa.</li>
           </ul>
         </section>
       </div>

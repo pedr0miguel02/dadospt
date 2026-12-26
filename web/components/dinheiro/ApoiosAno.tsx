@@ -43,7 +43,7 @@ export function ApoiosAno({ anos, inicial }: { anos: ResumoAno[]; inicial: AnoAp
     if (resto > 0) l.push({ id: "resto", nome: "Todas as outras entidades", valor: resto, cor: "var(--tinta-3)" });
     return l;
   }, [visto]);
-  const linhas = lista === "recebe" ? visto.recebe.map((x) => ({ nome: x.nome, valor: x.valor, nota: `${n0(x.n)} ${x.n === 1 ? "apoio" : "apoios"}. ${x.de.length > 1 ? "Quem mais deu" : "Quem deu"}: ${x.de[0]?.nome ?? ""}`, dica: x.de.map((q) => `${q.nome}: ${euros(q.valor)}`).join("\n") }))
+  const linhas = lista === "recebe" ? visto.recebe.map((x) => ({ nome: x.nome, valor: x.valor, nota: `${n0(x.n)} ${x.n === 1 ? "apoio" : "apoios"}. ${x.de.length > 1 ? "Entidades com mais apoios concedidos" : "Entidade"}: ${x.de[0]?.nome ?? ""}`, dica: x.de.map((q) => `${q.nome}: ${euros(q.valor)}`).join("\n") }))
     : visto.maiores.map((x) => ({ nome: x.nome, valor: x.valor, nota: `${x.para ? `${x.para}. ` : ""}${x.de}${x.data ? `, decidido a ${dataLonga(x.data)}` : ""}`, dica: `${x.nome}: ${euros(x.valor)}` }));
   const maxL = Math.max(...linhas.map((l) => l.valor), 1);
   return (
@@ -71,13 +71,13 @@ export function ApoiosAno({ anos, inicial }: { anos: ResumoAno[]; inicial: AnoAp
         </div>
       </section>
       <section aria-labelledby="apo-quem" className={d ? undefined : "apo-espera"}>
-        <TituloSeccao id="apo-quem" ler={<>Cada retângulo grande é uma entidade que dá apoios e a área é o dinheiro. Os de dentro são os apoios maiores dela.</>}>Quem dá, em {visto.ano}</TituloSeccao>
-        <Blocos key={visto.ano} blocos={blocos} formatar={euros} rotulo="Entidades públicas, pelo valor dos apoios que deram" aberto={aberto} aoAbrir={setAberto} />
+        <TituloSeccao id="apo-quem" ler={<>Cada retângulo grande é uma entidade que concede apoios e a sua área é proporcional ao valor. Os retângulos interiores são os seus maiores apoios.</>}>Entidades que concedem apoios, em {visto.ano}</TituloSeccao>
+        <Blocos key={visto.ano} blocos={blocos} formatar={euros} rotulo="Entidades públicas, pelo valor dos apoios concedidos" aberto={aberto} aoAbrir={setAberto} />
       </section>
       <section aria-labelledby="apo-recebe" className={d ? undefined : "apo-espera"}>
         <div className="apo-cabeca">
-          <TituloSeccao id="apo-recebe" ler={<>Cada barra é uma entidade e o comprimento é o que recebeu nesse ano.</>}>{lista === "recebe" ? "Quem mais recebe" : "Os maiores apoios"}, em {visto.ano}</TituloSeccao>
-          <Seletor legenda="Mostrar" valor={lista} onMudar={(v) => { setLista(v as "recebe" | "maiores"); setMais(false); }} opcoes={[{ valor: "recebe", rotulo: "Por entidade" }, { valor: "maiores", rotulo: "Apoio a apoio" }]} />
+          <TituloSeccao id="apo-recebe" ler={<>Cada barra é uma entidade e o comprimento é o que recebeu nesse ano.</>}>{lista === "recebe" ? "Principais beneficiários" : "Maiores apoios"}, em {visto.ano}</TituloSeccao>
+          <Seletor legenda="Mostrar" valor={lista} onMudar={(v) => { setLista(v as "recebe" | "maiores"); setMais(false); }} opcoes={[{ valor: "recebe", rotulo: "Por entidade" }, { valor: "maiores", rotulo: "Por apoio" }]} />
         </div>
         <ol className="din-lista larga">
           {linhas.slice(0, mais ? 40 : 8).map((l, i) => (

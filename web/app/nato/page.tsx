@@ -23,7 +23,7 @@ import { dadosNato, defesaDesde1971, mapaNato, VISTA_NATO } from "@/lib/natoDado
 
 export const metadata: Metadata = {
   title: "Portugal na NATO",
-  description: "Portugal foi um dos doze fundadores da NATO, em 1949. Quem a dirige, os 32 países, quanto gasta cada um em defesa e o que a aliança tem em Portugal.",
+  description: "Portugal é um dos doze países fundadores da NATO, em 1949. Direção da organização, os 32 países, despesa em defesa de cada um e estruturas da NATO em Portugal.",
   alternates: { canonical: "/nato" },
 };
 
@@ -43,10 +43,10 @@ export default function Nato() {
           <PartilharPagina cartao={cartaoNato()} />
         </div>
         <Parada mapa={mapa} vista={VISTA_NATO} />
-        <Regua titulo="Quem dirige a NATO" lista={SECRETARIOS_NATO} fim={hoje.getFullYear() + hoje.getMonth() / 12} abre={<>O secretário‑geral conduz as reuniões e fala pela aliança. É escolhido por consenso, por quatro anos. O cargo foi criado em Lisboa, em fevereiro de 1952.</>}
+        <Regua titulo="Secretário‑geral" lista={SECRETARIOS_NATO} fim={hoje.getFullYear() + hoje.getMonth() / 12} abre={<>O secretário‑geral preside às reuniões e representa a aliança. É escolhido por consenso, por quatro anos. O cargo foi criado em Lisboa, em fevereiro de 1952.</>}
           sobre={[
-            { nome: "Quem decide", texto: <>O Conselho do Atlântico Norte, com um representante de cada país. As decisões tomam‑se por consenso: não há votações.</> },
-            { nome: "Quem fala por Portugal", texto: <>O embaixador Paulo Vizeu Pinheiro, desde outubro de 2024.</> },
+            { nome: "Decisões", texto: <>O Conselho do Atlântico Norte, com um representante de cada país. As decisões são tomadas por consenso, sem votações.</> },
+            { nome: "Representante de Portugal", texto: <>O embaixador Paulo Vizeu Pinheiro, desde outubro de 2024.</> },
           ]}
           fonte={<>Fonte: NATO, <a href="https://www.nato.int/en/about-us/organization/who-we-are/nato-secretaries-general">secretários‑gerais</a> e <a href="https://www.nato.int/en/about-us/organization/who-we-are/member-country-representatives/portugal-permanent-representatives">representantes de Portugal</a>. Fotografia de Mark Rutte: NATO</>} />
         <Defesa anos={tudo.anos} pib={tudo.pib} estimados={d.estimados} />
@@ -55,13 +55,13 @@ export default function Nato() {
         <EmPortugal />
         <Ficha iso="nato" daBandeira="da NATO" factos={[
           ["Nome", "Organização do Tratado do Atlântico Norte"],
-          ["Bandeira", <>Uma rosa dos ventos, que aponta o caminho para a paz, num círculo de união, sobre o azul do Atlântico<Info sobre="a bandeira">O emblema foi adotado a 14 de outubro de 1953.</Info></>],
-          ["Hino", <>De André Reichling, luxemburguês. É oficial desde 2018 e não tem letra<Info sobre="o hino">Toca‑se nas cerimónias desde 1989. Nesse ano cantou‑se também um «Hino do Atlântico», do português José Ludovice.</Info></>],
+          ["Bandeira", <>Uma rosa dos ventos, que simboliza o caminho para a paz, num círculo que representa a união, sobre o azul do Atlântico<Info sobre="a bandeira">O emblema foi adotado a 14 de outubro de 1953.</Info></>],
+          ["Hino", <>De André Reichling, luxemburguês. É oficial desde 2018 e não tem letra<Info sobre="o hino">É tocado nas cerimónias desde 1989. Nesse ano cantou‑se também um «Hino do Atlântico», do português José Ludovice.</Info></>],
           ["Lema", <>«Animus in consulendo liber», do latim: na discussão, espírito livre</>],
-        ]}>A NATO junta 32 países da Europa e da América do Norte. O que decide só vale se todos estiverem de acordo.</Ficha>
-        <Casa id="sede" titulo="A sede, em Bruxelas" sede={SEDE_NATO} texto="Oito alas compridas encaixam umas nas outras como dedos entrelaçados, em sinal de união."
-          factos={[["Mudança", "2018, para o edifício novo"], ["Em Bruxelas desde", "1967; antes, Londres e Paris"], ["Trabalham lá", "Cerca de 4000 pessoas"], ["Reuniões", "Cerca de 6000 por ano"]]}
-          fonte={<>Fontes: <a href="https://www.nato.int/en/about-us/organization">NATO</a> e <a href="https://datastore.brussels/">Paradigm, UrbIS</a> (CC0), o modelo oficial da cidade, de que o Lusómetro fez a maquete. O telhado é desenhado: a fotografia aérea oficial vem desfocada por segurança</>} />
+        ]}>A NATO reúne 32 países da Europa e da América do Norte. As decisões exigem o acordo de todos.</Ficha>
+        <Casa id="sede" titulo="A sede, em Bruxelas" sede={SEDE_NATO} texto="O edifício tem oito alas entrelaçadas, que simbolizam a união."
+          factos={[["Mudança", "2018, no edifício atual"], ["Em Bruxelas desde", "1967; antes, Londres e Paris"], ["Trabalhadores", "Cerca de 4000 pessoas"], ["Reuniões", "Cerca de 6000 por ano"]]}
+          fonte={<>Fontes: <a href="https://www.nato.int/en/about-us/organization">NATO</a> e <a href="https://datastore.brussels/">Paradigm, UrbIS</a> (CC0), o modelo oficial da cidade, de que o Lusómetro fez a maquete. O telhado é desenhado, porque a fotografia aérea oficial está desfocada por motivos de segurança</>} />
       </div>
     </Pagina>
   );

@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export default async function Imagem({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const m = modeloPagina(slug);
-  if (!m) return cartao({ rotulo: "Lusómetro", titulo: "Indicadores", subtitulo: "Os números de Portugal, com dados oficiais." });
+  if (!m) return cartao({ rotulo: "Lusómetro", titulo: "Indicadores", subtitulo: "Dados oficiais sobre Portugal." });
   const pontos = m.principal.pontos.filter((p) => p[1] !== null);
   const ult = pontos[pontos.length - 1];
   // O número grande leva só a unidade curta (%, €, ‰); o resto da unidade vai para o lado, com o período

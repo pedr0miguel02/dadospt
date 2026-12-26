@@ -12,3 +12,6 @@ export function percentagem(p: number): string {
   if (p > 0 && p < 0.05) return "< 0,1 %";
   return `${p.toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(p) < 9.95 ? 1 : 0 })} %`;
 }
+/** O mesmo valor para o meio de uma frase: «4,34 mil milhões de euros», «45,5 milhões de euros», «617 mil euros». */
+export const porExtenso = (t: string) => t.replace(/(\d)([\s\u00a0])mil[\s\u00a0]M€/g, "$1$2mil milhões de euros").replace(/(\d)([\s\u00a0])M€/g, (m, d: string, e: string, i: number, s: string) => `${d}${e}${/(^|[^\d.,])1$/.test(s.slice(0, i + 1)) ? "milhão" : "milhões"} de euros`).replace(/(\d)([\s\u00a0])mil[\s\u00a0]€/g, "$1$2mil euros");
+export const eurosExtenso = (v: number) => porExtenso(euros(v));

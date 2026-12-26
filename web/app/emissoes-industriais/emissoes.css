@@ -21,10 +21,10 @@
 .emi-caixa rect { fill: none; stroke: var(--linha); } .emi-caixa text { font-size: 13px; fill: var(--tinta-3); }
 .emi-ponto { fill-opacity: 0.72; stroke: var(--superficie); stroke-width: 1; cursor: pointer; transition: r 0.6s var(--saida), fill-opacity 0.25s; }
 .emi-ponto:hover, .emi-ponto.ativo { fill-opacity: 1; stroke: var(--tinta); stroke-width: 1.6; } .emi-ponto.fora { fill-opacity: 0.08; }
-.emi-corrida { position: relative; overflow: hidden; transition: height 0.4s var(--saida); }
-.emi-linha { position: absolute; left: 0; right: 0; top: 0; height: 42px; display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr) 92px; align-items: center; gap: 18px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; transition: transform 0.65s var(--saida), opacity 0.35s; }
+.emi-corrida { --alt: 42px; position: relative; height: calc(var(--linhas) * var(--alt)); overflow: hidden; transition: height 0.4s var(--saida); }
+.emi-linha { position: absolute; left: 0; right: 0; top: 0; height: var(--alt); transform: translateY(calc(var(--lugar) * var(--alt))); display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr) 92px; align-items: center; gap: 18px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; transition: transform 0.65s var(--saida), opacity 0.35s; }
 .emi-linha[data-fora] { opacity: 0; pointer-events: none; }
-.emi-nome { min-width: 0; font-weight: 560; font-size: 0.95rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .emi-nome small { margin-left: 8px; font-weight: 400; font-size: 0.84rem; color: var(--tinta-3); }
+.emi-nome { min-width: 0; font-weight: 560; font-size: 0.95rem; line-height: 1.25; } .emi-nome small { margin-left: 8px; font-weight: 400; font-size: 0.84rem; color: var(--tinta-3); }
 .emi-barra { height: 20px; } .emi-barra i { display: block; height: 100%; min-width: 2px; border-radius: 0 5px 5px 0; transition: width 0.65s var(--saida); }
 .emi-linha b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .emi-linha:hover .emi-nome, .emi-linha.ativa .emi-nome { text-decoration: underline; text-underline-offset: 3px; } .emi-linha:focus-visible { outline: 2px solid var(--azulejo); outline-offset: -2px; border-radius: 6px; }
@@ -36,3 +36,4 @@
   .emi-mapa { margin-inline: -8px; }
 }
 @media (prefers-reduced-motion: reduce) { .emi-linha, .emi-barra i, .emi-ponto { transition: none; } }
+@media (max-width: 560px) { .emi-corrida { --alt: 60px; } }

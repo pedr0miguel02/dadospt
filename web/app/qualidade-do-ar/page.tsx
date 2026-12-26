@@ -19,8 +19,8 @@ import { cartaoQualidadeAr } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Qualidade do ar: as estações de Portugal continental, hora a hora",
-  description: "O dióxido de azoto, as partículas PM10 e PM2,5 e o ozono medidos em cada estação das redes de qualidade do ar de Portugal continental, hora a hora, nas últimas 24 horas, com os dados da Agência Portuguesa do Ambiente.",
+  title: "Qualidade do ar em Portugal continental, por hora",
+  description: "Dióxido de azoto, partículas PM10 e PM2,5 e ozono medidos em cada estação de Portugal continental nas últimas 24 horas. Dados da Agência Portuguesa do Ambiente.",
   alternates: { canonical: "/qualidade-do-ar" },
 };
 
@@ -34,7 +34,7 @@ export default function QualidadeDoAr() {
   const dadosEstruturados = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Qualidade do ar nas estações de Portugal continental, hora a hora",
+    name: "Qualidade do ar nas estações de Portugal continental, por hora",
     description: "Médias horárias, ainda por validar, de dióxido de azoto, partículas PM10 e PM2,5 e ozono em cada estação das redes de qualidade do ar de Portugal continental, nas últimas 24 horas. Fonte: Agência Portuguesa do Ambiente, pelo serviço de dados da Agência Europeia do Ambiente.",
     url: `${URL_SITE}/qualidade-do-ar`,
     inLanguage: "pt-PT",
@@ -62,16 +62,13 @@ export default function QualidadeDoAr() {
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="ar" tamanho={72} classe="tema-icone" />
           <h1>Qualidade do ar</h1>
-          <p className="tema-resumo">
-            O ar das estações de medição de Portugal continental, hora a hora, nas últimas 24 horas: o dióxido de azoto do trânsito,
-            as partículas e o ozono, com as medições das redes da Agência Portuguesa do Ambiente.
-          </p>
+          <p className="tema-resumo">Medições das estações de Portugal continental nas últimas 24 horas: dióxido de azoto, partículas e ozono. Os dados são das redes da Agência Portuguesa do Ambiente.</p>
           <p className="parlamento-nota">
             Médias horárias por validar, lidas a {dataHora(d.lido)}. As horas são as de Lisboa.
             <Info sobre="os dados">
               Os valores chegam das estações à Agência Europeia do Ambiente com algumas horas de atraso e só são validados mais tarde
-              pela Agência Portuguesa do Ambiente: podem mudar ou desaparecer. Estes dados atualizam-se quatro vezes por dia. As
-              estações dos Açores e da Madeira, de redes regionais, não constam da lista de estações da APA e ficam de fora.
+              pela Agência Portuguesa do Ambiente: podem ser alterados ou retirados. Estes dados são atualizados quatro vezes por dia. As
+              estações dos Açores e da Madeira, de redes regionais, não constam da lista de estações da APA e não estão incluídas.
             </Info>
           </p>
         </header>
@@ -80,8 +77,8 @@ export default function QualidadeDoAr() {
 
         <section className="parlamento-seccao" aria-labelledby="ar-analise">
           <TituloSeccao id="ar-analise">
-            O que as medições dizem
-            <Info sobre="esta análise">Frases escritas automaticamente a partir das médias horárias das últimas 24 horas, sempre com as mesmas regras. Os limiares são os do Decreto-Lei n.º 102/2010 para médias horárias; as partículas não têm limiar por hora.</Info>
+            Principais resultados
+            <Info sobre="esta análise">Textos gerados automaticamente a partir das médias horárias das últimas 24 horas, sempre com as mesmas regras. Os limiares são os do Decreto-Lei n.º 102/2010 para médias horárias; as partículas não têm limiar por hora.</Info>
           </TituloSeccao>
           <Analise itens={analiseAr(d)} />
         </section>

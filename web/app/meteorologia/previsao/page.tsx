@@ -12,7 +12,7 @@ import { Pagina } from "@/components/Pagina";
 
 export const metadata: Metadata = {
   title: "Previsão do tempo para cinco dias, por distrito e ilha",
-  description: "A previsão do IPMA para os próximos cinco dias em cada capital de distrito e em cada ilha: céu, temperaturas, chuva, vento e índice ultravioleta.",
+  description: "Previsão do IPMA para os próximos cinco dias em cada capital de distrito e em cada ilha: estado do céu, temperaturas, precipitação, vento e índice ultravioleta.",
   alternates: { canonical: "/meteorologia/previsao" },
 };
 
@@ -26,7 +26,7 @@ export default async function Previsao() {
       <div className="pagina-parlamento pagina-meteorologia">
         <header className="ceu-titulo">
           <h1>Previsão</h1>
-          <p>O céu, as temperaturas, a chuva e o vento dos próximos cinco dias, em cada distrito e em cada ilha, segundo o IPMA.</p>
+          <p>Estado do céu, temperaturas, chuva e vento nos próximos cinco dias, em cada distrito e em cada ilha, segundo o IPMA.</p>
         </header>
 
         {tempo?.previsao && (
@@ -52,9 +52,8 @@ export default async function Previsao() {
             <TituloSeccao id="mt-uv">
               <IconeTema tema="sol" tamanho={28} classe="titulo-icone" />
               Índice ultravioleta
-              <Info sobre="o índice ultravioleta"><Ler>Quanto mais comprida e mais escura a barra, mais forte está o sol. A partir de 3 já convém proteger a pele, e a partir de 8 a proteção tem de ser reforçada.</Ler>O índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha; no mapa,
-                o valor mais alto de cada distrito ou região. As classes são as da Organização Mundial da Saúde: a partir de 3 recomenda-se
-                proteção e, a partir de 8, proteção reforçada.
+              <Info sobre="o índice ultravioleta"><Ler>Quanto mais comprida e mais escura a barra, mais intensa a radiação ultravioleta. A partir de 3 recomenda‑se proteção e a partir de 8 proteção reforçada.</Ler>Índice ultravioleta máximo previsto pelo IPMA para o dia, com céu limpo, nos locais de cada distrito e de cada ilha; no mapa,
+                o valor mais alto de cada distrito ou região. As classes são as da Organização Mundial da Saúde.
               </Info>
             </TituloSeccao>
             <IndiceUv dias={tempo.uv.dias} locais={tempo.uv.locais} />

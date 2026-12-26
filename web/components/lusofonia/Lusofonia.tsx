@@ -35,22 +35,22 @@ export function Lusofonia({ mapas, relacoes, medidas, fontes }: { mapas: Record<
         <div className="lu-palco">
           <Pano iso={c} nome={f.de} sopro={sopro} />
           <div><button type="button" className="lu-tocar" data-sem-imagem="" onClick={() => (toca ? parar() : tocar())} aria-label={toca ? "Parar o hino" : `Ouvir o hino ${f.de}`}><svg viewBox="0 0 24 24" aria-hidden="true">{toca ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5v14l11-7z" />}</svg><span><small>Hino</small>{f.hino}</span></button>
-            {falhou && <p role="status">Não foi possível tocar este hino aqui.</p>}
-            <dl key={c}><div><dt>Capital</dt><dd>{f.capital}</dd></div><div><dt>{casa ? "Desde quando" : "Independência"}</dt><dd>{f.independencia}</dd></div><div><dt>{f.lingua.includes(" ") ? "Línguas oficiais" : "Língua oficial"}</dt><dd>{f.lingua}</dd></div><div><dt>Moeda</dt><dd>{f.moeda}</dd></div></dl></div>
+            {falhou && <p role="status">Não foi possível reproduzir este hino.</p>}
+            <dl key={c}><div><dt>Capital</dt><dd>{f.capital}</dd></div><div><dt>{casa ? "Independência" : "Independência"}</dt><dd>{f.independencia}</dd></div><div><dt>{f.lingua.includes(" ") ? "Línguas oficiais" : "Língua oficial"}</dt><dd>{f.lingua}</dd></div><div><dt>Moeda</dt><dd>{f.moeda}</dd></div></dl></div>
         </div>
         <p className="org-fonte">{fontes.pais}</p>
       </section>
       <Mapa c={c} mapas={mapas} aoEscolher={escolher} fonte={fontes.mapa} />
       <section className="lu-lacos" aria-labelledby="lu-lacos">
-        <TituloSeccao id="lu-lacos" ler={<>Cada gráfico tem a sua escala e mostra uma ligação entre os dois países, ano a ano. Passe por cima, ou toque, para ver o valor de cada ano.</>}>{casa ? "Portugal e os outros oito" : `Portugal e ${f.o}`}</TituloSeccao>
+        <TituloSeccao id="lu-lacos" ler={<>Cada gráfico tem a sua escala e mostra uma relação entre os dois países em cada ano. Passe o rato ou toque para ver os valores.</>}>{casa ? "Portugal e os outros oito países" : `Portugal e ${f.o}`}</TituloSeccao>
         <div className="lu-quatro">
-          <div><h3>Quem vive cá</h3><p><b>{re ? n0(re.v) : "–"}</b> {casa ? "pessoas com a nacionalidade de um dos oito" : `pessoas com nacionalidade ${f.gentio}`} viviam em Portugal no começo de {re?.ano}.</p>
+          <div><h3>Residentes em Portugal</h3><p><b>{re ? n0(re.v) : "–"}</b> {casa ? "pessoas com a nacionalidade de um dos oito" : `pessoas com nacionalidade ${f.gentio}`} viviam em Portugal no começo de {re?.ano}.</p>
             <LinhaAnos anos={rs.anos} linhas={[{ nome: "Residentes", valores: rs.v, cor: "var(--lu-tinta)" }]} formatar={n0} rotulo={casa ? "Residentes em Portugal com a nacionalidade de um dos oito países" : `Residentes em Portugal com nacionalidade ${f.gentio}`} altura={180} /></div>
-          <div><h3>O que se troca</h3><p>Em {ex.ano}, Portugal vendeu {f.a} <b>{milhoes(ex.v)}</b> em bens e comprou <b>{milhoes(im.v)}</b>.</p>
-            <LinhaAnos anos={r.exp.anos} linhas={[{ nome: "Vendemos", valores: r.exp.v, cor: "var(--lu-tinta)" }, { nome: "Compramos", valores: r.imp.v, cor: "var(--lu-forte)" }]} formatar={(v) => `${n1(v)} M€`} rotulo={`Bens vendidos e comprados entre Portugal e ${casa ? "os outros oito países" : f.o}, em milhões de euros`} altura={180} area={false} /></div>
-          <div><h3>Quem voa</h3>{vo.v > 0 ? <><p><b>{n0(vo.v)}</b> passageiros voaram entre Portugal e {casa ? "esses países" : f.o} em {vo.ano}, nos dois sentidos.</p>
+          <div><h3>Comércio de bens</h3><p>Em {ex.ano}, Portugal exportou {f.a} <b>{milhoes(ex.v)}</b> em bens e importou <b>{milhoes(im.v)}</b>.</p>
+            <LinhaAnos anos={r.exp.anos} linhas={[{ nome: "Exportações", valores: r.exp.v, cor: "var(--lu-tinta)" }, { nome: "Importações", valores: r.imp.v, cor: "var(--lu-forte)" }]} formatar={(v) => `${n1(v)} M€`} rotulo={`Exportações e importações de bens entre Portugal e ${casa ? "os outros oito países" : f.o}, em milhões de euros`} altura={180} area={false} /></div>
+          <div><h3>Passageiros aéreos</h3>{vo.v > 0 ? <><p><b>{n0(vo.v)}</b> passageiros voaram entre Portugal e {casa ? "esses países" : f.o} em {vo.ano}, nos dois sentidos.</p>
             <LinhaAnos anos={r.voos.anos} linhas={[{ nome: "Passageiros", valores: r.voos.v, cor: "var(--lu-tinta)" }]} formatar={n0} rotulo={`Passageiros entre Portugal e ${casa ? "os outros oito países" : f.o}`} altura={180} /></> : <p>Não há voos diretos registados em {vo.ano}.</p>}</div>
-          <div><h3>Como votam na ONU</h3><p>{casa ? <>Em {ou?.ano}, os outros oito votaram como Portugal em <b>{n0(ou?.v ?? 0)}&nbsp;%</b> das votações da Assembleia Geral, em média.</> : <>Em {ou?.ano}, {f.o} votou como Portugal em <b>{n0(ou?.v ?? 0)}&nbsp;%</b> das votações da Assembleia Geral.</>}</p>
+          <div><h3>Votações na ONU</h3><p>{casa ? <>Em {ou?.ano}, os outros oito países votaram da mesma forma que Portugal em <b>{n0(ou?.v ?? 0)}&nbsp;%</b> das votações da Assembleia Geral, em média.</> : <>Em {ou?.ano}, {f.o} votou da mesma forma que Portugal em <b>{n0(ou?.v ?? 0)}&nbsp;%</b> das votações da Assembleia Geral.</>}</p>
             <LinhaAnos anos={on.anos} linhas={[{ nome: "Votos iguais", valores: on.v, cor: "var(--lu-tinta)" }]} formatar={(v) => `${n0(v)}\u00a0%`} rotulo={`Percentagem de votos iguais aos de Portugal na Assembleia Geral da ONU: ${f.nome}`} altura={180} /></div>
         </div>
         <p className="org-fonte">{fontes.relacoes}</p>

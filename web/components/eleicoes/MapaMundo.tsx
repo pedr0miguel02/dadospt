@@ -118,7 +118,7 @@ export function MapaMundo({ areas, escolhido, onEscolher, realce, titulo }: {
         <div className="mapa-a-carregar" aria-hidden="true" style={{ aspectRatio: "1000 / 469" }} />
       )}
       <figcaption className="ele-mapa-dica" aria-live="polite">
-        {mostrar && areas[mostrar] ? <><BandeiraPais pais={mostrar} largura={20} /> <strong>{nomePais(mostrar)}</strong> {areas[mostrar].rotulo}</> : "Carregue num país ou num grupo de países para ver os resultados."}
+        {mostrar && areas[mostrar] ? <><BandeiraPais pais={mostrar} largura={20} /> <strong>{nomePais(mostrar)}</strong> {areas[mostrar].rotulo}</> : "Escolha um país ou um grupo de países para ver os resultados."}
       </figcaption>
     </figure>
   );

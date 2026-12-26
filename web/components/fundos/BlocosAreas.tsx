@@ -66,9 +66,10 @@ export function BlocosAreas({ blocos }: { blocos: Bloco[] }) {
     <figure className="fu-blocos">
       {/* Uma disposição larga para o computador e uma alta para o telemóvel (fundos.css escolhe) */}
       <Disposicao ordenados={ordenados} W={1000} H={420} largura={1160} classe="fu-blocos-largo" letra={{ grande: 15.7, medio: 11.8 }} />
+      <Disposicao ordenados={ordenados} W={800} H={620} largura={690} classe="fu-blocos-meio" letra={{ grande: 15.7, medio: 11.8 }} />
       <Disposicao ordenados={ordenados} W={600} H={900} largura={358} classe="fu-blocos-alto" letra={{ grande: 12.8, medio: 11.2 }} />
       <figcaption className="fu-blocos-legenda">
-        <span className="fu-blocos-legenda-titulo">Parte do aprovado já paga</span>
+        <span className="fu-blocos-legenda-titulo">Percentagem do aprovado já paga</span>
         <ul>
           {CLASSES.map((c, k) => (
             <li key={c.rotulo}><span className={`mapa-legenda-cor mapa-${k + 1}`} aria-hidden="true" />{c.rotulo}</li>

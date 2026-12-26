@@ -112,7 +112,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         setOpcoes(r); setOpcao(0); setACalcular(false);
         if (r[0]) enquadrarOpcao(r[0], g);
       })
-      .catch(() => { if (vivo) { setACalcular(false); setAviso("Não foi possível calcular o caminho. Tente outra vez."); } });
+      .catch(() => { if (vivo) { setACalcular(false); setAviso("Não foi possível calcular o caminho. Tente novamente."); } });
     return () => { vivo = false; };
   }, [dados, origem, destino, prepararGrafo]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -139,7 +139,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
   };
   const minhaLocalizacao = () => {
     if (!dados || !navigator.geolocation) { setAviso("Este navegador não indica a localização."); return; }
-    setAviso("A procurar a sua localização…");
+    setAviso("A obter a localização…");
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const p = deGraus(dados, pos.coords.longitude, pos.coords.latitude);
@@ -147,7 +147,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
         setAviso("");
         definir("origem", { ...p, nome: "A minha localização" });
       },
-      () => setAviso("Não foi possível saber a sua localização (o navegador não a deu)."),
+      () => setAviso("Não foi possível obter a localização (o navegador não a disponibilizou)."),
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
     );
   };
@@ -290,7 +290,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
       if (t.tipo === "pe") {
         const primeiro = k === 0, ultimo = k === o.trocos.length - 1;
         const para = primeiro && t.paraParagem >= 0 ? nomeParagem(grafo.rede[t.paraParagem], grafo.local[t.paraParagem]) : ultimo ? (destino?.nome ?? "o destino") : t.paraParagem >= 0 ? nomeParagem(grafo.rede[t.paraParagem], grafo.local[t.paraParagem]) : "";
-        const texto = ultimo ? (o.trocos.length === 1 ? `A pé até ${destino?.nome ?? "ao destino"}` : "A pé até ao destino") : primeiro ? `A pé até ${para}` : `A pé até ${para}, para mudar de linha`;
+        const texto = ultimo ? (o.trocos.length === 1 ? `A pé até ${destino?.nome ?? "ao destino"}` : "A pé até ao destino") : primeiro ? `A pé até ${para}` : `A pé até ${para}, para transbordo`;
         itens.push(
           <li key={k} className="tr-passo tr-passo-pe">
             <span className="tr-passo-icone" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8.5" cy="2.6" r="1.6" fill="currentColor" /><path d="M8 5.2 6.2 9l2.3 1.6L7.6 15M7.5 5.5l2.4 2.6 2.1.6M6.4 8.5 4.2 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
@@ -334,7 +334,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
       <Alcance dados={dados} erro={erro} preparar={prepararGrafo} sugerir={sugerir} pedirNomes={pedirNomes} aoIr={(de, para) => { definir("origem", de); definir("destino", para); verMapa(); }} />
 
-      <section className="tr-agora" aria-label={`As redes de ${resumo.nome} em números`}>
+      <section className="tr-agora" aria-label={`As redes de ${resumo.nome}; principais números`}>
         <dl className="tr-contas">
           {autocarros && <div><dt>Linhas de autocarro<small>{autocarros.nome}</small></dt><dd>{numero(autocarros.linhas, 0)}</dd></div>}
           {autocarros && <div><dt>Paragens de autocarro<small>{autocarros.nome}</small></dt><dd>{numero(autocarros.paragens, 0)}</dd></div>}
@@ -345,7 +345,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
       <section ref={seccaoMapa} className={`tr-mapa-seccao${ecraInteiro ? " tr-ecra-inteiro" : ""}`} aria-labelledby="tr-mapa-t">
         <div className="tr-planear">
-          <TituloSeccao id="tr-mapa-t" ler="Cada traço é o caminho de uma linha de autocarro ou de metro. Quando aproxima, aparecem as paragens: toque numa para ver as linhas que lá passam. Escolhidos dois sítios, o mapa mostra só o percurso.">Como ir de um sítio a outro</TituloSeccao>
+          <TituloSeccao id="tr-mapa-t" ler="Cada traço é o percurso de uma linha de autocarro ou de metro. Aproxime o mapa para ver as paragens e toque numa para ver as linhas. Depois de escolher dois locais, o mapa mostra apenas o percurso.">Percurso entre dois locais</TituloSeccao>
           <div className="tr-campos">
             <Campo
               qual="origem" valor={textoO}
@@ -355,7 +355,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
               escolhendo={aEscolher === "origem"}
               aoEscolherNoMapa={() => setAEscolher(aEscolher === "origem" ? null : "origem")}
               aoFoco={pedirNomes}
-              extra={<button type="button" className="tr-aqui" onClick={minhaLocalizacao} title="Partir de onde estou" aria-label="Partir de onde estou"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="8" cy="8" r="1.6" fill="currentColor" /><path d="M8 1v2.4M8 12.6V15M1 8h2.4M12.6 8H15" stroke="currentColor" strokeWidth="1.5" /></svg></button>}
+              extra={<button type="button" className="tr-aqui" onClick={minhaLocalizacao} title="Usar a localização atual" aria-label="Usar a localização atual"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="8" cy="8" r="1.6" fill="currentColor" /><path d="M8 1v2.4M8 12.6V15M1 8h2.4M12.6 8H15" stroke="currentColor" strokeWidth="1.5" /></svg></button>}
             />
             <Campo
               qual="destino" valor={textoD}
@@ -407,8 +407,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
           <div className="tr-opcoes" aria-live="polite">
             {opcoes.length === 0 ? (
               <p className="tr-nota">
-                Não se encontrou um caminho com estas redes (até duas mudanças e um quilómetro a pé em cada ponta). Experimente
-                um ponto de partida ou de chegada mais perto de uma paragem.
+                Não foi encontrado um percurso com estas redes (até dois transbordos e um quilómetro a pé em cada extremo). Escolha um ponto de partida ou de chegada mais próximo de uma paragem.
               </p>
             ) : (
               <>
@@ -438,21 +437,18 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
                 </ol>
                 {opcoes[opcao] && passos(opcoes[opcao])}
                 <p className="tr-nota">
-                  Os tempos são aproximados e não contam a espera: os da viagem vêm dos planos publicados pelos operadores (num dia
-                  útil, a meio do dia) e os a pé da distância em linha reta, mais um quarto para as ruas, a 4,7 km/h. É uma
-                  indicação: antes de viajar, confirme no operador.
+                  Os tempos são aproximados e não incluem a espera: os de viagem são os dos planos publicados pelos operadores (num dia útil, a meio do dia) e os a pé são calculados com a distância em linha reta mais 25 %, a 4,7 km/h. Antes de viajar, confirme a informação junto do operador.
                   {caducados.map((r) => ` As linhas, as paragens e os tempos da ${r.nome} são os do último plano que publicou (até ${dataCurta(r.validoAte)}).`).join("")}
                   {regiao === "lisboa"
-                    ? " Só entram a Carris Metropolitana e o Metro de Lisboa: ficam de fora a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos e outras empresas."
-                    : " Só entram a STCP e o Metro do Porto: ficam de fora os comboios e outras empresas de autocarros."}
+                    ? " Inclui apenas a Carris Metropolitana e o Metro de Lisboa. Não inclui a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos e outras empresas."
+                    : " Inclui apenas a STCP e o Metro do Porto. Não inclui os comboios nem outras empresas de autocarros."}
                 </p>
               </>
             )}
           </div>
         )}
         <p className="tr-mapa-nota">
-          Cada ponto cinzento é uma paragem de autocarro, cada círculo branco uma estação de metro e cada quadrado roxo um lugar
-          conhecido (estádios, museus, hospitais, estações de comboio…); cada traço é uma linha, com a cor do operador. Arraste
+          Cada ponto cinzento é uma paragem de autocarro, cada círculo branco uma estação de metro e cada quadrado roxo um local de interesse (estádios, museus, hospitais, estações de comboio…); cada traço é uma linha, com a cor do operador. Arraste
           com um dedo, aproxime com dois ou com dois toques; toque num lugar, numa paragem ou numa linha para a ver.
         </p>
       </section>
@@ -460,7 +456,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
       <div className="tr-grelha">
         {resumo.metro.length > 0 && metro && (
           <section aria-labelledby="tr-metro-t" className="tr-metro-seccao">
-            <TituloSeccao id="tr-metro-t" ler={<>Cada linha do desenho é uma linha do metro, com a sua cor, e cada bolinha é uma estação.</>}>As linhas do {metro.nome}</TituloSeccao>
+            <TituloSeccao id="tr-metro-t" ler={<>Cada linha do desenho é uma linha do metro, com a sua cor, e cada círculo é uma estação.</>}>As linhas do {metro.nome}</TituloSeccao>
             <p className="tr-sub">Os terminais, a extensão e as estações de cada linha.</p>
             <ol className="tr-linhas tr-metro">
               {resumo.metro.map((l) => (
@@ -479,7 +475,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {autocarros && (
           <section aria-labelledby="tr-mais-paragens-t">
-            <TituloSeccao id="tr-mais-paragens-t">As linhas com mais paragens</TituloSeccao>
+            <TituloSeccao id="tr-mais-paragens-t">Linhas com mais paragens</TituloSeccao>
             <p className="tr-sub">{autocarros.nome}: paragens de cada linha, nos dois sentidos.</p>
             <ol className="tr-linhas">
               {resumo.maisParagens.map((l) => (
@@ -497,7 +493,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {autocarros && (
           <section aria-labelledby="tr-compridas-t">
-            <TituloSeccao id="tr-compridas-t">As linhas mais compridas</TituloSeccao>
+            <TituloSeccao id="tr-compridas-t">Linhas mais compridas</TituloSeccao>
             <p className="tr-sub">{autocarros.nome}: extensão do percurso mais longo, em quilómetros.</p>
             <ol className="tr-linhas">
               {resumo.maisCompridas.map((l) => (
@@ -515,8 +511,8 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {autocarros && (
           <section aria-labelledby="tr-paragens-t">
-            <TituloSeccao id="tr-paragens-t">As paragens com mais linhas</TituloSeccao>
-            <p className="tr-sub">{autocarros.nome}: quantas linhas param em cada uma.</p>
+            <TituloSeccao id="tr-paragens-t">Paragens com mais linhas</TituloSeccao>
+            <p className="tr-sub">{autocarros.nome}: número de linhas em cada paragem.</p>
             <ol className="tr-linhas tr-paragens">
               {resumo.paragensMaisLinhas.map((p) => (
                 <li key={p.i}>
@@ -532,7 +528,7 @@ export function Transportes({ resumos }: { resumos: Record<Regiao, ResumoRegiao>
 
         {resumo.porMunicipio.length > 0 && (
           <section aria-labelledby="tr-mun-t" className="tr-mun-seccao">
-            <TituloSeccao id="tr-mun-t" ler={<>Cada barra é um município e o comprimento é o número de paragens. O número da direita são as linhas que lá passam. Toque num para o ver no mapa.</>}>Por município</TituloSeccao>
+            <TituloSeccao id="tr-mun-t" ler={<>Cada barra é um município e o comprimento é o número de paragens. O número à direita é o de linhas. Toque num município para o ver no mapa.</>}>Paragens e linhas por município</TituloSeccao>
             <p className="tr-sub">{autocarros?.nome}: paragens (nas barras) e linhas que lá param (à direita). Toque num município para o ver no mapa.</p>
             <ol className="tr-municipios">
               <li className="tr-mun-cabeca" aria-hidden="true"><span /><span>Paragens</span><span>Linhas</span></li>

@@ -17,8 +17,8 @@ import { dataLonga } from "@/lib/periodos";
 import "./escolas.css";
 
 export const metadata: Metadata = {
-  title: "Escolas: quantos alunos acabam a tempo, escola a escola",
-  description: "As escolas básicas, secundárias e profissionais do Continente: quantos alunos acabam cada ciclo no tempo esperado, o que seria de esperar para alunos com um perfil semelhante, e quantos alunos têm, por concelho.",
+  title: "Escolas: conclusão no tempo esperado, por escola",
+  description: "Escolas básicas, secundárias e profissionais do continente: percentagem de alunos que concluem cada ciclo no tempo esperado, comparação com alunos de perfil semelhante e número de alunos.",
   alternates: { canonical: "/escolas" },
 };
 
@@ -36,18 +36,16 @@ export default async function PaginaEscolas() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="escolas" tamanho={72} classe="tema-icone" />
-          <h1>As escolas, uma a uma</h1>
-          <p className="tema-resumo">
-            {d.escolas.length.toLocaleString("pt-PT", { useGrouping: "always" })} escolas do Continente: quantos alunos acabam cada ciclo no tempo previsto, e se são mais ou menos do que seria de esperar.
-            <Info sobre="estes dados">
-              São as bases de dados do portal InfoEscolas, da Direção-Geral de Estatísticas da Educação e Ciência, de {d.edicao}. Não é uma lista das melhores escolas: compara cada uma com a média do país para alunos com um
+          <h1>Escolas</h1>
+          <p className="tema-resumo">{d.escolas.length.toLocaleString("pt-PT", { useGrouping: "always" })} escolas do continente, com a percentagem de alunos que concluem cada ciclo no tempo esperado e a comparação com a média do país para alunos de perfil semelhante. <Info sobre="estes dados">
+              São as bases de dados do portal InfoEscolas, da Direção-Geral de Estatísticas da Educação e Ciência, de {d.edicao}. Não é uma classificação das escolas: compara cada uma com a média do país para alunos com um
               perfil semelhante. O portal não tem as escolas da Madeira e dos Açores.
             </Info>
           </p>
         </header>
         <Escolas
           inicial={pontosEscolas(d, "sc")} anos={d.anos} anosAlunos={d.anos_alunos} pais={d.pais} concelhos={d.concelhos} nomes={nomes} primeiras={escolasDoConcelho(d, "0603")}
-          frases={<section aria-labelledby="esc-frases"><TituloSeccao id="esc-frases">O que as escolas mostram</TituloSeccao><Analise itens={analiseEscolas(d, (c) => nome.get(c) ?? c)} /></section>}
+          frases={<section aria-labelledby="esc-frases"><TituloSeccao id="esc-frases">Principais resultados</TituloSeccao><Analise itens={analiseEscolas(d, (c) => nome.get(c) ?? c)} /></section>}
         />
         <p className="parlamento-nota nota-fim">
           Fonte: DGEEC, <a href={d.url}>InfoEscolas</a>, bases de dados de {d.edicao}, lidas a {dataLonga(d.atualizado.slice(0, 10))}.

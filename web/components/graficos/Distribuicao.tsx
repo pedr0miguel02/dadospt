@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Como se espalham os valores de cada grupo, em linhas: em caixas (metade dos valores dentro da caixa, uma agulha no do meio) ou em
+ * Como se espalham os valores de cada grupo, em linhas: em caixas (metade dos valores dentro da caixa, uma agulha nvalor do meio) ou em
  * violinos (mais largo onde há mais valores). Os rótulos, a escala e a ordem são os mesmos nas duas vistas. Passar ou carregar numa
  * linha diz os números por extenso; um item em destaque (um concelho, um curso) fica assinalado na linha dele.
  */
@@ -44,7 +44,7 @@ export function Distribuicao({ grupos, vista, formatar, comUnidade, itens, umIte
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [vista, linhas, lo, hi]);
   const sel = linhas.find((l) => l.g.id === aberta), pos = (u: number) => esq + 8 + ((u - lo) / (hi - lo)) * (W - esq - dir - 16);
-  const dica = ({ g, c }: Linha) => (c.n < minimo ? `${g.nome}\n${c.n} ${c.n === 1 ? umItem : itens}${c.n === 1 ? "" : `, de ${formatar(c.min)} a ${comUnidade(c.max)}`}` : `${g.nome}: ${c.n} ${itens}\nO do meio: ${comUnidade(c.med)}\nMetade entre ${formatar(c.q1)} e ${comUnidade(c.q3)}\nDe ${formatar(c.min)} a ${comUnidade(c.max)}`);
+  const dica = ({ g, c }: Linha) => (c.n < minimo ? `${g.nome}\n${c.n} ${c.n === 1 ? umItem : itens}${c.n === 1 ? "" : `, de ${formatar(c.min)} a ${comUnidade(c.max)}`}` : `${g.nome}: ${c.n} ${itens}\nValor do meio: ${comUnidade(c.med)}\nMetade entre ${formatar(c.q1)} e ${comUnidade(c.q3)}\nDe ${formatar(c.min)} a ${comUnidade(c.max)}`);
   return (
     <div className="dst" ref={cx}>
       <Chave vista={vista} itens={itens} />
@@ -78,7 +78,7 @@ export function Distribuicao({ grupos, vista, formatar, comUnidade, itens, umIte
       </svg>
       {sel && (
         <div className="dst-aberta" aria-live="polite">
-          <p><b>{sel.g.nome}.</b> {sel.c.n >= minimo ? <>Metade dos {sel.c.n} {itens} fica entre {formatar(sel.c.q1)} e {comUnidade(sel.c.q3)}. O valor do meio é {comUnidade(sel.c.med)}.</> : <>Só {sel.c.n} {sel.c.n === 1 ? umItem : itens}.</>}</p>
+          <p><b>{sel.g.nome}.</b> {sel.c.n >= minimo ? <>Metade dos {sel.c.n} {itens} fica entre {formatar(sel.c.q1)} e {comUnidade(sel.c.q3)}. O valor mediano é {comUnidade(sel.c.med)}.</> : <>Só {sel.c.n} {sel.c.n === 1 ? umItem : itens}.</>}</p>
           <Pontas l={sel} formatar={comUnidade} aoEscolher={aoEscolher} />
         </div>
       )}
@@ -88,7 +88,7 @@ export function Distribuicao({ grupos, vista, formatar, comUnidade, itens, umIte
 
 function Pontas({ l, formatar, aoEscolher }: { l: Linha; formatar: (v: number) => string; aoEscolher?: (id: string) => void }) {
   const o = [...l.g.itens].sort((a, b) => b.v - a.v), tres = o.length > 6 ? [o.slice(0, 3), o.slice(-3).reverse()] : [o];
-  return <>{tres.map((xs, k) => <p key={k}><span>{o.length > 6 ? (k ? "Mais baixos" : "Mais altos") : "Do mais alto ao mais baixo"}</span>{xs.map((i) => (aoEscolher ? <button key={i.id} type="button" onClick={() => aoEscolher(i.id)}>{i.nome} <b>{formatar(i.v)}</b></button> : <em key={i.id}>{i.nome} <b>{formatar(i.v)}</b></em>))}</p>)}</>;
+  return <>{tres.map((xs, k) => <p key={k}><span>{o.length > 6 ? (k ? "Mais baixos" : "Mais altos") : "Diferença entre o mais alto e o mais baixo"}</span>{xs.map((i) => (aoEscolher ? <button key={i.id} type="button" onClick={() => aoEscolher(i.id)}>{i.nome} <b>{formatar(i.v)}</b></button> : <em key={i.id}>{i.nome} <b>{formatar(i.v)}</b></em>))}</p>)}</>;
 }
 
 /** Como se lê, em desenho: uma linha de exemplo com os nomes das partes. */
@@ -97,13 +97,13 @@ function Chave({ vista, itens }: { vista: Vista; itens: string }) {
     <p className="dst-chave" aria-hidden="true">
       {vista === "caixas" ? (
         <><span><svg width="46" height="20" viewBox="0 0 46 20"><rect className="corpo" x="1" y="1" width="44" height="18" rx="8" /></svg>metade dos {itens}</span>
-          <span><svg width="8" height="22" viewBox="0 0 8 22"><line className="agulha" x1="4" x2="4" y1="2.500" y2="19.500" /></svg>o do meio</span>
+          <span><svg width="8" height="22" viewBox="0 0 8 22"><line className="agulha" x1="4" x2="4" y1="2.500" y2="19.500" /></svg>valor mediano</span>
           <span><svg width="34" height="12" viewBox="0 0 34 12"><path className="bigode" d="M1 6H33M1 1v10M33 1v10" /></svg>quase todos</span>
-          <span><svg width="8" height="8" viewBox="0 0 8 8"><circle className="solto" cx="4" cy="4" r="3" /></svg>fora do comum</span></>
+          <span><svg width="8" height="8" viewBox="0 0 8 8"><circle className="solto" cx="4" cy="4" r="3" /></svg>valores extremos</span></>
       ) : (
         <><span><svg width="52" height="22" viewBox="0 0 52 22"><path className="corpo" d="M1 11C10 10 12 1 20 1S32 9 51 11C32 13 28 21 20 21S10 12 1 11Z" /></svg>mais largo, mais {itens} com esse valor</span>
           <span><svg width="34" height="8" viewBox="0 0 34 8"><path className="metade" d="M3 4H31" /></svg>metade dos {itens}</span>
-          <span><svg width="8" height="22" viewBox="0 0 8 22"><line className="agulha" x1="4" x2="4" y1="2.500" y2="19.500" /></svg>o do meio</span></>
+          <span><svg width="8" height="22" viewBox="0 0 8 22"><line className="agulha" x1="4" x2="4" y1="2.500" y2="19.500" /></svg>valor mediano</span></>
       )}
     </p>
   );

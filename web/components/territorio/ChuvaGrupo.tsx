@@ -26,7 +26,7 @@ export function ChuvaGrupo({ datas, linhas }: { datas: string[]; linhas: { chave
       rotulo="Precipitação por concelho e por dia"
       fim={(l) => mm(total(l))}
       tituloFim="Total"
-      dica={<span>Passe por um quadrado para ver a chuva desse dia. À direita, o total dos {datas.length} dias.</span>}
+      dica={<span>Passe o rato ou toque num quadrado para ver a chuva desse dia. À direita, o total dos {datas.length} dias.</span>}
       passo={7}
       curto={(d) => `${Number(d.slice(8))}/${Number(d.slice(5, 7))}`}
     />

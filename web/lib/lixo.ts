@@ -9,8 +9,8 @@ export interface DadosLixo {
 export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 export const CONTENTORES = [{ n: "Papel e cartão", cor: "#1764f2" }, { n: "Vidro", cor: "#0e9384" }, { n: "Embalagens", cor: "#ffc72e" }, { n: "Restos de comida e jardins", cor: "#9a5b2e" }, { n: "Volumosos e outros", cor: "#f2593d" }];
-export const COMUM = { n: "Lixo comum", cor: "#33415e" };
-export const DESTINOS = [{ n: "Aterro", curto: "Aterro", cor: "#7a4a2b" }, { n: "Queima, com produção de eletricidade", curto: "Queima", cor: "#f2593d" }, { n: "Reciclagem de materiais", curto: "Reciclagem", cor: "#1764f2" }, { n: "Compostagem e digestão", curto: "Compostagem", cor: "#0e9384" }];
+export const COMUM = { n: "Lixo indiferenciado", cor: "#33415e" };
+export const DESTINOS = [{ n: "Aterro", curto: "Aterro", cor: "#7a4a2b" }, { n: "Incineração, com produção de eletricidade", curto: "Incineração", cor: "#f2593d" }, { n: "Reciclagem de materiais", curto: "Reciclagem", cor: "#1764f2" }, { n: "Compostagem e digestão", curto: "Compostagem", cor: "#0e9384" }];
 /** Composição física do lixo do Continente em 2024, em percentagem do peso (APA, Relatório Anual Resíduos Urbanos 2024, figuras 5 e 6): [fração, cor, tudo o que se produz, só a recolha indiferenciada]. */
 export const COMPOSICAO: [string, string, number, number][] = [
   ["Restos de comida e de jardim", "#9a5b2e", 40.69, 46.69], ["Têxteis sanitários", "#c3d3f5", 9.15, 11.77], ["Plástico", "#ffc72e", 10.49, 10.55], ["Finos, com menos de 2 cm", "#a59a8c", 7.05, 8.78], ["Papel e cartão", "#1764f2", 8.88, 6.07],

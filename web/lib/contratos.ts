@@ -80,7 +80,7 @@ export function grupoDoProcedimento(nome: string): "aberta" | "limitada" | "acor
   return "outros";
 }
 export const GRUPOS_PROCEDIMENTO = [
-  { chave: "aberta", nome: "Concursos", nota: "concurso público ou limitado, abertos a quem concorrer" },
+  { chave: "aberta", nome: "Concursos", nota: "concurso público ou limitado, abertos a concorrentes" },
   { chave: "limitada", nome: "Ajuste direto e consulta prévia", nota: "a entidade escolhe a quem pede propostas" },
   { chave: "acordo", nome: "Acordos-quadro", nota: "compras ao abrigo de acordos já concursados" },
   { chave: "outros", nome: "Outros", nota: "contratação excluída, setores especiais e outros" },

@@ -17,8 +17,8 @@ import "../parlamento/parlamento.css";
 import "./poluentes.css";
 
 export const metadata: Metadata = {
-  title: "Poluição do ar: de onde vem e o que falta cumprir",
-  description: "As partículas, os óxidos de azoto e de enxofre, o amoníaco e os outros poluentes que Portugal lança para o ar desde 1990, por fonte, e os compromissos de redução dos 27 países da União Europeia.",
+  title: "Emissões de poluentes para o ar em Portugal",
+  description: "Emissões de partículas, óxidos de azoto e de enxofre, amoníaco e outros poluentes em Portugal desde 1990, por setor, e compromissos de redução dos 27 países da União Europeia.",
   alternates: { canonical: "/poluentes" },
 };
 
@@ -38,12 +38,12 @@ export default function PaginaPoluentes() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="poluentes" tamanho={72} classe="tema-icone" />
-          <h1>O que vai para o ar</h1>
-          <p className="tema-resumo">As lareiras, os carros, as fábricas, os animais: quanto lança cada fonte para o ar que se respira, desde {d.anos[0]}, e o que Portugal se comprometeu a reduzir.</p>
+          <h1>Emissões de poluentes para o ar</h1>
+          <p className="tema-resumo">Emissões de cada poluente em Portugal desde {d.anos[0]}, por setor, e metas de redução assumidas na União Europeia.</p>
         </header>
         <Poluentes d={d} nomes={nomes} />
         <section className="parlamento-seccao" aria-labelledby="fum-analise">
-          <TituloSeccao id="fum-analise">Em resumo<Info sobre="esta análise">Frases escritas automaticamente a partir dos dados, com regras fixas.</Info></TituloSeccao>
+          <TituloSeccao id="fum-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos dados, com regras fixas.</Info></TituloSeccao>
           <Analise itens={analisePoluentes(d)} />
           <p className="parlamento-nota">Fonte: Eurostat; Diretiva (UE) 2016/2284, anexo II (compromissos).</p>
         </section>

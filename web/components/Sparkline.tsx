@@ -30,7 +30,7 @@ function simplificar(pts: Ponto[], intervalos: number): Ponto[] {
   return fora;
 }
 
-export function Sparkline({ serie, largura = 132, altura = 36, classe = "", desenhar = false }: { serie: SerieCliente; largura?: number; altura?: number; classe?: string; desenhar?: boolean }) {
+export function Sparkline({ serie, largura = 132, altura = 36, classe = "" }: { serie: SerieCliente; largura?: number; altura?: number; classe?: string }) {
   const pts = simplificar(serie.pontos.filter((p) => p[1] !== null), Math.ceil(largura / 2));
   if (pts.length < 2) return null;
   const xs = pts.map((p) => meio(p[0], serie.freq));
@@ -48,7 +48,7 @@ export function Sparkline({ serie, largura = 132, altura = 36, classe = "", dese
   return (
     <svg className={`sparkline ${classe}`} width={largura} height={altura} viewBox={`0 0 ${largura} ${altura}`} aria-hidden="true">
       {zero !== null && <line x1={0} x2={largura} y1={zero} y2={zero} className="sparkline-zero" />}
-      <path d={d} className="sparkline-linha" pathLength={desenhar ? 1 : undefined} />
+      <path d={d} className="sparkline-linha" />
       <circle cx={Math.round(x(meio(ult[0], serie.freq)) * 10) / 10} cy={Math.round(y(ult[1] as number) * 10) / 10} r={3} className="sparkline-ponto" />
     </svg>
   );

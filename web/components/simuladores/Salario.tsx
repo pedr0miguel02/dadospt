@@ -44,7 +44,7 @@ type FormaAlimentacao = "cartao" | "dinheiro" | "nenhum";
 const FORMAS_ALIMENTACAO: { valor: FormaAlimentacao; rotulo: string }[] = [
   { valor: "cartao", rotulo: "Em cartão" },
   { valor: "dinheiro", rotulo: "Com a remuneração" },
-  { valor: "nenhum", rotulo: "Não tenho" },
+  { valor: "nenhum", rotulo: "Sem subsídio" },
 ];
 const SIM_NAO = [{ valor: "nao", rotulo: "Não" }, { valor: "sim", rotulo: "Sim" }];
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -129,12 +129,12 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
   const taxaEmpresa = base.ssEmpresaReduzida ? TAXA_SS_EMPRESA_DEFICIENCIA : TAXA_SS_EMPRESA;
   const horasMes = base.horasUteis + base.horasDescanso;
 
-  // A imagem para partilhar: o líquido em grande e o gasto da empresa repartido, como em «Para onde vai o dinheiro»
+  // A imagem para partilhar: o líquido em grande e o gasto da empresa repartido, como em «Distribuição do custo total»
   useImagemSimulador(() => {
     if (!mes || !anual) return null;
     const dinheiro = anual.alimentacao - anual.cartao;
     const total = anual.custoEmpresa || 1;
-    // As mesmas partes, cores e grupos de «Para onde vai o dinheiro» (DestinoDinheiro, mais abaixo)
+    // As mesmas partes, cores e grupos de «Distribuição do custo total» (DestinoDinheiro, mais abaixo)
     const partes = [
       { rotulo: "Remuneração líquida", valor: anual.naConta - dinheiro, cor: "#1764f2", grupo: "Trabalhador" },
       { rotulo: "Subsídio de alimentação", valor: dinheiro + anual.cartao, cor: "#8fa6ea", grupo: "Trabalhador" },
@@ -165,7 +165,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
           },
           {
             tipo: "fatias",
-            titulo: `Para onde vai o gasto total da empresa num ano (${euros(anual.custoEmpresa)})`,
+            titulo: `Distribuição do custo total da empresa num ano (${euros(anual.custoEmpresa)})`,
             partes,
             colunas: 3,
             grupos: [{ nome: "Trabalhador", cor: "#1764f2" }, { nome: "Estado", cor: "#f2593d" }],
@@ -179,11 +179,9 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
     <>
       {regras.provisorio && (
         <p className="sim-aviso sim-aviso-forte" role="note">
-          <strong>{ano}: provisório.</strong> As tabelas de retenção de {ano} ainda não foram publicadas; enquanto não saírem, o
-          simulador usa as de {String(Number(ano) - 1)}. Já contam o salário mínimo de{" "}
+          <strong>{ano}: provisório.</strong> As tabelas de retenção de {ano} ainda não foram publicadas; até à publicação, o simulador usa as de {String(Number(ano) - 1)}. O cálculo já inclui o salário mínimo de{" "}
           {numero(regras.salarioMinimo[regiao], regras.salarioMinimo[regiao] % 1 ? 2 : 0)}{" "}€, que fica sem retenção de IRS (como
-          nas tabelas de cada ano), e os limites do subsídio de alimentação anunciados para {ano}. Os valores mudam quando saírem as
-          tabelas oficiais.
+          nas tabelas de cada ano), e os limites do subsídio de alimentação anunciados para {ano}. Os valores serão atualizados com a publicação das tabelas oficiais.
         </p>
       )}
       <section className="sim-painel" aria-labelledby="sim-sal-titulo">
@@ -232,7 +230,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
             onMudar={(v) => setForma(v as FormaAlimentacao)}
             info={<>
               Sem IRS nem Segurança Social até {numero(regras.alimentacao.dinheiro, 2)}{" "}€ por dia com a remuneração e{" "}
-              {numero(regras.alimentacao.cartao, 3)}{" "}€ em cartão ou vale, em {ano}; o que passar disso desconta como remuneração.
+              {numero(regras.alimentacao.cartao, 3)}{" "}€ em cartão ou vale, em {ano}; o valor acima destes limites é tratado como remuneração.
             </>}
           />
           {forma !== "nenhum" && (
@@ -277,8 +275,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                     <Info sobre="o IRS Jovem">
                       Até aos 35 anos, sem ser dependente, nos 10 primeiros anos com rendimentos de trabalho. Isenta até{" "}
                       {IRS_JOVEM_VEZES_IAS} vezes o IAS por ano ({euros(IRS_JOVEM_VEZES_IAS * regras.ias)} em {ano}
-                      {regras.iasProvisorio ? ", com o IAS previsto" : ""}). A empresa só a aplica se lhe disser em que fase está; retém com
-                      a taxa da remuneração inteira, mas só sobre a parte não isenta.
+                      {regras.iasProvisorio ? ", com o IAS previsto" : ""}). A empresa só o aplica se o trabalhador indicar a fase em que está. A retenção usa a taxa correspondente à remuneração total, mas incide apenas sobre a parte não isenta.
                     </Info>
                   </span>
                   <ListaPendente rotulo="Fase do IRS Jovem" mostrarRotulo={false} opcoes={IRS_JOVEM.map((j) => ({ valor: j.valor, rotulo: j.rotulo }))} valor={jovem} onMudar={setJovem} />
@@ -296,7 +293,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                   valor={deficiencia ? "sim" : "nao"}
                   onMudar={(v) => setDeficiencia(v === "sim")}
                   info={<>
-                    Com deficiência, a retenção usa as tabelas IV a VII. Cada dependente com deficiência abate mais{" "}
+                    Com deficiência, a retenção usa as tabelas IV a VII. Cada dependente com deficiência reduz a retenção em mais{" "}
                     {situacao === "casado-dois" ? "42,41" : "84,82"}{" "}€ por mês{situacao === "casado-unico" ? "; o cônjuge, mais 135,71 €" : ""}.
                   </>}
                 />
@@ -309,7 +306,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                       onMudar={(v) => setSsReduzida(v === "reduzida")}
                       info={<>
                         A taxa de {taxaTexto(TAXA_SS_EMPRESA_DEFICIENCIA)} é uma redução que a empresa pode ter num contrato sem termo,
-                        quando a capacidade de trabalho é inferior a 80 %. A parte do trabalhador continua nos 11 %.
+                        quando a capacidade de trabalho é inferior a 80 %. A contribuição do trabalhador mantém-se em 11 %.
                       </>}
                     />
                   </>
@@ -341,14 +338,12 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                     casas={1}
                     maximo={200}
                     info={<>
-                      A hora vale {euros(valorHora({ bruto: bruto ?? 0, horasSemana: Number(horasSemana) }))}: remuneração × 12 ÷ (52 ×{" "}
+                      Valor da hora {euros(valorHora({ bruto: bruto ?? 0, horasSemana: Number(horasSemana) }))}: remuneração × 12 ÷ (52 ×{" "}
                       {horasSemana}{" "}horas). Em dia útil, mais 25 % na primeira hora de cada dia e 37,5 % nas seguintes; em descanso
-                      ou feriado, mais 50 %. Acima das 100 horas no ano, 50 %, 75 % e 100 %. Sem os dias, contam-se 2 horas por dia, o
-                      máximo legal. Retém IRS à parte, a metade da taxa efetiva do mês, e desconta Segurança Social. Por ano, conta em 11
-                      meses.
+                      ou feriado, mais 50 %. Acima das 100 horas no ano, 50 %, 75 % e 100 %. Se não indicar os dias, são consideradas 2 horas por dia, o máximo legal. A retenção de IRS é feita em separado, a metade da taxa efetiva do mês, e há desconto para a Segurança Social. No total anual são considerados 11 meses.
                     </>}
                   />
-                  <CampoValor rotulo="Em quantos dias" valor={diasSuplementar} onMudar={setDiasSuplementar} unidade="dias" casas={0} maximo={31} />
+                  <CampoValor rotulo="Número de dias" valor={diasSuplementar} onMudar={setDiasSuplementar} unidade="dias" casas={0} maximo={31} />
                 </div>
                 <div className="sim-linha">
                   <CampoValor rotulo="Horas em descanso ou feriado" valor={horasDescanso} onMudar={setHorasDescanso} unidade="h" casas={1} maximo={200} />
@@ -380,7 +375,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                       {premioTipo === "regular" && "Soma-se à remuneração do mês para a retenção de IRS e desconta Segurança Social, por ser uma prestação com caráter regular."}
                       {premioTipo === "ocasional" && "Soma-se à remuneração do mês para a retenção de IRS. Sem caráter regular, não desconta Segurança Social."}
                       {premioTipo === "isento" &&
-                        `Sem IRS nem Segurança Social até 6 % da remuneração base anual (${euros(PREMIO_LIMITE_ISENCAO * 14 * (bruto ?? 0))}), se a empresa fizer o aumento salarial que o Estatuto dos Benefícios Fiscais exige (artigo 19.º-B${ano === "2026" ? ", 4,6 % em 2026" : ""}). O que passar paga IRS.`}
+                        `Sem IRS nem Segurança Social até 6 % da remuneração base anual (${euros(PREMIO_LIMITE_ISENCAO * 14 * (bruto ?? 0))}), se a empresa fizer o aumento salarial que o Estatuto dos Benefícios Fiscais exige (artigo 19.º-B${ano === "2026" ? ", 4,6 % em 2026" : ""}). O valor acima deste limite paga IRS.`}
                     </Info>
                   </span>
                   <ListaPendente rotulo="Tipo de prémio" mostrarRotulo={false} opcoes={TIPOS_PREMIO} valor={premioTipo} onMudar={(v) => setPremioTipo(v as TipoPremio)} />
@@ -396,8 +391,7 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                   maximo={100000}
                   info={<>
                     Por exemplo, a quota sindical (muitas vezes 1 % da remuneração{bruto ? `, ${euros(bruto * 0.01)}` : ""}) ou um seguro
-                    pago pelo trabalhador. Saem do líquido e não mudam a retenção de IRS; a quota sindical conta depois na declaração
-                    anual.
+                    pago pelo trabalhador. São descontados do valor líquido e não alteram a retenção de IRS; a quota sindical é considerada na declaração anual.
                   </>}
                 />
               </Extra>
@@ -419,24 +413,24 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
 
       {anual && pessoa && (
         <section className="sim-secao" aria-labelledby="sim-meses">
-          <h2 id="sim-meses">Mês a mês</h2>
+          <h2 id="sim-meses">Valores por mês</h2>
           <p className="sim-sub">
             O ano de {ano}, com o subsídio de férias em {MESES[MES_FERIAS - 1]}, o de Natal em {MESES[MES_NATAL - 1]} e um mês sem
             subsídio de alimentação{horasMes > 0 ? " nem trabalho suplementar" : ""}, o das férias (aqui, {MESES[MES_SEM_TRABALHO - 1]}).
             {anual.horasSuplementares > 100 && " As horas suplementares acima das 100 no ano são pagas com acréscimos maiores."}
-            {regras.mesMetade && ` Em ${MESES[regras.mesMetade - 1]} de ${ano}, a retenção de IRS foi metade, para devolver o efeito da descida das taxas desse ano.`}
+            {regras.mesMetade && ` Em ${MESES[regras.mesMetade - 1]} de ${ano}, a retenção de IRS foi metade, para compensar a descida das taxas desse ano.`}
           </p>
           <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
-            <table className="sim-tabela">
+            <table className="sim-tabela sim-justa">
               <thead>
                 <tr>
                   <th scope="col">Mês</th>
                   <th scope="col">Total ilíquido</th>
                   <th scope="col">IRS</th>
-                  <th scope="col">Seg. Social</th>
+                  <th scope="col" className="sim-so-largo">Segurança Social</th>
                   <th scope="col">Líquido a receber</th>
-                  {anual.cartao > 0 && <th scope="col">Subs. alimentação (cartão)</th>}
-                  <th scope="col">Gasto total da empresa</th>
+                  {anual.cartao > 0 && <th scope="col" className="sim-so-largo">Subsídio de alimentação (cartão)</th>}
+                  <th scope="col" className="sim-so-largo">Gasto total da empresa</th>
                 </tr>
               </thead>
               <tbody>
@@ -450,10 +444,10 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                     </td>
                     <td>{euros(totalIliquido(m))}</td>
                     <td>{euros(m.irs)}</td>
-                    <td>{euros(m.ss)}</td>
+                    <td className="sim-so-largo">{euros(m.ss)}</td>
                     <td>{euros(m.naConta)}</td>
-                    {anual.cartao > 0 && <td>{euros(m.cartao)}</td>}
-                    <td>{euros(m.custoEmpresa)}</td>
+                    {anual.cartao > 0 && <td className="sim-so-largo">{euros(m.cartao)}</td>}
+                    <td className="sim-so-largo">{euros(m.custoEmpresa)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -462,10 +456,10 @@ export function SimuladorSalario({ anos }: { anos: string[] }) {
                   <td className="sim-ano">Ano</td>
                   <td>{euros(anual.meses.reduce((a, m) => a + totalIliquido(m), 0))}</td>
                   <td>{euros(anual.irs)}</td>
-                  <td>{euros(anual.ss)}</td>
+                  <td className="sim-so-largo">{euros(anual.ss)}</td>
                   <td>{euros(anual.naConta)}</td>
-                  {anual.cartao > 0 && <td>{euros(anual.cartao)}</td>}
-                  <td>{euros(anual.custoEmpresa)}</td>
+                  {anual.cartao > 0 && <td className="sim-so-largo">{euros(anual.cartao)}</td>}
+                  <td className="sim-so-largo">{euros(anual.custoEmpresa)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -605,16 +599,16 @@ function Comparar({ base, brutoAtual, formaAtual }: { base: Omit<Pessoa, "bruto"
   return (
     <section className="sim-secao" aria-labelledby="sim-comparar">
       <h2 id="sim-comparar">Comparar duas propostas</h2>
-      <p className="sim-sub">Com a mesma situação familiar, o mesmo ano, a mesma forma de pagar os subsídios e as outras situações que estão acima.</p>
+      <p className="sim-sub">Com a mesma situação familiar, o mesmo ano, a mesma forma de pagar os subsídios e as outras situações indicadas acima.</p>
       <div className="sim-propostas">
         {editar(a, setA, "Proposta A")}
         {editar(b, setB, "Proposta B")}
       </div>
       {mesA && mesB && anoA && anoB && (
         <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
-          <table className="sim-tabela">
+          <table className="sim-tabela sim-empilhada">
             <thead>
-              <tr><th scope="col"><span className="sr-only">Valor</span></th><th scope="col">Proposta A</th><th scope="col">Proposta B</th><th scope="col">Diferença (B − A)</th></tr>
+              <tr><th scope="col"><span className="sr-only">Valor</span></th><th scope="col">Proposta A</th><th scope="col">Proposta B</th><th scope="col">Diferença</th></tr>
             </thead>
             <tbody>
               {linhas.map((l) => {
@@ -661,19 +655,19 @@ function Aumento({ pessoa }: { pessoa: Pessoa }) {
   ];
   return (
     <section className="sim-secao" aria-labelledby="sim-aumento">
-      <h2 id="sim-aumento">E com um aumento?</h2>
-      <p className="sim-sub">Quanto de um aumento da remuneração base de {euros(pessoa.bruto)} chega ao líquido, e quanto custa à empresa.</p>
+      <h2 id="sim-aumento">Efeito de um aumento</h2>
+      <p className="sim-sub">Efeito de um aumento da remuneração base de {euros(pessoa.bruto)} no valor líquido e no custo da empresa.</p>
       <div className="sim-bloco">
         <div className="sim-bloco-entrada">
           <Seletor legenda="Aumento" opcoes={[{ valor: "euros", rotulo: "Em euros" }, { valor: "pct", rotulo: "Em %" }]} valor={tipo} onMudar={(v) => { setTipo(v as "euros" | "pct"); setValor(v === "euros" ? 100 : 5); }} />
-          <CampoValor rotulo={tipo === "euros" ? "Mais, por mês" : "Percentagem"} valor={valor} onMudar={setValor} unidade={tipo === "euros" ? "€" : "%"} maximo={tipo === "euros" ? 50000 : 500} />
+          <CampoValor rotulo={tipo === "euros" ? "Aumento mensal" : "Percentagem"} valor={valor} onMudar={setValor} unidade={tipo === "euros" ? "€" : "%"} maximo={tipo === "euros" ? 50000 : 500} />
         </div>
         <div className="sim-bloco-destaque">
           <span className="sim-rotulo">Mais no líquido a receber, por mês</span>
           <strong><Euros v={liquidoAMais} sinal /></strong>
           <span>{numero(parte, 0)} % dos {euros(aMais)} de aumento bruto.</span>
         </div>
-        <div className="sim-bloco-tabela" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)"><table className="sim-folha">
+        <div className="sim-bloco-tabela" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)"><table className="sim-folha sim-empilhada">
           <thead>
             <tr><th scope="col"><span className="sr-only">Valor</span></th><th scope="col">Atual</th><th scope="col">Com o aumento</th><th scope="col">Diferença</th></tr>
           </thead>
@@ -707,21 +701,21 @@ function Inverso({ base, onUsar }: { base: Omit<Pessoa, "bruto">; onUsar: (v: nu
   ];
   return (
     <section className="sim-secao" aria-labelledby="sim-inverso">
-      <h2 id="sim-inverso">Quanto pedir em bruto?</h2>
+      <h2 id="sim-inverso">Do valor líquido para o bruto</h2>
       <p className="sim-sub">
-        A remuneração base bruta de que precisa para receber, por mês, o líquido que escrever. Conta com a situação, o subsídio de
-        alimentação, os duodécimos e as outras situações que estão acima.
+        Remuneração base bruta correspondente ao valor líquido mensal indicado. O cálculo considera a situação, o subsídio de
+        alimentação, os duodécimos e as outras situações indicadas acima.
       </p>
       <div className="sim-bloco">
         <div className="sim-bloco-entrada">
-          <CampoValor rotulo="Líquido que quer receber, por mês" valor={liquido} onMudar={setLiquido} unidade="€" maximo={100000} />
+          <CampoValor rotulo="Valor líquido pretendido, por mês" valor={liquido} onMudar={setLiquido} unidade="€" maximo={100000} />
         </div>
         <div className="sim-bloco-destaque">
           {bruto === null || !mes || !ano ? (
-            <span>Escreva o líquido que quer receber.</span>
+            <span>Escreva o valor líquido pretendido.</span>
           ) : (
             <>
-              <span className="sim-rotulo">Remuneração base a pedir, por mês</span>
+              <span className="sim-rotulo">Remuneração base correspondente, por mês</span>
               <strong><Euros v={bruto} /></strong>
               <button type="button" className="sim-ir-simulador" onClick={() => { onUsar(bruto); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                 Usar no simulador
@@ -754,7 +748,7 @@ type Parte = { chave: string; nome: string; azj: CorMosaico; valor: number };
 /** Quanto vale cada azulejo: a quantia redonda que dá à volta de cem. */
 const pecaPara = (total: number) => [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].reduce((a, b) => (Math.abs(Math.log(total / b / 100)) < Math.abs(Math.log(total / a / 100)) ? b : a));
 
-/** Para onde vai o dinheiro: o gasto total da empresa, repartido entre o trabalhador e o Estado. */
+/** Distribuição do custo total: o gasto total da empresa, repartido entre o trabalhador e o Estado. */
 function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEmpresa: number }) {
   const [vista, setVista] = useState<"ano" | "mes">("ano");
   const v = vista === "ano" ? ano : mes;
@@ -776,10 +770,9 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
   const pctEstado = (v.estado / total) * 100;
   return (
     <section className="sim-secao" aria-labelledby="sim-destino">
-      <h2 id="sim-destino">Para onde vai o dinheiro<Info rotulo="Como se lê este gráfico"><Ler>O quadro é tudo o que a empresa gasta com o trabalhador e cada azulejo são 250 euros. As cores dizem quem fica com o dinheiro: o trabalhador, as Finanças ou a Segurança Social.</Ler></Info></h2>
+      <h2 id="sim-destino">Distribuição do custo total<Info rotulo="Como se lê este gráfico"><Ler>O quadro é o custo total da empresa com o trabalhador e cada azulejo representa 250 euros. As cores indicam o destino: o trabalhador, o IRS ou a Segurança Social.</Ler></Info></h2>
       <p className="sim-sub">
-        O gasto total da empresa com este trabalhador e como se reparte entre o trabalhador e o Estado, que recebe o IRS e as duas
-        partes da Segurança Social.
+        Distribuição do custo total entre o trabalhador e o Estado, que recebe o IRS e as duas contribuições para a Segurança Social.
       </p>
       <div className="sim-destino">
         <Seletor
@@ -794,8 +787,7 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
               Gasto total para a empresa
               <Info sobre="o gasto total para a empresa">
           O gasto total soma a remuneração, os subsídios, o subsídio de alimentação e a Segurança Social da empresa,{" "}
-          {taxaTexto(taxaEmpresa)} sobre as remunerações (a parte isenta do subsídio de alimentação e dos prémios não desconta). Os
-          outros descontos saem da remuneração do trabalhador e não vão para o Estado. Não entram outros encargos, como o seguro de
+          {taxaTexto(taxaEmpresa)} sobre as remunerações (a parte isenta do subsídio de alimentação e dos prémios não desconta). Os outros descontos são retirados da remuneração do trabalhador e não são receita do Estado. O cálculo não inclui outros encargos, como o seguro de
           acidentes de trabalho, obrigatório, cujo preço depende da seguradora.
               </Info>
             </dt>
@@ -817,7 +809,7 @@ function DestinoDinheiro({ ano, mes, taxaEmpresa }: { ano: Ano; mes: Mes; taxaEm
           peca={peca} linhas={6} linhasTelemovel={10} destaque={em} aoPassar={setEm}
           rotulo={`De ${euros(v.custoEmpresa)} de gasto total da empresa: ${partes.map((p) => `${p.nome}, ${euros(p.valor)}`).join("; ")}.`}
         />
-        <p className="sim-destino-peca">Cada azulejo são {numero(peca, 0)}&nbsp;€.</p>
+        <p className="sim-destino-peca">Cada azulejo representa {numero(peca, 0)}&nbsp;€.</p>
         <ul className="sim-destino-legenda">
           {partes.map((p) => (
             <li key={p.chave} data-apagado={(em && em !== p.chave) || undefined} onPointerEnter={() => setEm(p.chave)} onPointerLeave={() => setEm(null)}>

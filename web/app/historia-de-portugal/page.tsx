@@ -31,20 +31,20 @@ import "./historia-de-portugal.css";
 import "./notas.css";
 
 export const metadata: Metadata = {
-  title: "História de Portugal: nove séculos num fio",
-  description: "Puxe o fio de 1128 a hoje e passe por mais de cem acontecimentos. Os retratos dos reis, todas as bandeiras, moedas verdadeiras, as notas de réis, escudos e euros, o território a crescer para sul, as constituições e 3500 monumentos no mapa.",
+  title: "História de Portugal desde 1128",
+  description: "Mais de cem acontecimentos da história de Portugal desde 1128, com os retratos dos reis, as bandeiras, as moedas, as notas, a evolução do território, as constituições e 3500 monumentos no mapa.",
   alternates: { canonical: "/historia-de-portugal" },
 };
 /** O que ficou de cada Presidência em democracia: só factos com data. */
 const FACTOS: Record<string, string> = {
-  "Junta de Salvação Nacional": "Os militares que receberam o poder na noite de 25 de Abril de 1974.",
+  "Junta de Salvação Nacional": "Militares que assumiram o poder na noite de 25 de Abril de 1974.",
   "António de Spínola": "O primeiro presidente depois do 25 de Abril. Demitiu-se ao fim de quatro meses.",
-  "Francisco da Costa Gomes": "Presidiu ao tempo da revolução, da descolonização e da Assembleia Constituinte.",
+  "Francisco da Costa Gomes": "Presidente durante a descolonização e a Assembleia Constituinte.",
   "António Ramalho Eanes": "O primeiro presidente eleito por todos os portugueses adultos, em 1976. Fez dois mandatos.",
   "Mário Soares": "O primeiro presidente civil em 60 anos. Fez dois mandatos.",
-  "Jorge Sampaio": "Era o presidente na passagem de Macau para a China e na chegada do euro. Fez dois mandatos.",
+  "Jorge Sampaio": "Presidente durante a transferência de Macau para a China e a entrada em circulação do euro. Cumpriu dois mandatos.",
   "Aníbal Cavaco Silva": "Foi antes primeiro-ministro durante dez anos. Fez dois mandatos.",
-  "Marcelo Rebelo de Sousa": "Eleito em 2016 e reeleito em 2021. Era o presidente durante a pandemia.",
+  "Marcelo Rebelo de Sousa": "Eleito em 2016 e reeleito em 2021. Presidente durante a pandemia.",
 };
 
 export default async function PaginaHistoria() {
@@ -69,7 +69,7 @@ export default async function PaginaHistoria() {
         <header className="tema-cabeca">
           <IconeTema tema="historia-de-portugal" tamanho={72} classe="tema-icone" />
           <h1>História de Portugal</h1>
-          <p className="tema-resumo">Nove séculos num fio. Puxe-o e veja mudar o país.</p>
+          <p className="tema-resumo">Reis, território, bandeiras, moedas, constituições e monumentos, de 1128 à atualidade. Arraste a linha do tempo para avançar ou recuar.</p>
         </header>
         <Fio governantes={governantes} censos={censosPais()} />
         <SalaDosReis governantes={governantes} />
@@ -83,9 +83,9 @@ export default async function PaginaHistoria() {
         <NotasEuro />
         <Riqueza series={{ PRT: d.riqueza.PRT, GBR: d.riqueza.GBR, ESP: d.riqueza.ESP, FRA: d.riqueza.FRA, NLD: d.riqueza.NLD }} />
         <Mundo />
-        <section aria-labelledby="hh-frases"><TituloSeccao id="hh-frases" fonte="Museu da Presidência da República, Projeto Maddison e Património Cultural, I. P.">O que os números mostram</TituloSeccao><Analise itens={analiseHistoria(d, m)} /></section>
+        <section aria-labelledby="hh-frases"><TituloSeccao id="hh-frases" fonte="Museu da Presidência da República, Projeto Maddison e Património Cultural, I. P.">Principais resultados</TituloSeccao><Analise itens={analiseHistoria(d, m)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fontes: <a href="https://www.parlamento.pt">Assembleia da República</a>, constituições; <a href="https://www.museu.presidencia.pt">Museu da Presidência da República</a>, presidentes; <a href="https://www.presidencia.pt">Presidência da República</a>, símbolos nacionais; <a href="https://antt.dglab.gov.pt">Arquivo Nacional da Torre do Tombo</a>, tratados e bulas; <a href="https://www.patrimoniocultural.gov.pt">Património Cultural, I.P.</a>, e Direção-Geral do Território, imóveis classificados; <a href="https://www.museucasadamoeda.pt">Museu Casa da Moeda</a> e <a href="https://www.bportugal.pt">Banco de Portugal</a>, história do dinheiro; <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison">Maddison Project Database 2023</a>, Universidade de Groningen, rendimento e população antes de 1864; <a href="https://www.ine.pt">INE</a>, recenseamentos; Direção-Geral do Território, Carta Administrativa Oficial de Portugal. As fotografias das moedas, os retratos e as gravuras vêm do Wikimedia Commons, em domínio público ou com licença livre. Os <Link href="/chefes-do-governo">chefes do governo desde 1820</Link>, os <Link href="/censos">censos desde 1864</Link> e as <Link href="/historias">histórias em imagens</Link> têm páginas próprias.
+          Fontes: <a href="https://www.parlamento.pt">Assembleia da República</a>, constituições; <a href="https://www.museu.presidencia.pt">Museu da Presidência da República</a>, presidentes; <a href="https://www.presidencia.pt">Presidência da República</a>, símbolos nacionais; <a href="https://antt.dglab.gov.pt">Arquivo Nacional da Torre do Tombo</a>, tratados e bulas; <a href="https://www.patrimoniocultural.gov.pt">Património Cultural, I.P.</a>, e Direção-Geral do Território, imóveis classificados; <a href="https://www.museucasadamoeda.pt">Museu Casa da Moeda</a> e <a href="https://www.bportugal.pt">Banco de Portugal</a>, história do dinheiro; <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison">Maddison Project Database 2023</a>, Universidade de Groningen, rendimento e população antes de 1864; <a href="https://www.ine.pt">INE</a>, recenseamentos; Direção-Geral do Território, Carta Administrativa Oficial de Portugal. As fotografias das moedas, os retratos e as gravuras são do Wikimedia Commons, em domínio público ou com licença livre. Os <Link href="/chefes-do-governo">chefes do governo desde 1820</Link>, os <Link href="/censos">censos desde 1864</Link> e as <Link href="/historias">histórias em imagens</Link> têm páginas próprias.
         </p>
       </div>
     </Pagina>

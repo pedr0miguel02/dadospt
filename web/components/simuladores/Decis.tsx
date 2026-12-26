@@ -137,7 +137,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
             onMudar={setValor}
             unidade="€"
             maximo={1e9}
-            info="O que entra em casa depois de impostos e descontos, somando todas as pessoas: salários, pensões, rendimentos de trabalho por conta própria, rendas, juros e prestações sociais (abono, subsídios)."
+            info="Rendimento depois de impostos e descontos, somando todas as pessoas do agregado: salários, pensões, rendimentos de trabalho por conta própria, rendas, juros e prestações sociais (abono, subsídios)."
           />
           <Seletor
             legenda="O valor é"
@@ -163,7 +163,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
               <span className="sim-rotulo">
                 Limites do ano
                 <Info sobre="o ano dos limites">
-                  O inquérito de cada ano pergunta pelos rendimentos do ano anterior. Para comparar como deve ser, use o rendimento do
+                  O inquérito de cada ano refere-se aos rendimentos do ano anterior. Para uma comparação correta, use o rendimento do
                   agregado nesse ano: os rendimentos de hoje são, em geral, mais altos.
                 </Info>
               </span>
@@ -206,7 +206,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
                   <dd>{euros(anual)}</dd>
                 </div>
                 <div>
-                  <dt>Adultos equivalentes<Info sobre="os adultos equivalentes">Escala da OCDE modificada: 1 para o primeiro adulto, 0,5 para cada pessoa com 14 ou mais anos e 0,3 para cada criança. Uma casa com mais pessoas precisa de mais rendimento, mas não na mesma proporção (a renda, a luz e a cozinha partilham-se).</Info></dt>
+                  <dt>Adultos equivalentes<Info sobre="os adultos equivalentes">Escala da OCDE modificada: 1 para o primeiro adulto, 0,5 para cada pessoa com 14 ou mais anos e 0,3 para cada criança. Uma casa com mais pessoas precisa de mais rendimento, mas não na mesma proporção (despesas como a renda e a eletricidade são partilhadas).</Info></dt>
                   <dd>{numero(escala, 1)}</dd>
                 </div>
                 <div>
@@ -225,7 +225,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
 
       <section className="sim-secao" aria-labelledby="decis-mapa">
         <h2 id="decis-mapa">
-          A população em dez partes iguais
+          Distribuição da população por decis
           <Info sobre="o gráfico"><Ler>Em cima, a população dividida em dez partes com o mesmo número de pessoas, da que tem menos rendimento para a que tem mais.
             Em baixo, o rendimento por adulto equivalente de cada parte: as primeiras ocupam pouco espaço, porque têm rendimentos
             parecidos; a última ocupa muito mais.</Ler></Info>
@@ -234,7 +234,7 @@ export function SimuladorDecis({ anos }: { anos: AnoDecis[] }) {
       </section>
 
       <section className="sim-secao" aria-labelledby="decis-tabela">
-        <h2 id="decis-tabela">Os limites de cada decil</h2>
+        <h2 id="decis-tabela">Limites de cada decil</h2>
         <p className="sim-sub">
           Inquérito de {dados.ano}, com os rendimentos de {dados.ano - 1}{dados.provisorio ? " (valores provisórios)" : ""}. Na última coluna,
           o rendimento que um agregado como o seu ({n14} {n14 === 1 ? "pessoa" : "pessoas"} com 14 ou mais anos

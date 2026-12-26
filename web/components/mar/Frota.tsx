@@ -20,7 +20,7 @@ export function Frota({ anos, total, barcos, anosBarcos, pescadores, aqua }: { a
   const escolhe = (e: React.PointerEvent) => { const r = e.currentTarget.getBoundingClientRect(); setI(Math.max(0, Math.min(ult, Math.round(((e.clientX - r.left) / r.width) * ult)))); };
   return (
     <section className="oce-seccao" aria-labelledby="oce-frota">
-      <TituloSeccao id="oce-frota" fonte="INE e Eurostat, estatísticas da pesca">Meio século de maré a vazar<Info sobre="estes números"><Ler>A altura da mancha é o peixe descarregado em cada ano. Por baixo, cada barquinho vale 200 barcos registados: compare o tamanho da fila de uma década para a outra.</Ler>Pescado fresco e refrigerado descarregado nos portos portugueses, barcos de pesca registados e pescadores matriculados, segundo o INE. Em cada década mostra-se um ano; quando não há valor dos pescadores nesse ano, usa-se o anterior mais próximo. O valor da aquicultura é o da produção em viveiros e tanques.</Info></TituloSeccao>
+      <TituloSeccao id="oce-frota" fonte="INE e Eurostat, estatísticas da pesca">Evolução da pesca em Portugal<Info sobre="estes números"><Ler>A altura da área é o pescado descarregado em cada ano. Por baixo, cada desenho representa 200 barcos registados em cada década.</Ler>Pescado fresco e refrigerado descarregado nos portos portugueses, barcos de pesca registados e pescadores matriculados, segundo o INE. Em cada década mostra-se um ano; quando não há valor dos pescadores nesse ano, usa-se o anterior mais próximo. O valor da aquicultura é o da produção em viveiros e tanques.</Info></TituloSeccao>
       <p className="oce-entrada" aria-live="polite">Em <b>{anos[m]}</b> descarregaram-se <b>{toneladas(t[m])}</b>{m === topo ? `, o máximo desde ${anos[0]}` : ` , menos ${num((1 - t[m] / max) * 100)} % do que em ${anos[topo]}`.replace(" ,", ",")}.</p>
       <div className="oce-ondas" ref={ref} onPointerMove={escolhe} onPointerDown={escolhe} onPointerLeave={() => setI(null)}>
         <svg width={L} height={H} role="img" aria-label={`Pescado descarregado de ${anos[0]} a ${anos[ult]}: ${toneladas(t[0])} no início, ${toneladas(max)} em ${anos[topo]} e ${toneladas(t[ult])} no fim`}>
@@ -30,10 +30,10 @@ export function Frota({ anos, total, barcos, anosBarcos, pescadores, aqua }: { a
         </svg>
       </div>
       <p className="oce-chave-ondas">{PARTES.map((p, q) => <span key={p.k} data-q={q}>{p.nome} <b>{toneladas(total[p.k][m] ?? 0)}</b></span>)}</p>
-      <div className="oce-decadas"><h3>Os barcos e quem lá anda</h3>
+      <div className="oce-decadas"><h3>Barcos de pesca e pescadores</h3>
         <ol>{decadas.map((d) => <li key={d.a}><b>{d.a}</b><div className="oce-barcos" role="img" aria-label={`${num(d.b!)} barcos`}>{Array.from({ length: Math.round(d.b! / CADA) }, (_, k) => <svg key={k} viewBox="0 0 24 22" style={{ "--i": k } as React.CSSProperties}><path d="M2 13h20l-4 7H6z" /><path d="M9 12V5h5v7M11.5 5V1" /></svg>)}</div><p><span><b>{num(d.b!)}</b> barcos</span>{d.p ? <span><b>{num(d.p)}</b> pescadores{d.pa !== d.a ? ` (${d.pa})` : ""}</span> : null}</p></li>)}</ol>
-        <p className="oce-nota">Cada barco desenhado vale {CADA}.</p></div>
-      <div className="oce-aqua"><p><b>{num((aqua.t[a0] / (aqua.t[a0] + (t[anos.indexOf(aqua.anos[a0])] ?? 0))) * 100)}</b> em cada 100 quilos de pescado produzido em Portugal já vêm de viveiros e tanques. Em {aqua.anos[0]} eram {num((aqua.t[0] / (aqua.t[0] + t[anos.indexOf(aqua.anos[0])])) * 100)}.</p>
+        <p className="oce-nota">Cada barco representa {CADA}.</p></div>
+      <div className="oce-aqua"><p><b>{num((aqua.t[a0] / (aqua.t[a0] + (t[anos.indexOf(aqua.anos[a0])] ?? 0))) * 100)}</b> em cada 100 quilos de pescado produzido em Portugal têm origem em viveiros e tanques. Em {aqua.anos[0]} eram {num((aqua.t[0] / (aqua.t[0] + t[anos.indexOf(aqua.anos[0])])) * 100)}.</p>
         <div className="oce-aqua-barras">{aqua.t.map((v, k) => <i key={k} style={{ height: `${(v / Math.max(...aqua.t)) * 100}%` }} data-dica={`Aquicultura em ${aqua.anos[k]}\n${toneladas(v)}`} />)}<span>{aqua.anos[0]}</span><span>{aqua.anos[a0]}</span></div></div>
     </section>
   );

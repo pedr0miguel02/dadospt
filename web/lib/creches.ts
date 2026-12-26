@@ -15,12 +15,12 @@ export interface Texto { nome: string; plural: string; /** «em creche» */ em: 
 export const RESPOSTAS: Record<Resposta, Texto> = {
   creche: { nome: "Creche", plural: "Creches", em: "em creche", quem: "crianças com menos de 3 anos", inscritos: "crianças inscritas", uma: "creche", umas: "creches", oque: "Até aos 3 anos" },
   pre: { nome: "Pré‑escolar", plural: "Pré‑escolar", em: "no pré‑escolar", quem: "crianças dos 3 aos 5 anos", inscritos: "crianças inscritas", uma: "estabelecimento", umas: "estabelecimentos", oque: "Dos 3 aos 5 anos" },
-  catl: { nome: "Atividades de tempos livres", plural: "Tempos livres", em: "nos tempos livres", quem: "crianças e jovens", inscritos: "crianças inscritas", uma: "centro", umas: "centros", oque: "Fora do horário da escola" },
-  lar: { nome: "Lar", plural: "Lares", em: "em lar", quem: "pessoas com 75 ou mais anos", inscritos: "residentes", uma: "lar", umas: "lares", oque: "Para viver, por algum tempo ou de vez" },
-  dia: { nome: "Centro de dia", plural: "Centros de dia", em: "em centro de dia", quem: "pessoas dos 65 aos 74 anos", inscritos: "pessoas inscritas", uma: "centro de dia", umas: "centros de dia", oque: "De dia, com regresso a casa" },
-  casa: { nome: "Apoio em casa", plural: "Apoio em casa", em: "no apoio em casa", quem: "pessoas com 65 ou mais anos", inscritos: "pessoas apoiadas", uma: "serviço", umas: "serviços", oque: "Refeições, higiene e limpeza em casa" },
-  convivio: { nome: "Centro de convívio", plural: "Centros de convívio", em: "em centro de convívio", quem: "pessoas idosas", inscritos: "pessoas inscritas", uma: "centro", umas: "centros", oque: "Atividades e companhia" },
-  noite: { nome: "Centro de noite", plural: "Centros de noite", em: "em centro de noite", quem: "pessoas idosas", inscritos: "pessoas inscritas", uma: "centro", umas: "centros", oque: "Só para dormir" },
+  catl: { nome: "Atividades de tempos livres", plural: "Tempos livres", em: "nos tempos livres", quem: "crianças e jovens", inscritos: "crianças inscritas", uma: "centro", umas: "centros", oque: "Fora do horário escolar" },
+  lar: { nome: "Lar", plural: "Lares", em: "em lar", quem: "pessoas com 75 ou mais anos", inscritos: "residentes", uma: "lar", umas: "lares", oque: "Alojamento temporário ou permanente" },
+  dia: { nome: "Centro de dia", plural: "Centros de dia", em: "em centro de dia", quem: "pessoas dos 65 aos 74 anos", inscritos: "pessoas inscritas", uma: "centro de dia", umas: "centros de dia", oque: "Durante o dia, com regresso a casa" },
+  casa: { nome: "Apoio domiciliário", plural: "Apoio domiciliário", em: "no apoio domiciliário", quem: "pessoas com 65 ou mais anos", inscritos: "pessoas apoiadas", uma: "serviço", umas: "serviços", oque: "Refeições, higiene e limpeza em casa" },
+  convivio: { nome: "Centro de convívio", plural: "Centros de convívio", em: "em centro de convívio", quem: "pessoas idosas", inscritos: "pessoas inscritas", uma: "centro", umas: "centros", oque: "Atividades sociais e convívio" },
+  noite: { nome: "Centro de noite", plural: "Centros de noite", em: "em centro de noite", quem: "pessoas idosas", inscritos: "pessoas inscritas", uma: "centro", umas: "centros", oque: "Apenas durante a noite" },
 };
 export const PRINCIPAIS: Principal[] = ["creche", "lar", "casa", "dia"];
 export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");

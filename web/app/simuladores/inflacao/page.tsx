@@ -12,8 +12,8 @@ import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
-  title: "Poder de compra: quanto valem hoje os euros de outro ano",
-  description: "Simulador do poder de compra com a inflação oficial do INE (IPC): quanto é preciso hoje para comprar o mesmo que um montante comprava noutro ano, desde 2000.",
+  title: "Poder de compra: valor atual de uma quantia de outro ano",
+  description: "Valor necessário hoje para comprar o mesmo que uma quantia comprava noutro ano, desde 2000, com a inflação oficial do INE (IPC).",
   alternates: { canonical: "/simuladores/inflacao" },
 };
 
@@ -37,16 +37,13 @@ export default function Inflacao() {
         <header className="tema-cabeca">
           <IconeTema tema="inflacao" tamanho={72} classe="tema-icone" />
           <h1>Poder de compra</h1>
-          <p className="tema-resumo">
-            Quanto vale hoje um montante de outro ano? Escolha o montante e dois anos, de {primeiro} a {ultimo}, para ver quanto
-            seria preciso para comprar o mesmo, com a inflação medida pelo INE.
-          </p>
+          <p className="tema-resumo">Valor necessário num ano para comprar o mesmo que uma quantia comprava noutro ano, entre {primeiro} e {ultimo}, com a inflação medida pelo INE.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorInflacao anos={dados.anos} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <p>
               O simulador usa a taxa de variação média anual do Índice de Preços no Consumidor (IPC), publicada pelo INE: o nível
@@ -57,13 +54,10 @@ export default function Inflacao() {
             </p>
             <ul>
               <li>
-                Usam-se anos completos. O mais recente é {ultimo}; a taxa média de {ultimo + 1} entra no simulador quando o INE a
-                publicar, em janeiro de {ultimo + 2}, sem ser preciso mudar nada.
+                São usados anos completos. O mais recente é {ultimo}; a taxa média de {ultimo + 1} é acrescentada quando o INE a publicar, em janeiro de {ultimo + 2}.
               </li>
               <li>
-                O IPC mede os preços do conjunto de bens e serviços que as famílias residentes compram, em média. A inflação de
-                cada pessoa depende do que compra: quem gasta mais em habitação, alimentação ou energia pode ter sentido subidas
-                diferentes.
+                O IPC mede os preços do conjunto de bens e serviços que as famílias residentes compram, em média. A inflação de cada pessoa depende das suas despesas: uma pessoa com maior peso da habitação, da alimentação ou da energia pode ter uma subida diferente.
               </li>
               <li>
                 Até 2001, os preços eram em escudos. Para montantes de 2000 ou 2001 pode escrever o valor em escudos; a conversão usa

@@ -24,7 +24,7 @@ const TIPO: Record<Feriado["tipo"], string> = { nacional: "Nacional", regional: 
 
 function falta(hoje: string, d: string): string {
   const n = diasEntre(hoje, d);
-  return n === 0 ? "É hoje" : n === 1 ? "É amanhã" : `Daqui a ${n} dias`;
+  return n === 0 ? "É hoje" : n === 1 ? "É amanhã" : `Dentro de ${n} dias`;
 }
 
 export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoMunicipal[]; concelhos: ConcelhoOpcao[]; anos: number[] }) {
@@ -121,7 +121,7 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
       <section aria-labelledby="cal-prol" className="cal-seccao">
         <TituloSeccao base="" id="cal-prol">
           Fins de semana prolongados
-          <Info sobre="um fim de semana prolongado"><Ler>Cada quadradinho é um dia seguido sem trabalho. Os aos quadradinhos são feriados e os lisos são o fim de semana.</Ler>Três ou mais dias seguidos de descanso, sem gastar dias de férias.</Info>
+          <Info sobre="um fim de semana prolongado"><Ler>Cada quadrado é um dia de descanso. Os de fundo quadriculado são feriados e os lisos são o fim de semana.</Ler>Três ou mais dias seguidos de descanso, sem usar dias de férias.</Info>
         </TituloSeccao>
         {prolongados.length ? (
           <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-prol">
@@ -140,7 +140,7 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
       <section aria-labelledby="cal-pontes" className="cal-seccao">
         <TituloSeccao base="" id="cal-pontes">
           Pontes
-          <Info sobre="uma ponte"><Ler>Cada quadradinho é um dia seguido sem trabalho. Os aos quadradinhos são feriados, os azuis são os dias de férias que gasta e os outros são o fim de semana.</Ler>Um dia de férias entre um feriado e o fim de semana (ou outro feriado) dá quatro ou mais dias seguidos de descanso.</Info>
+          <Info sobre="uma ponte"><Ler>Cada quadrado é um dia de descanso. Os de fundo quadriculado são feriados, os azuis são dias de férias e os restantes são o fim de semana.</Ler>Um dia de férias entre um feriado e o fim de semana (ou outro feriado) permite quatro ou mais dias seguidos de descanso.</Info>
         </TituloSeccao>
         {asPontes.length ? (
           <ul className="cal-cartoes" tabIndex={0} aria-labelledby="cal-pontes">
@@ -160,7 +160,7 @@ export function Feriados({ municipais, concelhos, anos }: { municipais: FeriadoM
 
       <section aria-labelledby="cal-meses" className="cal-seccao">
         <TituloSeccao base="" id="cal-meses">
-          Mês a mês
+          Dias úteis de cada mês
           <Info sobre="um dia útil"><Ler>Cada quadro é um mês. Os fins de semana estão a cinzento, os feriados têm contorno e o dia de hoje está marcado. O número em cima são os dias de trabalho.</Ler>Dias úteis de cada mês: de segunda a sexta-feira, sem os feriados{local.municipal ? " (com o municipal)" : ""}{e.comCarnaval ? " e o Carnaval" : ""}.
           </Info>
         </TituloSeccao>

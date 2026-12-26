@@ -22,8 +22,8 @@ export function Filas({ areas, fonte }: { areas: Area[]; fonte: React.ReactNode 
   const gov = areas.filter((a) => a.governo), maior = gov.reduce((a, b) => (b.ate - b.de > a.ate - a.de ? b : a)), menor = gov.reduce((a, b) => (b.ate - b.de < a.ate - a.de ? b : a));
   return (
     <section className="ep-filas" aria-labelledby="ep-filas">
-      <TituloSeccao id="ep-filas" ler={<>Cada figura são 5 mil pessoas e cada grupo é uma área do Governo. As vermelhas são as que há a mais do que em 2011 e as que só têm contorno são as que deixou de haver.</>}>Onde trabalham</TituloSeccao>
-      <p className="ep-abre">Desde o fim de 2011, a área do Governo que mais cresceu foi a da {maior.nome}, com mais {n0(maior.ate - maior.de)} pessoas. A que mais encolheu foi a da {menor.nome}, com menos {n0(menor.de - menor.ate)}.</p>
+      <TituloSeccao id="ep-filas" ler={<>Cada figura representa 5 mil pessoas e cada grupo é uma área do Governo. As figuras vermelhas são o aumento desde 2011 e as que só têm contorno são a diminuição.</>}>Trabalhadores por área do Governo</TituloSeccao>
+      <p className="ep-abre">Desde o fim de 2011, a área do Governo com maior aumento foi a da {maior.nome}, com mais {n0(maior.ate - maior.de)} pessoas. A área com maior diminuição foi a da {menor.nome}, com menos {n0(menor.de - menor.ate)}.</p>
       <ul className="ep-chave ep-chave-filas"><li><svg viewBox="0 0 24 48" aria-hidden="true"><use href="#ep-mulher" /></svg>5 mil pessoas</li><li data-parte="veio"><svg viewBox="0 0 24 48" aria-hidden="true"><use href="#ep-homem" /></svg>a mais do que em 2011</li><li data-parte="foi"><svg viewBox="-1 -1 26 50" aria-hidden="true"><use href="#ep-mulher" /></svg>a menos do que em 2011</li></ul>
       <div ref={caixa} data-visto={visto ? "" : undefined}><ol ref={ref}>{grandes.map((a, i) => linha(a, i, largo ? W - 270 : W))}</ol><ol className="ep-resto" start={grandes.length + 1}>{resto.map((a, i) => linha(a, i + grandes.length, largo ? 210 : 150))}</ol></div>
       <p className="org-fonte">{fonte}</p>

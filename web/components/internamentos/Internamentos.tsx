@@ -33,7 +33,7 @@ export function Internamentos({ d, frases }: { d: DadosInternamentos; frases: Re
   return (
     <div className="int" style={{ "--int-cor": info.cor } as React.CSSProperties}>
       <section aria-labelledby="int-fluxo">
-        <TituloSeccao id="int-fluxo">Quem entra, quem fica mais tempo e quem morre, em {ano}<Info sobre="estas três colunas"><Ler>Cada coluna reparte 100 % pelos motivos do internamento, que são os capítulos do diagnóstico principal. A mesma cor é o mesmo motivo: se a faixa alarga da primeira para a segunda coluna, são internamentos mais longos do que a média; se alarga para a terceira, morre-se mais do que a média. O motivo do internamento não é a causa de morte do certificado de óbito.</Ler></Info></TituloSeccao>
+        <TituloSeccao id="int-fluxo">Internamentos, dias de cama e óbitos por motivo, em {ano}<Info sobre="estas três colunas"><Ler>Cada coluna reparte 100 % pelos motivos do internamento, que são os capítulos do diagnóstico principal. A mesma cor é o mesmo motivo: uma faixa mais larga na segunda coluna indica internamentos mais longos do que a média; mais larga na terceira, uma mortalidade superior à média. O motivo do internamento não é a causa de morte do certificado de óbito.</Ler></Info></TituloSeccao>
         <div className="int-comandos" data-sem-imagem>
           <Seletor legenda="Ano" valor={ano} onMudar={setAno} opcoes={d.anos.map((a) => ({ valor: a, rotulo: a }))} />
           <Seletor legenda="Quem" valor={quem} onMudar={(v) => setQuem(v as Quem)} opcoes={[{ valor: "T", rotulo: "Todos" }, { valor: "F", rotulo: "Mulheres" }, { valor: "M", rotulo: "Homens" }]} />
@@ -52,7 +52,7 @@ export function Internamentos({ d, frases }: { d: DadosInternamentos; frases: Re
 function Fluxo({ d, linhas, motivo, aoEscolher, rotulo, de }: { de: string; d: DadosInternamentos; linhas: number[][]; motivo: number; aoEscolher: (m: number) => void; rotulo: string }) {
   const [caixa, W] = useLargura<HTMLDivElement>(1100);
   const [foco, setFoco] = useState<number | null>(null);
-  const estreito = W < 640, A = estreito ? 560 : 610, topo = 62, larg = estreito ? 14 : 30, lado = estreito ? 0 : Math.min(274, W * 0.236), espaco = 3, n = linhas.length;
+  const estreito = W < 640, curto = W < 1010, A = estreito ? 560 : 610, topo = 62, larg = estreito ? 14 : 30, lado = estreito ? 0 : Math.min(274, Math.max(182, W * 0.236)), espaco = 3, n = linhas.length;
   const totais = MEDIDAS.map((m) => soma(linhas.map((l) => l[m.i])));
   // Posição e altura de cada motivo em cada coluna, do maior para o menor
   const alvo = useMemo(() => {
@@ -77,8 +77,8 @@ function Fluxo({ d, linhas, motivo, aoEscolher, rotulo, de }: { de: string; d: D
       <svg data-denso width={W} height={topo + A + 4} viewBox={`0 0 ${W} ${topo + A + 4}`} role="group" aria-label={rotulo}>
         {MEDIDAS.map((m, c) => (
           <g key={m.titulo} className="cabeca" textAnchor={c === 0 ? "start" : c === 1 ? "middle" : "end"}>
-            <text x={c === 0 ? (estreito ? 0 : lado) : c === 1 ? W / 2 : estreito ? W : W - lado} y={18}>{estreito ? m.curto : m.titulo}</text>
-            <text className="sub" x={c === 0 ? (estreito ? 0 : lado) : c === 1 ? W / 2 : estreito ? W : W - lado} y={39}>{n0(totais[c])}{estreito && c === 1 ? " dias" : ` ${m.unidade}`}</text>
+            <text x={c === 0 ? (estreito ? 0 : lado) : c === 1 ? W / 2 : estreito ? W : W - lado} y={18}>{W < 1160 ? m.curto : m.titulo}</text>
+            <text className="sub" x={c === 0 ? (estreito ? 0 : lado) : c === 1 ? W / 2 : estreito ? W : W - lado} y={39}>{n0(totais[c])}{W < 1160 ? "" : ` ${m.unidade}`}</text>
           </g>
         ))}
         {linhas.map((_, i) => {
@@ -102,13 +102,13 @@ function Fluxo({ d, linhas, motivo, aoEscolher, rotulo, de }: { de: string; d: D
             if (c === 1) return <text key={`${c}${i}`} className={cls} x={xs[1] + larg + 7} y={y + 4}>{n1(parte(i, 1))}</text>;
             if (estreito) return <text key={`${c}${i}`} className={cls} x={c === 0 ? larg + 6 : W - larg - 6} y={y + 4} textAnchor={c === 0 ? "start" : "end"}><tspan className="v">{n1(parte(i, c))}</tspan>{i === aceso || h > 17 ? ` ${m.nome.split(/,| e /)[0]}` : ""}</text>;
             return c === 0
-              ? <text key={`${c}${i}`} className={cls} x={xs[0] - 10} y={y + 4} textAnchor="end">{m.nome} <tspan className="v">{n1(parte(i, 0))}</tspan></text>
-              : <text key={`${c}${i}`} className={cls} x={xs[2] + larg + 10} y={y + 4}><tspan className="v">{n1(parte(i, 2))}</tspan> {m.nome}</text>;
+              ? <text key={`${c}${i}`} className={cls} x={xs[0] - 10} y={y + 4} textAnchor="end">{curto ? m.nome.split(/,| e /)[0] : m.nome} <tspan className="v">{n1(parte(i, 0))}</tspan></text>
+              : <text key={`${c}${i}`} className={cls} x={xs[2] + larg + 10} y={y + 4}><tspan className="v">{n1(parte(i, 2))}</tspan> {curto ? m.nome.split(/,| e /)[0] : m.nome}</text>;
           }))}
         </g>
         {!totais[2] && <text className="vazio" x={xs[2]} y={topo + 40} textAnchor="end">Sem óbitos</text>}
       </svg>
-      <p className="int-ajuda">Em cada 100 internamentos{de}, dias de cama e óbitos. <span data-sem-imagem>Carregue num motivo para ver o calendário, as idades e o que se trata sem internamento.</span></p>
+      <p className="int-ajuda">Em cada 100 internamentos{de}, dias de cama e óbitos. <span data-sem-imagem>Escolha um motivo para ver a distribuição por mês, por idade e os casos tratados sem internamento.</span></p>
     </div>
   );
 }
@@ -120,11 +120,11 @@ function Motivo({ d, ano, motivo, linhas, de }: { d: DadosInternamentos; ano: st
   const amb = d.anos.map((a) => { const t = somar(d, a, "T", null)[motivo]; return { ano: a, i: t[0], a: t[3] }; }), maxA = Math.max(1, ...amb.map((x) => x.i + x.a));
   return (
     <section className="int-motivo" aria-labelledby="int-motivo" aria-live="polite">
-      <TituloSeccao id="int-motivo">{m.nome}, em {ano}<Info sobre="este motivo"><Ler>Na flor, cada pétala é um mês: mais comprida, mais internamentos por dia. Ao meio, as barras são as idades, com homens à esquerda e mulheres à direita. A parte às riscas são os casos tratados no próprio dia, sem ficar internado.</Ler>Na classificação internacional de doenças, este capítulo chama-se «{oficial}».{cod === 21 ? " Entram aqui os recém-nascidos saudáveis e quem vai fazer tratamentos marcados, como a quimioterapia e a diálise." : cod === 22 ? " É onde se regista a covid-19." : cod === 18 ? " São os internamentos em que não se chegou a um diagnóstico de outro capítulo." : ""}</Info></TituloSeccao>
-      <p className="int-frase"><b>{n0(l[0])}</b> internamentos{de}, com <b>{n0(l[1])}</b> dias de cama e <b>{n0(l[2])}</b> óbitos. Mais <b>{n0(l[3])}</b> episódios de ambulatório, tratados sem ficar internado.</p>
+      <TituloSeccao id="int-motivo">{m.nome}, em {ano}<Info sobre="este motivo"><Ler>No gráfico circular, cada pétala é um mês: quanto mais comprida, mais internamentos por dia. As barras são os grupos de idade, com os homens à esquerda e as mulheres à direita. A parte às riscas são os casos tratados no próprio dia, sem internamento.</Ler>Na classificação internacional de doenças, este capítulo chama-se «{oficial}».{cod === 21 ? " Inclui os recém-nascidos saudáveis e os tratamentos programados, como a quimioterapia e a diálise." : cod === 22 ? " Inclui a covid-19." : cod === 18 ? " Inclui os internamentos sem diagnóstico atribuído a outro capítulo." : ""}</Info></TituloSeccao>
+      <p className="int-frase"><b>{n0(l[0])}</b> internamentos{de}, com <b>{n0(l[1])}</b> dias de cama e <b>{n0(l[2])}</b> óbitos. Mais <b>{n0(l[3])}</b> episódios de ambulatório, sem internamento.</p>
       <div className="int-corpo">
-        <div className="int-bloco"><h3>Em que meses</h3><Rosa valores={porDia(d, motivo, ano)} grande ano={ano} totais={d.meses[motivo].slice(d.anos.indexOf(ano) * 12, d.anos.indexOf(ano) * 12 + 12)} /></div>
-        <div className="int-bloco"><h3>Em que idades</h3>
+        <div className="int-bloco"><h3>Distribuição por mês</h3><Rosa valores={porDia(d, motivo, ano)} grande ano={ano} totais={d.meses[motivo].slice(d.anos.indexOf(ano) * 12, d.anos.indexOf(ano) * 12 + 12)} /></div>
+        <div className="int-bloco"><h3>Distribuição por idade</h3>
           <div className="int-sino">
             <p className="cab"><span>Homens</span><span /><span>Mulheres</span></p>
             {idades.map((x) => (
@@ -134,14 +134,14 @@ function Motivo({ d, ano, motivo, linhas, de }: { d: DadosInternamentos; ano: st
             ))}
           </div>
         </div>
-        <div className="int-bloco"><h3>Internar ou tratar no mesmo dia</h3>
+        <div className="int-bloco"><h3>Internamento e ambulatório</h3>
           <div className="int-amb">
             {amb.map((x) => (
               <div key={x.ano} className={x.ano === ano ? "linha aceso" : "linha"} data-dica={`${x.ano}\nInternamentos: ${n0(x.i)}\nAmbulatório: ${n0(x.a)}`}>
                 <span>{x.ano}</span><p><i style={{ width: `${(x.i / maxA) * 100}%` }} /><i className="amb" style={{ width: `${(x.a / maxA) * 100}%` }} /></p><b><Rolo texto={pct((x.a / Math.max(1, x.i + x.a)) * 100)} sempre /></b>
               </div>
             ))}
-            <p className="int-legenda"><span><i />Internamentos</span><span><i className="amb" />Ambulatório, e a sua parte no total</span></p>
+            <p className="int-legenda"><span><i />Internamentos</span><span><i className="amb" />Ambulatório e percentagem do total</span></p>
           </div>
         </div>
       </div>
@@ -173,14 +173,14 @@ function Calendario({ d, ano, motivo, aoEscolher }: { d: DadosInternamentos; ano
   const l = d.capitulos.map((_, i) => ({ i, v: porDia(d, i, ano) })).map((x) => ({ ...x, s: 1 - Math.min(...x.v) / Math.max(0.001, ...x.v) })).sort((a, b) => b.s - a.s);
   return (
     <section aria-labelledby="int-meses">
-      <TituloSeccao id="int-meses">O calendário de cada motivo, em {ano}<Info sobre="as pétalas"><Ler>Cada pétala é um mês, de janeiro, no topo, a dezembro, no sentido dos ponteiros do relógio. O comprimento é o número de internamentos por dia (o total do mês a dividir pelos dias do mês), à escala do mês mais cheio desse motivo. Os motivos vêm do que mais muda ao longo do ano para o mais regular.</Ler></Info></TituloSeccao>
+      <TituloSeccao id="int-meses">Internamentos por mês e motivo, em {ano}<Info sobre="as pétalas"><Ler>Cada pétala é um mês, de janeiro, no topo, a dezembro, no sentido dos ponteiros do relógio. O comprimento é o número médio de internamentos por dia, à escala do mês com o valor mais alto desse motivo. Os motivos estão ordenados do que mais varia ao longo do ano para o mais regular.</Ler></Info></TituloSeccao>
       <ul className="int-rosas">
         {l.map(({ i, v }) => {
           const m = MOTIVO[d.capitulos[i][0]], alto = v.indexOf(Math.max(...v)), baixo = v.indexOf(Math.min(...v));
-          return <li key={i}><button type="button" aria-pressed={i === motivo} style={{ "--c": m.cor } as React.CSSProperties} onClick={() => aoEscolher(i)} data-dica={`${m.nome}\nMês mais cheio: ${MESES_LONGOS[alto]}, ${(v[alto] < 10 ? n1 : n0)(v[alto])} por dia\nMais vazio: ${MESES_LONGOS[baixo]}, ${(v[baixo] < 10 ? n1 : n0)(v[baixo])} por dia`}><Rosa valores={v} /><span>{m.nome}</span><small>{MESES_CURTOS[alto]} / {MESES_CURTOS[baixo]}</small></button></li>;
+          return <li key={i}><button type="button" aria-pressed={i === motivo} style={{ "--c": m.cor } as React.CSSProperties} onClick={() => aoEscolher(i)} data-dica={`${m.nome}\nValor mais alto: ${MESES_LONGOS[alto]}, ${(v[alto] < 10 ? n1 : n0)(v[alto])} por dia\nValor mais baixo: ${MESES_LONGOS[baixo]}, ${(v[baixo] < 10 ? n1 : n0)(v[baixo])} por dia`}><Rosa valores={v} /><span>{m.nome}</span><small>{MESES_CURTOS[alto]} / {MESES_CURTOS[baixo]}</small></button></li>;
         })}
       </ul>
-      <p className="int-ajuda">Por baixo de cada motivo, o mês mais cheio e o mais vazio.</p>
+      <p className="int-ajuda">Por baixo de cada motivo estão os meses com o valor mais alto e mais baixo.</p>
     </section>
   );
 }
@@ -200,11 +200,11 @@ function Hospitais({ d, ano }: { d: DadosInternamentos; ano: string }) {
   const nome = lista[h].nome;
   return (
     <section aria-labelledby="int-hosp">
-      <TituloSeccao id="int-hosp">O que pesa mais em cada hospital, em {ano}<Info sobre="este gráfico"><Ler>Em cada linha, cada ponto é um hospital ou uma unidade local de saúde, na posição da parte que aquele motivo tem nos seus internamentos. O traço é o conjunto do Continente. A escala abre as percentagens pequenas, onde estão quase todos os pontos. Os institutos de oncologia ficam isolados à direita, nos tumores.</Ler></Info></TituloSeccao>
+      <TituloSeccao id="int-hosp">Motivos de internamento em cada hospital, em {ano}<Info sobre="este gráfico"><Ler>Em cada linha, cada ponto é um hospital ou uma unidade local de saúde, posicionado pela percentagem desse motivo nos seus internamentos. O traço é o valor do conjunto do continente. A escala é mais larga nas percentagens pequenas, onde está a maioria dos pontos. Os institutos de oncologia têm valores muito altos nos tumores.</Ler></Info></TituloSeccao>
       <div className="int-comandos">
         <label data-sem-imagem><span>Hospital</span><select value={h} onChange={(e) => setH(Number(e.target.value))}>{regioes.map((r) => <optgroup key={r} label={r}>{lista.filter((l) => l.regiao === r).map((l) => <option key={l.i} value={l.i}>{l.nome}</option>)}</optgroup>)}</select></label>
       </div>
-      <p className="int-frase"><b>{nome}</b>: {n0(tot[h])} internamentos. Face ao conjunto do Continente, pesam mais {MOTIVO[d.capitulos[mais[0]][0]].nome.toLowerCase()} ({pct(parte(h, mais[0]))}, contra {pct(noPais(mais[0]))}) e menos {MOTIVO[d.capitulos[menos[0]][0]].nome.toLowerCase()} ({pct(parte(h, menos[0]))}, contra {pct(noPais(menos[0]))}).</p>
+      <p className="int-frase"><b>{nome}</b>: {n0(tot[h])} internamentos. Em comparação com o conjunto do continente, têm maior peso {MOTIVO[d.capitulos[mais[0]][0]].nome.toLowerCase()} ({pct(parte(h, mais[0]))}, em comparação com {pct(noPais(mais[0]))}) e menor peso {MOTIVO[d.capitulos[menos[0]][0]].nome.toLowerCase()} ({pct(parte(h, menos[0]))}, em comparação com {pct(noPais(menos[0]))}).</p>
       <div ref={caixa} className="int-hosp">
         <svg data-denso width={W} height={topo + ord.length * alto + 6} viewBox={`0 0 ${W} ${topo + ord.length * alto + 6}`} role="group" aria-label={`O peso de cada motivo nos internamentos de cada hospital, com ${nome} em destaque`}>
           {MARCAS.map((m) => <g key={m} className="marca"><line x1={x(m)} x2={x(m)} y1={topo - 6} y2={topo + ord.length * alto} /><text x={x(m)} y={12} textAnchor="middle">{m} %</text></g>)}

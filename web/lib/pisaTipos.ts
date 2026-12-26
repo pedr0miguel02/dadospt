@@ -1,6 +1,6 @@
 /** Os tipos da página do PISA. Sem leitura de ficheiros: serve ao servidor e ao navegador. */
 export type Disciplina = "leitura" | "matematica" | "ciencias";
-export const DISCIPLINAS: Record<Disciplina, { nome: string; a: string }> = { leitura: { nome: "Leitura", a: "a leitura" }, matematica: { nome: "Matemática", a: "a matemática" }, ciencias: { nome: "Ciências", a: "a ciências" } };
+export const DISCIPLINAS: Record<Disciplina, { nome: string; a: string }> = { leitura: { nome: "Leitura", a: "em leitura" }, matematica: { nome: "Matemática", a: "em matemática" }, ciencias: { nome: "Ciências", a: "em ciências" } };
 export interface Notas {
   /** País → nota média em cada edição (null: não entrou). */
   media: Record<string, (number | null)[]>;

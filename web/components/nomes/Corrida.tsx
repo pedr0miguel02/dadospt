@@ -18,11 +18,11 @@ export function Corrida({ topo, recente }: Pick<DadosNomes, "topo" | "recente">)
   const conta = anos.map((a) => t[a].find(([n]) => n === eu)?.[1] ?? null), u = anos.length - 1, saiu = linhas.filter(([, v]) => v[0] !== null && v[cheios] === null).map(([n]) => n), entrou = linhas.filter(([, v]) => v[0] === null && v[cheios] !== null).map(([n]) => n);
   return (
     <section className="nom-corrida" data-fundo="ceu" aria-labelledby="nom-anos">
-      <TituloSeccao id="nom-anos">Quem sobe e quem desce<Info sobre="esta tabela"><Ler>Cada coluna é um ano e cada linha é um nome, com o mais dado em cima. Uma linha que sobe é um nome a ganhar lugares. Toque num nome para o seguir.</Ler>Os vinte nomes mais registados em cada ano, segundo o Instituto dos Registos e do Notariado. Uma linha que se interrompe é um nome que saiu dos vinte primeiros nesse ano; não se sabe em que lugar ficou. De 2024 em diante o Instituto só divulgou os dez primeiros, com os registos até outubro em 2024 e até novembro em 2025 e 2026.</Info></TituloSeccao>
+      <TituloSeccao id="nom-anos">Evolução dos nomes mais registados<Info sobre="esta tabela"><Ler>Cada coluna é um ano e cada linha é um nome, com o mais registado em cima. Toque num nome para o destacar.</Ler>Os vinte nomes mais registados em cada ano, segundo o Instituto dos Registos e do Notariado. Uma linha interrompida indica um nome que saiu dos vinte primeiros nesse ano. A partir de 2024, o Instituto só divulgou os dez primeiros, com os registos até outubro em 2024 e até novembro em 2025 e 2026.</Info></TituloSeccao>
       <div className="nom-linha"><Seletor legenda="Nomes de" valor={s} onMudar={(v) => setS(v as Sexo)} opcoes={[{ valor: "f", rotulo: "Rapariga" }, { valor: "m", rotulo: "Rapaz" }]} />
         <p aria-live="polite"><b>{eu}</b>: {conta.map((v, j) => (v === null ? null : [anos[j], v] as const)).filter((x) => x !== null).filter((_, i, l) => i === 0 || i === l.length - 1).map(([a, v]) => `${num(v)} bebés em ${a}${recente[a] ? `, até ${recente[a].ate}` : ""}`).join(" e ")}.</p></div>
       <div ref={ref} className="nom-pista">
-        <svg width={L} height={H} role="group" aria-label={`Os nomes mais dados entre ${anos[0]} e ${anos[u]}`}>
+        <svg width={L} height={H} role="group" aria-label={`Nomes mais registados entre ${anos[0]} e ${anos[u]}`}>
           <rect x={X(cheios) + (X(1) - X(0)) / 2} y={0} width={L - X(cheios) - (X(1) - X(0)) / 2} height={topoY + 10 * alto + 4} rx={18} className="nom-prov" />
           {anos.map((a, j) => <text key={a} x={X(j)} y={16} textAnchor="middle" className="nom-ano">{curto ? `’${a.slice(2)}` : a}</text>)}
           {!curto && linhas.filter(([, v]) => v[0] !== null).map(([n, v]) => <text key={n} x={X(0) - 20} y={Y(v[0]!)} textAnchor="end" dominantBaseline="central" className="nom-nome" data-sel={n === eu || undefined} onClick={() => setSel({ ...sel, [s]: n })}>{n}</text>)}
@@ -36,7 +36,7 @@ export function Corrida({ topo, recente }: Pick<DadosNomes, "topo" | "recente">)
         </svg>
       </div>
       <p className="nom-troca"><span>Entraram nos vinte primeiros entre {anos[0]} e {anos[cheios]}: <b>{entrou.join(", ")}</b></span><span>Saíram: <b>{saiu.join(", ")}</b></span></p>
-      <p className="nom-nota">Em 2024, 2025 e 2026 só se conhecem os dez primeiros.</p>
+      <p className="nom-nota">Em 2024, 2025 e 2026 só estão disponíveis os dez primeiros.</p>
     </section>
   );
 }

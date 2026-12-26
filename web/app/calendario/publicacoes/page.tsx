@@ -15,7 +15,7 @@ import { cartaoPublicacoes } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Calendário de publicações",
-  description: "Quando se espera o próximo valor de cada indicador oficial sobre Portugal: datas indicativas, semana a semana.",
+  description: "Data prevista do próximo valor de cada indicador oficial sobre Portugal, por semana. As datas são indicativas.",
   alternates: { canonical: "/calendario/publicacoes" },
 };
 
@@ -87,9 +87,7 @@ export default function Calendario() {
         <header className="tema-cabeca">
           <IconeTema tema="calendario" tamanho={72} classe="tema-icone" />
           <h1>Calendário de publicações</h1>
-          <p className="tema-resumo">
-            Quando se espera o próximo valor de cada um dos {total} indicadores com publicação regular.
-            <Info sobre="as datas">
+          <p className="tema-resumo">Data prevista do próximo valor de cada um dos {total} indicadores com publicação regular. <Info sobre="as datas">
               As datas são indicativas: correspondem ao dia a partir do qual a fonte costuma publicar o valor seguinte, segundo o
               intervalo habitual entre o fim de cada período e a sua publicação. Não substituem os calendários oficiais das fontes,
               como o <a href="https://ec.europa.eu/eurostat/news/release-calendar">calendário do Eurostat</a>. Calendário calculado a{" "}

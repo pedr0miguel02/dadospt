@@ -76,7 +76,7 @@ export function Quadros({ series, ano, com, min, max, onAno }: { series: SerieMa
         if (!l.length) return null;
         return (
           <section key={g.id} id={`mq-${g.id}`} aria-labelledby={`mq-t-${g.id}`}>
-            <TituloSeccao id={`mq-t-${g.id}`} ler={<>Cada quadro é um indicador. À esquerda está o valor no ano escolhido e à direita o mais recente; a linha mostra todos os anos e o ponto marca o escolhido. Onde se lê «desde 1995», ainda não havia números no ano escolhido. Mova a barra em baixo para mudar de ano.</>}>{g.nome} <small>em {ano}</small></TituloSeccao>
+            <TituloSeccao id={`mq-t-${g.id}`} ler={<>Cada quadro é um indicador. À esquerda está o valor no ano escolhido e à direita o mais recente; a linha mostra todos os anos e o ponto marca o escolhido. A indicação «desde 1995» significa que não existem dados para o ano escolhido. Mova a barra para mudar o ano.</>}>{g.nome} <small>em {ano}</small></TituloSeccao>
             <ul>{l.map((s) => <Quadro key={s.id} s={s} ano={ano} com={com} min={min} max={max} onAno={onAno} />)}</ul>
           </section>
         );

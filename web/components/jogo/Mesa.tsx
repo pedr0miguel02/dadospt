@@ -159,18 +159,18 @@ export function Mesa({ ano, partes, imposto }: { ano: number; partes: AnoJogo[];
   const irPara = (k: number) => andar.current(PASSOS[k - 1][0], k === 3 ? FIM : PASSOS[k - 1][1]);
 
   const lista = [
-    ["Apostam 100 €", "Os jogadores, todos juntos, põem 100 euros na mesa."],
-    [`Recebem ${eur(100 - perde, 2)}`, "É o que volta em prémios: a uns muito, a outros nada."],
-    [`Perdem ${eur(perde, 2)}`, junto ? "É o que falta. Fica nas casas de jogo, que pagam daí o imposto ao Estado." : `É o que falta: ${eur(casas, 2)} ficam nas casas de jogo e ${eur(estado, 2)} vão para o Estado, em imposto.`],
+    ["Apostam 100 €", "O conjunto dos jogadores aposta 100 euros."],
+    [`Recebem ${eur(100 - perde, 2)}`, "É o valor pago em prémios, distribuído de forma desigual entre os jogadores."],
+    [`Perdem ${eur(perde, 2)}`, junto ? "É a diferença. Fica nas casas de jogo, que pagam o imposto ao Estado." : `É a diferença: ${eur(casas, 2)} ficam nas casas de jogo e ${eur(estado, 2)} são imposto pago ao Estado.`],
   ];
   const lugar = (k: Lugar, nome: string, v: number, ano_: string) => <div className="jog-lugar" data-l={k} data-s={v < 0 ? "perde" : "ganha"}><b>{nome}</b><strong ref={(e) => { textos.current[k] = e; }}>{sinal(v)}</strong><span>{ano_}</span></div>;
   return (
     <section className="jog-heroi" aria-labelledby="jog-mesa" onPointerDownCapture={(e) => { if ((e.target as Element).closest(".partilhar-seccao")) { cancelAnimationFrame(quadro.current); rel.current = { t: FIM, ate: FIM }; setPasso(3); pintar.current(); } }}>
       <TituloSeccao id="jog-mesa" fonte="SRIJ, Turismo de Portugal, atividade do jogo online">
         Em {ano}, os jogadores perderam {num(p.receita)} milhões de euros{DE_QUE[q]}
-        <Info sobre="esta conta"><Ler>Cada ficha é 1 euro. Os jogadores põem 100 na mesa, recebem quase tudo de volta em prémios e perdem o resto. Os três saldos somam zero: o que uns perdem é o que os outros ganham.</Ler>São as contas de todos os jogadores juntos: numa aposta sozinha pode ganhar‑se muito ou perder‑se tudo. O que se apostou não é tudo dinheiro novo, porque quem recebe um prémio volta a apostar e cada aposta conta outra vez. A perda dos jogadores é o que o regulador chama receita bruta: as casas de jogo ainda pagam com a sua parte os custos e os outros impostos.</Info>
+        <Info sobre="esta conta"><Ler>Cada ficha representa 1 euro. Os jogadores apostam 100 euros, recebem uma parte em prémios e perdem o restante. A perda dos jogadores é igual à soma do que recebem as casas de jogo e o Estado.</Ler>Os valores são do conjunto dos jogadores: numa aposta isolada, o resultado pode ser um ganho elevado ou a perda total. O total apostado inclui prémios que voltaram a ser apostados. A perda dos jogadores corresponde ao que o regulador designa receita bruta: com a sua parte, as casas de jogo pagam ainda os custos e outros impostos.</Info>
       </TituloSeccao>
-      <p className="jog-abre">Apostaram {num(p.apostado)} milhões e receberam {num(p.premios)} milhões em prémios. A diferença ficou nas casas de jogo e no Estado. Com 100 euros, é assim:</p>
+      <p className="jog-abre">Apostaram {num(p.apostado)} milhões e receberam {num(p.premios)} milhões em prémios. A diferença corresponde às perdas dos jogadores e reparte‑se entre as casas de jogo e o Estado. Por cada 100 euros apostados:</p>
       <div className="jog-escolha"><Seletor legenda="Contar" valor={q} onMudar={(v) => setQ(v as AnoJogo["id"])} opcoes={partes.map((x) => ({ valor: x.id, rotulo: x.nome, curto: x.id === "desporto" ? "Desporto" : undefined }))} /></div>
       <div ref={aqui} className="jog-mesa" data-junto={junto ? "" : undefined} data-largo={m.largo ? "" : undefined}>
         <div ref={caixa}><canvas ref={tela} style={{ width: "100%", height: m.H }} role="img" aria-label={`De cada 100 euros apostados, os jogadores recebem ${num(100 - perde, 2)} em prémios e perdem ${num(perde, 2)}${junto ? "" : `: ${num(casas, 2)} para as casas de jogo e ${num(estado, 2)} para o Estado`}`} /></div>

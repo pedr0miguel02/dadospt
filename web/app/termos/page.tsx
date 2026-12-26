@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function Termos() {
-  const cartao = cartaoIndice("Os termos de utilização do Lusómetro", "O que é o site, a natureza informativa dos dados, os simuladores, a reutilização e o contacto.", ["1. O site", "2. Natureza da informação", "3. Simuladores", "4. Exatidão e disponibilidade", "5. Responsabilidade", "6. Reutilização", "7. Ligações externas", "8. Alterações e lei aplicável", "9. Contacto"], "termos");
+  const cartao = cartaoIndice("Os termos de utilização do Lusómetro", "Descrição do site, natureza informativa dos dados, os simuladores, a reutilização e o contacto.", ["1. O site", "2. Natureza da informação", "3. Simuladores", "4. Exatidão e disponibilidade", "5. Responsabilidade", "6. Reutilização", "7. Ligações externas", "8. Alterações e lei aplicável", "9. Contacto"], "termos");
   return (
     <Pagina>
       <div className="pagina-texto">
@@ -55,7 +55,7 @@ export default function Termos() {
           </p>
           <p>
             A informação tem caráter exclusivamente informativo e não constitui aconselhamento económico, financeiro, fiscal,
-            jurídico ou de investimento. As fontes revêm com frequência os valores que publicam; em caso de diferença, prevalece sempre o
+            jurídico ou de investimento. As fontes reveem com frequência os valores que publicam; em caso de diferença, prevalece sempre o
             valor divulgado pela fonte, indicada na ficha técnica de cada indicador.
           </p>
         </section>
@@ -69,8 +69,7 @@ export default function Termos() {
             das entidades competentes (por exemplo, a Autoridade Tributária e Aduaneira ou o banco), que prevalecem sempre.
           </p>
           <p>
-            O caminho entre dois pontos da página dos transportes públicos junta as linhas e as paragens que cada operador
-            publica no plano da sua rede. É uma indicação: as linhas podem mudar, ter desvios ou não funcionar em certos dias, e
+            O percurso entre dois pontos da página dos transportes públicos combina as linhas e as paragens publicadas por cada operador no plano da sua rede. O resultado é indicativo: as linhas podem mudar, ter desvios ou não funcionar em certos dias, e
             o Lusómetro não tem ligação aos operadores. Antes de viajar, confirme no operador (Carris Metropolitana, Metro de
             Lisboa, STCP ou Metro do Porto).
           </p>
@@ -100,12 +99,12 @@ export default function Termos() {
             Os dados pertencem às respetivas fontes e são reutilizados nos termos das licenças de cada uma, indicadas em{" "}
             <Link href="/fontes#licencas">Licenças e reutilização</Link>. Quem reutilizar valores apresentados neste site deve
             citar a fonte original e respeitar as condições dessa fonte (por exemplo, a Euribor só pode ser usada para fins não
-            comerciais). As fotografias de titulares de cargos públicos vêm do Wikimedia Commons, com licenças livres e o
+            comerciais). As fotografias de titulares de cargos públicos são do Wikimedia Commons, com licenças livres e o
             autor indicado em <Link href="/fontes#fotografias">Fontes</Link>; as fotografias oficiais de deputados e de membros do
             Governo pertencem às entidades que as publicam.
           </p>
           <p>
-            Os gráficos podem ser incorporados noutros sites com o código que o próprio site dá, mantendo a indicação da
+            Os gráficos podem ser incorporados noutros sites com o código fornecido pelo próprio site, mantendo a indicação da
             fonte. As imagens criadas pelos botões &ldquo;Partilhar&rdquo; podem ser partilhadas livremente, sem retirar nem
             alterar a fonte, o nome e o endereço do Lusómetro que nelas constam; as condições de cada fonte continuam a
             aplicar-{"\u2060"}se aos valores que mostram.

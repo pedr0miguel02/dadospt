@@ -95,7 +95,7 @@ export function BlocoTerreno({ id, rotulo, cume, altura, preguica = false }: { i
       <div className="c3d bt-cena" ref={caixa} role="img" aria-label={rotulo} data-carrega={(!b || b.id !== id) && !falhou ? "" : undefined}>
         <canvas ref={tela} aria-hidden="true" />
         <div className="c3d-etiqueta" ref={etiqueta} aria-hidden="true">{cume ?? "O ponto mais alto"}<b>{altura}</b></div>
-        {falhou && <p className="bt-falhou">O terreno não carregou. Tente outra vez daqui a pouco.</p>}
+        {falhou && <p className="bt-falhou">Não foi possível carregar o terreno. Tente novamente dentro de alguns minutos.</p>}
       </div>
     </div>
   );

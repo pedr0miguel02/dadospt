@@ -75,27 +75,27 @@ export function analiseParlamento(d: DadosParlamento): Achado[] {
   const pares = ps.flatMap((a, i) => ps.slice(i + 1).map((b) => ({ a: a.sigla, b: b.sigla, x: v.iguais[a.sigla][b.sigla] }))).filter((p) => p.x[1] >= 100).sort((p, q) => q.x[0] / q.x[1] - p.x[0] / p.x[1]);
   if (pares.length > 3) {
     const [m, u] = [pares[0], pares[pares.length - 1]];
-    r.push({ destaque: pc(m.x[0], m.x[1]), texto: `**${m.a} e ${m.b}** são os partidos que mais votam da mesma forma: em ${pc(m.x[0], m.x[1])} das ${n(m.x[1])} votações sem unanimidade em que os dois votaram.` });
-    r.push({ destaque: pc(u.x[0], u.x[1]), texto: `**${u.a} e ${u.b}** são os que menos coincidem: votaram igual em ${pc(u.x[0], u.x[1])} das ${n(u.x[1])} votações.` });
+    r.push({ destaque: pc(m.x[0], m.x[1]), texto: `**${m.a} e ${m.b}** são os partidos com maior coincidência de voto: votaram da mesma forma em ${pc(m.x[0], m.x[1])} das ${n(m.x[1])} votações sem unanimidade em que os dois votaram.` });
+    r.push({ destaque: pc(u.x[0], u.x[1]), texto: `**${u.a} e ${u.b}** são os partidos com menor coincidência: votaram da mesma forma em ${pc(u.x[0], u.x[1])} das ${n(u.x[1])} votações.` });
   }
   const gov = d.iniciativas.filter((i) => i.autores.includes("Governo"));
   const votadas = gov.filter((i) => ultimoResultado(i));
   const aprovadas = votadas.filter((i) => ultimoResultado(i) === "Aprovado");
   if (votadas.length > 10) {
     const o = ps.map((p) => ({ s: p.sigla, t: v.por.Governo[p.sigla] })).filter((x) => !["PSD", "CDS-PP"].includes(x.s) && x.t[0] + x.t[1] + x.t[2] >= 20).sort((x, y) => y.t[0] / (y.t[0] + y.t[1] + y.t[2]) - x.t[0] / (x.t[0] + x.t[1] + x.t[2]));
-    r.push({ destaque: `${aprovadas.length} em ${votadas.length}`, texto: `O Governo viu aprovadas **${aprovadas.length} das ${votadas.length} iniciativas** que levou a votos. Fora dos partidos que o apoiam, quem mais votou a favor foi ${oPartido(o[0].s)}, em ${pc(o[0].t[0], o[0].t[0] + o[0].t[1] + o[0].t[2])} dessas votações.` });
+    r.push({ destaque: `${aprovadas.length} em ${votadas.length}`, texto: `Foram aprovadas **${aprovadas.length} das ${votadas.length} iniciativas** do Governo votadas. Entre os partidos que não apoiam o Governo, o que mais votou a favor foi ${oPartido(o[0].s)}, em ${pc(o[0].t[0], o[0].t[0] + o[0].t[1] + o[0].t[2])} dessas votações.` });
   }
   const fora = d.iniciativas.filter((i) => i.autores.length && i.autores.every((a) => ps.some((p) => p.sigla === a) && !["PSD", "CDS-PP"].includes(a)));
   const fv = fora.filter((i) => ultimoResultado(i));
   const fa = fv.filter((i) => ultimoResultado(i) === "Aprovado");
-  if (fv.length > 50) r.push({ destaque: pc(fa.length, fv.length), texto: `Das ${n(fv.length)} iniciativas já votadas só com autores da oposição, **${n(fa.length)} foram aprovadas** na última votação.` });
+  if (fv.length > 50) r.push({ destaque: pc(fa.length, fv.length), texto: `Das ${n(fv.length)} iniciativas votadas com autores apenas da oposição, **${n(fa.length)} foram aprovadas** na última votação.` });
   const dias = diasDeVotacao(d);
   const maior = [...dias].sort((a, b) => b.a + b.r - (a.a + a.r))[0];
-  r.push({ destaque: n(maior.a + maior.r), texto: `Foi o número de votações de ${dataLonga(maior.data)}, o dia com mais: ${n(maior.a)} aprovações e ${n(maior.r)} rejeições. O plenário votou em ${n(dias.length)} dias desde o início da legislatura.` });
+  r.push({ destaque: n(maior.a + maior.r), texto: `Número de votações em ${dataLonga(maior.data)}, o dia com mais votações: ${n(maior.a)} aprovações e ${n(maior.r)} rejeições. O plenário votou em ${n(dias.length)} dias desde o início da legislatura.` });
   const esc = dadosEscrutinio();
   if (esc) {
     const venc = esc.perguntas.areas.filter((a) => a.recebidas - a.a_correr >= 30).map((a) => ({ ...a, p: a.no_prazo / (a.recebidas - a.a_correr) })).sort((a, b) => a.p - b.p);
-    if (venc.length > 4) r.push({ destaque: pc(venc[0].p * 100, 100), texto: `Das áreas do Governo com mais de 30 perguntas, **${semJuntor(venc[0].area)}** é a que menos responde no prazo: ${pc(venc[0].p * 100, 100)}. A que mais responde é ${semJuntor(venc[venc.length - 1].area)}, com ${pc(venc[venc.length - 1].p * 100, 100)}.` });
+    if (venc.length > 4) r.push({ destaque: pc(venc[0].p * 100, 100), texto: `Das áreas do Governo com mais de 30 perguntas, **${semJuntor(venc[0].area)}** é a que tem a percentagem mais baixa de respostas no prazo: ${pc(venc[0].p * 100, 100)}. A percentagem mais alta é a de ${semJuntor(venc[venc.length - 1].area)}: ${pc(venc[venc.length - 1].p * 100, 100)}.` });
   }
   return r;
 }
@@ -128,7 +128,7 @@ export function analisePartido(d: DadosParlamento, sigla: string): Achado[] {
   const pares = ps.map((p) => ({ s: p.sigla, x: v.iguais[sigla][p.sigla] })).filter((p) => p.x[1] >= 50).sort((a, b) => b.x[0] / b.x[1] - a.x[0] / a.x[1]);
   if (pares.length > 2) {
     const [m, u] = [pares[0], pares[pares.length - 1]];
-    r.push({ destaque: m.s, texto: `É com quem ${o} mais vota da mesma forma: em **${pc(m.x[0], m.x[1])}** das votações sem unanimidade. Com quem menos coincide é ${oPartido(u.s)}: ${pc(u.x[0], u.x[1])}.` });
+    r.push({ destaque: m.s, texto: `Partido com maior coincidência de voto com ${o}: **${pc(m.x[0], m.x[1])}** das votações sem unanimidade. A menor coincidência é com ${oPartido(u.s)}: ${pc(u.x[0], u.x[1])}.` });
   }
   const suas = d.iniciativas.filter((i) => i.autores.includes(sigla));
   const votadas = suas.filter((i) => ultimoResultado(i));
@@ -136,18 +136,18 @@ export function analisePartido(d: DadosParlamento, sigla: string): Achado[] {
   if (votadas.length > 4) r.push({ destaque: `${apr.length} em ${votadas.length}`, texto: `${O} é autor de ${n(suas.length)} iniciativas, sozinho ou com outros. Das ${n(votadas.length)} já votadas, **${n(apr.length)} foram aprovadas** (${pc(apr.length, votadas.length)}).`.replace("A Iniciativa Liberal é autor", "A Iniciativa Liberal é autora").replace("sozinho ou", sigla === "IL" ? "sozinha ou" : "sozinho ou") });
   const seus = apoio(d, ps.map((p) => p.sigla), [sigla]);
   const quem = ps.map((p, i) => ({ s: p.sigla, p: seus.pct[i][0], n: seus.n[i][0] })).filter((x) => x.p !== null && x.n >= 10).sort((a, b) => b.p! - a.p!);
-  if (quem.length > 2) r.push({ destaque: `${Math.round(quem[0].p!)} %`, texto: `Quem mais vota a favor das propostas ${doPartido(sigla)} é **${oPartido(quem[0].s)}** (${Math.round(quem[0].p!)} %). Quem menos vota é ${oPartido(quem[quem.length - 1].s)} (${Math.round(quem[quem.length - 1].p!)} %).` });
+  if (quem.length > 2) r.push({ destaque: `${Math.round(quem[0].p!)} %`, texto: `O partido que mais vota a favor das propostas ${doPartido(sigla)} é **${oPartido(quem[0].s)}** (${Math.round(quem[0].p!)} %). O que menos vota a favor é ${oPartido(quem[quem.length - 1].s)} (${Math.round(quem[quem.length - 1].p!)} %).` });
   const gv = v.por.Governo[sigla], tg = gv[0] + gv[1] + gv[2];
   if (tg >= 20) r.push({ destaque: pc(gv[0], tg), texto: `Nas ${n(tg)} votações de propostas do Governo, ${o} votou a favor em **${pc(gv[0], tg)}**, absteve-se em ${pc(gv[1], tg)} e votou contra em ${pc(gv[2], tg)}.` });
   const el = percursoEleitoral(sigla);
   const com = el.filter((x) => x.pct !== null);
   if (com.length > 1) {
     const max = com.reduce((a, b) => (b.pct! > a.pct! ? b : a)), u = com[com.length - 1];
-    r.push({ destaque: `${u.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`, texto: `Foi o que teve nas legislativas de ${u.ano}${sigla === "PSD" ? ", com o CDS-PP na AD" : sigla === "PCP" ? ", na CDU" : ""}. O melhor resultado ${doPartido(sigla)} foi em **${max.ano}**: ${max.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %.` });
+    r.push({ destaque: `${u.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`, texto: `Percentagem de votos nas legislativas de ${u.ano}${sigla === "PSD" ? ", com o CDS-PP na AD" : sigla === "PCP" ? ", na CDU" : ""}. O melhor resultado ${doPartido(sigla)} foi em **${max.ano}**: ${max.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %.` });
   }
   const esc = dadosEscrutinio();
   const q = esc?.perguntas.grupos[sigla];
   const perf = dadosPerfil()?.grupos[sigla];
-  if (q) r.push({ destaque: n(q), texto: `Foi o número de perguntas escritas que ${o} fez ao Governo, ${pc(q, esc!.perguntas.total)} de todas. Tem ${n(g.lugares)} dos ${n(total)} deputados (${pc(g.lugares, total)})${perf && g.lugares > 1 ? `, dos quais ${n(perf.F)} ${perf.F === 1 ? "é mulher" : "são mulheres"}` : ""}.` });
+  if (q) r.push({ destaque: n(q), texto: `Perguntas escritas que ${o} fez ao Governo, ${pc(q, esc!.perguntas.total)} do total. Tem ${n(g.lugares)} dos ${n(total)} deputados (${pc(g.lugares, total)})${perf && g.lugares > 1 ? `, dos quais ${n(perf.F)} ${perf.F === 1 ? "é mulher" : "são mulheres"}` : ""}.` });
   return r;
 }

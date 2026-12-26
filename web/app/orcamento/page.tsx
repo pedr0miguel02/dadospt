@@ -12,8 +12,8 @@ import "./orcamento.css";
 export function generateMetadata(): Metadata {
   const ano = dadosOrcamento()?.orcamentos[0]?.ano;
   return {
-    title: ano ? `Orçamento do Estado para ${ano}: como vota cada partido` : "Orçamento do Estado",
-    description: "A votação do Orçamento do Estado na Assembleia da República, as propostas de alteração de cada partido e como cada partido votou as dos outros. E os números do Orçamento aprovado: para onde vai a despesa, o saldo e a dívida previstos.",
+    title: ano ? `Orçamento do Estado para ${ano}: votos de cada partido` : "Orçamento do Estado",
+    description: "Votação do Orçamento do Estado na Assembleia da República, propostas de alteração de cada partido e votação das propostas, despesa por área, saldo e dívida previstos.",
     alternates: { canonical: "/orcamento" },
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-/** A lista de inscritos para cirurgia como uma fila de pessoas à porta do hospital: cada boneco são mil pessoas, e os da frente já passaram do prazo. */
+/** A lista de inscritos para cirurgia como uma fila de pessoas à porta do hospital: cada boneco são mil pessoas, e os da frente com o prazo ultrapassado. */
 import { useEffect, useRef, useState } from "react";
 
 import { Correr } from "@/components/graficos/Correr";
@@ -52,18 +52,18 @@ export function Fila({ meses, total, dentro }: { meses: string[]; total: number[
   return (
     <section className="esp-heroi" data-fundo="marinho" aria-labelledby="esp-fila">
       <div className="esp-topo">
-        <TituloSeccao id="esp-fila">À espera de uma cirurgia<Info sobre="a fila"><Ler>Cada figura são mil pessoas inscritas, na fila para o hospital. As de cor de coral já esperam há mais tempo do que a lei permite. Mova a barra para ver a fila crescer ou encolher.</Ler>Os inscritos na lista de cirurgia dos hospitais do SNS, no fim de cada mês. O prazo é o tempo máximo de resposta garantido por lei, que muda com a urgência: 180 dias numa cirurgia com prioridade normal, menos nas outras. Conta-se assim desde janeiro de 2018. Os meses mais recentes são provisórios.</Info></TituloSeccao>
+        <TituloSeccao id="esp-fila">Inscritos para cirurgia<Info sobre="a fila"><Ler>Cada figura representa mil pessoas inscritas. As de cor coral esperam há mais tempo do que o prazo legal. Mova a barra para ver a evolução.</Ler>Os inscritos na lista de cirurgia dos hospitais do SNS, no fim de cada mês. O prazo é o tempo máximo de resposta garantido por lei, que depende da prioridade: 180 dias numa cirurgia com prioridade normal e menos nas restantes. Este prazo aplica-se desde janeiro de 2018. Os meses mais recentes são provisórios.</Info></TituloSeccao>
         <dl className="esp-conta" aria-live="polite">
           <div><dt>Inscritos em {mesLongo(meses[k])}</dt><dd><Rolo texto={num(total[k])} sempre /></dd></div>
-          <div data-fora><dt>Já passaram do prazo</dt><dd><Rolo texto={num(fora)} sempre /></dd></div>
+          <div data-fora><dt>Com o prazo ultrapassado</dt><dd><Rolo texto={num(fora)} sempre /></dd></div>
         </dl>
       </div>
       <Correr anos={meses.map(mesCurto)} k={k} setK={setK} ms={800} rotulo="Mês" />
-      <div className="esp-fila" ref={ref} style={{ height: H }} data-dica="Cada boneco são 1 000 pessoas" role="img" aria-label={`${num(total[k])} pessoas inscritas para cirurgia em ${mesLongo(meses[k])}; ${num(fora)} já passaram do prazo.`}>
+      <div className="esp-fila" ref={ref} style={{ height: H }} data-dica="Cada figura representa 1 000 pessoas" role="img" aria-label={`${num(total[k])} pessoas inscritas para cirurgia em ${mesLongo(meses[k])}; ${num(fora)} com o prazo ultrapassado.`}>
         <canvas ref={tela} style={{ width: L, height: H }} />
         <svg className="esp-porta" viewBox="0 0 120 96" width={curta ? 58 : 118} height={curta ? 46.4 : 94.4} style={{ top: topo + 5 * F - (curta ? 46.4 : 94.4) }} aria-hidden="true"><path d="M6 96V30a8 8 0 0 1 8-8h22V10a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v12h22a8 8 0 0 1 8 8v66z" fill="#fff" /><path d="M55 10h10v8h8v10h-8v8H55v-8h-8V18h8z" fill="#f2593d" /><path d="M16 42h14v13H16zM90 42h14v13H90zM16 64h14v13H16zM90 64h14v13H90z" fill="#8db6fa" /><path d="M44 96V58a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v38z" fill="#0b2257" /><path d="M59 53h2v43h-2z" fill="#fff" /></svg>
       </div>
-      <p className="esp-vale"><i />Cada boneco são mil pessoas <i data-fora />Os que já passaram do prazo vão à frente</p>
+      <p className="esp-vale"><i />Cada figura representa mil pessoas <i data-fora />Os que têm o prazo ultrapassado estão à frente</p>
     </section>
   );
 }

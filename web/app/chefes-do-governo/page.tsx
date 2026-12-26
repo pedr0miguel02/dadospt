@@ -16,8 +16,8 @@ import "../parlamento/parlamento.css";
 import "./chefes.css";
 
 export const metadata: Metadata = {
-  title: "Quem governou Portugal: todos os chefes do Governo desde 1820",
-  description: "Os chefes do Governo de Portugal desde a revolução liberal: quem foram, em que dias, quanto tempo estiveram no cargo e quantas vezes voltaram, da monarquia à democracia. Escolha um dia e veja quem governava.",
+  title: "Chefes do Governo de Portugal desde 1820",
+  description: "Lista de todos os chefes do Governo de Portugal desde 1820, com as datas, o tempo no cargo e o número de mandatos. Escolha um dia para ver o titular do cargo.",
   alternates: { canonical: "/chefes-do-governo" },
 };
 
@@ -37,14 +37,14 @@ export default function ChefesDoGoverno() {
         </div>
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="chefes" tamanho={72} classe="tema-icone" />
-          <h1>Dois séculos de governos</h1>
-          <p className="tema-resumo">Todos os chefes do Governo de Portugal desde a revolução de 1820, dia a dia: da monarquia à República, da ditadura à democracia.</p>
+          <h1>Chefes do Governo desde 1820</h1>
+          <p className="tema-resumo">Todos os chefes do Governo de Portugal desde a revolução de 1820, com as datas de cada mandato e o tempo no cargo.</p>
         </header>
 
         <Chefes hoje={d.hoje} mandatos={d.mandatos} regimes={d.regimes} pessoas={d.pessoas} />
 
         <section className="parlamento-seccao" aria-labelledby="chf-analise">
-          <TituloSeccao id="chf-analise">Em resumo<Info sobre="esta análise">Frases escritas automaticamente a partir das datas da lista, com regras fixas.</Info></TituloSeccao>
+          <TituloSeccao id="chf-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir das datas da lista, com regras fixas.</Info></TituloSeccao>
           <Analise itens={analiseChefes(d)} />
           <p className="parlamento-nota">Fonte: Portal do Governo.</p>
         </section>
@@ -52,7 +52,7 @@ export default function ChefesDoGoverno() {
         <p className="parlamento-fonte">
           <span>
             Fonte: <a href={d.url} rel="noopener">Portal do Governo, Chefes do Governo desde 1821</a>. Os governos desde 1974, com os partidos, os
-            Presidentes da República e a Assembleia, estão em <Link href="/eleicoes/democracia">Desde o 25 de Abril</Link>.
+            Presidentes da República e a Assembleia, estão em <Link href="/eleicoes/democracia">Democracia desde 1974</Link>.
           </span>
         </p>
       </div>

@@ -139,9 +139,13 @@ export function compensacao(inicio: string, fim: string, retribuicao: number, ti
 
 // ——— Idade da reforma ———
 
-/** Em meses: 66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027. */
-export const IDADE_NORMAL: Record<number, number> = { 2026: 66 * 12 + 9, 2027: 66 * 12 + 11 };
-export const FATOR_SUSTENTABILIDADE = 0.1763;
+/** Em meses: 66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027 e 67 anos em 2028 (Portarias n.º 358/2024/1, 476/2025/1 e 583/2026/1). */
+export const IDADE_NORMAL: Record<number, number> = { 2026: 66 * 12 + 9, 2027: 66 * 12 + 11, 2028: 67 * 12 };
+/** O último ano com a idade já fixada: o simulador usa-a também nos anos seguintes. */
+export const ULTIMA_IDADE = Math.max(...Object.keys(IDADE_NORMAL).map(Number));
+/** O corte do fator de sustentabilidade, pelo ano em que a pensão começa: 1 − 0,8237 e 1 − 0,8196. */
+const FATORES: Record<number, number> = { 2026: 0.1763, 2027: 0.1804 };
+export const fatorSustentabilidade = (ano: number) => FATORES[Math.min(2027, Math.max(2026, ano))];
 export interface EntradaRF { nascimento: { ano: number; mes: number }; anosDescontos: number; antesDos17: boolean; hoje: { ano: number; mes: number } }
 export interface PontoRF { idade: number; anos: number; ano: number; mes: number; pessoal: number; fracao: number | null; motivo: "sem direito" | "antecipada" | "antecipada-fs" | "longa" | "normal" | "bonificada"; meses: number }
 /** O que acontece à pensão em cada mês possível, entre os 60 e os 70 anos (em % da pensão calculada). */
@@ -154,7 +158,7 @@ export function percursoReforma(e: EntradaRF): PontoRF[] {
     const mm = e.nascimento.ano * 12 + (e.nascimento.mes - 1) + idade, ano = Math.floor(mm / 12), mes = (mm % 12) + 1;
     const anos = e.anosDescontos + (idade - idadeHoje) / 12;
     const aos60 = anos - (idade - 720) / 12;
-    const normal = IDADE_NORMAL[Math.min(2027, Math.max(2026, ano))];
+    const normal = IDADE_NORMAL[Math.min(ULTIMA_IDADE, Math.max(2026, ano))];
     const pessoal = Math.max(720, normal - 4 * Math.max(0, Math.floor(anos) - 40));
     let fracao: number | null = null, motivo: PontoRF["motivo"] = "sem direito", meses = 0;
     if (anos >= 48 || (anos >= 46 && e.antesDos17)) { fracao = 1; motivo = "longa"; }
@@ -166,7 +170,7 @@ export function percursoReforma(e: EntradaRF): PontoRF[] {
     } else if (fracao === null && anos >= 40) {
       meses = pessoal - idade;
       const sem = aos60 >= 40;
-      fracao = (1 - meses * 0.005) * (sem ? 1 : 1 - FATOR_SUSTENTABILIDADE); motivo = sem ? "antecipada" : "antecipada-fs";
+      fracao = (1 - meses * 0.005) * (sem ? 1 : 1 - fatorSustentabilidade(ano)); motivo = sem ? "antecipada" : "antecipada-fs";
     }
     pontos.push({ idade, anos, ano, mes, pessoal, fracao, motivo, meses });
   }

@@ -51,14 +51,14 @@ export function analiseTC(l: LinhaTC[], nome: (codigo: string) => string): Achad
   const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }), nomeT = (t: string) => TEMAS_TC.find((x) => x.id === t)!.nome.toLowerCase();
   out.push({ destaque: n0(l.length), texto: `Relatórios publicados desde ${Math.min(...l.map((x) => x[0]))}, dos quais **${n0(aud.length)} auditorias**.` });
   const pa = por((x) => String(x[0]));
-  out.push({ destaque: pa[0][0], texto: `Foi o ano com mais auditorias: **${pa[0][1]}**. No último ano completo, ${Math.max(...anos) - 1}, foram ${pa.find((x) => x[0] === String(Math.max(...anos) - 1))?.[1] ?? 0}.` });
+  out.push({ destaque: pa[0][0], texto: `Ano com mais auditorias: **${pa[0][1]}**. No último ano completo, ${Math.max(...anos) - 1}, foram ${pa.find((x) => x[0] === String(Math.max(...anos) - 1))?.[1] ?? 0}.` });
   const te = por((x) => (x[7] === "outros" ? "" : x[7]));
-  out.push({ destaque: `${Math.round((te[0][1] / aud.length) * 100)} %`, texto: `Das auditorias são a **${nomeT(te[0][0])}**, o alvo mais frequente. Seguem-se ${nomeT(te[1][0])} (${te[1][1]}) e ${nomeT(te[2][0])} (${te[2][1]}).` });
+  out.push({ destaque: `${Math.round((te[0][1] / aud.length) * 100)} %`, texto: `Das auditorias são sobre **${nomeT(te[0][0])}**, a área mais frequente. Seguem-se ${nomeT(te[1][0])} (${te[1][1]}) e ${nomeT(te[2][0])} (${te[2][1]}).` });
   const co = por((x) => x[8], l);
   out.push({ destaque: String(co[0][1]), texto: `Relatórios têm o município **${deLugar(nome(co[0][0]).replace(/ \(.*/, ""))}** no título, mais do que qualquer outro. Seguem-se ${nome(co[1][0])} (${co[1][1]}) e ${nome(co[2][0])} (${co[2][1]}).` });
   const pr = l.filter((x) => /\bPRR\b|Recupera[çc][ãa]o e Resili/i.test(x[5]));
-  if (pr.length) out.push({ destaque: String(pr.length), texto: `São sobre o **Plano de Recuperação e Resiliência**, o mais recente de ${pr[0][0]}.` });
+  if (pr.length) out.push({ destaque: String(pr.length), texto: `Relatórios sobre o **Plano de Recuperação e Resiliência**, o mais recente de ${pr[0][0]}.` });
   const ultimo = aud.find((x) => x[3]);
-  if (ultimo) out.push({ destaque: ultimo[2], texto: `É o relatório de auditoria mais recente, de ${ultimo[3]!.split("-").reverse().join("/")}: **${ultimo[5]}**.` });
+  if (ultimo) out.push({ destaque: ultimo[2], texto: `Relatório de auditoria mais recente, de ${ultimo[3]!.split("-").reverse().join("/")}: **${ultimo[5]}**.` });
   return out;
 }

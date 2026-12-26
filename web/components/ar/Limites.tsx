@@ -47,7 +47,7 @@ function Linha({ regra, quando, valores, nomes, est, mede, onEscolher }: { regra
       <div className="lim-texto">
         <h3>{regra.nome}</h3>
         <p>{vigora ? r.texto : `Sem limite até 2030. ${r.texto} a partir daí`}</p>
-        <p className="lim-veredicto">{!vigora ? null : acima ? <><b>{acima}</b> de {l.length} {acima === 1 ? "passou" : "passaram"}</> : <><b>Nenhuma</b> das {l.length} passou</>}</p>
+        <p className="lim-veredicto">{!vigora ? null : acima ? <><b>{acima}</b> de {l.length} {acima === 1 ? "acima" : "acima"}</> : <><b>Nenhuma</b> das {l.length} acima</>}</p>
       </div>
       <div className="lim-fita" ref={caixa}>
         <svg width={L} height={ALTO + 16} viewBox={`0 0 ${L} ${ALTO + 16}`} role="img" aria-label={`${regra.nome}: ${acima} de ${l.length} estações acima de ${r.limite} ${regra.unidade}`}>
@@ -62,7 +62,7 @@ function Linha({ regra, quando, valores, nomes, est, mede, onEscolher }: { regra
           <text className="lim-eixo" x={inteira ? 16 : 0} textAnchor={inteira ? "middle" : "start"} y={ALTO + 10}>0</text>
           <text className="lim-limite" y={ALTO + 10} textAnchor={parede > L - 60 ? "end" : "middle"} style={{ transform: `translateX(${parede > L - 60 ? L : parede}px)` }}>{`${r.limite} ${regra.unidade}`}</text>
         </svg>
-        <p className="lim-minha">{minha ? <>{nomes[est]}: <b>{conta(minha.v, regra.unidade)}</b></> : <>{nomes[est]}: {mede ? "medições a menos para fazer a conta" : `não mede ${POR_NOME[regra.pol]}`}</>}</p>
+        <p className="lim-minha">{minha ? <>{nomes[est]}: <b>{conta(minha.v, regra.unidade)}</b></> : <>{nomes[est]}: {mede ? "medições insuficientes para o cálculo" : `não mede ${POR_NOME[regra.pol]}`}</>}</p>
       </div>
     </li>
   );
@@ -86,24 +86,23 @@ export function Limites({ d, est, onEscolher }: { d: DadosAr; est: string; onEsc
   return (
     <section className="parlamento-seccao lim" aria-labelledby="ar-limites">
       <TituloSeccao id="ar-limites">
-        O ar passou os limites da lei em {a.ano}?
-        <Info sobre="os limites"><Ler>Cada linha é um limite da lei e cada ponto uma estação. O traço vermelho é o limite: os pontos que o passam, na zona rosada, são as estações onde o ar esteve pior do que a lei deixa.</Ler>Os limites de hoje são os do Decreto-Lei n.º 102/2010; os de 2030, os da Diretiva (UE) 2024/2881. Contam-se de 1 de janeiro a {ate}, só nas estações com medições em 75 % das horas ou mais. Um dia conta com 18 horas
-          medidas; no ozono, o que conta é o máximo diário das médias de oito horas, e o valor-alvo da lei compara-se com a média de três anos. As medições estão por validar, e a lei deixa descontar os dias com poeiras do Norte de África. Por isso, estas
-          contas não substituem a avaliação oficial, que a Agência Portuguesa do Ambiente publica no ano seguinte.
+        Estações acima dos limites legais em {a.ano}
+        <Info sobre="os limites"><Ler>Cada linha é um limite da lei e cada ponto uma estação. O traço vermelho é o limite. Os pontos à direita do traço, na zona rosada, são as estações que ultrapassaram o limite legal.</Ler>Os limites em vigor são os do Decreto-Lei n.º 102/2010; os de 2030, os da Diretiva (UE) 2024/2881. Contam-se de 1 de janeiro a {ate}, só nas estações com medições em 75 % das horas ou mais. Um dia conta com 18 horas
+          medidas; no ozono, o que conta é o máximo diário das médias de oito horas, e o valor-alvo da lei compara-se com a média de três anos. As medições ainda não estão validadas e a lei permite descontar os dias com poeiras do Norte de África. Por isso, estes resultados não substituem a avaliação oficial, que a Agência Portuguesa do Ambiente publica no ano seguinte.
         </Info>
       </TituloSeccao>
       <div className="lim-topo">
         <p className="lim-resposta" aria-live="polite" key={quando}>
-          {passaram.length === 0 ? <>Até {ate}, <b>nenhuma estação passou</b> {quando === "hoje" ? "os limites em vigor" : "os limites de 2030"}.</> : <>
-            {quando === "hoje" ? `Até ${ate}, ` : "Com os limites de 2030, "}{passaram.map((f, i) => <span key={f.p.id}>{i > 0 && (i === passaram.length - 1 ? " e " : ", ")}{nome(f)} <b>{i > 0 ? "" : f.p.id.startsWith("PM") ? (quando === "hoje" ? "passaram o limite " : "passariam o limite ") : quando === "hoje" ? (f.p.id === "O3" ? <>passou os 25 dias do <span className="lim-junto">valor-alvo</span> </> : "passou o limite ") : "passaria o limite "}em {f.n} {f.n === 1 ? "estação" : "estações"}</b></span>)}.
-            {limpos.length > 0 && <> {quando === "hoje" ? "Não passaram" : "Não passariam"}: {junta(limpos.map(nome))}.</>}
+          {passaram.length === 0 ? <>Até {ate}, <b>nenhuma estação ultrapassou</b> {quando === "hoje" ? "os limites em vigor" : "os limites de 2030"}.</> : <>
+            {quando === "hoje" ? `Até ${ate}, ` : "Com os limites de 2030, "}{passaram.map((f, i) => <span key={f.p.id}>{i > 0 && (i === passaram.length - 1 ? " e " : ", ")}{nome(f)} <b>{i > 0 ? "" : f.p.id.startsWith("PM") ? (quando === "hoje" ? "ultrapassaram o limite " : "ultrapassariam o limite ") : quando === "hoje" ? (f.p.id === "O3" ? <>ultrapassou os 25 dias do <span className="lim-junto">valor-alvo</span> </> : "ultrapassou o limite ") : "ultrapassaria o limite "}em {f.n} {f.n === 1 ? "estação" : "estações"}</b></span>)}.
+            {limpos.length > 0 && <> {quando === "hoje" ? "Dentro do limite" : "Dentro do limite"}: {junta(limpos.map(nome))}.</>}
           </>}
         </p>
         <Seletor legenda="Limites" valor={quando} onMudar={(v) => setQuando(v as Quando)} opcoes={[{ valor: "hoje", rotulo: "Em vigor" }, { valor: "em2030", rotulo: "De 2030" }]} />
       </div>
       <p className="lim-chave"><span><i />Uma estação</span><span><i data-fora="" />Estação acima do limite</span><span><i data-minha="" />A estação escolhida</span></p>
       <ul className="lim-regras">{REGRAS.map((r) => <Linha key={r.id} regra={r} quando={quando} valores={a.contas[r.pol] ?? {}} nomes={nomes} est={est} mede={Boolean(d.valores[r.pol]?.[est])} onEscolher={onEscolher} />)}</ul>
-      {horas180 > 0 && <p className="lim-aviso">O ozono também tem um limiar de aviso à população: 180 µg/m³ numa hora. Em {a.ano}, foi passado em <b>{estacoes180} estações</b>, em {numero(horas180, 0)} medições de uma hora. {horas240 ? `O limiar de alerta, de 240 µg/m³, foi passado ${numero(horas240, 0)} vezes.` : "O limiar de alerta, de 240 µg/m³, nunca foi passado."}</p>}
+      {horas180 > 0 && <p className="lim-aviso">O ozono também tem um limiar de aviso à população: 180 µg/m³ numa hora. Em {a.ano}, foi ultrapassado em <b>{estacoes180} estações</b>, em {numero(horas180, 0)} medições de uma hora. {horas240 ? `O limiar de alerta, de 240 µg/m³, foi ultrapassado ${numero(horas240, 0)} vezes.` : "O limiar de alerta, de 240 µg/m³, nunca foi passado."}</p>}
     </section>
   );
 }

@@ -2,7 +2,7 @@
 .fu-programas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px 48px; margin-top: 8px; }
 .fu-programa { display: grid; gap: 12px; align-content: start; }
 .fu-programa h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.325rem; letter-spacing: -0.01em; }
-.fu-programa .governo-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fu-programa .governo-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fu-programa { container-type: inline-size; }
 .fu-programa .governo-numeros { grid-template-columns: 1.25fr 1.15fr 0.95fr; }
 .fu-programa .governo-numeros dd:not(.numero-nota) { font-size: clamp(1.35rem, 6.2cqi, 2.1rem); }
@@ -61,7 +61,7 @@
 /* Áreas do PRR em blocos proporcionais */
 .fu-blocos { margin: 4px 0 0; }
 .fu-blocos-area { position: relative; border-radius: 24px; overflow: hidden; background: var(--pedra); }
-.fu-blocos-alto { display: none; }
+.fu-blocos-alto, .fu-blocos-meio { display: none; }
 .fu-bloco { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--pedra); overflow: hidden; color: #0a1626; transition: filter 0.15s ease; }
 .fu-bloco:hover { filter: brightness(1.08) saturate(1.05); }
 .fu-bloco.escuro { color: #fff; }
@@ -82,8 +82,9 @@
 .fu-lista { margin-top: 18px; }
 .fu-lista summary { cursor: pointer; font-weight: 570; color: var(--azulejo); }
 .fu-lista .ct-barras { margin-top: 12px; }
+@media (max-width: 1160px) { .fu-blocos-largo { display: none; } .fu-blocos-meio { display: block; } }
 @media (max-width: 760px) {
-  .fu-blocos-largo { display: none; }
+  .fu-blocos-meio { display: none; }
   .fu-blocos-alto { display: block; }
   .fu-bloco { padding: 7px 8px; }
   .fu-bloco.grande .fu-bloco-nome { font-size: 0.8rem; }

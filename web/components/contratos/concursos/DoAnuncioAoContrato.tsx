@@ -29,7 +29,7 @@ export function DoAnuncioAoContrato({ d }: { d: Desfecho }) {
     <div className="dac">
       <p className="dac-frase" aria-live="polite">Ao fim de <b>{meses(dia)}</b>, de cada 100 concursos já tinham contrato assinado:</p>
       <ul className="dac-numeros">{curvas.map((c) => <li key={c.t} className={`gc-${c.tipo.cor}`}><b>{Math.round(em(c, dia))}</b><span><i className={`gc-ponto gc-${c.tipo.cor}`} />{c.tipo.nome}</span></li>)}</ul>
-      <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Parte dos concursos com contrato assinado, dia a dia. ${curvas.map((c) => `${c.tipo.nome}: ${percentagem(em(c, 90))} ao fim de três meses, ${percentagem(em(c, 180))} ao fim de seis`).join("; ")}.`} onPointerMove={mexer} onPointerDown={mexer}>
+      <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Percentagem dos concursos com contrato assinado, por dia. ${curvas.map((c) => `${c.tipo.nome}: ${percentagem(em(c, 90))} ao fim de três meses, ${percentagem(em(c, 180))} ao fim de seis`).join("; ")}.`} onPointerMove={mexer} onPointerDown={mexer}>
         {[0, 25, 50, 75, 100].map((p) => <g key={p}><line x1={ESQ} x2={L - DIR} y1={y(p)} y2={y(p)} className="dac-grelha" /><text x={ESQ - 8} y={y(p) + 4} textAnchor="end" className="dac-eixo">{p}</text></g>)}
         {[0, 180, 360, 540, 720].filter((v) => v <= max).map((v) => <text key={v} x={x(v)} y={A - 8} textAnchor={v === 0 ? "start" : v === max ? "end" : "middle"} className="dac-eixo">{v === 0 ? "Anúncio" : `${v / 30} meses`}</text>)}
         <line x1={x(dia)} x2={x(dia)} y1={CIMA} y2={A - BAIXO} className="dac-regua" />

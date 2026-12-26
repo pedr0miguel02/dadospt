@@ -144,7 +144,7 @@ export function BalancoCamara({ anos, valores, todas = false }: { anos: string[]
           grupos={[{ chave: "AT11", nome: "Não corrente", valor: g("AT11"), classe: "bl-nc" }, { chave: "AT12", nome: "Corrente", valor: g("AT12"), classe: "bl-c" }]}
         />
         <BlocoBalanco
-          titulo="De onde vem (património líquido e passivo)" total={g("PL1P1")} itens={origem}
+          titulo="Origem dos recursos (património líquido e passivo)" total={g("PL1P1")} itens={origem}
           grupos={[{ chave: "PL1", nome: "Património líquido", valor: g("PL1"), classe: "bl-pl" }, { chave: "P11", nome: "Passivo não corrente", valor: g("P11"), classe: "bl-pn" }, { chave: "P12", nome: "Passivo corrente", valor: g("P12"), classe: "bl-pc" }]}
         />
       </div>
@@ -156,7 +156,7 @@ export function BalancoCamara({ anos, valores, todas = false }: { anos: string[]
         </>
       )}
       <button type="button" className="oe-mais" data-sem-imagem="" aria-expanded={aberto} onClick={() => setAberto((x) => !x)}>
-        {aberto ? "Esconder as linhas do balanço" : `Ver todas as linhas, de ${anos[0]} a ${anos[anos.length - 1]}`}
+        {aberto ? "Ocultar as linhas do balanço" : `Ver todas as linhas, de ${anos[0]} a ${anos[anos.length - 1]}`}
       </button>
     </div>
   );
@@ -183,7 +183,7 @@ export function ResultadosCamara({ anos, valores }: { anos: string[]; valores: V
       <div className="bl-cascata"><Cascata degraus={degraus} formatar={euros} rotulo={`Dos rendimentos ao resultado de ${ano}`} /></div>
       {aberto && <Quadro linhas={RESULTADOS} anos={anos} valores={valores} atual={k} legenda="Demonstração dos resultados" />}
       <button type="button" className="oe-mais" data-sem-imagem="" aria-expanded={aberto} onClick={() => setAberto((x) => !x)}>
-        {aberto ? "Esconder o quadro" : `Ver o quadro completo, de ${anos[0]} a ${anos[anos.length - 1]}`}
+        {aberto ? "Ocultar o quadro" : `Ver o quadro completo, de ${anos[0]} a ${anos[anos.length - 1]}`}
       </button>
     </div>
   );

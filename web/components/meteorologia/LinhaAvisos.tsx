@@ -91,7 +91,7 @@ export function LinhaAvisos({ avisos, lido }: { avisos: Aviso[]; lido: string })
                 <b>{a.nome}</b>: {NIVEIS_AVISO.find((n) => n.id === a.nivel)!.rotulo.toLowerCase()} de {a.tipo.toLowerCase()}, de {quando(a.inicio)} a {quando(a.fim)}.
                 {a.texto && <span className="la-texto"> {a.texto}</span>}
               </p>
-            ) : <p className="la-ajuda">Passe ou toque num aviso para ler o texto do IPMA. A linha fina marca o momento atual.</p>}
+            ) : <p className="la-ajuda">Passe o rato ou toque num aviso para ler o texto do IPMA. A linha fina marca o momento atual.</p>}
           </div>
         </div>
       )}

@@ -17,8 +17,8 @@ import { concelhos } from "@/lib/territorio";
 import "./centrais.css";
 
 export const metadata: Metadata = {
-  title: "Centrais elétricas no mapa: eólicas, solares e barragens",
-  description: "Onde estão os aerogeradores, as centrais solares, as barragens e as centrais a biomassa, como o mapa se encheu desde 1991 e o que há em cada concelho.",
+  title: "Centrais elétricas em Portugal: eólicas, solares, hídricas e outras",
+  description: "Mapa dos aerogeradores, centrais solares, barragens e centrais a biomassa de Portugal continental, com a evolução desde 1991 e a lista de cada concelho.",
   alternates: { canonical: "/centrais-eletricas" },
 };
 
@@ -37,14 +37,12 @@ export default async function PaginaCentrais() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="centrais-eletricas" tamanho={72} classe="tema-icone" />
-          <h1>As centrais elétricas</h1>
-          <p className="tema-resumo">
-            Cada aerogerador, cada central solar e cada barragem com licença, no sítio onde está e no ano em que apareceu.
-            <Info sobre="estes dados">É o cadastro da Direção-Geral de Energia e Geologia, que licencia as centrais do Continente. Diz onde estão e quando foram licenciadas, e não quanta eletricidade produzem.</Info>
+          <h1>Centrais elétricas</h1>
+          <p className="tema-resumo">Localização e ano de licenciamento de cada aerogerador, central solar, barragem e outra central elétrica do continente. <Info sobre="estes dados">É o cadastro da Direção-Geral de Energia e Geologia, que licencia as centrais do continente. Indica a localização e a data de licenciamento, mas não a eletricidade produzida.</Info>
           </p>
         </header>
-        <Centrais d={d} concelhos={lugares} frases={<section aria-labelledby="cee-frases"><TituloSeccao id="cee-frases">O que os números mostram</TituloSeccao><Analise itens={analiseCentrais(d)} /></section>} />
-        <p className="parlamento-nota nota-fim">Fonte: <a href={url}>{fonte}</a>, dados abertos com licença CC BY 4.0. Lido a {dataLonga(atualizado.slice(0, 10))}. O que produzem está em <Link href="/eletricidade">De onde vem a eletricidade</Link>.</p>
+        <Centrais d={d} concelhos={lugares} frases={<section aria-labelledby="cee-frases"><TituloSeccao id="cee-frases">Principais resultados</TituloSeccao><Analise itens={analiseCentrais(d)} /></section>} />
+        <p className="parlamento-nota nota-fim">Fonte: <a href={url}>{fonte}</a>, dados abertos com licença CC BY 4.0. Lido a {dataLonga(atualizado.slice(0, 10))}. A eletricidade produzida está em <Link href="/eletricidade">Eletricidade</Link>.</p>
       </div>
     </Pagina>
   );

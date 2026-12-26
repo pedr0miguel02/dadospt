@@ -25,7 +25,7 @@ export function Linha({ p, r, dar }: Props<PLinha>) {
   const confirmar = () => { const erro = falta.reduce((s, [a, v]) => s + Math.abs((d[a] ?? vc) - v), 0) / falta.length / Math.max(...p.pontos.map((q) => q[1])); dar({ pontos: pontuar(erro, 0.03, 0.42), disse: `${com(d[a1] ?? vc, p.casas, p.sufixo)} em ${a1}`, era: `${com(fim[1], p.casas, p.sufixo)} em ${a1}` }); };
   return (
     <div className="aq-linha" ref={caixa}>
-      <svg data-denso ref={svg} viewBox={`0 0 ${L} ${A}`} width={L} height={A} role={r ? "img" : "application"} tabIndex={r ? -1 : 0} aria-label={r ? `A linha certa acaba em ${com(fim[1], p.casas, p.sufixo)}, em ${a1}.` : `Gráfico para desenhar a partir de ${p.corte}. Com o teclado: seta para a direita passa ao ano seguinte, para cima e para baixo muda o valor.`} onKeyDown={tecla} onPointerDown={(e) => { if (r) return; e.currentTarget.setPointerCapture(e.pointerId); setAtivo(true); marcar(e); }} onPointerMove={(e) => { if (ativo && !r) marcar(e); }} onPointerUp={() => setAtivo(false)} onPointerCancel={() => setAtivo(false)}>
+      <svg data-denso ref={svg} viewBox={`0 0 ${L} ${A}`} width={L} height={A} role={r ? "img" : "application"} tabIndex={r ? -1 : 0} aria-label={r ? `A linha correta termina em ${com(fim[1], p.casas, p.sufixo)}, em ${a1}.` : `Gráfico para desenhar a partir de ${p.corte}. Com o teclado: seta para a direita passa ao ano seguinte, para cima e para baixo muda o valor.`} onKeyDown={tecla} onPointerDown={(e) => { if (r) return; e.currentTarget.setPointerCapture(e.pointerId); setAtivo(true); marcar(e); }} onPointerMove={(e) => { if (ativo && !r) marcar(e); }} onPointerUp={() => setAtivo(false)} onPointerCancel={() => setAtivo(false)}>
         {[0, 0.25, 0.5, 0.75, 1].map((f) => <g key={f} className="aq-eixo"><path d={`M${M.e} ${y(f * p.max)}H${L - M.d}`} /><text x={M.e - 8} y={y(f * p.max) + 4.5} textAnchor="end">{numero(f * p.max, f * p.max % 1 ? Math.max(1, casasY) : casasY)}</text></g>)}
         <rect className="zona" x={x(p.corte)} y={M.t} width={x(a1) - x(p.corte)} height={A - M.t - M.b} rx={10} />
         {!r && !feitos.length && <text className="aqui" x={(x(p.corte) + x(a1)) / 2} y={(M.t + A - M.b) / 2} textAnchor="middle">{x(a1) - x(p.corte) > 110 ? "Desenhe aqui" : "Aqui"}</text>}
@@ -36,7 +36,7 @@ export function Linha({ p, r, dar }: Props<PLinha>) {
         <circle cx={x(p.corte)} cy={y(vc)} r={7} />
         {r && <text className="fim" x={x(a1)} y={yFim} textAnchor="end">{com(fim[1], p.casas, p.sufixo)}</text>}
       </svg>
-      {!r && <button type="button" className="aq-botao" disabled={!feitos.length} onClick={confirmar}>{completo ? "Foi assim" : feitos.length ? "Desenhe até ao fim" : "Desenhe a linha"}</button>}
+      {!r && <button type="button" className="aq-botao" disabled={!feitos.length} onClick={confirmar}>{completo ? "Resposta certa" : feitos.length ? "Complete a linha até ao fim" : "Desenhe a linha"}</button>}
     </div>
   );
 }
@@ -57,7 +57,7 @@ export function Tamanho({ p, r, dar }: Props<PTamanho>) {
         {r && <text className="num" x={cx} y={base - 2 * Math.max(visto, raio) - 14 < 18 ? base - visto + 6 : base - 2 * Math.max(visto, raio) - 14} data-dentro={base - 2 * Math.max(visto, raio) - 14 < 18 ? "" : undefined} textAnchor="middle">{com(p.alvo[1], p.casas, p.sufixo)}</text>}
       </svg>
       <input type="range" min={6} max={Math.round(RM)} value={raio} disabled={!!r} aria-label={p.pergunta} onChange={(e) => { setRaio(Number(e.target.value)); setTocou(true); }} />
-      {r ? <p className="aq-disse">O seu círculo valia {com(area(raio), p.casas, p.sufixo)}</p> : <button type="button" className="aq-botao" disabled={!tocou} onClick={() => dar({ pontos: pontuar(Math.abs(Math.log(area(raio) / p.alvo[1])), 0.06, 1.1), disse: com(area(raio), p.casas, p.sufixo), era: com(p.alvo[1], p.casas, p.sufixo) })}>{tocou ? "É deste tamanho" : "Arraste o círculo"}</button>}
+      {r ? <p className="aq-disse">O seu círculo corresponde a {com(area(raio), p.casas, p.sufixo)}</p> : <button type="button" className="aq-botao" disabled={!tocou} onClick={() => dar({ pontos: pontuar(Math.abs(Math.log(area(raio) / p.alvo[1])), 0.06, 1.1), disse: com(area(raio), p.casas, p.sufixo), era: com(p.alvo[1], p.casas, p.sufixo) })}>{tocou ? "Resposta certa" : "Arraste o círculo"}</button>}
     </div>
   );
 }

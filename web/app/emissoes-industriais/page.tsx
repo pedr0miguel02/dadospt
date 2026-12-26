@@ -15,8 +15,8 @@ import "@/components/graficos/graficos.css";
 import "./emissoes.css";
 
 export const metadata: Metadata = {
-  title: "Emissões industriais: que fábricas e centrais emitem mais CO₂",
-  description: "As emissões verificadas de cada central elétrica, fábrica, refinaria e companhia aérea portuguesa desde 2008, no mapa e ano a ano, segundo a Comissão Europeia.",
+  title: "Emissões industriais de CO₂ em Portugal, por instalação",
+  description: "Emissões verificadas de cada central elétrica, fábrica, refinaria e companhia aérea portuguesa desde 2008, no mapa e em cada ano, segundo a Comissão Europeia.",
   alternates: { canonical: "/emissoes-industriais" },
 };
 
@@ -34,11 +34,9 @@ export default function EmissoesIndustriais() {
           <header className="tema-cabeca">
             <IconeTema tema="emissoes-industriais" tamanho={72} classe="tema-icone" />
             <h1>Emissões industriais</h1>
-            <p className="tema-resumo">
-              O CO₂ de cada central, fábrica, refinaria e companhia aérea, ano a ano desde {d.anos[0]}.
-              <Info sobre="estes valores">
+            <p className="tema-resumo">Emissões de CO₂ de cada central elétrica, fábrica, refinaria e companhia aérea, em cada ano desde {d.anos[0]}. <Info sobre="estes valores">
                 São as emissões verificadas das instalações abrangidas pelo comércio europeu de licenças de emissão: as grandes consumidoras de energia, a aviação (os voos dentro do Espaço Económico Europeu das companhias registadas em Portugal) e, desde 2024, os
-                navios. O resto das emissões do país, como a dos carros, das casas e da agricultura, não entra. O lugar de algumas instalações é o da localidade, e por isso há pontos a poucos quilómetros do sítio exato.
+                navios. As restantes emissões do país, como as dos automóveis, das habitações e da agricultura, não estão incluídas. A posição de algumas instalações é a da localidade, que pode ficar a poucos quilómetros do local exato.
               </Info>
             </p>
           </header>

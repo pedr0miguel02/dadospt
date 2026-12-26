@@ -30,7 +30,7 @@ export function Orbita({ partidos, iguais, inicial, fixo = false }: { partidos: 
   const ordem = outros.map((o) => ({ ...o, p: pct(iguais[centro][o.sigla]), n: iguais[centro][o.sigla][1] })).sort((a, b) => (b.p ?? 0) - (a.p ?? 0));
   return (
     <div className="orb">
-      <svg className="orb-mapa" viewBox={`0 0 ${L} ${L}`} role="group" aria-label={`Quem vota da mesma forma que ${centro}: ${ordem.map((o) => `${o.sigla} ${Math.round(o.p ?? 0)} %`).join(", ")}`}>
+      <svg className="orb-mapa" viewBox={`0 0 ${L} ${L}`} role="group" aria-label={`Votos iguais aos de ${centro}: ${ordem.map((o) => `${o.sigla} ${Math.round(o.p ?? 0)} %`).join(", ")}`}>
         {[25, 50, 75].map((p) => <g key={p}><circle cx={C} cy={C} r={raio(p)} className="orb-anel" /><text x={+(C + raio(p) * Math.cos(rumo)).toFixed(1)} y={+(C + raio(p) * Math.sin(rumo) + 5).toFixed(1)} textAnchor="middle" className="orb-rotulo">{p} %</text></g>)}
         <circle cx={C} cy={C} r={raio(0)} className="orb-anel orb-fora" />
         {outros.map((o) => { const q = pos(o.sigla); return <line key={o.sigla} x1={C} y1={C} x2={q.x} y2={q.y} data-gp={o.sigla} className="orb-raio" style={{ strokeWidth: +(1 + ((q.p ?? 0) / 100) * 7).toFixed(1) }} />; })}
@@ -38,7 +38,7 @@ export function Orbita({ partidos, iguais, inicial, fixo = false }: { partidos: 
           const q = pos(o.sigla), eCentro = o.sigla === centro, r = eCentro ? 40 : 27;
           const s = SIMBOLO_GP[o.sigla];
           return (
-            <g key={o.sigla} className="orb-no" data-gp={o.sigla} style={{ transform: `translate(${q.x}px, ${q.y}px)` }} role={fixo || eCentro ? undefined : "button"} tabIndex={fixo || eCentro ? undefined : 0} aria-label={eCentro ? undefined : `${Math.round(q.p ?? 0)} %, ${o.nome}${fixo ? "" : ": pôr ao centro"}`}
+            <g key={o.sigla} className="orb-no" data-gp={o.sigla} style={{ transform: `translate(${q.x}px, ${q.y}px)` }} role={fixo || eCentro ? undefined : "button"} tabIndex={fixo || eCentro ? undefined : 0} aria-label={eCentro ? undefined : `${Math.round(q.p ?? 0)} %, ${o.nome}${fixo ? "" : ": colocar ao centro"}`}
               onClick={fixo || eCentro ? undefined : () => setCentro(o.sigla)} onKeyDown={fixo || eCentro ? undefined : (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setCentro(o.sigla); } }}>
               <circle r={r} className="orb-bola" />
               {s && <image href={`/partidos/${s}.webp`} x={-r * 0.62} y={-r * 0.62} width={r * 1.24} height={r * 1.24} preserveAspectRatio="xMidYMid meet" />}
@@ -49,9 +49,9 @@ export function Orbita({ partidos, iguais, inicial, fixo = false }: { partidos: 
       </svg>
       <div className="orb-lado">
         <h3>{partidos.find((p) => p.sigla === centro)?.nome}</h3>
-        <p>Em cada 100 votações sem unanimidade, quantas vezes cada partido votou como {centro}.</p>
+        <p>Percentagem das votações sem unanimidade em que cada partido votou da mesma forma que {({ IL: "a Iniciativa Liberal", CH: "o Chega", L: "o Livre" } as Record<string, string>)[centro] ?? `o ${centro}`}.</p>
         <ol>{ordem.map((o) => <li key={o.sigla} data-gp={o.sigla}>{fixo ? <a href={`/parlamento/${o.slug}`}>{o.nome}</a> : <button type="button" onClick={() => setCentro(o.sigla)}>{o.nome}</button>}<span className="orb-pontos" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < Math.round((o.p ?? 0) / 10) ? "cheio" : undefined} />)}</span><b>{Math.round(o.p ?? 0)}</b></li>)}</ol>
-        {!fixo && <p className="orb-dica" data-sem-imagem="">Toque noutro partido para o pôr ao centro. <a href={`/parlamento/${partidos.find((p) => p.sigla === centro)?.slug}`}>Abrir a página deste partido</a></p>}
+        {!fixo && <p className="orb-dica" data-sem-imagem="">Toque noutro partido para o colocar ao centro. <a href={`/parlamento/${partidos.find((p) => p.sigla === centro)?.slug}`}>Abrir a página deste partido</a></p>}
       </div>
     </div>
   );

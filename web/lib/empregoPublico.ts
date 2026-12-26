@@ -20,9 +20,9 @@ export function dadosEmpregoPublico() {
   const deJulho = d.salarios.map((m, i) => [m, i] as const).filter(([m]) => m.endsWith("-07")), jul = <T,>(l: T[]) => deJulho.map(([, i]) => l[i]);
   const sub = (id: string, nome: string, cor: string) => ({ id, nome, cor, ...d.sexoSubsetor[id] });
   const vistas: Vista[] = [
-    { id: "profissao", nome: "O que fazem", grupos: (Object.keys(FAMILIAS) as Familia[]).map((f) => { const l = d.carreiras.filter((c) => c.familia === f); return { id: f, ...FAMILIAS[f], h: soma(l.map((c) => c.h)), m: soma(l.map((c) => c.m)) }; }) },
+    { id: "profissao", nome: "Trabalhadores por função", grupos: (Object.keys(FAMILIAS) as Familia[]).map((f) => { const l = d.carreiras.filter((c) => c.familia === f); return { id: f, ...FAMILIAS[f], h: soma(l.map((c) => c.h)), m: soma(l.map((c) => c.m)) }; }) },
     { id: "sexo", nome: "Mulheres e homens", grupos: [{ id: "mulheres", nome: "Mulheres", cor: "#c93418", h: d.sexo.h.map(() => 0), m: d.sexo.m }, { id: "homens", nome: "Homens", cor: "#0b2257", h: d.sexo.h, m: d.sexo.m.map(() => 0) }] },
-    { id: "onde", nome: "Para quem trabalham", grupos: [sub("central", "Administração central", "#0b2257"), sub("local", "Câmaras e freguesias", "#1764f2"), sub("madeira", "Região da Madeira", "#c93418"), sub("acores", "Região dos Açores", "#ffffff"), sub("seguranca-social", "Segurança Social", "#0a6257")] },
+    { id: "onde", nome: "Tipo de administração", grupos: [sub("central", "Administração central", "#0b2257"), sub("local", "Câmaras e freguesias", "#1764f2"), sub("madeira", "Região da Madeira", "#c93418"), sub("acores", "Região dos Açores", "#ffffff"), sub("seguranca-social", "Segurança Social", "#0a6257")] },
   ];
   const anuais = d.trimestres.map((t, i) => (t.endsWith("-12") || i === u ? i : -1)).filter((i) => i >= 0);
   const carreiras: Carreira[] = d.carreiras.filter((c) => c.v[u] > 0).map((c) => ({ id: c.id, nome: c.nome, familia: c.familia, v: anuais.map((i) => c.v[i]), base: jul(c.base), ganho: jul(c.ganho), h: c.h[u], m: c.m[u] }));

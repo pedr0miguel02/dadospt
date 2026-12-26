@@ -72,7 +72,7 @@ export function SimuladorRenda({ coeficientes }: { coeficientes: Coef[] }) {
   return (
     <div className="sim-painel">
       <div className="sim-painel-cabeca">
-        <h2>A renda em {Y}</h2>
+        <h2>Renda em {Y}</h2>
         <p>Com o coeficiente de {Y}, {coef(ultimo.coeficiente)}, fixado pelo {ultimo.diploma}.</p>
       </div>
       <div className="sim-campos">
@@ -84,8 +84,7 @@ export function SimuladorRenda({ coeficientes }: { coeficientes: Coef[] }) {
           onMudar={setDesde}
         />
         <p className="sim-ajuda">
-          A renda só pode subir um ano depois do início do contrato ou da última atualização. Os coeficientes de anos em que o
-          senhorio não atualizou ainda se podem aplicar, até três anos depois.
+          A renda só pode ser aumentada um ano depois do início do contrato ou da última atualização. Os coeficientes de anos sem atualização podem ser aplicados até três anos depois.
         </p>
       </div>
       <div className="sim-resultado" aria-live="polite">

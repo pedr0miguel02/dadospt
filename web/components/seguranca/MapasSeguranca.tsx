@@ -29,7 +29,7 @@ export function MapasSeguranca({ opcoes }: { opcoes: { id: string; curto: string
           <button key={o.id} type="button" className="chip" aria-pressed={o.id === id} onClick={() => setId(o.id)}>{o.curto}</button>
         ))}
       </div>
-      {m === "erro" && <p className="ss-aviso">Não foi possível carregar o mapa. Tente outra vez daqui a pouco.</p>}
+      {m === "erro" && <p className="ss-aviso">Não foi possível carregar o mapa. Tente novamente dentro de alguns minutos.</p>}
       {!m && <p className="ss-aviso">A carregar o mapa…</p>}
       {m && m !== "erro" && escolhido && <PorTerritorio key={id} dados={m} nome={escolhido.nome} />}
     </div>

@@ -20,7 +20,7 @@ export function Dinheiro() {
   /* eslint-disable @next/next/no-img-element */
   return (
     <section className="hcd" data-fundo="verde" aria-labelledby="hcd-titulo">
-      <TituloSeccao id="hcd-titulo" fonte="Museu Casa da Moeda e Banco de Portugal">Oitocentos anos de moedas<Info sobre="estas moedas">São fotografias de exemplares verdadeiros guardados em museus e coleções, em domínio público ou com licença livre, e não estão à mesma escala. As datas são as do exemplar da fotografia ou as do reinado, quando a moeda não tem o ano gravado.</Info></TituloSeccao>
+      <TituloSeccao id="hcd-titulo" fonte="Museu Casa da Moeda e Banco de Portugal">Moedas portuguesas desde a fundação do reino<Info sobre="estas moedas">São fotografias de exemplares originais guardados em museus e coleções, em domínio público ou com licença livre, e não estão à mesma escala. As datas são as do exemplar da fotografia ou as do reinado, quando a moeda não tem o ano gravado.</Info></TituloSeccao>
       <div className="hcd-corpo">
         <div className="hcd-palco">
           <button type="button" key={d.id} className="hcd-moeda" disabled={!duas} onClick={() => { setAnda(false); setVolta(volta + 1); }} aria-label={duas ? "Virar a moeda" : `${d.n}, ${d.ano}`}><span style={{ transform: `rotateY(${volta * 180}deg)` }}><img src={img(d.id)} alt={`${d.n}, ${d.ano}`} width={460} height={460} data-sem-imagem={verso || undefined} />{duas && <img src={img(d.id, "-v")} alt={`O verso: ${d.n}`} width={460} height={460} data-sem-imagem={!verso || undefined} />}</span></button>

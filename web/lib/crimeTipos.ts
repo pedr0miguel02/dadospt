@@ -13,10 +13,10 @@ export interface CrimeNoConcelho { n: Record<string, (number | null)[]>; t: Reco
 export const CRIMES: { id: string; nome: string; grupo: "tudo" | "grandes" | "concretos"; cor?: string }[] = [
   { id: "total", nome: "Todos os crimes", grupo: "tudo" },
   { id: "patrimonio", nome: "Contra o património", grupo: "grandes", cor: "var(--cat-1)" }, { id: "pessoas", nome: "Contra as pessoas", grupo: "grandes", cor: "var(--cat-3)" }, { id: "sociedade", nome: "Contra a vida em sociedade", grupo: "grandes", cor: "var(--cat-5)" },
-  { id: "avulsa", nome: "Legislação avulsa, como a droga", grupo: "grandes", cor: "var(--cat-2)" }, { id: "estado", nome: "Contra o Estado", grupo: "grandes", cor: "var(--cat-6)" }, { id: "animais", nome: "Contra animais de companhia", grupo: "grandes", cor: "var(--s-castanho)" },
+  { id: "avulsa", nome: "Legislação avulsa, como o tráfico de droga", grupo: "grandes", cor: "var(--cat-2)" }, { id: "estado", nome: "Contra o Estado", grupo: "grandes", cor: "var(--cat-6)" }, { id: "animais", nome: "Contra animais de companhia", grupo: "grandes", cor: "var(--s-castanho)" },
   { id: "identidade", nome: "Contra a identidade cultural e a integridade pessoal", grupo: "grandes", cor: "var(--cat-0)" },
-  { id: "veiculo", nome: "Furto de carros e em carros", grupo: "concretos", cor: "var(--cat-1)" }, { id: "domestica", nome: "Violência doméstica entre casais", grupo: "concretos", cor: "var(--cat-3)" }, { id: "ofensa", nome: "Agressões simples", grupo: "concretos", cor: "var(--cat-6)" },
-  { id: "alcool", nome: "Conduzir com 1,2 g/l ou mais de álcool", grupo: "concretos", cor: "var(--cat-5)" }, { id: "sem-carta", nome: "Conduzir sem carta", grupo: "concretos", cor: "var(--cat-2)" }, { id: "esticao", nome: "Roubo por esticão e na via pública", grupo: "concretos", cor: "var(--cat-4)" },
+  { id: "veiculo", nome: "Furto de veículos e em veículos", grupo: "concretos", cor: "var(--cat-1)" }, { id: "domestica", nome: "Violência doméstica entre casais", grupo: "concretos", cor: "var(--cat-3)" }, { id: "ofensa", nome: "Ofensa à integridade física simples", grupo: "concretos", cor: "var(--cat-6)" },
+  { id: "alcool", nome: "Condução com 1,2 g/l ou mais de álcool", grupo: "concretos", cor: "var(--cat-5)" }, { id: "sem-carta", nome: "Condução sem habilitação legal", grupo: "concretos", cor: "var(--cat-2)" }, { id: "esticao", nome: "Roubo por esticão e na via pública", grupo: "concretos", cor: "var(--cat-4)" },
   { id: "integridade", nome: "Contra a integridade física", grupo: "concretos", cor: "var(--cat-3)" }, { id: "homicidio", nome: "Homicídio voluntário consumado", grupo: "concretos", cor: "var(--s-castanho)" },
 ];
 export const nomeCrime = (id: string) => CRIMES.find((c) => c.id === id)?.nome ?? id;

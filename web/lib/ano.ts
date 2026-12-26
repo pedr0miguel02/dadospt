@@ -15,7 +15,7 @@ import { casasPadrao } from "./formato";
 import { compararNomes } from "./ordem";
 import { PAISES_UE } from "./paisesUE";
 import { dadosParlamento } from "./parlamento";
-import { periodoLongo } from "./periodos";
+import { emPeriodo, periodoLongo } from "./periodos";
 import type { Frequencia, Polaridade } from "./tipos";
 
 export { anosComPagina, PRIMEIRO_ANO } from "./anos";
@@ -40,7 +40,7 @@ export interface LadoALado {
   /** O último período do ano com valor (índice em `ano`). */
   ultimo: number;
   periodo: string;
-  periodoAnterior: string;
+  quandoAnterior: string;
   provisorio: boolean;
   fonte: string;
 }
@@ -123,7 +123,7 @@ function ladoALado(slug: string, ano: number): LadoALado | null {
   if (ultimo < 0 || anterior[ultimo] === null) return null;
   return {
     slug, nome: f.nome, tema: f.tema, unidade: f.unidade, casas: casasPadrao(f.unidade, f.tipo_valor, f.casas), freq, polaridade: f.polaridade,
-    ano: atual, anterior, ultimo, periodo: periodoLongo(chave(ano, ultimo), freq), periodoAnterior: periodoLongo(chave(ano - 1, ultimo), freq),
+    ano: atual, anterior, ultimo, periodo: periodoLongo(chave(ano, ultimo), freq), quandoAnterior: emPeriodo(chave(ano - 1, ultimo), freq),
     provisorio: !!mapa.get(chave(ano, ultimo))?.provisorio, fonte: f.fonte.entidade,
   };
 }

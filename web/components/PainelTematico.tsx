@@ -107,7 +107,7 @@ export function PainelTematico({ id }: { id: string }) {
         <PorConcelho id={id} />
         {seccoes.map((s) => (
           <section key={s.id} className="pn-seccao" aria-labelledby={s.id}>
-            <TituloSeccao id={s.id} ler={<>Cada cartão é um indicador. O número grande é o valor mais recente, a seta diz quanto mudou desde a data indicada e a linha mostra os últimos anos. «Melhorou» e «piorou» dizem se a mudança é boa ou má, e não se o número subiu ou desceu. Toque num cartão para abrir o gráfico completo.</>}>{s.titulo}</TituloSeccao>
+            <TituloSeccao id={s.id} ler={<>Cada cartão é um indicador. O número grande é o valor mais recente, a seta indica a variação desde a data referida e a linha mostra a evolução dos últimos anos. «Melhorou» e «piorou» referem‑se ao significado da variação, e não à subida ou descida do número. Toque num cartão para abrir o gráfico completo.</>}>{s.titulo}</TituloSeccao>
             <p className="pn-intro">{s.texto}</p>
             {s.regioes && !s.regioesNoFim && <Regioes r={s.regioes} />}
             <ol className="momento-grelha pn-grelha">
@@ -123,7 +123,7 @@ export function PainelTematico({ id }: { id: string }) {
                       variacao={c.variacao}
                       fonte={c.fonte}
                       ordem={j}
-                      linha={<Sparkline serie={c.serie} largura={360} altura={56} classe="momento-linha" desenhar />}
+                      linha={<Sparkline serie={c.serie} largura={360} altura={56} classe="momento-linha" />}
                     />
                   </Link>
                 </li>

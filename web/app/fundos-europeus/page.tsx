@@ -13,7 +13,7 @@ import "./fundos.css";
 
 export const metadata: Metadata = {
   title: "Fundos europeus: PRR e Portugal 2030",
-  description: "Quanto o Plano de Recuperação e Resiliência e o Portugal 2030 já aprovaram e pagaram, por área, por programa e em cada um dos 308 concelhos.",
+  description: "Valores aprovados e pagos pelo Plano de Recuperação e Resiliência e pelo Portugal 2030, por área, por programa e em cada um dos 308 concelhos.",
   alternates: { canonical: "/fundos-europeus" },
 };
 

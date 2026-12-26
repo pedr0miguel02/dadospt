@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Quem recebe cada prestação, de 1990 até hoje: cada bolha é uma prestação, com a área proporcional ao número de pessoas. As bolhas
+ * Beneficiários por prestação cada prestação, de 1990 até hoje: cada bolha é uma prestação, com a área proporcional ao número de pessoas. As bolhas
  * empurram-se umas às outras à medida que crescem e encolhem com os anos, e podem arrastar-se.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -70,7 +70,7 @@ export function Bolhas({ anos, lista }: { anos: string[]; lista: PrestacaoSS[] }
   return (
     <div className="ss-palco" data-fundo="marinho" data-foco={foco ? "" : undefined}>
       <div className="ss-palco-texto">
-        <h2 id="ss-quem">Quem recebe<Info rotulo="Como se lê este gráfico"><Ler>Cada círculo é uma prestação e a área é o número de pessoas que a receberam. Mova a barra para ver os anos passarem e os círculos crescerem ou encolherem.</Ler></Info></h2>
+        <h2 id="ss-quem">Beneficiários por prestação<Info rotulo="Como se lê este gráfico"><Ler>Cada círculo é uma prestação e a área é o número de pessoas que a receberam. Mova a barra para mudar o ano.</Ler></Info></h2>
         <time>{anos[k]}</time>
         <ol style={{ "--n-linhas": lista.length } as CSSProperties}>
           {lista.map((p, i) => <li key={p.id} data-sem={p.v[k] === null ? "" : undefined} data-foco={foco === p.id ? "" : undefined} style={{ "--c": p.cor, "--l": lugar.get(i) } as CSSProperties} onPointerEnter={() => setFoco(p.id)} onPointerLeave={() => setFoco(null)}><i /><Link href={`/indicadores/${p.slug}`}>{p.nome}</Link><b>{mil(p.v[k])}</b></li>)}

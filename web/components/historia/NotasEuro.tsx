@@ -26,8 +26,8 @@ export function NotasEuro() {
   const [i, setI] = useState(3), [de, setDe] = useState(0), [viradas, setViradas] = useState([false, false, false]), n = EUROS[i], todas = viradas.every(Boolean), virar = (j: number) => setViradas(viradas.map((x, z) => (z === j ? !x : x)));
   return (
     <section className="hn-euro" data-fundo="ceu" aria-labelledby="hn-euro-titulo" style={{ "--cor": COR[n.v] } as React.CSSProperties}>
-      <TituloSeccao id="hn-euro-titulo" fonte="Banco Central Europeu">As notas de euro, das janelas às aves<Info sobre="as notas de euro"><Ler>Cada nota está no sítio do rio que lhe calhou, da nascente ao mar. Toque numa para ver a nova e as duas que ainda circulam.</Ler>As imagens são do Banco Central Europeu. As das duas séries em circulação trazem a palavra «specimen» porque é assim que o BCE permite mostrá-las. Têm na frente janelas e pórticos e no verso pontes, de um estilo da arquitetura europeia para cada valor, mas nenhum desses edifícios existe. A série Europa chama-se assim pelo retrato da princesa da mitologia grega na marca de água e no holograma. O desenho da próxima série, «Rios e aves», é do Atelier Goppel‑Toperngpong e foi escolhido entre dez propostas, depois de um inquérito com quase dez milhões de respostas. Ainda vai ser afinado antes de se imprimir. Todas as notas de euro continuam a valer.</Info></TituloSeccao>
-      <p className="hn-frase">As notas com aves foram escolhidas a <b>14 de dezembro de 2026</b> e só chegam às carteiras no início da década de 2030. Contam a viagem de um rio, da nascente ao mar.</p>
+      <TituloSeccao id="hn-euro-titulo" fonte="Banco Central Europeu">Notas de euro: séries atuais e futura<Info sobre="as notas de euro"><Ler>As notas da futura série seguem o percurso de um rio, da nascente ao mar. Toque numa para ver o desenho proposto e as duas séries em circulação.</Ler>As imagens são do Banco Central Europeu. As das duas séries em circulação têm a palavra «specimen», como exige o BCE para a sua reprodução. A frente mostra janelas e pórticos e o verso mostra pontes, com um estilo da arquitetura europeia por valor. Nenhum desses edifícios é real. A série Europa deve o nome ao retrato da princesa da mitologia grega na marca de água e no holograma. O desenho da próxima série, «Rios e aves», é do Atelier Goppel‑Toperngpong e foi escolhido entre dez propostas, depois de um inquérito com quase dez milhões de respostas. O desenho ainda pode ser alterado antes da impressão. Todas as notas de euro mantêm o valor.</Info></TituloSeccao>
+      <p className="hn-frase">As notas com aves foram escolhidas a <b>14 de dezembro de 2026</b> e só entram em circulação no início da década de 2030. Representam o percurso de um rio, da nascente ao mar.</p>
       <div className="hn-rio">
         <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 150 90 62 150 118 236 40 330 138 420 92 520 168 640 132 760 178 900 150 1200 176V300H0Z" fill="#a9c4ee" />
@@ -47,17 +47,17 @@ export function NotasEuro() {
       <div className="hn-geracoes" key={n.v} data-so={!n.ave || undefined}>
         {n.ave ? (
           <figure className="hn-proxima"><Nota v={n.v} s="c" virada={viradas[0]} onVirar={() => virar(0)} nome={`Proposta de desenho da nota de ${n.v} euros`} />
-            <figcaption><div><p className="hn-onde">{n.onde}</p><h3>{n.ave}</h3></div><p>{viradas[0] ? `No verso está ${n.casa}.` : n.x} <span className="hn-aviso">Proposta de desenho. Ainda não circula.</span></p></figcaption></figure>
+            <figcaption><div><p className="hn-onde">{n.onde}</p><h3>{n.ave}</h3></div><p>{viradas[0] ? `O verso mostra ${n.casa}.` : n.x} <span className="hn-aviso">Proposta de desenho. Ainda não circula.</span></p></figcaption></figure>
         ) : (
           <figure className="hn-proxima"><Nota v={500} s="a" virada={viradas[0]} onVirar={() => virar(0)} nome="Nota de 500 euros, primeira série" />
-            <figcaption><div><p className="hn-onde">Sem sucessora</p><h3>A de 500 ficou por aqui</h3></div><p>Deixou de ser emitida a 27 de abril de 2019 e não entrou na série Europa. Continua a valer, e troca-se sem prazo em qualquer banco central da zona euro.</p></figcaption></figure>
+            <figcaption><div><p className="hn-onde">Sem sucessora</p><h3>Nota de 500 euros</h3></div><p>Deixou de ser emitida a 27 de abril de 2019 e não entrou na série Europa. Mantém o valor e pode ser trocada sem prazo em qualquer banco central da zona euro.</p></figcaption></figure>
         )}
         {n.ave && <div className="hn-atuais">
           <figure><Nota v={n.v} s="b" virada={viradas[1]} onVirar={() => virar(1)} nome={`Nota de ${n.v} euros, série Europa`} /><figcaption><b>Série Europa</b>Desde {n.b}, {n.mmb ?? n.mm} mm</figcaption></figure>
           <figure><Nota v={n.v} s="a" virada={viradas[2]} onVirar={() => virar(2)} nome={`Nota de ${n.v} euros, primeira série`} /><figcaption><b>Primeira série</b>Desde 2002, {n.mm} mm</figcaption></figure>
         </div>}
       </div>
-      <div className="hn-pe"><p>{n.ave ? <>As duas que já circulam mostram o estilo <b>{n.estilo}</b>, com pontes no verso.</> : <>O estilo é o da arquitetura moderna <b>{n.estilo}</b>, com uma ponte de tirantes no verso.</>}</p><button type="button" data-sem-imagem onClick={() => setViradas(viradas.map(() => !todas))}>{todas ? "Ver a frente" : n.ave ? "Virar as três" : "Virar"}</button></div>
+      <div className="hn-pe"><p>{n.ave ? <>As duas séries em circulação mostram o estilo <b>{n.estilo}</b>, com pontes no verso.</> : <>O estilo é o da arquitetura moderna <b>{n.estilo}</b>, com uma ponte de tirantes no verso.</>}</p><button type="button" data-sem-imagem onClick={() => setViradas(viradas.map(() => !todas))}>{todas ? "Ver a frente" : n.ave ? "Virar as três" : "Virar"}</button></div>
     </section>
   );
 }

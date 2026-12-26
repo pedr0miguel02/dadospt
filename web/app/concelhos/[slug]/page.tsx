@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!c) return {};
   return {
     title: `${c.nome} em números`,
-    description: `Indicadores oficiais do INE para o concelho ${deLugar(c.nome)}: população, habitação, rendimentos, saúde, educação e mais, comparados com os outros concelhos e com o país.`,
+    description: `Indicadores oficiais do INE para o concelho ${deLugar(c.nome)}: população, habitação, rendimentos, saúde e educação, comparados com os outros concelhos e com o país.`,
     alternates: { canonical: `/concelhos/${slug}` },
     openGraph: { images: [{ url: `/partilha/concelhos/${c.codigo}.jpg`, width: 1200, height: 630, alt: `${c.nome}: brasão do município e localização no mapa de Portugal` }] },
     twitter: { card: "summary_large_image", images: [`/partilha/concelhos/${c.codigo}.jpg`] },
@@ -113,8 +113,8 @@ export default async function PaginaConcelho({ params }: Params) {
         {analise.length > 2 && (
           <section className="tg-seccao tg-primeira" aria-labelledby="analise">
             <TituloSeccao base="" id="analise">
-              O que os números dizem
-              <Info sobre="esta análise">Frases escritas automaticamente a partir dos dados publicados, com as mesmas regras em todos os concelhos. Mudam quando sai um valor novo.</Info>
+              Principais resultados
+              <Info sobre="esta análise">Textos gerados automaticamente a partir dos dados publicados, com as mesmas regras em todos os concelhos. São atualizados com cada novo valor.</Info>
             </TituloSeccao>
             <Analise itens={analise} />
             <p className="ranking-nota">Fonte: INE.</p>
@@ -122,7 +122,7 @@ export default async function PaginaConcelho({ params }: Params) {
         )}
         {rosa.length > 5 && (
           <section className="tg-seccao tg-antes" aria-labelledby="perfil">
-            <TituloSeccao base="" id="perfil" ler={<>Cada pétala é um indicador e a cor é o assunto. Quanto mais comprida, mais alto é o valor deste concelho entre os 308. Mais alto não quer dizer melhor. Toque numa pétala para ver o número.</>}>O perfil do concelho</TituloSeccao>
+            <TituloSeccao base="" id="perfil" ler={<>Cada pétala é um indicador e a cor é o assunto. Quanto mais comprida, mais alto é o valor deste concelho entre os 308. Um valor mais alto não significa um resultado melhor. Toque numa pétala para ver o número.</>}>Perfil do concelho</TituloSeccao>
             <RosaPosicoes petalas={rosa} entre="os concelhos" />
             <p className="ranking-nota">Fonte: INE.</p>
           </section>

@@ -24,16 +24,16 @@ export interface ResumoAlteracoes {
   nomes: NomeRecente[];
 }
 export const MOTIVOS: Record<string, { nome: string; texto: string; cor: number }> = {
-  complementares: { nome: "Trabalhos, bens ou serviços a mais", texto: "o que se acrescentou ao que estava contratado", cor: 3 },
-  imprevisto: { nome: "Circunstâncias imprevistas", texto: "algo mudou de forma anormal e que não se podia prever", cor: 5 },
-  interesse: { nome: "Interesse público", texto: "necessidades novas ou uma nova ponderação das que havia", cor: 1 },
+  complementares: { nome: "Trabalhos, bens ou serviços complementares", texto: "o que se acrescentou ao que estava contratado", cor: 3 },
+  imprevisto: { nome: "Circunstâncias imprevistas", texto: "alteração anormal e imprevisível das circunstâncias", cor: 5 },
+  interesse: { nome: "Interesse público", texto: "necessidades novas ou uma nova ponderação das existentes", cor: 1 },
   precos: { nome: "Revisão de preços", texto: "atualização pelos custos, ordinária ou extraordinária", cor: 6 },
-  previsto: { nome: "Prevista no próprio contrato", texto: "o contrato já dizia como podia mudar", cor: 4 },
-  prazo: { nome: "Mais prazo", texto: "prorrogação do prazo para acabar", cor: 2 },
+  previsto: { nome: "Prevista no próprio contrato", texto: "alteração prevista no contrato inicial", cor: 4 },
+  prazo: { nome: "Prorrogação do prazo", texto: "prorrogação do prazo de conclusão", cor: 2 },
   objetiva: { nome: "Modificação objetiva", texto: "mudanças nos bens, nos serviços ou na concessão", cor: 4 },
   menos: { nome: "Trabalhos a menos", texto: "parte do contratado deixou de se fazer", cor: 2 },
   pequena: { nome: "Alteração pequena", texto: "de valor baixo ou que não muda o essencial do contrato", cor: 0 },
   cessao: { nome: "Mudança de empresa ou subcontratação", texto: "outra empresa ficou com o contrato ou com parte dele", cor: 0 },
   equilibrio: { nome: "Equilíbrio financeiro", texto: "compensação para repor as condições do contrato", cor: 0 },
-  outros: { nome: "Outros motivos", texto: "os que não cabem nos anteriores", cor: 0 },
+  outros: { nome: "Outros motivos", texto: "motivos não incluídos nos anteriores", cor: 0 },
 };

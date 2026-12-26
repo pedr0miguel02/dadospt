@@ -61,7 +61,7 @@ export const MEDIDAS_NUTS2: Medida[] = [
   { id: "ine.0014107", nome: "o rendimento disponível das famílias por habitante", curto: "Rendimento", ...REND },
   { id: "pt.rendimentos.salario-liquido", nome: "o rendimento médio mensal líquido", curto: "Salário líquido", ...REND },
   { id: "ine.0014080", nome: "a taxa de risco de pobreza", f: true, curto: "Pobreza", ...REND },
-  { id: "ine.0014472", nome: "a taxa de sobrecarga das despesas em habitação", f: true, curto: "Peso da casa", ...CASA },
+  { id: "ine.0014472", nome: "a taxa de sobrecarga das despesas em habitação", f: true, curto: "Despesas com a casa", ...CASA },
   { id: "ine.0014474", nome: "a taxa de sobrelotação da habitação", f: true, curto: "Sobrelotação", ...CASA },
   { id: "ine.0012136", nome: "a taxa de desemprego", f: true, curto: "Desemprego", ...EDU },
   { id: "ine.0012137", nome: "a taxa de emprego", f: true, curto: "Emprego", ...EDU },

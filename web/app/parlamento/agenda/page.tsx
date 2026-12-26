@@ -20,7 +20,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Agenda do Parlamento e comissões",
-  description: "As reuniões marcadas na Assembleia da República, semana a semana: o Plenário com a ordem do dia, as comissões e a Conferência de Líderes. E as comissões parlamentares, com os membros de cada grupo e quem preside.",
+  description: "Reuniões marcadas na Assembleia da República, por semana: Plenário, com a ordem do dia, comissões e Conferência de Líderes, e composição de cada comissão.",
   alternates: { canonical: "/parlamento/agenda" },
 };
 
@@ -45,10 +45,7 @@ export default function AgendaParlamento() {
         <header className="tema-cabeca">
           <IconeTema tema="agenda" tamanho={72} classe="tema-icone" />
           <h1>Agenda do Parlamento</h1>
-          <p className="tema-resumo">
-            O que está marcado na Assembleia da República, semana a semana: as sessões do Plenário com a ordem do dia, as reuniões das
-            comissões e a Conferência de Líderes. E as comissões parlamentares, com os deputados de cada grupo.
-          </p>
+          <p className="tema-resumo">Reuniões marcadas na Assembleia da República, por semana: Plenário, com a ordem do dia, comissões e Conferência de Líderes. Inclui a composição de cada comissão parlamentar.</p>
           {a && <p className="parlamento-nota">Agenda publicada pela Assembleia da República, verificada a {dataHora(a.atualizado)}.</p>}
         </header>
         <AvisoParagem partes={["agenda", "comissoes"]} />
@@ -56,24 +53,22 @@ export default function AgendaParlamento() {
         {a && (
           <section className="parlamento-seccao" aria-labelledby="ag-agenda">
             <TituloSeccao id="ag-agenda">
-              Semana a semana
+              Reuniões por semana
               <Info sobre="a agenda">
-                A agenda que a Assembleia publica nos dados abertos, com as reuniões já marcadas. Do Plenário mostram-se os pontos da ordem
-                do dia; das comissões, o nome, a hora e o número da reunião (a ordem de trabalhos está na página de cada comissão, no sítio da
-                Assembleia). As horas são as de Lisboa e a agenda pode mudar até à véspera.
+                É a agenda publicada pela Assembleia nos dados abertos, com as reuniões já marcadas. No Plenário são apresentados os pontos da ordem do dia; das comissões, o nome, a hora e o número da reunião (a ordem de trabalhos está na página de cada comissão, no sítio da
+                Assembleia). As horas são as de Lisboa e a agenda pode ser alterada até à véspera.
               </Info>
             </TituloSeccao>
             <AgendaSemana eventos={a.eventos} base={hojeLisboa()} />
-            <p className="parlamento-nota"><a href={a.url} rel="noopener">Agenda completa no sítio da Assembleia da República</a></p>
+            <p className="parlamento-nota"><a href={a.url} rel="noopener">Agenda completa na página da Assembleia da República</a></p>
           </section>
         )}
 
         {c && (
           <section className="parlamento-seccao" aria-labelledby="ag-comissoes">
             <TituloSeccao id="ag-comissoes">
-              As comissões
-              <Info sobre="as comissões"><Ler>Cada cartão é uma comissão e a barra são os lugares dela, divididos pelos partidos: quanto mais comprida a cor, mais deputados desse partido.</Ler>Nas comissões discutem-se e votam-se na especialidade as leis, fazem-se audições e acompanha-se o Governo, cada uma na sua
-                área. Os lugares de cada grupo seguem o peso que tem no Plenário. Contam-se os membros efetivos (cada grupo tem também
+              Comissões parlamentares
+              <Info sobre="as comissões"><Ler>Cada cartão é uma comissão e a barra mostra a distribuição dos seus lugares pelos partidos.</Ler>As comissões discutem e votam as leis na especialidade, realizam audições e acompanham o Governo, cada uma na sua área. Os lugares são distribuídos de acordo com o peso de cada grupo no Plenário. São considerados os membros efetivos (cada grupo tem também
                 suplentes) e as reuniões feitas desde o início da {c.legislatura} Legislatura.
               </Info>
             </TituloSeccao>

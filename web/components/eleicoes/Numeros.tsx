@@ -18,8 +18,8 @@ const SIGNIFICADO: Record<string, string> = {
   Abstenção: "Inscritos que não votaram, em percentagem dos inscritos.",
   Votantes: "Eleitores que votaram, contando os votos em branco e os nulos.",
   Inscritos: "Eleitores recenseados nos cadernos eleitorais do território.",
-  "Votos em branco": "Boletins entregues sem nenhuma escolha marcada.",
-  "Votos nulos": "Boletins que não contam para nenhuma candidatura: com mais de uma escolha, rasurados ou com outra marca que não deixa perceber a escolha.",
+  "Votos em branco": "Boletins sem nenhuma escolha marcada.",
+  "Votos nulos": "Boletins com mais de uma escolha, rasurados ou com outra marca que não permite identificar a escolha. Não contam para nenhuma candidatura.",
 };
 
 export const NOMES_CIRCULOS: Record<string, string> = {
@@ -66,7 +66,7 @@ export function Numeros({ r, anterior, rotuloAnterior, lado = false }: {
   if (r.votantes) itens.push({ k: "Votantes", valor: <Valor v={r.votantes} casas={0} /> });
   if (r.inscritos) itens.push({ k: "Inscritos", valor: <Valor v={r.inscritos} casas={0} /> });
   if (r.brancos !== undefined) itens.push({ k: "Votos em branco", valor: <Valor v={r.brancos} casas={0} />, nota: b !== null && <span className="ele-num-nota">{pct(b)} % dos votantes</span> });
-  if (r.nulos !== undefined) itens.push({ k: "Votos nulos", valor: <Valor v={r.nulos} casas={0} />, nota: n !== null && <span className="ele-num-nota">{pct(n)} % dos votantes</span> });
+  if (r.nulos !== undefined && n !== null) itens.push({ k: "Votos nulos", valor: <Valor v={r.nulos} casas={0} />, nota: n !== null && <span className="ele-num-nota">{pct(n)} % dos votantes</span> });
   if (itens.length === 0) return null;
   return (
     <dl className={`ele-numeros${lado ? " lado" : ""}`} aria-label="Participação">

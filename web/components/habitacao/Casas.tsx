@@ -13,7 +13,7 @@ export function CemCasas({ blocos }: { blocos: { fonte: string; ano: number; par
     <div className="cs100">
       {grupos.map((g) => (
         <div key={g} className="cs100-grupo">
-          <h3>{g === "Censos" ? "Pelos Censos" : "Pelo inquérito às famílias"}</h3>
+          <h3>{g === "Censos" ? "Censos" : "Inquérito às famílias"}</h3>
           <ul>
             {blocos.filter((b) => b.fonte === g).map((b) => {
               const cores = b.partes.flatMap((v, i) => Array.from({ length: v }, () => REGIMES[i].cor));

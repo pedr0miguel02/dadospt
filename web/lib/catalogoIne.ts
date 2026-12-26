@@ -239,7 +239,7 @@ export function gruposNoSite(): Map<string, { slug: string; nome: string }> {
     "anos de vida saudavel a nascenca": "Anos de vida saudável",
     "populacao de nacionalidade estrangeira": "População estrangeira",
     "indice de gravidade dos acidentes de viacao com vitimas": "Gravidade dos acidentes de viação",
-    "pontos de carregamento": "Pontos de carregamento para carros elétricos",
+    "pontos de carregamento": "Pontos de carregamento para automóveis elétricos",
     "indices de precos na producao industrial": "Preços na produção industrial",
     "indice de precos no consumidor": "Inflação",
     "indice harmonizado de precos no consumidor": "Inflação",

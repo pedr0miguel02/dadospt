@@ -401,7 +401,7 @@ function Conjunto({ a, b, dominio, cursor, setCursor }: { a: Dados | "erro" | un
           );
         })}
         {prontos && eixos.length === 2 && (
-          <ComoLer>{mesma ? "Cada linha é um indicador e as duas usam a mesma escala: a que está mais acima tem o valor maior." : "Cada linha tem a sua escala: a primeira lê‑se nos números da esquerda e a segunda nos da direita. Por isso, uma linha mais acima não quer dizer um valor maior. O que se compara é quando sobem e descem."} Subirem juntas não prova que uma faça mexer a outra.</ComoLer>
+          <ComoLer>{mesma ? "Cada linha é um indicador e as duas usam a mesma escala: a que está mais acima tem o valor maior." : "Cada linha tem a sua escala: a primeira lê‑se nos números da esquerda e a segunda nos da direita. Por isso, uma linha mais acima não significa um valor maior. Compare as datas em que cada uma sobe ou desce."} Duas linhas que sobem ao mesmo tempo não provam que uma seja a causa da outra.</ComoLer>
         )}
         {prontos && eixos.length === 2 && (
           <Partilhar
@@ -563,7 +563,7 @@ function Painel({ indice, dados, cor, dominio, cursor, setCursor }: { indice: nu
   return (
     <section className="comparador-painel" aria-label={dados ? dados.nome : "A carregar"}>
       <header className="comparador-cabeca">
-        <h2 className="comparador-nome">{dados ? <Link href={ligacao(dados)}>{dados.nome}</Link> : "A carregar…"}{dados && <ComoLer>A altura da linha é o valor em cada data. Os dois gráficos têm o mesmo tempo, mas cada um tem a sua escala. Passe por cima, ou toque, para ler os números da mesma data.</ComoLer>}</h2>
+        <h2 className="comparador-nome">{dados ? <Link href={ligacao(dados)}>{dados.nome}</Link> : "A carregar…"}{dados && <ComoLer>A altura da linha é o valor em cada data. Os dois gráficos têm o mesmo tempo, mas cada um tem a sua escala. Passe o rato ou toque para ler os valores da mesma data.</ComoLer>}</h2>
         {dados && dominio && dentro.length > 0 && (
           <Partilhar
             ligacao={() => window.location.href}

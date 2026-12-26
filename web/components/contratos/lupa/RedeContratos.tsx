@@ -67,7 +67,7 @@ export function RedeContratos({ entidades, cada }: { entidades: number; cada: nu
               <ol className="rd-lista">
                 {m.total.mais.map(([k, nome, q]) => { const i = achar(k); return <li key={nome}><button type="button" disabled={i === null} onClick={() => setFixo(i)}><i className={i === null ? "rd-c0" : `rd-c${nos[i].cor}`} /><span>{nome}</span><b>{n(q)}</b></button></li>; })}
               </ol>
-              <p className="rd-nota">Carregue num ponto para se aproximar dele e das suas ligações. As {entidades} entidades são as que mais contrataram; cada uma liga-se às {cada} empresas que mais receberam dela{modo === "sem" ? " por ajuste direto e consulta prévia" : ""}. No total são {n(m.total.pares)} pares, e a rede mostra {percentagem((ligs.reduce((t, l) => t + l.v, 0) / m.total.valor) * 100)} do valor.</p>
+              <p className="rd-nota">Escolha um ponto para ver as suas ligações. As {entidades} entidades são as que mais contrataram; cada uma liga-se às {cada} empresas com mais valor contratado{modo === "sem" ? " por ajuste direto e consulta prévia" : ""}. No total são {n(m.total.pares)} pares, e a rede mostra {percentagem((ligs.reduce((t, l) => t + l.v, 0) / m.total.valor) * 100)} do valor.</p>
             </>
           ) : null}
         </div>

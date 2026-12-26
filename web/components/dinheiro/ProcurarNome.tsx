@@ -51,7 +51,7 @@ export function ProcurarNome({ ficheiro, exemplo, unidade, nomes, principal, sug
     <div className="din-procura" ref={ref}>
       <div className="fl"><CampoProcura rotulo="Procurar" valor={texto} exemplo={exemplo} aoMudar={(t) => { setTexto(t); setQuantas(12); }} /></div>
       <p className="din-conta" aria-live="polite">
-        {lista === "erro" ? "Não foi possível abrir a lista. Recarregue a página." : !ok ? "A abrir a lista…"
+        {lista === "erro" ? "Não foi possível abrir a lista. Atualize a página." : !ok ? "A carregar a lista…"
           : adiado.trim() ? <><b>{achadas.length.toLocaleString("pt-PT")}</b> com este nome, {euros(achadas.reduce((s, l) => s + l[1], 0))} no total</>
             : <><b>{ok.linhas.length.toLocaleString("pt-PT")}</b> entidades com {euros(ok.minimo)} ou mais em {ok.ano}</>}
       </p>

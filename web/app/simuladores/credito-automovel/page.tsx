@@ -15,7 +15,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Crédito automóvel: simulador da prestação e da TAEG",
-  description: "Calcule a prestação de um crédito para comprar carro, a TAEG, o imposto do selo, as comissões, o valor residual e o montante total a pagar, com o plano mês a mês.",
+  description: "Prestação de um crédito automóvel, TAEG, imposto do selo, comissões, valor residual e montante total a pagar, com o plano de pagamentos mensal.",
   alternates: { canonical: "/simuladores/credito-automovel" },
 };
 
@@ -40,20 +40,17 @@ export default function PaginaCreditoAutomovel() {
         <header className="tema-cabeca">
           <IconeTema tema="credito-auto" tamanho={72} classe="tema-icone" />
           <h1>Crédito automóvel</h1>
-          <p className="tema-resumo">
-            Quanto se paga por mês por um crédito para comprar carro, quanto custa ao todo e qual é a TAEG, com o imposto do selo, as
-            comissões e o valor residual. As taxas do imposto do selo são as da lei em vigor, lidas do Portal das Finanças.
-          </p>
+          <p className="tema-resumo">Prestação mensal, custo total e TAEG de um crédito automóvel, com o imposto do selo, as comissões e o valor residual. As taxas do imposto do selo são as da lei em vigor, obtidas no Portal das Finanças.</p>
         </header>
 
         <ComPartilha simulador={cartao}><SimuladorCreditoAutomovel selo={s} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
-          <summary><h2 id="sim-metodo">Como se calcula</h2><SetaMetodo /></summary>
+          <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>
           <div className="sim-notas-texto">
             <p>
               A prestação é constante (método francês): prestação = (capital − residual × (1 + i)<sup>−n</sup>) × i ÷ (1 − (1 + i)<sup>−n</sup>),
-              em que i é a TAN a dividir por 12 e n o número de meses. Sem valor residual, fica a fórmula habitual.
+              em que i é a TAN dividida por 12 e n o número de meses. Sem valor residual, fica a fórmula habitual.
             </p>
             <ul>
               <li>
@@ -62,8 +59,7 @@ export default function PaginaCreditoAutomovel() {
                 {numero(s.juros, 0)}{" "}% (Tabela Geral do Imposto do Selo, verbas 17.2 e 17.3).
               </li>
               <li>
-                A TAEG é a taxa anual que iguala o que se recebe (o crédito, menos o que se paga logo: o imposto do selo, a comissão de
-                abertura e o seguro) a tudo o que se paga depois, como manda o Decreto-Lei n.º 133/2009. O MTIC é o crédito mais todos os
+                A TAEG é a taxa anual que iguala o valor recebido (o crédito, menos os encargos pagos no início: o imposto do selo, a comissão de abertura e o seguro) ao total dos pagamentos seguintes, nos termos do Decreto-Lei n.º 133/2009. O MTIC é o crédito mais todos os
                 encargos.
               </li>
               <li>
@@ -73,7 +69,7 @@ export default function PaginaCreditoAutomovel() {
               <li>
                 O Banco de Portugal fixa, em cada trimestre, a TAEG máxima de cada tipo de crédito automóvel. Os valores em vigor estão no{" "}
                 <a href={URL_TAXAS_MAXIMAS}>Portal do Cliente Bancário</a>, em «Taxas máximas». A proposta do banco ou do vendedor (a Ficha de Informação
-                Normalizada) tem os valores que contam.
+                Normalizada) tem os valores aplicáveis ao contrato.
               </li>
             </ul>
             <p className="sim-fonte">

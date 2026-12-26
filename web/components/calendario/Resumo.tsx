@@ -37,7 +37,7 @@ export function ResumoCalendario() {
           <span className="cal-heroi-rotulo">Próximo feriado nacional</span>
           <span className="cal-cartao-feriado-nome">{f ? f.nome : " "}</span>
           <span className="cal-cartao-feriado-data">
-            {f && n !== null ? `${dataExtenso(f.data)}, ${n === 0 ? "hoje" : n === 1 ? "amanhã" : `daqui a ${n} dias`}` : " "}
+            {f && n !== null ? `${dataExtenso(f.data)}, ${n === 0 ? "hoje" : n === 1 ? "amanhã" : `dentro de ${n} dias`}` : " "}
           </span>
         </span>
       </Link>

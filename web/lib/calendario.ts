@@ -173,7 +173,7 @@ export function feriadosNacionais(ano: number): Feriado[] {
 export function carnaval(ano: number): Feriado {
   return {
     data: somar(pascoa(ano), -47), nome: "Carnaval", tipo: "facultativo", base: CT235,
-    nota: "Não é feriado obrigatório: só é dia de descanso quando a convenção coletiva, o contrato ou o empregador o dão.",
+    nota: "Não é feriado obrigatório: só é dia de descanso quando a convenção coletiva, o contrato ou o empregador o preveem.",
   };
 }
 
@@ -377,7 +377,7 @@ export interface PlanoOtimo {
  * Com `umLongo` (por exemplo 10), pelo menos um dos períodos tem de ter esse número de dias úteis
  * seguidos: é a regra do Código do Trabalho para as férias repartidas (artigo 241.º, n.º 8).
  *
- * "Melhor" quer dizer o maior número total de dias de descanso (os dias de férias mais os fins de
+ * "Melhor" significa o maior número total de dias de descanso (os dias de férias mais os fins de
  * semana e os feriados que ficam colados a cada período); em empate, o que gasta menos dias de férias
  * e, depois, o que começa mais cedo. Os períodos têm de ficar separados por pelo menos um dia útil de
  * trabalho; se não, seriam um só.

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { ano } = await params;
   return {
     title: `${ano} em números`,
-    description: `O ano de ${ano} em Portugal nos dados oficiais: os principais indicadores ao lado dos de ${Number(ano) - 1}, os máximos e mínimos de sempre, o lugar de Portugal na União Europeia, as eleições e o Parlamento.`,
+    description: `O ano de ${ano} em Portugal nos dados oficiais: principais indicadores comparados com os de ${Number(ano) - 1}, valores máximos e mínimos, posição de Portugal na União Europeia, eleições e Parlamento.`,
     alternates: { canonical: `/ano/${ano}` },
   };
 }
@@ -71,7 +71,7 @@ function GraficoLadoALado({ l, ano }: { l: LadoALado; ano: number }) {
   const zero = lo < 0 && hi > 0 ? y(0) : null;
   const rotulos = n === 12 ? ROTULOS_MES : ROTULOS_TRIM;
   return (
-    <svg className="an-grafico" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${l.nome}: ${ano - 1} e ${ano}, ${n === 12 ? "mês a mês" : "trimestre a trimestre"}`}>
+    <svg className="an-grafico" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${l.nome}: ${ano - 1} e ${ano}, ${n === 12 ? "por mês" : "trimestre a trimestre"}`}>
       {zero !== null && <line x1={esq} x2={w - dir} y1={zero} y2={zero} className="an-grafico-zero" />}
       <line x1={esq} x2={w - dir} y1={base + 6} y2={base + 6} className="an-grafico-eixo" />
       {rotulos.map((r, k) => (
@@ -98,7 +98,7 @@ function CartaoLadoALado({ l, ano }: { l: LadoALado; ano: number }) {
           <span className="an-quando">{l.periodo.replace(/^./, (c) => c.toUpperCase())}{l.provisorio ? " (provisório)" : ""}</span>
         </span>
         <span className="an-cartao-antes">
-          Em {l.periodoAnterior}: <strong>{antes.numero}{antes.sufixo ? `\u00a0${antes.sufixo}` : ""}</strong>
+          {l.quandoAnterior.charAt(0).toUpperCase() + l.quandoAnterior.slice(1)}: <strong>{antes.numero}{antes.sufixo ? `\u00a0${antes.sufixo}` : ""}</strong>
         </span>
         <GraficoLadoALado l={l} ano={ano} />
       </Link>
@@ -112,7 +112,7 @@ const SINAL = {
   maximo: { mais_melhor: "bom", menos_melhor: "mau", neutra: "neutro" },
   minimo: { mais_melhor: "mau", menos_melhor: "bom", neutra: "neutro" },
 } as const;
-const NOME_SINAL = { bom: "um bom sinal", mau: "um mau sinal", neutro: "sem juízo de melhor ou pior" } as const;
+const NOME_SINAL = { bom: "Evolução favorável", mau: "Evolução desfavorável", neutro: "Evolução sem classificação" } as const;
 
 function ListaRecordes({ itens, tipo }: { itens: Recorde[]; tipo: "maximo" | "minimo" }) {
   return (
@@ -129,7 +129,7 @@ function ListaRecordes({ itens, tipo }: { itens: Recorde[]; tipo: "maximo" | "mi
               <span className="an-recorde-valor"><strong>{v.numero}</strong>{v.sufixo && <> {v.sufixo}</>}<span className="an-quando">, {r.periodo}</span></span>
               <span className="an-recorde-antes">
                 Antes: {a.numero}{a.sufixo ? ` ${a.sufixo}` : ""}, {r.antes.periodo}. Série desde {r.desde}.
-                <span className="an-sr"> É {NOME_SINAL[sinal]}.</span>
+                <span className="an-sr"> {NOME_SINAL[sinal]}.</span>
               </span>
             </span>
           </li>
@@ -214,10 +214,7 @@ export default async function AnoEmNumeros({ params }: Params) {
             <span className="an-ano">{ano}</span>{" "}
             <span className="an-h1-texto">em números</span>
           </h1>
-          <p className="tema-resumo">
-            O ano de Portugal nos dados oficiais: os principais indicadores ao lado dos de {ano - 1}, os valores que bateram
-            máximos ou mínimos de sempre, o lugar de Portugal na União Europeia{d.eleicoes.length ? ", as eleições" : ""} e o Parlamento.
-          </p>
+          <p className="tema-resumo">O ano de Portugal nos dados oficiais: principais indicadores comparados com os de {ano - 1}, valores que atingiram o máximo ou o mínimo da série, posição de Portugal na União Europeia{d.eleicoes.length ? ", eleições" : ""} e Parlamento.</p>
           <dl className="an-contas">
             <div><dt>Valores oficiais sobre {ano}</dt><dd>{n0(d.valores)}</dd></div>
             <div><dt>Indicadores com valores do ano</dt><dd>{n0(d.indicadores)}</dd></div>
@@ -225,14 +222,14 @@ export default async function AnoEmNumeros({ params }: Params) {
           </dl>
           {!d.completo && (
             <p className="an-nota-topo">
-              Com os valores publicados até {dataCurtaAno(d.ate)} de {d.ate.slice(0, 4)}. Muitos valores de {ano}, sobretudo os anuais, só se conhecem em {ano + 1}: a página atualiza-se à medida que as fontes os publicam.
+              Com os valores publicados até {dataCurtaAno(d.ate)} de {d.ate.slice(0, 4)}. Muitos valores de {ano}, sobretudo os anuais, só são publicados em {ano + 1}: a página atualiza-se à medida que as fontes os publicam.
             </p>
           )}
         </header>
 
         <section className="an-seccao" aria-labelledby="an-lado">
           <div className="an-seccao-cabeca">
-            <TituloSeccao id="an-lado" ler={<>Cada quadro é um indicador: a linha cheia é este ano e a tracejada o ano passado, com os mesmos meses umas por cima das outras. Se a cheia vai por cima, o valor está mais alto do que há um ano.</>}>{ano} ao lado de {ano - 1}</TituloSeccao>
+            <TituloSeccao id="an-lado" ler={<>Cada quadro é um indicador: a linha cheia é o ano da página e a tracejada é o ano anterior, nos mesmos meses. Quando a linha cheia está acima, o valor é superior ao do ano anterior.</>}>{ano} em comparação com {ano - 1}</TituloSeccao>
             <p className="an-legenda">
               <span><i className="an-chave-ano" aria-hidden="true" />{ano}</span>
               <span><i className="an-chave-antes" aria-hidden="true" />{ano - 1}</span>
@@ -248,28 +245,28 @@ export default async function AnoEmNumeros({ params }: Params) {
           <section className="an-seccao" aria-labelledby="an-recordes">
             <div className="an-seccao-cabeca">
               <TituloSeccao id="an-recordes">
-                Máximos e mínimos de sempre
-                <Info sobre="os máximos e mínimos de sempre"><Ler>Cada cartão é um indicador que este ano bateu um recorde. A seta para cima é o valor mais alto de sempre e para baixo o mais baixo; verde se é bom sinal, vermelho se é mau.</Ler>Um valor de {ano} conta quando fica acima do mais alto, ou abaixo do mais baixo, de todos os valores anteriores da série, com as
-                  casas decimais que o site mostra. Só entram séries com pelo menos dez anos de valores antes de {ano}. Quando a fonte mudou o
-                  método (quebra de série), compara-se só com os valores depois da mudança. Nas séries em euros correntes, os máximos refletem
+                Máximos e mínimos da série
+                <Info sobre="os máximos e mínimos da série"><Ler>Cada cartão é um indicador que atingiu este ano o valor mais alto ou mais baixo da série. A seta para cima indica um máximo e para baixo um mínimo; a cor é verde se a evolução é favorável e vermelha se é desfavorável.</Ler>Um valor de {ano} é incluído quando fica acima do mais alto, ou abaixo do mais baixo, de todos os valores anteriores da série, com as
+                  casas decimais que o site mostra. São consideradas apenas séries com pelo menos dez anos de valores antes de {ano}. Quando a fonte mudou o
+                  método (quebra de série), a comparação usa apenas os valores posteriores à alteração. Nas séries em euros correntes, os máximos refletem
                   também a subida dos preços.
                 </Info>
               </TituloSeccao>
               <p className="an-legenda">
-                <span><i className="an-chave-bom" aria-hidden="true" />Bom sinal</span>
-                <span><i className="an-chave-mau" aria-hidden="true" />Mau sinal</span>
-                <span><i className="an-chave-neutro" aria-hidden="true" />Sem juízo</span>
+                <span><i className="an-chave-bom" aria-hidden="true" />Favorável</span>
+                <span><i className="an-chave-mau" aria-hidden="true" />Desfavorável</span>
+                <span><i className="an-chave-neutro" aria-hidden="true" />Sem classificação</span>
               </p>
             </div>
             {d.maximos.length > 0 && (
               <>
-                <h3 className="an-subtitulo">Acima do valor mais alto de sempre <span className="an-contagem">{d.maximos.length}</span></h3>
+                <h3 className="an-subtitulo">Acima do valor mais alto da série <span className="an-contagem">{d.maximos.length}</span></h3>
                 <ListaRecordes itens={d.maximos} tipo="maximo" />
               </>
             )}
             {d.minimos.length > 0 && (
               <>
-                <h3 className="an-subtitulo">Abaixo do valor mais baixo de sempre <span className="an-contagem">{d.minimos.length}</span></h3>
+                <h3 className="an-subtitulo">Abaixo do valor mais baixo da série <span className="an-contagem">{d.minimos.length}</span></h3>
                 <ListaRecordes itens={d.minimos} tipo="minimo" />
               </>
             )}
@@ -281,12 +278,11 @@ export default async function AnoEmNumeros({ params }: Params) {
             <div className="an-seccao-cabeca">
               <TituloSeccao id="an-europa">
                 Portugal na União Europeia
-                <Info sobre="o lugar de Portugal na UE"><Ler>O número no círculo é o lugar de Portugal entre os países da União. A verde os indicadores em que está entre os três melhores e a vermelho entre os três piores.</Ler>Para cada indicador com comparação entre os 27 países da UE, conta-se quantos países estão melhor do que Portugal, no período mais
-                  recente com valores ({ano - 1} ou {ano}). Só entram os indicadores em que é claro o que é melhor e onde Portugal fica entre os três
-                  primeiros ou os três últimos. Países com valores iguais partilham o lugar.
+                <Info sobre="o lugar de Portugal na UE"><Ler>O número no círculo é a posição de Portugal entre os países da União. A verde estão os indicadores em que está entre os três melhores e a vermelho os indicadores em que está entre os três piores.</Ler>Para cada indicador com comparação entre os 27 países da UE, é contado o número de países com um valor melhor do que o de Portugal, no período mais
+                  recente com valores ({ano - 1} ou {ano}). São incluídos apenas os indicadores com uma classificação clara de melhor ou pior em que Portugal está entre os três primeiros ou os três últimos. Países com valores iguais têm a mesma posição.
                 </Info>
               </TituloSeccao>
-              <p className="an-suave">Onde Portugal fica no topo ou no fundo da tabela, nos valores mais recentes.</p>
+              <p className="an-suave">Indicadores em que Portugal está nos três primeiros ou nos três últimos lugares, com os valores mais recentes.</p>
             </div>
             <div className="an-europa">
               {d.melhores.length > 0 && (
@@ -308,7 +304,7 @@ export default async function AnoEmNumeros({ params }: Params) {
 
         {(d.eleicoes.length > 0 || d.parlamento) && (
           <section className="an-seccao" aria-labelledby="an-politica">
-            <TituloSeccao id="an-politica" ler={<>Em cada volta, a barra é a parte dos votos de cada candidato.</>}>O ano político</TituloSeccao>
+            <TituloSeccao id="an-politica" ler={<>Em cada volta, a barra é a percentagem de votos de cada candidato.</>}>Eleições e Parlamento</TituloSeccao>
             <div className={d.eleicoes.length === 1 && d.parlamento ? "an-politica-dois" : undefined}>
             {d.eleicoes.length > 0 && <ul className="an-eleicoes">{d.eleicoes.map((e) => <CartaoEleicao key={`${e.tipo}-${e.data}`} e={e} />)}</ul>}
             {d.parlamento && (
@@ -330,8 +326,8 @@ export default async function AnoEmNumeros({ params }: Params) {
 
         <footer className="an-fim">
           <p>
-            Os valores são os que cada fonte publicou e podem ser revistos. Os de {ano} que ainda faltam entram à medida que saem.
-            {" "}<Link href="/semana">Esta semana em números</Link>{" "}<Link href="/hoje">Hoje</Link>
+            Os valores são os que cada fonte publicou e podem ser revistos. Os de {ano} ainda em falta são acrescentados à medida que são publicados.
+            {" "}<Link href="/semana">Valores publicados esta semana</Link>{" "}<Link href="/hoje">Hoje</Link>
             {outros.map((a) => <span key={a}>{" "}<Link href={`/ano/${a}`}>{a} em números</Link></span>)}
           </p>
         </footer>

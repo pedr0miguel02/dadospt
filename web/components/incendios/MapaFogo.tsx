@@ -61,7 +61,7 @@ export function MapaFogo({ anos, distritos, vista }: { anos: { ano: string; mil_
               ))}
             </tbody>
           </table>
-          <p className="mf-nota">Os nove distritos onde ardeu mais em {ano}. O tamanho dos círculos tem a mesma escala em todos os anos.</p>
+          <p className="mf-nota">Os nove distritos com mais área ardida em {ano}. O tamanho dos círculos tem a mesma escala em todos os anos.</p>
         </div>
       </div>
     </div>

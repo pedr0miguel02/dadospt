@@ -233,14 +233,14 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
       </div>
 
       {!dados ? (
-        <p className="ele-lead" aria-live="polite">{erro ? "Não foi possível carregar os resultados deste ano. Tente outra vez." : "A carregar os resultados…"}</p>
+        <p className="ele-lead" aria-live="polite">{erro ? "Não foi possível carregar os resultados deste ano. Tente novamente." : "A carregar os resultados…"}</p>
       ) : (
         <>
           <section className="ele-seccao" aria-labelledby="ele-quadro">
             {concelho && c ? (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${concelho}|${fregValida}|${orgaoValido}`}>
-                  <TituloSeccao base="" id="ele-quadro" ler={<>A barra por baixo de cada lista é a parte dos votos que teve{rc && totalMandatos(rc) ? ", e «Mand.» são os lugares que ganhou" : ""}. A diferença é face às eleições anteriores.</>}>{fregValida ? `Freguesia de ${fregValida}` : `Concelho ${deLugar(c.nome)}`}</TituloSeccao>
+                  <TituloSeccao base="" id="ele-quadro" ler={<>A barra por baixo de cada lista é a percentagem de votos{rc && totalMandatos(rc) ? ", e «Mand.» é o número de mandatos" : ""}. A diferença é em relação às eleições anteriores.</>}>{fregValida ? `Freguesia de ${fregValida}` : `Concelho ${deLugar(c.nome)}`}</TituloSeccao>
                   <p className="ele-cabeca-data">
                     {orgaoValido === "AF" && !fregValida ? "Assembleias de Freguesia (votos somados de todas as freguesias)" : NOME_ORGAO[orgaoValido]}, {dataPorExtenso(dados.data)}.{" "}
                     {fregValida ? `Concelho ${deLugar(c.nome)}.` : NOMES_CIRCULOS[c.distrito] ? (["20", "30"].includes(c.distrito) ? `Região Autónoma ${c.distrito === "20" ? "dos Açores" : "da Madeira"}.` : `Distrito ${deLugar(NOMES_CIRCULOS[c.distrito])}.`) : ""}
@@ -275,7 +275,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
             ) : (
               <>
                 <header className="ele-cabeca ele-entra" key={`${ano}|${distrito}|${orgaoMapa}`}>
-                  <TituloSeccao base="" id="ele-quadro" ler={<>A barra de cima são os {resumo.n} concelhos, divididos pelos partidos que os ganharam. Na tabela, o comprimento da barra é a parte dos votos de cada partido{resumo.comMandatos ? ", e «Mand.» são os lugares que ganhou" : ""}.</>}>{lugarDistrito}: {distrito === "PT" ? `os ${resumo.n} concelhos` : `os ${resumo.n} concelhos`}</TituloSeccao>
+                  <TituloSeccao base="" id="ele-quadro" ler={<>A barra de cima são os {resumo.n} concelhos, divididos pelos partidos que os ganharam. Na tabela, o comprimento da barra é a parte dos votos de cada partido{resumo.comMandatos ? ", e «Mand.» é o número de mandatos" : ""}.</>}>{lugarDistrito}: {distrito === "PT" ? `os ${resumo.n} concelhos` : `os ${resumo.n} concelhos`}</TituloSeccao>
                   <p className="ele-cabeca-data">{NOME_ORGAO_PL[orgaoMapa]}, {dataPorExtenso(dados.data)}. Resultados de todos os concelhos{distrito === "PT" ? " do país" : " do distrito"}, somados.</p>
                 </header>
                 <div className="ele-resultados">
@@ -294,7 +294,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                 <p className="ele-nota">
                   Soma do Lusómetro sobre os resultados de cada concelho. As coligações contam no partido que as lidera; os grupos de cidadãos eleitores
                   estão todos juntos. Os mandatos são {orgaoMapa === "CM" ? "vereadores" : "membros eleitos diretamente para as assembleias"}.
-                  {!resumo.comMandatos && " O sítio de resultados de 2005 não tem os mandatos."}
+                  {!resumo.comMandatos && " A página oficial de resultados de 2005 não inclui os mandatos."}
                 </p>
               </>
             )}
@@ -303,20 +303,20 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
           {concelho && c && !fregValida && fregsOrgao && Object.keys(fregsOrgao).length > 0 && (
             <section className="ele-seccao" aria-labelledby="ele-freg">
               <TituloSeccao base="" id="ele-freg">Freguesias do concelho {deLugar(c.nome)}</TituloSeccao>
-              <p className="ele-nota">{orgaoValido === "AF" ? "A lista mais votada para cada Assembleia de Freguesia, que elege o presidente da Junta." : `Os votos para a ${NOME_ORGAO[orgaoValido]} em cada freguesia.`} Carregue numa freguesia para ver os resultados.</p>
+              <p className="ele-nota">{orgaoValido === "AF" ? "A lista mais votada para cada Assembleia de Freguesia, que elege o presidente da Junta." : `Os votos para a ${NOME_ORGAO[orgaoValido]} em cada freguesia.`} Escolha uma freguesia para ver os resultados.</p>
               <Freguesias fregs={fregsOrgao} realce={null} chave={(x) => x.id} onEscolher={setFreguesia} />
             </section>
           )}
 
           <section className="ele-seccao" aria-labelledby="ele-evolucao">
-            <TituloSeccao base="" id="ele-evolucao" ler={<>Cada linha é um partido e cada coluna uma eleição. O número é quantas câmaras ganhou; entre parênteses, em quantas teve maioria absoluta.</>}>Câmaras ganhas por partido, {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
+            <TituloSeccao base="" id="ele-evolucao" ler={<>Cada linha é um partido e cada coluna uma eleição. O número indica as câmaras ganhas e, entre parênteses, as ganhas com maioria absoluta.</>}>Câmaras ganhas por partido, {anos[0]} a {anos[anos.length - 1]}</TituloSeccao>
             <TabelaEvolucao resumos={resumos} anos={anos} marcado={ano} />
-            <p className="ele-nota">Em todo o país, sozinho ou à frente de uma coligação. Entre parênteses, as câmaras com maioria absoluta (em 2005 não se sabe: o sítio de resultados não tem os mandatos).</p>
+            <p className="ele-nota">Em todo o país, sozinho ou à frente de uma coligação. Entre parênteses, as câmaras com maioria absoluta (em 2005 esta informação não está disponível, porque a página oficial de resultados não inclui os mandatos).</p>
           </section>
 
           <section className="ele-seccao" aria-labelledby="ele-mapa">
             <div className="ele-titulo-linha">
-              <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a do partido mais votado em cada concelho, mesmo que por poucos votos. Com pintinhas, ganhou sem maioria absoluta; às riscas, é uma coligação. Uma mancha grande não quer dizer mais votos: há muitos concelhos extensos com pouca gente.</>}>{realce ? `Onde ganhou: ${nomeRealce}` : `Mais votado em cada concelho`}, {NOME_ORGAO_PL[orgaoMapa]}, {ano}</TituloSeccao>
+              <TituloSeccao base="" id="ele-mapa" ler={<>A cor é a do partido mais votado em cada concelho, qualquer que seja a diferença de votos. O padrão de pontos indica vitória sem maioria absoluta e as riscas indicam uma coligação. A área no mapa não corresponde ao número de votos: muitos concelhos extensos têm pouca população.</>}>{realce ? `Onde ganhou: ${nomeRealce}` : `Mais votado em cada concelho`}, {NOME_ORGAO_PL[orgaoMapa]}, {ano}</TituloSeccao>
               {realce && <button type="button" className="ele-botao" onClick={() => setRealce(null)}>Mostrar todos</button>}
             </div>
             <div className="ele-mapas so-portugal">
@@ -330,7 +330,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                 realce={realce}
               />
               <div className="ele-mapa-lado">
-                <p className="ele-sub">Carregue num partido</p>
+                <p className="ele-sub">Escolha um partido</p>
                 <ul className="ele-pastilhas">
                   {resumo.ganhos.map((g) => {
                     const p = partido(g.id);
@@ -345,7 +345,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                 </ul>
                 {realce ? (
                   <div className="ele-lista-ganhos">
-                    <p><strong>{nomeRealce}</strong> ficou à frente em {ganhosRealce.length} {ganhosRealce.length === 1 ? "concelho" : "concelhos"}{distrito === "PT" ? "" : ` do distrito`} (sozinho ou à frente de uma coligação):</p>
+                    <p><strong>{nomeRealce}</strong> foi o mais votado em {ganhosRealce.length} {ganhosRealce.length === 1 ? "concelho" : "concelhos"}{distrito === "PT" ? "" : ` do distrito`} (sozinho ou à frente de uma coligação):</p>
                     <ul>
                       {ganhosRealce.map((x) => (
                         <li key={x.codigo}><button type="button" className="ele-ligacao" onClick={() => escolherConcelho(x.codigo)}>{x.nome}</button></li>
@@ -354,7 +354,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                   </div>
                 ) : (
                   <>
-                    <p className="ele-nota">Carregue num partido para ver os concelhos que ganhou, ou num concelho para ver os resultados.</p>
+                    <p className="ele-nota">Escolha um partido para ver os concelhos que ganhou, ou um concelho para ver os resultados.</p>
                     {distrito === "PT" && (
                       <PorDistrito distritos={distritos} concelhos={concelhos} resultados={resultados} onEscolher={escolherDistrito} orgao={orgaoMapa} />
                     )}
@@ -371,20 +371,20 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
         <ul>
           <li>
             Resultados do escrutínio provisório, publicados pelo Ministério da Administração Interna na noite da eleição. Os resultados
-            oficiais, apurados depois pela Comissão Nacional de Eleições, podem diferir um pouco.
+            oficiais, apurados depois pela Comissão Nacional de Eleições, podem ter pequenas diferenças.
           </li>
           <li>As percentagens são sobre o total de votantes, como nos resultados do MAI: os votos em branco e os nulos também contam.</li>
           <li>
             Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam (por exemplo, «L.PS» com as cores do
-            PS e do Livre); no mapa fica com a cor do partido que a lidera, o de maior peso eleitoral, e riscas com as cores dos parceiros. Nas
+            PS e do Livre); no mapa fica com a cor do partido que a lidera, o de maior peso eleitoral, e faixas com as cores dos parceiros. Nas
             contas por partido conta nesse partido.
           </li>
-          <li>Há resultados por freguesia (também da Assembleia de Freguesia) em todas as eleições; até 2005 vêm das folhas de cálculo da Secretaria-Geral do MAI.</li>
-          <li>De 1976 a 1997 não há sítio de resultados: os números vêm dos ficheiros que a Secretaria-Geral do MAI publica na sua página de resultados eleitorais.</li>
+          <li>Há resultados por freguesia (também da Assembleia de Freguesia) em todas as eleições; até 2005 são das folhas de cálculo da Secretaria-Geral do MAI.</li>
+          <li>De 1976 a 1997 não existe página oficial de resultados: os números são os dos ficheiros que a Secretaria-Geral do MAI publica na sua página de resultados eleitorais.</li>
           <li>Até 2001, só partidos e coligações podiam concorrer às câmaras e às assembleias municipais; os grupos de cidadãos só às assembleias de freguesia.</li>
           <li>Os concelhos criados depois de uma eleição (a Amadora em 1979; Odivelas, Trofa e Vizela em 1998) não têm resultados nas anteriores.</li>
           <li>Até 2013, os resultados do MAI identificam os grupos de cidadãos eleitores só por um número romano (Grupo de cidadãos I, II...), em cada concelho.</li>
-          <li>Os resultados do MAI não dizem quais são as candidaturas de grupos de cidadãos antes de 2025: são as que não têm sigla de partido.</li>
+          <li>Os resultados do MAI não indicam quais são as candidaturas de grupos de cidadãos antes de 2025: são as que não têm sigla de partido.</li>
         </ul>
         {dados && (
           <p className="ranking-nota">

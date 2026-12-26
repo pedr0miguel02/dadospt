@@ -18,8 +18,8 @@ import { concelhos } from "@/lib/territorio";
 import "./agua.css";
 
 export const metadata: Metadata = {
-  title: "A água da torneira: quanto custa, quanta se perde e se é segura",
-  description: "A conta da água, do saneamento e do lixo em cada concelho, a água que se perde em fugas, a qualidade da água e a nota do regulador a quem presta o serviço.",
+  title: "Água da torneira: preço, perdas e qualidade em cada concelho",
+  description: "Preço da água, do saneamento e dos resíduos em cada concelho, água perdida na rede, qualidade da água e avaliação do serviço pelo regulador.",
   alternates: { canonical: "/agua-da-torneira" },
 };
 
@@ -37,14 +37,12 @@ export default async function PaginaAgua() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="agua-da-torneira" tamanho={72} classe="tema-icone" />
-          <h1>A água da torneira</h1>
-          <p className="tema-resumo">
-            Quanto custa em cada concelho, quanta se perde pelo caminho e se é segura. Com o saneamento e o lixo, que vêm na mesma fatura.
-            <Info sobre="estes dados">Os preços, as perdas e as notas são da ERSAR, a entidade que regula a água, o saneamento e os resíduos no continente. A água segura vem do INE e inclui as ilhas. Os valores são os da entidade que serve cada concelho.</Info>
+          <h1>Água da torneira</h1>
+          <p className="tema-resumo">Preço da água, do saneamento e da recolha de resíduos em cada concelho, perdas na rede e qualidade da água. <Info sobre="estes dados">Os preços, as perdas e as avaliações são da ERSAR, a entidade que regula a água, o saneamento e os resíduos no continente. Os dados da água segura são do INE e incluem os Açores e a Madeira. Os valores são os da entidade que serve cada concelho.</Info>
           </p>
         </header>
         <Agua anos={d.anos} anosSegura={d.anosSegura} precos={precos} primeiro={{ codigo: "1106", dados: d.concelhos["1106"] }} nomes={nomes} total={d.total} segPais={d.segPais} segura1={Object.fromEntries(Object.entries(d.segura).map(([k, l]) => [k, l[us]]))} indicadores={d.indicadores} anoInd={d.ficheiro.anoIndicadores} comTaxas={d.ficheiro.comTaxasDesde}
-          frases={<section aria-labelledby="agt-frases"><TituloSeccao id="agt-frases">O que os números mostram</TituloSeccao><Analise itens={analiseAgua(d, (m) => nome.get(m) ?? m)} /></section>} />
+          frases={<section aria-labelledby="agt-frases"><TituloSeccao id="agt-frases">Principais resultados</TituloSeccao><Analise itens={analiseAgua(d, (m) => nome.get(m) ?? m)} /></section>} />
         <p className="parlamento-nota nota-fim">Fontes: <a href={d.ficheiro.url}>{d.ficheiro.fonte}</a>, em www.ersar.pt ({d.ficheiro.nota}) e <a href={d.ficheiro.urlSegura}>{d.ficheiro.fonteSegura}</a>. Lido a {dataLonga(d.ficheiro.atualizado.slice(0, 10))}. Mais indicadores em <Link href="/temas/energia-e-ambiente">Energia e ambiente</Link>.</p>
       </div>
     </Pagina>

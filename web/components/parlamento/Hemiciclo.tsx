@@ -136,17 +136,16 @@ export function Hemiciclo({ grupos, deputados, voto = null, compacto = false }: 
             <Info sobre="o hemiciclo">
               <Ler>Cada ponto é um deputado e a cor é a do partido. O tracejado divide a sala em duas metades iguais.</Ler>
               São os deputados em funções. Os grupos estão da esquerda para a direita, pela mesma ordem
-              dos hemiciclos das eleições. Passe ou toque num ponto para ver o deputado.
+              dos hemiciclos das eleições. Passe o rato ou toque num ponto para ver o deputado.
             </Info>
           </li>
         </ul>
       )}
       {voto && (
         <p className="hemiciclo-nota">
-          Cada lugar mostra o voto do grupo do deputado, ou o do próprio quando a Assembleia o regista à parte.
+          Cada lugar mostra o voto do grupo do deputado, ou o do próprio quando a Assembleia o regista em separado.
           <Info sobre="o voto de cada deputado">
-            A Assembleia regista o voto de cada grupo parlamentar e, à parte, o dos deputados que votam de outra forma. Não regista as
-            ausências deputado a deputado, por isso um lugar pode mostrar o voto do grupo sem que o deputado tenha estado presente.
+            A Assembleia regista o voto de cada grupo parlamentar e, em separado, o dos deputados que votam de outra forma. Não regista as ausências de cada deputado, por isso um lugar pode mostrar o voto do grupo sem que o deputado tenha estado presente.
           </Info>
         </p>
       )}

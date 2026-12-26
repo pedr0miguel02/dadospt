@@ -21,6 +21,7 @@ import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 import { cartaoContratos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { porExtenso } from "@/lib/euros";
 /** A cor de cada divisão, por família: obras, saúde, informática, serviços, energia e ambiente, o resto. */
 const FAMILIAS: [number, string][] = [[3, "44 45 43 51 71 70 50"], [2, "33 85 38"], [4, "30 48 72 32 64 31"], [1, "79 75 66 80 73 92 98 35"], [5, "09 65 90 41 76 77 14 24"], [6, "34 60 63 15 55 03 16 18 19 22 37 39 42"]];
 const DIVISOES_COR = Object.entries(DIVISOES).map(([chave, nome]) => ({ chave, nome, cor: FAMILIAS.find(([, c]) => c.includes(chave))?.[0] ?? 0 }));
@@ -54,7 +55,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
   const doAno = lupa?.anos.find((x) => x.ano === a.ano);
   const maxEnt = Math.max(...a.entidades.map((e) => e.valor), 1);
   const maxEmp = Math.max(...a.empresas.map((e) => e.valor), 1);
-  // As câmaras municipais, ligadas à página de cada concelho
+  // Câmaras municipais, ligadas à página de cada concelho
   const linhas: LinhaMunicipio[] = a.municipios.map((m) => {
     const c = encontrarConcelho(m, concelhos);
     return { nome: c?.nome ?? m.nome.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase()), slug: c?.slug ?? null, zona: c ? zonaDoConcelho(c) : "", n: m.n, valor: m.valor, ajuste: pct(m.ajuste_valor, m.valor) };
@@ -73,7 +74,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         <IconeTema tema="contratos" tamanho={72} classe="tema-icone" />
         <h1>Contratos públicos<span className="sr-only"> em {a.ano}</span></h1>
         <p className="tema-resumo">
-          O que o Estado, as câmaras e as outras entidades públicas contrataram, por que procedimento e com quem, desde {dados.anos[0].ano}.
+          Contratos do Estado, das câmaras e das outras entidades públicas, por tipo de procedimento e empresa, desde {dados.anos[0].ano}.
         </p>
         <p className="parlamento-nota">
           {emCurso && atualizadoFonte ? <>Ano em curso, com os contratos publicados até {dataCurta(atualizadoFonte)}. </> : null}
@@ -86,10 +87,9 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
 
       <section className="parlamento-seccao" aria-labelledby="ct-procedimentos">
         <TituloSeccao id="ct-procedimentos">
-          Como se contrata
-          <Info sobre="os procedimentos"><Ler>São cem azulejos e cada um é um euro em cada cem contratados. A cor diz como se escolheu a empresa: por concurso, onde qualquer uma pode concorrer, ou por convite.</Ler>No concurso, qualquer empresa pode apresentar proposta; no ajuste direto e na consulta prévia, a entidade convida uma ou
-            algumas. O ajuste direto é legal abaixo de certos valores ou em casos previstos na lei, como a urgência ou haver uma só
-            empresa capaz de fazer o trabalho.
+          Tipo de procedimento
+          <Info sobre="os procedimentos"><Ler>Cada azulejo representa um em cada cem euros contratados. A cor indica como foi escolhida a empresa: por concurso, aberto a qualquer empresa, ou por convite.</Ler>No concurso, qualquer empresa pode apresentar proposta; no ajuste direto e na consulta prévia, a entidade convida uma ou
+            algumas. O ajuste direto é legal abaixo de certos valores ou em casos previstos na lei, como a urgência ou a existência de uma só empresa capaz de prestar o serviço.
           </Info>
         </TituloSeccao>
         <div className="ct-cem">
@@ -114,18 +114,18 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
 
       <section className="parlamento-seccao" aria-labelledby="ct-tipos">
         <TituloSeccao id="ct-tipos">
-          O que se contrata
-          <Info sobre="os tipos de compra"><Ler>Cada retângulo é um tipo de compra e o tamanho é o dinheiro contratado. A percentagem é a parte do total do ano. Mude para «Número» para contar os contratos em vez do dinheiro.</Ler>Cada contrato leva um código do vocabulário comum da contratação pública (CPV), igual em toda a União Europeia. Aqui juntam-se pelas 45 divisões, com nomes encurtados. Quando um contrato tem vários códigos, conta o primeiro.</Info>
+          Bens, serviços e obras contratados
+          <Info sobre="os tipos de compra"><Ler>Cada retângulo é um tipo de compra e o seu tamanho é proporcional ao valor contratado. A percentagem é o peso no total do ano. Escolha «Número» para ver a quantidade de contratos.</Ler>Cada contrato tem um código do vocabulário comum da contratação pública (CPV), igual em toda a União Europeia. Os contratos estão agrupados pelas 45 divisões, com nomes abreviados. Quando um contrato tem vários códigos, conta o primeiro.</Info>
         </TituloSeccao>
         {lupa && <ArvoreAnos partes={DIVISOES_COR} anos={lupa.anos.filter((x) => x.ano <= a.ano).map((x) => ({ ano: x.ano, valores: x.cpv }))} rotulo="Contratos pelo que se comprou" max={24} />}
-        <p className="parlamento-nota">{a.tipos.filter((t) => t.n >= 10).slice(0, 4).map((t, i) => <span key={t.nome}>{i > 0 ? "; " : "Pelo tipo de contrato, os maiores são: "}{t.nome.toLowerCase()}, {eurosCurto(t.valor)}</span>)}. Fonte: IMPIC, Portal BASE.</p>
+        <p className="parlamento-nota">{a.tipos.filter((t) => t.n >= 10).slice(0, 4).map((t, i) => <span key={t.nome}>{i > 0 ? "; " : "Pelo tipo de contrato, os maiores são: "}{t.nome.toLowerCase()}, {porExtenso(eurosCurto(t.valor))}</span>)}. Fonte: IMPIC, Portal BASE.</p>
       </section>
 
       {doAno && doAno.fluxos.length > 2 && (
         <section className="parlamento-seccao" aria-labelledby="ct-fluxos">
           <TituloSeccao id="ct-fluxos">
-            Quem contrata quem
-            <Info sobre="as fitas"><Ler>À esquerda estão as entidades que mais contrataram e à direita as empresas que mais receberam delas. Quanto mais grossa a fita, mais dinheiro passou de uma para a outra.</Ler>As oito entidades com mais valor contratado no ano e, em cada uma, as cinco empresas que mais receberam. A espessura da fita é o valor. Um contrato com vários adjudicatários divide-se em partes iguais.</Info>
+            Principais entidades e empresas
+            <Info sobre="as fitas"><Ler>À esquerda estão as entidades com mais valor contratado e à direita as empresas a que mais contrataram. A largura de cada faixa é proporcional ao valor.</Ler>As oito entidades com mais valor contratado no ano e, em cada uma, as cinco empresas que mais receberam.  Um contrato com vários adjudicatários divide-se em partes iguais.</Info>
           </TituloSeccao>
           <QuemPagaAQuem fluxos={doAno.fluxos} ano={a.ano} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
@@ -134,7 +134,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
 
       <div className="ct-duas">
         <section className="parlamento-seccao" aria-labelledby="ct-entidades">
-          <TituloSeccao id="ct-entidades" ler={<>Quanto maior o círculo, mais dinheiro em contratos. À direita está o valor e por baixo do nome o número de contratos.</>}>Quem mais contratou</TituloSeccao>
+          <TituloSeccao id="ct-entidades" ler={<>Quanto maior o círculo, maior o valor dos contratos. À direita está o valor e por baixo do nome o número de contratos.</>}>Entidades com mais valor contratado</TituloSeccao>
           <ol className="ct-ranking">
             {a.entidades.map((e) => (
               <li key={e.nif ?? e.nome}>
@@ -147,9 +147,9 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         </section>
         <section className="parlamento-seccao" aria-labelledby="ct-empresas">
           <TituloSeccao id="ct-empresas">
-            Quem mais recebeu
-            <Info sobre="esta lista"><Ler>Quanto maior o círculo, mais dinheiro recebeu em contratos. À direita está o valor e por baixo do nome o número de contratos.</Ler>Empresas e outras pessoas coletivas, pelo valor dos contratos ganhos (um contrato com vários adjudicatários divide-se em partes
-              iguais). As pessoas singulares não aparecem pelo nome: {n(a.outros_adjudicatarios.n)} contratos, {euros(a.outros_adjudicatarios.valor)}.
+            Empresas com mais valor em contratos
+            <Info sobre="esta lista"><Ler>Quanto maior o círculo, maior o valor dos contratos. À direita está o valor e por baixo do nome o número de contratos.</Ler>Empresas e outras pessoas coletivas, pelo valor dos contratos ganhos (um contrato com vários adjudicatários divide-se em partes
+              iguais). As pessoas singulares não são identificadas: {n(a.outros_adjudicatarios.n)} contratos, {euros(a.outros_adjudicatarios.valor)}.
             </Info>
           </TituloSeccao>
           <ol className="ct-ranking">
@@ -165,7 +165,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
       </div>
 
       <section className="parlamento-seccao" aria-labelledby="ct-maiores">
-        <TituloSeccao id="ct-maiores">Os maiores contratos do ano</TituloSeccao>
+        <TituloSeccao id="ct-maiores">Maiores contratos do ano</TituloSeccao>
         <ol className="ct-maiores">
           {a.maiores.slice(0, 10).map((m) => (
             <li key={m.id}>
@@ -186,8 +186,8 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
 
       <section className="parlamento-seccao" aria-labelledby="ct-camaras">
         <TituloSeccao id="ct-camaras">
-          As câmaras municipais
-          <Info sobre="as câmaras"><Ler>Cada barra é uma câmara e o comprimento é o valor dos contratos que fez. A última coluna é a parte por ajuste direto. Pode ordenar por outra medida ou procurar um concelho.</Ler>Os contratos em que a entidade que contrata é o município. Ficam de fora as empresas municipais, os serviços municipalizados e
+          Câmaras municipais
+          <Info sobre="as câmaras"><Ler>Cada barra é uma câmara e o comprimento é o valor dos contratos. A última coluna é a parte por ajuste direto. Pode ordenar por outra medida ou procurar um concelho.</Ler>Os contratos em que a entidade que contrata é o município. Não incluem as empresas municipais, os serviços municipalizados e
             as freguesias, que registam os seus contratos em nome próprio.
           </Info>
         </TituloSeccao>

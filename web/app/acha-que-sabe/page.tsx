@@ -12,8 +12,8 @@ import "./acha.css";
 import { cartaoAcha } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "Acha que sabe? Adivinhe os números de Portugal",
-  description: "Um questionário diferente de cada vez que abre a página: dez perguntas sobre Portugal tiradas à sorte, com os valores oficiais mais recentes. Desenhe linhas, ordene países, encontre concelhos no mapa.",
+  title: "Teste de conhecimentos sobre Portugal",
+  description: "Dez perguntas sobre os números de Portugal, escolhidas aleatoriamente em cada visita, com respostas baseadas nos valores oficiais mais recentes.",
   alternates: { canonical: "/acha-que-sabe" },
 };
 
@@ -30,11 +30,11 @@ export default async function AchaQueSabe() {
         </div>
         <header className="tema-cabeca aq-cabeca">
           <IconeTema tema="acha" tamanho={72} classe="tema-icone" />
-          <h1>Acha que sabe?</h1>
-          <p className="tema-resumo">Dez perguntas sobre Portugal, tiradas à sorte entre {ps.length} de cada vez que a página abre. As respostas são os valores oficiais mais recentes.</p>
+          <h1>Teste de conhecimentos</h1>
+          <p className="tema-resumo">Dez perguntas sobre Portugal, escolhidas aleatoriamente entre {ps.length} em cada visita. As respostas são os valores oficiais mais recentes.</p>
         </header>
         <Jogo total={ps.length} />
-        <p className="aq-rodape">Cada resposta vale até 100 pontos, conforme a distância ao valor certo. Nada fica guardado: as respostas desaparecem ao fechar a página.</p>
+        <p className="aq-rodape">Cada resposta vale até 100 pontos, conforme a distância ao valor certo. As respostas não são guardadas e são eliminadas ao fechar a página.</p>
       </div>
     </Pagina>
   );

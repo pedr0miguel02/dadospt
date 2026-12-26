@@ -23,8 +23,8 @@ import "../parlamento/parlamento.css";
 import "./relevo.css";
 
 export const metadata: Metadata = {
-  title: "O relevo de Portugal: serras, altitudes e o terreno de cada concelho",
-  description: "Portugal em cortes de altitude, as serras todas à mesma escala, que parte do país fica acima de cada altitude e o terreno de cada concelho e de cada ilha em três dimensões, com o ponto mais alto.",
+  title: "Relevo de Portugal: serras, altitudes e terreno de cada concelho",
+  description: "Altitude do território português, serras, área do país acima de cada altitude e terreno de cada concelho e ilha em três dimensões, com o ponto mais alto.",
   alternates: { canonical: "/relevo" },
 };
 
@@ -48,10 +48,8 @@ export default async function PaginaRelevo() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="relevo" tamanho={72} classe="tema-icone" />
-          <h1>O relevo de Portugal</h1>
-          <p className="tema-resumo">
-            Da planície ao cume: as serras, as altitudes e o terreno de cada concelho.
-            <Info sobre="estes dados">As altitudes desenhadas são as do modelo Copernicus, da União Europeia e da Agência Espacial Europeia. As altitudes dos cumes são as dos vértices geodésicos e dos pontos cotados da Direção-Geral do Território. Como o relevo não muda, estes dados não têm data de atualização.</Info>
+          <h1>Relevo de Portugal</h1>
+          <p className="tema-resumo">Serras, altitudes e terreno de cada concelho. <Info sobre="estes dados">As altitudes desenhadas são as do modelo Copernicus, da União Europeia e da Agência Espacial Europeia. As altitudes dos cumes são as dos vértices geodésicos e dos pontos cotados da Direção-Geral do Território. Como o relevo não muda, estes dados não têm data de atualização.</Info>
           </p>
         </header>
         <Cordas cordas={cordas} />
@@ -59,9 +57,9 @@ export default async function PaginaRelevo() {
         <Acima hipso={d.hipso} altos={d.concelhos.map((c) => c[1][0])} area={d.area} />
         <Cordilheira montes={montes} />
         <DoConcelho sitios={sitios} />
-        <section aria-labelledby="rl-frases"><TituloSeccao id="rl-frases">O que os números mostram</TituloSeccao><Analise itens={analiseRelevo(d, nomes)} /></section>
+        <section aria-labelledby="rl-frases"><TituloSeccao id="rl-frases">Principais resultados</TituloSeccao><Analise itens={analiseRelevo(d, nomes)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fontes: Direção-Geral do Território, <a href="https://dados.gov.pt/datasets/altimetria-de-portugal-continental-1-50-000">altimetria de Portugal continental 1:50 000</a> e Carta Administrativa Oficial de Portugal, com licença CC BY 4.0; <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">modelo de altitudes Copernicus</a>, © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, disponibilizado no âmbito do COPERNICUS pela União Europeia e pela ESA; altitudes máximas do <a href="https://srea.azores.gov.pt">Serviço Regional de Estatística dos Açores</a>, da <a href="https://estatistica.madeira.gov.pt">Direção Regional de Estatística da Madeira</a> e do <a href="https://www.visitportugal.com">Turismo de Portugal</a>. As áreas protegidas estão <Link href="/areas-protegidas">noutra página</Link>.
+          Fontes: Direção-Geral do Território, <a href="https://dados.gov.pt/datasets/altimetria-de-portugal-continental-1-50-000">altimetria de Portugal continental 1:50 000</a> e Carta Administrativa Oficial de Portugal, com licença CC BY 4.0; <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">modelo de altitudes Copernicus</a>, © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, disponibilizado no âmbito do COPERNICUS pela União Europeia e pela ESA; altitudes máximas do <a href="https://srea.azores.gov.pt">Serviço Regional de Estatística dos Açores</a>, da <a href="https://estatistica.madeira.gov.pt">Direção Regional de Estatística da Madeira</a> e do <a href="https://www.visitportugal.com">Turismo de Portugal</a>. As áreas protegidas estão <Link href="/areas-protegidas">na respetiva página</Link>.
         </p>
       </div>
     </Pagina>

@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Mundo", titulo: "Portugal no mundo", subtitulo: "Portugal entre os países do mundo, com os dados do Banco Mundial." });
+  return cartao({ rotulo: "Mundo", titulo: "Portugal no mundo", subtitulo: "Comparação com a União Europeia, a OCDE e os países de língua portuguesa." });
 }

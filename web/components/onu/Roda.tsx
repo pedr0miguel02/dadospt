@@ -19,7 +19,7 @@ export function Roda({ titulo, abre, info, lista, fim, sobre, fonte }: { titulo:
   return (
     <section className="ou-roda" aria-labelledby="secretario-geral">
       <div className="ou-roda-texto">
-        <TituloSeccao id="secretario-geral">{titulo}<Info sobre="este cargo"><Ler>A roda são todos os secretários‑gerais desde 1946 e o comprimento de cada pedaço é o tempo que lá estiveram. Toque num para ver quem foi.</Ler>{info}</Info></TituloSeccao>
+        <TituloSeccao id="secretario-geral">{titulo}<Info sobre="este cargo"><Ler>A roda mostra todos os secretários‑gerais desde 1946 e o comprimento de cada secção é o tempo no cargo. Toque numa para ver os detalhes.</Ler>{info}</Info></TituloSeccao>
         <p className="ou-pessoa" aria-live="polite" key={d.nome}><b>{d.nome}</b><span>{d.terra}, {d.ate === null ? `desde ${d.de}` : `de ${d.de} a ${d.ate}`}</span></p>
         <p className="org-abre">{abre}</p>
         <dl>{sobre.map((s) => <div key={s.nome}><dt>{s.nome}</dt><dd>{s.texto}</dd></div>)}</dl>

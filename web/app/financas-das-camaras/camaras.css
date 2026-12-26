@@ -39,9 +39,17 @@
   .cm-acima li { grid-template-columns: minmax(0, 1fr) 120px; }
   .cm-acima-barras { grid-column: 1 / -1; grid-row: 2; }
   .cm-tabela-cabeca { display: none; }
-  .cm-lista li { grid-template-columns: minmax(0, 1fr) 80px; }
-  .cm-lista-divida { grid-column: 1 / -1; grid-row: 2; }
-  .cm-lista-pmp { grid-row: 1; grid-column: 2; }
+  /* No telemóvel: o nome em cima, a dívida e o prazo com o nome de cada um por baixo, e a barra a toda a largura */
+  .cm-lista li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 13px 0; }
+  .cm-lista-nome { grid-column: 1 / -1; font-size: 1rem; }
+  .cm-lista-divida { display: contents; }
+  .cm-lista-divida .ct-mun-barra { grid-column: 1 / -1; grid-row: 3; }
+  .cm-lista-valor { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; grid-column: 1; grid-row: 2; text-align: left; }
+  .cm-lista-pmp { grid-column: 2; grid-row: 2; }
+  .cm-lista-valor::before, .cm-lista-pmp::before { color: var(--tinta-2); font-weight: 440; }
+  .cm-lista-valor::before { content: "Dívida"; }
+  .cm-lista-pmp::before { content: "Prazo de pagamento "; }
+  .cm-marca { margin: 0; }
 }
 
 .cm-legenda-divida { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; background: var(--azulejo); }

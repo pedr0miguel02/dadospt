@@ -13,6 +13,7 @@ import { dadosNatal, somaEpoca } from "@/lib/natal";
 import { dadosRecentes } from "@/lib/recentes";
 
 import "./portada.css";
+import { porExtenso } from "@/lib/euros";
 
 const NB = "\u00a0";
 const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
@@ -84,17 +85,17 @@ export async function PortasContratos() {
   const de = r?.dias[0]?.[0] ?? "", ate = r?.dias[r.dias.length - 1]?.[0] ?? "";
   const periodo = de.slice(0, 7) === ate.slice(0, 7) ? `de ${dia(de)} a ${dia(ate)} de ${MES[Number(ate.slice(5, 7)) - 1]}` : `de ${dia(de)} de ${MES[Number(de.slice(5, 7)) - 1]} a ${dia(ate)} de ${MES[Number(ate.slice(5, 7)) - 1]}`;
   return (
-    <nav className="ctq" aria-label="As outras páginas de contratos" data-sem-imagem="">
+    <nav className="ctq" aria-label="Outras páginas sobre contratos" data-sem-imagem="">
       {c && (
         <Link href="/contratos/concursos" className="ctq-largo">
           <header><IconeTema tema="concursos" tamanho={54} /><h2>Concursos abertos</h2></header>
-          <p><b>{n(abertos.length)}</b> concursos a receber propostas agora: quem compra, o quê, até quando e por quanto.</p>
+          <p><b>{n(abertos.length)}</b> concursos que ainda aceitam propostas, com a entidade, o objeto, o prazo e o preço base.</p>
           <div className="ctq-tipos" aria-hidden="true">{tipos.map((t) => <span key={t.nome} style={css({ "--c": t.cor, flexGrow: t.n })}><i /><em>{t.nome}</em><strong>{n(t.n)}</strong></span>)}</div>
         </Link>
       )}
       {r && (
         <Link href="/contratos/recentes" className="ctq-largo">
-          <header><IconeTema tema="recentes" tamanho={54} /><h2>Acabados de publicar</h2></header>
+          <header><IconeTema tema="recentes" tamanho={54} /><h2>Contratos recentes</h2></header>
           <p><b>{n(nDias)}</b> contratos publicados {periodo}, no valor de {curto(vDias)}.</p>
           <div className="ctq-dias" aria-hidden="true">{r.dias.map((x, k) => <span key={x[0]} style={css({ "--h": x[1] / maxDia, "--i": k })}><i /><small>{DIA[new Date(`${x[0]}T12:00:00Z`).getUTCDay()]}</small></span>)}</div>
         </Link>
@@ -102,21 +103,21 @@ export async function PortasContratos() {
       {d && (
         <Link href="/contratos/alteracoes">
           <header><IconeTema tema="alteracoes" tamanho={54} /><h2>Alterações a contratos</h2></header>
-          <p><b>{curto(d.mais)}</b> a mais nos contratos que mudaram de preço nos últimos 12 meses.</p>
+          <p><b>{porExtenso(curto(d.mais))}</b> acrescentados aos contratos com alteração de preço nos últimos 12 meses.</p>
           <div className="ctq-setas" aria-hidden="true">{([["Subiram", d.sobe, "var(--mz-coral)"], ["Iguais", d.igual, "var(--mz-cinza)"], ["Desceram", d.desce, "var(--mz-verde)"]] as const).map(([t, v, cor]) => <span key={t}><em>{t}</em><i style={css({ "--w": v / dMax, "--c": cor })} /><strong>{n(v)}</strong></span>)}</div>
         </Link>
       )}
       {ultima && (
         <Link href="/contratos/lupa">
-          <header><IconeTema tema="lupa" tamanho={54} /><h2>Contratos à lupa</h2></header>
-          <p><b>{n(ultima.limites.bens[19] ?? 0)}</b> ajustes diretos de {ultima.ano} ficaram entre 19 e 20 mil euros, mesmo antes do limite.</p>
+          <header><IconeTema tema="lupa" tamanho={54} /><h2>Análise de contratos</h2></header>
+          <p><b>{n(ultima.limites.bens[19] ?? 0)}</b> ajustes diretos de {ultima.ano} tiveram um valor entre 19 e 20 mil euros, próximo do limite legal.</p>
           <div className="ctq-hist" aria-hidden="true">{hist.map((v, k) => <i key={k} style={css({ "--h": v / maxH, "--i": k })} data-limite={k + 4 === 19 || undefined} />)}</div>
         </Link>
       )}
       {na && (
         <Link href="/contratos/natal" className="ctq-natal">
-          <header><IconeTema tema="natal" tamanho={54} /><h2>Quanto custa o Natal</h2></header>
-          <p><b>{curto(natal[1])}</b> em {n(natal[0])} contratos de luzes, festas e cabazes para o Natal de {epoca}.</p>
+          <header><IconeTema tema="natal" tamanho={54} /><h2>Contratos de Natal</h2></header>
+          <p><b>{porExtenso(curto(natal[1]))}</b> em {n(natal[0])} contratos de iluminações, festas e cabazes para o Natal de {epoca}.</p>
           <svg className="ctq-luzes" viewBox="0 0 320 70" aria-hidden="true"><path d="M0 8C50 52 110 52 160 18S270 48 320 12" />{Array.from({ length: 17 }, (_, k) => { const t = (k + 0.5) / 17, x = t * 320, y = t < 0.5 ? 8 * (1 - t * 2) ** 3 + 156 * (1 - t * 2) ** 2 * t * 2 + 156 * (1 - t * 2) * (t * 2) ** 2 + 18 * (t * 2) ** 3 : (() => { const q = t * 2 - 1; return 18 * (1 - q) ** 3 - 48 * (1 - q) ** 2 * q + 144 * (1 - q) * q * q + 12 * q ** 3; })(); return <circle key={k} cx={Math.round(x * 10) / 10} cy={Math.round((y + 6) * 10) / 10} r={k % 3 === 0 ? 4.6 : 3.2} style={css({ "--i": k })} />; })}</svg>
         </Link>
       )}

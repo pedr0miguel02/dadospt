@@ -14,7 +14,7 @@ import { cartaoSimuladores } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Simuladores",
-  description: "Salário líquido, IRS, crédito à habitação, investimento, IMI, IUC, poder de compra e outras contas feitas com as regras e os dados oficiais.",
+  description: "Simuladores de salário líquido, IRS, crédito à habitação, investimento, IMI, IUC, poder de compra e outros, com as regras e os dados oficiais em vigor.",
   alternates: { canonical: "/simuladores" },
 };
 
@@ -34,11 +34,11 @@ export default function Simuladores() {
         <header className="tema-cabeca">
           <IconeTema tema="simuladores" tamanho={72} classe="tema-icone" />
           <h1>Simuladores</h1>
-          <p className="tema-resumo">Contas feitas com as regras e os dados oficiais em vigor. Os valores ficam só no seu navegador.</p>
+          <p className="tema-resumo">Cálculos com as regras e os dados oficiais em vigor. Os valores escritos ficam apenas no navegador.</p>
         </header>
         {referencia && taxas && (
           <section className="seccao-tema" aria-labelledby="t-contas">
-            <TituloSeccao id="t-contas">Do salário ao fim do mês</TituloSeccao>
+            <TituloSeccao id="t-contas">Do salário bruto ao líquido</TituloSeccao>
             <ContasSalario perfil={{ situacao: "nao-casado", dependentes: 0, regiao: "continente", deficiencia: false, dependentesDeficiencia: 0, conjugeDeficiencia: false }}
               taxa={referencia.valor} mesTaxa={referencia.periodo} imt={taxas.imt} selo={taxas.selo} />
           </section>

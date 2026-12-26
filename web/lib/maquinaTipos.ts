@@ -21,9 +21,9 @@ export interface IndicadorMaquina {
 export interface SerieMaquina { id: string; n: string; g: string; s: string; c: number; h: string | null; q: string; de: number; v: (number | null)[]; b: 1 | -1 | 0; f: string }
 
 export const GRUPOS_MAQUINA: { id: string; nome: string }[] = [
-  { id: "pessoas", nome: "Nascer e viver" }, { id: "familia", nome: "Casamento e família" }, { id: "saude", nome: "Saúde" }, { id: "escola", nome: "Escola" },
+  { id: "pessoas", nome: "População" }, { id: "familia", nome: "Casamento e família" }, { id: "saude", nome: "Saúde" }, { id: "escola", nome: "Escola" },
   { id: "trabalho", nome: "Trabalho e rendimento" }, { id: "precos", nome: "Preços e juros" }, { id: "economia", nome: "Economia" }, { id: "estado", nome: "O Estado" },
-  { id: "justica", nome: "Justiça" }, { id: "casa", nome: "Estradas, telefones e internet" }, { id: "energia", nome: "Energia e ambiente" }, { id: "campo", nome: "Campo e mar" }, { id: "cultura", nome: "Cultura" },
+  { id: "justica", nome: "Justiça" }, { id: "casa", nome: "Estradas, telefones e internet" }, { id: "energia", nome: "Energia e ambiente" }, { id: "campo", nome: "Agricultura e pescas" }, { id: "cultura", nome: "Cultura" },
 ];
 
 export interface GovernoAno { pm: string; nome: string; partidos: { sigla: string; cor: string }[]; de: string; ate: string | null }

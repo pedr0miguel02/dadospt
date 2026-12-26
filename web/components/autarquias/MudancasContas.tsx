@@ -105,8 +105,8 @@ export function MudancasContas({ codigo }: { codigo: string }) {
           </div>
           <BolhasMudanca itens={bolhas} formatar={euros} rotulo={`As rubricas da ${lado === "d" ? "despesa" : "receita"} que mudaram de ${anos[k - 1]} para ${anos[k]}`} />
           <div className="mu-colunas">
-            <Lista titulo={`O que mais subiu de ${anos[k - 1]} para ${anos[k]}`} itens={sobem} sobe />
-            <Lista titulo="O que mais desceu" itens={descem} sobe={false} />
+            <Lista titulo={`Rubricas com maior subida de ${anos[k - 1]} para ${anos[k]}`} itens={sobem} sobe />
+            <Lista titulo="Rubricas com maior descida" itens={descem} sobe={false} />
           </div>
         </>
       )}

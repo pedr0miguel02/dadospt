@@ -22,8 +22,8 @@ import "../parlamento/parlamento.css";
 import "./espera.css";
 
 export const metadata: Metadata = {
-  title: "Listas de espera no SNS: cirurgias e consultas, hospital a hospital",
-  description: "Quantas pessoas esperam por uma cirurgia no Serviço Nacional de Saúde, quantas já passaram do prazo da lei, cada hospital no mapa e quanto se pode esperar em cada caso.",
+  title: "Listas de espera no SNS: cirurgias e consultas em cada hospital",
+  description: "Inscritos para cirurgia no Serviço Nacional de Saúde, inscritos fora do prazo legal, situação de cada hospital e tempos máximos de espera previstos na lei.",
   alternates: { canonical: "/listas-de-espera" },
 };
 
@@ -41,10 +41,8 @@ export default function PaginaEspera() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="listas-de-espera" tamanho={72} classe="tema-icone" />
-          <h1>As listas de espera</h1>
-          <p className="tema-resumo">
-            Quem espera por uma cirurgia ou por uma consulta no SNS, há quanto tempo e em que hospital.
-            <Info sobre="estes dados">As listas de cirurgia e as consultas de cada hospital vêm do Portal da Transparência do SNS e atualizam-se todos os meses. As consultas em espera e os tempos medianos são da Entidade Reguladora da Saúde, que publica um relatório por semestre. As duas fontes contam de maneira ligeiramente diferente, por isso os totais não são iguais.</Info>
+          <h1>Listas de espera do SNS</h1>
+          <p className="tema-resumo">Pessoas em espera por uma cirurgia ou consulta no SNS, tempo de espera e situação de cada hospital. <Info sobre="estes dados">As listas de cirurgia e as consultas de cada hospital são do Portal da Transparência do SNS e são atualizadas todos os meses. As consultas em espera e os tempos medianos são da Entidade Reguladora da Saúde, que publica um relatório por semestre. As duas fontes usam critérios ligeiramente diferentes, por isso os totais não são iguais.</Info>
           </p>
         </header>
         <Fila meses={e.meses} total={e.total} dentro={e.dentro} />
@@ -52,7 +50,7 @@ export default function PaginaEspera() {
         <Ampulhetas />
         <Prazo />
         <Balanca anos={anos} />
-        <section aria-labelledby="esp-frases"><TituloSeccao id="esp-frases" fonte="Portal da Transparência do SNS e Entidade Reguladora da Saúde">O que os números mostram</TituloSeccao><Analise itens={analiseEspera(e)} /></section>
+        <section aria-labelledby="esp-frases"><TituloSeccao id="esp-frases" fonte="Portal da Transparência do SNS e Entidade Reguladora da Saúde">Principais resultados</TituloSeccao><Analise itens={analiseEspera(e)} /></section>
         <p className="parlamento-nota nota-fim">
           Fontes: <a href="https://transparencia.sns.gov.pt/explore/dataset/inscritos-em-lic-dentro-do-tmrg-180-dias/">Portal da Transparência do SNS</a>, inscritos para cirurgia, consultas em tempo adequado e intervenções cirúrgicas; <a href={ERS.url}>Entidade Reguladora da Saúde</a>, tempos de espera no SNS no 1.º semestre de 2026; <a href="https://diariodarepublica.pt/dr/detalhe/portaria/137-2026-1080481237">Portaria n.º 137/2026/1</a>, de 1 de abril, tempos máximos de resposta garantidos.
         </p>

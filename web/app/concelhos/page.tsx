@@ -12,7 +12,7 @@ import { cartaoConcelhos } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Concelhos",
-  description: "Os 308 concelhos de Portugal em números: indicadores oficiais do INE com o valor de cada concelho, num mapa, e a página de cada concelho com todos os seus valores.",
+  description: "Os 308 concelhos de Portugal em dados: indicadores oficiais do INE num mapa e uma página com todos os valores de cada concelho.",
   alternates: { canonical: "/concelhos" },
 };
 
@@ -34,10 +34,7 @@ export default async function Concelhos() {
           <header className="tema-cabeca">
             <IconeTema tema="concelhos" tamanho={72} classe="tema-icone" />
             <h1>Concelhos</h1>
-            <p className="tema-resumo">
-              {lista.length} indicadores com o valor de cada um dos 308 concelhos, tal como o INE os publica. Escolha um
-              indicador para ver o mapa, ou um concelho para ver todos os seus valores.
-            </p>
+            <p className="tema-resumo">{lista.length} indicadores do INE com o valor de cada um dos 308 concelhos. Escolha um indicador para ver o mapa ou um concelho para ver todos os seus valores.</p>
           </header>
           <IrParaTerritorio
             rotulo="Concelho"

@@ -14,7 +14,7 @@ import "./contas.css";
 
 export const metadata: Metadata = {
   title: "Finanças das câmaras: receitas, despesas, dívida e trabalhadores",
-  description: "De onde vem e para onde vai o dinheiro de cada câmara municipal, os impostos municipais, a dívida, o prazo de pagamentos, os trabalhadores e o Fundo de Financiamento da Descentralização.",
+  description: "Receitas e despesas de cada câmara municipal, impostos municipais, dívida, prazo médio de pagamento, trabalhadores e Fundo de Financiamento da Descentralização.",
   alternates: { canonical: "/financas-das-camaras" },
 };
 

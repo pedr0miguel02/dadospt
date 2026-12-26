@@ -22,8 +22,8 @@ import { cartaoIncendios } from "@/lib/cartoes/dia";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Incêndios rurais: a área ardida e os incêndios, ano a ano e distrito a distrito",
-  description: "A área ardida e o número de incêndios rurais em Portugal continental desde 2001, em cada distrito, com os dados do INE e do Instituto da Conservação da Natureza e das Florestas.",
+  title: "Incêndios rurais: área ardida em cada ano e distrito",
+  description: "Área ardida e número de incêndios rurais em Portugal continental desde 2001, em cada distrito. Dados do INE e do Instituto da Conservação da Natureza e das Florestas.",
   alternates: { canonical: "/incendios" },
 };
 
@@ -97,10 +97,7 @@ export default function Incendios() {
         <header className="tema-cabeca parlamento-cabeca">
           <IconeTema tema="incendio" tamanho={72} classe="tema-icone" />
           <h1>Incêndios rurais</h1>
-          <p className="tema-resumo">
-            Quanto ardeu em cada ano desde {anos[0].ano} e onde: a área ardida e o número de incêndios rurais em Portugal continental,
-            no país e em cada distrito, com os registos do Instituto da Conservação da Natureza e das Florestas publicados pelo INE.
-          </p>
+          <p className="tema-resumo">Área ardida e número de incêndios rurais em Portugal continental em cada ano desde {anos[0].ano}, no país e em cada distrito. São os registos do Instituto da Conservação da Natureza e das Florestas publicados pelo INE.</p>
           <p className="parlamento-nota">
             {ultimo.provisorio ? `Os valores de ${ultimo.ano} são provisórios. ` : ""}O perigo de incêndio de hoje está em{" "}
             <Link href="/meteorologia/avisos#mt-incendio">Meteorologia</Link>.
@@ -109,8 +106,8 @@ export default function Incendios() {
 
         <section className="ic-anos" aria-labelledby="ic-anos">
           <TituloSeccao id="ic-anos">
-            Os anos do fogo
-            <Info sobre="a área ardida"><Ler>Para cima, a área que ardeu em cada ano; para baixo, quantos incêndios houve. Não andam sempre juntos: um ano com poucos fogos pode ser o que mais arde. As colunas mais fortes são os quatro piores anos.</Ler>A superfície atingida por incêndios rurais em cada ano (povoamentos florestais, matos e terrenos agrícolas), em milhares de
+            Área ardida e número de incêndios por ano
+            <Info sobre="a área ardida"><Ler>Para cima está a área ardida em cada ano e para baixo o número de incêndios. Os dois valores nem sempre evoluem da mesma forma. As colunas de cor mais forte são os quatro anos com maior área ardida.</Ler>A superfície atingida por incêndios rurais em cada ano (povoamentos florestais, matos e terrenos agrícolas), em milhares de
               hectares. Mil hectares são 10 quilómetros quadrados.
             </Info>
           </TituloSeccao>
@@ -140,30 +137,29 @@ export default function Incendios() {
             </svg>
             <figcaption className="ic-legenda">
               <span><i className="ic-chave-area" aria-hidden="true" />Área ardida, em milhares de hectares (os quatro maiores anos com o valor)</span>
-              <span><i className="ic-chave-n" aria-hidden="true" />Em baixo, invertido: o número de incêndios (o máximo, {numero(maxN, 1)} mil, foi em {[...nPorAno].find(([, v]) => v === maxN)?.[0]})</span>
+              <span><i className="ic-chave-n" aria-hidden="true" />Em baixo, em escala invertida: número de incêndios (o máximo, {numero(maxN, 1)} mil, foi em {[...nPorAno].find(([, v]) => v === maxN)?.[0]})</span>
             </figcaption>
           </figure>
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-analise">
           <TituloSeccao id="ic-analise">
-            O que os números dizem
-            <Info sobre="esta análise">Frases escritas automaticamente a partir dos valores publicados pelo INE, sempre com as mesmas regras.</Info>
+            Principais resultados
+            <Info sobre="esta análise">Textos gerados automaticamente a partir dos valores publicados pelo INE, sempre com as mesmas regras.</Info>
           </TituloSeccao>
           <Analise itens={analiseIncendios(anos, nPorAno, distritos)} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-ultimo">
-          <TituloSeccao id="ic-ultimo" ler={<>Cada círculo é um distrito e a área é o que lá ardeu nesse ano. A escala é a mesma em todos os anos, por isso pode comparar um ano com outro. Escolha o ano nos círculos de cima ou carregue em tocar.</>}>Onde ardeu em cada ano</TituloSeccao>
+          <TituloSeccao id="ic-ultimo" ler={<>Cada círculo é um distrito e a sua dimensão é proporcional à área ardida nesse ano. A escala é a mesma em todos os anos. Escolha o ano na linha ou use o botão para ver a evolução.</>}>Área ardida por distrito em cada ano</TituloSeccao>
           <MapaFogo anos={anos.filter((a) => distritos.some((d) => d.valores[a.ano] !== undefined))} distritos={fogo} vista={VISTA_CONTINENTE} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="ic-mapa">
           <TituloSeccao id="ic-mapa">
-            Distrito a distrito, ano a ano
-            <Info sobre="a grelha dos distritos"><Ler>Cada linha é um distrito, de norte a sul, e cada coluna um ano. Quanto mais escuro o quadrado, mais ardeu. Uma coluna toda escura é um ano mau em todo o país.</Ler>Cada quadrado é a área ardida num distrito num ano, de norte (em cima) a sul. O valor de cada distrito é a soma dos seus
-              concelhos publicada pelo INE, apresentada nos anos em que confere com o total do continente. Passe ou toque num quadrado
-              para ver o valor.
+            Área ardida por distrito e ano
+            <Info sobre="a grelha dos distritos"><Ler>Cada linha é um distrito, de norte a sul, e cada coluna um ano. Quanto mais escuro o quadrado, maior a área ardida.</Ler>Cada quadrado é a área ardida num distrito num ano, de norte (em cima) a sul. O valor de cada distrito é a soma dos seus
+              concelhos publicada pelo INE, apresentada nos anos em que confere com o total do continente. Passe o rato ou toque num quadrado para ver o valor.
             </Info>
           </TituloSeccao>
           <div className="ic-grelha-caixa" tabIndex={0} role="region" aria-label="Grelha da área ardida por distrito e por ano (desliza na horizontal)">

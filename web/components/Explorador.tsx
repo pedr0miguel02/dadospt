@@ -678,14 +678,14 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
   const gerarImagem = () => {
     const notasImg: string[] = [];
     if (prep.agregada && prep.metodo) notasImg.push(`Valores ${NOMES_FREQ_PLURAL[freqEfetiva]} calculados a partir dos valores ${NOMES_FREQ_PLURAL[prep.origem]} publicados (${DESCRICAO_AGREGACAO[prep.metodo]}).`);
-    if ((mostrada.fonte.citacao ?? "").includes("somado por nós")) notasImg.push("Total somado pelo Lusómetro a partir dos valores publicados por unidade.");
+    if ((mostrada.fonte.citacao ?? "").includes("total calculado pelo Lusómetro")) notasImg.push("Total somado pelo Lusómetro a partir dos valores publicados por unidade.");
     if (mostrada.ajustada) notasImg.push("Série ajustada de sazonalidade.");
     // Atribuição exigida pelas condições de reutilização da Euribor (ver lib/licencas.ts).
     if (mostrada.id.startsWith("zona-euro.juros.euribor")) notasImg.push("Euribor® é uma marca registada do EMMI; só para fins não comerciais.");
     if (temProvisorio) notasImg.push(tipo === "barras" ? "Barras mais claras: valores provisórios." : "Tracejado: valores provisórios.");
     if (temEstimativa && tipo === "linhas") notasImg.push("Círculos vazios: estimativas da fonte.");
     const quebrasT = principal.quebras.map((q) => inicio(q, principal.freq));
-    if (quebrasT.some((t) => t >= alcance[0] && t <= alcance[1])) notasImg.push("Linha a pontilhado: a fonte mudou o método e os valores de antes e de depois não se comparam diretamente.");
+    if (quebrasT.some((t) => t >= alcance[0] && t <= alcance[1])) notasImg.push("Linha a pontilhado: a fonte mudou o método e os valores anteriores e posteriores não são diretamente comparáveis.");
     const nome = (e: string) => ENTIDADE_LONGA[e] ?? e;
     return desenharImagem({
       titulo: tituloImagem,
@@ -1073,8 +1073,7 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
           {semTotal && (
             <p>
               A linha do total não aparece enquanto houver partes escolhidas
-              ({vista.grupos.filter((g) => g.parteDoTotal).map((g) => g.titulo.toLowerCase()).join(", ")}), para não se misturar com elas;
-              volta ao tirá-las do gráfico.
+              ({vista.grupos.filter((g) => g.parteDoTotal).map((g) => g.titulo.toLowerCase()).join(", ")}), para não se misturar com elas. Volta a aparecer quando as retirar do gráfico.
             </p>
           )}
           {semFrequencia.length > 0 && (
@@ -1085,9 +1084,9 @@ export function Explorador({ vistas: vistasGuardadas, eventos, endereco = true, 
           {temEstimativa && <p>{tipo === "linhas" ? "Círculos vazios" : "Na tabela, «e»"}: valores que a fonte só publica como estimativa.</p>}
           {principal.quebras.length > 0 && (
             <p>
-              Linha vertical a pontilhado: quebra de série. A fonte mudou o método em{" "}
-              {principal.quebras.map((q) => periodoCurto(q, principal.freq)).join(", ").replace(/, ([^,]*)$/, " e $1")}, e os
-              valores de antes e de depois não se comparam diretamente.
+              Linha vertical a pontilhado: quebra de série. Mudança de método na fonte:{" "}
+              {principal.quebras.map((q) => periodoCurto(q, principal.freq)).join(", ").replace(/, ([^,]*)$/, " e $1")}. Os
+              valores anteriores e posteriores não são diretamente comparáveis.
             </p>
           )}
           {outrasFontes.length > 0 && <p>Comparações: {outrasFontes.join(", ")}.</p>}

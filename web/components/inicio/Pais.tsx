@@ -34,7 +34,7 @@ function frase(m: MedidaMapa, nome: string, valor: string): [string, string, str
   }
 }
 
-export function Pais({ medidas, codigos, slugs }: { medidas: MedidaMapa[]; codigos: string[]; slugs: string[] }) {
+export function Pais({ medidas, codigos, slugs, nomes }: { medidas: MedidaMapa[]; codigos: string[]; slugs: string[]; nomes: string[] }) {
   const [geo, setGeo] = useState<Geometria | null>(null);
   const [k, setK] = useState(0);
   const [modo, setModo] = useState("agulhas");
@@ -64,9 +64,8 @@ export function Pais({ medidas, codigos, slugs }: { medidas: MedidaMapa[]; codig
     const l = codigos.flatMap((codigo, i) => (m.valores[i] === null ? [] : [{ codigo, valor: m.valores[i] as number }]));
     return { porValor: [...l].sort((a, b) => b.valor - a.valor), valores: new Map(l.map((x) => [x.codigo, x.valor])), porCodigo: classesMapa(l).porCodigo };
   }, [m, codigos]);
-  const nomes = useMemo(() => new Map((geo?.formas ?? []).map((f) => [f.codigo, f.nome])), [geo]);
   const abrir = useCallback((c: string) => { const i = codigos.indexOf(c); if (i >= 0) router.push(`/concelhos/${slugs[i]}`); }, [codigos, slugs, router]);
-  const nomeDe = (c: string) => nomes.get(c) ?? slugs[codigos.indexOf(c)].split("-").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+  const nomeDe = (c: string) => nomes[codigos.indexOf(c)];
   const alto = porValor[0], baixo = porValor[porValor.length - 1];
   const [antes, valor, depois] = frase(m, nomeDe(alto.codigo), dizer(alto.valor));
 
@@ -74,8 +73,8 @@ export function Pais({ medidas, codigos, slugs }: { medidas: MedidaMapa[]; codig
     <div className="inicio-duas" ref={raiz} onPointerDown={() => setParado(true)}>
       <div className="pais-texto">
         <div className="pais-frase" key={m.slug}>
-          <h2 id="pais">{antes} <b>{valor}</b>{depois && ` ${depois}`}<Info rotulo="Como se lê este gráfico"><Ler>Cada agulha é um concelho: quanto mais alta e mais escura, maior é o valor. Escolha outro assunto nos botões, ou veja o mesmo num mapa pintado, e toque num concelho para saber o número dele.</Ler></Info></h2>
-          <p><Link href={`/indicadores/${m.slug}`}>{m.nome}</Link>, {m.periodo}. Do outro lado está {nomeDe(baixo.codigo)}, com {dizer(baixo.valor)}. Fonte: {m.fonte}.</p>
+          <h2 id="pais">{antes} <b>{valor}</b>{depois && ` ${depois}`}<Info rotulo="Como se lê este gráfico"><Ler>Cada agulha é um concelho: quanto mais alta e mais escura, maior o valor. Os botões permitem escolher outro indicador ou ver os dados num mapa. Toque num concelho para ver o valor.</Ler></Info></h2>
+          <p><Link href={`/indicadores/${m.slug}`}>{m.nome}</Link>, {m.periodo}. No extremo oposto está {nomeDe(baixo.codigo)}, com {dizer(baixo.valor)}. Fonte: {m.fonte}.</p>
         </div>
         <div className="pais-escolha" role="group" aria-label="O que o mapa mostra">
           {medidas.map((x, i) => <button key={x.slug} type="button" aria-pressed={i === k} data-anda={(i === k && anda) || undefined} onClick={() => { setK(i); setParado(true); }}>{x.curto}</button>)}

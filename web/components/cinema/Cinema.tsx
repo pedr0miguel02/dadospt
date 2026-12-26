@@ -52,7 +52,7 @@ function Sala({ d, k, setK }: { d: DadosCinema; k: number; setK: (k: number) => 
   const troços = e.reduce<number[][]>((l, v, i) => { if (v === null) l.push([]); else l[l.length - 1].push(i); return l; }, [[]]).filter((t) => t.length > 1);
   return (
     <section aria-labelledby="cin-sala">
-      <TituloSeccao id="cin-sala">{`A sala do país, de ${anos[0]} a ${anos[anos.length - 1]}`}<Info sobre="esta sala"><Ler>Cada cadeira vale cem mil bilhetes vendidos num ano. A sala tem as cadeiras do ano com mais espectadores. Não há dados de 1957.</Ler></Info></TituloSeccao>
+      <TituloSeccao id="cin-sala">{`Espectadores de cinema, de ${anos[0]} a ${anos[anos.length - 1]}`}<Info sobre="esta sala"><Ler>Cada cadeira representa cem mil bilhetes vendidos num ano. O número total de cadeiras corresponde ao ano com mais espectadores. Não há dados de 1957.</Ler></Info></TituloSeccao>
       <div ref={caixa} className="cin-sala">
         <svg data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Espectadores de cinema em ${anos[k]}`}>
           <defs><linearGradient id="cin-luz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff6dc" stopOpacity="0.3" /><stop offset="1" stopColor="#fff6dc" stopOpacity="0" /></linearGradient></defs>
@@ -68,9 +68,9 @@ function Sala({ d, k, setK }: { d: DadosCinema; k: number; setK: (k: number) => 
           <g transform={`translate(0 ${topoS})`}>{lugares.map((l, i) => <path key={i} className={i < cheias ? "cheia" : "vaga"} style={{ transitionDelay: `${(i % 36) * 6}ms` }} d={`M${(l.x - l.s / 2).toFixed(1)} ${(l.y + l.s * 0.9).toFixed(1)}v${(-l.s * 0.55).toFixed(1)}a${(l.s * 0.34).toFixed(1)} ${(l.s * 0.34).toFixed(1)} 0 0 1 ${(l.s * 0.34).toFixed(1)} ${(-l.s * 0.34).toFixed(1)}h${(l.s * 0.32).toFixed(1)}a${(l.s * 0.34).toFixed(1)} ${(l.s * 0.34).toFixed(1)} 0 0 1 ${(l.s * 0.34).toFixed(1)} ${(l.s * 0.34).toFixed(1)}v${(l.s * 0.55).toFixed(1)}z`} />)}</g>
         </svg>
         <div className="cin-tempo" data-sem-imagem>
-          <button type="button" onClick={() => { if (anda) setAnda(false); else { if (k >= anos.length - 1) setK(0); setAnda(true); } }} aria-label={anda ? "Parar" : "Ver o tempo correr"}>{anda ? <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1" /><rect x="11.4" y="4" width="3.6" height="12" rx="1" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6v12.8L16.4 10z" /></svg>}</button>
+          <button type="button" onClick={() => { if (anda) setAnda(false); else { if (k >= anos.length - 1) setK(0); setAnda(true); } }} aria-label={anda ? "Parar" : "Ver a evolução"}>{anda ? <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.6" height="12" rx="1" /><rect x="11.4" y="4" width="3.6" height="12" rx="1" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6v12.8L16.4 10z" /></svg>}</button>
           <input type="range" min={0} max={anos.length - 1} value={k} onChange={(ev) => { setAnda(false); setK(Number(ev.target.value)); }} aria-label="Ano" aria-valuetext={String(anos[k])} style={{ "--p": `${(k / (anos.length - 1)) * 100}%` } as React.CSSProperties} />
-          <p>Uma cadeira, cem mil bilhetes</p>
+          <p>Uma cadeira representa cem mil bilhetes</p>
         </div>
       </div>
     </section>
@@ -84,14 +84,14 @@ function Contas({ d, k, setK }: { d: DadosCinema; k: number; setK: (k: number) =
   ], W = 300, A = 120, x = (i: number) => 4 + (i / (a.length - 1)) * (W - 8);
   return (
     <section aria-labelledby="cin-contas">
-      <TituloSeccao id="cin-contas">{`Salas, sessões e receitas, em ${a[k]}`}<Info sobre="estas séries"><Ler>Cada gráfico tem a sua escala: servem para ver se cada número sobe ou desce, e não para os comparar entre si.</Ler>Um recinto pode ter vários ecrãs, que o INE só conta desde 1999. As receitas são o dinheiro dos bilhetes em euros de cada ano, sem descontar a subida dos preços. Faltam dados de parte dos anos 70.</Info></TituloSeccao>
+      <TituloSeccao id="cin-contas">{`Salas, sessões e receitas, em ${a[k]}`}<Info sobre="estas séries"><Ler>Cada gráfico tem a sua escala e mostra a evolução de um valor. Os gráficos não são comparáveis entre si.</Ler>Um recinto pode ter vários ecrãs, que o INE só conta desde 1999. As receitas são o valor dos bilhetes em euros de cada ano, sem ajuste à inflação. Faltam dados de parte dos anos 70.</Info></TituloSeccao>
       <div className="cin-contas">
         {l.map((s) => {
           const max = Math.max(...s.v.map((v) => v ?? 0)), y = (v: number) => 6 + (1 - v / max) * (A - 6), t = s.v.reduce<number[][]>((z, v, i) => { if (v === null) z.push([]); else z[z.length - 1].push(i); return z; }, [[]]).filter((z) => z.length);
           return (
             <figure key={s.nome} style={{ color: s.cor }}>
               <figcaption>{s.nome}<b>{s.v[k] === null ? "sem dados" : <Rolo texto={s.f(s.v[k]!)} sempre />}</b></figcaption>
-              <svg data-denso viewBox={`0 0 ${W} ${A + 18}`} role="group" aria-label={`${s.nome}, ano a ano`}>
+              <svg data-denso viewBox={`0 0 ${W} ${A + 18}`} role="group" aria-label={`${s.nome}, por ano`}>
                 {t.map((z, i) => <g key={i}><path className="fundo" d={`M${x(z[0])} ${A}${z.map((j) => `L${x(j).toFixed(1)} ${y(s.v[j]!).toFixed(1)}`).join("")}L${x(z[z.length - 1])} ${A}Z`} /><path className="traco" d={`M${z.map((j) => `${x(j).toFixed(1)} ${y(s.v[j]!).toFixed(1)}`).join("L")}`} /></g>)}
                 <line className="chao" x1={0} x2={W} y1={A} y2={A} />{s.v[k] !== null && <><line className="fio" x1={x(k)} x2={x(k)} y1={0} y2={A} /><circle cx={x(k)} cy={y(s.v[k]!)} r={5} /></>}
                 <text x={2} y={A + 14}>{a[0]}</text><text x={W - 2} y={A + 14} textAnchor="end">{a[a.length - 1]}</text>
@@ -109,7 +109,7 @@ function Fitas({ d }: { d: DadosCinema }) {
   const [medida, setMedida] = useState<"espectadores" | "sessoes" | "receitas">("espectadores"), [ano, setAno] = useState(d.origem.anos.length - 1), [so, setSo] = useState<string | null>(null), [caixa, W] = useLargura<HTMLDivElement>(1180), O = d.origem, s = O[medida], f = (v: number) => (medida === "receitas" ? `${n1(v / 1e6)} milhões de euros` : medida === "sessoes" ? `${n0(v)} sessões` : `${n0(v)} espectadores`);
   return (
     <section aria-labelledby="cin-fitas">
-      <TituloSeccao id="cin-fitas">{`De onde são os filmes: ${{ espectadores: "quem os foi ver", sessoes: "as sessões", receitas: "o dinheiro dos bilhetes" }[medida]}`}<Info sobre="a origem dos filmes"><Ler>A roda é o ano escolhido e cada fatia é a origem dos filmes: quanto maior, mais bilhetes. Por baixo, cada fita de cinema é um ano, com as mesmas cores, para comparar os anos de seguida.</Ler>Cada fita é um ano e cada fotograma tem a largura da parte que coube aos filmes dessa origem. Uma coprodução é um filme feito por empresas de mais do que um país; o INE junta-as à parte e não diz em quais entrou Portugal.</Info></TituloSeccao>
+      <TituloSeccao id="cin-fitas">{`${{ espectadores: "Espectadores", sessoes: "Sessões", receitas: "Receitas" }[medida]} por país de origem dos filmes`}<Info sobre="a origem dos filmes"><Ler>O círculo mostra o ano escolhido e cada fatia é uma origem dos filmes: quanto maior, mais bilhetes. Por baixo, cada faixa é um ano, com as mesmas cores.</Ler>Em cada faixa, a largura de cada cor é a percentagem dos filmes dessa origem. Uma coprodução é um filme feito por empresas de mais do que um país; o INE contabiliza‑as em separado e não indica em quais participou Portugal.</Info></TituloSeccao>
       <div className="cin-comandos"><div data-sem-imagem><Seletor legenda="Medir por" valor={medida} onMudar={(v) => setMedida(v as typeof medida)} opcoes={[{ valor: "espectadores", rotulo: "Espectadores" }, { valor: "sessoes", rotulo: "Sessões" }, { valor: "receitas", rotulo: "Receitas" }]} /></div></div>
       <div className="cin-bobine">
         <Circular altura={420} miolo={0.16} escolhida={so} aoEscolher={setSo} percentagem={(v) => `${n1(v * 100)}\u00a0%`} rotulo={`A origem dos filmes em ${O.anos[ano]}: ${ORIGENS.map((o) => `${o.nome}, ${n1((parteDe(s, o.id, ano) / (s.T[ano] ?? 1)) * 100)} %`).join("; ")}`}
@@ -143,7 +143,7 @@ function Regioes({ d }: { d: DadosCinema }) {
   const oc = R.ocupacao[r]?.[u] ?? null, lista = Object.entries(R.nomes).filter(([k]) => k !== "PT").sort((a, b) => a[1].localeCompare(b[1], "pt"));
   return (
     <section aria-labelledby="cin-regioes">
-      <TituloSeccao id="cin-regioes">{`${M.titulo}, em ${ano}`}<Info sobre="as regiões"><Ler>Quanto mais escura a região, mais vezes cada pessoa foi ao cinema. A sala tem cem cadeiras e as cheias são os lugares ocupados numa sessão média. No relógio, cada volta é um ano e cada fatia um mês: mais escuro, mais bilhetes.</Ler>São as 26 regiões com que o INE divide o país (NUTS III). As idas por habitante dividem os bilhetes vendidos na região por quem lá mora: uma região sem salas perto manda espectadores para as outras. Nas regiões com poucas salas, uma sessão a mais ou a menos muda muito os números.</Info></TituloSeccao>
+      <TituloSeccao id="cin-regioes">{`${M.titulo}, em ${ano}`}<Info sobre="as regiões"><Ler>Quanto mais escura a região, maior o número de idas ao cinema por habitante. A sala tem cem cadeiras e as preenchidas são os lugares ocupados numa sessão média. No gráfico circular, cada volta é um ano e cada fatia é um mês: quanto mais escura, mais bilhetes.</Ler>São as 26 regiões com que o INE divide o país (NUTS III). As idas por habitante são os bilhetes vendidos na região a dividir pela população residente. Os residentes de regiões com poucas salas podem ir ao cinema noutras regiões. Nas regiões com poucas salas, pequenas variações alteram muito os valores.</Info></TituloSeccao>
       <div className="cin-comandos" data-sem-imagem><Seletor legenda="Mostrar" valor={m} onMudar={(v) => setM(v as Medida)} opcoes={MEDIDAS.map((x) => ({ valor: x.id, rotulo: x.rotulo }))} /><label className="cin-escolha"><span>Região</span><select value={r} onChange={(e) => setR(e.target.value)}>{lista.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label></div>
       <div className="cin-duas">
         <MapaValores nivel="nuts3" valores={Object.fromEntries(Object.keys(R.nomes).filter((k) => k !== "PT").map((k) => [k, s[k]?.[u] ?? null]))} classe={(k) => { const v = s[k]?.[u]; return v == null ? undefined : M.limites.filter((l) => v >= l).length; }} rotulo={`${M.titulo} em cada região, em ${ano}`} escolhido={r} aoEscolher={setR} dica={(_, v) => (v === null ? "Sem valor publicado" : M.dica(v))}

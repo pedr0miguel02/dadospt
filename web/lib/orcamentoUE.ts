@@ -25,16 +25,16 @@ export function analiseOrcamentoUE(d: OrcamentoUE): Achado[] {
   const x = d.anos[ano], pt = x.PT;
   const r: Achado[] = [];
   const s = saldo(pt, false);
-  r.push({ destaque: `${s >= 0 ? "+" : "−"}${milhoes(s)}`, texto: `Em ${ano}, Portugal **recebeu ${milhoes(pt.r)}** do orçamento da União e **entregou ${milhoes(pt.p)}**. ${pt.n ? `À parte, vieram mais ${milhoes(pt.n)} do NextGenerationEU, que financia o PRR.` : ""}` });
+  r.push({ destaque: `${s >= 0 ? "+" : "−"}${milhoes(s)}`, texto: `Em ${ano}, Portugal **recebeu ${milhoes(pt.r)}** do orçamento da União e **entregou ${milhoes(pt.p)}**. ${pt.n ? `Recebeu também ${milhoes(pt.n)} do NextGenerationEU, que financia o PRR.` : ""}` });
   const recebem = Object.entries(x).filter(([, v]) => saldo(v, false) > 0).sort((a, b) => saldo(b[1], false) - saldo(a[1], false));
   const peso = Object.entries(x).sort((a, b) => saldo(b[1], false) / b[1].y - saldo(a[1], false) / a[1].y);
   const [k1, k2] = [recebem.findIndex(([c]) => c === "PT") + 1, peso.findIndex(([c]) => c === "PT") + 1];
-  if (k1 > 0) r.push({ destaque: `${k1}.º`, texto: `É o **${k1}.º país que mais recebe em euros**, já descontado o que paga, e o ${k2}.º quando se olha para o peso no rendimento nacional: ${((s / pt.y) * 100).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %.` });
+  if (k1 > 0) r.push({ destaque: `${k1}.º`, texto: `É o **${k1}.º país com o saldo mais alto em euros** (recebido menos pago) e o ${k2}.º em percentagem do rendimento nacional: ${((s / pt.y) * 100).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %.` });
   const pior = anos.map((a) => [a, saldo(d.anos[a].PT, false)] as const).sort((a, b) => a[1] - b[1])[0];
   const melhor = anos.map((a) => [a, saldo(d.anos[a].PT, false)] as const).sort((a, b) => b[1] - a[1])[0];
-  r.push({ destaque: melhor[0], texto: `Desde ${anos[0]}, Portugal recebeu sempre mais do que pagou. O melhor ano foi **${melhor[0]}** (${milhoes(melhor[1])}) e o de menor saldo **${pior[0]}** (${milhoes(pior[1])}).` });
+  r.push({ destaque: melhor[0], texto: `Desde ${anos[0]}, Portugal recebeu sempre mais do que pagou. O ano com o saldo mais alto foi **${melhor[0]}** (${milhoes(melhor[1])}) e o ano com o saldo mais baixo foi **${pior[0]}** (${milhoes(pior[1])}).` });
   const topo = Object.entries(x).sort((a, b) => saldo(a[1], false) - saldo(b[1], false));
-  r.push({ destaque: milhoes(saldo(topo[0][1], false)), texto: `${pais(topo[0][0]).sujeito.replace(/^./, (c) => c.toUpperCase())} é quem mais paga acima do que recebe: **${milhoes(saldo(topo[0][1], false))}** em ${ano}. ${topo.slice(1, 4).length ? `Seguem-se ${lista(topo.slice(1, 4).map(([c]) => pais(c).sujeito))}.` : ""}` });
+  r.push({ destaque: milhoes(saldo(topo[0][1], false)), texto: `${pais(topo[0][0]).sujeito.replace(/^./, (c) => c.toUpperCase())} é o país com o saldo mais negativo: **${milhoes(saldo(topo[0][1], false))}** em ${ano}. ${topo.slice(1, 4).length ? `Seguem-se ${lista(topo.slice(1, 4).map(([c]) => pais(c).sujeito))}.` : ""}` });
   const antes = String(Number(ano) - 10);
   if (d.anos[antes]) {
     const passou = Object.keys(x).filter((c) => d.anos[antes][c] && saldo(d.anos[antes][c], false) > 0 && saldo(x[c], false) < 0);

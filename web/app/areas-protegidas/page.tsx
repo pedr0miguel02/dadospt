@@ -22,8 +22,8 @@ import "../parlamento/parlamento.css";
 import "./areas.css";
 
 export const metadata: Metadata = {
-  title: "As áreas protegidas de Portugal: parques, reservas e monumentos naturais",
-  description: "O registo do parque nacional, dos parques e reservas naturais, das paisagens protegidas e dos monumentos naturais de Portugal, com o mapa, o terreno em três dimensões, o que ardeu em cada ano e os animais que lá vivem.",
+  title: "Áreas protegidas de Portugal: parques, reservas e monumentos naturais",
+  description: "Parque nacional, parques e reservas naturais, paisagens protegidas e monumentos naturais de Portugal, com mapa, terreno em três dimensões, área ardida em cada ano e espécies.",
   alternates: { canonical: "/areas-protegidas" },
 };
 
@@ -43,16 +43,14 @@ export default async function PaginaAreasProtegidas() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="areas-protegidas" tamanho={72} classe="tema-icone" />
-          <h1>As áreas protegidas de Portugal</h1>
-          <p className="tema-resumo">
-            O parque nacional, os parques e as reservas naturais, as paisagens protegidas e os monumentos naturais: onde ficam, como é o terreno, o que lá vive e o que lá ardeu.
-            <Info sobre="estes dados">Os limites do continente são os da Rede Nacional de Áreas Protegidas, publicados pelo Instituto da Conservação da Natureza e das Florestas; os da Madeira, os do registo do Instituto das Florestas e Conservação da Natureza da região. As percentagens por concelho e o que ardeu em cada área são contas feitas aqui com esses limites. Lido a {dataLonga(x.atualizado.slice(0, 10))}.</Info>
+          <h1>Áreas protegidas</h1>
+          <p className="tema-resumo">Localização, terreno, espécies e área ardida do parque nacional, dos parques e reservas naturais, das paisagens protegidas e dos monumentos naturais. <Info sobre="estes dados">Os limites do continente são os da Rede Nacional de Áreas Protegidas, publicados pelo Instituto da Conservação da Natureza e das Florestas; os da Madeira, os do registo do Instituto das Florestas e Conservação da Natureza da região. As percentagens por concelho e a área ardida são calculadas pelo Lusómetro com esses limites. Lido a {dataLonga(x.atualizado.slice(0, 10))}.</Info>
           </p>
         </header>
         <Formas d={x} ilhas={relevo.ilhas} />
-        <AreasProtegidas d={d} ilhas={relevo.ilhas.map(({ id, nome, caixa }) => ({ id, nome, caixa }))} lugares={lugares} frases={<section aria-labelledby="ap-frases"><TituloSeccao id="ap-frases">O que os números mostram</TituloSeccao><Analise itens={analiseAreas(x, nomes)} /></section>} />
+        <AreasProtegidas d={d} ilhas={relevo.ilhas.map(({ id, nome, caixa }) => ({ id, nome, caixa }))} lugares={lugares} frases={<section aria-labelledby="ap-frases"><TituloSeccao id="ap-frases">Principais resultados</TituloSeccao><Analise itens={analiseAreas(x, nomes)} /></section>} />
         <p className="parlamento-nota nota-fim">
-          Fontes: Instituto da Conservação da Natureza e das Florestas, <a href="https://dados.gov.pt/datasets/rede-nacional-de-areas-protegidas-rnap">Rede Nacional de Áreas Protegidas</a>, áreas ardidas e espécies da Diretiva Habitats; Instituto das Florestas e Conservação da Natureza, <a href="https://dados.gov.pt/datasets/areas-classificadas-da-regiao-autonoma-da-madeira">áreas classificadas da Madeira</a>; Diário da República, para os parques de ilha dos Açores; Direção-Geral do Território e modelo de altitudes Copernicus (© DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, União Europeia e ESA), para o terreno. O relevo do país está <Link href="/relevo">noutra página</Link>, e os incêndios <Link href="/incendios">também</Link>.
+          Fontes: Instituto da Conservação da Natureza e das Florestas, <a href="https://dados.gov.pt/datasets/rede-nacional-de-areas-protegidas-rnap">Rede Nacional de Áreas Protegidas</a>, áreas ardidas e espécies da Diretiva Habitats; Instituto das Florestas e Conservação da Natureza, <a href="https://dados.gov.pt/datasets/areas-classificadas-da-regiao-autonoma-da-madeira">áreas classificadas da Madeira</a>; Diário da República, para os parques de ilha dos Açores; Direção-Geral do Território e modelo de altitudes Copernicus (© DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, União Europeia e ESA), para o terreno. O relevo do país está disponível <Link href="/relevo">na respetiva página</Link>, e os incêndios <Link href="/incendios">também</Link>.
         </p>
       </div>
     </Pagina>

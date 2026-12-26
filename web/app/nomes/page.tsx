@@ -23,8 +23,8 @@ import "../parlamento/parlamento.css";
 import "./nomes.css";
 
 export const metadata: Metadata = {
-  title: "Os nomes dos portugueses: quantos bebés receberam cada nome",
-  description: "Escreva um nome e veja quantos bebés o receberam, os nomes mais dados em cada ano, os que só um bebé tem e os que o registo civil não admitia.",
+  title: "Nomes dos bebés em Portugal: registos de cada nome",
+  description: "Número de bebés registados com cada nome, nomes mais registados em cada ano, nomes registados uma só vez e nomes não admitidos pelo registo civil.",
   alternates: { canonical: "/nomes" },
 };
 
@@ -42,10 +42,8 @@ export default function PaginaNomes() {
         </div>
         <header className="tema-cabeca">
           <IconeTema tema="nomes" tamanho={72} classe="tema-icone" />
-          <h1>Os nomes dos bebés</h1>
-          <p className="tema-resumo">
-            Quantos bebés receberam cada nome, segundo o Instituto dos Registos e do Notariado, onde são todos registados.
-            <Info sobre="estes dados">Os nomes são os do Instituto dos Registos e do Notariado, que publicou a lista completa de {d.ano}, os vinte primeiros de cada ano até 2023 e, para 2024, 2025 e 2026, apenas os dez primeiros, ainda provisórios. A lista dos nomes já registados em Portugal é de junho de 2021 e a dos não admitidos é do fim de 2016. Os documentos que já não estão no sítio do Instituto foram lidos no Arquivo.pt, o arquivo da Internet portuguesa da Fundação para a Ciência e a Tecnologia.</Info>
+          <h1>Nomes dos bebés</h1>
+          <p className="tema-resumo">Número de bebés registados com cada nome próprio, segundo o Instituto dos Registos e do Notariado. <Info sobre="estes dados">Os nomes são os do Instituto dos Registos e do Notariado, que publicou a lista completa de {d.ano}, os vinte primeiros de cada ano até 2023 e, para 2024, 2025 e 2026, apenas os dez primeiros, ainda provisórios. A lista dos nomes já registados em Portugal é de junho de 2021 e a dos não admitidos é do fim de 2016. Os documentos que já não estão na página do Instituto foram consultados no Arquivo.pt, o arquivo da Internet portuguesa da Fundação para a Ciência e a Tecnologia.</Info>
           </p>
         </header>
         <Estendal topo={d.topo} recente={d.recente} />
@@ -55,7 +53,7 @@ export default function PaginaNomes() {
         <Alfabeto letras={letrasDe(d)} ano={d.ano} />
         <Unicos ano={d.ano} fitas={[0, 1, 2, 3].map((i) => raros.slice(i * porFita, (i + 1) * porFita))} unicos={d.f.filter((x) => x[1] === 1).length + d.m.filter((x) => x[1] === 1).length} nomes={d.f.length + d.m.length} />
         <Recusados nomes={nomes} total={d.recusados.n.length} voltaram={d.recusados.n.filter((n) => hoje.has(chave(n))).length} />
-        <section aria-labelledby="nom-frases"><TituloSeccao id="nom-frases" fonte="Instituto dos Registos e do Notariado">O que os números mostram</TituloSeccao><Analise itens={analiseNomes(d)} /></section>
+        <section aria-labelledby="nom-frases"><TituloSeccao id="nom-frases" fonte="Instituto dos Registos e do Notariado">Principais resultados</TituloSeccao><Analise itens={analiseNomes(d)} /></section>
         <p className="parlamento-nota nota-fim">
           Fontes: Instituto dos Registos e do Notariado, <a href="https://dados.justica.gov.pt/dataset/nomesfeminino">nomes de rapariga</a> e <a href="https://dados.justica.gov.pt/dataset/nomesmasculino">nomes de rapaz</a> registados em cada ano, <a href="https://irn.justica.gov.pt/Portals/33/Regras%20Nome%20Proprio/Lista%20Nomes%20Pr%C3%B3prios.pdf">lista de nomes próprios</a> e vocábulos admitidos e não admitidos; <a href="https://arquivo.pt">Arquivo.pt</a>, da Fundação para a Ciência e a Tecnologia.
         </p>

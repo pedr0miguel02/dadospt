@@ -33,21 +33,21 @@ export function Mundo({ mapa, anos, atual, inicial, fonte }: { mapa: MapaMundoON
       <div className="ou-mundo-texto">
         <h1 data-sem-imagem="">Portugal na ONU</h1>
         <p className="ou-lema" data-sem-imagem="">Portugal entrou nas Nações Unidas a 14 de dezembro de 1955.</p>
-        <TituloSeccao id="quem-vota" ler={<>O mapa é o mundo visto do Polo Norte. Quanto mais escuro o país, mais vezes votou como Portugal nesse ano. Arraste para o rodar e mova a barra para ver outros anos.</>}>Quem vota como Portugal</TituloSeccao>
-        <p className="ou-como">Na Assembleia Geral, cada país tem um voto. Quanto mais escuro no mapa, mais vezes votou como Portugal.<Info sobre="este mapa">Conta as resoluções da Assembleia Geral adotadas por votação registada em que os dois países votaram: a favor, contra ou abstenção. As que passam por consenso, que são a maioria, não têm votos e não entram. O mapa vai do Polo Norte até aos 60 graus sul e tem as fronteiras de hoje.</Info></p>
+        <TituloSeccao id="quem-vota" ler={<>O mapa é o mundo visto do Polo Norte. Quanto mais escuro o país, maior a percentagem de votos iguais aos de Portugal nesse ano. Arraste para rodar o mapa e mova a barra para mudar o ano.</>}>Votos iguais aos de Portugal</TituloSeccao>
+        <p className="ou-como">Na Assembleia Geral, cada país tem um voto. Quanto mais escuro o país no mapa, maior a percentagem de votos iguais aos de Portugal.<Info sobre="este mapa">Conta as resoluções da Assembleia Geral adotadas por votação registada em que os dois países votaram: a favor, contra ou abstenção. As adotadas por consenso, que são a maioria, não têm votos registados e não estão incluídas. O mapa abrange do Polo Norte aos 60 graus sul e tem as fronteiras atuais.</Info></p>
         <div className="ou-ano" aria-live={anda ? "off" : "polite"}><b>{ano}</b>
-          {x && quem ? <p><strong>{nomeNoAno(quem, ano)}</strong> votou como Portugal em {x[0]} das {x[1]} votações em que participaram os dois.</p> : quem && !x ? <p><strong>{nomeNoAno(quem, ano)}</strong> {eraMembro(quem, ano) ? "não votou ao lado de Portugal neste ano." : "ainda não era membro da ONU."}</p> : mais.length > 0 && <p>Portugal votou como {doPais(mais[0][0], ano)} em {Math.round(mais[0][1])} % das votações e como {doPais(menos[0][0], ano)} em {Math.round(menos[0][1])} %.</p>}
+          {x && quem ? <p><strong>{nomeNoAno(quem, ano)}</strong> votou como Portugal em {x[0]} das {x[1]} votações em que participaram os dois.</p> : quem && !x ? <p><strong>{nomeNoAno(quem, ano)}</strong> {eraMembro(quem, ano) ? "não teve votações em comum com Portugal neste ano." : "ainda não era membro da ONU."}</p> : mais.length > 0 && <p>Portugal votou como {doPais(mais[0][0], ano)} em {Math.round(mais[0][1])} % das votações e como {doPais(menos[0][0], ano)} em {Math.round(menos[0][1])} %.</p>}
         </div>
         <div className="ou-filas"><Fila nome="Mais vezes igual" l={mais} /><Fila nome="Menos vezes igual" l={menos} /></div>
         <div className="ou-tempo" data-sem-imagem="">
-          <button type="button" onClick={() => { pedir(); if (anda) { setAnda(false); return; } if (k >= anos.length - 1) setK(0); setAnda(true); }} aria-label={anda ? "Parar" : "Ver ano a ano"}><svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.7-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z" />}</svg></button>
+          <button type="button" onClick={() => { pedir(); if (anda) { setAnda(false); return; } if (k >= anos.length - 1) setK(0); setAnda(true); }} aria-label={anda ? "Parar" : "Ver em cada ano"}><svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 6h3.4v12H7zM13.6 6H17v12h-3.4z" /> : <path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.7-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z" />}</svg></button>
           <label><span className="sr-only">Ano</span><input type="range" min={0} max={anos.length - 1} value={k} onPointerDown={pedir} onFocus={pedir} onChange={(e) => { setAnda(false); setK(+e.target.value); }} aria-valuetext={String(ano)} style={{ "--p": k / (anos.length - 1) } as React.CSSProperties} /></label>
           <p aria-hidden="true"><span>{anos[0]}</span><span>{anos.at(-1)}</span></p>
         </div>
         <p className="org-fonte">{fonte}</p>
       </div>
       <div className="ou-globo">
-        <MundoPolar mapa={mapa} pintar={pintar} escolhido={quem} onEscolher={(c) => setQuem(quem === quemVotava(c, ano) ? null : quemVotava(c, ano))} inicio={-28} gira rotulo={`O mundo visto do Polo Norte, com a parecença entre os votos de cada país e os de Portugal em ${ano}`} />
+        <MundoPolar mapa={mapa} pintar={pintar} escolhido={quem} onEscolher={(c) => setQuem(quem === quemVotava(c, ano) ? null : quemVotava(c, ano))} inicio={-28} gira rotulo={`O mundo visto do Polo Norte, com a percentagem de votos de cada país iguais aos de Portugal em ${ano}`} />
         <p className="ou-escala" aria-hidden="true"><span>0 %</span><i /><span>100 %</span></p>
       </div>
     </section>

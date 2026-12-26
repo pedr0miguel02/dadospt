@@ -6,5 +6,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Imagem() {
-  return cartao({ rotulo: "Ambiente", titulo: "Qualidade do ar", subtitulo: "O ar de cada estação de medição, hora a hora, nas últimas 24 horas." });
+  return cartao({ rotulo: "Ambiente", titulo: "Qualidade do ar", subtitulo: "Medições de cada estação, por hora, nas últimas 24 horas." });
 }

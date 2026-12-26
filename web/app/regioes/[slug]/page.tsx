@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = (await regioesComPagina()).find((x) => x.slug === slug);
   if (!r) return {};
   return {
-    title: `${r.nome}: a região em números`,
-    description: `Os indicadores oficiais ${artigo(r.nome).de}: o perfil da região, os ${r.concelhos.length} concelhos um a um, as eleições, as contas das câmaras e a chuva.`,
+    title: `${r.nome}: indicadores da região`,
+    description: `Indicadores oficiais ${artigo(r.nome).de}, os seus ${r.concelhos.length} concelhos, resultados eleitorais, contas das câmaras e precipitação.`,
     alternates: { canonical: `/regioes/${slug}` },
   };
 }

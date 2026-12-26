@@ -30,9 +30,9 @@ export function quotasCensos(d: Ficheiro): Record<"velhos" | "fora" | "superior"
 
 export function analiseCensos(d: Ficheiro, nome: (m: string) => string): Achado[] {
   const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), out: Achado[] = [], P = d.lugares.PT, u = d.anos.length - 1, l = Object.entries(d.lugares).filter(([k]) => k !== "PT");
-  out.push({ destaque: n0(l.filter(([, x]) => indiceMaximo(x.p) < u).length), texto: `Dos ${l.length} concelhos já tiveram **mais gente do que em ${d.anos[u]}**. Em ${n0(l.filter(([, x]) => d.anos[indiceMaximo(x.p)] <= 1960).length)} o máximo foi em 1960 ou antes.` });
+  out.push({ destaque: n0(l.filter(([, x]) => indiceMaximo(x.p) < u).length), texto: `Dos ${l.length} concelhos já tiveram **mais população do que em ${d.anos[u]}**. Em ${n0(l.filter(([, x]) => d.anos[indiceMaximo(x.p)] <= 1960).length)} o máximo foi em 1960 ou antes.` });
   const metade = l.filter(([, x]) => x.p[u]! < x.p[indiceMaximo(x.p)]! / 2).length, pior = l.map(([k, x]) => [k, x.p[u]! / x.p[indiceMaximo(x.p)]!, d.anos[indiceMaximo(x.p)]] as const).sort((a, b) => a[1] - b[1])[0];
-  out.push({ destaque: n0(metade), texto: `Concelhos com **menos de metade** da gente que já tiveram. O caso maior é o de ${nome(pior[0])}, que perdeu ${n0((1 - pior[1]) * 100)} % desde ${pior[2]}.` });
+  out.push({ destaque: n0(metade), texto: `Concelhos com **menos de metade** da população máxima registada. A maior diferença é a de ${nome(pior[0])}, que perdeu ${n0((1 - pior[1]) * 100)} % desde ${pior[2]}.` });
   const jovens = (a: string) => { const [h, m] = P.i[a], t = [...h, ...m].reduce((s, v) => s + v, 0); return [(h.slice(0, 3).reduce((s, v) => s + v, 0) + m.slice(0, 3).reduce((s, v) => s + v, 0)) / t * 100, (h.slice(13).reduce((s, v) => s + v, 0) + m.slice(13).reduce((s, v) => s + v, 0)) / t * 100]; };
   const [j0, v0] = jovens("1890"), [j1, v1] = jovens("2021");
   out.push({ destaque: `${n1(v1)} %`, texto: `Da população tinha **65 anos ou mais** em 2021, e ${n1(j1)} % tinha menos de 15. Em 1890 eram ${n1(v0)} % e ${n1(j0)} %.` });
