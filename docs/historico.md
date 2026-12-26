@@ -74,6 +74,8 @@ A procura passou a encontrar todas as páginas do menu (`TERMOS_MENU` em `lib/pr
 - 16 indicadores em que os metadados do INE têm a escala ou a unidade trocada (milhares de euros indicados como euros, por exemplo) corrigidos em `web/lib/ine-correcoes.json`, com o motivo na
   ficha técnica. A auditoria das segundas e quintas avisa se aparecer outro (`escalas_ine`).
 - Alertas alimentares: o motivo de cada notificação em português, lido da descrição original (`web/lib/alertasMotivos.ts`).
+- A página inicial falhava em quase metade das aberturas no WebKit de testes: a causa era o desfoque animado (`filter: blur()`) na entrada do título. Retirado de todas as animações, com um teste
+  que o impede de voltar; depois, 226 páginas e 30 aberturas da página inicial sem falhas.
 - Recolha automática mais resistente: um servidor a que não se consegue ligar deixa de ser consultado nessa execução (antes, o INE inacessível gastava meia hora), cada recolha tem o seu limite de
   tempo e, quando faltam séries do INE, a chamada da hora seguinte repete a recolha noutra máquina, sem esperar pelas 11h, 14h ou 19h.
 

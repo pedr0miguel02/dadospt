@@ -1071,7 +1071,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .indicador-mudanca { display: grid; gap: 10px; }
 .indicador-lado .estado-dados { margin-top: -6px; }
 .indicador-mudanca.mudou { animation: mudanca 0.55s var(--saida) both; }
-@keyframes mudanca { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+@keyframes mudanca { from { opacity: 0; transform: translateY(8px); } }
 
 /* Taxa de juro do BCE: mudança já decidida, ainda por entrar em vigor (components/banca/DecisaoBce.tsx) */
 .decisao-bce {
@@ -1710,7 +1710,7 @@ html.tema-suave, html.tema-suave *, html.tema-suave *::before, html.tema-suave *
 /* A página antiga sai depressa; a nova entra a subir. O cabeçalho fica parado. */
 ::view-transition-old(.pagina-sai) { animation: pagina-sai 0.18s var(--curva) both; }
 ::view-transition-new(.pagina-entra) { animation: pagina-entra 0.5s var(--saida) 0.08s both; }
-@keyframes pagina-sai { to { opacity: 0; transform: translateY(-12px); filter: blur(3px); } }
+@keyframes pagina-sai { to { opacity: 0; transform: translateY(-12px); } }
 @keyframes pagina-entra { from { opacity: 0; transform: translateY(22px); } }
 /* Os números com o mesmo nome voam de uma página para a outra. */
 ::view-transition-group(.morfar) { animation-duration: 0.6s; animation-timing-function: var(--saida); z-index: 10; }
@@ -2537,7 +2537,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 /* Enquanto a abertura corre, o símbolo grande da página fica escondido: é para lá que o da abertura voa */
 :root[data-intro] .abertura-simbolo { visibility: hidden; animation: intro-mostra 0s linear 4.9s forwards; }
 .marca-viva[data-imediato] .marca-anima :is(.marca-aro, .marca-agulha) { animation: none; }
-@keyframes intro-texto { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }
+@keyframes intro-texto { from { opacity: 0; translate: 0 8px; } }
 @keyframes intro-falha { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-mostra { to { visibility: visible; } }
 @media print { .intro { display: none !important; } }
