@@ -91,3 +91,36 @@ def test_erro_de_pedido_qualquer_conta_como_fonte_indisponivel():
     with pytest.raises(FonteIndisponivel):
         c.obter("https://exemplo.test/x")
     assert len(pedidos) == 4
+
+
+def test_deixa_de_consultar_um_servidor_que_nao_liga():
+    """Depois de três pedidos seguidos sem ligação, os seguintes ao mesmo servidor falham logo; os de outros servidores continuam."""
+    c, pedidos, _ = _cliente([httpx.ConnectTimeout("sem ligação")] * 12 + [httpx.Response(200, text="ok")])
+    for _ in range(3):
+        with pytest.raises(FonteIndisponivel):
+            c.obter("https://exemplo.test/x")
+    with pytest.raises(FonteIndisponivel, match="não se voltou a consultar"):
+        c.obter("https://exemplo.test/y")
+    assert len(pedidos) == 12
+    assert c.obter("https://outro.test/z").texto == "ok"
+
+
+def test_uma_resposta_volta_a_dar_credito_ao_servidor():
+    falhas = [httpx.ConnectTimeout("sem ligação")] * 4
+    c, pedidos, _ = _cliente([*falhas, *falhas, httpx.Response(200), *falhas, *falhas, httpx.Response(200)])
+    for esperado in (False, False, True, False, False, True):
+        if esperado:
+            c.obter("https://exemplo.test/x")
+        else:
+            with pytest.raises(FonteIndisponivel):
+                c.obter("https://exemplo.test/x")
+    assert len(pedidos) == 18
+
+
+def test_um_pedido_muito_demorado_nao_se_repete(monkeypatch):
+    relogio = iter([0.0] + [300.0 * k for k in range(1, 50)])
+    monkeypatch.setattr(rede.time, "monotonic", lambda: next(relogio))
+    c, pedidos, _ = _cliente([httpx.ReadTimeout("lento")] * 4)
+    with pytest.raises(FonteIndisponivel, match="depois de 1 tentativa"):
+        c.obter("https://exemplo.test/x")
+    assert len(pedidos) == 1

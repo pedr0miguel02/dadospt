@@ -64,7 +64,18 @@ jobs:
           if [ "$FORCAR" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
             echo "correr=true" >> "$GITHUB_OUTPUT"
           else
-            case "$hora" in 06|11|14|19) echo "correr=true" >> "$GITHUB_OUTPUT" ;; *) echo "correr=false" >> "$GITHUB_OUTPUT" ;; esac
+            # Às vezes a máquina que o GitHub atribui não consegue ligar ao INE: as séries ficam marcadas em
+            # data/estado.json e a chamada da hora seguinte (das 7h às 21h) tenta de novo, noutra máquina.
+            por_repetir() {
+              curl -fsS --max-time 20 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/data/estado.json" \
+                | grep '"fonte":"INE' | grep -c '"estado":"fonte_indisponivel"' || true
+            }
+            case "$hora" in
+              06|11|14|19) echo "correr=true" >> "$GITHUB_OUTPUT" ;;
+              22|23|0[0-5]) echo "correr=false" >> "$GITHUB_OUTPUT" ;;
+              *) n=$(por_repetir); echo "Séries do INE por repetir: ${n:-0}"
+                 if [ "${n:-0}" -ge 20 ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; else echo "correr=false" >> "$GITHUB_OUTPUT"; fi ;;
+            esac
           fi
 
   recolher:
@@ -72,8 +83,9 @@ jobs:
     if: needs.horario.outputs.correr == 'true'
     runs-on: ubuntu-latest
     # A verificação semanal pergunta a muitas fontes e o INE às vezes responde devagar
-    # (uma execução de out. 2026 demorou 39 min).
-    timeout-minutes: 90
+    # (uma execução de out. 2026 demorou 39 min; uma com todas as fontes, 90). Cada recolha tem também o seu
+    # limite, para uma fonte parada não levar as outras: se for atingido, fica a versão anterior dessa fonte.
+    timeout-minutes: 120
     permissions:
       contents: read
     outputs:
@@ -103,7 +115,7 @@ jobs:
           set +e
           OPCOES=""
           if [ "$FORCAR" = "true" ]; then OPCOES="--forcar"; fi
-          python -m pipeline executar $OPCOES --relatorio ../relatorio.json
+          timeout -k 30 75m python -m pipeline executar $OPCOES --relatorio ../relatorio.json
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
           # Resumo desta execução na página da execução (falhas, sem deixar a execução vermelha).
           python - <<'FIM' >> "$GITHUB_STEP_SUMMARY" || true
@@ -117,40 +129,40 @@ jobs:
           FIM
           # Taxas de IMI (Portal das Finanças): no máximo uma leitura por dia; se falhar, fica a
           # versão anterior e tenta-se de novo na execução seguinte.
-          python -m pipeline imi || echo "::warning::A recolha das taxas de IMI falhou; fica a versão anterior."
+          timeout -k 20 8m python -m pipeline imi || echo "::warning::A recolha das taxas de IMI falhou; fica a versão anterior."
           # Parlamento (dados abertos da Assembleia da República): composição e votações da legislatura
           # atual, no máximo uma leitura por dia; se falhar, fica a versão anterior.
-          python -m pipeline parlamento || echo "::warning::A recolha dos dados do Parlamento falhou; fica a versão anterior."
+          timeout -k 20 12m python -m pipeline parlamento || echo "::warning::A recolha dos dados do Parlamento falhou; fica a versão anterior."
           # Parlamento Europeu (dados abertos do PE): os eurodeputados portugueses e as votações nominais, no máximo
           # uma leitura por dia; das sessões, só as novas e as dos últimos dias.
-          python -m pipeline parlamento-europeu || echo "::warning::A recolha dos dados do Parlamento Europeu falhou; fica a versão anterior."
+          timeout -k 20 15m python -m pipeline parlamento-europeu || echo "::warning::A recolha dos dados do Parlamento Europeu falhou; fica a versão anterior."
           # NATO (despesa em defesa) e ONU (Conselho de Segurança, votações, missões de paz e quota): no máximo uma leitura por dia. O ficheiro
           # dos votos da Assembleia Geral (centenas de MB) só se descarrega quando a biblioteca da ONU publica uma edição nova.
-          python -m pipeline organizacoes || echo "::warning::A recolha dos dados da NATO e da ONU falhou; fica a versão anterior."
+          timeout -k 20 15m python -m pipeline organizacoes || echo "::warning::A recolha dos dados da NATO e da ONU falhou; fica a versão anterior."
           # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
           # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
-          python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
+          timeout -k 20 15m python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
           # Fundos europeus (PRR e Portugal 2030, em dados.gov.pt): só se lêem de novo os ficheiros que mudaram.
-          python -m pipeline fundos || echo "::warning::A recolha dos fundos europeus falhou; fica a versão anterior."
+          timeout -k 20 12m python -m pipeline fundos || echo "::warning::A recolha dos fundos europeus falhou; fica a versão anterior."
           # Meteorologia (IPMA): avisos, perigo de incêndio e precipitação por concelho.
-          python -m pipeline meteorologia || echo "::warning::A recolha dos dados do IPMA falhou; fica a versão anterior."
+          timeout -k 20 6m python -m pipeline meteorologia || echo "::warning::A recolha dos dados do IPMA falhou; fica a versão anterior."
           # Finanças das câmaras (DGAL, Portal Autárquico): dívida e prazo médio de pagamentos, em PDF;
           # só se lêem os PDF novos ou substituídos.
-          python -m pipeline financas-locais || echo "::warning::A recolha das finanças das câmaras falhou; fica a versão anterior."
-          python -m pipeline paises || echo "::warning::A recolha das fichas dos países da UE falhou; fica a versão anterior."
+          timeout -k 20 10m python -m pipeline financas-locais || echo "::warning::A recolha das finanças das câmaras falhou; fica a versão anterior."
+          timeout -k 20 10m python -m pipeline paises || echo "::warning::A recolha das fichas dos países da UE falhou; fica a versão anterior."
           # Outras recolhas (balcões de atendimento, migrações, Orçamento do Estado aprovado, águas balneares):
           # cada uma só lê de novo o que a fonte mudou; se uma falhar, ficam os dados anteriores dela.
-          python -m pipeline extras || echo "::warning::Uma das outras recolhas falhou; ficam as versões anteriores."
+          timeout -k 20 35m python -m pipeline extras || echo "::warning::Uma das outras recolhas falhou; ficam as versões anteriores."
           # Indicadores do Eurostat sem página própria: só se pede o que o Eurostat atualizou desde a
           # última leitura (o índice do Eurostat diz a data de cada tabela); se falhar, ficam as cópias anteriores.
-          python -m pipeline eurostat --minutos 8 || echo "::warning::A atualização das cópias do Eurostat falhou; ficam as anteriores."
+          timeout -k 20 12m python -m pipeline eurostat --minutos 8 || echo "::warning::A atualização das cópias do Eurostat falhou; ficam as anteriores."
           # O mesmo para os indicadores do Banco de Portugal sem página própria (BPstat).
-          python -m pipeline bportugal --minutos 4 || echo "::warning::A atualização das cópias do Banco de Portugal falhou; ficam as anteriores."
+          timeout -k 20 8m python -m pipeline bportugal --minutos 4 || echo "::warning::A atualização das cópias do Banco de Portugal falhou; ficam as anteriores."
           # E para os do BCE, da Comissão Europeia, do SNS, da OCDE e do Banco Mundial.
-          python -m pipeline fontes --minutos 4 || echo "::warning::A atualização das cópias de outras fontes falhou; ficam as anteriores."
+          timeout -k 20 8m python -m pipeline fontes --minutos 4 || echo "::warning::A atualização das cópias de outras fontes falhou; ficam as anteriores."
           # Os filtros que as fontes têm em cada indicador (sexo, idade, região…): uma vez por dia, na recolha das 6h.
           if [ "$(TZ=Europe/Lisbon date +%H)" = "06" ] || [ "$FORCAR" = "true" ]; then
-            python -m pipeline filtros || echo "::warning::A leitura dos filtros das fontes falhou; ficam os anteriores."
+            timeout -k 20 20m python -m pipeline filtros || echo "::warning::A leitura dos filtros das fontes falhou; ficam os anteriores."
           fi
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
           # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
