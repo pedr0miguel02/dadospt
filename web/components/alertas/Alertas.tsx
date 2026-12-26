@@ -10,6 +10,7 @@ import { BandeiraPais, temBandeira } from "@/components/BandeiraPais";
 import { Info, Ler } from "@/components/Info";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { juntar, motivosDe } from "@/lib/alertasMotivos";
 import { CLASSES_ALERTA, contar, enderecoAlerta, type Grupo, GRUPOS_ALERTA, grupoDe, type Notificacao, num, PAPEIS_ALERTA, type Perigo, PERIGOS, perigosDe, RISCOS_ALERTA } from "@/lib/alertasTipos";
 import { MESES, porExtenso } from "@/lib/obitosTipos";
 import { useLargura } from "@/lib/useLargura";
@@ -25,7 +26,7 @@ export function Alertas({ recentes, nomes, meses }: { recentes: Notificacao[]; n
   useEffect(() => { if (per !== "12" && !tudo) fetch("/dados/alertas-alimentares.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setTudo).catch(() => setPer("12")); }, [per, tudo]);
   const base = useMemo(() => (per === "12" ? recentes : tudo ?? recentes).filter((n) => n.pt & papel), [per, tudo, recentes, papel]);
   const passa = (n: Notificacao, menos?: keyof Filtro) => (menos === "g" || !f.g || grupoDe(n) === f.g) && (menos === "p" || !f.p || perigosDe(n).includes(f.p)) && (menos === "o" || !f.o || n.de.includes(f.o));
-  const grupos = new Map(contar(base.filter((n) => passa(n, "g")), (n) => [grupoDe(n)])), perigos = contar(base.filter((n) => passa(n, "p")), perigosDe).sort((a, b) => +(a[0] === "nenhum") - +(b[0] === "nenhum")), paises = contar(base.filter((n) => passa(n, "o")), (n) => n.de), lista = base.filter((n) => passa(n) && (!busca || sem(`${n.s} ${n.ref} ${GRUPOS_ALERTA[grupoDe(n)].nome} ${perigosDe(n).map((p) => PERIGOS[p].nome).join(" ")} ${n.de.map((c) => nomes[c]).join(" ")}`).includes(busca)));
+  const grupos = new Map(contar(base.filter((n) => passa(n, "g")), (n) => [grupoDe(n)])), perigos = contar(base.filter((n) => passa(n, "p")), perigosDe).sort((a, b) => +(a[0] === "nenhum") - +(b[0] === "nenhum")), paises = contar(base.filter((n) => passa(n, "o")), (n) => n.de), lista = base.filter((n) => passa(n) && (!busca || sem(`${n.s} ${motivosDe(n.s).join(" ")} ${n.ref} ${GRUPOS_ALERTA[grupoDe(n)].nome} ${perigosDe(n).map((p) => PERIGOS[p].nome).join(" ")} ${n.de.map((c) => nomes[c]).join(" ")}`).includes(busca)));
   // A ordem dos produtos na prateleira é sempre a mesma no período e papel escolhidos: só mudam as quantidades
   const ordem = useMemo(() => { const c = new Map(contar(base, (n) => [grupoDe(n)])); return (Object.keys(GRUPOS_ALERTA) as Grupo[]).filter((g) => c.get(g)).sort((a, b) => (a === "outros" ? 1 : b === "outros" ? -1 : c.get(b)! - c.get(a)!)); }, [base]);
   const max = Math.max(1, ...grupos.values()), mp = Math.max(1, ...perigos.map((x) => x[1])), mo = Math.max(1, ...paises.map((x) => x[1])), ha = f.g || f.p || f.o, mudar = (x: Partial<Filtro>) => { setF({ ...f, ...x }); setQuantas(PASSO); };
@@ -67,16 +68,16 @@ export function Alertas({ recentes, nomes, meses }: { recentes: Notificacao[]; n
       <section className="ral-seccao" aria-labelledby="ral-lista">
         <TituloSeccao id="ral-lista" fonte={FONTE}>
           Lista de notificações
-          <Info sobre="esta lista"><Ler>Cada entrada é uma notificação, da mais recente para a mais antiga. O título indica o motivo e o grupo de produtos. A descrição é o texto original da fonte, quase sempre em inglês.</Ler>{Object.values(CLASSES_ALERTA).map((c) => `${c.nome}: ${c.oque}`).join(" ")}</Info>
+          <Info sobre="esta lista"><Ler>Cada entrada é uma notificação, da mais recente para a mais antiga. O título, em português, indica o motivo e o grupo de produtos. Por baixo está a descrição original da fonte, quase sempre em inglês.</Ler>{Object.values(CLASSES_ALERTA).map((c) => `${c.nome}: ${c.oque}`).join(" ")}</Info>
         </TituloSeccao>
         <div className="ral-procura" data-sem-imagem>
           <input type="search" value={texto} onChange={(e) => { setTexto(e.target.value); setQuantas(PASSO); }} placeholder="Procurar por produto, motivo ou país" aria-label="Procurar nas notificações" />
           {f.g && <button type="button" onClick={() => mudar({ g: null })}>{GRUPOS_ALERTA[f.g].nome}<span aria-hidden="true">×</span></button>}{f.p && <button type="button" onClick={() => mudar({ p: null })}>{PERIGOS[f.p].nome}<span aria-hidden="true">×</span></button>}{f.o && <button type="button" onClick={() => mudar({ o: null })}>{nomes[f.o]}<span aria-hidden="true">×</span></button>}
         </div>
-        <ol className="ral-lista">{lista.slice(0, quantas).map((n) => { const p = perigosDe(n), g = grupoDe(n); return (
+        <ol className="ral-lista">{lista.slice(0, quantas).map((n) => { const p = perigosDe(n), g = grupoDe(n), m = motivosDe(n.s), motivo = m.length ? juntar(m) : p[0] === "nenhum" || p[0] === "outro" ? "" : juntar(p.map((x) => PERIGOS[x].nome)); return (
           <li key={n.id} data-cl={n.cl}>
             <span className="ral-mini"><Produto g={g} /></span>
-            <div><h3>{p[0] === "nenhum" || p[0] === "outro" ? GRUPOS_ALERTA[g].nome : `${p.map((x) => PERIGOS[x].nome).join(" e ")}: ${GRUPOS_ALERTA[g].nome.toLowerCase()}`}</h3><p lang="en">{n.s}</p>
+            <div><h3>{motivo ? `${motivo}: ${GRUPOS_ALERTA[g].nome.toLowerCase()}` : GRUPOS_ALERTA[g].nome}</h3><p lang="en">{n.s}</p>
               <p className="ral-dados"><span className="ral-classe">{CLASSES_ALERTA[n.cl]?.nome ?? "Outra"}{RISCOS_ALERTA[n.r] && `, ${RISCOS_ALERTA[n.r]}`}</span><span>Origem: {n.de.map((c) => (c === "UO" ? "desconhecida" : nomes[c])).join(", ") || "não indicada"}</span><span>Comunicada por: {nomes[n.por] ?? n.por}</span></p></div>
             <div className="ral-quando"><time dateTime={n.d}>{porExtenso(n.d)}</time><a href={enderecoAlerta(n.id)} target="_blank" rel="noreferrer">{n.ref}</a></div>
           </li>); })}</ol>
@@ -89,7 +90,7 @@ export function Alertas({ recentes, nomes, meses }: { recentes: Notificacao[]; n
 
 /** As notificações de cada mês desde 2020, uma coluna por mês. */
 function Meses({ meses, papel, frase }: { meses: { m: string[]; pt: Record<number, number[]>; ue: number[] }; papel: number; frase: string }) {
-  const v = meses.pt[papel], u = v.length - 1, [k, setK] = useState(u), [caixa, L] = useLargura<HTMLDivElement>(1160), [ref, visto] = useVisto<HTMLDivElement>(0.25), A = L < 560 ? 200 : 230, w = L / v.length, topo = Math.max(...v) * 1.08, y = (x: number) => (x / topo) * (A - 34), nome = (m: string) => `${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}`;
+  const v = meses.pt[papel], u = v.length - 1, [k, setK] = useState(u), [caixa, L] = useLargura<HTMLDivElement>(1160), [ref, visto] = useVisto<HTMLDivElement>(0.25), A = L < 560 ? 200 : 230, w = L / v.length, topo = Math.max(...v) * 1.08, y = (x: number) => (x / topo) * (A - 34), xr = Math.max(14, Math.min(L - 14, (k + 0.5) * w)), alto = Math.max(...v.filter((_, i) => Math.abs((i + 0.5) * w - xr) < 15 + w / 2)), nome = (m: string) => `${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}`;
   const mover = (e: React.PointerEvent) => { const b = e.currentTarget.getBoundingClientRect(); setK(Math.max(0, Math.min(u, Math.floor(((e.clientX - b.left) / b.width) * v.length)))); };
   return (
     <section className="ral-seccao" aria-labelledby="ral-meses">
@@ -100,7 +101,7 @@ function Meses({ meses, papel, frase }: { meses: { m: string[]; pt: Record<numbe
       <p className="ral-frase" aria-live="polite">{nome(meses.m[k]).replace(/^./, (c) => c.toUpperCase())}: <b>{num(v[k])} {v[k] === 1 ? "notificação" : "notificações"}</b> {frase}, em {num(meses.ue[k])} de toda a rede.</p>
       <div ref={ref}><div ref={caixa}><svg viewBox={`0 0 ${L} ${A}`} width={L} height={A} className="ral-meses" data-visto={visto ? "" : undefined} role="img" aria-label={`Notificações ${frase} em cada mês`} onPointerDown={mover} onPointerMove={(e) => { if (e.pointerType === "mouse" || e.buttons) mover(e); }}>
         {v.map((x, i) => <g key={i} data-sel={i === k || undefined}>{meses.m[i].endsWith("-01") && <><line x1={i * w} x2={i * w} y1={6} y2={A} /><text x={i * w + 5} y={A - 5}>{meses.m[i].slice(0, 4)}</text></>}<rect x={i * w + w * 0.11} width={w * 0.78} y={A - 24 - y(x)} height={y(x)} rx={Math.min(4, w / 4)} style={{ "--i": i } as React.CSSProperties} /></g>)}
-        <text x={Math.max(14, Math.min(L - 14, (k + 0.5) * w))} y={A - 32 - y(v[k])} textAnchor="middle" className="n">{num(v[k])}</text>
+        <text x={xr} y={A - 32 - y(alto)} textAnchor="middle" className="n">{num(v[k])}</text>
       </svg></div></div>
     </section>
   );

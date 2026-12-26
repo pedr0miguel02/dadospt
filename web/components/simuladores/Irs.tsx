@@ -53,8 +53,9 @@ const EXEMPLOS: { nome: string; casal: boolean; t1: Partial<CamposTitular>; t2?:
   { nome: "Reformado", casal: false, t1: { pensoes: 16800, retido: 1700, idade: 72 }, deps: [0, 0, 0], desp: { gerais: 3000, saude: 1800, lares: 0 } },
 ];
 
-export function SimuladorIrs() {
-  const [ano, setAno] = useState<AnoIRS>(2025);
+/** Abre no ano que se declara a seguir: até ao fim de um ano, os rendimentos do anterior; de janeiro em diante, os do ano que acabou. */
+export function SimuladorIrs({ anoInicial }: { anoInicial: AnoIRS }) {
+  const [ano, setAno] = useState<AnoIRS>(anoInicial);
   const [casal, setCasal] = useState(false);
   const [t1, setT1] = useState<CamposTitular>({ ...VAZIO, trabalho: 25200, retido: 3900, idade: 32 });
   const [t2, setT2] = useState<CamposTitular>({ ...VAZIO, trabalho: 18000, retido: 1900 });

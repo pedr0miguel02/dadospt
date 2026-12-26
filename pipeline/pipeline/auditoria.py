@@ -240,3 +240,47 @@ def resumo(linhas: list[Linha]) -> str:
 
 def como_json(linhas: list[Linha]) -> str:
     return json.dumps([asdict(l) for l in linhas], ensure_ascii=False, indent=1)
+
+
+# ---------------------------------------------------------------------------------------------
+# Escalas do INE: o mesmo valor, na mesma unidade, com potências de 10 diferentes
+
+
+def _totais_do_pais(d: dict) -> dict[str, float]:
+    """O valor do país em cada período (o primeiro de cada um, que é o da categoria mais geral)."""
+    r: dict[str, float] = {}
+    for bloco in d.get("valores") or []:
+        for periodo, linhas in (bloco.get("Dados") or {}).items():
+            for x in linhas if isinstance(linhas, list) else []:
+                v = para_numero(x.get("valor"))
+                if x.get("geocod") in ("PT", "T") and v and periodo not in r:
+                    r[periodo] = v
+    return r
+
+
+def escalas_ine(raiz: Path) -> list[str]:
+    """Indicadores do INE com os mesmos valores de outra versão do mesmo indicador, mas com outra escala nos metadados.
+
+    O INE às vezes muda de versão um indicador em milhares de euros e deixa de indicar a escala: o site mostraria mil vezes menos.
+    Os casos conhecidos estão em web/lib/ine-correcoes.json; os novos aparecem aqui.
+    """
+    from .mapas_ine import CORRECOES
+
+    grupos: dict[tuple[str, str], list[tuple[str, int, dict[str, float]]]] = {}
+    for f in sorted((raiz / "data" / "ine").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        meta = d.get("meta") or {}
+        unidade = re.sub(r"\s+", " ", str(meta.get("UnidadeMedida", ""))).strip()
+        if not meta.get("IndicadorNome") or "%" in unidade or "‰" in unidade:
+            continue
+        nome = re.sub(r"\([^)]*\)", "", str(meta["IndicadorNome"]).split(";")[0]).split(" por Local")[0]
+        potencia = CORRECOES.get(d["codigo"], {}).get("potencia", int(para_numero(meta.get("Potencia10")) or 0))
+        grupos.setdefault((re.sub(r"\s+", " ", nome).strip().lower(), unidade.lower()), []).append((d["codigo"], potencia, _totais_do_pais(d)))
+    avisos = []
+    for (nome, unidade), lista in grupos.items():
+        for i, (ca, pa, a) in enumerate(lista):
+            for cb, pb, b in lista[i + 1:]:
+                comuns = a.keys() & b.keys()
+                if pa != pb and comuns and all(abs(a[p] - b[p]) <= 0.01 * abs(a[p]) for p in comuns):
+                    avisos.append(f"{ca} (10^{pa}) e {cb} (10^{pb}): os mesmos valores com escalas diferentes, «{nome}», {unidade}")
+    return avisos

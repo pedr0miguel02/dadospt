@@ -7,7 +7,7 @@
     "build": "next build && node scripts/indice-propostas.mjs && node scripts/depois-da-compilacao.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test testes/api.test.mjs testes/procura.test.mjs testes/luz.test.mjs testes/fichas.test.mjs"
+    "test": "node --test testes/api.test.mjs testes/procura.test.mjs testes/luz.test.mjs testes/fichas.test.mjs testes/alertas.test.mjs testes/unidades.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",

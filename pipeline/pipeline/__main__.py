@@ -291,12 +291,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.comando == "auditar":
-        from .auditoria import auditar, como_json, resumo
+        from .auditoria import auditar, como_json, escalas_ine, resumo
         linhas = auditar(RAIZ, set(args.fonte or ["ine", "eurostat"]))
         print(resumo(linhas))
+        escalas = escalas_ine(RAIZ)
+        for aviso in escalas:
+            print(f"  [escala] {aviso}")
         if args.relatorio:
             args.relatorio.write_text(como_json(linhas), encoding="utf-8")
-        return 1 if any(l.resultado in ("desatualizado", "diferente") for l in linhas) else 0
+        return 1 if escalas or any(l.resultado in ("desatualizado", "diferente") for l in linhas) else 0
 
     if args.comando == "sondar":
         parametros = _parametros(args.parametros)

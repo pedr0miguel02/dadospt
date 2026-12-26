@@ -56,6 +56,15 @@ def test_unidade_e_nivel():
     assert unidade_do_site("Número (N.º)", 0) == ""
     assert unidade_do_site("Euro (€)", 6) == "milhões de euros"
     assert unidade_do_site("Percentagem (%)", 0) == "%"
+    assert unidade_do_site("Percentagem (%)", 3) == "%"
+    assert unidade_do_site("Quilowatt hora/ Consumidor (kWh/ cons.)", 0) == "kWh por consumidor"
+    assert unidade_do_site("Número/ Habitante (N.º/ hab.)", 0) == "por habitante"
+    assert unidade_do_site("Euro/ Metro quadrado (€/ m²)", 0) == "euros por m²"
+    assert unidade_do_site("Minuto (min)", 3) == "milhares de minutos"
+    # Escalas e unidades corrigidas (web/lib/ine-correcoes.json)
+    assert unidade_do_site("Euro (€)", 0, "0013800") == "milhares de euros"
+    assert unidade_do_site("Normal metro cúbico (Nm³)", 0, "0014154") == "milhares de m³ normais"
+    assert unidade_do_site("Tonelada equivalente de petróleo/ Euro (tep/ €)", 6, "0007257") == "tep por milhão de euros"
     assert nivel_mais_fino(["PT", "11", "12"]) is None  # poucas regiões
 
 

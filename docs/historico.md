@@ -68,6 +68,12 @@ A procura passou a encontrar todas as páginas do menu (`TERMOS_MENU` em `lib/pr
 - **Cenas 3D** (`web/lib/cena3d.ts`): as colunas e o relevo passam a dar os seus pontos (`extremos`), para as legendas caberem em qualquer ângulo.
 - **Imagens de partilha**: uma linha de uma lista ou de uma tabela nunca se parte por duas colunas (`linhasInteiras` em `web/lib/imagemSeccao.ts`).
 - **Titulares de cargos**: a mudança do presidente do Banco Central Europeu, a 8 de fevereiro de 2027, está em `web/lib/edificios.ts` com a data.
+- Todas as páginas vistas também em WebKit (o motor do iPhone), a 390 píxeis, e o site compilado como se fosse 2 de janeiro de 2027: cargos, presidência da União, calendário e dia de hoje
+  mudam sozinhos. O simulador do IRS abre no ano que se declara a seguir.
+- Unidades do INE por extenso («kWh por consumidor», «horas», «anos») e milhares lidos como números normais («30 655 €», «5,39 milhões»).
+- 16 indicadores em que os metadados do INE têm a escala ou a unidade trocada (milhares de euros indicados como euros, por exemplo) corrigidos em `web/lib/ine-correcoes.json`, com o motivo na
+  ficha técnica. A auditoria das segundas e quintas avisa se aparecer outro (`escalas_ine`).
+- Alertas alimentares: o motivo de cada notificação em português, lido da descrição original (`web/lib/alertasMotivos.ts`).
 
 ## 25 de dezembro de 2026: conta da luz, creches e lares, jogo online e a alta representante da União
 

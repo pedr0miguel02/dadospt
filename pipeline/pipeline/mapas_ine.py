@@ -61,18 +61,30 @@ NIVEIS_REGIOES = ("nuts3", "nuts2")
 MINIMO_AREAS = {"concelho": 250, "nuts3": 7, "nuts2": 7}
 
 
-def unidade_do_site(unidade_ine: str, potencia: int) -> str:
+# As abreviaturas do INE por extenso. Têm de ser iguais às de web/lib/ine.ts.
+UNIDADES = {"€": "euros", "Ano": "anos", "Dia": "dias", "h": "horas", "min": "minutos", "t": "toneladas", "pp": "pontos percentuais",
+            "1000 t": "milhares de toneladas", "Nm³": "m³ normais", "Kg": "kg", "N.º": ""}
+POR = {"hab": "habitante", "cons": "consumidor", "€": "euro", "N.º": "beneficiário", "ETC": "trabalhador a tempo completo"}
+# Indicadores em que o INE indica uma unidade ou uma escala que não corresponde aos valores
+CORRECOES = json.loads((Path(__file__).resolve().parents[2] / "web" / "lib" / "ine-correcoes.json").read_text(encoding="utf-8"))
+
+
+def unidade_do_site(unidade_ine: str, potencia: int, codigo: str | None = None) -> str:
     """Igual a unidadeDoSite em web/lib/ine.ts: "Percentagem (%)" → "%", "Euro (€)" → "euros"."""
+    correcao = CORRECOES.get(codigo or "", {})
+    if "unidade" in correcao:
+        return correcao["unidade"]
     m = re.search(r"\(([^()]*)\)\s*$", unidade_ine)
     simbolo = (m.group(1) if m else unidade_ine).strip().replace("/ ", "/").rstrip(".")
-    escala = {3: "milhares", 6: "milhões", 9: "mil milhões"}.get(potencia, "")
     if simbolo in ("%", "‰"):
-        return simbolo  # o INE indica às vezes a escala dos milhões numa percentagem: é um engano dos metadados
-    if simbolo == "€":
-        return f"{escala} de euros" if escala else "euros"
+        return simbolo  # o INE indica às vezes a escala dos milhares numa percentagem: é um engano dos metadados
+    escala = {3: "milhares", 6: "milhões", 9: "mil milhões"}.get(correcao.get("potencia", potencia), "")
     if simbolo in ("N.º", "-", ""):
         return escala
-    return f"{escala} de {simbolo}" if escala else simbolo
+    cima, _, baixo = simbolo.partition("/")
+    nome = UNIDADES.get(cima, cima)
+    extenso = f"{nome} por {POR.get(baixo, baixo)}".strip() if baixo else nome
+    return f"{escala} de {extenso}" if escala else extenso
 
 
 def _numero(texto: object) -> float | None:
@@ -119,7 +131,7 @@ def _comum(meta: dict, codigo: str, atualizado_catalogo: str, agora: datetime) -
     casas = int(_numero(meta.get("PrecisaoDecimal")) or 0)
     nome = str(meta.get("IndicadorNome", "")).split("; ")[0].strip()
     return {
-        "unidade": unidade_do_site(unidade_ine, potencia),
+        "unidade": unidade_do_site(unidade_ine, potencia, codigo),
         "casas": casas,
         "fonte": f"Instituto Nacional de Estatística, {nome} (indicador {codigo})",
         "url": f"https://www.ine.pt/xurl/indx/{codigo}/PT",

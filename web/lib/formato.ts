@@ -81,6 +81,19 @@ export function partesDoValor(valor: number, unidade: string, casas: number, ref
     return { numero: numero(valor, casas), sufixo: base ? `(${base.replace(/ = /g, "\u00a0=\u00a0")})` : "" };
   }
   if (u.startsWith("saldo")) return { numero: numero(valor, casas), sufixo: "pontos" };
+  // «30,655 milhares de euros» lê-se «30 655 €»; «1 697 319,6 milhares de euros», «1,70 mil milhões de €»
+  if (u === "milhares de euros") {
+    if (r >= 1e6) return { numero: numero(valor / 1e6, 2), sufixo: "mil milhões de €" };
+    if (r >= 1e4) return { numero: numero(valor / 1e3, 1), sufixo: "milhões de €" };
+    return { numero: numero(valor * 1000, Math.max(0, casas - 3)), sufixo: "€" };
+  }
+  // «13,1 milhares» lê-se «13,1 mil»; «5 431 milhares», «5,43 milhões»
+  if (u === "milhares" || u.startsWith("milhares de ")) {
+    const de = u.slice(12);
+    if (r >= 1e6) return { numero: numero(valor / 1e6, 2), sufixo: de ? `mil milhões de ${de}` : "mil milhões" };
+    if (r >= 1e3) return { numero: numero(valor / 1e3, 2), sufixo: de ? `milhões de ${de}` : "milhões" };
+    return { numero: numero(valor, casas), sufixo: de ? `mil ${de}` : "mil" };
+  }
   // Contagens e quantidades muito grandes (kWh, m³, toneladas, número): em milhões ou mil milhões
   if (!/^(milhares|milhões|mil milhões)\b/.test(u) && !u.includes("%") && !u.includes("‰")) {
     if (r >= 1e9) return { numero: numero(valor / 1e9, 2), sufixo: u ? `mil milhões de ${u}` : "mil milhões" };

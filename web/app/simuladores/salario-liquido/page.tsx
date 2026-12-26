@@ -75,11 +75,11 @@ export default function SalarioLiquido() {
               </li>
               <li>
                 2027 é provisório: as tabelas de retenção de 2027 ainda não foram publicadas e, até à publicação, o simulador usa
-                as de 2026 de cada região. O Orçamento do Estado para 2027 sobe os limites dos escalões do IRS em 3,88 %, mantém as taxas e o
-                salário mínimo passa a 970 €; as novas tabelas deverão refletir estas alterações e serão usadas no simulador depois de publicadas. Até lá, a retenção provisória só começa acima do salário mínimo de 2027 (970 €; 1 018,50 € nos Açores; na
-                Madeira, os 980 € em vigor, enquanto o de 2027 não for fixado) e sobe ao ritmo com que as tabelas
-                de 2026 começam (no continente, 45 cêntimos por euro), porque as tabelas de cada ano isentam o salário mínimo e o mínimo de
-                existência de 2027 sobe para 13 580 €.
+                as de 2026 de cada região. O Orçamento do Estado para 2027 sobe os limites dos escalões do IRS em 3,88 % e mantém
+                as taxas. O salário mínimo passa a 970 €. As novas tabelas deverão refletir estas alterações e serão usadas no simulador depois de publicadas. Até lá, a retenção
+                provisória só começa acima do salário mínimo de 2027, porque as tabelas de cada ano isentam o salário mínimo. Os valores são 970 € no
+                continente, 1 018,50 € nos Açores e, na Madeira, os 980 € em vigor, enquanto o de 2027 não for fixado. Acima desse valor, a retenção sobe
+                ao ritmo com que as tabelas de 2026 começam: no continente, 45 cêntimos por cada euro. O mínimo de existência de 2027 é de 13 580 €.
               </li>
               <li>
                 Os subsídios de férias e de Natal têm uma retenção de IRS separada, como se fossem um salário desse valor; em duodécimos, cada fração

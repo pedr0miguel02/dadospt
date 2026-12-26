@@ -14,6 +14,7 @@
  *   período, por isso pedem-se os períodos em lotes (listas longas dão erro no INE);
  * - os erros chegam com HTTP 200 e "Sucesso": {"Falso": [{"Msg": …}]}.
  */
+import correcoes from "./ine-correcoes.json";
 import type { Frequencia, Polaridade, Ponto, SerieCliente } from "./tipos";
 
 // ---------------------------------------------------------------------------------------------
@@ -270,13 +271,24 @@ function listaPT(itens: string[]): string {
  * Unidade do INE ("Percentagem (%)", "Euro (€)", "Número (N.º)", com a potência de 10) na forma
  * que o resto do site usa nos gráficos ("%", "euros", "milhões de euros", "").
  */
-export function unidadeDoSite(unidadeINE: string, potencia: number): string {
+export function unidadeDoSite(unidadeINE: string, potencia: number, codigo?: string): string {
+  const correcao = codigo ? correcaoINE(codigo) : undefined;
+  if (correcao?.unidade) return correcao.unidade;
   const simbolo = (/\(([^()]*)\)\s*$/.exec(unidadeINE)?.[1] ?? unidadeINE).trim().replace(/\/ /g, "/").replace(/\.$/, "");
-  const escala = potencia === 3 ? "milhares" : potencia === 6 ? "milhões" : potencia === 9 ? "mil milhões" : "";
-  if (simbolo === "%" || simbolo === "‰") return simbolo; // a escala dos milhões numa percentagem é um engano dos metadados do INE
-  if (simbolo === "€") return escala ? `${escala} de euros` : "euros";
+  if (simbolo === "%" || simbolo === "‰") return simbolo; // a escala dos milhares numa percentagem é um engano dos metadados do INE
+  const p = correcao?.potencia ?? potencia, escala = p === 3 ? "milhares" : p === 6 ? "milhões" : p === 9 ? "mil milhões" : "";
   if (simbolo === "N.º" || simbolo === "-" || simbolo === "") return escala;
-  return escala ? `${escala} de ${simbolo}` : simbolo;
+  const [cima, baixo] = simbolo.split("/"), nome = UNIDADES[cima] ?? cima;
+  const extenso = baixo === undefined ? nome : `${nome} por ${POR[baixo] ?? baixo}`.trim();
+  return escala ? `${escala} de ${extenso}` : extenso;
+}
+/** As abreviaturas do INE por extenso. Têm de ser iguais às de pipeline/pipeline/mapas_ine.py. */
+const UNIDADES: Record<string, string> = { "€": "euros", Ano: "anos", Dia: "dias", h: "horas", min: "minutos", t: "toneladas", pp: "pontos percentuais", "1000 t": "milhares de toneladas", "Nm³": "m³ normais", Kg: "kg", "N.º": "" };
+const POR: Record<string, string> = { hab: "habitante", cons: "consumidor", "€": "euro", "N.º": "beneficiário", ETC: "trabalhador a tempo completo" };
+
+/** Indicadores em que o INE indica uma unidade ou uma escala que não corresponde aos valores (lib/ine-correcoes.json, também usado pelo pipeline). */
+export function correcaoINE(codigo: string): { potencia?: number; unidade?: string; porque: string } | undefined {
+  return (correcoes as Record<string, { potencia?: number; unidade?: string; porque: string }>)[codigo];
 }
 
 export async function lerMetadados(codigo: string, sinal?: AbortSignal): Promise<MetaINE> {
@@ -337,7 +349,7 @@ export function metaDaResposta(codigo: string, o: Record<string, unknown>): Meta
     periodicidade: String(o.Periodic ?? "").trim(),
     fonte,
     unidadeINE,
-    unidade: unidadeDoSite(unidadeINE, potencia),
+    unidade: unidadeDoSite(unidadeINE, potencia, codigo),
     casas: Math.min(6, Math.max(0, Number(o.PrecisaoDecimal ?? 1) || 0)),
     nota: semHTML(o.Nota as string | undefined),
     atualizado: (String(o.DataUltimaAtualizacao ?? o.DataUltimoAtualizacao ?? "").trim() || null),

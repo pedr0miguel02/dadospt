@@ -5,6 +5,7 @@ import { IconeTema } from "@/components/IconeTema";
 import { Pagina } from "@/components/Pagina";
 import { SimuladorIrs } from "@/components/simuladores/Irs";
 import { OutrosSimuladores } from "@/components/simuladores/Outros";
+import { hojeLisboa } from "@/lib/calendario";
 import { numero } from "@/lib/formato";
 import { PARAMETROS } from "@/lib/irsCalc";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
@@ -41,7 +42,7 @@ export default function Irs() {
           <p className="tema-resumo">IRS dos rendimentos de 2025, a declarar entre abril e junho de 2026, e dos rendimentos de 2026: imposto do ano, deduções e valor a receber ou a pagar, segundo o Código do IRS.</p>
         </header>
 
-        <ComPartilha simulador={cartao}><SimuladorIrs /></ComPartilha>
+        <ComPartilha simulador={cartao}><SimuladorIrs anoInicial={hojeLisboa() < "2027" ? 2025 : 2026} /></ComPartilha>
 
         <details className="sim-secao sim-metodo">
           <summary><h2 id="sim-metodo">Método de cálculo</h2><SetaMetodo /></summary>

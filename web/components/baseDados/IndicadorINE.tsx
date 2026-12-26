@@ -15,7 +15,7 @@ import { csv, descarregar } from "@/lib/csv";
 import { EVENTOS } from "@/lib/eventos";
 import type { MapaDados } from "@/lib/dados";
 import {
-  carregarCatalogo, categoriaPorOmissao, ErroINE, frequenciaDe, lerMetadados, lerValores, mapaINE, niveisComMapa, provisorio,
+  carregarCatalogo, categoriaPorOmissao, correcaoINE, ErroINE, frequenciaDe, lerMetadados, lerValores, mapaINE, niveisComMapa, provisorio,
   agruparCatalogo, anoDoCodigo, paginaDoGrupo, rotuloCodigoPeriodo, serieDoSite, temaSiteDe, tituloCurto, urlIndicador, urlMetainformacao, urlNoINE, versoesDoGrupo,
   explicacaoINE, lerGuardado, type EntradaCatalogo, type Guardado,
   type CatalogoINE, type Categoria, type Dimensao, type LinhaINE, type MetaINE, type NivelMapa,
@@ -766,7 +766,8 @@ export function IndicadorINE() {
             {sinais.length > 0 && (
               <div className="ficha-larga"><dt>Sinais convencionais</dt><dd>{sinais.map(([s, desc]) => `${s}: ${desc}`).join("; ")}.</dd></div>
             )}
-            <div><dt>Unidade</dt><dd>{m.unidadeINE || "Não indicada"}</dd></div>
+            {correcaoINE(m.codigo) && <div className="ficha-larga"><dt>Unidade corrigida</dt><dd>{correcaoINE(m.codigo)!.porque}</dd></div>}
+            <div><dt>{correcaoINE(m.codigo) ? "Unidade indicada pelo INE" : "Unidade"}</dt><dd>{m.unidadeINE || "Não indicada"}</dd></div>
             <div><dt>Periodicidade</dt><dd>{m.periodicidade || "Não indicada"}</dd></div>
             <div><dt>Série disponível</dt><dd>{m.dims[0].categorias[0]?.nome} a {m.dims[0].categorias[m.dims[0].categorias.length - 1]?.nome}</dd></div>
             <div><dt>Último valor</dt><dd>{ultimo ? `${nomePeriodo.get(ultimo.periodo)?.nome ?? ultimo.periodo}${provisorio(ultimo) ? " (provisório)" : ""}` : "—"}</dd></div>

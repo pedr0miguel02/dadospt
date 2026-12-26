@@ -71,15 +71,15 @@ export default function DiasParaOEstado() {
                 )}
               </li>
               <li>
-                <strong>Combustíveis</strong>: a percentagem do preço que corresponde a impostos (imposto sobre os produtos
-                petrolíferos, contribuição de serviço rodoviário, taxa de carbono e IVA)
+                <strong>Combustíveis</strong>: a percentagem do preço que corresponde a impostos. São considerados o imposto sobre os produtos
+                petrolíferos, a contribuição de serviço rodoviário, a taxa de carbono e o IVA.
                 {c ? (
-                  <>, da diferença entre o preço com e sem impostos na semana de {c.semana.split("-").reverse().join("/")}:{" "}
+                  <> Na semana de {c.semana.split("-").reverse().join("/")}, os impostos representavam{" "}
                     {numero(c.gasolina * 100, 0)} % na gasolina ({numero(c.precoGasolina, 3)} € por litro) e {numero(c.gasoleo * 100, 0)} % no
-                    gasóleo ({numero(c.precoGasoleo, 3)} € por litro), segundo o Weekly Oil Bulletin da Comissão Europeia (as mesmas séries
+                    gasóleo ({numero(c.precoGasoleo, 3)} € por litro). A percentagem é a diferença entre o preço com e sem impostos no Weekly Oil Bulletin da Comissão Europeia, a fonte
                     das páginas do <Link href="/indicadores/preco-da-gasolina">preço da gasolina</Link> e do{" "}
-                    <Link href="/indicadores/preco-do-gasoleo">preço do gasóleo</Link>).</>
-                ) : "."}
+                    <Link href="/indicadores/preco-do-gasoleo">preço do gasóleo</Link>.</>
+                ) : null}
               </li>
               <li>
                 <strong>IUC e IMI</strong>: os valores indicados, por ano (há simuladores para o <Link href="/simuladores/iuc">IUC</Link> e

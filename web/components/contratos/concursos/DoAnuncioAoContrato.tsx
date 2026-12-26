@@ -10,7 +10,7 @@ import type { Desfecho } from "@/lib/concursosTipos";
 import { tipoDe } from "@/lib/concursosTipos";
 import { percentagem } from "@/lib/euros";
 
-const L = 720, A = 330, ESQ = 40, DIR = 8, CIMA = 14, BAIXO = 30;
+const L = 720, A = 330, ESQ = 50, DIR = 8, CIMA = 14, BAIXO = 30;
 const meses = (d: number) => (d < 45 ? `${d} dias` : `${Math.round(d / 30)} ${Math.round(d / 30) === 1 ? "mês" : "meses"}`);
 
 export function DoAnuncioAoContrato({ d }: { d: Desfecho }) {

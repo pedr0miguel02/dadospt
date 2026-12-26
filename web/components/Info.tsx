@@ -25,9 +25,9 @@ export function ComoLer({ children }: { children: React.ReactNode }) {
 
 export function Info({ children, sobre, rotulo, classe = "" }: {
   children: React.ReactNode;
-  /** O que o ícone explica (para o nome do botão: "O que é …?"). */
+  /** O que o ícone explica (para o nome do botão: «Informação sobre …»). */
   sobre?: string;
-  /** O nome do botão, quando «O que é …?» não serve. */
+  /** O nome do botão, quando «Informação sobre …» não serve. */
   rotulo?: string;
   classe?: string;
 }) {
@@ -88,7 +88,7 @@ export function Info({ children, sobre, rotulo, classe = "" }: {
         ref={botao}
         type="button"
         className="info-botao"
-        aria-label={rotulo ? rotulo : sobre ? `O que é ${sobre}?` : "Mais informação"}
+        aria-label={rotulo ? rotulo : sobre ? `Informação sobre ${sobre}` : "Mais informação"}
         aria-describedby={id}
         aria-expanded={aberto}
         onFocus={() => setAberto(true)}

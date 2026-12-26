@@ -50,3 +50,30 @@ def test_uma_fonte_que_nao_responde_deixa_de_ser_perguntada(monkeypatch, tmp_pat
     assert len(linhas) == 20
     assert len([x for x in feitas if int(x[1:]) % 2]) == auditoria.FALHAS_SEGUIDAS
     assert len([x for x in feitas if not int(x[1:]) % 2]) == 10
+
+
+def test_escalas_do_ine_diferentes_para_os_mesmos_valores(tmp_path):
+    """O INE publica uma versão nova de um indicador sem a escala dos milhares: a auditoria avisa."""
+    from pipeline.auditoria import escalas_ine
+
+    pasta = tmp_path / "data" / "ine"
+    pasta.mkdir(parents=True)
+
+    def gravar(codigo, potencia, valor, nuts):
+        doc = {"codigo": codigo, "meta": {"IndicadorNome": f"Despesa em investigação (€) por Localização geográfica (NUTS - {nuts}); Anual - INE", "UnidadeMedida": "Euro (€)", "Potencia10": str(potencia)},
+               "valores": [{"Dados": {"2023": [{"geocod": "PT", "valor": str(valor)}]}}]}
+        (pasta / f"{codigo}.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    gravar("9900001", 3, 4541043.9, 2013)
+    gravar("9900002", 3, 4541043.9, 2024)
+    assert escalas_ine(tmp_path) == []
+    gravar("9900002", 0, 4541043.9, 2024)
+    assert len(escalas_ine(tmp_path)) == 1
+
+
+def test_escalas_do_ine_nos_dados_do_site():
+    from pathlib import Path
+
+    from pipeline.auditoria import escalas_ine
+
+    assert escalas_ine(Path(__file__).resolve().parents[2]) == []

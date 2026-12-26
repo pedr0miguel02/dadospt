@@ -205,7 +205,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
             as anteriores não são publicadas pelo MAI e por isso não estão incluídas.
           </li>
           <li>Na Madeira há um só círculo, a região inteira. Nos Açores cada ilha é um círculo e há ainda um círculo de compensação.</li>
-          <li>Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam; no mapa fica com a cor do partido que a lidera e faixas com as cores dos parceiros, e nos gráficos conta nesse partido.</li>
+          <li>Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam. No mapa, fica com a cor do partido que a lidera e faixas com as cores dos parceiros. Nos gráficos, conta no partido que a lidera.</li>
         </ul>
         <p className="ranking-nota">
           Fonte: <a href={e.pagina}>{fonte.entidade}, resultados de {REGIOES[regiao]} {ano}</a>, a partir da <a href={fonte.pagina}>página de resultados eleitorais da Secretaria-Geral do MAI</a>.

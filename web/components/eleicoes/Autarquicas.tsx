@@ -376,8 +376,8 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
           <li>As percentagens são sobre o total de votantes, como nos resultados do MAI: os votos em branco e os nulos também contam.</li>
           <li>
             Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam (por exemplo, «L.PS» com as cores do
-            PS e do Livre); no mapa fica com a cor do partido que a lidera, o de maior peso eleitoral, e faixas com as cores dos parceiros. Nas
-            contas por partido conta nesse partido.
+            PS e do Livre). No mapa, fica com a cor do partido que a lidera, o de maior peso eleitoral, e faixas com as cores dos parceiros. Nas
+            contas por partido, conta no partido que a lidera.
           </li>
           <li>Há resultados por freguesia (também da Assembleia de Freguesia) em todas as eleições; até 2005 são das folhas de cálculo da Secretaria-Geral do MAI.</li>
           <li>De 1976 a 1997 não existe página oficial de resultados: os números são os dos ficheiros que a Secretaria-Geral do MAI publica na sua página de resultados eleitorais.</li>
