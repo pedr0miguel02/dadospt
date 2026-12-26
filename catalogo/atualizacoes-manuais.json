@@ -2,13 +2,6 @@
  "nota": "O que nenhuma recolha automática consegue atualizar. A partir da data em «rever», o Resumo das falhas (.github/workflows/resumo-falhas.yml) abre uma issue com a linha. Depois de atualizar o ficheiro, muda-se a data para a próxima vez.",
  "itens": [
   {
-   "rever": "2026-12-26",
-   "que": "Jogo online: 3.º trimestre de 2026 (já publicado)",
-   "onde": "data/temas/jogo-online.json",
-   "fonte": "SRIJ, relatório trimestral (PDF)",
-   "periodicidade": "trimestral, dois a três meses depois do fim do trimestre"
-  },
-  {
    "rever": "2027-01-04",
    "que": "IAS e salário mínimo de 2027 (continente, Açores e Madeira)",
    "onde": "web/lib/salarioCalc.ts, web/lib/trabalhoCalc.ts",
@@ -56,6 +49,13 @@
    "onde": "web/lib/onu.ts",
    "fonte": "Nações Unidas",
    "periodicidade": "quando mudar"
+  },
+  {
+   "rever": "2027-03-25",
+   "que": "Jogo online: 4.º trimestre de 2026",
+   "onde": "data/temas/jogo-online.json",
+   "fonte": "SRIJ, relatório trimestral (PDF)",
+   "periodicidade": "trimestral, dois a três meses depois do fim do trimestre"
   },
   {
    "rever": "2027-04-15",

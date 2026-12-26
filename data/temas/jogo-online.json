@@ -1,6 +1,6 @@
 {
  "nota": "Passado à mão dos relatórios trimestrais do SRIJ (o site do regulador não responde a pedidos automáticos). Receita e imposto em milhões de euros; contas e autoexclusões em milhares, no fim do trimestre. pipeline/tests/test_jogo_online.py confere os valores com as variações que os próprios relatórios dão.",
- "atualizado": "2026-12-25",
+ "atualizado": "2026-12-26",
  "fonte": "Serviço de Regulação e Inspeção de Jogos (SRIJ), Turismo de Portugal",
  "url": "https://www.srij.turismodeportugal.pt/pt/estatisticas",
  "trimestres": [
@@ -17,7 +17,8 @@
   "2025-T3",
   "2025-T4",
   "2026-T1",
-  "2026-T2"
+  "2026-T2",
+  "2026-T3"
  ],
  "receita": {
   "desporto": [
@@ -34,7 +35,8 @@
    99.7,
    123.6,
    119.5,
-   125.1
+   125.1,
+   87.4
   ],
   "casino": [
    110.7,
@@ -50,7 +52,8 @@
    197.4,
    214.0,
    204.2,
-   203.1
+   203.1,
+   219.6
   ],
   "total": [
    196.4,
@@ -66,7 +69,8 @@
    297.1,
    337.6,
    323.7,
-   328.2
+   328.2,
+   307.0
   ]
  },
  "imposto": [
@@ -83,7 +87,8 @@
   89.8,
   99.3,
   98.1,
-  92.1
+  92.1,
+  99.1
  ],
  "contas": [
   3688.1,
@@ -99,7 +104,8 @@
   4937.7,
   4929.9,
   4911.0,
-  4914.5
+  4914.5,
+  4952.4
  ],
  "novas": [
   237.3,
@@ -115,7 +121,8 @@
   208.5,
   231.4,
   285.3,
-  248.4
+  248.4,
+  231.8
  ],
  "autoexcluidos": [
   166.2,
@@ -131,7 +138,8 @@
   342.2,
   361.4,
   380.5,
-  413.7
+  413.7,
+  450.1
  ],
  "apostado": {
   "ano": 2025,
@@ -149,45 +157,49 @@
   ]
  },
  "modalidades": {
-  "trimestre": "2026-T2",
+  "trimestre": "2026-T3",
   "partes": [
    [
     "Futebol",
-    69.9
+    70.1
    ],
    [
     "Ténis",
-    20.5
-   ],
-   [
-    "Basquetebol",
-    6.0
+    24.8
    ],
    [
     "Outras",
-    3.6
+    5.1
    ]
   ]
  },
  "jogos": {
-  "trimestre": "2026-T2",
+  "trimestre": "2026-T3",
   "partes": [
    [
     "Máquinas de jogo",
-    81.6
+    82.0
    ],
    [
     "Banca francesa",
-    5.7
+    5.1
    ],
    [
-    "Roleta, blackjack, crash, póquer e bingo",
-    12.7
+    "Blackjack",
+    4.3
+   ],
+   [
+    "Roleta francesa",
+    4.2
+   ],
+   [
+    "Crash, póquer e outros",
+    4.4
    ]
   ]
  },
  "idades": {
-  "trimestre": "2025-T2",
+  "trimestre": "2026-T3",
   "grupos": [
    "18 a 24",
    "25 a 34",
@@ -197,20 +209,20 @@
    "65 ou mais"
   ],
   "novas": [
-   36.0,
-   26.1,
-   18.4,
-   13.1,
-   4.5,
-   1.9
+   34.9,
+   26.7,
+   19.0,
+   13.0,
+   4.7,
+   1.7
   ],
   "todas": [
-   21.8,
-   33.5,
-   22.4,
-   14.8,
-   5.4,
-   2.1
+   22.2,
+   31.8,
+   22.3,
+   15.4,
+   6.0,
+   2.3
   ]
  },
  "relatorios": [
@@ -227,6 +239,7 @@
   "https://www.srij.turismodeportugal.pt/sites/default/files/2026-01/estatisticas_online_3t_2025.pdf",
   "https://www.srij.turismodeportugal.pt/sites/default/files/2026-03/estatisticas_online_4t_2025.pdf",
   "https://www.srij.turismodeportugal.pt/sites/default/files/2026-06/estatisticas_online_1t_2026.pdf",
-  "https://www.srij.turismodeportugal.pt/sites/default/files/2026-08/Estat%C3%ADsticas_online_2t_2026.pdf"
+  "https://www.srij.turismodeportugal.pt/sites/default/files/2026-08/Estat%C3%ADsticas_online_2t_2026.pdf",
+  "https://www.srij.turismodeportugal.pt/sites/default/files/2026-12/estatisticas_online_3t_2026_0.pdf"
  ]
 }

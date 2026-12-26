@@ -107,7 +107,7 @@ function Idades({ d }: { d: DadosJogo }) {
     <section className="jog-seccao" aria-labelledby="jog-idades">
       <TituloSeccao id="jog-idades" fonte={FONTE}>
         Contas por grupo de idade
-        <Info sobre="as idades"><Ler>Cada linha é um grupo de idades. A barra da esquerda é a percentagem do total de contas e a da direita é a percentagem das contas abertas nesse trimestre. Uma barra maior à direita indica que o peso desse grupo está a aumentar.</Ler>Valores do {nomeT(i.trimestre)}. O valor dos 45 aos 54 anos é a diferença entre a soma dos outros grupos e 100. Uma pessoa com conta em várias plataformas é contada em cada uma. Só se pode jogar a partir dos 18 anos.</Info>
+        <Info sobre="as idades"><Ler>Cada linha é um grupo de idades. A barra da esquerda é a percentagem do total de contas e a da direita é a percentagem das contas abertas nesse trimestre. Uma barra maior à direita indica que o peso desse grupo está a aumentar.</Ler>Valores do {nomeT(i.trimestre)}. Uma pessoa com conta em várias plataformas é contada em cada uma. Só se pode jogar a partir dos 18 anos.</Info>
       </TituloSeccao>
       <div className="jog-idades"><p><span>Todas as contas</span><span /><span>Contas novas</span></p>{i.grupos.map((g, k) => <div key={g} data-dica={`${g} anos\nTodas as contas: ${pct(i.todas[k], 1)}\nContas novas: ${pct(i.novas[k], 1)}`}><span className="jog-lado" data-l=""><b>{pct(i.todas[k], 1)}</b><i style={{ "--v": (i.todas[k] / max).toFixed(3) } as React.CSSProperties} /></span><em>{g}</em><span className="jog-lado"><i style={{ "--v": (i.novas[k] / max).toFixed(3) } as React.CSSProperties} /><b>{pct(i.novas[k], 1)}</b></span></div>)}</div>
     </section>
