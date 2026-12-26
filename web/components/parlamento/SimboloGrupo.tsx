@@ -15,7 +15,7 @@ export function SimboloGrupo({ sigla, altura = 16 }: { sigla: string; altura?: n
   if (!t) return <i aria-hidden="true" />;
   const w = Math.min(Math.round((t[0] / t[1]) * altura), altura * 2.2);
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="gp-simbolo" src={`/partidos/${s}.webp`} alt="" width={w} height={altura} loading="lazy" decoding="async" />;
+  return <img className="gp-simbolo" src={`/partidos/${s}.png`} alt="" width={w} height={altura} loading="lazy" decoding="async" />;
 }
 
 /** O chip de um grupo: o símbolo e a sigla (ou outro texto, como "6 do PS"). */

@@ -210,6 +210,12 @@ export function areas(): Area[] {
           { href: "/chefes-do-governo", nome: "Chefes do Governo desde 1820", icone: "chefes", resumo: "Lista dos chefes do Governo e tempo de cada um no cargo." },
         ] },
         { titulo: "Eleições", itens: menuEleicoes() },
+        { titulo: "Comunicação social", itens: [
+          { href: "/comunicacao-social", nome: "Donos dos media", icone: "comunicacao-social", resumo: "Jornais, rádios e televisões de cada concelho, proprietários, participações e contas das empresas." },
+          { href: "/publicidade-do-estado", nome: "Publicidade do Estado", icone: "publicidade-do-estado", resumo: "Valor pago por cada entidade pública a jornais, rádios, televisões e meios digitais, por campanha." },
+          { href: "/partidos-na-televisao", nome: "Partidos nos noticiários", icone: "partidos-na-televisao", resumo: "Presença de cada partido nos noticiários de horário nobre, por canal e por ano, e nas campanhas eleitorais." },
+          { href: "/sondagens", nome: "Sondagens", icone: "sondagens", resumo: "Resultados e ficha técnica das sondagens depositadas na ERC e registo dos depósitos desde 2011." },
+        ] },
         { titulo: "Finanças públicas", itens: [
           { href: "/contas-do-estado", nome: "Contas do Estado", icone: "contas-do-estado", resumo: "Receitas e despesas das administrações públicas, por tipo e função, desde 1995." },
           { href: "/orcamento", nome: "Orçamento do Estado", icone: "orcamento", resumo: "Votação do Orçamento e das propostas de alteração, por partido." },

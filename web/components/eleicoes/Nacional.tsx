@@ -14,6 +14,7 @@
  * Os resultados por concelho carregam-se quando fazem falta (/dados/eleicoes/<tipo>/<id>); os de
  * freguesia, por distrito, quando se escolhe um concelho (/dados/eleicoes/freguesias/...).
  */
+import Link from "@/components/Ligacao";
 import { deLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useState } from "react";
 
@@ -500,7 +501,8 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
         <ul>{notas.map((n) => <li key={n}>{n}</li>)}</ul>
         <p>
           Fonte: <a href={fonte.pagina}>{fonte.entidade}</a>, resultados do escrutínio provisório (
-          <a href={e.pagina}>{rotuloEleicao(e.id)}</a>).
+          <a href={e.pagina}>{rotuloEleicao(e.id)}</a>).{" "}
+          {tipo === "legislativas" ? <>Ver também <Link href="/sondagens">Sondagens</Link>.</> : null}
         </p>
       </section>
     </div>

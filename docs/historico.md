@@ -18,6 +18,25 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 26 de dezembro de 2026: comunicação social (quatro páginas com dados da ERC)
+
+- Novo grupo **«Comunicação social»** na Política, todo com dados da Entidade Reguladora para a Comunicação Social (ERC). Nenhuma página faz médias, previsões ou juízos: mostram o que a ERC publica.
+- **`/sondagens`** (`pipeline/pipeline/sondagens.py`, `data/temas/sondagens.json`): todos os depósitos desde 2011 e, desde a eleição de 18 de maio de 2025, os resultados de **todas** as
+  sondagens nacionais sobre legislativas. A ficha técnica lê‑se do formulário de depósito, igual para todas as empresas. Os resultados da Pitagórica, da Aximage e da Intercampus leem‑se do PDF e só
+  entram se somarem 100; os do CESOP e do ICS/ISCTE são imagens e passam‑se à mão para `catalogo/sondagens.json`, que também tem as exclusões e as correções, com o motivo. Uma sondagem por ler
+  aparece na página como «ainda sem os resultados». Partidos pela ordem do número de deputados eleitos em 2025, sempre.
+- **`/publicidade-do-estado`** (`publicidade_estado.py`): folhas de cálculo mensais da ERC desde 2021 e totais dos relatórios anuais desde 2016. As grafias do mesmo meio e da mesma entidade
+  juntam‑se em `catalogo/publicidade-estado.json`. Uma campanha repetida em dois relatórios conta uma vez.
+- **`/comunicacao-social`** (`donos_media.py`): listas de registos ativos (de 6 em 6 dias) e Portal da Transparência dos Media (60 entidades por execução, cada uma de 30 em 30 dias). As
+  pessoas singulares nunca ficam guardadas com nome: no ficheiro em bruto há só a contagem e a soma das participações.
+- **`/partidos-na-televisao`**: `data/temas/partidos-tv.json` é **transcrito à mão** dos relatórios da ERC (um por ano, no outono, e um por eleição), com testes que comparam as somas com os totais
+  dos relatórios. Ver `catalogo/atualizacoes-manuais.json`.
+- **Logótipos dos canais** em `web/public/canais/` (PNG com fundo transparente), dos sítios da RTP, do grupo Impresa, da TVI, da CNN Portugal, da CMTV e do News Now; o do Porto Canal é do
+  Wikimedia Commons (Ricardo Chemega, CC BY‑SA 4.0). `web/components/LogoCanal.tsx` dá a todos a mesma superfície, sem
+  caixa por trás, e escolhe a versão de fundo claro ou a de fundo escuro («-escuro»). Quando o canal só publica uma (TVI e News Now, letras brancas; SIC, SIC Notícias, CMTV e Porto Canal, cores), a
+  outra leva uma sombra ou uma luz à volta das letras. Um canal sem ficheiro fica com o
+  nome escrito. Os símbolos dos partidos passaram também a PNG (`web/public/partidos/`) e usam‑se com `web/components/SimboloPartido.tsx`.
+
 ## 26 de dezembro de 2026: medalhas olímpicas na página do desporto
 
 - **`/desporto`** passou a chamar-se «Desporto» e abre com as 32 medalhas olímpicas de Portugal numa vitrina (`web/components/desporto/Medalhas.tsx`): arrumadas por ano, por metal ou por

@@ -41,7 +41,7 @@ export function Orbita({ partidos, iguais, inicial, fixo = false }: { partidos: 
             <g key={o.sigla} className="orb-no" data-gp={o.sigla} style={{ transform: `translate(${q.x}px, ${q.y}px)` }} role={fixo || eCentro ? undefined : "button"} tabIndex={fixo || eCentro ? undefined : 0} aria-label={eCentro ? undefined : `${Math.round(q.p ?? 0)} %, ${o.nome}${fixo ? "" : ": colocar ao centro"}`}
               onClick={fixo || eCentro ? undefined : () => setCentro(o.sigla)} onKeyDown={fixo || eCentro ? undefined : (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setCentro(o.sigla); } }}>
               <circle r={r} className="orb-bola" />
-              {s && <image href={`/partidos/${s}.webp`} x={-r * 0.62} y={-r * 0.62} width={r * 1.24} height={r * 1.24} preserveAspectRatio="xMidYMid meet" />}
+              {s && <image href={`/partidos/${s}.png`} x={-r * 0.62} y={-r * 0.62} width={r * 1.24} height={r * 1.24} preserveAspectRatio="xMidYMid meet" />}
               {!eCentro && <text y={r + 17} textAnchor="middle" className="orb-valor">{Math.round(q.p ?? 0)} %</text>}
             </g>
           );

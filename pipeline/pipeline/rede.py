@@ -76,7 +76,9 @@ def _verificar_redirecionamento(resposta: httpx.Response) -> None:
         return
     destino = resposta.url.join(resposta.headers["Location"])
     origem = resposta.url.host
-    if destino.scheme != "https" or (destino.host != origem and destino.host not in SERVIDORES_OFICIAIS):
+    # A ERC publica as listas de registos como folhas do Google: a exportação responde de um servidor de conteúdos do próprio Google
+    folha_google = origem == "docs.google.com" and destino.host.endswith(".googleusercontent.com")
+    if destino.scheme != "https" or (destino.host != origem and destino.host not in SERVIDORES_OFICIAIS and not folha_google):
         raise RedirecionamentoRecusado(f"{resposta.url} redireciona para {destino}: recusado")
 
 

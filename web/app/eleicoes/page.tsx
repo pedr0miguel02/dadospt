@@ -10,7 +10,7 @@ import { cartaoPolitica } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Política: eleições, Parlamento e contas públicas",
-  description: "Resultados de todas as eleições, Parlamento, Presidente da República, Orçamento do Estado, contratos públicos, fundos europeus e finanças das câmaras.",
+  description: "Resultados de todas as eleições, Parlamento, Presidente da República, Orçamento do Estado, sondagens, comunicação social, contratos públicos, fundos europeus e finanças das câmaras.",
   alternates: { canonical: "/eleicoes" },
 };
 

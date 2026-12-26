@@ -80,7 +80,7 @@ async function carregarTodas(srcs: string[]): Promise<Map<string, HTMLImageEleme
 function desenharSimbolos(ctx: Ctx, imgs: Map<string, HTMLImageElement | null>, ids: string[], x: number, yCentro: number, altura: number, medir = false): number {
   let xx = x;
   for (const id of ids) {
-    const im = imgs.get(`/partidos/${id}.webp`);
+    const im = imgs.get(`/partidos/${id}.png`);
     const t = SIMBOLOS[id];
     if (!im || !t) continue;
     const w = Math.min((t[0] / t[1]) * altura, altura * 2.2);
@@ -199,7 +199,7 @@ async function pecaBarras(v: Extract<Visual, { tipo: "barras" }>): Promise<Peca>
   const srcs: string[] = [];
   for (const it of itens) {
     if (it.pais) { const b = bandeira(it.pais); if (b) srcs.push(b.src); }
-    for (const s of it.simbolos ?? []) srcs.push(`/partidos/${s}.webp`);
+    for (const s of it.simbolos ?? []) srcs.push(`/partidos/${s}.png`);
   }
   const imgs = await carregarTodas(srcs);
   const LINHA = itens.length > 22 ? 28 : 34;
@@ -380,7 +380,7 @@ function lugaresHemiciclo(total: number, cx: number, cy: number, raio: number): 
 }
 
 async function pecaHemiciclo(v: Extract<Visual, { tipo: "hemiciclo" }>): Promise<Peca> {
-  const imgs = await carregarTodas(v.partidos.flatMap((p) => p.simbolos.map((s) => `/partidos/${s}.webp`)));
+  const imgs = await carregarTodas(v.partidos.flatMap((p) => p.simbolos.map((s) => `/partidos/${s}.png`)));
   const legenda = v.partidos.filter((p) => p.lugares > 0);
   const altura = Math.max(400, 60 + legenda.length * 34);
   return {

@@ -55,7 +55,7 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
         {pontos.map((p) => { const s = SIMBOLO_GP[p.sigla]; return (
           <g key={p.sigla} data-gp={p.sigla} className="orb-no" style={{ transform: `translate(${p.x}px, ${p.y}px)` }} tabIndex={0} role="img" aria-label={`${p.nome}: a favor ${pc(p.f)}, abstenção ${pc(p.a)}, contra ${pc(p.c)}`} onFocus={() => setAtivo(p.sigla)} onPointerEnter={() => setAtivo(p.sigla)}>
             <circle r={23} className="orb-bola" />
-            {s && <image href={`/partidos/${s}.webp`} x={-14} y={-14} width={28} height={28} preserveAspectRatio="xMidYMid meet" />}
+            {s && <image href={`/partidos/${s}.png`} x={-14} y={-14} width={28} height={28} preserveAspectRatio="xMidYMid meet" />}
           </g>); })}
       </svg>
       <ul className="tv-lista" onPointerLeave={() => setAtivo(null)}>

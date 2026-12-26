@@ -40,7 +40,7 @@ export default function Termos() {
           </p>
           <p>
             O Lusómetro não tem qualquer ligação às entidades cujos dados apresenta nem representa a posição de nenhuma delas.
-            Os nomes, os símbolos dos partidos e os brasões dos municípios pertencem aos respetivos titulares e servem apenas
+            Os nomes, os símbolos dos partidos, os logótipos dos canais de televisão e os brasões dos municípios pertencem aos respetivos titulares e servem apenas
             para identificar a quem os dados dizem respeito. As contribuições voluntárias, através do botão &ldquo;Oferecer um café&rdquo;, não dão acesso a nada nem
             influenciam o conteúdo do site.
           </p>

@@ -14,7 +14,7 @@ export function simbolo(id: string, altura = 20): [string, number, number] | nul
   const t = SIMBOLOS[real];
   if (!t) return null;
   const w = Math.min(Math.round((t[0] / t[1]) * altura), 40);
-  return [`/partidos/${real}.webp`, w, Math.round((w * t[1]) / t[0])];
+  return [`/partidos/${real}.png`, w, Math.round((w * t[1]) / t[0])];
 }
 
 export function votoDoGrupo(codigos: string[], distrito: string | null): DadosVoto | null {

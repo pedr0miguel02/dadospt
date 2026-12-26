@@ -35,7 +35,7 @@ export function Simbolos({ ids, cores, altura = 18, soSimbolo = false }: { ids: 
         if (!t) return <span key={k} className="ele-cor" style={{ background: corVar(id) }} />;
         const h = Math.min(altura, t[1]);
         const w = Math.min(Math.round((t[0] / t[1]) * h), altura * 2.6);
-        return <img key={k} className="ele-simbolo" src={`/partidos/${id}.webp`} width={w} height={Math.round((w * t[1]) / t[0])} alt="" loading="lazy" decoding="async" />;
+        return <img key={k} className="ele-simbolo" src={`/partidos/${id}.png`} width={w} height={Math.round((w * t[1]) / t[0])} alt="" loading="lazy" decoding="async" />;
       })}
     </span>
   );

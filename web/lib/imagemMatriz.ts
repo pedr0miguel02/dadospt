@@ -67,7 +67,7 @@ const CABECA = 84;
 
 export async function desenharMatriz(m: Moldura, d: DadosMatriz): Promise<Blob> {
   const siglas = [...new Set([...d.colunas, ...d.linhas])];
-  const imgs = new Map(await Promise.all(siglas.map(async (s) => [s, d.simbolos[s] ? await carregar(`/partidos/${d.simbolos[s]}.webp`) : null] as const)));
+  const imgs = new Map(await Promise.all(siglas.map(async (s) => [s, d.simbolos[s] ? await carregar(`/partidos/${d.simbolos[s]}.png`) : null] as const)));
 
   const larguraUtil = 1120 - 2 * DENTRO;
   const n = d.colunas.length;

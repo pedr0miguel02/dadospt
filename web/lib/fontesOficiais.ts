@@ -46,6 +46,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "Governo", nome: "Portal do Governo", url: "https://www.portugal.gov.pt", grupo: "estado", texto: "Composição do Governo e chefes do Governo desde 1820." },
   { id: "MAI", nome: "Ministério da Administração Interna", url: "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx", grupo: "estado", texto: "Resultados de todas as eleições, desde 1975." },
   { id: "TC", nome: "Tribunal Constitucional", url: "https://www.tribunalconstitucional.pt/tc/partidos.html", grupo: "estado", texto: "Registo dos partidos políticos: nomes, siglas e símbolos." },
+  { id: "ERC", nome: "Entidade Reguladora para a Comunicação Social (ERC)", url: "https://www.erc.pt", grupo: "estado", texto: "Sondagens depositadas, publicidade institucional do Estado, registos e proprietários dos órgãos de comunicação social e presença dos partidos nos noticiários." },
   { id: "DGO", nome: "Entidade Orçamental (Direção-Geral do Orçamento)", url: "https://www.dgo.gov.pt", grupo: "estado", texto: "Valores do Orçamento do Estado, publicados em dados.gov.pt." },
   { id: "DR", nome: "Diário da República", url: "https://diariodarepublica.pt", grupo: "estado", texto: "Atos da 1.ª série, coeficiente de atualização das rendas e feriados fixados por lei." },
   { id: "IMPIC", nome: "Instituto dos Mercados Públicos, do Imobiliário e da Construção (Portal BASE)", url: "https://www.base.gov.pt", grupo: "estado", texto: "Contratos públicos do Estado e das autarquias." },

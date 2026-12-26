@@ -92,6 +92,9 @@ RECOLHAS = {
     "orcas": "Orcas na costa: avisos à navegação (Instituto Hidrográfico)",
     "vulcoes": "Vulcões: erupções nos Açores e na Madeira (Smithsonian Institution)",
     "areas_protegidas": "O registo das áreas protegidas: confirmar se mudou (ICNF)",
+    "publicidade_estado": "Publicidade do Estado: planos de meios de cada campanha (ERC)",
+    "sondagens": "Sondagens políticas depositadas (ERC)",
+    "donos_media": "Donos dos órgãos de comunicação social: registos, participações e contas (ERC)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }
 
