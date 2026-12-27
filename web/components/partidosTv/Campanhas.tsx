@@ -3,7 +3,6 @@
 /** As campanhas eleitorais: uma linha por candidatura e um ponto por canal, na percentagem das presenças que o canal lhe deu. */
 import { useState } from "react";
 
-import { LogoCanal, temLogo } from "@/components/LogoCanal";
 import { Seletor } from "@/components/Seletor";
 import { SimboloPartido, temSimbolo } from "@/components/SimboloPartido";
 import type { Campanha } from "@/lib/partidosTv";
@@ -20,7 +19,7 @@ export function Campanhas({ l, cores }: { l: Campanha[]; cores: Record<string, s
     <>
       <div className="ptv-comandos" data-sem-imagem=""><Seletor legenda="Eleição" valor={id} onMudar={(v) => { setId(v); setCanal(null); }} opcoes={l.map((x) => ({ valor: x.id, rotulo: NOMES[x.id]?.[0] ?? x.nome, curto: NOMES[x.id]?.[1] }))} /></div>
       <p className="ptv-frase">{c.nome}. Noticiários de horário nobre, <b>{c.periodo.replace(" a ", "\u00a0a\u00a0")}</b>.</p>
-      <div className="ptv-canais" role="group" aria-label="Canal">{canais.map((x) => <button key={x} type="button" aria-pressed={canal === x} onClick={() => setCanal(canal === x ? null : x)} data-texto={temLogo(x) ? undefined : ""}><LogoCanal canal={x} area={1700} largura={88} altura={33} /><small>{num(c.canais[x][0])}</small></button>)}</div>
+      <div className="ptv-canais" role="group" aria-label="Canal">{canais.map((x) => <button key={x} type="button" aria-pressed={canal === x} onClick={() => setCanal(canal === x ? null : x)}><strong>{x}</strong><small>{num(c.canais[x][0])}</small></button>)}</div>
       <div className="ptv-mesa" ref={ref} data-visto={visto || undefined} data-sem-movimento="" data-muitas={n > 14 || undefined}>
         <div className="ptv-regua" aria-hidden="true"><span /><div>{marcas.map((m) => <i key={m} style={{ left: `${(m / max) * 100}%` }}>{m === marcas.at(-1) ? pct(m, 0) : m}</i>)}</div><span /></div>
         <ul>

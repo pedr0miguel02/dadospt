@@ -161,6 +161,11 @@ def concelho(nome: str, distrito: str) -> str | None:
     return c[0] if c else None
 
 
+# Canais que deixaram de emitir e continuam na lista de registos ativos: não entram. O Conta Lá saiu do ar a 1 de novembro de 2026
+# e a empresa foi declarada insolvente a 24 de novembro (Tribunal Judicial da Comarca de Lisboa).
+SEM_EMISSAO = re.compile(r"^Conta Lá (Norte|Centro|Sul|Rural)$", re.I)
+
+
 def registos(folhas: dict[str, tuple[list[str], list[list[str]]]], pessoas: set[str], organizacoes: set[str]) -> list[dict]:
     """Os órgãos com registo ativo. O proprietário fica pelo nome ou, se for uma pessoa singular, sem nome."""
     r = []
@@ -171,7 +176,7 @@ def registos(folhas: dict[str, tuple[list[str], list[list[str]]]], pessoas: set[
         for l in linhas:
             v = {k: " ".join(l[i].split()) for k, i in col.items()}
             distrito = v.get("distrito") or distrito  # em algumas listas o distrito só vem na primeira linha do grupo
-            if not v["nome"] or v["nome"].upper() == COLUNAS[sigla]["nome"]:
+            if not v["nome"] or v["nome"].upper() == COLUNAS[sigla]["nome"] or SEM_EMISSAO.match(v["nome"]):
                 continue
             o = {"t": tipo, "n": v["nome"], "o": dono(v["dono"], pessoas, organizacoes)}
             if c := concelho(v.get("concelho", ""), distrito):

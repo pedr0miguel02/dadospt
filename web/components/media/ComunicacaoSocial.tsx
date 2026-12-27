@@ -12,9 +12,9 @@ import { type GrupoMin, Grupos } from "./Grupos";
 import { Procura } from "./Procura";
 import { Televisao } from "./Televisao";
 
-export interface Inicial { canais: Orgao[]; parados: number; redes: Orgao[]; imprensa: Orgao[]; empresas: Record<number, EmpresaMin> }
+export interface Inicial { canais: Orgao[]; redes: Orgao[]; imprensa: Orgao[]; empresas: Record<number, EmpresaMin> }
 
-export function ComunicacaoSocial({ nomes, contagem, grupos, inicial, ano, total, canais }: { nomes: [string, string][]; contagem: Contagem; grupos: GrupoMin[]; inicial: Inicial; ano: string; total: number; canais: number }) {
+export function ComunicacaoSocial({ nomes, contagem, grupos, inicial, total }: { nomes: [string, string][]; contagem: Contagem; grupos: GrupoMin[]; inicial: Inicial; total: number }) {
   const [d, setD] = useState<{ orgaos: Orgao[]; empresas: EmpresaMin[] } | null>(null);
   useEffect(() => { void fetch("/dados/donos-media.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => undefined); }, []);
   // Até os registos chegarem, só há as empresas dos canais e das publicações com que a página abre
@@ -22,10 +22,10 @@ export function ComunicacaoSocial({ nomes, contagem, grupos, inicial, ano, total
   const lugares = useMemo(() => Object.fromEntries(nomes), [nomes]), comum = { orgaos: d?.orgaos ?? null, E, lugares };
   return (
     <>
-      <Procura {...comum} total={total} />
-      <Televisao {...comum} canais={inicial.canais} parados={inicial.parados} ano={ano} total={canais} />
+      <Televisao canais={inicial.canais} E={E} />
       <BandaFM {...comum} redes={inicial.redes} />
       <Banca {...comum} inicial={inicial.imprensa} />
+      <Procura {...comum} total={total} />
       <Concelhos {...comum} nomes={nomes} contagem={contagem} />
       <Grupos {...comum} grupos={grupos} />
     </>

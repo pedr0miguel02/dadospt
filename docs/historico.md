@@ -21,13 +21,16 @@ Contacto do projeto: lusometropt@outlook.pt (em
 ## 27 de dezembro de 2026: página «Jornais, rádios e televisões» refeita
 
 - **`/comunicacao-social`** tem uma forma de escolher para cada meio (`components/media/`):
-  - **Canais de televisão** (`Televisao.tsx`): ecrãs ligados por um cabo à empresa que os detém. Só aparecem os canais generalistas e de informação, de âmbito nacional ou regional, segundo a classificação do
-    registo da ERC (`canalPrincipal` em `lib/comunicacaoSocial.ts`): 12 dos 73 registados. Os três canais Conta Lá cumprem a regra mas não aparecem: continuam na lista de registos ativos e deixaram de emitir a 1 de novembro de 2026 (`semEmissao`; empresa declarada insolvente a 24 de novembro). A RTP Notícias e a RTP Memória estão no registo como «acesso com assinatura», mas também são gratuitas na TDT (ANACOM), e é isso que a ficha indica (`naTdt`). É uma decisão do autor: os outros canais temáticos e os internacionais não têm ecrã nem logótipo. Estão só em texto, por empresa, em «Mais canais de televisão» (`MaisCanais.tsx`), fechado até se pedir. A regra é a do registo, não uma lista escolhida à mão.
+  - **Empresas com canais de televisão** (`Televisao.tsx`): a mesma lista da página das empresas do Estado (`components/empresas-estado/lista.css`), com pesquisa, tema e ordem. Cada linha é uma empresa, com os canais registados, os
+    rendimentos, o capital próprio, o passivo e o resultado do último ano declarado à ERC. Ao tocar abrem os proprietários, os rendimentos de cada ano e os canais. Aparecem as oito primeiras e o botão «Mais canais de televisão» mostra as outras.
+    A RTP Notícias e a RTP Memória estão no registo como «acesso com assinatura», mas também são gratuitas na TDT (ANACOM), e é isso que a ficha indica (`naTdt`).
+    Os canais Conta Lá não entram (`SEM_EMISSAO` em `pipeline/pipeline/donos_media.py`): deixaram de emitir a 1 de novembro de 2026 e a empresa foi declarada insolvente a 24 de novembro, mas continuam na lista de registos ativos.
   - **Rádios na banda FM** (`BandaFM.tsx`): todas as licenças locais pela frequência, com um ponteiro que se arrasta, o mapa dos concelhos e a lista das rádios.
   - **Jornais, revistas e publicações na internet** (`Banca.tsx`): os títulos empilhados por periodicidade, com filtros de conteúdo e de suporte.
   - **Concelhos** (`Concelhos.tsx`), **grupos** (`Grupos.tsx`) e **procura** por nome ou empresa (`Procura.tsx`).
 - Ao escolher um órgão abre sempre a mesma ficha (`Ficha.tsx`), com os proprietários em fios (`Cabos.tsx`): a grossura é a percentagem e «+» mostra quem detém essa entidade.
-- Saíram `Capa`, `Donos`, `Orgaos`, `Quiosque` e `Radio`. As versões para fundo escuro dos logótipos da RTP Açores e da RTP Madeira ficaram com letras brancas.
+- Saíram `Capa`, `Donos`, `Orgaos`, `Quiosque` e `Radio`.
+- **Sem logótipos de canais em todo o site** (decisão do autor): nas páginas da comunicação social, dos partidos nos noticiários e da publicidade do Estado os canais aparecem pelo nome. Saíram `LogoCanal`, `lib/logotiposCanais.json` e `public/canais/`.
 
 ## 27 de dezembro de 2026: eletricidade por concelho e páginas dos concelhos mais completas
 
@@ -78,14 +81,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
   pessoas singulares nunca ficam guardadas com nome: no ficheiro em bruto há só a contagem e a soma das participações.
 - **`/partidos-na-televisao`**: `data/temas/partidos-tv.json` é **transcrito à mão** dos relatórios da ERC (um por ano, no outono, e um por eleição), com testes que comparam as somas com os totais
   dos relatórios. Ver `catalogo/atualizacoes-manuais.json`.
-- **Logótipos dos canais** em `web/public/canais/` (PNG com fundo transparente), dos sítios da RTP, do grupo Impresa, da TVI, da CNN Portugal, da CMTV e do News Now; o do Porto Canal é do
-  Wikimedia Commons (Ricardo Chemega, CC BY‑SA 4.0). `web/components/LogoCanal.tsx` dá a todos a mesma superfície, sem
-  caixa por trás, e escolhe a versão de fundo claro ou a de fundo escuro («-escuro»). Quando o canal só publica uma (TVI e News Now, letras brancas; SIC, SIC Notícias, CMTV e Porto Canal, cores), a
-  outra leva uma sombra ou uma luz à volta das letras. Um canal sem ficheiro fica com o
-  nome escrito. Os símbolos dos partidos passaram também a PNG (`web/public/partidos/`) e usam‑se com `web/components/SimboloPartido.tsx`.
-
-### Revisão das quatro páginas (26 de dezembro, à noite)
-
+- **Logótipos dos canais**: retirados a 27 de dezembro de 2026.
 - **Endereço da página** (`web/lib/endereco.ts`): o Safari recusa mais de 100 alterações do endereço em 10 segundos e lança um erro que deita a página abaixo («This page couldn't load»). Arrastar o
   dedo por um gráfico chegava para isso. `guardarEndereco()` muda o endereço no máximo uma vez em cada 0,7 segundos. **Nenhum componente deve chamar `history.replaceState` diretamente** (a única
   exceção é `components/onu/Votacoes.tsx`, que guarda o estado da navegação).
@@ -93,13 +89,12 @@ Contacto do projeto: lusometropt@outlook.pt (em
   rádio ou o desenho de um jornal. A cadeia de propriedade guarda o caminho: tocar na faixa de baixo ou em «Voltar» recua um passo. No telemóvel mostram‑se três níveis de cada vez.
 - **`/publicidade-do-estado`**: «Campanhas e a regra dos 25 %» (`components/publicidade/Regional.tsx`) substitui o gráfico de pontos. Uma folha por campanha, em dois lados (menos de 25 % e 25 % ou
   mais) e em faixas. Na página de anúncios, o valor só aparece onde cabe e os outros meios escrevem‑se inteiros, com a conta dos que ficam de fora.
-- **`/partidos-na-televisao`**: no telemóvel há um só televisor e os logótipos por baixo mudam de canal.
+- **`/partidos-na-televisao`**: no telemóvel há um só televisor e os nomes por baixo mudam de canal.
 - **`/sondagens`**: tocar num ponto abre um balão com o valor, a empresa e a data. Na tabela do telemóvel, a empresa está por baixo da data.
 - **RTP Notícias**: é o nome da RTP3 desde 12 de outubro de 2025. Os relatórios da ERC até esse ano escrevem RTP3; `comNomesDeHoje()` (`web/lib/partidosTv.ts`) e o catálogo da publicidade
   trocam o nome, e a informação ao lado do título explica‑o.
 - **Corrigido noutras páginas**: a coluna «Oficial» do simulador de mandatos saía do cartão no Safari (a tabela refaz‑se com `key` quando a coluna aparece) e a etiqueta dos países em `/mundo` alargava a
   página no telemóvel.
-- **17 logótipos novos** de canais e rádios da RTP, da SIC e da TVI. O da RTP Mundo foi tirado do PNG branco sobre azul que a RTP publica.
 
 ## 26 de dezembro de 2026: medalhas olímpicas na página do desporto
 

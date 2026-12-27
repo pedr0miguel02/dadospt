@@ -16,6 +16,7 @@ import { euros, eurosExtenso } from "@/lib/euros";
 import { dataLonga } from "@/lib/periodos";
 
 import "../../parlamento/parlamento.css";
+import "@/components/empresas-estado/lista.css";
 import "../empresasEstado.css";
 
 export const dynamicParams = false;

@@ -54,11 +54,11 @@ export type EmpresaMin = Pick<Empresa, "n" | "d" | "c" | "g" | "m" | "p">;
 export const chaveOrgao = (o: Orgao) => `${o.t}|${o.n}|${o.c ?? ""}|${o.r ?? ""}`;
 /** «Temático - Informação» → «Informação»; «Temático» fica como está. */
 export const conteudo = (k?: string) => { const s = (k ?? "").replace(/^Temático(?: Desportivo)?\s*[-–]\s*/, "").replace(/\s*\/\s*/g, " e ").trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : ""; };
-/** Canais que deixaram de emitir e continuam na lista de registos ativos. O Conta Lá saiu do ar a 1 de novembro de 2026 e a empresa foi declarada insolvente
-    a 24 de novembro (Tribunal Judicial da Comarca de Lisboa). Quando a ERC cancelar os registos, deixam de aparecer em todo o lado sem ser preciso mexer aqui. */
-export const semEmissao = (o: Orgao) => o.t === 2 && /^Conta Lá /.test(o.n);
-/** Os canais de televisão que a página mostra: os generalistas e os de informação, de âmbito nacional ou regional, segundo o registo. */
-export const canalPrincipal = (o: Orgao) => o.t === 2 && !semEmissao(o) && (o.a === "Nacional" || o.a === "Regional") && (o.k === "Generalista" || o.k === "Temático - Informação");
+/** Um canal generalista ou de informação, de âmbito nacional ou regional, segundo o registo. */
+export const canalPrincipal = (o: Orgao) => o.t === 2 && (o.a === "Nacional" || o.a === "Regional") && (o.k === "Generalista" || o.k === "Temático - Informação");
+/** O conteúdo de um canal em grupos, a partir do que o registo diz («Temático - Cinema/ Séries» fica em «Cinema e séries»). */
+const TEMAS_TV: [RegExp, string][] = [[/^Generalista/i, "Generalista"], [/Desport/i, "Desporto"], [/Informação/i, "Informação"], [/Cinema|Séries/i, "Cinema e séries"], [/Infantil/i, "Infantil e juvenil"], [/Entretenimento|Mulher/i, "Entretenimento"], [/Relig/i, "Religião"], [/Cultura|Hist/i, "Cultura e história"], [/Saúde/i, "Saúde"], [/Adultos/i, "Adultos"]];
+export const temaTv = (o: Orgao) => TEMAS_TV.find(([r]) => r.test(o.k ?? ""))?.[1] ?? "Sem tema indicado";
 /** Canais que o registo dá como «acesso com assinatura» e que a TDT também transmite, sem custos, desde dezembro de 2016 (ANACOM, perguntas frequentes sobre a TDT). */
 const TAMBEM_NA_TDT = new Set(["RTP Notícias", "RTP Memória"]);
 export const naTdt = (o: Orgao) => o.t === 2 && (/livre$/.test(o.r ?? "") || TAMBEM_NA_TDT.has(o.n));
