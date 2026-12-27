@@ -1,0 +1,1113 @@
+{
+ "nota": "Nomes, setores, NIF e função das empresas do Estado, e os valores das fichas do CFP que não se usam. Lido por pipeline/empresas_estado.py.",
+ "setores": [
+  ["saude", "Saúde"],
+  ["transportes", "Transportes e infraestruturas"],
+  ["agua", "Água, agricultura e energia"],
+  ["cultura", "Comunicação e cultura"],
+  ["imobiliario", "Imobiliário e construção"],
+  ["servicos", "Indústria e serviços"],
+  ["financas", "Banca e finanças"]
+ ],
+ "anular": [
+  {
+   "ficheiro": "2023_2024",
+   "sigla": "IPO Coimbra",
+   "anos": [2024],
+   "campos": ["trab", "vn", "pes", "fse", "cmv", "ativo", "cp", "pas", "cap", "ebitda", "ebit", "rl", "div"],
+   "mostrar": true,
+   "motivo": "A ficha de 2024 repete, valor por valor, a dos Museus e Monumentos de Portugal."
+  },
+  {
+   "ficheiro": "2023_2024",
+   "sigla": "ULSLO",
+   "anos": [2024],
+   "campos": ["trab", "vn", "pes", "fse", "cmv", "ativo", "cp", "pas", "cap", "ebitda", "ebit", "rl", "div"],
+   "mostrar": true,
+   "motivo": "A ficha de 2024 repete, valor por valor, a da ULS de Barcelos/Esposende."
+  },
+  {
+   "ficheiro": "2023_2024",
+   "sigla": "EDM",
+   "anos": [2023, 2024],
+   "campos": ["ativo", "cp", "pas", "cap"],
+   "mostrar": true,
+   "motivo": "O ativo, o passivo e o capital próprio de 2024 repetem os da ENSE. Os de 2023 são os do relatório anterior."
+  },
+  {
+   "ficheiro": "2023_2024",
+   "sigla": "MMP",
+   "anos": [2024],
+   "campos": ["ativo", "cp", "pas"],
+   "mostrar": true,
+   "motivo": "Na ficha de 2024, o ativo não é igual à soma do capital próprio e do passivo."
+  },
+  {
+   "ficheiro": "20241127",
+   "sigla": "HL",
+   "anos": [2023],
+   "campos": ["ebitda", "ebit", "rl"],
+   "motivo": "Repete os valores da CP."
+  },
+  {
+   "ficheiro": "20241127",
+   "sigla": "H Santarém",
+   "anos": [2023],
+   "campos": ["rl"],
+   "motivo": "Repete o valor do Centro Hospitalar Tondela‑Viseu."
+  },
+  {
+   "ficheiro": "20241127",
+   "sigla": "IPO Porto",
+   "anos": [2022],
+   "campos": ["vn"],
+   "motivo": "Zero, quando o relatório anterior tem 171 milhões."
+  },
+  {
+   "ficheiro": "20240228",
+   "sigla": "ULSM",
+   "anos": [2021],
+   "campos": ["trab"],
+   "motivo": "191 trabalhadores, quando os relatórios anterior e seguinte têm 2801 e 2802."
+  },
+  {
+   "ficheiro": "20240228",
+   "sigla": "EDIA",
+   "anos": [2021],
+   "campos": ["cp", "pas"],
+   "motivo": "Classificação de subsídios que os relatórios anterior e seguinte não usam."
+  },
+  {
+   "ficheiro": "20240228",
+   "sigla": "TAP SGPS",
+   "anos": [2021, 2022],
+   "campos": ["trab", "vn", "pes", "fse", "cmv", "ativo", "cp", "pas", "cap", "ebitda", "ebit", "rl", "div"],
+   "motivo": "Contas do grupo, e não da empresa."
+  },
+  {
+   "ficheiro": "20241127",
+   "sigla": "TAP SGPS",
+   "anos": [2022, 2023],
+   "campos": ["trab", "vn", "pes", "fse", "cmv", "ativo", "cp", "pas", "cap", "ebitda", "ebit", "rl", "div"],
+   "mostrar": true,
+   "motivo": "Em 2022, a fonte só tem as contas de todo o grupo, que não são comparáveis com as dos outros anos."
+  }
+ ],
+ "consolidadas": ["AdP", "AICEP", "CP", "IP", "IdD", "Metro Porto", "Metro Lisboa", "PARVALOREM", "TAP SA", "APA", "CGD", "BPF"],
+ "extintas": ["APFF", "HML", "PARUPS", "Soflusa", "SOFLUSA", "Transtejo"],
+ "regionais": ["Atlântico Line", "EDA Renováveis", "EDA", "GLOBALEDA", "HDES", "HH", "HSEIT", "Ilhas de Valor", "IROA", "Lotaçor", "PJCSC", "Portos dos Açores", "Santa Catarina", "SATA Aeródromos", "SATA", "SATA Internacional", "SEGMA", "Teatro Micaelense", "APRAM", "ARM", "CARAM", "EEM", "EEM Biotecnologia", "EMACOM", "ENEREEM", "GESBA", "HF", "IHM", "MPE", "PATRIRAM", "MT", "SDPO", "SDM", "SDNM", "SESARAM", "SMD", "SDPS", "STARTUP MADEIRA", "Tiim"],
+ "intercalar": {
+  "ano": 2025,
+  "url": "https://www.cfp.pt/pt/publicacoes/sectores-das-administracoes-publicas/relatorio-intercalar-de-monitorizacao-do-sector-empresarial-do-estado-em-2025",
+  "titulo": "Relatório intercalar de monitorização do setor empresarial do Estado em 2025",
+  "negativas": {
+   "2024": 34,
+   "2025": 36
+  },
+  "2024": {
+   "saude": {
+    "trab": 144335,
+    "vn": 11792.4,
+    "ebitda": -1518.7,
+    "rl": -1752.8,
+    "ativo": 5970.3,
+    "cp": -1195.1,
+    "pas": 7165.4
+   },
+   "transportes": {
+    "trab": 20517,
+    "vn": 6804.4,
+    "ebitda": 1668.9,
+    "rl": 202.6,
+    "ativo": 49058.8,
+    "cp": 20974.4,
+    "pas": 28084.3
+   },
+   "outras": {
+    "trab": 11156,
+    "vn": 1812.3,
+    "ebitda": 874.7,
+    "rl": 259.5,
+    "ativo": 13531.8,
+    "cp": 1246.1,
+    "pas": 12285.7
+   },
+   "financeiras": {
+    "trab": 11109,
+    "vn": 3560.7,
+    "rl": 1800.2,
+    "ativo": 111724.1,
+    "cp": 16060.5,
+    "pas": 95663.5
+   }
+  },
+  "2025": {
+   "saude": {
+    "vn": 13760.2,
+    "ebitda": -1573.6,
+    "rl": -1824.8,
+    "ativo": 7355.0,
+    "cp": -1542.6,
+    "pas": 8897.6
+   },
+   "transportes": {
+    "vn": 6911.6,
+    "ebitda": 1552.4,
+    "rl": 163.6,
+    "ativo": 50813.2,
+    "cp": 22841.7,
+    "pas": 27971.5
+   },
+   "outras": {
+    "vn": 1857.3,
+    "ebitda": 871.5,
+    "rl": 236.8,
+    "ativo": 13683.9,
+    "cp": 1682.4,
+    "pas": 12001.5
+   },
+   "financeiras": {
+    "vn": 3540.2,
+    "rl": 1968.4,
+    "ativo": 114225.1,
+    "cp": 16943.7,
+    "pas": 97281.4
+   }
+  },
+  "totais": {
+   "2024": {
+    "vn": 20409.1,
+    "ebitda": 1024.9,
+    "rl": -1290.7,
+    "ativo": 68560.8,
+    "cp": 21025.4,
+    "pas": 47535.4
+   },
+   "2025": {
+    "vn": 22529.1,
+    "ebitda": 850.3,
+    "rl": -1424.3,
+    "ativo": 71852.1,
+    "cp": 22981.5,
+    "pas": 48870.6
+   }
+  }
+ },
+ "empresas": [
+  {
+   "id": "infraestruturas-de-portugal",
+   "sigla": "IP",
+   "curto": "Infraestruturas de Portugal",
+   "nome": "Infraestruturas de Portugal, S.A.",
+   "setor": "transportes",
+   "nif": "503933813",
+   "faz": "Gere a rede nacional de estradas e de caminho de ferro.",
+   "carteira": "Infraestuturas de Portugal, S.A."
+  },
+  {
+   "id": "tap",
+   "sigla": "TAP SA",
+   "curto": "TAP",
+   "nome": "TAP – Transportes Aéreos Portugueses, S.A.",
+   "setor": "transportes",
+   "nif": "500278725",
+   "faz": "Companhia aérea."
+  },
+  {
+   "id": "cp",
+   "sigla": "CP",
+   "curto": "CP",
+   "nome": "CP – Comboios de Portugal, E.P.E.",
+   "setor": "transportes",
+   "nif": "500498601",
+   "faz": "Transporta passageiros em comboios urbanos, regionais e de longo curso."
+  },
+  {
+   "id": "metropolitano-de-lisboa",
+   "sigla": "Metro Lisboa",
+   "curto": "Metropolitano de Lisboa",
+   "nome": "Metropolitano de Lisboa, E.P.E.",
+   "setor": "transportes",
+   "nif": "500192855",
+   "faz": "Gere e explora o metro de Lisboa."
+  },
+  {
+   "id": "metro-do-porto",
+   "sigla": "Metro Porto",
+   "curto": "Metro do Porto",
+   "nome": "Metro do Porto, S.A.",
+   "setor": "transportes",
+   "nif": "503278602",
+   "faz": "Gere o metro da Área Metropolitana do Porto."
+  },
+  {
+   "id": "metro-mondego",
+   "sigla": "Metro Mondego",
+   "curto": "Metro Mondego",
+   "nome": "Metro Mondego, S.A.",
+   "setor": "transportes",
+   "nif": "503671320",
+   "faz": "Desenvolve e explora o sistema de autocarros elétricos em via própria de Coimbra, Miranda do Corvo e Lousã."
+  },
+  {
+   "id": "transtejo-soflusa",
+   "sigla": "TTSL",
+   "curto": "Transtejo Soflusa",
+   "nome": "TTSL – Transtejo Soflusa, S.A.",
+   "setor": "transportes",
+   "nif": "500723770",
+   "faz": "Transporta passageiros de barco entre Lisboa e a margem sul do Tejo.",
+   "lista": "Transtejo"
+  },
+  {
+   "id": "mobi-e",
+   "sigla": "Mobi.E",
+   "curto": "MOBI.E",
+   "nome": "MOBI.E, S.A.",
+   "setor": "transportes",
+   "nif": "509767605",
+   "faz": "Gere a plataforma da rede pública de carregamento de veículos elétricos."
+  },
+  {
+   "id": "nav-portugal",
+   "sigla": "NAV",
+   "curto": "NAV Portugal",
+   "nome": "Navegação Aérea de Portugal – NAV Portugal, E.P.E.",
+   "setor": "transportes",
+   "nif": "504448064",
+   "faz": "Presta o serviço de controlo do tráfego aéreo."
+  },
+  {
+   "id": "porto-de-leixoes",
+   "sigla": "APDL",
+   "curto": "Portos do Douro, Leixões e Viana do Castelo",
+   "nome": "APDL – Administração dos Portos do Douro, Leixões e Viana do Castelo, S.A.",
+   "setor": "transportes",
+   "nif": "501449752",
+   "faz": "Gere os portos de Leixões, do Douro e de Viana do Castelo."
+  },
+  {
+   "id": "porto-de-aveiro",
+   "sigla": "APA",
+   "curto": "Porto de Aveiro",
+   "nome": "APA – Administração do Porto de Aveiro, S.A.",
+   "setor": "transportes",
+   "nif": "501431535",
+   "faz": "Gere os portos de Aveiro e da Figueira da Foz."
+  },
+  {
+   "id": "porto-de-lisboa",
+   "sigla": "APL",
+   "curto": "Porto de Lisboa",
+   "nome": "APL – Administração do Porto de Lisboa, S.A.",
+   "setor": "transportes",
+   "nif": "501202021",
+   "faz": "Gere o porto de Lisboa."
+  },
+  {
+   "id": "porto-de-setubal",
+   "sigla": "APSS",
+   "curto": "Portos de Setúbal e Sesimbra",
+   "nome": "APSS – Administração dos Portos de Setúbal e Sesimbra, S.A.",
+   "setor": "transportes",
+   "nif": "502256869",
+   "faz": "Gere os portos de Setúbal e de Sesimbra."
+  },
+  {
+   "id": "porto-de-sines",
+   "sigla": "APS",
+   "curto": "Portos de Sines e do Algarve",
+   "nome": "APS – Administração dos Portos de Sines e do Algarve, S.A.",
+   "setor": "transportes",
+   "nif": "501208950",
+   "faz": "Gere os portos de Sines, de Faro e de Portimão."
+  },
+  {
+   "id": "aguas-de-portugal",
+   "sigla": "AdP",
+   "curto": "Águas de Portugal",
+   "nome": "AdP – Águas de Portugal, SGPS, S.A.",
+   "setor": "agua",
+   "nif": "503093742",
+   "faz": "Grupo que capta, trata e distribui água e trata águas residuais em grande parte do continente."
+  },
+  {
+   "id": "edia",
+   "sigla": "EDIA",
+   "curto": "EDIA",
+   "nome": "EDIA – Empresa de Desenvolvimento e Infraestruturas do Alqueva, S.A.",
+   "setor": "agua",
+   "nif": "503450189",
+   "faz": "Gere a barragem do Alqueva e a rede de rega que dela depende.",
+   "carteira": "EDIA - Empresa Desenvolvimento Infra-estruturas Alqueva, S.A."
+  },
+  {
+   "id": "companhia-das-lezirias",
+   "sigla": "CL",
+   "curto": "Companhia das Lezírias",
+   "nome": "Companhia das Lezírias, S.A.",
+   "setor": "agua",
+   "nif": "500068054",
+   "faz": "Explora terrenos agrícolas e florestais no Ribatejo."
+  },
+  {
+   "id": "florestgal",
+   "sigla": "Florestgal",
+   "curto": "Florestgal",
+   "nome": "FLORESTGAL – Empresa de Gestão e Desenvolvimento Florestal, S.A.",
+   "setor": "agua",
+   "nif": "504528319",
+   "faz": "Gere propriedades florestais."
+  },
+  {
+   "id": "docapesca",
+   "sigla": "Docapesca",
+   "curto": "Docapesca",
+   "nome": "DOCAPESCA – Portos e Lotas, S.A.",
+   "setor": "agua",
+   "nif": "500086826",
+   "faz": "Gere as lotas e os portos de pesca do continente."
+  },
+  {
+   "id": "edm",
+   "sigla": "EDM",
+   "curto": "EDM",
+   "nome": "EDM – Empresa de Desenvolvimento Mineiro, S.A.",
+   "setor": "agua",
+   "nif": "501692983",
+   "faz": "Recupera antigas áreas mineiras."
+  },
+  {
+   "id": "ense",
+   "sigla": "ENSE",
+   "curto": "ENSE",
+   "nome": "Entidade Nacional para o Setor Energético, E.P.E.",
+   "setor": "agua",
+   "nif": "506084361",
+   "faz": "Gere as reservas de petróleo e fiscaliza o setor da energia."
+  },
+  {
+   "id": "rtp",
+   "sigla": "RTP",
+   "curto": "RTP",
+   "nome": "Rádio e Televisão de Portugal, S.A.",
+   "setor": "cultura",
+   "nif": "500225680",
+   "faz": "Presta o serviço público de rádio e televisão."
+  },
+  {
+   "id": "lusa",
+   "sigla": "Lusa",
+   "curto": "Lusa",
+   "nome": "Lusa – Agência de Notícias de Portugal, S.A.",
+   "setor": "cultura",
+   "nif": "503935107",
+   "faz": "Agência de notícias."
+  },
+  {
+   "id": "museus-e-monumentos",
+   "sigla": "MMP",
+   "curto": "Museus e Monumentos de Portugal",
+   "nome": "Museus e Monumentos de Portugal, E.P.E.",
+   "setor": "cultura",
+   "nif": "517804417",
+   "faz": "Gere museus, palácios e monumentos nacionais."
+  },
+  {
+   "id": "parques-de-sintra",
+   "sigla": "Parques Sintra",
+   "curto": "Parques de Sintra",
+   "nome": "Parques de Sintra – Monte da Lua, S.A.",
+   "setor": "cultura",
+   "nif": "505174839",
+   "faz": "Gere os parques e palácios de Sintra e o Palácio de Queluz."
+  },
+  {
+   "id": "opart",
+   "sigla": "OPART",
+   "curto": "OPART",
+   "nome": "OPART – Organismo de Produção Artística, E.P.E.",
+   "setor": "cultura",
+   "nif": "508180457",
+   "faz": "Gere o Teatro Nacional de São Carlos e a Companhia Nacional de Bailado."
+  },
+  {
+   "id": "teatro-d-maria-ii",
+   "sigla": "Teatro D. Maria II",
+   "curto": "Teatro D. Maria II",
+   "nome": "Teatro Nacional D. Maria II, E.P.E.",
+   "setor": "cultura",
+   "nif": "501058834",
+   "faz": "Teatro nacional em Lisboa."
+  },
+  {
+   "id": "teatro-sao-joao",
+   "sigla": "Teatro S. João",
+   "curto": "Teatro São João",
+   "nome": "Teatro Nacional São João, E.P.E.",
+   "setor": "cultura",
+   "nif": "503966908",
+   "faz": "Teatro nacional no Porto."
+  },
+  {
+   "id": "circuito-estoril",
+   "sigla": "CE",
+   "curto": "Circuito Estoril",
+   "nome": "CE – Circuito Estoril, S.A.",
+   "setor": "cultura",
+   "nif": "504140876",
+   "faz": "Explora o autódromo do Estoril."
+  },
+  {
+   "id": "marina-parque-das-nacoes",
+   "sigla": "Marina Parque Nações",
+   "curto": "Marina do Parque das Nações",
+   "nome": "Marina do Parque das Nações – Sociedade Concessionária da Marina do Parque das Nações, S.A.",
+   "setor": "cultura",
+   "nif": "503657140",
+   "faz": "Explora a marina do Parque das Nações, em Lisboa."
+  },
+  {
+   "id": "estamo",
+   "sigla": "Estamo",
+   "curto": "Estamo",
+   "nome": "ESTAMO – Participações Imobiliárias, S.A.",
+   "setor": "imobiliario",
+   "nif": "503152544",
+   "faz": "Compra, arrenda e gere imóveis públicos."
+  },
+  {
+   "id": "construcao-publica",
+   "sigla": "ConstP",
+   "curto": "Construção Pública",
+   "nome": "Construção Pública, E.P.E.",
+   "setor": "imobiliario",
+   "nif": "508069645",
+   "faz": "Requalifica e gere escolas e outros edifícios públicos. Até 2023 chamava‑se Parque Escolar.",
+   "antes": ["PE", "Parque Escolar"]
+  },
+  {
+   "id": "arco-ribeirinho-sul",
+   "sigla": "Arco Rib Sul",
+   "curto": "Arco Ribeirinho Sul",
+   "nome": "Arco Ribeirinho Sul, S.A.",
+   "setor": "imobiliario",
+   "nif": "509347070",
+   "faz": "Requalifica antigos terrenos industriais na margem sul do Tejo. Até 2023 chamava‑se Baía do Tejo.",
+   "antes": ["Baía do Tejo"]
+  },
+  {
+   "id": "consest",
+   "sigla": "Consest",
+   "curto": "Consest",
+   "nome": "CONSEST – Promoção Imobiliária, S.A.",
+   "setor": "imobiliario",
+   "nif": null,
+   "faz": "Promoção imobiliária, no grupo Estamo."
+  },
+  {
+   "id": "sagesecur",
+   "sigla": "SAGESECUR",
+   "curto": "Sagesecur",
+   "nome": "SAGESECUR – Sociedade de Estudos, Desenvolvimento e Participação em Projetos, S.A.",
+   "setor": "imobiliario",
+   "nif": null,
+   "faz": "Participação em projetos, no grupo Parpública."
+  },
+  {
+   "id": "simab",
+   "sigla": "SIMAB",
+   "curto": "SIMAB",
+   "nome": "SIMAB – Sociedade Instaladora de Mercados Abastecedores, S.A.",
+   "setor": "imobiliario",
+   "nif": "503045446",
+   "faz": "Gere os mercados abastecedores de Lisboa, Braga, Faro e Évora."
+  },
+  {
+   "id": "riaviva",
+   "sigla": "RVLRA",
+   "curto": "RiaViva",
+   "nome": "RiaViva e Litoral da Região de Aveiro, S.A.",
+   "setor": "imobiliario",
+   "nif": "508914698",
+   "faz": "Requalifica a ria de Aveiro e a costa da região."
+  },
+  {
+   "id": "imprensa-nacional-casa-da-moeda",
+   "sigla": "INCM",
+   "curto": "Imprensa Nacional‑Casa da Moeda",
+   "nome": "Imprensa Nacional‑Casa da Moeda, S.A.",
+   "setor": "servicos",
+   "nif": "500792887",
+   "faz": "Produz moedas, passaportes e cartões de cidadão e publica o Diário da República."
+  },
+  {
+   "id": "aicep",
+   "sigla": "AICEP",
+   "curto": "AICEP",
+   "nome": "AICEP – Agência para o Investimento e Comércio Externo de Portugal, E.P.E.",
+   "setor": "servicos",
+   "nif": "506320120",
+   "faz": "Apoia as exportações e a captação de investimento estrangeiro."
+  },
+  {
+   "id": "agencia-nacional-de-inovacao",
+   "sigla": "ANI",
+   "curto": "Agência Nacional de Inovação",
+   "nome": "ANI – Agência Nacional de Inovação, S.A.",
+   "setor": "servicos",
+   "nif": "503024260",
+   "faz": "Gere apoios públicos à inovação. Na carteira do Tesouro já aparece como AI2 – Agência para a Investigação e Inovação, E.P.E."
+  },
+  {
+   "id": "spms",
+   "sigla": "SPMS",
+   "curto": "SPMS",
+   "nome": "SPMS – Serviços Partilhados do Ministério da Saúde, E.P.E.",
+   "setor": "servicos",
+   "nif": "509540716",
+   "faz": "Gere os sistemas informáticos e as compras centralizadas do SNS."
+  },
+  {
+   "id": "siresp",
+   "sigla": "SIRESP",
+   "curto": "SIRESP",
+   "nome": "SIRESP – Gestão de Redes Digitais de Segurança e Emergência, S.A.",
+   "setor": "servicos",
+   "nif": "506804917",
+   "faz": "Gere a rede de comunicações de emergência usada por polícias, bombeiros e proteção civil."
+  },
+  {
+   "id": "igcp",
+   "sigla": "IGCP",
+   "curto": "IGCP",
+   "nome": "Agência de Gestão da Tesouraria e da Dívida Pública – IGCP, E.P.E.",
+   "setor": "servicos",
+   "nif": "600000079",
+   "faz": "Gere a dívida pública e a tesouraria do Estado."
+  },
+  {
+   "id": "idd-portugal-defence",
+   "sigla": "IdD",
+   "curto": "idD – Portugal Defence",
+   "nome": "idD – Portugal Defence, S.A.",
+   "setor": "servicos",
+   "nif": "503939668",
+   "faz": "Gere participações do Estado em empresas da área da defesa.",
+   "lista": "idD"
+  },
+  {
+   "id": "caixa-geral-de-depositos",
+   "sigla": "CGD",
+   "curto": "Caixa Geral de Depósitos",
+   "nome": "Caixa Geral de Depósitos, S.A.",
+   "setor": "financas",
+   "nif": "500960046",
+   "faz": "Banco público.",
+   "financeira": "Caixa Geral"
+  },
+  {
+   "id": "parpublica",
+   "sigla": "Parpública",
+   "curto": "Parpública",
+   "nome": "PARPÚBLICA – Participações Públicas (SGPS), S.A.",
+   "setor": "financas",
+   "nif": null,
+   "faz": "Gere participações do Estado em empresas.",
+   "financeira": "PARPÚBLICA"
+  },
+  {
+   "id": "banco-portugues-de-fomento",
+   "sigla": "BPF",
+   "curto": "Banco Português de Fomento",
+   "nome": "Banco Português de Fomento, S.A.",
+   "setor": "financas",
+   "nif": "503271055",
+   "faz": "Banco público que apoia o financiamento das empresas.",
+   "financeira": "Banco Português de Fomento"
+  },
+  {
+   "id": "sofid",
+   "sigla": "SOFID",
+   "curto": "SOFID",
+   "nome": "SOFID – Sociedade para o Financiamento do Desenvolvimento, Instituição Financeira de Crédito, S.A.",
+   "setor": "financas",
+   "nif": "508325803",
+   "faz": "Financia projetos de empresas portuguesas em países em desenvolvimento.",
+   "financeira": "SOFID"
+  },
+  {
+   "id": "fundiestamo",
+   "sigla": "Fundiestamo",
+   "curto": "Fundiestamo",
+   "nome": "FUNDIESTAMO – Sociedade Gestora de Organismos de Investimento Coletivo, S.A.",
+   "setor": "financas",
+   "nif": "505091500",
+   "faz": "Gere fundos de investimento imobiliário.",
+   "financeira": "FUNDIESTAMO"
+  },
+  {
+   "id": "parvalorem",
+   "sigla": "PARVALOREM",
+   "curto": "Parvalorem",
+   "nome": "PARVALOREM, S.A.",
+   "setor": "financas",
+   "nif": null,
+   "faz": "Recupera créditos que pertenciam ao antigo Banco Português de Negócios."
+  },
+  {
+   "id": "tap-sgps",
+   "sigla": "TAP SGPS",
+   "curto": "TAP SGPS (Siavilo)",
+   "nome": "TAP – Transportes Aéreos Portugueses, SGPS, S.A.",
+   "setor": "financas",
+   "nif": null,
+   "faz": "Antiga sociedade‑mãe do grupo TAP. Mudou o nome para Siavilo e foi declarada insolvente em 2025.",
+   "ate": 2024,
+   "carteira": "§"
+  },
+  {
+   "id": "ipo-porto",
+   "sigla": "IPO Porto",
+   "curto": "IPO do Porto",
+   "nome": "Instituto Português de Oncologia do Porto Francisco Gentil, E.P.E.",
+   "setor": "saude",
+   "nif": null,
+   "faz": "Hospital especializado em doenças oncológicas."
+  },
+  {
+   "id": "ipo-coimbra",
+   "sigla": "IPO Coimbra",
+   "curto": "IPO de Coimbra",
+   "nome": "Instituto Português de Oncologia de Coimbra Francisco Gentil, E.P.E.",
+   "setor": "saude",
+   "nif": "506361438",
+   "faz": "Hospital especializado em doenças oncológicas."
+  },
+  {
+   "id": "ipo-lisboa",
+   "sigla": "IPO Lisboa",
+   "curto": "IPO de Lisboa",
+   "nome": "Instituto Português de Oncologia de Lisboa Francisco Gentil, E.P.E.",
+   "setor": "saude",
+   "nif": "506361616",
+   "faz": "Hospital especializado em doenças oncológicas."
+  },
+  {
+   "id": "uls-alto-ave",
+   "sigla": "ULSAlAve",
+   "curto": "ULS do Alto Ave",
+   "nome": "Unidade Local de Saúde do Alto Ave, E.P.E.",
+   "setor": "saude",
+   "nif": "508080827",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital da Senhora da Oliveira, em Guimarães.",
+   "antes": ["HSO"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-medio-ave",
+   "sigla": "ULSMA",
+   "curto": "ULS do Médio Ave",
+   "nome": "Unidade Local de Saúde do Médio Ave, E.P.E.",
+   "setor": "saude",
+   "nif": "508093937",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar do Médio Ave.",
+   "antes": ["CHMA"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-gaia-espinho",
+   "sigla": "ULSGE",
+   "curto": "ULS de Gaia/Espinho",
+   "nome": "Unidade Local de Saúde de Gaia/Espinho, E.P.E.",
+   "setor": "saude",
+   "nif": "508142156",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar de Vila Nova de Gaia/Espinho.",
+   "antes": ["CHVNGE"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-sao-jose",
+   "sigla": "ULSSJ",
+   "curto": "ULS de São José",
+   "nome": "Unidade Local de Saúde de São José, E.P.E.",
+   "setor": "saude",
+   "nif": "508080142",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Universitário de Lisboa Central.",
+   "antes": ["CHULC"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-coimbra",
+   "sigla": "ULSC",
+   "curto": "ULS de Coimbra",
+   "nome": "Unidade Local de Saúde de Coimbra, E.P.E.",
+   "setor": "saude",
+   "nif": "510103448",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar e Universitário de Coimbra.",
+   "antes": ["CHUC"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-lisboa-ocidental",
+   "sigla": "ULSLO",
+   "curto": "ULS de Lisboa Ocidental",
+   "nome": "Unidade Local de Saúde de Lisboa Ocidental, E.P.E.",
+   "setor": "saude",
+   "nif": "507618319",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar de Lisboa Ocidental.",
+   "antes": ["CHLO"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-santa-maria",
+   "sigla": "ULSSM",
+   "curto": "ULS de Santa Maria",
+   "nome": "Unidade Local de Saúde de Santa Maria, E.P.E.",
+   "setor": "saude",
+   "nif": "508481287",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Universitário de Lisboa Norte.",
+   "antes": ["CHULN"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-viseu-dao-lafoes",
+   "sigla": "ULSVDL",
+   "curto": "ULS de Viseu Dão‑Lafões",
+   "nome": "Unidade Local de Saúde de Viseu Dão‑Lafões, E.P.E.",
+   "setor": "saude",
+   "nif": "509822940",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Tondela‑Viseu.",
+   "antes": ["CHTV"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-arrabida",
+   "sigla": "ULSArr",
+   "curto": "ULS da Arrábida",
+   "nome": "Unidade Local de Saúde da Arrábida, E.P.E.",
+   "setor": "saude",
+   "nif": "507606787",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar de Setúbal.",
+   "antes": ["CH Setúbal"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-arco-ribeirinho",
+   "sigla": "ULSAR",
+   "curto": "ULS do Arco Ribeirinho",
+   "nome": "Unidade Local de Saúde do Arco Ribeirinho, E.P.E.",
+   "setor": "saude",
+   "nif": "509186998",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Barreiro Montijo.",
+   "antes": ["CHBM"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-tras-os-montes-e-alto-douro",
+   "sigla": "ULSTMAD",
+   "curto": "ULS de Trás‑os‑Montes e Alto Douro",
+   "nome": "Unidade Local de Saúde de Trás‑os‑Montes e Alto Douro, E.P.E.",
+   "setor": "saude",
+   "nif": "508100496",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar de Trás‑os‑Montes e Alto Douro.",
+   "antes": ["CHTMAD"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-almada-seixal",
+   "sigla": "ULSAS",
+   "curto": "ULS de Almada‑Seixal",
+   "nome": "Unidade Local de Saúde de Almada‑Seixal, E.P.E.",
+   "setor": "saude",
+   "nif": "506361470",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital Garcia de Orta.",
+   "antes": ["HGO"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-cova-da-beira",
+   "sigla": "ULSCovaB",
+   "curto": "ULS da Cova da Beira",
+   "nome": "Unidade Local de Saúde da Cova da Beira, E.P.E.",
+   "setor": "saude",
+   "nif": "506361659",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Universitário Cova da Beira.",
+   "antes": ["CHCB"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-algarve",
+   "sigla": "ULSA",
+   "curto": "ULS do Algarve",
+   "nome": "Unidade Local de Saúde do Algarve, E.P.E.",
+   "setor": "saude",
+   "nif": "510745997",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Universitário do Algarve.",
+   "antes": ["CHUA"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-entre-douro-e-vouga",
+   "sigla": "ULSEDV",
+   "curto": "ULS de Entre Douro e Vouga",
+   "nome": "Unidade Local de Saúde de Entre Douro e Vouga, E.P.E.",
+   "setor": "saude",
+   "nif": "508878462",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar de Entre o Douro e Vouga.",
+   "antes": ["CHEDV"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-santo-antonio",
+   "sigla": "ULSSA",
+   "curto": "ULS de Santo António",
+   "nome": "Unidade Local de Saúde de Santo António, E.P.E.",
+   "setor": "saude",
+   "nif": "517392259",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Universitário de Santo António, no Porto.",
+   "antes": ["CHUSA", "CHUP"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-medio-tejo",
+   "sigla": "ULSMT",
+   "curto": "ULS do Médio Tejo",
+   "nome": "Unidade Local de Saúde do Médio Tejo, E.P.E.",
+   "setor": "saude",
+   "nif": "506361608",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar do Médio Tejo.",
+   "antes": ["CHMT"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-oeste",
+   "sigla": "ULSO",
+   "curto": "ULS do Oeste",
+   "nome": "Unidade Local de Saúde do Oeste, E.P.E.",
+   "setor": "saude",
+   "nif": "514993871",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar do Oeste.",
+   "antes": ["CHO"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-amadora-sintra",
+   "sigla": "ULSAmaSin",
+   "curto": "ULS de Amadora/Sintra",
+   "nome": "Unidade Local de Saúde de Amadora/Sintra, E.P.E.",
+   "setor": "saude",
+   "nif": "503035416",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital Professor Doutor Fernando Fonseca.",
+   "antes": ["HFF"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-regiao-de-aveiro",
+   "sigla": "ULSRA",
+   "curto": "ULS da Região de Aveiro",
+   "nome": "Unidade Local de Saúde da Região de Aveiro, E.P.E.",
+   "setor": "saude",
+   "nif": "510123210",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar do Baixo Vouga.",
+   "antes": ["CHBV"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-regiao-de-leiria",
+   "sigla": "ULSRL",
+   "curto": "ULS da Região de Leiria",
+   "nome": "Unidade Local de Saúde da Região de Leiria, E.P.E.",
+   "setor": "saude",
+   "nif": "509822932",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar de Leiria.",
+   "antes": ["CH Leiria"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-braga",
+   "sigla": "ULSB",
+   "curto": "ULS de Braga",
+   "nome": "Unidade Local de Saúde de Braga, E.P.E.",
+   "setor": "saude",
+   "nif": "515545180",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital de Braga.",
+   "antes": ["H Braga"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-alentejo-central",
+   "sigla": "ULSAC",
+   "curto": "ULS do Alentejo Central",
+   "nome": "Unidade Local de Saúde do Alentejo Central, E.P.E.",
+   "setor": "saude",
+   "nif": "508085888",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital do Espírito Santo de Évora.",
+   "antes": ["HESE"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-tamega-e-sousa",
+   "sigla": "ULSTS",
+   "curto": "ULS do Tâmega e Sousa",
+   "nome": "Unidade Local de Saúde do Tâmega e Sousa, E.P.E.",
+   "setor": "saude",
+   "nif": "508318262",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar do Tâmega e Sousa.",
+   "antes": ["CHTS"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-baixo-mondego",
+   "sigla": "ULSBM",
+   "curto": "ULS do Baixo Mondego",
+   "nome": "Unidade Local de Saúde do Baixo Mondego, E.P.E.",
+   "setor": "saude",
+   "nif": "506361527",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital Distrital da Figueira da Foz.",
+   "antes": ["HdFF"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-sao-joao",
+   "sigla": "ULSSaoJ",
+   "curto": "ULS de São João",
+   "nome": "Unidade Local de Saúde de São João, E.P.E.",
+   "setor": "saude",
+   "nif": "509821197",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Universitário de São João.",
+   "antes": ["CHUSJ"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-estuario-do-tejo",
+   "sigla": "ULSET",
+   "curto": "ULS do Estuário do Tejo",
+   "nome": "Unidade Local de Saúde do Estuário do Tejo, E.P.E.",
+   "setor": "saude",
+   "nif": "516487493",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital de Vila Franca de Xira.",
+   "antes": ["HVFX"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-leziria",
+   "sigla": "ULSL",
+   "curto": "ULS da Lezíria",
+   "nome": "Unidade Local de Saúde da Lezíria, E.P.E.",
+   "setor": "saude",
+   "nif": "506361462",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital Distrital de Santarém.",
+   "antes": ["H Santarém"],
+   "quebra": 2024,
+   "lista": "ULS Lezíria"
+  },
+  {
+   "id": "uls-povoa-de-varzim-vila-do-conde",
+   "sigla": "ULSPVVC",
+   "curto": "ULS da Póvoa de Varzim/Vila do Conde",
+   "nome": "Unidade Local de Saúde da Póvoa de Varzim/Vila do Conde, E.P.E.",
+   "setor": "saude",
+   "nif": "508741823",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Centro Hospitalar Póvoa de Varzim/Vila do Conde.",
+   "antes": ["CHPVVC"],
+   "quebra": 2024,
+   "lista": "ULS Póvoa Varzim/Vila Conde"
+  },
+  {
+   "id": "uls-barcelos-esposende",
+   "sigla": "ULSBE",
+   "curto": "ULS de Barcelos/Esposende",
+   "nome": "Unidade Local de Saúde de Barcelos/Esposende, E.P.E.",
+   "setor": "saude",
+   "nif": "506361381",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital de Santa Maria Maior, em Barcelos.",
+   "antes": ["HSMM"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-loures-odivelas",
+   "sigla": "ULSLouOdi",
+   "curto": "ULS de Loures‑Odivelas",
+   "nome": "Unidade Local de Saúde de Loures‑Odivelas, E.P.E.",
+   "setor": "saude",
+   "nif": "516726862",
+   "faz": "Junta os hospitais e os centros de saúde da sua área. Foi criada em janeiro de 2024. Os valores dos anos anteriores são os do Hospital de Loures.",
+   "antes": ["HL"],
+   "quebra": 2024
+  },
+  {
+   "id": "uls-alto-alentejo",
+   "sigla": "ULSAA",
+   "curto": "ULS do Alto Alentejo",
+   "nome": "Unidade Local de Saúde do Alto Alentejo, E.P.E.",
+   "setor": "saude",
+   "nif": "508094461",
+   "faz": "Junta os hospitais e os centros de saúde da sua área.",
+   "antes": ["ULSNA"]
+  },
+  {
+   "id": "uls-matosinhos",
+   "sigla": "ULSM",
+   "curto": "ULS de Matosinhos",
+   "nome": "Unidade Local de Saúde de Matosinhos, E.P.E.",
+   "setor": "saude",
+   "nif": "506361390",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  },
+  {
+   "id": "uls-alto-minho",
+   "sigla": "ULSAM",
+   "curto": "ULS do Alto Minho",
+   "nome": "Unidade Local de Saúde do Alto Minho, E.P.E.",
+   "setor": "saude",
+   "nif": "508786193",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  },
+  {
+   "id": "uls-guarda",
+   "sigla": "ULSG",
+   "curto": "ULS da Guarda",
+   "nome": "Unidade Local de Saúde da Guarda, E.P.E.",
+   "setor": "saude",
+   "nif": "508752000",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  },
+  {
+   "id": "uls-baixo-alentejo",
+   "sigla": "ULSBA",
+   "curto": "ULS do Baixo Alentejo",
+   "nome": "Unidade Local de Saúde do Baixo Alentejo, E.P.E.",
+   "setor": "saude",
+   "nif": "508754275",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  },
+  {
+   "id": "uls-castelo-branco",
+   "sigla": "ULSCB",
+   "curto": "ULS de Castelo Branco",
+   "nome": "Unidade Local de Saúde de Castelo Branco, E.P.E.",
+   "setor": "saude",
+   "nif": "509309844",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  },
+  {
+   "id": "uls-nordeste",
+   "sigla": "ULSN",
+   "curto": "ULS do Nordeste",
+   "nome": "Unidade Local de Saúde do Nordeste, E.P.E.",
+   "setor": "saude",
+   "nif": "509932584",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  },
+  {
+   "id": "uls-litoral-alentejano",
+   "sigla": "ULSLA",
+   "curto": "ULS do Litoral Alentejano",
+   "nome": "Unidade Local de Saúde do Litoral Alentejano, E.P.E.",
+   "setor": "saude",
+   "nif": "510445152",
+   "faz": "Junta os hospitais e os centros de saúde da sua área."
+  }
+ ]
+}

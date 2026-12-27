@@ -57,6 +57,9 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "IRN", nome: "Instituto dos Registos e do Notariado (IRN)", url: "https://irn.justica.gov.pt", grupo: "estado", texto: "Nomes próprios dados aos recém-nascidos e nomes admitidos em Portugal. Os documentos retirados da página oficial foram consultados no Arquivo.pt." },
   { id: "AT", nome: "Autoridade Tributária e Aduaneira", url: "https://www.portaldasfinancas.gov.pt", grupo: "estado", texto: "Benefícios fiscais das empresas e de outras entidades, taxas do IMI de cada município e regras do IMT e do imposto do selo usadas nos simuladores." },
   { id: "TdC", nome: "Tribunal de Contas", url: "https://www.tcontas.pt", grupo: "estado", texto: "Relatórios de auditoria, de verificação de contas e de apuramento de responsabilidades, desde 1999." },
+  { id: "CFP", nome: "Conselho das Finanças Públicas", url: "https://www.cfp.pt", grupo: "estado", texto: "Contas, trabalhadores e dinheiro recebido do Estado de cada empresa do setor empresarial do Estado, desde 2020." },
+  { id: "ETF", nome: "Entidade do Tesouro e Finanças", url: "https://dados.gov.pt/pt/datasets/carteira-de-participacoes-do-estado/", grupo: "estado", texto: "Carteira de participações do Estado em empresas e fundos." },
+  { id: "DGERT", nome: "Direção-Geral do Emprego e das Relações de Trabalho", url: "https://www.dgert.gov.pt", grupo: "estado", texto: "Avisos prévios de greve e definição de serviços mínimos, por mês, por ano e por atividade." },
   { id: "IGF", nome: "Inspeção-Geral de Finanças", url: "https://www.igf.gov.pt", grupo: "estado", texto: "Subvenções e benefícios concedidos por cada entidade pública em cada ano (Lei n.º 64/2013)." },
   { id: "Assembleias municipais", nome: "Assembleias municipais", grupo: "estado", texto: "O feriado de cada concelho." },
 
@@ -92,6 +95,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   // Mapas e países
   { id: "PC", nome: "Património Cultural, I.P.", url: "https://www.patrimoniocultural.gov.pt", grupo: "territorio", texto: "Imóveis classificados do continente, através do Sistema Nacional de Informação Territorial." },
   { id: "Maddison", nome: "Universidade de Groningen, Maddison Project Database", url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison", grupo: "territorio", texto: "Rendimento por habitante desde 1530 e população antes dos recenseamentos, reconstruídos por historiadores." },
+  { id: "BNP", nome: "Biblioteca Nacional de Portugal", url: "https://www.bnportugal.gov.pt", grupo: "territorio", texto: "Livros editados em papel com número de depósito legal, por tema e por língua, publicados pelo INE." },
   { id: "INCM", nome: "Museu Casa da Moeda, Imprensa Nacional-Casa da Moeda", url: "https://www.museucasadamoeda.pt", grupo: "territorio", texto: "Moedas de cada reinado." },
   { id: "DGT", nome: "Direção-Geral do Território", url: "https://www.dgterritorio.gov.pt", grupo: "territorio", texto: "Limites dos concelhos, distritos e regiões nos mapas (Carta Administrativa Oficial de Portugal) e altitudes dos vértices geodésicos e dos pontos cotados." },
   { id: "Copernicus", nome: "Copernicus, programa de observação da Terra da União Europeia", url: "https://dataspace.copernicus.eu", grupo: "territorio", texto: "Modelo de altitudes usado para representar o relevo do país e o terreno de cada concelho e de cada área protegida." },

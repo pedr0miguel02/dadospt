@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import os
+import ssl
 import time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
@@ -100,9 +101,10 @@ _SEM_RESPOSTA: dict[str, float] = {}
 
 
 class Cliente:
-    def __init__(self, transporte: httpx.BaseTransport | None = None, dormir=time.sleep, tempo_limite: float | None = None):
+    def __init__(self, transporte: httpx.BaseTransport | None = None, dormir=time.sleep, tempo_limite: float | None = None, verificar: ssl.SSLContext | bool = True):
         """`tempo_limite`: segundos de espera pela resposta, para pedidos sabidamente lentos
-        (ex.: o catálogo completo do INE); por omissão, TEMPO_LIMITE."""
+        (ex.: o catálogo completo do INE); por omissão, TEMPO_LIMITE.
+        `verificar`: um contexto com mais certificados de confiança, para um servidor que não envie a cadeia completa."""
         self._http = httpx.Client(
             timeout=httpx.Timeout(tempo_limite, connect=10.0) if tempo_limite else TEMPO_LIMITE,
             headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"},
@@ -110,6 +112,7 @@ class Cliente:
             max_redirects=MAXIMO_REDIRECIONAMENTOS,
             event_hooks={"response": [_verificar_redirecionamento]},
             transport=transporte,
+            verify=verificar,
         )
         self._dormir = dormir
         self._sem_resposta = _SEM_RESPOSTA if transporte is None else {}  # nos testes, cada cliente conta por si

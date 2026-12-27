@@ -124,6 +124,25 @@ A procura passou a encontrar todas as páginas do menu (`TERMOS_MENU` em `lib/pr
 - Recolha automática mais resistente: um servidor a que não se consegue ligar deixa de ser consultado nessa execução (antes, o INE inacessível gastava meia hora), cada recolha tem o seu limite de
   tempo e, quando faltam séries do INE, a chamada da hora seguinte repete a recolha noutra máquina, sem esperar pelas 11h, 14h ou 19h.
 
+## 27 de dezembro de 2026: empresas do Estado, rendimentos e IRS, greves, casamentos, bombeiros, hábitos de saúde, cultura e o mês em números
+
+- **`/empresas-do-estado`** e uma ficha por empresa (`/empresas-do-estado/[id]`, 93): `pipeline/pipeline/empresas_estado.py` lê as fichas e os quadros do relatório anual do
+  Conselho das Finanças Públicas (descobre os relatórios novos na lista de publicações) e a carteira de participações da Entidade do Tesouro e Finanças. O nome, o setor, o NIF e a
+  função de cada empresa estão em `catalogo/empresas-estado.json`, que tem também os valores **errados na fonte** (`anular`): em 2024, a ficha do IPO de Coimbra repete a dos Museus e
+  Monumentos, a da ULS de Lisboa Ocidental repete a de Barcelos/Esposende e a da EDM tem o balanço da ENSE. Cópias novas são detetadas sozinhas e não se publicam. Os totais por
+  setor do último ano (`intercalar`) vêm do relatório intercalar em PDF, **à mão**, em dezembro (`catalogo/atualizacoes-manuais.json`).
+- **`/greves`**: `greves.py` lê os PDF da DGERT. O valor do mês é a diferença entre dois acumulados. O gráfico por atividade do relatório anual de 2023 repete o de 2022: usam‑se os
+  trimestrais. Em 2020, três despachos decidiram 28 processos: contam‑se como processos. O servidor não envia o certificado intermédio: está em `pipeline/pipeline/certificados/`.
+- **`/rendimentos-e-irs`**, **`/casamentos-e-divorcios`**, **`/bombeiros`**, **`/cultura`** e **`/habitos-de-saude`**: INE, um módulo cada (`rendimentos.py`, `casamentos.py`,
+  `bombeiros.py`, `cultura.py`, `habitos_saude.py`), com `ine_dados.quadro()`. Atualizam‑se quando o catálogo do INE indica uma data mais recente. A percentagem de casamentos católicos por
+  concelho é a dos casais que ficaram a viver nele; a do país, no gráfico das alianças, é a de todos os casamentos. No Inquérito Nacional de Saúde não se usa o indicador das seis ou mais bebidas: entre 2019 e 2025 muda
+  de uma forma que não parece comparável.
+- **`/mes-em-numeros`**: a lista de dezoito indicadores está em `web/lib/mes.ts` e **é sempre a mesma**, para não haver escolha de temas. Lê as séries do site; abre no último mês em que pelo menos 90 %
+  já têm valor. A imagem de partilha é feita com esse mês.
+- Peças comuns novas: `components/CabecaTema.tsx` (o cimo de uma página de tema) e `components/graficos/MapaPainel.tsx` (mapa por concelho com medida, ano, lugar entre os concelhos e pontas da
+  lista), com `components/graficos/painel.css` (`pgn-` e `mpp-`).
+- **`/beneficios-fiscais`**: passa a ler do Portal das Finanças os anos que ainda não estão em dados.gov.pt (2025).
+
 ## 25 de dezembro de 2026: conta da luz, creches e lares, jogo online e a alta representante da União
 
 - **`/simuladores/conta-da-luz`**: a fatura linha a linha e todas as ofertas de eletricidade para casa, com o consumo de cada um. `pipeline/pipeline/luz.py` lê todos os dias

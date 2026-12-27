@@ -91,7 +91,7 @@ export function Blocos({ blocos, formatar, rotulo, alturaLarga = 520, alturaEstr
         {ordenados.map((b, i) => (miolo[i] ? (
           <div key={b.id} className={`blz-bloco pai${b.clara ? " clara" : ""}${pai ? " fora" : ""}`} style={estilo(rs[i], b.cor)}>
             <button type="button" className="blz-topo" tabIndex={pai ? -1 : 0} onClick={() => abrir(b.id)} aria-label={`${b.nome}: ${formatar(b.valor)}. Abrir`} data-dica={`${b.nome}: ${formatar(b.valor)}${b.detalhe ? `\n${b.detalhe}` : ""}\nToque para ver o detalhe`}>
-              <span>{b.nome}</span><b>{formatar(b.valor)}</b>
+              <span>{b.nome}</span>{rs[i].w > b.nome.length * 7.3 + formatar(b.valor).length * 7.6 + 38 && <b>{formatar(b.valor)}</b>}
             </button>
             {miolo[i]!.map((f) => (
               <span key={`${f.nome}-${f.j}`} className="blz-dentro" style={{ left: px(f.r.x + 4), top: px(f.r.y + TOPO), width: px(Math.max(f.r.w - 2, 0)), height: px(Math.max(f.r.h - 2, 0)), "--blz-n": Math.min(f.j, 9) } as React.CSSProperties} data-dica={`${f.nome}: ${formatar(f.valor)}${f.detalhe ? `\n${f.detalhe}` : ""}`} onClick={() => abrir(b.id)}>

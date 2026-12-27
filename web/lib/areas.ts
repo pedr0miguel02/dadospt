@@ -88,12 +88,15 @@ export function areas(): Area[] {
         { titulo: "População", itens: [
           { href: "/censos", nome: "Censos desde 1864", icone: "censos", resumo: "População de cada concelho em todos os censos, por idade, instrução, estado civil e família." },
           { href: "/nomes", nome: "Nomes dos bebés", icone: "nomes", resumo: "Número de bebés registados com cada nome próprio, evolução de cada ano e nomes não admitidos." },
+          { href: "/casamentos-e-divorcios", nome: "Casamentos e divórcios", icone: "casamentos-e-divorcios", resumo: "Casamentos em cada mês desde 1995, idade dos noivos, regime de bens e divórcios por concelho." },
           { href: "/creches-e-lares", nome: "Creches e lares", icone: "creches-e-lares", resumo: "Lugares em creches, lares, centros de dia e apoio domiciliário, por concelho." },
         ] },
         { titulo: "Economia e habitação", itens: [
           { href: "/conjuntura", nome: "Conjuntura económica", icone: "conjuntura", resumo: "Atividade económica, preços, consumo, juros, comércio externo e contas públicas." },
           { href: "/empresas", nome: "Criação de empresas", icone: "criacao-empresas", resumo: "Empresas constituídas, dissolvidas e insolventes, por atividade e concelho, e percentagem das que continuam ativas." },
           { href: "/trabalho", nome: "Mercado de trabalho", icone: "trabalho", resumo: "Emprego, desemprego, ofertas, salários e condições de trabalho." },
+          { href: "/rendimentos-e-irs", nome: "Rendimentos e IRS", icone: "rendimentos-e-irs", resumo: "Rendimento declarado e IRS pago em cada concelho e freguesia, por escalão, desde 2015." },
+          { href: "/greves", nome: "Greves", icone: "greves", resumo: "Avisos prévios de greve em cada mês e por atividade, e decisões sobre serviços mínimos." },
           { href: "/emprego-publico", nome: "Emprego público", icone: "emprego-publico", resumo: "Número de trabalhadores das administrações públicas, por profissão, com salários, entradas e saídas." },
           { href: "/habitacao", nome: "Mercado da habitação", icone: "habitacao", resumo: "Crédito, juros, prestações, vendas, preços e construção." },
           { href: "/habitacao/jovens", nome: "Jovens e habitação", icone: "jovens-casa", resumo: "Jovens que vivem com os pais, idade de saída de casa e compra ou arrendamento." },
@@ -106,15 +109,18 @@ export function areas(): Area[] {
         ] },
         { titulo: "Justiça e segurança", itens: [
           { href: "/crime", nome: "Criminalidade", icone: "crime", resumo: "Crimes registados em cada concelho, vítimas, condenados e reclusos." },
+          { href: "/bombeiros", nome: "Bombeiros", icone: "bombeiros", resumo: "Bombeiros e corpos de bombeiros em cada concelho, serviços prestados e contas das associações." },
           { href: "/tribunais", nome: "Tribunais", icone: "tribunais", resumo: "Processos pendentes, duração média em cada comarca e magistrados e funcionários." },
           { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários", icone: "acidentes-na-estrada", resumo: "Vítimas por hora, dia da semana e concelho, e comparação com a União Europeia." },
         ] },
         { titulo: "Cultura e desporto", itens: [
+          { href: "/cultura", nome: "Museus, espetáculos e livros", icone: "cultura", resumo: "Visitantes de museus, espectadores, livros editados e despesa das câmaras em cultura." },
           { href: "/cinema", nome: "Cinema", icone: "cinema", resumo: "Bilhetes vendidos, salas e filmes desde 1950, e espectadores em cada região." },
           { href: "/desporto", nome: "Desporto", icone: "desporto", resumo: "Medalhas olímpicas de Portugal e praticantes federados de cada modalidade, por sexo e distrito." },
         ] },
         { titulo: "Saúde e educação", itens: [
           { href: "/causas-de-morte", nome: "Mortalidade", icone: "causas-de-morte", resumo: "Óbitos registados em cada dia, efeito previsto do frio e do calor e causas de morte por idade." },
+          { href: "/habitos-de-saude", nome: "Hábitos de saúde", icone: "habitos-de-saude", resumo: "Tabaco, álcool, peso, alimentação e exercício físico, por sexo, idade e escolaridade." },
           { href: "/urgencias", nome: "Urgências hospitalares", icone: "urgencias", resumo: "Tempo de espera em cada dia, por região, e triagem de Manchester em cada hospital." },
           { href: "/listas-de-espera", nome: "Listas de espera", icone: "listas-de-espera", resumo: "Inscritos para cirurgia e consulta no SNS, tempo de espera e situação de cada hospital." },
           { href: "/emergencia-medica", nome: "Emergência médica", icone: "emergencia-medica", resumo: "Chamadas de emergência de cada dia, motivos e meios de socorro enviados." },
@@ -129,6 +135,7 @@ export function areas(): Area[] {
         { titulo: "Acompanhar", itens: [
           { href: "/indicadores", nome: "Todos os indicadores", icone: "indicadores", resumo: "Lista completa de indicadores, com pesquisa e filtros." },
           { href: "/comparar", nome: "Comparar indicadores", icone: "comparar", resumo: "Evolução de dois indicadores no mesmo gráfico." },
+          { href: "/mes-em-numeros", nome: "O mês em números", icone: "mes-em-numeros", resumo: "Os mesmos indicadores em cada mês, comparados com o mês homólogo do ano anterior." },
           { href: "/semana", nome: "Valores publicados esta semana", icone: "semana", resumo: "Valores publicados nos últimos sete dias e próximas publicações." },
           { href: "/calendario/publicacoes", nome: "Calendário de publicações", icone: "calendario", resumo: "Data prevista do próximo valor de cada indicador." },
         ] },
@@ -219,6 +226,7 @@ export function areas(): Area[] {
         { titulo: "Finanças públicas", itens: [
           { href: "/contas-do-estado", nome: "Contas do Estado", icone: "contas-do-estado", resumo: "Receitas e despesas das administrações públicas, por tipo e função, desde 1995." },
           { href: "/orcamento", nome: "Orçamento do Estado", icone: "orcamento", resumo: "Votação do Orçamento e das propostas de alteração, por partido." },
+          { href: "/empresas-do-estado", nome: "Empresas do Estado", icone: "empresas-do-estado", resumo: "Contas, trabalhadores e dinheiro recebido do Estado de cada empresa pública, com uma ficha por empresa." },
           { href: "/financas-das-camaras", nome: "Finanças das câmaras", icone: "financas-das-camaras", resumo: "Receitas, despesas, dívida e trabalhadores de cada câmara municipal, desde 2003." },
           { href: "/fundos-europeus", nome: "Fundos europeus", icone: "fundos-europeus", resumo: "Valores aprovados e pagos pelo PRR e pelo Portugal 2030, por área e concelho." },
           { href: "/apoios-publicos", nome: "Apoios públicos", icone: "apoios-publicos", resumo: "Subvenções a empresas, associações e pessoas, por entidade, beneficiário e finalidade." },

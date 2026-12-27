@@ -1,6 +1,7 @@
-"""Benefícios fiscais das empresas e outras pessoas coletivas (Autoridade Tributária, em dados.gov.pt).
+"""Benefícios fiscais das empresas e outras pessoas coletivas (Autoridade Tributária, no Portal das Finanças e em dados.gov.pt).
 
-A AT publica todos os anos quem teve benefícios fiscais e quanto, por imposto, e o total de cada benefício. São só pessoas coletivas.
+A AT publica todos os anos quem teve benefícios fiscais e quanto, por imposto, e o total de cada benefício. São só pessoas coletivas. A lista sai primeiro no Portal
+das Finanças: procura-se aí um ano mais novo do que o de dados.gov.pt. Os ficheiros têm o mesmo formato.
 Saída: data/temas/beneficios.json e data/temas/beneficios-lista.json (para a procura).
 """
 
@@ -11,15 +12,17 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 import httpx
 
 from .folhas import Livro
-from .rede import USER_AGENT, Cliente
+from .rede import USER_AGENT, Cliente, PedidoInvalido
 
 PASTA = Path(__file__).resolve().parents[2] / "data" / "temas"
 SAIDA, LISTA = PASTA / "beneficios.json", PASTA / "beneficios-lista.json"
 API = "https://dados.gov.pt/api/1/datasets/"
+PORTAL = "https://info.portaldasfinancas.gov.pt/pt/dgci/divulgacao/Area_Beneficios_Fiscais/Listas_de_contribuintes_com_beneficios_fiscais/"
 IMPOSTOS = {"ISV": "Imposto sobre veículos", "IABA": "Álcool e bebidas", "ISP": "Combustíveis e energia", "ITABACO": "Tabaco", "IRC": "IRC", "IMT": "IMT", "IS": "Imposto do selo", "IUC": "Imposto único de circulação", "IVA": "IVA", "IMI": "IMI"}
 SIGLAS = {"ISP": "Combustíveis e energia", "IABA": "Álcool e bebidas"}
 MINIMO_LISTA = 10_000
@@ -90,6 +93,21 @@ def beneficiarios(b: bytes) -> tuple[dict, list]:
             "concentracao": [round(sum(x[1] for x in linhas[:q]) / soma * 100, 1) for q in (10, 100, 1000)]}, [x for x in linhas if x[1] >= MINIMO_LISTA]
 
 
+def do_portal(http: Cliente, depois_de: str, ate: int) -> tuple[str, str, str, str] | None:
+    """(ano, lista por contribuinte, totais por benefício, página) do ano mais novo que o Portal das Finanças tenha."""
+    melhor = None
+    for ano in range(int(depois_de) + 1, ate + 1):
+        pagina = f"{PORTAL}Paginas/contribuintes_com_beneficios_fiscais_{ano}.aspx"
+        try:
+            texto = http.obter(pagina).texto
+        except PedidoInvalido:
+            break
+        f = {n: urljoin(pagina, m.group(1)) for n in ("beneficiarios_por_tipo_de_imposto", "valores_agregados_por_tipo_de_imposto") if (m := re.search(rf'href="([^"]*{ano}_{n}\.xlsx)"', texto))}
+        if len(f) == 2:
+            melhor = (str(ano), f["beneficiarios_por_tipo_de_imposto"], f["valores_agregados_por_tipo_de_imposto"], pagina)
+    return melhor
+
+
 def recolher(forcar: bool = False) -> bool:
     http = Cliente(tempo_limite=90)
     j = json.loads(http.obter(API, params={"q": "benefícios fiscais relativos ao período de tributação", "page_size": "20"}).texto)
@@ -101,9 +119,13 @@ def recolher(forcar: bool = False) -> bool:
     if not anos:
         raise ValueError("não encontrei o conjunto de dados")
     ano = max(anos)
-    urls = {r["title"].replace("\u200b", ""): r["url"] for r in anos[ano]["resources"]}
-    por = next(u for t, u in urls.items() if re.search(r"por tipo de imposto$", t.strip()) and "Lista" in t)
-    agr = next(u for t, u in urls.items() if "agregados" in t.lower())
+    if novo := do_portal(http, ano, datetime.now(timezone.utc).year):
+        ano, por, agr, pagina = novo
+    else:
+        urls = {r["title"].replace("\u200b", ""): r["url"] for r in anos[ano]["resources"]}
+        por = next(u for t, u in urls.items() if re.search(r"por tipo de imposto$", t.strip()) and "Lista" in t)
+        agr = next(u for t, u in urls.items() if "agregados" in t.lower())
+        pagina = f"https://dados.gov.pt/pt/datasets/{anos[ano]['slug']}/"
     antes = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     if not forcar and antes.get("ano") == ano and antes.get("url") == por and LISTA.exists():
         print("Benefícios fiscais: sem ficheiros novos.")
@@ -111,7 +133,7 @@ def recolher(forcar: bool = False) -> bool:
     ler = lambda u: httpx.get(u, timeout=300, headers={"User-Agent": USER_AGENT}, follow_redirects=True).raise_for_status().content  # noqa: E731
     resumo, lista = beneficiarios(ler(por))
     PASTA.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(json.dumps({"ano": ano, "url": por, "pagina": f"https://dados.gov.pt/pt/datasets/{anos[ano]['slug']}/", "nomes": IMPOSTOS, **resumo, "beneficios": agregados(ler(agr)), "fonte": "Autoridade Tributária e Aduaneira",
+    SAIDA.write_text(json.dumps({"ano": ano, "url": por, "pagina": pagina, "nomes": IMPOSTOS, **resumo, "beneficios": agregados(ler(agr)), "fonte": "Autoridade Tributária e Aduaneira",
                                  "atualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     LISTA.write_text(json.dumps({"ano": ano, "minimo": MINIMO_LISTA, "linhas": lista}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Benefícios fiscais de {ano}: {resumo['n']} beneficiários, {resumo['total'] / 1e6:.0f} M€.")

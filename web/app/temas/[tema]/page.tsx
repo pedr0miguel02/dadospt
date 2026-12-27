@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /** Páginas próprias de cada tema, ligadas por baixo do título. */
 const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "protecao-social": [{ href: "/seguranca-social", nome: "Segurança Social" }, { href: "/creches-e-lares", nome: "Creches e lares" }],
-  populacao: [{ href: "/censos", nome: "Censos desde 1864" }, { href: "/nomes", nome: "Nomes dos bebés" }, { href: "/migracoes", nome: "Migrações" }],
+  populacao: [{ href: "/censos", nome: "Censos desde 1864" }, { href: "/nomes", nome: "Nomes dos bebés" }, { href: "/casamentos-e-divorcios", nome: "Casamentos e divórcios" }, { href: "/migracoes", nome: "Migrações" }],
   "energia-e-ambiente": [
     { href: "/poluentes", nome: "Emissões de poluentes" },
     { href: "/emissoes-industriais", nome: "Emissões industriais" },
@@ -59,16 +59,16 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   ],
   "agricultura-e-pescas": [{ href: "/do-campo-a-mesa", nome: "Produção e consumo de alimentos" }, { href: "/mar", nome: "Mar português" }],
   economia: [{ href: "/conjuntura", nome: "Conjuntura económica" }, { href: "/precos-na-europa", nome: "Preços na Europa" }, { href: "/jogo-online", nome: "Jogo online" }],
-  "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }, { href: "/emprego-publico", nome: "Emprego público" }],
+  "emprego-e-rendimentos": [{ href: "/trabalho", nome: "Mercado de trabalho" }, { href: "/emprego-publico", nome: "Emprego público" }, { href: "/rendimentos-e-irs", nome: "Rendimentos e IRS" }, { href: "/greves", nome: "Greves" }],
   "comercio-externo": [{ href: "/comercio-com-o-mundo", nome: "Comércio internacional" }, { href: "/do-campo-a-mesa", nome: "Produção e consumo de alimentos" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
-  "cultura-e-desporto": [{ href: "/historia-de-portugal", nome: "História de Portugal" }, { href: "/cinema", nome: "Cinema" }, { href: "/desporto", nome: "Desporto" }],
-  "justica-e-seguranca": [{ href: "/crime", nome: "Criminalidade" }, { href: "/tribunais", nome: "Tribunais" }],
-  saude: [{ href: "/hospitais", nome: "Hospitais do SNS" }, { href: "/listas-de-espera", nome: "Listas de espera" }, { href: "/urgencias", nome: "Urgências hospitalares" }, { href: "/emergencia-medica", nome: "Emergência médica" }, { href: "/internamentos", nome: "Internamentos" }, { href: "/medicamentos", nome: "Medicamentos" }, { href: "/ensaios-clinicos", nome: "Ensaios clínicos" }, { href: "/causas-de-morte", nome: "Mortalidade" }, { href: "/alertas-alimentares", nome: "Alertas alimentares" }],
-  "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/patrimonio-doado", nome: "Património público doado" }, { href: "/tribunal-de-contas", nome: "Tribunal de Contas" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
+  "cultura-e-desporto": [{ href: "/historia-de-portugal", nome: "História de Portugal" }, { href: "/cinema", nome: "Cinema" }, { href: "/desporto", nome: "Desporto" }, { href: "/cultura", nome: "Museus, espetáculos e livros" }],
+  "justica-e-seguranca": [{ href: "/crime", nome: "Criminalidade" }, { href: "/tribunais", nome: "Tribunais" }, { href: "/bombeiros", nome: "Bombeiros" }],
+  saude: [{ href: "/habitos-de-saude", nome: "Hábitos de saúde" }, { href: "/hospitais", nome: "Hospitais do SNS" }, { href: "/listas-de-espera", nome: "Listas de espera" }, { href: "/urgencias", nome: "Urgências hospitalares" }, { href: "/emergencia-medica", nome: "Emergência médica" }, { href: "/internamentos", nome: "Internamentos" }, { href: "/medicamentos", nome: "Medicamentos" }, { href: "/ensaios-clinicos", nome: "Ensaios clínicos" }, { href: "/causas-de-morte", nome: "Mortalidade" }, { href: "/alertas-alimentares", nome: "Alertas alimentares" }],
+  "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/empresas-do-estado", nome: "Empresas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/patrimonio-doado", nome: "Património público doado" }, { href: "/tribunal-de-contas", nome: "Tribunal de Contas" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
   educacao: [{ href: "/pisa", nome: "Resultados do PISA" }, { href: "/escolas", nome: "Escolas" }, { href: "/cursos-superiores", nome: "Cursos superiores" }],
   turismo: [{ href: "/turismo", nome: "Turistas e dormidas" }, { href: "/alojamento-local", nome: "Alojamento local" }],
-  empresas: [{ href: "/empresas", nome: "Criação e dissolução de empresas" }],
+  empresas: [{ href: "/empresas", nome: "Criação e dissolução de empresas" }, { href: "/empresas-do-estado", nome: "Empresas do Estado" }],
   "banca-e-credito": [{ href: "/meios-de-pagamento", nome: "Meios de pagamento" }, { href: "/habitacao", nome: "Mercado da habitação" }],
   transportes: [{ href: "/voos", nome: "Voos e aeroportos" }, { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários" }, { href: "/transportes", nome: "Transportes públicos" }],
 };

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .rede import Cliente
@@ -72,3 +73,40 @@ def municipio(linha: dict) -> str | None:
     """O código do concelho (DICO) de uma linha, ou nada se for outro território."""
     g = str(linha.get("geocod") or "")
     return g[-4:] if len(g) == 7 and g[-4:].isdigit() else None
+
+
+def quadro(ine: INE | Pasta, codigo: str, dims: dict[str, str] | None = None) -> dict[str, dict[tuple[str, ...], float | None]]:
+    """Período → {(território, categoria da dimensão 3, categoria da 4…): valor}. O território é o código do concelho (DICO) ou, nos outros níveis, o do INE («PT», «11», «1A»)."""
+    saida: dict[str, dict[tuple[str, ...], float | None]] = {}
+    for p, linhas in ine.ler(codigo, dims=dims).items():
+        q = saida.setdefault(p, {})
+        for r in linhas:
+            q[(municipio(r) or str(r.get("geocod")), *(str(r[k]) for k in ("dim_3", "dim_4", "dim_5") if k in r))] = numero(r)
+    return saida
+
+
+def _inteiros(x):
+    """Os números sem casas decimais ficam inteiros (8242.0 → 8242), para o ficheiro ser mais pequeno."""
+    if isinstance(x, float) and x.is_integer():
+        return int(x)
+    if isinstance(x, dict):
+        return {k: _inteiros(v) for k, v in x.items()}
+    return [_inteiros(v) for v in x] if isinstance(x, list | tuple) else x
+
+
+def guardar(saida: Path, d: dict, conferir) -> bool:
+    """Confere, compara com o que já há (sem contar a data) e escreve. Devolve se os dados mudaram."""
+    d = _inteiros(d)
+    conferir(d)
+    antes = json.loads(saida.read_text(encoding="utf-8")) if saida.exists() else {}
+    novo = {"atualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **d}
+    saida.write_text(json.dumps(novo, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return {k: v for k, v in novo.items() if k != "atualizado"} != {k: v for k, v in antes.items() if k != "atualizado"}
+
+
+def recente(saida: Path, dias: int) -> dict | None:
+    """Os dados guardados, se tiverem menos de `dias` dias; se não, None."""
+    if not saida.exists():
+        return None
+    d = json.loads(saida.read_text(encoding="utf-8"))
+    return d if datetime.now(timezone.utc) - datetime.fromisoformat(d["atualizado"].replace("Z", "+00:00")) < timedelta(days=dias) else None

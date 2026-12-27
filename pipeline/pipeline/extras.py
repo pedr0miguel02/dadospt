@@ -95,6 +95,13 @@ RECOLHAS = {
     "publicidade_estado": "Publicidade do Estado: planos de meios de cada campanha (ERC)",
     "sondagens": "Sondagens políticas depositadas (ERC)",
     "donos_media": "Donos dos órgãos de comunicação social: registos, participações e contas (ERC)",
+    "empresas_estado": "Empresas do Estado: contas de cada uma, esforço do Estado e participações (CFP e Entidade do Tesouro e Finanças)",
+    "greves": "Greves: avisos prévios e serviços mínimos (DGERT)",
+    "rendimentos": "Rendimento declarado e IRS por concelho e freguesia (INE, com dados da AT)",
+    "casamentos": "Casamentos e divórcios (INE)",
+    "bombeiros": "Bombeiros: quantos são, serviços e contas (INE)",
+    "habitos_saude": "Hábitos de saúde (INE, Inquérito Nacional de Saúde)",
+    "cultura": "Museus, espetáculos, livros e jornais (INE)",
     "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }
 
