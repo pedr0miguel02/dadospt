@@ -44,7 +44,7 @@ export function OcupacaoSolo({ d, nomes, frases }: { d: DadosSolo; nomes: Nomes;
             <ul className="oso-classes" data-sel={cl ? "" : undefined}>
               {ordemDe(s).map((x) => { const q = classe(x), p = (v[x - 1] / T) * 100, dif = antes[x - 1] ? ((v[x - 1] - antes[x - 1]) / antes[x - 1]) * 100 : null; return (
                 <li key={x}><button type="button" aria-pressed={cl === x} onClick={() => setCl(cl === x ? null : x)} style={{ "--c": q.cor } as React.CSSProperties} data-dica={`${q.nome}\n${q.ex}`}>
-                  <b>{q.nome}</b><strong><Rolo texto={pct(p, 1)} sempre /></strong><i><u style={{ width: `${(p / 100 / topo) * 100}%` }} /></i><span>{ha(v[x - 1])}{"\u00a0"}ha</span><small>{k > 0 && dif !== null && antes[x - 1] >= 50 ? `${sinal(dif, pct(dif))} desde ${s.anos[0]}` : ""}</small>
+                  <b>{q.nome}</b><strong><Rolo texto={pct(p, 1)} sempre /></strong><i><u style={{ width: `${(p / 100 / topo) * 100}%` }} /></i><span>{ha(v[x - 1])}{"\u00a0"}ha</span><small>{k > 0 && dif !== null && antes[x - 1] >= 50 ? (Math.abs(dif) < 0.05 ? `sem mudança desde ${s.anos[0]}` : `${sinal(dif, pct(dif))} desde ${s.anos[0]}`) : ""}</small>
                 </button></li>); })}
             </ul>
             <button type="button" className="oso-mudou" data-sem-imagem="" role="switch" aria-checked={mudou} disabled={k === 0} onClick={() => setMudou(!mudou)}><i />Mostrar só o que mudou desde {s.anos[0]}</button>

@@ -162,7 +162,7 @@ export function areas(): Area[] {
           { href: "/aguas-balneares", nome: "Águas balneares", icone: "aguas-balneares", resumo: "Qualidade da água de cada praia, no mar e nos rios, na última época balnear." },
         ] },
         { titulo: "Energia, ar e incêndios", itens: [
-          { href: "/eletricidade", nome: "Eletricidade", icone: "eletricidade", resumo: "Preço no mercado em cada hora, produção por fonte, consumo e trocas com Espanha." },
+          { href: "/eletricidade", nome: "Eletricidade", icone: "eletricidade", resumo: "Preço em cada hora, produção por fonte e, em cada concelho, consumo, painéis solares e interrupções." },
           { href: "/centrais-eletricas", nome: "Centrais elétricas", icone: "centrais-eletricas", resumo: "Mapa dos aerogeradores, centrais solares, barragens e outras centrais, desde 1991." },
           { href: "/qualidade-do-ar", nome: "Qualidade do ar", icone: "ar", resumo: "Medições de cada estação, por hora, nas últimas 24 horas." },
           { href: "/poluentes", nome: "Emissões de poluentes", icone: "poluentes", resumo: "Emissões de cada poluente, setores que as produzem e metas europeias." },

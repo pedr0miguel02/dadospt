@@ -29,15 +29,15 @@ function Poltrona({ e }: { e: Estado }) {
   );
 }
 
-export function Cem({ tipo, lugar, linha, ano }: { tipo: "creche" | "lar"; /** «no continente», «em Lisboa» */ lugar: string; linha: LinhaResposta; ano: number }) {
+export function Cem({ tipo, lugar, linha, ano, nivel: H = "h2" }: { /** O nível do título: «h3» dentro de uma secção que já tem o seu. */ nivel?: "h2" | "h3"; tipo: "creche" | "lar"; /** «no continente», «em Lisboa» */ lugar: string; linha: LinhaResposta; ano: number }) {
   const [ref, visto] = useVisto<HTMLDivElement>(0.12), t = RESPOSTAS[tipo], cob = linha[3] ?? 0, uso = linha[4] ?? 0, c = cem(cob, uso), Peca = tipo === "creche" ? Mochila : Poltrona;
   const estado = (k: number): Estado => (k < c.ocupados ? "ocupado" : k < c.ocupados + c.livres ? "livre" : "sem");
   const livres = Math.max(0, linha[1] - linha[2]), quem = tipo === "creche" ? "crianças" : "pessoas";
   const nomes: [Estado, string, number][] = [["ocupado", "Lugar ocupado", c.ocupados], ["livre", "Lugar livre", c.livres], ["sem", "Sem lugar", c.sem]];
   return (
     <section className="cre-cem" data-tipo={tipo} aria-labelledby={`cre-${tipo}`}>
-      <h2 id={`cre-${tipo}`}>{t.plural}</h2>
-      <p className="cre-grande"><b><Rolo texto={num(cob, cob < 10 ? 1 : 0)} sempre /></b><span>{linha[1] ? <>lugares {t.em} por cada 100 {t.quem}, {lugar}</> : <>Não há nenhuma creche {lugar}, segundo a Carta Social</>}</span></p>
+      <H id={`cre-${tipo}`}>{t.plural}</H>
+      <p className="cre-grande"><b><Rolo texto={num(cob, cob < 10 ? 1 : 0)} sempre /></b><span>{linha[1] ? <>{Math.abs(cob - 1) < 0.05 ? "lugar" : "lugares"} {t.em} por cada 100 {t.quem}, {lugar}</> : <>Não há nenhuma creche {lugar}, segundo a Carta Social</>}</span></p>
       <div ref={ref} className="cre-parede" data-visto={visto ? "" : undefined} role="img" aria-label={`De cada 100 ${t.quem}: ${c.ocupados} ocupam um lugar, há mais ${c.livres} lugares livres e ${c.sem} ficam sem lugar`}>
         {Array.from({ length: 100 }, (_, k) => <span key={k} data-e={estado(k)} style={{ "--k": k } as React.CSSProperties}><Peca key={estado(k)} e={estado(k)} k={k} /></span>)}
       </div>

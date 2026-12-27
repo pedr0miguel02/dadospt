@@ -18,6 +18,17 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 27 de dezembro de 2026: eletricidade por concelho e páginas dos concelhos mais completas
+
+- **Eletricidade em cada concelho** (`energia_concelhos.py`, automático, E-REDES, CC BY 4.0), três secções novas em `/eletricidade` (`components/energia/`): consumo em baixa tensão por mês (mapa noturno em que cada
+  luz é um concelho, com os doze meses de um ano típico), painéis solares e postos de carregamento, e tempo sem eletricidade por cliente desde 2014. Só o continente.
+  - Só a baixa tensão se compara entre concelhos: nas outras tensões, cerca de 530 GWh por ano vêm sem o concelho («OUTROS <distrito>»), por proteção de dados.
+  - O autoconsumo conta todas as tecnologias (99,99 % é solar): entre agosto e novembro de 2023, um oitavo das instalações vem sem tecnologia, e contar só as solares dava uma quebra que não existiu.
+  - As interrupções não incluem os eventos excecionais (apagão de 28 de abril de 2025). A média ponderada pelos contratos dá 87,9 minutos em 2025 e 70,6 em 2024; o relatório da empresa indica 87,8 e 70,6.
+- **`/concelhos/[slug]`** ganhou seis secções (`components/concelho/`, dados em `lib/maisConcelho.ts` e `lib/energiaConcelhos.ts`): eletricidade, ocupação do solo (mapa de 60 m, as duas séries), escolas e alunos
+  (um círculo por escola, com uma fatia por ciclo), creches e lares, e «Outros dados» (alojamento local, combustíveis, áreas protegidas, praias com Bandeira Azul e comunicação social). Nas ilhas só aparecem as que
+  têm dados. A página tem agora o índice «Nesta página» (`NavLocal`), que também anda para o lado sozinho e segura a secção no lugar quando os gráficos de cima mudam de altura.
+
 ## 27 de dezembro de 2026: contas dos partidos, ocupação do solo, médico de família e transplantes
 
 - **`/contas-dos-partidos`** (página nova): rendimentos por origem, gastos, resultado, ativo e passivo dos 31 partidos com registo na Entidade das Contas entre 2015 e 2025. `data/temas/contas-partidos.json`

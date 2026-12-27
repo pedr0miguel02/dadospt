@@ -14,7 +14,12 @@ import { ServicosConcelho } from "@/components/servicos/ServicosConcelho";
 import { IrParaTerritorio } from "@/components/IrParaTerritorio";
 import { AcoesConcelho } from "@/components/concelho/AcoesConcelho";
 import { CamaraHoje } from "@/components/concelho/CamaraHoje";
+import { EnergiaConcelho } from "@/components/concelho/EnergiaConcelho";
+import { EscolasConcelho } from "@/components/concelho/EscolasConcelho";
+import { CrechesConcelho, OutrosDados } from "@/components/concelho/MaisConcelho";
 import { MapaLugar } from "@/components/concelho/MapaLugar";
+import { SoloConcelho } from "@/components/concelho/SoloConcelho";
+import { NavLocal } from "@/components/NavLocal";
 import { Pagina } from "@/components/Pagina";
 import { PerfilTerritorio } from "@/components/PerfilTerritorio";
 import { Analise } from "@/components/Analise";
@@ -22,12 +27,16 @@ import { Info } from "@/components/Info";
 import { RosaPosicoes } from "@/components/territorio/RosaPosicoes";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { analiseTerritorio } from "@/lib/analiseTerritorio";
+import { energiaDoConcelho } from "@/lib/energiaConcelhos";
+import { fundosDoConcelho } from "@/lib/fundos";
 import { fichaDoConcelho } from "@/lib/lupa";
+import { escolasEm, outrosDados, soloDoConcelho } from "@/lib/maisConcelho";
 import { regiaoDoConcelho } from "@/lib/grupos";
 import { MEDIDAS, petalas } from "@/lib/perfis";
 import { brasao } from "@/lib/brasoes";
 import { nomeComprido } from "@/lib/texto";
-import { concelhos, DISTRITOS, valoresDoConcelho } from "@/lib/territorio";
+import { servicosDoConcelho } from "@/lib/servicosPublicos";
+import { concelhos, DISTRITOS, porTema, valoresDoConcelho } from "@/lib/territorio";
 
 import { cartaoConcelho } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -45,7 +54,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!c) return {};
   return {
     title: `${c.nome} em números`,
-    description: `Indicadores oficiais do INE para o concelho ${deLugar(c.nome)}: população, habitação, rendimentos, saúde e educação, comparados com os outros concelhos e com o país.`,
+    description: `Indicadores oficiais do INE para o concelho ${deLugar(c.nome)}: população, habitação, rendimentos, saúde e educação, comparados com os outros concelhos e com o país. Também as contas da câmara, os contratos, a eletricidade, a ocupação do solo e as escolas.`,
     alternates: { canonical: `/concelhos/${slug}` },
     openGraph: { images: [{ url: `/partilha/concelhos/${c.codigo}.jpg`, width: 1200, height: 630, alt: `${c.nome}: brasão do município e localização no mapa de Portugal` }] },
     twitter: { card: "summary_large_image", images: [`/partilha/concelhos/${c.codigo}.jpg`] },
@@ -69,6 +78,12 @@ export default async function PaginaConcelho({ params }: Params) {
   const rosa = petalas(valores, MEDIDAS);
   const analise = analiseTerritorio(valores, MEDIDAS, { codigo: c.codigo, entre: (n) => (n === 308 ? "os 308 concelhos" : `os ${n} concelhos com valor`) });
   const sub = await regiaoDoConcelho(c.codigo);
+  const energia = energiaDoConcelho(c.codigo), solo = soloDoConcelho(c.codigo), escolas = escolasEm(c.codigo), outros = outrosDados(c.codigo);
+  const indice = ([
+    [analise.length > 2, "analise", "Resultados"], [valores.length > 0, `perfil-${porTema(valores)[0]?.tema}`, "Indicadores"], [true, "ele-historico-titulo", "Eleições"], [true, "cm-camara-titulo", "Contas da câmara"],
+    [true, "ct-camara-titulo", "Contratos"], [fundosDoConcelho(c.codigo), "fu-concelho-titulo", "Fundos europeus"], [energia, "eletricidade-concelho", "Eletricidade"], [solo, "solo-concelho", "Solo"], [true, "mt-concelho-titulo", "Meteorologia"],
+    [escolas, "escolas-concelho", "Escolas"], [c.distrito < "20", "creches-concelho", "Creches e lares"], [servicosDoConcelho(c.codigo).length, "svc-titulo", "Atendimento"], [outros.length, "outros-dados", "Outros dados"],
+  ] as [unknown, string, string][]).flatMap(([ha, id, rotulo]) => (ha ? [{ id, rotulo }] : []));
   return (
     <Pagina>
       <div className="pagina-territorio">
@@ -110,6 +125,7 @@ export default async function PaginaConcelho({ params }: Params) {
             legenda={`${distrito.nome.startsWith("Região") ? distrito.nome : `Distrito ${deLugar(distrito.nome)}`}: ${todos.filter((x) => x.distrito === c.distrito).length} concelhos. Escolha outro no mapa.`}
           />
         </div>
+        <NavLocal seccoes={indice} titulo={c.nome} />
         {analise.length > 2 && (
           <section className="tg-seccao tg-primeira" aria-labelledby="analise">
             <TituloSeccao base="" id="analise">
@@ -133,8 +149,13 @@ export default async function PaginaConcelho({ params }: Params) {
         <ContratosCamara concelho={c} ficha={await fichaDoConcelho(c.codigo)} />
         <RecentesConcelho codigo={c.codigo} nome={c.nome} slug={c.slug} />
         <FundosConcelho codigo={c.codigo} />
+        {energia && <EnergiaConcelho d={energia} nome={c.nome} />}
+        {solo && <SoloConcelho c={solo.c} anos={solo.anos} nome={c.nome} />}
         <MeteoConcelho codigo={c.codigo} nome={c.nome} distrito={c.distrito} nomeDistrito={distrito.nome} />
+        {escolas && <EscolasConcelho d={escolas} nome={c.nome} />}
+        <CrechesConcelho codigo={c.codigo} nome={c.nome} />
         <ServicosConcelho codigo={c.codigo} nome={c.nome} />
+        <OutrosDados cartoes={outros} />
         {vizinhos.length > 0 && (
           <section className="perfil-vizinhos" aria-labelledby="vizinhos">
             <h2 id="vizinhos">Outros concelhos {deDistrito(distrito.nome)}</h2>
@@ -148,6 +169,7 @@ export default async function PaginaConcelho({ params }: Params) {
           {b && <> Brasão do município e presidente da Câmara: Direção-Geral das Autarquias Locais, <a href={b.pagina} rel="noopener">Portal Autárquico</a>.</>}
           {" "}Lojas do Cidadão e Espaços Cidadão: Agência para a Reforma Tecnológica do Estado (dados.gov.pt, CC BY 4.0).
           {" "}Símbolos dos partidos: registo do Tribunal Constitucional. Limites dos concelhos: CAOP, Direção-Geral do Território.
+          {c.distrito >= "20" && <>{" "}As fontes da eletricidade, da ocupação do solo, das escolas, das creches e dos lares só publicam valores por concelho para o continente.</>}
         </p>
       </div>
     </Pagina>

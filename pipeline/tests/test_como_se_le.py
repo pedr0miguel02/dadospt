@@ -10,7 +10,7 @@ WEB = Path(__file__).resolve().parents[2] / "web"
 SEM_GRAFICO = set("""
 ab-atencao ag-agenda al-freguesias al-procurar ap-registo apo-procura app/historias/[slug]/page app/infograficos/page cal-ano cal-hora-lista
 co-abertos components/calendario/Publicacoes components/combustiveis/Combustiveis components/diario/DiarioRepublica components/organizacoes/Casa
-crc-concelho ct-maiores doa-lista edf-sete ele-freg em-portugal eur-autores eur-contra eur-onde eur-pergunta eur-seus eur-trabalho
+crc-concelho outros-dados ct-maiores doa-lista edf-sete ele-freg em-portugal eur-autores eur-contra eur-onde eur-pergunta eur-seus eur-trabalho
 europa-paises-titulo hcd-titulo he-titulo hg-titulo hinos hj-ar-t hj-calendario hj-lua-t hj-neste-dia hj-parlamento hj-publicacoes-t hj-sismos lu-pais
 meus meus-concelhos mt-mais nom-nao oe-aprovadas outras-formas p-agenda p-deputados p-governo p-mesa p-numeros p-votacoes pp-ficha-titulo
 pp-outros-titulo pr-governo pr-ultimas pr-vetos prt-explorar pt-deputados pt-recentes recentes relacionados rg-notas semana-recordes semana-seguinte

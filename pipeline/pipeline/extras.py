@@ -76,6 +76,7 @@ RECOLHAS = {
     "pesca": "Pesca: portos, espécies, zonas, barcos e aquicultura (INE e Eurostat)",
     "espera": "Listas de espera: cirurgias e consultas, por hospital (Portal da Transparência do SNS)",
     "medico_familia": "Utentes com e sem médico de família, por unidade local de saúde (Portal da Transparência do SNS)",
+    "energia_concelhos": "Eletricidade por concelho: consumo, autoconsumo, carregamento de veículos e interrupções (E-REDES)",
     "transplantes": "Transplantes e doação de órgãos (IPST, pelo Portal da Transparência do SNS)",
     "estradas": "Acidentes na estrada: vítimas por hora, dia, concelho e registo diário (ANSR e Eurostat)",
     "lixo": "Resíduos urbanos: recolha, destino e embalagens (INE e Eurostat)",
