@@ -7,11 +7,13 @@ import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { ComunicacaoSocial, type Inicial } from "@/components/media/ComunicacaoSocial";
 import { Contas, type EmpresaContas } from "@/components/media/Contas";
-import type { Contagem } from "@/components/media/Quiosque";
+import type { Contagem } from "@/components/media/Concelhos";
 import { Pagina } from "@/components/Pagina";
+import { NavLocal } from "@/components/NavLocal";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoMedia } from "@/lib/cartoes/media";
+import { canalPrincipal } from "@/lib/comunicacaoSocial";
 import { analiseMedia, anoDasContas, dadosMedia, grupos } from "@/lib/comunicacaoSocialDados";
 import { dataLonga } from "@/lib/periodos";
 import { concelhos } from "@/lib/territorio";
@@ -21,11 +23,12 @@ import "./comunicacao-social.css";
 
 export const metadata: Metadata = {
   title: "Jornais, rádios e televisões: proprietários e contas",
-  description: "Jornais, rádios, canais de televisão e publicações online com registo ativo em cada concelho, quem detém cada empresa e as contas anuais, segundo a ERC.",
+  description: "Quem detém os canais de televisão, as rádios, os jornais e as publicações na internet em Portugal, com as rádios de cada frequência, os registos de cada concelho e as contas anuais das empresas, segundo a ERC.",
   alternates: { canonical: "/comunicacao-social" },
 };
 
-const DIAS = ["Diária", "Diária (dias úteis)", "Bissemanal", "Semanal", "Quinzenal", "Mensal"];
+const AMBITOS = ["Nacional", "Regional", "Internacional"];
+const INDICE = [["canais-de-televisao", "Televisão"], ["radios-na-banda-fm", "Rádio"], ["publicacoes-nacionais", "Jornais e revistas"], ["comunicacao-social-por-concelho", "Por concelho"], ["grupos-de-comunicacao-social", "Grupos"], ["cso-contas", "Contas"], ["cso-frases", "Resultados"]].map(([id, rotulo]) => ({ id, rotulo }));
 
 export default async function PaginaComunicacaoSocial() {
   const d = dadosMedia();
@@ -34,12 +37,10 @@ export default async function PaginaComunicacaoSocial() {
   const contagem: Contagem = {};
   for (const o of d.orgaos) if (o.c && o.t !== 2) { const x = (contagem[o.c] ??= [0, 0, 0, 0]); x[o.t === 0 ? 0 : o.t === 1 ? 1 : 2]++; if (o.t === 1 || (o.t === 0 && o.k === "Informação Geral")) x[3]++; }
   const g = grupos(d), primeiros = g.slice(0, 14).map((x) => ({ ...x, n: E[x.g].n }));
-  // A cadeia com que a página abre: a do grupo com mais registos
-  const conta = new Map<number, number>(); for (const o of d.orgaos) if (o.o >= 0 && (E[o.o].g ?? o.o) === g[0].g) conta.set(o.o, (conta.get(o.o) ?? 0) + 1);
-  const sel = [...conta].sort((a, b) => b[1] - a[1])[0][0], levar = new Set<number>(), juntar = (i: number) => { if (levar.has(i)) return; levar.add(i); E[i].d?.forEach(([k]) => { if (k >= 0) juntar(k); }); }; juntar(sel);
-  const nacionais = [...d.orgaos.filter((o) => o.t === 0 && o.a === "Nacional" && o.k === "Informação Geral" && o.s?.includes("Papel") && DIAS.includes(o.r ?? "")), ...d.orgaos.filter((o) => o.t === 1 && o.a === "Nacional"), ...d.orgaos.filter((o) => o.t === 2 && /livre$/.test(o.r ?? ""))];
-  for (const o of nacionais) if (o.o >= 0) levar.add(o.o);
-  const inicial: Inicial = { orgaos: d.orgaos.filter((o) => o.o === sel), empresas: Object.fromEntries([...levar].map((i) => { const { n, d: q, c, g: t, m, p } = E[i]; return [i, { n, d: q, c, g: t, m, p }]; })), nacionais, sel };
+  // As empresas de que a página precisa antes de os registos chegarem: as dos canais, com quem as detém, e as das publicações
+  const canais = d.orgaos.filter(canalPrincipal), redes = d.orgaos.filter((o) => o.t === 1 && o.a !== "Local").sort((a, b) => AMBITOS.indexOf(a.a ?? "") - AMBITOS.indexOf(b.a ?? "") || a.n.localeCompare(b.n, "pt")), imprensa = d.orgaos.filter((o) => o.t === 0 && o.a === "Nacional" && o.k === "Informação Geral");
+  const levar = new Set<number>(), juntar = (i: number) => { if (levar.has(i)) return; levar.add(i); E[i].d?.forEach(([k]) => { if (k >= 0) juntar(k); }); }; canais.forEach((o) => juntar(o.o));
+  const inicial: Inicial = { canais, redes, imprensa, empresas: Object.fromEntries([...levar].map((i) => { const { n, d: q, c, g: t, m, p } = E[i]; return [i, { n, d: q, c, g: t, m, p }]; })) };
   const comMedia = new Set(d.orgaos.map((o) => o.o)), contas: EmpresaContas[] = E.flatMap((e, i) => (e.m && comMedia.has(i) && e.c ? [{ n: e.n, c: Object.fromEntries(Object.entries(e.c).flatMap(([a, c]) => (c[0] === "c" ? [] : [[a, [c[0], c[1]] as [number, number]]]))) }] : [])).sort((a, b) => Math.max(...Object.values(b.c).map((x) => x[0])) - Math.max(...Object.values(a.c).map((x) => x[0]))).slice(0, 40);
   const ate = anoDasContas(d), anos = [...new Set(contas.flatMap((e) => Object.keys(e.c)))].sort().filter((a) => a <= ate && contas.filter((e) => e.c[a]).length >= 15);
   return (
@@ -52,9 +53,10 @@ export default async function PaginaComunicacaoSocial() {
         <header className="tema-cabeca">
           <IconeTema tema="comunicacao-social" tamanho={72} classe="tema-icone" />
           <h1>Jornais, rádios e televisões</h1>
-          <p className="tema-resumo">Órgãos de comunicação social com registo ativo em cada concelho, as entidades que os detêm e as contas que apresentam. <Info sobre="os registos">A Entidade Reguladora para a Comunicação Social (ERC) mantém o registo de todos os órgãos de comunicação social. A Lei n.º 78/2015 obriga‑os a declarar quem detém o capital e a entregar as contas de cada ano, que a ERC publica no seu portal.</Info></p>
+          <p className="tema-resumo">Canais de televisão, rádios, jornais e publicações na internet com registo ativo em Portugal, quem os detém e as contas de cada empresa. <Info sobre="os registos">A Entidade Reguladora para a Comunicação Social (ERC) mantém o registo de todos os órgãos de comunicação social. A Lei n.º 78/2015 obriga‑os a declarar quem detém o capital e a entregar as contas de cada ano, que a ERC publica no seu portal.</Info></p>
         </header>
-        <ComunicacaoSocial nomes={nomes} contagem={contagem} grupos={primeiros} inicial={inicial} />
+        <NavLocal seccoes={INDICE} />
+        <ComunicacaoSocial nomes={nomes} contagem={contagem} grupos={primeiros} inicial={inicial} ano={ate} total={d.orgaos.length} canais={d.orgaos.filter((o) => o.t === 2).length} />
         <section className="cso-seccao" aria-labelledby="cso-contas">
           <TituloSeccao id="cso-contas" fonte="ERC, contas declaradas pelas entidades">
             Contas das maiores empresas

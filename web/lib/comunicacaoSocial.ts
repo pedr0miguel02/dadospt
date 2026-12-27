@@ -41,10 +41,29 @@ export function euros(v: number): string {
   return a >= 1e6 ? `${s}${num(a / 1e6, 1)} ${a >= 1.95e6 ? "milhões" : "milhão"} de euros` : a >= 1000 ? `${s}${num(a / 1000)} mil euros` : `${s}${num(a)} euros`;
 }
 /** Nos gráficos: «155,6 M€» ou «820 mil €». */
-export const curto = (v: number) => { const a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1e6 ? `${s}${num(a / 1e6, 1)}\u00a0M€` : `${s}${num(a / 1000)}\u00a0mil\u00a0€`; };
+export const curto = (v: number) => { const a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1e6 ? `${s}${num(a / 1e6, 1)}\u00a0M€` : a >= 1000 ? `${s}${num(a / 1000, a < 1e4 ? 1 : 0)}\u00a0mil\u00a0€` : `${s}${num(a)}\u00a0€`; };
 /** A frequência de uma rádio em MHz, se for de FM. */
 export function mhz(r?: string): number | null {
   const m = r?.replace(",", ".").match(/(\d{2,3}(?:\.\d+)?)\s*(MHz)?/i), v = m ? Number(m[1]) : NaN;
   return v >= 87 && v <= 108.1 ? v : null;
 }
 export const semAcentos = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** O que o navegador recebe de cada empresa. */
+export type EmpresaMin = Pick<Empresa, "n" | "d" | "c" | "g" | "m" | "p">;
+export const chaveOrgao = (o: Orgao) => `${o.t}|${o.n}|${o.c ?? ""}|${o.r ?? ""}`;
+/** «Temático - Informação» → «Informação»; «Temático» fica como está. */
+export const conteudo = (k?: string) => { const s = (k ?? "").replace(/^Temático(?: Desportivo)?\s*[-–]\s*/, "").replace(/\s*\/\s*/g, " e ").trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : ""; };
+/** Os canais de televisão que a página mostra: os generalistas e os de informação, de âmbito nacional ou regional, segundo o registo. */
+export const canalPrincipal = (o: Orgao) => o.t === 2 && (o.a === "Nacional" || o.a === "Regional") && (o.k === "Generalista" || o.k === "Temático - Informação");
+/** As três formas de acesso da Lei da Televisão, por palavras de todos os dias. */
+export const acessoTv = (r = "") => (/livre$/.test(r) ? "Televisão aberta" : /assinatura$/.test(r) ? "Incluído na televisão paga" : "Pago à parte");
+/** Os rendimentos de uma entidade num ano, se os declarou sem pedir confidencialidade. */
+export const rendimentos = (e: EmpresaMin | undefined, ano: string): number | null => { const c = e?.c?.[ano]; return c && c[0] !== "c" ? (c[0] as number) : null; };
+/** O lugar de um nome nos resultados da procura: o próprio nome, o começo do nome, o começo de uma palavra, o meio de uma palavra; 9 se não aparece. */
+export function posicaoNome(nome: string, s: string): number {
+  const n = semAcentos(nome); if (n === s) return 0; if (n.startsWith(`${s} `)) return 1; if (n.startsWith(s)) return 2;
+  const i = n.indexOf(s); return i < 0 ? 9 : /[^a-z0-9]/.test(n[i - 1]) ? 3 : 4;
+}
+/** O que cada secção partilha: os registos (nulo enquanto não chegam), as empresas e os nomes dos concelhos. */
+export interface Registos { orgaos: Orgao[] | null; E: EmpresaMin[]; lugares: Record<string, string> }

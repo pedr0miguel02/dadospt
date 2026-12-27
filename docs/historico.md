@@ -18,6 +18,17 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 27 de dezembro de 2026: página «Jornais, rádios e televisões» refeita
+
+- **`/comunicacao-social`** tem uma forma de escolher para cada meio (`components/media/`):
+  - **Canais de televisão** (`Televisao.tsx`): ecrãs ligados por um cabo à empresa que os detém. Só aparecem os canais generalistas e de informação, de âmbito nacional ou regional, segundo a classificação do
+    registo da ERC (`canalPrincipal` em `lib/comunicacaoSocial.ts`): 15 dos 73 registados. É uma decisão do autor: não mostrar os outros canais temáticos nem os internacionais. A regra é a do registo, não uma lista escolhida à mão.
+  - **Rádios na banda FM** (`BandaFM.tsx`): todas as licenças locais pela frequência, com um ponteiro que se arrasta, o mapa dos concelhos e a lista das rádios.
+  - **Jornais, revistas e publicações na internet** (`Banca.tsx`): os títulos empilhados por periodicidade, com filtros de conteúdo e de suporte.
+  - **Concelhos** (`Concelhos.tsx`), **grupos** (`Grupos.tsx`) e **procura** por nome ou empresa (`Procura.tsx`).
+- Ao escolher um órgão abre sempre a mesma ficha (`Ficha.tsx`), com os proprietários em fios (`Cabos.tsx`): a grossura é a percentagem e «+» mostra quem detém essa entidade.
+- Saíram `Capa`, `Donos`, `Orgaos`, `Quiosque` e `Radio`. As versões para fundo escuro dos logótipos da RTP Açores e da RTP Madeira ficaram com letras brancas.
+
 ## 27 de dezembro de 2026: eletricidade por concelho e páginas dos concelhos mais completas
 
 - **Eletricidade em cada concelho** (`energia_concelhos.py`, automático, E-REDES, CC BY 4.0), três secções novas em `/eletricidade` (`components/energia/`): consumo em baixa tensão por mês (mapa noturno em que cada
