@@ -29,7 +29,7 @@ from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "temas" / "greves.json"
-INTERMEDIO = Path(__file__).with_name("certificados") / "sectigo-ov-r36.pem"
+INTERMEDIO = Path(__file__).with_name("certificados") / "sectigo-ov-r36.crt"
 SITIO = "https://www.dgert.gov.pt/"
 PAGINAS = ("dados-de-{ano}-relativos-aos-avisos-previos-de-greve", "relatorios-anteriores-a-{ano}-de-evolucao-mensal-dos-avisos-previos-de-greve-e-servicos-minimos")
 CAMPOS = ("avisos", "see", "fora", "minimos", "despachos", "ces", "acordos")

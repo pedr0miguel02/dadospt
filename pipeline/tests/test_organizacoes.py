@@ -1,6 +1,7 @@
 """Portugal na NATO e na ONU: a leitura das tabelas em Excel e dos dados abertos, e os ficheiros que o site usa."""
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -94,3 +95,30 @@ def test_os_recortes_das_sedes():
         i, larg, alt = re.search(r'id: "(\w+)", nome: "Sede.*?recorte: \[(\d+), (\d+)\]', p.read_text(encoding="utf-8")).groups()
         d = (WEB / "public" / "maquetes" / f"{i}-recorte.webp").read_bytes()
         assert (int(larg), int(alt)) == tuple(int.from_bytes(d[k:k + 3], "little") + 1 for k in (24, 27)), i
+
+
+def test_a_onu_atualiza_o_que_responde_e_guarda_o_que_recusa(tmp_path, monkeypatch):
+    monkeypatch.setattr(o, "PASTA", tmp_path)
+    recusa = lambda *a: (_ for _ in ()).throw(ValueError("HTTP 403"))  # noqa: E731
+    monkeypatch.setattr(o, "contribuicoes", recusa)
+    monkeypatch.setattr(o.votos_onu, "assembleia", recusa)
+    monkeypatch.setattr(o.votos_onu, "conselho", lambda c, linhas, antes: {"resolucoes": [["2026-12-20"]], "chumbados": []})
+    mesa = [{"year": a, "security_council_member": "Portugal", "category": "Elected"} for a in (1979, 1997, 2011, 2027)]
+    vetos = [{"date": 1790726400000, **dict.fromkeys(o.PERMANENTES, 0)}] * 270
+    monkeypatch.setattr(o, "_linhas", lambda c, nome, *a: {"DPPA-SCMembership": mesa, "DPPA-SCVETOES": vetos}.get(nome, []))
+    monkeypatch.setattr(o, "missoes", lambda a, b: {})
+    hoje = datetime(2026, 12, 27, tzinfo=timezone.utc)
+    with pytest.raises(ValueError, match="403"):  # sem nada guardado, a falha tem de se ver
+        o.onu(object(), hoje)
+    (tmp_path / "onu.json").write_text(json.dumps({"atualizado": "2026-12-25", "quota": [[2026, 0.328]], "quotas": {"ano": 2026}, "pago": None}), encoding="utf-8")
+    (tmp_path / "onu-assembleia.json").write_text(json.dumps({"edicao": "2026-10-15", "votos": [["2026-09-17"]]}), encoding="utf-8")
+    d = o.onu(object(), hoje)
+    assert d["quota"] == [[2026, 0.328]] and d["quotasLidas"] == "2026-12-25" and d["vetos"]["total"] == 270
+    v = o.votacoes(object(), hoje)
+    assert v["conselho"]["ultima"] == "2026-12-20" and v["assembleia"]["edicao"] == "2026-10-15"
+    # Uma parte recusada não conta como lida: volta-se a tentar na execução seguinte
+    assert d["recusou"] and v["recusou"]
+    monkeypatch.setattr(o, "nato", lambda c, h: {})
+    assert o.recolher(forcar=True, cliente=object(), agora=hoje)
+    u = json.loads((tmp_path / "onu.json").read_text(encoding="utf-8"))
+    assert u["lido"] == "" and "recusou" not in u and json.loads((tmp_path / "nato.json").read_text(encoding="utf-8"))["lido"]

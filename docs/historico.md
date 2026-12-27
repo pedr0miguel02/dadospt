@@ -143,6 +143,14 @@ A procura passou a encontrar todas as páginas do menu (`TERMOS_MENU` em `lib/pr
   lista), com `components/graficos/painel.css` (`pgn-` e `mpp-`).
 - **`/beneficios-fiscais`**: passa a ler do Portal das Finanças os anos que ainda não estão em dados.gov.pt (2025).
 
+### A recolha automática posta à prova (27 de dezembro)
+
+- Cada módulo novo correu no GitHub Actions, com as versões fixas de `requirements.lock`. Duas falhas que não se viam no computador: o certificado intermédio da DGERT ficava fora do repositório (o
+  `.gitignore` exclui `*.pem`; passou a `sectigo-ov-r36.crt`) e o `pdfplumber` estava em `requirements.txt` mas não nos ficheiros `.lock` (greves, sondagens e publicidade do Estado).
+  `pipeline/tests/test_instalacao.py` confirma agora as duas coisas. **Depois de mudar `requirements.txt`, regenerar os três `.lock`** com o comando escrito na primeira linha de cada um.
+- **ONU**: o `un.org` e a biblioteca da ONU recusam parte dos pedidos do GitHub (erro 403, conforme a máquina). A recusa já não trava os dados do Conselho de Segurança: ficam as quotas e a edição dos votos
+  da Assembleia Geral já lidas, e volta‑se a tentar em cada execução.
+
 ## 25 de dezembro de 2026: conta da luz, creches e lares, jogo online e a alta representante da União
 
 - **`/simuladores/conta-da-luz`**: a fatura linha a linha e todas as ofertas de eletricidade para casa, com o consumo de cada um. `pipeline/pipeline/luz.py` lê todos os dias

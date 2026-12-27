@@ -31,6 +31,7 @@ from .rede import Cliente, FonteIndisponivel, PedidoInvalido
 RAIZ = Path(__file__).resolve().parents[2]
 PASTA = RAIZ / "data" / "organizacoes"
 INTERVALO = timedelta(hours=20)
+RECUSOU: dict = {}      # a biblioteca da ONU recusou o pedido (None: a edição é a que já se tem)
 
 NATO = "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-{ano}-en.xlsx"
 PAISES_NATO = {
@@ -170,12 +171,8 @@ def pago(html: str) -> dict | None:
     return {"dolares": int(valor.replace(",", "")), "dia": datetime.strptime(dia, "%d-%b-%y").date().isoformat()}
 
 
-def onu(cliente: Cliente, hoje: datetime) -> dict:
-    membros, presidentes, vetos = (_linhas(cliente, c) for c in ("DPPA-SCMembership", "DPPA-SCElectedPresidents", "DPPA-SCVETOES"))
-    anos = sorted(int(x["year"]) for x in membros if x["security_council_member"] == "Portugal")
-    if not {1979, 1997, 2011, 2027} <= set(anos) or len(vetos) < 270:
-        raise ValueError("ONU: os dados do Conselho de Segurança vieram incompletos.")
-    paz = missoes(_linhas(cliente, "DPPADPO-UCPre2010", "Contributor:Portugal"), _linhas(cliente, "DPO-UCHISTORICAL", "contributing_country:Portugal"))
+def contribuicoes(cliente: Cliente, hoje: datetime) -> dict:
+    """A quota de Portugal e a dos outros países no orçamento, e o que Portugal pagou este ano."""
     pagina = cliente.obter(QUOTAS + "scale.shtml").texto
     ficheiro = re.search(r'href="([^"]*Scale of Assessments[^"]*\.xlsx)"', pagina)
     livro = Livro(cliente.obter(QUOTAS + ficheiro[1].replace(" ", "%20")).conteudo)
@@ -183,6 +180,28 @@ def onu(cliente: Cliente, hoje: datetime) -> dict:
     escala = quota(folha)
     if len(escala) < 60 or not all(0.05 < v < 2 for _, v in escala):
         raise ValueError("ONU: a quota de Portugal não se leu bem.")
+    return {"quota": escala, "quotas": quotas(folha, hoje.year), "pago": pago(cliente.obter(QUOTAS + "honourroll.shtml").texto)}
+
+
+def _guardado(f: Path) -> dict:
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def onu(cliente: Cliente, hoje: datetime) -> dict:
+    membros, presidentes, vetos = (_linhas(cliente, c) for c in ("DPPA-SCMembership", "DPPA-SCElectedPresidents", "DPPA-SCVETOES"))
+    anos = sorted(int(x["year"]) for x in membros if x["security_council_member"] == "Portugal")
+    if not {1979, 1997, 2011, 2027} <= set(anos) or len(vetos) < 270:
+        raise ValueError("ONU: os dados do Conselho de Segurança vieram incompletos.")
+    paz = missoes(_linhas(cliente, "DPPADPO-UCPre2010", "Contributor:Portugal"), _linhas(cliente, "DPO-UCHISTORICAL", "contributing_country:Portugal"))
+    # O un.org recusa parte dos pedidos do GitHub: nesse caso ficam as quotas já lidas, o resto atualiza-se na mesma e volta-se a tentar na execução seguinte
+    antes = _guardado(PASTA / "onu.json")
+    try:
+        contas = {**contribuicoes(cliente, hoje), "quotasLidas": hoje.date().isoformat()}
+    except Exception as erro:  # noqa: BLE001
+        if not antes.get("quota"):
+            raise
+        contas = {k: antes[k] for k in ("quota", "quotas", "pago")} | {"quotasLidas": antes.get("quotasLidas", antes["atualizado"]), "recusou": True}
+        print(f"::warning::ONU: as quotas não se leram ({str(erro)[:90]}); ficam as de {contas['quotasLidas']}.")
     dia = hoje.date().isoformat()
     ano = hoje.year if hoje.month < 12 else hoje.year + 1       # em dezembro já se mostra a mesa do ano que vem
     mesa = lambda a: [[x["security_council_member"], x["category"] == "Permanent"] for x in membros if int(x["year"]) == a]  # noqa: E731
@@ -191,7 +210,7 @@ def onu(cliente: Cliente, hoje: datetime) -> dict:
                      "presidencias": sorted(_dia(x["presidency_begins"]) for x in presidentes if x["country"] == "Portugal"),
                      "proximas": sorted([_dia(x["presidency_begins"])[:7], x["country"]] for x in presidentes if _dia(x["presidency_begins"])[:7] >= dia[:7])},
         "vetos": {"total": len(vetos), "ultimo": max(_dia(x["date"]) for x in vetos), "por": {n: sum(int(x[k] or 0) for x in vetos) for k, n in PERMANENTES.items()}},
-        "quota": escala, "quotas": quotas(folha, hoje.year), "pago": pago(cliente.obter(QUOTAS + "honourroll.shtml").texto),
+        **contas,
         "paz": {**paz, "mortes": len(_linhas(cliente, "DPPADPOSS-FATALITIES", "casualty_nationality:Portugal"))},
     }
 
@@ -200,18 +219,24 @@ def votacoes(cliente: Cliente, agora: datetime) -> dict:
     """Vê se há votações novas; os dois ficheiros grandes só se escrevem quando mudam."""
     dia = agora.date().isoformat()
     guardar = lambda f, fonte, d: f.write_text(json.dumps({"fonte": fonte, "atualizado": dia, **d}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")  # noqa: E731
-    ler = lambda f: json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}  # noqa: E731
     ag, cs = PASTA / "onu-assembleia.json", PASTA / "onu-conselho.json"
-    antes = ler(cs)
+    antes = _guardado(cs)
     c = votos_onu.conselho(cliente, _linhas, antes)
     if any(c[k] != antes.get(k) for k in c):
         guardar(cs, "Nações Unidas, Peace and Security Data Hub", c)
-    antes = ler(ag)
-    a = votos_onu.assembleia(cliente, antes)
+    antes = _guardado(ag)
+    try:
+        a = votos_onu.assembleia(cliente, antes)
+    except Exception as erro:  # noqa: BLE001  — a biblioteca da ONU recusa parte dos pedidos do GitHub: fica a edição já lida
+        if not antes.get("votos"):
+            raise
+        a = RECUSOU
+        print(f"::warning::ONU: a edição dos votos da Assembleia Geral não se confirmou ({str(erro)[:90]}); fica a de {antes['edicao']}.")
     if a:
         guardar(ag, "UN Dag Hammarskjöld Library, General Assembly Voting Data", a)
+    recusou = {} if a is not RECUSOU else {"recusou": True}
     a = a or antes
-    return {"assembleia": {"edicao": a["edicao"], "ultima": a["votos"][-1][0], "votacoes": len(a["votos"])}, "conselho": {"ultima": c["resolucoes"][-1][0], "resolucoes": len(c["resolucoes"]), "chumbados": len(c["chumbados"])}}
+    return {**recusou, "assembleia": {"edicao": a["edicao"], "ultima": a["votos"][-1][0], "votacoes": len(a["votos"])}, "conselho": {"ultima": c["resolucoes"][-1][0], "resolucoes": len(c["resolucoes"]), "chumbados": len(c["chumbados"])}}
 
 
 # ---------- Tudo ----------
@@ -232,7 +257,9 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
         except Exception as erro:  # noqa: BLE001  — uma fonte avariada não estraga a outra
             erros.append(f"{nome}: {erro}")
             continue
-        f.write_text(json.dumps({"fonte": fonte, "atualizado": agora.date().isoformat(), "lido": agora.isoformat(timespec="seconds"), **d}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        # Se uma parte foi recusada, não conta como lido: tenta-se outra vez na execução seguinte
+        lido = antes.get("lido", "") if d.pop("recusou", False) else agora.isoformat(timespec="seconds")
+        f.write_text(json.dumps({"fonte": fonte, "atualizado": agora.date().isoformat(), "lido": lido, **d}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         mudou = True
         print(f"{fonte}: lido.")
     if erros:

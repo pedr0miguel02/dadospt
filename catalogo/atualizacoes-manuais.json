@@ -51,6 +51,13 @@
    "periodicidade": "cerca de uma por mês; a lista «por_ler» de data/temas/sondagens.json diz quais faltam"
   },
   {
+   "rever": "2027-02-01",
+   "que": "ONU: confirmar que a recolha automática já trouxe as quotas de 2027 e a edição mais recente dos votos da Assembleia Geral. O site da ONU recusa parte dos pedidos do GitHub; se faltar, lê-se noutro computador com «python -m pipeline organizacoes --forcar»",
+   "onde": "data/organizacoes/onu.json, data/organizacoes/onu-assembleia.json",
+   "fonte": "Nações Unidas, Biblioteca Dag Hammarskjöld e Secretariado",
+   "periodicidade": "três ou quatro vezes por ano"
+  },
+  {
    "rever": "2027-02-15",
    "que": "Partidos nos noticiários: ver se houve eleições com relatório novo da cobertura televisiva",
    "onde": "data/temas/partidos-tv.json (campanhas)",
