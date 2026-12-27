@@ -54,10 +54,16 @@ export type EmpresaMin = Pick<Empresa, "n" | "d" | "c" | "g" | "m" | "p">;
 export const chaveOrgao = (o: Orgao) => `${o.t}|${o.n}|${o.c ?? ""}|${o.r ?? ""}`;
 /** «Temático - Informação» → «Informação»; «Temático» fica como está. */
 export const conteudo = (k?: string) => { const s = (k ?? "").replace(/^Temático(?: Desportivo)?\s*[-–]\s*/, "").replace(/\s*\/\s*/g, " e ").trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : ""; };
+/** Canais que deixaram de emitir e continuam na lista de registos ativos. O Conta Lá saiu do ar a 1 de novembro de 2026 e a empresa foi declarada insolvente
+    a 24 de novembro (Tribunal Judicial da Comarca de Lisboa). Quando a ERC cancelar os registos, deixam de aparecer em todo o lado sem ser preciso mexer aqui. */
+export const semEmissao = (o: Orgao) => o.t === 2 && /^Conta Lá /.test(o.n);
 /** Os canais de televisão que a página mostra: os generalistas e os de informação, de âmbito nacional ou regional, segundo o registo. */
-export const canalPrincipal = (o: Orgao) => o.t === 2 && (o.a === "Nacional" || o.a === "Regional") && (o.k === "Generalista" || o.k === "Temático - Informação");
-/** As três formas de acesso da Lei da Televisão, por palavras de todos os dias. */
-export const acessoTv = (r = "") => (/livre$/.test(r) ? "Televisão aberta" : /assinatura$/.test(r) ? "Incluído na televisão paga" : "Pago à parte");
+export const canalPrincipal = (o: Orgao) => o.t === 2 && !semEmissao(o) && (o.a === "Nacional" || o.a === "Regional") && (o.k === "Generalista" || o.k === "Temático - Informação");
+/** Canais que o registo dá como «acesso com assinatura» e que a TDT também transmite, sem custos, desde dezembro de 2016 (ANACOM, perguntas frequentes sobre a TDT). */
+const TAMBEM_NA_TDT = new Set(["RTP Notícias", "RTP Memória"]);
+export const naTdt = (o: Orgao) => o.t === 2 && (/livre$/.test(o.r ?? "") || TAMBEM_NA_TDT.has(o.n));
+/** As formas de acesso da Lei da Televisão, por palavras de todos os dias. */
+export const acessoTv = (o: Orgao) => (naTdt(o) ? (o.a === "Regional" ? "Gratuito na TDT da região autónoma" : "Gratuito na TDT") : /assinatura$/.test(o.r ?? "") ? "Incluído na televisão paga" : "Pago à parte");
 /** Os rendimentos de uma entidade num ano, se os declarou sem pedir confidencialidade. */
 export const rendimentos = (e: EmpresaMin | undefined, ano: string): number | null => { const c = e?.c?.[ano]; return c && c[0] !== "c" ? (c[0] as number) : null; };
 /** O lugar de um nome nos resultados da procura: o próprio nome, o começo do nome, o começo de uma palavra, o meio de uma palavra; 9 se não aparece. */

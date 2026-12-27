@@ -13,7 +13,7 @@ import { NavLocal } from "@/components/NavLocal";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoMedia } from "@/lib/cartoes/media";
-import { canalPrincipal } from "@/lib/comunicacaoSocial";
+import { canalPrincipal, semEmissao } from "@/lib/comunicacaoSocial";
 import { analiseMedia, anoDasContas, dadosMedia, grupos } from "@/lib/comunicacaoSocialDados";
 import { dataLonga } from "@/lib/periodos";
 import { concelhos } from "@/lib/territorio";
@@ -40,7 +40,7 @@ export default async function PaginaComunicacaoSocial() {
   // As empresas de que a página precisa antes de os registos chegarem: as dos canais, com quem as detém, e as das publicações
   const canais = d.orgaos.filter(canalPrincipal), redes = d.orgaos.filter((o) => o.t === 1 && o.a !== "Local").sort((a, b) => AMBITOS.indexOf(a.a ?? "") - AMBITOS.indexOf(b.a ?? "") || a.n.localeCompare(b.n, "pt")), imprensa = d.orgaos.filter((o) => o.t === 0 && o.a === "Nacional" && o.k === "Informação Geral");
   const levar = new Set<number>(), juntar = (i: number) => { if (levar.has(i)) return; levar.add(i); E[i].d?.forEach(([k]) => { if (k >= 0) juntar(k); }); }; canais.forEach((o) => juntar(o.o));
-  const inicial: Inicial = { canais, redes, imprensa, empresas: Object.fromEntries([...levar].map((i) => { const { n, d: q, c, g: t, m, p } = E[i]; return [i, { n, d: q, c, g: t, m, p }]; })) };
+  const inicial: Inicial = { canais, parados: d.orgaos.filter(semEmissao).length, redes, imprensa, empresas: Object.fromEntries([...levar].map((i) => { const { n, d: q, c, g: t, m, p } = E[i]; return [i, { n, d: q, c, g: t, m, p }]; })) };
   const comMedia = new Set(d.orgaos.map((o) => o.o)), contas: EmpresaContas[] = E.flatMap((e, i) => (e.m && comMedia.has(i) && e.c ? [{ n: e.n, c: Object.fromEntries(Object.entries(e.c).flatMap(([a, c]) => (c[0] === "c" ? [] : [[a, [c[0], c[1]] as [number, number]]]))) }] : [])).sort((a, b) => Math.max(...Object.values(b.c).map((x) => x[0])) - Math.max(...Object.values(a.c).map((x) => x[0]))).slice(0, 40);
   const ate = anoDasContas(d), anos = [...new Set(contas.flatMap((e) => Object.keys(e.c)))].sort().filter((a) => a <= ate && contas.filter((e) => e.c[a]).length >= 15);
   return (

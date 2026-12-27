@@ -6,24 +6,22 @@ import { Fragment, useState } from "react";
 import { Info, Ler } from "@/components/Info";
 import { LogoCanal, temLogo } from "@/components/LogoCanal";
 import { TituloSeccao } from "@/components/TituloSeccao";
-import { acessoTv, chaveOrgao, curto, num, type Orgao, type Registos, rendimentos } from "@/lib/comunicacaoSocial";
+import { chaveOrgao, curto, naTdt, num, type Orgao, type Registos, rendimentos } from "@/lib/comunicacaoSocial";
 import { useVisto } from "@/lib/useVisto";
 
 import { Ficha } from "./Ficha";
 
-const ACESSO = ["Televisão aberta", "Incluído na televisão paga", "Pago à parte"];
-
-export function Televisao({ canais, ano, total, orgaos, E, lugares }: Registos & { canais: Orgao[]; ano: string; total: number }) {
+export function Televisao({ canais, parados, ano, total, orgaos, E, lugares }: Registos & { canais: Orgao[]; parados: number; ano: string; total: number }) {
   // Num telemóvel a ficha abre por baixo da empresa em que se tocou; num ecrã largo está sempre ao lado e começa no primeiro canal
   const [sel, setSel] = useState<Orgao | null>(null), [onde, setOnde] = useState<number | null>(null), [ref, visto] = useVisto<HTMLDivElement>(0.12);
-  const donos = [...new Set(canais.map((o) => o.o))].map((i) => ({ i, r: rendimentos(E[i], ano), l: canais.filter((o) => o.o === i).sort((a, b) => ACESSO.indexOf(acessoTv(a.r)) - ACESSO.indexOf(acessoTv(b.r)) || Number(a.a === "Regional") - Number(b.a === "Regional") || Number(a.k !== "Generalista") - Number(b.k !== "Generalista") || a.n.localeCompare(b.n, "pt")) })).sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
+  const donos = [...new Set(canais.map((o) => o.o))].map((i) => ({ i, r: rendimentos(E[i], ano), l: canais.filter((o) => o.o === i).sort((a, b) => Number(naTdt(b)) - Number(naTdt(a)) || Number(a.a === "Regional") - Number(b.a === "Regional") || Number(a.k !== "Generalista") - Number(b.k !== "Generalista") || a.n.localeCompare(b.n, "pt")) })).sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
   const mostra = sel ?? donos[0].l[0], ficha = (o: Orgao, fechar?: () => void) => <Ficha key={chaveOrgao(o)} o={o} E={E} orgaos={orgaos} lugares={lugares} aoEscolher={setSel} fechar={fechar} />;
   let k = 0;
   return (
     <section aria-labelledby="canais-de-televisao">
-      <TituloSeccao id="canais-de-televisao" fonte="ERC, registos ativos, participações e contas declaradas">
+      <TituloSeccao id="canais-de-televisao" fonte="ERC, registos ativos, participações e contas declaradas; ANACOM, canais da TDT">
         Canais de televisão e os seus proprietários
-        <Info sobre="os canais de televisão"><Ler>Cada ecrã é um canal e o cabo liga‑o à empresa que o tem registado. Escolha um canal para ver quem detém essa empresa. Na ficha, cada fio é um proprietário: quanto mais grosso o fio, maior a parte da empresa. Os botões com «+» mostram os proprietários dessa entidade.</Ler>São os canais generalistas e os de informação, de âmbito nacional ou regional, segundo o registo da ERC. Os outros canais temáticos e os internacionais não aparecem: ao todo há {num(total)} canais registados. As empresas estão ordenadas pelos rendimentos que declararam em {ano}. As participações são as que cada entidade declarou à ERC (Lei n.º 78/2015). As pessoas singulares não são identificadas pelo nome. «Outros, não indicados» é a parte do capital sem titular declarado, em geral por ser inferior ao limite a partir do qual é obrigatório declarar.</Info>
+        <Info sobre="os canais de televisão"><Ler>Cada ecrã é um canal e o cabo liga‑o à empresa que o tem registado. Escolha um canal para ver quem detém essa empresa. Na ficha, cada fio é um proprietário: quanto mais grosso o fio, maior a parte da empresa. Os botões com «+» mostram os proprietários dessa entidade.</Ler>São os canais generalistas e os de informação, de âmbito nacional ou regional, segundo o registo da ERC. Os outros canais temáticos e os internacionais não aparecem: ao todo há {num(total)} canais registados. {parados > 0 && <>Também não aparecem os canais Conta Lá Centro, Norte e Sul, que continuam no registo mas deixaram de emitir a 1 de novembro de 2026. </>}Em cada empresa, os canais gratuitos na televisão digital terrestre (TDT) estão primeiro. As empresas estão ordenadas pelos rendimentos que declararam em {ano}. As participações são as que cada entidade declarou à ERC (Lei n.º 78/2015). As pessoas singulares não são identificadas pelo nome. «Outros, não indicados» é a parte do capital sem titular declarado, em geral por ser inferior ao limite a partir do qual é obrigatório declarar.</Info>
       </TituloSeccao>
       <div className="mds-par">
         <div className="mds-parede" ref={ref} data-ligada={visto || undefined} data-sem-movimento="">

@@ -12,7 +12,7 @@ import { type GrupoMin, Grupos } from "./Grupos";
 import { Procura } from "./Procura";
 import { Televisao } from "./Televisao";
 
-export interface Inicial { canais: Orgao[]; redes: Orgao[]; imprensa: Orgao[]; empresas: Record<number, EmpresaMin> }
+export interface Inicial { canais: Orgao[]; parados: number; redes: Orgao[]; imprensa: Orgao[]; empresas: Record<number, EmpresaMin> }
 
 export function ComunicacaoSocial({ nomes, contagem, grupos, inicial, ano, total, canais }: { nomes: [string, string][]; contagem: Contagem; grupos: GrupoMin[]; inicial: Inicial; ano: string; total: number; canais: number }) {
   const [d, setD] = useState<{ orgaos: Orgao[]; empresas: EmpresaMin[] } | null>(null);
@@ -23,7 +23,7 @@ export function ComunicacaoSocial({ nomes, contagem, grupos, inicial, ano, total
   return (
     <>
       <Procura {...comum} total={total} />
-      <Televisao {...comum} canais={inicial.canais} ano={ano} total={canais} />
+      <Televisao {...comum} canais={inicial.canais} parados={inicial.parados} ano={ano} total={canais} />
       <BandaFM {...comum} redes={inicial.redes} />
       <Banca {...comum} inicial={inicial.imprensa} />
       <Concelhos {...comum} nomes={nomes} contagem={contagem} />

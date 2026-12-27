@@ -2,7 +2,7 @@
 
 /** A ficha de um canal, de uma rádio ou de uma publicação: o que é, em nome de quem está registado, quem detém essa entidade e as contas que entregou. */
 import { LogoCanal, temLogo } from "@/components/LogoCanal";
-import { acessoTv, canalPrincipal, chaveOrgao, conteudo, curto, type EmpresaMin, euros, mhz, num, type Orgao, TIPOS } from "@/lib/comunicacaoSocial";
+import { acessoTv, canalPrincipal, chaveOrgao, conteudo, curto, type EmpresaMin, euros, mhz, num, type Orgao, semEmissao, TIPOS } from "@/lib/comunicacaoSocial";
 
 import { Cabos } from "./Cabos";
 
@@ -34,7 +34,7 @@ export function Ficha({ o, E, orgaos, lugares, aoEscolher, fechar }: { o: Orgao;
   const ditos = ordem.filter((q) => q.t !== 2 || canalPrincipal(q)).slice(0, 12), resto = ordem.length - ditos.length;
   const contas = Object.entries(e?.c ?? {}).filter((x): x is [string, [number, number, number, number]] => x[1][0] !== "c").sort(([a], [b]) => a.localeCompare(b)), max = Math.max(1, ...contas.map(([, c]) => c[0])), ult = contas.at(-1);
   const factos: [string, string | undefined][] = [
-    ["Tipo", TIPOS[o.t].um.charAt(0).toUpperCase() + TIPOS[o.t].um.slice(1)], ["Conteúdo", conteudo(o.k)], ["Acesso", o.t === 2 ? acessoTv(o.r) : undefined], ["Frequência", o.t === 1 ? (f ? `${virgula(f)} MHz` : undefined) : undefined],
+    ["Tipo", TIPOS[o.t].um.charAt(0).toUpperCase() + TIPOS[o.t].um.slice(1)], ["Conteúdo", conteudo(o.k)], ["Acesso", o.t === 2 && !semEmissao(o) ? acessoTv(o) : undefined], ["Emissão", semEmissao(o) ? "Parada desde 1 de novembro de 2026" : undefined], ["Frequência", o.t === 1 ? (f ? `${virgula(f)} MHz` : undefined) : undefined],
     ["Periodicidade", o.t === 0 ? o.r : undefined], ["Suporte", o.t === 0 ? o.s?.replace("Papel/Online", "Papel e internet").replace(/^Online$/, "Internet") : undefined], ["Âmbito", o.a], [o.t === 1 ? "Concelho da licença" : "Concelho da sede", o.c ? lugares[o.c] : undefined], ["Registo", o.x ? "Suspenso" : undefined],
   ];
   return (
