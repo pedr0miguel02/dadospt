@@ -2979,7 +2979,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   distrito 1996-2025, RSI por distrito 2007-2025.
 - **Só se juntam versões que coincidem**: auditoria de todos os pares nos anos em comum
   (`/tmp/audita_versoes.py`); par com menos de 90 % dos concelhos iguais (diferença ≤ 0,5 %) não
-  entra e a cadeia para aí (`/home/claude/ine/out/versoes_maus.json`). Ficaram de fora sobretudo
+  entra e a cadeia para aí (`~/ine/out/versoes_maus.json`). Ficaram de fora sobretudo
   as estimativas de população anteriores à revisão pós-Censos 2011 (taxas e índices
   demográficos até 2010), médicos (a versão de 2021 em diante difere), resíduos, pensão média,
   IRS e receitas das câmaras por habitante, consumo de eletricidade, e a mortalidade por causas
@@ -3001,7 +3001,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   um) e comparado com as 364 páginas; folha "Pordata e Lusómetro: indicadores e fontes" nos
   artefactos do autor. Em 117 indicadores iguais a Pordata começava 5 ou mais anos antes. A Pordata
   junta publicações antigas e séries de várias entidades; só alargamos onde há série oficial.
-- **Páginas antigas alargadas** com versões anteriores do INE (`/home/claude/scripts/cadeias3.py`
+- **Páginas antigas alargadas** com versões anteriores do INE (`~/scripts/cadeias3.py`
   procura-as; `aplicar_cadeias_antigas.py` reescreve a página como `derivada`): população
   residente e índice de envelhecimento desde 1970 (séries longas nacionais 0001223 e 0001272),
   saldo migratório desde 1991 (quebra em 2011), visitantes de museus desde 1950, capturas de
@@ -3037,7 +3037,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   a Pordata a mostra desde 1960).
 - **Como se procurou**: catálogo completo do INE, incluindo os indicadores que deixaram de ser
   atualizados (`xml_indic.jsp?opc=2`, 225 versões antigas com o mesmo título);
-  `/home/claude/scripts/cadeias2.py` descarrega cada uma (cache em `/home/claude/ine/cache_series`)
+  `~/scripts/cadeias2.py` descarrega cada uma (cache em `~/ine/cache_series`)
   e classifica a junção com a versão seguinte; `plano_cadeias.py` guarda as correções à mão;
   `gerar_novos_ine.py` gera as versões (`<id>.v<indicador>`, sem página, `descontinuada: true` nas
   antigas) e a página com `adaptador: derivada`, `metodo: encadear`.
@@ -3076,7 +3076,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   e com dados de 2024 ou mais recentes; 1 536 conceitos distintos sem os técnicos; lista de 118 que
   fazem sentido (folha "Indicadores do INE para o Lusómetro", nos artefactos do autor).
 - **84 páginas novas**, todas do INE (sem comparação europeia), geradas por
-  `/home/claude/scripts/novos_ine_spec.py` e `gerar_novos_ine.py` (secção "NOVOS INDICADORES DO INE"
+  `~/scripts/novos_ine_spec.py` e `gerar_novos_ine.py` (secção "NOVOS INDICADORES DO INE"
   no fim do catálogo), com o que é e como se calcula, como se lê e a fonte; nas medidas parecidas
   com outras do site, a explicação diz em que diferem (ganho médio dos Quadros de Pessoal face ao
   salário médio, Gini do IRS face ao Gini do Eurostat). Quando o INE tem uma série nacional mais
@@ -3103,7 +3103,7 @@ Substitui o que a secção seguinte diz sobre as mensagens "A confirmar no INE" 
   simplificados com mapshaper (0,5 % no continente, 1 % nas ilhas) no enquadramento do mapa dos
   distritos; as NUTS são os concelhos agrupados (NUTS III e II de 2013 e de 2024). Nos mapas por
   concelho, os Açores e a Madeira ficam em caixas maiores e os três grupos dos Açores aproximam-se.
-  Scripts em `/home/claude/geo` (`gerar_geo.py`, `props.py`, `caminhos.py`). Os desenhos carregam-se
+  Scripts em `~/geo` (`gerar_geo.py`, `props.py`, `caminhos.py`). Os desenhos carregam-se
   só no navegador (import dinâmico).
 - **Componentes**: `MapaTerritorio` serve os distritos (`PorDistrito`), os concelhos e as NUTS
   (`PorTerritorio`); secções "Por concelho" (`#concelhos`) e "Por região" (`#regioes`). Imagem de
@@ -3790,7 +3790,7 @@ Decisão do autor: nenhum indicador calculado por nós, e o site fica só com Po
 - **`npm run dev` sem dados antigos**: o servidor de desenvolvimento guardava os dados lidos até
   ser reiniciado (era por isso que o PC mostrava a lista antiga de distritos). Agora, quando o
   `data/estado.json` muda, esquece as leituras e basta recarregar a página (`web/lib/dados.ts`).
-- Gerador das entradas do catálogo: `/tmp/claude-0/scratch/dist3/gerar3.py` (não fica no
+- Gerador das entradas do catálogo: `/tmp/dist3/gerar3.py` (não fica no
   repositório).
 
 ## 7.ª ronda (8 out., noite): nome, listas pendentes e mais distritos
