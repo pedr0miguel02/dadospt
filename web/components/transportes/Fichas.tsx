@@ -9,7 +9,7 @@ import { CLASSES, NO_IMT, SERVICOS, trafegoDe, type AeroportoMapa, type ClasseEs
 import { horas, inteira, posicao, type Dados, type Rede, type Viagem } from "./dadosRedes";
 import type { Escolha } from "./MapaRedes";
 import { Aviao, Placa } from "./Placa";
-import { duracao, eur, hora, n0, n1 } from "./tempo";
+import { diaLongo, duracao, eur, hora, n0, n1 } from "./tempo";
 
 export type PorAbrir = Record<string, { ate: string; km: number }>;
 export interface InfoPortagens { ano: number; url: string }
@@ -127,19 +127,23 @@ export function FichaLinha({ dados, i, redes, viagens, aoEscolher, porAbrir }: B
   );
 }
 
-export function FichaMetroLinha({ dados, k, viagens, redes, aoEscolher }: Base & { k: number; redes: Rede[]; viagens: Viagem[] }) {
+/** O plano de um metro pode acabar antes do dia escolhido: até sair o seguinte, repete-se a última semana. */
+const PlanoAcabado = ({ rede, dia }: { rede?: Rede; dia: string }) => (rede && dia > rede.ate ? <p className="tr-aparte">O horário publicado acaba a {diaLongo(rede.ate)}. Depois desse dia, repete‑se a última semana.</p> : null);
+
+export function FichaMetroLinha({ dados, k, viagens, redes, dia, aoEscolher }: Base & { k: number; redes: Rede[]; viagens: Viagem[]; dia: string }) {
   const { rede, i } = dados.linhasMetro[k], m = dados.metros[rede], l = m.linhas[i], ir = redes.findIndex((r) => r.chave === m.chave), n = ir < 0 ? null : viagens.filter((v) => v.rede === ir && v.t0 >= 0 && redes[ir].percursos[v.p].tipo === i).length;
   const ordem = useMemo(() => { const r = redes[ir], maior = r?.percursos.filter((p) => p.tipo === i).sort((a, b) => b.seq.length - a.seq.length)[0]; return maior ? maior.seq : l.estacoes; }, [redes, ir, i, l]);
   return (
     <>
       <header className="tr-ficha-cabeca"><p><i className="tr-cor" style={{ background: l.cor }} />{m.nome}</p><h3>{/^linha/i.test(l.nome) ? l.nome.split(":")[0] : `Linha ${l.id}`}</h3></header>
       <Numeros itens={[["Extensão", `${n1(l.km)}\u00a0km`], ["Estações", n0(l.estacoes.length)], ...(n === null ? [] : [["Metros", n0(n), "neste dia"] as [string, string, string]])]} />
+      <PlanoAcabado rede={redes[ir]} dia={dia} />
       <ol className="tr-paragens tr-paragens-simples" style={{ "--cor": l.cor } as React.CSSProperties}>{ordem.map((e) => <li key={e} data-passou=""><button type="button" onClick={() => aoEscolher({ tipo: "metroEstacao", rede, i: e })}><span>{m.estacoes[e][0]}</span></button></li>)}</ol>
     </>
   );
 }
 
-export function FichaMetroEstacao({ dados, rede, i, redes, viagens, minuto, aoEscolher }: Base & { rede: number; i: number; redes: Rede[]; viagens: Viagem[]; minuto: number }) {
+export function FichaMetroEstacao({ dados, rede, i, redes, viagens, minuto, dia, aoEscolher }: Base & { rede: number; i: number; redes: Rede[]; viagens: Viagem[]; minuto: number; dia: string }) {
   const m = dados.metros[rede], ps = useMemo(() => partidas(redes, viagens, m.chave, i), [redes, viagens, m.chave, i]), linhas = dados.linhasMetro.map((l, k) => ({ l, k })).filter(({ l }) => l.rede === rede && m.linhas[l.i].estacoes.includes(i));
   const grupos = useMemo(() => { const g = new Map<string, { tipo: number; destino: string; ts: typeof ps }>(); for (const p of ps) { if (p.t < Math.floor(minuto)) continue; const tipo = p.r.percursos[p.v.p].tipo, d = p.r.estacoes[p.destino][0], c = `${tipo}|${d}`, x = g.get(c) ?? { tipo, destino: d, ts: [] }; if (x.ts.length < 3) x.ts.push(p); g.set(c, x); } return [...g.values()].filter((x) => x.ts[0].t < minuto + 90).sort((a, b) => a.tipo - b.tipo || a.ts[0].t - b.ts[0].t); }, [ps, minuto]);
   return (
@@ -150,6 +154,7 @@ export function FichaMetroEstacao({ dados, rede, i, redes, viagens, minuto, aoEs
         {grupos.length ? <ol>{grupos.map((g) => <li key={`${g.tipo}${g.destino}`}><button type="button" onClick={() => aoEscolher({ tipo: "comboio", v: g.ts[0].v })}><b>{hora(g.ts[0].t)}</b><span><i className="tr-cor" style={{ background: m.linhas[g.tipo].cor }} />{g.destino}{g.ts.length > 1 && <small>depois às {g.ts.slice(1).map((x) => hora(x.t)).join(" e ")}</small>}</span></button></li>)}</ol> : <p className="tr-quadro-vazio">{ps.length ? "Sem partidas na próxima hora e meia." : "Não há partidas neste dia."}</p>}
       </div>
       <p className="tr-aparte">Horário planeado, sem atrasos nem interrupções.</p>
+      <PlanoAcabado rede={redes.find((x) => x.chave === m.chave)} dia={dia} />
     </>
   );
 }

@@ -175,8 +175,8 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
               {escolha.tipo === "estacao" && <FichaEstacao {...base} i={escolha.i} redes={redes} viagens={viagens} minuto={minutoUI} />}
               {escolha.tipo === "comboio" && <FichaComboio {...base} v={escolha.v} redes={redes} minuto={minutoUI} />}
               {escolha.tipo === "aeroporto" && <FichaAeroporto a={aeroportos[escolha.i]} anos={anos} meses={meses} />}
-              {escolha.tipo === "metroLinha" && <FichaMetroLinha {...base} k={escolha.k} redes={redes} viagens={viagens} />}
-              {escolha.tipo === "metroEstacao" && <FichaMetroEstacao {...base} rede={escolha.rede} i={escolha.i} redes={redes} viagens={viagens} minuto={minutoUI} />}
+              {escolha.tipo === "metroLinha" && <FichaMetroLinha {...base} dia={dia} k={escolha.k} redes={redes} viagens={viagens} />}
+              {escolha.tipo === "metroEstacao" && <FichaMetroEstacao {...base} dia={dia} rede={escolha.rede} i={escolha.i} redes={redes} viagens={viagens} minuto={minutoUI} />}
             </div>
           )}
         </MapaRedes>
