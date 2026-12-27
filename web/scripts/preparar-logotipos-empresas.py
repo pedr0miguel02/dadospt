@@ -114,7 +114,8 @@ def preparar(f: Path, ops: list[str]) -> Image.Image:
 
 def main() -> None:
     pasta = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "originais"
-    cat = json.loads(CATALOGO.read_text(encoding="utf-8"))["empresas"]
+    tudo = json.loads(CATALOGO.read_text(encoding="utf-8"))
+    cat = tudo["empresas"] | tudo["simbolos"]
     DESTINO.mkdir(parents=True, exist_ok=True)
     medidas = {}
     for i, e in cat.items():
@@ -126,7 +127,7 @@ def main() -> None:
             imagequant.quantize_pil_image(im, dithering_level=1.0, max_colors=256, min_quality=0, max_quality=95).save(DESTINO / f"{i}{sufixo}.png", optimize=True)
             medidas[f"{i}{sufixo}"] = [im.width, im.height]
     TAMANHOS.write_text(json.dumps(medidas, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(len(cat), "empresas,", sum(f.stat().st_size for f in DESTINO.glob("*.png")) // 1024, "KB")
+    print(len(cat), "logótipos,", sum(f.stat().st_size for f in DESTINO.glob("*.png")) // 1024, "KB")
 
 
 if __name__ == "__main__":

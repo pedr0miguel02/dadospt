@@ -18,7 +18,7 @@ def test_cada_empresa_tem_logotipo_ou_esta_na_lista_dos_que_faltam():
 
 
 def test_os_ficheiros_sao_os_do_catalogo():
-    nomes = {f"{i}{s}" for i in CATALOGO["empresas"] for s in ("", "-escuro")}
+    nomes = {f"{i}{s}" for i in [*CATALOGO["empresas"], *CATALOGO["simbolos"]] for s in ("", "-escuro")}
     assert {f.stem for f in PASTA.glob("*")} == nomes == set(MEDIDAS)
 
 

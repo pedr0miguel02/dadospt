@@ -1,5 +1,5 @@
 {
- "nota": "De onde vem o logótipo de cada empresa do Estado e o que se faz ao ficheiro (web/scripts/preparar-logotipos-empresas.py). Os das unidades locais de saúde são os que a Direção Executiva do SNS publica em «Uniformização da imagem das unidades locais de saúde». Os logótipos pertencem às empresas e servem só para as identificar. O do IPO de Lisboa recorta-se da capa da pagela dos CTT do centenário; o do IPO de Coimbra falta, porque o sítio do instituto não aceita pedidos automáticos.",
+ "nota": "De onde vem o logótipo de cada empresa do Estado e o que se faz ao ficheiro (web/scripts/preparar-logotipos-empresas.py). Os das unidades locais de saúde são os que a Direção Executiva do SNS publica em «Uniformização da imagem das unidades locais de saúde». Os logótipos pertencem às empresas e servem só para as identificar. O do IPO de Lisboa recorta-se da capa da pagela dos CTT do centenário; o do IPO de Coimbra, de uma imagem da página do instituto. Em «simbolos» estão os que servem para um conjunto de empresas: «uls» é o símbolo comum às unidades locais de saúde, sem o nome.",
  "empresas": {
   "infraestruturas-de-portugal": {
    "claro": {
@@ -475,6 +475,19 @@
    },
    "escuro": {}
   },
+  "ipo-coimbra": {
+   "claro": {
+    "ficheiro": "https://www.ipocoimbra.min-saude.pt/",
+    "operacoes": [
+     "semfundo"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semfundo"
+    ]
+   }
+  },
   "ipo-lisboa": {
    "claro": {
     "ficheiro": "https://ctt.pt/contentAsset/raw-data/af2242a2-44ef-4cdb-b0a4-d84e58ecb0f6/ficheiro/5f70ed9b-1a65-4c79-b4d1-a39a1dd9b2ae/export/Pagela-diptica-ipo-francisco-%20gentil.pdf",
@@ -806,7 +819,21 @@
    }
   }
  },
- "falta": [
-  "ipo-coimbra"
- ]
+ "simbolos": {
+  "uls": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Coimbra_VS.zip",
+    "operacoes": [
+     "apagar@0.4,0,1,1"
+    ]
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Coimbra_VS.zip",
+    "operacoes": [
+     "apagar@0.4,0,1,1"
+    ]
+   }
+  }
+ },
+ "falta": []
 }

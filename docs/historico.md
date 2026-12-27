@@ -155,7 +155,7 @@ A procura passou a encontrar todas as páginas do menu (`TERMOS_MENU` em `lib/pr
 
 - **Logótipos** em `web/public/empresas-estado/` (PNG com fundo transparente, um para cada tema), feitos por `web/scripts/preparar-logotipos-empresas.py` a partir de `catalogo/logotipos-empresas.json`, que tem o
   endereço de cada ficheiro e o que se lhe faz. Vêm do sítio de cada empresa; os das 39 unidades locais de saúde, da Direção Executiva do SNS; os do Metro Mondego, da SPMS e da Construção Pública, da Wikimedia; o
-  do IPO de Lisboa, da pagela dos CTT do centenário. **Falta o do IPO de Coimbra** (o sítio recusa pedidos automáticos): para o juntar, põe‑se o ficheiro no catálogo e corre‑se o programa. Quando a empresa só
+  do IPO de Lisboa, da pagela dos CTT do centenário. O do IPO de Coimbra, de uma imagem da página do instituto. O símbolo comum às ULS (`uls`) serve para a linha «Hospitais e unidades locais de saúde». Quando a empresa só
   publica uma versão, as letras pretas passam a brancas no tema escuro, ou o contrário. Componente `LogoEmpresa.tsx`; o cartão de partilha de cada empresa leva o logótipo à direita do título (`logotipo`).
 - **Lista**: no telemóvel cada valor tem o nome por cima («Lucro em 2024», «Prejuízo em 2024»). A página diz que são 146 empresas, como no relatório do CFP: 93 com ficha e 53 que pertencem a uma delas. A
   pesquisa também encontra estas («EPAL» mostra a Águas de Portugal) e um botão mostra‑as todas.
