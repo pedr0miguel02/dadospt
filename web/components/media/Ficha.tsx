@@ -29,9 +29,11 @@ function Aparelho({ o }: { o: Orgao }) {
 }
 
 export function Ficha({ o, E, orgaos, lugares, aoEscolher, fechar }: { o: Orgao; E: EmpresaMin[]; orgaos: Orgao[] | null; lugares: Record<string, string>; aoEscolher: (o: Orgao) => void; fechar?: () => void }) {
-  const e = o.o >= 0 ? E[o.o] : undefined, f = mhz(o.r), chave = chaveOrgao(o), irmaos = (orgaos ?? []).filter((q) => q.o === o.o && o.o >= 0 && chaveOrgao(q) !== chave), ordem = [...irmaos].sort((a, b) => Number(b.a === "Nacional") - Number(a.a === "Nacional") || (a.t === 2 ? 0 : a.t + 1) - (b.t === 2 ? 0 : b.t + 1) || a.n.localeCompare(b.n, "pt"));
-  // Dos outros canais de televisão da empresa diz‑se só quantos são
-  const ditos = ordem.filter((q) => q.t !== 2 || canalPrincipal(q)).slice(0, 12), resto = ordem.length - ditos.length;
+  const e = o.o >= 0 ? E[o.o] : undefined, f = mhz(o.r), chave = chaveOrgao(o), irmaos = (orgaos ?? []).filter((q) => q.o === o.o && o.o >= 0 && chaveOrgao(q) !== chave), ordem = [...irmaos].sort((a, b) => Number(canalPrincipal(b)) - Number(canalPrincipal(a)) || Number(b.a === "Nacional") - Number(a.a === "Nacional") || (a.t === 2 ? 0 : a.t + 1) - (b.t === 2 ? 0 : b.t + 1) || a.n.localeCompare(b.n, "pt", { numeric: true }));
+  // Primeiro os canais que têm ecrã na página, depois os outros
+  const ditos = ordem.slice(0, 12), resto = ordem.length - ditos.length;
+  // A RTP África é um canal de televisão e uma rádio: com o mesmo nome, junta‑se o tipo
+  const repete = (q: Orgao) => [o, ...ordem].some((x) => x !== q && x.n === q.n);
   const contas = Object.entries(e?.c ?? {}).filter((x): x is [string, [number, number, number, number]] => x[1][0] !== "c").sort(([a], [b]) => a.localeCompare(b)), max = Math.max(1, ...contas.map(([, c]) => c[0])), ult = contas.at(-1);
   const factos: [string, string | undefined][] = [
     ["Tipo", TIPOS[o.t].um.charAt(0).toUpperCase() + TIPOS[o.t].um.slice(1)], ["Conteúdo", conteudo(o.k)], ["Acesso", o.t === 2 && !semEmissao(o) ? acessoTv(o) : undefined], ["Emissão", semEmissao(o) ? "Parada desde 1 de novembro de 2026" : undefined], ["Frequência", o.t === 1 ? (f ? `${virgula(f)} MHz` : undefined) : undefined],
@@ -55,7 +57,7 @@ export function Ficha({ o, E, orgaos, lugares, aoEscolher, fechar }: { o: Orgao;
         {ult && <><h4>Rendimentos da empresa</h4>
           <ol>{contas.map(([a, c]) => <li key={a} data-dica={`${a}\nRendimentos: ${euros(c[0])}\nResultado líquido: ${euros(c[1])}`}><i style={{ height: `${Math.max(2, (c[0] / max) * 100)}%` }} /><span>{a.slice(2)}</span></li>)}</ol>
           <p>Em {ult[0]}: <b>{curto(ult[1][0])}</b> de rendimentos e {ult[1][1] === 0 ? "resultado nulo" : <>{ult[1][1] < 0 ? "prejuízo" : "lucro"} de <b>{curto(Math.abs(ult[1][1]))}</b></>}.{e?.m === 0 && " A comunicação social não é a atividade principal desta empresa."}</p></>}
-        {ordem.length > 0 && <><h4>Também desta empresa</h4><ul className="mds-irmaos">{ditos.map((q) => <li key={chaveOrgao(q)}><button type="button" onClick={() => aoEscolher(q)}>{q.n}</button></li>)}{resto > 0 && <li><span>{ditos.length ? "e mais " : ""}{num(resto)} {resto === 1 ? "registo" : "registos"}</span></li>}</ul></>}
+        {ordem.length > 0 && <><h4>Também desta empresa</h4><ul className="mds-irmaos">{ditos.map((q) => <li key={chaveOrgao(q)}><button type="button" onClick={() => aoEscolher(q)}>{q.n}{repete(q) && ` (${TIPOS[q.t].um})`}</button></li>)}{resto > 0 && <li><span>{ditos.length ? "e mais " : ""}{num(resto)} {resto === 1 ? "registo" : "registos"}</span></li>}</ul></>}
       </div>}
     </article>
   );
