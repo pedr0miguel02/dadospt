@@ -32,7 +32,7 @@ export default function Privacidade() {
         </div>
         <header className="tema-cabeca">
           <h1>Política de privacidade</h1>
-          <p className="tema-resumo">Última atualização: 15 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 27 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -137,10 +137,8 @@ export default function Privacidade() {
         <section>
           <h2>6. Localização</h2>
           <p>
-            Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra os locais mais próximos pede a localização ao navegador, que só a disponibiliza depois da autorização do utilizador; na página dos transportes
-            públicos, o mesmo acontece com o botão que usa a localização como ponto de partida. A localização é usada apenas no
-            próprio navegador, para calcular as distâncias e o caminho: não é enviada ao servidor nem a terceiros, e não é
-            guardada. Os pontos de partida e de chegada escritos ou escolhidos no mapa também ficam só no navegador.
+            Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra os locais mais próximos pede a localização ao navegador, que só a disponibiliza depois da autorização do utilizador. A localização é usada apenas no
+            próprio navegador, para calcular as distâncias: não é enviada ao servidor nem a terceiros, e não é guardada.
           </p>
         </section>
 

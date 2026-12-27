@@ -248,7 +248,7 @@ export default function Sobre() {
             ))}
           </div>
           <p className="sobre-mais">
-            {t("Apenas os elementos dos mapas têm outra origem: os locais de interesse do mapa dos transportes são da Wikidata e os contornos dos países nos mapas da Europa e do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros), da Natural Earth.")}
+            {t("Apenas os elementos dos mapas têm outra origem: os contornos dos países nos mapas da Europa e do mundo e nos mapas de pontos (tempo, combustíveis, praias e outros) são da Natural Earth.")}
           </p>
         </section>
 

@@ -1,0 +1,25 @@
+{
+ "nota": "Extensões publicadas pelas entidades oficiais, em quilómetros, usadas em vez das que se medem no desenho. Ferrovia: Diretório da Rede da Infraestruturas de Portugal (anexo das linhas e ramais em exploração). O troço novo da Linha de Évora, até à fronteira, consta do diretório (115,6 km no total) mas ainda não abriu: fica a extensão em serviço. Metro: relatórios de desempenho dos operadores publicados pela Autoridade da Mobilidade e dos Transportes. Estradas: só as que uma entidade oficial publica; as outras medem-se no ficheiro da Infraestruturas de Portugal.",
+ "ferrovia": {
+  "url": "https://servicos.infraestruturasdeportugal.pt/sites/default/files/1%C2%AA%20Adenda%20Diretorio%20da%20Rede%202027_signed.pdf",
+  "documento": "Diretório da Rede 2027, 1.ª adenda, março de 2026",
+  "km": {
+   "Linha do Minho": 133.6, "Concordância de São Gemil": 3.8, "Ramal de Braga": 15.5, "Linha de Leixões": 18.9, "Linha do Douro": 164.4, "Linha do Norte": 336.1, "Linha de Guimarães": 30.5,
+   "Linha da Beira Alta": 201.9, "Ramal de Alfarelos": 14.7, "Linha do Oeste": 197.4, "Ramal de Tomar": 14.8, "Linha da Beira Baixa": 239.1, "Linha do Leste": 140.7, "Linha de Sintra": 27.5,
+   "Linha de Cintura": 11.3, "Linha de Cascais": 25.5, "Linha de Vendas Novas": 69.4, "Linha do Alentejo": 166.3, "Linha do Sul": 272.5, "Linha de Sines": 50.7, "Linha do Algarve": 139.9,
+   "Linha do Vouga": 95.9, "Variante de Alcácer": 28.8, "Ramal Neves Corvo": 31.2, "Ramal do Porto de Aveiro": 8.8, "Ramal da Siderurgia Nacional": 3.7, "Ramal do Louriçal": 5.5, "Ramal Petrogal/Asfaltos": 3.5,
+   "Linha da Matinha": 2.8, "Ramal Terminal de Mercadorias do Fundão": 2.0, "Concordância do Poceirão": 8.2, "Concordância da Funcheira": 2.4, "Concordância de Ermidas": 0.9, "Concordância de Verride": 2.8,
+   "Concordância de Agualva": 2.0, "Concordância de Águas de Moura": 3.7, "Concordância de Bombel": 3.1, "Concordância de Xabregas": 1.7, "Concordância de Sete Rios": 3.1, "Concordância Norte do Setil": 1.0,
+   "Concordância das Beiras": 1.6, "Concordância da Mealhada": 3.3
+  },
+  "por_abrir": { "Linha de Évora": { "ate": "Elvas e à fronteira", "km": 77.5 } },
+  "fora_de_exploracao": ["Ramal da Lousã"]
+ },
+ "metro": {
+  "metro-lisboa": { "url": "https://amt-autoridade.pt/media/5617/2024_relatorio_desempenho_mlepe.pdf", "km": { "Azul": 13.8, "Amarela": 11.1, "Verde": 9.0, "Vermelha": 10.6 } },
+  "metro-porto": { "url": "https://www.amt-autoridade.pt/media/5618/2024_relatorio_desempenho_mpsa.pdf", "km": { "A": 15.6, "B": 33.6, "Bx": 33.6, "C": 19.6, "D": 11.7, "E": 16.8, "F": 16.4 } }
+ },
+ "estradas": {
+  "EN2": { "km": 738, "fonte": "Governo de Portugal", "url": "https://portugal.gov.pt/gc25/comunicacao/noticias/738-km-a-ouvir-os-autarcas-investimentos-para-melhorar-a-en2-vao-avancar" }
+ }
+}

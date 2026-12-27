@@ -19,7 +19,7 @@ import { periodoLongo } from "../periodos";
 import { dadosSeguranca } from "../segurancaSocial";
 import { dadosServicos } from "../servicosPublicos";
 import { DISTRITOS, type Concelho, type ValorTerritorio } from "../territorio";
-import { descodificar } from "../transportesTipos";
+import { aeroportos, autoestradas, desenhoTransportes, haTransportes, portagens, resumoComboios, trafego } from "../transportes";
 import { lista, maiuscula, n0, regiaoDoConcelho } from "./comum";
 
 /** A fonte de um mapa: a entidade e, quando a há, a origem dos dados ("com dados do …"). */
@@ -177,39 +177,22 @@ export function cartaoRegioes(nomes: Map<string, string>, endereco = "lusometro.
 
 // ---------------------------------------------------------------------------------------------
 
-/** O metro de Lisboa e do Porto, desenhados com as cores das linhas. */
+/** O mapa dos transportes: as estradas, os comboios e os aeroportos, com um número de cada. */
 export function cartaoTransportes(): CartaoPartilha | null {
-  const ler = (chave: string) => {
-    const f = path.join(pastaDados(), "transportes", `${chave}.json`);
-    return existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as {
-      nome: string; caixa: [number, number, number, number]; linhas: [string, string, string, number, number, number][];
-      tracados: Record<string, { t: string[]; p: number[] }>; paragens: { ids: string[]; xy?: number[] } & Record<string, unknown>; fonte: string;
-    }) : null;
-  };
-  const redes = [ler("metro-lisboa"), ler("metro-porto")].filter((r): r is NonNullable<typeof r> => !!r);
-  if (!redes.length) return null;
-  const desenho = redes.map((r) => {
-    const [, lat0, , lat1] = r.caixa;
-    const cosf = Math.cos((((lat0 + lat1) / 2) * Math.PI) / 180);
-    const porId = new Map(r.linhas.map((l) => [l[0], l]));
-    const linhas = Object.entries(r.tracados).filter(([id]) => porId.has(id)).map(([id, t]) => ({
-      cor: /^#[0-9a-f]{6}$/i.test(porId.get(id)![2]) ? porId.get(id)![2] : "#1764f2",
-      tracos: t.t.map((cod) => descodificar(cod).map(([x, y]) => [x * cosf, y] as [number, number])),
-    }));
-    const xy = (r.paragens as { xy?: number[] }).xy ?? [];
-    const estacoes: [number, number][] = [];
-    for (let i = 0; i + 1 < xy.length; i += 2) estacoes.push([xy[i] * cosf, xy[i + 1]]);
-    // As linhas pelo nome curto, sem os serviços expressos (o Bx do Porto é a linha B)
-    const nomes = r.linhas.map((l) => l[0]).filter((id) => !/x$/i.test(id));
-    return { nome: r.nome, detalhe: `Linhas ${lista(nomes)}`, linhas, estacoes };
-  });
+  if (!haTransportes()) return null;
+  const d = desenhoTransportes(), c = resumoComboios(), a = aeroportos(), t = trafego(), pago = autoestradas().reduce((s, x) => s + x.pago, 0), ano = a.anos[a.anos.length - 1];
   return {
-    titulo: "O metro de Lisboa e do Porto",
-    subtitulo: "Linhas e estações das duas redes de metro do país, com as cores de cada linha.",
-    fonte: "Fontes: Metropolitano de Lisboa (CC BY 4.0) e Metro do Porto, GTFS",
+    titulo: "Mapa dos transportes",
+    subtitulo: "Estradas, linhas de comboio e aeroportos de Portugal.",
+    fonte: "Fontes: Infraestruturas de Portugal, IMT, CP, Fertagus e Eurostat",
     endereco: "lusometro.pt/transportes",
-    ficheiro: "transportes-metro-lisboa-porto",
-    visual: { tipo: "rede", redes: desenho },
+    ficheiro: "transportes",
+    visual: { tipo: "rotas", ...d, numeros: [
+      { cor: "#ee4a2d", valor: n0(c.total), rotulo: "comboios de passageiros num dia útil", forma: "linha" },
+      { cor: "#0b8457", valor: `${n0(t.rede.total)} km`, rotulo: `de estradas na rede nacional, em ${t.rede.ano}`, forma: "estrada" },
+      { cor: "#1764f2", valor: `${n0(pago)} km`, rotulo: `de autoestrada com portagem, em ${portagens().ano}`, forma: "portagem" },
+      { cor: "#0a1626", valor: n0(a.lista.reduce((s, x) => s + x.anos[x.anos.length - 1], 0)), rotulo: `passageiros nos aeroportos, em ${ano}`, forma: "aviao" },
+    ] },
   };
 }
 

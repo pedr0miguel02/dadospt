@@ -25,7 +25,7 @@ export default function Termos() {
         </div>
         <header className="tema-cabeca">
           <h1>Termos de utilização</h1>
-          <p className="tema-resumo">Última atualização: 15 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 27 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -69,9 +69,9 @@ export default function Termos() {
             das entidades competentes (por exemplo, a Autoridade Tributária e Aduaneira ou o banco), que prevalecem sempre.
           </p>
           <p>
-            O percurso entre dois pontos da página dos transportes públicos combina as linhas e as paragens publicadas por cada operador no plano da sua rede. O resultado é indicativo: as linhas podem mudar, ter desvios ou não funcionar em certos dias, e
-            o Lusómetro não tem ligação aos operadores. Antes de viajar, confirme no operador (Carris Metropolitana, Metro de
-            Lisboa, STCP ou Metro do Porto).
+            O mapa dos transportes mostra os comboios e os metros no lugar previsto pelo horário de cada empresa. Não mostra atrasos, supressões nem
+            interrupções, e o Lusómetro não tem ligação às empresas. As taxas de portagem são as da tabela oficial do ano indicado e servem apenas de
+            referência. Antes de viajar, confirme na CP, na Fertagus, no Metropolitano de Lisboa, no Metro do Porto ou na concessionária da autoestrada.
           </p>
         </section>
 

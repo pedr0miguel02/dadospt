@@ -71,9 +71,9 @@ export default function Acessibilidade() {
           <ul>
             <li>
               <strong>Mapas de pontos e mapas que se arrastam e aproximam</strong> (por exemplo, os dos combustíveis, dos
-              hospitais, das Lojas do Cidadão, das praias e dos transportes públicos, e o globo de Portugal no mundo): um leitor de
-              ecrã não lê cada ponto. A informação principal está repetida em listas ou em pesquisas na mesma página; o mapa dos transportes também se move com as setas do teclado e o caminho entre
-              dois pontos escolhe-se escrevendo o nome dos lugares, com o resultado em texto.
+              hospitais, das Lojas do Cidadão, das praias e dos transportes, e o globo de Portugal no mundo): um leitor de
+              ecrã não lê cada ponto. A informação principal está repetida em listas ou em pesquisas na mesma página; o mapa dos transportes também se move com as setas do teclado, e
+              cada estrada, linha, estação e aeroporto escolhe-se escrevendo o nome na pesquisa, com o resultado em texto.
             </li>
             <li>
               <strong>Gráficos muito longos</strong>, com milhares de valores diários: a tabela por baixo mostra os valores, mas

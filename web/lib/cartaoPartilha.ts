@@ -93,7 +93,12 @@ export type Visual =
   | { tipo: "linha"; series: SerieLinha[]; unidade: string; tituloEixo?: string; grafico?: "linhas" | "barras" | "area"; zero?: boolean }
   | { tipo: "resultado"; destaque?: { rotulo: string; valor: string; sufixo?: string }; titulo?: string; partes?: ParteResultado[]; linhas: { rotulo: string; valor: string }[] }
   | { tipo: "faixas"; inicio: number; fim: number; linhas: { rotulo: string; segmentos: SegmentoFaixa[] }[]; marcas?: number[] }
-  | { tipo: "rede"; redes: { nome: string; detalhe?: string; linhas: { cor: string; tracos: [number, number][][] }[]; estacoes: [number, number][] }[] }
+  /** Um mapa com linhas (lib/transportes.ts): os traçados vêm em «encoded polyline», nas unidades do mapa; à direita, os números. */
+  | {
+      tipo: "rotas"; largura: number; altura: number; terra: string[]; molduras: [number, number, number, number][];
+      camadas: { cor: string; grossura: number; tracos: string[] }[]; avioes: [number, number, number][];
+      numeros: { cor: string; valor: string; rotulo: string; forma: "linha" | "estrada" | "portagem" | "aviao" }[];
+    }
   | {
       /** A caixa do último valor de um indicador: o número, as duas comparações e a linha recente. */
       tipo: "ultimo"; rotulo: string; periodo: string; face?: string; provisorio?: boolean; valor: string; sufixo?: string; nota?: string;

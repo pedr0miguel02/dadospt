@@ -1,95 +1,61 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import Link from "@/components/Ligacao";
 import { IconeTema } from "@/components/IconeTema";
-import { Info } from "@/components/Info";
+import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";
-import { Transportes } from "@/components/transportes/Transportes";
-import { dataHora } from "@/lib/periodos";
+import { PartilharPagina } from "@/components/PartilharPagina";
+import { Aeroportos, Autoestradas, Comboios, Metro, TodasAsEstradas } from "@/components/transportes/Graficos";
+import { Redes } from "@/components/transportes/Redes";
+import { cartaoTransportes } from "@/lib/cartoes/territorio";
+import { dataLonga } from "@/lib/periodos";
 import { URL_SITE } from "@/lib/site";
-import { resumoRegiao } from "@/lib/transportes";
-import type { Regiao, ResumoRegiao } from "@/lib/transportesTipos";
+import { aeroportos, autoestradas, extensoesOficiais, haTransportes, horarioComboios, linhasMetroDireitas, mapaEstradas, portagens, resumoComboios, trafego } from "@/lib/transportes";
 
-import "../parlamento/parlamento.css";
 import "./transportes.css";
 
-import { cartaoTransportes } from "@/lib/cartoes/territorio";
-import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
-  title: "Transportes públicos de Lisboa e do Porto: mapa e percursos",
-  description: "Redes de autocarros e de metro de Lisboa e do Porto, com linhas, paragens e estações, e percurso entre dois pontos, com as linhas a utilizar e os transbordos.",
+  title: "Mapa dos transportes: comboios, metro, estradas, portagens e aeroportos",
+  description: "Mapa de Portugal com as linhas de comboio e de metro, todas as autoestradas, itinerários e estradas nacionais, os troços com portagem e os aeroportos. Comboios em circulação a cada hora, segundo o horário, preço das portagens e número de passageiros.",
   alternates: { canonical: "/transportes" },
 };
 
 export default function PaginaTransportes() {
-  const cartao = cartaoTransportes();
-  const lisboa = resumoRegiao("lisboa"), porto = resumoRegiao("porto");
-  if (!lisboa || !porto) notFound();
-  const resumos: Record<Regiao, ResumoRegiao> = { lisboa, porto };
-  const redes = [...lisboa.redes, ...porto.redes];
-  const verificado = redes.map((r) => r.verificado).sort()[0];
-
+  if (!haTransportes()) notFound();
+  const cartao = cartaoTransportes(), a = aeroportos(), c = resumoComboios(), t = trafego(), p = portagens(), h = horarioComboios(), metros = linhasMetroDireitas(), ip = mapaEstradas().versao, ext = extensoesOficiais();
+  const dia = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${c.dia}T12:00:00Z`));
   const dadosEstruturados = {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "Redes de transportes públicos de Lisboa e do Porto: linhas, traçados, paragens e percursos",
-    description: "Linhas, traçado, paragens e percursos da Carris Metropolitana, do Metro de Lisboa, da STCP e do Metro do Porto, a partir do plano oficial de cada rede (GTFS).",
-    url: `${URL_SITE}/transportes`,
-    inLanguage: "pt-PT",
-    isAccessibleForFree: true,
-    spatialCoverage: [{ "@type": "Place", name: "Área Metropolitana de Lisboa" }, { "@type": "Place", name: "Área Metropolitana do Porto" }],
-    creator: redes.map((r) => ({ "@type": "Organization", name: r.operador, url: r.pagina })),
+    "@context": "https://schema.org", "@type": "Dataset", name: "Mapa dos transportes de Portugal",
+    description: "Rede ferroviária, redes de metro, rede rodoviária nacional, portagens e aeroportos de Portugal, com os horários dos comboios, o tráfego das autoestradas e o número de passageiros dos aeroportos.",
+    url: `${URL_SITE}/transportes`, inLanguage: "pt-PT", isAccessibleForFree: true, spatialCoverage: { "@type": "Country", name: "Portugal" },
+    creator: ["Infraestruturas de Portugal", "CP – Comboios de Portugal", "Fertagus", "Metropolitano de Lisboa", "Metro do Porto", "Instituto da Mobilidade e dos Transportes", "Eurostat"].map((name) => ({ "@type": "Organization", name })),
     publisher: { "@type": "Organization", name: "Lusómetro", url: URL_SITE },
-    isBasedOn: redes.map((r) => r.dados),
   };
-
   return (
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
-      <div className="pagina-parlamento pagina-transportes">
+      <div className="pagina-transportes">
         <div className="caminho-linha">
-          <nav aria-label="Localização" className="caminho">
-            <Link href="/">Portugal</Link>
-          </nav>
+          <nav aria-label="Localização" className="caminho"><Link href="/">Portugal</Link><span aria-hidden="true">/</span><Link href="/temas/transportes">Transportes</Link></nav>
           {cartao && <PartilharPagina cartao={cartao} />}
         </div>
-        <header className="tema-cabeca parlamento-cabeca">
+        <header className="tema-cabeca">
           <IconeTema tema="transportes" tamanho={72} classe="tema-icone" />
-          <h1>Transportes públicos</h1>
-          <p className="tema-resumo">Redes de metro e de autocarros de Lisboa e do Porto, e linhas a utilizar entre dois pontos.</p>
-          <p className="parlamento-nota">
-            Dos planos oficiais das redes, verificados pela última vez a {dataHora(verificado)}.
-            <Info sobre="os dados">
-              Cada operador publica o plano da sua rede em GTFS: as paragens, as linhas, o traçado e os percursos de cada linha.
-              A página inclui a Carris Metropolitana e o Metro de Lisboa, em Lisboa, e a STCP e o Metro do Porto, no Porto. Não inclui a Carris (os autocarros e os elétricos da cidade de Lisboa), os comboios, os barcos nem outras empresas. A extensão é
-              a do percurso mais longo de cada linha, publicada no plano ou, sem ela, medida no traçado; uma paragem é atribuída a uma linha quando faz parte de um dos seus percursos. O cálculo entre dois pontos combina os percursos das linhas e as paragens próximas (até um quilómetro a pé em cada extremo e 350 metros nos transbordos) e apresenta primeiro os mais rápidos e os das linhas com mais serviço. Os tempos são aproximados e não incluem a espera: os da viagem são os de
-              uma viagem de cada percurso no plano, num dia útil, a que parte mais perto do meio-dia; os a pé, a distância em
-              linha reta mais 25 %, a 4,7 km/h. O mapa de fundo é o
-              da Carta Administrativa Oficial de Portugal, com os estuários das massas de água de transição da Agência Portuguesa
-              do Ambiente; os locais de interesse (estádios, museus, hospitais, universidades, estações de comboio e outros) são do Wikidata, apenas os que têm página na Wikipédia. Os nomes escritos todos em maiúsculas nos planos aparecem em
-              maiúsculas e minúsculas.
-            </Info>
-          </p>
+          <h1>Mapa dos transportes</h1>
+          <p className="tema-resumo">Comboios, metro, autoestradas, itinerários, estradas nacionais, portagens e aeroportos de todo o país, com os comboios em circulação a cada hora, segundo o horário.</p>
         </header>
-
-        <Transportes resumos={resumos} />
-
+        <Redes aeroportos={a.lista} anos={a.anos} meses={a.meses} peso={c.estacoes.map((e) => [e.i, e.n])} trafego={{ ano: t.ano, anos: t.anos, media: t.media, estradas: t.estradas }} portagens={{ ano: p.ano, url: p.url }} porAbrir={ext.ferrovia.por_abrir} />
+        <div className="tr-seccoes">
+          <Comboios dia={dia} total={c.total} tipos={c.tipos} estacoes={c.estacoes.map(({ nome, n }) => ({ nome, n }))} />
+          <Metro redes={metros} />
+          <Autoestradas lista={autoestradas()} media={t.media.at(-1)!} ano={t.ano} anoPortagens={p.ano} rede={t.rede} />
+          <Aeroportos lista={a.lista} anos={a.anos} />
+          <TodasAsEstradas />
+        </div>
         <p className="parlamento-fonte">
           <IconeTema tema="fontes" tamanho={18} />
           <span>
-            Fontes: planos das redes em GTFS da{" "}
-            <a href="https://github.com/carrismetropolitana/gtfs" rel="noopener">Carris Metropolitana</a> (TML, licença{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener">CC BY 4.0</a>), do{" "}
-            <a href="https://dados.gov.pt/pt/datasets/gtfs-do-metropolitano-de-lisboa/" rel="noopener">Metro de Lisboa</a> (licença CC BY 4.0), da{" "}
-            <a href="https://dadosabertos.cm-porto.pt/dataset/horarios-paragens-e-rotas-stcp" rel="noopener">STCP</a> (licença{" "}
-            <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt" rel="noopener">CC0</a>) e do{" "}
-            <a href="https://www.metrodoporto.pt/pages/337" rel="noopener">Metro do Porto</a>; mapa de fundo da{" "}
-            <a href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop" rel="noopener">CAOP 2025</a> (Direção-Geral do
-            Território, licença CC BY 4.0) e{" "}
-            <a href="https://dados.gov.pt/pt/datasets/massas-de-agua-superficiais-de-transicao-de-portugal-continental-conjunto-de-dados-geografico-sniamb-2" rel="noopener">águas de transição</a>{" "}
-            da Agência Portuguesa do Ambiente; locais de interesse do <a href="https://www.wikidata.org/" rel="noopener">Wikidata</a>{" "}
-            (domínio público, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt" rel="noopener">CC0</a>). Os indicadores dos transportes estão no tema <Link href="/temas/transportes">Transportes</Link>.
+            Fontes: <a href="https://dados.gov.pt/pt/datasets/rede-rodoviaria-nacional/">estradas</a> e <a href="https://dados.gov.pt/pt/datasets/rede-ferroviaria-nacional/">linhas de comboio</a> da Infraestruturas de Portugal (versão de {dataLonga(ip)}, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a>); portagens do <a href={p.url}>Instituto da Mobilidade e dos Transportes</a> e da <a href="https://www.infraestruturasdeportugal.pt/">Infraestruturas de Portugal</a>; tráfego e extensão da rede do <a href={t.url}>anuário de {t.ano} do IMT</a>; horários da <a href="https://www.cp.pt/">CP</a> (até {dataLonga(h.ate.CP)}), da <a href="https://www.fertagus.pt/">Fertagus</a> (até {dataLonga(h.ate.Fertagus)}), do <a href="https://dados.gov.pt/pt/datasets/gtfs-do-metropolitano-de-lisboa/">Metropolitano de Lisboa</a> (CC BY 4.0) e do <a href="https://www.metrodoporto.pt/pages/337">Metro do Porto</a>; extensão das linhas de comboio do <a href={ext.ferrovia.url}>Diretório da Rede</a> da Infraestruturas de Portugal e das linhas de metro dos relatórios publicados pela Autoridade da Mobilidade e dos Transportes (<a href={ext.metro["metro-lisboa"].url}>Lisboa</a> e <a href={ext.metro["metro-porto"].url}>Porto</a>); aeroportos do Eurostat (<a href="https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table?lang=en">avia_paoa</a> e <a href="https://ec.europa.eu/eurostat/databrowser/view/avia_gooa/default/table?lang=en">avia_gooa</a>); limites do país e estradas dos Açores e da Madeira da <a href="https://www.dgterritorio.gov.pt/">Direção‑Geral do Território</a> (CC BY 4.0); estuários da <a href="https://dados.gov.pt/pt/datasets/massas-de-agua-superficiais-de-transicao-de-portugal-continental-conjunto-de-dados-geografico-sniamb-2">Agência Portuguesa do Ambiente</a>; Espanha do <a href="https://ec.europa.eu/eurostat/web/gisco">GISCO</a> (© EuroGeographics). Os outros indicadores estão no tema <Link href="/temas/transportes">Transportes</Link> e as rotas aéreas em <Link href="/voos">Voos e aeroportos</Link>.
           </span>
         </p>
       </div>

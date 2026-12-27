@@ -3,6 +3,8 @@
 #   - Áreas protegidas: todos os domingos pergunta ao ICNF se a lista de áreas ou o último ano de áreas ardidas mudaram. Só se mudaram é que
 #     se preparam de novo os limites, o terreno em três dimensões, o que ardeu e as espécies de cada uma.
 #   - Imóveis classificados (página da História de Portugal): no primeiro domingo de cada mês.
+#   - Mapa dos transportes: todos os domingos pergunta à Infraestruturas de Portugal se há ficheiros novos das estradas ou da ferrovia. Só se
+#     houver é que se desenham de novo as redes e os troços com portagem.
 #
 # Como na recolha dos dados, quem descarrega e calcula não pode escrever no repositório; quem escreve só aceita os ficheiros esperados.
 name: Mapas
@@ -55,7 +57,6 @@ jobs:
         run: if [ "$TUDO" = "true" ] || [ "$(date +%d)" -le 7 ]; then echo "sim=true" >> "$GITHUB_OUTPUT"; else echo "sim=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Instalar as ferramentas de mapas (versões fixas, verificadas por hash)
-        if: steps.areas.outputs.mudou == 'true' || steps.mes.outputs.sim == 'true'
         run: pip install --require-hashes --no-deps -r web/scripts/requirements-mapas.lock
 
       - name: Preparar as áreas protegidas
@@ -67,20 +68,29 @@ jobs:
         if: steps.mes.outputs.sim == 'true'
         run: python web/scripts/preparar-historia.py --pasta "$RUNNER_TEMP/historia" --terreno "$RUNNER_TEMP/fontes" || echo "::warning::Os imóveis classificados não se conseguiram ler; ficam os do mês passado."
 
+      - name: Preparar as estradas, a ferrovia e as portagens
+        env:
+          TUDO: ${{ inputs.tudo }}
+        run: |
+          python web/scripts/preparar-redes-transportes.py --pasta "$RUNNER_TEMP/redes" $([ "$TUDO" = "true" ] || echo --so-se-mudou) || { git checkout -- data/transportes; echo "::warning::As redes de transportes não se conseguiram preparar; ficam as que estavam."; exit 0; }
+          if git diff --quiet -- data/transportes/estradas.json; then echo "As estradas não mudaram."; else python web/scripts/preparar-portagens.py || { git checkout -- data/transportes; echo "::warning::Os troços com portagem não se conseguiram desenhar; ficam as redes que estavam."; }; fi
+
       - name: Conferir com o que já estava
         id: fim
         run: |
           python - <<'FIM'
           import json, subprocess, sys
           # Uma resposta cortada não pode apagar metade do site: cada lista tem de trazer quase tantas entradas como a anterior
-          for f, conta in (("data/temas/areas-protegidas.json", lambda d: len(d["areas"])), ("data/historia/monumentos.json", len)):
+          for f, conta in (("data/temas/areas-protegidas.json", lambda d: len(d["areas"])), ("data/historia/monumentos.json", len),
+                            ("data/transportes/estradas.json", lambda d: len(d["estradas"])), ("data/transportes/ferrovia.json", lambda d: len(d["caminhos"])),
+                            ("data/transportes/portagens.json", lambda d: len(d["trocos"])), ("data/transportes/mapa-portugal.json", lambda d: len(d["concelhos"]))):
               antes = conta(json.loads(subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, check=True).stdout))
               agora = conta(json.load(open(f, encoding="utf-8")))
               print(f, antes, "->", agora)
               if agora < antes * 0.9:
                   sys.exit(f"{f}: só {agora} entradas, havia {antes}")
           FIM
-          if [ -n "$(git status --porcelain -- data/temas data/relevo data/historia)" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; else echo "mudou=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$(git status --porcelain -- data/temas data/relevo data/historia data/transportes)" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; else echo "mudou=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Entregar ao passo seguinte
         if: steps.fim.outputs.mudou == 'true'
@@ -92,6 +102,11 @@ jobs:
             data/temas/areas-protegidas-registo.json
             data/relevo/blocos-areas.json
             data/historia/monumentos.json
+            data/transportes/mapa-portugal.json
+            data/transportes/estradas.json
+            data/transportes/estradas-detalhe.json
+            data/transportes/ferrovia.json
+            data/transportes/portagens.json
           if-no-files-found: error
           retention-days: 5
 
@@ -118,12 +133,12 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
-          for f in temas/areas-protegidas.json temas/areas-protegidas-registo.json relevo/blocos-areas.json historia/monumentos.json; do
+          for f in temas/areas-protegidas.json temas/areas-protegidas-registo.json relevo/blocos-areas.json historia/monumentos.json transportes/{mapa-portugal,estradas,estradas-detalhe,ferrovia,portagens}.json; do
             if [ ! -f "$NOVOS/$f" ] || [ -L "$NOVOS/$f" ]; then echo "::error::Falta $f"; exit 1; fi
             python3 -c "import json,os,sys; p=sys.argv[1]; assert os.path.getsize(p) < 8_000_000, p; json.load(open(p, encoding='utf-8'))" "$NOVOS/$f"
             cp "$NOVOS/$f" "data/$f"
           done
-          git add data/temas/areas-protegidas.json data/temas/areas-protegidas-registo.json data/relevo/blocos-areas.json data/historia/monumentos.json
+          git add data/temas/areas-protegidas.json data/temas/areas-protegidas-registo.json data/relevo/blocos-areas.json data/historia/monumentos.json data/transportes/{mapa-portugal,estradas,estradas-detalhe,ferrovia,portagens}.json
           if git diff --cached --quiet; then echo "Sem alterações."; exit 0; fi
           git commit -m "dados: atualização automática dos mapas $(date -u +%Y-%m-%d)"
           enviado=false

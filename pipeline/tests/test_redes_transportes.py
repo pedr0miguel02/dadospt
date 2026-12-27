@@ -66,20 +66,25 @@ def _metro():
 
 def test_ler_rede_metro():
     rede = rt.Rede("Metro", "Op", "lisboa", "metro", "p", "d", "CC BY 4.0", "u", 3, 2, lambda c: [])
-    dados, percursos = rt.ler_rede(_metro(), date(2026, 12, 14), rede, "metro-teste")
+    dados, horario = rt.ler_rede(_metro(), date(2026, 12, 14), rede, "metro-teste")
     assert dados["rede"] == "metro-teste" and dados["dia_referencia"] == "2026-12-16" and dados["valido_ate"] == "2026-12-31"
     # A plataforma conta como a estação; a saída fica de fora; os nomes em maiúsculas arrumam-se
-    assert dados["paragens"]["ids"] == ["E1", "E2", "E3"] and dados["paragens"]["nomes"][0] == "Alameda"
+    assert dados["paragens"]["nomes"] == ["Alameda", "Arroios", "Anjos"]
     assert [l[0] for l in dados["linhas"]] == ["Bx", "Verde"]
     verde = next(l for l in dados["linhas"] if l[0] == "Verde")
     assert verde[1] == "Linha Verde: Alameda – Anjos" and verde[2] == "#00CC99" and verde[4] == 3 and verde[5] == 3
     assert verde[3] == pytest.approx(1.2, abs=0.1)  # medida no traçado (sem extensão publicada)
     # O traçado partilhado também serve a linha Bx
     assert len(dados["tracados"]["Bx"]["t"]) == 1
-    # Percursos: a viagem mais perto do meio-dia dá os minutos; as duas viagens do mesmo percurso contam
-    p = {(q[0], tuple(q[2])): q for q in percursos["percursos"]}
-    assert p[("Verde", (0, 1, 2))] == ["Verde", 2, [0, 1, 2], [0, 2, 3]]
-    assert p[("Verde", (2, 0))][1] == 1
+    # O horário: cada percurso com a linha, as estações, os tempos em meios minutos e as partidas com os dias
+    k = [l[0] for l in dados["linhas"]].index("Verde")
+    ps = {(tuple(p[1]), tuple(p[2])): p for p in horario["percursos"] if p[0] == k}
+    assert ps[((0, 1, 2), (3, 3, 6))][3] == [11 * 120, 0] and ps[((0, 1, 2), (4, 4, 10))][3] == [7 * 120, 0]
+    assert ps[((2, 0), (6,))][3] == [12 * 120, 0]
+    # Dezembro inteiro mais 17 dias de janeiro: só dias úteis e, depois do fim do plano, a mesma semana repetida
+    dias = int(horario["mascaras"][0], 16)
+    assert horario["de"] == "2026-12-01" and horario["dias"] == 48
+    assert dias >> 0 & 1 and not dias >> 4 & 1 and dias >> 30 & 1 and dias >> 34 & 1 and not dias >> 32 & 1
 
 
 def test_recolher_rede_grava_os_dois_ficheiros(tmp_path, monkeypatch):
@@ -97,22 +102,24 @@ def test_recolher_rede_grava_os_dois_ficheiros(tmp_path, monkeypatch):
     assert rt.recolher_rede("metro-teste", True, Cliente(), agora) is True
     d = json.loads((tmp_path / "metro-teste.json").read_text(encoding="utf-8"))
     assert d["licenca"] == "CC BY 4.0" and d["gtfs"] == "https://exemplo.pt/gtfs.zip" and d["verificado"] == d["atualizado"]
-    assert json.loads((tmp_path / "metro-teste-percursos.json").read_text(encoding="utf-8"))["percursos"]
+    assert json.loads((tmp_path / "metro-teste-horario.json").read_text(encoding="utf-8"))["percursos"]
     assert rt.recolher_rede("metro-teste", True, Cliente(), agora) is False
     # Verificado há menos de 24 horas: nada a fazer
     assert rt.recolher_rede("metro-teste", False, Cliente(), agora) is False
 
 
-def test_stcp_usa_o_ficheiro_mais_recente_do_portal():
+def test_metro_do_porto_usa_o_ficheiro_da_pagina_e_o_mais_recente_do_portal():
     class Cliente:
         def obter(self, url, params=None, **k):
-            assert url.endswith("/api/3/action/package_show") and params == {"id": "horarios-paragens-e-rotas-stcp"}
+            if url.endswith("/pages/337"):
+                return type("R", (), {"texto": '<a href="/uploads/google_transit_12_2026.zip">GTFS</a>'})()
+            assert url.endswith("/api/3/action/package_show") and params == {"id": "horarios-paragens-e-rotas-metro-porto"}
             corpo = {"result": {"resources": [{"format": "ZIP", "created": "2026-11-16", "url": "https://x/novo.zip"},
                                               {"format": "ZIP", "created": "2026-09-04", "url": "https://x/velho.zip"},
                                               {"format": "PDF", "created": "2026-12-01", "url": "https://x/doc.pdf"}]}}
             return type("R", (), {"texto": json.dumps(corpo)})()
 
-    assert rt.REDES["stcp"].descobrir(Cliente()) == ["https://x/novo.zip"]
+    assert rt.REDES["metro-porto"].descobrir(Cliente()) == ["https://www.metrodoporto.pt/uploads/google_transit_12_2026.zip", "https://x/novo.zip"]
 
 
 def test_recusa_gtfs_estranhos():

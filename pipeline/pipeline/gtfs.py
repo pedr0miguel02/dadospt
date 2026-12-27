@@ -3,12 +3,10 @@
 Daqui saem, para cada rede:
 - os dias com serviço (calendar.txt e calendar_dates.txt) e o dia de referência: a próxima quarta-feira com horários
   no plano ou, num plano que já acabou, a última quarta-feira que tem;
-- os percursos de cada linha nesse dia: a sequência das paragens e os minutos entre elas, tirados de uma viagem do
-  horário (a que parte mais perto do meio-dia), e quantas viagens fazem esse percurso nesse dia;
-- as paragens por onde cada linha passa (em qualquer dia do plano).
+- as paragens por onde cada linha passa (em qualquer dia do plano) e quantas viagens tem no dia de referência;
+- o horário: cada percurso (as paragens e os tempos entre elas) com as horas de partida e os dias em que se faz.
 
-Os percursos servem para indicar, na página, que linhas apanhar entre dois pontos e quanto tempo demora cada troço,
-segundo o horário publicado.
+O horário é o planeado. Não há aqui atrasos nem supressões.
 """
 
 from __future__ import annotations
@@ -23,7 +21,6 @@ from datetime import date, datetime, timedelta
 from typing import Callable, Iterator
 
 DIA_REFERENCIA = 2  # quarta-feira
-MEIO_DIA = 12 * 3600
 
 
 class GtfsInvalido(ValueError):
@@ -133,40 +130,52 @@ def nome_proprio(nome: str) -> str:
     return " ".join(palavra(p, k == 0) for k, p in enumerate(palavras))
 
 
-def ler_viagens(
-    z: zipfile.ZipFile,
-    linha_da_viagem: dict[str, str],
-    ativas: set[str],
-    indice: Callable[[str], int | None],
-) -> tuple[dict[str, set[int]], list[list]]:
-    """Uma passagem por stop_times.txt.
+def janela(hoje: date) -> tuple[date, int]:
+    """O período do horário que se guarda: do primeiro dia do mês até 17 dias depois do fim do mês.
 
-    Devolve as paragens de cada linha (em qualquer viagem do plano) e os percursos do dia de referência:
-    [linha, viagens nesse dia, [paragens pela ordem], [minutos desde a primeira paragem]], ordenados por linha e
-    pelo número de viagens."""
+    Começar sempre no dia 1 evita que o ficheiro mude todos os dias só porque os dias passam."""
+    de = hoje.replace(day=1)
+    fim = (de + timedelta(days=32)).replace(day=1) + timedelta(days=16)
+    return de, (fim - de).days + 1
+
+
+def mascaras_dos_servicos(z: zipfile.ZipFile, de: date, dias: int) -> tuple[dict[str, int], str | None]:
+    """Para cada serviço do plano, os dias da janela em que se faz (o bit k é o dia «de + k»), e o último dia do plano.
+
+    Depois do último dia de um plano que ainda não foi substituído, repete-se a mesma semana, com o aviso na página."""
+    por_dia = servicos_por_dia(z)
+    if not por_dia:
+        raise GtfsInvalido("o GTFS não tem dias com serviço")
+    ultimo = datetime.strptime(max(por_dia), "%Y%m%d").date()
+    bits: dict[str, int] = defaultdict(int)
+    for k in range(dias):
+        d = de + timedelta(days=k)
+        while d > ultimo:
+            d -= timedelta(days=7)
+        for s in por_dia.get(d.strftime("%Y%m%d"), ()):
+            bits[s] |= 1 << k
+    return bits, ultimo.isoformat()
+
+
+def ler_paragens_das_linhas(z: zipfile.ZipFile, linha_da_viagem: dict[str, str], indice: Callable[[str], int | None]) -> tuple[dict[str, set[int]], dict[str, list[tuple[int, int, int]]]]:
+    """Uma passagem por stop_times.txt: as paragens de cada linha e, por viagem, [(paragem, chegada, partida)] em segundos."""
     if "stop_times.txt" not in z.namelist():
         raise GtfsInvalido("o GTFS não tem stop_times.txt")
     leitor = csv.reader(io.TextIOWrapper(z.open("stop_times.txt"), encoding="utf-8-sig", newline=""))
     cab = next(leitor)
     try:
         c_viagem, c_paragem, c_seq = cab.index("trip_id"), cab.index("stop_id"), cab.index("stop_sequence")
+        c_chegada, c_partida = cab.index("arrival_time"), cab.index("departure_time")
     except ValueError as e:
         raise GtfsInvalido("stop_times.txt sem as colunas esperadas") from e
-    c_partida = cab.index("departure_time") if "departure_time" in cab else -1
-    c_chegada = cab.index("arrival_time") if "arrival_time" in cab else -1
-
     paragens_linha: dict[str, set[int]] = defaultdict(set)
     horario: dict[str, array] = {}
-    cache_viagem, cache_linha, cache_ativa = None, None, False
     cache_paragem: dict[str, int] = {}
     for r in leitor:
         v = r[c_viagem]
-        if v != cache_viagem:
-            cache_viagem = v
-            cache_linha = linha_da_viagem.get(v)
-            if cache_linha is None:
-                raise GtfsInvalido(f"horário de uma viagem que não existe: {v}")
-            cache_ativa = v in ativas
+        linha = linha_da_viagem.get(v)
+        if linha is None:
+            raise GtfsInvalido(f"horário de uma viagem que não existe: {v}")
         sid = r[c_paragem]
         i = cache_paragem.get(sid)
         if i is None:
@@ -174,36 +183,86 @@ def ler_viagens(
             if i is None:
                 raise GtfsInvalido(f"horário com uma paragem que não existe: {sid}")
             cache_paragem[sid] = i
-        paragens_linha[cache_linha].add(i)
-        if cache_ativa:
-            hora = (r[c_partida] if c_partida >= 0 else "") or (r[c_chegada] if c_chegada >= 0 else "")
-            if not hora:
-                continue  # paragens sem hora marcada (interpoladas): ficam no traçado, não no tempo
-            a = horario.get(v)
-            if a is None:
-                a = horario[v] = array("l")
-            a.extend((int(float(r[c_seq])), i, segundos(hora)))
+        paragens_linha[linha].add(i)
+        cheg, part = r[c_chegada] or r[c_partida], r[c_partida] or r[c_chegada]
+        if not cheg:
+            continue  # paragem sem hora marcada
+        a = horario.setdefault(v, array("l"))
+        a.extend((int(float(r[c_seq])), i, segundos(cheg), segundos(part)))
+    return paragens_linha, {v: [q[1:] for q in sorted(zip(a[0::4], a[1::4], a[2::4], a[3::4]))] for v, a in horario.items()}
 
-    grupos: dict[tuple, dict] = {}
-    for v, a in horario.items():
-        trios = sorted(zip(a[0::3], a[1::3], a[2::3]))
-        if len(trios) < 2:
+
+def agrupar_horario(viagens: list[tuple[int, str, int, list[tuple[int, int, int]]]], com_numero: bool) -> dict:
+    """As viagens [(tipo ou linha, número, dias, [(paragem, chegada, partida)])] agrupadas por percurso, para o ficheiro ficar pequeno.
+
+    Tempos em meios minutos. Cada percurso: [tipo, [paragens], [chegada e partida de cada paragem, desde a partida da primeira],
+    [partida, dias, número, partida, dias, número…]], com os dias como índice de «mascaras»."""
+    mascaras: dict[int, int] = {}
+    grupos: dict[tuple, list] = {}
+    for tipo, numero, dias, paragens in viagens:
+        if not dias or len(paragens) < 2:
             continue
-        paragens = tuple(p for _, p, _ in trios)
-        t0 = trios[0][2]
-        chave = (linha_da_viagem[v], paragens)
-        g = grupos.get(chave)
-        if g is None:
-            g = grupos[chave] = {"viagens": 0, "melhor": None, "minutos": None}
-        g["viagens"] += 1
-        distancia = abs((t0 % 86400) - MEIO_DIA)
-        if g["melhor"] is None or distancia < g["melhor"]:
-            minutos, ultimo = [], 0
-            for _, _, t in trios:
-                m = max(ultimo, round((t - t0) / 60))
-                minutos.append(m)
-                ultimo = m
-            g["melhor"], g["minutos"] = distancia, minutos
-    percursos = [[linha, g["viagens"], list(paragens), g["minutos"]] for (linha, paragens), g in grupos.items()]
-    percursos.sort(key=lambda p: (p[0], -p[1], p[2]))
-    return paragens_linha, percursos
+        meio = lambda s: round(s / 30)
+        t0 = paragens[0][2]
+        tempos: list[int] = []
+        antes = 0
+        for k, (_, cheg, part) in enumerate(paragens[1:], 1):
+            c = max(antes, meio(cheg - t0))
+            p = max(c, meio(part - t0))
+            tempos.append(c)
+            if k < len(paragens) - 1:
+                tempos.append(p)
+            antes = p
+        m = mascaras.setdefault(dias, len(mascaras))
+        g = grupos.setdefault((tipo, tuple(p for p, _, _ in paragens), tuple(tempos)), [])
+        g.append((meio(t0), m, numero))
+    percursos = []
+    for (tipo, seq, tempos), ps in sorted(grupos.items()):
+        plano: list = []
+        for t, m, n in sorted(ps):
+            plano += [t, m, n] if com_numero else [t, m]
+        percursos.append([tipo, list(seq), list(tempos), plano])
+    return {"mascaras": [format(m, "x") for m in mascaras], "percursos": percursos}
+
+
+def codificar(pontos: list[tuple[int, int]]) -> str:
+    """«Encoded polyline»: as diferenças entre pontos seguidos, em letras."""
+    saida, px, py = [], 0, 0
+    for x, y in pontos:
+        for v in (x - px, y - py):
+            v = ~(v << 1) if v < 0 else v << 1
+            while v >= 0x20:
+                saida.append(chr((0x20 | (v & 0x1F)) + 63))
+                v >>= 5
+            saida.append(chr(v + 63))
+        px, py = x, y
+    return "".join(saida)
+
+
+def simplificar(pontos: list[tuple[int, int]], tolerancia: float = 1.4) -> list[tuple[int, int]]:
+    """Douglas-Peucker iterativo: tira os pontos que se afastam menos do que a tolerância da reta entre vizinhos."""
+    if len(pontos) < 3:
+        return pontos
+    manter = [False] * len(pontos)
+    manter[0] = manter[-1] = True
+    pilha = [(0, len(pontos) - 1)]
+    t2 = tolerancia * tolerancia
+    while pilha:
+        a, b = pilha.pop()
+        (ax, ay), (bx, by) = pontos[a], pontos[b]
+        dx, dy = bx - ax, by - ay
+        comp2 = dx * dx + dy * dy
+        melhor, indice = -1.0, -1
+        for i in range(a + 1, b):
+            px, py = pontos[i]
+            if comp2 == 0:
+                d2 = (px - ax) ** 2 + (py - ay) ** 2
+            else:
+                cruz = dx * (py - ay) - dy * (px - ax)
+                d2 = cruz * cruz / comp2
+            if d2 > melhor:
+                melhor, indice = d2, i
+        if melhor > t2:
+            manter[indice] = True
+            pilha += [(a, indice), (indice, b)]
+    return [p for p, m in zip(pontos, manter) if m]

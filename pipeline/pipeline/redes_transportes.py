@@ -1,20 +1,18 @@
-"""As redes de metro de Lisboa e do Porto e os autocarros da STCP, a partir do GTFS oficial de cada uma (página /transportes).
+"""As redes de metro de Lisboa e do Porto, a partir do GTFS oficial de cada uma (página /transportes).
 
 Cada operador publica o plano da sua rede em GTFS; lê-se uma vez por dia e só se usa o plano (nada em tempo real):
 
 - Metro de Lisboa: www.metrolisboa.pt/google_transit/googleTransit.zip, publicado também em dados.gov.pt pelo
   Metropolitano de Lisboa com a licença Creative Commons Atribuição 4.0 (CC BY 4.0);
 - Metro do Porto: o ficheiro «GTFS» da página de mapas e horários de www.metrodoporto.pt (a Metro do Porto é uma
-  empresa pública; o portal de dados abertos do Porto, onde também o publica, indicava a licença CC0);
-- STCP: o conjunto «Horários, paragens e rotas da STCP» do portal de dados abertos do Porto
-  (dadosabertos.cm-porto.pt), publicado pela STCP com a licença Creative Commons CC0; usa-se o ficheiro mais recente.
+  empresa pública; o portal de dados abertos do Porto, onde também o publica, indicava a licença CC0).
 
-Daqui saem, tal como publicados: as paragens (as estações, no metro), as linhas com a cor de cada uma, o traçado mais
-comprido de cada sentido, quantas viagens cada linha tem num dia útil de referência e os percursos desse dia (ver
-gtfs.py). Os nomes escritos todos em maiúsculas passam a maiúsculas e minúsculas («AV. ALIADOS» → «Av. Aliados»).
+Daqui saem, tal como publicados: as estações, as linhas com a cor de cada uma, o traçado mais comprido de cada sentido,
+quantas viagens cada linha tem num dia útil de referência e o horário (ver agrupar_horario, em gtfs.py). Os nomes escritos
+todos em maiúsculas passam a maiúsculas e minúsculas («AV. ALIADOS» → «Av. Aliados»).
 
-Saídas, por rede: data/transportes/<rede>.json (para o mapa) e data/transportes/<rede>-percursos.json (para indicar
-que linhas apanhar).
+Saídas, por rede: data/transportes/<rede>.json (para o mapa) e data/transportes/<rede>-horario.json (as partidas de cada
+estação e a posição dos metros a cada hora, segundo o horário).
 """
 
 from __future__ import annotations
@@ -25,7 +23,7 @@ import json
 import math
 import re
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -33,8 +31,10 @@ from typing import Callable
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
-from .carris_metropolitana import codificar, simplificar
-from .gtfs import GtfsInvalido, dia_de_referencia, iso, ler, ler_viagens, nome_proprio, servicos_por_dia
+from .gtfs import (
+    GtfsInvalido, agrupar_horario, codificar, dia_de_referencia, iso, janela, ler, ler_paragens_das_linhas, mascaras_dos_servicos, nome_proprio,
+    servicos_por_dia, simplificar,
+)
 from .rede import Cliente
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -95,10 +95,6 @@ def _metro_porto(cliente: Cliente) -> list[str]:
     return urls
 
 
-def _stcp(cliente: Cliente) -> list[str]:
-    return _ckan_mais_recente(cliente, "https://dadosabertos.cm-porto.pt", "horarios-paragens-e-rotas-stcp")
-
-
 REDES: dict[str, Rede] = {
     "metro-lisboa": Rede(
         nome="Metro de Lisboa", operador="Metropolitano de Lisboa", regiao="lisboa", modo="metro",
@@ -110,11 +106,6 @@ REDES: dict[str, Rede] = {
         pagina="https://www.metrodoporto.pt/", dados="https://www.metrodoporto.pt/pages/337",
         licenca="Lei n.º 26/2016", licenca_url="https://diariodarepublica.pt/dr/detalhe/lei/26-2016-75177807",
         minimo_paragens=60, minimo_linhas=5, descobrir=_metro_porto),
-    "stcp": Rede(
-        nome="STCP", operador="Sociedade de Transportes Colectivos do Porto", regiao="porto", modo="autocarro",
-        pagina="https://www.stcp.pt/", dados="https://dadosabertos.cm-porto.pt/dataset/horarios-paragens-e-rotas-stcp",
-        licenca="CC0 1.0", licenca_url="https://creativecommons.org/publicdomain/zero/1.0/deed.pt",
-        minimo_paragens=1000, minimo_linhas=40, descobrir=_stcp),
 }
 
 
@@ -193,20 +184,20 @@ def ler_rede(conteudo: bytes, hoje: date, rede: Rede, chave: str = "") -> tuple[
     ativos = servicos.get(dia, set()) if dia else set()
     viagens: dict[str, int] = defaultdict(int)
     linha_viagem: dict[str, str] = {}
-    ativas: set[str] = set()
+    servico_viagem: dict[str, str] = {}
     forma_linha: dict[str, set[tuple[str, str]]] = defaultdict(set)  # um traçado pode servir mais do que uma linha
     for t in ler(z, "trips.txt"):
         ident = rota_linha.get(t["route_id"])
         if ident is None:
             raise GtfsInvalido(f"viagem de uma linha que não existe: {t['route_id']}")
         linha_viagem[t["trip_id"]] = ident
+        servico_viagem[t["trip_id"]] = t.get("service_id") or ""
         if t.get("service_id") in ativos:
             viagens[ident] += 1
-            ativas.add(t["trip_id"])
         if t.get("shape_id"):
             forma_linha[t["shape_id"]].add((ident, t.get("direction_id") or "0"))
 
-    paragens_linha, percursos = ler_viagens(z, linha_viagem, ativas, indice)
+    paragens_linha, horario = ler_paragens_das_linhas(z, linha_viagem, indice)
     if len(ordem) < rede.minimo_paragens:
         raise GtfsInvalido(f"só {len(ordem)} paragens")
     linhas = {k: v for k, v in linhas.items() if k in paragens_linha}
@@ -255,10 +246,11 @@ def ler_rede(conteudo: bytes, hoje: date, rede: Rede, chave: str = "") -> tuple[
     # Nomes: as paragens e, quando a linha não tem nome, os terminais do percurso com mais viagens
     nomes = [nome_proprio(brutas[n].get("stop_name") or "") for n in ordem]
     nomes = [x if any(c.isalnum() for c in x) else "" for x in nomes]  # «.»: paragem sem nome no plano
-    terminais: dict[str, str] = {}
-    for ident, _, seq, _ in percursos:  # ordenados por viagens dentro de cada linha
-        if ident not in terminais:
-            terminais[ident] = f"{nomes[seq[0]]} – {nomes[seq[-1]]}"
+    pontas: dict[str, Counter] = defaultdict(Counter)
+    for v, ps in horario.items():
+        if servico_viagem[v] in ativos:
+            pontas[linha_viagem[v]][(ps[0][0], ps[-1][0])] += 1
+    terminais = {ident: "{} – {}".format(*(nomes[i] for i in min(c, key=lambda k: (-c[k], k)))) for ident, c in pontas.items()}
 
     def nome_linha(ident: str) -> str:
         longo = linhas[ident]["longo"]
@@ -302,7 +294,10 @@ def ler_rede(conteudo: bytes, hoje: date, rede: Rede, chave: str = "") -> tuple[
             for n in ordem_linhas
         },
     }
-    return dados, {"versao": versao, "dia_referencia": iso(dia), "percursos": percursos}
+    de, dias = janela(hoje)
+    bits, _ = mascaras_dos_servicos(z, de, dias)
+    plano = agrupar_horario([(ordem_linhas.index(linha_viagem[v]), "", bits.get(servico_viagem[v], 0), ps) for v, ps in horario.items() if linha_viagem[v] in linhas], com_numero=False)
+    return dados, {"versao": versao, "de": de.isoformat(), "dias": dias, "ate": iso(datas[-1]), **plano}
 
 
 def recolher_rede(chave: str, forcar: bool, cliente: Cliente, agora: datetime) -> bool:
@@ -310,7 +305,7 @@ def recolher_rede(chave: str, forcar: bool, cliente: Cliente, agora: datetime) -
 
     rede = REDES[chave]
     saida = PASTA / f"{chave}.json"
-    saida_percursos = PASTA / f"{chave}-percursos.json"
+    saida_horario = PASTA / f"{chave}-horario.json"
     antigo = json.loads(saida.read_text(encoding="utf-8")) if saida.exists() else {}
     verificado = antigo.get("verificado")
     if not forcar and verificado and agora - datetime.fromisoformat(verificado.replace("Z", "+00:00")) < INTERVALO:
@@ -323,7 +318,7 @@ def recolher_rede(chave: str, forcar: bool, cliente: Cliente, agora: datetime) -
     for url in urls:
         try:
             r = cliente.obter(url, tamanho_maximo=TAMANHO_MAXIMO)
-            dados, percursos = ler_rede(r.conteudo, agora.astimezone(LISBOA).date(), rede, chave)
+            dados, horario = ler_rede(r.conteudo, agora.astimezone(LISBOA).date(), rede, chave)
             break
         except Exception as e:  # noqa: BLE001 — tenta o endereço seguinte
             print(f"{rede.nome}: {url} falhou ({e}).")
@@ -343,11 +338,11 @@ def recolher_rede(chave: str, forcar: bool, cliente: Cliente, agora: datetime) -
         "atualizado": tempo if mudou or not antigo.get("atualizado") else antigo["atualizado"],
         "verificado": tempo,
     })
-    antigos = json.loads(saida_percursos.read_text(encoding="utf-8")) if saida_percursos.exists() else {}
-    if antigos != percursos:
-        _gravar(saida_percursos, percursos)
+    antes = json.loads(saida_horario.read_text(encoding="utf-8")) if saida_horario.exists() else {}
+    if antes != horario:
+        _gravar(saida_horario, horario)
     print(f"{rede.nome}: {len(dados['linhas'])} linhas, {len(dados['paragens']['ids'])} paragens, "
-          f"{len(percursos['percursos'])} percursos a {dados['dia_referencia']} (plano até {dados['valido_ate']}){' (mudou)' if mudou else ''}.")
+          f"{len(horario['percursos'])} percursos (plano até {dados['valido_ate']}){' (mudou)' if mudou else ''}.")
     return mudou
 
 

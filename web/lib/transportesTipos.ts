@@ -1,184 +1,152 @@
 /**
- * As redes de transportes da página /transportes (GTFS oficial de cada operador, gravado pelo pipeline:
- * carris_metropolitana.py e redes_transportes.py) e o mapa de base (CAOP e águas de transição: scripts/mapa-base-transportes.py).
+ * O mapa dos transportes (/transportes). As coordenadas estão em unidades de 10 metros, a partir do canto noroeste do mapa
+ * (ver web/scripts/preparar-redes-transportes.py). Os traçados vêm em «encoded polyline» nessas unidades.
  */
+export const METROS_POR_UNIDADE = 10;
 
-export type Regiao = "lisboa" | "porto";
-export type Modo = "metro" | "autocarro";
+export type ClasseEstrada = "A" | "IP" | "IC" | "EN" | "ER";
+export const CLASSES: { c: ClasseEstrada; nome: string; plural: string }[] = [
+  { c: "A", nome: "Autoestrada", plural: "Autoestradas" },
+  { c: "IP", nome: "Itinerário principal", plural: "Itinerários principais (IP)" },
+  { c: "IC", nome: "Itinerário complementar", plural: "Itinerários complementares (IC)" },
+  { c: "EN", nome: "Estrada nacional", plural: "Estradas nacionais (EN)" },
+  { c: "ER", nome: "Estrada regional", plural: "Estradas regionais (ER)" },
+];
 
-/** [número, nome, cor, extensão em km, viagens no dia de referência, paragens] */
-export type LinhaCarris = [string, string, string, number, number, number];
+/** O país: terra, Espanha, limites dos concelhos, molduras das ilhas e nomes. */
+export interface MapaPais {
+  largura: number; altura: number;
+  continente: [number, number, number, number];
+  molduras: [number, number, number, number][];
+  terra: string[]; espanha: string[]; limites: string[];
+  /** [nome, x, y, 1 se é capital de distrito ou a cidade principal de uma ilha] */
+  cidades: [string, number, number, number][];
+  /** [nome, x, y, área em km²] */
+  concelhos: [string, number, number, number][];
+}
 
-/** [código do município (DICO, vazio se fora da lista), nome, paragens, linhas que lá param] */
-export type MunicipioCarris = [string, string, number, number];
+export interface Estrada {
+  /** Número («A1», «EN125») ou nome */
+  n: string;
+  c: ClasseEstrada;
+  nome?: string;
+  km: number;
+  /** Quilómetros por entidade que gere a estrada */
+  g: Record<string, number>;
+  /** Vias em cada sentido («2+2») ou no total («2») */
+  v: string[];
+  d: string[];
+  /** Outros números da mesma estrada (a A37 é também o IC19) */
+  t?: string[];
+  obra?: number;
+  projeto?: number;
+  b: [number, number, number, number];
+  /** A estrada inteira a que pertence, em «percursos» */
+  p: number;
+}
 
-/** O que o mapa pede quando abre (/dados/transportes/carris.json). */
-export interface MapaCarris {
-  /** [longitude oeste, latitude sul, longitude este, latitude norte] */
-  caixa: [number, number, number, number];
-  /** As coordenadas das paragens vêm em 1/passo de grau a partir do canto noroeste da caixa. */
-  passo: number;
-  /** x, y de cada paragem, seguidos */
-  xy: number[];
-  /** O município de cada paragem (índice em `municipios`) */
+/** Uma estrada inteira: a EN125 junta os troços EN125 e ER125 e os que hoje são também o IC4. */
+export interface Percurso {
+  n: string;
+  /** As entradas de «estradas» que a compõem; a primeira dá o nome */
   m: number[];
-  /** Quantas linhas param em cada paragem */
-  nLinhas: number[];
-  municipios: MunicipioCarris[];
-  linhas: LinhaCarris[];
+  /** De ponta a ponta. Não há quando a estrada tem buracos (ver CONTINUA no guião) */
+  km: number | null;
+  /** Quando a extensão é a que uma entidade publica: [entidade, endereço] */
+  oficial?: [string, string];
+  de?: string;
+  ate?: string;
+  /** [número na sinalização, percentagem do percurso] */
+  partes?: [string, number][];
+  /** [troços com outro número, ligações sem número], em ponto pequeno */
+  o: [string[], string[]];
 }
 
-/** Os traçados ("encoded polyline", em 1/passo de grau) e as paragens de cada linha. */
-export interface TracadosCarris {
-  linhas: Record<string, { t: string[]; p: number[] }>;
+/** [estrada, sublanço, km, taxas das classes 1 a 4 (null: na Infraestruturas de Portugal), traçado] */
+export type TrocoPortagem = [string, string, number, number[] | null, string | null];
+
+export interface MapaEstradas {
+  estradas: Estrada[];
+  percursos: Percurso[];
+  /** Por estrada: [traçados feitos, traçados em obra ou em projeto] */
+  geral: [string[], string[]][];
+  ilhas: { larga: string[]; outra: string[] };
+  portagens: TrocoPortagem[];
 }
 
-/** Uma rede pequena (metro, STCP), toda num pedido: /dados/transportes/<rede>.json. */
-export interface RedeGtfsMapa {
-  caixa: [number, number, number, number];
-  passo: number;
-  xy: number[];
-  nomes: string[];
-  nLinhas: number[];
-  linhas: LinhaCarris[];
-  tracados: Record<string, { t: string[]; p: number[] }>;
+export interface MapaFerrovia {
+  /** [nome, km, estações, caixa] */
+  linhas: [string, number, number[], [number, number, number, number]][];
+  /** [nome, x, y] */
+  estacoes: [string, number, number][];
+  /** [nó, nó, linha (-1: ligação), metros, traçado] */
+  trocos: [number, number, number, number, string][];
+  /** Estações que partilham o nó de outra */
+  nos: Record<string, number>;
+  /** «a-b» (a < b) → troços, pela ordem de a para b */
+  caminhos: Record<string, number[]>;
 }
 
-/** O mapa de base de uma região: /dados/transportes/mapa-<região>.json. */
-export interface MapaBase {
-  caixa: [number, number, number, number];
-  passo: number;
-  /** Anéis da terra (pintar com «evenodd») */
-  terra: string[];
-  /** Limites entre municípios */
-  limites: string[];
-  /** [código, nome, x, y, área em km²] */
-  municipios: [string, string, number, number, number][];
-  /** [código, nome, x, y, área em km², município] */
-  freguesias: [string, string, number, number, number, string][];
+/** Um horário: ver agrupar_horario em pipeline/pipeline/gtfs.py. */
+export interface Horario {
+  de: string;
+  dias: number;
+  mascaras: string[];
+  /** [tipo ou linha, paragens, chegada e partida de cada paragem em meios minutos desde a partida, plano] */
+  percursos: [number, number[], number[], (number | string)[]][];
 }
+export interface HorarioComboios extends Horario {
+  ate: Record<string, string>;
+  tipos: string[];
+  novas?: [string, number, number][];
+}
+export interface HorarioMetro extends Horario { ate: string }
 
-/** Um lugar conhecido (Wikidata): [nome, tipo, longitude, latitude, páginas na Wikipédia] */
-export type LugarConhecido = [string, string, number, number, number];
-
-/** [linha, viagens no dia de referência, paragens pela ordem, minutos desde a primeira paragem] */
-export type Percurso = [string, number, number[], number[]];
-
-/** Uma rede tal como a página a descreve (calculado na compilação). */
-export interface RedeInfo {
+export interface RedeMetro {
   chave: string;
   nome: string;
-  operador: string;
-  modo: Modo;
-  pagina: string;
-  dados: string;
-  licenca: string;
-  licencaUrl: string;
-  linhas: number;
-  paragens: number;
-  viagens: number;
-  diaReferencia: string | null;
-  validoAte: string | null;
-  /** O plano publicado já não cobre o dia de hoje (usa-se o último dia que tem) */
-  caducado: boolean;
-  verificado: string;
-  versao: string;
+  /** [nome, x, y] */
+  estacoes: [string, number, number][];
+  /** nome curto, nome, cor, km, metros num dia útil, estações, traçados */
+  linhas: { id: string; nome: string; cor: string; km: number; estacoes: number[]; t: string[] }[];
 }
 
-/** Os números e as listas de uma região (calculados na compilação). */
-export interface ResumoRegiao {
-  regiao: Regiao;
-  nome: string;
-  redes: RedeInfo[];
-  maisParagens: LinhaCarris[];
-  maisCompridas: LinhaCarris[];
-  paragensMaisLinhas: { nome: string; onde: string; linhas: number; i: number }[];
-  porMunicipio: { codigo: string; nome: string; paragens: number; linhas: number; i: number }[];
-  metro: LinhaCarris[];
-  /** A rede de autocarros da região (a das listas) */
-  autocarros: string;
+export interface AeroportoMapa {
+  icao: string; iata: string; nome: string; oficial?: string; aerodromo?: boolean;
+  x: number; y: number;
+  anos: number[]; meses: number[]; voos: number | null; carga: number | null;
 }
 
-/** O resumo antigo da Carris Metropolitana (página e listas). */
-export interface ResumoCarris {
-  linhas: number;
-  paragens: number;
-  municipios: number;
-  viagens: number;
-  diaReferencia: string | null;
-  maisViagens: LinhaCarris[];
-  maisCompridas: LinhaCarris[];
-  paragensMaisLinhas: { nome: string; municipio: string; linhas: number; i: number }[];
-  porMunicipio: { codigo: string; nome: string; paragens: number; linhas: number; i: number }[];
+/** Os serviços da CP e o da Fertagus. */
+export const SERVICOS: Record<string, { nome: string; grupo: "longo" | "regional" | "urbano"; empresa: string }> = {
+  AP: { nome: "Alfa Pendular", grupo: "longo", empresa: "CP" },
+  IC: { nome: "Intercidades", grupo: "longo", empresa: "CP" },
+  IR: { nome: "InterRegional", grupo: "regional", empresa: "CP" },
+  R: { nome: "Regional", grupo: "regional", empresa: "CP" },
+  U: { nome: "Urbano", grupo: "urbano", empresa: "CP" },
+  F: { nome: "Fertagus", grupo: "urbano", empresa: "Fertagus" },
+};
+
+/** «Encoded polyline» → x0, y0, x1, y1… */
+export function descodificarTraco(s: string): Float32Array {
+  const saida: number[] = [];
+  let x = 0, y = 0, i = 0;
+  while (i < s.length) {
+    for (const eixo of [0, 1]) {
+      let r = 0, b = 0, c: number;
+      do { c = s.charCodeAt(i++) - 63; r |= (c & 31) << b; b += 5; } while (c >= 32);
+      const v = r & 1 ? ~(r >> 1) : r >> 1;
+      if (eixo) y += v; else x += v;
+    }
+    saida.push(x, y);
+  }
+  return Float32Array.from(saida);
 }
 
-/** Uma cor amarela (tom entre 40° e 66°, viva e clara). */
-export function eAmarelo(cor: string): boolean {
-  const h = cor.replace("#", "").toUpperCase();
-  if (!/^[0-9A-F]{6}$/.test(h)) return false;
-  const [r, g, b] = [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16) / 255);
-  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
-  if (max === min) return false;
-  const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  const hue = (max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
-  return hue >= 40 && hue <= 66 && s > 0.5 && l > 0.4;
-}
+export interface Trafego { ano: number; anos: number[]; media: number[]; estradas: Record<string, (number | null)[]> }
+/** As autoestradas que o IMT publica com o número do itinerário. */
+export const NO_IMT: Record<string, string> = { A30: "IC2", A36: "IC17", A37: "IC19", A38: "IC20", A39: "IC21", A40: "IC22" };
+export const trafegoDe = (t: Trafego, n: string) => t.estradas[NO_IMT[n] ?? n] ?? null;
 
-/** A cor de uma linha no site: a do operador; só o preto passa a cinzento, para se ver no modo escuro. */
-export function corSite(cor: string): string {
-  const c = cor.toUpperCase();
-  const h = c.replace("#", "");
-  if (!/^[0-9A-F]{6}$/.test(h)) return "#6B7684";
-  if (Math.max(...[0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16))) < 36) return "#6B7684";
-  return c;
-}
-
-/**
- * O fundo das insígnias com o número da linha. Nas amarelas, a cor da linha com o texto a preto (como nos avisos
- * amarelos da meteorologia); nas outras, texto branco, com a cor escurecida o necessário para o contraste de 4,5:1.
- */
-export function corInsignia(cor: string): string {
-  const base = corSite(cor);
-  if (eAmarelo(base)) return base;
-  const c = base.replace("#", "");
-  let [r, g, b] = [0, 2, 4].map((k) => parseInt(c.slice(k, k + 2), 16));
-  const lum = (x: number, y: number, z: number) => {
-    const f = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
-    return 0.2126 * f(x) + 0.7152 * f(y) + 0.0722 * f(z);
-  };
-  for (let i = 0; i < 20 && 1.05 / (lum(r, g, b) + 0.05) < 4.6; i++) { r *= 0.92; g *= 0.92; b *= 0.92; }
-  return `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
-}
-
-/** O texto das insígnias: preto no amarelo, branco nas outras. */
-export function tintaInsignia(cor: string): string {
-  return eAmarelo(corSite(cor)) ? "#1b1b1b" : "#fff";
-}
-
-/** A margem das linhas amarelas no mapa (escurecida, para se verem sobre a terra clara); nas outras, nenhuma. */
-export function bordaLinha(cor: string): string | null {
-  if (!eAmarelo(cor)) return null;
-  const h = cor.replace("#", "");
-  return `#${[0, 2, 4].map((k) => Math.round(parseInt(h.slice(k, k + 2), 16) * 0.6).toString(16).padStart(2, "0")).join("")}`;
-}
-
-/** Descodifica um traçado em pares [x, y] (1/passo de grau a partir do canto da caixa). */
-export function descodificar(t: string): [number, number][] {
-  const pontos: [number, number][] = [];
-  let i = 0, x = 0, y = 0;
-  const valor = () => {
-    let r = 0, s = 0, b: number;
-    do { b = t.charCodeAt(i++) - 63; r |= (b & 0x1f) << s; s += 5; } while (b >= 0x20);
-    return r & 1 ? ~(r >> 1) : r >> 1;
-  };
-  while (i < t.length) { x += valor(); y += valor(); pontos.push([x, y]); }
-  return pontos;
-}
-
-/** Metros por unidade do mapa (1/10 000 de grau de latitude). */
-export const METROS_POR_UNIDADE = 11.12;
-
-/** Sem acentos e em minúsculas, para procurar nomes. */
-export function semAcentos(s: string): string {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-}
+/** Um nome no endereço da página: «Lisboa - Santa Apolónia» → «lisboa-santa-apolonia». */
+export const chaveMapa = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

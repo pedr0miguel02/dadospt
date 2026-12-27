@@ -1,0 +1,587 @@
+{
+ "nota": ["Taxas de portagem das autoestradas, em euros, por classe de veículo: tabela do Instituto da Mobilidade e dos Transportes (IMT). O site do IMT não aceita leituras automáticas; a tabela copia-se à mão, uma vez por ano, em janeiro. Em 27 de dezembro de 2026, os 576 valores das autoestradas foram conferidos com os do relatório do IMT sobre as portagens de 2020 a 2024 (mesmos sublanços, aumentos entre 0 e 5 %), e as somas da A1, da A2 e da A3 com as publicadas.", "Os sublanços das concessões Norte, Grande Lisboa, Costa de Prata, Grande Porto e Norte Litoral e das subconcessões do Litoral Oeste e do Baixo Tejo são os do mesmo relatório (anexo VII), sem os que a Lei n.º 37/2024 e a Lei n.º 73-A/2025 isentaram (A4 Transmontana e Túnel do Marão, A13 e A13-1 do Pinhal Interior, A22, A23, A24, A25 e A28 entre Esposende e Antas e entre Neiva e Darque). As taxas desses sublanços são publicadas pela Infraestruturas de Portugal.", "«lancos» são os números dos lanços do conjunto «Rede Nacional de Autoestradas à escala 1:10 000» da Infraestruturas de Portugal (dados.gov.pt, CC BY 4.0), que dá o desenho. Na A5, a tabela conta extensões que se sobrepõem, por isso cada sublanço tem os seus lanços."],
+ "ano": 2026,
+ "url": "https://www.imt-ip.pt/rodoviario/infraestruturas-rodoviarias/rede-rodoviaria/taxas-de-portagem/",
+ "classes": ["Classe 1", "Classe 2", "Classe 3", "Classe 4"],
+ "imt": [
+  {
+   "estrada": "A1",
+   "codigo": "A1",
+   "lancos": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+   "sublancos": [
+    ["Alverca – Vila Franca de Xira II", 7.0, 0.5, 0.85, 1.1, 1.25],
+    ["Vila Franca de Xira II – Vila Franca de Xira I", 3.9, 0.25, 0.5, 0.6, 0.7],
+    ["Vila Franca de Xira I – Castanheira do Ribatejo", 3.9, 0.5, 0.85, 1.1, 1.25],
+    ["Castanheira do Ribatejo – A10", 1.2, 0.15, 0.25, 0.35, 0.4],
+    ["A10 – Carregado", 0.9, 0.1, 0.2, 0.25, 0.3],
+    ["Carregado – Aveiras de Cima", 15.6, 1.1, 1.95, 2.5, 2.8],
+    ["Aveiras de Cima – Cartaxo", 11.3, 1.0, 1.75, 2.25, 2.5],
+    ["Cartaxo – Santarém", 8.0, 0.7, 1.25, 1.6, 1.8],
+    ["Santarém – A15", 1.3, 0.15, 0.2, 0.3, 0.3],
+    ["A15 – Torres Novas (A23)", 26.9, 2.65, 4.65, 5.95, 6.6],
+    ["Torres Novas (A23) – Fátima", 20.5, 2.05, 3.55, 4.6, 5.1],
+    ["Fátima – Leiria", 15.2, 1.45, 2.5, 3.25, 3.6],
+    ["Leiria – Pombal", 24.0, 2.45, 4.25, 5.45, 6.05],
+    ["Pombal – Soure", 14.9, 1.45, 2.55, 3.3, 3.65],
+    ["Soure – Condeixa", 12.8, 1.25, 2.2, 2.85, 3.15],
+    ["Condeixa – Coimbra Sul", 7.7, 0.5, 0.85, 1.1, 1.2],
+    ["Coimbra Sul – Coimbra Norte (A14)", 8.3, 0.55, 1.0, 1.3, 1.4],
+    ["Coimbra Norte (A14) – Mealhada", 11.7, 0.85, 1.45, 1.9, 2.1],
+    ["Mealhada – Aveiro Sul", 23.6, 2.1, 3.7, 4.75, 5.25],
+    ["Aveiro Sul – Albergaria (A25)", 14.7, 1.25, 2.2, 2.85, 3.15],
+    ["Albergaria (A25) – Estarreja", 10.4, 0.95, 1.7, 2.15, 2.4],
+    ["Estarreja – Feira", 16.8, 1.45, 2.5, 3.25, 3.6],
+    ["Feira – Espinho (A41)", 9.8, 0.95, 1.7, 2.15, 2.4],
+    ["Espinho (A41) – Carvalhos", 7.3, 0.7, 1.25, 1.6, 1.8]
+   ]
+  },
+  {
+   "estrada": "A2",
+   "codigo": "A2",
+   "lancos": [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+   "sublancos": [
+    ["Fogueteiro – Coina", 8.9, 0.9, 1.55, 2.0, 2.2],
+    ["Coina – Palmela", 11.5, 0.85, 1.5, 1.9, 2.1],
+    ["Palmela – A12", 2.0, 0.1, 0.15, 0.2, 0.25],
+    ["A12 – Marateca", 17.3, 1.85, 3.25, 4.15, 4.6],
+    ["Marateca – A6/A13", 2.3, 0.25, 0.45, 0.55, 0.65],
+    ["A6/A13 – Alcácer do Sal", 24.8, 2.7, 4.75, 6.1, 6.8],
+    ["Alcácer do Sal – Grândola Norte", 22.6, 2.4, 4.2, 5.4, 6.0],
+    ["Grândola Norte – Grândola Sul", 15.4, 1.65, 2.85, 3.7, 4.1],
+    ["Grândola Sul – Aljustrel", 31.5, 3.45, 6.05, 7.8, 8.65],
+    ["Aljustrel – Castro Verde", 26.8, 2.95, 5.15, 6.6, 7.35],
+    ["Castro Verde – Almodôvar", 16.8, 1.8, 3.2, 4.1, 4.55],
+    ["Almodôvar – São Bartolomeu de Messines", 33.1, 3.6, 6.25, 8.05, 8.95],
+    ["São Bartolomeu de Messines – Paderne (A22)", 12.2, 1.3, 2.3, 2.95, 3.3]
+   ]
+  },
+  {
+   "estrada": "A3",
+   "codigo": "A3",
+   "lancos": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+   "sublancos": [
+    ["Maia – Santo Tirso", 12.8, 1.15, 2.05, 2.6, 2.9],
+    ["Santo Tirso – Famalicão", 5.4, 0.5, 0.85, 1.1, 1.25],
+    ["Famalicão – Cruz", 8.6, 0.75, 1.35, 1.7, 1.9],
+    ["Cruz – Braga Sul", 7.3, 0.8, 1.35, 1.75, 1.95],
+    ["Braga Sul – Braga Oeste", 4.5, 0.5, 0.85, 1.1, 1.2],
+    ["Braga Oeste – EN201", 19.9, 2.2, 3.8, 4.9, 5.45],
+    ["EN201 – Ponte de Lima Sul", 10.0, 1.1, 1.9, 2.45, 2.75],
+    ["Ponte de Lima Sul – Ponte de Lima Norte", 0.8, 0.1, 0.15, 0.2, 0.2],
+    ["Ponte de Lima Norte – EN303", 20.8, 2.25, 3.95, 5.05, 5.6],
+    ["EN303 – Valença", 8.0, 0.85, 1.5, 1.95, 2.15]
+   ]
+  },
+  {
+   "estrada": "A4",
+   "codigo": "A4",
+   "lancos": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+   "sublancos": [
+    ["Ermesinde – Valongo", 4.3, 0.4, 0.7, 0.9, 1.0],
+    ["Valongo – Campo", 5.0, 0.4, 0.65, 0.85, 0.95],
+    ["Campo – Baltar", 6.4, 0.65, 1.15, 1.5, 1.7],
+    ["Baltar – Paredes", 5.8, 0.5, 0.85, 1.1, 1.2],
+    ["Paredes – Guilhufe", 2.6, 0.3, 0.5, 0.65, 0.7],
+    ["Guilhufe – Penafiel", 2.2, 0.2, 0.35, 0.45, 0.5],
+    ["Penafiel – Castelões (A11)", 7.7, 0.75, 1.3, 1.7, 1.9],
+    ["Castelões (A11) – Geraldes", 14.3, 1.55, 2.75, 3.55, 3.9]
+   ]
+  },
+  {
+   "estrada": "A5",
+   "codigo": "A5",
+   "lancos": [[5], [4], [3], [2, 1, 0]],
+   "sublancos": [
+    ["Estádio Nacional – Oeiras", 3.5, 0.4, 0.75, 0.75, 0.75],
+    ["Oeiras – Carcavelos", 6.9, 0.7, 1.35, 1.35, 1.35],
+    ["Carcavelos – Estoril", 8.7, 0.9, 1.75, 1.75, 1.75],
+    ["Estoril – Cascais", 4.7, 0.5, 0.95, 0.95, 0.95]
+   ]
+  },
+  {
+   "estrada": "A6",
+   "codigo": "A6",
+   "lancos": [0, 1, 2, 3, 4, 5, 6],
+   "sublancos": [
+    ["A2/A13 – Vendas Novas", 19.5, 2.15, 3.75, 4.8, 5.35],
+    ["Vendas Novas – Montemor-o-Novo Poente", 18.7, 2.05, 3.6, 4.6, 5.15],
+    ["Montemor-o-Novo Poente – Montemor-o-Novo Nascente", 5.5, 0.65, 1.15, 1.45, 1.6],
+    ["Montemor-o-Novo Nascente – Évora Poente", 15.2, 1.65, 2.9, 3.7, 4.1],
+    ["Évora Poente – Évora Nascente", 16.0, 1.75, 3.05, 3.9, 4.35],
+    ["Évora Nascente – Estremoz", 29.8, 3.2, 5.65, 7.25, 8.05],
+    ["Estremoz – Borba", 12.0, 1.3, 2.25, 2.9, 3.25],
+    ["Borba – Elvas Poente", 22.1, 2.4, 4.2, 5.4, 5.95]
+   ]
+  },
+  {
+   "estrada": "A8",
+   "codigo": "A8",
+   "lancos": [26, 25, 24, 23, 22, 21, 20, 19],
+   "sublancos": [
+    ["CREL – Lousa", 7.8, 0.75, 1.35, 1.7, 1.9],
+    ["Lousa – Malveira", 2.4, 0.2, 0.35, 0.45, 0.5],
+    ["Malveira – Enxara", 7.9, 0.85, 1.5, 1.95, 2.15],
+    ["Enxara – Torres Vedras Sul", 9.5, 1.05, 1.8, 2.35, 2.6],
+    ["Torres Vedras Sul – Torres Vedras Norte", 5.9, 0.65, 1.1, 1.4, 1.6],
+    ["Torres Vedras Norte – Ramalhal", 2.2, 0.25, 0.4, 0.55, 0.6],
+    ["Ramalhal – Campelos", 9.5, 1.05, 1.8, 2.3, 2.6],
+    ["Campelos – Bombarral", 8.0, 0.85, 1.5, 1.95, 2.15]
+   ]
+  },
+  {
+   "estrada": "A8",
+   "codigo": "A8",
+   "lancos": [10, 9, 8, 7, 6, 5, 4, 3],
+   "sublancos": [
+    ["Caldas da Rainha (Zona Industrial) – Tornada", 3.5, 0.4, 0.65, 0.85, 0.95],
+    ["Tornada – Alfeizerão", 7.6, 0.8, 1.45, 1.85, 2.05],
+    ["Alfeizerão – Valado dos Frades", 12.1, 1.3, 2.3, 2.95, 3.25],
+    ["Valado dos Frades – Pataias", 7.0, 0.75, 1.35, 1.7, 1.9],
+    ["Pataias – Marinha Grande Sul", 9.5, 1.05, 1.8, 2.3, 2.55],
+    ["Marinha Grande Sul – A17", 3.1, 0.35, 0.6, 0.75, 0.85],
+    ["A17 – Marinha Grande Este", 1.3, 0.15, 0.25, 0.35, 0.35],
+    ["Marinha Grande Este – Leiria Sul", 4.3, 0.45, 0.8, 1.05, 1.15]
+   ]
+  },
+  {
+   "estrada": "A9",
+   "codigo": "A9",
+   "lancos": [7, 6, 5, 4, 3, 2, 1, 0],
+   "sublancos": [
+    ["Estádio Nacional (A5) – Queluz", 3.4, 0.35, 0.65, 0.85, 0.95],
+    ["Queluz – A16", 2.9, 0.3, 0.55, 0.7, 0.8],
+    ["A16 – Radial da Pontinha", 3.1, 0.35, 0.6, 0.75, 0.85],
+    ["Radial da Pontinha – Radial de Odivelas", 6.8, 0.75, 1.3, 1.7, 1.85],
+    ["Radial de Odivelas – A8", 3.5, 0.4, 0.65, 0.85, 0.95],
+    ["A8 – Bucelas (Zambujal)", 3.4, 0.35, 0.65, 0.85, 0.95],
+    ["Bucelas (Zambujal) – A10", 8.3, 0.9, 1.6, 2.05, 2.3],
+    ["A10 – Alverca", 3.0, 0.35, 0.6, 0.75, 0.8]
+   ]
+  },
+  {
+   "estrada": "A10",
+   "codigo": "A10",
+   "lancos": [3, 2, 1, 0],
+   "sublancos": [
+    ["A9 – Arruda dos Vinhos", 6.9, 0.75, 1.3, 1.65, 1.85],
+    ["Arruda dos Vinhos – Carregado (A1)", 11.0, 1.2, 2.05, 2.65, 2.95],
+    ["Carregado – Benavente", 14.5, 1.55, 2.7, 3.5, 3.85],
+    ["Benavente – A13", 7.4, 0.8, 1.4, 1.8, 2.0]
+   ]
+  },
+  {
+   "estrada": "A12",
+   "codigo": "A12",
+   "lancos": [2, 1, 0],
+   "sublancos": [
+    ["Montijo – Pinhal Novo", 10.2, 1.1, 1.95, 2.5, 2.75],
+    ["Pinhal Novo – A2", 9.4, 1.0, 1.8, 2.3, 2.55],
+    ["A2 – Setúbal", 5.2, 0.35, 0.65, 0.85, 0.95]
+   ]
+  },
+  {
+   "estrada": "A13",
+   "codigo": "A13",
+   "lancos": [4, 3, 2, 1, 0],
+   "sublancos": [
+    ["Almeirim – Salvaterra de Magos", 25.9, 2.75, 4.85, 6.2, 6.9],
+    ["Salvaterra de Magos – A10", 12.4, 1.3, 2.3, 3.0, 3.3],
+    ["A10 – Santo Estêvão", 10.9, 1.15, 2.05, 2.6, 2.9],
+    ["Santo Estêvão – Pegões", 19.3, 2.1, 3.65, 4.7, 5.2],
+    ["Pegões – Marateca", 10.2, 1.1, 1.95, 2.5, 2.75]
+   ]
+  },
+  {
+   "estrada": "A14",
+   "codigo": "A14",
+   "lancos": [4, 5, 6, 7],
+   "sublancos": [
+    ["Santa Eulália – Montemor-o-Velho", 4.8, 0.5, 0.9, 1.15, 1.3],
+    ["Montemor-o-Velho – EN335", 8.0, 0.85, 1.5, 1.95, 2.15],
+    ["EN335 – Ançã", 9.6, 1.05, 1.8, 2.35, 2.6],
+    ["Ançã – Coimbra Norte (A1)", 4.4, 0.5, 0.85, 1.05, 1.2]
+   ]
+  },
+  {
+   "estrada": "A15",
+   "codigo": "A15",
+   "lancos": [0, 1, 2, 3, 4, 5],
+   "sublancos": [
+    ["Arnóia – A-dos-Negros", 4.0, 0.45, 0.75, 0.95, 1.1],
+    ["A-dos-Negros – A-dos-Francos", 8.9, 0.95, 1.7, 2.15, 2.4],
+    ["A-dos-Francos – Rio Maior Oeste", 5.7, 0.6, 1.1, 1.4, 1.55],
+    ["Rio Maior Oeste – Rio Maior Este", 3.3, 0.35, 0.65, 0.8, 0.9],
+    ["Rio Maior Este – Malaqueijo", 7.5, 0.8, 1.4, 1.8, 2.0],
+    ["Malaqueijo – A1", 10.8, 1.15, 2.05, 2.6, 2.9]
+   ]
+  },
+  {
+   "estrada": "A17",
+   "codigo": "A17",
+   "lancos": [16, 15, 14, 13, 12, 11, 10, 9, 8, 7],
+   "sublancos": [
+    ["A8 – Leiria Norte", 10.3, 1.1, 1.95, 2.5, 2.8],
+    ["Leiria Norte – Monte Real", 4.5, 0.5, 0.85, 1.1, 1.2],
+    ["Monte Real – Monte Redondo", 5.3, 0.55, 1.0, 1.3, 1.45],
+    ["Monte Redondo – Guia", 6.6, 0.7, 1.25, 1.6, 1.8],
+    ["Guia – Louriçal (IC8)", 5.6, 0.6, 1.05, 1.35, 1.5],
+    ["Louriçal (IC8) – Marinha das Ondas", 6.5, 0.7, 1.25, 1.6, 1.75],
+    ["Marinha das Ondas – A14", 16.3, 1.75, 3.1, 3.95, 4.4],
+    ["A14 – Quiaios", 8.6, 0.95, 1.65, 2.1, 2.35],
+    ["Quiaios – Tocha", 14.3, 1.55, 2.7, 3.5, 3.85],
+    ["Tocha – Mira", 10.3, 1.1, 1.95, 2.5, 2.8]
+   ]
+  },
+  {
+   "estrada": "A21",
+   "codigo": "A21",
+   "lancos": [0, 1, 2, 3],
+   "sublancos": [
+    ["Ericeira – Mafra Oeste", 5.2, 0.55, 1.0, 1.25, 1.4],
+    ["Mafra Oeste – Mafra Este", 6.8, 0.75, 1.3, 1.65, 1.85],
+    ["Mafra Este – Malveira", 5.3, 0.55, 1.0, 1.3, 1.45],
+    ["Malveira – Venda do Pinheiro", 3.4, 0.35, 0.65, 0.85, 0.9]
+   ]
+  },
+  {
+   "estrada": "A32",
+   "codigo": "A32",
+   "lancos": [1, 0],
+   "sublancos": [
+    ["EN224 – EN227", 2.1, 0.2, 0.4, 0.5, 0.55],
+    ["EN227 – Feira/Mansores", 8.6, 0.9, 1.6, 2.05, 2.3],
+    ["Feira/Mansores – Gião/Louredo", 5.4, 0.6, 1.0, 1.3, 1.45],
+    ["Gião/Louredo – Canedo", 3.7, 0.4, 0.7, 0.9, 1.0],
+    ["Canedo – A41", 3.2, 0.35, 0.6, 0.75, 0.85],
+    ["A41 – Olival", 3.8, 0.4, 0.7, 0.9, 1.0],
+    ["Olival – A1", 5.8, 0.6, 1.1, 1.4, 1.55]
+   ]
+  },
+  {
+   "estrada": "A41",
+   "codigo": "A41",
+   "lancos": [1],
+   "sublancos": [
+    ["Argoncilhe – Sandim", 6.0, 0.65, 1.1, 1.45, 1.6],
+    ["Sandim – A32", 1.3, 0.15, 0.25, 0.3, 0.35],
+    ["A32 – Medas", 5.0, 0.55, 0.95, 1.2, 1.35],
+    ["Medas – A43", 3.0, 0.3, 0.55, 0.7, 0.8],
+    ["A43 – Aguiar de Sousa", 6.2, 0.65, 1.15, 1.5, 1.65],
+    ["Aguiar de Sousa – Zona Industrial de Campo", 3.4, 0.35, 0.65, 0.8, 0.9],
+    ["Zona Industrial de Campo – A4", 1.6, 0.15, 0.3, 0.4, 0.45],
+    ["A4 – Gandra", 3.9, 0.4, 0.75, 0.95, 1.05],
+    ["Gandra – A42", 2.4, 0.25, 0.45, 0.55, 0.65]
+   ]
+  },
+  {
+   "estrada": "A43",
+   "codigo": "A43",
+   "lancos": [1, 2],
+   "sublancos": [
+    ["Gondomar – Gens", 4.3, 0.45, 0.8, 1.05, 1.15],
+    ["Gens – A41", 3.6, 0.4, 0.65, 0.85, 0.95]
+   ]
+  },
+  {
+   "estrada": "Ponte Vasco da Gama",
+   "codigo": "PVG",
+   "lancos": [2],
+   "sublancos": [
+    ["Ponte Vasco da Gama, para Lisboa", 18.0, 3.4, 7.55, 11.1, 14.2]
+   ]
+  },
+  {
+   "estrada": "A2",
+   "codigo": "A2",
+   "lancos": [15],
+   "sublancos": [
+    ["Ponte 25 de Abril, para Lisboa", 6.0, 2.25, 4.85, 6.55, 8.45]
+   ]
+  }
+ ],
+ "sem_desenho": [
+  ["A1", "Ligação à Plataforma Logística de Lisboa Norte", 1.3, 0.15, 0.25, 0.3, 0.35],
+  ["A3", "Ligação Braga Sul – Celeirós", 2.2, 0.25, 0.4, 0.55, 0.6],
+  ["A8", "Marinha Grande Sul – Marinha Grande Este", 5.2, 0.55, 1.0, 1.25, 1.4],
+  ["A17", "A8 (vindo de norte) – Leiria Norte", 9.4, 1.0, 1.8, 2.3, 2.55],
+  ["A17", "Mira – fim da concessão", 4.4, 0.5, 0.85, 1.05, 1.2]
+ ],
+ "ip": [
+  {
+   "estrada": "A7",
+   "codigo": "A7",
+   "sublancos": [
+    [
+     "A28 – EN206",
+     [5]
+    ],
+    [
+     "EN206 – Famalicão",
+     [4]
+    ],
+    [
+     "Famalicão – A3",
+     [3]
+    ],
+    [
+     "A3 – Ceide",
+     [2]
+    ],
+    [
+     "Ceide – Selho",
+     [1]
+    ],
+    [
+     "Selho – Guimarães Sul",
+     [6]
+    ],
+    [
+     "Guimarães Sul – Fafe",
+     [7, 8]
+    ],
+    [
+     "Fafe – Basto",
+     [10]
+    ],
+    [
+     "Basto – Ribeira de Pena",
+     [11]
+    ],
+    [
+     "Ribeira de Pena – A24",
+     [12]
+    ]
+   ]
+  },
+  {
+   "estrada": "A11",
+   "codigo": "A11",
+   "sublancos": [
+    [
+     "Apúlia – EN205",
+     [12]
+    ],
+    [
+     "EN205 – Barcelos",
+     [11]
+    ],
+    [
+     "Barcelos – Braga Oeste",
+     [10]
+    ],
+    [
+     "Braga Oeste – Celeirós",
+     [9]
+    ],
+    [
+     "Celeirós – Guimarães Oeste",
+     [7]
+    ],
+    [
+     "Guimarães Oeste – Selho",
+     [8]
+    ],
+    [
+     "Calvos – Vizela – Felgueiras",
+     [0, 1]
+    ],
+    [
+     "Felgueiras – Lousada",
+     [2]
+    ],
+    [
+     "Lousada – EN15",
+     [3]
+    ],
+    [
+     "EN15 – Castelões (A4)",
+     [4]
+    ]
+   ]
+  },
+  {
+   "estrada": "A16",
+   "codigo": "A16",
+   "sublancos": [
+    [
+     "Linhó – Ranholas",
+     [9]
+    ],
+    [
+     "Sacotes – Telhal",
+     [13]
+    ],
+    [
+     "Idanha – CREL (A9)",
+     [17]
+    ]
+   ]
+  },
+  {
+   "estrada": "A17",
+   "codigo": "A17",
+   "sublancos": [
+    [
+     "Mira – Vagos",
+     [5, 4]
+    ],
+    [
+     "Vagos – Aveiro Sul",
+     [3, 2]
+    ],
+    [
+     "Aveiro Sul – Aveiro Nascente (A25)",
+     [1, 0]
+    ]
+   ]
+  },
+  {
+   "estrada": "A29",
+   "codigo": "A29",
+   "sublancos": [
+    [
+     "Angeja (A25) – Estarreja",
+     [0, 1]
+    ],
+    [
+     "Estarreja – Ovar",
+     [2]
+    ],
+    [
+     "Ovar – Maceda",
+     [3, 4]
+    ],
+    [
+     "Granja – A44",
+     [10, 11]
+    ]
+   ]
+  },
+  {
+   "estrada": "A4",
+   "codigo": "A4",
+   "sublancos": [
+    [
+     "Custóias – Via Norte",
+     [2]
+    ],
+    [
+     "Via Norte – Águas Santas (A3)",
+     [3, 4]
+    ]
+   ]
+  },
+  {
+   "estrada": "A41",
+   "codigo": "A41",
+   "sublancos": [
+    [
+     "Perafita – Aeroporto",
+     [11]
+    ],
+    [
+     "Aeroporto – EN13",
+     [10, 9]
+    ],
+    [
+     "EN13 – EN14",
+     [8]
+    ],
+    [
+     "EN14 – Maia (A3)",
+     [7, 6]
+    ],
+    [
+     "Maia (A3) – Alfena",
+     [5]
+    ],
+    [
+     "Alfena – Ermida",
+     [4, 3]
+    ],
+    [
+     "Ermida – A42",
+     [2]
+    ]
+   ]
+  },
+  {
+   "estrada": "A42",
+   "codigo": "A42",
+   "sublancos": [
+    [
+     "A41 – Paços de Ferreira Oeste",
+     [7, 6]
+    ],
+    [
+     "Paços de Ferreira Oeste – EN106 Sul",
+     [5, 4]
+    ],
+    [
+     "EN106 Sul – Lousada (A11)",
+     [3, 2]
+    ]
+   ]
+  },
+  {
+   "estrada": "A28",
+   "codigo": "A28",
+   "sublancos": [
+    [
+     "A41 – EN104",
+     [9, 10, 11]
+    ],
+    [
+     "Vila do Conde – Apúlia",
+     [13, 14, 15]
+    ]
+   ]
+  },
+  {
+   "estrada": "A8",
+   "codigo": "A8",
+   "sublancos": [
+    [
+     "A19 – Cortes",
+     [2]
+    ],
+    [
+     "Cortes – Pousos",
+     [1]
+    ]
+   ]
+  },
+  {
+   "estrada": "A19",
+   "codigo": "A19",
+   "sublancos": [
+    [
+     "São Jorge – Batalha",
+     [0]
+    ],
+    [
+     "Batalha – A8",
+     [1, 2]
+    ]
+   ]
+  },
+  {
+   "estrada": "A33",
+   "codigo": "A33",
+   "sublancos": [
+    [
+     "Casas Velhas – Belverde",
+     [14, 13, 12, 11, 10]
+    ],
+    [
+     "Belverde – Coina (EN10)",
+     [9, 8]
+    ],
+    [
+     "Coina (EN10) – Penalva",
+     [7]
+    ]
+   ]
+  }
+ ]
+}

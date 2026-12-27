@@ -193,7 +193,7 @@ export function areas(): Area[] {
         ] },
         { titulo: "Serviços próximos", itens: [
           { href: "/hospitais", nome: "Hospitais do SNS", icone: "hospitais", resumo: "Mapa dos hospitais, distância ao local onde está e indicadores de cada hospital." },
-          { href: "/transportes", nome: "Transportes públicos", icone: "transportes", resumo: "Metro e autocarros de Lisboa e do Porto, com o percurso entre dois pontos." },
+          { href: "/transportes", nome: "Mapa dos transportes", icone: "transportes", resumo: "Comboios, metro, estradas, portagens e aeroportos de todo o país." },
           { href: "/combustiveis", nome: "Combustíveis", icone: "combustiveis", resumo: "Preço em cada posto de abastecimento e os mais baratos em cada concelho." },
           { href: "/servicos-publicos", nome: "Lojas e Espaços Cidadão", icone: "servicos", resumo: "Morada, horário e serviços de cada Loja do Cidadão e Espaço Cidadão." },
         ] },

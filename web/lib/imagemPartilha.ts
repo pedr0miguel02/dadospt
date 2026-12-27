@@ -16,6 +16,7 @@ import type { CartaoPartilha, ItemBarra, ItemNumero, PartidoHemiciclo, Visual } 
 import { c, desenharImagem, letra, partir, retanguloRedondo, type LinhaImagem } from "./imagemGrafico";
 import { comMoldura } from "./imagemRanking";
 import { numero } from "./formato";
+import { descodificarTraco } from "./transportesTipos";
 import { fimDe, inicio } from "./periodos";
 import TAMANHOS from "./simbolosPartidos.json";
 
@@ -1384,58 +1385,33 @@ function pecaFaixas(v: Extract<Visual, { tipo: "faixas" }>): Peca {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Redes de transporte: as linhas com as suas cores, lado a lado, cada rede na sua caixa
+// O mapa dos transportes: estradas, comboios e aeroportos, com os números à direita
 
-function pecaRede(v: Extract<Visual, { tipo: "rede" }>): Peca {
-  const altura = 560;
+const AVIAO = "M0-10c1 0 1.7 1.3 1.7 3v3.3L10 1.8v2.4L1.7 1.7v4.1L4.3 7.900v1.700L0 8.300l-4.300 1.300V7.900l2.600-2.100V1.700L-10 4.200V1.800l8.300-5.500V-7c0-1.700.700-3 1.700-3z";
+
+function pecaRotas(v: Extract<Visual, { tipo: "rotas" }>): Peca {
+  const altura = 760, k = (altura - 44) / v.altura, wMapa = v.largura * k;
   return {
     altura,
     desenhar: (ctx, p) => {
-      const n = v.redes.length;
-      const wCaixa = (p.w - 2 * DENTRO - (n - 1) * 28) / n;
-      v.redes.forEach((r, i) => {
-        const bx = p.x + DENTRO + i * (wCaixa + 28);
-        const by = p.y + 22;
-        letra(ctx, 750, 19);
-        ctx.fillStyle = c("--tinta");
-        ctx.fillText(r.nome, bx, by + 18);
-        if (r.detalhe) {
-          letra(ctx, 400, 15);
-          ctx.fillStyle = c("--tinta-3");
-          ctx.fillText(partir(ctx, r.detalhe, wCaixa, 1)[0], bx, by + 40);
-        }
-        const pts = [...r.linhas.flatMap((l) => l.tracos.flat()), ...r.estacoes];
-        if (!pts.length) return;
-        const x0 = Math.min(...pts.map((q) => q[0])), x1 = Math.max(...pts.map((q) => q[0]));
-        const y0 = Math.min(...pts.map((q) => q[1])), y1 = Math.max(...pts.map((q) => q[1]));
-        const area = { x: bx + 10, y: by + 62, w: wCaixa - 20, h: altura - 62 - 44 };
-        const k = Math.min(area.w / (x1 - x0 || 1), area.h / (y1 - y0 || 1));
-        const ox = area.x + (area.w - (x1 - x0) * k) / 2, oy = area.y + (area.h - (y1 - y0) * k) / 2;
-        const X = (x: number) => ox + (x - x0) * k, Y = (y: number) => oy + (y - y0) * k;
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-        for (const l of r.linhas) {
-          // Uma orla escura por baixo das linhas claras (o amarelo), para se verem no fundo claro
-          for (const fase of [0, 1]) {
-            ctx.strokeStyle = fase === 0 ? (luminancia(l.cor) > 0.42 ? "rgba(24, 32, 43, 0.55)" : "rgba(255, 255, 255, 0)") : l.cor;
-            ctx.lineWidth = fase === 0 ? 8 : 5.5;
-            for (const t of l.tracos) {
-              ctx.beginPath();
-              t.forEach(([x, y], j) => (j ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
-              ctx.stroke();
-            }
-          }
-        }
-        for (const [x, y] of r.estacoes) {
-          ctx.beginPath();
-          ctx.arc(X(x), Y(y), 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = "#ffffff";
-          ctx.fill();
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = c("--tinta");
-          ctx.stroke();
-        }
+      const ox = p.x + DENTRO, oy = p.y + 22, caminho = (s: string, fechar = false) => { const t = descodificarTraco(s), d = new Path2D(); for (let i = 0; i < t.length; i += 2) d[i ? "lineTo" : "moveTo"](ox + t[i] * k, oy + t[i + 1] * k); if (fechar) d.closePath(); return d; };
+      ctx.save(); ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#7fa3d6"; ctx.lineWidth = 1.2;
+      for (const t of v.terra) { const d = caminho(t, true); ctx.fill(d); ctx.stroke(d); }
+      ctx.lineWidth = 1; for (const [x, y, l, a] of v.molduras) { retanguloRedondo(ctx, ox + x * k, oy + y * k, l * k, a * k, 6); ctx.stroke(); }
+      for (const x of v.camadas) { ctx.strokeStyle = x.cor; ctx.lineWidth = x.grossura; for (const t of x.tracos) ctx.stroke(caminho(t)); }
+      const aviao = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = "#0a1626"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#ffffff"; ctx.stroke(); ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.scale(r / 14.5, r / 14.5); ctx.fillStyle = "#ffffff"; ctx.fill(new Path2D(AVIAO)); ctx.restore(); };
+      for (const [x, y, r] of v.avioes) aviao(ox + x * k, oy + y * k, r);
+      const xn = ox + wMapa + 40, passo = (altura - 60) / v.numeros.length, wn = p.x + p.w - DENTRO - xn - 62;
+      v.numeros.forEach((n, i) => {
+        const y = oy + 8 + i * passo + passo / 2, m = xn + 22;
+        ctx.fillStyle = n.cor; ctx.strokeStyle = n.cor;
+        if (n.forma === "aviao") aviao(m, y - 6, 20);
+        else { ctx.lineCap = "round"; ctx.lineWidth = n.forma === "linha" ? 6 : 14; ctx.beginPath(); ctx.moveTo(m - 16, y + 6); ctx.lineTo(m + 16, y - 18); ctx.stroke(); if (n.forma !== "linha") { ctx.strokeStyle = n.forma === "portagem" ? "#ffb61f" : "#ffffff"; ctx.lineWidth = n.forma === "portagem" ? 5 : 2; if (n.forma === "estrada") ctx.setLineDash([6, 7]); ctx.stroke(); ctx.setLineDash([]); } }
+        letra(ctx, 760, 40); ctx.fillStyle = c("--tinta"); ctx.fillText(n.valor, xn + 62, y);
+        letra(ctx, 450, 19); ctx.fillStyle = c("--tinta-2"); partir(ctx, n.rotulo, wn, 2).forEach((l, q) => ctx.fillText(l, xn + 62, y + 28 + q * 24));
       });
+      ctx.restore();
     },
   };
 }
@@ -1453,7 +1429,7 @@ async function peca(v: Visual): Promise<Peca> {
     case "lista": return pecaLista(v);
     case "resultado": return pecaResultado(v);
     case "faixas": return pecaFaixas(v);
-    case "rede": return pecaRede(v);
+    case "rotas": return pecaRotas(v);
     case "manchete": return pecaManchete(v);
     case "fatias": return pecaFatias(v);
     case "calendario": return pecaCalendario(v);

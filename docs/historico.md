@@ -18,6 +18,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 27 de dezembro de 2026: mapa dos transportes de todo o país
+
+- **`/transportes`** passou a ser um só mapa de Portugal (canvas), com comboio, metro, todas as estradas (autoestradas, IP, IC, nacionais e regionais), troços com portagem e aeroportos. Saíram os autocarros, o
+  caminho entre dois pontos e os locais de interesse. Por decisão do autor, **não há radares**.
+- **Dados pesados** (`web/scripts/preparar-redes-transportes.py`, `preparar-portagens.py`; todos os domingos em `mapas.yml`, só se a Infraestruturas de Portugal publicar ficheiros novos) →
+  `data/transportes/{mapa-portugal,estradas,estradas-detalhe,ferrovia,portagens}.json`. Unidades de 10 m em PT‑TM06; as ilhas em molduras com escala própria.
+- **Estradas inteiras** (`Rede` e `percursos()` no guião): o ficheiro da IP parte cada estrada por números. A EN125 é um terço EN125 e dois terços ER125; a EN2 é também ER2 e IP3. A extensão é a do caminho
+  entre as duas pontas, seguindo os troços com o número da estrada (roadnumber e road1 a road4). **Só se indica quando pelo menos 95 % desse caminho tem o número**; as outras dizem «não contínua», sem quilómetros.
+  A EN2 usa os 738 km publicados pelo Governo. Um troço com número de IC ou IP e também de EN ou ER conta como EN ou ER: o itinerário ainda não está construído ali (o IMT só conta 701 km de IC com uma faixa).
+- **Extensões oficiais** em `catalogo/extensoes-oficiais.json`: ferrovia do Diretório da Rede, metro dos relatórios da AMT (o GTFS do Metro do Porto dava 20,6 km às linhas A e F, que têm 15,6 e 16,4).
+- **Horários** (`pipeline/pipeline/comboios.py`, `redes_transportes.py`, `aeroportos.py`, recolhas extra diárias): CP e Fertagus, dois metros e Eurostat. Os comboios andam no mapa segundo o horário, sem atrasos.
+- **À mão, em janeiro**: portagens (`catalogo/portagens.json`) e tráfego (`catalogo/trafego-autoestradas.json`), com aviso em `atualizacoes-manuais.json`.
+- Testes: `web/testes/transportes.test.mjs` (extensões conhecidas, desenho contra extensão, total do IMT), `test_comboios.py`, `test_aeroportos_transportes.py`, `test_redes_transportes.py`.
+
 ## 26 de dezembro de 2026: comunicação social (quatro páginas com dados da ERC)
 
 - Novo grupo **«Comunicação social»** na Política, todo com dados da Entidade Reguladora para a Comunicação Social (ERC). Nenhuma página faz médias, previsões ou juízos: mostram o que a ERC publica.

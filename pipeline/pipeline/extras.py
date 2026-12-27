@@ -42,8 +42,9 @@ RECOLHAS = {
     "observacoes": "O tempo medido nas estações (IPMA)",
     "desemprego_registado": "Desemprego registado por concelho (IEFP)",
     "praias": "Praias com Bandeira Azul (Turismo de Portugal)",
-    "carris_metropolitana": "Rede da Carris Metropolitana: linhas, traçados e paragens (GTFS da TML)",
-    "redes_transportes": "Metro de Lisboa, Metro do Porto e STCP: linhas, traçados, paragens e percursos (GTFS)",
+    "redes_transportes": "Metro de Lisboa e Metro do Porto: linhas, traçados, estações e horário (GTFS)",
+    "comboios": "Horário dos comboios da CP e da Fertagus (GTFS)",
+    "aeroportos": "Passageiros, voos e carga de cada aeroporto (Eurostat)",
     "subvencoes": "Subvenções e benefícios públicos (Inspeção-Geral de Finanças)",
     "beneficios_fiscais": "Benefícios fiscais das pessoas coletivas (Autoridade Tributária)",
     "emissoes": "Emissões das instalações no comércio europeu de licenças (Comissão Europeia, APA)",
@@ -102,7 +103,6 @@ RECOLHAS = {
     "bombeiros": "Bombeiros: quantos são, serviços e contas (INE)",
     "habitos_saude": "Hábitos de saúde (INE, Inquérito Nacional de Saúde)",
     "cultura": "Museus, espetáculos, livros e jornais (INE)",
-    "lugares": "Lugares conhecidos para o mapa dos transportes: estádios, museus, hospitais, estações (Wikidata, CC0)",
 }
 
 
