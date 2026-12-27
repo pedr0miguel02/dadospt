@@ -411,11 +411,12 @@ button, input, select { font: inherit; color: inherit; }
 @media (min-width: 1480px) { .botao-procurar { min-width: 168px; } .botao-procurar kbd { margin-left: auto; } }
 
 /* Procura */
-.procura { border: 0; padding: 0; background: transparent; width: min(660px, calc(100vw - 24px)); margin-top: 10vh; color: var(--tinta); }
+.procura { border: 0; padding: 0; overflow: visible; background: transparent; width: min(660px, calc(100vw - 24px)); margin-top: 10vh; color: var(--tinta); }
 .procura::backdrop { background: rgba(10, 14, 18, 0.5); backdrop-filter: blur(3px); }
 .procura-caixa { background: var(--superficie); border: 1px solid var(--borda); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55); }
 .procura-campo { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--linha); color: var(--tinta-3); }
 .procura input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 18px 0; font-size: 1.15rem; color: var(--tinta); outline: none; }
+.procura-fechar { flex: none; display: grid; place-items: center; min-width: 36px; height: 36px; margin-right: -6px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--tinta-2); cursor: pointer; } .procura-fechar svg { display: none; } @media (pointer: coarse) { .procura-fechar kbd { display: none; } .procura-fechar svg { display: block; } }
 .procura-inicio { padding: 16px 20px 18px; display: grid; gap: 10px; }
 .procura-inicio > p { font-size: 0.8rem; color: var(--tinta-3); }
 .procura-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; }

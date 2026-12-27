@@ -199,7 +199,10 @@ export function Procurar() {
               aria-controls="procura-lista"
               aria-activedescendant={resultados[sel] ? `procura-${sel}` : undefined}
             />
-            <kbd className="procura-esc" aria-hidden="true">Esc</kbd>
+            <button type="button" className="procura-fechar" aria-label="Fechar a procura" onClick={() => setAberto(false)}>
+              <kbd className="procura-esc" aria-hidden="true">Esc</kbd>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+            </button>
           </div>
           {!indice ? (
             <p className="procura-vazio" role="status">{falhou ? "Não foi possível carregar a procura. Verifique a ligação à Internet e tente novamente." : "A carregar…"}</p>

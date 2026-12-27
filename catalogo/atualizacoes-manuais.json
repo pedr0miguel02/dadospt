@@ -93,6 +93,13 @@
    "periodicidade": "trimestral, dois a três meses depois do fim do trimestre"
   },
   {
+   "rever": "2027-03-31",
+   "que": "Canais de televisão que deixaram de emitir e continuam na lista de registos ativos da ERC (hoje, os do Conta Lá); quando a ERC os retirar, apagar a exceção",
+   "onde": "pipeline/pipeline/donos_media.py (SEM_EMISSAO)",
+   "fonte": "ERC, listas de registos ativos",
+   "periodicidade": "semestral"
+  },
+  {
    "rever": "2027-04-15",
    "que": "Tempos de espera medidos pelo regulador: 2.º semestre de 2026",
    "onde": "web/lib/espera.ts",
@@ -126,6 +133,13 @@
    "onde": "web/app/onu/page.tsx, web/app/nato/page.tsx",
    "fonte": "Ministério dos Negócios Estrangeiros",
    "periodicidade": "quando mudarem; confirmar uma vez por ano"
+  },
+  {
+   "rever": "2027-06-30",
+   "que": "Metro e ferrovia: ver se abriram linhas ou troços novos e se mudaram as extensões oficiais",
+   "onde": "catalogo/extensoes-oficiais.json, catalogo/ferrovia-trocos.json",
+   "fonte": "Autoridade da Mobilidade e dos Transportes e Infraestruturas de Portugal",
+   "periodicidade": "anual, e quando abrir uma linha"
   },
   {
    "rever": "2027-07-01",
@@ -191,7 +205,7 @@
    "periodicidade": "de dois em dois anos, depois de cada edição dos Jogos"
   },
   {
-   "rever": "2028-09-24",
+   "rever": "2028-09-25",
    "que": "Secretário-geral da NATO (fim do mandato)",
    "onde": "web/lib/nato.ts",
    "fonte": "NATO",
@@ -219,7 +233,7 @@
    "periodicidade": "de cinco em cinco anos"
   },
   {
-   "rever": "2030-09-01",
+   "rever": "2030-09-10",
    "que": "PISA: resultados dos testes de 2029",
    "onde": "pipeline/pipeline/pisa.py (python -m pipeline.pisa)",
    "fonte": "OCDE",
