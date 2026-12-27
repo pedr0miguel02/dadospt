@@ -46,6 +46,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
     { href: "/simuladores/conta-da-luz", nome: "Fatura da eletricidade" },
     { href: "/centrais-eletricas", nome: "Centrais elétricas" },
     { href: "/minas", nome: "Minas e pedreiras" },
+    { href: "/ocupacao-do-solo", nome: "Ocupação do solo" },
     { href: "/areas-protegidas", nome: "Áreas protegidas" },
     { href: "/relevo", nome: "Relevo" },
     { href: "/geologia", nome: "Geologia" },

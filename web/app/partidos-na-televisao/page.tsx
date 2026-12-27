@@ -66,7 +66,7 @@ export default function PaginaPartidosTv() {
         </section>
         <section className="ptv-seccao" aria-labelledby="ptv-frases"><TituloSeccao id="ptv-frases" fonte="ERC">Principais resultados</TituloSeccao><Analise itens={analiseTv(d)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fonte: <a href={d.pagina}>ERC</a>, relatórios do pluralismo político‑partidário de {anos.map((a, k) => <span key={a}>{k ? (k === anos.length - 1 ? " e " : ", ") : ""}<a href={d.relatorios[a]}>{a}</a></span>)} e da cobertura jornalística das eleições legislativas de 2025 e presidenciais de 2026. Ver também <Link href="/sondagens">Sondagens</Link>, <Link href="/comunicacao-social">Comunicação social</Link> e <Link href="/parlamento">Parlamento</Link>.
+          Fonte: <a href={d.pagina}>ERC</a>, relatórios do pluralismo político‑partidário de {anos.map((a, k) => <span key={a}>{k ? (k === anos.length - 1 ? " e " : ", ") : ""}<a href={d.relatorios[a]}>{a}</a></span>)} e da cobertura jornalística das eleições legislativas de 2025 e presidenciais de 2026. Ver também <Link href="/contas-dos-partidos">Contas dos partidos</Link>, <Link href="/sondagens">Sondagens</Link>, <Link href="/comunicacao-social">Comunicação social</Link> e <Link href="/parlamento">Parlamento</Link>.
         </p>
       </div>
     </Pagina>

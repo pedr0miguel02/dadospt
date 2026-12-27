@@ -114,6 +114,13 @@
    "periodicidade": "de dois anos e meio em dois anos e meio"
   },
   {
+   "rever": "2027-06-15",
+   "que": "Contas dos partidos de 2026 e versões corrigidas das anteriores (ver docs/contas-dos-partidos.md); repetir em setembro e em dezembro, porque alguns partidos entregam mais tarde",
+   "onde": "data/temas/contas-partidos.json",
+   "fonte": "Entidade das Contas e Financiamentos Políticos",
+   "periodicidade": "anual, a partir de junho"
+  },
+  {
    "rever": "2027-06-30",
    "que": "Embaixadores de Portugal na ONU e na NATO (o texto indica o nome de cada um)",
    "onde": "web/app/onu/page.tsx, web/app/nato/page.tsx",
@@ -154,6 +161,13 @@
    "onde": "data/temas/partidos-tv.json (anos, entrevistas e relatorios)",
    "fonte": "ERC, relatório do pluralismo político-partidário",
    "periodicidade": "anual, entre outubro e dezembro do ano seguinte"
+  },
+  {
+   "rever": "2027-11-15",
+   "que": "Carta de Uso e Ocupação do Solo: ver se há uma edição nova e, se houver, juntar o ano em SERIES e correr o script",
+   "onde": "web/scripts/preparar-ocupacao-solo.py",
+   "fonte": "Direção-Geral do Território",
+   "periodicidade": "de anos a anos"
   },
   {
    "rever": "2027-12-10",

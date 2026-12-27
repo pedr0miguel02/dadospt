@@ -18,6 +18,17 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 27 de dezembro de 2026: contas dos partidos, ocupação do solo, médico de família e transplantes
+
+- **`/contas-dos-partidos`** (página nova): rendimentos por origem, gastos, resultado, ativo e passivo dos 31 partidos com registo na Entidade das Contas entre 2015 e 2025. `data/temas/contas-partidos.json`
+  foi transcrito dos 234 PDF, com as regras em `docs/contas-dos-partidos.md` e as somas conferidas em `test_contas_partidos.py`. Quando um partido corrige um ano nas contas do seguinte, a página mostra
+  os dois valores. Mesmo tratamento e ordem por valor ou alfabética para todos. **Atualização à mão, uma vez por ano, a partir de junho.**
+- **`/ocupacao-do-solo`** (página nova): Carta de Uso e Ocupação do Solo da DGT. `web/scripts/preparar-ocupacao-solo.py` passa cada edição a uma grelha de 20 m, confere as áreas com as da DGT, cruza com os
+  concelhos e grava `data/ocupacao-solo.json` e `web/public/solo/` (país a 240 m, concelhos a 60 m; o tom de cinzento é a classe, e as cores são postas no navegador). As duas séries (1995 a 2018 e 2018 a
+  2025) têm regras diferentes e **nunca se comparam entre si**. A edição de 2023 fica de fora porque só se compara com outra versão de 2018. Só Portugal continental. À mão, quando sair uma edição nova.
+- **Médico de família** (`medico_familia.py`), secção de `/listas-de-espera`, e **transplantes** (`transplantes.py`), secção de `/internamentos`: recolhas automáticas do Portal da Transparência do SNS. Os
+  valores do médico de família mudaram de regras em julho de 2026 e o gráfico marca esse corte.
+
 ## 27 de dezembro de 2026: mapa dos transportes de todo o país
 
 - **`/transportes`** passou a ser um só mapa de Portugal (canvas), com comboio, metro, todas as estradas (autoestradas, IP, IC, nacionais e regionais), troços com portagem e aeroportos. Saíram os autocarros, o

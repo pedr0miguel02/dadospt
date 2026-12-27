@@ -5,7 +5,7 @@ const T = TAMANHOS as unknown as Record<string, [number, number]>;
 /** A sigla usada nas páginas -> os símbolos: uma coligação leva os dos seus partidos. */
 const SIMBOLOS: Record<string, string[]> = {
   AD: ["psd", "cds"], PSD: ["psd"], "CDS-PP": ["cds"], CH: ["ch"], PS: ["ps"], IL: ["il"], L: ["livre"], PCP: ["pcp"], CDU: ["pcp", "pev"], BE: ["be"], PAN: ["pan"], JPP: ["jpp"],
-  ADN: ["adn"], MPT: ["mpt"], "Nova Direita": ["nd"], "Nós, Cidadãos!": ["nc"], "PCTP/MRPP": ["pctp"], PLS: ["pls"], PPM: ["ppm"], PTP: ["ptp"], RIR: ["rir"], Volt: ["volt"],
+  ADN: ["adn"], MPT: ["mpt"], "Nova Direita": ["nd"], "Nós, Cidadãos!": ["nc"], "PCTP/MRPP": ["pctp"], PLS: ["pls"], PPM: ["ppm"], PTP: ["ptp"], RIR: ["rir"], Volt: ["volt"], PEV: ["pev"], MAS: ["mas"], ND: ["nd"], NC: ["nc"], "(A)TUA": ["atua"],
 };
 
 export const temSimbolo = (sigla: string) => SIMBOLOS[sigla] !== undefined;

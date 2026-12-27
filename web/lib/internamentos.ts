@@ -7,12 +7,19 @@ import path from "node:path";
 import type { Achado } from "@/components/Analise";
 
 import { type DadosInternamentos, MESES_LONGOS, MOTIVO, porDia, somar } from "./internamentosTipos";
+import { anosTransplantes, type DadosTransplantes, somaDe } from "./transplantes";
 
 let cache: DadosInternamentos | null | undefined;
 export function dadosInternamentos(): DadosInternamentos | null {
   if (cache !== undefined) return cache;
   const f = path.join(process.cwd(), "..", "data", "temas", "internamentos.json");
   return (cache = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosInternamentos) : null);
+}
+
+let tr: DadosTransplantes | null | undefined;
+export function dadosTransplantes(): DadosTransplantes | null {
+  if (tr === undefined) { const f = path.join(process.cwd(), "..", "data", "temas", "transplantes.json"); tr = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosTransplantes) : null; }
+  return tr;
 }
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -37,4 +44,9 @@ export function analiseInternamentos(d: DadosInternamentos): Achado[] {
   const q = ((t[3] - t0[3]) / t0[3]) * 100;
   out.push({ destaque: `${q > 0 ? "+" : "−"}${n1(Math.abs(q))} %`, texto: `Os **episódios de ambulatório** passaram de ${n0(t0[3])} em ${antes} para ${n0(t[3])} em ${ano}. ${l[k(7)][3] ? `Nas doenças dos olhos, ${n1((l[k(7)][3] / (l[k(7)][0] + l[k(7)][3])) * 100)} % dos episódios são tratados sem internamento.` : ""}` });
   return out;
+}
+
+export function analiseTransplantes(d: DadosTransplantes): Achado[] {
+  const l = anosTransplantes(d).filter((a) => a.t === 4), u = l[l.length - 1], p = l[l.length - 2], t = somaDe(u.feitos), r = d.orgaos.indexOf("Rim");
+  return [{ destaque: n0(t), texto: `Órgãos transplantados em Portugal em ${u.a}. Em ${p.a} foram ${n0(somaDe(p.feitos))}. O **rim** é o órgão mais transplantado: ${n0(u.feitos[r])} em ${u.a}, ${n1((u.feitos[r] / t) * 100)} % do total.` }];
 }

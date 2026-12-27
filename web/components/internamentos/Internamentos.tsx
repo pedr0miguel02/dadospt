@@ -22,7 +22,7 @@ const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, 
 const pct = (v: number) => (v > 0 && v < 0.05 ? "< 0,1 %" : `${n1(v)} %`);
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 
-export function Internamentos({ d, frases }: { d: DadosInternamentos; frases: React.ReactNode }) {
+export function Internamentos({ d, transplantes, frases }: { d: DadosInternamentos; transplantes?: React.ReactNode; frases: React.ReactNode }) {
   const [ano, setAno] = useState(d.anos[d.anos.length - 1]);
   const [quem, setQuem] = useState<Quem>("T");
   const [idade, setIdade] = useState<number | null>(null);
@@ -44,6 +44,7 @@ export function Internamentos({ d, frases }: { d: DadosInternamentos; frases: Re
       <Motivo d={d} ano={ano} motivo={motivo} linhas={linhas} de={de} />
       <Calendario d={d} ano={ano} motivo={motivo} aoEscolher={setMotivo} />
       <Hospitais d={d} ano={ano} />
+      {transplantes}
       {frases}
     </div>
   );

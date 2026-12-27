@@ -7,11 +7,26 @@ import path from "node:path";
 import type { Achado } from "@/components/Analise";
 
 import { type DadosEspera, ERS, mesLongo, nomeULS, num, pct } from "./espera";
+import { type DadosMF, juntar, nomeMF, semMedico } from "./medicoFamilia";
 
 let d: DadosEspera | null | undefined;
 export function dadosEspera(): DadosEspera | null {
   if (d === undefined) { const f = path.join(process.cwd(), "..", "data", "temas", "espera.json"); d = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosEspera) : null; }
   return d;
+}
+
+let mf: DadosMF | null | undefined;
+export function dadosMedicoFamilia(): DadosMF | null {
+  if (mf === undefined) { const f = path.join(process.cwd(), "..", "data", "temas", "medico-familia.json"); mf = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosMF) : null; }
+  return mf;
+}
+
+export function analiseMedicoFamilia(m: DadosMF): Achado[] {
+  const i = m.depois.meses.length - 1, t = juntar(m.depois, i, "todas"), l = m.uls.map((u) => ({ u, p: semMedico(juntar(u, i, "todas")) })).sort((a, b) => b.p - a.p), a = l[0], b = l[l.length - 1];
+  return [
+    { destaque: num(t[2]), texto: `Utentes sem médico de família em Portugal continental em ${mesLongo(m.depois.meses[i])}, ${pct(semMedico(t), 1)} dos que têm direito a médico.` },
+    { destaque: pct(a.p, 1), texto: `Percentagem de utentes sem médico de família na ${nomeMF(a.u.n)}, a mais alta do continente. A mais baixa é a da ${nomeMF(b.u.n)}, com ${pct(b.p, 2)}.` },
+  ];
 }
 
 export function analiseEspera(e: DadosEspera): Achado[] {
