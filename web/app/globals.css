@@ -31,6 +31,8 @@
   --grelha: #e9eef5;
   --azulejo: #1764f2;
   --azulejo-fundo: #dce8fe;
+  /* O azul do texto por cima de fundos azuis claros: contraste acima de 4,5 */
+  --azulejo-texto: #1158de;
   --marca: #0a1626;
   --basalto: #0b1a30;
   --calcario: #eef3f9;
@@ -82,7 +84,7 @@
     --linha: #223047;
     --grelha: #18243a;
     --azulejo: #7fb0ff;
-    --azulejo-fundo: #16294a;
+    --azulejo-fundo: #16294a; --azulejo-texto: #7fb0ff;
     --marca: #f1f5fa;
     --basalto: #050a12;
     --calcario: #121d2c;
@@ -124,7 +126,7 @@
   --linha: #223047;
   --grelha: #18243a;
   --azulejo: #7fb0ff;
-  --azulejo-fundo: #16294a;
+  --azulejo-fundo: #16294a; --azulejo-texto: #7fb0ff;
   --marca: #f1f5fa;
   --basalto: #050a12;
   --calcario: #121d2c;
@@ -1656,8 +1658,8 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: calc(0.35em - 8px); }
 .variacao-valor { font-weight: 570; font-variant-numeric: tabular-nums; }
 .variacao-texto { color: var(--tinta-2); }
 .variacao-juizo { font-size: 0.8rem; padding: 1px 9px 2px; border-radius: 999px; background: color-mix(in srgb, currentColor 9%, transparent); line-height: 1.5; font-weight: 540; }
-.variacao-melhorou .variacao-seta, .variacao-melhorou .variacao-juizo { color: var(--melhoria); }
-.variacao-piorou .variacao-seta, .variacao-piorou .variacao-juizo { color: var(--agravamento); }
+.variacao-melhorou .variacao-seta { color: var(--melhoria); } .variacao-melhorou .variacao-juizo { color: color-mix(in srgb, var(--melhoria) 86%, var(--tinta)); }
+.variacao-piorou .variacao-seta { color: var(--agravamento); } .variacao-piorou .variacao-juizo { color: color-mix(in srgb, var(--agravamento) 82%, var(--tinta)); }
 .variacao-estavel .variacao-juizo, .variacao-neutra .variacao-seta { color: var(--tinta-2); }
 .variacao .variacao-quebra { color: var(--tinta-2); border-style: dashed; }
 

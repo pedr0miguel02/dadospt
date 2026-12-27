@@ -40,17 +40,23 @@ export default function Termos() {
           </p>
           <p>
             O Lusómetro não tem qualquer ligação às entidades cujos dados apresenta nem representa a posição de nenhuma delas.
-            Os nomes, os símbolos dos partidos, os logótipos dos canais de televisão e os brasões dos municípios pertencem aos respetivos titulares e servem apenas
-            para identificar a quem os dados dizem respeito. As contribuições voluntárias, através do botão &ldquo;Oferecer um café&rdquo;, não dão acesso a nada nem
-            influenciam o conteúdo do site.
+            Os nomes, os símbolos dos partidos, os logótipos das empresas do Estado e os brasões dos municípios pertencem aos respetivos titulares e servem apenas
+            para identificar a quem os dados dizem respeito.
+          </p>
+          <p>
+            O site não vende nada, não tem subscrições e não cobra por nenhuma funcionalidade. As contribuições voluntárias, através do botão
+            &ldquo;Oferecer um café&rdquo;, são feitas na página do Lusómetro no Buy Me a Coffee, que trata do pagamento nos termos das suas
+            próprias condições. São donativos: não compram nenhum produto nem serviço, não dão acesso a nada e não influenciam o conteúdo do
+            site. Quem contribuir por engano pode pedir a devolução através do contacto do ponto 9.
           </p>
         </section>
 
         <section>
           <h2>2. Natureza da informação</h2>
           <p>
-            Os valores são recolhidos automaticamente das fontes oficiais e apresentados tal como foram publicados, sem
-            estimativas próprias. A forma como são recolhidos, validados e apresentados está descrita em{" "}
+            Os valores vêm das fontes oficiais, quase todos por recolha automática, e são apresentados tal como foram publicados, sem
+            estimativas próprias. Quando o site faz uma conta com valores oficiais (uma soma, uma média ou uma percentagem), a página ou a
+            metodologia indicam-{"\u2060"}no. A forma como são recolhidos, validados e apresentados está descrita em{" "}
             <Link href="/fontes">Fontes e metodologia</Link>.
           </p>
           <p>

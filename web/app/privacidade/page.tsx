@@ -6,6 +6,7 @@ import { CONTACTO } from "@/lib/site";
 
 import { cartaoIndice } from "@/lib/cartoes/explorar";
 import { PartilharPagina } from "@/components/PartilharPagina";
+import { ApagarDados } from "@/components/ApagarDados";
 import { OpcaoEstatisticas } from "@/components/OpcaoEstatisticas";
 export const metadata: Metadata = {
   title: "Política de privacidade",
@@ -63,6 +64,9 @@ export default function Privacidade() {
             se a página for recarregada ou a ligação aberta. A localização (ponto 6) e as listas guardadas no navegador (ponto
             5) ficam no dispositivo de quem visita. O site não guarda dados de quem o visita em bases de dados nem em serviços de
             armazenamento.
+          </p>
+          <p>
+            O site pode ser consultado por pessoas de qualquer idade: não pede dados a ninguém, incluindo a menores.
           </p>
           <p>
             Se alguém optar por escrever para o endereço de contacto, o nome, o endereço e o conteúdo da mensagem são usados
@@ -124,14 +128,16 @@ export default function Privacidade() {
           <h2>5. Cookies e armazenamento local</h2>
           <p>
             O site não utiliza cookies. A escolha entre o modo claro e o modo escuro e, quando o utilizador as usa, as listas
-            &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo; e, se for pedido, a indicação de que as
+            &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo;, o lugar escolhido no mapa do tempo e, se for pedido, a indicação de que as
             visitas não devem ser contadas nas estatísticas (ponto 4) são guardadas no armazenamento local do navegador
             (localStorage); o navegador guarda também, só até ser fechado (sessionStorage), a indicação de que a
             animação de abertura já foi vista e, depois de uma atualização do site, a de que a página já foi recarregada
             para a mostrar. Esta informação fica apenas no dispositivo do utilizador, não é transmitida ao
             servidor, é estritamente necessária às funcionalidades pedidas e pode ser apagada a qualquer momento nas definições
-            do navegador.
+            do navegador ou com o botão abaixo, que mantém apenas o pedido para não contar as visitas. Como nada do que é guardado
+            serve para seguir quem visita, a lei não exige um aviso de consentimento de cookies.
           </p>
+          <ApagarDados />
         </section>
 
         <section>
@@ -197,8 +203,10 @@ export default function Privacidade() {
             redação dos textos que explicam os indicadores.
           </p>
           <p>
-            Os números publicados não são produzidos por inteligência artificial: são recolhidos automaticamente das fontes
-            oficiais e mostrados tal como as fontes os publicam. O site não usa inteligência artificial durante as visitas, e
+            Os números publicados não são produzidos por inteligência artificial: vêm das fontes oficiais. Quase todos são
+            recolhidos automaticamente e mostrados tal como as fontes os publicam. Os que são passados de um documento à mão, e as
+            contas feitas pelo site a partir dos valores oficiais (somas, médias e percentagens), estão indicados em{" "}
+            <Link href="/fontes">Fontes e metodologia</Link>. O site não usa inteligência artificial durante as visitas, e
             nenhum dado de quem o visita é enviado a serviços de inteligência artificial. Em caso de dúvida sobre um texto ou um
             nome, prevalece a informação da fonte oficial, para a qual cada indicador tem ligação.
           </p>

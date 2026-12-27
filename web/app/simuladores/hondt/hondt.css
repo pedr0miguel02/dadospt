@@ -80,7 +80,7 @@
 .hd-contas-tabela tbody th > span:last-child { margin-left: 7px; }
 .hd-contas-tabela td { color: var(--tinta-3); }
 .hd-contas-tabela td.hd-eleito { color: var(--tinta); font-weight: 600; background: color-mix(in srgb, var(--azulejo) 12%, transparent); }
-.hd-contas-tabela sup { margin-left: 3px; font-size: 0.66rem; font-weight: 600; color: var(--azulejo); }
+.hd-contas-tabela sup { margin-left: 3px; font-size: 0.66rem; font-weight: 600; color: var(--azulejo-texto); }
 .hd-sub { font-size: 1rem; font-weight: 600; margin-top: 8px; }
 .hd-faltaram { display: grid; gap: 6px 26px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); list-style: none; margin: 0; padding: 0; }
 .hd-faltaram li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grelha); font-size: 0.92rem; }

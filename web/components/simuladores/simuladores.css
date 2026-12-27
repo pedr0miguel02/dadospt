@@ -717,14 +717,14 @@
 .sim-taxas > div + div { border-left: 1px solid var(--linha); background: color-mix(in srgb, var(--din-conta) 8%, transparent); }
 .sim-taxas span { font-size: 0.78rem; font-weight: 570; color: var(--tinta-2); }
 .sim-taxas strong { font-size: 1.378rem; font-weight: 620; color: var(--tinta); font-variation-settings: "ROND" 100; font-variant-numeric: normal; letter-spacing: -0.035em; }
-.sim-taxas [data-taeg] strong { color: var(--din-conta); }
+.sim-taxas [data-taeg] strong { color: color-mix(in srgb, var(--din-conta) 88%, var(--tinta)); }
 
 /* Uma barra repartida com a legenda */
 .sim-fatias { display: grid; gap: 14px; padding: 20px 22px; border: 1px solid var(--borda); border-radius: 24px; background: var(--superficie); }
 .sim-fatias-barra { display: flex; gap: 2px; height: 44px; border-radius: 14px; overflow: hidden; }
 .sim-fatias-barra span { display: grid; place-items: center; min-width: 2px; overflow: hidden; background: var(--cor); transition: width 0.5s var(--curva); }
 .sim-fatias-barra em { font-style: normal; font-size: 0.82rem; font-weight: 600; color: var(--din-t-claro); font-variant-numeric: tabular-nums; }
-.sim-fatias-barra [data-fatia="comissoes"] em, .sim-fatias-barra [data-fatia="credito"] em, .sim-fatias-barra [data-fatia="inspecao"] em { color: var(--din-t-escuro); }
+.sim-fatias-barra [data-fatia="comissoes"] em, .sim-fatias-barra [data-fatia="credito"] em, .sim-fatias-barra [data-fatia="inspecao"] em { color: var(--din-t-escuro); } .sim-fatias-barra [data-fatia="juros"] em { color: #0a1626; }
 .sim-fatias-legenda { display: grid; }
 .sim-fatias-legenda li {
   display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 4.2em; align-items: center; gap: 10px; padding: 7px 0;

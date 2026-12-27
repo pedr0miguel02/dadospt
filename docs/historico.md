@@ -18,6 +18,14 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 27 de dezembro de 2026: revisão da segurança, dos termos e do contraste
+
+- **Segurança**: revistas as dependências (sem vulnerabilidades exploráveis; o aviso CVE‑2026‑137940 do Pillow é sobre `ImageMath`, que o projeto não usa e ainda não tem correção), os workflows (permissões mínimas, ações fixadas pelo código do commit),
+  as três funções do servidor (só aceitam parâmetros e ficheiros de uma lista), os cabeçalhos, todo o histórico do repositório (sem chaves) e o que o site guarda no navegador.
+- **Termos e privacidade**: contribuições voluntárias e devoluções, lugar escolhido no mapa do tempo na lista do que fica no navegador, menores, valores passados à mão e contas feitas pelo site. Botão «Apagar os dados guardados» (`ApagarDados.tsx`).
+  Licença dos logótipos das empresas do Estado em `/fontes#licencas`.
+- **Contraste**: novo `--azulejo-texto` para texto azul sobre fundos azuis claros; corrigidos os casos entre 3 e 4,4 encontrados com o axe-core em todas as páginas.
+
 ## 27 de dezembro de 2026: página «Jornais, rádios e televisões» refeita
 
 - **`/comunicacao-social`** tem uma forma de escolher para cada meio (`components/media/`):

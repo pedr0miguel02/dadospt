@@ -45,8 +45,9 @@ test("a margem de erro máxima é a das fichas técnicas", () => {
   for (const s of ler("sondagens").sondagens) assert.ok(Math.abs(margem(50, s.pessoas) - s.erro) < 0.16, `${s.n}: ${margem(50, s.pessoas)} em vez de ${s.erro}`);
 });
 
-test("os logótipos dos canais e os símbolos dos partidos existem em PNG", () => {
-  for (const [f, pasta] of [["logotiposCanais", "canais"], ["simbolosPartidos", "partidos"]]) {
+test("os logótipos das empresas do Estado e os símbolos dos partidos existem em PNG, e não há logótipos de canais", () => {
+  assert.ok(!existsSync(new URL("../public/canais", import.meta.url)));
+  for (const [f, pasta] of [["logotiposEmpresas", "empresas-estado"], ["simbolosPartidos", "partidos"]]) {
     const t = JSON.parse(readFileSync(new URL(`../lib/${f}.json`, import.meta.url), "utf-8"));
     for (const [k, [w, h]] of Object.entries(t)) {
       const u = new URL(`../public/${pasta}/${k}.png`, import.meta.url);
