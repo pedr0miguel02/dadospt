@@ -173,6 +173,7 @@ const D: Record<string, React.ReactNode> = {
 
   /* ---- Europa e mundo ---- */
   europa: <><R f={A} />{estrelas(33, 5.6)}</>,
+  "europa-e-mundo": <><R w={50} f={A} />{roda(12, 33).slice(7).map(([x, y], i) => <K key={i} x={x} y={y} r={5.6} f={AM} />)}<Q d="M50 11.400a5.600 5.600 0 0 0 0 11.200zM50 77.400a5.600 5.600 0 0 0 0 11.200z" f={AM} /><R x={50} w={50} f={N} /><Q d="M50 14a36 36 0 0 1 0 72z" f={V} /><path d="M50 14c20 20 20 52 0 72M50 50h36M50 32h31.200M50 68h31.200" fill="none" stroke={VC} strokeWidth={4.5} /></>,
   "regioes-ue": <><R f={P} /><Q d="M12 12h34v22L30 46H12z" f={A} /><Q d="M50 12h38v30H62L50 32z" f={CE} /><Q d="M12 50h18l16-10v48H12z" f={M} /><Q d="M50 38l10 8h28v42H50z" f={A} />{[[28, 28], [70, 27], [29, 68], [69, 66]].map(([x, y], i) => <K key={i} x={x} y={y} r={5.5} f={AM} />)}</>,
   "precos-na-europa": <><R f={A} /><Q d="M14 18h32a10 10 0 0 1 7 3l34 34a10 10 0 0 1 0 14L69 87a10 10 0 0 1-14 0L21 53a10 10 0 0 1-3-7z" f={AM} /><K x={33} y={35} r={7} f={A} /><T d="M66 54a10 10 0 1 0 2 14" f={M} e={5} /><T d="m46 60 12 0M48 67h10" f={M} e={4} /></>,
   "edificios-da-uniao": <><R f={CE} /><K x={76} y={22} r={9} f={AM} /><Q d="M58 88V20l24 9v59z" f={M} /><Q d="M58 88V20L46 30v58z" f={A} /><Q d="M8 88V56q18-10 36 0v32z" f={B} /><T d="M17 88V55M26 88V52M35 88V55" f={A} e={3} /><R x={4} y={86} w={92} h={7} r={3.5} f={M} /></>,

@@ -245,7 +245,7 @@ export function areas(): Area[] {
       ],
     },
     {
-      id: "mundo", nome: "Europa e mundo", href: "/europa", icone: "europa", resumo: "Comparação de Portugal com os outros países.",
+      id: "mundo", nome: "Europa e mundo", href: "/europa", icone: "europa-e-mundo", resumo: "Comparação de Portugal com os outros países.",
       grupos: [
         { titulo: "Na Europa", itens: [
           { href: "/europa", nome: "Portugal na Europa", icone: "europa", resumo: "Posição de Portugal entre os 27 países da União Europeia." },
