@@ -1,16 +1,15 @@
 "use client";
 
-/** Os setores ao longo dos anos, o dinheiro entre o Estado e as empresas, a lista de empresas e a carteira de participações. */
-import { useMemo, useState } from "react";
+/** Os setores ao longo dos anos, o dinheiro entre o Estado e as empresas e a carteira de participações. */
+import { useState } from "react";
 
+import { LogoEmpresa } from "@/components/empresas-estado/LogoEmpresa";
 import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
-import { ListaPendente } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
-import { type Bolha, type DadosEmpresasEstado, type GrupoSetor, type ItemCarteira, num, pct } from "@/lib/empresasEstado";
+import { type DadosEmpresasEstado, type GrupoSetor, type ItemCarteira, num, pct } from "@/lib/empresasEstado";
 import { euros, eurosExtenso } from "@/lib/euros";
-import { chave } from "@/lib/nomes";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
@@ -53,29 +52,9 @@ export function Esforco({ d, nomes, fonte }: { d: Pick<DadosEmpresasEstado, "esf
         <ul className="ees-chave"><li><i data-t="d" />Recebido em dividendos</li>{TIPOS.map(([t, n]) => <li key={t}><i data-t={t} />{n}</li>)}</ul>
         <div className="ees-balanco" role="group" aria-label="Escolher o ano">{e.anos.map((a, i) => <button key={a} type="button" aria-pressed={i === k} onClick={() => setK(i)}><b>{a}</b><span className="ees-l"><em>{euros(e.recebe[i] * 1e6)}</em><i data-t="d" style={{ "--w": e.recebe[i] / max, "--i": i } as React.CSSProperties} /></span><span className="ees-r">{([["c", e.capital[i]], ["e", e.emprestimos[i]], ["i", e.indemnizacoes[i]]] as const).map(([t, v]) => <i key={t} data-t={t} data-dica={`${TIPOS.find((x) => x[0] === t)![1]}, ${a}\n${euros(v * 1e6)}`} style={{ "--w": v / max, "--i": i } as React.CSSProperties} />)}<em>{euros(e.paga[i] * 1e6)}</em></span></button>)}</div>
         <h3 className="ees-sub">Quem recebeu em {ano}</h3>
-        <ul className="ees-quem">{quem.map((x, i) => <li key={x.nome} style={{ "--i": i } as React.CSSProperties}><span>{x.ids.length === 1 && nomes[x.ids[0]] ? <Link href={`/empresas-do-estado/${x.ids[0]}`}>{x.nome}</Link> : x.nome}</span><div>{([["c", x.l[1]], ["e", x.l[2]], ["i", x.l[0]]] as const).filter(([, v]) => v > 0).map(([t, v]) => <i key={t} data-t={t} data-dica={`${x.nome}\n${TIPOS.find((z) => z[0] === t)![1]}: ${euros(v * 1e6)}`} style={{ "--w": v / mq } as React.CSSProperties} />)}<b>{euros(x.t * 1e6)}</b></div></li>)}</ul>
+        <ul className="ees-quem">{quem.map((x, i) => <li key={x.nome} style={{ "--i": i } as React.CSSProperties}><span className="ees-logo">{nomes[x.ids[0]] && <LogoEmpresa id={x.ids[0]} largura={62} altura={26} area={1150} />}</span><span>{x.ids.length === 1 && nomes[x.ids[0]] ? <Link href={`/empresas-do-estado/${x.ids[0]}`}>{x.nome}</Link> : x.nome}</span><div>{([["c", x.l[1]], ["e", x.l[2]], ["i", x.l[0]]] as const).filter(([, v]) => v > 0).map(([t, v]) => <i key={t} data-t={t} data-dica={`${x.nome}\n${TIPOS.find((z) => z[0] === t)![1]}: ${euros(v * 1e6)}`} style={{ "--w": v / mq } as React.CSSProperties} />)}<b>{euros(x.t * 1e6)}</b></div></li>)}</ul>
         <span className="sr-only">{TIPOS.map(([, n], i) => `${n}: ${euros(partes[i] * 1e6)}`).join("; ")}</span>
       </div>
-    </section>
-  );
-}
-
-const ORDENS = [["nome", "Nome"], ["rl", "Resultado"], ["vn", "Volume de negócios"], ["trab", "Trabalhadores"], ["cp", "Capital próprio"]] as const;
-/** Todas as empresas, com pesquisa, setor e ordem. */
-export function Lista({ anos, setores, empresas, fonte }: { anos: number[]; setores: [string, string][]; empresas: Bolha[]; fonte: string }) {
-  const u = anos.length - 1, [q, setQ] = useState(""), [s, setS] = useState(""), [o, setO] = useState<(typeof ORDENS)[number][0]>("rl"), [todas, setTodas] = useState(false), nomeSetor = Object.fromEntries(setores), abs = empresas.map((e) => Math.abs(e.v.rl[u] ?? 0)).sort((a, b) => b - a), m = abs[0] > 3 * abs[1] ? abs[1] : abs[0], cortadas = empresas.filter((e) => Math.abs(e.v.rl[u] ?? 0) > m).map((e) => e.curto);
-  const l = useMemo(() => empresas.filter((e) => (!s || e.setor === s) && (!q || chave(e.curto).includes(chave(q)))).sort((a, b) => (o === "nome" ? a.curto.localeCompare(b.curto, "pt") : (b.v[o][u] ?? -Infinity) - (a.v[o][u] ?? -Infinity))), [empresas, q, s, o, u]), vis = todas || q || s ? l : l.slice(0, 15), v = (x: number | null, t: "e" | "n") => (x === null ? "s. d." : t === "n" ? num(x) : euros(x));
-  return (
-    <section className="ees-seccao" aria-labelledby="ees-lista">
-      <TituloSeccao id="ees-lista" fonte={fonte}>
-        Lista de empresas, com os valores de {anos[u]}
-        <Info sobre="esta lista"><Ler>Cada linha é uma empresa. A barra mostra o resultado de {anos[u]}: azul para a direita se foi lucro, vermelha para a esquerda se foi prejuízo. {cortadas.length > 0 && <>A barra de {cortadas.join(", ")} tem um corte, porque o valor é muito maior do que os outros. </>}Toque no nome para abrir a ficha.</Ler>Estão as empresas controladas pelo Estado, com exceção das que pertencem a outra empresa do Estado, que estão na ficha da empresa‑mãe. Não estão as empresas das regiões autónomas nem as das câmaras municipais. «s. d.» quer dizer que não há dados.</Info>
-      </TituloSeccao>
-      <div className="ees-filtros" data-sem-imagem=""><label className="ees-procura"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.500 4.500" /></svg><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nome da empresa" aria-label="Procurar uma empresa" /></label><ListaPendente rotulo="Setor" valor={s} onMudar={setS} opcoes={[{ valor: "", rotulo: "Todos" }, ...setores.map(([id, n]) => ({ valor: id, rotulo: n }))]} /><ListaPendente rotulo="Ordenar" valor={o} onMudar={(x) => setO(x as typeof o)} opcoes={ORDENS.map(([id, n]) => ({ valor: id, rotulo: n }))} /></div>
-      <p className="sr-only" aria-live="polite">{l.length} empresas</p>
-      {l.length ? <ul className="ees-tabela"><li className="cab" aria-hidden="true"><span>Empresa</span><span>Trabalhadores</span><span>Volume de negócios</span><span>Capital próprio</span><span>Resultado</span></li>{vis.map((e) => { const r = e.v.rl[u], w = r === null ? 0 : Math.min(1, Math.abs(r) / m); return (
-        <li key={e.id}><Link href={`/empresas-do-estado/${e.id}`}><b>{e.curto}</b><small>{nomeSetor[e.setor]}</small></Link><span data-r="Trabalhadores">{v(e.v.trab[u], "n")}</span><span data-r="Negócios">{v(e.v.vn[u], "e")}</span><span data-r="Capital próprio" data-n={(e.v.cp[u] ?? 0) < 0 || undefined}>{v(e.v.cp[u], "e")}</span><span className="ees-r2" data-n={(r ?? 0) < 0 || undefined}><i data-corta={r !== null && Math.abs(r) > m ? "" : undefined} style={{ "--w": w } as React.CSSProperties} /><em>{v(r, "e")}</em></span></li>); })}</ul> : <p className="ees-frase">Nenhuma empresa corresponde à pesquisa.</p>}
-      {!todas && !q && !s && l.length > 15 && <button type="button" className="ees-mais" onClick={() => setTodas(true)} data-sem-imagem="">Ver as {l.length} empresas</button>}
     </section>
   );
 }

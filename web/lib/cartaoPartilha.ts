@@ -118,6 +118,8 @@ export interface CartaoPartilha {
   titulo: string;
   /** Código do país cuja bandeira fica à esquerda do título. */
   bandeira?: string;
+  /** A empresa do Estado cujo logótipo fica à direita do título (lib/logotiposEmpresas.json). */
+  logotipo?: string;
   subtitulo: string;
   /** Uma frase a negro por baixo do subtítulo. */
   destaque?: string | null;

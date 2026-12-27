@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Balanco, DeOndeVem, DoEstado, EvolucaoEmpresa, OutraEmpresa, Posicao } from "@/components/empresas-estado/Ficha";
+import { LogoEmpresa, temLogotipo } from "@/components/empresas-estado/LogoEmpresa";
 import { IconeTema } from "@/components/IconeTema";
 import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
@@ -9,7 +10,7 @@ import { Pagina } from "@/components/Pagina";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoEmpresaEstado } from "@/lib/cartoes/novas";
-import { type EmpresaEstado, num, pct } from "@/lib/empresasEstado";
+import { bonito, type EmpresaEstado, num, pct } from "@/lib/empresasEstado";
 import { contratosDe, dadosEmpresasEstado } from "@/lib/empresasEstadoDados";
 import { euros, eurosExtenso } from "@/lib/euros";
 import { dataLonga } from "@/lib/periodos";
@@ -46,7 +47,7 @@ export default async function FichaEmpresa({ params }: Params) {
           <PartilharPagina cartao={cartaoEmpresaEstado(d, e, setor)} />
         </div>
         <header className="tema-cabeca eef-cabeca">
-          <IconeTema tema="empresas-do-estado" tamanho={72} classe="tema-icone" />
+          {temLogotipo(e.id) ? <LogoEmpresa id={e.id} largura={230} altura={84} area={13500} classe="eef-logo" /> : <IconeTema tema="empresas-do-estado" tamanho={72} classe="tema-icone" />}
           <h1>{e.curto}</h1>
           <p className="tema-resumo">{e.faz}</p>
           <OutraEmpresa id={e.id} lista={lista} setores={d.setores} />
@@ -79,6 +80,3 @@ export default async function FichaEmpresa({ params }: Params) {
     </Pagina>
   );
 }
-
-/** Os nomes em maiúsculas da lista da fonte, escritos com maiúsculas só nas iniciais. */
-const bonito = (t: string) => { const [a, ...b] = t.split(/\s+[-–]\s+/), m = (s: string) => (s === s.toUpperCase() && s.length > 6 ? s.toLowerCase().replace(/(^|[\s-])(\p{L})(\p{L}*)/gu, (x, e: string, i: string, r: string) => (["de", "da", "do", "das", "dos", "e"].includes(i + r) ? x : `${e}${i.toUpperCase()}${r}`)).replace(/\b(Sa|Ace)\b/g, (x) => x.toUpperCase()) : s); return [m(a), ...b.map(m)].join(" – "); };

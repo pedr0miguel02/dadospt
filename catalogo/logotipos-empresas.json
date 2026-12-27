@@ -1,0 +1,812 @@
+{
+ "nota": "De onde vem o logótipo de cada empresa do Estado e o que se faz ao ficheiro (web/scripts/preparar-logotipos-empresas.py). Os das unidades locais de saúde são os que a Direção Executiva do SNS publica em «Uniformização da imagem das unidades locais de saúde». Os logótipos pertencem às empresas e servem só para as identificar. O do IPO de Lisboa recorta-se da capa da pagela dos CTT do centenário; o do IPO de Coimbra falta, porque o sítio do instituto não aceita pedidos automáticos.",
+ "empresas": {
+  "infraestruturas-de-portugal": {
+   "claro": {
+    "ficheiro": "https://www.infraestruturasdeportugal.pt/themes/ip_common/images/logo-cor.png"
+   },
+   "escuro": {
+    "ficheiro": "https://www.infraestruturasdeportugal.pt/themes/ip_corporativo_theme/images/logo-branco.png"
+   }
+  },
+  "tap": {
+   "claro": {
+    "ficheiro": "https://www.flytap.com/favicon/favicon.svg",
+    "operacoes": [
+     "semcaixa"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semcaixa"
+    ]
+   }
+  },
+  "cp": {
+   "claro": {
+    "ficheiro": "https://www.cp.pt/favicon.svg",
+    "operacoes": [
+     "semcaixa"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semcaixa"
+    ]
+   }
+  },
+  "metropolitano-de-lisboa": {
+   "claro": {
+    "ficheiro": "https://www.metrolisboa.pt/wp-content/uploads/2018/01/cropped-favicon-01-192x192.png"
+   },
+   "escuro": {}
+  },
+  "metro-do-porto": {
+   "claro": {
+    "ficheiro": "https://www.metrodoporto.pt/metrodoporto/layout/metroportologo.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "tinta:#f2f5fa"
+    ]
+   }
+  },
+  "metro-mondego": {
+   "claro": {
+    "ficheiro": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Logo_Metro_Mondego_Coimbra.svg"
+   },
+   "escuro": {}
+  },
+  "transtejo-soflusa": {
+   "claro": {
+    "ficheiro": "https://ttsl.pt/wp-content/uploads/2026/01/cropped-TTSL-50-anos_Artboard-1-copy-24.png",
+    "operacoes": [
+     "apagar@0.7,0,1,0.65"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "apagar@0.7,0,1,0.65"
+    ]
+   }
+  },
+  "mobi-e": {
+   "claro": {
+    "ficheiro": "https://media.concealed.com/logo-mobie.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "tinta:#f2f5fa"
+    ]
+   }
+  },
+  "nav-portugal": {
+   "claro": {
+    "ficheiro": "https://www.nav.pt/static/pwa/apple-touch-icon.png"
+   },
+   "escuro": {}
+  },
+  "porto-de-leixoes": {
+   "claro": {
+    "ficheiro": "https://www.apdl.pt/media/2x5guh4k/logo_apdl.svg?mode=pad&rnd=133223165862600000",
+    "operacoes": [
+     "tinta:#005b9c"
+    ]
+   },
+   "escuro": {}
+  },
+  "porto-de-aveiro": {
+   "claro": {
+    "ficheiro": "https://www.portodeaveiro.pt/uploads/2020-03-02-12-46-57-Grupo-214.svg"
+   },
+   "escuro": {
+    "ficheiro": "https://www.portodeaveiro.pt/uploads/2020-03-02-12-46-57-Grupo-213.svg"
+   }
+  },
+  "porto-de-lisboa": {
+   "claro": {
+    "ficheiro": "https://www.portodelisboa.pt/o/apl-theme/images/Logo.svg",
+    "operacoes": [
+     "positivo"
+    ]
+   },
+   "escuro": {}
+  },
+  "porto-de-setubal": {
+   "claro": {
+    "ficheiro": "https://www.portodesetubal.pt/images/bandeira_tab.png"
+   },
+   "escuro": {}
+  },
+  "porto-de-sines": {
+   "claro": {
+    "ficheiro": "https://www.apsinesalgarve.pt/content/image/main/Logo_aps_h.png",
+    "operacoes": [
+     "semfundo"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semfundo",
+     "tinta:#f2f5fa@0.37,0,1,1"
+    ]
+   }
+  },
+  "aguas-de-portugal": {
+   "claro": {
+    "ficheiro": "https://www.adp.pt/build/assets/logo_adp-C-2p1uzV.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "troca:#004b85>#f2f5fa"
+    ]
+   }
+  },
+  "edia": {
+   "claro": {
+    "ficheiro": "https://www.edia.pt/wp-content/uploads/2019/04/edia_p2.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "companhia-das-lezirias": {
+   "claro": {
+    "ficheiro": "https://www.cl.pt/wp-content/uploads/2022/11/logo_black.svg"
+   },
+   "escuro": {
+    "ficheiro": "https://www.cl.pt/wp-content/uploads/2022/11/logo_white.svg"
+   }
+  },
+  "florestgal": {
+   "claro": {
+    "ficheiro": "https://static.wixstatic.com/media/65d820_ba0168e42eb74644870c3148daa5f4c3%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/65d820_ba0168e42eb74644870c3148daa5f4c3%7Emv2.png"
+   },
+   "escuro": {}
+  },
+  "docapesca": {
+   "claro": {
+    "ficheiro": "https://www.docapesca.pt/logo.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "troca:#002850>#f2f5fa"
+    ]
+   }
+  },
+  "edm": {
+   "claro": {
+    "ficheiro": "https://edm.pt/wp-content/themes/jellycode/imgs/logo_negativo.png",
+    "operacoes": [
+     "apagar@0.43,0,1,1",
+     "tinta:#00008b"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "apagar@0.43,0,1,1"
+    ]
+   }
+  },
+  "ense": {
+   "claro": {
+    "ficheiro": "https://www.ense-epe.pt/wp-content/themes/ense/assets/images/logos/logo-ense.png"
+   },
+   "escuro": {}
+  },
+  "rtp": {
+   "claro": {
+    "ficheiro": "https://cdn-images.rtp.pt/common/img/channels/logos/gray/horizontal/rtp_2026.png"
+   },
+   "escuro": {
+    "ficheiro": "https://cdn-images.rtp.pt/common/img/channels/logos/gray-negative/horizontal/rtp_2026.png"
+   }
+  },
+  "lusa": {
+   "claro": {
+    "ficheiro": "https://www.lusa.pt/Images/Logo_Lusa.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo@0,0.49,0.6,1",
+     "negativo@0,0.57,1,1"
+    ]
+   }
+  },
+  "museus-e-monumentos": {
+   "claro": {
+    "ficheiro": "https://www.museusemonumentos.pt/assets/logo1.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "tinta:#d8d0bd"
+    ]
+   }
+  },
+  "parques-de-sintra": {
+   "claro": {
+    "ficheiro": "https://www.parquesdesintra.pt/images/favicons/apple-touch-icon.png",
+    "operacoes": [
+     "semfundo"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semfundo"
+    ]
+   }
+  },
+  "opart": {
+   "claro": {
+    "ficheiro": "https://cdn.bndlyr.com/skv6wqwc1lid4jbr/_assets/logotipo-opart.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "tinta:#f2f5fa"
+    ]
+   }
+  },
+  "teatro-d-maria-ii": {
+   "claro": {
+    "ficheiro": "https://www.tndm.pt/themes/custom/dmariatheme/dmaria_final.png",
+    "operacoes": [
+     "tinta:#161e2e"
+    ]
+   },
+   "escuro": {}
+  },
+  "teatro-sao-joao": {
+   "claro": {
+    "ficheiro": "https://www.tnsj.pt/images/logo.svg",
+    "operacoes": [
+     "inverter"
+    ]
+   },
+   "escuro": {}
+  },
+  "circuito-estoril": {
+   "claro": {
+    "ficheiro": "https://www.circuito-estoril.pt/wp-content/uploads/2023/02/logo-estoril.svg"
+   },
+   "escuro": {}
+  },
+  "marina-parque-das-nacoes": {
+   "claro": {
+    "ficheiro": "https://marinaparquedasnacoes.pt/wp-content/uploads/2021/04/mpn-logo-dark-blue-bg-1.jpg"
+   },
+   "escuro": {}
+  },
+  "estamo": {
+   "claro": {
+    "ficheiro": "https://www.estamo.pt/wp-content/uploads/Estamo-Logotipo.png"
+   },
+   "escuro": {
+    "ficheiro": "https://www.estamo.pt/wp-content/uploads/Estamo-Logotipo-positivo.png"
+   }
+  },
+  "construcao-publica": {
+   "claro": {
+    "ficheiro": "https://upload.wikimedia.org/wikipedia/pt/f/f2/Constru%C3%A7%C3%A3o_P%C3%BAblica%2C_Logo.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "arco-ribeirinho-sul": {
+   "claro": {
+    "ficheiro": "https://www.arcoribeirinhosul.pt/content/images/wht_n_bg.png",
+    "operacoes": [
+     "tinta:#161e2e"
+    ]
+   },
+   "escuro": {}
+  },
+  "consest": {
+   "claro": {
+    "ficheiro": "https://www.consest.pt/images/consest2.png"
+   },
+   "escuro": {}
+  },
+  "sagesecur": {
+   "claro": {
+    "ficheiro": "https://www.sagesecur.pt/images/sage/logosage3.png#joomlaImage://local-images/sage/logosage3.png?width=274&height=80",
+    "operacoes": [
+     "semfundo"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semfundo",
+     "tinta:#f2f5fa@0,0.5,1,1"
+    ]
+   }
+  },
+  "simab": {
+   "claro": {
+    "ficheiro": "https://simab.pt/wp-content/uploads/2020/12/simab-logo_PT_300.webp"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "riaviva": {
+   "claro": {
+    "ficheiro": "https://riaviva.pt/wp-content/uploads/2026/01/logoazul.svg"
+   },
+   "escuro": {
+    "ficheiro": "https://riaviva.pt/wp-content/uploads/2026/01/signature.svg"
+   }
+  },
+  "imprensa-nacional-casa-da-moeda": {
+   "claro": {
+    "ficheiro": "https://imprensanacional.pt/wp-content/uploads/2022/03/INCM_B_branco.png",
+    "operacoes": [
+     "tinta:#161e2e"
+    ]
+   },
+   "escuro": {}
+  },
+  "aicep": {
+   "claro": {
+    "ficheiro": "https://www.portugalglobal.pt/media/ndsbx11e/logo-svg-pt.svg"
+   },
+   "escuro": {
+    "ficheiro": "https://www.portugalglobal.pt/media/jgdfj1vi/aicep-logo-pt-svg.svg"
+   }
+  },
+  "agencia-nacional-de-inovacao": {
+   "claro": {
+    "ficheiro": "https://ani.pt/wp-content/uploads/2023/10/ani_logotipo_cores.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "spms": {
+   "claro": {
+    "ficheiro": "https://upload.wikimedia.org/wikipedia/pt/2/29/Log%C3%B3tipo_da_SPMS_%28Portugal%29.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "siresp": {
+   "claro": {
+    "ficheiro": "https://siresp.pt/assets/logo.png"
+   },
+   "escuro": {
+    "ficheiro": "https://siresp.pt/assets/logo-negative.png"
+   }
+  },
+  "igcp": {
+   "claro": {
+    "ficheiro": "https://www.igcp.pt/themes/custom/igcp_theme/logo.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo@0,0,0.78,1"
+    ]
+   }
+  },
+  "idd-portugal-defence": {
+   "claro": {
+    "ficheiro": "https://www.iddportugal.pt/wp-content/uploads/2024/11/Logo-idD-Portugal-Defence-Retina_Prancheta-1.png"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "caixa-geral-de-depositos": {
+   "claro": {
+    "ficheiro": "https://www.cgd.pt/PublishingImages/WSImages/Novo-CGD/new-logo-caixa-blue.png"
+   },
+   "escuro": {}
+  },
+  "parpublica": {
+   "claro": {
+    "ficheiro": "https://www.parpublica.pt/images/yootheme/demo/default/logo10.png"
+   },
+   "escuro": {}
+  },
+  "banco-portugues-de-fomento": {
+   "claro": {
+    "ficheiro": "https://www.bpfomento.pt/pt/"
+   },
+   "escuro": {
+    "operacoes": [
+     "negativo"
+    ]
+   }
+  },
+  "sofid": {
+   "claro": {
+    "ficheiro": "https://sofid.pt/wp-content/uploads/2020/11/cropped-sofidlogo-1-270x270.png",
+    "operacoes": [
+     "semfundo"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "semfundo",
+     "negativo@0,0.78,1,1"
+    ]
+   }
+  },
+  "fundiestamo": {
+   "claro": {
+    "ficheiro": "https://fundiestamo.com/wp-content/uploads/2019/06/logo_fundiestamo_menu.png",
+    "operacoes": [
+     "positivo"
+    ]
+   },
+   "escuro": {}
+  },
+  "parvalorem": {
+   "claro": {
+    "ficheiro": "https://www.parvalorem.pt/themes/custom/javali_theme/images/parvalorem.svg"
+   },
+   "escuro": {
+    "operacoes": [
+     "tinta:#f2f5fa@0.25,0,1,1"
+    ]
+   }
+  },
+  "tap-sgps": {
+   "claro": {
+    "ficheiro": "https://www.siavilo.pt/favicon/favicon.svg"
+   },
+   "escuro": {}
+  },
+  "ipo-porto": {
+   "claro": {
+    "ficheiro": "https://ipoporto.pt/wpsite_2020/wp-content/themes/ipo-2016/images/ipo-porto-logo.png"
+   },
+   "escuro": {}
+  },
+  "ipo-lisboa": {
+   "claro": {
+    "ficheiro": "https://ctt.pt/contentAsset/raw-data/af2242a2-44ef-4cdb-b0a4-d84e58ecb0f6/ficheiro/5f70ed9b-1a65-4c79-b4d1-a39a1dd9b2ae/export/Pagela-diptica-ipo-francisco-%20gentil.pdf",
+    "operacoes": [
+     "inverter",
+     "semfundo",
+     "inverter",
+     "positivo"
+    ]
+   },
+   "escuro": {
+    "operacoes": [
+     "inverter",
+     "semfundo",
+     "inverter"
+    ]
+   }
+  },
+  "uls-alto-ave": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alto-Ave_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alto-Ave_VS.zip"
+   }
+  },
+  "uls-medio-ave": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Medio-Ave_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Medio-Ave_VS.zip"
+   }
+  },
+  "uls-gaia-espinho": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Gaia-Espinho_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Gaia-Espinho_VS.zip"
+   }
+  },
+  "uls-sao-jose": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Sao-Jose_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Sao-Jose_VS.zip"
+   }
+  },
+  "uls-coimbra": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Coimbra_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Coimbra_VS.zip"
+   }
+  },
+  "uls-lisboa-ocidental": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Lisboa-Ocidental_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Lisboa-Ocidental_VS.zip"
+   }
+  },
+  "uls-santa-maria": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Santa-Maria_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Santa-Maria_VS.zip"
+   }
+  },
+  "uls-viseu-dao-lafoes": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Viseu-Dao-Lafoes_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Viseu-Dao-Lafoes_VS.zip"
+   }
+  },
+  "uls-arrabida": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Arrabida_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Arrabida_VS.zip"
+   }
+  },
+  "uls-arco-ribeirinho": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Arco-Ribeirinho_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Arco-Ribeirinho_VS.zip"
+   }
+  },
+  "uls-tras-os-montes-e-alto-douro": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Tras-os-Montes-e-Alto-Douro_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Tras-os-Montes-e-Alto-Douro_VS.zip"
+   }
+  },
+  "uls-almada-seixal": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Almada-Seixal_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Almada-Seixal_VS.zip"
+   }
+  },
+  "uls-cova-da-beira": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Cova-da-Beira_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Cova-da-Beira_VS.zip"
+   }
+  },
+  "uls-algarve": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Algarve_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Algarve_VS.zip"
+   }
+  },
+  "uls-entre-douro-e-vouga": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Entre-Douro-e-Vouga_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Entre-Douro-e-Vouga_VS.zip"
+   }
+  },
+  "uls-santo-antonio": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Santo-Antonio_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Santo-Antonio_VS.zip"
+   }
+  },
+  "uls-medio-tejo": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Medio-Tejo_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Medio-Tejo_VS.zip"
+   }
+  },
+  "uls-oeste": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Oeste_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Oeste_VS.zip"
+   }
+  },
+  "uls-amadora-sintra": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Amadora-Sintra_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Amadora-Sintra_VS.zip"
+   }
+  },
+  "uls-regiao-de-aveiro": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Regiao-de-Aveiro_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Regiao-de-Aveiro_VS.zip"
+   }
+  },
+  "uls-regiao-de-leiria": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Regiao-de-Leiria_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Regiao-de-Leiria_VS.zip"
+   }
+  },
+  "uls-braga": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Braga_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Braga_VS.zip"
+   }
+  },
+  "uls-alentejo-central": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alentejo-Central_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alentejo-Central_VS.zip"
+   }
+  },
+  "uls-tamega-e-sousa": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Tamega-e-Sousa_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Tamega-e-Sousa_VS.zip"
+   }
+  },
+  "uls-baixo-mondego": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Baixo-Mondego_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Baixo-Mondego_VS.zip"
+   }
+  },
+  "uls-sao-joao": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Sao-Joao_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Sao-Joao_VS.zip"
+   }
+  },
+  "uls-estuario-do-tejo": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Estuario-do-Tejo_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Estuario-do-Tejo_VS.zip"
+   }
+  },
+  "uls-leziria": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Leziria_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Leziria_VS.zip"
+   }
+  },
+  "uls-povoa-de-varzim-vila-do-conde": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Povoa-de-Varzim-Vila-do-Conde_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Povoa-de-Varzim-Vila-do-Conde_VS.zip"
+   }
+  },
+  "uls-barcelos-esposende": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Barcelos-Esposende_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Barcelos-Esposende_VS.zip"
+   }
+  },
+  "uls-loures-odivelas": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Loures_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Loures_VS.zip"
+   }
+  },
+  "uls-alto-alentejo": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alto-Alentejo_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alto-Alentejo_VS.zip"
+   }
+  },
+  "uls-matosinhos": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Matosinhos_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Matosinhos_VS.zip"
+   }
+  },
+  "uls-alto-minho": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alto-Minho_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Alto-Minho_VS.zip"
+   }
+  },
+  "uls-guarda": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Guarda_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Guarda_VS.zip"
+   }
+  },
+  "uls-baixo-alentejo": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Baixo-Alentejo_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Baixo-Alentejo_VS.zip"
+   }
+  },
+  "uls-castelo-branco": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Castelo-Branco_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Castelo-Branco_VS.zip"
+   }
+  },
+  "uls-nordeste": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Nordeste_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Nordeste_VS.zip"
+   }
+  },
+  "uls-litoral-alentejano": {
+   "claro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Litoral-Alentejano_VS.zip"
+   },
+   "escuro": {
+    "ficheiro": "https://www.sns.min-saude.pt/wp-content/uploads/2024/01/ULS-Litoral-Alentejano_VS.zip"
+   }
+  }
+ },
+ "falta": [
+  "ipo-coimbra"
+ ]
+}

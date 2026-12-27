@@ -29,6 +29,7 @@ export function cartaoEmpresaEstado(d: DadosEmpresasEstado, e: EmpresaEstado, se
   const k = e.v.rl.findLastIndex((v) => v !== null), r = e.v.rl[k] ?? 0, serie = (c: "rl" | "vn" | "trab") => e.v[c].filter((v): v is number => v !== null), t = (v: number) => { const x = euros(v), i = x.search(/\s/); return { valor: x.slice(0, i), sufixo: x.slice(i + 1) }; }, com = (["vn", "trab", "cp"] as const).filter((c) => e.v[c][k] !== null);
   return {
     titulo: `${e.curto}: contas de ${d.anos[k]}`,
+    logotipo: e.id,
     subtitulo: `${setor}. ${e.faz} ${r < 0 ? "Prejuízo" : "Lucro"} de ${eurosExtenso(Math.abs(r))} em ${d.anos[k]}.`,
     fonte: "Fonte: Conselho das Finanças Públicas",
     endereco: `lusometro.pt/empresas-do-estado/${e.id}`,

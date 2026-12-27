@@ -19,7 +19,7 @@ export interface DadosEmpresasEstado {
   relatorios: { anos: number[]; url: string }[]; intercalar: { ano: number; url: string; titulo: string };
 }
 /** O que cada bolha precisa de saber. */
-export interface Bolha { id: string; curto: string; setor: string; v: Record<"rl" | "cp" | "vn" | "trab", (number | null)[]>; quebra?: number }
+export interface Bolha { id: string; curto: string; /** O nome completo, para a pesquisa. */ n: string; setor: string; v: Record<"rl" | "cp" | "vn" | "trab", (number | null)[]>; quebra?: number; /** As empresas que lhe pertencem: o nome e a percentagem. */ g?: [string, number][] }
 export type MedidaBolha = keyof Bolha["v"];
 export const MEDIDAS: { id: MedidaBolha; nome: string; frase: string }[] = [
   { id: "rl", nome: "Resultado líquido", frase: "resultado líquido" }, { id: "cp", nome: "Capital próprio", frase: "capital próprio" }, { id: "vn", nome: "Volume de negócios", frase: "volume de negócios" }, { id: "trab", nome: "Trabalhadores", frase: "trabalhadores" },
@@ -30,3 +30,9 @@ export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFrac
 export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: c })}\u00a0%`;
 /** O logaritmo dos dois lados do zero: cada marca do eixo vale dez vezes a anterior. */
 export const escala = (v: number, base: number) => Math.sign(v) * Math.log10(1 + Math.abs(v) / base);
+const MINUSCULAS = ["de", "da", "do", "das", "dos", "e"], SIGLAS_NOMES = ["adp", "ii", "sa", "ace"];
+/** Os nomes em maiúsculas da lista da fonte, escritos com maiúsculas só nas iniciais e nas siglas. */
+export const bonito = (t: string) => {
+  const m = (s: string) => (s === s.toUpperCase() && s.length > 6 ? s.toLowerCase().replace(/\p{L}+/gu, (x) => (MINUSCULAS.includes(x) ? x : SIGLAS_NOMES.includes(x) ? x.toUpperCase() : `${x[0].toUpperCase()}${x.slice(1)}`)) : s);
+  return t.replace(/^A\.D\.A\.M\./, "ADAM").split(/\s+[-–]\s+/).map(m).join(" – ");
+};

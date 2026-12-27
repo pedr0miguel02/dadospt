@@ -22,6 +22,8 @@ export interface Moldura {
   endereco: string;
   /** Uma bandeira à esquerda do título (as imagens de um só país). */
   bandeira?: { src: string; proporcao: number } | null;
+  /** O logótipo da entidade de que a imagem trata, no canto de cima à direita. */
+  logotipo?: { src: string; proporcao: number } | null;
 }
 
 /**
@@ -35,10 +37,13 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
   if (!medir) throw new Error("Este navegador não consegue desenhar a imagem.");
   const imgBandeira = m.bandeira ? await carregarImagem(m.bandeira.src) : null;
   const wBandeira = imgBandeira && m.bandeira ? Math.round(30 * m.bandeira.proporcao) + 16 : 0;
+  const imgLogo = m.logotipo ? await carregarImagem(m.logotipo.src) : null;
+  const hLogo = m.logotipo ? Math.min(60, 230 / m.logotipo.proporcao, Math.sqrt(8200 / m.logotipo.proporcao)) : 0, wLogo = imgLogo && m.logotipo ? Math.round(hLogo * m.logotipo.proporcao) : 0;
+  const wTitulo = largura - 2 * MARGEM - wBandeira - (wLogo ? wLogo + 32 : 0);
   letra(medir, 800, 38, "semi-expanded");
-  const tamTitulo = medir.measureText(m.titulo).width > largura - 2 * MARGEM - wBandeira ? 32 : 38;
+  const tamTitulo = medir.measureText(m.titulo).width > wTitulo ? 32 : 38;
   letra(medir, 800, tamTitulo, "semi-expanded");
-  const titulo = partir(medir, m.titulo, largura - 2 * MARGEM - wBandeira, 2);
+  const titulo = partir(medir, m.titulo, wTitulo, 2);
   letra(medir, 400, 19);
   const sub = partir(medir, m.subtitulo, largura - 2 * MARGEM, 2);
   letra(medir, 600, 17);
@@ -74,6 +79,7 @@ export async function comMoldura(m: Moldura, alturaPainel: number, desenhar: (ct
     ctx.lineWidth = 1;
     ctx.strokeRect(MARGEM + 0.5, yb + 0.5, w - 1, h - 1);
   }
+  if (imgLogo && wLogo) ctx.drawImage(imgLogo, largura - MARGEM - wLogo, y + (tamTitulo + 10 - hLogo) / 2, wLogo, hLogo);
   letra(ctx, 800, tamTitulo, "semi-expanded");
   ctx.fillStyle = c("--tinta");
   for (const t of titulo) { y += tamTitulo; ctx.fillText(t, MARGEM + wBandeira, y); y += 4; }

@@ -3,12 +3,12 @@ import "server-only";
 
 import type { Achado } from "@/components/Analise";
 
-import { type Bolha, type DadosEmpresasEstado, num, pct } from "./empresasEstado";
+import { bonito, type Bolha, type DadosEmpresasEstado, num, pct } from "./empresasEstado";
 import { lerDados } from "./estradasDados";
 import { euros } from "./euros";
 
 export const dadosEmpresasEstado = () => lerDados<DadosEmpresasEstado>("temas/empresas-estado.json");
-export const bolhas = (d: DadosEmpresasEstado): Bolha[] => d.empresas.map((e) => ({ id: e.id, curto: e.curto, setor: e.setor, v: { rl: e.v.rl, cp: e.v.cp, vn: e.v.vn, trab: e.v.trab }, ...(e.quebra ? { quebra: e.quebra } : {}) }));
+export const bolhas = (d: DadosEmpresasEstado): Bolha[] => d.empresas.map((e) => ({ id: e.id, curto: e.curto, n: e.nome, setor: e.setor, v: { rl: e.v.rl, cp: e.v.cp, vn: e.v.vn, trab: e.v.trab }, ...(e.quebra ? { quebra: e.quebra } : {}), ...(e.grupo.length ? { g: e.grupo.map((x): [string, number] => [bonito(x.nome), x.pct]) } : {}) }));
 
 /** Os contratos que a empresa celebrou nos últimos três anos, dos dados da análise de contratos (só há os das entidades com mais contratos). */
 interface Lupa { atualizado: string; entidades: Record<string, { n: string; t: [number, number]; g: Partial<Record<"c" | "a" | "p", [number, number]>>; a: [number, number, number, number, number][] }> }

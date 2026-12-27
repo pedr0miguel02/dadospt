@@ -11,6 +11,7 @@ import { enderecoBandeira } from "./bandeirasImagem";
 import { scaleLinear } from "d3-scale";
 
 import { PROPORCAO } from "./bandeiras";
+import LOGOTIPOS from "./logotiposEmpresas.json";
 import type { CartaoPartilha, ItemBarra, ItemNumero, PartidoHemiciclo, Visual } from "./cartaoPartilha";
 import { c, desenharImagem, letra, partir, retanguloRedondo, type LinhaImagem } from "./imagemGrafico";
 import { comMoldura } from "./imagemRanking";
@@ -60,6 +61,12 @@ function luminancia(hex: string): number {
 }
 /** Texto por cima de uma cor: preto nas claras (o amarelo, como nos avisos do IPMA), branco nas escuras. */
 export const tintaSobre = (fundo: string) => (luminancia(fundo) > 0.42 ? "#1b1b1b" : "#ffffff");
+
+/** O logótipo de uma empresa do Estado, na versão para fundo claro. */
+function logotipo(id: string): { src: string; proporcao: number } | null {
+  const m = (LOGOTIPOS as unknown as Record<string, [number, number]>)[id];
+  return m ? { src: `/empresas-estado/${id}.png`, proporcao: m[0] / m[1] } : null;
+}
 
 /** A bandeira de um país: as dos Estados-membros nas proporções oficiais, as outras em 4:3. */
 function bandeira(codigo: string): { src: string; proporcao: number } | null {
@@ -1511,7 +1518,7 @@ export async function desenharCartao(cartao: CartaoPartilha): Promise<Blob> {
   }
   const q = await peca(v);
   return comMoldura(
-    { titulo: cartao.titulo, subtitulo: cartao.subtitulo, destaque: cartao.destaque, fonte: cartao.fonte, notas: cartao.notas, endereco: cartao.endereco, bandeira: cartao.bandeira ? bandeira(cartao.bandeira) : null },
+    { titulo: cartao.titulo, subtitulo: cartao.subtitulo, destaque: cartao.destaque, fonte: cartao.fonte, notas: cartao.notas, endereco: cartao.endereco, bandeira: cartao.bandeira ? bandeira(cartao.bandeira) : null, logotipo: cartao.logotipo ? logotipo(cartao.logotipo) : null },
     q.altura,
     (ctx, p) => q.desenhar(ctx, p),
   );

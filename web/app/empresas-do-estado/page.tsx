@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Analise } from "@/components/Analise";
-import { Carteira, Esforco, Evolucao, Lista } from "@/components/empresas-estado/Estado";
+import { Carteira, Esforco, Evolucao } from "@/components/empresas-estado/Estado";
+import { Lista } from "@/components/empresas-estado/Lista";
 import { Retrato } from "@/components/empresas-estado/Retrato";
 import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
@@ -36,7 +37,7 @@ export default function PaginaEmpresasEstado() {
         <header className="tema-cabeca">
           <IconeTema tema="empresas-do-estado" tamanho={72} classe="tema-icone" />
           <h1>Empresas do Estado</h1>
-          <p className="tema-resumo">Contas, trabalhadores e dinheiro recebido do Estado de cada uma das {d.empresas.filter((e) => !e.ate).length} empresas públicas, com uma ficha por empresa.</p>
+          <p className="tema-resumo">Contas, trabalhadores e dinheiro recebido do Estado de cada uma das {d.empresas.length} empresas e grupos do Estado, com uma ficha por empresa.</p>
         </header>
         <Retrato anos={d.anos} setores={d.setores} empresas={b} fonte={CFP} />
         <Lista anos={d.anos} setores={d.setores} empresas={b} fonte={CFP} />
