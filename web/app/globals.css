@@ -948,7 +948,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
 .resumo-variacao { grid-area: var; font-size: 0.85rem; justify-self: end; }
 .resumo-variacao .variacao { font-size: 0.85rem; }
 .resumo-linha { grid-area: linha; display: block; width: 100%; height: auto; max-width: 340px; justify-self: end; }
-.resumo-linha path { vector-effect: non-scaling-stroke; }
+.resumo-linha path { vector-effect: non-scaling-stroke; } .resumo-linha-espera { aspect-ratio: 300 / 46; }
 @media (max-width: 559px) { .resumo-linha { max-width: none; margin-top: 8px; } }
 .resumo-periodo { grid-area: periodo; font-size: 0.8rem; color: var(--tinta-3); }
 
@@ -1506,7 +1506,8 @@ h2 > .info, h3 > .info { margin-left: 6px; vertical-align: calc(0.35em - 8px); }
 .cartao-valor strong { font-size: 1.478rem; font-weight: 600; line-height: 1; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 .cartao-valor small { font-size: 0.78rem; color: var(--tinta-2); }
 .cartao-var .variacao { font-size: 0.82rem; }
-.cartao-linha { width: 100%; height: auto; margin-top: auto; }
+.cartao-linha { width: 100%; height: auto; margin-top: auto; } .cartao-linha-espera { display: block; aspect-ratio: 6; }
+.cartao-var { min-height: 1.31rem; }
 .cartao-periodo { font-size: 0.76rem; color: var(--tinta-3); }
 /* No telemóvel, uma lista: o valor à esquerda e a evolução à direita, sem caixas */
 @media (max-width: 559px) {

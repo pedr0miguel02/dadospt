@@ -50,7 +50,7 @@ function usarResumo<T extends Element>(codigo: string, fonte: FonteExtra) {
         obs.disconnect();
         RESUMO[fonte](codigo).then((x) => { if (vivo) (x ? setS(x) : setFalhou(true)); }, () => { if (vivo) setFalhou(true); });
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "500px 0px" },
     );
     obs.observe(el);
     return () => { vivo = false; obs.disconnect(); };
@@ -79,7 +79,7 @@ export function LinhaEurostat({ i, fonte = "eurostat" }: { i: ItemResumoEurostat
           ) : falhou ? <span className="resumo-numero" aria-hidden="true">—</span> : <span className="resumo-numero resumo-espera" aria-hidden="true" />}
         </span>
         <span className="resumo-variacao">{s && v && <Variacao v={v} freq={s.freq} unidade={s.unidade} curta />}</span>
-        {s && <Sparkline serie={s} largura={300} altura={46} classe="resumo-linha" />}
+        {s ? <Sparkline serie={s} largura={300} altura={46} classe="resumo-linha" /> : !s && !falhou && <span className="resumo-linha resumo-linha-espera" aria-hidden="true" />}
         <span className="resumo-periodo">{periodo ?? (falhou ? "Indisponível neste momento" : "A carregar…")}</span>
       </Link>
     </li>
@@ -97,7 +97,7 @@ export function CartaoEurostat({ i, tema, fonte = "eurostat" }: { i: ItemResumoE
         {partes ? <><strong>{partes.numero}</strong>{partes.sufixo && <small>{partes.sufixo}</small>}</> : falhou ? <strong>—</strong> : <strong className="resumo-espera" aria-hidden="true" />}
       </span>
       <span className="cartao-var">{s && v && <Variacao v={v} freq={s.freq} unidade={s.unidade} curta />}</span>
-      {s && <Sparkline serie={s} largura={240} altura={40} classe="cartao-linha" />}
+      {s ? <Sparkline serie={s} largura={240} altura={40} classe="cartao-linha" /> : !s && !falhou && <span className="cartao-linha cartao-linha-espera" aria-hidden="true" />}
       <span className="cartao-periodo">{periodo ?? (falhou ? "Indisponível neste momento" : " ")}</span>
     </Link>
   );

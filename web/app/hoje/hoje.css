@@ -117,7 +117,7 @@
   transform: translate(-50%, -50%); background: color-mix(in srgb, var(--agravamento) 55%, transparent); box-shadow: 0 0 0 1px var(--pedra);
 }
 .hj-dia-sismos span[data-sentido] { background: var(--agravamento); }
-.hj-dia-legenda { position: absolute; left: 0; bottom: 2px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--tinta-3); }
+.hj-dia-legenda { position: absolute; z-index: 1; left: 0; bottom: 2px; padding-right: 6px; background: var(--pedra); display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--tinta-3); }
 .hj-dia-legenda i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--agravamento) 55%, transparent); }
 .hj-dia-eventos { list-style: none; margin: 0; padding: 0; }
 .hj-dia-eventos li {

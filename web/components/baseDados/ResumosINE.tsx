@@ -68,7 +68,7 @@ function usarResumo<T extends Element>(codigo: string, soCopia = false) {
           }
         });
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "500px 0px" },
     );
     obs.observe(el);
     return () => { vivo = false; obs.disconnect(); };
@@ -100,7 +100,7 @@ export function CartaoINE({ i, tema }: { i: ItemResumoINE; tema: string | null }
         {partes ? <><strong>{partes.numero}</strong>{partes.sufixo && <small>{partes.sufixo}</small>}</> : r?.ultimo ? <strong>{r.ultimo.texto}</strong> : erro ? <strong>—</strong> : <strong className="resumo-espera" aria-hidden="true" />}
       </span>
       <span className="cartao-var">{s && v && <Variacao v={v} freq={s.freq} unidade={s.unidade} curta />}</span>
-      {s && <Sparkline serie={s} largura={240} altura={40} classe="cartao-linha" />}
+      {s ? <Sparkline serie={s} largura={240} altura={40} classe="cartao-linha" /> : !r && !erro && <span className="cartao-linha cartao-linha-espera" aria-hidden="true" />}
       <span className="cartao-periodo">{periodo ?? (erro ? "Indisponível neste momento" : i.u ? `Último período: ${i.u}` : "\u00a0")}</span>
     </Link>
   );
@@ -125,7 +125,7 @@ export function LinhaINE({ i, soCopia = false }: { i: ItemResumoINE; soCopia?: b
           )}
         </span>
         <span className="resumo-variacao">{s && v && <Variacao v={v} freq={s.freq} unidade={s.unidade} curta />}</span>
-        {s && <Sparkline serie={s} largura={300} altura={46} classe="resumo-linha" />}
+        {s ? <Sparkline serie={s} largura={300} altura={46} classe="resumo-linha" /> : !r && !erro && !semCopia && <span className="resumo-linha resumo-linha-espera" aria-hidden="true" />}
         <span className="resumo-periodo">
           {periodo ?? (erro ? "Indisponível neste momento" : i.u ? `Último período: ${i.u}` : semCopia ? "\u00a0" : "A carregar…")}
         </span>

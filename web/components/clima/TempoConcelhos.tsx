@@ -86,7 +86,7 @@ export function TempoConcelhos({ temperatura, chuva, nomes, slugs }: {
         </svg>
       </div>
       <div className="tc2-corpo">
-        {geo && (
+        {!geo ? <div className="tc2-mapa tc2-mapa-espera" aria-hidden="true" /> : (
           <MapaZoom className="tc2-mapa" vista={geo.vista.join(" ")} max={8} role="group" aria-label={`${medida === "max" ? "Temperatura máxima" : medida === "min" ? "Temperatura mínima" : "Chuva"} em cada concelho do continente`} onPointerLeave={() => setAtivo(null)}>
             {geo.formas.map((f) => { const v = vs[f.codigo]; return <a key={f.codigo} href={`/concelhos/${slugs[f.codigo]}`} tabIndex={-1} aria-label={`${f.nome}: ${v === undefined ? "sem valor" : ler(v)}`} onPointerEnter={() => setAtivo(f.codigo)}><path d={f.d} fillRule="evenodd" className={`tc2-area${v === undefined ? " vazia" : classe(v)}${f.codigo === a ? " ativa" : ""}`} style={v === undefined ? undefined : { fill: cor(v) }} /></a>; })}
           </MapaZoom>

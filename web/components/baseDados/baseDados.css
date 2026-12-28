@@ -45,6 +45,8 @@
 .bd-aviso .botao-secundario { background: none; cursor: pointer; }
 
 .bd-carregar { display: grid; gap: 12px; color: var(--tinta-2); padding: 28px 0 40px; max-width: 420px; }
+/* No cartão do último valor, o espaço que ele vai ocupar, para a página não saltar */
+.indicador-mudanca > .bd-carregar { min-height: 230px; align-content: center; padding: 0; }
 .bd-carregar-barra {
   display: block; height: 3px; border-radius: 3px; background: var(--grelha); position: relative; overflow: hidden;
 }
