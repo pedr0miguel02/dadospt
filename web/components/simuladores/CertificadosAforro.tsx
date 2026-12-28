@@ -13,9 +13,10 @@ import { ComoLer } from "@/components/Info";
 
 const euros = (v: number, c = 0) => `${numero(v, c)} €`;
 
-export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; periodo: string } | null }) {
+/** A taxa base segue a Euribor a três meses, entre 0 % e 2,5 %: abre na da última média mensal. */
+export function SimuladorAforro({ inflacao, euribor }: { inflacao: { valor: number; periodo: string } | null; euribor: { valor: number; periodo: string } | null }) {
   const [montante, setMontante] = useState<number | null>(10_000);
-  const [base, setBase] = useState(2.5);
+  const [base, setBase] = useState(euribor ? Math.round(Math.min(2.5, Math.max(0, euribor.valor)) * 20) / 20 : 2.5);
   const [ano, setAno] = useState(10);
   const [precos, setPrecos] = useState<number | null>(inflacao ? Math.round(inflacao.valor * 10) / 10 : 2);
   const capital = montante ?? 0, valido = capital >= 100 && capital <= 250_000;
@@ -42,7 +43,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
         <div className="sim-campo">
           <label className="sim-rotulo" htmlFor="smt-base">Taxa base: <strong>{numero(base, 2)} %</strong></label>
           <input id="smt-base" type="range" className="sim-deslizar" min={0} max={2.5} step={0.05} value={base} onChange={(e) => setBase(Number(e.target.value))} style={{ "--p": `${(base / 2.5) * 100}%` } as React.CSSProperties} />
-          <p className="sim-ajuda">Segue a Euribor a três meses, muda todos os meses e nunca passa de 2,5 %, o valor de dezembro de 2026.</p>
+          <p className="sim-ajuda">Segue a Euribor a três meses{euribor ? `, que foi de ${numero(euribor.valor, 2)} % em média em ${euribor.periodo}` : ""}. Muda todos os meses e fica sempre entre 0 % e 2,5 %.</p>
         </div>
         <div className="sim-campo">
           <label className="sim-rotulo" htmlFor="smt-prazo">Resgatar ao fim de: <strong>{ano} {ano === 1 ? "ano" : "anos"}</strong></label>

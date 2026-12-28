@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 import { SimuladorAforro } from "@/components/simuladores/CertificadosAforro";
 import { PaginaSimulador } from "@/components/simuladores/PaginaSimulador";
-import { dadosInvestimento } from "@/lib/simuladores";
+import { dadosCredito, dadosInvestimento } from "@/lib/simuladores";
 
 export const metadata: Metadata = {
   title: "Certificados de Aforro, série F: simulador dos juros",
@@ -13,8 +13,10 @@ export const metadata: Metadata = {
 
 export default function Aforro() {
   const { inflacao } = dadosInvestimento();
+  const { euribor, mesEuribor } = dadosCredito();
+  const tres = euribor.find((x) => x.prazo === "3");
   return (
-    <PaginaSimulador caminho="certificados-de-aforro" titulo="Certificados de Aforro" simulador={<SimuladorAforro inflacao={inflacao ? { valor: inflacao.valor, periodo: inflacao.periodo } : null} />}
+    <PaginaSimulador caminho="certificados-de-aforro" titulo="Certificados de Aforro" simulador={<SimuladorAforro inflacao={inflacao ? { valor: inflacao.valor, periodo: inflacao.periodo } : null} euribor={tres ? { valor: tres.valor, periodo: mesEuribor } : null} />}
       resumo="Aplicação de poupança do Estado com prazo até 15 anos e um prémio que aumenta com o tempo. O simulador calcula o valor em cada ano e compara‑o com a inflação."
       metodo={<>
         <ul>

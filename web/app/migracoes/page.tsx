@@ -1,4 +1,3 @@
-import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -146,7 +145,7 @@ export default async function Migracoes() {
           <IconeTema tema="migracoes" tamanho={72} classe="tema-icone" />
           <h1>Migrações</h1>
           <p className="tema-resumo">Estrangeiros residentes em Portugal por nacionalidade, motivos das autorizações de residência, entradas e saídas do país, aquisição de nacionalidade e pedidos de asilo. São os dados oficiais que o INE e a AIMA enviam ao Eurostat.</p>
-          <p className="mg-nota">Eurostat, verificado a {dataHora(verificadoEm("migracoes", d.verificado))}.</p>
+          <p className="mg-nota">Eurostat, verificado a {dataHora(d.verificado)}.</p>
         </header>
 
         <section className="mg-abertura" aria-labelledby="mg-quantos">

@@ -1,4 +1,3 @@
-import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -51,7 +50,7 @@ export default function RegioesNaEuropa() {
           <h1>Regiões portuguesas na Europa</h1>
           <p className="tema-resumo">As nove regiões de Portugal comparadas com as cerca de {maximo} regiões da União Europeia, em {d.indicadores.length} indicadores do Eurostat.</p>
           <p className="rg-fonte-topo">
-            Regiões NUTS 2 de 2024. Valores do Eurostat, verificados a {dataCurta(verificadoEm("paises", d.verificado).slice(0, 10))}; os valores estimados não estão incluídos.
+            Regiões NUTS 2 de 2024. Valores do Eurostat, verificados a {dataCurta(d.verificado.slice(0, 10))}; os valores estimados não estão incluídos.
           </p>
         </header>
 

@@ -44,7 +44,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
   `NOMES_CERTOS` repõe o nome. Os anos anteriores ao último voltam a ser lidos, um por recolha, quando a leitura tem mais de 30 dias.
 - **Eleições de 1975**: no ficheiro oficial os nulos estão somados aos brancos (a coluna dos nulos está a zero e a dos brancos é a diferença entre votantes e votos nas listas): aparecem num só número (`brancosComNulos`) e não entram nos gráficos.
 - **Dívida das câmaras**: um limite a zero na lista da DGAL («**») é uma câmara que não entregou as contas, e não uma dívida de 0 €. O prazo médio de pagamentos muda de método em 2020 (POCAL para SNC-AP), e a nota diz isso.
-- **Datas de verificação**: «verificado a» usa a última recolha com sucesso (`lib/verificado.ts`), e não a data do ficheiro, que só muda quando a fonte muda.
+- **Datas de verificação**: «verificado a» e «lido a» são as datas do próprio ficheiro de dados (`verificado` ou `lido`), e não a de `data/recolhas.json`, que também conta como sucesso as vezes em que a recolha decide não perguntar à fonte.
 - **Nomes dos indicadores do INE**: `nomeLegivel` tira os códigos das contas nacionais («(B.1*g)») e as duas formas do género («Alunas/os»); `nomeBase` continua a ser a chave que junta as versões.
 
 ## 27 de dezembro de 2026: revisão da segurança, dos termos e do contraste

@@ -1,4 +1,3 @@
-import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -42,7 +41,7 @@ export default function OrcamentoDaUE() {
           <IconeTema tema="orcamento-ue" tamanho={72} classe="tema-icone" />
           <h1>Orçamento da União Europeia</h1>
           <p className="tema-resumo">Todos os países contribuem para o orçamento da União Europeia e todos recebem fundos. Em alguns, a contribuição é superior aos fundos recebidos; noutros, é inferior. A página mostra os 27 países entre 2000 e {ultimo}.</p>
-          <p className="oue-fonte">Dados da Comissão Europeia, verificados a {dataCurta(verificadoEm("orcamento_ue", d.verificado).slice(0, 10))}. A preços de cada ano.</p>
+          <p className="oue-fonte">Dados da Comissão Europeia, verificados a {dataCurta(d.verificado.slice(0, 10))}. A preços de cada ano.</p>
         </header>
 
         <section className="oue-seccao" aria-labelledby="oue-saldo">
