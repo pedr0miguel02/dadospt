@@ -16,6 +16,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -203,7 +204,7 @@ function Hospitais({ d, ano }: { d: DadosInternamentos; ano: string }) {
     <section aria-labelledby="int-hosp">
       <TituloSeccao id="int-hosp">Motivos de internamento em cada hospital, em {ano}<Info sobre="este gráfico"><Ler>Em cada linha, cada ponto é um hospital ou uma unidade local de saúde, posicionado pela percentagem desse motivo nos seus internamentos. O traço é o valor do conjunto do continente. A escala é mais larga nas percentagens pequenas, onde está a maioria dos pontos. Os institutos de oncologia têm valores muito altos nos tumores.</Ler></Info></TituloSeccao>
       <div className="int-comandos">
-        <label data-sem-imagem><span>Hospital</span><select value={h} onChange={(e) => setH(Number(e.target.value))}>{regioes.map((r) => <optgroup key={r} label={r}>{lista.filter((l) => l.regiao === r).map((l) => <option key={l.i} value={l.i}>{l.nome}</option>)}</optgroup>)}</select></label>
+        <label data-sem-imagem><span>Hospital</span><ListaEscolha rotulo="Hospital" valor={String(h)} onEscolher={(v) => setH(Number(v))} opcoes={regioes.flatMap((r) => lista.filter((l) => l.regiao === r).map((l) => ({ valor: String(l.i), rotulo: l.nome, grupo: r })))} /></label>
       </div>
       <p className="int-frase"><b>{nome}</b>: {n0(tot[h])} internamentos. Em comparação com o conjunto do continente, têm maior peso {MOTIVO[d.capitulos[mais[0]][0]].nome.toLowerCase()} ({pct(parte(h, mais[0]))}, em comparação com {pct(noPais(mais[0]))}) e menor peso {MOTIVO[d.capitulos[menos[0]][0]].nome.toLowerCase()} ({pct(parte(h, menos[0]))}, em comparação com {pct(noPais(menos[0]))}).</p>
       <div ref={caixa} className="int-hosp">

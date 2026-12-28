@@ -21,6 +21,7 @@ import { EscolherPais } from "./EscolherPais";
 import { Partilhar } from "./Partilhar";
 import { Sparkline } from "./Sparkline";
 import { Variacao } from "./Variacao";
+import { ListaEscolha } from "./ListaEscolha";
 
 const INICIAIS = 20;
 const ANOS_LINHA = 15;
@@ -201,9 +202,7 @@ export function PorPais({ grupo, mensal, unidade, papel, nome }: {
           <h3 className="por-uls-titulo">
             Todos os países {papel} em{" "}
             <label className="sr-only" htmlFor="ano-paises">Ano</label>
-            <select id="ano-paises" className="por-pais-ano" value={ano} onChange={(e) => { setAno(e.target.value); setTodos(false); }}>
-              {anos.map(([a]) => <option key={a} value={a}>{a}</option>)}
-            </select>
+            <ListaEscolha id="ano-paises" className="por-pais-ano" rotulo="Ano" valor={ano} onEscolher={(a) => { setAno(a); setTodos(false); }} opcoes={anos.map(([a]) => ({ valor: a, rotulo: a }))} />
           </h3>
           <div className="por-pais-ferramentas">
             <div className="por-pais-procura">

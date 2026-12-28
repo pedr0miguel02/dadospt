@@ -17,6 +17,7 @@ import { useLargura } from "@/lib/useLargura";
 import { PontosMapa } from "./PontosMapa";
 
 import "@/components/graficos/graficos.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 const TIPOS = Object.keys(TIPOS_CENTRAL) as TipoCentral[];
@@ -89,7 +90,7 @@ function PorConcelho({ d, concelhos }: { d: DadosCentrais; concelhos: { nome: st
     <section aria-labelledby="cee-concelho">
       <TituloSeccao id="cee-concelho">{`As centrais ${emLugar(con)}`}<Info sobre="as centrais de cada concelho"><Ler>Cada barra é um concelho: à esquerda, os que têm mais aerogeradores; à direita, os que têm mais painéis. Segue-se a lista das centrais do concelho escolhido.</Ler>Uma central que ocupa mais de um concelho é contada em todos. A área solar é a dos blocos de painéis, em hectares, e inclui as centrais que ainda não têm licença de exploração. A potência é a instalada, em MVA, quando está no cadastro.</Info></TituloSeccao>
       <div className="cee-topos">{barras("Mais aerogeradores", topo, n0, TIPOS_CENTRAL.eolica.cor)}{barras("Mais área de painéis solares licenciada", sol, (v) => `${n0(v)} ha`, TIPOS_CENTRAL.solar.cor)}</div>
-      <label className="cee-lugar" data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => setCon(e.target.value)}>{porNome.map((c) => <option key={c.nome} value={c.nome}>{c.nome}</option>)}</select></label>
+      <label className="cee-lugar" data-sem-imagem><span>Concelho</span><ListaEscolha rotulo="Concelho" valor={con} onEscolher={setCon} opcoes={porNome.map((c) => ({ valor: c.nome, rotulo: c.nome }))} /></label>
       <ul className="cee-lista" aria-live="polite">{l.slice(0, 24).map(({ i, c }) => <li key={i}><i style={{ background: TIPOS_CENTRAL[c.t].cor }} /><div><b>{c.n}</b><span>{TIPOS_CENTRAL[c.t].um}{c.sub === "Mini-hidrica" ? ", mini-hídrica" : c.sub === "GasNatural" ? ", a gás natural" : ""}{aero.get(i) ? `, ${n0(aero.get(i)!)} aerogerador${aero.get(i) === 1 ? "" : "es"}` : ""}{c.mw ? `, ${mw(c.mw)}` : ""}{c.exp ?? c.lic ? `, ${c.exp ?? c.lic}` : ""}</span>{c.q && <small>{c.q}</small>}</div></li>)}</ul>
       {l.length > 24 && <p className="cee-nota">Outras {n0(l.length - 24)}, as mais pequenas.</p>}
     </section>

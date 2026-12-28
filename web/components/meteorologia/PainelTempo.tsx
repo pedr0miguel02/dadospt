@@ -19,6 +19,7 @@ import { MapaZoom, type Caixa } from "../MapaZoom";
 import { useLargura } from "@/lib/useLargura";
 import { IconeTempo } from "./IconeTempo";
 import { ComoLer } from "@/components/Info";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 /** Num ecrã estreito o mapa mostra só o continente (as ilhas passam para a lista por baixo). */
 const TODO: Caixa = [0, 0, TEMPO_LARGURA, TEMPO_ALTURA], SO_CONTINENTE: Caixa = [286, 8, 348, 624];
@@ -209,11 +210,12 @@ export function PainelTempo({ datas: datasLidas, locais, valores: valoresLidos, 
       <div className="pt-painel">
         <label className="pt-local">
           <span className="sr-only">Localidade</span>
-          <select value={id} onChange={(e) => setId(e.target.value)}>
-            <optgroup label="Continente">{continente.map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}</optgroup>
-            <optgroup label="Madeira">{ilhas("30").map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}</optgroup>
-            <optgroup label="Açores">{ilhas("20").map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}</optgroup>
-          </select>
+          <ListaEscolha
+            rotulo="Localidade"
+            valor={id}
+            onEscolher={setId}
+            opcoes={([["Continente", continente], ["Madeira", ilhas("30")], ["Açores", ilhas("20")]] as const).flatMap(([grupo, ls]) => ls.map((l) => ({ valor: l.id, rotulo: l.nome, grupo })))}
+          />
         </label>
         {d && (
           <div className="pt-agora" key={`${id}-${k}`}>

@@ -12,6 +12,7 @@ import { type DadosEmpresas, num, pct, porAno, ultimos12 } from "@/lib/empresas"
 import { MESES } from "@/lib/obitosTipos";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const nomeMes = (m: string) => `${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}`, maiuscula = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 
@@ -59,7 +60,7 @@ export function PorConcelho({ r, nomes, pop, fonte }: { r: DadosEmpresas["regist
         <MapaValores valores={Object.fromEntries(t.map((y) => [y.c, valor(y)]))} classe={classe} escolhido={sel} aoEscolher={(c) => { if (r.concelhos[c]) setSel(c); }} rotulo="Empresas constituídas em cada concelho" dica={(c, v) => { const y = t.find((z) => z.c === c); return v === null || !y ? "Sem dados" : `${f(v)} ${un}\nConstituídas: ${num(y.cria)}\nDissolvidas: ${num(y.diz)}`; }}
           legenda={<ul className="emp-classes">{["Menos de " + f(LIM[0]), ...LIM.slice(0, -1).map((l, i) => `${f(l)} a ${f(LIM[i + 1])}`), `${f(LIM[3])} ou mais`].map((l, i) => <li key={l}><i className={`mapa-${i + 1}`} />{l}</li>)}</ul>} />
         <div className="emp-terra">
-          <label className="emp-lista" data-sem-imagem="">Concelho<select value={sel} onChange={(e) => setSel(e.target.value)}>{[...t].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((y) => <option key={y.c} value={y.c}>{y.nome}</option>)}</select></label>
+          <label className="emp-lista" data-sem-imagem="">Concelho<ListaEscolha rotulo="Concelho" valor={sel} onEscolher={setSel} opcoes={[...t].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((y) => ({ valor: y.c, rotulo: y.nome }))} /></label>
           <p className="emp-frase" aria-live="polite">Em {x.nome} constituíram‑se <b>{num(x.cria)} empresas</b> e dissolveram‑se <b data-t="d">{num(x.diz)}</b>, de {periodo}. São {num(x.taxa, 1)} constituídas por mil habitantes. É o {num(lugar)}.º dos {t.length} concelhos neste indicador.</p>
           <ul className="emp-anos">{anos.map((a, i) => { const m = Math.max(...anos.map((z) => z.v), ...anosD.map((z) => z.v), 1); return <li key={a.ano}><span>{a.ano}</span><div><i data-t="c" style={{ "--w": a.v / m } as React.CSSProperties} /><b>{num(a.v)}</b></div><div><i data-t="d" style={{ "--w": anosD[i].v / m } as React.CSSProperties} /><b>{num(anosD[i].v)}</b></div></li>; })}</ul>
           <ol className="emp-ordem">{ord.slice(0, 8).map((y, i) => <li key={y.c}><button type="button" aria-pressed={y.c === sel} onClick={() => setSel(y.c)}><span>{i + 1}</span>{y.nome}<b>{f(valor(y))}</b></button></li>)}</ol>

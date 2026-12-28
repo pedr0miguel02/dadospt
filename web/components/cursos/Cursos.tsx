@@ -17,6 +17,7 @@ import { caixa, type Grupo } from "@/lib/distribuicao";
 import { useLargura } from "@/lib/useLargura";
 
 import { Ficha } from "./Ficha";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -83,8 +84,8 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
           <Seletor legenda="Ver" valor={leitura} onMudar={(v) => setLeitura(v as Leitura)} opcoes={LEITURAS.map(({ valor, rotulo }) => ({ valor, rotulo }))} />
           {leitura === "area" && <Seletor legenda="Desenho" valor={vista} onMudar={(v) => setVista(v as typeof vista)} opcoes={[{ valor: "pontos", rotulo: "Pontos" }, { valor: "caixas", rotulo: "Caixas" }, { valor: "violinos", rotulo: "Violinos" }]} />}
           <Seletor legenda="Escolas" valor={tipo} onMudar={setTipo} opcoes={[{ valor: "todas", rotulo: "Todas" }, { valor: "pub", rotulo: "Públicas" }, { valor: "pri", rotulo: "Privadas" }]} />
-          <label>Área <select value={area} onChange={(e) => setArea(Number(e.target.value))}><option value={-1}>Todas</option>{areas.map((a, i) => <option key={a} value={i}>{a}</option>)}</select></label>
-          <label>Distrito <select value={distrito} onChange={(e) => setDistrito(Number(e.target.value))}><option value={-1}>Todos</option>{distritos.map((a, i) => <option key={a} value={i}>{a}</option>)}</select></label>
+          <label>Área <ListaEscolha rotulo="Área" valor={String(area)} onEscolher={(v) => setArea(Number(v))} opcoes={[{ valor: "-1", rotulo: "Todas" }, ...areas.map((a, i) => ({ valor: String(i), rotulo: a }))]} /></label>
+          <label>Distrito <ListaEscolha rotulo="Distrito" valor={String(distrito)} onEscolher={(v) => setDistrito(Number(v))} opcoes={[{ valor: "-1", rotulo: "Todos" }, ...distritos.map((a, i) => ({ valor: String(i), rotulo: a }))]} /></label>
         </div>
         <p className="csu-frase" aria-live="polite">{leitura === "area" && vista !== "pontos" ? "Cada linha é uma área, com as notas médias de entrada de todos os seus cursos. O ponto amarelo é o curso da ficha." : L.frase} {comNota.length ? <><b>{n0(altas)}</b> dos <b>{n0(comNota.length)}</b> cursos apresentados têm média de 16 ou mais.</> : "Nenhum curso com estes filtros tem nota de entrada neste ano."}</p>
         {leitura === "area" && vista !== "pontos" ? (
@@ -206,7 +207,7 @@ function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, e
     <section aria-labelledby="csu-mesmo">
       <TituloSeccao id="csu-mesmo" ler={<>Cada linha é uma escola que tem este curso. Em cada coluna, a barra mais comprida corresponde ao valor mais alto. Pode ordenar por qualquer coluna.</>}>{mostra}, por escola</TituloSeccao>
       <div className="csu-comandos" data-sem-imagem>
-        <label>Curso <select value={nomes.includes(mostra) ? mostra : ""} onChange={(e) => aoNome(e.target.value)}>{!nomes.includes(mostra) && <option value="">{mostra}</option>}{nomes.map((n) => <option key={n}>{n}</option>)}</select></label>
+        <label>Curso <ListaEscolha rotulo="Curso" valor={nomes.includes(mostra) ? mostra : ""} onEscolher={aoNome} convite={nomes.includes(mostra) ? undefined : mostra} opcoes={nomes.map((n) => ({ valor: n, rotulo: n }))} /></label>
         <Seletor legenda="Ordenar por" valor={por} onMudar={(v) => setPor(v as Coluna)} opcoes={[{ valor: "nota", rotulo: "Nota" }, { valor: "ficou", rotulo: "Continuam" }, { valor: "tempo", rotulo: "Conclusão no tempo previsto" }, { valor: "desemprego", rotulo: "Desemprego" }]} />
       </div>
       <div className="csu-tabela" role="group" aria-label={`${mostra} em cada escola`}>

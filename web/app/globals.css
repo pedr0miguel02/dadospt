@@ -197,11 +197,33 @@ a { color: var(--azulejo); text-decoration-thickness: 1px; text-underline-offset
 a:hover { text-decoration-thickness: 2px; }
 button, input, select { font: inherit; color: inherit; }
 /* Caixas de escolha: a mesma seta em todas, afastada da margem. As que têm desenho próprio ficam de fora. */
-main select:not(.por-uls-lista, .por-pais-ano, .fl-seta select, .ov-ano select, .pt-local select, .tr-portagem select) {
+main select:not(.por-uls-lista, .por-pais-ano, .fl-seta select, .ov-ano select, .pt-local select, .tr-portagem select),
+main .ls-campo:not(.por-uls-lista, .por-pais-ano, .fl-seta .ls-campo, .ov-ano .ls-campo, .pt-local .ls-campo) {
   appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis;
   background-image: var(--seta-de-campo) !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 12px 8px !important;
   padding-right: 38px !important;
 }
+/* Listas compridas onde se escreve (components/ListaEscolha.tsx): a caixa tem o desenho das outras; a lista abre por cima de tudo */
+.ls-campo { min-width: 0; max-width: 100%; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; cursor: pointer; }
+.ls-campo[data-aberta] { cursor: text; }
+main label:has(> .ls-campo) { max-width: 100%; }
+.ls-campo::placeholder { color: inherit; opacity: 1; }
+.ls-campo[data-aberta]::placeholder { opacity: 0.5; }
+/* Com letras abaixo de 16 px, o iPhone amplia a página ao tocar na caixa */
+@media (pointer: coarse) { main .ls-campo:not(.pt-local .ls-campo) { font-size: max(16px, 1em) !important; } }
+.ls-lista {
+  position: fixed; z-index: 9000; inset: auto; box-sizing: border-box; margin: 0; padding: 6px; overflow: hidden auto; overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--tinta) 15%, var(--pedra)); border-radius: 18px; background: var(--pedra); color: var(--tinta); box-shadow: 0 14px 38px rgb(0 0 0 / 0.18);
+  font-size: 0.95rem; font-weight: 520; line-height: 1.35; letter-spacing: normal; text-align: left; white-space: normal; cursor: default;
+}
+.ls-grupo { padding: 9px 10px 4px; font-size: 0.8rem; font-weight: 560; color: var(--tinta-3); }
+.ls-opcao { display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 7px 10px; border-radius: 12px; cursor: pointer; }
+.ls-opcao > span { min-width: 0; overflow-wrap: anywhere; font: inherit; color: inherit; }
+.ls-opcao[data-ativa] { background: var(--superficie-2); }
+.ls-opcao[aria-selected="true"] { color: var(--azulejo); font-weight: 620; }
+.ls-vazia { padding: 11px 10px; font-size: 0.92rem; color: var(--tinta-2); overflow-wrap: anywhere; }
+@media (pointer: coarse) { .ls-opcao { min-height: 44px; } }
+@media (forced-colors: active) { .ls-opcao[data-ativa] { outline: 2px solid; outline-offset: -2px; } }
 ::selection { background: var(--azulejo-fundo); color: var(--tinta); }
 :focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; border-radius: 4px; }
 /* Nos desenhos em SVG o navegador põe um contorno preto ao clicar: só fica o de quem usa o teclado */
@@ -3187,7 +3209,7 @@ body:has(.mnv-barra) .caminho-linha:has(> .caminho > a[href="/"]:only-child) + .
 :root[data-theme="dark"] .logo-canal[data-tema] img { display: none; } :root[data-theme="dark"] .logo-canal img[data-escuro] { display: block; } @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .logo-canal[data-tema] img { display: none; } :root:where(:not([data-theme="light"])) .logo-canal[data-tema] img[data-escuro] { display: block; } }
 
 /* Ecrãs muito estreitos: as caixas de escolha encolhem com o ecrã em vez de o alargarem */
-@media (max-width: 359px) { main label { max-width: 100%; } main label select { flex: 1 1 0; min-width: 0; max-width: 100%; } main .chip { max-width: 100%; } .hd-tabela th, .hd-tabela td { padding-inline: 4px; font-size: 0.84rem; } }
+@media (max-width: 359px) { main label { max-width: 100%; } main label select, main label .ls-campo { flex: 1 1 0; min-width: 0; max-width: 100%; } main .chip { max-width: 100%; } .hd-tabela th, .hd-tabela td { padding-inline: 4px; font-size: 0.84rem; } }
 
 /* Na imagem de partilha o título vai por cima do desenho: numa secção a cores, o lugar dele dentro da secção fechava-se em vazio */
 [data-captura] [data-fundo] > h2.titulo-partilhavel:first-child { display: none; }

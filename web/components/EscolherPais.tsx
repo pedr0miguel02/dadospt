@@ -7,6 +7,9 @@
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { useEscolhaCopiada } from "@/lib/escolhaCopiada";
+import { filtrarOpcoes } from "@/lib/filtrarOpcoes.mjs";
+
 import { Info } from "./Info";
 
 export interface OpcaoPais {
@@ -32,10 +35,6 @@ const TEXTOS_PAIS: TextosEscolha = {
   vazio: "Nenhum país com esse nome.",
 };
 
-function normalizar(t: string): string {
-  return t.replaceAll("\u2060", "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-
 export function EscolherPais({ opcoes, valor, onEscolher, rotulo, textos = TEXTOS_PAIS, classe = "", info }: {
   opcoes: OpcaoPais[];
   valor: string;
@@ -58,34 +57,14 @@ export function EscolherPais({ opcoes, valor, onEscolher, rotulo, textos = TEXTO
   const raiz = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
   const lista = useRef<HTMLUListElement>(null);
+  useEscolhaCopiada(campo, onEscolher);
 
   // Quando o país muda de fora (ex.: clique na tabela), o campo mostra o novo nome.
   useEffect(() => {
     if (!aberto) setTexto(atual?.rotulo ?? "");
   }, [atual, aberto]);
 
-  const filtradas = useMemo(() => {
-    const n = normalizar(procura);
-    if (!n) return opcoes;
-    // Cada palavra escrita tem de aparecer (por qualquer ordem: "gasolina impostos"). Primeiro os
-    // nomes que começam pelo que se escreveu, depois aqueles em que cada palavra começa uma
-    // palavra do nome, por fim os que as contêm a meio (dentro de cada grupo da lista).
-    const pedidas = n.split(/\s+/).filter(Boolean);
-    const nivel = (o: OpcaoPais) => {
-      const r = normalizar(o.extra ? `${o.rotulo} ${o.extra}` : o.rotulo);
-      const palavras = r.split(/[\s(),/-]+/);
-      const nome = normalizar(o.rotulo);
-      if (nome === n) return -1; // o nome exato primeiro ("Porto" antes de "Porto de Mós")
-      if (nome.startsWith(n)) return 0;
-      if (pedidas.every((q) => palavras.some((p) => p.startsWith(q)))) return 1;
-      return pedidas.every((q) => r.includes(q)) ? 2 : 3;
-    };
-    return opcoes
-      .map((o, i) => ({ o, i, v: nivel(o) }))
-      .filter((x) => x.v < 3)
-      .sort((a, b) => (a.o.grupo === b.o.grupo ? a.v - b.v || a.i - b.i : a.i - b.i))
-      .map((x) => x.o);
-  }, [opcoes, procura]);
+  const filtradas = useMemo(() => filtrarOpcoes(opcoes, procura), [opcoes, procura]);
   const grupos = useMemo(() => {
     const g = new Map<string, OpcaoPais[]>();
     for (const o of filtradas) g.set(o.grupo, [...(g.get(o.grupo) ?? []), o]);
@@ -167,6 +146,7 @@ export function EscolherPais({ opcoes, valor, onEscolher, rotulo, textos = TEXTO
           aria-activedescendant={aberto && filtradas[ativa] ? `${id}-o-${ativa}` : undefined}
           autoComplete="off"
           spellCheck={false}
+          data-valor={valor}
           value={texto}
           placeholder={textos.placeholder}
           onFocus={(e) => e.currentTarget.select()}

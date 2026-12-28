@@ -19,6 +19,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const sinal = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))} %`;
@@ -35,7 +36,7 @@ export function Censos({ anos, grupos, pop, tamanho, nomes, pais, primeiro, fras
     return () => { vivo = false; };
   }, [con, primeiro]);
   const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = enderecoAtual(); u.searchParams.set("concelho", c); guardarEndereco(u); };
-  const lugar = <label className="cen-lugar" data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => escolher(e.target.value)}>{nomes.map(([c, m]) => <option key={c} value={c}>{m}</option>)}</select></label>;
+  const lugar = <label className="cen-lugar" data-sem-imagem><span>Concelho</span><ListaEscolha rotulo="Concelho" valor={con} onEscolher={escolher} opcoes={nomes.map(([valor, rotulo]) => ({ valor, rotulo }))} /></label>;
   const n = nome.get(d.c) ?? "";
   return (
     <div className="cen">

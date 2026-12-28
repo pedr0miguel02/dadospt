@@ -20,6 +20,7 @@ import { MapaMundo } from "./MapaMundo";
 import { useContagem, useFlip } from "./movimento";
 import { Retrato } from "./Retrato";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 type Series = Record<string, Record<string, Record<string, number>>>;
 const CORES_LINHAS = ["var(--mn-a)", "var(--mn-b)", "var(--mn-c)"];
@@ -217,13 +218,7 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
         <div className="mn-detalhe-topo">
           <label className="mn-escolher">
             <span>Indicador</span>
-            <select value={i.id} onChange={(e) => { setId(e.target.value); setTudo(false); }}>
-              {TEMAS_MUNDO.map((t) => (
-                <optgroup key={t.id} label={t.nome}>
-                  {indicadores.filter((x) => x.tema === t.id).map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}
-                </optgroup>
-              ))}
-            </select>
+            <ListaEscolha rotulo="Indicador" valor={i.id} onEscolher={(v) => { setId(v); setTudo(false); }} opcoes={TEMAS_MUNDO.flatMap((t) => indicadores.filter((x) => x.tema === t.id).map((x) => ({ valor: x.id, rotulo: x.nome, grupo: t.nome })))} />
           </label>
           <div className="mn-modo" role="group" aria-label="Ver como">
             <button type="button" aria-pressed={modo === "globo"} onClick={() => setModo("globo")}>Globo</button>
@@ -330,10 +325,14 @@ export function PortugalNoMundo({ indicadores, ue, rendimentoElevado }: { indica
             <h3 id="mn-tempo-titulo" className="mn-sub">Evolução<ComoLer>A altura de cada linha é o valor de um país em cada ano. Portugal está a azul. Pode acrescentar até três países.</ComoLer></h3>
             <label className="mn-escolher mn-escolher-pequeno">
               <span>Acrescentar ao gráfico</span>
-              <select value="" onChange={(e) => { const p = e.target.value; if (p) setComparar((c) => (c.includes(p) ? c : c.length < 3 ? [...c, p] : [...c.slice(1), p])); }}>
-                <option value="">Escolha um país</option>
-                {opcoesComparar.filter((p) => !comparar.includes(p)).map((p) => <option key={p} value={p}>{nome(p)}</option>)}
-              </select>
+              <ListaEscolha
+                longa
+                rotulo="Acrescentar ao gráfico"
+                convite="Escolha um país"
+                valor=""
+                onEscolher={(p) => { if (p) setComparar((c) => (c.includes(p) ? c : c.length < 3 ? [...c, p] : [...c.slice(1), p])); }}
+                opcoes={opcoesComparar.filter((p) => !comparar.includes(p)).map((p) => ({ valor: p, rotulo: nome(p), icone: <Bandeira pais={p} largura={20} /> }))}
+              />
             </label>
             <div ref={caixaGrafico} className="mn-linhas-caixa">
             {linhas ? (

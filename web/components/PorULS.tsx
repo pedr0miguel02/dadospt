@@ -16,6 +16,7 @@ import type { GrupoCliente, Ponto, SerieCliente } from "@/lib/tipos";
 import { REGIAO_ULS, REGIOES_SNS } from "@/lib/uls";
 import { variacaoSerie } from "@/lib/variacao";
 import { Variacao } from "./Variacao";
+import { ListaEscolha } from "./ListaEscolha";
 
 function ultimo(s: SerieCliente): Ponto | null {
   return [...s.pontos].reverse().find((p) => p[1] !== null) ?? null;
@@ -57,16 +58,17 @@ export function PorULS({ grupo, nome, unidade }: { grupo: GrupoCliente; nome: st
     <div className="por-uls">
       <div className="por-uls-escolha" ref={grafico}>
         <label htmlFor="escolher-uls" className="por-uls-rotulo">{hospitais ? "Hospital ou ULS" : "Unidade Local de Saúde"}</label>
-        <select id="escolher-uls" className="por-uls-lista" value={escolhida} onChange={(e) => escolher(e.target.value)}>
-          {REGIOES_SNS.map((r) => {
-            const daRegiao = series.filter((x) => REGIAO_ULS[codigoEntidade(x.id)] === r).sort((a, b) => a.rotulo.localeCompare(b.rotulo, "pt"));
-            return daRegiao.length ? (
-              <optgroup key={r} label={r}>
-                {daRegiao.map((x) => <option key={x.id} value={x.id}>{x.rotulo}</option>)}
-              </optgroup>
-            ) : null;
-          })}
-        </select>
+        <ListaEscolha
+          id="escolher-uls"
+          className="por-uls-lista"
+          rotulo={hospitais ? "Hospital ou ULS" : "Unidade Local de Saúde"}
+          valor={escolhida}
+          onEscolher={(id) => escolher(id)}
+          opcoes={REGIOES_SNS.flatMap((r) => series
+            .filter((x) => REGIAO_ULS[codigoEntidade(x.id)] === r)
+            .sort((a, b) => a.rotulo.localeCompare(b.rotulo, "pt"))
+            .map((x) => ({ valor: x.id, rotulo: x.rotulo, grupo: r })))}
+        />
       </div>
 
       <Explorador

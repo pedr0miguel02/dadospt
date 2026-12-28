@@ -17,6 +17,7 @@ import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { type CrimeNoConcelho, type CrimeNoMapa, CRIMES, type Nacionais, nomeCrime } from "@/lib/crimeTipos";
 import { classesMapa } from "@/lib/escalaMapa";
 import { emLugar } from "@/lib/lugares";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const variacao = (a: number | null, b: number | null) => (a && b !== null && a >= 10 ? `${b >= a ? "+" : "−"}${n0(Math.abs(((b - a) / a) * 100))} %` : "");
@@ -59,7 +60,7 @@ function NoMapa({ anos, inicial, pais, nomes, primeiro }: { anos: number[]; inic
     <section aria-labelledby="cri-mapa">
       <TituloSeccao id="cri-mapa">{nomeCrime(cat)} em cada concelho, em {anos[k]}<Info sobre="estes crimes"><Ler>Quanto mais escuro o concelho, mais crimes por mil habitantes. A linha segue o concelho escolhido e a tracejada o país. Na lista, a última coluna é a variação desde 2011. Escolha «Número» para ver o total em vez da taxa.</Ler>São os crimes registados pelas polícias, por queixa ou por iniciativa própria, no concelho onde ocorreram. Os crimes não comunicados não estão incluídos. A taxa é calculada com a população residente, pelo que tende a ser mais alta nos concelhos com muitos turistas ou com muitos trabalhadores de outros concelhos. {semConcelho >= 1 && <> Em {anos[k]}, {n0(semConcelho)} % dos crimes não têm concelho atribuído.</>}</Info></TituloSeccao>
       <div className="cri-comandos" data-sem-imagem>
-        <label><span>Crime</span><select value={cat} onChange={(e) => setCat(e.target.value)}><option value="total">Todos os crimes</option><optgroup label="Grandes grupos">{CRIMES.filter((c) => c.grupo === "grandes").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</optgroup><optgroup label="Crimes concretos">{CRIMES.filter((c) => c.grupo === "concretos").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</optgroup></select></label>
+        <label><span>Crime</span><ListaEscolha rotulo="Crime" valor={cat} onEscolher={setCat} opcoes={[{ valor: "total", rotulo: "Todos os crimes" }, ...CRIMES.filter((c) => c.grupo === "grandes").map((c) => ({ valor: c.id, rotulo: c.nome, grupo: "Grandes grupos" })), ...CRIMES.filter((c) => c.grupo === "concretos").map((c) => ({ valor: c.id, rotulo: c.nome, grupo: "Crimes concretos" }))]} /></label>
         <Seletor legenda="Medida" valor={usaTaxa ? "t" : "n"} onMudar={(v) => setMedida(v as "t" | "n")} opcoes={[{ valor: "t", rotulo: "Por mil habitantes", desligado: !comTaxa, ajuda: comTaxa ? undefined : "O INE não publica a taxa deste crime" }, { valor: "n", rotulo: "Número" }]} />
       </div>
       <div className="cri-cima">
@@ -73,7 +74,7 @@ function NoMapa({ anos, inicial, pais, nomes, primeiro }: { anos: number[]; inic
           </div>
         </div>
         <div className="cri-lugar" aria-live="polite">
-          <label data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => escolher(e.target.value)}>{nomes.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
+          <label data-sem-imagem><span>Concelho</span><ListaEscolha rotulo="Concelho" valor={con} onEscolher={escolher} opcoes={nomes.map(([valor, rotulo]) => ({ valor, rotulo }))} /></label>
           <h3>{nome.get(con)}</h3>
           <p className="cri-grande"><b>{linha[k] === null || linha[k] === undefined ? "s/d" : <Rolo texto={f(linha[k]!)} sempre />}</b><span>{unidade}{linhaPais?.[k] != null && <>, em comparação com {n1(linhaPais[k]!)} no país</>}{ordem !== null && linha[k] !== null && <small>{ordem}.º em 308 concelhos</small>}</span></p>
           <svg data-denso viewBox={`0 0 ${W} ${A + 22}`} role="group" aria-label={`${nomeCrime(cat)} ${emLugar(nome.get(con) ?? "")} em cada ano`}>

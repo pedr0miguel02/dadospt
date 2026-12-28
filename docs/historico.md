@@ -18,6 +18,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 28 de dezembro de 2026: listas onde se vê o que se escreve
+
+- As listas com mais de 12 opções (países, concelhos, hospitais, cursos, crimes, filtros) eram `<select>`: ao escrever, o navegador saltava para a opção sem
+  mostrar as letras. Passaram a `components/ListaEscolha.tsx`: escreve-se na própria caixa, a lista encolhe, e o nome do grupo também conta («Espanha» mostra as
+  regiões espanholas). Até 12 opções continua a lista do navegador; `longa` obriga ao campo quando as opções só chegam depois.
+- Não usar `<select>` em listas compridas. A caixa tem a classe `ls-campo`: as regras de cada página para `select` têm uma igual para `.ls-campo`.
+- A procura dentro das listas é uma só (`lib/filtrarOpcoes.mjs`, testada em `testes/listas.test.mjs`), também em `EscolherPais` e na caixa dos simuladores.
+- A imagem de partilha tirada no telemóvel leva agora a escolha destas caixas (`lib/escolhaCopiada.ts`).
+
 ## 28 de dezembro de 2026: auditoria final
 
 - **Emails «run failed»**: vinham sobretudo do «Resumo das falhas» (faltava um ficheiro no `sparse-checkout`), do «Catálogo do INE» (HTTP 403 passageiros) e de recolhas canceladas na fila. `dados.yml` passou a decidir a hora e a chamar

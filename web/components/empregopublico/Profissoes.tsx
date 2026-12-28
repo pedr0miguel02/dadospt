@@ -9,6 +9,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { FAMILIAS, type Carreira } from "@/lib/empregoPublicoTipos";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 type Medida = "base" | "ganho" | "mulheres" | "mudou";
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }), pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
@@ -68,7 +69,7 @@ export function Profissoes({ carreiras, anos, anosSalario, mediaBase, mediaGanho
             <div><dt>Salário base</dt><dd>{n0(base)} €</dd></div><div><dt>Com suplementos</dt><dd>{n0(ganho)} €</dd></div>
             <div data-larga=""><dt>{mulheres} em cada 100 são mulheres</dt><dd className="ep-cem" aria-hidden="true">{Array.from({ length: 20 }, (_, k) => <svg key={k} viewBox="0 0 24 48" data-m={k < Math.round(mulheres / 5) ? "" : undefined}><use href={k < Math.round(mulheres / 5) ? "#ep-mulher" : "#ep-homem"} /></svg>)}</dd></div></dl>
         </div>
-          <div className="ep-trocar" data-sem-imagem=""><button type="button" onClick={() => setId(carreiras[(i + carreiras.length - 1) % carreiras.length].id)} aria-label="Profissão anterior">←</button><select value={id} onChange={(e) => setId(e.target.value)} aria-label="Profissão">{[...carreiras].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((q) => <option key={q.id} value={q.id}>{q.nome}</option>)}</select><button type="button" onClick={() => setId(carreiras[(i + 1) % carreiras.length].id)} aria-label="Profissão seguinte">→</button></div>
+          <div className="ep-trocar" data-sem-imagem=""><button type="button" onClick={() => setId(carreiras[(i + carreiras.length - 1) % carreiras.length].id)} aria-label="Profissão anterior">←</button><ListaEscolha rotulo="Profissão" valor={id} onEscolher={setId} opcoes={[...carreiras].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((q) => ({ valor: q.id, rotulo: q.nome }))} /><button type="button" onClick={() => setId(carreiras[(i + 1) % carreiras.length].id)} aria-label="Profissão seguinte">→</button></div>
         </div>
         <div className="ep-linhas">
           <h3>Pessoas desde 2011 <b data-sobe={c.v.at(-1)! >= c.v[0] ? "" : undefined}>{pct((c.v.at(-1)! / c.v[0] - 1) * 100)}</b></h3>

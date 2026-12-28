@@ -21,6 +21,7 @@ import { ROTULOS_CONCELHOS } from "@/lib/rotulosConcelhos";
 import { Cone } from "./Cone";
 import { Dias } from "./Dias";
 import { Fachada } from "./Fachada";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v)), qs = (n: number) => `${n0(n)} ${n === 1 ? "contrato" : "contratos"}`;
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }), dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
@@ -53,7 +54,7 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
         </TituloSeccao>
         <div className="nat-noite">
           <div className="nat-numeros" aria-live="polite">
-            <label data-sem-imagem><span>Onde</span><select value={lugar} onChange={(x) => { setLugar(x.target.value); setEleito(null); setQuantos(6); }}><option value="PT">Todo o país</option>{nomes.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
+            <label data-sem-imagem><span>Onde</span><ListaEscolha rotulo="Onde" valor={lugar} onEscolher={(v) => { setLugar(v); setEleito(null); setQuantos(6); }} opcoes={[{ valor: "PT", rotulo: "Todo o país" }, ...nomes.map(([valor, rotulo]) => ({ valor, rotulo }))]} /></label>
             <h3>{sitio}</h3>
             <p className="nat-valor"><b><Rolo texto={certo(vt)} sempre /></b><span>em {qs(qt)} para o Natal de {ano}{k === u ? `, publicados até ${dia(ate)}` : ""}</span></p>
           </div>

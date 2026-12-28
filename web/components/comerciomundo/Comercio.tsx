@@ -11,6 +11,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { curtos, euros, milhoes, SETORES, type Familia, type PaisComercio, type Sentido } from "@/lib/comercioMundoTipos";
 
 import { CodigoBarras } from "./CodigoBarras";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const PELE: Pele = { mar: "#eaf1fd", terra: "#e2d3bd", fronteira: "#ffffff", grelha: "rgb(23 100 242 / 0.13)", casa: "#0b2257", carga: "#c08a4e", aro: "#cbdaf5" };
 const TONS = ["#dcc19a", "#cfa26b", "#b98147", "#94602c", "#6b4119"];
@@ -68,7 +69,7 @@ function Paises({ anos, familias, paises, k, s, setS, f, limpar, escolher, pais,
     <section className="vc-paises" aria-labelledby="vc-globo">
       <TituloSeccao id="vc-globo" ler={<>Cada linha liga Portugal a um dos principais destinos das exportações; quanto mais larga, maior o valor. Os países mais escuros têm os valores mais altos. Arraste o globo para o rodar e use os botões para ver as importações.</>}>{f ? `${f.nome}: ${vende ? "para onde vão" : "de onde vêm"}` : vende ? "Destino das exportações" : "Origem das importações"}</TituloSeccao>
       <div className="vc-filtros" data-sem-imagem=""><div className="vc-sentido" role="radiogroup" aria-label="Sentido"><button type="button" role="radio" aria-checked={vende} onClick={() => setS("exp")}>Exportações</button><button type="button" role="radio" aria-checked={!vende} onClick={() => setS("imp")}>Importações</button></div>
-        <select value={f?.id ?? ""} aria-label="Produto" onChange={(e) => (e.target.value ? escolher(e.target.value) : limpar())}><option value="">Todos os produtos</option>{[...familias].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}</select></div>
+        <ListaEscolha rotulo="Produto" valor={f?.id ?? ""} onEscolher={(v) => (v ? escolher(v) : limpar())} opcoes={[{ valor: "", rotulo: "Todos os produtos" }, ...[...familias].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((x) => ({ valor: x.id, rotulo: x.nome }))]} /></div>
       <div className="vc-mundo">
         <Globo arcos={arcos} pele={PELE} centro="PT" olhar={olhar} lado={640} chave={chave} escolhido={pais} aoEscolher={setPais} cor={(iso) => { const x = valor.get(iso); return x === undefined || x <= 0 ? undefined : TONS[Math.max(0, Math.min(4, Math.floor(5 + Math.log10(x / maior) * 1.7)))]; }} dizer={(iso) => (paises[iso] ? `${paises[iso].nome}: ${valor.has(iso) ? curtos(valor.get(iso)!) : f ? "fora dos dez maiores" : "nada"}` : null)} rotulo={`Globo: ${lista.slice(0, 5).map(([c, x]) => `${paises[c].nome}, ${euros(x)}`).join("; ")}`} />
         <div className="vc-lado">

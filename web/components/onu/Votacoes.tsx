@@ -16,6 +16,7 @@ import { chaveVoto, ligacoesOnu, procurarVotacoes, type Votacao, votacoes } from
 import { dataCurta, dataLonga } from "@/lib/periodos";
 
 import { MundoPolar } from "./MundoPolar";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const DIA = process.env.NEXT_PUBLIC_DIA ?? "", PAGINA = 8, num = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" });
 const COR: Record<string, string | undefined> = { Y: "#1764f2", A: "#9dc1fb", N: "#f2593d", X: "#8793a8" };
@@ -100,7 +101,7 @@ export function Votacoes({ iniciais, letrasIniciais, paises, mapa, total, anos, 
         <div className="ov-filtros">
           <Seletor legenda="Onde" valor={orgao} onMudar={muda((v: string) => setOrgao(v as Orgao))} opcoes={[{ valor: "todos", rotulo: "Tudo" }, { valor: "AG", rotulo: "Assembleia Geral", curto: "Assembleia" }, { valor: "CS", rotulo: "Conselho de Segurança", curto: "Conselho" }]} />
           <Seletor legenda="Voto de Portugal" valor={voto} onMudar={muda((v: string) => setVoto(v as Voto))} opcoes={[{ valor: "todos", rotulo: "Todos" }, { valor: "Y", rotulo: "A favor" }, { valor: "A", rotulo: "Abstenção" }, { valor: "N", rotulo: "Contra" }]} />
-          <label className="ov-ano"><span className="sr-only">Ano</span><select value={ano} onChange={(e) => muda(setAno)(e.target.value)}><option value="todos">Todos os anos</option>{ordem.map((a) => <option key={a}>{a}</option>)}</select></label>
+          <label className="ov-ano"><span className="sr-only">Ano</span><ListaEscolha rotulo="Ano" valor={ano} onEscolher={(v) => muda(setAno)(v)} opcoes={[{ valor: "todos", rotulo: "Todos os anos" }, ...ordem.map((a) => ({ valor: String(a), rotulo: String(a) }))]} /></label>
         </div>
       </div>
       <div className="ov-lista">

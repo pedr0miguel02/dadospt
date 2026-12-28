@@ -7,6 +7,7 @@ import { BandeiraPais } from "@/components/BandeiraPais";
 import { LinhaAnos } from "@/components/graficos/LinhaAnos";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { MESES, type PaisVoos } from "@/lib/voosTipos";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 
@@ -29,7 +30,7 @@ export function Embarque({ anos, paises, primeiroMes, ate, fonte }: { anos: stri
       <div className="vo-graficos"><div><h3>{p.nome}: passageiros por ano</h3><LinhaAnos anos={anos} linhas={[{ nome: p.nome, valores: p.v.map((x) => x || null), cor: "var(--azulejo)" }]} formatar={n0} rotulo={`Passageiros entre Portugal e ${p.nome}, por ano`} altura={220} /></div>
         {cheio && <div><h3>Nos doze meses até {ate}: o mês com mais passageiros foi {MESES[(cheio.k + primeiroMes) % 12]}</h3><Meses l={cheio.l} primeiro={primeiroMes} /></div>}</div></div>
         <div className="vo-escolha" data-sem-imagem=""><ol>{fora.slice(0, 12).map((x) => <li key={x.iso}><button type="button" aria-pressed={x.iso === iso} onClick={() => setIso(x.iso)}><BandeiraPais pais={x.iso} largura={24} redonda /><span>{x.nome}</span><b>{n0(x.v[u] / 1000)} mil</b></button></li>)}</ol>
-          <label><span>Outro país</span><select value={fora.slice(12).some((x) => x.iso === iso) ? iso : ""} onChange={(e) => { if (e.target.value) setIso(e.target.value); }}><option value="">Escolher</option>{[...fora.slice(12)].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((x) => <option key={x.iso} value={x.iso}>{x.nome}</option>)}</select></label></div>
+          <label><span>Outro país</span><ListaEscolha rotulo="Outro país" convite="Escolha um país" valor={fora.slice(12).some((x) => x.iso === iso) ? iso : ""} onEscolher={(v) => { if (v) setIso(v); }} opcoes={[...fora.slice(12)].sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map((x) => ({ valor: x.iso, rotulo: x.nome }))} /></label></div>
       </div>
       <p className="org-fonte">{fonte}</p>
     </section>

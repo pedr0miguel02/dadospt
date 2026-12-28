@@ -12,6 +12,7 @@ import { numero, numeroComSinal } from "@/lib/formato";
 import { periodoCurto, periodoLongo } from "@/lib/periodos";
 
 import "./quem.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const ID_MAPA = "pt.emprego.desemprego-registado";
 
@@ -168,14 +169,12 @@ export function QuemInscrito({ d }: { d: DadosDesemprego }) {
       <div className="qi-topo">
         <label className="qi-escolha">
           <span>Ver</span>
-          <select value={escolha} onChange={(e) => setEscolha(e.target.value)}>
-            <option value="">Continente</option>
-            {d.distritos.map((di) => (
-              <optgroup key={di.codigo} label={di.nome}>
-                {d.concelhos.filter((c) => c.distrito === di.codigo).map((c) => <option key={c.codigo} value={c.codigo}>{c.nome}</option>)}
-              </optgroup>
-            ))}
-          </select>
+          <ListaEscolha
+            rotulo="Concelho"
+            valor={escolha}
+            onEscolher={setEscolha}
+            opcoes={[{ valor: "", rotulo: "Continente" }, ...d.distritos.flatMap((di) => d.concelhos.filter((c) => c.distrito === di.codigo).map((c) => ({ valor: c.codigo, rotulo: c.nome, grupo: di.nome })))]}
+          />
         </label>
         <p className="qi-nota">
           O IEFP só publica por concelho o continente. Os Açores ({numero(d.pais.acores, 0)} inscritos) e a Madeira

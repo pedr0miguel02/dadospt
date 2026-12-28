@@ -18,6 +18,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
 import { CHAO, Marcas } from "./Campos";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), pc = (v: number) => `${Math.round(v)} %`;
 type Tira = { ids: number[]; pe: boolean };
@@ -93,7 +94,7 @@ function Modalidade({ d, mods, m, setM, k, setK }: { d: DadosDesporto; mods: str
   return (
     <section className="parlamento-seccao" aria-labelledby="dsp-mod">
       <TituloSeccao id="dsp-mod">{m}: {n0(soma(l[k]))} praticantes em {d.anos[k]}<Info sobre="a modalidade"><Ler>Cada coluna é um ano e a altura é o número de praticantes. A parte de baixo, mais escura, são as mulheres e a de cima os homens.</Ler>Praticantes inscritos na federação em cada ano, por sexo. O número de clubes, treinadores e árbitros é o do último ano publicado. Algumas federações não indicam o número de treinadores.</Info></TituloSeccao>
-      <div className="dsp-escolha" data-sem-imagem><label><span>Modalidade</span><select value={m} onChange={(e) => setM(e.target.value)}>{mods.map((x) => <option key={x}>{x}</option>)}</select></label></div>
+      <div className="dsp-escolha" data-sem-imagem><label><span>Modalidade</span><ListaEscolha rotulo="Modalidade" valor={m} onEscolher={setM} opcoes={mods.map((x) => ({ valor: x, rotulo: x }))} /></label></div>
       <div className="dsp-duas">
         <div ref={caixa} className="dsp-anos" style={{ "--c": c.cor } as React.CSSProperties}>
           <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label={`${m}: praticantes de ${d.anos[0]} a ${d.anos[u]}`}>

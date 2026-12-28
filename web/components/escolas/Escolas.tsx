@@ -17,6 +17,7 @@ import { deLugar } from "@/lib/lugares";
 import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -115,7 +116,7 @@ function Lista({ lista, nivel, aoNivel, anos, anosAlunos, k, nomes, concelho, ao
     <section aria-labelledby="esc-lista">
       <TituloSeccao id="esc-lista" ler={<>Cada linha é uma escola. O círculo é a percentagem de alunos que concluíram no tempo previsto e o traço é a percentagem esperada: um círculo à direita do traço indica um resultado superior ao esperado. Os quadrados mostram a mesma comparação em cada ano, a azul acima do esperado e a castanho abaixo.</>}>Lista de escolas {deLugar(nome)}: {info.curto.toLowerCase()}</TituloSeccao>
       <div className="esc-comandos" data-sem-imagem>
-        <label>Concelho <select value={concelho} onChange={(e) => { aoEscolher(e.target.value); setTudo(false); }}>{nomes.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
+        <label>Concelho <ListaEscolha rotulo="Concelho" valor={concelho} onEscolher={(c) => { aoEscolher(c); setTudo(false); }} opcoes={nomes.map(([valor, rotulo]) => ({ valor, rotulo }))} /></label>
         <Seletor legenda="Ensino" valor={nivel} onMudar={(v) => aoNivel(v as NivelEscola)} opcoes={NIVEIS_ESCOLA.map((n) => ({ valor: n.id, rotulo: n.curto }))} />
         <Seletor legenda="Ordenar" valor={ordem} onMudar={(v) => setOrdem(v as Ordem)} opcoes={[{ valor: "nome", rotulo: "Nome" }, { valor: "dif", rotulo: "Face ao esperado" }, { valor: "alunos", rotulo: "Alunos" }]} />
       </div>

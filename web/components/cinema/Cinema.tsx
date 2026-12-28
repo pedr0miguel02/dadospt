@@ -16,6 +16,7 @@ import { type DadosCinema, ORIGENS, parteDe } from "@/lib/cinemaTipos";
 import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -144,7 +145,7 @@ function Regioes({ d }: { d: DadosCinema }) {
   return (
     <section aria-labelledby="cin-regioes">
       <TituloSeccao id="cin-regioes">{`${M.titulo}, em ${ano}`}<Info sobre="as regiões"><Ler>Quanto mais escura a região, maior o número de idas ao cinema por habitante. A sala tem cem cadeiras e as preenchidas são os lugares ocupados numa sessão média. No gráfico circular, cada volta é um ano e cada fatia é um mês: quanto mais escura, mais bilhetes.</Ler>São as 26 regiões com que o INE divide o país (NUTS III). As idas por habitante são os bilhetes vendidos na região a dividir pela população residente. Os residentes de regiões com poucas salas podem ir ao cinema noutras regiões. Nas regiões com poucas salas, pequenas variações alteram muito os valores.</Info></TituloSeccao>
-      <div className="cin-comandos" data-sem-imagem><Seletor legenda="Mostrar" valor={m} onMudar={(v) => setM(v as Medida)} opcoes={MEDIDAS.map((x) => ({ valor: x.id, rotulo: x.rotulo }))} /><label className="cin-escolha"><span>Região</span><select value={r} onChange={(e) => setR(e.target.value)}>{lista.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label></div>
+      <div className="cin-comandos" data-sem-imagem><Seletor legenda="Mostrar" valor={m} onMudar={(v) => setM(v as Medida)} opcoes={MEDIDAS.map((x) => ({ valor: x.id, rotulo: x.rotulo }))} /><label className="cin-escolha"><span>Região</span><ListaEscolha rotulo="Região" valor={r} onEscolher={setR} opcoes={lista.map(([valor, rotulo]) => ({ valor, rotulo }))} /></label></div>
       <div className="cin-duas">
         <MapaValores nivel="nuts3" valores={Object.fromEntries(Object.keys(R.nomes).filter((k) => k !== "PT").map((k) => [k, s[k]?.[u] ?? null]))} classe={(k) => { const v = s[k]?.[u]; return v == null ? undefined : M.limites.filter((l) => v >= l).length; }} rotulo={`${M.titulo} em cada região, em ${ano}`} escolhido={r} aoEscolher={setR} dica={(_, v) => (v === null ? "Sem valor publicado" : M.dica(v))}
           legenda={<p className="cin-classes">{["", ...M.limites].map((_, i) => <span key={i}><i style={{ background: `var(--mapa-${i + 1})` }} />{i === 0 ? `menos de ${M.f(M.limites[0])}` : i === 4 ? `${M.f(M.limites[3])} ou mais` : `${M.f(M.limites[i - 1])} a ${M.f(M.limites[i])}`}</span>)}</p>} />

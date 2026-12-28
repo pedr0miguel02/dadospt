@@ -8,6 +8,7 @@
 import { useId, useState } from "react";
 
 import "./filtros.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 export interface Escolhido { chave: string; texto: string; tirar: () => void }
 export interface OpcaoFiltro { valor: string; rotulo: string; quantos?: number; grupo?: string }
@@ -63,15 +64,16 @@ export function CampoProcura({ rotulo, valor, exemplo, aoMudar }: { rotulo: stri
 }
 
 export function CampoEscolha({ rotulo, valor, opcoes, aoMudar, largo }: { rotulo: string; valor: string; opcoes: OpcaoFiltro[]; aoMudar: (v: string) => void; largo?: boolean }) {
-  const grupos = [...new Set(opcoes.map((o) => o.grupo ?? ""))];
-  const linha = (o: OpcaoFiltro) => <option key={o.valor} value={o.valor}>{o.rotulo}{o.quantos !== undefined ? ` (${o.quantos.toLocaleString("pt-PT", { useGrouping: "always" })})` : ""}</option>;
   return (
     <label className={`fl-campo${largo ? " fl-largo" : ""}`}>
       <span>{rotulo}</span>
       <span className="fl-seta">
-        <select value={valor} onChange={(e) => aoMudar(e.target.value)}>
-          {grupos.map((g) => (g ? <optgroup key={g} label={g}>{opcoes.filter((o) => o.grupo === g).map(linha)}</optgroup> : opcoes.filter((o) => !o.grupo).map(linha)))}
-        </select>
+        <ListaEscolha
+          rotulo={rotulo}
+          valor={valor}
+          onEscolher={aoMudar}
+          opcoes={opcoes.map((o) => ({ valor: o.valor, grupo: o.grupo, rotulo: o.quantos === undefined ? o.rotulo : `${o.rotulo} (${o.quantos.toLocaleString("pt-PT", { useGrouping: "always" })})` }))}
+        />
         <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1.5 1.5 4.5 5 4.5-5" /></svg>
       </span>
     </label>

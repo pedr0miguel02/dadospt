@@ -13,6 +13,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { ATIVIDADES, type DadosEmpresas, num, ORDEM, TOTAL_NACE } from "@/lib/empresas";
 import { useVisto } from "@/lib/useVisto";
 import { naVistaLarga } from "@/lib/vistaLarga";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const PAREDES = ["#f4d9c2", "#dfe8f7", "#f7e6a8", "#e7d5ec", "#cfe7dc", "#f3c9bd", "#e6e2d8"], TOLDOS = ["#f2593d", "#2a74ff", "#12a37f", "#ffb400", "#8a5ad6", "#d6336c"];
 
@@ -47,7 +48,7 @@ export function Rua({ s }: { s: DadosEmpresas["sobrevivencia"] }) {
         Sobrevivência das empresas criadas em {s.nascidas}
         <Info sobre="esta rua"><Ler>Cada loja representa uma em cada cem empresas criadas em {s.nascidas}. Quando o estore desce, a empresa deixou de ter atividade. Escolha quantos anos passaram e a atividade económica.</Ler>São as empresas que continuavam ativas em cada ano, com faturação ou trabalhadores. Inclui também os empresários em nome individual e os trabalhadores independentes, o que explica uma parte dos encerramentos. Não inclui a agricultura, a administração pública e as associações. Os dados mais recentes são de {s.ultimo}.</Info>
       </TituloSeccao>
-      <div className="emp-escolhas"><Seletor legenda="Tempo passado" valor={String(ano)} onMudar={(x) => setAno(+x)} opcoes={v.map((_, k) => ({ valor: String(k), rotulo: k === 0 ? "Na criação" : k === 1 ? "1 ano" : `${k} anos` }))} /><label className="emp-lista">Atividade<select value={at} onChange={(e) => setAt(e.target.value)}>{ATIVIDADES.filter(([k]) => s.setores[k]).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label></div>
+      <div className="emp-escolhas"><Seletor legenda="Tempo passado" valor={String(ano)} onMudar={(x) => setAno(+x)} opcoes={v.map((_, k) => ({ valor: String(k), rotulo: k === 0 ? "Na criação" : k === 1 ? "1 ano" : `${k} anos` }))} /><label className="emp-lista">Atividade<ListaEscolha rotulo="Atividade" valor={at} onEscolher={setAt} opcoes={ATIVIDADES.filter(([k]) => s.setores[k]).map(([valor, rotulo]) => ({ valor, rotulo }))} /></label></div>
       <div className="emp-cena" ref={ref}>
         <p className="emp-conta" aria-live="polite"><b><Rolo texto={String(abertas)} sempre /></b><span>em cada 100 empresas criadas em {s.nascidas} {ano === 0 ? "estavam ativas no ano da criação" : `continuavam ativas em ${s.nascidas + ano}`}<small>{nome}{at !== TOTAL_NACE && ano > 0 && `. No total das atividades: ${num(s.setores[TOTAL_NACE][ano - 1], 0)}`}</small></span></p>
         <div className="emp-rua" role="img" aria-label={`${abertas} lojas abertas e ${100 - abertas} fechadas`}>{Array.from({ length: 100 }, (_, i) => <i key={i} data-fechada={fechadas.has(i) || undefined} style={{ "--i": ORDEM.indexOf(i) } as React.CSSProperties}><Loja i={i} /></i>)}</div>

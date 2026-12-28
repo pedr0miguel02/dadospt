@@ -14,6 +14,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { type DadosPrecos, GRUPOS_PRODUTOS, type PaisPrecos, type Produto, PRODUTOS } from "@/lib/precosEuropaTipos";
 import { useLargura } from "@/lib/useLargura";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const DE = 50, ATE = 150;
@@ -42,8 +43,8 @@ export function PrecosEuropa({ dados, paises, frases }: { dados: DadosPrecos; pa
   return (
     <div className="prc">
       <div className="prc-comandos">
-        <label className="so-estreito">Produto <select value={id} onChange={(e) => setId(e.target.value)}>{GRUPOS_PRODUTOS.map((g) => <optgroup key={g.nome} label={g.nome}>{g.produtos.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>)}</select></label>
-        <label>Comparar Portugal com <select value={com} onChange={(e) => setCom(e.target.value)}>{paises.filter((p) => p.codigo !== "PT").map((p) => <option key={p.codigo} value={p.codigo}>{p.nome}</option>)}</select></label>
+        <label className="so-estreito">Produto <ListaEscolha rotulo="Produto" valor={id} onEscolher={setId} opcoes={GRUPOS_PRODUTOS.flatMap((g) => g.produtos.map((p) => ({ valor: p.id, rotulo: p.nome, grupo: g.nome })))} /></label>
+        <label>Comparar Portugal com <ListaEscolha rotulo="Comparar Portugal com" valor={com} onEscolher={setCom} opcoes={paises.filter((p) => p.codigo !== "PT").map((p) => ({ valor: p.codigo, rotulo: p.nome }))} /></label>
         <Seletor legenda="Ordenar" valor={ordem} onMudar={(v) => setOrdem(v as "tipo" | "preco")} opcoes={[{ valor: "tipo", rotulo: "Por tipo" }, { valor: "preco", rotulo: "Do mais caro" }]} />
       </div>
       <div className="prc-cima">

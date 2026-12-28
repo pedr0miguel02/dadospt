@@ -16,6 +16,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { type DadosEletricidade, FONTES_ELETRICAS, type FonteEletrica, type Mensal } from "@/lib/eletricidadeTipos";
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const CURTOS = MESES.map((m) => m.slice(0, 3));
@@ -241,7 +242,7 @@ function Paises({ dados, nomes }: { dados: DadosEletricidade; nomes: Record<stri
       <TituloSeccao id="elt-paises" ler={<>Cada barra representa a eletricidade produzida num país nesse mês, dividida por fonte. As renováveis estão à esquerda, em cores mais vivas; o nuclear, o gás e o carvão estão em cores claras. O número é a percentagem de renováveis.</>}>Percentagem {PESO[por]} nos 27 países da União, em {longo(meses[j])}</TituloSeccao>
       <div className="elt-comandos">
         <Seletor legenda="Ordenar por" valor={por} onMudar={setPor} opcoes={ORDENS.map(([valor, rotulo]) => ({ valor, rotulo }))} />
-        <label className="elt-escolhe-mes">Mês <select value={j} onChange={(e) => setJ(Number(e.target.value))}>{meses.map((m, i) => (comDados[i] >= 15 ? <option key={m} value={i}>{longo(m)}{comDados[i] < 28 ? ` (${comDados[i] - (typeof valores.EU?.RA000?.[i] === "number" ? 1 : 0)} países)` : ""}</option> : null)).reverse()}</select></label>
+        <label className="elt-escolhe-mes">Mês <ListaEscolha rotulo="Mês" valor={String(j)} onEscolher={(v) => setJ(Number(v))} opcoes={meses.flatMap((m, i) => (comDados[i] >= 15 ? [{ valor: String(i), rotulo: `${longo(m)}${comDados[i] < 28 ? ` (${comDados[i] - (typeof valores.EU?.RA000?.[i] === "number" ? 1 : 0)} países)` : ""}` }] : [])).reverse()} /></label>
       </div>
       {pt > 0 && <p className="elt-lugar">Portugal é o <b>{pt}.º</b> dos {semUE.length} com maior peso {PESO[por]}.</p>}
       <ul className="elt-chave">{legenda.map((f) => <li key={f.id}><i style={{ background: f.cor }} />{f.nome}</li>)}</ul>

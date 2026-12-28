@@ -5,7 +5,7 @@
 .prc-comandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-bottom: -32px; }
 .prc-comandos label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1.05rem; color: var(--tinta-2); }
 .prc-comandos .so-estreito { display: none; }
-.prc-comandos select { min-height: 42px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
+.prc-comandos select, .prc-comandos .ls-campo { min-height: 42px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
 .prc-cima { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
 .prc-frase { max-width: 68ch; margin: 0 0 16px; font-size: 1.05rem; line-height: 1.5; color: var(--tinta-2); } .prc-frase b { color: var(--tinta); }
 

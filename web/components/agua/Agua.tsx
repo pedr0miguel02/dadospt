@@ -18,6 +18,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const eur = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`, n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }), n2 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const TUDO: Ramo[] = ["AA", "AR", "RU"];
@@ -30,7 +31,7 @@ export function Agua({ anos, anosSegura, precos, primeiro, nomes, total, segPais
   useEffect(() => { const c = new URLSearchParams(location.search).get("concelho"); if (c && nome.has(c)) setCon(c); }, [nome]);
   const escolher = (c: string) => { if (!nome.has(c)) return; setCon(c); const u = enderecoAtual(); u.searchParams.set("concelho", c); guardarEndereco(u); };
   const x = d?.concelhos[con] ?? (con === primeiro.codigo ? primeiro.dados : null), n = nome.get(con) ?? "";
-  const lugar = <label className="agt-lugar" data-sem-imagem><span>Concelho</span><select value={con} onChange={(e) => escolher(e.target.value)}>{nomes.map(([c, m]) => <option key={c} value={c}>{m}</option>)}</select></label>;
+  const lugar = <label className="agt-lugar" data-sem-imagem><span>Concelho</span><ListaEscolha rotulo="Concelho" valor={con} onEscolher={escolher} opcoes={nomes.map(([valor, rotulo]) => ({ valor, rotulo }))} /></label>;
   return (
     <div className="agt">
       <Conta anos={anos} precos={precos} x={x} con={con} n={n} nome={nome} escolher={escolher} comTaxas={comTaxas} lugar={lugar} ilhas={con >= "3000"} />

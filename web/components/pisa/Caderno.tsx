@@ -12,6 +12,7 @@ import { DISCIPLINAS, n0, tremor, type DadosPisa, type Disciplina } from "@/lib/
 import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 const Q = 22; // o lado de cada quadrado do papel, em píxeis
 type P = [number, number];
@@ -65,7 +66,7 @@ function Evolucao({ dados, d, setD, fonte }: Pagina) {
       </div>
       {!largo && <ul className="ps-legenda">{linhas.map((l) => <li key={l.c}><i style={{ background: l.cor }} />{nome(l.c)}<b>{m[l.c][k] === null ? "–" : n0(m[l.c][k]!)}</b></li>)}</ul>}
       <div className="ps-comparar" data-sem-imagem="">{mais.map((c, i) => <button key={c} type="button" onClick={() => setMais((l) => l.filter((q) => q !== c))} aria-label={`Tirar ${nomes[c]}`} style={{ "--c": `var(--ps-lapis${i + 1})` } as React.CSSProperties}><BandeiraPais pais={c} largura={22} redonda />{nomes[c]}<span aria-hidden="true">×</span></button>)}
-        {mais.length < 3 && <select value="" aria-label="Acrescentar um país" onChange={(e) => { if (e.target.value) setMais((l) => [...l, e.target.value]); }}><option value="">Acrescentar um país</option>{escolher.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select>}</div>
+        {mais.length < 3 && <ListaEscolha rotulo="Acrescentar um país" convite="Acrescentar um país" valor="" onEscolher={(c) => { if (c) setMais((l) => [...l, c]); }} opcoes={escolher.map(([valor, rotulo]) => ({ valor, rotulo }))} />}</div>
       <p className="org-fonte">{fonte}</p>
     </section>
   );
@@ -88,7 +89,7 @@ function Turmas({ dados, d, setD, fonte }: Pagina) {
       <Separadores d={d} setD={setD} />
       <p className="ps-abre">Distribuição de cem alunos de 15 anos pelos níveis de desempenho.<Info sobre="os níveis">O PISA divide as notas em seis níveis. A OCDE considera o nível 2 o mínimo para participar na vida em sociedade: identificar a ideia principal de um texto de extensão média ou representar matematicamente, sem instruções, uma situação simples, como comparar a distância de dois percursos. Os níveis 5 e 6 correspondem à resolução de problemas complexos e novos.</Info></p>
       <div className="ps-duas" ref={caixa}><Turma key={`pt${d}${q}`} nome="Portugal" iso="PT" v={e.PT[q]} visto={visto} /><div><Turma key={`o${outro}${d}${q}`} nome={outro === "OCDE23" ? "Média de 23 países da OCDE" : nomes[outro]} iso={outro === "OCDE23" ? null : outro} v={e[outro]?.[q] ?? null} visto={visto} />
-        <select data-sem-imagem="" value={outro} aria-label="Comparar com" onChange={(x) => setOutro(x.target.value)}><option value="OCDE23">23 países da OCDE</option>{lista.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></div></div>
+        <span data-sem-imagem=""><ListaEscolha rotulo="Comparar com" valor={outro} onEscolher={setOutro} opcoes={[{ valor: "OCDE23", rotulo: "23 países da OCDE" }, ...lista.map(([valor, rotulo]) => ({ valor, rotulo }))]} /></span></div></div>
       <div className="ps-anos" role="radiogroup" aria-label="Edição" data-sem-imagem="">{com.map((i) => <button key={i} type="button" role="radio" aria-checked={i === q} onClick={() => setK(i)}>{ciclos[i]}</button>)}</div>
       <p className="org-fonte">{fonte}</p>
     </section>

@@ -16,6 +16,7 @@ import type { Polaridade } from "@/lib/tipos";
 
 import { IconeTema } from "../IconeTema";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { ListaEscolha } from "@/components/ListaEscolha";
 
 export interface IndicadorRegioesCliente {
   chave: string;
@@ -324,14 +325,14 @@ export function RegioesEuropa({ indicadores, nomes, nomesPT }: Props) {
 
         <div className="rg-outra">
           <label htmlFor="rg-outra">Comparar com outra região da UE</label>
-          <select id="rg-outra" value={outra} onChange={(e) => setOutra(e.target.value)}>
-            <option value="">Escolher uma região</option>
-            {paisesComRegioes.map((g) => (
-              <optgroup key={g.pais} label={g.nome}>
-                {g.regioes.map((c) => <option key={c} value={c}>{nomeDe(c)}</option>)}
-              </optgroup>
-            ))}
-          </select>
+          <ListaEscolha
+            id="rg-outra"
+            rotulo="Comparar com outra região da UE"
+            convite="Escolha uma região"
+            valor={outra}
+            onEscolher={setOutra}
+            opcoes={paisesComRegioes.flatMap((g) => g.regioes.map((c) => ({ valor: c, rotulo: nomeDe(c), grupo: g.nome })))}
+          />
           {destacada && (
             <p className="rg-outra-valor">
               <Bandeira pais={destacada.slice(0, 2)} />

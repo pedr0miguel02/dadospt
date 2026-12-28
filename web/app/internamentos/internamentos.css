@@ -2,7 +2,7 @@
 .int { --int-laranja: #e98a35; --int-rosa: #e08bb0; display: grid; gap: 58px; } .int > * { min-width: 0; }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .int { --int-laranja: #d17a2c; --int-rosa: #c17c9c; } }
 :root[data-theme="dark"] .int { --int-laranja: #d17a2c; --int-rosa: #c17c9c; }
-.int-comandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 4px 0 18px; } .int-comandos label { display: inline-flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--tinta-2); max-width: 100%; } .int-comandos select { min-width: 0; min-height: 42px; max-width: 340px; padding: 0 10px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
+.int-comandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 4px 0 18px; } .int-comandos label { display: inline-flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--tinta-2); max-width: 100%; } .int-comandos select, .int-comandos .ls-campo { min-width: 0; min-height: 42px; max-width: 340px; padding: 0 10px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
 .int-frase { max-width: 88ch; margin: 0 0 18px; font-size: 1.05rem; line-height: 1.55; color: var(--tinta-2); } .int-frase b { color: var(--tinta); }
 .int-ajuda { margin: 12px 0 0; font-size: 0.9rem; color: var(--tinta-3); }
 
@@ -28,7 +28,7 @@
 
 @media (max-width: 1040px) { .int-corpo { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); } .int-rosas { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .int { gap: 46px; } .int-corpo { grid-template-columns: minmax(0, 1fr); } .int-rosa.grande { margin: 0 auto; } .int-rosas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; } .int-rosas button { padding: 8px 4px 10px; } .int-rosas span { font-size: 0.8rem; } .int-hosp .nome { font-size: 13px; } .int-fluxo .cabeca text { font-size: 13.5px; } .int-fluxo .cabeca .sub { font-size: 11px; } .int-fluxo .nomes text { font-size: 12px; } .int-comandos select { max-width: 220px; }
+  .int { gap: 46px; } .int-corpo { grid-template-columns: minmax(0, 1fr); } .int-rosa.grande { margin: 0 auto; } .int-rosas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; } .int-rosas button { padding: 8px 4px 10px; } .int-rosas span { font-size: 0.8rem; } .int-hosp .nome { font-size: 13px; } .int-fluxo .cabeca text { font-size: 13.5px; } .int-fluxo .cabeca .sub { font-size: 11px; } .int-fluxo .nomes text { font-size: 12px; } .int-comandos select, .int-comandos .ls-campo { max-width: 220px; }
 }
 
 /* --- Os transplantes (prefixo trp-) --------------------------------------------------- */

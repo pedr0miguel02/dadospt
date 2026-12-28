@@ -7,9 +7,10 @@
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
-export interface OpcaoProcura { valor: string; rotulo: string; grupo?: string }
+import { useEscolhaCopiada } from "@/lib/escolhaCopiada";
+import { filtrarOpcoes } from "@/lib/filtrarOpcoes.mjs";
 
-const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+export interface OpcaoProcura { valor: string; rotulo: string; grupo?: string }
 
 export function CaixaProcura({ rotulo, opcoes, valor, onMudar, placeholder }: {
   rotulo: string;
@@ -27,17 +28,12 @@ export function CaixaProcura({ rotulo, opcoes, valor, onMudar, placeholder }: {
   const caixa = useRef<HTMLInputElement>(null);
   const lista = useRef<HTMLUListElement>(null);
   const raiz = useRef<HTMLDivElement>(null);
+  useEscolhaCopiada(caixa, onMudar);
 
   // A opção escolhida muda de fora (mapa, ligação): o texto acompanha
   useEffect(() => { if (!aberto) setTexto(atual?.rotulo ?? ""); }, [atual?.rotulo, aberto]);
 
-  const visiveis = useMemo(() => {
-    const f = filtrar ? norm(texto) : "";
-    if (!f) return opcoes;
-    const comeca = opcoes.filter((o) => norm(o.rotulo).startsWith(f));
-    const contem = opcoes.filter((o) => !norm(o.rotulo).startsWith(f) && (norm(o.rotulo).includes(f) || norm(o.grupo ?? "").startsWith(f)));
-    return [...comeca, ...contem];
-  }, [opcoes, texto, filtrar]);
+  const visiveis = useMemo(() => filtrarOpcoes(opcoes, filtrar ? texto : ""), [opcoes, texto, filtrar]);
 
   useEffect(() => {
     if (!aberto) return;
@@ -97,6 +93,7 @@ export function CaixaProcura({ rotulo, opcoes, valor, onMudar, placeholder }: {
           autoComplete="off"
           spellCheck={false}
           placeholder={placeholder}
+          data-valor={valor}
           value={texto}
           onFocus={(e) => e.currentTarget.select()}
           onClick={() => { if (!aberto) abrir(true); }}

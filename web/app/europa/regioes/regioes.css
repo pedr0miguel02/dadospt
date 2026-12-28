@@ -66,7 +66,7 @@
 
 .rg-outra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: 0.9rem; }
 .rg-outra label { color: var(--tinta-2); font-weight: 560; }
-.rg-outra select { font: inherit; padding: 7px 10px; border-radius: 14px; border: 1px solid var(--linha); background: var(--pedra); color: var(--tinta); max-width: 100%; }
+.rg-outra select, .rg-outra .ls-campo { font: inherit; padding: 7px 10px; border-radius: 14px; border: 1px solid var(--linha); background: var(--pedra); color: var(--tinta); max-width: 100%; }
 .rg-outra-valor { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--tinta-2); }
 .rg-outra-valor b { color: var(--tinta); }
 

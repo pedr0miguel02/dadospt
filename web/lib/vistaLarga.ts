@@ -7,6 +7,7 @@
  * Se alguma coisa falhar ou demorar, a imagem tira-se da página à vista, como antes.
  */
 
+import { EVENTO_ESCOLHER } from "./escolhaCopiada";
 import { assentar } from "./revelar";
 
 /** O nome do iframe: a página aberta lá dentro não conta visitas nem se recarrega (Estatisticas, AtualizarVersao). */
@@ -68,6 +69,9 @@ async function copiarEscolhas(de: Element, para: Element, w: Window): Promise<vo
       const ia = a as HTMLInputElement, ib = b as HTMLInputElement;
       if (ia.type === "checkbox" || ia.type === "radio") {
         if (ia.checked !== ib.checked) { ib.click(); mudou = true; }
+      } else if (ia.dataset.valor !== undefined) {
+        // Caixas onde se escreve para escolher: passa-se a escolha, não o texto
+        if (ia.dataset.valor !== ib.dataset.valor) { ib.dispatchEvent(new W.CustomEvent(EVENTO_ESCOLHER, { detail: ia.dataset.valor })); mudou = true; }
       } else if (ia.value !== ib.value && ia.type !== "file" && ia.type !== "password") {
         Object.getOwnPropertyDescriptor(W.HTMLInputElement.prototype, "value")?.set?.call(ib, ia.value);
         ib.dispatchEvent(new W.Event("input", { bubbles: true }));
