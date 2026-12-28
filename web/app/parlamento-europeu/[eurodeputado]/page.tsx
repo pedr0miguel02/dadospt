@@ -39,7 +39,7 @@ const MOSTRA = 8;
 export default async function PaginaEurodeputado({ params }: { params: Promise<{ eurodeputado: string }> }) {
   const m = await procurar(params), d = dadosEuropeu();
   if (!m || !d) notFound();
-  const x = detalheMep(d, m), md = d.resumo.medias, p = partidoPE(m.partido), g = NOME_GRUPO[m.grupo], a = m.sexo === "F" ? "a" : "", nome1 = m.nome.split(" ")[0];
+  const x = detalheMep(d, m), md = d.resumo.medias, p = partidoPE(m.partido), g = NOME_GRUPO[m.grupo], a = m.sexo === "F" ? "a" : "";
   const idade = m.nascimento ? Math.floor((Date.parse(d.atualizado) - Date.parse(m.nascimento)) / 31557600000) : null, tipos = (Object.keys(TITULO) as CargoPE["tipo"][]).map((t) => ({ t, cs: m.cargos.filter((c) => c.tipo === t) })).filter((y) => y.cs.length), todos = mepsComPagina(), i = todos.findIndex((y) => y.m === m), antes = todos[(i + todos.length - 1) % todos.length], depois = todos[(i + 1) % todos.length];
   const media21 = (f: (o: Eurodeputado) => number) => Math.round(d.meps.reduce((s, o) => s + f(o), 0) / d.meps.length);
   return (
@@ -93,7 +93,7 @@ export default async function PaginaEurodeputado({ params }: { params: Promise<{
           <ul className="eur-desvios">{x.perguntas.slice(0, MOSTRA).map((q) => <li key={q.id}><time dateTime={q.data}>{dataCurta(q.data)}</time><a href={urlPergunta(q.id)}>{q.titulo}</a><span><b data-r={q.respondida || undefined}>{q.respondida ? "Respondida" : "Por responder"}</b>{q.outros > 0 && <small>{q.outros === 1 ? "Com outro eurodeputado" : `Com outros ${q.outros} eurodeputados`}</small>}</span></li>)}</ul></section>}
 
         <nav className="eur-vizinhos" aria-label="Outros eurodeputados">{[antes, depois].map((y, k) => <Link key={y.slug} href={`/parlamento-europeu/${y.slug}`} data-lado={k ? "dir" : "esq"}><Retrato nome={y.m.nome} partido={y.m.partido} foto={y.m.foto} tamanho={48} /><span>{y.m.nome}</span></Link>)}</nav>
-        <p className="parlamento-nota nota-fim">Fonte: Parlamento Europeu, <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a>, licença CC BY 4.0. {m.foto && <>Fotografia © União Europeia, fonte: Parlamento Europeu. </>}{nome1} tem também uma <a href={urlMep(m.id)}>página do Parlamento Europeu</a>, com os contactos e as declarações de interesses. Os nomes dos assistentes estão na <a href={URL_ASSISTENTES}>lista oficial de assistentes</a>.</p>
+        <p className="parlamento-nota nota-fim">Fonte: Parlamento Europeu, <a href="https://data.europarl.europa.eu/pt/home">portal de dados abertos</a>, licença CC BY 4.0. {m.foto && <>Fotografia © União Europeia, fonte: Parlamento Europeu. </>}{m.nome} tem também uma <a href={urlMep(m.id)}>página do Parlamento Europeu</a>, com os contactos e as declarações de interesses. Os nomes dos assistentes estão na <a href={URL_ASSISTENTES}>lista oficial de assistentes</a>.</p>
       </div>
     </Pagina>
   );

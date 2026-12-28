@@ -118,7 +118,8 @@ _CONTROLO = {**{i: " " for i in (*range(32), *range(127, 160))}, **_WINDOWS}
 
 
 def _nome(t: str | None) -> str:
-    return re.sub(r"\s+", " ", (t or "").translate(_CONTROLO)).strip()
+    # «LuxStar,Iluminações,Unipessoal,Lda»: falta o espaço depois da vírgula
+    return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", re.sub(r"\s+", " ", (t or "").translate(_CONTROLO)).strip())
 
 
 def _chave_nome(t: str) -> str:
