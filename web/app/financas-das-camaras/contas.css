@@ -114,7 +114,7 @@
 .cr-sugestoes b { font-weight: 570; }
 .cr-sugestoes small { font-size: 0.78rem; color: var(--tinta-3); }
 .cr-vazio { padding: 10px 12px; font-size: 0.9rem; color: var(--tinta-2); }
-.cr-exemplos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.cr-exemplos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .cm-destinos > .cr-exemplos { margin-block: 14px 18px; }
 .cr-exemplos button, .cr-exemplos a { padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px; background: none; color: var(--tinta-2); font: inherit; font-size: 0.86rem; text-decoration: none; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
 .cr-exemplos button:hover, .cr-exemplos a:hover { border-color: var(--tinta-3); color: var(--tinta); }
 .cr-exemplos button:focus-visible { outline: 2px solid var(--azulejo); outline-offset: 2px; }

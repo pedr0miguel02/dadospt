@@ -177,5 +177,5 @@ export function horasMinutos(horas: number): string {
   const h = Math.floor(total / 60);
   const m = total % 60;
   if (!h) return `${m} min`;
-  return m ? `${h} h ${String(m).padStart(2, "0")} min` : `${h} h`;
+  return m ? `${h}\u00a0h\u00a0${String(m).padStart(2, "0")}\u00a0min` : `${h}\u00a0h`;
 }

@@ -81,7 +81,7 @@ function Grupos({ g, ultimo }: { g: DadosMedicamentos["grupos"]; ultimo: string 
       <div ref={caixa}>
         <div className="med-blocos" style={{ height: H }}>
           {lista.map((x, i) => { const q = r[i], g2 = q.w > 92 && q.h > 58, gg = q.w > 190 && q.h > 100; return (
-            <button key={x.id} type="button" aria-pressed={x.id === e.id} className={gg ? "grande" : undefined} onClick={() => setEleito(x.id)} style={{ left: q.x, top: q.y, width: Math.max(0, q.w - 3), height: Math.max(0, q.h - 3), background: x.cor }} data-dica={`${x.oficial}\n${M(x.v[ia])} em ${ano}\n${n1((x.v[ia] / t) * 100)} % do total`} aria-label={`${x.nome}: ${M(x.v[ia])}`}>
+            <button key={x.id} type="button" aria-pressed={x.id === e.id} className={gg ? "grande" : undefined} onClick={() => setEleito(x.id)} style={{ left: q.x, top: q.y, width: Math.max(0, q.w - 3), height: Math.max(0, q.h - 3), background: x.cor, ...(g2 ? {} : { padding: 0 }) }} data-dica={`${x.oficial}\n${M(x.v[ia])} em ${ano}\n${n1((x.v[ia] / t) * 100)} % do total`} aria-label={`${x.nome}: ${M(x.v[ia])}`}>
               {g2 && <><span>{x.nome}</span><b>{M(x.v[ia])}</b>{gg && x.ex && <small>{x.ex}</small>}</>}
             </button>); })}
         </div>

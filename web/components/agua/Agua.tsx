@@ -226,7 +226,7 @@ function Regulador({ x, n, indicadores, ano, lugar }: { x: ConcelhoAgua | null; 
             <h3><i style={{ background: r.cor }} />{r.nome}</h3>
             <p className="agt-soma">{CLASSES.map((c) => { const q = conta(r.id, c.k); return q > 0 && <span key={c.k}><i className={c.c} />{q} {c.k === 3 ? (q === 1 ? "boa" : "boas") : c.k === 2 ? (q === 1 ? "mediana" : "medianas") : (q === 1 ? "insatisfatória" : "insatisfatórias")}</span>; })}</p>
             <ul>{indicadores.filter((i) => i.ramo === r.id && x.v[i.codigo]).map((i) => { const [v, k] = x.v[i.codigo], t = i.classes.reduce((a, b) => a + b, 0) || 1, c = CLASSES.find((z) => z.k === k); return (
-              <li key={i.codigo} data-dica={`${i.oficial}\n${i.nota || ""}`.slice(0, 420)}><i className={`luz ${c?.c ?? "sem"}`} role="img" aria-label={c?.nome ?? "Sem classificação"} /><span>{i.nome}<small>{n2(v).replace(/,00$/, "")} {i.unidade}</small></span>
+              <li key={i.codigo} data-dica={`${i.oficial}\n${i.nota || ""}`.slice(0, 420)}><i className={`luz ${c?.c ?? "sem"}`} role="img" aria-label={c?.nome ?? "Sem classificação"} /><span>{i.nome}<small>{n2(v).replace(/,00$|(,\d)0$/, "$1")} {i.unidade}</small></span>
                 <span className="pais" aria-hidden="true" data-dica={`Nos concelhos do continente\nBoa: ${i.classes[2]}\nMediana: ${i.classes[1]}\nInsatisfatória: ${i.classes[0]}`}>{CLASSES.map((z) => <em key={z.k} className={z.c} style={{ width: `${(i.classes[z.k - 1] / t) * 100}%` }} />)}</span></li>); })}</ul>
           </div>))}
           <p className="agt-luzes">{CLASSES.map((c) => <span key={c.k}><i className={c.c} />{c.nome}</span>)}</p>

@@ -35,12 +35,12 @@ export function grupos(d: DadosMedia): { g: number; t: number[]; total: number }
 }
 
 export function analiseMedia(d: DadosMedia, nomes: Record<string, string>): Achado[] {
-  const n = [0, 1, 2, 3].map((t) => d.orgaos.filter((o) => o.t === t).length), g = grupos(d), dez = g.slice(0, 10).reduce((s, x) => s + x.total, 0), com = new Set(d.orgaos.flatMap((o) => (o.c && o.t !== 2 ? [o.c] : [])));
+  const n = [0, 1, 2, 3, 4].map((t) => d.orgaos.filter((o) => o.t === t).length), g = grupos(d), dez = g.slice(0, 10).reduce((s, x) => s + x.total, 0), com = new Set(d.orgaos.flatMap((o) => (o.c && o.t !== 2 ? [o.c] : [])));
   const sem = Object.keys(nomes).filter((c) => !com.has(c)), geral = new Set(d.orgaos.flatMap((o) => (o.c && (o.t === 1 || (o.t === 0 && o.k === "Informação Geral")) ? [o.c] : []))), semGeral = Object.keys(nomes).filter((c) => !geral.has(c)).length;
   const pessoas = d.orgaos.filter((o) => o.o < 0).length, papel = d.orgaos.filter((o) => o.t === 0 && o.s === "Papel").length, online = d.orgaos.filter((o) => o.t === 0 && o.s === "Online").length;
   const ano = anoDasContas(d), m = d.empresas.flatMap((e) => { const c = e.c?.[ano]; return e.m && c && c[0] !== "c" ? [{ n: e.n, c: c as number[] }] : []; }), mal = m.filter((x) => x.c[1] < 0).length, r = [...m].sort((a, b) => b.c[0] - a.c[0]);
   return [
-    { destaque: num(n[0] + n[1] + n[2] + n[3]), texto: `Órgãos de comunicação social com registo ativo: **${num(n[0])} publicações periódicas**, ${num(n[1])} rádios, ${num(n[2])} canais de televisão e ${num(n[3])} rádios e televisões só na internet.` },
+    { destaque: num(d.orgaos.length), texto: `Órgãos de comunicação social com registo ativo: **${num(n[0])} publicações periódicas**, ${num(n[1])} rádios, ${num(n[2])} canais de televisão, ${num(n[3])} rádios e televisões só na internet e ${n[4] === 1 ? "uma agência" : `${num(n[4])} agências`} de notícias.` },
     { destaque: d.empresas[g[0].g].n.split(",")[0], texto: `Grupo com mais registos: **${num(g[0].total)}**, ${g[0].t[1] + g[0].t[3] === g[0].total ? "todos de rádio" : `dos quais ${num(g[0].t[1] + g[0].t[3])} de rádio`}. Os dez maiores grupos têm ${num(dez)} registos, ${pct((dez / d.orgaos.length) * 100)} do total.` },
     { destaque: num(sem.length), texto: `Concelhos onde não há sede de redação, rádio licenciada nem rádio na internet com registo ativo. Em **${num(semGeral)} concelhos** não há publicação de informação geral nem rádio licenciada.` },
     { destaque: num(online), texto: `Publicações periódicas só na internet. As que só existem em papel são **${num(papel)}** e as que têm as duas versões são ${num(n[0] - online - papel)}.` },

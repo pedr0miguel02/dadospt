@@ -98,7 +98,7 @@ function Motivos({ d }: { d: DadosEmergencia }) {
                   onPointerMove={(ev) => { const r = ev.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor(((ev.clientX - r.left) / r.width) * n))); ev.currentTarget.setAttribute("data-dica", `${x.nome}\n${mesN(d.meses[i])}: ${n0(x.v[i])} chamadas`); }} data-dica={`${x.nome}\n${n0(x.a)} chamadas em doze meses`}>
                   {cam.map((c, i) => (c ? <path key={i} d={c} fill={CORES[i]} shapeRendering="crispEdges" /> : null))}
                 </svg>
-                <b>{n0(x.a)}</b><em>{x.var === null ? "" : `${x.var >= 0 ? "+" : "−"}${n1(Math.abs(x.var))} %`}</em>
+                <b>{n0(x.a)}</b><em>{x.var === null ? "" : `${Math.abs(x.var) < 0.05 ? "" : x.var > 0 ? "+" : "−"}${n1(Math.abs(x.var))} %`}</em>
               </li>
             );
           })}

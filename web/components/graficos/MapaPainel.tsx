@@ -44,7 +44,7 @@ export function MapaPainel({ id, medidas, nomes, fonte, frase, info, inicial = "
   info?: React.ReactNode; inicial?: string; sel?: string; setSel?: (c: string) => void; semDado?: string;
 }) {
   const [qual, setQual] = useState(medidas[0].id), m = medidas.find((x) => x.id === qual)!, [ano, setAno] = useState<number | string>(m.anos.at(-1)!), i = Math.max(0, m.anos.indexOf(ano)), k = m.anos.includes(ano) ? i : m.anos.length - 1, [selDentro, setSelDentro] = useState(inicial), sel = selFora ?? selDentro, setSel = setSelFora ?? setSelDentro, [caixa, L] = useLargura<HTMLDivElement>(520);
-  const un = m.un ? `\u00a0${m.un}` : "", f = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: m.casas ?? 0, maximumFractionDigits: m.casas ?? 0, useGrouping: "min2" }), com = (v: number) => `${f(v)}${un}`;
+  const un = m.un ? `\u00a0${m.un}` : "", f = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: m.casas ?? 0, maximumFractionDigits: m.casas ?? 0, useGrouping: "always" }), com = (v: number) => `${f(v)}${un}`;
   const { porCodigo, classes } = useMemo(() => classesMapa(Object.entries(m.v).flatMap(([c, l]) => l.flatMap((v, j) => (v === null || (!m.fixa && j !== k) ? [] : [{ codigo: `${c}|${j}`, valor: v }])))), [m, k]);
   const valores = useMemo(() => Object.fromEntries(Object.entries(m.v).map(([c, l]) => [c, l[k] ?? null])), [m, k]), ord = useMemo(() => Object.entries(valores).filter((x): x is [string, number] => x[1] !== null).sort((a, b) => b[1] - a[1]), [valores]), v = valores[sel] ?? null, pais = m.pais[k] ?? null, lugar = v === null ? 0 : ord.findIndex((x) => x[1] === v) + 1;
   /** Um ponto por concelho: agrupam-se em degraus iguais do valor, com as pontas muito afastadas encostadas à borda. */

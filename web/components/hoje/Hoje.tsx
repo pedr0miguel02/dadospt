@@ -46,7 +46,7 @@ function dataExtensa(d: string, comAno = false): string {
 function duracao(min: number): string {
   const h = Math.floor(min / 60);
   const m = Math.round(min % 60);
-  return m ? `${h} h ${m} min` : `${h} h`;
+  return m ? `${h}\u00a0h\u00a0${m}\u00a0min` : `${h}\u00a0h`;
 }
 const pct = (x: number) => `${(x * 100).toFixed(3)}%`;
 

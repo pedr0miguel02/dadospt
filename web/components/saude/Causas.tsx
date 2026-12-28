@@ -15,7 +15,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import "./causas.css";
 
 type Sexo = "T" | "M" | "F";
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: v >= 10000 ? "always" : "auto" }).replace(/\s/g, " ");
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 const pct = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0 })} %`;
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 
@@ -36,8 +36,9 @@ export function Causas({ dados, resumo = false }: { dados: DadosCausas; resumo?:
   const alvo = useMemo(() => grupos.flatMap((g) => dados.idades.map((_, i) => (de(g, i) / (modo === "parte" ? Math.max(totais[i], 1) : max)) * 100)), [grupos, sexo, modo]); // eslint-disable-line react-hooks/exhaustive-deps
   const vivos = useAnimadoLista(alvo, 520);
   const g = grupos.find((x) => x.id === id)!;
-  const totalSexo = soma(totais);
-  const doSexo = (c: { M: number[]; F: number[] }) => (sexo === "M" ? soma(c.M) : sexo === "F" ? soma(c.F) : soma(c.M) + soma(c.F));
+  // Em todos, o total do ano é o que o Eurostat publica: a soma das idades não tem os óbitos de idade desconhecida (dois ou três por causa)
+  const doSexo = (c: { anos: number[]; M: number[]; F: number[] }) => (sexo === "M" ? soma(c.M) : sexo === "F" ? soma(c.F) : c.anos.at(-1) || soma(c.M) + soma(c.F));
+  const totalSexo = doSexo(dados.total);
   const maxG = Math.max(...grupos.map(doSexo));
   const partes = g.partes.map((p) => ({ n: p.n, v: doSexo(p) })).filter((p) => p.v > 0).sort((a, b) => b.v - a.v);
   const resto = doSexo(g) - soma(partes.map((p) => p.v));

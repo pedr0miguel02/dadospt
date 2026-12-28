@@ -86,7 +86,7 @@ export function analiseAlbufeiras(d: DadosAlbufeiras): Achado[] {
 
 export function analiseAr(d: DadosAr): Achado[] {
   const r: Achado[] = [];
-  const hora = (iso: string) => `${new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" }).format(new Date(iso))} h`;
+  const hora = (iso: string) => `${Number(new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "numeric", hourCycle: "h23" }).format(new Date(iso)).replace(/\D/g, ""))}\u00a0h`;
   for (const p of POLUENTES) {
     // O valor mais alto de cada estação; um só muito acima de todos os outros fica de fora e diz-se qual é
     const topo = Object.entries(d.valores[p.id] ?? {}).flatMap(([id, vs]) => {
@@ -100,7 +100,7 @@ export function analiseAr(d: DadosAr): Achado[] {
     const acima = p.limite ? topo.filter((x) => x.v > p.limite!) : [];
     const e = d.estacoes[max.id];
     const lim = p.limite ? (acima.length ? ` ${acima.length === 1 ? "Uma estação ultrapassou" : `${acima.length} estações ultrapassaram`} o ${p.limiteNome}, de ${p.limite} µg/m³.` : ` Nenhuma das ${n} estações ultrapassou o ${p.limiteNome}, de ${p.limite} µg/m³.`) : "";
-    r.push({ destaque: `${numero(max.v, 0)} µg/m³`, texto: `**${p.nome}** (${p.formula}): o valor mais alto das últimas 24 horas foi em ${e?.nome ?? max.id}${e ? ` (rede ${nomeRede(e.rede)})` : ""}, às ${hora(d.horas[max.k])}.${lim}${isolado ? ` Não está incluído um valor isolado, por validar, de ${numero(isolado.v, 0)} µg/m³ em ${d.estacoes[isolado.id]?.nome ?? isolado.id}.` : ""}` });
+    r.push({ destaque: `${numero(max.v, 0)} µg/m³`, texto: `**${p.nome}**${p.nome.includes(p.formula) ? "" : ` (${p.formula})`}: o valor mais alto das últimas 24 horas foi em ${e?.nome ?? max.id}${e ? ` (rede ${nomeRede(e.rede)})` : ""}, às ${hora(d.horas[max.k])}.${lim}${isolado ? ` Não está incluído um valor isolado, por validar, de ${numero(isolado.v, 0)} µg/m³ em ${d.estacoes[isolado.id]?.nome ?? isolado.id}.` : ""}` });
   }
   return r;
 }
