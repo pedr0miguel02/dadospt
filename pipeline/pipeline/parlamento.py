@@ -313,6 +313,23 @@ def compor(base: dict, iniciativas: list[dict]) -> dict:
     }
 
 
+def juntar_anteriores(dados: dict, antigo: dict) -> dict:
+    """As iniciativas desta legislatura que já se conheciam e que o ficheiro deixou de trazer.
+
+    Desde 26 de dezembro de 2026, o ficheiro das iniciativas da XVII Legislatura só tem as da 2.ª sessão legislativa: as
+    2164 da 1.ª sessão, e as votações delas, desapareciam do site. Ficam como a Assembleia as publicou da última vez, e
+    `anteriores` diz quantas são e de que dia, para o site o indicar. Se o ficheiro voltar a trazê-las, valem as dele."""
+    if not antigo.get("iniciativas") or (antigo.get("legislatura") or {}).get("sigla") != dados["legislatura"]["sigla"]:
+        return dados
+    lidas = {i["id"] for i in dados["iniciativas"]}
+    em_falta = [i for i in antigo["iniciativas"] if i["id"] not in lidas]
+    if not em_falta:
+        return dados
+    ate = (antigo.get("anteriores") or {}).get("ate") or (antigo.get("ultima_verificacao") or "")[:10]
+    todas = sorted(dados["iniciativas"] + em_falta, key=lambda x: (x["entrada"] or "", x["id"]), reverse=True)
+    return {**dados, "iniciativas": todas, "anteriores": {"quantas": len(em_falta), "ate": ate}}
+
+
 def _gravar(caminho: Path, dados: dict) -> None:
     caminho.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=caminho.parent, suffix=".tmp")
@@ -346,7 +363,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
             raise ValueError(f"legislaturas diferentes nas duas páginas ({sigla_leg} e {sigla})")
         maximo = TAMANHO_INICIATIVAS if chave == "iniciativas" else None
         ficheiros[chave] = _ler_json(cliente.obter(url, tamanho_maximo=maximo).texto)
-    dados = compor(ficheiros["base"], ficheiros["iniciativas"])
+    dados = juntar_anteriores(compor(ficheiros["base"], ficheiros["iniciativas"]), antigo)
     # Verificações mínimas: a AR tem 230 deputados; uma resposta truncada ou mudada não entra
     if not 200 <= dados["deputados"] <= 230 or len(dados["grupos"]) < 2:
         raise ValueError(f"composição inesperada: {dados['deputados']} deputados em {len(dados['grupos'])} grupos")
@@ -369,7 +386,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, agora: dateti
     from . import parlamento_extra
     parlamento_extra.atualizar(
         cliente, ficheiros["iniciativas"], sigla_leg, dados["lista_deputados"], agora, SAIDA.parent, _gravar,
-        parlamento_extra.areas_do_governo(SAIDA_GOVERNO),
+        parlamento_extra.areas_do_governo(SAIDA_GOVERNO), dados["iniciativas"],
     )
     votos = sum(len(i.get("votos", [])) for i in dados["iniciativas"])
     print(f"Parlamento: legislatura {sigla_leg}, {dados['deputados']} deputados, {len(dados['iniciativas'])} iniciativas, {votos} votações{' (sem alterações)' if not mudou else ''}.")

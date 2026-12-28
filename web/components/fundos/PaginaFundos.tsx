@@ -18,16 +18,16 @@ import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 import { cartaoFundos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
-const pctTxt = (a: number, b: number) => `${(b > 0 ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 0 })} %`;
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
+const pctTxt = (a: number, b: number) => `${(b > 0 ? (a / b) * 100 : 0).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })} %`;
 const euros = (v: number) => {
-  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2, minimumFractionDigits: 2 })} mil milhões de €`;
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões de €`;
-  return `${Math.round(v).toLocaleString("pt-PT").replace(/\s/g, " ")} €`;
+  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2, minimumFractionDigits: 2 })} mil milhões de €`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões de €`;
+  return `${Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} €`;
 };
 const eurosCurto = (v: number) => (v >= 1e9
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil M€`
-  : `${Math.round(v / 1e6).toLocaleString("pt-PT").replace(/\s/g, " ")} M€`);
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil M€`
+  : `${Math.round(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} M€`);
 
 /** Uma barra com o aprovado e, por dentro, a parte já paga. */
 function Barra({ aprovado, pago, max }: { aprovado: number; pago: number; max: number }) {

@@ -15,7 +15,7 @@ import { Calcada } from "./Calcada";
 import { Mapa } from "./Mapa";
 import { Pedras } from "./Pedras";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 });
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0 });
 const milhoes = (v: number) => (v >= 1 ? `${n1(v)} ${v < 2 ? "milhão" : "milhões"} de euros` : v > 0 ? `${n0(v * 1000)} mil euros` : "nada");
 const ultimo = (s: Serie) => { for (let i = s.v.length - 1; i >= 0; i--) if (s.v[i] !== null) return { ano: s.anos[i], v: s.v[i]!, i }; return null; };
 /** Uma série a partir do primeiro valor conhecido. */

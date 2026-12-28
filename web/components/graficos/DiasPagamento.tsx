@@ -24,7 +24,7 @@ export function DiasPagamento({ trimestres }: { trimestres: { curto: string; lon
   const mudar = (e: React.PointerEvent) => { const k = indicePonteiro(e, fila.current, trimestres.length); if (k !== null) setFixo(k); };
   return (
     <div className="dp">
-      <p className="dp-frase" aria-live="polite"><b>{t.dias.toLocaleString("pt-PT")}<small> {t.dias === 1 ? "dia" : "dias"}</small></b><span>em média para pagar aos fornecedores, no fim de {t.longo}</span></p>
+      <p className="dp-frase" aria-live="polite"><b>{t.dias.toLocaleString("pt-PT", { useGrouping: "always" })}<small> {t.dias === 1 ? "dia" : "dias"}</small></b><span>em média para pagar aos fornecedores, no fim de {t.longo}</span></p>
       <div className="dp-meses" role="img" aria-label={`${t.dias} dias, em meses de 30 dias`}>
         {Array.from({ length: total / 30 }, (_, m) => (
           <div key={m} className="dp-mes">

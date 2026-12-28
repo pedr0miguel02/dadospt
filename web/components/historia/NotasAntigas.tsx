@@ -8,7 +8,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { ANTIGAS, ESCUDO } from "@/lib/historiaNotas";
 
 const img = (id: string, v = "") => `/historia/notas/${id}${v}.webp`, U = ANTIGAS.length - 1, ZOOM = 2.3, LENTE = 176, commons = (f: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}`;
-const euros = (v: number) => (v < 0.01 ? "menos de um cêntimo" : `${v.toLocaleString("pt-PT", { minimumFractionDigits: v < 100 ? 2 : 0, maximumFractionDigits: v < 100 ? 2 : 0 })}\u00a0€`);
+const euros = (v: number) => (v < 0.01 ? "menos de um cêntimo" : `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: v < 100 ? 2 : 0, maximumFractionDigits: v < 100 ? 2 : 0 })}\u00a0€`);
 /** O desalinho de cada nota pousada: ângulo e altura, sempre os mesmos. */
 const torto = (i: number) => [(((i * 37) % 11) - 5) * 1.7, (((i * 53) % 9) - 4) * 5];
 

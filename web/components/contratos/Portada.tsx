@@ -17,9 +17,9 @@ import { porExtenso } from "@/lib/euros";
 
 const NB = "\u00a0";
 const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
-const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 0 })}${NB}%`;
+const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })}${NB}%`;
 /** O número e a unidade à parte: [«15,9», «mil milhões de euros»]. */
-const partes = (v: number): [string, string] => (v >= 1e9 ? [(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }), "mil milhões de euros"] : [(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: v < 1e8 ? 1 : 0 }), "milhões de euros"]);
+const partes = (v: number): [string, string] => (v >= 1e9 ? [(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 }), "mil milhões de euros"] : [(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 1e8 ? 1 : 0 }), "milhões de euros"]);
 const curto = (v: number) => { const [a, u] = partes(v); return `${a}${NB}${u.startsWith("mil ") ? `mil${NB}M€` : "M€"}`; };
 const GRUPOS = [
   { chaves: ["p"], nome: "Concurso", cor: "var(--mz-azul)" },
@@ -59,7 +59,7 @@ export function AnoEmGrande({ dados, a, camaras }: { dados: DadosContratos; a: A
             const gs = doAno(x.ano), t = gs.reduce((s, v) => s + v, 0) || 1;
             return (
               <Link key={x.ano} href={href(x.ano)} scroll={false} aria-current={x.ano === a.ano ? "page" : undefined} style={css({ "--h": x.valor / max, "--i": k })} data-dica={`${x.ano}: ${curto(x.valor)}\n${n(x.n)} contratos`}>
-                <span className="ctp-coluna"><b>{(x.valor / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</b><i>{gs.map((v, q) => (v > 0 ? <u key={q} style={{ flexGrow: v / t, background: GRUPOS[q].cor }} /> : null))}</i></span>
+                <span className="ctp-coluna"><b>{(x.valor / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })}</b><i>{gs.map((v, q) => (v > 0 ? <u key={q} style={{ flexGrow: v / t, background: GRUPOS[q].cor }} /> : null))}</i></span>
                 <small><span>{String(x.ano).slice(0, 2)}</span>{String(x.ano).slice(2)}</small>
               </Link>
             );

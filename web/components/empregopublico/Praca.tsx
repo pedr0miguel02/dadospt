@@ -12,7 +12,7 @@ import { NOME_TRIMESTRE, type Vista } from "@/lib/empregoPublicoTipos";
 import { useLargura } from "@/lib/useLargura";
 
 const MIL = 1000;
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 interface Lugar { x: number; y: number; w: number; cols: number; g: number; linha: number }
 
 /** Quantas figuras tem cada parte, para que a soma dê o total arredondado (o método do maior resto). */

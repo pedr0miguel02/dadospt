@@ -8,7 +8,7 @@ export interface DadosDiarios { inicio: string; fim: string; atualizado: string;
 
 export const REGIOES_URG: [string, string][] = [["pt", "Continente"], ["norte", "Norte"], ["centro", "Centro"], ["lisboa", "Lisboa e Vale do Tejo"], ["alentejo", "Alentejo"], ["algarve", "Algarve"]];
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** «85 min» ou «1 h 25 min». */
 export const minutos = (v: number) => (v < 60 ? `${Math.round(v)} min` : `${Math.floor(Math.round(v) / 60)} h ${String(Math.round(v) % 60).padStart(2, "0")}`);
 export const MEDIDAS_URG: { id: Medida; botao: string; titulo: string; nome: string; legenda: string; formatar: (v: number) => string; info: string }[] = [

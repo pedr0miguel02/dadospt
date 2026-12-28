@@ -15,8 +15,8 @@ export interface OpcaoConcelho { codigo: string; nome: string; grupo: string }
 const INICIO = { q: "", ordem: "recentes", periodo: "3", desde: "", ate: "", motivo: "", ato: "", variacao: "", tipo: "", concelho: "", sobe: "", duvida: "" };
 const ORDENS = [{ valor: "recentes", rotulo: "Mais recentes" }, { valor: "euros", rotulo: "Maior aumento (€)" }, { valor: "pct", rotulo: "Maior aumento (%)" }, { valor: "desce", rotulo: "Maior redução (€)" }, { valor: "preco", rotulo: "Maior preço" }, { valor: "vezes", rotulo: "Mais vezes alterado" }];
 const PERIODOS = [{ valor: "3", rotulo: "Últimos 3 meses" }, { valor: "12", rotulo: "Últimos 12 meses" }, { valor: "tudo", rotulo: "Desde 2024" }, { valor: "datas", rotulo: "Escolher datas" }];
-const n = (x: number) => x.toLocaleString("pt-PT");
-const valor = (v: number) => (Math.abs(v) < 1_000_000 ? `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0 })} €` : euros(v));
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
+const valor = (v: number) => (Math.abs(v) < 1_000_000 ? `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })} €` : euros(v));
 const CURTO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 const dia = (d: string) => CURTO.format(new Date(`${d}T12:00:00Z`)).replace(/ de /g, " ").replace(".", "");
 const menosMeses = (d: string, m: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCMonth(x.getUTCMonth() - m); return x.toISOString().slice(0, 10); };

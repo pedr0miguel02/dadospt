@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const soma = (l: number[]) => l.reduce((s, v) => s + v, 0);
 const PESO = [1, 3, 10, 20, 35, 50], VEZES = [1, 1.5, 2, 3, 5, 8];
 const TONS = ["#dfe4f3", "#cbd3ec", "#a3b2dd", "#7389c9", "#4a62b0", "#2c4290", "#15245c"];
@@ -49,7 +49,7 @@ export function PorConcelho({ anos, nacionalidades, nomesPais, cores, nomes, pai
         <div>
           <MapaValores valores={valores} cor={(v) => TONS[grau(v, lim)]} rotulo="Mapa dos estrangeiros por concelho" escolhido={con} aoEscolher={(c) => { if (nome.has(c)) setCon(c); }}
             dica={(c, v) => { const x = todos?.[c]; if (!x || v === null) return "Sem estrangeiros registados"; return modo === "peso" ? `${n1(v)} % dos estrangeiros\n${n0(x[k][ix])} ${de}, de ${n0(soma(x[k]))}` : `${n1(v)} vezes o número de ${anos[0]}\n${n0(soma(x[0]))} para ${n0(soma(x[k]))}`; }}
-            legenda={<p className="mgc-classes">{TONS.map((c, i) => <span key={c}><i style={{ background: c }} />{i === 0 ? `Menos de ${lim[0]}${un}` : i === lim.length ? `${lim[i - 1]}${un || " vezes"} ou mais` : `${lim[i - 1].toLocaleString("pt-PT")} a ${lim[i].toLocaleString("pt-PT")}`}</span>)}</p>} />
+            legenda={<p className="mgc-classes">{TONS.map((c, i) => <span key={c}><i style={{ background: c }} />{i === 0 ? `Menos de ${lim[0]}${un}` : i === lim.length ? `${lim[i - 1]}${un || " vezes"} ou mais` : `${lim[i - 1].toLocaleString("pt-PT", { useGrouping: "always" })} a ${lim[i].toLocaleString("pt-PT", { useGrouping: "always" })}`}</span>)}</p>} />
           <Correr anos={anos} k={k} setK={setK} />
         </div>
         {l && <Pilha anos={anos} l={l} pais={pais} k={k} setK={setK} n={n} nacionalidades={nacionalidades} nomesPais={nomesPais} cores={cores} nac={nac} setNac={(c) => { setNac(c); setModo("peso"); }} />}

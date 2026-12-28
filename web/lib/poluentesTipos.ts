@@ -29,5 +29,5 @@ export const FONTES: Record<string, [string, string]> = {
 export const FORA = ["navios", "avioes", "incendios"];
 export const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 /** Variação em %, com sinal: −84 %, +2 %. */
-export const variacao = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0 })}\u00a0%`;
+export const variacao = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0 })}\u00a0%`;
 export const mudou = (l: (number | null)[], i: number) => (l[0] && l[i] != null ? (l[i]! / l[0] - 1) * 100 : null);

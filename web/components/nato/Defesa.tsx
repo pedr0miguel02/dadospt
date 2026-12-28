@@ -16,7 +16,7 @@ const MOMENTOS: Record<number, string> = {
   1971: "Portugal combatia em Angola, na Guiné e em Moçambique e gastava, em proporção do PIB, mais do que os Estados Unidos.", 1974: "O ano do 25 de Abril, que levou ao fim da guerra colonial.", 1991: "O ano do fim da União Soviética.", 2002: "A NATO passa a usar uma definição mais estreita e a GNR deixa de estar incluída.",
   2014: "Na cimeira de Gales, os aliados comprometem‑se a aproximar‑se dos 2 % do PIB em dez anos.", 2025: "Na cimeira da Haia, a meta sobe para 3,5 % até 2035, mais 1,5 % em áreas ligadas à segurança.",
 };
-const pct = (v: number, ano: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: ano < 2008 ? 1 : 2, maximumFractionDigits: ano < 2008 ? 1 : 2 });
+const pct = (v: number, ano: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: ano < 2008 ? 1 : 2, maximumFractionDigits: ano < 2008 ? 1 : 2 });
 
 export function Defesa({ anos, pib, estimados }: { anos: number[]; pib: Record<string, (number | null)[]>; estimados: number[] }) {
   const paises = useMemo(() => Object.keys(pib).filter((c) => c.length === 2).sort((a, b) => (a === "PT" ? -1 : b === "PT" ? 1 : NOMES_NATO[a].localeCompare(NOMES_NATO[b], "pt"))), [pib]);

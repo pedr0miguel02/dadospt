@@ -71,7 +71,7 @@ const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", 
 export function analiseRecentes(d: Recentes, nomes: Record<string, string>): Achado[] {
   const cs = dosUltimosDias(d);
   const total = cs.reduce((t, c) => t + c[5], 0);
-  const n = (x: number) => x.toLocaleString("pt-PT");
+  const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
   const dia = (x: string) => DIA.format(new Date(`${x}T12:00:00Z`));
   const r: Achado[] = [];
   r.push({ destaque: n(cs.length), texto: `De ${dia(d.dias[0][0])} a ${dia(d.ate)} foram publicados **${n(cs.length)} contratos**, no valor de ${euros(total)}.` });

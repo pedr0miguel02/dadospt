@@ -15,7 +15,7 @@ import { n0, p } from "@/lib/greves";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
-const mi = (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões` : `${n0(Math.round(v / 1000))} mil`), eu2 = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
+const mi = (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões` : `${n0(Math.round(v / 1000))} mil`), eu2 = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
 
 /** Uma sala vista de cima: um lugar por cada 50 mil espectadores, com a cor do tipo de espetáculo. O palco está em baixo. */
 export function Plateia({ d, fonte }: { d: DadosCultura["espetaculos"]; fonte: string }) {
@@ -56,7 +56,7 @@ export function Museus({ m, fonte }: { m: DadosCultura["museus"]; fonte: string 
       <ul className="ctr-parede" ref={caixa}>{tipos.map(([t, x], i) => { const q = Math.sqrt(x.visitantes / maior) * lado; return <li key={t} style={{ "--q": `${q.toFixed(0)}px`, "--e": x.estrangeiros / x.visitantes, "--i": i } as React.CSSProperties} data-dica={`${TIPOS_MUSEU[t]}\n${n0(x.visitantes)} visitantes\nEstrangeiros: ${p((x.estrangeiros / x.visitantes) * 100)}\nEm grupos escolares: ${p((x.escolas / x.visitantes) * 100)}`}><div><i /></div><b>{TIPOS_MUSEU[t]}</b><span>{mi(x.visitantes)}</span><small>{n0(x.museus)} museus</small></li>; })}</ul>
       <h3 className="pgn-sub">Visitantes em cada ano</h3>
       <p className="pgn-frase" aria-live="polite">{m.anos[k]}: <b>{mi(m.visitantes[k]!)}</b> de visitantes em {n0(m.museus[k]!)} museus. Estrangeiros: {p((m.estrangeiros[k]! / m.visitantes[k]!) * 100)}.</p>
-      <div className="ctr-anos" ref={ref} data-visto={visto ? "" : undefined}>{m.anos.map((a, i) => <button key={a} type="button" aria-pressed={i === k} aria-label={`${a}: ${mi(m.visitantes[i]!)}`} onClick={() => setK(i)} style={{ "--h": m.visitantes[i]! / mv, "--e": m.estrangeiros[i]! / m.visitantes[i]!, "--i": i } as React.CSSProperties} data-dica={`${a}\n${n0(m.visitantes[i]!)} visitantes\nEstrangeiros: ${n0(m.estrangeiros[i]!)}`}><span><b>{(m.visitantes[i]! / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b><i><u /></i></span><em>{String(a).slice(2)}</em></button>)}</div>
+      <div className="ctr-anos" ref={ref} data-visto={visto ? "" : undefined}>{m.anos.map((a, i) => <button key={a} type="button" aria-pressed={i === k} aria-label={`${a}: ${mi(m.visitantes[i]!)}`} onClick={() => setK(i)} style={{ "--h": m.visitantes[i]! / mv, "--e": m.estrangeiros[i]! / m.visitantes[i]!, "--i": i } as React.CSSProperties} data-dica={`${a}\n${n0(m.visitantes[i]!)} visitantes\nEstrangeiros: ${n0(m.estrangeiros[i]!)}`}><span><b>{(m.visitantes[i]! / 1e6).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b><i><u /></i></span><em>{String(a).slice(2)}</em></button>)}</div>
       <ul className="pgn-chave ctr-chave"><li><i data-v="e" />Estrangeiros</li><li><i data-v="o" />Outros visitantes</li><li>Milhões de visitantes</li></ul>
     </section>
   );
@@ -90,7 +90,7 @@ export function Jornais({ j, habitantes, fonte }: { j: DadosCultura["jornais"]; 
         Jornais e revistas vendidos em papel
         <Info sobre="estas linhas"><Ler>A linha azul são os exemplares de jornais vendidos em cada ano e a linha laranja são os de revistas. Passe pelos anos para ver os valores.</Ler>Conta os exemplares vendidos da edição em papel. Não conta os exemplares oferecidos nem as assinaturas digitais.</Info>
       </TituloSeccao>
-      <p className="pgn-frase">Em {j.anos[u]} venderam‑se <b>{mi(j.jornais[u]!)} de jornais</b> em papel, {(j.jornais[u]! / habitantes).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} por habitante. Em {j.anos[max]}, o ano com mais vendas, foram {mi(j.jornais[max]!)}. As revistas passaram de {mi(j.revistas[a0]!)} em {j.anos[a0]} para {mi(j.revistas[u]!)}.</p>
+      <p className="pgn-frase">Em {j.anos[u]} venderam‑se <b>{mi(j.jornais[u]!)} de jornais</b> em papel, {(j.jornais[u]! / habitantes).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} por habitante. Em {j.anos[max]}, o ano com mais vendas, foram {mi(j.jornais[max]!)}. As revistas passaram de {mi(j.revistas[a0]!)} em {j.anos[a0]} para {mi(j.revistas[u]!)}.</p>
       <LinhaAnos anos={j.anos.slice(a0).map(String)} altura={280} formatar={(v) => (v ? `${n0(v / 1e6)} milhões` : "0")} rotulo="Exemplares vendidos em papel" linhas={[{ nome: "Jornais", valores: j.jornais.slice(a0), cor: "var(--ctr-a)" }, { nome: "Revistas", valores: j.revistas.slice(a0), cor: "var(--ctr-l)" }]} />
     </section>
   );

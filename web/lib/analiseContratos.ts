@@ -6,7 +6,7 @@ import type { Achado } from "@/components/Analise";
 import { euros, percentagem } from "./euros";
 import type { AnoLupa, Lupa, Rede } from "./lupaTipos";
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const soma = (v: number[]) => v.reduce((t, x) => t + x, 0);
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 

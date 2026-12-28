@@ -61,7 +61,7 @@ export function analiseJovens(): Achado[] {
   if (i) {
     const ps = i.paises.filter((p) => !/^(EU|EA)/.test(p.codigo)), pt = ps.find((p) => p.codigo === "PT")!;
     const cedo = [...ps].sort((a, b) => a.valor - b.valor)[0];
-    const n = (x: number) => x.toLocaleString("pt-PT", { minimumFractionDigits: 1 });
+    const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1 });
     r.push({ destaque: `${n(pt.valor)} anos`, texto: `Idade média estimada de saída de casa dos pais em Portugal (${i.periodo}). Em ${ps.filter((p) => p.valor > pt.valor).length} dos ${ps.length} países comparados, a idade é mais alta. A mais baixa é ${n(cedo.valor)} anos (${cedo.nome}).` });
   }
   const c21 = REGIMES_JOVENS.find((x) => x.ano === 2021)!, c01 = REGIMES_JOVENS.find((x) => x.ano === 2001)!;

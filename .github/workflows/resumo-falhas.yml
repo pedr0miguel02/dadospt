@@ -152,6 +152,9 @@ jobs:
               registo = json.load(open("data/recolhas.json", encoding="utf-8"))
           except (OSError, ValueError):
               registo = {}
+          # Listas que perderam registos nos últimos dias (pipeline/pipeline/encolhimentos.py): a fonte pode ter passado a publicar só uma parte
+          for x in registo.pop("encolhimentos", {}).get("lista", []):
+              paradas.append(f"| Lista com menos registos: {x['antes']} → {x['agora']} | `{x['ficheiro']}`, «{x['lista']}» | {x['dia']} | sai ao fim de 8 dias |")
           for nome, x in registo.items():
               ultimo = x.get("sucesso") or x.get("falha_desde") or ""
               if not ultimo or agora - datetime.fromisoformat(ultimo.replace("Z", "+00:00")) > timedelta(days=MAX_DIAS_SEM_SUCESSO):

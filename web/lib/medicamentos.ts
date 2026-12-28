@@ -17,7 +17,7 @@ let m: (Com<DadosMedicamentos> & { urlReacoes: string }) | null | undefined, e: 
 export const dadosMedicamentos = () => (m === undefined ? (m = ler("medicamentos.json")) : m);
 export const dadosEnsaios = () => (e === undefined ? (e = ler("ensaios-clinicos.json")) : e);
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 /** A despesa de cada ano completo: hospitais, SNS nas farmácias e utentes nas farmácias. */
 export function porAno(d: DadosMedicamentos): { ano: string; v: [number, number, number] }[] {
@@ -53,7 +53,7 @@ export function analiseEnsaios(d: DadosEnsaios): Achado[] {
   const cancro = Object.entries(d.areas).find(([k]) => k === "Neoplasias");
   if (cancro) out.push({ destaque: n0(cancro[1][u] ?? 0), texto: `ensaios de ${u} são sobre **${(AREAS_ENSAIO.Neoplasias ?? "neoplasias").toLowerCase()}**, a área com mais pedidos.` });
   if (x.paises) out.push({ destaque: n0(x.paises[0]), texto: `ensaios de ${u} decorrem **só em Portugal**. Os outros ${n0(x.paises[1])} decorrem em vários países em simultâneo.` });
-  out.push({ destaque: `${n0(x.dias!)} dias`, texto: `Tempo médio **até à autorização** em ${u}. Em 2022, quando mudaram as regras europeias, o tempo de decisão chegou a ${n0(d.porAno[2022].dias!)} dias.` });
+  out.push({ destaque: `${n0(x.dias!)} dias`, texto: `Tempo médio **até à autorização** em ${u}. Em 2022, quando mudaram as regras europeias, foi de ${n0(d.porAno[2022].dias!)} dias.` });
   const f1 = cheios.map((a) => [a, d.porAno[a].fases[0]] as const);
   out.push({ destaque: n0(x.fases[0]), texto: `Pedidos de **fase I** em ${u}, a primeira administração do medicamento a pessoas. Em ${f1[0][0]} foram ${n0(f1[0][1])}.` });
   return out;

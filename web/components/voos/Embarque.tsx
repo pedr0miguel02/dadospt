@@ -8,7 +8,7 @@ import { LinhaAnos } from "@/components/graficos/LinhaAnos";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { MESES, type PaisVoos } from "@/lib/voosTipos";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 
 export function Embarque({ anos, paises, primeiroMes, ate, fonte }: { anos: string[]; paises: PaisVoos[]; /** O mês do calendário (0 a 11) em que começam os últimos doze meses. */ primeiroMes: number; ate: string; fonte: React.ReactNode }) {
   const u = anos.length - 1, fora = paises.filter((p) => p.iso !== "PT"), [iso, setIso] = useState(fora[0].iso), p = paises.find((x) => x.iso === iso)!, i = fora.indexOf(p), total = fora.reduce((s, x) => s + x.v[u], 0), i19 = anos.indexOf("2019"), muda = p.v[i19] > 0 ? Math.round((p.v[u] / p.v[i19] - 1) * 100) : null;

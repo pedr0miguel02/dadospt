@@ -42,7 +42,7 @@ export async function Janelas() {
       {calor.length > 0 && (
         <li><Link href="/meteorologia/clima">
           <div><svg viewBox={`0 0 ${calor.length} 10`} preserveAspectRatio="none" aria-hidden="true">{calor.map((v, k) => <rect key={anos[k]} x={k} width={1.03} height={10} fill={classe(v)} data-dica={v === null ? undefined : `${anos[k]}: ${numero(v, 0)} graus-dia de calor`} />)}</svg></div>
-          <div><h3>Clima</h3><p>Cada faixa é um ano, de {anos[0]} a {anos[anos.length - 1]}. {anos[anos.length - 1]} foi o <b>{lugarUltimo}.º mais quente</b> dos {ord.length}.</p></div>
+          <div><h3>Clima</h3><p>Cada faixa é um ano, de {anos[0]} a {anos[anos.length - 1]}. {anos[anos.length - 1]} foi o <b>{lugarUltimo > 1 ? `${lugarUltimo}.º ` : ""}mais quente</b> dos {ord.length}.</p></div>
         </Link></li>
       )}
       {dia && (

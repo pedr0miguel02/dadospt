@@ -28,5 +28,5 @@ export function duracao(d: number): string {
 export function porAlto(d: number): string {
   if (d < 150) return `${n0(d)} ${d === 1 ? "dia" : "dias"}`;
   if (d < 700) { const m = Math.round(d / 30.44); return `${m} ${m === 1 ? "mês" : "meses"}`; }
-  const a = d / 365.25; return `${a.toLocaleString("pt-PT", { maximumFractionDigits: a < 10 ? 1 : 0 })} anos`;
+  const a = d / 365.25; return `${a.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: a < 10 ? 1 : 0 })} anos`;
 }

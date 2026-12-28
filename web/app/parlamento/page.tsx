@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/parlamento" },
 };
 
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 const dataExtensa = (iso: string) => {
   const [a, m, d] = iso.split("-").map(Number);
   return `${d} de ${MESES[m - 1]} de ${a}`;

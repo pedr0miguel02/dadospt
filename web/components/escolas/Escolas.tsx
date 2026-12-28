@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 const dif = (c: Conclusao | undefined) => (c && c[1] !== null && c[2] !== null ? c[1] - c[2] : null);
 const sinal = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))}`;
@@ -96,7 +96,7 @@ function Nuvem({ pontos, k, concelho, nomeC, aoEscolher, media }: { pontos: Pont
           return <circle key={p[0]} r={meu ? r * 1.7 : r} style={{ transform: `translate(${x(c[2]!).toFixed(1)}px, ${y(c[1]!).toFixed(1)}px)`, fill: corDiferenca(d) }} className={meu ? "meu" : undefined}
             data-dica={`${p[1]}\n${nomeC.get(p[2])}\nConcluíram no tempo previsto: ${n1(c[1]!)} %\nEsperado: ${n1(c[2]!)} %`} onClick={() => aoEscolher(p[2])} />;
         })}
-        {media !== undefined && <g className="media"><line x1={E} x2={W} y1={y(media)} y2={y(media)} /><text x={E + 6} y={y(media) - 6}>Média do Continente: {n1(media)} %</text></g>}
+        {media !== undefined && <g className="media"><line x1={E} x2={W} y1={y(media)} y2={y(media)} /><text x={E + 6} y={y(media) - 6}>{W < 520 ? "Média" : "Média do Continente"}: {n1(media)} %</text></g>}
       </svg>
       <p className="esc-eixos" aria-hidden="true"><span>↑ Concluíram no tempo previsto, em %</span><span>Esperado, em %</span></p>
     </div>

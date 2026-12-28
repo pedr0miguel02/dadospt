@@ -63,7 +63,7 @@ export function diasDeVotacao(d: DadosParlamento): { data: string; a: number; r:
   return [...m.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
 }
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const pc = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)} %`;
 const e = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}`);
 
@@ -133,7 +133,7 @@ export function analisePartido(d: DadosParlamento, sigla: string): Achado[] {
   const suas = d.iniciativas.filter((i) => i.autores.includes(sigla));
   const votadas = suas.filter((i) => ultimoResultado(i));
   const apr = votadas.filter((i) => ultimoResultado(i) === "Aprovado");
-  if (votadas.length > 4) r.push({ destaque: `${apr.length} em ${votadas.length}`, texto: `${O} é autor de ${n(suas.length)} iniciativas, sozinho ou com outros. Das ${n(votadas.length)} já votadas, **${n(apr.length)} foram aprovadas** (${pc(apr.length, votadas.length)}).`.replace("A Iniciativa Liberal é autor", "A Iniciativa Liberal é autora").replace("sozinho ou", sigla === "IL" ? "sozinha ou" : "sozinho ou") });
+  if (votadas.length > 4) r.push({ destaque: `${apr.length} em ${votadas.length}`, texto: `${O} é autor de ${n(suas.length)} iniciativas, sozinho ou com outros. Das ${n(votadas.length)} já votadas, ${apr.length === 0 ? "**nenhuma foi aprovada**" : `**${n(apr.length)} ${apr.length === 1 ? "foi aprovada" : "foram aprovadas"}** (${pc(apr.length, votadas.length)})`}.`.replace("A Iniciativa Liberal é autor", "A Iniciativa Liberal é autora").replace("sozinho ou", sigla === "IL" ? "sozinha ou" : "sozinho ou") });
   const seus = apoio(d, ps.map((p) => p.sigla), [sigla]);
   const quem = ps.map((p, i) => ({ s: p.sigla, p: seus.pct[i][0], n: seus.n[i][0] })).filter((x) => x.p !== null && x.n >= 10).sort((a, b) => b.p! - a.p!);
   if (quem.length > 2) r.push({ destaque: `${Math.round(quem[0].p!)} %`, texto: `O partido que mais vota a favor das propostas ${doPartido(sigla)} é **${oPartido(quem[0].s)}** (${Math.round(quem[0].p!)} %). O que menos vota a favor é ${oPartido(quem[quem.length - 1].s)} (${Math.round(quem[quem.length - 1].p!)} %).` });
@@ -143,11 +143,11 @@ export function analisePartido(d: DadosParlamento, sigla: string): Achado[] {
   const com = el.filter((x) => x.pct !== null);
   if (com.length > 1) {
     const max = com.reduce((a, b) => (b.pct! > a.pct! ? b : a)), u = com[com.length - 1];
-    r.push({ destaque: `${u.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`, texto: `Percentagem de votos nas legislativas de ${u.ano}${sigla === "PSD" ? ", com o CDS-PP na AD" : sigla === "PCP" ? ", na CDU" : ""}. O melhor resultado ${doPartido(sigla)} foi em **${max.ano}**: ${max.pct!.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %.` });
+    r.push({ destaque: `${u.pct!.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} %`, texto: `Percentagem de votos nas legislativas de ${u.ano}${sigla === "PSD" ? ", com o CDS-PP na AD" : sigla === "PCP" ? ", na CDU" : ""}. O melhor resultado ${doPartido(sigla)} foi em **${max.ano}**: ${max.pct!.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} %.` });
   }
   const esc = dadosEscrutinio();
   const q = esc?.perguntas.grupos[sigla];
   const perf = dadosPerfil()?.grupos[sigla];
-  if (q) r.push({ destaque: n(q), texto: `Perguntas escritas que ${o} fez ao Governo, ${pc(q, esc!.perguntas.total)} do total. Tem ${n(g.lugares)} dos ${n(total)} deputados (${pc(g.lugares, total)})${perf && g.lugares > 1 ? `, dos quais ${n(perf.F)} ${perf.F === 1 ? "é mulher" : "são mulheres"}` : ""}.` });
+  if (q) r.push({ destaque: n(q), texto: `Perguntas escritas que ${o} fez ao Governo, ${pc(q, esc!.perguntas.total)} do total. Tem ${n(g.lugares)} dos ${n(total)} deputados${g.lugares >= 5 ? ` (${pc(g.lugares, total)})` : ""}${perf && g.lugares > 1 ? `, dos quais ${n(perf.F)} ${perf.F === 1 ? "é mulher" : "são mulheres"}` : ""}.` });
   return r;
 }

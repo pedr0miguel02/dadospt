@@ -74,7 +74,7 @@ export default function Indicadores() {
         <header className="tema-cabeca">
           <IconeTema tema="indicadores" tamanho={72} classe="tema-icone" />
           <h1>Todos os indicadores</h1>
-          <p className="tema-resumo">{(todos.length + extras).toLocaleString("pt-PT").replace(/\s/g, "\u202f")} indicadores em {TEMAS.length} temas, com o valor mais recente de cada um. Pesquise por nome, filtre por tema ou pela evolução na última publicação e ordene por nome, tema ou data de atualização.</p>
+          <p className="tema-resumo">{(todos.length + extras).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")} indicadores em {TEMAS.length} temas, com o valor mais recente de cada um. Pesquise por nome, filtre por tema ou pela evolução na última publicação e ordene por nome, tema ou data de atualização.</p>
         </header>
         <Explorar itens={itens} cartoes={cartoes} totalInicial={todos.length + extras} />
       </div>

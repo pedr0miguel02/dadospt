@@ -23,7 +23,7 @@ export function dadosTransplantes(): DadosTransplantes | null {
 }
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 
 export function totalInternamentos(d: DadosInternamentos, ano = d.anos[d.anos.length - 1]) { const l = somar(d, ano, "T", null); return [0, 1, 2, 3].map((k) => soma(l.map((x) => x[k]))); }

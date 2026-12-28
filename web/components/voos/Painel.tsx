@@ -16,7 +16,7 @@ import { noPainel, type Aeroporto, type Rota } from "@/lib/voosTipos";
 import { Palhetas } from "./Palhetas";
 
 const PELE: Pele = { mar: "#20242c", terra: "#454b58", fronteira: "#20242c", grelha: "rgb(255 255 255 / 0.07)", casa: "#ffc72e", carga: "#ffffff", aro: "#3a404c" }, POR_PAGINA = 10;
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), painelNum = (v: number) => n0(v).replace(/\s/g, " ");
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }), painelNum = (v: number) => n0(v).replace(/\s/g, " ");
 
 export function Painel({ anos, aeroportos, rotas, origens, nomes, fonte }: { anos: number[]; aeroportos: Record<string, Aeroporto>; rotas: Rota[]; origens: string[]; nomes: Record<string, string>; fonte: React.ReactNode }) {
   const fim = anos.length - 1, [de, setDe] = useState(origens[0]), [k, setK] = useState(fim), [pag, setPag] = useState(0), [eleito, setEleito] = useState<string | null>(null), [anda, setAnda] = useState(false), [ref, W] = useLargura<HTMLDivElement>(700);
@@ -40,9 +40,9 @@ export function Painel({ anos, aeroportos, rotas, origens, nomes, fonte }: { ano
           <div className="vo-topo" aria-hidden="true"><span>Destino</span><span>Passageiros</span>{!estreito && <span>{ult ? "Voos/dia" : ""}</span>}<span>{W < 760 ? "Variação" : "Variação anual"}</span></div>
           <ol start={p * POR_PAGINA + 1}>{Array.from({ length: POR_PAGINA }, (_, i) => { const r = lista[p * POR_PAGINA + i], a = r && aeroportos[r.para]; return (
             <li key={i}><button type="button" disabled={!r} aria-pressed={!!r && r.para === eleito} onClick={() => r && setEleito(r.para === eleito ? null : r.para)}>
-              <span className="sr-only">{r ? `${a!.nome}, ${nomes[a!.pais] ?? ""}: ${n0(r.v[k])} passageiros${ult && r.voos ? `, ${(r.voos / 365).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} voos por dia, nos dois sentidos` : ""}` : "Linha vazia"}</span>
+              <span className="sr-only">{r ? `${a!.nome}, ${nomes[a!.pais] ?? ""}: ${n0(r.v[k])} passageiros${ult && r.voos ? `, ${(r.voos / 365).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} voos por dia, nos dois sentidos` : ""}` : "Linha vazia"}</span>
               <em aria-hidden="true">{a && <BandeiraPais pais={a.pais} largura={estreito ? 18 : 24} />}</em>
-              <Palhetas texto={a ? noPainel(a) : ""} n={letras} atraso={i * 45} /><Palhetas texto={r ? painelNum(r.v[k]) : ""} n={9} atraso={i * 45 + 90} direita />{!estreito && <Palhetas texto={r && ult ? (r.voos / 365).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : ""} n={4} atraso={i * 45 + 140} direita />}<Palhetas texto={r ? muda(r) : ""} n={5} atraso={i * 45 + 180} direita classe={!r || muda(r) === "0%" ? "vo-igual" : muda(r).startsWith("−") ? "vo-desce" : "vo-sobe"} /></button></li>); })}</ol>
+              <Palhetas texto={a ? noPainel(a) : ""} n={letras} atraso={i * 45} /><Palhetas texto={r ? painelNum(r.v[k]) : ""} n={9} atraso={i * 45 + 90} direita />{!estreito && <Palhetas texto={r && ult ? (r.voos / 365).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 }) : ""} n={4} atraso={i * 45 + 140} direita />}<Palhetas texto={r ? muda(r) : ""} n={5} atraso={i * 45 + 180} direita classe={!r || muda(r) === "0%" ? "vo-igual" : muda(r).startsWith("−") ? "vo-desce" : "vo-sobe"} /></button></li>); })}</ol>
           <div className="vo-paginas" data-sem-imagem=""><button type="button" onClick={() => setPag((p + paginas - 1) % paginas)} aria-label="Destinos anteriores">←</button><span>{p + 1} de {paginas}</span><button type="button" onClick={() => setPag((p + 1) % paginas)} aria-label="Mais destinos">→</button></div>
         </div>
         <div className="vo-mundo"><Globo arcos={arcos} pele={PELE} olhar={olhar} lado={620} carga="aviao" chave={`${de}-${topo.length}`} escolhido={eleito} centro={undefined}

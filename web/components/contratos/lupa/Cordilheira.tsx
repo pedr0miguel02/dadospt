@@ -12,7 +12,7 @@ import { percentagem } from "@/lib/euros";
 import type { Tipo } from "@/lib/lupaTipos";
 
 export interface Serra { rotulo: string; bens: number[]; obras: number[]; limite: Record<Tipo, number>; nota?: string }
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const PASSO: Record<Tipo, number> = { bens: 1000, obras: 2000 };
 
 export function Cordilheira({ serras }: { serras: Serra[] }) {

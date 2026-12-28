@@ -4,7 +4,7 @@ import { Info } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import type { Mudanca } from "@/lib/voosTipos";
 
-const mil = (v: number) => Math.round(v / 1000).toLocaleString("pt-PT"), dif = (x: Mudanca) => `${x.agora >= x.antes ? "+" : "−"}${mil(Math.abs(x.agora - x.antes))} mil`;
+const mil = (v: number) => Math.round(v / 1000).toLocaleString("pt-PT", { useGrouping: "always" }), dif = (x: Mudanca) => `${x.agora >= x.antes ? "+" : "−"}${mil(Math.abs(x.agora - x.antes))} mil`;
 const Placa = ({ l, nome, sobe }: { l: Mudanca[]; nome: string; sobe: boolean }) => (
   <div data-placa={sobe ? "sobe" : "desce"}><h3><svg viewBox="-13 -11 26 22" aria-hidden="true"><path transform={`rotate(${sobe ? -32 : 32})`} d="M12 0c0-1-1.6-1.6-3-1.6H3.4L-2.4-10h-2.7l2.7 8.4h-5.2L-10-4.4h-2L-10.4 0-12 4.4h2l2.4-2.8h5.2L-5.1 10h2.7l5.8-8.4H9C10.4 1.6 12 1 12 0z" /></svg>{nome}</h3>
     <ol>{l.map((x) => <li key={x.de + x.para}><BandeiraPais pais={x.pais} largura={24} /><span>{x.de} <i aria-hidden="true">–</i> {x.para}<small>{mil(x.antes)} mil → {mil(x.agora)} mil</small></span><b>{dif(x)}</b></li>)}</ol></div>);

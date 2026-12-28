@@ -59,7 +59,7 @@ export function dadosContratos(): DadosContratos | null {
 
 /** Os nomes como as entidades os escrevem, mas sem tudo em maiúsculas nem prefixos como "1 - ". */
 export function arrumarNome(t: string): string {
-  let s = t.replace(/^\d+\s*-\s*/u, "").replace(/\s+/g, " ").trim();
+  let s = t.replace(/^\d+\s*-\s*/u, "").replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
   const letras = s.replace(/[^\p{L}]/gu, "");
   if (letras.length > 3 && letras === letras.toUpperCase()) {
     const pequenas = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em"]);
@@ -75,7 +75,8 @@ export function arrumarNome(t: string): string {
 export function grupoDoProcedimento(nome: string): "aberta" | "limitada" | "acordo" | "outros" {
   const t = nome.toLowerCase();
   if (t.includes("concurso")) return "aberta";
-  if (t.includes("ajuste direto") || t.includes("consulta prévia") || t.includes("negociação")) return "limitada";
+  // (o procedimento de negociação segue as regras do concurso limitado por prévia qualificação, com anúncio: fica em «Outros»)
+  if (t.includes("ajuste direto") || t.includes("consulta prévia")) return "limitada";
   if (t.includes("acordo-quadro")) return "acordo";
   return "outros";
 }
@@ -83,7 +84,7 @@ export const GRUPOS_PROCEDIMENTO = [
   { chave: "aberta", nome: "Concursos", nota: "concurso público ou limitado, abertos a concorrentes" },
   { chave: "limitada", nome: "Ajuste direto e consulta prévia", nota: "a entidade escolhe a quem pede propostas" },
   { chave: "acordo", nome: "Acordos-quadro", nota: "compras ao abrigo de acordos já concursados" },
-  { chave: "outros", nome: "Outros", nota: "contratação excluída, setores especiais e outros" },
+  { chave: "outros", nome: "Outros", nota: "contratação excluída, setores especiais, negociação e outros" },
 ] as const;
 
 /** Chave de comparação dos nomes dos concelhos (a mesma do pipeline). */

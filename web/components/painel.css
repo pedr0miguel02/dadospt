@@ -33,7 +33,7 @@
 /* O crédito vencido por região: uma linha por região, com o valor do mês e o do ano anterior */
 .pn-regioes { margin: 0 0 24px; padding: 18px 20px 16px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 14px; }
 .pn-grelha + .pn-regioes { margin: 24px 0 0; }
-.pn-regioes-titulo { display: flex; align-items: center; gap: 6px; font-size: 1.102rem; font-weight: 600; }
+.pn-regioes-titulo { font-size: 1.102rem; font-weight: 600; }
 .pn-regioes-titulo a { color: var(--tinta); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .pn-regioes-periodo { margin: 4px 0 12px; font-size: 0.8rem; color: var(--tinta-3); }
 .pn-regioes-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -57,7 +57,7 @@
 }
 
 .pn-fontes { margin: 12px 0 0; font-size: 0.8rem; color: var(--tinta-3); }
-.pn-ligacoes { margin: 16px 0 0; padding: 0 0 0 1.1em; display: grid; gap: 6px; color: var(--tinta-2); line-height: 1.45; }
+.pn-ligacoes { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--tinta-2); line-height: 1.45; }
 .pn-ligacoes a { color: var(--tinta); text-underline-offset: 3px; }
 
 .pn-mais { margin-top: 48px; max-width: 70ch; color: var(--tinta-2); line-height: 1.55; }

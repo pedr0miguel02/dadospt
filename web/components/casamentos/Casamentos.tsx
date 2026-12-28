@@ -16,7 +16,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
-const TAU = Math.PI * 2, soma = (l: (number | null)[]) => l.reduce<number>((a, b) => a + (b ?? 0), 0), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const TAU = Math.PI * 2, soma = (l: (number | null)[]) => l.reduce<number>((a, b) => a + (b ?? 0), 0), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 /** Doze pétalas, uma por mês; a área é o número de casamentos. Ao lado, o total de cada ano. */
 export function Flor({ meses, fonte }: { meses: DadosCasamentos["meses"]; fonte: string }) {
@@ -138,9 +138,9 @@ export function Duracao({ d, fonte }: { d: DadosCasamentos; fonte: string }) {
 export function Mapa({ d, pop, nomes, fonte }: { d: DadosCasamentos; pop: Record<string, number>; nomes: Record<string, string>; fonte: string }) {
   const c = Object.entries(d.concelhos), T = soma(Object.values(pop)), taxa = (j: number) => Object.fromEntries(c.map(([k, v]) => [k, [v[j] === null || !pop[k] ? null : (v[j]! / pop[k]) * 1000]])), dir = (j: number) => Object.fromEntries(c.map(([k, v]) => [k, [v[j]]]));
   const medidas: MedidaMapa[] = [
-    { id: "cas", nome: "Casamentos", curto: "Casamentos", titulo: "Casamentos por 1000 habitantes", anos: [d.ano], v: taxa(0), pais: [(soma(c.map((x) => x[1][0])) / T) * 1000], casas: 1, nota: "Conta‑se o concelho onde o casamento foi registado, que pode não ser o da residência do casal. Os concelhos pequenos variam muito de ano para ano." },
+    { id: "cas", nome: "Casamentos", curto: "Casamentos", titulo: "Casamentos por mil habitantes", anos: [d.ano], v: taxa(0), pais: [(soma(c.map((x) => x[1][0])) / T) * 1000], casas: 1, nota: "Conta‑se o concelho onde o casamento foi registado, que pode não ser o da residência do casal. Os concelhos pequenos variam muito de ano para ano." },
     { id: "cat", nome: "Católicos", curto: "Católicos", titulo: "Casamentos católicos em cada 100", anos: [d.ano], v: dir(1), pais: [d.catolicosResidentes], casas: 1, un: "%", nota: "É a parte dos casamentos celebrados pela Igreja Católica, contada no concelho onde o casal ficou a viver, nos casamentos entre pessoas de sexo oposto." },
-    { id: "div", nome: "Divórcios", curto: "Divórcios", titulo: "Divórcios por 1000 habitantes", anos: [d.anoDivorcios], v: dir(3), pais: [(d.divorcios.total.at(-1)! / T) * 1000], casas: 1, nota: "Conta‑se o concelho da última residência do casal." },
+    { id: "div", nome: "Divórcios", curto: "Divórcios", titulo: "Divórcios por mil habitantes", anos: [d.anoDivorcios], v: dir(3), pais: [(d.divorcios.total.at(-1)! / T) * 1000], casas: 1, nota: "Conta‑se o concelho da última residência do casal." },
   ];
-  return <MapaPainel id="cas-mapa" medidas={medidas} nomes={nomes} fonte={fonte} frase={(m, n, v, a, k) => { const x = d.concelhos[k]; return m.id === "cat" ? <>Dos casais que se casaram em {a} e ficaram a viver em {n}, <b>{v}</b> casaram pela Igreja Católica.</> : m.id === "div" ? <>Em {a}, houve {n0(x[2]!)} divórcios de casais de {n}: <b>{v}</b> por 1000 habitantes.</> : <>Em {a}, registaram‑se {n0(x[0]!)} casamentos em {n}: <b>{v}</b> por 1000 habitantes.</>; }} />;
+  return <MapaPainel id="cas-mapa" medidas={medidas} nomes={nomes} fonte={fonte} frase={(m, n, v, a, k) => { const x = d.concelhos[k]; return m.id === "cat" ? <>Dos casais que se casaram em {a} e ficaram a viver em {n}, <b>{v}</b> casaram pela Igreja Católica.</> : m.id === "div" ? <>Em {a}, houve {n0(x[2]!)} divórcios de casais de {n}: <b>{v}</b> por mil habitantes.</> : <>Em {a}, registaram‑se {n0(x[0]!)} casamentos em {n}: <b>{v}</b> por mil habitantes.</>; }} />;
 }

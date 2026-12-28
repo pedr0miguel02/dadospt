@@ -14,10 +14,10 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const eur = (v: number) => (v > 0 && v < 10 ? `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €`);
+const eur = (v: number) => (v > 0 && v < 10 ? `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" })} €`);
 const quem = (d: Doacao) => (d.pessoa ? "uma pessoa singular" : (d.para ?? "")), semAcentos = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const nomeTipo = (t: TipoBem) => TIPOS_BEM.find((x) => x.id === t)!;
-const MARCAS: [number, string][] = [[0.01, "1 cêntimo"], [1, "1 €"], [100, "100 €"], [1000, "1000 €"], [10000, "10 mil €"], [100000, "100 mil €"], [1000000, "1 milhão €"]];
+const MARCAS: [number, string][] = [[0.01, "1 cêntimo"], [1, "1 €"], [100, "100 €"], [1000, "1 000 €"], [10000, "10 mil €"], [100000, "100 mil €"], [1000000, "1 milhão €"]];
 
 export function Doacoes({ doacoes, frases }: { doacoes: Doacao[]; frases: React.ReactNode }) {
   const [tipo, setTipo] = useState<TipoBem | "">(""), [ano, setAno] = useState(""), [eleita, setEleita] = useState(() => doacoes.reduce((m, d, i) => (d.valor > doacoes[m].valor ? i : m), 0)), [texto, setTexto] = useState(""), [n, setN] = useState(15);
@@ -68,7 +68,7 @@ function Pontos({ doacoes, dentro, eleita, aoEleger }: { doacoes: Doacao[]; dent
   return (
     <div ref={caixa} className="doa-pontos">
       <svg data-denso width={W} height={A + 30} viewBox={`0 0 ${W} ${A + 30}`} role="group" aria-label="As doações por valor">
-        {MARCAS.map(([v, t]) => <g key={v} className="marca"><line x1={x(v)} x2={x(v)} y1={0} y2={A + 6} /><text x={x(v)} y={A + 23} textAnchor={v === 0.01 ? "start" : v === 1000000 ? "end" : "middle"} dx={v === 0.01 ? -M : v === 1000000 ? M : 0}>{estreito ? ({ 0.01: "1 cênt.", 1: "1 €", 1000: "1000 €", 100000: "100 mil €" } as Record<number, string>)[v] ?? "" : t}</text></g>)}
+        {MARCAS.map(([v, t]) => <g key={v} className="marca"><line x1={x(v)} x2={x(v)} y1={0} y2={A + 6} /><text x={x(v)} y={A + 23} textAnchor={v === 0.01 ? "start" : v === 1000000 ? "end" : "middle"} dx={v === 0.01 ? -M : v === 1000000 ? M : 0}>{estreito ? ({ 0.01: "1 cênt.", 1: "1 €", 1000: "1 000 €", 100000: "100 mil €" } as Record<number, string>)[v] ?? "" : t}</text></g>)}
         <line x1={0} x2={W} y1={A + 0.5} y2={A + 0.5} className="chao" />
         {pos.map(({ i, cx, n }) => { const d = doacoes[i], f = !dentro(d); return <circle key={i} cx={Math.min(Math.max(cx, r), W - r)} cy={A - n * passo - r - 1} r={r} style={{ fill: nomeTipo(d.tipo).cor }} className={`${f ? "fora" : ""}${i === eleita ? " eleita" : ""}`} data-dica={f ? undefined : `${eur(d.valor)}\n${d.de} para ${quem(d)}\n${(d.fim ?? nomeTipo(d.tipo).nome).slice(0, 110)}`} onClick={() => { if (!f) aoEleger(i); }} />; })}
       </svg>

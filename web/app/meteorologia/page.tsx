@@ -54,7 +54,7 @@ export default async function Meteorologia() {
           {" "}Os mapas usam a previsão aberta do <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data" rel="noopener">ECMWF</a> (CC BY 4.0) e as
           imagens do Meteosat da <a href="https://view.eumetsat.int/" rel="noopener">EUMETSAT</a>. Os dados da qualidade do ar estão em <Link href="/qualidade-do-ar">Qualidade do ar</Link>.
         </FonteTempo>
-        {cartao && <PartilharPagina cartao={cartao} />}
+        {cartao && <div className="mt-partilhar"><PartilharPagina cartao={cartao} /></div>}
       </div>
     </Pagina>
   );

@@ -15,7 +15,7 @@ import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { type DadosPrecos, GRUPOS_PRODUTOS, type PaisPrecos, type Produto, PRODUTOS } from "@/lib/precosEuropaTipos";
 import { useLargura } from "@/lib/useLargura";
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const DE = 50, ATE = 150;
 const regua = (v: number) => `${((Math.min(ATE, Math.max(DE, v)) - DE) / (ATE - DE)) * 100}%`;
 /** Do mais claro, na média da União, ao mais escuro, em quem mais se afasta dela para cada lado. */
@@ -79,7 +79,7 @@ export function PrecosEuropa({ dados, paises, frases }: { dados: DadosPrecos; pa
         <section aria-labelledby="prc-mapa">
           <TituloSeccao id="prc-mapa" ler={<>A média da União é 100. Os países mais baratos estão a azul e os mais caros a vermelho: quanto mais forte a cor, maior a diferença.</>}>{produto.nome} em cada país</TituloSeccao>
           <p className="prc-frase" aria-live="polite">
-            Um conjunto de bens que custa 100 € na média da União custa <b>{n1(pt)} €</b> em Portugal{ou !== null && <> e <b>{n1(ou)} €</b> {outro.em}</>}. Portugal é o {lugar}.º mais caro dos {daUE.length}.
+            Um conjunto de bens que custa 100 € na média da União custa <b>{n1(pt)} €</b> em Portugal{ou !== null && <> e <b>{n1(ou)} €</b> {outro.em}</>}. Portugal é o {lugar > 1 ? `${lugar}.º ` : ""}mais caro dos {daUE.length}.
           </p>
           <div className="prc-mapa">
             <MapaZoom vista={`0 0 ${EUROPA_LARGURA} ${EUROPA_ALTURA}`} max={6} role="group" aria-label={`${produto.nome}: nível de preços em cada país`}>

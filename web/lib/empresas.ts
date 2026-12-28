@@ -13,7 +13,7 @@ export const ATIVIDADES: [string, string][] = [
   ["L", "Imobiliário"], ["M69", "Advocacia e contabilidade"], ["N", "Serviços administrativos"], ["P", "Educação"], ["Q86", "Saúde"], ["R", "Artes, desporto e recreio"], ["S96", "Cabeleireiros e outros serviços pessoais"],
 ];
 export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\u00a0| /g, "\u202f");
-export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;
+export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;
 export const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 export const ultimos12 = (l: number[]) => soma(l.slice(-12));
 /** Que lojas da rua continuam abertas: a ordem por que fecham é sempre a mesma, espalhada pela rua. */

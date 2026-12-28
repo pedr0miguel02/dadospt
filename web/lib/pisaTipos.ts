@@ -12,6 +12,6 @@ export interface Notas {
   origem: (number[] | null)[];
 }
 export interface DadosPisa { ciclos: number[]; ocde: string[]; nomes: Record<string, string>; reserva: string[]; notas: Record<Disciplina, Notas> }
-export const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
+export const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 /** Um tremor sempre igual para o mesmo ponto: os traços parecem feitos à mão e não mudam de uma visita para a outra. */
 export const tremor = (i: number, j = 0) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return (x - Math.floor(x) - 0.5) * 2; };

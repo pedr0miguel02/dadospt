@@ -20,7 +20,7 @@ export type DiaTipo = [string, string, number];
 const INICIO = { q: "", ordem: "prazo", tipo: "", regiao: "", area: "", preco: "", prazo: "", dia: "", urgente: "", alterado: "", criterio: "", longos: "" };
 const PRECOS: [string, string, number, number][] = [["75", "Até 75 mil €", 0, 75e3], ["250", "75 a 250 mil €", 75e3, 250e3], ["1000", "250 mil € a 1 M€", 250e3, 1e6], ["5000", "1 a 5 M€", 1e6, 5e6], ["mais", "Mais de 5 M€", 5e6, Infinity], ["sem", "Sem preço base", -1, -1]];
 const ORDENS = [{ valor: "prazo", rotulo: "Prazo mais próximo" }, { valor: "recentes", rotulo: "Anúncio mais recente" }, { valor: "preco", rotulo: "Maior preço base" }, { valor: "barato", rotulo: "Menor preço base" }];
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const mais = (d: string, k: number) => new Date(Date.parse(`${d}T12:00:00Z`) + k * 86_400_000).toISOString().slice(0, 10);
 const LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 const MES = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", month: "long" });

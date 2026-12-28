@@ -29,7 +29,7 @@ export function crimeNoConcelho(d: Ficheiro, m: string): CrimeNoConcelho {
 }
 export const crimeNoPais = (d: Ficheiro): CrimeNoConcelho => ({ n: Object.fromEntries(d.ordem.map((k) => [k, Object.values(d.porAno).map((a) => a.pais[k] ?? null)])), t: Object.fromEntries(d.comTaxa.map((k) => [k, Object.values(d.porAno).map((a) => a.taxaPais[k] ?? null)])) });
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** «mais 3,1 %», «menos 2 %», para o meio de uma frase. */
 const maisMenos = (a: number, b: number) => var1(a, b).replace("+", "mais ").replace("−", "menos ");
 const var1 = (a: number, b: number) => { const v = ((b - a) / a) * 100; return `${v >= 0 ? "+" : "−"}${n1(Math.abs(v))} %`; };

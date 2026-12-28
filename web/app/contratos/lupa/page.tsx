@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contratos/lupa" },
 };
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 
 export default function Lupa() {
   const d = dadosLupa();
@@ -135,7 +135,7 @@ export default function Lupa() {
           <ol className="lp-casos">
             {j.repetidos.lista.slice(0, 10).map((r) => (
               <li key={r.id}>
-                <b className="lp-vezes">{(r.acumulado / r.limite).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}×</b>
+                <b className="lp-vezes">{(r.acumulado / r.limite).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })}×</b>
                 <span><a href={urlBase(r.id)} rel="noopener">{r.objeto}</a><small>{r.entidade.nome} e {r.empresa.nome}, {dataLonga(r.dia)}: {euros(r.valor)} por {r.consulta ? "consulta prévia" : "ajuste direto"}, com {euros(r.acumulado)} já somados e um limite de {euros(r.limite)}.</small></span>
               </li>
             ))}

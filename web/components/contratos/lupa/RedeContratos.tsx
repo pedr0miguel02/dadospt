@@ -9,7 +9,7 @@ import { RAMOS, ramoDe, type Rede as Dados } from "@/lib/lupaTipos";
 
 import { Rede, type Lig, type No } from "./Rede";
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 
 export function RedeContratos({ entidades, cada }: { entidades: number; cada: number }) {
   const [d, setD] = useState<Dados | null>(null);

@@ -19,8 +19,8 @@ const CLASSES = [
 const classe = (p: number) => CLASSES.findIndex((c) => p < c.ate);
 
 const eurosCurto = (v: number) => (v >= 1e9
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil M€`
-  : `${Math.round(v / 1e6).toLocaleString("pt-PT").replace(/\s/g, " ")} M€`);
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil M€`
+  : `${Math.round(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} M€`);
 const pct = (p: number) => `${Math.round(p * 100)} %`;
 
 /** Uma disposição para um tamanho de ecrã: W×H em unidades e a largura aproximada em píxeis. */
@@ -48,7 +48,7 @@ function Disposicao({ ordenados, W, H, largura, classe: classeCss, letra }: {
             role="listitem"
             className={`fu-bloco mapa-${c + 1}${c >= 3 ? " escuro" : ""} ${tamanho}`}
             style={{ left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%` }}
-            title={`${b.nome}: ${eurosCurto(b.aprovado)} aprovados, ${pct(p)} pagos, ${b.projetos.toLocaleString("pt-PT")} projetos`}
+            title={`${b.nome}: ${eurosCurto(b.aprovado)} aprovados, ${pct(p)} pagos, ${b.projetos.toLocaleString("pt-PT", { useGrouping: "always" })} projetos`}
           >
             {cabeNome && <span className="fu-bloco-nome">{semQuebraNoHifen(b.nome)}</span>}
             <span className="fu-bloco-valor">{eurosCurto(b.aprovado)}</span>

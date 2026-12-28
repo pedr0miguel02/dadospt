@@ -46,7 +46,7 @@ export function BolhasMudanca({ itens, formatar, rotulo }: { itens: Mudou[]; for
   const margem = Math.min(largura * 0.075, 58) + 4;
   const xDe = (p: number) => margem + ((posicao(p) - ESQ) / (DIR - ESQ)) * (largura - 2 * margem);
   const a = bolhas.find((b) => b.m.chave === ativa);
-  const variacao = (b: (typeof bolhas)[number]) => (b.nova ? "não existia no ano anterior" : `${b.pct >= 0 ? "mais" : "menos"} ${Math.abs(b.pct).toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(b.pct) < 10 ? 1 : 0 })} %`);
+  const variacao = (b: (typeof bolhas)[number]) => (b.nova ? "não existia no ano anterior" : `${b.pct >= 0 ? "mais" : "menos"} ${Math.abs(b.pct).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: Math.abs(b.pct) < 10 ? 1 : 0 })} %`);
   // As maiores levam o nome dentro, mas só quando cabe inteiro: a palavra mais comprida na largura e as linhas na altura
   const letra = (r: number) => Math.max(9.5, Math.min(13, r / 4.1));
   const cabe = (b: (typeof bolhas)[number]) => {

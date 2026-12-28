@@ -8,7 +8,7 @@ import { Seletor } from "@/components/Seletor";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import type { Agua } from "@/lib/rios";
 
-const km2 = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0, minimumFractionDigits: v < 10 && v >= 0.95 ? 1 : 0 })} km²`;
+const km2 = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0, minimumFractionDigits: v < 10 && v >= 0.95 ? 1 : 0 })} km²`;
 const area = (v: number) => (v >= 0.95 ? km2(v) : `${Math.round(v * 100)} hectares`);
 const curto = (n: string) => n.replace(/^Albufeira d[aoe]s? /, "").replace(/^Albufeira /, "");
 

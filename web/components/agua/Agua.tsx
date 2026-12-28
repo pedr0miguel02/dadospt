@@ -19,7 +19,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import "@/components/graficos/graficos.css";
 
-const eur = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`, n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }), n2 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eur = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`, n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }), n2 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const TUDO: Ramo[] = ["AA", "AR", "RU"];
 
 export function Agua({ anos, anosSegura, precos, primeiro, nomes, total, segPais, segura1, indicadores, anoInd, comTaxas, frases }: {
@@ -92,7 +92,7 @@ function Fila({ ordem, precos, quais, con, nome, escolher, aqui, lugarN }: { ord
   const [caixa, W] = useLargura<HTMLDivElement>(1180), A = W < 640 ? 170 : 220, topo = 44, max = ordem[ordem.length - 1]?.[1] ?? 1, l = W / Math.max(1, ordem.length), k = (v: number) => (v / max) * A, xi = (lugarN + 0.5) * l, meio = Math.min(W - 90, Math.max(90, xi));
   return (
     <div className="agt-fila" ref={caixa}>
-      <h3>{lugarN >= 0 ? <>{nome.get(con)} é o {n0(lugarN + 1)}.º mais barato de {n0(ordem.length)} concelhos</> : <>Do mais barato ao mais caro, {n0(ordem.length)} concelhos</>}</h3>
+      <h3>{lugarN >= 0 ? <>{nome.get(con)} é o {lugarN > 0 ? `${n0(lugarN + 1)}.º ` : ""}mais barato de {n0(ordem.length)} concelhos</> : <>Do mais barato ao mais caro, {n0(ordem.length)} concelhos</>}</h3>
       <svg data-denso width={W} height={A + topo + 24} viewBox={`0 0 ${W} ${A + topo + 24}`} role="group" aria-label="Todos os concelhos, do mais barato ao mais caro">
         {ordem.map(([c, v], i) => { let y = topo + A; return <g key={c} className={c === con ? "eleito" : undefined} style={{ transform: `translateX(${i * l}px)` }} data-dica={`${nome.get(c)}\n${eur(v)} por ano`} onClick={() => escolher(c)}><rect className="alvo" width={l} height={A + topo} />{RAMOS.map((r, j) => { if (!quais.includes(r.id)) return null; const h = k(precos[c][j]!); y -= h; return <rect key={r.id} y={y} width={Math.max(0.8, l - (l > 3 ? 0.8 : 0.15))} height={h} fill={r.cor} />; })}</g>; })}
         {aqui !== null && lugarN >= 0 && <g className="marca"><line x1={xi} x2={xi} y1={24} y2={topo + A - k(aqui) - 3} /><text x={meio} y={17} textAnchor="middle">{nome.get(con)}, {eur(aqui)}</text></g>}

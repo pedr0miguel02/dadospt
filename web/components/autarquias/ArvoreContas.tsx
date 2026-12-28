@@ -16,15 +16,15 @@ import { SeletorPeriodo } from "@/components/SeletorPeriodo";
 import type { ContasDetalhe } from "@/lib/contasCamaras";
 
 const eur = (v: number) => (Math.abs(v) >= 999_995_000
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} mil M€`
   : Math.abs(v) >= 999_950
-    ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} M€`
+    ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} M€`
     : Math.abs(v) >= 1e3
-      ? `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`
-      : `${Math.round(v).toLocaleString("pt-PT")} €`);
+      ? `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`
+      : `${Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" })} €`);
 const pct = (v: number, t: number) => {
   const p = (v / t) * 100;
-  return `${p < 1 && p > 0 ? "< 1" : Math.round(p).toLocaleString("pt-PT")} %`;
+  return `${p < 1 && p > 0 ? "< 1" : Math.round(p).toLocaleString("pt-PT", { useGrouping: "always" })} %`;
 };
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -206,7 +206,7 @@ export function ArvoreContas({ codigo, nome, todas = false }: { codigo: string; 
                 <button type="button" className="arv-ramo arv-raiz" data-ramo={RAIZ} aria-pressed={cam.length === 0} onClick={() => setCaminho([])} onPointerEnter={() => setSobre(RAIZ)}>
                   <span className="arv-ramo-nome">{rotuloRaiz}</span>
                   <span className="arv-ramo-valor">{eur(total)}</span>
-                  <span className="arv-ramo-sub">{todas ? `${(dados.camaras?.[i] ?? 0).toLocaleString("pt-PT")} câmaras, ${anos[i]}` : `${nome}, ${anos[i]}`}</span>
+                  <span className="arv-ramo-sub">{todas ? `${(dados.camaras?.[i] ?? 0).toLocaleString("pt-PT", { useGrouping: "always" })} câmaras, ${anos[i]}` : `${nome}, ${anos[i]}`}</span>
                 </button>
               </div>
               {colunas.map((col, k) => {

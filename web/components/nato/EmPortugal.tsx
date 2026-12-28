@@ -10,7 +10,7 @@ const DATAS: [string, string, string][] = [
 ];
 const HOJE: [string, string, string, string][] = [
   ["Oeiras", "STRIKFORNATO", "As forças navais de ataque e apoio da NATO. O comando está em Oeiras desde 2012 e é chefiado pelo almirante da Sexta Esquadra dos Estados Unidos.", "https://sfn.nato.int/about.aspx"],
-  ["Oeiras", "Academia NCI", "Forma em comunicações, ciberdefesa e sistemas de comando, a mais de 8000 alunos por ano.", "https://www.ncia.nato.int/what-we-do/nci-academy"],
+  ["Oeiras", "Academia NCI", "Forma em comunicações, ciberdefesa e sistemas de comando, a mais de 8 000 alunos por ano.", "https://www.ncia.nato.int/what-we-do/nci-academy"],
   ["Monsanto, Lisboa", "JALLC", "Estuda as operações e os exercícios da aliança para identificar melhorias.", "https://www.jallc.nato.int/"],
   ["Fonte da Telha, Almada", "Estação de satélites", "Uma das antenas em terra das comunicações por satélite da NATO.", "https://www.nato.int/en/about-us/organization/nato-on-the-map"],
 ];

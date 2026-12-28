@@ -2,7 +2,7 @@
 import "./graficos.css";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const W = 260, A = 110;
 
 export function MiniAreas({ anos, itens, unidade, colunas = 4 }: { anos: string[]; itens: { nome: string; nota?: string; cor: string; valores: number[] }[]; unidade: string; colunas?: number }) {

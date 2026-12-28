@@ -16,7 +16,7 @@ const CORES = ["#0e9384", "#f2593d", "#8d9893", "#1764f2", "#d09a2a", "#0b8fbd",
 export function cartaoContasEstado(d: DadosContas): CartaoPartilha {
   const k = d.anos.length - 1;
   const f = [...d.funcoes].sort((a, b) => b.e[k] - a.e[k]);
-  const pct = (v: number) => `${((v / d.despesa.e[k]) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+  const pct = (v: number) => `${((v / d.despesa.e[k]) * 100).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} %`;
   return {
     titulo: `Despesa do Estado por função, em ${d.anos[k]}`,
     subtitulo: `Despesa das administrações públicas por função: ${euros(d.despesa.e[k] * 1e6)} no total.`,
@@ -56,7 +56,7 @@ export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
   const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
   return {
     titulo: `Instalações com mais emissões de CO₂ em Portugal, em ${d.anos[k]}`,
-    subtitulo: `As instalações do comércio europeu de licenças emitiram ${(total / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} milhões de toneladas.`,
+    subtitulo: `As instalações do comércio europeu de licenças emitiram ${(total / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} milhões de toneladas.`,
     fonte: "Fonte: Comissão Europeia, Registo da União",
     endereco: "lusometro.pt/emissoes-industriais",
     ficheiro: `emissoes-industriais-${d.anos[k]}`,
@@ -66,7 +66,7 @@ export function cartaoEmissoes(d: DadosEmissoes): CartaoPartilha {
 
 export function cartaoEletricidade(d: DadosEletricidade): CartaoPartilha {
   const k = d.meses.length - 1, mes = periodoLongo(d.meses[k], "mensal").toLowerCase();
-  const p = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %`;
+  const p = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} %`;
   return {
     titulo: `Produção de eletricidade por fonte em ${mes}`,
     subtitulo: `${p(d.pc.RA000[k]!)} da eletricidade produzida em Portugal foi de origem renovável.`,
@@ -78,7 +78,7 @@ export function cartaoEletricidade(d: DadosEletricidade): CartaoPartilha {
 }
 
 export function cartaoPrecosEuropa(d: DadosPrecos): CartaoPartilha {
-  const k = d.anos.length - 1, n = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const k = d.anos.length - 1, n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const l = PRODUTOS.filter((p) => d.produtos[p.id]?.PT?.[k]).map((p) => ({ nome: p.nome, v: d.produtos[p.id].PT[k]! })).sort((a, b) => b.v - a.v);
   return {
     titulo: `Nível de preços em Portugal, em ${d.anos[k]}`,
@@ -100,6 +100,6 @@ export function cartaoCausas(d: DadosCausas): CartaoPartilha {
     fonte: "Fonte: Eurostat",
     endereco: "lusometro.pt/causas-de-morte",
     ficheiro: `causas-de-morte-${d.anos[k]}`,
-    visual: { tipo: "barras", itens: l.map((g) => ({ nome: g.n, valor: g.anos[k], texto: `${n(g.anos[k])} · ${((g.anos[k] / total) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
+    visual: { tipo: "barras", itens: l.map((g) => ({ nome: g.n, valor: g.anos[k], texto: `${n(g.anos[k])} · ${((g.anos[k] / total) * 100).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} %` })) },
   };
 }

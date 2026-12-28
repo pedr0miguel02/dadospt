@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 import "@/components/graficos/graficos.css";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const pct = (v: number) => (v > 0 && v < 0.05 ? "< 0,1 %" : `${n1(v)} %`);
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 

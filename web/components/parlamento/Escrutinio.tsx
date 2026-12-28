@@ -5,7 +5,7 @@
 import type { Escrutinio } from "@/lib/parlamento";
 import { SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
 const pctTxt = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)}\u00a0%`;
 
 const PARTES = [

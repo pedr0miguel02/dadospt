@@ -26,10 +26,10 @@ const LARG = 14;
 const LARGC = 28;
 
 const eur = (v: number) => (v >= 999_995_000
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} mil M€`
   : v >= 999_950
-    ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} M€`
-    : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`);
+    ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} M€`
+    : `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`);
 const pct = (v: number, t: number) => `${Math.round((v / t) * 100)} %`;
 
 export interface ContasAno { ano: string; receitas: Parcela[]; despesas: Parcela[] }

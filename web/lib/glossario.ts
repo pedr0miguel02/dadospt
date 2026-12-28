@@ -65,7 +65,7 @@ export const TERMOS: Termo[] = [
   },
   {
     id: "mediana", termo: "Mediana", area: "leitura", diagrama: "mediana",
-    texto: "Valor central de um conjunto: metade das pessoas ou dos casos fica abaixo e metade fica acima. É menos afetada por valores extremos do que a média. Num grupo em que quatro pessoas ganham 1000 euros e uma ganha 10 000, a média é 2800 euros e a mediana é 1000.",
+    texto: "Valor central de um conjunto: metade das pessoas ou dos casos fica abaixo e metade fica acima. É menos afetada por valores extremos do que a média. Num grupo em que quatro pessoas ganham 1 000 euros e uma ganha 10 000, a média é 2 800 euros e a mediana é 1 000.",
     tambem: ["média", "valor mediano"],
     ver: ["risco-de-pobreza", "avaliacao-bancaria"],
     indicadores: ["rendimento-tipico", "salario-mediano-por-hora", "idade-mediana", "avaliacao-bancaria"],

@@ -15,7 +15,7 @@ import "@/components/graficos/graficos.css";
 import "./clima.css";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const n = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 });
+const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0 });
 
 export function RiscasCalor({ anos, regioes, inicial }: { anos: string[]; regioes: RegiaoClima[]; inicial?: string }) {
   const [codigo, setCodigo] = useState(inicial ?? regioes[0].codigo);

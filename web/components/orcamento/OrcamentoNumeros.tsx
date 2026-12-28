@@ -32,8 +32,10 @@ function Traco({ valores }: { valores: number[] }) {
 
 function Linha({ serie, rotulo, sufixo, zero }: { serie: [string, number][]; rotulo: string; sufixo: string; zero?: boolean }) {
   if (serie.length < 2) return null;
-  const w = 560, h = 170, e = 18, topo = 26, base = h - 26;
   const vs = serie.map(([, v]) => v);
+  // Numa linha que começa a subir, o primeiro valor fica por baixo do ponto: por cima, a linha passava-lhe por cima
+  const abaixo = vs[1] > vs[0];
+  const w = 560, h = abaixo ? 190 : 170, e = 18, topo = 26, base = h - (abaixo ? 46 : 26);
   // O saldo com o zero (excedente ou défice); a dívida só com a sua amplitude
   const lo = zero ? Math.min(0, ...vs) : Math.min(...vs) - (Math.max(...vs) - Math.min(...vs)) * 0.15;
   const hi = zero ? Math.max(0, ...vs) : Math.max(...vs);
@@ -48,7 +50,7 @@ function Linha({ serie, rotulo, sufixo, zero }: { serie: [string, number][]; rot
         {serie.map(([a, v], k) => (
           <g key={a}>
             <circle cx={x(k)} cy={y(v)} r={3.4} />
-            <text x={x(k)} y={y(v) - 9} textAnchor="middle" className="oe-linha-valor halo">{numero(v, 1)}</text>
+            <text x={x(k)} y={abaixo && k === 0 ? y(v) + 20 : y(v) - 9} textAnchor="middle" className="oe-linha-valor halo">{numero(v, 1)}</text>
             <text x={x(k)} y={h - 6} textAnchor="middle" className="oe-linha-ano">{a}</text>
           </g>
         ))}

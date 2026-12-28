@@ -104,7 +104,7 @@ export default async function PaginaConcelho({ params }: Params) {
               <h1 data-nome={`Concelho: ${c.nome}`} className={nomeComprido(c.nome) ? "nome-comprido" : undefined}>{c.nome}</h1>
             </div>
             <p className="tema-resumo">
-              Concelho {deDistrito(distrito.nome)}{sub && c.distrito < "20" && <>, na sub-região <Link href={`/regioes/${sub.slug}`}>{sub.nome}</Link></>}. {valores.length} indicadores do INE, cada um com o valor mais recente
+              Concelho {deDistrito(distrito.nome)}{sub && c.distrito < "20" && <>, na {/^(Região|Área) /.test(sub.nome) ? "" : "sub-região "}<Link href={`/regioes/${sub.slug}`}>{sub.nome}</Link></>}. {valores.length} indicadores do INE, cada um com o valor mais recente
               publicado para o concelho, a posição entre os concelhos (1.º é o valor mais alto) e o valor do país.
             </p>
             <CamaraHoje codigo={c.codigo} />

@@ -10,10 +10,10 @@ import { limparTexto, useFiltros } from "@/components/filtros/useFiltros";
 export interface LinhaCamara { nome: string; slug: string; zona: string; divida: number | null; limite: number | null; acima: boolean; pmp: number | null }
 
 const euros = (v: number) => (v >= 1e9
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} mil M€`
   : v >= 1e6
-    ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} M€`
-    : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`);
+    ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} M€`
+    : `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`);
 const INICIO = { concelho: "", ordem: "divida", distrito: "", prazo: "", acima: "" };
 const ORDENS = [{ valor: "divida", rotulo: "Dívida total" }, { valor: "pmp", rotulo: "Prazo de pagamentos" }, { valor: "nome", rotulo: "Nome" }];
 

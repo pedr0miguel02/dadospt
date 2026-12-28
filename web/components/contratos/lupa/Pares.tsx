@@ -11,7 +11,7 @@ import { euros } from "@/lib/euros";
 import { urlBase, type ParLupa } from "@/lib/lupaTipos";
 import { useLargura } from "@/lib/useLargura";
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const mes = (d: string) => new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", month: "long", year: "numeric" }).format(new Date(`${d}T12:00:00Z`));
 
 export function Pares({ pares, limite }: { pares: ParLupa[]; limite: number }) {

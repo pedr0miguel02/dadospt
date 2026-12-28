@@ -3,7 +3,7 @@
 /** As legislativas de um partido: a altura do ponto é a percentagem de votos e o tamanho são os deputados eleitos. */
 import { useLargura } from "@/lib/useLargura";
 import type { PontoEleitoral } from "@/lib/votosParlamento";
-const p1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: v < 10 ? 1 : 0 });
+const p1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: v < 10 ? 1 : 0 });
 
 export function PercursoEleitoral({ pontos, sigla }: { pontos: PontoEleitoral[]; sigla: string }) {
   const [caixa, L] = useLargura<HTMLDivElement>(1000);

@@ -15,7 +15,7 @@ import { CodigoBarras } from "./CodigoBarras";
 const PELE: Pele = { mar: "#eaf1fd", terra: "#e2d3bd", fronteira: "#ffffff", grelha: "rgb(23 100 242 / 0.13)", casa: "#0b2257", carga: "#c08a4e", aro: "#cbdaf5" };
 const TONS = ["#dcc19a", "#cfa26b", "#b98147", "#94602c", "#6b4119"];
 const COR: Record<Sentido, string> = { exp: "#1764f2", imp: "#f2593d" };
-const pct = (v: number) => `${v < 10 ? v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : Math.round(v)}\u00a0%`;
+const pct = (v: number) => `${v < 10 ? v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 }) : Math.round(v)}\u00a0%`;
 const lista = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} e ${l.at(-1)}` : l[0]);
 
 export function Comercio({ anos, total, familias, paises, fonte, children }: { anos: number[]; total: Record<Sentido, number[]>; familias: Familia[]; paises: Record<string, PaisComercio>; fonte: React.ReactNode; children: React.ReactNode }) {
@@ -36,7 +36,7 @@ export function Comercio({ anos, total, familias, paises, fonte, children }: { a
             <div className="vc-de"><p><span>De</span><b key={`d${s}`}>{vende ? "Portugal" : "o mundo"}</b></p><p><span>Para</span><b key={`p${s}`}>{vende ? "o mundo" : "Portugal"}</b></p>
               <div className="vc-sentido" role="radiogroup" aria-label="Sentido" data-sem-imagem=""><button type="button" role="radio" aria-checked={vende} onClick={() => setS("exp")}>Exportações</button><button type="button" role="radio" aria-checked={!vende} onClick={() => setS("imp")}>Importações</button></div></div>
             <CodigoBarras barras={barras} grupos={grupos} escolhida={id} aoEscolher={setId} dizer={(b) => `${b.nome}: ${euros(b.v)}, ${pct((b.v / T) * 100)}`} />
-            <p className="vc-digitos"><b>{Math.round(T).toLocaleString("pt-PT")}</b> milhões de euros de bens em {anos[k]}</p>
+            <p className="vc-digitos"><b>{Math.round(T).toLocaleString("pt-PT", { useGrouping: "always" })}</b> milhões de euros de bens em {anos[k]}</p>
             <div className="vc-tempo" data-sem-imagem=""><button type="button" onClick={() => { if (anda) { setAnda(false); return; } if (k >= fim) setK(0); setAnda(true); }} aria-label={anda ? "Parar" : `Ver de ${anos[0]} até ${anos[fim]}`}><svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}</svg></button>
               <label style={{ "--p": k / fim } as React.CSSProperties}><span className="sr-only">Ano</span><input type="range" min={0} max={fim} value={k} aria-valuetext={String(anos[k])} onChange={(e) => { setAnda(false); setK(+e.target.value); }} /></label><output>{anos[k]}</output></div>
           </div>
@@ -45,7 +45,7 @@ export function Comercio({ anos, total, familias, paises, fonte, children }: { a
               <dl><div><dt>Lugar</dt><dd>{lugar}.º de {familias.length}</dd></div><div><dt>{vende ? "Das exportações" : "Das importações"}</dt><dd>{pct((v / T) * 100)}</dd></div>{f[s][0] > 0 && <div><dt>Em {anos[0]}</dt><dd>{milhoes(f[s][0])} M€</dd></div>}<div><dt>{vende ? "Compras" : "Vendas"} em {anos[k]}</dt><dd>{milhoes(f[vende ? "imp" : "exp"][k])} M€</dd></div></dl>
               {quem.length > 0 && <p>{vende ? `Principais destinos: ${lista(quem)}.` : `Principais origens: ${lista(quem)}.`}</p>}
               <button type="button" data-sem-imagem="" onClick={() => { setSoProduto(true); setPais(null); document.getElementById("vc-globo")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }}>Ver no globo</button>
-              <ol>{ordenadas.slice(0, 7).map((x) => <li key={x.id} data-aqui={x.id === id ? "" : undefined}><span>{x.nome}</span><b>{milhoes(x[s][k])}</b></li>)}<li className="vc-soma"><span>Total</span><b>{Math.round(T).toLocaleString("pt-PT")}</b></li></ol></div></div>
+              <ol>{ordenadas.slice(0, 7).map((x) => <li key={x.id} data-aqui={x.id === id ? "" : undefined}><span>{x.nome}</span><b>{milhoes(x[s][k])}</b></li>)}<li className="vc-soma"><span>Total</span><b>{Math.round(T).toLocaleString("pt-PT", { useGrouping: "always" })}</b></li></ol></div></div>
         </div>
         <p className="org-fonte">{fonte}</p>
         </section>

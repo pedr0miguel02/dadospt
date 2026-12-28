@@ -74,7 +74,7 @@ export default function PaginaConcursos() {
                 <Info sobre="o tempo até ao contrato"><Ler>Cada linha é um tipo de concurso e mostra a percentagem de concursos com contrato assinado ao fim de cada mês. Quanto mais rápida a subida, menor a demora. Mova a barra para escolher o mês.</Ler>Os contratos do Portal BASE indicam o número do anúncio de origem. O cálculo considera, dos concursos anunciados desde janeiro de {Number(d.ate.slice(0, 4)) - 2}, os que tinham um contrato assinado ao fim de cada número de dias. Em cada ponto são incluídos apenas os concursos anunciados há esse tempo ou mais. Um concurso sem contrato pode ter ficado sem propostas, ter sido anulado, continuar em análise ou ter o contrato por publicar.</Info>
               </TituloSeccao>
               <div className="co-tempo"><DoAnuncioAoContrato d={d.desfecho} /><Analise itens={analiseDesfecho(d.desfecho).tempo} /></div>
-              <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. {["o", "b", "s"].reduce((t, k) => t + (d.desfecho!.curvas[k]?.n ?? 0), 0).toLocaleString("pt-PT")} concursos anunciados desde {Number(d.ate.slice(0, 4)) - 2}.</p>
+              <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. {["o", "b", "s"].reduce((t, k) => t + (d.desfecho!.curvas[k]?.n ?? 0), 0).toLocaleString("pt-PT", { useGrouping: "always" })} concursos anunciados desde {Number(d.ate.slice(0, 4)) - 2}.</p>
             </section>
 
             <section className="parlamento-seccao" aria-labelledby="co-preco">
@@ -86,7 +86,7 @@ export default function PaginaConcursos() {
                 <figure><figcaption>Preço do contrato, em % do preço base, pelo número de concorrentes</figcaption><QuantosConcorrem linhas={d.desfecho.concorrentes} /></figure>
                 <Analise itens={analiseDesfecho(d.desfecho).preco} />
               </div>
-              <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. {d.desfecho.concorrentes.reduce((t, l) => t + l[1], 0).toLocaleString("pt-PT")} concursos públicos.</p>
+              <p className="parlamento-nota">Fonte: IMPIC, Portal BASE. {d.desfecho.concorrentes.reduce((t, l) => t + l[1], 0).toLocaleString("pt-PT", { useGrouping: "always" })} concursos públicos.</p>
             </section>
           </>
         )}

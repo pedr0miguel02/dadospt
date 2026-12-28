@@ -79,7 +79,7 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
             </p>
           </div>
           <ul className="nat-tipos">
-            {CATEGORIAS_NATAL.map((c, i) => <li key={c.id}><button type="button" aria-pressed={cat === i} className={cat !== null && cat !== i ? "fora" : undefined} onClick={() => { setCat(cat === i ? null : i); setEleito(null); setQuantos(6); }} data-dica={`${c.nome}\n${certo(porCat[i][1])}, em ${qs(porCat[i][0])}\n${vt ? ((porCat[i][1] / vt) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : 0} % do valor`}><Luz c={i} /><span>{c.nome}</span><b>{certo(porCat[i][1])}</b><i style={{ "--p": vt ? porCat[i][1] / vt : 0, background: c.cor } as React.CSSProperties} /></button></li>)}
+            {CATEGORIAS_NATAL.map((c, i) => <li key={c.id}><button type="button" aria-pressed={cat === i} className={cat !== null && cat !== i ? "fora" : undefined} onClick={() => { setCat(cat === i ? null : i); setEleito(null); setQuantos(6); }} data-dica={`${c.nome}\n${certo(porCat[i][1])}, em ${qs(porCat[i][0])}\n${vt ? ((porCat[i][1] / vt) * 100).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }) : 0} % do valor`}><Luz c={i} /><span>{c.nome}</span><b>{certo(porCat[i][1])}</b><i style={{ "--p": vt ? porCat[i][1] / vt : 0, background: c.cor } as React.CSSProperties} /></button></li>)}
           </ul>
         </div>
         {lista.length > 0 && (

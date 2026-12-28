@@ -27,7 +27,7 @@ export const NOME_SERIE: Record<IdSerie, string> = { s1: "1995 a 2018", s2: "201
 export const CONTINENTE = "continente";
 
 export const ha = (v: number) => Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g, "\u00a0");
-export const pct = (v: number, casas = Math.abs(v) < 9.95 ? 1 : 0) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: casas, maximumFractionDigits: casas })}\u00a0%`;
+export const pct = (v: number, casas = Math.abs(v) < 9.95 ? 1 : 0) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: casas, maximumFractionDigits: casas })}\u00a0%`;
 export const sinal = (v: number, t: string) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${t.replace(/^[−-]/, "")}`;
 export const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 
@@ -59,7 +59,7 @@ export function analiseSolo(d: DadosSolo, por: ConcelhosSolo | null, nomes: Map<
     { destaque: pct((mudou / soma(V.mudou.flat())) * 100), texto: `Parte do território que mudou de classe entre ${v0} e ${v1}. A mudança com mais área foi de **${classe(troca.i + 1).nome.toLowerCase()}** para **${classe(troca.j + 1).nome.toLowerCase()}**: ${ha(troca.x)} hectares.` },
     { destaque: sinal(1, pct(((cl[0].y - cl[0].x) / cl[0].x) * 100)), texto: `Aumento dos **${cl[0].k.nome.toLowerCase()}** entre ${v0} e ${v1}, o maior das nove classes em percentagem.` },
     { destaque: sinal(fs.d, pct(fs.p)), texto: `Mudança da área de **${nome("s1", fs.c)}** entre ${v0} e ${v1}, o tipo de floresta que mais aumentou: de ${ha(fs.x)} para ${ha(fs.y)} hectares. O que mais diminuiu foi o de **${nome("s1", fd.c)}**: de ${ha(fd.x)} para ${ha(fd.y)} hectares.` },
-    { destaque: `×\u00a0${(ritmo.y / ritmo.x).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}`, texto: `Aumento da área de **${nome("s2", ritmo.c)}** entre ${a} e ${u}, o maior em proporção entre as classes detalhadas com mais de mil hectares: de ${ha(ritmo.x)} para ${ha(ritmo.y)} hectares.` },
+    { destaque: `×\u00a0${(ritmo.y / ritmo.x).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}`, texto: `Aumento da área de **${nome("s2", ritmo.c)}** entre ${a} e ${u}, o maior em proporção entre as classes detalhadas com mais de mil hectares: de ${ha(ritmo.x)} para ${ha(ritmo.y)} hectares.` },
     { destaque: sinal(sobe.d, pct(sobe.p)), texto: `Mudança da área de **${nome("s2", sobe.c)}** entre ${a} e ${u}, a classe detalhada que mais aumentou em hectares: de ${ha(sobe.x)} para ${ha(sobe.y)}. A que mais diminuiu foi a de **${nome("s2", desce.c)}**: de ${ha(desce.x)} para ${ha(desce.y)} hectares.` },
   ];
 }

@@ -9,7 +9,7 @@ import { dadosEuropeu, sessoesEuropeias, votacoesDeLeis } from "./europeuDados";
 import { dataLonga, emPeriodo } from "./periodos";
 import { porExtenso } from "@/lib/euros";
 
-const dec = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dec = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export interface PontoTaxa { mes: string; bce: number; casa: number }
 /** A taxa do BCE (a do último dia de cada mês) e o custo dos novos créditos à habitação em Portugal, mês a mês. */

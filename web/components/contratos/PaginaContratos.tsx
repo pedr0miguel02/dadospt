@@ -26,17 +26,17 @@ import { porExtenso } from "@/lib/euros";
 const FAMILIAS: [number, string][] = [[3, "44 45 43 51 71 70 50"], [2, "33 85 38"], [4, "30 48 72 32 64 31"], [1, "79 75 66 80 73 92 98 35"], [5, "09 65 90 41 76 77 14 24"], [6, "34 60 63 15 55 03 16 18 19 22 37 39 42"]];
 const DIVISOES_COR = Object.entries(DIVISOES).map(([chave, nome]) => ({ chave, nome, cor: FAMILIAS.find(([, c]) => c.includes(chave))?.[0] ?? 0 }));
 
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
 const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
 /** As cores dos quatro grupos de procedimentos, pela ordem de GRUPOS_PROCEDIMENTO. */
 const CORES_CEM: CorMosaico[] = ["azul", "amarelo", "verde", "cinza"];
-const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
+const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
 const euros = (v: number) => {
-  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil milhões de\u00a0€`;
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões de\u00a0€`;
-  return `${Math.round(v).toLocaleString("pt-PT")}\u00a0€`;
+  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil milhões de\u00a0€`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões de\u00a0€`;
+  return `${Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" })}\u00a0€`;
 };
-const eurosCurto = (v: number) => (v >= 1e9 ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}\u00a0mil\u00a0M€` : `${Math.round(v / 1e6).toLocaleString("pt-PT")}\u00a0M€`);
+const eurosCurto = (v: number) => (v >= 1e9 ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}\u00a0mil\u00a0M€` : `${Math.round(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always" })}\u00a0M€`);
 const dataCurta = (iso: string) => {
   const [a, m, d] = iso.slice(0, 10).split("-").map(Number);
   return `${d} ${MESES[m - 1].slice(0, 3)}. ${a}`;
@@ -93,7 +93,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           </Info>
         </TituloSeccao>
         <div className="ct-cem">
-          <p>Em cada 100 € contratados, {pct(grupos.find((g) => g.chave === "aberta")?.valor ?? 0, a.valor).toLocaleString("pt-PT", { maximumFractionDigits: 0 })} passaram por concurso. Cada azulejo é 1 €.</p>
+          <p>Em cada 100 € contratados, {pct(grupos.find((g) => g.chave === "aberta")?.valor ?? 0, a.valor).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })} passaram por concurso. Cada azulejo é 1 €.</p>
           <Mosaico
             partes={grupos.map((g, i) => ({ id: g.chave, nome: g.nome, valor: (g.valor / a.valor) * 100, cor: CORES_CEM[i] ?? "cinza", dica: `${g.nome}: ${pctTxt(g.valor, a.valor)} do valor, em ${n(g.n)} contratos` }))}
             peca={1} linhas={5} linhasTelemovel={10} rotulo={`Em cada 100 euros: ${grupos.map((g) => `${g.nome} ${pctTxt(g.valor, a.valor)}`).join(", ")}`}
@@ -176,7 +176,8 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
                   {m.entidade}
                   {m.adjudicatarios.length > 0 && <> → {m.adjudicatarios.join(", ")}</>}
                   {m.outros_adjudicatarios ? <> {m.adjudicatarios.length ? "e" : "→"} {m.outros_adjudicatarios === 1 ? "uma pessoa singular" : `${m.outros_adjudicatarios} pessoas singulares`}</> : null}
-                  . {m.procedimento}{m.data ? `, ${dataCurta(m.data)}` : ""}.
+                  {/* «…, S.A.» já acaba em ponto */}
+                  {!m.outros_adjudicatarios && (m.adjudicatarios.at(-1) ?? m.entidade).endsWith(".") ? " " : ". "}{m.procedimento}{m.data ? `, ${dataCurta(m.data)}` : ""}.
                 </small>
               </span>
             </li>

@@ -126,7 +126,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
     for (let a = de + 1; a <= ate; a++) { const i = dados.inflacao[a]; if (i === undefined) return null; k *= 1 + i / 100; }
     return ano <= com ? k : 1 / k;
   }, [ano, com, dados.inflacao]);
-  const euros = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${NB}€`;
+  const euros = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 })}${NB}€`;
   const noutro = com === ultimo ? "Hoje" : `Em ${com}`;
   const minimo = series.find((s) => s.id === "pt.emprego.salario-minimo");
   const sm = minimo ? valorEm(minimo, ano) : null;
@@ -180,7 +180,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
             ))}
             {(pol?.eleicoes.length ?? 0) < 2 && (
               <ul className="mq-factos">
-                {pop > 0 && <li>Residiam no país <b>{(pop / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} milhões</b> de pessoas.</li>}
+                {pop > 0 && <li>Residiam no país <b>{(pop / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} milhões</b> de pessoas.</li>}
                 {dados.inflacao[ano] !== undefined && <li>Preços {dados.inflacao[ano] < 0 ? "desceram" : "subiram"} <b>{numero(Math.abs(dados.inflacao[ano]), 1)}{NB}%</b>.</li>}
                 {facto("pt.emprego.desemprego.taxa", "A taxa de desemprego era de ")}
                 {facto("NY.GDP.MKTP.KD.ZG", "A economia cresceu ", "A economia encolheu ")}

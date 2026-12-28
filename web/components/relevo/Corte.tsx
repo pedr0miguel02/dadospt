@@ -11,7 +11,7 @@ import { useLargura } from "@/lib/useLargura";
 
 type P = [number, number];
 const PASSOS: [string, P, P][] = [["Do mar a Espanha, pela Torre", [-58, 72.7], [112, 72.7]], ["De Sagres a Bragança", [-72, -289], [115, 241]], ["De Lisboa ao Porto", [-87, -104], [-41, 164]], ["Do Gerês a Montesinho", [-20, 236], [120, 256]], ["Pela serra algarvia", [-73, -262], [60, -268]]];
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 });
 
 export function Corte() {
   const seccao = useRef<HTMLElement>(null), pais = usePais(seccao), mapa = useRef<SVGSVGElement>(null), arrasta = useRef<0 | 1 | null>(null);

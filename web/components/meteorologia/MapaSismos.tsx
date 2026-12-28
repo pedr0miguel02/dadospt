@@ -192,7 +192,7 @@ function Painel({ zona, w, h, vista, mod, sismos, ativo, onSobre, onEscolher, vo
   return (
     <figure className="sm-painel" style={{ width: w }}>
       <figcaption className="sm-painel-nome">
-        {NOME_ZONA[zona]} <small>{n.toLocaleString("pt-PT")} {n === 1 ? "sismo" : "sismos"}</small>
+        {NOME_ZONA[zona]} <small>{n.toLocaleString("pt-PT", { useGrouping: "always" })} {n === 1 ? "sismo" : "sismos"}</small>
       </figcaption>
       {!geo && <div className="sm-painel-vazio" style={{ height: h }} aria-hidden="true" />}
       {geo && (

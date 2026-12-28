@@ -19,7 +19,7 @@ export function cartaoRelevo(montes: { nome: string; h: number; ilha: boolean }[
 export function cartaoAreasProtegidas(linhas: { codigo: string; nome: string; valor: number }[], total: number, parte: number): CartaoPartilha {
   return {
     titulo: "Área protegida em cada concelho",
-    subtitulo: `As ${total} áreas da rede nacional ocupam ${parte.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} % do continente.`,
+    subtitulo: `As ${total} áreas da rede nacional ocupam ${parte.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} % do continente.`,
     fonte: "Fontes: ICNF, IFCN, Copernicus e DGT",
     endereco: "lusometro.pt/areas-protegidas",
     ficheiro: "areas-protegidas",
@@ -58,7 +58,7 @@ export function cartaoGeologia(d: DadosGeologia): CartaoPartilha {
     fonte: "Fonte: LNEG e IGME, Mapa Geológico 1:1 000 000",
     endereco: "lusometro.pt/geologia",
     ficheiro: "geologia-de-portugal",
-    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: `${x.v.toLocaleString("pt-PT", { maximumFractionDigits: x.v < 2 ? 1 : 0 })} %` })) },
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: `${x.v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: x.v < 2 ? 1 : 0 })} %` })) },
   };
 }
 

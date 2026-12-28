@@ -15,9 +15,9 @@ const INICIO = { concelho: "", ordem: "valor", distrito: "", ajuste: "" };
 const ORDENS = [{ valor: "valor", rotulo: "Valor" }, { valor: "n", rotulo: "Número de contratos" }, { valor: "ajuste", rotulo: "Parte em ajuste direto" }, { valor: "nome", rotulo: "Nome" }];
 
 const euros = (v: number) => {
-  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })}\u00a0mil\u00a0M€`;
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}\u00a0M€`;
-  return `${Math.round(v / 1e3).toLocaleString("pt-PT")}\u00a0mil\u00a0€`;
+  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })}\u00a0mil\u00a0M€`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}\u00a0M€`;
+  return `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" })}\u00a0mil\u00a0€`;
 };
 
 export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
@@ -40,7 +40,7 @@ export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
       <PainelFiltros
         rotulo="Filtros das câmaras" escolhidos={escolhidos} aoLimpar={limpar}
         procura={<CampoProcura rotulo="Procurar" valor={f.concelho} exemplo="Nome do concelho" aoMudar={(concelho) => mudar({ concelho })} />}
-        conta={procura ? <><b>{lista.length.toLocaleString("pt-PT")} {lista.length === 1 ? "câmara" : "câmaras"}</b>, {euros(lista.reduce((t, l) => t + l.valor, 0))}</> : undefined}
+        conta={procura ? <><b>{lista.length.toLocaleString("pt-PT", { useGrouping: "always" })} {lista.length === 1 ? "câmara" : "câmaras"}</b>, {euros(lista.reduce((t, l) => t + l.valor, 0))}</> : undefined}
       >
         <CampoEscolha rotulo="Ordenar por" valor={f.ordem} opcoes={ORDENS} aoMudar={(ordem) => mudar({ ordem })} />
         <CampoEscolha rotulo="Distrito ou região" valor={f.distrito} opcoes={[{ valor: "", rotulo: "Todos" }, ...zonas.map((z) => ({ valor: z, rotulo: z }))]} aoMudar={(distrito) => mudar({ distrito })} />
@@ -52,7 +52,7 @@ export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
             <span className="ct-mun-nome">{l.slug ? <Link href={`/concelhos/${l.slug}`}>{l.nome}</Link> : l.nome}</span>
             <span className="ct-mun-barra" aria-hidden="true"><span style={{ width: `${(l.valor / max) * 100}%` }} /></span>
             <span className="ct-mun-valor">{euros(l.valor)}</span>
-            <span className="ct-mun-n">{l.n.toLocaleString("pt-PT")} contratos</span>
+            <span className="ct-mun-n">{l.n.toLocaleString("pt-PT", { useGrouping: "always" })} contratos</span>
             <span className="ct-mun-ajuste">{Math.round(l.ajuste)}&nbsp;% em ajuste direto</span>
           </li>
         ))}

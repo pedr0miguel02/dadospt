@@ -16,7 +16,7 @@ export function dadosEmergencia(): DadosEmergencia | null {
   return (c = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as DadosEmergencia) : null);
 }
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const soma = (l: (number | null)[]) => l.reduce<number>((a, b) => a + (b ?? 0), 0);
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const mes = (m: string) => `${MESES[Number(m.slice(5)) - 1]} de ${m.slice(0, 4)}`;

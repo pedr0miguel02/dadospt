@@ -10,7 +10,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Leitura, usePeriodo } from "@/components/GraficosPeriodo";
 import { Homem, Mulher } from "@/components/Pictogramas";
 
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 
 /** Dez pessoas: as mulheres primeiro, na proporção (arredondada) das mulheres. */
 export function DezPessoas({ mulheres, homens }: { mulheres: number; homens: number }) {

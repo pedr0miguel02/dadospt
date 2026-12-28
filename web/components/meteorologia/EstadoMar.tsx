@@ -15,7 +15,7 @@ import type { DiaMar, LocalTempo } from "@/lib/meteorologia";
 import { corTemp } from "@/lib/ceus";
 import { rotuloDia } from "./Previsao";
 
-const metros = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 });
+const metros = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 });
 const ORDEM = ["Viana do Castelo", "Porto", "Figueira da Foz", "Lisboa", "Sines", "Sagres", "Faro", "Funchal", "Porto Santo", "Ponta Delgada", "Horta", "Santa Cruz das Flores"];
 const nome = (n: string) => n.replace(/, [Cc]osta$/, "");
 

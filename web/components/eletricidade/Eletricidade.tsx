@@ -19,7 +19,7 @@ import { useLargura } from "@/lib/useLargura";
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const CURTOS = MESES.map((m) => m.slice(0, 3));
-const p1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const p1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0");
 const longo = (m: string) => `${MESES[Number(m.slice(5)) - 1]} de ${m.slice(0, 4)}`;
 const curto = (m: string) => `${CURTOS[Number(m.slice(5)) - 1]}. ${m.slice(0, 4)}`;

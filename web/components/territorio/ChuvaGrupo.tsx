@@ -8,7 +8,7 @@ import { dataLonga } from "@/lib/periodos";
 
 import "./territorio.css";
 
-const mm = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`;
+const mm = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`;
 
 export function ChuvaGrupo({ datas, linhas }: { datas: string[]; linhas: { chave: string; nome: string; valores: (number | null)[] }[] }) {
   const [k, setK] = useState(datas.length - 1);

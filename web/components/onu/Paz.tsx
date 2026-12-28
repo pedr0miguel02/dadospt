@@ -7,7 +7,7 @@ import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import type { PazDados } from "@/lib/onuDados";
 
-const n = (v: number) => v.toLocaleString("pt-PT"), extenso = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
+const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }), extenso = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
 
 export function Paz({ dados, mortes, fonte }: { dados: PazDados; mortes: number; fonte: React.ReactNode }) {
   const { meses, grupos } = dados, fim = meses.length - 1, totais = useMemo(() => meses.map((_, i) => grupos.reduce((s, g) => s + g.valores[i], 0)), [meses, grupos]), pico = totais.indexOf(Math.max(...totais));

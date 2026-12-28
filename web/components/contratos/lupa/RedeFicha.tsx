@@ -12,7 +12,7 @@ import { FATIAS, fatiaDe, RAMOS, ramoDe, type FichaEmpresa, type FichaEntidade }
 import { Rede, type Lig, type No } from "./Rede";
 
 type Ficha = { t: "e"; k: string; f: FichaEntidade } | { t: "m"; k: string; f: FichaEmpresa };
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const guardadas = new Map<string, Promise<Record<string, unknown>>>();
 function parte(nome: string): Promise<Record<string, unknown>> {
   let p = guardadas.get(nome);

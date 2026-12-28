@@ -58,7 +58,7 @@ export default async function PaginaAlteracoes() {
         </header>
 
         <section className="parlamento-seccao" aria-labelledby="al-analise">
-          <TituloSeccao id="al-analise">Resumo dos últimos doze meses<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos publicados de {periodo}, com regras fixas. O preço de cada alteração é o novo total do contrato; a diferença é calculada em relação ao preço anterior. Um preço dez vezes superior ou inferior ao anterior é quase sempre um erro de registo e não é considerado nos cálculos: foram {d.doze.duvida.toLocaleString("pt-PT")}.</Info></TituloSeccao>
+          <TituloSeccao id="al-analise">Resumo dos últimos doze meses<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos publicados de {periodo}, com regras fixas. O preço de cada alteração é o novo total do contrato; a diferença é calculada em relação ao preço anterior. Um preço dez vezes superior ou inferior ao anterior é quase sempre um erro de registo e não é considerado nos cálculos: foram {d.doze.duvida.toLocaleString("pt-PT", { useGrouping: "always" })}.</Info></TituloSeccao>
           <Analise itens={analiseAlteracoes(d)} />
         </section>
 

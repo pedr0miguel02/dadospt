@@ -256,7 +256,7 @@ export function PainelTempo({ datas: datasLidas, locais, valores: valoresLidos, 
               {uvHoje !== undefined && (
                 <li>
                   <span>Ultravioleta</span>
-                  <b>{uvHoje.toLocaleString("pt-PT", { maximumFractionDigits: 1 })}</b>
+                  <b>{uvHoje.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}</b>
                   <svg className="pt-uv" viewBox="-22 -22 44 26" aria-hidden="true">
                     <path className="pt-uv-fundo" d="M-18,0 A18,18 0 0 1 18,0" />
                     <path className="pt-uv-valor" d="M-18,0 A18,18 0 0 1 18,0" pathLength={100} strokeDasharray={`${Math.min(uvHoje / 11, 1) * 100} 100`} style={{ stroke: classeUv(uvHoje).cor }} />
@@ -267,7 +267,7 @@ export function PainelTempo({ datas: datasLidas, locais, valores: valoresLidos, 
               {m && (
                 <li>
                   <span>Mar</span>
-                  <b>{m[1] !== null ? `${m[1].toLocaleString("pt-PT", { maximumFractionDigits: 1 })} m` : "—"}</b>
+                  <b>{m[1] !== null ? `${m[1].toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} m` : "—"}</b>
                   <svg className="pt-onda" viewBox="0 0 40 16" aria-hidden="true"><path d={`M0 8 Q5 ${8 - Math.min((m[1] ?? 0) * 3, 7)} 10 8 T20 8 T30 8 T40 8`} /></svg>
                   <small>{m[6] !== null ? `água a ${Math.round(m[6])} °C` : ""}</small>
                 </li>

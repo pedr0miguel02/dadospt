@@ -20,13 +20,13 @@ export function Pedras({ medidas, escolhido, aoEscolher, fonte }: { medidas: Med
   const k = Math.max(0, m.anos.indexOf(ano) < 0 ? fim : m.anos.indexOf(ano)), largo = W >= 700, lado = largo ? 14 : 10.5, passo = lado + (largo ? 2 : 1.6), nomeW = largo ? 216 : 0, valorW = largo ? 92 : 64, cabem = Math.floor((W - nomeW - valorW) / passo);
   useEffect(() => { if (!anda) return; const t = setInterval(() => setAno((a) => { const i = m.anos.indexOf(a); if (i >= fim) { setAnda(false); return a; } return m.anos[i + 1]; }), 230); return () => clearInterval(t); }, [anda, m, fim]);
   const maximo = useMemo(() => Math.max(...ORDEM.flatMap((c) => m.v[c].filter((x): x is number => x !== null))), [m]), cada = porPedra(maximo, cabem, m.passo), alta = largo ? 48 : 60;
-  const fila = [...ORDEM].sort((a, b) => (m.v[b][k] ?? -1) - (m.v[a][k] ?? -1)), texto = (v: number | null) => (v === null ? "sem dado" : v.toLocaleString("pt-PT", { minimumFractionDigits: v < 100 ? m.casas : 0, maximumFractionDigits: v < 1 ? 2 : m.casas }));
+  const fila = [...ORDEM].sort((a, b) => (m.v[b][k] ?? -1) - (m.v[a][k] ?? -1)), texto = (v: number | null) => (v === null ? "sem dado" : v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: v < 100 ? m.casas : 0, maximumFractionDigits: v < 1 ? 2 : m.casas }));
   const semente = (i: number, j: number) => (((i * 73 + j * 151) % 17) - 8) * 0.55;
   return (
     <section className="lu-pedras" aria-labelledby="lu-pedras" ref={ref}>
       <TituloSeccao id="lu-pedras" ler={<>Cada linha é um país e o número de pedras é proporcional ao valor. O valor de cada pedra está indicado por cima e depende do indicador. O país escolhido está a preto.</>}>Comparação dos nove países</TituloSeccao>
       <div className="lu-medidas" role="radiogroup" aria-label="Medida" data-sem-imagem="">{medidas.map((x, i) => <button key={x.id} type="button" role="radio" aria-checked={i === q} onClick={() => { setQ(i); setAnda(false); if (!x.anos.includes(ano)) setAno(x.anos.at(-1)!); }}>{x.nome}</button>)}</div>
-      <p className="lu-que"><b>{m.nome}</b> em {m.anos[k]}, em {m.unidade}. Cada pedra vale {cada.toLocaleString("pt-PT")} {m.pedra}.<Info sobre={m.nome.toLowerCase()}>{m.sobre}</Info></p>
+      <p className="lu-que"><b>{m.nome}</b> em {m.anos[k]}, em {m.unidade}. Cada pedra vale {cada.toLocaleString("pt-PT", { useGrouping: "always" })} {m.pedra}.<Info sobre={m.nome.toLowerCase()}>{m.sobre}</Info></p>
       <div className="lu-filas" data-estreito={largo ? undefined : ""} ref={caixa} data-visto={visto ? "" : undefined} style={{ height: alta * 9 }}>
         {ORDEM.map((c, i) => { const v = m.v[c][k], n = v === null ? 0 : v / cada, p = fila.indexOf(c); return (
           <button key={c} type="button" className="lu-fila" aria-pressed={c === escolhido} aria-label={`${LUSOS[c].nome}: ${texto(v)} ${m.unidade}`} onClick={() => aoEscolher(c)} style={{ height: alta, transform: `translateY(${p * alta}px)` }}>

@@ -52,7 +52,7 @@ export default async function PaginaCampo() {
         <Navio d={d.comercio} paises={paises} />
         <section aria-labelledby="cmp-frases"><TituloSeccao id="cmp-frases" fonte="INE e Eurostat">Principais resultados</TituloSeccao><Analise itens={analiseCampo(d, nomes)} /></section>
         <p className="parlamento-nota nota-fim">
-          Fontes: <a href="https://www.ine.pt/xurl/ind/0000182">INE</a>, balanços de aprovisionamento, balança alimentar portuguesa, estatísticas da produção vegetal, produção vinícola declarada (com dados do Instituto da Vinha e do Vinho) e inquérito à produção de azeite; <a href="https://ec.europa.eu/eurostat/databrowser/view/ds-045409/legacyMultiFreq/table">Eurostat</a>, comércio internacional por produto. Os dados da pesca estão em <Link href="/mar">o mar português</Link>.
+          Fontes: <a href="https://www.ine.pt/xurl/ind/0000182">INE</a>, balanços de aprovisionamento, balança alimentar portuguesa, estatísticas da produção vegetal, produção vinícola declarada (com dados do Instituto da Vinha e do Vinho) e inquérito à produção de azeite; <a href="https://ec.europa.eu/eurostat/databrowser/view/ds-045409/legacyMultiFreq/table">Eurostat</a>, comércio internacional por produto. Os dados da pesca estão na página <Link href="/mar">Mar português</Link>.
         </p>
       </div>
     </Pagina>

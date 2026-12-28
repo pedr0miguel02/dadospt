@@ -23,11 +23,11 @@ export interface LinhaFundos {
 }
 
 const euros = (v: number) => {
-  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`;
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} M€`;
-  return `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`;
+  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} mil M€`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} M€`;
+  return `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`;
 };
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 const INICIO = { concelho: "", ordem: "prr", distrito: "", minimo: "" };
 const ORDENS = [{ valor: "prr", rotulo: "PRR aprovado" }, { valor: "pago", rotulo: "Percentagem do PRR já paga" }, { valor: "pt", rotulo: "Portugal 2030 aprovado" }, { valor: "nome", rotulo: "Nome" }];
 

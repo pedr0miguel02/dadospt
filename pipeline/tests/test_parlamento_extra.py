@@ -122,3 +122,16 @@ def test_peticoes():
     assert p["bandas"] == {"ate_1000": 1, "ate_2500": 1, "ate_7500": 0, "mais_7500": 1}
     assert p["mais_assinadas"][0] == {"nr": "1", "assunto": "Mais árvores", "assinaturas": 8000, "entrada": "2026-01-01", "situacao": "Concluída"}
     assert "Nome Fictício" not in str(p)
+
+
+def test_decretos_de_iniciativas_que_o_ficheiro_deixou_de_trazer():
+    antes = px.decretos(DIPLOMAS, INICIATIVAS)
+    conhecidas = [{"id": i["IniId"], "tipo": i["IniDescTipo"], "nr": i["IniNr"]} for i in INICIATIVAS] + [{"id": "6", "tipo": "Projeto de Lei", "nr": "60"}]
+    # O ficheiro das iniciativas só traz agora a 2; a lei do decreto 15 já saiu e há um decreto novo da iniciativa 6
+    diplomas = [*DIPLOMAS, _dip("L", "953", "9", "Regula os faróis", ["3"], "2026-05-20", "Lei", "2026"),
+                _dip("D", "906", "16", "Protege as gaivotas", ["6"], "2026-05-10")]
+    ds = {d["numero"]: d for d in px.juntar_decretos(antes, diplomas, [INICIATIVAS[1]], conhecidas)}
+    assert list(ds) == [16, 15, 12, 9, 5]
+    assert ds[5]["decisao"] == "veto" and ds[9]["data"] == "2026-03-10" and ds[9]["lei"]["nome"] == "Lei n.º 7/2026"
+    assert ds[15]["decisao"] == "promulgacao" and ds[15]["data"] is None and ds[15]["lei"]["nome"] == "Lei n.º 9/2026"
+    assert ds[16]["envio"] is None and ds[16]["decisao"] is None

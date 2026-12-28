@@ -28,7 +28,7 @@ export const CLASSES_ORIGEM = [
   { min: 1, rotulo: "Menos de mil" },
 ];
 const classe = (v: number) => CLASSES_ORIGEM.findIndex((c) => v >= c.min);
-const fmt = new Intl.NumberFormat("pt-PT");
+const fmt = new Intl.NumberFormat("pt-PT", { useGrouping: "always" });
 
 const LARGURA = 1000;
 

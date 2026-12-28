@@ -64,7 +64,7 @@ export function CampoProcura({ rotulo, valor, exemplo, aoMudar }: { rotulo: stri
 
 export function CampoEscolha({ rotulo, valor, opcoes, aoMudar, largo }: { rotulo: string; valor: string; opcoes: OpcaoFiltro[]; aoMudar: (v: string) => void; largo?: boolean }) {
   const grupos = [...new Set(opcoes.map((o) => o.grupo ?? ""))];
-  const linha = (o: OpcaoFiltro) => <option key={o.valor} value={o.valor}>{o.rotulo}{o.quantos !== undefined ? ` (${o.quantos.toLocaleString("pt-PT")})` : ""}</option>;
+  const linha = (o: OpcaoFiltro) => <option key={o.valor} value={o.valor}>{o.rotulo}{o.quantos !== undefined ? ` (${o.quantos.toLocaleString("pt-PT", { useGrouping: "always" })})` : ""}</option>;
   return (
     <label className={`fl-campo${largo ? " fl-largo" : ""}`}>
       <span>{rotulo}</span>

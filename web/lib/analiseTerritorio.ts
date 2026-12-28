@@ -18,10 +18,13 @@ import { emPeriodo, periodoLongo, POR_ANO } from "./periodos";
 import type { Frequencia } from "./tipos";
 import type { ValorTerritorio } from "./territorio";
 
+/** A diferença entre duas percentagens diz-se em pontos percentuais, qualquer que seja o total («% dos trabalhadores», «% da população»). */
+const emPercentagem = (unidade: string) => /^%/.test(unidade);
+
 const maiuscula = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 /** «2020», «o 2.º trimestre de 2020»: o período depois de «desde». */
 const desde = (p: string, f: Frequencia) => `${f === "trimestral" || f === "semestral" || f === "letivo" ? "o " : ""}${periodoLongo(p, f)}`;
-const ord = (n: number) => `${n.toLocaleString("pt-PT")}.º`;
+const ord = (n: number) => `${n.toLocaleString("pt-PT", { useGrouping: "always" })}.º`;
 
 /** O lugar de um território num período anterior do mesmo ficheiro. */
 function lugarEm(id: string, tipo: "mapa" | "distrito", periodo: string, codigo: string): { posicao: number; de: number } | null {
@@ -65,8 +68,8 @@ export function analiseTerritorio(valores: ValorTerritorio[], medidas: Medida[],
     .map((x) => ({ ...x, r: x.v.valor / x.v.total! })).sort((a, b) => Math.abs(Math.log(b.r)) - Math.abs(Math.log(a.r)));
   for (const { m, v, r } of longe.filter((x) => Math.abs(Math.log(x.r)) > 0.12).slice(0, 2)) {
     const dif = v.valor - v.total!;
-    const destaque = v.unidade === "%" ? `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif), 1)} p.p.` : r >= 2 ? `${numero(r, 1)}×` : `${dif > 0 ? "+" : "−"}${numero(Math.abs(r - 1) * 100, 0)} %`;
-    const como = v.unidade === "%" ? `está **${numero(Math.abs(dif), 1)} pontos percentuais ${dif > 0 ? "acima" : "abaixo"}** do valor ${pais(v)}` : r >= 2 ? `é **${numero(r, 1)} vezes** o valor ${pais(v)}` : `está **${numero(Math.abs(r - 1) * 100, 0)} % ${dif > 0 ? "acima" : "abaixo"}** do valor ${pais(v)}`;
+    const destaque = emPercentagem(v.unidade) ? `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif), 1)} p.p.` : r >= 2 ? `${numero(r, 1)}×` : `${dif > 0 ? "+" : "−"}${numero(Math.abs(r - 1) * 100, 0)} %`;
+    const como = emPercentagem(v.unidade) ? `está **${numero(Math.abs(dif), 1)} pontos percentuais ${dif > 0 ? "acima" : "abaixo"}** do valor ${pais(v)}` : r >= 2 ? `é **${numero(r, 1)} vezes** o valor ${pais(v)}` : `está **${numero(Math.abs(r - 1) * 100, 0)} % ${dif > 0 ? "acima" : "abaixo"}** do valor ${pais(v)}`;
     usar(m.id, { destaque, texto: `${maiuscula(m.nome)} ${como}: ${doisValores(v, v.valor, v.total!, ", em comparação com ")}.` });
   }
 
@@ -77,12 +80,12 @@ export function analiseTerritorio(valores: ValorTerritorio[], medidas: Medida[],
     const ult = v.evolucao[v.evolucao.length - 1];
     const antes = v.evolucao.find((e) => e[0] === ult[0] - passos);
     if (!antes || antes[2] <= 0 || (m.pandemia && /^202[01]/.test(antes[1]))) return [];
-    return [{ m, v, antes: antes[2], c: v.unidade === "%" ? (v.valor - antes[2]) / 25 : v.valor / antes[2] - 1 }];
+    return [{ m, v, antes: antes[2], c: emPercentagem(v.unidade) ? (v.valor - antes[2]) / 25 : v.valor / antes[2] - 1 }];
   }).sort((a, b) => Math.abs(b.c) - Math.abs(a.c));
   for (const { m, v, antes, c } of mudou.filter((x) => Math.abs(x.c) > 0.12).slice(0, 2)) {
     const sobe = c > 0;
-    const q = v.unidade === "%" ? `${numero(Math.abs(v.valor - antes), 1)} pontos percentuais` : `${numero(Math.abs(v.valor / antes - 1) * 100, 0)} %`;
-    usar(m.id, { destaque: v.unidade === "%" ? `${sobe ? "+" : "−"}${numero(Math.abs(v.valor - antes), 1)} p.p.` : `${sobe ? "+" : "−"}${numero(Math.abs(v.valor / antes - 1) * 100, 0)} %`, texto: `Em cinco anos, ${m.nome} **${sobe ? "subiu" : "desceu"} ${q}**, de ${doisValores(v, antes, v.valor, " para ")} (${periodoLongo(v.periodo, v.frequencia)}).` });
+    const q = emPercentagem(v.unidade) ? `${numero(Math.abs(v.valor - antes), 1)} pontos percentuais` : `${numero(Math.abs(v.valor / antes - 1) * 100, 0)} %`;
+    usar(m.id, { destaque: emPercentagem(v.unidade) ? `${sobe ? "+" : "−"}${numero(Math.abs(v.valor - antes), 1)} p.p.` : `${sobe ? "+" : "−"}${numero(Math.abs(v.valor / antes - 1) * 100, 0)} %`, texto: `Em cinco anos, ${m.nome} **${sobe ? "subiu" : "desceu"} ${q}**, de ${doisValores(v, antes, v.valor, " para ")} (${periodoLongo(v.periodo, v.frequencia)}).` });
   }
 
   // Lugares ganhos ou perdidos

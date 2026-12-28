@@ -8,7 +8,7 @@ import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 import { MESES } from "@/lib/voosTipos";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 
 export function Pista({ meses, porMes, fonte }: { meses: string[]; porMes: number[]; fonte: React.ReactNode }) {
   const [k, setK] = useState(() => porMes.indexOf(Math.max(...porMes))), [ref, W] = useLargura<HTMLDivElement>(1160), [caixa, visto] = useVisto<HTMLDivElement>(0.2), a0 = +meses[0].slice(0, 4), a1 = +meses.at(-1)!.slice(0, 4), nAnos = a1 - a0 + 1, largo = W >= 720, m = Math.max(...porMes);
@@ -21,7 +21,7 @@ export function Pista({ meses, porMes, fonte }: { meses: string[]; porMes: numbe
     <section className="vo-pista" data-fundo="marinho" aria-labelledby="vo-pista">
       <TituloSeccao id="vo-pista" ler={<>Cada luz é um mês: as colunas são os anos e as linhas os meses. Quanto maior e mais forte a luz, mais passageiros passaram pelos aeroportos. A redução em 2020 e 2021 corresponde à pandemia.</>}>Passageiros por mês</TituloSeccao>
       <p className="vo-abre">Cada luz é um mês, com uma área proporcional ao número de passageiros nos aeroportos portugueses.</p>
-      <p className="vo-mes" aria-live="polite"><b>{n0(porMes[k])}</b> passageiros em {nome(k)}{antes ? <>, {porMes[k] >= antes ? "mais" : "menos"} {Math.abs(Math.round((porMes[k] / antes - 1) * 100)).toLocaleString("pt-PT")}&nbsp;% do que um ano antes</> : null}</p>
+      <p className="vo-mes" aria-live="polite"><b>{n0(porMes[k])}</b> passageiros em {nome(k)}{antes ? <>, {porMes[k] >= antes ? "mais" : "menos"} {Math.abs(Math.round((porMes[k] / antes - 1) * 100)).toLocaleString("pt-PT", { useGrouping: "always" })}&nbsp;% do que um ano antes</> : null}</p>
       <div ref={caixa} data-visto={visto ? "" : undefined}><div ref={ref}>
         <svg data-denso width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="slider" tabIndex={0} aria-label="Mês" aria-valuemin={0} aria-valuemax={meses.length - 1} aria-valuenow={k} aria-valuetext={`${nome(k)}: ${n0(porMes[k])} passageiros`} onPointerMove={perto} onPointerDown={perto}
           onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -12, ArrowDown: 12 }[e.key]; if (d) { e.preventDefault(); setK((x) => Math.max(0, Math.min(meses.length - 1, x + d))); } }}>

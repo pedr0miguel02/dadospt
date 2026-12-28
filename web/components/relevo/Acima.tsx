@@ -10,7 +10,7 @@ import { CAIXA, MapaTerreno, usePais } from "@/components/relevo/MapaTerreno";
 import { corAltitude, metros, rgb } from "@/lib/relevo";
 import { useLargura } from "@/lib/useLargura";
 
-const pct = (v: number) => (v >= 10 ? v.toLocaleString("pt-PT", { maximumFractionDigits: 0 }) : v >= 0.1 ? v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : v.toLocaleString("pt-PT", { maximumFractionDigits: 2, minimumFractionDigits: 2 }));
+const pct = (v: number) => (v >= 10 ? v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 }) : v >= 0.1 ? v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 }) : v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2, minimumFractionDigits: 2 }));
 
 export function Acima({ hipso, altos, area }: { hipso: number[]; /** O ponto mais alto de cada concelho do continente. */ altos: number[]; area: number }) {
   const seccao = useRef<HTMLElement>(null), pais = usePais(seccao), [h, setH] = useState(400), [caixa, larg] = useLargura<HTMLDivElement>(640), arrasta = useRef(false);

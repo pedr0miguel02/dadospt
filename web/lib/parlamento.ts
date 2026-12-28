@@ -70,6 +70,8 @@ export interface DadosParlamento {
   deputados: number;
   lista_deputados: { id: string; nome: string; grupo: string; circulo: string; foto?: boolean; cargo?: string; cargo_desde?: string | null }[];
   iniciativas: IniciativaAR[];
+  /** As iniciativas que o ficheiro da Assembleia deixou de trazer, e o último dia em que as trouxe (ver pipeline/pipeline/parlamento.py). */
+  anteriores?: { quantas: number; ate: string };
   fonte: string;
   url: string;
   atualizado: string;

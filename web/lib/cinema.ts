@@ -18,7 +18,7 @@ export function dadosCinema(): Ficheiro | null {
 
 const NOMES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 export function analiseCinema(d: DadosCinema): Achado[] {
-  const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), out: Achado[] = [];
+  const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), out: Achado[] = [];
   const L = d.longo, u = L.anos.length - 1, e = L.espectadores, max = e.reduce<number>((m, v, i) => ((v ?? 0) > (e[m] ?? 0) ? i : m), 0);
   out.push({ destaque: `${n1(e[max]! / 1000)} milhões`, texto: `Maior número de bilhetes num só ano, em **${L.anos[max]}**. Em ${L.anos[u]} foram ${n1(e[u]! / 1000)} milhões.` });
   const O = d.origem, k = O.anos.length - 1, T = O.espectadores.T[k]!;

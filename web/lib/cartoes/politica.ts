@@ -449,7 +449,7 @@ export function cartaoLupa(): CartaoPartilha | null {
   if (!d) return null;
   const u = d.anos[d.anos.length - 1];
   const antes = d.anos[d.anos.length - 2] ?? u;
-  const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}`;
+  const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}`;
   const soma = (v: number[]) => v.reduce((t, x) => t + x, 0);
   const f = antes.fecho;
   return {

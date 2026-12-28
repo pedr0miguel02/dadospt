@@ -27,7 +27,7 @@ export const MEDIDAS: { id: MedidaBolha; nome: string; frase: string }[] = [
 /** O texto que cabe dentro da bolha das maiores. */
 export const SIGLAS: Record<string, string> = { "caixa-geral-de-depositos": "CGD", tap: "TAP", cp: "CP", "infraestruturas-de-portugal": "IP", "aguas-de-portugal": "AdP", rtp: "RTP", "metropolitano-de-lisboa": "Metro", "uls-coimbra": "Coimbra", "uls-sao-jose": "S. José", "uls-sao-joao": "S. João", "uls-santa-maria": "S. Maria", "uls-algarve": "Algarve" };
 export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\u00a0| /g, "\u202f");
-export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: c })}\u00a0%`;
+export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 0, maximumFractionDigits: c })}\u00a0%`;
 /** O logaritmo dos dois lados do zero: cada marca do eixo vale dez vezes a anterior. */
 export const escala = (v: number, base: number) => Math.sign(v) * Math.log10(1 + Math.abs(v) / base);
 const MINUSCULAS = ["de", "da", "do", "das", "dos", "e"], SIGLAS_NOMES = ["adp", "ii", "sa", "ace"];

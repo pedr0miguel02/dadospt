@@ -9,7 +9,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import type { Sentido } from "@/lib/comercioMundoTipos";
 import { useAnimado } from "@/lib/useAnimado";
 
-const CAIXA = 5000, mm = (v: number) => (v / 1000).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const CAIXA = 5000, mm = (v: number) => (v / 1000).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function Prato({ x, y, v, cor, fita }: { x: number; y: number; v: number; cor: string; fita: string }) {
   const n = Math.round(v / CAIXA), base = 7, lugares: [number, number][] = [];
@@ -31,7 +31,7 @@ export function Balanca({ anos, total, fonte }: { anos: number[]; total: Record<
           <Prato x={360 - dx} y={72 - dy} v={e} cor="#c69256" fita="#1764f2" /><Prato x={360 + dx} y={72 + dy} v={i} cor="#c69256" fita="#f2593d" /></svg>
           <dl><div><dt>Exportações</dt><dd>{mm(e)}</dd></div><div><dt>Importações</dt><dd>{mm(i)}</dd></div></dl><p className="vc-unidade">mil milhões de euros em {anos[k]}. Cada caixa são 5 mil milhões.</p></div>
         <div><p className="vc-cobre"><b>{cobre}</b> euros exportados por cada 100 importados em {anos[k]}</p>
-          <LinhaAnos anos={anos.map(String)} linhas={[{ nome: "Importações", valores: total.imp.map((v) => v / 1000), cor: "#f2593d" }, { nome: "Exportações", valores: total.exp.map((v) => v / 1000), cor: "var(--azulejo)" }]} formatar={(v) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })}`} rotulo={`Exportações e importações de bens de Portugal, em milhares de milhões de euros, de ${anos[0]} a ${anos.at(-1)}`} altura={300} ano={k} aoEscolher={setK} area={false} /></div>
+          <LinhaAnos anos={anos.map(String)} linhas={[{ nome: "Importações", valores: total.imp.map((v) => v / 1000), cor: "#f2593d" }, { nome: "Exportações", valores: total.exp.map((v) => v / 1000), cor: "var(--azulejo)" }]} formatar={(v) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}`} rotulo={`Exportações e importações de bens de Portugal, em milhares de milhões de euros, de ${anos[0]} a ${anos.at(-1)}`} altura={300} ano={k} aoEscolher={setK} area={false} /></div>
       </div>
       <p className="org-fonte">{fonte}</p>
     </section>

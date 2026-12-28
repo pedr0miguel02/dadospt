@@ -12,7 +12,7 @@ import { BlocoTerreno } from "@/components/relevo/BlocoTerreno";
 import { alturaDoCume, type Cume, ESCALA_TERRA, metros } from "@/lib/relevo";
 
 export interface Sitio { id: string; slug: string | null; nome: string; grupo: string; cume: Cume; min: number; media: number | null; acima700: number | null }
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 });
 
 export function DoConcelho({ sitios }: { sitios: Sitio[] }) {
   const [id, setId] = useState("c-0503"), s = sitios.find((x) => x.id === id) ?? sitios[0];

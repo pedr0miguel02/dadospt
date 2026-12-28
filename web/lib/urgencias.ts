@@ -15,7 +15,7 @@ export const dadosUrgencias = () => (a === undefined ? (a = ler<DadosUrgencias>(
 export const diasUrgencias = () => (b === undefined ? (b = ler<DadosDiarios>("urgencias-diario.json")) : b);
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const soma = (l: number[]) => l.reduce((x, y) => x + y, 0);
 const maior = (l: (number | null)[]) => l.reduce<number>((m, v, i) => (v !== null && (l[m] === null || v > l[m]!) ? i : m), 0);
 

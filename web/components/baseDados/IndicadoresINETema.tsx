@@ -34,7 +34,7 @@ const POR_VEZ = 20;
 function normalizar(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
-const numeroPT = (n: number) => n.toLocaleString("pt-PT").replace(/\s/g, " ");
+const numeroPT = (n: number) => n.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 
 function ListaComMais({ itens }: { itens: Item[] }) {
   const [n, setN] = useState(POR_VEZ);

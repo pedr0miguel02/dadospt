@@ -22,8 +22,8 @@ export function PorConcelho({ por, nomes, serie, trocar, s }: { por: ConcelhosSo
   // Cinco degraus com o mesmo número de concelhos; na mudança, três para cada lado do zero
   const ate = useMemo(() => { const o = v.map((x) => x.v).sort((x, y) => x - y); if (!o.length) return []; if (!mud) return [0.2, 0.4, 0.6, 0.8].map((k) => o[Math.floor(k * o.length)]); const m = v.map((x) => Math.abs(x.v)).sort((x, y) => x - y); return [0.4, 0.75].map((k) => Math.max(0.1, m[Math.floor(k * m.length)])); }, [v, mud]);
   const tom = (x: number) => { if (mud) { const k = ate.findIndex((t) => Math.abs(x) < t), i = k < 0 ? 2 : k; return Math.abs(x) < 0.05 ? "var(--sem-valor)" : (x > 0 ? SOBE : DESCE)[i]; } const k = ate.findIndex((t) => x < t), i = k < 0 ? 4 : k; return `color-mix(in oklab, ${q.cor} ${[16, 38, 62, 84, 100][i]}%, ${i === 4 ? "#0b1a30 22%" : "#fff"})`; };
-  const T = (x: number) => (mud ? sinal(x, `${Math.abs(x).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`) + "\u00a0p.\u00a0p." : pct(x, 1)), lista = [...v].sort((x, y) => (sentido === "mais" ? y.v - x.v : x.v - y.v)).slice(0, 18), maior = Math.max(0.01, ...lista.map((x) => Math.abs(x.v)));
-  const n1 = (x: number) => x.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const T = (x: number) => (mud ? sinal(x, `${Math.abs(x).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })}`) + "\u00a0p.\u00a0p." : pct(x, 1)), lista = [...v].sort((x, y) => (sentido === "mais" ? y.v - x.v : x.v - y.v)).slice(0, 18), maior = Math.max(0.01, ...lista.map((x) => Math.abs(x.v)));
+  const n1 = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <section className="oso-seccao" aria-labelledby="ocupacao-por-concelho">
       <TituloSeccao id="ocupacao-por-concelho" fonte="Direção‑Geral do Território, Carta de Uso e Ocupação do Solo">

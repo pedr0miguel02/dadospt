@@ -30,7 +30,7 @@ export function pontos(d: DadosCursos): PontoCurso[] {
 export const linhasProcura = (d: DadosCursos): LinhaProcura[] => d.cursos.map((c) => [c.id, c.nome, nomeEscola(d.escolas[idEscola(c.id)]), c.grau]);
 export const cursosDaEscola = (d: DadosCursos, escola: string): Curso[] => d.cursos.filter((c) => idEscola(c.id) === escola);
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 
 export function analiseCursos(d: DadosCursos): Achado[] {

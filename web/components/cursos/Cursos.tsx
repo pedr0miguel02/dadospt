@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 
 import { Ficha } from "./Ficha";
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 type Leitura = "area" | "ficou" | "tempo" | "desemprego" | "mulheres";
 const LEITURAS: { valor: Leitura; rotulo: string; eixo: string; frase: string }[] = [

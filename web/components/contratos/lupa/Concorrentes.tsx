@@ -8,7 +8,7 @@ import { cemPartes } from "@/lib/desenho";
 import { percentagem } from "@/lib/euros";
 
 export interface AnoConcursos { ano: number; valores: number[]; concursos: number }
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const FAIXAS: { nome: string; de: number; ate: number; cor: number }[] = [
   { nome: "Um só concorrente", de: 1, ate: 1, cor: 3 }, { nome: "Dois", de: 2, ate: 2, cor: 5 }, { nome: "Três", de: 3, ate: 3, cor: 4 },
   { nome: "Quatro ou cinco", de: 4, ate: 5, cor: 2 }, { nome: "Seis ou mais", de: 6, ate: 10, cor: 1 },

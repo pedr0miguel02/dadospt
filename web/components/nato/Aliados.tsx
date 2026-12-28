@@ -8,7 +8,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { enderecoBandeira } from "@/lib/bandeirasImagem";
 import { NOMES_NATO } from "@/lib/nato";
 
-const pct = (v: number, ano: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: ano < 2008 ? 1 : 2, maximumFractionDigits: ano < 2008 ? 1 : 2 }), MAX = 7.6, METAS = [[2, "2 %, meta de 2014"], [3.5, "3,5 %, meta para 2035"]] as const, iso = (c: string) => (c === "EL" ? "gr" : c === "UK" ? "gb" : c);
+const pct = (v: number, ano: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: ano < 2008 ? 1 : 2, maximumFractionDigits: ano < 2008 ? 1 : 2 }), MAX = 7.6, METAS = [[2, "2 %, meta de 2014"], [3.5, "3,5 %, meta para 2035"]] as const, iso = (c: string) => (c === "EL" ? "gr" : c === "UK" ? "gb" : c);
 
 export function Aliados({ anos, estimados, pib, fonte }: { anos: number[]; estimados: number[]; pib: Record<string, (number | null)[]>; fonte: React.ReactNode }) {
   const [k, setK] = useState(anos.length - 1), [quem, setQuem] = useState("PT"), [anda, setAnda] = useState(false), [visto, setVisto] = useState(false), caixa = useRef<HTMLDivElement>(null), paises = useMemo(() => Object.keys(pib).filter((c) => c.length === 2), [pib]);

@@ -20,7 +20,7 @@ import "@/components/graficos/graficos.css";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 const TIPOS = Object.keys(TIPOS_CENTRAL) as TipoCentral[];
-const mw = (v: number) => (v >= 1 ? `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} MVA` : `${n0(v * 1000)} kVA`);
+const mw = (v: number) => (v >= 1 ? `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} MVA` : `${n0(v * 1000)} kVA`);
 
 export function Centrais({ d, concelhos, frases }: { d: DadosCentrais; concelhos: { nome: string; ix: number[] }[]; frases: React.ReactNode }) {
   return <div className="cee"><Mapa d={d} /><Rotores d={d} /><PorConcelho d={d} concelhos={concelhos} />{frases}</div>;

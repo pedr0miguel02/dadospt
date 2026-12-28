@@ -47,7 +47,7 @@ export function PorConcelho({ r, nomes, pop, fonte }: { r: DadosEmpresas["regist
   const [q, setQ] = useState("taxa"), t = useMemo(() => Object.entries(r.concelhos).map(([c, [a, b]]) => { const cria = ultimos12(a), diz = ultimos12(b); return { c, nome: nomes[c] ?? c, cria, diz, taxa: pop[c] ? (cria / pop[c]) * 1000 : 0, saldo: cria - diz }; }), [r, nomes, pop]);
   const [sel, setSel] = useState(() => t.reduce((a, b) => (b.cria > a.cria ? b : a)).c), x = t.find((y) => y.c === sel)!, valor = (y: (typeof t)[number]) => (q === "taxa" ? y.taxa : q === "numero" ? y.cria : y.diz ? y.cria / y.diz : y.cria ? 9 : 0), ord = [...t].sort((a, b) => valor(b) - valor(a)), lugar = ord.findIndex((y) => y.c === sel) + 1, serie = r.concelhos[sel], anos = porAno(r.mesesConcelhos, serie[0]), anosD = porAno(r.mesesConcelhos, serie[1]);
   const LIM = q === "taxa" ? [2, 3, 4, 5.5] : q === "numero" ? [20, 60, 150, 500] : [1.5, 2.5, 3.5, 5], f = (v: number) => (q === "taxa" ? num(v, 1) : q === "numero" ? num(v) : num(v, 1)), classe = (c: string) => LIM.filter((l) => valor(t.find((y) => y.c === c)!) >= l).length, periodo = `${nomeMes(r.mesesConcelhos.at(-12)!)} a ${nomeMes(r.mesesConcelhos.at(-1)!)}`;
-  const un = q === "taxa" ? "por 1000 habitantes" : q === "numero" ? "empresas constituídas" : "constituídas por cada dissolvida";
+  const un = q === "taxa" ? "por mil habitantes" : q === "numero" ? "empresas constituídas" : "constituídas por cada dissolvida";
   return (
     <section className="emp-seccao" aria-labelledby="emp-mapa">
       <TituloSeccao id="emp-mapa" fonte={fonte}>

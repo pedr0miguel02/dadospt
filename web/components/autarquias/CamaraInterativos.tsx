@@ -8,12 +8,12 @@ import { useRef } from "react";
 import { indicePonteiro, usePeriodo } from "@/components/GraficosPeriodo";
 
 const eur = (v: number) => (v >= 999_995_000
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} mil M€`
   : v >= 999_950
-    ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} M€`
+    ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} M€`
     : v >= 1e3
-      ? `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`
-      : `${Math.round(v).toLocaleString("pt-PT")} €`);
+      ? `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`
+      : `${Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" })} €`);
 
 export interface SerieImposto { chave: string; rotulo: string; valores: (number | null)[] }
 

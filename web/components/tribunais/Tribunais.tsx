@@ -100,19 +100,19 @@ function Linhas({ anos, s, k, setK }: { anos: number[]; s: Record<Fluxo, number[
 
 const ACOES = [["contrato", "Contratos de trabalho"], ["executivas", "Execuções cíveis"], ["declarativas", "Ações declarativas cíveis"], ["acidentes", "Acidentes de trabalho"]] as const;
 function Duracao({ d }: { d: DadosTribunais }) {
-  const [caixa, W] = useLargura<HTMLDivElement>(1100), u = d.anos.length - 1, [k, setK] = useState(u), fino = W < 640, M = fino ? 0 : 214, A = 280, L = W - M, max = Math.max(...ACOES.flatMap(([a]) => d.duracao[a].map((v) => v ?? 0))) * 1.05, x = (i: number) => (i / u) * (L - 8) + 4, y = (v: number) => A - (v / max) * (A - 6);
+  const [caixa, W] = useLargura<HTMLDivElement>(1100), u = d.anos.length - 1, [k, setK] = useState(u), fino = W < 640, M = fino ? 0 : 214, A = 280, L = W - M, max = Math.max(...ACOES.flatMap(([a]) => d.duracao[a].map((v) => v ?? 0))) * 1.05, E = 44, x = (i: number) => E + (i / u) * (L - E - 5), y = (v: number) => A - (v / max) * (A - 6);
   const fim = ACOES.map(([a, nome]) => ({ a, nome, v: d.duracao[a][k] ?? 0, y: y(d.duracao[a][u] ?? 0) })).sort((p, q) => p.y - q.y); fim.forEach((f, i) => { if (i && f.y - fim[i - 1].y < 36) f.y = fim[i - 1].y + 36; });
   return (
     <section className="parlamento-seccao" aria-labelledby="trb-duracao">
       <TituloSeccao id="trb-duracao">Duração dos processos<Info sobre="a duração"><Ler>Cada linha é um tipo de processo e a altura é a duração média, em anos. São considerados os processos terminados nesse ano e não os pendentes.</Ler>Duração média, em meses, dos processos terminados em cada ano na 1.ª instância, da entrada à conclusão. Uma ação declarativa destina-se a decidir um litígio; uma execução destina-se a fazer cumprir uma decisão ou obrigação, quase sempre o pagamento de uma dívida. Quando são concluídos muitos processos antigos, a média aumenta.</Info></TituloSeccao>
       <div ref={caixa} className="trb-duracao">
         <svg data-denso width={W} height={A + 24} viewBox={`0 0 ${W} ${A + 24}`} role="group" aria-label="Duração média dos processos findos, em meses">
-          {[12, 24, 36, 48, 60, 72, 84].filter((m) => m < max).map((m) => <g key={m} className="trb-grelha"><line x1={0} x2={L} y1={y(m)} y2={y(m)} /><text x={2} y={y(m) - 4}>{m / 12} {m === 12 ? "ano" : "anos"}</text></g>)}
+          {[12, 24, 36, 48, 60, 72, 84].filter((m) => m < max).map((m) => <g key={m} className="trb-grelha"><line x1={E - 4} x2={L} y1={y(m)} y2={y(m)} /><text x={0} y={y(m) + 4}>{m / 12} {m === 12 ? "ano" : "anos"}</text></g>)}
           {ACOES.map(([a]) => <path key={a} className={`trb-d ${a}`} d={`M${d.duracao[a].flatMap((v, i) => (v === null ? [] : [`${x(i).toFixed(1)} ${y(v).toFixed(1)}`])).join("L")}`} />)}
           <line className="trb-cursor" x1={x(k)} x2={x(k)} y1={0} y2={A} />
           {ACOES.map(([a]) => d.duracao[a][k] !== null && <circle key={a} className={`trb-dp ${a}`} cx={x(k)} cy={y(d.duracao[a][k]!)} r={5} />)}
           {!fino && fim.map((f) => <g key={f.a}><text className={`trb-rot ${f.a}`} x={L + 14} y={f.y - 2}>{f.nome}</text><text className="trb-rot2" x={L + 14} y={f.y + 15}>{f.v} meses, em {d.anos[k]}</text></g>)}
-          {d.anos.map((a, i) => <g key={a}><rect className="alvo" x={x(i) - L / u / 2} width={L / u} y={0} height={A} onPointerEnter={() => setK(i)} onClick={() => setK(i)} data-dica={`${a}\n${ACOES.map(([c, n]) => `${n}: ${d.duracao[c][i]} meses`).join("\n")}`} />{(i % (fino ? 10 : 5) === 0 || i === u) && <text className="trb-ano" x={x(i)} y={A + 18} textAnchor={i === 0 ? "start" : i === u ? "end" : "middle"}>{a}</text>}</g>)}
+          {d.anos.map((a, i) => <g key={a}><rect className="alvo" x={x(i) - L / u / 2} width={L / u} y={0} height={A} onPointerEnter={() => setK(i)} onClick={() => setK(i)} data-dica={`${a}\n${ACOES.map(([c, n]) => `${n}: ${d.duracao[c][i]} meses`).join("\n")}`} />{((i % (fino ? 10 : 5) === 0 && (i === u || (u - i) * ((L - E) / u) > 42)) || i === u) && <text className="trb-ano" x={x(i)} y={A + 18} textAnchor={i === 0 ? "start" : i === u ? "end" : "middle"}>{a}</text>}</g>)}
         </svg>
         {fino && <ul>{ACOES.map(([a, nome]) => <li key={a}><i className={a} />{nome}<b>{d.duracao[a][k]} meses</b></li>)}</ul>}
       </div>

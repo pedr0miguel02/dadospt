@@ -11,7 +11,7 @@ import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
 type Medida = "base" | "ganho" | "mulheres" | "mudou";
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }), pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
 const MEDIDAS: Record<Medida, { nome: string; valor: (c: Carreira) => number; texto: (v: number) => string; eixo: number[]; ordem: [string, string] }> = {
   base: { nome: "Salário base", valor: (c) => c.base.at(-1) ?? 0, texto: (v) => `${n0(v)} €`, eixo: [1000, 2000, 3000, 4000, 5000, 6000], ordem: ["salário mais baixo", "salário mais alto"] },
   ganho: { nome: "Com suplementos", valor: (c) => c.ganho.at(-1) ?? 0, texto: (v) => `${n0(v)} €`, eixo: [2000, 4000, 6000, 8000, 10000], ordem: ["salário mais baixo", "salário mais alto"] },

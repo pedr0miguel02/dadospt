@@ -18,7 +18,7 @@ export function dadosEscolas(): DadosEscolas | null {
 export const pontosEscolas = (d: DadosEscolas, n: NivelEscola): PontoEscola[] => d.escolas.flatMap((e) => { const c = e.n[n]?.cte; return c?.some((x) => x[1] !== null && x[2] !== null) ? [[e.id, e.nome, e.c, c] as PontoEscola] : []; });
 export const escolasDoConcelho = (d: DadosEscolas, c: string): Escola[] => d.escolas.filter((e) => e.c === c);
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 
 export function analiseEscolas(d: DadosEscolas, nomeConcelho: (c: string) => string): Achado[] {

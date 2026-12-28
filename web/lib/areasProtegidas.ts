@@ -14,7 +14,7 @@ export function dadosAreas(): DadosComFormas | null {
   return cache;
 }
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }).replace(/\s/g, "\u00a0"), n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }).replace(/\s/g, "\u00a0"), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 });
 
 export function analiseAreas(d: DadosComFormas, nomes: Map<string, { nome: string }>): Achado[] {
   const r: Achado[] = [], c = d.areas.filter((a) => a.regiao === "continente"), soma = (a: Area) => Object.values(a.ardeu).reduce((t, v) => t + v, 0), grandes = c.filter((a) => a.ha! > 5000);

@@ -17,7 +17,7 @@ import { dataCurta, dataLonga } from "@/lib/periodos";
 
 import { MundoPolar } from "./MundoPolar";
 
-const DIA = process.env.NEXT_PUBLIC_DIA ?? "", PAGINA = 8, num = (v: number) => v.toLocaleString("pt-PT");
+const DIA = process.env.NEXT_PUBLIC_DIA ?? "", PAGINA = 8, num = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" });
 const COR: Record<string, string | undefined> = { Y: "#1764f2", A: "#9dc1fb", N: "#f2593d", X: "#8793a8" };
 const NOME: Record<string, string> = { Y: "A favor", N: "Contra", A: "Abstenção", X: "Não votou", S: "Sem votação" }, VOTOU: Record<string, string> = { Y: "votou a favor", N: "votou contra", A: "absteve‑se", X: "não votou" };
 const SEM_BANDEIRA = new Set(["SU", "YU", "CS", "DD", "YD"]);

@@ -7,4 +7,4 @@ export const ATIVIDADES: Record<string, string> = {
   J: "Informação e comunicação", K: "Banca e seguros", L: "Imobiliário", M: "Consultoria e atividades técnicas", N: "Limpeza, segurança e outros serviços de apoio", O: "Administração pública", P: "Educação", Q: "Saúde e apoio social", R: "Artes, espetáculos e desporto", S: "Outros serviços", T: "Trabalho doméstico", U: "Organismos internacionais",
 };
 export const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "min2" });
-export const p = (v: number, c = 0) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;
+export const p = (v: number, c = 0) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;

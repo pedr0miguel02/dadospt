@@ -16,7 +16,7 @@ import type { NomeRecente } from "@/lib/recentesTipos";
 const LISTAS = [{ valor: "maiores", rotulo: "Maior aumento em euros" }, { valor: "vezes", rotulo: "Maior subida em %" }, { valor: "seguidas", rotulo: "Mais vezes alterados" }];
 const DATA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 const dia = (d: string) => DATA.format(new Date(`${d}T12:00:00Z`)).replace(/ de /g, " ").replace(".", "");
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 export const nomeDaEmpresa = (m: number, nomes: NomeRecente[]) => (m >= 0 ? nomes[m][1] : m === -1 ? "Pessoa singular" : m === -3 ? "Fornecedor de outro país, sem NIF português" : "Várias empresas");
 
 function Caminho({ c, nomes, ate }: { c: ContratoAlterado; nomes: NomeRecente[]; ate: string }) {

@@ -5,7 +5,7 @@ import { type Curso, DEPOIS, type Escola, IDADES, NOME_GRAU, nomeEscola, type Po
 import { useLargura } from "@/lib/useLargura";
 import { ComoLer } from "@/components/Info";
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 
 export function Ficha({ curso: c, escola, anos, distrito, area, letivo, pares, aoEscolher }: { curso: Curso; escola: Escola; anos: number[]; distrito?: string; area?: string; letivo: string; pares: PontoCurso[]; aoEscolher: (id: string) => void }) {

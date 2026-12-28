@@ -10,7 +10,7 @@ const H = 260;
 const M = { e: 44, d: 16, t: 18, b: 34 };
 // Os pontos ficam afastados das margens, para os valores não tocarem nos rótulos do eixo
 const DENTRO = 26;
-const fmt = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function CurvaRendimentos({ dias, prazos }: { dias: CurvaDia[]; prazos: string[] }) {
   const todos = dias.flatMap((d) => d.valores).filter((v): v is number => v !== null);

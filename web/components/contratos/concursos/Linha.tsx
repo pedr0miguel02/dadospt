@@ -9,8 +9,8 @@ import { euros } from "@/lib/euros";
 const MES = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", month: "short" });
 const LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const data = (d: string) => new Date(`${d}T12:00:00Z`);
-export const preco = (v: number) => (v < 1_000_000 ? `${v.toLocaleString("pt-PT", { maximumFractionDigits: v % 1 ? 2 : 0 })} €` : euros(v));
-const inteiro = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+export const preco = (v: number) => (v < 1_000_000 ? `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v % 1 ? 2 : 0 })} €` : euros(v));
+const inteiro = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 let lotes: Promise<Record<string, Lote[]>> | null = null;
 const lerLotes = () => (lotes ??= fetch("/dados/contratos/concursos-lotes.json").then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => { lotes = null; return {}; }));
 const CORES_FATOR = [1, 2, 5, 6, 0];
@@ -43,7 +43,7 @@ export function Linha({ c, hoje, esconder }: { c: Concurso; hoje: string; escond
         <div className="co-ficha">
           <dl>
             <div><dt>Propostas até</dt><dd>{LONGO.format(data(c.l))}</dd></div>
-            <div><dt>Anunciado a</dt><dd>{LONGO.format(data(c.p)).replace(/^[^,]+, /, "")}, com {diasAte(c.p, c.l).toLocaleString("pt-PT")} dias para responder</dd></div>
+            <div><dt>Anunciado a</dt><dd>{LONGO.format(data(c.p)).replace(/^[^,]+, /, "")}, com {diasAte(c.p, c.l).toLocaleString("pt-PT", { useGrouping: "always" })} dias para responder</dd></div>
             <div><dt>Preço base</dt><dd>{c.v === null ? "O anúncio não o indica" : `${inteiro(c.v)}, sem IVA`}</dd></div>
             <div><dt>Procedimento</dt><dd>{c.m}{c.u ? " urgente" : ""}{c.q ? ", para um acordo-quadro" : ""}</dd></div>
             {c.c.length > 0 && <div><dt>Objeto (CPV)</dt><dd>{c.c.map(([k, d]) => <span key={k} className="co-cpv">{d} <small>{k}</small></span>)}</dd></div>}
@@ -53,16 +53,16 @@ export function Linha({ c, hoje, esconder }: { c: Concurso; hoje: string; escond
           {c.k.length > 0 && (
             <div className="co-criterio">
               <p>{c.k.length === 1 ? (c.k[0][0] === "Preço" ? "É escolhida a proposta com o preço mais baixo, que é o único critério." : `Critério para escolher a proposta: ${c.k[0][0].toLowerCase()}.`) : pesos ? "Peso de cada critério na escolha da proposta" : `Critérios para escolher a proposta: ${c.k.map((k) => k[0].toLowerCase()).join(", ").replace(/, ([^,]*)$/, " e $1")}. O peso muda de lote para lote.`}</p>
-              {pesos && <div className="co-pesos">{c.k.map(([f, p], i) => <span key={f} className={`gc-${CORES_FATOR[i] ?? 0}`} style={{ flexGrow: p! }}><i /><b>{p!.toLocaleString("pt-PT")} %</b><small>{f}</small></span>)}</div>}
+              {pesos && <div className="co-pesos">{c.k.map(([f, p], i) => <span key={f} className={`gc-${CORES_FATOR[i] ?? 0}`} style={{ flexGrow: p! }}><i /><b>{p!.toLocaleString("pt-PT", { useGrouping: "always" })} %</b><small>{f}</small></span>)}</div>}
             </div>
           )}
           {c.nl > 0 && (
             <div className="co-lotes">
-              <p><b>{c.nl.toLocaleString("pt-PT")} {c.nl === 1 ? "lote" : "lotes"}</b></p>
+              <p><b>{c.nl.toLocaleString("pt-PT", { useGrouping: "always" })} {c.nl === 1 ? "lote" : "lotes"}</b></p>
               {ls && ls.length > 0 && (
                 <ol>{ls.slice(0, todos ? undefined : 8).map(([num, nome, v]) => <li key={num}><span>{num}</span><span>{nome || `Lote ${num}`}</span><b>{v === null ? "" : inteiro(v)}</b></li>)}</ol>
               )}
-              {ls && ls.length > 8 && !todos && <button type="button" className="co-mais-lotes" onClick={() => setTodos(true)}>Ver os {ls.length.toLocaleString("pt-PT")} lotes</button>}
+              {ls && ls.length > 8 && !todos && <button type="button" className="co-mais-lotes" onClick={() => setTodos(true)}>Ver os {ls.length.toLocaleString("pt-PT", { useGrouping: "always" })} lotes</button>}
             </div>
           )}
           <p className="co-ligacoes">

@@ -70,6 +70,45 @@ def _int(v) -> int:
 
 # --- Decretos e Presidente da República -----------------------------------------------------------
 
+def _nome_da_lei(lei: dict) -> str:
+    # A letra vem à parte («19» e «B»): as leis publicadas em suplemento no mesmo dia repetem o número
+    return f"{lei.get('Tipo')} n.º {lei.get('Numero')}{'-' + lei['Numero2'] if lei.get('Numero2') else ''}/{lei.get('AnoCivil')}"
+
+
+def _ligar_leis(res: list[dict], leis: list[dict]) -> None:
+    """Leis publicadas: a lei que partilha iniciativas com o decreto, publicada depois da promulgação,
+    com o título mais parecido (uma iniciativa pode dar origem a mais de um decreto)."""
+    nomes = {r["lei"]["nome"] for r in res if r.get("lei")}
+    usadas = {lei.get("Id") for lei in leis if _nome_da_lei(lei) in nomes}
+    for r in sorted(res, key=lambda r: (r["decisao"] is None, r["data"] or r["envio"] or r["publicado"])):
+        if r["decisao"] == "veto" or r.get("lei"):
+            continue
+        desde = r["data"] or r["envio"] or r["publicado"]
+        ids = {i["id"] for i in r["iniciativas"]}
+        candidatas = []
+        for lei in leis:
+            if lei.get("Id") in usadas or not ids & {str(i.get("IniId")) for i in lei.get("Iniciativas") or []}:
+                continue
+            pub = min((d for d in (_data(p.get("pubdt")) for p in lei.get("Publicacao") or []) if d), default=None)
+            if not pub or pub < desde:
+                continue
+            a, b = _palavras(r["titulo"]), _palavras(lei.get("Titulo") or "")
+            semelhanca = len(a & b) / max(1, len(a | b))
+            candidatas.append((-semelhanca, pub, lei))
+        if candidatas:
+            _, pub, lei = min(candidatas, key=lambda c: (c[0], c[1]))
+            usadas.add(lei.get("Id"))
+            url = next((p.get("URLDiario") for p in lei.get("Publicacao") or [] if p.get("URLDiario")), None)
+            r["lei"] = {
+                "nome": _nome_da_lei(lei),
+                "publicada": pub,
+                "url": re.sub(r"^http://", "https://", url) if url else None,
+            }
+            if r["decisao"] is None:
+                # A lei foi publicada, logo o decreto foi promulgado, mas a AR não registou a data
+                r["decisao"] = "promulgacao"
+
+
 def decretos(diplomas: list[dict], iniciativas: list[dict]) -> list[dict]:
     """Os decretos da Assembleia (um por número) e o que o Presidente da República decidiu.
 
@@ -116,37 +155,7 @@ def decretos(diplomas: list[dict], iniciativas: list[dict]) -> list[dict]:
             else:
                 r["decisao"] = "promulgacao"
         res.append(r)
-    # Leis publicadas: a lei que partilha iniciativas com o decreto, publicada depois da promulgação,
-    # com o título mais parecido (uma iniciativa pode dar origem a mais de um decreto)
-    usadas: set[str] = set()
-    for r in sorted(res, key=lambda r: (r["decisao"] is None, r["data"] or r["envio"] or r["publicado"])):
-        if r["decisao"] == "veto":
-            continue
-        desde = r["data"] or r["envio"] or r["publicado"]
-        ids = {i["id"] for i in r["iniciativas"]}
-        candidatas = []
-        for lei in leis:
-            if lei.get("Id") in usadas or not ids & {str(i.get("IniId")) for i in lei.get("Iniciativas") or []}:
-                continue
-            pub = min((d for d in (_data(p.get("pubdt")) for p in lei.get("Publicacao") or []) if d), default=None)
-            if not pub or pub < desde:
-                continue
-            a, b = _palavras(r["titulo"]), _palavras(lei.get("Titulo") or "")
-            semelhanca = len(a & b) / max(1, len(a | b))
-            candidatas.append((-semelhanca, pub, lei))
-        if candidatas:
-            _, pub, lei = min(candidatas, key=lambda c: (c[0], c[1]))
-            usadas.add(lei.get("Id"))
-            url = next((p.get("URLDiario") for p in lei.get("Publicacao") or [] if p.get("URLDiario")), None)
-            r["lei"] = {
-                # A letra vem à parte («19» e «B»): as leis publicadas em suplemento no mesmo dia repetem o número
-                "nome": f"{lei.get('Tipo')} n.º {lei.get('Numero')}{'-' + lei['Numero2'] if lei.get('Numero2') else ''}/{lei.get('AnoCivil')}",
-                "publicada": pub,
-                "url": re.sub(r"^http://", "https://", url) if url else None,
-            }
-            if r["decisao"] is None:
-                # A lei foi publicada, logo o decreto foi promulgado, mas a AR não registou a data
-                r["decisao"] = "promulgacao"
+    _ligar_leis(res, leis)
     # Depois de um veto: o decreto seguinte com as mesmas iniciativas
     por_ini: dict[str, list[dict]] = defaultdict(list)
     for r in res:
@@ -161,6 +170,22 @@ def decretos(diplomas: list[dict], iniciativas: list[dict]) -> list[dict]:
                 melhor = min(seguintes, key=lambda s: (s["publicado"], -len(a & _palavras(s["titulo"])) / max(1, len(a | _palavras(s["titulo"])))))
                 r["nova_versao"] = melhor["numero"]
     res.sort(key=lambda r: -r["numero"])
+    return res
+
+
+def juntar_decretos(antes: list[dict], diplomas: list[dict], iniciativas: list[dict], conhecidas: list[dict]) -> list[dict]:
+    """Os decretos com as iniciativas lidas agora e os das que o ficheiro deixou de trazer (ver parlamento.juntar_anteriores).
+
+    Os destes ficam como estavam; um decreto novo de uma delas entra sem envio nem decisão, que só vêm nas iniciativas. Em
+    qualquer dos casos, a lei publicada mostra que o decreto foi promulgado."""
+    lidas = {str(i.get("IniId")) for i in iniciativas}
+    sem_fases = [{"IniId": i["id"], "IniDescTipo": i["tipo"], "IniNr": i["nr"], "IniEventos": []} for i in conhecidas if i["id"] not in lidas]
+    todos: dict[int, dict] = {}
+    for lista in (decretos(diplomas, iniciativas), antes, decretos(diplomas, sem_fases)):
+        for r in lista:
+            todos.setdefault(r["numero"], r)
+    res = sorted(todos.values(), key=lambda r: -r["numero"])
+    _ligar_leis(res, [x for x in diplomas if x.get("Tp") in ("L", "O")])
     return res
 
 
@@ -362,7 +387,7 @@ def _descarregar(cliente: Cliente, chave: str, sigla: str):
 
 
 def atualizar(cliente: Cliente, iniciativas: list[dict], sigla: str, deputados: list[dict], agora: datetime, pasta: Path,
-              gravar, areas_de: dict[str, str] | None = None) -> None:
+              gravar, areas_de: dict[str, str] | None = None, conhecidas: list[dict] | None = None) -> None:
     """Grava presidente.json, perfil.json e escrutinio.json. Cada parte é independente: se uma fonte
     falhar, fica a versão anterior desse ficheiro."""
     hoje = agora.date()
@@ -379,7 +404,10 @@ def atualizar(cliente: Cliente, iniciativas: list[dict], sigla: str, deputados: 
         print(f"Parlamento ({nome}): atualizado.")
 
     def presidente():
-        lista = decretos(_descarregar(cliente, "diplomas", sigla), iniciativas)
+        diplomas = _descarregar(cliente, "diplomas", sigla)
+        antigo = pasta / "presidente.json"
+        antes = json.loads(antigo.read_text(encoding="utf-8")) if antigo.exists() else {}
+        lista = juntar_decretos(antes.get("decretos", []) if antes.get("legislatura") == sigla else [], diplomas, iniciativas, conhecidas or [])
         if len([d for d in lista if d["decisao"]]) < 1:
             raise ValueError("sem decisões nos decretos")
         return {"decretos": lista, "url": PAGINAS_EXTRA["diplomas"][0]}

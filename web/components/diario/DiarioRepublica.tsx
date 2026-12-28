@@ -86,7 +86,7 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
         <PainelFiltros
           rotulo="Filtrar os atos" escolhidos={escolhidos} aoLimpar={limpar}
           procura={<CampoProcura rotulo="Procurar no sumário" valor={f.q} exemplo="IRS, rendas, escolas…" aoMudar={(q) => mudar({ q })} />}
-          conta={<b>{visiveis.length.toLocaleString("pt-PT")} {visiveis.length === 1 ? "ato" : "atos"}</b>}
+          conta={<b>{visiveis.length.toLocaleString("pt-PT", { useGrouping: "always" })} {visiveis.length === 1 ? "ato" : "atos"}</b>}
         >
           <CampoEscolha rotulo="Tipo de ato" valor={f.ato} opcoes={[{ valor: "", rotulo: "Todos" }, ...grupos.filter((g) => g.n > 0).map((g) => ({ valor: g.id, rotulo: g.nome, quantos: g.n }))]} aoMudar={setFiltro} />
           <CampoEscolha rotulo="Entidade" valor={f.emissor} opcoes={[{ valor: "", rotulo: "Todos" }, ...emissores.map(([e, n]) => ({ valor: e, rotulo: e, quantos: n }))]} aoMudar={(emissor) => mudar({ emissor })} />

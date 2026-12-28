@@ -12,7 +12,7 @@ import { euros, percentagem } from "./euros";
 
 export interface Achado { destaque: string; texto: string }
 
-const ordinal = (n: number, f = false) => `${n.toLocaleString("pt-PT")}.${f ? "ª" : "º"}`;
+const ordinal = (n: number, f = false) => `${n.toLocaleString("pt-PT", { useGrouping: "always" })}.${f ? "ª" : "º"}`;
 const minuscula = (t: string) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 
 /** Há quantos anos seguidos (até ao último) a série só sobe (1) ou só desce (−1). */

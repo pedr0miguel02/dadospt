@@ -30,7 +30,7 @@ import { euros, percentagem } from "@/lib/euros";
 import { nomeComprido } from "@/lib/texto";
 import { DISTRITOS, type Concelho } from "@/lib/territorio";
 
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 
 /** "↑ 8 % do que em 2024" (a variação entre os dois últimos anos com valor). */
 function Face({ agora, antes, ano }: { agora: number | null; antes: number | null; ano: string }) {

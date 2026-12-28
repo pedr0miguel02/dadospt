@@ -49,7 +49,7 @@ export function dadosAgua() {
 }
 
 export function analiseAgua(d: NonNullable<ReturnType<typeof dadosAgua>>, nome: (m: string) => string): Achado[] {
-  const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), e2 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), out: Achado[] = [], u = d.anos.length - 1, B = d.ficheiro.balanco;
+  const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 }), n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), e2 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 }), out: Achado[] = [], u = d.anos.length - 1, B = d.ficheiro.balanco;
   const t = Object.entries(d.concelhos).flatMap(([k, x]) => { const l = RAMOS.map((r) => x.p[r.id]?.[u] ?? null); return l.every((v) => v !== null) ? [[k, l.reduce((s: number, v) => s + v!, 0)] as const] : []; }).sort((a, b) => b[1] - a[1]);
   out.push({ destaque: `${n0(t[0][1])} €`, texto: `Custo anual da água, do saneamento e dos resíduos para uma família **${deLugar(nome(t[0][0]))}** com um consumo de 120 m³, em ${d.anos[u]}: o valor mais alto de ${t.length} concelhos. O mais baixo foi o ${deLugar(nome(t.at(-1)![0]))}, ${n0(t.at(-1)![1])} €.` });
   out.push({ destaque: `${n0(B.fugas / 1e6)} hm³`, texto: `de água perdida em **fugas** nas redes do continente em ${d.anos[u]}, em ${n0(B.entrada / 1e6)} hm³ que entraram na rede.` });

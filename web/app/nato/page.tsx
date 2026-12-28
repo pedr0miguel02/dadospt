@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/nato" },
 };
 
-const n = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c });
+const n = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c });
 
 export default function Nato() {
   const d = dadosNato(), tudo = defesaDesde1971(), mapa = mapaNato(), fim = d.anos.length - 1, ano = d.anos[fim];
@@ -60,7 +60,7 @@ export default function Nato() {
           ["Lema", <>«Animus in consulendo liber», do latim: na discussão, espírito livre</>],
         ]}>A NATO reúne 32 países da Europa e da América do Norte. As decisões exigem o acordo de todos.</Ficha>
         <Casa id="sede" titulo="A sede, em Bruxelas" sede={SEDE_NATO} texto="O edifício tem oito alas entrelaçadas, que simbolizam a união."
-          factos={[["Mudança", "2018, no edifício atual"], ["Em Bruxelas desde", "1967; antes, Londres e Paris"], ["Trabalhadores", "Cerca de 4000 pessoas"], ["Reuniões", "Cerca de 6000 por ano"]]}
+          factos={[["Mudança", "2018, no edifício atual"], ["Em Bruxelas desde", "1967; antes, Londres e Paris"], ["Trabalhadores", "Cerca de 4 000 pessoas"], ["Reuniões", "Cerca de 6 000 por ano"]]}
           fonte={<>Fontes: <a href="https://www.nato.int/en/about-us/organization">NATO</a> e <a href="https://datastore.brussels/">Paradigm, UrbIS</a> (CC0), o modelo oficial da cidade, de que o Lusómetro fez a maquete. O telhado é desenhado, porque a fotografia aérea oficial está desfocada por motivos de segurança</>} />
       </div>
     </Pagina>

@@ -33,7 +33,7 @@ export default async function ComercioComOMundo() {
         </div>
         <Comercio anos={d.anos} total={d.total} familias={d.familias} paises={d.paises} fonte={eurostat}>
           <h1 id="vc-titulo">Comércio internacional de bens</h1>
-          <p className="vc-intro">Cada barra é um produto e a largura é proporcional ao valor. Passe o rato ou toque para ver os detalhes.<Info sobre="o que conta">Inclui todos os bens que atravessam a fronteira, a preços de cada ano. Não inclui os serviços. As exportações incluem {Math.round(d.bordo).toLocaleString("pt-PT")} milhões de euros de combustível e mantimentos para navios e aviões estrangeiros.</Info></p>
+          <p className="vc-intro">Cada barra é um produto e a largura é proporcional ao valor. Passe o rato ou toque para ver os detalhes.<Info sobre="o que conta">Inclui todos os bens que atravessam a fronteira, a preços de cada ano. Não inclui os serviços. As exportações incluem {Math.round(d.bordo).toLocaleString("pt-PT", { useGrouping: "always" })} milhões de euros de combustível e mantimentos para navios e aviões estrangeiros.</Info></p>
         </Comercio>
         <Balanca anos={d.anos} total={d.total} fonte={eurostat} />
         <Concelhos ano={d.anoConcelhos} concelhos={d.concelhos} produtos={d.produtos} nomes={nomes} situado={d.situado} fonte={<>Fonte: INE, <a href="https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&indOcorrCod=0012347&contexto=bd&selTab=tab2">Estatísticas do comércio internacional de bens</a>, {d.anoConcelhos}</>} />

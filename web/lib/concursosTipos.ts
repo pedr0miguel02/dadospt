@@ -36,6 +36,6 @@ export const TIPOS: { chave: string; nome: string; plural: string; cor: number }
 ];
 export const tipoDe = (t: string) => TIPOS.find((x) => x.chave === t) ?? TIPOS[4];
 export const diasAte = (hoje: string, d: string) => Math.round((Date.parse(`${d}T12:00:00Z`) - Date.parse(`${hoje}T12:00:00Z`)) / 86_400_000);
-export const faltam = (n: number) => (n === 0 ? "Termina hoje" : n === 1 ? "Termina amanhã" : `Faltam ${n.toLocaleString("pt-PT")} dias`);
+export const faltam = (n: number) => (n === 0 ? "Termina hoje" : n === 1 ? "Termina amanhã" : `Faltam ${n.toLocaleString("pt-PT", { useGrouping: "always" })} dias`);
 /** O dia de hoje em Portugal continental, «2026-12-22». */
 export const hojeLisboa = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());

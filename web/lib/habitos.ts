@@ -35,4 +35,4 @@ export const HABITOS: InfoHabito[] = [
 ];
 /** A soma das respostas que resumem o hábito; sem valor se faltar alguma. */
 export const chaveDe = (h: Habito, i: InfoHabito, s: Sexo, e: Escola, k: number): number | null => { const l = i.chave.map((c) => h.v[s][e][k]?.[c] ?? null); return l.some((v) => v === null) ? null : l.reduce<number>((a, b) => a + b!, 0); };
-export const f1 = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0%`;
+export const f1 = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0%`;

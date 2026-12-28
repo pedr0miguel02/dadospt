@@ -46,7 +46,7 @@ export function dadosChefes(): DadosChefes | null {
 }
 
 export function analiseChefes(d: DadosChefes): Achado[] {
-  const n = (v: number) => v.toLocaleString("pt-PT"), [p1, p2] = d.pessoas, r = (id: Regime) => d.regimes.find((x) => x.id === id)!, rep = r("republica"), dem = r("democracia"), a: Achado[] = [];
+  const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }), [p1, p2] = d.pessoas, r = (id: Regime) => d.regimes.find((x) => x.id === id)!, rep = r("republica"), dem = r("democracia"), a: Achado[] = [];
   const vezes = [...d.pessoas].sort((x, y) => y.vezes - x.vezes || y.dias - x.dias), max = vezes.filter((x) => x.vezes === vezes[0].vezes);
   const completos = d.mandatos.filter((x) => x.fim && !x.mes && x.curto !== "Junta"), breve = [...completos].sort((x, y) => diasEntre(x.inicio, x.fim!) - diasEntre(y.inicio, y.fim!))[0], anoRep = new Map<number, number>();
   for (const x of d.mandatos) if (x.regime === "republica" && x.curto !== "Junta") { const y = Number(x.inicio.slice(0, 4)); anoRep.set(y, (anoRep.get(y) ?? 0) + 1); }

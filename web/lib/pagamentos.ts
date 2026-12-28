@@ -7,7 +7,7 @@ export interface DadosPagamentos { lido: string; fonte: string; url: string; mes
 
 export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\u00a0| /g, "\u202f");
 export const eur = (v: number, c = 2) => `${num(v, c)}\u00a0€`;
-export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;
+export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;
 export const nomeMes = (m: string) => `${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}`;
 export const diasDoMes = (m: string) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate();
 /** Quantidades em palavras: 279 158 milhares passam a «279,2 milhões». */

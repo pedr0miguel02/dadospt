@@ -10,7 +10,7 @@ export const SETORES: Record<Setor, { nome: string; curto: string; cor: string }
 export interface Familia { id: string; nome: string; setor: Setor; exp: number[]; imp: number[]; paraOnde: [string, number][]; deOnde: [string, number][] }
 export interface PaisComercio { nome: string; exp: number[]; imp: number[]; topExp: string[]; topImp: string[] }
 export interface ConcelhoComercio { exp: number; imp: number; fam: [string, number][] }
-export const milhoes = (v: number, casas = v < 10 ? 1 : 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: casas });
+export const milhoes = (v: number, casas = v < 10 ? 1 : 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 0, maximumFractionDigits: casas });
 /** 4565 → «4565 milhões de euros»; 0,4 → «400 mil euros». */
-export const euros = (v: number) => (v >= 1 ? `${milhoes(v)} ${v < 1.95 && v >= 0.95 ? "milhão" : "milhões"} de euros` : `${Math.round(v * 1000).toLocaleString("pt-PT")} mil euros`);
-export const curtos = (v: number) => (v >= 1 ? `${milhoes(v)} M€` : `${Math.round(v * 1000).toLocaleString("pt-PT")} mil €`);
+export const euros = (v: number) => (v >= 1 ? `${milhoes(v)} ${v < 1.95 && v >= 0.95 ? "milhão" : "milhões"} de euros` : `${Math.round(v * 1000).toLocaleString("pt-PT", { useGrouping: "always" })} mil euros`);
+export const curtos = (v: number) => (v >= 1 ? `${milhoes(v)} M€` : `${Math.round(v * 1000).toLocaleString("pt-PT", { useGrouping: "always" })} mil €`);

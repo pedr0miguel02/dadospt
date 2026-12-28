@@ -8,11 +8,11 @@ import { dataLonga } from "@/lib/periodos";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 const eur = (v: number) => (v >= 1e9
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })}\u00a0mil\u00a0M€`
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })}\u00a0mil\u00a0M€`
   : v >= 1e6
-  ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} M€`
-  : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`);
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
+  ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} M€`
+  : `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`);
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 
 function Linha({ nome, aprovado, pago, contagem, max }: { nome: string; aprovado: number; pago: number; contagem: string; max: number }) {
   return (

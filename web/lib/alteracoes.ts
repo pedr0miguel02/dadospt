@@ -46,7 +46,7 @@ export async function trimestreAlteracoes(t: string): Promise<PacoteAlteracoes> 
   };
 }
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 export function analiseAlteracoes(d: ResumoAlteracoes): Achado[] {
   const x = d.doze;
   const r: Achado[] = [];

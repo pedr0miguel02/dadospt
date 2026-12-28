@@ -27,7 +27,7 @@ const TEXTOS = { placeholder: "Todos os concelhos", abrir: "Abrir a lista de con
 const SEMANA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "short" });
 const LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
 const data = (d: string) => new Date(`${d}T12:00:00Z`);
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const limpar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const PASSO = 20;
 const MINIMOS: [string, string][] = [["20", "20 mil € ou mais"], ["75", "75 mil € ou mais"], ["250", "250 mil € ou mais"], ["1000", "1 M€ ou mais"], ["5000", "5 M€ ou mais"]];

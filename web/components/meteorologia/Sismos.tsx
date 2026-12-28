@@ -15,10 +15,10 @@ import type { Sismo } from "@/lib/meteorologia";
 const DATA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 const DATA_CURTA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short" });
 const HORA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", hour: "2-digit", minute: "2-digit" });
-const mag = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const mag = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const quando = (h: string) => { const d = new Date(`${h}Z`); return `${DATA.format(d)}, ${HORA.format(d)} UTC`; };
 const onde = (s: Sismo) => s.local ?? s.regiao.replace(/\s+/g, " ");
-const grau = (v: number) => Math.abs(v).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const grau = (v: number) => Math.abs(v).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const coordenadas = (s: Sismo) =>
   s.lat !== null && s.lon !== null ? `${grau(s.lat)}° ${s.lat >= 0 ? "N" : "S"}, ${grau(s.lon)}° ${s.lon < 0 ? "O" : "E"}` : null;
 const reduzido = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -94,7 +94,7 @@ export function Sismos({ sismos }: { sismos: Sismo[] }) {
           onMudar={(v) => { setArea(v); setFixo(null); setSobre(null); setVoo(null); }}
         />
         <dl className="sm-numeros">
-          <div><dt>Sismos em {dias} dias</dt><dd>{lista.length.toLocaleString("pt-PT")}</dd></div>
+          <div><dt>Sismos em {dias} dias</dt><dd>{lista.length.toLocaleString("pt-PT", { useGrouping: "always" })}</dd></div>
           <div><dt>Sentidos pela população</dt><dd>{sentidos.length}</dd></div>
           {maior && <div><dt>Maior magnitude</dt><dd>{mag(maior.magnitude)}<small>{onde(maior)}, {DATA_CURTA.format(new Date(`${maior.hora}Z`)).replace(".", "")}</small></dd></div>}
         </dl>

@@ -11,7 +11,7 @@ export const FONTES_MERCADO: { id: FonteMercado; nome: string; cor: string; reno
   { id: "carvao", nome: "Carvão", cor: "var(--elt-carvao)", renovavel: false }, { id: "outra", nome: "Outra térmica", cor: "var(--elt-petroleo)", renovavel: false }, { id: "baterias", nome: "Baterias", cor: "var(--elt-nuclear)", renovavel: false }, { id: "importacao", nome: "Importação", cor: "var(--elt-outros)", renovavel: false },
 ];
 /** De €/MWh para cêntimos por kWh. */
-export const cent = (v: number, c = 1) => (v / 10).toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c });
+export const cent = (v: number, c = 1) => (v / 10).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c });
 /** O quarto de hora número 57 é às 14h15. */
 export const horaDe = (q: number) => `${Math.floor(q / 4) % 24}h${String((q % 4) * 15).padStart(2, "0")}`;
 /** Nos domingos em que a hora muda, os quartos de hora depois da mudança andam uma hora para a frente (março) ou para trás (outubro). */

@@ -18,7 +18,7 @@ import { type CrimeNoConcelho, type CrimeNoMapa, CRIMES, type Nacionais, nomeCri
 import { classesMapa } from "@/lib/escalaMapa";
 import { emLugar } from "@/lib/lugares";
 
-const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const variacao = (a: number | null, b: number | null) => (a && b !== null && a >= 10 ? `${b >= a ? "+" : "−"}${n0(Math.abs(((b - a) / a) * 100))} %` : "");
 
 export function Crime({ anos, inicial, pais, nacionais, nomes, primeiro, frases }: { anos: number[]; inicial: CrimeNoMapa; pais: CrimeNoConcelho; nacionais: Nacionais; nomes: [string, string][]; primeiro: { codigo: string; dados: CrimeNoConcelho }; frases: React.ReactNode }) {

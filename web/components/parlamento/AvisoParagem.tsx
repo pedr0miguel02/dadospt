@@ -1,7 +1,8 @@
 /**
  * Aviso para as páginas com os dados abertos da Assembleia da República. Cada página diz que dados mostra; o aviso só
  * aparece com os que não são lidos há três dias ou mais (a página da Assembleia que lista os ficheiros não responde aos
- * nossos pedidos), e diz de que dia são. Desaparece sozinho na primeira compilação depois de uma leitura com sucesso.
+ * pedidos automáticos), e diz de que dia são. Desaparece sozinho na primeira compilação depois de uma leitura com sucesso.
+ * Outro aviso diz quando o ficheiro das iniciativas só traz as da sessão legislativa em curso.
  */
 import { dadosAgendaAR, dadosComissoesAR } from "@/lib/agendaAR";
 import { ultimaRecolha } from "@/lib/dados";
@@ -35,7 +36,26 @@ export function paragemDaAssembleia(partes: ParteAR[]): { nomes: string[]; lido:
   return { nomes: paradas.flatMap((p) => p.nomes), lido: paradas.map((p) => p.lido).sort()[0] };
 }
 
+const extenso = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-PT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+
+/** O ficheiro das iniciativas só traz as da sessão legislativa em curso: as outras têm os dados do último dia em que ele as trouxe. */
+function AvisoSessoesAnteriores() {
+  const d = dadosParlamento();
+  const sessao = d?.legislatura.sessoes.at(-1);
+  if (!d?.anteriores || !sessao) return null;
+  return (
+    <p className="aviso-paragem" role="note">
+      <strong>{d.anteriores.quantas.toLocaleString("pt-PT", { useGrouping: "always" })} iniciativas com dados de {extenso(d.anteriores.ate)}.</strong> Desde então, o ficheiro de dados abertos da Assembleia da
+      República só inclui as iniciativas da {sessao.numero}.ª sessão legislativa, que começou a {extenso(sessao.inicio)}. Das anteriores, faltam as votações e as decisões posteriores a essa atualização.
+    </p>
+  );
+}
+
 export function AvisoParagem({ partes }: { partes: ParteAR[] }) {
+  return <>{(partes.includes("votacoes") || partes.includes("decretos")) && <AvisoSessoesAnteriores />}<AvisoFicheiros partes={partes} /></>;
+}
+
+function AvisoFicheiros({ partes }: { partes: ParteAR[] }) {
   const p = paragemDaAssembleia(partes);
   if (!p) return null;
   const dia = new Date(p.lido).toLocaleDateString("pt-PT", { timeZone: "Europe/Lisbon", day: "numeric", month: "long", year: "numeric" });

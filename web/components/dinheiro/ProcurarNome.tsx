@@ -52,8 +52,8 @@ export function ProcurarNome({ ficheiro, exemplo, unidade, nomes, principal, sug
       <div className="fl"><CampoProcura rotulo="Procurar" valor={texto} exemplo={exemplo} aoMudar={(t) => { setTexto(t); setQuantas(12); }} /></div>
       <p className="din-conta" aria-live="polite">
         {lista === "erro" ? "Não foi possível abrir a lista. Atualize a página." : !ok ? "A carregar a lista…"
-          : adiado.trim() ? <><b>{achadas.length.toLocaleString("pt-PT")}</b> com este nome, {euros(achadas.reduce((s, l) => s + l[1], 0))} no total</>
-            : <><b>{ok.linhas.length.toLocaleString("pt-PT")}</b> entidades com {euros(ok.minimo)} ou mais em {ok.ano}</>}
+          : adiado.trim() ? <><b>{achadas.length.toLocaleString("pt-PT", { useGrouping: "always" })}</b> com este nome, {euros(achadas.reduce((s, l) => s + l[1], 0))} no total</>
+            : <><b>{ok.linhas.length.toLocaleString("pt-PT", { useGrouping: "always" })}</b> entidades com {euros(ok.minimo)} ou mais em {ok.ano}</>}
       </p>
       {!mostrar && <ul className="din-sugestoes" aria-label="Experimentar">{sugestoes!.map((q) => <li key={q}><button type="button" onClick={() => setTexto(q)}>{q}</button></li>)}</ul>}
       {ok && mostrar && (
@@ -61,11 +61,11 @@ export function ProcurarNome({ ficheiro, exemplo, unidade, nomes, principal, sug
           {achadas.slice(0, quantas).map((l, i) => {
             const de = ok.de[l[3]] ?? "";
             return (
-              <li key={`${l[0]}-${i}`} data-dica={`${l[0]}: ${Math.round(l[1]).toLocaleString("pt-PT")} €`}>
+              <li key={`${l[0]}-${i}`} data-dica={`${l[0]}: ${Math.round(l[1]).toLocaleString("pt-PT", { useGrouping: "always" })} €`}>
                 <span className="din-nome">{l[0]}</span>
                 <b>{euros(l[1])}</b>
                 <i aria-hidden="true"><i style={{ width: `${(l[1] / max) * 100}%` }} /></i>
-                <small>{l[2].toLocaleString("pt-PT")} {l[2] === 1 ? unidade[0] : unidade[1]}{de && `. ${principal}: ${nomes?.[de] ?? de}`}</small>
+                <small>{l[2].toLocaleString("pt-PT", { useGrouping: "always" })} {l[2] === 1 ? unidade[0] : unidade[1]}{de && `. ${principal}: ${nomes?.[de] ?? de}`}</small>
               </li>
             );
           })}

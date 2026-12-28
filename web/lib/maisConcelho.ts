@@ -71,11 +71,11 @@ export function outrosDados(codigo: string): Cartao[] {
   if (comb) {
     // Só os preços comunicados nos últimos trinta dias, como na página dos combustíveis
     const desde = new Date(Date.parse(comb.atualizado) - 30 * 864e5).toISOString().slice(0, 10), postos = comb.postos.filter((p) => p.c === codigo), barato = (k: string) => postos.filter((p) => p.p[k] && p.p[k][1].slice(0, 10) >= desde).sort((x, y) => x.p[k][0] - y.p[k][0])[0];
-    const g = barato("gasoleo"), q = barato("gasolina95"), e3 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const g = barato("gasoleo"), q = barato("gasolina95"), e3 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
     if (g && q) out.push({ tema: "combustiveis", nome: "Combustíveis", valor: `${e3(g.p.gasoleo[0])}\u00a0€`, unidade: "por litro, gasóleo simples mais barato", texto: `A gasolina simples 95 mais barata custa ${e3(q.p.gasolina95[0])}\u00a0€ por litro. ${postos.length === 1 ? "Há 1 posto" : `Há ${n0(postos.length)} postos`} no concelho. Preços lidos a ${dataLonga(comb.atualizado.slice(0, 10))}.`, href: "/combustiveis", fonte: "DGEG" });
   }
   const p = areas?.concelhos.find((x) => x[0] === codigo), nomes = areas?.areas.filter((x) => x.concelhos.includes(codigo)).sort((x, y) => (y.ha ?? 0) - (x.ha ?? 0)).map((x) => `${x.tipo.startsWith("Parque") || x.tipo.startsWith("Reserva") ? `${x.tipo} ` : ""}${x.nome}`) ?? [];
-  if (p && nomes.length) out.push({ tema: "areas-protegidas", nome: "Áreas protegidas", valor: `${p[1].toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0%`, unidade: "da área do concelho", texto: `${nomes.length > 4 ? `São ${nomes.length} áreas, entre elas ${lista(nomes.slice(0, 3))}` : lista(nomes)}.`, href: "/areas-protegidas", fonte: "ICNF" });
+  if (p && nomes.length) out.push({ tema: "areas-protegidas", nome: "Áreas protegidas", valor: `${p[1].toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0%`, unidade: "da área do concelho", texto: `${nomes.length > 4 ? `São ${nomes.length} áreas, entre elas ${lista(nomes.slice(0, 3))}` : lista(nomes)}.`, href: "/areas-protegidas", fonte: "ICNF" });
   const b = pr?.praias.filter((x) => x.concelho === codigo) ?? [];
   if (b.length) out.push({ tema: "praias", nome: "Praias com Bandeira Azul", valor: n0(b.length), unidade: b.length === 1 ? "praia" : "praias", texto: `${b.length > 5 ? `Entre elas ${lista(b.slice(0, 4).map((x) => x.nome))}` : lista(b.map((x) => x.nome))}.`, href: "/praias", fonte: "Turismo de Portugal" });
   const o = m?.orgaos.filter((x) => x.c === codigo) ?? [];

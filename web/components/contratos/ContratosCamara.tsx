@@ -7,8 +7,8 @@ import { BarrasPeriodos } from "@/components/GraficosPeriodo";
 import { contratosDoConcelho } from "@/lib/contratos";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
-const eur = (v: number) => (v >= 999_950 ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}\u00a0M€` : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, "\u202f")}\u00a0mil\u00a0€`);
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
+const eur = (v: number) => (v >= 999_950 ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}\u00a0M€` : `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")}\u00a0mil\u00a0€`);
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
 
 export function ContratosCamara({ concelho, ficha }: { concelho: { nome: string; distrito: string }; ficha: string | null }) {
   const anos = contratosDoConcelho(concelho);

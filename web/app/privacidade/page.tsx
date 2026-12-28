@@ -224,7 +224,7 @@ export default function Privacidade() {
             Nos termos do Regulamento Geral sobre a Proteção de Dados, os titulares têm direito de acesso, retificação,
             apagamento, limitação do tratamento e oposição, que podem exercer através do contacto indicado no ponto 1 (a
             oposição às estatísticas de visitas faz-{"\u2060"}se também diretamente no ponto 4). Têm
-            igualmente o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (www.cnpd.pt).
+            igualmente o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" rel="noopener">www.cnpd.pt</a>).
           </p>
         </section>
 

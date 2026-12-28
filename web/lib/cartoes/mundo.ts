@@ -285,7 +285,7 @@ export function cartaoComercioMundo(d: DadosComercioMundo): CartaoPartilha {
   const u = d.anos.length - 1, l = [...d.familias].sort((a, b) => b.exp[u] - a.exp[u]).slice(0, 10);
   return {
     titulo: "O que Portugal mais vende ao mundo",
-    subtitulo: `Dez produtos com mais exportações em ${d.anos[u]}, em milhões de euros. O total foi de ${Math.round(d.total.exp[u]).toLocaleString("pt-PT")} milhões.`,
+    subtitulo: `Dez produtos com mais exportações em ${d.anos[u]}, em milhões de euros. O total foi de ${Math.round(d.total.exp[u]).toLocaleString("pt-PT", { useGrouping: "always" })} milhões.`,
     fonte: "Fonte: Eurostat, Comext, com dados do INE",
     endereco: "lusometro.pt/comercio-com-o-mundo",
     ficheiro: `comercio-com-o-mundo-${d.anos[u]}`,
@@ -302,7 +302,7 @@ export function cartaoLusofonia(d: DadosLusofonia): CartaoPartilha {
     fonte: "Fonte: Banco Mundial",
     endereco: "lusometro.pt/lingua-portuguesa",
     ficheiro: `lingua-portuguesa-${m.anos[u]}`,
-    visual: { tipo: "barras", coluna: "Milhões", itens: [...ORDEM].sort((a, b) => (m.v[b][u] ?? 0) - (m.v[a][u] ?? 0)).map((c) => ({ nome: LUSOS[c].nome, valor: m.v[c][u] ?? 0, texto: (m.v[c][u] ?? 0).toLocaleString("pt-PT", { maximumFractionDigits: 1 }), pais: c, realce: c === "PT" })) },
+    visual: { tipo: "barras", coluna: "Milhões", itens: [...ORDEM].sort((a, b) => (m.v[b][u] ?? 0) - (m.v[a][u] ?? 0)).map((c) => ({ nome: LUSOS[c].nome, valor: m.v[c][u] ?? 0, texto: (m.v[c][u] ?? 0).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }), pais: c, realce: c === "PT" })) },
   };
 }
 
@@ -315,6 +315,6 @@ export function cartaoVoos(d: DadosVoos): CartaoPartilha {
     fonte: "Fonte: Eurostat, com dados da ANAC",
     endereco: "lusometro.pt/voos",
     ficheiro: `voos-${d.anosPaises[u]}`,
-    visual: { tipo: "barras", coluna: "Milhares de passageiros", itens: l.map((p) => ({ nome: p.nome, valor: p.v[u], texto: Math.round(p.v[u] / 1000).toLocaleString("pt-PT"), pais: p.iso })) },
+    visual: { tipo: "barras", coluna: "Milhares de passageiros", itens: l.map((p) => ({ nome: p.nome, valor: p.v[u], texto: Math.round(p.v[u] / 1000).toLocaleString("pt-PT", { useGrouping: "always" }), pais: p.iso })) },
   };
 }

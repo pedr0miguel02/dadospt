@@ -103,6 +103,8 @@ jobs:
           if [ "$(TZ=Europe/Lisbon date +%H)" = "06" ] || [ "$FORCAR" = "true" ]; then
             timeout -k 20 20m python -m pipeline filtros || echo "::warning::A leitura dos filtros das fontes falhou; ficam os anteriores."
           fi
+          # Listas que perderam muitos registos (uma fonte que passou a publicar só uma parte): ficam registadas para o «Resumo das falhas».
+          python -m pipeline.encolhimentos || echo "::warning::Não foi possível comparar o tamanho das listas."
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
           # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
           if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/organizacoes ../data/estado.json ../data/recolhas.json)" ]; then

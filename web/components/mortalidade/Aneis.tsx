@@ -14,7 +14,7 @@ import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 import { naVistaLarga } from "@/lib/vistaLarga";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u202f"), n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u202f"), n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const TOPO = -Math.PI / 2, FATIA = (2 * Math.PI) / 366, FUNDO = 0.3;
 const CORES = ["--mapa-1", "--mapa-2", "--mapa-3", "--mapa-4", "--mapa-5", "--mrt-extremo"];
 

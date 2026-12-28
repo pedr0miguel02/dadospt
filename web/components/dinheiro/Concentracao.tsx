@@ -10,7 +10,7 @@ export function Concentracao({ partes, total, frase }: { partes: number[]; total
     { nome: `As outras ${(total - 1000).toLocaleString("pt-PT", { useGrouping: "always" })}`, ate: 100 },
   ];
   const de = (i: number) => (i ? grupos[i - 1].ate : 0);
-  const dec = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 });
+  const dec = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 });
   const cor = (q: number) => grupos.findIndex((g) => q < Math.round(g.ate));
   return (
     <div className="con">

@@ -29,12 +29,12 @@ import { cartaoFinancasCamaras } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { porExtenso } from "@/lib/euros";
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 const eurosCurto = (v: number) => (v >= 1e9
-  ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} mil M€`
+  ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 2 })} mil M€`
   : v >= 1e6
-    ? `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} M€`
-    : `${Math.round(v / 1e3).toLocaleString("pt-PT").replace(/\s/g, " ")} mil €`);
+    ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} M€`
+    : `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`);
 /** "2025-12-31" → "dez. 2025" e "dezembro de 2025". */
 const trimCurto = (d: string) => `${MESES_CURTOS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const mesAno = (d: string) => `${MESES[Number(d.slice(5, 7)) - 1]} de ${d.slice(0, 4)}`;

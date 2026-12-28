@@ -164,7 +164,7 @@ export function Explorar({ itens, cartoes, totalInicial }: {
     ? TEMAS.map((t) => ({ t, l: todasVisiveis.filter((e) => e.tema === t.id) })).filter((g) => g.l.length)
     : [{ t: null, l: todasVisiveis }];
   const total = catalogo ? itens.length + extras.length : totalInicial;
-  const numeroPT = (n: number) => n.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
+  const numeroPT = (n: number) => n.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
 
   return (
     <div className="explorar" data-ordem={ordem}>

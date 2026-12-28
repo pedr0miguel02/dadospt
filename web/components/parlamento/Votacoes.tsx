@@ -167,8 +167,8 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
         <span>
           {erro ? "Não foi possível carregar a lista completa. Tente novamente dentro de alguns minutos."
             : carregando ? "A carregar as votações…"
-              : filtrado ? `${lista.length.toLocaleString("pt-PT")} de ${total.toLocaleString("pt-PT")} votações`
-                : `${total.toLocaleString("pt-PT")} votações, das mais recentes para as mais antigas`}
+              : filtrado ? `${lista.length.toLocaleString("pt-PT", { useGrouping: "always" })} de ${total.toLocaleString("pt-PT", { useGrouping: "always" })} votações`
+                : `${total.toLocaleString("pt-PT", { useGrouping: "always" })} votações, das mais recentes para as mais antigas`}
         </span>
         <span className="votacoes-legenda" aria-hidden="true">
           {SENTIDOS.map((s) => <VotoIcone key={s.chave} sentido={s.chave} tamanho={15} comTexto />)}

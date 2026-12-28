@@ -35,7 +35,7 @@ export function Regional({ l, anos }: { l: PontoRegional[]; anos: number[] }) {
   );
   return (
     <div className="pub-regional" data-sem-movimento="">
-      <p className="pub-regra">A lei manda entregar a jornais e rádios regionais e locais, pelo menos, <b>25&nbsp;% do valor</b> de cada campanha de 5000 euros ou mais. Cada folha é uma campanha<span data-sem-imagem="">: toque numa para a ver</span>.</p>
+      <p className="pub-regra">A lei manda entregar a jornais e rádios regionais e locais, pelo menos, <b>25&nbsp;% do valor</b> de cada campanha de 5 000 euros ou mais. Cada folha é uma campanha<span data-sem-imagem="">: toque numa para a ver</span>.</p>
       <div className="pub-lei-anos" role="group" aria-label="Ano">{opcoes.map((o) => <button key={o.a ?? "todos"} type="button" aria-pressed={ano === o.a} aria-label={`${o.a ?? "Todos os anos"}: ${o.s} de ${o.n} campanhas com 25 % ou mais`} onClick={() => { setAno(o.a); setSel(null); }}><b>{pct(o.p)}</b><i aria-hidden="true"><u style={{ height: `${o.p}%` }} /></i><span>{o.a ?? "Todos"}</span></button>)}</div>
       <p className="pub-nota">Percentagem das campanhas de cada ano que chegaram aos 25&nbsp;%.</p>
       <div className="pub-lados">{bloco(false)}{bloco(true)}</div>

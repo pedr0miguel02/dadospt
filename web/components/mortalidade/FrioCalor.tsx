@@ -15,7 +15,7 @@ import { useVisto } from "@/lib/useVisto";
 
 /** Os limiares do INSA para a mortalidade por todas as causas (relatório da época de inverno 2021/22): efeito provável e muito provável. */
 const LIMIARES = { lisboa: [0.82, 1.49], porto: [1, 1.56] };
-const ind = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
+const ind = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 }), n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 const em = (d: Diaria, n: number) => d.valores[n - numeroDoDia(d.desde)] ?? null;
 
 export function FrioCalor({ frio, calor, obitos, hoje }: { frio: Record<"lisboa" | "porto", Diaria>; calor: Diaria; obitos: Diaria; hoje: string }) {
@@ -51,8 +51,8 @@ export function FrioCalor({ frio, calor, obitos, hoje }: { frio: Record<"lisboa"
             {g.frio !== null && g.frio > 0.004 && <path className="mrt-gelo" d={`M${(cx - largo / 2).toFixed(2)} ${eixo}h${largo.toFixed(2)}L${(cx + largo * 0.12).toFixed(2)} ${(eixo + alt(g.frio)).toFixed(1)}h${(-largo * 0.24).toFixed(2)}Z`} />}
             {g.calor !== null && g.calor > 0.004 && <path className="mrt-brasa" d={`M${(cx - largo / 2).toFixed(2)} ${eixo}h${largo.toFixed(2)}L${(cx + largo * 0.12).toFixed(2)} ${(eixo - alt(g.calor)).toFixed(1)}h${(-largo * 0.24).toFixed(2)}Z`} />}
           </g>; })}
-          {[1.5, 1, 0.5, -0.5, -1].map((v) => { const y = eixo - Math.sign(v) * alt(Math.abs(v)); return <g key={v}><line x1={0} x2={W} y1={y} y2={y} className="mrt-grelha" /><text x={L} y={y} dominantBaseline="middle" textAnchor="end" className="mrt-eixo">{Math.abs(v).toLocaleString("pt-PT", { minimumFractionDigits: 1 })}</text></g>; })}
-          <line x1={0} x2={W} y1={eixo + limiar[0] * un} y2={eixo + limiar[0] * un} className="mrt-limiar" /><text x={W / 2} y={eixo + limiar[0] * un + 17} textAnchor="middle" className="mrt-lado">Efeito provável do frio a partir de {limiar[0].toLocaleString("pt-PT", { minimumFractionDigits: 2 })}</text>
+          {[1.5, 1, 0.5, -0.5, -1].map((v) => { const y = eixo - Math.sign(v) * alt(Math.abs(v)); return <g key={v}><line x1={0} x2={W} y1={y} y2={y} className="mrt-grelha" /><text x={L} y={y} dominantBaseline="middle" textAnchor="end" className="mrt-eixo">{Math.abs(v).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1 })}</text></g>; })}
+          <line x1={0} x2={W} y1={eixo + limiar[0] * un} y2={eixo + limiar[0] * un} className="mrt-limiar" /><text x={W / 2} y={eixo + limiar[0] * un + 17} textAnchor="middle" className="mrt-lado">Efeito provável do frio a partir de {limiar[0].toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2 })}</text>
           <line x1={0} x2={W} y1={eixo} y2={eixo} className="mrt-zero" />
           <text x={2} y={eixo - 10} className="mrt-lado">Calor</text><text x={2} y={eixo + 20} className="mrt-lado">Frio</text>
           <g transform={`translate(0 ${A})`}><text x={2} y={2} className="mrt-lado">Óbitos por dia</text><path d={linha} className="mrt-atual" />{[300, 500].map((v) => <g key={v}><line x1={0} x2={W} y1={yo(v)} y2={yo(v)} className="mrt-grelha" /><text x={L} y={yo(v)} dominantBaseline="middle" textAnchor="end" className="mrt-eixo">{v}</text></g>)}{ob !== null && <circle cx={x(s - n0dia)} cy={yo(ob)} r={5.5} className="mrt-ponto" />}</g>

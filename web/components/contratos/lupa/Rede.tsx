@@ -15,7 +15,7 @@ import { useLargura } from "@/lib/useLargura";
 export interface No { k: string | null; nome: string; t: "e" | "m"; n: number; v: number; q: number; cor: number }
 export interface Lig { a: number; b: number; n: number; v: number }
 
-const num = (x: number) => x.toLocaleString("pt-PT");
+const num = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 
 /** «Unidade Local de Saúde de Santa Maria, EPE» → «ULS de Santa Maria». */
 export function curto(t: string, max = 28): string {

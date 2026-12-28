@@ -18,7 +18,7 @@ import { useLargura } from "@/lib/useLargura";
 import { Desenho, ORIGEM } from "./Fontes";
 
 const FONTE = "Fonte: Eurostat, com o inventário nacional de emissões entregue pela Agência Portuguesa do Ambiente.", IDS = Object.keys(FONTES), P = Object.fromEntries(POLUENTES.map((p) => [p.id, p])) as Record<Poluente, (typeof POLUENTES)[number]>;
-const pc = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 })}\u00a0%`, serie = (d: DadosPoluentes, p: Poluente, f: string) => d.poluentes[p].fontes[f] ?? d.poluentes[p].fora[f];
+const pc = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0 })}\u00a0%`, serie = (d: DadosPoluentes, p: Poluente, f: string) => d.poluentes[p].fontes[f] ?? d.poluentes[p].fora[f];
 const partir = (t: string, n: number) => t.split(" ").reduce<string[]>((l, w) => { const u = l[l.length - 1]; if (u && u.length + w.length + 1 <= n) l[l.length - 1] = `${u} ${w}`; else l.push(w); return l; }, []);
 
 export function Poluentes({ d, nomes }: { d: DadosPoluentes; nomes: Record<string, string> }) {

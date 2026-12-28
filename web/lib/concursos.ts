@@ -34,7 +34,7 @@ export function lotesDosConcursos(): Record<string, Lote[]> {
   return existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as { lotes: Record<string, Lote[]> }).lotes : {};
 }
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 const dia = (d: string) => LONGO.format(new Date(`${d}T12:00:00Z`));
 /** Um sistema de aquisição ou de qualificação recebe candidaturas durante anos: não é um concurso com um prazo a chegar. */

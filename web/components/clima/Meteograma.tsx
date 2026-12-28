@@ -14,7 +14,7 @@ import "./clima.css";
 
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
 const data = (d: string) => new Date(`${d}T12:00:00Z`);
-const g = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }).replace("-", "−")}°`;
+const g = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }).replace("-", "−")}°`;
 
 export function Meteograma({ dias, nome }: { dias: { data: string; min: number | null; max: number | null; mm: number | null }[]; nome: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -39,7 +39,7 @@ export function Meteograma({ dias, nome }: { dias: { data: string; min: number |
     <div className="mg" ref={caixa}>
       <p className="mc-quadro" aria-live="polite">
         <b>{DIA.format(data(d.data)).replace(/^./, (c) => c.toUpperCase())}</b>
-        <span>{d.min !== null && d.max !== null ? `de ${g(d.min)} a ${g(d.max)}` : "sem temperatura"}{d.mm !== null && `, ${d.mm < 0.1 ? "sem chuva" : `${d.mm.toLocaleString("pt-PT", { maximumFractionDigits: 1 })} mm de chuva`}`}</span>
+        <span>{d.min !== null && d.max !== null ? `de ${g(d.min)} a ${g(d.max)}` : "sem temperatura"}{d.mm !== null && `, ${d.mm < 0.1 ? "sem chuva" : `${d.mm.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} mm de chuva`}`}</span>
       </p>
       <svg width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Temperatura e chuva dos últimos ${dias.length} dias, ${nome}. Mínima ${g(Math.min(...temps))}, máxima ${g(Math.max(...temps))}.`} onPointerMove={mover} onPointerDown={mover} onPointerLeave={() => setK(dias.length - 1)}>
         <defs><linearGradient id={`t${id}`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y(t1)} y2={y(t0)}>{paragens.map((t, i) => <stop key={t} offset={`${(i / 12) * 100}%`} stopColor={corTemp(t)} />)}</linearGradient></defs>

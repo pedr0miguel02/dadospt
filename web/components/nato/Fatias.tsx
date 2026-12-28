@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 const PARTES = [["pessoal", "Pessoal", "militares e civis, com as pensões"], ["outros", "Funcionamento", "operações, manutenção e outras despesas"], ["infraestruturas", "Infraestruturas", "obras militares e a parte de Portugal nas da NATO"], ["equipamento", "Equipamento", "grandes equipamentos e respetiva investigação"]] as const;
-const n0 = (v: number) => (v < 1 ? v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }) : Math.round(v).toLocaleString("pt-PT"));
+const n0 = (v: number) => (v < 1 ? v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }) : Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }));
 
 export function Fatias({ anos, fatias, euros, seguinte, fonte }: { anos: number[]; fatias: Record<string, number[]>; euros: number[]; seguinte: { ano: number; valor: string } | null; fonte: React.ReactNode }) {
   const [k, setK] = useState(anos.length - 1), [visto, setVisto] = useState(false), caixa = useRef<HTMLDivElement>(null);

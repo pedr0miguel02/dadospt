@@ -10,7 +10,7 @@ import { useAnimado } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
-const CADA = 5000, n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
+const CADA = 5000, n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 function Conta({ v, sinal = false }: { v: number; sinal?: boolean }) { const a = useAnimado(v); return <>{sinal && (v > 0 ? "+" : "−")}{n0(Math.abs(a))}</>; }
 
 export function Portas({ fluxos, fonte }: { fluxos: Fluxo[]; fonte: React.ReactNode }) {

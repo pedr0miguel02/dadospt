@@ -19,7 +19,7 @@ interface Indice { e: Linha[]; m: Linha[] }
 export interface Referencia { perto: number; um: number; mais: number; dias: number }
 type Aberta = { t: "e"; k: string; f: FichaEntidade } | { t: "m"; k: string; f: FichaEmpresa };
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const limpar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** Uma régua de 0 % até ao maior dos dois valores: o ponto é a entidade, o traço é o país. */

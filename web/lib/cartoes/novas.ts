@@ -76,12 +76,12 @@ export function cartaoCasamentos(d: DadosCasamentos): CartaoPartilha {
 
 export function cartaoBombeiros(d: DadosBombeiros, nomes: Record<string, string>, pop: Record<string, number>): CartaoPartilha {
   return {
-    titulo: `Bombeiros por 1000 habitantes em ${d.anos.at(-1)}`,
+    titulo: `Bombeiros por mil habitantes em ${d.anos.at(-1)}`,
     subtitulo: `Há ${num(d.bombeiros.at(-1)!)} bombeiros em Portugal, em ${num(d.corpos.at(-1)!)} corpos de bombeiros.`,
     fonte: "Fonte: INE",
     endereco: "lusometro.pt/bombeiros",
     ficheiro: "bombeiros",
-    visual: { tipo: "mapa", nivel: "concelho", linhas: Object.entries(d.concelhos).flatMap(([c, v]) => (v[0] && pop[c] ? [{ codigo: c, nome: nomes[c], valor: Math.round((v[0] / pop[c]) * 10000) / 10 }] : [])), unidade: "", casas: 1, coluna: "Por 1000 habitantes", semValor: "Sem bombeiros" },
+    visual: { tipo: "mapa", nivel: "concelho", linhas: Object.entries(d.concelhos).flatMap(([c, v]) => (v[0] && pop[c] ? [{ codigo: c, nome: nomes[c], valor: Math.round((v[0] / pop[c]) * 10000) / 10 }] : [])), unidade: "", casas: 1, coluna: "Por mil habitantes", semValor: "Sem bombeiros" },
   };
 }
 
@@ -98,7 +98,7 @@ export function cartaoHabitos(d: DadosHabitos): CartaoPartilha {
 }
 
 export function cartaoCultura(d: DadosCultura): CartaoPartilha {
-  const E = d.espetaculos, k = E.anos.length - 1, m = (v: number) => `${(v / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões`;
+  const E = d.espetaculos, k = E.anos.length - 1, m = (v: number) => `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões`;
   return {
     titulo: `Espectadores de espetáculos ao vivo em ${E.anos[k]}`,
     subtitulo: `Houve ${m(E.total.espectadores[k]!)} de espectadores em ${num(E.total.sessoes[k]!)} sessões. Os museus tiveram ${m(d.museus.visitantes.at(-1)!)} de visitantes.`,

@@ -8,7 +8,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 import { type Area, areaTexto, nomeInteiro } from "@/lib/areasProtegidasTipos";
 import { useLargura } from "@/lib/useLargura";
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 }), n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 }), n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 
 export function Fogos({ areas, anos: [a0, a1], id, onEscolher }: { areas: Area[]; anos: [number, number]; id: string; onEscolher: (id: string) => void }) {
   const [caixa, larg] = useLargura<HTMLDivElement>(1160), tel = larg < 700, e = tel ? 0 : 250, d = tel ? 0 : 74, anos = useMemo(() => Array.from({ length: a1 - a0 + 1 }, (_, i) => a0 + i), [a0, a1]);

@@ -20,7 +20,7 @@ import { CORES_URG, type DadosUrgencias, type Dias, type Medida, MEDIDAS_URG, mi
 import { useAnimado } from "@/lib/useAnimado";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 

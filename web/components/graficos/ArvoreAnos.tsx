@@ -15,7 +15,7 @@ import "./graficos.css";
 
 export interface ParteArvore { chave: string; nome: string; cor: number; texto?: string }
 export interface AnoArvore { ano: number; valores: Record<string, [number, number]> }
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 
 export function ArvoreAnos({ partes, anos, unidade = "contratos", rotulo, medidas = true, proporcao = 1.9, max = 18 }: {
   partes: ParteArvore[];

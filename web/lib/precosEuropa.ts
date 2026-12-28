@@ -23,7 +23,7 @@ export const PAISES_PRECOS: PaisPrecos[] = [
   ...([["IS", "352", "Islândia", "da Islândia"], ["NO", "578", "Noruega", "da Noruega"], ["UK", "826", "Reino Unido", "do Reino Unido"], ["CH", "756", "Suíça", "da Suíça"]] as const).map(([codigo, numerico, nome, de]) => ({ codigo, numerico, nome, de, em: em(de), ue: false })),
 ].sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const pc = (v: number) => `${n1(Math.abs(v - 100))} %`;
 const maiuscula = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 

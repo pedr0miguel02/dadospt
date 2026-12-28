@@ -14,7 +14,7 @@ import { AREAS, LUSOS, OITO, ORDEM, type Luso, type MapaLuso } from "@/lib/lusof
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), vezes = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 });
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }), vezes = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0 });
 const PELE: Pele = { mar: "#2a69cf", terra: "#8fb4ec", fronteira: "#2a69cf", grelha: "rgb(255 255 255 / 0.16)", casa: "#ffc72e", carga: "#ffffff", aro: "#2a69cf" };
 const capital = (c: Luso) => (c === "CV" ? "A Praia" : LUSOS[c].capital.split(",")[0]);
 

@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/presidente" },
 };
 
-const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, "\u202f");
-const pct = (x: number) => `${x.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}\u00a0%`;
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
+const pct = (x: number) => `${x.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })}\u00a0%`;
 const dataExtensa = (iso: string) => {
   const [a, m, d] = iso.split("-").map(Number);
   return `${d} de ${MESES[m - 1]} de ${a}`;

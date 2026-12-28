@@ -15,7 +15,7 @@ const ESCALA_CSS = (() => {
   const troços: [number, number][] = [[0, 3], [3, 6], [6, 8], [8, 11], [11, ESCALA]];
   return `linear-gradient(to right, ${troços.map(([de, ate], i) => `${CLASSES_UV[i].cor} ${(de / ESCALA) * 100}% ${(ate / ESCALA) * 100}%`).join(", ")})`;
 })();
-const uv = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 1 });
+const uv = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 });
 
 export function IndiceUv({ dias, locais }: { dias: Record<string, Record<string, number>>; locais: Record<string, { nome: string; regiao: string }> }) {
   const lidas = Object.keys(dias).sort();

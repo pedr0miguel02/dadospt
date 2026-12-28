@@ -18,6 +18,6 @@ const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], MESES = ["jan",
 export const diaMes = (iso: string) => `${+iso.slice(8, 10)}\u00a0${MESES[+iso.slice(5, 7) - 1]}`;
 export const diaCurto = (iso: string) => `${DIAS[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${diaMes(iso)}`;
 export const diaLongo = (iso: string) => new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
-export const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT");
-export const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-export const eur = (v: number) => `${v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
+export const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
+export const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+export const eur = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;

@@ -9,7 +9,7 @@ import type { PontoTaxa } from "@/lib/edificiosDados";
 import { emPeriodo, periodoLongo } from "@/lib/periodos";
 import { useLargura } from "@/lib/useLargura";
 
-const dec = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace("-", "−"), CAPITAL = 150000, MESES = 360;
+const dec = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace("-", "−"), CAPITAL = 150000, MESES = 360;
 const prestacao = (t: number) => { const j = t / 1200; return (CAPITAL * j) / (1 - Math.pow(1 + j, -MESES)); };
 
 export function Juros({ pontos }: { pontos: PontoTaxa[] }) {
@@ -22,7 +22,7 @@ export function Juros({ pontos }: { pontos: PontoTaxa[] }) {
   return (
     <section className="edf-juros-seccao" data-fundo="amarelo" aria-labelledby="edf-juros">
       <TituloSeccao id="edf-juros" fonte="Banco Central Europeu (taxa da facilidade permanente de depósito e estatísticas das taxas de juro)">Taxas do BCE e juros do crédito à habitação em Portugal<Info sobre="estas duas taxas"><Ler>A linha azul é a taxa do Banco Central Europeu e a preta é a taxa dos novos créditos à habitação em Portugal. A segunda tende a acompanhar a primeira, com algum atraso. Passe o rato ou toque para ver cada mês.</Ler>A do BCE é a taxa da facilidade permanente de depósito, no último dia de cada mês. A do crédito é o custo dos novos empréstimos à habitação em Portugal, que o BCE publica todos os meses: a média das taxas contratadas, fixas e variáveis. A prestação é um cálculo do Lusómetro, com prestações iguais, só com capital e juros, sem seguros nem comissões.</Info></TituloSeccao>
-      <p className="edf-frase" aria-live="polite">{emPeriodo(p.mes, "mensal").replace(/^./, (c) => c.toUpperCase())}, a taxa do BCE era de <b className="edf-t-bce">{dec(p.bce)}&nbsp;%</b> e um novo crédito à habitação custava <b className="edf-t-casa">{dec(p.casa)}&nbsp;%</b>. Com essa taxa, um empréstimo de 150&nbsp;000&nbsp;€ a 30 anos tinha uma prestação de <b>{Math.round(prestacao(p.casa)).toLocaleString("pt-PT")}&nbsp;€ por mês</b>.</p>
+      <p className="edf-frase" aria-live="polite">{emPeriodo(p.mes, "mensal").replace(/^./, (c) => c.toUpperCase())}, a taxa do BCE era de <b className="edf-t-bce">{dec(p.bce)}&nbsp;%</b> e um novo crédito à habitação custava <b className="edf-t-casa">{dec(p.casa)}&nbsp;%</b>. Com essa taxa, um empréstimo de 150&nbsp;000&nbsp;€ a 30 anos tinha uma prestação de <b>{Math.round(prestacao(p.casa)).toLocaleString("pt-PT", { useGrouping: "always" })}&nbsp;€ por mês</b>.</p>
       <div className="edf-grafico" ref={ref} role="slider" tabIndex={0} aria-label="Mês" aria-valuemin={0} aria-valuemax={pontos.length - 1} aria-valuenow={k} aria-valuetext={`${periodoLongo(p.mes, "mensal")}: taxa do BCE ${dec(p.bce)} %, crédito à habitação ${dec(p.casa)} %`} onKeyDown={tecla}
         onPointerDown={(e) => { pega.current = true; e.currentTarget.setPointerCapture(e.pointerId); ler(e); }} onPointerMove={(e) => { if (pega.current || e.pointerType === "mouse") ler(e); }} onPointerUp={() => { pega.current = false; }} onPointerCancel={() => { pega.current = false; }}>
         <svg width={L} height={A} viewBox={`0 0 ${L} ${A}`} aria-hidden="true">

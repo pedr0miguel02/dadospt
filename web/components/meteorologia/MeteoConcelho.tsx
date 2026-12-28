@@ -25,7 +25,7 @@ const ILHAS: Record<string, string> = {
 };
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
 const nomeDia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
-const mm = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm`;
+const mm = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm`;
 
 export async function MeteoConcelho({ codigo, nome, distrito, nomeDistrito }: { codigo: string; nome: string; distrito: string; nomeDistrito: string }) {
   const d = dadosMeteorologia();

@@ -6,7 +6,7 @@ import type { Area } from "@/lib/empregoPublicoTipos";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT"), pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }), pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}\u00a0%`;
 
 function Fila({ a, i, W, largo, cada }: { a: Area; i: number; W: number; largo: boolean; cada: number }) {
   const passo = largo ? 17.4 : 12.4, fig = largo ? 15.5 : 11, alto = fig * 2, maior = Math.max(a.de, a.ate) / cada, comum = Math.min(a.de, a.ate) / cada, porFila = Math.floor(W / passo), q = Math.ceil(maior), linhas = Math.ceil(q / porFila), H = linhas * (alto + 4), cresceu = a.ate >= a.de, id = `ep-f${i}`;

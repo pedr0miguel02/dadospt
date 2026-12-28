@@ -22,7 +22,7 @@ const COR: Record<string, { cor: number; fundo: string }> = {
 };
 const ORDEM = ["energia", "refinacao", "cimento", "aviacao", "papel", "vidro", "ceramica", "quimica", "metal", "maritimo"];
 const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
-const mt = (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Mt` : v >= 1e4 ? `${n0(v / 1e3)} mil t` : `${n0(v)} t`);
+const mt = (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })} Mt` : v >= 1e4 ? `${n0(v / 1e3)} mil t` : `${n0(v)} t`);
 const parte = (i: Instalacao) => (i.lat! < 34 ? "30" : i.lon! < -20 ? "20" : "11");
 
 export function Emissoes({ dados }: { dados: DadosEmissoes }) {
@@ -64,7 +64,7 @@ export function Emissoes({ dados }: { dados: DadosEmissoes }) {
     <div className="emi">
       <div className="emi-cima">
         <div className="emi-lado">
-          <p className="emi-total"><b>{(vivo / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b> <span>milhões de toneladas de CO₂ em <strong>{anos[k]}</strong>{setor ? `, ${dados.setores[setor].toLowerCase()}` : ""}</span></p>
+          <p className="emi-total"><b>{(vivo / 1e6).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b> <span>milhões de toneladas de CO₂ em <strong>{anos[k]}</strong>{setor ? `, ${dados.setores[setor].toLowerCase()}` : ""}</span></p>
           <AreasEmpilhadas anos={anos} camadas={camadas} atual={k} aoMudar={mudar} escolhida={setor} aoEscolher={setSetor} formatar={mt} rotulo="Emissões por setor" altura={270} passo={3} />
           <div className="emi-comandos">
             <button type="button" className="emi-tocar" aria-label={toca ? "Parar" : "Ver a evolução"} onClick={() => { if (!toca && k >= n - 1) setK(0); setToca(!toca); }}>

@@ -19,8 +19,8 @@ type Medida = "max" | "min" | "mm";
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
 const data = (d: string) => new Date(`${d}T12:00:00Z`);
 const LIMITES_MM = [0.1, 1, 5, 10, 20, 40];
-const g = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).replace("-", "−")} °C`;
-const mm = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm`;
+const g = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 }).replace("-", "−")} °C`;
+const mm = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm`;
 
 export function TempoConcelhos({ temperatura, chuva, nomes, slugs }: {
   temperatura: { datas: string[]; concelhos: Record<string, ([number, number] | null)[]> };

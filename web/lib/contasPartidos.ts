@@ -34,7 +34,7 @@ export const curtoDe = (p: { id: string; sigla: string }) => CURTO[p.id] ?? p.si
 export const simboloDe = (p: { id: string; sigla: string }) => (p.id === "nd" ? "Nova Direita" : p.id === "nc" ? "Nós, Cidadãos!" : p.id === "purp" ? "(A)TUA" : p.sigla);
 
 export const familia = (c: ContaAno, k: readonly string[]) => k.reduce((t, x) => t + (c.r[x] ?? 0), 0);
-export const pc = (v: number, t: number) => `${((v / t) * 100).toLocaleString("pt-PT", { maximumFractionDigits: Math.abs(v / t) < 0.0995 ? 1 : 0 })}\u00a0%`;
+export const pc = (v: number, t: number) => `${((v / t) * 100).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: Math.abs(v / t) < 0.0995 ? 1 : 0 })}\u00a0%`;
 /** Abaixo de 100 mil euros, o valor ao euro: num partido pequeno, os arredondamentos escondiam o resultado. */
 export const eur = (v: number) => (Math.abs(v) < 1e5 ? `${v < 0 ? "−" : ""}${Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+$)/g, " ")} €` : euros(v)).replace(/ /g, "\u00a0");
 

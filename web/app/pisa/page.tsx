@@ -27,7 +27,7 @@ export default function Pisa() {
         </div>
         <Caderno dados={d} fonte={<>Fonte: OCDE, <a href="https://stat.link/mrq53f">PISA 2025 Results (Volume I)</a> (CC BY 4.0). A próxima edição é a de 2029</>}>
           <h1>Resultados do PISA</h1>
-          <p>Em 2025, 6945 alunos de 225 escolas realizaram em Portugal o mesmo teste que os alunos de outros 90 países e economias.<Info sobre="o PISA">O PISA é um estudo da OCDE, realizado de três em três anos desde 2000 e, a partir de 2025, de quatro em quatro. Não avalia o programa de cada disciplina, mas a capacidade dos alunos para aplicar os conhecimentos em situações novas. O número de alunos e de escolas é o do relatório nacional.</Info></p>
+          <p>Em 2025, 6 945 alunos de 225 escolas realizaram em Portugal o mesmo teste que os alunos de outros 90 países e economias.<Info sobre="o PISA">O PISA é um estudo da OCDE, realizado de três em três anos desde 2000 e, a partir de 2025, de quatro em quatro. Não avalia o programa de cada disciplina, mas a capacidade dos alunos para aplicar os conhecimentos em situações novas. O número de alunos e de escolas é o do relatório nacional.</Info></p>
         </Caderno>
       </div>
     </Pagina>

@@ -68,10 +68,10 @@ export const PARTIDOS_PE: PartidoPE[] = [
 ];
 export const partidoPE = (s: string) => PARTIDOS_PE.find((p) => p.sigla === s)!;
 
-export const num = (v: number) => Math.round(v).toLocaleString("pt-PT");
+export const num = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
 export const pct = (a: number, b: number) => (b ? (100 * a) / b : 0);
 export const pct0 = (a: number, b: number) => `${Math.round(pct(a, b))}\u00a0%`;
-export const dec = (v: number, c = 1) => v.toLocaleString("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: c });
+export const dec = (v: number, c = 1) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 0, maximumFractionDigits: c });
 export const par = (r: DadosEuropeu["resumo"], a: string, b: string): Par => r.pares[[a, b].sort().join("|")] ?? [0, 0, 0, 0, 0, 0];
 export const parComissao = (r: DadosEuropeu["resumo"], com: string, a: string, b: string): [number, number] => r.comissoes[com]?.[[a, b].sort().join("|")] ?? [0, 0];
 export const slugMep = (nome: string) => nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

@@ -21,7 +21,7 @@ import { type LinhaTC, TEMAS_TC } from "@/lib/tribunalContasTipos";
 import { ultimoDia } from "@/lib/urgencias";
 import { type DadosDiarios, type DadosUrgencias, REGIOES_URG } from "@/lib/urgenciasTipos";
 
-const n1 = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export function cartaoCursos(d: DadosCursos): CartaoPartilha {
   const k = d.anos.length - 1, l = pontos(d).filter((p) => p.notas[k] !== null).sort((a, b) => b.notas[k]! - a.notas[k]!).slice(0, 10);
@@ -127,7 +127,7 @@ export function cartaoAgua(total: number[], ano: number): CartaoPartilha {
     fonte: "Fontes: © ERSAR, www.ersar.pt, e INE",
     endereco: "lusometro.pt/agua-da-torneira",
     ficheiro: `agua-da-torneira-${ano}`,
-    visual: { tipo: "barras", itens: total.map((v, i) => ({ nome: nomes[i], valor: v, texto: `${v.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} litros` })) },
+    visual: { tipo: "barras", itens: total.map((v, i) => ({ nome: nomes[i], valor: v, texto: `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })} litros` })) },
   };
 }
 
@@ -135,11 +135,11 @@ export function cartaoEmpregoPublico(d: DadosEmpregoPublico): CartaoPartilha {
   const l = [...d.carreiras].sort((a, b) => b.v.at(-1)! - a.v.at(-1)!).slice(0, 10);
   return {
     titulo: "Emprego público",
-    subtitulo: `Total de ${d.total.at(-1)!.toLocaleString("pt-PT")} postos de trabalho no fim de ${NOME_TRIMESTRE(d.trimestres.at(-1)!)}. As dez profissões com mais trabalhadores.`,
+    subtitulo: `Total de ${d.total.at(-1)!.toLocaleString("pt-PT", { useGrouping: "always" })} postos de trabalho no fim de ${NOME_TRIMESTRE(d.trimestres.at(-1)!)}. As dez profissões com mais trabalhadores.`,
     fonte: "Fonte: DGAEP, Síntese Estatística do Emprego Público",
     endereco: "lusometro.pt/emprego-publico",
     ficheiro: `emprego-publico-${d.trimestres.at(-1)}`,
-    visual: { tipo: "barras", coluna: "Pessoas", itens: l.map((c) => ({ nome: c.nome, valor: c.v.at(-1)!, texto: c.v.at(-1)!.toLocaleString("pt-PT") })) },
+    visual: { tipo: "barras", coluna: "Pessoas", itens: l.map((c) => ({ nome: c.nome, valor: c.v.at(-1)!, texto: c.v.at(-1)!.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
   };
 }
 
@@ -164,7 +164,7 @@ export function cartaoCinema(d: DadosCinema): CartaoPartilha {
     fonte: "Fonte: INE",
     endereco: "lusometro.pt/cinema",
     ficheiro: "cinema",
-    visual: { tipo: "barras", itens: l.map((x) => ({ nome: String(x.a), valor: x.v ?? 0, texto: `${((x.v ?? 0) / 1000).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões` })) },
+    visual: { tipo: "barras", itens: l.map((x) => ({ nome: String(x.a), valor: x.v ?? 0, texto: `${((x.v ?? 0) / 1000).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões` })) },
   };
 }
 
@@ -175,7 +175,7 @@ export function cartaoCensos(anos: number[], pop: (number | null)[]): CartaoPart
     fonte: "Fonte: INE, Recenseamentos da População",
     endereco: "lusometro.pt/censos",
     ficheiro: "censos",
-    visual: { tipo: "barras", itens: anos.map((a, i) => ({ nome: String(a), valor: pop[i] ?? 0, texto: ((pop[i] ?? 0) / 1e6).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })).filter((_, i, l) => i % 2 === 1 || i === 0 || i === l.length - 1) },
+    visual: { tipo: "barras", itens: anos.map((a, i) => ({ nome: String(a), valor: pop[i] ?? 0, texto: ((pop[i] ?? 0) / 1e6).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 }) })).filter((_, i, l) => i % 2 === 1 || i === 0 || i === l.length - 1) },
   };
 }
 
@@ -259,6 +259,6 @@ export function cartaoPoluentes(d: DadosPoluentes): CartaoPartilha {
     fonte: "Fonte: Eurostat, com o inventário nacional de emissões",
     endereco: "lusometro.pt/poluentes",
     ficheiro: "poluentes-do-ar",
-    visual: { tipo: "barras", itens: l.map(([f, v]) => ({ nome: FONTES_AR[f][0], valor: v[u], texto: `${((v[u] / t) * 100).toLocaleString("pt-PT", { maximumFractionDigits: 1 })} %` })) },
+    visual: { tipo: "barras", itens: l.map(([f, v]) => ({ nome: FONTES_AR[f][0], valor: v[u], texto: `${((v[u] / t) * 100).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} %` })) },
   };
 }

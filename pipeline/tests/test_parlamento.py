@@ -154,3 +154,19 @@ def test_em_funcoes_cargo_na_mesa():
     a, b = parlamento.em_funcoes(base)
     assert (a["cargo"], a["cargo_desde"]) == ("Vice-Presidente", "2025-09-22")
     assert "cargo" not in b
+
+
+def test_iniciativas_que_o_ficheiro_deixou_de_trazer():
+    def dados(ids, sigla="XVII"):
+        return {"legislatura": {"sigla": sigla}, "iniciativas": [{"id": i, "entrada": d} for i, d in ids]}
+
+    antigo = {**dados([("1", "2025-06-03"), ("2", "2026-09-20")]), "ultima_verificacao": "2026-12-25T18:00:00Z"}
+    novo = parlamento.juntar_anteriores(dados([("2", "2026-09-20"), ("3", "2026-12-23")]), antigo)
+    assert [i["id"] for i in novo["iniciativas"]] == ["3", "2", "1"]
+    assert novo["anteriores"] == {"quantas": 1, "ate": "2026-12-25"}
+    # Na leitura seguinte, a data continua a ser a da última vez em que o ficheiro as trouxe
+    outra = parlamento.juntar_anteriores(dados([("3", "2026-12-23")]), {**novo, "ultima_verificacao": "2026-12-30T10:00:00Z"})
+    assert outra["anteriores"] == {"quantas": 2, "ate": "2026-12-25"}
+    # Com o ficheiro completo, ou com outra legislatura, não há nada a juntar
+    assert "anteriores" not in parlamento.juntar_anteriores(dados([("1", "2025-06-03"), ("2", "2026-09-20")]), antigo)
+    assert len(parlamento.juntar_anteriores(dados([("9", "2027-10-01")], "XVIII"), antigo)["iniciativas"]) == 1

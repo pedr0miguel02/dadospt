@@ -84,7 +84,7 @@ const PERCURSO: { titulo: string; texto: string; icone: React.ReactNode }[] = [
 ];
 
 const PRINCIPIOS: { titulo: string; texto: string }[] = [
-  { titulo: "Só dados oficiais", texto: "Todos os valores provêm de entidades públicas ou de organismos oficiais de estatística, com a citação completa na ficha técnica de cada indicador." },
+  { titulo: "Só dados oficiais", texto: "Os valores provêm de entidades públicas, de organismos oficiais de estatística e, em poucos casos, de instituições científicas, com a citação completa na ficha técnica de cada indicador." },
   { titulo: "Tal como a fonte os publica", texto: "Sem estimativas, previsões ou indicadores próprios. Quando o site soma ou conta valores publicados (por exemplo, os totais nacionais do SNS ou as paragens de autocarro de um município), essa informação consta da página." },
   { titulo: "Transparência", texto: "Cada indicador mostra a fonte, a data de publicação, a data prevista do valor seguinte, as revisões feitas pela fonte e as condições de reutilização." },
   { titulo: "Avaliação apenas quando é clara", texto: "Uma evolução só é classificada como favorável ou desfavorável quando o sentido desejável é claro para a generalidade das pessoas." },

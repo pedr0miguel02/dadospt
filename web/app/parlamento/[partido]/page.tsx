@@ -23,7 +23,7 @@ import "@/components/graficos/graficos.css";
 import "../parlamento.css";
 import "./partido.css";
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 export const dynamicParams = false;
 export function generateStaticParams() {
   const d = dadosParlamento();

@@ -63,7 +63,6 @@
 
 /* O Orçamento em números (components/orcamento/OrcamentoNumeros.tsx) */
 .oe-contas { display: grid; gap: 16px; }
-.oe-contas .titulo-seccao { display: flex; align-items: center; gap: 8px; }
 .oe-contas-intro { color: var(--tinta-2); max-width: 75ch; }
 .oe-contas-numeros { display: flex; flex-wrap: wrap; gap: 1px; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); background: var(--linha); margin: 4px 0 8px; }
 .oe-contas-numeros > div { flex: 1 1 170px; min-width: 0; padding: 16px 18px; background: var(--superficie); display: grid; gap: 4px; align-content: start; }

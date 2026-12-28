@@ -18,7 +18,7 @@
 .ab-legenda i { width: 12px; height: 12px; border-radius: 3px; background: var(--ab); }
 .ab-legenda strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
 .ab-seccao { padding-top: 40px; display: grid; gap: 14px; }
-.ab-seccao .titulo-seccao { margin-bottom: 0; display: flex; align-items: center; gap: 8px; }
+.ab-seccao .titulo-seccao { margin-bottom: 0; }
 .ab-lista { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .ab-lista li { display: grid; grid-template-columns: 1.6em minmax(8em, 13em) minmax(0, 1fr) 3.5em; gap: 10px; align-items: center; font-size: 0.93rem; }
 .ab-lista-n { color: var(--tinta-3); font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }

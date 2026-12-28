@@ -72,7 +72,7 @@ function Escaloes({ d, nome, sel, ano }: { d: DadosRendimentos; nome: string; se
     <>
       <h3 className="pgn-sub" id="rei-escaloes">Em cada 100 contribuintes de {nome}, por rendimento bruto anual</h3>
       <div className="rei-escaloes" ref={ref} data-visto={visto ? "" : undefined} role="img" aria-label={ESCALOES.map((e, i) => `${e}: ${p1((v[i] / s) * 100)}`).join("; ")}>
-        {ESCALOES.map((e, i) => <div key={e} data-dica={`${e}\n${v[i].toLocaleString("pt-PT")} pessoas em ${ano}\n${nome}: ${p1((v[i] / s) * 100)}\nPortugal: ${p1((pt[i] / sp) * 100)}`}>
+        {ESCALOES.map((e, i) => <div key={e} data-dica={`${e}\n${v[i].toLocaleString("pt-PT", { useGrouping: "always" })} pessoas em ${ano}\n${nome}: ${p1((v[i] / s) * 100)}\nPortugal: ${p1((pt[i] / sp) * 100)}`}>
           <div className="rei-pontos" style={{ "--l": Math.ceil(alto / 5) } as React.CSSProperties}>{Array.from({ length: c[i] }, (_, j) => <i key={j} data-g={Math.min(4, i)} style={{ "--i": i * 5 + j } as React.CSSProperties} />)}</div>
           <b>{p1((v[i] / s) * 100)}</b><span>{e}</span><small>País: {p1((pt[i] / sp) * 100)}</small>
         </div>)}
@@ -94,7 +94,7 @@ function Evolucao({ d, nomes, sel, setSel }: { d: DadosRendimentos; nomes: Recor
       <p className="pgn-frase">{a !== null && b !== null ? <>De {d.anos[0]} a {d.anos[u]}, o rendimento mediano declarado em {nomes[sel]} passou de {e0(a)} para <b>{e0(b)}</b>, mais {p1((b / a - 1) * 100)}.</> : <>Não há valores publicados para todos os anos em {nomes[sel]}.</>} No país aumentou {p1((y / x - 1) * 100)}.</p>
       <div className="rei-evolucao">
         <LinhaAnos anos={anos} altura={260} zero={false} area={false} formatar={un} rotulo={`Rendimento bruto mediano em ${nomes[sel]} e no país`} linhas={[{ nome: nomes[sel], valores: c.med, cor: "var(--azulejo)" }, { nome: "Portugal", valores: d.pais.med, cor: "var(--tinta-3)", fina: true }]} />
-        <div><h3 className="pgn-sub">Parte do rendimento paga em IRS</h3><div className="rei-colunas" ref={ref} data-visto={visto ? "" : undefined} role="img" aria-label={anos.map((z, i) => `${z}: ${c.pct[i] === null ? "sem valor" : p1(c.pct[i]!)}, país ${p1(d.pais.pct[i]!)}`).join("; ")}>{anos.map((z, i) => <div key={z} data-dica={`${z}\n${nomes[sel]}: ${c.pct[i] === null ? "sem valor" : p1(c.pct[i]!)}\nPortugal: ${p1(d.pais.pct[i]!)}`} style={{ "--i": i } as React.CSSProperties}><div><i style={{ "--v": (c.pct[i] ?? 0) / max } as React.CSSProperties} /><i data-p="" style={{ "--v": d.pais.pct[i]! / max } as React.CSSProperties} /></div><b>{c.pct[i] === null ? "–" : c.pct[i]!.toLocaleString("pt-PT", { minimumFractionDigits: 1 })}</b><span>{z.slice(2)}</span></div>)}</div></div>
+        <div><h3 className="pgn-sub">Parte do rendimento paga em IRS</h3><div className="rei-colunas" ref={ref} data-visto={visto ? "" : undefined} role="img" aria-label={anos.map((z, i) => `${z}: ${c.pct[i] === null ? "sem valor" : p1(c.pct[i]!)}, país ${p1(d.pais.pct[i]!)}`).join("; ")}>{anos.map((z, i) => <div key={z} data-dica={`${z}\n${nomes[sel]}: ${c.pct[i] === null ? "sem valor" : p1(c.pct[i]!)}\nPortugal: ${p1(d.pais.pct[i]!)}`} style={{ "--i": i } as React.CSSProperties}><div><i style={{ "--v": (c.pct[i] ?? 0) / max } as React.CSSProperties} /><i data-p="" style={{ "--v": d.pais.pct[i]! / max } as React.CSSProperties} /></div><b>{c.pct[i] === null ? "–" : c.pct[i]!.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1 })}</b><span>{z.slice(2)}</span></div>)}</div></div>
       </div>
     </section>
   );

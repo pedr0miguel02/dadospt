@@ -8,10 +8,10 @@ import { dadosPrecipitacao } from "./meteorologia";
 
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 const dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
-const g = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).replace("-", "−")} °C`;
-const gc = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: 0 }).replace("-", "−")}°`;
-const mm = (v: number) => `${v.toLocaleString("pt-PT", { maximumFractionDigits: v < 10 ? 1 : 0 })} mm`;
-const n = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0 });
+const g = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 }).replace("-", "−")} °C`;
+const gc = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 }).replace("-", "−")}°`;
+const mm = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 10 ? 1 : 0 })} mm`;
+const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 });
 
 /** Os dias em que a chuva de um concelho passa os 100 mm e o triplo do que choveu em 95 % dos outros: quase sempre um erro de uma estação. */
 function diasIsolados(p: NonNullable<ReturnType<typeof dadosPrecipitacao>>): Map<number, { c: string; v: number }> {

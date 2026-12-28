@@ -3,7 +3,7 @@ import Link from "@/components/Ligacao";
 import { MOTIVOS, type ResumoAlteracoes } from "@/lib/alteracoesTipos";
 import { euros, percentagem } from "@/lib/euros";
 
-const n = (x: number) => x.toLocaleString("pt-PT");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 
 /** Cada quadrado junta os contratos com o mesmo preço inicial (na horizontal) e a mesma mudança (na vertical). */
 export function Grelha({ grelha }: { grelha: ResumoAlteracoes["grelha"] }) {
@@ -21,7 +21,7 @@ export function Grelha({ grelha }: { grelha: ResumoAlteracoes["grelha"] }) {
       <line x1={e} x2={L} y1={y(-1)} y2={y(-1)} className="gr-zero" /><line x1={e} x2={L} y1={y(9)} y2={y(9)} className="gr-metade" />
       <text x={L - 4} y={y(9) - 7} textAnchor="end" className="gr-nota">mais de metade acima do preço inicial</text>
       {[-10, 0, 10, 20].map((v) => <text key={v} x={e - 8} y={y(v - 1) + 4} textAnchor="end" className="dac-eixo">{v > 0 ? "+" : v < 0 ? "−" : ""}{Math.abs(v * 5)} %</text>)}
-      {[[15, "1000 €"], [20, "10 mil €"], [25, "100 mil €"], [30, "1 M€"], [35, "10 M€"], [40, "100 M€"]].map(([v, t]) => <text key={t} x={x(v as number)} y={A - 12} textAnchor={v === 15 ? "start" : "middle"} className="dac-eixo">{t}</text>)}
+      {[[15, "1 000 €"], [20, "10 mil €"], [25, "100 mil €"], [30, "1 M€"], [35, "10 M€"], [40, "100 M€"]].map(([v, t]) => <text key={t} x={x(v as number)} y={A - 12} textAnchor={v === 15 ? "start" : "middle"} className="dac-eixo">{t}</text>)}
     </svg>
   );
 }

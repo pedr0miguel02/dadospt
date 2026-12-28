@@ -7,7 +7,7 @@ import { Info, Ler } from "@/components/Info";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { enderecoBandeira } from "@/lib/bandeirasImagem";
 
-const p = (v: number) => v.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+const p = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 3 });
 export interface Paga { c: string; nome: string; v: number; x: number; y: number; r: number }
 
 export function Quota({ quota, paises, raio, hoje, pago, fonte }: { quota: [number, number][]; paises: Paga[]; raio: number; hoje: number; pago: { valor: string; dia: string } | null; fonte: React.ReactNode }) {

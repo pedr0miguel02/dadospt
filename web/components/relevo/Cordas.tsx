@@ -63,7 +63,7 @@ export function Cordas({ cordas }: { cordas: Corda[] }) {
     cx.addEventListener("pointermove", onde); cx.addEventListener("pointerdown", onde);
     return () => { cancelAnimationFrame(id); ro.disconnect(); io.disconnect(); cx.removeEventListener("pointermove", onde); cx.removeEventListener("pointerdown", onde); };
   }, [cordas]);
-  const c = cordas[n], graus = (39.66826 + c[0] / 111.03).toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), km = c[2].filter((v) => v >= 0).length;
+  const c = cordas[n], graus = (39.66826 + c[0] / 111.03).toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 }), km = c[2].filter((v) => v >= 0).length;
   const perfil = useMemo(() => { const v = c[2], m = 210; let d = "", dentro = false; v.forEach((z, i) => { const X = c[1] + i; if (z < 0) { if (dentro) d += `L${X - 1} ${m}Z`; dentro = false; return; } d += dentro ? `L${X} ${m - z}` : `M${X} ${m}L${X} ${m - z}`; dentro = true; }); return d + (dentro ? `L${c[1] + v.length - 1} ${m}Z` : ""); }, [c]);
   return (
     <section className="rl-heroi" data-fundo="marinho" aria-labelledby="rl-cordas">
