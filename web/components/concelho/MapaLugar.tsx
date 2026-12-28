@@ -47,8 +47,10 @@ export function MapaLugar({ nome, dentro, este, distrito, legenda }: {
   let w = x1 - x0, h = y1 - y0;
   if (w / h > 1.9) { const n = w / 1.9; y0 -= (n - h) / 2; h = n; }
   if (h / w > 1.25) { const n = h / 1.25; x0 -= (n - w) / 2; w = n; }
+  // Os vizinhos que chegam à margem do quadro, e não só à área do desenho: sem eles via-se um retângulo dentro do cartão
+  const mx = w * 0.2, my = h * 0.2;
   const desenho: FormaLugar[] = [
-    ...(ilhas ? [] : formas.filter((g) => !slugs.has(g.codigo) && !recorteDoCodigo(g.codigo) && g.caixa[2] > x0 && g.caixa[0] < x0 + w && g.caixa[3] > y0 && g.caixa[1] < y0 + h)
+    ...(ilhas ? [] : formas.filter((g) => !slugs.has(g.codigo) && !recorteDoCodigo(g.codigo) && g.caixa[2] > x0 - mx && g.caixa[0] < x0 + w + mx && g.caixa[3] > y0 - my && g.caixa[1] < y0 + h + my)
       .map((g) => ({ codigo: g.codigo, nome: g.nome, d: compactar(g.d), fora: true }))),
     ...minhas.map((g) => ({ codigo: g.codigo, nome: g.nome, d: compactar(g.d), slug: slugs.get(g.codigo), este: g.codigo === este || undefined, c: [r1((g.caixa[0] + g.caixa[2]) / 2), r1((g.caixa[1] + g.caixa[3]) / 2), r1(Math.min(g.caixa[2] - g.caixa[0], g.caixa[3] - g.caixa[1]) / 2)] as [number, number, number] })),
   ];

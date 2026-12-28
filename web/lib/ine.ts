@@ -1077,7 +1077,8 @@ const NUTS2024 = ["19", "1A", "1B", "1C", "1D"];
 
 /** Código da área no mapa do site (ver pipeline/pipeline/mapas.py), ou null se não for deste nível. */
 export function codigoNoMapa(geocod: string, nivel: NivelMapa): string | null {
-  if (nivel === "concelho") return (geocod.length === 4 || geocod.length === 7) && /^\d{4}$/.test(geocod.slice(-4)) ? geocod.slice(-4) : null;
+  // «0000» e «9999» são residência ignorada e estrangeiro: não são concelhos
+  if (nivel === "concelho") return (geocod.length === 4 || geocod.length === 7) && /^(0[1-9]|1[0-8]|3[12]|4[1-9])\d{2}$/.test(geocod.slice(-4)) ? geocod.slice(-4) : null;
   if (nivel === "nuts3") return geocod.length === 3 ? geocod : null;
   return geocod.length === 2 && geocod !== "PT" ? geocod : null;
 }

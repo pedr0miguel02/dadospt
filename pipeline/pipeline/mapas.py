@@ -54,7 +54,11 @@ NUTS2024 = ("19", "1A", "1B", "1C", "1D")
 def codigo(geocod: str, nivel: str) -> str | None:
     if nivel == "concelho":
         # NUTS com o município (7 carateres) ou só o código do município (4 algarismos)
-        return geocod[-4:] if len(geocod) in (4, 7) and geocod[-4:].isdigit() else None
+        c = geocod[-4:]
+        if len(geocod) not in (4, 7) or not c.isdigit():
+            return None
+        # «0000» e «9999» são residência ignorada e estrangeiro: não são concelhos e não contam para a posição
+        return c if "01" <= c[:2] <= "18" or c[:2] in ("31", "32") or "41" <= c[:2] <= "49" else None
     if nivel == "nuts3":
         return geocod if len(geocod) == 3 else None
     return geocod if len(geocod) == 2 and geocod != "PT" else None

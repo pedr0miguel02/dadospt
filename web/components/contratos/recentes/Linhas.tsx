@@ -26,8 +26,10 @@ export function Linhas({ contratos, nomes, concelhos, esconder }: {
               <a className="crc-objeto" href={urlBase(id)} rel="noopener">{objeto || "Sem descrição"}</a>
               <p className="crc-quem">
                 {ent[2] & 1 ? <a href={`/contratos/lupa?nif=${ent[0]}`}>{ent[1]}</a> : ent[1]}
-                <svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                {emp ? (emp[2] & 2 ? <a href={`/contratos/lupa?nif=${emp[0]}&empresa=1`}>{emp[1]}</a> : emp[1]) : m === -1 ? "Pessoa singular" : m === -3 ? "Fornecedor de outro país, sem NIF português" : "Várias empresas"}
+                <span className="crc-para">
+                  <svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <span>{emp ? (emp[2] & 2 ? <a href={`/contratos/lupa?nif=${emp[0]}&empresa=1`}>{emp[1]}</a> : emp[1]) : m === -1 ? "Pessoa singular" : m === -3 ? "Fornecedor de outro país, sem NIF português" : "Várias empresas"}</span>
+                </span>
               </p>
               <p className="crc-notas">
                 <span><i className={`gc-ponto gc-${grupo.cor}`} />{grupo.nome}</span>

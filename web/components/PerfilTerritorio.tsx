@@ -19,7 +19,7 @@ function Valor({ v, valor }: { v: ValorTerritorio; valor: number }) {
   return (
     <>
       <span className="numero">{p.numero}</span>
-      {p.sufixo && <span className="unidade">{p.sufixo === "%" ? " %" : ` ${p.sufixo}`}</span>}
+      {p.sufixo && <span className="unidade">{p.sufixo.startsWith("%") ? `\u00a0${p.sufixo}` : ` ${p.sufixo}`}</span>}
     </>
   );
 }

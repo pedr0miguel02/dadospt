@@ -49,6 +49,9 @@
 .ele-lead strong { font-weight: 620; }
 .ele-nota { max-width: 72ch; color: var(--tinta-3); font-size: 0.88rem; line-height: 1.5; }
 .ele-mais a { font-weight: 570; color: var(--azulejo); }
+/* Nas secções do concelho: ar entre o texto, o gráfico e a ligação seguinte */
+.ct-camara > .ele-nota + :not(p), .ct-camara > .ele-mais { margin-top: 16px; }
+.ct-camara.mt-concelho > .titulo-seccao { margin-bottom: 14px; }
 
 /* Filtros: ao descer, ficam encostados à barra de cima, com fundo opaco (nada passa por trás) */
 .ele-controlos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; position: sticky; top: var(--cabecalho-real, var(--cabecalho)); z-index: 15;
@@ -185,6 +188,7 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-entrada-faixa span { min-width: 2px; }
 
 /* Página do concelho: a Câmara em cada eleição */
+.perfil + .ele-historico { margin-top: 60px; }
 .ele-historico { display: grid; gap: 14px; scroll-margin-top: calc(var(--cabecalho) + 16px); }
 .ele-historico-lista { display: grid; gap: 2px; border-radius: 26px; overflow: hidden; }
 .ele-historico-ano {
@@ -196,7 +200,6 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-historico-data a:hover { color: var(--azulejo); }
 .ele-historico-vencedor { grid-area: venc; display: grid; gap: 2px; }
 .ele-historico-vencedor p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.ele-historico-vencedor .ele-nome { padding-left: 20px; }
 .ele-historico-maioria { font-size: 0.78rem; color: var(--tinta-3); }
 .ele-vereadores { grid-area: ver; display: flex; flex-wrap: wrap; gap: 3px; }
 .ele-vereadores li { width: 14px; height: 14px; border-radius: 3px; }
@@ -393,7 +396,6 @@ svg.hemiciclo circle { transition: fill 0.5s var(--curva), opacity 0.35s var(--c
   .ele-tabela { font-size: 0.86rem; }
   .ele-tabela thead th, .ele-tabela tbody th, .ele-tabela tbody td { padding-inline: 4px; }
   .ele-tabela :is(th, td):first-child { padding-left: 0; } .ele-tabela :is(th, td):last-child { padding-right: 0; }
-  .ele-nome { padding-left: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ele-entrada, .ele-mapa .mapa-distrito { transition: none; }

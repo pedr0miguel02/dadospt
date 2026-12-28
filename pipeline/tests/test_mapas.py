@@ -101,3 +101,10 @@ def test_regioes_de_um_mapa_por_concelho_e_renovacao_pelo_catalogo(monkeypatch, 
     # O INE atualizou o indicador: refaz-se, mesmo sem o valor nacional ter mudado
     (catalogo / "ine-indicadores.json").write_text(json.dumps({"indicadores": [["0000001", "X", 0, 0, 6, "S7A2024", "2026-12-01"]]}), encoding="utf-8")
     assert f"data/mapas/{d.id}.json" in mapas.atualizar([d], set(), dados, catalogo, None)
+
+
+def test_residencia_ignorada_e_estrangeiro_nao_sao_concelhos():
+    from pipeline.mapas import codigo
+
+    assert codigo("0000", "concelho") is None and codigo("9999", "concelho") is None
+    assert codigo("16D0101", "concelho") == "0101" and codigo("3003103", "concelho") == "3103" and codigo("2004301", "concelho") == "4301"

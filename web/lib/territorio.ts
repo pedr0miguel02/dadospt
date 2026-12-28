@@ -74,6 +74,17 @@ function seccao(tipo: TipoTerritorio, idMapa: string): string {
   return lerMapa(idMapa)?.nivel === "concelho" ? "#concelhos" : "#regioes";
 }
 
+/** Meses, depois do fim do período, até o valor de um território deixar de ser atual (os mesmos das listas do INE, ver continuaAtualizado). */
+const MESES_ATUAL: Partial<Record<Frequencia, number>> = { anual: 36, letivo: 36, semestral: 18, trimestral: 15, mensal: 12 };
+const HOJE = new Date();
+/** false quando o último valor por território é antigo, mesmo que o do país seja recente (ex.: os formadores das escolas profissionais só têm concelhos até 2018/19). */
+function periodoAtual(periodo: string, frequencia: Frequencia): boolean {
+  const m = /^(\d{4})(?:-(?:Q([1-4])|S([12])|(\d{2})))?/.exec(periodo);
+  if (!m) return true;
+  const mes = m[2] ? Number(m[2]) * 3 : m[3] ? Number(m[3]) * 6 : m[4] ? Number(m[4]) : 12;
+  return HOJE.getFullYear() * 12 + HOJE.getMonth() + 1 - (Number(m[1]) * 12 + mes) <= (MESES_ATUAL[frequencia] ?? 36);
+}
+
 const cacheIndicadores = new Map<TipoTerritorio, IndicadorTerritorio[]>();
 /**
  * Indicadores com valores por concelho, por distrito ou por região: os das páginas do site com
@@ -92,11 +103,11 @@ export function indicadoresTerritorio(tipo: TipoTerritorio): IndicadorTerritorio
     let id = f.id;
     if (tipo === "distritos") {
       const d = lerDistritos(f.id);
-      if (!d) continue;
+      if (!d || !periodoAtual(d.periodos[d.periodos.length - 1], d.frequencia ?? "anual")) continue;
       chave = `${d.url}|${JSON.stringify(d.distritos.map((x) => x.valores[d.periodos[d.periodos.length - 1]]))}`;
     } else {
       const x = mapaPara(tipo, f.id);
-      if (!x) continue;
+      if (!x || !periodoAtual(x.m.periodos[x.m.periodos.length - 1], x.m.frequencia)) continue;
       id = x.id;
       // O mesmo indicador do INE com os mesmos valores é o mesmo mapa, mesmo com outro nome ou unidade
       chave = `${x.m.url}|${JSON.stringify(x.m.valores[x.m.periodos[x.m.periodos.length - 1]])}`;
@@ -110,10 +121,11 @@ export function indicadoresTerritorio(tipo: TipoTerritorio): IndicadorTerritorio
   for (const i of territorioINE()) {
     let id = `ine.${i.c}`;
     if (tipo === "distritos") {
-      if (!lerDistritos(id)) continue;
+      const d = lerDistritos(id);
+      if (!d || !periodoAtual(d.periodos[d.periodos.length - 1], d.frequencia ?? "anual")) continue;
     } else {
       const x = mapaPara(tipo, id);
-      if (!x) continue;
+      if (!x || !periodoAtual(x.m.periodos[x.m.periodos.length - 1], x.m.frequencia)) continue;
       id = x.id;
     }
     // As páginas próprias mostram os valores na secção de cada território; as outras, na secção
@@ -166,6 +178,8 @@ function valorEm(
     const doPeriodo = valores(p);
     const v = doPeriodo[codigo];
     if (v === undefined) continue;
+    // O último valor deste território é antigo (ex.: um concelho que só teve hotéis em 2015): não é um valor atual
+    if (!periodoAtual(p, extra.frequencia)) return null;
     const todos = Object.values(doPeriodo);
     const evolucao: [number, string, number][] = [];
     for (let j = Math.max(0, k - 40); j <= k; j++) {

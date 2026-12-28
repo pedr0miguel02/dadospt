@@ -2344,9 +2344,9 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 /* Página de cada concelho: o concelho no seu distrito, ampliado */
 .mapa-distrito { margin: 0; display: grid; gap: 10px; width: 100%; max-width: 440px; justify-self: center; }
 @media (min-width: 860px) { figure.mapa-distrito { max-width: none; margin-top: 22px; } }
-.mapa-distrito-quadro { position: relative; padding: 14px; border-radius: 34px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha); }
+.mapa-distrito-quadro { position: relative; border-radius: 34px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha); }
 .mapa-distrito-quadro { overflow: hidden; }
-.mapa-distrito-quadro .mapa-zoom-svg { display: block; width: 100%; height: auto; max-height: 480px; margin: 0 auto; }
+.mapa-distrito-quadro .mapa-zoom-svg { display: block; width: 100%; height: auto; max-height: 480px; margin: 0 auto; overflow: visible; }
 .md-todos { fill: color-mix(in oklab, var(--azulejo) 58%, var(--superficie)); }
 .md-ligacao:hover .md-todos, .md-ligacao:focus-visible .md-todos { fill: var(--azulejo); }
 .mapa-distrito-quadro .mapa-zoom-lugar text { fill: #0a1626; stroke: rgba(255, 255, 255, 0.75); }

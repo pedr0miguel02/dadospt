@@ -256,7 +256,7 @@ export function cartaoAlbufeiras(): CartaoPartilha | null {
           tipo: "numeros", colunas: 3, itens: [
             { rotulo: "Volume armazenado", valor: n0(b.percentagem), sufixo: "%", detalhe: "Da capacidade total das albufeiras monitorizadas" },
             ...(antes ? [{ rotulo: "Há um ano", valor: n0(antes.percentagem), sufixo: "%", detalhe: `Boletim de ${dataSimples(antes.data)}` }] : []),
-            ...(b.variacao_pct !== null ? [{ rotulo: "Face ao boletim anterior", valor: `${b.variacao_pct >= 0 ? "+" : "−"}${numero(Math.abs(b.variacao_pct), 2)}`, sufixo: "%", detalhe: "Variação do volume armazenado" }] : []),
+            ...(b.variacao_pct !== null ? [{ rotulo: "Face ao boletim anterior", valor: `${b.variacao_pct >= 0 ? "+" : "−"}${numero(Math.abs(b.variacao_pct), 2)}`, sufixo: "p.p.", detalhe: "Variação da água armazenada, em percentagem da capacidade" }] : []),
           ],
         },
         { tipo: "barras", itens: barras, coluna: "% da capacidade de cada bacia", referencia: `Média de ${MESES[m - 1]} desde 1990/91`, minimo: 0, maximo: 100, legenda: [{ cor: "#2b78b8", rotulo: "Acima da média do mês" }, { cor: "#a9c8fb", rotulo: "Abaixo da média do mês" }] },

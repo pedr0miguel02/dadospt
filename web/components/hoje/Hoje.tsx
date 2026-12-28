@@ -501,7 +501,7 @@ function Albufeiras({ a }: { a: NonNullable<PacoteHoje["albufeiras"]> }) {
         {a.haUmAno !== null && <span className="hj-tanque-antes"><span>Há um ano, {numero(a.haUmAno, 0)}&nbsp;%</span></span>}
         <span className="hj-tanque-valor" data-baixo={a.percentagem < 30 ? "" : undefined}>{numero(a.percentagem, 0)}<small>&nbsp;%</small></span>
       </div>
-      <p>Da capacidade das albufeiras do continente, no boletim de {d} de {MESES[m - 1]}{a.variacao !== null ? `: ${a.variacao >= 0 ? "subiu" : "desceu"} ${numero(Math.abs(a.variacao), 2)}\u00a0% face ao boletim anterior` : ""}.</p>
+      <p>Da capacidade das albufeiras do continente, no boletim de {d} de {MESES[m - 1]}{a.variacao !== null ? `: ${a.variacao >= 0 ? "subiu" : "desceu"} ${numero(Math.abs(a.variacao), 2)}\u00a0pontos percentuais face ao boletim anterior` : ""}.</p>
       <p className="hj-suave">{a.acimaDaMedia} das {a.bacias} bacias com dados estão acima da média de {MESES[m - 1]} desde 1990/91.</p>
     </>
   );

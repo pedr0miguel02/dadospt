@@ -106,7 +106,7 @@ export default function Albufeiras() {
               <div data-sinal={subiu ? "mais" : "menos"}>
                 <dt>Numa semana</dt>
                 <dd>{numeroComSinal(ultimo.variacao_hm3, 0)}{" "}hm³</dd>
-                {ultimo.variacao_pct !== null && <dd className="ab-nota">{subiu ? "subiu" : "desceu"} {numero(Math.abs(ultimo.variacao_pct), 2)}{" "}% face ao boletim anterior</dd>}
+                {ultimo.variacao_pct !== null && <dd className="ab-nota">{subiu ? "mais" : "menos"} {numero(Math.abs(ultimo.variacao_pct), 2)}{"\u00a0"}pontos percentuais da capacidade do que no boletim anterior</dd>}
               </div>
             )}
             {haUmAno && (

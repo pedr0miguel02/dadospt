@@ -20,7 +20,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 /** Valor curto, para não repetir a unidade: "82,9 %", "1 234 €", "82,5". */
 function curto(v: number, unidade: string, casas: number): string {
   const p = partesDoValor(v, unidade, casas);
-  if (p.sufixo.startsWith("%")) return `${p.numero}\u2009%`;
+  if (p.sufixo.startsWith("%")) return `${p.numero}\u00a0%`;
   if (p.sufixo.startsWith("€")) return `${p.numero} €`;
   return p.numero;
 }
