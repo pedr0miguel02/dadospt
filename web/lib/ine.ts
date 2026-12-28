@@ -14,6 +14,7 @@
  *   período, por isso pedem-se os períodos em lotes (listas longas dão erro no INE);
  * - os erros chegam com HTTP 200 e "Sucesso": {"Falso": [{"Msg": …}]}.
  */
+import { podeTerValorNovo } from "./ritmoIne";
 import correcoes from "./ine-correcoes.json";
 import type { Frequencia, Polaridade, Ponto, SerieCliente } from "./tipos";
 
@@ -1046,12 +1047,14 @@ const atualizados = new Map<string, Promise<ResumoINE>>();
 /**
  * A cópia guardada com o último período tal como o INE o tem agora: um só pedido ao INE (os valores
  * do último período, sem metadados). Se o INE já tiver um período que a cópia não tem, pede-se o
- * resumo completo (resumoINE). Poupa pedidos ao INE nas listas, que têm dezenas de indicadores.
+ * resumo completo (resumoINE). Poupa pedidos ao INE nas listas, que têm dezenas de indicadores: se ainda
+ * não pode haver um período novo (lib/ritmoIne.ts), nem se pergunta.
  */
 export function resumoAtualizado(codigo: string, g: Guardado): Promise<ResumoINE> {
   const existente = atualizados.get(codigo);
   if (existente) return existente;
   const p = (async () => {
+    if (!podeTerValorNovo(g.meta)) return resumoDe(codigo, g.meta, g.linhas);
     const dims: Record<string, string> = {};
     for (const d of g.meta.dims.slice(1)) dims[`Dim${d.num}`] = categoriaPorOmissao(d);
     const resposta = await naFila(() => pedir("valores", { op: "2", varcd: codigo, lang: "PT", ...dims }));
