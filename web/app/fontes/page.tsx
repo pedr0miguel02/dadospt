@@ -221,7 +221,7 @@ export default function Fontes() {
               <p>
                 Se uma verificação falha ou a fonte não responde, mantém-{"⁠"}se o último valor validado. As revisões de valores já
                 publicados são aceites; as revisões grandes e as variações invulgares no último período ficam registadas para
-                verificação. As outras recolhas têm verificações próprias e, se falharem, também mantêm a versão anterior.
+                verificação. Se a fonte deixar de publicar um valor recente durante três dias, esse valor sai do site. As outras recolhas têm verificações próprias e, se falharem, também mantêm a versão anterior.
               </p>
             </section>
 
@@ -235,7 +235,7 @@ export default function Fontes() {
                 <li><strong>Totais do SNS.</strong> O Portal da Transparência do SNS publica a maior parte dos dados por unidade de saúde, sem total nacional. Nesses indicadores, o total é a soma dos valores publicados para todas as unidades e está assinalado na página do indicador.</li>
                 <li><strong>Séries encadeadas.</strong> Quando a fonte publica o mesmo indicador em versões sucessivas, as versões são unidas depois de confirmada a coincidência dos valores nos períodos comuns. Nenhum valor é alterado.</li>
                 <li><strong>Distritos.</strong> O INE publica poucos indicadores por distrito. Nas contagens anuais publicadas por concelho (pessoas, empresas, hectares), o valor de cada distrito é a soma dos seus concelhos, apresentada só nos anos em que o total coincide com o valor nacional publicado pelo INE (diferença até 0,5 %), e assinalada no mapa.</li>
-                <li><strong>Indicadores sem total.</strong> O INE publica alguns indicadores só por categoria (por exemplo, por quartil ou por especialidade médica), sem um total. A página abre na primeira categoria e escreve o nome dela junto ao valor. Esses indicadores não entram nas páginas dos concelhos, dos distritos e das regiões.</li>
+                <li><strong>Indicadores sem total.</strong> O INE publica alguns indicadores só por categoria (por exemplo, por quartil ou por especialidade médica), sem um total. A página abre na mediana, quando os valores estão divididos em quartis, ou na primeira categoria, e escreve o nome dela junto ao valor. Esses indicadores não entram nas páginas dos concelhos, dos distritos e das regiões.</li>
                 <li><strong>Unidades.</strong> Alguns valores mudam apenas de unidade: por exemplo, os preços dos combustíveis, publicados em euros por 1000 litros, são apresentados em euros por litro.</li>
                 <li><strong>Contagens e somas de registos.</strong> Quando a fonte publica registos individuais (contratos públicos, projetos dos fundos europeus, estabelecimentos de alojamento local, postos de combustível e outros), as contagens, os totais e as ordenações são feitos pelo site a partir desses registos, sem os alterar. Nos fundos do PRR, o valor de cada concelho reparte cada projeto pelas percentagens publicadas; no desemprego registado, o total do continente é a soma dos concelhos, igual ao valor publicado.</li>
                 <li><strong>Medianas e quartis.</strong> Nos gráficos de distribuição, a mediana e os limites da metade central são calculados pelo site a partir dos valores publicados. No Atlas dos concelhos, a frase sobre a relação entre dois indicadores usa a correlação de Spearman. Estes cálculos servem para interpretar o gráfico e não são indicadores novos.</li>
