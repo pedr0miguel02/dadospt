@@ -785,7 +785,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
           )}
           <Bases bases={dia.bases} catalogoIne={pacote.catalogoIne} />
         </div>
-        <aside className="hj-publicacoes-lado" aria-label="Publicações esperadas">
+        <div role="group" className="hj-publicacoes-lado" aria-label="Publicações esperadas">
           <h3 className="hj-subtitulo">Esperado hoje <span className="hj-contagem">{dia.esperadas.length}</span></h3>
           <ListaPublicacoes itens={dia.esperadas} vazio="Nenhuma publicação com data prevista para hoje." detalhe="periodo" />
           {dia.proximas && (
@@ -799,7 +799,7 @@ export function Hoje({ pacote }: { pacote: PacoteHoje }) {
             </>
           )}
           <p className="hj-mais"><Link href="/calendario/publicacoes">Calendário de publicações</Link> <Link href="/semana">Valores publicados esta semana</Link></p>
-        </aside>
+        </div>
       </section>
 
       <section className="hj-quadro" aria-labelledby="hj-numeros">

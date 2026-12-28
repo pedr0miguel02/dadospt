@@ -77,7 +77,7 @@ export function IndicadorBPortugal({ fonte = "bportugal" }: { fonte?: FonteSerie
       .map(([s, i]) => ({ c: s, t: nomeNaListaBP(cat, i) }));
   }, [cat, ind, serie]);
 
-  if (serie === undefined || (!cat && !falhou)) return <p className="bd-estado">A carregar o indicador…</p>;
+  if (serie === undefined || (!cat && !falhou)) return <p className="bd-estado bd-abrir" role="status">A carregar o indicador…</p>;
   if (falhou) {
     return (
       <div className="bd-aviso" role="alert">

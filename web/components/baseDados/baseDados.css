@@ -38,6 +38,9 @@
 /* --- Avisos e estados -------------------------------------------------------------------------- */
 
 .bd-estado { color: var(--tinta-2); padding: 12px 0; }
+/* Enquanto a página abre: o rodapé fica fora do ecrã e o que está por baixo do cartão só aparece no lugar certo */
+.bd-abrir, .bd-indicador { min-height: 100svh; } .bd-abrir { margin: 0; }
+.indicador-lado:has(> .bd-carregar) ~ .indicador-pe { visibility: hidden; }
 .bd-aviso {
   display: grid; gap: 12px; justify-items: start; max-width: 72ch; margin: 8px 0;
   padding: 16px 20px; background: var(--superficie); border-radius: 24px;
@@ -46,7 +49,7 @@
 
 .bd-carregar { display: grid; gap: 12px; color: var(--tinta-2); padding: 28px 0 40px; max-width: 420px; }
 /* No cartão do último valor, o espaço que ele vai ocupar, para a página não saltar */
-.indicador-mudanca > .bd-carregar { min-height: 230px; align-content: center; padding: 0; }
+.indicador-lado > .bd-carregar { min-height: 280px; align-content: center; padding: 0; }
 .bd-carregar-barra {
   display: block; height: 3px; border-radius: 3px; background: var(--grelha); position: relative; overflow: hidden;
 }

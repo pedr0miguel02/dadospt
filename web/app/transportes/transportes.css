@@ -362,3 +362,5 @@ html.tr-sem-rolar { overflow: hidden; }
   .tr-composicao { height: 50px; }
   .tr-composicao > span::before { left: 4px; right: 4px; height: 11px; top: 9px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--pedra) 82%, transparent) 0 8px, transparent 8px 11px); }
 }
+/* O espaço das primeiras 24 estradas, enquanto a lista não chega */
+.tr-estradas[data-espera] { min-height: 380px; } @media (max-width: 700px) { .tr-estradas[data-espera] { min-height: 1100px; } }

@@ -208,7 +208,7 @@ export function IndicadorEurostat() {
 
   // --- Página ---
 
-  if (codigo === undefined || (!cat && !falhou)) return <p className="bd-estado">A carregar o indicador…</p>;
+  if (codigo === undefined || (!cat && !falhou)) return <p className="bd-estado bd-abrir" role="status">A carregar o indicador…</p>;
   if (falhou) {
     return (
       <div className="bd-aviso" role="alert">

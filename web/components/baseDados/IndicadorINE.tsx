@@ -119,7 +119,7 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
   const [territorios, setTerritorios] = useState<Estado<LinhaINE[]>>({ tipo: "vazio" });
   const [nivelT, setNivelT] = useState("");
   const [ordemT, setOrdemT] = useState<"valor" | "nome">("valor");
-  const [catalogo, setCatalogo] = useState<CatalogoINE | null>(null);
+  const [catalogo, setCatalogo] = useState<CatalogoINE | null>(null), [semCatalogo, setSemCatalogo] = useState(false);
   const [tentativa, setTentativa] = useState(0);
   /** A cópia guardada: a página abre logo com ela e troca-a, sem aviso, pela resposta do INE quando chega. */
   const [guardado, setGuardado] = useState<Guardado | null>(null);
@@ -134,7 +134,7 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
       setComparar(e.comparar);
     };
     ler();
-    carregarCatalogo().then(setCatalogo, () => {});
+    carregarCatalogo().then(setCatalogo, () => setSemCatalogo(true));
     window.addEventListener("popstate", ler);
     return () => window.removeEventListener("popstate", ler);
   }, []);
@@ -441,7 +441,8 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
 
   // --- Página ---
 
-  if (codigo === undefined) return <p className="bd-estado">A carregar o indicador…</p>;
+  // O nome, a explicação e as versões vêm do catálogo: espera-se por ele, para a página não saltar quando chegarem
+  if (codigo === undefined || (codigo && !catalogo && !semCatalogo)) return <p className="bd-estado bd-abrir" role="status">A carregar o indicador…</p>;
   if (codigo === null) {
     return (
       <div className="bd-aviso" role="alert">
