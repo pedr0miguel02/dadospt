@@ -3084,7 +3084,7 @@ text.halo { paint-order: stroke; stroke: var(--halo, var(--pedra)); stroke-width
 
 /* O caminho e o botão «Partilhar» da página, na mesma linha */
 .caminho-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-top: 28px; }
-.caminho-linha > .caminho { padding-top: 0; flex: 1 1 auto; min-width: 0; }
+.caminho-linha > .caminho { padding-top: 0; flex: 1 1 0; min-width: 60%; }
 .caminho-linha > .partilhar { margin-left: auto; }
 /* Sem mais nada no caminho, o botão fica ao lado do título, em vez de ocupar uma linha vazia */
 body:has(.mnv-barra) .caminho-linha:has(> .caminho > a[href="/"]:only-child):has(+ .tema-cabeca) { position: relative; z-index: 3; flex-wrap: nowrap; align-items: flex-start; height: 0; padding: 0; } body:has(.mnv-barra) .caminho-linha:has(> .caminho > a[href="/"]:only-child):has(+ .tema-cabeca) > .partilhar { margin-top: 30px; }

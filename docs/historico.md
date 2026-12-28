@@ -36,6 +36,16 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Números**: os milhares têm sempre espaço, também nos números de quatro algarismos (`useGrouping: "always"`), e o espaço é o normal (U+00A0): o espaço fino do tipo de letra mede 0,11 em e desaparecia nos números grandes.
   A diferença entre duas percentagens diz-se sempre em pontos percentuais.
 - **Campos**: `--campo`, `--campo-linha` e `--seta-de-campo` em `globals.css`: os campos de escrever e de escolher têm fundo ou linha visível em qualquer painel e a mesma seta em todas as páginas.
+- **Códigos novos do INE**: o INE dá outro código ao mesmo indicador quando mudam as regiões, a base ou a classificação, e o código novo começa com dois a quatro anos. O site passa a usar o novo quando já é mais recente (`lib/catalogoIne.ts`)
+  e as cópias guardam os anos do código anterior em `antes`, só quando os valores comuns coincidem (`encadear` em `resumos_ine.py`). A ficha técnica indica o código anterior.
+- **Tabelas do Eurostat paradas**: o nível de preços passou de `prc_ppp_ind` (parada desde julho de 2025) para `prc_ppp_ind_1`. O «Resumo das falhas» verifica todos os dias se alguma tabela em uso não é atualizada há mais de 420 dias.
+- **Contratos públicos**: os fornecedores de outros países não têm NIF português e contavam como pessoas singulares (um contrato de 139 milhões com a Alcatel Submarine Networks aparecia como «uma pessoa singular»). `fornecedor()` em
+  `contratos.py` distingue empresa, fornecedor de outro país sem forma jurídica no nome (sem nome, contado à parte em `de_outro_pais`) e pessoa singular. O IMPIC passou a dar o nome de uma empresa ao NIF do Município das Velas:
+  `NOMES_CERTOS` repõe o nome. Os anos anteriores ao último voltam a ser lidos, um por recolha, quando a leitura tem mais de 30 dias.
+- **Eleições de 1975**: no ficheiro oficial os nulos estão somados aos brancos (a coluna dos nulos está a zero e a dos brancos é a diferença entre votantes e votos nas listas): aparecem num só número (`brancosComNulos`) e não entram nos gráficos.
+- **Dívida das câmaras**: um limite a zero na lista da DGAL («**») é uma câmara que não entregou as contas, e não uma dívida de 0 €. O prazo médio de pagamentos muda de método em 2020 (POCAL para SNC-AP), e a nota diz isso.
+- **Datas de verificação**: «verificado a» usa a última recolha com sucesso (`lib/verificado.ts`), e não a data do ficheiro, que só muda quando a fonte muda.
+- **Nomes dos indicadores do INE**: `nomeLegivel` tira os códigos das contas nacionais («(B.1*g)») e as duas formas do género («Alunas/os»); `nomeBase` continua a ser a chave que junta as versões.
 
 ## 27 de dezembro de 2026: revisão da segurança, dos termos e do contraste
 

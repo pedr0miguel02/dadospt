@@ -105,6 +105,20 @@ def _sem_acentos(t: str) -> str:
 MUNICIPIO = re.compile(r"^(?:c[aâ]mara\s+municipal|munic[ií]pio)\s+(?:d[aeo]s?\s+)?(.+)$", re.I)
 
 
+# Nomes trocados na fonte: desde dezembro de 2026, os ficheiros do IMPIC dão ao NIF do Município das Velas o nome de uma empresa
+# (os contratos, os valores e os objetos são os mesmos que estavam com o nome do município)
+NOMES_CERTOS = {"512075506": "Município das Velas"}
+
+
+def _com_nomes_certos(c: dict) -> dict:
+    for campo in ("adjudicante", "adjudicatarios"):
+        for e in _lista(c.get(campo)):
+            certo = isinstance(e, dict) and NOMES_CERTOS.get((e.get("nifEntContrato") or "").strip())
+            if certo:
+                e["descEntContrato"] = certo
+    return c
+
+
 def contratos_do_json(fluxo: io.BufferedIOBase, tamanho_bloco: int = 4 * 1024 * 1024):
     """Os contratos de um ficheiro "[{...},{...}]", um a um, sem ler o ficheiro inteiro."""
     decodificador = json.JSONDecoder()
@@ -142,7 +156,7 @@ def contratos_do_json(fluxo: io.BufferedIOBase, tamanho_bloco: int = 4 * 1024 * 
                 if fim:
                     raise
                 break
-            yield obj
+            yield _com_nomes_certos(obj)
             i = j
         buf = buf[i:]
         if fim and not buf.strip():
@@ -322,6 +336,8 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         if resumo["n"] < 1000:
             print(f"Contratos {ano}: só {resumo['n']} contratos; fica a versão anterior.")
             continue
+        if len(resumo["municipios"]) < len((por_ano.get(ano) or {}).get("municipios") or []):
+            print(f"::warning::Contratos {ano}: há menos câmaras do que na última leitura; confirmar se algum nome mudou na fonte.")
         por_ano[ano] = resumo
         lidos[ano] = r["atualizado"]
         mudou = True

@@ -38,6 +38,13 @@ def test_contratos_do_json_em_blocos():
     assert list(ct.contratos_do_json(io.BytesIO(b"[]"))) == []
 
 
+def test_nome_trocado_na_fonte():
+    c = _c("7", 10.0, "Consulta Prévia", ("512075506", "Empresa Alfa, S.A."), [("509000001", "Empresa Alfa, Lda.")])
+    lido = list(ct.contratos_do_json(io.BytesIO(json.dumps([c]).encode())))[0]
+    assert lido["adjudicante"][0]["descEntContrato"] == "Município das Velas"
+    assert ct.resumir_ano([lido], 2026)["municipios"][0]["nome"] == "velas"
+
+
 def test_coletiva():
     assert ct._coletiva("509000001", "Empresa Alfa")
     assert ct._coletiva("600000002", "Hospital")

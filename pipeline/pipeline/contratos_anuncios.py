@@ -17,7 +17,7 @@ from pathlib import Path
 from statistics import median
 from zoneinfo import ZoneInfo
 
-from .contratos import _lista
+from .contratos import NOMES_CERTOS, _lista
 
 API = "https://dados.gov.pt/api/1/datasets/contratos-publicos-portal-base-impic-anuncios-de-2012-a-2026/"
 PAGINA = "https://dados.gov.pt/pt/datasets/contratos-publicos-portal-base-impic-anuncios-de-2012-a-2026/"
@@ -115,7 +115,7 @@ def aberto(x: dict, regioes: dict[str, str]) -> dict:
     nif = re.sub(r"\D", "", str(x.get("nifEntidade") or ""))
     a = anterior(x)
     r = {
-        "n": x["nAnuncio"], "p": _dia(x["dataPublicacao"]), "l": _dia(x["DataLimitePropostas"]), "e": [nif, _nome(x.get("designacaoEntidade"))],
+        "n": x["nAnuncio"], "p": _dia(x["dataPublicacao"]), "l": _dia(x["DataLimitePropostas"]), "e": [nif, NOMES_CERTOS.get(nif) or _nome(x.get("designacaoEntidade"))],
         "o": _nome(x.get("descricaoAnuncio")), "t": tipo(x), "v": _valor(x.get("PrecoBase")),
         "c": [c.split(" - ", 1) for c in dict.fromkeys(_lista(x.get("CPVs"))) if " - " in c][:6], "m": _nome(x.get("modeloAnuncio")),
         "k": criterios(x), "nl": len(lotes(x)), "d": _url(x.get("url"), "files.diariodarepublica.pt", "dre.pt", "diariodarepublica.pt"), "s": _url(x.get("PecasProcedimento")),
