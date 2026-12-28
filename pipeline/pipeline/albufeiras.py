@@ -258,6 +258,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, hoje: date | 
     hoje = hoje or datetime.now(timezone.utc).date()
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     boletins = {b["data"]: b for b in antigo.get("boletins", [])}
+    recusados: dict[str, str] = dict(antigo.get("recusados", {}))
 
     principal = cliente.obter(PAGINA).texto
     conhecidos: dict[str, str] = {}
@@ -296,8 +297,12 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, hoje: date | 
         try:
             b = ler_capa(palavras_da_capa(pdf), dia)
         except BoletimInvalido as e:
-            print(f"::warning::Albufeiras: o boletim de {dia} ficou de fora ({e}).")
+            # A Agência pode ter posto outro ficheiro no endereço do boletim: avisa-se uma vez, e nas recolhas seguintes só se escreve no registo.
+            repetido = recusados.get(dia.isoformat()) == str(e)
+            print(f"{'' if repetido else '::warning::'}Albufeiras: o boletim de {dia} ficou de fora ({e}).")
+            recusados[dia.isoformat()] = str(e)
             continue
+        recusados.pop(dia.isoformat(), None)
         b["url"] = origem
         boletins[b["data"]] = b
         novos += 1
@@ -311,6 +316,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, hoje: date | 
         "pagina": PAGINA,
         "bacias": [{"id": i, "nome": n} for i, _, n in BACIAS],
         "boletins": lista,
+        **({"recusados": dict(sorted(recusados.items()))} if recusados else {}),
         "atualizado": agora if novos or not antigo.get("atualizado") else antigo["atualizado"],
         "lido": agora,
     })

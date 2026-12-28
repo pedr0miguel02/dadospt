@@ -29,7 +29,7 @@ const MAX_HORAS_SEM_PUBLICAR = 24;
 const JANELAS = [0, 9, 13, 17];
 
 /** Ficheiros que não entram na compilação do site. */
-const FORA_DO_SITE = [/^docs\//, /^\.github\//, /^pipeline\//, /^data\/brutos\//, /^README\.md$/, /^atualizar-dados\.bat$/];
+const FORA_DO_SITE = [/^docs\//, /^\.github\//, /^pipeline\//, /^data\/brutos\//, /^data\/recolhas\.json$/, /^README\.md$/, /^atualizar-dados\.bat$/];
 /** Valores por concelho, região ou distrito (um ficheiro por indicador). */
 const TERRITORIO = /^data\/(mapas|distritos)\/[^/]+\.json$/;
 /** Onde estão os ficheiros da Assembleia (pipeline/parlamento_ficheiros.py). */

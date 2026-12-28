@@ -220,7 +220,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.comando == "extras":
         from .extras import recolher as recolher_extras
-        recolher_extras(forcar=args.forcar)
+        from .registo import regista
+        recolher_extras(forcar=args.forcar, registar=regista)
         return 0
 
     if args.comando == "paises":
@@ -337,5 +338,21 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if rel.alertas_essenciais else 0
 
 
+def main_vigiado() -> int:
+    """Corre o comando e deixa registado se correu bem (data/recolhas.json; ver registo.py)."""
+    from .registo import PASSOS, regista
+
+    passo = sys.argv[1] if len(sys.argv) > 1 else ""
+    if passo not in PASSOS:
+        return main()
+    try:
+        codigo = main()
+    except Exception as e:  # noqa: BLE001 — regista-se e o erro segue o seu caminho
+        regista(passo, PASSOS[passo], str(e) or type(e).__name__)
+        raise
+    regista(passo, PASSOS[passo], None if codigo == 0 else f"terminou com o código {codigo}")
+    return codigo
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_vigiado())

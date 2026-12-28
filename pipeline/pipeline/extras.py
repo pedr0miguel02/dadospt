@@ -10,6 +10,7 @@ import json
 import re
 import signal
 import time
+from collections.abc import Callable
 from contextlib import contextmanager
 from datetime import datetime
 from importlib import import_module
@@ -22,6 +23,7 @@ CATALOGO_INE = Path(__file__).resolve().parents[2] / "catalogo" / "ine-indicador
 
 # módulo: o que recolhe
 RECOLHAS = {
+    "presidentes_camaras": "Presidentes de câmara (DGAL, Portal Autárquico)",
     "servicos_publicos": "Lojas do Cidadão e Espaços Cidadão (ARTE)",
     "migracoes": "Migrações (Eurostat)",
     "orcamento_estado": "Orçamento do Estado aprovado (Entidade Orçamental)",
@@ -155,11 +157,12 @@ def limite_de_tempo(segundos: int):
         signal.signal(signal.SIGALRM, anterior)
 
 
-def recolher(forcar: bool = False, limite: int = LIMITE_POR_RECOLHA) -> dict[str, bool | None]:
+def recolher(forcar: bool = False, limite: int = LIMITE_POR_RECOLHA, registar: Callable[[str, str, str | None], None] | None = None) -> dict[str, bool | None]:
+    """`registar`: chamada no fim de cada recolha com (nome, descrição, erro ou None); ver registo.py."""
     res: dict[str, bool | None] = {}
     datas = {} if forcar else datas_do_ine()
     for modulo, descricao in RECOLHAS.items():
-        inicio = time.monotonic()
+        inicio, erro = time.monotonic(), None
         try:
             with limite_de_tempo(limite):
                 m = import_module(f".{modulo}", __package__)
@@ -169,10 +172,12 @@ def recolher(forcar: bool = False, limite: int = LIMITE_POR_RECOLHA) -> dict[str
                 res[modulo] = m.recolher(forcar=forcar or novo)
         except TempoEsgotado:
             print(f"::warning::{descricao}: a recolha passou de {limite // 60} minutos e foi interrompida; fica a versão anterior.")
-            res[modulo] = None
+            res[modulo], erro = None, f"passou de {limite // 60} minutos"
         except Exception as e:  # noqa: BLE001 — uma fonte em baixo não para as outras
             print(f"::warning::{descricao}: a recolha falhou ({str(e)[:200]}); fica a versão anterior.")
-            res[modulo] = None
+            res[modulo], erro = None, str(e) or type(e).__name__
+        if registar:
+            registar(modulo, descricao, erro)
         demora = time.monotonic() - inicio
         if demora > 60:
             print(f"  ({descricao}: {demora / 60:.1f} minutos)")

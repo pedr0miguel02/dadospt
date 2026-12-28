@@ -75,3 +75,28 @@ def test_enderecos_e_ano_hidrologico():
     assert a.ligacoes(pagina) == {"20261207": a.BASE + "/sites/default/files/_SNIAMB_Agua/DRH/MonitorizacaoAvaliacao/BoletimAlbufeiras/2026_2027/Dez2026/20261207.pdf"}
     assert a.paginas_dos_anos('<a href="https://apambiente.pt/agua/ano-hidrologico-20262027#">') == ["https://apambiente.pt/agua/ano-hidrologico-20262027"]
     assert [d.isoformat() for d in a._segundas(date(2026, 12, 1), date(2026, 12, 15))] == ["2026-12-07", "2026-12-14"]
+
+
+def test_avisa_so_uma_vez_do_mesmo_boletim_errado(tmp_path, monkeypatch, capsys):
+    """O endereço de um boletim pode ter o ficheiro de outra semana: o aviso sai na primeira vez, e nas seguintes só fica no registo."""
+    from types import SimpleNamespace
+
+    saida = tmp_path / "albufeiras.json"
+    monkeypatch.setattr(a, "SAIDA", saida)
+    monkeypatch.setattr(a, "paginas_dos_anos", lambda p: ["pagina"])
+    monkeypatch.setattr(a, "ligacoes", lambda t: {"20260223": "a.pdf", "20260302": "b.pdf"})
+    monkeypatch.setattr(a, "palavras_da_capa", lambda pdf: [])
+
+    def ler(palavras, dia):
+        if dia.isoformat() == "2026-02-23":
+            raise a.BoletimInvalido("a data do título não é a do boletim")
+        return {"data": dia.isoformat(), "bacias": {}}
+
+    monkeypatch.setattr(a, "ler_capa", ler)
+    cliente = SimpleNamespace(obter=lambda url, **k: SimpleNamespace(texto="", conteudo=b"%PDF-1.7"))
+    hoje = date(2026, 3, 2)
+    a.recolher(cliente=cliente, hoje=hoje)
+    assert "::warning::Albufeiras: o boletim de 2026-02-23" in capsys.readouterr().out
+    a.recolher(cliente=cliente, hoje=hoje)
+    segunda = capsys.readouterr().out
+    assert "o boletim de 2026-02-23 ficou de fora" in segunda and "::warning::" not in segunda

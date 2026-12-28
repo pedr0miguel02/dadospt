@@ -105,7 +105,7 @@ jobs:
           fi
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
           # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
-          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/organizacoes ../data/estado.json)" ]; then
+          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/organizacoes ../data/estado.json ../data/recolhas.json)" ]; then
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           else
             echo "mudou=false" >> "$GITHUB_OUTPUT"
@@ -150,6 +150,7 @@ jobs:
             data/organizacoes/onu-conselho.json
             data/organizacoes/votacoes-onu.json
             data/estado.json
+            data/recolhas.json
           if-no-files-found: error
           retention-days: 1
 
@@ -174,7 +175,7 @@ jobs:
           NOVOS: ${{ runner.temp }}/novos
         run: |
           cd "$NOVOS"
-          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes|filtros|temas|organizacoes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
+          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -path ./recolhas.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes|filtros|temas|organizacoes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
           if [ -n "$estranhos" ]; then
             echo "::error::Ficheiros inesperados nos dados recebidos:"
             echo "$estranhos"
@@ -212,6 +213,7 @@ jobs:
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           cp "$NOVOS/estado.json" data/estado.json
+          if [ -f "$NOVOS/recolhas.json" ]; then cp "$NOVOS/recolhas.json" data/recolhas.json; fi
           cp "$NOVOS"/series/*.json data/series/
           if [ -d "$NOVOS/distritos" ]; then mkdir -p data/distritos && cp "$NOVOS"/distritos/*.json data/distritos/; fi
           if [ -d "$NOVOS/mapas" ]; then mkdir -p data/mapas && cp "$NOVOS"/mapas/*.json data/mapas/; fi
@@ -231,7 +233,7 @@ jobs:
           if [ -d "$NOVOS/filtros" ]; then mkdir -p data/filtros && cp "$NOVOS"/filtros/*.json data/filtros/; fi
           if [ -d "$NOVOS/temas" ]; then mkdir -p data/temas && cp "$NOVOS"/temas/*.json data/temas/; fi
           if [ -d "$NOVOS/organizacoes" ]; then mkdir -p data/organizacoes && cp "$NOVOS"/organizacoes/*.json data/organizacoes/; fi
-          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/filtros data/temas data/organizacoes data/estado.json
+          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/filtros data/temas data/organizacoes data/estado.json $(ls data/recolhas.json 2>/dev/null)
           if git diff --cached --quiet; then
             echo "Sem alterações nos dados."
           else

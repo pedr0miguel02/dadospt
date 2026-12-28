@@ -33,7 +33,7 @@ def test_o_resumo_das_falhas_descarrega_tudo_o_que_le():
     resumo = (FLUXOS / "resumo-falhas.yml").read_text(encoding="utf-8")
     descarregados = re.search(r"sparse-checkout: \|\n((?:\s{12}\S+\n)+)", resumo)[1].split()
     lidos = set(re.findall(r'open\("((?:data|catalogo)/[^"{]+)"', resumo)) | {f"data/{f}" for f in re.findall(r'^\s+\("([a-z]+/[\w-]+\.json)", "', resumo, re.M)}
-    assert "catalogo/atualizacoes-manuais.json" in lidos
+    assert {"catalogo/atualizacoes-manuais.json", "data/recolhas.json"} <= lidos
     for f in lidos:
         assert any(f == d or f.startswith(f"{d}/") for d in descarregados), f"{f}: o resumo lê-o, mas não o descarrega"
 

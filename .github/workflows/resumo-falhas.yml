@@ -35,6 +35,7 @@ jobs:
           sparse-checkout: |
             catalogo/atualizacoes-manuais.json
             data/estado.json
+            data/recolhas.json
             data/autarquias
             data/contratos
             data/imi
@@ -145,6 +146,16 @@ jobs:
               ("temas/doacoes.json", "atualizado", 430, "Património doado (IGF)"),
           ]
           paradas = []
+          # Cada recolha regista quando correu bem pela última vez (pipeline/pipeline/registo.py), também quando a fonte não tinha nada de novo
+          MAX_DIAS_SEM_SUCESSO = 4
+          try:
+              registo = json.load(open("data/recolhas.json", encoding="utf-8"))
+          except (OSError, ValueError):
+              registo = {}
+          for nome, x in registo.items():
+              ultimo = x.get("sucesso") or x.get("falha_desde") or ""
+              if not ultimo or agora - datetime.fromisoformat(ultimo.replace("Z", "+00:00")) > timedelta(days=MAX_DIAS_SEM_SUCESSO):
+                  paradas.append(f"| {x['descricao']} | recolha `{nome}`: {(x.get('erro') or 'interrompida').replace('|', '/')[:120]} | {ultimo[:10] or 'nunca'} | {MAX_DIAS_SEM_SUCESSO} dias |")
           for ficheiro, campo, dias, nome in RECOLHAS:
               try:
                   lido = json.load(open(f"data/{ficheiro}", encoding="utf-8")).get(campo) or ""
