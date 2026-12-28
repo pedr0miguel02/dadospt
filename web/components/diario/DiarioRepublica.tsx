@@ -120,11 +120,11 @@ export function DiarioRepublica({ atos, grupos }: { atos: (AtoDR & { grupo: stri
             {lista.map((a) => (
               <li key={a.id} data-grupo={a.grupo}>
                 <div className="dr-ato-cabeca">
-                  <a href={a.url} rel="noopener" className="dr-ato-nome">{a.tipo}{a.numero ? ` n.º ${a.numero}` : ""}</a>
+                  <a href={a.url} rel="noopener" className="dr-ato-nome">{a.tipo}{a.numero ? <> <span className="dr-num">n.º{"\u00a0"}{a.numero}</span></> : ""}</a>
                   {a.emissor && <span className="dr-emissor">{a.emissor}</span>}
                   {a.suplemento && <span className="dr-suplemento">Suplemento</span>}
                 </div>
-                <p className="dr-sumario">{a.sumario}</p>
+                <p className="dr-sumario">{a.sumario.replace(/(n\.(?:º|os)|artigos?) (?=\d)/g, "$1\u00a0")}</p>
               </li>
             ))}
           </ol>

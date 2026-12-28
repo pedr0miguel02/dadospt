@@ -15,6 +15,10 @@ não usa), para o site as ler com o mesmo código com que lê as respostas pedid
 
 Um indicador que o INE recusa fica com {"codigo", "lido", "erro"}, para não se repetir a cada hora.
 
+Quando o INE muda as regiões (NUTS de 2013 para as de 2024), a base ou a CAE, publica o mesmo indicador com um
+código novo, que começa com dois a quatro anos, e deixa de atualizar o antigo. A cópia do novo leva então, em
+"antes", os períodos anteriores do antigo (ver encadear), se nos períodos em comum os valores forem os mesmos.
+
 Quais se pedem, por esta ordem, até ao fim do tempo dado: os que ainda não têm cópia; os que o
 INE atualizou depois da cópia (pela data do catálogo); os de cópia mais antiga, se passar de
 DIAS_ATE_RENOVAR. Os que deixaram de ser atualizados ou são projeções saem (as mesmas regras que
@@ -229,6 +233,111 @@ def _gravar(caminho: Path, dados: dict) -> None:
     os.replace(tmp, caminho)
 
 
+# --- O mesmo indicador com um código novo ----------------------------------------------------------
+
+# Diferença máxima, nos períodos em comum, entre a versão antiga e a nova (o INE só revê a nova)
+TOLERANCIA_ENCADEAR = 0.005
+# Unidades que o INE escreve com a escala errada (também usadas pelo site)
+CORRECOES = json.loads((Path(__file__).resolve().parents[2] / "web" / "lib" / "ine-correcoes.json").read_text(encoding="utf-8"))
+TOTAIS = {"portugal", "total", "hm", "tot"}
+
+
+def _sem_versao(texto: str) -> str:
+    """Nome ou dimensões sem o que muda de versão para versão: a série, a base, as NUTS e a CAE."""
+    t = re.sub(r"\((?:s[ée]rie|base) [^)]*?-\s*", "(", texto.lower())
+    t = re.sub(r"\((?:s[ée]rie|base) \d{4}\)", "", t)
+    t = re.sub(r"\(nuts[^)]*\)", "", t)
+    t = re.sub(r"cae rev\.?\s*\d", "cae", t)
+    return re.sub(r"[\s,.\-–]+", " ", t).strip()
+
+
+def _por_omissao(g: dict) -> dict[int, dict]:
+    """A categoria que a cópia tem em cada dimensão (a do território é a 2)."""
+    return {n: cats[0] for n, cats in _categorias(g["meta"]).items() if n >= 2 and cats}
+
+
+def _valores(g: dict) -> dict[str, float]:
+    """Rótulo do período → valor da cópia."""
+    r = {}
+    for bloco in g.get("valores") or []:
+        for rotulo, regs in (bloco.get("Dados") or {}).items():
+            for reg in regs or []:
+                try:
+                    r[rotulo.strip()] = float(str(reg.get("valor", "")).replace(",", "."))
+                except ValueError:
+                    continue
+    return r
+
+
+def anteriores(novo: dict, antigo: dict) -> dict | None:
+    """Os períodos do código antigo anteriores aos do novo, escritos como os do novo; None se os dois não forem o mesmo.
+
+    São o mesmo quando têm a mesma unidade e a mesma escolha por omissão e, em todos os períodos em comum, o mesmo valor. Se as
+    dimensões não forem as mesmas (o novo tem forma jurídica em vez de escalão de pessoal), só contam se mostrarem o total."""
+    a, b = _por_omissao(antigo), _por_omissao(novo)
+    nome = lambda c: _sem_versao(str(c.get("categ_dsg", "")))  # noqa: E731
+    mesmas = set(a) == set(b) and all(nome(a[n]) == nome(b[n]) for n in b)
+    if not mesmas and not all(nome(c) in TOTAIS for c in [*a.values(), *b.values()]):
+        return None
+    escala = lambda g: str(CORRECOES.get(g["codigo"], {}).get("potencia", g["meta"].get("Potencia10") or 0))  # noqa: E731
+    if escala(antigo) != escala(novo) or any(str(antigo["meta"].get(k)) != str(novo["meta"].get(k)) for k in ("UnidadeMedida", "Periodic")):
+        return None
+    va, vb = _valores(antigo), _valores(novo)
+    comuns = va.keys() & vb.keys()
+    if len(comuns) < (1 if mesmas else 2) or any(abs(va[p] - vb[p]) > TOLERANCIA_ENCADEAR * max(abs(va[p]), abs(vb[p])) for p in comuns):
+        return None
+    # A ordem dos períodos é a data em que começam («20220101»)
+    ordem = lambda c: str(c.get("categ_ord", ""))  # noqa: E731
+    if not all(re.fullmatch(r"\d{8}", ordem(c)) for g in (antigo, novo) for c in _categorias(g["meta"])[1]):
+        return None
+    primeiro = min(map(ordem, _categorias(novo["meta"])[1]))
+    herdado = antigo.get("antes") or {}
+    periodos = [c for c in [*(herdado.get("periodos") or []), *_categorias(antigo["meta"])[1]] if ordem(c) < primeiro]
+    nomes = {str(c.get("categ_dsg", "")).strip() for c in periodos}
+    # Escritos como os do novo: o território e as outras dimensões com os códigos dele
+    codigos = {"geocod" if n == 2 else f"dim_{n}": c["categ_cod"] for n, c in b.items()}
+    dados = {}
+    for bloco in [*(herdado.get("valores") or []), *(antigo.get("valores") or [])]:
+        for rotulo, regs in (bloco.get("Dados") or {}).items():
+            if rotulo.strip() in nomes and regs:
+                dados[rotulo] = [{**{k: v for k, v in reg.items() if k in CAMPOS_VALOR}, **codigos} for reg in regs]
+    if not dados:
+        return None
+    return {"codigo": antigo["codigo"], "periodos": sorted(periodos, key=ordem), "valores": [{"Dados": dados}]}
+
+
+def encadear(raiz: Path) -> int:
+    """Junta às cópias dos códigos novos os períodos anteriores do código que substituíram; devolve quantas mudaram."""
+    catalogo = json.loads((raiz / "catalogo" / "ine-indicadores.json").read_text(encoding="utf-8"))
+    pasta = raiz / PASTA
+    versoes: dict[tuple, list] = {}
+    for i in catalogo["indicadores"]:
+        if fim_do_periodo(i[5]) and (pasta / f"{i[0]}.json").exists():
+            versoes.setdefault((_sem_versao(i[1]), i[3]), []).append(i)
+    mudaram = 0
+    for grupo in versoes.values():
+        if len(grupo) < 2:
+            continue
+        # Do que acaba mais cedo para o que acaba mais tarde: o do meio já leva o que herdou
+        grupo.sort(key=lambda i: (fim_do_periodo(i[5]), str(i[6]), i[0]))
+        for n, i in enumerate(grupo):
+            novo = _ler(pasta / f"{i[0]}.json")
+            if not novo or novo.get("erro") or not novo.get("meta"):
+                continue
+            melhor = None
+            for j in grupo[:n]:
+                antigo = _ler(pasta / f"{j[0]}.json")
+                if fim_do_periodo(j[5]) == fim_do_periodo(i[5]) or not antigo or antigo.get("erro") or not antigo.get("meta"):
+                    continue
+                r = anteriores(novo, antigo)
+                if r and (not melhor or len(r["periodos"]) > len(melhor["periodos"])):
+                    melhor = r
+            if melhor and melhor != novo.get("antes"):
+                _gravar(pasta / f"{i[0]}.json", {**novo, "antes": melhor})
+                mudaram += 1
+    return mudaram
+
+
 URL_CODIGOS = "https://www.lusometro.pt/dados/ine-codigos.json"
 
 
@@ -284,6 +393,9 @@ def atualizar(raiz: Path, minutos: float, trabalhadores: int = TRABALHADORES, cl
                     with trinco:
                         contas["sem_resposta"] += 1
                     continue
+                # Os períodos herdados do código antigo ficam (a cópia do antigo pode já ter saído)
+                if "erro" not in dados and (antes := (_ler(pasta / f"{codigo}.json") or {}).get("antes")):
+                    dados["antes"] = antes
                 _gravar(pasta / f"{codigo}.json", dados)
                 with trinco:
                     contas[chave] += 1
@@ -291,5 +403,6 @@ def atualizar(raiz: Path, minutos: float, trabalhadores: int = TRABALHADORES, cl
     with ThreadPoolExecutor(trabalhadores) as ex:
         for f in [ex.submit(trabalhar) for _ in range(trabalhadores)]:
             f.result()
+    contas["encadeados"] = encadear(raiz) if pasta.exists() else 0
     contas["com_copia"] = sum(1 for f in pasta.glob("*.json") if not (_ler(f) or {}).get("erro")) if pasta.exists() else 0
     return contas

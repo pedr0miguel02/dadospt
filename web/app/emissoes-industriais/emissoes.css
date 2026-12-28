@@ -3,7 +3,7 @@
 .emi { display: grid; gap: 44px; }
 .emi-cima { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 44px; align-items: start; }
 .emi-lado { display: grid; gap: 18px; min-width: 0; }
-.emi-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0; color: var(--tinta-2); line-height: 1.35; }
+.emi-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; color: var(--tinta-2); line-height: 1.35; }
 .emi-total > b { font-size: clamp(3.068rem, 2.165rem + 3.609vw, 5.052rem); font-weight: 620; line-height: 0.95; letter-spacing: -0.035em; color: var(--tinta); font-variation-settings: "ROND" 100; font-variant-numeric: normal; }
 .emi-total span { max-width: 26ch; } .emi-total strong { color: var(--tinta); }
 .emi-comandos { display: flex; align-items: flex-start; gap: 14px; }

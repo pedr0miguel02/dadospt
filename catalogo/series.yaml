@@ -5106,10 +5106,11 @@ series:
     fonte:
       adaptador: eurostat
       entidade: Eurostat
-      citacao: "Eurostat, Price level indices (prc_ppp_ind), household final consumption expenditure, EU27_2020 = 100"
-      parametros: {dataset: prc_ppp_ind, filtros: {geo: *geo_ue, na_item: PLI_EU27_2020, ppp_cat: A01}}
+      citacao: "Eurostat, Price level indices based on COICOP 2018 (prc_ppp_ind_1), household final consumption expenditure, EU27_2020 = 100"
+      # dez. 2026: o Eurostat deixou de atualizar prc_ppp_ind em julho de 2025. E011 é o consumo das famílias; A01 inclui também o que o Estado lhes paga.
+      parametros: {dataset: prc_ppp_ind_1, filtros: {geo: *geo_ue, indic_ppp: PLI_EU27_2020, ppp_cat18: E011}}
       seletor: {geo: PT}
-      url_publica: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table?lang=pt
+      url_publica: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=pt
     variantes: {dimensao: geo, titulo: Europa, valores: *paises_ue}
     por_confirmar: false
 
@@ -10011,7 +10012,7 @@ series:
       transportes e do aquecimento.
     tema: energia-e-ambiente
     unidade: GWh
-    casas: 2
+    casas: 0
     tipo_valor: nivel
     frequencia: mensal
     comparacao: ano_anterior

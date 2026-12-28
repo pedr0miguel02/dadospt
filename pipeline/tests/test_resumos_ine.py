@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import httpx
 
 from pipeline.rede import Cliente
-from pipeline.resumos_ine import _categorias, _outra_categoria, atualizar, categoria_por_omissao, codigos_do_site, fim_do_periodo, no_site, tarefas
+from pipeline.resumos_ine import _categorias, _outra_categoria, anteriores, atualizar, categoria_por_omissao, codigos_do_site, encadear, fim_do_periodo, no_site, tarefas
 
 HOJE = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
 
@@ -163,3 +163,55 @@ def test_codigos_do_site_mantem_as_copias_dos_que_tem_poucos_valores():
     sem = {k: v for k, v in codigos.items() if k != "poucos_valores"}
     fabrica = lambda: Cliente(transporte=httpx.MockTransport(lambda r: httpx.Response(200, json=sem)), dormir=lambda s: None)
     assert "0000900" not in codigos_do_site(fabrica)[1]
+
+
+# --- O mesmo indicador com um código novo ---------------------------------------------------------
+
+def _copia(codigo: str, valores: dict[int, float], regiao: str = "NUTS - 2013", **meta) -> dict:
+    return {
+        "codigo": codigo, "lido": "2026-12-10T10:00:00Z", "atualizado_catalogo": "2026-12-01",
+        "meta": {
+            "IndicadorNome": "Internamentos (N.º)", "Periodic": "Anual", "UnidadeMedida": "Número (N.º)", "Potencia10": "0", **meta,
+            "Dimensoes": {"Descricao_Dim": [{"dim_num": "2", "abrv": f"Localização geográfica ({regiao})"}], "Categoria_Dim": [{
+                "Dim_Num1": [{"dim_num": "1", "categ_cod": f"S7A{a}", "categ_dsg": str(a), "categ_ord": f"{a}0101", "categ_nivel": "1"} for a in valores],
+                "Dim_Num2": [{"dim_num": "2", "categ_cod": "PT", "categ_dsg": "Portugal", "categ_ord": "1", "categ_nivel": "1"}]}]},
+        },
+        "valores": [{"Dados": {str(a): [{"geocod": "PT", "valor": str(v), "ind_string": str(v)}] for a, v in valores.items()}}],
+    }
+
+
+def test_os_periodos_do_codigo_antigo_juntam_se_ao_novo_quando_os_valores_em_comum_coincidem():
+    antigo, novo = _copia("0008103", {2020: 10, 2021: 11, 2022: 12, 2023: 13}), _copia("0012862", {2022: 12, 2023: 13, 2024: 14, 2025: 15}, "NUTS - 2024")
+    r = anteriores(novo, antigo)
+    assert r["codigo"] == "0008103"
+    assert [c["categ_dsg"] for c in r["periodos"]] == ["2020", "2021"]
+    assert {p: regs[0]["valor"] for p, regs in r["valores"][0]["Dados"].items()} == {"2020": "10", "2021": "11"}
+
+
+def test_nao_se_juntam_series_com_outros_valores_outra_escala_ou_sem_periodos_em_comum():
+    antigo = _copia("0008103", {2021: 11, 2022: 12, 2023: 13})
+    assert anteriores(_copia("0012862", {2022: 20, 2023: 13, 2024: 14}), antigo) is None
+    assert anteriores(_copia("0012862", {2024: 14, 2025: 15}), antigo) is None
+    assert anteriores(_copia("0012862", {2022: 12, 2023: 13, 2024: 14}, Potencia10="3"), antigo) is None
+    # Com a escala do INE corrigida em web/lib/ine-correcoes.json, já são o mesmo
+    assert anteriores(_copia("0013798", {2022: 12, 2023: 13, 2024: 14}), _copia("0010250", {2021: 11, 2022: 12, 2023: 13}, Potencia10="3"))
+
+
+def test_encadear_grava_na_copia_do_codigo_novo_e_nao_repete(tmp_path):
+    (tmp_path / "catalogo").mkdir()
+    (tmp_path / "data" / "ine").mkdir(parents=True)
+    (tmp_path / "catalogo" / "ine-indicadores.json").write_text(json.dumps({"periodicidades": ["Anual"], "subtemas": [], "indicadores": [
+        ["0008103", "Internamentos (N.º)", 0, 0, 0, "S7A2023", "2025-12-18", 0, "Localização geográfica (NUTS - 2013)"],
+        ["0012862", "Internamentos (N.º)", 0, 0, 0, "S7A2025", "2026-12-14", 0, "Localização geográfica (NUTS - 2024)"],
+    ]}), encoding="utf-8")
+    pasta = tmp_path / "data" / "ine"
+    for g in (_copia("0008103", {2021: 11, 2022: 12, 2023: 13}), _copia("0012862", {2022: 12, 2023: 13, 2024: 14, 2025: 15}, "NUTS - 2024")):
+        (pasta / f"{g['codigo']}.json").write_text(json.dumps(g), encoding="utf-8")
+    assert encadear(tmp_path) == 1
+    assert json.loads((pasta / "0012862.json").read_text(encoding="utf-8"))["antes"]["codigo"] == "0008103"
+    assert "antes" not in json.loads((pasta / "0008103.json").read_text(encoding="utf-8"))
+    assert encadear(tmp_path) == 0
+    # A cópia do antigo sai do site: o que o novo herdou fica
+    (pasta / "0008103.json").unlink()
+    assert encadear(tmp_path) == 0
+    assert "antes" in json.loads((pasta / "0012862.json").read_text(encoding="utf-8"))

@@ -10,6 +10,8 @@
 # deixam um aviso nos registos: se a última leitura com sucesso for mais antiga do que o prazo de cada uma, entram na
 # mesma issue. (Em dez. 2026 a Assembleia passou a recusar os pedidos e só se deu por isso quatro dias depois.)
 #
+# Vê também se o Eurostat deixou de atualizar alguma das tabelas usadas no site.
+#
 # Corre todos os dias de manhã: abre ou fecha a issue em qualquer dia, mas só junta comentários às segundas. Só lê
 # os dados; não muda o código nem os dados.
 
@@ -34,6 +36,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             catalogo/atualizacoes-manuais.json
+            catalogo/eurostat-indicadores.json
+            catalogo/series.yaml
+            pipeline/pipeline
             data/estado.json
             data/recolhas.json
             data/autarquias
@@ -51,7 +56,7 @@ jobs:
         id: lista
         run: |
           python3 - <<'FIM'
-          import json, os
+          import csv, glob, io, json, os, re, urllib.request
           from datetime import datetime, timedelta, timezone
           agora = datetime.now(timezone.utc)
           linhas = []
@@ -169,6 +174,29 @@ jobs:
                   continue
               if agora - quando > timedelta(days=dias):
                   paradas.append(f"| {nome} | `{ficheiro}` | {quando:%Y-%m-%d} | {dias} dias |")
+          # Tabelas do Eurostat que o site usa e que a fonte deixou de atualizar: costuma haver uma nova com outro código. (Em dez. 2026, o
+          # nível de preços estava em 2024 porque prc_ppp_ind parou em julho de 2025 e os valores novos já saíam em prc_ppp_ind_1.)
+          SEM_ATUALIZAR = 420
+          CONHECIDAS = {"hlth_ehis_al1e": "inquérito feito de cinco em cinco anos ou mais", "avia_par_pt": "as rotas de todos os países pararam no 4.º trimestre de 2024"}
+          try:
+              pedido = urllib.request.Request("https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en", headers={"User-Agent": "LusometroBot/1.0 (+https://www.lusometro.pt; dados abertos)"})
+              with urllib.request.urlopen(pedido, timeout=90) as r:
+                  indice = {x[1].strip().lower(): (x[0].strip(), x[3].strip()) for x in csv.reader(io.TextIOWrapper(r, encoding="utf-8"), delimiter="\t") if len(x) > 6 and x[2] in ("dataset", "table")}
+          except Exception as e:  # noqa: BLE001 - fica para o dia seguinte
+              print(f"::warning::Índice do Eurostat sem resposta: {type(e).__name__}")
+              indice = {}
+          usadas = set()
+          for ficheiro in ["catalogo/series.yaml", "catalogo/eurostat-indicadores.json", *glob.glob("pipeline/pipeline/*.py")]:
+              sem_comentarios = re.sub(r"(?m)^\s*#.*$", "", open(ficheiro, encoding="utf-8").read())
+              usadas |= set(re.findall(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)+|t[a-z]{2,4}\d{3,5}", sem_comentarios)) & indice.keys()
+          for codigo in sorted(usadas - CONHECIDAS.keys()):
+              titulo, atualizada = indice[codigo]
+              try:
+                  quando = datetime.strptime(atualizada, "%d.%m.%Y").replace(tzinfo=timezone.utc)
+              except ValueError:
+                  continue
+              if agora - quando > timedelta(days=SEM_ATUALIZAR):
+                  paradas.append(f"| Tabela do Eurostat sem atualizações: {titulo[:90].replace('|', '/')} | `{codigo}` | {quando:%Y-%m-%d} | {SEM_ATUALIZAR} dias |")
           # O que se atualiza à mão: a partir da data de cada linha, atualizar o ficheiro e mudar a data em catalogo/atualizacoes-manuais.json
           MANUAIS = json.load(open("catalogo/atualizacoes-manuais.json", encoding="utf-8"))["itens"]
           rever = [f"- {x['que']} (desde {x['rever']}): `{x['onde']}`. Fonte: {x['fonte']}." for x in MANUAIS if f"{agora:%Y-%m-%d}" >= x["rever"]]

@@ -138,7 +138,7 @@ function Barras({ d, p, mudar }: { d: DadosPoluentes; p: Poluente; mudar: (p: Po
 }
 
 function Paises({ d, nomes, p }: { d: DadosPoluentes; nomes: Record<string, string>; p: ComMeta }) {
-  const c = d.compromissos, u = c.anos.length - 1, [caixa, W] = useLargura<HTMLDivElement>(1180), l = Object.keys(c.paises[p]).map((g) => ({ g, v: mudou(c.paises[p][g], u)!, m: c.metas[p][g][0], m2: c.metas[p][g][1] })).sort((a, b) => a.v - b.v), mal = l.filter((x) => x.v > -x.m), filas = W < 620 ? [l.slice(0, 14), l.slice(14)] : [l], sup = Math.max(6, ...l.map((x) => x.v)) + 8, inf = -100, A = W < 620 ? 190 : 270, Y = (v: number) => 18 + ((sup - v) / (sup - inf)) * A, passo = (W - 46) / (W < 620 ? 14 : 27);
+  const c = d.compromissos, u = c.anos.length - 1, [caixa, W] = useLargura<HTMLDivElement>(1180), l = Object.keys(c.paises[p]).map((g) => ({ g, v: mudou(c.paises[p][g], u)!, m: c.metas[p][g][0], m2: c.metas[p][g][1] })).sort((a, b) => a.v - b.v), mal = l.filter((x) => x.v > -x.m), filas = W < 620 ? [l.slice(0, 9), l.slice(9, 18), l.slice(18)] : [l], sup = Math.max(6, ...l.map((x) => x.v)) + 8, inf = -100, A = W < 620 ? 170 : 270, Y = (v: number) => 18 + ((sup - v) / (sup - inf)) * A, passo = (W - 46) / (W < 620 ? 9 : 27);
   return (
     <section className="parlamento-seccao" aria-labelledby="fum-paises">
       <TituloSeccao id="fum-paises">

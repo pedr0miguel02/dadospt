@@ -288,11 +288,13 @@ ESPECIAIS: dict[str, dict[str, tuple[str, dict[str, str]]]] = {
     "populacao-com-65-ou-mais-anos": {"indic_de": ("Idade", {
         "PC_Y65_MAX": "65 ou mais anos", "PC_Y0_14": "Dos 0 aos 14 anos", "PC_Y15_24": "Dos 15 aos 24 anos", "PC_Y25_49": "Dos 25 aos 49 anos", "PC_Y50_64": "Dos 50 aos 64 anos",
         "PC_Y65_79": "Dos 65 aos 79 anos", "PC_Y80_MAX": "80 ou mais anos"})},
-    "nivel-de-precos": {"ppp_cat": ("Bens e serviços", {
-        "A01": "Consumo das famílias", "A0101": "Alimentação e bebidas não alcoólicas", "A01010101": "Pão e cereais", "A01010102": "Carne", "A01010103": "Peixe", "A01010104": "Leite, queijo e ovos",
-        "A01010105": "Azeite, óleos e gorduras", "A01010106": "Fruta, legumes e batatas", "A010201": "Bebidas alcoólicas", "A010202": "Tabaco", "A010301": "Roupa", "A010302": "Calçado",
-        "A0104": "Habitação, água, eletricidade e gás", "A010405": "Eletricidade, gás e outros combustíveis", "A010501": "Mobiliário", "A010503": "Eletrodomésticos", "A0106": "Saúde",
-        "A010701": "Automóveis e outros veículos", "A010703": "Transportes de passageiros", "A0108": "Comunicações", "A0109": "Lazer e cultura", "A0110": "Educação", "A0111": "Restaurantes e hotéis"})},
+    "nivel-de-precos": {"ppp_cat18": ("Bens e serviços", {
+        "E011": "Consumo das famílias", "A0101": "Alimentação", "A01010101": "Pão, arroz e massa", "A01010102": "Carne", "A01010103": "Peixe e marisco", "A01010104": "Leite, queijo e ovos",
+        "A01010105": "Azeite, óleos e manteiga", "A01010106": "Fruta", "A01010107": "Legumes e batatas", "A01010108": "Açúcar e doces", "A01010109": "Refeições preparadas",
+        "A010102": "Bebidas sem álcool", "A010201": "Bebidas alcoólicas", "A010203": "Tabaco", "A010301": "Roupa", "A010302": "Calçado", "A0104": "Habitação, água e energia",
+        "A010405": "Eletricidade e gás", "A010501": "Móveis e tapetes", "A010503": "Eletrodomésticos", "A0106": "Saúde", "A010701": "Carros", "A010702": "Combustíveis",
+        "A010703": "Transportes de passageiros", "A0108": "Comunicações", "A010801": "Telemóveis e computadores", "A0109": "Desporto, lazer e cultura", "A0110": "Educação",
+        "A0111": "Restaurantes e hotéis", "A0112": "Outros bens e serviços"})},
     "contas-com-o-exterior": {"bop_item": ("Balança", {
         "CA": "Balança corrente", "G": "Bens", "S": "Serviços", "IN1": "Rendimento primário (juros, dividendos, salários)", "IN2": "Rendimento secundário (remessas, transferências)",
         "KA": "Balança de capital", "CKA": "Balança corrente e de capital"})},

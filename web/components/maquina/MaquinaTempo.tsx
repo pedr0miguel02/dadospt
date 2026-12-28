@@ -193,7 +193,7 @@ export function MaquinaTempo({ dados }: { dados: DadosMaquina }) {
           <button type="button" className="mq-tocar" aria-label={toca ? "Parar" : "Ver a evolução"} onClick={() => { if (!toca && ano >= ultimo) setAno(primeiro); setToca(!toca); }}>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">{toca ? <path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z" /> : <path d="M4.5 2.6v12.8L15.2 9z" />}</svg>
           </button>
-          <div className="fl"><CampoEscolha rotulo="Comparar com" valor={String(com)} aoMudar={(v) => setCom(Number(v))} opcoes={Array.from({ length: ultimo - primeiro + 1 }, (_, i) => ultimo - i).map((a) => ({ valor: String(a), rotulo: a === ultimo ? `${a}, o mais recente` : String(a) }))} /></div>
+          <div className="fl"><CampoEscolha rotulo="Comparar com" valor={String(com)} aoMudar={(v) => setCom(Number(v))} opcoes={Array.from({ length: ultimo - primeiro + 1 }, (_, i) => ultimo - i).map((a) => ({ valor: String(a), rotulo: a === ultimo ? `${a} (último)` : String(a) }))} /></div>
         </div>
         <Fita dados={dados} ano={ano} com={com} onAno={mudar} />
       </section>

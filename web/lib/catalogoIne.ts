@@ -16,7 +16,7 @@ import path from "node:path";
 import { catalogoEurostat } from "./catalogoEurostat";
 import { lerDistritos, lerMapa, lerSerie, paginas } from "./dados";
 import { entraNoSite, entraSemContarValores } from "./curadoriaIne";
-import { agruparCatalogo, categoriaMostrada, chaveDoNome, continuaAtualizado, metaDaResposta, nucleoDoNome, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
+import { agruparCatalogo, anoDoCodigo, categoriaMostrada, chaveDoNome, continuaAtualizado, metaDaResposta, nomeDoIndicador, nucleoDoNome, unidadeDoTitulo, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
 
 function pastaDados(): string {
   return process.env.DADOS_DIR ? path.resolve(process.env.DADOS_DIR) : path.resolve(process.cwd(), "..", "data");
@@ -36,10 +36,12 @@ function periodosGuardados(codigo: string): number | null {
   const f = path.resolve(pastaDados(), "..", "data", "ine", `${codigo}.json`);
   if (!existsSync(f)) return null;
   try {
-    const g = JSON.parse(readFileSync(f, "utf-8")) as { erro?: string; meta?: unknown; valores?: { Dados?: Record<string, { valor?: string }[]> }[] };
+    type Blocos = { Dados?: Record<string, { valor?: string }[]> }[];
+    const g = JSON.parse(readFileSync(f, "utf-8")) as { erro?: string; meta?: unknown; valores?: Blocos; antes?: { valores: Blocos } };
     if (g.erro || !g.meta || !g.valores) return null;
     const comValor = new Set<string>();
-    for (const bloco of g.valores) {
+    // Com os períodos anteriores do código que este substituiu, quando a cópia os tem
+    for (const bloco of [...(g.antes?.valores ?? []), ...g.valores]) {
       for (const [periodo, linhas] of Object.entries(bloco.Dados ?? {})) if (linhas.some((l) => l.valor !== undefined && l.valor !== "")) comValor.add(periodo);
     }
     return comValor.size;
@@ -70,11 +72,29 @@ export function catalogoINE(): CatalogoINE {
       (i) => continuaAtualizado(c, i, hoje) && !/proje[cç][õo]es/i.test(i[1]) && !/ na (Área Euro|União Europeia)\b/i.test(i[1]) && entraSemContarValores(c, i),
     );
     const periodos = new Map(candidatos.map((i) => [i[0], periodosGuardados(i[0])]));
-    cache = { ...c, indicadores: candidatos.filter((i) => entraNoSite(c, i, periodos.get(i[0]) ?? null)) };
-    cachePoucosValores = candidatos.filter((i) => !entraNoSite(c, i, periodos.get(i[0]) ?? null)).map((i) => i[0]).sort();
+    const entram = new Set(candidatos.filter((i) => entraNoSite(c, i, periodos.get(i[0]) ?? null)).map((i) => i[0]));
+    // Quando o INE recomeça um indicador com outro código (regiões de 2024, outra base, outra CAE), o antigo deixa de ser
+    // atualizado e o novo só tem dois ou três anos: entra mesmo assim, para a página não parar no último ano do antigo
+    // (dez. 2026: os hospitais estavam em 2023 e o INE já tinha 2025). Sem cópia, espera por ela.
+    const anoDoAntigo = new Map<string, number>();
+    const versao = (i: EntradaCatalogo) => `${chaveDoNome(nomeDoIndicador(i[1]))}|${unidadeDoTitulo(i[1]).toLowerCase()}|${i[3]}`;
+    for (const i of c.indicadores) if (entram.has(i[0])) anoDoAntigo.set(versao(i), Math.max(anoDoAntigo.get(versao(i)) ?? 0, anoDoCodigo(i[5])));
+    const semCopia: string[] = [];
+    for (const i of c.indicadores) {
+      const antigo = entram.has(i[0]) ? undefined : anoDoAntigo.get(versao(i));
+      if (antigo === undefined || anoDoCodigo(i[5]) <= antigo || !continuaAtualizado(c, i, hoje)) continue;
+      const n = periodos.get(i[0]) ?? periodosGuardados(i[0]);
+      if (n === null) semCopia.push(i[0]);
+      else if (n >= MINIMO_SUCESSOR) entram.add(i[0]);
+    }
+    cache = { ...c, indicadores: c.indicadores.filter((i) => entram.has(i[0])) };
+    cachePoucosValores = [...new Set([...candidatos.filter((i) => !entram.has(i[0])).map((i) => i[0]), ...semCopia])].sort();
   }
   return cache;
 }
+
+/** Valores que o código novo de um indicador que já está no site tem de ter para tomar o lugar do antigo. */
+const MINIMO_SUCESSOR = 2;
 
 let cachePoucosValores: string[] = [];
 /**
@@ -370,12 +390,23 @@ export function itensINEForaDoSite(): { c: string; t: string; tema: string }[] {
   return r;
 }
 
-/** O que é cada indicador do INE sem página própria, pelo código (catalogo/ine-explicacoes.json). */
+let cacheExplicacoes: Record<string, string> | null = null;
+/**
+ * O que é cada indicador do INE sem página própria, pelo código (catalogo/ine-explicacoes.json). Quando o INE lhe dá um código
+ * novo, a explicação do antigo passa para o novo: procura-se pelo nome no catálogo completo, que também tem os que já saíram.
+ */
 export function explicacoesINE(): Record<string, string> {
+  if (cacheExplicacoes) return cacheExplicacoes;
   const f = path.resolve(path.dirname(caminhoCatalogoINE()), "ine-explicacoes.json");
   if (!existsSync(f)) return {};
-  const e = JSON.parse(readFileSync(f, "utf-8")) as { explicacoes?: Record<string, string> };
-  return e.explicacoes ?? {};
+  const r = { ...((JSON.parse(readFileSync(f, "utf-8")) as { explicacoes?: Record<string, string> }).explicacoes ?? {}) };
+  const porNome = new Map<string, string>();
+  for (const i of (JSON.parse(readFileSync(caminhoCatalogoINE(), "utf-8")) as CatalogoINE).indicadores) if (r[i[0]]) porNome.set(chaveDoNome(nomeDoIndicador(i[1])), r[i[0]]);
+  for (const g of gruposForaDoSite()) {
+    const texto = porNome.get(g.chave);
+    if (texto) for (const v of g.versoes) r[v[0]] ??= texto;
+  }
+  return (cacheExplicacoes = r);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -405,6 +436,8 @@ export interface ItemTerritorioINE {
   href: string;
   /** A página própria, quando o indicador do INE é o de uma página sem valores por território. */
   slug?: string;
+  /** O código que o INE lhe deu entretanto, ainda sem os valores por território guardados no site. */
+  porCopiar?: string;
 }
 
 /**
@@ -422,6 +455,11 @@ function categoriaSemTotal(codigo: string): string | null {
   } catch {
     return null;
   }
+}
+
+/** Os valores por território de um código já estão guardados no site (pipeline/pipeline/mapas_ine.py)? */
+function temMapaGuardado(codigo: string): boolean {
+  return [["mapas", `ine.${codigo}.json`], ["mapas", `ine.${codigo}.regioes.json`], ["distritos", `ine.${codigo}.json`]].some((p) => existsSync(path.join(pastaDados(), ...p)));
 }
 
 let cacheTerritorio: ItemTerritorioINE[] | null = null;
@@ -461,12 +499,16 @@ export function territorioINE(): ItemTerritorioINE[] {
       if (n && (!melhor || FINURA[n] > FINURA[NIVEL_TERRITORIO[c.niveis[melhor[4]]]])) melhor = v;
     }
     if (!melhor || vistos.has(melhor[0]) || categoriaSemTotal(melhor[0])) continue;
+    // Um código novo do INE só passa para os mapas e para as páginas dos territórios depois de copiado; até lá, ficam os valores do antigo
+    const porCopiar = melhor[0], semMapa = !temMapaGuardado(porCopiar);
+    const antigo = semMapa ? c.indicadores.filter((i) => g.codigos.includes(i[0]) && NIVEL_TERRITORIO[c.niveis[i[4]] ?? ""] && temMapaGuardado(i[0])).sort((a, b) => anoDoCodigo(b[5]) - anoDoCodigo(a[5]))[0] : undefined;
+    if (antigo) melhor = antigo;
     const nivel = NIVEL_TERRITORIO[c.niveis[melhor[4]]];
     const ligado = ligados.get(g.chave);
     let item: ItemTerritorioINE | null = null;
     if (!ligado) {
       const tema = temaDoGrupo(g);
-      if (tema) item = { c: melhor[0], nivel, nome: g.nome, nomeINE: g.nome, tema, href: `/indicadores/ver?c=${melhor[0]}` };
+      if (tema) item = { c: melhor[0], nivel, nome: g.nome, nomeINE: g.nome, tema, href: `/indicadores/ver?c=${porCopiar}` };
     } else if (ligado.slug.startsWith("eurostat?c=")) {
       const e = eu[ligado.slug.slice("eurostat?c=".length)];
       if (e) item = { c: melhor[0], nivel, nome: e.nome, nomeINE: g.nome, tema: e.tema, href: `/indicadores/${ligado.slug}` };
@@ -478,6 +520,7 @@ export function territorioINE(): ItemTerritorioINE[] {
       }
     }
     if (!item) continue;
+    if (antigo) item.porCopiar = porCopiar;
     // Vários grupos do INE podem ser a mesma página (ex.: IPC e IHPC na inflação): fica o de
     // território mais fino
     const k = r.findIndex((x) => x.href === item.href);

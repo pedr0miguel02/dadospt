@@ -18,7 +18,7 @@ import type { MapaDados } from "@/lib/dados";
 import {
   carregarCatalogo, categoriaMostrada, categoriaPorOmissao, correcaoINE, ErroINE, frequenciaDe, lerMetadados, lerValores, mapaINE, niveisComMapa, provisorio,
   agruparCatalogo, anoDoCodigo, paginaDoGrupo, rotuloCodigoPeriodo, serieDoSite, temaSiteDe, tituloCurto, urlIndicador, urlMetainformacao, urlNoINE, versoesDoGrupo,
-  explicacaoINE, lerGuardado, type EntradaCatalogo, type Guardado,
+  comPeriodosAntes, explicacaoINE, lerGuardado, type EntradaCatalogo, type Guardado,
   type CatalogoINE, type Categoria, type Dimensao, type LinhaINE, type MetaINE, type NivelMapa,
 } from "@/lib/ine";
 import { dataCurta } from "@/lib/periodos";
@@ -39,6 +39,7 @@ import { TEXTO_NUTS } from "./NotaNUTS";
 import { ListaResumosINE } from "./ResumosINE";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
+const SEM_LINHAS: LinhaINE[] = [];
 /** Categorias de uma dimensão que se comparam no gráfico, no máximo. */
 const MAX_COMPARAR = 40;
 /** Linhas ligadas logo ao escolher "Comparar por" (o leitor junta ou tira as outras). */
@@ -191,6 +192,9 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
   const servirGuardado = !!guardado && !!escolhasGuardado && guardado.meta.codigo === codigo && !comparar
     && Object.entries(Object.keys(escolhas).length ? escolhas : pedidoEndereco.current?.escolhas ?? {}).every(([n, c]) => escolhasGuardado[Number(n)] === c);
   const m = meta.tipo === "ok" ? meta.valor : servirGuardado ? guardado!.meta : null;
+  // Os períodos do código que este substituiu, enquanto as escolhas forem as da cópia (os pedidos ao INE usam sempre «m»)
+  const antes = servirGuardado ? guardado!.antes : null;
+  const completo = useMemo(() => m && comPeriodosAntes(m, antes), [m, antes]);
   const dimComparar = m && comparar ? m.dims.find((d) => d.num === comparar) ?? null : null;
   const comparadas = useMemo(() => (dimComparar ? paraComparar(dimComparar, escolhas[dimComparar.num]) : []), [dimComparar, escolhas]);
 
@@ -230,7 +234,8 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
     (l: LinhaINE) => !m || m.dims.slice(1).every((d) => l.cats[d.num] === undefined || l.cats[d.num] === escolhas[d.num]),
     [m, escolhas],
   );
-  const linhas = valores.tipo === "ok" ? valores.valor.linhas : servirGuardado ? guardado!.linhas : [];
+  const lidas = valores.tipo === "ok" ? valores.valor.linhas : servirGuardado ? guardado!.linhas : SEM_LINHAS;
+  const linhas = useMemo(() => (antes && lidas.length ? [...antes.linhas, ...lidas] : lidas), [antes, lidas]);
   /** A mostrar a cópia guardada (o INE ainda não respondeu, ou não respondeu). */
   const doGuardado = valores.tipo !== "ok" && servirGuardado;
   const principais = useMemo(() => linhas.filter(doPrincipal), [linhas, doPrincipal]);
@@ -241,8 +246,8 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
     : "";
 
   const vistas = useMemo<VistaCliente[] | null>(() => {
-    if (!m || !freq || !principais.some((l) => l.valor !== null)) return null;
-    const serie = serieDoSite(m, principais, `ine.${m.codigo}.principal`, rotuloPrincipal, freq);
+    if (!m || !completo || !freq || !principais.some((l) => l.valor !== null)) return null;
+    const serie = serieDoSite(completo, principais, `ine.${m.codigo}.principal`, rotuloPrincipal, freq);
     const grupos: GrupoCliente[] = [];
     if (dimComparar) {
       const outras = comparadas.filter((c) => c.cod !== escolhas[dimComparar.num]);
@@ -252,11 +257,11 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
       if (series.length) grupos.push({ titulo: dimComparar.nome, series });
     }
     return [{ rotulo: "Valores", serie, grupos }];
-  }, [m, freq, principais, rotuloPrincipal, dimComparar, comparadas, escolhas, linhas]);
+  }, [m, completo, freq, principais, rotuloPrincipal, dimComparar, comparadas, escolhas, linhas]);
   const ligadasIniciais = useMemo(() => (vistas?.[0].grupos[0]?.series ?? []).slice(0, LIGADAS_AO_COMPARAR).map((s) => s.id), [vistas]);
 
   // Tabela: períodos do mais recente para o mais antigo, com o valor escrito pelo INE
-  const nomePeriodo = useMemo(() => new Map((m?.dims[0].categorias ?? []).map((c) => [c.cod, c])), [m]);
+  const nomePeriodo = useMemo(() => new Map((completo?.dims[0].categorias ?? []).map((c) => [c.cod, c])), [completo]);
   const tabela = useMemo(
     () => [...principais].sort((a, b) => (nomePeriodo.get(b.periodo)?.ordem ?? 0) - (nomePeriodo.get(a.periodo)?.ordem ?? 0)),
     [principais, nomePeriodo],
@@ -277,10 +282,10 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
 
   /** Os períodos do indicador sem valor na escolha principal (o INE publica-os noutras categorias ou territórios). */
   const semValor = useMemo(() => {
-    if (!m || comparar) return null;
+    if (!completo || comparar) return null;
     const com = new Set(principais.filter((l) => l.valor !== null).map((l) => l.periodo));
     if (!com.size) return null;
-    const cats = m.dims[0].categorias;
+    const cats = completo.dims[0].categorias;
     const falta = cats.map((c) => !com.has(c.cod));
     if (!falta.some(Boolean)) return null;
     // Sequências seguidas de períodos em falta: "2014", "de 2016 a 2022"
@@ -297,7 +302,7 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
     const motivo = [...contagem].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
     const lista = partes.length > 6 ? `${partes.slice(0, 6).join(", ")} e noutros ${partes.length - 6} períodos` : partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e ${partes[partes.length - 1]}` : partes[0];
     return { lista, motivo };
-  }, [m, comparar, principais]);
+  }, [completo, comparar, principais]);
   const sinais = useMemo(() => {
     const s = new Map<string, string>();
     for (const l of linhas) if (l.sinal && l.sinalDesc) s.set(l.sinal, l.sinalDesc);
@@ -774,10 +779,13 @@ export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
             {sinais.length > 0 && (
               <div className="ficha-larga"><dt>Sinais convencionais</dt><dd>{sinais.map(([s, desc]) => `${s}: ${desc}`).join("; ")}.</dd></div>
             )}
+            {antes && antes.linhas.length > 0 && (
+              <div className="ficha-larga"><dt>Código anterior</dt><dd>Até {antes.periodos[antes.periodos.length - 1].nome}, os valores são os do <a href={urlNoINE(antes.codigo)} rel="noopener">indicador {antes.codigo}</a>, que o INE substituiu por este. Nos períodos publicados com os dois códigos, os valores coincidem.</dd></div>
+            )}
             {correcaoINE(m.codigo) && <div className="ficha-larga"><dt>Unidade corrigida</dt><dd>{correcaoINE(m.codigo)!.porque}</dd></div>}
             <div><dt>{correcaoINE(m.codigo) ? "Unidade indicada pelo INE" : "Unidade"}</dt><dd>{m.unidadeINE || "Não indicada"}</dd></div>
             <div><dt>Periodicidade</dt><dd>{m.periodicidade || "Não indicada"}</dd></div>
-            <div><dt>Série disponível</dt><dd>{m.dims[0].categorias[0]?.nome} a {m.dims[0].categorias[m.dims[0].categorias.length - 1]?.nome}</dd></div>
+            <div><dt>Série disponível</dt><dd>{completo!.dims[0].categorias[0]?.nome} a {completo!.dims[0].categorias[completo!.dims[0].categorias.length - 1]?.nome}</dd></div>
             <div><dt>Último valor</dt><dd>{ultimo ? `${nomePeriodo.get(ultimo.periodo)?.nome ?? ultimo.periodo}${provisorio(ultimo) ? " (provisório)" : ""}` : "—"}</dd></div>
             <div><dt>Atualizado pelo INE</dt><dd>{m.atualizado ? dataCurta(m.atualizado) : "o INE não indica"}</dd></div>
             <div><dt>Código do indicador</dt><dd>{m.codigo}</dd></div>

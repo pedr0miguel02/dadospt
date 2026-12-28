@@ -647,7 +647,7 @@ const UNIDADE_NO_NOME =
   /^(%|‰|€|n\.º|t|ha|min|h|m|m²|m³|km|km²|gt|tpb|nm³|kwh|mwh|gwh|kw|mm|mb|gb|hl|l|pp|tkm|pkm|kg|kt|tep|°c|ºc|dia|mês|ano|número de dias)$/i;
 
 /** A unidade escrita no título ("€", "N.º", "t"), para distinguir versões que só nisso diferem. */
-function unidadeDoTitulo(titulo: string): string {
+export function unidadeDoTitulo(titulo: string): string {
   for (const m of parentesesSimples(titulo).matchAll(/\(([^()]*)\)/g)) {
     const u = m[1]
       .split(/\s+-\s+/)
@@ -774,8 +774,16 @@ export function qualificadores(titulo: string): string[] {
 /** Nome nas listas: o título curto, sem os qualificadores ("População ativa (Série 2021)" → "População ativa"). */
 export function nomeDoIndicador(titulo: string): string {
   const t = tituloCurto(titulo).replace(RE_DEFLACIONADO, "").replace(RE_TRACO, " ").replace(RE_JANELA, " ");
-  return t.replace(RE_PARENTESES, (todo, dentro: string) => (QUALIFICADOR.test(dentro) || UNIDADE_NO_NOME.test(dentro.trim()) ? "" : todo)).replace(/\s{2,}/g, " ").trim() || t;
+  const nome = t.replace(RE_PARENTESES, (todo, dentro: string) => (QUALIFICADOR.test(dentro) || UNIDADE_NO_NOME.test(dentro.trim()) ? "" : todo)).replace(/\s{2,}/g, " ")
+    // «Despesa em investigação (I&D) - (€) das instituições»: sem a unidade, o traço ficava solto
+    .replace(/ - (?=(?:d|n)[aeo]s? )/g, " ").trim() || t;
+  return NOME_CLARO[nome] ?? nome;
 }
+
+/** Nomes que o INE deixa incompletos: o que se mede só está no nome da dimensão. */
+const NOME_CLARO: Record<string, string> = {
+  "Proporção da população residente": "População sem capacidade para pagar cada item da privação material e social",
+};
 
 /** "Localização geográfica (NUTS - 2024)" → "Localização geográfica (regiões NUTS de 2024)". */
 export function nomeNUTS(t: string): string {
@@ -983,6 +991,18 @@ export interface Guardado {
   linhas: LinhaINE[];
   /** Quando o pipeline leu estes valores no INE. */
   lido: Date;
+  /**
+   * Os períodos anteriores do código que este substituiu (o INE recomeça os indicadores quando mudam as regiões, a base ou a CAE), só
+   * na escolha por omissão. Nos períodos em comum, os valores são os mesmos (ver encadear em pipeline/pipeline/resumos_ine.py).
+   */
+  antes: { codigo: string; periodos: Categoria[]; linhas: LinhaINE[] } | null;
+}
+
+/** Os metadados com os períodos herdados do código antigo, para o gráfico, a tabela e as listas. */
+export function comPeriodosAntes(meta: MetaINE, antes: Guardado["antes"]): MetaINE {
+  if (!antes) return meta;
+  const [tempo, ...outras] = meta.dims, proprios = new Set(tempo.categorias.map((c) => c.cod));
+  return { ...meta, dims: [{ ...tempo, categorias: [...antes.periodos.filter((c) => !proprios.has(c.cod)), ...tempo.categorias] }, ...outras] };
 }
 
 const guardados = new Map<string, Promise<Guardado | null>>();
@@ -993,10 +1013,19 @@ export function lerGuardado(codigo: string): Promise<Guardado | null> {
   const p = (async () => {
     const r = await fetch(`/dados/ine/${codigo}.json`);
     if (!r.ok) return null;
-    const g = (await r.json()) as { lido?: string; meta?: Record<string, unknown>; valores?: Record<string, unknown>[] };
+    const g = (await r.json()) as {
+      lido?: string; meta?: Record<string, unknown>; valores?: Record<string, unknown>[];
+      antes?: { codigo: string; periodos: Record<string, string>[]; valores: Record<string, unknown>[] };
+    };
     if (!g.meta || !g.valores) return null;
     const meta = metaDaResposta(codigo, g.meta);
-    return { meta, linhas: linhasDasRespostas(meta, g.valores), lido: new Date(g.lido ?? 0) };
+    const antes = g.antes && {
+      codigo: g.antes.codigo,
+      periodos: g.antes.periodos.map((c) => ({ cod: c.categ_cod.trim(), nome: nomeCategoriaINE(c.categ_dsg.trim()), ordem: Number(c.categ_ord) || 0, nivel: 1 })),
+      linhas: [] as LinhaINE[],
+    };
+    if (antes) antes.linhas = linhasDasRespostas(comPeriodosAntes(meta, antes), g.antes!.valores);
+    return { meta, linhas: linhasDasRespostas(meta, g.valores), lido: new Date(g.lido ?? 0), antes: antes ?? null };
   })().catch(() => null);
   guardados.set(codigo, p);
   return p;
@@ -1040,7 +1069,7 @@ export function resumoINE(codigo: string): Promise<ResumoINE> {
 /** O mesmo resumo, a partir da cópia guardada (null se não houver). */
 export async function resumoGuardado(codigo: string): Promise<ResumoINE | null> {
   const g = await lerGuardado(codigo);
-  return g ? resumoDe(codigo, g.meta, g.linhas) : null;
+  return g ? resumoDe(codigo, comPeriodosAntes(g.meta, g.antes), [...(g.antes?.linhas ?? []), ...g.linhas]) : null;
 }
 
 const atualizados = new Map<string, Promise<ResumoINE>>();
@@ -1054,7 +1083,8 @@ export function resumoAtualizado(codigo: string, g: Guardado): Promise<ResumoINE
   const existente = atualizados.get(codigo);
   if (existente) return existente;
   const p = (async () => {
-    if (!podeTerValorNovo(g.meta)) return resumoDe(codigo, g.meta, g.linhas);
+    const meta = comPeriodosAntes(g.meta, g.antes), antigas = g.antes?.linhas ?? [];
+    if (!podeTerValorNovo(g.meta)) return resumoDe(codigo, meta, [...antigas, ...g.linhas]);
     const dims: Record<string, string> = {};
     for (const d of g.meta.dims.slice(1)) dims[`Dim${d.num}`] = categoriaPorOmissao(d);
     const resposta = await naFila(() => pedir("valores", { op: "2", varcd: codigo, lang: "PT", ...dims }));
@@ -1063,7 +1093,7 @@ export function resumoAtualizado(codigo: string, g: Guardado): Promise<ResumoINE
     const chave = (l: LinhaINE) => `${l.periodo}|${JSON.stringify(l.cats)}`;
     const juntas = new Map(g.linhas.map((l) => [chave(l), l]));
     for (const l of linhasDasRespostas(g.meta, [resposta])) juntas.set(chave(l), l);
-    return resumoDe(codigo, g.meta, [...juntas.values()]);
+    return resumoDe(codigo, meta, [...antigas, ...juntas.values()]);
   })();
   atualizados.set(codigo, p);
   p.catch(() => atualizados.delete(codigo));

@@ -73,7 +73,7 @@ export function Minimos({ anos, fonte }: { anos: AnoGreve[]; fonte: string }) {
 
 /** As atividades por ordem; quando o ano muda, as barras trocam de lugar. */
 export function Atividades({ setores, anos, fonte }: { setores: DadosGreves["setores"]; anos: AnoGreve[]; fonte: string }) {
-  const [k, setK] = useState(setores.length - 1), [caixa, L] = useLargura<HTMLDivElement>(1160), [ref, visto] = useVisto<HTMLDivElement>(0.1), e = setores[k], letras = Object.keys(ATIVIDADES).filter((x) => setores.some((s) => (s.v[x] ?? 0) >= 1)), ord = [...letras].sort((a, b) => (e.v[b] ?? 0) - (e.v[a] ?? 0)), m = Math.max(...setores.flatMap((s) => Object.values(s.v))), h = L < 340 ? 66 : L < 640 ? 52 : 40, total = anos.find((a) => a.ano === e.ano)!.avisos, [a, b, c] = ord;
+  const [k, setK] = useState(setores.length - 1), [caixa, L] = useLargura<HTMLDivElement>(1160), [ref, visto] = useVisto<HTMLDivElement>(0.1), e = setores[k], letras = Object.keys(ATIVIDADES).filter((x) => setores.some((s) => (s.v[x] ?? 0) >= 1)), ord = [...letras].sort((a, b) => (e.v[b] ?? 0) - (e.v[a] ?? 0)), m = Math.max(...setores.flatMap((s) => Object.values(s.v))), h = L < 340 ? 72 : L < 640 ? 60 : 40, total = anos.find((a) => a.ano === e.ano)!.avisos, [a, b, c] = ord;
   return (
     <section className="pgn-seccao" aria-labelledby="grv-atividades">
       <TituloSeccao id="grv-atividades" fonte={fonte}>

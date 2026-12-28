@@ -1018,6 +1018,7 @@ details.calendario-grupo[open] > summary::after { content: "−"; }
   .indicador-titulo { display: contents; }
   .indicador-titulo > h1 { order: 1; }
   .indicador-titulo > .indicador-lead { order: 2; margin-top: -6px; }
+  .indicador-titulo > .bd-versao { order: 2; margin-top: -4px; }
   .indicador-cabeca > .indicador-lado { order: 3; grid-area: auto; }
   .indicador-titulo > .nota-leitura { order: 4; }
   .indicador-cabeca > .indicador-pe { order: 5; grid-area: auto; }
@@ -2334,7 +2335,7 @@ th.num .por-pais-ordem { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { .seletor-periodo-caixa svg, .seletor-periodo-seta { transition: none; } }
 
 /* --- Concelhos, Distritos e Regiões ---------------------------------------------------------- */
-.territorio-abertura { display: grid; gap: 4px 48px; padding-bottom: 28px; }
+.territorio-abertura { display: grid; gap: 20px 48px; padding-bottom: 28px; }
 @media (min-width: 960px) { .territorio-abertura { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
 .territorio-abertura .tema-cabeca { padding-bottom: 0; }
 .territorio-procura { padding-bottom: 4px; min-width: 0; }

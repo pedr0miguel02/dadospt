@@ -11,7 +11,7 @@
  */
 import { CONFIG, carregarCatalogoBP, lerCopiaBP, nomeNaListaBP, serieBP } from "./bportugal";
 import { carregarCatalogoEU, escolhasPorOmissao, lerCopiaEU, nomeNaLista, serieEU, urlIndicadorEU } from "./eurostat";
-import { frequenciaDe, lerGuardado, serieDoSite, tituloCurto, urlIndicador } from "./ine";
+import { comPeriodosAntes, frequenciaDe, lerGuardado, serieDoSite, tituloCurto, urlIndicador } from "./ine";
 import type { SerieCliente } from "./tipos";
 
 export type TipoIndicador = "site" | "ine" | "eurostat" | "bportugal" | "fontes";
@@ -50,7 +50,7 @@ export async function serieDaChave(chave: string): Promise<{ nome: string; serie
     const freq = g ? frequenciaDe(g.meta) : null;
     if (!g || !freq) return null;
     const nome = tituloCurto(g.meta.titulo);
-    return { nome, serie: serieDoSite(g.meta, g.linhas, `ine.${codigo}`, nome, freq) };
+    return { nome, serie: serieDoSite(comPeriodosAntes(g.meta, g.antes), [...(g.antes?.linhas ?? []), ...g.linhas], `ine.${codigo}`, nome, freq) };
   }
   if (tipo === "eurostat") {
     const cat = await carregarCatalogoEU();

@@ -19,8 +19,9 @@ export function GET() {
     lista: grupos.map((g) => g.versoes[0][0]).sort(),
     todos: [...new Set(grupos.flatMap((g) => g.versoes.map((i) => i[0])))].sort(),
     poucos_valores: codigosComPoucosValores(),
-    // Com valores por município ou por região NUTS; à parte, os publicados por distrito
-    territorio: territorioINE().filter((i) => i.nivel !== "distrito").map((i) => i.c),
-    territorio_distritos: territorioINE().filter((i) => i.nivel === "distrito").map((i) => i.c),
+    // Com valores por município ou por região NUTS; à parte, os publicados por distrito. Os códigos novos do INE vão ao lado do
+    // antigo, que fica até o novo estar copiado
+    territorio: territorioINE().filter((i) => i.nivel !== "distrito").flatMap((i) => (i.porCopiar ? [i.c, i.porCopiar] : [i.c])),
+    territorio_distritos: territorioINE().filter((i) => i.nivel === "distrito").flatMap((i) => (i.porCopiar ? [i.c, i.porCopiar] : [i.c])),
   });
 }
