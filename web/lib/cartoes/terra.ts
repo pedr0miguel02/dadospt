@@ -55,7 +55,7 @@ export function cartaoGeologia(d: DadosGeologia): CartaoPartilha {
   return {
     titulo: "Tipos de rocha em Portugal",
     subtitulo: "Percentagem da área do continente ocupada por cada tipo de rocha.",
-    fonte: "Fonte: LNEG e IGME, Mapa Geológico 1:1 000 000",
+    fonte: "Fonte: LNEG e IGME, Mapa Geológico 1:1 000 000",
     endereco: "lusometro.pt/geologia",
     ficheiro: "geologia-de-portugal",
     visual: { tipo: "barras", itens: l.map((x) => ({ nome: x.nome, valor: x.v, texto: `${x.v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: x.v < 2 ? 1 : 0 })} %` })) },

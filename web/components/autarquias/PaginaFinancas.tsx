@@ -261,7 +261,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
           Prazo médio de pagamento
           <Info sobre="o prazo médio de pagamentos"><Ler>Quanto mais escuro o concelho, maior o valor. No gráfico ao lado, cada ponto é um concelho, do valor mais baixo, à esquerda, ao mais alto, à direita. O gráfico de baixo mostra o número de concelhos em cada intervalo de valores.</Ler>O prazo médio de pagamentos (PMP) é o número médio de dias que a câmara demora a pagar aos fornecedores, calculado pela DGAL no
             fim de cada trimestre com a fórmula do Despacho n.º 9870/2009. A DGAL publica todos os municípios uma vez por ano (os cinco
-            fins de trimestre até dezembro) e, em cada trimestre, só os que ficam acima de 60 ou de 90 dias.
+            fins de trimestre até dezembro) e, em cada trimestre, só os que ficam acima de 60 ou de 90 dias. As câmaras mudaram de sistema contabilístico em 2020 (do POCAL para o SNC-AP): desse ano só há o valor de dezembro, e os valores até 2019 não são diretamente comparáveis com os seguintes.
           </Info>
         </TituloSeccao>
         <MapaSerieConcelhos

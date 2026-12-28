@@ -115,7 +115,7 @@ export function SimuladorIuc() {
             opcoes={[{ valor: "ligeiro", rotulo: "Automóvel ligeiro" }, { valor: "motociclo", rotulo: "Motociclo" }]}
             valor={veiculo}
             onMudar={(v) => setVeiculo(v as Veiculo)}
-            info="Automóvel ligeiro de passageiros ou de uso misto (até 2 500 kg). «Mota» inclui os motociclos, ciclomotores, triciclos e quadriciclos."
+            info="Automóvel ligeiro de passageiros ou de uso misto (até 2 500 kg). «Mota» inclui os motociclos, ciclomotores, triciclos e quadriciclos."
           />
           <div className="sim-linha">
             <div className="sim-campo">
@@ -278,8 +278,8 @@ function Escaloes({ d, categoria }: { d: DadosIUC; categoria: "A" | "B" | "E" })
   } else {
     const gasolina = d.combustivel === "gasolina";
     const bandas = gasolina
-      ? [["Até 1 000 cm³", 1000], ["1 001 a 1 300 cm³", 1300], ["1 301 a 1 750 cm³", 1750], ["1 751 a 2 600 cm³", 2600], ["2 601 a 3 500 cm³", 3500], ["Mais de 3 500 cm³", 3501]]
-      : [["Até 1 500 cm³", 1500], ["1 501 a 2 000 cm³", 2000], ["2 001 a 3 000 cm³", 3000], ["Mais de 3 000 cm³", 3001]];
+      ? [["Até 1 000 cm³", 1000], ["1 001 a 1 300 cm³", 1300], ["1 301 a 1 750 cm³", 1750], ["1 751 a 2 600 cm³", 2600], ["2 601 a 3 500 cm³", 3500], ["Mais de 3 500 cm³", 3501]]
+      : [["Até 1 500 cm³", 1500], ["1 501 a 2 000 cm³", 2000], ["2 001 a 3 000 cm³", 3000], ["Mais de 3 000 cm³", 3001]];
     colunas = [...NOMES_PERIODO_A].reverse().map((n) => `Matrícula ${n}`);
     const anosRep = [1985, 1992, 2000];
     atualLinha = bandas.findIndex(([, ate], k) => d.cilindrada <= Number(ate) || k === bandas.length - 1);

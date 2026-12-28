@@ -10,7 +10,7 @@ export const REGIOES_URG: [string, string][] = [["pt", "Continente"], ["norte", 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** «85 min» ou «1 h 25 min». */
-export const minutos = (v: number) => (v < 60 ? `${Math.round(v)} min` : `${Math.floor(Math.round(v) / 60)} h ${String(Math.round(v) % 60).padStart(2, "0")}`);
+export const minutos = (v: number) => (v < 60 ? `${Math.round(v)} min` : `${Math.floor(Math.round(v) / 60)} h ${String(Math.round(v) % 60).padStart(2, "0")}`);
 export const MEDIDAS_URG: { id: Medida; botao: string; titulo: string; nome: string; legenda: string; formatar: (v: number) => string; info: string }[] = [
   { id: "espera", botao: "Espera", titulo: "Tempo médio de espera nas urgências, por dia", nome: "Espera até ao médico", legenda: "Minutos entre a triagem e o médico, em média", formatar: minutos, info: "Tempo médio entre a triagem e a primeira observação por um médico, na rede de urgência hospitalar. É a média diária de todas as cores de triagem: as situações graves têm uma espera inferior e as situações ligeiras, superior." },
   { id: "episodios", botao: "Episódios", titulo: "Episódios de urgência, por dia", nome: "Episódios de urgência", legenda: "Episódios de urgência", formatar: n0, info: "Número estimado de episódios de urgência nos hospitais, em cada dia." },

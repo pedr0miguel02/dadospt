@@ -86,7 +86,7 @@ export function CampoValor({ rotulo, valor, onMudar, unidade, casas = 2, maximo 
       </div>
       {(ajuda || erro) && (
         <p className={erro ? "sim-erro" : "sim-ajuda"} id={`${id}-ajuda`}>
-          {erro ? `Escreva um número entre 0 e ${numero(maximo, 0)}, por exemplo 1 000 ou 1 000,50.` : ajuda}
+          {erro ? `Escreva um número entre 0 e ${numero(maximo, 0)}, por exemplo 1 000 ou 1 000,50.` : ajuda}
         </p>
       )}
     </div>

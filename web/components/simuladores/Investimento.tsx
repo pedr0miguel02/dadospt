@@ -88,7 +88,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
       sufixo: "€",
       frase: objetivo === "mensal" ? `No fim, ${euros(r.final)}, ou **${euros(r.real)}** em euros de hoje.` : `Em euros de hoje, com ${taxaTxt(inflacaoEsc ?? 0, 1)} de inflação por ano: **${euros(r.real)}**.`,
       lado: [
-        { rotulo: "Investi", valor: euros(r.investido) },
+        { rotulo: "Montante investido", valor: euros(r.investido) },
         { rotulo: "Rentabilidade depois de custos e impostos, ao ano", valor: taxaTxt(r.taxaLiquida) },
       ],
     }];
@@ -259,7 +259,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
                 {objetivo === "mensal" ? <>No fim, {euros(r.final)}, ou {euros(r.real)} em euros de hoje.</> : <>Em euros de hoje, com {taxaTxt(inflacaoEsc ?? 0, 1)} de inflação por ano: <strong>{euros(r.real)}</strong>.</>}
               </p>
               <div className="sim-conta">
-                <p className="sim-conta-linha"><span>Investi</span><span>{euros(r.investido)}</span></p>
+                <p className="sim-conta-linha"><span>Montante investido</span><span>{euros(r.investido)}</span></p>
                 <p className="sim-conta-linha"><span>Ganhos antes de custos</span><span>+ {euros(r.bruto - r.investido + r.comissoes + (quando === "anual" ? r.impostos : 0))}</span></p>
                 {r.comissoes > 0.5 && <p className="sim-conta-linha"><span>Comissões</span><span>− {euros(r.comissoes)}</span></p>}
                 {r.impostos > 0.5 && <p className="sim-conta-linha"><span>Impostos</span><span>− {euros(r.impostos)}</span></p>}

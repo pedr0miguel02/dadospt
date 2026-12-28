@@ -179,7 +179,7 @@ function Procura({ aoEscolher }: { aoEscolher: (id: string) => void }) {
   return (
     <div className="csu-procura" data-sem-imagem onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setAberta(false); }}>
       <label htmlFor="csu-q">Procurar um curso</label>
-      <input id="csu-q" type="search" autoComplete="off" placeholder="Curso ou escola: enfermagem coimbra" value={t} onFocus={() => { pedir(); setAberta(true); }} onChange={(e) => { setT(e.target.value); setAberta(true); }} />
+      <input id="csu-q" type="search" autoComplete="off" placeholder="Nome do curso ou da escola" value={t} onFocus={() => { pedir(); setAberta(true); }} onChange={(e) => { setT(e.target.value); setAberta(true); }} />
       {aberta && t.trim().length > 1 && (
         <ul>
           {vistos.map(({ l }) => <li key={l[0]}><button type="button" onClick={() => { setAberta(false); setT(""); aoEscolher(l[0]); }}><b>{l[1]}</b><span>{l[2]}</span><small>{NOME_GRAU[l[3]]}</small></button></li>)}

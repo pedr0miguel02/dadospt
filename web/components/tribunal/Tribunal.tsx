@@ -44,7 +44,7 @@ export function Tribunal({ primeiras, anos, nomes, frases }: { primeiras: LinhaT
         <section aria-labelledby="tct-lista">
           <TituloSeccao id="tct-lista">{titulo}</TituloSeccao>
           <div className="tct-comandos" data-sem-imagem>
-            <label className="tct-procura"><span className="sr-only">Procurar nos títulos</span><input type="search" placeholder="Procurar nos títulos: hospital, metro, PRR…" value={texto} onChange={(e) => { setTexto(e.target.value); setN(12); }} /></label>
+            <label className="tct-procura"><span className="sr-only">Procurar nos títulos</span><input type="search" placeholder="Hospital, metro, PRR…" value={texto} onChange={(e) => { setTexto(e.target.value); setN(12); }} /></label>
             {(tema || ano || concelho || texto) && <button type="button" className="tct-limpar" onClick={limpar}>Limpar filtros</button>}
           </div>
           {pronto && <p className="tct-conta" aria-live="polite">{lista.length === 0 ? "Nenhum relatório com estes filtros." : `${lista.length.toLocaleString("pt-PT", { useGrouping: "always" })} ${lista.length === 1 ? "relatório" : "relatórios"}, do mais recente para o mais antigo.`}</p>}

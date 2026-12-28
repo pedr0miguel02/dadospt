@@ -7,19 +7,19 @@ import { EscolherPais, type OpcaoPais } from "./EscolherPais";
 
 const TEXTOS = {
   concelho: {
-    placeholder: "Escreva ou escolha um concelho",
+    placeholder: "Nome do concelho",
     abrir: "Abrir a lista de concelhos",
     fechar: "Fechar a lista de concelhos",
     vazio: "Nenhum concelho com esse nome.",
   },
   distrito: {
-    placeholder: "Escreva ou escolha um distrito",
+    placeholder: "Nome do distrito",
     abrir: "Abrir a lista de distritos",
     fechar: "Fechar a lista de distritos",
     vazio: "Nenhum distrito com esse nome.",
   },
   regiao: {
-    placeholder: "Escreva ou escolha uma região",
+    placeholder: "Nome da região",
     abrir: "Abrir a lista de regiões",
     fechar: "Fechar a lista de regiões",
     vazio: "Nenhuma região com esse nome.",

@@ -13,6 +13,9 @@ const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, 
 const curto = (n: string) => n.replace("Ribeiras do ", "");
 const GROSSO = [0, 0, 0, 0.5, 0.8, 1.25, 2, 2.9, 3.6];
 
+/** «6 pontos percentuais acima da», «1 ponto percentual abaixo da», «Igual à». */
+const diferenca = (d: number) => (d ? `${n0(Math.abs(d))} ${Math.abs(d) === 1 ? "ponto percentual" : "pontos percentuais"} ${d > 0 ? "acima" : "abaixo"} da` : "Igual à");
+
 export function Bacias({ bacias, rios, rede, guardada, data }: { bacias: Bacia[]; rios: RioMaior[]; rede: Rede | null; guardada: Guardada["por"]; data: string | null }) {
   const [n, setN] = useState("Tejo"), b = bacias.find((x) => x.n === n)!, g = guardada[n];
   const nervuras = useMemo(() => {
@@ -36,7 +39,7 @@ export function Bacias({ bacias, rios, rede, guardada, data }: { bacias: Bacia[]
           <p>{b.total ? <>Parte portuguesa: <b>{Math.round((b.km2 / b.total) * 100)} %</b> de uma bacia de {n0(b.total)} km². O resto fica em Espanha.</> : "Totalmente em Portugal."} Tem {kmTexto(b.km)} de rios e ribeiras.</p></div>
         {g ? <div className="rio-guardada"><h4>Água armazenada nas albufeiras</h4>
           <div className="rio-deposito" style={{ "--v": g.atual, "--m": g.media } as React.CSSProperties} role="img" aria-label={`${n0(g.atual)} % da capacidade; a média para esta altura é ${n0(g.media)} %`}><i /><u /><b>{n0(g.atual)} %</b></div>
-          <p>{g.atual >= g.media ? `${n0(g.atual - g.media)} pontos acima` : `${n0(g.media - g.atual)} pontos abaixo`} da média para esta altura do ano, {n0(g.media)} %{data ? `. Medido a ${data}` : ""}.</p></div>
+          <p>{diferenca(Math.round(g.atual) - Math.round(g.media))} média para esta altura do ano, {n0(g.media)} %{data ? `. Medido a ${data}` : ""}.</p></div>
           : <div className="rio-guardada"><h4>Água armazenada nas albufeiras</h4><p>O boletim semanal da Agência Portuguesa do Ambiente não separa os valores desta bacia.</p></div>}
         {grandes.length > 0 && <div className="rio-maiores"><h4>Maiores rios</h4><ol>{grandes.map((r) => <li key={r.n}><span>{r.n}</span><i style={{ width: `${(r.km / max) * 100}%` }} /><b>{kmTexto(r.km)}</b></li>)}</ol></div>}
       </div>

@@ -179,12 +179,12 @@ const SEM_MINIMO = new Set([
   // (O "Ganho mensal" NUTS 2024 fica de fora: o INE só o publica por quartis e o site já tem o ganho médio mensal.)
   "0013188", // Óbitos por doença COVID-19
   "0013222", // Óbitos infantis
-  "0013423", // Taxa de mortalidade por acidentes rodoviários por 100 000 habitantes
+  "0013423", // Taxa de mortalidade por acidentes rodoviários por 100 000 habitantes
   "0014134", // Grau de abertura
   "0014166", // Desemprego registado por 100 habitantes com 15 ou mais anos de idade
   "0014403", // Proporção da despesa em investigação e desenvolvimento (I&D) no PIB
   "0014410", // Remuneração média mensal de base
-  "0014469", // Taxa de mortalidade por lesões autoprovocadas intencionalmente (suicídio) por 100 000 habitantes
+  "0014469", // Taxa de mortalidade por lesões autoprovocadas intencionalmente (suicídio) por 100 000 habitantes
   "0014565", // Consumo doméstico de eletricidade e gás natural por habitante
 ]);
 

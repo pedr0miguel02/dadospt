@@ -5,7 +5,8 @@ totais por ano: procedimentos, tipos de contrato, entidades que contratam, empre
 municípios e os maiores contratos.
 
 Só saem daqui nomes de empresas e outras pessoas coletivas contratadas; as pessoas singulares (e os
-adjudicatários sem NIF de pessoa coletiva) contam só nos totais, sem nome.
+adjudicatários sem NIF de pessoa coletiva) contam só nos totais, sem nome. Os fornecedores de outro país não têm NIF
+português: ficam com o nome quando ele tem a forma jurídica de uma empresa; os restantes contam à parte.
 
 Saída: data/contratos/contratos.json.
 """
@@ -64,6 +65,36 @@ def _coletiva(nif: str, nome: str) -> bool:
     if len(d) == 9:
         return d[0] in "569" or d[:2] in ("71", "72")
     return not d and bool(COLETIVA.search(nome or ""))
+
+
+# Formas jurídicas de outros países, só para fornecedores com outro país no registo: em português, algumas confundem-se com nomes
+ESTRANGEIRA = re.compile(
+    r"\b(s\.?a\.?s\.?u?|s\.?a\.?r\.?l|n\.?v|a/?s|aps|ab|oyj?|kg|kgaa|se|s\.?p\.?r\.?l|e\.?v|corp|corporation|company|pty|pte|co|srl|s\.?r\.?o|sp\.?\s*z\s*o\.?\s*o|kft|a\.?\s?[şs]|"
+    r"sau|slu|lp|llp|gmhh|gumbh|m\.?\s?b\.?\s?h|societ[aàá]|sucursal|filial|shipyards?|networks?|systems?|technolog(?:y|ies)|industries|industriales|international|"
+    r"bank|banque|banco|government|university|universit[éäa]t?|school|press|publishing|association|society|council|agency|laboratoires?|laboratorios?|"
+    r"pharma|diseases|medica|aviation|railways|solutions|services?|servicios|sistemas|consulting|astilleros|constructora|catering|center|centre|"
+    r"institute|foundation|museum|theatre|films?|productions?|finance|reviews|europe|iberica|iberia|ib[ée]rica)\b|\ba\.b\.|\bs\.?\s?[al]\.?,?$|\bs\.\s?l\.",
+    re.I,
+)
+
+
+def _nif_portugues(n: str | None) -> str:
+    """O NIF, se tiver nove algarismos e o dígito de controlo certo; senão, vazio (os de outros países, «-» ou nada)."""
+    n = (n or "").strip()
+    if not re.fullmatch(r"\d{9}", n) or len(set(n)) == 1:
+        return ""
+    r = 11 - sum(int(d) * p for d, p in zip(n[:8], range(9, 1, -1))) % 11
+    return n if int(n[8]) == (0 if r >= 10 else r) else ""
+
+
+def fornecedor(e: dict) -> str:
+    """O que se pode dizer de quem ganhou o contrato: 'empresa' (com nome), 'estrangeiro' (de outro país, sem forma jurídica no
+    nome: não se sabe se é uma pessoa) ou 'singular' (sem nome)."""
+    nif, nome = _nif_portugues(e.get("nifEntContrato")), e.get("descEntContrato") or ""
+    fora = (e.get("codPaisEntContrato") or "PRT") != "PRT"
+    if _coletiva(nif, nome) or (fora and not nif and ESTRANGEIRA.search(nome)):
+        return "empresa"
+    return "estrangeiro" if fora and not nif else "singular"
 
 
 def _sem_acentos(t: str) -> str:
@@ -130,7 +161,7 @@ def resumir_ano(contratos, ano: int) -> dict:
     municipios: dict[str, Counter] = defaultdict(Counter)
     nomes_mun: dict[str, Counter] = defaultdict(Counter)
     maiores: list[tuple[float, dict]] = []
-    singulares = Counter()
+    singulares, estrangeiros = Counter(), Counter()
     for c in contratos:
         valor = _num(c.get("precoContratual"))
         proc = (c.get("tipoprocedimento") or "Sem indicação").strip()
@@ -166,15 +197,17 @@ def resumir_ano(contratos, ano: int) -> dict:
         vencedores = _lista(c.get("adjudicatarios"))
         empresa_nomes = []
         for e in vencedores:
-            nif = re.sub(r"\D", "", e.get("nifEntContrato") or "")
+            nif = _nif_portugues(e.get("nifEntContrato"))
             parte = valor / max(1, len(vencedores))
-            if not _coletiva(nif, e.get("descEntContrato") or ""):
-                singulares["n"] += 1
-                singulares["valor"] += parte
-                empresa_nomes.append(None)
+            quem = fornecedor(e)
+            if quem != "empresa":
+                conta = estrangeiros if quem == "estrangeiro" else singulares
+                conta["n"] += 1
+                conta["valor"] += parte
+                empresa_nomes.append(-3 if quem == "estrangeiro" else -1)
                 continue
             chave = nif or re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip()
-            nome = re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip()
+            nome = re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip().rstrip(" ,;")
             empresas[chave]["n"] += 1
             empresas[chave]["valor"] += parte
             nomes_emp[chave][nome] += 1
@@ -187,8 +220,9 @@ def resumir_ano(contratos, ano: int) -> dict:
                 "id": str(c.get("idcontrato") or ""),
                 "objeto": re.sub(r"\s+", " ", c.get("objectoContrato") or "").strip()[:200],
                 "entidade": re.sub(r"\s+", " ", (adj[0].get("descEntContrato") if adj else "") or "").strip(),
-                "adjudicatarios": [n for n in empresa_nomes if n],
-                "outros_adjudicatarios": sum(1 for n in empresa_nomes if n is None),
+                "adjudicatarios": [n for n in empresa_nomes if isinstance(n, str) and n],
+                "outros_adjudicatarios": empresa_nomes.count(-1),
+                "de_outro_pais": empresa_nomes.count(-3),
                 "valor": round(valor, 2),
                 "procedimento": proc,
                 "data": c.get("dataCelebracaoContrato") or c.get("dataPublicacao") or None,
@@ -220,6 +254,7 @@ def resumir_ano(contratos, ano: int) -> dict:
         "entidades": topo(entidades, nomes_ent, ("ajuste_n", "ajuste_valor")),
         "empresas": topo(empresas, nomes_emp),
         "outros_adjudicatarios": {"n": singulares["n"], "valor": round(singulares["valor"], 2)},
+        "de_outro_pais": {"n": estrangeiros["n"], "valor": round(estrangeiros["valor"], 2)},
         "municipios": [
             {"nome": nomes_mun[k].most_common(1)[0][0][0], "nuts": nomes_mun[k].most_common(1)[0][0][1], "n": c["n"], "valor": round(c["valor"], 2),
              "ajuste_n": c["ajuste_n"], "ajuste_valor": round(c["ajuste_valor"], 2)}
@@ -249,6 +284,13 @@ def resumir_zip(caminho: Path, ano: int) -> dict:
             return resumir_ano(contratos_do_json(f), ano)
 
 
+def _dias(antes: str | None, depois: str | None) -> int:
+    """Dias entre duas datas de atualização do dados.gov.pt (sem a primeira, conta como muito antiga)."""
+    if not depois:
+        return 0
+    return (datetime.fromisoformat(depois[:10]) - datetime.fromisoformat(antes[:10])).days if antes else 9999
+
+
 def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[int] | None = None) -> bool:
     """Atualiza data/contratos/contratos.json. Por omissão, só lê de novo o ano corrente e o anterior
     (os registos tardios entram aí); os anos mais antigos só se faltarem ou com forcar=True."""
@@ -263,6 +305,10 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         raise ValueError("sem ficheiros de contratos no dados.gov.pt")
     ultimo = max(disponiveis)
     alvo = anos or [a for a in sorted(disponiveis) if forcar or a >= ultimo - 1 or a not in por_ano]
+    if not anos and not forcar:
+        # Os registos dos anos anteriores também mudam: em cada recolha, relê-se um dos que foram lidos há mais de 30 dias
+        velhos = [a for a in disponiveis if a not in alvo and _dias(lidos.get(a), disponiveis[a]["atualizado"]) > 30]
+        alvo += sorted(velhos, key=lambda a: lidos.get(a) or "")[:1]
     mudou = False
     for ano in alvo:
         r = disponiveis.get(ano)

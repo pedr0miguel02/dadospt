@@ -1,3 +1,4 @@
+import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -46,7 +47,7 @@ export default function JovensECasa() {
           <IconeTema tema="jovens-casa" tamanho={72} classe="tema-icone" />
           <h1>Jovens e habitação</h1>
           <p className="tema-resumo">Jovens que vivem com os pais, situação profissional, idade média de saída de casa e percentagem dos que compram ou arrendam casa.</p>
-          <p className="jc-fonte">Eurostat, Banco de Portugal, INE e Banco Central Europeu. Verificado a {dataCurta(d.verificado.slice(0, 10))}.</p>
+          <p className="jc-fonte">Eurostat, Banco de Portugal, INE e Banco Central Europeu. Verificado a {dataCurta(verificadoEm("jovens_casa", d.verificado).slice(0, 10))}.</p>
         </header>
 
         <section className="jc-seccao" aria-labelledby="jc-pais">

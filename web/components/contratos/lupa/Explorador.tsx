@@ -113,7 +113,7 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
         <input
           id={id} type="search" role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list" autoComplete="off"
           aria-activedescendant={mostrar && achados[ativa] ? `${id}-${ativa}` : undefined}
-          placeholder="Nome ou NIF: câmara, hospital, universidade, empresa" value={texto}
+          placeholder="Nome ou NIF" value={texto}
           onFocus={() => { pedirIndice().catch(() => {}); setAberto(true); }}
           onChange={(e) => { setTexto(e.target.value); setAtiva(0); setAberto(true); pedirIndice().catch(() => {}); }}
           onKeyDown={(e) => {

@@ -18,7 +18,7 @@ export default function Desemprego() {
       metodo={<>
         <ul>
           <li><strong>Remuneração de referência.</strong> A soma dos salários dos primeiros 12 dos últimos 14 meses, com os subsídios de férias e de Natal, dividida por 12.</li>
-          <li><strong>Valor.</strong> 65 % da remuneração de referência. Não pode ultrapassar 2,5 IAS (1 342,83 € em 2026) nem 75 % da remuneração de referência líquida, ou seja, sem 11 % de Segurança Social e sem o IRS da tabela de retenção.</li>
+          <li><strong>Valor.</strong> 65 % da remuneração de referência. Não pode ultrapassar 2,5 IAS (1 342,83 € em 2026) nem 75 % da remuneração de referência líquida, ou seja, sem 11 % de Segurança Social e sem o IRS da tabela de retenção.</li>
           <li><strong>Mínimo.</strong> 1 IAS (537,13 €), ou 1,15 IAS (617,70 €) para quem recebia pelo menos o salário mínimo. Não pode ultrapassar a remuneração de referência líquida.</li>
           <li><strong>Condições de acesso.</strong> Pessoas em situação de desemprego involuntário que descontaram pelo menos 360 dias nos 24 meses anteriores.</li>
           <li><strong>Prazo.</strong> O pedido deve ser feito nos 90 dias seguintes ao desemprego. Cada dia de atraso reduz a duração em um dia.</li>

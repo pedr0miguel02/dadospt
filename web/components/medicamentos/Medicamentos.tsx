@@ -141,7 +141,7 @@ function Reacoes({ r }: { r: DadosMedicamentos["reacoes"] }) {
           {l.map((x, i) => { let e = esq; return <g key={x.a} data-dica={`${x.a}: ${n0(x.t)} notificações\n${QUEM.map((q, j) => `${q.nome}: ${n0(x.v[j])}`).join("\n")}`}><rect className="alvo" x={0} y={i * H} width={W} height={H} /><text x={0} y={i * H + H / 2 + 5}>{x.a}</text>{x.v.map((v, j) => { const w = larg(v), z = e; e += w; return <rect key={j} className="b" x={z} y={i * H + 5} width={Math.max(0, w - 1.5)} height={H - 10} rx={3} style={{ fill: QUEM[j].cor, animationDelay: `${i * 50}ms` }} />; })}<text className="n" x={e + 8} y={i * H + H / 2 + 5}>{n0(x.t)}</text></g>; })}
         </svg>
         <p className="med-chave">{QUEM.map((q) => <span key={q.nome}><i style={{ background: q.cor }} />{q.nome}</span>)}</p>
-        <p className="med-fim">Em 2021, 24 885 das 39 267 notificações foram sobre as vacinas contra a COVID-19.</p>
+        <p className="med-fim">Em 2021, 24 885 das 39 267 notificações foram sobre as vacinas contra a COVID-19.</p>
         <p className="med-fim">Fonte: Infarmed, relatórios anuais do Sistema Nacional de Farmacovigilância.</p>
       </div>
     </section>

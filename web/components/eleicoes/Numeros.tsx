@@ -19,6 +19,7 @@ const SIGNIFICADO: Record<string, string> = {
   Votantes: "Eleitores que votaram, contando os votos em branco e os nulos.",
   Inscritos: "Eleitores recenseados nos cadernos eleitorais do território.",
   "Votos em branco": "Boletins sem nenhuma escolha marcada.",
+  "Votos em branco e nulos": "Boletins sem nenhuma escolha marcada ou em que não é possível identificar a escolha. O ficheiro oficial desta eleição só tem os dois somados.",
   "Votos nulos": "Boletins com mais de uma escolha, rasurados ou com outra marca que não permite identificar a escolha. Não contam para nenhuma candidatura.",
 };
 
@@ -45,13 +46,15 @@ function Variacao({ dif, face }: { dif: number | null; face?: string }) {
   );
 }
 
-export function Numeros({ r, anterior, rotuloAnterior, lado = false }: {
+export function Numeros({ r, anterior, rotuloAnterior, lado = false, juntos = false }: {
   r: Resultado;
   anterior?: Resultado;
   /** A eleição anterior, para as diferenças ("2024", "2026, 1.ª volta"). */
   rotuloAnterior?: string;
   /** Ao lado da tabela, em duas colunas. */
   lado?: boolean;
+  /** Os nulos estão somados aos brancos (1975). */
+  juntos?: boolean;
 }) {
   const part = participacao(r);
   const partA = anterior ? participacao(anterior) : null;
@@ -65,8 +68,8 @@ export function Numeros({ r, anterior, rotuloAnterior, lado = false }: {
   }
   if (r.votantes) itens.push({ k: "Votantes", valor: <Valor v={r.votantes} casas={0} /> });
   if (r.inscritos) itens.push({ k: "Inscritos", valor: <Valor v={r.inscritos} casas={0} /> });
-  if (r.brancos !== undefined) itens.push({ k: "Votos em branco", valor: <Valor v={r.brancos} casas={0} />, nota: b !== null && <span className="ele-num-nota">{pct(b)} % dos votantes</span> });
-  if (r.nulos !== undefined && n !== null) itens.push({ k: "Votos nulos", valor: <Valor v={r.nulos} casas={0} />, nota: n !== null && <span className="ele-num-nota">{pct(n)} % dos votantes</span> });
+  if (r.brancos !== undefined) itens.push({ k: juntos ? "Votos em branco e nulos" : "Votos em branco", valor: <Valor v={r.brancos} casas={0} />, nota: b !== null && <span className="ele-num-nota">{pct(b)} % dos votantes</span> });
+  if (!juntos && r.nulos !== undefined && n !== null) itens.push({ k: "Votos nulos", valor: <Valor v={r.nulos} casas={0} />, nota: n !== null && <span className="ele-num-nota">{pct(n)} % dos votantes</span> });
   if (itens.length === 0) return null;
   return (
     <dl className={`ele-numeros${lado ? " lado" : ""}`} aria-label="Participação">

@@ -1,3 +1,4 @@
+import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -52,7 +53,7 @@ export default async function AguasBalneares() {
           <IconeTema tema="aguas-balneares" tamanho={72} classe="tema-icone" />
           <h1>Águas balneares</h1>
           <p className="tema-resumo">Classe de qualidade da água de cada praia, no mar, nos rios e nas albufeiras. A classificação oficial baseia-se nas análises das últimas épocas balneares.</p>
-          <p className="ab-nota">Época balnear de {d.ano}. Dados do INE com a Agência Portuguesa do Ambiente, verificados a {dataHora(d.lido)}.</p>
+          <p className="ab-nota">Época balnear de {d.ano}. Dados do INE com a Agência Portuguesa do Ambiente, verificados a {dataHora(verificadoEm("aguas_balneares", d.lido))}.</p>
         </header>
 
         <section className="ab-abertura" aria-label={`Águas balneares em ${d.ano}`}>

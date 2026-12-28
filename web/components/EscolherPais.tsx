@@ -26,7 +26,7 @@ export interface TextosEscolha {
 }
 
 const TEXTOS_PAIS: TextosEscolha = {
-  placeholder: "Escreva ou escolha um país",
+  placeholder: "Nome do país",
   abrir: "Abrir a lista de países",
   fechar: "Fechar a lista de países",
   vazio: "Nenhum país com esse nome.",

@@ -22,7 +22,7 @@ import { FitasPostos } from "./FitasPostos";
 
 export interface ConcelhoComb { codigo: string; nome: string; slug: string; distrito: string }
 
-const CAIXA = { placeholder: "Escreva ou escolha um concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
+const CAIXA = { placeholder: "Nome do concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
 const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const RAIO_KM = 15;
 const KM_POR_UNIDADE = 0.96; // no desenho do continente (lib/mapaTempo.ts)

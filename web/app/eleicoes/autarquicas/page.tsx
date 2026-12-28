@@ -48,13 +48,14 @@ export default async function PaginaAutarquicas() {
             distritos={DISTRITOS.map(({ codigo, nome }) => ({ codigo, nome }))}
             fonte={fonte}
             comFreguesias={idsComFreguesias("autarquicas")}
-          />
-        )}
-        {ultima && penultima && (
-          <section className="ele-seccao mud-seccao" aria-labelledby="ele-mudancas">
-            <TituloSeccao base="" id="ele-mudancas" ler={<>Cada linha indica o partido que tinha a câmara e o que a ganhou. O número é o de câmaras nessa situação, com os nomes ao lado.</>}>Câmaras que mudaram de partido em {ultima.data.slice(0, 4)}</TituloSeccao>
-            <MudancasCamaras antes={penultima} agora={ultima} concelhos={lista} />
-          </section>
+          >
+            {penultima && (
+              <section className="ele-seccao mud-seccao" aria-labelledby="ele-mudancas">
+                <TituloSeccao base="" id="ele-mudancas" ler={<>Cada linha indica o partido que tinha a câmara e o que a ganhou. O número é o de câmaras nessa situação, com os nomes ao lado.</>}>Câmaras que mudaram de partido em {ultima.data.slice(0, 4)}</TituloSeccao>
+                <MudancasCamaras antes={penultima} agora={ultima} concelhos={lista} />
+              </section>
+            )}
+          </VistaAutarquicas>
         )}
       </div>
     </Pagina>

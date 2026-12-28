@@ -240,7 +240,7 @@ export function PaginaContasCamara({ concelho: c }: { concelho: Concelho }) {
       )}
       {pagamentos && (
         <section className="parlamento-seccao" aria-labelledby="ctc-pmp">
-          <TituloSeccao id="ctc-pmp" ler={<>Cada ponto é um dia do prazo médio de pagamento aos fornecedores. Na linha, quanto mais alto o valor, maior o prazo.</>}>Prazo médio de pagamentos</TituloSeccao>
+          <TituloSeccao id="ctc-pmp" ler={<>Cada ponto é um dia do prazo médio de pagamento aos fornecedores. Na linha, quanto mais alto o valor, maior o prazo. As câmaras mudaram de sistema contabilístico em 2020 (do POCAL para o SNC-AP): desse ano só há o valor de dezembro, e os valores até 2019 não são diretamente comparáveis com os seguintes.</>}>Prazo médio de pagamentos</TituloSeccao>
           {pagamentos}
         </section>
       )}

@@ -16,7 +16,7 @@ import path from "node:path";
 import { catalogoEurostat } from "./catalogoEurostat";
 import { lerDistritos, lerMapa, lerSerie, paginas } from "./dados";
 import { entraNoSite, entraSemContarValores } from "./curadoriaIne";
-import { agruparCatalogo, anoDoCodigo, categoriaMostrada, chaveDoNome, continuaAtualizado, metaDaResposta, nomeDoIndicador, nucleoDoNome, unidadeDoTitulo, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
+import { agruparCatalogo, anoDoCodigo, categoriaMostrada, chaveDoNome, continuaAtualizado, metaDaResposta, nomeBase, nomeDoIndicador, nucleoDoNome, unidadeDoTitulo, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
 
 function pastaDados(): string {
   return process.env.DADOS_DIR ? path.resolve(process.env.DADOS_DIR) : path.resolve(process.cwd(), "..", "data");
@@ -77,7 +77,7 @@ export function catalogoINE(): CatalogoINE {
     // atualizado e o novo só tem dois ou três anos: entra mesmo assim, para a página não parar no último ano do antigo
     // (dez. 2026: os hospitais estavam em 2023 e o INE já tinha 2025). Sem cópia, espera por ela.
     const anoDoAntigo = new Map<string, number>();
-    const versao = (i: EntradaCatalogo) => `${chaveDoNome(nomeDoIndicador(i[1]))}|${unidadeDoTitulo(i[1]).toLowerCase()}|${i[3]}`;
+    const versao = (i: EntradaCatalogo) => `${chaveDoNome(nomeBase(i[1]))}|${unidadeDoTitulo(i[1]).toLowerCase()}|${i[3]}`;
     for (const i of c.indicadores) if (entram.has(i[0])) anoDoAntigo.set(versao(i), Math.max(anoDoAntigo.get(versao(i)) ?? 0, anoDoCodigo(i[5])));
     const semCopia: string[] = [];
     for (const i of c.indicadores) {
@@ -401,7 +401,7 @@ export function explicacoesINE(): Record<string, string> {
   if (!existsSync(f)) return {};
   const r = { ...((JSON.parse(readFileSync(f, "utf-8")) as { explicacoes?: Record<string, string> }).explicacoes ?? {}) };
   const porNome = new Map<string, string>();
-  for (const i of (JSON.parse(readFileSync(caminhoCatalogoINE(), "utf-8")) as CatalogoINE).indicadores) if (r[i[0]]) porNome.set(chaveDoNome(nomeDoIndicador(i[1])), r[i[0]]);
+  for (const i of (JSON.parse(readFileSync(caminhoCatalogoINE(), "utf-8")) as CatalogoINE).indicadores) if (r[i[0]]) porNome.set(chaveDoNome(nomeBase(i[1])), r[i[0]]);
   for (const g of gruposForaDoSite()) {
     const texto = porNome.get(g.chave);
     if (texto) for (const v of g.versoes) r[v[0]] ??= texto;

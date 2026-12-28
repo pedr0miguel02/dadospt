@@ -25,7 +25,7 @@ const ATALHOS_ESCUDOS: { valor: number; nome: string }[] = [
   { valor: 5000, nome: "5 contos" },
   { valor: 10000, nome: "10 contos" },
   { valor: 100000, nome: "100 contos" },
-  { valor: 1000000, nome: "1 000 contos" },
+  { valor: 1000000, nome: "1 000 contos" },
 ];
 const ATALHOS_EUROS = [1, 5, 10, 50, 100, 1000];
 
@@ -186,7 +186,7 @@ export function ConversorEscudos({ ultimoAnoIpc }: { ultimoAnoIpc: number | null
               <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:31997R1103">Regulamento (CE) n.º 1103/97 do Conselho</a>{" "}
               (artigos 4.º e 5.º).
             </li>
-            <li>Um conto eram mil escudos: 1 000$00 são {numero(escudosParaEuros(1000).arredondado, 2)} €.</li>
+            <li>Um conto eram mil escudos: 1 000$00 são {numero(escudosParaEuros(1000).arredondado, 2)} €.</li>
           </ul>
           <h3>As notas e moedas de escudo</h3>
           <p>

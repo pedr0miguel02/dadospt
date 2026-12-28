@@ -771,8 +771,23 @@ export function qualificadores(titulo: string): string[] {
   return doTraco ? [doTraco, ...entreParenteses] : entreParenteses;
 }
 
+/** O nome que se lê: sem os códigos das contas nacionais («(B.1*g)») e sem as duas formas do género («Alunas/os inscritas/os»). */
+export function nomeLegivel(nome: string): string {
+  return nome
+    .replace(/\s*\([A-Z]\.\d+\*?[a-z]?\)/g, "")
+    .replace(/(\p{L})oras\/es(?!\p{L})/gu, "$1ores")
+    .replace(/(\p{L})as\/os(?!\p{L})/gu, "$1os")
+    .replace(/(\p{L}[oe]s)\/as(?!\p{L})/gu, "$1")
+    .replace(/(\p{L})a\/o(?!\p{L})/gu, "$1o")
+    .replace(/(\p{L})\/ (?=\p{L})/gu, "$1/")
+    .replace(/(\d)([ºª])/g, "$1.$2");
+}
+
 /** Nome nas listas: o título curto, sem os qualificadores ("População ativa (Série 2021)" → "População ativa"). */
-export function nomeDoIndicador(titulo: string): string {
+export const nomeDoIndicador = (titulo: string) => nomeLegivel(nomeBase(titulo));
+
+/** O mesmo nome, tal como o INE o escreve: é a chave que junta as versões do mesmo indicador. */
+export function nomeBase(titulo: string): string {
   const t = tituloCurto(titulo).replace(RE_DEFLACIONADO, "").replace(RE_TRACO, " ").replace(RE_JANELA, " ");
   const nome = t.replace(RE_PARENTESES, (todo, dentro: string) => (QUALIFICADOR.test(dentro) || UNIDADE_NO_NOME.test(dentro.trim()) ? "" : todo)).replace(/\s{2,}/g, " ")
     // «Despesa em investigação (I&D) - (€) das instituições»: sem a unidade, o traço ficava solto
@@ -846,7 +861,7 @@ export function agruparCatalogo(c: CatalogoINE): { lista: GrupoINE[]; doCodigo: 
   if (feito) return feito;
   const porChave = new Map<string, GrupoINE>();
   for (const i of c.indicadores) {
-    const nome = nomeDoIndicador(i[1]);
+    const nome = nomeBase(i[1]);
     const chave = chaveDoNome(nome);
     let g = porChave.get(chave);
     if (!g) porChave.set(chave, (g = { chave, nome, versoes: [], codigos: [] }));
@@ -888,7 +903,7 @@ export function agruparCatalogo(c: CatalogoINE): { lista: GrupoINE[]; doCodigo: 
     });
     g.versoes.sort(maisRecente);
     // O nome do grupo é o da versão mais recente com esse nome (não o de uma parte da população)
-    const doNome = g.versoes.find((i) => chaveDoNome(nomeDoIndicador(i[1])) === g.chave) ?? g.versoes[0];
+    const doNome = g.versoes.find((i) => chaveDoNome(nomeBase(i[1])) === g.chave) ?? g.versoes[0];
     g.nome = nomeDoIndicador(doNome[1]);
     for (const c of g.codigos) doCodigo.set(c, g);
   }
@@ -924,10 +939,10 @@ export function versoesDoGrupo(c: CatalogoINE, g: GrupoINE): VersaoINE[] {
     if (u && !quais.some((q) => q.includes(u))) quais.push(`em ${EM[u.toLowerCase()] ?? u}`);
     const por = porDimensoes(nomeNUTS(i[8])).replace(/^por /, "");
     // Uma parte da população ("da população com idade entre 20 e 64 anos") vem primeiro
-    const nome = nomeDoIndicador(i[1]);
+    const nome = nomeBase(i[1]);
     const idade = chaveDoNome(nome) !== g.chave ? RE_IDADE.exec(nome)?.[1] : undefined;
     const parte = chaveDoNome(nome).startsWith(`${g.chave} `)
-      ? nome.slice(g.nome.length).trim().replace(/^(da|das|do|dos)\s+/i, "")
+      ? nomeLegivel(nome).slice(g.nome.length).trim().replace(/^(da|das|do|dos)\s+/i, "")
       : idade && chaveDoNome(nome.replace(RE_IDADE, "")) === g.chave
         ? idade
         : "";

@@ -21,7 +21,7 @@ export function Entregas({ d }: { d: DadosContasPartidos }) {
       <div className="cdp-entregas" ref={ref} data-visto={visto || undefined} data-sem-movimento="">
         {[l.slice(0, meio), l.slice(meio)].map((q, m) => (
           <table key={m}>
-            <thead><tr><th scope="col"><span className="sr-only">Partido</span></th>{d.anos.map((a) => <th key={a} scope="col"><span aria-hidden="true">’{String(a).slice(2)}</span><span className="sr-only">{a}</span></th>)}</tr></thead>
+            <thead><tr><th scope="col"><span className="sr-only">Partido</span></th>{d.anos.map((a) => <th key={a} scope="col"><span aria-hidden="true">{String(a).slice(2)}</span><span className="sr-only">{a}</span></th>)}</tr></thead>
             <tbody>{q.map((p, k) => (
               <tr key={p.id}><th scope="row" title={p.nome}><SimboloPartido sigla={simboloDe(p)} largura={32} altura={18} /><span>{curtoDe(p)}</span></th>
                 {d.anos.map((a, j) => { const e = p.entrega[a], c = p.contas[a], at = { "--k": k + j } as React.CSSProperties; return <td key={a}>{!e ? null : e[0] === "n" ? <i data-e="n" style={at} data-dica={`${curtoDe(p)}, contas de ${a}\nNão entregues`}><span aria-hidden="true">×</span><span className="sr-only">Não entregues</span></i> : c && !c.prox ? <a href={DOCUMENTOS + c.doc} target="_blank" rel="noopener" data-e={e[1] ? "t" : "s"} style={at} aria-label={`Contas de ${a}: ${p.nome}`} data-dica={`${curtoDe(p)}, contas de ${a}\n${e[1] ? `Entregues a ${dia(e[1])}` : "Entregues"}${e[2] ? `\nVersão corrigida de ${dia(e[2])}` : ""}\nAbre o documento`} /> : <i data-e={e[1] ? "t" : "s"} style={at} data-dica={`${curtoDe(p)}, contas de ${a}\nEntregues`} />}</td>; })}

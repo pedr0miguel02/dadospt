@@ -59,7 +59,7 @@ function linhaPartido(id: string, votos: number, pctv: number, mandatos: number,
   };
 }
 
-export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos, fonte, comFreguesias }: {
+export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos, fonte, comFreguesias, children }: {
   inicial: AnoAutarquicas;
   anos: string[];
   resumos: ResumoAno[];
@@ -67,6 +67,8 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
   distritos: { codigo: string; nome: string }[];
   fonte: { entidade: string; pagina: string };
   comFreguesias: string[];
+  /** A secção das câmaras que mudaram de partido, antes das notas. */
+  children?: React.ReactNode;
 }) {
   const [ano, setAno] = useState(inicial.id);
   const [orgao, setOrgao] = useState<Orgao>("CM");
@@ -365,6 +367,8 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
           </section>
         </>
       )}
+
+      {children}
 
       <section className="ele-notas" aria-labelledby="ele-notas">
         <h2 id="ele-notas">Notas</h2>

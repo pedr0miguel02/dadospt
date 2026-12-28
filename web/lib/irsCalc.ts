@@ -70,7 +70,7 @@ export const PARAMETROS: Record<AnoIRS, ParametrosIRS> = {
   },
 };
 
-/** Taxa adicional de solidariedade (art.º 68.º-A): 2,5 % de 80 000 € a 250 000 €, 5 % acima. */
+/** Taxa adicional de solidariedade (art.º 68.º-A): 2,5 % de 80 000 € a 250 000 €, 5 % acima. */
 const SOLIDARIEDADE = [{ de: 80000, ate: 250000, taxa: 2.5 }, { de: 250000, ate: Infinity, taxa: 5 }];
 const DEDUCAO_ESPECIFICA_IAS = 8.54;
 const LIMITE_JOVEM_IAS = 55;
@@ -243,7 +243,7 @@ function declaracao(p: ParametrosIRS, a: Agregado, titulares: Titular[], fracao:
   // Sujeitas ao limite global (art.º 78.º, n.º 7)
   const limitadas: Parcela[] = [];
   const saude = Math.min(a.saude * fracao * 0.15, 1000 * fracao);
-  if (saude > 0) limitadas.push({ nome: "Saúde", valor: r2(saude), detalhe: "15 %, até 1 000 €" });
+  if (saude > 0) limitadas.push({ nome: "Saúde", valor: r2(saude), detalhe: "15 %, até 1 000 €" });
   const educacao = Math.min(a.educacao * fracao * 0.3, 800 * fracao);
   if (educacao > 0) limitadas.push({ nome: "Educação e formação", valor: r2(educacao), detalhe: "30 %, até 800 €" });
   const limRenda = rcPorTitular <= p.limites[0]

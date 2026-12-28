@@ -29,7 +29,7 @@ export function analiseContratos(d: Lupa): Achado[] {
     const nova = u.limites_nova.bens;
     const acima = soma(nova.slice(20, 75));
     const t = soma(nova);
-    if (t > 500 && acima) fora.push({ destaque: n(acima), texto: `Desde 1 de outubro de 2026, com o limite a 75 000 €, **${n(acima)} ajustes diretos** de bens e serviços escolhidos pelo valor custaram 20 000 € ou mais: ${percentagem((acima / t) * 100)} do total. ${n(nova[74] + nova[73] + nova[72] + nova[71] + nova[70])} ficaram entre 70 000 € e 75 000 €.` });
+    if (t > 500 && acima) fora.push({ destaque: n(acima), texto: `Desde 1 de outubro de 2026, com o limite a 75 000 €, **${n(acima)} ajustes diretos** de bens e serviços escolhidos pelo valor custaram 20 000 € ou mais: ${percentagem((acima / t) * 100)} do total. ${n(nova[74] + nova[73] + nova[72] + nova[71] + nova[70])} ficaram entre 70 000 € e 75 000 €.` });
   }
   // Um só concorrente
   const [p, c] = [soUm(u), d.anos.find((a) => a.ano === u.ano - 5)];

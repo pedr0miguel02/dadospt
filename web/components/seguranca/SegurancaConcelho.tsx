@@ -18,7 +18,7 @@ import { useAnimadoLista } from "@/lib/useAnimado";
 import { useLargura } from "@/lib/useLargura";
 
 export interface ConcelhoSS { codigo: string; nome: string; slug: string; distrito: string }
-const CAIXA = { placeholder: "Escreva ou escolha um concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
+const CAIXA = { placeholder: "Nome do concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
 
 function Evolucao({ d, codigo, taxa, casas }: { d: EvolucaoSS; codigo: string; taxa: boolean; casas: number }) {
   const [sobre, setSobre] = useState<number | null>(null), [caixa, W] = useLargura<HTMLDivElement>(320), H = 104, meu = codigo ? d.v[codigo] ?? [] : d.t, pais = codigo && taxa ? d.t : [], todos = [...meu, ...pais].filter((x): x is number => x !== null);

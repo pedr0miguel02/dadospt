@@ -56,7 +56,7 @@ export function Publicacoes({ grupos }: { grupos: GrupoPublicacoes[] }) {
     <>
       <PainelFiltros
         rotulo="Filtrar o calendário" escolhidos={escolhidos} aoLimpar={limpar}
-        procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="Inflação, desemprego, rendas…" aoMudar={(q) => mudar({ q })} />}
+        procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="Inflação, rendas…" aoMudar={(q) => mudar({ q })} />}
         conta={escolhidos.length > 0 ? <b>{total} {total === 1 ? "indicador" : "indicadores"}</b> : undefined}
       >
         <CampoEscolha rotulo="Tema" valor={f.tema} opcoes={[{ valor: "", rotulo: "Todos" }, ...[...conta("tema")].map(([k, q]) => ({ valor: k, rotulo: temas.get(k)!, quantos: q })).sort((a, b) => pt(a.rotulo, b.rotulo))]} aoMudar={(tema) => mudar({ tema })} />

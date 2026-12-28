@@ -81,10 +81,10 @@ const A_ADICIONAL: [number, number, number][] = [
 
 // --- Categoria B: matrícula desde 1 de julho de 2007 --------------------------------------------
 export const B_CILINDRADA: { ate: number; taxa: number; nome: string }[] = [
-  { ate: 1250, taxa: 31.77, nome: "Até 1 250 cm³" },
-  { ate: 1750, taxa: 63.74, nome: "1 251 a 1 750 cm³" },
-  { ate: 2500, taxa: 127.35, nome: "1 751 a 2 500 cm³" },
-  { ate: Infinity, taxa: 435.84, nome: "Mais de 2 500 cm³" },
+  { ate: 1250, taxa: 31.77, nome: "Até 1 250 cm³" },
+  { ate: 1750, taxa: 63.74, nome: "1 251 a 1 750 cm³" },
+  { ate: 2500, taxa: 127.35, nome: "1 751 a 2 500 cm³" },
+  { ate: Infinity, taxa: 435.84, nome: "Mais de 2 500 cm³" },
 ];
 export const B_CO2: { NEDC: number; WLTP: number; taxa: number }[] = [
   { NEDC: 120, WLTP: 140, taxa: 65.15 },

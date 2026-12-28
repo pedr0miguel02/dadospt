@@ -29,7 +29,7 @@ export default async function PaginaRendimentos() {
     { destaque: e0(d.pais.med[u]!), texto: `Rendimento bruto anual do contribuinte do meio, em ${ano}: metade declarou menos e metade declarou mais. Em ${d.anos[0]} eram ${e0(d.pais.med[0]!)}.` },
     { destaque: `${acima} de ${med.length}`, texto: `Concelhos com um rendimento mediano acima do valor do país. O mais alto é o de **${med[0][0]}** (${e0(med[0][1])}) e o mais baixo é o de **${med.at(-1)![0]}** (${e0(med.at(-1)![1])}).` },
     { destaque: p1(d.pais.pct[u]!), texto: `Parte do rendimento bruto declarado que foi paga em IRS no país. No concelho de **${pct[0][0]}** foi de ${p1(pct[0][1])} e no de **${pct.at(-1)![0]}** foi de ${p1(pct.at(-1)![1])}.` },
-    { destaque: p1(((e[0] + e[1]) / s) * 100), texto: `Contribuintes com um rendimento bruto inferior a 10 000 euros por ano. Os que declararam **32 500 euros ou mais** são ${p1((e[5] / s) * 100)}.` },
+    { destaque: p1(((e[0] + e[1]) / s) * 100), texto: `Contribuintes com um rendimento bruto inferior a 10 000 euros por ano. Os que declararam **32 500 euros ou mais** são ${p1((e[5] / s) * 100)}.` },
     { destaque: String(gini[0][1]).replace(".", ","), texto: `Coeficiente de Gini de **${gini[0][0]}**, o concelho com o rendimento mais desigual. O mais igual é **${gini.at(-1)![0]}**, com ${String(gini.at(-1)![1]).replace(".", ",")}.` },
     { destaque: `+${Math.round(subida[0][1])} %`, texto: `Aumento do rendimento mediano em **${subida[0][0]}** desde ${d.anos[0]}, o maior de todos os concelhos. O menor foi em **${subida.at(-1)![0]}** (${Math.round(subida.at(-1)![1])} %). Os valores não descontam a inflação.` },
   ];

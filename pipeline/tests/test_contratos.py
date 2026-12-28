@@ -63,6 +63,25 @@ def test_resumir_ano():
     assert r["maiores"][2]["adjudicatarios"] == [] and r["maiores"][2]["outros_adjudicatarios"] == 1
 
 
+def test_fornecedor_de_outro_pais():
+    f = lambda nome, pais="FRA", nif="-": ct.fornecedor({"nifEntContrato": nif, "descEntContrato": nome, "codPaisEntContrato": pais})
+    assert f("Redes Fictícias Networks") == "empresa" and f("ESTALEIRO FICTÍCIO B.V.", "NLD") == "empresa" and f("Ficticia SAU", "ESP") == "empresa"
+    # Sem forma jurídica não se sabe se é uma pessoa: conta à parte, sem nome
+    assert f("Nome Fictício") == "estrangeiro"
+    # Em Portugal, sem NIF e sem forma jurídica, é uma pessoa singular
+    assert f("Nome Fictício Banco", "PRT") == "singular" and f("Nome Fictício", None) == "singular"
+    c = _c("9", 100.0, "Concurso público", ("600000002", "Hospital Fictício, EPE"), [("-", "Nome Fictício")])
+    c["adjudicatarios"][0]["codPaisEntContrato"] = "ESP"
+    r = ct.resumir_ano([c], 2026)
+    assert r["de_outro_pais"] == {"n": 1, "valor": 100.0} and r["outros_adjudicatarios"]["n"] == 0
+    assert (r["maiores"][0]["de_outro_pais"], r["maiores"][0]["outros_adjudicatarios"]) == (1, 0)
+
+
+def test_dias_entre_atualizacoes():
+    assert ct._dias("2026-11-01T10:00:00", "2026-12-06T10:00:00") == 35
+    assert ct._dias(None, "2026-12-06T10:00:00") == 9999 and ct._dias("2026-12-06", None) == 0
+
+
 def test_resumir_zip(tmp_path):
     z = tmp_path / "contratos2026.zip"
     with zipfile.ZipFile(z, "w") as f:

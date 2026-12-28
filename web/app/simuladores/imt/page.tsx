@@ -1,3 +1,4 @@
+import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -68,7 +69,7 @@ export default function PaginaImt() {
             </ul>
             <p className="sim-fonte">
               Fonte: <a href={t.fontes.imt}>Código do IMT, artigo 17.º</a> e <a href={t.fontes.selo}>Tabela Geral do Imposto do Selo</a>, no
-              Portal das Finanças, verificados a {dataHora(t.lido)}. A informação do Portal das Finanças é reproduzida para fins não comerciais,
+              Portal das Finanças, verificados a {dataHora(verificadoEm("taxas_legais", t.lido))}. A informação do Portal das Finanças é reproduzida para fins não comerciais,
               com indicação da fonte. O valor a pagar é o da liquidação feita pela Autoridade Tributária.
             </p>
           </div>

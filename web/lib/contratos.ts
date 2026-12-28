@@ -16,7 +16,10 @@ export interface Contrato {
   objeto: string;
   entidade: string;
   adjudicatarios: string[];
+  /** Pessoas singulares, sem nome. */
   outros_adjudicatarios?: number;
+  /** Fornecedores de outro país sem forma jurídica no nome registado. */
+  de_outro_pais?: number;
   valor: number;
   procedimento: string;
   data: string | null;
@@ -30,6 +33,7 @@ export interface AnoContratos extends Soma {
   entidades: EntidadeContratos[];
   empresas: EntidadeContratos[];
   outros_adjudicatarios: Soma;
+  de_outro_pais?: Soma;
   municipios: (Soma & { nome: string; nuts: string; ajuste_n: number; ajuste_valor: number })[];
   maiores: Contrato[];
 }

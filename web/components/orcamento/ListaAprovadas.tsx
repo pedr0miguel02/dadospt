@@ -28,7 +28,7 @@ export function ListaAprovadas({ lista, partidos, temas }: { lista: PropostaApro
     <div className="oe-aprovadas">
       <PainelFiltros
         rotulo="Filtrar as propostas" escolhidos={escolhidos} aoLimpar={limpar}
-        procura={<CampoProcura rotulo="Procurar" valor={f.proposta} exemplo="Propinas, portagens, bombeiros…" aoMudar={(proposta) => por({ proposta })} />}
+        procura={<CampoProcura rotulo="Procurar" valor={f.proposta} exemplo="Propinas, portagens…" aoMudar={(proposta) => por({ proposta })} />}
         conta={<b>{filtradas.length.toLocaleString("pt-PT", { useGrouping: "always" })} {filtradas.length === 1 ? "proposta" : "propostas"}</b>}
       >
         <CampoEscolha rotulo="Partido" valor={f.partido} opcoes={[{ valor: "", rotulo: "Todos" }, ...partidos.map((p) => ({ valor: p, rotulo: p, quantos: lista.filter((x) => x.partidos.includes(p)).length }))]} aoMudar={(partido) => por({ partido })} />

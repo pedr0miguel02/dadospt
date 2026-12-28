@@ -55,7 +55,7 @@ export default function SalarioLiquido() {
               </li>
               <li>
                 IRS Jovem (Código do IRS, artigo 12.º-B): isenção de 100 % no 1.º ano de rendimentos, 75 % do 2.º ao 4.º, 50 % do
-                5.º ao 7.º e 25 % do 8.º ao 10.º, até 55 vezes o IAS por ano (29 542,15 € em 2026). Na retenção, a empresa aplica a taxa correspondente ao salário total apenas à parte não isenta, com cada pagamento a isentar até 1/14 do limite (artigo 99.º-F, n.º 4).
+                5.º ao 7.º e 25 % do 8.º ao 10.º, até 55 vezes o IAS por ano (29 542,15 € em 2026). Na retenção, a empresa aplica a taxa correspondente ao salário total apenas à parte não isenta, com cada pagamento a isentar até 1/14 do limite (artigo 99.º-F, n.º 4).
                 Para 2027, é usado o IAS previsto (555,39 €), até à publicação da portaria.
               </li>
               <li>
@@ -78,8 +78,8 @@ export default function SalarioLiquido() {
                 as de 2026 de cada região. O Orçamento do Estado para 2027 sobe os limites dos escalões do IRS em 3,88 % e mantém
                 as taxas. O salário mínimo passa a 970 €. As novas tabelas deverão refletir estas alterações e serão usadas no simulador depois de publicadas. Até lá, a retenção
                 provisória só começa acima do salário mínimo de 2027, porque as tabelas de cada ano isentam o salário mínimo. Os valores são 970 € no
-                continente, 1 018,50 € nos Açores e, na Madeira, os 980 € em vigor, enquanto o de 2027 não for fixado. Acima desse valor, a retenção sobe
-                ao ritmo com que as tabelas de 2026 começam: no continente, 45 cêntimos por cada euro. O mínimo de existência de 2027 é de 13 580 €.
+                continente, 1 018,50 € nos Açores e, na Madeira, os 980 € em vigor, enquanto o de 2027 não for fixado. Acima desse valor, a retenção sobe
+                ao ritmo com que as tabelas de 2026 começam: no continente, 45 cêntimos por cada euro. O mínimo de existência de 2027 é de 13 580 €.
               </li>
               <li>
                 Os subsídios de férias e de Natal têm uma retenção de IRS separada, como se fossem um salário desse valor; em duodécimos, cada fração

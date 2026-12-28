@@ -150,6 +150,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
             Empresas com mais valor em contratos
             <Info sobre="esta lista"><Ler>Quanto maior o círculo, maior o valor dos contratos. À direita está o valor e por baixo do nome o número de contratos.</Ler>Empresas e outras pessoas coletivas, pelo valor dos contratos ganhos (um contrato com vários adjudicatários divide-se em partes
               iguais). As pessoas singulares não são identificadas: {n(a.outros_adjudicatarios.n)} contratos, {euros(a.outros_adjudicatarios.valor)}.
+              {a.de_outro_pais && a.de_outro_pais.n > 0 ? <> Também não são identificados os fornecedores de outros países quando o nome registado não permite confirmar que são empresas: {n(a.de_outro_pais.n)} contratos, {euros(a.de_outro_pais.valor)}.</> : null}
             </Info>
           </TituloSeccao>
           <ol className="ct-ranking">
@@ -176,8 +177,9 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
                   {m.entidade}
                   {m.adjudicatarios.length > 0 && <> → {m.adjudicatarios.join(", ")}</>}
                   {m.outros_adjudicatarios ? <> {m.adjudicatarios.length ? "e" : "→"} {m.outros_adjudicatarios === 1 ? "uma pessoa singular" : `${m.outros_adjudicatarios} pessoas singulares`}</> : null}
+                  {m.de_outro_pais ? <> {m.adjudicatarios.length || m.outros_adjudicatarios ? "e" : "→"} {m.de_outro_pais === 1 ? "um fornecedor de outro país" : `${m.de_outro_pais} fornecedores de outros países`}</> : null}
                   {/* «…, S.A.» já acaba em ponto */}
-                  {!m.outros_adjudicatarios && (m.adjudicatarios.at(-1) ?? m.entidade).endsWith(".") ? " " : ". "}{m.procedimento}{m.data ? `, ${dataCurta(m.data)}` : ""}.
+                  {!m.outros_adjudicatarios && !m.de_outro_pais && (m.adjudicatarios.at(-1) ?? m.entidade).endsWith(".") ? " " : ". "}{m.procedimento}{m.data ? `, ${dataCurta(m.data)}` : ""}.
                 </small>
               </span>
             </li>

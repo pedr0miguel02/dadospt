@@ -62,7 +62,8 @@ function Evolucao({ d, p, anos }: { d: DadosTv; p: string; anos: string[] }) {
       <svg viewBox={`0 0 ${L} ${A}`} width={L} height={A} role="img" aria-label={`${f.nome}: percentagem das presenças em cada canal, de ${anos[0]} a ${anos.at(-1)}`} onPointerLeave={() => setFoco(null)}>
         {Array.from({ length: Math.floor(topo / passo) + 1 }, (_, k) => k * passo).map((q) => <g key={q}><line x1={m.e} x2={L - m.d + 8} y1={Y(q)} y2={Y(q)} className="ptv-grade" /><text x={m.e - 8} y={Y(q) + 4.5} textAnchor="end" className="ptv-eixo">{num(q, passo < 1 ? 1 : 0)}{q + passo > topo ? "\u00a0%" : ""}</text></g>)}
         {anos.map((a, i) => <text key={a} x={X(i)} y={A - 8} textAnchor={i ? "middle" : "start"} className="ptv-eixo" data-ano="">{a}</text>)}
-        {fim.map(({ c, i, u }) => { const pts = anos.flatMap((a, j) => (val(a, c) === null ? [] : [[X(j), Y(v[i * anos.length + j]), a] as const])), y = lugar.get(c); return (
+        {/* O canal que deixou de ser analisado tem o nome dentro do gráfico: desenha-se por cima das outras linhas */}
+        {[...fim].sort((a, b) => Number(!lugar.has(a.c)) - Number(!lugar.has(b.c))).map(({ c, i, u }) => { const pts = anos.flatMap((a, j) => (val(a, c) === null ? [] : [[X(j), Y(v[i * anos.length + j]), a] as const])), y = lugar.get(c); return (
           <g key={c} data-fora={foco && foco !== c ? "" : undefined} data-foco={foco === c ? "" : undefined} className="ptv-serie" onPointerEnter={() => setFoco(c)}>
             <path d={pts.map(([x, q], j) => `${j ? "L" : "M"}${x.toFixed(1)} ${q.toFixed(1)}`).join("")} /><path d={pts.map(([x, q], j) => `${j ? "L" : "M"}${x.toFixed(1)} ${q.toFixed(1)}`).join("")} className="ptv-toque" />
             {pts.map(([x, q, a]) => <circle key={a} cx={x} cy={q} r={5.5} data-dica={`${c}, ${a}\n${f.nome}: ${pct(val(a, c)!)}`} />)}

@@ -103,7 +103,7 @@ export default function Lupa() {
         <section className="parlamento-seccao" aria-labelledby="lp-limites">
           <TituloSeccao id="lp-limites">
             Ajustes diretos próximos do limite legal
-            <Info sobre="os limites"><Ler>Cada linha é um ano. O eixo horizontal é o preço do contrato e a altura é o número de contratos com esse preço. A linha vermelha é o valor máximo permitido por lei. O pico junto a essa linha são os contratos com um preço ligeiramente inferior ao máximo.</Ler>Os ajustes diretos escolhidos em função do valor (artigos 19.º e 20.º do Código dos Contratos Públicos). O limite nos bens e serviços foi de 75 000 € até 2017 e de 20 000 € de 2018 a setembro de 2026; nas obras, de 150 000 € e de 30 000 €. A 1 de outubro de 2026, com o Decreto-Lei n.º 177/2026, voltou aos 75 000 € e aos 150 000 €. Nos primeiros meses de cada alteração há contratos iniciados com a regra anterior. Os Açores e a Madeira não estão incluídos, porque têm limites próprios.</Info>
+            <Info sobre="os limites"><Ler>Cada linha é um ano. O eixo horizontal é o preço do contrato e a altura é o número de contratos com esse preço. A linha vermelha é o valor máximo permitido por lei. O pico junto a essa linha são os contratos com um preço ligeiramente inferior ao máximo.</Ler>Os ajustes diretos escolhidos em função do valor (artigos 19.º e 20.º do Código dos Contratos Públicos). O limite nos bens e serviços foi de 75 000 € até 2017 e de 20 000 € de 2018 a setembro de 2026; nas obras, de 150 000 € e de 30 000 €. A 1 de outubro de 2026, com o Decreto-Lei n.º 177/2026, voltou aos 75 000 € e aos 150 000 €. Nos primeiros meses de cada alteração há contratos iniciados com a regra anterior. Os Açores e a Madeira não estão incluídos, porque têm limites próprios.</Info>
           </TituloSeccao>
           <p className="lp-intro">O número de contratos concentra-se imediatamente abaixo do limite legal, e essa concentração acompanha as alterações do limite.</p>
           <Cordilheira serras={serras} />
@@ -115,7 +115,7 @@ export default function Lupa() {
             Contratos repetidos entre a mesma entidade e a mesma empresa
             <Info sobre="estes pares"><Ler>Cada ponto é uma empresa e a entidade que a contratou várias vezes sem concurso. Quanto mais à direita, mais contratos; quanto mais acima, maior o valor. Toque num ponto para ver os nomes. Constar deste gráfico não significa que exista uma irregularidade.</Ler>Os {j.pares.length} pares com mais ajustes diretos escolhidos pelo valor desde {j.de}, com quatro ou mais. Muitos casos têm uma explicação simples, como o transporte escolar, a manutenção de um equipamento ou material médico de uma marca. O limite legal aplica-se à soma dos contratos e não ao número (ver a secção seguinte).</Info>
           </TituloSeccao>
-          <p className="lp-intro">Cada círculo é uma entidade e uma empresa com quatro ou mais ajustes diretos desde {j.de}. A linha tracejada marca 20 000 €, o limite de um só ajuste direto de bens e serviços até setembro de 2026.</p>
+          <p className="lp-intro">Cada círculo é uma entidade e uma empresa com quatro ou mais ajustes diretos desde {j.de}. A linha tracejada marca 20 000 €, o limite de um só ajuste direto de bens e serviços até setembro de 2026.</p>
           <Pares pares={j.pares} limite={20000} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE, de {j.de} a {j.ano}.</p>
         </section>

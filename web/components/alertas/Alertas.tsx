@@ -71,7 +71,7 @@ export function Alertas({ recentes, nomes, meses }: { recentes: Notificacao[]; n
           <Info sobre="esta lista"><Ler>Cada entrada é uma notificação, da mais recente para a mais antiga. O título, em português, indica o motivo e o grupo de produtos. Por baixo está a descrição original da fonte, quase sempre em inglês.</Ler>{Object.values(CLASSES_ALERTA).map((c) => `${c.nome}: ${c.oque}`).join(" ")}</Info>
         </TituloSeccao>
         <div className="ral-procura" data-sem-imagem>
-          <input type="search" value={texto} onChange={(e) => { setTexto(e.target.value); setQuantas(PASSO); }} placeholder="Procurar por produto, motivo ou país" aria-label="Procurar nas notificações" />
+          <input type="search" value={texto} onChange={(e) => { setTexto(e.target.value); setQuantas(PASSO); }} placeholder="Produto, motivo ou país" aria-label="Procurar nas notificações" />
           {f.g && <button type="button" onClick={() => mudar({ g: null })}>{GRUPOS_ALERTA[f.g].nome}<span aria-hidden="true">×</span></button>}{f.p && <button type="button" onClick={() => mudar({ p: null })}>{PERIGOS[f.p].nome}<span aria-hidden="true">×</span></button>}{f.o && <button type="button" onClick={() => mudar({ o: null })}>{nomes[f.o]}<span aria-hidden="true">×</span></button>}
         </div>
         <ol className="ral-lista">{lista.slice(0, quantas).map((n) => { const p = perigosDe(n), g = grupoDe(n), m = motivosDe(n.s), motivo = m.length ? juntar(m) : p[0] === "nenhum" || p[0] === "outro" ? "" : juntar(p.map((x) => PERIGOS[x].nome)); return (

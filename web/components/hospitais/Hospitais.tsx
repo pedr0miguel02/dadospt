@@ -25,7 +25,7 @@ import "@/app/historias/historias.css";
 const REGIOES: Record<string, string> = { LVT: "Lisboa e Vale do Tejo" }, regiao = (r: string) => REGIOES[r] ?? r;
 const curto = (n: string) => n.replace(/^Unidade Local de Saúde/, "ULS").replace(/^Instituto Português Oncologia F\. Gentil - /, "IPO ").replace("IPO Centro", "IPO Coimbra").replace(/^IPO (\w+)$/, "IPO de $1").replace("IPO de Porto", "IPO do Porto");
 const valorTxt = (v: number, i: IndicadorHospital) => `${numero(v, i.casas)}${i.unidade === "%" ? " %" : ` ${i.unidade}`}`;
-const CAIXA = { placeholder: "Escreva ou escolha um hospital", abrir: "Abrir a lista de hospitais", fechar: "Fechar a lista de hospitais", vazio: "Nenhum hospital com esse nome." };
+const CAIXA = { placeholder: "Nome do hospital", abrir: "Abrir a lista de hospitais", fechar: "Fechar a lista de hospitais", vazio: "Nenhum hospital com esse nome." };
 function km(a: [number, number], b: [number, number]) { const r = Math.PI / 180, dlat = (b[0] - a[0]) * r, dlon = (b[1] - a[1]) * r, h = Math.sin(dlat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dlon / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); }
 
 /** Do melhor para o pior (ou do mais alto para o mais baixo), com o lugar (os empates partilham-no) e o grupo de cor. */

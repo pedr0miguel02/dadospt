@@ -88,7 +88,8 @@ def ler_divida(linhas: list[str], municipios: Municipios) -> dict[str, dict]:
         if len(partes) < 7:
             continue
         nums = [_num(x) for x in partes[2:7]]
-        if any(n is None for n in nums):
+        # Limite a zero: a câmara não entregou as contas desse ano («**» na lista) e não é uma dívida de 0 €
+        if any(n is None for n in nums) or not nums[0]:
             continue
         c = municipios.codigo(partes[1], partes[0])
         if c:

@@ -36,7 +36,7 @@ const ENERGIAS: { valor: Energia; rotulo: string }[] = [
   { valor: "eletrico", rotulo: "Elétrico" },
 ];
 const COMB_IUC: Record<Energia, CombIUC> = { gasolina95: "gasolina", gasoleo: "gasoleo", gpl: "outro", eletrico: "eletrico" };
-const CAIXA = { placeholder: "Escreva ou escolha um concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
+const CAIXA = { placeholder: "Nome do concelho", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
 const ANO_ATUAL = new Date().getFullYear();
 
 /** O conta-quilómetros: os algarismos em rolos, como num carro. */

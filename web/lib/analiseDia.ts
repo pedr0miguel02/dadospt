@@ -18,7 +18,7 @@ import { DISTRITOS } from "./territorio";
 
 const semAno = (d: string) => dataLonga(d).replace(/ de \d{4}$/, "");
 const lista = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}`);
-const horas = (min: number) => `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, "0")} min`;
+const horas = (min: number) => `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, "0")} min`;
 
 /* ---------- combustíveis ---------- */
 

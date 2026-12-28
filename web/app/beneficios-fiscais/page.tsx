@@ -56,7 +56,7 @@ export default function BeneficiosFiscais() {
         </section>
         <section aria-labelledby="bnf-procura">
           <TituloSeccao id="bnf-procura" ler={<>Cada barra é uma entidade e o comprimento é o imposto que deixou de pagar nesse ano.</>}>Entidades com os maiores benefícios</TituloSeccao>
-          <ProcurarNome ficheiro="beneficios-lista.json" exemplo="Nome da empresa ou associação" unidade={["imposto", "impostos"]} nomes={d.nomes} principal="O maior" />
+          <ProcurarNome ficheiro="beneficios-lista.json" exemplo="Empresa ou associação" unidade={["imposto", "impostos"]} nomes={d.nomes} principal="O maior" />
         </section>
         <p className="parlamento-nota nota-fim">Fonte: Autoridade Tributária e Aduaneira, <a href={d.pagina}>benefícios fiscais das pessoas coletivas</a>. Lido a {dataLonga(d.atualizado.slice(0, 10))}. Os valores entregues pelo Estado estão nos <Link href="/apoios-publicos">apoios públicos</Link>.</p>
       </div>

@@ -13,7 +13,7 @@ import { RelogioPais } from "./RelogioPais";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 const MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
-const duracao = (min: number) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min`;
+const duracao = (min: number) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min`;
 
 /** Hora local (no fuso dado) de uma hora UTC «HH:MM» no dia 21 do mês. */
 function horaLocal(utc: string, mes: number, fuso: string): string {

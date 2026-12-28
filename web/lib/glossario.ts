@@ -65,7 +65,7 @@ export const TERMOS: Termo[] = [
   },
   {
     id: "mediana", termo: "Mediana", area: "leitura", diagrama: "mediana",
-    texto: "Valor central de um conjunto: metade das pessoas ou dos casos fica abaixo e metade fica acima. É menos afetada por valores extremos do que a média. Num grupo em que quatro pessoas ganham 1 000 euros e uma ganha 10 000, a média é 2 800 euros e a mediana é 1 000.",
+    texto: "Valor central de um conjunto: metade das pessoas ou dos casos fica abaixo e metade fica acima. É menos afetada por valores extremos do que a média. Num grupo em que quatro pessoas ganham 1 000 euros e uma ganha 10 000, a média é 2 800 euros e a mediana é 1 000.",
     tambem: ["média", "valor mediano"],
     ver: ["risco-de-pobreza", "avaliacao-bancaria"],
     indicadores: ["rendimento-tipico", "salario-mediano-por-hora", "idade-mediana", "avaliacao-bancaria"],
@@ -93,7 +93,7 @@ export const TERMOS: Termo[] = [
   },
   {
     id: "por-habitante", termo: "Por habitante", area: "leitura",
-    texto: "Valor dividido pela população, por exemplo por cada 1000 ou 100 000 habitantes, para comparar países ou anos com populações diferentes. O site mostra estas taxas quando a fonte as publica; não calcula taxas próprias.",
+    texto: "Valor dividido pela população, por exemplo por cada 1000 ou 100 000 habitantes, para comparar países ou anos com populações diferentes. O site mostra estas taxas quando a fonte as publica; não calcula taxas próprias.",
     tambem: ["per capita", "por 100 mil habitantes", "por mil habitantes"],
     ver: ["pib-per-capita"],
     indicadores: ["mortes-evitaveis", "automoveis-por-habitante", "emissoes-de-gases-com-efeito-de-estufa"],
@@ -576,7 +576,7 @@ export const TERMOS: Termo[] = [
   },
   {
     id: "mortalidade-evitavel", termo: "Mortalidade evitável", area: "sociedade",
-    texto: "Óbitos antes dos 75 anos por causas que se podem evitar com prevenção, como a vacinação ou a redução do consumo de tabaco e de álcool, ou tratar com cuidados de saúde atempados, por cada 100 000 habitantes.",
+    texto: "Óbitos antes dos 75 anos por causas que se podem evitar com prevenção, como a vacinação ou a redução do consumo de tabaco e de álcool, ou tratar com cuidados de saúde atempados, por cada 100 000 habitantes.",
     tambem: ["mortes evitáveis", "mortalidade tratável"],
     ver: ["esperanca-de-vida", "mortalidade-infantil"],
     indicadores: ["mortes-evitaveis"],

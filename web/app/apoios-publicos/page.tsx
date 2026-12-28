@@ -74,7 +74,7 @@ export default async function ApoiosPublicos() {
         </section>
         <section aria-labelledby="apo-procura">
           <TituloSeccao id="apo-procura">Procurar uma entidade</TituloSeccao>
-          <ProcurarNome ficheiro="apoios-lista.json" exemplo="Nome da empresa, clube ou associação" unidade={["apoio", "apoios"]} principal="Entidades com mais apoios concedidos" sugestoes={["Bombeiros", "Santa Casa", "Futebol", "Teatro", "Universidade", "Banda"]} />
+          <ProcurarNome ficheiro="apoios-lista.json" exemplo="Empresa, clube ou associação" unidade={["apoio", "apoios"]} principal="Entidades com mais apoios concedidos" sugestoes={["Bombeiros", "Santa Casa", "Futebol", "Teatro", "Universidade", "Banda"]} />
         </section>
         <p className="parlamento-nota nota-fim">Fonte: <a href={r.pagina}>Inspeção-Geral de Finanças</a>, em dados.gov.pt. Lido a {dataLonga(r.atualizado.slice(0, 10))}. Os impostos que as empresas não pagam estão nos <Link href="/beneficios-fiscais">benefícios fiscais</Link>.</p>
       </div>

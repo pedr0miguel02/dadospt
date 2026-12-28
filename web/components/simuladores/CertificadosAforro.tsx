@@ -38,7 +38,7 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
     <div className="sim-painel">
       <div className="sim-painel-cabeca"><h2>Rendimento estimado</h2><p>Série F, em comercialização. Os juros são calculados de três em três meses e somados ao capital.</p></div>
       <div className="sim-campos">
-        <CampoValor rotulo="Montante" valor={montante} onMudar={setMontante} unidade="€" casas={0} maximo={250_000} ajuda={capital > 0 && capital < 100 ? "O mínimo é 100 €." : undefined} info="Cada conta pode ter entre 100 € e 250 000 € na série F." />
+        <CampoValor rotulo="Montante" valor={montante} onMudar={setMontante} unidade="€" casas={0} maximo={250_000} ajuda={capital > 0 && capital < 100 ? "O mínimo é 100 €." : undefined} info="Cada conta pode ter entre 100 € e 250 000 € na série F." />
         <div className="sim-campo">
           <label className="sim-rotulo" htmlFor="smt-base">Taxa base: <strong>{numero(base, 2)} %</strong></label>
           <input id="smt-base" type="range" className="sim-deslizar" min={0} max={2.5} step={0.05} value={base} onChange={(e) => setBase(Number(e.target.value))} style={{ "--p": `${(base / 2.5) * 100}%` } as React.CSSProperties} />
@@ -59,11 +59,11 @@ export function SimuladorAforro({ inflacao }: { inflacao: { valor: number; perio
             <p className="sim-grande-nota">Mais {euros(ganho)} do que o montante aplicado, depois de descontados {euros(a.imposto)} de IRS (28 % dos juros). Com {numero(precos ?? 0, 1)} % de inflação por ano, tem o mesmo poder de compra que {euros(poder)} de hoje{poder < capital ? ": perde poder de compra" : ""}.</p>
           </div>
           <p className="sim-frase">No {ano}.º ano a taxa é <strong>{numero(a.taxa, 2)} %</strong>{a.premio > 0 && <>: {numero(base, 2)} % de base mais {numero(a.premio, 2)} de prémio de permanência</>}.</p>
-        </>) : <p className="sim-frase">Escreva um montante entre 100 € e 250 000 €.</p>}
+        </>) : <p className="sim-frase">Escreva um montante entre 100 € e 250 000 €.</p>}
       </div>
       {valido && (
           <figure className="smt-aforro smt-largo" ref={caixa}>
-            <figcaption><span><i data-v="capital" />Montante aplicado</span><span><i data-v="valor" />Juros depois do IRS, mais escuros com maior prémio</span><span><i data-v="precos" />Montante necessário para acompanhar a inflação</span><ComoLer>Cada coluna é um ano. A parte de baixo é o montante aplicado e a de cima são os juros acumulados. Se a coluna ultrapassar a linha tracejada, o rendimento foi superior à inflação; se ficar abaixo, o poder de compra diminuiu.</ComoLer></figcaption>
+            <figcaption><span><i data-v="capital" />Montante aplicado</span><span><i data-v="valor" />Juros depois do IRS, mais escuros com maior prémio</span><span><i data-v="precos" />Montante necessário para acompanhar a inflação <ComoLer>Cada coluna é um ano. A parte de baixo é o montante aplicado e a de cima são os juros acumulados. Se a coluna ultrapassar a linha tracejada, o rendimento foi superior à inflação; se ficar abaixo, o poder de compra diminuiu.</ComoLer></span></figcaption>
             <svg viewBox={`0 0 ${L} ${A}`} height={A} role="img" aria-label={anos.map((x) => `Ano ${x.ano}: ${euros(x.valor)}`).join("; ")} onPointerDown={escolher} onPointerMove={(e) => e.buttons && escolher(e)}>
               {anos.map((x) => (
                 <g key={x.ano} data-ativo={x.ano === ano || undefined} data-dica={`Ano ${x.ano}: ${euros(x.valor)}\nTaxa de ${numero(x.taxa, 2)} % (${x.premio ? `${numero(base, 2)} + ${numero(x.premio, 2)} de prémio` : "sem prémio"}), ${euros(x.juros)} de juros no ano`}>

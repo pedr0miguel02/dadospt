@@ -63,7 +63,7 @@ export function FinancasCamara({ codigo, nome, slug }: { codigo: string; nome: s
         </>
       )}
       {divida && <><h3 className="mt-concelho-sub">Dívida total</h3>{divida}</>}
-      {pagamentos && <><h3 className="mt-concelho-sub">Prazo médio de pagamentos</h3>{pagamentos}</>}
+      {pagamentos && <><h3 className="mt-concelho-sub">Prazo médio de pagamentos <Info sobre="o prazo médio de pagamentos">O número médio de dias até ao pagamento aos fornecedores, no fim de cada trimestre. As câmaras mudaram de sistema contabilístico em 2020 (do POCAL para o SNC-AP): desse ano só há o valor de dezembro, e os valores até 2019 não são diretamente comparáveis com os seguintes.</Info></h3>{pagamentos}</>}
       {trabalhadores && <><h3 className="mt-concelho-sub">Trabalhadores</h3>{trabalhadores}</>}
       {ffd && (
         <>

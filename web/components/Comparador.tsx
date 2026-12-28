@@ -38,7 +38,7 @@ type Ficheiro = { slug: string; nome: string; tema: string; vistas: (Serie & { r
 type Dados = Serie & { slug: string; vista: number };
 
 const TEXTOS_INDICADOR: TextosEscolha = {
-  placeholder: "Escreva ou escolha um indicador",
+  placeholder: "Nome do indicador",
   abrir: "Abrir a lista de indicadores",
   fechar: "Fechar a lista de indicadores",
   vazio: "Nenhum indicador com esse nome.",

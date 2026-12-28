@@ -63,6 +63,9 @@ export function participacao(r: Resultado): number | null {
   return r.inscritos && r.votantes ? (100 * r.votantes) / r.inscritos : null;
 }
 
+/** No ficheiro oficial de 1975, a coluna dos nulos está a zero e a dos brancos é a diferença entre os votantes e os votos nas listas: são os dois somados. */
+export const brancosComNulos = (tipo: string, id: string) => tipo === "legislativas" && id === "1975";
+
 export function pctBrancos(r: Resultado): number | null {
   return r.votantes && r.brancos !== undefined ? (100 * r.brancos) / r.votantes : null;
 }

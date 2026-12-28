@@ -59,7 +59,7 @@ export default function Irs() {
               </li>
               <li>
                 <strong>Coleta.</strong> A parte do rendimento coletável até ao fim do maior escalão que nele cabe paga a taxa média
-                desse escalão; o restante paga a taxa do escalão seguinte (artigo 68.º). Na tributação conjunta, o cálculo é feito com metade do rendimento do casal e o resultado é multiplicado por dois. Acima de 80 000 € há a taxa adicional de solidariedade.
+                desse escalão; o restante paga a taxa do escalão seguinte (artigo 68.º). Na tributação conjunta, o cálculo é feito com metade do rendimento do casal e o resultado é multiplicado por dois. Acima de 80 000 € há a taxa adicional de solidariedade.
               </li>
               <li>
                 <strong>Deduções à coleta.</strong> Dependentes (600 € cada; 726 € até 3 anos; 900 € do segundo em diante até 6

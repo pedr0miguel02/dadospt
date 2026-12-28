@@ -145,7 +145,7 @@
 .arq-lista li { display: grid; gap: 3px; align-content: end; font-size: 0.86rem; color: var(--tinta-2); } .arq-lista b { font-size: 1.05rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .arq-caixa { display: flex; align-items: flex-end; aspect-ratio: 1; border-bottom: 1px solid var(--linha); margin-bottom: 6px; }
 .arq-quadrado { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px 6px 0 0; background: var(--gc); overflow: hidden; } .arq-quadrado svg { width: 46%; min-width: 0; }
-@media (max-width: 760px) { .arq-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .arq-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; } }
 
 /* A escala da água: a chuva e as albufeiras */
 .mc-chuva { --mc-1: #d6e6f7; --mc-2: #a3c6ec; --mc-3: #5f9bdc; --mc-4: #2a68b8; --mc-5: #123a78; }

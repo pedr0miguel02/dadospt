@@ -1,3 +1,4 @@
+import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -66,7 +67,7 @@ export default function Mundo() {
           <h1>Portugal no mundo</h1>
           <p className="tema-resumo">Posição de Portugal entre {nPaises} países em {leves.length} indicadores de nível de vida, emprego, população, saúde, educação e ambiente, com a União Europeia, os países de língua portuguesa e as maiores economias.</p>
           <p className="mn-nota">
-            Dados do Banco Mundial, verificados a {dataHora(d.atualizado)}.
+            Dados do Banco Mundial, verificados a {dataHora(verificadoEm("mundo", d.atualizado))}.
             <Info sobre="os dados">
               Todos os valores, incluindo os de Portugal, são os do Banco Mundial, para comparar os países com o mesmo método. Por isso, podem diferir ligeiramente dos do INE ou do Eurostat que estão no resto do site. É usado o último valor de cada país, desde que não seja mais de quatro anos anterior ao de Portugal. As posições incluem apenas países (a União Europeia e o mundo servem de referência) e os países com o mesmo valor têm a mesma posição.
             </Info>

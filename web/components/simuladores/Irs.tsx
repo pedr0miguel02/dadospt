@@ -47,7 +47,7 @@ function paraTitular(c: CamposTitular): Titular {
 
 const EXEMPLOS: { nome: string; casal: boolean; t1: Partial<CamposTitular>; t2?: Partial<CamposTitular>; deps: [number, number, number]; desp: Partial<Record<string, number>> }[] = [
   { nome: "Salário mínimo", casal: false, t1: { trabalho: 12180, retido: 0, idade: 30 }, deps: [0, 0, 0], desp: { gerais: 3000, saude: 200 } },
-  { nome: "Solteiro, 1 800 € por mês", casal: false, t1: { trabalho: 25200, retido: 3900, idade: 32 }, deps: [0, 0, 0], desp: { gerais: 4000, saude: 400, rendas: 9000, iva: 60 } },
+  { nome: "Solteiro, 1 800 € por mês", casal: false, t1: { trabalho: 25200, retido: 3900, idade: 32 }, deps: [0, 0, 0], desp: { gerais: 4000, saude: 400, rendas: 9000, iva: 60 } },
   { nome: "Casal com dois filhos", casal: true, t1: { trabalho: 30800, retido: 4800, idade: 41 }, t2: { trabalho: 21000, retido: 2400, idade: 39 }, deps: [0, 1, 1], desp: { gerais: 8000, saude: 1500, educacao: 2500, iva: 120 } },
   { nome: "IRS Jovem, 2.º ano", casal: false, t1: { trabalho: 22400, retido: 1500, idade: 25, jovem: "2" }, deps: [0, 0, 0], desp: { gerais: 3000, rendas: 7200 } },
   { nome: "Reformado", casal: false, t1: { pensoes: 16800, retido: 1700, idade: 72 }, deps: [0, 0, 0], desp: { gerais: 3000, saude: 1800, lares: 0 } },
@@ -275,13 +275,13 @@ export function SimuladorIrs({ anoInicial }: { anoInicial: AnoIRS }) {
               <CampoValor rotulo="Despesas gerais" valor={gerais} onMudar={setGerais} unidade="€" casas={0}
                 info="Supermercado, roupa, eletricidade, água, telecomunicações e outras faturas que não sejam de saúde, educação ou habitação. Deduzem 35 %, até 250 € por titular." />
               <CampoValor rotulo="Saúde" valor={saude} onMudar={setSaude} unidade="€" casas={0}
-                info="Consultas, farmácia, exames, óculos e seguros de saúde, sem a parte comparticipada. Deduzem 15 %, até 1 000 €." />
+                info="Consultas, farmácia, exames, óculos e seguros de saúde, sem a parte comparticipada. Deduzem 15 %, até 1 000 €." />
             </div>
             <div className="sim-linha">
               <CampoValor rotulo="Educação" valor={educacao} onMudar={setEducacao} unidade="€" casas={0}
                 info="Creche, escola, propinas, explicações em estabelecimentos reconhecidos, manuais e refeições escolares. Deduzem 30 %, até 800 €." />
               <CampoValor rotulo="Renda da habitação" valor={rendas} onMudar={setRendas} unidade="€" casas={0}
-                info={`Rendas da habitação permanente, com contrato registado. Deduzem 15 %, até ${p.rendaLimite} € (até ${p.rendaLimiteBaixo} € para rendimentos mais baixos, a descer até aos 30 000 € de rendimento coletável).`} />
+                info={`Rendas da habitação permanente, com contrato registado. Deduzem 15 %, até ${p.rendaLimite} € (até ${p.rendaLimiteBaixo} € para rendimentos mais baixos, a descer até aos 30 000 € de rendimento coletável).`} />
             </div>
             <div className="sim-linha">
               <CampoValor rotulo="Lares" valor={lares} onMudar={setLares} unidade="€" casas={0}

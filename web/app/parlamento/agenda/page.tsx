@@ -46,7 +46,7 @@ export default function AgendaParlamento() {
           <IconeTema tema="agenda" tamanho={72} classe="tema-icone" />
           <h1>Agenda do Parlamento</h1>
           <p className="tema-resumo">Reuniões marcadas na Assembleia da República, por semana: Plenário, com a ordem do dia, comissões e Conferência de Líderes. Inclui a composição de cada comissão parlamentar.</p>
-          {a && <p className="parlamento-nota">Agenda publicada pela Assembleia da República, verificada a {dataHora(a.atualizado)}.</p>}
+          {a && <p className="parlamento-nota">Agenda publicada pela Assembleia da República, verificada a {dataHora(a.lido ?? a.atualizado)}.</p>}
         </header>
         <AvisoParagem partes={["agenda", "comissoes"]} />
 

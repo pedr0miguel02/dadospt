@@ -48,19 +48,19 @@ const TEXTOS: Record<TipoComparar, {
   escolha: string; mesmo: string; todos: string; juntar: string; tirar: string;
 }> = {
   concelho: {
-    rotulos: ["Primeiro concelho", "Segundo concelho", "Terceiro concelho", "Quarto concelho"], placeholder: "Escreva ou escolha um concelho",
+    rotulos: ["Primeiro concelho", "Segundo concelho", "Terceiro concelho", "Quarto concelho"], placeholder: "Nome do concelho",
     abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome.",
     escolha: "Escolha pelo menos dois concelhos, até quatro, para comparar os indicadores.", mesmo: "Escolheu o mesmo concelho mais de uma vez.",
     todos: "com valores para todos os concelhos escolhidos", juntar: "Adicionar outro concelho", tirar: "Retirar este concelho",
   },
   distrito: {
-    rotulos: ["Primeiro distrito", "Segundo distrito", "Terceiro distrito", "Quarto distrito"], placeholder: "Escreva ou escolha um distrito",
+    rotulos: ["Primeiro distrito", "Segundo distrito", "Terceiro distrito", "Quarto distrito"], placeholder: "Nome do distrito",
     abrir: "Abrir a lista de distritos", fechar: "Fechar a lista de distritos", vazio: "Nenhum distrito com esse nome.",
     escolha: "Escolha pelo menos dois distritos (ou regiões autónomas), até quatro, para comparar os indicadores.", mesmo: "Escolheu o mesmo distrito mais de uma vez.",
     todos: "com valores para todos os territórios escolhidos", juntar: "Adicionar outro distrito", tirar: "Retirar este distrito",
   },
   regiao: {
-    rotulos: ["Primeira região", "Segunda região", "Terceira região", "Quarta região"], placeholder: "Escreva ou escolha uma região",
+    rotulos: ["Primeira região", "Segunda região", "Terceira região", "Quarta região"], placeholder: "Nome da região",
     abrir: "Abrir a lista de regiões", fechar: "Fechar a lista de regiões", vazio: "Nenhuma região com esse nome.",
     escolha: "Escolha pelo menos duas regiões, até quatro, para comparar os indicadores.", mesmo: "Escolheu a mesma região mais de uma vez.",
     todos: "com valores para todas as regiões escolhidas", juntar: "Adicionar outra região", tirar: "Retirar esta região",

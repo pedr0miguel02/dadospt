@@ -120,7 +120,7 @@ export function Segmentos<T extends string>({ rotulo, opcoes, valor, onMudar, in
 }
 
 const TEXTOS_CONCELHO = {
-  placeholder: "Escreva ou escolha o concelho",
+  placeholder: "Nome do concelho",
   abrir: "Abrir a lista de concelhos",
   fechar: "Fechar a lista de concelhos",
   vazio: "Nenhum concelho com esse nome.",

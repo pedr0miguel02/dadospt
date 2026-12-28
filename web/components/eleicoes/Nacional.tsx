@@ -19,7 +19,7 @@ import { deLugar } from "@/lib/lugares";
 import { useEffect, useMemo, useState } from "react";
 
 import {
-  candidaturas, dataPorExtenso, diferencas, ganhos, maioriaAbsoluta, participacao, pctBrancos, pctNulos, porPartido,
+  brancosComNulos, candidaturas, dataPorExtenso, diferencas, ganhos, maioriaAbsoluta, participacao, pctBrancos, pctNulos, porPartido,
   rotuloCurto, rotuloEleicao, somar, totalMandatos, vencedor, type Candidatura, type Resultado,
 } from "@/lib/eleicoesCalc";
 import { corVar, partido } from "@/lib/partidos";
@@ -276,8 +276,10 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
   const serieDe = (f: (rr: Resultado) => number | null) => eleicoes.map((x) => { const rr = rDe(x); return rr ? f(rr) : null; });
   const sPart = serieDe((rr) => participacao(rr));
   const sAbst = sPart.map((v) => (v === null ? null : 100 - v));
-  const sBr = serieDe(pctBrancos);
-  const sNu = serieDe(pctNulos);
+  // Em 1975 os nulos estão somados aos brancos: não entram em nenhum dos dois gráficos
+  const sem1975 = (vs: (number | null)[]) => vs.map((v, k) => (brancosComNulos(tipo, eleicoes[k].id) ? null : v));
+  const sBr = sem1975(serieDe(pctBrancos));
+  const sNu = sem1975(serieDe(pctNulos));
   const temPart = sPart.some((v) => v !== null);
 
   // Simulador de maiorias (legislativas, total do país ou território nacional)
@@ -350,7 +352,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                 </>
               )}
             </p>
-            {!numerosAoLado && <Numeros r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
+            {!numerosAoLado && <Numeros r={r} juntos={brancosComNulos(tipo, e.id)} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
             <div className="ele-resultados">
               <div className="ele-tabela-rolar" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
                 <TabelaResultados
@@ -369,7 +371,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                 </p>
               </div>
               <div className="ele-lado">
-                {numerosAoLado && <Numeros lado r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
+                {numerosAoLado && <Numeros lado r={r} juntos={brancosComNulos(tipo, e.id)} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
                 {nMandatos > 1 && (
                   <div className="ele-hemiciclo-bloco">
                     <Hemiciclo cands={cands} escolhidos={simulador ? simul : undefined}
@@ -579,7 +581,7 @@ const NOTAS: Record<TipoNacional, (e: EleicaoLeve) => string[]> = {
   legislativas: (e) => [
     ...(e.id === "1975" ? ["Em 1975 elegeu-se a Assembleia Constituinte, que redigiu a Constituição; a primeira Assembleia da República foi eleita em 1976."] : []),
     ...(doFicheiro(e) ? [`${NOTA_FICHEIRO} Os ${totalMandatos(e.total)} deputados são os eleitos nos distritos e nas regiões autónomas; faltam os dos círculos da emigração.`] : []),
-    ...(e.id === "1975" ? ["No ficheiro oficial de 1975, os votos nulos aparecem a zero em todo o país. Por isso, não são apresentados nem no quadro nem no gráfico desse ano."] : []),
+    ...(e.id === "1975" ? ["No ficheiro oficial de 1975, os votos nulos estão somados aos votos em branco: a coluna dos nulos está a zero e a dos brancos é igual à diferença entre os votantes e os votos nas listas. Por isso, aparecem num só número e não entram nos gráficos dos votos em branco e dos votos nulos."] : []),
     "As percentagens são sobre o total de votantes, como nos resultados do MAI: os votos em branco e os nulos também contam (as listas, os brancos e os nulos somam 100 %).",
     "Cada partido tem a sua cor. Uma coligação mostra as cores de todos os partidos que a formam. Nos mapas, fica com a cor do partido que a lidera e faixas com as cores dos parceiros. Nas contas por partido, conta no partido que a lidera: a AD conta no PSD. A CDU, coligação permanente do PCP e do PEV, tem cor própria, que é também a da APU e da FEPU.",
     ...(["1999", "2002", "2005"].includes(e.id) ? ["Nesta eleição a página oficial de resultados só tem o território nacional: faltam os dois círculos da emigração e os seus quatro deputados (226 de 230)."] : []),

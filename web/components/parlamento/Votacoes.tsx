@@ -150,7 +150,7 @@ export function Votacoes({ iniciais, total, grupos, deputados }: { iniciais: Vot
     <div className="votacoes">
       <PainelFiltros
         rotulo="Filtrar as votações" escolhidos={escolhidos} aoLimpar={limpar}
-        procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="Habitação, IRS, salário mínimo…" aoMudar={(q) => mudar({ q })} />}
+        procura={<CampoProcura rotulo="Procurar" valor={f.q} exemplo="Habitação, IRS, salários…" aoMudar={(q) => mudar({ q })} />}
       >
         <CampoEscolha rotulo="Resultado" valor={f.resultado} opcoes={[{ valor: "", rotulo: "Todos" }, { valor: "Aprovado", rotulo: "Aprovadas" }, { valor: "Rejeitado", rotulo: "Rejeitadas" }]} aoMudar={(resultado) => mudar({ resultado })} />
         <CampoEscolha rotulo="Autor" valor={f.autor} opcoes={opcoesAutor} aoMudar={(autor) => mudar({ autor })} />

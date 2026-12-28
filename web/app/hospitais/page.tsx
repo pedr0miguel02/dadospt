@@ -1,3 +1,4 @@
+import { verificadoEm } from "@/lib/verificado";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -40,7 +41,7 @@ export default function PaginaHospitais() {
           <h1>Hospitais do SNS</h1>
           <p className="tema-resumo">Atividade e indicadores de cada um dos {d.instituicoes.length} hospitais e unidades locais de saúde do Serviço Nacional de Saúde no continente.</p>
           <p className="hs-nota">
-            {periodos.length === 1 ? `Dados de ${periodoLongo(periodos[0], "mensal")}` : "Dados do mês mais recente de cada indicador"}, verificados a {dataHora(d.atualizado)}.
+            {periodos.length === 1 ? `Dados de ${periodoLongo(periodos[0], "mensal")}` : "Dados do mês mais recente de cada indicador"}, verificados a {dataHora(verificadoEm("saude_hospitais", d.atualizado))}.
             <Info sobre="os dados">
               Os tempos máximos de resposta garantidos são os prazos legais para cada tipo de consulta e de cirurgia, conforme a
               prioridade. As unidades locais de saúde juntam os hospitais e os centros de saúde de uma região; os indicadores são os

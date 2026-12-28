@@ -34,9 +34,9 @@ const pct = (v: number, casas = 1) => `${numero(v * 100, casas)} %`;
 /** Exemplos para começar. */
 const EXEMPLOS: { nome: string; e: Partial<EntradaDia> }[] = [
   { nome: "Salário mínimo", e: { bruto: 920, situacao: "sozinho", dependentes: 0, carro: false, casa: false, habitacao: 0 } },
-  { nome: "1 500 €, com automóvel", e: { bruto: 1500, situacao: "sozinho", dependentes: 0, carro: true, casa: false } },
+  { nome: "1 500 €, com automóvel", e: { bruto: 1500, situacao: "sozinho", dependentes: 0, carro: true, casa: false } },
   { nome: "Casal com dois filhos", e: { bruto: 2000, situacao: "casado", dependentes: 2, carro: true, casa: true } },
-  { nome: "4 000 €, casa própria", e: { bruto: 4000, situacao: "sozinho", dependentes: 0, carro: true, casa: true } },
+  { nome: "4 000 €, casa própria", e: { bruto: 4000, situacao: "sozinho", dependentes: 0, carro: true, casa: true } },
 ];
 
 export function SimuladorDiaFiscal({ dados }: { dados: DadosDiaFiscal }) {

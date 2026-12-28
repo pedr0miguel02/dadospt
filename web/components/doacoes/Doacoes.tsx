@@ -41,7 +41,7 @@ export function Doacoes({ doacoes, frases }: { doacoes: Doacao[]; frases: React.
       </section>
       <section aria-labelledby="doa-lista">
         <TituloSeccao id="doa-lista">Lista de doações{tipo ? `: ${nomeTipo(tipo).nome.toLowerCase()}` : " completa"}{ano ? `, ${ano}` : ""}</TituloSeccao>
-        <div className="doa-comandos" data-sem-imagem><label className="doa-procura"><span className="sr-only">Procurar</span><input type="search" placeholder="Procurar câmara, associação ou bem" value={texto} onChange={(x) => { setTexto(x.target.value); setN(15); }} /></label><span className="doa-conta">{lista.length} {lista.length === 1 ? "doação" : "doações"}, {eur(q ? lista.reduce((s, x) => s + x.d.valor, 0) : total)}</span></div>
+        <div className="doa-comandos" data-sem-imagem><label className="doa-procura"><span className="sr-only">Procurar</span><input type="search" placeholder="Câmara, associação ou bem" value={texto} onChange={(x) => { setTexto(x.target.value); setN(15); }} /></label><span className="doa-conta">{lista.length} {lista.length === 1 ? "doação" : "doações"}, {eur(q ? lista.reduce((s, x) => s + x.d.valor, 0) : total)}</span></div>
         <ol className="doa-lista">
           {lista.slice(0, n).map(({ d, i }) => <li key={i}><i style={{ background: nomeTipo(d.tipo).cor }} data-dica={nomeTipo(d.tipo).nome} /><div><b>{d.de}</b> para {quem(d)}<p>{d.fim ?? nomeTipo(d.tipo).nome}</p></div><small>{d.ano}</small><strong>{eur(d.valor)}</strong></li>)}
         </ol>
