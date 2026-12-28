@@ -102,6 +102,12 @@ def _sem_acentos(t: str) -> str:
     return "".join(c for c in t if not unicodedata.combining(c)).lower()
 
 
+def _limpo(t: str | None) -> str:
+    """Espaços repetidos fora, sem pontuação solta no fim e com espaço depois da vírgula («Farmacêuticos,Lda.»)."""
+    t = re.sub(r"\s+", " ", t or "").strip().rstrip(" ,;")
+    return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", t)
+
+
 MUNICIPIO = re.compile(r"^(?:c[aâ]mara\s+municipal|munic[ií]pio)\s+(?:d[aeo]s?\s+)?(.+)$", re.I)
 
 
@@ -190,7 +196,7 @@ def resumir_ano(contratos, ano: int) -> dict:
         adj = _lista(c.get("adjudicante"))
         for e in adj[:1]:
             nif = re.sub(r"\D", "", e.get("nifEntContrato") or "") or (e.get("descEntContrato") or "").strip()
-            nome = re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip()
+            nome = _limpo(e.get("descEntContrato"))
             entidades[nif]["n"] += 1
             entidades[nif]["valor"] += valor
             if ajuste:
@@ -221,7 +227,7 @@ def resumir_ano(contratos, ano: int) -> dict:
                 empresa_nomes.append(-3 if quem == "estrangeiro" else -1)
                 continue
             chave = nif or re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip()
-            nome = re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip().rstrip(" ,;")
+            nome = _limpo(e.get("descEntContrato"))
             empresas[chave]["n"] += 1
             empresas[chave]["valor"] += parte
             nomes_emp[chave][nome] += 1
@@ -233,7 +239,7 @@ def resumir_ano(contratos, ano: int) -> dict:
             maiores.append((valor, {
                 "id": str(c.get("idcontrato") or ""),
                 "objeto": re.sub(r"\s+", " ", c.get("objectoContrato") or "").strip()[:200],
-                "entidade": re.sub(r"\s+", " ", (adj[0].get("descEntContrato") if adj else "") or "").strip(),
+                "entidade": _limpo(adj[0].get("descEntContrato") if adj else ""),
                 "adjudicatarios": [n for n in empresa_nomes if isinstance(n, str) and n],
                 "outros_adjudicatarios": empresa_nomes.count(-1),
                 "de_outro_pais": empresa_nomes.count(-3),
