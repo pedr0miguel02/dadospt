@@ -559,18 +559,20 @@ function LinhaDoDia({ eventos, sismos, agoraX }: { eventos: EventoDia[]; sismos:
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  // Cada rótulo vai para a primeira fila onde cabe sem tocar no anterior
+  // Cada rótulo vai para a primeira fila onde cabe sem tocar no anterior; o que não cabe até à margem fica para a esquerda da hora
+  const larguraRotulo = (e: EventoDia) => Math.max(e.hora.length, e.rotulo.length) * 7.4 + 18;
+  const paraEsquerda = (e: EventoDia) => e.x * largura + larguraRotulo(e) - 18 > largura;
   const filas = useMemo(() => {
     const fim: number[] = [];
     return eventos.map((e) => {
-      const w = Math.max(e.hora.length, e.rotulo.length) * 7.4 + 18;
-      const x = e.x * largura;
+      const w = larguraRotulo(e);
+      const x = e.x * largura - (paraEsquerda(e) ? w : 0);
       let f = fim.findIndex((v) => v < x - 6);
       if (f < 0) f = fim.length < 3 ? fim.length : fim.indexOf(Math.min(...fim));
       fim[f] = x + w;
       return f;
     });
-  }, [eventos, largura]);
+  }, [eventos, largura]); // eslint-disable-line react-hooks/exhaustive-deps
   const nFilas = Math.max(1, ...filas.map((f) => f + 1));
   const sismosHoje = sismos.map((s) => ({ ...s, x: noDia(s.hora) }));
   let agoraPosto = false;
@@ -597,6 +599,7 @@ function LinhaDoDia({ eventos, sismos, agoraX }: { eventos: EventoDia[]; sismos:
               data-tipo={e.tipo}
               data-passado={passado || undefined}
               data-agora-antes={marca || undefined}
+              data-esquerda={paraEsquerda(e) || undefined}
               style={{ left: pct(e.x), "--fila": filas[k] } as React.CSSProperties}
             >
               <time>{e.hora}</time>

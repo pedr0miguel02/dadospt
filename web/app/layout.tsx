@@ -12,6 +12,7 @@ import { Movimento } from "@/components/Movimento";
 import { Cabecalho, Rodape } from "@/components/Moldura";
 import { Intro, SCRIPT_INTRO } from "@/components/Intro";
 import { SCRIPT_TEMA } from "@/components/TrocaTema";
+import { SCRIPT_FICHEIROS } from "@/lib/recarregarFicheiro";
 import { ultimaRecolha } from "@/lib/dados";
 import { totalIndicadores } from "@/lib/contagem";
 import { URL_SITE, X_CONTA } from "@/lib/site";
@@ -40,6 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="pt-PT" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_FICHEIROS }} />
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_INTRO }} />
         <link rel="alternate" type="application/rss+xml" title="Lusómetro: atualizações" href="/rss.xml" />
         <noscript>

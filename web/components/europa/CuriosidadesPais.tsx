@@ -76,7 +76,7 @@ function Luz({ luz, lisboa, fuso, capital, ePortugal }: { luz: LuzMes[]; lisboa:
             <text className="cur-eixo" x={m.e - 5} y={y(v) + 3.5} textAnchor="end">{v / 60} h</text>
           </g>
         ))}
-        {[0, 5, 11].map((i) => <text key={i} className="cur-eixo" x={x(i)} y={A - 5} textAnchor="middle">{MESES[i]}</text>)}
+        {[0, 5, 11].map((i) => <text key={i} className="cur-eixo" x={i === 11 ? L : x(i)} y={A - 5} textAnchor={i === 11 ? "end" : "middle"}>{MESES[i]}</text>)}
         {!ePortugal && <path className="cur-luz-lisboa" d={linha(lisboa)} />}
         <path className="cur-luz-capital" d={linha(luz)} />
         <circle className="cur-luz-ponto" cx={x(5)} cy={y(jun.minutos)} r={3.5} />
