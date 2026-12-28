@@ -77,7 +77,7 @@ function Empate({ linhas, valor, onAtivo, onEscolher }: { linhas: { codigo: stri
   );
 }
 
-export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, textos, periodo, onPeriodo, semSeletorPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor }: {
+export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, textos, periodo, onPeriodo, semSeletorPeriodo, escolhido: escolhidoFora, onEscolher, escala, quadroExtra, formatarValor, idDistribuicao }: {
   dados: DadosTerritorio;
   nome: string;
   nivel: Nivel;
@@ -96,6 +96,8 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
   quadroExtra?: (codigo: string) => React.ReactNode;
   /** Escrita própria dos números (ex.: só as casas decimais que cada valor tem). */
   formatarValor?: (v: number) => string;
+  /** O id do gráfico da distribuição, quando a página tem mais do que um mapa. */
+  idDistribuicao?: string;
 }) {
   const { unidade, casas, continente } = dados;
   const freq = dados.frequencia;
@@ -278,7 +280,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
               <div className="exm-pontas">
                   {(linhas.length < 11 ? [["Do mais alto ao mais baixo", linhas] as const] : [["Mais altos", linhas.slice(0, 5)], ["Mais baixos", linhas.slice(-5).reverse()]] as const).map(([t, xs]) => (
                     <div key={t}>
-                      <h4>{t}</h4>
+                      <h3>{t}</h3>
                       {xs.length === 5 && linhas.length > 10 && linhas.filter((l) => l.valor === xs[0].valor).length > 5 ? (
                         <Empate linhas={linhas.filter((l) => l.valor === xs[0].valor)} valor={num(xs[0].valor)} onAtivo={setAtivo} onEscolher={alternar} />
                       ) : (
@@ -314,7 +316,7 @@ export function MapaTerritorio({ dados, nome, nivel, geometria: geometriaPais, t
       </div>
 
       {fino && geometria && linhas.length >= 60 && (
-        <DistribuicaoConcelhos linhas={linhas} formatar={num} unidade={unidade} total={zona === "pais" && total !== undefined ? { nome: lugar, valor: total } : null} quando={emPeriodo(ano, freq)} escolhido={mostrar} aoEscolher={alternar}
+        <DistribuicaoConcelhos id={idDistribuicao} linhas={linhas} formatar={num} unidade={unidade} total={zona === "pais" && total !== undefined ? { nome: lugar, valor: total } : null} quando={emPeriodo(ano, freq)} escolhido={mostrar} aoEscolher={alternar}
           classe={(v) => { let c = 0, d = Infinity; for (const l of linhas) { const q = Math.abs(l.valor - v); if (q < d) { d = q; c = porCodigo.get(l.codigo) ?? 0; } } return c; }} />
       )}
 

@@ -72,6 +72,6 @@ export interface Orca { d: string; x: number; y: number; i: 0 | 1 }
 const n = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\s/g, "\u00a0");
 export const num = n;
 export const toneladas = (v: number) => `${n(v)}\u00a0t`;
-/** De milhares de euros para «43,6 milhões €» ou «602 mil €». */
-export const milhoes = (mil: number) => (mil >= 950 ? `${n(mil / 1000, mil < 99500 ? 1 : 0)}\u00a0milhões\u00a0€` : `${n(mil)}\u00a0mil\u00a0€`);
+/** De milhares de euros para «43,6 milhões de €» ou «602 mil €». */
+export const milhoes = (mil: number) => (mil >= 950 ? `${n(mil / 1000, mil < 99500 ? 1 : 0)}\u00a0milhões de\u00a0€` : `${n(mil)}\u00a0mil\u00a0€`);
 export const precoKg = (v: number) => `${n(v, 2)}\u00a0€`;

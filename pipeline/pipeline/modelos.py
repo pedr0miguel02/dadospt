@@ -380,15 +380,17 @@ class Datas(BaseModel):
     # última mudança foi a entrada no site e não uma publicação da fonte (o site não a dá como
     # novidade nas atualizações recentes nem na página Hoje).
     entrou_no_site: str | None = None
+    # Desde quando a fonte deixou de publicar os períodos mais recentes que o site tem (vazio quando os publica).
+    # Se durar (executar.DIAS_ATE_RETIRAR), a fonte retirou-os mesmo e eles saem do site.
+    retirado_desde: str | None = None
 
     @model_serializer(mode="wrap")
     def _sem_falha_vazia(self, handler: Any) -> dict[str, Any]:
         # Sem falha em curso, o campo não se escreve: os ficheiros ficam como estavam.
         dados = handler(self)
-        if dados.get("falha_desde") is None:
-            dados.pop("falha_desde", None)
-        if dados.get("entrou_no_site") is None:
-            dados.pop("entrou_no_site", None)
+        for campo in ("falha_desde", "entrou_no_site", "retirado_desde"):
+            if dados.get(campo) is None:
+                dados.pop(campo, None)
         return dados
 
 

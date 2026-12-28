@@ -258,7 +258,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                       {orgaoValido === "AF" && fregValida && "A lista mais votada elege o presidente da Junta de Freguesia."}
                     </p>
                     <Numeros r={rc} anterior={rAnt} rotuloAnterior={rAnt && anoAnt ? anoAnt : undefined} />
-                    <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+                    <div className="ele-tabela-rolar" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
                       <TabelaResultados
                         cands={cands}
                         legenda={`${fregValida ?? c.nome}, ${NOME_ORGAO[orgaoValido]}, ${ano}`}
@@ -288,7 +288,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
                   </div>
                 </div>
                 <p className="ele-sub">Votos somados por partido</p>
-                <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+                <div className="ele-tabela-rolar" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
                   <TabelaResultados cands={resumo.linhas} legenda={`Votos somados por partido, ${lugarDistrito}, ${ano}`} mostrarMandatos={resumo.comMandatos} onEscolher={setRealce} escolhido={realce} rotuloCand="Partido" />
                 </div>
                 <p className="ele-nota">
@@ -466,7 +466,7 @@ function TabelaEvolucao({ resumos, anos, marcado }: { resumos: ResumoAno[]; anos
   const caixa = useRef<HTMLDivElement>(null);
   useEffect(() => { if (caixa.current) caixa.current.scrollLeft = caixa.current.scrollWidth; }, []);
   return (
-    <div className="ele-tabela-rolar" ref={caixa} tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+    <div className="ele-tabela-rolar" ref={caixa} tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
       <table className="ele-tabela ele-evol-tabela">
         <caption className="sr-only">Câmaras ganhas por partido em cada eleição</caption>
         <thead>

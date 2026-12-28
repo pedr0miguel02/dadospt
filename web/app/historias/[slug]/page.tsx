@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const h = historia(slug);
   if (!h) return {};
-  return { title: `${h.titulo}`, description: `${h.subtitulo} Com os dados oficiais do Lusómetro.`, alternates: { canonical: `/historias/${h.slug}` } };
+  return { title: `${h.titulo}: história com dados`, description: `${h.subtitulo} Com os dados oficiais do Lusómetro.`, alternates: { canonical: `/historias/${h.slug}` } };
 }
 
 export default async function PaginaHistoria({ params }: Params) {
@@ -44,7 +44,7 @@ export default async function PaginaHistoria({ params }: Params) {
             <h1>{h.titulo}</h1>
             <p>{h.subtitulo}</p>
           </div>
-          <Capa capa={h.capa} pontos={h.miniatura} />
+          <Capa capa={h.capa} pontos={h.miniatura} recortes />
         </header>
 
         <HistoriaCenas passos={h.passos} fundo={h.fundo} cartoes={h.passos.map((p, k) => cartaoCena(h, p, k))} />

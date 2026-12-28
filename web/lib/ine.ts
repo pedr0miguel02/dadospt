@@ -295,8 +295,8 @@ export async function lerMetadados(codigo: string, sinal?: AbortSignal): Promise
   return metaDaResposta(codigo, await pedir("metadados", { varcd: codigo, lang: "PT" }, sinal));
 }
 
-/** «HM», «H» e «M», como o INE abrevia o sexo, por extenso. */
-export const nomeCategoriaINE = (n: string) => (n === "HM" ? "Total" : n === "H" ? "Homens" : n === "M" ? "Mulheres" : n);
+/** «HM», «H» e «M», como o INE abrevia o sexo, por extenso, e o 2.º quartil pelo nome por que é conhecido. */
+export const nomeCategoriaINE = (n: string) => (n === "HM" ? "Total" : n === "H" ? "Homens" : n === "M" ? "Mulheres" : n === "2.º quartil" ? "Mediana (2.º quartil)" : n);
 
 /** Metadados a partir da resposta do INE (pindicaMeta.jsp), pedida agora ou guardada pelo pipeline. */
 export function metaDaResposta(codigo: string, o: Record<string, unknown>): MetaINE {
@@ -606,9 +606,25 @@ export function serieDoSite(
 export function categoriaPorOmissao(d: Dimensao): string {
   const cods = new Set(d.categorias.map((c) => c.cod));
   if (d.num === 2 && cods.has("PT")) return "PT";
-  if (cods.has("T")) return "T";
   const nivelMinimo = Math.min(...d.categorias.map((c) => c.nivel));
-  return (d.categorias.find((c) => c.nivel === nivelMinimo) ?? d.categorias[0]).cod;
+  // O código «T» é o total, exceto nas atividades económicas (CAE), em que é a secção T e o total é «TOT»:
+  // só conta quando está no nível mais largo
+  if (d.categorias.some((c) => c.cod === "T" && c.nivel === nivelMinimo)) return "T";
+  // Nos quartis, a mediana; nas outras, a primeira do nível mais largo
+  const largas = d.categorias.filter((c) => c.nivel === nivelMinimo);
+  return (largas.find((c) => /^mediana/i.test(c.nome)) ?? largas[0] ?? d.categorias[0]).cod;
+}
+
+/**
+ * As categorias escolhidas que não são o total («Homens, 1.º quartil»), para se escreverem junto ao valor: há indicadores que o INE
+ * publica sem total, e o valor tem de dizer a que se refere. O território só aparece quando não é o país. Null quando são todas o total.
+ */
+export function categoriaMostrada(m: MetaINE, escolhas?: Record<number, string>): string | null {
+  const nomes = m.dims
+    .filter((d) => d.num > 1 && d.categorias.length)
+    .map((d) => d.categorias.find((c) => c.cod === (escolhas?.[d.num] ?? categoriaPorOmissao(d)))?.nome ?? "")
+    .filter((n) => n && n !== "Portugal" && !/\btotal\b|^(todos|todas|homens e mulheres)\b/i.test(n));
+  return nomes.length ? nomes.join(", ") : null;
 }
 
 // ---------------------------------------------------------------------------------------------

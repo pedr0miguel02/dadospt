@@ -15,7 +15,7 @@ import "./habitos.css";
 
 export const metadata: Metadata = {
   title: "Hábitos de saúde: tabaco, álcool, peso, alimentação e exercício",
-  description: "Percentagem da população que fuma, bebe álcool, tem excesso de peso, come fruta e legumes e faz exercício físico, por sexo, idade e escolaridade, do Inquérito Nacional de Saúde.",
+  description: "Percentagem da população que fuma, bebe álcool, tem excesso de peso, come fruta e legumes e faz exercício, por sexo, idade e escolaridade.",
   alternates: { canonical: "/habitos-de-saude" },
 };
 

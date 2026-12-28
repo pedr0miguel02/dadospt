@@ -17,7 +17,7 @@ import "./contas-estado.css";
 
 export const metadata: Metadata = {
   title: "Contas do Estado: receitas e despesas desde 1995",
-  description: "Impostos, contribuições e outras receitas do Estado, e despesa em saúde, educação, pensões e outras funções, em cada ano desde 1995, com comparação entre os 27 países da União Europeia.",
+  description: "Impostos, contribuições e despesa do Estado em saúde, educação, pensões e outras funções, em cada ano desde 1995, com comparação entre os 27 países da União.",
   alternates: { canonical: "/contas-do-estado" },
 };
 

@@ -12,7 +12,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Perguntas frequentes",
   description:
-    "Respostas às perguntas mais frequentes sobre os indicadores do Lusómetro: diferenças em relação às notícias, revisões, leitura dos gráficos, comparações europeias, atualização e reutilização dos dados.",
+    "Respostas às perguntas mais frequentes sobre os indicadores do Lusómetro: revisões, leitura dos gráficos, comparações europeias, atualização e reutilização dos dados.",
   alternates: { canonical: "/faq" },
 };
 

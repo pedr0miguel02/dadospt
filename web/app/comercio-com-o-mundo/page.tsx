@@ -16,7 +16,7 @@ import { dadosComercioMundo } from "@/lib/comercioMundo";
 import { concelhos } from "@/lib/territorio";
 
 export const metadata: Metadata = {
-  title: "Comércio internacional de bens: exportações e importações de Portugal",
+  title: "Exportações e importações de bens de Portugal",
   description: "Exportações e importações de bens de Portugal desde 1988, por produto e por país, e exportações de cada concelho.",
   alternates: { canonical: "/comercio-com-o-mundo" },
 };

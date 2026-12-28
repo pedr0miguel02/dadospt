@@ -10,7 +10,7 @@ import Link from "@/components/Ligacao";
 import { useEffect, useRef, useState } from "react";
 
 import { partesDoValor } from "@/lib/formato";
-import { lerGuardado, nomeDoIndicador, resumoAtualizado, resumoGuardado, resumoINE, urlIndicador, type ResumoINE } from "@/lib/ine";
+import { categoriaMostrada, lerGuardado, nomeDoIndicador, resumoAtualizado, resumoGuardado, resumoINE, urlIndicador, type ResumoINE } from "@/lib/ine";
 import { periodoCurto } from "@/lib/periodos";
 import { NOME_TEMA } from "@/lib/temas";
 import { semJuntor } from "@/lib/texto";
@@ -84,7 +84,9 @@ function usarResumo<T extends Element>(codigo: string, soCopia = false) {
     : r?.ultimo
       ? `${r.ultimo.periodo}${r.ultimo.provisorio ? ", provisório" : ""}`
       : null;
-  return { ref, r, erro, semCopia, s, partes, v, periodo };
+  // Um indicador que o INE publica sem total mostra uma categoria: a linha diz qual
+  const categoria = r ? categoriaMostrada(r.meta) : null;
+  return { ref, r, erro, semCopia, s, partes, v, periodo: periodo && categoria ? `${categoria}, ${periodo}` : periodo };
 }
 
 /** Cartão igual aos da página Todos os indicadores (ver app/indicadores/page.tsx), para um indicador sem página própria. */

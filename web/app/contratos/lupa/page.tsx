@@ -31,8 +31,8 @@ import "../contratos.css";
 import "./lupa.css";
 
 export const metadata: Metadata = {
-  title: "Análise de contratos públicos: ajustes diretos, limites e concorrência",
-  description: "Contratos públicos com valor próximo do limite legal do ajuste direto, contratos repetidos entre as mesmas entidades e empresas, concursos com um só concorrente e contratos com custo superior ao previsto, com ligação ao Portal BASE.",
+  title: "Análise de contratos públicos: ajustes diretos e limites",
+  description: "Contratos públicos próximos do limite do ajuste direto, repetidos entre as mesmas entidades, com um só concorrente ou com custo superior ao previsto.",
   alternates: { canonical: "/contratos/lupa" },
 };
 

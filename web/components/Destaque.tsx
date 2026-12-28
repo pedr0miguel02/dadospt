@@ -103,9 +103,11 @@ interface Props {
   notaData?: string | null;
   /** De onde é o valor, no subtítulo da imagem de partilha («Portugal», uma região); null quando não é de um sítio (a Euribor). */
   onde?: string | null;
+  /** A que se refere o valor, quando não é o total («Público», «1.º quartil») ou não é do país. */
+  categoria?: string | null;
 }
 
-export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaData, onde = "Portugal" }: Props) {
+export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaData, onde = "Portugal", categoria = null }: Props) {
   // O valor mais recente da fonte, pedido ao abrir a página (ver lib/vivo.ts)
   const { serie } = usarSerieViva(serieGuardada);
   const estado = useContext(Contexto)?.estado ?? null;
@@ -149,7 +151,7 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaDat
     const pts = pontos.filter((x) => x[1] !== null).slice(-QUANTOS[freq]);
     return {
       titulo: s.nome,
-      subtitulo: `${onde ? `${onde}: o` : "O"} último valor publicado e a comparação com o período anterior${comparacoes.length > 1 ? " e com o mesmo período do ano anterior" : ""}.`,
+      subtitulo: `${onde || categoria ? `${[onde, categoria].filter(Boolean).join(", ")}: o` : "O"} último valor publicado e a comparação com o período anterior${comparacoes.length > 1 ? " e com o mesmo período do ano anterior" : ""}.`,
       fonte: `Fonte: ${fm.entidade}${!fonteMostrada && sufixoData ? `, ${sufixoData}` : ""}`,
       endereco: `lusometro.pt${window.location.pathname}`,
       ficheiro: `${slug}-${ult[0]}`,
@@ -178,6 +180,7 @@ export function Destaque({ slug, serie: serieGuardada, fonte, publicado, notaDat
           <strong>{periodo}</strong>
           {face && <span className="valor-periodo-face">{face}</span>}
           {ult[2] ? <span className="valor-provisorio">provisório</span> : null}
+          {categoria && <span className="valor-categoria">{categoria}</span>}
         </p>
         <Partilhar
           ligacao={() => window.location.href.split("#")[0]}

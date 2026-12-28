@@ -32,8 +32,8 @@ const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
 const CORES_CEM: CorMosaico[] = ["azul", "amarelo", "verde", "cinza"];
 const pctTxt = (a: number, b: number) => `${pct(a, b).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
 const euros = (v: number) => {
-  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil milhões\u00a0€`;
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões\u00a0€`;
+  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil milhões de\u00a0€`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões de\u00a0€`;
   return `${Math.round(v).toLocaleString("pt-PT")}\u00a0€`;
 };
 const eurosCurto = (v: number) => (v >= 1e9 ? `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 1 })}\u00a0mil\u00a0M€` : `${Math.round(v / 1e6).toLocaleString("pt-PT")}\u00a0M€`);

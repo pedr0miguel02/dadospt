@@ -98,6 +98,20 @@ def _ler(caminho: Path) -> dict | None:
         return None
 
 
+def _outra_categoria(g: dict) -> bool:
+    """Uma cópia com uma categoria que já não é a escolhida por omissão: a secção T das atividades económicas em vez do total, ou o
+    1.º quartil em vez da mediana (as recolhas até 28 de dezembro de 2026)."""
+    for grupo in ((g.get("meta") or {}).get("Dimensoes") or {}).get("Categoria_Dim") or []:
+        for lista in grupo.values():
+            for c in lista or []:
+                if str(c.get("dim_num")) not in ("1", "2") and str(c.get("categ_cod", "")).strip() == "T" \
+                        and str(c.get("categ_nivel") or "1") != "1" and "tot" not in str(c.get("categ_dsg", "")).lower():
+                    return True
+                if str(c.get("categ_dsg", "")).strip() == "1.º quartil":
+                    return True
+    return False
+
+
 def tarefas(catalogo: dict, pasta: Path, hoje: datetime, prioridade: frozenset[str] = frozenset(),
             so_estes: frozenset[str] | None = None) -> tuple[list[str], list[Path]]:
     """Códigos a pedir, por ordem de prioridade, e ficheiros de indicadores que já não estão no site.
@@ -116,7 +130,7 @@ def tarefas(catalogo: dict, pasta: Path, hoje: datetime, prioridade: frozenset[s
         if g.get("erro"):
             if hoje - lido > timedelta(days=DIAS_ATE_REPETIR_ERRO):
                 antigos.append((lido, codigo))
-        elif str(i[6]) > str(g.get("atualizado_catalogo", "")):
+        elif str(i[6]) > str(g.get("atualizado_catalogo", "")) or _outra_categoria(g):
             atualizados.append(codigo)
         elif hoje - lido > timedelta(days=DIAS_ATE_RENOVAR):
             antigos.append((lido, codigo))
@@ -133,20 +147,28 @@ def categoria_por_omissao(num: int, categorias: list[dict]) -> str:
     cods = {str(c.get("categ_cod", "")).strip() for c in categorias}
     if num == 2 and "PT" in cods:
         return "PT"
-    if "T" in cods:
-        return "T"
+
     def nivel(c: dict) -> int:
         try:
             return int(c.get("categ_nivel") or 1)
         except ValueError:
             return 1
+
     def ordem(c: dict) -> tuple[int, str]:
         try:
             return int(c.get("categ_ord") or 0), str(c.get("categ_cod", ""))
         except ValueError:
             return 0, str(c.get("categ_cod", ""))
+
     minimo = min(nivel(c) for c in categorias)
-    return str(sorted((c for c in categorias if nivel(c) == minimo), key=ordem)[0].get("categ_cod", "")).strip()
+    largas = [c for c in categorias if nivel(c) == minimo]
+    # O código «T» é o total, exceto nas atividades económicas (CAE), em que é a secção T e o total é «TOT»:
+    # só conta quando está no nível mais largo
+    if any(str(c.get("categ_cod", "")).strip() == "T" for c in largas):
+        return "T"
+    # Nos quartis, a mediana; nas outras, a primeira do nível mais largo
+    mediana = [c for c in largas if str(c.get("categ_dsg", "")).strip() == "2.º quartil"]
+    return str((mediana or sorted(largas, key=ordem))[0].get("categ_cod", "")).strip()
 
 
 def _categorias(meta: dict) -> dict[int, list[dict]]:

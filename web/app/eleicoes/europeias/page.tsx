@@ -4,7 +4,7 @@ import { PaginaNacional } from "@/components/eleicoes/PaginaNacional";
 
 export const metadata: Metadata = {
   title: "Eleições europeias",
-  description: "Resultados de todas as eleições para o Parlamento Europeu em Portugal, desde 1987: votos, percentagens, mandatos, participação e abstenção no país, em cada distrito, concelho e freguesia, com mapa e evolução.",
+  description: "Resultados de todas as eleições para o Parlamento Europeu em Portugal desde 1987: votos, percentagens, mandatos e abstenção em cada distrito, concelho e freguesia.",
   alternates: { canonical: "/eleicoes/europeias" },
 };
 

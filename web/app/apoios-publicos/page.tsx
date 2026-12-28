@@ -24,7 +24,7 @@ import "@/components/dinheiro/dinheiro.css";
 
 export const metadata: Metadata = {
   title: "Apoios públicos: entidades, beneficiários e finalidades",
-  description: "Subsídios e outros apoios concedidos pelo Estado, pelas câmaras e pelas regiões autónomas a empresas, associações e pessoas, por ano, com pesquisa por entidade e mapa das câmaras.",
+  description: "Subsídios e outros apoios do Estado, das câmaras e das regiões autónomas a empresas, associações e pessoas, por ano, com pesquisa por entidade e mapa.",
   alternates: { canonical: "/apoios-publicos" },
 };
 

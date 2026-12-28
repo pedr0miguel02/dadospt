@@ -10,7 +10,7 @@ import { FonteTempo } from "@/components/meteorologia/FonteTempo";
 import { Pagina } from "@/components/Pagina";
 
 export const metadata: Metadata = {
-  title: "Sismos em Portugal nos últimos dias: mapa, magnitude e intensidade",
+  title: "Sismos em Portugal nos últimos dias: mapa e magnitude",
   description: "Sismos localizados pelo IPMA nos últimos dias no continente, na Madeira e nos Açores, com magnitude, profundidade, hora e intensidade.",
   alternates: { canonical: "/meteorologia/sismos" },
 };

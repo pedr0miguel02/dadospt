@@ -29,10 +29,11 @@ const DESENHOS: Record<string, (pontos: PontoH[]) => React.ReactNode> = {
   cultura: () => <><path className="cp-luz" d="M200 400 20 60h360z" fill={AM} opacity={0.5} /><rect x={40} y={44} width={320} height={190} rx={22} fill={B} /><g className="cp-roda" style={{ transformOrigin: "200px 139px", animationDuration: "16s" }}><circle cx={200} cy={139} r={64} fill={M} />{[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={200 + 36 * Math.sin(i * 1.2566)} cy={139 - 36 * Math.cos(i * 1.2566)} r={14} fill={B} />)}<circle cx={200} cy={139} r={8} fill={B} /></g>{[...Array(5)].map((_, i) => <g key={i} className="cp-cabeca" style={atraso(-i * 0.9)}><Pessoa x={40 + i * 80} r={25} y={352} f={A} /></g>)}{[...Array(6)].map((_, i) => <g key={i} className="cp-cabeca" style={atraso(-i * 0.7)}><Pessoa x={i * 80} r={30} y={412} f={M} /></g>)}</>,
 };
 
-export function Capa({ capa, pontos }: { capa: string; pontos: PontoH[] }) {
+/** `recortes`: só a capa grande do topo da página os traz (a do fim usa os mesmos; dentro da página, um id não se repete). */
+export function Capa({ capa, pontos, recortes = false }: { capa: string; pontos: PontoH[]; recortes?: boolean }) {
   return <svg className="capa" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     {/* O mar, a praia e o monte acabam em curva dentro do desenho: assim nunca passam por cima do título, ao lado */}
-    <defs>{[["cp-lago", 312, 60], ["cp-monte", 176, 120], ["cp-praia", 232, 84]].map(([id, y, r]) => <clipPath key={id} id={id as string}><rect x={-18} y={y as number} width={436} height={400} rx={r as number} /></clipPath>)}</defs>
+    {recortes && <defs>{[["cp-lago", 312, 60], ["cp-monte", 176, 120], ["cp-praia", 232, 84]].map(([id, y, r]) => <clipPath key={id} id={id as string}><rect x={-18} y={y as number} width={436} height={400} rx={r as number} /></clipPath>)}</defs>}
     {DESENHOS[capa]?.(pontos)}
   </svg>;
 }

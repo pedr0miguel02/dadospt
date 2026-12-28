@@ -21,8 +21,8 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 const n = (x: number) => x.toLocaleString("pt-PT").replace(/\s/g, " ");
 const pctTxt = (a: number, b: number) => `${(b > 0 ? (a / b) * 100 : 0).toLocaleString("pt-PT", { maximumFractionDigits: 0 })} %`;
 const euros = (v: number) => {
-  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2, minimumFractionDigits: 2 })} mil milhões €`;
-  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões €`;
+  if (v >= 1e9) return `${(v / 1e9).toLocaleString("pt-PT", { maximumFractionDigits: 2, minimumFractionDigits: 2 })} mil milhões de €`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pt-PT", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} milhões de €`;
   return `${Math.round(v).toLocaleString("pt-PT").replace(/\s/g, " ")} €`;
 };
 const eurosCurto = (v: number) => (v >= 1e9

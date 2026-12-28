@@ -411,10 +411,10 @@ export function cartaoOrcamento(ano?: number): CartaoPartilha | null {
   };
 }
 
-const euros = (v: number) => (v >= 1e9 ? `${numero(v / 1e9, 2)} mil milhões €` : v >= 1e6 ? `${numero(v / 1e6, 1)} milhões €` : `${n0(v)} €`);
-/** Um valor em euros como número grande e unidade ("1,23" e "mil milhões €"). */
+const euros = (v: number) => (v >= 1e9 ? `${numero(v / 1e9, 2)} mil milhões de €` : v >= 1e6 ? `${numero(v / 1e6, 1)} milhões de €` : `${n0(v)} €`);
+/** Um valor em euros como número grande e unidade ("1,23" e "mil milhões de €"). */
 const partesEuros = (v: number): { valor: string; sufixo: string } =>
-  v >= 1e9 ? { valor: numero(v / 1e9, 2), sufixo: "mil milhões €" } : v >= 1e6 ? { valor: numero(v / 1e6, 1), sufixo: "milhões €" } : { valor: n0(v), sufixo: "€" };
+  v >= 1e9 ? { valor: numero(v / 1e9, 2), sufixo: "mil milhões de €" } : v >= 1e6 ? { valor: numero(v / 1e6, 1), sufixo: "milhões de €" } : { valor: n0(v), sufixo: "€" };
 
 /** Contratos públicos de um ano: quantos, quanto e as entidades que mais contrataram. */
 export function cartaoContratos(ano?: number): CartaoPartilha | null {

@@ -21,7 +21,7 @@ import "./jovens.css";
 
 export const metadata: Metadata = {
   title: "Jovens e habitação: idade de saída de casa, compra e arrendamento",
-  description: "Jovens que vivem com os pais em Portugal e na Europa, ocupação, idade média de saída de casa e famílias jovens proprietárias ou arrendatárias. Dados do Eurostat, do Banco de Portugal, do INE e do BCE.",
+  description: "Jovens que vivem com os pais em Portugal e na Europa, idade média de saída de casa e famílias jovens proprietárias ou arrendatárias.",
   alternates: { canonical: "/habitacao/jovens" },
 };
 

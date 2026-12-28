@@ -4,7 +4,7 @@ import { PaginaNacional } from "@/components/eleicoes/PaginaNacional";
 
 export const metadata: Metadata = {
   title: "Eleições legislativas",
-  description: "Resultados de todas as eleições para a Assembleia da República, desde a Constituinte de 1975: votos, percentagens, mandatos, participação e abstenção no país, em cada círculo, concelho e freguesia, com mapa e evolução.",
+  description: "Resultados de todas as eleições para a Assembleia da República desde 1975: votos, percentagens, mandatos e abstenção em cada círculo, concelho e freguesia.",
   alternates: { canonical: "/eleicoes/legislativas" },
 };
 

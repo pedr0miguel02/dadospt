@@ -76,7 +76,7 @@ export function IndicadorEurostat() {
   useEffect(() => {
     if (!doINE) return;
     let vivo = true;
-    fetch(`/dados/mapa/ine.${doINE.c}.json`)
+    fetch(`/dados/mapa/ine.${doINE.c}`)
       .then((r) => (r.ok ? (r.json() as Promise<MapaDados>) : null))
       .then((m) => { if (vivo && m && Array.isArray(m.periodos)) setMapaINE({ ...m, nome: doINE.nome }); }, () => {});
     return () => { vivo = false; };

@@ -24,7 +24,7 @@ import "./espera.css";
 
 export const metadata: Metadata = {
   title: "Listas de espera no SNS e utentes sem médico de família",
-  description: "Inscritos para cirurgia no Serviço Nacional de Saúde, inscritos fora do prazo legal, situação de cada hospital, tempos máximos de espera previstos na lei e utentes sem médico de família em cada unidade local de saúde.",
+  description: "Inscritos para cirurgia no SNS, inscritos fora do prazo legal, situação de cada hospital, tempos máximos previstos na lei e utentes sem médico de família.",
   alternates: { canonical: "/listas-de-espera" },
 };
 

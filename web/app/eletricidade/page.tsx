@@ -26,7 +26,7 @@ import "./mercado.css";
 
 export const metadata: Metadata = {
   title: "Eletricidade: preço por hora, produção e consumo em Portugal",
-  description: "O preço da eletricidade no mercado grossista em cada hora de hoje e de amanhã, a produção por fonte, o consumo, as trocas com Espanha e, em cada concelho, o consumo, os painéis solares e as interrupções, com dados da REN, do Eurostat e da E-REDES.",
+  description: "Preço da eletricidade no mercado grossista em cada hora de hoje e de amanhã, produção por fonte, consumo e trocas com Espanha, e consumo de cada concelho.",
   alternates: { canonical: "/eletricidade" },
 };
 

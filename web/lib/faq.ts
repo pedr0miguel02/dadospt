@@ -167,14 +167,14 @@ export const FAQ: CategoriaFaq[] = [
         id: "comparar-indicadores",
         pergunta: "Como se comparam dois indicadores?",
         resposta: [
-          ["Na página ", { href: "/comparar", texto: "Comparar indicadores" }, ", escolhe-se um indicador de cada lado e os dois gráficos ficam alinhados no mesmo período. A página de cada indicador tem também a ligação Comparar com outro indicador. Uma evolução semelhante de dois indicadores não significa que um seja a causa do outro."],
+          ["Na página ", { href: "/comparar", texto: "Comparar indicadores" }, ", escolhe-se um indicador de cada lado e os dois gráficos ficam alinhados no mesmo período. A página de cada indicador tem também o botão Comparar. Uma evolução semelhante de dois indicadores não significa que um seja a causa do outro."],
         ],
       },
       {
         id: "guardar-indicadores",
         pergunta: "Como se guarda uma lista de indicadores?",
         resposta: [
-          ["Na página de cada indicador, o botão Guardar nos meus indicadores acrescenta-o a uma lista apresentada na página inicial."],
+          ["Na página de cada indicador, o botão Favoritos acrescenta-o a uma lista apresentada na página inicial."],
           ["A lista fica só no navegador em que foi feita, como a escolha entre o modo claro e o modo escuro. O site não tem contas de utilizador e não envia a lista para o servidor; por isso, a lista não é partilhada com outros dispositivos e é eliminada se apagar os dados do navegador."],
         ],
       },
@@ -189,7 +189,7 @@ export const FAQ: CategoriaFaq[] = [
         id: "proximo-valor",
         pergunta: "Quando é publicado o próximo valor de um indicador?",
         resposta: [
-          ["Cada indicador mostra a data a partir da qual se espera o valor seguinte, calculada a partir do intervalo habitual entre o fim do período e a publicação. O ", { href: "/calendario/publicacoes", texto: "calendário de publicações" }, " reúne essas datas para todos os indicadores, por mês. As datas são indicativas, que não substituem o calendário oficial de cada fonte."],
+          ["Cada indicador mostra a data a partir da qual se espera o valor seguinte, calculada a partir do intervalo habitual entre o fim do período e a publicação. O ", { href: "/calendario/publicacoes", texto: "calendário de publicações" }, " reúne essas datas para todos os indicadores, por mês. As datas são indicativas e não substituem o calendário oficial de cada fonte."],
         ],
       },
       {

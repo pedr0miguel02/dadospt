@@ -17,7 +17,7 @@ import "../parlamento/parlamento.css";
 import "./governos.css";
 
 export const metadata: Metadata = {
-  title: "Composição dos governos desde 2015: ministros e secretários de Estado",
+  title: "Governos desde 2015: ministros e secretários de Estado",
   description: "Composição do Conselho de Ministros em cada data desde o XXI Governo Constitucional, com a pasta e o tempo no cargo de cada governante.",
   alternates: { canonical: "/governos" },
 };

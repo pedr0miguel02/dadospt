@@ -19,7 +19,7 @@ import "./medalhas.css";
 
 export const metadata: Metadata = {
   title: "Desporto em Portugal: medalhas olímpicas e praticantes federados",
-  description: "As medalhas de Portugal nos Jogos Olímpicos, desde 1924, com os atletas, as provas e as marcas, e os praticantes de cada modalidade federada desde 2004, por sexo e distrito.",
+  description: "As medalhas de Portugal nos Jogos Olímpicos desde 1924, com atletas, provas e marcas, e os praticantes de cada modalidade federada, por sexo e distrito.",
   alternates: { canonical: "/desporto" },
 };
 

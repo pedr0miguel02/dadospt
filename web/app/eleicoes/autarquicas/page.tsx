@@ -13,7 +13,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Eleições autárquicas",
-  description: "Resultados de todas as eleições autárquicas desde 1976, em cada concelho e freguesia: votos, percentagens, mandatos e participação, com mapa e número de câmaras de cada força política.",
+  description: "Resultados de todas as eleições autárquicas desde 1976, em cada concelho e freguesia: votos, percentagens, mandatos e participação, com mapa.",
   alternates: { canonical: "/eleicoes/autarquicas" },
 };
 

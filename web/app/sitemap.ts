@@ -12,6 +12,7 @@ import { partidosAR } from "@/lib/votosParlamento";
 import { dadosEmpresasEstado } from "@/lib/empresasEstadoDados";
 import { dadosOrcamento } from "@/lib/orcamento";
 import { concelhos, DISTRITOS } from "@/lib/territorio";
+import { PAISES_UE } from "@/lib/paisesUE";
 import { URL_SITE } from "@/lib/site";
 import { TEMAS } from "@/lib/temas";
 import { historias } from "@/lib/historias";
@@ -34,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const parlamento = dadosParlamento();
   const partidos = (parlamento ? partidosAR(parlamento) : []).map((p) => ({ url: `${URL_SITE}/parlamento/${p.slug}` }));
   const europeus = mepsComPagina().map((m) => ({ url: `${URL_SITE}/parlamento-europeu/${m.slug}` }));
+  const paises = PAISES_UE.map((p) => ({ url: `${URL_SITE}/europa/${p.slug}` }));
   const empresas = (dadosEmpresasEstado()?.empresas ?? []).map((e) => ({ url: `${URL_SITE}/empresas-do-estado/${e.id}` }));
-  return [...fixas, ...empresas, ...partidos, ...europeus, ...indicadores, ...territorio, ...orcamentos, ...contratos];
+  return [...fixas, ...paises, ...empresas, ...partidos, ...europeus, ...indicadores, ...territorio, ...orcamentos, ...contratos];
 }

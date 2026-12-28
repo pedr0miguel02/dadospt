@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const x = await daEmpresa(params);
   if (!x) return {};
   const { d, e } = x, u = e.v.rl.findLastIndex((v) => v !== null), r = u < 0 ? null : e.v.rl[u]!;
-  return { title: `${e.curto}: contas da empresa`, description: `${e.faz}${r === null ? "" : ` Em ${d.anos[u]} teve ${r < 0 ? "um prejuízo" : "um lucro"} de ${eurosExtenso(Math.abs(r))}.`} Resultado, volume de negócios, trabalhadores, dívidas e dinheiro recebido do Estado, desde ${d.anos[0]}.`.slice(0, 300), alternates: { canonical: `/empresas-do-estado/${e.id}` } };
+  return { title: `${e.curto}: contas da empresa`, description: `${e.faz}${r === null ? "" : ` Em ${d.anos[u]} teve ${r < 0 ? "um prejuízo" : "um lucro"} de ${eurosExtenso(Math.abs(r))}.`} Trabalhadores, dívidas e dinheiro recebido do Estado, desde ${d.anos[0]}.`, alternates: { canonical: `/empresas-do-estado/${e.id}` } };
 }
 
 /** «a CP», «o Metropolitano de Lisboa»: o artigo, para as frases. */

@@ -30,7 +30,7 @@ import { votacoes } from "@/lib/procuraOnu";
 
 export const metadata: Metadata = {
   title: "Portugal na ONU",
-  description: "Portugal nas Nações Unidas: países com votações mais próximas das de Portugal, todas as votações da Assembleia Geral desde 1946, Conselho de Segurança, militares portugueses em missões de paz e contribuições de cada país.",
+  description: "Países com votações mais próximas das de Portugal na Assembleia Geral desde 1946, Conselho de Segurança, missões de paz e contribuições de cada país.",
   alternates: { canonical: "/onu" },
 };
 

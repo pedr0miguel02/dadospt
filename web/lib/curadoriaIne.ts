@@ -143,6 +143,8 @@ const NOMES_FORA: RegExp[] = [
   /Poupança de energia primária|na administração regional e local|edifícios da administração central/i,
   /^Índice de paridade/i,
   /fontes de água insalubre/i,
+  // Um inquérito com milhares de produtos, um a um, e sem total: a página abriria na extração de hulha
+  /^Produtos (produzidos|vendidos)/i,
   /^(Relação de masculinidade ao óbito|Proporção de óbitos)/i,
   /^Óbitos (fetais|perinatais|neonatais|pós-neonatais|de 7 e mais dias|de 16 e mais anos|entre as idades|de 0 - 4)/i,
   /^Fluxos (anuais|trimestrais)/i,

@@ -12,6 +12,8 @@ import { SIMBOLO_GP, SimboloGrupo } from "./SimboloGrupo";
 
 type Trio = [number, number, number];
 const L = 720, A = 610;
+/** Com menos votações, as percentagens mudariam muito com um só voto: em vez do triângulo, diz-se quantas há. */
+const MINIMO = 10;
 const [FAV, CON, ABS] = [[L - 70, A - 60], [70, A - 60], [L / 2, 52]] as const;
 
 export function Triangulo({ partidos, por, autores, inicial = "todos" }: { partidos: { sigla: string; nome: string }[]; por: Record<string, Record<string, Trio>>; autores: { valor: string; rotulo: string }[]; inicial?: string }) {
@@ -21,7 +23,7 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
     const ps = partidos.filter((p) => p.sigla !== autor).flatMap((p) => {
       const t = por[autor]?.[p.sigla] ?? [0, 0, 0];
       const n = t[0] + t[1] + t[2];
-      if (n < 10) return [];
+      if (n < MINIMO) return [];
       const [f, a, c] = t.map((x) => x / n);
       const x = f * FAV[0] + c * CON[0] + a * ABS[0], y = f * FAV[1] + c * CON[1] + a * ABS[1];
       return [{ ...p, t, n, f, a, c, x0: x, y0: y, x, y }];
@@ -36,6 +38,15 @@ export function Triangulo({ partidos, por, autores, inicial = "todos" }: { parti
   }, [partidos, por, autor]);
   const e = pontos.find((p) => p.sigla === ativo);
   const pc = (v: number) => `${Math.round(v * 100)} %`;
+  if (!pontos.length) {
+    const ha = Math.max(0, ...Object.values(por[autor] ?? {}).map((t) => t[0] + t[1] + t[2]));
+    return (
+      <div className="tv">
+        {autores.length > 1 && <div className="tv-topo"><ListaPendente rotulo="Propostas de" valor={autor} opcoes={autores} onMudar={(v) => { setAutor(v); setAtivo(null); }} /></div>}
+        <p className="tv-vazio">{ha === 0 ? "Ainda não foi votada nenhuma destas propostas." : `${ha === 1 ? "Só foi votada uma destas propostas" : `Só foram votadas ${ha} destas propostas`}.`} O gráfico aparece quando houver, pelo menos, {MINIMO} votações.</p>
+      </div>
+    );
+  }
   const linha = (a: readonly [number, number], b: readonly [number, number], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   return (
     <div className="tv">

@@ -12,7 +12,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Investimento e juros compostos: simulador",
-  description: "Valor final de um investimento com entregas mensais, juros compostos, comissões, imposto de 28 % sobre os ganhos e inflação, ou valor mensal necessário para atingir um objetivo.",
+  description: "Valor final de um investimento com entregas mensais, juros compostos, comissões, imposto de 28\u00a0% e inflação, ou o valor mensal para atingir um objetivo.",
   alternates: { canonical: "/simuladores/investimento" },
 };
 

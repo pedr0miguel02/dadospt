@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!c) return {};
   return {
     title: `${c.nome} em números`,
-    description: `Indicadores oficiais do INE para o concelho ${deLugar(c.nome)}: população, habitação, rendimentos, saúde e educação, comparados com os outros concelhos e com o país. Também as contas da câmara, os contratos, a eletricidade, a ocupação do solo e as escolas.`,
+    description: `Concelho ${deLugar(c.nome)} em dados oficiais: população, habitação, rendimentos, saúde, educação, contas da câmara e contratos, com a comparação com o país.`,
     alternates: { canonical: `/concelhos/${slug}` },
     openGraph: { images: [{ url: `/partilha/concelhos/${c.codigo}.jpg`, width: 1200, height: 630, alt: `${c.nome}: brasão do município e localização no mapa de Portugal` }] },
     twitter: { card: "summary_large_image", images: [`/partilha/concelhos/${c.codigo}.jpg`] },

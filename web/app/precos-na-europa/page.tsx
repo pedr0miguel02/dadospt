@@ -17,7 +17,7 @@ import "./precos.css";
 
 export const metadata: Metadata = {
   title: "Preços na Europa: nível de preços em cada país",
-  description: "Nível de preços de alimentos, restaurantes, vestuário, automóveis, eletricidade e outros produtos em Portugal e em mais 30 países da Europa, com a média da União Europeia igual a 100.",
+  description: "Nível de preços de alimentos, restaurantes, vestuário, automóveis, eletricidade e outros produtos em Portugal e em mais 30 países da Europa.",
   alternates: { canonical: "/precos-na-europa" },
 };
 

@@ -305,12 +305,12 @@ export default function Sobre() {
                 </li>
               ))}
             </ul>
-            <aside className="sobre-nao-faz" aria-labelledby="nao-faz-titulo">
+            <div role="group" className="sobre-nao-faz" aria-labelledby="nao-faz-titulo">
               <h3 id="nao-faz-titulo">Limites do Lusómetro</h3>
               <ul>
                 {NAO_FAZ.map((x) => <li key={x}>{t(x)}</li>)}
               </ul>
-            </aside>
+            </div>
           </div>
         </section>
 

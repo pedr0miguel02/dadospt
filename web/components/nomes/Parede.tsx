@@ -23,7 +23,7 @@ function dividir(valores: number[], W: number, H: number): Caixa[] {
   }
   return out;
 }
-const TONS = { f: ["#f2593d", "#f4745b", "#f79079", "#f9ab99", "#fcc9bd", "#fde1da"], m: ["#1764f2", "#3f7ff5", "#6a9cf7", "#93b7fa", "#bcd3fb", "#dce8fe"] };
+const TONS = { f: ["#d63f25", "#f4745b", "#f79079", "#f9ab99", "#fcc9bd", "#fde1da"], m: ["#1764f2", "#3f7ff5", "#6a9cf7", "#93b7fa", "#bcd3fb", "#dce8fe"] };
 /** Quanto de cada ano se conhece: a lista toda (2017), os vinte primeiros (até 2023) ou os dez que o IRN já divulgou. */
 export function Parede({ ano: completo, listas, totais, topo, recente }: { ano: number; listas: Record<Sexo, Contagem[]>; totais: Record<Sexo, number> } & Pick<DadosNomes, "topo" | "recente">) {
   const anos = useMemo(() => [...Object.keys(topo.f), ...Object.keys(recente)], [topo, recente]), [k, setK] = useState(anos.length - 1), ano = anos[k], r = recente[ano], todo = Number(ano) === completo;

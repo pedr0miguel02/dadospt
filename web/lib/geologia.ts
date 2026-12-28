@@ -47,7 +47,7 @@ export function analiseCentrais(d: DadosCentrais): Achado[] {
   const out: Achado[] = [], v = d.pontos.filter((p) => d.centrais[p[2]].t === "eolica"), sol = d.centrais.filter((x) => x.t === "solar"), conta = new Map<string, number>();
   out.push({ destaque: n0(v.length), texto: `**Aerogeradores** licenciados, em ${n0(d.centrais.filter((x) => x.t === "eolica").length)} parques eólicos.` });
   const dec = v.filter((p) => p[3] && p[3] >= 2004 && p[3] <= 2011).length;
-  out.push({ destaque: n0(dec), texto: `Dos aerogeradores têm licença **de 2004 a 2011**, o período com mais licenças.` });
+  out.push({ destaque: n0(dec), texto: `dos aerogeradores têm licença **de 2004 a 2011**, o período com mais licenças.` });
   out.push({ destaque: n0(sol.length), texto: `**Centrais solares** licenciadas. Em ${n0(sol.filter((x) => !x.funciona).length)} ainda não há licença de exploração registada.` });
   const area = [...sol].filter((x) => x.ha).sort((a, b) => b.ha! - a.ha!);
   out.push({ destaque: `${n0(area[0].ha!)} ha`, texto: `Área de painéis de **${area[0].n}**, em ${lista(concelhosDe(area[0].l))}, a maior das licenciadas. Seguem-se ${area[1].n} (${n0(area[1].ha!)} ha) e ${area[2].n} (${n0(area[2].ha!)} ha).` });

@@ -94,7 +94,7 @@ export function Cursos({ pontos, anos, areas, distritos, escolas, nomes, inicial
           <button type="button" className="csu-tocar" aria-label={anda ? "Parar" : "Ver a evolução"} onClick={() => { if (!anda && k === anos.length - 1) setK(0); setAnda(!anda); }}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{anda ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5.5v13l11-6.5z" />}</svg>
           </button>
-          <div role="radiogroup" aria-label="Ano de entrada">{anos.map((a, i) => <button key={a} type="button" role="radio" aria-checked={i === k} onClick={() => { setAnda(false); setK(i); }}><span>{a}</span></button>)}</div>
+          <div role="radiogroup" aria-label="Ano de entrada">{anos.map((a, i) => <button key={a} type="button" role="radio" aria-label={String(a)} aria-checked={i === k} onClick={() => { setAnda(false); setK(i); }}><span>{a}</span></button>)}</div>
         </div>
       </section>
 
@@ -192,6 +192,7 @@ function Procura({ aoEscolher }: { aoEscolher: (id: string) => void }) {
 }
 
 type Coluna = "nota" | "ficou" | "tempo" | "desemprego";
+const MEDIDA_POR_EXTENSO: Record<Coluna, string> = { nota: "Nota de entrada", ficou: "Continuam no curso um ano depois", tempo: "Concluem no tempo previsto", desemprego: "Desemprego registado" };
 /** O mesmo curso em todas as escolas que o têm, com as quatro medidas lado a lado. */
 function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, escolhido, aoEscolher }: { pontos: PontoCurso[]; nome: string; nomes: string[]; aoNome: (n: string) => void; escolas: Record<string, Escola>; distritos: string[]; k: number; ano: number; escolhido: string; aoEscolher: (id: string) => void }) {
   const [por, setPor] = useState<Coluna>("nota");
@@ -200,7 +201,7 @@ function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, e
   const cm = chaveNome(mostra), l = pontos.filter((p) => chaveNome(p.nome) === cm);
   const val = (p: PontoCurso, c: Coluna) => (c === "nota" ? p.notas[k] : p[c]);
   const ord = [...l].sort((a, b) => { const [x, y] = [val(a, por), val(b, por)]; return x === null ? 1 : y === null ? -1 : por === "desemprego" ? x - y : y - x; });
-  const barra = (p: PontoCurso, c: Coluna, max: number, min = 0) => { const v = val(p, c); return <span className="csu-cel" data-c={c}><i style={{ width: v === null ? 0 : `${Math.max(1.5, ((v - min) / (max - min)) * 100)}%` }} /><b>{v === null ? "s/d" : c === "nota" ? n1(v) : `${n1(v)} %`}</b></span>; };
+  const barra = (p: PontoCurso, c: Coluna, max: number, min = 0) => { const v = val(p, c); return <span className="csu-cel" data-c={c}><span className="sr-only">{MEDIDA_POR_EXTENSO[c]}: </span><i style={{ width: v === null ? 0 : `${Math.max(1.5, ((v - min) / (max - min)) * 100)}%` }} /><b>{v === null ? "s/d" : c === "nota" ? n1(v) : `${n1(v)} %`}</b></span>; };
   return (
     <section aria-labelledby="csu-mesmo">
       <TituloSeccao id="csu-mesmo" ler={<>Cada linha é uma escola que tem este curso. Em cada coluna, a barra mais comprida corresponde ao valor mais alto. Pode ordenar por qualquer coluna.</>}>{mostra}, por escola</TituloSeccao>
@@ -208,11 +209,11 @@ function MesmoCurso({ pontos, nome, nomes, aoNome, escolas, distritos, k, ano, e
         <label>Curso <select value={nomes.includes(mostra) ? mostra : ""} onChange={(e) => aoNome(e.target.value)}>{!nomes.includes(mostra) && <option value="">{mostra}</option>}{nomes.map((n) => <option key={n}>{n}</option>)}</select></label>
         <Seletor legenda="Ordenar por" valor={por} onMudar={(v) => setPor(v as Coluna)} opcoes={[{ valor: "nota", rotulo: "Nota" }, { valor: "ficou", rotulo: "Continuam" }, { valor: "tempo", rotulo: "Conclusão no tempo previsto" }, { valor: "desemprego", rotulo: "Desemprego" }]} />
       </div>
-      <div className="csu-tabela" role="table" aria-label={`${mostra} em cada escola`}>
-        <div role="row" className="cab"><span role="columnheader">Escola</span><span role="columnheader">Nota de entrada, {ano}</span><span role="columnheader">Continuam no curso um ano depois</span><span role="columnheader">Concluem no tempo previsto</span><span role="columnheader">Desemprego registado</span></div>
+      <div className="csu-tabela" role="group" aria-label={`${mostra} em cada escola`}>
+        <div className="csu-linha cab" aria-hidden="true"><span>Escola</span><span>Nota de entrada, {ano}</span><span>Continuam no curso um ano depois</span><span>Concluem no tempo previsto</span><span>Desemprego registado</span></div>
         {ord.map((p) => (
-          <button type="button" role="row" key={p.id} data-escolhida={p.id === escolhido || undefined} onClick={() => aoEscolher(p.id)}>
-            <span role="cell" className="csu-escola"><b>{nomeEscola(escolas[p.escola])}</b><small>{distritos[p.distrito]}{escolas[p.escola][2] ? "" : ", privada"}</small></span>
+          <button type="button" className="csu-linha" key={p.id} aria-pressed={p.id === escolhido} data-escolhida={p.id === escolhido || undefined} onClick={() => aoEscolher(p.id)}>
+            <span className="csu-escola"><b>{nomeEscola(escolas[p.escola])}</b><small>{distritos[p.distrito]}{escolas[p.escola][2] ? "" : ", privada"}</small></span>
             {barra(p, "nota", 20, 9)}{barra(p, "ficou", 100)}{barra(p, "tempo", 100)}{barra(p, "desemprego", 15)}
           </button>
         ))}

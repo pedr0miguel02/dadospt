@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { ano } = await params;
   return {
     title: `${ano} em números`,
-    description: `O ano de ${ano} em Portugal nos dados oficiais: principais indicadores comparados com os de ${Number(ano) - 1}, valores máximos e mínimos, posição de Portugal na União Europeia, eleições e Parlamento.`,
+    description: `O ano de ${ano} em Portugal: principais indicadores oficiais comparados com os de ${Number(ano) - 1}, máximos e mínimos, posição na União Europeia, eleições e Parlamento.`,
     alternates: { canonical: `/ano/${ano}` },
   };
 }

@@ -23,7 +23,7 @@ import "./comunicacao-social.css";
 
 export const metadata: Metadata = {
   title: "Jornais, rádios e televisões: proprietários e contas",
-  description: "Quem detém os canais de televisão, as rádios, os jornais e as publicações na internet em Portugal, com as rádios de cada frequência, os registos de cada concelho e as contas anuais das empresas, segundo a ERC.",
+  description: "Quem detém os canais de televisão, as rádios, os jornais e as publicações na internet em Portugal, e as contas anuais das empresas, segundo a ERC.",
   alternates: { canonical: "/comunicacao-social" },
 };
 

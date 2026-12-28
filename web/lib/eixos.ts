@@ -6,8 +6,8 @@
  * dos doze meses de 2020), não na fronteira entre 2019 e 2020.
  *
  * Até dois anos e meio à vista, marcam-se os meses (de três em três), os trimestres ou os
- * semestres, conforme a frequência; depois, os anos, de 1 em 1, de 2 em 2, de 5 em 5 ou de 10 em
- * 10, conforme o espaço. Nas séries anuais marcam-se sempre os anos.
+ * semestres, conforme a frequência; depois, os anos, de 1 em 1, de 2 em 2, de 5 em 5, de 10 em
+ * 10, de 20 em 20 ou de 50 em 50, conforme o espaço. Nas séries anuais marcam-se sempre os anos.
  */
 import type { Frequencia } from "./tipos";
 
@@ -53,7 +53,7 @@ export function marcasTempo(x0: number, x1: number, estreito: boolean, freq?: Fr
     return res;
   }
 
-  const passo = anos <= (estreito ? 5 : 9) ? 1 : anos <= (estreito ? 10 : 20) ? 2 : anos <= 45 ? 5 : 10;
+  const passo = anos <= (estreito ? 5 : 9) ? 1 : anos <= (estreito ? 10 : 20) ? 2 : anos <= (estreito ? 32 : 45) ? 5 : anos <= (estreito ? 85 : 200) ? 10 : anos <= (estreito ? 170 : 400) ? 20 : 50;
   for (let a = Math.ceil(ini / passo) * passo; a <= fim; a += passo) junta(meioAno(a), String(a));
   // Com só um ou dois anos à vista e passo 1, garantir pelo menos um rótulo.
   if (!res.length) junta(meioAno(ini), String(ini));

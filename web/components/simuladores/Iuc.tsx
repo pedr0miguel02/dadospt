@@ -297,7 +297,7 @@ function Escaloes({ d, categoria }: { d: DadosIUC; categoria: "A" | "B" | "E" })
           {categoria === "B" ? " e noutras emissões" : " e noutro período da matrícula"}. A célula assinalada é a do veículo indicado; a cor é
           mais forte onde o imposto é mais alto.</Ler></Info>
       </h2>
-      <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+      <div className="sim-tabela-caixa" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
         <table className="sim-tabela iuc-grelha">
           <caption className="sr-only">{legenda}</caption>
           <thead>

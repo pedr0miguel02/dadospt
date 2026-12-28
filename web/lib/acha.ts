@@ -58,7 +58,7 @@ const REGUAS: [string, string, string, string, number, number, number, number][]
   ["populacao.divorcio", "Quantos divórcios há por ano por cada mil habitantes?", "A taxa bruta de divórcio.", "por mil", 1, 0, 6, 0.1],
   ["economia.turismo-estada", "Quantas noites fica cada hóspede, em média?", "Nos alojamentos turísticos.", "noites", 1, 1, 10, 0.1],
   ["protecao-social.pensao-media", "Quanto recebe por ano, em média, um pensionista da Segurança Social?", "O valor médio das pensões, por ano.", "€", 0, 2000, 25000, 50],
-  ["economia.receitas-turismo", "Quanto gastam os visitantes estrangeiros em Portugal num mês?", "As receitas do turismo no último mês com dados, corrigidas de sazonalidade.", "milhões €", 0, 200, 8000, 25],
+  ["economia.receitas-turismo", "Quanto gastam os visitantes estrangeiros em Portugal num mês?", "As receitas do turismo no último mês com dados, corrigidas de sazonalidade.", "milhões de €", 0, 200, 8000, 25],
   ["justica.homicidios", "Quantos homicídios há por ano por cada milhão de habitantes?", "Homicídios voluntários consumados registados pelas polícias.", "por milhão", 1, 0, 40, 0.1],
   ["emprego.horas-trabalhadas", "Quantas horas trabalha por semana, em média, uma pessoa empregada?", "As horas habituais no emprego principal, em média.", "horas", 1, 25, 50, 0.1],
 ];
@@ -178,7 +178,7 @@ const LUGARES: [string, string, string, string, number, string?][] = [
   ["populacao.natalidade-taxa", "Onde nascem mais bebés por habitante?", "Em que concelho nascem mais bebés por habitante?", "por mil habitantes", 1, "Em que concelho nascem menos bebés por habitante?"],
   ["ambiente.residuos-urbanos", "Onde se produzem mais resíduos por habitante?", "Em que concelho se produzem mais resíduos por habitante?", "kg por ano", 0],
   ["energia.consumo-domestico-eletricidade", "Onde é maior o consumo doméstico de eletricidade?", "Em que concelho é maior o consumo doméstico de eletricidade?", "kWh por habitante", 0],
-  ["economia.exportacoes-bens", "Que concelho exporta mais?", "Que concelho exporta mais?", "milhões € no mês", 0],
+  ["economia.exportacoes-bens", "Que concelho exporta mais?", "Que concelho exporta mais?", "milhões de € no mês", 0],
   ["educacao.alunos-nao-superior", "Onde há mais alunos?", "", "alunos", 0],
   ["transportes.acidentes-vitimas", "Onde houve mais acidentes com vítimas?", "", "acidentes", 0],
   ["financas.camaras-receitas-habitante", "Que câmara tem mais receita por habitante?", "Que câmara tem mais receita por habitante?", "€", 0],

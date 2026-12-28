@@ -11,7 +11,7 @@ import { cartaoRegionais } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Eleições regionais",
-  description: "Resultados das eleições para as assembleias legislativas da Madeira (desde 2007) e dos Açores (2024): votos, percentagens, mandatos e participação, por círculo e por concelho.",
+  description: "Resultados das eleições para as assembleias legislativas da Madeira, desde 2007, e dos Açores, em 2024: votos, mandatos e participação, por círculo e concelho.",
   alternates: { canonical: "/eleicoes/regionais" },
 };
 

@@ -20,7 +20,7 @@ import "@/components/dinheiro/dinheiro.css";
 
 export const metadata: Metadata = {
   title: "Benefícios fiscais das empresas e de outras entidades",
-  description: "Imposto que empresas, associações e entidades públicas deixam de pagar em cada ano, por tipo de benefício, e entidades com os valores mais altos, segundo a Autoridade Tributária.",
+  description: "Imposto que empresas, associações e entidades públicas deixam de pagar em cada ano, por tipo de benefício, e as entidades com os valores mais altos.",
   alternates: { canonical: "/beneficios-fiscais" },
 };
 

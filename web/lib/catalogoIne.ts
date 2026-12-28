@@ -16,7 +16,7 @@ import path from "node:path";
 import { catalogoEurostat } from "./catalogoEurostat";
 import { lerDistritos, lerMapa, lerSerie, paginas } from "./dados";
 import { entraNoSite, entraSemContarValores } from "./curadoriaIne";
-import { agruparCatalogo, chaveDoNome, continuaAtualizado, nucleoDoNome, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
+import { agruparCatalogo, categoriaMostrada, chaveDoNome, continuaAtualizado, metaDaResposta, nucleoDoNome, type CatalogoINE, type EntradaCatalogo, type GrupoINE } from "./ine";
 
 function pastaDados(): string {
   return process.env.DADOS_DIR ? path.resolve(process.env.DADOS_DIR) : path.resolve(process.cwd(), "..", "data");
@@ -407,6 +407,23 @@ export interface ItemTerritorioINE {
   slug?: string;
 }
 
+/**
+ * A categoria da cópia guardada de um indicador (data/ine), quando o INE o publica sem total: «Médicas/os especialistas» só existe por
+ * especialidade, e a cópia tem a primeira. «Ensino básico», numa taxa do ensino básico, é o total, e a
+ * mediana serve para comparar territórios.
+ */
+function categoriaSemTotal(codigo: string): string | null {
+  const f = path.join(pastaDados(), "ine", `${codigo}.json`);
+  if (!existsSync(f)) return null;
+  try {
+    const meta = (JSON.parse(readFileSync(f, "utf-8")) as { meta?: Record<string, unknown> }).meta;
+    const c = meta ? categoriaMostrada(metaDaResposta(codigo, meta)) : null;
+    return c && !/^(ensino básico$|mediana)/i.test(c) ? c : null;
+  } catch {
+    return null;
+  }
+}
+
 let cacheTerritorio: ItemTerritorioINE[] | null = null;
 /**
  * Todos os indicadores do INE que o site mostra com valores por concelho, por região NUTS ou por
@@ -415,6 +432,8 @@ let cacheTerritorio: ItemTerritorioINE[] | null = null;
  * - os que são o mesmo indicador de uma página própria que ainda não tem valores por território
  *   (a página mostra-os, ver app/indicadores/[slug]/page.tsx);
  * - os que são o mesmo indicador de um do Eurostat sem página própria.
+ * Ficam de fora os que o INE publica sem total: um concelho com «Médicas/os especialistas: 41», sem dizer que são só os de uma
+ * especialidade, estaria errado.
  * O pipeline (pipeline/pipeline/mapas_ine.py) lê a lista em /dados/ine-codigos.json e grava
  * data/mapas/ine.<código>.json e data/distritos/ine.<código>.json.
  */
@@ -441,7 +460,7 @@ export function territorioINE(): ItemTerritorioINE[] {
       const n = NIVEL_TERRITORIO[c.niveis[v[4]] ?? ""];
       if (n && (!melhor || FINURA[n] > FINURA[NIVEL_TERRITORIO[c.niveis[melhor[4]]]])) melhor = v;
     }
-    if (!melhor || vistos.has(melhor[0])) continue;
+    if (!melhor || vistos.has(melhor[0]) || categoriaSemTotal(melhor[0])) continue;
     const nivel = NIVEL_TERRITORIO[c.niveis[melhor[4]]];
     const ligado = ligados.get(g.chave);
     let item: ItemTerritorioINE | null = null;

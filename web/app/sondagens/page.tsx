@@ -20,7 +20,7 @@ import "./sondagens.css";
 
 export const metadata: Metadata = {
   title: "Sondagens: intenção de voto em legislativas",
-  description: "Todas as sondagens nacionais depositadas na ERC desde as legislativas de 2025, com o resultado de cada partido, a margem de erro e a ficha técnica, e o registo de todos os depósitos desde 2011.",
+  description: "Todas as sondagens nacionais depositadas na ERC desde as legislativas de 2025, com o resultado de cada partido, a margem de erro e a ficha técnica.",
   alternates: { canonical: "/sondagens" },
 };
 

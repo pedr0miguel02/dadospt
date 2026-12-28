@@ -20,7 +20,7 @@ const curto = (n: string) => n.replace("Região Autónoma dos ", "").replace("Re
 const DE = NUTS3.concelhos as Record<string, string>;
 type Vista = "histograma" | "caixas" | "violinos";
 
-export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando, escolhido, aoEscolher, classe }: {
+export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando, escolhido, aoEscolher, classe, id = "distribuicao" }: {
   linhas: { codigo: string; nome: string; valor: number }[];
   formatar: (v: number) => string;
   unidade: string;
@@ -30,6 +30,8 @@ export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando
   aoEscolher: (codigo: string) => void;
   /** A classe de cor do mapa em que cai um valor. */
   classe: (v: number) => number;
+  /** O id do título: numa página com dois destes gráficos, cada um tem o seu. */
+  id?: string;
 }) {
   const [vista, setVista] = useState<Vista>("histograma");
   // «284,5 euros por mês» e «12 %», mas a unidade que já é uma frase longa fica só nos títulos
@@ -47,9 +49,9 @@ export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando
   const pais = total && total.valor > c.min && total.valor < c.max ? total : null;
   const maior = [...grupos].filter((g) => g.itens.length >= 5).map((g) => { const q = caixa(g.itens)!; return { nome: g.nome, d: q.q3 - q.q1 }; }).sort((a, b) => b.d - a.d)[0];
   return (
-    <section className="dco" aria-labelledby="distribuicao">
+    <section className="dco" aria-labelledby={id}>
       <div className="dco-topo">
-        <TituloSeccao id="distribuicao">
+        <TituloSeccao id={id}>
           {vista === "histograma" ? <>Metade dos concelhos fica entre {formatar(c.q1)} e {com(c.q3)}</> : vista === "caixas" ? <>Maior diferença entre concelhos: {maior?.nome}</> : <>Distribuição dos concelhos</>}
           <Info sobre="este gráfico"><Ler>Cada coluna é um intervalo de valores, do mais baixo, à esquerda, ao mais alto, à direita. A altura é o número de concelhos dentro desse intervalo. As linhas verticais marcam a mediana dos concelhos e o valor do país. Nas outras vistas, cada distrito ou região tem o seu gráfico, mais largo onde há mais concelhos.</Ler>{vista === "histograma" ? `Cada coluna é um intervalo de valores e a altura é o número de concelhos nesse intervalo, ${quando}. As cores são as do mapa. ${pais ? "As linhas marcam a mediana (metade dos concelhos tem um valor superior e metade inferior) e o valor nacional, que depende da dimensão de cada concelho e por isso é diferente." : "A agulha marca o concelho do meio: metade tem mais, metade tem menos."}`
               : vista === "caixas" ? `Uma linha por distrito e região autónoma. A caixa contém a metade central dos concelhos; as linhas vão até aos valores mais afastados dentro do habitual; os pontos são concelhos com valores muito diferentes dos restantes do mesmo distrito. Uma caixa larga indica grandes diferenças entre concelhos.`

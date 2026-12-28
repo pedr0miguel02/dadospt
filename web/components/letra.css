@@ -1,7 +1,7 @@
 /* O alfabeto de peças do glossário */
 .letra { display: block; width: 100%; height: auto; overflow: visible; } .letra path { transition: transform 0.45s var(--mola), opacity 0.2s linear; }
 .letra .p-a { fill: #1764f2; } .letra .p-m { fill: #0b2257; } .letra .p-y { fill: #ffc72e; } .letra .p-c { fill: #f2593d; } .letra .p-e { fill: #8db6fa; }
-:root[data-tema="escuro"] .letra .p-m { fill: #dce8fe; } @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .letra .p-m { fill: #dce8fe; } }
+:root[data-theme="dark"] .letra .p-m { fill: #dce8fe; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .letra .p-m { fill: #dce8fe; } }
 
 /* O friso com o alfabeto inteiro */
 .friso { margin: 0 0 56px !important; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px 14px; margin: 0; padding: 0; list-style: none; } .friso li { min-width: 0; } .friso a { display: block; padding: 2px; border-radius: 10px; } .friso .vazia { opacity: 0.16; filter: grayscale(1); padding: 2px; }

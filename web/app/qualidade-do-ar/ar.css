@@ -70,7 +70,7 @@
 .ar-ranking-linha button:hover { background: var(--evento); }
 .ar-ranking-linha button[aria-pressed="true"] { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
 .ar-ranking-nome { display: grid; min-width: 0; font-size: 0.88rem; font-weight: 560; line-height: 1.15; }
-.ar-ranking-nome, .ar-ranking-nome small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-ranking-nome { overflow-wrap: break-word; } .ar-ranking-nome small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ar-ranking-nome small { font-size: 0.74rem; font-weight: 400; color: var(--tinta-2); }
 .ar-ranking-barra { height: 8px; border-radius: 999px; background: var(--sem-valor); overflow: hidden; }
 .ar-ranking-barra i { display: block; height: 100%; border-radius: 999px; }

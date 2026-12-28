@@ -13,7 +13,7 @@ import { dadosLusofonia } from "@/lib/lusofonia";
 
 export const metadata: Metadata = {
   title: "Países de língua portuguesa",
-  description: "Brasil, Cabo Verde, Guiné-Bissau, São Tomé e Príncipe, Guiné Equatorial, Angola, Moçambique, Timor-Leste e Portugal: mapas, hinos, residentes em Portugal, comércio, voos, votações na ONU e evolução das condições de vida desde 1990.",
+  description: "Portugal, Brasil, Angola, Moçambique, Cabo Verde, Guiné-Bissau, Guiné Equatorial, São Tomé e Príncipe e Timor-Leste: mapas, hinos, comércio e condições de vida.",
   alternates: { canonical: "/lingua-portuguesa" },
 };
 

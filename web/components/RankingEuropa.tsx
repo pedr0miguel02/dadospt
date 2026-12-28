@@ -115,7 +115,7 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
             .map(([x, k]) => ({ valor: String(k), rotulo: x.nome, grupo: t.id === "europa" ? "Nível de vida e preços" : t.nome, iconeGrupo: t.id })),
         )}
       />
-      <nav className="europa-lista" aria-label="Indicadores">
+      <nav className="europa-lista" aria-label="Escolher o indicador">
         {TEMAS.map((t) => {
           const doTema = indicadores.map((x, k) => [x, k] as const).filter(([x]) => x.tema === t.id);
           if (!doTema.length) return null;

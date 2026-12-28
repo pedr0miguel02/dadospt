@@ -15,8 +15,8 @@ import { aeroportos, autoestradas, extensoesOficiais, haTransportes, horarioComb
 import "./transportes.css";
 
 export const metadata: Metadata = {
-  title: "Mapa dos transportes: comboios, metro, estradas, portagens e aeroportos",
-  description: "Mapa de Portugal com as linhas de comboio e de metro, todas as autoestradas, itinerários e estradas nacionais, os troços com portagem e os aeroportos. Comboios em circulação a cada hora, segundo o horário, preço das portagens e número de passageiros.",
+  title: "Mapa dos transportes: comboios, metro, estradas e aeroportos",
+  description: "Linhas de comboio e de metro, autoestradas, estradas nacionais, portagens e aeroportos de Portugal, com os comboios em circulação a cada hora e os preços.",
   alternates: { canonical: "/transportes" },
 };
 

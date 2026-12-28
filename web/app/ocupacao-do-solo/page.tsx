@@ -21,8 +21,8 @@ import "../parlamento/parlamento.css";
 import "./ocupacao-solo.css";
 
 export const metadata: Metadata = {
-  title: "Ocupação do solo em Portugal: florestas, agricultura, matos e cidades",
-  description: "Mapa da ocupação do solo de Portugal continental de 1995 a 2025: florestas, agricultura, pastagens, matos, território artificializado e água, no país e em cada concelho.",
+  title: "Ocupação do solo em Portugal: florestas e agricultura",
+  description: "Ocupação do solo de Portugal continental de 1995 a 2025: florestas, agricultura, pastagens, matos, território artificializado e água, em cada concelho.",
   alternates: { canonical: "/ocupacao-do-solo" },
 };
 

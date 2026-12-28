@@ -46,7 +46,7 @@ export function Caixa({ d, fonte }: { d: DadosPagamentos; fonte: string }) {
             <p><b>{t.varias.replace(/^./, (c) => c.toUpperCase())}</b>{nomeMes(m)}</p>
             {q !== null && v !== null ? <dl>
               <div><dt>Número de operações</dt><dd>{num(q * 1000)}</dd></div>
-              <div><dt>Valor total</dt><dd>{num(v)} milhões €</dd></div>
+              <div><dt>Valor total</dt><dd>{num(v)} milhões de €</dd></div>
               <div><dt>Valor médio</dt><dd>{eur((v * 1000) / q)}</dd></div>
               {qa !== null && va !== null && <><div><dt>Variação anual do número</dt><dd>{muda(q, qa)}</dd></div><div><dt>Variação anual do valor</dt><dd>{muda(v, va)}</dd></div></>}
             </dl> : <p>Sem dados neste mês.</p>}

@@ -22,7 +22,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Migrações: estrangeiros residentes, entradas e saídas",
-  description: "Estrangeiros residentes em Portugal por nacionalidade, motivos das autorizações de residência, entradas e saídas em cada ano, aquisição de nacionalidade e pedidos de asilo. Dados oficiais publicados pelo Eurostat.",
+  description: "Estrangeiros residentes em Portugal por nacionalidade, motivos das autorizações de residência, entradas e saídas, aquisição de nacionalidade e pedidos de asilo.",
   alternates: { canonical: "/migracoes" },
 };
 

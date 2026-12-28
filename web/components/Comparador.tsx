@@ -259,7 +259,7 @@ function leitura(dentro: Ponto[], freq: Frequencia, cursor: number | null): Pont
 function anosDoEixo(d0: Date, d1: Date): number[] {
   const a0 = d0.getUTCFullYear(), a1 = d1.getUTCFullYear();
   const n = a1 - a0;
-  const passo = n <= 6 ? 1 : n <= 14 ? 2 : n <= 30 ? 5 : 10;
+  const passo = n <= 6 ? 1 : n <= 14 ? 2 : n <= 30 ? 5 : n <= 85 ? 10 : 20;
   const r: number[] = [];
   for (let ano = a0; ano <= a1; ano++) {
     const t = (Date.UTC(ano, 0, 1) + Date.UTC(ano + 1, 0, 1)) / 2;

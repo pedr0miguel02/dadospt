@@ -22,8 +22,8 @@ import "../parlamento/parlamento.css";
 import "./areas.css";
 
 export const metadata: Metadata = {
-  title: "Áreas protegidas de Portugal: parques, reservas e monumentos naturais",
-  description: "Parque nacional, parques e reservas naturais, paisagens protegidas e monumentos naturais de Portugal, com mapa, terreno em três dimensões, área ardida em cada ano e espécies.",
+  title: "Áreas protegidas: parques e reservas naturais de Portugal",
+  description: "Parque nacional, parques e reservas naturais, paisagens protegidas e monumentos naturais de Portugal: mapa, relevo em três dimensões, área ardida e espécies.",
   alternates: { canonical: "/areas-protegidas" },
 };
 

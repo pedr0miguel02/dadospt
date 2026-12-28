@@ -20,7 +20,7 @@ import { cartaoAlojamento } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
-  title: "Alojamento local: estabelecimentos registados em cada concelho e freguesia",
+  title: "Alojamento local em cada concelho e freguesia",
   description: "Número, tipo, capacidade e data de registo dos alojamentos locais de cada concelho e freguesia do continente, segundo o Registo Nacional de Alojamento Local.",
   alternates: { canonical: "/alojamento-local" },
 };

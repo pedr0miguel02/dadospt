@@ -29,7 +29,7 @@ export default function Acessibilidade() {
         </div>
         <header className="tema-cabeca">
           <h1>Declaração de acessibilidade</h1>
-          <p className="tema-resumo">Última atualização: 15 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 28 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -76,6 +76,11 @@ export default function Acessibilidade() {
               cada estrada, linha, estação e aeroporto escolhe-se escrevendo o nome na pesquisa, com o resultado em texto.
             </li>
             <li>
+              <strong>Barras, pontos e quadrados pequenos</strong> em alguns gráficos e mapas: quando há muitos valores lado a lado,
+              cada um tem menos de 24 píxeis e pode ser difícil de tocar num telemóvel. Aproximar a página ajuda, e os valores
+              estão também na tabela, na lista ou no texto da mesma secção.
+            </li>
+            <li>
               <strong>Gráficos muito longos</strong>, com milhares de valores diários: a tabela por baixo mostra os valores, mas
               percorrê-{"⁠"}la com um leitor de ecrã pode ser demorado.
             </li>
@@ -94,9 +99,10 @@ export default function Acessibilidade() {
         <section>
           <h2>5. Como foi feita esta declaração</h2>
           <p>
-            Por avaliação do próprio site, com a ferramenta automática axe-core (regras das WCAG 2.1, nível AA) nas páginas
-            principais, em computador e em telemóvel, e com a verificação de que nenhuma página fica mais larga do que o ecrã
-            num telemóvel. As ferramentas automáticas não detetam todos os problemas: se encontrar algum, diga-{"⁠"}nos.
+            Por avaliação do próprio site, em dezembro de 2026, com a ferramenta automática axe-core (regras das WCAG 2.1, nível
+            AA) em mais de duzentas páginas, em computador e em telemóvel, em modo claro e em modo escuro, e com a verificação de
+            que nenhuma página fica mais larga do que o ecrã num telemóvel. As ferramentas automáticas não detetam todos os
+            problemas: se encontrar algum, escreva para o endereço do ponto 6.
           </p>
         </section>
 

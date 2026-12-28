@@ -25,7 +25,7 @@ import "./geologia.css";
 
 export const metadata: Metadata = {
   title: "Geologia de Portugal: rochas, vulcões e geossítios",
-  description: "Formação do território português ao longo de mais de 500 milhões de anos, tipo de rocha de cada concelho, erupções dos Açores e quase 300 geossítios do inventário nacional.",
+  description: "Formação do território português ao longo de mais de 500 milhões de anos, tipo de rocha de cada concelho, erupções dos Açores e quase 300 geossítios.",
   alternates: { canonical: "/geologia" },
 };
 

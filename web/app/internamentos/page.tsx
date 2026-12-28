@@ -18,7 +18,7 @@ import "./internamentos.css";
 
 export const metadata: Metadata = {
   title: "Internamentos nos hospitais do SNS e transplantes de órgãos",
-  description: "Internamentos nos hospitais do SNS por motivo, idade e mês, com os dias de internamento, os óbitos e os motivos mais frequentes em cada hospital, e transplantes e doação de órgãos desde 2011.",
+  description: "Internamentos nos hospitais do SNS por motivo, idade e mês, dias de internamento, óbitos e motivos de cada hospital, e transplantes e doação de órgãos.",
   alternates: { canonical: "/internamentos" },
 };
 

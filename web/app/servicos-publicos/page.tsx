@@ -65,7 +65,7 @@ export default async function ServicosPublicos() {
           <h1>Lojas do Cidadão e Espaços Cidadão</h1>
           <p className="tema-resumo">Balcões que reúnem num só local as Finanças, os Registos, a Segurança Social e outros serviços públicos, com a morada, o horário e as entidades presentes em cada concelho.</p>
           <p className="sv-fonte-topo sv-suave">
-            São os balcões da lista publicada pela Agência para a Reforma Tecnológica do Estado (ARTE) em dados.gov.pt, verificada a{" "}
+            São os balcões da lista publicada pela Agência para a Reforma Tecnológica do Estado (ARTE) em dados.gov.pt, na versão lida a{" "}
             {dataHora(d.atualizado)}. A lista não inclui as redes de atendimento próprias dos Açores e da Madeira.
           </p>
         </header>

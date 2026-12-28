@@ -32,7 +32,7 @@ import "./notas.css";
 
 export const metadata: Metadata = {
   title: "História de Portugal desde 1128",
-  description: "Mais de cem acontecimentos da história de Portugal desde 1128, com os retratos dos reis, as bandeiras, as moedas, as notas, a evolução do território, as constituições e 3500 monumentos no mapa.",
+  description: "Mais de cem acontecimentos desde 1128, com os retratos dos reis, as bandeiras, as moedas, a evolução do território, as constituições e 3500 monumentos.",
   alternates: { canonical: "/historia-de-portugal" },
 };
 /** O que ficou de cada Presidência em democracia: só factos com data. */

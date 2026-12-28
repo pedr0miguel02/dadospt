@@ -20,7 +20,7 @@ import "./empresasEstado.css";
 
 export const metadata: Metadata = {
   title: "Empresas do Estado",
-  description: "Lucros e prejuízos, trabalhadores, dívidas e dinheiro recebido do Estado de cada uma das empresas públicas portuguesas, como a CP, a TAP, a RTP, a Caixa Geral de Depósitos e os hospitais, desde 2020.",
+  description: "Lucros e prejuízos, trabalhadores, dívidas e dinheiro recebido do Estado de cada empresa pública, como a CP, a TAP, a RTP, a Caixa e os hospitais, desde 2020.",
   alternates: { canonical: "/empresas-do-estado" },
 };
 

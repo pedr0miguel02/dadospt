@@ -58,7 +58,7 @@ export function ExplorarTerritorio({ tipo, indicadores }: { tipo: TipoTerritorio
         onMudar={(v) => mudar(Number(v))}
         opcoes={indicadores.map((x, k) => ({ valor: String(k), rotulo: x.nome, grupo: x.temaNome, iconeGrupo: x.tema }))}
       />
-      <nav className="europa-lista" aria-label="Indicadores">
+      <nav className="europa-lista" aria-label="Escolher o indicador">
         {TEMAS.map((t) => {
           const doTema = indicadores.map((x, k) => [x, k] as const).filter(([x]) => x.tema === t.id);
           if (!doTema.length) return null;

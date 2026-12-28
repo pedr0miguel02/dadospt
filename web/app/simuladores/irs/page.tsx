@@ -15,7 +15,7 @@ import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "IRS de 2025 (entrega em 2026) e de 2026: simulador",
   description:
-    "IRS dos rendimentos de 2025 e de 2026: rendimento coletável, escalão, deduções à coleta, IRS Jovem, mínimo de existência e reembolso, com comparação entre tributação conjunta e separada.",
+    "IRS dos rendimentos de 2025 e de 2026: rendimento coletável, escalão, deduções, IRS Jovem, mínimo de existência e reembolso, em conjunto ou em separado.",
   alternates: { canonical: "/simuladores/irs" },
 };
 

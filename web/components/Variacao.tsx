@@ -32,10 +32,10 @@ export function Variacao({ v, freq, curta = false, semTexto = false, unidade, de
   const abs = v.unidade === "abs" && unidade ? partesDoValor(Math.abs(v.diferenca), unidade, v.casas) : null;
   const sufixo = v.unidade === "pp" ? palavraPontos(unidade) : v.unidade === "%" ? "%" : abs ? unidadeCurta(abs.sufixo) : unidade ? unidadeCurta(unidade) : "";
   const sinal = v.direcao === "sobe" ? "+" : v.direcao === "desce" ? "−" : "";
-  // Na versão curta (listas, tabelas), a mesma escrita dos ladrilhos: sem repetir unidades longas.
+  // Na versão curta (listas, tabelas) e ao lado do valor de comparação, a mesma escrita dos ladrilhos: sem repetir unidades longas.
   const valor =
     v.direcao === "estavel" ? "sem alteração"
-    : curta ? variacaoCurta({ variacao: v, unidade: unidade ?? "" })
+    : curta || (semTexto && v.unidade === "abs") ? variacaoCurta({ variacao: v, unidade: unidade ?? "" })
     : `${sinal}${abs ? abs.numero : numero(Math.abs(v.diferenca), v.casas)}${sufixo ? `${sufixo === "%" ? "\u202f" : "\u00a0"}${sufixo}` : ""}`;
   return (
     <span className={`variacao variacao-${v.juizo ?? "neutra"}`}>

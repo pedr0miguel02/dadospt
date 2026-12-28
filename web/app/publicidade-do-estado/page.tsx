@@ -21,7 +21,7 @@ import "./publicidade.css";
 
 export const metadata: Metadata = {
   title: "Publicidade do Estado: valor pago a cada meio",
-  description: "Quanto recebeu cada jornal, rádio, canal de televisão e meio digital em publicidade do Estado desde 2021, por entidade e por campanha, e a parte dos órgãos regionais e locais.",
+  description: "Quanto recebeu cada jornal, rádio, canal de televisão e meio digital em publicidade do Estado desde 2021, por entidade e por campanha.",
   alternates: { canonical: "/publicidade-do-estado" },
 };
 

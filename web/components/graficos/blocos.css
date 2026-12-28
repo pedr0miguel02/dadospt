@@ -4,6 +4,8 @@
   transition: left 0.55s var(--saida), top 0.55s var(--saida), width 0.55s var(--saida), height 0.55s var(--saida), opacity 0.3s, filter 0.18s; }
 .blz-bloco.clara { color: #0a1626; background: var(--blz); }
 .blz-bloco:disabled { cursor: default; opacity: 1; }
+/* As cores do modo escuro são mais claras: mais fundo por baixo, para a letra branca se ler bem */
+:root[data-theme="dark"] .blz-bloco:not(.clara, .pai, .filho) { background: color-mix(in srgb, var(--blz) 66%, #0d1420); }
 .blz-bloco:hover { filter: brightness(1.12) saturate(1.08); }
 .blz-bloco:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
 .blz-bloco.fora { opacity: 0; pointer-events: none; }
@@ -22,5 +24,6 @@
 .blz-volta { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 0.95rem; min-width: 0; }
 .blz-volta button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 16px 0 12px; border: 1px solid var(--tinta-3); border-radius: 99px; background: none; color: var(--tinta); font: inherit; font-weight: 560; cursor: pointer; }
 .blz-volta button:hover { background: var(--superficie-2); }
+:root[data-theme="dark"] :is(.blz-bloco.filho, .blz-dentro) { background: color-mix(in srgb, var(--blz) calc(66% - var(--blz-n) * 1.6%), #0d1420); }
 @keyframes blz-entra { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blz-bloco { transition: none; } .blz-texto { animation: none; } }

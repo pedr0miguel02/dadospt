@@ -299,7 +299,7 @@ function Hondtometro({ eleicoes }: { eleicoes: EleicaoHondt[] }) {
           {/* O Safari não volta a medir as colunas quando uma célula vazia ganha texto: a tabela refaz‑se quando a coluna «Oficial» aparece */}
           <table className="hd-tabela" key={mudou ? "simulada" : "oficial"} data-mudou={mudou || undefined}>
             <thead>
-              <tr><th scope="col">Lista</th><th scope="col" className="hd-num">Votos</th><th scope="col" className="hd-num">Deputados</th><th scope="col" className="hd-num">{mudou ? "Oficial" : ""}</th></tr>
+              <tr><th scope="col">Lista</th><th scope="col" className="hd-num">Votos</th><th scope="col" className="hd-num">Deputados</th><th scope="col" className="hd-num">{mudou ? "Oficial" : <span className="sr-only">Resultado oficial</span>}</th></tr>
             </thead>
             <tbody>
               {comLugar.map((l) => (

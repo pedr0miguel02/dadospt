@@ -6,6 +6,7 @@ import type { Achado } from "@/components/Analise";
 import { lerMapa } from "./dados";
 import { lerDados } from "./estradasDados";
 import { type CalendarioEnergia, duracao, type EnergiaConcelhos, type EnergiaLugar, lugarEntre, MES, num, potencia, PT, mesLongo } from "./energiaConcelhosTipos";
+import { emLugar } from "./lugares";
 
 interface Bruto { bt: number[]; k: number[]; s: number[]; w: number; p: number[]; m: number[]; f: number[] }
 interface Ficheiro {
@@ -60,7 +61,7 @@ export function analiseEnergia(d: DadosEnergia, nome: (c: string) => string): Ac
   const u = pt.s.length - 1, sol = maior((x) => x.r[u]), sol0 = maior((x) => x.r[u], -1), ano = pt.s[Math.max(0, u - 12)], c = d.cal.cortes.at(-1)!, pior = maior((x) => x.m.at(-1)!), melhor = maior((x) => x.m.at(-1)!, -1), post = maior((x) => x.h.at(-1)!);
   return [
     { destaque: num(verao), texto: `Dos ${l.length} concelhos do continente, **${verao} consomem mais eletricidade em baixa tensão num mês de verão** (junho a setembro). Nos outros ${l.length - verao}, o mês de maior consumo é no outono ou no inverno.` },
-    { destaque: `+${v[1].i[mv] - 100}\u00a0%`, texto: `A maior diferença entre um mês e a média do ano é em **${nome(v[0])}**: em ${MES[mv]}, o consumo por dia em baixa tensão fica ${v[1].i[mv] - 100}\u00a0% acima da média do ano (${d.cal.tipico[0]} a ${d.cal.tipico[1]}).` },
+    { destaque: `+${v[1].i[mv] - 100}\u00a0%`, texto: `A maior diferença entre um mês e a média do ano é **${emLugar(nome(v[0]))}**: em ${MES[mv]}, o consumo por dia em baixa tensão fica ${v[1].i[mv] - 100}\u00a0% acima da média do ano (${d.cal.tipico[0]} a ${d.cal.tipico[1]}).` },
     { destaque: num(pt.s[u]), texto: `Instalações para autoconsumo ligadas à rede em ${mesLongo(d.cal.autoconsumo, u)}, com ${potencia(pt.w)} de potência. São **mais ${num(((pt.s[u] - ano) / ano) * 100, 1)}\u00a0% do que um ano antes**.` },
     { destaque: num(sol[1].r[u], 1), texto: `**${nome(sol[0])}** é o concelho com mais instalações de autoconsumo por 100 contratos de eletricidade. ${nome(sol0[0])} é o que tem menos: ${num(sol0[1].r[u], 1)}. No continente são ${num(pt.r[u], 1)}.` },
     { destaque: num(post[1].h.at(-1)!, 1), texto: `Pontos de ligação para carregar veículos elétricos por 10 mil habitantes em **${nome(post[0])}**, o valor mais alto. No continente são ${num(pt.h.at(-1)!, 1)}.` },

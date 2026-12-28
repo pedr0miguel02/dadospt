@@ -315,6 +315,7 @@ export function PaginaFinancas({ dados, concelhos, trabalhadores, contas, ffd }:
         </TituloSeccao>
         <MapaSerieConcelhos
           nome="Dívida total das câmaras municipais"
+          idDistribuicao="distribuicao-divida"
           periodos={anos}
           frequencia="anual"
           valores={valoresDivida}

@@ -16,8 +16,8 @@ import { cartaoMeteorologia } from "@/lib/cartoes/dia";
 import { dadosMeteorologia, dadosObservacoes } from "@/lib/meteorologia";
 
 export const metadata: Metadata = {
-  title: "Meteorologia: mapa do tempo, temperatura, vento, chuva, nuvens e ondas",
-  description: "Mapa do tempo em Portugal: temperatura do ar, do solo e do mar, vento, precipitação, nuvens, pressão, ondas e imagens de satélite, previsão de cada concelho e medições das estações do IPMA.",
+  title: "Meteorologia: mapa do tempo, temperatura, vento e chuva",
+  description: "Mapa do tempo em Portugal: temperatura, vento, precipitação, nuvens, pressão, ondas e satélite, previsão de cada concelho e medições das estações do IPMA.",
   alternates: { canonical: "/meteorologia" },
 };
 

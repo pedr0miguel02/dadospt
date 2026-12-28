@@ -330,3 +330,35 @@ def test_valor_que_passa_a_estimativa_na_fonte_sai_do_site(tmp_path):
     assert not rel.falhas
     assert [(o.periodo, o.valor) for o in pt.observacoes] == [("2026-06", 2.1), ("2026-07", 2.2)]
     assert pt.datas.ultimo_periodo == "2026-07"
+
+
+def test_periodo_que_a_fonte_retira_so_sai_do_site_se_durar(tmp_path):
+    """A fonte publicou agosto e depois apagou-o (aconteceu com os utentes sem médico de família, em dezembro de 2026)."""
+    raiz = _projeto(tmp_path, [_serie("pt.t", "PT")])
+    meses = [f"2025-{m:02d}" for m in range(9, 13)] + [f"2026-{m:02d}" for m in range(1, 9)]
+    primeira = json.loads(json.dumps(JSONSTAT_EUROSTAT))
+    primeira["size"][4] = len(meses)
+    primeira["dimension"]["time"]["category"]["index"] = {m: i for i, m in enumerate(meses)}
+    primeira["value"], primeira["status"] = {str(12 + i): 2.0 + i / 10 for i in range(12)}, {}
+    sem_agosto = json.loads(json.dumps(primeira))
+    del sem_agosto["value"]["23"]
+
+    def correr(dia, resposta):
+        cliente, _ = _fonte([httpx.Response(200, json=resposta)])
+        rel = executar(raiz, agora=AGORA.replace(day=dia), forcar=True, cliente=cliente)
+        assert not rel.falhas
+        return armazenamento.ler(raiz / "data", "pt.t")
+
+    correr(18, primeira)
+    # Um dia sem agosto: pode ser uma resposta antiga da fonte, e o valor fica
+    pt = correr(19, sem_agosto)
+    assert pt.datas.ultimo_periodo == "2026-08" and pt.datas.retirado_desde
+    # A fonte volta a tê-lo: a contagem recomeça
+    pt = correr(20, primeira)
+    assert pt.datas.ultimo_periodo == "2026-08" and pt.datas.retirado_desde is None
+    assert "retirado_desde" not in pt.model_dump()["datas"]
+    # Três dias seguidos sem agosto: a fonte retirou-o, e o site também
+    correr(21, sem_agosto)
+    pt = correr(24, sem_agosto)
+    assert [o.periodo for o in pt.observacoes] == meses[:-1]
+    assert pt.datas.ultimo_periodo == "2026-07" and pt.datas.retirado_desde is None

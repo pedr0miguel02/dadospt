@@ -32,7 +32,7 @@ export function mesDosPaises(d: DadosEletricidade): number {
 export function analiseEletricidade(d: DadosEletricidade, nomes: Record<string, string>): Achado[] {
   const n = d.meses.length - 1, out: Achado[] = [];
   const ren = d.pc.RA000, maior = FONTES_ELETRICAS.filter((f) => d.pc[f.id]?.[n]).sort((a, b) => d.pc[b.id][n]! - d.pc[a.id][n]!);
-  out.push({ destaque: pc(ren[n]!), texto: `Em ${mes(d.meses[n])}, **${pc(ren[n]!)}** da eletricidade produzida em Portugal foi de origem renovável. As maiores foram ${lista(maior.slice(0, 3).map((f) => `${f.de} (${pc(d.pc[f.id][n]!)})`))}.` });
+  out.push({ destaque: pc(ren[n]!), texto: `Em ${mes(d.meses[n])}, **${pc(ren[n]!)}** da eletricidade produzida em Portugal foi de origem renovável. As principais fontes foram ${lista(maior.slice(0, 3).map((f) => `${f.de} (${pc(d.pc[f.id][n]!)})`))}.` });
   const alto = extremo(ren, 1), baixo = extremo(ren, -1);
   out.push({ destaque: pc(ren[alto]!), texto: `O mês com mais renováveis desde ${d.meses[0].slice(0, 4)} foi **${mes(d.meses[alto])}**; o que teve menos foi ${mes(d.meses[baixo])}, com ${pc(ren[baixo]!)}.` });
   const homologo = d.meses.indexOf(`${d.meses[0].slice(0, 4)}${d.meses[n].slice(4)}`), sol = d.pc.RA400;

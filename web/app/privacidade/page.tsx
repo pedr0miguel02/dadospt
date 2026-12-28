@@ -10,7 +10,7 @@ import { ApagarDados } from "@/components/ApagarDados";
 import { OpcaoEstatisticas } from "@/components/OpcaoEstatisticas";
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Tratamento de dados pessoais no site: o que é recolhido e por quem, registos técnicos do alojamento, estatísticas anónimas de visitas sem cookies, localização usada só no navegador, dados de titulares de cargos públicos, uso de inteligência artificial e direitos dos titulares.",
+  description: "Dados tratados no site e por quem: registos técnicos do alojamento, estatísticas anónimas sem cookies, localização usada só no navegador e direitos dos titulares.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -33,7 +33,7 @@ export default function Privacidade() {
         </div>
         <header className="tema-cabeca">
           <h1>Política de privacidade</h1>
-          <p className="tema-resumo">Última atualização: 27 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 28 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -143,8 +143,14 @@ export default function Privacidade() {
         <section>
           <h2>6. Localização</h2>
           <p>
-            Nas páginas dos combustíveis, dos hospitais do SNS e das Lojas e Espaços Cidadão, o botão que mostra os locais mais próximos pede a localização ao navegador, que só a disponibiliza depois da autorização do utilizador. A localização é usada apenas no
-            próprio navegador, para calcular as distâncias: não é enviada ao servidor nem a terceiros, e não é guardada.
+            Nas páginas dos combustíveis, dos hospitais do SNS, das Lojas e Espaços Cidadão e das áreas protegidas, o botão que
+            mostra os locais mais próximos pede a localização ao navegador, que só a disponibiliza depois da autorização do
+            utilizador. A localização é usada apenas no próprio navegador, para calcular as distâncias: não é enviada ao
+            servidor nem a terceiros, e não é guardada.
+          </p>
+          <p>
+            Na página da meteorologia, o botão da localização serve para escolher o concelho mais próximo. O cálculo é feito no
+            navegador, e o pedido da previsão (ponto 7) leva as coordenadas do centro do concelho, não as do utilizador.
           </p>
         </section>
 

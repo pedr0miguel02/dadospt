@@ -18,6 +18,18 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 28 de dezembro de 2026: auditoria final
+
+- **Emails «run failed»**: vinham sobretudo do «Resumo das falhas» (faltava um ficheiro no `sparse-checkout`), do «Catálogo do INE» (HTTP 403 passageiros) e de recolhas canceladas na fila. `dados.yml` passou a decidir a hora e a chamar
+  `recolha.yml`, o INE pode recusar um pedido sem deixar a execução vermelha, e `data/recolhas.json` guarda o resultado de cada recolha. Nenhuma destas falhas chegou ao site, que fica sempre com o último valor validado.
+- **Categoria do total no INE**: nas atividades económicas, «T» é a secção das famílias empregadoras e o total é «TOT». 33 indicadores abriam nessa secção. A regra está em `lib/ine.ts` (`categoriaPorOmissao`) e em `resumos_ine.py`, com testes.
+  Nos quartis abre a mediana. O nome da categoria aparece sempre junto ao valor quando não é um total (`categoriaMostrada`), e os indicadores que o INE publica sem total saem das páginas dos concelhos, dos distritos e das regiões.
+- **Períodos retirados pela fonte**: um período recente que a fonte deixa de publicar durante três dias sai do site (`DIAS_ATE_RETIRAR` em `executar.py`).
+- **Presidentes de câmara** de 15 em 15 dias, pela lista da DGAL (`presidentes_camaras.py`). O mesmo boletim das albufeiras recusado só dá um aviso.
+- **Ecrã**: comandos do mapa do tempo ilegíveis no telemóvel (o fundo escuro era anulado por uma regra mais específica), anos sobrepostos no eixo das séries muito longas (`lib/eixos.ts`), mapa por região nos indicadores do Eurostat, modo escuro
+  do glossário, dos nomes e dos blocos, e contraste mínimo de 4,5 em todos os textos encontrados pelo axe-core em mais de duzentas páginas (claro e escuro, telemóvel e computador).
+- **Texto**: títulos e descrições para os motores de busca, principais resultados, privacidade (localização), fontes, perguntas frequentes e declaração de acessibilidade.
+
 ## 27 de dezembro de 2026: revisão da segurança, dos termos e do contraste
 
 - **Segurança**: revistas as dependências (sem vulnerabilidades exploráveis; o aviso CVE‑2026‑137940 do Pillow é sobre `ImageMath`, que o projeto não usa e ainda não tem correção), os workflows (permissões mínimas, ações fixadas pelo código do commit),

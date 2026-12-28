@@ -21,7 +21,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Preços dos combustíveis em cada posto",
-  description: "Preço do gasóleo, da gasolina e do GPL em cada posto de abastecimento de Portugal continental, com os mais baratos em cada concelho. Dados da Direção-Geral de Energia e Geologia.",
+  description: "Preço do gasóleo, da gasolina e do GPL em cada posto do continente e os mais baratos de cada concelho. Dados da Direção-Geral de Energia e Geologia.",
   alternates: { canonical: "/combustiveis" },
 };
 

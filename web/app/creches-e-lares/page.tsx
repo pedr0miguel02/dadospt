@@ -19,7 +19,7 @@ import "./creches.css";
 
 export const metadata: Metadata = {
   title: "Creches e lares: lugares em cada concelho",
-  description: "Lugares em creches por cada 100 crianças e em lares por cada 100 pessoas com 65 ou mais anos, em cada concelho do continente, desde 2010, com a taxa de ocupação e o tipo de entidade.",
+  description: "Lugares em creches por cada 100 crianças e em lares por cada 100 pessoas com 65 ou mais anos, em cada concelho do continente, desde 2010.",
   alternates: { canonical: "/creches-e-lares" },
 };
 

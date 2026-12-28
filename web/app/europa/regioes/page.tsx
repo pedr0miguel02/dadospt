@@ -17,7 +17,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Regiões portuguesas na Europa",
-  description: "As nove regiões de Portugal comparadas com as restantes regiões da União Europeia: PIB por habitante, emprego, desemprego, educação, esperança de vida, pobreza, investigação e internet. Dados do Eurostat.",
+  description: "As nove regiões de Portugal comparadas com as outras regiões da União Europeia: PIB por habitante, emprego, educação, esperança de vida, pobreza e internet.",
   alternates: { canonical: "/europa/regioes" },
 };
 

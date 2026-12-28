@@ -18,7 +18,7 @@ import "./poluentes.css";
 
 export const metadata: Metadata = {
   title: "Emissões de poluentes para o ar em Portugal",
-  description: "Emissões de partículas, óxidos de azoto e de enxofre, amoníaco e outros poluentes em Portugal desde 1990, por setor, e compromissos de redução dos 27 países da União Europeia.",
+  description: "Emissões de partículas, óxidos de azoto e de enxofre, amoníaco e outros poluentes em Portugal desde 1990, por setor, e metas dos 27 países da União.",
   alternates: { canonical: "/poluentes" },
 };
 

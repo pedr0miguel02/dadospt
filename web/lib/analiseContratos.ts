@@ -46,7 +46,7 @@ export function analiseContratos(d: Lupa): Achado[] {
   // O dia com mais contratos
   const max = Math.max(...cheio.dias);
   const dia = new Date(Date.UTC(cheio.ano, 0, 1 + cheio.dias.indexOf(max)));
-  if (max > 100) fora.push({ destaque: DIA.format(dia).replace(" de ", " "), texto: `Dia de ${cheio.ano} com mais contratos assinados: **${n(max)}**. A média por dia útil é de cerca de ${n(Math.round(soma(cheio.dias) / 250 / 10) * 10)}.` });
+  if (max > 100) fora.push({ destaque: DIA.format(dia), texto: `Dia de ${cheio.ano} com mais contratos assinados: **${n(max)}**. A média por dia útil é de cerca de ${n(Math.round(soma(cheio.dias) / 250 / 10) * 10)}.` });
   // Publicação
   const t2 = soma(u.atrasos);
   const tarde = u.atrasos[3] + u.atrasos[4];

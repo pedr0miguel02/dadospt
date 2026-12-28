@@ -37,8 +37,8 @@ export function analiseEspera(e: DadosEspera): Achado[] {
     { destaque: num(t), texto: `Pessoas inscritas para uma cirurgia no SNS em ${mesLongo(e.meses[u])}. Um ano antes eram ${num(e.total[atras])}.` },
     { destaque: pct((fora / t) * 100), texto: `Destas, ${num(fora)} esperam há mais tempo do que o prazo legal para a sua prioridade. Um ano antes eram ${num(e.total[atras] - e.dentro[atras])}.` },
     { destaque: pct((f[2] / p[2] - 1) * 100), texto: `Aumento do número de cirurgias programadas por ano entre ${p[0]} e ${f[0]}. No mesmo período, a lista de inscritos passou de ${num(primeira[1])}, em ${mesLongo(primeira[0])}, para ${num(t)}.` },
-    { destaque: pct(parte(pior)), texto: `Dos inscritos na ${nomeULS(pior)} têm o prazo ultrapassado, a percentagem mais alta do país. Na ${nomeULS(melhor)} são ${pct(parte(melhor))}.` },
-    { destaque: pct((cu[3] / cu[2]) * 100), texto: `Das primeiras consultas de ${cu[0]} foram realizadas dentro do prazo. Em ${c0[0]} eram ${pct((c0[3] / c0[2]) * 100)}, com menos ${num(cu[2] - c0[2])} consultas feitas.` },
+    { destaque: pct(parte(pior)), texto: `dos inscritos na ${nomeULS(pior)} têm o prazo ultrapassado, a percentagem mais alta do país. Na ${nomeULS(melhor)} são ${pct(parte(melhor))}.` },
+    { destaque: pct((cu[3] / cu[2]) * 100), texto: `das primeiras consultas de ${cu[0]} foram realizadas dentro do prazo. Em ${c0[0]} eram ${pct((c0[3] / c0[2]) * 100)}, com menos ${num(cu[2] - c0[2])} consultas feitas.` },
     { destaque: num(ERS.consultas), texto: `Pessoas em espera pela primeira consulta num hospital, a ${ERS.quando}, segundo a Entidade Reguladora da Saúde. Quase seis em cada dez tinham o prazo ultrapassado.` },
   ];
 }

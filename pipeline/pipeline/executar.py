@@ -33,7 +33,7 @@ from .adapters import (
     selecionar,
 )
 from .modelos import Definicao, FicheiroSerie, agora_utc, iso, url_do_valor
-from .periodos import PeriodoInvalido
+from .periodos import PeriodoInvalido, chave as chave_periodo
 from .rede import Cliente, FonteIndisponivel, PedidoInvalido
 from .validacao import validar
 
@@ -44,6 +44,8 @@ log = logging.getLogger("pipeline")
 # quando a mesma série falha há pelo menos estes dias: um soluço da fonte resolve-se
 # sozinho e não precisa de ninguém.
 DIAS_ATE_ALERTA = 3
+# Dias seguidos sem a fonte publicar um período recente que o site mostra, até o site o retirar
+DIAS_ATE_RETIRAR = 3
 # Pedidos da verificação semanal de revisões por execução (o resto fica para a seguinte).
 LIMITE_REVISOES_POR_EXECUCAO = 120
 # Depois deste tempo a fazer pedidos, a execução não começa pedidos novos (as séries que faltam
@@ -187,6 +189,24 @@ def _processar(
         juncao.observacoes = [o for o in juncao.observacoes if o.periodo not in retirados]
         juncao.retirados = sorted(retirados)
         resultado.avisos.append(f"passaram a estimativa na fonte e saíram: {', '.join(juncao.retirados)}")
+    # A fonte já não tem os períodos mais recentes que o site mostra: pode ser uma resposta antiga de um servidor dela. Se durar
+    # vários dias, retirou-os (por exemplo, para os corrigir), e o site deixa de os mostrar.
+    ultimo_recebido = max((chave_periodo(o.periodo, d.frequencia) for o in novas if o.valor is not None), default=None)
+    a_mais = [
+        o.periodo for o in juncao.observacoes
+        if ultimo_recebido is not None and o.valor is not None and o.periodo not in recebidos
+        and chave_periodo(o.periodo, d.frequencia) > ultimo_recebido
+    ]
+    if not a_mais:
+        f.datas.retirado_desde = None
+    elif f.datas.retirado_desde is None:
+        f.datas.retirado_desde = momento
+        resultado.avisos.append(f"a fonte deixou de publicar {', '.join(a_mais[:4])}; sai do site se durar {DIAS_ATE_RETIRAR} dias")
+    elif agora - datetime.fromisoformat(f.datas.retirado_desde.replace("Z", "+00:00")) >= timedelta(days=DIAS_ATE_RETIRAR):
+        juncao.observacoes = [o for o in juncao.observacoes if o.periodo not in a_mais]
+        juncao.retirados = sorted({*juncao.retirados, *a_mais})
+        f.datas.retirado_desde = None
+        resultado.avisos.append(f"retirados pela fonte e retirados do site: {', '.join(a_mais[:4])}")
     f.observacoes = juncao.observacoes
     assinatura = armazenamento.assinatura(d)
     revisoes = armazenamento.revisoes_da_fonte(f, juncao.revisoes, assinatura)
@@ -215,8 +235,9 @@ def _processar(
         # Recalculada em cada execução: sem mudanças, o ficheiro fica como estava
         # (senão cada execução gravaria uma data nova e geraria um commit inútil),
         # menos a data de publicação, que vem da versão de origem mais recente.
-        publicado = f.datas.publicado_pela_fonte
+        publicado, retirado = f.datas.publicado_pela_fonte, f.datas.retirado_desde
         f.datas = datas_antes
+        f.datas.retirado_desde = retirado
         if publicado and _e_data(publicado):
             f.datas.publicado_pela_fonte = publicado
     f.datas.falha_desde = None

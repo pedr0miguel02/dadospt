@@ -18,7 +18,7 @@ export function Fatias({ anos, fatias, euros, seguinte, fonte }: { anos: number[
       <p className="org-abre">Em {anos[0]}, o pessoal representava {n0(pes[0])} de cada 100 euros da defesa portuguesa. Em {anos.at(-1)}, representa {n0(pes.at(-1)!)}. O equipamento passou de {n0(eq[0])} para {n0(eq.at(-1)!)} euros{seguinte && `, e para ${seguinte.ano} a NATO estima ${seguinte.valor}`}.</p>
       <div className="nt-fatias-corpo">
         <div className="nt-colunas" ref={caixa} role="radiogroup" aria-label="Ano" data-visto={visto ? "" : undefined}>
-          {anos.map((a, i) => <button key={a} type="button" role="radio" aria-checked={i === k} onClick={() => setK(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setK(i); }} style={{ "--i": i } as React.CSSProperties}><span>{[...PARTES].reverse().map(([p]) => <i key={p} data-parte={p} style={{ flexGrow: fatias[p][i] }} />)}</span><small>{a}</small></button>)}
+          {anos.map((a, i) => <button key={a} type="button" role="radio" aria-label={String(a)} aria-checked={i === k} onClick={() => setK(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setK(i); }} style={{ "--i": i } as React.CSSProperties}><span>{[...PARTES].reverse().map(([p]) => <i key={p} data-parte={p} style={{ flexGrow: fatias[p][i] }} />)}</span><small>{a}</small></button>)}
         </div>
         <div className="nt-fatias-texto"><p className="nt-fatias-total"><b>{n0(euros[k])} milhões de euros</b> em {anos[k]}</p>
           <dl>{[...PARTES].reverse().map(([p, nome, que]) => <div key={p}><dt><i data-parte={p} />{nome}<small>{que}</small></dt><dd>{n0(fatias[p][k])} %</dd></div>)}</dl></div>

@@ -16,8 +16,8 @@ import { dataLonga } from "@/lib/periodos";
 import "./cursos.css";
 
 export const metadata: Metadata = {
-  title: "Cursos superiores: notas de entrada, abandono, conclusão e desemprego",
-  description: "Cursos superiores em Portugal: nota média de entrada desde 2012, alunos que continuam ao fim de um ano, conclusão no tempo previsto, notas finais e desemprego registado, por curso e instituição.",
+  title: "Cursos superiores: notas de entrada, abandono e desemprego",
+  description: "Nota média de entrada de cada curso superior desde 2012, alunos que continuam ao fim de um ano, conclusão no tempo previsto e desemprego registado.",
   alternates: { canonical: "/cursos-superiores" },
 };
 

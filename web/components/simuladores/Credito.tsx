@@ -243,7 +243,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
               </span>
             </div>
           </div>
-          <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+          <div className="sim-tabela-caixa" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
             <table className="sim-tabela">
               <caption>Prestação com outras taxas, no mesmo crédito.</caption>
               <thead>
@@ -290,7 +290,7 @@ export function SimuladorCredito({ euribor, referencia, mesEuribor }: {
           />
           <details className="por-distrito-valores">
             <summary>Plano de pagamentos anual</summary>
-            <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+            <div className="sim-tabela-caixa" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
               <table className="sim-tabela">
                 <thead>
                   <tr>

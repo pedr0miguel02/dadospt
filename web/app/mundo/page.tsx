@@ -25,7 +25,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Portugal no mundo",
-  description: "Portugal comparado com os outros países em dezenas de indicadores do Banco Mundial: nível de vida, emprego, inflação, população, saúde, educação, internet, emissões e floresta.",
+  description: "Portugal comparado com os outros países em dezenas de indicadores do Banco Mundial: nível de vida, emprego, inflação, saúde, educação, internet e emissões.",
   alternates: { canonical: "/mundo" },
 };
 

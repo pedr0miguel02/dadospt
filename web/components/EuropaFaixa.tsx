@@ -71,7 +71,7 @@ function FaixaDeUm({ ind, aqui = false }: { ind: IndicadorEuropeu; aqui?: boolea
   const face = ue ? (arred(pt.valor) > arred(ue.valor) ? "acima da" : arred(pt.valor) < arred(ue.valor) ? "abaixo da" : "igual à") : null;
 
   // As linhas: os países e a média, do valor mais alto para o mais baixo
-  const linhas = [...paises, ...(ue ? [{ ...ue, nome: ind.ambito === "UE" ? "Média da UE" : "Média da Zona Euro" }] : [])].sort((a, b) => b.valor - a.valor);
+  const linhas = [...paises, ...(ue ? [{ ...ue, nome: ind.ambito === "UE" ? "Média da UE" : "Zona Euro" }] : [])].sort((a, b) => b.valor - a.valor);
   const vals = linhas.map((p) => p.valor);
   const lo = Math.min(0, ...vals);
   const hi = Math.max(0, ...vals);

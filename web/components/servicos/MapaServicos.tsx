@@ -211,7 +211,7 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
 
           {perto && (
             <section aria-label="Balcões mais próximos">
-              <h3 className="sv-titulo">Mais próximos</h3>
+              <h2 className="sv-titulo">Mais próximos</h2>
               <ol className="sv-lista">
                 {perto.map(({ p, d }) => {
                   const ci = indiceDe.get(p.c);
@@ -224,10 +224,10 @@ export function MapaServicos({ pontos, concelhos }: { pontos: PontoMapa[]; conce
 
           {escolhido !== null && (
             <section aria-label={`Balcões ${emLugar(concelhos[escolhido].n)}`}>
-              <h3 className="sv-titulo">
+              <h2 className="sv-titulo">
                 {concelhos[escolhido].n}
                 <Link href={`/concelhos/${concelhos[escolhido].s}`} className="sv-ligacao">Página do concelho</Link>
-              </h3>
+              </h2>
               {!detalhe ? <p className="sv-suave">A carregar…</p> : doConcelho.length ? (
                 <ol className="sv-lista">{doConcelho.map((p) => <Cartao key={p.n} p={p} entidades={detalhe.entidades} />)}</ol>
               ) : (

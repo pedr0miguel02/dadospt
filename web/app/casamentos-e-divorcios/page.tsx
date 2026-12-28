@@ -17,7 +17,7 @@ import "./casamentos.css";
 
 export const metadata: Metadata = {
   title: "Casamentos e divórcios em Portugal",
-  description: "Casamentos em cada mês desde 1995, idade ao casar desde 1970, regime de bens, casamentos católicos e civis, entre pessoas do mesmo sexo, divórcios e valores de cada concelho.",
+  description: "Casamentos em cada mês desde 1995, idade ao casar, regime de bens, casamentos católicos, civis e entre pessoas do mesmo sexo, e divórcios, em cada concelho.",
   alternates: { canonical: "/casamentos-e-divorcios" },
 };
 

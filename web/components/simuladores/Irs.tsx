@@ -376,7 +376,7 @@ function Escaloes({ ano, escalao }: { ano: AnoIRS; escalao: number }) {
           A taxa de cada escalão aplica-se apenas à parte do rendimento coletável incluída nesse escalão. A taxa média é a que resulta para todo o rendimento até ao fim do escalão. Na tributação conjunta, a tabela aplica-se a metade do rendimento coletável do casal.
         </Info>
       </h2>
-      <div className="sim-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+      <div className="sim-tabela-caixa" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
         <table className="sim-tabela">
           <thead><tr><th scope="col">Rendimento coletável</th><th scope="col">Taxa</th><th scope="col">Taxa média até ao fim</th></tr></thead>
           <tbody>

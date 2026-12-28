@@ -11,7 +11,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { ComPartilha } from "@/components/simuladores/PartilharResultado";
 export const metadata: Metadata = {
   title: "Salário líquido 2026: simulador",
-  description: "Salário líquido de 2026 por mês, nos meses dos subsídios e por ano, custo para a empresa e valor entregue ao Estado, com as tabelas de retenção de IRS do continente, dos Açores e da Madeira.",
+  description: "Salário líquido de 2026 por mês e por ano, custo para a empresa e valor entregue ao Estado, com as tabelas de IRS do continente, dos Açores e da Madeira.",
   alternates: { canonical: "/simuladores/salario-liquido" },
 };
 

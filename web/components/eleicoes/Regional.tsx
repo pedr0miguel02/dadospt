@@ -126,12 +126,12 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
             </p>
             {nMandatos <= 1 && <Numeros r={r} anterior={rAnt} rotuloAnterior={iAnt ? iAnt.id.split("-")[1] : undefined} />}
             <div className={`ele-resultados${nMandatos > 1 ? "" : " so-tabela"}`}>
-              <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+              <div className="ele-tabela-rolar" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
                 <TabelaResultados cands={cands} legenda={`Resultados em ${lugar}, ${ano}`} mostrarMandatos={nMandatos > 0} onEscolher={setRealce} escolhido={realce}
                   anteriores={rAnt && iAnt ? { rotulo: iAnt.id.split("-")[1], dif: diferencas(cands, rAnt) } : undefined} />
               </div>
               {nMandatos > 1 && (
-                <aside className="ele-lado">
+                <div className="ele-lado">
                   <Numeros lado r={r} anterior={rAnt} rotuloAnterior={iAnt ? iAnt.id.split("-")[1] : undefined} />
                   <div className="ele-hemiciclo-bloco">
                     <Hemiciclo cands={cands} rotulo={`Distribuição dos ${nMandatos} mandatos: ${cands.filter((x) => x.mandatos).map((x) => `${x.sigla} ${x.mandatos}`).join(", ")}`} />
@@ -141,7 +141,7 @@ export function VistaRegional({ eleicoes, concelhos, fonte }: {
                       ))}
                     </ul>
                   </div>
-                </aside>
+                </div>
               )}
             </div>
           </>

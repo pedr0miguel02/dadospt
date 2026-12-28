@@ -18,7 +18,7 @@ export function analisePagamentos(d: DadosPagamentos): Achado[] {
     { destaque: eur(medio(c, u)), texto: `Valor médio de uma compra com cartão em ${m}. Dez anos antes era de **${eur(medio(c, u - 120))}**.` },
     { destaque: eur(medio(l, u)), texto: `Valor médio de um levantamento em ${m}. O número de levantamentos ficou ${pct(Math.abs(l.q[u]! / l.q[h]! - 1) * 100)} ${l.q[u]! < l.q[h]! ? "abaixo" : "acima"} do mesmo mês do ano anterior.` },
     { destaque: String(pico.ano), texto: `Ano com mais levantamentos: ${muitos(pico.q!)}. Em ${lz.at(-1)!.ano} foram **${muitos(lz.at(-1)!.q!)}**.` },
-    { destaque: MESES[k], texto: `Mês de ${s.ano} com mais compras feitas em Portugal com cartões estrangeiros: ${pct(s.v[k]! - 100, 0)} acima da média do ano.` },
-    { destaque: muitos(cart.total[z]).replace(" milhões", " M"), texto: `Cartões de pagamento ativos no final de ${cart.anos[z]}. As compras com cartão somaram **${dinheiro(cz.at(-1)!.v!)}** nesse ano.` },
+    { destaque: MESES[k].replace(/^./, (c) => c.toUpperCase()), texto: `Mês de ${s.ano} com mais compras feitas em Portugal com cartões estrangeiros: ${pct(s.v[k]! - 100, 0)} acima da média do ano.` },
+    { destaque: muitos(cart.total[z]), texto: `Cartões de pagamento ativos no final de ${cart.anos[z]}. As compras com cartão somaram **${dinheiro(cz.at(-1)!.v!)}** nesse ano.` },
   ];
 }

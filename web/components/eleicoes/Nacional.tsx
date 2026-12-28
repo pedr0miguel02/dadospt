@@ -352,7 +352,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
             </p>
             {!numerosAoLado && <Numeros r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
             <div className="ele-resultados">
-              <div className="ele-tabela-rolar" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+              <div className="ele-tabela-rolar" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
                 <TabelaResultados
                   cands={cands}
                   legenda={`Resultados em ${lugar}, ${rotuloEleicao(e.id)}`}
@@ -368,7 +368,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                   {anteriores && !pr && " A diferença compara o total de cada partido, com as coligações que lidera, com a eleição anterior."}
                 </p>
               </div>
-              <aside className="ele-lado">
+              <div className="ele-lado">
                 {numerosAoLado && <Numeros lado r={r} anterior={rAnt} rotuloAnterior={ant ? rotuloEleicao(ant.id) : undefined} />}
                 {nMandatos > 1 && (
                   <div className="ele-hemiciclo-bloco">
@@ -432,7 +432,7 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
                     {!pr && <p className="ele-nota">As coligações contam no partido que as lidera.</p>}
                   </div>
                 )}
-              </aside>
+              </div>
             </div>
           </>
         )}

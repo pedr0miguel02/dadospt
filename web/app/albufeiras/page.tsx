@@ -25,7 +25,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 export const metadata: Metadata = {
   title: "Albufeiras: água armazenada em Portugal continental",
-  description: "Água armazenada nas albufeiras de Portugal continental, em cada uma das 15 bacias hidrográficas, comparada com a média do mês e com o ano anterior, segundo o boletim semanal da Agência Portuguesa do Ambiente.",
+  description: "Água armazenada nas albufeiras do continente, por bacia hidrográfica, comparada com a média do mês e com o ano anterior. Dados semanais da Agência Portuguesa do Ambiente.",
   alternates: { canonical: "/albufeiras" },
 };
 

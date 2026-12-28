@@ -16,7 +16,7 @@ import { csv, descarregar } from "@/lib/csv";
 import { EVENTOS } from "@/lib/eventos";
 import type { MapaDados } from "@/lib/dados";
 import {
-  carregarCatalogo, categoriaPorOmissao, correcaoINE, ErroINE, frequenciaDe, lerMetadados, lerValores, mapaINE, niveisComMapa, provisorio,
+  carregarCatalogo, categoriaMostrada, categoriaPorOmissao, correcaoINE, ErroINE, frequenciaDe, lerMetadados, lerValores, mapaINE, niveisComMapa, provisorio,
   agruparCatalogo, anoDoCodigo, paginaDoGrupo, rotuloCodigoPeriodo, serieDoSite, temaSiteDe, tituloCurto, urlIndicador, urlMetainformacao, urlNoINE, versoesDoGrupo,
   explicacaoINE, lerGuardado, type EntradaCatalogo, type Guardado,
   type CatalogoINE, type Categoria, type Dimensao, type LinhaINE, type MetaINE, type NivelMapa,
@@ -110,7 +110,7 @@ function Aviso({ estado, aoTentar }: { estado: Extract<Estado<unknown>, { tipo: 
   );
 }
 
-export function IndicadorINE() {
+export function IndicadorINE({ mapasGuardados }: { mapasGuardados: string[] }) {
   const [codigo, setCodigo] = useState<string | null | undefined>(undefined);
   const [meta, setMeta] = useState<Estado<MetaINE>>({ tipo: "vazio" });
   const [escolhas, setEscolhas] = useState<Record<number, string>>({});
@@ -403,8 +403,9 @@ export function IndicadorINE() {
     setMapa({ tipo: "a carregar" });
     setMapaDaCopia(null);
     const padrao = m.dims.slice(2).every((d) => escolhas[d.num] === categoriaPorOmissao(d));
-    if (padrao) {
-      fetch(`/dados/mapa/ine.${m.codigo}${nivelEfetivo === "concelho" ? "" : ".regioes"}`)
+    const guardada = `${m.codigo}${nivelEfetivo === "concelho" ? "" : ".regioes"}`;
+    if (padrao && mapasGuardados.includes(guardada)) {
+      fetch(`/dados/mapa/ine.${guardada}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((d: (MapaDados & { lido?: string }) | null) => {
           if (ac.signal.aborted || doINE || !d || d.nivel !== nivelEfetivo || !d.periodos?.length) return;
@@ -427,7 +428,7 @@ export function IndicadorINE() {
       },
     );
     return () => ac.abort();
-  }, [m, freq, nivelEfetivo, territorioVisivel, escolhas, valores.tipo, tentativa]);
+  }, [m, freq, nivelEfetivo, territorioVisivel, escolhas, valores.tipo, tentativa, mapasGuardados]);
   // Sem mapa (outras dimensões no lugar do território, ou sem periodicidade dos gráficos): a lista, pedida quando a secção aparece
   useEffect(() => {
     if (territorioVisivel && !niveisMapa.length && territorios.tipo === "vazio" && valores.tipo === "ok" && ultimo) verTerritorios();
@@ -470,6 +471,8 @@ export function IndicadorINE() {
   const dimsTexto = m && m.dims.length > 2 ? m.dims.slice(1).map((d) => d.nome.charAt(0).toLowerCase() + d.nome.slice(1)).join(", ").replace(/, ([^,]*)$/, " e $1") : null;
   const primeiroComValor = [...tabela].reverse().find((l) => l.valor !== null) ?? null;
   const serieDestaque = vistas?.[0].serie ?? null;
+  // A que se refere o valor grande: o território escolhido, se não for o país, e as categorias que não são o total
+  const categoria = m ? categoriaMostrada(m, escolhas) : null;
   const tituloMapa = nivelEfetivo === "concelho" ? "Por concelho" : "Por região";
   const seccoes = [
     { id: "evolucao", rotulo: "Evolução" },
@@ -528,6 +531,8 @@ export function IndicadorINE() {
                 serie={serieDestaque}
                 fonte={{ entidade: "INE", url: urlNoINE(codigo), urlValor: urlNoINE(codigo) }}
                 publicado={m?.atualizado ?? null}
+                onde={escolhas[2] === "PT" ? "Portugal" : null}
+                categoria={categoria}
               />
             ) : meta.tipo === "erro" && !doGuardado ? (
               <Aviso estado={meta} aoTentar={() => setTentativa((t) => t + 1)} />
@@ -539,6 +544,7 @@ export function IndicadorINE() {
                   <span className="valor-periodo-rotulo">Último valor</span>
                   <strong>{nomePeriodo.get(ultimo.periodo)?.nome}</strong>
                   {provisorio(ultimo) ? <span className="valor-provisorio">provisório</span> : null}
+                  {categoria && <span className="valor-categoria">{categoria}</span>}
                 </p>
                 <p className="numero-grande"><span>{ultimo.texto}</span>{m.unidade && <span className="numero-sufixo">{m.unidade}</span>}</p>
                 <p className="indicador-nota">Os períodos deste indicador (por exemplo, médias de vários anos) não cabem nos gráficos do site: os valores estão na tabela, mais abaixo.</p>

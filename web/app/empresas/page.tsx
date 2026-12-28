@@ -21,7 +21,7 @@ import "./empresas.css";
 
 export const metadata: Metadata = {
   title: "Criação e encerramento de empresas em Portugal",
-  description: "Empresas constituídas, dissolvidas e insolventes em cada mês e em cada concelho, por atividade, e percentagem das que continuam ativas ao fim de três anos, com dados do INE e do Eurostat.",
+  description: "Empresas constituídas, dissolvidas e insolventes em cada mês e concelho, por atividade, e percentagem das que continuam ativas ao fim de três anos.",
   alternates: { canonical: "/empresas" },
 };
 

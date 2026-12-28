@@ -15,7 +15,7 @@ import { cartaoHospitais } from "@/lib/cartoes/territorio";
 import { PartilharPagina } from "@/components/PartilharPagina";
 export const metadata: Metadata = {
   title: "Hospitais do SNS: consultas, cirurgias e internamento",
-  description: "Mapa dos hospitais e unidades locais de saúde do SNS, com as consultas e cirurgias dentro do prazo, o tempo de espera antes da cirurgia, as cirurgias em ambulatório e a ocupação do internamento.",
+  description: "Mapa dos hospitais e unidades locais de saúde do SNS, com as consultas e cirurgias dentro do prazo, o tempo de espera e a ocupação do internamento.",
   alternates: { canonical: "/hospitais" },
 };
 

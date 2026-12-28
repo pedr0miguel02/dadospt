@@ -24,7 +24,7 @@ export function analiseNomes(d: DadosNomes): Achado[] {
     { destaque: rr.m[0][0], texto: `Nome de rapaz mais registado em ${ar}, com ${num(rr.m[0][1])} bebés até ${rr.ate}. Em ${a0} o primeiro era ${d.topo.m[a0][0][0]}, com ${num(d.topo.m[a0][0][1])}.` },
     { destaque: sf[0].n, texto: `Nome de rapariga com maior crescimento entre os vinte primeiros: de ${num(sf[0].x)} bebés em ${a0} para ${num(sf[0].v)} em ${a1}.` },
     { destaque: dm.n, texto: `Nome de rapaz com maior diminuição entre os que se mantêm nos vinte primeiros: de ${num(dm.x)} em ${a0} para ${num(dm.v)} em ${a1}.` },
-    { destaque: pct(dez("m")), texto: `Dos rapazes de ${d.ano} receberam um dos dez nomes mais frequentes. Nas raparigas, a percentagem foi de ${pct(dez("f"))}.` },
+    { destaque: pct(dez("m")), texto: `dos rapazes de ${d.ano} receberam um dos dez nomes mais frequentes. Nas raparigas, a percentagem foi de ${pct(dez("f"))}.` },
     { destaque: num(ambos), texto: `Nomes registados tanto em raparigas como em rapazes em ${d.ano}, num total de ${num(tf + tm)} bebés registados.` },
   ];
 }

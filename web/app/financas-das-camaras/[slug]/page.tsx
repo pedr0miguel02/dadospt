@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const anos = anosLongos();
   return {
     title: `${c.nome}: contas da câmara municipal`,
-    description: `Receitas, despesas e investimento da câmara municipal ${deLugar(c.nome)} em cada ano, de ${anos[0]} a ${anos.at(-1)}, com o balanço, a dívida, o prazo médio de pagamento e as transferências do Orçamento do Estado.`,
+    description: `Receitas, despesas e investimento da câmara municipal ${deLugar(c.nome)} em cada ano, de ${anos[0]} a ${anos.at(-1)}, com a dívida, o prazo de pagamento e as transferências do Estado.`,
     alternates: { canonical: `/financas-das-camaras/${slug}` },
   };
 }

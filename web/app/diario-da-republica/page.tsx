@@ -44,7 +44,7 @@ export default function PaginaDR() {
           <h1>Diário da República</h1>
           <p className="tema-resumo">Leis, decretos-leis, portarias, resoluções e decretos do Presidente da República publicados na 1.ª série nos últimos dias, com o sumário oficial e a ligação para o texto completo.</p>
           <p className="dr-nota">
-            {atos.length} atos de {dias} {dias === 1 ? "dia" : "dias"} de publicação, verificados a {dataHora(d.atualizado)}.
+            {atos.length} atos de {dias} {dias === 1 ? "dia" : "dias"} de publicação, atualizados a {dataHora(d.atualizado)}.
             <Info sobre="os atos">
               A 1.ª série do Diário da República publica os atos com força de lei e os de interesse geral. O sumário é o oficial do Diário da República; o texto com valor legal é o do ato, na respetiva ligação. São apresentados os atos dos últimos 60 dias.
             </Info>

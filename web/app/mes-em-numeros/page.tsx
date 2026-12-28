@@ -16,7 +16,7 @@ import "./mes.css";
 
 export const metadata: Metadata = {
   title: "O mês em números",
-  description: "Dezoito indicadores oficiais de Portugal em cada mês, sempre os mesmos: preços, desemprego, exportações, casas, nascimentos, turismo, energia e outros, comparados com o ano anterior.",
+  description: "Dezoito indicadores oficiais de Portugal em cada mês: preços, desemprego, exportações, casas, nascimentos, turismo e outros, comparados com o ano anterior.",
   alternates: { canonical: "/mes-em-numeros" },
 };
 

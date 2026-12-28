@@ -297,7 +297,7 @@ export function SimuladorInvestimento({ depositos, ot, inflacao }: { depositos: 
           </section>
           <section className="sim-secao" aria-labelledby="inv-tabela">
             <h2 id="inv-tabela">Evolução anual</h2>
-            <div className="sim-tabela-caixa inv-tabela-caixa" tabIndex={0} role="region" aria-label="Tabela (desliza na horizontal)">
+            <div className="sim-tabela-caixa inv-tabela-caixa" tabIndex={0} role="group" aria-label="Tabela (desliza na horizontal)">
               <table className="sim-tabela">
                 <thead>
                   <tr>

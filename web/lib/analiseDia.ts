@@ -70,7 +70,7 @@ export function analiseAlbufeiras(d: DadosAlbufeiras): Achado[] {
     r.push({ destaque: mais.nome, texto: `Bacia com maior diferença acima da média de ${mes}: **${numero(mais.a, 0)} %**, quando a média é ${numero(mais.m, 0)} %.` });
     if (menos.dif < 0) r.push({ destaque: menos.nome, texto: `Bacia com maior diferença abaixo da média de ${mes}: **${numero(menos.a, 0)} %**, quando a média é ${numero(menos.m, 0)} %.` });
     const cheias = [...bs].sort((x, y) => y.a - x.a);
-    r.push({ destaque: `${numero(cheias[0].a, 0)} %`, texto: `A bacia com mais água é a de **${cheias[0].nome}**, com ${numero(cheias[0].a, 0)} % da capacidade; a que tem menos é a de **${cheias[cheias.length - 1].nome}**, com ${numero(cheias[cheias.length - 1].a, 0)} %.` });
+    r.push({ destaque: `${numero(cheias[0].a, 0)} %`, texto: `A bacia com mais água é a do **${cheias[0].nome}**, com ${numero(cheias[0].a, 0)} % da capacidade; a que tem menos é a do **${cheias[cheias.length - 1].nome}**, com ${numero(cheias[cheias.length - 1].a, 0)} %.` });
     if (menos.dif >= 0) r.push({ destaque: "Todas", texto: `Nenhuma das ${bs.length} bacias com dados está abaixo da média de ${mes}. A mais próxima da média é **${menos.nome}**, com ${numero(menos.a, 0)} %, para uma média de ${numero(menos.m, 0)} %.` });
   }
   // Semanas seguidas a subir ou a descer

@@ -16,7 +16,7 @@ import "../parlamento/parlamento.css";
 import "./alertas.css";
 
 export const metadata: Metadata = {
-  title: "Alertas alimentares: produtos com risco distribuídos em Portugal",
+  title: "Alertas alimentares: produtos com risco em Portugal",
   description: "Notificações da rede europeia de alerta rápido (RASFF) sobre alimentos distribuídos em Portugal ou de origem portuguesa: produto, motivo, risco e país de origem.",
   alternates: { canonical: "/alertas-alimentares" },
 };

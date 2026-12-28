@@ -18,7 +18,7 @@ import "./escolas.css";
 
 export const metadata: Metadata = {
   title: "Escolas: conclusão no tempo esperado, por escola",
-  description: "Escolas básicas, secundárias e profissionais do continente: percentagem de alunos que concluem cada ciclo no tempo esperado, comparação com alunos de perfil semelhante e número de alunos.",
+  description: "Percentagem de alunos que concluem cada ciclo no tempo esperado em cada escola do continente, com a comparação com alunos de perfil semelhante.",
   alternates: { canonical: "/escolas" },
 };
 

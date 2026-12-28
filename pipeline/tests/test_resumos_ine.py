@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import httpx
 
 from pipeline.rede import Cliente
-from pipeline.resumos_ine import _categorias, atualizar, categoria_por_omissao, codigos_do_site, fim_do_periodo, no_site, tarefas
+from pipeline.resumos_ine import _categorias, _outra_categoria, atualizar, categoria_por_omissao, codigos_do_site, fim_do_periodo, no_site, tarefas
 
 HOJE = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
 
@@ -59,6 +59,22 @@ def test_categoria_por_omissao():
     assert categoria_por_omissao(3, [{"categ_cod": "1"}, {"categ_cod": "T"}]) == "T"
     assert categoria_por_omissao(3, [{"categ_cod": "B", "categ_nivel": "2", "categ_ord": "1"},
                                      {"categ_cod": "A", "categ_nivel": "1", "categ_ord": "2"}]) == "A"
+
+
+def test_a_seccao_t_das_atividades_nao_e_o_total():
+    # Nas atividades económicas, «T» é a secção das famílias empregadoras e o total chama-se «TOT»
+    cae = [{"categ_cod": "TOT", "categ_dsg": "Total", "categ_nivel": "1"}, {"categ_cod": "A", "categ_dsg": "Agricultura", "categ_nivel": "2"},
+           {"categ_cod": "T", "categ_dsg": "Atividades das famílias empregadoras", "categ_nivel": "2"}]
+    assert categoria_por_omissao(3, cae) == "TOT"
+    copia = {"meta": {"Dimensoes": {"Categoria_Dim": [{"Dim_Num3": [{**cae[2], "dim_num": "3"}]}]}}}
+    assert _outra_categoria(copia)
+    assert not _outra_categoria({"meta": {"Dimensoes": {"Categoria_Dim": [{"Dim_Num3": [{**cae[0], "dim_num": "3"}]}]}}})
+
+
+def test_nos_quartis_fica_a_mediana():
+    quartis = [{"categ_cod": str(n), "categ_dsg": f"{n}.º quartil", "categ_nivel": "1"} for n in (1, 2, 3)]
+    assert categoria_por_omissao(3, quartis) == "2"
+    assert _outra_categoria({"meta": {"Dimensoes": {"Categoria_Dim": [{"Dim_Num3": [{**quartis[0], "dim_num": "3"}]}]}}})
 
 
 def test_categorias_usa_o_codigo_sem_pontos_que_o_ine_aceita():

@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ partido: 
   const x = await procurar(params);
   if (!x) return {};
   return {
-    title: `${x.p.nome} no Parlamento: votações, propostas e deputados`,
-    description: `Votações ${doPartido(x.p.sigla)} na Assembleia da República, comparação com os outros partidos, resultado das suas propostas, deputados e resultados nas legislativas, com os dados abertos da Assembleia.`,
+    title: x.p.nome.length > 25 ? `${x.p.nome} no Parlamento` : `${x.p.nome} no Parlamento: votações e propostas`,
+    description: `Votações ${doPartido(x.p.sigla)} na Assembleia da República, comparação com os outros partidos, resultado das suas propostas, deputados e resultados nas legislativas.`,
     alternates: { canonical: `/parlamento/${x.p.slug}` },
   };
 }

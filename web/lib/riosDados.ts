@@ -40,8 +40,8 @@ export function analiseRios(d: DadosRios, e: DadosEstado | null, a: Agua[]): Ach
   const af = rios.filter((x) => x.para && !x.fora)[0];
   if (af) r.push({ destaque: kmTexto(af.km), texto: `O maior afluente que nasce em Portugal é ${artigo(af.n)} **${af.n}**: desce de ${n0(af.z)} metros até ao ${af.para} e passa por ${af.cc.length} concelhos.` });
   const inter = d.bacias.filter((b) => b.total), pt = inter.reduce((t, b) => t + b.km2, 0), tudo = d.bacias.reduce((t, b) => t + b.km2, 0);
-  r.push({ destaque: `${Math.round((pt / tudo) * 100)} %`, texto: `Da área do continente pertence a bacias de rios **partilhados com Espanha**: ${inter.sort((x, y) => y.km2 - x.km2).map((b) => b.n).join(", ").replace(/, ([^,]*)$/, " e $1")}.` });
-  if (e) { const t = e.massas.length, bom = e.massas.filter((m) => m[0] <= 2).length; r.push({ destaque: `${Math.round((bom / t) * 100)} %`, texto: `Dos ${n0(t)} troços de rio avaliados tinham um estado ecológico **bom ou excelente** entre ${e.anos.replace(" a ", " e ")}. Apenas ${e.massas.filter((m) => m[0] === 1).length} foram classificados como excelentes.` }); }
+  r.push({ destaque: `${Math.round((pt / tudo) * 100)} %`, texto: `da área do continente pertence a bacias de rios **partilhados com Espanha**: ${inter.sort((x, y) => y.km2 - x.km2).map((b) => b.n).join(", ").replace(/, ([^,]*)$/, " e $1")}.` });
+  if (e) { const t = e.massas.length, bom = e.massas.filter((m) => m[0] <= 2).length; r.push({ destaque: `${Math.round((bom / t) * 100)} %`, texto: `dos ${n0(t)} troços de rio avaliados tinham um estado ecológico **bom ou excelente** entre ${e.anos.replace(" a ", " e ")}. Apenas ${e.massas.filter((m) => m[0] === 1).length} foram classificados como excelentes.` }); }
   const maior = a.filter((x) => x.t === "albufeira")[0], lag = a.filter((x) => x.t === "lagoa")[0];
   if (maior && lag) r.push({ destaque: `${n0(maior.km2)} km²`, texto: `**${maior.n.replace("Albufeira de ", "")}** é a maior albufeira do país. A área é ${n0(maior.km2 / lag.km2)} vezes superior à da ${lag.n}, a maior lagoa natural do continente.` });
   return r;

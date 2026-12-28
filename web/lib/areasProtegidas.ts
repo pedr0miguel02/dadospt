@@ -26,8 +26,8 @@ export function analiseAreas(d: DadosComFormas, nomes: Map<string, { nome: strin
   const pior = grandes.flatMap((a) => Object.entries(a.ardeu).map(([y, v]) => ({ a, y, p: (v / a.ha!) * 100 }))).sort((x, y) => y.p - x.p)[0];
   r.push({ destaque: `${n0(pior.p)} %`, texto: `Percentagem ardida da **${pior.a.nome}** num só ano, ${pior.y}. É o pior ano de todas as áreas com mais de 50 km².` });
   const cheios = d.concelhos.filter((x) => x[1] >= 99.5).map((x) => nomes.get(x[0])?.nome ?? x[0]), sem = 278 - d.concelhos.length;
-  if (cheios.length) r.push({ destaque: String(cheios.length), texto: `Concelhos ficam **inteiros** dentro de uma área protegida: ${cheios.length > 1 ? `${cheios.slice(0, -1).join(", ")} e ${cheios[cheios.length - 1]}` : cheios[0]}. Outros ${n0(sem)} do continente não têm nenhuma.` });
+  if (cheios.length) r.push({ destaque: String(cheios.length), texto: `concelhos ficam **inteiros** dentro de uma área protegida: ${cheios.length > 1 ? `${cheios.slice(0, -1).join(", ")} e ${cheios[cheios.length - 1]}` : cheios[0]}. Outros ${n0(sem)} do continente não têm nenhuma.` });
   const novas = c.filter((a) => a.ano >= 2010);
-  r.push({ destaque: String(novas.length), texto: `Áreas do continente foram criadas **desde 2010**. A maior é o ${nomeInteiro([...novas].sort((a, b) => b.ha! - a.ha!)[0])}.` });
+  r.push({ destaque: String(novas.length), texto: `áreas do continente foram criadas **desde 2010**. A maior é o ${nomeInteiro([...novas].sort((a, b) => b.ha! - a.ha!)[0])}.` });
   return r;
 }

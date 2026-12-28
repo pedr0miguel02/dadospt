@@ -12,7 +12,7 @@ import { dadosPisa } from "@/lib/pisa";
 
 export const metadata: Metadata = {
   title: "Resultados do PISA em Portugal desde 2000",
-  description: "Resultados de Portugal em leitura, matemática e ciências em todas as edições do PISA, de 2000 a 2025, comparação com os outros países e diferenças entre raparigas e rapazes e por nível socioeconómico.",
+  description: "Resultados de Portugal em leitura, matemática e ciências em todas as edições do PISA, de 2000 a 2025, e comparação com os outros países.",
   alternates: { canonical: "/pisa" },
 };
 
