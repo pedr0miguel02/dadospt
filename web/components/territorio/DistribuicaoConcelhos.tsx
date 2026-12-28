@@ -4,7 +4,7 @@
  * Os concelhos de um indicador, todos de uma vez: um histograma (quantos há em cada intervalo, com as cores do mapa), as caixas de cada
  * distrito e os violinos de cada região. O concelho escolhido no mapa fica assinalado nas três vistas.
  */
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 
 import { Distribuicao } from "@/components/graficos/Distribuicao";
 import { Histograma } from "@/components/graficos/Histograma";
@@ -20,7 +20,7 @@ const curto = (n: string) => n.replace("Região Autónoma dos ", "").replace("Re
 const DE = NUTS3.concelhos as Record<string, string>;
 type Vista = "histograma" | "caixas" | "violinos";
 
-export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando, escolhido, aoEscolher, classe, id = "distribuicao" }: {
+export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando, escolhido, aoEscolher, classe, id: pedido }: {
   linhas: { codigo: string; nome: string; valor: number }[];
   formatar: (v: number) => string;
   unidade: string;
@@ -30,9 +30,11 @@ export function DistribuicaoConcelhos({ linhas, formatar, unidade, total, quando
   aoEscolher: (codigo: string) => void;
   /** A classe de cor do mapa em que cai um valor. */
   classe: (v: number) => number;
-  /** O id do título: numa página com dois destes gráficos, cada um tem o seu. */
+  /** O id do título; sem ele, é dado um diferente a cada gráfico da página. */
   id?: string;
 }) {
+  const automatico = useId();
+  const id = pedido ?? `distribuicao-${automatico}`;
   const [vista, setVista] = useState<Vista>("histograma");
   // «284,5 euros por mês» e «12 %», mas a unidade que já é uma frase longa fica só nos títulos
   const u = unidade.length <= 22 ? unidade.replace(/^euros por m²$/, "€/m²").replace(/^euros$/, "€") : "", com = (v: number) => (u ? `${formatar(v)}\u00a0${u}` : formatar(v));
