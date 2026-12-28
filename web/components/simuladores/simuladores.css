@@ -27,6 +27,7 @@
 
 /* O painel: campos à esquerda, resultado à direita */
 .sim-painel {
+  --campo: var(--pedra); --campo-linha: var(--linha-de-campo);
   /* Sem overflow escondido: as listas pendentes dos campos têm de poder sair do painel */
   display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--borda); border-radius: 26px;
   background: var(--superficie);
@@ -73,7 +74,7 @@
 
 .sim-valor {
   display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 12px;
-  border: 1px solid var(--borda); background: var(--superficie); transition: border-color 0.2s var(--curva), box-shadow 0.2s var(--curva);
+  border: 1px solid var(--campo-linha); background: var(--campo); transition: border-color 0.2s var(--curva), box-shadow 0.2s var(--curva);
 }
 .sim-valor:hover { border-color: var(--tinta-3); }
 .sim-valor:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
@@ -94,9 +95,9 @@
 .sim-campo .lista-pendente { display: block; width: 100%; }
 .sim-campo .lista-botao {
   width: 100%; justify-content: space-between; min-height: 46px; padding: 0 12px 0 14px; border-radius: 12px; font-size: 1rem;
-  border: 1px solid var(--borda); background: var(--superficie);
+  border: 1px solid var(--campo-linha); background: var(--campo);
 }
-.sim-campo .lista-botao:hover, .sim-campo .lista-pendente[data-aberto] > .lista-botao { background: var(--superficie); border-color: var(--tinta-3); }
+.sim-campo .lista-botao:hover, .sim-campo .lista-pendente[data-aberto] > .lista-botao { background: var(--campo); border-color: var(--tinta-3); }
 .sim-campo .lista-botao:focus-visible { outline: none; border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
 .sim-campo .lista-botao-valor { overflow: hidden; text-overflow: ellipsis; }
 .sim-campo .lista-painel { min-width: 100%; }
@@ -104,7 +105,7 @@
 /* Caixa de escrever com lista (concelhos) */
 .sim-combo { position: relative; }
 .sim-combo-caixa {
-  display: flex; align-items: center; height: 46px; border-radius: 12px; border: 1px solid var(--borda); background: var(--superficie);
+  display: flex; align-items: center; height: 46px; border-radius: 12px; border: 1px solid var(--campo-linha); background: var(--campo);
   transition: border-color 0.2s var(--curva), box-shadow 0.2s var(--curva);
 }
 .sim-combo-caixa:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }
@@ -144,7 +145,7 @@
 
 .sim-atalhos { display: flex; flex-wrap: wrap; gap: 6px; }
 .sim-atalhos button {
-  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta-2); border-radius: 999px; padding: 6px 12px;
+  border: 1px solid var(--campo-linha); background: var(--campo); color: var(--tinta-2); border-radius: 999px; padding: 6px 12px;
   font: inherit; font-size: 0.86rem; font-variant-numeric: tabular-nums; cursor: pointer;
   transition: color 0.2s var(--curva), border-color 0.2s var(--curva), background-color 0.2s var(--curva);
 }
@@ -241,7 +242,7 @@
 }
 .sim-propostas { display: grid; gap: 16px; }
 @media (min-width: 760px) { .sim-propostas { grid-template-columns: 1fr 1fr; } }
-.sim-proposta { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 24px; border: 1px solid var(--borda); background: var(--superficie); }
+.sim-proposta { --campo: var(--pedra); --campo-linha: var(--linha-de-campo); display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 24px; border: 1px solid var(--borda); background: var(--superficie); }
 .sim-proposta h3 { font-size: 1.05rem; font-weight: 620; color: var(--tinta); }
 .sim-tabela tfoot td { font-weight: 600; color: var(--tinta); border-top: 1px solid var(--linha); border-bottom: 0; }
 
@@ -427,6 +428,9 @@
   .sim-tabela.sim-justa th, .sim-tabela.sim-justa td { padding-inline: 4px; }
   .sim-tabela.sim-justa :is(th, td):first-child { padding-left: 12px; }
   .sim-tabela.sim-justa :is(th, td):last-child { padding-right: 12px; }
+  /* A última coluna à vista: as que só aparecem no ecrã largo não contam */
+  .sim-tabela.sim-justa :is(th, td):not(.sim-so-largo, :has(~ :not(.sim-so-largo))) { padding-right: 12px; }
+  .sim-tabela:not(.sim-justa) td:last-child { white-space: normal; }
   .sim-tabela .sim-etiqueta { display: block; width: fit-content; margin: 0; padding: 0; background: none; font-size: 0.7rem; line-height: 1.2; white-space: normal; }
   /* Três valores por linha com nomes compridos: o nome fica por cima e os valores por baixo, a toda a largura */
   .sim-empilhada, .sim-empilhada :is(thead, tbody) { display: block; }

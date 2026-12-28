@@ -3,7 +3,7 @@
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .int { --int-laranja: #d17a2c; --int-rosa: #c17c9c; } }
 :root[data-theme="dark"] .int { --int-laranja: #d17a2c; --int-rosa: #c17c9c; }
 .int-comandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 4px 0 18px; } .int-comandos label { display: inline-flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--tinta-2); max-width: 100%; } .int-comandos select { min-width: 0; min-height: 42px; max-width: 340px; padding: 0 10px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
-.int-frase { max-width: 88ch; margin: 0 0 18px; font-size: 1.05rem; line-height: 1.55; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .int-frase b { color: var(--tinta); }
+.int-frase { max-width: 88ch; margin: 0 0 18px; font-size: 1.05rem; line-height: 1.55; color: var(--tinta-2); } .int-frase b { color: var(--tinta); }
 .int-ajuda { margin: 12px 0 0; font-size: 0.9rem; color: var(--tinta-3); }
 
 .int-fluxo { overflow-x: clip; } .int-fluxo svg { display: block; }

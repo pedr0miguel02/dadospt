@@ -188,7 +188,7 @@
 .mn-escada li[data-sel] button { background: var(--tinta); color: var(--pedra); }
 .mn-escada-n { font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }
 .mn-escada-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.mn-escada-nome > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mn-escada-nome > span { min-width: 0; line-height: 1.2; text-wrap: balance; }
 .mn-escada-nome .bandeira { flex: none; }
 .mn-escada li { will-change: transform; }
 .mn-escada-nome small { font-weight: 400; }

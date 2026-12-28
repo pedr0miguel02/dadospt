@@ -62,7 +62,7 @@
 .elt-barra { display: flex; gap: 1.5px; height: 20px; border-radius: 5px; overflow: hidden; } .elt-barra i { transition: width 0.5s var(--saida), opacity 0.25s; } .elt-barra i[data-apagada] { opacity: 0.32; } .elt-barra i:hover { opacity: 1; filter: brightness(1.08); }
 .elt-paises .pt em, .elt-paises .pt > b { font-weight: 620; color: var(--azulejo); } .elt-paises .pt .elt-barra { height: 26px; outline: 2px solid var(--azulejo); outline-offset: 1.5px; } .elt-paises .ue em { font-weight: 600; }
 
-.elt-trocas-frase { max-width: 74ch; margin: 0 0 18px; font-size: 1.05rem; line-height: 1.55; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .elt-trocas-frase b { color: var(--tinta); }
+.elt-trocas-frase { max-width: 74ch; margin: 0 0 18px; font-size: 1.05rem; line-height: 1.55; color: var(--tinta-2); } .elt-trocas-frase b { color: var(--tinta); }
 .elt-trocas { min-width: 0; } .elt-trocas svg { display: block; width: 100%; touch-action: pan-y; cursor: ew-resize; } .elt-trocas .im { fill: var(--elt-gas); } .elt-trocas .ex { fill: var(--elt-ren); } .elt-trocas g { opacity: 0.72; } .elt-trocas g.ativo { opacity: 1; } .elt-trocas g.ativo .im { fill: var(--tinta); }
 .elt-trocas .foco { fill: var(--superficie-2); } .elt-trocas line { stroke: var(--tinta-3); } .elt-trocas text { font-size: 12px; fill: var(--tinta-3); } .elt-trocas + .elt-chave { margin: 12px 0 0; }
 

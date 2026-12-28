@@ -5,7 +5,7 @@
 .hd-passar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 18px; background: var(--superficie-2); }
 .hd-passar .lista-pendente { flex: 1 1 140px; min-width: 0; }
 .hd-de { font-size: 0.88rem; color: var(--tinta-2); }
-.hd-pct { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
+.hd-pct { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border: 1px solid var(--campo-linha); border-radius: 12px; background: var(--campo); }
 .hd-pct input { width: 3.2em; border: 0; background: none; font: inherit; font-weight: 600; color: var(--tinta); text-align: right; font-variant-numeric: tabular-nums; }
 .hd-pct input:focus { outline: none; }
 .hd-pct:focus-within { border-color: var(--azulejo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--azulejo) 22%, transparent); }

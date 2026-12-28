@@ -125,7 +125,7 @@
 .ar-grelha-lead { margin: -6px 0 14px; color: var(--tinta-2); font-size: 0.92rem; }
 .ar-grelha-caixa { position: relative; }
 .ar-grelha {
-  position: relative; display: grid; grid-template-columns: minmax(6.5rem, 13rem) repeat(24, minmax(0, 1fr));
+  position: relative; display: grid; grid-template-columns: minmax(6.5rem, 15rem) repeat(24, minmax(0, 1fr));
   column-gap: 2px; row-gap: 2px; align-items: center;
 }
 .ar-grelha-canto { grid-column: 1; }

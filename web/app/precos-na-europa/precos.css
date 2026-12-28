@@ -7,7 +7,7 @@
 .prc-comandos .so-estreito { display: none; }
 .prc-comandos select { min-height: 42px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 570; }
 .prc-cima { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
-.prc-frase { max-width: 68ch; margin: 0 0 16px; font-size: 1.05rem; line-height: 1.5; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .prc-frase b { color: var(--tinta); }
+.prc-frase { max-width: 68ch; margin: 0 0 16px; font-size: 1.05rem; line-height: 1.5; color: var(--tinta-2); } .prc-frase b { color: var(--tinta); }
 
 .prc-cabeca { display: flex; justify-content: space-between; margin: 0 58px 6px 200px; font-size: 0.76rem; color: var(--tinta-3); white-space: nowrap; } .prc-cabeca span { width: 0; display: flex; justify-content: center; } .prc-cabeca span:nth-child(3) { font-weight: 600; color: var(--tinta); }
 .prc-grupo { break-inside: avoid; } .prc-grupo + .prc-grupo { margin-top: 16px; } .prc-grupo h3 { break-after: avoid; margin: 0 0 2px; font-size: 0.86rem; font-weight: 570; color: var(--tinta-3); }

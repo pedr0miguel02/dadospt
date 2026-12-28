@@ -83,6 +83,6 @@
 /* No telemóvel, os anos todos cabem no ecrã: quadrados mais estreitos, sem deslizar */
 @media (max-width: 620px) {
   .ic-grelha { min-width: 0; border-spacing: 1.5px 2px; }
-  .ic-grelha thead th:first-child { width: 7.4em; } .ic-grelha thead th { font-size: 0.7rem; } .ic-grelha thead th span { white-space: nowrap; }
-  .ic-grelha tbody th { font-size: 0.76rem; padding-right: 5px; } .ic-grelha td { height: 19px; border-radius: 2px; }
+  .ic-grelha thead th:first-child { width: 8.9em; } .ic-grelha thead th { font-size: 0.7rem; } .ic-grelha thead th span { white-space: nowrap; } .ic-grelha thead th:last-child > span:first-child { float: right; }
+  .ic-grelha tbody th { font-size: 0.73rem; padding-right: 5px; } .ic-grelha td { height: 19px; border-radius: 2px; }
 }

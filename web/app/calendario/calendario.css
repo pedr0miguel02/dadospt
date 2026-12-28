@@ -57,6 +57,7 @@
 
 /* --- Painel das escolhas --------------------------------------------------- */
 .cal-painel {
+  --campo: var(--pedra); --campo-linha: var(--linha-de-campo);
   display: grid; gap: 20px; padding: 20px 22px; border: 1px solid var(--borda);
   border-radius: 28px; background: var(--superficie);
 }
@@ -156,7 +157,7 @@
 /* Dias de férias: menos, o número, mais */
 .cal-numero {
   display: inline-flex; align-items: center; justify-self: start; gap: 2px;
-  border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); padding: 3px;
+  border: 1px solid var(--campo-linha); border-radius: 999px; background: var(--campo); padding: 3px;
 }
 .cal-numero button {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 0;

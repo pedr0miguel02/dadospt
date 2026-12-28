@@ -56,7 +56,8 @@ export function analiseTerritorio(valores: ValorTerritorio[], medidas: Medida[],
     const alto = v.posicao <= v.de / 2;
     const lugar = alto ? v.posicao : v.de - v.posicao + 1;
     const [mais, art] = [alto ? (m.f ? "mais alta" : "mais alto") : m.f ? "mais baixa" : "mais baixo", m.f ? "a" : "o"];
-    usar(m.id, { destaque: ord(v.posicao), texto: `${maiuscula(m.nome)} é ${art} **${lugar > 1 ? `${lugar}.${m.f ? "ª" : "º"} ` : ""}${mais}** entre ${entre(v.de)}: ${escreverValor(v, v.valor)} ${emPeriodo(v.periodo, v.frequencia)}.` });
+    // O número em grande é o mesmo da frase: «8.ª mais baixa» e não «301.º»
+    usar(m.id, { destaque: alto ? ord(lugar) : lugar > 1 ? `${lugar}.${m.f ? "ª" : "º"} ${mais}` : maiuscula(mais), texto: `${maiuscula(m.nome)} é ${art} **${lugar > 1 ? `${lugar}.${m.f ? "ª" : "º"} ` : ""}${mais}** entre ${entre(v.de)}: ${escreverValor(v, v.valor)} ${emPeriodo(v.periodo, v.frequencia)}.` });
   }
 
   // Longe do valor do país

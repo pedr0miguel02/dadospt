@@ -90,7 +90,7 @@ svg.hemiciclo { display: block; width: 100%; max-width: 420px; height: auto; }
 .ele-cand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .ele-cand .ele-cor { align-self: center; }
 .ele-sigla { font-weight: 600; color: var(--tinta); }
-.ele-nome { font-size: 0.8rem; color: var(--tinta-3); flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ele-nome { font-size: 0.8rem; color: var(--tinta-3); flex: 1 1 11em; min-width: 0; line-height: 1.3; text-wrap: pretty; }
 .ele-pastilhas-bloco { display: grid; gap: 8px; margin-top: 6px; }
 .ele-pastilhas-bloco .ele-sub { margin: 0; font-size: 0.95rem; }
 .ele-barra { display: block; height: 3px; margin: 5px 0 0 20px; border-radius: 2px; background: var(--grelha); overflow: hidden; }
