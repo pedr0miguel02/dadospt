@@ -25,6 +25,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
   regiões espanholas). Até 12 opções continua a lista do navegador; `longa` obriga ao campo quando as opções só chegam depois.
 - Não usar `<select>` em listas compridas. A caixa tem a classe `ls-campo`: as regras de cada página para `select` têm uma igual para `.ls-campo`.
 - A procura dentro das listas é uma só (`lib/filtrarOpcoes.mjs`, testada em `testes/listas.test.mjs`), também em `EscolherPais` e na caixa dos simuladores.
+- **Globo de `/mundo`**: a caixa não tinha largura própria e o globo ficava com 270 px; ao aproximar crescia para fora do desenho e via-se um quadrado. Agora
+  ocupa a coluna e o círculo é sempre o mesmo: aproximar reduz a parte da Terra que se vê (`clipAngle`). Dois dedos aproximam; de longe, deslizar move a página.
 - A imagem de partilha tirada no telemóvel leva agora a escolha destas caixas (`lib/escolhaCopiada.ts`).
 
 ## 28 de dezembro de 2026: auditoria final

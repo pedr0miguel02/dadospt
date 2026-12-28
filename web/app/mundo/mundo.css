@@ -148,7 +148,8 @@
 .mn-mapa { margin: 0; display: grid; gap: 12px; justify-items: center; }
 @media (max-width: 999px) { .mn-mapa { order: -1; } }
 .mn-mapa-vazio { width: 100%; aspect-ratio: 1; max-width: 520px; border-radius: 50%; }
-.mn-globo { width: 100%; max-width: 540px; height: auto; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mn-globo-caixa { width: 100%; max-width: 560px; }
+.mn-globo { width: 100%; height: auto; display: block; border-radius: 50%; cursor: grab; user-select: none; -webkit-user-select: none; }
 .mn-globo:active { cursor: grabbing; }
 .mn-plano { width: 100%; height: auto; display: block; }
 .mn-mar { fill: var(--mn-mar); }
