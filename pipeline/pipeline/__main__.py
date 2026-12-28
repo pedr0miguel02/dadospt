@@ -248,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.comando == "catalogo-ine":
         from .catalogo_ine import atualizar
-        from .rede import FonteIndisponivel
+        from .rede import FonteIndisponivel, PedidoInvalido
         try:
             mudou, n = atualizar(RAIZ, args.xml.read_text(encoding="utf-8") if args.xml else None)
         except FonteIndisponivel as e:
@@ -256,6 +256,13 @@ def main(argv: list[str] | None = None) -> int:
             # execução seguinte (no mesmo dia) tenta outra vez. Não é uma falha do site, por isso não
             # marca a execução como falhada (nem manda email); fica um aviso no registo da execução.
             print(f"::warning::Catálogo do INE: o INE não respondeu ({e}). Fica o catálogo guardado; a próxima execução tenta de novo.")
+            return 0
+        except PedidoInvalido as e:
+            # O servidor do INE recusa às vezes a máquina que o GitHub atribui (HTTP 403): é passageiro, como a falta de resposta.
+            # Qualquer outra recusa (endereço que mudou, por exemplo) continua a falhar e a avisar por email.
+            if "HTTP 403" not in str(e):
+                raise
+            print("::warning::Catálogo do INE: o INE recusou o pedido desta máquina (HTTP 403). Fica o catálogo guardado; a próxima execução tenta de novo.")
             return 0
         print(f"Catálogo do INE: {n} indicadores ({'gravado' if mudou else 'sem alterações'}).")
         return 0

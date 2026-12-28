@@ -217,7 +217,7 @@ npm run build
 
 ## Segurança e manutenção
 
-- **Recolha em dois passos** (`.github/workflows/dados.yml`): o trabalho que instala dependências e
+- **Recolha em dois passos** (`.github/workflows/recolha.yml`, chamado por `dados.yml`): o trabalho que instala dependências e
   fala com as fontes não pode escrever no repositório; o que faz o commit não instala nada e só
   aceita ficheiros JSON válidos em `data/series/` e `data/estado.json`.
 - **Dependências do pipeline fixas** em `pipeline/requirements.lock` e `requirements-dev.lock`, com

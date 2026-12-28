@@ -1,0 +1,253 @@
+# A recolha propriamente dita: chamada por dados.yml quando são horas de recolher (ver aí o horário e as regras).
+#
+# Está num ficheiro à parte por causa das filas. O GitHub só guarda uma execução em espera por fila e cancela a anterior: com
+# tudo no mesmo ficheiro, a chamada de cada hora ficava à espera de uma recolha longa e a seguinte cancelava-a (e o GitHub
+# mandava um email de "run cancelled"). Assim, só as recolhas esperam umas pelas outras; a verificação da hora corre logo e sai.
+
+name: Recolha
+
+on:
+  workflow_call:
+    inputs:
+      forcar:
+        description: "Ignorar a janela de publicação e perguntar a todas as fontes"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  recolher:
+    runs-on: ubuntu-latest
+    # A verificação semanal pergunta a muitas fontes e o INE às vezes responde devagar
+    # (uma execução de out. 2026 demorou 39 min; uma com todas as fontes, 90). Cada recolha tem também o seu
+    # limite, para uma fonte parada não levar as outras: se for atingido, fica a versão anterior dessa fonte.
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      codigo: ${{ steps.pipeline.outputs.codigo }}
+      mudou: ${{ steps.pipeline.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.lock
+
+      - name: Instalar dependências (versões fixas, verificadas por hash)
+        run: pip install --require-hashes --no-deps -r pipeline/requirements.lock
+
+      - name: Recolher e validar
+        id: pipeline
+        working-directory: pipeline
+        env:
+          CONTACTO_PROJETO: ${{ vars.CONTACTO_PROJETO }}
+          FORCAR: ${{ inputs.forcar }}
+          PYTHONUNBUFFERED: "1"  # as linhas do registo com a hora certa, para se ver onde se gasta o tempo
+        run: |
+          set +e
+          OPCOES=""
+          if [ "$FORCAR" = "true" ]; then OPCOES="--forcar"; fi
+          timeout -k 30 75m python -m pipeline executar $OPCOES --relatorio ../relatorio.json
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+          # Resumo desta execução na página da execução (falhas, sem deixar a execução vermelha).
+          python - <<'FIM' >> "$GITHUB_STEP_SUMMARY" || true
+          import json
+          r = json.load(open("../relatorio.json", encoding="utf-8"))
+          falhas = [s for s in r["series"] if s["acao"] == "falhou"]
+          print(f"**{r['pedidos_feitos']} pedidos às fontes, {len(r['ficheiros_alterados'])} ficheiros alterados, {len(falhas)} séries com falha.**\n")
+          for s in falhas:
+              marca = " (série principal, há 3 dias ou mais)" if s.get("essencial") and s.get("persistente") else " (há 3 dias ou mais)" if s.get("persistente") else ""
+              print(f"- `{s['id']}`{marca}: {(s['erros'] or [s['motivo']])[0][:200]}")
+          FIM
+          # Taxas de IMI (Portal das Finanças): no máximo uma leitura por dia; se falhar, fica a
+          # versão anterior e tenta-se de novo na execução seguinte.
+          timeout -k 20 8m python -m pipeline imi || echo "::warning::A recolha das taxas de IMI falhou; fica a versão anterior."
+          # Parlamento (dados abertos da Assembleia da República): composição e votações da legislatura
+          # atual, no máximo uma leitura por dia; se falhar, fica a versão anterior.
+          timeout -k 20 12m python -m pipeline parlamento || echo "::warning::A recolha dos dados do Parlamento falhou; fica a versão anterior."
+          # Parlamento Europeu (dados abertos do PE): os eurodeputados portugueses e as votações nominais, no máximo
+          # uma leitura por dia; das sessões, só as novas e as dos últimos dias.
+          timeout -k 20 15m python -m pipeline parlamento-europeu || echo "::warning::A recolha dos dados do Parlamento Europeu falhou; fica a versão anterior."
+          # NATO (despesa em defesa) e ONU (Conselho de Segurança, votações, missões de paz e quota): no máximo uma leitura por dia. O ficheiro
+          # dos votos da Assembleia Geral (centenas de MB) só se descarrega quando a biblioteca da ONU publica uma edição nova.
+          timeout -k 20 15m python -m pipeline organizacoes || echo "::warning::A recolha dos dados da NATO e da ONU falhou; fica a versão anterior."
+          # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
+          # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
+          timeout -k 20 15m python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
+          # Fundos europeus (PRR e Portugal 2030, em dados.gov.pt): só se lêem de novo os ficheiros que mudaram.
+          timeout -k 20 12m python -m pipeline fundos || echo "::warning::A recolha dos fundos europeus falhou; fica a versão anterior."
+          # Meteorologia (IPMA): avisos, perigo de incêndio e precipitação por concelho.
+          timeout -k 20 6m python -m pipeline meteorologia || echo "::warning::A recolha dos dados do IPMA falhou; fica a versão anterior."
+          # Finanças das câmaras (DGAL, Portal Autárquico): dívida e prazo médio de pagamentos, em PDF;
+          # só se lêem os PDF novos ou substituídos.
+          timeout -k 20 10m python -m pipeline financas-locais || echo "::warning::A recolha das finanças das câmaras falhou; fica a versão anterior."
+          timeout -k 20 10m python -m pipeline paises || echo "::warning::A recolha das fichas dos países da UE falhou; fica a versão anterior."
+          # Outras recolhas (balcões de atendimento, migrações, Orçamento do Estado aprovado, águas balneares):
+          # cada uma só lê de novo o que a fonte mudou; se uma falhar, ficam os dados anteriores dela.
+          timeout -k 20 45m python -m pipeline extras || echo "::warning::Uma das outras recolhas falhou; ficam as versões anteriores."
+          # Indicadores do Eurostat sem página própria: só se pede o que o Eurostat atualizou desde a
+          # última leitura (o índice do Eurostat diz a data de cada tabela); se falhar, ficam as cópias anteriores.
+          timeout -k 20 12m python -m pipeline eurostat --minutos 8 || echo "::warning::A atualização das cópias do Eurostat falhou; ficam as anteriores."
+          # O mesmo para os indicadores do Banco de Portugal sem página própria (BPstat).
+          timeout -k 20 8m python -m pipeline bportugal --minutos 4 || echo "::warning::A atualização das cópias do Banco de Portugal falhou; ficam as anteriores."
+          # E para os do BCE, da Comissão Europeia, do SNS, da OCDE e do Banco Mundial.
+          timeout -k 20 8m python -m pipeline fontes --minutos 4 || echo "::warning::A atualização das cópias de outras fontes falhou; ficam as anteriores."
+          # Os filtros que as fontes têm em cada indicador (sexo, idade, região…): uma vez por dia, na recolha das 6h.
+          if [ "$(TZ=Europe/Lisbon date +%H)" = "06" ] || [ "$FORCAR" = "true" ]; then
+            timeout -k 20 20m python -m pipeline filtros || echo "::warning::A leitura dos filtros das fontes falhou; ficam os anteriores."
+          fi
+          # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem
+          # arranca: cada passo conta pelo menos um minuto no limite mensal do GitHub.
+          if [ -n "$(git status --porcelain -- ../data/series ../data/distritos ../data/mapas ../data/imi ../data/parlamento ../data/contratos ../data/fundos ../data/meteorologia ../data/autarquias ../data/transportes ../data/paises ../data/eurostat ../data/bportugal ../data/fontes ../data/filtros ../data/temas ../data/organizacoes ../data/estado.json)" ]; then
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Guardar respostas brutas (30 dias)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: respostas-brutas-${{ github.run_id }}
+          path: |
+            data/brutos/
+            relatorio.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Entregar os dados ao passo seguinte
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: dados-${{ github.run_id }}
+          path: |
+            data/series/*.json
+            data/distritos/*.json
+            data/mapas/*.json
+            data/imi/*.json
+            data/parlamento/*.json
+            data/parlamento/fotos/*.webp
+            data/contratos/*.json
+            data/fundos/*.json
+            data/meteorologia/*.json
+            data/autarquias/*.json
+            data/transportes/*.json
+            data/paises/*.json
+            data/eurostat/*.json
+            data/bportugal/*.json
+            data/fontes/*.json
+            data/filtros/*.json
+            data/temas/*.json
+            data/organizacoes/nato.json
+            data/organizacoes/onu.json
+            data/organizacoes/onu-assembleia.json
+            data/organizacoes/onu-conselho.json
+            data/organizacoes/votacoes-onu.json
+            data/estado.json
+          if-no-files-found: error
+          retention-days: 1
+
+  gravar:
+    needs: recolher
+    if: needs.recolher.outputs.mudou == 'true' || needs.recolher.outputs.codigo != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: dados-${{ github.run_id }}
+          path: ${{ runner.temp }}/novos
+
+      # Só entram ficheiros JSON válidos com os nomes esperados; qualquer outra coisa pára aqui.
+      - name: Verificar os ficheiros recebidos
+        env:
+          NOVOS: ${{ runner.temp }}/novos
+        run: |
+          cd "$NOVOS"
+          estranhos=$(find . ! -type d ! -type f; find . -regextype posix-extended -type f ! -path ./estado.json ! -regex '\./(series|distritos|mapas|imi|parlamento|contratos|fundos|meteorologia|autarquias|transportes|paises|eurostat|bportugal|fontes|filtros|temas|organizacoes)/[a-z0-9][a-z0-9._-]*\.json' ! -regex '\./parlamento/fotos/(pe-[0-9]+|gov-[0-9a-f]{32}|[0-9]+)\.webp')
+          if [ -n "$estranhos" ]; then
+            echo "::error::Ficheiros inesperados nos dados recebidos:"
+            echo "$estranhos"
+            exit 1
+          fi
+          python3 - <<'FIM'
+          import json, pathlib, sys
+          # O estado.json tem uma linha por série e cresce com o catálogo: tem um limite próprio, maior.
+          # Um ficheiro que chegue a 80 % do limite dá um aviso, antes de poder parar a gravação.
+          for p in pathlib.Path(".").rglob("*.json"):
+              limite = 25_000_000 if p.name == "estado.json" and len(p.parts) == 1 else 5_000_000
+              tamanho = p.stat().st_size
+              if tamanho > limite:
+                  sys.exit(f"{p}: ficheiro demasiado grande")
+              if tamanho > 0.8 * limite:
+                  print(f"::warning::{p} tem {tamanho / 1e6:.1f} MB, perto do limite de {limite / 1e6:.0f} MB")
+              json.loads(p.read_text(encoding="utf-8"))
+          # As fotografias dos deputados e do Governo: imagens WebP pequenas e mais nada
+          for p in pathlib.Path(".").rglob("*.webp"):
+              b = p.read_bytes()
+              if len(b) > 100_000 or b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+                  sys.exit(f"{p}: não é uma fotografia WebP pequena")
+          FIM
+
+      # Autor dos commits de dados. No plano gratuito da Vercel só se publicam commits cujo autor é
+      # o dono da conta (também com o repositório público): definir AUTOR_NOME e AUTOR_EMAIL (o
+      # endereço "noreply" do GitHub do dono) em Settings > Secrets and variables > Actions >
+      # Variables. O "committer" continua a ser o bot do GitHub.
+      - name: Gravar dados alterados
+        env:
+          NOVOS: ${{ runner.temp }}/novos
+          GIT_AUTHOR_NAME: ${{ vars.AUTOR_NOME || 'github-actions[bot]' }}
+          GIT_AUTHOR_EMAIL: ${{ vars.AUTOR_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          cp "$NOVOS/estado.json" data/estado.json
+          cp "$NOVOS"/series/*.json data/series/
+          if [ -d "$NOVOS/distritos" ]; then mkdir -p data/distritos && cp "$NOVOS"/distritos/*.json data/distritos/; fi
+          if [ -d "$NOVOS/mapas" ]; then mkdir -p data/mapas && cp "$NOVOS"/mapas/*.json data/mapas/; fi
+          if [ -d "$NOVOS/imi" ]; then mkdir -p data/imi && cp "$NOVOS"/imi/*.json data/imi/; fi
+          if [ -d "$NOVOS/parlamento" ]; then mkdir -p data/parlamento && cp "$NOVOS"/parlamento/*.json data/parlamento/; fi
+          if [ -d "$NOVOS/parlamento/fotos" ]; then mkdir -p data/parlamento/fotos && cp "$NOVOS"/parlamento/fotos/*.webp data/parlamento/fotos/; fi
+          if [ -d "$NOVOS/contratos" ]; then mkdir -p data/contratos && cp "$NOVOS"/contratos/*.json data/contratos/; fi
+          if [ -d "$NOVOS/fundos" ]; then mkdir -p data/fundos && cp "$NOVOS"/fundos/*.json data/fundos/; fi
+          if [ -d "$NOVOS/meteorologia" ]; then mkdir -p data/meteorologia && cp "$NOVOS"/meteorologia/*.json data/meteorologia/; fi
+          if [ -d "$NOVOS/autarquias" ]; then mkdir -p data/autarquias && cp "$NOVOS"/autarquias/*.json data/autarquias/; fi
+          if [ -d "$NOVOS/transportes" ]; then mkdir -p data/transportes && cp "$NOVOS"/transportes/*.json data/transportes/; fi
+          if [ -d "$NOVOS/paises" ]; then mkdir -p data/paises && cp "$NOVOS"/paises/*.json data/paises/; fi
+          # As cópias do Eurostat e do Banco de Portugal substituem-se todas (as que saíram do catálogo desaparecem)
+          if [ -d "$NOVOS/eurostat" ]; then rm -rf data/eurostat && mkdir -p data/eurostat && cp "$NOVOS"/eurostat/*.json data/eurostat/; fi
+          if [ -d "$NOVOS/bportugal" ]; then rm -rf data/bportugal && mkdir -p data/bportugal && cp "$NOVOS"/bportugal/*.json data/bportugal/; fi
+          if [ -d "$NOVOS/fontes" ]; then rm -rf data/fontes && mkdir -p data/fontes && cp "$NOVOS"/fontes/*.json data/fontes/; fi
+          if [ -d "$NOVOS/filtros" ]; then mkdir -p data/filtros && cp "$NOVOS"/filtros/*.json data/filtros/; fi
+          if [ -d "$NOVOS/temas" ]; then mkdir -p data/temas && cp "$NOVOS"/temas/*.json data/temas/; fi
+          if [ -d "$NOVOS/organizacoes" ]; then mkdir -p data/organizacoes && cp "$NOVOS"/organizacoes/*.json data/organizacoes/; fi
+          git add -A data/series data/distritos data/mapas data/imi data/parlamento data/contratos data/fundos data/meteorologia data/autarquias data/transportes data/paises data/eurostat data/bportugal data/fontes data/filtros data/temas data/organizacoes data/estado.json
+          if git diff --cached --quiet; then
+            echo "Sem alterações nos dados."
+          else
+            git commit -m "dados: atualização automática $(date -u +%Y-%m-%dT%H:%MZ)"
+            # Enviar com várias tentativas: outra recolha pode ter enviado entretanto (o pull junta as duas)
+            enviado=false
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --quiet && git push --quiet; then enviado=true; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            if [ "$enviado" != true ]; then echo "::error::Não foi possível enviar os dados ao fim de 5 tentativas."; exit 1; fi
+          fi
+
+      - name: Assinalar falhas
+        if: needs.recolher.outputs.codigo != '0'
+        run: |
+          echo "::error::A série principal de pelo menos uma página falha há 3 dias ou mais (ou o pipeline parou com um erro). Ver o resumo e o relatório nos artefactos desta execução."
+          exit 1

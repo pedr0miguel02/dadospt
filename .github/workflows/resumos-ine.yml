@@ -1,11 +1,10 @@
-# Cópia guardada de cada indicador do INE sem página própria (cerca de 6 700), para o site abrir
+# Cópia guardada de cada indicador do INE sem página própria (cerca de 1 100), para o site abrir
 # logo em vez de esperar pelo INE (ver pipeline/pipeline/resumos_ine.py). O site confirma no INE em
 # segundo plano; esta cópia só serve para não deixar o leitor à espera.
 #
 # Uma vez por dia, a seguir ao catálogo do INE (que diz quais o INE atualizou), até 40 minutos:
-# primeiro os que ainda não têm cópia (a primeira volta completa leva duas ou três corridas; pode
-# correr-se à mão em Actions), depois os que o INE atualizou, depois os de cópia mais antiga. Uma
-# vez por dia, e não de hora a hora, para poupar os minutos do GitHub Actions do repositório privado.
+# primeiro os que ainda não têm cópia, depois os que o INE atualizou, depois os de cópia mais
+# antiga. Uma vez por dia, porque os indicadores com página própria já se leem em dados.yml.
 # Como em dados.yml, dois trabalhos: "recolher" pede ao INE sem permissão para escrever no
 # repositório; "gravar" só recebe a pasta, confirma que é válida e faz o commit.
 

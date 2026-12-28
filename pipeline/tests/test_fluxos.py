@@ -6,7 +6,7 @@ FLUXOS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
 
 
 def test_tudo_o_que_se_vigia_e_gravado():
-    dados, resumo = ((FLUXOS / f"{n}.yml").read_text(encoding="utf-8") for n in ("dados", "resumo-falhas"))
+    dados, resumo = ((FLUXOS / f"{n}.yml").read_text(encoding="utf-8") for n in ("recolha", "resumo-falhas"))
     ficheiros = re.findall(r'^\s+\("([a-z]+/[\w-]+\.json)", "', resumo, re.M)
     assert len(ficheiros) > 25
     detetar = re.search(r"git status --porcelain -- ([^)]+)\)", dados)[1]
@@ -23,6 +23,24 @@ def test_tudo_o_que_se_vigia_e_gravado():
 
 
 def test_as_organizacoes_entregam_so_o_que_a_recolha_escreve():
-    dados = (FLUXOS / "dados.yml").read_text(encoding="utf-8")
+    dados = (FLUXOS / "recolha.yml").read_text(encoding="utf-8")
     # Os ficheiros feitos à mão (títulos em português, NATO antes de 2014) não viajam: uma recolha a meio podia repor uma versão antiga
     assert set(re.findall(r"^\s+data/organizacoes/([\w-]+)\.json$", dados, re.M)) == {"nato", "onu", "onu-assembleia", "onu-conselho", "votacoes-onu"}
+
+
+def test_o_resumo_das_falhas_descarrega_tudo_o_que_le():
+    # De 26 a 28 de dezembro de 2026 falhou todas as manhãs: lia a lista do que se atualiza à mão, mas não a descarregava
+    resumo = (FLUXOS / "resumo-falhas.yml").read_text(encoding="utf-8")
+    descarregados = re.search(r"sparse-checkout: \|\n((?:\s{12}\S+\n)+)", resumo)[1].split()
+    lidos = set(re.findall(r'open\("((?:data|catalogo)/[^"{]+)"', resumo)) | {f"data/{f}" for f in re.findall(r'^\s+\("([a-z]+/[\w-]+\.json)", "', resumo, re.M)}
+    assert "catalogo/atualizacoes-manuais.json" in lidos
+    for f in lidos:
+        assert any(f == d or f.startswith(f"{d}/") for d in descarregados), f"{f}: o resumo lê-o, mas não o descarrega"
+
+
+def test_so_uma_recolha_de_cada_vez_e_sem_cancelar_a_que_espera():
+    # A fila tem de estar no trabalho que chama a recolha, e não no ficheiro inteiro: assim a verificação de cada hora não ocupa o lugar de espera
+    dados = (FLUXOS / "dados.yml").read_text(encoding="utf-8")
+    assert not re.search(r"^concurrency:", dados, re.M)
+    trabalho = dados[dados.index("\n  recolha:"):]
+    assert "group: dados" in trabalho and "cancel-in-progress: false" in trabalho and "uses: ./.github/workflows/recolha.yml" in trabalho

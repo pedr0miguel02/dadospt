@@ -33,6 +33,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            catalogo/atualizacoes-manuais.json
             data/estado.json
             data/autarquias
             data/contratos

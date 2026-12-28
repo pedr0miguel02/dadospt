@@ -48,7 +48,10 @@ jobs:
           TUDO: ${{ inputs.tudo }}
         run: |
           python -m venv "$RUNNER_TEMP/v1" && "$RUNNER_TEMP/v1/bin/pip" install -q --require-hashes --no-deps -r requirements.lock
-          if [ "$TUDO" = "true" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; else "$RUNNER_TEMP/v1/bin/python" -m pipeline.areas_protegidas >> "$GITHUB_OUTPUT"; fi
+          if [ "$TUDO" = "true" ]; then echo "mudou=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Sem resposta do ICNF, fica tudo como estava e pergunta-se de novo no domingo seguinte (o Resumo das falhas avisa ao fim de três semanas)
+          "$RUNNER_TEMP/v1/bin/python" -m pipeline.areas_protegidas > "$RUNNER_TEMP/areas.txt" || { echo "::warning::O registo das áreas protegidas não respondeu."; exit 0; }
+          cat "$RUNNER_TEMP/areas.txt" >> "$GITHUB_OUTPUT"
 
       - name: É o primeiro domingo do mês?
         id: mes
