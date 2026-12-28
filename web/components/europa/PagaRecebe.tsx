@@ -153,8 +153,9 @@ export function PagaRecebe({ d }: { d: AnosOrcamento }) {
                   <button type="button" aria-pressed={q.codigo === pais} onClick={() => mudar({ pais: q.codigo })}>
                     <i className={v >= 0 ? "oue-fio recebe" : "oue-fio paga"} style={{ left: `calc(50% + ${Math.min(z, 0).toFixed(4)} * var(--corda))`, width: `calc(${Math.abs(z).toFixed(4)} * var(--corda))` }} />
                     <span className="oue-bandeira" style={{ left: `calc(50% + ${z.toFixed(4)} * var(--corda))` }}><Bandeira c={q.codigo} a={19} /></span>
-                    <span className={`oue-rotulo ${v >= 0 ? "esq" : "dir"}`}>{q.nome}</span>
-                    <span className={`oue-numero ${v >= 0 ? "dir" : "esq"}`} style={v >= 0 ? { left: `calc(50% + ${z.toFixed(4)} * var(--corda) + 22px)` } : { right: `calc(50% + ${(-z).toFixed(4)} * var(--corda) + 22px)` }}>{texto(v)}<span className="sr-only">, {v >= 0 ? "recebe mais do que paga" : "paga mais do que recebe"}</span></span>
+                    {/* O nome afasta-se do eixo quando a bandeira está em cima dele */}
+                    <span className={`oue-rotulo ${v >= 0 ? "esq" : "dir"}`} style={{ [v >= 0 ? "right" : "left"]: `calc(50% + max(12px, 24px - ${Math.abs(z).toFixed(4)} * var(--corda)))` }}>{q.nome}</span>
+                    <span className={`oue-numero ${v >= 0 ? "dir" : "esq"}`} style={v >= 0 ? { left: `calc(50% + ${z.toFixed(4)} * var(--corda) + 25px)` } : { right: `calc(50% + ${(-z).toFixed(4)} * var(--corda) + 25px)` }}>{texto(v)}<span className="sr-only">, {v >= 0 ? "recebe mais do que paga" : "paga mais do que recebe"}</span></span>
                   </button>
                 </li>
               );

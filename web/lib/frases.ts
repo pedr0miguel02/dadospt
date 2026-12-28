@@ -321,7 +321,7 @@ export function figurasEvolucao(c: Contexto, variacao: (ini: Ponto, fim: Ponto) 
       ? "Igual"
       : s.tipo === "taxa"
         ? `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif), s.casas)} ${palavraDiferenca(s.unidade).replace("pontos percentuais", "p.p.")}`
-        : `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif / vc) * 100, 0)} %`;
+        : `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif / vc) * 100, 0)} %`;
     figuras.push({ rotulo: `Face à ${nome}`, valor, detalhe: `${per(alvo[0])}: Portugal ${fmt(va)}; ${comp.rotulo === "União Europeia" ? "UE" : comp.rotulo} ${fmt(vc)}` });
     break;
   }

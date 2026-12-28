@@ -29,7 +29,7 @@ export const TIPOS: { um: string; varios: string; curto: string }[] = [
   { um: "publicação periódica", varios: "publicações periódicas", curto: "Imprensa e online" }, { um: "rádio", varios: "rádios", curto: "Rádio" }, { um: "canal de televisão", varios: "canais de televisão", curto: "Televisão" },
   { um: "serviço só na internet", varios: "serviços só na internet", curto: "Só na internet" }, { um: "empresa noticiosa", varios: "empresas noticiosas", curto: "Agências" },
 ];
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 /** Uma participação como a fonte a escreve: 99,79 % ou 100 %. */
 export const parte = (v: number) => { const c = Math.round(v * 100); return pct(c / 100, c % 100 === 0 ? 0 : c % 10 === 0 ? 1 : 2); };

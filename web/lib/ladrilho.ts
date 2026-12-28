@@ -39,7 +39,7 @@ export function variacaoCurta(r: { variacao: Variacao | null; unidade: string })
   const sinal = v.direcao === "sobe" ? "+" : "−";
   const n = numero(Math.abs(v.diferenca), v.casas);
   if (v.unidade === "pp") return `${sinal}${n}\u00a0${palavraPontos(r.unidade)}`;
-  if (v.unidade === "%") return `${sinal}${n}\u202f%`;
+  if (v.unidade === "%") return `${sinal}${n}\u00a0%`;
   // Na unidade do valor, com a mesma escala do número grande (−4,76 mil milhões, e não −4757 milhões).
   const p = partesDoValor(Math.abs(v.diferenca), r.unidade, v.casas);
   const u = unidadeCurta(p.sufixo);

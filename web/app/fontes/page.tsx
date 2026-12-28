@@ -119,7 +119,7 @@ export default function Fontes() {
             <section id="ambito">
               <h2><span className="metodo-num" aria-hidden="true">1</span>Âmbito</h2>
               <p>
-                O site reúne {total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")} indicadores oficiais sobre Portugal, organizados em {TEMAS.length} temas.
+                O site reúne {total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")} indicadores oficiais sobre Portugal, organizados em {TEMAS.length} temas.
                 Cada indicador mostra o valor mais recente, a comparação com o período anterior e com o mesmo período do ano
                 anterior, a série histórica disponível na fonte, a ficha técnica e, quando há dados comparáveis, a posição de
                 Portugal na União Europeia.
@@ -386,7 +386,7 @@ export default function Fontes() {
 
             <section id="estado" className="metodo-estado">
               <h2><span className="metodo-num" aria-hidden="true">10</span>Estado de atualização</h2>
-              <p>Situação de cada um dos {total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")} indicadores. Os títulos das colunas ordenam a tabela.</p>
+              <p>Situação de cada um dos {total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")} indicadores. Os títulos das colunas ordenam a tabela.</p>
               <ul className="fontes-contagens">
                 <li><strong>{emDia}</strong> atualizados</li>
                 <li><strong>{aEspera}</strong> com o valor seguinte por publicar</li>

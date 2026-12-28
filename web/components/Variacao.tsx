@@ -36,7 +36,7 @@ export function Variacao({ v, freq, curta = false, semTexto = false, unidade, de
   const valor =
     v.direcao === "estavel" ? "sem alteração"
     : curta || (semTexto && v.unidade === "abs") ? variacaoCurta({ variacao: v, unidade: unidade ?? "" })
-    : `${sinal}${abs ? abs.numero : numero(Math.abs(v.diferenca), v.casas)}${sufixo ? `${sufixo === "%" ? "\u202f" : "\u00a0"}${sufixo}` : ""}`;
+    : `${sinal}${abs ? abs.numero : numero(Math.abs(v.diferenca), v.casas)}${sufixo ? `${sufixo === "%" ? "\u00a0" : "\u00a0"}${sufixo}` : ""}`;
   return (
     <span className={`variacao variacao-${v.juizo ?? "neutra"}`}>
       <span className="variacao-seta" aria-hidden="true">{SETAS[v.direcao]}</span>

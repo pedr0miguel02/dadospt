@@ -41,7 +41,7 @@ const ANO_ATUAL = new Date().getFullYear();
 
 /** O conta-quilómetros: os algarismos em rolos, como num carro. */
 function ContaQuilometros({ valor, casas = 2 }: { valor: number; casas?: number }) {
-  const texto = numero(valor, casas).replace(/\s| /g, "");
+  const texto = numero(valor, casas).replace(/\s| /g, "");
   return (
     <span className="sim-odometro" aria-hidden="true">
       {[...texto].map((ch, k) => (/\d/.test(ch)

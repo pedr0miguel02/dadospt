@@ -128,7 +128,7 @@ export default async function PaginaTema({ params }: Params) {
           <h1>{g.tema.nome}</h1>
           <p className="tema-resumo">{g.tema.resumo}</p>
           <p className="tema-contagem">
-            {(g.itens.length + doINE.length + doEurostat.length + doBP.length + deFontes.length).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")} indicadores
+            {(g.itens.length + doINE.length + doEurostat.length + doBP.length + deFontes.length).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")} indicadores
             {nEuropaSite + doEurostat.length > 0 && <>, {nEuropaSite + doEurostat.length} com comparação europeia</>}.
           </p>
         </header>

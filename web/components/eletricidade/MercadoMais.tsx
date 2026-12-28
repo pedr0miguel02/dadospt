@@ -12,7 +12,7 @@ import { marcasEixo } from "@/lib/desenho";
 import { useLargura } from "@/lib/useLargura";
 import { useVisto } from "@/lib/useVisto";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u202f"), extenso = (d: string) => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+const n0 = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u00a0"), extenso = (d: string) => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
 
 /** As fontes empilhadas ao longo do dia, com a linha do consumo por cima. */
 export function ProducaoDoDia({ d, fonte }: { d: DadosMercado["producao"]; fonte: string }) {

@@ -121,7 +121,7 @@ function linhasDoResultado(res: Element): { rotulo: string; valor: string }[] {
 
 /** Separa "1 166,83 €" em número e unidade. */
 function partir(texto: string): { valor: string; sufixo?: string } {
-  const m = /^([−+-]?[\d\s  .,]*\d)\s*(.*)$/.exec(texto);
+  const m = /^([−+-]?[\d\s  .,]*\d)\s*(.*)$/.exec(texto);
   return m ? { valor: m[1].trim(), sufixo: m[2].trim() || undefined } : { valor: texto };
 }
 

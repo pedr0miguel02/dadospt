@@ -22,7 +22,7 @@ export const FORMACOES: Record<string, Formacao> = {
 };
 /** Os partidos pela ordem do número de deputados eleitos em 2025; a AD só existe nos relatórios de 2025. */
 export const ordemPartidos = (d: Pick<DadosTv, "ordem">, comAD: boolean) => d.ordem.flatMap((p) => (p === "PSD" && comAD ? ["PSD", "AD"] : [p]));
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 1) => `${num(v, c)}\u00a0%`;
 export const horas = (s: number) => { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? `${num(h)}\u00a0h${m ? ` ${m}\u00a0min` : ""}` : `${m}\u00a0min`; };
 

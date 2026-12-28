@@ -62,7 +62,7 @@ function ParSexo({ linhas, total, fmt, unidade, casas, onEscolher }: { linhas: {
       <div className="pdt-parte">
         {([[homem, p, "pdt-h", <Homem key="h" />], [mulher, 100 - p, "pdt-m", <Mulher key="m" />]] as const).map(([l, q, c, icone]) => (
           <button type="button" key={l.cod} className={c} style={{ width: `${Math.max(22, Math.min(78, q))}%` }} onClick={() => onEscolher(l.cod)} data-dica={dica(l)}>
-            {icone}<span><b>{numero(q, 1)} %</b>{l.nome}<small>{fmt(l.v)}</small></span>
+            {icone}<span><b>{numero(q, 1)} %</b>{l.nome}<small>{fmt(l.v)}</small></span>
           </button>
         ))}
       </div>
@@ -109,7 +109,7 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
   // As idades mostram-se todas: cortar a meio escondia os mais velhos
   const limite = /^idade|etário/i.test(f.nome) ? 22 : MAX_LINHAS;
   const mostradas = tudo ? linhas : linhas.slice(0, limite);
-  const fmt = (v: number) => `${numero(v, casas)}${unidade ? (unidade === "%" || unidade === "‰" ? `\u202f${unidade}` : "") : ""}`;
+  const fmt = (v: number) => `${numero(v, casas)}${unidade ? (unidade === "%" || unidade === "‰" ? `\u00a0${unidade}` : "") : ""}`;
   const sexo = /^sexo$/i.test(f.nome) && linhas.length === 2;
 
   return (

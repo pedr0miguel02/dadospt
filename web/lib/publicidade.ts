@@ -11,7 +11,7 @@ export interface DadosPublicidade { fonte: string; pagina: string; atualizado: s
 
 export const MEIOS: TipoMeio[] = ["televisao", "imprensa", "radio", "digital", "outros"];
 export const NOME_MEIO: Record<TipoMeio, string> = { televisao: "Televisão", imprensa: "Imprensa", radio: "Rádio", digital: "Meios digitais", outros: "Outros" };
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 export const curto = (v: number) => (v >= 999500 ? `${num(v / 1e6, 2)}\u00a0M€` : v >= 9950 ? `${num(v / 1000)}\u00a0mil\u00a0€` : `${num(v)}\u00a0€`);
 export const extenso = (v: number) => (v >= 1e6 ? `${num(v / 1e6, 1)} milhões de euros` : `${num(v)} euros`);

@@ -29,6 +29,13 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Ecrã**: comandos do mapa do tempo ilegíveis no telemóvel (o fundo escuro era anulado por uma regra mais específica), anos sobrepostos no eixo das séries muito longas (`lib/eixos.ts`), mapa por região nos indicadores do Eurostat, modo escuro
   do glossário, dos nomes e dos blocos, e contraste mínimo de 4,5 em todos os textos encontrados pelo axe-core em mais de duzentas páginas (claro e escuro, telemóvel e computador).
 - **Texto**: títulos e descrições para os motores de busca, principais resultados, privacidade (localização), fontes, perguntas frequentes e declaração de acessibilidade.
+- **Assembleia da República**: desde 26 de dezembro o ficheiro de iniciativas só traz a 2.ª sessão legislativa (344 das 2508), e a página perdeu as anteriores durante dois dias. `parlamento.juntar_anteriores` guarda as que o
+  ficheiro deixou de trazer (`anteriores` em `legislatura.json`), o mesmo nos decretos do Presidente (`juntar_decretos`), e uma nota nas páginas (`AvisoParagem.tsx`) diz até que dia essas iniciativas estão atualizadas.
+- **Vigia de listas que encolhem** (`encolhimentos.py`): no fim de cada recolha compara o número de registos de cada lista com o que está guardado; as que perdem registos aparecem oito dias no «Resumo das falhas».
+- **Concelhos**: os códigos 0000 e 9999 do INE contavam como concelhos nas posições (`mapas.py`), e os valores de um concelho com mais de 12 a 36 meses de atraso saem da página (`periodoAtual` em `lib/territorio.ts`).
+- **Números**: os milhares têm sempre espaço, também nos números de quatro algarismos (`useGrouping: "always"`), e o espaço é o normal (U+00A0): o espaço fino do tipo de letra mede 0,11 em e desaparecia nos números grandes.
+  A diferença entre duas percentagens diz-se sempre em pontos percentuais.
+- **Campos**: `--campo`, `--campo-linha` e `--seta-de-campo` em `globals.css`: os campos de escrever e de escolher têm fundo ou linha visível em qualquer painel e a mesma seta em todas as páginas.
 
 ## 27 de dezembro de 2026: revisão da segurança, dos termos e do contraste
 

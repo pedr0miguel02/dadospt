@@ -5,7 +5,7 @@ export type Operacao = "compras" | "levantamentos" | "transferencias" | "imediat
 /** Em cada mês: q, milhares de operações; v, milhões de euros. */
 export interface DadosPagamentos { lido: string; fonte: string; url: string; meses: string[]; operacoes: Record<Operacao, { q: (number | null)[]; v: (number | null)[] }>; cartoes: { anos: number[]; total: number[]; debito: number[]; credito: number[] } }
 
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: "always" }).replace(/\u00a0| /g, "\u00a0");
 export const eur = (v: number, c = 2) => `${num(v, c)}\u00a0€`;
 export const pct = (v: number, c = 1) => `${v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c })}\u00a0%`;
 export const nomeMes = (m: string) => `${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}`;

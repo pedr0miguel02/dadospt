@@ -20,7 +20,7 @@ const eur = (v: number) => (Math.abs(v) >= 999_995_000
   : Math.abs(v) >= 999_950
     ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })} M€`
     : Math.abs(v) >= 1e3
-      ? `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`
+      ? `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} mil €`
       : `${Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" })} €`);
 const pct = (v: number, t: number) => {
   const p = (v / t) * 100;

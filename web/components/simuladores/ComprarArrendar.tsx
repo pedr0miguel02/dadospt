@@ -15,7 +15,7 @@ import { CampoValor } from "./CampoValor";
 import { PartilharResultado, useImagemSimulador } from "./PartilharResultado";
 import { ComoLer } from "@/components/Info";
 
-const euros = (v: number) => `${numero(v, 0)}\u202f€`;
+const euros = (v: number) => `${numero(v, 0)}\u00a0€`;
 const HORIZONTE = 40;
 
 function Deslizador({ id, rotulo, valor, onMudar, min, max, passo = 1, texto, ajuda }: { id: string; rotulo: string; valor: number; onMudar: (v: number) => void; min: number; max: number; passo?: number; texto: string; ajuda?: React.ReactNode }) {

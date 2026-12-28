@@ -12,7 +12,7 @@ import { Info } from "../Info";
 
 /** Lê um número escrito à portuguesa; devolve null se não for um número válido e não negativo. */
 export function lerNumero(texto: string): number | null {
-  let s = texto.replace(/[\s  €]/g, "");
+  let s = texto.replace(/[\s  €]/g, "");
   if (!s) return null;
   // Escudos: o cifrão faz de vírgula (1.000$50)
   if (/^\d[\d.]*\$\d{0,2}$/.test(s)) s = s.replace("$", ",");

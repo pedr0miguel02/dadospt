@@ -61,7 +61,7 @@ export default function Acessibilidade() {
             <li>O texto acompanha o zoom do navegador e as páginas adaptam-{"⁠"}se a ecrãs pequenos.</li>
             <li>Os mapas que se aproximam e se arrastam têm botões para aproximar, afastar e ver o mapa todo: o gesto com dois dedos e o arrastar nunca são a única forma. Com o foco nesses botões, as teclas +, − e 0 e as setas também aproximam, afastam, repõem e deslocam o mapa.</li>
             <li>As animações são reduzidas ao mínimo quando o sistema está configurado para reduzir o movimento.</li>
-            <li>Os números usam o formato português (vírgula decimal e espaço fino entre milhares) e as datas são escritas por extenso.</li>
+            <li>Os números usam o formato português (vírgula decimal e espaço entre os milhares) e as datas são escritas por extenso.</li>
             <li>As páginas novas e as que mudam são verificadas com a ferramenta automática axe-core, em computador e em telemóvel, antes de serem publicadas.</li>
           </ul>
         </section>

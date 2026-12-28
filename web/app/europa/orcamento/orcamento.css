@@ -20,5 +20,5 @@
 @media (prefers-reduced-motion: no-preference) { .oue-corrente { animation: oue-corre 1.7s linear infinite; } }
 @keyframes oue-corre { from { stroke-dashoffset: 34.1; } to { stroke-dashoffset: 0; } }
 @media (max-width: 1000px) { .oue-corpo { grid-template-columns: minmax(0, 1fr); } .oue-lado-pais { position: static; } }
-@media (max-width: 640px) { .oue-corda { --corda: 22%; } .oue-eixo { font-size: 17px; } .oue-recebe, .oue-paga { stroke-width: 4.4; } .oue-fitas { display: none; } .oue-listas { display: block; } .oue-corda button { font-size: 0.84rem; } .oue-numero { font-size: 0.8rem; } }
+@media (max-width: 640px) { .oue-corda { --corda: 20%; } .oue-eixo { font-size: 17px; } .oue-recebe, .oue-paga { stroke-width: 4.4; } .oue-fitas { display: none; } .oue-listas { display: block; } .oue-corda button { font-size: 0.84rem; } .oue-numero { font-size: 0.8rem; } }
 @media (prefers-reduced-motion: reduce) { .oue-corda li, .oue-fio, .oue-bandeira, .oue-numero { transition: none; } }

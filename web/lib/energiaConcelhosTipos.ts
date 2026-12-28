@@ -24,7 +24,7 @@ export const PT = "PT", FONTE_EREDES = "E‑REDES, Portal de Dados Abertos";
 export const MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 export const LETRA_MES = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 /** «2023-01» mais i meses, por extenso ou curto. */
 export const mesMais = (de: string, i: number) => { const t = +de.slice(0, 4) * 12 + +de.slice(5) - 1 + i; return [Math.floor(t / 12), t % 12] as const; };
 export const mesLongo = (de: string, i: number) => { const [a, m] = mesMais(de, i); return `${MES[m]} de ${a}`; };

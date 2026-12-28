@@ -6,7 +6,7 @@ import { Homem, Mulher } from "@/components/Pictogramas";
 import type { PerfilDeputados } from "@/lib/parlamento";
 import { GrupoChip } from "@/components/parlamento/SimboloGrupo";
 
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0");
 const pct = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)}\u00a0%`;
 
 function Pessoas({ F, M }: { F: number; M: number }) {

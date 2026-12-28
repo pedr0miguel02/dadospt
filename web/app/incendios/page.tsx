@@ -32,7 +32,7 @@ const NORTE_SUL = ["Viana do Castelo", "Braga", "Vila Real", "Bragança", "Porto
   "Leiria", "Santarém", "Portalegre", "Lisboa", "Setúbal", "Évora", "Beja", "Faro"];
 // Escalões da área ardida num distrito num ano (hectares)
 const ESCALOES = [100, 1000, 5000, 20000, 50000];
-const ROTULOS_ESCALOES = ["Menos de 100 ha", "100 a 1 000 ha", "1 000 a 5 000 ha", "5 000 a 20 000 ha", "20 000 a 50 000 ha", "50 000 ha ou mais"];
+const ROTULOS_ESCALOES = ["Menos de 100 ha", "100 a 1 000 ha", "1 000 a 5 000 ha", "5 000 a 20 000 ha", "20 000 a 50 000 ha", "50 000 ha ou mais"];
 const escalao = (ha: number) => ESCALOES.filter((e) => ha >= e).length;
 
 const L = 1000;

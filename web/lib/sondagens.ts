@@ -31,7 +31,7 @@ export const CURTO: Record<Sigla, string> = { AD: "AD", CH: "CH", PS: "PS", IL: 
 /** A margem de um valor num inquérito a n pessoas (95 %), pela fórmula da amostra aleatória simples: a mesma da margem máxima, que corresponde a um valor de 50 %. */
 export const margem = (v: number, n: number) => 1.96 * Math.sqrt((v * (100 - v)) / n);
 
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 /** Com as casas decimais da fonte: 29 fica 29 e 29,4 fica 29,4. */
 export const comoNaFonte = (v: number, casas: number) => num(v, casas);
 /** Quantas casas decimais usa a empresa nesta sondagem. */

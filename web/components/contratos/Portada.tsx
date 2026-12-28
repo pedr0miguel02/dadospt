@@ -16,7 +16,7 @@ import "./portada.css";
 import { porExtenso } from "@/lib/euros";
 
 const NB = "\u00a0";
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0");
 const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })}${NB}%`;
 /** O número e a unidade à parte: [«15,9», «mil milhões de euros»]. */
 const partes = (v: number): [string, string] => (v >= 1e9 ? [(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 }), "mil milhões de euros"] : [(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 1e8 ? 1 : 0 }), "milhões de euros"]);

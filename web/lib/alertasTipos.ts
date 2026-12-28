@@ -46,6 +46,6 @@ export const CLASSES_ALERTA: Record<string, { nome: string; oque: string }> = {
 };
 export const RISCOS_ALERTA: Record<string, string> = { grave: "risco grave", "potencialmente grave": "risco potencialmente grave", potencial: "risco potencial", "nao grave": "risco não grave", nenhum: "sem risco" };
 export const PAPEIS_ALERTA = [{ v: 1, nome: "Distribuídos em Portugal", curto: "Em Portugal" }, { v: 2, nome: "De origem portuguesa", curto: "Origem portuguesa" }, { v: 4, nome: "Comunicados por Portugal", curto: "Comunicados" }];
-export const num = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u00a0");
 export function contar<T extends string>(l: Notificacao[], chaves: (n: Notificacao) => T[]): [T, number][] { const m = new Map<T, number>(); for (const n of l) for (const k of chaves(n)) m.set(k, (m.get(k) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); }
 export const enderecoAlerta = (id: number) => `https://webgate.ec.europa.eu/rasff-window/screen/notification/${id}`;

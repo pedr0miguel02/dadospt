@@ -17,7 +17,7 @@ import { SALARIO_MINIMO, subsidioDesemprego } from "@/lib/trabalhoCalc";
 import "./contasSalario.css";
 
 const PARTE_FINANCIADA = 0.9, ANOS = 35;
-const eur = (v: number) => `${numero(v, 0)}\u202f€`;
+const eur = (v: number) => `${numero(v, 0)}\u00a0€`;
 type Degrau = { id: string; nome: string; nota?: string; valor: number; de: number; ate: number; tipo: "total" | "sai" | "meu" | "sobra"; href?: string };
 
 export function ContasSalario({ perfil, taxa, mesTaxa, imt, selo }: { perfil: Perfil; taxa: number; mesTaxa: string; imt: TaxasIMT; selo: TaxasSelo }) {

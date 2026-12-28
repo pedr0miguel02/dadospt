@@ -23,7 +23,7 @@ export const RESPOSTAS: Record<Resposta, Texto> = {
   noite: { nome: "Centro de noite", plural: "Centros de noite", em: "em centro de noite", quem: "pessoas idosas", inscritos: "pessoas inscritas", uma: "centro", umas: "centros", oque: "Apenas durante a noite" },
 };
 export const PRINCIPAIS: Principal[] = ["creche", "lar", "casa", "dia"];
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 
 /** De 100 pessoas da idade certa: quantas ocupam um lugar, quantos lugares sobram e quantas ficam sem lugar. */

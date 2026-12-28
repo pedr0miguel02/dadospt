@@ -281,7 +281,7 @@ export default function Infograficos() {
                   const xp = (v: number) => (hi === lo ? 50 : ((v - lo) / (hi - lo)) * 100);
                   const fmt = (v: number) => {
                     const p = partesDoValor(v, e.unidade, e.casas);
-                    return `${p.numero}${p.sufixo === "%" ? " %" : p.sufixo ? ` ${p.sufixo}` : ""}`;
+                    return `${p.numero}${p.sufixo === "%" ? " %" : p.sufixo ? ` ${p.sufixo}` : ""}`;
                   };
                   return (
                     <li key={e.slug} style={{ "--j": j } as React.CSSProperties}>

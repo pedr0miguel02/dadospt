@@ -4,7 +4,7 @@ export interface DadosTurismo {
   meses: string[]; mensal: Record<string, (number | null)[]>; mesesPais: string[]; residentes: number[]; estrangeiros: number[];
   viagens: { anos: number[]; dentro: number[]; fora: number[]; destinos: Record<string, (number | null)[]> };
 }
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 /** Milhões ou milhares, por extenso. */
 export const grande = (v: number) => (v >= 1e6 ? `${num(v / 1e6, v >= 1e7 ? 0 : 1)} milhões` : v >= 1e4 ? `${num(v / 1e3)} mil` : num(v));

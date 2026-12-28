@@ -6,7 +6,7 @@ export interface DadosJogo {
   modalidades: { trimestre: string; partes: [string, number][] }; jogos: { trimestre: string; partes: [string, number][] };
   idades: { trimestre: string; grupos: string[]; novas: number[]; todas: number[] }; relatorios: string[];
 }
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 export const eur = (v: number, c = 0) => `${num(v, c)}\u00a0€`;
 /** «2.º trimestre de 2026»; curto: «2.º T 26». */

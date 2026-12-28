@@ -1,11 +1,11 @@
 /**
- * Números e unidades em português de Portugal: vírgula decimal, espaço fino nos
+ * Números e unidades em português de Portugal: vírgula decimal, espaço nos
  * milhares, espaço antes de %, sinal de menos verdadeiro. Corre no servidor e no browser.
  */
 import type { TipoValor } from "./tipos";
 
 const MENOS = "−";
-const ESPACO_FINO = " ";
+const ESPACO = " ";
 
 /** Casas decimais por omissão, quando o catálogo não as fixa. */
 export function casasPadrao(unidade: string, tipo: TipoValor, casasCatalogo?: number | null): number {
@@ -27,7 +27,7 @@ export function numero(valor: number, casas = 1): string {
     useGrouping: "always",
   })
     .format(Math.abs(valor))
-    .replace(/ |\s/g, ESPACO_FINO);
+    .replace(/ |\s/g, ESPACO);
   return (Number(valor.toFixed(casas)) < 0 ? MENOS : "") + texto;
 }
 
@@ -110,7 +110,7 @@ export function valorComUnidade(valor: number, unidade: string, casas: number): 
   if (unidade.startsWith("pontos (")) return `${numero(valor, casas)} pontos`;
   const p = partesDoValor(valor, unidade, casas);
   if (!p.sufixo) return p.numero;
-  if (p.sufixo === "%") return `${p.numero}${ESPACO_FINO}%`;
+  if (p.sufixo === "%") return `${p.numero}${ESPACO}%`;
   return `${p.numero} ${p.sufixo}`;
 }
 
@@ -136,7 +136,7 @@ export function rotuloEixo(valor: number, unidade: string, passo: number): strin
     return passo >= 1e5 ? `${numero(valor / 1e6, passo >= 1e6 ? 0 : passo % 1e5 ? 2 : 1)} mil M` : `${numero(valor, casas)} mil`;
   }
   const n = numero(valor, casas);
-  if (unidade === "%" || unidade.startsWith("% ")) return `${n}${ESPACO_FINO}%`;
+  if (unidade === "%" || unidade.startsWith("% ")) return `${n}${ESPACO}%`;
   // Unidade monetária no eixo, como no "%": "35 000 € PPC", "1 000 €".
   if (unidade.startsWith("€ PPC")) return `${n} € PPC`;
   if (unidade === "euros" || unidade.startsWith("euros por ") || unidade.startsWith("€ por ")) return `${n} €`;

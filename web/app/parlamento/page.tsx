@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/parlamento" },
 };
 
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 const dataExtensa = (iso: string) => {
   const [a, m, d] = iso.split("-").map(Number);
   return `${d} de ${MESES[m - 1]} de ${a}`;
@@ -540,8 +540,8 @@ export default function Parlamento() {
           <section className="parlamento-seccao" aria-labelledby="p-peticoes">
             <TituloSeccao id="p-peticoes">
               Petições
-              <Info sobre="as petições"><Ler>A barra agrupa as petições pelo número de assinaturas, que determina onde são discutidas. Na lista, quanto maior o círculo, mais assinaturas.</Ler>Qualquer pessoa pode apresentar uma petição à Assembleia. Pela lei do direito de petição, as que têm mais de 7500 assinaturas
-                são debatidas no plenário e as que têm entre 2501 e 7500 são debatidas na comissão.
+              <Info sobre="as petições"><Ler>A barra agrupa as petições pelo número de assinaturas, que determina onde são discutidas. Na lista, quanto maior o círculo, mais assinaturas.</Ler>Qualquer pessoa pode apresentar uma petição à Assembleia. Pela lei do direito de petição, as que têm mais de 7&nbsp;500 assinaturas
+                são debatidas no plenário e as que têm entre 2&nbsp;501 e 7&nbsp;500 são debatidas na comissão.
               </Info>
             </TituloSeccao>
             <Peticoes e={escrutinio.peticoes} />

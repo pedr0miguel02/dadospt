@@ -13,7 +13,7 @@ import { useVisto } from "@/lib/useVisto";
 import "./mais.css";
 
 const COR: Record<NivelEscola, string> = { b1: "#eda100", b2: "#e34948", b3: "#4a3aa7", sc: "#2a78d6", sp: "#1baf7a" };
-const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u202f"), alunos = (v: number) => `${n0(v)} ${v === 1 ? "aluno" : "alunos"}`;
+const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\u00a0| /g, "\u00a0"), alunos = (v: number) => `${n0(v)} ${v === 1 ? "aluno" : "alunos"}`;
 
 function Fatias({ e }: { e: EscolaDesenho }) {
   const t = e.n.reduce((a, [, v]) => a + (v ?? 0), 0); if (!t) return <circle r={e.r} className="mco-sem" />;

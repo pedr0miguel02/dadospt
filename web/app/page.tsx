@@ -58,7 +58,7 @@ export default async function Inicio() {
       <Abertura itens={principais.map((r) => ({ slug: r.slug, nome: NOME_CURTO[r.slug] ?? r.nome, serie: r.serie }))} />
       <div className="inicio-procura">
         <CaixaProcura />
-        <p>{total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")} indicadores oficiais sobre Portugal, {comEuropa} com comparação europeia.</p>
+        <p>{total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")} indicadores oficiais sobre Portugal, {comEuropa} com comparação europeia.</p>
         {cartao && <PartilharPagina cartao={cartao} />}
       </div>
 

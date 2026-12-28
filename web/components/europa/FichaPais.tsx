@@ -10,7 +10,7 @@ import { MAPAS_PAISES, PORTUGAL_CAIXA, PORTUGAL_ESCALA } from "@/lib/mapasPaises
 import type { PaisUE } from "@/lib/paisesUE";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** Os 720 lugares do Parlamento Europeu em 12 filas de meio círculo; os do país, juntos, a meio. */

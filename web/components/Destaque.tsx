@@ -84,7 +84,7 @@ function comparacaoParaImagem(v: VariacaoValor, rotulo: string, periodo: string,
   const abs = v.unidade === "abs" && unidade ? partesDoValor(Math.abs(v.diferenca), unidade, v.casas) : null;
   const suf = v.unidade === "pp" ? palavraPontos(unidade) : v.unidade === "%" ? "%" : abs ? unidadeCurta(abs.sufixo) : unidade ? unidadeCurta(unidade) : "";
   const sinal = v.direcao === "sobe" ? "+" : v.direcao === "desce" ? "−" : "";
-  const texto = v.direcao === "estavel" ? "sem alteração" : `${sinal}${abs ? abs.numero : numero(Math.abs(v.diferenca), v.casas)}${suf ? `${suf === "%" ? "\u202f" : "\u00a0"}${suf}` : ""}`;
+  const texto = v.direcao === "estavel" ? "sem alteração" : `${sinal}${abs ? abs.numero : numero(Math.abs(v.diferenca), v.casas)}${suf ? `${suf === "%" ? "\u00a0" : "\u00a0"}${suf}` : ""}`;
   const juizo = v.juizo === "melhorou" ? "melhorou" : v.juizo === "piorou" ? "piorou" : v.juizo === "estavel" ? "estável" : null;
   return {
     rotulo, periodo, valor, variacao: texto,

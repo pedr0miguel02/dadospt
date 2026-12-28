@@ -13,7 +13,7 @@ export const mesLongo = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1]} de $
 export const mesNome = (n: number) => MESES[n - 1];
 /** «2026-09» → «set. 2026». */
 export const mesCurto = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1].slice(0, 3)}. ${m.slice(0, 4)}`;
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 export const nomeULS = (h: HospitalEspera) => (h.ipo || h.n.startsWith("Hospital") ? h.n : `ULS ${DE[h.n] ?? "de"} ${h.n}`);
 const DE: Record<string, string> = { Algarve: "do", "Alto Ave": "do", "Entre Douro e Vouga": "de", Arrábida: "da", "Estuário do Tejo": "do", "Alto Minho": "do", "Alentejo Central": "do", Lezíria: "da", "Tâmega e Sousa": "do", "Médio Tejo": "do", "Médio Ave": "do", Oeste: "do", "Arco Ribeirinho": "do", "Baixo Mondego": "do", "Litoral Alentejano": "do", "Baixo Alentejo": "do", "Alto Alentejo": "do", Nordeste: "do", "Cova da Beira": "da", Guarda: "da", "Póvoa de Varzim/Vila do Conde": "da" };

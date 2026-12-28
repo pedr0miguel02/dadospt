@@ -50,7 +50,7 @@ export default function PaginaMar() {
         </header>
         <Fundo d={m} />
         <Mergulho d={m} marcos={marcos} />
-        <Cardume anos={p.anosEsp} especies={p.especies} />
+        <Cardume anos={p.anosEsp} especies={p.especies} totais={p.anosEsp.map((a) => { const i = p.anos.indexOf(a); return p.total.continente[i] + p.total.acores[i] + p.total.madeira[i]; })} />
         <Banca anos={p.anosEsp} especies={p.especies} />
         <Portos portos={p.portos} anos={p.anosPortos} especies={p.especies} portugal={m.portugal} />
         <Zonas zonas={p.zonas} anos={p.anosZonas} globo={m.globo} />

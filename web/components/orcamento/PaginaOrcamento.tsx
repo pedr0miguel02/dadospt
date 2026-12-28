@@ -19,7 +19,7 @@ import { GrupoChip, SIMBOLO_GP, SimboloGrupo } from "@/components/parlamento/Sim
 import { cartaoOrcamento } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0");
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
 const dataExtensa = (iso: string) => {
   const [a, m, d] = iso.split("-").map(Number);

@@ -6,7 +6,7 @@ export interface DadosLixo {
   anos: number[]; /** Milhares de toneladas: aterro, queima com energia, reciclagem de materiais, compostagem e digestão. */ destino: number[][];
   paises: Record<string, { a: number; kg: number; d: number[] }>; embalagens: { anos: number[]; pt: Record<string, (number | null)[]>; ue: Record<string, (number | null)[]> };
 }
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 export const CONTENTORES = [{ n: "Papel e cartão", cor: "#1764f2" }, { n: "Vidro", cor: "#0e9384" }, { n: "Embalagens", cor: "#ffc72e" }, { n: "Restos de comida e jardins", cor: "#9a5b2e" }, { n: "Volumosos e outros", cor: "#f2593d" }];
 export const COMUM = { n: "Lixo indiferenciado", cor: "#33415e" };

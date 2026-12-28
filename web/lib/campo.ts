@@ -6,7 +6,7 @@ export interface DadosCampo {
   atualizado: string; mesa: Record<string, SerieMesa>; calorias: { anos: number[]; grupos: (number | null)[][]; total: number[] }; culturas: { ano: number; regioes: string[]; lista: Cultura[] };
   vinho: { anos: number[]; concelhos: Record<string, number[]>; pais: number[]; tipos: { tinto: number; branco: number; licoroso: number } }; azeite: { anos: number[]; pais: (number | null)[]; regioes: Record<string, number> }; comercio: { anos: number[]; produtos: Produto[] };
 }
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 /** Os pratos da mesa, pela ordem em que se sentam. `de`: «do trigo», «da batata»; `un`: a unidade do consumo por pessoa. */
 export const PRATOS: { k: string; n: string; de: string; un?: string }[] = [

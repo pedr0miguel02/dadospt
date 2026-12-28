@@ -20,7 +20,7 @@ const classe = (p: number) => CLASSES.findIndex((c) => p < c.ate);
 
 const eurosCurto = (v: number) => (v >= 1e9
   ? `${(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 })} mil M€`
-  : `${Math.round(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} M€`);
+  : `${Math.round(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ")} M€`);
 const pct = (p: number) => `${Math.round(p * 100)} %`;
 
 /** Uma disposição para um tamanho de ecrã: W×H em unidades e a largura aproximada em píxeis. */

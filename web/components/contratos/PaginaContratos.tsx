@@ -26,7 +26,7 @@ import { porExtenso } from "@/lib/euros";
 const FAMILIAS: [number, string][] = [[3, "44 45 43 51 71 70 50"], [2, "33 85 38"], [4, "30 48 72 32 64 31"], [1, "79 75 66 80 73 92 98 35"], [5, "09 65 90 41 76 77 14 24"], [6, "34 60 63 15 55 03 16 18 19 22 37 39 42"]];
 const DIVISOES_COR = Object.entries(DIVISOES).map(([chave, nome]) => ({ chave, nome, cor: FAMILIAS.find(([, c]) => c.includes(chave))?.[0] ?? 0 }));
 
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0");
 const pct = (a: number, b: number) => (b > 0 ? (a / b) * 100 : 0);
 /** As cores dos quatro grupos de procedimentos, pela ordem de GRUPOS_PROCEDIMENTO. */
 const CORES_CEM: CorMosaico[] = ["azul", "amarelo", "verde", "cinza"];

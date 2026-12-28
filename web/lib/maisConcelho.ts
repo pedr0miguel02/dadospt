@@ -63,7 +63,7 @@ export function crechesDoConcelho(codigo: string) {
 }
 
 export interface Cartao { tema: string; nome: string; valor: string; unidade: string; texto: string; href: string; fonte: string }
-const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 }).replace(/\u00a0| /g, "\u202f"), lista = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} e ${l.at(-1)}`);
+const n0 = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 }).replace(/\u00a0| /g, "\u00a0"), lista = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} e ${l.at(-1)}`);
 /** Um valor de cada tema que tem dados do concelho. Sem valor na fonte, o cartão não aparece. */
 export function outrosDados(codigo: string): Cartao[] {
   const out: Cartao[] = [], al = dadosAlojamento(), a = al?.concelhos[codigo], comb = dadosCombustiveis(), areas = dadosAreas(), pr = dadosPraias(), m = dadosMedia();

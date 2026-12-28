@@ -85,7 +85,7 @@ export function Rodape({ atualizado, total }: { atualizado: string | null; total
         <div className="rodape-sobre">
           <Logotipo classe="logo-rodape" />
           <p>
-            {total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f")} indicadores sobre a economia, as finanças públicas e a sociedade portuguesa, recolhidos e validados
+            {total.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")} indicadores sobre a economia, as finanças públicas e a sociedade portuguesa, recolhidos e validados
             automaticamente a partir das fontes oficiais. Sem estimativas próprias.
           </p>
           {atualizado && <p className="rodape-data">Última verificação das fontes: {dataCurta(atualizado)}.</p>}

@@ -9,7 +9,7 @@ export interface DadosEstradas {
   /** Cada dia: [data, acidentes, mortos, feridos graves, feridos leves]. */ diario: { lido: string; ate: string; dias: [string, number, number, number, number][]; acumulado: Record<"Ac" | "VM" | "FG" | "FL", number[]> };
   europa: { anos: number[]; v: Record<string, (number | null)[]> };
 }
-export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u202f");
+export const num = (v: number, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c }).replace(/\u00a0| /g, "\u00a0");
 export const pct = (v: number, c = 0) => `${num(v, c)}\u00a0%`;
 /** As maneiras de arrumar as pessoas que morreram, com nomes curtos e pela ordem em que aparecem. */
 export const GRUPOS: { k: "cat" | "idade" | "via" | "nat"; n: string; curto: string; nomes: string[] }[] = [

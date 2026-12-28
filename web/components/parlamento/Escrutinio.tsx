@@ -5,7 +5,7 @@
 import type { Escrutinio } from "@/lib/parlamento";
 import { SimboloGrupo } from "@/components/parlamento/SimboloGrupo";
 
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u202f");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0");
 const pctTxt = (a: number, b: number) => `${Math.round((a / Math.max(b, 1)) * 100)}\u00a0%`;
 
 const PARTES = [
@@ -67,9 +67,9 @@ export function PerguntasAoGoverno({ e, grupos }: { e: Escrutinio["perguntas"]; 
 
 export function Peticoes({ e }: { e: Escrutinio["peticoes"] }) {
   const bandas = [
-    { chave: "ate", n: e.bandas.ate_1000 + e.bandas.ate_2500, rotulo: "Até 2500 assinaturas", nota: "apreciadas na comissão" },
-    { chave: "comissao", n: e.bandas.ate_7500, rotulo: "De 2501 a 7500", nota: "com debate na comissão" },
-    { chave: "plenario", n: e.bandas.mais_7500, rotulo: "Mais de 7500", nota: "com debate no plenário" },
+    { chave: "ate", n: e.bandas.ate_1000 + e.bandas.ate_2500, rotulo: "Até 2 500 assinaturas", nota: "apreciadas na comissão" },
+    { chave: "comissao", n: e.bandas.ate_7500, rotulo: "De 2 501 a 7 500", nota: "com debate na comissão" },
+    { chave: "plenario", n: e.bandas.mais_7500, rotulo: "Mais de 7 500", nota: "com debate no plenário" },
   ];
   const max = Math.max(...e.mais_assinadas.map((p) => p.assinaturas), 1);
   return (

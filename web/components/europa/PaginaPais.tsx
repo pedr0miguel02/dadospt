@@ -20,7 +20,7 @@ import { cartaoPaisUE } from "@/lib/cartoes/mundo";
 import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
+const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, " ");
 
 /** Um anel com a parte dos indicadores em que o país está melhor do que a média da UE. */
 function Anel({ parte, total }: { parte: number; total: number }) {

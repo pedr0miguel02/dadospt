@@ -15,10 +15,10 @@ const VALE = 500;
 interface Nada { e: number; i: number; x: number; y: number; alvoX: number; alvoY: number; fase: number; morre: boolean; op: number; l: number }
 const conta = (t: number) => Math.round(t / VALE);
 
-export function Cardume({ anos, especies }: { anos: number[]; especies: Especie[] }) {
+/** Os totais são os que o INE publica: a soma das espécies pode diferir uma tonelada, por serem valores arredondados. */
+export function Cardume({ anos, especies, totais }: { anos: number[]; especies: Especie[]; totais: number[] }) {
   const [k, setK] = useState(anos.length - 1), [sel, setSel] = useState<string | null>(null), [todas, setTodas] = useState(false), [ref, L] = useLargura<HTMLDivElement>(1200), tela = useRef<HTMLCanvasElement>(null), [dica, setDica] = useState<{ x: number; y: number; e: number } | null>(null);
   const estreito = L < 700, passoX = estreito ? 44 : 62, passoY = estreito ? 25 : 34, W = estreito ? 46 : 62, porLinha = Math.max(4, Math.floor(L / passoX));
-  const totais = useMemo(() => anos.map((_, i) => especies.reduce((s, e) => s + (e.t[i] ?? 0), 0)), [anos, especies]);
   const H = useMemo(() => Math.ceil(Math.max(...anos.map((_, i) => especies.reduce((s, e) => s + conta(e.t[i] ?? 0), 0))) / porLinha) * passoY + 26, [anos, especies, porLinha, passoY]);
   const nada = useRef<Nada[]>([]), estado = useRef({ sel }); estado.current.sel = sel;
   const ordem = useMemo(() => especies.map((e, i) => ({ e, i })).sort((a, b) => (b.e.t[k] ?? 0) - (a.e.t[k] ?? 0)), [especies, k]);

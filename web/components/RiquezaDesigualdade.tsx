@@ -23,7 +23,7 @@ import { TituloSeccao } from "@/components/TituloSeccao";
 /** Tempo de cada ano na animação (as bandeiras deslizam durante a maior parte dele). */
 const PASSO_MS = 1200;
 
-const ESPACO_FINO = " ";
+const ESPACO_FINO = " ";
 const pib = (v: number) => `${numero(v, 0)} € PPC`;
 const pct = (v: number) => `${numero(v, 1)}${ESPACO_FINO}%`;
 
