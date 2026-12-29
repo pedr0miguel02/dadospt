@@ -103,7 +103,8 @@ def enderecos_fechados() -> None:
         estado, _, _ = pedir(SITE + c)
         exigir(estado in (400, 403, 404), f"{c} responde {estado}: não devia estar publicado")
     recusados = ("/fonte/ine/metadados?varcd=abc", "/fonte/ine/valores?varcd=0008273&lang=PT&url=https://example.com",
-                 "/fonte/estacoes.json?x=1", "/fonte/tempo/README.md", "/fonte/tempo/indice.json?x=1")
+                 "/fonte/estacoes.json?x=1", "/fonte/tempo/README.md", "/fonte/tempo/indice.json?x=1",
+                 "/fonte/veiculos/xx.json", "/fonte/veiculos/lx.json?x=1", "/fonte/horarios.bin?x=1", "/fonte/avisos.json?x=1")
     for c in recusados:
         estado, _, _ = pedir(SITE + c)
         exigir(estado in (400, 403, 404, 429), f"{c} devia ser recusado e respondeu {estado}")

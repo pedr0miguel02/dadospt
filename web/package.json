@@ -3,11 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/indice-propostas.mjs && node scripts/depois-da-compilacao.mjs",
+    "dev": "node scripts/mapa-base.mjs && next dev",
+    "build": "node scripts/mapa-base.mjs && next build && node scripts/indice-propostas.mjs && node scripts/depois-da-compilacao.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test testes/api.test.mjs testes/procura.test.mjs testes/listas.test.mjs testes/luz.test.mjs testes/fichas.test.mjs testes/alertas.test.mjs testes/unidades.test.mjs testes/formato.test.mjs testes/movimento.test.mjs testes/medalhas.test.mjs testes/comunicacao-social.test.mjs testes/endereco.test.mjs testes/transportes.test.mjs testes/eixos.test.mjs testes/recarregar.test.mjs testes/ritmo-ine.test.mjs testes/territorio.test.mjs"
+    "test": "node --test testes/api.test.mjs testes/procura.test.mjs testes/listas.test.mjs testes/luz.test.mjs testes/fichas.test.mjs testes/alertas.test.mjs testes/unidades.test.mjs testes/formato.test.mjs testes/movimento.test.mjs testes/medalhas.test.mjs testes/comunicacao-social.test.mjs testes/endereco.test.mjs testes/transportes.test.mjs testes/eixos.test.mjs testes/recarregar.test.mjs testes/ritmo-ine.test.mjs testes/territorio.test.mjs testes/em-movimento.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",
@@ -17,10 +17,12 @@
     "d3-interpolate": "^3.0.1",
     "d3-scale": "^4.0.2",
     "d3-shape": "^3.2.0",
+    "maplibre-gl": "5.24.2",
     "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "server-only": "^0.0.1",
+    "three": "0.170.0",
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {

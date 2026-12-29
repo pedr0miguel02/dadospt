@@ -42,7 +42,7 @@ export default function PaginaTransportes() {
         <header className="tema-cabeca">
           <IconeTema tema="transportes" tamanho={72} classe="tema-icone" />
           <h1>Mapa dos transportes</h1>
-          <p className="tema-resumo">Comboios, metro, autoestradas, itinerários, estradas nacionais, portagens e aeroportos de todo o país, com os comboios em circulação a cada hora, segundo o horário.</p>
+          <p className="tema-resumo">Comboios, metro, autoestradas, itinerários, estradas nacionais, portagens e aeroportos de todo o país, com os comboios em circulação a cada hora, segundo o horário. A posição dos autocarros, do metro e dos barcos em direto está em <Link href="/em-movimento">Em movimento</Link>.</p>
         </header>
         <Redes aeroportos={a.lista} anos={a.anos} meses={a.meses} peso={c.estacoes.map((e) => [e.i, e.n])} trafego={{ ano: t.ano, anos: t.anos, media: t.media, estradas: t.estradas }} portagens={{ ano: p.ano, url: p.url }} porAbrir={ext.ferrovia.por_abrir} />
         <div className="tr-seccoes">

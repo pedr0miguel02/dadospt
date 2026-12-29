@@ -18,6 +18,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 29 de dezembro de 2026: mapa dos transportes em direto
+
+- Página nova, `/em-movimento`: metro, comboios, autocarros, elétricos e barcos em direto em Lisboa, no Porto, na Madeira e no Alto Tâmega, e os comboios da CP em todo o país. O mapa é plano ao
+  longe e passa a 3D ao aproximar; um toque num veículo segue-o; um toque numa estação mostra as próximas partidas. Itinerário mais rápido entre dois sítios, para hoje e para os sete dias
+  seguintes, calculado no aparelho. Tudo em `docs/em-movimento.md`.
+- Tarefa automática nova, `horarios-transportes.yml`, com o ramo `horarios` (um só commit, como o ramo `tempo`).
+- `pipeline/tests/test_segredos.py`: os testes falham se uma chave, um token ou uma palavra-passe entrar no repositório.
+- O OpenStreetMap entra só como mapa de fundo e está identificado como fonte não oficial (página, Fontes e notas do mapa).
+
 ## 29 de dezembro de 2026: texto sobreposto nas imagens de partilha
 
 - No Windows, as letras da imagem ampliada ficam uma fração de píxel mais largas do que no ecrã e a unidade («% da população») partia-se em duas linhas por cima

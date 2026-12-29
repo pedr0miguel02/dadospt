@@ -95,6 +95,9 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "Fertagus", nome: "Fertagus", url: "https://www.fertagus.pt", grupo: "servicos", texto: "Horário dos comboios entre Lisboa e Setúbal pela Ponte 25 de Abril." },
   { id: "Metro de Lisboa", nome: "Metropolitano de Lisboa", url: "https://www.metrolisboa.pt", grupo: "servicos", texto: "Linhas, estações e horários do metro de Lisboa." },
   { id: "Metro do Porto", nome: "Metro do Porto", url: "https://www.metrodoporto.pt", grupo: "servicos", texto: "Linhas, estações e horários do metro do Porto." },
+  { id: "TML", nome: "Transportes Metropolitanos de Lisboa", url: "https://go.tmlmobilidade.pt", grupo: "servicos", texto: "Posição, horários e avisos dos transportes públicos das áreas metropolitanas de Lisboa e do Porto, da Madeira e do Alto Tâmega, através da plataforma GO." },
+  { id: "Carris", nome: "Carris", url: "https://www.carris.pt", grupo: "servicos", texto: "Posição e horários dos autocarros e dos elétricos de Lisboa." },
+  { id: "STCP", nome: "STCP, Sociedade de Transportes Colectivos do Porto", url: "https://www.stcp.pt", grupo: "servicos", texto: "Posição e horários dos autocarros do Porto, através da plataforma de dados do município." },
 
   // Mapas e países
   { id: "PC", nome: "Património Cultural, I.P.", url: "https://www.patrimoniocultural.gov.pt", grupo: "territorio", texto: "Imóveis classificados do continente, através do Sistema Nacional de Informação Territorial." },

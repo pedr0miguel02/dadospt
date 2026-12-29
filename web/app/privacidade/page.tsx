@@ -152,6 +152,10 @@ export default function Privacidade() {
             Na página da meteorologia, o botão da localização serve para escolher o concelho mais próximo. O cálculo é feito no
             navegador, e o pedido da previsão (ponto 7) leva as coordenadas do centro do concelho, não as do utilizador.
           </p>
+          <p>
+            Na página Em movimento, a localização, a partida e o destino são usados só no navegador, que descarrega os horários
+            e calcula ele próprio o itinerário. Não são enviados ao servidor nem a terceiros, e não são guardados.
+          </p>
         </section>
 
         <section>

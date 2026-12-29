@@ -1,0 +1,126 @@
+/** O mapa «Em movimento»: as funções que entregam posições, horários e avisos, a hora de Lisboa e o movimento dos veículos. Os valores são fictícios. */
+import assert from "node:assert/strict";
+import { gzipSync } from "node:zlib";
+import { afterEach, test } from "node:test";
+
+import { GET as avisos, lerAvisos } from "../api/avisos.mjs";
+import { GET as horarios } from "../api/horarios.mjs";
+import { GET as veiculos, codigo, lerCarris, lerHub, lerStcp } from "../api/veiculos.mjs";
+import * as hora from "../components/emMovimento/relogio.js";
+import { Frota } from "../components/emMovimento/vivo.js";
+import { abrirPacote } from "../scripts/mapa-base.mjs";
+
+const original = globalThis.fetch;
+afterEach(() => { globalThis.fetch = original; });
+const pedido = (c) => new Request(`https://exemplo.pt${c}`), T = Date.UTC(2026, 11, 29, 12);
+
+test("código da viagem igual ao do construtor dos horários", () => assert.equal(codigo("abc"), 4712721)); // pipeline/tests/test_viagens.py
+
+test("posições: a zona tem de existir e não se aceita mais nada no endereço", async () => {
+  let n = 0;
+  globalThis.fetch = async () => { n++; return Response.json({ data: [] }); };
+  for (const q of ["", "?z=xx", "?z=lx&x=1", "?z=lx&z=po", "?z=constructor", "?x=lx"]) assert.equal((await veiculos(pedido(`/api/veiculos${q}`))).status, 404, q);
+  assert.equal(n, 0);
+  const r = await veiculos(pedido("/api/veiculos?z=ma"));
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get("CDN-Cache-Control"), /s-maxage=14/);
+  assert.equal(n, 1);
+});
+
+test("posições: uma fonte em baixo não apaga as outras", async () => {
+  globalThis.fetch = async (u) => { if (String(u).includes("carris")) throw new Error("em baixo"); return Response.json({ data: [] }); };
+  const d = await (await veiculos(pedido("/api/veiculos?z=lx"))).json();
+  assert.deepEqual(d.falhas, ["Carris"]);
+  globalThis.fetch = async () => { throw new Error("em baixo"); };
+  const r = await veiculos(pedido("/api/veiculos?z=lx"));
+  assert.equal(r.status, 502);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+});
+
+test("posições: ficam de fora as antigas, as sem coordenadas e as de empresas desconhecidas", () => {
+  const v = (x) => ({ agency_id: "LA77N", vehicle_id: "[LA77N]7", route_short_name: "1001", trip_id: "abc", direction_id: "1", longitude: -9.1, latitude: 38.7, bearing: 90, created_at: T - 30_000, ...x });
+  const r = lerHub({ data: [v({}), v({ created_at: T - 600_000 }), v({ latitude: null }), v({ latitude: 0, longitude: 0 }), v({ agency_id: "outra" })] }, T);
+  assert.equal(r.length, 1);
+  assert.deepEqual(r[0], ["LA77N7", "CM", "1001", 4712721, 2, -910000, 3870000, 90, 30]);
+  assert.equal(lerHub({ data: [v({ agency_id: "IA2N9", route_short_name: "Vm" })] }, T)[0][2], "Vermelha");
+  const s = lerStcp([{ id: "urn:ngsi-ld:Vehicle:porto:stcp:bus:3555", annotations: { value: ["stcp:route:200", "stcp:sentido:0"] }, location: { value: { coordinates: [-8.61, 41.15] } }, bearing: { value: 10 }, observationDateTime: { value: new Date(T - 20_000).toISOString() } }, {}], T);
+  assert.deepEqual(s, [["ST3555", "ST", "200", -1, 1, -861000, 4115000, 10, 20]]);
+  assert.throws(() => lerCarris(Uint8Array.from([18, 200, 1, 2]), T));
+});
+
+test("horários: só o ficheiro certo, e um erro não fica guardado", async () => {
+  assert.equal((await horarios(pedido("/api/horarios?x=1"))).status, 400);
+  globalThis.fetch = async () => new Response("<html>");
+  const mau = await horarios(pedido("/api/horarios"));
+  assert.equal(mau.status, 502);
+  assert.equal(mau.headers.get("Cache-Control"), "no-store");
+  const b = Buffer.concat([gzipSync("x"), Buffer.alloc(200_000)]);
+  globalThis.fetch = async () => new Response(b);
+  assert.equal((await horarios(pedido("/api/horarios"))).status, 200);
+});
+
+test("avisos: linhas, datas e ordem", async () => {
+  const a = (x) => ({ agency_id: "LA77N", title: "Linha 1001 :  Desvio", description: "a\r\n\r\nb", active_period_start_date: T - 1000, active_period_end_date: null, reference_type: "lines", references: [{ parent_id: "[LA77N]1001_0" }], ...x });
+  const L = lerAvisos({ data: [a({ active_period_start_date: T + 9e6, title: "depois" }), a({}), a({ active_period_end_date: T - 1 }), a({ agency_id: "x" }), a({ agency_id: "IA2N9", references: [{ parent_id: "4" }] })] }, T);
+  assert.deepEqual(L.map((x) => x.t), ["Linha 1001: Desvio", "Linha 1001: Desvio", "depois"]);
+  assert.deepEqual(L[0], { e: "CM", t: "Linha 1001: Desvio", d: "a\nb", a: T / 1000 - 1, b: null, l: ["1001"] });
+  assert.deepEqual(L[1].l, ["Vermelha"]);
+  assert.throws(() => lerAvisos({ erro: 1 }, T));
+  globalThis.fetch = async () => Response.json({ erro: 1 });
+  assert.equal((await avisos(pedido("/api/avisos"))).status, 502);
+});
+
+test("a hora é a de Lisboa, no inverno, no verão e nos dias em que muda", () => {
+  assert.equal(hora.zero("2026-12-29"), Date.UTC(2026, 11, 29) / 1000);
+  assert.equal(hora.zero("2026-07-01"), Date.UTC(2026, 5, 30, 23) / 1000);
+  // Nos horários, o dia começa doze horas antes do meio-dia: a 28 de março de 2027 os relógios adiantam uma hora
+  assert.equal(hora.zero("2027-03-28"), Date.UTC(2027, 2, 27, 23) / 1000);
+  assert.equal(hora.dia(Date.UTC(2026, 6, 1, 23, 30) / 1000), "2026-07-02");
+  assert.equal(hora.hms(Date.UTC(2026, 11, 29, 20, 19, 5) / 1000), "20:19:05");
+  assert.equal(hora.maisDias("2026-12-31", 1), "2027-01-01");
+  assert.equal(hora.semanaDia("2027-01-01"), "sexta-feira, 1 de janeiro");
+  assert.equal(hora.diaCurto("2026-12-31"), "quinta, 31/12");
+});
+
+/** Um percurso a direito, para norte, com cerca de onze quilómetros. */
+const RETA = { 5: { g: [[-9.1, 38.7], [-9.1, 38.75], [-9.1, 38.8]], est: [["A", 0], ["B", 5000], ["C", 11000]], dest: "C" } };
+/** Corre a frota no tempo e devolve, por instante, a posição no percurso e se o veículo está à vista. */
+function corre(posicoes, ate) {
+  const f = new Frota({}), saida = [];
+  for (let t = 1000; t < ate; t += .1) {
+    for (const [chega, q, s] of posicoes) if (Math.abs(chega - t) < .05) f.recebe({ novos: RETA, v: [["x", "CM", "1", 5, q, s]] }, t);
+    f.passo(t, .1);
+    if (f.todos[0]) saida.push([f.todos[0].dist, f.todos[0].alfa, f.todos[0].espera]);
+  }
+  return { saida, f };
+}
+
+test("um veículo nunca anda para trás nem dá saltos, mesmo com posições irregulares", () => {
+  const { saida } = corre([[1000, 970, 1000], [1015, 990, 1150], [1045, 1015, 1300], [1060, 1050, 1290], [1100, 1085, 1700], [1115, 1100, 1900], [1130, 1118, 2010]], 1200);
+  for (let i = 1; i < saida.length; i++) {
+    if (saida[i][1] < 1 || saida[i - 1][1] < 1) continue;
+    const d = saida[i][0] - saida[i - 1][0];
+    assert.ok(d >= -.01, `recuou ${d} m`);
+    assert.ok(d < 6, `saltou ${d} m`);
+  }
+  assert.ok(Math.abs(saida.at(-1)[0] - 2010) < 1, "acaba na última posição recebida");
+  assert.equal(saida.at(-1)[2], true);
+});
+
+test("um veículo que muda de sítio desaparece e reaparece, sem atravessar o mapa", () => {
+  const { saida } = corre([[1000, 990, 1000], [1015, 1005, 9000]], 1060);
+  const passo = saida.findIndex((x, i) => i && x[0] - saida[i - 1][0] > 1000);
+  assert.ok(passo > 0 && saida[passo][1] < .5);
+});
+
+test("sem posições novas, o veículo sai do mapa", () => {
+  const { f } = corre([[1000, 990, 1000]], 1300);
+  assert.equal(f.todos.length, 0);
+});
+
+test("pacotes do mapa de fundo: só mosaicos com a morada certa", () => {
+  const faz = (indice, dados) => { const j = Buffer.from(JSON.stringify(indice)), n = Buffer.alloc(4); n.writeUInt32LE(j.length); return Buffer.concat([n, j, dados]); };
+  assert.deepEqual(abrirPacote(faz({ "4/7/6": [0, 2] }, Buffer.from("ab"))).map(([k, b]) => [k, b.toString()]), [["4/7/6", "ab"]]);
+  assert.throws(() => abrirPacote(faz({ "../x": [0, 2] }, Buffer.from("ab"))));
+  assert.throws(() => abrirPacote(faz({ "4/7/6": [0, 9] }, Buffer.from("ab"))));
+});

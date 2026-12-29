@@ -64,6 +64,18 @@
     {
       "source": "/fonte/tempo/:f",
       "destination": "/api/tempo?f=:f"
+    },
+    {
+      "source": "/fonte/veiculos/:z(lx|po|ma|at).json",
+      "destination": "/api/veiculos?z=:z"
+    },
+    {
+      "source": "/fonte/horarios.bin",
+      "destination": "/api/horarios"
+    },
+    {
+      "source": "/fonte/avisos.json",
+      "destination": "/api/avisos"
     }
   ],
   "headers": [
@@ -105,7 +117,7 @@
       ]
     },
     {
-      "source": "/(opengraph-image\\.png|apple-icon\\.png|favicon\\.ico|icon\\.svg)",
+      "source": "/(opengraph-image\\.png|em-movimento/opengraph-image\\.png|apple-icon\\.png|favicon\\.ico|icon\\.svg)",
       "headers": [
         {
           "key": "Cross-Origin-Resource-Policy",
@@ -163,6 +175,33 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/em-movimento/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/em-movimento/indice.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/em-movimento/gerado/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
