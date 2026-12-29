@@ -19,7 +19,8 @@ web/                     O site (Next.js), gerado a partir de data/
 docs/historico.md        Histórico das decisões e alterações, ronda a ronda (para retomar o trabalho)
 ```
 
-O site nunca pede dados às fontes em tempo real. O pipeline corre no GitHub Actions,
+Quase todos os dados são guardados antes de o site ser publicado (a exceção são os valores mais recentes de alguns
+indicadores, a meteorologia e o mapa dos transportes em direto, `docs/em-movimento.md`). O pipeline corre no GitHub Actions,
 grava os ficheiros em `data/`, e a Vercel publica o site sempre que esses ficheiros mudam.
 
 ## Estado atual

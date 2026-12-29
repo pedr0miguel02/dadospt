@@ -26,7 +26,7 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
 - **Movimento** (`vivo.js`): cada veículo é mostrado com o atraso com que as suas posições chegam (12 a 90 segundos), medido um a um, para nunca recuar nem saltar.
 - **Hora**: a de Lisboa, pelo relógio do aparelho; se este estiver errado mais de 45 segundos, acerta-se pelo do servidor (`relogio.js`).
 - **Itinerários** (`motor.js`, `planeia`): procura por rondas (RAPTOR) com os horários do dia escolhido, e a pé por uma grelha de dez metros tirada das ruas. Corre num *worker*, no
-  aparelho. Confirmado com um segundo cálculo independente: cerca de 5 000 pedidos ao acaso, sem diferenças na hora de chegada.
+  aparelho. Confirmado com um segundo cálculo independente: cerca de 6 000 pedidos ao acaso em quatro dias diferentes, sem diferenças na hora de chegada (até doze veículos por viagem).
 - **Horários**: o ficheiro traz nove dias (de ontem a daqui a sete). A tarefa `horarios-transportes.yml` corre às 3h35 e às 15h35 (UTC) e substitui o ramo `horarios`, que tem sempre um só
   commit. Se vier incompleto (mínimos em `MINIMOS`), não se publica e fica o anterior.
 - **Política de segurança**: usa-se a versão do MapLibre que não cria programas a partir de texto. O leitor de mosaicos e o motor são copiados por `web/scripts/mapa-base.mjs` para
@@ -38,5 +38,5 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
 - **Fim do ano**: vários calendários da plataforma GO acabam a 31 de dezembro. Para o Metro de Lisboa e a Fertagus usa-se então o horário de `data/transportes`; para as outras empresas, a página
   diz que não há viagens publicadas para esse dia.
 - **Feriados**: uma empresa que não preveja o feriado no calendário e continue com o número de viagens de um dia útil fica sem horário nesse dia, em vez de mostrar viagens que não existem.
-- **Limites do alojamento**: cada visita descarrega cerca de 6 MB na primeira vez (os horários são metade). A resposta de uma função não pode passar de 4,5 MB: a tarefa recusa um ficheiro acima de
+- **Limites do alojamento**: cada visita descarrega entre 4 e 8 MB na primeira vez (os horários são 3 MB; a pesquisa de ruas e os itinerários, mais 3 MB, só quando se usam). A resposta de uma função não pode passar de 4,5 MB: a tarefa recusa um ficheiro acima de
   4,3 MB.

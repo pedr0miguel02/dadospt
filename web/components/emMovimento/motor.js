@@ -4,7 +4,7 @@
 const PASSO = 1.25,
   FOLGA = [90, 90, 120, 120, 60, 60, 60, 60, 60, 60, 180, 60, 60, 60, 60],
   INF = 1e9,
-  RONDAS = 7,
+  RONDAS = 12,
   ANDAR = 1200;
 let R = null;
 const BASE = "/em-movimento/",
@@ -691,12 +691,15 @@ async function planeia({ de, para, t, dia, chegar, sem }) {
       }
     }
   } else {
+    // As partidas seguintes, até haver quatro horas de chegada diferentes
+    const chegadas = new Set();
     let x = t;
-    for (let k = 0; k < 4; k++) {
+    for (let k = 0; k < 10 && chegadas.size < 4; k++) {
       const o = corre(x);
       if (!o.length) break;
       O.push(...o);
       const r = o.reduce((p, q) => (q.fim < p.fim ? q : p));
+      chegadas.add(r.fim);
       x = r.ini + 60;
     }
   }
