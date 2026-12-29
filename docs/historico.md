@@ -22,6 +22,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
 
 - No Windows, as letras da imagem ampliada ficam uma fração de píxel mais largas do que no ecrã e a unidade («% da população») partia-se em duas linhas por cima
   da variação. `lib/capturaDom.ts` copia agora o texto com as quebras de linha do ecrã (`comAsMesmasLinhas`) e deixa 10 px de folga à direita.
+- No mesmo ecrã, duas linhas seguidas tocavam-se por uma fração de píxel e a cópia juntava-as numa só («face a outubro de 2025 (período homól…», cortado): só conta
+  como a mesma linha com 40 % da altura em comum. Para reproduzir: `.momento-variacao .variacao-texto{margin-top:-0.05px}`.
 - Para reproduzir fora do Windows: juntar `*{word-spacing:0.7px!important}` ao estilo do SVG.
 
 ## 28 de dezembro de 2026: listas onde se vê o que se escreve

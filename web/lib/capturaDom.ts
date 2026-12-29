@@ -316,7 +316,10 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
       // Uma fila que no ecrã cabe numa linha não pode partir-se na imagem por uma fração de píxel
       if (/flex$/.test(cs.display) && cs.flexWrap === "wrap" && !cs.flexDirection.startsWith("column") && el.childElementCount > 1) {
         const f = Array.from(el.children).map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
-        if (f.length > 1 && Math.max(...f.map((r) => r.top)) < Math.min(...f.map((r) => r.bottom))) css.push("flex-wrap:nowrap");
+        // (duas linhas seguidas podem tocar-se por uma fração de píxel, no Windows: só é a mesma linha quando os elementos
+        // ficam mesmo lado a lado, com quase metade da altura em comum)
+        const emComum = Math.min(...f.map((r) => r.bottom)) - Math.max(...f.map((r) => r.top));
+        if (f.length > 1 && emComum > 0.4 * Math.min(...f.map((r) => r.height))) css.push("flex-wrap:nowrap");
       }
       novo.setAttribute("style", css.join(";"));
 
