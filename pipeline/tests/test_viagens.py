@@ -49,3 +49,38 @@ def test_uma_recolha_incompleta_nao_se_publica():
     dias = [dt.date(2026, 12, 28) + dt.timedelta(i) for i in range(9)]
     with pytest.raises(SystemExit):
         v.conferir({(v.INDICE["ML"], "Azul"): [(0, None, None, 0b111111111, 0)]}, dias)
+
+
+def _viagens(n, mascara):
+    return [(0, None, None, mascara, 0)] * n
+
+
+def test_um_calendario_que_acabou_nao_trava_os_outros(capsys):
+    dias = [dt.date(2026, 12, 31) + dt.timedelta(i) for i in range(9)]
+    todos = {(v.INDICE[e], "x"): _viagens(n, 0b111111111) for e, n in v.MINIMOS.items() if e != "ST"}
+    acabou = {"de": "2026-12-30", "dias": 9, "conta": {e: [0 if e == "ST" else n] * 9 for e, n in v.MINIMOS.items()}}
+    acabou["conta"]["ST"][:2] = [5599, 5599]  # ainda tinha a 30 e a 31, dias que já passaram
+    assert v.conferir(todos, dias, acabou)["ST"] == [0] * 9
+    assert "STCP: sem horário publicado" in capsys.readouterr().out
+    # o ficheiro anterior tinha viagens para esses dias: a recolha veio incompleta
+    acabou["conta"]["ST"] = [5599] * 9
+    with pytest.raises(SystemExit):
+        v.conferir(todos, dias, acabou)
+    # sem ficheiro anterior não há como saber
+    with pytest.raises(SystemExit):
+        v.conferir(todos, dias)
+
+
+def test_ler_cabecalho_ignora_um_ficheiro_estragado(tmp_path):
+    f = tmp_path / "x.bin"
+    f.write_bytes(b"nada")
+    assert v.ler_cabecalho(f) is None
+    assert v.ler_cabecalho(tmp_path / "falta.bin") is None
+
+
+def test_dias_de_comparacao():
+    dias = [dt.date(2026, 12, 31) + dt.timedelta(i) for i in range(3)]
+    assert v.dias_de_comparacao(dias) == [dt.date(2027, 1, 8)]
+    # 25 de dezembro e 1 de janeiro calham ambos a uma sexta-feira
+    assert v.dias_de_comparacao([dt.date(2026, 12, 25)]) == [dt.date(2027, 1, 8)]
+    assert v.dias_de_comparacao([dt.date(2026, 12, 26)]) == []

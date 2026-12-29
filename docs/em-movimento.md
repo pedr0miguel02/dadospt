@@ -35,8 +35,13 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
 
 ## O que pode falhar
 
-- **Fim do ano**: vários calendários da plataforma GO acabam a 31 de dezembro. Para o Metro de Lisboa e a Fertagus usa-se então o horário de `data/transportes`; para as outras empresas, a página
-  diz que não há viagens publicadas para esse dia.
-- **Feriados**: uma empresa que não preveja o feriado no calendário e continue com o número de viagens de um dia útil fica sem horário nesse dia, em vez de mostrar viagens que não existem.
+- **Número das linhas da Carris**: nas posições vem o número interno (199) e não o do autocarro (736). A tabela está em `routes.txt` e vai no ficheiro dos horários (`rotas`). Sem correspondência, o
+  autocarro aparece sem número.
+
+- **Fim do ano**: vários calendários acabam a 31 de dezembro (em 2026: STCP, UNIR e Flaviamobil). Para o Metro de Lisboa e a Fertagus usa-se então o horário de `data/transportes`; para as outras
+  empresas, a página diz que não há viagens publicadas para esse dia. As posições em direto continuam: guarda-se o desenho das linhas da última semana com horário. A recolha compara com o ficheiro
+  anterior para distinguir um calendário que acabou de uma recolha incompleta.
+- **Feriados**: uma empresa que não preveja o feriado no calendário (tem tantas viagens como no mesmo dia da semana seguinte) fica sem horário nesse dia, em vez de mostrar viagens que não existem. Em
+  2026, é o caso do Metro do Porto a 1 de janeiro.
 - **Limites do alojamento**: cada visita descarrega entre 4 e 8 MB na primeira vez (os horários são 3 MB; a pesquisa de ruas e os itinerários, mais 3 MB, só quando se usam). A resposta de uma função não pode passar de 4,5 MB: a tarefa recusa um ficheiro acima de
   4,3 MB.

@@ -150,6 +150,10 @@ class Viagem:
         self.chega, self.parte, self.forma, self.mascara, self.codigo = chega, parte, forma, mascara, cod
 
 
+#: Carris: as posições em direto trazem o número interno da linha (o início de route_id: 199), não o que está escrito no autocarro (736)
+ROTAS_CARRIS: dict[str, str] = {}
+
+
 def ler_gtfs(bd: duckdb.DuckDBPyConnection, nome: str, d: Path, dias: list[dt.date]):
     def t(f):
         return f"read_csv('{d / f}.txt', all_varchar=true, header=true, quote='\"', ignore_errors=true)"
@@ -176,6 +180,8 @@ def ler_gtfs(bd: duckdb.DuckDBPyConnection, nome: str, d: Path, dias: list[dt.da
     colunas = {x[0] for x in bd.execute(f"describe select * from {t('routes')}").fetchall()}
     ag = "coalesce(agency_id, '')" if "agency_id" in colunas else "''"
     linhas = {r[0]: r[1:] for r in bd.execute(f"select route_id, coalesce(route_short_name, ''), coalesce(route_long_name, ''), {ag} from {t('routes')}").fetchall()}
+    if nome == "ca":
+        ROTAS_CARRIS.update({rota.split("_")[0]: curta for rota, (curta, *_) in linhas.items() if curta})
     bd.execute(f"create or replace table tr as select t.trip_id, t.route_id, coalesce(t.trip_headsign, '') h, t.shape_id sh, coalesce(t.direction_id, '') d, sv.m from {t('trips')} t join sv on sv.s = t.service_id")
 
     def seg(c):
@@ -445,8 +451,48 @@ def transbordos(paragens, serve, maximo=620):
 
 
 # ---------- junção ----------
+def dias_de_comparacao(dias: list[dt.date]) -> list[dt.date]:
+    """Para cada feriado que calha num dia útil, o mesmo dia da semana mais próximo que não é feriado."""
+    saida = []
+    for d in dias:
+        if feriado(d) and d.weekday() < 5:
+            x = d + dt.timedelta(7)
+            while feriado(x):
+                x += dt.timedelta(7)
+            if x not in dias and x not in saida:
+                saida.append(x)
+    return saida
+
+
+def desenhos_antigos(bd, fontes: dict[str, Path], viagens: list, dias: list[dt.date]) -> tuple[list, dict, dict]:
+    """O calendário de uma empresa pode acabar antes de ela publicar o seguinte. As posições em direto continuam: guarda-se o desenho das
+    linhas da última semana com horário, sem viagens, só para encostar os veículos às ruas por onde passam."""
+    com = {v.emp for v in viagens if v.mascara & ((1 << DIAS) - 2)}
+    faltam, saida, paragens, formas = {"CA", "ST", *AGENCIAS.values()} - com - {"ML", "FT"}, [], {}, {}
+    for atras in range(7, 92, 7):
+        for nome, d in fontes.items():
+            if not faltam & ({"CA"} if nome == "ca" else {"ST"} if nome == "st" else set(AGENCIAS.values())):
+                continue
+            v, p, f = ler_gtfs(bd, nome, d, [dias[0] + dt.timedelta(i - atras) for i in range(7)])
+            v = [x for x in v if x.emp in faltam]
+            for x in v:
+                x.mascara = 0
+            if v:
+                saida += v
+                usadas = {i for x in v for i in x.paragens}
+                paragens.update({k: q for k, q in p.items() if k in usadas})
+                formas.update({x.forma: f[x.forma] for x in v if x.forma in f})
+        if novas := faltam & {x.emp for x in saida}:
+            print(f"::warning::Sem horário para os próximos dias, fica só o desenho das linhas: {', '.join(sorted(novas))}", flush=True)
+        faltam -= {x.emp for x in saida}
+        if not faltam:
+            break
+    return saida, paragens, formas
+
+
 def preparar(pasta: Path, hoje: dt.date):
-    dias = [hoje + dt.timedelta(days=i - 1) for i in range(DIAS)]
+    reais = [hoje + dt.timedelta(days=i - 1) for i in range(DIAS)]
+    dias = reais + dias_de_comparacao(reais)  # os de comparação saem no fim
     fontes = recolher(pasta)
     bd = duckdb.connect()
     bd.execute(f"set temp_directory='{pasta / 'tmp'}'; set preserve_insertion_order=false")
@@ -527,12 +573,18 @@ def preparar(pasta: Path, hoje: dt.date):
             return sum(v.mascara >> k & 1 for v in viagens if v.emp == e)
         uteis = [k for k, x in enumerate(dias) if x.weekday() < 5 and not feriado(x)]
         for e, _ in EMPRESAS:
-            if (n := quantas(e, i)) and n in {quantas(e, k) for k in uteis}:
+            if i < DIAS and (n := quantas(e, i)) and n in {quantas(e, k) for k in uteis}:
                 print(f"{e}: {d} é feriado e o horário é o de um dia útil; fica sem horário nesse dia", flush=True)
                 for v in viagens:
                     if v.emp == e:
                         v.mascara &= ~(1 << i)
+    for v in viagens:
+        v.mascara &= todos
     viagens = [v for v in viagens if v.mascara]
+    antigas, p, f = desenhos_antigos(bd, fontes, viagens, reais)
+    viagens += antigas
+    brutas = {**p, **brutas}
+    formas.update(f)
     # paragens: as do metro juntam-se à estação
     indice, paragens, chaves = {}, [], {}
 
@@ -590,27 +642,49 @@ def preparar(pasta: Path, hoje: dt.date):
             if ab not in trocos and ab[0] != ab[1]:
                 trocos[ab] = (False, np.c_[px[r[i]:r[i + 1] + 1] / KX, py[r[i]:r[i + 1] + 1] / 110950.0])
     serve = collections.defaultdict(set)
-    for z, (_, _, _, seq) in enumerate(percursos):
-        for i in seq:
-            serve[i].add(z)
-    return dias, paragens, percursos, trocos, transbordos(paragens, serve)
+    for z, ((_, _, _, seq), L) in enumerate(percursos.items()):
+        if any(x[3] for x in L):
+            for i in seq:
+                serve[i].add(z)
+    return reais, paragens, percursos, trocos, transbordos(paragens, serve)
 
 
-def conferir(percursos, dias) -> dict[str, list[int]]:
-    """Viagens por empresa e por dia. Uma empresa quase sem viagens num dia útil próximo é uma recolha incompleta."""
+def ler_cabecalho(ficheiro: Path) -> dict | None:
+    """O cabeçalho de um ficheiro já publicado (que dias traz e quantas viagens de cada empresa)."""
+    try:
+        d = gzip.decompress(ficheiro.read_bytes())
+        c = json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
+        return c if c["v"] == 2 else None
+    except (OSError, ValueError, KeyError, EOFError):
+        return None
+
+
+def conferir(percursos, dias, anterior: dict | None = None) -> dict[str, list[int]]:
+    """Viagens por empresa e por dia. Uma empresa quase sem viagens nos próximos dias úteis pode ser uma recolha incompleta ou um calendário
+    que acabou (vários acabam a 31 de dezembro). Se o ficheiro anterior tinha viagens dela para esses mesmos dias, a recolha veio incompleta e
+    não se publica. Se já não tinha, publica-se sem ela: a página diz que não há horário, e os horários das outras não ficam parados."""
     conta = {e: [0] * len(dias) for e, _ in EMPRESAS}
     for (e, *_), L in percursos.items():
         for x in L:
             for i in range(len(dias)):
                 conta[EMPRESAS[e][0]][i] += x[3] >> i & 1
+    uteis, faltam = [i for i in range(1, len(dias)) if dias[i].weekday() < 5], []
+    de = dt.date.fromisoformat(anterior["de"]) if anterior else None
     for e, minimo in MINIMOS.items():
-        uteis = [conta[e][i] for i in range(1, len(dias)) if dias[i].weekday() < 5]
-        if max(uteis) < minimo:
-            raise SystemExit(f"{e}: só {max(uteis)} viagens no melhor dia útil, esperavam-se pelo menos {minimo}")
+        melhor = max((conta[e][i] for i in uteis), default=0)
+        if melhor >= minimo:
+            continue
+        antes = [anterior["conta"].get(e, [])[k] for i in uteis if anterior and 0 <= (k := (dias[i] - de).days) < anterior["dias"]]
+        if not anterior or max(antes, default=0) >= minimo:
+            raise SystemExit(f"{e}: só {melhor} viagens no melhor dia útil, esperavam-se pelo menos {minimo}")
+        faltam.append(e)
+        print(f"::warning::{dict(EMPRESAS)[e]}: sem horário publicado para os próximos dias úteis ({melhor} viagens)")
+    if len(faltam) > 3:
+        raise SystemExit(f"Empresas a mais sem horário: {', '.join(faltam)}")
     return conta
 
 
-def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime) -> dict:
+def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
     nomes, linhas, mascaras, o, codigos = {}, {}, {}, bytearray(), bytearray()
 
     def nome(s):
@@ -639,7 +713,8 @@ def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
         # a mesma viagem em dias diferentes conta uma vez, com os dias somados
         juntas = {}
         for t, ch, pa, m, cod, _, _ in L:
-            juntas[t, ch, pa, cod] = juntas.get((t, ch, pa, cod), 0) | m
+            if m:
+                juntas[t, ch, pa, cod] = juntas.get((t, ch, pa, cod), 0) | m
         destino = collections.Counter(x[5] for x in L if x[5]).most_common(1)
         u(linhas.setdefault((e, linha), len(linhas))), u(nome(titulo(destino[0][0]) if destino else paragens[seq[-1]][0])), u(sentido), u(len(seq))
         c = 0
@@ -680,7 +755,7 @@ def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
             z(x - a), z(y - b)
             a, b = x, y
     cab = {"v": 2, "de": dias[0].isoformat(), "dias": len(dias), "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "masc": list(mascaras), "emp": [e for e, _ in EMPRESAS], "codigo": sorted(INDICE[e] for e in COM_CODIGO),
-           "nomes": list(nomes), "linhas": [[e, l] for e, l in linhas], "ns": len(paragens), "np": len(percursos), "ng": len(trocos), "conta": conferir(percursos, dias)}
+           "nomes": list(nomes), "rotas": ROTAS_CARRIS, "linhas": [[e, l] for e, l in linhas], "ns": len(paragens), "np": len(percursos), "ng": len(trocos), "conta": conferir(percursos, dias, anterior)}
     j = json.dumps(cab, ensure_ascii=False, separators=(",", ":")).encode()
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_bytes(gzip.compress(len(j).to_bytes(4, "little") + j + len(o).to_bytes(4, "little") + bytes(o) + bytes(codigos), 9, mtime=0))
@@ -692,12 +767,13 @@ def main() -> None:
     a.add_argument("--saida", type=Path, required=True)
     a.add_argument("--pasta", type=Path, default=Path("/tmp/viagens"), help="onde ficam os ficheiros recolhidos")
     a.add_argument("--dia", type=dt.date.fromisoformat, help="primeiro dia (por omissão, hoje em Lisboa)")
+    a.add_argument("--anterior", type=Path, help="o ficheiro publicado, para distinguir uma recolha incompleta de um calendário que acabou")
     x = a.parse_args()
     agora = dt.datetime.now(dt.timezone.utc)
     from zoneinfo import ZoneInfo
 
     dados = preparar(x.pasta, x.dia or agora.astimezone(ZoneInfo("Europe/Lisbon")).date())
-    print(json.dumps(escrever(x.saida, *dados, agora), ensure_ascii=False))
+    print(json.dumps(escrever(x.saida, *dados, agora, ler_cabecalho(x.anterior) if x.anterior else None), ensure_ascii=False))
 
 
 if __name__ == "__main__":

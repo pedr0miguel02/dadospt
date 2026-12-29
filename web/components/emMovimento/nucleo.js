@@ -233,7 +233,7 @@ export function monta(raiz) {
       await comHorarios;
       if (morto) return;
       const r = semMotor
-        ? { novos: {}, v: d.v.map(([id, op, l, , , lo, la, rumo, idade]) => [id, op, l, null, d.t / 1000 - idade, lo / 1e5, la / 1e5, rumo]) }
+        ? { novos: {}, v: d.v.map(([id, op, l, , , lo, la, rumo, idade]) => [id, op, op === "CA" ? "" : l, null, d.t / 1000 - idade, lo / 1e5, la / 1e5, rumo]) }
         : await M.pede({ f: "situa", v: d.v, t: d.t });
       if (!morto) frota.recebe(r, R.agora());
     } catch (x) {
@@ -584,7 +584,7 @@ export function monta(raiz) {
           ? `${v.l}${para}`
           : v.grupo === "barco"
             ? `Barco${para}`
-            : `${v.grupo === "eletrico" ? "Elétrico" : "Autocarro"} ${v.l}${para}`;
+            : `${v.grupo === "eletrico" ? "Elétrico" : "Autocarro"}${v.l ? ` ${v.l}` : ""}${para}`;
   };
   const avisosDe = (v) => avisos.filter((a) => a.e === v.op && a.l.includes(v.l) && a.a < R.agora() + 86400).slice(0, 2);
   const idade = (v) => {
@@ -607,6 +607,7 @@ export function monta(raiz) {
         pl = el("div", "placa", curta(v)),
         tx = el("div");
       pl.style.cssText = `background:${v.cor};color:${v.tinta}`;
+      pl.hidden = !curta(v);
       tx.append(el("strong", "", titulo(v)), el("span", "sub"));
       t.append(
         pl,

@@ -58,7 +58,11 @@ jobs:
 
       - name: Juntar os horários
         working-directory: pipeline
-        run: python -m pipeline.viagens --saida ../horarios/viagens.bin
+        env:
+          REPOSITORIO: ${{ github.repository }}
+        run: |
+          curl -fsS --max-time 60 -o ../anterior.bin "https://raw.githubusercontent.com/$REPOSITORIO/horarios/viagens.bin" || echo "Sem ficheiro anterior"
+          python -m pipeline.viagens --saida ../horarios/viagens.bin --anterior ../anterior.bin
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
@@ -96,7 +100,7 @@ jobs:
               sys.exit(f"tamanho inesperado: {len(b)} bytes")
           d = gzip.decompress(b)
           c = json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
-          if c["v"] != 2 or c["dias"] != 9 or c["ns"] < 25_000 or c["np"] < 3_000:
+          if c["v"] != 2 or c["dias"] != 9 or c["ns"] < 15_000 or c["np"] < 2_000 or len(c["rotas"]) < 60:
               sys.exit("conteúdo inesperado")
           print(c["de"])
           FIM

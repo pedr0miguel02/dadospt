@@ -124,3 +124,30 @@ test("pacotes do mapa de fundo: só mosaicos com a morada certa", () => {
   assert.throws(() => abrirPacote(faz({ "../x": [0, 2] }, Buffer.from("ab"))));
   assert.throws(() => abrirPacote(faz({ "4/7/6": [0, 9] }, Buffer.from("ab"))));
 });
+
+/** Um ficheiro de horários com uma linha da Carris, a 736, de A para B (o formato de pipeline/viagens.py). */
+function horarioPequeno() {
+  const o = [], u = (v) => { while (v > 127) { o.push((v & 127) | 128); v = Math.floor(v / 128); } o.push(v); }, z = (v) => u(v >= 0 ? v * 2 : -v * 2 - 1);
+  u(0); z(-915000); z(3870000); u(1); z(0); z(2000); // paragens: nome, longitude e latitude
+  u(0); u(1); u(1); u(2); z(0); z(1); u(1); u(300); u(0); u(1); u(36000); u(0); u(0); // percurso: linha, destino, sentido, paragens, tempos e viagem das 10h
+  u(0); u(0); // sem transbordos
+  const cab = Buffer.from(JSON.stringify({ v: 2, de: "2026-12-28", dias: 9, gerado: "", masc: [511], emp: ["ML", "MP", "CP", "FT", "CA"], codigo: [4], nomes: ["A", "B"], rotas: { 199: "736" }, linhas: [[4, "736"]], ns: 2, np: 1, ng: 0, conta: {} }));
+  const n = (x) => { const b = Buffer.alloc(4); b.writeUInt32LE(x); return b; }, c = codigo("abc");
+  return gzipSync(Buffer.concat([n(cab.length), cab, n(o.length), Buffer.from(o), Buffer.from([c & 255, (c >> 8) & 255, c >> 16])]));
+}
+
+test("o número da linha é o do autocarro, não o interno da Carris", async () => {
+  const respostas = new Map();
+  globalThis.self = globalThis;
+  globalThis.postMessage = ({ id, r, erro }) => respostas.set(id, erro ?? r);
+  globalThis.fetch = async () => new Response(horarioPequeno());
+  await import("../components/emMovimento/motor.js");
+  const pede = async (id, d) => { await globalThis.onmessage({ data: { id, ...d } }); return respostas.get(id); };
+  assert.equal((await pede(1, { f: "carrega", dia: "2026-12-29" })).de, "2026-12-28");
+  const v = (id, rota, cod) => [id, "CA", rota, cod, 1, -915000, 3871000, null, 20];
+  const r = await pede(2, { f: "situa", t: T, v: [v("com a viagem", "199", codigo("abc")), v("sem a viagem", "199", 1), v("linha desconhecida", "555", 1)] });
+  assert.deepEqual(r.v.map((x) => [x[0], x[2], x[3]]), [["com a viagem", "736", 0], ["sem a viagem", "736", 0], ["linha desconhecida", "", null]]);
+  assert.ok(Math.abs(r.v[0][5] - 1112) < 3, "a meio do percurso");
+  assert.equal(r.novos[0].dest, "B");
+  assert.deepEqual(await pede(3, { f: "linhas" }), [["CA", "736"]]);
+});

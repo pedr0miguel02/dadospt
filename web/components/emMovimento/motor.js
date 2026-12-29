@@ -962,7 +962,7 @@ function encosta(c, lon, lat, rumo, a = 0, b = Infinity, espera = null) {
 function situa({ v: L, t }) {
   const novos = {},
     saida = [];
-  for (const [id, emp, linha, cod, sentido, lo, la, rumo, idade] of L) {
+  for (const [id, emp, bruta, cod, sentido, lo, la, rumo, idade] of L) {
     const e = W.emp.indexOf(emp),
       lon = lo / 1e5,
       lat = la / 1e5,
@@ -975,6 +975,9 @@ function situa({ v: L, t }) {
     if (h.pts.length > 4) h.pts.shift();
     let p = cod >= 0 ? (W.cod.get(e * 16777216 + cod) ?? null) : null,
       m = null;
+    // O nome da linha é o do horário. A Carris envia nas posições um número interno (199) e não o do autocarro (736): sem
+    // correspondência, a linha fica sem número, para nunca aparecer o errado
+    const linha = p !== null ? W.linhas[W.pl[p]][1] : emp === "CA" ? (W.rotas?.[bruta] ?? "") : bruta;
     const medida = emp !== "CA" ? rumo : null;
     if (p === null) {
       // sem viagem conhecida: o percurso da linha que melhor explica as últimas posições

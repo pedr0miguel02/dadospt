@@ -12,6 +12,7 @@
  *
  * Resposta: { t, falhas, v }, com uma lista por veículo: [id, empresa, linha, viagem, sentido, lon, lat, rumo, segundos]. «viagem» são 24
  * bits do código da viagem (os mesmos de pipeline/viagens.py), lon e lat vêm em cem milésimos de grau e «segundos» é a idade da posição.
+ * A linha da Carris vem com o número interno da empresa: motor.js troca-o pelo que está no autocarro, com a tabela do ficheiro dos horários.
  * Nenhuma fonte pede chave.
  */
 
