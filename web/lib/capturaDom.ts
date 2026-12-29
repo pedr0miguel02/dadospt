@@ -174,6 +174,30 @@ function sombrasParaSafari(caixa: string, filtro: string, fundo: string): string
   return regras;
 }
 
+/**
+ * O texto com as mesmas quebras de linha do ecrã. As caixas copiadas têm a largura que o texto ocupava no ecrã; na
+ * imagem, ampliadas, as letras podem ficar uma fração de píxel mais largas (no Windows, sobretudo), e a última palavra
+ * passava para uma linha nova por cima do que está por baixo. Onde no ecrã não há quebra, o espaço passa a espaço
+ * inseparável e, depois de um hífen ou de uma barra, junta-se um sinal invisível que impede a quebra.
+ */
+function comAsMesmasLinhas(no: Text): string {
+  const t = no.data, r = no.ownerDocument.createRange();
+  const caixas = (de: number, ate: number) => { r.setStart(no, de); r.setEnd(no, ate); return Array.from(r.getClientRects()); };
+  const mesmaLinha = (a?: DOMRect, b?: DOMRect) => Boolean(a && b && Math.abs(a.top - b.top) < Math.max(a.height, b.height) / 2);
+  const todas = caixas(0, t.length);
+  if (!todas.length) return t;
+  const umaSo = todas.every((c) => mesmaLinha(todas[0], c));
+  return t.replace(/[ \t\r\n]+|[-–—/](?=[^ \t\r\n])/g, (m, i: number) => {
+    const fim = i + m.length, espaco = /^[ \t\r\n]/.test(m);
+    // No princípio e no fim do texto, um espaço sem largura é o que o navegador já tinha tirado
+    const presa = espaco && (i === 0 || fim === t.length)
+      ? caixas(i, fim).some((c) => c.width > 0.3)
+      : umaSo || mesmaLinha(caixas(i - (espaco ? 1 : 0), espaco ? i : fim).at(-1), caixas(fim, fim + 1)[0]);
+    if (espaco) return presa ? "\u00a0" : m;
+    return presa ? `${m}\u2060` : m;
+  });
+}
+
 /** Copia o elemento e devolve o canvas com o desenho, à escala pedida. */
 export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: HTMLCanvasElement; largura: number; altura: number }> {
   const doc = alvo.ownerDocument;
@@ -226,7 +250,11 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
     };
 
     const copiar = (no: Node, paiEstilo: Estilos | null): Node | null => {
-      if (no.nodeType === Node.TEXT_NODE) return no.cloneNode(false);
+      if (no.nodeType === Node.TEXT_NODE) {
+        const pai = no.parentElement, novo = no.cloneNode(false) as Text;
+        if (pai && pai.namespaceURI === NS_XHTML && getComputedStyle(pai).whiteSpace === "normal") novo.data = comAsMesmasLinhas(no as Text);
+        return novo;
+      }
       if (no.nodeType !== Node.ELEMENT_NODE) return null;
       const el = no as Element;
       const nome = el.localName;
@@ -334,7 +362,9 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
     };
 
     copia = copiar(alvo, null) as Element;
-    largura = Math.ceil(caixa.width + extra);
+    // Uma pequena folga à direita: uma linha que ocupa a largura toda pode ficar um pouco mais comprida na imagem e perdia
+    // o fim. É transparente e, se ficar vazia, corta-se (lib/imagemSeccao.ts).
+    largura = Math.ceil(caixa.width + extra) + 10;
     altura = Math.ceil(Math.max(caixa.height, alvo.scrollHeight));
 
     // <use> que aponta para um desenho fora da secção: leva-se uma cópia

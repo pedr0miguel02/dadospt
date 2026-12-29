@@ -672,6 +672,8 @@ small, dd:is([class*="nota"], [class*="-var"]) { letter-spacing: normal; }
   transition: background-color 0.2s var(--curva);
 }
 .momento-celula:hover { background: var(--superficie); }
+/* Na imagem de partilha, o cartão que está debaixo do rato fica igual aos outros */
+[data-captura] .momento-celula:hover { background: none; }
 .momento-celula:active { scale: 0.985; transition: scale 0.15s var(--curva); }
 .momento-tema { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--tinta-3); }
 .momento-tema .icone { color: var(--azulejo); }

@@ -18,6 +18,12 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 29 de dezembro de 2026: texto sobreposto nas imagens de partilha
+
+- No Windows, as letras da imagem ampliada ficam uma fração de píxel mais largas do que no ecrã e a unidade («% da população») partia-se em duas linhas por cima
+  da variação. `lib/capturaDom.ts` copia agora o texto com as quebras de linha do ecrã (`comAsMesmasLinhas`) e deixa 10 px de folga à direita.
+- Para reproduzir fora do Windows: juntar `*{word-spacing:0.7px!important}` ao estilo do SVG.
+
 ## 28 de dezembro de 2026: listas onde se vê o que se escreve
 
 - As listas com mais de 12 opções (países, concelhos, hospitais, cursos, crimes, filtros) eram `<select>`: ao escrever, o navegador saltava para a opção sem
