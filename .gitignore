@@ -21,6 +21,11 @@ web/next-env.d.ts
 *.pem
 *.key
 tempo/
+horarios/
 
 # O índice da procura nas propostas, gerado na compilação (web/scripts/indice-propostas.mjs)
 web/public/dados/parlamento/propostas/
+
+# Os mosaicos do mapa «Em movimento», tirados de web/mapa-base na compilação (web/scripts/mapa-base.mjs)
+web/public/em-movimento/gerado/
+web/public/em-movimento/indice.json

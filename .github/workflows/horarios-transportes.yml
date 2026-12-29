@@ -1,0 +1,111 @@
+# Os horários do mapa «Em movimento» e dos itinerários: junta os horários oficiais dos próximos oito dias num só ficheiro
+# (pipeline/pipeline/viagens.py).
+#
+# O ficheiro muda por completo todos os dias e não tem interesse histórico: fica no ramo "horarios", que tem sempre um só
+# commit (é substituído), para o repositório não crescer. O site lê-o por /fonte/horarios.bin (web/api/horarios.mjs). Como
+# traz oito dias, o mapa continua certo mesmo que a recolha falhe durante uma semana.
+#
+# Como nos campos do tempo, são dois trabalhos: "ler" instala dependências e não pode escrever no repositório; "gravar" não
+# instala nada, confirma o ficheiro e envia-o. Nenhuma das fontes pede chave.
+
+name: Horários dos transportes
+
+on:
+  schedule:
+    - cron: "35 3,15 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/horarios-transportes.yml"
+      - "pipeline/pipeline/viagens.py"
+      - "pipeline/pipeline/viagens_metros.json"
+      - "pipeline/requirements-viagens.lock"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: horarios-transportes
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/transportes
+            pipeline
+            web/public/em-movimento
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements-viagens.lock
+
+      - name: Instalar dependências (versões fixas, verificadas por hash)
+        run: pip install --require-hashes --no-deps -r pipeline/requirements-viagens.lock
+
+      - name: Testar o construtor
+        working-directory: pipeline
+        run: python -m pytest -q --noconftest tests/test_viagens.py
+
+      - name: Juntar os horários
+        working-directory: pipeline
+        run: python -m pipeline.viagens --saida ../horarios/viagens.bin
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: horarios-${{ github.run_id }}
+          path: horarios/
+          if-no-files-found: error
+          retention-days: 1
+
+  gravar:
+    needs: ler
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: horarios-${{ github.run_id }}
+          path: ${{ runner.temp }}/horarios
+
+      - name: Confirmar o ficheiro e substituir o ramo
+        env:
+          NOVOS: ${{ runner.temp }}/horarios
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORIO: ${{ github.repository }}
+        run: |
+          cd "$NOVOS"
+          estranhos=$(find . -mindepth 1 ! -path ./viagens.bin)
+          if [ -n "$estranhos" ]; then echo "::error::Ficheiros inesperados: $estranhos"; exit 1; fi
+          # A função que o entrega (web/api/horarios.mjs) não pode responder com mais de 4,5 MB
+          dia=$(python3 -I - <<'FIM'
+          import gzip, json, pathlib, sys
+          b = pathlib.Path("viagens.bin").read_bytes()
+          if not 1_500_000 < len(b) < 4_300_000:
+              sys.exit(f"tamanho inesperado: {len(b)} bytes")
+          d = gzip.decompress(b)
+          c = json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
+          if c["v"] != 2 or c["dias"] != 9 or c["ns"] < 25_000 or c["np"] < 3_000:
+              sys.exit("conteúdo inesperado")
+          print(c["de"])
+          FIM
+          )
+          # A Vercel não publica este ramo
+          mkdir -p web && echo '{"git":{"deploymentEnabled":false}}' > web/vercel.json && cp web/vercel.json vercel.json
+          git init -q -b horarios
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "horários: a partir de $dia"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$REPOSITORIO.git" horarios

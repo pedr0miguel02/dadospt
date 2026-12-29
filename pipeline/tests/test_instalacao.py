@@ -18,10 +18,14 @@ def _nome(pacote: str) -> str:
     return re.sub(r"[-_.]+", "-", pacote).lower()
 
 
-def _importados() -> dict[str, str]:
+#: Programas que correm sozinhos, com as suas próprias versões fixas
+A_PARTE = {"viagens.py": "requirements-viagens.lock"}
+
+
+def _importados(ficheiros=None) -> dict[str, str]:
     """{biblioteca: ficheiro}, também as que só são importadas dentro de uma função. A pasta «eleicoes» só corre à mão, depois de cada eleição."""
     r: dict[str, str] = {}
-    for f in (x for x in sorted(CODIGO.rglob("*.py")) if "eleicoes" not in x.parts):
+    for f in (x for x in sorted(CODIGO.rglob("*.py")) if "eleicoes" not in x.parts and (x.name in ficheiros if ficheiros else x.name not in A_PARTE)):
         for no in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             nomes = [a.name for a in no.names] if isinstance(no, ast.Import) else [no.module] if isinstance(no, ast.ImportFrom) and not no.level and no.module else []
             for n in nomes:
@@ -37,6 +41,9 @@ def test_todas_as_bibliotecas_importadas_tem_a_versao_fixa():
     fixos, pacotes = _fixos("requirements.lock") | {"eccodes"}, packages_distributions()  # eccodes: só nos mapas do tempo
     faltam = {n: f for n, f in _importados().items() if not {_nome(p) for p in pacotes.get(n, [n])} & fixos}
     assert not faltam, f"faltam em requirements.lock: {faltam}"
+    for programa, versoes in A_PARTE.items():
+        faltam = [n for n in _importados({programa}) if not {_nome(p) for p in pacotes.get(n, [n])} & _fixos(versoes)]
+        assert not faltam, f"faltam em {versoes}: {faltam}"
 
 
 def test_cada_pacote_pedido_esta_nas_versoes_fixas():
